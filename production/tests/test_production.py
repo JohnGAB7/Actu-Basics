@@ -1344,6 +1344,22 @@ def test_tts_yaml_chatterbox_pour_le_francais_seulement():
     assert config["fournisseur"] == "kokoro" and config["secours"]["chatterbox"] == "kokoro"
     assert "chatterbox" not in tts_mod.FOURNISSEURS_PAYANTS
     assert creer_fournisseur("chatterbox", config, "fr").config["graine"] == 7
+    assert config["voix"]["en"]["kokoro"]["voix"] == "af_heart"                 # l'anglais reste sur Kokoro
+    assert config["voix"]["en"]["chatterbox"]["reference"]["kokoro_voix"] == "af_heart"   # comparaison seulement
+
+
+def test_tts_yaml_sans_cle_en_double():
+    """Une clé YAML en double écrase la première sans rien dire (bug du 28/11 : voix.en lue deux fois)."""
+    class Strict(yaml.SafeLoader):
+        pass
+
+    def mapping(loader, noeud, deep=False):
+        cles = [loader.construct_object(k, deep=deep) for k, _ in noeud.value]
+        doublons = {k for k in cles if cles.count(k) > 1}
+        assert not doublons, f"clés en double dans tts.yaml : {doublons}"
+        return yaml.SafeLoader.construct_mapping(loader, noeud, deep)
+    Strict.add_constructor(yaml.resolver.BaseResolver.DEFAULT_MAPPING_TAG, mapping)
+    yaml.load((RACINE / "production/tts.yaml").read_text(encoding="utf-8"), Loader=Strict)
 
 
 def test_chatterbox_absent_bascule_sur_le_secours(monkeypatch):
