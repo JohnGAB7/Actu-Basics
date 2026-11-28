@@ -1336,6 +1336,53 @@ def test_kokoro_absent_bascule_sur_le_secours(tmp_path, monkeypatch):
         tts_mod.creer_avec_secours("kokoro", {"voix": {"fr": {"kokoro": {"voix": "ff_siwis"}}}}, "fr")
 
 
+
+# --------------------------------------------------------------------------- Chatterbox (voix française, JG 28/11/2026)
+def test_tts_yaml_chatterbox_pour_le_francais_seulement():
+    config = yaml.safe_load((RACINE / "production/tts.yaml").read_text(encoding="utf-8"))
+    assert config["fournisseur_par_langue"] == {"fr": "chatterbox"}
+    assert config["fournisseur"] == "kokoro" and config["secours"]["chatterbox"] == "kokoro"
+    assert "chatterbox" not in tts_mod.FOURNISSEURS_PAYANTS
+    assert creer_fournisseur("chatterbox", config, "fr").config["graine"] == 7
+
+
+def test_chatterbox_absent_bascule_sur_le_secours(monkeypatch):
+    monkeypatch.delenv("LMEC_CHATTERBOX_PYTHON", raising=False)
+    f, note = tts_mod.creer_avec_secours("chatterbox", {"secours": {"chatterbox": "test"}}, "fr")
+    assert f.nom == "test" and "LMEC_CHATTERBOX_PYTHON" in note
+
+
+_FAUX_PYTHON = """#!{python}
+import json, math, struct, sys, wave
+if "-c" in sys.argv:
+    sys.exit(0)
+print(json.dumps({{"ok": True, "pret": True, "taux": 24000}}), flush=True)
+for ligne in sys.stdin:
+    r = json.loads(ligne)
+    with wave.open(r["destination"], "wb") as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(24000)
+        w.writeframes(b"".join(struct.pack("<h", int(3000 * math.sin(i / 10))) for i in range(12000)))
+    print(json.dumps({{"ok": True, "taux": 24000, "vu": r}}), flush=True)
+"""
+
+
+def test_chatterbox_protocole_du_serveur(tmp_path, monkeypatch):
+    """Le moteur parle au serveur Chatterbox (autre environnement Python) par lignes JSON ; ici un faux serveur."""
+    faux = tmp_path / "python-chatterbox"
+    faux.write_text(_FAUX_PYTHON.format(python=sys.executable))
+    faux.chmod(0o755)
+    monkeypatch.setenv("LMEC_CHATTERBOX_PYTHON", str(faux))
+    monkeypatch.setattr(tts_mod.Chatterbox, "_reference", lambda self: tmp_path / "ref.wav")
+    monkeypatch.setattr(tts_mod, "_serveur_chatterbox", tts_mod._serveur_chatterbox)
+    f = creer_fournisseur("chatterbox", {"voix": {"fr": {"chatterbox": {"graine": 7}}}}, "fr")
+    f.verifier()
+    sortie = tmp_path / "phrase.wav"
+    f.synthetiser("Deux virgule un millions.", sortie)
+    f.synthetiser("Onze millions.", tmp_path / "phrase2.wav")       # même serveur, réutilisé
+    assert abs(duree_wav(sortie) - 0.5) < 0.01
+    assert len({id(s) for s in tts_mod._SERVEURS_CHATTERBOX.values()}) == 1
+    tts_mod._SERVEURS_CHATTERBOX.pop(str(faux)).kill()
+
 def _kokoro_disponible():
     try:
         import kokoro_onnx  # noqa: F401

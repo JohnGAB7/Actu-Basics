@@ -109,7 +109,7 @@ def produire(chemin: Path, args, charte: dict, plateformes: dict, config_tts: di
         resume += _resume(fiche, rapport, etat, [], args.mode)
         return False
 
-    nom_voix = args.voix or os.environ.get("LMEC_TTS") or config_tts.get("fournisseur", "piper")
+    voix_imposee = args.voix or os.environ.get("LMEC_TTS")
     cache = Cache(DOSSIER_CACHE)
     lexique = config_tts.get("prononciation") or {}
     durees_langues: dict[str, list[float]] = {}
@@ -129,7 +129,9 @@ def produire(chemin: Path, args, charte: dict, plateformes: dict, config_tts: di
         durees = durees_visuelles(edition, rendu_v)
         explicites = [s.duree for s in edition.scenes]
 
-        # ---- Voix off
+        # ---- Voix off (option --voix ou LMEC_TTS pour toutes les langues ; sinon tts.yaml, langue par langue)
+        nom_voix = voix_imposee or (config_tts.get("fournisseur_par_langue") or {}).get(langue) \
+            or config_tts.get("fournisseur", "piper")
         narration, piste, voix_info = None, None, {"fournisseur": None}
         if not edition.narration:
             rapport.production.append(f"- {langue.upper()} : sans voix (choix éditorial)")
@@ -279,7 +281,7 @@ def main() -> int:
     parseur = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parseur.add_argument("fiches", nargs="+", type=Path)
     parseur.add_argument("--mode", choices=("apercu", "final"), default="apercu")
-    parseur.add_argument("--voix", help="fournisseur de voix : kokoro (défaut) | piper | openai | elevenlabs | manuel | test")
+    parseur.add_argument("--voix", help="fournisseur de voix pour toutes les langues : kokoro | chatterbox | piper | openai | elevenlabs | manuel | test")
     parseur.add_argument("--sortie", default="sortie", help="dossier de sortie (défaut : sortie/)")
     parseur.add_argument("--langues", nargs="+", choices=LANGUES, default=None,
                          help="langues à produire (défaut : celles de la fiche, champ « langues »)")

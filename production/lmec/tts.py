@@ -7,6 +7,9 @@ Fournisseurs :
   kokoro      local, gratuit, hors ligne (paquet `kokoro-onnx` + modèle Kokoro-82M téléchargé) ;
               moteur prioritaire, Piper en secours (voir docs/voice-licenses.md)
   piper       local, gratuit, hors ligne (paquet `piper-tts` + modèle de voix téléchargé)
+  chatterbox  local, gratuit (Chatterbox Multilingual V3, licence MIT), dans son propre environnement
+              Python (LMEC_CHATTERBOX_PYTHON) ; timbre calqué sur un extrait Kokoro ; Kokoro en secours.
+              Voix française retenue par JG le 28/11/2026 après écoute comparée.
   openai      API OpenAI (clé OPENAI_API_KEY), payant à l'usage
   elevenlabs  API ElevenLabs (clé ELEVENLABS_API_KEY), abonnement
   manuel      fichiers enregistrés à la main (un par scène)
@@ -254,6 +257,102 @@ def _charger_kokoro(modele: str, voix: str):
     return _CACHE_KOKORO[(modele, voix)]
 
 
+class Chatterbox(Fournisseur):
+    """Chatterbox Multilingual V3, local et gratuit (licence MIT), sur le processeur.
+
+    Chatterbox exige d'autres versions de numpy et de torch que Kokoro : il tourne dans un environnement
+    Python séparé (variable LMEC_CHATTERBOX_PYTHON, ou `python` dans tts.yaml), via un petit serveur
+    (lmec/chatterbox_serveur.py) chargé une seule fois. Le timbre est calqué sur une référence de quelques
+    secondes produite par Kokoro (texte et voix fixés dans tts.yaml) : la référence est reproductible et
+    n'est pas versionnée. Graine fixe : une même phrase donne le même audio (cache cohérent).
+    """
+    nom = "chatterbox"
+
+    def _python(self) -> str:
+        return os.environ.get("LMEC_CHATTERBOX_PYTHON") or self.config.get("python") or ""
+
+    def _reference(self) -> Path:
+        """Extrait Kokoro qui donne son timbre à la voix (créé une fois, puis réutilisé)."""
+        ref = self.config.get("reference") or {}
+        texte, voix = ref.get("texte"), ref.get("kokoro_voix")
+        if not (texte and voix):
+            raise ErreurTTS(f"tts.yaml : voix.{self.langue}.chatterbox.reference (texte, kokoro_voix) manquant")
+        duree = float(ref.get("duree", 10))
+        cle = hashlib.sha256(json.dumps([texte, voix, ref.get("langue"), duree], ensure_ascii=False).encode()).hexdigest()[:12]
+        chemin = DOSSIER_VOIX / f"chatterbox-reference-{self.langue}-{cle}.wav"
+        if chemin.exists():
+            return chemin
+        try:
+            import numpy as np
+            kokoro = Kokoro({}, self.langue)
+            moteur = _charger_kokoro(*map(str, kokoro._fichiers()))
+            x, taux = moteur.create(texte, voice=voix, speed=1.0, lang=ref.get("langue", "fr-fr"))
+        except ErreurTTS:
+            raise
+        except Exception as exc:  # noqa: BLE001
+            raise ErreurTTS(f"Référence Chatterbox impossible à produire avec Kokoro : {exc}") from exc
+        x = x[: int(duree * taux)]
+        temporaire = chemin.with_suffix(".tmp")
+        with wave.open(str(temporaire), "wb") as w:
+            w.setnchannels(1)
+            w.setsampwidth(2)
+            w.setframerate(taux)
+            w.writeframes((np.clip(x, -1, 1) * 32767).astype(np.int16).tobytes())
+        temporaire.replace(chemin)
+        return chemin
+
+    def empreinte_modele(self) -> str:
+        # La référence dépend de la config (déjà dans la signature) et du modèle Kokoro qui la produit.
+        return "ref-kokoro:" + Kokoro({}, self.langue).empreinte_modele()
+
+    def verifier(self) -> None:
+        py = self._python()
+        if not py or not Path(py).exists():
+            raise ErreurTTS("Environnement Chatterbox absent : définir LMEC_CHATTERBOX_PYTHON "
+                            "(voir docs/technique/voix-off.md)")
+        r = subprocess.run([py, "-c", "import chatterbox.mtl_tts"], capture_output=True, text=True, timeout=300)
+        if r.returncode != 0:
+            raise ErreurTTS(f"Chatterbox non installé dans {py} : {r.stderr.strip()[-200:]}")
+        self._reference()
+
+    def synthetiser(self, texte: str, destination: Path) -> None:
+        serveur = _serveur_chatterbox(self._python())
+        brut = destination.with_suffix(".chatterbox.wav")
+        requete = {"texte": texte, "destination": str(brut.resolve()), "reference": str(self._reference().resolve()),
+                   "langue": self.langue, "expressivite": self.config.get("expressivite", 0.6),
+                   "cfg": self.config.get("cfg", 0.5), "graine": self.config.get("graine", 7)}
+        serveur.stdin.write(json.dumps(requete, ensure_ascii=False) + "\n")
+        serveur.stdin.flush()
+        reponse = _lire_reponse(serveur)
+        if not reponse.get("ok"):
+            raise ErreurTTS(f"Chatterbox : {reponse.get('erreur', 'échec inconnu')}")
+        _vers_wav(brut, destination)
+        brut.unlink(missing_ok=True)
+
+
+_SERVEURS_CHATTERBOX: dict = {}
+
+
+def _lire_reponse(serveur) -> dict:
+    ligne = serveur.stdout.readline()
+    if not ligne:
+        raise ErreurTTS(f"Le serveur Chatterbox s'est arrêté (code {serveur.poll()})")
+    return json.loads(ligne)
+
+
+def _serveur_chatterbox(python: str):
+    """Lance le serveur Chatterbox une fois par processus (le modèle met du temps à charger)."""
+    serveur = _SERVEURS_CHATTERBOX.get(python)
+    if serveur is None or serveur.poll() is not None:
+        script = Path(__file__).resolve().parent / "chatterbox_serveur.py"
+        serveur = subprocess.Popen([python, str(script)], stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+                                   text=True, encoding="utf-8", bufsize=1)
+        if not _lire_reponse(serveur).get("pret"):
+            raise ErreurTTS("Le serveur Chatterbox n'a pas démarré")
+        _SERVEURS_CHATTERBOX[python] = serveur
+    return serveur
+
+
 class OpenAI(Fournisseur):
     nom = "openai"
     URL = "https://api.openai.com/v1/audio/speech"
@@ -347,7 +446,7 @@ class VoixTest(Fournisseur):
             w.writeframes(bytes(images))
 
 
-FOURNISSEURS = {c.nom: c for c in (Kokoro, Piper, OpenAI, ElevenLabs, Manuel, VoixTest)}
+FOURNISSEURS = {c.nom: c for c in (Kokoro, Chatterbox, Piper, OpenAI, ElevenLabs, Manuel, VoixTest)}
 
 
 def creer_fournisseur(nom: str, config_tts: dict, langue: str, dossier_manuel: Path | None = None) -> Fournisseur:

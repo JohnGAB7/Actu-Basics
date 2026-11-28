@@ -120,3 +120,13 @@ Sur une machine libre, Kokoro est plus rapide que le temps réel. Un ordinateur 
 - Secours : `secours: {kokoro: piper}`. Si Kokoro est absent ou cassé, Piper prend le relais et le rapport de rendu le signale.
 - Lecture des nombres : `production/lmec/lecture.py` transforme, dans le texte envoyé à la voix uniquement, « 50,7 % » en « 50 virgule 7 pour cent », « 0.493 » en « 0 point four nine three », « − » en « moins », « ≈ » en « environ », « 365/365 » en « 365 sur 365 », « 2⁶⁴ » en « 2 puissance 64 ». Les sous-titres gardent l'écriture d'origine.
 - Installation : `pip install -r production/requirements-voix.txt`, puis `python production/telecharger_voix.py`.
+
+## Chatterbox Multilingual V3 (voix française depuis le 28/11/2026)
+
+- Choix de JG le 28/11/2026, après écoute comparée de trois voix gratuites sur l'ouverture de la démo EP-S1A (`production/comparer_voix_demo.py`, voix C).
+- Modèle : Chatterbox Multilingual (Resemble AI), licence MIT, exécuté en local sur le processeur. Gratuit, sans clé. L'audio produit porte le filigrane inaudible PerTh de Resemble AI.
+- Réglage : `fournisseur_par_langue: {fr: chatterbox}` dans `production/tts.yaml`. L'anglais reste sur Kokoro (`af_heart`). `--voix` ou `LMEC_TTS` imposent un même fournisseur à toutes les langues.
+- Timbre : calqué sur les 10 premières secondes d'un texte fixe lu par Kokoro `ff_siwis` (`voix.fr.chatterbox.reference`). La référence est recréée à la demande, jamais versionnée.
+- Environnement séparé : Chatterbox n'accepte pas les versions de numpy et torch du moteur. Il s'installe dans son propre venv (`.github/actions/chatterbox`) et le moteur l'appelle via `LMEC_CHATTERBOX_PYTHON` (serveur `production/lmec/chatterbox_serveur.py`, modèle chargé une fois).
+- Secours : `secours: {chatterbox: kokoro}`. Si l'environnement Chatterbox manque, Kokoro prend le relais et le rapport le signale.
+- Temps : environ 15 à 20 s par phrase sur un processeur GitHub ; le cache des phrases évite de refaire une phrase inchangée.
