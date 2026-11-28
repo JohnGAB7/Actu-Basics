@@ -19,6 +19,10 @@ on:
         description: "Chemin d'une fiche, ou plusieurs séparés par des espaces (vide = toutes les fiches de contenus/fiches/)"
         required: false
         default: ""
+      langues:
+        description: "Langues à rendre, séparées par des espaces (vide = toutes). Ex. fr"
+        required: false
+        default: ""
       voix:
         description: "Voix pour toutes les langues (vide = tts.yaml : Chatterbox en français, Kokoro en anglais). Ex. chatterbox, kokoro"
         required: false
@@ -171,6 +175,7 @@ jobs:
 
       # Voix française : Chatterbox (tts.yaml, fournisseur_par_langue), dans son propre environnement.
       - name: Chatterbox (voix française)
+        id: chatterbox
         continue-on-error: true
         uses: ./.github/actions/chatterbox
 
@@ -191,7 +196,14 @@ jobs:
         env:
           FICHE: ${{ matrix.fiche }}
           LMEC_TTS: ${{ github.event.inputs.voix }}   # vide : voix par langue de tts.yaml
-        run: python production/produire.py "$FICHE" --mode apercu   # voix par langue : tts.yaml
+          LANGUES: ${{ github.event.inputs.langues }}
+          CHATTERBOX: ${{ steps.chatterbox.outcome }}
+        run: |
+          # Rendu du français seul (JG, 28/11/2026) : jamais l'ancienne voix à la place de Chatterbox.
+          if [[ "$LANGUES" == *fr* && "$CHATTERBOX" != "success" && -z "$LMEC_TTS" ]]; then
+            echo "Chatterbox indisponible : rendu français arrêté (pas de repli sur Kokoro)."; exit 1
+          fi
+          python production/produire.py "$FICHE" --mode apercu ${LANGUES:+--langues $LANGUES}   # voix par langue : tts.yaml
 
       - name: Cache des voix déjà synthétisées (sauvegarde)
         if: always()
