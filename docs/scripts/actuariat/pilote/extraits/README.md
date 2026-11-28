@@ -1,6 +1,6 @@
 # Parcours Actuariat · pilote · extraits verticaux (TikTok, YouTube Shorts)
 
-Six extraits 9:16 (1080 × 1920), deux par leçon, en français et en anglais, écrits le 2026-11-11 à partir des leçons validées. Chaque extrait est une unité autonome : contexte en quelques secondes, une idée complète et vérifiable, unités et hypothèses à l'écran, renvoi vers la leçon complète. Mêmes nombres que la leçon et entre FR et EN. Assureur fictif : JG's Holding, toujours annoncé comme fictif.
+Six extraits 9:16 (1080 × 1920), deux par leçon, en français et en anglais, écrits le 2026-11-11 à partir des leçons validées. Chaque extrait est une unité autonome : contexte en quelques secondes, une idée complète et vérifiable, unités et hypothèses à l'écran, renvoi vers la leçon complète. Mêmes nombres que la leçon et entre FR et EN. Assureur fictif : Actu-Basics Insurance, toujours annoncé comme fictif.
 
 | Code | Leçon | Idée | Durée FR / EN (aperçu) | Script |
 | --- | --- | --- | --- | --- |

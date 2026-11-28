@@ -84,7 +84,7 @@ Les modules du parcours ACTU-BASICS couvrent des notions communes à ces cursus 
 | Modules | Vidéo d'exercices |
 | --- | --- |
 | A1, A2, A2b | Trois problèmes courts, regroupés dans une vidéo. |
-| A3, A4, A5, A6, A7, A8 | Un problème long et contextualisé autour de JG's Holding. |
+| A3, A4, A5, A6, A7, A8 | Un problème long et contextualisé autour d'Actu-Basics Insurance. |
 | A0 | Pas de vidéo d'exercices (module d'orientation). |
 | A9 | Projet de synthèse : pas de vidéo d'exercices supplémentaire. |
 
@@ -151,7 +151,7 @@ A2b constitue le socle d'inférence statistique utilisé dans les modules actuar
 
 ## 6. Ce qui ne change pas
 
-- JG's Holding, assureur fictif, toujours annoncé comme tel.
+- Actu-Basics Insurance, assureur fictif, toujours annoncé comme tel.
 - FR et EN en même temps, mêmes nombres, version FR adaptée et non traduite mot pour mot.
 - Chaque calcul passe par le vérificateur ; aucun chiffre réel sans source datée ; aucun conseil personnalisé.
 - Aucune publication, fusion ni modification de `main` sans l'accord explicite de JG.

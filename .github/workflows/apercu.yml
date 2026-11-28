@@ -16,7 +16,15 @@ on:
   workflow_dispatch:
     inputs:
       fiche:
-        description: "Chemin d'une fiche (vide = toutes les fiches de contenus/fiches/)"
+        description: "Chemin d'une fiche, ou plusieurs séparés par des espaces (vide = toutes les fiches de contenus/fiches/)"
+        required: false
+        default: ""
+      langues:
+        description: "Langues à rendre, séparées par des espaces (vide = toutes). Ex. fr"
+        required: false
+        default: ""
+      voix:
+        description: "Voix pour toutes les langues (vide = tts.yaml : Chatterbox en français, Kokoro en anglais). Ex. chatterbox, kokoro"
         required: false
         default: ""
 
@@ -91,7 +99,9 @@ jobs:
           DIFF=""
           case "$EVENT_NAME" in
             workflow_dispatch)
-              if [[ -n "$FICHE_DEMANDEE" ]]; then FICHES=("$FICHE_DEMANDEE")
+              # Plusieurs fiches séparées par des espaces : un seul lancement, une tâche par fiche
+              # (deux lancements sur la même branche s'annuleraient, voir « concurrency »).
+              if [[ -n "$FICHE_DEMANDEE" ]]; then read -r -a FICHES <<< "$FICHE_DEMANDEE"
               else mapfile -t FICHES < <(find contenus/fiches -maxdepth 1 -type f -name '*.yaml' | sort); fi ;;
             pull_request)
               DIFF="$PR_BASE_SHA...$PR_HEAD_SHA" ;;
@@ -121,7 +131,7 @@ jobs:
     # Cause des annulations précédentes : chaque image des scènes « formule » recalculait le rendu
     # mathtext (≈ 4,5 s par image, plus d'une heure et demie par langue). Corrigé par un cache ;
     # la limite d'origine de 60 minutes suffit de nouveau, pour une fiche.
-    timeout-minutes: 150   # épisodes longs (youtube_lesson) de 25 à 35 minutes : FR puis EN (marge, 22/11/2026)
+    timeout-minutes: 240   # épisodes longs (youtube_lesson) de 25 à 35 minutes : FR puis EN ; Chatterbox (FR, processeur) ajoute du temps (28/11/2026)
     strategy:
       fail-fast: false
       # Limite de simultanéité (PR #16). Elle n'économise pas de minutes : seul le filtrage des fiches
@@ -163,6 +173,12 @@ jobs:
       - name: Téléchargement des voix manquantes
         run: python production/telecharger_voix.py
 
+      # Voix française : Chatterbox (tts.yaml, fournisseur_par_langue), dans son propre environnement.
+      - name: Chatterbox (voix française)
+        id: chatterbox
+        continue-on-error: true
+        uses: ./.github/actions/chatterbox
+
       # Cache des phrases déjà synthétisées. Chaque fichier est nommé par l'empreinte
       # (voix + configuration complète + texte exact) : un texte ou une voix modifiés ne
       # réutilisent jamais un ancien audio. Une clé par fiche, pour que les tâches parallèles
@@ -179,7 +195,15 @@ jobs:
       - name: Rendu d'aperçu
         env:
           FICHE: ${{ matrix.fiche }}
-        run: python production/produire.py "$FICHE" --mode apercu --voix kokoro
+          LMEC_TTS: ${{ github.event.inputs.voix }}   # vide : voix par langue de tts.yaml
+          LANGUES: ${{ github.event.inputs.langues }}
+          CHATTERBOX: ${{ steps.chatterbox.outcome }}
+        run: |
+          # Rendu du français seul (JG, 28/11/2026) : jamais l'ancienne voix à la place de Chatterbox.
+          if [[ "$LANGUES" == *fr* && "$CHATTERBOX" != "success" && -z "$LMEC_TTS" ]]; then
+            echo "Chatterbox indisponible : rendu français arrêté (pas de repli sur Kokoro)."; exit 1
+          fi
+          python production/produire.py "$FICHE" --mode apercu ${LANGUES:+--langues $LANGUES}   # voix par langue : tts.yaml
 
       - name: Cache des voix déjà synthétisées (sauvegarde)
         if: always()

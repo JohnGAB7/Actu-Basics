@@ -1336,6 +1336,53 @@ def test_kokoro_absent_bascule_sur_le_secours(tmp_path, monkeypatch):
         tts_mod.creer_avec_secours("kokoro", {"voix": {"fr": {"kokoro": {"voix": "ff_siwis"}}}}, "fr")
 
 
+
+# --------------------------------------------------------------------------- Chatterbox (voix française, JG 28/11/2026)
+def test_tts_yaml_chatterbox_pour_le_francais_seulement():
+    config = yaml.safe_load((RACINE / "production/tts.yaml").read_text(encoding="utf-8"))
+    assert config["fournisseur_par_langue"] == {"fr": "chatterbox"}
+    assert config["fournisseur"] == "kokoro" and config["secours"]["chatterbox"] == "kokoro"
+    assert "chatterbox" not in tts_mod.FOURNISSEURS_PAYANTS
+    assert creer_fournisseur("chatterbox", config, "fr").config["graine"] == 7
+
+
+def test_chatterbox_absent_bascule_sur_le_secours(monkeypatch):
+    monkeypatch.delenv("LMEC_CHATTERBOX_PYTHON", raising=False)
+    f, note = tts_mod.creer_avec_secours("chatterbox", {"secours": {"chatterbox": "test"}}, "fr")
+    assert f.nom == "test" and "LMEC_CHATTERBOX_PYTHON" in note
+
+
+_FAUX_PYTHON = """#!{python}
+import json, math, struct, sys, wave
+if "-c" in sys.argv:
+    sys.exit(0)
+print(json.dumps({{"ok": True, "pret": True, "taux": 24000}}), flush=True)
+for ligne in sys.stdin:
+    r = json.loads(ligne)
+    with wave.open(r["destination"], "wb") as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(24000)
+        w.writeframes(b"".join(struct.pack("<h", int(3000 * math.sin(i / 10))) for i in range(12000)))
+    print(json.dumps({{"ok": True, "taux": 24000, "vu": r}}), flush=True)
+"""
+
+
+def test_chatterbox_protocole_du_serveur(tmp_path, monkeypatch):
+    """Le moteur parle au serveur Chatterbox (autre environnement Python) par lignes JSON ; ici un faux serveur."""
+    faux = tmp_path / "python-chatterbox"
+    faux.write_text(_FAUX_PYTHON.format(python=sys.executable))
+    faux.chmod(0o755)
+    monkeypatch.setenv("LMEC_CHATTERBOX_PYTHON", str(faux))
+    monkeypatch.setattr(tts_mod.Chatterbox, "_reference", lambda self: tmp_path / "ref.wav")
+    monkeypatch.setattr(tts_mod, "_serveur_chatterbox", tts_mod._serveur_chatterbox)
+    f = creer_fournisseur("chatterbox", {"voix": {"fr": {"chatterbox": {"graine": 7}}}}, "fr")
+    f.verifier()
+    sortie = tmp_path / "phrase.wav"
+    f.synthetiser("Deux virgule un millions.", sortie)
+    f.synthetiser("Onze millions.", tmp_path / "phrase2.wav")       # même serveur, réutilisé
+    assert abs(duree_wav(sortie) - 0.5) < 0.01
+    assert len({id(s) for s in tts_mod._SERVEURS_CHATTERBOX.values()}) == 1
+    tts_mod._SERVEURS_CHATTERBOX.pop(str(faux)).kill()
+
 def _kokoro_disponible():
     try:
         import kokoro_onnx  # noqa: F401
@@ -2304,3 +2351,35 @@ def test_design_mixte_univers_par_type_et_camera():
     im = Image.new("RGB", (192, 108), "white")
     assert _zoomer(im, 1.03).size == im.size
     assert CHARTE["logo"]["lecon"]["scenes"] == ["fin"] and CHARTE["logo"]["video"]["scenes"] == ["fin"]
+
+
+def test_curiosite_mystere_et_barre_cachee():
+    """Cartes mystère et barre cachée (curiosité, JG 28/11/2026) : entrées vérifiées, dessin à chaque phase."""
+    from lmec.fiche import Scene
+    from lmec.pedagogie import _valider_animation
+
+    def valider(a):
+        erreurs, extra = [], {}
+        _valider_animation({"animation": a}, "s", erreurs, extra)
+        return erreurs, extra.get("animation")
+    cartes = [{"valeur": {"fr": "2,1 M", "en": "2.1 M"}, "libelle": {"fr": "Paris *intra-muros*", "en": "City of Paris"}},
+              {"valeur": "11 M", "libelle": "Unité urbaine"}, {"valeur": "13,3 M", "libelle": "Aire d'attraction"}]
+    e, m = valider({"modele": "mystere", "cartes": cartes})
+    assert not e and m["phases"] == ["revele"] * 3
+    assert valider({"modele": "mystere", "cartes": cartes[:1]})[0]
+    assert valider({"modele": "mystere", "cartes": [{"libelle": "sans valeur"}] * 2})[0]
+    e, b = valider({"modele": "barre_cachee", "barres": [{"valeur": 2.1, "libelle": "A"},
+                                                         {"valeur": 13.3, "libelle": "B"}], "unite": "M", "decimales": 1})
+    assert not e and b["barres"][1]["valeur"] == 13.3
+    assert valider({"modele": "barre_cachee", "barres": [{"valeur": 2.1}]})[0]
+    fiche = charger_fiche(RACINE / "contenus/fiches/2026-11-act-a1-s01-interet-et-annuites.yaml")
+    for langue in ("fr", "en"):
+        for fmt in ("lecon", "video"):
+            r = Rendu(fiche, langue, CHARTE, fmt, False)
+            for conf in (m, b):
+                s = Scene(type="animation", texte="D'où vient un *chiffre* ?", extra={"animation": conf})
+                plan = r._plan_animation(s)
+                fin = max(p["debut"] + p["duree"] for p in plan) + 0.5
+                for k in range(int(fin * 6) + 1):
+                    r.dessiner(s, 0, 1, k / 6)
+                r.dessiner(s, 0, 1, None)
