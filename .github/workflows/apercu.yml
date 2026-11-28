@@ -19,6 +19,10 @@ on:
         description: "Chemin d'une fiche (vide = toutes les fiches de contenus/fiches/)"
         required: false
         default: ""
+      voix:
+        description: "Voix pour toutes les langues (vide = tts.yaml : Chatterbox en français, Kokoro en anglais). Ex. chatterbox, kokoro"
+        required: false
+        default: ""
 
 permissions:
   contents: read
@@ -184,6 +188,7 @@ jobs:
       - name: Rendu d'aperçu
         env:
           FICHE: ${{ matrix.fiche }}
+          LMEC_TTS: ${{ github.event.inputs.voix }}   # vide : voix par langue de tts.yaml
         run: python production/produire.py "$FICHE" --mode apercu   # voix par langue : tts.yaml
 
       - name: Cache des voix déjà synthétisées (sauvegarde)
