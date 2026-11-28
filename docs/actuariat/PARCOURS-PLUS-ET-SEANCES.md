@@ -11,12 +11,12 @@ Demande de JG (2026-11-23) : le parcours de remise à niveau en actuariat (dép�
 - **Niveau** : la vidéo vise un débutant (intuition, exemple chiffré, exercice simple). La séance garde le niveau examen (formes continues, code, IAS 19). Règle reprise de `docs/ACTU-BASICS.md` du parcours : la vidéo prend le premier tiers de la séance.
 - **Ordre de production** : l'ordre du parcours, **en commençant par A1** (demande de JG, 2026-11-23). Les brouillons de fiches sont préparés à partir des séances déjà écrites (a1/s01, puis a3/s01 et a3/s02) ; ils sont finalisés et rendus quand `a-produire/<module>.md` arrive. A1.01 et A2.01 existent déjà (pilote) et servent tout de suite aux séances A1 et A2.
 - **Aucun échange direct entre projets** : le lien passe par les dépôts (section 4).
-- **Règles inchangées** : JG's Holding toujours annoncée comme fictive ; chaque nombre passe par `verifier` ; aucun chiffre réel sans source datée ; supports de cours et CV de JG jamais sur un dépôt ; rien de fusionné ni publié sans l'accord de JG.
+- **Règles inchangées** : Actu-Basics Insurance toujours annoncée comme fictive ; chaque nombre passe par `verifier` ; aucun chiffre réel sans source datée ; supports de cours et CV de JG jamais sur un dépôt ; rien de fusionné ni publié sans l'accord de JG.
 
 ### Décisions de JG du 2026-11-23 (après la première vidéo)
 
 - **Deux formats par séance** (LMEC-DEC-019) : une **vidéo longue 16:9** qui couvre toute la séance, pour suivre le parcours complet sur son site ; et des **vidéos verticales de moins de 3 min**, une par notion (ex. intérêt composé, taux d'escompte, taux équivalents), tirées de la vidéo longue, pour réviser vite. La vidéo longue est **complète** : très explicative, illustrée par des **faits réels sourcés**, animée ; l'apprenant ne doit pas avoir à chercher des vidéos ailleurs. Cela remplace « la vidéo prend le premier tiers de la séance ».
-- **Fil rouge** (LMEC-DEC-020) : à partir de la prochaine vidéo, fondamentaux compris, un cas suivi d'une vidéo à l'autre : le **contrat d'assurance vie d'une ou plusieurs personnes**, clients fictifs de JG's Holding, construit **composante après composante** (prime, évolution du capital, constitution des provisions…), comme dans le projet Belgium Pension Plan. La vidéo a1/s01, déjà produite, n'en a pas.
+- **Fil rouge** (LMEC-DEC-020) : à partir de la prochaine vidéo, fondamentaux compris, un cas suivi d'une vidéo à l'autre : le **contrat d'assurance vie d'une ou plusieurs personnes**, clients fictifs d'Actu-Basics Insurance, construit **composante après composante** (prime, évolution du capital, constitution des provisions…), comme dans le projet Belgium Pension Plan. La vidéo a1/s01, déjà produite, n'en a pas.
 - **Pause** (LMEC-DEC-021) : **aucune nouvelle vidéo** tant que le site du parcours n'est pas finalisé, au moins la partie « fondamentaux » ; ensuite, des vidéos seulement pour les parties finalisées du site.
 
 ## 2. Correspondance des modules
@@ -60,7 +60,7 @@ Les titres sont des propositions de travail. Chaque leçon garde le niveau débu
 **A4+ · Variable de perte, Zillmer, profit testing**
 1. La variable de perte et le principe d'équivalence.
 2. Les frais d'acquisition et la provision zillmérisée.
-3. Le profit testing : la signature de profit d'un contrat de JG's Holding.
+3. Le profit testing : la signature de profit d'un contrat d'Actu-Basics Insurance.
 
 **A4R · Décréments multiples, plans DB et IAS 19**
 1. Plusieurs causes de sortie : décès, démission, retraite (tables à décréments multiples).

@@ -33,7 +33,7 @@ Phrase de rattachement : « Ce module aborde certaines notions évaluées dans l
 
 - Les nombres sont tirés d'une **table publique, nommée**, avec son organisme, sa population, sa période d'observation et sa date. Aucun chiffre réel n'est cité sans source primaire datée.
 - Toute suite construite pour l'exemple à partir de ces chiffres (ex. une rente viagère simplifiée) est présentée comme un exemple pédagogique, pas comme un tarif.
-- JG's Holding sert à cadrer la question économique ; les probabilités de décès ne sont jamais présentées comme les siennes.
+- Actu-Basics Insurance sert à cadrer la question économique ; les probabilités de décès ne sont jamais présentées comme les siennes.
 
 ## 5. Table de référence proposée pour l'exemple
 
