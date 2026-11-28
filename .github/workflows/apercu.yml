@@ -16,7 +16,7 @@ on:
   workflow_dispatch:
     inputs:
       fiche:
-        description: "Chemin d'une fiche (vide = toutes les fiches de contenus/fiches/)"
+        description: "Chemin d'une fiche, ou plusieurs séparés par des espaces (vide = toutes les fiches de contenus/fiches/)"
         required: false
         default: ""
 
@@ -91,7 +91,9 @@ jobs:
           DIFF=""
           case "$EVENT_NAME" in
             workflow_dispatch)
-              if [[ -n "$FICHE_DEMANDEE" ]]; then FICHES=("$FICHE_DEMANDEE")
+              # Plusieurs fiches séparées par des espaces : un seul lancement, une tâche par fiche
+              # (deux lancements sur la même branche s'annuleraient, voir « concurrency »).
+              if [[ -n "$FICHE_DEMANDEE" ]]; then read -r -a FICHES <<< "$FICHE_DEMANDEE"
               else mapfile -t FICHES < <(find contenus/fiches -maxdepth 1 -type f -name '*.yaml' | sort); fi ;;
             pull_request)
               DIFF="$PR_BASE_SHA...$PR_HEAD_SHA" ;;
