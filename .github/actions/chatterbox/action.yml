@@ -1,0 +1,26 @@
+# Environnement Python séparé pour Chatterbox Multilingual V3 (voix française, choix de JG le 28/11/2026).
+# Kokoro et Chatterbox n'acceptent pas les mêmes versions de numpy et de torch : Chatterbox tourne dans
+# son propre venv (Python 3.11, torch processeur), que le moteur appelle via LMEC_CHATTERBOX_PYTHON.
+# Si l'installation échoue, le moteur bascule sur Kokoro et le rapport qualité le signale.
+name: Chatterbox
+description: Installe Chatterbox dans un venv séparé et exporte LMEC_CHATTERBOX_PYTHON
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@v5
+      id: py
+      with:
+        python-version: "3.11"
+        update-environment: false        # le Python du moteur (3.12) reste celui par défaut
+    - name: Modèle Chatterbox (cache Hugging Face)
+      uses: actions/cache@v4
+      with:
+        path: ~/.cache/huggingface
+        key: chatterbox-hf-v3
+    - name: Installation (torch processeur, Chatterbox depuis GitHub, licence MIT)
+      shell: bash
+      run: |
+        "${{ steps.py.outputs.python-path }}" -m venv "$RUNNER_TEMP/venv-chatterbox"
+        "$RUNNER_TEMP/venv-chatterbox/bin/pip" install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+        "$RUNNER_TEMP/venv-chatterbox/bin/pip" install -q "git+https://github.com/resemble-ai/chatterbox.git"
+        echo "LMEC_CHATTERBOX_PYTHON=$RUNNER_TEMP/venv-chatterbox/bin/python" >> "$GITHUB_ENV"

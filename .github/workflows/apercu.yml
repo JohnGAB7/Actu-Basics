@@ -121,7 +121,7 @@ jobs:
     # Cause des annulations précédentes : chaque image des scènes « formule » recalculait le rendu
     # mathtext (≈ 4,5 s par image, plus d'une heure et demie par langue). Corrigé par un cache ;
     # la limite d'origine de 60 minutes suffit de nouveau, pour une fiche.
-    timeout-minutes: 150   # épisodes longs (youtube_lesson) de 25 à 35 minutes : FR puis EN (marge, 22/11/2026)
+    timeout-minutes: 240   # épisodes longs (youtube_lesson) de 25 à 35 minutes : FR puis EN ; Chatterbox (FR, processeur) ajoute du temps (28/11/2026)
     strategy:
       fail-fast: false
       # Limite de simultanéité (PR #16). Elle n'économise pas de minutes : seul le filtrage des fiches
@@ -163,6 +163,11 @@ jobs:
       - name: Téléchargement des voix manquantes
         run: python production/telecharger_voix.py
 
+      # Voix française : Chatterbox (tts.yaml, fournisseur_par_langue), dans son propre environnement.
+      - name: Chatterbox (voix française)
+        continue-on-error: true
+        uses: ./.github/actions/chatterbox
+
       # Cache des phrases déjà synthétisées. Chaque fichier est nommé par l'empreinte
       # (voix + configuration complète + texte exact) : un texte ou une voix modifiés ne
       # réutilisent jamais un ancien audio. Une clé par fiche, pour que les tâches parallèles
@@ -179,7 +184,7 @@ jobs:
       - name: Rendu d'aperçu
         env:
           FICHE: ${{ matrix.fiche }}
-        run: python production/produire.py "$FICHE" --mode apercu --voix kokoro
+        run: python production/produire.py "$FICHE" --mode apercu   # voix par langue : tts.yaml
 
       - name: Cache des voix déjà synthétisées (sauvegarde)
         if: always()

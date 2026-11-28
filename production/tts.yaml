@@ -6,6 +6,11 @@
 fournisseur: kokoro         # kokoro | piper | openai | elevenlabs | manuel | test
 # Choix définitif de JG (2026-11-03, PR #15) : Kokoro pour le FR (ff_siwis) et pour l'EN. Piper reste le secours.
 
+# Fournisseur par langue, prioritaire sur « fournisseur » (sauf --voix ou LMEC_TTS, qui valent pour toutes).
+# Choix de JG (2026-11-28) après écoute comparée de la démo EP-S1A : Chatterbox (voix C) pour le français.
+fournisseur_par_langue:
+  fr: chatterbox
+
 # Gratuité imposée (décision de JG) : aucun service payant, aucune clé, aucun crédit.
 # Avec true, openai et elevenlabs sont refusés et aucune requête payante ne part.
 # Passer à false est une décision de dépense, réservée à JG.
@@ -15,9 +20,21 @@ gratuit_uniquement: true
 # et le rapport le signale.
 secours:
   kokoro: piper
+  chatterbox: kokoro          # environnement Chatterbox absent : Kokoro, et le rapport le signale
 
 voix:
   fr:
+    chatterbox:
+      # Chatterbox Multilingual V3 (Resemble AI, licence MIT), local, sur le processeur, dans son propre
+      # environnement Python (LMEC_CHATTERBOX_PYTHON). Réglages de la voix C écoutée par JG le 28/11/2026.
+      expressivite: 0.6                   # 0,5 = neutre ; plus haut = plus vivant
+      cfg: 0.5
+      graine: 7
+      reference:                          # timbre : les 10 premières secondes de ce texte lu par Kokoro
+        kokoro_voix: ff_siwis
+        langue: fr-fr
+        duree: 10
+        texte: "Paris. Combien d'habitants ? L'Insee, l'institut officiel de la statistique, publie trois réponses. Deux virgule un millions. Onze millions. Treize virgule trois millions. Même institut, même année, même ville. Et pourtant, entre le premier et le dernier, on multiplie par plus de six. Alors, qui s'est trompé ? Faites une hypothèse. Personne. Ces trois chiffres sont justes. Ils ne répondent simplement pas à la même question. Dans cet épisode, vous allez apprendre à démasquer n'importe quel chiffre, avec trois questions simples."
     kokoro:
       voix: ff_siwis                      # choisie par JG après écoute
       langue: fr-fr                       # phonémisation espeak-ng
