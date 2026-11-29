@@ -1,8 +1,8 @@
 # Épisode long EP-S1A « D'où vient un chiffre ? Données, populations et variables » (YOUTUBE_LESSON).
-# Assemblé le 28/11/2026 à partir des quatre fiches de chapitre validées par JG le 08/11/2026 (S1.01 à S1.04)
+# Assemblé le 28/11/2026, repris au nouveau standard le 29/11/2026, à partir des quatre fiches de chapitre validées par JG le 08/11/2026 (S1.01 à S1.04)
 # et de la fiche de conception contenus/conception/EP-S1A.yaml (PR #60, fusionnée le 28/11/2026), changements compris.
 # Généré par contenus/assemblage/assembler_ep_s1a.py : modifier ce script, pas ce fichier.
-# Statut : aperçu FR et EN à valider par JG.
+# Statut : brouillon, contenu à valider par JG (voix déjà validées, pas d'aperçu nécessaire pour la voix).
 id: 2026-12-ep-s1a-d-ou-vient-un-chiffre
 type_fiche: pedagogique
 famille: apprendre_les_statistiques
@@ -66,12 +66,58 @@ editions:
     - chiffres
     scenes:
     - type: accroche
-      texte: 'Paris : *2,1*, *11* ou *13,3 millions* d''habitants ? Chômeurs : *2,7* ou *3,3 millions* ? *Tous justes.*'
-      note: 'Insee : recensement 2023 ; enquête Emploi et France Travail, 2e trimestre 2026.'
-      voix_off: Combien d'habitants à Paris ? Deux virgule un millions. Ou onze millions. Ou treize virgule trois millions. Combien de chômeurs en France ? Deux virgule sept millions. Ou trois virgule trois millions. Ces cinq chiffres sont tous justes. Alors, comment savoir lequel croire ?
+      texte: Combien d'habitants à *Paris* ?
+      voix_off: Paris. Combien d'habitants ?
     - type: accueil
       texte: Bonjour, et *bienvenue* !
-      voix_off: Bonjour, et bienvenue ! Merci d'être là. On cite des chiffres tous les jours, dans les journaux, au travail, en famille. Dans cet épisode, on apprend à poser les bonnes questions à un chiffre, avant même de le calculer.
+      voix_off: Bonjour, et bienvenue ! Merci d'être là. Pour commencer, une énigme.
+    - type: animation
+      texte: Un institut, *trois* réponses officielles
+      animation:
+        modele: mystere
+        cartes:
+        - valeur: 2,1 M
+          libelle: Insee 2023
+        - valeur: 11 M
+          libelle: Insee 2023
+        - valeur: 13,3 M
+          libelle: Insee 2023
+      voix_off: L'Insee, l'institut officiel de la statistique, publie trois réponses. Deux virgule un millions. Onze millions. Treize virgule trois millions.
+      verifier:
+      - expression: 2103778 / 1e6
+        attendu: 2.1
+        libelle: Premier chiffre
+      - expression: 11013774 / 1e6
+        attendu: 11.0
+        libelle: Deuxième chiffre
+      - expression: 13320752 / 1e6
+        attendu: 13.3
+        libelle: Troisième chiffre
+    - type: animation
+      texte: 'Même ville, même année : *combien de fois plus* ?'
+      animation:
+        modele: barre_cachee
+        barres:
+        - valeur: 2.1
+          libelle: Premier chiffre
+        - valeur: 13.3
+          libelle: Troisième chiffre
+        unite: M
+        decimales: 1
+      voix_off: Même institut, même année, même ville. Et pourtant, entre le premier et le dernier, on multiplie par plus de six.
+      verifier:
+      - expression: 13320752 / 2103778
+        attendu: 6.3
+        libelle: Rapport
+    - type: exercice
+      texte: Trois chiffres officiels pour *une seule ville*.
+      questions:
+      - Qui s'est trompé ?
+      pause: 3
+      voix_off: Faites une hypothèse avant la suite. Alors, qui s'est trompé ?
+    - type: texte
+      texte: Démasquer un chiffre en *trois questions*
+      voix_off: Dans l'épisode, vous apprendrez à démasquer n'importe quel chiffre, avec trois questions simples.
     - type: etapes
       texte: Au programme
       disposition: cartes
@@ -85,15 +131,13 @@ editions:
       numero: '1'
       texte: Qu'est-ce qu'une donnée ?
       voix_off: Combien d'habitants vivent à Paris ? Deux virgule un millions, onze millions, ou treize virgule trois millions ?
-    - type: exercice
-      texte: '2,1, 11 ou 13,3 millions : *lequel* est juste ?'
-      etiquette: DÉFI
-      pause: 4
-      voix_off: Choisissez votre réponse avant la suite. Lequel de ces trois chiffres est le bon ?
     - type: titre
       numero: '1.1'
       texte: Une question statistique
       voix_off: 'Pour répondre, commençons par une question plus simple : qu''est-ce qu''une question statistique ?'
+    - type: texte
+      texte: '*Question statistique* : une question dont la réponse repose sur des *données qui varient*'
+      voix_off: 'D''abord, la définition. Une question statistique est une question dont la réponse repose sur des données qui varient d''un individu à l''autre. Concrètement :'
     - type: etapes
       texte: Deux questions, deux natures
       etapes:
@@ -107,6 +151,9 @@ editions:
       numero: '1.2'
       texte: Une donnée est une mesure
       voix_off: 'Deuxième idée : une donnée ne tombe pas du ciel.'
+    - type: texte
+      texte: '*Donnée* : une valeur *observée* ou *mesurée*, selon une *définition* et une *méthode*, à une *date*'
+      voix_off: 'Définition : une donnée est une valeur observée ou mesurée, selon une définition et une méthode, à une date donnée. Plus simplement :'
     - type: etapes
       texte: Derrière chaque donnée
       disposition: cartes
@@ -163,12 +210,12 @@ editions:
       reponse: B est une question statistique
       voix_off: 'La question A n''a qu''une réponse : on la mesure une fois. La question B porte sur des milliers de personnes, et les durées varient de l''une à l''autre. C''est donc B, la question statistique.'
     - type: animation
-      texte: 'Une entreprise de *20 salariés* : combien de temps pour venir ?'
+      texte: '*Actu-Basics Insurance*, 20 salariés : combien de temps pour venir ?'
       animation:
         modele: foule
         n: 20
-      note: Entreprise fictive de 20 salariés.
-      voix_off: Une entreprise fictive de vingt salariés se pose exactement cette question B pour ses salariés. Nous allons la suivre tout l'épisode.
+      note: Actu-Basics Insurance est un assureur fictif.
+      voix_off: Actu-Basics Insurance, un assureur fictif de vingt salariés, se pose exactement cette question B pour ses salariés. Nous allons la suivre tout l'épisode.
     - type: texte
       texte: Un groupe, oui. Mais *lequel* ?
       voix_off: Une question statistique porte sur un groupe. Mais lequel, exactement ?
@@ -184,10 +231,10 @@ editions:
       texte: Les trois briques d'une statistique
       disposition: cartes
       etapes:
-      - '*Population* : l''ensemble que l''on étudie'
-      - '*Individu* : chaque élément que l''on compte'
-      - '*Variable* : ce que l''on mesure sur chacun'
-      voix_off: Il y a trois briques. La population, c'est l'ensemble que l'on étudie. L'individu, qu'on appelle aussi l'unité statistique, c'est chaque élément de cette population. La variable, c'est ce que l'on mesure sur chaque individu.
+      - '*Population* : l''ensemble des éléments sur lesquels porte l''étude'
+      - '*Individu* (unité statistique) : chaque élément de la population'
+      - '*Variable* : une caractéristique observée sur chaque individu, qui peut changer d''un individu à l''autre'
+      voix_off: 'Il y a trois briques, avec leur définition. La population est l''ensemble des éléments sur lesquels porte l''étude. Un individu, qu''on appelle aussi l''unité statistique, est chacun de ces éléments. Une variable est une caractéristique observée sur chaque individu, et qui peut changer d''un individu à l''autre. En plus simple : la population, c''est qui l''on étudie ; l''individu, c''est qui l''on compte ; la variable, c''est ce que l''on mesure sur chacun.'
     - type: etapes
       texte: « Les Français dorment 7 heures »
       etapes:
@@ -196,13 +243,13 @@ editions:
       - 'Variable : durée de sommeil, *déclarée ou mesurée* ?'
       voix_off: 'Appliquons-les à notre titre. La population : de quels Français parle-t-on ? Les adultes, les enfants, tout le monde ? L''individu : ici, une personne. La variable : la durée de sommeil. Mais a-t-elle été déclarée par les personnes, ou mesurée par un appareil ?'
     - type: etapes
-      texte: Dans notre entreprise
+      texte: Chez *Actu-Basics Insurance*
       etapes:
       - 'Population : les *20 salariés*'
       - 'Individu : *un salarié*'
       - 'Variable : son *temps de trajet*, en minutes, déclaré'
-      note: Entreprise fictive.
-      voix_off: 'Dans notre entreprise fictive, c''est plus simple. La population : les vingt salariés de l''entreprise. L''individu : un salarié. La variable : son temps de trajet, en minutes, un jour donné, tel qu''il le déclare.'
+      note: Actu-Basics Insurance est un assureur fictif.
+      voix_off: 'Chez Actu-Basics Insurance, notre assureur fictif, c''est plus simple. La population : les vingt salariés de l''entreprise. L''individu : un salarié. La variable : son temps de trajet, en minutes, un jour donné, tel qu''il le déclare.'
     - type: texte
       texte: Un titre court cache souvent *la population* et *la méthode*
       voix_off: Un titre court cache souvent la population et la méthode. Sans elles, impossible de savoir si deux chiffres sont comparables.
@@ -325,6 +372,12 @@ editions:
       texte: Un nombre n'est pas toujours une quantité
       voix_off: Pour répondre, il faut savoir quel type de variable on manipule.
     - type: etapes
+      texte: Deux familles, *quatre types*
+      etapes:
+      - '*Qualitative* : des catégories ; *nominale* sans ordre, *ordinale* avec un ordre'
+      - '*Quantitative* : des nombres pour calculer ; *discrète* (valeurs isolées), *continue* (tout un intervalle)'
+      voix_off: D'abord les définitions. Une variable est qualitative quand ses valeurs sont des catégories, qu'on appelle des modalités. Elle est nominale si ces catégories n'ont pas d'ordre, ordinale si elles en ont un. Une variable est quantitative quand ses valeurs sont des nombres avec lesquels on peut calculer. Elle est discrète si elle ne prend que des valeurs isolées, qu'on obtient en comptant ; continue si elle peut prendre n'importe quelle valeur d'un intervalle, qu'on obtient en mesurant.
+    - type: etapes
       texte: Quatre types de variables
       disposition: cartes
       etapes:
@@ -332,19 +385,16 @@ editions:
       - '*Ordinale* : un rang, avec un ordre'
       - '*Discrète* : on compte'
       - '*Continue* : on mesure'
-      voix_off: 'Il existe quatre grands types de variables. Une variable nominale est une étiquette, sans ordre : un code postal, une couleur, une nationalité. Une variable ordinale est un rang : une note de satisfaction de un à cinq, une mention à un examen. Une variable discrète se compte : le nombre d''enfants d''une famille. Une variable continue se mesure : une taille, une durée, un poids.'
-    - type: texte
-      texte: Les deux premières sont *qualitatives*, les deux autres *quantitatives*
-      voix_off: 'Les variables nominales et ordinales sont dites qualitatives : elles décrivent une catégorie, même quand on l''écrit avec des chiffres. Les variables discrètes et continues sont quantitatives : elles mesurent une quantité.'
+      voix_off: 'Plus simplement, quatre réflexes. Une variable nominale est une étiquette, sans ordre : un code postal, une couleur, une nationalité. Une variable ordinale est un rang : une note de satisfaction de un à cinq, une mention à un examen. Une variable discrète se compte : le nombre d''enfants d''une famille. Une variable continue se mesure : une taille, une durée, un poids.'
     - type: etapes
-      texte: Le questionnaire de l'entreprise
+      texte: Le questionnaire d'*Actu-Basics Insurance*
       etapes:
       - 'Mode de transport : *nominale*'
       - 'Satisfaction de 1 à 5 : *ordinale*'
       - 'Nombre de correspondances : *discrète*'
       - 'Temps de trajet en minutes : *continue*'
-      note: Entreprise fictive.
-      voix_off: 'Notre entreprise envoie un petit questionnaire. Quatre questions, quatre types. Le mode de transport : une étiquette, variable nominale. La satisfaction du trajet, de un à cinq : un rang, variable ordinale. Le nombre de correspondances : on compte, variable discrète. Le temps de trajet en minutes : on mesure, variable continue.'
+      note: Actu-Basics Insurance est un assureur fictif.
+      voix_off: 'Actu-Basics Insurance envoie un petit questionnaire. Quatre questions, quatre types. Le mode de transport : une étiquette, variable nominale. La satisfaction du trajet, de un à cinq : un rang, variable ordinale. Le nombre de correspondances : on compte, variable discrète. Le temps de trajet en minutes : on mesure, variable continue.'
     - type: correction
       etapes:
       - 'Un code postal est une *étiquette* : variable nominale'
@@ -381,6 +431,23 @@ editions:
       - expression: ((20 + 273.15) / (10 + 273.15) - 1) * 100
         attendu: 3.5
         libelle: Écart en %
+    - type: animation
+      texte: 10 °C et 20 °C, *en kelvins*
+      animation:
+        modele: barre_cachee
+        unite: K
+        decimales: 2
+        barres:
+        - valeur: 283.15
+          libelle: 10 °C
+        - valeur: 293.15
+          libelle: 20 °C
+      univers: immersif
+      voix_off: 'Dessinons-les sur une échelle dont le zéro est vraiment nul. Deux barres presque de même hauteur : vingt degrés, ce n''est pas le double de dix.'
+      verifier:
+      - expression: 293.15 / 283.15
+        attendu: 1.035
+        libelle: Rapport en kelvins
     - type: texte
       texte: 'Une note de *1 à 5* : la moyenne suppose des écarts égaux, *dites-le*'
       voix_off: Et les notes de satisfaction de un à cinq ? On calcule souvent leur moyenne. Mais c'est supposer que l'écart entre un et deux vaut l'écart entre quatre et cinq, ce que rien ne garantit. Si on le fait, il faut le dire, ou donner plutôt la part de chaque note.
@@ -412,11 +479,11 @@ editions:
       texte: Les quatre grandes sources
       disposition: cartes
       etapes:
-      - '*Recensement* : tout le monde'
-      - '*Sondage* : un échantillon'
-      - '*Fichiers* : enregistrer pour gérer'
-      - '*Capteurs* : garder des traces'
-      voix_off: 'Le recensement interroge toute la population. L''enquête par sondage interroge seulement un échantillon, choisi pour la représenter. Le fichier administratif enregistre des personnes pour gérer un service : les impôts, l''état civil, les inscriptions. Enfin, les capteurs et les plateformes gardent des traces : passages de voitures, achats, connexions.'
+      - '*Recensement* : observation de *tous* les individus de la population'
+      - '*Sondage* : observation d''un *échantillon*, une partie de la population'
+      - '*Fichier administratif* : enregistrement tenu pour *gérer* un service'
+      - '*Capteurs, plateformes* : des *traces* enregistrées automatiquement'
+      voix_off: 'Les définitions d''abord. Un recensement observe tous les individus de la population. Une enquête par sondage n''en observe qu''une partie, l''échantillon, choisie pour représenter l''ensemble. Un fichier administratif enregistre des personnes pour gérer un service : les impôts, l''état civil, les inscriptions. Enfin, les capteurs et les plateformes enregistrent automatiquement des traces : passages de voitures, achats, connexions. En clair : tout le monde, une partie, un registre, des traces.'
     - type: etapes
       texte: Une force, une limite
       etapes:
@@ -451,6 +518,19 @@ editions:
       - expression: 2677 / 1000
         attendu: 2.7
         libelle: Chômeurs au sens du BIT, en millions
+    - type: animation
+      texte: Deux définitions, *deux barres*
+      animation:
+        modele: barre_cachee
+        unite: M
+        decimales: 1
+        barres:
+        - valeur: 2.7
+          libelle: Chômeurs BIT, Insee
+        - valeur: 3.3
+          libelle: Inscrits cat. A, France Travail
+      note: Insee, enquête Emploi ; France Travail, catégorie A ; 2e trimestre 2026.
+      voix_off: 'Mettons les deux chiffres côte à côte : deux virgule sept millions de chômeurs au sens du BIT, trois virgule trois millions d''inscrits en catégorie A. Deux barres différentes, et aucune ne se trompe.'
     - type: texte
       texte: Un inscrit n'est pas forcément *chômeur au sens du BIT*, et inversement
       note: 'Insee : 3,3 millions d''inscrits à France Travail en catégorie A au 2e trimestre 2026 (France hors Mayotte).'
@@ -470,13 +550,13 @@ editions:
       voix_off: 'Les naissances viennent d''un fichier administratif, l''état civil : chaque naissance est déclarée à la mairie. La confiance dans les scientifiques vient d''un sondage : on ne peut pas interroger tout le monde, d''où une marge d''erreur. Le trafic vient de capteurs posés sur la route : il ne compte que les endroits équipés.'
     - type: texte
       texte: '20 salariés : on peut *tous* les interroger'
-      note: Entreprise fictive.
-      voix_off: 'Et notre entreprise ? Avec vingt salariés, on peut tous les interroger : c''est un recensement de l''entreprise. Une entreprise de vingt mille salariés n''interrogerait qu''un échantillon.'
+      note: Actu-Basics Insurance est un assureur fictif.
+      voix_off: 'Et Actu-Basics Insurance ? Avec vingt salariés, on peut tous les interroger : c''est un recensement de l''entreprise. Une entreprise de vingt mille salariés n''interrogerait qu''un échantillon.'
     - type: titre
       texte: 'Laboratoire : tout le monde ou un échantillon'
       numero: '4.3'
       univers: immersif
-      voix_off: Deuxième laboratoire. Comparons la réponse des vingt salariés à celle de cinq salariés tirés au hasard.
+      voix_off: Deuxième laboratoire. Chez Actu-Basics Insurance, comparons la réponse des vingt salariés à celle de cinq salariés tirés au hasard.
     - type: animation
       texte: 'Les *20 salariés* : 10 sous 20 minutes, *50 %*'
       univers: immersif
@@ -623,12 +703,58 @@ editions:
     - numbers
     scenes:
     - type: accroche
-      texte: 'Paris: *2.1*, *11* or *13.3 million* people? Unemployed: *2.7* or *3.3 million*? *All correct.*'
-      note: 'Insee: 2023 census; Labour Force Survey and France Travail, Q2 2026.'
-      voix_off: How many people live in Paris? Two point one million. Or eleven million. Or thirteen point three million. How many people are unemployed in France? Two point seven million. Or three point three million. All five figures are correct. So how do you know which one to believe?
+      texte: How many people live in *Paris*?
+      voix_off: Paris. How many people live there?
     - type: accueil
       texte: Hi, and *welcome*!
-      voix_off: Hi, and welcome! Thanks for being here. We quote numbers every day, in the news, at work, at home. In this episode, we learn to ask a number the right questions, before we even calculate anything.
+      voix_off: Hi, and welcome! Thanks for being here. Let's start with a puzzle.
+    - type: animation
+      texte: One institute, *three* official answers
+      animation:
+        modele: mystere
+        cartes:
+        - valeur: 2.1 M
+          libelle: Insee 2023
+        - valeur: 11 M
+          libelle: Insee 2023
+        - valeur: 13.3 M
+          libelle: Insee 2023
+      voix_off: Insee, the French statistics office, publishes three answers. Two point one million. Eleven million. Thirteen point three million.
+      verifier:
+      - expression: 2103778 / 1e6
+        attendu: 2.1
+        libelle: First number
+      - expression: 11013774 / 1e6
+        attendu: 11.0
+        libelle: Second number
+      - expression: 13320752 / 1e6
+        attendu: 13.3
+        libelle: Third number
+    - type: animation
+      texte: 'Same city, same year: *how many times more*?'
+      animation:
+        modele: barre_cachee
+        barres:
+        - valeur: 2.1
+          libelle: First number
+        - valeur: 13.3
+          libelle: Third number
+        unite: M
+        decimales: 1
+      voix_off: Same institute, same year, same city. And yet, from the first to the last, it's multiplied by more than six.
+      verifier:
+      - expression: 13320752 / 2103778
+        attendu: 6.3
+        libelle: Ratio
+    - type: exercice
+      texte: Three official numbers for *one city*.
+      questions:
+      - Who got it wrong?
+      pause: 3
+      voix_off: Make a guess before we go on. So, who got it wrong?
+    - type: texte
+      texte: See through any number with *three questions*
+      voix_off: In the episode, you'll learn to see through any number, with three simple questions.
     - type: etapes
       texte: Coming up
       disposition: cartes
@@ -642,15 +768,13 @@ editions:
       numero: '1'
       texte: What counts as data?
       voix_off: How many people live in Paris? Two point one million, eleven million, or thirteen point three million?
-    - type: exercice
-      texte: '2.1, 11 or 13.3 million: *which one* is right?'
-      etiquette: CHALLENGE
-      pause: 4
-      voix_off: Pick your answer before we go on. Which of these three figures is the right one?
     - type: titre
       numero: '1.1'
       texte: A statistical question
       voix_off: 'To answer, let''s start with a simpler question: what is a statistical question?'
+    - type: texte
+      texte: '*Statistical question*: a question whose answer relies on *data that vary*'
+      voix_off: 'First, the definition. A statistical question is a question whose answer relies on data that vary from one individual to another. In practice:'
     - type: etapes
       texte: Two questions, two kinds
       etapes:
@@ -664,6 +788,9 @@ editions:
       numero: '1.2'
       texte: Data are measurements
       voix_off: 'Second idea: data don''t fall from the sky.'
+    - type: texte
+      texte: '*Data point*: a value *observed* or *measured*, under a *definition* and a *method*, at a *date*'
+      voix_off: 'Definition: a data point is a value observed or measured, under a definition and a method, at a given date. Put simply:'
     - type: etapes
       texte: Behind every data point
       disposition: cartes
@@ -720,12 +847,12 @@ editions:
       reponse: B is a statistical question
       voix_off: 'Question A has only one answer: you measure it once. Question B is about thousands of people, and the times vary from one to the next. So B is the statistical question.'
     - type: animation
-      texte: 'A company of *20 employees*: how long to get to work?'
+      texte: '*Actu-Basics Insurance*, 20 employees: how long to get to work?'
       animation:
         modele: foule
         n: 20
-      note: Fictional company of 20 employees.
-      voix_off: A fictional company of twenty employees is asking exactly question B about its staff. We'll follow it through the whole episode.
+      note: Actu-Basics Insurance is a fictional insurer.
+      voix_off: Actu-Basics Insurance, a fictional insurer with twenty employees, is asking exactly question B about its staff. We'll follow it through the whole episode.
     - type: texte
       texte: A group, yes. But *which one*?
       voix_off: A statistical question is about a group. But which group, exactly?
@@ -741,10 +868,10 @@ editions:
       texte: The three building blocks of a statistic
       disposition: cartes
       etapes:
-      - '*Population*: the whole group being studied'
-      - '*Unit*: each element being counted'
-      - '*Variable*: what is measured on each one'
-      voix_off: There are three building blocks. The population is the whole group being studied. The unit, also called the statistical unit, is each element of that population. The variable is what is measured on each unit.
+      - '*Population*: the set of elements the study is about'
+      - '*Unit* (statistical unit): each element of the population'
+      - '*Variable*: a characteristic observed on each unit, which can differ from one unit to another'
+      voix_off: 'There are three building blocks, each with its definition. The population is the set of elements the study is about. A unit, also called a statistical unit, is each of those elements. A variable is a characteristic observed on each unit, which can differ from one unit to another. Put simply: the population is who you study; the unit is who you count; the variable is what you measure on each one.'
     - type: etapes
       texte: '"People in France sleep 7 hours"'
       etapes:
@@ -753,13 +880,13 @@ editions:
       - 'Variable: sleep time, *reported or measured*?'
       voix_off: 'Let''s apply them to our headline. The population: which people are we talking about? Adults, children, everyone? The unit: here, one person. The variable: sleep time. But was it reported by the people themselves, or measured by a device?'
     - type: etapes
-      texte: In our company
+      texte: At *Actu-Basics Insurance*
       etapes:
       - 'Population: the *20 employees*'
       - 'Unit: *one employee*'
       - 'Variable: their *commuting time*, in minutes, as reported'
-      note: Fictional company.
-      voix_off: 'In our fictional company, it''s simpler. The population: the company''s twenty employees. The unit: one employee. The variable: their commuting time, in minutes, on a given day, as they report it.'
+      note: Actu-Basics Insurance is a fictional insurer.
+      voix_off: 'At Actu-Basics Insurance, our fictional insurer, it''s simpler. The population: the company''s twenty employees. The unit: one employee. The variable: their commuting time, in minutes, on a given day, as they report it.'
     - type: texte
       texte: A short headline often hides *the population* and *the method*
       voix_off: A short headline often hides the population and the method. Without them, there's no way to know whether two figures can be compared.
@@ -882,6 +1009,12 @@ editions:
       texte: A number isn't always a quantity
       voix_off: To answer, you need to know what type of variable you're dealing with.
     - type: etapes
+      texte: Two families, *four types*
+      etapes:
+      - '*Categorical*: categories; *nominal* with no order, *ordinal* with an order'
+      - '*Numerical*: numbers you calculate with; *discrete* (separate values), *continuous* (a whole interval)'
+      voix_off: First, the definitions. A variable is categorical when its values are categories, called levels. It is nominal if those categories have no order, ordinal if they do. A variable is numerical when its values are numbers you can calculate with. It is discrete if it only takes separate values, which you get by counting; continuous if it can take any value in an interval, which you get by measuring.
+    - type: etapes
       texte: Four types of variables
       disposition: cartes
       etapes:
@@ -889,19 +1022,16 @@ editions:
       - '*Ordinal*: a rank, with an order'
       - '*Discrete*: you count'
       - '*Continuous*: you measure'
-      voix_off: 'There are four main types of variables. A nominal variable is a label, with no order: a postcode, a colour, a nationality. An ordinal variable is a rank: a satisfaction score from one to five, an exam grade. A discrete variable is counted: the number of children in a family. A continuous variable is measured: a height, a duration, a weight.'
-    - type: texte
-      texte: The first two are *categorical*, the other two *numerical*
-      voix_off: 'Nominal and ordinal variables are called categorical: they describe a category, even when it''s written with digits. Discrete and continuous variables are numerical: they measure a quantity.'
+      voix_off: 'Put simply, four reflexes. A nominal variable is a label, with no order: a postcode, a colour, a nationality. An ordinal variable is a rank: a satisfaction score from one to five, an exam grade. A discrete variable is counted: the number of children in a family. A continuous variable is measured: a height, a duration, a weight.'
     - type: etapes
-      texte: The company's questionnaire
+      texte: '*Actu-Basics Insurance*''s questionnaire'
       etapes:
       - 'Mode of transport: *nominal*'
       - 'Satisfaction from 1 to 5: *ordinal*'
       - 'Number of changes: *discrete*'
       - 'Travel time in minutes: *continuous*'
-      note: Fictional company.
-      voix_off: 'Our company sends out a short questionnaire. Four questions, four types. The mode of transport: a label, a nominal variable. Satisfaction with the trip, from one to five: a rank, an ordinal variable. The number of changes: we count, a discrete variable. The travel time in minutes: we measure, a continuous variable.'
+      note: Actu-Basics Insurance is a fictional insurer.
+      voix_off: 'Actu-Basics Insurance sends out a short questionnaire. Four questions, four types. The mode of transport: a label, a nominal variable. Satisfaction with the trip, from one to five: a rank, an ordinal variable. The number of changes: we count, a discrete variable. The travel time in minutes: we measure, a continuous variable.'
     - type: correction
       etapes:
       - 'A postcode is a *label*: a nominal variable'
@@ -938,6 +1068,23 @@ editions:
       - expression: ((20 + 273.15) / (10 + 273.15) - 1) * 100
         attendu: 3.5
         libelle: Difference in %
+    - type: animation
+      texte: 10 °C and 20 °C, *in kelvins*
+      animation:
+        modele: barre_cachee
+        unite: K
+        decimales: 2
+        barres:
+        - valeur: 283.15
+          libelle: 10 °C
+        - valeur: 293.15
+          libelle: 20 °C
+      univers: immersif
+      voix_off: 'Let''s draw them on a scale whose zero really means nothing. Two bars almost the same height: twenty degrees isn''t double ten.'
+      verifier:
+      - expression: 293.15 / 283.15
+        attendu: 1.035
+        libelle: Rapport en kelvins
     - type: texte
       texte: 'A score from *1 to 5*: averaging assumes equal gaps, *say so*'
       voix_off: What about satisfaction scores from one to five? People often average them. But that assumes the gap between one and two is the same as the gap between four and five, which nothing guarantees. If you do it, say so, or give the share of each score instead.
@@ -969,11 +1116,11 @@ editions:
       texte: The four main sources
       disposition: cartes
       etapes:
-      - '*Census*: ask everyone'
-      - '*Survey*: ask a sample'
-      - '*Administrative records*: record to manage'
-      - '*Sensors and platforms*: keep traces'
-      voix_off: 'A census asks the whole population. A sample survey asks only a sample, chosen to represent it. Administrative records register people in order to run a service: taxes, births and deaths, registrations. Finally, sensors and platforms keep traces: cars going by, purchases, log-ins.'
+      - '*Census*: observing *every* unit in the population'
+      - '*Survey*: observing a *sample*, part of the population'
+      - '*Administrative records*: a register kept to *run* a service'
+      - '*Sensors, platforms*: *traces* recorded automatically'
+      voix_off: 'Definitions first. A census observes every unit in the population. A survey observes only part of it, the sample, chosen to represent the whole. Administrative records register people in order to run a service: taxes, births and deaths, sign-ups. Finally, sensors and platforms automatically record traces: passing cars, purchases, log-ins. In plain words: everyone, a part, a register, traces.'
     - type: etapes
       texte: One strength, one limitation
       etapes:
@@ -1008,6 +1155,19 @@ editions:
       - expression: 2677 / 1000
         attendu: 2.7
         libelle: ILO unemployed, millions
+    - type: animation
+      texte: Two definitions, *two bars*
+      animation:
+        modele: barre_cachee
+        unite: M
+        decimales: 1
+        barres:
+        - valeur: 2.7
+          libelle: ILO unemployed, Insee
+        - valeur: 3.3
+          libelle: Registered cat. A, France Travail
+      note: Insee, Labour Force Survey; France Travail, category A; Q2 2026.
+      voix_off: 'Let''s put the two numbers side by side: two point seven million unemployed under the ILO definition, three point three million registered in category A. Two different bars, and neither is wrong.'
     - type: texte
       texte: A registered jobseeker isn't always *ILO-unemployed*, and vice versa
       note: 'Insee: 3.3 million people registered with France Travail in category A, Q2 2026 (France excluding Mayotte).'
@@ -1027,13 +1187,13 @@ editions:
       voix_off: 'Births come from administrative records, the civil register: every birth is declared at the town hall. Trust in scientists comes from a survey: you can''t ask everyone, hence a margin of error. Traffic comes from sensors on the road: it only counts the places that are equipped.'
     - type: texte
       texte: '20 employees: we can ask *all* of them'
-      note: Fictional company.
-      voix_off: 'And our company? With twenty employees, we can ask every one of them: that''s a census of the company. A company of twenty thousand would only ask a sample.'
+      note: Actu-Basics Insurance is a fictional insurer.
+      voix_off: 'And Actu-Basics Insurance? With twenty employees, we can ask every one of them: that''s a census of the company. A company of twenty thousand would only ask a sample.'
     - type: titre
       texte: 'Lab: everyone or a sample'
       numero: '4.3'
       univers: immersif
-      voix_off: Second lab. Let's compare the answer from all twenty employees with the answer from five drawn at random.
+      voix_off: Second lab. At Actu-Basics Insurance, let's compare the answer from all twenty employees with the answer from five drawn at random.
     - type: animation
       texte: 'All *20 employees*: 10 under 20 minutes, *50%*'
       univers: immersif
