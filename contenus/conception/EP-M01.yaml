@@ -1,0 +1,245 @@
+# Fiche de conception d'ÉPISODE LONG, programme 1.13. Modèles : contenus/conception/EP-S2A.yaml (pilote) et
+# EP-S1A.yaml. Écrite par Claude le 2026-11-29, après la démo qualité validée par JG le 28/11/2026 (ouverture en
+# énigme, cartes mystère, barre cachée, voix Chatterbox en français, af_heart en anglais).
+# EP-M01 ouvre la playlist Statistiques : c'est la boîte à outils de calcul dont tout le niveau 1 a besoin.
+# Chapitres 1 à 3 : fiches de production M0.01 à M0.03 validées par JG le 08/11/2026, reprises telles quelles sauf
+# « changements ». Chapitre 4 (M1.01, notation Σ) : NOUVEAU, rédigé ici, à valider par JG avec le reste.
+# Aucun chiffre extérieur : tout est fictif et annoncé comme tel.
+id_programme: EP-M01
+statut: revue_claude            # à valider par JG avant l'assemblage de la fiche de production
+contient: [M0.01, M0.02, M0.03, M1.01]
+fiches_chapitres:
+  M0.01: contenus/fiches/2026-11-n1-m0-01-fractions-ratios-regle-de-trois.yaml        # validée 08/11
+  M0.02: contenus/fiches/2026-11-n1-m0-02-ordres-de-grandeur-notation-scientifique.yaml   # validée 08/11
+  M0.03: contenus/fiches/2026-11-n1-m0-03-lire-un-graphique-et-un-repere.yaml          # validée 08/11
+  M1.01: "nouveau chapitre, rédigé dans « deroule_episode » ci-dessous"
+fiche_production: "à créer après validation : contenus/fiches/2026-12-ep-m01-calculer-de-tete.yaml"
+
+titres:
+  fr: "Calculer de tête : fractions, puissances de 10, graphiques et Σ"
+  en: "Mental math for data: fractions, powers of 10, charts and Σ"
+  youtube_fr: "« 1 pour 3 », ce n'est pas 33 % : 4 outils pour lire les chiffres"
+  youtube_en: "\"1 in 3\" isn't 33%: 4 tools to read any number"
+question_centrale:
+  fr: "Quels calculs faut-il savoir faire de tête pour ne pas se faire avoir par un chiffre ?"
+  en: "Which calculations do you need in your head so a number can't fool you?"
+
+position: {pilier: boite_a_outils, niveau: 1, module: M0, rang_dans_module: 1}
+
+public:
+  prerequis: []                 # premier épisode de la playlist
+  niveau_maths: M0
+  rappel_conseille: []
+  notions_utilisees:
+    - {notion: "Les quatre opérations, les nombres décimaux", episode: "", rappel: "Supposées connues ; chaque calcul est posé à l'écran, étape par étape"}
+    - {notion: "Moyenne : total divisé par le nombre", episode: EP-S2A, rappel: "Dite une fois au chapitre 4, comme exemple de formule en Σ ; approfondie en EP-S2A"}
+    # Enseignées DANS l'épisode et réutilisées ensuite : fraction, décimal, pourcentage, ratio, règle de trois (ch. 1) ;
+    # puissances de 10, notation scientifique, ordre de grandeur, faux ami « billion » (ch. 2) ; axes, coordonnées,
+    # pas d'une graduation, origine de l'axe (ch. 3) ; variable, indice, Σ (ch. 4). EP-S1A s'en sert dès son ouverture.
+
+objectifs:
+  fr:
+    - "Passer d'une fraction à un décimal puis à un pourcentage, sans calculatrice"
+    - "Distinguer un ratio (partie contre partie) d'une fraction (partie sur total), et appliquer la règle de trois seulement si c'est proportionnel"
+    - "Écrire un grand nombre en notation scientifique et comparer deux grandeurs par leur ordre de grandeur"
+    - "Lire un point d'un graphique et le pas d'une graduation, en vérifiant où commence l'axe"
+    - "Lire et développer une somme écrite avec Σ et des indices"
+  en:
+    - "Go from a fraction to a decimal to a percentage, without a calculator"
+    - "Tell a ratio (part to part) from a fraction (part of the whole), and use the rule of three only when things are proportional"
+    - "Write a large number in scientific notation and compare two quantities by their order of magnitude"
+    - "Read a point on a chart and the step of a scale, checking where the axis starts"
+    - "Read and expand a sum written with Σ and subscripts"
+
+intuition: "Quatre réflexes suffisent : une part se lit sur le total, une puissance de dix vaut mille fois la précédente tous les trois crans, un point se lit sur ses deux axes, et Σ veut juste dire « additionnez »."
+exemple_fil_rouge: >-
+  Actu-Basics Insurance, assureur fictif (toujours annoncé comme fictif, décision de JG du 28/11/2026).
+  Il apparaît au chapitre 1 (son équipe de douze personnes, dont trois viennent à vélo), revient au chapitre 4
+  (quatre dossiers de sinistre, additionnés avec Σ) et porte l'exercice de synthèse (ses dossiers, son budget, son
+  graphique mensuel, ses frais). Les exemples validés qui ne le concernent pas (recette, budgets fictifs, plante)
+  sont gardés : ils sont validés et parlent à tout le monde.
+exemple_reel: null
+
+# ------------------------------------------------------------------ données de l'épisode
+donnees_ou_simulation:
+  type: donnees_synthetiques
+  raison_du_choix: "Des nombres ronds et fictifs, pour que chaque calcul se fasse de tête, sous les yeux du spectateur."
+  donnees:
+    equipe: {total: 12, velo: 3, autrement: 9}                          # chapitre 1 (validé)
+    recette: {personnes: 4, farine_g: 300, prechauffage_min: 10}        # chapitre 1 et laboratoire 1 (validé)
+    sinistres_ch4_eur: [1200, 800, 2500, 500]                           # chapitre 4 (nouveau)
+    lab2_dossiers_par_mois: {janvier: 10, fevrier: 12, axe_tronque_depart: 9}
+    synthese: {dossiers: 72, velo: 18, budget_eur: 4800000, grand_groupe_eur: 6000000000,
+               axe: {de: 0, a: 200, intervalles: 4}, frais_eur: [200, 350, 450]}
+  source: {organisme: "", url: "", licence: "", population: "Fictive", variables: "effectifs, euros, mois", periode: "", limites: "Ne représente aucune entreprise réelle"}
+  parametres_simulation: "Aucun hasard."
+
+provenance:
+  - chiffre: "Toutes les valeurs de l'épisode"
+    support: ecran_et_voix
+    nature: parametre_simulation
+    calcul: {entrees: "Valeurs fictives (chapitres 1 à 3 repris des fiches validées ; chapitre 4, laboratoire 2 et synthèse choisis par Claude)", formule: "", transformations: ""}
+    definition: "Données construites pour l'épisode"
+    unite: "personnes ; grammes ; minutes ; euros ; dossiers"
+    population: "Fictive"
+    periode: ""
+    couverture: ""
+    revisions: ""
+    source_primaire: {organisme: "", url: "", consulte_le: ""}
+    incertitude: "Aucune : exemple construit"
+    comparabilite: "Ne représente aucune entreprise réelle"
+
+affirmations_qualitatives:
+  - {affirmation: "En anglais, « billion » veut dire milliard ; en français, un billion vaut mille milliards", statut: sourcee, source: "Chapitre M0.02 validé (08/11/2026)", verification: "Échelle longue (français) et échelle courte (anglais)"}
+  - {affirmation: "Un axe qui ne part pas de zéro peut faire paraître un petit écart énorme", statut: sourcee, source: "Chapitre M0.03 validé ; calcul exact au laboratoire 2", verification: "Recalculé par le moteur (bloc verifier)"}
+
+hypotheses_et_limites:
+  - {hypothese: "Les situations du chapitre 1 et du laboratoire 1 sont proportionnelles (farine) ou non (préchauffage)", intuition: "Deux fois plus de convives, deux fois plus de farine ; le four, lui, chauffe pareil", testable: "", non_testable: "", diagnostic: "", si_elle_echoue: "Ne pas appliquer la règle de trois"}
+
+reproductibilite: "Toutes les valeurs sont à l'écran ; tous les calculs sont recalculés par le moteur."
+
+# ------------------------------------------------------------------ déroulé de l'épisode
+deroule_episode:
+  - bloc: ouverture
+    duree_s: 30
+    modele: "Énigme sur le modèle de la démo validée : accroche plein écran en univers sombre, puis cartes mystère"
+    fr: "Trois chiffres. Trois pièges. Dans une équipe, il y a un cycliste pour trois collègues. Ça fait trente-trois pour cent de cyclistes ? Un journal anglais parle d'un budget de « three billion ». Trois billions ? Et sur ce graphique, une barre est trois fois plus haute que l'autre. Trois fois plus de dossiers ? Les trois fois, la réponse est non."
+    en: "Three numbers. Three traps. In a team, there's one cyclist for every three colleagues. So thirty-three percent are cyclists? A French paper reports a budget of « trois billions ». So, three billion? And on this chart, one bar is three times taller than the other. Three times as many claims? All three times, the answer is no."
+    ecran: "Accroche « Trois chiffres, *trois pièges* » ; trois cartes mystère qui se retournent : « 1 pour 3 = 33 % ? », « 3 billion = 3 billions ? » (EN : « trois billions = 3 billion ? »), « 3 × plus haute = 3 × plus ? » ; un « NON » sur chacune à la fin"
+  - bloc: accueil
+    duree_s: 15
+    fr: "Bonjour, et bienvenue ! Merci d'être là. Avant de lire des statistiques, il faut quelques outils de calcul, à faire de tête. Dans cet épisode, on en voit quatre, et on déjoue les trois pièges."
+    en: "Hi, and welcome! Thanks for being here. Before reading statistics, you need a few calculation tools you can do in your head. In this episode we cover four of them, and we defuse all three traps."
+  - bloc: plan
+    duree_s: 12
+    fr: "Quatre outils : les fractions et les pourcentages ; les puissances de dix ; la lecture d'un graphique ; et le symbole sigma. Avec deux laboratoires et un exercice de synthèse corrigé."
+    en: "Four tools: fractions and percentages; powers of ten; reading a chart; and the sigma symbol. With two labs and a worked summary exercise."
+  - bloc: chapitre
+    id: M0.01
+    titre: {fr: "1. Fractions, ratios et règle de trois", en: "1. Fractions, ratios and the rule of three"}
+    duree_min: [3, 4]
+    changements: "L'accroche « 3 sur 12 » devient le titre numéroté (l'ouverture a déjà posé le piège). L'équipe de douze devient celle d'Actu-Basics Insurance, dite fictive à sa première mention : « Chez Actu-Basics Insurance, un assureur fictif, l'équipe compte douze personnes ; trois viennent à vélo. » Le défi 20, 25 ou 30 % est conservé. Au titre 3 (ratio ou fraction), la voix revient à l'ouverture : « Un cycliste pour trois collègues, ce n'est pas trente-trois pour cent, c'est vingt-cinq : premier piège déjoué. » La recette et l'exercice validé (6 sur 40) sont conservés ; le rappel final passe dans la synthèse."
+    transition: {fr: "La règle de trois ne marche que si tout est proportionnel. Vérifions-le en direct.", en: "The rule of three only works when everything is proportional. Let's check that live."}
+  - bloc: laboratoire
+    id: LAB-1
+    statut_realisation: {storyboard: fait, calcul_teste: a_faire, interface_site: a_faire, animation_video: a_faire, livre: non}
+    titre: {fr: "Laboratoire : proportionnel ou pas ?", en: "Lab: proportional or not?"}
+    duree_s: 40
+    deroulement_fr: "La recette du chapitre. Un curseur fait passer le nombre de convives de 2 à 12. Deux compteurs : la farine, et le temps de préchauffage du four. À 2 convives, 150 grammes ; à 4, 300 ; à 6, 450 ; à 12, 900 : la farine suit, toujours 75 grammes par personne. Le préchauffage, lui, reste à 10 minutes, quel que soit le nombre de convives. Avant d'appliquer la règle de trois, demandez-vous : si je double l'un, l'autre double-t-il ?"
+    deroulement_en: "The recipe from the chapter. A slider moves the number of guests from 2 to 12. Two counters: the flour, and the oven's preheating time. At 2 guests, 150 grams; at 4, 300; at 6, 450; at 12, 900: the flour keeps pace, always 75 grams per person. The preheating stays at 10 minutes, however many guests there are. Before using the rule of three, ask yourself: if I double one, does the other double?"
+    site: "Le curseur et les deux compteurs, recalculés à chaque position."
+    moteur: "Modèle « curseur » d'EP-S2A avec deux compteurs ; à défaut, deux scènes « chiffre » enchaînées."
+  - bloc: chapitre
+    id: M0.02
+    titre: {fr: "2. Ordres de grandeur et notation scientifique", en: "2. Orders of magnitude and scientific notation"}
+    duree_min: [3, 4]
+    changements: "L'accroche (un million de secondes) devient le titre numéroté ; le défi 12 jours, 3 ans ou 32 ans est conservé et posé en cartes mystère, comme dans la démo. Les deux budgets fictifs sont conservés. La scène du faux ami « billion » revient explicitement à l'ouverture : « Le journal anglais parlait donc de trois milliards : deuxième piège déjoué. » Exercice validé conservé (52 millions)."
+    transition: {fr: "Les grands nombres, on les voit souvent sur des graphiques. Encore faut-il savoir les lire.", en: "Big numbers often show up on charts. You still need to know how to read them."}
+  - bloc: chapitre
+    id: M0.03
+    titre: {fr: "3. Lire un graphique et un repère", en: "3. Reading a chart and its axes"}
+    duree_min: [2, 3]
+    changements: "L'accroche devient le titre numéroté. La plante et l'exercice validé (axe de 0 à 50, 10 intervalles) sont conservés. La scène « regardez où commence l'axe » annonce le laboratoire 2 au lieu de renvoyer à une leçon future."
+    transition: {fr: "Où commence l'axe ? Regardons ce que ça change, avec les mêmes chiffres.", en: "Where does the axis start? Let's see what that changes, with the same numbers."}
+  - bloc: laboratoire
+    id: LAB-2
+    statut_realisation: {storyboard: fait, calcul_teste: a_faire, interface_site: a_faire, animation_video: a_faire, livre: non}
+    titre: {fr: "Laboratoire : où commence l'axe ?", en: "Lab: where does the axis start?"}
+    duree_s: 45
+    deroulement_fr: "Actu-Basics Insurance a reçu 10 dossiers en janvier et 12 en février. Premier graphique, axe à partir de zéro : deux barres presque égales, 12 divisé par 10, février a 1,2 fois plus de dossiers, vingt pour cent de plus. Puis on coupe l'axe : il commence à 9. Les mêmes barres mesurent maintenant 1 et 3 : février paraît trois fois plus haut. Les chiffres n'ont pas bougé, seul l'axe a changé. Troisième piège déjoué : avant de comparer des hauteurs, lisez où commence l'axe."
+    deroulement_en: "Actu-Basics Insurance received 10 claims in January and 12 in February. First chart, axis from zero: two bars almost the same, 12 divided by 10, February has 1.2 times as many claims, twenty percent more. Then we cut the axis: it starts at 9. The same bars now measure 1 and 3: February looks three times as tall. The numbers haven't moved, only the axis has. Third trap defused: before comparing heights, check where the axis starts."
+    site: "Un curseur règle le départ de l'axe, de 0 à 9 ; le rapport des hauteurs à l'écran et le vrai rapport (1,2) sont affichés côte à côte."
+    moteur: "Modèle « barre_cachee » (démo validée) en deux temps : axe à zéro, puis axe tronqué à 9."
+  - bloc: chapitre
+    id: M1.01
+    nouveau: true
+    titre: {fr: "4. Lire une formule : indices et Σ", en: "4. Reading a formula: subscripts and Σ"}
+    duree_min: [3, 4]
+    scenes_proposees:
+      - {type: titre, fr: "Lire une formule : *indices* et *Σ*", voix_fr: "Dernier outil : lire une formule. Bonne nouvelle, il n'y a qu'un symbole à apprendre.", voix_en: "Last tool: reading a formula. Good news: there's only one symbol to learn."}
+      - {type: etapes, fr: "Quatre dossiers de sinistre chez *Actu-Basics Insurance*", etapes_fr: ["x₁ = 1 200 €", "x₂ = 800 €", "x₃ = 2 500 €", "x₄ = 500 €"], voix_fr: "Notre assureur fictif a reçu quatre dossiers de sinistre. Plutôt que de leur donner un nom, on les numérote : x un, x deux, x trois, x quatre. Le petit chiffre en bas, c'est l'indice : il dit de quel dossier on parle. x trois, c'est le troisième dossier, deux mille cinq cents euros.", voix_en: "Our fictional insurer has received four claims. Rather than naming them, we number them: x one, x two, x three, x four. The small number at the bottom is the subscript: it tells you which claim we mean. x three is the third claim, two thousand five hundred euros."}
+      - {type: formule, fr: "Σ veut dire *« additionnez »*", formule: '\sum_{i=1}^{4} x_i = x_1 + x_2 + x_3 + x_4', voix_fr: "Pour écrire le total, on utilise la lettre grecque sigma, un grand S, comme somme. Sous le sigma, i égale un : on commence au premier dossier. Au-dessus, quatre : on s'arrête au quatrième. Et on additionne tous les x indice i entre les deux. On lit : somme, pour i allant de un à quatre, de x indice i.", voix_en: "To write the total, we use the Greek letter sigma, a capital S, for sum. Under the sigma, i equals one: we start at the first claim. Above it, four: we stop at the fourth. And we add up every x sub i in between. We read it: the sum, for i from one to four, of x sub i."}
+      - {type: chiffre, valeur: 5000, suffixe: " €", fr: "au total pour les *quatre dossiers*", voix_fr: "Développons : mille deux cents, plus huit cents, plus deux mille cinq cents, plus cinq cents. Total : cinq mille euros.", voix_en: "Let's expand: one thousand two hundred, plus eight hundred, plus two thousand five hundred, plus five hundred. Total: five thousand euros."}
+      - {type: formule, fr: "La moyenne, écrite avec *Σ*", formule: '\bar{x} = \dfrac{1}{n}\sum_{i=1}^{n} x_i = \dfrac{5\,000}{4} = 1\,250', voix_fr: "Vous verrez souvent cette formule. Elle dit simplement : additionnez tous les dossiers, puis divisez par leur nombre, n. Ici, cinq mille divisé par quatre : mille deux cent cinquante euros par dossier en moyenne. C'est la moyenne, que nous détaillerons dans un prochain épisode.", voix_en: "You'll see this formula a lot. It simply says: add up all the claims, then divide by how many there are, n. Here, five thousand divided by four: one thousand two hundred and fifty euros per claim on average. That's the mean, which we'll cover in detail in a later episode."}
+      - {type: texte, fr: "Lisez *les bornes* : où Σ commence, où il s'arrête", voix_fr: "Un piège : les bornes. Si sous le sigma on lit i égale deux, on commence au deuxième dossier, et le premier n'est pas compté. Avant d'additionner, lisez toujours où la somme commence et où elle s'arrête.", voix_en: "One trap: the limits. If under the sigma you read i equals two, you start at the second claim, and the first isn't counted. Before adding, always read where the sum starts and where it stops."}
+      - {type: exercice, fr: "x₁ = 3, x₂ = 5, x₃ = 10. Que valent *Σ de 1 à 3* et *Σ de 2 à 3* ?", pause: 6, voix_fr: "À vous. x un vaut trois, x deux vaut cinq, x trois vaut dix. Que vaut la somme de i égale un à trois ? Et la somme de i égale deux à trois ?", voix_en: "Your turn. x one is three, x two is five, x three is ten. What is the sum from i equals one to three? And the sum from i equals two to three?"}
+      - {type: correction, etapes_fr: ["Σ de 1 à 3 : 3 + 5 + 10 = *18*", "Σ de 2 à 3 : 5 + 10 = *15* (on saute x₁)"], voix_fr: "De un à trois : trois plus cinq plus dix, dix-huit. De deux à trois, on commence au deuxième : cinq plus dix, quinze.", voix_en: "From one to three: three plus five plus ten, eighteen. From two to three, we start at the second: five plus ten, fifteen."}
+    transition: {fr: "Quatre outils, trois pièges déjoués. Récapitulons.", en: "Four tools, three traps defused. Let's recap."}
+  - bloc: synthese
+    duree_s: 40
+    fr: "Ce qu'il faut retenir. Un : une fraction, un décimal et un pourcentage sont trois écritures de la même part ; un ratio compare deux parties, une fraction compare une partie au total ; la règle de trois ne vaut que si c'est proportionnel. Deux : mille, million, milliard, on multiplie par mille à chaque palier, et « billion » en anglais veut dire milliard. Trois : un point se lit sur ses deux axes, dans l'ordre, et on vérifie toujours où commence l'axe. Quatre : sigma veut dire « additionnez », de la borne du bas à la borne du haut."
+    en: "What to remember. One: a fraction, a decimal and a percentage are three ways of writing the same share; a ratio compares two parts, a fraction compares a part to the whole; the rule of three only holds when things are proportional. Two: thousand, million, billion, you multiply by a thousand at each step, and a French « billion » is a thousand times an English billion. Three: a point is read on both axes, in order, and you always check where the axis starts. Four: sigma means 'add up', from the bottom limit to the top limit."
+  - bloc: exercice_de_synthese
+    pause_secondes: 15
+    questions_a_l_ecran: true
+    fr: "À vous, avec Actu-Basics Insurance, notre assureur fictif. Un : sur 72 dossiers de sinistre, 18 concernent des vélos ; quel pourcentage ? Et quel ratio vélos contre autres dossiers ? Deux : son budget annuel est de 4,8 millions d'euros ; écrivez-le en notation scientifique. Un grand groupe dépense 6 milliards : combien d'ordres de grandeur les séparent ? Trois : sur son graphique mensuel, l'axe vertical va de 0 à 200 avec 4 intervalles ; que vaut une graduation, et que vaut la troisième ? Quatre : trois frais de dossier, x un égale 200, x deux égale 350, x trois égale 450 euros ; que vaut la somme de i égale un à trois ? Mettez la vidéo en pause."
+    en: "Your turn, with Actu-Basics Insurance, our fictional insurer. One: out of 72 claims, 18 involve bikes; what percentage? And what is the ratio of bike claims to other claims? Two: its annual budget is 4.8 million euros; write it in scientific notation. A large group spends 6 billion: how many orders of magnitude apart are they? Three: on its monthly chart, the vertical axis runs from 0 to 200 with 4 intervals; what is one step worth, and what is the third mark worth? Four: three handling fees, x one is 200, x two is 350, x three is 450 euros; what is the sum from i equals one to three? Pause the video."
+    correction_fr: "Un : 18 sur 72, on divise par 18 : 1 sur 4, soit 25 %. Le ratio : 18 vélos pour 54 autres, soit 1 pour 3. Deux : 4,8 fois 10 puissance 6 ; 6 milliards, c'est 6 fois 10 puissance 9 : trois crans, trois ordres de grandeur, un rapport exact de 1 250. Trois : 200 divisé par 4, une graduation vaut 50 ; la troisième vaut 150. Quatre : 200 plus 350 plus 450, 1 000 euros."
+    correction_en: "One: 18 out of 72, divide by 18: 1 in 4, so 25%. The ratio: 18 bike claims to 54 others, so 1 to 3. Two: 4.8 times 10 to the 6; 6 billion is 6 times 10 to the 9: three steps, three orders of magnitude, an exact ratio of 1,250. Three: 200 divided by 4, one step is worth 50; the third mark is 150. Four: 200 plus 350 plus 450, 1,000 euros."
+  - bloc: cloture
+    duree_s: 25
+    fr: "Voilà : vous avez la boîte à outils. Dans le prochain épisode, on s'en sert tout de suite : trois chiffres officiels pour la population de Paris, tous justes, et on apprend d'où vient un chiffre. Si cette vidéo vous a été utile, abonnez-vous, laissez un like et partagez-la avec quelqu'un à qui elle servira. Et si un exercice vous résiste, écrivez-nous en commentaire : on vous aide, gratuitement. Merci d'avoir regardé, et à très vite !"
+    en: "That's it: you've got the toolbox. In the next episode we put it to work straight away: three official numbers for the population of Paris, all correct, and we learn where a number comes from. If this video was useful, subscribe, leave a like and share it with someone it will help. And if an exercise gets the better of you, write to us in the comments: we'll help you, for free. Thanks for watching, see you very soon!"
+    controle_qc: "« bonjour » à l'accueil (rang 2), et à la clôture « prochain épisode », « abonnez », « like », « partagez ». Prochain épisode : EP-S1A « D'où vient un chiffre ? »."
+  - bloc: fin
+    duree_s: 4
+    fr: "Fin de marque : logo officiel et « Éveiller par les chiffres. »"
+    en: "Brand end card: official logo and “Enlightening through numbers.”"
+
+formules:
+  - {formule: "part = partie / total ; % = part × 100", explication_symboles: "", conditions: "3 sur 12 = 0,25 = 25 %"}
+  - {formule: "règle de trois : y = (y₀ / x₀) × x", explication_symboles: "valeur pour une unité, puis multiplication", conditions: "seulement si proportionnel"}
+  - {formule: "a × 10ⁿ, avec 1 ≤ a < 10", explication_symboles: "notation scientifique", conditions: ""}
+  - {formule: "pas = (max − min) / nombre d'intervalles", explication_symboles: "graduation régulière", conditions: ""}
+  - {formule: "Σ_{i=1}^{n} x_i = x₁ + … + x_n ; moyenne = (1/n) Σ x_i", explication_symboles: "i : indice ; bornes 1 et n", conditions: ""}
+
+calculs_a_verifier:             # recalculés par Claude le 29/11/2026 (Python) ; repris dans le bloc « verifier » de la fiche de production
+  - {expression: "3 / 12 * 100", attendu: 25, libelle: "Ouverture et ch. 1 : 1 cycliste pour 3 autres = 25 %"}
+  - {expression: "300 / 4 * 12", attendu: 900, libelle: "Laboratoire 1, farine pour 12"}
+  - {expression: "300 / 4 * 2", attendu: 150, libelle: "Laboratoire 1, farine pour 2"}
+  - {expression: "12 / 10", attendu: 1.2, libelle: "Laboratoire 2, vrai rapport février / janvier"}
+  - {expression: "(12 - 9) / (10 - 9)", attendu: 3, libelle: "Laboratoire 2, rapport des hauteurs, axe à 9"}
+  - {expression: "1200 + 800 + 2500 + 500", attendu: 5000, libelle: "Ch. 4, somme des 4 dossiers"}
+  - {expression: "(1200 + 800 + 2500 + 500) / 4", attendu: 1250, libelle: "Ch. 4, moyenne"}
+  - {expression: "3 + 5 + 10", attendu: 18, libelle: "Ch. 4, exercice, Σ de 1 à 3"}
+  - {expression: "5 + 10", attendu: 15, libelle: "Ch. 4, exercice, Σ de 2 à 3"}
+  - {expression: "18 / 72 * 100", attendu: 25, libelle: "Synthèse 1, pourcentage"}
+  - {expression: "(72 - 18) / 18", attendu: 3, libelle: "Synthèse 1, ratio 1 pour 3"}
+  - {expression: "6e9 / 4.8e6", attendu: 1250, libelle: "Synthèse 2, rapport exact"}
+  - {expression: "(200 - 0) / 4", attendu: 50, libelle: "Synthèse 3, pas"}
+  - {expression: "3 * 50", attendu: 150, libelle: "Synthèse 3, troisième graduation"}
+  - {expression: "200 + 350 + 450", attendu: 1000, libelle: "Synthèse 4, Σ"}
+  # Les calculs des chapitres 1 à 3 restent ceux de leurs fiches validées.
+
+idees_fausses:
+  - {idee: "« 1 pour 3 » veut dire un tiers", desamorcee_a_l_etape: "ouverture et chapitre 1"}
+  - {idee: "« Billion » en anglais = billion en français", desamorcee_a_l_etape: "ouverture et chapitre 2"}
+  - {idee: "Une barre trois fois plus haute = trois fois plus", desamorcee_a_l_etape: "ouverture et laboratoire 2"}
+  - {idee: "Σ additionne toujours depuis le premier terme", desamorcee_a_l_etape: "chapitre 4, les bornes"}
+
+preuve_apprentissage:
+  tache: "Réussir l'exercice de synthèse sans revoir la vidéo"
+  question_de_transfert: "Une enquête dit « 2 personnes sur 5 » et une autre « un ratio de 2 pour 3 ». Laquelle décrit la plus grande part ?"
+  diagnostic_d_erreur: "« Le graphique montre une barre trois fois plus haute, donc les ventes ont triplé » : que faut-il vérifier ?"
+  limite_a_enoncer: "Ces outils lisent un chiffre ; ils ne disent pas encore d'où il vient (épisode suivant)"
+
+duree_estimee_min: [15, 20]     # programme : 12 à 20 min ; à mesurer après synthèse vocale
+format: youtube_lesson
+raison_du_format: "Épisode long du programme 1.13 : quatre outils courts qui se suivent, deux laboratoires, une synthèse et un exercice commun"
+chapitres_youtube: ["0:00 Trois pièges", "Fractions et règle de trois", "Laboratoire : proportionnel ou pas ?", "Puissances de 10", "Lire un graphique", "Laboratoire : où commence l'axe ?", "Indices et Σ", "Synthèse et exercice"]
+derives_short:
+  - "« 1 pour 3 », ce n'est pas 33 % (30 s)"
+  - "Une barre trois fois plus haute, mais 20 % de plus seulement (30 s)"
+
+adaptation_en: "Mêmes nombres et même raisonnement ; euros conservés. Séparateur décimal anglais (4.8) et de milliers (1,250). Le piège « billion » est raconté depuis l'anglais, comme dans la fiche validée M0.02 (EN). Textes écrits pour l'anglais, sans calque."
+langue_et_ton: "Vouvoiement. Pas de programmation (niveau 1)."
+voix: "Français : Chatterbox Multilingual V3 ; anglais : Kokoro af_heart (décisions de JG du 28/11/2026)."
+licences: "Aucune donnée extérieure. Voix : Chatterbox (MIT) et Kokoro (Apache 2.0), docs/voice-licenses.md. Habillage sonore synthétisé par le moteur."
+
+controle:
+  test_du_debutant: "Pilote avec 3 à 5 débutants : exercice de synthèse et question de transfert"
+  relecture_definitions: "Claude, 29/11/2026 ; à valider par JG, en particulier le chapitre 4 (nouveau)"
+  controle_mobile: "Après rendu : inspection"
+  a_trancher_par_le_relecteur:
+    - "Chapitre 4 (Σ) : le programme le range dans EP-M01, mais c'est un outil de niveau 2. Proposition de Claude : le garder, court (3 à 4 min), car EP-S2A écrit déjà la moyenne avec Σ. Alternative : le reporter à EP-M02 et finir EP-M01 sur les graphiques (12 à 16 min)."
+    - "Exemples validés gardés tels quels (recette, budgets fictifs, plante) ou tous passés chez Actu-Basics Insurance ? Proposition de Claude : les garder, l'assureur porte l'ouverture, le chapitre 4, le laboratoire 2 et la synthèse."
