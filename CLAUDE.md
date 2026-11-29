@@ -18,3 +18,5 @@ Fusion (décision de JG, 2026-11-23) : Claude peut fusionner lui-même, tests au
 Parcours Actuariat (pilier A) : l'entreprise fictive des exemples s'appelle « Actu-Basics Insurance » (décision de JG, 2026-11-28, qui remplace « JG's Holding »), toujours annoncée comme fictive. Les vidéos déjà rendues gardent l'ancien nom jusqu'à leur prochain rendu. Les vidéos sortent en français et en anglais en même temps (décision de JG, 2026-11-11, qui remplace « anglais d'abord »).
 
 Définitions (décision de JG, 2026-11-29, pour les vidéos à venir, sans retour sur les vidéos déjà faites) : chaque concept est d'abord défini formellement, puis vient l'explication intuitive ou simple qui facilite la compréhension.
+
+Stimulation visuelle (décision de JG, 2026-11-29) : chaque vidéo à venir garde des animations ; la stimulation visuelle est un critère important. Voix validées (Chatterbox FR et EN) : plus d'aperçu nécessaire pour juger la voix.

@@ -316,7 +316,7 @@ fiche = {
         "hypotheses": {"fr": "Exemples fictifs, annoncés comme tels (Actu-Basics Insurance, recette, budgets, plante). Aucun chiffre extérieur.",
                        "en": "Made-up examples, labelled as such (Actu-Basics Insurance, recipe, budgets, plant). No outside figures."},
     },
-    "validation": {"statut": "brouillon", "valide_par": "", "date": ""},   # aperçu FR et EN à valider par JG
+    "validation": {"statut": "valide", "valide_par": "JG", "date": "2026-11-29"},   # validé par JG le 29/11
     "sources": [],
     "editions": {},
 }
