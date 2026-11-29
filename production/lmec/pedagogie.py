@@ -335,6 +335,11 @@ def _valider_animation(s: dict, ctx: str, erreurs: list[str], extra: dict) -> No
         dec = entier("decimales", 0, 4, requis=False)
         if dec is not None:
             conf["decimales"] = dec
+        if a.get("depart") is not None:          # axe tronqué : doit rester sous les deux barres
+            if not _nombre(a["depart"]) or conf.get("barres") and a["depart"] >= min(b["valeur"] for b in conf["barres"]):
+                erreurs.append(f"{ctx}.animation.depart : un nombre plus petit que les deux barres")
+            else:
+                conf["depart"] = float(a["depart"])
     if modele == "cumul":
         cats, fr_ = a.get("categories"), a.get("frequences")
         if (not isinstance(cats, list) or not 2 <= len(cats) <= 8 or not all(str(c).strip() for c in cats)
