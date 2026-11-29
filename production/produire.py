@@ -91,7 +91,12 @@ def produire(chemin: Path, args, charte: dict, plateformes: dict, config_tts: di
         rapport.bloquant(f"Langue(s) demandée(s) absente(s) de la fiche : {', '.join(absentes).upper()} "
                          f"(la fiche est en {', '.join(fiche.langues).upper()})")
         langues = [l for l in langues if l in fiche.langues]
-    if args.mode == "final" and set(langues) != set(fiche.langues):
+    # Mode final : toutes les langues de la fiche sortent ensemble (JG, 11/11/2026). Une langue par tâche
+    # est admise seulement quand le run entier couvre toutes les langues (LMEC_LANGUES_DU_RUN, posé par
+    # validation-finale.yml, une tâche par langue sous la même approbation).
+    du_run = set((os.environ.get("LMEC_LANGUES_DU_RUN") or "").split())
+    if args.mode == "final" and set(langues) != set(fiche.langues) \
+            and not (args.langues and set(fiche.langues) <= du_run):
         rapport.bloquant("Le mode final produit toutes les langues de la fiche : "
                          + ", ".join(fiche.langues).upper())
     if args.verifier:
