@@ -1,7 +1,8 @@
 # Épisode long EP-S2A « Résumer des données : tableaux, histogrammes, moyenne et médiane » (YOUTUBE_LESSON).
 # Assemblé le 22/11/2026 à partir des cinq fiches de chapitre validées (S2.01 à S2.05) et de la fiche de
 # conception contenus/conception/EP-S2A.yaml (validée par JG le 22/11/2026, PR #50), changements compris.
-# Données fictives, aucun chiffre réel. Statut : validée par JG le 23/11/2026 (aperçu FR et EN du 22/11/2026).
+# Données fictives, aucun chiffre réel. Statut : validée par JG le 23/11/2026 ; reprise au standard du 29/11/2026
+# (ouverture mystère, Actu-Basics Insurance, définition formelle d'abord, résumé avant la clôture), lancement demandé par JG.
 # Références de méthode (citées dans la description, pas en pied d'image) : OpenStax, Introductory Statistics 2e,
 # « Frequency, Frequency Tables, and Levels of Measurement » et « Measures of the Center of the Data » ;
 # NIST/SEMATECH e-Handbook of Statistical Methods, « Histogram » (classes, densité).
@@ -36,12 +37,12 @@ pedagogie:
     - 'S1.03: types of variables (episode EP-S1A)'
     - Percentages (episode EP-M01)
   hypotheses:
-    fr: 'Données fictives : 20 salariés d''une entreprise imaginaire, une classe, un café, des visiteurs. Aucun chiffre réel.'
-    en: 'Made-up data: 20 employees of an imaginary company, a class, a café, visitors. No real numbers.'
+    fr: 'Données fictives : 20 salariés d''Actu-Basics Insurance, assureur fictif, une classe, un café, des visiteurs. Aucun chiffre réel.'
+    en: 'Made-up data: 20 employees of Actu-Basics Insurance, a fictional insurer, a class, a café, visitors. No real numbers.'
 validation:
   statut: valide
   valide_par: JG
-  date: '2026-11-23'
+  date: '2026-11-29'
 sources: []
 editions:
   fr:
@@ -61,6 +62,29 @@ editions:
     - type: accueil
       texte: Bonjour, et *bienvenue* !
       voix_off: 'Bonjour, et bienvenue ! Merci d''être là. Salaires, notes, temps de trajet : on résume tout avec une moyenne. Dans cet épisode, on voit quand elle dit vrai, quand elle trompe, et par quoi la remplacer.'
+    - type: animation
+      texte: Trois chiffres, *un seul* dit vrai ?
+      animation:
+        modele: mystere
+        cartes:
+        - valeur: 21,25 min
+          libelle: La *moyenne*
+        - valeur: 20 min
+          libelle: La *médiane*
+        - valeur: 11 sur 20
+          libelle: '*Sous* la moyenne'
+      note: Actu-Basics Insurance est un assureur fictif.
+      voix_off: 'Les vingt salariés d''Actu-Basics Insurance, un assureur fictif. Trois chiffres sur leurs trajets : vingt et une minutes et quart, vingt minutes, et onze salariés sur vingt sous la moyenne. Lequel décrit le salarié typique ? Réponse dans l''épisode.'
+      verifier:
+      - expression: sum([4, 7, 9, 11, 12, 14, 15, 16, 18, 19, 21, 23, 25, 26, 27, 29, 32, 35, 38, 44]) / 20
+        attendu: 21.25
+        libelle: Moyenne des 20
+      - expression: (19 + 21) / 2
+        attendu: 20
+        libelle: Médiane des 20
+      - expression: sum(1 for t in [4, 7, 9, 11, 12, 14, 15, 16, 18, 19, 21, 23, 25, 26, 27, 29, 32, 35, 38, 44] if t < 21.25)
+        attendu: 11
+        libelle: Sous la moyenne
     - type: animation
       texte: Ce que vous allez *apprendre*
       animation:
@@ -84,16 +108,19 @@ editions:
       texte: 'Compter : effectifs, fréquences, cumul'
       voix_off: 'Mille réponses à un questionnaire : personne ne va les lire une par une. Comment les résumer ?'
     - type: animation
-      texte: '*20 salariés* : notre fil rouge'
+      texte: '*Actu-Basics Insurance* : notre fil rouge'
       animation:
         modele: foule
         n: 20
-      note: Entreprise fictive de 20 salariés.
-      voix_off: 'Notre fil rouge, ce sont vingt salariés et leurs temps de trajet : nous les suivrons jusqu''à la fin de l''épisode. Pour bien voir la méthode, échauffons-nous d''abord sur une petite classe de vingt-cinq élèves.'
+      note: Actu-Basics Insurance est un assureur fictif.
+      voix_off: 'Notre fil rouge, ce sont les vingt salariés d''Actu-Basics Insurance, un assureur fictif, et leurs temps de trajet : nous les suivrons jusqu''à la fin de l''épisode. Pour bien voir la méthode, échauffons-nous d''abord sur une petite classe de vingt-cinq élèves.'
     - type: titre
       numero: '1.1'
       texte: 'Compter : les effectifs'
       voix_off: 'Première étape, toute simple : compter.'
+    - type: texte
+      texte: '*Effectif* d''une valeur : le nombre d''individus qui prennent cette valeur'
+      voix_off: 'Définition : l''effectif d''une valeur est le nombre d''individus qui prennent cette valeur. Plus simplement : on compte.'
     - type: courbe
       texte: Combien de *frères et sœurs* ? Classe de 25 élèves
       courbe:
@@ -168,6 +195,9 @@ editions:
       numero: '1.3'
       texte: 'Additionner : les fréquences cumulées'
       voix_off: 'Troisième étape : les fréquences cumulées.'
+    - type: texte
+      texte: '*Fréquence cumulée* d''une valeur : la somme des fréquences des valeurs *inférieures ou égales*'
+      voix_off: 'Définition : la fréquence cumulée d''une valeur est la somme des fréquences de toutes les valeurs inférieures ou égales à celle-ci. Plus simplement : on additionne au fur et à mesure.'
     - type: animation
       texte: '*Au plus* tant de frères et sœurs'
       animation:
@@ -261,6 +291,9 @@ editions:
       numero: '2.1'
       texte: 'Le diagramme en barres : des catégories'
       voix_off: Commençons par le diagramme en barres.
+    - type: texte
+      texte: '*Diagramme en barres* : une barre *séparée* par modalité ; sa hauteur est l''effectif ou la fréquence'
+      voix_off: 'Définition : un diagramme en barres représente une variable qualitative, ou discrète, par une barre séparée pour chaque modalité, dont la hauteur est l''effectif ou la fréquence. Plus simplement : une catégorie, une barre.'
     - type: courbe
       texte: Mode de transport de *20 salariés*
       courbe:
@@ -294,6 +327,9 @@ editions:
       numero: '2.2'
       texte: 'L''histogramme : des nombres en classes'
       voix_off: 'Passons maintenant à une variable numérique : le temps de trajet, en minutes. Un histogramme regroupe ces valeurs en intervalles. Pour une variable numérique discrète, comme un nombre de frères et sœurs, des barres séparées restent possibles, une par valeur.'
+    - type: texte
+      texte: '*Histogramme* : des rectangles *accolés*, un par classe ; leur *surface* est proportionnelle à l''effectif'
+      voix_off: 'Définition : un histogramme représente une variable quantitative regroupée en classes, par des rectangles accolés, un par classe, dont la surface est proportionnelle à l''effectif. Plus simplement : des nombres rangés dans des boîtes, et des barres qui se touchent.'
     - type: courbe
       texte: Temps de trajet, *classes de 10 minutes*
       courbe:
@@ -564,6 +600,9 @@ editions:
       numero: '3'
       texte: Lire la forme d'une distribution
       voix_off: Avant de calculer quoi que ce soit, regardez la silhouette d'un histogramme. Elle en dit déjà beaucoup.
+    - type: texte
+      texte: '*Distribution* : les valeurs prises et leurs effectifs ; *symétrique* si ses deux côtés se ressemblent'
+      voix_off: 'Définition : la distribution d''une variable, c''est l''ensemble des valeurs qu''elle prend, avec leurs effectifs. Elle est symétrique quand ses deux côtés, autour du centre, se ressemblent ; asymétrique sinon. Plus simplement : c''est la silhouette de l''histogramme.'
     - type: animation
       texte: 'Nos *20 salariés* : une bosse, une petite queue à droite'
       univers: immersif
@@ -866,7 +905,17 @@ editions:
     - type: titre
       numero: '4.1'
       texte: La moyenne, un partage égal
-      voix_off: 'Commençons par une image simple : un partage.'
+      voix_off: Commençons par la définition.
+    - type: formule
+      texte: Moyenne = *somme ÷ nombre*
+      formule:
+      - \text{moyenne}=\dfrac{\text{somme des valeurs}}{\text{nombre de valeurs}}
+      - \dfrac{5+10+15+30}{4}=\dfrac{60}{4}=15
+      voix_off: 'Définition : la moyenne d''une série est la somme de ses valeurs divisée par leur nombre. Par exemple, pour cinq, dix, quinze et trente euros : soixante divisé par quatre, quinze.'
+      verifier:
+      - expression: (5 + 10 + 15 + 30) / 4
+        attendu: 15
+        libelle: Moyenne de la cagnotte
     - type: animation
       texte: Quatre amis, *une cagnotte*
       animation:
@@ -882,7 +931,7 @@ editions:
       - 'Tout dans la cagnotte : *60 €*'
       - 'Partagé en quatre : *15 € chacun*'
       note: 'Autre exemple : quatre amis (fictif).'
-      voix_off: 'Quatre amis mettent leur argent en commun. Ils ont cinq, dix, quinze et trente euros. Dans la cagnotte, cela fait soixante euros. Partagés à parts égales entre les quatre, cela fait quinze euros chacun : c''est la moyenne.'
+      voix_off: 'Plus simplement, c''est un partage égal. Quatre amis mettent leur argent en commun. Ils ont cinq, dix, quinze et trente euros. Dans la cagnotte, cela fait soixante euros. Partagés à parts égales entre les quatre, cela fait quinze euros chacun : c''est la moyenne.'
       verifier:
       - expression: 5 + 10 + 15 + 30
         attendu: 60
@@ -890,16 +939,6 @@ editions:
       - expression: 60 / 4
         attendu: 15
         libelle: Part de chacun
-    - type: formule
-      texte: Moyenne = *somme ÷ nombre*
-      formule:
-      - \text{moyenne}=\dfrac{\text{somme des valeurs}}{\text{nombre de valeurs}}
-      - \dfrac{5+10+15+30}{4}=\dfrac{60}{4}=15
-      voix_off: 'D''où la formule : la moyenne, c''est la somme des valeurs divisée par leur nombre. Ici, soixante divisé par quatre : quinze.'
-      verifier:
-      - expression: (5 + 10 + 15 + 30) / 4
-        attendu: 15
-        libelle: Moyenne de la cagnotte
     - type: titre
       numero: '4.2'
       texte: La notation Σ, pas à pas
@@ -940,6 +979,9 @@ editions:
       numero: '4.4'
       texte: La moyenne pondérée
       voix_off: Et quand toutes les valeurs ne comptent pas autant ?
+    - type: texte
+      texte: '*Moyenne pondérée* : chaque valeur × son *coefficient*, puis ÷ la somme des coefficients'
+      voix_off: 'Définition : la moyenne pondérée multiplie chaque valeur par son coefficient, additionne les produits, puis divise par la somme des coefficients. Plus simplement : certaines valeurs comptent plusieurs fois.'
     - type: formule
       texte: 14 en maths, *coefficient 3* ; 10 en français, *coefficient 1*
       formule:
@@ -1083,6 +1125,9 @@ editions:
       numero: '5.2'
       texte: La médiane
       voix_off: 'Il existe un autre indicateur, qui résiste beaucoup mieux : la médiane.'
+    - type: texte
+      texte: '*Médiane* : une valeur qui partage la série *rangée* en deux moitiés'
+      voix_off: 'Définition : la médiane est une valeur qui partage la série rangée en deux moitiés : au moins la moitié des valeurs lui sont inférieures ou égales, et au moins la moitié supérieures ou égales. Plus simplement : c''est la valeur du milieu.'
     - type: etapes
       texte: Calculer une médiane
       etapes:
@@ -1297,7 +1342,7 @@ editions:
       - 'Médiane : *20 min*'
       - 'Moyenne : *21,25 min*'
       - '44 → 120 minutes : moyenne *25,05 min*, médiane *20 min*'
-      voix_off: 'Retour à l''entreprise. On n''ajoute personne : le salarié qui mettait quarante-quatre minutes déménage et en met cent vingt. Ce sont toujours les mêmes vingt salariés. La moyenne passe de vingt et une minutes et quart à vingt-cinq minutes et cinq centièmes. La médiane reste à vingt minutes. Un seul individu a bougé, et seule la moyenne l''a suivi.'
+      voix_off: 'Retour chez Actu-Basics Insurance. On n''ajoute personne : le salarié qui mettait quarante-quatre minutes déménage et en met cent vingt. Ce sont toujours les mêmes vingt salariés. La moyenne passe de vingt et une minutes et quart à vingt-cinq minutes et cinq centièmes. La médiane reste à vingt minutes. Un seul individu a bougé, et seule la moyenne l''a suivi.'
       verifier:
       - expression: (425 - 44 + 120) / 20
         attendu: 25.05
@@ -1305,15 +1350,6 @@ editions:
       - expression: (19 + 21) / 2
         attendu: 20
         libelle: Médiane des trajets
-    - type: etapes
-      texte: À retenir
-      etapes:
-      - Comparer des *fréquences*, pas des effectifs
-      - 'Classes inégales : la *surface* compte'
-      - Regarder la *forme* avant tout calcul
-      - 'Moyenne : *partage égal* du total'
-      - 'Médiane : coupe en *deux* ; queue à droite, moyenne souvent au-dessus'
-      voix_off: 'Ce qu''il faut retenir. Un : on compte, puis on rapporte au total ; on compare des fréquences, pas des effectifs. Deux : des barres séparées pour des catégories, un histogramme pour des nombres, et quand les classes sont inégales, c''est la surface qui compte. Trois : regardez la forme avant tout calcul ; deux bosses, c''est peut-être deux groupes. Quatre : la moyenne, c''est le total divisé par le nombre, ce qu''aurait chacun si l''on partageait également ; une seule valeur extrême la déplace. Cinq : la médiane coupe en deux ; avec une queue à droite, la moyenne est souvent au-dessus de la médiane. Choisissez celle qui répond à votre question.'
     - type: exercice
       texte: 'Dix salariés, temps de trajet en minutes : 5, 8, 12, 15, 15, 18, 22, 25, 30 et *90*.'
       pause: 15
@@ -1353,6 +1389,15 @@ editions:
         attendu: 18.5
         libelle: Moyenne si 90 était 35
       voix_off: 'Quatre : 7 salariés sur 10 sont sous la moyenne ; le trajet typique, c''est la médiane, 16,5 minutes. Pour aller plus loin : si les 90 minutes étaient une erreur de saisie pour 35, la moyenne tomberait à 18,5 minutes et la médiane ne bougerait pas.'
+    - type: etapes
+      texte: En résumé
+      etapes:
+      - Comparer des *fréquences*, pas des effectifs
+      - 'Classes inégales : la *surface* compte'
+      - Regarder la *forme* avant tout calcul
+      - 'Moyenne : *partage égal* du total'
+      - 'Médiane : coupe en *deux* ; queue à droite, moyenne souvent au-dessus'
+      voix_off: 'Pour résumer cette vidéo. Un : on compte, puis on rapporte au total ; on compare des fréquences, pas des effectifs. Deux : des barres séparées pour des catégories, un histogramme pour des nombres, et quand les classes sont inégales, c''est la surface qui compte. Trois : regardez la forme avant tout calcul ; deux bosses, c''est peut-être deux groupes. Quatre : la moyenne, c''est le total divisé par le nombre, ce qu''aurait chacun si l''on partageait également ; une seule valeur extrême la déplace. Cinq : la médiane coupe en deux ; avec une queue à droite, la moyenne est souvent au-dessus de la médiane. Choisissez celle qui répond à votre question.'
     - type: cloture
       texte: 'Prochain épisode : *les écarts*. Une question ? *En commentaire*'
       voix_off: 'Voilà : la prochaine fois qu''on vous annonce un salaire moyen ou un temps d''attente moyen, vous saurez quelle question poser. Mais deux équipes peuvent avoir la même médiane et des trajets très différents : c''est tout l''enjeu du prochain épisode, sur les écarts. Si cette vidéo vous a été utile, abonnez-vous, laissez un like et partagez-la avec quelqu''un à qui elle servira. Et si un exercice vous résiste, écrivez-nous en commentaire : on vous aide, gratuitement. Merci d''avoir regardé, et à très vite !'
@@ -1377,6 +1422,29 @@ editions:
       texte: Hi, and *welcome*!
       voix_off: 'Hi, and welcome! Thanks for being here. Salaries, grades, commuting times: we sum everything up with an average. In this episode, we''ll see when it tells the truth, when it misleads, and what to use instead.'
     - type: animation
+      texte: 'Three numbers: *only one* is true?'
+      animation:
+        modele: mystere
+        cartes:
+        - valeur: 21.25 min
+          libelle: The *mean*
+        - valeur: 20 min
+          libelle: The *median*
+        - valeur: 11 of 20
+          libelle: '*Below* the mean'
+      note: Actu-Basics Insurance is a fictional insurer.
+      voix_off: 'The twenty employees of Actu-Basics Insurance, a fictional insurer. Three numbers about their commutes: twenty-one and a quarter minutes, twenty minutes, and eleven employees out of twenty below the mean. Which one describes the typical employee? The answer is in this episode.'
+      verifier:
+      - expression: sum([4, 7, 9, 11, 12, 14, 15, 16, 18, 19, 21, 23, 25, 26, 27, 29, 32, 35, 38, 44]) / 20
+        attendu: 21.25
+        libelle: Moyenne des 20
+      - expression: (19 + 21) / 2
+        attendu: 20
+        libelle: Médiane des 20
+      - expression: sum(1 for t in [4, 7, 9, 11, 12, 14, 15, 16, 18, 19, 21, 23, 25, 26, 27, 29, 32, 35, 38, 44] if t < 21.25)
+        attendu: 11
+        libelle: Sous la moyenne
+    - type: animation
       texte: What you'll *learn*
       animation:
         modele: apercu
@@ -1399,16 +1467,19 @@ editions:
       texte: 'Counting: counts, frequencies, cumulative'
       voix_off: 'A thousand answers to a survey: nobody is going to read them one by one. How do you sum them up?'
     - type: animation
-      texte: '*20 employees*: our common thread'
+      texte: '*Actu-Basics Insurance*: our common thread'
       animation:
         modele: foule
         n: 20
-      note: Fictional company with 20 employees.
-      voix_off: 'Our common thread is twenty employees and their commuting times: we''ll follow them to the end of the episode. To see the method clearly, let''s warm up first with a small class of twenty-five pupils.'
+      note: Actu-Basics Insurance is a fictional insurer.
+      voix_off: 'Our common thread is the twenty employees of Actu-Basics Insurance, a fictional insurer, and their commuting times: we''ll follow them to the end of the episode. To see the method clearly, let''s warm up first with a small class of twenty-five pupils.'
     - type: titre
       numero: '1.1'
       texte: 'Counting: the counts'
       voix_off: 'Step one is very simple: count.'
+    - type: texte
+      texte: '*Count* of a value: the number of individuals that take that value'
+      voix_off: 'Definition: the count, or frequency, of a value is the number of individuals that take that value. Put simply: we count.'
     - type: courbe
       texte: How many *brothers and sisters*? Class of 25
       courbe:
@@ -1483,6 +1554,9 @@ editions:
       numero: '1.3'
       texte: 'Adding up: cumulative frequencies'
       voix_off: 'Step three: cumulative frequencies.'
+    - type: texte
+      texte: '*Cumulative frequency* of a value: the sum of the frequencies of all values *less than or equal* to it'
+      voix_off: 'Definition: the cumulative frequency of a value is the sum of the frequencies of all values less than or equal to it. Put simply: we keep adding as we go.'
     - type: animation
       texte: '*At most* so many brothers and sisters'
       animation:
@@ -1576,6 +1650,9 @@ editions:
       numero: '2.1'
       texte: 'The bar chart: categories'
       voix_off: Let's start with the bar chart.
+    - type: texte
+      texte: '*Bar chart*: one *separate* bar per category; its height is the count or the frequency'
+      voix_off: 'Definition: a bar chart shows a categorical, or discrete, variable with one separate bar for each category, whose height is the count or the frequency. Put simply: one category, one bar.'
     - type: courbe
       texte: How *20 employees* get to work
       courbe:
@@ -1609,6 +1686,9 @@ editions:
       numero: '2.2'
       texte: 'The histogram: numbers in classes'
       voix_off: 'Now let''s take a numerical variable: commuting time, in minutes. A histogram groups these values into intervals. For a discrete numerical variable, like a number of siblings, separate bars are still fine, one per value.'
+    - type: texte
+      texte: '*Histogram*: rectangles *side by side*, one per bin; their *area* is proportional to the count'
+      voix_off: 'Definition: a histogram shows a numerical variable grouped into bins, with rectangles side by side, one per bin, whose area is proportional to the count. Put simply: numbers sorted into boxes, and bars that touch.'
     - type: courbe
       texte: Commuting time, *10-minute classes*
       courbe:
@@ -1859,6 +1939,9 @@ editions:
       numero: '3'
       texte: Reading the shape of a distribution
       voix_off: Before you calculate anything, look at the shape of a histogram. It already tells you a lot.
+    - type: texte
+      texte: '*Distribution*: the values taken and their counts; *symmetric* if its two sides look alike'
+      voix_off: 'Definition: the distribution of a variable is the set of values it takes, with their counts. It is symmetric when its two sides, around the centre, look alike; skewed otherwise. Put simply: it''s the outline of the histogram.'
     - type: animation
       texte: 'Our *20 employees*: one hump, a small right tail'
       univers: immersif
@@ -2161,7 +2244,17 @@ editions:
     - type: titre
       numero: '4.1'
       texte: The mean, an equal share
-      voix_off: 'Let''s start with a simple picture: sharing.'
+      voix_off: Let's start with the definition.
+    - type: formule
+      texte: Mean = *sum ÷ count*
+      formule:
+      - \text{mean}=\dfrac{\text{sum of the values}}{\text{number of values}}
+      - \dfrac{5+10+15+30}{4}=\dfrac{60}{4}=15
+      voix_off: 'Definition: the mean of a set of values is their sum divided by how many there are. For example, for five, ten, fifteen and thirty euros: sixty divided by four, fifteen.'
+      verifier:
+      - expression: (5 + 10 + 15 + 30) / 4
+        attendu: 15
+        libelle: Mean of the pot
     - type: animation
       texte: Four friends, *one shared pot*
       animation:
@@ -2176,7 +2269,7 @@ editions:
       - They have €5, €10, €15 and €30
       - 'All in the pot: *€60*'
       - 'Split four ways: *€15 each*'
-      voix_off: 'Four friends pool their money. They have five, ten, fifteen and thirty euros. In the pot, that makes sixty euros. Shared equally between the four, that is fifteen euros each: that''s the mean.'
+      voix_off: 'Put simply, it''s an equal share. Four friends pool their money. They have five, ten, fifteen and thirty euros. In the pot, that makes sixty euros. Shared equally between the four, that is fifteen euros each: that''s the mean.'
       verifier:
       - expression: 5 + 10 + 15 + 30
         attendu: 60
@@ -2184,16 +2277,6 @@ editions:
       - expression: 60 / 4
         attendu: 15
         libelle: Each person's share
-    - type: formule
-      texte: Mean = *sum ÷ count*
-      formule:
-      - \text{mean}=\dfrac{\text{sum of the values}}{\text{number of values}}
-      - \dfrac{5+10+15+30}{4}=\dfrac{60}{4}=15
-      voix_off: 'Hence the formula: the mean is the sum of the values divided by how many there are. Here, sixty divided by four: fifteen.'
-      verifier:
-      - expression: (5 + 10 + 15 + 30) / 4
-        attendu: 15
-        libelle: Mean of the pot
     - type: titre
       numero: '4.2'
       texte: The Σ notation, step by step
@@ -2234,6 +2317,9 @@ editions:
       numero: '4.4'
       texte: The weighted mean
       voix_off: And what if the values don't all count the same?
+    - type: texte
+      texte: '*Weighted mean*: each value × its *weight*, then ÷ the sum of the weights'
+      voix_off: 'Definition: the weighted mean multiplies each value by its weight, adds up the products, then divides by the sum of the weights. Put simply: some values count several times.'
     - type: formule
       texte: 14 in maths, *weight 3*; 10 in French, *weight 1*
       formule:
@@ -2377,6 +2463,9 @@ editions:
       numero: '5.2'
       texte: The median
       voix_off: 'There''s another summary that holds up much better: the median.'
+    - type: texte
+      texte: '*Median*: a value that splits the *sorted* data into two halves'
+      voix_off: 'Definition: the median is a value that splits the sorted data into two halves: at least half the values are less than or equal to it, and at least half are greater than or equal to it. Put simply: it''s the middle value.'
     - type: etapes
       texte: Finding the median
       etapes:
@@ -2582,7 +2671,7 @@ editions:
       - 'Median: *20 min*'
       - 'Mean: *21.25 min*'
       - '44 → 120 minutes: mean *25.05 min*, median *20 min*'
-      voix_off: 'Back to the company. No one is added: the employee who took forty-four minutes moves and now takes one hundred and twenty. Still the same twenty employees. The mean goes from twenty-one and a quarter to twenty-five point zero five minutes. The median stays at twenty minutes. One individual moved, and only the mean followed.'
+      voix_off: 'Back to Actu-Basics Insurance. No one is added: the employee who took forty-four minutes moves and now takes one hundred and twenty. Still the same twenty employees. The mean goes from twenty-one and a quarter to twenty-five point zero five minutes. The median stays at twenty minutes. One individual moved, and only the mean followed.'
       verifier:
       - expression: (425 - 44 + 120) / 20
         attendu: 25.05
@@ -2590,15 +2679,6 @@ editions:
       - expression: (19 + 21) / 2
         attendu: 20
         libelle: Médiane des trajets
-    - type: etapes
-      texte: Key takeaways
-      etapes:
-      - Compare *frequencies*, not counts
-      - 'Unequal bins: *area* counts'
-      - Look at the *shape* before any calculation
-      - 'Mean: an *equal share* of the total'
-      - 'Median: splits in *two*; right tail, mean often above'
-      voix_off: 'What to remember. One: count, then divide by the total; compare frequencies, not counts. Two: separate bars for categories, a histogram for numbers, and when bins are unequal, area is what counts. Three: look at the shape before any calculation; two peaks may mean two groups. Four: the mean is the total divided by the count, what each would get with an equal share; one extreme value moves it. Five: the median splits the data in half; with a right tail, the mean usually sits above the median. Pick the one that answers your question.'
     - type: exercice
       texte: 'Ten employees, commuting times in minutes: 5, 8, 12, 15, 15, 18, 22, 25, 30 and *90*.'
       pause: 15
@@ -2638,6 +2718,15 @@ editions:
         attendu: 18.5
         libelle: Moyenne si 90 était 35
       voix_off: 'Four: 7 employees out of 10 are below the mean; the typical trip is the median, 16.5 minutes. Going further: if the 90 minutes were a typo for 35, the mean would drop to 18.5 minutes and the median would not move.'
+    - type: etapes
+      texte: To sum up
+      etapes:
+      - Compare *frequencies*, not counts
+      - 'Unequal bins: *area* counts'
+      - Look at the *shape* before any calculation
+      - 'Mean: an *equal share* of the total'
+      - 'Median: splits in *two*; right tail, mean often above'
+      voix_off: 'To sum up this video. One: count, then divide by the total; compare frequencies, not counts. Two: separate bars for categories, a histogram for numbers, and when bins are unequal, area is what counts. Three: look at the shape before any calculation; two peaks may mean two groups. Four: the mean is the total divided by the count, what each would get with an equal share; one extreme value moves it. Five: the median splits the data in half; with a right tail, the mean usually sits above the median. Pick the one that answers your question.'
     - type: cloture
       texte: 'Next episode: *spread*. A question? *Ask in the comments*'
       voix_off: 'That''s it: next time someone quotes an average salary or an average waiting time, you''ll know which question to ask. But two teams can share the same median and have very different trips: that''s what the next episode, on spread, is all about. If this video was useful, subscribe, leave a like and share it with someone it will help. And if an exercise gets the better of you, write to us in the comments: we''ll help you, for free. Thanks for watching, see you very soon!'

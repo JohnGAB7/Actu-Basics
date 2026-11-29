@@ -94,6 +94,7 @@ jobs:
           # Secrets : Settings → Secrets and variables → Actions. Jamais dans le dépôt.
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          LMEC_LANGUES_DU_RUN: fr en   # le run couvre les deux langues (une tâche chacune, même approbation)
         run: python production/produire.py "$FICHE" --mode final --langues ${{ matrix.langue }} ${VOIX:+--voix "$VOIX"}
 
       # Même fiche, déclinaison 16:9 pour YouTube (sortie/<id>-16x9/). Un SHORT est ignoré.
@@ -103,6 +104,7 @@ jobs:
           VOIX: ${{ github.event.inputs.voix != 'par-langue' && github.event.inputs.voix || '' }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          LMEC_LANGUES_DU_RUN: fr en   # le run couvre les deux langues (une tâche chacune, même approbation)
         run: |
           python production/produire.py "$FICHE" --mode final --langues ${{ matrix.langue }} ${VOIX:+--voix "$VOIX"} --horizontal --sortie sortie-16x9
           shopt -s nullglob

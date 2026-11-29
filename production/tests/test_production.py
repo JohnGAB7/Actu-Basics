@@ -725,6 +725,21 @@ def test_final_reussi_sans_voix_par_choix_editorial(tmp_path):
     assert (tmp_path / "s/resume.md").exists()
 
 
+def test_final_une_langue_par_tache_seulement_si_le_run_couvre_tout(tmp_path):
+    """validation-finale.yml lance une tâche par langue : admis si le run couvre toutes les langues."""
+    f = ecrire(tmp_path, valider(brut_exemple()))
+    seul = lancer(f, "--mode", "final", "--verifier", "--langues", "fr")
+    assert seul.returncode != 0 and "toutes les langues" in seul.stdout
+    env = dict(os.environ, LMEC_CACHE_TTS=CACHE_TESTS, LMEC_LANGUES_DU_RUN="fr en")
+    ok = subprocess.run([sys.executable, str(SCRIPT), str(f), "--mode", "final", "--verifier", "--langues", "fr"],
+                        capture_output=True, text=True, env=env)
+    assert ok.returncode == 0, ok.stdout + ok.stderr
+    env["LMEC_LANGUES_DU_RUN"] = "fr"
+    partiel = subprocess.run([sys.executable, str(SCRIPT), str(f), "--mode", "final", "--verifier", "--langues", "fr"],
+                             capture_output=True, text=True, env=env)
+    assert partiel.returncode != 0 and "toutes les langues" in partiel.stdout
+
+
 def test_video_avec_voix_de_test(tmp_path):
     r = lancer(EXEMPLE, "--voix", "test", "--langues", "fr", "--sortie", tmp_path)
     assert r.returncode == 0, r.stdout + r.stderr
