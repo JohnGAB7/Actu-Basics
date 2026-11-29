@@ -22,3 +22,5 @@ Définitions (décision de JG, 2026-11-29, pour les vidéos à venir, sans retou
 Stimulation visuelle (décision de JG, 2026-11-29) : chaque vidéo à venir garde des animations ; la stimulation visuelle est un critère important. Voix validées (Chatterbox FR et EN) : plus d'aperçu nécessaire pour juger la voix.
 
 Résumé (décision de JG, 2026-11-29) : chaque vidéo se termine par un résumé de son contenu, juste avant la clôture.
+
+Mise en ligne (décision de JG, 2026-11-30) : chaque vidéo livrée s'accompagne d'une fiche de mise en ligne prête à copier (titre, description avec chapitres, playlist, miniature, sous-titres, réglages dont « contenu synthétique », tableau des liens), rangée dans la bibliothèque du projet. La publication reste manuelle, par JG.
