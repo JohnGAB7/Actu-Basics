@@ -16,3 +16,5 @@ Ne pas fusionner automatiquement ces changements. Toute modification du moteur d
 Fusion (décision de JG, 2026-11-23) : Claude peut fusionner lui-même, tests au vert, ce qui n'est pas critique : petites corrections techniques (délais et réglages des workflows, tests, documentation, coquilles, outils internes). Reste soumis à l'accord explicite de JG : le contenu des vidéos et des fiches, leur validation, tout changement visible dans le rendu, la publication, les secrets et les suppressions. En cas de doute, c'est critique : demander à JG.
 
 Parcours Actuariat (pilier A) : l'entreprise fictive des exemples s'appelle « Actu-Basics Insurance » (décision de JG, 2026-11-28, qui remplace « JG's Holding »), toujours annoncée comme fictive. Les vidéos déjà rendues gardent l'ancien nom jusqu'à leur prochain rendu. Les vidéos sortent en français et en anglais en même temps (décision de JG, 2026-11-11, qui remplace « anglais d'abord »).
+
+Définitions (décision de JG, 2026-11-29, pour les vidéos à venir, sans retour sur les vidéos déjà faites) : chaque concept est d'abord défini formellement, puis vient l'explication intuitive ou simple qui facilite la compréhension.
