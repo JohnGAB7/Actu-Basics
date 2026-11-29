@@ -20,6 +20,10 @@ T = [0, 4, 7, 9, 11, 12, 14, 15, 16, 18, 19, 21, 23, 25, 26, 27, 29, 32, 35, 38,
 T = T[1:]
 
 
+def V(expression, attendu, libelle):
+    return {"expression": expression, "attendu": attendu, "libelle": libelle}
+
+
 def S(type_, texte, voix, **extra):
     # univers « immersif » (fond sombre) : laboratoires et transformations de données, 3 à 6 séquences.
     s = {"type": type_, "texte": texte}
@@ -63,6 +67,93 @@ def histo(texte, points, largeur, voix, axe_x, axe_y, y_max, note=None, verifier
     if verifier:
         s["verifier"] = verifier
     return s
+
+
+FICTIF = {"fr": "Actu-Basics Insurance est un assureur fictif.", "en": "Actu-Basics Insurance is a fictional insurer."}
+
+DEFINITIONS = {   # posées juste après le titre de la section (JG, 29/11/2026 : définition formelle d'abord)
+    "1.1": ({"fr": "*Effectif* d'une valeur : le nombre d'individus qui prennent cette valeur",
+             "en": "*Count* of a value: the number of individuals that take that value"},
+            {"fr": "Définition : l'effectif d'une valeur est le nombre d'individus qui prennent cette valeur. Plus simplement : on compte.",
+             "en": "Definition: the count, or frequency, of a value is the number of individuals that take that value. Put simply: we count."}),
+    "1.3": ({"fr": "*Fréquence cumulée* d'une valeur : la somme des fréquences des valeurs *inférieures ou égales*",
+             "en": "*Cumulative frequency* of a value: the sum of the frequencies of all values *less than or equal* to it"},
+            {"fr": "Définition : la fréquence cumulée d'une valeur est la somme des fréquences de toutes les valeurs inférieures ou égales à celle-ci. Plus simplement : on additionne au fur et à mesure.",
+             "en": "Definition: the cumulative frequency of a value is the sum of the frequencies of all values less than or equal to it. Put simply: we keep adding as we go."}),
+    "2.1": ({"fr": "*Diagramme en barres* : une barre *séparée* par modalité ; sa hauteur est l'effectif ou la fréquence",
+             "en": "*Bar chart*: one *separate* bar per category; its height is the count or the frequency"},
+            {"fr": "Définition : un diagramme en barres représente une variable qualitative, ou discrète, par une barre séparée pour chaque modalité, dont la hauteur est l'effectif ou la fréquence. Plus simplement : une catégorie, une barre.",
+             "en": "Definition: a bar chart shows a categorical, or discrete, variable with one separate bar for each category, whose height is the count or the frequency. Put simply: one category, one bar."}),
+    "2.2": ({"fr": "*Histogramme* : des rectangles *accolés*, un par classe ; leur *surface* est proportionnelle à l'effectif",
+             "en": "*Histogram*: rectangles *side by side*, one per bin; their *area* is proportional to the count"},
+            {"fr": "Définition : un histogramme représente une variable quantitative regroupée en classes, par des rectangles accolés, un par classe, dont la surface est proportionnelle à l'effectif. Plus simplement : des nombres rangés dans des boîtes, et des barres qui se touchent.",
+             "en": "Definition: a histogram shows a numerical variable grouped into bins, with rectangles side by side, one per bin, whose area is proportional to the count. Put simply: numbers sorted into boxes, and bars that touch."}),
+    "3": ({"fr": "*Distribution* : les valeurs prises et leurs effectifs ; *symétrique* si ses deux côtés se ressemblent",
+           "en": "*Distribution*: the values taken and their counts; *symmetric* if its two sides look alike"},
+          {"fr": "Définition : la distribution d'une variable, c'est l'ensemble des valeurs qu'elle prend, avec leurs effectifs. Elle est symétrique quand ses deux côtés, autour du centre, se ressemblent ; asymétrique sinon. Plus simplement : c'est la silhouette de l'histogramme.",
+           "en": "Definition: the distribution of a variable is the set of values it takes, with their counts. It is symmetric when its two sides, around the centre, look alike; skewed otherwise. Put simply: it's the outline of the histogram."}),
+    "4.4": ({"fr": "*Moyenne pondérée* : chaque valeur × son *coefficient*, puis ÷ la somme des coefficients",
+             "en": "*Weighted mean*: each value × its *weight*, then ÷ the sum of the weights"},
+            {"fr": "Définition : la moyenne pondérée multiplie chaque valeur par son coefficient, additionne les produits, puis divise par la somme des coefficients. Plus simplement : certaines valeurs comptent plusieurs fois.",
+             "en": "Definition: the weighted mean multiplies each value by its weight, adds up the products, then divides by the sum of the weights. Put simply: some values count several times."}),
+    "5.2": ({"fr": "*Médiane* : une valeur qui partage la série *rangée* en deux moitiés",
+             "en": "*Median*: a value that splits the *sorted* data into two halves"},
+            {"fr": "Définition : la médiane est une valeur qui partage la série rangée en deux moitiés : au moins la moitié des valeurs lui sont inférieures ou égales, et au moins la moitié supérieures ou égales. Plus simplement : c'est la valeur du milieu.",
+             "en": "Definition: the median is a value that splits the sorted data into two halves: at least half the values are less than or equal to it, and at least half are greater than or equal to it. Put simply: it's the middle value."}),
+}
+
+
+def standard_2911(sc, l):
+    """Reprise d'EP-S2A au standard du 29/11/2026 (JG) : ouverture mystère, Actu-Basics Insurance,
+    définition formelle d'abord, résumé juste avant la clôture."""
+    fr = l == "fr"
+    idx = lambda pred: next(i for i, s in enumerate(sc) if pred(s))
+    # Ouverture : trois chiffres en cartes mystère, après l'accueil.
+    m = sorted(TRAJETS)
+    sc.insert(idx(lambda s: s["type"] == "accueil") + 1, {
+        "type": "animation", "texte": "Trois chiffres, *un seul* dit vrai ?" if fr else "Three numbers: *only one* is true?",
+        "animation": {"modele": "mystere", "cartes": (
+            [{"valeur": "21,25 min", "libelle": "La *moyenne*"}, {"valeur": "20 min", "libelle": "La *médiane*"},
+             {"valeur": "11 sur 20", "libelle": "*Sous* la moyenne"}] if fr else
+            [{"valeur": "21.25 min", "libelle": "The *mean*"}, {"valeur": "20 min", "libelle": "The *median*"},
+             {"valeur": "11 of 20", "libelle": "*Below* the mean"}])},
+        "note": FICTIF[l],
+        "voix_off": ("Les vingt salariés d'Actu-Basics Insurance, un assureur fictif. Trois chiffres sur leurs trajets : vingt et une minutes et quart, vingt minutes, et onze salariés sur vingt sous la moyenne. Lequel décrit le salarié typique ? Réponse dans l'épisode."
+                     if fr else "The twenty employees of Actu-Basics Insurance, a fictional insurer. Three numbers about their commutes: twenty-one and a quarter minutes, twenty minutes, and eleven employees out of twenty below the mean. Which one describes the typical employee? The answer is in this episode."),
+        "verifier": [V(f"sum({TRAJETS}) / 20", 21.25, "Moyenne des 20"), V(f"({m[9]} + {m[10]}) / 2", 20, "Médiane des 20"),
+                     V(f"sum(1 for t in {TRAJETS} if t < 21.25)", 11, "Sous la moyenne")]})
+    # Actu-Basics Insurance, fil rouge.
+    f = idx(lambda s: s["type"] == "animation" and s["animation"].get("modele") == "foule")
+    sc[f]["texte"] = "*Actu-Basics Insurance* : notre fil rouge" if fr else "*Actu-Basics Insurance*: our common thread"
+    sc[f]["note"] = FICTIF[l]
+    sc[f]["voix_off"] = sc[f]["voix_off"].replace(
+        "ce sont vingt salariés et leurs temps", "ce sont les vingt salariés d'Actu-Basics Insurance, un assureur fictif, et leurs temps").replace(
+        "is twenty employees and their commuting", "is the twenty employees of Actu-Basics Insurance, a fictional insurer, and their commuting")
+    for s in sc:
+        s["voix_off"] = s["voix_off"].replace("Retour à l'entreprise.", "Retour chez Actu-Basics Insurance.").replace(
+            "Back to the company.", "Back to Actu-Basics Insurance.")
+    # Définition formelle d'abord.
+    for num, (texte, voix) in DEFINITIONS.items():
+        t = idx(lambda s: s["type"] == "titre" and str(s.get("numero")) == num)
+        sc.insert(t + 1, S("texte", texte[l], voix[l]))
+    t = idx(lambda s: s["type"] == "titre" and str(s.get("numero")) == "4.1")
+    p_ = idx(lambda s: s["type"] == "animation" and s["animation"].get("modele") == "partage")
+    fo = idx(lambda s: s["type"] == "formule" and p_ < sc.index(s))
+    formule = sc.pop(fo)
+    formule["voix_off"] = ("Définition : la moyenne d'une série est la somme de ses valeurs divisée par leur nombre. Par exemple, pour cinq, dix, quinze et trente euros : soixante divisé par quatre, quinze."
+                           if fr else "Definition: the mean of a set of values is their sum divided by how many there are. For example, for five, ten, fifteen and thirty euros: sixty divided by four, fifteen.")
+    sc.insert(t + 1, formule)
+    sc[t]["voix_off"] = "Commençons par la définition." if fr else "Let's start with the definition."
+    p_ = idx(lambda s: s["type"] == "animation" and s["animation"].get("modele") == "partage")
+    sc[p_]["voix_off"] = ("Plus simplement, c'est un partage égal. " if fr else "Put simply, it's an equal share. ") + sc[p_]["voix_off"]
+    # Résumé de la vidéo juste avant la clôture.
+    r = idx(lambda s: s["type"] == "etapes" and s["texte"] in ("À retenir", "Key takeaways"))
+    resume = sc.pop(r)
+    resume["texte"] = "En résumé" if fr else "To sum up"
+    resume["voix_off"] = resume["voix_off"].replace("Ce qu'il faut retenir.", "Pour résumer cette vidéo.").replace(
+        "What to remember.", "To sum up this video.")
+    sc.insert(idx(lambda s: s["type"] == "cloture"), resume)
+    return sc
 
 
 def chapitre(k, d, l):
@@ -645,7 +736,7 @@ def episode(l):
                             else "Next episode: *spread*. A question? *Ask in the comments*"), b["cloture"][l]))
     sc.append(S("fin", "Éveiller par les chiffres." if fr else "Enlightening through numbers.",
                 "ACTU-BASICS. Éveiller par les chiffres." if fr else "ACTU-BASICS. Enlightening through numbers."))
-    return sc
+    return standard_2911(sc, l)
 
 
 base = chap[4]
@@ -661,10 +752,10 @@ fiche = {
         "objectifs": conc["objectifs"],
         "prerequis": {"fr": ["S1.03 : types de variables (épisode EP-S1A)", "Pourcentages (épisode EP-M01)"],
                       "en": ["S1.03: types of variables (episode EP-S1A)", "Percentages (episode EP-M01)"]},
-        "hypotheses": {"fr": "Données fictives : 20 salariés d'une entreprise imaginaire, une classe, un café, des visiteurs. Aucun chiffre réel.",
-                       "en": "Made-up data: 20 employees of an imaginary company, a class, a café, visitors. No real numbers."},
+        "hypotheses": {"fr": "Données fictives : 20 salariés d'Actu-Basics Insurance, assureur fictif, une classe, un café, des visiteurs. Aucun chiffre réel.",
+                       "en": "Made-up data: 20 employees of Actu-Basics Insurance, a fictional insurer, a class, a café, visitors. No real numbers."},
     },
-    "validation": {"statut": "valide", "valide_par": "JG", "date": "2026-11-23"},   # vidéo FR et EN validée par JG
+    "validation": {"statut": "valide", "valide_par": "JG", "date": "2026-11-29"},   # reprise au standard du 29/11, lancement demandé par JG
     "sources": [],
     "editions": {},
 }
@@ -681,7 +772,8 @@ for l in ("fr", "en"):
 entete = ("# Épisode long EP-S2A « Résumer des données : tableaux, histogrammes, moyenne et médiane » (YOUTUBE_LESSON).\n"
           "# Assemblé le 22/11/2026 à partir des cinq fiches de chapitre validées (S2.01 à S2.05) et de la fiche de\n"
           "# conception contenus/conception/EP-S2A.yaml (validée par JG le 22/11/2026, PR #50), changements compris.\n"
-          "# Données fictives, aucun chiffre réel. Statut : validée par JG le 23/11/2026 (aperçu FR et EN du 22/11/2026).\n"
+          "# Données fictives, aucun chiffre réel. Statut : validée par JG le 23/11/2026 ; reprise au standard du 29/11/2026\n"
+          "# (ouverture mystère, Actu-Basics Insurance, définition formelle d'abord, résumé avant la clôture), lancement demandé par JG.\n"
           "# Références de méthode (citées dans la description, pas en pied d'image) : OpenStax, Introductory Statistics 2e,\n"
           "# « Frequency, Frequency Tables, and Levels of Measurement » et « Measures of the Center of the Data » ;\n"
           "# NIST/SEMATECH e-Handbook of Statistical Methods, « Histogram » (classes, densité).\n")
