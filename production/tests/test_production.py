@@ -2387,11 +2387,14 @@ def test_curiosite_mystere_et_barre_cachee():
                                                          {"valeur": 13.3, "libelle": "B"}], "unite": "M", "decimales": 1})
     assert not e and b["barres"][1]["valeur"] == 13.3
     assert valider({"modele": "barre_cachee", "barres": [{"valeur": 2.1}]})[0]
+    e, t = valider({"modele": "barre_cachee", "barres": [{"valeur": 10}, {"valeur": 12}], "depart": 9})
+    assert not e and t["depart"] == 9                       # axe tronqué (EP-M01, laboratoire 2)
+    assert valider({"modele": "barre_cachee", "barres": [{"valeur": 10}, {"valeur": 12}], "depart": 10})[0]
     fiche = charger_fiche(RACINE / "contenus/fiches/2026-11-act-a1-s01-interet-et-annuites.yaml")
     for langue in ("fr", "en"):
         for fmt in ("lecon", "video"):
             r = Rendu(fiche, langue, CHARTE, fmt, False)
-            for conf in (m, b):
+            for conf in (m, b, t):
                 s = Scene(type="animation", texte="D'où vient un *chiffre* ?", extra={"animation": conf})
                 plan = r._plan_animation(s)
                 fin = max(p["debut"] + p["duree"] for p in plan) + 0.5

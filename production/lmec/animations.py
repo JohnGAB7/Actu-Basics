@@ -63,7 +63,8 @@ Modèles :
                 visibles dès le début avec un « ? » ; chaque phase « revele » retourne la carte suivante ;
 - barre_cachee : deux barres (« barres » : valeur, libelle ; « unite », « decimales ») ; « reference » trace
                 la première, « cachee » montre la place de la seconde, vide, avec un « ? », « revele » la remplit
-                et écrit le rapport (× k) ;
+                et écrit le rapport (× k) ; « depart » tronque l'axe (longueurs comptées à partir de cette valeur,
+                nombres et rapport inchangés : un petit écart paraît énorme, EP-M01) ;
 - selection   : n icônes (avions ou entreprises) ; « depart » les montre, « selection » estompe
                 celles qui disparaissent, « echantillon » fait descendre les survivantes dans le cadre
                 des données observées, « filtre » trace la flèche « sélection par la survie ».
@@ -1828,6 +1829,9 @@ class AnimationsDonnees:
         kr = _ease(self._avancee(ph["revele"], t)) if "revele" in ph else 1.0
         g, haut, dr, bas = zone
         vmax = max(b1["valeur"], b2["valeur"]) or 1
+        # « depart » : axe tronqué (EP-M01, laboratoire « où commence l'axe ? ») ; les longueurs partent de cette
+        # valeur, les nombres affichés et le rapport restent les vrais.
+        depart = float(conf.get("depart", 0))
         pl = self.police("gras", 44)
         pv = self.police("affichage", 64)
         u = _texte_langue(unite, self.langue)
@@ -1850,7 +1854,7 @@ class AnimationsDonnees:
             lib = typographie(_texte_langue(b.get("libelle") or "", self.langue), self.langue)
             self._ecrire_gauche(d, g, y, [lib], pl, 0, self.c["texte"], min(1.0, (k if not cachee else kc) * 2))
             yb = y + pl.size * 1.4
-            lg = l_max * b["valeur"] / vmax
+            lg = l_max * max(0.0, b["valeur"] - depart) / ((vmax - depart) or 1)
             couleur = self.c["barre"]      # même série : même couleur ; le rapport porte l'accent
             if cachee:
                 # Place vide en pointillés, à la longueur exacte : on devine, puis elle se remplit.
