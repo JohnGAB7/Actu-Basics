@@ -404,16 +404,7 @@ Généré depuis `contenus/fiches/2026-12-ep-s1a-d-ou-vient-un-chiffre.yaml` (80
   - Nobody lied: it's the *luck of the draw*
 - Voix : Three samples, three answers, and none of them is fifty percent. Nobody lied: it's the luck of the draw. That's a survey's margin of error, and it's what the next episode is all about.
 
-### 75. etapes
-- Écran : Key takeaways
-  - Data are *measurements*, under a definition
-  - Who it's about: *population, unit, variable*
-  - Label, rank or quantity: the *scale* says what you can compute
-  - Every source has a *strength* and a *limit*
-  - Which *question*? Which *definition*? *Who* measured it, when and how?
-- Voix : What to remember. One: a statistical question expects answers that vary, and a data point is always a measurement, made by someone, under a definition. Two: before comparing, ask who the number is about, the population, the unit, the variable; changing the unit changes the number. Three: a number can be a label, a rank or a quantity, and the scale tells you which operations make sense. Four: census, survey, records or sensors, each source has a strength and a limit. In front of any number, ask three questions: which question, which definition, and who measured it, when and how?
-
-### 76. exercice
+### 75. exercice
 - Écran : A fictional town: its residents' *daily time* in transport, their main *mode of transport*, a *satisfaction score from 1 to 5*.
   1. Is this a statistical question?
   2. What are the population, the unit and the variable?
@@ -421,18 +412,27 @@ Généré depuis `contenus/fiches/2026-12-ep-s1a-d-ou-vient-un-chiffre.yaml` (80
   4. Every resident, 500 drawn at random, or bus card taps: one strength and one limit of each source?
 - Voix : Your turn, and pause the video to answer. A fictional town wants to know how long its residents spend in transport each day. It also asks for their main mode of transport and a satisfaction score from 1 to 5. One: is this a statistical question? Two: what are the population, the unit and the variable? Three: what type is each of the three variables? Four: the town is choosing between asking every resident, asking 500 residents drawn at random, or counting bus card taps; give one strength and one limit for each source.
 
-### 77. correction
+### 76. correction
   - Yes: times *vary* from one resident to another
   - Residents (age? week?); *one resident*; *minutes a day*
   - Time: *continuous*; mode: *nominal*; satisfaction: *ordinal*
 - Voix : One: yes, the times vary from one resident to another. Two: the population is the town's residents, to be specified (from what age? which week?); the unit is one resident; the variable is their daily time in transport, in minutes. Three: time is quantitative and continuous; the mode of transport is qualitative and nominal; satisfaction is qualitative and ordinal, and averaging it assumes equal gaps, which you should say.
 
-### 78. etapes
+### 77. etapes
 - Écran : Answer (continued)
   - Everyone: a *census*, complete but heavy
   - 500 at random: a *survey*, quick but with a margin of error
   - Card taps: *records*, huge, but bus only, and *taps*, not people
 - Voix : Four: everyone is a census, complete but heavy and costly; 500 at random is a survey, quick but with a margin of error and non-responses; card taps are records, huge and continuous, but they only see bus users, and they count taps, not people: the unit has changed.
+
+### 78. etapes
+- Écran : To sum up
+  - Data are *measurements*, under a definition
+  - Who it's about: *population, unit, variable*
+  - Label, rank or quantity: the *scale* says what you can compute
+  - Every source has a *strength* and a *limit*
+  - Which *question*? Which *definition*? *Who* measured it, when and how?
+- Voix : To sum up this video. One: a statistical question expects answers that vary, and a data point is always a measurement, made by someone, under a definition. Two: before comparing, ask who the number is about, the population, the unit, the variable; changing the unit changes the number. Three: a number can be a label, a rank or a quantity, and the scale tells you which operations make sense. Four: census, survey, records or sensors, each source has a strength and a limit. In front of any number, ask three questions: which question, which definition, and who measured it, when and how?
 
 ### 79. cloture
 - Écran : Next episode: *why a sample can lie*. A question? *Ask in the comments*

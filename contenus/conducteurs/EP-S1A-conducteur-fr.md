@@ -404,16 +404,7 @@ Généré depuis `contenus/fiches/2026-12-ep-s1a-d-ou-vient-un-chiffre.yaml` (80
   - Personne n'a menti : c'est le *hasard du tirage*
 - Voix : Trois échantillons, trois réponses, et aucune ne vaut cinquante pour cent. Personne n'a menti : c'est le hasard du tirage. C'est la marge d'erreur d'un sondage, et c'est tout l'objet du prochain épisode.
 
-### 75. etapes
-- Écran : À retenir
-  - Une donnée est une *mesure*, selon une définition
-  - De qui parle le chiffre : *population, individu, variable*
-  - Étiquette, rang ou quantité : l'*échelle* dit ce qu'on peut calculer
-  - Chaque source a une *force* et une *limite*
-  - Quelle *question* ? Quelle *définition* ? *Qui* a mesuré, quand et comment ?
-- Voix : Ce qu'il faut retenir. Un : une question statistique attend des réponses qui varient, et une donnée est toujours une mesure, faite par quelqu'un, selon une définition. Deux : avant de comparer, demandez de qui parle le chiffre, la population, l'individu, la variable ; changer d'individu change le chiffre. Trois : un nombre peut être une étiquette, un rang ou une quantité, et l'échelle dit quelles opérations ont un sens. Quatre : recensement, sondage, fichier ou capteurs, chaque source a une force et une limite. Devant n'importe quel chiffre, posez trois questions : quelle question, quelle définition, et qui a mesuré, quand et comment ?
-
-### 76. exercice
+### 75. exercice
 - Écran : Une commune fictive : le *temps quotidien* de ses habitants dans les transports, leur *mode de transport* principal, une note de *satisfaction de 1 à 5*.
   1. Est-ce une question statistique ?
   2. Quelle est la population, l'individu, la variable ?
@@ -421,18 +412,27 @@ Généré depuis `contenus/fiches/2026-12-ep-s1a-d-ou-vient-un-chiffre.yaml` (80
   4. Tous les habitants, 500 tirés au sort, ou les validations de cartes de bus : une force et une limite de chaque source ?
 - Voix : À vous, et mettez la vidéo en pause pour répondre. Une commune fictive veut savoir combien de temps ses habitants passent chaque jour dans les transports. Elle leur demande aussi leur mode de transport principal et une note de satisfaction de 1 à 5. Un : est-ce une question statistique ? Deux : quelle est la population, l'individu, la variable ? Trois : quel est le type de chacune des trois variables ? Quatre : la commune hésite entre interroger tous les habitants, en interroger 500 tirés au sort, ou compter les validations de cartes de bus ; donnez pour chaque source une force et une limite.
 
-### 77. correction
+### 76. correction
   - Oui : les durées *varient* d'un habitant à l'autre
   - Habitants (âge ? semaine ?) ; *un habitant* ; *minutes par jour*
   - Temps : *continue* ; mode : *nominale* ; satisfaction : *ordinale*
 - Voix : Un : oui, les durées varient d'un habitant à l'autre. Deux : la population, ce sont les habitants de la commune, à préciser (à partir de quel âge ? quelle semaine ?) ; l'individu, un habitant ; la variable, son temps quotidien dans les transports, en minutes. Trois : le temps est quantitatif continu ; le mode de transport est qualitatif nominal ; la satisfaction est qualitative ordinale, et en faire la moyenne suppose des écarts égaux, à dire.
 
-### 78. etapes
+### 77. etapes
 - Écran : Correction (suite)
   - Tous : *recensement*, complet mais lourd
   - 500 au hasard : *sondage*, rapide mais marge d'erreur
   - Validations : *fichier*, énorme, mais seulement le bus, et des *passages*, pas des personnes
 - Voix : Quatre : tout le monde, c'est un recensement, complet mais lourd et coûteux ; 500 tirés au sort, c'est un sondage, rapide mais avec une marge d'erreur et des non-réponses ; les validations, c'est un fichier, énorme et continu, mais il ne voit que les usagers du bus, et il compte des passages, pas des personnes : l'individu a changé.
+
+### 78. etapes
+- Écran : En résumé
+  - Une donnée est une *mesure*, selon une définition
+  - De qui parle le chiffre : *population, individu, variable*
+  - Étiquette, rang ou quantité : l'*échelle* dit ce qu'on peut calculer
+  - Chaque source a une *force* et une *limite*
+  - Quelle *question* ? Quelle *définition* ? *Qui* a mesuré, quand et comment ?
+- Voix : Pour résumer cette vidéo. Un : une question statistique attend des réponses qui varient, et une donnée est toujours une mesure, faite par quelqu'un, selon une définition. Deux : avant de comparer, demandez de qui parle le chiffre, la population, l'individu, la variable ; changer d'individu change le chiffre. Trois : un nombre peut être une étiquette, un rang ou une quantité, et l'échelle dit quelles opérations ont un sens. Quatre : recensement, sondage, fichier ou capteurs, chaque source a une force et une limite. Devant n'importe quel chiffre, posez trois questions : quelle question, quelle définition, et qui a mesuré, quand et comment ?
 
 ### 79. cloture
 - Écran : Prochain épisode : *pourquoi un échantillon peut mentir*. Une question ? *En commentaire*

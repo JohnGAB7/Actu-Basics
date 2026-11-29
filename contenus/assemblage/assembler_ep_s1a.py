@@ -397,6 +397,11 @@ def episode(l):
                         ["Everyone: a *census*, complete but heavy", "500 at random: a *survey*, quick but with a margin of error",
                          "Card taps: *records*, huge, but bus only, and *taps*, not people"])))
     sc = enonces(sc, l)
+    # Le résumé de la vidéo vient à la fin, juste avant la clôture (JG, 29/11/2026).
+    sc.append(sc.pop(_index(sc, lambda s: s["type"] == "etapes" and s["texte"] in ("À retenir", "Key takeaways"))))
+    sc[-1]["texte"] = "En résumé" if fr else "To sum up"
+    sc[-1]["voix_off"] = sc[-1]["voix_off"].replace("Ce qu'il faut retenir.", "Pour résumer cette vidéo.").replace(
+        "What to remember.", "To sum up this video.")
     sc.append(S("cloture", ("Prochain épisode : *pourquoi un échantillon peut mentir*. Une question ? *En commentaire*" if fr
                             else "Next episode: *why a sample can lie*. A question? *Ask in the comments*"), b["cloture"][l]))
     sc.append(S("fin", "Éveiller par les chiffres." if fr else "Enlightening through numbers.",
@@ -424,7 +429,7 @@ fiche = {
         "hypotheses": {"fr": "Chiffres de l'Insee des chapitres validés (Paris, recensement 2023 ; chômage, 2e trimestre 2026). Entreprise, village et commune fictifs, annoncés comme tels.",
                        "en": "Insee figures from the validated chapters (Paris, 2023 census; unemployment, Q2 2026). The company, village and town are made up, and labelled as such."},
     },
-    "validation": {"statut": "brouillon", "valide_par": "", "date": ""},   # aperçu FR et EN à valider par JG
+    "validation": {"statut": "valide", "valide_par": "JG", "date": "2026-11-29"},   # lancement demandé par JG le 29/11
     "sources": sources,
     "editions": {},
 }
@@ -442,7 +447,7 @@ entete = ("# Épisode long EP-S1A « D'où vient un chiffre ? Données, populati
           "# Assemblé le 28/11/2026, repris au nouveau standard le 29/11/2026, à partir des quatre fiches de chapitre validées par JG le 08/11/2026 (S1.01 à S1.04)\n"
           "# et de la fiche de conception contenus/conception/EP-S1A.yaml (PR #60, fusionnée le 28/11/2026), changements compris.\n"
           "# Généré par contenus/assemblage/assembler_ep_s1a.py : modifier ce script, pas ce fichier.\n"
-          "# Statut : brouillon, contenu à valider par JG (voix déjà validées, pas d'aperçu nécessaire pour la voix).\n")
+          "# Statut : validé par JG le 29/11/2026 (rendu final demandé).\n")
 out = R / "contenus/fiches/2026-12-ep-s1a-d-ou-vient-un-chiffre.yaml"
 out.write_text(entete + yaml.safe_dump(fiche, allow_unicode=True, sort_keys=False, width=1000), encoding="utf-8")
 print(out, sum(1 for _ in fiche["editions"]["fr"]["scenes"]), "scènes FR")

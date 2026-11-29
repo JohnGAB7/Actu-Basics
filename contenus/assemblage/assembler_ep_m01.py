@@ -294,6 +294,11 @@ def episode(l):
                 etapes=(["200 ÷ 4 : une graduation vaut *50* ; la troisième, *150*", "200 + 350 + 450 = *1 000 €*"] if fr else
                         ["200 ÷ 4: one step is worth *50*; the third mark, *150*", "200 + 350 + 450 = *€1,000*"])))
     sc = enonces(sc, l)
+    # Le résumé de la vidéo vient à la fin, juste avant la clôture (JG, 29/11/2026).
+    sc.append(sc.pop(_index(sc, lambda s: s["type"] == "etapes" and s["texte"] in ("À retenir", "Key takeaways"))))
+    sc[-1]["texte"] = "En résumé" if fr else "To sum up"
+    sc[-1]["voix_off"] = sc[-1]["voix_off"].replace("Ce qu'il faut retenir.", "Pour résumer cette vidéo.").replace(
+        "What to remember.", "To sum up this video.")
     sc.append(S("cloture", ("Prochain épisode : *d'où vient un chiffre*. Une question ? *En commentaire*" if fr
                             else "Next episode: *where a number comes from*. A question? *Ask in the comments*"), b["cloture"][l]))
     sc.append(S("fin", "Éveiller par les chiffres." if fr else "Enlightening through numbers.",
