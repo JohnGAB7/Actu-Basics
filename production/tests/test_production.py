@@ -1340,12 +1340,11 @@ def test_kokoro_absent_bascule_sur_le_secours(tmp_path, monkeypatch):
 # --------------------------------------------------------------------------- Chatterbox (voix française, JG 28/11/2026)
 def test_tts_yaml_chatterbox_pour_le_francais_seulement():
     config = yaml.safe_load((RACINE / "production/tts.yaml").read_text(encoding="utf-8"))
-    assert config["fournisseur_par_langue"] == {"fr": "chatterbox"}
-    assert config["fournisseur"] == "kokoro" and config["secours"]["chatterbox"] == "kokoro"
+    assert config["fournisseur_par_langue"] == {"fr": "chatterbox", "en": "chatterbox"}   # JG, 28 et 29/11/2026
+    assert config["fournisseur"] == "kokoro" and "chatterbox" not in config["secours"]    # jamais de repli Kokoro
     assert "chatterbox" not in tts_mod.FOURNISSEURS_PAYANTS
     assert creer_fournisseur("chatterbox", config, "fr").config["graine"] == 7
-    assert config["voix"]["en"]["kokoro"]["voix"] == "af_heart"                 # l'anglais reste sur Kokoro
-    assert config["voix"]["en"]["chatterbox"]["reference"]["kokoro_voix"] == "af_heart"   # comparaison seulement
+    assert config["voix"]["en"]["chatterbox"]["reference"]["kokoro_voix"] == "af_heart"   # timbre anglais
 
 
 def test_tts_yaml_sans_cle_en_double():

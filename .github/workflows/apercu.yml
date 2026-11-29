@@ -24,7 +24,7 @@ on:
         required: false
         default: ""
       voix:
-        description: "Voix pour toutes les langues (vide = tts.yaml : Chatterbox en français, Kokoro en anglais). Ex. chatterbox, kokoro"
+        description: "Voix pour toutes les langues (vide = tts.yaml : Chatterbox en français et en anglais). Ex. chatterbox, kokoro"
         required: false
         default: ""
 
@@ -79,6 +79,7 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       fiches: ${{ steps.fiches.outputs.fiches }}
+      langues: ${{ steps.fiches.outputs.langues }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -88,6 +89,7 @@ jobs:
         env:
           EVENT_NAME: ${{ github.event_name }}
           FICHE_DEMANDEE: ${{ inputs.fiche }}
+          LANGUES_DEMANDEES: ${{ inputs.langues }}
           PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
           PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
           PUSH_BEFORE: ${{ github.event.before }}
@@ -124,6 +126,11 @@ jobs:
           FICHES_JSON="$(printf '%s\n' "${FICHES[@]}" | sort -u | python3 -c 'import json,sys; print(json.dumps([l.strip() for l in sys.stdin if l.strip()]))')"
           echo "Fiches à rendre : $FICHES_JSON"
           echo "fiches=$FICHES_JSON" >> "$GITHUB_OUTPUT"
+          # Une tâche par langue : avec Chatterbox (≈ 35 s par phrase sur processeur), FR puis EN à la suite
+          # dépasserait la limite d'un job pour un épisode long (29/11/2026).
+          LANGUES_JSON="$(python3 -c 'import json,sys; print(json.dumps(sys.argv[1].split() or ["fr", "en"]))' "${LANGUES_DEMANDEES:-}")"
+          echo "Langues : $LANGUES_JSON"
+          echo "langues=$LANGUES_JSON" >> "$GITHUB_OUTPUT"
 
   apercu:
     needs: liste
@@ -131,7 +138,7 @@ jobs:
     # Cause des annulations précédentes : chaque image des scènes « formule » recalculait le rendu
     # mathtext (≈ 4,5 s par image, plus d'une heure et demie par langue). Corrigé par un cache ;
     # la limite d'origine de 60 minutes suffit de nouveau, pour une fiche.
-    timeout-minutes: 240   # épisodes longs (youtube_lesson) de 25 à 35 minutes : FR puis EN ; Chatterbox (FR, processeur) ajoute du temps (28/11/2026)
+    timeout-minutes: 240   # une langue par tâche ; épisode long avec Chatterbox (≈ 35 s par phrase) : environ 2 h 30 (29/11/2026)
     strategy:
       fail-fast: false
       # Limite de simultanéité (PR #16). Elle n'économise pas de minutes : seul le filtrage des fiches
@@ -139,6 +146,7 @@ jobs:
       max-parallel: 5
       matrix:
         fiche: ${{ fromJSON(needs.liste.outputs.fiches) }}
+        langue: ${{ fromJSON(needs.liste.outputs.langues) }}
     steps:
       - uses: actions/checkout@v4
 
@@ -173,7 +181,7 @@ jobs:
       - name: Téléchargement des voix manquantes
         run: python production/telecharger_voix.py
 
-      # Voix française : Chatterbox (tts.yaml, fournisseur_par_langue), dans son propre environnement.
+      # Voix : Chatterbox en français et en anglais (tts.yaml, fournisseur_par_langue), dans son propre environnement.
       - name: Chatterbox (voix française)
         id: chatterbox
         continue-on-error: true
@@ -187,21 +195,22 @@ jobs:
         uses: actions/cache/restore@v4
         with:
           path: .cache-tts
-          key: tts-kokoro-${{ steps.nom.outputs.nom }}-${{ github.run_id }}-${{ github.run_attempt }}
+          key: tts-${{ steps.nom.outputs.nom }}-${{ matrix.langue }}-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: |
+            tts-${{ steps.nom.outputs.nom }}-${{ matrix.langue }}-
+            tts-${{ steps.nom.outputs.nom }}-
             tts-kokoro-${{ steps.nom.outputs.nom }}-
-            tts-kokoro-
 
       - name: Rendu d'aperçu
         env:
           FICHE: ${{ matrix.fiche }}
           LMEC_TTS: ${{ github.event.inputs.voix }}   # vide : voix par langue de tts.yaml
-          LANGUES: ${{ github.event.inputs.langues }}
+          LANGUES: ${{ matrix.langue }}
           CHATTERBOX: ${{ steps.chatterbox.outcome }}
         run: |
-          # Rendu du français seul (JG, 28/11/2026) : jamais l'ancienne voix à la place de Chatterbox.
-          if [[ "$LANGUES" == *fr* && "$CHATTERBOX" != "success" && -z "$LMEC_TTS" ]]; then
-            echo "Chatterbox indisponible : rendu français arrêté (pas de repli sur Kokoro)."; exit 1
+          # Jamais l'ancienne voix à la place de Chatterbox (JG, 28/11/2026), en français comme en anglais (29/11/2026).
+          if [[ "$CHATTERBOX" != "success" && -z "$LMEC_TTS" ]]; then
+            echo "Chatterbox indisponible : rendu arrêté (pas de repli sur Kokoro)."; exit 1
           fi
           python production/produire.py "$FICHE" --mode apercu ${LANGUES:+--langues $LANGUES}   # voix par langue : tts.yaml
 
@@ -210,7 +219,7 @@ jobs:
         uses: actions/cache/save@v4
         with:
           path: .cache-tts
-          key: tts-kokoro-${{ steps.nom.outputs.nom }}-${{ github.run_id }}-${{ github.run_attempt }}
+          key: tts-${{ steps.nom.outputs.nom }}-${{ matrix.langue }}-${{ github.run_id }}-${{ github.run_attempt }}
 
       - name: Résumé lisible dans GitHub
         if: always()
@@ -231,6 +240,6 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: apercu-${{ github.run_number }}-${{ steps.nom.outputs.nom }}
+          name: apercu-${{ github.run_number }}-${{ steps.nom.outputs.nom }}-${{ matrix.langue }}
           path: sortie/
           retention-days: 14

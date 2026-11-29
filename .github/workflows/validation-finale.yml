@@ -14,7 +14,7 @@ on:
         description: "Chemin de la fiche validée (ex. contenus/fiches/2026-11-pic-population-mondiale.yaml)"
         required: true
       voix:
-        description: "Fournisseur de voix (par-langue : tts.yaml, Chatterbox en français et Kokoro en anglais)"
+        description: "Fournisseur de voix (par-langue : tts.yaml, Chatterbox en français et en anglais)"
         type: choice
         options: [par-langue, kokoro, chatterbox, piper, openai, elevenlabs]
         default: par-langue
@@ -26,7 +26,11 @@ jobs:
   final:
     runs-on: ubuntu-latest
     environment: production   # Settings → Environments → production → Required reviewers : JG
-    timeout-minutes: 350   # vertical 9:16 puis 16:9 YouTube ; un épisode long (EP-S2A, 30 min) prenait 2 h 30 avec Kokoro ; Chatterbox (FR) ajoute la synthèse sur processeur (maximum GitHub : 360)
+    timeout-minutes: 350   # vertical 9:16 puis 16:9 YouTube, une langue par tâche (Chatterbox ≈ 35 s par phrase ; maximum GitHub : 360)
+    strategy:
+      fail-fast: false
+      matrix:
+        langue: [fr, en]          # deux tâches en parallèle ; l'approbation « production » les couvre toutes les deux
     steps:
       - name: Rendu final depuis main seulement
         if: github.ref != 'refs/heads/main'
@@ -66,7 +70,7 @@ jobs:
         if: contains(fromJSON('["par-langue", "kokoro", "piper", "chatterbox"]'), github.event.inputs.voix)
         run: python production/telecharger_voix.py
 
-      - name: Chatterbox (voix française)
+      - name: Chatterbox
         if: github.event.inputs.voix == 'par-langue' || github.event.inputs.voix == 'chatterbox'
         continue-on-error: true
         uses: ./.github/actions/chatterbox
@@ -78,8 +82,10 @@ jobs:
         uses: actions/cache/restore@v4
         with:
           path: .cache-tts
-          key: tts-${{ github.event.inputs.voix }}-${{ github.run_id }}-${{ github.run_attempt }}
-          restore-keys: tts-${{ github.event.inputs.voix }}-
+          key: tts-${{ github.event.inputs.voix }}-${{ matrix.langue }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            tts-${{ github.event.inputs.voix }}-${{ matrix.langue }}-
+            tts-${{ github.event.inputs.voix }}-
 
       - name: Rendu final (refuse tout ce qui n'est pas prêt)
         env:
@@ -88,7 +94,7 @@ jobs:
           # Secrets : Settings → Secrets and variables → Actions. Jamais dans le dépôt.
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
-        run: python production/produire.py "$FICHE" --mode final ${VOIX:+--voix "$VOIX"}
+        run: python production/produire.py "$FICHE" --mode final --langues ${{ matrix.langue }} ${VOIX:+--voix "$VOIX"}
 
       # Même fiche, déclinaison 16:9 pour YouTube (sortie/<id>-16x9/). Un SHORT est ignoré.
       - name: Rendu final 16:9 YouTube (même fiche)
@@ -98,7 +104,7 @@ jobs:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
         run: |
-          python production/produire.py "$FICHE" --mode final ${VOIX:+--voix "$VOIX"} --horizontal --sortie sortie-16x9
+          python production/produire.py "$FICHE" --mode final --langues ${{ matrix.langue }} ${VOIX:+--voix "$VOIX"} --horizontal --sortie sortie-16x9
           shopt -s nullglob
           for d in sortie-16x9/*-16x9; do cp -r "$d" sortie/; done
           cat sortie-16x9/resume.md >> sortie/resume.md
@@ -116,7 +122,7 @@ jobs:
         uses: actions/cache/save@v4
         with:
           path: .cache-tts
-          key: tts-${{ github.event.inputs.voix }}-${{ github.run_id }}-${{ github.run_attempt }}
+          key: tts-${{ github.event.inputs.voix }}-${{ matrix.langue }}-${{ github.run_id }}-${{ github.run_attempt }}
 
       - name: Résumé lisible dans GitHub
         if: always()
@@ -127,7 +133,7 @@ jobs:
         if: success()
         uses: actions/upload-artifact@v4
         with:
-          name: final-${{ github.run_number }}
+          name: final-${{ github.run_number }}-${{ matrix.langue }}
           path: sortie/
           retention-days: 30
 
@@ -135,6 +141,6 @@ jobs:
         if: failure()
         uses: actions/upload-artifact@v4
         with:
-          name: refus-${{ github.run_number }}
+          name: refus-${{ github.run_number }}-${{ matrix.langue }}
           path: sortie/**/rapport-qc.md
           retention-days: 14

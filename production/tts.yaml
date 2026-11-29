@@ -7,9 +7,12 @@ fournisseur: kokoro         # kokoro | piper | openai | elevenlabs | manuel | te
 # Choix définitif de JG (2026-11-03, PR #15) : Kokoro pour le FR (ff_siwis) et pour l'EN. Piper reste le secours.
 
 # Fournisseur par langue, prioritaire sur « fournisseur » (sauf --voix ou LMEC_TTS, qui valent pour toutes).
-# Choix de JG (2026-11-28) après écoute comparée de la démo EP-S1A : Chatterbox (voix C) pour le français.
+# Choix de JG (2026-11-28) après écoute comparée de la démo EP-S1A : Chatterbox (voix C) pour le français ;
+# étendu à l'anglais pour les vidéos suivantes (JG, 2026-11-29). Les vidéos anglaises déjà rendues avec
+# Kokoro af_heart restent bonnes pour utilisation.
 fournisseur_par_langue:
   fr: chatterbox
+  en: chatterbox
 
 # Gratuité imposée (décision de JG) : aucun service payant, aucune clé, aucun crédit.
 # Avec true, openai et elevenlabs sont refusés et aucune requête payante ne part.
@@ -20,7 +23,7 @@ gratuit_uniquement: true
 # et le rapport le signale.
 secours:
   kokoro: piper
-  chatterbox: kokoro          # environnement Chatterbox absent : Kokoro, et le rapport le signale
+  # Pas de secours pour chatterbox (JG, 2026-11-28) : jamais l'ancienne voix à sa place ; le rendu s'arrête.
 
 voix:
   fr:
@@ -54,7 +57,7 @@ voix:
       reglages: {stability: 0.5, similarity_boost: 0.75}
   en:
     chatterbox:
-      # Pour comparaison seulement (démo demandée par JG le 28/11/2026) : l'anglais reste sur Kokoro af_heart.
+      # Voix anglaise des vidéos suivantes (JG, 2026-11-29), après la démo comparée du 28/11/2026.
       expressivite: 0.6
       cfg: 0.5
       graine: 7
