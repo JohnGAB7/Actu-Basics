@@ -25,4 +25,6 @@ Résumé (décision de JG, 2026-11-29) : chaque vidéo se termine par un résum�
 
 Mise en ligne (décision de JG, 2026-11-30) : chaque vidéo livrée s'accompagne d'une fiche de mise en ligne prête à copier (titre, description avec chapitres, playlist, miniature, sous-titres, réglages dont « contenu synthétique », tableau des liens), rangée dans la bibliothèque du projet. La publication reste manuelle, par JG.
 
-Réseaux courts (décision de JG, 2026-12-01) : sur TikTok, Reels et Shorts, des SHORT verticaux de 30 à 60 s (une idée, accroche dans les 2 premières secondes, renvoi vers l'épisode complet sur YouTube). Chaque vidéo, courte ou longue, invite à liker, commenter, partager et s'abonner, et pose une question au public pour susciter des commentaires.
+Appel à l'action (décision de JG, 2026-12-01) : chaque vidéo invite à liker, commenter, partager et s'abonner, et pose une question au public pour susciter des commentaires.
+
+Sigles (décision de JG, 2026-12-02) : la voix off ne prononce jamais un sigle (INSEE, PIB, BIT…), souvent mal lu par la synthèse vocale ; elle dit sa signification complète. Le sigle peut rester à l'écran.
