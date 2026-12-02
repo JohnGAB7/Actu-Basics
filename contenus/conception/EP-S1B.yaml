@@ -1,0 +1,165 @@
+# Fiche de conception d'ÉPISODE LONG, programme 1.13. Modèle : contenus/conception/EP-S1A.yaml.
+# Écrite par Claude le 2026-12-02, à la demande de JG (02/12/2026 : « EP-Q3 et EP-S1B », rendus dans quatre voix,
+# Chatterbox FR et EN, Kokoro FR et EN, pour choisir la voix).
+# Les quatre chapitres reprennent les fiches de production validées par JG (S1.05, S1.06, S1.07, S1.12) ; cette fiche
+# ne réécrit que ce qui est propre à l'épisode : ouverture, accueil, plan, fil rouge, définitions, laboratoires,
+# résumé, exercice de synthèse, clôture.
+# Règles appliquées : définition formelle d'abord, puis explication simple (JG, 29/11) ; animations (29/11) ;
+# résumé juste avant la clôture (29/11) ; appel à liker, commenter, partager, s'abonner et question au public
+# (01/12) ; aucun sigle prononcé par la voix, sa signification complète à la place (02/12).
+id_programme: EP-S1B
+statut: revue_claude            # à valider par JG avant l'assemblage de la fiche de production
+contient: [S1.05, S1.06, S1.07, S1.12]
+fiches_chapitres:
+  S1.05: contenus/fiches/2026-11-n1-s1-05-echantillon-et-biais-de-selection.yaml
+  S1.06: contenus/fiches/2026-11-n1-s1-06-observer-ou-experimenter.yaml
+  S1.07: contenus/fiches/2026-11-n1-s1-07-donnees-manquantes-erreurs-definitions.yaml
+  S1.12: contenus/fiches/2026-11-n1-s1-12-mesurer-juste.yaml
+fiche_production: "à créer après validation : contenus/fiches/2026-12-ep-s1b-pourquoi-un-echantillon-peut-mentir.yaml"
+
+titres:
+  fr: "Pourquoi un échantillon peut mentir : biais, expériences et mesures"
+  en: "Why a sample can lie: bias, experiments and measurement"
+  youtube_fr: "2,4 millions de réponses, et faux : pourquoi un échantillon peut mentir"
+  youtube_en: "2.4 million answers, and wrong: why a sample can lie"
+question_centrale:
+  fr: "Un chiffre tiré d'un échantillon peut être très précis et pourtant faux : comment le repérer ?"
+  en: "A number from a sample can be very precise and still wrong: how do you spot it?"
+
+position: {pilier: statistiques, niveau: 1, module: S1, rang_dans_module: 2}
+
+public:
+  prerequis: [EP-S1A]
+  niveau_maths: M0
+  rappel_conseille: [M0.01]
+  notions_utilisees:
+    - {notion: "Population, individu, variable", episode: EP-S1A, rappel: "Rappelées en une phrase au chapitre 1, avant la définition d'échantillon"}
+    - {notion: "Recensement et sondage", episode: EP-S1A, rappel: "Rappel à l'accueil : EP-S1A s'arrêtait sur trois tirages de 5 salariés (40 %, 60 %, 80 %)"}
+    - {notion: "Moyenne : total divisé par le nombre", episode: EP-S2A, rappel: "Dite au laboratoire 1 et au chapitre 3 (« on partage le total également »)"}
+    - {notion: "Pourcentage", episode: EP-M01, rappel: "2 sur 10 = 20 %, dit à l'écran au laboratoire 1"}
+
+objectifs:
+  fr:
+    - "Définir échantillon, échantillon représentatif et biais de sélection, et expliquer pourquoi la taille ne corrige pas le biais"
+    - "Distinguer une étude observationnelle d'une expérience randomisée, et dire ce que chacune permet de conclure"
+    - "Repérer une rupture de série, des non-réponses qui faussent un résultat et une erreur de saisie"
+    - "Distinguer bruit et biais, fiable et valide, et savoir que plus de données réduit le bruit mais pas le biais"
+  en:
+    - "Define sample, representative sample and selection bias, and explain why size does not fix bias"
+    - "Tell an observational study from a randomised experiment, and say what each lets you conclude"
+    - "Spot a break in a series, non-responses that distort a result, and a data-entry error"
+    - "Tell noise from bias and reliable from valid, and know that more data reduces noise but not bias"
+
+intuition: "Un échantillon ment rarement par hasard, et presque toujours par la façon dont on l'a choisi, dont on l'a comparé ou dont on l'a mesuré. Plus de données ne répare aucune des trois."
+exemple_fil_rouge: >-
+  Actu-Basics Insurance, assureur fictif de 20 salariés (toujours annoncé comme fictif), déjà suivi en EP-S1A et
+  EP-S2A, avec les mêmes 20 temps de trajet (moyenne 21,25 min ; 10 salariés sur 20 sous 20 min). Au laboratoire 1,
+  il envoie un questionnaire facultatif et seuls 10 volontaires répondent, surtout ceux qui ont un long trajet :
+  l'échantillon ment. Au chapitre 2, il veut savoir si une lettre de prévention réduit les sinistres de ses clients
+  et apprend à tirer au sort qui la reçoit. Au chapitre 3, une erreur de saisie dans son fichier de sinistres.
+  Au laboratoire 2, sa badgeuse ajoute 2 minutes à chaque arrivée : bruit et biais sur ses propres données.
+exemple_reel:
+  description: "Ceux des chapitres validés : sondage du Literary Digest, 1936 (Lusinchi, 2012 ; Lohr et Brick, 2017) ; Google Flu Trends, février 2013 (Lazer et coll., Science, 2014)."
+
+donnees_ou_simulation:
+  type: donnees_synthetiques
+  raison_du_choix: "Les mêmes 20 salariés qu'en EP-S1A : le spectateur voit qui répond et qui ne répond pas."
+  donnees:
+    temps_trajet_min: [4, 7, 9, 11, 12, 14, 15, 16, 18, 19, 21, 23, 25, 26, 27, 29, 32, 35, 38, 44]
+    repondants_lab1: [9, 16, 25, 26, 27, 29, 32, 35, 38, 44]   # 2 sur 10 sous 20 min (20 %) ; moyenne 28,1 min
+    badgeuse_lab2: {biais_min: 2, vrai_trajet_salarie_min: 21, mesures_affichees: [24, 22, 23, 25, 22, 23, 24, 23]}
+    # Badgeuse : vraie valeur 21 min, +2 min de biais, bruit de -1 à +2 min ; moyenne des 8 mesures 23,25 min.
+  parametres_simulation: "Aucun tirage aléatoire au rendu : répondants et mesures fixés à l'avance."
+
+deroule_episode:
+  - bloc: ouverture
+    duree_s: 25
+    forme: "Cartes mystère retournées une à une (modèle de la démo EP-S1A) : « 2,4 millions », « 54 % », « 61 % »"
+    fr: "Deux virgule quatre millions de réponses. Un sondage annonce cinquante-quatre pour cent pour un candidat. Le jour du vote, son adversaire obtient soixante et un pour cent. Le plus grand sondage de son époque s'est trompé de vainqueur. Comment est-ce possible ?"
+    en: "Two point four million answers. A poll gives one candidate fifty-four percent. On election day, his opponent gets sixty-one percent. The biggest poll of its time picked the wrong winner. How is that possible?"
+  - bloc: accueil
+    duree_s: 15
+    fr: "Bonjour, et merci d'être là. Dans l'épisode précédent, trois tirages de cinq salariés donnaient quarante, soixante ou quatre-vingts pour cent : c'était le hasard. Aujourd'hui, on voit comment un échantillon peut se tromper autrement que par hasard, et comment le repérer."
+    en: "Hi, and thanks for being here. In the last episode, three draws of five employees gave forty, sixty or eighty percent: that was chance. Today, we see how a sample can be wrong for reasons other than chance, and how to spot it."
+  - bloc: plan
+    duree_s: 15
+    fr: "Quatre étapes : l'échantillon et le biais de sélection ; observer ou expérimenter ; les données manquantes et les erreurs ; et mesurer juste. Avec deux laboratoires, un résumé et un exercice de synthèse corrigé."
+    en: "Four steps: samples and selection bias; observing or experimenting; missing data and errors; and measuring well. With two labs, a summary and a worked summary exercise."
+  - bloc: chapitre
+    id: S1.05
+    titre: {fr: "1. Pourquoi un sondage géant peut se tromper", en: "1. Why a giant poll can be wrong"}
+    duree_min: [5, 6]
+    definitions_formelles: "Échantillon : partie de la population sur laquelle on mesure effectivement la variable. Échantillon représentatif : échantillon dont la composition reproduit celle de la population pour ce qu'on veut mesurer. Biais de sélection : écart systématique entre l'échantillon et la population, dû à la façon de choisir ou de recueillir l'échantillon. Chaque définition est suivie de l'explication simple du chapitre validé."
+    changements: "L'accroche devient le titre numéroté (l'ouverture a déjà posé les chiffres). Les trois mots du chapitre (population, échantillon, représentatif) sont donnés d'abord sous leur forme formelle. Une animation « barre cachée » révèle 54 % puis 61 %. Exercice validé conservé (avis en ligne, téléphone fixe, salle de sport). « À retenir » passe dans le résumé."
+    transition: {fr: "Et si notre assureur faisait son propre sondage ? Essayons.", en: "What if our insurer ran its own survey? Let's try."}
+  - bloc: laboratoire
+    id: LAB-1
+    titre: {fr: "Laboratoire : qui répond ?", en: "Lab: who answers?"}
+    duree_s: 55
+    deroulement_fr: "Les 20 salariés d'Actu-Basics Insurance en pastilles, avec leur temps de trajet : moyenne 21,25 minutes, 10 sur 20 sous 20 minutes, soit 50 %. L'assureur envoie un questionnaire facultatif sur les trajets. Les pastilles qui répondent s'allument : 9, 16, 25, 26, 27, 29, 32, 35, 38 et 44 minutes. Ceux qui ont un long trajet ont plus envie d'en parler. Parmi les répondants, 2 sur 10 sous 20 minutes, soit 20 %, et une moyenne de 28,1 minutes. Ni le hasard ni un mensonge : c'est qui a répondu. Interroger cent fois plus de salariés de la même façon ne changerait rien."
+    deroulement_en: "Actu-Basics Insurance's 20 employees as dots, with their travel times: mean 21.25 minutes, 10 out of 20 under 20 minutes, so 50%. The insurer sends an optional survey about commuting. The dots that answer light up: 9, 16, 25, 26, 27, 29, 32, 35, 38 and 44 minutes. People with long commutes are keener to talk about them. Among respondents, 2 out of 10 under 20 minutes, so 20%, and a mean of 28.1 minutes. Not chance, not a lie: it's who answered. Asking a hundred times more employees the same way would change nothing."
+    moteur: "Modèle « foule » (20 pastilles) d'EP-S1A, mise en évidence des 10 répondants, deux compteurs."
+  - bloc: chapitre
+    id: S1.06
+    titre: {fr: "2. Observer ou expérimenter ?", en: "2. Observe or experiment?"}
+    duree_min: [5, 6]
+    definitions_formelles: "Étude observationnelle : étude où le chercheur mesure sans intervenir sur ce que les individus reçoivent ou choisissent. Expérience randomisée : étude où le chercheur attribue le traitement par tirage au sort. Groupe témoin : groupe qui ne reçoit pas le traitement étudié et sert de comparaison."
+    changements: "L'accroche devient le titre numéroté. Les trois définitions passent avant les exemples (café, essai). Scène ajoutée avec le fil rouge : Actu-Basics Insurance veut savoir si une lettre de prévention réduit les sinistres ; comparer les clients qui l'ont lue aux autres, c'est observer (ceux qui la lisent sont peut-être déjà prudents) ; tirer au sort les clients qui la reçoivent, c'est expérimenter. Simulation validée des 20 volontaires et 7 fumeurs conservée, en animation. Exercice validé conservé (quatre études)."
+    transition: {fr: "Même bien choisi, un échantillon peut perdre des réponses en route.", en: "Even a well-chosen sample can lose answers along the way."}
+  - bloc: chapitre
+    id: S1.07
+    titre: {fr: "3. Données manquantes, erreurs et définitions", en: "3. Missing data, errors and definitions"}
+    duree_min: [5, 6]
+    definitions_formelles: "Rupture de série : changement de définition ou de méthode de comptage qui rend les valeurs d'avant et d'après non directement comparables. Non-réponse : absence de réponse d'un individu de l'échantillon, à toute l'enquête ou à une question."
+    changements: "L'accroche devient le titre numéroté. Définitions formelles d'abord. La courbe des plaintes pour vol de vélo (ville fictive) devient une animation tracée. Scène ajoutée avec le fil rouge : dans le fichier des sinistres d'Actu-Basics Insurance, un montant de 2 500 € saisi « 2,5 » fait passer la moyenne de quatre sinistres de 2 500 € à environ 1 876 € (2 500, 2 500, 2 500 et 2,5). Exercice validé conservé (taux de chômage fictif et questionnaire)."
+    transition: {fr: "Il reste une dernière erreur, plus sournoise : celle de l'instrument lui-même.", en: "One last error remains, the sneakiest: the instrument itself."}
+  - bloc: chapitre
+    id: S1.12
+    titre: {fr: "4. Mesurer juste : bruit et biais", en: "4. Measuring well: noise and bias"}
+    duree_min: [5, 6]
+    definitions_formelles: "Bruit, ou erreur aléatoire : écart entre la mesure et la vraie valeur qui change au hasard d'une mesure à l'autre. Biais, ou erreur systématique : écart qui va toujours dans le même sens. Fiable : qui donne la même mesure quand on mesure deux fois la même chose. Valide : qui mesure vraiment ce qu'il prétend mesurer."
+    changements: "L'accroche (balance) devient le titre numéroté. Définitions formelles d'abord. La simulation des 30 pesées est une courbe animée. Sigles : la voix dit « les autorités sanitaires américaines », jamais leur sigle. Google Flu Trends est présenté comme « l'outil de Google qui estimait la grippe à partir des recherches ». Exercice validé conservé (enquête en ligne, 2 millions de réponses)."
+    transition: {fr: "Voyons ce que cela donne sur la badgeuse de notre assureur.", en: "Let's see what this looks like on our insurer's clock-in machine."}
+  - bloc: laboratoire
+    id: LAB-2
+    titre: {fr: "Laboratoire : la badgeuse qui avance", en: "Lab: the clock that runs fast"}
+    duree_s: 50
+    deroulement_fr: "Un salarié met vraiment 21 minutes. La badgeuse d'Actu-Basics Insurance ajoute 2 minutes, plus un petit écart au hasard. Huit jours de mesures s'affichent : 24, 22, 23, 25, 22, 23, 24, 23. La moyenne courante saute, puis se stabilise vers 23,25 minutes, jamais vers 21. Le bruit diminue avec les jours ; le biais de 2 minutes reste. La badgeuse est assez fiable, mais pas valide."
+    deroulement_en: "One employee's commute really takes 21 minutes. Actu-Basics Insurance's clock-in machine adds 2 minutes, plus a small random wobble. Eight days of readings appear: 24, 22, 23, 25, 22, 23, 24, 23. The running mean jumps around, then settles near 23.25 minutes, never near 21. The noise shrinks with the days; the 2-minute bias stays. The machine is fairly reliable, but not valid."
+    moteur: "Modèle « courbe » (moyenne courante) du chapitre 4."
+  - bloc: resume
+    duree_s: 45
+    fr: "Pour résumer cette vidéo. Un : un échantillon représentatif reproduit la population ; un biais de sélection l'en écarte, et la taille ne le corrige pas. Deux : observer montre un lien ; seule une expérience tirée au sort permet de conclure à un effet. Trois : devant un saut brutal, cherchez un changement de méthode ; devant des réponses manquantes, demandez qui ne répond pas ; devant une valeur étrange, vérifiez la saisie. Quatre : le bruit va dans tous les sens, le biais toujours dans le même ; plus de données réduit le bruit, pas le biais."
+    en: "To sum up this video. One: a representative sample mirrors the population; selection bias pulls it away, and size does not fix it. Two: observing shows a link; only a randomised experiment lets you conclude there is an effect. Three: faced with a sudden jump, look for a change of method; faced with missing answers, ask who doesn't answer; faced with an odd value, check the data entry. Four: noise goes every which way, bias always the same way; more data reduces noise, not bias."
+  - bloc: exercice_de_synthese
+    pause_secondes: 15
+    questions_a_l_ecran: true
+    fr: "À vous. Une appli de course à pied fictive affirme : « Nos 500 000 utilisateurs courent en moyenne 12 kilomètres par semaine ; courir avec notre appli fait progresser ». Un : qui manque dans cet échantillon ? Deux : peut-on conclure que l'appli fait progresser ? Que faudrait-il faire ? Trois : le compteur de pas de l'appli compte 5 % de trop pour tout le monde ; est-ce du bruit ou un biais, et 500 000 utilisateurs le corrigent-ils ? Mettez la vidéo en pause."
+    en: "Your turn. A fictional running app claims: 'Our 500,000 users run 12 kilometres a week on average; running with our app makes you improve.' One: who is missing from this sample? Two: can we conclude the app makes people improve? What would we need to do? Three: the app's step counter counts 5% too many for everyone; is that noise or bias, and do 500,000 users fix it? Pause the video."
+    correction_fr: "Un : ceux qui ne courent pas, ceux qui ont abandonné l'appli, ceux qui courent sans elle : les utilisateurs sont des volontaires, souvent les plus motivés. C'est un biais de sélection. Deux : non, c'est une observation ; ceux qui choisissent l'appli sont peut-être déjà plus motivés. Il faudrait tirer au sort qui l'utilise et comparer à un groupe témoin. Trois : c'est un biais, toujours dans le même sens ; 500 000 utilisateurs réduisent le bruit, pas ce biais de 5 %."
+    correction_en: "One: people who don't run, who gave up on the app, or who run without it: users are volunteers, often the most motivated. That is selection bias. Two: no, it's an observation; people who choose the app may already be more motivated. You would need to randomly assign who uses it and compare with a control group. Three: it's bias, always in the same direction; 500,000 users reduce the noise, not that 5% bias."
+  - bloc: cloture
+    duree_s: 25
+    fr: "Voilà : vous savez maintenant qu'un chiffre très précis peut être faux, et pourquoi. Dans le prochain épisode, on lit les pourcentages, les graphiques et le hasard sans se faire avoir. Et vous, quel sondage douteux avez-vous vu passer cette semaine ? Dites-le en commentaire. Si cette vidéo vous a été utile, abonnez-vous, laissez un like et partagez-la avec quelqu'un à qui elle servira. Merci d'avoir regardé, et à très vite !"
+    en: "That's it: you now know that a very precise number can be wrong, and why. In the next episode, we read percentages, charts and chance without getting fooled. And you, what dubious poll did you come across this week? Tell us in the comments. If this video was useful, subscribe, leave a like and share it with someone it will help. Thanks for watching, see you very soon!"
+    controle_qc: "Accueil après l'ouverture ; clôture avec « prochain épisode », « abonnez », « like », « partagez », « commentaire ». Prochain épisode : EP-S1C « Pourcentages, graphiques et hasard : lire un chiffre sans se faire avoir »."
+  - bloc: fin
+    duree_s: 4
+    fr: "Fin de marque : logo officiel et « Éveiller par les chiffres. »"
+    en: "Brand end card: official logo and “Enlightening through numbers.”"
+
+calculs_a_verifier:
+  - {expression: "sum([4,7,9,11,12,14,15,16,18,19,21,23,25,26,27,29,32,35,38,44]) / 20", attendu: 21.25, libelle: "Laboratoire 1, moyenne des 20"}
+  - {expression: "sum(1 for t in [9,16,25,26,27,29,32,35,38,44] if t < 20) / 10 * 100", attendu: 20, libelle: "Laboratoire 1, part sous 20 min chez les répondants"}
+  - {expression: "sum([9,16,25,26,27,29,32,35,38,44]) / 10", attendu: 28.1, libelle: "Laboratoire 1, moyenne des répondants"}
+  - {expression: "(2500 * 3 + 2.5) / 4", attendu: 1876, libelle: "Chapitre 3, moyenne avec l'erreur de saisie (arrondie)"}
+  - {expression: "sum([24,22,23,25,22,23,24,23]) / 8", attendu: 23.25, libelle: "Laboratoire 2, moyenne des 8 mesures"}
+  # Les calculs des chapitres restent ceux de leurs fiches validées.
+
+sigles: "Aucun sigle prononcé par la voix (JG, 02/12/2026). À l'écran, un sigle peut rester s'il est développé dans la voix."
+duree_estimee_min: [25, 31]
+format: youtube_lesson
+voix_a_comparer: "Quatre rendus finaux pour le choix de JG : Chatterbox FR, Chatterbox EN, Kokoro FR (ff_siwis), Kokoro EN (af_heart)."
+chapitres_youtube: ["0:00 Introduction", "1. Pourquoi un sondage géant peut se tromper", "Laboratoire : qui répond ?", "2. Observer ou expérimenter ?", "3. Données manquantes, erreurs et définitions", "4. Mesurer juste : bruit et biais", "Laboratoire : la badgeuse qui avance", "En résumé", "Exercice de synthèse"]
+a_trancher_par_le_relecteur:
+  - "Durée 25 à 31 min : acceptable, ou faut-il retirer un des deux laboratoires ?"
