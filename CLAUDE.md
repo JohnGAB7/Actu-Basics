@@ -28,3 +28,5 @@ Mise en ligne (décision de JG, 2026-11-30) : chaque vidéo livrée s'accompagne
 Appel à l'action (décision de JG, 2026-12-01) : chaque vidéo invite à liker, commenter, partager et s'abonner, et pose une question au public pour susciter des commentaires.
 
 Sigles (décision de JG, 2026-12-02) : la voix off ne prononce jamais un sigle (INSEE, PIB, BIT…), souvent mal lu par la synthèse vocale ; elle dit sa signification complète. Le sigle peut rester à l'écran.
+
+Voix et fin des vidéos (décision de JG, 2026-12-02) : Chatterbox seul, en français et en anglais (plus de rendu Kokoro). En français, la clôture est au tutoiement (« clique sur j'aime, partage et abonne-toi ») : Chatterbox prononce mal les finales en « -ez » (« likez », « abonnez-vous »).
