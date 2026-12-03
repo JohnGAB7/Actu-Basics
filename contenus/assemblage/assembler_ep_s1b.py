@@ -76,8 +76,8 @@ def formaliser(k, sc, l):
         i = _index(sc, lambda s: s["type"] == "etapes" and ("Trois mots" in s["texte"] or "Three words" in s["texte"]))
         sc[i]["texte"] = "Trois *définitions*" if fr else "Three *definitions*"
         sc[i]["etapes"] = (["*Population* : l'ensemble des individus sur lesquels porte l'étude",
-                            "*Échantillon* : la partie de la population sur laquelle on mesure *effectivement* la variable",
-                            "*Représentatif* : dont la composition reproduit celle de la population, pour ce qu'on mesure"]
+                            "*Échantillon* : la partie de la population *réellement* mesurée",
+                            "*Représentatif* : de même composition que la population"]
                            if fr else
                            ["*Population*: the set of units the study is about",
                             "*Sample*: the part of the population on which the variable is *actually* measured",
