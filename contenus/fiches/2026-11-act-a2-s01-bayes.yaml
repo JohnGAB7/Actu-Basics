@@ -80,7 +80,7 @@ editions:
         voix_off: "Commençons par une information qui change tout."
       - type: texte
         texte: "*P(A | B)* : la probabilité de A, *sachant* que B est arrivé"
-        voix_off: "Une probabilité conditionnelle, c'est la probabilité d'un événement A quand on sait déjà qu'un autre événement B est arrivé. On l'écrit P de A sachant B, avec une barre verticale. Savoir que B est arrivé, c'est restreindre le monde des possibles : on ne regarde plus toute la population, seulement ceux pour qui B est vrai. Et dans ce monde plus petit, la proportion de A peut être très différente."
+        voix_off: "Définition : la probabilité conditionnelle de A sachant B, notée P de A sachant B, avec une barre verticale, est la probabilité de l'événement A quand on sait que l'événement B est arrivé, avec P de B non nulle. En clair : savoir que B est arrivé, c'est restreindre le monde des possibles : on ne regarde plus toute la population, seulement ceux pour qui B est vrai. Et dans ce monde plus petit, la proportion de A peut être très différente."
       - type: etapes
         texte: "Le portefeuille vie de *Actu-Basics Insurance* : *10 000* assurés de 40 ans"
         etapes:
@@ -115,7 +115,7 @@ editions:
           - 'A\perp B\Leftrightarrow P(A\mid B)=P(A)'
           - 'A\perp B\Leftrightarrow P(A\cap B)=P(A)\,P(B)'
         note: "Exemple d'indépendance : deux lancers de dé, ou deux assurés sans lien entre eux."
-        voix_off: "Deux événements sont indépendants si savoir que l'un est arrivé ne change pas la probabilité de l'autre. Dans ce cas, la probabilité qu'ils arrivent ensemble est simplement le produit de leurs probabilités. Deux lancers de dé sont indépendants. Deux assurés qui ne se connaissent pas, qui ne vivent pas au même endroit, sont en général considérés comme indépendants. Cette hypothèse sera essentielle dans un instant."
+        voix_off: "Définition : deux événements A et B sont indépendants si la probabilité de A et B est égale au produit de leurs probabilités. Quand P de B n'est pas nulle, cela revient à dire que P de A sachant B est égale à P de A. En clair : savoir que l'un est arrivé ne change rien à la probabilité de l'autre. Deux lancers de dé sont indépendants. Deux assurés qui ne se connaissent pas, qui ne vivent pas au même endroit, sont en général considérés comme indépendants. Cette hypothèse sera essentielle dans un instant."
       - type: etapes
         texte: "Fumer et décéder : *pas* indépendants"
         etapes:
@@ -137,7 +137,7 @@ editions:
           - 'P(A)=\sum_j P(A\mid B_j)\,P(B_j)'
           - 'P(D)=0{,}003\times 0{,}128+0{,}001\times 0{,}872=0{,}001256'
         note: "Les classes Bⱼ forment une partition : chaque assuré est dans une et une seule classe."
-        voix_off: "Un assureur découpe son portefeuille en classes de risque : fumeurs et non-fumeurs, par exemple. Chaque assuré est dans une classe et une seule : on dit qu'elles forment une partition. La probabilité globale d'un événement est alors la moyenne des probabilités de chaque classe, pondérée par la taille des classes. C'est la formule des probabilités totales. Ici : zéro virgule trois pour cent fois douze virgule huit pour cent, plus zéro virgule un pour cent fois quatre-vingt-sept virgule deux pour cent. Le taux de décès du portefeuille vaut zéro virgule douze cinquante-six pour cent : environ douze à treize décès par an sur dix mille assurés."
+        voix_off: "La formule des probabilités totales énonce : si les événements B j forment une partition, c'est-à-dire que chaque issue appartient à un et un seul d'entre eux, alors la probabilité de A est la somme des P de A sachant B j, fois P de B j. En clair : un assureur découpe son portefeuille en classes de risque, fumeurs et non-fumeurs par exemple, et le taux global est la moyenne des taux de chaque classe, pondérée par la taille des classes. Ici : zéro virgule trois pour cent fois douze virgule huit pour cent, plus zéro virgule un pour cent fois quatre-vingt-sept virgule deux pour cent. Le taux de décès du portefeuille vaut zéro virgule douze cinquante-six pour cent : environ douze à treize décès par an sur dix mille assurés."
         verifier:
           - {expression: "0.003 * 0.128 + 0.001 * 0.872", attendu: 0.001256, libelle: "P(D)"}
           - {expression: "10000 * (0.003 * 0.128 + 0.001 * 0.872)", attendu: 12.56, libelle: "Décès attendus"}
@@ -152,24 +152,29 @@ editions:
           - 'P(B_j\mid A)=\dfrac{P(A\mid B_j)\,P(B_j)}{P(A)}'
           - 'P(F\mid D)=\dfrac{0{,}000384}{0{,}001256}\approx 30{,}6\ \%'
         note: "Formule de Thomas Bayes, publiée en 1763. On inverse le sens du conditionnement."
-        voix_off: "Un décès vient d'être déclaré. Quelle est la probabilité que l'assuré ait été fumeur ? On cherche cette fois P de F sachant D : on inverse le sens du conditionnement. La formule de Bayes répond : c'est la part des décès de fumeurs dans l'ensemble des décès. Zéro virgule zéro zéro zéro trois huit quatre, divisé par zéro virgule zéro zéro un deux cinq six : trente virgule six pour cent. Les fumeurs ne sont que douze virgule huit pour cent des assurés, mais ils représentent près d'un décès sur trois."
+        voix_off: "La formule de Bayes énonce : pour une partition B j et un événement A de probabilité non nulle, P de B j sachant A est égale à P de A sachant B j, fois P de B j, divisé par P de A. En clair : elle inverse le sens du conditionnement, de l'effet observé vers sa cause probable. Un décès vient d'être déclaré. Quelle est la probabilité que l'assuré ait été fumeur ? On cherche P de F sachant D : c'est la part des décès de fumeurs dans l'ensemble des décès. Zéro virgule zéro zéro zéro trois huit quatre, divisé par zéro virgule zéro zéro un deux cinq six : trente virgule six pour cent. Les fumeurs ne sont que douze virgule huit pour cent des assurés, mais ils représentent près d'un décès sur trois."
         verifier:
           - {expression: "100 * 0.000384 / 0.001256", attendu: 30.6, libelle: "P(F | D), en %"}
-      - type: courbe
+      - type: animation
         texte: "Parmi les *assurés*, puis parmi les *décès*"
-        courbe:
-          style: barres
-          points: [[0, 12.8], [1, 30.6]]
-          etiquettes: ["Fumeurs parmi les assurés", "Fumeurs parmi les décès"]
-          etiquettes_valeurs: ["12,8 %", "30,6 %"]
-          valeurs: true
-          y_min: 0
-          y_max: 40
-          axe_y: "Part des fumeurs (%)"
+        animation:
+          modele: barre_cachee
+          barres:
+            - {valeur: 12.8, libelle: "Fumeurs parmi les assurés"}
+            - {valeur: 30.6, libelle: "Fumeurs parmi les décès"}
+          unite: "%"
+          decimales: 1
+        verifier:
+          - {expression: "30.6 / 12.8", attendu: 2.4, tolerance: 0.05, libelle: "Rapport"}
         note: "Portefeuille fictif d'Actu-Basics Insurance, taux de décès fictifs de 0,3 % et 0,1 %."
-        voix_off: "Voici l'effet en image. À gauche, la part des fumeurs parmi tous les assurés : douze virgule huit pour cent. À droite, leur part parmi les décès : trente virgule six pour cent. Observer un décès est une information : elle déplace la probabilité vers la classe la plus risquée. C'est le raisonnement que fait un actuaire quand il cherche d'où viennent ses sinistres."
-      - type: texte
+        voix_off: "Voici l'effet en image. À gauche, la part des fumeurs parmi tous les assurés : douze virgule huit pour cent. À droite, leur part parmi les décès : trente virgule six pour cent. Observer un décès est une information : elle multiplie par environ deux virgule quatre la part des fumeurs, en déplaçant la probabilité vers la classe la plus risquée. C'est le raisonnement que fait un actuaire quand il cherche d'où viennent ses sinistres."
+      - type: animation
         texte: "Le piège : confondre *P(D | F)* et *P(F | D)*"
+        animation:
+          modele: mystere
+          cartes:
+            - {valeur: "0,3 %", libelle: "*P(D | F)* : décéder, sachant qu'on fume"}
+            - {valeur: "30,6 %", libelle: "*P(F | D)* : avoir fumé, sachant qu'on est décédé"}
         voix_off: "Attention au piège le plus courant en probabilités. P de D sachant F, la probabilité de décéder quand on fume, vaut zéro virgule trois pour cent : c'est petit. P de F sachant D, la probabilité d'avoir fumé quand on est décédé, vaut trente virgule six pour cent : c'est cent fois plus grand. Ce ne sont pas les mêmes questions, et la confusion entre les deux a déjà trompé des médecins, des juges et des journalistes. Avant chaque calcul, demandez-vous : sachant quoi ?"
       # ---------------------------------------------------------------- 5
       - type: titre
@@ -182,7 +187,7 @@ editions:
           - 'P(\text{aucun})=(1-p)^n'
           - 'P(\text{au moins un})=1-(1-p)^n'
         note: "Valable pour n événements indépendants de même probabilité p."
-        voix_off: "Combien de chances qu'au moins un assuré décède cette année ? Compter tous les cas, un décès, deux décès, trois décès, serait long. L'astuce : passer par le contraire. Avec n assurés indépendants, chacun survit avec la probabilité un moins p. Par indépendance, la probabilité qu'aucun ne décède est un moins p, puissance n. Et la probabilité d'au moins un décès, c'est tout le reste : un moins ce nombre."
+        voix_off: "Propriété : pour n événements indépendants de même probabilité p, la probabilité qu'aucun ne se produise vaut un moins p, puissance n, et la probabilité qu'au moins un se produise vaut un moins un moins p, puissance n. En clair : combien de chances qu'au moins un assuré décède cette année ? Compter tous les cas, un décès, deux décès, trois décès, serait long. L'astuce : passer par le contraire. Avec n assurés indépendants, chacun survit avec la probabilité un moins p. Par indépendance, la probabilité qu'aucun ne décède est un moins p, puissance n. Et la probabilité d'au moins un décès, c'est tout le reste : un moins ce nombre."
       - type: animation
         texte: "*1 000* assurés : au moins *un* décès dans l'année ?"
         animation: {modele: complement, valeur: 0.2846, phases: [gauche, droite, total]}
@@ -254,17 +259,17 @@ editions:
           - {expression: "0.98**20", attendu: 0.6676, libelle: "Aucun sinistre"}
           - {expression: "1 - 0.98**20", attendu: 0.3324, libelle: "Au moins un"}
       - type: etapes
-        texte: "À retenir"
+        texte: "En résumé"
         etapes:
           - "*P(A | B)* = P(A et B) ÷ P(B)"
           - "Indépendants : *P(A et B) = P(A) P(B)*"
           - "Probabilités totales : la *moyenne pondérée* des classes"
           - "Bayes : de l'*effet* vers la *cause* ; P(D | F) ≠ P(F | D)"
           - "Au moins un : *1 − (1 − p)ⁿ*"
-        voix_off: "Ce qu'il faut retenir. Une probabilité conditionnelle, c'est l'intersection divisée par la probabilité de ce qu'on sait. Deux événements sont indépendants si l'intersection est le produit. Les probabilités totales recomposent le taux global comme une moyenne pondérée des classes. Bayes remonte de l'effet observé vers la cause probable, et P de D sachant F n'est pas P de F sachant D. Enfin, la probabilité d'au moins un se calcule en passant par aucun."
+        voix_off: "Pour résumer cette vidéo. Une probabilité conditionnelle, c'est l'intersection divisée par la probabilité de ce qu'on sait. Deux événements sont indépendants si l'intersection est le produit. Les probabilités totales recomposent le taux global comme une moyenne pondérée des classes. Bayes remonte de l'effet observé vers la cause probable, et P de D sachant F n'est pas P de F sachant D. Enfin, la probabilité d'au moins un se calcule en passant par aucun."
       - type: cloture
-        texte: "Prochain épisode : *combien de sinistres cette année ?* Une question ? *En commentaire*"
-        voix_off: "Vous savez maintenant raisonner avec une information partielle. Prochain épisode : combien de sinistres l'assureur doit-il attendre cette année ? On découvre la loi binomiale et la loi de Poisson. Si cette vidéo vous a été utile, abonnez-vous, laissez un like et partagez-la. Et si l'exercice vous résiste, écrivez-nous en commentaire : on vous aide. Merci d'avoir regardé, et à très vite !"
+        texte: "Prochain épisode : *combien de sinistres cette année ?* Ton exemple ? *En commentaire*"
+        voix_off: "Voilà : tu sais maintenant raisonner avec une information partielle. Prochain épisode : combien de sinistres l'assureur doit-il attendre cette année ? On découvre la loi binomiale et la loi de Poisson. Et toi, as-tu déjà vu quelqu'un confondre P de A sachant B et P de B sachant A, dans un article ou un débat ? Dis-le en commentaire, et si l'exercice te résiste, écris-le aussi : on t'aide. Si cette vidéo t'a été utile, clique sur j'aime, partage-la et abonne-toi. Merci d'avoir regardé, et à très vite !"
       - type: fin
         texte: "Éveiller par les chiffres."
         voix_off: "ACTU-BASICS. Éveiller par les chiffres."
@@ -300,7 +305,7 @@ editions:
         voix_off: "Let's start with a piece of information that changes everything."
       - type: texte
         texte: "*P(A | B)*: the probability of A, *given* that B happened"
-        voix_off: "A conditional probability is the probability of an event A when we already know that another event B has happened. We write P of A given B, with a vertical bar. Knowing that B happened narrows the world of possibilities: we no longer look at the whole population, only at those for whom B is true. And in that smaller world, the share of A can be very different."
+        voix_off: "Definition: the conditional probability of A given B, written P of A given B, with a vertical bar, is the probability of event A when we know that event B has happened, with P of B not zero. In plain words: knowing that B happened narrows the world of possibilities: we no longer look at the whole population, only at those for whom B is true. And in that smaller world, the share of A can be very different."
       - type: etapes
         texte: "*Actu-Basics Insurance*'s life portfolio: *10,000* policyholders aged 40"
         etapes:
@@ -335,7 +340,7 @@ editions:
           - 'A\perp B\Leftrightarrow P(A\mid B)=P(A)'
           - 'A\perp B\Leftrightarrow P(A\cap B)=P(A)\,P(B)'
         note: "Example of independence: two dice rolls, or two unrelated policyholders."
-        voix_off: "Two events are independent if knowing that one happened does not change the probability of the other. In that case, the probability that they happen together is simply the product of their probabilities. Two dice rolls are independent. Two policyholders who do not know each other, and do not live in the same place, are usually treated as independent. This assumption will be essential in a moment."
+        voix_off: "Definition: two events A and B are independent if the probability of A and B equals the product of their probabilities. When P of B is not zero, this is the same as saying that P of A given B equals P of A. In plain words: knowing that one happened changes nothing about the probability of the other. Two dice rolls are independent. Two policyholders who do not know each other, and do not live in the same place, are usually treated as independent. This assumption will be essential in a moment."
       - type: etapes
         texte: "Smoking and dying: *not* independent"
         etapes:
@@ -357,7 +362,7 @@ editions:
           - 'P(A)=\sum_j P(A\mid B_j)\,P(B_j)'
           - 'P(D)=0.003\times 0.128+0.001\times 0.872=0.001256'
         note: "The classes Bⱼ form a partition: each policyholder is in one and only one class."
-        voix_off: "An insurer splits its portfolio into risk classes: smokers and non-smokers, for example. Each policyholder is in one class and only one: we say they form a partition. The overall probability of an event is then the average of the probabilities in each class, weighted by the size of the classes. That is the law of total probability. Here: zero point three percent times twelve point eight percent, plus zero point one percent times eighty-seven point two percent. The portfolio's death rate is zero point one two five six percent: about twelve to thirteen deaths a year out of ten thousand policyholders."
+        voix_off: "The law of total probability states: if the events B j form a partition, meaning every outcome belongs to one and only one of them, then the probability of A is the sum of P of A given B j, times P of B j. In plain words: an insurer splits its portfolio into risk classes, smokers and non-smokers for example, and the overall rate is the average of the class rates, weighted by the size of the classes. Here: zero point three percent times twelve point eight percent, plus zero point one percent times eighty-seven point two percent. The portfolio's death rate is zero point one two five six percent: about twelve to thirteen deaths a year out of ten thousand policyholders."
         verifier:
           - {expression: "0.003 * 0.128 + 0.001 * 0.872", attendu: 0.001256, libelle: "P(D)"}
           - {expression: "10000 * (0.003 * 0.128 + 0.001 * 0.872)", attendu: 12.56, libelle: "Expected deaths"}
@@ -372,24 +377,29 @@ editions:
           - 'P(B_j\mid A)=\dfrac{P(A\mid B_j)\,P(B_j)}{P(A)}'
           - 'P(S\mid D)=\dfrac{0.000384}{0.001256}\approx 30.6\%'
         note: "Thomas Bayes' formula, published in 1763. We reverse the direction of the conditioning."
-        voix_off: "A death has just been reported. What is the probability that the policyholder was a smoker? This time we want P of S given D: we reverse the direction of the conditioning. Bayes' theorem answers: it is the share of smoker deaths among all deaths. Zero point zero zero zero three eight four, divided by zero point zero zero one two five six: thirty point six percent. Smokers are only twelve point eight percent of policyholders, but they account for almost one death in three."
+        voix_off: "Bayes' theorem states: for a partition B j and an event A with non-zero probability, P of B j given A equals P of A given B j, times P of B j, divided by P of A. In plain words: it reverses the direction of the conditioning, from the observed effect to its likely cause. A death has just been reported. What is the probability that the policyholder was a smoker? We want P of S given D: it is the share of smoker deaths among all deaths. Zero point zero zero zero three eight four, divided by zero point zero zero one two five six: thirty point six percent. Smokers are only twelve point eight percent of policyholders, but they account for almost one death in three."
         verifier:
           - {expression: "100 * 0.000384 / 0.001256", attendu: 30.6, libelle: "P(S | D), %"}
-      - type: courbe
+      - type: animation
         texte: "Among *policyholders*, then among *deaths*"
-        courbe:
-          style: barres
-          points: [[0, 12.8], [1, 30.6]]
-          etiquettes: ["Smokers among policyholders", "Smokers among deaths"]
-          etiquettes_valeurs: ["12.8%", "30.6%"]
-          valeurs: true
-          y_min: 0
-          y_max: 40
-          axe_y: "Share of smokers (%)"
+        animation:
+          modele: barre_cachee
+          barres:
+            - {valeur: 12.8, libelle: "Smokers among policyholders"}
+            - {valeur: 30.6, libelle: "Smokers among deaths"}
+          unite: "%"
+          decimales: 1
+        verifier:
+          - {expression: "30.6 / 12.8", attendu: 2.4, tolerance: 0.05, libelle: "Rapport"}
         note: "Actu-Basics Insurance's made-up portfolio, made-up death rates of 0.3% and 0.1%."
-        voix_off: "Here is the effect in a picture. On the left, the share of smokers among all policyholders: twelve point eight percent. On the right, their share among deaths: thirty point six percent. Observing a death is information: it shifts the probability towards the riskier class. It is the reasoning an actuary uses when looking for where claims come from."
-      - type: texte
+        voix_off: "Here is the effect in a picture. On the left, the share of smokers among all policyholders: twelve point eight percent. On the right, their share among deaths: thirty point six percent. Observing a death is information: it multiplies the share of smokers by about two point four, shifting the probability towards the riskier class. It is the reasoning an actuary uses when looking for where claims come from."
+      - type: animation
         texte: "The trap: confusing *P(D | S)* and *P(S | D)*"
+        animation:
+          modele: mystere
+          cartes:
+            - {valeur: "0.3%", libelle: "*P(D | S)*: dying, given you smoke"}
+            - {valeur: "30.6%", libelle: "*P(S | D)*: having smoked, given you died"}
         voix_off: "Watch out for the most common trap in probability. P of D given S, the probability of dying when you smoke, is zero point three percent: small. P of S given D, the probability of having smoked when you have died, is thirty point six percent: a hundred times larger. They are not the same question, and confusing them has already misled doctors, judges and journalists. Before every calculation, ask yourself: given what?"
       # ---------------------------------------------------------------- 5
       - type: titre
@@ -402,7 +412,7 @@ editions:
           - 'P(\text{none})=(1-p)^n'
           - 'P(\text{at least one})=1-(1-p)^n'
         note: "Valid for n independent events with the same probability p."
-        voix_off: "What are the chances that at least one policyholder dies this year? Counting every case, one death, two deaths, three deaths, would take a long time. The trick: go through the opposite. With n independent policyholders, each survives with probability one minus p. By independence, the probability that none dies is one minus p, to the power n. And the probability of at least one death is everything else: one minus that number."
+        voix_off: "Property: for n independent events with the same probability p, the probability that none happens is one minus p, to the power n, and the probability that at least one happens is one minus one minus p, to the power n. In plain words: what are the chances that at least one policyholder dies this year? Counting every case, one death, two deaths, three deaths, would take a long time. The trick: go through the opposite. With n independent policyholders, each survives with probability one minus p. By independence, the probability that none dies is one minus p, to the power n. And the probability of at least one death is everything else: one minus that number."
       - type: animation
         texte: "*1,000* policyholders: at least *one* death this year?"
         animation: {modele: complement, valeur: 0.2846, phases: [gauche, droite, total]}
@@ -474,17 +484,17 @@ editions:
           - {expression: "0.98**20", attendu: 0.6676, libelle: "No claim"}
           - {expression: "1 - 0.98**20", attendu: 0.3324, libelle: "At least one"}
       - type: etapes
-        texte: "Key takeaways"
+        texte: "In summary"
         etapes:
           - "*P(A | B)* = P(A and B) ÷ P(B)"
           - "Independent: *P(A and B) = P(A) P(B)*"
           - "Total probability: the *weighted average* of the classes"
           - "Bayes: from *effect* to *cause*; P(D | S) ≠ P(S | D)"
           - "At least one: *1 − (1 − p)ⁿ*"
-        voix_off: "What to remember. A conditional probability is the intersection divided by the probability of what we know. Two events are independent if the intersection is the product. Total probability rebuilds the overall rate as a weighted average of the classes. Bayes goes back from the observed effect to the likely cause, and P of D given S is not P of S given D. Finally, the probability of at least one is computed by going through none."
+        voix_off: "To sum up this video. A conditional probability is the intersection divided by the probability of what we know. Two events are independent if the intersection is the product. Total probability rebuilds the overall rate as a weighted average of the classes. Bayes goes back from the observed effect to the likely cause, and P of D given S is not P of S given D. Finally, the probability of at least one is computed by going through none."
       - type: cloture
-        texte: "Next episode: *how many claims this year?* A question? *In the comments*"
-        voix_off: "You can now reason with partial information. Next episode: how many claims should the insurer expect this year? We discover the binomial and Poisson distributions. If this video helped, subscribe, leave a like and share it. And if the exercise gives you trouble, write to us in the comments: we will help. Thanks for watching, and see you very soon!"
+        texte: "Next episode: *how many claims this year?* Your example? *In the comments*"
+        voix_off: "There you go: you can now reason with partial information. Next episode: how many claims should the insurer expect this year? We discover the binomial and Poisson distributions. And you: have you ever seen someone confuse P of A given B with P of B given A, in an article or a debate? Tell us in the comments, and if the exercise gives you trouble, write that too: we will help. If this video helped, like it, share it and subscribe. Thanks for watching, and see you very soon!"
       - type: fin
         texte: "Enlightening through numbers."
         voix_off: "ACTU-BASICS. Enlightening through numbers."
