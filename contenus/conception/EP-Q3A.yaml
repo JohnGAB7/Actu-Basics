@@ -1,0 +1,62 @@
+# Fiche de conception d'ÉPISODE LONG EP-Q3A « Les pièges de l'intuition (1) ».
+# Écrite par Claude le 2026-12-06. Chapitres validés par JG : Q3.01 (le bus, 03/11/2026) et, le 06/12/2026,
+# les chapitres 2 à 6 du document « EP-Q3 : chapitres à valider » (bibliothèque du projet, ep-q3/).
+# Découpage décidé par JG le 04/12/2026 : EP-Q3A = chapitres 1 à 3 (bus, amis, régression) ;
+# EP-Q3B = chapitres 4 à 6 (coïncidences, main chaude, routes).
+# Règles appliquées : définition formelle d'abord, puis explication simple (29/11) ; animations (29/11) ;
+# résumé juste avant la clôture (29/11) ; question au public et appel à liker, commenter, partager, s'abonner
+# (01/12) ; aucun sigle prononcé (02/12) ; Chatterbox seul, clôture française au tutoiement (02/12).
+# Le texte complet des scènes est dans contenus/assemblage/assembler_ep_q3a.py.
+id_programme: EP-Q3A
+statut: valide                  # chapitres validés par JG le 06/12/2026 (« Oui je valide »)
+contient: [Q3.01, Q3.02, Q3.03]
+fiches_chapitres:
+  Q3.01: contenus/fiches/2026-11-pilote-q3-01-paradoxe-du-bus.yaml
+  Q3.02: "écrit dans l'assembleur (paradoxe de l'amitié)"
+  Q3.03: "écrit dans l'assembleur (régression vers la moyenne)"
+fiche_production: contenus/fiches/2026-12-ep-q3a-les-pieges-de-l-intuition-1.yaml
+
+titres:
+  fr: "Les pièges de l'intuition (1) : le bus, vos amis et la régression vers la moyenne"
+  en: "Traps of intuition (1): the bus, your friends and regression to the mean"
+  youtube_fr: "Pourquoi votre bus semble toujours en retard : 3 pièges de l'intuition"
+  youtube_en: "Why your bus always seems late: 3 traps of intuition"
+question_centrale:
+  fr: "Pourquoi le bon sens se trompe-t-il quand il regarde le monde à travers ce qu'il vit ?"
+  en: "Why does common sense go wrong when it sees the world through what it happens to experience?"
+
+position: {pilier: probabilites, module: Q3, rang_dans_module: 1}
+
+objectifs:
+  fr:
+    - "Définir le paradoxe de l'inspection et calculer l'attente moyenne avec des intervalles de 5 et 15 minutes"
+    - "Définir le paradoxe de l'amitié et calculer le nombre moyen d'amis des amis dans un petit réseau"
+    - "Définir la régression vers la moyenne et reconnaître une fausse preuve d'efficacité"
+  en:
+    - "Define the inspection paradox and work out the average wait with gaps of 5 and 15 minutes"
+    - "Define the friendship paradox and work out the average number of friends of friends in a small network"
+    - "Define regression to the mean and spot a false proof that something works"
+
+definitions_formelles:
+  inspection: "Paradoxe de l'inspection, ou biais de longueur : quand on observe à un instant pris au hasard, un intervalle a d'autant plus de chances d'être observé qu'il est long, proportionnellement à sa durée."
+  amitie: "Paradoxe de l'amitié : dans un réseau, le nombre moyen d'amis des amis est toujours supérieur ou égal au nombre moyen d'amis ; l'égalité n'a lieu que si tout le monde a autant d'amis."
+  regression: "Régression vers la moyenne : quand une mesure dépend en partie du hasard, les individus extrêmes à une première mesure sont en moyenne moins extrêmes à la seconde, sans que rien n'ait changé."
+
+donnees:
+  reseau: {A: [B, C, D, E], B: [A, C], C: [A, B], D: [A], E: [A]}   # 5 amitiés ; amis : 4, 2, 2, 1, 1
+  classes: [10, 10, 40]
+  conducteurs: {n: 1000, probabilite_sinistre: 0.1}   # fictif, Actu-Basics Insurance
+
+sources:
+  - "S. L. Feld, « Why Your Friends Have More Friends Than You Do », American Journal of Sociology 96 (6), 1991, p. 1464-1477."
+  - "F. Galton, « Regression towards mediocrity in hereditary stature », Journal of the Anthropological Institute 15, 1886."
+
+calculs_a_verifier:
+  - {expression: "(4 + 2 + 2 + 1 + 1) / 5", attendu: 2, libelle: "Nombre moyen d'amis"}
+  - {expression: "(4 * 4 + 2 * 2 + 2 * 2 + 1 * 1 + 1 * 1) / 10", attendu: 2.6, libelle: "Nombre moyen d'amis d'un ami"}
+  - {expression: "(10 * 10 + 10 * 10 + 40 * 40) / 60", attendu: 30, libelle: "Taille de classe vécue par un élève"}
+  - {expression: "1000 * 0.1 * 0.1", attendu: 10, libelle: "Avertis avec un nouveau sinistre"}
+
+prochain_episode: "EP-Q3B « Les pièges de l'intuition (2) » : coïncidences, main chaude, routes élargies."
+format: youtube_lesson
+duree_estimee_min: [15, 19]
