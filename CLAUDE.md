@@ -29,6 +29,6 @@ Appel à l'action (décision de JG, 2026-12-01) : chaque vidéo invite à liker,
 
 Sigles (décision de JG, 2026-12-02) : la voix off ne prononce jamais un sigle (INSEE, PIB, BIT…), souvent mal lu par la synthèse vocale ; elle dit sa signification complète. Le sigle peut rester à l'écran.
 
-Format étudiant (décision de JG, 2026-12-07, pour toutes les vidéos à venir) : chaque chapitre enseigne une compétence du cours, avec la définition et la formule, deux ou trois exemples résolus pas à pas, les erreurs fréquentes et des exercices gradués jusqu'au type examen ; chaque épisode est livré avec une fiche-résumé. Lire `00_STRATEGY/FORMAT_ETUDIANT.md` avant d'écrire une vidéo.
+Format étudiant (décision de JG, 2026-12-07, pour toutes les vidéos à venir) : chaque chapitre enseigne une compétence du cours, avec la définition et la formule, deux ou trois exemples résolus pas à pas, les erreurs fréquentes et des exercices gradués jusqu'au type examen ; chaque épisode est livré avec une fiche-résumé. Public (JG, 2026-12-07) : les vidéos doivent servir JG, du niveau baccalauréat jusqu'aux sommets de l'actuariat ou d'un métier quantitatif au Canada ou aux États-Unis ; vaut aussi pour le parcours actuariel. Lire `00_STRATEGY/FORMAT_ETUDIANT.md` avant d'écrire une vidéo.
 
 Voix et fin des vidéos (décision de JG, 2026-12-02) : Chatterbox seul, en français et en anglais (plus de rendu Kokoro). En français, la clôture est au tutoiement (« clique sur j'aime, partage et abonne-toi ») : Chatterbox prononce mal les finales en « -ez » (« likez », « abonnez-vous »).

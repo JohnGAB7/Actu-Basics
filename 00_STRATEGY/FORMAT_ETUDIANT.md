@@ -2,6 +2,14 @@
 
 > Décision de JG, 07/12/2026 : « Format étudiant pour tout ». Elle vaut pour toutes les vidéos à venir, des deux fils (statistiques et probabilités, parcours actuariel). Les vidéos déjà livrées ne sont pas reprises, sauf demande de JG.
 
+## Pour qui (précision de JG, 07/12/2026)
+
+Les vidéos doivent d'abord servir à JG. Point de départ : le niveau **baccalauréat**. Objectif : atteindre **les sommets de l'actuariat ou d'un métier quantitatif, au Canada ou aux États-Unis**. Cela vaut pour les deux fils, et en particulier pour le parcours actuariel :
+- la progression part de ce qu'un bachelier sait, et n'utilise rien qui n'a pas été enseigné avant ;
+- elle vise ce qu'on exige en Amérique du Nord : les examens professionnels d'actuariat (Society of Actuaries, Casualty Actuarial Society, reconnus par l'Institut canadien des actuaires) et les compétences des métiers quantitatifs ;
+- les exercices de type examen suivent le style de ces examens (questions à choix multiples, énoncés en anglais dans la version anglaise) ;
+- la voix dit le nom complet de chaque organisme, jamais son sigle.
+
 ## Pourquoi
 
 Les épisodes précédents racontaient surtout des histoires (le sondage de 1936, le bus, Galton). Ils éveillaient la curiosité, mais un étudiant n'en ressortait pas capable de résoudre un exercice de cours ou d'examen. Le format étudiant part de ce que l'étudiant doit **savoir faire** à la fin.
