@@ -1,6 +1,10 @@
-# Format étudiant des vidéos ACTU-BASICS
+# Format étudiant des supports d'enseignement ACTU-BASICS
 
 > Décision de JG, 07/12/2026 : « Format étudiant pour tout ». Elle vaut pour toutes les vidéos à venir, des deux fils (statistiques et probabilités, parcours actuariel). Les vidéos déjà livrées ne sont pas reprises, sauf demande de JG.
+
+## Champ d'application (précision de JG, 07/12/2026)
+
+« Tous les artefacts concernés par l'enseignement doivent avoir ces visions gravées et appliquées. » Ces règles valent donc pour **tout support d'enseignement**, quel que soit son format : vidéos longues et courtes, carrousels, fiches-résumés et fiches téléchargeables, pages de cours du site, séances, notebooks et exercices de code, documents et présentations. Partout : une compétence évaluable, le niveau de départ du baccalauréat, des animations ou des schémas qui font comprendre, tous les détails de calcul, les démonstrations utiles, des exercices gradués corrigés jusqu'au type examen. Pour un support fixe (fiche, page), « animé » se traduit par des schémas pas à pas, et par une animation interactive quand le support le permet.
 
 ## Pour qui (précision de JG, 07/12/2026)
 
