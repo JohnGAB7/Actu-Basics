@@ -1,0 +1,50 @@
+# Format étudiant des vidéos ACTU-BASICS
+
+> Décision de JG, 07/12/2026 : « Format étudiant pour tout ». Elle vaut pour toutes les vidéos à venir, des deux fils (statistiques et probabilités, parcours actuariel). Les vidéos déjà livrées ne sont pas reprises, sauf demande de JG.
+
+## Pourquoi
+
+Les épisodes précédents racontaient surtout des histoires (le sondage de 1936, le bus, Galton). Ils éveillaient la curiosité, mais un étudiant n'en ressortait pas capable de résoudre un exercice de cours ou d'examen. Le format étudiant part de ce que l'étudiant doit **savoir faire** à la fin.
+
+## La règle en une phrase
+
+Chaque chapitre enseigne **une compétence** du cours, qu'on peut évaluer par un exercice d'examen ; l'histoire ou l'exemple réel ne sert qu'à motiver la compétence, jamais à la remplacer.
+
+## Structure d'un chapitre
+
+1. **Compétence visée**, dite et affichée : « À la fin de ce chapitre, tu sais calculer… ».
+2. **Pourquoi c'est utile** : une situation concrète, en 20 à 30 secondes au plus.
+3. **Définition formelle**, puis **formule ou méthode** à l'écran, avec les notations du cours (en français, et le terme anglais à côté).
+4. **Explication simple** de la formule (règle de JG du 29/11).
+5. **Deux ou trois exemples résolus pas à pas**, du plus simple au plus proche de l'examen. Chaque étape de calcul est à l'écran et dite.
+6. **Erreurs fréquentes** : deux ou trois pièges classiques, avec le mauvais raisonnement et la correction.
+7. **Exercices gradués**, chacun avec une pause et une correction détaillée :
+   - un exercice d'**application directe** ;
+   - un exercice **intermédiaire** ;
+   - un exercice **de type examen** (énoncé en plusieurs questions).
+8. **À retenir** : la formule et la méthode, en trois lignes.
+
+## Structure d'un épisode
+
+- Ouverture courte (cartes mystère) et accueil.
+- **Prérequis** dits clairement, avec le lien vers l'épisode qui les enseigne.
+- **Plan** : les compétences de l'épisode.
+- Les chapitres, au format ci-dessus, avec des animations (règle du 29/11).
+- **Exercice de synthèse** de type examen, qui mélange les chapitres.
+- **Résumé** juste avant la clôture (règle du 29/11).
+- Clôture : question au public, appel à liker, commenter, partager et s'abonner (règle du 01/12), au tutoiement en français (règle du 02/12).
+
+## Fiche-résumé
+
+Chaque épisode est livré avec une **fiche-résumé d'une page** (définitions, formules, méthode, erreurs fréquentes, énoncés des exercices avec leurs réponses), en français et en anglais, rangée avec la vidéo dans la bibliothèque du projet. La description YouTube la mentionne.
+
+## Ce qui ne change pas
+
+- Aucun sigle prononcé par la voix (02/12).
+- Actu-Basics Insurance, assureur fictif, toujours annoncé comme tel.
+- Chaque nombre est recalculé par le moteur (`verifier`) ; chaque exercice a sa correction.
+- Chatterbox seul, en français et en anglais, sortis ensemble.
+
+## Durée
+
+Un épisode compte deux ou trois chapitres et dure de 15 à 25 minutes. Mieux vaut un épisode de plus qu'un chapitre sans exercices.
