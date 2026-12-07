@@ -1935,12 +1935,24 @@ class AnimationsDonnees:
             v = eff * n
             return formater_nombre(round(v, 2), self.langue, 0 if abs(v - round(v)) < 1e-9 else 2)
 
-        def branche(xa, ya, xb, yb, k, couleur, p, epais=5):
+        def branche(xa, ya, xb, yb, k, couleur, p, epais=5, pastille=False):
             if k <= 0:
                 return
             xe, ye = xa + (xb - xa) * k, ya + (yb - ya) * k
             d.line((xa, ya, xe, ye), fill=_melange(fond, couleur, min(1.0, 0.4 + k)), width=epais)
-            if k > 0.6:
+            if k > 0.6 and pastille:
+                # Second niveau : étiquette posée sur le trait, juste avant la feuille, dans une pastille du fond.
+                # Près des feuilles, deux étiquettes voisines sont écartées d'un pas entier : aucun chevauchement.
+                txt = self._proba_txt(p)
+                w, h = pp.getlength(txt), pp.size
+                xm = max(xa + w / 2 + 8, xb - w / 2 - 16)
+                f = (xm - xa) / max(1.0, xb - xa)
+                ym = ya + (yb - ya) * f + (-0.18 if yb < ya else 0.18) * h
+                a = (k - 0.6) / 0.4
+                d.rounded_rectangle((xm - w / 2 - 6, ym - h * 0.62, xm + w / 2 + 6, ym + h * 0.62), radius=8,
+                                    fill=_melange(fond, fond, a))
+                d.text((xm - w / 2, ym - h * 0.62), txt, font=pp, fill=_melange(fond, self.c["texte"], a))
+            elif k > 0.6:
                 txt = self._proba_txt(p)
                 xm, ym = xa + (xb - xa) * 0.42, ya + (yb - ya) * 0.42
                 w = pp.getlength(txt)
@@ -1967,7 +1979,7 @@ class AnimationsDonnees:
                 visee = (i, j) in cibles and kt > 0
                 bayes = ib == i and (i, j) in cibles and kb > 0
                 couleur = orr if bayes else (acc if visee else trait)
-                branche(fin + 14, y1[i], x2 - 12, yf[(i, j)], k2, couleur, s_["p"], 8 if visee else 5)
+                branche(fin + 14, y1[i], x2 - 12, yf[(i, j)], k2, couleur, s_["p"], 8 if visee else 5, pastille=True)
                 if k2 <= 0:
                     continue
                 yl = yf[(i, j)]

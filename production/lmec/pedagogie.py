@@ -559,6 +559,11 @@ def valider_scene(type_: str, s: dict, ctx: str, erreurs: list[str]) -> dict:
         extra["pause"] = float(pause)
         if s.get("etiquette") is not None:
             extra["etiquette"] = str(s["etiquette"])
+        if s.get("choix") is not None:          # QCM de type examen : réponses A à E au lieu de 1 à 5
+            if not isinstance(s["choix"], bool):
+                erreurs.append(f"{ctx}.choix : true (réponses A à E, type examen) ou false")
+            elif s["choix"]:
+                extra["choix"] = True
         if s.get("questions") is not None:
             q = _liste_textes(s.get("questions"), f"{ctx}.questions", erreurs)
             if len(q) > 5:
