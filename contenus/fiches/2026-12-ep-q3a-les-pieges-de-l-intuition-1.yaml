@@ -1,0 +1,917 @@
+# Épisode long EP-Q3A « Les pièges de l'intuition (1) » (YOUTUBE_LESSON) : le bus, les amis, la régression.
+# Assemblé le 06/12/2026 : chapitre 1 repris de la fiche Q3.01 validée par JG (03/11/2026) ; chapitres 2 et 3
+# écrits d'après le document de chapitres validé par JG le 06/12/2026. Conception : contenus/conception/EP-Q3A.yaml.
+# Généré par contenus/assemblage/assembler_ep_q3a.py : modifier ce script, pas ce fichier.
+id: 2026-12-ep-q3a-les-pieges-de-l-intuition-1
+type_fiche: pedagogique
+famille: comprendre_les_probabilites
+format: youtube_lesson
+habillage_sonore: true
+theme: EP-Q3A · Les pièges de l'intuition (1)
+pedagogie:
+  niveau: decouverte
+  objectifs:
+    fr:
+    - Définir le paradoxe de l'inspection et calculer l'attente moyenne avec des intervalles de 5 et 15 minutes
+    - Définir le paradoxe de l'amitié et calculer le nombre moyen d'amis des amis dans un petit réseau
+    - Définir la régression vers la moyenne et reconnaître une fausse preuve d'efficacité
+    en:
+    - Define the inspection paradox and work out the average wait with gaps of 5 and 15 minutes
+    - Define the friendship paradox and work out the average number of friends of friends in a small network
+    - Define regression to the mean and spot a false proof that something works
+  prerequis:
+    fr:
+    - La moyenne
+    - Lire une fraction et un pourcentage
+    en:
+    - The mean
+    - Reading a fraction and a percentage
+  hypotheses:
+    fr: 'Bus : on arrive à un instant pris au hasard. Réseau, école, conducteurs et assureur fictifs, annoncés comme tels. Faits historiques : Feld (1991) et Galton (1886).'
+    en: 'Bus: you turn up at a random moment. The network, school, drivers and insurer are made up, and labelled as such. Historical facts: Feld (1991) and Galton (1886).'
+validation:
+  statut: valide
+  valide_par: JG
+  date: '2026-12-06'
+sources:
+- nom:
+    fr: S. L. Feld, Why Your Friends Have More Friends Than You Do, American Journal of Sociology 96 (6), 1991
+    en: S. L. Feld, Why Your Friends Have More Friends Than You Do, American Journal of Sociology 96 (6), 1991
+  url: https://www.jstor.org/stable/2781907
+  date_consultation: '2026-12-06'
+- nom:
+    fr: F. Galton, Regression towards mediocrity in hereditary stature, Journal of the Anthropological Institute 15, 1886
+    en: F. Galton, Regression towards mediocrity in hereditary stature, Journal of the Anthropological Institute 15, 1886
+  url: https://www.jstor.org/stable/2841583
+  date_consultation: '2026-12-06'
+editions:
+  fr:
+    titre: 'Pourquoi votre bus semble toujours en retard : 3 pièges de l''intuition'
+    legende: 'Un bus toutes les 10 minutes, et pourtant 6 min 15 d''attente moyenne. Quatre personnes sur cinq qui ont moins d''amis que leurs amis. Une lettre d''avertissement qui semble diviser les sinistres par dix sans rien faire. Trois pièges de l''intuition : le paradoxe de l''inspection, le paradoxe de l''amitié et la régression vers la moyenne, avec leur définition, des animations, un exercice corrigé par chapitre, un résumé et un exercice de synthèse. Sources : S. L. Feld, American Journal of Sociology, 1991 ; F. Galton, Journal of the Anthropological Institute, 1886. Réseau, école, conducteurs et assureur fictifs. Quel piège vous a déjà eu ? Dites-le en commentaire.
+
+      '
+    hashtags:
+    - probabilites
+    - statistiques
+    - paradoxe
+    scenes:
+    - type: accroche
+      texte: Votre *intuition* vous trompe
+      voix_off: Votre intuition vous trompe.
+    - type: animation
+      texte: Trois chiffres qui *défient le bon sens*
+      animation:
+        modele: mystere
+        cartes:
+        - valeur: 10 min
+          libelle: Entre deux bus
+        - valeur: 6 min 15
+          libelle: D'attente moyenne
+        - valeur: 4 sur 5
+          libelle: Moins d'amis que leurs amis
+      voix_off: 'Un bus toutes les dix minutes, et pourtant six minutes et quart d''attente en moyenne. Quatre personnes sur cinq qui ont moins d''amis que leurs amis. Et pas qu''un peu : votre bon sens se trompe. Trois pièges aujourd''hui, trois autres dans l''épisode suivant, et à chaque fois, comment les déjouer.'
+      verifier:
+      - expression: 0.25 * 2.5 + 0.75 * 7.5
+        attendu: 6.25
+        libelle: Attente moyenne, en min
+    - type: accueil
+      texte: Bonjour, et *bienvenue* !
+      voix_off: Bonjour, et merci d'être là. Dans cet épisode, on met votre intuition à l'épreuve sur trois situations du quotidien. À chaque fois, le bon sens donne une réponse, et les chiffres en donnent une autre.
+    - type: etapes
+      texte: Au programme
+      disposition: cartes
+      etapes:
+      - Le *bus* toujours en retard
+      - Vos *amis* ont plus d'amis
+      - La *régression* vers la moyenne
+      voix_off: 'Trois étapes : le bus qui semble toujours en retard ; vos amis, qui ont plus d''amis que vous ; et la régression vers la moyenne. Avec un exercice corrigé par chapitre, un résumé et un exercice de synthèse.'
+    - type: titre
+      numero: '1'
+      texte: Pourquoi votre bus semble toujours en retard
+      voix_off: Un bus passe toutes les dix minutes en moyenne. On devrait donc attendre cinq minutes en moyenne. Alors pourquoi a-t-on si souvent l'impression d'attendre plus longtemps ?
+    - type: texte
+      texte: '*Paradoxe de l''inspection* : observé à un instant pris au hasard, un intervalle a d''autant plus de chances d''être vu qu''il est *long*'
+      voix_off: 'D''abord, la définition. Le paradoxe de l''inspection, qu''on appelle aussi biais de longueur : quand on observe à un instant pris au hasard, un intervalle a d''autant plus de chances d''être observé qu''il est long, proportionnellement à sa durée. Gardez cette phrase en tête : on va la voir à l''œuvre, minute par minute.'
+    - type: texte
+      texte: Si les bus sont *parfaitement réguliers*, l'attente moyenne est bien de *5 minutes*
+      note: 'Hypothèse : on arrive à l''arrêt à un instant pris au hasard, sans regarder les horaires.'
+      voix_off: 'Commençons par le cas simple. Si un bus passe exactement toutes les dix minutes, et que vous arrivez à un moment pris au hasard, vous attendez entre zéro et dix minutes. En moyenne, cinq minutes : la moitié de l''intervalle.'
+      verifier:
+      - expression: 10 / 2
+        attendu: 5
+        libelle: Attente moyenne, bus réguliers, en min
+    - type: etapes
+      texte: Mais les bus *ne sont pas réguliers*
+      etapes:
+      - Un intervalle de *5 minutes*
+      - Puis un intervalle de *15 minutes*
+      - 'Et ainsi de suite : en moyenne, toujours *10 minutes*'
+      voix_off: 'Dans la réalité, les bus se rattrapent et se suivent de près. Imaginons qu''ils alternent : d''abord un intervalle de cinq minutes. Puis un intervalle de quinze minutes. Et ainsi de suite. L''intervalle moyen vaut toujours dix minutes.'
+      verifier:
+      - expression: (5 + 15) / 2
+        attendu: 10
+        libelle: Intervalle moyen, en min
+    - type: exercice
+      texte: Bus toutes les 5 puis 15 minutes. L'attente moyenne est-elle *plus courte*, *égale* ou *plus longue* que 5 minutes ?
+      etiquette: DÉFI
+      pause: 5
+      voix_off: À votre avis, avec ces bus irréguliers, l'attente moyenne est-elle plus courte, égale, ou plus longue que cinq minutes ?
+    - type: titre
+      numero: '1.1'
+      texte: Où tombe-t-on ?
+      voix_off: Pour répondre, il faut se demander dans quel intervalle on a des chances d'arriver.
+    - type: etapes
+      texte: Sur 20 minutes, le long intervalle occupe *15 minutes*
+      etapes:
+      - 'Court intervalle : 5 min sur 20, soit *25 %* des chances'
+      - 'Long intervalle : 15 min sur 20, soit *75 %* des chances'
+      voix_off: 'Regardons une période de vingt minutes : un court intervalle, puis un long. Si vous arrivez au hasard, vous tombez dans le court intervalle avec une probabilité de cinq sur vingt, soit vingt-cinq pour cent. Et dans le long intervalle avec une probabilité de quinze sur vingt, soit soixante-quinze pour cent.'
+      verifier:
+      - expression: 100 * 5 / 20
+        attendu: 25
+        libelle: Chances de tomber dans le court intervalle, en %
+      - expression: 100 * 15 / 20
+        attendu: 75
+        libelle: Chances de tomber dans le long intervalle, en %
+    - type: animation
+      texte: Le long intervalle, *trois fois* plus de chances
+      animation:
+        modele: barre_cachee
+        unite: '%'
+        barres:
+        - valeur: 25
+          libelle: Court intervalle, 5 min
+        - valeur: 75
+          libelle: Long intervalle, 15 min
+        decimales: 0
+      univers: immersif
+      voix_off: 'En image : vingt-cinq pour cent de chances pour le court intervalle. Et pour le long ? Soixante-quinze pour cent. Trois fois plus, simplement parce qu''il dure trois fois plus longtemps.'
+      verifier:
+      - expression: 75 / 25
+        attendu: 3
+        libelle: Rapport des chances
+    - type: texte
+      texte: 'Les longs intervalles *durent plus longtemps* : on a donc plus de chances d''y arriver'
+      voix_off: C'est tout le paradoxe. Il y a autant de longs intervalles que de courts. Mais les longs durent plus longtemps, donc on a beaucoup plus de chances d'arriver pendant l'un d'eux.
+    - type: titre
+      numero: '1.2'
+      texte: L'attente moyenne
+      voix_off: Calculons maintenant l'attente moyenne.
+    - type: etapes
+      texte: Dans chaque intervalle, on attend *la moitié* en moyenne
+      etapes:
+      - 'Court intervalle : *2,5 minutes* d''attente'
+      - 'Long intervalle : *7,5 minutes* d''attente'
+      voix_off: Une fois dans un intervalle, on attend en moyenne la moitié de sa durée. Dans un intervalle de cinq minutes, deux minutes et demie. Dans un intervalle de quinze minutes, sept minutes et demie.
+    - type: formule
+      texte: On pondère par les chances
+      formule:
+      - 0{,}25\times 2{,}5+0{,}75\times 7{,}5
+      - =0{,}625+5{,}625
+      - =6{,}25\ \mathrm{min}
+      note: 'Condition : le voyageur arrive à un instant indépendant des horaires des bus.'
+      voix_off: 'On combine les deux, chacun avec ses chances. Vingt-cinq pour cent de chances d''attendre deux minutes et demie, plus soixante-quinze pour cent de chances d''attendre sept minutes et demie. Cela fait zéro virgule six cent vingt-cinq, plus cinq virgule six cent vingt-cinq : six minutes et quart.'
+      verifier:
+      - expression: 0.25 * 2.5 + 0.75 * 7.5
+        attendu: 6.25
+        libelle: Attente moyenne, en min
+    - type: chiffre
+      valeur: 6.25
+      decimales: 2
+      suffixe:
+        fr: ' min'
+        en: ' min'
+      texte: d'attente moyenne, au lieu de *5 minutes*
+      note: Pour le même bus toutes les 10 minutes en moyenne.
+      voix_off: 'Réponse au défi : l''attente moyenne est plus longue. Six minutes et quart au lieu de cinq, pour le même nombre de bus. Rien n''a changé dans l''horaire moyen : seule la régularité a changé.'
+      verifier:
+      - expression: (5 ** 2 + 15 ** 2) / 2 / (2 * 10)
+        attendu: 6.25
+        libelle: Attente moyenne par la formule générale, en min
+    - type: texte
+      texte: Plus les bus sont *irréguliers*, plus on attend
+      note: 'Processus de Poisson (intervalles exponentiels de moyenne 10 min) : 10 min d''attente moyenne.'
+      voix_off: Et plus les bus sont irréguliers, plus l'attente moyenne s'allonge. Imaginons maintenant que les bus arrivent selon un processus de Poisson, avec un intervalle moyen de dix minutes entre deux bus. Les temps entre les arrivées suivent alors une loi exponentielle. Dans ce modèle, même si l'intervalle moyen est de dix minutes, l'attente moyenne d'une personne qui arrive à un instant choisi au hasard est elle aussi de dix minutes. C'est l'objet d'une autre vidéo, sur la loi exponentielle.
+    - type: exercice
+      texte: Les intervalles valent maintenant *2* et *18 minutes*. Quelle est l'attente moyenne ?
+      pause: 8
+      voix_off: À vous. Les bus alternent maintenant des intervalles de deux minutes et de dix-huit minutes. L'intervalle moyen vaut toujours dix minutes. Quelle est l'attente moyenne ?
+      verifier:
+      - expression: (2 + 18) / 2
+        attendu: 10
+        libelle: Intervalle moyen de l'exercice, en min
+    - type: correction
+      etapes:
+      - 'Chances : 2 sur 20 = 10 % ; 18 sur 20 = 90 %'
+      - 'Attentes : 1 min et 9 min'
+      - 0,1 × 1 + 0,9 × 9 = 8,2
+      reponse: 8,2 minutes en moyenne
+      voix_off: 'On tombe dans le court intervalle avec dix pour cent de chances, dans le long avec quatre-vingt-dix pour cent. On y attend en moyenne une minute, et neuf minutes. Zéro virgule un fois un, plus zéro virgule neuf fois neuf : huit virgule deux. L''attente moyenne est de huit minutes et douze secondes.'
+      verifier:
+      - expression: 0.1 * 1 + 0.9 * 9
+        attendu: 8.2
+        libelle: Attente moyenne de l'exercice, en min
+      - expression: 0.2 * 60
+        attendu: 12
+        libelle: 0,2 min en secondes
+    - type: titre
+      numero: '1.3'
+      texte: Ailleurs que dans le bus
+      voix_off: Ce biais apparaît dès qu'on observe le monde à travers ce qu'on vit.
+    - type: etapes
+      texte: Le *paradoxe de l'inspection*, partout
+      etapes:
+      - Un élève pris au hasard est plus souvent dans une classe *chargée*
+      - Au hasard d'une visite, on croise surtout les *habitués*
+      - Interrogés à un instant donné, les malades ont surtout des maladies *longues*
+      voix_off: On retrouve le même mécanisme dans bien d'autres situations. Si l'on choisit une classe au hasard, chaque classe a la même probabilité d'être choisie ; mais si l'on choisit un élève au hasard, les grandes classes ont davantage de chances d'être représentées, car elles comptent plus d'élèves. Dans une salle de sport, au hasard d'une visite, on croise surtout ceux qui y vont souvent. Et si l'on interroge les malades présents un jour donné dans un hôpital, on trouve surtout des maladies longues, qui restent plus longtemps.
+    - type: texte
+      texte: Le même biais se cache… dans vos *amitiés*
+      voix_off: Et ce biais ne touche pas que les bus. Il se cache aussi dans vos amitiés.
+    - type: titre
+      texte: Vos amis ont plus d'amis que vous
+      numero: '2'
+      voix_off: 'Deuxième piège. Vous avez peut-être l''impression que vos amis sont plus entourés que vous. Bonne nouvelle : c''est le cas de presque tout le monde, et ce n''est pas votre faute.'
+    - type: texte
+      texte: '*Paradoxe de l''amitié* : dans un réseau, le nombre moyen d''amis *des amis* est toujours *supérieur ou égal* au nombre moyen d''amis'
+      note: S. L. Feld, American Journal of Sociology, 1991.
+      voix_off: 'La définition d''abord. Le paradoxe de l''amitié : dans un réseau, le nombre moyen d''amis des amis est toujours supérieur ou égal au nombre moyen d''amis. L''égalité n''a lieu que si tout le monde a exactement autant d''amis. Le sociologue Scott Feld l''a décrit en mille neuf cent quatre-vingt-onze. En clair : en moyenne, vos amis sont mieux entourés que vous.'
+    - type: titre
+      texte: Un réseau de cinq personnes
+      numero: '2.1'
+      voix_off: Vérifions sur un tout petit réseau.
+    - type: etapes
+      texte: Cinq personnes, *cinq amitiés*
+      etapes:
+      - '*A* : ami avec B, C, D et E, soit *4 amis*'
+      - '*B* et *C* : amis de A et entre eux, *2 amis* chacun'
+      - '*D* et *E* : seulement A, *1 ami* chacun'
+      - 'Moyenne : 10 ÷ 5 = *2 amis*'
+      disposition: cartes
+      verifier:
+      - expression: (4 + 2 + 2 + 1 + 1) / 5
+        attendu: 2
+        libelle: Nombre moyen d'amis
+      - expression: (4 + 2 + 2 + 1 + 1) / 2
+        attendu: 5
+        libelle: Nombre d'amitiés
+      voix_off: 'Cinq personnes : A, B, C, D et E. A est ami avec les quatre autres. B et C sont aussi amis entre eux. C''est tout : cinq amitiés. Comptons les amis de chacun. A en a quatre. B et C en ont deux. D et E n''en ont qu''un : A. Au total, dix, pour cinq personnes : deux amis en moyenne.'
+    - type: etapes
+      texte: Qui a *moins d'amis* que ses amis ?
+      etapes:
+      - '*B* et *C* : 2 amis ; leurs amis en ont *3* en moyenne'
+      - '*D* et *E* : 1 ami ; leur ami en a *4*'
+      - '*A* : 4 amis ; les siens en ont *1,5* en moyenne'
+      - '*4 personnes sur 5* ont moins d''amis que leurs amis'
+      verifier:
+      - expression: (4 + 2) / 2
+        attendu: 3
+        libelle: Moyenne des amis de B
+      - expression: (2 + 2 + 1 + 1) / 4
+        attendu: 1.5
+        libelle: Moyenne des amis de A
+      voix_off: 'Maintenant, comparons chacun à ses amis. B a deux amis, A et C, qui en ont en moyenne trois : B est moins entouré que ses amis. Pareil pour C. D a un ami, A, qui en a quatre. Pareil pour E. Seul A, qui a quatre amis, est mieux entouré que les siens. Quatre personnes sur cinq ont moins d''amis que leurs amis.'
+    - type: titre
+      texte: Pourquoi ?
+      numero: '2.2'
+      voix_off: Pourquoi ce déséquilibre ?
+    - type: texte
+      texte: '*A* apparaît dans *4 listes* d''amis, *D* dans *une seule*'
+      voix_off: Regardez les listes d'amis de chacun. A, qui a quatre amis, apparaît dans quatre listes. D, qui n'en a qu'un, n'apparaît que dans une. Quand on regarde les amis des gens, les très entourés sont comptés plusieurs fois. Ils sont surreprésentés.
+    - type: formule
+      texte: Le nombre moyen d'amis *d'un ami*
+      formule:
+      - \frac{4\times 4+2\times 2+2\times 2+1\times 1+1\times 1}{10}
+      - =\frac{26}{10}=2{,}6
+      verifier:
+      - expression: (4 * 4 + 2 * 2 + 2 * 2 + 1 * 1 + 1 * 1) / 10
+        attendu: 2.6
+        libelle: Nombre moyen d'amis d'un ami
+      voix_off: 'Faisons le calcul. On prend chaque amitié dans les deux sens : dix places dans les listes. A occupe quatre places, avec quatre amis à chaque fois : seize. B et C, deux places de deux : quatre et quatre. D et E, une place d''un : un et un. Total : vingt-six, pour dix places. L''ami moyen a deux virgule six amis, contre deux en moyenne.'
+    - type: animation
+      texte: Une personne *contre* un ami
+      animation:
+        modele: barre_cachee
+        unite: ''
+        barres:
+        - valeur: 2
+          libelle: Une personne au hasard
+        - valeur: 2.6
+          libelle: Un ami au hasard
+        decimales: 1
+      univers: immersif
+      voix_off: 'Côte à côte : une personne prise au hasard a deux amis en moyenne. Un ami pris au hasard en a deux virgule six. Trente pour cent de plus, sans que personne ne mente.'
+      verifier:
+      - expression: 2.6 / 2
+        attendu: 1.3
+        libelle: Rapport
+    - type: texte
+      texte: 'Le même biais que le bus : on tombe plus souvent sur les *très entourés*, comme sur les *longs intervalles*'
+      voix_off: Vous reconnaissez le piège ? C'est celui du bus. On tombe plus souvent dans les longs intervalles ; on tombe plus souvent sur les gens très entourés. Dans les deux cas, ce qu'on rencontre n'est pas un échantillon au hasard.
+    - type: exercice
+      texte: 'Une école a trois classes : *10*, *10* et *40* élèves. Quelle est la taille moyenne *d''une classe* ? Et la taille de classe vécue *par un élève*, en moyenne ?'
+      pause: 10
+      verifier:
+      - expression: (10 + 10 + 40) / 3
+        attendu: 20
+        libelle: Taille moyenne d'une classe
+      voix_off: À vous, mettez la vidéo en pause. Une école a trois classes, de dix, dix et quarante élèves. Quelle est la taille moyenne d'une classe ? Et, si l'on demande à chaque élève la taille de sa classe, quelle est la moyenne des réponses ?
+    - type: correction
+      texte: ''
+      etapes:
+      - 'Moyenne des classes : 60 ÷ 3 = *20*'
+      - 'Vécue par les élèves : (10 × 10 + 10 × 10 + 40 × 40) ÷ 60'
+      - = 1 800 ÷ 60 = *30*
+      reponse: 20 et 30
+      verifier:
+      - expression: (10 * 10 + 10 * 10 + 40 * 40) / 60
+        attendu: 30
+        libelle: Taille vécue par un élève
+      - expression: 10 * 10 + 10 * 10 + 40 * 40
+        attendu: 1800
+        libelle: Somme pondérée
+      voix_off: 'Taille moyenne d''une classe : soixante élèves pour trois classes, vingt. Mais chaque élève répond la taille de sa propre classe. Les vingt élèves des petites classes répondent dix ; les quarante de la grande répondent quarante. Cela fait mille huit cents, divisé par soixante élèves : trente. L''école annonce vingt, les élèves vivent trente.'
+    - type: animation
+      texte: L'école annonce, les élèves *vivent*
+      animation:
+        modele: barre_cachee
+        unite: ''
+        barres:
+        - valeur: 20
+          libelle: Moyenne des classes
+        - valeur: 30
+          libelle: Moyenne vécue par un élève
+        decimales: 0
+      univers: immersif
+      voix_off: 'En image : vingt élèves par classe pour l''école, trente pour l''élève moyen. Une fois et demie plus.'
+      verifier:
+      - expression: 30 / 20
+        attendu: 1.5
+        libelle: Rapport
+    - type: texte
+      texte: 'Dernier piège : quand le *hasard* se fait passer pour un *effet*'
+      voix_off: 'Dernier piège du jour, le plus coûteux : quand le hasard se fait passer pour un effet.'
+    - type: titre
+      texte: La régression vers la moyenne
+      numero: '3'
+      voix_off: Troisième piège. Pourquoi un sportif qui fait la couverture d'un magazine a-t-il si souvent une saison suivante moins bonne ? Certains parlent de malédiction de la couverture.
+    - type: texte
+      texte: '*Régression vers la moyenne* : si une mesure dépend en partie du *hasard*, les extrêmes d''une première mesure sont en moyenne *moins extrêmes* à la seconde'
+      voix_off: 'La définition. La régression vers la moyenne : quand une mesure dépend en partie du hasard, les individus extrêmes à une première mesure sont, en moyenne, moins extrêmes à la seconde. Et cela, sans que rien n''ait changé chez eux.'
+    - type: etapes
+      texte: Un résultat = le *niveau* + la *chance*
+      etapes:
+      - 'Tout en haut : du *niveau* et de la *chance*'
+      - 'L''année suivante : le niveau *reste*'
+      - 'La chance *ne se répète pas* : retour vers la moyenne'
+      voix_off: 'Plus simplement : un résultat, c''est le niveau, plus la chance. Pour être tout en haut, il faut en général du niveau, et aussi de la chance. L''année suivante, le niveau est toujours là ; la chance, elle, ne se répète pas. Le sportif n''a pas été maudit : il est revenu vers sa moyenne.'
+    - type: titre
+      texte: Chez Actu-Basics Insurance
+      numero: '3.1'
+      voix_off: Voyons ce piège chez notre assureur fictif, Actu-Basics Insurance.
+    - type: animation
+      texte: '*1 000* conducteurs, *1 chance sur 10* chacun'
+      animation:
+        modele: foule
+        n: 10
+      univers: immersif
+      note: Chiffres fictifs ; une silhouette = 100 conducteurs. Actu-Basics Insurance est un assureur fictif.
+      voix_off: 'Actu-Basics Insurance assure mille conducteurs. Hypothèse, et chiffres fictifs : ils ont tous exactement le même risque, une chance sur dix d''avoir un sinistre dans l''année. Personne n''est meilleur ou pire conducteur que les autres.'
+      verifier:
+      - expression: 1000 * 0.1
+        attendu: 100
+        libelle: Sinistres attendus en année 1
+    - type: etapes
+      texte: La *lettre d'avertissement*
+      etapes:
+      - 'Année 1 : environ *100* sinistres'
+      - Ces 100 reçoivent une *lettre d'avertissement*
+      - 'Année 2 : environ *10* d''entre eux ont un nouveau sinistre'
+      verifier:
+      - expression: 100 * 0.1
+        attendu: 10
+        libelle: Avertis avec un nouveau sinistre en année 2
+      voix_off: 'Année un : environ cent conducteurs ont un sinistre. L''assureur leur envoie une lettre d''avertissement. Année deux : parmi ces cent, environ dix ont un nouveau sinistre. Dix pour cent : exactement comme tout le monde.'
+    - type: animation
+      texte: « La lettre a fait chuter les sinistres ! »
+      animation:
+        modele: barre_cachee
+        unite: '%'
+        barres:
+        - valeur: 100
+          libelle: Avertis, année 1
+        - valeur: 10
+          libelle: Avertis, année 2
+        decimales: 0
+      univers: immersif
+      voix_off: 'Et voici la conclusion trompeuse. Chez les conducteurs avertis, cent pour cent avaient un sinistre l''année un. L''année deux ? Dix pour cent. On est tenté de crier victoire : la lettre aurait divisé les sinistres par dix.'
+      verifier:
+      - expression: 10 / 100 * 100
+        attendu: 10
+        libelle: Part des avertis avec un sinistre en année 2, en %
+    - type: animation
+      texte: Et ceux qui n'ont *rien reçu* ?
+      animation:
+        modele: barre_cachee
+        unite: '%'
+        barres:
+        - valeur: 10
+          libelle: Avertis, année 2
+        - valeur: 10
+          libelle: Sans lettre, année 2
+        decimales: 0
+      univers: immersif
+      voix_off: 'Mais regardons les neuf cents autres, qui n''ont reçu aucune lettre. L''année deux, environ quatre-vingt-dix d''entre eux ont un sinistre : dix pour cent aussi. Exactement pareil. La lettre n''a rien fait : tout le monde avait le même risque, et les cent avertis ont simplement eu une année malchanceuse.'
+      verifier:
+      - expression: 900 * 0.1
+        attendu: 90
+        libelle: Sinistres des 900 autres en année 2
+      - expression: 90 / 900 * 100
+        attendu: 10
+        libelle: Part des 900 autres, en %
+    - type: texte
+      texte: 'Le remède : *tirer au sort* qui reçoit la lettre, et comparer à un *groupe témoin*'
+      note: Actu-Basics Insurance est un assureur fictif.
+      voix_off: 'Le remède, on l''a vu dans l''épisode sur les échantillons : tirer au sort, parmi les conducteurs qui ont eu un sinistre, ceux qui reçoivent la lettre, et comparer à ceux qui ne la reçoivent pas, le groupe témoin. Les deux groupes reviennent vers la moyenne de la même façon. Seule la différence entre eux mesure l''effet de la lettre.'
+    - type: titre
+      texte: D'où vient le nom ?
+      numero: '3.2'
+      voix_off: Un mot sur l'origine du nom.
+    - type: texte
+      texte: 'Galton, 1886 : les enfants de parents *très grands* sont grands, mais en moyenne *moins* que leurs parents'
+      note: F. Galton, Journal of the Anthropological Institute, 1886.
+      voix_off: 'En mille huit cent quatre-vingt-six, le savant anglais Francis Galton compare la taille des parents et celle de leurs enfants. Les enfants de parents très grands sont grands, mais en moyenne moins que leurs parents. Ceux de parents très petits sont petits, mais moins que leurs parents. Galton parle de régression : le nom est resté. Et non, l''humanité ne devient pas toute de taille moyenne : à chaque génération, le hasard recrée des extrêmes.'
+    - type: exercice
+      texte: Une ville installe des radars là où il y a eu *le plus d'accidents* l'an dernier. L'année suivante, les accidents y *baissent*. Le radar est-il *forcément* la cause ?
+      pause: 10
+      voix_off: À vous, mettez la vidéo en pause. Une ville installe des radars aux endroits où il y a eu le plus d'accidents l'an dernier. L'année suivante, les accidents y baissent. Le radar est-il forcément la cause de la baisse ?
+    - type: correction
+      texte: ''
+      etapes:
+      - 'Choisis car *tout en haut* : en partie une année *malchanceuse*'
+      - Une baisse est attendue *même sans radar*
+      - 'Pour mesurer l''effet : comparer à des endroits *semblables sans radar*'
+      reponse: Non, pas forcément
+      voix_off: 'Non. Ces endroits ont été choisis parce qu''ils étaient tout en haut : ils avaient sans doute en partie connu une année malchanceuse. On s''attend donc à une baisse, même sans radar. Pour mesurer l''effet du radar, il faut comparer à des endroits semblables, choisis de la même façon, mais sans radar.'
+    - type: exercice
+      texte: Quel *piège* se cache derrière chacun de ces titres fictifs ?
+      pause: 15
+      questions:
+      - « Les membres vont au club *4 fois par semaine* (enquête à l'accueil). »
+      - « Les plus faibles en septembre ont *tous progressé* grâce à notre soutien. »
+      - '« Vos abonnés ont *plus d''abonnés* que vous : vous êtes *moins populaire*. »'
+      voix_off: 'À vous, et mettez la vidéo en pause pour répondre. Trois titres fictifs. Un : « Les membres d''un club de sport y vont quatre fois par semaine, d''après une enquête faite à l''accueil. » Deux : « Les élèves les plus faibles au contrôle de septembre ont tous progressé en octobre, grâce à notre soutien scolaire. » Trois : « Sur les réseaux sociaux, vos abonnés ont en moyenne bien plus d''abonnés que vous : vous êtes moins populaire que les autres. » Quel piège se cache derrière chacun ?'
+    - type: correction
+      voix_off: 'Un : le paradoxe de l''inspection. À l''accueil, on croise surtout ceux qui viennent souvent ; les membres qui ne viennent presque jamais ne sont pas là pour répondre. Deux : la régression vers la moyenne. Les plus faibles en septembre avaient en partie eu un mauvais jour ; ils auraient progressé en moyenne même sans soutien. Il faudrait un groupe témoin. Trois : le paradoxe de l''amitié. Les comptes très suivis apparaissent dans beaucoup de listes : presque tout le monde a des abonnés plus suivis que lui. Ce n''est pas un défaut de popularité, c''est une façon de compter.'
+      etapes:
+      - '1. *Paradoxe de l''inspection* : à l''accueil, surtout les *habitués*'
+      - '2. *Régression vers la moyenne* : il faut un *groupe témoin*'
+      - '3. *Paradoxe de l''amitié* : une façon de *compter*, pas un défaut'
+    - type: etapes
+      texte: En résumé
+      etapes:
+      - On tombe plus souvent dans les *longs* intervalles
+      - Les *très entourés* sont comptés plusieurs fois
+      - 'Les extrêmes *reviennent vers la moyenne* : un *groupe témoin* d''abord'
+      voix_off: 'Pour résumer cette vidéo. Un : en arrivant au hasard, on tombe plus souvent dans les longs intervalles ; à intervalle moyen égal, des bus irréguliers font attendre plus longtemps. Deux : les gens très entourés apparaissent dans beaucoup de listes d''amis ; vos amis ont donc, en moyenne, plus d''amis que vous. Trois : quand le hasard joue, les extrêmes reviennent vers la moyenne ; avant de croire à un effet, il faut un groupe témoin.'
+    - type: cloture
+      texte: 'Prochain épisode : *coïncidences, main chaude et routes*. Quel piège t''a eu ? *En commentaire*'
+      voix_off: 'Voilà : tu sais maintenant repérer trois pièges de l''intuition. Dans le prochain épisode, trois autres : les coïncidences, la main chaude et les routes qu''on élargit sans réduire les bouchons. Et toi, quel piège t''a déjà eu ? Dis-le en commentaire. Si cette vidéo t''a été utile, clique sur j''aime, partage-la et abonne-toi. Merci d''avoir regardé, et à très vite !'
+    - type: fin
+      texte: Éveiller par les chiffres.
+      voix_off: ACTU-BASICS. Éveiller par les chiffres.
+  en:
+    titre: 'Why your bus always seems late: 3 traps of intuition'
+    legende: 'A bus every 10 minutes, and yet a 6¼-minute average wait. Four people out of five with fewer friends than their friends. A warning letter that seems to cut claims tenfold while doing nothing. Three traps of intuition: the inspection paradox, the friendship paradox and regression to the mean, each with its definition, animations, a worked exercise per chapter, a summary and a final exercise. Sources: S. L. Feld, American Journal of Sociology, 1991; F. Galton, Journal of the Anthropological Institute, 1886. The network, school, drivers and insurer are made up. Which trap has caught you out? Tell us in the comments.
+
+      '
+    hashtags:
+    - probability
+    - statistics
+    - paradox
+    scenes:
+    - type: accroche
+      texte: Your *intuition* is fooling you
+      voix_off: Your intuition is fooling you.
+    - type: animation
+      texte: Three numbers that *defy common sense*
+      animation:
+        modele: mystere
+        cartes:
+        - valeur: 10 min
+          libelle: Between two buses
+        - valeur: 6¼ min
+          libelle: Average wait
+        - valeur: 4 in 5
+          libelle: Fewer friends than their friends
+      voix_off: 'A bus every ten minutes, and yet a six-and-a-quarter-minute average wait. Four people out of five with fewer friends than their friends. And not just slightly: your common sense gets it wrong. Three traps today, three more in the next episode, and each time, how to beat them.'
+      verifier:
+      - expression: 0.25 * 2.5 + 0.75 * 7.5
+        attendu: 6.25
+        libelle: Attente moyenne, en min
+    - type: accueil
+      texte: Hi, and *welcome*!
+      voix_off: Hi, and thanks for being here. In this episode, we put your intuition to the test on three everyday situations. Each time, common sense gives one answer, and the numbers give another.
+    - type: etapes
+      texte: Coming up
+      disposition: cartes
+      etapes:
+      - The *bus* that's always late
+      - Your *friends* have more friends
+      - '*Regression* to the mean'
+      voix_off: 'Three steps: the bus that always seems late; your friends, who have more friends than you; and regression to the mean. With a worked exercise in each chapter, a summary and a final exercise.'
+    - type: titre
+      numero: '1'
+      texte: Why your bus always seems late
+      voix_off: A bus comes every ten minutes on average. So you should wait five minutes on average. Why does it so often feel like longer?
+    - type: texte
+      texte: '*Inspection paradox*: seen at a random moment, a gap is more likely to be caught the *longer* it is'
+      voix_off: 'First, the definition. The inspection paradox, also called length bias: when you look at a random moment, a gap is more likely to be the one you see the longer it is, in proportion to its length. Keep that sentence in mind: we''re about to watch it at work, minute by minute.'
+    - type: texte
+      texte: If buses are *perfectly regular*, the average wait really is *5 minutes*
+      note: 'Assumption: you turn up at a random moment, without checking the timetable.'
+      voix_off: 'Let''s start with the simple case. If a bus comes exactly every ten minutes, and you turn up at a random moment, you wait anywhere from zero to ten minutes. On average, five minutes: half the gap.'
+      verifier:
+      - expression: 10 / 2
+        attendu: 5
+        libelle: Average wait, regular buses, min
+    - type: etapes
+      texte: But buses *aren't regular*
+      etapes:
+      - A gap of *5 minutes*
+      - Then a gap of *15 minutes*
+      - 'And so on: still *10 minutes* on average'
+      voix_off: 'In real life, buses catch up with each other and bunch together. Let''s say they alternate: first a gap of five minutes. Then a gap of fifteen minutes. And so on. The average gap is still ten minutes.'
+      verifier:
+      - expression: (5 + 15) / 2
+        attendu: 10
+        libelle: Average gap, min
+    - type: exercice
+      texte: Buses every 5, then 15 minutes. Is the average wait *shorter*, *the same* or *longer* than 5 minutes?
+      etiquette: CHALLENGE
+      pause: 5
+      voix_off: What do you think? With these irregular buses, is the average wait shorter than five minutes, the same, or longer?
+    - type: titre
+      numero: '1.1'
+      texte: Where do you land?
+      voix_off: To answer, ask yourself which gap you're likely to turn up in.
+    - type: etapes
+      texte: Out of 20 minutes, the long gap takes up *15*
+      etapes:
+      - 'Short gap: 5 min out of 20, a *25%* chance'
+      - 'Long gap: 15 min out of 20, a *75%* chance'
+      voix_off: 'Look at a twenty-minute stretch: one short gap, then one long gap. If you turn up at random, you land in the short gap with a probability of five out of twenty, or twenty-five percent. And in the long gap with a probability of fifteen out of twenty, or seventy-five percent.'
+      verifier:
+      - expression: 100 * 5 / 20
+        attendu: 25
+        libelle: Chance of landing in the short gap, %
+      - expression: 100 * 15 / 20
+        attendu: 75
+        libelle: Chance of landing in the long gap, %
+    - type: animation
+      texte: 'The long gap: *three times* the chance'
+      animation:
+        modele: barre_cachee
+        unite: '%'
+        barres:
+        - valeur: 25
+          libelle: Short gap, 5 min
+        - valeur: 75
+          libelle: Long gap, 15 min
+        decimales: 0
+      univers: immersif
+      voix_off: 'As a picture: a twenty-five percent chance for the short gap. And the long one? Seventy-five percent. Three times more, simply because it lasts three times as long.'
+      verifier:
+      - expression: 75 / 25
+        attendu: 3
+        libelle: Rapport des chances
+    - type: texte
+      texte: Long gaps *last longer*, so you're more likely to land in one
+      voix_off: That's the whole paradox. There are as many long gaps as short ones. But the long ones last longer, so you're far more likely to turn up during one of them.
+    - type: titre
+      numero: '1.2'
+      texte: The average wait
+      voix_off: Now let's work out the average wait.
+    - type: etapes
+      texte: Within a gap, you wait *half of it* on average
+      etapes:
+      - 'Short gap: a *2.5-minute* wait'
+      - 'Long gap: a *7.5-minute* wait'
+      voix_off: Once you're in a gap, you wait half of it on average. In a five-minute gap, two and a half minutes. In a fifteen-minute gap, seven and a half minutes.
+    - type: formule
+      texte: Weight each by its chance
+      formule:
+      - 0.25\times 2.5+0.75\times 7.5
+      - =0.625+5.625
+      - =6.25\ \mathrm{min}
+      note: 'Condition: the rider arrives at a time independent of the bus timetable.'
+      voix_off: 'Combine the two, each with its own chance. A twenty-five percent chance of waiting two and a half minutes, plus a seventy-five percent chance of waiting seven and a half. That''s zero point six two five, plus five point six two five: six and a quarter minutes.'
+      verifier:
+      - expression: 0.25 * 2.5 + 0.75 * 7.5
+        attendu: 6.25
+        libelle: Average wait, min
+    - type: chiffre
+      valeur: 6.25
+      decimales: 2
+      suffixe:
+        fr: ' min'
+        en: ' min'
+      texte: average wait, instead of *5 minutes*
+      note: For the same bus every 10 minutes on average.
+      voix_off: 'So here''s the answer: the average wait is longer. Six and a quarter minutes instead of five, with the same number of buses. The average timetable hasn''t changed. Only the regularity has.'
+      verifier:
+      - expression: (5 ** 2 + 15 ** 2) / 2 / (2 * 10)
+        attendu: 6.25
+        libelle: Average wait from the general formula, min
+    - type: texte
+      texte: The more *irregular* the buses, the longer you wait
+      note: 'Poisson process (exponential gaps averaging 10 min): a 10-minute average wait.'
+      voix_off: And the more irregular the buses, the longer the average wait. Now suppose buses arrive according to a Poisson process, with an average of ten minutes between arrivals. The time between arrivals then follows an exponential distribution. In this model, even though the average time between buses is ten minutes, a person arriving at a randomly chosen time also waits ten minutes on average. That's the subject of another video, on the exponential distribution.
+    - type: exercice
+      texte: Now the gaps are *2* and *18 minutes*. What's the average wait?
+      pause: 8
+      voix_off: Your turn. The buses now alternate gaps of two minutes and eighteen minutes. The average gap is still ten minutes. What's the average wait?
+      verifier:
+      - expression: (2 + 18) / 2
+        attendu: 10
+        libelle: Average gap in the exercise, min
+    - type: correction
+      etapes:
+      - 'Chances: 2 out of 20 = 10%; 18 out of 20 = 90%'
+      - 'Waits: 1 min and 9 min'
+      - 0.1 × 1 + 0.9 × 9 = 8.2
+      reponse: 8.2 minutes on average
+      voix_off: 'You land in the short gap with a ten percent chance, and in the long gap with a ninety percent chance. The average waits there are one minute and nine minutes. Zero point one times one, plus zero point nine times nine: eight point two. The average wait is eight minutes and twelve seconds.'
+      verifier:
+      - expression: 0.1 * 1 + 0.9 * 9
+        attendu: 8.2
+        libelle: Average wait in the exercise, min
+      - expression: 0.2 * 60
+        attendu: 12
+        libelle: 0.2 min in seconds
+    - type: titre
+      numero: '1.3'
+      texte: Beyond the bus stop
+      voix_off: This bias shows up whenever we see the world through what we happen to experience.
+    - type: etapes
+      texte: The *inspection paradox* is everywhere
+      etapes:
+      - A student picked at random is more often in a *big* class
+      - 'Drop by a gym at random: you mostly meet the *regulars*'
+      - 'Survey patients on a given day: you mostly find *long* illnesses'
+      voix_off: The same mechanism turns up in many other places. If we choose a class at random, every class has the same chance of being selected; but if we choose a student at random, larger classes are more likely to be represented, because they contain more students. Drop by a gym at a random moment, and you'll mostly meet the people who go often. And if you survey the patients in a hospital on a given day, you'll mostly find long illnesses, because those patients stay longer.
+    - type: texte
+      texte: The same bias hides… in your *friendships*
+      voix_off: And this bias isn't just about buses. It also hides in your friendships.
+    - type: titre
+      texte: Your friends have more friends than you
+      numero: '2'
+      voix_off: 'Second trap. You may feel your friends have more friends than you do. Good news: almost everyone is in the same boat, and it isn''t your fault.'
+    - type: texte
+      texte: '*Friendship paradox*: in a network, the average number of friends *of friends* is always *greater than or equal to* the average number of friends'
+      note: S. L. Feld, American Journal of Sociology, 1991.
+      voix_off: 'Definition first. The friendship paradox: in a network, the average number of friends of friends is always greater than or equal to the average number of friends. They''re equal only if everyone has exactly as many friends. The sociologist Scott Feld described it in nineteen ninety-one. In plain words: on average, your friends are better connected than you are.'
+    - type: titre
+      texte: A network of five people
+      numero: '2.1'
+      voix_off: Let's check it on a tiny network.
+    - type: etapes
+      texte: Five people, *five friendships*
+      etapes:
+      - '*A*: friends with B, C, D and E, so *4 friends*'
+      - '*B* and *C*: friends with A and each other, *2 friends* each'
+      - '*D* and *E*: only A, *1 friend* each'
+      - 'Average: 10 ÷ 5 = *2 friends*'
+      disposition: cartes
+      verifier:
+      - expression: (4 + 2 + 2 + 1 + 1) / 5
+        attendu: 2
+        libelle: Nombre moyen d'amis
+      - expression: (4 + 2 + 2 + 1 + 1) / 2
+        attendu: 5
+        libelle: Nombre d'amitiés
+      voix_off: 'Five people: A, B, C, D and E. A is friends with the other four. B and C are also friends with each other. That''s it: five friendships. Let''s count everyone''s friends. A has four. B and C have two. D and E have just one: A. Ten in all, for five people: two friends on average.'
+    - type: etapes
+      texte: Who has *fewer friends* than their friends?
+      etapes:
+      - '*B* and *C*: 2 friends; theirs have *3* on average'
+      - '*D* and *E*: 1 friend; theirs has *4*'
+      - '*A*: 4 friends; theirs have *1.5* on average'
+      - '*4 people out of 5* have fewer friends than their friends'
+      verifier:
+      - expression: (4 + 2) / 2
+        attendu: 3
+        libelle: Moyenne des amis de B
+      - expression: (2 + 2 + 1 + 1) / 4
+        attendu: 1.5
+        libelle: Moyenne des amis de A
+      voix_off: 'Now let''s compare each person with their friends. B has two friends, A and C, who have three on average: B is less connected than their friends. Same for C. D has one friend, A, who has four. Same for E. Only A, with four friends, is better connected than their own friends. Four people out of five have fewer friends than their friends.'
+    - type: titre
+      texte: Why?
+      numero: '2.2'
+      voix_off: Why the imbalance?
+    - type: texte
+      texte: '*A* shows up in *4 friend lists*, *D* in *just one*'
+      voix_off: Look at everyone's friend lists. A, with four friends, appears in four lists. D, with just one, appears in only one. When you look at people's friends, the well-connected get counted several times. They're over-represented.
+    - type: formule
+      texte: The average number of friends *of a friend*
+      formule:
+      - \frac{4\times 4+2\times 2+2\times 2+1\times 1+1\times 1}{10}
+      - =\frac{26}{10}=2.6
+      verifier:
+      - expression: (4 * 4 + 2 * 2 + 2 * 2 + 1 * 1 + 1 * 1) / 10
+        attendu: 2.6
+        libelle: Nombre moyen d'amis d'un ami
+      voix_off: 'Let''s work it out. Count each friendship both ways: ten places in the lists. A takes four places, with four friends each time: sixteen. B and C, two places of two: four and four. D and E, one place of one: one and one. Total: twenty-six, over ten places. The average friend has two point six friends, against two on average.'
+    - type: animation
+      texte: A person *versus* a friend
+      animation:
+        modele: barre_cachee
+        unite: ''
+        barres:
+        - valeur: 2
+          libelle: A person at random
+        - valeur: 2.6
+          libelle: A friend at random
+        decimales: 1
+      univers: immersif
+      voix_off: 'Side by side: a person picked at random has two friends on average. A friend picked at random has two point six. Thirty percent more, without anyone lying.'
+      verifier:
+      - expression: 2.6 / 2
+        attendu: 1.3
+        libelle: Rapport
+    - type: texte
+      texte: 'The same bias as the bus: you land on the *well-connected* more often, just like on *long gaps*'
+      voix_off: Recognise the trap? It's the bus one. You land in long gaps more often; you land on well-connected people more often. Either way, what you come across isn't a random sample.
+    - type: exercice
+      texte: 'A school has three classes: *10*, *10* and *40* pupils. What is the average size *of a class*? And the class size experienced *by a pupil*, on average?'
+      pause: 10
+      verifier:
+      - expression: (10 + 10 + 40) / 3
+        attendu: 20
+        libelle: Taille moyenne d'une classe
+      voix_off: Your turn, pause the video. A school has three classes, of ten, ten and forty pupils. What is the average class size? And if you ask every pupil how big their class is, what is the average answer?
+    - type: correction
+      texte: ''
+      etapes:
+      - 'Average of the classes: 60 ÷ 3 = *20*'
+      - 'As pupils live it: (10 × 10 + 10 × 10 + 40 × 40) ÷ 60'
+      - = 1,800 ÷ 60 = *30*
+      reponse: 20 and 30
+      verifier:
+      - expression: (10 * 10 + 10 * 10 + 40 * 40) / 60
+        attendu: 30
+        libelle: Taille vécue par un élève
+      - expression: 10 * 10 + 10 * 10 + 40 * 40
+        attendu: 1800
+        libelle: Somme pondérée
+      voix_off: 'Average class size: sixty pupils across three classes, twenty. But each pupil answers with the size of their own class. The twenty pupils in the small classes say ten; the forty in the big one say forty. That''s one thousand eight hundred, divided by sixty pupils: thirty. The school says twenty, the pupils live thirty.'
+    - type: animation
+      texte: The school reports, the pupils *live*
+      animation:
+        modele: barre_cachee
+        unite: ''
+        barres:
+        - valeur: 20
+          libelle: Average of the classes
+        - valeur: 30
+          libelle: Average a pupil lives
+        decimales: 0
+      univers: immersif
+      voix_off: 'As a picture: twenty pupils per class for the school, thirty for the average pupil. One and a half times more.'
+      verifier:
+      - expression: 30 / 20
+        attendu: 1.5
+        libelle: Rapport
+    - type: texte
+      texte: 'Last trap: when *chance* passes itself off as an *effect*'
+      voix_off: 'Last trap for today, and the costliest: when chance passes itself off as an effect.'
+    - type: titre
+      texte: Regression to the mean
+      numero: '3'
+      voix_off: Third trap. Why does an athlete who makes a magazine cover so often have a worse season next? Some call it the cover curse.
+    - type: texte
+      texte: '*Regression to the mean*: if a measurement partly depends on *chance*, those at the extremes the first time are on average *less extreme* the second'
+      voix_off: 'The definition. Regression to the mean: when a measurement depends partly on chance, the individuals who are extreme on a first measurement are, on average, less extreme on the second. And that''s with nothing having changed about them.'
+    - type: etapes
+      texte: A result = *skill* + *luck*
+      etapes:
+      - 'At the very top: *skill* and *luck*'
+      - 'The next year: the skill *stays*'
+      - 'The luck *doesn''t repeat*: back towards the average'
+      voix_off: 'Put simply: a result is skill, plus luck. To be right at the top, you usually need skill, and some luck too. The next year, the skill is still there; the luck doesn''t repeat itself. The athlete wasn''t cursed: they drifted back towards their average.'
+    - type: titre
+      texte: At Actu-Basics Insurance
+      numero: '3.1'
+      voix_off: Let's watch this trap at our fictional insurer, Actu-Basics Insurance.
+    - type: animation
+      texte: '*1,000* drivers, *1 chance in 10* each'
+      animation:
+        modele: foule
+        n: 10
+      univers: immersif
+      note: Made-up figures; one figure = 100 drivers. Actu-Basics Insurance is a fictional insurer.
+      voix_off: 'Actu-Basics Insurance covers a thousand drivers. Our assumption, with made-up figures: they all have exactly the same risk, a one-in-ten chance of a claim in the year. Nobody is a better or worse driver than anyone else.'
+      verifier:
+      - expression: 1000 * 0.1
+        attendu: 100
+        libelle: Sinistres attendus en année 1
+    - type: etapes
+      texte: The *warning letter*
+      etapes:
+      - 'Year 1: about *100* claims'
+      - Those 100 get a *warning letter*
+      - 'Year 2: about *10* of them have another claim'
+      verifier:
+      - expression: 100 * 0.1
+        attendu: 10
+        libelle: Avertis avec un nouveau sinistre en année 2
+      voix_off: 'Year one: about a hundred drivers have a claim. The insurer sends them a warning letter. Year two: of those hundred, about ten have another claim. Ten percent: exactly like everyone else.'
+    - type: animation
+      texte: '"The letter slashed claims!"'
+      animation:
+        modele: barre_cachee
+        unite: '%'
+        barres:
+        - valeur: 100
+          libelle: Warned drivers, year 1
+        - valeur: 10
+          libelle: Warned drivers, year 2
+        decimales: 0
+      univers: immersif
+      voix_off: 'And here''s the misleading conclusion. Among the warned drivers, one hundred percent had a claim in year one. Year two? Ten percent. It''s tempting to declare victory: the letter supposedly cut claims tenfold.'
+      verifier:
+      - expression: 10 / 100 * 100
+        attendu: 10
+        libelle: Part des avertis avec un sinistre en année 2, en %
+    - type: animation
+      texte: And those who got *nothing*?
+      animation:
+        modele: barre_cachee
+        unite: '%'
+        barres:
+        - valeur: 10
+          libelle: Warned, year 2
+        - valeur: 10
+          libelle: No letter, year 2
+        decimales: 0
+      univers: immersif
+      voix_off: 'But look at the other nine hundred, who got no letter. In year two, about ninety of them have a claim: ten percent too. Exactly the same. The letter did nothing: everyone had the same risk, and the hundred warned drivers simply had an unlucky year.'
+      verifier:
+      - expression: 900 * 0.1
+        attendu: 90
+        libelle: Sinistres des 900 autres en année 2
+      - expression: 90 / 900 * 100
+        attendu: 10
+        libelle: Part des 900 autres, en %
+    - type: texte
+      texte: 'The fix: *draw lots* for who gets the letter, and compare with a *control group*'
+      note: Actu-Basics Insurance is a fictional insurer.
+      voix_off: 'We saw the fix in the episode on samples: among the drivers who had a claim, draw lots for who gets the letter, and compare with those who don''t, the control group. Both groups drift back towards the average in the same way. Only the gap between them measures the letter''s effect.'
+    - type: titre
+      texte: Where does the name come from?
+      numero: '3.2'
+      voix_off: A word on where the name comes from.
+    - type: texte
+      texte: 'Galton, 1886: children of *very tall* parents are tall, but on average *less* so than their parents'
+      note: F. Galton, Journal of the Anthropological Institute, 1886.
+      voix_off: 'In eighteen eighty-six, the English scientist Francis Galton compared the heights of parents and their children. Children of very tall parents were tall, but on average less so than their parents. Children of very short parents were short, but less so than their parents. Galton called it regression: the name stuck. And no, humanity isn''t all turning average height: in every generation, chance creates new extremes.'
+    - type: exercice
+      texte: A town puts speed cameras where there were *the most accidents* last year. The next year, accidents there *fall*. Is the camera *necessarily* the cause?
+      pause: 10
+      voix_off: Your turn, pause the video. A town installs speed cameras at the spots that had the most accidents last year. The next year, accidents there fall. Is the camera necessarily the cause of the fall?
+    - type: correction
+      texte: ''
+      etapes:
+      - 'Picked for being *at the top*: partly an *unlucky* year'
+      - A fall is expected *even without a camera*
+      - 'To measure the effect: compare with *similar spots without one*'
+      reponse: No, not necessarily
+      voix_off: 'No. These spots were picked because they were at the very top: they had probably partly had an unlucky year. So you''d expect a fall even without a camera. To measure the camera''s effect, you need to compare with similar spots, picked the same way, but with no camera.'
+    - type: exercice
+      texte: Which *trap* is hiding behind each of these made-up headlines?
+      pause: 15
+      questions:
+      - '"Members go to the gym *4 times a week* (front-desk survey)."'
+      - '"The weakest in September *all improved* thanks to our tutoring."'
+      - '"Your followers have *more followers* than you: you''re *less popular*."'
+      voix_off: 'Your turn, and pause the video to answer. Three made-up headlines. One: ''Gym members go four times a week, according to a survey at the front desk.'' Two: ''The weakest pupils in the September test all improved in October, thanks to our tutoring.'' Three: ''On social media, your followers have far more followers than you: you''re less popular than everyone else.'' Which trap is behind each one?'
+    - type: correction
+      voix_off: 'One: the inspection paradox. At the front desk, you mostly meet the people who come often; members who hardly ever come aren''t there to answer. Two: regression to the mean. The weakest in September had partly had a bad day; on average, they''d have improved even without tutoring. You''d need a control group. Three: the friendship paradox. Accounts with many followers show up in lots of lists: nearly everyone has followers who are more followed than they are. It isn''t a lack of popularity, it''s a way of counting.'
+      etapes:
+      - '1. *Inspection paradox*: at the desk, mostly the *regulars*'
+      - '2. *Regression to the mean*: you need a *control group*'
+      - '3. *Friendship paradox*: a way of *counting*, not a flaw'
+    - type: etapes
+      texte: To sum up
+      etapes:
+      - You land in *long* gaps more often
+      - The *well-connected* get counted several times
+      - 'Extremes *drift back to the average*: a *control group* first'
+      voix_off: 'To sum up this video. One: turning up at random, you land in long gaps more often; for the same average gap, irregular buses make you wait longer. Two: well-connected people show up in many friend lists, so on average your friends have more friends than you. Three: when chance plays a part, extremes drift back towards the average; before believing in an effect, you need a control group.'
+    - type: cloture
+      texte: 'Next episode: *coincidences, the hot hand and roads*. Which trap got you? *Tell us in the comments*'
+      voix_off: 'There you go: you can now spot three traps of intuition. In the next episode, three more: coincidences, the hot hand, and roads that get wider without easing traffic jams. And you, which trap has caught you out? Tell us in the comments. If this video was useful, hit like, share it and subscribe. Thanks for watching, see you very soon!'
+    - type: fin
+      texte: Enlightening through numbers.
+      voix_off: ACTU-BASICS. Enlightening through numbers.
