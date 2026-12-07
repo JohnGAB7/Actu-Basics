@@ -459,6 +459,51 @@ def _valider_animation(s: dict, ctx: str, erreurs: list[str], extra: dict) -> No
             dec = entier("decimales", 0, 4, requis=False)
             if dec is not None:
                 conf["decimales"] = dec
+    if modele == "arbre":
+        br = a.get("branches")
+
+        def _p(v):
+            return _nombre(v) and 0 <= v <= 1
+
+        def _lib(v):
+            return isinstance(v, (str, int, float)) and str(v).strip() or (
+                isinstance(v, dict) and v and all(str(x).strip() for x in v.values()))
+        ok = (isinstance(br, list) and 2 <= len(br) <= 3
+              and all(isinstance(b, dict) and _lib(b.get("libelle")) and _p(b.get("p"))
+                      and isinstance(b.get("sous"), list) and len(b["sous"]) == 2
+                      and all(isinstance(s_, dict) and _lib(s_.get("libelle")) and _p(s_.get("p")) for s_ in b["sous"])
+                      for b in br))
+        if not ok:
+            erreurs.append(f"{ctx}.animation.branches : 2 ou 3 branches {{libelle, p, sous}}, chacune avec "
+                           "2 sous-branches {libelle, p, cible?}, probabilités entre 0 et 1")
+            conf["branches"] = None
+        elif abs(sum(b["p"] for b in br) - 1) > 1e-6 or any(abs(sum(s_["p"] for s_ in b["sous"]) - 1) > 1e-6
+                                                            for b in br):
+            erreurs.append(f"{ctx}.animation.branches : les probabilités de chaque niveau doivent faire 1")
+            conf["branches"] = None
+        else:
+            conf["branches"] = [{"libelle": b["libelle"], "p": float(b["p"]),
+                                 "sous": [{"libelle": s_["libelle"], "p": float(s_["p"]), "cible": bool(s_.get("cible"))}
+                                          for s_ in b["sous"]]} for b in br]
+            cibles = [i for i, b in enumerate(br) for s_ in b["sous"] if s_.get("cible")]
+            if any(cibles.count(i) > 1 for i in cibles):
+                erreurs.append(f"{ctx}.animation.branches : une seule sous-branche « cible » par branche")
+            phases_a = ["racine", "branches", "produits"] + (["total"] if cibles else [])
+            if a.get("bayes") is not None:
+                if not isinstance(a["bayes"], int) or isinstance(a["bayes"], bool) or a["bayes"] not in cibles:
+                    erreurs.append(f"{ctx}.animation.bayes : rang (0, 1…) d'une branche qui a une sous-branche « cible »")
+                else:
+                    conf["bayes"] = a["bayes"]
+                    phases_a.append("bayes")
+            conf["phases"] = phases_a
+        if a.get("effectif") is not None:
+            if not _nombre(a["effectif"]) or a["effectif"] <= 0:
+                erreurs.append(f"{ctx}.animation.effectif : un nombre positif")
+            else:
+                conf["effectif"] = float(a["effectif"])
+        dec = entier("decimales", 1, 6, requis=False)
+        if dec is not None:
+            conf["decimales"] = dec
     phases = a.get("phases")
     if phases is not None:
         if not isinstance(phases, list) or not phases or any(p not in PHASES[modele] for p in phases):
