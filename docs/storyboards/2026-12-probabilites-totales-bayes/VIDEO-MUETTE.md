@@ -4,7 +4,8 @@
 **Public :** débutants francophones, priorité Afrique francophone.  
 **Personnages :** Lina et Cubo.  
 **Entreprise d'exemple :** Actu-Basics Insurance, assureur explicitement fictif.  
-**Statut :** version de travail à relire et valider par JG avant rendu.
+**Statut :** version de travail à relire et valider par JG avant rendu.  
+**Durée indicative totale :** 7 min 05 s (425 secondes, pauses comprises selon le minutage proposé).
 
 ## Règle absolue de cette version
 
@@ -176,8 +177,6 @@ P(A)=sum_{i=1}^{n}P(Amid B_i)P(B_i)
 [
 0{,}020+0{,}028+0{,}030=0{,}078
 ]
-
-<| Cartouche résultat |>
 
 [
 oxed{P(C)=0{,}078=7{,}8%}
