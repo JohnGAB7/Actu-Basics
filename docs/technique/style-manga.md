@@ -41,7 +41,7 @@ Règles de rigueur, non négociables :
 Ils sont dessinés par des formes géométriques simples (Pillow) : aucune image importée, aucune image
 générée par IA, aucun emprunt à un personnage, un dessinateur ou une œuvre existants. Le Σ du sweat est
 un caractère dessiné, pas le logo. Pour le parcours actuariel, un troisième personnage pourra porter
-Actu-Basics Insurance (assureur fictif, annoncé comme tel).
+Actu-Basics Assurance en français, Actu-Basics Insurance en anglais (assureur fictif, annoncé comme tel).
 
 ## 3. Couleurs, encre, polices
 
