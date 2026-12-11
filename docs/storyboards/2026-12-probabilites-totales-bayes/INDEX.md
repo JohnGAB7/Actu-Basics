@@ -1,6 +1,7 @@
 # Index — Storyboard probabilités totales et formule de Bayes
 
-- [Storyboard complet](STORYBOARD.md)
+- [Storyboard complet avec narration de référence](STORYBOARD.md)
+- [Version vidéo muette, sans voix off](VIDEO-MUETTE.md)
 - [Calculs et contrôles](CALCULS-ET-CONTROLES.md)
 - [Direction artistique](DIRECTION-ARTISTIQUE.md)
 - [Notes de passation à Claude](NOTES-POUR-CLAUDE.md)
