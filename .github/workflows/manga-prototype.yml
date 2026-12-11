@@ -1,0 +1,53 @@
+# Prototype « manga scientifique » (proposition de style, décembre 2026) : rendu FR avec la voix Chatterbox.
+# Se lance sur une PR qui touche production/manga/, ou à la main. Ne publie rien : la vidéo est un
+# artefact à relire, soumis à l'avis de JG avant toute généralisation.
+name: Prototype manga
+
+on:
+  pull_request:
+    paths: ["production/manga/**", ".github/workflows/manga-prototype.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: manga-${{ github.event.pull_request.head.ref || github.ref_name }}
+  cancel-in-progress: true
+
+jobs:
+  rendu:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: |
+            production/requirements*.txt
+            production/contraintes.txt
+      - name: Outils système (ffmpeg, police Inter)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-inter
+      - name: Dépendances Python
+        run: pip install -r production/requirements.txt -r production/requirements-voix.txt -c production/contraintes.txt
+      - name: Modèles de voix (cache)
+        uses: actions/cache@v4
+        with:
+          path: production/voix
+          key: voix-${{ hashFiles('production/tts.yaml') }}
+      - name: Téléchargement des voix manquantes (référence de timbre Kokoro)
+        run: python production/telecharger_voix.py
+      - name: Chatterbox
+        uses: ./.github/actions/chatterbox
+      - name: Rendu du prototype (voix Chatterbox, FR)
+        run: python production/manga/prototype_proba_conditionnelle.py --voix chatterbox
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: manga-proba-conditionnelle-fr
+          path: sortie/manga-proba-conditionnelle/
+          retention-days: 14
