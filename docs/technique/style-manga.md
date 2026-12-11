@@ -35,13 +35,15 @@ Règles de rigueur, non négociables :
 
 | Personnage | Rôle | Signes distinctifs | Expressions |
 |---|---|---|---|
-| **Lina**, l'étudiante | Part du niveau bac, pose la question, tente, se trompe (erreurs fréquentes), comprend | Carré court bleu nuit, mèche rebelle, sweat bleu brodé d'un Σ doré | neutre, surprise, joie, sueur, décidée, réflexion |
+| **Lina**, l'étudiante | Part du niveau bac, pose la question, tente, se trompe (erreurs fréquentes), comprend | Jeune femme noire (choix de JG, 11/12/2026 : le public visé est d'abord africain), cheveux crépus en deux macarons, bandeau jaune à losanges, créoles dorées, yeux bruns, sweat bleu brodé d'un Σ doré avec une bande de triangles | neutre, surprise, joie, sueur, décidée, réflexion |
 | **Cubo**, le dé-professeur | Définit, démontre, corrige, lance les exercices | Dé blanc à lunettes rondes, petits bras, pieds bleus | neutre, explique, malin (clin d'œil), joie ; bras au repos, levés ou pointant |
 
 Ils sont dessinés par des formes géométriques simples (Pillow) : aucune image importée, aucune image
 générée par IA, aucun emprunt à un personnage, un dessinateur ou une œuvre existants. Le Σ du sweat est
 un caractère dessiné, pas le logo. Pour le parcours actuariel, un troisième personnage pourra porter
 Actu-Basics Assurance en français, Actu-Basics Insurance en anglais (assureur fictif, annoncé comme tel).
+
+Touche africaine (JG, 11/12/2026) : frises de triangles d'inspiration wax dans les bandeaux et sur le sweat, aux couleurs de la marque. Motifs géométriques originaux, sans reprise d'un tissu ou d'un symbole culturel précis.
 
 ## 3. Couleurs, encre, polices
 

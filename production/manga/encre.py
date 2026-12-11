@@ -29,6 +29,11 @@ GRIS = (150, 158, 170)
 PEAU = (252, 228, 208)
 CHEVEUX = (27, 35, 51)
 JOUE = (236, 140, 140)
+# Lina : peau brun foncé, cheveux crépus (choix de JG du 11/12/2026 : un personnage noir, pour le public africain)
+PEAU_LINA = (120, 78, 52)
+CHEVEUX_LINA = (24, 18, 16)
+BOUCLE_LINA = (70, 52, 44)
+JOUE_LINA = (168, 86, 66)
 
 SS = 2                          # suréchantillonnage des sprites (traits lissés)
 
@@ -154,15 +159,23 @@ def bandeau(texte: str, largeur: int, hauteur: int, fond=ENCRE, encre=(255, 255,
     d = ImageDraw.Draw(im)
     f = police("titre", int(hauteur * 0.62) * SS)
     d.text((40 * SS, (hauteur * SS - f.size) // 2 - 2 * SS), texte, font=f, fill=encre)
+    fin_texte = 40 * SS + f.getlength(texte)
     if sous_titre:
         f2 = police("bulle", int(hauteur * 0.30) * SS)
         x = 40 * SS + f.getlength(texte) + 40 * SS
+        fin_texte = x + f2.getlength(sous_titre)
         d.text((x, (hauteur * SS - f2.size) // 2 + 6 * SS), sous_titre, font=f2, fill=encre)
-    # hachures de vitesse à droite
-    for i in range(max(0, min(14, (largeur - 600) // 60))):
-        x = largeur * SS - (i * 34 + 30) * SS
-        d.polygon([(x, 0), (x + 14 * SS, 0), (x - 30 * SS, hauteur * SS), (x - 44 * SS, hauteur * SS)],
-                  fill=tuple(int(c * 0.8 + e * 0.2) for c, e in zip(fond, encre)) + (255,))
+    # frise géométrique à droite (triangles, inspiration wax ; motif original)
+    n = max(0, min(12, int((largeur * SS - fin_texte - 80 * SS) // (46 * SS))))
+    hh = hauteur * SS
+    clair = (255, 250, 235, 255)
+    for i in range(n):
+        x = largeur * SS - (i + 1) * 46 * SS - 20 * SS
+        c = (OR, ALERTE, clair[:3])[i % 3]
+        if c == tuple(fond[:3]):
+            c = ENCRE if fond != ENCRE else clair[:3]
+        d.polygon([(x, hh * 0.82), (x + 23 * SS, hh * 0.18), (x + 46 * SS, hh * 0.82)], fill=tuple(c) + (255,))
+        d.ellipse([x + 17 * SS, hh * 0.55, x + 29 * SS, hh * 0.55 + 12 * SS], fill=tuple(fond) + (255,))
     return reduire(im)
 
 
@@ -263,7 +276,7 @@ def de(face: int, cote: int = 180, fond=(255, 255, 255), grise: bool = False, re
 
 
 # ---------------------------------------------------------------- personnages originaux
-def _oeil(d: ImageDraw.ImageDraw, cx: float, cy: float, k: float, etat: str, regard=(0.0, 0.0)) -> None:
+def _oeil(d: ImageDraw.ImageDraw, cx: float, cy: float, k: float, etat: str, regard=(0.0, 0.0), iris=BLEU) -> None:
     """Œil de style manga : grand, iris bleu, deux reflets. etat : ouvert | ferme | joie | grand."""
     if etat == "ferme":
         d.arc([cx - 46 * k, cy - 20 * k, cx + 46 * k, cy + 30 * k], 200, 340, fill=ENCRE, width=int(8 * k))
@@ -275,7 +288,7 @@ def _oeil(d: ImageDraw.ImageDraw, cx: float, cy: float, k: float, etat: str, reg
     ry = 52 if etat == "grand" else 46
     d.ellipse([cx - 38 * k, cy - ry * k, cx + 38 * k, cy + ry * k], fill=(255, 255, 255), outline=ENCRE, width=int(4 * k))
     ir = 22 if etat == "grand" else 28
-    d.ellipse([cx - ir * k + gx, cy - (ir + 10) * k + gy + 6 * k, cx + ir * k + gx, cy + (ir + 10) * k + gy + 6 * k], fill=BLEU)
+    d.ellipse([cx - ir * k + gx, cy - (ir + 10) * k + gy + 6 * k, cx + ir * k + gx, cy + (ir + 10) * k + gy + 6 * k], fill=iris)
     pr = 11 if etat == "grand" else 14
     d.ellipse([cx - pr * k + gx, cy - pr * k + gy + 8 * k, cx + pr * k + gx, cy + pr * k + gy + 8 * k], fill=ENCRE)
     d.ellipse([cx - 20 * k + gx, cy - 26 * k + gy, cx - 4 * k + gx, cy - 10 * k + gy], fill=(255, 255, 255))
@@ -286,7 +299,8 @@ def _oeil(d: ImageDraw.ImageDraw, cx: float, cy: float, k: float, etat: str, reg
 
 @lru_cache(maxsize=64)
 def lina(expression: str = "neutre", hauteur: int = 560, cligne: bool = False, regard: tuple = (0.0, 0.0)) -> Image.Image:
-    """Lina, l'étudiante (personnage original ACTU-BASICS) : buste, sweat bleu, carré court, mèche rebelle.
+    """Lina, l'étudiante (personnage original ACTU-BASICS) : jeune femme noire, macarons crépus, bandeau jaune,
+    créoles dorées, sweat bleu à bande géométrique.
     Expressions : neutre, surprise, joie, sueur, reflexion, decidee."""
     k = SS
     W, H = 560 * k, 700 * k
@@ -294,19 +308,39 @@ def lina(expression: str = "neutre", hauteur: int = 560, cligne: bool = False, r
     d = ImageDraw.Draw(im)
     cx, cy = W / 2, 300 * k
     t = int(7 * k)
-    # cheveux arrière (carré)
-    d.rounded_rectangle([cx - 205 * k, cy - 200 * k, cx + 205 * k, cy + 150 * k], radius=150 * k, fill=CHEVEUX)
-    # buste : sweat à capuche
+    PEAU, CHEVEUX, JOUE = PEAU_LINA, CHEVEUX_LINA, JOUE_LINA
+    def boucle(x, y, r, couleur):
+        """Masse de cheveux crépus : un disque au bord festonné, avec des boucles dessinées."""
+        n = 16
+        for i in range(n):
+            a = 2 * math.pi * i / n
+            d.ellipse([x + math.cos(a) * r * 0.86 - r * 0.24, y + math.sin(a) * r * 0.86 - r * 0.24,
+                       x + math.cos(a) * r * 0.86 + r * 0.24, y + math.sin(a) * r * 0.86 + r * 0.24], fill=couleur)
+        d.ellipse([x - r * 0.9, y - r * 0.9, x + r * 0.9, y + r * 0.9], fill=couleur)
+        rnd = random.Random(int(x + y))
+        for _ in range(int(r / k / 4)):
+            a, rr = rnd.random() * 2 * math.pi, rnd.random() * r * 0.8
+            px, py, q = x + math.cos(a) * rr, y + math.sin(a) * rr, 12 * k
+            d.arc([px - q, py - q, px + q, py + q], rnd.randrange(0, 360), rnd.randrange(0, 360) + 200, fill=BOUCLE_LINA, width=int(3 * k))
+    # deux macarons (afro puffs) derrière la tête
+    for s in (-1, 1):
+        boucle(cx + s * 150 * k, cy - 175 * k, 105 * k, CHEVEUX)
+    # buste : sweat à capuche et bande à motifs géométriques (inspiration wax, motif original)
     d.rounded_rectangle([cx - 230 * k, cy + 190 * k, cx + 230 * k, H + 80 * k], radius=120 * k, fill=ENCRE)
     d.rounded_rectangle([cx - 222 * k, cy + 198 * k, cx + 222 * k, H + 80 * k], radius=114 * k, fill=BLEU)
+    yb, hb = cy + 330 * k, 46 * k
+    d.rectangle([cx - 222 * k, yb, cx + 222 * k, yb + hb], fill=(255, 250, 235))
+    for i, x in enumerate(range(int(cx - 222 * k), int(cx + 222 * k), int(46 * k))):
+        c = (OR, ALERTE, ENCRE)[i % 3]
+        d.polygon([(x, yb + hb), (x + 23 * k, yb), (x + 46 * k, yb + hb)], fill=c)
+        d.ellipse([x + 17 * k, yb + hb * 0.55, x + 29 * k, yb + hb * 0.55 + 12 * k], fill=(255, 250, 235))
+    d.line([(cx - 222 * k, yb), (cx + 222 * k, yb)], fill=ENCRE, width=int(4 * k))
+    d.line([(cx - 222 * k, yb + hb), (cx + 222 * k, yb + hb)], fill=ENCRE, width=int(4 * k))
     d.polygon([(cx - 70 * k, cy + 200 * k), (cx, cy + 300 * k), (cx + 70 * k, cy + 200 * k)], fill=ENCRE)
     d.polygon([(cx - 56 * k, cy + 204 * k), (cx, cy + 284 * k), (cx + 56 * k, cy + 204 * k)], fill=(255, 255, 255))
-    for s in (-1, 1):
-        d.line([(cx + s * 40 * k, cy + 240 * k), (cx + s * 48 * k, cy + 360 * k)], fill=(255, 255, 255), width=int(6 * k))
-        d.ellipse([cx + s * 48 * k - 9 * k, cy + 355 * k, cx + s * 48 * k + 9 * k, cy + 373 * k], fill=(255, 255, 255))
     # sigma brodé sur le sweat (clin d'œil à la marque, dessiné, pas le logo)
-    f = ImageFont.truetype("DejaVuSans-Bold.ttf", 64 * k)
-    d.text((cx + 100 * k, cy + 285 * k), "Σ", font=f, fill=OR, stroke_width=3 * k, stroke_fill=ENCRE)
+    f = ImageFont.truetype("DejaVuSans-Bold.ttf", 56 * k)
+    d.text((cx + 110 * k, cy + 235 * k), "Σ", font=f, fill=OR, stroke_width=3 * k, stroke_fill=ENCRE)
     # cou
     d.rectangle([cx - 38 * k, cy + 120 * k, cx + 38 * k, cy + 205 * k], fill=PEAU, outline=ENCRE, width=t)
     # visage : ovale + menton
@@ -316,21 +350,27 @@ def lina(expression: str = "neutre", hauteur: int = 560, cligne: bool = False, r
     d.polygon([(cx - 150 * k, cy + 10 * k), (cx - 56 * k, cy + 167 * k), (cx, cy + 183 * k),
                (cx + 56 * k, cy + 167 * k), (cx + 150 * k, cy + 10 * k)], fill=PEAU)
     d.ellipse([cx - 160 * k, cy - 162 * k, cx + 160 * k, cy + 142 * k], fill=PEAU)
-    # frange en pointes
-    pts = [(cx - 190 * k, cy - 20 * k), (cx - 175 * k, cy - 150 * k), (cx - 90 * k, cy - 215 * k), (cx + 40 * k, cy - 222 * k),
-           (cx + 150 * k, cy - 175 * k), (cx + 195 * k, cy - 40 * k), (cx + 150 * k, cy - 60 * k), (cx + 120 * k, cy - 20 * k),
-           (cx + 95 * k, cy - 95 * k), (cx + 40 * k, cy - 40 * k), (cx + 10 * k, cy - 110 * k), (cx - 40 * k, cy - 45 * k),
-           (cx - 70 * k, cy - 110 * k), (cx - 120 * k, cy - 35 * k), (cx - 140 * k, cy - 70 * k), (cx - 165 * k, cy + 30 * k)]
-    d.polygon(pts, fill=CHEVEUX)
-    # mèches latérales
+    # oreilles et créoles dorées
     for s in (-1, 1):
-        d.polygon([(cx + s * 150 * k, cy - 60 * k), (cx + s * 200 * k, cy - 10 * k), (cx + s * 185 * k, cy + 140 * k),
-                   (cx + s * 150 * k, cy + 70 * k)], fill=CHEVEUX)
-    # mèche rebelle sur le dessus
-    d.line([(cx + 10 * k, cy - 215 * k), (cx + 30 * k, cy - 270 * k), (cx + 75 * k, cy - 285 * k)], fill=CHEVEUX, width=int(16 * k), joint="curve")
-    # reflet des cheveux (bande claire typique)
-    d.arc([cx - 150 * k, cy - 200 * k, cx + 150 * k, cy - 40 * k], 205, 250, fill=(120, 140, 170), width=int(10 * k))
-    d.arc([cx - 150 * k, cy - 200 * k, cx + 150 * k, cy - 40 * k], 290, 320, fill=(120, 140, 170), width=int(10 * k))
+        ox = cx + s * 160 * k
+        d.ellipse([ox - 22 * k, cy + 10 * k, ox + 22 * k, cy + 70 * k], fill=PEAU, outline=ENCRE, width=int(5 * k))
+        d.ellipse([ox - 20 * k, cy + 62 * k, ox + 20 * k, cy + 112 * k], outline=OR, width=int(7 * k))
+    # chevelure crépue : calotte festonnée sur le front
+    d.chord([cx - 172 * k, cy - 200 * k, cx + 172 * k, cy + 40 * k], 180, 360, fill=CHEVEUX)
+    for i in range(9):
+        x = cx - 150 * k + i * 37.5 * k
+        y = cy - 80 * k + abs(i - 4) ** 1.6 * 4 * k
+        d.ellipse([x - 26 * k, y - 26 * k, x + 26 * k, y + 22 * k], fill=CHEVEUX)
+    rnd = random.Random(11)
+    for _ in range(26):
+        px, py, q = cx + rnd.uniform(-140, 140) * k, cy + rnd.uniform(-185, -70) * k, 11 * k
+        d.arc([px - q, py - q, px + q, py + q], rnd.randrange(0, 360), rnd.randrange(0, 360) + 200, fill=BOUCLE_LINA, width=int(3 * k))
+    # bandeau jaune à losanges bleus entre la calotte et les macarons
+    d.arc([cx - 172 * k, cy - 200 * k, cx + 172 * k, cy + 40 * k], 200, 340, fill=OR, width=int(26 * k))
+    for a in range(212, 336, 16):
+        r = math.radians(a)
+        px, py = cx + math.cos(r) * 159 * k, cy - 80 * k + math.sin(r) * 107 * k
+        d.polygon([(px, py - 8 * k), (px + 7 * k, py), (px, py + 8 * k), (px - 7 * k, py)], fill=BLEU)
     # yeux
     ey = cy + 20 * k
     etat = {"surprise": "grand", "joie": "joie"}.get(expression, "ouvert")
@@ -338,7 +378,7 @@ def lina(expression: str = "neutre", hauteur: int = 560, cligne: bool = False, r
         etat = "ferme"
     reg = regard if expression != "reflexion" else (0.6, -0.8)
     for s in (-1, 1):
-        _oeil(d, cx + s * 72 * k, ey, k, etat, reg)
+        _oeil(d, cx + s * 72 * k, ey, k, etat, reg, iris=(104, 62, 36))
     # sourcils
     if expression == "sueur":
         for s in (-1, 1):
@@ -380,7 +420,7 @@ def lina(expression: str = "neutre", hauteur: int = 560, cligne: bool = False, r
     else:
         d.arc([cx - 30 * k, my - 24 * k, cx + 30 * k, my + 12 * k], 20, 160, fill=ENCRE, width=int(7 * k))
     # nez
-    d.line([(cx + 4 * k, cy + 62 * k), (cx - 6 * k, cy + 78 * k)], fill=(200, 150, 130), width=int(5 * k))
+    d.arc([cx - 22 * k, cy + 58 * k, cx + 22 * k, cy + 86 * k], 20, 160, fill=(70, 42, 28), width=int(5 * k))
     im = reduire(im)
     if hauteur != im.height:
         im = im.resize((int(im.width * hauteur / im.height), hauteur), Image.LANCZOS)
