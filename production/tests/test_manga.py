@@ -138,3 +138,13 @@ def test_mode_final_refuse_un_brouillon(tmp_path):
     r = subprocess.run([sys.executable, str(SCRIPT), str(FICHE), "--mode", "final", "--voix", "test",
                         "--sortie", str(tmp_path)], capture_output=True, text=True, env=env)
     assert r.returncode != 0 and "brouillon" in r.stdout
+
+
+def test_fragments_courts_joints_a_la_phrase_suivante():
+    """« À retenir : » synthétisé seul sortait inintelligible (JG, 12/12/2026) : il est lu avec la suite."""
+    from lmec.manga.production import _regrouper
+    from lmec.narration import decouper_phrases
+    assert _regrouper(decouper_phrases("À retenir : la formule est simple. Et l'ordre compte aussi.")) == \
+        ["À retenir : la formule est simple.", "Et l'ordre compte aussi."]
+    assert _regrouper(decouper_phrases("Pause !")) == ["Pause !"]
+    assert _regrouper(decouper_phrases("Une phrase assez longue ici. Fin.")) == ["Une phrase assez longue ici. Fin."]

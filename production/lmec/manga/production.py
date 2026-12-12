@@ -123,6 +123,28 @@ def _glyphes(pages: list, langues) -> list[str]:
     return err
 
 
+MOTS_MIN = 4
+
+
+def _regrouper(phrases: list[str]) -> list[str]:
+    """Un fragment très court (« À retenir : », « Définition. », « Faux ! ») est joint à la phrase suivante :
+    synthétisé seul, Chatterbox le prononce souvent de façon inintelligible (constaté par JG le 12/12/2026)."""
+    sortie, attente = [], ""
+    for ph in phrases:
+        ph = f"{attente} {ph}".strip() if attente else ph
+        if len(ph.split()) < MOTS_MIN:
+            attente = ph
+            continue
+        sortie.append(ph)
+        attente = ""
+    if attente:
+        if sortie:
+            sortie[-1] = f"{sortie[-1]} {attente}"
+        else:
+            sortie.append(attente)
+    return sortie
+
+
 def _voix(plans, langue, fournisseur, cache, lexique, travail: Path) -> tuple[list[list], dict]:
     """Une piste par réplique (phrases synthétisées une à une) ; retourne les audios 48 kHz par plan."""
     stats = {"synthese": 0, "cache": 0, "caracteres": 0}
@@ -134,7 +156,7 @@ def _voix(plans, langue, fournisseur, cache, lexique, travail: Path) -> tuple[li
         for replique in p.repliques:
             n += 1
             parties = []
-            phrases = decouper_phrases(replique)
+            phrases = _regrouper(decouper_phrases(replique))
             for k, phrase in enumerate(phrases):
                 dite = preparer_pour_voix(phrase, langue, lexique)
                 wav = travail / f"r{n:03d}-{k:02d}.wav"
