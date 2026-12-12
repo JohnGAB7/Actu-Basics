@@ -165,3 +165,14 @@ Commande : `python production/produire.py contenus/fiches/<fiche>.yaml` (aperçu
 2. Option : une seconde voix Chatterbox pour Lina (autre référence de timbre, toujours gratuite).
 3. Déclinaison 9:16 pour les shorts (cases empilées verticalement).
 4. Fiche-résumé et fiche de mise en ligne de chaque épisode.
+
+## Illustrations d'objets et de décors (règle de JG, 12/12/2026)
+
+Quand une vidéo a besoin d'une image particulière (objet, décor, schéma illustré, accessoire d'un personnage), Claude ne la dessine pas lui-même : il donne à JG un prompt prêt à coller dans ChatGPT, JG renvoie l'image, Claude la détoure (`decoupe.py`) et l'intègre. Les illustrations servent la compréhension, comme dans un manga éducatif. Gabarit du prompt :
+
+```text
+Dans le style exact de la fiche de référence Lina et Cubo (jointe) : [OBJET OU DÉCOR, ex. une balance de pharmacie vue de face].
+Fond blanc cassé parfaitement uni #F5F3EE, aucun texte, aucun logo, trait d'encre net, couleurs plates, une ombre douce.
+Palette : bleu nuit #0B1526, bleu #3E7CB1, jaune #F2B134, orange #E66000. Format [carré 1024 x 1024 ou paysage 1536 x 1024].
+Si plusieurs objets : chacun isolé, au moins 40 pixels de fond vide autour, sans se toucher.
+```
