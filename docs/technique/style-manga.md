@@ -155,6 +155,13 @@ Champs par type de page (les instants `a: [réplique, fraction]` sont facultatif
 | `erreur` | mauvaise réponse, correction | `titre`, `bulle`, `faux`, `explication`, `cartouche`, `correction` |
 | `exercice` | énoncé (suivi de la pause), puis correction | `sous_titre`, `pause`, `enonce`, `donnees`, `lignes`, `resultat` |
 | `retenir` | résumé, question au public et appel à l'action | `formule`, `phrase`, `bulle` |
+| `tableau` | construction ligne par ligne, puis surlignages | `colonnes`, `lignes`, `surligne` ([{`ligne`, `colonne` ou `cellule`}, `etiquette`, `a`, `fin`]), `somme` ({`colonne`, `tex`, `a`}), `cartouche`, `bulle`, `perso` |
+| `ensembles` | une par disque, puis l'échantillon | `disques` ([{`etiquette`, `a`}], du plus grand au plus petit), `points`, `echantillon`, `exclus`, `a_echantillon`, `a_exclus`, `cartouche`, `bulle` |
+| `tri` | réparties entre les cartes | `cases` (2 à 4), `cartes` ([{`texte`, `case`, `a`}]), `bulle`, `perso` |
+| `escalier` | 0 présentation, puis une par marche | `marches` ([{`nom`, `operation`, `resume`, `a`}]), `bulle` |
+| `regles` | 0 repères, puis une par ligne de calcul | `regles` ([{`nom`, `valeurs`, `a`}], valeurs de même rang alignées), `reperes` ([{`rang`, `a`}]), `lignes`, `resultat`, `bulle` |
+| `codage` | 1er codage, puis 2e codage (`a_codage2`) | `groupes` (2, [{`nom`, `valeurs`}]), `codages` (2, croissants) ; moyennes, médianes et inversion calculées par le moteur |
+| `qcm` | énoncé (suivi de la pause), une par réponse barrée, puis la bonne | `enonce`, `choix` (2 à 5), `bonne`, `barrer` ([{`choix`, `a`}]), `pause`, `a_bonne` |
 
 Commande : `python production/produire.py contenus/fiches/<fiche>.yaml` (aperçu), comme toute fiche.
 
@@ -180,6 +187,8 @@ Si plusieurs objets : chacun isolé, au moins 40 pixels de fond vide autour, san
 ```
 
 Banque actuelle (`assets/illustrations/manga/`, découpée par `python -m lmec.manga.decoupe` depuis `production/`) :
-- objets (`objets/`, fond transparent) : hasard (de, pieces, urne, cartes, roue, sac-billes, gobelet-des, sablier), quotidien (panier-mangues, moto-taxi, taxi-collectif, smartphone, ballon, parapluie, cacaoyer, tirelire), assurance (dossier, contrat, maison, voiture, centre-sante, test-medical, calculatrice, tablette-graphique) ;
-- décors (`decors/`, cases larges) : salle-de-classe, marche, arret-bus, bureau-assurance, bibliotheque, terrain-foot.
+- objets (`objets/`, fond transparent) : hasard (de, pieces, urne, cartes, roue, sac-billes, gobelet-des, sablier), quotidien (panier-mangues, moto-taxi, taxi-collectif, smartphone, ballon, parapluie, cacaoyer, tirelire), assurance (dossier, contrat, maison, voiture, centre-sante, test-medical, calculatrice, tablette-graphique), statistique (thermometre, fiche-satisfaction, dossiers-sinistres) ;
+- décors (`decors/`, cases larges) : salle-de-classe, marche, arret-bus, bureau-assurance, bibliotheque, terrain-foot (noms corrigés le 12/12 : les quatre premiers fichiers étaient permutés).
+- Toutes les images sont dans le dépôt (DEC-055) : sources de JG dans `assets/illustrations/manga/sources/`, découpes à côté. Avant de demander une image à JG, chercher dans la banque.
+- Type de page `scene` (décor, personnages, objets, bulles, liste, cartouche) : voir `pages_donnees.py`.
 Les formules, arbres et graphiques chiffrés restent dessinés par le moteur (chaque nombre vérifié), jamais par ChatGPT.

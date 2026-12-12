@@ -174,3 +174,46 @@ def test_illustrations_objets_et_decors():
     for nom in (n for v in DECORS.values() for n in v):
         im = Image.open(ILLUSTRATIONS / "decors" / f"{nom}.png")
         assert im.width / im.height > 2, nom          # case large, à recadrer en 16:9 ou en bandeau
+
+
+# ---------------------------------------------------------------- types de la statistique descriptive
+PAGES_DONNEES = Path(__file__).resolve().parent / "donnees" / "manga-pages-donnees.yaml"
+
+
+def test_types_donnees_construits_dans_les_deux_langues():
+    toutes = yaml.safe_load(PAGES_DONNEES.read_text(encoding="utf-8"))
+    vus = set()
+    for page in toutes:
+        plans = [pages.construire(page, lg) for lg in ("fr", "en")]
+        assert len(plans[0].repliques) == len(plans[1].repliques)
+        for p in plans:
+            p.caler([1.0] * len(p.repliques))
+            im = Rendu([p]).image(p, p.duree - 0.2)
+            assert im.size == (1920, 1080)
+        vus.add(page["type"])
+    assert vus == {"tableau", "ensembles", "tri", "escalier", "regles", "codage", "qcm", "scene"}
+
+
+def test_codage_calcule_moyennes_et_medianes_et_detecte_l_inversion():
+    from lmec.manga.pages_donnees import resume_codage
+    d = {"groupes": [{"nom": "A", "valeurs": [2, 2, 4]}, {"nom": "B", "valeurs": [1, 3, 3]}],
+         "codages": [{1: 1, 2: 2, 3: 3, 4: 4, 5: 5}, {1: 1, 2: 2, 3: 4, 4: 4.5, 5: 5}]}
+    (a1, b1), (a2, b2) = resume_codage(d)
+    assert a1[1] == pytest.approx(8 / 3) and b1[1] == pytest.approx(7 / 3)
+    assert a2[1] == pytest.approx(8.5 / 3) and b2[1] == pytest.approx(3)
+    assert (a1[1] - b1[1]) * (a2[1] - b2[1]) < 0             # les moyennes s'inversent
+    assert (a1[2], b1[2], a2[2], b2[2]) == (2, 3, 2, 4)       # les médianes gardent leur ordre
+
+
+@pytest.mark.parametrize("page, message", [
+    ({"type": "codage", "voix": {"fr": ["Une phrase de test ici."], "en": ["A test sentence here."]},
+      "groupes": [{"nom": "A", "valeurs": [1]}, {"nom": "B", "valeurs": [2]}],
+      "codages": [{1: 1, 2: 2}, {1: 2, 2: 1}]}, "croissant"),
+    ({"type": "qcm", "voix": {"fr": ["Une phrase de test ici."], "en": ["A test sentence here."]},
+      "enonce": "?", "choix": ["a", "b"], "bonne": 5}, "bonne réponse"),
+    ({"type": "tableau", "voix": {"fr": ["Une phrase de test ici."], "en": ["A test sentence here."]},
+      "colonnes": ["x", "y"], "lignes": [["1"]]}, "autant de cellules"),
+])
+def test_types_donnees_refusent_les_fiches_incoherentes(page, message):
+    with pytest.raises(pages.PageInvalide, match=message):
+        pages.construire(page, "fr")

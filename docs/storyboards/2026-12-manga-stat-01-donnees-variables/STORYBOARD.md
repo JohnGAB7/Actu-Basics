@@ -23,12 +23,12 @@ Types **à ajouter** (à signaler au fil manga ; aucun ne doit être remplacé p
 
 | Type | Animation demandée | Pages |
 |---|---|---|
-| `sommaire` | les 3 compétences qui s'allument l'une après l'autre (peut-être déjà prévu par le fil « Pourcentages, graphiques et hasard ») | 3 |
+| `sommaire` (fil « état des lieux ») | les 3 compétences qui s'allument l'une après l'autre (peut-être déjà prévu par le fil « Pourcentages, graphiques et hasard ») | 3 |
 | `ensembles` | disques emboîtés qui se dessinent : population cible, population couverte, échantillon ; points-unités qui tombent dedans | 6, 7, 9 |
 | `tableau` | table de données qui se construit ligne par ligne ; surlignage d'une ligne (unité), d'une colonne (variable), d'une cellule (observation) ; colonne qui s'additionne | 5, 30, 31, 33, 34 |
 | `tri` | cartes-variables qui volent vers 4 cases (nominale, ordinale, discrète, continue) | 14, 15, 19 |
 | `escalier` | 4 marches qui montent ; à chaque marche, l'opération permise s'ajoute (=, <, −, ÷) et le résumé permis apparaît | 17, 27 |
-| `thermometre` | trois règles graduées alignées (°C, K, °F) ; flèches de 10 à 20 ; les rapports s'affichent | 21, 22 |
+| `regles` | trois règles graduées alignées (°C, K, °F) ; flèches de 10 à 20 ; les rapports s'affichent | 21, 22 |
 | `codage` | deux colonnes de codes 1 à 5 ; le second codage étire l'axe ; les moyennes glissent et se croisent, les médianes restent dans le même ordre | 24 |
 | `qcm` | 5 réponses A à E, pause, mauvaises réponses barrées une à une, bonne réponse entourée (existe dans le moteur classique, PR #79) | 28, 39 |
 
@@ -314,7 +314,7 @@ Les cartes « Ville », « Satisfaction », « Nb sinistres », « Montant » vo
   2. Degrees Fahrenheit equal one point eight times degrees Celsius, plus thirty-two.
   3. Kelvins equal degrees Celsius plus two hundred seventy-three point one five.
 
-### Page 21 · `thermometre` · les rapports ne tiennent pas
+### Page 21 · `regles` · les rapports ne tiennent pas
 - **Lignes**
   - `\dfrac{20\ °\mathrm{C}}{10\ °\mathrm{C}}=2`
   - `10\ °\mathrm{C}=50\ °\mathrm{F},\quad 20\ °\mathrm{C}=1{,}8\times 20+32=68\ °\mathrm{F}`
@@ -336,7 +336,7 @@ Les cartes « Ville », « Satisfaction », « Nb sinistres », « Montant » vo
   6. The same fact gives three different ratios. So a ratio has no meaning on this scale.
 - **Vérifier** : 1,8 × 20 + 32 = 68 ; 68/50 = 1,36 ; 293,15/283,15 ≈ 1,0353.
 
-### Page 22 · `thermometre` + `calcul` · les écarts tiennent (preuve générale)
+### Page 22 · `regles` + `calcul` · les écarts tiennent (preuve générale)
 - **Lignes**
   - `\dfrac{30-20}{20-10}=1\qquad \dfrac{86-68}{68-50}=\dfrac{18}{18}=1`
   - `y_1-y_2=(a x_1+b)-(a x_2+b)=a\,(x_1-x_2)`
