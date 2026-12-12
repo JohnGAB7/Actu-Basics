@@ -306,6 +306,8 @@ def page_tri(d: dict, lg: str) -> Plan:
         raise PageInvalide("tri : au plus 6 cartes avec enonce")
     zone_y0 = A[1] + 40 + haut_case + 30            # zone d'attente : sous les cases, à gauche du personnage
     larg_att = (A[2] - A[0] - 420 - 40) / 2
+    h_att = max(E.cartouche(tr(c["texte"], lg), 38, int(largeur) - 70, fond=BLANC).height for c in cartes) + 12
+    premier = None                                  # première carte corrigée : la bulle « pause » s'efface alors
     for j, c in enumerate(cartes):
         i = int(c["case"])
         if not 0 <= i < n:
@@ -320,7 +322,8 @@ def page_tri(d: dict, lg: str) -> Plan:
 
         dep = depart
         if enonce:
-            dep = (A[0] + 20 + larg_att * (j % 2 + 0.5), zone_y0 + (j // 2) * (carte.height + 12) + carte.height / 2)
+            dep = (A[0] + 20 + larg_att * (j % 2 + 0.5), zone_y0 + (j // 2) * h_att + h_att / 2)
+            premier = t if premier is None or tuple(t[:2]) < tuple(premier[:2]) else premier
             te = ref(c.get("a_enonce", d.get("a_enonce")), (0, min(0.9, 0.3 + 0.1 * j)))
             p.elements.append(Element(carte, dep, te, "pop", 0.2, fin=t))
 
@@ -331,8 +334,11 @@ def page_tri(d: dict, lg: str) -> Plan:
     p.elements.append(Element(vivant(d.get("perso", "lina-reflechie"), 300), (A[2] - 180, A[3] - 155), (-1, 0.3), "glisse",
                               clip=clip(A)))
     if d.get("bulle"):
-        p.elements.append(Element(bulle(tr(d["bulle"], lg), 44, 360, queue=(0.85, 1.2)), (A[2] - 520, A[3] - 260),
-                                  ref(d.get("a_bulle"), (len(p.repliques) - 1, 0.4)), "pop", son="pop"))
+        b = bulle(tr(d["bulle"], lg), 44, 300 if enonce else 360, queue=(0.5, 1.15) if enonce else (0.85, 1.2))
+        pos_b = (A[2] - 190, A[3] - 300 - b.height / 2) if enonce else (A[2] - 520, A[3] - 260)
+        p.elements.append(Element(b, pos_b,
+                                  ref(d.get("a_bulle"), (len(p.repliques) - 1, 0.4)), "pop", son="pop",
+                                  fin=premier if enonce else None))
     return p
 
 
