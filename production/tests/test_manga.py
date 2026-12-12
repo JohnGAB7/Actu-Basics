@@ -191,7 +191,7 @@ def test_types_donnees_construits_dans_les_deux_langues():
             im = Rendu([p]).image(p, p.duree - 0.2)
             assert im.size == (1920, 1080)
         vus.add(page["type"])
-    assert vus == {"tableau", "ensembles", "tri", "escalier", "regles", "codage", "qcm", "scene"}
+    assert vus == {"tableau", "ensembles", "tri", "escalier", "regles", "codage", "qcm", "scene", "barres"}
 
 
 def test_codage_calcule_moyennes_et_medianes_et_detecte_l_inversion():
@@ -217,6 +217,20 @@ def test_codage_calcule_moyennes_et_medianes_et_detecte_l_inversion():
 def test_types_donnees_refusent_les_fiches_incoherentes(page, message):
     with pytest.raises(pages.PageInvalide, match=message):
         pages.construire(page, "fr")
+
+
+def test_retenir_avec_suite_demande_une_troisieme_replique_et_montre_la_video_suivante():
+    d = {"type": "retenir", "formule": "x", "phrase": {"fr": "Phrase.", "en": "Sentence."},
+         "bulle": {"fr": "Bulle !", "en": "Bubble!"}, "suite": {"fr": "Vidéo 2 : la suite", "en": "Video 2: next"},
+         "voix": {"fr": ["À retenir, une seule chose.", "Abonne-toi pour la suite.", "Merci et à très bientôt !"],
+                  "en": ["Remember just one thing.", "Subscribe for what comes next.", "Thanks and see you soon!"]}}
+    for lg in ("fr", "en"):
+        p = pages.construire(d, lg)
+        p.caler([1.0] * 3)
+        assert Rendu([p]).image(p, p.duree - 0.2).size == (1920, 1080)
+    d["voix"] = {k: v[:2] for k, v in d["voix"].items()}
+    with pytest.raises(pages.PageInvalide):
+        pages.construire(d, "fr")
 
 
 FICHE_STAT_02 = RACINE / "contenus/fiches/2026-12-manga-stat-02-sources-echantillons-biais.yaml"
