@@ -151,6 +151,9 @@ def page_tableau(d: dict, lg: str) -> Plan:
             if "ligne" in s or "cellule" in s:
                 ey = min(cy + (ry1 - ry0) / 2 + et.height / 2 + 18, A[3] - et.height / 2 - 10)
             ex = min(max(cx, A[0] + et.width / 2 + 20), A[2] - et.width / 2 - 20)
+            droite = x0 + grille.width + 36 + et.width / 2
+            if ("ligne" in s or "cellule" in s) and droite + et.width / 2 < A[2] - 20:
+                ex, ey = droite, cy  # à droite du tableau, sans masquer la ligne suivante
             p.elements.append(Element(et, (ex, ey), (t[0], t[1] + 0.1), "pop", 0.25,
                                       fin=ref(s["fin"], (0, 0)) if s.get("fin") else None))
     if d.get("somme"):

@@ -1,0 +1,866 @@
+# Parcours statistique, vidéo 1 (DEC-053, DEC-054) : « Décrire une étude : population, échantillon, variables et
+# échelles de mesure ». BROUILLON, non validé par JG. Storyboard : docs/storyboards/2026-12-manga-stat-01-donnees-variables/.
+# Format étudiant : 3 chapitres (définition formelle, explication simple, exemples, erreurs fréquentes, exercices
+# gradués jusqu'au type examen), exercice de synthèse, résumé, question au public, appel à l'action au tutoiement.
+# Actu-Basics Assurance / Insurance : entreprise fictive, annoncée comme telle. Chaque nombre est recalculé (verifier).
+id: 2026-12-manga-stat-01-decrire-une-etude
+type_fiche: manga
+langues: [fr, en]
+competence:
+  fr: "Décrire une étude : population, unité, échantillon, variables, échelles de mesure, granularité et fréquence de sinistres"
+  en: "Describe a study: population, unit, sample, variables, measurement scales, granularity and claim frequency"
+validation:
+  statut: brouillon
+
+editions:
+  fr:
+    titre: "Décrire une étude : population, échantillon, variables et échelles de mesure | Parcours statistique 1"
+    miniature: "POPULATION, VARIABLES, ÉCHELLES : LES BASES"
+    description: >-
+      Premier épisode du Parcours statistique, du niveau bac jusqu'aux examens d'actuariat. Tu apprends à nommer la
+      population, l'unité statistique, l'échantillon, la variable et l'observation d'une étude ; à classer une variable
+      (nominale, ordinale, discrète, continue) et son échelle de mesure (nominale, ordinale, intervalle, rapport) pour
+      choisir un résumé permis ; et à calculer une fréquence de sinistres avec le bon dénominateur, l'exposition.
+      Définitions formelles, démonstrations, exemples résolus pas à pas, erreurs fréquentes et exercices corrigés jusqu'au
+      type examen. Actu-Basics Assurance est une entreprise fictive.
+    hashtags: ["#statistiques", "#actuariat", "#bac", "#maths", "#manga"]
+  en:
+    titre: "Describing a study: population, sample, variables and measurement scales | Statistics path 1"
+    miniature: "POPULATION, VARIABLES, SCALES: THE BASICS"
+    description: >-
+      First episode of the Statistics path, from high school to actuarial exams. You learn to name the population,
+      the statistical unit, the sample, the variable and the observation of a study; to classify a variable (nominal,
+      ordinal, discrete, continuous) and its measurement scale (nominal, ordinal, interval, ratio) to choose an allowed
+      summary; and to compute a claim frequency with the right denominator, the exposure. Formal definitions, proofs,
+      worked examples step by step, common mistakes and solved exercises up to exam level. Actu-Basics Insurance is a
+      fictional company.
+    hashtags: ["#statistics", "#actuarial", "#math", "#exam", "#manga"]
+
+pages:
+  # ------------------------------------------------------------------ ouverture
+  - type: scene
+    decor: bureau-assurance
+    objets: [{nom: dossiers-sinistres, x: 640, y: 600, hauteur: 230, a: [0, 0.2]}]
+    persos: [{nom: lina-surprise, x: 330, hauteur: 560}, {nom: john-reflechi, x: 1600, hauteur: 600, a: [2, 0.0]}]
+    onomatopee: {texte: {fr: "BOUM !", en: "THUD!"}, x: 830, y: 420, a: [0, 0.4]}
+    bulles:
+      - {texte: {fr: "4 sinistres, 4 lignes : 1 sinistre par contrat !", en: "4 claims, 4 rows: 1 claim per policy!"}, x: 560, y: 190, largeur: 460, a: [1, 0.3], queue: [0.25, 1.2]}
+      - {texte: {fr: "Plutôt 0,89…", en: "More like 0.89…"}, x: 1290, y: 210, a: [2, 0.4], queue: [0.85, 1.2]}
+    cartouche: {texte: {fr: "Qui a raison ? D'abord : que représente une ligne ?", en: "Who is right? First: what does a row stand for?"}, a: [3, 0.0]}
+    voix:
+      fr: ["Lina arrive chez Actu-Basics Assurance, une entreprise fictive, avec un fichier de sinistres.",
+           "Elle a divisé le nombre de sinistres par le nombre de lignes, et elle trouve un sinistre par contrat.",
+           "John fronce les sourcils et répond que la bonne réponse est zéro virgule quatre-vingt-neuf.",
+           "Qui a raison ? Pour le savoir, il faut d'abord savoir ce que représente une ligne."]
+      en: ["Lina walks into Actu-Basics Insurance, a fictional company, with a file of claims.",
+           "She divided the number of claims by the number of rows, and she gets one claim per policy.",
+           "John frowns and says that the right answer is zero point eight nine.",
+           "Who is right? To find out, we first need to know what a row stands for."]
+
+  - type: scene
+    decor: salle-de-classe
+    opacite_decor: 0.35
+    persos: [{nom: cubo-joyeux, x: 960, hauteur: 520}]
+    bulles: [{texte: {fr: "Prérequis : le niveau bac !", en: "Prerequisite: high school!"}, x: 960, y: 230, largeur: 520, a: [0, 0.2]}]
+    voix:
+      fr: ["Bienvenue dans le premier épisode du parcours statistique. Ici, aucun prérequis au-delà du baccalauréat. On utilisera seulement la moyenne, la médiane et les fonctions affines vues au lycée, et on les rappellera."]
+      en: ["Welcome to the first episode of the statistics path. No prerequisite here beyond high school. We will only use the mean, the median and linear functions from high school, and we will recall them."]
+
+  - type: scene
+    titre: {fr: "AU PROGRAMME", en: "WHAT YOU WILL LEARN"}
+    x_liste: 700
+    liste:
+      - {texte: {fr: "Nommer population, unité, échantillon, variable", en: "Name population, unit, sample, variable"}, a: [1, 0.0]}
+      - {texte: {fr: "Classer une variable et son échelle de mesure", en: "Classify a variable and its measurement scale"}, a: [2, 0.0]}
+      - {texte: {fr: "Calculer une fréquence avec le bon dénominateur", en: "Compute a frequency with the right denominator"}, a: [3, 0.0]}
+    persos: [{nom: cubo-tableau, x: 400, hauteur: 380}]
+    voix:
+      fr: ["À la fin de cet épisode, tu sauras faire trois choses.",
+           "Nommer la population, l'unité et la variable d'une étude.",
+           "Classer une variable et choisir le bon résumé.",
+           "Et calculer une fréquence de sinistres avec le bon dénominateur."]
+      en: ["By the end of this episode, you will be able to do three things.",
+           "Name the population, the unit and the variable of a study.",
+           "Classify a variable and choose the right summary.",
+           "And compute a claim frequency with the right denominator."]
+
+  # ------------------------------------------------------------------ chapitre 1
+  - type: scene
+    titre: {fr: "CHAPITRE 1", en: "CHAPTER 1"}
+    sous_titre: {fr: "population, unité, échantillon, variable", en: "population, unit, sample, variable"}
+    decor: arret-bus
+    objets: [{nom: moto-taxi, x: 1300, y: 560, hauteur: 330, a: [0, 0.3]}, {nom: smartphone, x: 700, y: 420, hauteur: 200, a: [2, 0.0]}]
+    persos: [{nom: lina-reflechie, x: 330, hauteur: 520}]
+    cartouche: {texte: {fr: "5 000 clients moto-taxi à Lomé · 200 interrogés", en: "5,000 motorcycle taxi customers in Lomé · 200 surveyed"}, a: [2, 0.2]}
+    voix:
+      fr: ["Chapitre un, Actu-Basics Assurance assure cinq mille conducteurs de moto-taxi à Lomé.",
+           "Elle veut connaître leur satisfaction, mais elle ne peut pas appeler tout le monde.",
+           "Elle interroge donc deux cents clients. Avant tout calcul, il faut nommer chaque objet de l'étude."]
+      en: ["Chapter one, Actu-Basics Insurance covers five thousand motorcycle taxi drivers in Lomé.",
+           "It wants to know how satisfied they are, but it cannot call everyone.",
+           "So it surveys two hundred customers. Before any calculation, we must name every object of the study."]
+
+  - type: scene
+    titre: {fr: "DÉFINITIONS", en: "DEFINITIONS"}
+    x_liste: 560
+    liste:
+      - {texte: {fr: "Population : toutes les unités visées par l'étude", en: "Population: all the units targeted by the study"}, a: [0, 0.1]}
+      - {texte: {fr: "Unité statistique : un élément observé de la population", en: "Statistical unit: one observed element of the population"}, a: [1, 0.1]}
+      - {texte: {fr: "Échantillon : partie de la population vraiment observée", en: "Sample: the part of the population actually observed"}, a: [2, 0.1]}
+      - {texte: {fr: "Variable X : à chaque unité, une valeur ou une catégorie", en: "Variable X: a value or a category for each unit"}, a: [3, 0.1]}
+      - {texte: {fr: "Observation : la valeur de X pour une unité précise", en: "Observation: the value of X for one specific unit"}, a: [4, 0.1]}
+    persos: [{nom: cubo-montre, x: 270, hauteur: 380}]
+    voix:
+      fr: ["Définitions, la population est l'ensemble de toutes les unités visées par l'étude.",
+           "Une unité statistique est un élément de la population, celui sur lequel on fait l'observation.",
+           "L'échantillon est la partie de la population que l'on observe vraiment.",
+           "Une variable associe à chaque unité une valeur ou une catégorie. On la note grand X.",
+           "Enfin, une observation est la valeur prise par la variable pour une unité précise."]
+      en: ["Definitions, the population is the set of all the units targeted by the study.",
+           "A statistical unit is one element of the population, the one we actually observe.",
+           "The sample is the part of the population that we really observe.",
+           "A variable assigns a value or a category to each unit. We write it capital X.",
+           "Finally, an observation is the value taken by the variable for one specific unit."]
+
+  - type: ensembles
+    disques: [{etiquette: {fr: "Population : 5 000 clients", en: "Population: 5,000 customers"}}]
+    points: 80
+    echantillon: 12
+    a_echantillon: [0, 0.6]
+    cartouche: {fr: "Un point = une unité · en or : l'échantillon", en: "One dot = one unit · in gold: the sample"}
+    bulle: {fr: "Une ligne = une unité !", en: "One row = one unit!"}
+    a_bulle: [1, 0.4]
+    voix:
+      fr: ["En clair, l'unité, c'est qui ou quoi on regarde. La variable, c'est ce qu'on lui demande.",
+           "L'observation, c'est sa réponse. Dans une table, chaque ligne est une unité et chaque colonne est une variable."]
+      en: ["Put simply, the unit is who or what we look at. The variable is what we ask about it.",
+           "The observation is its answer. In a table, each row is a unit and each column is a variable."]
+
+  - type: calcul
+    titre: {fr: "EXEMPLE 1.1", en: "EXAMPLE 1.1"}
+    sous_titre: {fr: "le sondage de satisfaction", en: "the satisfaction survey"}
+    cartouche:
+      fr: "Population : 5 000 clients · unité : un client · échantillon : 200 · variable : satisfaction de 1 à 5 · observation : « 4 » pour Koffi"
+      en: "Population: 5,000 customers · unit: one customer · sample: 200 · variable: satisfaction 1 to 5 · observation: “4” for Koffi"
+    lignes:
+      - {tex: '\mathrm{taux}=\dfrac{n}{N}=\dfrac{200}{5\,000}', a: [4, 0.1]}
+      - {tex: '=\dfrac{2}{50}', a: [4, 0.6]}
+      - {tex: {fr: '=\dfrac{4}{100}=0{,}04', en: '=\dfrac{4}{100}=0.04'}, a: [5, 0.1]}
+    resultat: {tex: '=4\,\%', a: [5, 0.7]}
+    voix:
+      fr: ["Exemple résolu. La population, ce sont les cinq mille clients moto-taxi de Lomé.",
+           "L'unité est un client. L'échantillon, ce sont les deux cents clients interrogés.",
+           "La variable est la satisfaction, notée de un à cinq. Si le client Koffi répond quatre, quatre est une observation.",
+           "On appelle taux de sondage la taille de l'échantillon divisée par la taille de la population.",
+           "Ici, deux cents divisé par cinq mille. On simplifie par cent, cela fait deux sur cinquante.",
+           "Puis deux sur cinquante égale quatre sur cent, soit zéro virgule zéro quatre, donc quatre pour cent."]
+      en: ["Worked example. The population is the five thousand motorcycle taxi customers in Lomé.",
+           "The unit is one customer. The sample is the two hundred customers surveyed.",
+           "The variable is satisfaction, rated from one to five. If customer Koffi answers four, four is an observation.",
+           "The sampling fraction is the size of the sample divided by the size of the population.",
+           "Here, two hundred divided by five thousand. Dividing both by one hundred gives two over fifty.",
+           "And two over fifty equals four over one hundred, which is zero point zero four, so four percent."]
+
+  - type: scene
+    titre: {fr: "DÉFINITIONS", en: "DEFINITIONS"}
+    sous_titre: {fr: "couverture", en: "coverage"}
+    x_liste: 560
+    liste:
+      - {texte: {fr: "Population cible : celle que l'on veut décrire", en: "Target population: the one we want to describe"}, a: [1, 0.0]}
+      - {texte: {fr: "Population couverte : celle que l'on peut atteindre", en: "Covered population (sampling frame): the one we can reach"}, a: [1, 0.5]}
+      - {texte: {fr: "Erreur de couverture : écart entre les deux", en: "Coverage error: the gap between the two"}, a: [2, 0.1]}
+    persos: [{nom: john-explique, x: 280, hauteur: 520}]
+    voix:
+      fr: ["Attention, il y a souvent deux populations différentes.",
+           "La population cible est celle que l'on veut décrire. La population couverte est celle que l'on peut vraiment atteindre, par exemple la liste des clients qui ont un téléphone.",
+           "Si les deux diffèrent, les conclusions peuvent être faussées. On parle d'erreur de couverture."]
+      en: ["Careful, there are often two different populations.",
+           "The target population is the one we want to describe. The covered population, or sampling frame, is the one we can really reach, for example the list of customers who have a phone.",
+           "If the two differ, the conclusions can be distorted. This is called coverage error."]
+
+  - type: ensembles
+    titre: {fr: "EXEMPLE 1.2", en: "EXAMPLE 1.2"}
+    sous_titre: {fr: "erreur de couverture", en: "coverage error"}
+    disques:
+      - {etiquette: {fr: "Tous les conducteurs de Lomé", en: "All drivers in Lomé"}, a: [0, 0.1]}
+      - {etiquette: {fr: "Clients joignables", en: "Reachable customers"}, a: [1, 0.2]}
+    points: 70
+    exclus: true
+    a_exclus: [2, 0.1]
+    cartouche: {fr: "Points gris : jamais dans la liste", en: "Grey dots: never on the list"}
+    a_cartouche: [2, 0.4]
+    bulle: {fr: "À écrire dans le rapport !", en: "Write it in the report!"}
+    a_bulle: [3, 0.3]
+    perso: john-determine
+    voix:
+      fr: ["Deuxième exemple. On veut décrire tous les conducteurs de moto-taxi de Lomé, assurés ou non.",
+           "Mais la liste ne contient que les clients d'Actu-Basics Assurance qui ont un téléphone.",
+           "Les conducteurs non assurés sont dans la cible, mais jamais dans la liste. C'est une erreur de couverture.",
+           "Aucun calcul fait sur l'échantillon ne peut corriger ce défaut. Il faut le dire dans le rapport."]
+      en: ["Second example. We want to describe all motorcycle taxi drivers in Lomé, insured or not.",
+           "But the list only contains Actu-Basics Insurance customers who have a phone.",
+           "Uninsured drivers are in the target, but never in the list. This is coverage error.",
+           "No calculation on the sample can fix this flaw. It must be stated in the report."]
+
+  - type: erreur
+    bulle: {fr: "La population, c'est 200 ?", en: "The population is 200?"}
+    faux: '\mathrm{population}=200'
+    explication: 'n=200\qquad N=5\,000'
+    cartouche: {fr: "Les 200 interrogés forment l'échantillon.", en: "The 200 surveyed form the sample."}
+    correction: '\mathrm{population}:\ N=5\,000'
+    voix:
+      fr: ["Erreur fréquente, confondre la population et l'échantillon.",
+           "Les deux cents personnes interrogées forment l'échantillon. La population, ce sont les cinq mille clients que l'on veut décrire."]
+      en: ["A common mistake is mixing up the population and the sample.",
+           "The two hundred people surveyed form the sample. The population is the five thousand customers we want to describe."]
+
+  - type: erreur
+    titre: {fr: "ERREUR FRÉQUENTE N° 2", en: "COMMON MISTAKE #2"}
+    bulle: {fr: "L'unité, c'est la satisfaction ?", en: "The unit is satisfaction?"}
+    faux: {fr: '\mathrm{unit\acute e}=\mathrm{satisfaction}', en: '\mathrm{unit}=\mathrm{satisfaction}'}
+    explication: {fr: '\omega=\mathrm{client}\qquad X(\omega)=\mathrm{satisfaction}', en: '\omega=\mathrm{customer}\qquad X(\omega)=\mathrm{satisfaction}'}
+    cartouche: {fr: "On observe un client ; on mesure sa satisfaction.", en: "We observe a customer; we measure their satisfaction."}
+    correction: {fr: '\mathrm{unit\acute e}=\mathrm{client}', en: '\mathrm{unit}=\mathrm{customer}'}
+    voix:
+      fr: ["Autre piège, prendre la variable pour l'unité.",
+           "On n'observe pas une satisfaction, on observe un client. La satisfaction est ce que l'on mesure sur lui."]
+      en: ["Another trap is taking the variable for the unit.",
+           "We don't observe a satisfaction, we observe a customer. Satisfaction is what we measure on that customer."]
+
+  - type: exercice
+    sous_titre: {fr: "exercice 1.1 · application", en: "exercise 1.1 · direct application"}
+    pause: 5
+    enonce:
+      fr: "Marché de Cotonou : on pèse 30 paniers de mangues sur les 600 arrivés ce matin.\nPopulation, unité, échantillon, variable ? Taux de sondage ?"
+      en: "Cotonou market: 30 baskets of mangoes are weighed out of the 600 that arrived.\nPopulation, unit, sample, variable? Sampling fraction?"
+    lignes:
+      - {tex: {fr: 'N=600\ \mathrm{paniers},\quad \mathrm{unit\acute e}=\mathrm{un\ panier}', en: 'N=600\ \mathrm{baskets},\quad \mathrm{unit}=\mathrm{one\ basket}'}, a: [1, 0.1]}
+      - {tex: {fr: 'n=30,\quad X=\mathrm{masse\ du\ panier}', en: 'n=30,\quad X=\mathrm{mass\ of\ the\ basket}'}, a: [2, 0.1]}
+      - {tex: '\dfrac{n}{N}=\dfrac{30}{600}=\dfrac{1}{20}', a: [3, 0.1]}
+    resultat: {tex: '=5\,\%'}
+    voix:
+      fr: ["À toi de jouer ! Au marché de Cotonou, on pèse trente paniers de mangues parmi les six cents arrivés ce matin. Nomme la population, l'unité, l'échantillon et la variable. Mets la vidéo sur pause.",
+           "La population, ce sont les six cents paniers. L'unité est un panier.",
+           "L'échantillon, ce sont les trente paniers pesés. La variable est la masse d'un panier.",
+           "Bonus, le taux de sondage vaut trente sur six cents, soit un sur vingt, donc cinq pour cent."]
+      en: ["Your turn! At the Cotonou market, thirty baskets of mangoes are weighed out of the six hundred that arrived this morning. Name the population, the unit, the sample and the variable. Pause the video.",
+           "The population is the six hundred baskets. The unit is one basket.",
+           "The sample is the thirty baskets weighed. The variable is the mass of a basket.",
+           "Bonus, the sampling fraction is thirty over six hundred, one over twenty, so five percent."]
+
+  - type: qcm
+    sous_titre: {fr: "exercice 1.2 · intermédiaire", en: "exercise 1.2 · intermediate"}
+    pause: 5
+    enonce:
+      fr: "Actu-Basics Assurance veut l'avis des habitants de Douala sur l'assurance santé. Elle publie un questionnaire dans son application. Quel est le risque principal ?"
+      en: "Actu-Basics Insurance wants the opinion of Douala residents on health insurance. It posts a survey in its app. What is the main risk?"
+    choix:
+      - {fr: "Aucun : l'application touche tout le monde.", en: "None: the app reaches everyone."}
+      - {fr: "Erreur de couverture : sans smartphone ou non-clients exclus.", en: "Coverage error: people without a smartphone or non-customers left out."}
+      - {fr: "La population cible est trop petite.", en: "The target population is too small."}
+      - {fr: "Le taux de sondage est trop élevé.", en: "The sampling fraction is too high."}
+    bonne: 1
+    barrer: [{choix: 0, a: [2, 0.2]}, {choix: 2, a: [1, 0.5]}, {choix: 3, a: [1, 0.7]}]
+    a_bonne: [2, 0.6]
+    voix:
+      fr: ["Exercice intermédiaire. Actu-Basics Assurance veut l'avis des habitants de Douala sur l'assurance santé, et publie un questionnaire dans son application. Quel est le risque principal ? Mets la vidéo sur pause.",
+           "La cible, ce sont tous les habitants de Douala. Mais seuls les utilisateurs de l'application peuvent répondre.",
+           "Les personnes sans smartphone ou non clientes sont exclues. C'est une erreur de couverture, réponse B.",
+           "En plus, seuls les volontaires répondent, ce qui peut encore déformer le résultat."]
+      en: ["Intermediate exercise. Actu-Basics Insurance wants the opinion of Douala residents on health insurance, and posts a survey in its app. What is the main risk? Pause the video.",
+           "The target is all residents of Douala. But only the app's users can answer.",
+           "People without a smartphone, or who are not customers, are left out. This is coverage error, answer B.",
+           "On top of that, only volunteers answer, which can distort the result even more."]
+
+  # ------------------------------------------------------------------ chapitre 2
+  - type: scene
+    titre: {fr: "CHAPITRE 2 · DÉFINITIONS", en: "CHAPTER 2 · DEFINITIONS"}
+    sous_titre: {fr: "types de variables", en: "types of variables"}
+    x_liste: 560
+    liste:
+      - {texte: {fr: "Qualitative nominale : catégories sans ordre (ville)", en: "Nominal: categories with no order (city)"}, a: [1, 0.1]}
+      - {texte: {fr: "Qualitative ordinale : catégories ordonnées (satisfaction 1 à 5)", en: "Ordinal: ordered categories (satisfaction 1 to 5)"}, a: [2, 0.1]}
+      - {texte: {fr: "Quantitative discrète : valeurs que l'on compte (sinistres)", en: "Discrete: values you count one by one (claims)"}, a: [3, 0.1]}
+      - {texte: {fr: "Quantitative continue : tout un intervalle (montant, durée)", en: "Continuous: any value in an interval (amount, duration)"}, a: [4, 0.1]}
+    persos: [{nom: cubo-explique, x: 280, hauteur: 360}]
+    voix:
+      fr: ["Chapitre deux, une variable est qualitative quand ses valeurs sont des catégories, et quantitative quand ce sont des nombres qui mesurent une quantité.",
+           "Une variable qualitative est nominale si ses catégories n'ont pas d'ordre, comme la ville.",
+           "Elle est ordinale si ses catégories sont ordonnées, comme la satisfaction de un à cinq.",
+           "Une variable quantitative est discrète si l'on peut compter ses valeurs une à une, comme le nombre de sinistres.",
+           "Elle est continue si elle peut prendre toutes les valeurs d'un intervalle, comme un montant ou une durée."]
+      en: ["Chapter two, a variable is qualitative when its values are categories, and quantitative when they are numbers that measure an amount.",
+           "A qualitative variable is nominal if its categories have no order, like the city.",
+           "It is ordinal if its categories are ordered, like satisfaction from one to five.",
+           "A quantitative variable is discrete if its values can be counted one by one, like the number of claims.",
+           "It is continuous if it can take any value in an interval, like an amount or a duration."]
+
+  - type: tri
+    titre: {fr: "QUEL TYPE ?", en: "WHICH TYPE?"}
+    cases: [{fr: Nominale, en: Nominal}, {fr: Ordinale, en: Ordinal}, {fr: Discrète, en: Discrete}, {fr: Continue, en: Continuous}]
+    cartes:
+      - {texte: {fr: Ville, en: City}, case: 0, a: [0, 0.3]}
+      - {texte: {fr: Montant, en: Amount}, case: 3, a: [0, 0.75]}
+      - {texte: {fr: "Satisfaction 1 à 5", en: "Satisfaction 1 to 5"}, case: 1, a: [0, 0.85]}
+      - {texte: {fr: "Nombre de sinistres", en: "Number of claims"}, case: 2, a: [0, 0.95]}
+      - {texte: {fr: "N° de contrat 1047", en: "Policy number 1047"}, case: 0, a: [1, 0.6]}
+    bulle: {fr: "Un numéro, c'est une quantité ?", en: "Is a number a quantity?"}
+    a_bulle: [1, 0.1]
+    voix:
+      fr: ["Le test simple, c'est de se demander si une moyenne aurait un sens. Pour la ville, non. Pour un montant, oui.",
+           "Attention, un nombre n'est pas forcément une quantité. Le numéro de contrat mille quarante-sept est une étiquette."]
+      en: ["The simple test is to ask whether an average would make sense. For the city, no. For an amount, yes.",
+           "Careful, a number is not always a quantity. Policy number ten forty-seven is a label."]
+
+  - type: scene
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "échelles de mesure", en: "measurement scales"}
+    x_liste: 560
+    liste:
+      - {texte: {fr: "Nominale : seulement égal ou différent", en: "Nominal: only equal or different"}, a: [1, 0.1]}
+      - {texte: {fr: "Ordinale : on peut aussi ranger", en: "Ordinal: we can also rank"}, a: [2, 0.1]}
+      - {texte: {fr: "D'intervalle : les écarts ont un sens, zéro conventionnel", en: "Interval: differences make sense, zero is a convention"}, a: [3, 0.1]}
+      - {texte: {fr: "De rapport : un vrai zéro, « deux fois plus » a un sens", en: "Ratio: a true zero, “twice as much” makes sense"}, a: [4, 0.1]}
+    persos: [{nom: lina-determinee, x: 280, hauteur: 520}]
+    voix:
+      fr: ["Définition, l'échelle de mesure dit quelles opérations ont un sens sur les valeurs.",
+           "Sur une échelle nominale, on peut seulement dire si deux valeurs sont égales ou différentes.",
+           "Sur une échelle ordinale, on peut en plus les ranger de la plus petite à la plus grande.",
+           "Sur une échelle d'intervalle, les écarts ont un sens, mais le zéro est choisi par convention.",
+           "Sur une échelle de rapport, il existe un vrai zéro, et dire deux fois plus a un sens."]
+      en: ["Definition, the measurement scale tells us which operations make sense on the values.",
+           "On a nominal scale, we can only say whether two values are equal or different.",
+           "On an ordinal scale, we can also rank them from smallest to largest.",
+           "On an interval scale, differences make sense, but zero is chosen by convention.",
+           "On a ratio scale, there is a true zero, and saying twice as much makes sense."]
+
+  - type: escalier
+    titre: {fr: "L'ESCALIER DES ÉCHELLES", en: "THE STAIRCASE OF SCALES"}
+    marches:
+      - {nom: {fr: Nominale, en: Nominal}, operation: '=,\ \neq', resume: {fr: "effectifs, mode", en: "counts, mode"}}
+      - {nom: {fr: Ordinale, en: Ordinal}, operation: '<', resume: {fr: "médiane, quantiles", en: "median, quantiles"}}
+      - {nom: {fr: Intervalle, en: Interval}, operation: 'x_1-x_2', resume: {fr: "moyenne, écart-type", en: "mean, standard deviation"}}
+      - {nom: {fr: Rapport, en: Ratio}, operation: 'x_1/x_2', resume: {fr: "« deux fois plus »", en: "“twice as much”"}}
+    bulle: {fr: "Chaque marche garde tout !", en: "Each step keeps it all!"}
+    voix:
+      fr: ["On peut voir les échelles comme un escalier. Chaque marche garde les opérations de la marche du dessous, et en ajoute une.",
+           "Nominale, on compte les effectifs et on cherche le mode, la catégorie la plus fréquente.",
+           "Ordinale, on peut aussi prendre la médiane, la valeur du milieu une fois les données rangées.",
+           "Intervalle, on peut aussi faire des différences et donc calculer une moyenne.",
+           "Rapport, on peut enfin diviser deux valeurs et dire deux fois plus."]
+      en: ["You can picture the scales as a staircase. Each step keeps the operations of the step below, and adds one.",
+           "Nominal, we count frequencies and find the mode, the most frequent category.",
+           "Ordinal, we can also take the median, the middle value once the data are sorted.",
+           "Interval, we can also take differences, and therefore compute a mean.",
+           "Ratio, we can finally divide two values and say twice as much."]
+
+  - type: definition
+    titre: {fr: "RAPPEL DU LYCÉE", en: "HIGH SCHOOL REMINDER"}
+    sous_titre: {fr: "moyenne et médiane", en: "mean and median"}
+    hypotheses:
+      fr: "Données : n valeurs. Médiane : valeur du milieu des données rangées (si n est pair, moyenne des deux valeurs du milieu)."
+      en: "Data: n values. Median: middle value of the sorted data (if n is even, mean of the two middle values)."
+    formule: '\bar x=\dfrac{x_1+x_2+\dots+x_n}{n}'
+    lecture: {fr: "« x barre » : la moyenne", en: "“x bar”: the mean"}
+    bulle: {fr: "Rien de nouveau !", en: "Nothing new!"}
+    voix:
+      fr: ["Petit rappel du lycée. La moyenne, c'est la somme des valeurs divisée par leur nombre.",
+           "La médiane, c'est la valeur du milieu quand on range les données. Si leur nombre est pair, on prend la moyenne des deux valeurs du milieu."]
+      en: ["A quick high school reminder. The mean is the sum of the values divided by how many there are.",
+           "The median is the middle value once the data are sorted. If there is an even number of values, we take the mean of the two middle ones."]
+
+  - type: tableau
+    titre: {fr: "EXEMPLE 2.1", en: "EXAMPLE 2.1"}
+    sous_titre: {fr: "classer les colonnes du fichier", en: "classify the columns of the file"}
+    colonnes: [{fr: Variable, en: Variable}, {fr: Type, en: Type}, {fr: Échelle, en: Scale}]
+    lignes:
+      - [{fr: Ville, en: City}, {fr: nominale, en: nominal}, {fr: nominale, en: nominal}]
+      - [{fr: "N° de contrat", en: "Policy number"}, {fr: nominale, en: nominal}, {fr: nominale, en: nominal}]
+      - [{fr: "Satisfaction 1 à 5", en: "Satisfaction 1 to 5"}, {fr: ordinale, en: ordinal}, {fr: ordinale, en: ordinal}]
+      - [{fr: "Nombre de sinistres", en: "Number of claims"}, {fr: discrète, en: discrete}, {fr: rapport, en: ratio}]
+      - [{fr: "Montant d'un sinistre", en: "Claim amount"}, {fr: continue, en: continuous}, {fr: rapport, en: ratio}]
+      - [{fr: "Température (°C)", en: "Temperature (°C)"}, {fr: continue, en: continuous}, {fr: intervalle, en: interval}]
+    a_lignes: {0: [1, 0.1], 1: [1, 0.4], 2: [1, 0.75], 3: [2, 0.2], 4: [3, 0.2], 5: [4, 0.1]}
+    surligne: [{ligne: 5, couleur: alerte, etiquette: {fr: "Pourquoi ?", en: "Why?"}, a: [4, 0.5]}]
+    perso: lina-reflechie
+    voix:
+      fr: ["Exemple résolu, classons les colonnes du fichier d'Actu-Basics Assurance.",
+           "La ville et le numéro de contrat sont nominaux. La satisfaction est ordinale.",
+           "Le nombre de sinistres est discret, et zéro sinistre est un vrai zéro. C'est une échelle de rapport.",
+           "Le montant est continu, avec un vrai zéro, donc aussi une échelle de rapport.",
+           "La température en degrés Celsius est continue, mais sur une échelle d'intervalle. Voyons pourquoi."]
+      en: ["Worked example, let's classify the columns of the Actu-Basics Insurance file.",
+           "City and policy number are nominal. Satisfaction is ordinal.",
+           "The number of claims is discrete, and zero claims is a true zero. It is a ratio scale.",
+           "The amount is continuous, with a true zero, so it is also a ratio scale.",
+           "Temperature in degrees Celsius is continuous, but on an interval scale. Let's see why."]
+
+  - type: definition
+    titre: {fr: "DÉMONSTRATION", en: "PROOF"}
+    sous_titre: {fr: "changer d'unité", en: "changing units"}
+    hypotheses:
+      fr: "Changer d'unité de température, c'est appliquer une fonction affine y = a x + b, avec a > 0."
+      en: "Changing the unit of temperature means applying a linear function y = a x + b, with a > 0."
+    formule: {fr: 'F=1{,}8\,C+32\qquad K=C+273{,}15', en: 'F=1.8\,C+32\qquad K=C+273.15'}
+    a_lecture: [2, 0.3]
+    lecture: {fr: "Fahrenheit et kelvins, à partir des degrés Celsius", en: "Fahrenheit and kelvins, from degrees Celsius"}
+    bulle: {fr: "Le b va tout changer !", en: "The b changes everything!"}
+    voix:
+      fr: ["Démonstration, changer d'unité de température, c'est appliquer une fonction affine, y égale a x plus b.",
+           "Les degrés Fahrenheit valent un virgule huit fois les degrés Celsius, plus trente-deux.",
+           "Les kelvins valent les degrés Celsius plus deux cent soixante-treize virgule quinze."]
+      en: ["Proof, changing the unit of temperature means applying a linear function, y equals a x plus b.",
+           "Degrees Fahrenheit equal one point eight times degrees Celsius, plus thirty-two.",
+           "Kelvins equal degrees Celsius plus two hundred seventy-three point one five."]
+
+  - type: regles
+    titre: {fr: "DEUX FOIS PLUS CHAUD ?", en: "TWICE AS HOT?"}
+    regles:
+      - {nom: "°C", valeurs: [10, 20, 30]}
+      - {nom: "°F", valeurs: [50, 68, 86], a: [2, 0.0]}
+      - {nom: "K", valeurs: [283.15, 293.15, 303.15], a: [4, 0.0]}
+    reperes: [{rang: 0, a: [0, 0.3]}, {rang: 1, a: [0, 0.7]}]
+    lignes:
+      - {tex: '\dfrac{20}{10}=2', a: [1, 0.2]}
+      - {tex: {fr: '\dfrac{68}{50}=1{,}36', en: '\dfrac{68}{50}=1.36'}, a: [3, 0.2]}
+      - {tex: {fr: '\dfrac{293{,}15}{283{,}15}\approx 1{,}035', en: '\dfrac{293.15}{283.15}\approx 1.035'}, a: [4, 0.4]}
+    resultat: {tex: {fr: '\mathrm{3\ rapports\ diff\acute erents}', en: '\mathrm{3\ different\ ratios}'}, a: [5, 0.2]}
+    bulle: {fr: "Le rapport dépend de l'unité !", en: "The ratio depends on the unit!"}
+    a_bulle: [5, 0.5]
+    voix:
+      fr: ["Il fait dix degrés Celsius à six heures, et vingt degrés à midi. Fait-il deux fois plus chaud ?",
+           "En Celsius, vingt divisé par dix donne deux.",
+           "En Fahrenheit, dix degrés Celsius donnent un virgule huit fois dix plus trente-deux, soit cinquante. Vingt degrés donnent trente-six plus trente-deux, soit soixante-huit.",
+           "Soixante-huit divisé par cinquante donne un virgule trente-six, et non deux.",
+           "En kelvins, deux cent quatre-vingt-treize virgule quinze divisé par deux cent quatre-vingt-trois virgule quinze donne environ un virgule zéro trois cinq.",
+           "Le même fait donne trois rapports différents. Le rapport n'a donc aucun sens sur cette échelle."]
+      en: ["It is ten degrees Celsius at six in the morning, and twenty degrees at noon. Is it twice as hot?",
+           "In Celsius, twenty divided by ten gives two.",
+           "In Fahrenheit, ten degrees Celsius give one point eight times ten plus thirty-two, which is fifty. Twenty degrees give thirty-six plus thirty-two, which is sixty-eight.",
+           "Sixty-eight divided by fifty gives one point three six, not two.",
+           "In kelvins, two hundred ninety-three point one five divided by two hundred eighty-three point one five gives about one point zero three five.",
+           "The same fact gives three different ratios. So a ratio has no meaning on this scale."]
+
+  - type: calcul
+    titre: {fr: "DÉMONSTRATION", en: "PROOF"}
+    sous_titre: {fr: "les écarts, eux, tiennent", en: "differences do hold"}
+    lignes:
+      - {tex: '\dfrac{30-20}{20-10}=1\qquad \dfrac{86-68}{68-50}=\dfrac{18}{18}=1', a: [0, 0.3], largeur: 1250}
+      - {tex: 'y_1-y_2=(a x_1+b)-(a x_2+b)=a\,(x_1-x_2)', a: [2, 0.1], largeur: 1250}
+      - {tex: '\dfrac{y_1-y_2}{y_3-y_4}=\dfrac{a\,(x_1-x_2)}{a\,(x_3-x_4)}=\dfrac{x_1-x_2}{x_3-x_4}', a: [4, 0.1], largeur: 1250}
+      - {tex: '\dfrac{y_1}{y_2}=\dfrac{a x_1+b}{a x_2+b}\neq\dfrac{x_1}{x_2}\ \ (b\neq 0)', a: [5, 0.1], largeur: 1100}
+    resultat: {tex: {fr: '\mathrm{\acute ecarts\ OK}', en: '\mathrm{differences\ OK}'}, a: [5, 0.8]}
+    voix:
+      fr: ["Comparons maintenant des écarts. De dix à vingt degrés, puis de vingt à trente, l'écart est le même. Le rapport des écarts vaut un.",
+           "En Fahrenheit, trente degrés Celsius donnent quatre-vingt-six. Les écarts valent dix-huit et dix-huit, et leur rapport vaut encore un.",
+           "Prouvons-le maintenant en général. La différence y un moins y deux égale a x un plus b, moins a x deux moins b.",
+           "Les b s'annulent, il reste a fois x un moins x deux.",
+           "Dans un rapport de deux écarts, le facteur a se simplifie. Le rapport des écarts ne dépend donc pas de l'unité.",
+           "Pour un rapport de valeurs, le b reste au numérateur et au dénominateur, et ne se simplifie pas. Tout vient du zéro choisi par convention."]
+      en: ["Now let's compare differences. From ten to twenty degrees, then from twenty to thirty, the difference is the same. The ratio of the differences is one.",
+           "In Fahrenheit, thirty degrees Celsius give eighty-six. The differences are eighteen and eighteen, and their ratio is still one.",
+           "Let's now prove it in general. The difference y one minus y two equals a x one plus b, minus a x two minus b.",
+           "The b terms cancel out, leaving a times x one minus x two.",
+           "In a ratio of two differences, the factor a cancels. So the ratio of differences does not depend on the unit.",
+           "For a ratio of values, b stays in the numerator and the denominator, and does not cancel. It all comes from the zero chosen by convention."]
+
+  - type: calcul
+    titre: {fr: "EXEMPLE 2.2", en: "EXAMPLE 2.2"}
+    sous_titre: {fr: "échelle de rapport : les montants", en: "ratio scale: amounts"}
+    cartouche: {fr: "Parité fixe : 1 € = 655,957 F CFA", en: "Fixed parity: 1 € = 655.957 CFA F"}
+    lignes:
+      - {tex: 'y=\dfrac{x}{655{,}957}', a: [0, 0.5]}
+      - {tex: {fr: '300\,000\ \mathrm{F}\to 457{,}35\ €\qquad 150\,000\ \mathrm{F}\to 228{,}67\ €', en: '300{,}000\ \mathrm{F}\to 457.35\ €\qquad 150{,}000\ \mathrm{F}\to 228.67\ €'}, a: [2, 0.1], largeur: 1250}
+      - {tex: {fr: '\dfrac{457{,}35}{228{,}67}=\dfrac{300\,000}{150\,000}', en: '\dfrac{457.35}{228.67}=\dfrac{300{,}000}{150{,}000}'}, a: [3, 0.1]}
+    resultat: {tex: '=2', a: [3, 0.5]}
+    verification:
+      a: [3, 0.6]
+      bulle: {fr: "Deux fois plus cher !", en: "Twice as expensive!"}
+    voix:
+      fr: ["Avec un montant, c'est différent. Pour passer des francs aux euros, on divise par six cent cinquante-cinq virgule neuf cinq sept.",
+           "C'est une fonction y égale a x, sans terme b, car zéro franc vaut zéro euro.",
+           "Un sinistre de trois cent mille francs vaut environ quatre cent cinquante-sept euros. Un sinistre de cent cinquante mille francs vaut environ deux cent vingt-huit euros.",
+           "Le rapport vaut deux dans les deux unités. Sur une échelle de rapport, dire deux fois plus cher a un sens."]
+      en: ["With an amount, things are different. To go from francs to euros, we divide by six hundred fifty-five point nine five seven.",
+           "This is a function y equals a x, with no b term, because zero francs is zero euros.",
+           "A claim of three hundred thousand francs is worth about four hundred fifty-seven euros. A claim of one hundred fifty thousand francs is worth about two hundred twenty-eight euros.",
+           "The ratio is two in both units. On a ratio scale, saying twice as expensive makes sense."]
+
+  - type: codage
+    titre: {fr: "DÉMONSTRATION · ÉCHELLE ORDINALE", en: "PROOF · ORDINAL SCALE"}
+    groupes: [{nom: A, valeurs: [2, 2, 4]}, {nom: B, valeurs: [1, 3, 3]}]
+    codages: [{1: 1, 2: 2, 3: 3, 4: 4, 5: 5}, {1: 1, 2: 2, 3: 4, 4: 4.5, 5: 5}]
+    a_codage2: [3, 0.3]
+    bulle: {fr: "La médiane ne bouge pas !", en: "The median stays put!"}
+    a_bulle: [6, 0.3]
+    voix:
+      fr: ["Démonstration pour une échelle ordinale. Deux agences notent leur satisfaction. L'agence A répond deux, deux et quatre. L'agence B répond un, trois et trois.",
+           "Avec les codes un à cinq, la moyenne de A vaut deux plus deux plus quatre, soit huit, divisé par trois, environ deux virgule soixante-sept.",
+           "La moyenne de B vaut un plus trois plus trois, soit sept, divisé par trois, environ deux virgule trente-trois. A semble devant.",
+           "Mais les codes sont arbitraires. Gardons le même ordre avec d'autres codes, un, deux, quatre, quatre virgule cinq et cinq.",
+           "A devient deux plus deux plus quatre virgule cinq, soit huit virgule cinq, divisé par trois, environ deux virgule quatre-vingt-trois.",
+           "B devient un plus quatre plus quatre, soit neuf, divisé par trois, soit trois. Cette fois, B est devant !",
+           "Les médianes, elles, donnent toujours B devant A, quel que soit le codage. La médiane ne dépend que de l'ordre."]
+      en: ["Proof for an ordinal scale. Two branches rate their satisfaction. Branch A answers two, two and four. Branch B answers one, three and three.",
+           "With codes one to five, the mean of A is two plus two plus four, which is eight, divided by three, about two point six seven.",
+           "The mean of B is one plus three plus three, which is seven, divided by three, about two point three three. A seems ahead.",
+           "But the codes are arbitrary. Let's keep the same order with other codes, one, two, four, four point five and five.",
+           "A becomes two plus two plus four point five, which is eight point five, divided by three, about two point eight three.",
+           "B becomes one plus four plus four, which is nine, divided by three, which is three. This time, B is ahead!",
+           "The medians always put B ahead of A, whatever the coding. The median only depends on the order."]
+
+  - type: erreur
+    bulle: {fr: "Ville moyenne : 2,1 !", en: "Average city: 2.1!"}
+    faux: {fr: '\bar x_{\mathrm{ville}}=2{,}1', en: '\bar x_{\mathrm{city}}=2.1'}
+    explication: {fr: '1=\mathrm{Dakar},\ 2=\mathrm{Abidjan},\ 3=\mathrm{Douala}', en: '1=\mathrm{Dakar},\ 2=\mathrm{Abidjan},\ 3=\mathrm{Douala}'}
+    cartouche: {fr: "Une ville n'est pas une quantité : on donne les effectifs et le mode.", en: "A city is not a quantity: report counts and the mode."}
+    correction: {fr: '\mathrm{nominale}\Rightarrow\mathrm{mode}', en: '\mathrm{nominal}\Rightarrow\mathrm{mode}'}
+    voix:
+      fr: ["Erreur fréquente, calculer la moyenne d'un code de ville. On trouve deux virgule un, mais cela ne veut rien dire.",
+           "Une ville n'est pas une quantité. Pour une variable nominale, on donne les effectifs et le mode."]
+      en: ["A common mistake is computing the mean of a city code. We get two point one, but it means nothing.",
+           "A city is not a quantity. For a nominal variable, we report counts and the mode."]
+
+  - type: erreur
+    titre: {fr: "ERREUR FRÉQUENTE N° 2", en: "COMMON MISTAKE #2"}
+    bulle: {fr: "20 °C, deux fois plus chaud ?", en: "20 °C, twice as hot?"}
+    faux: '20\ °\mathrm{C}=2\times 10\ °\mathrm{C}'
+    explication: {fr: '\mathrm{\acute echelle\ d’intervalle}', en: '\mathrm{interval\ scale}'}
+    cartouche: {fr: "On compare des écarts : « 10 degrés de plus ».", en: "Compare differences: “10 degrees warmer”."}
+    correction: '20-10=10\ °\mathrm{C}'
+    voix:
+      fr: ["Autre erreur, dire que vingt degrés Celsius, c'est deux fois plus chaud que dix degrés.",
+           "Sur une échelle d'intervalle, on compare des écarts. On peut dire qu'il fait dix degrés de plus, pas deux fois plus chaud."]
+      en: ["Another mistake is saying that twenty degrees Celsius is twice as hot as ten degrees.",
+           "On an interval scale, we compare differences. We can say it is ten degrees warmer, not twice as hot."]
+
+  - type: exercice
+    sous_titre: {fr: "exercice 2.1 · application", en: "exercise 2.1 · direct application"}
+    pause: 5
+    enonce:
+      fr: "Type et échelle de : (a) branche d'assurance ; (b) âge en années ; (c) année de naissance ; (d) niveau d'études."
+      en: "Type and scale of: (a) line of insurance; (b) age in years; (c) year of birth; (d) education level."
+    lignes:
+      - {tex: {fr: '(a)\ \mathrm{nominale}\qquad (b)\ \mathrm{rapport}', en: '(a)\ \mathrm{nominal}\qquad (b)\ \mathrm{ratio}'}, a: [1, 0.2]}
+      - {tex: {fr: '(c)\ \mathrm{intervalle}\ \ (\mathrm{an\ 0 = convention})', en: '(c)\ \mathrm{interval}\ \ (\mathrm{year\ 0 = convention})'}, a: [2, 0.2]}
+      - {tex: {fr: '(d)\ \mathrm{ordinale}', en: '(d)\ \mathrm{ordinal}'}, a: [3, 0.2]}
+    resultat: {tex: '\checkmark'}
+    voix:
+      fr: ["À toi ! Donne le type et l'échelle de quatre variables. La branche d'assurance, l'âge en années, l'année de naissance, et le niveau d'études. Mets la vidéo sur pause.",
+           "La branche est nominale. L'âge est quantitatif, avec un vrai zéro, donc une échelle de rapport.",
+           "Piège, l'année de naissance. L'an zéro est une convention du calendrier, donc c'est une échelle d'intervalle. Une différence d'années a un sens, un rapport non.",
+           "Enfin, le niveau d'études est ordinal. Il a un ordre, mais pas d'écarts égaux."]
+      en: ["Your turn! Give the type and the scale of four variables. The line of insurance, age in years, year of birth, and education level. Pause the video.",
+           "The line of insurance is nominal. Age is quantitative, with a true zero, so a ratio scale.",
+           "Trap, the year of birth. Year zero is a calendar convention, so it is an interval scale. A difference of years makes sense, a ratio does not.",
+           "Finally, education level is ordinal. It has an order, but not equal gaps."]
+
+  - type: qcm
+    sous_titre: {fr: "exercice 2.2 · intermédiaire", en: "exercise 2.2 · intermediate"}
+    pause: 5
+    enonce:
+      fr: "5 clients notent un service de 1 à 5 : 1, 2, 2, 4, 5. On recode la réponse 5 en 10 (l'ordre ne change pas). Quel résumé ne change pas ?"
+      en: "5 customers rate a service from 1 to 5: 1, 2, 2, 4, 5. The answer 5 is recoded as 10 (the order is unchanged). Which summary does not change?"
+    choix:
+      - {fr: "La moyenne", en: "The mean"}
+      - {fr: "La médiane", en: "The median"}
+      - {fr: "La somme", en: "The sum"}
+      - {fr: "L'écart entre le maximum et le minimum", en: "The gap between maximum and minimum"}
+      - {fr: "Aucun", en: "None"}
+    bonne: 1
+    barrer: [{choix: 0, a: [2, 0.5]}, {choix: 2, a: [2, 0.2]}, {choix: 3, a: [2, 0.8]}, {choix: 4, a: [3, 0.5]}]
+    a_bonne: [3, 0.6]
+    voix:
+      fr: ["Exercice intermédiaire. Cinq clients répondent un, deux, deux, quatre et cinq. On recode la réponse cinq en dix, l'ordre ne change pas. Quel résumé reste le même ? Mets la vidéo sur pause.",
+           "Avant, la moyenne vaut un plus deux plus deux plus quatre plus cinq, soit quatorze, divisé par cinq, donc deux virgule huit.",
+           "Après, la somme vaut dix-neuf, et la moyenne vaut dix-neuf divisé par cinq, soit trois virgule huit. Elle change.",
+           "La médiane est la troisième valeur rangée, deux, avant comme après. La bonne réponse est B."]
+      en: ["Intermediate exercise. Five customers answer one, two, two, four and five. We recode the answer five as ten, and the order does not change. Which summary stays the same? Pause the video.",
+           "Before, the mean is one plus two plus two plus four plus five, which is fourteen, divided by five, so two point eight.",
+           "After, the sum is nineteen, and the mean is nineteen divided by five, which is three point eight. It changes.",
+           "The median is the third sorted value, two, before and after. The right answer is B."]
+
+  # ------------------------------------------------------------------ chapitre 3
+  - type: definition
+    titre: {fr: "CHAPITRE 3 · DÉFINITIONS", en: "CHAPTER 3 · DEFINITIONS"}
+    sous_titre: {fr: "table, clé, granularité, exposition", en: "table, key, granularity, exposure"}
+    hypotheses:
+      fr: "Ligne = unité · colonne = variable · cellule = observation.\nClé : identifie chaque ligne, sans doublon.\nGranularité : ce que représente une ligne.\nExposition : durée couverte, en années."
+      en: "Row = unit · column = variable · cell = observation.\nKey: identifies each row, no duplicates.\nGranularity: what one row stands for.\nExposure: time covered, in years."
+    formule: {fr: '\mathrm{fr\acute equence}=\dfrac{\mathrm{nombre\ de\ sinistres}}{\mathrm{exposition\ totale}}', en: '\mathrm{frequency}=\dfrac{\mathrm{number\ of\ claims}}{\mathrm{total\ exposure}}'}
+    a_lecture: [4, 0.3]
+    lecture: {fr: "6 mois = 0,5 contrat-année", en: "6 months = 0.5 policy-year"}
+    bulle: {fr: "Une ligne, c'est quoi ?", en: "What is a row?"}
+    voix:
+      fr: ["Chapitre trois, une table de données est rectangulaire. Les lignes sont les unités, les colonnes sont les variables, et chaque cellule est une observation.",
+           "La clé est une colonne qui identifie chaque ligne sans doublon, comme le numéro de contrat.",
+           "La granularité, c'est ce que représente une ligne. Un contrat, un sinistre, un client ou un paiement.",
+           "L'exposition est la durée pendant laquelle un contrat est couvert, comptée en années. Six mois comptent pour un demi contrat-année.",
+           "La fréquence de sinistres est le nombre de sinistres divisé par l'exposition totale."]
+      en: ["Chapter three, a data table is rectangular. Rows are units, columns are variables, and each cell is an observation.",
+           "The key is a column that identifies each row with no duplicates, like the policy number.",
+           "Granularity is what one row stands for. A policy, a claim, a customer or a payment.",
+           "Exposure is the length of time a policy is covered, counted in years. Six months count as half a policy-year.",
+           "Claim frequency is the number of claims divided by the total exposure."]
+
+  - type: tableau
+    titre: {fr: "LA TABLE DES SINISTRES", en: "THE CLAIMS TABLE"}
+    sous_titre: {fr: "une ligne = un sinistre", en: "one row = one claim"}
+    colonnes: [{fr: "N° de sinistre", en: "Claim number"}, {fr: Contrat, en: Policy}, {fr: "Montant (F)", en: "Amount (F)"}]
+    lignes:
+      - [S-1, C-102, {fr: "120 000", en: "120,000"}]
+      - [S-2, C-102, {fr: "45 000", en: "45,000"}]
+      - [S-3, C-103, {fr: "300 000", en: "300,000"}]
+      - [S-4, C-106, {fr: "80 000", en: "80,000"}]
+    surligne:
+      - {ligne: 0, a: [1, 0.3]}
+      - {ligne: 1, a: [1, 0.3]}
+    cartouche: {fr: "4 lignes, mais seulement 3 contrats concernés", en: "4 rows, but only 3 policies involved"}
+    a_cartouche: [1, 0.6]
+    bulle: {fr: "Ce n'est pas un contrat par ligne !", en: "It's not one policy per row!"}
+    a_bulle: [1, 0.8]
+    voix:
+      fr: ["Le même portefeuille peut être rangé de deux façons. Dans la table des contrats, une ligne est un contrat.",
+           "Dans la table des sinistres, une ligne est un sinistre, et un même contrat peut avoir plusieurs lignes. Avant tout calcul, demande-toi ce qu'est une ligne."]
+      en: ["The same portfolio can be stored in two ways. In the policy table, a row is a policy.",
+           "In the claims table, a row is a claim, and the same policy can have several rows. Before any calculation, ask yourself what one row is."]
+
+  - type: tableau
+    titre: {fr: "EXEMPLE 3.1", en: "EXAMPLE 3.1"}
+    sous_titre: {fr: "contrats couverts toute l'année", en: "policies covered all year"}
+    colonnes: [{fr: Contrat, en: Policy}, {fr: "Exposition (ans)", en: "Exposure (years)"}, {fr: Sinistres, en: Claims}]
+    lignes: [[M-1, "1", "0"], [M-2, "1", "1"], [M-3, "1", "0"], [M-4, "1", "2"], [M-5, "1", "0"]]
+    surligne: [{colonne: 2, a: [1, 0.2]}]
+    somme: {colonne: 2, tex: {fr: '\dfrac{0+1+0+2+0}{5\times 1}=\dfrac{3}{5}=0{,}6', en: '\dfrac{0+1+0+2+0}{5\times 1}=\dfrac{3}{5}=0.6'}, a: [3, 0.2]}
+    voix:
+      fr: ["Premier exemple. Cinq contrats moto-taxi sont couverts toute l'année deux mille vingt-cinq.",
+           "Ils ont zéro, un, zéro, deux et zéro sinistres. La colonne s'additionne, cela fait trois sinistres.",
+           "Chaque contrat compte pour un contrat-année, donc l'exposition totale vaut cinq.",
+           "La fréquence vaut trois divisé par cinq, soit zéro virgule six sinistre par contrat-année."]
+      en: ["First example. Five motorcycle taxi policies are covered for the whole year twenty twenty-five.",
+           "They have zero, one, zero, two and zero claims. Adding up the column gives three claims.",
+           "Each policy counts as one policy-year, so the total exposure is five.",
+           "The frequency is three divided by five, which is zero point six claims per policy-year."]
+
+  - type: tableau
+    titre: {fr: "EXEMPLE 3.2", en: "EXAMPLE 3.2"}
+    sous_titre: {fr: "le fichier de Lina", en: "Lina's file"}
+    colonnes: [{fr: Contrat, en: Policy}, {fr: "Exposition (ans)", en: "Exposure (years)"}, {fr: Sinistres, en: Claims}]
+    lignes:
+      - [C-101, "1", "0"]
+      - [C-102, "1", "2"]
+      - [C-103, {fr: "0,5", en: "0.5"}, "1"]
+      - [C-104, "1", "0"]
+      - [C-105, {fr: "0,25", en: "0.25"}, "0"]
+      - [C-106, {fr: "0,75", en: "0.75"}, "1"]
+    surligne:
+      - {cellule: [2, 1], a: [1, 0.1], fin: [2, 0.0]}
+      - {cellule: [4, 1], a: [1, 0.4], fin: [2, 0.0]}
+      - {cellule: [5, 1], a: [1, 0.7], fin: [2, 0.0]}
+      - {colonne: 2, a: [2, 0.1]}
+    somme: {colonne: 2, tex: '0+2+1+0+0+1=4', a: [2, 0.6]}
+    perso: lina-reflechie
+    voix:
+      fr: ["Revenons au fichier de Lina. Six contrats, mais tous ne sont pas couverts toute l'année.",
+           "Le contrat cent trois est couvert six mois, soit zéro virgule cinq. Le cent cinq, trois mois, soit zéro virgule vingt-cinq. Le cent six, neuf mois, soit zéro virgule soixante-quinze.",
+           "Les sinistres font zéro plus deux plus un plus zéro plus zéro plus un, soit quatre."]
+      en: ["Back to Lina's file. Six policies, but not all of them are covered for the whole year.",
+           "Policy one-oh-three is covered for six months, so zero point five. Policy one-oh-five, three months, so zero point two five. Policy one-oh-six, nine months, so zero point seven five.",
+           "The claims add up to zero plus two plus one plus zero plus zero plus one, which is four."]
+
+  - type: calcul
+    titre: {fr: "EXEMPLE 3.2 · SUITE", en: "EXAMPLE 3.2 · CONTINUED"}
+    lignes:
+      - {tex: {fr: '\mathrm{exposition}=1+1+0{,}5+1+0{,}25+0{,}75=4{,}5', en: '\mathrm{exposure}=1+1+0.5+1+0.25+0.75=4.5'}, a: [0, 0.3], largeur: 1300}
+      - {tex: {fr: '\mathrm{fr\acute equence}=\dfrac{4}{4{,}5}=\dfrac{8}{9}', en: '\mathrm{frequency}=\dfrac{4}{4.5}=\dfrac{8}{9}'}, a: [1, 0.3]}
+    resultat: {tex: {fr: '\approx 0{,}89', en: '\approx 0.89'}, a: [1, 0.85]}
+    verification:
+      a: [2, 0.0]
+      bulle: {fr: "John avait raison !", en: "John was right!"}
+    voix:
+      fr: ["L'exposition fait un plus un plus zéro virgule cinq plus un plus zéro virgule vingt-cinq plus zéro virgule soixante-quinze, soit quatre virgule cinq.",
+           "La fréquence vaut quatre divisé par quatre virgule cinq. On multiplie en haut et en bas par deux, cela donne huit neuvièmes, environ zéro virgule quatre-vingt-neuf.",
+           "John avait raison. Lina avait divisé quatre sinistres par les quatre lignes de la table des sinistres, ce qui donne un. Une ligne n'était pas un contrat."]
+      en: ["The exposure adds up to one plus one plus zero point five plus one plus zero point two five plus zero point seven five, which is four point five.",
+           "The frequency is four divided by four point five. Multiplying top and bottom by two gives eight ninths, about zero point eight nine.",
+           "John was right. Lina had divided four claims by the four rows of the claims table, which gives one. A row was not a policy."]
+
+  - type: erreur
+    bulle: {fr: "4 sinistres sur 6 contrats ?", en: "4 claims over 6 policies?"}
+    faux: {fr: '\dfrac{4}{6}\approx 0{,}67', en: '\dfrac{4}{6}\approx 0.67'}
+    explication: {fr: '\mathrm{3\ contrats\ couverts\ moins\ d’un\ an}', en: '\mathrm{3\ policies\ covered\ less\ than\ a\ year}'}
+    cartouche: {fr: "On divise par l'exposition, pas par le nombre de contrats.", en: "Divide by the exposure, not by the number of policies."}
+    correction: {fr: '\dfrac{4}{4{,}5}\approx 0{,}89', en: '\dfrac{4}{4.5}\approx 0.89'}
+    voix:
+      fr: ["Erreur fréquente, diviser par le nombre de contrats au lieu de l'exposition. Quatre divisé par six donne environ zéro virgule soixante-sept.",
+           "C'est trop bas, car trois contrats n'ont pas été couverts toute l'année. Il faut diviser par l'exposition, quatre virgule cinq."]
+      en: ["A common mistake is dividing by the number of policies instead of the exposure. Four divided by six gives about zero point six seven.",
+           "That is too low, because three policies were not covered for the whole year. You must divide by the exposure, four point five."]
+
+  - type: erreur
+    titre: {fr: "ERREUR FRÉQUENTE N° 2", en: "COMMON MISTAKE #2"}
+    bulle: {fr: "3 sur 6 : fréquence 0,5 ?", en: "3 of 6: frequency 0.5?"}
+    faux: {fr: '\mathrm{fr\acute equence}=\dfrac{3}{6}=0{,}5', en: '\mathrm{frequency}=\dfrac{3}{6}=0.5'}
+    explication: {fr: '\dfrac{3}{6}=\mathrm{part\ de\ contrats\ sinistr\acute es}', en: '\dfrac{3}{6}=\mathrm{share\ of\ policies\ with\ a\ claim}'}
+    cartouche: {fr: "C-102 a eu 2 sinistres : les deux comptent dans la fréquence.", en: "C-102 had 2 claims: both count in the frequency."}
+    correction: {fr: '\mathrm{fr\acute equence}=\dfrac{4}{4{,}5}', en: '\mathrm{frequency}=\dfrac{4}{4.5}'}
+    voix:
+      fr: ["Autre piège, confondre la fréquence avec la part de contrats sinistrés.",
+           "Trois contrats sur six ont eu au moins un sinistre, soit la moitié. Mais le contrat cent deux en a eu deux, et ils comptent tous les deux dans la fréquence. Ce sont deux grandeurs différentes, avec deux granularités différentes."]
+      en: ["Another trap is confusing frequency with the share of policies that had a claim.",
+           "Three policies out of six had at least one claim, which is half. But policy one-oh-two had two claims, and both count in the frequency. These are two different quantities, with two different granularities."]
+
+  - type: exercice
+    sous_titre: {fr: "exercice 3.1 · application", en: "exercise 3.1 · direct application"}
+    pause: 4
+    enonce:
+      fr: "10 contrats, tous couverts un an, totalisent 7 sinistres.\nQuelle est la fréquence ?"
+      en: "10 policies, all covered for one year, have 7 claims in total.\nWhat is the frequency?"
+    lignes:
+      - {tex: {fr: '\mathrm{exposition}=10\times 1=10', en: '\mathrm{exposure}=10\times 1=10'}, a: [1, 0.1]}
+      - {tex: '\dfrac{7}{10}', a: [1, 0.6]}
+    resultat: {tex: {fr: '=0{,}7', en: '=0.7'}}
+    voix:
+      fr: ["À toi ! Dix contrats, tous couverts un an, totalisent sept sinistres. Quelle est la fréquence ? Mets la vidéo sur pause.",
+           "L'exposition vaut dix fois un, soit dix contrats-années. La fréquence vaut sept divisé par dix, soit zéro virgule sept."]
+      en: ["Your turn! Ten policies, all covered for one year, have seven claims in total. What is the frequency? Pause the video.",
+           "The exposure is ten times one, so ten policy-years. The frequency is seven divided by ten, which is zero point seven."]
+
+  - type: exercice
+    sous_titre: {fr: "exercice 3.2 · intermédiaire", en: "exercise 3.2 · intermediate"}
+    pause: 5
+    enonce:
+      fr: "4 contrats : 12 mois et 1 sinistre ; 6 mois et 0 ; 3 mois et 1 ; 9 mois et 0.\nCalcule la fréquence."
+      en: "4 policies: 12 months and 1 claim; 6 months and 0; 3 months and 1; 9 months and 0.\nCompute the frequency."
+    lignes:
+      - {tex: {fr: '1+0{,}5+0{,}25+0{,}75=2{,}5', en: '1+0.5+0.25+0.75=2.5'}, a: [2, 0.1]}
+      - {tex: {fr: '\dfrac{2}{2{,}5}', en: '\dfrac{2}{2.5}'}, a: [3, 0.1]}
+    resultat: {tex: {fr: '=0{,}8', en: '=0.8'}}
+    voix:
+      fr: ["Exercice intermédiaire. Quatre contrats. Douze mois et un sinistre, six mois et aucun, trois mois et un sinistre, neuf mois et aucun. Calcule la fréquence et mets la vidéo sur pause.",
+           "On convertit les mois en années. Un, zéro virgule cinq, zéro virgule vingt-cinq et zéro virgule soixante-quinze.",
+           "L'exposition totale vaut deux virgule cinq. Il y a deux sinistres.",
+           "La fréquence vaut deux divisé par deux virgule cinq, soit zéro virgule huit."]
+      en: ["Intermediate exercise. Four policies. Twelve months and one claim, six months and none, three months and one claim, nine months and none. Compute the frequency and pause the video.",
+           "Convert months into years. One, zero point five, zero point two five and zero point seven five.",
+           "The total exposure is two point five. There are two claims.",
+           "The frequency is two divided by two point five, which is zero point eight."]
+
+  - type: exercice
+    sous_titre: {fr: "exercice 3.3 · type examen", en: "exercise 3.3 · exam style"}
+    pause: 6
+    enonce:
+      fr: "8 contrats, exposition 6,4 ; 5 sinistres sur 3 contrats.\n(a) Granularité des 2 tables ? (b) Fréquence ?\n(c) Part de contrats sinistrés ? (d) Erreur dans 5/8 ?"
+      en: "8 policies, exposure 6.4; 5 claims on 3 policies.\n(a) Granularity of the 2 tables? (b) Frequency?\n(c) Share of policies with a claim? (d) Mistake in 5/8?"
+    lignes:
+      - {tex: {fr: '(a)\ \mathrm{contrat\ /\ sinistre}', en: '(a)\ \mathrm{policy\ /\ claim}'}, a: [1, 0.2]}
+      - {tex: {fr: '(b)\ \dfrac{5}{6{,}4}=0{,}78125\approx 0{,}78', en: '(b)\ \dfrac{5}{6.4}=0.78125\approx 0.78'}, a: [2, 0.3]}
+      - {tex: {fr: '(c)\ \dfrac{3}{8}=0{,}375', en: '(c)\ \dfrac{3}{8}=0.375'}, a: [3, 0.2]}
+    resultat: {tex: {fr: '(d)\ \div\mathrm{exposition}', en: '(d)\ \div\mathrm{exposure}'}}
+    voix:
+      fr: ["Exercice de type examen. Huit contrats, exposition totale six virgule quatre contrats-années. La table des sinistres a cinq lignes, qui concernent trois contrats. Réponds aux quatre questions et mets la vidéo sur pause.",
+           "Pour la question a, la table des contrats a une ligne par contrat. La table des sinistres a une ligne par sinistre.",
+           "Pour la question b, la fréquence vaut cinq divisé par six virgule quatre. Cinquante divisé par soixante-quatre donne zéro virgule sept huit un deux cinq, environ zéro virgule soixante-dix-huit.",
+           "Pour la question c, trois contrats sur huit ont eu un sinistre, soit zéro virgule trois sept cinq.",
+           "Pour la question d, cinq huitièmes, c'est diviser par le nombre de contrats et non par l'exposition. Le résultat est faux."]
+      en: ["Exam-style exercise. Eight policies, total exposure six point four policy-years. The claims table has five rows, which involve three policies. Answer the four questions and pause the video.",
+           "For question a, the policy table has one row per policy. The claims table has one row per claim.",
+           "For question b, the frequency is five divided by six point four. Fifty divided by sixty-four gives zero point seven eight one two five, about zero point seven eight.",
+           "For question c, three policies out of eight had a claim, which is zero point three seven five.",
+           "For question d, five eighths means dividing by the number of policies, not by the exposure. The result is wrong."]
+
+  # ------------------------------------------------------------------ synthèse et clôture
+  - type: scene
+    decor: bureau-assurance
+    persos: [{nom: john-explique, x: 1500, hauteur: 600}, {nom: lina-determinee, x: 380, hauteur: 540}]
+    bulles: [{texte: {fr: "Population, unité, granularité, échelle : d'abord !", en: "Population, unit, granularity, scale: first!"}, x: 1050, y: 200, largeur: 560, a: [0, 0.3], queue: [0.8, 1.2]}]
+    voix:
+      fr: ["John conclut. Avant tout calcul, un actuaire écrit noir sur blanc la population, l'unité, la granularité et l'échelle de chaque variable. C'est la première étape de toute étude."]
+      en: ["John sums it up. Before any calculation, an actuary writes down the population, the unit, the granularity and the scale of each variable. It is the first step of every study."]
+
+  - type: qcm
+    sous_titre: {fr: "synthèse · type examen", en: "synthesis · exam style"}
+    pause: 7
+    enonce:
+      fr: "Un fichier a une ligne par sinistre de 2025 : n° de contrat, ville, montant (F), température du jour (°C), satisfaction 1 à 5. Exposition : 15 contrats-années ; 12 lignes. Quelle affirmation est correcte ?"
+      en: "A file has one row per 2025 claim: policy number, city, amount (F), temperature of the day (°C), satisfaction 1 to 5. Exposure: 15 policy-years; 12 rows. Which statement is correct?"
+    choix:
+      - {fr: "La moyenne des numéros de contrat est un résumé utile.", en: "The mean of the policy numbers is a useful summary."}
+      - {fr: "200 000 F, c'est deux fois 100 000 F, quelle que soit la devise.", en: "200,000 F is twice 100,000 F, whatever the currency."}
+      - {fr: "30 °C est trois fois plus chaud que 10 °C.", en: "30 °C is three times as hot as 10 °C."}
+      - {fr: "La fréquence de sinistres vaut 12/12 = 1.", en: "The claim frequency is 12/12 = 1."}
+      - {fr: "La moyenne des satisfactions ne dépend pas du codage.", en: "The mean satisfaction does not depend on the coding."}
+    bonne: 1
+    barrer: [{choix: 0, a: [1, 0.3]}, {choix: 2, a: [2, 0.3]}, {choix: 3, a: [3, 0.3]}, {choix: 4, a: [4, 0.3]}]
+    a_bonne: [5, 0.2]
+    voix:
+      fr: ["Exercice de synthèse, dans le style des examens d'actuariat. Lis les cinq affirmations et choisis la bonne. Mets la vidéo sur pause.",
+           "La réponse A est fausse, car un numéro de contrat est nominal.",
+           "La réponse C est fausse, car la température Celsius est une échelle d'intervalle.",
+           "La réponse D est fausse, car il faut diviser douze sinistres par quinze contrats-années, ce qui donne zéro virgule huit.",
+           "La réponse E est fausse, nous l'avons démontré avec les deux agences.",
+           "La bonne réponse est B. Un montant a un vrai zéro, et un changement de devise multiplie tout par le même nombre."]
+      en: ["Synthesis exercise, in the style of actuarial exams. Read the five statements and pick the correct one. Pause the video.",
+           "Answer A is false, because a policy number is nominal.",
+           "Answer C is false, because Celsius temperature is an interval scale.",
+           "Answer D is false, because twelve claims must be divided by fifteen policy-years, which gives zero point eight.",
+           "Answer E is false, as we proved with the two branches.",
+           "The right answer is B. An amount has a true zero, and changing currency multiplies everything by the same number."]
+
+  - type: scene
+    titre: {fr: "RÉSUMÉ", en: "SUMMARY"}
+    x_liste: 560
+    liste:
+      - {texte: {fr: "Population : ce qu'on décrit · échantillon : ce qu'on observe · ligne = unité · colonne = variable", en: "Population: what we describe · sample: what we observe · row = unit · column = variable"}, a: [0, 0.1]}
+      - {texte: {fr: "Nominale : mode · ordinale : médiane · intervalle : moyenne, écarts · rapport : rapports", en: "Nominal: mode · ordinal: median · interval: mean, differences · ratio: ratios"}, a: [1, 0.1]}
+      - {texte: {fr: "Fréquence = sinistres ÷ exposition, après avoir vérifié la granularité", en: "Frequency = claims ÷ exposure, after checking the granularity"}, a: [2, 0.1]}
+    persos: [{nom: cubo-victoire, x: 280, hauteur: 360}]
+    voix:
+      fr: ["Résumé, la population est ce que l'on veut décrire, l'échantillon ce que l'on observe. Une ligne est une unité et une colonne est une variable.",
+           "L'échelle dit quels résumés sont permis. Le mode pour une nominale, la médiane pour une ordinale, la moyenne et les écarts pour une intervalle, les rapports pour une échelle de rapport.",
+           "Et la fréquence de sinistres se calcule en divisant le nombre de sinistres par l'exposition, après avoir vérifié ce qu'est une ligne."]
+      en: ["Summary, the population is what we want to describe, the sample is what we observe. A row is a unit and a column is a variable.",
+           "The scale tells us which summaries are allowed. The mode for nominal, the median for ordinal, the mean and differences for interval, ratios for a ratio scale.",
+           "And claim frequency is the number of claims divided by the exposure, after checking what one row stands for."]
+
+  - type: retenir
+    formule: {fr: '\mathrm{fr\acute equence}=\dfrac{\mathrm{sinistres}}{\mathrm{exposition}}', en: '\mathrm{frequency}=\dfrac{\mathrm{claims}}{\mathrm{exposure}}'}
+    phrase:
+      fr: "D'abord : population, unité, granularité, échelle. Ensuite seulement, on calcule."
+      en: "First: population, unit, granularity, scale. Only then do we compute."
+    bulle: {fr: "Ta réponse en commentaire !", en: "Your answer in the comments!"}
+    voix:
+      fr: ["À retenir, on décrit l'étude avant de calculer, et la fréquence se divise par l'exposition.",
+           "Et toi, voici ta question. Un code postal est-il une variable quantitative ? Réponds en commentaire et explique pourquoi ! Si cet épisode t'a aidé, clique sur j'aime, partage la vidéo et abonne-toi pour suivre le parcours statistique."]
+      en: ["Key takeaway, describe the study before computing, and divide the frequency by the exposure.",
+           "Now here is your question. Is a postal code a quantitative variable? Answer in the comments and explain why! If this episode helped you, like the video, share it and subscribe to follow the statistics path."]
+
+verifier:
+  - {expression: "200 / 5000", attendu: 0.04, libelle: "Ex. 1.1 : taux de sondage 200/5000 = 4 %"}
+  - {expression: "2 / 50", attendu: 0.04, libelle: "Ex. 1.1 : 2/50 = 4/100"}
+  - {expression: "30 / 600", attendu: 0.05, libelle: "Exercice 1.1 : 30/600 = 1/20 = 5 %"}
+  - {expression: "1.8 * 10 + 32", attendu: 50, libelle: "10 °C = 50 °F"}
+  - {expression: "1.8 * 20 + 32", attendu: 68, libelle: "20 °C = 68 °F"}
+  - {expression: "1.8 * 30 + 32", attendu: 86, libelle: "30 °C = 86 °F"}
+  - {expression: "68 / 50", attendu: 1.36, tolerance: 0.000001, libelle: "Rapport en °F"}
+  - {expression: "293.15 / 283.15", attendu: 1.035, tolerance: 0.0005, libelle: "Rapport en kelvins"}
+  - {expression: "(86 - 68) / (68 - 50)", attendu: 1, libelle: "Rapport d'écarts en °F"}
+  - {expression: "300000 / 655.957", attendu: 457.35, tolerance: 0.005, libelle: "300 000 F en euros"}
+  - {expression: "150000 / 655.957", attendu: 228.67, tolerance: 0.005, libelle: "150 000 F en euros"}
+  - {expression: "(2 + 2 + 4) / 3", attendu: 2.67, tolerance: 0.005, libelle: "Codage 1 : moyenne A"}
+  - {expression: "(1 + 3 + 3) / 3", attendu: 2.33, tolerance: 0.005, libelle: "Codage 1 : moyenne B"}
+  - {expression: "(2 + 2 + 4.5) / 3", attendu: 2.83, tolerance: 0.005, libelle: "Codage 2 : moyenne A"}
+  - {expression: "(1 + 4 + 4) / 3", attendu: 3, libelle: "Codage 2 : moyenne B"}
+  - {expression: "(1 + 2 + 2 + 4 + 5) / 5", attendu: 2.8, tolerance: 0.000001, libelle: "Exercice 2.2 : moyenne avant"}
+  - {expression: "(1 + 2 + 2 + 4 + 10) / 5", attendu: 3.8, tolerance: 0.000001, libelle: "Exercice 2.2 : moyenne après"}
+  - {expression: "(0 + 1 + 0 + 2 + 0) / 5", attendu: 0.6, tolerance: 0.000001, libelle: "Exemple 3.1 : 3/5"}
+  - {expression: "1 + 1 + 0.5 + 1 + 0.25 + 0.75", attendu: 4.5, libelle: "Exemple 3.2 : exposition"}
+  - {expression: "4 / 4.5", attendu: 0.89, tolerance: 0.005, libelle: "Exemple 3.2 : 4/4,5 = 8/9"}
+  - {expression: "4 / 6", attendu: 0.67, tolerance: 0.005, libelle: "Erreur 3.1 : 4/6"}
+  - {expression: "3 / 6", attendu: 0.5, libelle: "Erreur 3.2 : part de contrats sinistrés"}
+  - {expression: "7 / 10", attendu: 0.7, tolerance: 0.000001, libelle: "Exercice 3.1"}
+  - {expression: "1 + 0.5 + 0.25 + 0.75", attendu: 2.5, libelle: "Exercice 3.2 : exposition"}
+  - {expression: "2 / 2.5", attendu: 0.8, tolerance: 0.000001, libelle: "Exercice 3.2 : fréquence"}
+  - {expression: "5 / 6.4", attendu: 0.78125, tolerance: 0.000001, libelle: "Exercice 3.3 b"}
+  - {expression: "3 / 8", attendu: 0.375, libelle: "Exercice 3.3 c"}
+  - {expression: "12 / 15", attendu: 0.8, tolerance: 0.000001, libelle: "Synthèse : 12/15"}

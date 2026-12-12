@@ -53,7 +53,14 @@ def reduire(im: Image.Image, facteur: int = SS) -> Image.Image:
 # ---------------------------------------------------------------- texte
 def couper(texte: str, fonte, largeur: int) -> list[str]:
     lignes, courante = [], ""
-    for mot in [m for m in texte.split(" ") if m]:
+    mots = []
+    for m in [m for m in texte.split(" ") if m]:
+        # typographie française : « ! ? : ; » et « » » ne commencent jamais une ligne
+        if mots and (m in ("!", "?", ":", ";", "»", "!»", "?»") or m.startswith("»")):
+            mots[-1] = f"{mots[-1]} {m}"
+        else:
+            mots.append(m)
+    for mot in mots:
         essai = f"{courante} {mot}".strip()
         if fonte.getlength(essai) <= largeur or not courante:
             courante = essai
