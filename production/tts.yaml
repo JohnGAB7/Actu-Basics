@@ -3,15 +3,17 @@
 # Fournisseur utilisé par défaut. Peut être remplacé à la volée :
 #   python production/produire.py FICHE --voix openai
 #   ou variable d'environnement LMEC_TTS=elevenlabs
-fournisseur: kokoro         # kokoro | piper | openai | elevenlabs | manuel | test
+fournisseur: kokoro         # kokoro | chatterbox | qwen3 | kyutai | piper | openai | elevenlabs | manuel | test
 # Choix définitif de JG (2026-11-03, PR #15) : Kokoro pour le FR (ff_siwis) et pour l'EN. Piper reste le secours.
 
 # Fournisseur par langue, prioritaire sur « fournisseur » (sauf --voix ou LMEC_TTS, qui valent pour toutes).
 # Choix de JG (2026-11-28) après écoute comparée de la démo EP-S1A : Chatterbox (voix C) pour le français ;
 # étendu à l'anglais pour les vidéos suivantes (JG, 2026-11-29). Les vidéos anglaises déjà rendues avec
 # Kokoro af_heart restent bonnes pour utilisation.
+# DEC-043 (JG, 2026-12-12), après écoute de la capsule manga rendue avec Qwen3 et Kyutai : Qwen3-TTS pour le
+# français ; l'anglais reste sur Chatterbox. Les vidéos déjà rendues gardent leur voix jusqu'à leur prochain rendu.
 fournisseur_par_langue:
-  fr: chatterbox
+  fr: qwen3
   en: chatterbox
 
 # Gratuité imposée (décision de JG) : aucun service payant, aucune clé, aucun crédit.
@@ -24,9 +26,20 @@ gratuit_uniquement: true
 secours:
   kokoro: piper
   # Pas de secours pour chatterbox (JG, 2026-11-28) : jamais l'ancienne voix à sa place ; le rendu s'arrête.
+  # Pas de secours pour qwen3 non plus (DEC-043) : si Qwen3 échoue, le rendu français s'arrête.
 
 voix:
   fr:
+    qwen3:
+      # Qwen3-TTS (Alibaba, licence Apache 2.0), local, dans son propre environnement Python (LMEC_QWEN3_PYTHON,
+      # paquet qwen-tts figé dans .github/actions/qwen3). Clonage de voix : le timbre vient de la phrase de
+      # référence ci-dessous lue par Kokoro ff_siwis (seule la référence passe par Kokoro, jamais la narration).
+      # Réglages de la capsule manga écoutée et retenue par JG le 12/12/2026 (run 48949462886) : ne pas les
+      # changer sans nouvelle écoute.
+      modele: Qwen/Qwen3-TTS-12Hz-1.7B-Base
+      kokoro_voix: ff_siwis
+      kokoro_langue: fr-fr
+      reference: "Bonjour et bienvenue. Aujourd'hui, nous allons apprendre ensemble à lire les chiffres avec calme et précision."
     chatterbox:
       # Chatterbox Multilingual V3 (Resemble AI, licence MIT), local, sur le processeur, dans son propre
       # environnement Python (LMEC_CHATTERBOX_PYTHON). Réglages de la voix C écoutée par JG le 28/11/2026.

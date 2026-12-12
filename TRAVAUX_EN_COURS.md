@@ -23,15 +23,13 @@ Dernière mise à jour : 12/12/2026.
 | Style manga : charte et prototype | Claude (autre fil) | `claude/project-thread-2bebif` | #80 | `docs/technique/style-manga.md`, `production/manga/`, polices | DEC-039 : intégrer Lina et Cubo dans `lmec`, pas de second moteur. La PR sert de référence ; à transformer en intégration dans `lmec` ou à fermer après reprise. |
 | Kit manga Afrique (10 situations, storyboard 13 pages) | ChatGPT | `chatgpt/manga-africa-support-pack-20261211` | #81 (brouillon) | `docs/creative/manga-afrique/` | DEC-038 : source de situations pour la consolidation Bayes. |
 | A2.04 : garder la vidéo de mutualisation | Claude | `claude/a2-04-ancienne-video` | #74 | 2 fiches A2 | En attente depuis le 07/12. |
-| Coordination du dépôt (ce registre) | Claude (fil « état des lieux ») | `claude/project-thread-dtki8m` | voir la PR liée | fichiers partagés | Fusion prévue le 12/12. |
+| Épisode manga « Pourcentages, graphiques et hasard » (5 nouveaux types de page manga : graphique, simulation, surface, sommaire et chapitres, chiffre réel) | Claude (fil « état des lieux ») | `claude/project-thread-dtki8m` (repartie de `main` après #87) | à ouvrir | `production/lmec/manga/`, nouvelle fiche manga | Storyboard soumis à JG le 12/12 ; attend sa validation et deux images ChatGPT. |
 
 ## À réserver (non commencé)
 
 | Travail | Décision | Dépend de | Remarque |
 |---|---|---|---|
 | Consolider Bayes en une référence unique, FR et EN | DEC-038 | #79 (chapitre 2), #81 | Base : `docs/storyboards/2026-12-probabilites-totales-bayes/`. Corriger la durée (590 s et non 550 s) et réécrire les formules, corrompues dans les fichiers (caractères de contrôle à la place des `\`). Répondre ensuite à l'issue #83. |
-| Intégrer le manga (Lina et Cubo) au moteur `lmec` | DEC-039 | #80 | Réutiliser le dessin et les polices du prototype. |
-| Capsule « probabilité conditionnelle » (Lina et Cubo) | — | DEC-039 | Issue #82 ; recoupe le prototype de #80 et le chapitre 1 de #79. |
 | Figer Chatterbox et torch (reproductibilité) | — | — | Issue #53 : Chatterbox est installé depuis la branche principale de son dépôt. |
 | Reprise du parcours actuariel | DEC-041 | — | La pause est levée ; format étudiant et validations habituelles. |
 
@@ -39,5 +37,7 @@ Dernière mise à jour : 12/12/2026.
 
 | Date | Travail | PR |
 |---|---|---|
+| 12/12/2026 | Manga Lina, Cubo et John intégré à `lmec`, voix Qwen3 (FR) et Chatterbox (EN), registre des publications, décisions DEC-043 à DEC-050 | #87 |
+| 12/12/2026 | Registre de coordination, DEC-042 | #86 |
 | 12/12/2026 | Décisions DEC-037 à DEC-041 | #85 |
 | 12/12/2026 | Journal des décisions DEC-024 à DEC-036, voix Chatterbox à jour | #84 |

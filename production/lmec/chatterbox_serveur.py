@@ -16,12 +16,27 @@ import sys
 import wave
 
 
+def _appareil() -> str:
+    """Processeur par défaut (GitHub Actions) ; LMEC_CHATTERBOX_DEVICE=cuda sur une machine à carte graphique
+    NVIDIA (ordinateur de JG, Kaggle). « auto » : la carte graphique si elle est présente."""
+    import os
+    import torch
+    voulu = os.environ.get("LMEC_CHATTERBOX_DEVICE", "cpu").strip().lower() or "cpu"
+    if voulu == "auto":
+        voulu = "cuda" if torch.cuda.is_available() else "cpu"
+    if voulu.startswith("cuda") and not torch.cuda.is_available():
+        raise RuntimeError("LMEC_CHATTERBOX_DEVICE=cuda mais aucune carte graphique CUDA n'est visible")
+    return voulu
+
+
 def _charger():
     from chatterbox.mtl_tts import ChatterboxMultilingualTTS
+    appareil = _appareil()
+    print(f"Chatterbox sur : {appareil}", file=sys.stderr, flush=True)
     try:
-        return ChatterboxMultilingualTTS.from_pretrained(device="cpu", t3_model="v3")
+        return ChatterboxMultilingualTTS.from_pretrained(device=appareil, t3_model="v3")
     except TypeError:                                    # version sans le paramètre t3_model
-        return ChatterboxMultilingualTTS.from_pretrained(device="cpu")
+        return ChatterboxMultilingualTTS.from_pretrained(device=appareil)
 
 
 def main() -> int:

@@ -1,7 +1,7 @@
 # APERÇU — tests à chaque modification d'une fiche ou du code ; rendus vidéo sur lancement manuel.
 # Accepte les brouillons. Pas de filigrane (décision de JG, 2026-11-03) : l'état de chaque
 # rendu se lit dans le rapport QC. Rien ne se publie sans l'accord explicite de JG.
-# Voix : Chatterbox en français et en anglais (gratuite, locale, sur le runner), sans secours. Aucune clé d'API,
+# Voix : Qwen3-TTS en français (DEC-043) et Chatterbox en anglais (gratuites, locales, sur le runner), sans secours. Aucune clé d'API,
 # aucun service payant (tts.yaml : gratuit_uniquement). Licences : docs/voice-licenses.md
 name: Aperçu des contenus
 
@@ -24,7 +24,7 @@ on:
         required: false
         default: ""
       voix:
-        description: "Voix pour toutes les langues (vide = tts.yaml : Chatterbox en français et en anglais). Ex. chatterbox, kokoro"
+        description: "Voix pour toutes les langues (vide = tts.yaml : Qwen3 en français, Chatterbox en anglais). Ex. qwen3, chatterbox"
         required: false
         default: ""
 
@@ -181,11 +181,29 @@ jobs:
       - name: Téléchargement des voix manquantes
         run: python production/telecharger_voix.py
 
-      # Voix : Chatterbox en français et en anglais (tts.yaml, fournisseur_par_langue), dans son propre environnement.
-      - name: Chatterbox (voix française)
+      # Voix de la langue rendue : champ « voix » du lancement, sinon tts.yaml (fournisseur_par_langue) :
+      # Qwen3 en français (DEC-043), Chatterbox en anglais, chacune dans son propre environnement.
+      - name: Voix de la langue
+        id: voix
+        env:
+          LANGUE: ${{ matrix.langue }}
+          IMPOSEE: ${{ github.event.inputs.voix }}
+        run: |
+          nom="${IMPOSEE:-$(python -c 'import sys, yaml; c = yaml.safe_load(open("production/tts.yaml", encoding="utf-8")); print((c.get("fournisseur_par_langue") or {}).get(sys.argv[1]) or c.get("fournisseur", "piper"))' "$LANGUE")}"
+          echo "Voix $LANGUE : $nom"
+          echo "nom=$nom" >> "$GITHUB_OUTPUT"
+
+      - name: Chatterbox
         id: chatterbox
+        if: steps.voix.outputs.nom == 'chatterbox'
         continue-on-error: true
         uses: ./.github/actions/chatterbox
+
+      - name: Qwen3-TTS
+        id: qwen3
+        if: steps.voix.outputs.nom == 'qwen3'
+        continue-on-error: true
+        uses: ./.github/actions/qwen3
 
       # Cache des phrases déjà synthétisées. Chaque fichier est nommé par l'empreinte
       # (voix + configuration complète + texte exact) : un texte ou une voix modifiés ne
@@ -206,11 +224,13 @@ jobs:
           FICHE: ${{ matrix.fiche }}
           LMEC_TTS: ${{ github.event.inputs.voix }}   # vide : voix par langue de tts.yaml
           LANGUES: ${{ matrix.langue }}
+          VOIX: ${{ steps.voix.outputs.nom }}
           CHATTERBOX: ${{ steps.chatterbox.outcome }}
+          QWEN3: ${{ steps.qwen3.outcome }}
         run: |
-          # Jamais l'ancienne voix à la place de Chatterbox (JG, 28/11/2026), en français comme en anglais (29/11/2026).
-          if [[ "$CHATTERBOX" != "success" && -z "$LMEC_TTS" ]]; then
-            echo "Chatterbox indisponible : rendu arrêté (pas de repli sur Kokoro)."; exit 1
+          # Jamais une autre voix à la place de la voix retenue (JG, 28/11/2026 ; DEC-043) : le rendu s'arrête.
+          if [[ "$VOIX" == "chatterbox" && "$CHATTERBOX" != "success" ]] || [[ "$VOIX" == "qwen3" && "$QWEN3" != "success" ]]; then
+            echo "Voix $VOIX indisponible : rendu arrêté (pas de repli)."; exit 1
           fi
           python production/produire.py "$FICHE" --mode apercu ${LANGUES:+--langues $LANGUES}   # voix par langue : tts.yaml
 
