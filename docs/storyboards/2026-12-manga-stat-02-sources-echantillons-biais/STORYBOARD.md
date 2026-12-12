@@ -53,6 +53,7 @@ Types **à ajouter**, à signaler au fil manga. Aucun ne doit être remplacé pa
 John pose une enveloppe scellée sur la table. Lina tient un détecteur de fumée. Onomatopée « BIP ! », EN « BEEP! ».
 - **Cartouche** FR : « Combien de clients ont un détecteur ? » EN : « How many customers have a detector? »
 - **Voix FR**
+  0. Salutations : « Bonjour et bienvenue dans le parcours statistique d'Actu-Basics ! Dans cette deuxième vidéo, on découvre d'où viennent les données et comment choisir qui interroger. » EN : « Hello and welcome to the Actu-Basics statistics path! In this second video, we find out where data come from and how to choose whom to ask. »
   1. Actu-Basics Assurance, une entreprise fictive, assure dix mille logements.
   2. Elle veut savoir quelle part de ses clients a un détecteur de fumée, pour mieux les protéger et mieux fixer ses prix.
   3. John connaît la vraie réponse. Il l'a mise dans cette enveloppe, et il confie l'enquête à Lina.
@@ -438,11 +439,13 @@ La vraie valeur, 40 %, tombe comme un trait vertical. Le tableau se lit d'un cou
   - **Voix FR**
     1. À toi de jouer. Raconte-moi un sondage que tu as vu passer. Comment ses répondants avaient-ils été choisis ?
     2. Dis-le-moi en commentaire. Si la vidéo t'a aidé, clique sur j'aime, partage-la et abonne-toi.
-    3. Dans le prochain épisode, on apprend à observer ou expérimenter, à mesurer juste et à repérer les erreurs de données.
+    3. Dans la prochaine vidéo, « Observer ou expérimenter, mesurer juste et repérer les erreurs de données », on verra qu'un chiffre peut tromper même quand l'échantillon est bien choisi.
+    4. Mot de fin : « Merci de m'avoir suivi, et à très bientôt ! »
   - **Voix EN**
     1. Your turn. Tell me about a poll you have come across. How were its respondents chosen?
     2. Tell me in the comments. If this video helped, like it, share it and subscribe.
-    3. In the next episode, we learn to observe or experiment, to measure correctly and to spot data errors.
+    3. In the next video, “Observing or experimenting, measuring well and spotting data errors”, we will see that a figure can mislead even when the sample is well chosen.
+    4. Closing words: “Thank you for watching, and see you very soon!”
 
 ### Page 27 · clôture (écran de fin du moteur : logo officiel, variante réglée par `logo.sur_fond_clair`)
 Écran de fin standard du moteur. Le logo n'est jamais dessiné ni recoloré.
