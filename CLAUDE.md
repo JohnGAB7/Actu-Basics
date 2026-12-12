@@ -25,6 +25,8 @@ Stimulation visuelle (décision de JG, 2026-11-29) : chaque vidéo à venir gard
 
 Résumé (décision de JG, 2026-11-29) : chaque vidéo se termine par un résumé de son contenu, juste avant la clôture.
 
+Ouverture et fin (DEC-057, JG, 12/12/2026) : chaque vidéo commence par des salutations (« Bonjour et bienvenue… ») et se termine, après l'appel à l'action, par une orientation vers la suite (titre de la vidéo suivante) et un mot de fin. Éléments indispensables de la charte de création des vidéos (`00_STRATEGY/FORMAT_ETUDIANT.md`).
+
 Mise en ligne (décision de JG, 2026-11-30) : chaque vidéo livrée s'accompagne d'une fiche de mise en ligne prête à copier (titre, description avec chapitres, playlist, miniature, sous-titres, réglages dont « contenu synthétique », tableau des liens), rangée dans la bibliothèque du projet. La publication reste manuelle, par JG.
 
 Appel à l'action (décision de JG, 2026-12-01) : chaque vidéo invite à liker, commenter, partager et s'abonner, et pose une question au public pour susciter des commentaires.

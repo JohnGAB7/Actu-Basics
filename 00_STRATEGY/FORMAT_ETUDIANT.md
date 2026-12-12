@@ -49,13 +49,15 @@ Avant de construire une vidéo, lister les images dont elle a besoin (objets, d�
 
 ## Structure d'un épisode
 
-- Ouverture courte (cartes mystère) et accueil.
+- **Salutations** dès les premiers mots (DEC-057) : « Bonjour et bienvenue dans le parcours … d'Actu-Basics ! » (EN « Hello and welcome to the Actu-Basics … path! »), avec le sujet de l'épisode en une phrase.
+- Ouverture courte (cartes mystère ou histoire) et accueil.
 - **Prérequis** dits clairement, avec le lien vers l'épisode qui les enseigne.
 - **Plan** : les compétences de l'épisode.
 - Les chapitres, au format ci-dessus, avec des animations (règle du 29/11).
 - **Exercice de synthèse** de type examen, qui mélange les chapitres.
 - **Résumé** juste avant la clôture (règle du 29/11).
 - Clôture : question au public, appel à liker, commenter, partager et s'abonner (règle du 01/12), au tutoiement en français (règle du 02/12).
+- **Orientation et mot de fin** (DEC-057), en dernier : le titre de la vidéo suivante et ce qu'elle apporte, puis un mot de fin (« Merci de m'avoir suivi, et à très bientôt ! », EN « Thank you for watching, and see you very soon! »). Pour la dernière vidéo d'un parcours : le parcours qui suit.
 
 ## Fiche-résumé
 
