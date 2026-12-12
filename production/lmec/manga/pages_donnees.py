@@ -276,7 +276,9 @@ def page_ensembles(d: dict, lg: str) -> Plan:
 def page_tri(d: dict, lg: str) -> Plan:
     """Cartes qui volent du bas de la page vers leur case. Champs : cases [{fr,en}] (2 à 4), cartes
     [{texte, case, a}] ; facultatifs : titre, bulle, a_bulle, perso. Par défaut, les cartes partent l'une après
-    l'autre, réparties sur toutes les répliques."""
+    l'autre, réparties sur toutes les répliques.
+    Exercice (DEC-058) : `enonce: true` pose d'abord toutes les cartes en attente sous les cases (énoncé complet,
+    dès `a_enonce`, par défaut réplique 0 ; ou `a_enonce` de chaque carte), puis chacune vole vers sa case à son `a`."""
     p = Plan(tr(d["voix"], lg))
     haut = _titre(p, d, lg)
     cases = [tr(c, lg) for c in d["cases"]]
@@ -299,6 +301,11 @@ def page_tri(d: dict, lg: str) -> Plan:
     par_case = {i: 0 for i in range(n)}
     depart = (L / 2 - 200, H - M - 120)
     total = len(cartes)
+    enonce = bool(d.get("enonce"))
+    if enonce and total > 6:
+        raise PageInvalide("tri : au plus 6 cartes avec enonce")
+    zone_y0 = A[1] + 40 + haut_case + 30            # zone d'attente : sous les cases, à gauche du personnage
+    larg_att = (A[2] - A[0] - 420 - 40) / 2
     for j, c in enumerate(cartes):
         i = int(c["case"])
         if not 0 <= i < n:
@@ -311,10 +318,16 @@ def page_tri(d: dict, lg: str) -> Plan:
         nr = len(p.repliques)
         t = ref(c.get("a"), (min(nr - 1, int(j * nr / total)), (j * nr / total) % 1))
 
-        def pos(u, bx=bx, by=by):
+        dep = depart
+        if enonce:
+            dep = (A[0] + 20 + larg_att * (j % 2 + 0.5), zone_y0 + (j // 2) * (carte.height + 12) + carte.height / 2)
+            te = ref(c.get("a_enonce", d.get("a_enonce")), (0, min(0.9, 0.3 + 0.1 * j)))
+            p.elements.append(Element(carte, dep, te, "pop", 0.2, fin=t))
+
+        def pos(u, bx=bx, by=by, dep=dep):
             q = ease(u / 0.7)
-            return (depart[0] + (bx - depart[0]) * q, depart[1] + (by - depart[1]) * q - math.sin(q * math.pi) * 160)
-        p.elements.append(Element(carte, pos, t, "pop", 0.2, son="pop"))
+            return (dep[0] + (bx - dep[0]) * q, dep[1] + (by - dep[1]) * q - math.sin(q * math.pi) * 160)
+        p.elements.append(Element(carte, pos, t, "aucun" if enonce else "pop", 0.0 if enonce else 0.2, son="pop"))
     p.elements.append(Element(vivant(d.get("perso", "lina-reflechie"), 300), (A[2] - 180, A[3] - 155), (-1, 0.3), "glisse",
                               clip=clip(A)))
     if d.get("bulle"):

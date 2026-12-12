@@ -248,3 +248,18 @@ def test_tableau_exercice_affiche_l_enonce_complet_puis_les_reponses():
         assert fin_enonce.tobytes() != fin.tobytes()          # answers appear during the correction
     with pytest.raises(pages.PageInvalide):
         pages.construire(dict(page, reponses=[5]), "fr")
+
+
+def test_tri_enonce_pose_toutes_les_cartes_avant_la_correction():
+    """DEC-058: with `enonce`, every card waits under the boxes from the statement on, then flies to its box."""
+    page = {"type": "tri", "enonce": True, "cases": [{"fr": "Oui", "en": "Yes"}, {"fr": "Non", "en": "No"}],
+            "cartes": [{"texte": {"fr": "Carte un", "en": "Card one"}, "case": 0, "a": [1, 0.2]},
+                       {"texte": {"fr": "Carte deux", "en": "Card two"}, "case": 1, "a": [1, 0.6]}],
+            "voix": {"fr": ["Voici les deux cartes à trier.", "Correction des deux cartes maintenant."],
+                     "en": ["Here are the two cards.", "Now the answer for both cards."]}}
+    for lg in ("fr", "en"):
+        p = pages.construire(page, lg)
+        p.caler([2.0, 2.0])
+        r = Rendu([p])
+        assert r.image(p, 1.9).tobytes() != r.image(p, 0.05).tobytes()   # cards visible during the statement
+        assert r.image(p, p.duree - 0.1).size == (1920, 1080)
