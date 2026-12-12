@@ -12,6 +12,9 @@ from PIL import Image
 
 
 def _mpl():
+    import os
+    if os.environ.get("MPLBACKEND", "").startswith("module://"):   # hérité d'un carnet Jupyter (Kaggle) : invalide ici
+        os.environ["MPLBACKEND"] = "Agg"
     import matplotlib
     matplotlib.use("Agg")
     matplotlib.rcParams["mathtext.fontset"] = "stix"     # rendu proche de LaTeX
