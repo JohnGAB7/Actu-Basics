@@ -188,5 +188,7 @@ Si plusieurs objets : chacun isolé, au moins 40 pixels de fond vide autour, san
 
 Banque actuelle (`assets/illustrations/manga/`, découpée par `python -m lmec.manga.decoupe` depuis `production/`) :
 - objets (`objets/`, fond transparent) : hasard (de, pieces, urne, cartes, roue, sac-billes, gobelet-des, sablier), quotidien (panier-mangues, moto-taxi, taxi-collectif, smartphone, ballon, parapluie, cacaoyer, tirelire), assurance (dossier, contrat, maison, voiture, centre-sante, test-medical, calculatrice, tablette-graphique), statistique (thermometre, fiche-satisfaction, dossiers-sinistres) ;
-- décors (`decors/`, cases larges) : salle-de-classe, marche, arret-bus, bureau-assurance, bibliotheque, terrain-foot.
+- décors (`decors/`, cases larges) : salle-de-classe, marche, arret-bus, bureau-assurance, bibliotheque, terrain-foot (noms corrigés le 12/12 : les quatre premiers fichiers étaient permutés).
+- Toutes les images sont dans le dépôt (DEC-055) : sources de JG dans `assets/illustrations/manga/sources/`, découpes à côté. Avant de demander une image à JG, chercher dans la banque.
+- Type de page `scene` (décor, personnages, objets, bulles, liste, cartouche) : voir `pages_donnees.py`.
 Les formules, arbres et graphiques chiffrés restent dessinés par le moteur (chaque nombre vérifié), jamais par ChatGPT.

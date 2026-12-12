@@ -191,7 +191,7 @@ def test_types_donnees_construits_dans_les_deux_langues():
             im = Rendu([p]).image(p, p.duree - 0.2)
             assert im.size == (1920, 1080)
         vus.add(page["type"])
-    assert vus == {"tableau", "ensembles", "tri", "escalier", "regles", "codage", "qcm"}
+    assert vus == {"tableau", "ensembles", "tri", "escalier", "regles", "codage", "qcm", "scene"}
 
 
 def test_codage_calcule_moyennes_et_medianes_et_detecte_l_inversion():

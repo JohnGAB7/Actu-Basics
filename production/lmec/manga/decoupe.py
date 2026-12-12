@@ -110,7 +110,7 @@ OBJETS = {
     "objet-fiche-satisfaction": ["fiche-satisfaction"],
     "objet-dossiers-sinistres": ["dossiers-sinistres"],
 }
-DECORS = {"decors-1": ["salle-de-classe", "marche", "arret-bus", "bureau-assurance", "bibliotheque", "terrain-foot"]}
+DECORS = {"decors-1": ["arret-bus", "salle-de-classe", "bureau-assurance", "marche", "bibliotheque", "terrain-foot"]}   # ordre de lecture de la planche (corrigé le 12/12 : les 4 premiers noms étaient permutés)
 
 
 def boites_objets(src: Image.Image, n: int, marge: int = 6) -> list[tuple]:

@@ -21,7 +21,7 @@ import statistics
 from PIL import Image, ImageDraw
 
 from . import encre as E
-from .pages import (G, LIBELLES, M, T_BAS, PageInvalide, bandeau_element, bulle, carte_formule, centre, clip,
+from .pages import (DEPOT, G, LIBELLES, M, T_BAS, PageInvalide, bandeau_element, bulle, carte_formule, centre, clip,
                     ease, formule, perso, ref, tr, vivant)
 from .scene import Case, Element, Plan, L, H
 
@@ -556,3 +556,76 @@ def page_qcm(d: dict, lg: str) -> Plan:
 
 TYPES_DONNEES = {"tableau": page_tableau, "ensembles": page_ensembles, "tri": page_tri, "escalier": page_escalier,
                  "regles": page_regles, "codage": page_codage, "qcm": page_qcm}
+
+
+# ---------------------------------------------------------------- scène libre
+ILLUSTRATIONS = DEPOT / "assets/illustrations/manga"
+
+
+def _illustration(dossier: str, nom: str) -> Image.Image:
+    chemin = ILLUSTRATIONS / dossier / f"{nom}.png"
+    if not chemin.exists():
+        raise PageInvalide(f"illustration introuvable : {dossier}/{nom} (DEC-052 : la demander d'abord à JG)")
+    return Image.open(chemin).convert("RGBA")
+
+
+def _decor(nom: str, w: int, h: int, opacite: float) -> Image.Image:
+    """Décor de la banque, recadré pour couvrir la case, éclairci pour laisser lire les personnages et les bulles."""
+    im = _illustration("decors", nom).convert("RGB")
+    k = max(w / im.width, h / im.height)
+    im = im.resize((round(im.width * k), round(im.height * k)), Image.LANCZOS)
+    x0, y0 = (im.width - w) // 2, (im.height - h) // 2
+    im = im.crop((x0, y0, x0 + w, y0 + h))
+    voile = Image.new("RGB", im.size, E.CASE)
+    return Image.blend(voile, im, opacite).convert("RGBA")
+
+
+def page_scene(d: dict, lg: str) -> Plan:
+    """Scène libre : décor de la banque, personnages, objets illustrés, bulles, onomatopée, liste numérotée
+    (sommaire, plan) et cartouche de narration. Sert aux ouvertures, aux transitions et aux conclusions.
+    Champs (tous facultatifs sauf voix) : titre, decor, opacite_decor, persos [{nom, x, hauteur, a, vivant}],
+    objets [{nom, x, y, hauteur, a, anim}], bulles [{texte, x, y, largeur, queue, a}], onomatopee {texte, x, y, a},
+    liste [{texte, a}], cartouche {texte, a}. Positions en pixels de la page (1920 × 1080)."""
+    p = Plan(tr(d["voix"], lg))
+    haut = _titre(p, d, lg)
+    bas = H - M - (150 if d.get("cartouche") else 0)
+    A = (M, haut, L - M, bas)
+    p.cases = [Case(A, (-1, 0.0))]
+    if d.get("decor"):
+        dec = _decor(d["decor"], A[2] - A[0] - 14, A[3] - A[1] - 14, float(d.get("opacite_decor", 0.45)))
+        p.elements.append(Element(dec, centre(A), (-1, 0.05), "fondu", 0.4, clip=clip(A)))
+    if d.get("liste"):
+        items = d["liste"]
+        x_liste = int(d.get("x_liste", 620))
+        pas = min(150, (A[3] - A[1] - 80) / len(items))
+        for i, it in enumerate(items):
+            c = E.cartouche(f"{i + 1}. {tr(it['texte'], lg)}", 46, 1050, fond=BLANC)
+            p.elements.append(Element(c, (x_liste + c.width / 2, A[1] + 70 + i * pas + pas / 2 - 30),
+                                      ref(it.get("a"), (min(i, len(p.repliques) - 1), 0.1)), "glisse", 0.3, son="pop"))
+    for o in d.get("objets", []):
+        im = _illustration("objets", o["nom"])
+        h = int(o.get("hauteur", 300))
+        im = im.resize((max(1, round(im.width * h / im.height)), h), Image.LANCZOS)
+        p.elements.append(Element(E.ombre_douce(im, 6, 5, 50), (float(o["x"]), float(o["y"])), ref(o.get("a"), (-1, 0.3)),
+                                  o.get("anim", "pop"), 0.3, clip=clip(A)))
+    for q in d.get("persos", []):
+        h = int(q.get("hauteur", 520))
+        sp = vivant(q["nom"], h) if q.get("vivant", True) else perso(q["nom"], h)
+        p.elements.append(Element(sp, (float(q["x"]), A[3] - 7 - h / 2 - 4), ref(q.get("a"), (-1, 0.2)), "glisse", 0.3,
+                                  clip=clip(A)))
+    if d.get("onomatopee"):
+        o = d["onomatopee"]
+        p.elements.append(Element(E.sfx(tr(o["texte"], lg), int(o.get("taille", 120)), angle=-8), (float(o["x"]), float(o["y"])),
+                                  ref(o.get("a"), (0, 0.3)), "tampon", 0.22, son="tampon", clip=clip(A)))
+    for b in d.get("bulles", []):
+        p.elements.append(Element(bulle(tr(b["texte"], lg), int(b.get("taille", 48)), int(b.get("largeur", 380)),
+                                        queue=tuple(b["queue"]) if b.get("queue") else (0.5, 1.15)),
+                                  (float(b["x"]), float(b["y"])), ref(b.get("a"), (0, 0.4)), "pop", son="pop"))
+    if d.get("cartouche"):
+        c = d["cartouche"]
+        cart = E.cartouche(tr(c["texte"], lg), 50, L - 2 * M - 120)
+        p.elements.append(Element(cart, (L / 2, H - M - 70), ref(c.get("a"), (-1, 0.2)), "glisse"))
+    return p
+
+
+TYPES_DONNEES["scene"] = page_scene
