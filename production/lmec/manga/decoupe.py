@@ -13,7 +13,6 @@ from pathlib import Path
 
 import numpy as np
 from PIL import Image, ImageFilter
-from scipy import ndimage
 
 DOSSIER = Path(__file__).resolve().parents[3] / "assets/personnages/manga"
 FONDS = {"planche-sprites": (244, 241, 237), "fiche-personnages": (252, 246, 238), "planche-john": (248, 243, 238)}   # couleur du papier
@@ -50,6 +49,7 @@ SPRITES = {
 
 
 def detourer(src: Image.Image, boite: tuple, creux: bool = False, debris: int = 150, tol: int = 30, tol_creux: int = 12, creux_min: int = 400) -> Image.Image:
+    from scipy import ndimage   # outil hors ligne : scipy n'est requis que pour redécouper les planches
     a = np.array(src.crop(boite).convert("RGB")).astype(int)
     fond = np.array(FONDS[getattr(src, 'nom_planche', '')] if getattr(src, 'nom_planche', '') in FONDS else a[2, 2])
     proche = np.abs(a - fond).sum(2)
@@ -73,6 +73,7 @@ def detourer(src: Image.Image, boite: tuple, creux: bool = False, debris: int = 
 
 def sans_de(im: Image.Image) -> Image.Image:
     """Retire les composantes isolées situées entièrement dans le quart droit (le dé lancé)."""
+    from scipy import ndimage   # outil hors ligne : scipy n'est requis que pour redécouper les planches
     a = np.array(im)
     lab, n = ndimage.label(a[:, :, 3] > 0)
     for i, s in enumerate(ndimage.find_objects(lab), 1):
@@ -110,6 +111,7 @@ DECORS = {"decors-1": ["salle-de-classe", "marche", "arret-bus", "bureau-assuran
 
 def boites_objets(src: Image.Image, n: int, marge: int = 6) -> list[tuple]:
     """Boîtes des n plus grands objets de la planche, sans les boîtes contenues dans une autre."""
+    from scipy import ndimage   # outil hors ligne : scipy n'est requis que pour redécouper les planches
     a = np.array(src.convert("RGB")).astype(int)
     encre = ndimage.binary_fill_holes(ndimage.binary_dilation(np.abs(a - a[3, 3]).sum(2) > 30, iterations=marge))
     lab, _ = ndimage.label(encre)
