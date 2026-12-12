@@ -1,0 +1,939 @@
+# Parcours statistique, vidéo 3 (DEC-053, DEC-054) : « Observer ou expérimenter, mesurer juste et repérer les erreurs
+# de données ». BROUILLON, non validé par JG. Storyboard : docs/storyboards/2026-12-manga-stat-03-observer-mesurer/.
+# Compétences : S1.06 (observer ou expérimenter), S1.07 (données manquantes, erreurs, ruptures de série), S1.12 (mesurer
+# juste : bruit, biais, fiabilité, validité). Prérequis : vidéos 1 et 2 du parcours. Aucune probabilité formelle.
+# Format étudiant : 3 chapitres (définition formelle, explication simple, exemples, erreurs fréquentes, exercices
+# gradués jusqu'au type examen), synthèse, résumé, question au public, appel à l'action au tutoiement.
+# Actu-Basics Assurance / Insurance : entreprise fictive, annoncée comme telle. Chaque nombre est recalculé (verifier).
+# Images de JG demandées le 12/12 (DEC-052, DEC-056) : decor gare-routiere, objets pese-personne et questionnaires.
+id: 2026-12-manga-stat-03-observer-mesurer
+type_fiche: manga
+langues: [fr, en]
+competence:
+  fr: "Distinguer observer et expérimenter, repérer non-réponse, erreurs et ruptures de série, séparer bruit et biais de mesure"
+  en: "Tell observing from experimenting, spot non-response, data errors and series breaks, separate measurement noise from bias"
+validation:
+  statut: brouillon
+
+editions:
+  fr:
+    titre: "Observer ou expérimenter, mesurer juste et repérer les erreurs de données | Parcours statistique 3"
+    miniature: "CORRÉLATION, NON-RÉPONSE, BIAIS : LES PIÈGES"
+    description: >-
+      Troisième épisode du Parcours statistique, du niveau bac jusqu'aux examens d'actuariat. Tu apprends à distinguer
+      une étude observationnelle d'une expérience et à repérer un facteur de confusion ; à expliquer le rôle du tirage
+      au sort et du groupe témoin ; à repérer une non-réponse qui n'est pas due au hasard, une rupture de série et les
+      erreurs de saisie, doublons et unités incohérentes ; enfin à séparer le bruit du biais de mesure, la fiabilité de
+      la validité, et à comprendre pourquoi plus de données réduit le bruit mais jamais le biais. Définitions
+      formelles, démonstration, exemples résolus pas à pas, erreurs fréquentes et exercices corrigés jusqu'au type
+      examen. Actu-Basics Assurance est une entreprise fictive.
+    hashtags: ["#statistiques", "#actuariat", "#biais", "#bac", "#manga"]
+  en:
+    titre: "Observing or experimenting, measuring well and spotting data errors | Statistics path 3"
+    miniature: "CONFOUNDING, NON-RESPONSE, BIAS: THE TRAPS"
+    description: >-
+      Third episode of the Statistics path, from high school to actuarial exams. You learn to tell an observational
+      study from an experiment and to spot a confounding factor; to explain the role of random assignment and of the
+      control group; to spot non-response that is not random, a break in a series, and typos, duplicates and
+      inconsistent units; and to separate noise from measurement bias, reliability from validity, and to see why more
+      data reduces noise but never bias. Formal definitions, a proof, worked examples step by step, common mistakes
+      and solved exercises up to exam level. Actu-Basics Insurance is a fictional company.
+    hashtags: ["#statistics", "#actuarial", "#bias", "#math", "#manga"]
+
+pages:
+  # ------------------------------------------------------------------ ouverture
+  - type: scene
+    decor: gare-routiere
+    objets: [{nom: smartphone, x: 760, y: 470, hauteur: 200, a: [0, 0.4]}]
+    persos: [{nom: lina-joie, x: 330, hauteur: 560}, {nom: john-reflechi, x: 1600, hauteur: 600, a: [2, 0.0]}]
+    onomatopee: {texte: {fr: "WAOUH !", en: "WOW!"}, x: 820, y: 300, a: [1, 0.5]}
+    bulles:
+      - {texte: {fr: "Avec l'appli : 2,3 fois moins d'accidents !", en: "With the app: 2.3 times fewer accidents!"}, x: 600, y: 170, largeur: 480, a: [1, 0.3], queue: [0.2, 1.2]}
+      - {texte: {fr: "Ou bien les prudents l'installent ?", en: "Or do careful drivers install it?"}, x: 1280, y: 190, largeur: 420, a: [2, 0.4], queue: [0.85, 1.2]}
+    cartouche: {texte: {fr: "L'appli protège-t-elle vraiment ? Et nos chiffres sont-ils justes ?", en: "Does the app really protect? And are our numbers right?"}, a: [3, 0.0]}
+    voix:
+      fr: ["Salut et bienvenue sur Actu-Basics ! Aujourd'hui, Actu-Basics Assurance, une entreprise fictive, assure cent chauffeurs de taxi collectif et leur propose une appli de conduite prudente.",
+           "Lina compare. Les chauffeurs qui ont l'appli ont eu deux virgule trois fois moins d'accidents que les autres !",
+           "John n'est pas convaincu. Et si c'étaient les chauffeurs déjà prudents qui installaient l'appli ?",
+           "L'appli protège-t-elle vraiment ? Et les chiffres eux-mêmes sont-ils justes ? C'est tout le sujet de cet épisode."]
+      en: ["Hi and welcome to Actu-Basics! Today, Actu-Basics Insurance, a fictional company, insures one hundred shared taxi drivers and offers them a safe driving app.",
+           "Lina compares. Drivers with the app had two point three times fewer accidents than the others!",
+           "John is not convinced. What if the drivers who were already careful were the ones installing the app?",
+           "Does the app really protect? And are the numbers themselves right? That is what this episode is about."]
+
+  - type: scene
+    decor: salle-de-classe
+    opacite_decor: 0.35
+    persos: [{nom: cubo-joyeux, x: 960, hauteur: 520}]
+    bulles: [{texte: {fr: "Prérequis : les vidéos 1 et 2 !", en: "Prerequisite: videos 1 and 2!"}, x: 960, y: 230, largeur: 540, a: [0, 0.2]}]
+    voix:
+      fr: ["Bienvenue dans le troisième épisode du parcours statistique. Tu as besoin des vidéos un et deux. Population, échantillon, variable, fréquence, moyenne, et l'échantillon tiré au hasard. Rien d'autre."]
+      en: ["Welcome to the third episode of the statistics path. You need videos one and two. Population, sample, variable, frequency, mean, and the random sample. Nothing else."]
+
+  - type: scene
+    titre: {fr: "AU PROGRAMME", en: "WHAT YOU WILL LEARN"}
+    x_liste: 720
+    liste:
+      - {texte: {fr: "Distinguer observer et expérimenter", en: "Tell observing from experimenting"}, a: [1, 0.0]}
+      - {texte: {fr: "Repérer non-réponse, erreurs et ruptures de série", en: "Spot non-response, errors and series breaks"}, a: [2, 0.0]}
+      - {texte: {fr: "Séparer le bruit et le biais d'une mesure", en: "Separate the noise and the bias of a measurement"}, a: [3, 0.0]}
+    persos: [{nom: cubo-tableau, x: 400, hauteur: 380}]
+    voix:
+      fr: ["À la fin de cet épisode, tu sauras faire trois choses.",
+           "Dire si une étude observe ou expérimente, et ce qu'elle peut conclure.",
+           "Repérer les données manquantes, les erreurs de fichier et les ruptures de série.",
+           "Et séparer, dans une mesure, le bruit du biais."]
+      en: ["By the end of this episode, you will be able to do three things.",
+           "Say whether a study observes or experiments, and what it can conclude.",
+           "Spot missing data, file errors and breaks in a series.",
+           "And separate, in a measurement, the noise from the bias."]
+
+  # ------------------------------------------------------------------ chapitre 1 · observer ou expérimenter (S1.06)
+  - type: scene
+    titre: {fr: "CHAPITRE 1", en: "CHAPTER 1"}
+    sous_titre: {fr: "observer ou expérimenter", en: "observing or experimenting"}
+    decor: gare-routiere
+    objets: [{nom: taxi-collectif, x: 1250, y: 560, hauteur: 330, a: [0, 0.3]}, {nom: smartphone, x: 720, y: 430, hauteur: 190, a: [1, 0.2]}]
+    persos: [{nom: lina-reflechie, x: 330, hauteur: 520}]
+    cartouche: {texte: {fr: "100 chauffeurs · 50 ont choisi l'appli · 1 an d'observation", en: "100 drivers · 50 chose the app · 1 year of observation"}, a: [2, 0.2]}
+    voix:
+      fr: ["Chapitre un. Les cent chauffeurs ont été suivis pendant un an. Chacun compte donc pour un chauffeur-année d'exposition.",
+           "Cinquante d'entre eux ont installé l'appli, de leur propre choix. Les cinquante autres non.",
+           "Personne n'a décidé à leur place qui aurait l'appli. Retiens bien ce détail, il change tout."]
+      en: ["Chapter one. The hundred drivers were followed for one year. So each one counts as one driver-year of exposure.",
+           "Fifty of them installed the app, by their own choice. The other fifty did not.",
+           "Nobody decided for them who would get the app. Remember this detail, it changes everything."]
+
+  - type: tableau
+    titre: {fr: "EXEMPLE 1.1", en: "EXAMPLE 1.1"}
+    sous_titre: {fr: "ce que Lina a observé", en: "what Lina observed"}
+    colonnes: [{fr: Groupe, en: Group}, {fr: Chauffeurs, en: Drivers}, {fr: Accidents, en: Accidents}, {fr: Fréquence, en: Frequency}]
+    lignes:
+      - [{fr: "Avec appli", en: "With app"}, "50", "9", {fr: "0,18", en: "0.18"}]
+      - [{fr: "Sans appli", en: "Without app"}, "50", "21", {fr: "0,42", en: "0.42"}]
+    a_lignes: {0: [1, 0.2], 1: [2, 0.2]}
+    surligne: [{colonne: 3, a: [3, 0.2]}]
+    cartouche: {fr: "0,42 ÷ 0,18 : environ 2,3 · écart 0,24", en: "0.42 ÷ 0.18: about 2.3 · gap 0.24"}
+    a_cartouche: [3, 0.5]
+    voix:
+      fr: ["Exemple résolu. La fréquence d'accidents se calcule comme en vidéo un, accidents divisés par l'exposition.",
+           "Avec l'appli, neuf accidents pour cinquante chauffeurs-années. Neuf divisé par cinquante donne zéro virgule dix-huit.",
+           "Sans l'appli, vingt et un accidents pour cinquante. Vingt et un divisé par cinquante donne zéro virgule quarante-deux.",
+           "L'écart vaut zéro virgule vingt-quatre, et le rapport vaut environ deux virgule trois. Mais peut-on en conclure que l'appli réduit les accidents ?"]
+      en: ["Worked example. Accident frequency is computed as in video one, accidents divided by exposure.",
+           "With the app, nine accidents for fifty driver-years. Nine divided by fifty gives zero point one eight.",
+           "Without the app, twenty-one accidents for fifty. Twenty-one divided by fifty gives zero point four two.",
+           "The gap is zero point two four, and the ratio is about two point three. But can we conclude that the app reduces accidents?"]
+
+  - type: scene
+    titre: {fr: "DÉFINITIONS", en: "DEFINITIONS"}
+    x_liste: 600
+    liste:
+      - {texte: {fr: "Étude observationnelle : on observe sans intervenir ; chaque unité est dans son groupe sans qu'on l'y ait mise", en: "Observational study: we observe without intervening; each unit is in its group without us putting it there"}, a: [0, 0.1]}
+      - {texte: {fr: "Expérience : l'enquêteur décide quelles unités reçoivent le traitement", en: "Experiment: the investigator decides which units receive the treatment"}, a: [1, 0.1]}
+      - {texte: {fr: "Groupe témoin : le groupe qui ne reçoit pas le traitement, pour comparer", en: "Control group: the group that does not receive the treatment, for comparison"}, a: [2, 0.1]}
+      - {texte: {fr: "Essai randomisé : expérience où le hasard décide qui reçoit le traitement", en: "Randomised trial: an experiment where chance decides who receives the treatment"}, a: [3, 0.1]}
+    persos: [{nom: cubo-montre, x: 270, hauteur: 380}]
+    voix:
+      fr: ["Définitions, une étude observationnelle observe sans intervenir. Chaque unité se retrouve dans son groupe sans que l'enquêteur l'y ait mise.",
+           "Dans une expérience, c'est l'enquêteur qui décide quelles unités reçoivent le traitement, ici l'appli.",
+           "Le groupe témoin est le groupe qui ne reçoit pas le traitement. Il sert de point de comparaison.",
+           "Un essai randomisé est une expérience où c'est le hasard qui décide qui reçoit le traitement. L'étude de Lina, elle, est observationnelle."]
+      en: ["Definitions, an observational study observes without intervening. Each unit ends up in its group without the investigator putting it there.",
+           "In an experiment, the investigator decides which units receive the treatment, here the app.",
+           "The control group is the group that does not receive the treatment. It is the point of comparison.",
+           "A randomised trial is an experiment where chance decides who receives the treatment. Lina's study is observational."]
+
+  - type: tableau
+    titre: {fr: "EXEMPLE 1.2", en: "EXAMPLE 1.2"}
+    sous_titre: {fr: "la variable cachée : conduire la nuit", en: "the hidden variable: driving at night"}
+    colonnes: [{fr: Groupe, en: Group}, {fr: Moment, en: Shift}, {fr: Chauffeurs, en: Drivers}, {fr: Accidents, en: Accidents}, {fr: Fréquence, en: Frequency}]
+    lignes:
+      - [{fr: "Avec appli", en: "With app"}, {fr: nuit, en: night}, "10", "5", {fr: "0,5", en: "0.5"}]
+      - [{fr: "Sans appli", en: "Without app"}, {fr: nuit, en: night}, "40", "20", {fr: "0,5", en: "0.5"}]
+      - [{fr: "Avec appli", en: "With app"}, {fr: jour, en: day}, "40", "4", {fr: "0,1", en: "0.1"}]
+      - [{fr: "Sans appli", en: "Without app"}, {fr: jour, en: day}, "10", "1", {fr: "0,1", en: "0.1"}]
+    a_lignes: {0: [1, 0.1], 1: [1, 0.5], 2: [2, 0.1], 3: [2, 0.5]}
+    surligne: [{ligne: 0, a: [1, 0.8]}, {ligne: 1, a: [1, 0.8]}, {colonne: 4, a: [3, 0.1]}]
+    cartouche: {fr: "Même heure de conduite, même fréquence : l'écart venait de la nuit", en: "Same driving shift, same frequency: the gap came from night driving"}
+    a_cartouche: [3, 0.5]
+    bulle: {fr: "L'appli ne change rien ?!", en: "The app changes nothing?!"}
+    a_bulle: [4, 0.1]
+    voix:
+      fr: ["John ajoute une colonne au fichier, le moment où chaque chauffeur conduit, de nuit ou de jour.",
+           "Parmi les conducteurs de nuit, cinq accidents sur dix avec l'appli, et vingt sur quarante sans. Dans les deux cas, zéro virgule cinq.",
+           "Parmi les conducteurs de jour, quatre sur quarante avec l'appli, et un sur dix sans. Dans les deux cas, zéro virgule un.",
+           "À moment de conduite égal, l'appli ne change rien ! Mais seulement dix chauffeurs sur cinquante conduisent la nuit avec l'appli, contre quarante sur cinquante sans.",
+           "Les conducteurs de nuit, plus exposés, ont moins souvent installé l'appli. C'est la nuit, et non l'appli, qui faisait l'écart."]
+      en: ["John adds a column to the file, when each driver works, at night or during the day.",
+           "Among night drivers, five accidents out of ten with the app, and twenty out of forty without. In both cases, zero point five.",
+           "Among day drivers, four out of forty with the app, and one out of ten without. In both cases, zero point one.",
+           "For the same driving shift, the app changes nothing! But only ten drivers out of fifty drive at night with the app, against forty out of fifty without.",
+           "Night drivers, who face more risk, installed the app less often. Night driving, not the app, made the gap."]
+
+  - type: definition
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "facteur de confusion", en: "confounding factor"}
+    hypotheses:
+      fr: "Facteur de confusion : caractéristique liée à la fois au groupe (appli ou non) et au résultat (accidents).\nIl peut créer un écart entre les groupes sans aucun effet du traitement."
+      en: "Confounding factor: a characteristic linked both to the group (app or not) and to the outcome (accidents).\nIt can create a gap between groups without any effect of the treatment."
+    formule: {fr: '\mathrm{nuit}\ \rightarrow\ \mathrm{moins\ d’appli}\qquad \mathrm{nuit}\ \rightarrow\ \mathrm{plus\ d’accidents}', en: '\mathrm{night}\ \rightarrow\ \mathrm{less\ app}\qquad \mathrm{night}\ \rightarrow\ \mathrm{more\ accidents}'}
+    lecture: {fr: "Dans une étude observationnelle, un écart n'est pas une preuve de cause", en: "In an observational study, a gap is not proof of a cause"}
+    bulle: {fr: "Le coupable était caché !", en: "The culprit was hidden!"}
+    voix:
+      fr: ["Définition, un facteur de confusion est une caractéristique liée à la fois au groupe et au résultat. Il peut créer un écart entre les groupes sans que le traitement y soit pour rien.",
+           "Ici, conduire la nuit éloigne de l'appli et augmente les accidents. Dans une étude observationnelle, un écart entre groupes n'est donc jamais, à lui seul, la preuve d'une cause."]
+      en: ["Definition, a confounding factor is a characteristic linked both to the group and to the outcome. It can create a gap between the groups even when the treatment does nothing.",
+           "Here, driving at night keeps drivers away from the app and raises accidents. So in an observational study, a gap between groups is never, on its own, proof of a cause."]
+
+  - type: tri
+    titre: {fr: "EXEMPLE 1.3", en: "EXAMPLE 1.3"}
+    sous_titre: {fr: "un tirage au sort, 4 contre 4", en: "a random draw, 4 versus 4"}
+    cases: [{fr: "Appli (traités)", en: "App (treated)"}, {fr: "Témoins", en: "Controls"}]
+    cartes:
+      - {texte: {fr: "Awa", en: "Awa"}, case: 0, a: [1, 0.05]}
+      - {texte: {fr: "Aïcha", en: "Aïcha"}, case: 1, a: [1, 0.2]}
+      - {texte: {fr: "Moussa · nuit", en: "Moussa · night"}, case: 0, a: [1, 0.35]}
+      - {texte: {fr: "Yao · nuit", en: "Yao · night"}, case: 1, a: [1, 0.5]}
+      - {texte: {fr: "Fatou", en: "Fatou"}, case: 0, a: [1, 0.65]}
+      - {texte: {fr: "Ibrahim", en: "Ibrahim"}, case: 1, a: [1, 0.8]}
+      - {texte: {fr: "Kwame · nuit", en: "Kwame · night"}, case: 0, a: [2, 0.05]}
+      - {texte: {fr: "Mariam · nuit", en: "Mariam · night"}, case: 1, a: [2, 0.2]}
+    bulle: {fr: "2 de nuit de chaque côté !", en: "2 night drivers on each side!"}
+    a_bulle: [2, 0.6]
+    perso: john-explique
+    voix:
+      fr: ["Pour savoir si l'appli marche, John propose un essai randomisé. Huit nouveaux chauffeurs, dont quatre conduisent la nuit, et un tirage au sort qui en désigne quatre pour l'appli.",
+           "Chaque nom est tiré au hasard, comme l'échantillon de la vidéo deux. Personne ne choisit son groupe, ni le chauffeur, ni l'enquêteur.",
+           "Le hasard ne sait pas qui conduit la nuit, ni qui est prudent. Ici, il place deux conducteurs de nuit de chaque côté."]
+      en: ["To find out whether the app works, John proposes a randomised trial. Eight new drivers, four of whom drive at night, and a random draw that assigns four of them to the app.",
+           "Each name is drawn at random, like the sample in video two. Nobody chooses the group, neither the driver nor the investigator.",
+           "Chance does not know who drives at night, or who is careful. Here, it puts two night drivers on each side."]
+
+  - type: tableau
+    titre: {fr: "EXEMPLE 1.3 · SUITE", en: "EXAMPLE 1.3 · CONTINUED"}
+    sous_titre: {fr: "le tableau des caractéristiques initiales", en: "the baseline characteristics table"}
+    colonnes: [{fr: Caractéristique, en: Characteristic}, {fr: Appli, en: App}, {fr: Témoins, en: Controls}]
+    lignes:
+      - [{fr: Chauffeurs, en: Drivers}, "4", "4"]
+      - [{fr: "Conduisent la nuit", en: "Drive at night"}, "2", "2"]
+      - [{fr: "Âges", en: "Ages"}, "28, 35, 41, 46", "33, 29, 52, 38"]
+      - [{fr: "Âge moyen", en: "Mean age"}, {fr: "37,5", en: "37.5"}, "38"]
+    a_lignes: {0: [0, 0.3], 1: [0, 0.6], 2: [1, 0.1], 3: [2, 0.6]}
+    surligne: [{ligne: 3, a: [2, 0.7]}]
+    cartouche: {fr: "150 ÷ 4 = 37,5 · 152 ÷ 4 = 38 : groupes comparables", en: "150 ÷ 4 = 37.5 · 152 ÷ 4 = 38: comparable groups"}
+    a_cartouche: [3, 0.1]
+    voix:
+      fr: ["Avant de mesurer quoi que ce soit, on vérifie que les deux groupes se ressemblent au départ. C'est le tableau des caractéristiques initiales.",
+           "Âge moyen du groupe appli. Vingt-huit plus trente-cinq plus quarante et un plus quarante-six égale cent cinquante.",
+           "Cent cinquante divisé par quatre donne trente-sept virgule cinq ans. Côté témoins, trente-trois plus vingt-neuf plus cinquante-deux plus trente-huit égale cent cinquante-deux, divisé par quatre, trente-huit ans.",
+           "Même nombre de conducteurs de nuit, âges moyens proches. Les deux groupes sont comparables, et tout essai sérieux publie ce tableau."]
+      en: ["Before measuring anything, we check that the two groups look alike at the start. This is the baseline characteristics table.",
+           "Mean age of the app group. Twenty-eight plus thirty-five plus forty-one plus forty-six equals one hundred fifty.",
+           "One hundred fifty divided by four gives thirty-seven point five years. For the controls, thirty-three plus twenty-nine plus fifty-two plus thirty-eight equals one hundred fifty-two, divided by four, thirty-eight years.",
+           "Same number of night drivers, close mean ages. The two groups are comparable, and every serious trial publishes this table."]
+
+  - type: tri
+    titre: {fr: "DÉMONSTRATION", en: "DEMONSTRATION"}
+    sous_titre: {fr: "un autre tirage : le hasard peut déséquilibrer", en: "another draw: chance can unbalance"}
+    cases: [{fr: "Appli (traités)", en: "App (treated)"}, {fr: "Témoins", en: "Controls"}]
+    cartes:
+      - {texte: {fr: "Awa", en: "Awa"}, case: 0, a: [0, 0.3]}
+      - {texte: {fr: "Kwame · nuit", en: "Kwame · night"}, case: 1, a: [0, 0.45]}
+      - {texte: {fr: "Fatou", en: "Fatou"}, case: 0, a: [0, 0.6]}
+      - {texte: {fr: "Yao · nuit", en: "Yao · night"}, case: 1, a: [0, 0.75]}
+      - {texte: {fr: "Ibrahim", en: "Ibrahim"}, case: 0, a: [0, 0.9]}
+      - {texte: {fr: "Mariam · nuit", en: "Mariam · night"}, case: 1, a: [1, 0.1]}
+      - {texte: {fr: "Moussa · nuit", en: "Moussa · night"}, case: 0, a: [1, 0.3]}
+      - {texte: {fr: "Aïcha", en: "Aïcha"}, case: 1, a: [1, 0.5]}
+    bulle: {fr: "1 contre 3 : pur hasard !", en: "1 versus 3: pure chance!"}
+    a_bulle: [1, 0.8]
+    voix:
+      fr: ["Recommençons le tirage avec les mêmes huit chauffeurs. Cette fois, le hasard envoie trois conducteurs de nuit chez les témoins.",
+           "Un contre trois. Personne n'a triché, c'est le hasard. Avec si peu de participants, un tel déséquilibre arrive.",
+           "Le tirage au sort ne garantit donc pas des groupes identiques dans chaque essai. Il garantit qu'aucun facteur ne pousse systématiquement les uns d'un côté. Sur l'ensemble des tirages possibles, les groupes s'équilibrent, et plus il y a de participants, plus un gros déséquilibre devient rare. Voilà pourquoi on publie toujours le tableau des caractéristiques initiales."]
+      en: ["Let's redo the draw with the same eight drivers. This time, chance sends three night drivers to the control group.",
+           "One versus three. Nobody cheated, it is chance. With so few participants, such an imbalance happens.",
+           "So random assignment does not guarantee identical groups in every trial. It guarantees that no factor systematically pushes some people to one side. Across all possible draws, the groups balance out, and the more participants there are, the rarer a big imbalance becomes. That is why the baseline table is always published."]
+
+  - type: erreur
+    bulle: {fr: "Ceux qui ont l'appli ont moins d'accidents : elle marche !", en: "App users have fewer accidents: it works!"}
+    faux: {fr: '0{,}18<0{,}42\ \Rightarrow\ \mathrm{l’appli\ prot\grave ege}', en: '0.18<0.42\ \Rightarrow\ \mathrm{the\ app\ protects}'}
+    explication: {fr: '\mathrm{groupes\ choisis\ par\ les\ chauffeurs}', en: '\mathrm{groups\ chosen\ by\ the\ drivers}'}
+    cartouche: {fr: "Étude observationnelle : un facteur de confusion peut expliquer l'écart.", en: "Observational study: a confounding factor can explain the gap."}
+    correction: {fr: '\mathrm{cause}\ \Leftarrow\ \mathrm{tirage\ au\ sort}', en: '\mathrm{cause}\ \Leftarrow\ \mathrm{random\ assignment}'}
+    voix:
+      fr: ["Erreur fréquente, conclure à une cause à partir de groupes qui se sont choisis eux-mêmes.",
+           "Quand chacun choisit son groupe, un facteur de confusion peut créer l'écart. Pour parler de cause, il faut que le hasard ait décidé qui reçoit le traitement."]
+      en: ["A common mistake is concluding there is a cause from groups that chose themselves.",
+           "When people choose their own group, a confounding factor can create the gap. To speak of a cause, chance must have decided who receives the treatment."]
+
+  - type: erreur
+    titre: {fr: "ERREUR FRÉQUENTE N° 2", en: "COMMON MISTAKE #2"}
+    bulle: {fr: "Tirage au sort : groupes identiques ?", en: "Random draw: identical groups?"}
+    faux: {fr: '\mathrm{tirage\ au\ sort}\ \Rightarrow\ \mathrm{groupes\ identiques}', en: '\mathrm{random\ draw}\ \Rightarrow\ \mathrm{identical\ groups}'}
+    explication: {fr: '1\ \mathrm{contre}\ 3\ \mathrm{conducteurs\ de\ nuit}', en: '1\ \mathrm{versus}\ 3\ \mathrm{night\ drivers}'}
+    cartouche: {fr: "On vérifie toujours le tableau des caractéristiques initiales.", en: "Always check the baseline characteristics table."}
+    correction: {fr: '\mathrm{\acute equilibre\ en\ moyenne\ sur\ les\ tirages}', en: '\mathrm{balance\ on\ average\ over\ draws}'}
+    voix:
+      fr: ["Autre piège, croire que le tirage au sort donne des groupes identiques à chaque fois.",
+           "Dans un essai donné, surtout petit, le hasard peut déséquilibrer les groupes, comme notre un contre trois. L'équilibre est garanti en moyenne sur tous les tirages, pas dans chacun. D'où le tableau des caractéristiques initiales."]
+      en: ["Another trap is believing that random assignment gives identical groups every time.",
+           "In a given trial, especially a small one, chance can unbalance the groups, like our one versus three. Balance is guaranteed on average over all draws, not in each one. Hence the baseline characteristics table."]
+
+  - type: tri
+    titre: {fr: "À TOI !", en: "YOUR TURN!"}
+    sous_titre: {fr: "exercice 1.1 · application", en: "exercise 1.1 · direct application"}
+    cases: [{fr: "Observationnelle", en: "Observational"}, {fr: "Expérience (tirage au sort)", en: "Experiment (random draw)"}]
+    cartes:
+      - {texte: {fr: "(a) Santé des clients sportifs et des autres", en: "(a) Health of customers who exercise vs others"}, case: 0, a: [1, 0.1]}
+      - {texte: {fr: "(b) SMS de rappel tiré au sort : 200 oui, 200 non", en: "(b) Reminder text drawn at random: 200 yes, 200 no"}, case: 1, a: [1, 0.4]}
+      - {texte: {fr: "(c) Vols chez les maisons avec et sans grille", en: "(c) Burglaries in homes with and without bars"}, case: 0, a: [1, 0.7]}
+      - {texte: {fr: "(d) Deux tarifs, chaque client reçoit l'un au hasard", en: "(d) Two prices, each customer gets one at random"}, case: 1, a: [2, 0.1]}
+    bulle: {fr: "Cause : seulement (b) et (d) !", en: "Cause: only (b) and (d)!"}
+    a_bulle: [2, 0.5]
+    voix:
+      fr: ["À toi de jouer ! Classe ces quatre études. Observationnelle ou expérience ? Et laquelle permet de conclure à une cause ? Mets la vidéo sur pause.",
+           "Pour a et c, ce sont les clients eux-mêmes qui font du sport ou posent une grille. Personne ne les a répartis, ce sont des études observationnelles. Pour b, le hasard décide qui reçoit le message, c'est une expérience.",
+           "Pour d aussi, le tarif est tiré au hasard. Seules b et d permettent de conclure à une cause."]
+      en: ["Your turn! Classify these four studies. Observational or experiment? And which ones allow a conclusion about a cause? Pause the video.",
+           "In a and c, the customers themselves exercise or put up bars. Nobody assigned them, so these are observational studies. In b, chance decides who gets the text, so it is an experiment.",
+           "In d too, the price is drawn at random. Only b and d allow a conclusion about a cause."]
+
+  - type: qcm
+    sous_titre: {fr: "exercice 1.2 · intermédiaire", en: "exercise 1.2 · intermediate"}
+    pause: 6
+    enonce:
+      fr: "Essai tiré au sort de 8 chauffeurs, 4 et 4. Appli : 1 accident sur 4. Témoins : 3 sur 4. Mais les témoins comptent 3 conducteurs de nuit sur 4, le groupe appli 1. Que conclure ?"
+      en: "Randomised trial of 8 drivers, 4 and 4. App: 1 accident out of 4. Controls: 3 out of 4. But the controls include 3 night drivers out of 4, the app group 1. What can we conclude?"
+    choix:
+      - {fr: "L'appli divise les accidents par 3, c'est prouvé.", en: "The app divides accidents by 3, it is proven."}
+      - {fr: "Le tirage au sort a été truqué.", en: "The draw was rigged."}
+      - {fr: "Déséquilibre fortuit : l'essai est trop petit pour conclure.", en: "Chance imbalance: the trial is too small to conclude."}
+      - {fr: "Il fallait laisser les chauffeurs choisir.", en: "The drivers should have chosen."}
+    bonne: 2
+    barrer: [{choix: 0, a: [1, 0.3]}, {choix: 1, a: [1, 0.7]}, {choix: 3, a: [2, 0.2]}]
+    a_bonne: [2, 0.6]
+    voix:
+      fr: ["Exercice intermédiaire. Un essai tiré au sort de huit chauffeurs donne un quart d'accidents avec l'appli et trois quarts chez les témoins. Mais les témoins comptent trois conducteurs de nuit sur quatre. Que conclure ? Mets la vidéo sur pause.",
+           "Zéro virgule vingt-cinq contre zéro virgule soixante-quinze, c'est tentant. Mais le tableau des caractéristiques initiales montre un déséquilibre, un contre trois conducteurs de nuit. Rien ne dit que le tirage a été truqué, le hasard suffit.",
+           "La bonne réponse est C. Le déséquilibre est fortuit, et l'essai est trop petit pour conclure. Il faut plus de participants. Laisser choisir les chauffeurs ramènerait le facteur de confusion."]
+      en: ["Intermediate exercise. A randomised trial of eight drivers gives a quarter of accidents with the app and three quarters in the controls. But the controls include three night drivers out of four. What can we conclude? Pause the video.",
+           "Zero point two five against zero point seven five is tempting. But the baseline table shows an imbalance, one versus three night drivers. Nothing says the draw was rigged, chance is enough.",
+           "The right answer is C. The imbalance is due to chance, and the trial is too small to conclude. We need more participants. Letting drivers choose would bring back the confounding factor."]
+
+  - type: exercice
+    sous_titre: {fr: "exercice 1.3 · type examen", en: "exercise 1.3 · exam style"}
+    pause: 6
+    enonce:
+      fr: "60 chauffeurs tirés au sort : 30 avec l'appli, 30 témoins, suivis 1 an. Appli : 6 accidents ; témoins : 9.\n(a) Fréquences ? (b) Écart ? (c) Peut-on parler de cause, et que vérifier d'abord ?"
+      en: "60 drivers assigned at random: 30 with the app, 30 controls, followed for 1 year. App: 6 accidents; controls: 9.\n(a) Frequencies? (b) Gap? (c) Can we speak of a cause, and what should we check first?"
+    lignes:
+      - {tex: {fr: '(a)\ \dfrac{6}{30}=0{,}2\qquad \dfrac{9}{30}=0{,}3', en: '(a)\ \dfrac{6}{30}=0.2\qquad \dfrac{9}{30}=0.3'}, a: [1, 0.2]}
+      - {tex: {fr: '(b)\ 0{,}3-0{,}2=0{,}1', en: '(b)\ 0.3-0.2=0.1'}, a: [2, 0.2]}
+    resultat: {tex: {fr: '(c)\ \mathrm{oui,\ apr\grave es\ le\ tableau\ initial}', en: '(c)\ \mathrm{yes,\ after\ the\ baseline\ table}'}}
+    voix:
+      fr: ["Exercice de type examen. Soixante chauffeurs sont tirés au sort, trente avec l'appli et trente témoins, suivis un an. Six accidents avec l'appli, neuf chez les témoins. Réponds aux trois questions et mets la vidéo sur pause.",
+           "Pour la question a, six divisé par trente donne zéro virgule deux, et neuf divisé par trente donne zéro virgule trois.",
+           "Pour la question b, l'écart vaut zéro virgule trois moins zéro virgule deux, soit zéro virgule un accident par chauffeur-année.",
+           "Pour la question c, oui. Le hasard a décidé qui reçoit l'appli, donc aucun facteur de confusion ne pousse systématiquement un groupe. Mais on vérifie d'abord le tableau des caractéristiques initiales, pour écarter un déséquilibre fortuit."]
+      en: ["Exam-style exercise. Sixty drivers are assigned at random, thirty with the app and thirty controls, followed for one year. Six accidents with the app, nine among the controls. Answer the three questions and pause the video.",
+           "For question a, six divided by thirty gives zero point two, and nine divided by thirty gives zero point three.",
+           "For question b, the gap is zero point three minus zero point two, which is zero point one accident per driver-year.",
+           "For question c, yes. Chance decided who gets the app, so no confounding factor systematically pushes one group. But we first check the baseline characteristics table, to rule out a chance imbalance."]
+
+  # ------------------------------------------------------------------ chapitre 2 · données manquantes, erreurs, ruptures (S1.07)
+  - type: scene
+    titre: {fr: "CHAPITRE 2", en: "CHAPTER 2"}
+    sous_titre: {fr: "données manquantes, erreurs et ruptures de série", en: "missing data, errors and series breaks"}
+    decor: bureau-assurance
+    objets: [{nom: questionnaires, x: 820, y: 560, hauteur: 300, a: [0, 0.3]}]
+    persos: [{nom: lina-surprise, x: 330, hauteur: 520}, {nom: john-explique, x: 1600, hauteur: 580, a: [1, 0.2]}]
+    bulles: [{texte: {fr: "600 questionnaires jamais revenus ?", en: "600 surveys never came back?"}, x: 640, y: 200, largeur: 460, a: [1, 0.6], queue: [0.2, 1.2]}]
+    cartouche: {texte: {fr: "1 000 clients sinistrés interrogés par courrier · 400 réponses", en: "1,000 customers with a claim surveyed by mail · 400 answers"}, a: [0, 0.6]}
+    voix:
+      fr: ["Chapitre deux. Actu-Basics Assurance a envoyé un questionnaire de satisfaction à mille clients qui ont eu un sinistre. Note de un à cinq.",
+           "Seuls quatre cents questionnaires sont revenus. Six cents réponses manquent. Que valent alors les chiffres ?"]
+      en: ["Chapter two. Actu-Basics Insurance mailed a satisfaction survey to one thousand customers who had a claim. Score from one to five.",
+           "Only four hundred surveys came back. Six hundred answers are missing. So what are the numbers worth?"]
+
+  - type: scene
+    titre: {fr: "DÉFINITIONS", en: "DEFINITIONS"}
+    x_liste: 600
+    liste:
+      - {texte: {fr: "Donnée manquante : observation prévue mais absente du fichier", en: "Missing data: an observation that was planned but is absent from the file"}, a: [0, 0.1]}
+      - {texte: {fr: "Non-réponse : l'unité interrogée ne répond pas ; taux de réponse = répondants ÷ interrogés", en: "Non-response: the unit asked does not answer; response rate = respondents ÷ units asked"}, a: [1, 0.1]}
+      - {texte: {fr: "Non-réponse liée à la variable : le fait de ne pas répondre dépend de ce qu'on mesure", en: "Non-response linked to the variable: not answering depends on what we measure"}, a: [2, 0.1]}
+      - {texte: {fr: "Rupture de série : changement de définition ou de méthode de mesure au cours du temps", en: "Series break: a change of definition or of measurement method over time"}, a: [3, 0.1]}
+    persos: [{nom: cubo-montre, x: 270, hauteur: 380}]
+    voix:
+      fr: ["Définitions, une donnée manquante est une observation prévue mais absente du fichier.",
+           "Il y a non-réponse quand l'unité interrogée ne répond pas. Le taux de réponse est le nombre de répondants divisé par le nombre d'unités interrogées.",
+           "La non-réponse est liée à la variable quand le fait de ne pas répondre dépend justement de ce que l'on mesure. Les répondants ne ressemblent plus aux autres.",
+           "Enfin, une rupture de série est un changement de définition ou de méthode de mesure au cours du temps. Avant et après, on ne mesure plus tout à fait la même chose."]
+      en: ["Definitions, missing data is an observation that was planned but is absent from the file.",
+           "There is non-response when the unit asked does not answer. The response rate is the number of respondents divided by the number of units asked.",
+           "Non-response is linked to the variable when not answering depends precisely on what we measure. Respondents no longer look like the others.",
+           "Finally, a series break is a change of definition or of measurement method over time. Before and after, we no longer measure quite the same thing."]
+
+  - type: calcul
+    titre: {fr: "EXEMPLE 2.1", en: "EXAMPLE 2.1"}
+    sous_titre: {fr: "le taux de réponse", en: "the response rate"}
+    cartouche: {fr: "1 000 questionnaires envoyés · 400 réponses · note moyenne des répondants : 4,2 sur 5", en: "1,000 surveys sent · 400 answers · mean score of respondents: 4.2 out of 5"}
+    lignes:
+      - {tex: {fr: '\mathrm{taux\ de\ r\acute eponse}=\dfrac{400}{1\,000}', en: '\mathrm{response\ rate}=\dfrac{400}{1{,}000}'}, a: [0, 0.4]}
+      - {tex: {fr: '=0{,}4', en: '=0.4'}, a: [1, 0.1]}
+    resultat: {tex: {fr: '=40\ \%\ \mathrm{seulement}', en: '=40\%\ \mathrm{only}'}, a: [1, 0.6]}
+    verification:
+      a: [2, 0.0]
+      bulle: {fr: "Les 600 autres, ravis aussi ?", en: "Are the other 600 happy too?"}
+    voix:
+      fr: ["Exemple résolu. Le taux de réponse vaut quatre cents répondants divisés par mille clients interrogés.",
+           "Cela donne zéro virgule quatre, soit quarante pour cent seulement.",
+           "Les répondants donnent en moyenne quatre virgule deux sur cinq. Mais les six cents silencieux pensent-ils la même chose ?"]
+      en: ["Worked example. The response rate is four hundred respondents divided by one thousand customers asked.",
+           "That gives zero point four, so only forty percent.",
+           "Respondents give a mean score of four point two out of five. But do the six hundred silent ones think the same?"]
+
+  - type: tableau
+    titre: {fr: "EXEMPLE 2.2", en: "EXAMPLE 2.2"}
+    sous_titre: {fr: "qui répond ?", en: "who answers?"}
+    colonnes: [{fr: Indemnisation, en: Payout}, {fr: Envoyés, en: Sent}, {fr: Répondants, en: Respondents}, {fr: Taux, en: Rate}, {fr: "Note moyenne", en: "Mean score"}]
+    lignes:
+      - [{fr: Rapide, en: Fast}, "500", "300", {fr: "0,6", en: "0.6"}, {fr: "4,6", en: "4.6"}]
+      - [{fr: Lente, en: Slow}, "500", "100", {fr: "0,2", en: "0.2"}, "3"]
+    a_lignes: {0: [0, 0.4], 1: [1, 0.1]}
+    surligne: [{colonne: 3, a: [2, 0.1]}]
+    cartouche: {fr: "Les mécontents répondent moins : la non-réponse dépend de la satisfaction", en: "Unhappy customers answer less: non-response depends on satisfaction"}
+    a_cartouche: [2, 0.5]
+    bulle: {fr: "Les mécontents se taisent !", en: "Unhappy ones stay silent!"}
+    a_bulle: [2, 0.9]
+    voix:
+      fr: ["John sépare les clients selon la vitesse de leur indemnisation. Cinq cents ont été payés vite, trois cents ont répondu, avec une note moyenne de quatre virgule six.",
+           "Cinq cents ont été payés lentement. Seuls cent ont répondu, avec une note moyenne de trois.",
+           "Taux de réponse, trois cents sur cinq cents, soit zéro virgule six, contre cent sur cinq cents, soit zéro virgule deux. Les mécontents répondent trois fois moins. La non-réponse dépend de ce que l'on mesure."]
+      en: ["John splits the customers by how fast they were paid. Five hundred were paid quickly, three hundred answered, with a mean score of four point six.",
+           "Five hundred were paid slowly. Only one hundred answered, with a mean score of three.",
+           "Response rates, three hundred out of five hundred, zero point six, against one hundred out of five hundred, zero point two. Unhappy customers answer three times less. Non-response depends on what we measure."]
+
+  - type: calcul
+    titre: {fr: "EXEMPLE 2.2 · SUITE", en: "EXAMPLE 2.2 · CONTINUED"}
+    lignes:
+      - {tex: {fr: '\bar x_{\mathrm{r\acute ep}}=\dfrac{300\times 4{,}6+100\times 3}{400}=\dfrac{1\,380+300}{400}', en: '\bar x_{\mathrm{resp}}=\dfrac{300\times 4.6+100\times 3}{400}=\dfrac{1{,}380+300}{400}'}, a: [0, 0.3]}
+      - {tex: {fr: '=\dfrac{1\,680}{400}=4{,}2', en: '=\dfrac{1{,}680}{400}=4.2'}, a: [1, 0.2]}
+      - {tex: {fr: '\bar x=\dfrac{500\times 4{,}6+500\times 3}{1\,000}=\dfrac{2\,300+1\,500}{1\,000}', en: '\bar x=\dfrac{500\times 4.6+500\times 3}{1{,}000}=\dfrac{2{,}300+1{,}500}{1{,}000}'}, a: [2, 0.2]}
+    resultat: {tex: {fr: '=3{,}8', en: '=3.8'}, a: [3, 0.2]}
+    verification:
+      a: [4, 0.0]
+      bulle: {fr: "4,2 ou 3,8 : pas pareil !", en: "4.2 or 3.8: not the same!"}
+    voix:
+      fr: ["La moyenne des répondants additionne toutes leurs notes. Trois cents fois quatre virgule six égale mille trois cent quatre-vingts, et cent fois trois égale trois cents.",
+           "Mille trois cent quatre-vingts plus trois cents égale mille six cent quatre-vingts. Divisé par quatre cents répondants, on retrouve quatre virgule deux.",
+           "Supposons maintenant que, dans chaque groupe, les silencieux ressemblent aux répondants de leur groupe. Cinq cents fois quatre virgule six égale deux mille trois cents, et cinq cents fois trois égale mille cinq cents.",
+           "Deux mille trois cents plus mille cinq cents égale trois mille huit cents, divisé par mille clients. On obtient trois virgule huit.",
+           "Quatre virgule deux ou trois virgule huit. Ignorer la non-réponse embellit le résultat, parce que ceux qui ne répondent pas ne sont pas pris au hasard."]
+      en: ["The respondents' mean adds up all their scores. Three hundred times four point six equals one thousand three hundred eighty, and one hundred times three equals three hundred.",
+           "One thousand three hundred eighty plus three hundred equals one thousand six hundred eighty. Divided by four hundred respondents, we get back four point two.",
+           "Now suppose that, in each group, the silent ones look like the respondents of their group. Five hundred times four point six equals two thousand three hundred, and five hundred times three equals one thousand five hundred.",
+           "Two thousand three hundred plus one thousand five hundred equals three thousand eight hundred, divided by one thousand customers. We get three point eight.",
+           "Four point two or three point eight. Ignoring non-response makes the result look better, because the people who don't answer are not picked at random."]
+
+  - type: barres
+    titre: {fr: "EXEMPLE 2.3", en: "EXAMPLE 2.3"}
+    sous_titre: {fr: "vols de téléphone déclarés", en: "reported phone thefts"}
+    unite: {fr: "sinistres « vol de téléphone » déclarés par an", en: "\"phone theft\" claims reported per year"}
+    barres:
+      - {etiquette: "2021", valeur: 120}
+      - {etiquette: "2022", valeur: 125}
+      - {etiquette: "2023", valeur: 130}
+      - {etiquette: "2024", valeur: 310, couleur: alerte}
+      - {etiquette: "2025", valeur: 320, couleur: alerte}
+    rupture: {apres: 2, etiquette: {fr: "Déclaration par l'appli", en: "Claims via the app"}, a: [2, 0.1]}
+    cartouche: {fr: "Avant 2024 : déclaration en agence avec dépôt de plainte · depuis : en 2 minutes dans l'appli", en: "Before 2024: claim in branch with a police report · since: 2 minutes in the app"}
+    a_cartouche: [2, 0.6]
+    bulle: {fr: "Les vols ont explosé ?", en: "Did thefts explode?"}
+    a_bulle: [1, 0.2]
+    voix:
+      fr: ["Exemple suivant. Voici le nombre de vols de téléphone déclarés chaque année à Actu-Basics Assurance. Cent vingt, cent vingt-cinq, cent trente, puis trois cent dix et trois cent vingt.",
+           "Les vols ont-ils explosé en deux mille vingt-quatre ? Lina s'inquiète déjà.",
+           "Regarde le trait. En deux mille vingt-quatre, la déclaration passe de l'agence, avec dépôt de plainte, à deux minutes dans l'appli. Beaucoup de petits vols, jamais déclarés avant, le sont désormais. C'est une rupture de série."]
+      en: ["Next example. Here is the number of phone thefts reported each year to Actu-Basics Insurance. One hundred twenty, one hundred twenty-five, one hundred thirty, then three hundred ten and three hundred twenty.",
+           "Did thefts explode in twenty twenty-four? Lina is already worried.",
+           "Look at the line. In twenty twenty-four, reporting moves from the branch, with a police report, to two minutes in the app. Many small thefts, never reported before, now are. This is a series break."]
+
+  - type: calcul
+    titre: {fr: "EXEMPLE 2.3 · SUITE", en: "EXAMPLE 2.3 · CONTINUED"}
+    lignes:
+      - {tex: {fr: '\dfrac{310}{130}\approx 2{,}38\quad \mathrm{(m\acute ethodes\ diff\acute erentes)}', en: '\dfrac{310}{130}\approx 2.38\quad \mathrm{(different\ methods)}'}, a: [0, 0.3]}
+      - {tex: {fr: '\dfrac{130}{125}=1{,}04\qquad \dfrac{320}{310}\approx 1{,}03', en: '\dfrac{130}{125}=1.04\qquad \dfrac{320}{310}\approx 1.03'}, a: [1, 0.2]}
+    resultat: {tex: {fr: '\mathrm{m\hat eme\ m\acute ethode}:\ \approx 1{,}03', en: '\mathrm{same\ method}:\ \approx 1.03'}, a: [2, 0.2]}
+    voix:
+      fr: ["Trois cent dix divisé par cent trente donne environ deux virgule trente-huit. Mais ce rapport compare deux méthodes de déclaration différentes. Il ne mesure pas les vols.",
+           "Comparons à méthode égale. Avant la rupture, cent trente divisé par cent vingt-cinq égale un virgule zéro quatre. Après, trois cent vingt divisé par trois cent dix donne environ un virgule zéro trois.",
+           "À méthode égale, les déclarations montent d'environ quatre ou trois pour cent par an, comme avant. Les vols n'ont pas explosé, c'est la façon de les compter qui a changé."]
+      en: ["Three hundred ten divided by one hundred thirty gives about two point three eight. But this ratio compares two different reporting methods. It does not measure thefts.",
+           "Let's compare with the same method. Before the break, one hundred thirty divided by one hundred twenty-five equals one point zero four. After it, three hundred twenty divided by three hundred ten gives about one point zero three.",
+           "With the same method, reports rise by about four or three percent a year, as before. Thefts did not explode, the way of counting them changed."]
+
+  - type: tableau
+    titre: {fr: "EXEMPLE 2.4", en: "EXAMPLE 2.4"}
+    sous_titre: {fr: "trois erreurs dans un fichier", en: "three errors in a file"}
+    colonnes: [{fr: "N° de sinistre", en: "Claim number"}, {fr: Contrat, en: Policy}, {fr: Date, en: Date}, {fr: "Montant (F)", en: "Amount (F)"}, {fr: "Âge du chauffeur", en: "Driver age"}]
+    lignes:
+      - [S-11, C-201, "03/02", {fr: "250 000", en: "250,000"}, "34"]
+      - [S-12, C-202, "17/03", "180", "41"]
+      - [S-13, C-203, "09/05", {fr: "95 000", en: "95,000"}, "270"]
+      - [S-14, C-201, "03/02", {fr: "250 000", en: "250,000"}, "34"]
+    a_lignes: {0: [0, 0.3], 1: [0, 0.5], 2: [0, 0.7], 3: [0, 0.9]}
+    surligne:
+      - {cellule: [1, 3], couleur: alerte, a: [1, 0.2]}
+      - {cellule: [2, 4], couleur: alerte, a: [2, 0.2]}
+      - {ligne: 0, a: [3, 0.2]}
+      - {ligne: 3, a: [3, 0.2]}
+    cartouche: {fr: "Unité incohérente (180 = 180 000 F ?) · saisie impossible (270 ans) · doublon (S-14 = S-11)", en: "Inconsistent unit (180 = 180,000 F?) · impossible entry (270 years) · duplicate (S-14 = S-11)"}
+    a_cartouche: [3, 0.7]
+    voix:
+      fr: ["Dernier piège du chapitre, les erreurs de fichier. Voici quatre sinistres de taxis collectifs.",
+           "Le sinistre douze vaut cent quatre-vingts francs, alors que les autres valent des centaines de milliers. Il a sans doute été saisi en milliers de francs. C'est une unité incohérente.",
+           "Le chauffeur du sinistre treize aurait deux cent soixante-dix ans. C'est une erreur de saisie, une valeur impossible.",
+           "Et le sinistre quatorze reprend exactement le onze, même contrat, même date, même montant, même âge. C'est un doublon, le même sinistre saisi deux fois."]
+      en: ["Last trap of the chapter, file errors. Here are four shared taxi claims.",
+           "Claim twelve is worth one hundred eighty francs, while the others are worth hundreds of thousands. It was probably entered in thousands of francs. This is an inconsistent unit.",
+           "The driver in claim thirteen would be two hundred seventy years old. This is a typing error, an impossible value.",
+           "And claim fourteen repeats claim eleven exactly, same policy, same date, same amount, same age. It is a duplicate, the same claim entered twice."]
+
+  - type: calcul
+    titre: {fr: "EXEMPLE 2.4 · SUITE", en: "EXAMPLE 2.4 · CONTINUED"}
+    lignes:
+      - {tex: {fr: '\mathrm{brut}:\ \dfrac{250\,000+180+95\,000+250\,000}{4}=\dfrac{595\,180}{4}=148\,795', en: '\mathrm{raw}:\ \dfrac{250{,}000+180+95{,}000+250{,}000}{4}=\dfrac{595{,}180}{4}=148{,}795'}, a: [0, 0.3], largeur: 1300}
+      - {tex: {fr: '\mathrm{nettoy\acute e}:\ \dfrac{250\,000+180\,000+95\,000}{3}=\dfrac{525\,000}{3}', en: '\mathrm{cleaned}:\ \dfrac{250{,}000+180{,}000+95{,}000}{3}=\dfrac{525{,}000}{3}'}, a: [1, 0.3], largeur: 1300}
+    resultat: {tex: {fr: '=175\,000\ \mathrm{F}', en: '=175{,}000\ \mathrm{F}'}, a: [2, 0.2]}
+    voix:
+      fr: ["Sur le fichier brut, le montant moyen vaut deux cent cinquante mille plus cent quatre-vingts plus quatre-vingt-quinze mille plus deux cent cinquante mille, soit cinq cent quatre-vingt-quinze mille cent quatre-vingts, divisé par quatre. Cela fait cent quarante-huit mille sept cent quatre-vingt-quinze francs.",
+           "On nettoie. On supprime le doublon, et on corrige cent quatre-vingts en cent quatre-vingt mille, après vérification au dossier. Il reste trois sinistres, qui totalisent cinq cent vingt-cinq mille francs.",
+           "Cinq cent vingt-cinq mille divisé par trois égale cent soixante-quinze mille francs. Deux erreurs de fichier changeaient la moyenne de plus de vingt-six mille francs."]
+      en: ["On the raw file, the mean amount is two hundred fifty thousand plus one hundred eighty plus ninety-five thousand plus two hundred fifty thousand, which is five hundred ninety-five thousand one hundred eighty, divided by four. That makes one hundred forty-eight thousand seven hundred ninety-five francs.",
+           "We clean the file. We delete the duplicate, and we correct one hundred eighty to one hundred eighty thousand, after checking the claim record. Three claims remain, totalling five hundred twenty-five thousand francs.",
+           "Five hundred twenty-five thousand divided by three equals one hundred seventy-five thousand francs. Two file errors shifted the mean by more than twenty-six thousand francs."]
+
+  - type: erreur
+    bulle: {fr: "400 réponses, moyenne 4,2 : nos clients sont ravis !", en: "400 answers, mean 4.2: our customers are delighted!"}
+    faux: {fr: '\bar x=4{,}2\ \mathrm{pour\ les\ 1\,000\ clients}', en: '\bar x=4.2\ \mathrm{for\ all\ 1{,}000\ customers}'}
+    explication: {fr: '\mathrm{taux\ de\ r\acute eponse}:\ 0{,}6\ \mathrm{contre}\ 0{,}2', en: '\mathrm{response\ rates}:\ 0.6\ \mathrm{versus}\ 0.2'}
+    cartouche: {fr: "Les mécontents répondent moins : la non-réponse n'est pas due au hasard.", en: "Unhappy customers answer less: non-response is not random."}
+    correction: {fr: '\mathrm{plut\hat ot}\ 3{,}8', en: '\mathrm{more\ like}\ 3.8'}
+    voix:
+      fr: ["Erreur fréquente, ignorer les non-réponses et appliquer la moyenne des répondants à tout le monde.",
+           "Quand la non-réponse dépend de ce que l'on mesure, les répondants ne représentent pas les autres. Ici, la satisfaction est surestimée, plutôt trois virgule huit que quatre virgule deux."]
+      en: ["A common mistake is ignoring non-response and applying the respondents' mean to everyone.",
+           "When non-response depends on what we measure, respondents do not represent the others. Here satisfaction is overestimated, more like three point eight than four point two."]
+
+  - type: erreur
+    titre: {fr: "ERREUR FRÉQUENTE N° 2", en: "COMMON MISTAKE #2"}
+    bulle: {fr: "Les vols ont été multipliés par 2,4 !", en: "Thefts multiplied by 2.4!"}
+    faux: {fr: '\dfrac{310}{130}\approx 2{,}38\ \Rightarrow\ \mathrm{vols\ \times 2{,}4}', en: '\dfrac{310}{130}\approx 2.38\ \Rightarrow\ \mathrm{thefts\ \times 2.4}'}
+    explication: {fr: '\mathrm{agence}\ \rightarrow\ \mathrm{appli\ en\ 2024}', en: '\mathrm{branch}\ \rightarrow\ \mathrm{app\ in\ 2024}'}
+    cartouche: {fr: "On ne compare pas une série avant et après un changement de méthode.", en: "Never compare a series before and after a change of method."}
+    correction: {fr: '\mathrm{m\hat eme\ m\acute ethode}:\ \approx 1{,}03', en: '\mathrm{same\ method}:\ \approx 1.03'}
+    voix:
+      fr: ["Autre piège, comparer une série avant et après un changement de méthode.",
+           "Le saut de deux mille vingt-quatre vient de la nouvelle façon de déclarer, pas des vols. Il faut toujours chercher la rupture, puis comparer à méthode égale."]
+      en: ["Another trap is comparing a series before and after a change of method.",
+           "The jump in twenty twenty-four comes from the new way of reporting, not from thefts. Always look for the break, then compare with the same method."]
+
+  - type: exercice
+    sous_titre: {fr: "exercice 2.1 · application", en: "exercise 2.1 · direct application"}
+    pause: 5
+    enonce:
+      fr: "Un questionnaire sur la qualité de l'accueil est envoyé à 600 clients ; 150 répondent.\nTaux de réponse ? Qui risque de ne pas répondre ?"
+      en: "A survey on how well customers were welcomed is sent to 600 customers; 150 answer.\nResponse rate? Who is likely not to answer?"
+    lignes:
+      - {tex: {fr: '\dfrac{150}{600}=\dfrac{1}{4}=0{,}25', en: '\dfrac{150}{600}=\dfrac{1}{4}=0.25'}, a: [1, 0.2]}
+    resultat: {tex: {fr: '\mathrm{les\ m\acute econtents\ ?}', en: '\mathrm{unhappy\ ones?}'}}
+    voix:
+      fr: ["À toi de jouer ! Un questionnaire sur l'accueil est envoyé à six cents clients, et cent cinquante répondent. Calcule le taux de réponse, et dis qui risque de ne pas répondre. Mets la vidéo sur pause.",
+           "Cent cinquante divisé par six cents égale un quart, soit zéro virgule vingt-cinq. Trois clients sur quatre n'ont pas répondu.",
+           "Ceux qui ont été mal accueillis risquent de ne pas répondre du tout, ou au contraire de répondre plus. Dans les deux cas, la non-réponse peut dépendre de ce que l'on mesure. Avant de conclure, on compare les répondants aux autres."]
+      en: ["Your turn! A survey on how customers were welcomed is sent to six hundred customers, and one hundred fifty answer. Compute the response rate, and say who is likely not to answer. Pause the video.",
+           "One hundred fifty divided by six hundred equals one quarter, zero point two five. Three customers out of four did not answer.",
+           "Those who were badly welcomed may not answer at all, or on the contrary answer more. Either way, non-response may depend on what we measure. Before concluding, we compare respondents with the others."]
+
+  - type: qcm
+    sous_titre: {fr: "exercice 2.2 · intermédiaire", en: "exercise 2.2 · intermediate"}
+    pause: 6
+    enonce:
+      fr: "En 2025, Actu-Basics Assurance compte comme « client actif » tout client avec un contrat ouvert, au lieu d'un contrat payé dans l'année. Les clients actifs passent de 8 000 à 9 500. Que conclure ?"
+      en: "In 2025, Actu-Basics Insurance counts as an \"active customer\" anyone with an open policy, instead of a policy paid during the year. Active customers go from 8,000 to 9,500. What can we conclude?"
+    choix:
+      - {fr: "La société a gagné 1 500 clients.", en: "The company gained 1,500 customers."}
+      - {fr: "Rupture de définition : on ne peut pas comparer directement.", en: "Definition break: we cannot compare directly."}
+      - {fr: "Les 1 500 de plus sont des doublons.", en: "The extra 1,500 are duplicates."}
+      - {fr: "C'est une non-réponse.", en: "It is non-response."}
+    bonne: 1
+    barrer: [{choix: 0, a: [1, 0.3]}, {choix: 2, a: [1, 0.6]}, {choix: 3, a: [1, 0.8]}]
+    a_bonne: [2, 0.2]
+    voix:
+      fr: ["Exercice intermédiaire. En deux mille vingt-cinq, la définition du client actif change, et leur nombre passe de huit mille à neuf mille cinq cents. Que conclure ? Mets la vidéo sur pause.",
+           "Un client avec un contrat ouvert mais impayé comptait zéro avant, et compte un maintenant. Ce ne sont ni des doublons, ni des non-réponses.",
+           "La bonne réponse est B. C'est une rupture de définition. Pour comparer, il faut recompter deux mille vingt-quatre avec la nouvelle définition, ou deux mille vingt-cinq avec l'ancienne."]
+      en: ["Intermediate exercise. In twenty twenty-five, the definition of an active customer changes, and their number goes from eight thousand to nine thousand five hundred. What can we conclude? Pause the video.",
+           "A customer with an open but unpaid policy counted as zero before, and counts as one now. These are neither duplicates nor non-responses.",
+           "The right answer is B. It is a definition break. To compare, recount twenty twenty-four with the new definition, or twenty twenty-five with the old one."]
+
+  - type: exercice
+    sous_titre: {fr: "exercice 2.3 · type examen", en: "exercise 2.3 · exam style"}
+    pause: 7
+    enonce:
+      fr: "800 questionnaires : agence Nord 400 envoyés, 240 réponses, note moyenne 4 ; agence Sud 400 envoyés, 80 réponses, note moyenne 2.\n(a) Taux par agence ? (b) Moyenne des répondants ? (c) Moyenne si chaque agence ressemble à ses répondants ?"
+      en: "800 surveys: North branch 400 sent, 240 answers, mean score 4; South branch 400 sent, 80 answers, mean score 2.\n(a) Rate per branch? (b) Mean of respondents? (c) Mean if each branch looks like its respondents?"
+    lignes:
+      - {tex: {fr: '(a)\ \dfrac{240}{400}=0{,}6\qquad \dfrac{80}{400}=0{,}2', en: '(a)\ \dfrac{240}{400}=0.6\qquad \dfrac{80}{400}=0.2'}, a: [1, 0.2]}
+      - {tex: {fr: '(b)\ \dfrac{240\times 4+80\times 2}{320}=\dfrac{1\,120}{320}=3{,}5', en: '(b)\ \dfrac{240\times 4+80\times 2}{320}=\dfrac{1{,}120}{320}=3.5'}, a: [2, 0.2]}
+    resultat: {tex: '(c)\ \dfrac{400\times 4+400\times 2}{800}=3'}
+    voix:
+      fr: ["Exercice de type examen. Huit cents questionnaires sont répartis entre deux agences. Au Nord, quatre cents envoyés, deux cent quarante réponses, note moyenne quatre. Au Sud, quatre cents envoyés, quatre-vingts réponses, note moyenne deux. Réponds aux trois questions et mets la vidéo sur pause.",
+           "Pour la question a, deux cent quarante divisé par quatre cents donne zéro virgule six, et quatre-vingts divisé par quatre cents donne zéro virgule deux.",
+           "Pour la question b, deux cent quarante fois quatre égale neuf cent soixante, et quatre-vingts fois deux égale cent soixante. Le total, mille cent vingt, divisé par trois cent vingt répondants, donne trois virgule cinq.",
+           "Pour la question c, quatre cents fois quatre plus quatre cents fois deux égale deux mille quatre cents, divisé par huit cents, soit trois. La non-réponse, plus forte au Sud, gonflait la moyenne d'un demi-point."]
+      en: ["Exam-style exercise. Eight hundred surveys are split between two branches. In the North, four hundred sent, two hundred forty answers, mean score four. In the South, four hundred sent, eighty answers, mean score two. Answer the three questions and pause the video.",
+           "For question a, two hundred forty divided by four hundred gives zero point six, and eighty divided by four hundred gives zero point two.",
+           "For question b, two hundred forty times four equals nine hundred sixty, and eighty times two equals one hundred sixty. The total, one thousand one hundred twenty, divided by three hundred twenty respondents, gives three point five.",
+           "For question c, four hundred times four plus four hundred times two equals two thousand four hundred, divided by eight hundred, which is three. Non-response, higher in the South, inflated the mean by half a point."]
+
+  # ------------------------------------------------------------------ chapitre 3 · mesurer juste (S1.12)
+  - type: scene
+    titre: {fr: "CHAPITRE 3", en: "CHAPTER 3"}
+    sous_titre: {fr: "mesurer juste : bruit, biais, fiabilité, validité", en: "measuring well: noise, bias, reliability, validity"}
+    objets: [{nom: centre-sante, x: 1350, y: 470, hauteur: 420, a: [0, 0.2]}, {nom: pese-personne, x: 820, y: 640, hauteur: 260, a: [0, 0.6]}]
+    persos: [{nom: lina-genee, x: 330, hauteur: 520}]
+    onomatopee: {texte: {fr: "CLONK !", en: "CLONK!"}, x: 820, y: 400, a: [1, 0.1]}
+    bulles: [{texte: {fr: "62 kg ? Je pèse 60 !", en: "62 kg? I weigh 60!"}, x: 560, y: 210, largeur: 420, a: [1, 0.4], queue: [0.2, 1.2]}]
+    voix:
+      fr: ["Chapitre trois. Au centre de santé partenaire, Awa monte sur le pèse-personne pour son examen d'assurance.",
+           "Le cadran indique soixante-deux kilos, alors qu'elle en pèse soixante. Elle remonte, et il indique encore environ soixante-deux. Une mesure peut-elle être fausse de façon très régulière ?"]
+      en: ["Chapter three. At the partner health centre, Awa steps on the scale for her insurance check-up.",
+           "The dial shows sixty-two kilos, while she weighs sixty. She steps on again, and it still shows about sixty-two. Can a measurement be wrong in a very regular way?"]
+
+  - type: scene
+    titre: {fr: "DÉFINITIONS", en: "DEFINITIONS"}
+    x_liste: 600
+    liste:
+      - {texte: {fr: "Erreur de mesure : valeur mesurée − vraie valeur", en: "Measurement error: measured value − true value"}, a: [0, 0.1]}
+      - {texte: {fr: "Bruit (erreur aléatoire) : change d'une mesure à l'autre, tantôt +, tantôt −", en: "Noise (random error): changes from one measurement to the next, sometimes +, sometimes −"}, a: [1, 0.1]}
+      - {texte: {fr: "Biais (erreur systématique) : toujours dans le même sens, de la même taille", en: "Bias (systematic error): always in the same direction, with the same size"}, a: [2, 0.1]}
+      - {texte: {fr: "Fiabilité : mesurer pareil deux fois · validité : mesurer la bonne chose", en: "Reliability: measuring the same twice · validity: measuring the right thing"}, a: [3, 0.1]}
+    persos: [{nom: cubo-montre, x: 270, hauteur: 380}]
+    voix:
+      fr: ["Définitions, l'erreur de mesure est la valeur mesurée moins la vraie valeur.",
+           "Le bruit, ou erreur aléatoire, change d'une mesure à l'autre, tantôt positif, tantôt négatif.",
+           "Le biais, ou erreur systématique, va toujours dans le même sens et garde la même taille.",
+           "Un instrument est fiable s'il donne le même résultat quand on mesure deux fois la même chose. Une mesure est valide si elle mesure vraiment ce que l'on veut mesurer."]
+      en: ["Definitions, measurement error is the measured value minus the true value.",
+           "Noise, or random error, changes from one measurement to the next, sometimes positive, sometimes negative.",
+           "Bias, or systematic error, always goes in the same direction and keeps the same size.",
+           "An instrument is reliable if it gives the same result when the same thing is measured twice. A measurement is valid if it really measures what we want to measure."]
+
+  - type: definition
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "les trois morceaux d'une mesure", en: "the three pieces of a measurement"}
+    hypotheses:
+      fr: "v : vraie valeur · b : biais, le même pour toutes les mesures · e de rang i : bruit de la mesure numéro i."
+      en: "v: true value · b: bias, the same for every measurement · e with index i: noise of measurement number i."
+    formule: 'x_i=v+b+e_i'
+    lecture: {fr: "mesure = vraie valeur + biais + bruit", en: "measurement = true value + bias + noise"}
+    bulle: {fr: "Trois morceaux !", en: "Three pieces!"}
+    voix:
+      fr: ["Toute mesure se découpe en trois morceaux. La mesure numéro i, notée x i, vaut la vraie valeur v, plus le biais b, plus le bruit e i.",
+           "Le biais est le même pour toutes les mesures. Le bruit, lui, change à chaque fois."]
+      en: ["Every measurement splits into three pieces. Measurement number i, written x i, equals the true value v, plus the bias b, plus the noise e i.",
+           "The bias is the same for every measurement. The noise changes every time."]
+
+  - type: calcul
+    titre: {fr: "EXEMPLE 3.1", en: "EXAMPLE 3.1"}
+    sous_titre: {fr: "cinq pesées d'Awa (vraie masse : 60 kg)", en: "five weighings of Awa (true mass: 60 kg)"}
+    cartouche: {fr: "Mesures : 62,3 · 61,8 · 62,1 · 61,9 · 61,9 kg", en: "Measurements: 62.3 · 61.8 · 62.1 · 61.9 · 61.9 kg"}
+    lignes:
+      - {tex: {fr: '\bar x=\dfrac{62{,}3+61{,}8+62{,}1+61{,}9+61{,}9}{5}=\dfrac{310}{5}=62', en: '\bar x=\dfrac{62.3+61.8+62.1+61.9+61.9}{5}=\dfrac{310}{5}=62'}, a: [0, 0.3], largeur: 1300}
+      - {tex: 'b=62-60=2\ \mathrm{kg}', a: [1, 0.3]}
+      - {tex: {fr: 'e_i:\ +0{,}3,\ -0{,}2,\ +0{,}1,\ -0{,}1,\ -0{,}1', en: 'e_i:\ +0.3,\ -0.2,\ +0.1,\ -0.1,\ -0.1'}, a: [2, 0.3]}
+    resultat: {tex: {fr: '\mathrm{biais}=+2\ \mathrm{kg}', en: '\mathrm{bias}=+2\ \mathrm{kg}'}, a: [3, 0.2]}
+    voix:
+      fr: ["Exemple résolu. Awa se pèse cinq fois. Soixante-deux virgule trois, soixante et un virgule huit, soixante-deux virgule un, et deux fois soixante et un virgule neuf. La somme vaut trois cent dix, et trois cent dix divisé par cinq égale soixante-deux.",
+           "Le biais est l'écart entre la moyenne et la vraie valeur. Soixante-deux moins soixante égale deux kilos.",
+           "Le bruit de chaque pesée est l'écart à soixante-deux. Plus zéro virgule trois, moins zéro virgule deux, plus zéro virgule un, puis deux fois moins zéro virgule un. Leur somme fait zéro.",
+           "Ce pèse-personne est très fiable, ses mesures se ressemblent. Mais il est faux de deux kilos à chaque fois. Fiable ne veut pas dire juste."]
+      en: ["Worked example. Awa weighs herself five times. Sixty-two point three, sixty-one point eight, sixty-two point one, and twice sixty-one point nine. The sum is three hundred ten, and three hundred ten divided by five equals sixty-two.",
+           "The bias is the gap between the mean and the true value. Sixty-two minus sixty equals two kilos.",
+           "The noise of each weighing is the gap from sixty-two. Plus zero point three, minus zero point two, plus zero point one, then twice minus zero point one. They add up to zero.",
+           "This scale is very reliable, its measurements look alike. But it is two kilos off every time. Reliable does not mean right."]
+
+  - type: calcul
+    titre: {fr: "DÉMONSTRATION", en: "PROOF"}
+    sous_titre: {fr: "plus de mesures : le bruit s'efface, le biais reste", en: "more measurements: noise fades, bias stays"}
+    lignes:
+      - {tex: '\bar x=\dfrac{(v+b+e_1)+\dots+(v+b+e_n)}{n}', a: [0, 0.3]}
+      - {tex: '=\dfrac{n\,v+n\,b+(e_1+\dots+e_n)}{n}', a: [1, 0.2]}
+      - {tex: '=v+b+\dfrac{e_1+\dots+e_n}{n}', a: [2, 0.2]}
+    resultat: {tex: '\bar x\approx v+b', a: [3, 0.3]}
+    voix:
+      fr: ["Démonstration. On fait la moyenne de n mesures. Chaque mesure vaut v plus b plus son bruit.",
+           "Au numérateur, v revient n fois et b revient n fois. On obtient n fois v, plus n fois b, plus la somme des bruits.",
+           "On divise chaque morceau par n. La moyenne vaut v, plus b, plus la moyenne des bruits.",
+           "Les bruits sont tantôt positifs, tantôt négatifs, et ils se compensent de mieux en mieux quand n grandit. Leur moyenne s'approche de zéro. Mais b, lui, ne bouge pas. Plus de mesures réduisent le bruit, jamais le biais."]
+      en: ["Proof. We take the mean of n measurements. Each measurement equals v plus b plus its noise.",
+           "In the numerator, v appears n times and b appears n times. We get n times v, plus n times b, plus the sum of the noises.",
+           "We divide each piece by n. The mean equals v, plus b, plus the mean of the noises.",
+           "The noises are sometimes positive, sometimes negative, and they cancel out better and better as n grows. Their mean gets close to zero. But b does not move. More measurements reduce noise, never bias."]
+
+  - type: tri
+    titre: {fr: "EXEMPLE 3.2", en: "EXAMPLE 3.2"}
+    sous_titre: {fr: "fiable ? valide ?", en: "reliable? valid?"}
+    cases: [{fr: "Fiable et valide", en: "Reliable and valid"}, {fr: "Fiable, pas valide", en: "Reliable, not valid"}, {fr: "Pas fiable", en: "Not reliable"}]
+    cartes:
+      - {texte: {fr: "Thermomètre médical bien réglé", en: "Well-calibrated medical thermometer"}, case: 0, a: [0, 0.4]}
+      - {texte: {fr: "Pèse-personne qui ajoute 2 kg", en: "Scale that adds 2 kg"}, case: 1, a: [1, 0.2]}
+      - {texte: {fr: "Kilomètres parcourus pour mesurer la prudence", en: "Kilometres driven to measure caution"}, case: 1, a: [2, 0.2]}
+      - {texte: {fr: "Question vague : « Conduisez-vous bien ? »", en: "Vague question: \"Do you drive well?\""}, case: 2, a: [3, 0.2]}
+    perso: cubo-explique
+    voix:
+      fr: ["Exemple suivant, classons quatre mesures. Un thermomètre médical bien réglé donne la même valeur deux fois, et la bonne. Il est fiable et valide.",
+           "Le pèse-personne qui ajoute deux kilos est fiable, mais pas valide. Il mesure toujours faux de la même façon.",
+           "Compter les kilomètres de l'appli pour mesurer la prudence d'un chauffeur. Le compteur est fiable, mais les kilomètres mesurent l'activité, pas la prudence. Fiable, pas valide.",
+           "Une question vague comme conduisez-vous bien donne des réponses qui changent d'un jour à l'autre pour la même personne. Elle n'est pas fiable."]
+      en: ["Next example, let's classify four measurements. A well-calibrated medical thermometer gives the same value twice, and the right one. It is reliable and valid.",
+           "The scale that adds two kilos is reliable, but not valid. It is always wrong in the same way.",
+           "Counting app kilometres to measure how careful a driver is. The counter is reliable, but kilometres measure activity, not caution. Reliable, not valid.",
+           "A vague question like do you drive well gives answers that change from one day to the next for the same person. It is not reliable."]
+
+  - type: tableau
+    titre: {fr: "EXEMPLE 3.3", en: "EXAMPLE 3.3"}
+    sous_titre: {fr: "les vitesses mesurées par l'appli (km/h)", en: "speeds measured by the app (km/h)"}
+    colonnes: [{fr: Trajet, en: Trip}, {fr: "Vraie vitesse", en: "True speed"}, {fr: "Mesure GPS", en: "GPS reading"}, {fr: "Erreur", en: "Error"}]
+    lignes:
+      - ["1", "40", {fr: "36,5", en: "36.5"}, {fr: "−3,5", en: "−3.5"}]
+      - ["2", "44", {fr: "41,5", en: "41.5"}, {fr: "−2,5", en: "−2.5"}]
+      - ["3", "36", {fr: "32,5", en: "32.5"}, {fr: "−3,5", en: "−3.5"}]
+      - ["4", "40", {fr: "37,5", en: "37.5"}, {fr: "−2,5", en: "−2.5"}]
+    a_lignes: {0: [0, 0.4], 1: [0, 0.55], 2: [0, 0.7], 3: [0, 0.85]}
+    surligne: [{colonne: 3, couleur: alerte, a: [1, 0.2]}]
+    somme: {colonne: 2, tex: {fr: '\dfrac{148}{4}=37\ \ \mathrm{contre}\ \ \dfrac{160}{4}=40', en: '\dfrac{148}{4}=37\ \ \mathrm{versus}\ \ \dfrac{160}{4}=40'}, a: [2, 0.2]}
+    voix:
+      fr: ["Dernier exemple. Le système de positionnement du téléphone, affiché ici GPS, mesure la vitesse des taxis en ville. On connaît la vraie vitesse de quatre trajets d'essai.",
+           "Toutes les erreurs sont négatives. Moins trois virgule cinq, moins deux virgule cinq, moins trois virgule cinq, moins deux virgule cinq. Le téléphone sous-estime toujours la vitesse.",
+           "La moyenne mesurée vaut cent quarante-huit divisé par quatre, soit trente-sept. La vraie moyenne vaut cent soixante divisé par quatre, soit quarante. Le biais vaut moins trois kilomètres à l'heure, et le bruit, plus ou moins un demi.",
+           "L'appli a enregistré deux millions de trajets. Leur moyenne sera très stable, très proche de trente-sept. Mais toujours trois kilomètres à l'heure trop bas. Deux millions de trajets effacent le bruit, pas le biais."]
+      en: ["Last example. The phone's positioning system, shown here as GPS, measures the speed of taxis in town. We know the true speed of four test trips.",
+           "All the errors are negative. Minus three point five, minus two point five, minus three point five, minus two point five. The phone always underestimates speed.",
+           "The measured mean is one hundred forty-eight divided by four, which is thirty-seven. The true mean is one hundred sixty divided by four, which is forty. The bias is minus three kilometres per hour, and the noise, plus or minus a half.",
+           "The app has recorded two million trips. Their mean will be very stable, very close to thirty-seven. But always three kilometres per hour too low. Two million trips wipe out the noise, not the bias."]
+
+  - type: erreur
+    bulle: {fr: "2 millions de trajets : la moyenne est exacte !", en: "2 million trips: the mean is exact!"}
+    faux: {fr: 'n=2\,000\,000\ \Rightarrow\ \bar x\ \mathrm{exacte}', en: 'n=2{,}000{,}000\ \Rightarrow\ \bar x\ \mathrm{exact}'}
+    explication: {fr: '\bar x\approx v+b=40-3=37', en: '\bar x\approx v+b=40-3=37'}
+    cartouche: {fr: "Plus de données réduit le bruit, jamais le biais.", en: "More data reduces noise, never bias."}
+    correction: {fr: '\mathrm{corriger\ le\ biais\ :\ \acute etalonner}', en: '\mathrm{fix\ the\ bias:\ calibrate}'}
+    voix:
+      fr: ["Erreur fréquente, croire qu'un très grand échantillon corrige tout.",
+           "La moyenne de deux millions de mesures s'approche de la vraie valeur plus le biais, ici trente-sept au lieu de quarante. Pour corriger un biais, il faut étalonner l'instrument, c'est-à-dire le comparer à des valeurs connues, pas ajouter des données."]
+      en: ["A common mistake is believing that a huge sample fixes everything.",
+           "The mean of two million measurements gets close to the true value plus the bias, here thirty-seven instead of forty. To fix a bias, you must calibrate the instrument, that is, compare it with known values, not add more data."]
+
+  - type: erreur
+    titre: {fr: "ERREUR FRÉQUENTE N° 2", en: "COMMON MISTAKE #2"}
+    bulle: {fr: "Il donne toujours 62 : il est juste !", en: "It always says 62: it is right!"}
+    faux: {fr: '\mathrm{mesures\ proches}\ \Rightarrow\ \mathrm{mesure\ juste}', en: '\mathrm{close\ readings}\ \Rightarrow\ \mathrm{right\ reading}'}
+    explication: {fr: '\mathrm{fiable}\neq\mathrm{valide}', en: '\mathrm{reliable}\neq\mathrm{valid}'}
+    cartouche: {fr: "Précision : les mesures se ressemblent · exactitude : elles visent la vraie valeur.", en: "Precision: readings look alike · accuracy: they aim at the true value."}
+    correction: {fr: '62\ \mathrm{kg}\ \mathrm{au\ lieu\ de}\ 60\ \mathrm{kg}', en: '62\ \mathrm{kg}\ \mathrm{instead\ of}\ 60\ \mathrm{kg}'}
+    voix:
+      fr: ["Autre piège, confondre précision et exactitude.",
+           "Des mesures très proches les unes des autres sont précises, donc fiables. Elles ne sont exactes que si elles visent la vraie valeur. Le pèse-personne d'Awa est précis et faux."]
+      en: ["Another trap is confusing precision with accuracy.",
+           "Readings very close to each other are precise, so reliable. They are accurate only if they aim at the true value. Awa's scale is precise and wrong."]
+
+  - type: exercice
+    sous_titre: {fr: "exercice 3.1 · application", en: "exercise 3.1 · direct application"}
+    pause: 5
+    enonce:
+      fr: "Un sac de 50 kg exactement est pesé 4 fois : 51,4 · 51,7 · 51,5 · 51,4 kg.\nMoyenne ? Biais ? Bruit de chaque pesée ?"
+      en: "A bag of exactly 50 kg is weighed 4 times: 51.4 · 51.7 · 51.5 · 51.4 kg.\nMean? Bias? Noise of each weighing?"
+    lignes:
+      - {tex: {fr: '\bar x=\dfrac{51{,}4+51{,}7+51{,}5+51{,}4}{4}=\dfrac{206}{4}=51{,}5', en: '\bar x=\dfrac{51.4+51.7+51.5+51.4}{4}=\dfrac{206}{4}=51.5'}, a: [1, 0.2], largeur: 1300}
+      - {tex: {fr: 'b=51{,}5-50=1{,}5\qquad e_i:\ -0{,}1,\ +0{,}2,\ 0,\ -0{,}1', en: 'b=51.5-50=1.5\qquad e_i:\ -0.1,\ +0.2,\ 0,\ -0.1'}, a: [2, 0.2]}
+    resultat: {tex: {fr: '\mathrm{biais}=+1{,}5\ \mathrm{kg}', en: '\mathrm{bias}=+1.5\ \mathrm{kg}'}}
+    voix:
+      fr: ["À toi de jouer ! Un sac de cinquante kilos exactement est pesé quatre fois. Cinquante et un virgule quatre, cinquante et un virgule sept, cinquante et un virgule cinq et cinquante et un virgule quatre. Calcule la moyenne, le biais et le bruit de chaque pesée. Mets la vidéo sur pause.",
+           "La somme vaut deux cent six, et deux cent six divisé par quatre égale cinquante et un virgule cinq.",
+           "Le biais vaut cinquante et un virgule cinq moins cinquante, soit un virgule cinq kilo. Les bruits sont les écarts à cinquante et un virgule cinq. Moins zéro virgule un, plus zéro virgule deux, zéro, et moins zéro virgule un. Leur somme fait zéro."]
+      en: ["Your turn! A bag of exactly fifty kilos is weighed four times. Fifty-one point four, fifty-one point seven, fifty-one point five and fifty-one point four. Compute the mean, the bias and the noise of each weighing. Pause the video.",
+           "The sum is two hundred six, and two hundred six divided by four equals fifty-one point five.",
+           "The bias is fifty-one point five minus fifty, which is one point five kilos. The noises are the gaps from fifty-one point five. Minus zero point one, plus zero point two, zero, and minus zero point one. They add up to zero."]
+
+  - type: qcm
+    sous_titre: {fr: "exercice 3.2 · intermédiaire", en: "exercise 3.2 · intermediate"}
+    pause: 6
+    enonce:
+      fr: "Pour mesurer le risque d'un chauffeur, on utilise le nombre de freinages brusques détectés par l'appli. Un même trajet, refait 3 fois, donne 4, 4 et 5 freinages. Que dire ?"
+      en: "To measure a driver's risk, we use the number of hard braking events detected by the app. The same trip, repeated 3 times, gives 4, 4 and 5 events. What can we say?"
+    choix:
+      - {fr: "Mesure ni fiable ni valide.", en: "Neither reliable nor valid."}
+      - {fr: "Plutôt fiable ; sa validité reste à vérifier contre les accidents.", en: "Fairly reliable; its validity must be checked against accidents."}
+      - {fr: "Fiable, donc forcément valide.", en: "Reliable, so necessarily valid."}
+      - {fr: "Valide, mais pas fiable.", en: "Valid, but not reliable."}
+    bonne: 1
+    barrer: [{choix: 0, a: [1, 0.3]}, {choix: 3, a: [1, 0.6]}, {choix: 2, a: [2, 0.3]}]
+    a_bonne: [2, 0.7]
+    voix:
+      fr: ["Exercice intermédiaire. On mesure le risque d'un chauffeur par ses freinages brusques. Le même trajet, refait trois fois, donne quatre, quatre et cinq. Que dire de cette mesure ? Mets la vidéo sur pause.",
+           "Quatre, quatre, cinq, les résultats sont proches. La mesure est plutôt fiable, ce qui écarte A et D.",
+           "Mais fiable ne veut pas dire valide. Pour savoir si les freinages mesurent bien le risque, il faut vérifier que les chauffeurs qui freinent fort ont réellement plus d'accidents. La bonne réponse est B."]
+      en: ["Intermediate exercise. A driver's risk is measured by hard braking events. The same trip, repeated three times, gives four, four and five. What can we say about this measurement? Pause the video.",
+           "Four, four, five, the results are close. The measurement is fairly reliable, which rules out A and D.",
+           "But reliable does not mean valid. To know whether braking events really measure risk, we must check that drivers who brake hard actually have more accidents. The right answer is B."]
+
+  - type: qcm
+    sous_titre: {fr: "exercice 3.3 · type examen", en: "exercise 3.3 · exam style"}
+    pause: 7
+    enonce:
+      fr: "Une enquête en ligne reçoit 2 millions de réponses. Sa moyenne change à peine d'un jour à l'autre. Pourquoi peut-elle quand même être fausse ?"
+      en: "An online survey gets 2 million answers. Its mean barely changes from one day to the next. Why can it still be wrong?"
+    choix:
+      - {fr: "Elle ne peut pas l'être : 2 millions, c'est énorme.", en: "It cannot be: 2 million is huge."}
+      - {fr: "La stabilité montre que le bruit est faible, pas que le biais est nul.", en: "Stability shows that noise is small, not that bias is zero."}
+      - {fr: "Le bruit augmente avec le nombre de réponses.", en: "Noise grows with the number of answers."}
+      - {fr: "Une moyenne stable est forcément exacte.", en: "A stable mean is always accurate."}
+    bonne: 1
+    barrer: [{choix: 0, a: [1, 0.2]}, {choix: 2, a: [1, 0.5]}, {choix: 3, a: [1, 0.8]}]
+    a_bonne: [2, 0.2]
+    voix:
+      fr: ["Exercice de type examen. Une enquête en ligne reçoit deux millions de réponses, et sa moyenne bouge à peine d'un jour à l'autre. Pourquoi peut-elle être fausse ? Mets la vidéo sur pause.",
+           "Une moyenne stable veut dire que le bruit est faible. La démonstration l'a montré, la moyenne s'approche de v plus b, pas de v. Le bruit, lui, diminue avec le nombre de réponses.",
+           "La bonne réponse est B. Si ceux qui répondent en ligne diffèrent de la population, c'est le biais de sélection de la vidéo deux. Le biais reste entier, quelle que soit la taille de l'enquête."]
+      en: ["Exam-style exercise. An online survey gets two million answers, and its mean barely moves from one day to the next. Why can it be wrong? Pause the video.",
+           "A stable mean means that the noise is small. The proof showed it, the mean gets close to v plus b, not to v. Noise, for its part, shrinks with the number of answers.",
+           "The right answer is B. If people who answer online differ from the population, this is the selection bias from video two. The bias stays whole, however large the survey."]
+
+  # ------------------------------------------------------------------ synthèse et clôture
+  - type: calcul
+    titre: {fr: "LE VERDICT", en: "THE VERDICT"}
+    sous_titre: {fr: "essai randomisé, 100 chauffeurs, 50 et 50", en: "randomised trial, 100 drivers, 50 and 50"}
+    cartouche: {fr: "Caractéristiques initiales : 26 et 24 conducteurs de nuit · groupes comparables", en: "Baseline: 26 and 24 night drivers · comparable groups"}
+    lignes:
+      - {tex: {fr: '\mathrm{appli}:\ \dfrac{15}{50}=0{,}3\qquad \mathrm{t\acute emoins}:\ \dfrac{18}{50}=0{,}36', en: '\mathrm{app}:\ \dfrac{15}{50}=0.3\qquad \mathrm{controls}:\ \dfrac{18}{50}=0.36'}, a: [1, 0.2], largeur: 1300}
+      - {tex: {fr: '0{,}36-0{,}3=0{,}06\quad (\mathrm{observ\acute e}:\ 0{,}24)', en: '0.36-0.3=0.06\quad (\mathrm{observed}:\ 0.24)'}, a: [2, 0.2]}
+    resultat: {tex: {fr: '\mathrm{effet\ 4\ fois\ plus\ petit}', en: '\mathrm{effect\ 4\ times\ smaller}'}, a: [3, 0.2]}
+    verification:
+      a: [4, 0.0]
+      bulle: {fr: "Un vrai effet, mais petit !", en: "A real effect, but small!"}
+    voix:
+      fr: ["Retour à l'appli. John a lancé un vrai essai randomisé, cent nouveaux chauffeurs, cinquante tirés au sort pour l'appli. Le tableau initial est bon, vingt-six et vingt-quatre conducteurs de nuit.",
+           "Après un an, quinze accidents avec l'appli, soit zéro virgule trois. Dix-huit chez les témoins, soit zéro virgule trente-six.",
+           "L'écart vaut zéro virgule trente-six moins zéro virgule trois, soit zéro virgule zéro six. L'étude observationnelle annonçait zéro virgule vingt-quatre.",
+           "L'effet de l'appli existe peut-être, mais il est quatre fois plus petit que ce que laissait croire la simple observation.",
+           "Lina sourit. Avec un essai plus grand, on saura si cet écart tient. En attendant, l'entreprise fictive ne promettra pas de miracle à ses clients."]
+      en: ["Back to the app. John ran a real randomised trial, one hundred new drivers, fifty drawn at random for the app. The baseline table is fine, twenty-six and twenty-four night drivers.",
+           "After one year, fifteen accidents with the app, which is zero point three. Eighteen among the controls, which is zero point three six.",
+           "The gap is zero point three six minus zero point three, which is zero point zero six. The observational study suggested zero point two four.",
+           "The app may well have an effect, but it is four times smaller than plain observation suggested.",
+           "Lina smiles. A larger trial will tell whether this gap holds. Meanwhile, the fictional company will not promise its customers a miracle."]
+
+  - type: qcm
+    sous_titre: {fr: "synthèse · type examen", en: "synthesis · exam style"}
+    pause: 7
+    enonce:
+      fr: "Une étude compare 5 000 clients qui ont choisi l'option « prévention » et 5 000 autres. Les premiers ont 30 % de sinistres en moins ; 35 % des questionnaires sont revenus ; la méthode de comptage a changé en cours d'étude. Quelle affirmation est correcte ?"
+      en: "A study compares 5,000 customers who chose the \"prevention\" option with 5,000 others. The first group has 30% fewer claims; 35% of surveys came back; the counting method changed during the study. Which statement is correct?"
+    choix:
+      - {fr: "L'option prévention réduit les sinistres de 30 %.", en: "The prevention option cuts claims by 30%."}
+      - {fr: "Avec 10 000 clients, aucun biais n'est possible.", en: "With 10,000 customers, no bias is possible."}
+      - {fr: "On ne peut conclure à une cause : groupes choisis, non-réponse, rupture.", en: "No cause can be concluded: self-chosen groups, non-response, a break."}
+      - {fr: "Il suffit de supprimer les non-répondants.", en: "Just delete the non-respondents."}
+    bonne: 2
+    barrer: [{choix: 0, a: [1, 0.3]}, {choix: 1, a: [2, 0.3]}, {choix: 3, a: [3, 0.3]}]
+    a_bonne: [4, 0.2]
+    voix:
+      fr: ["Exercice de synthèse, dans le style des examens d'actuariat. Lis les quatre affirmations et choisis la bonne. Mets la vidéo sur pause.",
+           "La réponse A est fausse. Les clients ont choisi leur option, c'est une étude observationnelle, et un facteur de confusion peut expliquer l'écart.",
+           "La réponse B est fausse. La taille réduit le bruit, pas le biais.",
+           "La réponse D est fausse. Supprimer les non-répondants revient à ignorer la non-réponse, qui n'est peut-être pas due au hasard.",
+           "La bonne réponse est C. Groupes choisis, non-réponse et rupture de méthode, trois raisons de ne pas conclure à une cause."]
+      en: ["Synthesis exercise, in the style of actuarial exams. Read the four statements and pick the correct one. Pause the video.",
+           "Answer A is false. Customers chose their option, so it is an observational study, and a confounding factor can explain the gap.",
+           "Answer B is false. Size reduces noise, not bias.",
+           "Answer D is false. Deleting non-respondents means ignoring non-response, which may not be random.",
+           "The right answer is C. Self-chosen groups, non-response and a change of method, three reasons not to conclude there is a cause."]
+
+  - type: scene
+    titre: {fr: "RÉSUMÉ", en: "SUMMARY"}
+    x_liste: 560
+    liste:
+      - {texte: {fr: "Observer ne prouve pas une cause (facteur de confusion) · le tirage au sort, si, après vérification des caractéristiques initiales", en: "Observing does not prove a cause (confounding) · random assignment does, after checking the baseline"}, a: [0, 0.1]}
+      - {texte: {fr: "Non-réponse liée à la variable, rupture de série, doublons, unités, saisies impossibles : à chercher avant de calculer", en: "Non-response linked to the variable, series breaks, duplicates, units, impossible entries: look for them before computing"}, a: [1, 0.1]}
+      - {texte: {fr: "Mesure = vraie valeur + biais + bruit · plus de données réduit le bruit, jamais le biais", en: "Measurement = true value + bias + noise · more data reduces noise, never bias"}, a: [2, 0.1]}
+    persos: [{nom: cubo-victoire, x: 280, hauteur: 360}]
+    voix:
+      fr: ["Résumé, une étude observationnelle ne prouve pas une cause, à cause des facteurs de confusion. Un essai randomisé le peut, après vérification du tableau des caractéristiques initiales.",
+           "Avant de calculer, on cherche la non-réponse liée à la variable, les ruptures de série, les doublons, les unités incohérentes et les saisies impossibles.",
+           "Enfin, une mesure vaut la vraie valeur plus un biais plus un bruit. Plus de données réduisent le bruit, jamais le biais."]
+      en: ["Summary, an observational study does not prove a cause, because of confounding factors. A randomised trial can, after checking the baseline characteristics table.",
+           "Before computing, look for non-response linked to the variable, series breaks, duplicates, inconsistent units and impossible entries.",
+           "Finally, a measurement equals the true value plus a bias plus a noise. More data reduces noise, never bias."]
+
+  - type: retenir
+    formule: {fr: '\bar x\approx v+b', en: '\bar x\approx v+b'}
+    phrase:
+      fr: "Avant de croire un chiffre : qui a choisi les groupes, qui manque, et l'instrument est-il juste ?"
+      en: "Before trusting a number: who chose the groups, who is missing, and is the instrument right?"
+    bulle: {fr: "Ta réponse en commentaire !", en: "Your answer in the comments!"}
+    suite: {fr: "Vidéo 4 : Outils de calcul 1 : fractions, règle de trois, puissances de 10 et notation Σ", en: "Video 4: Math tools 1: fractions, proportions, powers of 10 and Σ notation"}
+    voix:
+      fr: ["À retenir, avant de croire un chiffre, demande qui a choisi les groupes, qui manque dans les données, et si l'instrument mesure juste.",
+           "Et toi, voici ta question. Quel chiffre lu récemment cachait peut-être un facteur de confusion ? Réponds en commentaire ! Si cet épisode t'a aidé, clique sur j'aime, partage la vidéo et abonne-toi pour suivre le parcours statistique.",
+           "Merci d'avoir suivi cet épisode, et bravo d'être allé jusqu'au bout ! Dans la prochaine vidéo, on passera aux outils de calcul, avec les fractions, la règle de trois, les puissances de dix et le symbole somme. À très bientôt !"]
+      en: ["Key takeaway, before trusting a number, ask who chose the groups, who is missing from the data, and whether the instrument measures right.",
+           "Now here is your question. What number you read recently might have hidden a confounding factor? Answer in the comments! If this episode helped you, like the video, share it and subscribe to follow the statistics path.",
+           "Thanks for watching this episode, and well done for making it to the end! In the next video, we move on to calculation tools, with fractions, the rule of three, powers of ten and the summation sign. See you very soon!"]
+
+verifier:
+  - {expression: "9 / 50", attendu: 0.18, tolerance: 0.000001, libelle: "Ex. 1.1 : fréquence avec appli"}
+  - {expression: "21 / 50", attendu: 0.42, tolerance: 0.000001, libelle: "Ex. 1.1 : fréquence sans appli"}
+  - {expression: "0.42 / 0.18", attendu: 2.33, tolerance: 0.005, libelle: "Ex. 1.1 : rapport ≈ 2,3"}
+  - {expression: "0.42 - 0.18", attendu: 0.24, tolerance: 0.000001, libelle: "Ex. 1.1 : écart"}
+  - {expression: "5 / 10", attendu: 0.5, libelle: "Ex. 1.2 : nuit avec appli"}
+  - {expression: "20 / 40", attendu: 0.5, libelle: "Ex. 1.2 : nuit sans appli"}
+  - {expression: "4 / 40", attendu: 0.1, tolerance: 0.000001, libelle: "Ex. 1.2 : jour avec appli"}
+  - {expression: "1 / 10", attendu: 0.1, tolerance: 0.000001, libelle: "Ex. 1.2 : jour sans appli"}
+  - {expression: "5 + 4", attendu: 9, libelle: "Ex. 1.2 : accidents avec appli"}
+  - {expression: "20 + 1", attendu: 21, libelle: "Ex. 1.2 : accidents sans appli"}
+  - {expression: "(28 + 35 + 41 + 46) / 4", attendu: 37.5, libelle: "Ex. 1.3 : âge moyen appli"}
+  - {expression: "(33 + 29 + 52 + 38) / 4", attendu: 38, libelle: "Ex. 1.3 : âge moyen témoins"}
+  - {expression: "6 / 30", attendu: 0.2, tolerance: 0.000001, libelle: "Exercice 1.3 a"}
+  - {expression: "9 / 30", attendu: 0.3, tolerance: 0.000001, libelle: "Exercice 1.3 a"}
+  - {expression: "400 / 1000", attendu: 0.4, tolerance: 0.000001, libelle: "Ex. 2.1 : taux de réponse"}
+  - {expression: "300 / 500", attendu: 0.6, tolerance: 0.000001, libelle: "Ex. 2.2 : taux rapides"}
+  - {expression: "100 / 500", attendu: 0.2, tolerance: 0.000001, libelle: "Ex. 2.2 : taux lents"}
+  - {expression: "(300 * 4.6 + 100 * 3) / 400", attendu: 4.2, tolerance: 0.000001, libelle: "Ex. 2.2 : moyenne des répondants"}
+  - {expression: "(500 * 4.6 + 500 * 3) / 1000", attendu: 3.8, tolerance: 0.000001, libelle: "Ex. 2.2 : moyenne par groupe"}
+  - {expression: "310 / 130", attendu: 2.38, tolerance: 0.005, libelle: "Ex. 2.3 : rapport à travers la rupture"}
+  - {expression: "130 / 125", attendu: 1.04, tolerance: 0.000001, libelle: "Ex. 2.3 : même méthode avant"}
+  - {expression: "320 / 310", attendu: 1.03, tolerance: 0.005, libelle: "Ex. 2.3 : même méthode après"}
+  - {expression: "(250000 + 180 + 95000 + 250000) / 4", attendu: 148795, libelle: "Ex. 2.4 : moyenne brute"}
+  - {expression: "(250000 + 180000 + 95000) / 3", attendu: 175000, libelle: "Ex. 2.4 : moyenne nettoyée"}
+  - {expression: "175000 - 148795", attendu: 26205, libelle: "Ex. 2.4 : écart de plus de 26 000 F"}
+  - {expression: "150 / 600", attendu: 0.25, libelle: "Exercice 2.1"}
+  - {expression: "240 / 400", attendu: 0.6, tolerance: 0.000001, libelle: "Exercice 2.3 a Nord"}
+  - {expression: "80 / 400", attendu: 0.2, tolerance: 0.000001, libelle: "Exercice 2.3 a Sud"}
+  - {expression: "(240 * 4 + 80 * 2) / 320", attendu: 3.5, libelle: "Exercice 2.3 b"}
+  - {expression: "(400 * 4 + 400 * 2) / 800", attendu: 3, libelle: "Exercice 2.3 c"}
+  - {expression: "(62.3 + 61.8 + 62.1 + 61.9 + 61.9) / 5", attendu: 62, tolerance: 0.000001, libelle: "Ex. 3.1 : moyenne des pesées"}
+  - {expression: "62 - 60", attendu: 2, libelle: "Ex. 3.1 : biais"}
+  - {expression: "0.3 - 0.2 + 0.1 - 0.1 - 0.1", attendu: 0, tolerance: 0.000001, libelle: "Ex. 3.1 : somme des bruits"}
+  - {expression: "(36.5 + 41.5 + 32.5 + 37.5) / 4", attendu: 37, tolerance: 0.000001, libelle: "Ex. 3.3 : moyenne mesurée"}
+  - {expression: "(40 + 44 + 36 + 40) / 4", attendu: 40, libelle: "Ex. 3.3 : vraie moyenne"}
+  - {expression: "(51.4 + 51.7 + 51.5 + 51.4) / 4", attendu: 51.5, tolerance: 0.000001, libelle: "Exercice 3.1 : moyenne"}
+  - {expression: "51.5 - 50", attendu: 1.5, tolerance: 0.000001, libelle: "Exercice 3.1 : biais"}
+  - {expression: "15 / 50", attendu: 0.3, tolerance: 0.000001, libelle: "Verdict : appli"}
+  - {expression: "18 / 50", attendu: 0.36, tolerance: 0.000001, libelle: "Verdict : témoins"}
+  - {expression: "0.36 - 0.3", attendu: 0.06, tolerance: 0.000001, libelle: "Verdict : écart"}
+  - {expression: "0.24 / 0.06", attendu: 4, tolerance: 0.000001, libelle: "Verdict : 4 fois plus petit"}
