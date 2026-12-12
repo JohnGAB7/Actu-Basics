@@ -24,6 +24,6 @@ Dé-professeur représenté par un dé à six faces blanc, avec lunettes. Il inc
 
 - Garder les silhouettes, proportions, accessoires et couleurs des personnages constants d'une page à l'autre.
 - Lina reste l'étudiante ; Cubo reste l'enseignant.
-- L'assureur se nomme officiellement **Actu-Basics Insurance** et doit être explicitement présenté comme fictif.
+- L'assureur se nomme officiellement **Actu-Basics Assurance** en français (**Actu-Basics Insurance** en anglais, DEC-037) et doit être explicitement présenté comme fictif.
 - Ne pas créer de logo ou de variante de logo. Utiliser uniquement les actifs officiels du dépôt selon le fichier CLAUDE.md et assets/brand/actu-basics/BRAND_GUIDELINES.md.
 - Les visuels conceptuels créés pour le storyboard ne sont pas des assets finaux et ne valent pas validation de design.

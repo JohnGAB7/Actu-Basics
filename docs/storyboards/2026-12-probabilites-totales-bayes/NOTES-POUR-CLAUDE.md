@@ -23,7 +23,7 @@ Le storyboard représente environ 9 min 10 s.
 3. Vérifier la progression didactique pour un étudiant débutant après le baccalauréat, sans présupposer d'autres notions que les prérequis explicités.
 4. Vérifier le rythme et la durée, la clarté de la voix off française, la lecture des décimales par Chatterbox, la prononciation des nombres en toutes lettres et le tutoiement de la clôture.
 5. Contrôler que les exemples sont culturellement pertinents pour un public africain francophone sans stéréotypes.
-6. Harmoniser le nom de l'entreprise avec la convention déjà adoptée dans le dépôt : **Actu-Basics Insurance**, toujours annoncée comme fictive. Le brouillon de la conversation employait « Actu-Basics Assurance » ; ne pas conserver deux noms.
+6. Nom de l'entreprise (DEC-037, 12/12/2026) : **Actu-Basics Assurance** dans l'édition française, **Actu-Basics Insurance** dans l'édition anglaise, toujours annoncée comme fictive. Ne jamais employer le nom anglais dans l'édition française.
 7. Proposer les corrections nécessaires sous forme de revue claire. Ne pas modifier le moteur, créer une fiche de production ou lancer le rendu sans autorisation et validation explicite de JG.
 
 ## Gouvernance

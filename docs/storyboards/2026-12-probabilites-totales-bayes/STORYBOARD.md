@@ -9,7 +9,7 @@
 
 - Lina : étudiante africaine contemporaine, curieuse et active dans son apprentissage.
 - Cubo : dé à six faces professeur, portant des lunettes ; calme, rigoureux et bienveillant.
-- L'assureur « Actu-Basics Insurance » est fictif.
+- L'assureur « Actu-Basics Assurance » est fictif.
 - Les exemples doivent parler à un public africain sans réduire les décors ou personnages à des clichés.
 - Palette proposée : bleu profond, turquoise, ivoire et or doux.
 - La voix off lit les répliques ; les formules apparaissent à l'écran.
@@ -37,13 +37,13 @@
 
 **Cases : 3**
 
-1. Une agence contemporaine d'Actu-Basics Insurance, assureur fictif. Lina consulte un tableau. Expression : curieuse.
+1. Une agence contemporaine d'Actu-Basics Assurance, assureur fictif. Lina consulte un tableau. Expression : curieuse.
 2. Trois catégories d'usage apparaissent : déplacements personnels, livraisons, transport de passagers.
 3. Cubo montre un dossier de sinistre. Expression : neutre.
 
 **Bulle de Lina :** « Les sinistres ne sont peut-être pas aussi fréquents dans chaque groupe. »
 
-**Voix off :** « Imagine un assureur fictif, Actu-Basics Insurance. Ses clients utilisent leurs véhicules pour des déplacements personnels, des livraisons ou le transport de passagers. Les risques diffèrent selon l'usage. Comment calculer le risque global ? »
+**Voix off :** « Imagine un assureur fictif, Actu-Basics Assurance. Ses clients utilisent leurs véhicules pour des déplacements personnels, des livraisons ou le transport de passagers. Les risques diffèrent selon l'usage. Comment calculer le risque global ? »
 
 **Animation :** les trois catégories apparaissent côte à côte, chacune avec une icône distincte.
 

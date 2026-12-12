@@ -1,0 +1,43 @@
+# Travaux en cours — registre de coordination
+
+Ce registre permet aux sessions Claude (et à ChatGPT) de travailler en même temps sur le dépôt sans se marcher dessus (DEC-042). **Le lire avant toute tâche, le tenir à jour dans chaque pull request.** L'état réel fait foi : en cas d'écart, vérifier les pull requests ouvertes et corriger ce fichier.
+
+Dernière mise à jour : 12/12/2026.
+
+## Règles
+
+1. **Avant de commencer** : `git fetch origin`, lire ce fichier, les pull requests ouvertes et les issues liées. Ne pas prendre un travail déjà réservé par une autre session ; s'il faut y toucher, le dire dans sa pull request.
+2. **Réserver** : ajouter sa ligne dans le tableau « En cours » dès le premier commit de sa branche, et ouvrir la pull request tôt (brouillon accepté) pour que la réservation soit visible de tous.
+3. **Une branche par session.** Ne jamais pousser sur la branche d'une autre session. Seule exception : y fusionner `main` pour résoudre un conflit, en le signalant dans la pull request concernée. Jamais de `rebase` ni de `push --force` sur une branche partagée.
+4. **Fichiers partagés** : `CLAUDE.md`, `DECISION_LOG.md`, `TRAVAUX_EN_COURS.md`, `00_STRATEGY/`, `production/charte.yaml`, `production/tts.yaml`, `.github/workflows/`. Une pull request de contenu ou de moteur n'y touche pas, sauf sa propre ligne de ce registre. Une décision de JG passe par une petite pull request « docs: » dédiée, fusionnée le jour même. (Les conflits entre les PR #79, #80 et #85 venaient tous de la même ligne de `CLAUDE.md`.)
+5. **Numéros de décision** : prendre le numéro suivant le plus grand présent sur `main` au moment de la fusion ; en cas de collision, renuméroter avant de fusionner.
+6. **Rester synchronisé** : fusionner `main` dans sa branche avant de demander une fusion et après chaque fusion d'une décision.
+7. **Terminer** : à la fusion ou à la fermeture, déplacer sa ligne dans « Terminé récemment » (garder les 10 dernières).
+8. **Décisions** : seul JG décide. Une proposition reste une proposition tant qu'elle n'est pas consignée dans `DECISION_LOG.md`.
+
+## En cours
+
+| Travail | Session / agent | Branche | PR / issue | Fichiers principaux | État et prochaine étape |
+|---|---|---|---|---|---|
+| A2.01 au format étudiant, animation `arbre`, QCM | Claude (autre fil) | `claude/project-thread-5ozrmb` | #79 | `contenus/fiches/2026-11-act-a2-s01-bayes.yaml`, `production/lmec/animations.py`, `pedagogie.py`, `scenes_pedagogiques.py` | Aperçu vert ; `main` fusionnée dedans le 12/12. Le chapitre 2 (Bayes) alimente la consolidation DEC-038. Attend le regard de JG sur l'aperçu. |
+| Style manga : charte et prototype | Claude (autre fil) | `claude/project-thread-2bebif` | #80 | `docs/technique/style-manga.md`, `production/manga/`, polices | DEC-039 : intégrer Lina et Cubo dans `lmec`, pas de second moteur. La PR sert de référence ; à transformer en intégration dans `lmec` ou à fermer après reprise. |
+| Kit manga Afrique (10 situations, storyboard 13 pages) | ChatGPT | `chatgpt/manga-africa-support-pack-20261211` | #81 (brouillon) | `docs/creative/manga-afrique/` | DEC-038 : source de situations pour la consolidation Bayes. |
+| A2.04 : garder la vidéo de mutualisation | Claude | `claude/a2-04-ancienne-video` | #74 | 2 fiches A2 | En attente depuis le 07/12. |
+| Coordination du dépôt (ce registre) | Claude (fil « état des lieux ») | `claude/project-thread-dtki8m` | voir la PR liée | fichiers partagés | Fusion prévue le 12/12. |
+
+## À réserver (non commencé)
+
+| Travail | Décision | Dépend de | Remarque |
+|---|---|---|---|
+| Consolider Bayes en une référence unique, FR et EN | DEC-038 | #79 (chapitre 2), #81 | Base : `docs/storyboards/2026-12-probabilites-totales-bayes/`. Corriger la durée (590 s et non 550 s) et réécrire les formules, corrompues dans les fichiers (caractères de contrôle à la place des `\`). Répondre ensuite à l'issue #83. |
+| Intégrer le manga (Lina et Cubo) au moteur `lmec` | DEC-039 | #80 | Réutiliser le dessin et les polices du prototype. |
+| Capsule « probabilité conditionnelle » (Lina et Cubo) | — | DEC-039 | Issue #82 ; recoupe le prototype de #80 et le chapitre 1 de #79. |
+| Figer Chatterbox et torch (reproductibilité) | — | — | Issue #53 : Chatterbox est installé depuis la branche principale de son dépôt. |
+| Reprise du parcours actuariel | DEC-041 | — | La pause est levée ; format étudiant et validations habituelles. |
+
+## Terminé récemment
+
+| Date | Travail | PR |
+|---|---|---|
+| 12/12/2026 | Décisions DEC-037 à DEC-041 | #85 |
+| 12/12/2026 | Journal des décisions DEC-024 à DEC-036, voix Chatterbox à jour | #84 |

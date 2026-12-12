@@ -34,6 +34,12 @@ Le dépôt GitHub JohnGAB7/Actu-Basics (anciennement le-monde-en-chiffres) est l
 6. Le propriétaire arbitre les désaccords et approuve l'intégration.
 7. Documenter les décisions importantes dans DECISION_LOG.md.
 
+## Coordination entre sessions (DEC-042, 12/12/2026)
+Plusieurs sessions Claude peuvent travailler en même temps, en plus de ChatGPT. Elles ne partagent pas leurs conversations : la coordination passe par le dépôt.
+- Le registre [`TRAVAUX_EN_COURS.md`](../TRAVAUX_EN_COURS.md) liste les travaux en cours, leur session, leur branche et leurs fichiers ; chaque session le lit avant de commencer et y réserve son travail.
+- Une branche par session ; fusionner `main` dans sa branche plutôt que réécrire l'historique.
+- Les fichiers partagés (`CLAUDE.md`, `DECISION_LOG.md`, `00_STRATEGY/`, chartes, workflows) ne changent que dans des PR de documentation dédiées, fusionnées rapidement.
+
 ## Règles de sécurité
 - Aucun secret, jeton, mot de passe ou clé API dans Git.
 - Utiliser des variables d'environnement et un fichier .env.example sans valeur secrète.
