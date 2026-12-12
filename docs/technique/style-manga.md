@@ -187,6 +187,6 @@ Si plusieurs objets : chacun isolé, au moins 40 pixels de fond vide autour, san
 ```
 
 Banque actuelle (`assets/illustrations/manga/`, découpée par `python -m lmec.manga.decoupe` depuis `production/`) :
-- objets (`objets/`, fond transparent) : hasard (de, pieces, urne, cartes, roue, sac-billes, gobelet-des, sablier), quotidien (panier-mangues, moto-taxi, taxi-collectif, smartphone, ballon, parapluie, cacaoyer, tirelire), assurance (dossier, contrat, maison, voiture, centre-sante, test-medical, calculatrice, tablette-graphique) ;
+- objets (`objets/`, fond transparent) : hasard (de, pieces, urne, cartes, roue, sac-billes, gobelet-des, sablier), quotidien (panier-mangues, moto-taxi, taxi-collectif, smartphone, ballon, parapluie, cacaoyer, tirelire), assurance (dossier, contrat, maison, voiture, centre-sante, test-medical, calculatrice, tablette-graphique), statistique (thermometre, fiche-satisfaction, dossiers-sinistres) ;
 - décors (`decors/`, cases larges) : salle-de-classe, marche, arret-bus, bureau-assurance, bibliotheque, terrain-foot.
 Les formules, arbres et graphiques chiffrés restent dessinés par le moteur (chaque nombre vérifié), jamais par ChatGPT.

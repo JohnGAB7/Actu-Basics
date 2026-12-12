@@ -105,6 +105,10 @@ OBJETS = {
                          "ballon", "parapluie", "cacaoyer", "tirelire"],
     "objets-assurance": ["dossier", "contrat", "maison", "voiture",
                          "centre-sante", "test-medical", "calculatrice", "tablette-graphique"],
+    # Parcours statistique, vidéo 1 (images de JG du 12/12/2026, une par planche)
+    "objet-thermometre": ["thermometre"],
+    "objet-fiche-satisfaction": ["fiche-satisfaction"],
+    "objet-dossiers-sinistres": ["dossiers-sinistres"],
 }
 DECORS = {"decors-1": ["salle-de-classe", "marche", "arret-bus", "bureau-assurance", "bibliotheque", "terrain-foot"]}
 
