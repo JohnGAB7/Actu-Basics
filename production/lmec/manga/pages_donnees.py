@@ -125,6 +125,7 @@ def page_tableau(d: dict, lg: str) -> Plan:
         bx0, by0, bx1, by1 = 0, 4 + (r + 1) * h_ligne, grille.width, 4 + (r + 2) * h_ligne + 4
         bande = grille.crop((bx0, by0, bx1, min(grille.height, by1)))
         dl = ImageDraw.Draw(bande)
+        differes = []                            # cellules de réponse : dessinées après (au-dessus de) leur ligne
         for c, val in enumerate(lignes[r]):
             t = _texte(val, taille)
             cx0 = xs[c]
@@ -133,8 +134,8 @@ def page_tableau(d: dict, lg: str) -> Plan:
                 rep.alpha_composite(t, (int((largeurs[c] - t.width) / 2), int((h_ligne - t.height) / 2)))
                 ar = d.get("a_reponses") if isinstance(d.get("a_reponses"), dict) else {}
                 defaut = (min(1, len(p.repliques) - 1), (0.1 + 0.8 * r / max(1, n)) if len(p.repliques) > 1 else 0.9)
-                p.elements.append(Element(rep, (x0 + cx0 + largeurs[c] / 2, y0 + by0 + h_ligne / 2),
-                                          ref(ar.get(r), defaut), "pop", 0.25, son="pop"))
+                differes.append(Element(rep, (x0 + cx0 + largeurs[c] / 2, y0 + by0 + h_ligne / 2),
+                                        ref(ar.get(r), defaut), "pop", 0.25, son="pop"))
                 continue
             bande.alpha_composite(t, (int(cx0 + (largeurs[c] - t.width) / 2), int((h_ligne - t.height) / 2)))
         dl.line([(0, 0), (0, bande.height)], fill=E.ENCRE + (255,), width=6)
@@ -143,6 +144,7 @@ def page_tableau(d: dict, lg: str) -> Plan:
             dl.line([(0, bande.height - 4), (bande.width, bande.height - 4)], fill=E.ENCRE + (255,), width=6)
         a = ref((d.get("a_lignes") or {}).get(r) if isinstance(d.get("a_lignes"), dict) else None, (0, 0.1 + 0.8 * r / max(1, n)))
         p.elements.append(Element(bande, (x0 + bande.width / 2, y0 + by0 + bande.height / 2), a, "glisse", 0.3))
+        p.elements.extend(differes)
     bas_table = y0 + grille.height
     for s in d.get("surligne", []):
         couleur = E.ALERTE if s.get("couleur") == "alerte" else E.OR

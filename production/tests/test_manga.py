@@ -246,6 +246,16 @@ def test_tableau_exercice_affiche_l_enonce_complet_puis_les_reponses():
         fin_enonce, fin = r.image(p, 1.9), r.image(p, p.duree - 0.1)
         assert fin_enonce.size == fin.size == (1920, 1080)
         assert fin_enonce.tobytes() != fin.tobytes()          # answers appear during the correction
+        sans = pages.construire({k: v for k, v in page.items() if k != "reponses"}, lg)
+        sans.caler([2.0, 2.0])
+        # at the end, the table with answer columns looks exactly like the plain, fully drawn table
+        import numpy as np
+        plein = np.asarray(Rendu([sans]).image(sans, sans.duree - 0.1).convert("L"), dtype=int)
+        vide = np.asarray(fin_enonce.convert("L"), dtype=int)
+        ys, xs = np.where(np.abs(plein - vide) > 60)            # where the answers are written in the plain table
+        boite = (slice(ys.min(), ys.max() + 1), slice(xs.min(), xs.max() + 1))
+        encre = lambda im: (np.asarray(im.convert("L"), dtype=int)[boite] < 100).sum()
+        assert encre(fin) > 0.8 * (plein[boite] < 100).sum()     # the answers are really drawn at the end
     with pytest.raises(pages.PageInvalide):
         pages.construire(dict(page, reponses=[5]), "fr")
 
