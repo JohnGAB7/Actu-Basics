@@ -1,7 +1,7 @@
-# Données, variables, populations et échelles de mesure (Lina, Cubo et John)
+# D'où vient un chiffre ? Données, populations et variables (Lina, Cubo et John)
 
 **Statut : BROUILLON de conception, non validé par JG.**
-Parcours statisticien, épisode 1 (refonte manga DEC-045, statistiques d'abord). Source de cours : Programme B, bloc B10, unité T01 (`actu-basics-programme-b/src/content/bloc-10/T01.md`), enrichie au format étudiant (`00_STRATEGY/FORMAT_ETUDIANT.md`).
+Playlist « Parcours statistique », vidéo 1 (DEC-045, DEC-053 ; plan : `docs/parcours/parcours-statistique.md`). Titre EN : « Where does a number come from? Data, populations and variables ». Source de cours : Programme B, bloc B10, unité T01 (`actu-basics-programme-b/src/content/bloc-10/T01.md`), enrichie au format étudiant (`00_STRATEGY/FORMAT_ETUDIANT.md`).
 
 - **Public** : niveau baccalauréat. Rien n'est utilisé qui n'ait été vu au lycée ou enseigné plus tôt dans l'épisode (moyenne et médiane : rappel du lycée, redéfinies à l'écran ; fonction affine : lycée).
 - **Durée visée** : environ 18 minutes, 3 chapitres, 41 pages.
@@ -52,8 +52,8 @@ Lina entre, un dossier à la main. John est à son bureau. Onomatopée « BOUM !
 
 ### Page 2 · accueil et prérequis (`question`, Cubo au premier plan)
 - **Bulle Cubo** : « Prérequis : le niveau bac ! » / « Prerequisite: high school! »
-- **Voix FR** : Bienvenue dans le premier épisode du parcours statisticien. Ici, aucun prérequis au-delà du baccalauréat. On utilisera seulement la moyenne, la médiane et les fonctions affines vues au lycée, et on les rappellera.
-- **Voix EN** : Welcome to the first episode of the statistician path. No prerequisite here beyond high school. We will only use the mean, the median and linear functions from high school, and we will recall them.
+- **Voix FR** : Bienvenue dans le premier épisode du parcours statistique. Ici, aucun prérequis au-delà du baccalauréat. On utilisera seulement la moyenne, la médiane et les fonctions affines vues au lycée, et on les rappellera.
+- **Voix EN** : Welcome to the first episode of the statistics path. No prerequisite here beyond high school. We will only use the mean, the median and linear functions from high school, and we will recall them.
 
 ### Page 3 · `sommaire`
 Trois compétences : 1. Population, unité, variable · 2. Types de variables et échelles de mesure · 3. Granularité et fréquence de sinistres.
@@ -631,10 +631,10 @@ Table de 6 contrats :
 - **Bulle** : « Ta réponse en commentaire ! » / « Your answer in the comments! »
 - **Voix FR**
   1. Et toi, voici ta question. Un code postal est-il une variable quantitative ? Réponds en commentaire et explique pourquoi !
-  2. Si cet épisode t'a aidé, clique sur j'aime, partage la vidéo et abonne-toi pour suivre le parcours statisticien.
+  2. Si cet épisode t'a aidé, clique sur j'aime, partage la vidéo et abonne-toi pour suivre le parcours statistique.
 - **Voix EN**
   1. Now here is your question. Is a postal code a quantitative variable? Answer in the comments and explain why!
-  2. If this episode helped you, like the video, share it and subscribe to follow the statistician path.
+  2. If this episode helped you, like the video, share it and subscribe to follow the statistics path.
 
 ---
 
