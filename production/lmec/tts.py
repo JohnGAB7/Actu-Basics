@@ -70,10 +70,26 @@ def _vers_wav(source: Path, destination: Path) -> None:
         raise ErreurTTS(f"Conversion audio impossible ({source.name}) : {r.stderr.strip()[:200]}")
 
 
+def ralentir(chemin: Path, debit: float) -> None:
+    """Change le débit de la voix sans changer sa hauteur (filtre ffmpeg atempo). debit < 1 = plus lent.
+    DEC-058 (JG, 12/12/2026) : la voix était trop rapide ; réglage `debit` de tts.yaml, par langue."""
+    if abs(debit - 1.0) < 1e-6:
+        return
+    if not 0.5 <= debit <= 2.0:
+        raise ErreurTTS(f"Débit de voix hors limites ({debit}) : entre 0,5 et 2")
+    tmp = chemin.with_name(chemin.stem + ".debit.wav")
+    r = subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(chemin), "-filter:a", f"atempo={debit}",
+                        str(tmp)], capture_output=True, text=True)
+    if r.returncode != 0:
+        raise ErreurTTS(f"Changement de débit impossible ({chemin.name}) : {r.stderr.strip()[:200]}")
+    tmp.replace(chemin)
+
+
 class Fournisseur:
     nom = "?"
     publiable = True       # False : la vidéo ne peut pas sortir en mode final
     par_scene = False      # True : le fournisseur livre une scène entière (mode manuel)
+    debit = 1.0            # débit appliqué après la synthèse (tts.yaml, « debit » par langue) ; < 1 = plus lent
 
     def __init__(self, config_langue: dict, langue: str):
         self.config = config_langue or {}
@@ -563,7 +579,11 @@ def creer_fournisseur(nom: str, config_tts: dict, langue: str, dossier_manuel: P
     cfg = ((config_tts.get("voix") or {}).get(langue) or {}).get(nom, {})
     if nom == "manuel":
         return Manuel(cfg, langue, dossier_manuel)
-    return FOURNISSEURS[nom](cfg, langue)
+    f = FOURNISSEURS[nom](cfg, langue)
+    debit = config_tts.get("debit", 1.0)
+    if nom != "test":       # la voix de test garde des durées fixes pour les tests
+        f.debit = float(debit.get(langue, 1.0) if isinstance(debit, dict) else debit)
+    return f
 
 
 def creer_avec_secours(nom: str, config_tts: dict, langue: str,
@@ -608,11 +628,13 @@ class Cache:
         if fichier.exists() and fichier.stat().st_size > 44:
             shutil.copyfile(fichier, destination)
             os.utime(fichier)  # « dernière utilisation », pour le nettoyage
+            ralentir(destination, fournisseur.debit)   # le cache garde la voix brute : changer le débit ne resynthétise rien
             return True
         fournisseur.synthetiser(texte, destination)
         temporaire = fichier.with_suffix(".tmp")
         shutil.copyfile(destination, temporaire)
         temporaire.replace(fichier)  # écriture atomique : pas de fichier à moitié écrit en cache
+        ralentir(destination, fournisseur.debit)
         return False
 
     def nettoyer(self, jours: int = 90) -> int:
