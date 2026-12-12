@@ -13,7 +13,9 @@ Ne jamais générer une approximation du logo, le déformer ou modifier ses coul
 
 Tout changement du moteur de rendu passe par une branche dédiée et une pull request.
 
-Fusion (DEC-040, décision de JG du 12/12/2026) : Claude peut fusionner de manière autonome uniquement les changements documentaires non critiques, après contrôles pertinents réussis et en l'absence de conflit. Sont critiques et nécessitent l'accord explicite de JG : tout changement de décision, gouvernance, spécification technique, contenu pédagogique validé, rendu visible, moteur, dépendance, workflow de production, publication, secret ou suppression. En cas de doute, demander l'accord de JG. Cette règle restreint DEC-025.
+Fusion et autorisations (DEC-042, décision de JG du 12/12/2026, qui remplace DEC-040) : Claude a toutes les autorisations sur le dépôt, fusion des pull requests comprise. La publication reste manuelle, faite par JG. Avant de fusionner : tests pertinents au vert, aucun conflit, et ne jamais déclarer validé par JG un contenu qu'il n'a pas validé.
+
+Coordination entre sessions (DEC-042) : plusieurs sessions Claude (et ChatGPT) travaillent sur ce dépôt. Avant toute tâche, lire `TRAVAUX_EN_COURS.md` et les pull requests ouvertes, réserver son travail dans ce registre et suivre ses règles (une branche par session, fichiers partagés modifiés seulement dans des PR de documentation dédiées, `main` fusionnée dans sa branche avant de demander une fusion).
 
 Entreprise fictive des exemples (DEC-037, confirmation et précision de DEC-036, 12/12/2026) : « Actu-Basics Assurance » dans toutes les éditions françaises et « Actu-Basics Insurance » dans toutes les éditions anglaises. Toujours annoncer explicitement qu'il s'agit d'une entreprise fictive. Les vidéos déjà rendues gardent leur nom antérieur jusqu'à leur prochain rendu. Les éditions française et anglaise sortent en même temps (décision de JG, 2026-11-11).
 
@@ -32,7 +34,6 @@ Sigles (décision de JG, 2026-12-02) : la voix off ne prononce jamais un sigle (
 Format étudiant (décision de JG, 2026-12-07, pour tout support d'enseignement à venir : vidéos, carrousels, fiches, pages du site, séances, notebooks, documents) : chaque chapitre enseigne une compétence du cours, avec la définition et la formule, deux ou trois exemples résolus pas à pas, les erreurs fréquentes et des exercices gradués jusqu'au type examen ; chaque épisode est livré avec une fiche-résumé. Public (JG, 2026-12-07) : les vidéos doivent servir JG, du niveau baccalauréat jusqu'aux sommets de l'actuariat ou d'un métier quantitatif au Canada ou aux États-Unis ; vaut aussi pour le parcours actuariel. Animation, calculs, démonstrations (JG, 2026-12-07) : vidéos extrêmement animées ; tous les détails de calcul, sans étape sautée ; démonstrations chaque fois qu'elles servent l'intuition et la compréhension. Lire `00_STRATEGY/FORMAT_ETUDIANT.md` avant d'écrire une vidéo.
 
 Voix et fin des vidéos (décision de JG, 2026-12-02) : Chatterbox seul, en français et en anglais (plus de rendu Kokoro). En français, la clôture est au tutoiement (« clique sur j'aime, partage et abonne-toi ») : Chatterbox prononce mal les finales en « -ez » (« likez », « abonnez-vous »).
-
 
 Bayes (DEC-038, 12/12/2026) : le storyboard de 14 pages dans `docs/storyboards/2026-12-probabilites-totales-bayes/` est le point de départ de la consolidation. Intégrer les meilleurs éléments de la PR #79 et les situations pertinentes de la PR #81 après examen. Une seule référence consolidée sera soumise à validation de JG ; aucune version concurrente n'est réputée définitive avant cette validation.
 

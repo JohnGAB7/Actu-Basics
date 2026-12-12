@@ -18,4 +18,4 @@ Ce dossier est une archive de travail, pas une fiche de production approuvée. I
 
 ## Convention de nommage
 
-Le storyboard de la conversation employait « Actu-Basics Assurance » pour désigner l'assureur fictif. La convention officielle du dépôt est **« Actu-Basics Insurance »**, toujours annoncé comme fictif. Claude doit uniformiser le nom dans les éventuelles versions de production, sans toucher à d'autres contenus existants.
+Convention en vigueur (DEC-037, 12/12/2026) : l'assureur fictif s'appelle **« Actu-Basics Assurance »** dans l'édition française et **« Actu-Basics Insurance »** dans l'édition anglaise, toujours annoncé comme fictif. Ce dossier, en français, emploie donc « Actu-Basics Assurance ».

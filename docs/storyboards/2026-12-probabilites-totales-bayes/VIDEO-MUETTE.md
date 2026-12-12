@@ -3,7 +3,7 @@
 **Livrable :** scénario visuel prêt à animer, sans voix off et sans narration audio.  
 **Public :** débutants francophones, priorité Afrique francophone.  
 **Personnages :** Lina et Cubo.  
-**Entreprise d'exemple :** Actu-Basics Insurance, assureur explicitement fictif.  
+**Entreprise d'exemple :** Actu-Basics Assurance, assureur explicitement fictif.  
 **Statut :** version de travail à relire et valider par JG avant rendu.  
 **Durée indicative totale :** 7 min 05 s (425 secondes, pauses comprises selon le minutage proposé).
 
@@ -51,7 +51,7 @@
 
 **Durée indicative : 18 s**
 
-**Visuel :** agence contemporaine d'Actu-Basics Insurance. Un cartouche discret précise : « Assureur fictif ». Lina examine trois dossiers illustrés.
+**Visuel :** agence contemporaine d'Actu-Basics Assurance. Un cartouche discret précise : « Assureur fictif ». Lina examine trois dossiers illustrés.
 
 **Bulles Lina :**
 - « Certains utilisent leur véhicule pour leurs déplacements personnels… »
@@ -500,7 +500,7 @@ P(B_kmid A)=rac{P(Amid B_k)P(B_k)}{P(A)}
 5. Fournir un export muet de prévisualisation et les sources éditables du montage.
 6. Préparer séparément une version de travail destinée à recevoir une voix off ultérieure : ne pas incruster ni synchroniser de narration tant que JG ne l'a pas demandée.
 7. Ne pas publier, fusionner, modifier le moteur ou toucher aux fiches validées sans validation explicite de JG.
-8. Harmoniser le nom de l'assureur en **Actu-Basics Insurance**, explicitement fictif.
+8. Nom de l'assureur : **Actu-Basics Assurance** dans cette édition française (**Actu-Basics Insurance** en anglais, DEC-037), explicitement fictif.
 
 ## Livrables attendus de la phase vidéo muette
 

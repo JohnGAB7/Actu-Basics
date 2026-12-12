@@ -10,7 +10,7 @@ Ce storyboard a été élaboré à partir du brief de la conversation du 11 déc
 - Les catégories d'usage sont mutuellement exclusives et couvrent la population considérée.
 - Les pourcentages de groupe et taux conditionnels sont des données d'exercice.
 - Les calculs sont des probabilités théoriques, sans estimation statistique à partir de données observées.
-- « Actu-Basics Insurance » est une entreprise fictive.
+- « Actu-Basics Assurance » (en anglais « Actu-Basics Insurance ») est une entreprise fictive.
 
 ## Limites
 
