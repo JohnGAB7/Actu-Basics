@@ -273,3 +273,30 @@ def test_tri_enonce_pose_toutes_les_cartes_avant_la_correction():
         r = Rendu([p])
         assert r.image(p, 1.9).tobytes() != r.image(p, 0.05).tobytes()   # cards visible during the statement
         assert r.image(p, p.duree - 0.1).size == (1920, 1080)
+
+
+def test_tri_enonce_cartes_longues_et_bulle_de_conclusion():
+    """With `enonce`, long cards fit their waiting column, and a bubble that comes after the first answer
+    is a conclusion: it stays on screen at the end (only a "pause" bubble disappears at the first answer)."""
+    longue = {"fr": "Une carte au texte assez long pour remplir toute une case", "en": "A card with a text long enough to fill a box"}
+    page = {"type": "tri", "enonce": True, "cases": [{"fr": "Oui", "en": "Yes"}, {"fr": "Non", "en": "No"}],
+            "cartes": [{"texte": longue, "case": j % 2, "a": [1, 0.2 * j]} for j in range(4)],
+            "bulle": {"fr": "Conclusion !", "en": "Conclusion!"}, "a_bulle": [1, 0.95],
+            "voix": {"fr": ["Voici les quatre cartes à trier.", "Correction des quatre cartes maintenant."],
+                     "en": ["Here are the four cards.", "Now the answer for all four cards."]}}
+    import numpy as np
+    for lg in ("fr", "en"):
+        p = pages.construire(page, lg)
+        p.caler([2.0, 2.0])
+        r = Rendu([p])
+        sans = pages.construire({k: v for k, v in page.items() if k != "bulle"}, lg)
+        sans.caler([2.0, 2.0])
+        fin, fin_sans = (np.asarray(x.image(q, q.duree - 0.05).convert("L"), dtype=int) for x, q in ((r, p), (Rendu([sans]), sans)))
+        assert (np.abs(fin - fin_sans) > 60).sum() > 2000          # the conclusion bubble is drawn at the end
+        attente = [e for e in p.elements if e.fin is not None and not callable(e.pos) and e.anim == "pop"
+                   and e.son is None and not callable(e.sprite)]
+        assert len(attente) == 4
+        for a in attente:                                       # waiting cards never overlap each other
+            for b in attente:
+                if a is not b and abs(a.pos[1] - b.pos[1]) < 1:
+                    assert abs(a.pos[0] - b.pos[0]) >= (a.sprite.width + b.sprite.width) / 2
