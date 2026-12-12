@@ -162,3 +162,15 @@ def test_sprites_de_john_detoures():
     for nom in ("neutre", "surprise", "joie", "gene", "determine", "reflechi", "explique", "tablette", "salue", "attend"):
         im = Image.open(dossier / f"john-{nom}.png")
         assert im.mode == "RGBA" and im.getpixel((0, 0))[3] == 0, nom
+
+
+def test_illustrations_objets_et_decors():
+    """Planches d'objets et de décors créées par JG avec ChatGPT (12/12/2026) : 24 objets détourés, 6 décors."""
+    from PIL import Image
+    from lmec.manga.decoupe import DECORS, ILLUSTRATIONS, OBJETS
+    for nom in (n for v in OBJETS.values() for n in v):
+        im = Image.open(ILLUSTRATIONS / "objets" / f"{nom}.png")
+        assert im.mode == "RGBA" and im.getpixel((0, 0))[3] == 0, nom
+    for nom in (n for v in DECORS.values() for n in v):
+        im = Image.open(ILLUSTRATIONS / "decors" / f"{nom}.png")
+        assert im.width / im.height > 2, nom          # case large, à recadrer en 16:9 ou en bandeau

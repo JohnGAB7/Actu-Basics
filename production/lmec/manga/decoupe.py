@@ -94,5 +94,55 @@ def main() -> None:
             sans_de(im).save(DOSSIER / "lina-lance-sans-de.png", optimize=True)
 
 
+# ---------------------------------------------------------------- illustrations d'objets et de décors
+# Planches créées par JG avec ChatGPT (règle du 12/12/2026), dans assets/illustrations/manga/sources/.
+# Objets : repérés automatiquement (taches d'encre sur le papier), rangés par ligne puis de gauche à droite.
+ILLUSTRATIONS = Path(__file__).resolve().parents[3] / "assets/illustrations/manga"
+OBJETS = {
+    "objets-hasard": ["de", "pieces", "urne", "cartes", "roue", "sac-billes", "gobelet-des", "sablier"],
+    "objets-quotidien": ["panier-mangues", "moto-taxi", "taxi-collectif", "smartphone",
+                         "ballon", "parapluie", "cacaoyer", "tirelire"],
+    "objets-assurance": ["dossier", "contrat", "maison", "voiture",
+                         "centre-sante", "test-medical", "calculatrice", "tablette-graphique"],
+}
+DECORS = {"decors-1": ["salle-de-classe", "marche", "arret-bus", "bureau-assurance", "bibliotheque", "terrain-foot"]}
+
+
+def boites_objets(src: Image.Image, n: int, marge: int = 6) -> list[tuple]:
+    """Boîtes des n plus grands objets de la planche, sans les boîtes contenues dans une autre."""
+    a = np.array(src.convert("RGB")).astype(int)
+    encre = ndimage.binary_fill_holes(ndimage.binary_dilation(np.abs(a - a[3, 3]).sum(2) > 30, iterations=marge))
+    lab, _ = ndimage.label(encre)
+    boites = [(s[1].start, s[0].start, s[1].stop, s[0].stop) for s in ndimage.find_objects(lab)]
+    boites = sorted(boites, key=lambda b: (b[2] - b[0]) * (b[3] - b[1]), reverse=True)[:n]
+    if len(boites) != n:
+        raise ValueError(f"{len(boites)} objets trouvés au lieu de {n}")
+    haut = sorted(b[1] for b in boites)
+    seuil = (haut[0] + haut[-1]) / 2
+    return sorted(boites, key=lambda b: (b[1] > seuil, b[0]))
+
+
+def boites_decors(src: Image.Image, n: int, retrait: int = 6) -> list[tuple]:
+    """Cases rectangulaires des décors (cadre d'encre), rognées à l'intérieur du cadre."""
+    return [(x0 + retrait, y0 + retrait, x1 - retrait, y1 - retrait) for x0, y0, x1, y1 in boites_objets(src, n, marge=2)]
+
+
+def illustrations() -> None:
+    (ILLUSTRATIONS / "objets").mkdir(parents=True, exist_ok=True)
+    (ILLUSTRATIONS / "decors").mkdir(parents=True, exist_ok=True)
+    for planche, noms in OBJETS.items():
+        src = Image.open(ILLUSTRATIONS / "sources" / f"{planche}.png")
+        for nom, b in zip(noms, boites_objets(src, len(noms))):
+            b = (max(0, b[0] - 4), max(0, b[1] - 4), min(src.width, b[2] + 4), min(src.height, b[3] + 4))
+            detourer(src, b, False, 300, 18).save(ILLUSTRATIONS / "objets" / f"{nom}.png", optimize=True)
+            print(nom)
+    for planche, noms in DECORS.items():
+        src = Image.open(ILLUSTRATIONS / "sources" / f"{planche}.png").convert("RGB")
+        for nom, b in zip(noms, boites_decors(src, len(noms))):
+            src.crop(b).save(ILLUSTRATIONS / "decors" / f"{nom}.png", optimize=True)
+            print(nom)
+
+
 if __name__ == "__main__":
     main()
+    illustrations()

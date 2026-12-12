@@ -176,3 +176,8 @@ Fond blanc cassé parfaitement uni #F5F3EE, aucun texte, aucun logo, trait d'enc
 Palette : bleu nuit #0B1526, bleu #3E7CB1, jaune #F2B134, orange #E66000. Format [carré 1024 x 1024 ou paysage 1536 x 1024].
 Si plusieurs objets : chacun isolé, au moins 40 pixels de fond vide autour, sans se toucher.
 ```
+
+Banque actuelle (`assets/illustrations/manga/`, découpée par `python -m lmec.manga.decoupe` depuis `production/`) :
+- objets (`objets/`, fond transparent) : hasard (de, pieces, urne, cartes, roue, sac-billes, gobelet-des, sablier), quotidien (panier-mangues, moto-taxi, taxi-collectif, smartphone, ballon, parapluie, cacaoyer, tirelire), assurance (dossier, contrat, maison, voiture, centre-sante, test-medical, calculatrice, tablette-graphique) ;
+- décors (`decors/`, cases larges) : salle-de-classe, marche, arret-bus, bureau-assurance, bibliotheque, terrain-foot.
+Les formules, arbres et graphiques chiffrés restent dessinés par le moteur (chaque nombre vérifié), jamais par ChatGPT.
