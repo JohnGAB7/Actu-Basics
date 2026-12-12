@@ -153,3 +153,12 @@ def test_decoupage_de_la_voix_sans_morceau_mal_prononce(tmp_path):
     b["pages"][0]["voix"]["fr"][0] = "Lina lance un dé. puis elle attend la réponse de Cubo."
     with pytest.raises(FicheMangaInvalide, match="minuscule"):
         charger(ecrire(tmp_path, b))
+
+
+def test_sprites_de_john_detoures():
+    """John, mentor actuaire (planche de JG du 12/12/2026) : dix sprites détourés, fond transparent."""
+    from PIL import Image
+    dossier = Path(__file__).resolve().parents[2] / "assets/personnages/manga"
+    for nom in ("neutre", "surprise", "joie", "gene", "determine", "reflechi", "explique", "tablette", "salue", "attend"):
+        im = Image.open(dossier / f"john-{nom}.png")
+        assert im.mode == "RGBA" and im.getpixel((0, 0))[3] == 0, nom

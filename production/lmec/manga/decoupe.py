@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Découpe les personnages Lina et Cubo des planches fournies par JG (12/12/2026) en sprites détourés.
+"""Découpe les personnages (Lina, Cubo, John) des planches fournies par JG (12/12/2026) en sprites détourés.
 
     python -m lmec.manga.decoupe          (depuis production/)
 
-Sources : assets/personnages/manga/sources/{planche-sprites,fiche-personnages}.png
+Sources : assets/personnages/manga/sources/{planche-sprites,fiche-personnages,planche-john}.png
 Sortie  : assets/personnages/manga/<nom>.png (fond transparent). Les dessins ne sont ni retouchés ni recolorés :
 seul le fond papier est rendu transparent (remplissage depuis les bords, puis creux fermés de la couleur du fond).
 """
@@ -16,7 +16,7 @@ from PIL import Image, ImageFilter
 from scipy import ndimage
 
 DOSSIER = Path(__file__).resolve().parents[3] / "assets/personnages/manga"
-FONDS = {"planche-sprites": (244, 241, 237), "fiche-personnages": (252, 246, 238)}   # couleur du papier
+FONDS = {"planche-sprites": (244, 241, 237), "fiche-personnages": (252, 246, 238), "planche-john": (248, 244, 239)}   # couleur du papier
 
 # nom : (planche, boîte x0, y0, x1, y1[, vider les creux fermés couleur papier, surface minimale gardée])
 SPRITES = {
@@ -35,6 +35,17 @@ SPRITES = {
     "lina-lance": ("fiche-personnages", (15, 432, 345, 1005), True, 600),
     "lina-salue": ("fiche-personnages", (345, 376, 575, 1005), True, 600),
     "cubo-montre": ("fiche-personnages", (625, 455, 975, 770), True, 600),
+    # John, actuaire senior chez Actu-Basics Assurance (entreprise fictive), mentor de Lina ; planche de JG du 12/12/2026
+    "john-neutre": ("planche-john", (180, 0, 545, 276), False, 150, 14),
+    "john-surprise": ("planche-john", (585, 0, 950, 276), False, 150, 14),
+    "john-joie": ("planche-john", (990, 0, 1355, 276), False, 150, 14),
+    "john-gene": ("planche-john", (180, 280, 545, 550), False, 150, 14),
+    "john-determine": ("planche-john", (585, 280, 950, 550), False, 150, 14),
+    "john-reflechi": ("planche-john", (990, 280, 1355, 550), False, 150, 14),
+    "john-explique": ("planche-john", (140, 552, 430, 1024), True, 600, 14),
+    "john-tablette": ("planche-john", (495, 552, 710, 1024), True, 600, 14),
+    "john-salue": ("planche-john", (820, 552, 1045, 1024), True, 600, 14),
+    "john-attend": ("planche-john", (1170, 552, 1385, 1024), True, 600, 14),
 }
 
 
