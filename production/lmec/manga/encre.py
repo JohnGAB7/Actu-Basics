@@ -165,17 +165,42 @@ def bandeau(texte: str, largeur: int, hauteur: int, fond=ENCRE, encre=(255, 255,
         x = 40 * SS + f.getlength(texte) + 40 * SS
         fin_texte = x + f2.getlength(sous_titre)
         d.text((x, (hauteur * SS - f2.size) // 2 + 6 * SS), sous_titre, font=f2, fill=encre)
-    # frise géométrique à droite (triangles, inspiration wax ; motif original)
-    n = max(0, min(12, int((largeur * SS - fin_texte - 80 * SS) // (46 * SS))))
+    # frise « mixte panafricain » à droite (choix de JG, 12/12/2026) : triangle (motif d'origine, inspiration wax),
+    # losange ajouré (inspiration ndop des Grassfields camerounais), double chevron ; formes géométriques
+    # originales, sans reprise d'un tissu ou d'un symbole précis.
+    pas = 58 * SS
+    n = max(0, min(12, int((largeur * SS - fin_texte - 80 * SS) // pas)))
     hh = hauteur * SS
-    clair = (255, 250, 235, 255)
+    clair = (255, 250, 235)
+    fond3 = tuple(fond[:3])
+
+    def lum(c):
+        return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]
+
+    def teinte(c):                                       # couleur peu visible sur ce fond : encre ou clair
+        c = tuple(c)
+        if abs(lum(c) - lum(fond3)) >= 80:
+            return c
+        return ENCRE if lum(fond3) > 110 else clair
     for i in range(n):
-        x = largeur * SS - (i + 1) * 46 * SS - 20 * SS
-        c = (OR, ALERTE, clair[:3])[i % 3]
-        if c == tuple(fond[:3]):
-            c = ENCRE if fond != ENCRE else clair[:3]
-        d.polygon([(x, hh * 0.82), (x + 23 * SS, hh * 0.18), (x + 46 * SS, hh * 0.82)], fill=tuple(c) + (255,))
-        d.ellipse([x + 17 * SS, hh * 0.55, x + 29 * SS, hh * 0.55 + 12 * SS], fill=tuple(fond) + (255,))
+        cx = largeur * SS - 20 * SS - (i + 0.5) * pas
+        forme = i % 3
+        if forme == 0:                                   # triangle à point
+            c = teinte(ALERTE)
+            d.polygon([(cx - 22 * SS, hh * 0.80), (cx, hh * 0.20), (cx + 22 * SS, hh * 0.80)], fill=c + (255,))
+            d.ellipse([cx - 6 * SS, hh * 0.55, cx + 6 * SS, hh * 0.55 + 12 * SS], fill=fond3 + (255,))
+        elif forme == 1:                                 # losange ajouré à cœur plein
+            c = teinte(clair)
+            ry, rx = hh * 0.30, hh * 0.26
+            for k, coul in ((1.0, c), (0.64, fond3), (0.24, c)):
+                d.polygon([(cx, hh / 2 - ry * k), (cx + rx * k, hh / 2), (cx, hh / 2 + ry * k), (cx - rx * k, hh / 2)],
+                          fill=coul + (255,))
+        else:                                            # double chevron
+            c = teinte(OR)
+            for dy in (-0.11, 0.07):
+                y = hh * (0.5 + dy)
+                d.line([(cx - 20 * SS, y - hh * 0.11), (cx, y + hh * 0.02), (cx + 20 * SS, y - hh * 0.11)],
+                       fill=c + (255,), width=max(1, int(hh * 0.065)), joint="curve")
     return reduire(im)
 
 

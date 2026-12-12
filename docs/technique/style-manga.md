@@ -50,6 +50,8 @@ Actu-Basics Insurance en anglais (assureur fictif, annoncé comme tel).
 
 Touche africaine (JG, 11/12/2026) : frises de triangles d'inspiration wax dans les bandeaux et sur le sweat, aux couleurs de la marque. Motifs géométriques originaux, sans reprise d'un tissu ou d'un symbole culturel précis.
 
+Frise des bandeaux « mixte panafricain » (choix de JG, 12/12/2026, parmi trois propositions : ndop, toghu, mixte) : triangle à point (motif d'origine), losange ajouré à cœur plein (inspiration ndop des Grassfields camerounais) et double chevron, en alternance, aux couleurs de la marque. Une forme peu visible sur le fond du bandeau (orange sur jaune, par exemple) passe en encre ou en clair. Formes originales : aucun tissu ni symbole royal ou sacré n'est reproduit. Code : `bandeau()` dans `production/lmec/manga/encre.py`.
+
 ## 3. Couleurs, encre, polices
 
 | Rôle | Valeur | Origine |
