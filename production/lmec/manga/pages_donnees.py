@@ -30,7 +30,9 @@ BLANC = (255, 255, 255)
 
 def nombre(x: float, lg: str, decimales: int = 2) -> str:
     """Nombre au format de la langue : virgule en français, point en anglais ; zéros inutiles retirés."""
-    s = f"{x:.{decimales}f}".rstrip("0").rstrip(".")
+    s = f"{x:.{decimales}f}"
+    if "." in s:
+        s = s.rstrip("0").rstrip(".")
     return s.replace(".", "{,}") if lg == "fr" else s
 
 
@@ -632,3 +634,81 @@ def page_scene(d: dict, lg: str) -> Plan:
 
 
 TYPES_DONNEES["scene"] = page_scene
+
+
+# ---------------------------------------------------------------- diagramme en barres
+def page_barres(d: dict, lg: str) -> Plan:
+    """Diagramme en barres qui poussent une à une, valeur au-dessus de chaque barre. Champs : barres [{etiquette,
+    valeur, a, couleur (bleu|or|alerte|gris)}] ; facultatifs : titre, sous_titre, unite (texte sous l'axe),
+    rupture {apres (indice de la barre), etiquette, a} (trait vertical pointillé : changement de méthode),
+    cartouche + a_cartouche, bulle + a_bulle, perso. Par défaut, la barre i apparaît sur la réplique 0, l'une
+    après l'autre ; la rupture sur la dernière réplique."""
+    p = Plan(tr(d["voix"], lg))
+    haut = _titre(p, d, lg)
+    A = (M, haut, 1440, H - M)
+    B = (1440 + G, haut, L - M, H - M)
+    p.cases = [Case(A, (-1, 0.0)), Case(B, (-1, 0.2), trame=True)]
+    barres = d["barres"]
+    if not 2 <= len(barres) <= 10:
+        raise PageInvalide("barres : 2 à 10 barres")
+    vmax = max(float(b["valeur"]) for b in barres) or 1
+    n = len(barres)
+    gx0, gx1 = A[0] + 70, A[2] - 50
+    bas = A[3] - (190 if d.get("cartouche") else 110)
+    h_max = bas - A[1] - 150
+    pas = (gx1 - gx0) / n
+    larg = int(pas * 0.62)
+    teintes = {"bleu": E.BLEU, "or": E.OR, "alerte": E.ALERTE, "gris": E.GRIS}
+    axe = Image.new("RGBA", (int(gx1 - gx0 + 20), 10), E.ENCRE + (255,))
+    p.elements.append(Element(axe, ((gx0 + gx1) / 2, bas + 5), (0, 0.0), "balayage", 0.4))
+    for i, b in enumerate(barres):
+        v = float(b["valeur"])
+        h = max(8, int(h_max * v / vmax))
+        coul = teintes.get(b.get("couleur", "bleu"), E.BLEU)
+        plein = Image.new("RGBA", (larg, h), (0, 0, 0, 0))
+        ImageDraw.Draw(plein).rectangle([0, 0, larg - 1, h - 1], fill=coul + (255,), outline=E.ENCRE + (255,), width=6)
+        cache = {}
+
+        def pousse(u: float, plein=plein, cache=cache) -> Image.Image:
+            k = round(min(1.0, ease(u / 0.6)) * 20)            # 21 états, mis en cache
+            if k not in cache:
+                im = Image.new("RGBA", plein.size, (0, 0, 0, 0))
+                hh = max(1, round(plein.height * k / 20))
+                im.alpha_composite(plein.crop((0, 0, plein.width, hh)), (0, plein.height - hh))
+                cache[k] = im
+            return cache[k]
+
+        cx = gx0 + pas * (i + 0.5)
+        t = ref(b.get("a"), (0, min(0.9, 0.15 + i * 0.7 / n)))
+        p.elements.append(Element(pousse, (cx, bas - h / 2), t, "aucun", 0.0, son="tic"))
+        val = _texte(nombre(v, lg, b.get("decimales", 0)).replace("{,}", ","), 42, E.ENCRE, "titre")
+        p.elements.append(Element(val, (cx, bas - h - 36), (t[0], t[1] + 0.06), "pop", 0.25))
+        et = _texte(tr(b["etiquette"], lg) if isinstance(b["etiquette"], dict) else str(b["etiquette"]), 36)
+        p.elements.append(Element(et, (cx, bas + 40), (t[0], t[1]), "fondu", 0.25))
+    if d.get("unite"):
+        p.elements.append(Element(_texte(tr(d["unite"], lg), 32, E.GRIS), (gx0 + 160, A[1] + 50), (0, 0.0), "fondu"))
+    r = d.get("rupture")
+    if r:
+        x = gx0 + pas * (int(r["apres"]) + 1)
+        trait = Image.new("RGBA", (10, int(bas - A[1] - 60)), (0, 0, 0, 0))
+        dd = ImageDraw.Draw(trait)
+        for y in range(0, trait.height, 34):
+            dd.rectangle([0, y, 9, y + 20], fill=E.ALERTE + (255,))
+        t = ref(r.get("a"), (len(p.repliques) - 1, 0.1))
+        p.elements.append(Element(trait, (x, A[1] + 40 + trait.height / 2), t, "balayage", 0.4, son="tampon"))
+        if r.get("etiquette"):
+            et = bulle(tr(r["etiquette"], lg), 38, 340, queue=None)
+            ex = x - et.width / 2 - 24 if x - et.width - 24 > A[0] + 20 else x + et.width / 2 + 24
+            p.elements.append(Element(et, (ex, A[1] + 70 + et.height / 2), (t[0], t[1] + 0.15), "pop", 0.25))
+    if d.get("cartouche"):
+        p.elements.append(Element(E.cartouche(tr(d["cartouche"], lg), 42, 1250), ((A[0] + A[2]) / 2, A[3] - 60),
+                                  ref(d.get("a_cartouche"), (len(p.repliques) - 1, 0.5)), "glisse"))
+    p.elements.append(Element(vivant(d.get("perso", "lina-reflechie"), 300), (centre(B)[0], B[3] - 165), (-1, 0.3),
+                              "glisse", clip=clip(B)))
+    if d.get("bulle"):
+        p.elements.append(Element(bulle(tr(d["bulle"], lg), 44, 300, queue=(0.5, 1.15)), (centre(B)[0], B[1] + 200),
+                                  ref(d.get("a_bulle"), (len(p.repliques) - 1, 0.4)), "pop", son="pop"))
+    return p
+
+
+TYPES_DONNEES["barres"] = page_barres

@@ -27,9 +27,9 @@ DEPOT = Path(__file__).resolve().parents[3]
 # Libellés des bandeaux et onomatopées, par langue (la fiche peut les remplacer).
 LIBELLES = {
     "fr": {"definition": "DÉFINITION", "erreur": "ERREUR FRÉQUENTE", "exercice": "À TOI !", "retenir": "À RETENIR",
-           "exemple": "EXEMPLE", "faux": "FAUX !", "tadam": "TADAM !", "pause": "Pause !"},
+           "exemple": "EXEMPLE", "faux": "FAUX !", "tadam": "TADAM !", "suite": "À SUIVRE", "pause": "Pause !"},
     "en": {"definition": "DEFINITION", "erreur": "COMMON MISTAKE", "exercice": "YOUR TURN!", "retenir": "KEY TAKEAWAY",
-           "exemple": "EXAMPLE", "faux": "WRONG!", "tadam": "TA-DA!", "pause": "Pause!"},
+           "exemple": "EXAMPLE", "faux": "WRONG!", "tadam": "TA-DA!", "suite": "COMING NEXT", "pause": "Pause!"},
 }
 
 # Tailles minimales pour la lecture sur téléphone (image 1920 × 1080 vue sur ~15 cm de large).
@@ -413,16 +413,30 @@ def page_exercice(d: dict, lg: str) -> Plan:
 
 def page_retenir(d: dict, lg: str) -> Plan:
     """À retenir, puis clôture : question au public, appel à l'action, logo officiel.
-    Répliques : 0 la formule et la méthode, 1 la question au public et l'appel à l'action."""
+    Répliques : 0 la formule et la méthode, 1 la question au public et l'appel à l'action ; avec `suite` (titre de la
+    vidéo suivante), 2 le mot de fin et l'orientation vers la suite."""
     p = Plan(tr(d["voix"], lg))
     A = (M, M, L - M, 620)
     B = (M, 620 + G, 1240, H - M)
     C = (1240 + G, 620 + G, L - M, H - M)
     p.cases = [Case(A, (-1, 0.0)), Case(B, (1, 0.0), trame=True), Case(C, (1, 0.3), fond=E.PAPIER)]
+    # Mot de fin et orientation vers la suite (règle de JG, 12/12/2026) : `suite` = titre de la vidéo suivante,
+    # montré sur la 3e réplique à la place de la formule.
+    fin_suite = None
+    if d.get("suite"):
+        if len(p.repliques) < 3:
+            raise PageInvalide("retenir : `suite` demande une 3e réplique (mot de fin et vidéo suivante)")
+        fin_suite = (2, 0.0)
+        p.elements += [
+            Element(E.bandeau(LIBELLES[lg]["suite"], 560, 100), (L / 2, 190), (2, 0.05), "balayage", 0.4),
+            Element(E.cartouche(tr(d["suite"], lg), 60, 1500), (L / 2, 400), (2, 0.2), "glisse"),
+        ]
     p.elements += [
-        Element(E.bandeau(tr(d.get("titre", LIBELLES[lg]["retenir"]), lg), 560, 100), (M + 7 + 280, M + 7 + 50), (-1, 0.1), "balayage", 0.4),
-        Element(carte_formule(tr(d["formule"], lg), 1560, 270, 104, surligne=True), (L / 2, 315), (0, 0.0), "balayage", 0.9),
-        Element(E.cartouche(tr(d["phrase"], lg), 54, 1400), (L / 2, 525), (0, 0.6), "glisse"),
+        Element(E.bandeau(tr(d.get("titre", LIBELLES[lg]["retenir"]), lg), 560, 100), (M + 7 + 280, M + 7 + 50), (-1, 0.1), "balayage", 0.4,
+                fin=fin_suite),
+        Element(carte_formule(tr(d["formule"], lg), 1560, 270, 104, surligne=True), (L / 2, 315), (0, 0.0), "balayage", 0.9,
+                fin=fin_suite),
+        Element(E.cartouche(tr(d["phrase"], lg), 54, 1400), (L / 2, 525), (0, 0.6), "glisse", fin=fin_suite),
         Element(vivant("lina-salue", 390), (330, H - M - 200), (1, 0.1), "glisse", clip=clip(B)),
         Element(vivant("cubo-victoire", 260), (950, H - M - 140), (1, 0.15), "glisse", clip=clip(B)),
         Element(bulle(tr(d["bulle"], lg), 44, 330, queue=(0.1, 1.1)), (650, 760), (1, 0.4), "pop", son="pop"),
