@@ -23,7 +23,7 @@ Dernière mise à jour : 12/12/2026.
 | Style manga : charte et prototype | Claude (autre fil) | `claude/project-thread-2bebif` | #80 | `docs/technique/style-manga.md`, `production/manga/`, polices | DEC-039 : intégrer Lina et Cubo dans `lmec`, pas de second moteur. La PR sert de référence ; à transformer en intégration dans `lmec` ou à fermer après reprise. |
 | Kit manga Afrique (10 situations, storyboard 13 pages) | ChatGPT | `chatgpt/manga-africa-support-pack-20261211` | #81 (brouillon) | `docs/creative/manga-afrique/` | DEC-038 : source de situations pour la consolidation Bayes. |
 | A2.04 : garder la vidéo de mutualisation | Claude | `claude/a2-04-ancienne-video` | #74 | 2 fiches A2 | En attente depuis le 07/12. |
-| Manga Lina et Cubo intégré à `lmec` (fiches `type_fiche: manga`) et capsule « probabilité conditionnelle » FR et EN | Claude (fil « état des lieux ») | `claude/project-thread-dtki8m` | voir la PR liée ; reprend #80, issue #82 | `production/lmec/manga/`, `contenus/fiches/2026-12-manga-proba-conditionnelle.yaml`, `assets/personnages/manga/`, voix (`production/tts.yaml`, `.github/actions/qwen3/`, DEC-043) | Brouillon : voix Qwen3 en FR et Chatterbox en EN (DEC-043), rendu par l'aperçu, puis regard de JG. #80 pourra être fermée après la fusion. |
+| Épisode manga « Pourcentages, graphiques et hasard » (5 nouveaux types de page manga : graphique, simulation, surface, sommaire et chapitres, chiffre réel) | Claude (fil « état des lieux ») | `claude/project-thread-dtki8m` (repartie de `main` après #87) | à ouvrir | `production/lmec/manga/`, nouvelle fiche manga | Storyboard soumis à JG le 12/12 ; attend sa validation et deux images ChatGPT. |
 
 ## À réserver (non commencé)
 
@@ -37,6 +37,7 @@ Dernière mise à jour : 12/12/2026.
 
 | Date | Travail | PR |
 |---|---|---|
+| 12/12/2026 | Manga Lina, Cubo et John intégré à `lmec`, voix Qwen3 (FR) et Chatterbox (EN), registre des publications, décisions DEC-043 à DEC-050 | #87 |
 | 12/12/2026 | Registre de coordination, DEC-042 | #86 |
 | 12/12/2026 | Décisions DEC-037 à DEC-041 | #85 |
 | 12/12/2026 | Journal des décisions DEC-024 à DEC-036, voix Chatterbox à jour | #84 |
