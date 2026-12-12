@@ -177,7 +177,7 @@ Commande : `python production/produire.py contenus/fiches/<fiche>.yaml` (aperçu
 
 **Ordre de travail (DEC-052)** : les images sont demandées à JG d'abord, avant de construire la vidéo ; aucune vidéo sans ses illustrations et ses animations.
 
-Quand une vidéo a besoin d'une image particulière (objet, décor, schéma illustré, accessoire d'un personnage), Claude ne la dessine pas lui-même : il donne à JG un prompt prêt à coller dans ChatGPT, JG renvoie l'image, Claude la détoure (`decoupe.py`) et l'intègre. Les illustrations servent la compréhension, comme dans un manga éducatif. Gabarit du prompt :
+Quand une vidéo a besoin d'une image particulière (objet, décor, schéma illustré, accessoire d'un personnage), Claude ne la dessine pas lui-même : il donne à JG un prompt prêt à coller dans ChatGPT, JG renvoie l'image, Claude la détoure (`decoupe.py`) et l'intègre. Les illustrations servent la compréhension, comme dans un manga éducatif. **Un prompt complet par image (DEC-056)** : Claude remplit ce gabarit pour chaque image et donne à JG autant de prompts complets, prêts à coller, qu'il y a d'images ; jamais de gabarit à compléter ni de liste d'objets entre crochets. Gabarit du prompt :
 
 ```text
 Dans le style exact de la fiche de référence Lina et Cubo (jointe) : [OBJET OU DÉCOR, ex. une balance de pharmacie vue de face].

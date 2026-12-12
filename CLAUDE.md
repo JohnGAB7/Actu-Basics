@@ -49,7 +49,7 @@ Refonte manga (DEC-045, JG, 12/12/2026) : tout le catalogue est refait en manga/
 
 Personnages (DEC-046) : Lina et Cubo restent ; les nouveaux personnages sont créés au fur et à mesure, à partir de planches que JG fait dessiner. John, mentor actuaire sans âge, est validé. Jamais de photo de JG dans le dépôt. Motif des bandeaux : « mixte panafricain » (DEC-047).
 
-Illustrations (DEC-048) : Claude ne dessine pas les objets, décors ou designs ; il donne à JG un prompt ChatGPT prêt à coller (gabarit dans `docs/technique/style-manga.md`), JG renvoie l'image, Claude la détoure et l'intègre. Nombres, formules et graphiques restent dessinés par le moteur. Jamais de logo dessiné par ChatGPT. Ordre de travail (DEC-052) : les images sont demandées à JG d'abord, avant de construire la vidéo ; aucune vidéo sans ses illustrations et ses animations.
+Illustrations (DEC-048) : Claude ne dessine pas les objets, décors ou designs ; il donne à JG un prompt ChatGPT prêt à coller (gabarit dans `docs/technique/style-manga.md`), JG renvoie l'image, Claude la détoure et l'intègre. Nombres, formules et graphiques restent dessinés par le moteur. Jamais de logo dessiné par ChatGPT. Un prompt complet, prêt à coller, pour chaque image (DEC-056). Ordre de travail (DEC-052) : les images sont demandées à JG d'abord, avant de construire la vidéo ; aucune vidéo sans ses illustrations et ses animations.
 
 Publications (DEC-049) : les 25 vidéos courtes sont passées en privé le 12/12/2026. Le registre `contenus/registre-publications.yaml` dit ce qui est en ligne ; le tenir à jour avec les liens que JG donne.
 
