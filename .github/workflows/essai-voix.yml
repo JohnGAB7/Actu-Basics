@@ -1,0 +1,104 @@
+# ESSAI DE VOIX GRATUITES (demande de JG, 12/12/2026) : le même extrait lu par Chatterbox (voix actuelle),
+# Qwen3-TTS (Alibaba, Apache 2.0) et Kyutai TTS (CC BY 4.0), en français et en anglais, sur processeur.
+# Sortie : un artefact « essai-voix » avec un MP3 par voix et par langue, nommés A, B, C… pour une écoute
+# à l'aveugle (correspondance dans CORRESPONDANCE.txt). Rien ne change dans les vidéos : c'est un essai.
+name: Essai de voix gratuites
+
+on:
+  pull_request:
+    paths: [".github/workflows/essai-voix.yml", "outils/essai-voix/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  chatterbox:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: |
+            production/requirements*.txt
+            production/contraintes.txt
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - run: pip install -r production/requirements.txt -r production/requirements-voix.txt -c production/contraintes.txt
+      - uses: actions/cache@v4
+        with:
+          path: production/voix
+          key: voix-${{ hashFiles('production/tts.yaml') }}
+      - run: python production/telecharger_voix.py
+      - uses: ./.github/actions/chatterbox
+      - run: python outils/essai-voix/chatterbox_et_references.py phrases
+      - uses: actions/upload-artifact@v4
+        with:
+          name: phrases-chatterbox
+          path: phrases/
+
+  qwen3:
+    needs: chatterbox          # référence de timbre : la même que Chatterbox (Kokoro)
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        modele: ["Qwen/Qwen3-TTS-12Hz-1.7B-Base", "Qwen/Qwen3-TTS-12Hz-0.6B-Base"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg sox libsox-fmt-all
+      - run: |
+          pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          pip install -q -U qwen-tts soundfile pyyaml
+      - uses: actions/download-artifact@v4
+        with:
+          name: phrases-chatterbox
+          path: refs
+      - run: python outils/essai-voix/qwen3.py "${{ matrix.modele }}" refs phrases
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: phrases-${{ strategy.job-index }}-qwen3
+          path: phrases/
+
+  kyutai:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: |
+          pip install -q torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -q "moshi==0.2.11" sphn pyyaml huggingface_hub
+      - run: python outils/essai-voix/kyutai.py phrases
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: phrases-kyutai
+          path: phrases/
+
+  assembler:
+    needs: [chatterbox, qwen3, kyutai]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: phrases-*
+          path: tout
+      - run: python3 outils/essai-voix/assembler.py tout essai-voix
+      - uses: actions/upload-artifact@v4
+        with:
+          name: essai-voix
+          path: essai-voix/
+          retention-days: 30
