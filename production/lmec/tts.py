@@ -5,11 +5,11 @@ Chaque fournisseur transforme UNE phrase en un fichier WAV. Le reste de la chaî
 
 Fournisseurs :
   kokoro      local, gratuit, hors ligne (paquet `kokoro-onnx` + modèle Kokoro-82M téléchargé) ;
-              moteur prioritaire, Piper en secours (voir docs/voice-licenses.md)
+              voix des vidéos rendues avant le 28/11/2026, Piper en secours (voir docs/voice-licenses.md)
   piper       local, gratuit, hors ligne (paquet `piper-tts` + modèle de voix téléchargé)
   chatterbox  local, gratuit (Chatterbox Multilingual V3, licence MIT), dans son propre environnement
-              Python (LMEC_CHATTERBOX_PYTHON) ; timbre calqué sur un extrait Kokoro ; Kokoro en secours.
-              Voix française retenue par JG le 28/11/2026 après écoute comparée.
+              Python (LMEC_CHATTERBOX_PYTHON) ; timbre calqué sur un extrait Kokoro ; aucun secours.
+              Voix retenue par JG en français (28/11/2026) puis en anglais (29/11/2026).
   openai      API OpenAI (clé OPENAI_API_KEY), payant à l'usage
   elevenlabs  API ElevenLabs (clé ELEVENLABS_API_KEY), abonnement
   manuel      fichiers enregistrés à la main (un par scène)

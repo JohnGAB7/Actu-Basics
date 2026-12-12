@@ -101,8 +101,8 @@ Niveaux : `decouverte` (grand public), `lycee`, `licence`, `master`, `profession
 Conclusion : « Un chiffre ne raconte pas toujours toute l'histoire. Apprendre à le comprendre change notre façon de voir le monde. ACTU-BASICS — Éveiller par les chiffres. »
 
 **Points à arbitrer par JG** :
-- Voix : Kokoro (gratuit, local) est la voix prioritaire, Piper le secours. À valider à l'écoute ; licences et attribution SIWIS dans `docs/voice-licenses.md`.
-- Prononciation française de « ACTU-BASICS » par Kokoro (« aktybazik ») : à confirmer ou à corriger dans le lexique de `production/tts.yaml`.
+- Voix : tranché. La vidéo de lancement a été rendue avec Kokoro ; depuis, la voix des vidéos est Chatterbox seul, en français et en anglais, sans secours (`DECISION_LOG.md`, DEC-026, DEC-027 et DEC-034). Licences dans `docs/voice-licenses.md`.
+- Prononciation française de « ACTU-BASICS » : corrigée dans le lexique de `production/tts.yaml` (écriture phonétique pour la voix seulement).
 - Identité sonore : signature et nappe synthétisées, prototypes sans droits.
 
 ## 7. Ce qui reste à faire avant la production en série
