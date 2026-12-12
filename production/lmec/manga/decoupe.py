@@ -16,7 +16,7 @@ from PIL import Image, ImageFilter
 from scipy import ndimage
 
 DOSSIER = Path(__file__).resolve().parents[3] / "assets/personnages/manga"
-FONDS = {"planche-sprites": (244, 241, 237), "fiche-personnages": (252, 246, 238), "planche-john": (248, 244, 239)}   # couleur du papier
+FONDS = {"planche-sprites": (244, 241, 237), "fiche-personnages": (252, 246, 238), "planche-john": (248, 243, 238)}   # couleur du papier
 
 # nom : (planche, boîte x0, y0, x1, y1[, vider les creux fermés couleur papier, surface minimale gardée])
 SPRITES = {
@@ -36,16 +36,16 @@ SPRITES = {
     "lina-salue": ("fiche-personnages", (345, 376, 575, 1005), True, 600),
     "cubo-montre": ("fiche-personnages", (625, 455, 975, 770), True, 600),
     # John, actuaire senior chez Actu-Basics Assurance (entreprise fictive), mentor de Lina ; planche de JG du 12/12/2026
-    "john-neutre": ("planche-john", (180, 0, 545, 276), False, 150, 14),
-    "john-surprise": ("planche-john", (585, 0, 950, 276), False, 150, 14),
-    "john-joie": ("planche-john", (990, 0, 1355, 276), False, 150, 14),
-    "john-gene": ("planche-john", (180, 280, 545, 550), False, 150, 14),
-    "john-determine": ("planche-john", (585, 280, 950, 550), False, 150, 14),
-    "john-reflechi": ("planche-john", (990, 280, 1355, 550), False, 150, 14),
-    "john-explique": ("planche-john", (140, 552, 430, 1024), True, 600, 14),
-    "john-tablette": ("planche-john", (495, 552, 710, 1024), True, 600, 14),
-    "john-salue": ("planche-john", (820, 552, 1045, 1024), True, 600, 14),
-    "john-attend": ("planche-john", (1170, 552, 1385, 1024), True, 600, 14),
+    "john-neutre": ("planche-john", (240, 0, 560, 262), False, 150, 14),
+    "john-surprise": ("planche-john", (608, 0, 928, 262), False, 150, 14),
+    "john-joie": ("planche-john", (974, 0, 1294, 262), False, 150, 14),
+    "john-gene": ("planche-john", (240, 262, 566, 520), False, 150, 14),
+    "john-determine": ("planche-john", (607, 262, 933, 520), False, 150, 14),
+    "john-reflechi": ("planche-john", (970, 262, 1292, 520), False, 150, 14),
+    "john-explique": ("planche-john", (198, 522, 485, 1024), True, 600, 14),
+    "john-tablette": ("planche-john", (505, 522, 735, 1024), True, 600, 14),
+    "john-salue": ("planche-john", (807, 522, 1039, 1024), True, 600, 14),
+    "john-attend": ("planche-john", (1108, 522, 1339, 1024), True, 600, 14),
 }
 
 
