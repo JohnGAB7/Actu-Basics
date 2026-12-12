@@ -338,6 +338,8 @@ def lina(expression: str = "neutre", hauteur: int = 560, cligne: bool = False, r
     d.line([(cx - 222 * k, yb + hb), (cx + 222 * k, yb + hb)], fill=ENCRE, width=int(4 * k))
     d.polygon([(cx - 70 * k, cy + 200 * k), (cx, cy + 300 * k), (cx + 70 * k, cy + 200 * k)], fill=ENCRE)
     d.polygon([(cx - 56 * k, cy + 204 * k), (cx, cy + 284 * k), (cx + 56 * k, cy + 204 * k)], fill=(255, 255, 255))
+    for sg in (-1, 1):
+        d.line([(cx + sg * 40 * k, cy + 240 * k), (cx + sg * 46 * k, cy + 320 * k)], fill=OR, width=int(8 * k))
     # sigma brodé sur le sweat (clin d'œil à la marque, dessiné, pas le logo)
     f = ImageFont.truetype("DejaVuSans-Bold.ttf", 56 * k)
     d.text((cx + 110 * k, cy + 235 * k), "Σ", font=f, fill=OR, stroke_width=3 * k, stroke_fill=ENCRE)
@@ -365,12 +367,18 @@ def lina(expression: str = "neutre", hauteur: int = 560, cligne: bool = False, r
     for _ in range(26):
         px, py, q = cx + rnd.uniform(-140, 140) * k, cy + rnd.uniform(-185, -70) * k, 11 * k
         d.arc([px - q, py - q, px + q, py + q], rnd.randrange(0, 360), rnd.randrange(0, 360) + 200, fill=BOUCLE_LINA, width=int(3 * k))
+    # mèches bouclées qui encadrent le visage
+    for sg in (-1, 1):
+        for j in range(3):
+            px, py = cx + sg * (150 - j * 4) * k, cy - 30 * k + j * 30 * k
+            d.arc([px - 14 * k, py - 14 * k, px + 14 * k, py + 14 * k], 90 if sg < 0 else 270, 360 + (90 if sg < 0 else 270) - 60,
+                  fill=CHEVEUX, width=int(7 * k))
     # bandeau jaune à losanges bleus entre la calotte et les macarons
-    d.arc([cx - 172 * k, cy - 200 * k, cx + 172 * k, cy + 40 * k], 200, 340, fill=OR, width=int(26 * k))
+    d.arc([cx - 172 * k, cy - 200 * k, cx + 172 * k, cy + 40 * k], 200, 340, fill=OR, width=int(34 * k))
     for a in range(212, 336, 16):
         r = math.radians(a)
         px, py = cx + math.cos(r) * 159 * k, cy - 80 * k + math.sin(r) * 107 * k
-        d.polygon([(px, py - 8 * k), (px + 7 * k, py), (px, py + 8 * k), (px - 7 * k, py)], fill=BLEU)
+        d.polygon([(px, py - 11 * k), (px + 9 * k, py), (px, py + 11 * k), (px - 9 * k, py)], fill=BLEU)
     # yeux
     ey = cy + 20 * k
     etat = {"surprise": "grand", "joie": "joie"}.get(expression, "ouvert")
@@ -475,7 +483,7 @@ def cubo(expression: str = "neutre", hauteur: int = 420, cligne: bool = False, b
         bras_trait(g, (x0 - 60 * k, y0 + s * 0.75), (x0 - 70 * k, y0 + s * 0.92))
         bras_trait(dr, (x0 + s + 60 * k, y0 + s * 0.75), (x0 + s + 70 * k, y0 + s * 0.92))
     # lunettes rondes et yeux
-    ey = y0 + s * 0.42
+    ey = y0 + s * 0.38
     for i, sgn in enumerate((-1, 1)):
         ex = x0 + s / 2 + sgn * 72 * k
         ferme = cligne or (expression == "malin" and sgn == 1)
@@ -489,7 +497,7 @@ def cubo(expression: str = "neutre", hauteur: int = 420, cligne: bool = False, b
         d.ellipse([ex - 52 * k, ey - 50 * k, ex + 52 * k, ey + 50 * k], outline=ENCRE, width=int(7 * k))
     d.line([(x0 + s / 2 - 20 * k, ey - 8 * k), (x0 + s / 2 + 20 * k, ey - 8 * k)], fill=ENCRE, width=int(7 * k))
     # bouche
-    my = y0 + s * 0.74
+    my = y0 + s * 0.66
     mx = x0 + s / 2
     if expression in ("explique", "joie"):
         d.chord([mx - 44 * k, my - 30 * k, mx + 44 * k, my + 38 * k], 0, 180, fill=ENCRE)
@@ -498,6 +506,11 @@ def cubo(expression: str = "neutre", hauteur: int = 420, cligne: bool = False, b
         d.arc([mx - 40 * k, my - 30 * k, mx + 30 * k, my + 14 * k], 20, 150, fill=ENCRE, width=int(8 * k))
     else:
         d.arc([mx - 34 * k, my - 28 * k, mx + 34 * k, my + 12 * k], 20, 160, fill=ENCRE, width=int(8 * k))
+    # nœud papillon jaune (repris des planches de personnages validées par JG, 11/12/2026)
+    nx, ny = x0 + s / 2, y0 + s - 34 * k
+    for sg in (-1, 1):
+        d.polygon([(nx, ny), (nx + sg * 62 * k, ny - 34 * k), (nx + sg * 62 * k, ny + 34 * k)], fill=OR, outline=ENCRE, width=int(6 * k))
+    d.ellipse([nx - 16 * k, ny - 16 * k, nx + 16 * k, ny + 16 * k], fill=OR, outline=ENCRE, width=int(6 * k))
     im = reduire(im.crop(im.getbbox()))
     if hauteur != im.height:
         im = im.resize((int(im.width * hauteur / im.height), hauteur), Image.LANCZOS)
