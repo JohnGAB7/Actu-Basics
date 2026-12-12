@@ -1,0 +1,923 @@
+# Parcours statistique, vidéo 5 (DEC-053, DEC-054) : « Pourcentages, graphiques et premières probabilités : lire un
+# chiffre sans erreur ». BROUILLON, non validé par JG. Fil « état des lieux », hors alternance.
+# Compétences : S1.08 (pourcentages, points, taux), S1.09 (lire et critiquer un graphique), S1.10 (données, éthique et
+# vie privée), S1.11 (premier contact avec le hasard). Prérequis : vidéos 1 à 4 du parcours.
+# Refonte effective (DEC-054) : fil rouge, exemples et exercices neufs (aucun repris des anciennes leçons courtes).
+# Format étudiant : 4 chapitres (définition formelle, explication simple, exemples résolus, erreurs fréquentes,
+# exercices gradués jusqu'au type examen), résumé, question au public, appel à l'action au tutoiement, salutations et
+# « À suivre » (DEC-057). Actu-Basics Assurance / Insurance : entreprise fictive, annoncée comme telle.
+# Images de JG demandées le 12/12 (DEC-052, DEC-056) : décor kiosque-journaux, objets journal, loupe, dossier-cadenas.
+# Chaque nombre est recalculé (verifier) ; la simulation des pièces : random.Random(2026), 10 séries de 50 lancers.
+id: 2026-12-manga-stat-05-pourcentages-graphiques-hasard
+type_fiche: manga
+langues: [fr, en]
+competence:
+  fr: "Calculer une évolution en points et en pourcentage, comparer des taux, critiquer un graphique, mesurer un risque de réidentification, lire une chance comme une fréquence"
+  en: "Compute a change in points and in percent, compare rates, criticise a chart, measure a re-identification risk, read a chance as a frequency"
+validation:
+  statut: brouillon
+
+editions:
+  fr:
+    titre: "Pourcentages, graphiques et premières probabilités : lire un chiffre sans erreur | Parcours statistique 5"
+    miniature: "+1 POINT OU +25 % ?"
+    description: >-
+      Cinquième épisode du Parcours statistique, du niveau bac jusqu'aux examens d'actuariat. Lina vérifie quatre gros
+      titres sur Actu-Basics Assurance, une entreprise fictive. Tu apprends à calculer une évolution en points et en
+      pourcentage, à enchaîner des hausses avec les coefficients multiplicateurs et à comparer des groupes avec un taux
+      pour 1 000 ; à repérer un axe tronqué, une double échelle et une surface trompeuse ; à distinguer
+      pseudonymisation et anonymisation et à compter les combinaisons qui rendent une personne unique ; enfin à écrire
+      une chance de trois façons, à voir le hasard d'un échantillon et à distinguer rare et impossible. Définitions
+      formelles, exemples résolus pas à pas, erreurs fréquentes et exercices corrigés jusqu'au type examen.
+    hashtags: ["#statistiques", "#pourcentages", "#graphiques", "#bac", "#manga"]
+  en:
+    titre: "Percentages, charts and first probabilities: reading a number correctly | Statistics path 5"
+    miniature: "+1 POINT OR +25%?"
+    description: >-
+      Fifth episode of the Statistics path, from high school to actuarial exams. Lina checks four headlines about
+      Actu-Basics Insurance, a fictional company. You learn to compute a change in percentage points and in percent,
+      to chain increases with multipliers and to compare groups with a rate per 1,000; to spot a truncated axis, a
+      dual axis and a misleading area; to tell pseudonymisation from anonymisation and to count the combinations that
+      make a person unique; and finally to write a chance in three ways, to see the randomness of a sample and to tell
+      rare from impossible. Formal definitions, worked examples step by step, common mistakes and solved exercises up
+      to exam level.
+    hashtags: ["#statistics", "#percentages", "#charts", "#math", "#manga"]
+
+pages:
+  # ------------------------------------------------------------------ ouverture
+  - type: scene
+    decor: kiosque-journaux
+    objets: [{nom: journal, x: 760, y: 520, hauteur: 260, a: [0, 0.5]}]
+    persos: [{nom: lina-salue, x: 330, hauteur: 560}, {nom: cubo-joyeux, x: 1600, hauteur: 420, a: [1, 0.0]}]
+    bulles:
+      - {texte: {fr: "Sinistres : +1 % seulement !", en: "Claims: only +1%!"}, x: 1100, y: 190, largeur: 420, a: [1, 0.3]}
+      - {texte: {fr: "Les vols explosent !", en: "Thefts are exploding!"}, x: 1150, y: 380, largeur: 380, a: [2, 0.1]}
+      - {texte: {fr: "Données anonymes !", en: "Anonymous data!"}, x: 720, y: 200, largeur: 360, a: [2, 0.4]}
+      - {texte: {fr: "1 chance sur 25 !", en: "1 chance in 25!"}, x: 700, y: 360, largeur: 330, a: [2, 0.7]}
+    cartouche: {texte: {fr: "Quatre gros titres, quatre pièges à démonter", en: "Four headlines, four traps to take apart"}, a: [3, 0.0]}
+    voix:
+      fr: ["Bonjour et bienvenue sur Actu-Basics ! Ce matin, Lina passe au kiosque et achète le journal du quartier.",
+           "En une, un article sur Actu-Basics Assurance, une entreprise fictive. Les sinistres auto n'auraient augmenté que de un pour cent.",
+           "Plus loin, on lit que les vols de motos explosent, que les données des clients sont anonymes, et qu'on a une chance sur vingt-cinq de se faire voler sa moto.",
+           "Quatre gros titres, et derrière chacun, un piège. Dans cet épisode, tu vas apprendre à les démonter un par un."]
+      en: ["Hello and welcome to Actu-Basics! This morning, Lina stops at the kiosk and buys the local newspaper.",
+           "On the front page, an article about Actu-Basics Insurance, a fictional company. Car claims supposedly rose by only one percent.",
+           "Further on, we read that motorbike thefts are exploding, that customer data is anonymous, and that you have a one in twenty-five chance of having your motorbike stolen.",
+           "Four headlines, and behind each one, a trap. In this episode, you will learn to take them apart one by one."]
+
+  - type: scene
+    decor: salle-de-classe
+    opacite_decor: 0.35
+    persos: [{nom: cubo-explique, x: 960, hauteur: 520}]
+    bulles: [{texte: {fr: "Prérequis : les vidéos 1 à 4 !", en: "Prerequisite: videos 1 to 4!"}, x: 960, y: 230, largeur: 560, a: [0, 0.2]}]
+    voix:
+      fr: ["Bienvenue dans le cinquième épisode du parcours statistique. Tu as besoin des vidéos un à quatre, surtout des fractions, de la règle de trois et des puissances de dix."]
+      en: ["Welcome to the fifth episode of the statistics path. You need videos one to four, especially fractions, the rule of three and powers of ten."]
+
+  - type: scene
+    titre: {fr: "AU PROGRAMME", en: "WHAT YOU WILL LEARN"}
+    x_liste: 720
+    liste:
+      - {texte: {fr: "Pourcentages, points et taux", en: "Percentages, points and rates"}, a: [1, 0.0]}
+      - {texte: {fr: "Lire et critiquer un graphique", en: "Reading and criticising a chart"}, a: [2, 0.0]}
+      - {texte: {fr: "Données, éthique et vie privée", en: "Data, ethics and privacy"}, a: [3, 0.0]}
+      - {texte: {fr: "Premier contact avec le hasard", en: "A first look at chance"}, a: [4, 0.0]}
+    persos: [{nom: cubo-tableau, x: 400, hauteur: 380}]
+    voix:
+      fr: ["Voici les quatre chapitres de cet épisode.",
+           "Un, calculer une évolution en points et en pourcentage, et comparer des groupes avec un taux.",
+           "Deux, lire un graphique sans se laisser tromper par ses axes ou ses surfaces.",
+           "Trois, comprendre pourquoi un fichier sans nom n'est pas forcément anonyme.",
+           "Quatre, lire une chance comme une fréquence, et voir le hasard caché dans chaque échantillon."]
+      en: ["Here are the four chapters of this episode.",
+           "One, compute a change in points and in percent, and compare groups with a rate.",
+           "Two, read a chart without being fooled by its axes or its areas.",
+           "Three, understand why a file without names is not necessarily anonymous.",
+           "Four, read a chance as a frequency, and see the randomness hidden in every sample."]
+
+  # ------------------------------------------------------------------ chapitre 1 · pourcentages, points et taux (S1.08)
+  - type: scene
+    titre: {fr: "CHAPITRE 1", en: "CHAPTER 1"}
+    sous_titre: {fr: "pourcentages, points et taux", en: "percentages, points and rates"}
+    decor: kiosque-journaux
+    objets: [{nom: journal, x: 980, y: 520, hauteur: 300, a: [0, 0.2]}]
+    persos: [{nom: lina-reflechie, x: 330, hauteur: 520}]
+    bulles: [{texte: {fr: "De 4 % à 5 % : +1 % seulement ?", en: "From 4% to 5%: only +1%?"}, x: 1300, y: 220, largeur: 460, a: [0, 0.6]}]
+    cartouche: {texte: {fr: "Contrats auto d'Actu-Basics Assurance : 4 % sinistrés en 2024, 5 % en 2025", en: "Actu-Basics Insurance car policies: 4% with a claim in 2024, 5% in 2025"}, a: [1, 0.0]}
+    voix:
+      fr: ["Chapitre un. Le premier titre dit que la part des contrats auto touchés par un sinistre est passée de quatre à cinq pour cent.",
+           "Le journaliste conclut à une hausse de un pour cent seulement. A-t-il raison ? Pour le savoir, il faut d'abord définir un pourcentage."]
+      en: ["Chapter one. The first headline says the share of car policies hit by a claim went from four to five percent.",
+           "The journalist concludes it is an increase of only one percent. Is he right? To find out, we first need to define a percentage."]
+
+  - type: definition
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "pourcentage", en: "percentage"}
+    hypotheses:
+      fr: "Soit une base de b éléments, dont a ont une propriété (0 ≤ a ≤ b).\nLe pourcentage de la propriété dans cette base est p = (a ÷ b) × 100."
+      en: "Let a base contain b elements, a of which have a property (0 ≤ a ≤ b).\nThe percentage of the property in this base is p = (a ÷ b) × 100."
+    formule: 'p=\dfrac{a}{b}\times 100'
+    lecture: {fr: "Toujours se demander : pour cent de quoi ?", en: "Always ask: percent of what?"}
+    bulle: {fr: "Sans base, pas de pourcentage !", en: "No base, no percentage!"}
+    voix:
+      fr: ["Définition. On part d'une base de b éléments, dont a ont une propriété. Le pourcentage de cette propriété vaut a divisé par b, multiplié par cent.",
+           "C'est une fraction ramenée à cent, comme en vidéo quatre. Avant de lire un pourcentage, demande toujours pour cent de quoi."]
+      en: ["Definition. We start from a base of b elements, a of which have a property. The percentage of this property is a divided by b, times one hundred.",
+           "It is a fraction scaled to one hundred, as in video four. Before reading a percentage, always ask percent of what."]
+
+  - type: calcul
+    titre: {fr: "EXEMPLE 1.1", en: "EXAMPLE 1.1"}
+    sous_titre: {fr: "deux pourcentages sur la même base", en: "two percentages on the same base"}
+    cartouche: {fr: "1 200 contrats auto · 48 sinistrés en 2024 · 60 en 2025", en: "1,200 car policies · 48 with a claim in 2024 · 60 in 2025"}
+    lignes:
+      - {tex: {fr: '2024 :\ \dfrac{48}{1\,200}\times 100=0{,}04\times 100=4\ \%', en: '2024:\ \dfrac{48}{1{,}200}\times 100=0.04\times 100=4\%'}, a: [0, 0.5]}
+      - {tex: {fr: '2025 :\ \dfrac{60}{1\,200}\times 100=0{,}05\times 100=5\ \%', en: '2025:\ \dfrac{60}{1{,}200}\times 100=0.05\times 100=5\%'}, a: [1, 0.3]}
+    resultat: {tex: {fr: '4\ \%\ \rightarrow\ 5\ \%', en: '4\%\ \rightarrow\ 5\%'}, a: [2, 0.1]}
+    verification:
+      a: [2, 0.5]
+      bulle: {fr: "Les chiffres du journal sont justes.", en: "The newspaper's numbers are right."}
+    voix:
+      fr: ["Exemple résolu. L'entreprise assure mille deux cents voitures. En deux mille vingt-quatre, quarante-huit ont eu un sinistre, soit zéro virgule zéro quatre, donc quatre pour cent.",
+           "En deux mille vingt-cinq, soixante ont eu un sinistre. Soixante divisé par mille deux cents donne zéro virgule zéro cinq, donc cinq pour cent.",
+           "Les deux pourcentages du journal sont justes. C'est la façon de décrire le changement qui pose problème."]
+      en: ["Worked example. The company insures one thousand two hundred cars. In twenty twenty-four, forty-eight had a claim, which is zero point zero four, so four percent.",
+           "In twenty twenty-five, sixty had a claim. Sixty divided by one thousand two hundred gives zero point zero five, so five percent.",
+           "Both percentages in the newspaper are right. The problem is the way the change is described."]
+
+  - type: definition
+    titre: {fr: "DÉFINITIONS", en: "DEFINITIONS"}
+    sous_titre: {fr: "écart en points et évolution en pourcentage", en: "gap in points and percentage change"}
+    hypotheses:
+      fr: "Soient deux pourcentages t₁ (départ) et t₂ (arrivée), avec t₁ > 0.\nL'écart en points de pourcentage est t₂ − t₁ ; l'évolution en pourcentage est (t₂ − t₁) ÷ t₁ × 100."
+      en: "Let t₁ (start) and t₂ (end) be two percentages, with t₁ > 0.\nThe gap in percentage points is t₂ − t₁; the percentage change is (t₂ − t₁) ÷ t₁ × 100."
+    formule: {fr: '\text{écart}=t_2-t_1\qquad \text{évolution}=\dfrac{t_2-t_1}{t_1}\times 100', en: '\text{gap}=t_2-t_1\qquad \text{change}=\dfrac{t_2-t_1}{t_1}\times 100'}
+    lecture: {fr: "Deux mesures justes du même changement", en: "Two correct measures of the same change"}
+    voix:
+      fr: ["Définitions. Soient deux pourcentages, t un au départ et t deux à l'arrivée. L'écart en points de pourcentage est la simple différence, t deux moins t un.",
+           "L'évolution en pourcentage rapporte cette différence à la valeur de départ, puis multiplie par cent. Ce sont deux mesures justes du même changement, mais elles ne disent pas la même chose."]
+      en: ["Definitions. Let t one be a starting percentage and t two an ending one. The gap in percentage points is the simple difference, t two minus t one.",
+           "The percentage change divides this difference by the starting value, then multiplies by one hundred. Both are correct measures of the same change, but they do not say the same thing."]
+
+  - type: calcul
+    titre: {fr: "EXEMPLE 1.2", en: "EXAMPLE 1.2"}
+    sous_titre: {fr: "de 4 % à 5 %", en: "from 4% to 5%"}
+    lignes:
+      - {tex: {fr: '\text{écart}=5-4=1\ \text{point}', en: '\text{gap}=5-4=1\ \text{point}'}, a: [0, 0.3]}
+      - {tex: {fr: '\text{évolution}=\dfrac{5-4}{4}\times 100=0{,}25\times 100=25\ \%', en: '\text{change}=\dfrac{5-4}{4}\times 100=0.25\times 100=25\%'}, a: [1, 0.3]}
+    resultat: {tex: {fr: '+1\ \text{point}=+25\ \%', en: '+1\ \text{point}=+25\%'}, a: [2, 0.1]}
+    verification:
+      a: [2, 0.5]
+      bulle: {fr: "Un quart de sinistres en plus !", en: "A quarter more claims!"}
+    voix:
+      fr: ["Calculons l'écart. Cinq moins quatre égale un point de pourcentage.",
+           "Calculons l'évolution. Cinq moins quatre, divisé par quatre, donne zéro virgule vingt-cinq. Fois cent, cela fait vingt-cinq pour cent.",
+           "Le taux de sinistres a donc augmenté de un point, c'est-à-dire de vingt-cinq pour cent. Il y a un quart de sinistres en plus, pas un pour cent."]
+      en: ["Let us compute the gap. Five minus four equals one percentage point.",
+           "Let us compute the change. Five minus four, divided by four, gives zero point two five. Times one hundred, that is twenty-five percent.",
+           "So the claim rate rose by one point, that is by twenty-five percent. There are a quarter more claims, not one percent more."]
+
+  - type: erreur
+    bulle: {fr: "De 4 % à 5 %, c'est +1 % !", en: "From 4% to 5% is +1%!"}
+    faux: {fr: '4\ \%\ \rightarrow\ 5\ \%\ :\ +1\ \%', en: '4\%\ \rightarrow\ 5\%:\ +1\%'}
+    explication: {fr: '4\ \%\times 1{,}01=4{,}04\ \%', en: '4\%\times 1.01=4.04\%'}
+    cartouche: {fr: "Entre deux pourcentages, on dit « points », ou on calcule l'évolution.", en: "Between two percentages, say \"points\", or compute the change."}
+    correction: {fr: '+1\ \text{point}\ =\ +25\ \%', en: '+1\ \text{point}\ =\ +25\%'}
+    voix:
+      fr: ["Erreur fréquente, dire qu'un taux qui passe de quatre à cinq pour cent a augmenté de un pour cent.",
+           "Une hausse de un pour cent ferait passer quatre pour cent à quatre virgule zéro quatre pour cent seulement. Entre deux pourcentages, on parle de points, ou bien on calcule l'évolution."]
+      en: ["A common mistake is saying that a rate going from four to five percent rose by one percent.",
+           "A one percent increase would only take four percent to four point zero four percent. Between two percentages, we speak of points, or we compute the change."]
+
+  - type: definition
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "coefficient multiplicateur", en: "multiplier"}
+    hypotheses:
+      fr: "Une évolution de t % multiplie une valeur V par c = 1 + t ÷ 100 (t < 0 pour une baisse).\nDeux évolutions successives multiplient V par le produit c₁ × c₂."
+      en: "A change of t% multiplies a value V by c = 1 + t ÷ 100 (t < 0 for a decrease).\nTwo successive changes multiply V by the product c₁ × c₂."
+    formule: 'c=1+\dfrac{t}{100}\qquad V_{\mathrm{final}}=V\times c_1\times c_2'
+    lecture: {fr: "On multiplie les coefficients, on n'additionne pas les pourcentages", en: "Multiply the multipliers, never add the percentages"}
+    voix:
+      fr: ["Définition. Une évolution de t pour cent multiplie une valeur par le coefficient un plus t sur cent. Une hausse de dix pour cent multiplie par un virgule un, une baisse de vingt pour cent par zéro virgule huit.",
+           "Quand deux évolutions se suivent, la valeur est multipliée par le produit des deux coefficients. On multiplie les coefficients, on n'additionne jamais les pourcentages."]
+      en: ["Definition. A change of t percent multiplies a value by the multiplier one plus t over one hundred. A ten percent rise multiplies by one point one, a twenty percent drop by zero point eight.",
+           "When two changes follow each other, the value is multiplied by the product of the two multipliers. Multiply the multipliers, never add the percentages."]
+
+  - type: calcul
+    titre: {fr: "EXEMPLE 1.3", en: "EXAMPLE 1.3"}
+    sous_titre: {fr: "deux hausses de 10 %", en: "two 10% increases"}
+    cartouche: {fr: "Prime d'assurance d'une moto-taxi : 80 000 F CFA, +10 % en 2024, +10 % en 2025", en: "Motorbike taxi insurance premium: 80,000 CFA F, +10% in 2024, +10% in 2025"}
+    lignes:
+      - {tex: {fr: '80\,000\times 1{,}1=88\,000', en: '80{,}000\times 1.1=88{,}000'}, a: [0, 0.6]}
+      - {tex: {fr: '88\,000\times 1{,}1=96\,800', en: '88{,}000\times 1.1=96{,}800'}, a: [1, 0.3]}
+      - {tex: {fr: '1{,}1\times 1{,}1=1{,}21', en: '1.1\times 1.1=1.21'}, a: [2, 0.2]}
+    resultat: {tex: {fr: '+21\ \%,\ \text{pas}\ +20\ \%', en: '+21\%,\ \text{not}\ +20\%'}, a: [2, 0.7]}
+    verification:
+      a: [3, 0.2]
+      bulle: {fr: "La 2e hausse porte sur 88 000 !", en: "The 2nd rise applies to 88,000!"}
+    voix:
+      fr: ["Exemple résolu. La prime d'assurance d'une moto-taxi vaut quatre-vingt mille francs CFA. Elle augmente de dix pour cent, on multiplie par un virgule un. On obtient quatre-vingt-huit mille francs.",
+           "L'année suivante, nouvelle hausse de dix pour cent. Quatre-vingt-huit mille fois un virgule un donne quatre-vingt-seize mille huit cents francs.",
+           "Le coefficient total vaut un virgule un fois un virgule un, soit un virgule vingt et un. La hausse totale est de vingt et un pour cent, pas de vingt.",
+           "Pourquoi un point de plus ? La deuxième hausse s'applique à quatre-vingt-huit mille francs, un prix déjà augmenté."]
+      en: ["Worked example. The insurance premium for a motorbike taxi is eighty thousand CFA francs. It rises by ten percent, so we multiply by one point one. We get eighty-eight thousand francs.",
+           "The next year, another ten percent rise. Eighty-eight thousand times one point one gives ninety-six thousand eight hundred francs.",
+           "The total multiplier is one point one times one point one, which is one point two one. The total rise is twenty-one percent, not twenty.",
+           "Why one point more? The second rise applies to eighty-eight thousand francs, a price that has already gone up."]
+
+  - type: calcul
+    titre: {fr: "EXEMPLE 1.4", en: "EXAMPLE 1.4"}
+    sous_titre: {fr: "revenir au prix de départ", en: "going back to the starting price"}
+    cartouche: {fr: "Une prime augmente de 25 %. Quelle baisse la ramène à son niveau de départ ?", en: "A premium rises by 25%. Which decrease brings it back to its starting level?"}
+    lignes:
+      - {tex: {fr: '1{,}25\times c=1', en: '1.25\times c=1'}, a: [0, 0.6]}
+      - {tex: {fr: 'c=\dfrac{1}{1{,}25}=0{,}8', en: 'c=\dfrac{1}{1.25}=0.8'}, a: [1, 0.3]}
+    resultat: {tex: {fr: '0{,}8=1-0{,}2\ :\ -20\ \%', en: '0.8=1-0.2:\ -20\%'}, a: [2, 0.2]}
+    verification:
+      a: [2, 0.7]
+      bulle: {fr: "+25 % puis −20 % : on revient au départ.", en: "+25% then −20%: back to the start."}
+    voix:
+      fr: ["Autre exemple. Une prime augmente de vingt-cinq pour cent. Quelle baisse la ramène exactement à son niveau de départ ? On cherche le coefficient c tel que un virgule vingt-cinq fois c égale un.",
+           "Donc c égale un divisé par un virgule vingt-cinq, soit zéro virgule huit.",
+           "Un coefficient de zéro virgule huit correspond à une baisse de vingt pour cent, et non de vingt-cinq. La baisse se calcule sur un prix plus grand, elle est donc plus petite en pourcentage."]
+      en: ["Another example. A premium rises by twenty-five percent. Which decrease brings it back exactly to its starting level? We look for the multiplier c such that one point two five times c equals one.",
+           "So c equals one divided by one point two five, which is zero point eight.",
+           "A multiplier of zero point eight means a twenty percent decrease, not twenty-five. The decrease is computed on a bigger price, so it is smaller in percent."]
+
+  - type: tableau
+    titre: {fr: "EXEMPLE 1.5", en: "EXAMPLE 1.5"}
+    sous_titre: {fr: "effectif, proportion et taux pour 1 000", en: "count, proportion and rate per 1,000"}
+    colonnes: [{fr: Agence, en: Branch}, {fr: "Motos assurées", en: "Insured bikes"}, {fr: "Vols", en: "Thefts"}, {fr: "Taux pour 1 000", en: "Rate per 1,000"}]
+    lignes:
+      - [{fr: "Nord", en: "North"}, {fr: "1 200", en: "1,200"}, "36", "30"]
+      - [{fr: "Sud", en: "South"}, {fr: "2 500", en: "2,500"}, "50", "20"]
+    a_lignes: {0: [0, 0.5], 1: [1, 0.2]}
+    surligne: [{colonne: 3, a: [2, 0.3]}]
+    cartouche: {fr: "36 ÷ 1 200 × 1 000 = 30 · 50 ÷ 2 500 × 1 000 = 20", en: "36 ÷ 1,200 × 1,000 = 30 · 50 ÷ 2,500 × 1,000 = 20"}
+    a_cartouche: [2, 0.1]
+    voix:
+      fr: ["Exemple résolu. L'agence Nord assure mille deux cents motos, et trente-six ont été volées cette année.",
+           "L'agence Sud en assure deux mille cinq cents, et cinquante ont été volées. Le Sud compte plus de vols.",
+           "Mais un effectif ne compare rien quand les bases diffèrent. On calcule un taux pour mille motos. Trente-six divisé par mille deux cents, fois mille, donne trente au Nord. Cinquante divisé par deux mille cinq cents, fois mille, donne vingt au Sud. Le risque de vol est plus élevé au Nord."]
+      en: ["Worked example. The North branch insures one thousand two hundred motorbikes, and thirty-six were stolen this year.",
+           "The South branch insures two thousand five hundred, and fifty were stolen. The South has more thefts.",
+           "But a count compares nothing when the bases differ. We compute a rate per thousand bikes. Thirty-six divided by one thousand two hundred, times one thousand, gives thirty in the North. Fifty divided by two thousand five hundred, times one thousand, gives twenty in the South. The theft risk is higher in the North."]
+
+  - type: erreur
+    titre: {fr: "ERREUR FRÉQUENTE N° 2", en: "COMMON MISTAKE #2"}
+    bulle: {fr: "50 vols au Sud : c'est là qu'on vole le plus !", en: "50 thefts in the South: that's where it's worst!"}
+    faux: {fr: '50>36\ \Rightarrow\ \text{Sud plus risqué}', en: '50>36\ \Rightarrow\ \text{South riskier}'}
+    explication: {fr: '\text{bases différentes : }2\,500\ \text{contre}\ 1\,200', en: '\text{different bases: }2{,}500\ \text{versus}\ 1{,}200'}
+    cartouche: {fr: "Pour comparer des groupes de tailles différentes, on compare des taux, pas des effectifs.", en: "To compare groups of different sizes, compare rates, not counts."}
+    correction: {fr: '30\ \text{pour}\ 1\,000>20\ \text{pour}\ 1\,000', en: '30\ \text{per}\ 1{,}000>20\ \text{per}\ 1{,}000'}
+    voix:
+      fr: ["Erreur fréquente, comparer des effectifs entre des groupes de tailles différentes.",
+           "Le Sud a plus de vols parce qu'il assure plus de motos. Rapporté à mille motos, le Nord est plus touché, trente contre vingt."]
+      en: ["A common mistake is comparing counts between groups of different sizes.",
+           "The South has more thefts because it insures more bikes. Per thousand bikes, the North is hit harder, thirty against twenty."]
+
+  - type: exercice
+    sous_titre: {fr: "exercice 1.1 · application", en: "exercise 1.1 · direct application"}
+    pause: 6
+    enonce:
+      fr: "La part des clients qui résilient leur contrat passe de 12 % à 9 %.\nDonne l'écart en points, puis l'évolution en pourcentage."
+      en: "The share of customers who cancel their policy goes from 12% to 9%.\nGive the gap in points, then the percentage change."
+    lignes:
+      - {tex: {fr: '9-12=-3\ \text{points}', en: '9-12=-3\ \text{points}'}, a: [1, 0.2]}
+      - {tex: {fr: '\dfrac{9-12}{12}\times 100=-0{,}25\times 100', en: '\dfrac{9-12}{12}\times 100=-0.25\times 100'}, a: [2, 0.2]}
+    resultat: {tex: {fr: '-3\ \text{points}=-25\ \%', en: '-3\ \text{points}=-25\%'}}
+    voix:
+      fr: ["À toi ! La part des clients qui résilient leur contrat passe de douze à neuf pour cent. Donne l'écart en points, puis l'évolution en pourcentage. Mets la vidéo sur pause.",
+           "L'écart vaut neuf moins douze, soit moins trois points.",
+           "L'évolution vaut moins trois divisé par douze, soit moins zéro virgule vingt-cinq, fois cent.",
+           "Le recul est donc de trois points, ce qui fait une baisse de vingt-cinq pour cent. Les deux réponses sont justes et vont ensemble."]
+      en: ["Your turn! The share of customers who cancel their policy goes from twelve to nine percent. Give the gap in points, then the percentage change. Pause the video.",
+           "The gap is nine minus twelve, which is minus three points.",
+           "The change is minus three divided by twelve, which is minus zero point two five, times one hundred.",
+           "So the drop is three points, which is a twenty-five percent decrease. Both answers are correct and go together."]
+
+  - type: exercice
+    sous_titre: {fr: "exercice 1.2 · type examen", en: "exercise 1.2 · exam style"}
+    pause: 8
+    enonce:
+      fr: "Une prime augmente de 20 %, puis baisse de 10 %.\n(a) Évolution totale ? (b) Quelle baisse supplémentaire la ramènerait au départ (au centième de % près) ?"
+      en: "A premium rises by 20%, then falls by 10%.\n(a) Total change? (b) Which further decrease would bring it back to the start (to the nearest hundredth of a %)?"
+    lignes:
+      - {tex: {fr: '(a)\ 1{,}2\times 0{,}9=1{,}08\ :\ +8\ \%', en: '(a)\ 1.2\times 0.9=1.08:\ +8\%'}, a: [1, 0.3]}
+      - {tex: {fr: '(b)\ c=\dfrac{1}{1{,}08}\approx 0{,}9259', en: '(b)\ c=\dfrac{1}{1.08}\approx 0.9259'}, a: [2, 0.3]}
+    resultat: {tex: {fr: '1-0{,}9259=0{,}0741\ :\ -7{,}41\ \%', en: '1-0.9259=0.0741:\ -7.41\%'}}
+    voix:
+      fr: ["Exercice de type examen. Une prime augmente de vingt pour cent, puis baisse de dix pour cent. Quelle est l'évolution totale ? Et quelle baisse supplémentaire la ramènerait à son niveau de départ ? Mets la vidéo sur pause.",
+           "Pour la question a, on multiplie les coefficients. Un virgule deux fois zéro virgule neuf donne un virgule zéro huit, soit une hausse totale de huit pour cent, et non de dix.",
+           "Pour la question b, on cherche c tel que un virgule zéro huit fois c égale un. Donc c égale un divisé par un virgule zéro huit, environ zéro virgule neuf deux cinq neuf.",
+           "Un moins zéro virgule neuf deux cinq neuf donne zéro virgule zéro sept quatre un. Il faudrait donc une baisse d'environ sept virgule quarante et un pour cent."]
+      en: ["Exam-style exercise. A premium rises by twenty percent, then falls by ten percent. What is the total change? And which further decrease would bring it back to its starting level? Pause the video.",
+           "For question a, we multiply the multipliers. One point two times zero point nine gives one point zero eight, which is a total rise of eight percent, not ten.",
+           "For question b, we look for c such that one point zero eight times c equals one. So c equals one divided by one point zero eight, about zero point nine two five nine.",
+           "One minus zero point nine two five nine gives zero point zero seven four one. So we would need a decrease of about seven point four one percent."]
+
+  # ------------------------------------------------------------------ chapitre 2 · lire un graphique (S1.09)
+  - type: scene
+    titre: {fr: "CHAPITRE 2", en: "CHAPTER 2"}
+    sous_titre: {fr: "lire et critiquer un graphique", en: "reading and criticising a chart"}
+    decor: kiosque-journaux
+    objets: [{nom: journal, x: 980, y: 520, hauteur: 300, a: [0, 0.2]}]
+    persos: [{nom: lina-surprise, x: 330, hauteur: 520}, {nom: cubo-clin, x: 1600, hauteur: 400, a: [1, 0.2]}]
+    bulles: [{texte: {fr: "Les sinistres explosent !", en: "Claims are exploding!"}, x: 1250, y: 220, largeur: 420, a: [0, 0.6]}]
+    voix:
+      fr: ["Chapitre deux. Page trois, le journal publie un graphique sur les sinistres de l'entreprise, sous le titre : les sinistres explosent !",
+           "Cubo sourit. Avant de croire un graphique, il faut regarder ses axes."]
+      en: ["Chapter two. On page three, the newspaper prints a chart of the company's claims, under the headline: claims are exploding!",
+           "Cubo smiles. Before believing a chart, you have to look at its axes."]
+
+  - type: graphique
+    titre: {fr: "LE GRAPHIQUE DU JOURNAL", en: "THE NEWSPAPER'S CHART"}
+    forme: barres
+    abscisses: ["2024", "2025"]
+    series: [{valeurs: [480, 492]}]
+    axes: {gauche: {min: 476, max: 494, pas: 2, unite: {fr: "sinistres", en: "claims"}}}
+    signaler_axe: [1, 0.4]
+    perso: lina-surprise
+    bulle: {fr: "Quatre fois plus haut ?", en: "Four times taller?"}
+    a_bulle: [0, 0.8]
+    voix:
+      fr: ["Voici le graphique du journal. En deux mille vingt-quatre, quatre cent quatre-vingts sinistres. En deux mille vingt-cinq, quatre cent quatre-vingt-douze. La seconde barre paraît quatre fois plus haute.",
+           "Mais regarde le bas de l'axe vertical. Il ne commence pas à zéro, il commence à quatre cent soixante-seize."]
+      en: ["Here is the newspaper's chart. In twenty twenty-four, four hundred and eighty claims. In twenty twenty-five, four hundred and ninety-two. The second bar looks four times taller.",
+           "But look at the bottom of the vertical axis. It does not start at zero, it starts at four hundred and seventy-six."]
+
+  - type: calcul
+    titre: {fr: "EXEMPLE 2.1", en: "EXAMPLE 2.1"}
+    sous_titre: {fr: "ce que l'œil voit, ce que disent les chiffres", en: "what the eye sees, what the numbers say"}
+    lignes:
+      - {tex: {fr: '480-476=4\qquad 492-476=16', en: '480-476=4\qquad 492-476=16'}, a: [0, 0.4]}
+      - {tex: {fr: '\dfrac{16}{4}=4\ \text{fois plus haute à l’œil}', en: '\dfrac{16}{4}=4\ \text{times taller to the eye}'}, a: [1, 0.2]}
+      - {tex: {fr: '\dfrac{492-480}{480}\times 100=\dfrac{12}{480}\times 100', en: '\dfrac{492-480}{480}\times 100=\dfrac{12}{480}\times 100'}, a: [2, 0.2]}
+    resultat: {tex: {fr: '+2{,}5\ \%\ \text{seulement}', en: '+2.5\%\ \text{only}'}, a: [2, 0.7]}
+    verification:
+      a: [3, 0.2]
+      bulle: {fr: "Ça n'explose pas du tout !", en: "Nothing is exploding!"}
+    voix:
+      fr: ["Calculons ce que l'œil voit. Au-dessus de quatre cent soixante-seize, la première barre mesure quatre unités, la seconde seize.",
+           "Seize divisé par quatre égale quatre. Voilà pourquoi la seconde barre paraît quatre fois plus haute.",
+           "Calculons maintenant la vraie évolution. Quatre cent quatre-vingt-douze moins quatre cent quatre-vingts, divisé par quatre cent quatre-vingts, fois cent. On obtient deux virgule cinq pour cent.",
+           "Les sinistres ont augmenté de deux virgule cinq pour cent seulement. Ils n'explosent pas du tout."]
+      en: ["Let us compute what the eye sees. Above four hundred and seventy-six, the first bar is four units tall, the second sixteen.",
+           "Sixteen divided by four equals four. That is why the second bar looks four times taller.",
+           "Now let us compute the real change. Four hundred and ninety-two minus four hundred and eighty, divided by four hundred and eighty, times one hundred. We get two point five percent.",
+           "Claims rose by only two point five percent. Nothing is exploding at all."]
+
+  - type: graphique
+    titre: {fr: "MÊMES CHIFFRES, AXE À ZÉRO", en: "SAME NUMBERS, AXIS FROM ZERO"}
+    forme: barres
+    abscisses: ["2024", "2025"]
+    series: [{valeurs: [480, 492]}]
+    axes: {gauche: {min: 0, max: 500, pas: 100, unite: {fr: "sinistres", en: "claims"}}}
+    perso: cubo-montre
+    bulle: {fr: "Presque la même hauteur !", en: "Almost the same height!"}
+    a_bulle: [1, 0.2]
+    voix:
+      fr: ["Traçons exactement les mêmes chiffres, avec un axe qui part de zéro.",
+           "Les deux barres ont presque la même hauteur. C'est l'image fidèle d'une hausse de deux virgule cinq pour cent."]
+      en: ["Let us draw exactly the same numbers, with an axis starting at zero.",
+           "The two bars are almost the same height. That is the faithful picture of a two point five percent rise."]
+
+  - type: definition
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "axe tronqué", en: "truncated axis"}
+    hypotheses:
+      fr: "Un axe est tronqué quand il ne commence pas à zéro.\nSur un diagramme en barres, la hauteur visible devient v − min au lieu de v : les écarts paraissent agrandis."
+      en: "An axis is truncated when it does not start at zero.\nOn a bar chart, the visible height becomes v − min instead of v: gaps look magnified."
+    formule: {fr: '\text{hauteur visible}=v-\min', en: '\text{visible height}=v-\min'}
+    lecture: {fr: "Permis pour une courbe, trompeur pour des barres", en: "Fine for a line, misleading for bars"}
+    voix:
+      fr: ["Définition. Un axe est tronqué quand il ne commence pas à zéro. Sur des barres, la hauteur visible devient la valeur moins le minimum de l'axe, et les écarts paraissent agrandis.",
+           "Un axe tronqué n'est pas interdit. Pour une courbe, il montre de petites variations. Mais pour des barres, dont on compare les longueurs, il trompe. Repère toujours où commence l'axe."]
+      en: ["Definition. An axis is truncated when it does not start at zero. On bars, the visible height becomes the value minus the axis minimum, and the gaps look magnified.",
+           "A truncated axis is not forbidden. For a line, it shows small variations. But for bars, whose lengths we compare, it misleads. Always check where the axis starts."]
+
+  - type: graphique
+    titre: {fr: "DEUXIÈME PIÈGE", en: "SECOND TRAP"}
+    sous_titre: {fr: "la double échelle", en: "the dual axis"}
+    abscisses: ["2021", "2022", "2023", "2024", "2025"]
+    series:
+      - {valeurs: [1000, 1100, 1200, 1300, 1400], nom: {fr: "Contrats moto (gauche)", en: "Bike policies (left)"}, a: [0, 0.4]}
+      - {valeurs: [600, 660, 720, 780, 840], axe: droite, couleur: alerte, nom: {fr: "Contrats auto (droite)", en: "Car policies (right)"}, a: [1, 0.1]}
+    axes: {gauche: {min: 1000, max: 1400, pas: 100}, droite: {min: 0, max: 1000, pas: 200}}
+    perso: lina-reflechie
+    bulle: {fr: "Les motos dépassent les autos ?", en: "Bikes overtake cars?"}
+    a_bulle: [2, 0.1]
+    voix:
+      fr: ["Deuxième piège, la double échelle. En bleu, les contrats moto, lus sur l'axe de gauche, qui va de mille à mille quatre cents.",
+           "En orange, les contrats auto, lus sur l'axe de droite, qui va de zéro à mille. La courbe orange monte doucement.",
+           "Les courbes se croisent, et la bleue grimpe beaucoup plus vite. Le journal écrit que les motos dépassent les autos. Vérifions avec les chiffres."]
+      en: ["Second trap, the dual axis. In blue, bike policies, read on the left axis, which goes from one thousand to one thousand four hundred.",
+           "In orange, car policies, read on the right axis, which goes from zero to one thousand. The orange line rises gently.",
+           "The lines cross, and the blue one climbs much faster. The newspaper writes that bikes overtake cars. Let us check with the numbers."]
+
+  - type: calcul
+    titre: {fr: "EXEMPLE 2.2", en: "EXAMPLE 2.2"}
+    sous_titre: {fr: "les mêmes 40 %", en: "the same 40%"}
+    lignes:
+      - {tex: {fr: '\text{moto : }\dfrac{1\,400-1\,000}{1\,000}\times 100=40\ \%', en: '\text{bikes: }\dfrac{1{,}400-1{,}000}{1{,}000}\times 100=40\%'}, a: [0, 0.3]}
+      - {tex: {fr: '\text{auto : }\dfrac{840-600}{600}\times 100=40\ \%', en: '\text{cars: }\dfrac{840-600}{600}\times 100=40\%'}, a: [1, 0.3]}
+    resultat: {tex: {fr: '\text{même évolution, croisement sans valeur}', en: '\text{same change, meaningless crossing}'}, a: [2, 0.1]}
+    verification:
+      a: [2, 0.6]
+      bulle: {fr: "Le croisement vient des échelles !", en: "The crossing comes from the scales!"}
+    voix:
+      fr: ["Les contrats moto passent de mille à mille quatre cents. Quatre cents divisé par mille, fois cent, donne quarante pour cent.",
+           "Les contrats auto passent de six cents à huit cent quarante. Deux cent quarante divisé par six cents, fois cent, donne aussi quarante pour cent.",
+           "Les deux ont progressé exactement autant. Le croisement et la différence de pente ne viennent que du choix des deux échelles. Avec deux axes, compare les chiffres, jamais les dessins."]
+      en: ["Bike policies go from one thousand to one thousand four hundred. Four hundred divided by one thousand, times one hundred, gives forty percent.",
+           "Car policies go from six hundred to eight hundred and forty. Two hundred and forty divided by six hundred, times one hundred, also gives forty percent.",
+           "Both grew by exactly the same amount. The crossing and the difference in slope come only from the choice of the two scales. With two axes, compare the numbers, never the drawings."]
+
+  - type: surface
+    titre: {fr: "TROISIÈME PIÈGE", en: "THIRD TRAP"}
+    sous_titre: {fr: "la surface trompeuse", en: "the misleading area"}
+    valeurs: [150, 300]
+    etiquettes: ["2024", "2025"]
+    unite: {fr: "contrats habitation", en: "home policies"}
+    cartouche: {fr: "L'œil compare des aires : pour une valeur × 2, l'aire doit être × 2.", en: "The eye compares areas: for a value × 2, the area must be × 2."}
+    voix:
+      fr: ["Troisième piège, la surface. L'entreprise est passée de cent cinquante à trois cents contrats habitation. Le journal dessine chaque année par un carré.",
+           "La valeur double, alors le dessinateur double le côté du carré. Mais le grand carré contient quatre petits carrés. Son aire est multipliée par quatre, alors que la valeur n'a fait que doubler.",
+           "Pour une valeur multipliée par deux, l'aire doit être multipliée par deux. Le côté est donc multiplié par racine de deux, environ un virgule quarante et un."]
+      en: ["Third trap, the area. The company went from one hundred and fifty to three hundred home policies. The newspaper draws each year as a square.",
+           "The value doubles, so the artist doubles the side of the square. But the big square holds four small squares. Its area is multiplied by four, while the value only doubled.",
+           "For a value multiplied by two, the area must be multiplied by two. So the side is multiplied by the square root of two, about one point four one."]
+
+  - type: scene
+    titre: {fr: "AVANT DE CROIRE UN GRAPHIQUE", en: "BEFORE TRUSTING A CHART"}
+    x_liste: 680
+    liste:
+      - {texte: {fr: "Les axes : où commencent-ils ? Un ou deux ?", en: "The axes: where do they start? One or two?"}, a: [0, 0.4]}
+      - {texte: {fr: "Le titre et l'unité : que mesure-t-on ?", en: "The title and unit: what is measured?"}, a: [1, 0.1]}
+      - {texte: {fr: "La période : pourquoi ces dates-là ?", en: "The period: why these dates?"}, a: [2, 0.1]}
+      - {texte: {fr: "La source : qui a produit les chiffres ?", en: "The source: who produced the numbers?"}, a: [3, 0.1]}
+    persos: [{nom: cubo-tableau, x: 330, hauteur: 380}]
+    voix:
+      fr: ["Avant de croire un graphique, fais quatre vérifications. D'abord les axes, où commencent-ils, et y en a-t-il deux ?",
+           "Ensuite le titre et l'unité. Mesure-t-on des sinistres, des francs, des pourcentages ?",
+           "Puis la période. Pourquoi le graphique commence-t-il à cette date, et pas avant ?",
+           "Enfin la source. Qui a produit les chiffres, et peut-on les vérifier ?"]
+      en: ["Before trusting a chart, do four checks. First the axes, where do they start, and are there two of them?",
+           "Next the title and the unit. Are we measuring claims, francs, percentages?",
+           "Then the period. Why does the chart start at this date, and not earlier?",
+           "Finally the source. Who produced the numbers, and can we check them?"]
+
+  - type: qcm
+    sous_titre: {fr: "exercice 2.1 · application", en: "exercise 2.1 · direct application"}
+    pause: 6
+    enonce:
+      fr: "Un graphique en barres bleues montre la part de clients qui résilient : axe de 9,0 % à 9,6 %, deux mois seulement, aucune source. Lequel n'est PAS un défaut ?"
+      en: "A blue bar chart shows the share of customers who cancel: axis from 9.0% to 9.6%, only two months, no source. Which one is NOT a flaw?"
+    choix:
+      - {fr: "L'axe tronqué", en: "The truncated axis"}
+      - {fr: "La période de deux mois", en: "The two-month period"}
+      - {fr: "La couleur bleue des barres", en: "The blue colour of the bars"}
+      - {fr: "L'absence de source", en: "The missing source"}
+    bonne: 2
+    barrer: [{choix: 0, a: [1, 0.3]}, {choix: 1, a: [1, 0.7]}, {choix: 3, a: [2, 0.2]}]
+    a_bonne: [2, 0.6]
+    voix:
+      fr: ["À toi ! Un graphique en barres bleues montre la part de clients qui résilient. L'axe va de neuf à neuf virgule six pour cent, on ne voit que deux mois, et aucune source n'est donnée. Lequel de ces éléments n'est pas un défaut ? Mets la vidéo sur pause.",
+           "L'axe tronqué fait paraître énorme la moindre hausse, c'est un défaut. Deux mois, c'est bien trop court pour parler de tendance, c'est un défaut aussi.",
+           "Sans source, impossible de vérifier, encore un défaut. La bonne réponse est C, la couleur des barres ne trompe personne."]
+      en: ["Your turn! A blue bar chart shows the share of customers who cancel. The axis goes from nine to nine point six percent, only two months are shown, and no source is given. Which of these is not a flaw? Pause the video.",
+           "The truncated axis makes the slightest rise look huge, that is a flaw. Two months is far too short to talk about a trend, that is a flaw too.",
+           "Without a source, nothing can be checked, another flaw. The right answer is C, the colour of the bars fools nobody."]
+
+  - type: exercice
+    sous_titre: {fr: "exercice 2.2 · type examen", en: "exercise 2.2 · exam style"}
+    pause: 8
+    enonce:
+      fr: "Deux barres valent 205 et 215 sur un axe qui part de 200.\n(a) Combien de fois la seconde paraît-elle plus haute ? (b) Quelle est la hausse réelle, au dixième de % près ?"
+      en: "Two bars are worth 205 and 215 on an axis starting at 200.\n(a) How many times taller does the second look? (b) What is the real rise, to the nearest tenth of a %?"
+    lignes:
+      - {tex: {fr: '(a)\ 205-200=5\quad 215-200=15\quad \dfrac{15}{5}=3', en: '(a)\ 205-200=5\quad 215-200=15\quad \dfrac{15}{5}=3'}, a: [1, 0.3]}
+      - {tex: {fr: '(b)\ \dfrac{215-205}{205}\times 100=\dfrac{10}{205}\times 100', en: '(b)\ \dfrac{215-205}{205}\times 100=\dfrac{10}{205}\times 100'}, a: [2, 0.3]}
+    resultat: {tex: {fr: '\approx 4{,}9\ \%', en: '\approx 4.9\%'}}
+    voix:
+      fr: ["Exercice de type examen. Deux barres valent deux cent cinq et deux cent quinze, sur un axe qui part de deux cents. Combien de fois la seconde barre paraît-elle plus haute, et quelle est la hausse réelle ? Mets la vidéo sur pause.",
+           "Pour la question a, au-dessus de deux cents, on voit cinq unités pour la première barre et quinze pour la seconde. Quinze divisé par cinq égale trois, elle paraît trois fois plus haute.",
+           "Pour la question b, deux cent quinze moins deux cent cinq donne dix. On divise par deux cent cinq, puis on multiplie par cent.",
+           "On obtient environ quatre virgule neuf pour cent. L'œil voit fois trois, la réalité est une hausse de moins de cinq pour cent."]
+      en: ["Exam-style exercise. Two bars are worth two hundred and five and two hundred and fifteen, on an axis starting at two hundred. How many times taller does the second bar look, and what is the real rise? Pause the video.",
+           "For question a, above two hundred, we see five units for the first bar and fifteen for the second. Fifteen divided by five equals three, so it looks three times taller.",
+           "For question b, two hundred and fifteen minus two hundred and five gives ten. We divide by two hundred and five, then multiply by one hundred.",
+           "We get about four point nine percent. The eye sees times three, the reality is a rise of less than five percent."]
+
+  # ------------------------------------------------------------------ chapitre 3 · données, éthique et vie privée (S1.10)
+  - type: scene
+    titre: {fr: "CHAPITRE 3", en: "CHAPTER 3"}
+    sous_titre: {fr: "données, éthique et vie privée", en: "data, ethics and privacy"}
+    decor: bureau-assurance
+    objets: [{nom: dossier-cadenas, x: 900, y: 560, hauteur: 300, a: [0, 0.3]}]
+    persos: [{nom: lina-reflechie, x: 330, hauteur: 520}, {nom: john-explique, x: 1600, hauteur: 580, a: [1, 0.1]}]
+    bulles: [{texte: {fr: "Sans les noms, c'est anonyme ?", en: "Without names, is it anonymous?"}, x: 640, y: 200, largeur: 440, a: [0, 0.7], queue: [0.2, 1.2]}]
+    cartouche: {texte: {fr: "Actu-Basics Assurance partage le fichier de 3 000 clients avec une université", en: "Actu-Basics Insurance shares a file of 3,000 customers with a university"}, a: [1, 0.6]}
+    voix:
+      fr: ["Chapitre trois. Le journal annonce qu'Actu-Basics Assurance va partager le fichier de ses trois mille clients habitation avec une université, pour une étude.",
+           "L'entreprise promet que les données sont anonymes, car les noms ont été retirés. John, notre mentor actuaire, fronce les sourcils."]
+      en: ["Chapter three. The newspaper reports that Actu-Basics Insurance will share the file of its three thousand home customers with a university, for a study.",
+           "The company promises the data is anonymous, because the names were removed. John, our actuary mentor, frowns."]
+
+  - type: tableau
+    titre: {fr: "LE FICHIER PARTAGÉ", en: "THE SHARED FILE"}
+    sous_titre: {fr: "le nom remplacé par un code", en: "the name replaced by a code"}
+    colonnes: [{fr: Code, en: Code}, {fr: Quartier, en: District}, {fr: "Année de naissance", en: "Birth year"}, {fr: Sexe, en: Sex}, {fr: Sinistres, en: Claims}]
+    lignes:
+      - ["C-0417", "Bonapriso", "1987", "F", "2"]
+      - ["C-0418", "Bastos", "1962", "M", "0"]
+      - ["C-0419", "Akwa", "1999", "F", "1"]
+    a_lignes: {0: [0, 0.4], 1: [0, 0.6], 2: [0, 0.8]}
+    surligne: [{colonne: 1, a: [1, 0.2]}, {colonne: 2, a: [1, 0.4]}, {colonne: 3, a: [1, 0.6]}]
+    cartouche: {fr: "Le nom a disparu, mais quartier, année et sexe restent", en: "The name is gone, but district, year and sex remain"}
+    a_cartouche: [1, 0.8]
+    perso: john-reflechi
+    voix:
+      fr: ["Voici un extrait du fichier. Le nom de chaque client a été remplacé par un code.",
+           "Mais le quartier, l'année de naissance et le sexe sont toujours là. Combien de voisins partagent exactement ces trois informations ?"]
+      en: ["Here is an extract of the file. Each customer's name has been replaced by a code.",
+           "But the district, the birth year and the sex are still there. How many neighbours share exactly these three pieces of information?"]
+
+  - type: definition
+    titre: {fr: "DÉFINITIONS", en: "DEFINITIONS"}
+    sous_titre: {fr: "pseudonymiser et anonymiser", en: "pseudonymise and anonymise"}
+    hypotheses:
+      fr: "Pseudonymiser : remplacer l'identité (nom, numéro) par un code, sans changer les autres colonnes.\nAnonymiser : transformer les données pour qu'on ne puisse plus raisonnablement retrouver une personne, même en les croisant avec d'autres sources."
+      en: "Pseudonymise: replace the identity (name, number) with a code, without changing the other columns.\nAnonymise: transform the data so that a person can no longer reasonably be found, even by cross-checking with other sources."
+    formule: {fr: '\text{pseudonymisé}\ \neq\ \text{anonyme}', en: '\text{pseudonymised}\ \neq\ \text{anonymous}'}
+    lecture: {fr: "Un fichier pseudonymisé reste une donnée personnelle", en: "A pseudonymised file is still personal data"}
+    voix:
+      fr: ["Définitions. Pseudonymiser, c'est remplacer l'identité d'une personne par un code, sans toucher aux autres colonnes. Anonymiser, c'est transformer les données pour qu'on ne puisse plus raisonnablement retrouver personne, même en les croisant avec d'autres sources.",
+           "Le fichier partagé est seulement pseudonymisé. Il contient toujours des données personnelles, et il faut les protéger comme telles."]
+      en: ["Definitions. To pseudonymise is to replace a person's identity with a code, without touching the other columns. To anonymise is to transform the data so that nobody can reasonably be found any more, even by cross-checking with other sources.",
+           "The shared file is only pseudonymised. It still holds personal data, and it must be protected as such."]
+
+  - type: calcul
+    titre: {fr: "EXEMPLE 3.1", en: "EXAMPLE 3.1"}
+    sous_titre: {fr: "compter les combinaisons", en: "counting the combinations"}
+    cartouche: {fr: "20 quartiers · 60 années de naissance · 2 sexes · 3 000 clients", en: "20 districts · 60 birth years · 2 sexes · 3,000 customers"}
+    lignes:
+      - {tex: {fr: '20\times 60\times 2=2\,400\ \text{combinaisons}', en: '20\times 60\times 2=2{,}400\ \text{combinations}'}, a: [0, 0.6]}
+      - {tex: {fr: '\dfrac{3\,000}{2\,400}=1{,}25\ \text{client par combinaison}', en: '\dfrac{3{,}000}{2{,}400}=1.25\ \text{customers per combination}'}, a: [1, 0.3]}
+    resultat: {tex: {fr: '\text{beaucoup de clients seuls dans leur case}', en: '\text{many customers alone in their cell}'}, a: [2, 0.1]}
+    verification:
+      a: [2, 0.6]
+      bulle: {fr: "Une seule femme de 1987 à Bonapriso ?", en: "Only one woman born in 1987 in Bonapriso?"}
+    voix:
+      fr: ["Exemple résolu. Il y a vingt quartiers, soixante années de naissance possibles et deux sexes. Vingt fois soixante fois deux donne deux mille quatre cents combinaisons.",
+           "Trois mille clients répartis dans deux mille quatre cents cases, cela fait en moyenne un virgule vingt-cinq client par case.",
+           "Avec si peu de monde par case, beaucoup de clients sont seuls dans la leur. Un voisin qui connaît ton quartier, ton année et ton sexe retrouve ta ligne, et tes sinistres."]
+      en: ["Worked example. There are twenty districts, sixty possible birth years and two sexes. Twenty times sixty times two gives two thousand four hundred combinations.",
+           "Three thousand customers spread over two thousand four hundred cells means one point two five customers per cell on average.",
+           "With so few people per cell, many customers are alone in theirs. A neighbour who knows your district, your year and your sex finds your row, and your claims."]
+
+  - type: erreur
+    bulle: {fr: "On a enlevé les noms : c'est anonyme !", en: "We removed the names: it's anonymous!"}
+    faux: {fr: '\text{sans nom}\ \Rightarrow\ \text{anonyme}', en: '\text{no name}\ \Rightarrow\ \text{anonymous}'}
+    explication: {fr: '\text{les autres colonnes identifient}', en: '\text{the other columns identify}'}
+    cartouche: {fr: "Plus on croise de colonnes, plus chaque ligne devient unique.", en: "The more columns we cross, the more unique each row becomes."}
+    correction: {fr: '\text{risque}\ \leftarrow\ \text{combinaisons rares}', en: '\text{risk}\ \leftarrow\ \text{rare combinations}'}
+    voix:
+      fr: ["Erreur fréquente, croire qu'il suffit d'enlever le nom pour rendre un fichier anonyme.",
+           "Le risque vient des autres colonnes. Plus on en croise, plus les combinaisons sont nombreuses, et plus chaque ligne devient unique."]
+      en: ["A common mistake is believing that removing the name is enough to make a file anonymous.",
+           "The risk comes from the other columns. The more we cross, the more combinations there are, and the more unique each row becomes."]
+
+  - type: calcul
+    titre: {fr: "EXEMPLE 3.2", en: "EXAMPLE 3.2"}
+    sous_titre: {fr: "généraliser pour protéger", en: "generalising to protect"}
+    cartouche: {fr: "On remplace l'année de naissance par une tranche d'âge de 10 ans : 6 tranches", en: "We replace the birth year with a 10-year age band: 6 bands"}
+    lignes:
+      - {tex: {fr: '20\times 6\times 2=240\ \text{combinaisons}', en: '20\times 6\times 2=240\ \text{combinations}'}, a: [0, 0.6]}
+      - {tex: {fr: '\dfrac{3\,000}{240}=12{,}5\ \text{clients par combinaison}', en: '\dfrac{3{,}000}{240}=12.5\ \text{customers per combination}'}, a: [1, 0.3]}
+    resultat: {tex: {fr: '1{,}25\ \rightarrow\ 12{,}5', en: '1.25\ \rightarrow\ 12.5'}, a: [2, 0.1]}
+    verification:
+      a: [2, 0.6]
+      bulle: {fr: "Dix fois plus de monde par case !", en: "Ten times more people per cell!"}
+    voix:
+      fr: ["Protégeons le fichier. On remplace l'année de naissance par une tranche d'âge de dix ans. Il reste six tranches, et vingt fois six fois deux donne deux cent quarante combinaisons.",
+           "Trois mille divisé par deux cent quarante donne douze virgule cinq clients par case en moyenne.",
+           "On passe de un virgule vingt-cinq à douze virgule cinq personnes par case. L'étude reste possible, mais retrouver quelqu'un devient bien plus difficile."]
+      en: ["Let us protect the file. We replace the birth year with a ten-year age band. Six bands remain, and twenty times six times two gives two hundred and forty combinations.",
+           "Three thousand divided by two hundred and forty gives twelve point five customers per cell on average.",
+           "We go from one point two five to twelve point five people per cell. The study is still possible, but finding someone becomes much harder."]
+
+  - type: scene
+    titre: {fr: "UN CHIFFRE RÉEL", en: "A REAL NUMBER"}
+    objets: [{nom: loupe, x: 420, y: 520, hauteur: 380, a: [0, 0.2]}]
+    persos: [{nom: john-explique, x: 1620, hauteur: 600, a: [0, 0.1]}]
+    onomatopee: {texte: "99,98 %", x: 960, y: 420, taille: 170, a: [0, 0.6]}
+    cartouche: {texte: {fr: "Source : L. Rocher, J. Hendrickx, Y.-A. de Montjoye, Nature Communications, 2019", en: "Source: L. Rocher, J. Hendrickx, Y.-A. de Montjoye, Nature Communications, 2019"}, a: [1, 0.0]}
+    voix:
+      fr: ["Ce n'est pas qu'un exercice. En deux mille dix-neuf, trois chercheurs ont estimé que quatre-vingt-dix-neuf virgule quatre-vingt-dix-huit pour cent des habitants des États-Unis seraient correctement réidentifiés avec quinze informations démographiques.",
+           "Leur étude a été publiée dans la revue Nature Communications. Des données sans nom ne sont donc presque jamais anonymes à elles seules."]
+      en: ["This is not just an exercise. In twenty nineteen, three researchers estimated that ninety-nine point nine eight percent of people in the United States would be correctly re-identified with fifteen demographic attributes.",
+           "Their study was published in the journal Nature Communications. So data without names is almost never anonymous on its own."]
+
+  - type: scene
+    titre: {fr: "BONNES PRATIQUES", en: "GOOD PRACTICE"}
+    x_liste: 600
+    liste:
+      - {texte: {fr: "Minimiser : ne collecter que ce qui sert à l'étude", en: "Minimise: collect only what the study needs"}, a: [0, 0.3]}
+      - {texte: {fr: "Généraliser : tranches d'âge, régions plutôt que quartiers", en: "Generalise: age bands, regions rather than districts"}, a: [1, 0.1]}
+      - {texte: {fr: "Agréger et masquer les cases de trop peu de personnes", en: "Aggregate and hide cells with too few people"}, a: [2, 0.1]}
+      - {texte: {fr: "Informer les personnes et respecter le but annoncé", en: "Inform people and respect the stated purpose"}, a: [3, 0.1]}
+    persos: [{nom: john-attend, x: 290, hauteur: 520}]
+    voix:
+      fr: ["Pour utiliser des données sans exposer les personnes, quatre bonnes pratiques. D'abord minimiser, c'est-à-dire ne collecter que ce qui sert vraiment à l'étude.",
+           "Ensuite généraliser, avec des tranches d'âge plutôt que des dates, et des régions plutôt que des quartiers.",
+           "Puis publier des totaux par groupe, et masquer les cases qui contiennent trop peu de personnes.",
+           "Enfin informer les personnes, et n'utiliser leurs données que pour le but qu'on leur a annoncé."]
+      en: ["To use data without exposing people, four good practices. First minimise, which means collecting only what the study really needs.",
+           "Next generalise, with age bands rather than dates, and regions rather than districts.",
+           "Then publish totals by group, and hide the cells that contain too few people.",
+           "Finally inform people, and use their data only for the purpose they were told about."]
+
+  - type: exercice
+    sous_titre: {fr: "exercice 3.1 · application", en: "exercise 3.1 · direct application"}
+    pause: 6
+    enonce:
+      fr: "Un lycée de 800 élèves publie : mois de naissance, sexe et classe (8 classes).\nCombien de combinaisons ? Combien d'élèves par case en moyenne ?"
+      en: "A school of 800 students publishes: birth month, sex and class (8 classes).\nHow many combinations? How many students per cell on average?"
+    lignes:
+      - {tex: {fr: '12\times 2\times 8=192', en: '12\times 2\times 8=192'}, a: [1, 0.3]}
+      - {tex: {fr: '\dfrac{800}{192}\approx 4{,}17', en: '\dfrac{800}{192}\approx 4.17'}, a: [2, 0.3]}
+    resultat: {tex: {fr: '\text{environ 4 élèves par case}', en: '\text{about 4 students per cell}'}}
+    voix:
+      fr: ["À toi ! Un lycée de huit cents élèves publie le mois de naissance, le sexe et la classe, parmi huit classes. Combien de combinaisons, et combien d'élèves par case en moyenne ? Mets la vidéo sur pause.",
+           "Douze mois fois deux sexes fois huit classes donne cent quatre-vingt-douze combinaisons.",
+           "Huit cents divisé par cent quatre-vingt-douze donne environ quatre virgule dix-sept.",
+           "Il y a donc environ quatre élèves par case en moyenne. C'est une moyenne, et certaines cases n'auront qu'un seul élève, qu'il faudra masquer."]
+      en: ["Your turn! A school of eight hundred students publishes the birth month, the sex and the class, among eight classes. How many combinations, and how many students per cell on average? Pause the video.",
+           "Twelve months times two sexes times eight classes gives one hundred and ninety-two combinations.",
+           "Eight hundred divided by one hundred and ninety-two gives about four point one seven.",
+           "So there are about four students per cell on average. It is an average, and some cells will hold only one student, who will have to be hidden."]
+
+  - type: exercice
+    sous_titre: {fr: "exercice 3.2 · type examen", en: "exercise 3.2 · exam style"}
+    pause: 8
+    enonce:
+      fr: "Un centre de santé publie 50 000 dossiers : âge exact (90 valeurs), sexe, commune (300 communes).\n(a) Personnes par combinaison ? (b) Avec des tranches d'âge de 10 ans (9 tranches) ?"
+      en: "A health centre publishes 50,000 records: exact age (90 values), sex, municipality (300 municipalities).\n(a) People per combination? (b) With 10-year age bands (9 bands)?"
+    lignes:
+      - {tex: {fr: '(a)\ 90\times 2\times 300=54\,000\qquad \dfrac{50\,000}{54\,000}\approx 0{,}93', en: '(a)\ 90\times 2\times 300=54{,}000\qquad \dfrac{50{,}000}{54{,}000}\approx 0.93'}, a: [1, 0.3]}
+      - {tex: {fr: '(b)\ 9\times 2\times 300=5\,400\qquad \dfrac{50\,000}{5\,400}\approx 9{,}26', en: '(b)\ 9\times 2\times 300=5{,}400\qquad \dfrac{50{,}000}{5{,}400}\approx 9.26'}, a: [2, 0.3]}
+    resultat: {tex: {fr: '\text{moins d’1 personne par case : trop risqué}', en: '\text{under 1 person per cell: too risky}'}}
+    voix:
+      fr: ["Exercice de type examen. Un centre de santé publie cinquante mille dossiers avec l'âge exact, quatre-vingt-dix valeurs possibles, le sexe et la commune, parmi trois cents. Calcule le nombre moyen de personnes par combinaison, puis refais le calcul avec des tranches d'âge de dix ans. Mets la vidéo sur pause.",
+           "Pour la question a, quatre-vingt-dix fois deux fois trois cents donne cinquante-quatre mille combinaisons. Cinquante mille divisé par cinquante-quatre mille donne environ zéro virgule quatre-vingt-treize personne par case.",
+           "Pour la question b, avec neuf tranches d'âge, on a neuf fois deux fois trois cents, soit cinq mille quatre cents combinaisons. Cinquante mille divisé par cinq mille quatre cents donne environ neuf virgule vingt-six.",
+           "Avec l'âge exact, il y a moins d'une personne par case. Beaucoup de patients sont seuls dans la leur, et des dossiers médicaux seraient exposés. Les tranches d'âge réduisent fortement ce risque."]
+      en: ["Exam-style exercise. A health centre publishes fifty thousand records with the exact age, ninety possible values, the sex and the municipality, among three hundred. Compute the average number of people per combination, then redo it with ten-year age bands. Pause the video.",
+           "For question a, ninety times two times three hundred gives fifty-four thousand combinations. Fifty thousand divided by fifty-four thousand gives about zero point nine three person per cell.",
+           "For question b, with nine age bands, we have nine times two times three hundred, which is five thousand four hundred combinations. Fifty thousand divided by five thousand four hundred gives about nine point two six.",
+           "With the exact age, there is less than one person per cell. Many patients are alone in theirs, and medical records would be exposed. Age bands strongly reduce this risk."]
+
+  # ------------------------------------------------------------------ chapitre 4 · premier contact avec le hasard (S1.11)
+  - type: scene
+    titre: {fr: "CHAPITRE 4", en: "CHAPTER 4"}
+    sous_titre: {fr: "premier contact avec le hasard", en: "a first look at chance"}
+    decor: arret-bus
+    objets: [{nom: moto-taxi, x: 1100, y: 560, hauteur: 330, a: [0, 0.3]}, {nom: journal, x: 640, y: 470, hauteur: 220, a: [0, 0.1]}]
+    persos: [{nom: lina-reflechie, x: 330, hauteur: 520}]
+    bulles: [{texte: {fr: "1 chance sur 25 : volée la 25e année ?", en: "1 chance in 25: stolen in year 25?"}, x: 1350, y: 210, largeur: 460, a: [1, 0.2]}]
+    voix:
+      fr: ["Chapitre quatre. Dernier titre du journal. Un propriétaire de moto a une chance sur vingt-cinq de se faire voler sa moto dans l'année.",
+           "Lina se demande ce que cela veut dire. Sa moto sera-t-elle volée la vingt-cinquième année ?"]
+      en: ["Chapter four. The newspaper's last headline. A motorbike owner has a one in twenty-five chance of having the bike stolen within the year.",
+           "Lina wonders what that means. Will her bike be stolen in year twenty-five?"]
+
+  - type: definition
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "une chance, trois écritures", en: "one chance, three ways to write it"}
+    hypotheses:
+      fr: "Une chance (ou probabilité, définie en vidéo 17) se lit comme une fréquence à long terme : sur un grand nombre de situations semblables, la part où l'événement arrive.\nElle s'écrit en fraction, en fréquence ou en pourcentage."
+      en: "A chance (or probability, defined in video 17) reads as a long-run frequency: over many similar situations, the share in which the event happens.\nIt is written as a fraction, a frequency or a percentage."
+    formule: {fr: '\dfrac{1}{25}=\dfrac{40}{1\,000}=4\ \%', en: '\dfrac{1}{25}=\dfrac{40}{1{,}000}=4\%'}
+    lecture: {fr: "Sur 1 000 motos, environ 40 volées par an", en: "Out of 1,000 bikes, about 40 stolen per year"}
+    voix:
+      fr: ["Définition. Une chance se lit comme une fréquence à long terme. Sur un grand nombre de situations semblables, c'est la part où l'événement arrive. On la définira formellement en vidéo dix-sept.",
+           "Elle s'écrit de trois façons. Un sur vingt-cinq en fraction, quarante sur mille en fréquence, quatre pour cent en pourcentage. La fréquence est souvent la plus parlante. Sur mille motos, environ quarante sont volées chaque année."]
+      en: ["Definition. A chance reads as a long-run frequency. Over many similar situations, it is the share in which the event happens. We will define it formally in video seventeen.",
+           "It can be written in three ways. One in twenty-five as a fraction, forty out of one thousand as a frequency, four percent as a percentage. The frequency is often the clearest. Out of one thousand bikes, about forty are stolen each year."]
+
+  - type: calcul
+    titre: {fr: "EXEMPLE 4.1", en: "EXAMPLE 4.1"}
+    sous_titre: {fr: "de la chance au nombre attendu", en: "from chance to expected number"}
+    cartouche: {fr: "L'agence Sud assure 2 500 motos · risque de vol : 4 % par an", en: "The South branch insures 2,500 bikes · theft risk: 4% per year"}
+    lignes:
+      - {tex: {fr: '2\,500\times\dfrac{1}{25}=2\,500\times 0{,}04', en: '2{,}500\times\dfrac{1}{25}=2{,}500\times 0.04'}, a: [0, 0.6]}
+      - {tex: {fr: '=100', en: '=100'}, a: [1, 0.2]}
+    resultat: {tex: {fr: '\text{environ 100 vols par an}', en: '\text{about 100 thefts per year}'}, a: [1, 0.6]}
+    verification:
+      a: [2, 0.1]
+      bulle: {fr: "Environ, jamais exactement !", en: "About, never exactly!"}
+    voix:
+      fr: ["Exemple résolu. Une agence assure deux mille cinq cents motos, avec un risque de vol de quatre pour cent par an. On multiplie deux mille cinq cents par zéro virgule zéro quatre.",
+           "On obtient cent. L'assureur peut donc prévoir environ cent vols par an.",
+           "Environ, et jamais exactement cent. Une année, ce sera quatre-vingt-douze, une autre cent sept. C'est le hasard."]
+      en: ["Worked example. A branch insures two thousand five hundred bikes, with a theft risk of four percent per year. We multiply two thousand five hundred by zero point zero four.",
+           "We get one hundred. So the insurer can expect about one hundred thefts per year.",
+           "About, and never exactly one hundred. One year it will be ninety-two, another year one hundred and seven. That is chance."]
+
+  - type: erreur
+    bulle: {fr: "1 sur 25 : ma moto sera volée la 25e année !", en: "1 in 25: my bike will be stolen in year 25!"}
+    faux: {fr: '\dfrac{1}{25}\ \Rightarrow\ \text{volée la 25}^{\text{e}}\ \text{année}', en: '\dfrac{1}{25}\ \Rightarrow\ \text{stolen in year 25}'}
+    explication: {fr: '\text{chaque année, la même chance de 4 \%}', en: '\text{each year, the same 4\% chance}'}
+    cartouche: {fr: "Une chance décrit une fréquence sur beaucoup de cas, pas un rendez-vous.", en: "A chance describes a frequency over many cases, not an appointment."}
+    correction: {fr: '\text{peut arriver dès la 1}^{\text{re}}\ \text{année, ou jamais}', en: '\text{can happen in year 1, or never}'}
+    voix:
+      fr: ["Erreur fréquente, croire qu'une chance sur vingt-cinq veut dire que l'événement arrivera la vingt-cinquième fois.",
+           "Le hasard n'a pas de mémoire ni de calendrier. Chaque année, la chance est de quatre pour cent. La moto peut être volée dès la première année, ou jamais."]
+      en: ["A common mistake is thinking that a one in twenty-five chance means the event will happen on the twenty-fifth time.",
+           "Chance has no memory and no calendar. Each year, the chance is four percent. The bike may be stolen in the very first year, or never."]
+
+  - type: barres
+    titre: {fr: "SIMULATION", en: "SIMULATION"}
+    sous_titre: {fr: "10 séries de 50 lancers d'une pièce équilibrée", en: "10 series of 50 tosses of a fair coin"}
+    barres:
+      - {etiquette: "1", valeur: 19}
+      - {etiquette: "2", valeur: 24}
+      - {etiquette: "3", valeur: 21}
+      - {etiquette: "4", valeur: 30}
+      - {etiquette: "5", valeur: 23}
+      - {etiquette: "6", valeur: 22}
+      - {etiquette: "7", valeur: 24}
+      - {etiquette: "8", valeur: 20}
+      - {etiquette: "9", valeur: 24}
+      - {etiquette: "10", valeur: 25, couleur: or}
+    unite: {fr: "nombre de « pile » sur 50 lancers", en: "number of heads out of 50 tosses"}
+    cartouche: {fr: "Attendu : 50 ÷ 2 = 25 · obtenu : de 19 à 30", en: "Expected: 50 ÷ 2 = 25 · obtained: from 19 to 30"}
+    perso: lina-surprise
+    bulle: {fr: "Une seule série tombe sur 25 !", en: "Only one series lands on 25!"}
+    voix:
+      fr: ["Le hasard est aussi dans chaque chiffre tiré d'un échantillon. Un ordinateur lance une pièce équilibrée cinquante fois, et compte les pile. Il recommence dix fois. On attend cinquante divisé par deux, soit vingt-cinq pile.",
+           "Résultat, dix-neuf dans une série, trente dans une autre. Une seule série tombe exactement sur vingt-cinq. Même pièce, même nombre de lancers, et pourtant des résultats différents."]
+      en: ["Chance is also inside every number taken from a sample. A computer tosses a fair coin fifty times, and counts the heads. It does this ten times. We expect fifty divided by two, which is twenty-five heads.",
+           "The result is nineteen in one series, thirty in another. Only one series lands exactly on twenty-five. Same coin, same number of tosses, and yet different results."]
+
+  - type: scene
+    titre: {fr: "DEUX ÉCHANTILLONS, DEUX RÉSULTATS", en: "TWO SAMPLES, TWO RESULTS"}
+    decor: marche
+    opacite_decor: 0.35
+    objets: [{nom: pieces, x: 520, y: 600, hauteur: 220, a: [0, 0.2]}]
+    persos: [{nom: cubo-explique, x: 1600, hauteur: 420, a: [0, 0.1]}]
+    onomatopee: {texte: {fr: "≈ 11 %", en: "≈ 11%"}, x: 960, y: 380, taille: 160, a: [0, 0.6]}
+    cartouche: {texte: {fr: "Probabilité d'obtenir exactement 25 pile sur 50 : environ 11 %", en: "Probability of exactly 25 heads out of 50: about 11%"}, a: [0, 0.8]}
+    voix:
+      fr: ["Avec une pièce parfaite, la probabilité d'obtenir exactement vingt-cinq pile sur cinquante n'est que d'environ onze pour cent. Tu sauras la calculer plus tard dans le parcours.",
+           "C'est pareil pour un sondage. Deux instituts qui interrogent mille personnes le même jour trouvent des résultats un peu différents. Ce n'est pas une erreur, c'est le hasard de l'échantillon."]
+      en: ["With a perfect coin, the probability of getting exactly twenty-five heads out of fifty is only about eleven percent. You will learn to compute it later in the path.",
+           "It is the same for a poll. Two institutes that ask one thousand people on the same day find slightly different results. It is not a mistake, it is the randomness of the sample."]
+
+  - type: calcul
+    titre: {fr: "EXEMPLE 4.2", en: "EXAMPLE 4.2"}
+    sous_titre: {fr: "rare ne veut pas dire impossible", en: "rare does not mean impossible"}
+    cartouche: {fr: "Incendie total d'une moto : 1 chance sur 10 000 par an · 2 500 motos suivies 8 ans", en: "Total fire of a bike: 1 chance in 10,000 per year · 2,500 bikes followed for 8 years"}
+    lignes:
+      - {tex: {fr: '2\,500\times 8=20\,000\ \text{motos-années}', en: '2{,}500\times 8=20{,}000\ \text{bike-years}'}, a: [0, 0.6]}
+      - {tex: {fr: '20\,000\times\dfrac{1}{10\,000}=2', en: '20{,}000\times\dfrac{1}{10{,}000}=2'}, a: [1, 0.3]}
+    resultat: {tex: {fr: '\text{environ 2 incendies attendus}', en: '\text{about 2 fires expected}'}, a: [2, 0.1]}
+    verification:
+      a: [2, 0.6]
+      bulle: {fr: "Rare pour une moto, attendu pour l'assureur !", en: "Rare for one bike, expected for the insurer!"}
+    voix:
+      fr: ["Dernière idée, rare ne veut pas dire impossible. Une moto a une chance sur dix mille de brûler entièrement dans l'année. L'agence suit deux mille cinq cents motos pendant huit ans, soit vingt mille motos-années.",
+           "Vingt mille fois un sur dix mille donne deux.",
+           "L'assureur doit donc s'attendre à environ deux incendies. Un événement rare pour une moto devient presque certain sur un grand nombre de motos. C'est le métier de l'actuaire."]
+      en: ["One last idea, rare does not mean impossible. A bike has a one in ten thousand chance of burning down completely within the year. The branch follows two thousand five hundred bikes for eight years, which is twenty thousand bike-years.",
+           "Twenty thousand times one in ten thousand gives two.",
+           "So the insurer should expect about two fires. An event that is rare for one bike becomes almost certain over a large number of bikes. That is the actuary's job."]
+
+  - type: qcm
+    sous_titre: {fr: "exercice 4.1 · application", en: "exercise 4.1 · direct application"}
+    pause: 6
+    enonce:
+      fr: "Quatre écritures d'un même risque ? 1 sur 250 · 0,4 % · 4 pour 1 000 · 40 sur 10 000. Laquelle est différente ?"
+      en: "Four ways of writing one risk? 1 in 250 · 0.4% · 4 per 1,000 · 40 in 10,000. Which one is different?"
+    choix:
+      - {fr: "1 sur 250", en: "1 in 250"}
+      - {fr: "0,4 %", en: "0.4%"}
+      - {fr: "40 sur 10 000", en: "40 in 10,000"}
+      - {fr: "Aucune : elles sont toutes égales", en: "None: they are all equal"}
+    bonne: 3
+    barrer: [{choix: 0, a: [1, 0.3]}, {choix: 1, a: [1, 0.7]}, {choix: 2, a: [2, 0.2]}]
+    a_bonne: [2, 0.6]
+    voix:
+      fr: ["À toi ! Voici quatre écritures d'un risque. Un sur deux cent cinquante, zéro virgule quatre pour cent, quatre pour mille et quarante sur dix mille. Laquelle est différente ? Mets la vidéo sur pause.",
+           "Un divisé par deux cent cinquante donne zéro virgule zéro zéro quatre, soit zéro virgule quatre pour cent. Quatre pour mille, c'est aussi zéro virgule zéro zéro quatre.",
+           "Et quarante sur dix mille donne encore zéro virgule zéro zéro quatre. La bonne réponse est D, aucune n'est différente. Ne te laisse pas impressionner par le plus grand nombre."]
+      en: ["Your turn! Here are four ways of writing a risk. One in two hundred and fifty, zero point four percent, four per thousand and forty in ten thousand. Which one is different? Pause the video.",
+           "One divided by two hundred and fifty gives zero point zero zero four, which is zero point four percent. Four per thousand is also zero point zero zero four.",
+           "And forty in ten thousand gives zero point zero zero four again. The right answer is D, none is different. Do not be impressed by the biggest number."]
+
+  - type: exercice
+    sous_titre: {fr: "exercice 4.2 · type examen", en: "exercise 4.2 · exam style"}
+    pause: 8
+    enonce:
+      fr: "Risque d'incendie d'une maison : 0,3 % par an. L'entreprise assure 4 000 maisons.\n(a) Écris ce risque pour 1 000. (b) Combien d'incendies attendus en un an ? (c) Une année sans incendie prouve-t-elle que le risque est nul ?"
+      en: "Fire risk for a house: 0.3% per year. The company insures 4,000 houses.\n(a) Write this risk per 1,000. (b) How many fires are expected in one year? (c) Does a year with no fire prove the risk is zero?"
+    lignes:
+      - {tex: {fr: '(a)\ 0{,}3\ \%=\dfrac{0{,}3}{100}=\dfrac{3}{1\,000}', en: '(a)\ 0.3\%=\dfrac{0.3}{100}=\dfrac{3}{1{,}000}'}, a: [1, 0.3]}
+      - {tex: {fr: '(b)\ 4\,000\times 0{,}003=12', en: '(b)\ 4{,}000\times 0.003=12'}, a: [2, 0.3]}
+    resultat: {tex: {fr: '(c)\ \text{non : rare}\neq\text{impossible}', en: '(c)\ \text{no: rare}\neq\text{impossible}'}}
+    voix:
+      fr: ["Exercice de type examen. Le risque d'incendie d'une maison est de zéro virgule trois pour cent par an, et l'entreprise assure quatre mille maisons. Écris ce risque pour mille, calcule le nombre d'incendies attendus, et dis si une année sans incendie prouve que le risque est nul. Mets la vidéo sur pause.",
+           "Pour la question a, zéro virgule trois pour cent, c'est zéro virgule trois sur cent, donc trois sur mille.",
+           "Pour la question b, quatre mille fois zéro virgule zéro zéro trois donne douze. On attend environ douze incendies par an.",
+           "Pour la question c, non. Le nombre d'incendies varie d'une année à l'autre à cause du hasard, et une année calme ne rend pas le risque nul."]
+      en: ["Exam-style exercise. The fire risk for a house is zero point three percent per year, and the company insures four thousand houses. Write this risk per thousand, compute the expected number of fires, and say whether a year with no fire proves the risk is zero. Pause the video.",
+           "For question a, zero point three percent is zero point three out of one hundred, so three out of one thousand.",
+           "For question b, four thousand times zero point zero zero three gives twelve. We expect about twelve fires per year.",
+           "For question c, no. The number of fires varies from year to year because of chance, and a quiet year does not make the risk zero."]
+
+  # ------------------------------------------------------------------ résumé et clôture
+  - type: scene
+    titre: {fr: "RÉSUMÉ", en: "SUMMARY"}
+    x_liste: 640
+    liste:
+      - {texte: {fr: "Écart en points, évolution en %, coefficients multipliés", en: "Gap in points, change in %, multipliers multiplied"}, a: [0, 0.3]}
+      - {texte: {fr: "Axes, unité, période, source avant de croire un graphique", en: "Axes, unit, period, source before trusting a chart"}, a: [1, 0.1]}
+      - {texte: {fr: "Sans nom ne veut pas dire anonyme : compter les combinaisons", en: "No name does not mean anonymous: count the combinations"}, a: [2, 0.1]}
+      - {texte: {fr: "Une chance est une fréquence ; rare n'est pas impossible", en: "A chance is a frequency; rare is not impossible"}, a: [3, 0.1]}
+    persos: [{nom: lina-joie, x: 330, hauteur: 520}]
+    voix:
+      fr: ["Résumons. Entre deux pourcentages, on donne l'écart en points ou l'évolution en pourcentage, et on multiplie les coefficients des évolutions successives.",
+           "Avant de croire un graphique, on vérifie ses axes, son unité, sa période et sa source.",
+           "Un fichier sans nom n'est pas anonyme pour autant. On compte les combinaisons, et on généralise.",
+           "Enfin, une chance se lit comme une fréquence, chaque échantillon contient du hasard, et rare ne veut pas dire impossible."]
+      en: ["Let us sum up. Between two percentages, give the gap in points or the change in percent, and multiply the multipliers of successive changes.",
+           "Before trusting a chart, check its axes, its unit, its period and its source.",
+           "A file without names is not anonymous for all that. Count the combinations, and generalise.",
+           "Finally, a chance reads as a frequency, every sample contains randomness, and rare does not mean impossible."]
+
+  - type: retenir
+    formule: {fr: '+1\ \text{point}\neq +1\ \%', en: '+1\ \text{point}\neq +1\%'}
+    phrase:
+      fr: "Avant de croire un chiffre : pour cent de quoi, où commence l'axe, qui reste identifiable, et quelle part de hasard ?"
+      en: "Before trusting a number: percent of what, where does the axis start, who stays identifiable, and how much is chance?"
+    bulle: {fr: "Ta réponse en commentaire !", en: "Your answer in the comments!"}
+    suite: {fr: "Vidéo 6 : Tableaux de fréquences, histogrammes et forme d'une distribution", en: "Video 6: Frequency tables, histograms and the shape of a distribution"}
+    voix:
+      fr: ["À retenir, avant de croire un chiffre, demande pour cent de quoi, regarde où commence l'axe, vérifie qui reste identifiable, et pense à la part de hasard.",
+           "Et toi, voici ta question. Quel gros titre trompeur as-tu vu passer cette semaine ? Raconte-le en commentaire ! Si cet épisode t'a aidé, clique sur j'aime, partage la vidéo et abonne-toi pour suivre le parcours statistique.",
+           "Merci d'avoir suivi cet épisode, et bravo d'être allé jusqu'au bout ! Dans la prochaine vidéo, on construira des tableaux de fréquences et des histogrammes, et on lira la forme d'une distribution. À très bientôt !"]
+      en: ["Key takeaway, before trusting a number, ask percent of what, look at where the axis starts, check who stays identifiable, and think about the share of chance.",
+           "Now here is your question. Which misleading headline did you see this week? Tell us in the comments! If this episode helped you, like the video, share it and subscribe to follow the statistics path.",
+           "Thanks for watching this episode, and well done for making it to the end! In the next video, we will build frequency tables and histograms, and read the shape of a distribution. See you very soon!"]
+
+verifier:
+  - {expression: "48 / 1200 * 100", attendu: 4, tolerance: 0.000001, libelle: "Ex. 1.1 : 4 % en 2024"}
+  - {expression: "60 / 1200 * 100", attendu: 5, tolerance: 0.000001, libelle: "Ex. 1.1 : 5 % en 2025"}
+  - {expression: "5 - 4", attendu: 1, libelle: "Ex. 1.2 : écart d'un point"}
+  - {expression: "(5 - 4) / 4 * 100", attendu: 25, tolerance: 0.000001, libelle: "Ex. 1.2 : évolution de 25 %"}
+  - {expression: "4 * 1.01", attendu: 4.04, tolerance: 0.000001, libelle: "Erreur 1 : +1 % de 4 %"}
+  - {expression: "80000 * 1.1", attendu: 88000, tolerance: 0.001, libelle: "Ex. 1.3 : première hausse"}
+  - {expression: "88000 * 1.1", attendu: 96800, tolerance: 0.001, libelle: "Ex. 1.3 : deuxième hausse"}
+  - {expression: "1.1 * 1.1", attendu: 1.21, tolerance: 0.000001, libelle: "Ex. 1.3 : coefficient total"}
+  - {expression: "96800 / 80000", attendu: 1.21, tolerance: 0.000001, libelle: "Ex. 1.3 : +21 %"}
+  - {expression: "1 / 1.25", attendu: 0.8, tolerance: 0.000001, libelle: "Ex. 1.4 : coefficient de retour"}
+  - {expression: "36 / 1200 * 1000", attendu: 30, tolerance: 0.000001, libelle: "Ex. 1.5 : taux Nord pour 1 000"}
+  - {expression: "50 / 2500 * 1000", attendu: 20, tolerance: 0.000001, libelle: "Ex. 1.5 : taux Sud pour 1 000"}
+  - {expression: "9 - 12", attendu: -3, libelle: "Exercice 1.1 : écart"}
+  - {expression: "(9 - 12) / 12 * 100", attendu: -25, tolerance: 0.000001, libelle: "Exercice 1.1 : évolution"}
+  - {expression: "1.2 * 0.9", attendu: 1.08, tolerance: 0.000001, libelle: "Exercice 1.2 a"}
+  - {expression: "1 / 1.08", attendu: 0.9259, tolerance: 0.00005, libelle: "Exercice 1.2 b : coefficient"}
+  - {expression: "(1 - 1 / 1.08) * 100", attendu: 7.41, tolerance: 0.005, libelle: "Exercice 1.2 b : baisse de 7,41 %"}
+  - {expression: "480 - 476", attendu: 4, libelle: "Ex. 2.1 : hauteur visible 2024"}
+  - {expression: "492 - 476", attendu: 16, libelle: "Ex. 2.1 : hauteur visible 2025"}
+  - {expression: "(492 - 476) / (480 - 476)", attendu: 4, libelle: "Ex. 2.1 : quatre fois plus haute"}
+  - {expression: "(492 - 480) / 480 * 100", attendu: 2.5, tolerance: 0.000001, libelle: "Ex. 2.1 : hausse réelle"}
+  - {expression: "(1400 - 1000) / 1000 * 100", attendu: 40, tolerance: 0.000001, libelle: "Ex. 2.2 : motos"}
+  - {expression: "(840 - 600) / 600 * 100", attendu: 40, tolerance: 0.000001, libelle: "Ex. 2.2 : autos"}
+  - {expression: "300 / 150", attendu: 2, libelle: "Surface : valeur doublée"}
+  - {expression: "2 ** 0.5", attendu: 1.41, tolerance: 0.005, libelle: "Surface : côté × racine de 2"}
+  - {expression: "(215 - 200) / (205 - 200)", attendu: 3, libelle: "Exercice 2.2 a"}
+  - {expression: "(215 - 205) / 205 * 100", attendu: 4.9, tolerance: 0.05, libelle: "Exercice 2.2 b"}
+  - {expression: "20 * 60 * 2", attendu: 2400, libelle: "Ex. 3.1 : combinaisons"}
+  - {expression: "3000 / 2400", attendu: 1.25, tolerance: 0.000001, libelle: "Ex. 3.1 : clients par case"}
+  - {expression: "20 * 6 * 2", attendu: 240, libelle: "Ex. 3.2 : combinaisons"}
+  - {expression: "3000 / 240", attendu: 12.5, tolerance: 0.000001, libelle: "Ex. 3.2 : clients par case"}
+  - {expression: "12 * 2 * 8", attendu: 192, libelle: "Exercice 3.1 : combinaisons"}
+  - {expression: "800 / 192", attendu: 4.17, tolerance: 0.005, libelle: "Exercice 3.1 : élèves par case"}
+  - {expression: "90 * 2 * 300", attendu: 54000, libelle: "Exercice 3.2 a : combinaisons"}
+  - {expression: "50000 / 54000", attendu: 0.93, tolerance: 0.005, libelle: "Exercice 3.2 a : personnes par case"}
+  - {expression: "9 * 2 * 300", attendu: 5400, libelle: "Exercice 3.2 b : combinaisons"}
+  - {expression: "50000 / 5400", attendu: 9.26, tolerance: 0.005, libelle: "Exercice 3.2 b : personnes par case"}
+  - {expression: "1 / 25", attendu: 0.04, tolerance: 0.000001, libelle: "Déf. 4 : 1 sur 25 = 4 %"}
+  - {expression: "40 / 1000", attendu: 0.04, tolerance: 0.000001, libelle: "Déf. 4 : 40 sur 1 000"}
+  - {expression: "2500 * 0.04", attendu: 100, tolerance: 0.000001, libelle: "Ex. 4.1 : vols attendus"}
+  - {expression: "(19 + 24 + 21 + 30 + 23 + 22 + 24 + 20 + 24 + 25) / 10", attendu: 23.2, tolerance: 0.000001, libelle: "Simulation : moyenne des 10 séries (Random(2026))"}
+  - {expression: "math.comb(50, 25) / 2 ** 50", attendu: 0.112, tolerance: 0.0005, libelle: "P(exactement 25 pile sur 50) ≈ 11 %"}
+  - {expression: "2500 * 8", attendu: 20000, libelle: "Ex. 4.2 : motos-années"}
+  - {expression: "20000 / 10000", attendu: 2, libelle: "Ex. 4.2 : incendies attendus"}
+  - {expression: "1 / 250", attendu: 0.004, tolerance: 0.0000001, libelle: "Exercice 4.1 : 1 sur 250"}
+  - {expression: "0.4 / 100", attendu: 0.004, tolerance: 0.0000001, libelle: "Exercice 4.1 : 0,4 %"}
+  - {expression: "4 / 1000", attendu: 0.004, tolerance: 0.0000001, libelle: "Exercice 4.1 : 4 pour 1 000"}
+  - {expression: "40 / 10000", attendu: 0.004, tolerance: 0.0000001, libelle: "Exercice 4.1 : 40 sur 10 000"}
+  - {expression: "0.3 / 100 * 1000", attendu: 3, tolerance: 0.000001, libelle: "Exercice 4.2 a : 3 pour 1 000"}
+  - {expression: "4000 * 0.003", attendu: 12, tolerance: 0.000001, libelle: "Exercice 4.2 b : incendies attendus"}
