@@ -3,6 +3,7 @@ ses personnages et ses animations ; la fiche ne fournit que les textes, les form
 
 Types de page (documentation : docs/technique/style-manga.md, section « Fiche manga ») :
     question, definition, univers, calcul, erreur, exercice, retenir
+    et, dans pages_donnees.py : tableau, ensembles, tri, escalier, regles, codage, qcm
 
 Les textes sont bilingues ({fr: …, en: …}) ou neutres (formules, nombres). Chaque élément apparaît sur une
 réplique de la voix : `a: [k, f]` = début de la réplique k + f × sa durée (k compte à partir de 0).
@@ -204,8 +205,14 @@ def page_definition(d: dict, lg: str) -> Plan:
     p.cases = [Case(A, (-1, 0.1)), Case(B, (-1, 0.25), trame=True)]
     p.elements += [
         bandeau_element(tr(d.get("titre", LIBELLES[lg]["definition"]), lg), sous_titre=tr(d.get("sous_titre", ""), lg)),
-        Element(E.cartouche(tr(d["hypotheses"], lg), 52, 1150, police_nom="bulle"), (680, 300), (0, 0.1), "glisse"),
-        Element(carte_formule(tr(d["formule"], lg), 1180, 360, 124, surligne=True), (680, 590), (1, 0.05), "balayage", 0.9),
+    ]
+    hyp = E.cartouche(tr(d["hypotheses"], lg), 52, 1150, police_nom="bulle")
+    yh = max(300, A[1] + 30 + hyp.height / 2)              # un long texte descend au lieu de mordre le bandeau
+    yf = max(590, yh + hyp.height / 2 + 200)
+    p.elements += [
+        Element(hyp, (680, yh), (0, 0.1), "glisse"),
+        Element(carte_formule(tr(d["formule"], lg), 1180, 360 if yf <= 590 else 300, 124, surligne=True), (680, yf),
+                (1, 0.05), "balayage", 0.9),
     ]
     if d.get("lecture"):
         p.elements.append(Element(E.cartouche(tr(d["lecture"], lg), 48, 1150), (680, 900), ref(d.get("a_lecture"), (1, 0.4)), "glisse"))
@@ -312,9 +319,17 @@ def page_calcul(d: dict, lg: str) -> Plan:
     r = d["resultat"]
     yr = y + 70 + (len(lignes) - 1) * pas
     carte = _carte_resultat(lg, r, droite, yr, A[2] - 30, (len(lignes) - 1, 0.85))
+    sfx = E.sfx(tr(d.get("onomatopee", LIBELLES[lg]["tadam"]), lg), 90, angle=-8)
+    cx, cw, ch = carte.pos[0], carte.sprite.width, carte.sprite.height
+    if cx + cw / 2 + 20 + sfx.width < A[2] - 10:          # à droite de la carte : ne masque aucune ligne
+        pos_sfx = (cx + cw / 2 + 20 + sfx.width / 2, yr)
+    elif yr + ch / 2 + 20 + sfx.height < A[3] - 10:       # sinon dessous
+        pos_sfx = (cx, yr + ch / 2 + 10 + sfx.height / 2)
+    else:                                                 # sinon au-dessus, calé sur le bord droit de la case
+        pos_sfx = (A[2] - 20 - sfx.width / 2, yr - ch / 2 - sfx.height / 2 + 10)
     p.elements += [
         carte,
-        Element(E.sfx(tr(d.get("onomatopee", LIBELLES[lg]["tadam"]), lg), 90, angle=-8), (carte.pos[0], yr - 150),
+        Element(sfx, pos_sfx,
                 ref(r.get("a"), (len(lignes) - 1, 0.9)), "pop", 0.25),
         Element(vivant("cubo-explique", 280, miroir=True), (1675, (B[1] + B[3]) / 2 + 40), (-1, 0.3), "glisse", clip=clip(B)),
     ]
@@ -418,6 +433,10 @@ def page_retenir(d: dict, lg: str) -> Plan:
 
 TYPES = {"question": page_question, "definition": page_definition, "univers": page_univers, "calcul": page_calcul,
          "erreur": page_erreur, "exercice": page_exercice, "retenir": page_retenir}
+
+from .pages_donnees import TYPES_DONNEES  # noqa: E402  (types de la statistique descriptive)
+
+TYPES.update(TYPES_DONNEES)
 
 
 def construire(page: dict, langue: str) -> Plan:
