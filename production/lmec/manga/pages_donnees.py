@@ -91,7 +91,10 @@ def _grille(colonnes: list[str], lignes: list[list[str]], largeurs: list[int], h
 def page_tableau(d: dict, lg: str) -> Plan:
     """Table de données qui se construit ligne par ligne (réplique 0), puis surlignages (`surligne`) et somme d'une
     colonne (`somme`). Champs : colonnes, lignes ; facultatifs : titre, surligne [{ligne|colonne|cellule, etiquette, a}],
-    somme {colonne, tex, a}, bulle, a_bulle, cartouche, perso."""
+    somme {colonne, tex, a}, bulle, a_bulle, cartouche, perso.
+    Exercice (DEC-058) : `reponses` = indices des colonnes à compléter. Tout l'énoncé (toutes les lignes, colonnes
+    de réponse vides) s'affiche pendant la réplique 0 ; chaque cellule de réponse se remplit ensuite, ligne par ligne,
+    pendant la correction (`a_reponses` {ligne: [réplique, fraction]}, par défaut réplique 1 répartie sur les lignes)."""
     p = Plan(tr(d["voix"], lg))
     haut = _titre(p, d, lg)
     colonnes = [tr(c, lg) for c in d["colonnes"]]
@@ -115,13 +118,25 @@ def page_tableau(d: dict, lg: str) -> Plan:
     entete = grille.crop((0, 0, grille.width, h_ligne + 8))
     p.elements.append(Element(entete, (x0 + grille.width / 2, y0 + entete.height / 2), (-1, 0.15), "balayage", 0.4))
     n = len(lignes)
+    reponses = {int(c) for c in d.get("reponses", [])}
+    if any(not 0 <= c < len(colonnes) for c in reponses):
+        raise PageInvalide("tableau : colonne de réponse inconnue")
     for r in range(n):
         bx0, by0, bx1, by1 = 0, 4 + (r + 1) * h_ligne, grille.width, 4 + (r + 2) * h_ligne + 4
         bande = grille.crop((bx0, by0, bx1, min(grille.height, by1)))
         dl = ImageDraw.Draw(bande)
+        differes = []                            # cellules de réponse : dessinées après (au-dessus de) leur ligne
         for c, val in enumerate(lignes[r]):
             t = _texte(val, taille)
             cx0 = xs[c]
+            if c in reponses:                    # cellule de réponse : vide dans l'énoncé, remplie à la correction
+                rep = Image.new("RGBA", (int(largeurs[c]), int(h_ligne)), (0, 0, 0, 0))
+                rep.alpha_composite(t, (int((largeurs[c] - t.width) / 2), int((h_ligne - t.height) / 2)))
+                ar = d.get("a_reponses") if isinstance(d.get("a_reponses"), dict) else {}
+                defaut = (min(1, len(p.repliques) - 1), (0.1 + 0.8 * r / max(1, n)) if len(p.repliques) > 1 else 0.9)
+                differes.append(Element(rep, (x0 + cx0 + largeurs[c] / 2, y0 + by0 + h_ligne / 2),
+                                        ref(ar.get(r), defaut), "pop", 0.25, son="pop"))
+                continue
             bande.alpha_composite(t, (int(cx0 + (largeurs[c] - t.width) / 2), int((h_ligne - t.height) / 2)))
         dl.line([(0, 0), (0, bande.height)], fill=E.ENCRE + (255,), width=6)
         dl.line([(bande.width - 1, 0), (bande.width - 1, bande.height)], fill=E.ENCRE + (255,), width=6)
@@ -129,6 +144,7 @@ def page_tableau(d: dict, lg: str) -> Plan:
             dl.line([(0, bande.height - 4), (bande.width, bande.height - 4)], fill=E.ENCRE + (255,), width=6)
         a = ref((d.get("a_lignes") or {}).get(r) if isinstance(d.get("a_lignes"), dict) else None, (0, 0.1 + 0.8 * r / max(1, n)))
         p.elements.append(Element(bande, (x0 + bande.width / 2, y0 + by0 + bande.height / 2), a, "glisse", 0.3))
+        p.elements.extend(differes)
     bas_table = y0 + grille.height
     for s in d.get("surligne", []):
         couleur = E.ALERTE if s.get("couleur") == "alerte" else E.OR
@@ -262,7 +278,9 @@ def page_ensembles(d: dict, lg: str) -> Plan:
 def page_tri(d: dict, lg: str) -> Plan:
     """Cartes qui volent du bas de la page vers leur case. Champs : cases [{fr,en}] (2 à 4), cartes
     [{texte, case, a}] ; facultatifs : titre, bulle, a_bulle, perso. Par défaut, les cartes partent l'une après
-    l'autre, réparties sur toutes les répliques."""
+    l'autre, réparties sur toutes les répliques.
+    Exercice (DEC-058) : `enonce: true` pose d'abord toutes les cartes en attente sous les cases (énoncé complet,
+    dès `a_enonce`, par défaut réplique 0 ; ou `a_enonce` de chaque carte), puis chacune vole vers sa case à son `a`."""
     p = Plan(tr(d["voix"], lg))
     haut = _titre(p, d, lg)
     cases = [tr(c, lg) for c in d["cases"]]
@@ -285,6 +303,13 @@ def page_tri(d: dict, lg: str) -> Plan:
     par_case = {i: 0 for i in range(n)}
     depart = (L / 2 - 200, H - M - 120)
     total = len(cartes)
+    enonce = bool(d.get("enonce"))
+    if enonce and total > 6:
+        raise PageInvalide("tri : au plus 6 cartes avec enonce")
+    zone_y0 = A[1] + 40 + haut_case + 30            # zone d'attente : sous les cases, à gauche du personnage
+    larg_att = (A[2] - A[0] - 420 - 40) / 2
+    h_att = max(E.cartouche(tr(c["texte"], lg), 38, int(largeur) - 70, fond=BLANC).height for c in cartes) + 12
+    premier = None                                  # première carte corrigée : la bulle « pause » s'efface alors
     for j, c in enumerate(cartes):
         i = int(c["case"])
         if not 0 <= i < n:
@@ -297,15 +322,25 @@ def page_tri(d: dict, lg: str) -> Plan:
         nr = len(p.repliques)
         t = ref(c.get("a"), (min(nr - 1, int(j * nr / total)), (j * nr / total) % 1))
 
-        def pos(u, bx=bx, by=by):
+        dep = depart
+        if enonce:
+            dep = (A[0] + 20 + larg_att * (j % 2 + 0.5), zone_y0 + (j // 2) * h_att + h_att / 2)
+            premier = t if premier is None or tuple(t[:2]) < tuple(premier[:2]) else premier
+            te = ref(c.get("a_enonce", d.get("a_enonce")), (0, min(0.9, 0.3 + 0.1 * j)))
+            p.elements.append(Element(carte, dep, te, "pop", 0.2, fin=t))
+
+        def pos(u, bx=bx, by=by, dep=dep):
             q = ease(u / 0.7)
-            return (depart[0] + (bx - depart[0]) * q, depart[1] + (by - depart[1]) * q - math.sin(q * math.pi) * 160)
-        p.elements.append(Element(carte, pos, t, "pop", 0.2, son="pop"))
+            return (dep[0] + (bx - dep[0]) * q, dep[1] + (by - dep[1]) * q - math.sin(q * math.pi) * 160)
+        p.elements.append(Element(carte, pos, t, "aucun" if enonce else "pop", 0.0 if enonce else 0.2, son="pop"))
     p.elements.append(Element(vivant(d.get("perso", "lina-reflechie"), 300), (A[2] - 180, A[3] - 155), (-1, 0.3), "glisse",
                               clip=clip(A)))
     if d.get("bulle"):
-        p.elements.append(Element(bulle(tr(d["bulle"], lg), 44, 360, queue=(0.85, 1.2)), (A[2] - 520, A[3] - 260),
-                                  ref(d.get("a_bulle"), (len(p.repliques) - 1, 0.4)), "pop", son="pop"))
+        b = bulle(tr(d["bulle"], lg), 44, 300 if enonce else 360, queue=(0.5, 1.15) if enonce else (0.85, 1.2))
+        pos_b = (A[2] - 190, A[3] - 300 - b.height / 2) if enonce else (A[2] - 520, A[3] - 260)
+        p.elements.append(Element(b, pos_b,
+                                  ref(d.get("a_bulle"), (len(p.repliques) - 1, 0.4)), "pop", son="pop",
+                                  fin=premier if enonce else None))
     return p
 
 
