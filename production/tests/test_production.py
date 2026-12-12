@@ -1683,7 +1683,9 @@ def _occurrences_barres(fiche, langue, fmt, instants=(None, 0.3, 0.6, 1.2, 1.8, 
     return resultats
 
 
-@pytest.mark.parametrize("chemin", sorted((RACINE / "contenus/fiches").glob("*.yaml")), ids=lambda p: p.stem)
+@pytest.mark.parametrize("chemin", sorted(f for f in (RACINE / "contenus/fiches").glob("*.yaml")
+                                          if "type_fiche: manga" not in f.read_text(encoding="utf-8")),   # manga : test_manga.py
+                         ids=lambda p: p.stem)
 def test_barre_sous_chaque_grand_chiffre_toutes_occurrences(chemin):
     """Composant commun : sous TOUT grand chiffre (numéro de chapitre, chiffre clé, quelle que soit la
     scène), la barre reste sous le glyphe entier avec une marge nette, à chaque instant de l'animation,

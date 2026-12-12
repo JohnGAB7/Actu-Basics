@@ -155,10 +155,11 @@ def _voix(plans, langue, fournisseur, cache, lexique, travail: Path) -> tuple[li
 
 
 def _miniature(rendu: Rendu, plans, edition: dict, langue: str, sortie: Path) -> None:
-    """Première page, une fois tous ses éléments apparus, titre de l'édition en bandeau bas."""
+    """Première page juste avant sa dernière réplique (la case du bas, encore vide, reçoit le titre)."""
     from . import encre as E
     p = plans[0]
-    im = rendu.image(p, max(0.0, p.duree - 0.05)).convert("RGBA")
+    t = p.debuts[-1] - 0.05 if len(p.debuts) > 1 else p.duree - 0.05
+    im = rendu.image(p, max(0.0, t)).convert("RGBA")
     titre = edition.get("miniature") or edition["titre"]
     b = E.bandeau(titre, 1840, 150)
     im.alpha_composite(b, (40, im.height - 40 - b.height))
