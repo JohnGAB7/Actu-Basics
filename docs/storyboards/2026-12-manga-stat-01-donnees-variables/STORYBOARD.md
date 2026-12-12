@@ -1,7 +1,7 @@
-# D'où vient un chiffre ? Données, populations et variables (Lina, Cubo et John)
+# Décrire une étude : population, échantillon, variables et échelles de mesure (Lina, Cubo et John)
 
 **Statut : BROUILLON de conception, non validé par JG.**
-Playlist « Parcours statistique », vidéo 1 (DEC-045, DEC-053 ; plan : `docs/parcours/parcours-statistique.md`). Titre EN : « Where does a number come from? Data, populations and variables ». Source de cours : Programme B, bloc B10, unité T01 (`actu-basics-programme-b/src/content/bloc-10/T01.md`), enrichie au format étudiant (`00_STRATEGY/FORMAT_ETUDIANT.md`).
+Playlist « Parcours statistique », vidéo 1 (DEC-045, DEC-053 ; plan : `docs/parcours/parcours-statistique.md`). Titre EN : « Describing a study: population, sample, variables and measurement scales ». Source de cours : Programme B, bloc B10, unité T01 (`actu-basics-programme-b/src/content/bloc-10/T01.md`), enrichie au format étudiant (`00_STRATEGY/FORMAT_ETUDIANT.md`).
 
 - **Public** : niveau baccalauréat. Rien n'est utilisé qui n'ait été vu au lycée ou enseigné plus tôt dans l'épisode (moyenne et médiane : rappel du lycée, redéfinies à l'écran ; fonction affine : lycée).
 - **Durée visée** : environ 18 minutes, 3 chapitres, 41 pages.
