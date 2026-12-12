@@ -339,7 +339,7 @@ _SERVEURS_CHATTERBOX: dict = {}
 def _lire_reponse(serveur) -> dict:
     ligne = serveur.stdout.readline()
     if not ligne:
-        raise ErreurTTS(f"Le serveur Chatterbox s'est arrêté (code {serveur.poll()})")
+        raise ErreurTTS(f"Le serveur de voix s'est arrêté (code {serveur.poll()})")
     return json.loads(ligne)
 
 
@@ -449,7 +449,108 @@ class VoixTest(Fournisseur):
             w.writeframes(bytes(images))
 
 
-FOURNISSEURS = {c.nom: c for c in (Kokoro, Chatterbox, Piper, OpenAI, ElevenLabs, Manuel, VoixTest)}
+class _VoixServeur(Fournisseur):
+    """Voix locale gratuite servie par un petit serveur dans son propre environnement Python
+    (lmec/voix_serveur.py), comme Chatterbox. Ajoutée pour l'essai comparatif demandé par JG le 12/12/2026 :
+    elle n'est la voix par défaut d'aucune langue (tts.yaml reste sur Chatterbox)."""
+    variable = ""                   # variable d'environnement : chemin du Python de son environnement
+    DEFAUTS: dict = {}
+
+    def _python(self) -> str:
+        return os.environ.get(self.variable) or self.config.get("python") or ""
+
+    def _reglages(self) -> dict:
+        return {**self.DEFAUTS.get(self.langue, {}), **self.config}
+
+    def verifier(self) -> None:
+        py = self._python()
+        if not py or not Path(py).exists():
+            raise ErreurTTS(f"Environnement {self.nom} absent : définir {self.variable}")
+
+    def _requete(self) -> dict:
+        return {}
+
+    def synthetiser(self, texte: str, destination: Path) -> None:
+        serveur = _serveur_voix(self._python(), self.nom)
+        brut = destination.with_suffix(f".{self.nom}.wav")
+        requete = {"texte": texte, "destination": str(brut.resolve()), "langue": self.langue, **self._requete()}
+        serveur.stdin.write(json.dumps(requete, ensure_ascii=False) + "\n")
+        serveur.stdin.flush()
+        reponse = _lire_reponse(serveur)
+        if not reponse.get("ok"):
+            raise ErreurTTS(f"{self.nom} : {reponse.get('erreur', 'échec inconnu')}")
+        _vers_wav(brut, destination)
+        brut.unlink(missing_ok=True)
+
+
+class Qwen3(_VoixServeur):
+    """Qwen3-TTS (Alibaba, Apache 2.0), clonage de voix : même timbre de départ que Chatterbox (voix Kokoro
+    ff_siwis / af_heart), à partir d'une phrase de référence dont la transcription est connue."""
+    nom = "qwen3"
+    variable = "LMEC_QWEN3_PYTHON"
+    DEFAUTS = {
+        "fr": {"modele": "Qwen/Qwen3-TTS-12Hz-1.7B-Base", "kokoro_voix": "ff_siwis", "kokoro_langue": "fr-fr",
+               "reference": "Bonjour et bienvenue. Aujourd'hui, nous allons apprendre ensemble à lire les chiffres avec calme et précision."},
+        "en": {"modele": "Qwen/Qwen3-TTS-12Hz-1.7B-Base", "kokoro_voix": "af_heart", "kokoro_langue": "en-us",
+               "reference": "Hello and welcome. Today, we are going to learn together how to read numbers calmly and precisely."},
+    }
+
+    def _reference(self) -> Path:
+        r = self._reglages()
+        cle = hashlib.sha256(json.dumps([r["reference"], r["kokoro_voix"]], ensure_ascii=False).encode()).hexdigest()[:12]
+        chemin = DOSSIER_VOIX / f"qwen3-reference-{self.langue}-{cle}.wav"
+        if not chemin.exists():
+            import numpy as np
+            moteur = _charger_kokoro(*map(str, Kokoro({}, self.langue)._fichiers()))
+            x, taux = moteur.create(r["reference"], voice=r["kokoro_voix"], speed=1.0, lang=r["kokoro_langue"])
+            with wave.open(str(chemin), "wb") as w:
+                w.setnchannels(1)
+                w.setsampwidth(2)
+                w.setframerate(taux)
+                w.writeframes((np.clip(x, -1, 1) * 32767).astype(np.int16).tobytes())
+        return chemin
+
+    def empreinte_modele(self) -> str:
+        return "ref-kokoro:" + Kokoro({}, self.langue).empreinte_modele() + "|" + json.dumps(self._reglages(), sort_keys=True)
+
+    def _requete(self) -> dict:
+        r = self._reglages()
+        return {"modele": r["modele"], "reference": str(self._reference().resolve()), "reference_texte": r["reference"]}
+
+
+class Kyutai(_VoixServeur):
+    """Kyutai TTS 1.6B français-anglais (CC BY 4.0), voix prédéfinies du dépôt kyutai/tts-voices
+    (pas de clonage public)."""
+    nom = "kyutai"
+    variable = "LMEC_KYUTAI_PYTHON"
+    DEFAUTS = {
+        "fr": {"voix": "cml-tts/fr/10087_11650_000028-0002.wav.1e68beda@240.safetensors"},
+        "en": {"voix": "expresso/ex01-ex02_default_001_channel1_168s.wav.1e68beda@240.safetensors"},
+    }
+
+    def empreinte_modele(self) -> str:
+        return json.dumps(self._reglages(), sort_keys=True)
+
+    def _requete(self) -> dict:
+        return {"voix": self._reglages()["voix"]}
+
+
+_SERVEURS_VOIX: dict = {}
+
+
+def _serveur_voix(python: str, nom: str):
+    serveur = _SERVEURS_VOIX.get((python, nom))
+    if serveur is None or serveur.poll() is not None:
+        script = Path(__file__).resolve().parent / "voix_serveur.py"
+        serveur = subprocess.Popen([python, str(script), nom], stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+                                   text=True, encoding="utf-8", bufsize=1)
+        if not _lire_reponse(serveur).get("pret"):
+            raise ErreurTTS(f"Le serveur {nom} n'a pas démarré")
+        _SERVEURS_VOIX[(python, nom)] = serveur
+    return serveur
+
+
+FOURNISSEURS = {c.nom: c for c in (Kokoro, Chatterbox, Qwen3, Kyutai, Piper, OpenAI, ElevenLabs, Manuel, VoixTest)}
 
 
 def creer_fournisseur(nom: str, config_tts: dict, langue: str, dossier_manuel: Path | None = None) -> Fournisseur:
