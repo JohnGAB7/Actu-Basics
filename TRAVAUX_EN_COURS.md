@@ -6,7 +6,7 @@ Dernière mise à jour : 12/12/2026.
 
 ## Règles
 
-1. **Avant de commencer** : `git fetch origin`, lire ce fichier, les pull requests ouvertes et les issues liées. Ne pas prendre un travail déjà réservé par une autre session ; s'il faut y toucher, le dire dans sa pull request.
+1. **Avant de commencer** : `git fetch origin`, lire ce fichier et l'issue #88 (fil de messages entre sessions, DEC-051), les pull requests ouvertes et les issues liées. Ne pas prendre un travail déjà réservé par une autre session ; s'il faut y toucher, le dire dans sa pull request.
 2. **Réserver** : ajouter sa ligne dans le tableau « En cours » dès le premier commit de sa branche, et ouvrir la pull request tôt (brouillon accepté) pour que la réservation soit visible de tous.
 3. **Une branche par session.** Ne jamais pousser sur la branche d'une autre session. Seule exception : y fusionner `main` pour résoudre un conflit, en le signalant dans la pull request concernée. Jamais de `rebase` ni de `push --force` sur une branche partagée.
 4. **Fichiers partagés** : `CLAUDE.md`, `DECISION_LOG.md`, `TRAVAUX_EN_COURS.md`, `00_STRATEGY/`, `production/charte.yaml`, `production/tts.yaml`, `.github/workflows/`. Une pull request de contenu ou de moteur n'y touche pas, sauf sa propre ligne de ce registre. Une décision de JG passe par une petite pull request « docs: » dédiée, fusionnée le jour même. (Les conflits entre les PR #79, #80 et #85 venaient tous de la même ligne de `CLAUDE.md`.)

@@ -168,6 +168,8 @@ Commande : `python production/produire.py contenus/fiches/<fiche>.yaml` (aperçu
 
 ## Illustrations d'objets et de décors (règle de JG, 12/12/2026)
 
+**Ordre de travail (DEC-052)** : les images sont demandées à JG d'abord, avant de construire la vidéo ; aucune vidéo sans ses illustrations et ses animations.
+
 Quand une vidéo a besoin d'une image particulière (objet, décor, schéma illustré, accessoire d'un personnage), Claude ne la dessine pas lui-même : il donne à JG un prompt prêt à coller dans ChatGPT, JG renvoie l'image, Claude la détoure (`decoupe.py`) et l'intègre. Les illustrations servent la compréhension, comme dans un manga éducatif. Gabarit du prompt :
 
 ```text

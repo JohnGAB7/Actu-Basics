@@ -29,6 +29,10 @@ Chaque chapitre enseigne **une compétence** du cours, qu'on peut évaluer par u
 - **Les démonstrations** sont faites chaque fois qu'elles servent l'intuition ou la compréhension : d'où vient la formule, pourquoi elle marche, sur un cas simple d'abord, puis en général.
 - Quand le moteur n'a pas l'animation nécessaire, on l'ajoute au moteur (par une PR soumise à JG) plutôt que de remplacer l'animation par du texte.
 
+## Illustrations d'abord (décisions de JG DEC-048 et DEC-052, 12/12/2026)
+
+Avant de construire une vidéo, lister les images dont elle a besoin (objets, décors, designs, accessoires de personnages) et les demander d'abord à JG, avec un prompt ChatGPT prêt à coller (gabarit dans `docs/technique/style-manga.md`). JG renvoie les images ; Claude les détoure et les intègre. Aucune vidéo n'est produite sans ses illustrations et ses animations, et jamais de version « nue » en attendant les images. Les nombres, formules et graphiques restent dessinés par le moteur.
+
 ## Structure d'un chapitre
 
 1. **Compétence visée**, dite et affichée : « À la fin de ce chapitre, tu sais calculer… ».
