@@ -4,7 +4,8 @@
 
 - La voix est **générée automatiquement** à partir des textes de la fiche, en FR et en EN.
 - Le fournisseur est **interchangeable** sans toucher au code : `kokoro` (gratuit, local, par défaut), `piper` (gratuit, local, secours), `openai`, `elevenlabs`, `manuel` (vos enregistrements), `test` (bip, pour les tests uniquement).
-- Par défaut : **Kokoro** (décision de JG, novembre 2026), gratuit, local et sans compte ; FR `ff_siwis`, EN `af_heart`. Si Kokoro est absent, **Piper** prend le relais (`secours`) et le rapport le signale. `gratuit_uniquement: true` refuse tout service payant. Licences et coûts : [voice-licenses.md](../voice-licenses.md).
+- Voix des vidéos : **Chatterbox Multilingual** seul, en français et en anglais (décisions de JG du 28/11, du 29/11 et du 02/12/2026 : `DECISION_LOG.md`, DEC-026, DEC-027, DEC-034), réglé par `fournisseur_par_langue` dans `production/tts.yaml`. Il est gratuit et local, et tourne dans son propre environnement Python (`LMEC_CHATTERBOX_PYTHON`, installé en CI par `.github/actions/chatterbox`). **Aucun secours** : si Chatterbox échoue, le rendu s'arrête, jamais Kokoro à sa place. Kokoro sert encore à lire le texte de référence qui donne son timbre à Chatterbox (`reference` dans `tts.yaml`).
+- Kokoro (FR `ff_siwis`, EN `af_heart`), avec Piper en secours, reste le fournisseur par défaut (`fournisseur`) quand aucune langue n'est réglée ou quand on force `--voix kokoro` ; c'est la voix des vidéos rendues avant le 28/11/2026. `gratuit_uniquement: true` refuse tout service payant. Licences et coûts : [voice-licenses.md](../voice-licenses.md).
 - **La qualité de publication n'est validée pour aucune voix.** Elle se juge à l'oreille, par une personne, sur la vidéo finale (voir l'état ci-dessous).
 - Une vidéo **sans voix n'est jamais présentée comme prête** : si la voix échoue, le rapport passe en ❌ BLOQUÉ et le mode final refuse de produire.
 

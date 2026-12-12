@@ -1,6 +1,10 @@
-# Format étudiant des vidéos ACTU-BASICS
+# Format étudiant des supports d'enseignement ACTU-BASICS
 
 > Décision de JG, 07/12/2026 : « Format étudiant pour tout ». Elle vaut pour toutes les vidéos à venir, des deux fils (statistiques et probabilités, parcours actuariel). Les vidéos déjà livrées ne sont pas reprises, sauf demande de JG.
+
+## Champ d'application (précision de JG, 07/12/2026)
+
+« Tous les artefacts concernés par l'enseignement doivent avoir ces visions gravées et appliquées. » Ces règles valent donc pour **tout support d'enseignement**, quel que soit son format : vidéos longues et courtes, carrousels, fiches-résumés et fiches téléchargeables, pages de cours du site, séances, notebooks et exercices de code, documents et présentations. Partout : une compétence évaluable, le niveau de départ du baccalauréat, des animations ou des schémas qui font comprendre, tous les détails de calcul, les démonstrations utiles, des exercices gradués corrigés jusqu'au type examen. Pour un support fixe (fiche, page), « animé » se traduit par des schémas pas à pas, et par une animation interactive quand le support le permet.
 
 ## Pour qui (précision de JG, 07/12/2026)
 
@@ -18,11 +22,18 @@ Les épisodes précédents racontaient surtout des histoires (le sondage de 1936
 
 Chaque chapitre enseigne **une compétence** du cours, qu'on peut évaluer par un exercice d'examen ; l'histoire ou l'exemple réel ne sert qu'à motiver la compétence, jamais à la remplacer.
 
+## Animation, calculs et démonstrations (précision de JG, 07/12/2026)
+
+- Les vidéos sont **extrêmement animées**, pour faire comprendre en profondeur : chaque idée, chaque étape de calcul et chaque démonstration a son animation (objets qui bougent, arbres qui se construisent, aires qui se remplissent, formules qui se transforment terme à terme). Un écran de texte fixe est l'exception.
+- **Les détails de calcul sont toujours donnés** : aucune étape sautée, chaque ligne de calcul à l'écran et dite, du premier terme au résultat.
+- **Les démonstrations** sont faites chaque fois qu'elles servent l'intuition ou la compréhension : d'où vient la formule, pourquoi elle marche, sur un cas simple d'abord, puis en général.
+- Quand le moteur n'a pas l'animation nécessaire, on l'ajoute au moteur (par une PR soumise à JG) plutôt que de remplacer l'animation par du texte.
+
 ## Structure d'un chapitre
 
 1. **Compétence visée**, dite et affichée : « À la fin de ce chapitre, tu sais calculer… ».
 2. **Pourquoi c'est utile** : une situation concrète, en 20 à 30 secondes au plus.
-3. **Définition formelle**, puis **formule ou méthode** à l'écran, avec les notations du cours (en français, et le terme anglais à côté).
+3. **Définition formelle**, puis **formule ou méthode** à l'écran, avec sa **démonstration animée** quand elle aide à comprendre, avec les notations du cours (en français, et le terme anglais à côté).
 4. **Explication simple** de la formule (règle de JG du 29/11).
 5. **Deux ou trois exemples résolus pas à pas**, du plus simple au plus proche de l'examen. Chaque étape de calcul est à l'écran et dite.
 6. **Erreurs fréquentes** : deux ou trois pièges classiques, avec le mauvais raisonnement et la correction.
