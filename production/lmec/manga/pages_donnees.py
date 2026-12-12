@@ -91,7 +91,10 @@ def _grille(colonnes: list[str], lignes: list[list[str]], largeurs: list[int], h
 def page_tableau(d: dict, lg: str) -> Plan:
     """Table de données qui se construit ligne par ligne (réplique 0), puis surlignages (`surligne`) et somme d'une
     colonne (`somme`). Champs : colonnes, lignes ; facultatifs : titre, surligne [{ligne|colonne|cellule, etiquette, a}],
-    somme {colonne, tex, a}, bulle, a_bulle, cartouche, perso."""
+    somme {colonne, tex, a}, bulle, a_bulle, cartouche, perso.
+    Exercice (DEC-058) : `reponses` = indices des colonnes à compléter. Tout l'énoncé (toutes les lignes, colonnes
+    de réponse vides) s'affiche pendant la réplique 0 ; chaque cellule de réponse se remplit ensuite, ligne par ligne,
+    pendant la correction (`a_reponses` {ligne: [réplique, fraction]}, par défaut réplique 1 répartie sur les lignes)."""
     p = Plan(tr(d["voix"], lg))
     haut = _titre(p, d, lg)
     colonnes = [tr(c, lg) for c in d["colonnes"]]
@@ -115,6 +118,9 @@ def page_tableau(d: dict, lg: str) -> Plan:
     entete = grille.crop((0, 0, grille.width, h_ligne + 8))
     p.elements.append(Element(entete, (x0 + grille.width / 2, y0 + entete.height / 2), (-1, 0.15), "balayage", 0.4))
     n = len(lignes)
+    reponses = {int(c) for c in d.get("reponses", [])}
+    if any(not 0 <= c < len(colonnes) for c in reponses):
+        raise PageInvalide("tableau : colonne de réponse inconnue")
     for r in range(n):
         bx0, by0, bx1, by1 = 0, 4 + (r + 1) * h_ligne, grille.width, 4 + (r + 2) * h_ligne + 4
         bande = grille.crop((bx0, by0, bx1, min(grille.height, by1)))
@@ -122,6 +128,14 @@ def page_tableau(d: dict, lg: str) -> Plan:
         for c, val in enumerate(lignes[r]):
             t = _texte(val, taille)
             cx0 = xs[c]
+            if c in reponses:                    # cellule de réponse : vide dans l'énoncé, remplie à la correction
+                rep = Image.new("RGBA", (int(largeurs[c]), int(h_ligne)), (0, 0, 0, 0))
+                rep.alpha_composite(t, (int((largeurs[c] - t.width) / 2), int((h_ligne - t.height) / 2)))
+                ar = d.get("a_reponses") if isinstance(d.get("a_reponses"), dict) else {}
+                defaut = (min(1, len(p.repliques) - 1), (0.1 + 0.8 * r / max(1, n)) if len(p.repliques) > 1 else 0.9)
+                p.elements.append(Element(rep, (x0 + cx0 + largeurs[c] / 2, y0 + by0 + h_ligne / 2),
+                                          ref(ar.get(r), defaut), "pop", 0.25, son="pop"))
+                continue
             bande.alpha_composite(t, (int(cx0 + (largeurs[c] - t.width) / 2), int((h_ligne - t.height) / 2)))
         dl.line([(0, 0), (0, bande.height)], fill=E.ENCRE + (255,), width=6)
         dl.line([(bande.width - 1, 0), (bande.width - 1, bande.height)], fill=E.ENCRE + (255,), width=6)

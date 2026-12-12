@@ -231,3 +231,20 @@ def test_retenir_avec_suite_demande_une_troisieme_replique_et_montre_la_video_su
     d["voix"] = {k: v[:2] for k, v in d["voix"].items()}
     with pytest.raises(pages.PageInvalide):
         pages.construire(d, "fr")
+
+
+def test_tableau_exercice_affiche_l_enonce_complet_puis_les_reponses():
+    """DEC-058: every row of the statement is visible from the start; only the answer column fills in later."""
+    page = {"type": "tableau", "colonnes": [{"fr": "Chiffre", "en": "Figure"}, {"fr": "Source", "en": "Source"}],
+            "lignes": [["Sinistres", "administrative"], ["Population", "recensement"]], "reponses": [1],
+            "voix": {"fr": ["Voici l'énoncé complet de l'exercice.", "Correction de la première ligne maintenant."],
+                     "en": ["Here is the full statement now.", "Now the answer to the first row."]}}
+    for lg in ("fr", "en"):
+        p = pages.construire(page, lg)
+        p.caler([2.0, 2.0])
+        r = Rendu([p])
+        fin_enonce, fin = r.image(p, 1.9), r.image(p, p.duree - 0.1)
+        assert fin_enonce.size == fin.size == (1920, 1080)
+        assert fin_enonce.tobytes() != fin.tobytes()          # answers appear during the correction
+    with pytest.raises(pages.PageInvalide):
+        pages.construire(dict(page, reponses=[5]), "fr")
