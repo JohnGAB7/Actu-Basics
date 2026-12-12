@@ -289,7 +289,7 @@ def main() -> int:
     parseur = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parseur.add_argument("fiches", nargs="+", type=Path)
     parseur.add_argument("--mode", choices=("apercu", "final"), default="apercu")
-    parseur.add_argument("--voix", help="fournisseur de voix pour toutes les langues : kokoro | chatterbox | piper | openai | elevenlabs | manuel | test")
+    parseur.add_argument("--voix", help="fournisseur de voix pour toutes les langues : qwen3 | chatterbox | kyutai | kokoro | piper | openai | elevenlabs | manuel | test")
     parseur.add_argument("--sortie", default="sortie", help="dossier de sortie (défaut : sortie/)")
     parseur.add_argument("--langues", nargs="+", choices=LANGUES, default=None,
                          help="langues à produire (défaut : celles de la fiche, champ « langues »)")

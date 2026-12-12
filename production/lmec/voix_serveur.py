@@ -1,4 +1,4 @@
-"""Serveur de synthèse pour les voix d'essai Qwen3-TTS et Kyutai TTS, exécuté dans leur PROPRE environnement
+"""Serveur de synthèse pour Qwen3-TTS (voix française, DEC-043) et Kyutai TTS (essais), exécuté dans leur PROPRE environnement
 Python (torch, qwen-tts ou moshi), comme chatterbox_serveur.py. N'importe rien du moteur.
 
     <python-qwen3>  production/lmec/voix_serveur.py qwen3

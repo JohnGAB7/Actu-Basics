@@ -1,7 +1,7 @@
 """Production d'une fiche manga (`type_fiche: manga`) par `produire.py` : voix, vidéo 16:9, sous-titres,
 script, miniature, métadonnées, planche de contrôle et rapport, dans `sortie/<id>/<langue>/`.
 
-La voix est celle de `tts.yaml` (`fournisseur_par_langue` : Chatterbox en français et en anglais), sauf
+La voix est celle de `tts.yaml` (`fournisseur_par_langue` : Qwen3 en français, Chatterbox en anglais, DEC-043), sauf
 `--voix` ou `LMEC_TTS`. Chaque réplique est découpée en phrases (comme les autres vidéos) : une phrase par
 synthèse, pauses selon la ponctuation, cache partagé `.cache-tts`.
 

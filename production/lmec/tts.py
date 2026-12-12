@@ -451,8 +451,8 @@ class VoixTest(Fournisseur):
 
 class _VoixServeur(Fournisseur):
     """Voix locale gratuite servie par un petit serveur dans son propre environnement Python
-    (lmec/voix_serveur.py), comme Chatterbox. Ajoutée pour l'essai comparatif demandé par JG le 12/12/2026 :
-    elle n'est la voix par défaut d'aucune langue (tts.yaml reste sur Chatterbox)."""
+    (lmec/voix_serveur.py), comme Chatterbox. Ajoutée pour l'essai comparatif demandé par JG le 12/12/2026 ;
+    Qwen3 est depuis la voix française (DEC-043, tts.yaml), Kyutai reste disponible pour des essais."""
     variable = ""                   # variable d'environnement : chemin du Python de son environnement
     DEFAUTS: dict = {}
 

@@ -121,7 +121,7 @@ Sur une machine libre, Kokoro est plus rapide que le temps réel. Un ordinateur 
 - Lecture des nombres : `production/lmec/lecture.py` transforme, dans le texte envoyé à la voix uniquement, « 50,7 % » en « 50 virgule 7 pour cent », « 0.493 » en « 0 point four nine three », « − » en « moins », « ≈ » en « environ », « 365/365 » en « 365 sur 365 », « 2⁶⁴ » en « 2 puissance 64 ». Les sous-titres gardent l'écriture d'origine.
 - Installation : `pip install -r production/requirements-voix.txt`, puis `python production/telecharger_voix.py`.
 
-## Chatterbox Multilingual V3 (voix française depuis le 28/11/2026, anglaise depuis le 29/11/2026)
+## Chatterbox Multilingual V3 (voix anglaise depuis le 29/11/2026 ; voix française du 28/11 au 12/12/2026, remplacée par Qwen3-TTS, DEC-043)
 
 - Choix de JG le 28/11/2026, après écoute comparée de trois voix gratuites sur l'ouverture de la démo EP-S1A (`production/comparer_voix_demo.py`, voix C).
 - Modèle : Chatterbox Multilingual (Resemble AI), licence MIT, exécuté en local sur le processeur. Gratuit, sans clé. L'audio produit porte le filigrane inaudible PerTh de Resemble AI.
@@ -130,3 +130,14 @@ Sur une machine libre, Kokoro est plus rapide que le temps réel. Un ordinateur 
 - Environnement séparé : Chatterbox n'accepte pas les versions de numpy et torch du moteur. Il s'installe dans son propre venv (`.github/actions/chatterbox`) et le moteur l'appelle via `LMEC_CHATTERBOX_PYTHON` (serveur `production/lmec/chatterbox_serveur.py`, modèle chargé une fois).
 - Pas de secours (JG, 28/11/2026) : si l'environnement Chatterbox manque, le rendu s'arrête plutôt que de reprendre l'ancienne voix.
 - Temps : environ 35 s par phrase sur un processeur GitHub (mesuré le 28/11/2026), d'où une tâche par langue dans les workflows ; le cache des phrases évite de refaire une phrase inchangée.
+
+## Qwen3-TTS (voix française depuis le 12/12/2026, DEC-043)
+
+- Choix de JG le 12/12/2026, après écoute de la capsule manga « probabilité conditionnelle » rendue en entier avec Qwen3-TTS et Kyutai TTS (run GitHub Actions 48949462886) : « La voix française de Qwen3 me convient et en anglais on reste sur chatterbox ».
+- Modèle : `Qwen/Qwen3-TTS-12Hz-1.7B-Base` (Alibaba, licence Apache 2.0), paquet Python `qwen-tts==0.1.1` (Apache 2.0), exécuté en local sur le processeur (ou la carte graphique si elle est présente). Gratuit, sans clé, sans service en ligne.
+- Réglage : `fournisseur_par_langue: {fr: qwen3, en: chatterbox}` et `voix.fr.qwen3` dans `production/tts.yaml`. Graine fixe (7) dans `production/lmec/voix_serveur.py`.
+- Timbre : clonage à partir d'une phrase de référence fixe, à la transcription connue, lue par Kokoro `ff_siwis` (même timbre de départ que Chatterbox). La référence est recréée à la demande, jamais versionnée. La narration elle-même n'est jamais lue par Kokoro.
+- Environnement séparé (Python 3.12, torch processeur) : `.github/actions/qwen3`, appelé via `LMEC_QWEN3_PYTHON` (serveur `production/lmec/voix_serveur.py`, modèle chargé une fois).
+- Pas de secours : si l'environnement Qwen3 manque, le rendu français s'arrête.
+- Temps mesuré (12/12/2026, processeur GitHub) : capsule manga de 2 min 46 rendue en 24 min (Chatterbox : 40 min pour la même capsule).
+- Kyutai TTS (`kyutai`, CC BY 4.0, voix prédéfinies) reste disponible dans le moteur pour des essais ; il n'est la voix d'aucune langue. Une publication avec Kyutai demanderait l'attribution prévue par CC BY 4.0.

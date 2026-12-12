@@ -1353,10 +1353,14 @@ def test_kokoro_absent_bascule_sur_le_secours(tmp_path, monkeypatch):
 
 
 # --------------------------------------------------------------------------- Chatterbox (voix française, JG 28/11/2026)
-def test_tts_yaml_chatterbox_pour_le_francais_seulement():
+def test_tts_yaml_qwen3_en_francais_chatterbox_en_anglais():
     config = yaml.safe_load((RACINE / "production/tts.yaml").read_text(encoding="utf-8"))
-    assert config["fournisseur_par_langue"] == {"fr": "chatterbox", "en": "chatterbox"}   # JG, 28 et 29/11/2026
+    assert config["fournisseur_par_langue"] == {"fr": "qwen3", "en": "chatterbox"}   # DEC-043, JG, 12/12/2026
     assert config["fournisseur"] == "kokoro" and "chatterbox" not in config["secours"]    # jamais de repli Kokoro
+    assert "qwen3" not in config["secours"] and "qwen3" not in tts_mod.FOURNISSEURS_PAYANTS
+    qwen = creer_fournisseur("qwen3", config, "fr")
+    # Réglages de la capsule écoutée par JG : identiques aux valeurs par défaut (même empreinte, même cache)
+    assert qwen._reglages() == tts_mod.Qwen3.DEFAUTS["fr"]
     assert "chatterbox" not in tts_mod.FOURNISSEURS_PAYANTS
     assert creer_fournisseur("chatterbox", config, "fr").config["graine"] == 7
     assert config["voix"]["en"]["chatterbox"]["reference"]["kokoro_voix"] == "af_heart"   # timbre anglais

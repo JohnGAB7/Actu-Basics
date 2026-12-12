@@ -21,7 +21,7 @@ Entreprise fictive des exemples (DEC-037, confirmation et précision de DEC-036,
 
 Définitions (décision de JG, 2026-11-29, pour les vidéos à venir, sans retour sur les vidéos déjà faites) : chaque concept est d'abord défini formellement, puis vient l'explication intuitive ou simple qui facilite la compréhension.
 
-Stimulation visuelle (décision de JG, 2026-11-29) : chaque vidéo à venir garde des animations ; la stimulation visuelle est un critère important. Voix validées (Chatterbox FR et EN) : plus d'aperçu nécessaire pour juger la voix.
+Stimulation visuelle (décision de JG, 2026-11-29) : chaque vidéo à venir garde des animations ; la stimulation visuelle est un critère important. Voix validées : plus d'aperçu nécessaire pour juger la voix (Chatterbox EN ; pour le français, voir DEC-043 ci-dessous).
 
 Résumé (décision de JG, 2026-11-29) : chaque vidéo se termine par un résumé de son contenu, juste avant la clôture.
 
@@ -34,6 +34,8 @@ Sigles (décision de JG, 2026-12-02) : la voix off ne prononce jamais un sigle (
 Format étudiant (décision de JG, 2026-12-07, pour tout support d'enseignement à venir : vidéos, carrousels, fiches, pages du site, séances, notebooks, documents) : chaque chapitre enseigne une compétence du cours, avec la définition et la formule, deux ou trois exemples résolus pas à pas, les erreurs fréquentes et des exercices gradués jusqu'au type examen ; chaque épisode est livré avec une fiche-résumé. Public (JG, 2026-12-07) : les vidéos doivent servir JG, du niveau baccalauréat jusqu'aux sommets de l'actuariat ou d'un métier quantitatif au Canada ou aux États-Unis ; vaut aussi pour le parcours actuariel. Animation, calculs, démonstrations (JG, 2026-12-07) : vidéos extrêmement animées ; tous les détails de calcul, sans étape sautée ; démonstrations chaque fois qu'elles servent l'intuition et la compréhension. Lire `00_STRATEGY/FORMAT_ETUDIANT.md` avant d'écrire une vidéo.
 
 Voix et fin des vidéos (décision de JG, 2026-12-02) : Chatterbox seul, en français et en anglais (plus de rendu Kokoro). En français, la clôture est au tutoiement (« clique sur j'aime, partage et abonne-toi ») : Chatterbox prononce mal les finales en « -ez » (« likez », « abonnez-vous »).
+
+Voix française (DEC-043, décision de JG du 12/12/2026) : Qwen3-TTS pour le français, Chatterbox reste la voix anglaise (`production/tts.yaml`, `fournisseur_par_langue`). Gratuit et local, sans secours : si Qwen3 échoue, le rendu s'arrête. Aucun rendu final avec Kokoro (il ne sert qu'à produire la phrase de référence du timbre). La clôture française reste au tutoiement. Chaque morceau de voix commence par une majuscule et fait au moins quatre mots (coupure seulement après « . ! ? … »).
 
 Bayes (DEC-038, 12/12/2026) : le storyboard de 14 pages dans `docs/storyboards/2026-12-probabilites-totales-bayes/` est le point de départ de la consolidation. Intégrer les meilleurs éléments de la PR #79 et les situations pertinentes de la PR #81 après examen. Une seule référence consolidée sera soumise à validation de JG ; aucune version concurrente n'est réputée définitive avant cette validation.
 

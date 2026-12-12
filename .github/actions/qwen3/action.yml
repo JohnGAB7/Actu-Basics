@@ -1,0 +1,22 @@
+# Environnement Python séparé pour Qwen3-TTS (voix française, DEC-043, choix de JG le 12/12/2026).
+# Le moteur l'appelle via LMEC_QWEN3_PYTHON (production/lmec/voix_serveur.py). Si l'installation échoue,
+# le rendu français s'arrête : aucun repli sur une autre voix (voir apercu.yml).
+# Versions : qwen-tts figé (il fige lui-même transformers et accelerate) ; torch processeur.
+name: Qwen3-TTS
+description: Installe Qwen3-TTS dans un venv séparé et exporte LMEC_QWEN3_PYTHON
+runs:
+  using: composite
+  steps:
+    - name: Modèle Qwen3-TTS (cache Hugging Face)
+      uses: actions/cache@v4
+      with:
+        path: ~/.cache/huggingface
+        key: qwen3-tts-hf-1.7b-base-v1
+    - name: Installation (uv, Python 3.12, torch processeur, qwen-tts 0.1.1, licence Apache 2.0)
+      shell: bash
+      run: |
+        pip install -q uv
+        uv venv -q "$RUNNER_TEMP/venv-qwen3" --python 3.12
+        uv pip install -q --python "$RUNNER_TEMP/venv-qwen3/bin/python" torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+        uv pip install -q --python "$RUNNER_TEMP/venv-qwen3/bin/python" "qwen-tts==0.1.1" soundfile
+        echo "LMEC_QWEN3_PYTHON=$RUNNER_TEMP/venv-qwen3/bin/python" >> "$GITHUB_ENV"
