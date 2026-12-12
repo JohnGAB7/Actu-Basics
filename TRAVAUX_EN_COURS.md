@@ -19,7 +19,7 @@ Dernière mise à jour : 12/12/2026.
 
 | Travail | Session / agent | Branche | PR / issue | Fichiers principaux | État et prochaine étape |
 |---|---|---|---|---|---|
-| A2.01 au format étudiant, animation `arbre`, QCM | Claude (autre fil) | `claude/project-thread-5ozrmb` | #79 | `contenus/fiches/2026-11-act-a2-s01-bayes.yaml`, `production/lmec/animations.py`, `pedagogie.py`, `scenes_pedagogiques.py` | Aperçu vert ; `main` fusionnée dedans le 12/12. Le chapitre 2 (Bayes) alimente la consolidation DEC-038. Attend le regard de JG sur l'aperçu. |
+| Bayes consolidé (DEC-038) en manga : `2026-12-manga-probabilites-totales-bayes.yaml` ; A2.01 au format étudiant, animation `arbre`, QCM | Claude (fil « Produire les vidéos du parcours actuariel ») | `claude/project-thread-5ozrmb` | #79 | `contenus/fiches/2026-12-manga-probabilites-totales-bayes.yaml`, `contenus/fiches/2026-11-act-a2-s01-bayes.yaml`, `production/lmec/animations.py`, `pedagogie.py`, `scenes_pedagogiques.py` | Fiche manga consolidée (storyboard 14 pages + PR #79 + PR #81), 18 pages FR et EN, calculs vérifiés ; aperçu lancé ; attend la validation de JG. Partage du 12/12 : conception des leçons par le fil « Concevoir les leçons vidéo manga », production par ce fil. |
 | Style manga : charte et prototype | Claude (autre fil) | `claude/project-thread-2bebif` | #80 | `docs/technique/style-manga.md`, `production/manga/`, polices | DEC-039 : intégrer Lina et Cubo dans `lmec`, pas de second moteur. La PR sert de référence ; à transformer en intégration dans `lmec` ou à fermer après reprise. |
 | Kit manga Afrique (10 situations, storyboard 13 pages) | ChatGPT | `chatgpt/manga-africa-support-pack-20261211` | #81 (brouillon) | `docs/creative/manga-afrique/` | DEC-038 : source de situations pour la consolidation Bayes. |
 | A2.04 : garder la vidéo de mutualisation | Claude | `claude/a2-04-ancienne-video` | #74 | 2 fiches A2 | En attente depuis le 07/12. |
@@ -29,7 +29,6 @@ Dernière mise à jour : 12/12/2026.
 
 | Travail | Décision | Dépend de | Remarque |
 |---|---|---|---|
-| Consolider Bayes en une référence unique, FR et EN | DEC-038 | #79 (chapitre 2), #81 | Base : `docs/storyboards/2026-12-probabilites-totales-bayes/`. Corriger la durée (590 s et non 550 s) et réécrire les formules, corrompues dans les fichiers (caractères de contrôle à la place des `\`). Répondre ensuite à l'issue #83. |
 | Figer Chatterbox et torch (reproductibilité) | — | — | Issue #53 : Chatterbox est installé depuis la branche principale de son dépôt. |
 | Reprise du parcours actuariel | DEC-041 | — | La pause est levée ; format étudiant et validations habituelles. |
 
