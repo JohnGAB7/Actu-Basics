@@ -140,11 +140,16 @@ def test_mode_final_refuse_un_brouillon(tmp_path):
     assert r.returncode != 0 and "brouillon" in r.stdout
 
 
-def test_fragments_courts_joints_a_la_phrase_suivante():
-    """« À retenir : » synthétisé seul sortait inintelligible (JG, 12/12/2026) : il est lu avec la suite."""
-    from lmec.manga.production import _regrouper
-    from lmec.narration import decouper_phrases
-    assert _regrouper(decouper_phrases("À retenir : la formule est simple. Et l'ordre compte aussi.")) == \
+def test_decoupage_de_la_voix_sans_morceau_mal_prononce(tmp_path):
+    """Vidéo FR, 2 min 39 (JG, 12/12/2026) : « À retenir : » puis « la probabilité… » synthétisés séparément
+    étaient inintelligibles. Coupure seulement après . ! ? … ; morceau de moins de 4 mots lu avec le suivant."""
+    from lmec.manga.production import decouper_voix
+    assert decouper_voix("À retenir : la formule est simple. Et l'ordre compte aussi.") == \
         ["À retenir : la formule est simple.", "Et l'ordre compte aussi."]
-    assert _regrouper(decouper_phrases("Pause !")) == ["Pause !"]
-    assert _regrouper(decouper_phrases("Une phrase assez longue ici. Fin.")) == ["Une phrase assez longue ici. Fin."]
+    assert decouper_voix("Cubo regarde, et dit : il est pair !") == ["Cubo regarde, et dit : il est pair !"]
+    assert decouper_voix("Faux ! On ne divise pas par un.") == ["Faux ! On ne divise pas par un."]
+    assert decouper_voix("Pause !") == ["Pause !"]
+    b = brut()
+    b["pages"][0]["voix"]["fr"][0] = "Lina lance un dé. puis elle attend la réponse de Cubo."
+    with pytest.raises(FicheMangaInvalide, match="minuscule"):
+        charger(ecrire(tmp_path, b))

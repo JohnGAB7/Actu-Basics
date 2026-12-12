@@ -10,6 +10,7 @@ Structure de la fiche : voir docs/technique/style-manga.md, section « Fiche man
 from __future__ import annotations
 
 import json
+import re
 import os
 import shutil
 import subprocess
@@ -18,7 +19,7 @@ from pathlib import Path
 
 import yaml
 
-from ..narration import _assembler, decouper_phrases, pause_apres, preparer_pour_voix
+from ..narration import _assembler, pause_apres, preparer_pour_voix
 from ..pedagogie import CalculInvalide, evaluer
 from ..tts import Cache, ErreurTTS, creer_avec_secours, duree_wav
 from .pages import LIBELLES, PageInvalide, construire
@@ -80,6 +81,7 @@ def charger(chemin: Path) -> dict:
     elif (brut["pages"][-1] or {}).get("type") != "retenir":
         err.append("la dernière page doit être « retenir » (résumé, question au public, appel à l'action, logo)")
     err += _glyphes(brut["pages"] or [], langues)
+    err += controler_voix(brut, langues)
     # Nombres recalculés par la machine (comme le bloc « verifier » des fiches pédagogiques).
     verifs = brut.get("verifier") or []
     if not verifs:
@@ -126,13 +128,21 @@ def _glyphes(pages: list, langues) -> list[str]:
 MOTS_MIN = 4
 
 
-def _regrouper(phrases: list[str]) -> list[str]:
-    """Un fragment très court (« À retenir : », « Définition. », « Faux ! ») est joint à la phrase suivante :
-    synthétisé seul, Chatterbox le prononce souvent de façon inintelligible (constaté par JG le 12/12/2026)."""
+def _mots(phrase: str) -> int:
+    return sum(1 for m in phrase.split() if any(c.isalnum() for c in m))
+
+
+def decouper_voix(replique: str) -> list[str]:
+    """Morceaux envoyés un par un à la synthèse. Défaut constaté par JG le 12/12/2026 (vidéo FR, 2 min 39) :
+    un morceau coupé après « : » commençait en minuscule (« la probabilité de A… ») ou ne faisait que deux
+    mots (« À retenir : »), et Chatterbox en prononçait mal le début. Donc : coupure seulement après
+    « . ! ? … » (jamais après « : » ou « ; »), et un morceau de moins de 4 mots est lu avec le suivant."""
+    texte = re.sub(r"\s+", " ", replique).strip()
+    brut = [p for p in re.split(r"(?<=[.!?…])\s+(?=\S)", texte) if p.strip()]
     sortie, attente = [], ""
-    for ph in phrases:
+    for ph in brut:
         ph = f"{attente} {ph}".strip() if attente else ph
-        if len(ph.split()) < MOTS_MIN:
+        if _mots(ph) < MOTS_MIN:
             attente = ph
             continue
         sortie.append(ph)
@@ -143,6 +153,21 @@ def _regrouper(phrases: list[str]) -> list[str]:
         else:
             sortie.append(attente)
     return sortie
+
+
+def controler_voix(brut: dict, langues) -> list[str]:
+    """Contrôle bloquant au chargement : aucun morceau de voix qui commence en minuscule ou trop court."""
+    err = []
+    for i, page in enumerate(brut.get("pages") or []):
+        for l in langues:
+            voix = (page.get("voix") or {}).get(l) or []
+            for k, replique in enumerate(voix if isinstance(voix, list) else []):
+                for morceau in decouper_voix(str(replique)):
+                    if morceau[:1].islower():
+                        err.append(f"pages[{i}].voix.{l}[{k}] : morceau de voix en minuscule (début mal prononcé) : « {morceau[:60]} »")
+                    elif _mots(morceau) < MOTS_MIN and len(voix) > 1 and _mots(str(replique)) >= MOTS_MIN:
+                        err.append(f"pages[{i}].voix.{l}[{k}] : morceau de voix trop court : « {morceau} »")
+    return err
 
 
 def _voix(plans, langue, fournisseur, cache, lexique, travail: Path) -> tuple[list[list], dict]:
@@ -156,7 +181,7 @@ def _voix(plans, langue, fournisseur, cache, lexique, travail: Path) -> tuple[li
         for replique in p.repliques:
             n += 1
             parties = []
-            phrases = _regrouper(decouper_phrases(replique))
+            phrases = decouper_voix(replique)
             for k, phrase in enumerate(phrases):
                 dite = preparer_pour_voix(phrase, langue, lexique)
                 wav = travail / f"r{n:03d}-{k:02d}.wav"

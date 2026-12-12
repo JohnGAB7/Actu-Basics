@@ -101,7 +101,12 @@ Touche africaine (JG, 11/12/2026) : frises de triangles d'inspiration wax dans l
   `production.py` (fiche, voix, sorties), `decoupe.py` (sprites). `produire.py` reconnaît une fiche
   `type_fiche: manga` et lui confie la production ; les autres fiches ne changent pas.
 - Voix : `tts.yaml`, `fournisseur_par_langue` (Chatterbox en français et en anglais), comme les autres vidéos ;
-  `--voix` ou `LMEC_TTS` pour un essai. Une phrase par synthèse, cache `.cache-tts` partagé.
+  `--voix` ou `LMEC_TTS` pour un essai. Une phrase par synthèse, cache `.cache-tts` partagé. Coupure
+  seulement après « . ! ? … », jamais après « : » ou « ; », et un morceau de moins de 4 mots est lu avec le
+  suivant : Chatterbox prononçait mal un morceau très court ou commençant en minuscule (« À retenir : » puis
+  « la probabilité… », vidéo FR du 12/12/2026, 2 min 39). Le chargement de la fiche refuse un morceau qui
+  commencerait en minuscule. `LMEC_CHATTERBOX_DEVICE=cuda` (ou `auto`) fait tourner Chatterbox sur une carte
+  graphique NVIDIA ; carnet d'essai Kaggle : `outils/kaggle/rendu-carte-graphique.ipynb`.
 - Synchronisation : chaque élément apparaît à un instant exprimé **en répliques de voix** ; la page suit la
   voix quelle que soit la durée réelle de la synthèse.
 - Sorties, dans `sortie/<id>/<langue>/` : `video.mp4` 1920 × 1080 à 30 i/s avec voix et bruitages,
