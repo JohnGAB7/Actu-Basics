@@ -294,6 +294,9 @@ def _carte_resultat(lg: str, r: dict, droite: int, y: float, limite: int, defaut
     """Carte jaune du résultat, à droite de la dernière ligne (ou à la position donnée par la fiche)."""
     carte = carte_formule(tr(r["tex"], lg), 380, 200, taille, surligne=True)
     x = r.get("x") or min(droite + 40 + carte.width / 2, limite - carte.width / 2)
+    if not r.get("x") and not r.get("y") and droite + 20 + carte.width > limite:
+        # pas la place à droite de la dernière ligne : la carte passe dessous, sans masquer le calcul
+        x, y = limite - carte.width / 2, y + 85 + carte.height / 2
     return Element(carte, (x, r.get("y", y)), ref(r.get("a"), defaut), "tampon", 0.25, son="tadam")
 
 

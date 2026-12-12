@@ -109,8 +109,18 @@ OBJETS = {
     "objet-thermometre": ["thermometre"],
     "objet-fiche-satisfaction": ["fiche-satisfaction"],
     "objet-dossiers-sinistres": ["dossiers-sinistres"],
+    # Parcours statistique, vidéo 3 (images de JG du 12/12/2026, une par planche)
+    "objet-questionnaires": ["questionnaires"],
+    "objet-pese-personne": ["pese-personne"],
+    # Parcours statistique, vidéo 4
+    "objet-pot-karite": ["pot-karite"],
+    "objet-jerrican": ["jerrican"],
+    "objet-carnet-comptes": ["carnet-comptes"],
+    "objet-liasse-billets": ["liasse-billets"],
 }
 DECORS = {"decors-1": ["arret-bus", "salle-de-classe", "bureau-assurance", "marche", "bibliotheque", "terrain-foot"]}   # ordre de lecture de la planche (corrigé le 12/12 : les 4 premiers noms étaient permutés)
+# Décors fournis seuls, en pleine image (sans cadre) : copiés tels quels.
+DECORS_SEULS = {"decor-gare-routiere": "gare-routiere"}
 
 
 def boites_objets(src: Image.Image, n: int, marge: int = 6) -> list[tuple]:
@@ -133,12 +143,25 @@ def boites_decors(src: Image.Image, n: int, retrait: int = 6) -> list[tuple]:
     return [(x0 + retrait, y0 + retrait, x1 - retrait, y1 - retrait) for x0, y0, x1, y1 in boites_objets(src, n, marge=2)]
 
 
+def boite_tout(src: Image.Image, seuil: int = 30, marge: int = 4) -> tuple:
+    """Boîte de tout ce qui n'est pas le fond : une planche à un seul objet fait de plusieurs morceaux (pile de
+    feuilles, enveloppes et stylo) reste entière."""
+    a = np.array(src.convert("RGB")).astype(int)
+    ys, xs = np.nonzero(np.abs(a - a[3, 3]).sum(2) > seuil)
+    return (max(0, xs.min() - marge), max(0, ys.min() - marge), min(src.width, xs.max() + 1 + marge),
+            min(src.height, ys.max() + 1 + marge))
+
+
 def illustrations() -> None:
     (ILLUSTRATIONS / "objets").mkdir(parents=True, exist_ok=True)
     (ILLUSTRATIONS / "decors").mkdir(parents=True, exist_ok=True)
     for planche, noms in OBJETS.items():
         src = Image.open(ILLUSTRATIONS / "sources" / f"{planche}.png")
-        for nom, b in zip(noms, boites_objets(src, len(noms))):
+        # planche à un seul objet : tout ce qui n'est pas le fond (les trois premières, découpées avant, gardent
+        # leur découpe d'origine)
+        entiere = len(noms) == 1 and planche not in ("objet-thermometre", "objet-fiche-satisfaction", "objet-dossiers-sinistres")
+        boites = [boite_tout(src)] if entiere else boites_objets(src, len(noms))
+        for nom, b in zip(noms, boites):
             b = (max(0, b[0] - 4), max(0, b[1] - 4), min(src.width, b[2] + 4), min(src.height, b[3] + 4))
             detourer(src, b, False, 300, 18).save(ILLUSTRATIONS / "objets" / f"{nom}.png", optimize=True)
             print(nom)
@@ -147,6 +170,10 @@ def illustrations() -> None:
         for nom, b in zip(noms, boites_decors(src, len(noms))):
             src.crop(b).save(ILLUSTRATIONS / "decors" / f"{nom}.png", optimize=True)
             print(nom)
+    for planche, nom in DECORS_SEULS.items():
+        Image.open(ILLUSTRATIONS / "sources" / f"{planche}.png").convert("RGB").save(
+            ILLUSTRATIONS / "decors" / f"{nom}.png", optimize=True)
+        print(nom)
 
 
 if __name__ == "__main__":
