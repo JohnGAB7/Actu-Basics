@@ -3,6 +3,7 @@ ses personnages et ses animations ; la fiche ne fournit que les textes, les form
 
 Types de page (documentation : docs/technique/style-manga.md, section « Fiche manga ») :
     question, definition, univers, calcul, erreur, exercice, retenir
+    et, dans pages_donnees.py : tableau, ensembles, tri, escalier, regles, codage, qcm
 
 Les textes sont bilingues ({fr: …, en: …}) ou neutres (formules, nombres). Chaque élément apparaît sur une
 réplique de la voix : `a: [k, f]` = début de la réplique k + f × sa durée (k compte à partir de 0).
@@ -418,6 +419,10 @@ def page_retenir(d: dict, lg: str) -> Plan:
 
 TYPES = {"question": page_question, "definition": page_definition, "univers": page_univers, "calcul": page_calcul,
          "erreur": page_erreur, "exercice": page_exercice, "retenir": page_retenir}
+
+from .pages_donnees import TYPES_DONNEES  # noqa: E402  (types de la statistique descriptive)
+
+TYPES.update(TYPES_DONNEES)
 
 
 def construire(page: dict, langue: str) -> Plan:

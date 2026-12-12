@@ -155,6 +155,13 @@ Champs par type de page (les instants `a: [réplique, fraction]` sont facultatif
 | `erreur` | mauvaise réponse, correction | `titre`, `bulle`, `faux`, `explication`, `cartouche`, `correction` |
 | `exercice` | énoncé (suivi de la pause), puis correction | `sous_titre`, `pause`, `enonce`, `donnees`, `lignes`, `resultat` |
 | `retenir` | résumé, question au public et appel à l'action | `formule`, `phrase`, `bulle` |
+| `tableau` | construction ligne par ligne, puis surlignages | `colonnes`, `lignes`, `surligne` ([{`ligne`, `colonne` ou `cellule`}, `etiquette`, `a`, `fin`]), `somme` ({`colonne`, `tex`, `a`}), `cartouche`, `bulle`, `perso` |
+| `ensembles` | une par disque, puis l'échantillon | `disques` ([{`etiquette`, `a`}], du plus grand au plus petit), `points`, `echantillon`, `exclus`, `a_echantillon`, `a_exclus`, `cartouche`, `bulle` |
+| `tri` | réparties entre les cartes | `cases` (2 à 4), `cartes` ([{`texte`, `case`, `a`}]), `bulle`, `perso` |
+| `escalier` | 0 présentation, puis une par marche | `marches` ([{`nom`, `operation`, `resume`, `a`}]), `bulle` |
+| `regles` | 0 repères, puis une par ligne de calcul | `regles` ([{`nom`, `valeurs`, `a`}], valeurs de même rang alignées), `reperes` ([{`rang`, `a`}]), `lignes`, `resultat`, `bulle` |
+| `codage` | 1er codage, puis 2e codage (`a_codage2`) | `groupes` (2, [{`nom`, `valeurs`}]), `codages` (2, croissants) ; moyennes, médianes et inversion calculées par le moteur |
+| `qcm` | énoncé (suivi de la pause), une par réponse barrée, puis la bonne | `enonce`, `choix` (2 à 5), `bonne`, `barrer` ([{`choix`, `a`}]), `pause`, `a_bonne` |
 
 Commande : `python production/produire.py contenus/fiches/<fiche>.yaml` (aperçu), comme toute fiche.
 
