@@ -303,7 +303,10 @@ class Chatterbox(Fournisseur):
 
     def empreinte_modele(self) -> str:
         # La référence dépend de la config (déjà dans la signature) et du modèle Kokoro qui la produit.
-        return "ref-kokoro:" + Kokoro({}, self.langue).empreinte_modele()
+        base = "ref-kokoro:" + Kokoro({}, self.langue).empreinte_modele()
+        appareil = os.environ.get("LMEC_CHATTERBOX_DEVICE", "cpu").strip().lower() or "cpu"
+        # Sur carte graphique, le même tirage ne donne pas exactement le même audio : cache séparé.
+        return base if appareil == "cpu" else f"{base}|{appareil}"
 
     def verifier(self) -> None:
         py = self._python()
