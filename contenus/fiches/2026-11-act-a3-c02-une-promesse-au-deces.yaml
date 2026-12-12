@@ -1,0 +1,233 @@
+# Parcours Actuariat (pilier A), capsule A3-C2 « Combien vaut une promesse de payer au décès ? » (EDUCATIONAL, FR et EN, 16:9 avec --horizontal).
+# Vidéo de l'étape 1 « L'intuition en vidéo » (3 min) de la séance a3/s02 du parcours actuariel de JG :
+# JohnGAB7/parcours-actuariel@ec63bf3:contenus/a3/s02.yaml (accroche, table MK, taux fictif de 2,5 %, assuré de 65 ans sur 3 ans,
+# 0,0888 ; 0,8419 ; 0,9307 repris de la séance, ici pour un capital de 100 000).
+# Niveau débutant : la séance garde la vie entière, les formules générales et le code. Chapitres A3.02 et A3.03 de l'épisode EP-A3.
+# Table MK : table de tarification belge ; référence réglementaire en cours de vérification (prompt Perplexity d'A3.01).
+# Statut : brouillon, à valider par JG (pas encore rendu).
+id: 2026-11-act-a3-c02-une-promesse-au-deces
+type_fiche: pedagogique
+famille: statistiques_en_pratique
+format: educational
+habillage_sonore: true
+theme: "A3 · Valeur actuelle d'une assurance"
+
+pedagogie:
+  niveau: decouverte
+  objectifs:
+    fr:
+      - "Expliquer qu'un paiement incertain vaut la somme de ses montants possibles, actualisés et pondérés par leur probabilité"
+      - "Calculer la valeur actuelle d'une garantie décès de quelques années avec une table"
+      - "Calculer un capital différé et voir qu'une assurance mixte est la somme des deux"
+    en:
+      - "Explain that an uncertain payment is worth the sum of its possible amounts, discounted and weighted by their probability"
+      - "Compute the present value of a short death cover from a life table"
+      - "Compute a pure endowment and see that an endowment policy is the sum of the two"
+  prerequis:
+    fr: ["Actualiser un paiement (capsule A1-C1)", "Lire lₓ dans une table de mortalité"]
+    en: ["Discounting a payment (capsule A1-C1)", "Reading lₓ in a life table"]
+  hypotheses:
+    fr: "Table MK (table de tarification, pas une mesure de la population) ; taux fictif et constant de 2,5 % ; paiement en fin d'année du décès ; grand groupe d'assurés"
+    en: "MK table (a pricing table, not a measure of the population); made-up constant 2.5% rate; payment at the end of the year of death; large group of policyholders"
+
+validation:
+  statut: brouillon
+  valide_par: ""
+  date: ""
+
+sources: []
+
+editions:
+  fr:
+    titre: "Combien vaut aujourd'hui une promesse de payer au décès ?"
+    legende: |
+      Une assurance promet de payer, mais on ne sait pas quand. Combien vaut cette promesse aujourd'hui ? En trois minutes : actualiser, pondérer par la probabilité, additionner. Garantie décès, capital différé et assurance mixte, calculés avec la table de tarification MK et un taux fictif de 2,5 %. Actu-Basics Insurance est un assureur fictif ; aucun tarif réel. Un exercice vous bloque ? Posez votre question en commentaire.
+    hashtags: [actuariat, assurancevie, valeuractuelle, tablesdemortalite]
+    scenes:
+      - type: accroche
+        texte: "Combien vaut aujourd'hui une promesse de payer *au décès* ?"
+        voix_off: "Une assurance promet de payer cent mille euros au décès. On ne sait pas quand ce sera. Alors combien vaut cette promesse aujourd'hui ? En quelques minutes, on va le calculer, avec une seule idée."
+      - type: texte
+        texte: "Un paiement incertain : *actualiser*, *pondérer*, *additionner*"
+        note: "Actu-Basics Insurance est un assureur fictif."
+        voix_off: "L'idée est la suivante. Pour chaque date possible du paiement, on prend le montant, on l'actualise, et on le multiplie par la probabilité qu'il ait lieu à cette date. Puis on additionne. Voyons-le avec Actu-Basics Insurance, notre assureur fictif, et un client de soixante-cinq ans."
+      - type: etapes
+        texte: "Sur *716 046* personnes de 65 ans"
+        etapes:
+          - "Décès la 1re année : *20 871*"
+          - "Décès la 2e année : *22 270*"
+          - "Décès la 3e année : *23 694*"
+          - "En vie à 68 ans : *649 211*"
+        note: "Table MK : une table de tarification, pas une mesure de la population."
+        voix_off: "La table de mortalité MK suit sept cent seize mille quarante-six personnes de soixante-cinq ans. La première année, vingt mille huit cent soixante et onze décèdent. La deuxième, vingt-deux mille deux cent soixante-dix. La troisième, vingt-trois mille six cent quatre-vingt-quatorze. Et six cent quarante-neuf mille deux cent onze sont encore en vie à soixante-huit ans."
+        verifier:
+          - {expression: "716046 - 695175", attendu: 20871, libelle: "Décès entre 65 et 66 ans"}
+          - {expression: "695175 - 672905", attendu: 22270, libelle: "Décès entre 66 et 67 ans"}
+          - {expression: "672905 - 649211", attendu: 23694, libelle: "Décès entre 67 et 68 ans"}
+          - {expression: "716046 - 20871 - 22270 - 23694", attendu: 649211, libelle: "En vie à 68 ans"}
+      - type: etapes
+        texte: "Garantie décès de *100 000 €* sur 3 ans, à 2,5 %"
+        etapes:
+          - "Année 1 : *2 843,67 €*"
+          - "Année 2 : *2 960,27 €*"
+          - "Année 3 : *3 072,74 €*"
+          - "Valeur aujourd'hui : *8 876,68 €*"
+        note: "Chaque ligne : 100 000 × décès de l'année ÷ 716 046 ÷ 1,025^année."
+        voix_off: "Actu-Basics Insurance promet cent mille euros si le client décède dans les trois ans, payés en fin d'année. Pour la première année : cent mille, fois la probabilité de décès, vingt mille huit cent soixante et onze sur sept cent seize mille quarante-six, divisé par un virgule zéro deux cinq. Cela fait deux mille huit cent quarante-trois euros et soixante-sept centimes. La deuxième année, on actualise sur deux ans : deux mille neuf cent soixante euros et vingt-sept centimes. La troisième, trois mille soixante-douze euros et soixante-quatorze centimes. Au total, la promesse vaut huit mille huit cent soixante-seize euros et soixante-huit centimes aujourd'hui."
+        verifier:
+          - {expression: "100000 * 20871 / 716046 / 1.025", attendu: 2843.67, libelle: "Année 1"}
+          - {expression: "100000 * 22270 / 716046 / 1.025**2", attendu: 2960.27, libelle: "Année 2"}
+          - {expression: "100000 * 23694 / 716046 / 1.025**3", attendu: 3072.74, libelle: "Année 3"}
+          - {expression: "100000 * (20871 / 1.025 + 22270 / 1.025**2 + 23694 / 1.025**3) / 716046", attendu: 8876.68, libelle: "Temporaire décès 3 ans × 100 000"}
+      - type: formule
+        texte: "La *temporaire décès*"
+        formule:
+          - 'A^1_{x:n}=\sum_{k=0}^{n-1} v^{k+1}\,\dfrac{d_{x+k}}{l_x}'
+          - '100\,000\times A^1_{65:3}\approx 8\,876{,}68\ \text{€}'
+        note: "v = 1 ÷ 1,025 ; dₓ : décès entre x et x + 1 ; lₓ : survivants à l'âge x."
+        voix_off: "Les actuaires écrivent ce calcul ainsi. Pour chaque année, v à la puissance du nombre d'années, fois la part des personnes qui décèdent cette année-là. On additionne, et on multiplie par le capital."
+      - type: etapes
+        texte: "Et si l'on paie *en cas de vie* ?"
+        etapes:
+          - "100 000 € à 68 ans, si le client est en vie"
+          - "Probabilité : 649 211 ÷ 716 046 ≈ *90,7 %*"
+          - "Valeur aujourd'hui : *84 192,49 €*"
+        note: "Capital différé : 100 000 × 1,025⁻³ × 649 211 ÷ 716 046."
+        voix_off: "Changeons de promesse. Actu-Basics Insurance paie cent mille euros dans trois ans, seulement si le client est en vie. La probabilité d'être en vie à soixante-huit ans est d'environ quatre-vingt-dix virgule sept pour cent. On actualise sur trois ans et on pondère : la promesse vaut quatre-vingt-quatre mille cent quatre-vingt-douze euros et quarante-neuf centimes."
+        verifier:
+          - {expression: "100 * 649211 / 716046", attendu: 90.7, libelle: "Probabilité d'être en vie à 68 ans, en %"}
+          - {expression: "100000 * 649211 / 716046 / 1.025**3", attendu: 84192.49, libelle: "Capital différé 3 ans × 100 000"}
+      - type: etapes
+        texte: "Décès *ou* vie : l'*assurance mixte*"
+        etapes:
+          - "Garantie décès : 8 876,68 €"
+          - "Capital différé : 84 192,49 €"
+          - "Mixte : *93 069,17 €*"
+        note: "La mixte paie à coup sûr, mais plus tard : elle vaut moins que 100 000 €."
+        voix_off: "Réunissons les deux promesses : on paie au décès dans les trois ans, ou à soixante-huit ans si le client est en vie. C'est une assurance mixte. Sa valeur est la somme des deux : quatre-vingt-treize mille soixante-neuf euros et dix-sept centimes. Le paiement est certain, mais il arrive plus tard : la valeur reste sous les cent mille euros."
+        verifier:
+          - {expression: "100000 * (20871 / 1.025 + 22270 / 1.025**2 + 23694 / 1.025**3 + 649211 / 1.025**3) / 716046", attendu: 93069.17, libelle: "Mixte 3 ans × 100 000"}
+      - type: exercice
+        texte: "Client de *65 ans*. Actu-Basics Insurance paie *100 000 €* dans *1 an* s'il est en vie. Table MK : l₆₅ = 716 046, l₆₆ = 695 175. Taux : *2,5 %*. Valeur aujourd'hui ?"
+        pause: 12
+        voix_off: "À vous, et mettez la vidéo en pause si besoin. Un client de soixante-cinq ans recevra cent mille euros dans un an, s'il est en vie. Dans la table, sept cent seize mille quarante-six personnes ont soixante-cinq ans, et six cent quatre-vingt-quinze mille cent soixante-quinze atteignent soixante-six ans. Le taux est de deux virgule cinq pour cent. Combien vaut cette promesse aujourd'hui ?"
+      - type: correction
+        etapes:
+          - "Probabilité : 695 175 ÷ 716 046 ≈ 0,9709"
+          - "Actualisation : 100 000 ÷ 1,025 ≈ 97 560,98 €"
+        reponse: "Valeur ≈ *94 717,31 €*"
+        voix_off: "La probabilité d'être en vie dans un an est d'environ zéro virgule neuf sept zéro neuf. Cent mille euros dans un an valent quatre-vingt-dix-sept mille cinq cent soixante euros et quatre-vingt-dix-huit centimes aujourd'hui. On multiplie les deux : environ quatre-vingt-quatorze mille sept cent dix-sept euros et trente et un centimes."
+        verifier:
+          - {expression: "695175 / 716046", attendu: 0.9709, libelle: "Probabilité de survie à un an"}
+          - {expression: "100000 / 1.025", attendu: 97560.98, libelle: "100 000 actualisés sur un an"}
+          - {expression: "100000 * 695175 / 716046 / 1.025", attendu: 94717.31, libelle: "Capital différé 1 an × 100 000"}
+      - type: etapes
+        texte: "À retenir"
+        etapes:
+          - "Pour chaque date : montant × *probabilité* × *actualisation*"
+          - "Puis on *additionne*"
+          - "Mixte = garantie décès + capital différé"
+        voix_off: "Ce qu'il faut retenir. Pour chaque date possible, on multiplie le montant par la probabilité et par l'actualisation. Puis on additionne. Et une assurance mixte, c'est une garantie décès plus un capital différé."
+      - type: cloture
+        texte: "Prochain épisode : *la rente viagère*"
+        voix_off: "Prochain épisode : combien faut-il aujourd'hui pour verser un euro par an, à vie ? Si cette vidéo vous a été utile, abonnez-vous, laissez un like et partagez-la avec quelqu'un à qui elle servira. Une question ? Écrivez-nous en commentaire. Merci d'avoir regardé !"
+      - type: fin
+        texte: "Éveiller par les chiffres."
+        voix_off: "ACTU-BASICS. Éveiller par les chiffres."
+
+  en:
+    titre: "What is a promise to pay at death worth today?"
+    legende: |
+      An insurance policy promises to pay, but nobody knows when. What is that promise worth today? In three minutes: discount, weight by probability, add up. Death cover, pure endowment and endowment policy, computed with the MK pricing table and a made-up 2.5% rate. Actu-Basics Insurance is a fictional insurer; no real prices. Stuck on the exercise? Ask in the comments.
+    hashtags: [actuarial, lifeinsurance, presentvalue, lifetables]
+    scenes:
+      - type: accroche
+        texte: "What is a promise to pay *at death* worth today?"
+        voix_off: "An insurance policy promises to pay one hundred thousand dollars at death. Nobody knows when that will be. So what is the promise worth today? In a few minutes, we'll work it out, with a single idea."
+      - type: texte
+        texte: "An uncertain payment: *discount*, *weight*, *add up*"
+        note: "Actu-Basics Insurance is a fictional insurer."
+        voix_off: "Here's the idea. For each possible payment date, take the amount, discount it, and multiply it by the probability that the payment happens on that date. Then add everything up. Let's see it with Actu-Basics Insurance, our fictional insurer, and a sixty-five-year-old client."
+      - type: etapes
+        texte: "Out of *716,046* people aged 65"
+        etapes:
+          - "Deaths in year 1: *20,871*"
+          - "Deaths in year 2: *22,270*"
+          - "Deaths in year 3: *23,694*"
+          - "Alive at 68: *649,211*"
+        note: "MK table: a pricing table, not a measure of the population."
+        voix_off: "The MK life table follows seven hundred and sixteen thousand and forty-six people aged sixty-five. In the first year, twenty thousand eight hundred and seventy-one die. In the second, twenty-two thousand two hundred and seventy. In the third, twenty-three thousand six hundred and ninety-four. And six hundred and forty-nine thousand two hundred and eleven are still alive at sixty-eight."
+        verifier:
+          - {expression: "716046 - 695175", attendu: 20871, libelle: "Deaths between 65 and 66"}
+          - {expression: "695175 - 672905", attendu: 22270, libelle: "Deaths between 66 and 67"}
+          - {expression: "672905 - 649211", attendu: 23694, libelle: "Deaths between 67 and 68"}
+          - {expression: "716046 - 20871 - 22270 - 23694", attendu: 649211, libelle: "Alive at 68"}
+      - type: etapes
+        texte: "*$100,000* of death cover for 3 years, at 2.5%"
+        etapes:
+          - "Year 1: *$2,843.67*"
+          - "Year 2: *$2,960.27*"
+          - "Year 3: *$3,072.74*"
+          - "Value today: *$8,876.68*"
+        note: "Each line: 100,000 × deaths that year ÷ 716,046 ÷ 1.025^year."
+        voix_off: "Actu-Basics Insurance promises one hundred thousand dollars if the client dies within three years, paid at the end of the year. For the first year: one hundred thousand, times the probability of death, twenty thousand eight hundred and seventy-one out of seven hundred and sixteen thousand and forty-six, divided by one point zero two five. That's two thousand eight hundred and forty-three dollars and sixty-seven cents. For the second year, we discount over two years: two thousand nine hundred and sixty dollars and twenty-seven cents. The third, three thousand and seventy-two dollars and seventy-four cents. In total, the promise is worth eight thousand eight hundred and seventy-six dollars and sixty-eight cents today."
+        verifier:
+          - {expression: "100000 * 20871 / 716046 / 1.025", attendu: 2843.67, libelle: "Year 1"}
+          - {expression: "100000 * 22270 / 716046 / 1.025**2", attendu: 2960.27, libelle: "Year 2"}
+          - {expression: "100000 * 23694 / 716046 / 1.025**3", attendu: 3072.74, libelle: "Year 3"}
+          - {expression: "100000 * (20871 / 1.025 + 22270 / 1.025**2 + 23694 / 1.025**3) / 716046", attendu: 8876.68, libelle: "3-year term insurance × 100,000"}
+      - type: formule
+        texte: "*Term* insurance"
+        formule:
+          - 'A^1_{x:n}=\sum_{k=0}^{n-1} v^{k+1}\,\dfrac{d_{x+k}}{l_x}'
+          - '100{,}000\times A^1_{65:3}\approx \$8{,}876.68'
+        note: "v = 1 ÷ 1.025; dₓ: deaths between x and x + 1; lₓ: survivors at age x."
+        voix_off: "Actuaries write this calculation like this. For each year, v to the power of the number of years, times the share of people who die that year. Add it all up, and multiply by the benefit."
+      - type: etapes
+        texte: "And if we pay *on survival*?"
+        etapes:
+          - "$100,000 at 68, if the client is alive"
+          - "Probability: 649,211 ÷ 716,046 ≈ *90.7%*"
+          - "Value today: *$84,192.49*"
+        note: "Pure endowment: 100,000 × 1.025⁻³ × 649,211 ÷ 716,046."
+        voix_off: "Let's change the promise. Actu-Basics Insurance pays one hundred thousand dollars in three years, only if the client is alive. The probability of being alive at sixty-eight is about ninety point seven percent. We discount over three years and weight: the promise is worth eighty-four thousand one hundred and ninety-two dollars and forty-nine cents."
+        verifier:
+          - {expression: "100 * 649211 / 716046", attendu: 90.7, libelle: "Probability of being alive at 68, in %"}
+          - {expression: "100000 * 649211 / 716046 / 1.025**3", attendu: 84192.49, libelle: "3-year pure endowment × 100,000"}
+      - type: etapes
+        texte: "Death *or* survival: the *endowment policy*"
+        etapes:
+          - "Death cover: $8,876.68"
+          - "Pure endowment: $84,192.49"
+          - "Endowment: *$93,069.17*"
+        note: "The endowment pays for sure, but later: it is worth less than $100,000."
+        voix_off: "Put the two promises together: we pay at death within three years, or at sixty-eight if the client is alive. That's an endowment policy. Its value is the sum of the two: ninety-three thousand and sixty-nine dollars and seventeen cents. The payment is certain, but it comes later: the value stays below one hundred thousand dollars."
+        verifier:
+          - {expression: "100000 * (20871 / 1.025 + 22270 / 1.025**2 + 23694 / 1.025**3 + 649211 / 1.025**3) / 716046", attendu: 93069.17, libelle: "3-year endowment × 100,000"}
+      - type: exercice
+        texte: "Client aged *65*. Actu-Basics Insurance pays *$100,000* in *1 year* if the client is alive. MK table: l₆₅ = 716,046, l₆₆ = 695,175. Rate: *2.5%*. Value today?"
+        pause: 12
+        voix_off: "Your turn, and pause the video if you need to. A sixty-five-year-old client will receive one hundred thousand dollars in one year, if alive. In the table, seven hundred and sixteen thousand and forty-six people are sixty-five, and six hundred and ninety-five thousand one hundred and seventy-five reach sixty-six. The rate is two point five percent. What is this promise worth today?"
+      - type: correction
+        etapes:
+          - "Probability: 695,175 ÷ 716,046 ≈ 0.9709"
+          - "Discounting: 100,000 ÷ 1.025 ≈ $97,560.98"
+        reponse: "Value ≈ *$94,717.31*"
+        voix_off: "The probability of being alive in one year is about zero point nine seven zero nine. One hundred thousand dollars in one year is worth ninety-seven thousand five hundred and sixty dollars and ninety-eight cents today. Multiply the two: about ninety-four thousand seven hundred and seventeen dollars and thirty-one cents."
+        verifier:
+          - {expression: "695175 / 716046", attendu: 0.9709, libelle: "One-year survival probability"}
+          - {expression: "100000 / 1.025", attendu: 97560.98, libelle: "100,000 discounted over one year"}
+          - {expression: "100000 * 695175 / 716046 / 1.025", attendu: 94717.31, libelle: "1-year pure endowment × 100,000"}
+      - type: etapes
+        texte: "Key points"
+        etapes:
+          - "For each date: amount × *probability* × *discounting*"
+          - "Then *add up*"
+          - "Endowment = death cover + pure endowment"
+        voix_off: "Key points. For each possible date, multiply the amount by the probability and by the discount factor. Then add up. And an endowment policy is death cover plus a pure endowment."
+      - type: cloture
+        texte: "Next episode: *the life annuity*"
+        voix_off: "Next episode: how much do you need today to pay one dollar a year, for life? If this video helped, subscribe, leave a like and share it with someone who'll find it useful. Got a question? Ask in the comments. Thanks for watching!"
+      - type: fin
+        texte: "Enlightening through numbers."
+        voix_off: "ACTU-BASICS. Enlightening through numbers."

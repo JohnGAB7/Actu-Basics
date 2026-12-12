@@ -474,7 +474,7 @@ class ScenesPedagogiques(Animations, AnimationsDonnees):
                 cx, cy = zt[0] + r, y + pas_q * 0.5
                 d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=_melange(fond, self.c["or"], k_a))
                 pn = self.police("gras", 32)
-                num = str(k + 1)
+                num = "ABCDE"[k] if scene.extra.get("choix") else str(k + 1)
                 d.text((cx - pn.getlength(num) / 2, cy - 21), num, font=pn, fill=_melange(fond, (255, 255, 255), k_a))
                 self.ecrire_riche(d, l_q, p_q, pas_q, y, self.c["texte"], t, dq, centre=False,
                                   x_gauche=zt[0] + retrait, decalage=0.03)

@@ -4,6 +4,7 @@ ses personnages et ses animations ; la fiche ne fournit que les textes, les form
 Types de page (documentation : docs/technique/style-manga.md, section « Fiche manga ») :
     question, definition, univers, calcul, erreur, exercice, retenir
     et, dans pages_donnees.py : tableau, ensembles, tri, escalier, regles, codage, qcm
+    et, dans pages_echantillons.py : tableau-pieges, echantillons, cible
 
 Les textes sont bilingues ({fr: …, en: …}) ou neutres (formules, nombres). Chaque élément apparaît sur une
 réplique de la voix : `a: [k, f]` = début de la réplique k + f × sa durée (k compte à partir de 0).

@@ -65,6 +65,12 @@ Modèles :
                 la première, « cachee » montre la place de la seconde, vide, avec un « ? », « revele » la remplit
                 et écrit le rapport (× k) ; « depart » tronque l'axe (longueurs comptées à partir de cette valeur,
                 nombres et rapport inchangés : un petit écart paraît énorme, EP-M01) ;
+- arbre       : arbre de probabilités (A2.01, format étudiant, JG 07/12/2026) ; « branches » : 2 ou 3 branches
+                {libelle, p, sous: 2 branches {libelle, p, cible?}} ; « racine » trace le premier niveau,
+                « branches » le second (probabilités conditionnelles), « produits » écrit P(A ∩ B) au bout de
+                chaque chemin, « total » met en couleur les chemins « cible » et les additionne (probabilités
+                totales), « bayes » divise le chemin de la branche « bayes » par ce total. « effectif » (facultatif)
+                écrit aussi les effectifs attendus sous chaque nœud (fréquences naturelles) ;
 - selection   : n icônes (avions ou entreprises) ; « depart » les montre, « selection » estompe
                 celles qui disparaissent, « echantillon » fait descendre les survivantes dans le cadre
                 des données observées, « filtre » trace la flèche « sélection par la survie ».
@@ -80,7 +86,7 @@ from .formatage import _texte_langue, formater_nombre, typographie
 MODELES = ("foule", "paires", "doublon", "calendrier", "complement", "selection", "surface", "grille",
            "pastilles", "curseur", "equilibre", "elimination", "densite", "apercu",
            "cumul", "partage", "ponderee", "decoupages", "asymetrie", "melange", "questions",
-           "capitalisation", "echeancier", "escompte", "frequences", "mystere", "barre_cachee")
+           "capitalisation", "echeancier", "escompte", "frequences", "mystere", "barre_cachee", "arbre")
 PHASES = {
     "foule": ("apparition",),
     "paires": ("apparition", "personne", "vous", "reste", "total"),
@@ -109,6 +115,7 @@ PHASES = {
     "frequences": ("annuel", "mensuel", "egalite"),
     "mystere": ("revele",),
     "barre_cachee": ("reference", "cachee", "revele"),
+    "arbre": ("racine", "branches", "produits", "total", "bayes"),
 }
 ICONES_APERCU = ("tableau", "histogramme", "forme", "equilibre", "mediane", "laboratoire")
 PHASES_DEFAUT = {
@@ -139,6 +146,7 @@ PHASES_DEFAUT = {
     "frequences": ["annuel", "mensuel", "egalite"],
     "mystere": ["revele"],
     "barre_cachee": ["reference", "cachee", "revele"],
+    "arbre": ["racine", "branches", "produits"],
 }
 LIBELLES = {
     "fr": {"paires": "paires", "paire": "paire", "jours": "jours libres", "tous": "Tous différents",
@@ -225,7 +233,8 @@ class Animations:
                       "question": 1.2, "deux": 0.8,
                       "capital": 1.4, "simple": 2.6, "compose": 2.6, "flux": 1.6, "actualisation": 3.2,
                       "somme": 1.2, "facture": 1.2, "retenue": 2.2, "interet": 1.6, "annuel": 1.6,
-                      "mensuel": 3.2, "egalite": 1.0, "revele": 1.2, "reference": 1.4, "cachee": 1.0}
+                      "mensuel": 3.2, "egalite": 1.0, "revele": 1.2, "reference": 1.4, "cachee": 1.0,
+                      "racine": 1.4, "branches": 1.8, "produits": 1.8, "bayes": 1.4}
             plan = [{"nature": nature, "duree": durees.get(nature, 1.0)} for nature in phases]
         debuts = self._debuts_phases(scene, plan)
         for p, debut in zip(plan, debuts):
@@ -1880,6 +1889,137 @@ class AnimationsDonnees:
             txt = "× " + formater_nombre(round(r_, 1), self.langue, 0 if round(r_, 1).is_integer() else 1)
             pr = self.police("affichage", 120)
             self._texte_centre(d, txt, pr, (g + dr) / 2, y, self.c["accent"] if sum(fond) > 380 else self.c["or"])
+
+    # ------------------------------------------------------------------ arbre de probabilités (format étudiant)
+    def _proba_txt(self, v, dec=None):
+        """Probabilité écrite avec juste ce qu'il faut de décimales (0,128 ; 0,000384), ou « dec » imposé."""
+        if dec is None:
+            dec = next((k for k in range(1, 7) if abs(round(v, k) - v) < 1e-12), 4)
+        return formater_nombre(round(v, dec), self.langue, dec)
+
+    def _anim_arbre(self, d, scene, plan, zone, t, ctx):
+        """Arbre de probabilités : premier niveau, probabilités conditionnelles, produits le long des chemins,
+        somme des chemins visés (probabilités totales) et rapport de Bayes. Avec « effectif », chaque nœud
+        porte aussi l'effectif attendu (sur 10 000 assurés : 1 280 fumeurs, 3,84 décès)."""
+        from .rendu import _melange
+        conf = scene.extra["animation"]
+        br, eff, ib = conf["branches"], conf.get("effectif"), conf.get("bayes")
+        ph = {p["nature"]: p for p in plan}
+
+        def k_(nom):
+            return _ease(self._avancee(ph[nom], t)) if nom in ph else (1.0 if nom in ("racine", "branches") else 0.0)
+        k1, k2, kp, kt, kb = (k_(n) for n in ("racine", "branches", "produits", "total", "bayes"))
+        g, haut, dr, bas = zone
+        lib = lambda x: typographie(_texte_langue(x or "", self.langue), self.langue)
+        n_res = (1 if "total" in ph else 0) + (1 if "bayes" in ph else 0)
+        pr = self.police("affichage", 46 if self.colonnes else 50)
+        bas_arbre = bas - n_res * pr.size * 1.45 - (16 if n_res else 0)
+        feuilles = [(i, j) for i in range(len(br)) for j in range(2)]
+        pas = (bas_arbre - haut) / len(feuilles)
+        yf = {f: haut + pas * (n + 0.5) for n, f in enumerate(feuilles)}
+        y1 = {i: (yf[(i, 0)] + yf[(i, 1)]) / 2 for i in range(len(br))}
+        W = dr - g
+        x0, x1, x2 = g + 14, g + 0.19 * W, g + 0.47 * W
+        y0 = (haut + bas_arbre) / 2
+        taille = max(26, min(40, int(pas * 0.42)))
+        pn = self.police("gras", taille)
+        pp = self.police("affichage", int(taille * 0.9))
+        pe = self.police("regulier", int(taille * 0.72))
+        pq = self.police("affichage", int(taille * 0.9))
+        fond = self._fond_a(g + 5, haut + 5)
+        trait, acc, orr = self.c["secondaire"], self.c["accent"], self.c["or"]
+        cibles = [(i, j) for i in range(len(br)) for j in range(2) if br[i]["sous"][j].get("cible")]
+        total = sum(br[i]["p"] * br[i]["sous"][j]["p"] for i, j in cibles)
+
+        def eff_txt(n):
+            v = eff * n
+            return formater_nombre(round(v, 2), self.langue, 0 if abs(v - round(v)) < 1e-9 else 2)
+
+        def branche(xa, ya, xb, yb, k, couleur, p, epais=5, pastille=False):
+            if k <= 0:
+                return
+            xe, ye = xa + (xb - xa) * k, ya + (yb - ya) * k
+            d.line((xa, ya, xe, ye), fill=_melange(fond, couleur, min(1.0, 0.4 + k)), width=epais)
+            if k > 0.6 and pastille:
+                # Second niveau : étiquette posée sur le trait, juste avant la feuille, dans une pastille du fond.
+                # Près des feuilles, deux étiquettes voisines sont écartées d'un pas entier : aucun chevauchement.
+                txt = self._proba_txt(p)
+                w, h = pp.getlength(txt), pp.size
+                xm = max(xa + w / 2 + 8, xb - w / 2 - 16)
+                f = (xm - xa) / max(1.0, xb - xa)
+                ym = ya + (yb - ya) * f + (-0.18 if yb < ya else 0.18) * h
+                a = (k - 0.6) / 0.4
+                d.rounded_rectangle((xm - w / 2 - 6, ym - h * 0.62, xm + w / 2 + 6, ym + h * 0.62), radius=8,
+                                    fill=_melange(fond, fond, a))
+                d.text((xm - w / 2, ym - h * 0.62), txt, font=pp, fill=_melange(fond, self.c["texte"], a))
+            elif k > 0.6:
+                txt = self._proba_txt(p)
+                xm, ym = xa + (xb - xa) * 0.42, ya + (yb - ya) * 0.42
+                w = pp.getlength(txt)
+                # À l'écart du trait : au-dessus d'une branche qui monte, en dessous d'une branche qui descend.
+                pente = abs(yb - ya) / max(1.0, abs(xb - xa))
+                dy = -pp.size * (1.25 + 0.5 * pente * w / pp.size / 2) if yb <= ya else pp.size * (0.25 + 0.25 * pente * w / pp.size)
+                d.text((xm - w / 2, ym + dy), txt, font=pp, fill=_melange(fond, self.c["texte"], (k - 0.6) / 0.4))
+
+        d.ellipse((x0 - 11, y0 - 11, x0 + 11, y0 + 11), fill=_melange(fond, self.c["texte"], max(k1, 0.3)))
+        for i, b in enumerate(br):
+            branche(x0 + 12, y0, x1 - 12, y1[i], k1, trait, b["p"])
+            if k1 > 0:
+                d.ellipse((x1 - 9, y1[i] - 9, x1 + 9, y1[i] + 9), fill=_melange(fond, self.c["texte"], k1))
+                nom = lib(b["libelle"])
+                d.text((x1 + 16, y1[i] - pn.size * 0.62), nom, font=pn, fill=_melange(fond, self.c["texte"], k1))
+                fin = x1 + 16 + pn.getlength(nom)
+                if eff:
+                    e = eff_txt(b["p"])
+                    d.text((x1 + 16, y1[i] + pn.size * 0.5), e, font=pe, fill=_melange(fond, self.c["secondaire"], k1))
+                    fin = max(fin, x1 + 16 + pe.getlength(e))
+            else:
+                fin = x1 + 60
+            for j, s_ in enumerate(b["sous"]):
+                visee = (i, j) in cibles and kt > 0
+                bayes = ib == i and (i, j) in cibles and kb > 0
+                couleur = orr if bayes else (acc if visee else trait)
+                branche(fin + 14, y1[i], x2 - 12, yf[(i, j)], k2, couleur, s_["p"], 8 if visee else 5, pastille=True)
+                if k2 <= 0:
+                    continue
+                yl = yf[(i, j)]
+                c_n = acc if visee else self.c["texte"]
+                d.ellipse((x2 - 9, yl - 9, x2 + 9, yl + 9), fill=_melange(fond, c_n, k2))
+                nom = lib(s_["libelle"])
+                d.text((x2 + 16, yl - pn.size * 0.62), nom, font=pn, fill=_melange(fond, c_n, k2))
+                fin2 = x2 + 16 + pn.getlength(nom)
+                if eff:
+                    e = eff_txt(b["p"] * s_["p"])
+                    d.text((x2 + 16, yl + pn.size * 0.5), e, font=pe, fill=_melange(fond, self.c["secondaire"], k2))
+                    fin2 = max(fin2, x2 + 16 + pe.getlength(e))
+                if kp > 0:
+                    prod = b["p"] * s_["p"]
+                    txt = f"{self._proba_txt(b['p'])} × {self._proba_txt(s_['p'])} = {self._proba_txt(prod)}"
+                    xt = max(fin2 + 30, x2 + 0.2 * W)
+                    p_t = pq
+                    while p_t.getlength(txt) > dr - xt and p_t.size > 22:
+                        p_t = self.police("affichage", p_t.size - 2)
+                    d.text((xt, yl - p_t.size * 0.6), txt, font=p_t,
+                           fill=_melange(fond, acc if visee else self.c["texte"], kp))
+        y = bas_arbre + 16
+        nom_c = lib(br[cibles[0][0]]["sous"][cibles[0][1]]["libelle"]) if cibles else ""
+        if kt > 0 and cibles:
+            termes = " + ".join(self._proba_txt(br[i]["p"] * br[i]["sous"][j]["p"]) for i, j in cibles)
+            txt = f"P({nom_c}) = {termes} = {self._proba_txt(total)}"
+            p_t = pr
+            while p_t.getlength(txt) > W and p_t.size > 26:
+                p_t = self.police("affichage", p_t.size - 2)
+            d.text((g, y), txt, font=p_t, fill=_melange(fond, self.c["texte"], kt))
+            y += pr.size * 1.45
+        if kb > 0 and cibles and ib is not None and total > 0:
+            j = next(j for i_, j in cibles if i_ == ib)
+            num = br[ib]["p"] * br[ib]["sous"][j]["p"]
+            txt = (f"P({lib(br[ib]['libelle'])} | {nom_c}) = {self._proba_txt(num)} ÷ {self._proba_txt(total)}"
+                   f" ≈ {self._proba_txt(num / total, conf.get('decimales', 3))}")
+            p_t = pr
+            while p_t.getlength(txt) > W and p_t.size > 26:
+                p_t = self.police("affichage", p_t.size - 2)
+            d.text((g, y), txt, font=p_t, fill=_melange(fond, acc, kb))
 
     # ------------------------------------------------------------------ finance (parcours actuariel, 23/11/2026)
     def _somme_txt(self, v, unite, dec=2):
