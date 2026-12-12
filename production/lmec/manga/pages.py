@@ -452,6 +452,10 @@ from .pages_donnees import TYPES_DONNEES  # noqa: E402  (types de la statistique
 
 TYPES.update(TYPES_DONNEES)
 
+from .pages_graphiques import TYPES_GRAPHIQUES  # noqa: E402  (graphiques : axe tronqué, double échelle, surface)
+
+TYPES.update(TYPES_GRAPHIQUES)
+
 
 def construire(page: dict, langue: str) -> Plan:
     t = page.get("type")

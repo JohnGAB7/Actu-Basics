@@ -231,3 +231,40 @@ def test_retenir_avec_suite_demande_une_troisieme_replique_et_montre_la_video_su
     d["voix"] = {k: v[:2] for k, v in d["voix"].items()}
     with pytest.raises(pages.PageInvalide):
         pages.construire(d, "fr")
+
+
+# ---------------------------------------------------------------- graphiques (vidéo 5 du Parcours statistique)
+PAGES_GRAPHIQUES = Path(__file__).resolve().parent / "donnees" / "manga-pages-graphiques.yaml"
+
+
+def test_types_graphiques_construits_dans_les_deux_langues():
+    vus = set()
+    for page in yaml.safe_load(PAGES_GRAPHIQUES.read_text(encoding="utf-8")):
+        plans = [pages.construire(page, lg) for lg in ("fr", "en")]
+        assert len(plans[0].repliques) == len(plans[1].repliques)
+        for p in plans:
+            p.caler([1.0] * len(p.repliques))
+            assert Rendu([p]).image(p, p.duree - 0.2).size == (1920, 1080)
+        vus.add(page["type"])
+    assert vus == {"graphique", "surface"}
+
+
+def test_graphiques_calculs():
+    from lmec.manga.pages_graphiques import cote_juste, graduations, hauteurs_visibles
+    assert graduations(476, 494, 2) == list(range(476, 495, 2))
+    assert hauteurs_visibles([480, 492], 476) == [4, 16]          # l'œil voit 4 fois plus, la hausse vaut 2,5 %
+    assert cote_juste(2) == pytest.approx(1.41421356)
+    with pytest.raises(pages.PageInvalide):
+        graduations(0, 10, 3)
+
+
+@pytest.mark.parametrize("page, message", [
+    ({"type": "surface", "voix": {"fr": ["Une phrase de test ici."] * 3, "en": ["A test sentence here."] * 3},
+      "valeurs": [100, 150], "etiquettes": ["a", "b"]}, "2, 3 ou 4 fois"),
+    ({"type": "graphique", "voix": {"fr": ["Une phrase de test ici."], "en": ["A test sentence here."]},
+      "abscisses": ["a", "b"], "series": [{"valeurs": [1]}], "axes": {"gauche": {"min": 0, "max": 2, "pas": 1}}},
+     "autant de valeurs"),
+])
+def test_graphiques_refusent_une_page_incoherente(page, message):
+    with pytest.raises(pages.PageInvalide, match=message):
+        pages.construire(page, "fr")
