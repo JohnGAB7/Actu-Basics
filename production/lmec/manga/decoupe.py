@@ -117,10 +117,14 @@ OBJETS = {
     "objet-jerrican": ["jerrican"],
     "objet-carnet-comptes": ["carnet-comptes"],
     "objet-liasse-billets": ["liasse-billets"],
+    "objet-journal": ["journal"],
+    "objet-loupe": ["loupe"],
+    "objet-dossier-cadenas": ["dossier-cadenas"],
 }
 DECORS = {"decors-1": ["arret-bus", "salle-de-classe", "bureau-assurance", "marche", "bibliotheque", "terrain-foot"]}   # ordre de lecture de la planche (corrigé le 12/12 : les 4 premiers noms étaient permutés)
 # Décors fournis seuls, en pleine image (sans cadre) : copiés tels quels.
-DECORS_SEULS = {"decor-gare-routiere": "gare-routiere"}
+DECORS_SEULS = {"decor-gare-routiere": "gare-routiere",
+                "decor-kiosque-journaux": "kiosque-journaux"}
 
 
 def boites_objets(src: Image.Image, n: int, marge: int = 6) -> list[tuple]:
