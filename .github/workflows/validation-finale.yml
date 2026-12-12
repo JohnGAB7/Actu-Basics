@@ -14,9 +14,9 @@ on:
         description: "Chemin de la fiche validée (ex. contenus/fiches/2026-11-pic-population-mondiale.yaml)"
         required: true
       voix:
-        description: "Fournisseur de voix (par-langue : tts.yaml, Chatterbox en français et en anglais)"
+        description: "Fournisseur de voix (par-langue : tts.yaml, Qwen3 en français et Chatterbox en anglais, DEC-043)"
         type: choice
-        options: [par-langue, kokoro, chatterbox, piper, openai, elevenlabs]
+        options: [par-langue, qwen3, chatterbox, kokoro, piper, openai, elevenlabs]
         default: par-langue
 
 permissions:
@@ -60,20 +60,40 @@ jobs:
         run: python -m pytest production/tests -q
 
       - name: Modèles de voix (cache)
-        if: contains(fromJSON('["par-langue", "kokoro", "piper", "chatterbox"]'), github.event.inputs.voix)
+        if: contains(fromJSON('["par-langue", "kokoro", "piper", "chatterbox", "qwen3"]'), github.event.inputs.voix)
         uses: actions/cache@v4
         with:
           path: production/voix
           key: voix-${{ hashFiles('production/tts.yaml') }}
 
       - name: Téléchargement des voix manquantes
-        if: contains(fromJSON('["par-langue", "kokoro", "piper", "chatterbox"]'), github.event.inputs.voix)
+        if: contains(fromJSON('["par-langue", "kokoro", "piper", "chatterbox", "qwen3"]'), github.event.inputs.voix)
         run: python production/telecharger_voix.py
 
+      # Voix de la langue : choix du lancement, sinon tts.yaml (Qwen3 en français, Chatterbox en anglais, DEC-043).
+      - name: Voix de la langue
+        id: voix
+        env:
+          LANGUE: ${{ matrix.langue }}
+          CHOIX: ${{ github.event.inputs.voix }}
+        run: |
+          if [[ "$CHOIX" == "par-langue" ]]; then
+            nom="$(python -c 'import sys, yaml; c = yaml.safe_load(open("production/tts.yaml", encoding="utf-8")); print((c.get("fournisseur_par_langue") or {}).get(sys.argv[1]) or c.get("fournisseur", "piper"))' "$LANGUE")"
+          else
+            nom="$CHOIX"
+          fi
+          echo "Voix $LANGUE : $nom"
+          echo "nom=$nom" >> "$GITHUB_OUTPUT"
+
       - name: Chatterbox
-        if: github.event.inputs.voix == 'par-langue' || github.event.inputs.voix == 'chatterbox'
+        if: steps.voix.outputs.nom == 'chatterbox'
         continue-on-error: true
         uses: ./.github/actions/chatterbox
+
+      - name: Qwen3-TTS
+        if: steps.voix.outputs.nom == 'qwen3'
+        continue-on-error: true
+        uses: ./.github/actions/qwen3
 
       # Cache des phrases déjà synthétisées, un par fournisseur : relancer un rendu dont le
       # texte n'a pas changé ne refacture rien. Fichiers nommés par l'empreinte

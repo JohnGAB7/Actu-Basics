@@ -36,6 +36,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from lmec.carrousel import planche_apercu, produire_carrousel  # noqa: E402
 from lmec.fiche import LANGUES, FicheInvalide, charger_fiche  # noqa: E402
+from lmec.manga import production as manga  # noqa: E402
 from lmec.inspection import inspection_logo, produire_inspection  # noqa: E402
 from lmec.narration import AMORCE_S, durees_avec_voix, piste_complete, produire_voix, reperes_sous_titres  # noqa: E402
 from lmec.pedagogie import controler_duree_format  # noqa: E402
@@ -65,6 +66,8 @@ def _afficher(rapport: Rapport) -> None:
 
 
 def produire(chemin: Path, args, charte: dict, plateformes: dict, config_tts: dict, resume: list[str]) -> bool:
+    if manga.est_manga(chemin):   # style manga Lina et Cubo (DEC-039) : pages de cases, 16:9
+        return manga.produire(chemin, args, config_tts, DOSSIER_CACHE, resume)
     print(f"\n=== {chemin}  (mode {args.mode})")
     try:
         fiche = charger_fiche(chemin)
@@ -286,7 +289,7 @@ def main() -> int:
     parseur = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parseur.add_argument("fiches", nargs="+", type=Path)
     parseur.add_argument("--mode", choices=("apercu", "final"), default="apercu")
-    parseur.add_argument("--voix", help="fournisseur de voix pour toutes les langues : kokoro | chatterbox | piper | openai | elevenlabs | manuel | test")
+    parseur.add_argument("--voix", help="fournisseur de voix pour toutes les langues : qwen3 | chatterbox | kyutai | kokoro | piper | openai | elevenlabs | manuel | test")
     parseur.add_argument("--sortie", default="sortie", help="dossier de sortie (défaut : sortie/)")
     parseur.add_argument("--langues", nargs="+", choices=LANGUES, default=None,
                          help="langues à produire (défaut : celles de la fiche, champ « langues »)")

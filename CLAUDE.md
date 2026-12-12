@@ -13,13 +13,15 @@ Ne jamais générer une approximation du logo, le déformer ou modifier ses coul
 
 Tout changement du moteur de rendu passe par une branche dédiée et une pull request.
 
-Fusion (DEC-040, décision de JG du 12/12/2026) : Claude peut fusionner de manière autonome uniquement les changements documentaires non critiques, après contrôles pertinents réussis et en l'absence de conflit. Sont critiques et nécessitent l'accord explicite de JG : tout changement de décision, gouvernance, spécification technique, contenu pédagogique validé, rendu visible, moteur, dépendance, workflow de production, publication, secret ou suppression. En cas de doute, demander l'accord de JG. Cette règle restreint DEC-025.
+Fusion et autorisations (DEC-042, décision de JG du 12/12/2026, qui remplace DEC-040) : Claude a toutes les autorisations sur le dépôt, fusion des pull requests comprise. La publication reste manuelle, faite par JG. Avant de fusionner : tests pertinents au vert, aucun conflit, et ne jamais déclarer validé par JG un contenu qu'il n'a pas validé.
+
+Coordination entre sessions (DEC-042) : plusieurs sessions Claude (et ChatGPT) travaillent sur ce dépôt. Avant toute tâche, lire `TRAVAUX_EN_COURS.md` et les pull requests ouvertes, réserver son travail dans ce registre et suivre ses règles (une branche par session, fichiers partagés modifiés seulement dans des PR de documentation dédiées, `main` fusionnée dans sa branche avant de demander une fusion).
 
 Entreprise fictive des exemples (DEC-037, confirmation et précision de DEC-036, 12/12/2026) : « Actu-Basics Assurance » dans toutes les éditions françaises et « Actu-Basics Insurance » dans toutes les éditions anglaises. Toujours annoncer explicitement qu'il s'agit d'une entreprise fictive. Les vidéos déjà rendues gardent leur nom antérieur jusqu'à leur prochain rendu. Les éditions française et anglaise sortent en même temps (décision de JG, 2026-11-11).
 
 Définitions (décision de JG, 2026-11-29, pour les vidéos à venir, sans retour sur les vidéos déjà faites) : chaque concept est d'abord défini formellement, puis vient l'explication intuitive ou simple qui facilite la compréhension.
 
-Stimulation visuelle (décision de JG, 2026-11-29) : chaque vidéo à venir garde des animations ; la stimulation visuelle est un critère important. Voix validées (Chatterbox FR et EN) : plus d'aperçu nécessaire pour juger la voix.
+Stimulation visuelle (décision de JG, 2026-11-29) : chaque vidéo à venir garde des animations ; la stimulation visuelle est un critère important. Voix validées : plus d'aperçu nécessaire pour juger la voix (Chatterbox EN ; pour le français, voir DEC-043 ci-dessous).
 
 Résumé (décision de JG, 2026-11-29) : chaque vidéo se termine par un résumé de son contenu, juste avant la clôture.
 
@@ -31,11 +33,24 @@ Sigles (décision de JG, 2026-12-02) : la voix off ne prononce jamais un sigle (
 
 Format étudiant (décision de JG, 2026-12-07, pour tout support d'enseignement à venir : vidéos, carrousels, fiches, pages du site, séances, notebooks, documents) : chaque chapitre enseigne une compétence du cours, avec la définition et la formule, deux ou trois exemples résolus pas à pas, les erreurs fréquentes et des exercices gradués jusqu'au type examen ; chaque épisode est livré avec une fiche-résumé. Public (JG, 2026-12-07) : les vidéos doivent servir JG, du niveau baccalauréat jusqu'aux sommets de l'actuariat ou d'un métier quantitatif au Canada ou aux États-Unis ; vaut aussi pour le parcours actuariel. Animation, calculs, démonstrations (JG, 2026-12-07) : vidéos extrêmement animées ; tous les détails de calcul, sans étape sautée ; démonstrations chaque fois qu'elles servent l'intuition et la compréhension. Lire `00_STRATEGY/FORMAT_ETUDIANT.md` avant d'écrire une vidéo.
 
-Voix et fin des vidéos (décision de JG, 2026-12-02) : Chatterbox seul, en français et en anglais (plus de rendu Kokoro). En français, la clôture est au tutoiement (« clique sur j'aime, partage et abonne-toi ») : Chatterbox prononce mal les finales en « -ez » (« likez », « abonnez-vous »).
+Voix et fin des vidéos (décision de JG, 2026-12-02) : Chatterbox seul, en français et en anglais (plus de rendu Kokoro) ; pour le français, remplacé par Qwen3-TTS (DEC-043, ci-dessous). En français, la clôture est au tutoiement (« clique sur j'aime, partage et abonne-toi ») : Chatterbox prononce mal les finales en « -ez » (« likez », « abonnez-vous »).
 
+Voix française (DEC-043, décision de JG du 12/12/2026) : Qwen3-TTS pour le français, Chatterbox reste la voix anglaise (`production/tts.yaml`, `fournisseur_par_langue`). Gratuit et local, sans secours : si Qwen3 échoue, le rendu s'arrête. Aucun rendu final avec Kokoro (il ne sert qu'à produire la phrase de référence du timbre). La clôture française reste au tutoiement. Chaque morceau de voix commence par une majuscule et fait au moins quatre mots (coupure seulement après « . ! ? … »).
 
 Bayes (DEC-038, 12/12/2026) : le storyboard de 14 pages dans `docs/storyboards/2026-12-probabilites-totales-bayes/` est le point de départ de la consolidation. Intégrer les meilleurs éléments de la PR #79 et les situations pertinentes de la PR #81 après examen. Une seule référence consolidée sera soumise à validation de JG ; aucune version concurrente n'est réputée définitive avant cette validation.
 
 Direction artistique manga (DEC-039, 12/12/2026) : adopter Lina et Cubo et intégrer les fonctionnalités nécessaires au moteur existant `production/lmec/`. Le prototype de la PR #80 est une base d'étude et de réutilisation sélective, pas l'architecture cible d'un second moteur indépendant. Toute modification du moteur passe par une PR et la validation requise.
 
 Parcours actuariel (DEC-041, 12/12/2026) : la pause générale de DEC-021 est levée. Les travaux peuvent reprendre sous réserve du format étudiant, des contrôles scientifiques et pédagogiques et des validations habituelles. La levée de la pause ne valide automatiquement aucun contenu, rendu ou publication.
+
+Découpage de la voix (DEC-044, JG, 12/12/2026) : chaque morceau de voix commence par une majuscule et fait au moins quatre mots ; coupure seulement après « . ! ? … », jamais après « : » ou « ; ». À vérifier dans toutes les vidéos à venir (fait dans le manga ; reste à faire dans `narration.decouper_phrases` du moteur classique).
+
+Refonte manga (DEC-045, JG, 12/12/2026) : tout le catalogue est refait en manga/BD, sans vidéos courtes isolées, en suivant les parcours (statisticien, actuaire, économètre…), pour les étudiants et les professionnels. Étape par étape, statistiques d'abord. Le plan détaillé (environ 348 vidéos) reste une proposition tant que JG ne l'a pas validé.
+
+Personnages (DEC-046) : Lina et Cubo restent ; les nouveaux personnages sont créés au fur et à mesure, à partir de planches que JG fait dessiner. John, mentor actuaire sans âge, est validé. Jamais de photo de JG dans le dépôt. Motif des bandeaux : « mixte panafricain » (DEC-047).
+
+Illustrations (DEC-048) : Claude ne dessine pas les objets, décors ou designs ; il donne à JG un prompt ChatGPT prêt à coller (gabarit dans `docs/technique/style-manga.md`), JG renvoie l'image, Claude la détoure et l'intègre. Nombres, formules et graphiques restent dessinés par le moteur. Jamais de logo dessiné par ChatGPT.
+
+Publications (DEC-049) : les 25 vidéos courtes sont passées en privé le 12/12/2026. Le registre `contenus/registre-publications.yaml` dit ce qui est en ligne ; le tenir à jour avec les liens que JG donne.
+
+Consignes de JG (DEC-050) : toute consigne ou décision de JG est consignée dans `DECISION_LOG.md` (et ici si elle touche le travail courant) dès qu'elle est donnée, et fusionnée dans `main` le jour même. Avec JG, nommer les vidéos par leur titre, jamais par leur seul code.

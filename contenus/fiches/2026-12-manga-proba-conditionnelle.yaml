@@ -1,0 +1,200 @@
+# Capsule manga « Lina et Cubo » (DEC-039) : la probabilité conditionnelle sur un dé. BROUILLON, non validé par JG.
+# Reprise du prototype de la PR #80 avec les corrections de la revue du 12/12/2026 :
+#   - définition formelle complète : « Soient A et B deux événements, avec P(B) > 0 » (le prototype disait « Soit B ») ;
+#   - intuition exacte : on ne garde que les issues de B, qui restent équiprobables (au lieu de « on oublie les autres résultats ») ;
+#   - deux erreurs fréquentes (ignorer l'information ; inverser A et B), deux exercices dont un de type examen ;
+#   - résumé, question au public, appel à l'action complet (j'aime, commentaire, partage, abonnement), tutoiement ;
+#   - édition anglaise ; textes agrandis pour le téléphone ; personnages des planches de JG (assets/personnages/manga).
+# Les pages sont décrites par type (voir docs/technique/style-manga.md, « Fiche manga ») ; chaque nombre affiché est
+# recalculé par le bloc « verifier ».
+id: 2026-12-manga-proba-conditionnelle
+type_fiche: manga
+langues: [fr, en]
+competence:
+  fr: "Calculer une probabilité conditionnelle P(A | B) à partir de sa définition"
+  en: "Compute a conditional probability P(A | B) from its definition"
+validation:
+  statut: brouillon
+
+editions:
+  fr:
+    titre: "Probabilité conditionnelle : le dé qui change d'univers | Lina et Cubo"
+    miniature: "P(A | B) : POURQUOI 1/3 ET PAS 1/6 ?"
+    description: >-
+      Lina lance un dé, Cubo lui dit seulement « il est pair ». Quelle est la probabilité d'avoir un six ?
+      Définition formelle de la probabilité conditionnelle, intuition, exemple résolu pas à pas, deux erreurs
+      fréquentes et deux exercices corrigés, dont un de type examen.
+    hashtags: ["#probabilités", "#maths", "#bac", "#actuariat", "#manga"]
+  en:
+    titre: "Conditional probability: the die that changes its universe | Lina and Cubo"
+    miniature: "P(A | B): WHY 1/3 AND NOT 1/6?"
+    description: >-
+      Lina rolls a die, and Cubo only tells her "it's even". What is the probability of a six?
+      Formal definition of conditional probability, intuition, a worked example step by step, two common
+      mistakes and two solved exercises, one of them exam-style.
+    hashtags: ["#probability", "#math", "#statistics", "#actuarial", "#manga"]
+
+pages:
+  - type: question
+    de: 6
+    onomatopee: {fr: "TOC !", en: "CLACK!"}
+    voix:
+      fr: ["Lina lance un dé équilibré.",
+           "Cubo jette un œil, et dit seulement : il est pair !",
+           "Quelle est alors la probabilité d'avoir un six ?"]
+      en: ["Lina rolls a fair die.",
+           "Cubo takes a look, and only says: it's even!",
+           "So what is the probability of a six?"]
+    bulle_cubo: {fr: "Il est pair !", en: "It's even!"}
+    cartouche:
+      fr: "On sait que le résultat est PAIR.\nProbabilité d'obtenir 6 ?"
+      en: "We know the result is EVEN.\nProbability of a 6?"
+
+  - type: definition
+    sous_titre: {fr: "probabilité conditionnelle", en: "conditional probability"}
+    voix:
+      fr: ["Définition. Soient A et B deux événements, avec une probabilité de B non nulle.",
+           "La probabilité de A sachant B est égale à la probabilité de A inter B, divisée par la probabilité de B."]
+      en: ["Definition. Let A and B be two events, with a nonzero probability of B.",
+           "The probability of A given B equals the probability of A and B, divided by the probability of B."]
+    hypotheses:
+      fr: "Soient A et B deux événements, avec P(B) > 0."
+      en: "Let A and B be two events, with P(B) > 0."
+    formule: 'P(A\mid B)=\dfrac{P(A\cap B)}{P(B)}'
+    lecture: {fr: "« probabilité de A sachant B »", en: "“probability of A given B”"}
+    bulle: {fr: "Retiens-la bien !", en: "Remember it!"}
+
+  - type: univers
+    omega: [1, 2, 3, 4, 5, 6]
+    garde: [2, 4, 6]
+    cible: 6
+    etiquette_omega: '\Omega=\{1,2,3,4,5,6\}'
+    etiquette_b: 'B=\{2,4,6\}'
+    voix:
+      fr: ["L'idée : savoir que B est réalisé, c'est ne garder que les issues de B.",
+           "B devient le nouvel univers : deux, quatre et six, toujours équiprobables. Une seule des trois est un six."]
+      en: ["The idea: knowing that B happened means keeping only the outcomes in B.",
+           "B becomes the new universe: two, four and six, still equally likely. Only one of the three is a six."]
+    bulle: {fr: "Plus que 3 issues !", en: "Only 3 outcomes left!"}
+    cartouche:
+      fr: "Dans B, on compte les issues qui réalisent aussi A."
+      en: "Inside B, count the outcomes where A also happens."
+
+  - type: calcul
+    titre: {fr: "EXEMPLE", en: "EXAMPLE"}
+    sous_titre: {fr: "pas à pas", en: "step by step"}
+    cartouche:
+      fr: "A : « obtenir 6 »   ·   B : « obtenir un nombre pair »"
+      en: "A: “roll a 6”   ·   B: “roll an even number”"
+    voix:
+      fr: ["Posons A : obtenir six, et B : obtenir un nombre pair. A inter B, c'est obtenir six : probabilité un sixième.",
+           "B contient trois issues sur six : sa probabilité vaut trois sixièmes, soit un demi.",
+           "On divise : un sixième divisé par un demi, c'est un sixième fois deux, donc un tiers.",
+           "Vérifions : parmi les trois issues paires, une seule est un six. Un sur trois, c'est bien un tiers."]
+      en: ["Let A be rolling a six, and B rolling an even number. A and B means rolling a six: probability one sixth.",
+           "B contains three outcomes out of six: its probability is three sixths, which is one half.",
+           "Now divide: one sixth divided by one half is one sixth times two, so one third.",
+           "Let's check: among the three even outcomes, only one is a six. One out of three is indeed one third."]
+    lignes:
+      - {tex: 'P(A\cap B)=P(\{6\})=\dfrac{1}{6}', a: [0, 0.55]}
+      - {tex: 'P(B)=\dfrac{3}{6}=\dfrac{1}{2}', a: [1, 0.2]}
+      - {tex: 'P(A\mid B)=\dfrac{1/6}{1/2}=\dfrac{1}{6}\times 2', a: [2, 0.1], largeur: 960}
+    resultat: {tex: '=\dfrac{1}{3}'}
+    verification:
+      a: [3, 0.0]
+      bulle: {fr: "1 issue sur 3 !", en: "1 out of 3!"}
+
+  - type: erreur
+    voix:
+      fr: ["Erreur fréquente : répondre un sixième, comme si l'information ne changeait rien.",
+           "Faux ! On ne divise pas par un, mais par la probabilité de B, qui vaut un demi. La bonne réponse est un tiers."]
+      en: ["Common mistake: answering one sixth, as if the information changed nothing.",
+           "Wrong! We don't divide by one, but by the probability of B, which is one half. The right answer is one third."]
+    bulle: {fr: "Toujours 1/6, non ?", en: "Still 1/6, right?"}
+    faux: 'P(A\mid B)=P(A)=\dfrac{1}{6}'
+    explication:
+      fr: '\mathrm{on\ divise\ par}\ P(B)=\dfrac{1}{2}'
+      en: '\mathrm{divide\ by}\ P(B)=\dfrac{1}{2}'
+    cartouche:
+      fr: "L'information « pair » réduit l'univers à B."
+      en: "The information “even” shrinks the universe to B."
+    correction: 'P(A\mid B)=\dfrac{1/6}{1/2}=\dfrac{1}{3}'
+
+  - type: erreur
+    titre: {fr: "ERREUR FRÉQUENTE N° 2", en: "COMMON MISTAKE #2"}
+    voix:
+      fr: ["Autre piège : confondre A sachant B avec B sachant A.",
+           "Sachant qu'on a un six, le résultat est forcément pair : la probabilité de B sachant A vaut un. Elle n'a rien à voir avec la probabilité de A sachant B, qui vaut un tiers."]
+      en: ["Another trap: mixing up A given B with B given A.",
+           "Given a six, the result is surely even: the probability of B given A is one. It has nothing to do with the probability of A given B, which is one third."]
+    bulle: {fr: "C'est pareil, non ?", en: "Same thing, right?"}
+    faux: 'P(A\mid B)=P(B\mid A)'
+    explication: 'P(B\mid A)=1\ \neq\ P(A\mid B)=\dfrac{1}{3}'
+    cartouche:
+      fr: "L'ordre compte : ce qui est APRÈS la barre est ce que l'on sait."
+      en: "Order matters: what comes AFTER the bar is what we know."
+    correction: 'P(A\mid B)\neq P(B\mid A)'
+
+  - type: exercice
+    sous_titre: {fr: "exercice 1", en: "exercise 1"}
+    pause: 4
+    enonce:
+      fr: "Même dé. On sait que le résultat est au moins 4.\nProbabilité qu'il soit pair ?"
+      en: "Same die. We know the result is at least 4.\nProbability that it is even?"
+    voix:
+      fr: ["À toi ! Même dé : on sait que le résultat est au moins quatre. Quelle est la probabilité qu'il soit pair ? Mets sur pause et cherche.",
+           "Ici, B, c'est quatre, cinq ou six : probabilité un demi.",
+           "A inter B, c'est quatre ou six : probabilité deux sixièmes, soit un tiers.",
+           "Donc un tiers divisé par un demi : la probabilité vaut deux tiers."]
+      en: ["Your turn! Same die: we know the result is at least four. What is the probability that it is even? Pause and think.",
+           "Here, B is four, five or six: probability one half.",
+           "A and B is four or six: probability two sixths, which is one third.",
+           "So one third divided by one half: the probability is two thirds."]
+    lignes:
+      - {tex: 'B=\{4,5,6\},\quad P(B)=\dfrac{1}{2}', a: [1, 0.2]}
+      - {tex: 'A\cap B=\{4,6\},\quad P(A\cap B)=\dfrac{2}{6}=\dfrac{1}{3}', a: [2, 0.2]}
+      - {tex: 'P(A\mid B)=\dfrac{1/3}{1/2}', a: [3, 0.1], largeur: 900}
+    resultat: {tex: '=\dfrac{2}{3}'}
+
+  - type: exercice
+    sous_titre: {fr: "exercice 2 · type examen", en: "exercise 2 · exam style"}
+    pause: 4
+    enonce:
+      fr: "On donne les deux probabilités ci-dessous.\nCalcule P(A | B)."
+      en: "The two probabilities below are given.\nFind P(A | B)."
+    donnees:
+      fr: 'P(A\cap B)=0{,}12\qquad P(B)=0{,}4'
+      en: 'P(A\cap B)=0.12\qquad P(B)=0.4'
+    voix:
+      fr: ["Type examen : la probabilité de A inter B vaut zéro virgule douze, celle de B vaut zéro virgule quatre. Calcule la probabilité de A sachant B. Pause !",
+           "On applique la définition : zéro virgule douze divisé par zéro virgule quatre.",
+           "Cela fait douze divisé par quarante, soit zéro virgule trois."]
+      en: ["Exam style: the probability of A and B is zero point one two, and that of B is zero point four. Find the probability of A given B. Pause!",
+           "Apply the definition: zero point one two divided by zero point four.",
+           "That is twelve divided by forty, which is zero point three."]
+    lignes:
+      - {tex: {fr: 'P(A\mid B)=\dfrac{P(A\cap B)}{P(B)}=\dfrac{0{,}12}{0{,}4}', en: 'P(A\mid B)=\dfrac{P(A\cap B)}{P(B)}=\dfrac{0.12}{0.4}'}, a: [1, 0.1], largeur: 1000}
+      - {tex: '=\dfrac{12}{40}', a: [2, 0.1], largeur: 600}
+    resultat: {tex: {fr: '=0{,}3', en: '=0.3'}}
+
+  - type: retenir
+    formule: 'P(A\mid B)=\dfrac{P(A\cap B)}{P(B)},\quad P(B)>0'
+    phrase:
+      fr: "Sachant B : on se restreint à B, puis on divise par P(B)."
+      en: "Given B: restrict to B, then divide by P(B)."
+    voix:
+      fr: ["À retenir : la probabilité de A sachant B, c'est la probabilité de A inter B divisée par la probabilité de B. Savoir que B est réalisé réduit l'univers à B, et l'ordre des événements compte.",
+           "Et toi : on tire une carte d'un jeu de cinquante-deux cartes, c'est un cœur. Quelle est la probabilité que ce soit un as ? Réponds en commentaire ! Clique sur j'aime, partage la vidéo et abonne-toi."]
+      en: ["Key takeaway: the probability of A given B is the probability of A and B divided by the probability of B. Knowing that B happened shrinks the universe to B, and the order of the events matters.",
+           "Your turn: we draw a card from a fifty-two card deck, and it's a heart. What is the probability that it's an ace? Answer in the comments! Like the video, share it and subscribe."]
+    bulle: {fr: "Ta réponse en commentaire !", en: "Your answer in the comments!"}
+
+verifier:
+  - {expression: "(1/6) / (1/2)", attendu: 0.333333333, tolerance: 0.000001, libelle: "Exemple : P(6 | pair) = 1/3"}
+  - {expression: "3/6", attendu: 0.5, libelle: "Exemple : P(pair) = 1/2"}
+  - {expression: "(1/6) * 2", attendu: 0.333333333, tolerance: 0.000001, libelle: "Exemple : 1/6 × 2 = 1/3"}
+  - {expression: "3/6", attendu: 0.5, libelle: "Exercice 1 : P(au moins 4) = 1/2"}
+  - {expression: "2/6", attendu: 0.333333333, tolerance: 0.000001, libelle: "Exercice 1 : P({4, 6}) = 1/3"}
+  - {expression: "(1/3) / (1/2)", attendu: 0.666666667, tolerance: 0.000001, libelle: "Exercice 1 : P(pair | au moins 4) = 2/3"}
+  - {expression: "0.12 / 0.4", attendu: 0.3, tolerance: 0.000001, libelle: "Exercice 2 : 0,12 / 0,4 = 0,3"}
+  - {expression: "12 / 40", attendu: 0.3, libelle: "Exercice 2 : 12/40 = 0,3"}

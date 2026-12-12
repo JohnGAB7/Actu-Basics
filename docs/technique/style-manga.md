@@ -1,0 +1,183 @@
+# Style « manga scientifique » : charte (11/12/2026, intégrée au moteur le 12/12/2026)
+
+> DEC-039 (12/12/2026) : Lina et Cubo sont adoptés et intégrés au moteur `lmec` (pas de second moteur).
+> Chaque vidéo reste un brouillon tant que JG ne l'a pas validée.
+> Demande de JG (11/12/2026) : des vidéos tournées vers l'animation manga et BD, **en gardant l'aspect
+> scientifique prioritaire** (démonstrations, explications, définitions claires).
+
+Première fiche : `contenus/fiches/2026-12-manga-proba-conditionnelle.yaml` (probabilité conditionnelle sur
+un dé, FR et EN), qui reprend le prototype de la PR #80 avec les corrections de la revue.
+
+## 1. Principe : la BD sert la compétence
+
+Le manga est un **habillage pédagogique**, jamais un remplacement du cours. Toutes les règles du
+[format étudiant](../../00_STRATEGY/FORMAT_ETUDIANT.md) restent en vigueur : définition formelle puis
+intuition, formule, démonstration quand elle aide, exemples résolus pas à pas, erreurs fréquentes,
+exercices gradués avec pause et correction, à retenir, fiche-résumé.
+
+Ce que le style apporte :
+- **des rôles** : un personnage pose les questions de l'étudiant et commet les erreurs fréquentes,
+  l'autre définit et corrige ; l'erreur devient une scène qu'on retient ;
+- **un rythme** : la page se construit case par case au fil de la voix (lecture guidée) ;
+- **des signaux visuels constants** : chaque type de contenu a son bandeau, sa couleur et son effet,
+  le spectateur sait toujours où il en est (définition, calcul, piège, exercice).
+
+Règles de rigueur, non négociables :
+1. **Les formules sont des formules** : rendu mathématique (mathtext, police STIX), jamais en police BD,
+   jamais déformées, inclinées ou recouvertes par un effet. Une onomatopée ne touche jamais une formule.
+2. **Tout ce qui compte est dit par la voix** et écrit à l'écran. Une bulle ne contient jamais une
+   information absente de la voix off : elle résume ou exprime une réaction.
+3. **Chaque étape de calcul a sa ligne**, révélée au moment où la voix la dit (balayage de gauche à droite).
+4. **Le résultat final** est posé sur une carte jaune ; une réponse fausse reçoit le tampon « FAUX ! »
+   et sa correction juste en dessous, jamais seule à l'écran.
+5. Les notations sont celles du cours ; le terme anglais figure dans le bandeau de définition.
+
+## 2. Personnages (planches de référence de JG, 12/12/2026)
+
+| Personnage | Rôle | Signes distinctifs | Sprites (`assets/personnages/manga/`) |
+|---|---|---|---|
+| **Lina**, l'étudiante, 18 ans, en mathématiques | Part du niveau bac, pose la question, tente, se trompe (erreurs fréquentes), comprend | Jeune femme noire (choix de JG, 11/12/2026 : le public visé est d'abord africain), cheveux crépus en deux macarons, bandeau jaune à losanges, créoles dorées, sweat bleu brodé d'un Σ doré avec une bande de triangles | bustes : `lina-neutre`, `lina-surprise`, `lina-joie`, `lina-genee`, `lina-determinee`, `lina-reflechie` ; en pied : `lina-lance` (et `lina-lance-sans-de`, le dé étant animé par la vidéo), `lina-salue` |
+| **Cubo**, le dé-professeur | Définit, démontre, corrige, lance les exercices | Dé blanc à lunettes rondes, nœud papillon jaune, petits bras, pieds bleus | `cubo-neutre`, `cubo-explique`, `cubo-clin`, `cubo-joyeux`, `cubo-tableau`, `cubo-victoire`, `cubo-montre` (grand format, doigt levé) |
+| **John**, actuaire senior chez Actu-Basics Assurance (entreprise fictive), mentor de Lina | Relie chaque formule à un dossier réel du métier ; entre avec A2 Probabilités pour l'assurance | Tiré des photos de JG (planche du 12/12/2026) : crâne rasé court, fine moustache et petit bouc, costume bleu nuit, chemise bleu ciel rayée, cravate bleue à motifs ; aucun âge affiché | `john-neutre`, `john-surprise`, `john-joie`, `john-gene`, `john-determine`, `john-reflechi`, `john-explique`, `john-tablette`, `john-salue`, `john-attend` |
+
+Les dessins viennent des planches fournies par JG le 12/12/2026 (John : `planche-john.png` pour les sprites, `fiche-john.png`, et `planche-john-tenues.png` pour des scènes futures : expressions et tenues supplémentaires), rangées dans
+`assets/personnages/manga/sources/` (fiche des personnages, planche de sprites, guide « situations,
+décors, motifs et pièges culturels » pour un public panafricain). `python -m lmec.manga.decoupe` (depuis
+`production/`, avec `scipy`) les détoure : seul le fond papier devient transparent, le dessin n'est ni
+retouché ni recoloré. Cubo peut être retourné (miroir) pour montrer vers la gauche ; Lina jamais (le Σ de
+son sweat serait inversé). Les anciens personnages géométriques de `encre.py` ne servent plus aux pages.
+Pour le parcours actuariel, un troisième personnage pourra porter Actu-Basics Assurance en français,
+Actu-Basics Insurance en anglais (assureur fictif, annoncé comme tel).
+
+Touche africaine (JG, 11/12/2026) : frises de triangles d'inspiration wax dans les bandeaux et sur le sweat, aux couleurs de la marque. Motifs géométriques originaux, sans reprise d'un tissu ou d'un symbole culturel précis.
+
+Frise des bandeaux « mixte panafricain » (choix de JG, 12/12/2026, parmi trois propositions : ndop, toghu, mixte) : triangle à point (motif d'origine), losange ajouré à cœur plein (inspiration ndop des Grassfields camerounais) et double chevron, en alternance, aux couleurs de la marque. Une forme peu visible sur le fond du bandeau (orange sur jaune, par exemple) passe en encre ou en clair. Formes originales : aucun tissu ni symbole royal ou sacré n'est reproduit. Code : `bandeau()` dans `production/lmec/manga/encre.py`.
+
+## 3. Couleurs, encre, polices
+
+| Rôle | Valeur | Origine |
+|---|---|---|
+| Page | `#F5F3EE` | blanc cassé de `charte.yaml` |
+| Encre (traits, texte) | `#0B1526` | bleu nuit de la charte |
+| Résultat, surlignage, onomatopées | `#F2B134` | jaune « chiffre » |
+| Vêtements, ensemble B, données | `#3E7CB1` | bleu des barres |
+| Erreur, tampon « FAUX ! » | `#E66000` | orange de la marque assombri pour le contraste |
+
+- Bandeaux et onomatopées : **Bangers** (licence OFL, `production/polices/`).
+- Bulles et cartouches : **Comic Neue Bold** (licence OFL).
+- Formules : mathtext STIX (moteur existant, `lmec/formules.py`).
+- Espace insécable avant « ! ? : » dans les bulles (la ponctuation ne passe jamais seule à la ligne).
+
+## 4. Grammaire visuelle
+
+| Élément | Usage | Animation |
+|---|---|---|
+| **Case** (bord d'encre 7 px, ombre) | une idée par case ; 2 à 4 cases par page 16:9 | glisse et apparaît dans l'ordre de lecture |
+| **Bandeau** | DÉFINITION (encre), ERREUR FRÉQUENTE (orange), À TOI ! (jaune), À RETENIR (encre) ; à prévoir : DÉMONSTRATION, EXEMPLE 1/2/3, TYPE EXAMEN | balayage |
+| **Trame de points** | fond calme des cases de personnages | fixe |
+| **Lignes de concentration** | révélation, moment clé (lancer, univers qui rétrécit) | vibrent 12 fois par seconde |
+| **Bulle** | réaction ou résumé d'un personnage | saute (léger rebond) + petit « pop » sonore |
+| **Cartouche** | énoncé, définition en mots, narration | glisse |
+| **Onomatopée** | au plus une par page : TOC !, ZOOM !, TADAM ! | tampon (grossit puis se pose) |
+| **Tampon FAUX !** | erreur fréquente, toujours suivi de la correction | tampon + bruit sourd |
+| **Carte jaune** | résultat final d'un calcul | tampon + carillon |
+| **Transition** | entre deux pages | coup de pinceau oblique encre et or + souffle |
+| **Caméra** | léger zoom continu (+1,8 %) sur chaque page | continu |
+
+## 5. Du format étudiant aux pages
+
+| Format étudiant | Page manga |
+|---|---|
+| Question ou situation (20 à 30 s) | Lina face au problème, lignes de concentration, cartouche de la question |
+| Définition formelle | Bandeau DÉFINITION, formule sur carte jaune, lecture en mots, Cubo qui montre |
+| Intuition | Animation de l'objet mathématique (ici : l'univers Ω qui rétrécit à B) |
+| Démonstration | Bandeau DÉMONSTRATION, une ligne par étape, Cubo justifie chaque passage |
+| Exemple résolu | Une ligne de calcul par phrase de la voix, résultat sur carte jaune, vérification par Lina |
+| Erreur fréquente | Lina propose la mauvaise réponse, tampon FAUX !, explication, correction |
+| Exercice | Bandeau À TOI !, énoncé, Cubo « Pause ! », compte à rebours, correction ligne à ligne |
+| À retenir, clôture | Formule encadrée, phrase-méthode, question au public, logo officiel sur la dernière page |
+
+## 6. Technique
+
+- Code : `production/lmec/manga/` dans le moteur `lmec` (DEC-039) : `encre.py` (bulles, cartouches,
+  bandeaux, dés, tampons), `scene.py` (plans, animation, audio, sous-titres), `pages.py` (types de pages),
+  `production.py` (fiche, voix, sorties), `decoupe.py` (sprites). `produire.py` reconnaît une fiche
+  `type_fiche: manga` et lui confie la production ; les autres fiches ne changent pas.
+- Voix : `tts.yaml`, `fournisseur_par_langue` (Chatterbox en français et en anglais), comme les autres vidéos ;
+  `--voix` ou `LMEC_TTS` pour un essai. Une phrase par synthèse, cache `.cache-tts` partagé. Coupure
+  seulement après « . ! ? … », jamais après « : » ou « ; », et un morceau de moins de 4 mots est lu avec le
+  suivant : Chatterbox prononçait mal un morceau très court ou commençant en minuscule (« À retenir : » puis
+  « la probabilité… », vidéo FR du 12/12/2026, 2 min 39). Le chargement de la fiche refuse un morceau qui
+  commencerait en minuscule. `LMEC_CHATTERBOX_DEVICE=cuda` (ou `auto`) fait tourner Chatterbox sur une carte
+  graphique NVIDIA ; carnet d'essai Kaggle : `outils/kaggle/rendu-carte-graphique.ipynb`.
+- Synchronisation : chaque élément apparaît à un instant exprimé **en répliques de voix** ; la page suit la
+  voix quelle que soit la durée réelle de la synthèse.
+- Sorties, dans `sortie/<id>/<langue>/` : `video.mp4` 1920 × 1080 à 30 i/s avec voix et bruitages,
+  `narration.wav`, `sous-titres.srt`, `script-voix-off.txt`, `miniature.jpg`, `metadonnees.json`,
+  `planche-controle.jpg` (une image toutes les 4 s) ; `rapport-qc.md` à la racine de la fiche.
+- Contrôles bloquants au chargement : pages construites dans chaque langue avec le même nombre de
+  répliques, dernière page « retenir », chaque nombre recalculé (`verifier`), aucun caractère absent des
+  polices BD (« ∩ », « ∣ »… vont dans les formules). Mode final : fiche validée par JG et voix publiable.
+- Coût : 0 €. Polices libres, voix Chatterbox locale, rendu Pillow + ffmpeg.
+- Logo : dernière page seulement, variante sombre sur le fond clair (`logo.sur_fond_clair`), fichier
+  officiel de la langue redimensionné proportionnellement.
+
+Limites actuelles : pas de mouvement des lèvres ; une seule voix (narrateur) ; format 16:9 seulement ;
+types de pages DÉMONSTRATION et décors (marché, arrêt de bus…) encore à ajouter.
+
+## 7. Fiche manga
+
+```yaml
+id: 2026-12-manga-proba-conditionnelle      # = nom du fichier
+type_fiche: manga
+langues: [fr, en]
+validation: {statut: brouillon}             # « valide » + valide_par + date : seulement après JG
+editions:
+  fr: {titre: "…", miniature: "…", description: "…", hashtags: ["#…"]}
+  en: {…}
+pages:
+  - type: definition                        # question | definition | univers | calcul | erreur | exercice | retenir
+    voix: {fr: ["réplique 1", "réplique 2"], en: ["line 1", "line 2"]}
+    hypotheses: {fr: "Soient A et B…", en: "Let A and B…"}
+    formule: 'P(A\mid B)=\dfrac{P(A\cap B)}{P(B)}'   # neutre, ou {fr: …, en: …} (virgule décimale)
+verifier:
+  - {expression: "(1/6) / (1/2)", attendu: 0.333333333, tolerance: 0.000001, libelle: "…"}
+```
+
+Champs par type de page (les instants `a: [réplique, fraction]` sont facultatifs) :
+
+| Type | Répliques | Champs |
+|---|---|---|
+| `question` | situation, information, question | `de`, `onomatopee`, `bulle_cubo`, `cartouche` |
+| `definition` | hypothèses, formule | `sous_titre`, `hypotheses`, `formule`, `lecture`, `bulle` |
+| `univers` | restriction, nouvel univers | `omega`, `garde`, `cible`, `etiquette_omega`, `etiquette_b`, `bulle`, `cartouche` |
+| `calcul` | une par ligne, puis vérification | `titre`, `sous_titre`, `cartouche`, `lignes` (`tex`, `a`, `largeur`), `resultat`, `verification` |
+| `erreur` | mauvaise réponse, correction | `titre`, `bulle`, `faux`, `explication`, `cartouche`, `correction` |
+| `exercice` | énoncé (suivi de la pause), puis correction | `sous_titre`, `pause`, `enonce`, `donnees`, `lignes`, `resultat` |
+| `retenir` | résumé, question au public et appel à l'action | `formule`, `phrase`, `bulle` |
+
+Commande : `python production/produire.py contenus/fiches/<fiche>.yaml` (aperçu), comme toute fiche.
+
+## 8. Étapes suivantes
+
+1. Pages DÉMONSTRATION et décors simples tirés du guide de JG (salle de classe, marché, arrêt de
+   transport, centre de santé, espace d'étude, terrain de football).
+2. Option : une seconde voix Chatterbox pour Lina (autre référence de timbre, toujours gratuite).
+3. Déclinaison 9:16 pour les shorts (cases empilées verticalement).
+4. Fiche-résumé et fiche de mise en ligne de chaque épisode.
+
+## Illustrations d'objets et de décors (règle de JG, 12/12/2026)
+
+Quand une vidéo a besoin d'une image particulière (objet, décor, schéma illustré, accessoire d'un personnage), Claude ne la dessine pas lui-même : il donne à JG un prompt prêt à coller dans ChatGPT, JG renvoie l'image, Claude la détoure (`decoupe.py`) et l'intègre. Les illustrations servent la compréhension, comme dans un manga éducatif. Gabarit du prompt :
+
+```text
+Dans le style exact de la fiche de référence Lina et Cubo (jointe) : [OBJET OU DÉCOR, ex. une balance de pharmacie vue de face].
+Fond blanc cassé parfaitement uni #F5F3EE, aucun texte, aucun logo, trait d'encre net, couleurs plates, une ombre douce.
+Palette : bleu nuit #0B1526, bleu #3E7CB1, jaune #F2B134, orange #E66000. Format [carré 1024 x 1024 ou paysage 1536 x 1024].
+Si plusieurs objets : chacun isolé, au moins 40 pixels de fond vide autour, sans se toucher.
+```
+
+Banque actuelle (`assets/illustrations/manga/`, découpée par `python -m lmec.manga.decoupe` depuis `production/`) :
+- objets (`objets/`, fond transparent) : hasard (de, pieces, urne, cartes, roue, sac-billes, gobelet-des, sablier), quotidien (panier-mangues, moto-taxi, taxi-collectif, smartphone, ballon, parapluie, cacaoyer, tirelire), assurance (dossier, contrat, maison, voiture, centre-sante, test-medical, calculatrice, tablette-graphique) ;
+- décors (`decors/`, cases larges) : salle-de-classe, marche, arret-bus, bureau-assurance, bibliotheque, terrain-foot.
+Les formules, arbres et graphiques chiffrés restent dessinés par le moteur (chaque nombre vérifié), jamais par ChatGPT.
