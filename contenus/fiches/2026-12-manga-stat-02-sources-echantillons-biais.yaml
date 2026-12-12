@@ -1,0 +1,564 @@
+# Parcours statistique, vidéo 2 (DEC-053, DEC-054, DEC-055) : « D'où viennent les données : sources, échantillons et
+# biais de sélection ». BROUILLON, non validé par JG. Storyboard : docs/storyboards/2026-12-manga-stat-02-sources-echantillons-biais/.
+# Compétences S1.04 et S1.05 ; prérequis : vidéo 1 « Décrire une étude : population, échantillon, variables et échelles
+# de mesure ». Aucune probabilité formelle (ni π, ni poids, ni strates : niveau 3). Format étudiant : définition formelle
+# puis explication simple, démonstration, exemples pas à pas, erreurs fréquentes, exercices jusqu'au type examen,
+# résumé, question au public et appel à l'action au tutoiement. Actu-Basics Assurance / Insurance : entreprise fictive.
+id: 2026-12-manga-stat-02-sources-echantillons-biais
+type_fiche: manga
+langues: [fr, en]
+competence:
+  fr: "Reconnaître la source d'un chiffre ; tirer un échantillon aléatoire simple et repérer un biais de sélection"
+  en: "Recognise where a number comes from; draw a simple random sample and spot a selection bias"
+validation:
+  statut: brouillon
+
+editions:
+  fr:
+    titre: "D'où viennent les données : sources, échantillons et biais de sélection | Parcours statistique 2"
+    miniature: "SOURCES, ÉCHANTILLONS, BIAIS DE SÉLECTION"
+    description: >-
+      Deuxième épisode du Parcours statistique, du niveau bac jusqu'aux examens d'actuariat. Lina doit trouver quelle
+      part des clients d'Actu-Basics Assurance, une entreprise fictive, ont un détecteur de fumée, et John garde la vraie
+      réponse dans une enveloppe. Tu apprends à reconnaître la source d'un chiffre (recensement, enquête par sondage,
+      données administratives, données de transaction), à tirer un échantillon aléatoire simple, et à repérer un biais
+      de sélection dans un échantillon de convenance ou de volontaires, même avec des milliers de réponses.
+      Définitions formelles, démonstration, exemples résolus pas à pas, erreurs fréquentes et exercices corrigés jusqu'au
+      type examen. Tous les chiffres sont fictifs.
+    hashtags: ["#statistiques", "#sondage", "#actuariat", "#bac", "#manga"]
+  en:
+    titre: "Where data come from: sources, samples and selection bias | Statistics path 2"
+    miniature: "SOURCES, SAMPLES, SELECTION BIAS"
+    description: >-
+      Second episode of the Statistics path, from high school to actuarial exams. Lina must find out what share of the
+      customers of Actu-Basics Insurance, a fictional company, have a smoke detector, and John keeps the true answer in
+      an envelope. You learn to recognise where a number comes from (census, sample survey, administrative data,
+      transaction data), to draw a simple random sample, and to spot a selection bias in a convenience or volunteer
+      sample, even with thousands of answers. Formal definitions, a proof, worked examples step by step, common
+      mistakes and solved exercises up to exam level. All figures are fictional.
+    hashtags: ["#statistics", "#sampling", "#actuarial", "#math", "#manga"]
+
+pages:
+  # ------------------------------------------------------------------ ouverture
+  - type: scene
+    decor: bureau-assurance
+    objets:
+      - {nom: enveloppe-scellee, x: 1180, y: 600, hauteur: 220, a: [2, 0.3]}
+      - {nom: detecteur-fumee, x: 700, y: 330, hauteur: 200, a: [1, 0.0]}
+    persos: [{nom: lina-surprise, x: 330, hauteur: 560}, {nom: john-reflechi, x: 1600, hauteur: 600, a: [2, 0.0]}]
+    onomatopee: {texte: {fr: "BIP !", en: "BEEP!"}, x: 880, y: 260, a: [1, 0.3]}
+    cartouche: {texte: {fr: "Combien de clients ont un détecteur de fumée ?", en: "How many customers have a smoke detector?"}, a: [1, 0.5]}
+    voix:
+      fr: ["Actu-Basics Assurance, une entreprise fictive, assure dix mille logements.",
+           "Elle veut savoir quelle part de ses clients a un détecteur de fumée, pour mieux les protéger et mieux fixer ses prix.",
+           "John connaît la vraie réponse. Il l'a mise dans cette enveloppe, et il confie l'enquête à Lina.",
+           "Deux questions l'attendent. Où trouver l'information ? Et qui interroger ?"]
+      en: ["Actu-Basics Insurance, a fictional company, insures ten thousand homes.",
+           "It wants to know what share of its customers have a smoke detector, to protect them better and to set better prices.",
+           "John knows the true answer. He has put it in this envelope, and he hands the investigation to Lina.",
+           "Two questions lie ahead. Where should she find the information? And whom should she ask?"]
+
+  - type: tableau-pieges
+    lignes: []
+    bulle: {fr: "Chaque piège laisse sa trace ici !", en: "Every trap leaves its mark here!"}
+    a_bulle: [0, 0.5]
+    perso: cubo-montre
+    voix:
+      fr: ["Voici le tableau des pièges. Chaque fois que Lina obtient une estimation, elle s'inscrit ici.",
+           "À la fin, on ouvrira l'enveloppe et on mesurera l'erreur de chaque méthode.",
+           "Prérequis : la vidéo un du parcours, « Décrire une étude », où tu as appris ce que sont une population, un échantillon et une variable."]
+      en: ["Here is the trap board. Every time Lina gets an estimate, it goes up here.",
+           "At the end, we will open the envelope and measure the error of each method.",
+           "Prerequisite: video one of the path, “Describing a study”, where you learned what a population, a sample and a variable are."]
+
+  - type: scene
+    titre: {fr: "AU PROGRAMME", en: "WHAT YOU WILL LEARN"}
+    x_liste: 700
+    liste:
+      - {texte: {fr: "Reconnaître la source d'un chiffre", en: "Recognise where a number comes from"}, a: [1, 0.0]}
+      - {texte: {fr: "Tirer au hasard et repérer un biais de sélection", en: "Draw at random and spot a selection bias"}, a: [2, 0.0]}
+    persos: [{nom: cubo-tableau, x: 400, hauteur: 380}]
+    voix:
+      fr: ["À la fin de cet épisode, tu sauras faire deux choses.",
+           "Reconnaître d'où vient un chiffre, avec la force et le point faible de chaque source.",
+           "Et tirer un échantillon au hasard, puis repérer un biais de sélection, même caché derrière un très grand nombre de réponses."]
+      en: ["By the end of this episode, you will be able to do two things.",
+           "Recognise where a number comes from, with the strength and the weak spot of each source.",
+           "And draw a random sample, then spot a selection bias, even one hidden behind a huge number of answers."]
+
+  # ------------------------------------------------------------------ chapitre 1
+  - type: scene
+    titre: {fr: "CHAPITRE 1", en: "CHAPTER 1"}
+    sous_titre: {fr: "reconnaître la source d'un chiffre", en: "recognise where a number comes from"}
+    decor: bureau-assurance
+    objets:
+      - {nom: urne, x: 640, y: 560, hauteur: 220, a: [1, 0.1]}
+      - {nom: contrat, x: 980, y: 560, hauteur: 220, a: [1, 0.4]}
+      - {nom: smartphone, x: 1300, y: 560, hauteur: 220, a: [1, 0.7]}
+    persos: [{nom: lina-reflechie, x: 290, hauteur: 520}]
+    cartouche: {texte: {fr: "Tout le monde ? Quelques-uns ? Le fichier ? Les ventes ?", en: "Everyone? A few? The file? The sales?"}, a: [1, 0.2]}
+    voix:
+      fr: ["Chapitre un, où Lina va-t-elle chercher l'information ?",
+           "Elle peut appeler tous les clients, en appeler quelques-uns, fouiller le fichier des contrats, ou compter les détecteurs vendus aux clients par les magasins partenaires.",
+           "Ces quatre portes ont un nom en statistique."]
+      en: ["Chapter one, where will Lina look for the information?",
+           "She can call every customer, call a few of them, dig into the policy file, or count the detectors sold to customers by partner shops.",
+           "These four doors each have a name in statistics."]
+
+  - type: scene
+    titre: {fr: "DÉFINITIONS", en: "DEFINITIONS"}
+    sous_titre: {fr: "les quatre sources", en: "the four sources"}
+    x_liste: 520
+    liste:
+      - {texte: {fr: "Recensement : on observe toutes les unités de la population", en: "Census: every unit of the population is observed"}, a: [0, 0.2]}
+      - {texte: {fr: "Enquête par sondage : un échantillon choisi selon une règle écrite à l'avance", en: "Sample survey: a sample chosen by a rule written in advance"}, a: [1, 0.1]}
+      - {texte: {fr: "Données administratives : produites pour gérer, réutilisées pour compter", en: "Administrative data: produced to run something, reused to count"}, a: [2, 0.1]}
+      - {texte: {fr: "Données de transaction : traces d'achats, de paiements, d'usages", en: "Transaction data: traces of purchases, payments, usage"}, a: [3, 0.1]}
+    persos: [{nom: cubo-montre, x: 260, hauteur: 380}]
+    voix:
+      fr: ["Définitions, un recensement observe toutes les unités de la population.",
+           "Une enquête par sondage interroge un échantillon, choisi selon une règle écrite à l'avance.",
+           "Les données administratives sont des enregistrements produits pour gérer, comme des contrats, et réutilisés pour compter.",
+           "Les données de transaction sont des traces laissées automatiquement par des achats, des paiements ou des usages."]
+      en: ["Definitions, a census observes every unit of the population.",
+           "A sample survey asks a sample, chosen by a rule written in advance.",
+           "Administrative data are records produced to run something, such as policies, and reused for counting.",
+           "Transaction data are traces left automatically by purchases, payments or usage."]
+
+  - type: tableau
+    titre: {fr: "EXEMPLE 1.1", en: "EXAMPLE 1.1"}
+    sous_titre: {fr: "les quatre portes de Lina", en: "Lina's four doors"}
+    colonnes: [{fr: "Source", en: "Source"}, {fr: "Coût", en: "Cost"}, {fr: "Point faible", en: "Weak spot"}]
+    lignes:
+      - [{fr: "Recensement", en: "Census"}, {fr: "50 000 €", en: "€50,000"}, {fr: "cher et lent", en: "costly and slow"}]
+      - [{fr: "Sondage de 400", en: "Survey of 400"}, {fr: "2 000 €", en: "€2,000"}, {fr: "qui est interrogé ?", en: "who is asked?"}]
+      - [{fr: "Fichier des contrats", en: "Policy file"}, {fr: "0 €", en: "€0"}, {fr: "case créée en 2024", en: "box created in 2024"}]
+      - [{fr: "Ventes des magasins", en: "Shop sales"}, {fr: "0 €", en: "€0"}, {fr: "compte des achats", en: "counts purchases"}]
+    a_lignes: {0: [0, 0.2], 1: [1, 0.2], 2: [2, 0.2], 3: [3, 0.2]}
+    surligne:
+      - {ligne: 1, a: [1, 0.7]}
+    perso: lina-reflechie
+    voix:
+      fr: ["Exemple résolu, appeler les dix mille clients, à cinq euros l'appel, coûte cinquante mille euros. C'est le recensement.",
+           "En appeler quatre cents coûte deux mille euros. Deux mille divisé par cinquante mille, cela fait quatre pour cent du prix. C'est le sondage.",
+           "Le fichier des contrats est gratuit. Mais la case « détecteur » n'existe que pour les contrats signés depuis deux mille vingt-quatre.",
+           "Reste la quatrième porte, les ventes des magasins partenaires. Regardons-la de plus près."]
+      en: ["Worked example, calling all ten thousand customers, at five euros a call, costs fifty thousand euros. That is the census.",
+           "Calling four hundred costs two thousand euros. Two thousand divided by fifty thousand makes four percent of the price. That is the survey.",
+           "The policy file is free. But the detector box only exists for policies signed since twenty twenty-four.",
+           "That leaves the fourth door, the partner shops' sales. Let us look at it closely."]
+
+  - type: calcul
+    titre: {fr: "EXEMPLE 1.2", en: "EXAMPLE 1.2"}
+    sous_titre: {fr: "les données de transaction", en: "transaction data"}
+    cartouche: {fr: "12 000 détecteurs vendus aux 10 000 clients", en: "12,000 detectors sold to the 10,000 customers"}
+    lignes:
+      - {tex: {fr: '\dfrac{12\,000}{10\,000}=1{,}2\ \mathrm{d\acute etecteur\ par\ client}', en: '\dfrac{12{,}000}{10{,}000}=1.2\ \mathrm{detectors\ per\ customer}'}, a: [1, 0.1]}
+      - {tex: {fr: '\mathrm{part\ \acute equip\acute ee}=120\,\%\ ?', en: '\mathrm{share\ equipped}=120\%\ ?'}, a: [1, 0.6]}
+      - {tex: {fr: '\mathrm{achats}\neq\mathrm{logements}', en: '\mathrm{purchases}\neq\mathrm{homes}'}, a: [2, 0.3]}
+    resultat: {tex: {fr: '\mathrm{impossible}', en: '\mathrm{impossible}'}, a: [1, 0.85]}
+    verification: {bulle: {fr: "On compte des achats, pas des maisons !", en: "We count purchases, not homes!"}}
+    onomatopee: " "
+    voix:
+      fr: ["Exemple résolu, les magasins partenaires ont vendu douze mille détecteurs aux clients de l'assureur.",
+           "Douze mille divisé par dix mille, cela fait un virgule deux détecteur par client. Cent vingt pour cent de clients équipés ? C'est impossible.",
+           "Une transaction compte des achats, pas des logements. Un client en a acheté trois, un autre en a offert un, un troisième a acheté ailleurs.",
+           "Ce qui n'est pas collecté n'existe pas dans les données, et ce qui est collecté n'est pas toujours ce que l'on cherche. Lina choisit le sondage."]
+      en: ["Worked example, partner shops sold twelve thousand detectors to the insurer's customers.",
+           "Twelve thousand divided by ten thousand makes one point two detectors per customer. One hundred and twenty percent of customers equipped? That is impossible.",
+           "A transaction counts purchases, not homes. One customer bought three, another gave one away, a third bought elsewhere.",
+           "What is not collected does not exist in the data, and what is collected is not always what we are looking for. Lina chooses the survey."]
+
+  - type: erreur
+    bulle: {fr: "Deux chiffres différents : l'un est faux ?", en: "Two different figures: is one wrong?"}
+    faux: {fr: '\mathrm{enqu\hat ete}\neq\mathrm{inscrits}\ \Rightarrow\ \mathrm{erreur}', en: '\mathrm{survey}\neq\mathrm{registered}\ \Rightarrow\ \mathrm{error}'}
+    explication: {fr: '\mathrm{deux\ sources,\ deux\ d\acute efinitions}', en: '\mathrm{two\ sources,\ two\ definitions}'}
+    cartouche: {fr: "On compare les définitions avant les chiffres.", en: "Compare the definitions before the figures."}
+    correction: {fr: '\mathrm{m\hat eme\ mot}\neq\mathrm{m\hat eme\ mesure}', en: '\mathrm{same\ word}\neq\mathrm{same\ measure}'}
+    voix:
+      fr: ["Erreur fréquente, croire que deux chiffres officiels différents se contredisent forcément.",
+           "Le chômage mesuré par une enquête et le nombre d'inscrits à l'agence pour l'emploi n'ont ni la même source ni la même définition.",
+           "Avant de comparer deux chiffres, compare leurs sources et leurs définitions."]
+      en: ["A common mistake is believing that two different official figures must contradict each other.",
+           "Unemployment measured by a survey and the number of people registered at the employment agency have neither the same source nor the same definition.",
+           "Before comparing two figures, compare their sources and their definitions."]
+
+  - type: tableau
+    titre: {fr: "EXERCICE 1.1", en: "EXERCISE 1.1"}
+    sous_titre: {fr: "application · type de source et point faible", en: "direct application · type of source and weak spot"}
+    colonnes: [{fr: "Chiffre", en: "Figure"}, {fr: "Source", en: "Source"}, {fr: "Point faible", en: "Weak spot"}]
+    lignes:
+      - [{fr: "Sinistres déclarés", en: "Reported claims"}, {fr: "administrative", en: "administrative"}, {fr: "les seuls déclarés", en: "only those reported"}]
+      - [{fr: "Population tous les 10 ans", en: "Population every 10 years"}, {fr: "recensement", en: "census"}, {fr: "vite daté", en: "quickly outdated"}]
+      - [{fr: "Paiements par carte", en: "Card payments"}, {fr: "transaction", en: "transaction"}, {fr: "paiements, pas personnes", en: "payments, not people"}]
+    a_lignes: {0: [2, 0.1], 1: [3, 0.1], 2: [4, 0.1]}
+    perso: cubo-explique
+    bulle: {fr: "Mets sur pause !", en: "Pause the video!"}
+    a_bulle: [1, 0.6]
+    voix:
+      fr: ["À toi de jouer ! Donne le type de source et un point faible pour chacun de ces trois chiffres.",
+           "Le nombre de sinistres déclarés à notre assureur fictif. La population d'un pays, comptée tous les dix ans. Le nombre de paiements par carte dans les stations-service. Mets la vidéo sur pause.",
+           "Correction, le premier est administratif : il ne contient que les sinistres déclarés.",
+           "Le deuxième est un recensement : complet, mais vite daté.",
+           "Le troisième est une donnée de transaction : il compte des paiements, pas des personnes, et oublie ceux qui paient en espèces."]
+      en: ["Your turn! Give the type of source and one weak spot for each of these three figures.",
+           "The number of claims reported to our fictional insurer. A country's population, counted every ten years. The number of card payments at petrol stations. Pause the video.",
+           "Answer, the first is administrative: it only holds the claims that were reported.",
+           "The second is a census: complete, but quickly out of date.",
+           "The third is transaction data: it counts payments, not people, and misses those who pay in cash."]
+
+  - type: qcm
+    sous_titre: {fr: "exercice 1.2 · type examen", en: "exercise 1.2 · exam style"}
+    enonce:
+      fr: "Une ville veut la part de ses habitants qui prennent le bus chaque semaine. Elle a les validations de tickets, le fichier des abonnés et un budget pour interroger 800 habitants. Quelle source donne directement la part cherchée ?"
+      en: "A town wants the share of its residents who take the bus every week. It has the ticket validations, the subscribers' file and a budget to survey 800 residents. Which source gives that share directly?"
+    choix:
+      - {fr: "Les validations : elles comptent tout le monde.", en: "Validations: they count everyone."}
+      - {fr: "Le fichier des abonnés : il est complet.", en: "The subscribers' file: it is complete."}
+      - {fr: "L'enquête auprès de 800 habitants bien choisis.", en: "The survey of 800 well-chosen residents."}
+      - {fr: "Validations divisées par le nombre d'habitants.", en: "Validations divided by the number of residents."}
+    bonne: 2
+    pause: 8
+    voix:
+      fr: ["Exercice de type examen, une ville veut connaître la part de ses habitants qui prennent le bus chaque semaine. Elle dispose des validations de tickets, du fichier des abonnés, et d'un budget pour interroger huit cents habitants. Quelle source donne directement la part cherchée ? Mets la vidéo sur pause.",
+           "Les validations sont des données de transaction : elles comptent des trajets, pas des personnes, car un même habitant valide plusieurs fois. Diviser les validations par le nombre d'habitants ne donne donc pas une part de personnes.",
+           "Le fichier des abonnés est administratif : il oublie ceux qui achètent des tickets à l'unité.",
+           "La bonne réponse est l'enquête, qui interroge directement des habitants. À une condition : bien les choisir. C'est tout l'objet du chapitre deux."]
+      en: ["Exam-style exercise, a town wants to know the share of its residents who take the bus every week. It has the ticket validations, the subscribers' file, and a budget to survey eight hundred residents. Which source gives that share directly? Pause the video.",
+           "Validations are transaction data: they count trips, not people, because the same resident validates several times. So dividing validations by the number of residents does not give a share of people.",
+           "The subscribers' file is administrative: it misses those who buy single tickets.",
+           "The right answer is the survey, which asks residents directly. On one condition: choosing them well. That is what chapter two is all about."]
+    barrer: [{choix: 0, a: [1, 0.3]}, {choix: 3, a: [1, 0.8]}, {choix: 1, a: [2, 0.4]}]
+    a_bonne: [3, 0.3]
+
+  # ------------------------------------------------------------------ chapitre 2
+  - type: calcul
+    titre: {fr: "CHAPITRE 2 · EXEMPLE 2.1", en: "CHAPTER 2 · EXAMPLE 2.1"}
+    sous_titre: {fr: "les clients de l'agence", en: "the agency customers"}
+    cartouche: {fr: "Ville : 50 % équipés · campagne : 25 % · à l'agence : 90 de la ville, 10 de la campagne", en: "City: 50% equipped · countryside: 25% · at the agency: 90 from the city, 10 from the countryside"}
+    lignes:
+      - {tex: {fr: '90\times50\,\%=45', en: '90\times50\%=45'}, a: [2, 0.2]}
+      - {tex: {fr: '10\times25\,\%=2{,}5', en: '10\times25\%=2.5'}, a: [2, 0.6]}
+      - {tex: {fr: '\dfrac{45+2{,}5}{100}=\dfrac{47{,}5}{100}', en: '\dfrac{45+2.5}{100}=\dfrac{47.5}{100}'}, a: [3, 0.1]}
+    resultat: {tex: {fr: '=47{,}5\,\%', en: '=47.5\%'}, a: [3, 0.6]}
+    onomatopee: " "
+    voix:
+      fr: ["Chapitre deux, pour aller vite, Lina interroge les cent premiers clients qui passent à l'agence du centre-ville.",
+           "Quatre-vingt-dix habitent en ville, dix à la campagne. En ville, la moitié des logements sont équipés, contre un quart à la campagne.",
+           "Elle compte quatre-vingt-dix fois cinquante pour cent, soit quarante-cinq, plus dix fois vingt-cinq pour cent, soit deux virgule cinq.",
+           "Quarante-cinq plus deux virgule cinq, cela fait quarante-sept virgule cinq, sur cent. Elle annonce quarante-sept virgule cinq pour cent."]
+      en: ["Chapter two, to save time, Lina asks the first hundred customers who walk into the downtown agency.",
+           "Ninety live in the city, ten in the countryside. In the city, half of homes are equipped, against a quarter in the countryside.",
+           "She counts ninety times fifty percent, which is forty-five, plus ten times twenty-five percent, which is two point five.",
+           "Forty-five plus two point five makes forty-seven point five, out of a hundred. She announces forty-seven point five percent."]
+
+  - type: tableau-pieges
+    lignes:
+      - {methode: {fr: "Agence, 100 clients", en: "Agency, 100 customers"}, valeur: 47.5, a: [0, 0.2]}
+      - {methode: {fr: "Agence, 1 000 clients", en: "Agency, 1,000 customers"}, valeur: 47.5, a: [1, 0.6]}
+    bulle: {fr: "Et avec mille ?", en: "And with a thousand?"}
+    a_bulle: [0, 0.7]
+    voix:
+      fr: ["Première ligne au tableau. John demande ce qui se passerait avec mille clients de l'agence au lieu de cent.",
+           "Même mélange : neuf cents en ville, cent à la campagne. Le calcul redonne exactement quarante-sept virgule cinq pour cent.",
+           "Interroger plus de monde de la même façon ne change rien. Le problème n'est pas la taille, c'est la façon de choisir."]
+      en: ["First line on the board. John asks what would happen with a thousand agency customers instead of a hundred.",
+           "Same mix: nine hundred in the city, a hundred in the countryside. The calculation gives exactly forty-seven point five percent again.",
+           "Asking more people in the same way changes nothing. The problem is not the size, it is the way of choosing."]
+
+  - type: scene
+    titre: {fr: "DÉFINITIONS", en: "DEFINITIONS"}
+    sous_titre: {fr: "trois façons de choisir", en: "three ways to choose"}
+    x_liste: 520
+    liste:
+      - {texte: {fr: "Aléatoire simple : tirage au sort dans la liste complète, chaque groupe de n unités a la même chance", en: "Simple random: drawn by lot from the full list, every group of n units has the same chance"}, a: [0, 0.2]}
+      - {texte: {fr: "Convenance : ceux qu'on atteint facilement", en: "Convenience: those who are easy to reach"}, a: [1, 0.1]}
+      - {texte: {fr: "Volontaires : ceux qui décident eux-mêmes de répondre", en: "Volunteers: those who decide for themselves to answer"}, a: [1, 0.55]}
+    persos: [{nom: cubo-montre, x: 260, hauteur: 380}]
+    voix:
+      fr: ["Définitions, un échantillon aléatoire simple de n unités se tire au sort dans la liste de toute la population, de sorte que chaque groupe de n unités a la même chance d'être choisi.",
+           "Un échantillon de convenance réunit ceux qu'on atteint facilement. Un échantillon de volontaires réunit les gens qui décident eux-mêmes de répondre."]
+      en: ["Definitions, a simple random sample of n units is drawn by lot from the list of the whole population, so that every group of n units has the same chance of being chosen.",
+           "A convenience sample gathers the people who are easy to reach. A volunteer sample gathers the people who decide for themselves to answer."]
+
+  - type: definition
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "biais et biais de sélection", en: "bias and selection bias"}
+    hypotheses: {fr: "Une méthode donne une estimation pour chaque échantillon qu'elle peut produire.", en: "A method gives an estimate for every sample it can produce."}
+    formule: {fr: '\mathrm{biais}=\mathrm{moyenne\ des\ estimations}-\mathrm{vraie\ valeur}', en: '\mathrm{bias}=\mathrm{average\ estimate}-\mathrm{true\ value}'}
+    lecture: {fr: "Biais de sélection : biais dû à la façon de choisir l'échantillon.", en: "Selection bias: bias caused by the way the sample is chosen."}
+    bulle: {fr: "Pas le hasard : la méthode !", en: "Not chance: the method!"}
+    voix:
+      fr: ["Définition, le biais d'une méthode est la moyenne de ses estimations, sur tous les échantillons qu'elle peut donner, moins la vraie valeur.",
+           "Quand ce biais vient de la façon de choisir l'échantillon, on parle de biais de sélection."]
+      en: ["Definition, the bias of a method is the average of its estimates, over all the samples it can give, minus the true value.",
+           "When that bias comes from the way the sample is chosen, it is called a selection bias."]
+
+  - type: cible
+    titre: {fr: "HASARD OU BIAIS ?", en: "CHANCE OR BIAS?"}
+    sous_titre: {fr: "le centre de la cible est la vraie valeur", en: "the bullseye is the true value"}
+    cibles:
+      - {etiquette: {fr: "Tirage au sort : le hasard", en: "Random draw: chance"}, mode: hasard, a: [1, 0.0]}
+      - {etiquette: {fr: "Agence : le biais", en: "Agency: bias"}, mode: biais, a: [2, 0.0]}
+    bulle: {fr: "Le hasard disperse, le biais décale !", en: "Chance scatters, bias shifts!"}
+    voix:
+      fr: ["En clair, chaque fléchette est une estimation. Le centre de la cible est la vraie valeur.",
+           "Avec un tirage au sort, les fléchettes tombent tantôt un peu à gauche, tantôt un peu à droite. En moyenne, elles visent le centre. C'est le hasard.",
+           "Avec la méthode de l'agence, elles tombent toutes au même endroit, à côté du centre. C'est le biais."]
+      en: ["Put simply, each dart is an estimate. The centre of the target is the true value.",
+           "With a random draw, the darts land sometimes a little left, sometimes a little right. On average, they aim at the centre. That is chance.",
+           "With the agency method, they all land in the same place, next to the centre. That is bias."]
+
+  - type: echantillons
+    sous_titre: {fr: "tous les échantillons de 2 clients parmi 4", en: "every sample of 2 customers out of 4"}
+    unites: [{nom: A, marque: true}, {nom: B, marque: true}, {nom: C, marque: false}, {nom: D, marque: false}]
+    taille: 2
+    legende: {fr: "en or : équipé d'un détecteur", en: "in gold: has a detector"}
+    a_paires: [1, 0.1]
+    a_moyenne: [2, 0.3]
+    exclus: [D]
+    a_exclus: [4, 0.0]
+    a_moyenne_exclus: [5, 0.2]
+    bulle: {fr: "D ne sera jamais interrogé !", en: "D will never be asked!"}
+    voix:
+      fr: ["Démonstration, sur une population minuscule. Quatre clients : A et B ont un détecteur, C et D n'en ont pas. La vraie part est de cinquante pour cent.",
+           "Tirons deux clients au sort. Il y a six paires possibles : A B, A C, A D, B C, B D et C D. Chacune a la même chance.",
+           "Leurs proportions sont cent, cinquante, cinquante, cinquante, cinquante et zéro pour cent. La somme fait trois cents, la moyenne cinquante.",
+           "En moyenne, le tirage au sort tombe pile sur la vraie valeur : son biais est nul. Et chaque client figure dans trois paires sur six, personne n'est oublié.",
+           "Maintenant, la méthode de l'agence : D n'y vient jamais. Il reste A B, A C et B C, soit cent, cinquante et cinquante pour cent.",
+           "Deux cents divisé par trois, environ soixante-six virgule sept pour cent. Le biais vaut seize virgule sept points. Et aucune taille d'échantillon ne le fera disparaître, car D ne sera jamais interrogé."]
+      en: ["Proof, on a tiny population. Four customers: A and B have a detector, C and D do not. The true share is fifty percent.",
+           "Let us draw two customers by lot. There are six possible pairs: A B, A C, A D, B C, B D and C D. Each one has the same chance.",
+           "Their proportions are one hundred, fifty, fifty, fifty, fifty and zero percent. The total is three hundred, the average fifty.",
+           "On average, drawing by lot lands exactly on the true value: its bias is zero. And each customer is in three pairs out of six, nobody is left out.",
+           "Now, the agency method: D never comes in. What is left is A B, A C and B C, which gives one hundred, fifty and fifty percent.",
+           "Two hundred divided by three, about sixty-six point seven percent. The bias is sixteen point seven points. And no sample size will make it disappear, because D will never be asked."]
+
+  - type: calcul
+    titre: {fr: "EXEMPLE 2.2", en: "EXAMPLE 2.2"}
+    sous_titre: {fr: "le bon tirage : 400 clients tirés au sort", en: "the right draw: 400 customers drawn by lot"}
+    lignes:
+      - {tex: {fr: '\mathrm{tirage\ 1}:\ \dfrac{158}{400}=39{,}5\,\%', en: '\mathrm{draw\ 1}:\ \dfrac{158}{400}=39.5\%'}, a: [1, 0.3]}
+      - {tex: {fr: '\mathrm{tirage\ 2}:\ \dfrac{164}{400}=41\,\%', en: '\mathrm{draw\ 2}:\ \dfrac{164}{400}=41\%'}, a: [2, 0.3]}
+      - {tex: {fr: '\mathrm{tirage\ 3}:\ \dfrac{161}{400}=40{,}25\,\%', en: '\mathrm{draw\ 3}:\ \dfrac{161}{400}=40.25\%'}, a: [2, 0.75]}
+    resultat: {tex: {fr: '\mathrm{le\ hasard,\ pas\ le\ biais}', en: '\mathrm{chance,\ not\ bias}'}, a: [3, 0.5]}
+    onomatopee: " "
+    voix:
+      fr: ["Exemple résolu, Lina tire cette fois quatre cents clients au sort dans le fichier complet, ville et campagne confondues.",
+           "Elle trouve cent cinquante-huit logements équipés. Cent cinquante-huit sur quatre cents, cela fait trente-neuf virgule cinq pour cent.",
+           "Pour voir le hasard à l'œuvre, John lui fait refaire deux tirages. Cent soixante-quatre sur quatre cents, soit quarante et un pour cent. Puis cent soixante et un, soit quarante virgule vingt-cinq pour cent.",
+           "Les estimations bougent un peu d'un tirage à l'autre, mais elles entourent toutes la même valeur. C'est le hasard, pas le biais."]
+      en: ["Worked example, this time Lina draws four hundred customers by lot from the full file, city and countryside together.",
+           "She finds one hundred and fifty-eight equipped homes. One hundred and fifty-eight over four hundred makes thirty-nine point five percent.",
+           "To see chance at work, John has her do two more draws. One hundred and sixty-four over four hundred, which is forty-one percent. Then one hundred and sixty-one, which is forty point two five percent.",
+           "The estimates move a little from one draw to the next, but they all surround the same value. That is chance, not bias."]
+
+  - type: tableau-pieges
+    titre: {fr: "EXEMPLE 2.3", en: "EXAMPLE 2.3"}
+    sous_titre: {fr: "le formulaire du site : 500 volontaires, dont 300 équipés", en: "the website form: 500 volunteers, 300 of them equipped"}
+    lignes:
+      - {methode: {fr: "Agence, 100 clients", en: "Agency, 100 customers"}, valeur: 47.5, a: [-1, 0.4]}
+      - {methode: {fr: "Agence, 1 000 clients", en: "Agency, 1,000 customers"}, valeur: 47.5, a: [-1, 0.6]}
+      - {methode: {fr: "Volontaires du site, 500", en: "Website volunteers, 500"}, valeur: 60, a: [1, 0.2]}
+      - {methode: {fr: "Tirage au sort, 400", en: "Random draw, 400"}, valeur: 39.5, a: [2, 0.4]}
+    bulle: {fr: "300 sur 500 : 60 %", en: "300 out of 500: 60%"}
+    a_bulle: [1, 0.1]
+    voix:
+      fr: ["Exemple résolu, de son côté, le service marketing a mis un formulaire sur le site. Cinq cents clients l'ont rempli, dont trois cents équipés.",
+           "Trois cents sur cinq cents, cela fait soixante pour cent. Mais qui prend le temps de remplir un formulaire sur la sécurité incendie ? Surtout ceux qui s'en préoccupent déjà.",
+           "Les volontaires se sont choisis eux-mêmes. Ce n'est pas une erreur de couverture : tous les clients pouvaient répondre, mais seuls certains ont choisi de le faire."]
+      en: ["Worked example, meanwhile, the marketing team put a form on the website. Five hundred customers filled it in, three hundred of them equipped.",
+           "Three hundred over five hundred makes sixty percent. But who takes the time to fill in a form about fire safety? Mostly people who already care about it.",
+           "The volunteers chose themselves. This is not a coverage error: every customer could answer, but only some chose to do so."]
+
+  - type: erreur
+    bulle: {fr: "Mille réponses, c'est mieux que quatre cents ?", en: "A thousand answers beat four hundred?"}
+    faux: {fr: 'n=1\,000\ \Rightarrow\ \mathrm{fiable}', en: 'n=1{,}000\ \Rightarrow\ \mathrm{reliable}'}
+    explication: {fr: '\mathrm{agence}:\ 47{,}5\,\%\ \mathrm{avec\ 100\ ou\ 1\,000}', en: '\mathrm{agency}:\ 47.5\%\ \mathrm{with\ 100\ or\ 1{,}000}'}
+    cartouche: {fr: "La taille réduit le hasard, pas le biais.", en: "Size reduces chance, not bias."}
+    correction: {fr: '\mathrm{la\ m\acute ethode\ avant\ la\ taille}', en: '\mathrm{method\ first,\ then\ size}'}
+    voix:
+      fr: ["Erreur fréquente, croire que plus c'est grand, plus c'est fiable.",
+           "La taille réduit l'effet du hasard, jamais le biais. On juge d'abord la méthode, ensuite la taille."]
+      en: ["A common mistake is believing that bigger always means more reliable.",
+           "Size reduces the effect of chance, never the bias. Judge the method first, then the size."]
+
+  - type: erreur
+    titre: {fr: "ERREUR FRÉQUENTE N° 2", en: "COMMON MISTAKE #2"}
+    bulle: {fr: "Ouvert à tous, donc au hasard ?", en: "Open to all, so random?"}
+    faux: {fr: '\mathrm{ouvert\ \grave a\ tous}\ \Rightarrow\ \mathrm{al\acute eatoire}', en: '\mathrm{open\ to\ all}\ \Rightarrow\ \mathrm{random}'}
+    explication: {fr: '\mathrm{chacun\ d\acute ecide\ de\ r\acute epondre}', en: '\mathrm{each\ person\ decides\ to\ answer}'}
+    cartouche: {fr: "Au hasard veut dire tiré au sort par l'enquêteur.", en: "Random means drawn by lot by the surveyor."}
+    correction: {fr: '\mathrm{\acute echantillon\ de\ volontaires}', en: '\mathrm{volunteer\ sample}'}
+    voix:
+      fr: ["Erreur fréquente, croire qu'un formulaire ouvert à tous donne un échantillon au hasard.",
+           "Au hasard veut dire tiré au sort par l'enquêteur. Si chacun décide lui-même de répondre, c'est un échantillon de volontaires."]
+      en: ["A common mistake is believing that a form open to everyone gives a random sample.",
+           "Random means drawn by lot by the surveyor. If everyone decides for themselves whether to answer, it is a volunteer sample."]
+
+  - type: tableau
+    titre: {fr: "EXERCICE 2.1", en: "EXERCISE 2.1"}
+    sous_titre: {fr: "application · qui ne peut jamais être interrogé ?", en: "direct application · who can never be asked?"}
+    colonnes: [{fr: "Enquête", en: "Survey"}, {fr: "Jamais interrogés", en: "Never asked"}]
+    lignes:
+      - [{fr: "Par courriel", en: "By e-mail"}, {fr: "sans adresse enregistrée", en: "no address on file"}]
+      - [{fr: "Sortie d'une salle de sport", en: "Gym exit"}, {fr: "ceux qui n'y vont jamais", en: "those who never go"}]
+      - [{fr: "Centre commercial, mardi 10 h", en: "Shopping centre, Tuesday 10 am"}, {fr: "ceux qui travaillent", en: "those at work"}]
+    a_lignes: {0: [2, 0.1], 1: [3, 0.1], 2: [3, 0.6]}
+    perso: lina-reflechie
+    bulle: {fr: "Mets sur pause !", en: "Pause the video!"}
+    a_bulle: [1, 0.5]
+    voix:
+      fr: ["À toi de jouer ! Dans chaque enquête, qui ne peut jamais être interrogé ?",
+           "Un sondage par courriel. Un questionnaire sur le sport, posé à la sortie d'une salle de sport. Un sondage fait un mardi à dix heures dans un centre commercial. Mets la vidéo sur pause.",
+           "Correction, par courriel, ceux qui n'ont pas d'adresse enregistrée.",
+           "À la sortie de la salle, ceux qui n'y vont jamais. Et au centre commercial le mardi matin, tous ceux qui sont au travail à cette heure-là."]
+      en: ["Your turn! In each survey, who can never be asked?",
+           "An e-mail survey. A questionnaire about sport, asked at the exit of a gym. A poll taken on a Tuesday at ten in the morning in a shopping centre. Pause the video.",
+           "Answer, by e-mail, people with no address on file.",
+           "At the gym exit, those who never go there. And at the shopping centre on Tuesday morning, everyone who is at work at that time."]
+
+  - type: tri
+    titre: {fr: "EXERCICE 2.2", en: "EXERCISE 2.2"}
+    sous_titre: {fr: "intermédiaire · aléatoire simple, convenance ou volontaires ?", en: "intermediate · simple random, convenience or volunteer?"}
+    cases: [{fr: "Aléatoire simple", en: "Simple random"}, {fr: "Convenance", en: "Convenience"}, {fr: "Volontaires", en: "Volunteers"}]
+    cartes:
+      - {texte: {fr: "300 contrats tirés par logiciel", en: "300 policies drawn by software"}, case: 0, a: [2, 0.2]}
+      - {texte: {fr: "Appels des auditeurs d'une radio", en: "Radio listeners calling in"}, case: 2, a: [3, 0.1]}
+      - {texte: {fr: "Clients d'une seule agence", en: "Customers of one agency"}, case: 1, a: [3, 0.6]}
+      - {texte: {fr: "« Notez-nous ! » dans une appli", en: "“Rate us!” in an app"}, case: 2, a: [3, 0.35]}
+    perso: lina-reflechie
+    bulle: {fr: "Mets sur pause !", en: "Pause the video!"}
+    a_bulle: [1, 0.5]
+    voix:
+      fr: ["À toi de jouer ! Aléatoire simple, convenance ou volontaires ?",
+           "Un logiciel tire trois cents numéros de contrats au sort dans le fichier complet. Une radio demande à ses auditeurs d'appeler pour donner leur avis. Un enquêteur interroge les clients d'une seule agence. Une application affiche « Notez-nous ». Mets la vidéo sur pause.",
+           "Correction, le tirage par logiciel dans le fichier complet est un échantillon aléatoire simple.",
+           "Les appels à la radio et les notes dans l'application viennent de volontaires. Les clients d'une seule agence forment un échantillon de convenance."]
+      en: ["Your turn! Simple random, convenience or volunteer?",
+           "Software draws three hundred policy numbers by lot from the full file. A radio station asks its listeners to call in with their opinion. A surveyor asks the customers of a single agency. An app shows “Rate us”. Pause the video.",
+           "Answer, the software draw from the full file is a simple random sample.",
+           "The radio calls and the app ratings come from volunteers. The customers of a single agency form a convenience sample."]
+
+  - type: exercice
+    sous_titre: {fr: "exercice 2.3 · type examen", en: "exercise 2.3 · exam style"}
+    pause: 10
+    enonce:
+      fr: "1 000 salariés, 30 % de cyclistes. Devant l'abri à vélos : (a) 120 sur 200 ; (b) 240 sur 400. (c) Au hasard : 28 sur 100. Biais ou hasard ?"
+      en: "1,000 employees, 30% cyclists. By the bike shed: (a) 120 of 200; (b) 240 of 400. (c) At random: 28 of 100. Bias or chance?"
+    lignes:
+      - {tex: {fr: '(a)\ \dfrac{120}{200}=60\,\%,\quad 60-30=30\ \mathrm{points}', en: '(a)\ \dfrac{120}{200}=60\%,\quad 60-30=30\ \mathrm{points}'}, a: [3, 0.1]}
+      - {tex: {fr: '(b)\ \dfrac{240}{400}=60\,\%\ :\ \mathrm{m\hat eme\ biais}', en: '(b)\ \dfrac{240}{400}=60\%:\ \mathrm{same\ bias}'}, a: [4, 0.1]}
+      - {tex: {fr: '(c)\ \dfrac{28}{100}=28\,\%,\quad 28-30=-2\ \mathrm{points}', en: '(c)\ \dfrac{28}{100}=28\%,\quad 28-30=-2\ \mathrm{points}'}, a: [5, 0.1]}
+    resultat: {tex: {fr: '\mathrm{(c)\ :\ le\ hasard}', en: '\mathrm{(c):\ chance}'}, a: [5, 0.7]}
+    voix:
+      fr: ["Exercice de type examen, une entreprise fictive compte mille salariés, dont trois cents viennent à vélo, soit trente pour cent.",
+           "Un enquêteur se poste à huit heures devant l'abri à vélos et devant le parking. Il interroge deux cents salariés, dont cent vingt cyclistes.",
+           "Calcule son estimation et son biais. Que se passe-t-il avec la même méthode et quatre cents salariés, dont deux cent quarante cyclistes ? Enfin, un tirage au sort de cent salariés donne vingt-huit cyclistes : biais ou hasard ? Mets la vidéo sur pause.",
+           "Correction, cent vingt sur deux cents, cela fait soixante pour cent. Le biais vaut soixante moins trente, soit trente points.",
+           "Avec quatre cents salariés, deux cent quarante sur quatre cents donne encore soixante pour cent. Le biais n'a pas bougé, car l'abri à vélos attire les cyclistes.",
+           "Le tirage au sort donne vingt-huit pour cent, deux points de moins que la vérité. C'est le hasard : refait plusieurs fois, ce tirage viserait juste en moyenne."]
+      en: ["Exam-style exercise, a fictional company has one thousand employees, three hundred of whom cycle to work, which is thirty percent.",
+           "A surveyor stands at eight in the morning by the bike shed and by the car park. He asks two hundred employees, one hundred and twenty of them cyclists.",
+           "Find his estimate and its bias. What happens with the same method and four hundred employees, two hundred and forty of them cyclists? Finally, a random draw of one hundred employees gives twenty-eight cyclists: bias or chance? Pause the video.",
+           "Answer, one hundred and twenty over two hundred makes sixty percent. The bias is sixty minus thirty, which is thirty points.",
+           "With four hundred employees, two hundred and forty over four hundred still gives sixty percent. The bias has not moved, because the bike shed attracts cyclists.",
+           "The random draw gives twenty-eight percent, two points below the truth. That is chance: repeated many times, this draw would hit the mark on average."]
+
+  # ------------------------------------------------------------------ synthèse et clôture
+  - type: qcm
+    sous_titre: {fr: "exercice de synthèse · style des examens nord-américains", en: "summary exercise · North American exam style"}
+    enonce:
+      fr: "Actu-Basics Assurance (fictive) publie un formulaire de satisfaction sur son site. 3 000 de ses 50 000 clients le remplissent (6 %) ; 85 % se disent satisfaits. Quelle affirmation est correcte ?"
+      en: "Actu-Basics Insurance (fictional) posts a satisfaction form on its website. 3,000 of its 50,000 customers fill it in (6%); 85% say they are satisfied. Which statement is correct?"
+    choix:
+      - {fr: "Avec 3 000 réponses, 85 % est fiable.", en: "With 3,000 answers, 85% is reliable."}
+      - {fr: "Tous pouvaient répondre : c'est un échantillon aléatoire simple.", en: "Everyone could answer: it is a simple random sample."}
+      - {fr: "Les répondants se sont choisis : biais possible, que plus de réponses ne corrige pas.", en: "Respondents chose themselves: possible bias, which more answers will not fix."}
+      - {fr: "Le biais vaut 85 − 6 = 79 points.", en: "The bias is 85 − 6 = 79 points."}
+      - {fr: "Laisser le formulaire deux fois plus longtemps supprime le biais.", en: "Keeping the form open twice as long removes the bias."}
+    bonne: 2
+    pause: 10
+    voix:
+      fr: ["Exercice de synthèse, au style des examens nord-américains. Notre assureur fictif publie un formulaire de satisfaction sur son site. Trois mille de ses cinquante mille clients le remplissent, soit six pour cent, et quatre-vingt-cinq pour cent se disent satisfaits. Quelle affirmation est correcte ? Mets la vidéo sur pause.",
+           "A est fausse, car la taille ne dit rien de la méthode. B est fausse, car pouvoir répondre n'est pas être tiré au sort.",
+           "D est fausse : le biais se mesure contre la vraie satisfaction, que personne ne connaît ici, et non contre le taux de réponse.",
+           "E est fausse, car plus de temps donne plus de volontaires, avec le même biais. La bonne réponse est C."]
+      en: ["Summary exercise, in the style of North American exams. Our fictional insurer posts a satisfaction form on its website. Three thousand of its fifty thousand customers fill it in, which is six percent, and eighty-five percent say they are satisfied. Which statement is correct? Pause the video.",
+           "A is false, because size says nothing about the method. B is false, because being able to answer is not being drawn by lot.",
+           "D is false: bias is measured against the true satisfaction, which nobody knows here, not against the response rate.",
+           "E is false, because more time brings more volunteers, with the same bias. The right answer is C."]
+    barrer: [{choix: 0, a: [1, 0.2]}, {choix: 1, a: [1, 0.6]}, {choix: 3, a: [2, 0.3]}, {choix: 4, a: [3, 0.2]}]
+    a_bonne: [3, 0.7]
+
+  - type: tableau-pieges
+    lignes:
+      - {methode: {fr: "Ventes des magasins", en: "Shop sales"}, valeur: 120, affiche: {fr: "120 % ?", en: "120%?"}, a: [-1, 0.4]}
+      - {methode: {fr: "Agence, 100 clients", en: "Agency, 100 customers"}, valeur: 47.5, a: [-1, 0.6]}
+      - {methode: {fr: "Agence, 1 000 clients", en: "Agency, 1,000 customers"}, valeur: 47.5, a: [-1, 0.8]}
+      - {methode: {fr: "Volontaires du site, 500", en: "Website volunteers, 500"}, valeur: 60, a: [-1, 1.0]}
+      - {methode: {fr: "Tirage au sort, 400", en: "Random draw, 400"}, valeur: 39.5, a: [-1, 1.2]}
+    vraie: {valeur: 40, a: [0, 0.5]}
+    perso: john-joie
+    voix:
+      fr: ["John ouvre enfin l'enveloppe. La vraie part est de quarante pour cent.",
+           "Les ventes donnaient un chiffre impossible. L'agence se trompait de sept virgule cinq points, et dix fois plus de clients n'y changeaient rien.",
+           "Les volontaires se trompaient de vingt points. Le plus petit échantillon, quatre cents clients tirés au sort, ne se trompait que d'un demi-point."]
+      en: ["John finally opens the envelope. The true share is forty percent.",
+           "The sales gave an impossible number. The agency was off by seven point five points, and ten times more customers changed nothing.",
+           "The volunteers were off by twenty points. The smallest sample, four hundred customers drawn by lot, was off by only half a point."]
+
+  - type: scene
+    titre: {fr: "RÉSUMÉ", en: "SUMMARY"}
+    x_liste: 560
+    liste:
+      - {texte: {fr: "4 sources : recensement, sondage, administratif, transaction, chacune avec son point faible", en: "4 sources: census, survey, administrative, transaction, each with its weak spot"}, a: [0, 0.1]}
+      - {texte: {fr: "Une transaction compte des actes, pas des personnes", en: "A transaction counts acts, not people"}, a: [1, 0.1]}
+      - {texte: {fr: "Aléatoire simple : même chance pour chaque groupe · convenance, volontaires : biais possible", en: "Simple random: same chance for every group · convenience, volunteers: possible bias"}, a: [2, 0.1]}
+      - {texte: {fr: "Biais = moyenne des estimations − vraie valeur ; la taille ne le corrige pas", en: "Bias = average estimate − true value; size does not fix it"}, a: [3, 0.1]}
+    persos: [{nom: cubo-victoire, x: 280, hauteur: 360}]
+    voix:
+      fr: ["Résumé, un chiffre vient d'un recensement, d'une enquête, d'un fichier administratif ou de transactions, et chaque source a son point faible.",
+           "Une transaction compte des achats ou des trajets, pas des personnes.",
+           "Un échantillon aléatoire simple donne la même chance à chaque groupe. Les échantillons de convenance et de volontaires peuvent cacher un biais de sélection.",
+           "Et la taille réduit le hasard, mais ne corrige jamais un biais."]
+      en: ["Summary, a number comes from a census, a survey, an administrative file or transactions, and each source has its weak spot.",
+           "A transaction counts purchases or trips, not people.",
+           "A simple random sample gives the same chance to every group. Convenience and volunteer samples can hide a selection bias.",
+           "And size reduces chance, but never fixes a bias."]
+
+  - type: retenir
+    formule: {fr: '\mathrm{biais}=\mathrm{moyenne\ des\ estimations}-\mathrm{vraie\ valeur}', en: '\mathrm{bias}=\mathrm{average\ estimate}-\mathrm{true\ value}'}
+    phrase: {fr: "Un grand échantillon mal choisi reste mal choisi.", en: "A big sample badly chosen stays badly chosen."}
+    bulle: {fr: "Ta réponse en commentaire !", en: "Your answer in the comments!"}
+    voix:
+      fr: ["À retenir, la taille réduit le hasard, jamais le biais. On juge d'abord la façon de choisir l'échantillon.",
+           "Et toi, voici ta question. Raconte-moi un sondage que tu as vu passer : comment ses répondants avaient-ils été choisis ? Réponds en commentaire ! Si cet épisode t'a aidé, clique sur j'aime, partage la vidéo et abonne-toi pour suivre le parcours statistique."]
+      en: ["Key takeaway, size reduces chance, never bias. Always judge first how the sample was chosen.",
+           "Now here is your question. Tell me about a poll you have come across: how were its respondents chosen? Answer in the comments! If this episode helped you, like the video, share it and subscribe to follow the statistics path."]
+
+verifier:
+  - {expression: "10000 * 5", attendu: 50000, libelle: "Ex. 1.1 : recensement, 10 000 appels à 5 €"}
+  - {expression: "400 * 5", attendu: 2000, libelle: "Ex. 1.1 : sondage, 400 appels à 5 €"}
+  - {expression: "2000 / 50000", attendu: 0.04, libelle: "Ex. 1.1 : 4 % du coût"}
+  - {expression: "12000 / 10000", attendu: 1.2, libelle: "Ex. 1.2 : détecteurs vendus par client"}
+  - {expression: "90 * 0.5", attendu: 45, libelle: "Ex. 2.1 : ville"}
+  - {expression: "10 * 0.25", attendu: 2.5, libelle: "Ex. 2.1 : campagne"}
+  - {expression: "(45 + 2.5) / 100", attendu: 0.475, libelle: "Ex. 2.1 : estimation de l'agence"}
+  - {expression: "(900 * 0.5 + 100 * 0.25) / 1000", attendu: 0.475, libelle: "Agence, 1 000 clients"}
+  - {expression: "(6000 * 0.5 + 4000 * 0.25) / 10000", attendu: 0.4, libelle: "Vraie part (portefeuille fictif)"}
+  - {expression: "(100 + 50 + 50 + 50 + 50 + 0) / 6", attendu: 50, libelle: "Démonstration : moyenne des 6 paires"}
+  - {expression: "round((100 + 50 + 50) / 3, 1)", attendu: 66.7, libelle: "Démonstration : moyenne sans D"}
+  - {expression: "round(200 / 3 - 50, 1)", attendu: 16.7, libelle: "Démonstration : biais"}
+  - {expression: "158 / 400", attendu: 0.395, libelle: "Ex. 2.2 : tirage 1"}
+  - {expression: "164 / 400", attendu: 0.41, libelle: "Ex. 2.2 : tirage 2"}
+  - {expression: "161 / 400", attendu: 0.4025, libelle: "Ex. 2.2 : tirage 3"}
+  - {expression: "300 / 500", attendu: 0.6, libelle: "Ex. 2.3 : volontaires"}
+  - {expression: "120 / 200", attendu: 0.6, libelle: "Exercice 2.3 (a) : estimation"}
+  - {expression: "60 - 30", attendu: 30, libelle: "Exercice 2.3 (a) : biais"}
+  - {expression: "240 / 400", attendu: 0.6, libelle: "Exercice 2.3 (b)"}
+  - {expression: "28 / 100 * 100 - 30", attendu: -2, libelle: "Exercice 2.3 (c) : écart du tirage"}
+  - {expression: "3000 / 50000", attendu: 0.06, libelle: "Synthèse : taux de réponse"}
+  - {expression: "47.5 - 40", attendu: 7.5, libelle: "Tableau final : écart de l'agence"}
+  - {expression: "60 - 40", attendu: 20, libelle: "Tableau final : écart des volontaires"}
+  - {expression: "39.5 - 40", attendu: -0.5, libelle: "Tableau final : écart du tirage au sort"}

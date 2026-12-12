@@ -21,7 +21,7 @@ Actu-Basics Assurance, une entreprise fictive, veut savoir quelle part de ses 10
 Chaque méthode que Lina essaie donne une estimation, inscrite au « tableau des pièges ». À la fin, John ouvre l'enveloppe : l'élève voit l'erreur de chaque méthode, mesurée contre la vérité.
 
 - **Public** : niveau baccalauréat, jusqu'aux bases des examens nord-américains.
-- **Prérequis** : la vidéo 1, « D'où vient un chiffre ? Données, populations et variables » (population, unité, échantillon, variable, taux de sondage, population cible et couverte). Du lycée : proportion, pourcentage, moyenne.
+- **Prérequis** : la vidéo 1, « Décrire une étude : population, échantillon, variables et échelles de mesure » (population, unité, échantillon, variable, taux de sondage, population cible et couverte). Du lycée : proportion, pourcentage, moyenne.
 - **Aucune probabilité formelle.** Le tirage au sort est défini par « chaque groupe de n clients a la même chance d'être choisi ». La démonstration liste les 6 échantillons possibles un par un.
 - **Durée visée** : environ 15 minutes, 2 chapitres, 27 pages.
 - **Personnages** : Lina, Cubo, John. Entreprise fictive : **Actu-Basics Assurance** (FR), **Actu-Basics Insurance** (EN), toujours annoncée comme fictive.
@@ -461,16 +461,15 @@ La vraie valeur, 40 %, tombe comme un trait vertical. Le tableau se lit d'un cou
 
 Objets nouveaux, sans chiffre ni texte sur l'image. Les nombres restent dessinés par le moteur.
 
-1. **Détecteur de fumée** rond, fixé au plafond (pages 1, 7).
-2. **Grande enveloppe scellée** à la cire (pages 1, 25).
-3. **Cible de fléchettes** vue de face, sans fléchettes (pages 14, 16) ; les fléchettes sont placées par le moteur.
-4. **Une fléchette** seule, vue de profil (pages 14, 16).
-5. **Abri à vélos** avec trois vélos garés (page 22).
+1. **Détecteur de fumée** rond, fixé au plafond (page 1).
+2. **Grande enveloppe scellée** à la cire (page 1).
+
+La cible et les fléchettes sont dessinées par le moteur, comme les nombres. L’abri à vélos n’est plus illustré : l’exercice type examen tient dans son énoncé.
 
 Prompt prêt à coller (une image par objet, format carré) :
 
 ```text
-Dans le style exact de la fiche de référence Lina et Cubo (jointe) : [un détecteur de fumée rond fixé au plafond, vu de trois quarts | une grande enveloppe fermée par un cachet de cire, vue de face | une cible de fléchettes vue de face, sans aucune fléchette | une fléchette seule, vue de profil | un abri à vélos avec trois vélos garés].
+Dans le style exact de la fiche de référence Lina et Cubo (jointe) : [un détecteur de fumée rond fixé au plafond, vu de trois quarts | une grande enveloppe fermée par un cachet de cire, vue de face].
 Fond blanc cassé parfaitement uni #F5F3EE, aucun texte, aucun logo, trait d'encre net, couleurs plates, une ombre douce.
 Palette : bleu nuit #0B1526, bleu #3E7CB1, jaune #F2B134, orange #E66000. Format carré 1024 x 1024.
 ```
