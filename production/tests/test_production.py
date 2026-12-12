@@ -2458,3 +2458,21 @@ def test_arbre_de_probabilites():
                 for k in range(int(fin * 4) + 1):
                     r.dessiner(s, 0, 1, k / 4)
                 r.dessiner(s, 0, 1, None)
+
+
+def test_debit_de_la_voix_ralentit_sans_resynthese(tmp_path):
+    """DEC-058: the voice rate from tts.yaml slows every provider after synthesis, from the raw cached audio."""
+    import subprocess as sp
+    from lmec import tts as T
+    wav = tmp_path / "a.wav"
+    sp.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i", "sine=frequency=440:duration=2",
+            "-ac", "1", "-ar", "48000", str(wav)], check=True)
+    T.ralentir(wav, 0.9)
+    assert abs(T.duree_wav(wav) - 2 / 0.9) < 0.05
+    with pytest.raises(T.ErreurTTS):
+        T.ralentir(wav, 0.3)
+    cfg = {"debit": {"fr": 0.9, "en": 0.8}, "voix": {}}
+    assert T.creer_fournisseur("kokoro", cfg, "en").debit == 0.8
+    assert T.creer_fournisseur("test", cfg, "fr").debit == 1.0
+    conf = yaml.safe_load((RACINE / "production/tts.yaml").read_text(encoding="utf-8"))
+    assert 0.5 <= conf["debit"]["fr"] < 1 and 0.5 <= conf["debit"]["en"] < 1

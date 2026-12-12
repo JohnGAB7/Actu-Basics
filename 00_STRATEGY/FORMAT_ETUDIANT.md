@@ -56,6 +56,8 @@ Avant de construire une vidéo, lister les images dont elle a besoin (objets, d�
 - Les chapitres, au format ci-dessus, avec des animations (règle du 29/11).
 - **Exercice de synthèse** de type examen, qui mélange les chapitres.
 - **Résumé** juste avant la clôture (règle du 29/11).
+- **Exercices : énoncé complet d'abord** (DEC-058). Tout l'énoncé est à l'écran avant la pause (pour un tableau : toutes les lignes, colonnes de réponse vides) ; la correction ne remplit ensuite que la partie manquante, sur laquelle porte l'exercice. Un apprenant qui a décroché retrouve toujours la question. Moteur manga : champs `reponses` et `a_reponses` du type `tableau`.
+- **Débit de la voix posé** (DEC-058) : la voix ne doit jamais paraître pressée. Réglage `debit` de `production/tts.yaml` (0,9 par défaut, en français et en anglais), appliqué à toutes les voix après la synthèse.
 - Clôture : question au public, appel à liker, commenter, partager et s'abonner (règle du 01/12), au tutoiement en français (règle du 02/12).
 - **Orientation et mot de fin** (DEC-057), en dernier : le titre de la vidéo suivante et ce qu'elle apporte, puis un mot de fin (« Merci de m'avoir suivi, et à très bientôt ! », EN « Thank you for watching, and see you very soon! »). Pour la dernière vidéo d'un parcours : le parcours qui suit.
 
