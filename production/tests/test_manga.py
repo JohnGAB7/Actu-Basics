@@ -231,3 +231,31 @@ def test_retenir_avec_suite_demande_une_troisieme_replique_et_montre_la_video_su
     d["voix"] = {k: v[:2] for k, v in d["voix"].items()}
     with pytest.raises(pages.PageInvalide):
         pages.construire(d, "fr")
+
+
+FICHE_STAT_02 = RACINE / "contenus/fiches/2026-12-manga-stat-02-sources-echantillons-biais.yaml"
+
+
+def test_types_echantillons_construits_dans_les_deux_langues():
+    """Trap board, all-samples demonstration and target (statistics path, video 2)."""
+    toutes = yaml.safe_load(FICHE_STAT_02.read_text(encoding="utf-8"))["pages"]
+    vus = set()
+    for page in toutes:
+        if page["type"] not in {"tableau-pieges", "echantillons", "cible"}:
+            continue
+        plans = [pages.construire(page, lg) for lg in ("fr", "en")]
+        assert len(plans[0].repliques) == len(plans[1].repliques)
+        for p in plans:
+            p.caler([1.0] * len(p.repliques))
+            assert Rendu([p]).image(p, p.duree - 0.2).size == (1920, 1080)
+        vus.add(page["type"])
+    assert vus == {"tableau-pieges", "echantillons", "cible"}
+
+
+def test_echantillons_calcule_la_moyenne_et_le_biais():
+    from lmec.manga.pages_echantillons import _ecart, _pourcent
+    assert _pourcent(47.5, "fr") == "47,5 %" and _pourcent(20, "en", 0) == "20%"
+    assert _ecart(7.5, "fr") == "+ 7,5" and _ecart(-0.5, "en") == "−0.5"
+    with pytest.raises(pages.PageInvalide):
+        pages.construire({"type": "echantillons", "unites": [{"nom": "A"}], "taille": 1,
+                          "voix": {"fr": ["Une phrase de test ici."], "en": ["One test sentence here."]}}, "fr")

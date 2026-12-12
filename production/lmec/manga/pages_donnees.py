@@ -712,3 +712,8 @@ def page_barres(d: dict, lg: str) -> Plan:
 
 
 TYPES_DONNEES["barres"] = page_barres
+
+
+from .pages_echantillons import TYPES_ECHANTILLONS  # noqa: E402  (sampling pages, statistics path video 2)
+
+TYPES_DONNEES.update(TYPES_ECHANTILLONS)

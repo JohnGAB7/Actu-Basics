@@ -1,0 +1,868 @@
+# Épisode manga « Probabilités totales et formule de Bayes » (DEC-038 : référence consolidée). BROUILLON, non validé par JG.
+# Base : storyboard de 14 pages (docs/storyboards/2026-12-probabilites-totales-bayes/), complété par
+#   - PR #79 (A2.01, chapitre 2) : l'accroche du fumeur (part réelle Sciensano), l'exemple à 0,306, l'erreur « oublier un chemin » ;
+#   - PR #81 : l'erreur « moyenne simple au lieu de moyenne pondérée » ;
+#   - corrections de la revue : notations sans collision (les usages ne s'appellent plus P, L, T ; S = sinistre),
+#     distracteurs du QCM tirés des erreurs réelles, démonstration de Bayes, résumé, clôture au tutoiement.
+# Généré par un script de travail ; chaque nombre affiché est recalculé dans « verifier ».
+id: 2026-12-manga-probabilites-totales-bayes
+type_fiche: manga
+langues:
+- fr
+- en
+competence:
+  fr: Calculer une probabilité totale et remonter à une cause avec la formule de Bayes
+  en: Compute a total probability and work back to a cause with Bayes' theorem
+validation:
+  statut: brouillon
+editions:
+  fr:
+    titre: 'Probabilités totales et formule de Bayes : cours, exemples et exercices type examen | Lina et Cubo'
+    miniature: 12,8 % DE FUMEURS, 30 % DES DÉCÈS ?
+    description: 'Un décès est déclaré chez Actu-Basics Assurance, un assureur fictif : était-ce un fumeur ? Partition, formule des probabilités totales
+      et formule de Bayes, avec définitions formelles et démonstrations, quatre exemples résolus pas à pas, trois erreurs fréquentes et trois exercices
+      corrigés jusqu''au type examen P de la Society of Actuaries. Part des fumeurs : Sciensano, enquête de santé 2023-2024 ; tous les autres taux sont
+      fictifs.'
+    hashtags:
+    - '#probabilités'
+    - '#bayes'
+    - '#actuariat'
+    - '#examenP'
+    - '#manga'
+  en:
+    titre: 'Total probability and Bayes'' theorem: lesson, examples and exam-style exercises | Lina and Cubo'
+    miniature: 12.8% SMOKERS, 30% OF DEATHS?
+    description: 'A death is reported at Actu-Basics Insurance, a fictional insurer: was it a smoker? Partitions, the law of total probability and Bayes''
+      theorem, with formal definitions and proofs, four step-by-step worked examples, three common mistakes and three solved exercises up to Society of
+      Actuaries Exam P style. Share of smokers: Sciensano health survey 2023-2024; every other rate is made up.'
+    hashtags:
+    - '#probability'
+    - '#bayes'
+    - '#actuarial'
+    - '#examP'
+    - '#manga'
+sources:
+- nom:
+    fr: Sciensano, Enquête de santé 2023-2024, « Consommation de tabac » (infographie)
+    en: Sciensano, Health Interview Survey 2023-2024, “Tobacco use” (infographic)
+  url: https://www.sciensano.be/sites/default/files/infographic_ta_fr.pdf
+pages:
+- type: calcul
+  titre:
+    fr: LA QUESTION
+    en: THE QUESTION
+  sous_titre:
+    fr: Actu-Basics Assurance, assureur fictif
+    en: Actu-Basics Insurance, a fictional insurer
+  cartouche:
+    fr: Un assuré vient de décéder. Était-il fumeur ?
+    en: A policyholder has just died. Was it a smoker?
+  voix:
+    fr:
+    - Chez Actu-Basics Assurance, un assureur fictif, un décès vient d'être déclaré. Était-ce un fumeur ?
+    - En Belgique, douze virgule huit pour cent des adultes fument chaque jour, selon l'enquête de santé de Sciensano.
+    - Dans notre exemple fictif, un fumeur décède dans l'année avec une probabilité de trois pour mille, un non-fumeur avec une probabilité d'un pour mille.
+    - Alors, sachant le décès, quelle est la probabilité que ce soit un fumeur ? Garde ta réponse en tête, on la calcule ensemble.
+    en:
+    - At Actu-Basics Insurance, a fictional insurer, a death has just been reported. Was it a smoker?
+    - In Belgium, twelve point eight percent of adults smoke every day, according to the Sciensano health survey.
+    - In our made-up example, a smoker dies within the year with probability three in a thousand, a non-smoker with probability one in a thousand.
+    - So, given the death, what is the probability that it was a smoker? Keep your guess in mind, we will compute it together.
+  lignes:
+  - tex:
+      fr: P(F)=0{,}128
+      en: P(F)=0.128
+    a:
+    - 1
+    - 0.3
+  - tex:
+      fr: P(D\mid F)=0{,}003,\quad P(D\mid \bar F)=0{,}001
+      en: P(D\mid F)=0.003,\quad P(D\mid \bar F)=0.001
+    a:
+    - 2
+    - 0.3
+    largeur: 1200
+  resultat:
+    tex: P(F\mid D)=\ ?
+    x: 640
+    y: 880
+  onomatopee:
+    fr: ' '
+    en: ' '
+  verification:
+    bulle:
+      fr: 12,8 % ? Plus ?
+      en: 12.8%? More?
+- type: definition
+  titre:
+    fr: DÉFINITION
+    en: DEFINITION
+  sous_titre:
+    fr: partition
+    en: partition
+  hypotheses:
+    fr: Des groupes B1, …, Bn de probabilités non nulles, sans chevauchement, qui couvrent tout l'univers.
+    en: Groups B1, …, Bn with nonzero probabilities, that do not overlap and cover the whole universe.
+  formule: B_i\cap B_j=\varnothing\ (i\neq j),\qquad B_1\cup\cdots\cup B_n=\Omega
+  lecture:
+    fr: Chaque issue est dans un groupe, et un seul.
+    en: Each outcome lies in one group, and only one.
+  bulle:
+    fr: Comme des cases !
+    en: Like boxes!
+  voix:
+    fr:
+    - Définition. On appelle partition de l'univers des groupes B un à B n, chacun de probabilité non nulle.
+    - Ils sont deux à deux incompatibles, et leur réunion est l'univers tout entier. Chaque issue tombe dans un groupe, et un seul.
+    en:
+    - Definition. A partition of the universe is a set of groups B one to B n, each with a nonzero probability.
+    - They are pairwise disjoint, and together they make up the whole universe. Each outcome falls in one group, and only one.
+- type: definition
+  titre:
+    fr: DÉFINITION
+    en: DEFINITION
+  sous_titre:
+    fr: law of total probability
+    en: law of total probability
+  hypotheses:
+    fr: Soit B1, …, Bn une partition et A un événement.
+    en: Let B1, …, Bn be a partition and A an event.
+  formule: P(A)=\sum_{i=1}^{n}P(A\mid B_i)\,P(B_i)
+  lecture:
+    fr: Le risque de chaque groupe, pondéré par le poids du groupe.
+    en: Each group's risk, weighted by the size of the group.
+  bulle:
+    fr: Une moyenne pondérée !
+    en: A weighted average!
+  voix:
+    fr:
+    - Formule des probabilités totales. Soit B un à B n une partition, et A un événement quelconque.
+    - La probabilité de A est la somme, sur tous les groupes, de la probabilité de A sachant le groupe, multipliée par la probabilité du groupe.
+    en:
+    - The law of total probability. Let B one to B n be a partition, and A any event.
+    - The probability of A is the sum, over all groups, of the probability of A given the group, times the probability of the group.
+- type: calcul
+  titre:
+    fr: DÉMONSTRATION
+    en: PROOF
+  sous_titre:
+    fr: probabilités totales
+    en: total probability
+  voix:
+    fr:
+    - 'Démontrons-la. Comme les groupes couvrent tout l''univers, A se découpe en morceaux : A inter B un, jusqu''à A inter B n.'
+    - Ces morceaux ne se chevauchent pas. On peut donc additionner leurs probabilités.
+    - Par définition de la probabilité conditionnelle, chaque morceau vaut la probabilité de A sachant B i, fois la probabilité de B i.
+    - On remplace, et on obtient exactement la formule des probabilités totales.
+    en:
+    - 'Let''s prove it. Since the groups cover the whole universe, A splits into pieces: A and B one, up to A and B n.'
+    - These pieces do not overlap. So we can add their probabilities.
+    - By the definition of conditional probability, each piece equals the probability of A given B i, times the probability of B i.
+    - Substituting gives exactly the law of total probability.
+  lignes:
+  - tex: A=(A\cap B_1)\cup\cdots\cup(A\cap B_n)
+    a:
+    - 0
+    - 0.4
+    largeur: 1200
+  - tex: P(A)=P(A\cap B_1)+\cdots+P(A\cap B_n)
+    a:
+    - 1
+    - 0.2
+    largeur: 1200
+  - tex: P(A\cap B_i)=P(A\mid B_i)\,P(B_i)
+    a:
+    - 2
+    - 0.3
+    largeur: 1100
+  resultat:
+    tex: P(A)=\sum_i P(A\mid B_i)\,P(B_i)
+    a:
+    - 3
+    - 0.3
+    x: 1000
+    y: 900
+  onomatopee:
+    fr: ' '
+    en: ' '
+- type: calcul
+  titre:
+    fr: EXEMPLE 1
+    en: EXAMPLE 1
+  sous_titre:
+    fr: le risque global
+    en: the overall risk
+  cartouche:
+    fr: 'Usage : personnel 40 %, livraison 35 %, passagers 25 %.
+
+      Sinistre dans l''année : 5 %, 8 %, 12 %.'
+    en: 'Use: personal 40%, delivery 35%, passengers 25%.
+
+      Claim within the year: 5%, 8%, 12%.'
+  voix:
+    fr:
+    - 'Premier exemple. Les clients auto d''Actu-Basics Assurance roulent pour un usage personnel, pour des livraisons ou pour transporter des passagers
+      : quarante, trente-cinq et vingt-cinq pour cent. Leur probabilité de sinistre dans l''année vaut cinq, huit et douze pour cent.'
+    - 'Usage personnel : zéro virgule zéro cinq fois zéro virgule quatre, cela fait zéro virgule zéro deux.'
+    - 'Livraison : zéro virgule zéro huit fois zéro virgule trente-cinq, cela fait zéro virgule zéro vingt-huit.'
+    - 'Passagers : zéro virgule douze fois zéro virgule vingt-cinq, cela fait zéro virgule zéro trois.'
+    - 'On additionne : zéro virgule zéro soixante-dix-huit. Le risque global vaut sept virgule huit pour cent, entre cinq et douze pour cent, comme toute
+      moyenne.'
+    en:
+    - 'First example. Actu-Basics Insurance car customers drive for personal use, for deliveries or to carry passengers: forty, thirty-five and twenty-five
+      percent. Their probability of a claim within the year is five, eight and twelve percent.'
+    - 'Personal use: zero point zero five times zero point four, that is zero point zero two.'
+    - 'Delivery: zero point zero eight times zero point three five, that is zero point zero two eight.'
+    - 'Passengers: zero point one two times zero point two five, that is zero point zero three.'
+    - 'Add them up: zero point zero seven eight. The overall risk is seven point eight percent, between five and twelve percent, like any average.'
+  lignes:
+  - tex:
+      fr: 0{,}05\times0{,}40=0{,}020
+      en: 0.05\times0.40=0.020
+    a:
+    - 1
+    - 0.2
+  - tex:
+      fr: 0{,}08\times0{,}35=0{,}028
+      en: 0.08\times0.35=0.028
+    a:
+    - 2
+    - 0.2
+  - tex:
+      fr: 0{,}12\times0{,}25=0{,}030
+      en: 0.12\times0.25=0.030
+    a:
+    - 3
+    - 0.2
+  - tex:
+      fr: P(S)=0{,}020+0{,}028+0{,}030
+      en: P(S)=0.020+0.028+0.030
+    a:
+    - 4
+    - 0.1
+    largeur: 820
+  resultat:
+    tex:
+      fr: =7{,}8\ \%
+      en: =0.078
+    a:
+    - 4
+    - 0.6
+  verification:
+    bulle:
+      fr: Entre 5 % et 12 % !
+      en: Between 5% and 12%!
+- type: erreur
+  titre:
+    fr: ERREUR FRÉQUENTE N° 1
+    en: 'COMMON MISTAKE #1'
+  bulle:
+    fr: 5 + 8 + 12 = 25 % ?
+    en: 5 + 8 + 12 = 25%?
+  faux:
+    fr: P(S)=5\ \%+8\ \%+12\ \%=25\ \%
+    en: P(S)=5\%+8\%+12\%=25\%
+  explication:
+    fr: \mathrm{chaque\ taux\ p\grave{e}se\ selon\ son\ groupe}
+    en: \mathrm{each\ rate\ is\ weighted\ by\ its\ group}
+  cartouche:
+    fr: 'La moyenne simple (8,33 %) est fausse aussi : les groupes n''ont pas la même taille.'
+    en: 'The plain average (8.33%) is wrong too: the groups are not the same size.'
+  correction:
+    fr: P(S)=0{,}05\times0{,}40+0{,}08\times0{,}35+0{,}12\times0{,}25=0{,}078
+    en: P(S)=0.05\times0.40+0.08\times0.35+0.12\times0.25=0.078
+  voix:
+    fr:
+    - 'Erreur fréquente : additionner les trois taux, ce qui donne vingt-cinq pour cent, ou faire leur moyenne simple, huit virgule trente-trois pour cent.'
+    - 'Faux ! Chaque taux ne concerne qu''une partie des clients. On le multiplie par le poids de son groupe, puis on additionne : sept virgule huit pour
+      cent.'
+    en:
+    - 'Common mistake: adding the three rates, which gives twenty-five percent, or taking their plain average, eight point three three percent.'
+    - 'Wrong! Each rate only applies to part of the customers. Multiply it by the size of its group, then add: seven point eight percent.'
+- type: definition
+  titre:
+    fr: DÉFINITION
+    en: DEFINITION
+  sous_titre:
+    fr: formule de Bayes
+    en: Bayes' theorem
+  hypotheses:
+    fr: Soit B1, …, Bn une partition et A un événement avec P(A) > 0.
+    en: Let B1, …, Bn be a partition and A an event with P(A) > 0.
+  formule: P(B_j\mid A)=\dfrac{P(A\mid B_j)\,P(B_j)}{\sum_{i}P(A\mid B_i)\,P(B_i)}
+  lecture:
+    fr: Le chemin cherché, divisé par le total de tous les chemins.
+    en: The path we want, divided by the total of all paths.
+  bulle:
+    fr: On remonte à la cause !
+    en: Back to the cause!
+  voix:
+    fr:
+    - Formule de Bayes. Avec la même partition, soit A un événement de probabilité non nulle.
+    - La probabilité du groupe B j sachant A est la probabilité de A sachant B j, fois la probabilité de B j, divisée par la probabilité totale de A.
+    en:
+    - Bayes' theorem. With the same partition, let A be an event with a nonzero probability.
+    - The probability of group B j given A is the probability of A given B j, times the probability of B j, divided by the total probability of A.
+- type: calcul
+  titre:
+    fr: DÉMONSTRATION
+    en: PROOF
+  sous_titre:
+    fr: formule de Bayes
+    en: Bayes' theorem
+  voix:
+    fr:
+    - 'Démonstration. On part de la définition : la probabilité de B j sachant A est la probabilité de B j inter A, divisée par la probabilité de A.'
+    - Au numérateur, l'intersection vaut la probabilité de A sachant B j, fois la probabilité de B j.
+    - Au dénominateur, on remplace la probabilité de A par la formule des probabilités totales. C'est la formule de Bayes.
+    en:
+    - 'Proof. Start from the definition: the probability of B j given A is the probability of B j and A, divided by the probability of A.'
+    - In the numerator, the intersection equals the probability of A given B j, times the probability of B j.
+    - In the denominator, replace the probability of A with the law of total probability. That is Bayes' theorem.
+  lignes:
+  - tex: P(B_j\mid A)=\dfrac{P(B_j\cap A)}{P(A)}
+    a:
+    - 0
+    - 0.4
+    largeur: 1100
+  - tex: P(B_j\cap A)=P(A\mid B_j)\,P(B_j)
+    a:
+    - 1
+    - 0.3
+    largeur: 1100
+  - tex: P(A)=\sum_i P(A\mid B_i)\,P(B_i)
+    a:
+    - 2
+    - 0.3
+    largeur: 1100
+  resultat:
+    tex: \Rightarrow\ \mathrm{Bayes}
+    a:
+    - 2
+    - 0.85
+  onomatopee:
+    fr: ' '
+    en: ' '
+- type: calcul
+  titre:
+    fr: EXEMPLE 2
+    en: EXAMPLE 2
+  sous_titre:
+    fr: remonter au groupe
+    en: back to the group
+  cartouche:
+    fr: Un sinistre est déclaré. Probabilité que le véhicule transporte des passagers ?
+    en: A claim is filed. Probability that the vehicle carries passengers?
+  voix:
+    fr:
+    - Deuxième exemple, même portefeuille. Un sinistre vient d'être déclaré. Quelle est la probabilité que le véhicule serve à transporter des passagers
+      ?
+    - Le chemin passagers puis sinistre vaut zéro virgule douze fois zéro virgule vingt-cinq, soit zéro virgule zéro trois.
+    - Le total de tous les chemins, calculé à l'exemple un, vaut zéro virgule zéro soixante-dix-huit.
+    - Zéro virgule zéro trois divisé par zéro virgule zéro soixante-dix-huit, c'est cinq treizièmes, environ trente-huit virgule cinq pour cent.
+    - Les passagers font vingt-cinq pour cent des clients, mais trente-huit virgule cinq pour cent des sinistres.
+    en:
+    - Second example, same portfolio. A claim has just been filed. What is the probability that the vehicle is used to carry passengers?
+    - The path passengers then claim is zero point one two times zero point two five, which is zero point zero three.
+    - The total of all paths, found in example one, is zero point zero seven eight.
+    - Zero point zero three divided by zero point zero seven eight is five thirteenths, about thirty-eight point five percent.
+    - Passengers make up twenty-five percent of customers, but thirty-eight point five percent of claims.
+  lignes:
+  - tex:
+      fr: P(T\cap S)=0{,}12\times0{,}25=0{,}030
+      en: P(T\cap S)=0.12\times0.25=0.030
+    a:
+    - 1
+    - 0.2
+    largeur: 1100
+  - tex:
+      fr: P(S)=0{,}078
+      en: P(S)=0.078
+    a:
+    - 2
+    - 0.2
+  - tex:
+      fr: P(T\mid S)=\dfrac{0{,}030}{0{,}078}=\dfrac{5}{13}
+      en: P(T\mid S)=\dfrac{0.030}{0.078}=\dfrac{5}{13}
+    a:
+    - 3
+    - 0.1
+    largeur: 1000
+  resultat:
+    tex:
+      fr: \approx38{,}5\ \%
+      en: \approx0.385
+  verification:
+    bulle:
+      fr: 25 % devient 38,5 % !
+      en: 25% becomes 38.5%!
+- type: calcul
+  titre:
+    fr: EXEMPLE 3
+    en: EXAMPLE 3
+  sous_titre:
+    fr: la réponse à la question
+    en: the answer to the question
+  cartouche:
+    fr: 'F : fumeur (12,8 %).  D : décès dans l''année.'
+    en: 'F: smoker (12.8%).  D: death within the year.'
+  voix:
+    fr:
+    - Revenons à notre question de départ, le fumeur.
+    - 'Chemin fumeur puis décès : zéro virgule cent vingt-huit fois zéro virgule zéro zéro trois, soit zéro virgule zéro zéro zéro trois cent quatre-vingt-quatre.'
+    - 'Chemin non-fumeur puis décès : zéro virgule huit cent soixante-douze fois zéro virgule zéro zéro un, soit zéro virgule zéro zéro zéro huit cent soixante-douze.
+      Le total vaut zéro virgule zéro zéro un deux cent cinquante-six.'
+    - 'Bayes : le chemin fumeur divisé par le total donne environ zéro virgule trois cent six.'
+    - Les fumeurs font douze virgule huit pour cent des assurés, mais environ trente pour cent des décès. C'était ta réponse ?
+    en:
+    - Back to our opening question, the smoker.
+    - 'Path smoker then death: zero point one two eight times zero point zero zero three, which is zero point zero zero zero three eight four.'
+    - 'Path non-smoker then death: zero point eight seven two times zero point zero zero one, which is zero point zero zero zero eight seven two. The total
+      is zero point zero zero one two five six.'
+    - 'Bayes: the smoker path divided by the total gives about zero point three zero six.'
+    - Smokers are twelve point eight percent of policyholders, but about thirty percent of deaths. Was that your guess?
+  lignes:
+  - tex:
+      fr: P(F\cap D)=0{,}128\times0{,}003=0{,}000384
+      en: P(F\cap D)=0.128\times0.003=0.000384
+    a:
+    - 1
+    - 0.2
+    largeur: 1250
+  - tex:
+      fr: P(D)=0{,}000384+0{,}000872=0{,}001256
+      en: P(D)=0.000384+0.000872=0.001256
+    a:
+    - 2
+    - 0.5
+    largeur: 1250
+  - tex:
+      fr: P(F\mid D)=\dfrac{0{,}000384}{0{,}001256}
+      en: P(F\mid D)=\dfrac{0.000384}{0.001256}
+    a:
+    - 3
+    - 0.1
+    largeur: 900
+  resultat:
+    tex:
+      fr: \approx0{,}306
+      en: \approx0.306
+  onomatopee:
+    fr: ' '
+    en: ' '
+  verification:
+    bulle:
+      fr: 12,8 % devient 30,6 % !
+      en: 12.8% becomes 30.6%!
+- type: erreur
+  titre:
+    fr: ERREUR FRÉQUENTE N° 2
+    en: 'COMMON MISTAKE #2'
+  bulle:
+    fr: Donc 0,3 % ?
+    en: So 0.3%?
+  faux:
+    fr: P(F\mid D)=P(D\mid F)=0{,}003
+    en: P(F\mid D)=P(D\mid F)=0.003
+  explication:
+    fr: P(D\mid F):\ \mathrm{d\acute{e}c\grave{e}s\ parmi\ les\ fumeurs}
+    en: P(D\mid F):\ \mathrm{deaths\ among\ smokers}
+  cartouche:
+    fr: Ce qui suit la barre, c'est ce que l'on sait. Ici, on sait le décès.
+    en: What follows the bar is what we know. Here, we know about the death.
+  correction:
+    fr: P(F\mid D)\approx0{,}306\neq P(D\mid F)=0{,}003
+    en: P(F\mid D)\approx0.306\neq P(D\mid F)=0.003
+  voix:
+    fr:
+    - 'Deuxième erreur fréquente : confondre la probabilité de F sachant D avec la probabilité de D sachant F, et répondre zéro virgule trois pour cent.'
+    - 'Faux ! Zéro virgule trois pour cent, c''est le risque de décès d''un fumeur. Nous, nous savons qu''il y a eu un décès, et nous cherchons le groupe
+      : environ trente pour cent.'
+    en:
+    - 'Second common mistake: confusing the probability of F given D with the probability of D given F, and answering zero point three percent.'
+    - 'Wrong! Zero point three percent is a smoker''s risk of death. Here we know a death happened, and we are looking for the group: about thirty percent.'
+- type: erreur
+  titre:
+    fr: ERREUR FRÉQUENTE N° 3
+    en: 'COMMON MISTAKE #3'
+  bulle:
+    fr: Seulement les fumeurs ?
+    en: Only the smokers?
+  faux:
+    fr: P(D)=0{,}000384\ \Rightarrow\ P(F\mid D)=1
+    en: P(D)=0.000384\ \Rightarrow\ P(F\mid D)=1
+  explication:
+    fr: \mathrm{tous\ les\ chemins\ vers\ D\ comptent}
+    en: \mathrm{every\ path\ to\ D\ counts}
+  cartouche:
+    fr: 'Au dénominateur : tous les groupes. Les sous-branches d''un nœud font 1.'
+    en: 'In the denominator: every group. The branches out of a node add up to 1.'
+  correction:
+    fr: P(D)=0{,}000384+0{,}000872=0{,}001256
+    en: P(D)=0.000384+0.000872=0.001256
+  voix:
+    fr:
+    - 'Troisième erreur fréquente : oublier un chemin dans le dénominateur. Avec seulement les fumeurs, on trouverait une probabilité de un.'
+    - Faux ! Les non-fumeurs décèdent aussi. Le dénominateur additionne tous les chemins qui mènent au décès. Vérifie aussi que les branches qui partent
+      d'un même nœud font un au total.
+    en:
+    - 'Third common mistake: leaving a path out of the denominator. With the smokers only, we would get a probability of one.'
+    - Wrong! Non-smokers die too. The denominator adds every path that leads to a death. Also check that the branches leaving the same node add up to one.
+- type: calcul
+  titre:
+    fr: EXEMPLE 4
+    en: EXAMPLE 4
+  sous_titre:
+    fr: type examen
+    en: exam style
+  cartouche:
+    fr: 'Risque élevé H : 20 % des dossiers, signalés à 70 %.
+
+      Risque normal N : 80 %, signalés à 10 %.'
+    en: 'High risk H: 20% of files, flagged 70% of the time.
+
+      Normal risk N: 80%, flagged 10% of the time.'
+  voix:
+    fr:
+    - Quatrième exemple, au niveau de l'examen. Un logiciel signale certains dossiers. Vingt pour cent des dossiers sont à risque élevé, et soixante-dix
+      pour cent d'entre eux sont signalés. Les autres sont signalés dans dix pour cent des cas.
+    - 'Probabilité d''un signalement : zéro virgule sept fois zéro virgule deux, plus zéro virgule un fois zéro virgule huit. Cela fait zéro virgule quatorze
+      plus zéro virgule zéro huit, soit zéro virgule vingt-deux.'
+    - 'Un dossier est signalé. Probabilité qu''il soit à risque élevé : zéro virgule quatorze divisé par zéro virgule vingt-deux, soit sept onzièmes.'
+    - Environ soixante-trois virgule six pour cent. Un signalement multiplie la probabilité du risque élevé par plus de trois.
+    en:
+    - Fourth example, at exam level. A software flags some files. Twenty percent of files are high risk, and seventy percent of them get flagged. The others
+      are flagged ten percent of the time.
+    - 'Probability of a flag: zero point seven times zero point two, plus zero point one times zero point eight. That is zero point one four plus zero point
+      zero eight, so zero point two two.'
+    - 'A file is flagged. Probability that it is high risk: zero point one four divided by zero point two two, which is seven elevenths.'
+    - About sixty-three point six percent. A flag multiplies the probability of high risk by more than three.
+  lignes:
+  - tex:
+      fr: P(F)=0{,}7\times0{,}2+0{,}1\times0{,}8=0{,}22
+      en: P(F)=0.7\times0.2+0.1\times0.8=0.22
+    a:
+    - 1
+    - 0.2
+    largeur: 1200
+  - tex:
+      fr: P(H\mid F)=\dfrac{0{,}14}{0{,}22}=\dfrac{7}{11}
+      en: P(H\mid F)=\dfrac{0.14}{0.22}=\dfrac{7}{11}
+    a:
+    - 2
+    - 0.2
+    largeur: 1000
+  resultat:
+    tex:
+      fr: \approx63{,}6\ \%
+      en: \approx0.636
+    a:
+    - 3
+    - 0.1
+  onomatopee:
+    fr: ' '
+    en: ' '
+  verification:
+    bulle:
+      fr: 20 % devient 63,6 % !
+      en: 20% becomes 63.6%!
+- type: exercice
+  sous_titre:
+    fr: exercice 1 · application
+    en: exercise 1 · basic
+  pause: 4
+  enonce:
+    fr: 'Deux groupes : 40 % et 60 % des assurés.
+
+      Sinistre : 5 % et 2 %. Probabilité d''un sinistre ?'
+    en: 'Two groups: 40% and 60% of policyholders.
+
+      Claim: 5% and 2%. Probability of a claim?'
+  voix:
+    fr:
+    - À toi ! Deux groupes font quarante et soixante pour cent des assurés. Leurs probabilités de sinistre valent cinq et deux pour cent. Quelle est la
+      probabilité d'un sinistre ? Mets sur pause et cherche.
+    - 'Premier groupe : zéro virgule zéro cinq fois zéro virgule quatre, soit zéro virgule zéro deux.'
+    - 'Deuxième groupe : zéro virgule zéro deux fois zéro virgule six, soit zéro virgule zéro douze.'
+    - 'On additionne : zéro virgule zéro trente-deux, soit trois virgule deux pour cent.'
+    en:
+    - Your turn! Two groups make up forty and sixty percent of policyholders. Their claim probabilities are five and two percent. What is the probability
+      of a claim? Pause and think.
+    - 'First group: zero point zero five times zero point four, which is zero point zero two.'
+    - 'Second group: zero point zero two times zero point six, which is zero point zero one two.'
+    - 'Add them: zero point zero three two, so three point two percent.'
+  lignes:
+  - tex:
+      fr: 0{,}05\times0{,}4=0{,}020
+      en: 0.05\times0.4=0.020
+    a:
+    - 1
+    - 0.2
+  - tex:
+      fr: 0{,}02\times0{,}6=0{,}012
+      en: 0.02\times0.6=0.012
+    a:
+    - 2
+    - 0.2
+  - tex:
+      fr: P(S)=0{,}020+0{,}012
+      en: P(S)=0.020+0.012
+    a:
+    - 3
+    - 0.1
+  resultat:
+    tex:
+      fr: =3{,}2\ \%
+      en: =0.032
+- type: exercice
+  sous_titre:
+    fr: exercice 2 · intermédiaire
+    en: exercise 2 · intermediate
+  pause: 5
+  enonce:
+    fr: 'Groupe A : 20 % des assurés, sinistre 10 %.
+
+      Groupe B : 80 %, sinistre 2 %. Un sinistre a lieu.
+
+      Probabilité que l''assuré soit du groupe A ?'
+    en: 'Group A: 20% of policyholders, claim 10%.
+
+      Group B: 80%, claim 2%. A claim happens.
+
+      Probability that the policyholder is in group A?'
+  voix:
+    fr:
+    - Exercice deux. Le groupe A fait vingt pour cent des assurés, avec dix pour cent de sinistres. Le groupe B fait quatre-vingts pour cent, avec deux
+      pour cent. Un sinistre a lieu. Quelle est la probabilité que l'assuré soit du groupe A ? Pause !
+    - 'D''abord le total : zéro virgule zéro deux plus zéro virgule zéro seize, soit zéro virgule zéro trente-six.'
+    - 'Puis Bayes : zéro virgule zéro deux divisé par zéro virgule zéro trente-six, soit cinq neuvièmes, environ cinquante-cinq virgule six pour cent.'
+    en:
+    - Exercise two. Group A is twenty percent of policyholders, with ten percent claims. Group B is eighty percent, with two percent. A claim happens. What
+      is the probability that the policyholder is in group A? Pause!
+    - 'First the total: zero point zero two plus zero point zero one six, which is zero point zero three six.'
+    - 'Then Bayes: zero point zero two divided by zero point zero three six, which is five ninths, about fifty-five point six percent.'
+  lignes:
+  - tex:
+      fr: P(S)=0{,}1\times0{,}2+0{,}02\times0{,}8=0{,}036
+      en: P(S)=0.1\times0.2+0.02\times0.8=0.036
+    a:
+    - 1
+    - 0.2
+    largeur: 1250
+  - tex:
+      fr: P(A\mid S)=\dfrac{0{,}020}{0{,}036}=\dfrac{5}{9}
+      en: P(A\mid S)=\dfrac{0.020}{0.036}=\dfrac{5}{9}
+    a:
+    - 2
+    - 0.2
+    largeur: 1000
+  resultat:
+    tex:
+      fr: \approx55{,}6\ \%
+      en: \approx0.556
+- type: exercice
+  sous_titre:
+    fr: exercice 3 · type examen
+    en: exercise 3 · exam style
+  pause: 6
+  enonce:
+    fr: 'Groupes 1, 2, 3 : 20 %, 50 %, 30 % des assurés.
+
+      Sinistre : 8 %, 3 %, 1 %. Un sinistre a lieu.
+
+      Probabilité du groupe 1 ?
+
+      A) 0,034   B) 0,08   C) 0,4706   D) 0,20   E) 0,6667'
+    en: 'Groups 1, 2, 3: 20%, 50%, 30% of policyholders.
+
+      Claim: 8%, 3%, 1%. A claim happens.
+
+      Probability of group 1?
+
+      A) 0.034   B) 0.08   C) 0.4706   D) 0.20   E) 0.6667'
+  voix:
+    fr:
+    - Type examen. Trois groupes font vingt, cinquante et trente pour cent des assurés, avec huit, trois et un pour cent de sinistres. Un sinistre a lieu.
+      Probabilité qu'il vienne du groupe un ? Cinq réponses te sont proposées. Pause !
+    - 'Total : zéro virgule zéro seize, plus zéro virgule zéro quinze, plus zéro virgule zéro zéro trois, soit zéro virgule zéro trente-quatre.'
+    - 'Bayes : zéro virgule zéro seize divisé par zéro virgule zéro trente-quatre, soit huit dix-septièmes, environ zéro virgule quatre sept zéro six.'
+    - 'Réponse C. Les pièges : A est le total, B le taux du groupe, D son poids, et E oublie les poids des groupes.'
+    en:
+    - Exam style. Three groups make up twenty, fifty and thirty percent of policyholders, with eight, three and one percent claims. A claim happens. Probability
+      that it comes from group one? Five answers are offered. Pause!
+    - 'Total: zero point zero one six, plus zero point zero one five, plus zero point zero zero three, which is zero point zero three four.'
+    - 'Bayes: zero point zero one six divided by zero point zero three four, which is eight seventeenths, about zero point four seven zero six.'
+    - 'Answer C. The traps: A is the total, B the group''s rate, D its weight, and E ignores the group weights.'
+  lignes:
+  - tex:
+      fr: P(S)=0{,}016+0{,}015+0{,}003=0{,}034
+      en: P(S)=0.016+0.015+0.003=0.034
+    a:
+    - 1
+    - 0.2
+    largeur: 1250
+  - tex:
+      fr: P(G_1\mid S)=\dfrac{0{,}016}{0{,}034}=\dfrac{8}{17}
+      en: P(G_1\mid S)=\dfrac{0.016}{0.034}=\dfrac{8}{17}
+    a:
+    - 2
+    - 0.2
+    largeur: 1000
+  resultat:
+    tex:
+      fr: \approx0{,}4706\ \ (C)
+      en: \approx0.4706\ \ (C)
+    a:
+    - 3
+    - 0.1
+- type: calcul
+  titre:
+    fr: EN RÉSUMÉ
+    en: SUMMARY
+  voix:
+    fr:
+    - En résumé. Une partition découpe l'univers en groupes sans chevauchement.
+    - 'Probabilités totales : on multiplie le long de chaque chemin, puis on additionne tous les chemins.'
+    - 'Bayes : on divise le chemin cherché par ce total. Et on ne confond jamais A sachant B avec B sachant A.'
+    en:
+    - To sum up. A partition cuts the universe into groups that do not overlap.
+    - 'Total probability: multiply along each path, then add up all the paths.'
+    - 'Bayes: divide the path you want by that total. And never confuse A given B with B given A.'
+  lignes:
+  - tex: B_i\cap B_j=\varnothing,\quad \bigcup_i B_i=\Omega
+    a:
+    - 0
+    - 0.3
+    largeur: 1100
+  - tex: P(A)=\sum_i P(A\mid B_i)\,P(B_i)
+    a:
+    - 1
+    - 0.2
+    largeur: 1100
+  - tex: P(B_j\mid A)=\dfrac{P(A\mid B_j)\,P(B_j)}{P(A)}
+    a:
+    - 2
+    - 0.1
+    largeur: 1100
+  resultat:
+    tex: P(A\mid B)\neq P(B\mid A)
+    a:
+    - 2
+    - 0.8
+    x: 1000
+    y: 930
+  onomatopee:
+    fr: ' '
+    en: ' '
+- type: retenir
+  formule: P(B_j\mid A)=\dfrac{P(A\mid B_j)\,P(B_j)}{\sum_i P(A\mid B_i)\,P(B_i)}
+  phrase:
+    fr: Multiplier le long des chemins, additionner, puis diviser par le total.
+    en: Multiply along the paths, add up, then divide by the total.
+  bulle:
+    fr: Ta réponse en commentaire !
+    en: Your answer in the comments!
+  voix:
+    fr:
+    - 'À retenir : la probabilité d''une cause sachant ce qu''on observe, c''est le chemin de cette cause divisé par la somme de tous les chemins. La fiche-résumé
+      d''une page t''attend sous la vidéo.'
+    - 'Et toi : un test signale quatre-vingt-quinze pour cent des malades, et cinq pour cent des personnes saines. Si une personne sur cent est malade,
+      un test positif te rassure-t-il ? Réponds en commentaire ! Clique sur j''aime, partage la vidéo et abonne-toi.'
+    en:
+    - 'Key takeaway: the probability of a cause given what we observe is that cause''s path divided by the sum of all paths. The one-page summary sheet
+      is waiting below the video.'
+    - 'Your turn: a test flags ninety-five percent of sick people, and five percent of healthy people. If one person in a hundred is sick, should a positive
+      test reassure you? Answer in the comments! Like the video, share it and subscribe.'
+verifier:
+- expression: 0.128*0.003
+  attendu: 0.000384
+  libelle: 'Accroche/ex. 3 : chemin fumeur'
+  tolerance: 1.0e-09
+- expression: 0.872*0.001
+  attendu: 0.000872
+  libelle: 'Ex. 3 : chemin non-fumeur'
+  tolerance: 1.0e-09
+- expression: 0.000384+0.000872
+  attendu: 0.001256
+  libelle: 'Ex. 3 : P(D)'
+  tolerance: 1.0e-09
+- expression: 0.000384/0.001256
+  attendu: 0.306
+  libelle: 'Ex. 3 : P(F | D)'
+  tolerance: 0.0005
+- expression: 0.05*0.40
+  attendu: 0.02
+  libelle: 'Ex. 1 : personnel'
+  tolerance: 1.0e-09
+- expression: 0.08*0.35
+  attendu: 0.028
+  libelle: 'Ex. 1 : livraison'
+  tolerance: 1.0e-09
+- expression: 0.12*0.25
+  attendu: 0.03
+  libelle: 'Ex. 1 : passagers'
+  tolerance: 1.0e-09
+- expression: 0.020+0.028+0.030
+  attendu: 0.078
+  libelle: 'Ex. 1 : P(S)'
+  tolerance: 1.0e-09
+- expression: (5+8+12)/3
+  attendu: 8.3333
+  libelle: 'Erreur 1 : moyenne simple'
+  tolerance: 0.0001
+- expression: 0.030/0.078
+  attendu: 0.384615385
+  libelle: 'Ex. 2 : P(T | S) = 5/13'
+  tolerance: 1.0e-09
+- expression: 100*5/13
+  attendu: 38.5
+  libelle: 'Ex. 2 : ≈ 38,5 %'
+  tolerance: 0.05
+- expression: 0.7*0.2+0.1*0.8
+  attendu: 0.22
+  libelle: 'Ex. 4 : P(F)'
+  tolerance: 1.0e-09
+- expression: 0.14/0.22
+  attendu: 0.636363636
+  libelle: 'Ex. 4 : 7/11'
+  tolerance: 1.0e-09
+- expression: 100*7/11
+  attendu: 63.6
+  libelle: 'Ex. 4 : ≈ 63,6 %'
+  tolerance: 0.05
+- expression: 0.05*0.4+0.02*0.6
+  attendu: 0.032
+  libelle: Exercice 1
+  tolerance: 1.0e-09
+- expression: 0.1*0.2+0.02*0.8
+  attendu: 0.036
+  libelle: 'Exercice 2 : P(S)'
+  tolerance: 1.0e-09
+- expression: 0.020/0.036
+  attendu: 0.555555556
+  libelle: 'Exercice 2 : 5/9'
+  tolerance: 1.0e-09
+- expression: 100*5/9
+  attendu: 55.6
+  libelle: 'Exercice 2 : ≈ 55,6 %'
+  tolerance: 0.05
+- expression: 0.08*0.2+0.03*0.5+0.01*0.3
+  attendu: 0.034
+  libelle: 'Exercice 3 : P(S)'
+  tolerance: 1.0e-09
+- expression: 0.016/0.034
+  attendu: 0.470588235
+  libelle: 'Exercice 3 : 8/17'
+  tolerance: 1.0e-09
+- expression: 8/17
+  attendu: 0.4706
+  libelle: 'Exercice 3 : réponse C'
+  tolerance: 5.0e-05
+- expression: 0.08/(0.08+0.03+0.01)
+  attendu: 0.6667
+  libelle: 'Exercice 3 : piège E (sans les poids)'
+  tolerance: 5.0e-05
+- expression: 0.95*0.01/(0.95*0.01+0.05*0.99)
+  attendu: 0.161
+  libelle: 'Question au public : environ 16 %'
+  tolerance: 0.001

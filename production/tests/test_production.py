@@ -2422,3 +2422,39 @@ def test_curiosite_mystere_et_barre_cachee():
                 for k in range(int(fin * 6) + 1):
                     r.dessiner(s, 0, 1, k / 6)
                 r.dessiner(s, 0, 1, None)
+
+
+def test_arbre_de_probabilites():
+    """Arbre de probabilités (A2.01, format étudiant, JG 07/12/2026) : entrées vérifiées, phases déduites,
+    dessin à chaque instant dans les deux langues et les deux formats."""
+    from lmec.fiche import Scene
+    from lmec.pedagogie import _valider_animation
+
+    def valider(a, etapes=None):
+        erreurs, extra = [], {}
+        _valider_animation({"animation": a, **({"etapes": etapes} if etapes else {})}, "s", erreurs, extra)
+        return erreurs, extra.get("animation")
+    br = [{"libelle": "F", "p": 0.128, "sous": [{"libelle": "D", "p": 0.003, "cible": True},
+                                                 {"libelle": {"fr": "non D", "en": "not D"}, "p": 0.997}]},
+          {"libelle": {"fr": "non F", "en": "not S"}, "p": 0.872,
+           "sous": [{"libelle": "D", "p": 0.001, "cible": True}, {"libelle": "non D", "p": 0.999}]}]
+    e, a = valider({"modele": "arbre", "branches": br, "effectif": 10000, "bayes": 0})
+    assert not e and a["phases"] == ["racine", "branches", "produits", "total", "bayes"]
+    e, simple = valider({"modele": "arbre", "branches": [dict(b, sous=[dict(x, cible=False) for x in b["sous"]])
+                                                          for b in br]})
+    assert not e and simple["phases"] == ["racine", "branches", "produits"]
+    assert valider({"modele": "arbre", "branches": [dict(br[0], p=0.5), br[1]]})[0]       # premier niveau ≠ 1
+    assert valider({"modele": "arbre", "branches": br[:1]})[0]                               # une seule branche
+    assert valider({"modele": "arbre", "branches": br, "bayes": 3})[0]                       # rang inexistant
+    assert valider({"modele": "arbre", "branches": br, "bayes": 0}, ["a", "b"])[0]           # légendes ≠ phases
+    fiche = charger_fiche(RACINE / "contenus/fiches/2026-11-act-a1-s01-interet-et-annuites.yaml")
+    for langue in ("fr", "en"):
+        for fmt in ("lecon", "video"):
+            r = Rendu(fiche, langue, CHARTE, fmt, False)
+            for conf in (a, simple):
+                s = Scene(type="animation", texte="Fumer, puis *décéder*", extra={"animation": conf})
+                plan = r._plan_animation(s)
+                fin = max(p["debut"] + p["duree"] for p in plan) + 0.5
+                for k in range(int(fin * 4) + 1):
+                    r.dessiner(s, 0, 1, k / 4)
+                r.dessiner(s, 0, 1, None)
