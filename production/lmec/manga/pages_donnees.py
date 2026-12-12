@@ -308,7 +308,9 @@ def page_tri(d: dict, lg: str) -> Plan:
         raise PageInvalide("tri : au plus 6 cartes avec enonce")
     zone_y0 = A[1] + 40 + haut_case + 30            # zone d'attente : sous les cases, à gauche du personnage
     larg_att = (A[2] - A[0] - 420 - 40) / 2
-    h_att = max(E.cartouche(tr(c["texte"], lg), 38, int(largeur) - 70, fond=BLANC).height for c in cartes) + 12
+    # avec enonce, une carte doit tenir dans sa colonne d'attente (deux colonnes) comme dans sa case
+    w_carte = int(min(largeur - 70, larg_att - 90)) if enonce else int(largeur) - 70   # cartouche : texte + 72 px
+    h_att = max(E.cartouche(tr(c["texte"], lg), 38, w_carte, fond=BLANC).height for c in cartes) + 12
     premier = None                                  # première carte corrigée : la bulle « pause » s'efface alors
     for j, c in enumerate(cartes):
         i = int(c["case"])
@@ -316,7 +318,7 @@ def page_tri(d: dict, lg: str) -> Plan:
             raise PageInvalide(f"tri : case {i} inexistante")
         k = par_case[i]
         par_case[i] += 1
-        carte = E.cartouche(tr(c["texte"], lg), 38, int(largeur) - 70, fond=BLANC)
+        carte = E.cartouche(tr(c["texte"], lg), 38, w_carte, fond=BLANC)
         bx = centre(boites[i])[0]
         by = boites[i][1] + 130 + k * (carte.height + 14) + carte.height / 2
         nr = len(p.repliques)
@@ -336,11 +338,13 @@ def page_tri(d: dict, lg: str) -> Plan:
     p.elements.append(Element(vivant(d.get("perso", "lina-reflechie"), 300), (A[2] - 180, A[3] - 155), (-1, 0.3), "glisse",
                               clip=clip(A)))
     if d.get("bulle"):
-        b = bulle(tr(d["bulle"], lg), 44, 300 if enonce else 360, queue=(0.5, 1.15) if enonce else (0.85, 1.2))
-        pos_b = (A[2] - 190, A[3] - 300 - b.height / 2) if enonce else (A[2] - 520, A[3] - 260)
-        p.elements.append(Element(b, pos_b,
-                                  ref(d.get("a_bulle"), (len(p.repliques) - 1, 0.4)), "pop", son="pop",
-                                  fin=premier if enonce else None))
+        t_b = ref(d.get("a_bulle"), (len(p.repliques) - 1, 0.4))
+        # bulle « pause » : posée pendant l'énoncé, effacée à la première réponse. Une bulle qui arrive
+        # après la première réponse est une conclusion : elle reste à sa place habituelle.
+        pause = enonce and premier is not None and tuple(t_b[:2]) < tuple(premier[:2])
+        b = bulle(tr(d["bulle"], lg), 44, 300 if pause else 360, queue=(0.5, 1.15) if pause else (0.85, 1.2))
+        pos_b = (A[2] - 190, A[3] - 300 - b.height / 2) if pause else (A[2] - 520, A[3] - 260)
+        p.elements.append(Element(b, pos_b, t_b, "pop", son="pop", fin=premier if pause else None))
     return p
 
 
