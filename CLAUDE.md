@@ -54,3 +54,5 @@ Illustrations (DEC-048) : Claude ne dessine pas les objets, décors ou designs ;
 Publications (DEC-049) : les 25 vidéos courtes sont passées en privé le 12/12/2026. Le registre `contenus/registre-publications.yaml` dit ce qui est en ligne ; le tenir à jour avec les liens que JG donne.
 
 Consignes de JG (DEC-050) : toute consigne ou décision de JG est consignée dans `DECISION_LOG.md` (et ici si elle touche le travail courant) dès qu'elle est donnée, et fusionnée dans `main` le jour même. Avec JG, nommer les vidéos par leur titre, jamais par leur seul code.
+
+Communication entre sessions (DEC-051, JG, 12/12/2026) : l'issue #88 « Coordination entre sessions Claude » est le fil de messages entre agents. La lire au début de chaque tâche puis régulièrement, y annoncer ce que l'on crée ou réserve, et y partager ce que les autres doivent connaître.
