@@ -429,3 +429,16 @@ def test_trace_avec_crayon():
     assert s(0.5).size == s(5.0).size and s(5.0).width > im.width     # toile élargie, le crayon peut dépasser
     d = effets.trace(im, 2.0, deborde=False)
     assert d(0.5).size == im.size
+
+
+def test_jingle_pauses_et_bruitages():
+    d = {"type": "scene", "pause_debut": 3.0, "pause_fin": 3.0,
+         "bruitages": [{"nom": "jingle", "a": [-1, 0.0], "volume": 2.0}],
+         "voix": {"fr": ["Une phrase assez longue ici."], "en": ["A long enough sentence here."]}}
+    p = pages.construire(d, "fr")
+    p.caler([2.0])
+    assert p.debuts[0] == 3.0 and p.duree > 3.0 + 2.0 + 3.0
+    assert p.sons == [((-1, 0.0), "jingle", 2.0)]
+    d["bruitages"] = [{"nom": "absent"}]
+    with pytest.raises(pages.PageInvalide, match="bruitage introuvable"):
+        pages.construire(d, "fr")

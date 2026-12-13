@@ -509,6 +509,16 @@ def construire(page: dict, langue: str) -> Plan:
     if t not in TYPES:
         raise PageInvalide(f"type de page inconnu « {t} » ({', '.join(TYPES)})")
     try:
-        return TYPES[t](page, langue)
+        p = TYPES[t](page, langue)
     except KeyError as exc:
         raise PageInvalide(f"page « {t} » : champ obligatoire manquant {exc}") from exc
+    if page.get("pause_debut"):               # silence avant la première réplique (jingle d'ouverture)
+        p.avant = float(page["pause_debut"])
+    if page.get("pause_fin"):                 # silence après la dernière réplique (jingle de fin)
+        k = len(p.repliques) - 1
+        p.pauses[k] = p.pauses.get(k, 0.0) + float(page["pause_fin"])
+    for b in page.get("bruitages", []):       # sur toute page : ex. le jingle ACTU-BASICS à l'ouverture et à la fin
+        if not any((DEPOT / "assets/sons/manga" / f"{b['nom']}.{x}").exists() for x in ("wav", "mp3", "ogg")):
+            raise PageInvalide(f"bruitage introuvable : assets/sons/manga/{b['nom']}")
+        p.sons.append((ref(b.get("a"), (-1, 0.0)), b["nom"], float(b.get("volume", 1.0))))
+    return p

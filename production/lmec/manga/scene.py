@@ -66,6 +66,8 @@ class Plan:
     cases: list[Case] = field(default_factory=list)
     elements: list[Element] = field(default_factory=list)
     pauses: dict[int, float] = field(default_factory=dict)    # pause (s) APRÈS la réplique k
+    avant: float = AVANT          # silence avant la 1re réplique (allongé pour laisser passer un jingle)
+    sons: list = field(default_factory=list)   # bruitages posés sur la page : (instant, nom, volume)
     ambiance: str | None = None   # son d'ambiance (assets/sons/manga/<nom>.wav|mp3|ogg), très bas sous la voix
     # calculé
     debuts: list[float] = field(default_factory=list)
@@ -73,7 +75,7 @@ class Plan:
     duree: float = 0.0
 
     def caler(self, durees_voix: list[float]) -> None:
-        t = AVANT
+        t = self.avant
         self.debuts, self.durees = [], []
         for k, d in enumerate(durees_voix):
             self.debuts.append(t)
@@ -321,7 +323,7 @@ def ambiance(nom: str, duree: float, sr: int = 48000) -> np.ndarray:
     env = np.ones(n)
     env[:f] = np.linspace(0, 1, f)
     env[n - f:] = np.linspace(1, 0, f)
-    return 0.018 / rms * x * env
+    return min(0.018 / rms, 4.0) * x * env           # gain plafonné : une ambiance presque muette ne devient pas un souffle
 
 
 def piste_audio(plans: list[Plan], voix: list[list[np.ndarray]], sortie: Path) -> None:
@@ -334,6 +336,10 @@ def piste_audio(plans: list[Plan], voix: list[list[np.ndarray]], sortie: Path) -
             s = bruitage("souffle")
             a = int(t_plan * sr)
             piste[a:a + len(s)] += s
+        for quand, nom, volume in p.sons:
+            s = bruitage(nom) * volume
+            a = int((t_plan + p.instant(quand)) * sr)
+            piste[a:a + len(s)] += s[:max(0, len(piste) - a)]
         if p.ambiance:
             s = ambiance(p.ambiance, p.duree)
             a = int(t_plan * sr)
