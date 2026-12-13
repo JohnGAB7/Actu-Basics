@@ -368,7 +368,7 @@ def test_trace_dessine_l_encre_puis_la_couleur():
     im = I.new("RGBA", (120, 80), (0, 0, 0, 0))
     dr = ImageDraw.Draw(im)
     dr.rectangle([10, 10, 110, 70], fill=(242, 177, 52, 255), outline=(11, 21, 38, 255), width=4)
-    s = effets.trace(im, 2.0)
+    s = effets.trace(im, 2.0, avec_crayon=False)
     a0, a1, a2 = (np.asarray(s(u))[..., 3] for u in (0.0, 0.8, 1.45))
     assert a0.sum() < a1.sum() < a2.sum()                     # le dessin avance
     centre = np.asarray(s(0.8))[40, 60]
@@ -418,3 +418,14 @@ def test_definition_au_tableau():
         assert apres.shape == (1080, 1920)
         assert (apres > 200).sum() > (avant > 200).sum()      # la craie s'est posée sur l'ardoise
         assert any(e.son == "craie" for e in p.elements)
+
+
+def test_trace_avec_crayon():
+    from PIL import Image as I, ImageDraw
+    from lmec.manga import effets
+    im = I.new("RGBA", (200, 120), (0, 0, 0, 0))
+    ImageDraw.Draw(im).rectangle([10, 10, 190, 110], fill=(242, 177, 52, 255), outline=(11, 21, 38, 255), width=4)
+    s = effets.trace(im, 2.0)
+    assert s(0.5).size == s(5.0).size and s(5.0).width > im.width     # toile élargie, le crayon peut dépasser
+    d = effets.trace(im, 2.0, deborde=False)
+    assert d(0.5).size == im.size

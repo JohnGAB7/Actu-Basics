@@ -691,7 +691,7 @@ def page_scene(d: dict, lg: str) -> Plan:
         dec, brut = _decor(d["decor"], wd, hd, float(d.get("opacite_decor", 0.45)), brut=True)
         if d.get("decor_trace"):                 # le décor se dessine, puis ses couleurs se posent
             duree = float(d.get("duree_trace", 3.0))
-            p.elements.append(Element(effets.trace(dec, duree, reference=brut), loin(centre(A)), (-1, 0.05),
+            p.elements.append(Element(effets.trace(dec, duree, reference=brut, deborde=False), loin(centre(A)), (-1, 0.05),
                                       "aucun", duree, clip=clip(A), son="crayon"))
         else:
             p.elements.append(Element(dec, loin(centre(A)), (-1, 0.05), "fondu", 0.4, clip=clip(A)))
