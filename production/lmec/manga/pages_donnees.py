@@ -20,6 +20,7 @@ import statistics
 
 from PIL import Image, ImageDraw
 
+from . import effets
 from . import encre as E
 from .pages import (DEPOT, G, LIBELLES, M, T_BAS, PageInvalide, bandeau_element, bulle, carte_formule, centre, clip,
                     ease, formule, perso, ref, tr, vivant)
@@ -613,15 +614,17 @@ def _illustration(dossier: str, nom: str) -> Image.Image:
     return Image.open(chemin).convert("RGBA")
 
 
-def _decor(nom: str, w: int, h: int, opacite: float) -> Image.Image:
-    """Décor de la banque, recadré pour couvrir la case, éclairci pour laisser lire les personnages et les bulles."""
+def _decor(nom: str, w: int, h: int, opacite: float, brut: bool = False):
+    """Décor de la banque, recadré pour couvrir la case, éclairci pour laisser lire les personnages et les bulles.
+    brut=True : renvoie aussi le décor recadré avant éclaircissement (pour y chercher les traits d'encre)."""
     im = _illustration("decors", nom).convert("RGB")
     k = max(w / im.width, h / im.height)
     im = im.resize((round(im.width * k), round(im.height * k)), Image.LANCZOS)
     x0, y0 = (im.width - w) // 2, (im.height - h) // 2
     im = im.crop((x0, y0, x0 + w, y0 + h))
     voile = Image.new("RGB", im.size, E.CASE)
-    return Image.blend(voile, im, opacite).convert("RGBA")
+    clair = Image.blend(voile, im, opacite).convert("RGBA")
+    return (clair, im) if brut else clair
 
 
 VIDEOS = DEPOT / "assets/videos/manga"
@@ -664,20 +667,34 @@ def page_scene(d: dict, lg: str) -> Plan:
     """Scène libre : décor de la banque, personnages, objets illustrés, bulles, onomatopée, liste numérotée
     (sommaire, plan) et cartouche de narration. Sert aux ouvertures, aux transitions et aux conclusions.
     Champs (tous facultatifs sauf voix) : titre, decor, decor_video (plan vidéo de assets/videos/manga, joué une fois
-    puis figé ; remplace decor), opacite_decor, persos [{nom, x, hauteur, a, vivant}],
-    objets [{nom, x, y, hauteur, a, anim}], bulles [{texte, x, y, largeur, queue, a}], onomatopee {texte, x, y, a},
+    puis figé ; remplace decor), decor_trace (le décor se dessine, duree_trace s), ambiance (son d'assets/sons/manga, très bas), profondeur (travelling à plusieurs
+    plans, amplitude du décor en px ; personnages et objets 1,6 fois plus), opacite_decor, persos [{nom, x, hauteur, a, vivant}],
+    objets [{nom, x, y, hauteur, a, anim (pop… ou trace), duree_trace}], bulles [{texte, x, y, largeur, queue, a}], onomatopee {texte, x, y, a},
     liste [{texte, a}], cartouche {texte, a}. Positions en pixels de la page (1920 × 1080)."""
     p = Plan(tr(d["voix"], lg))
     haut = _titre(p, d, lg)
     bas = H - M - (150 if d.get("cartouche") else 0)
     A = (M, haut, L - M, bas)
     p.cases = [Case(A, (-1, 0.0))]
+    p.ambiance = d.get("ambiance")
+    if p.ambiance and not any((DEPOT / "assets/sons/manga" / f"{p.ambiance}.{x}").exists() for x in ("wav", "mp3", "ogg")):
+        raise PageInvalide(f"ambiance introuvable : assets/sons/manga/{p.ambiance} (la demander à JG, Pixabay d'abord)")
+    amp = float(d.get("profondeur", 0))          # travelling à plusieurs plans (px) : décor amp, premier plan 1,6 amp
+    loin = (lambda pos: effets.travelling(pos, amp, lambda: p.duree)) if amp else (lambda pos: pos)
+    pres = (lambda pos: effets.travelling(pos, 1.6 * amp, lambda: p.duree)) if amp else (lambda pos: pos)
+    wd, hd = A[2] - A[0] - 14 + int(amp) + 2, A[3] - A[1] - 14
+    apres_trace = float(d.get("duree_trace", 3.0)) if d.get("decor_trace") and d.get("decor") else 0.0   # personnages après le dessin
     if d.get("decor_video"):
-        dec = _decor_video(d["decor_video"], A[2] - A[0] - 14, A[3] - A[1] - 14, float(d.get("opacite_decor", 0.45)))
-        p.elements.append(Element(dec, centre(A), (-1, 0.05), "fondu", 0.4, clip=clip(A)))
+        dec = _decor_video(d["decor_video"], wd, hd, float(d.get("opacite_decor", 0.45)))
+        p.elements.append(Element(dec, loin(centre(A)), (-1, 0.05), "fondu", 0.4, clip=clip(A)))
     elif d.get("decor"):
-        dec = _decor(d["decor"], A[2] - A[0] - 14, A[3] - A[1] - 14, float(d.get("opacite_decor", 0.45)))
-        p.elements.append(Element(dec, centre(A), (-1, 0.05), "fondu", 0.4, clip=clip(A)))
+        dec, brut = _decor(d["decor"], wd, hd, float(d.get("opacite_decor", 0.45)), brut=True)
+        if d.get("decor_trace"):                 # le décor se dessine, puis ses couleurs se posent
+            duree = float(d.get("duree_trace", 3.0))
+            p.elements.append(Element(effets.trace(dec, duree, reference=brut), loin(centre(A)), (-1, 0.05),
+                                      "aucun", duree, clip=clip(A), son="crayon"))
+        else:
+            p.elements.append(Element(dec, loin(centre(A)), (-1, 0.05), "fondu", 0.4, clip=clip(A)))
     if d.get("liste"):
         items = d["liste"]
         x_liste = int(d.get("x_liste", 620))
@@ -690,12 +707,17 @@ def page_scene(d: dict, lg: str) -> Plan:
         im = _illustration("objets", o["nom"])
         h = int(o.get("hauteur", 300))
         im = im.resize((max(1, round(im.width * h / im.height)), h), Image.LANCZOS)
-        p.elements.append(Element(E.ombre_douce(im, 6, 5, 50), (float(o["x"]), float(o["y"])), ref(o.get("a"), (-1, 0.3)),
-                                  o.get("anim", "pop"), 0.3, clip=clip(A)))
+        if o.get("anim") == "trace":             # l'objet se dessine trait par trait (pas d'ombre pendant le tracé)
+            duree = float(o.get("duree_trace", 1.8))
+            p.elements.append(Element(effets.trace(im, duree), pres((float(o["x"]), float(o["y"]))),
+                                      ref(o.get("a"), (-1, 0.3)), "aucun", duree, clip=clip(A), son="crayon"))
+        else:
+            p.elements.append(Element(E.ombre_douce(im, 6, 5, 50), pres((float(o["x"]), float(o["y"]))),
+                                      ref(o.get("a"), (-1, 0.3)), o.get("anim", "pop"), 0.3, clip=clip(A)))
     for q in d.get("persos", []):
         h = int(q.get("hauteur", 520))
         sp = vivant(q["nom"], h) if q.get("vivant", True) else perso(q["nom"], h)
-        p.elements.append(Element(sp, (float(q["x"]), A[3] - 7 - h / 2 - 4), ref(q.get("a"), (-1, 0.2)), "glisse", 0.3,
+        p.elements.append(Element(sp, pres((float(q["x"]), A[3] - 7 - h / 2 - 4)), ref(q.get("a"), (-1, 0.2 + apres_trace)), "glisse", 0.3,
                                   clip=clip(A)))
     if d.get("onomatopee"):
         o = d["onomatopee"]

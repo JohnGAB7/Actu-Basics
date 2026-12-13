@@ -358,3 +358,45 @@ def test_tri_enonce_cartes_longues_et_bulle_de_conclusion():
             for b in attente:
                 if a is not b and abs(a.pos[1] - b.pos[1]) < 1:
                     assert abs(a.pos[0] - b.pos[0]) >= (a.sprite.width + b.sprite.width) / 2
+
+
+# ---------------------------------------------------------------- effets : tracé, profondeur, sons (essai du 13/12)
+def test_trace_dessine_l_encre_puis_la_couleur():
+    import numpy as np
+    from PIL import Image as I, ImageDraw
+    from lmec.manga import effets
+    im = I.new("RGBA", (120, 80), (0, 0, 0, 0))
+    dr = ImageDraw.Draw(im)
+    dr.rectangle([10, 10, 110, 70], fill=(242, 177, 52, 255), outline=(11, 21, 38, 255), width=4)
+    s = effets.trace(im, 2.0)
+    a0, a1, a2 = (np.asarray(s(u))[..., 3] for u in (0.0, 0.8, 1.45))
+    assert a0.sum() < a1.sum() < a2.sum()                     # le dessin avance
+    centre = np.asarray(s(0.8))[40, 60]
+    assert centre[3] == 0                                     # la couleur attend la fin du trait
+    assert s(5.0) is not None and np.array_equal(np.asarray(s(5.0)), np.asarray(im))
+
+
+def test_scene_trace_profondeur_et_ambiance(tmp_path, monkeypatch):
+    import numpy as np
+    import shutil
+    import subprocess
+    from lmec.manga import scene
+    d = {"type": "scene", "decor": "salle-de-classe", "decor_trace": True, "duree_trace": 1.0, "profondeur": 30,
+         "objets": [{"nom": "toise", "x": 1500, "y": 600, "hauteur": 300, "anim": "trace"}],
+         "persos": [{"nom": "lina-surprise", "x": 330, "hauteur": 400}],
+         "voix": {"fr": ["Une phrase assez longue ici."], "en": ["A long enough sentence here."]}}
+    p = pages.construire(d, "fr")
+    p.caler([3.0])
+    r = Rendu([p])
+    debut, fin = r.image(p, 0.5).convert("L"), r.image(p, p.duree - 0.1).convert("L")
+    assert np.asarray(debut).mean() > np.asarray(fin).mean()  # au début, le décor n'est encore qu'un trait
+    if not shutil.which("ffmpeg"):
+        pytest.skip("ffmpeg absent")
+    monkeypatch.setattr(scene, "SONS", tmp_path)
+    d["ambiance"] = "absente"
+    with pytest.raises(pages.PageInvalide, match="ambiance introuvable"):
+        pages.construire(d, "fr")
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-f", "lavfi", "-i", "sine=frequency=300:duration=1",
+                    str(tmp_path / "rue.wav")], check=True)
+    x = scene.ambiance("rue", 4.0)
+    assert len(x) == 4 * 48000 and abs(x).max() < 0.1 and abs(x[:100]).max() < abs(x[96000:96100]).max()
