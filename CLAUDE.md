@@ -63,6 +63,8 @@ Images d'abord sur Pixabay (DEC-063, JG, 13/12/2026) : pour les images d'une vid
 
 Plans vidéo ElevenLabs (DEC-064, JG, 13/12/2026) : ElevenLabs est ajouté (secret `ELEVENLABS_API_KEY`) pour des plans vidéo courts animés à partir de nos décors et personnages (ouvertures, transitions, scènes de situation). Les voix ne changent pas (DEC-043) ; calculs, graphiques et formules restent dessinés par le moteur. Aucun texte ni logo dans un plan, Lina jamais en miroir.
 
+Autonomie et effets (DEC-065, JG, 13/12/2026) : rendre la production aussi autonome que possible, avec des outils gratuits ou déjà payés. Effets du moteur manga : décors et objets qui se dessinent trait par trait (`decor_trace`, `anim: trace`), travelling à plusieurs plans (`profondeur`), ambiances et bruitages (`ambiance`). Les sons sont créés par Claude sans intervention de JG via les effets sonores d'ElevenLabs (workflow `sons.yml`, secret `ELEVENLABS_API_KEY`), rangés dans `assets/sons/manga/` avec leur provenance ; voix inchangées (DEC-043). Effets réservés aux ouvertures de vidéo et de chapitre (DEC-061).
+
 Publications (DEC-049) : les 25 vidéos courtes sont passées en privé le 12/12/2026. Le registre `contenus/registre-publications.yaml` dit ce qui est en ligne ; le tenir à jour avec les liens que JG donne.
 
 Consignes de JG (DEC-050) : toute consigne ou décision de JG est consignée dans `DECISION_LOG.md` (et ici si elle touche le travail courant) dès qu'elle est donnée, et fusionnée dans `main` le jour même. Avec JG, nommer les vidéos par leur titre, jamais par leur seul code.
