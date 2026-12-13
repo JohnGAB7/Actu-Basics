@@ -442,3 +442,25 @@ def test_jingle_pauses_et_bruitages():
     d["bruitages"] = [{"nom": "absent"}]
     with pytest.raises(pages.PageInvalide, match="bruitage introuvable"):
         pages.construire(d, "fr")
+
+
+def test_bouche_et_clignement(tmp_path, monkeypatch):
+    import shutil
+    from lmec.manga import pages as P
+    for nom in ("lina-neutre", "lina-neutre--parle", "lina-neutre--a", "lina-neutre--cligne"):
+        src = P.PERSONNAGES / "lina-neutre.png"
+        shutil.copy(src, tmp_path / f"{nom}.png")
+    from PIL import Image as I
+    for v, c in (("parle", (255, 0, 0, 255)), ("a", (0, 255, 0, 255)), ("cligne", (0, 0, 255, 255))):
+        im = I.open(tmp_path / f"lina-neutre--{v}.png").convert("RGBA")
+        im.paste(c, (0, 0, im.width // 3, im.height // 3))
+        im.save(tmp_path / f"lina-neutre--{v}.png")
+    monkeypatch.setattr(P, "PERSONNAGES", tmp_path)
+    P.perso.cache_clear()
+    assert P.variantes("lina-neutre") == ["parle", "a", "cligne"]
+    sp = P.vivant("lina-neutre", 300, parle=lambda u: 1.0 <= u <= 3.0)
+    coins = {sp(u).getpixel((5, 30))[:3] for u in [1.0 + i / 30 for i in range(60)]}
+    assert len(coins) >= 2                                   # la bouche change pendant la réplique
+    assert sp(2.8 + 0.0).size == sp(0.0).size
+    assert any(sp(u).getpixel((5, 30))[:3] == (0, 0, 255) for u in [i / 30 for i in range(30 * 8)] if not 1.0 <= u <= 3.0)
+    P.perso.cache_clear()

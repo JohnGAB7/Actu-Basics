@@ -83,6 +83,10 @@ class Plan:
             t += d + ECART + self.pauses.get(k, 0.0)
         self.duree = t - ECART + APRES
 
+    def parle_a(self, t: float) -> bool:
+        """Vrai si une réplique est en cours à l'instant t de la page."""
+        return any(d <= t <= d + du for d, du in zip(self.debuts, self.durees))
+
     def instant(self, ref: tuple) -> float:
         """(k, f) : début de la réplique k + f × sa durée ; (k, f, s) : idem + s secondes ; k < 0 : f secondes."""
         k, f, *s = ref

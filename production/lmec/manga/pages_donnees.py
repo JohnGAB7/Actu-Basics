@@ -668,7 +668,7 @@ def page_scene(d: dict, lg: str) -> Plan:
     (sommaire, plan) et cartouche de narration. Sert aux ouvertures, aux transitions et aux conclusions.
     Champs (tous facultatifs sauf voix) : titre, decor, decor_video (plan vidéo de assets/videos/manga, joué une fois
     puis figé ; remplace decor), decor_trace (le décor se dessine, duree_trace s), ambiance (son d'assets/sons/manga, très bas), profondeur (travelling à plusieurs
-    plans, amplitude du décor en px ; personnages et objets 1,6 fois plus), opacite_decor, persos [{nom, x, hauteur, a, vivant}],
+    plans, amplitude du décor en px ; personnages et objets 1,6 fois plus), opacite_decor, persos [{nom, x, hauteur, a, vivant, parle (bouche animée pendant les répliques)}],
     objets [{nom, x, y, hauteur, a, anim (pop… ou trace), duree_trace}], bulles [{texte, x, y, largeur, queue, a}], onomatopee {texte, x, y, a},
     liste [{texte, a}], cartouche {texte, a}. Positions en pixels de la page (1920 × 1080)."""
     p = Plan(tr(d["voix"], lg))
@@ -716,7 +716,9 @@ def page_scene(d: dict, lg: str) -> Plan:
                                       ref(o.get("a"), (-1, 0.3)), o.get("anim", "pop"), 0.3, clip=clip(A)))
     for q in d.get("persos", []):
         h = int(q.get("hauteur", 520))
-        sp = vivant(q["nom"], h) if q.get("vivant", True) else perso(q["nom"], h)
+        r_q = ref(q.get("a"), (-1, 0.2 + apres_trace))
+        parle = (lambda u, r_q=r_q: p.parle_a(p.instant(r_q) + u)) if q.get("parle") else None
+        sp = vivant(q["nom"], h, parle=parle) if q.get("vivant", True) else perso(q["nom"], h)
         p.elements.append(Element(sp, pres((float(q["x"]), A[3] - 7 - h / 2 - 4)), ref(q.get("a"), (-1, 0.2 + apres_trace)), "glisse", 0.3,
                                   clip=clip(A)))
     if d.get("onomatopee"):

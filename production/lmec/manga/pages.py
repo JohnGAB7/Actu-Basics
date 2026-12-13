@@ -11,7 +11,9 @@ réplique de la voix : `a: [k, f]` = début de la réplique k + f × sa durée (
 from __future__ import annotations
 
 import math
+import random
 from functools import lru_cache
+from typing import Callable
 from pathlib import Path
 
 from PIL import Image, ImageDraw
@@ -99,20 +101,40 @@ def perso(nom: str, hauteur: int, miroir: bool = False) -> Image.Image:
     return im.resize((max(1, round(im.width * k)), hauteur), Image.LANCZOS)
 
 
-def vivant(nom: str, hauteur: int, miroir: bool = False):
-    """Sprite animé : légère respiration (étirement vertical de 1,5 %, période 2,4 s), pieds fixes."""
-    base = perso(nom, hauteur, miroir)
+def variantes(nom: str) -> list[str]:
+    """États de bouche et d'yeux fournis pour ce dessin (amélioration 4) : `<nom>--parle`, `<nom>--a`,
+    `<nom>--cligne` dans assets/personnages/manga. Liste vide si le personnage n'en a pas."""
+    return [v for v in ("parle", "a", "cligne") if (PERSONNAGES / f"{nom}--{v}.png").exists()]
+
+
+def vivant(nom: str, hauteur: int, miroir: bool = False, parle: Callable[[float], bool] | None = None):
+    """Sprite animé : légère respiration (étirement vertical de 1,5 %, période 2,4 s), pieds fixes. Si le dessin a
+    ses variantes, le personnage cligne des yeux (toutes les 3,7 s environ) et, quand `parle(u)` est vrai, sa
+    bouche s'ouvre et se ferme au rythme d'une parole (environ 9 changements par seconde)."""
+    etats = variantes(nom)
+    images = {"": perso(nom, hauteur, miroir)}
+    for v in etats:
+        images[v] = perso(f"{nom}--{v}", hauteur, miroir)
+    base = images[""]
+    syllabes = [random.Random(sum(map(ord, nom)) + i).choice(["parle", "a", "parle", ""]) for i in range(64)]
     cache = {}
 
     def sprite(u: float) -> Image.Image:
-        k = round(math.sin(2 * math.pi * u / 2.4) * 4) / 4       # 9 états, mis en cache
-        if k not in cache:
-            h = round(base.height * (1 + 0.015 * k))
+        k = round(math.sin(2 * math.pi * u / 2.4) * 4) / 4       # 9 états de respiration, mis en cache
+        etat = ""
+        if parle is not None and parle(u) and ("parle" in etats or "a" in etats):
+            etat = syllabes[int(u * 9) % len(syllabes)]
+            etat = etat if etat in etats else ("parle" if "parle" in etats else "")
+        elif "cligne" in etats and (u + 0.9) % 3.7 < 0.14:
+            etat = "cligne"
+        if (k, etat) not in cache:
+            src = images[etat]
+            h = round(src.height * (1 + 0.015 * k))
             im = Image.new("RGBA", (base.width, base.height + 8), (0, 0, 0, 0))
-            etire = base.resize((base.width, h), Image.BILINEAR)
+            etire = src.resize((base.width, h), Image.BILINEAR)
             im.alpha_composite(etire, (0, base.height + 8 - h - 4))
-            cache[k] = im
-        return cache[k]
+            cache[(k, etat)] = im
+        return cache[(k, etat)]
     return sprite
 
 
@@ -257,7 +279,8 @@ def _definition_tableau(d: dict, lg: str) -> Plan:
     nom = d.get("perso", "john-explique")
     h = int(d.get("hauteur_perso", 620))
     miroir = bool(d.get("miroir_perso", not nom.startswith("lina")))   # il montre le tableau ; Lina jamais en miroir
-    p.elements.append(Element(vivant(nom, h, miroir), ((1440 + L - M) / 2 + 10, A[3] - 7 - h / 2 - 4), (-1, 0.3), "glisse",
+    parle = (lambda u: p.parle_a(0.3 + u)) if d.get("perso_parle", True) else None
+    p.elements.append(Element(vivant(nom, h, miroir, parle), ((1440 + L - M) / 2 + 10, A[3] - 7 - h / 2 - 4), (-1, 0.3), "glisse",
                               clip=clip(A)))
     if d.get("bulle"):
         p.elements.append(Element(bulle(tr(d["bulle"], lg), 44, 300, queue=(0.5, 1.15)), (1680, 330),
