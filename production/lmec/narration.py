@@ -32,7 +32,7 @@ def pause_apres(phrase: str) -> float:
 
 FIN_SCENE_S = 0.5    # respiration après la dernière phrase d'une scène
 TAUX = 48000
-CIBLE_LUFS = -16     # volume homogène, adapté aux réseaux sociaux
+CIBLE_LUFS = -14     # référence de YouTube (DEC-067) : elle baisse les vidéos plus fortes, ne monte jamais les plus faibles
 
 
 @dataclass

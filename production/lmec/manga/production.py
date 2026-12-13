@@ -19,7 +19,7 @@ from pathlib import Path
 
 import yaml
 
-from ..narration import _assembler, pause_apres, preparer_pour_voix
+from ..narration import CIBLE_LUFS, _assembler, pause_apres, preparer_pour_voix
 from ..pedagogie import CalculInvalide, evaluer
 from ..tts import Cache, ErreurTTS, creer_avec_secours, duree_wav
 from .pages import LIBELLES, PageInvalide, construire
@@ -201,6 +201,20 @@ def _voix(plans, langue, fournisseur, cache, lexique, travail: Path) -> tuple[li
     return par_plan, stats
 
 
+def normaliser_volume(wav: Path, duree: float) -> None:
+    """Volume de la piste finale (voix, bruitages, ambiance) ramené à CIBLE_LUFS, crête vraie -1,5 dBTP (DEC-067).
+
+    YouTube baisse les vidéos plus fortes que -14 LUFS mais ne monte jamais les plus faibles : sans ce réglage, la
+    piste manga sortait vers -21 LUFS. loudnorm peut perdre quelques ms en fin de piste : apad complète."""
+    tmp = wav.with_name(wav.stem + "-norm.wav")
+    r = subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(wav), "-af",
+                        f"loudnorm=I={CIBLE_LUFS}:TP=-1.5:LRA=11,aresample=48000,apad=whole_dur={duree:.3f}",
+                        "-ar", "48000", "-ac", "1", "-t", f"{duree:.3f}", str(tmp)], capture_output=True, text=True)
+    if r.returncode != 0:
+        raise ErreurTTS(f"Normalisation du volume impossible : {r.stderr.strip()[:200]}")
+    tmp.replace(wav)
+
+
 def _miniature(rendu: Rendu, plans, edition: dict, langue: str, sortie: Path) -> None:
     """Première page juste avant sa dernière réplique (la case du bas, encore vide, reçoit le titre)."""
     from . import encre as E
@@ -293,6 +307,7 @@ def produire(chemin: Path, args, config_tts: dict, cache_dir: Path, resume: list
         duree = sum(p.duree for p in plans)
         rendu = Rendu(plans)
         piste_audio(plans, voix, dossier / "narration.wav")
+        normaliser_volume(dossier / "narration.wav", duree)
         srt(plans, dossier / "sous-titres.srt")
         (dossier / "script-voix-off.txt").write_text(
             "\n\n".join(" ".join(p.repliques) for p in plans) + "\n", encoding="utf-8")
