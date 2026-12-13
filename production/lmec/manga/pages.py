@@ -458,6 +458,8 @@ TYPES.update(TYPES_DONNEES)
 from .pages_graphiques import TYPES_GRAPHIQUES  # noqa: E402  (graphiques : axe tronqué, double échelle, surface)
 
 TYPES.update(TYPES_GRAPHIQUES)
+from .vectoriel import TYPES_VECTO  # noqa: E402
+TYPES.update(TYPES_VECTO)
 
 
 def construire(page: dict, langue: str) -> Plan:

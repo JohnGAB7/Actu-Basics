@@ -162,8 +162,33 @@ Champs par type de page (les instants `a: [réplique, fraction]` sont facultatif
 | `regles` | 0 repères, puis une par ligne de calcul | `regles` ([{`nom`, `valeurs`, `a`}], valeurs de même rang alignées), `reperes` ([{`rang`, `a`}]), `lignes`, `resultat`, `bulle` |
 | `codage` | 1er codage, puis 2e codage (`a_codage2`) | `groupes` (2, [{`nom`, `valeurs`}]), `codages` (2, croissants) ; moyennes, médianes et inversion calculées par le moteur |
 | `qcm` | énoncé (suivi de la pause), une par réponse barrée, puis la bonne | `enonce`, `choix` (2 à 5), `bonne`, `barrer` ([{`choix`, `a`}]), `pause`, `a_bonne` |
+| `vecto` | une par étape de l'animation (ou `etapes`) | `animation`, `donnees` (textes {fr, en} admis), `etapes` ([[réplique, fraction], …]), `perso`, `bulle`, `a_bulle`, `cartouche`, `a_cartouche`, `pleine` ; voir « Pages vectorielles » ci-dessous |
 
 Commande : `python production/produire.py contenus/fiches/<fiche>.yaml` (aperçu), comme toute fiche.
+
+### Pages vectorielles (`vecto`, DEC-059, DEC-061, DEC-062)
+
+Graphiques, formules et figures tracés trait par trait par Manim, à l'intérieur de la grande case d'une page manga
+(bandeau, Cubo ou Lina, bulle et cartouche restent dessinés par le moteur). Chaque étape de l'animation démarre
+exactement sur son instant de voix. À n'employer que là où le mouvement fait comprendre (DEC-061) ou rend
+mieux qu'une image fixe (DEC-062), jamais pour décorer.
+
+| `animation` | Ce qu'elle montre | Étapes | `donnees` |
+|---|---|---|---|
+| `axe_tronque` | barres sur un axe qui ne part pas de zéro, puis l'axe qui redescend à zéro | 3 (5 avec `vers_zero`) | `abscisses`, `valeurs`, `tronque` {min, max, pas}, `vers_zero` {min: 0, max, pas} |
+| `double_echelle` | deux séries sur deux axes, croisement trompeur, puis passage en indice base 100 | 3 (5 avec `indice`) | `abscisses`, `gauche`/`droite` {valeurs, min, max, pas, nom}, `indice` {min, max, pas} |
+| `surface` | valeur × k dessinée en carré au côté × k (aire × k²), puis le carré juste (côté × racine de k) | 3 | `valeurs` [v, k·v], `etiquettes`, `unite` |
+| `puissances_10` | la virgule saute de chiffre en chiffre, compteur de puissance, zéros inutiles grisés | nombres + 1 | `nombres` (1 ou 2, texte, point décimal) |
+| `somme` | Σ développée terme à terme, valeurs, total, moyenne | 4 | `valeurs`, `nom`, `resultat`, `taille` |
+| `ecarts_moyenne` | preuve en image : écarts au-dessus et au-dessous de la moyenne empilés, somme nulle | 4 | `valeurs`, `nom` |
+| `fraction_grille` | b cases dont a colorées, regroupées par le pgcd, fraction simplifiée, décimal et pourcentage | 4 | `numerateur`, `denominateur` |
+| `histogramme` | table de fréquences, axes, barres une à une, polygone, forme de la distribution | 4 | `bornes`, `effectifs`, `forme` |
+
+Manim tourne dans son propre environnement (`LMEC_MANIM_PYTHON`, action `.github/actions/manim` sur GitHub
+Actions) ; sans LaTeX, les formules passent par le mathtext de matplotlib. Les images sont gardées dans
+`.cache-vectoriel/` (empreinte de la demande et du code). Code : `production/lmec/manga/vectoriel/`
+(`catalogue.py` contrôle les données sans Manim ; `animations.py` dessine). Une nouvelle animation s'ajoute dans
+ces deux fichiers, avec son test dans `production/tests/test_vectoriel.py`.
 
 ## 8. Étapes suivantes
 
