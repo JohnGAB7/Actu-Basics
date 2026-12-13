@@ -59,6 +59,10 @@ Illustrations (DEC-048) : Claude ne dessine pas les objets, décors ou designs ;
 
 Images Pixabay (DEC-060, JG, 13/12/2026) : Pixabay est une source d'images autorisée, en plus des images dessinées par ChatGPT pour JG. Clé de l'interface de programmation en secret GitHub `PIXABAY_API_KEY` (jamais dans le dépôt). Toute image retenue est téléchargée dans `assets/` avec sa provenance (page, auteur, licence) ; illustrations et images vectorielles de préférence, accordées au style manga ; jamais de logo ni de marque reconnaissable.
 
+Images d'abord sur Pixabay (DEC-063, JG, 13/12/2026) : pour les images d'une vidéo, chercher d'abord sur Pixabay (workflow `pixabay.yml`, qui pousse les candidats sur une branche de travail) ; ne demander une image ChatGPT à JG, prompt complet par image, que si rien ne convient.
+
+Plans vidéo ElevenLabs (DEC-064, JG, 13/12/2026) : ElevenLabs est ajouté (secret `ELEVENLABS_API_KEY`) pour des plans vidéo courts animés à partir de nos décors et personnages (ouvertures, transitions, scènes de situation). Les voix ne changent pas (DEC-043) ; calculs, graphiques et formules restent dessinés par le moteur. Aucun texte ni logo dans un plan, Lina jamais en miroir.
+
 Publications (DEC-049) : les 25 vidéos courtes sont passées en privé le 12/12/2026. Le registre `contenus/registre-publications.yaml` dit ce qui est en ligne ; le tenir à jour avec les liens que JG donne.
 
 Consignes de JG (DEC-050) : toute consigne ou décision de JG est consignée dans `DECISION_LOG.md` (et ici si elle touche le travail courant) dès qu'elle est donnée, et fusionnée dans `main` le jour même. Avec JG, nommer les vidéos par leur titre, jamais par leur seul code.
