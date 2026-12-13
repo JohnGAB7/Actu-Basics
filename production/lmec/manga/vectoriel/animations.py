@@ -560,7 +560,10 @@ def histogramme(o, d):
     b, n = d["bornes"], d["effectifs"]
     k = len(n)
     tete = d.get("colonnes", [mots(lg, "Classe", "Class"), mots(lg, "Effectif", "Count")])
-    w1, w2, h = 250, 150, min(80, (y1 - y0 - 200) / (k + 1))
+    larg_px = lambda m: m.width / o.u                                    # noqa: E731
+    w1 = max(250, larg_px(o.texte(tete[0], 28)) + 30)
+    w2 = max(150, larg_px(o.texte(tete[1], 28)) + 30)
+    h = min(80, (y1 - y0 - 200) / (k + 1))
     tx, ty = x0 + 30, y0 + 40
     sepc = " ; " if lg == "fr" else ", "
     hdr = mn.Rectangle(width=o.lg_px(w1 + w2), height=o.lg_px(h), fill_color=ENCRE, fill_opacity=1, stroke_width=0) \
@@ -589,14 +592,22 @@ def histogramme(o, d):
         gx.add(mn.Line(o.px(X(v), R.y1), o.px(X(v), R.y1 + 12), color=ENCRE, stroke_width=4),
                o.texte(fmt(v, lg), 26).move_to(o.px(X(v), R.y1 + 38)))
     gy = R.graduation(0, hi_ax, pas, lg, "gauche")
-    unite = o.texte(d.get("unite", ""), 26).move_to(o.px(R.x1 - 40, R.y1 + 80))
+    unite = o.texte(d.get("unite", ""), 26).move_to(o.px(R.x1 - 40, R.y1 + 80)).align_to(o.px(R.x1 + 20, 0), mn.RIGHT)
+    o.dans_zone(unite)
     barres, etiq = [], []
     for i in range(k):
         hgt = R.y1 - Yv(n[i])
         r = mn.Rectangle(width=o.lg_px(X(b[i + 1]) - X(b[i])), height=o.lg_px(hgt), color=ENCRE, stroke_width=TRAIT,
                          fill_color=BLEU, fill_opacity=1).move_to(o.px((X(b[i]) + X(b[i + 1])) / 2, R.y1 - hgt / 2))
         barres.append(r)
-        etiq.append(o.texte(fmt(n[i], lg), 30, BLANC).move_to(o.px((X(b[i]) + X(b[i + 1])) / 2, R.y1 - 30)).set_z_index(10))
+        cx = (X(b[i]) + X(b[i + 1])) / 2
+        if hgt >= 64:                                                    # dans la barre, en bas
+            et = o.texte(fmt(n[i], lg), 30, BLANC).move_to(o.px(cx, R.y1 - 30))
+        else:                                                            # au-dessus, du côté libre du polygone
+            suivant_plus_haut = i + 1 < k and n[i + 1] > n[i]
+            dx = -0.3 if suivant_plus_haut else 0.3
+            et = o.texte(fmt(n[i], lg), 30, ENCRE).move_to(o.px(cx + dx * (X(b[i + 1]) - X(b[i])), R.y1 - hgt - 26))
+        etiq.append(et.set_z_index(10))
     pts = [o.px((X(b[i]) + X(b[i + 1])) / 2, Yv(n[i])) for i in range(k)]
     poly = mn.VMobject(color=ALERTE, stroke_width=TRAIT + 2).set_points_as_corners(pts).set_z_index(5)
     dots = mn.VGroup(*[mn.Dot(p, radius=o.lg_px(11), color=ALERTE) for p in pts]).set_z_index(6)

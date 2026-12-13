@@ -1,0 +1,566 @@
+# Parcours statistique, vidéo 6 (DEC-053, DEC-054, DEC-055) : « Tableaux de fréquences, histogrammes et forme d'une
+# distribution ». BROUILLON, non validé par JG. Écrite par le fil « état des lieux » le 13/12 pour l'essai des pages
+# vectorielles (DEC-059, DEC-061, DEC-062), réservée sur l'issue #88.
+# Compétences : S2.01 (fréquences et tableaux), S2.02 (diagrammes en barres et histogrammes), S2.03 (forme d'une
+# distribution). Prérequis : vidéos 1 à 5 du parcours (variables, fractions, pourcentages, lire un graphique).
+# Fil rouge : la classe de Lina mesure le temps de trajet jusqu'à l'école (40 élèves). Exemples neufs (DEC-054).
+# Format étudiant : 3 chapitres (définition formelle, explication simple, exemples résolus, erreurs fréquentes,
+# exercices gradués jusqu'au type examen), résumé, question au public, appel à l'action au tutoiement, salutations et
+# « À suivre » (DEC-057). Actu-Basics Assurance / Insurance : entreprise fictive, annoncée comme telle.
+# Images demandées à JG le 13/12 (DEC-052, DEC-056) : objets chronometre, toise ; décor rue-ecole.
+id: 2026-12-manga-stat-06-frequences-histogrammes
+type_fiche: manga
+langues: [fr, en]
+competence:
+  fr: "Construire un tableau d'effectifs, de fréquences et de fréquences cumulées, tracer un diagramme en barres ou un histogramme adapté à la variable, et décrire la forme d'une distribution"
+  en: "Build a table of counts, relative frequencies and cumulative frequencies, draw the bar chart or histogram that suits the variable, and describe the shape of a distribution"
+validation:
+  statut: brouillon
+
+editions:
+  fr:
+    titre: "Tableaux de fréquences, histogrammes et forme d'une distribution | Parcours statistique 6"
+    miniature: "TOUTE UNE CLASSE EN UNE IMAGE"
+    description: >-
+      Sixième épisode du Parcours statistique, du niveau bac jusqu'aux examens d'actuariat. La classe de Lina mesure le
+      temps de trajet de chaque élève jusqu'à l'école. Tu apprends à ranger des données dans un tableau d'effectifs, de
+      fréquences et de fréquences cumulées ; à choisir entre un diagramme en barres et un histogramme ; à tracer un
+      histogramme juste, même quand les classes n'ont pas la même largeur, grâce à la densité ; enfin à décrire la forme
+      d'une distribution : symétrique, étalée vers la droite ou vers la gauche, avec un ou deux sommets. Définitions
+      formelles, exemples résolus pas à pas, graphiques animés, erreurs fréquentes et exercices corrigés jusqu'au type
+      examen. Actu-Basics Assurance est une entreprise fictive.
+    hashtags: ["#statistiques", "#histogramme", "#frequences", "#bac", "#manga"]
+  en:
+    titre: "Frequency tables, histograms and the shape of a distribution | Statistics path 6"
+    miniature: "A WHOLE CLASS IN ONE PICTURE"
+    description: >-
+      Sixth episode of the Statistics path, from high school to actuarial exams. Lina's class measures how long each
+      student takes to get to school. You learn to organise data in a table of counts, relative frequencies and
+      cumulative frequencies; to choose between a bar chart and a histogram; to draw a correct histogram, even when the
+      classes do not have the same width, thanks to density; and finally to describe the shape of a distribution:
+      symmetric, skewed to the right or to the left, with one or two peaks. Formal definitions, worked examples step by
+      step, animated charts, common mistakes and solved exercises up to exam level. Actu-Basics Insurance is a
+      fictional company.
+    hashtags: ["#statistics", "#histogram", "#frequency", "#highschool", "#manga"]
+
+pages:
+  # ------------------------------------------------------------------ ouverture
+  - type: scene
+    decor: rue-ecole
+    objets: [{nom: chronometre, x: 1000, y: 560, hauteur: 260, a: [1, 0.2]}]
+    persos: [{nom: lina-salue, x: 330, hauteur: 560}, {nom: cubo-joyeux, x: 1600, hauteur: 420, a: [1, 0.0]}]
+    bulles:
+      - {texte: {fr: "40 temps différents… on y voit quoi ?", en: "40 different times… what do we see?"}, x: 660, y: 200, largeur: 420, a: [2, 0.2], queue: [0.2, 1.2]}
+    cartouche: {texte: {fr: "Ranger les données, les dessiner, puis lire leur forme", en: "Organise the data, draw it, then read its shape"}, a: [3, 0.0]}
+    voix:
+      fr: ["Bonjour et bienvenue sur Actu-Basics ! Aujourd'hui, la classe de Lina mène une petite enquête.",
+           "Chaque élève a chronométré son trajet jusqu'à l'école. Il y a quarante élèves, donc quarante temps.",
+           "Lina regarde la liste et ne voit qu'une suite de nombres. Comment résumer toute une classe d'un seul coup d'œil ?",
+           "Dans cet épisode, on range les données dans un tableau, on les dessine avec un histogramme, puis on apprend à lire leur forme."]
+      en: ["Hello and welcome to Actu-Basics! Today, Lina's class is running a small survey.",
+           "Each student timed their journey to school. There are forty students, so forty times.",
+           "Lina looks at the list and only sees a string of numbers. How can we sum up a whole class at a glance?",
+           "In this episode, we organise the data in a table, draw it with a histogram, then learn to read its shape."]
+
+  - type: scene
+    decor: salle-de-classe
+    opacite_decor: 0.35
+    persos: [{nom: cubo-explique, x: 960, hauteur: 520}]
+    bulles: [{texte: {fr: "Prérequis : les vidéos 1 à 5 !", en: "Prerequisite: videos 1 to 5!"}, x: 960, y: 230, largeur: 560, a: [0, 0.2]}]
+    voix:
+      fr: ["Ceci est le sixième épisode du parcours statistique. Tu as besoin des vidéos un à cinq, surtout des types de variables, des fractions et des pourcentages."]
+      en: ["This is the sixth episode of the statistics path. You need videos one to five, especially the types of variables, fractions and percentages."]
+
+  - type: scene
+    titre: {fr: "AU PROGRAMME", en: "WHAT YOU WILL LEARN"}
+    x_liste: 880
+    liste:
+      - {texte: {fr: "Effectifs, fréquences et fréquences cumulées", en: "Counts, frequencies and cumulative frequencies"}, a: [1, 0.0]}
+      - {texte: {fr: "Diagramme en barres ou histogramme", en: "Bar chart or histogram"}, a: [2, 0.0]}
+      - {texte: {fr: "La forme d'une distribution", en: "The shape of a distribution"}, a: [3, 0.0]}
+    persos: [{nom: cubo-tableau, x: 370, hauteur: 340}]
+    voix:
+      fr: ["Voici les trois chapitres de cet épisode.",
+           "Un, ranger des données dans un tableau d'effectifs, de fréquences et de fréquences cumulées.",
+           "Deux, choisir le bon graphique, et tracer un histogramme juste.",
+           "Trois, lire la forme d'une distribution, symétrique ou étalée, avec un ou deux sommets."]
+      en: ["Here are the three chapters of this episode.",
+           "One, organise data in a table of counts, relative frequencies and cumulative frequencies.",
+           "Two, choose the right chart, and draw a correct histogram.",
+           "Three, read the shape of a distribution, symmetric or skewed, with one or two peaks."]
+
+  # ------------------------------------------------------------------ chapitre 1 · fréquences et tableaux (S2.01)
+  - type: scene
+    titre: {fr: "CHAPITRE 1", en: "CHAPTER 1"}
+    sous_titre: {fr: "effectifs et fréquences", en: "counts and frequencies"}
+    decor: salle-de-classe
+    objets: [{nom: questionnaires, x: 1000, y: 560, hauteur: 260, a: [0, 0.3]}]
+    persos: [{nom: lina-reflechie, x: 330, hauteur: 520}]
+    bulles: [{texte: {fr: "Comment je range tout ça ?", en: "How do I sort all this?"}, x: 1320, y: 340, largeur: 440, a: [0, 0.6]}]
+    voix:
+      fr: ["Chapitre un. Les élèves ont aussi noté comment ils viennent à l'école, à pied, en moto-taxi, en bus ou en voiture.",
+           "Pour résumer ces réponses, on compte combien d'élèves sont dans chaque catégorie. C'est l'effectif. Puis on calcule la part de chaque catégorie. C'est la fréquence."]
+      en: ["Chapter one. The students also wrote down how they come to school, on foot, by motorbike taxi, by bus or by car.",
+           "To sum up these answers, we count how many students are in each category. That is the count. Then we compute the share of each category. That is the relative frequency."]
+
+  - type: definition
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "effectif et fréquence", en: "count and relative frequency"}
+    hypotheses:
+      fr: "Soit une variable observée sur n individus, de modalités 1, …, k.\nEffectif de la modalité j : nombre d'individus de j. Fréquence : effectif divisé par n."
+      en: "Let a variable be observed on n individuals, with categories 1, …, k.\nCount of category j: number of individuals in j. Frequency: count divided by n."
+    formule: 'f_j=\dfrac{n_j}{n},\qquad \sum_{j=1}^{k}n_j=n,\qquad \sum_{j=1}^{k}f_j=1'
+    lecture: {fr: "Une fréquence est une part : entre 0 et 1, ou entre 0 et 100 %", en: "A frequency is a share: between 0 and 1, or between 0 and 100%"}
+    voix:
+      fr: ["Définition. On observe une variable sur n individus. L'effectif n j compte les individus de la modalité j, et la fréquence f j égale n j divisé par n.",
+           "Les effectifs s'additionnent pour donner n, et les fréquences s'additionnent pour donner un, soit cent pour cent. Une fréquence est simplement une part du total."]
+      en: ["Definition. We observe a variable on n individuals. The count n j is the number of individuals in category j, and the relative frequency f j equals n j divided by n.",
+           "The counts add up to n, and the frequencies add up to one, which is one hundred percent. A frequency is simply a share of the total."]
+
+  - type: tableau
+    titre: {fr: "EXEMPLE 1.1", en: "EXAMPLE 1.1"}
+    sous_titre: {fr: "le mode de transport", en: "the way to school"}
+    colonnes: [{fr: "Transport", en: "Transport"}, {fr: "Effectif", en: "Count"}, {fr: "Fréquence", en: "Frequency"}]
+    lignes:
+      - [{fr: "À pied", en: "On foot"}, "18", {fr: "0,45 = 45 %", en: "0.45 = 45%"}]
+      - [{fr: "Moto-taxi", en: "Motorbike taxi"}, "12", {fr: "0,30 = 30 %", en: "0.30 = 30%"}]
+      - [{fr: "Bus", en: "Bus"}, "6", {fr: "0,15 = 15 %", en: "0.15 = 15%"}]
+      - [{fr: "Voiture", en: "Car"}, "4", {fr: "0,10 = 10 %", en: "0.10 = 10%"}]
+    a_lignes: {0: [0, 0.3], 1: [0, 0.45], 2: [0, 0.6], 3: [0, 0.75]}
+    reponses: [2]
+    a_reponses: {0: [1, 0.25], 1: [1, 0.45], 2: [1, 0.65], 3: [1, 0.8]}
+    somme: {colonne: 2, tex: {fr: '\sum f_j=1=100\ \%', en: '\sum f_j=1=100\%'}, a: [2, 0.2]}
+    cartouche: {fr: "18 ÷ 40 = 0,45 · 12 ÷ 40 = 0,30 · 6 ÷ 40 = 0,15 · 4 ÷ 40 = 0,10", en: "18 ÷ 40 = 0.45 · 12 ÷ 40 = 0.30 · 6 ÷ 40 = 0.15 · 4 ÷ 40 = 0.10"}
+    a_cartouche: [1, 0.1]
+    perso: cubo-montre
+    voix:
+      fr: ["Exemple résolu. Sur les quarante élèves, dix-huit viennent à pied, douze en moto-taxi, six en bus et quatre en voiture.",
+           "On divise chaque effectif par quarante. Dix-huit sur quarante donne zéro virgule quarante-cinq. Douze sur quarante donne zéro virgule trente. Six sur quarante donne zéro virgule quinze. Quatre sur quarante donne zéro virgule dix.",
+           "Vérification, les fréquences font bien un au total, soit cent pour cent. Près de la moitié de la classe vient à pied."]
+      en: ["Worked example. Out of the forty students, eighteen walk, twelve take a motorbike taxi, six take the bus and four come by car.",
+           "We divide each count by forty. Eighteen over forty gives zero point four five. Twelve over forty gives zero point three zero. Six over forty gives zero point one five. Four over forty gives zero point one zero.",
+           "Check, the frequencies add up to one, which is one hundred percent. Almost half the class walks to school."]
+
+  - type: definition
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "classes et fréquences cumulées", en: "classes and cumulative frequencies"}
+    hypotheses:
+      fr: "Une variable continue se regroupe en classes [a ; b[ : a compris, b exclu.\nFréquence cumulée de la classe j : part des individus sous sa borne b."
+      en: "A continuous variable is grouped into classes [a, b[: a included, b excluded.\nCumulative frequency of class j: share of individuals below its bound b."
+    formule: 'F_j=f_1+f_2+\cdots+f_j=\sum_{i=1}^{j}f_i'
+    lecture: {fr: "Elle répond à : quelle part est en dessous de b ?", en: "It answers: what share lies below b?"}
+    voix:
+      fr: ["Définition. Un temps de trajet peut prendre n'importe quelle valeur, c'est une variable continue. On la regroupe en classes, de a inclus à b exclu.",
+           "La fréquence cumulée F j additionne les fréquences des classes un à j. Elle donne la part des individus dont la valeur est inférieure à la borne supérieure de la classe j."]
+      en: ["Definition. A travel time can take any value, it is a continuous variable. We group it into classes, from a included to b excluded.",
+           "The cumulative frequency F j adds up the frequencies of classes one to j. It gives the share of individuals whose value is below the upper bound of class j."]
+
+  - type: tableau
+    titre: {fr: "EXEMPLE 1.2", en: "EXAMPLE 1.2"}
+    sous_titre: {fr: "les temps de trajet", en: "the travel times"}
+    colonnes: [{fr: "Temps (min)", en: "Time (min)"}, {fr: "Effectif", en: "Count"}, {fr: "Fréquence", en: "Frequency"}, {fr: "Fréq. cumulée", en: "Cumulative"}]
+    lignes:
+      - ["[0 ; 10[", "6", {fr: "0,15", en: "0.15"}, {fr: "0,15", en: "0.15"}]
+      - ["[10 ; 20[", "14", {fr: "0,35", en: "0.35"}, {fr: "0,50", en: "0.50"}]
+      - ["[20 ; 30[", "10", {fr: "0,25", en: "0.25"}, {fr: "0,75", en: "0.75"}]
+      - ["[30 ; 40[", "6", {fr: "0,15", en: "0.15"}, {fr: "0,90", en: "0.90"}]
+      - ["[40 ; 50[", "3", {fr: "0,075", en: "0.075"}, {fr: "0,975", en: "0.975"}]
+      - ["[50 ; 60[", "1", {fr: "0,025", en: "0.025"}, {fr: "1", en: "1"}]
+    a_lignes: {0: [0, 0.4], 1: [0, 0.5], 2: [0, 0.6], 3: [0, 0.7], 4: [0, 0.8], 5: [0, 0.9]}
+    reponses: [2, 3]
+    a_reponses: {0: [1, 0.2], 1: [1, 0.35], 2: [1, 0.5], 3: [1, 0.6], 4: [1, 0.7], 5: [1, 0.8]}
+    surligne: [{ligne: 2, colonne: 3, a: [2, 0.4], etiquette: {fr: "75 % en moins de 30 min", en: "75% in under 30 min"}}]
+    perso: lina-joie
+    voix:
+      fr: ["Exemple résolu. On range les quarante temps en six classes de dix minutes. Six élèves mettent moins de dix minutes, quatorze entre dix et vingt, dix entre vingt et trente, six entre trente et quarante, trois entre quarante et cinquante, et un seul entre cinquante et soixante.",
+           "Chaque effectif divisé par quarante donne la fréquence. Puis on cumule. Zéro virgule quinze, plus zéro virgule trente-cinq, donne zéro virgule cinquante, plus zéro virgule vingt-cinq, donne zéro virgule soixante-quinze, et ainsi de suite jusqu'à un.",
+           "On lit la fréquence cumulée à trente minutes. Soixante-quinze pour cent des élèves mettent moins de trente minutes pour venir à l'école."]
+      en: ["Worked example. We sort the forty times into six classes of ten minutes. Six students take less than ten minutes, fourteen between ten and twenty, ten between twenty and thirty, six between thirty and forty, three between forty and fifty, and only one between fifty and sixty.",
+           "Each count divided by forty gives the frequency. Then we accumulate. Zero point one five, plus zero point three five, gives zero point five zero, plus zero point two five, gives zero point seven five, and so on up to one.",
+           "We read the cumulative frequency at thirty minutes. Seventy-five percent of the students take less than thirty minutes to get to school."]
+
+  - type: erreur
+    titre: {fr: "ERREUR FRÉQUENTE", en: "COMMON MISTAKE"}
+    bulle: {fr: "20 minutes : dans quelle classe ?", en: "20 minutes: which class?"}
+    faux: '[10\,;\,20]\quad [20\,;\,30]'
+    explication: {fr: '20\ \text{appartient aux deux classes : compté deux fois}', en: '20\ \text{belongs to both classes: counted twice}'}
+    cartouche: {fr: "Des classes qui se touchent : borne de gauche comprise, borne de droite exclue.", en: "Classes that touch: left bound included, right bound excluded."}
+    correction: '[10\,;\,20[\quad [20\,;\,30['
+    voix:
+      fr: ["Erreur fréquente, écrire des classes fermées des deux côtés. Un élève qui met exactement vingt minutes tombe alors dans deux classes, et il est compté deux fois.",
+           "On ferme chaque classe à gauche et on l'ouvre à droite. Vingt minutes va dans la classe de vingt à trente, et dans une seule."]
+      en: ["A common mistake is writing classes closed on both sides. A student who takes exactly twenty minutes then falls into two classes, and is counted twice.",
+           "We close each class on the left and open it on the right. Twenty minutes goes into the class from twenty to thirty, and only that one."]
+
+  - type: exercice
+    sous_titre: {fr: "exercice 1.1 · application", en: "exercise 1.1 · direct application"}
+    pause: 6
+    enonce:
+      fr: "Au club de foot, 25 joueurs : 10 défenseurs, 8 milieux, 5 attaquants, 2 gardiens.\nDonne la fréquence de chaque poste, en pourcentage."
+      en: "At the football club, 25 players: 10 defenders, 8 midfielders, 5 forwards, 2 goalkeepers.\nGive the frequency of each position, as a percentage."
+    lignes:
+      - {tex: {fr: '\dfrac{10}{25}=0{,}40\qquad \dfrac{8}{25}=0{,}32', en: '\dfrac{10}{25}=0.40\qquad \dfrac{8}{25}=0.32'}, a: [1, 0.3]}
+      - {largeur: 820, tex: {fr: '\dfrac{5}{25}=0{,}20\qquad \dfrac{2}{25}=0{,}08', en: '\dfrac{5}{25}=0.20\qquad \dfrac{2}{25}=0.08'}, a: [2, 0.2]}
+    resultat: {tex: {fr: '40\ \%+32\ \%+20\ \%+8\ \%=100\ \%', en: '40\%+32\%+20\%+8\%=100\%'}}
+    voix:
+      fr: ["À toi ! Au club de foot, il y a vingt-cinq joueurs, dix défenseurs, huit milieux, cinq attaquants et deux gardiens. Donne la fréquence de chaque poste, en pourcentage. Mets la vidéo sur pause.",
+           "Dix sur vingt-cinq donne zéro virgule quarante, et huit sur vingt-cinq donne zéro virgule trente-deux.",
+           "Cinq sur vingt-cinq donne zéro virgule vingt, et deux sur vingt-cinq donne zéro virgule zéro huit.",
+           "Soit quarante, trente-deux, vingt et huit pour cent. Le total fait bien cent pour cent."]
+      en: ["Your turn! At the football club, there are twenty-five players, ten defenders, eight midfielders, five forwards and two goalkeepers. Give the frequency of each position, as a percentage. Pause the video.",
+           "Ten over twenty-five gives zero point four zero, and eight over twenty-five gives zero point three two.",
+           "Five over twenty-five gives zero point two zero, and two over twenty-five gives zero point zero eight.",
+           "That is forty, thirty-two, twenty and eight percent. The total is indeed one hundred percent."]
+
+  - type: exercice
+    sous_titre: {fr: "exercice 1.2 · type examen", en: "exercise 1.2 · exam style"}
+    pause: 8
+    enonce:
+      fr: "Avec le tableau des temps de trajet : (a) part des élèves qui mettent 20 min ou plus ?\n(b) Nombre d'élèves qui mettent entre 10 et 40 min ?"
+      en: "Using the travel time table: (a) share of students taking 20 min or more?\n(b) Number of students taking between 10 and 40 min?"
+    lignes:
+      - {tex: {fr: '(a)\ 1-F_2=1-0{,}50=0{,}50', en: '(a)\ 1-F_2=1-0.50=0.50'}, a: [1, 0.3]}
+      - {largeur: 820, tex: {fr: '(b)\ (F_4-F_1)\times 40=(0{,}90-0{,}15)\times 40', en: '(b)\ (F_4-F_1)\times 40=(0.90-0.15)\times 40'}, a: [2, 0.3]}
+    resultat: {tex: {fr: '(a)\ 50\ \%\qquad (b)\ 0{,}75\times 40=30', en: '(a)\ 50\%\qquad (b)\ 0.75\times 40=30'}}
+    voix:
+      fr: ["Exercice de type examen. Avec le tableau des temps de trajet, quelle part des élèves met vingt minutes ou plus ? Et combien d'élèves mettent entre dix et quarante minutes ? Mets la vidéo sur pause.",
+           "Pour la question a, la fréquence cumulée à vingt minutes vaut zéro virgule cinquante. Le reste de la classe, un moins zéro virgule cinquante, soit cinquante pour cent, met vingt minutes ou plus.",
+           "Pour la question b, on soustrait deux fréquences cumulées. Zéro virgule quatre-vingt-dix à quarante minutes, moins zéro virgule quinze à dix minutes, donne zéro virgule soixante-quinze.",
+           "Zéro virgule soixante-quinze fois quarante élèves donne trente élèves. On vérifie avec les effectifs, quatorze plus dix plus six égale bien trente."]
+      en: ["Exam-style exercise. Using the travel time table, what share of students take twenty minutes or more? And how many students take between ten and forty minutes? Pause the video.",
+           "For question a, the cumulative frequency at twenty minutes is zero point five zero. The rest of the class, one minus zero point five zero, which is fifty percent, takes twenty minutes or more.",
+           "For question b, we subtract two cumulative frequencies. Zero point nine zero at forty minutes, minus zero point one five at ten minutes, gives zero point seven five.",
+           "Zero point seven five times forty students gives thirty students. We check with the counts, fourteen plus ten plus six does equal thirty."]
+
+  # ------------------------------------------------------------------ chapitre 2 · barres et histogrammes (S2.02)
+  - type: scene
+    titre: {fr: "CHAPITRE 2", en: "CHAPTER 2"}
+    sous_titre: {fr: "barres ou histogramme", en: "bars or histogram"}
+    decor: salle-de-classe
+    objets: [{nom: tablette-graphique, x: 1000, y: 560, hauteur: 280, a: [0, 0.3]}]
+    persos: [{nom: lina-reflechie, x: 330, hauteur: 520}]
+    bulles: [{texte: {fr: "Un tableau, c'est bien. Un dessin, c'est mieux !", en: "A table is good. A picture is better!"}, x: 1320, y: 340, largeur: 460, a: [0, 0.6]}]
+    voix:
+      fr: ["Chapitre deux. Un tableau est précis, mais l'œil voit plus vite sur un dessin.",
+           "Deux graphiques se ressemblent beaucoup, le diagramme en barres et l'histogramme. Ils ne servent pourtant pas aux mêmes variables."]
+      en: ["Chapter two. A table is precise, but the eye sees faster on a picture.",
+           "Two charts look very much alike, the bar chart and the histogram. Yet they are not used for the same variables."]
+
+  - type: definition
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "diagramme en barres et histogramme", en: "bar chart and histogram"}
+    hypotheses:
+      fr: "Barres : une barre séparée par modalité, hauteur = effectif.\nHistogramme : rectangles accolés sur les classes, aire proportionnelle à l'effectif."
+      en: "Bar chart: one separate bar per category, height = count.\nHistogram: adjacent rectangles over the classes, area proportional to the count."
+    formule: {fr: '\text{aire}=\text{largeur}\times\text{hauteur}\ \propto\ n_j', en: '\text{area}=\text{width}\times\text{height}\ \propto\ n_j'}
+    lecture: {fr: "Classes de même largeur : la hauteur peut être l'effectif", en: "Equal-width classes: the height can be the count"}
+    voix:
+      fr: ["Définition. Un diagramme en barres dessine une barre séparée pour chaque modalité, et sa hauteur est l'effectif. Il convient aux variables qualitatives, comme le mode de transport.",
+           "Un histogramme dessine des rectangles accolés, posés sur les classes d'une variable continue, comme un temps. C'est l'aire de chaque rectangle qui est proportionnelle à l'effectif. Si toutes les classes ont la même largeur, la hauteur peut simplement être l'effectif."]
+      en: ["Definition. A bar chart draws a separate bar for each category, and its height is the count. It suits qualitative variables, like the way to school.",
+           "A histogram draws adjacent rectangles, placed over the classes of a continuous variable, like a time. It is the area of each rectangle that is proportional to the count. If all the classes have the same width, the height can simply be the count."]
+
+  - type: vecto
+    titre: {fr: "EXEMPLE 2.1", en: "EXAMPLE 2.1"}
+    sous_titre: {fr: "du tableau à l'histogramme", en: "from table to histogram"}
+    animation: histogramme
+    donnees:
+      bornes: [0, 10, 20, 30, 40, 50, 60]
+      effectifs: [6, 14, 10, 6, 3, 1]
+      colonnes: [{fr: "Temps (min)", en: "Time (min)"}, {fr: "Effectif", en: "Count"}]
+      unite: {fr: "minutes", en: "minutes"}
+    etapes: [[0, 0.0], [1, 0.0], [1, 0.25], [2, 0.1]]
+    perso: cubo-montre
+    bulle: {fr: "La classe en un coup d'œil !", en: "The class at a glance!"}
+    a_bulle: [2, 0.6]
+    voix:
+      fr: ["Exemple résolu. On part du tableau des temps de trajet, six classes de dix minutes, et quarante élèves au total.",
+           "On trace l'axe des temps, de zéro à soixante minutes, et l'axe des effectifs. Puis chaque ligne du tableau devient un rectangle, posé sur sa classe, avec l'effectif pour hauteur. Six, quatorze, dix, six, trois et un.",
+           "En reliant le milieu du haut de chaque rectangle, on obtient le polygone des effectifs. On voit tout de suite que la plupart des élèves mettent entre dix et vingt minutes, et que quelques-uns viennent de très loin."]
+      en: ["Worked example. We start from the travel time table, six classes of ten minutes, and forty students in total.",
+           "We draw the time axis, from zero to sixty minutes, and the count axis. Then each row of the table becomes a rectangle, placed over its class, with the count as its height. Six, fourteen, ten, six, three and one.",
+           "By joining the middle of the top of each rectangle, we get the frequency polygon. We see at once that most students take between ten and twenty minutes, and that a few come from very far away."]
+
+  - type: definition
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "la densité", en: "the density"}
+    hypotheses:
+      fr: "Classes de largeurs différentes : la hauteur du rectangle est la densité,\nl'effectif divisé par l'amplitude de la classe. L'aire égale alors l'effectif."
+      en: "Classes of different widths: the height of the rectangle is the density,\nthe count divided by the width of the class. The area then equals the count."
+    formule: 'd_j=\dfrac{n_j}{a_j}\qquad a_j\times d_j=n_j'
+    lecture: {fr: "Densité = effectif par unité de largeur", en: "Density = count per unit of width"}
+    voix:
+      fr: ["Définition. Si les classes n'ont pas toutes la même largeur, on ne prend pas l'effectif pour hauteur. On prend la densité, l'effectif divisé par l'amplitude de la classe.",
+           "L'amplitude multipliée par la densité redonne l'effectif. Ainsi l'aire de chaque rectangle reste égale à son effectif, et le dessin reste honnête."]
+      en: ["Definition. If the classes do not all have the same width, we do not use the count as the height. We use the density, the count divided by the width of the class.",
+           "The width multiplied by the density gives back the count. So the area of each rectangle stays equal to its count, and the picture stays honest."]
+
+  - type: erreur
+    titre: {fr: "ERREUR FRÉQUENTE", en: "COMMON MISTAKE"}
+    bulle: {fr: "Classe large, barre haute ?", en: "Wide class, tall bar?"}
+    faux: {fr: '[30\,;\,60[\ :\ \text{hauteur}=10\ \text{élèves}', en: '[30,60[:\ \text{height}=10\ \text{students}'}
+    explication: {fr: '\text{largeur 30 : l’aire vaut }30\times 10=300', en: '\text{width 30: the area is }30\times 10=300'}
+    cartouche: {fr: "On regroupe les trois dernières classes : 6 + 3 + 1 = 10 élèves sur 30 minutes.", en: "We merge the last three classes: 6 + 3 + 1 = 10 students over 30 minutes."}
+    correction: '\dfrac{10}{30}\approx 0{,}33\ \text{élève par minute}'
+    voix:
+      fr: ["Erreur fréquente. On regroupe les trois dernières classes en une seule, de trente à soixante minutes, qui compte dix élèves. Si on dessine un rectangle de hauteur dix sur trente minutes de large, il devient énorme.",
+           "La classe est trois fois plus large, donc on divise par trente. La densité vaut dix sur trente, environ zéro virgule trente-trois élève par minute. Le rectangle redevient bas, comme il doit l'être."]
+      en: ["A common mistake. We merge the last three classes into a single one, from thirty to sixty minutes, which holds ten students. If we draw a rectangle ten high over thirty minutes of width, it becomes huge.",
+           "The class is three times wider, so we divide by thirty. The density is ten over thirty, about zero point three three students per minute. The rectangle becomes low again, as it should be."]
+
+  - type: calcul
+    titre: {fr: "EXEMPLE 2.2", en: "EXAMPLE 2.2"}
+    sous_titre: {fr: "classes inégales : les densités", en: "unequal classes: densities"}
+    lignes:
+      - {tex: {fr: '[0\,;\,10[\ :\ \dfrac{6}{10}=0{,}6\qquad [10\,;\,20[\ :\ \dfrac{14}{10}=1{,}4', en: '[0,10[:\ \dfrac{6}{10}=0.6\qquad [10,20[:\ \dfrac{14}{10}=1.4'}, a: [0, 0.4]}
+      - {tex: {fr: '[20\,;\,30[\ :\ \dfrac{10}{10}=1\qquad [30\,;\,60[\ :\ \dfrac{10}{30}\approx 0{,}33', en: '[20,30[:\ \dfrac{10}{10}=1\qquad [30,60[:\ \dfrac{10}{30}\approx 0.33'}, a: [1, 0.3]}
+      - {largeur: 820, tex: {fr: '10\times 0{,}6+10\times 1{,}4+10\times 1+30\times\dfrac{1}{3}', en: '10\times 0.6+10\times 1.4+10\times 1+30\times\dfrac{1}{3}'}, a: [2, 0.2]}
+    resultat: {tex: {fr: '6+14+10+10=40\ \text{élèves}', en: '6+14+10+10=40\ \text{students}'}, a: [2, 0.7]}
+    verification:
+      a: [3, 0.2]
+      bulle: {fr: "Les aires font bien 40 !", en: "The areas add up to 40!"}
+    voix:
+      fr: ["Exemple résolu. Avec les classes de dix minutes, la densité vaut six sur dix, soit zéro virgule six, puis quatorze sur dix, soit un virgule quatre.",
+           "Puis dix sur dix, soit un. Pour la grande classe de trente à soixante minutes, dix sur trente, environ zéro virgule trente-trois.",
+           "Vérifions avec les aires. Dix fois zéro virgule six, plus dix fois un virgule quatre, plus dix fois un, plus trente fois un tiers.",
+           "Six plus quatorze plus dix plus dix égale quarante. L'aire totale de l'histogramme égale bien le nombre d'élèves."]
+      en: ["Worked example. With the ten-minute classes, the density is six over ten, which is zero point six, then fourteen over ten, which is one point four.",
+           "Then ten over ten, which is one. For the wide class from thirty to sixty minutes, ten over thirty, about zero point three three.",
+           "Let us check with the areas. Ten times zero point six, plus ten times one point four, plus ten times one, plus thirty times one third.",
+           "Six plus fourteen plus ten plus ten equals forty. The total area of the histogram does equal the number of students."]
+
+  - type: qcm
+    sous_titre: {fr: "exercice 2.1 · application", en: "exercise 2.1 · direct application"}
+    pause: 6
+    enonce:
+      fr: "Actu-Basics Assurance veut représenter le nombre de contrats par type : auto, moto, habitation, santé. Quel graphique choisir ?"
+      en: "Actu-Basics Insurance wants to show the number of policies by type: car, motorbike, home, health. Which chart should it choose?"
+    choix:
+      - {fr: "Un histogramme", en: "A histogram"}
+      - {fr: "Un diagramme en barres", en: "A bar chart"}
+      - {fr: "Un polygone des effectifs", en: "A frequency polygon"}
+    bonne: 1
+    barrer: [{choix: 0, a: [1, 0.3]}, {choix: 2, a: [1, 0.7]}]
+    a_bonne: [2, 0.3]
+    voix:
+      fr: ["À toi ! L'entreprise fictive Actu-Basics Assurance veut représenter le nombre de contrats par type, auto, moto, habitation et santé. Quel graphique choisir ? Mets la vidéo sur pause.",
+           "Le type de contrat est une variable qualitative. Il n'y a pas de classes accolées, donc pas d'histogramme, et pas de polygone.",
+           "La bonne réponse est B, un diagramme en barres, avec une barre séparée pour chaque type de contrat."]
+      en: ["Your turn! The fictional company Actu-Basics Insurance wants to show the number of policies by type, car, motorbike, home and health. Which chart should it choose? Pause the video.",
+           "The type of policy is a qualitative variable. There are no adjacent classes, so no histogram, and no polygon.",
+           "The right answer is B, a bar chart, with a separate bar for each type of policy."]
+
+  - type: exercice
+    sous_titre: {fr: "exercice 2.2 · type examen", en: "exercise 2.2 · exam style"}
+    pause: 8
+    enonce:
+      fr: "Âges de 50 assurés : [20 ; 30[ : 10, [30 ; 40[ : 15, [40 ; 60[ : 20, [60 ; 80[ : 5.\nCalcule la densité de chaque classe. Quelle classe a le rectangle le plus haut ?"
+      en: "Ages of 50 policyholders: [20, 30[: 10, [30, 40[: 15, [40, 60[: 20, [60, 80[: 5.\nCompute the density of each class. Which class has the tallest rectangle?"
+    lignes:
+      - {tex: {fr: '\dfrac{10}{10}=1\qquad \dfrac{15}{10}=1{,}5', en: '\dfrac{10}{10}=1\qquad \dfrac{15}{10}=1.5'}, a: [1, 0.3]}
+      - {largeur: 820, tex: {fr: '\dfrac{20}{20}=1\qquad \dfrac{5}{20}=0{,}25', en: '\dfrac{20}{20}=1\qquad \dfrac{5}{20}=0.25'}, a: [2, 0.3]}
+    resultat: {tex: {fr: '[30\,;\,40[\ :\ d=1{,}5\ \text{assuré par an}', en: '[30,40[:\ d=1.5\ \text{per year of age}'}}
+    voix:
+      fr: ["Exercice de type examen. Voici les âges de cinquante assurés. Dix ont entre vingt et trente ans, quinze entre trente et quarante, vingt entre quarante et soixante, et cinq entre soixante et quatre-vingts. Calcule la densité de chaque classe, puis dis quelle classe a le rectangle le plus haut. Mets la vidéo sur pause.",
+           "Les deux premières classes font dix ans de large. Dix sur dix donne un, et quinze sur dix donne un virgule cinq.",
+           "Les deux dernières font vingt ans de large. Vingt sur vingt donne un, et cinq sur vingt donne zéro virgule vingt-cinq.",
+           "Le rectangle le plus haut est celui de trente à quarante ans, avec une densité de un virgule cinq. La classe de quarante à soixante ans a le plus grand effectif, mais elle est deux fois plus large."]
+      en: ["Exam-style exercise. Here are the ages of fifty policyholders. Ten are between twenty and thirty, fifteen between thirty and forty, twenty between forty and sixty, and five between sixty and eighty. Compute the density of each class, then say which class has the tallest rectangle. Pause the video.",
+           "The first two classes are ten years wide. Ten over ten gives one, and fifteen over ten gives one point five.",
+           "The last two are twenty years wide. Twenty over twenty gives one, and five over twenty gives zero point two five.",
+           "The tallest rectangle is the one from thirty to forty, with a density of one point five. The class from forty to sixty has the largest count, but it is twice as wide."]
+
+  # ------------------------------------------------------------------ chapitre 3 · forme d'une distribution (S2.03)
+  - type: scene
+    titre: {fr: "CHAPITRE 3", en: "CHAPTER 3"}
+    sous_titre: {fr: "la forme d'une distribution", en: "the shape of a distribution"}
+    decor: salle-de-classe
+    objets: [{nom: toise, x: 1000, y: 540, hauteur: 420, a: [0, 0.3]}]
+    persos: [{nom: lina-surprise, x: 330, hauteur: 520}]
+    bulles: [{texte: {fr: "Chaque histogramme a sa silhouette !", en: "Every histogram has its silhouette!"}, x: 1320, y: 340, largeur: 460, a: [1, 0.2]}]
+    voix:
+      fr: ["Chapitre trois. À l'infirmerie, on a aussi mesuré la taille de chaque élève avec la toise.",
+           "Comparons l'histogramme des tailles à celui des temps de trajet. Leurs silhouettes sont très différentes, et cette silhouette s'appelle la forme de la distribution."]
+      en: ["Chapter three. At the school nurse's office, each student's height was also measured with the height gauge.",
+           "Let us compare the histogram of heights with the one of travel times. Their silhouettes are very different, and this silhouette is called the shape of the distribution."]
+
+  - type: definition
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "symétrie, asymétrie, mode", en: "symmetry, skewness, mode"}
+    hypotheses:
+      fr: "Symétrique : deux moitiés en miroir. Étalée à droite : longue queue vers les grandes valeurs.\nClasse modale : la classe de plus grande densité."
+      en: "Symmetric: two mirror halves. Right-skewed: long tail towards large values.\nModal class: the class with the highest density."
+    formule: {fr: '\text{classe modale}=\text{classe de densité maximale}', en: '\text{modal class}=\text{class of maximal density}'}
+    lecture: {fr: "Un sommet : unimodale. Deux sommets : bimodale", en: "One peak: unimodal. Two peaks: bimodal"}
+    voix:
+      fr: ["Définition. Une distribution est symétrique quand les deux moitiés de l'histogramme se répondent comme dans un miroir. Elle est étalée à droite quand une longue queue part vers les grandes valeurs, et étalée à gauche quand la queue part vers les petites.",
+           "La classe modale est la classe de plus grande densité, le sommet de l'histogramme. Avec un seul sommet, la distribution est unimodale. Avec deux sommets, elle est bimodale."]
+      en: ["Definition. A distribution is symmetric when the two halves of the histogram mirror each other. It is right-skewed when a long tail goes off towards large values, and left-skewed when the tail goes towards small values.",
+           "The modal class is the class with the highest density, the peak of the histogram. With a single peak, the distribution is unimodal. With two peaks, it is bimodal."]
+
+  - type: vecto
+    titre: {fr: "EXEMPLE 3.1", en: "EXAMPLE 3.1"}
+    sous_titre: {fr: "les tailles : en cloche", en: "heights: bell-shaped"}
+    animation: histogramme
+    donnees:
+      bornes: [145, 150, 155, 160, 165, 170, 175]
+      effectifs: [2, 6, 12, 12, 6, 2]
+      colonnes: [{fr: "Taille (cm)", en: "Height (cm)"}, {fr: "Effectif", en: "Count"}]
+      unite: {fr: "cm", en: "cm"}
+      forme: {fr: "symétrique, en cloche", en: "symmetric, bell-shaped"}
+    etapes: [[0, 0.0], [0, 0.5], [1, 0.0], [2, 0.1]]
+    perso: lina-joie
+    voix:
+      fr: ["Exemple résolu. Voici les tailles des quarante élèves, en six classes de cinq centimètres, de cent quarante-cinq à cent soixante-quinze centimètres.",
+           "Les effectifs montent, deux, six, douze, puis redescendent, douze, six, deux.",
+           "Les deux moitiés se répondent exactement. La distribution est symétrique, en forme de cloche, avec son sommet au milieu, entre cent cinquante-cinq et cent soixante-cinq centimètres."]
+      en: ["Worked example. Here are the heights of the forty students, in six classes of five centimetres, from one hundred and forty-five to one hundred and seventy-five centimetres.",
+           "The counts go up, two, six, twelve, then come down again, twelve, six, two.",
+           "The two halves mirror each other exactly. The distribution is symmetric, bell-shaped, with its peak in the middle, between one hundred and fifty-five and one hundred and sixty-five centimetres."]
+
+  - type: vecto
+    titre: {fr: "EXEMPLE 3.2", en: "EXAMPLE 3.2"}
+    sous_titre: {fr: "les montants de sinistres", en: "claim amounts"}
+    animation: histogramme
+    donnees:
+      bornes: [0, 50, 100, 150, 200, 250, 300]
+      effectifs: [18, 10, 6, 3, 2, 1]
+      colonnes: [{fr: "Montant", en: "Amount"}, {fr: "Sinistres", en: "Claims"}]
+      unite: {fr: "milliers de F CFA", en: "thousand CFA F"}
+      forme: {fr: "étalée à droite", en: "right-skewed"}
+    etapes: [[0, 0.0], [0, 0.6], [1, 0.0], [2, 0.1]]
+    perso: cubo-montre
+    bulle: {fr: "La queue part vers la droite !", en: "The tail goes off to the right!"}
+    a_bulle: [2, 0.5]
+    voix:
+      fr: ["Exemple résolu. L'entreprise fictive Actu-Basics Assurance a reçu quarante déclarations de sinistres pour ses moto-taxis. On range les montants en classes de cinquante mille francs CFA.",
+           "Dix-huit petits sinistres de moins de cinquante mille francs, puis dix, six, trois, deux, et un seul très gros, entre deux cent cinquante et trois cent mille francs.",
+           "Le sommet est tout à gauche, et une longue queue part vers les gros montants. La distribution est étalée à droite. C'est la forme typique des montants de sinistres, que tu retrouveras partout en actuariat."]
+      en: ["Worked example. The fictional company Actu-Basics Insurance received forty claims for its motorbike taxis. We sort the amounts into classes of fifty thousand CFA francs.",
+           "Eighteen small claims under fifty thousand francs, then ten, six, three, two, and a single very large one, between two hundred and fifty and three hundred thousand francs.",
+           "The peak is far to the left, and a long tail goes off towards the large amounts. The distribution is right-skewed. It is the typical shape of claim amounts, which you will meet everywhere in actuarial work."]
+
+  - type: erreur
+    titre: {fr: "ERREUR FRÉQUENTE", en: "COMMON MISTAKE"}
+    bulle: {fr: "Étalée à droite = les valeurs sont à droite ?", en: "Right-skewed = values are on the right?"}
+    faux: {fr: '\text{étalée à droite}\ \Rightarrow\ \text{surtout de gros montants}', en: '\text{right-skewed}\ \Rightarrow\ \text{mostly large amounts}'}
+    explication: {fr: '18\ \text{sinistres sur }40\ \text{sont sous 50 000 F}', en: '18\ \text{claims out of }40\ \text{are under 50,000 F}'}
+    cartouche: {fr: "« Étalée à droite » parle de la queue, pas de la masse : la plupart des valeurs sont à gauche.", en: "\"Right-skewed\" is about the tail, not the bulk: most values are on the left."}
+    correction: {fr: '\text{la queue est à droite, la masse à gauche}', en: '\text{tail on the right, bulk on the left}'}
+    voix:
+      fr: ["Erreur fréquente, croire qu'une distribution étalée à droite contient surtout de grandes valeurs.",
+           "C'est l'inverse. Le mot droite désigne la queue. Ici, dix-huit sinistres sur quarante sont petits. La masse est à gauche, et seuls quelques gros sinistres s'étirent vers la droite."]
+      en: ["A common mistake is believing that a right-skewed distribution mostly contains large values.",
+           "It is the opposite. The word right refers to the tail. Here, eighteen claims out of forty are small. The bulk is on the left, and only a few large claims stretch out to the right."]
+
+  - type: qcm
+    sous_titre: {fr: "exercice 3.1 · application", en: "exercise 3.1 · direct application"}
+    pause: 6
+    enonce:
+      fr: "Au marché, on note l'heure d'arrivée de chaque client. L'histogramme a un sommet vers 8 h et un autre vers 17 h. Quelle est sa forme ?"
+      en: "At the market, the arrival time of each customer is recorded. The histogram has a peak around 8 am and another around 5 pm. What is its shape?"
+    choix:
+      - {fr: "Symétrique et unimodale", en: "Symmetric and unimodal"}
+      - {fr: "Étalée à droite", en: "Right-skewed"}
+      - {fr: "Bimodale", en: "Bimodal"}
+    bonne: 2
+    barrer: [{choix: 0, a: [1, 0.3]}, {choix: 1, a: [1, 0.7]}]
+    a_bonne: [2, 0.3]
+    voix:
+      fr: ["À toi ! Au marché, on note l'heure d'arrivée de chaque client. L'histogramme a un sommet vers huit heures du matin, et un autre vers dix-sept heures. Quelle est sa forme ? Mets la vidéo sur pause.",
+           "Unimodale voudrait dire un seul sommet, ce n'est pas le cas. Et il n'y a pas une seule longue queue d'un côté.",
+           "La bonne réponse est C, bimodale. Deux sommets signalent souvent deux groupes mélangés, ici les clients du matin et ceux de la sortie du travail."]
+      en: ["Your turn! At the market, the arrival time of each customer is recorded. The histogram has a peak around eight in the morning, and another around five in the afternoon. What is its shape? Pause the video.",
+           "Unimodal would mean a single peak, which is not the case. And there is no single long tail on one side.",
+           "The right answer is C, bimodal. Two peaks often signal two mixed groups, here the morning customers and those leaving work."]
+
+  - type: exercice
+    sous_titre: {fr: "exercice 3.2 · type examen", en: "exercise 3.2 · exam style"}
+    pause: 8
+    enonce:
+      fr: "Durées d'hospitalisation (jours) : [0 ; 2[ : 30, [2 ; 4[ : 12, [4 ; 8[ : 6, [8 ; 16[ : 2.\n(a) Densités. (b) Classe modale et forme."
+      en: "Hospital stays (days): [0, 2[: 30, [2, 4[: 12, [4, 8[: 6, [8, 16[: 2.\n(a) Densities. (b) Modal class and shape."
+    lignes:
+      - {tex: {fr: '(a)\ \dfrac{30}{2}=15\quad \dfrac{12}{2}=6\quad \dfrac{6}{4}=1{,}5\quad \dfrac{2}{8}=0{,}25', en: '(a)\ \dfrac{30}{2}=15\quad \dfrac{12}{2}=6\quad \dfrac{6}{4}=1.5\quad \dfrac{2}{8}=0.25'}, a: [1, 0.3]}
+      - {largeur: 820, tex: {fr: '(b)\ \text{densité maximale : }[0\,;\,2[', en: '(b)\ \text{maximal density: }[0,2['}, a: [2, 0.3]}
+    resultat: {tex: {fr: '\text{classe modale }[0\,;\,2[\text{, étalée à droite}', en: '\text{modal class }[0,2[\text{, right-skewed}'}}
+    voix:
+      fr: ["Exercice de type examen. Voici les durées d'hospitalisation de cinquante assurés, en jours. Trente de zéro à deux jours, douze de deux à quatre, six de quatre à huit, et deux de huit à seize. Calcule les densités, puis donne la classe modale et la forme. Mets la vidéo sur pause.",
+           "Les classes n'ont pas la même largeur. Trente sur deux donne quinze, douze sur deux donne six, six sur quatre donne un virgule cinq, et deux sur huit donne zéro virgule vingt-cinq.",
+           "La densité la plus grande est quinze, pour la classe de zéro à deux jours. C'est la classe modale.",
+           "Les densités baissent ensuite régulièrement, avec une longue queue jusqu'à seize jours. La distribution est étalée à droite, comme souvent pour des durées et des coûts."]
+      en: ["Exam-style exercise. Here are the hospital stays of fifty policyholders, in days. Thirty from zero to two days, twelve from two to four, six from four to eight, and two from eight to sixteen. Compute the densities, then give the modal class and the shape. Pause the video.",
+           "The classes do not have the same width. Thirty over two gives fifteen, twelve over two gives six, six over four gives one point five, and two over eight gives zero point two five.",
+           "The highest density is fifteen, for the class from zero to two days. It is the modal class.",
+           "The densities then fall steadily, with a long tail up to sixteen days. The distribution is right-skewed, as is often the case for durations and costs."]
+
+  # ------------------------------------------------------------------ clôture
+  - type: scene
+    titre: {fr: "RÉSUMÉ", en: "SUMMARY"}
+    x_liste: 640
+    liste:
+      - {texte: {fr: "Fréquence = effectif ÷ total ; on les cumule", en: "Frequency = count ÷ total; then accumulate"}, a: [0, 0.3]}
+      - {texte: {fr: "Barres pour une variable qualitative, histogramme pour une continue", en: "Bars for a qualitative variable, histogram for a continuous one"}, a: [1, 0.1]}
+      - {texte: {fr: "Classes inégales : hauteur = densité", en: "Unequal classes: height = density"}, a: [1, 0.6]}
+      - {texte: {fr: "Forme : symétrique, étalée, un ou deux sommets", en: "Shape: symmetric, skewed, one or two peaks"}, a: [2, 0.1]}
+    persos: [{nom: lina-joie, x: 330, hauteur: 520}]
+    voix:
+      fr: ["Résumons. La fréquence d'une modalité est son effectif divisé par le total, et les fréquences cumulées disent quelle part se trouve sous une valeur.",
+           "Pour une variable qualitative, on trace un diagramme en barres. Pour une variable continue, un histogramme, où l'aire représente l'effectif. Si les classes sont inégales, la hauteur est la densité.",
+           "Enfin, on lit la forme. Symétrique ou étalée d'un côté, avec un ou deux sommets."]
+      en: ["Let us sum up. The frequency of a category is its count divided by the total, and cumulative frequencies tell what share lies below a value.",
+           "For a qualitative variable, we draw a bar chart. For a continuous variable, a histogram, where the area represents the count. If the classes are unequal, the height is the density.",
+           "Finally, we read the shape. Symmetric or skewed to one side, with one or two peaks."]
+
+  - type: retenir
+    formule: 'f_j=\dfrac{n_j}{n}\qquad d_j=\dfrac{n_j}{a_j}'
+    phrase:
+      fr: "Avant de comparer des rectangles, vérifie la largeur des classes : c'est l'aire qui compte."
+      en: "Before comparing rectangles, check the width of the classes: the area is what counts."
+    bulle: {fr: "Ta réponse en commentaire !", en: "Your answer in the comments!"}
+    suite: {fr: "Vidéo 7 : Moyenne et médiane : calculer et choisir le bon indicateur de centre", en: "Video 7: Mean and median: computing and choosing the right measure of center"}
+    voix:
+      fr: ["À retenir, une fréquence est un effectif divisé par le total, et dans un histogramme, c'est l'aire qui représente l'effectif. Avant de comparer des rectangles, vérifie toujours la largeur des classes.",
+           "Et toi, voici ta question. Combien de minutes mets-tu pour aller à l'école ou au travail ? Dis-le en commentaire, et on dessinera l'histogramme de la communauté ! Si cet épisode t'a aidé, clique sur j'aime, partage la vidéo et abonne-toi pour suivre le parcours statistique.",
+           "Merci d'avoir suivi cet épisode, et bravo d'être allé jusqu'au bout ! Dans la prochaine vidéo, on résumera une distribution par un seul nombre, la moyenne ou la médiane, et on apprendra à choisir le bon. À très bientôt !"]
+      en: ["Key takeaway, a frequency is a count divided by the total, and in a histogram, the area represents the count. Before comparing rectangles, always check the width of the classes.",
+           "Now here is your question. How many minutes does it take you to get to school or work? Tell us in the comments, and we will draw the community's histogram! If this episode helped you, like the video, share it and subscribe to follow the statistics path.",
+           "Thanks for watching this episode, and well done for making it to the end! In the next video, we will sum up a distribution with a single number, the mean or the median, and learn to choose the right one. See you very soon!"]
+
+verifier:
+  - {expression: "18 + 12 + 6 + 4", attendu: 40, libelle: "Ex. 1.1 : total"}
+  - {expression: "18 / 40", attendu: 0.45, tolerance: 0.000001, libelle: "Ex. 1.1 : à pied"}
+  - {expression: "12 / 40", attendu: 0.30, tolerance: 0.000001, libelle: "Ex. 1.1 : moto-taxi"}
+  - {expression: "6 / 40", attendu: 0.15, tolerance: 0.000001, libelle: "Ex. 1.1 : bus"}
+  - {expression: "4 / 40", attendu: 0.10, tolerance: 0.000001, libelle: "Ex. 1.1 : voiture"}
+  - {expression: "6 + 14 + 10 + 6 + 3 + 1", attendu: 40, libelle: "Ex. 1.2 : total"}
+  - {expression: "14 / 40", attendu: 0.35, tolerance: 0.000001, libelle: "Ex. 1.2 : [10 ; 20["}
+  - {expression: "10 / 40", attendu: 0.25, tolerance: 0.000001, libelle: "Ex. 1.2 : [20 ; 30["}
+  - {expression: "3 / 40", attendu: 0.075, tolerance: 0.000001, libelle: "Ex. 1.2 : [40 ; 50["}
+  - {expression: "1 / 40", attendu: 0.025, tolerance: 0.000001, libelle: "Ex. 1.2 : [50 ; 60["}
+  - {expression: "0.15 + 0.35", attendu: 0.50, tolerance: 0.000001, libelle: "Ex. 1.2 : F2"}
+  - {expression: "0.15 + 0.35 + 0.25", attendu: 0.75, tolerance: 0.000001, libelle: "Ex. 1.2 : F3"}
+  - {expression: "0.75 + 0.15", attendu: 0.90, tolerance: 0.000001, libelle: "Ex. 1.2 : F4"}
+  - {expression: "0.90 + 0.075", attendu: 0.975, tolerance: 0.000001, libelle: "Ex. 1.2 : F5"}
+  - {expression: "0.975 + 0.025", attendu: 1, tolerance: 0.000001, libelle: "Ex. 1.2 : F6"}
+  - {expression: "10 / 25", attendu: 0.40, tolerance: 0.000001, libelle: "Exercice 1.1 : défenseurs"}
+  - {expression: "8 / 25", attendu: 0.32, tolerance: 0.000001, libelle: "Exercice 1.1 : milieux"}
+  - {expression: "5 / 25", attendu: 0.20, tolerance: 0.000001, libelle: "Exercice 1.1 : attaquants"}
+  - {expression: "2 / 25", attendu: 0.08, tolerance: 0.000001, libelle: "Exercice 1.1 : gardiens"}
+  - {expression: "1 - 0.50", attendu: 0.50, tolerance: 0.000001, libelle: "Exercice 1.2 a"}
+  - {expression: "(0.90 - 0.15) * 40", attendu: 30, tolerance: 0.000001, libelle: "Exercice 1.2 b"}
+  - {expression: "14 + 10 + 6", attendu: 30, libelle: "Exercice 1.2 b : vérification"}
+  - {expression: "6 + 3 + 1", attendu: 10, libelle: "Erreur 2 : classe [30 ; 60["}
+  - {expression: "10 / 30", attendu: 0.3333333, tolerance: 0.00001, libelle: "Erreur 2 : densité"}
+  - {expression: "10 * 0.6 + 10 * 1.4 + 10 * 1 + 30 * (1 / 3)", attendu: 40, tolerance: 0.000001, libelle: "Ex. 2.2 : aires"}
+  - {expression: "15 / 10", attendu: 1.5, tolerance: 0.000001, libelle: "Exercice 2.2 : [30 ; 40["}
+  - {expression: "20 / 20", attendu: 1, tolerance: 0.000001, libelle: "Exercice 2.2 : [40 ; 60["}
+  - {expression: "5 / 20", attendu: 0.25, tolerance: 0.000001, libelle: "Exercice 2.2 : [60 ; 80["}
+  - {expression: "10 + 15 + 20 + 5", attendu: 50, libelle: "Exercice 2.2 : total"}
+  - {expression: "2 + 6 + 12 + 12 + 6 + 2", attendu: 40, libelle: "Ex. 3.1 : tailles"}
+  - {expression: "18 + 10 + 6 + 3 + 2 + 1", attendu: 40, libelle: "Ex. 3.2 : sinistres"}
+  - {expression: "30 / 2", attendu: 15, libelle: "Exercice 3.2 : [0 ; 2["}
+  - {expression: "12 / 2", attendu: 6, libelle: "Exercice 3.2 : [2 ; 4["}
+  - {expression: "6 / 4", attendu: 1.5, tolerance: 0.000001, libelle: "Exercice 3.2 : [4 ; 8["}
+  - {expression: "2 / 8", attendu: 0.25, tolerance: 0.000001, libelle: "Exercice 3.2 : [8 ; 16["}
+  - {expression: "30 + 12 + 6 + 2", attendu: 50, libelle: "Exercice 3.2 : total"}
