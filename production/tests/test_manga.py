@@ -400,3 +400,21 @@ def test_scene_trace_profondeur_et_ambiance(tmp_path, monkeypatch):
                     str(tmp_path / "rue.wav")], check=True)
     x = scene.ambiance("rue", 4.0)
     assert len(x) == 4 * 48000 and abs(x).max() < 0.1 and abs(x[:100]).max() < abs(x[96000:96100]).max()
+
+
+def test_definition_au_tableau():
+    import numpy as np
+    d = {"type": "definition", "style": "tableau", "sous_titre": {"fr": "essai", "en": "test"},
+         "hypotheses": {"fr": "Soit n individus et k modalités.\nFréquence : effectif divisé par n.",
+                        "en": "Let n individuals and k categories.\nFrequency: count divided by n."},
+         "formule": r"f_j=\dfrac{n_j}{n}", "lecture": {"fr": "Une part du total", "en": "A share of the total"},
+         "voix": {"fr": ["Une première phrase assez longue.", "Une seconde phrase assez longue."],
+                  "en": ["A first sentence long enough.", "A second sentence long enough."]}}
+    for lg in ("fr", "en"):
+        p = pages.construire(d, lg)
+        p.caler([3.0, 3.0])
+        r = Rendu([p])
+        avant, apres = (np.asarray(r.image(p, t).convert("L")) for t in (p.debuts[0] + 0.05, p.duree - 0.1))
+        assert apres.shape == (1080, 1920)
+        assert (apres > 200).sum() > (avant > 200).sum()      # la craie s'est posée sur l'ardoise
+        assert any(e.son == "craie" for e in p.elements)

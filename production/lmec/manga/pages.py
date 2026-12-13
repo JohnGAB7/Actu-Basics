@@ -198,7 +198,10 @@ def page_question(d: dict, lg: str) -> Plan:
 
 
 def page_definition(d: dict, lg: str) -> Plan:
-    """Définition formelle. Répliques : 0 hypothèses, 1 formule (puis lecture en mots)."""
+    """Définition formelle. Répliques : 0 hypothèses, 1 formule (puis lecture en mots).
+    `style: tableau` : la même définition écrite à la craie sur le tableau, John (ou `perso`) à côté."""
+    if d.get("style") == "tableau":
+        return _definition_tableau(d, lg)
     p = Plan(tr(d["voix"], lg))
     A = (M, T_BAS + G, 1320, H - M)
     B = (1320 + G, T_BAS + G, L - M, H - M)
@@ -220,6 +223,45 @@ def page_definition(d: dict, lg: str) -> Plan:
     if d.get("bulle"):
         p.elements.append(Element(bulle(tr(d["bulle"], lg), 48, 300, queue=(0.6, 1.15)), (1620, 400), ref(d.get("a_bulle"), (1, 0.6)),
                                   "pop", son="pop"))
+    return p
+
+
+def _definition_tableau(d: dict, lg: str) -> Plan:
+    from . import craie
+    p = Plan(tr(d["voix"], lg))
+    A = (M, T_BAS + G, L - M, H - M)
+    p.cases = [Case(A, (-1, 0.1))]
+    p.elements.append(bandeau_element(tr(d.get("titre", LIBELLES[lg]["definition"]), lg),
+                                      sous_titre=tr(d.get("sous_titre", ""), lg)))
+    bx0, by0, bx1, by1 = A[0] + 28, A[1] + 24, 1440, A[3] - 22
+    p.elements.append(Element(craie.tableau_noir(bx1 - bx0, by1 - by0), centre((bx0, by0, bx1, by1)), (-1, 0.15),
+                              "fondu", 0.4, clip=clip(A)))
+    gauche, larg = bx0 + 55, bx1 - bx0 - 110
+    taille = int(d.get("taille_texte", 46))
+    lignes = craie.lignes_texte(tr(d["hypotheses"], lg), taille, larg)
+    pas, n = int(taille * 1.32), len(lignes)
+    lect = craie.lignes_texte(tr(d["lecture"], lg), 38, larg)[:1] if d.get("lecture") else []
+    reste = by1 - by0 - 130 - n * pas - 40 - (90 if lect else 0)
+    f = craie.formule_craie(tr(d["formule"], lg), larg, max(120, min(260, reste)), 116)
+    total = n * pas + 40 + f.height + (30 + lect[0].height if lect else 0)
+    haut = by0 + max(55, (by1 - by0 - 40 - total) / 2)          # le bloc est centré sur l'ardoise
+    for i, im in enumerate(lignes):
+        p.elements.append(Element(im, (gauche + im.width / 2, haut + i * pas + im.height / 2),
+                                  (0, 0.04 + 0.86 * i / max(n, 1)), "balayage", craie.duree_ecriture(im), son="craie"))
+    yf = haut + n * pas + 40 + f.height / 2
+    p.elements.append(Element(f, ((bx0 + bx1) / 2, yf), (1, 0.05), "balayage", max(1.2, craie.duree_ecriture(f)),
+                              son="craie"))
+    for im in lect:
+        p.elements.append(Element(im, ((bx0 + bx1) / 2, yf + f.height / 2 + 30 + im.height / 2),
+                                  ref(d.get("a_lecture"), (1, 0.45)), "balayage", craie.duree_ecriture(im), son="craie"))
+    nom = d.get("perso", "john-explique")
+    h = int(d.get("hauteur_perso", 620))
+    miroir = bool(d.get("miroir_perso", not nom.startswith("lina")))   # il montre le tableau ; Lina jamais en miroir
+    p.elements.append(Element(vivant(nom, h, miroir), ((1440 + L - M) / 2 + 10, A[3] - 7 - h / 2 - 4), (-1, 0.3), "glisse",
+                              clip=clip(A)))
+    if d.get("bulle"):
+        p.elements.append(Element(bulle(tr(d["bulle"], lg), 44, 300, queue=(0.5, 1.15)), (1680, 330),
+                                  ref(d.get("a_bulle"), (1, 0.6)), "pop", son="pop"))
     return p
 
 
