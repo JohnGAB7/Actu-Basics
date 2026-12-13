@@ -233,6 +233,64 @@ def test_retenir_avec_suite_demande_une_troisieme_replique_et_montre_la_video_su
         pages.construire(d, "fr")
 
 
+def test_scene_decor_video(tmp_path, monkeypatch):
+    import shutil
+    import subprocess
+    from lmec.manga import pages_donnees
+    if not shutil.which("ffmpeg"):
+        pytest.skip("ffmpeg absent")
+    monkeypatch.setattr(pages_donnees, "VIDEOS", tmp_path)
+    monkeypatch.setattr(pages_donnees, "CACHE_VIDEO", tmp_path / "cache")
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-f", "lavfi", "-i", "testsrc=size=320x240:rate=24:duration=1",
+                    str(tmp_path / "essai.mp4")], check=True)
+    d = {"type": "scene", "decor_video": "essai", "voix": {"fr": ["Une phrase assez longue ici."], "en": ["A long enough sentence here."]}}
+    p = pages.construire(d, "fr")
+    p.caler([2.0])
+    r = Rendu([p])
+    a, b, c = (r.image(p, t).convert("RGB") for t in (0.6, 0.9, p.duree - 0.1))
+    assert a.tobytes() != b.tobytes()                       # le plan bouge
+    assert c.size == (1920, 1080)                           # puis reste figé sur sa dernière image
+    d["decor_video"] = "absent"
+    with pytest.raises(pages.PageInvalide, match="plan vidéo introuvable"):
+        pages.construire(d, "fr")
+
+
+# ---------------------------------------------------------------- graphiques (vidéo 5 du Parcours statistique)
+PAGES_GRAPHIQUES = Path(__file__).resolve().parent / "donnees" / "manga-pages-graphiques.yaml"
+
+
+def test_types_graphiques_construits_dans_les_deux_langues():
+    vus = set()
+    for page in yaml.safe_load(PAGES_GRAPHIQUES.read_text(encoding="utf-8")):
+        plans = [pages.construire(page, lg) for lg in ("fr", "en")]
+        assert len(plans[0].repliques) == len(plans[1].repliques)
+        for p in plans:
+            p.caler([1.0] * len(p.repliques))
+            assert Rendu([p]).image(p, p.duree - 0.2).size == (1920, 1080)
+        vus.add(page["type"])
+    assert vus == {"graphique", "surface"}
+
+
+def test_graphiques_calculs():
+    from lmec.manga.pages_graphiques import cote_juste, graduations, hauteurs_visibles
+    assert graduations(476, 494, 2) == list(range(476, 495, 2))
+    assert hauteurs_visibles([480, 492], 476) == [4, 16]          # l'œil voit 4 fois plus, la hausse vaut 2,5 %
+    assert cote_juste(2) == pytest.approx(1.41421356)
+    with pytest.raises(pages.PageInvalide):
+        graduations(0, 10, 3)
+
+
+@pytest.mark.parametrize("page, message", [
+    ({"type": "surface", "voix": {"fr": ["Une phrase de test ici."] * 3, "en": ["A test sentence here."] * 3},
+      "valeurs": [100, 150], "etiquettes": ["a", "b"]}, "2, 3 ou 4 fois"),
+    ({"type": "graphique", "voix": {"fr": ["Une phrase de test ici."], "en": ["A test sentence here."]},
+      "abscisses": ["a", "b"], "series": [{"valeurs": [1]}], "axes": {"gauche": {"min": 0, "max": 2, "pas": 1}}},
+     "autant de valeurs"),
+])
+def test_graphiques_refusent_une_page_incoherente(page, message):
+    with pytest.raises(pages.PageInvalide, match=message):
+        pages.construire(page, "fr")
+
 def test_tableau_exercice_affiche_l_enonce_complet_puis_les_reponses():
     """DEC-058: every row of the statement is visible from the start; only the answer column fills in later."""
     page = {"type": "tableau", "colonnes": [{"fr": "Chiffre", "en": "Figure"}, {"fr": "Source", "en": "Source"}],
@@ -300,3 +358,109 @@ def test_tri_enonce_cartes_longues_et_bulle_de_conclusion():
             for b in attente:
                 if a is not b and abs(a.pos[1] - b.pos[1]) < 1:
                     assert abs(a.pos[0] - b.pos[0]) >= (a.sprite.width + b.sprite.width) / 2
+
+
+# ---------------------------------------------------------------- effets : tracé, profondeur, sons (essai du 13/12)
+def test_trace_dessine_l_encre_puis_la_couleur():
+    import numpy as np
+    from PIL import Image as I, ImageDraw
+    from lmec.manga import effets
+    im = I.new("RGBA", (120, 80), (0, 0, 0, 0))
+    dr = ImageDraw.Draw(im)
+    dr.rectangle([10, 10, 110, 70], fill=(242, 177, 52, 255), outline=(11, 21, 38, 255), width=4)
+    s = effets.trace(im, 2.0, avec_crayon=False)
+    a0, a1, a2 = (np.asarray(s(u))[..., 3] for u in (0.0, 0.8, 1.45))
+    assert a0.sum() < a1.sum() < a2.sum()                     # le dessin avance
+    centre = np.asarray(s(0.8))[40, 60]
+    assert centre[3] == 0                                     # la couleur attend la fin du trait
+    assert s(5.0) is not None and np.array_equal(np.asarray(s(5.0)), np.asarray(im))
+
+
+def test_scene_trace_profondeur_et_ambiance(tmp_path, monkeypatch):
+    import numpy as np
+    import shutil
+    import subprocess
+    from lmec.manga import scene
+    d = {"type": "scene", "decor": "salle-de-classe", "decor_trace": True, "duree_trace": 1.0, "profondeur": 30,
+         "objets": [{"nom": "toise", "x": 1500, "y": 600, "hauteur": 300, "anim": "trace"}],
+         "persos": [{"nom": "lina-surprise", "x": 330, "hauteur": 400}],
+         "voix": {"fr": ["Une phrase assez longue ici."], "en": ["A long enough sentence here."]}}
+    p = pages.construire(d, "fr")
+    p.caler([3.0])
+    r = Rendu([p])
+    debut, fin = r.image(p, 0.5).convert("L"), r.image(p, p.duree - 0.1).convert("L")
+    assert np.asarray(debut).mean() > np.asarray(fin).mean()  # au début, le décor n'est encore qu'un trait
+    if not shutil.which("ffmpeg"):
+        pytest.skip("ffmpeg absent")
+    monkeypatch.setattr(scene, "SONS", tmp_path)
+    d["ambiance"] = "absente"
+    with pytest.raises(pages.PageInvalide, match="ambiance introuvable"):
+        pages.construire(d, "fr")
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-f", "lavfi", "-i", "sine=frequency=300:duration=1",
+                    str(tmp_path / "rue.wav")], check=True)
+    x = scene.ambiance("rue", 4.0)
+    assert len(x) == 4 * 48000 and abs(x).max() < 0.1 and abs(x[:100]).max() < abs(x[96000:96100]).max()
+
+
+def test_definition_au_tableau():
+    import numpy as np
+    d = {"type": "definition", "style": "tableau", "sous_titre": {"fr": "essai", "en": "test"},
+         "hypotheses": {"fr": "Soit n individus et k modalités.\nFréquence : effectif divisé par n.",
+                        "en": "Let n individuals and k categories.\nFrequency: count divided by n."},
+         "formule": r"f_j=\dfrac{n_j}{n}", "lecture": {"fr": "Une part du total", "en": "A share of the total"},
+         "voix": {"fr": ["Une première phrase assez longue.", "Une seconde phrase assez longue."],
+                  "en": ["A first sentence long enough.", "A second sentence long enough."]}}
+    for lg in ("fr", "en"):
+        p = pages.construire(d, lg)
+        p.caler([3.0, 3.0])
+        r = Rendu([p])
+        avant, apres = (np.asarray(r.image(p, t).convert("L")) for t in (p.debuts[0] + 0.05, p.duree - 0.1))
+        assert apres.shape == (1080, 1920)
+        assert (apres > 200).sum() > (avant > 200).sum()      # la craie s'est posée sur l'ardoise
+        assert any(e.son == "craie" for e in p.elements)
+
+
+def test_trace_avec_crayon():
+    from PIL import Image as I, ImageDraw
+    from lmec.manga import effets
+    im = I.new("RGBA", (200, 120), (0, 0, 0, 0))
+    ImageDraw.Draw(im).rectangle([10, 10, 190, 110], fill=(242, 177, 52, 255), outline=(11, 21, 38, 255), width=4)
+    s = effets.trace(im, 2.0)
+    assert s(0.5).size == s(5.0).size and s(5.0).width > im.width     # toile élargie, le crayon peut dépasser
+    d = effets.trace(im, 2.0, deborde=False)
+    assert d(0.5).size == im.size
+
+
+def test_jingle_pauses_et_bruitages():
+    d = {"type": "scene", "pause_debut": 3.0, "pause_fin": 3.0,
+         "bruitages": [{"nom": "jingle", "a": [-1, 0.0], "volume": 2.0}],
+         "voix": {"fr": ["Une phrase assez longue ici."], "en": ["A long enough sentence here."]}}
+    p = pages.construire(d, "fr")
+    p.caler([2.0])
+    assert p.debuts[0] == 3.0 and p.duree > 3.0 + 2.0 + 3.0
+    assert p.sons == [((-1, 0.0), "jingle", 2.0)]
+    d["bruitages"] = [{"nom": "absent"}]
+    with pytest.raises(pages.PageInvalide, match="bruitage introuvable"):
+        pages.construire(d, "fr")
+
+
+def test_bouche_et_clignement(tmp_path, monkeypatch):
+    import shutil
+    from lmec.manga import pages as P
+    for nom in ("lina-neutre", "lina-neutre--parle", "lina-neutre--a", "lina-neutre--cligne"):
+        src = P.PERSONNAGES / "lina-neutre.png"
+        shutil.copy(src, tmp_path / f"{nom}.png")
+    from PIL import Image as I
+    for v, c in (("parle", (255, 0, 0, 255)), ("a", (0, 255, 0, 255)), ("cligne", (0, 0, 255, 255))):
+        im = I.open(tmp_path / f"lina-neutre--{v}.png").convert("RGBA")
+        im.paste(c, (0, 0, im.width // 3, im.height // 3))
+        im.save(tmp_path / f"lina-neutre--{v}.png")
+    monkeypatch.setattr(P, "PERSONNAGES", tmp_path)
+    P.perso.cache_clear()
+    assert P.variantes("lina-neutre") == ["parle", "a", "cligne"]
+    sp = P.vivant("lina-neutre", 300, parle=lambda u: 1.0 <= u <= 3.0)
+    coins = {sp(u).getpixel((5, 30))[:3] for u in [1.0 + i / 30 for i in range(60)]}
+    assert len(coins) >= 2                                   # la bouche change pendant la réplique
+    assert sp(2.8 + 0.0).size == sp(0.0).size
+    assert any(sp(u).getpixel((5, 30))[:3] == (0, 0, 255) for u in [i / 30 for i in range(30 * 8)] if not 1.0 <= u <= 3.0)
+    P.perso.cache_clear()

@@ -162,8 +162,33 @@ Champs par type de page (les instants `a: [réplique, fraction]` sont facultatif
 | `regles` | 0 repères, puis une par ligne de calcul | `regles` ([{`nom`, `valeurs`, `a`}], valeurs de même rang alignées), `reperes` ([{`rang`, `a`}]), `lignes`, `resultat`, `bulle` |
 | `codage` | 1er codage, puis 2e codage (`a_codage2`) | `groupes` (2, [{`nom`, `valeurs`}]), `codages` (2, croissants) ; moyennes, médianes et inversion calculées par le moteur |
 | `qcm` | énoncé (suivi de la pause), une par réponse barrée, puis la bonne | `enonce`, `choix` (2 à 5), `bonne`, `barrer` ([{`choix`, `a`}]), `pause`, `a_bonne` |
+| `vecto` | une par étape de l'animation (ou `etapes`) | `animation`, `donnees` (textes {fr, en} admis), `etapes` ([[réplique, fraction], …]), `perso`, `bulle`, `a_bulle`, `cartouche`, `a_cartouche`, `pleine` ; voir « Pages vectorielles » ci-dessous |
 
 Commande : `python production/produire.py contenus/fiches/<fiche>.yaml` (aperçu), comme toute fiche.
+
+### Pages vectorielles (`vecto`, DEC-059, DEC-061, DEC-062)
+
+Graphiques, formules et figures tracés trait par trait par Manim, à l'intérieur de la grande case d'une page manga
+(bandeau, Cubo ou Lina, bulle et cartouche restent dessinés par le moteur). Chaque étape de l'animation démarre
+exactement sur son instant de voix. À n'employer que là où le mouvement fait comprendre (DEC-061) ou rend
+mieux qu'une image fixe (DEC-062), jamais pour décorer.
+
+| `animation` | Ce qu'elle montre | Étapes | `donnees` |
+|---|---|---|---|
+| `axe_tronque` | barres sur un axe qui ne part pas de zéro, puis l'axe qui redescend à zéro | 3 (5 avec `vers_zero`) | `abscisses`, `valeurs`, `tronque` {min, max, pas}, `vers_zero` {min: 0, max, pas} |
+| `double_echelle` | deux séries sur deux axes, croisement trompeur, puis passage en indice base 100 | 3 (5 avec `indice`) | `abscisses`, `gauche`/`droite` {valeurs, min, max, pas, nom}, `indice` {min, max, pas} |
+| `surface` | valeur × k dessinée en carré au côté × k (aire × k²), puis le carré juste (côté × racine de k) | 3 | `valeurs` [v, k·v], `etiquettes`, `unite` |
+| `puissances_10` | la virgule saute de chiffre en chiffre, compteur de puissance, zéros inutiles grisés | nombres + 1 | `nombres` (1 ou 2, texte, point décimal) |
+| `somme` | Σ développée terme à terme, valeurs, total, moyenne | 4 | `valeurs`, `nom`, `resultat`, `taille` |
+| `ecarts_moyenne` | preuve en image : écarts au-dessus et au-dessous de la moyenne empilés, somme nulle | 4 | `valeurs`, `nom` |
+| `fraction_grille` | b cases dont a colorées, regroupées par le pgcd, fraction simplifiée, décimal et pourcentage | 4 | `numerateur`, `denominateur` |
+| `histogramme` | table de fréquences, axes, barres une à une, polygone, forme de la distribution | 4 | `bornes`, `effectifs`, `forme` |
+
+Manim tourne dans son propre environnement (`LMEC_MANIM_PYTHON`, action `.github/actions/manim` sur GitHub
+Actions) ; sans LaTeX, les formules passent par le mathtext de matplotlib. Les images sont gardées dans
+`.cache-vectoriel/` (empreinte de la demande et du code). Code : `production/lmec/manga/vectoriel/`
+(`catalogue.py` contrôle les données sans Manim ; `animations.py` dessine). Une nouvelle animation s'ajoute dans
+ces deux fichiers, avec son test dans `production/tests/test_vectoriel.py`.
 
 ## 8. Étapes suivantes
 
@@ -193,6 +218,11 @@ Banque actuelle (`assets/illustrations/manga/`, découpée par `python -m lmec.m
 - décors (`decors/`, cases larges) : salle-de-classe, marche, arret-bus, bureau-assurance, bibliotheque, terrain-foot (noms corrigés le 12/12 : les quatre premiers fichiers étaient permutés).
 - Toutes les images sont dans le dépôt (DEC-055) : sources de JG dans `assets/illustrations/manga/sources/`, découpes à côté. Avant de demander une image à JG, chercher dans la banque.
 - Type de page `scene` (décor, personnages, objets, bulles, liste, cartouche) : voir `pages_donnees.py`.
+- Plans vidéo (DEC-064) : un plan court généré par JG dans une appli de vidéo IA à partir d'un décor de la banque (image de départ seule, 1080p ou plus, 5 s, sans texte ni logo) est rangé dans `assets/videos/manga/<nom>.mp4` avec sa provenance (`<nom>.txt` : appli, date, image de départ, prompt). Dans une page `scene`, `decor_video: <nom>` le joue comme décor de case, une fois, puis le fige sur sa dernière image ; son son est ignoré. Réservé aux ouvertures, là où le mouvement accroche.
+- Effets des pages `scene` (essai demandé par JG le 13/12/2026, outils libres, calculés par le moteur dans `effets.py`) :
+  `decor_trace: true` (le décor se dessine trait d'encre par trait d'encre en `duree_trace` s, 3 par défaut, puis ses couleurs se posent ; les personnages arrivent ensuite), `anim: trace` sur un objet (même effet, 1,8 s), `profondeur: <px>` (travelling lent à plusieurs plans : le décor glisse de px, personnages et objets 1,6 fois plus ; 24 à 30 conseillé), `ambiance: <nom>` (son d'ambiance de `assets/sons/manga/`, bouclé très bas sous la voix). Un crayon (Pixabay 1555909, `objets/crayon-ecriture.png`) suit la pointe du trait pendant le tracé et le bruit du crayon l'accompagne ; un enregistrement libre de droits `assets/sons/manga/crayon.*` remplace le son calculé. Chaque son a sa provenance (`<nom>.txt`) ; les sons sont créés par Claude via `sons.yml` (DEC-065). Sur toute page : `bruitages: [{nom, a, volume}]` (ex. `jingle` à l'ouverture et à la fin), `pause_debut` / `pause_fin` (secondes de silence avant la première ou après la dernière réplique, pour laisser passer le jingle). Usage : ouvertures de vidéo et de chapitre, pas sur les pages d'exercice (DEC-061).
+- Leçon au tableau (`style: tableau` sur une page `definition`, `craie.py`) : le tableau vert est dessiné par le moteur, les hypothèses s'y écrivent à la craie ligne après ligne, puis la formule (craie jaune) et la phrase de lecture ; John (par défaut, `perso` pour un autre ; Lina jamais en miroir) montre le tableau. Crissement de craie à chaque ligne. Espace insécable dans le texte = jamais de coupure à cet endroit.
+- Personnages vivants (amélioration 4) : si un dessin a ses variantes `<nom>--parle`, `<nom>--a`, `<nom>--cligne` (planche ChatGPT de JG, mêmes pose et cadrage, seuls bouche et yeux changent), le personnage cligne des yeux, et sa bouche bouge pendant les répliques quand `parle: true` (persos d'une page `scene`) ; John au tableau parle par défaut. Dessins disponibles (planches `sources/expressions-*.png` du 14/12, découpées par `decoupe.expressions()`) : `lina-buste`, `cubo-face` (bouche et clignement), `john-presente` (bouche seulement : la 4e image de sa planche était un clin d'œil, écarté). John au tableau = `john-presente`.
 Les formules, arbres et graphiques chiffrés restent dessinés par le moteur (chaque nombre vérifié), jamais par ChatGPT.
 
 **Pixabay d'abord (DEC-063)** : Claude lance le workflow « Recherche Pixabay » (`pixabay.yml`, champ `recherches` : « nom | mots-clés en anglais | type » séparées par « ; », champ `branche` : une branche de travail). Les candidats, leur provenance et une planche numérotée arrivent sur cette branche. Claude choisit ; si rien ne convient, il demande l'image à JG avec un prompt ChatGPT complet.

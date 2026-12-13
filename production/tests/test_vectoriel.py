@@ -1,0 +1,98 @@
+"""Pages vectorielles du manga (DEC-059, DEC-061, DEC-062) : type de page `vecto`, données contrôlées sans Manim,
+rendu Manim vérifié seulement si Manim est disponible."""
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+
+import pytest
+
+RACINE = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(RACINE / "production"))
+
+from lmec.manga import pages  # noqa: E402
+from lmec.manga.pages import PageInvalide  # noqa: E402
+from lmec.manga.vectoriel import Clip, python_manim, traduire  # noqa: E402
+from lmec.manga.vectoriel.catalogue import ANIMATIONS  # noqa: E402
+
+VOIX4 = {"fr": ["Première phrase de la page.", "Deuxième phrase de la page.", "Troisième phrase de la page.",
+                "Quatrième phrase de la page."],
+         "en": ["First sentence of the page.", "Second sentence of the page.", "Third sentence of the page.",
+                "Fourth sentence of the page."]}
+
+EXEMPLES = {
+    "axe_tronque": ({"abscisses": ["2024", "2025"], "valeurs": [142, 148], "tronque": {"min": 140, "max": 150, "pas": 2},
+                     "vers_zero": {"min": 0, "max": 150, "pas": 25}}, 5),
+    "double_echelle": ({"abscisses": ["2021", "2022", "2023"], "gauche": {"valeurs": [10, 12, 14], "min": 10, "max": 15, "pas": 1},
+                        "droite": {"valeurs": [200, 210, 230], "min": 150, "max": 250, "pas": 20}}, 3),
+    "surface": ({"valeurs": [150, 300], "etiquettes": ["2024", "2025"]}, 3),
+    "puissances_10": ({"nombres": ["4500000000", "0.00032"]}, 3),
+    "somme": ({"valeurs": [12, 15, 9, 20, 14]}, 4),
+    "ecarts_moyenne": ({"valeurs": [12, 15, 9, 20, 14]}, 4),
+    "fraction_grille": ({"numerateur": 18, "denominateur": 24}, 4),
+    "histogramme": ({"bornes": [0, 10, 20, 30], "effectifs": [4, 9, 5]}, 4),
+}
+
+
+def page(animation, donnees, **extra):
+    return {"type": "vecto", "titre": {"fr": "ESSAI", "en": "TEST"}, "animation": animation, "donnees": donnees,
+            "voix": VOIX4, **extra}
+
+
+@pytest.mark.parametrize("nom", sorted(ANIMATIONS))
+def test_chaque_animation_a_un_exemple_et_un_nombre_d_etapes(nom):
+    donnees, n = EXEMPLES[nom]
+    assert ANIMATIONS[nom](donnees) == n
+
+
+@pytest.mark.parametrize("animation,donnees", [
+    ("surface", {"valeurs": [150, 450.5], "etiquettes": ["a", "b"]}),
+    ("fraction_grille", {"numerateur": 3, "denominateur": 4}),
+    ("histogramme", {"bornes": [0, 10, 25], "effectifs": [3, 4]}),
+    ("axe_tronque", {"abscisses": ["a", "b"], "valeurs": [100, 160], "tronque": {"min": 140, "max": 150, "pas": 2}}),
+    ("somme", {}),
+])
+def test_donnees_incoherentes_refusees(animation, donnees):
+    with pytest.raises(PageInvalide):
+        ANIMATIONS[animation](donnees)
+
+
+def test_animation_inconnue_refusee():
+    with pytest.raises(PageInvalide):
+        pages.construire(page("inconnue", {}), "fr")
+
+
+def test_page_vecto_se_construit_sans_manim_et_cale_les_etapes():
+    p = pages.construire(page("somme", EXEMPLES["somme"][0]), "fr")
+    clip = next(e.sprite for e in p.elements if isinstance(e.sprite, Clip))
+    p.caler([3.0, 3.0, 3.0, 3.0])
+    assert len(clip.refs) == 4
+    debuts = clip.instants()
+    assert debuts == sorted(debuts) and debuts[0] < 3.0 < debuts[1]
+
+
+def test_nombre_d_instants_controle():
+    with pytest.raises(PageInvalide):
+        pages.construire(page("somme", EXEMPLES["somme"][0], etapes=[[0, 0], [1, 0]]), "fr")
+    with pytest.raises(PageInvalide):
+        pages.construire(page("surface", EXEMPLES["surface"][0], etapes=[[0, 0], [1, 0], [9, 0]]), "fr")
+
+
+def test_textes_traduits_dans_les_donnees():
+    d = {"resultat": {"fr": "moyenne", "en": "mean"}, "liste": [{"fr": "a", "en": "b"}], "n": 3}
+    assert traduire(d, "en") == {"resultat": "mean", "liste": ["b"], "n": 3}
+
+
+@pytest.mark.skipif(python_manim() is None, reason="Manim absent (LMEC_MANIM_PYTHON non défini)")
+def test_rendu_manim_suit_la_voix(tmp_path, monkeypatch):
+    import lmec.manga.vectoriel as V
+    from lmec.manga.scene import Rendu
+    monkeypatch.setattr(V, "CACHE", tmp_path)
+    p = pages.construire(page("fraction_grille", EXEMPLES["fraction_grille"][0]), "fr")
+    p.caler([1.5, 1.5, 1.5, 1.5])
+    R = Rendu([p])
+    debut = R.image(p, 0.05).convert("RGB")
+    fin = R.image(p, p.duree - 0.05).convert("RGB")
+    assert debut.tobytes() != fin.tobytes()
+    clip = next(e.sprite for e in p.elements if isinstance(e.sprite, Clip))
+    assert clip.n >= int(p.duree * 24) - 2

@@ -1,0 +1,643 @@
+"""Animations vectorielles (côté Manim). Chaque animation reçoit les outils (o) et les données de la fiche, déjà
+traduites, et renvoie la liste de ses étapes : chaque étape est une fonction appelée au moment de la jouer, qui
+renvoie une liste d'animations simultanées ou une o.Suite de temps successifs. Les nombres affichés sont calculés
+ici à partir des données ; le contrôle des données est fait côté moteur (catalogue.py).
+
+Règles de style (DEC-059, DEC-061, DEC-062) : trait d'encre épais, palette de la charte, police BD pour les mots,
+mathtext pour les formules ; on n'anime que ce qui sert la compréhension."""
+from __future__ import annotations
+
+import math
+from decimal import Decimal
+
+from rendu_manim import ALERTE, BLANC, BLEU, ENCRE, GRIS, OR
+
+TRAIT = 6
+
+
+def fmt(v: float, lg: str, dec: int = 0) -> str:
+    s = f"{v:,.{dec}f}"
+    if lg == "fr":
+        s = s.replace(",", " ").replace(".", ",")
+    return s
+
+
+def pas_joli(etendue: float, n: int = 5) -> float:
+    brut = etendue / n
+    e = 10 ** math.floor(math.log10(brut))
+    for m in (1, 2, 2.5, 5, 10):
+        if m * e >= brut:
+            return m * e
+    return 10 * e
+
+
+def mots(lg: str, fr: str, en: str) -> str:
+    return fr if lg == "fr" else en
+
+
+# ---------------------------------------------------------------- repère commun (axes en pixels)
+class Repere:
+    def __init__(self, o, x0, y0, x1, y1):
+        self.o, self.x0, self.y0, self.x1, self.y1 = o, x0, y0, x1, y1
+
+    def y(self, v, lo, hi):
+        return self.y1 - (v - lo) / (hi - lo) * (self.y1 - self.y0)
+
+    def axes(self, droite: bool = False):
+        mn, o = self.o.mn, self.o
+        g = mn.VGroup(mn.Line(o.px(self.x0, self.y1), o.px(self.x1 + 30, self.y1), color=ENCRE, stroke_width=TRAIT),
+                      mn.Line(o.px(self.x0, self.y1), o.px(self.x0, self.y0 - 30), color=ENCRE, stroke_width=TRAIT))
+        if droite:
+            g.add(mn.Line(o.px(self.x1, self.y1), o.px(self.x1, self.y0 - 30), color=ENCRE, stroke_width=TRAIT))
+        return g
+
+    def graduation(self, lo, hi, pas, lg, cote="gauche", couleur=ENCRE, dec=0, taille=30):
+        mn, o = self.o.mn, self.o
+        g = mn.VGroup()
+        n = round((hi - lo) / pas)
+        x = self.x0 if cote == "gauche" else self.x1
+        sens = -1 if cote == "gauche" else 1
+        for k in range(n + 1):
+            v = lo + k * pas
+            yy = self.y(v, lo, hi)
+            g.add(mn.Line(o.px(x, yy), o.px(x + sens * 14, yy), color=ENCRE, stroke_width=4))
+            t = o.texte(fmt(v, lg, dec), taille, couleur)
+            t.move_to(o.px(x + sens * 24, yy)).shift(sens * mn.RIGHT * t.width / 2)
+            g.add(t)
+        return g
+
+
+def _zigzag(o, x, y):
+    mn = o.mn
+    pts = [o.px(x, y), o.px(x - 12, y - 8), o.px(x + 12, y - 20), o.px(x - 12, y - 32), o.px(x, y - 40)]
+    return mn.VMobject(color=ALERTE, stroke_width=TRAIT).set_points_as_corners(pts)
+
+
+# ---------------------------------------------------------------- axe tronqué → axe à zéro
+def axe_tronque(o, d):
+    mn, lg = o.mn, o.lg
+    x0, y0, x1, y1 = o.zone
+    R = Repere(o, x0 + 190, y0 + 200, x1 - 110, y1 - 120)
+    vals, labs = d["valeurs"], d["abscisses"]
+    T, Z = d["tronque"], d.get("vers_zero")
+    s = mn.ValueTracker(0.0)
+    lo = lambda: T["min"] * (1 - s.get_value())                                   # noqa: E731
+    hi = lambda: T["max"] + ((Z["max"] if Z else T["max"]) - T["max"]) * s.get_value()   # noqa: E731
+    n = len(vals)
+    larg = (R.x1 - R.x0) / n
+    W = larg * 0.56
+
+    def barre(i):
+        h = max(0.0, R.y1 - R.y(vals[i], lo(), hi()))
+        cx = R.x0 + larg * (i + 0.5)
+        r = mn.Rectangle(width=o.lg_px(W), height=max(o.lg_px(h), 1e-3), color=ENCRE, stroke_width=TRAIT,
+                         fill_color=BLEU, fill_opacity=1)
+        r.move_to(o.px(cx, R.y1 - h / 2))
+        return r
+
+    def etiquette(i):
+        h = max(0.0, R.y1 - R.y(vals[i], lo(), hi()))
+        return o.texte(fmt(vals[i], lg), 38).move_to(o.px(R.x0 + larg * (i + 0.5), R.y1 - h - 34))
+
+    def graduation():
+        a, b = lo(), hi()
+        if s.get_value() < 1e-6:
+            p = T["pas"]
+        elif Z and s.get_value() > 1 - 1e-6:
+            p = Z["pas"]
+        else:
+            p = pas_joli(b - a)
+        debut = math.ceil(a / p - 1e-9) * p
+        g = mn.VGroup()
+        v = debut
+        while v <= b + 1e-9:
+            yy = R.y(v, a, b)
+            g.add(mn.Line(o.px(R.x0, yy), o.px(R.x0 - 14, yy), color=ENCRE, stroke_width=4))
+            t = o.texte(fmt(v, lg), 30)
+            g.add(t.move_to(o.px(R.x0 - 26, yy)).shift(mn.LEFT * t.width / 2))
+            v += p
+        return g
+
+    axes = R.axes()
+    unite = o.texte(d.get("unite", ""), 28).move_to(o.px(R.x0, R.y0 - 70))
+    xlab = mn.VGroup(*[o.texte(str(labs[i]), 34).move_to(o.px(R.x0 + larg * (i + 0.5), R.y1 + 40)) for i in range(n)])
+    etat = {}
+
+    def e_axes():
+        etat["grad"] = mn.always_redraw(graduation)
+        etat["zz"] = _zigzag(o, R.x0, R.y1 - 6)
+        return [mn.Create(axes), mn.FadeIn(etat["grad"]), mn.FadeIn(unite), mn.FadeIn(xlab), mn.Create(etat["zz"])]
+
+    def e_barres():
+        etat["barres"] = [mn.always_redraw(lambda i=i: barre(i)) for i in range(n)]
+        etat["etiq"] = [mn.always_redraw(lambda i=i: etiquette(i)) for i in range(n)]
+        return o.Suite([[mn.GrowFromEdge(barre(i), mn.DOWN)] for i in range(n)] +
+                       [[mn.FadeIn(mn.VGroup(*etat["barres"])), mn.FadeIn(mn.VGroup(*etat["etiq"]))]])
+
+    def e_rapport():
+        hs = [v - T["min"] for v in vals]
+        k = hs[-1] / hs[0] if hs[0] else 0
+        cercle = mn.Circle(radius=o.lg_px(34), color=ALERTE, stroke_width=TRAIT).move_to(o.px(R.x0 - 50, R.y1))
+        acc = []
+        for i in (0, n - 1):
+            cx = R.x0 + larg * (i + 0.5) + W / 2 + 34
+            top = R.y(vals[i], T["min"], T["max"])
+            fl = mn.DoubleArrow(o.px(cx, R.y1), o.px(cx, top), color=OR, stroke_width=TRAIT, buff=0,
+                                tip_length=o.lg_px(22))
+            acc += [fl, o.texte(fmt(hs[i], lg), 34, ALERTE).next_to(fl, mn.RIGHT, buff=o.lg_px(8))]
+        fois = o.carte(o.texte(mots(lg, f"à l'œil : {fmt(k, lg, 1 if k % 1 else 0)} fois plus haute",
+                                    f"to the eye: {fmt(k, lg, 1 if k % 1 else 0)} times taller"), 40, ALERTE), fond=BLANC)
+        fois.move_to(o.px((R.x0 + R.x1) / 2 + 60, y0 + 70))
+        etat["rapport"] = mn.VGroup(cercle, *acc, fois)
+        return o.Suite([[mn.Create(cercle)], [mn.GrowFromCenter(a) for a in acc[::2]] + [mn.FadeIn(t) for t in acc[1::2]],
+                        [mn.FadeIn(fois, scale=1.3)]])
+
+    def e_zero():
+        return o.Suite([[mn.FadeOut(etat["rapport"]), mn.FadeOut(etat["zz"])],
+                        [s.animate(rate_func=mn.smooth).set_value(1.0)], 0.3])
+
+    def e_vrai():
+        top = [R.y(v, 0, Z["max"]) for v in vals]
+        evo = (vals[-1] - vals[0]) / vals[0] * 100
+        xa = R.x0 + larg * 0.5 + W / 2
+        xb = R.x0 + larg * (n - 0.5) + W / 2 + 40
+        ligne = mn.DashedLine(o.px(xa, top[0]), o.px(xb, top[0]), color=OR, stroke_width=5)
+        fl = mn.DoubleArrow(o.px(xb, top[0]), o.px(xb, top[-1]), color=ALERTE, stroke_width=TRAIT, buff=0,
+                            tip_length=o.lg_px(16))
+        carte = o.carte(o.texte(mots(lg, f"en réalité : + {fmt(evo, lg, 1)} %", f"in reality: + {fmt(evo, lg, 1)}%"),
+                                40, ENCRE), fond=OR)
+        carte.move_to(o.px((R.x0 + R.x1) / 2 + 60, y0 + 70))
+        return o.Suite([[mn.Create(ligne)], [mn.GrowFromCenter(fl)], [mn.FadeIn(carte, scale=1.3)]])
+
+    etapes = [e_axes, e_barres, e_rapport]
+    if Z:
+        etapes += [e_zero, e_vrai]
+    return etapes
+
+
+# ---------------------------------------------------------------- double échelle → indice base 100
+def double_echelle(o, d):
+    mn, lg = o.mn, o.lg
+    x0, y0, x1, y1 = o.zone
+    R = Repere(o, x0 + 200, y0 + 110, x1 - 200, y1 - 120)
+    G, D, I = d["gauche"], d["droite"], d.get("indice")
+    labs = d["abscisses"]
+    n = len(labs)
+    xs = [R.x0 + (R.x1 - R.x0) * (i + 0.5) / n for i in range(n)]
+    cg, cd = BLEU, ALERTE
+
+    def courbe(vals, lo, hi, couleur):
+        pts = [o.px(xs[i], R.y(vals[i], lo, hi)) for i in range(n)]
+        ligne = mn.VMobject(color=couleur, stroke_width=TRAIT + 2).set_points_as_corners(pts)
+        points = mn.VGroup(*[mn.Dot(p, radius=o.lg_px(11), color=couleur) for p in pts])
+        return mn.VGroup(ligne, points)
+
+    axes = R.axes(droite=True)
+    xlab = mn.VGroup(*[o.texte(str(labs[i]), 30).move_to(o.px(xs[i], R.y1 + 38)) for i in range(n)])
+    gg = R.graduation(G["min"], G["max"], G["pas"], lg, "gauche", cg)
+    gd = R.graduation(D["min"], D["max"], D["pas"], lg, "droite", cd)
+    lg_nom = o.texte(G.get("nom", ""), 28, cg).move_to(o.px(R.x0 + 10, R.y0 - 58)).align_to(o.px(R.x0 - 60, 0), mn.LEFT)
+    ld_nom = o.texte(D.get("nom", ""), 28, cd).move_to(o.px(R.x1, R.y0 - 58)).align_to(o.px(R.x1 + 60, 0), mn.RIGHT)
+    cG = courbe(G["valeurs"], G["min"], G["max"], cg)
+    cD = courbe(D["valeurs"], D["min"], D["max"], cd)
+    etat = {}
+
+    def e_gauche():
+        return o.Suite([[mn.Create(axes[:2]), mn.FadeIn(xlab)], [mn.FadeIn(gg), mn.FadeIn(lg_nom)],
+                        [mn.Create(cG[0]), mn.LaggedStart(*[mn.GrowFromCenter(p) for p in cG[1]], lag_ratio=0.2)]])
+
+    def e_droite():
+        return o.Suite([[mn.Create(axes[2]), mn.FadeIn(gd), mn.FadeIn(ld_nom)],
+                        [mn.Create(cD[0]), mn.LaggedStart(*[mn.GrowFromCenter(p) for p in cD[1]], lag_ratio=0.2)]])
+
+    def e_croise():
+        pg = [(xs[i], R.y(G["valeurs"][i], G["min"], G["max"])) for i in range(n)]
+        pd = [(xs[i], R.y(D["valeurs"][i], D["min"], D["max"])) for i in range(n)]
+        croix = None
+        for i in range(n - 1):
+            a0, a1 = pg[i][1] - pd[i][1], pg[i + 1][1] - pd[i + 1][1]
+            if a0 == 0 or a0 * a1 < 0:
+                f = a0 / (a0 - a1) if a0 != a1 else 0
+                croix = (pg[i][0] + f * (pg[i + 1][0] - pg[i][0]), pg[i][1] + f * (pg[i + 1][1] - pg[i][1]))
+                break
+        anims = []
+        if croix:
+            c = mn.Circle(radius=o.lg_px(42), color=OR, stroke_width=TRAIT + 2).move_to(o.px(*croix))
+            etat["croix"] = c
+            anims = [[mn.Create(c)], [mn.Indicate(c, color=OR, scale_factor=1.25)]]
+        return o.Suite(anims + [[mn.Indicate(cG[0], color=cg, scale_factor=1.03)]])
+
+    def e_indice():
+        lo, hi, p = I["min"], I["max"], I["pas"]
+        ig = [100 * v / G["valeurs"][0] for v in G["valeurs"]]
+        idd = [100 * v / D["valeurs"][0] for v in D["valeurs"]]
+        nG, nD = courbe(ig, lo, hi, cg), courbe(idd, lo, hi, cd)
+        nD[0].set_stroke(width=TRAIT - 1)
+        nD[0] = mn.DashedVMobject(nD[0], num_dashes=28).set_color(cd)
+        gi = R.graduation(lo, hi, p, lg, "gauche", ENCRE)
+        titre = o.carte(mn.VGroup(o.texte(mots(lg, "une seule échelle :", "one scale only:"), 34),
+                                  o.texte(mots(lg, "base 100 en ", "base 100 in ") + str(labs[0]), 34))
+                        .arrange(mn.DOWN, buff=o.lg_px(10)), fond=BLANC)
+        titre.move_to(o.px(R.x0 + 40, R.y0 + 40)).align_to(o.px(R.x0 + 40, 0), mn.LEFT)
+        sortants = [mn.FadeOut(gd), mn.FadeOut(axes[2]), mn.FadeOut(gg), mn.FadeOut(lg_nom), mn.FadeOut(ld_nom)]
+        if "croix" in etat:
+            sortants.append(mn.FadeOut(etat["croix"]))
+        return o.Suite([sortants, [mn.FadeIn(gi), mn.FadeIn(titre)],
+                        [mn.Transform(cG, nG), mn.Transform(cD, nD)], 0.4])
+
+    def e_conclusion():
+        eg = (G["valeurs"][-1] / G["valeurs"][0] - 1) * 100
+        ed = (D["valeurs"][-1] / D["valeurs"][0] - 1) * 100
+        cg_, cd_ = G.get("court", G.get("nom", "")), D.get("court", D.get("nom", ""))
+        sep = " : " if lg == "fr" else ": "
+        pc = " %" if lg == "fr" else "%"
+        t = o.carte(mn.VGroup(o.texte(f"{cg_}{sep}+ {fmt(eg, lg)}{pc}", 40, cg),
+                              o.texte(f"{cd_}{sep}+ {fmt(ed, lg)}{pc}", 40, cd)).arrange(mn.DOWN, buff=o.lg_px(14)),
+                    fond=BLANC)
+        t.move_to(o.px(R.x1 - 20, R.y1 - 110)).align_to(o.px(R.x1 - 10, 0), mn.RIGHT)
+        return [mn.FadeIn(t, scale=1.3)]
+
+    etapes = [e_gauche, e_droite, e_croise]
+    if I:
+        etapes += [e_indice, e_conclusion]
+    return etapes
+
+
+# ---------------------------------------------------------------- surface trompeuse
+def surface(o, d):
+    mn, lg = o.mn, o.lg
+    x0, y0, x1, y1 = o.zone
+    v1, v2 = d["valeurs"]
+    k = round(v2 / v1)
+    unite = d.get("unite", "")
+    a = min(150, (y1 - y0 - 220) / k)
+    base = y1 - 110
+    xa, xb, xc = x0 + 60 + a / 2, x0 + 60 + a + 70 + k * a / 2, x1 - 70 - a * math.sqrt(k) / 2
+
+    def carre(cote, cx, couleur):
+        return mn.Square(side_length=o.lg_px(cote), color=ENCRE, stroke_width=TRAIT, fill_color=couleur,
+                         fill_opacity=1).move_to(o.px(cx, base - cote / 2))
+
+    def legende(cx, s1, s2, couleur=ENCRE):
+        return mn.VGroup(o.texte(s1, 32, couleur), o.texte(s2, 28, couleur)).arrange(mn.DOWN, buff=o.lg_px(8)) \
+            .move_to(o.px(cx, base + 55))
+
+    petit = carre(a, xa, BLEU)
+    l1 = legende(xa, str(d["etiquettes"][0]), f"{fmt(v1, lg)} {unite}")
+    grand = mn.Square(side_length=o.lg_px(k * a), color=ENCRE, stroke_width=TRAIT).move_to(o.px(xb, base - k * a / 2))
+    tuiles = mn.VGroup(*[mn.Square(side_length=o.lg_px(a), color=ENCRE, stroke_width=3, fill_color=BLEU, fill_opacity=1)
+                         .move_to(o.px(xb - k * a / 2 + a * (j + 0.5), base - a * (i + 0.5)))
+                         for i in range(k) for j in range(k)])
+    l2 = legende(xb, str(d["etiquettes"][1]), f"{fmt(v2, lg)} {unite}")
+    faux = o.carte(o.formule(rf"\mathrm{{c\^ot\'e}}\times {k}\ \Rightarrow\ \mathrm{{aire}}\times {k * k}" if lg == "fr"
+                             else rf"\mathrm{{side}}\times {k}\ \Rightarrow\ \mathrm{{area}}\times {k * k}", 58, ALERTE))
+    o.dans_zone(faux.move_to(o.px(xb, y0 + 70)))
+    juste = carre(a * math.sqrt(k), xc, OR)
+    l3 = legende(xc, str(d["etiquettes"][1]), f"{fmt(v2, lg)} {unite}")
+    vrai = o.carte(o.formule(rf"\mathrm{{c\^ot\'e}}\times\sqrt{{{k}}}\approx {fmt(math.sqrt(k), lg, 2)}\ \Rightarrow\ \mathrm{{aire}}\times {k}"
+                             if lg == "fr" else
+                             rf"\mathrm{{side}}\times\sqrt{{{k}}}\approx {fmt(math.sqrt(k), lg, 2)}\ \Rightarrow\ \mathrm{{area}}\times {k}",
+                             58, ENCRE), fond=OR)
+    o.dans_zone(vrai.move_to(o.px(xc, y0 + 70)))
+    barre = mn.VGroup(mn.Line(grand.get_corner(mn.UL), grand.get_corner(mn.DR), color=ALERTE, stroke_width=TRAIT + 2),
+                      mn.Line(grand.get_corner(mn.UR), grand.get_corner(mn.DL), color=ALERTE, stroke_width=TRAIT + 2))
+
+    def e1():
+        return o.Suite([[mn.GrowFromEdge(petit, mn.DOWN)], [mn.FadeIn(l1)]])
+
+    def e2():
+        return o.Suite([[mn.Create(grand), mn.FadeIn(l2)],
+                        [mn.LaggedStart(*[mn.TransformFromCopy(petit, t) for t in tuiles], lag_ratio=0.35)],
+                        [mn.FadeIn(faux, scale=1.2)]])
+
+    def e3():
+        return o.Suite([[mn.FadeOut(faux), mn.Create(barre)],
+                        [mn.TransformFromCopy(petit, juste), mn.FadeIn(l3)], [mn.FadeIn(vrai, scale=1.2)]])
+
+    return [e1, e2, e3]
+
+
+# ---------------------------------------------------------------- puissances de 10 : la virgule qui saute
+def puissances_10(o, d):
+    mn, lg = o.mn, o.lg
+    x0, y0, x1, y1 = o.zone
+    sep = "," if lg == "fr" else "."
+    nombres = [str(x) for x in d["nombres"]]
+    lignes_y = [y0 + 150, y0 + 400] if len(nombres) == 2 else [y0 + 230]
+    resultats = []
+
+    def decomposer(s):
+        ent, _, frac = s.partition(".")
+        chiffres = ent + frac
+        pos = len(ent)                                   # la virgule est après chiffres[pos - 1]
+        premier = next(i for i, c in enumerate(chiffres) if c != "0")
+        cible = premier + 1
+        e = pos - cible
+        mant = Decimal(s) / (Decimal(10) ** e)
+        m = format(mant.normalize(), "f")
+        if "." in m:
+            m = m.rstrip("0").rstrip(".")
+        return chiffres, pos, cible, e, m.replace(".", sep)
+
+    def etape(j):
+        s = nombres[j]
+        chiffres, pos, cible, e, m = decomposer(s)
+        y = lignes_y[j]
+        pasx = min(78, (x1 - x0 - 520) / max(1, len(chiffres)))
+        gx = x0 + 70
+        cases = mn.VGroup(*[o.texte(c, 70).move_to(o.px(gx + pasx * (i + 0.5), y)) for i, c in enumerate(chiffres)])
+        virg = o.texte(sep, 80, ALERTE)
+
+        def place(p):
+            return o.px(gx + pasx * p, y + 22)
+        virg.move_to(place(pos))
+        compteur_tex = lambda k: rf"\times 10^{{{k}}}"            # noqa: E731
+        cpt = o.formule(compteur_tex(0), 64, ALERTE).move_to(o.px(x1 - 200, y))
+
+        def saut(k_suiv, p_dest):
+            nouveau = o.formule(compteur_tex(k_suiv), 64, ALERTE).move_to(o.px(x1 - 200, y))
+            arc = mn.ArcBetweenPoints(virg.get_center(), place(p_dest), angle=-mn.PI / 2 if p_dest < pos else mn.PI / 2)
+            return [mn.MoveAlongPath(virg, arc), mn.Transform(cpt, nouveau)]
+
+        temps = [[mn.FadeIn(cases, lag_ratio=0.05)], [mn.FadeIn(virg), mn.FadeIn(cpt)]]
+        sens = -1 if e > 0 else 1
+        p = pos
+        for k in range(1, abs(e) + 1):
+            p += sens
+            temps.append(lambda kk=k * (1 if e > 0 else -1), pp=p: saut(kk, pp))
+        inutiles = [c for i, c in enumerate(cases) if (i < cible - 1 and chiffres[i] == "0") or
+                    (i >= cible and set(chiffres[i:]) <= {"0"})]
+        res = o.carte(o.formule(rf"{m.replace(',', '{,}')}\times 10^{{{e}}}", 70), fond=OR)
+        res.move_to(o.px(x1 - 230, y + 120))
+        resultats.append(res)
+        temps.append([*(c.animate.set_color(GRIS).set_opacity(0.45) for c in inutiles)] or [mn.Wait()])
+        temps.append([mn.FadeIn(res, scale=1.3)])
+        return o.Suite(temps)
+
+    def recap():
+        return [mn.Indicate(r, color=OR, scale_factor=1.08) for r in resultats]
+
+    return [lambda j=j: etape(j) for j in range(len(nombres))] + [recap]
+
+
+# ---------------------------------------------------------------- somme Σ et moyenne
+def somme(o, d):
+    mn, lg = o.mn, o.lg
+    x0, y0, x1, y1 = o.zone
+    v = d["valeurs"]
+    n = len(v)
+    nom = d.get("nom", "x")
+    T = d.get("taille", 100)
+    gauche = x0 + 70
+    l1 = mn.VGroup(o.formule(rf"\sum_{{i=1}}^{{{n}}}{nom}_i", taille=T), o.formule("=", taille=T))
+    termes = []
+    for i in range(n):
+        if i:
+            termes.append(o.formule("+", taille=T))
+        termes.append(o.formule(rf"{nom}_{i + 1}", taille=T))
+    l1.add(*termes)
+    l1.arrange(mn.RIGHT, buff=o.lg_px(18)).move_to(o.px(0, y0 + 120)).align_to(o.px(gauche, 0), mn.LEFT)
+    vals = [o.formule(str(x), couleur=BLEU, taille=T) for x in v]
+    l2 = mn.VGroup(o.formule("=", taille=T))
+    for i, t in enumerate(vals):
+        if i:
+            l2.add(o.formule("+", taille=T))
+        l2.add(t)
+    tot = sum(v)
+    l2.add(o.formule("=", taille=T), o.formule(str(tot), taille=T))
+    l2.arrange(mn.RIGHT, buff=o.lg_px(18)).move_to(o.px(0, y0 + 300)).align_to(l1[1], mn.LEFT)
+    moy = tot / n
+    sm = fmt(moy, lg, 0 if moy == int(moy) else 2)
+    l3a = o.formule(rf"\bar {nom}=\dfrac{{1}}{{{n}}}\sum_{{i=1}}^{{{n}}}{nom}_i", taille=T)
+    l3b = o.formule(rf"=\dfrac{{{tot}}}{{{n}}}={sm.replace(',', '{,}')}", taille=T)
+    l3 = mn.VGroup(l3a, l3b).arrange(mn.RIGHT, buff=o.lg_px(24)).move_to(o.px(0, y0 + 480)).align_to(o.px(gauche, 0), mn.LEFT)
+    res = o.carte(o.formule(d.get("resultat", rf"\bar {nom}={sm.replace(',', '{,}')}"), 84), fond=OR)
+    res.move_to(o.px((x0 + x1) / 2, y1 - 80))
+    total_carte = mn.SurroundingRectangle(l2[-1], color=OR, stroke_width=TRAIT, buff=o.lg_px(10))
+
+    def e1():
+        return o.Suite([[mn.Write(l1[0])], [mn.FadeIn(l1[1])],
+                        [mn.LaggedStart(*[mn.TransformFromCopy(l1[0], t) for t in l1[2:]], lag_ratio=0.25)]])
+
+    def e2():
+        xs = [t for t in l1[2:] if t not in [l1[2 + 2 * i + 1] for i in range(n - 1)]][::1]
+        xs = [l1[2 + 2 * i] for i in range(n)]
+        return o.Suite([[mn.FadeIn(l2[0])],
+                        [mn.LaggedStart(*[mn.TransformFromCopy(xs[i], vals[i]) for i in range(n)], lag_ratio=0.3),
+                         mn.FadeIn(mn.VGroup(*[l2[2 * i] for i in range(1, n)]))],
+                        [mn.FadeIn(l2[-2]), mn.Write(l2[-1])], [mn.Create(total_carte)]])
+
+    def e3():
+        return o.Suite([[mn.Write(l3a)], [mn.TransformFromCopy(l2[-1], l3b)]])
+
+    def e4():
+        return [mn.FadeIn(res, scale=1.3)]
+
+    return [e1, e2, e3, e4]
+
+
+# ---------------------------------------------------------------- écarts à la moyenne : la preuve en image
+def ecarts_moyenne(o, d):
+    mn, lg = o.mn, o.lg
+    x0, y0, x1, y1 = o.zone
+    v = d["valeurs"]
+    n = len(v)
+    m = sum(v) / n
+    nom = d.get("nom", "x")
+    lo = min(v) - (max(v) - min(v)) * 0.25
+    hi = max(v) + (max(v) - min(v)) * 0.25
+    R = Repere(o, x0 + 170, y0 + 120, x0 + (x1 - x0) * 0.62, y1 - 110)
+    xs = [R.x0 + (R.x1 - R.x0) * (i + 0.5) / n for i in range(n)]
+    Y = lambda val: R.y(val, lo, hi)                                    # noqa: E731
+    pts = mn.VGroup(*[mn.Dot(o.px(xs[i], Y(v[i])), radius=o.lg_px(13), color=ENCRE) for i in range(n)])
+    vlab = mn.VGroup(*[o.texte(fmt(v[i], lg), 36).move_to(o.px(xs[i], Y(v[i]) - 34 if v[i] >= m else Y(v[i]) + 34))
+                       for i in range(n)])
+    moy = mn.DashedLine(o.px(R.x0 - 20, Y(m)), o.px(R.x1 + 20, Y(m)), color=OR, stroke_width=TRAIT)
+    mlab = o.formule(rf"\bar {nom}={fmt(m, lg, 0 if m == int(m) else 2).replace(',', '{,}')}", couleur=ENCRE, taille=56) \
+        .next_to(moy, mn.LEFT, buff=o.lg_px(8))
+    segs, segl = [], []
+    for i in range(n):
+        e = v[i] - m
+        if abs(e) < 1e-9:
+            continue
+        c = BLEU if e > 0 else ALERTE
+        s = mn.Line(o.px(xs[i], Y(m)), o.px(xs[i], Y(v[i])), color=c, stroke_width=TRAIT + 6)
+        segs.append((s, e))
+        lab = ("+" if e > 0 else "−") + fmt(abs(e), lg, 0 if e == int(e) else 2)
+        segl.append(o.texte(lab, 38, c).next_to(s, mn.RIGHT, buff=o.lg_px(10)))
+    # colonnes empilées : au-dessus contre au-dessous, à droite
+    cx_p, cx_n = x0 + (x1 - x0) * 0.73, x0 + (x1 - x0) * 0.90
+    unite = (R.y1 - R.y0) / (hi - lo)
+    base = (R.y0 + R.y1) / 2 + unite * sum(e for _, e in segs if e > 0) / 2
+    cibles = []
+    hp = hn = 0.0
+    for s, e in segs:
+        if e > 0:
+            a, b = base - hp * unite, base - (hp + e) * unite
+            hp += e
+            cx = cx_p
+        else:
+            a, b = base - hn * unite, base - (hn - e) * unite
+            hn -= e
+            cx = cx_n
+        cibles.append(mn.Line(o.px(cx, a), o.px(cx, b), color=s.get_color(), stroke_width=TRAIT + 14))
+    tp = o.texte(mots(lg, "au-dessus", "above"), 28, BLEU).move_to(o.px(cx_p, base + 40))
+    tn = o.texte(mots(lg, "au-dessous", "below"), 28, ALERTE).move_to(o.px(cx_n, base + 40))
+    egal = o.carte(o.formule(rf"\sum_{{i=1}}^{{{n}}}({nom}_i-\bar {nom})=0", taille=62), fond=OR).move_to(o.px((cx_p + cx_n) / 2, y1 - 95))
+    o.dans_zone(egal)
+    total_p = o.texte(fmt(hp, lg, 0 if hp == int(hp) else 2), 40, BLEU).move_to(o.px(cx_p, base - hp * unite - 36))
+    total_n = o.texte(fmt(hn, lg, 0 if hn == int(hn) else 2), 40, ALERTE).move_to(o.px(cx_n, base - hn * unite - 36))
+
+    def e1():
+        return o.Suite([[mn.LaggedStart(*[mn.GrowFromCenter(p) for p in pts], lag_ratio=0.2), mn.FadeIn(vlab)],
+                        [mn.Create(moy), mn.FadeIn(mlab)]])
+
+    def e2():
+        return [mn.LaggedStart(*[mn.Create(s) for s, _ in segs], lag_ratio=0.25), mn.FadeIn(mn.VGroup(*segl))]
+
+    def e3():
+        return o.Suite([[mn.LaggedStart(*[mn.TransformFromCopy(s, c) for (s, _), c in zip(segs, cibles)], lag_ratio=0.3),
+                         mn.FadeIn(tp), mn.FadeIn(tn)], [mn.FadeIn(total_p), mn.FadeIn(total_n)]])
+
+    def e4():
+        return [mn.FadeIn(egal, scale=1.3)]
+
+    return [e1, e2, e3, e4]
+
+
+# ---------------------------------------------------------------- fraction en cases
+def fraction_grille(o, d):
+    mn, lg = o.mn, o.lg
+    x0, y0, x1, y1 = o.zone
+    a, b = d["numerateur"], d["denominateur"]
+    g = math.gcd(a, b)
+    lignes, cols = b // g, g
+    c = min(120, (x1 - x0) * 0.45 / cols, (y1 - y0 - 200) / lignes)
+    gx, gy = x0 + (x1 - x0) * 0.27 - c * cols / 2, y0 + 90
+    cases = []
+    for i in range(lignes):
+        for j in range(cols):
+            k = i * cols + j
+            cases.append(mn.Square(side_length=o.lg_px(c * 0.9), color=ENCRE, stroke_width=4,
+                                   fill_color=OR if k < a else BLANC, fill_opacity=1)
+                         .move_to(o.px(gx + c * (j + 0.5), gy + c * (i + 0.5))))
+    cases = mn.VGroup(*cases)
+    groupes = mn.VGroup(*[mn.Rectangle(width=o.lg_px(c * cols + 10), height=o.lg_px(c + 10), color=ALERTE,
+                                       stroke_width=TRAIT).move_to(o.px(gx + c * cols / 2, gy + c * (i + 0.5)))
+                          for i in range(lignes)])
+    compte = o.texte(mots(lg, f"{a} cases sur {b}", f"{a} cells out of {b}"), 36).move_to(o.px(gx + c * cols / 2, gy + c * lignes + 50))
+    regroupe = o.texte(mots(lg, f"{lignes} groupes de {g} : {a // g} remplis", f"{lignes} groups of {g}: {a // g} full"), 36, ALERTE) \
+        .move_to(compte)
+    o.dans_zone(regroupe)
+    o.dans_zone(compte)
+    fx = x0 + (x1 - x0) * 0.74
+    f1 = o.formule(rf"\dfrac{{{a}}}{{{b}}}=\dfrac{{{a}\div {g}}}{{{b}\div {g}}}=\dfrac{{{a // g}}}{{{b // g}}}", 150) \
+        .move_to(o.px(fx, y0 + 190))
+    dec = a / b
+    sdec = fmt(dec, lg, 2 if round(dec, 2) != round(dec, 1) else 1).replace(",", "{,}")
+    pct = fmt(dec * 100, lg, 0 if dec * 100 == int(dec * 100) else 1).replace(",", "{,}")
+    f2 = o.carte(o.formule(rf"\dfrac{{{a // g}}}{{{b // g}}}={sdec}={pct}\ \%", 120), fond=OR).move_to(o.px(fx, y0 + 430))
+
+    def e1():
+        return o.Suite([[mn.LaggedStart(*[mn.GrowFromCenter(q) for q in cases], lag_ratio=0.04)], [mn.FadeIn(compte)]])
+
+    def e2():
+        return o.Suite([[mn.LaggedStart(*[mn.Create(r) for r in groupes], lag_ratio=0.3)], [mn.ReplacementTransform(compte, regroupe)]])
+
+    def e3():
+        return [mn.Write(f1)]
+
+    def e4():
+        return [mn.FadeIn(f2, scale=1.3)]
+
+    return [e1, e2, e3, e4]
+
+
+# ---------------------------------------------------------------- histogramme
+def histogramme(o, d):
+    mn, lg = o.mn, o.lg
+    x0, y0, x1, y1 = o.zone
+    b, n = d["bornes"], d["effectifs"]
+    k = len(n)
+    tete = d.get("colonnes", [mots(lg, "Classe", "Class"), mots(lg, "Effectif", "Count")])
+    larg_px = lambda m: m.width / o.u                                    # noqa: E731
+    w1 = max(250, larg_px(o.texte(tete[0], 28)) + 30)
+    w2 = max(150, larg_px(o.texte(tete[1], 28)) + 30)
+    h = min(80, (y1 - y0 - 200) / (k + 1))
+    tx, ty = x0 + 30, y0 + 40
+    sepc = " ; " if lg == "fr" else ", "
+    hdr = mn.Rectangle(width=o.lg_px(w1 + w2), height=o.lg_px(h), fill_color=ENCRE, fill_opacity=1, stroke_width=0) \
+        .move_to(o.px(tx + (w1 + w2) / 2, ty + h / 2))
+    th = mn.VGroup(o.texte(tete[0], 28, BLANC).move_to(o.px(tx + w1 / 2, ty + h / 2)),
+                   o.texte(tete[1], 28, BLANC).move_to(o.px(tx + w1 + w2 / 2, ty + h / 2)))
+    lignes, cellules = [], []
+    for i in range(k):
+        yy = ty + h * (i + 1.5)
+        r = mn.Rectangle(width=o.lg_px(w1 + w2), height=o.lg_px(h), color=ENCRE, stroke_width=4).move_to(o.px(tx + (w1 + w2) / 2, yy))
+        sp = mn.Line(o.px(tx + w1, yy - h / 2), o.px(tx + w1, yy + h / 2), color=ENCRE, stroke_width=4)
+        cl = o.texte(f"[{fmt(b[i], lg)}{sepc}{fmt(b[i + 1], lg)}[", 28).move_to(o.px(tx + w1 / 2, yy))
+        ce = o.texte(fmt(n[i], lg), 30).move_to(o.px(tx + w1 + w2 / 2, yy))
+        lignes.append(mn.VGroup(r, sp))
+        cellules.append((cl, ce))
+    total = o.texte(mots(lg, f"Total : {fmt(sum(n), lg)}", f"Total: {fmt(sum(n), lg)}"), 32, ALERTE) \
+        .move_to(o.px(tx + (w1 + w2) / 2, ty + h * (k + 1) + 40))
+    R = Repere(o, tx + w1 + w2 + 130, y0 + 90, x1 - 60, y1 - 110)
+    hi = max(n)
+    pas = pas_joli(hi, 3)
+    hi_ax = math.ceil(hi / pas) * pas
+    X = lambda v: R.x0 + (v - b[0]) / (b[-1] - b[0]) * (R.x1 - R.x0)   # noqa: E731
+    Yv = lambda v: R.y(v, 0, hi_ax)                                     # noqa: E731
+    gx = mn.VGroup()
+    for v in b:
+        gx.add(mn.Line(o.px(X(v), R.y1), o.px(X(v), R.y1 + 12), color=ENCRE, stroke_width=4),
+               o.texte(fmt(v, lg), 26).move_to(o.px(X(v), R.y1 + 38)))
+    gy = R.graduation(0, hi_ax, pas, lg, "gauche")
+    unite = o.texte(d.get("unite", ""), 26).move_to(o.px(R.x1 - 40, R.y1 + 80)).align_to(o.px(R.x1 + 20, 0), mn.RIGHT)
+    o.dans_zone(unite)
+    barres, etiq = [], []
+    for i in range(k):
+        hgt = R.y1 - Yv(n[i])
+        r = mn.Rectangle(width=o.lg_px(X(b[i + 1]) - X(b[i])), height=o.lg_px(hgt), color=ENCRE, stroke_width=TRAIT,
+                         fill_color=BLEU, fill_opacity=1).move_to(o.px((X(b[i]) + X(b[i + 1])) / 2, R.y1 - hgt / 2))
+        barres.append(r)
+        cx = (X(b[i]) + X(b[i + 1])) / 2
+        if hgt >= 64:                                                    # dans la barre, en bas
+            et = o.texte(fmt(n[i], lg), 30, BLANC).move_to(o.px(cx, R.y1 - 30))
+        else:                                                            # au-dessus, du côté libre du polygone
+            suivant_plus_haut = i + 1 < k and n[i + 1] > n[i]
+            dx = -0.3 if suivant_plus_haut else 0.3
+            et = o.texte(fmt(n[i], lg), 30, ENCRE).move_to(o.px(cx + dx * (X(b[i + 1]) - X(b[i])), R.y1 - hgt - 26))
+        etiq.append(et.set_z_index(10))
+    pts = [o.px((X(b[i]) + X(b[i + 1])) / 2, Yv(n[i])) for i in range(k)]
+    poly = mn.VMobject(color=ALERTE, stroke_width=TRAIT + 2).set_points_as_corners(pts).set_z_index(5)
+    dots = mn.VGroup(*[mn.Dot(p, radius=o.lg_px(11), color=ALERTE) for p in pts]).set_z_index(6)
+    forme = d.get("forme")
+
+    def e_table():
+        return o.Suite([[mn.FadeIn(hdr), mn.FadeIn(th)], [mn.LaggedStart(*[mn.Create(x) for x in lignes], lag_ratio=0.15)],
+                        [mn.LaggedStart(*[mn.FadeIn(mn.VGroup(a_, b_), shift=mn.RIGHT * 0.15) for a_, b_ in cellules],
+                                        lag_ratio=0.15)], [mn.FadeIn(total)]])
+
+    def e_axes():
+        return [mn.Create(R.axes()), mn.FadeIn(gx), mn.FadeIn(gy), mn.FadeIn(unite)]
+
+    def e_barres():
+        temps = []
+        for i in range(k):
+            hl = mn.SurroundingRectangle(mn.VGroup(lignes[i], *cellules[i]), color=OR, stroke_width=TRAIT, buff=0.02)
+            temps.append(lambda hl=hl, i=i: [mn.Create(hl), mn.GrowFromEdge(barres[i], mn.DOWN),
+                                             mn.TransformFromCopy(cellules[i][1], etiq[i])])
+            temps.append(lambda hl=hl: [mn.FadeOut(hl)])
+        return o.Suite(temps)
+
+    def e_poly():
+        temps = [[mn.Create(poly), mn.LaggedStart(*[mn.GrowFromCenter(p) for p in dots], lag_ratio=0.2)]]
+        if forme:
+            temps.append([mn.FadeIn(o.carte(o.texte(forme, 34), fond=OR).move_to(o.px((R.x0 + R.x1) / 2, R.y0 - 20)), scale=1.2)])
+        return o.Suite(temps)
+
+    return [e_table, e_axes, e_barres, e_poly]
+
+
+ANIMATIONS = {f.__name__: f for f in (axe_tronque, double_echelle, surface, puissances_10, somme, ecarts_moyenne,
+                                      fraction_grille, histogramme)}

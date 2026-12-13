@@ -66,19 +66,26 @@ class Plan:
     cases: list[Case] = field(default_factory=list)
     elements: list[Element] = field(default_factory=list)
     pauses: dict[int, float] = field(default_factory=dict)    # pause (s) APRÈS la réplique k
+    avant: float = AVANT          # silence avant la 1re réplique (allongé pour laisser passer un jingle)
+    sons: list = field(default_factory=list)   # bruitages posés sur la page : (instant, nom, volume)
+    ambiance: str | None = None   # son d'ambiance (assets/sons/manga/<nom>.wav|mp3|ogg), très bas sous la voix
     # calculé
     debuts: list[float] = field(default_factory=list)
     durees: list[float] = field(default_factory=list)
     duree: float = 0.0
 
     def caler(self, durees_voix: list[float]) -> None:
-        t = AVANT
+        t = self.avant
         self.debuts, self.durees = [], []
         for k, d in enumerate(durees_voix):
             self.debuts.append(t)
             self.durees.append(d)
             t += d + ECART + self.pauses.get(k, 0.0)
         self.duree = t - ECART + APRES
+
+    def parle_a(self, t: float) -> bool:
+        """Vrai si une réplique est en cours à l'instant t de la page."""
+        return any(d <= t <= d + du for d, du in zip(self.debuts, self.durees))
 
     def instant(self, ref: tuple) -> float:
         """(k, f) : début de la réplique k + f × sa durée ; (k, f, s) : idem + s secondes ; k < 0 : f secondes."""
@@ -237,8 +244,22 @@ def lire_wav_48k(chemin: Path) -> np.ndarray:
     return np.frombuffer(brut, dtype=np.int16).astype(np.float32) / 32768
 
 
+SONS = Path(__file__).resolve().parents[3] / "assets/sons/manga"
+
+
+def _lire_son(chemin: Path, sr: int = 48000) -> np.ndarray:
+    brut = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", str(chemin), "-ac", "1", "-ar", str(sr), "-f", "s16le",
+                           "-"], check=True, capture_output=True).stdout
+    return np.frombuffer(brut, dtype=np.int16).astype(np.float64) / 32768
+
+
 def bruitage(nom: str) -> np.ndarray:
     sr = 48000
+    for ext in ("wav", "mp3", "ogg"):              # un enregistrement libre de droits (assets/sons/manga) l'emporte
+        if (SONS / f"{nom}.{ext}").exists():
+            x = _lire_son(SONS / f"{nom}.{ext}")
+            pic = float(np.abs(x).max()) or 1.0
+            return 0.12 / pic * x
     rnd = np.random.default_rng(5)
     if nom == "souffle":
         n = int(0.35 * sr)
@@ -258,6 +279,28 @@ def bruitage(nom: str) -> np.ndarray:
         n = int(0.08 * sr)
         t = np.arange(n) / sr
         return 0.08 * np.sin(2 * np.pi * (500 + 900 * t / 0.08) * t) * np.exp(-t * 40)
+    if nom == "crayon":                      # crayon sur papier : bruit aigu, coups de trait irréguliers
+        n = int(1.6 * sr)
+        t = np.arange(n) / sr
+        x = rnd.normal(0, 1, n)
+        x = x - np.convolve(x, np.ones(6) / 6, mode="same")          # garde les aigus (frottement)
+        traits = 0.5 + 0.5 * np.sin(2 * np.pi * 3.1 * t + 2 * np.sin(2 * np.pi * 0.7 * t))
+        env = np.minimum(1, t / 0.08) * np.minimum(1, (1.6 - t) / 0.3)
+        return 0.035 * x * traits ** 2 * env
+    if nom == "craie":                       # craie sur ardoise : petits coups secs et un léger crissement
+        n = int(1.4 * sr)
+        t = np.arange(n) / sr
+        x = rnd.normal(0, 1, n)
+        x = x - np.convolve(x, np.ones(4) / 4, mode="same")
+        coups = np.zeros(n)
+        for debut in np.cumsum(rnd.uniform(0.06, 0.16, 14)):
+            a = int(debut * sr)
+            if a < n:
+                m = min(n - a, int(0.07 * sr))
+                coups[a:a + m] += np.exp(-np.arange(m) / (0.02 * sr))
+        crisse = 0.25 * np.sin(2 * np.pi * 2600 * t) * (rnd.random(n) < 0.002).cumsum() % 2
+        env = np.minimum(1, t / 0.05) * np.minimum(1, (1.4 - t) / 0.25)
+        return 0.05 * (x * coups + 0.02 * crisse) * env
     if nom == "tadam":
         parts = []
         for f, d in ((659.3, 0.13), (987.8, 0.5)):
@@ -265,6 +308,26 @@ def bruitage(nom: str) -> np.ndarray:
             parts.append(0.13 * (np.sin(2 * np.pi * f * t) + 0.3 * np.sin(4 * np.pi * f * t)) * np.exp(-t * 5))
         return np.concatenate(parts)
     return np.zeros(1)
+
+
+def ambiance(nom: str, duree: float, sr: int = 48000) -> np.ndarray:
+    """Ambiance libre de droits (provenance dans le .txt voisin), bouclée sur la durée de la page, en fondu à
+    l'entrée et à la sortie, à un niveau très bas (la voix reste seule au premier plan)."""
+    chemins = [SONS / f"{nom}.{ext}" for ext in ("wav", "mp3", "ogg")]
+    chemin = next((c for c in chemins if c.exists()), None)
+    if chemin is None:
+        raise FileNotFoundError(f"ambiance introuvable : assets/sons/manga/{nom}")
+    x = _lire_son(chemin, sr)
+    n = int(duree * sr)
+    if not len(x) or not n:
+        return np.zeros(1)
+    x = np.tile(x, n // len(x) + 1)[:n]
+    rms = float(np.sqrt(np.mean(x ** 2))) or 1.0
+    f = min(int(0.8 * sr), n // 2)
+    env = np.ones(n)
+    env[:f] = np.linspace(0, 1, f)
+    env[n - f:] = np.linspace(1, 0, f)
+    return min(0.018 / rms, 4.0) * x * env           # gain plafonné : une ambiance presque muette ne devient pas un souffle
 
 
 def piste_audio(plans: list[Plan], voix: list[list[np.ndarray]], sortie: Path) -> None:
@@ -275,6 +338,14 @@ def piste_audio(plans: list[Plan], voix: list[list[np.ndarray]], sortie: Path) -
     for i, (p, lignes) in enumerate(zip(plans, voix)):
         if i:
             s = bruitage("souffle")
+            a = int(t_plan * sr)
+            piste[a:a + len(s)] += s
+        for quand, nom, volume in p.sons:
+            s = bruitage(nom) * volume
+            a = int((t_plan + p.instant(quand)) * sr)
+            piste[a:a + len(s)] += s[:max(0, len(piste) - a)]
+        if p.ambiance:
+            s = ambiance(p.ambiance, p.duree)
             a = int(t_plan * sr)
             piste[a:a + len(s)] += s
         for d, x in zip(p.debuts, lignes):

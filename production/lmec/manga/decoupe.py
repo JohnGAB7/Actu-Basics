@@ -48,7 +48,8 @@ SPRITES = {
 }
 
 
-def detourer(src: Image.Image, boite: tuple, creux: bool = False, debris: int = 150, tol: int = 30, tol_creux: int = 12, creux_min: int = 400) -> Image.Image:
+def detourer(src: Image.Image, boite: tuple, creux: bool = False, debris: int = 150, tol: int = 30, tol_creux: int = 12, creux_min: int = 400,
+             creux_max: int | None = None, creux_bords: float | None = None) -> Image.Image:
     from scipy import ndimage   # outil hors ligne : scipy n'est requis que pour redécouper les planches
     a = np.array(src.crop(boite).convert("RGB")).astype(int)
     fond = np.array(FONDS[getattr(src, 'nom_planche', '')] if getattr(src, 'nom_planche', '') in FONDS else a[2, 2])
@@ -59,7 +60,12 @@ def detourer(src: Image.Image, boite: tuple, creux: bool = False, debris: int = 
     lab_c, n = ndimage.label((proche <= tol_creux) & ~transparent)      # creux fermés (entre les jambes…)
     if creux and n:
         tailles = ndimage.sum(np.ones_like(lab_c), lab_c, range(1, n + 1))
-        transparent |= np.isin(lab_c, [i + 1 for i, t in enumerate(tailles) if t >= creux_min])
+        garder = [i + 1 for i, t in enumerate(tailles) if t >= creux_min and (creux_max is None or t <= creux_max)]
+        if creux_bords is not None and garder:          # seulement les creux près des bords (entre bras et corps)
+            cx = ndimage.center_of_mass(np.ones_like(lab_c), lab_c, garder)
+            w = lab_c.shape[1]
+            garder = [k for k, (_, x) in zip(garder, cx) if x < creux_bords * w or x > (1 - creux_bords) * w]
+        transparent |= np.isin(lab_c, garder)
     opaque = ~transparent
     lab_o, n = ndimage.label(opaque)                                      # débris isolés
     if n > 1:
@@ -109,8 +115,26 @@ OBJETS = {
     "objet-thermometre": ["thermometre"],
     "objet-fiche-satisfaction": ["fiche-satisfaction"],
     "objet-dossiers-sinistres": ["dossiers-sinistres"],
+    # Parcours statistique, vidéo 3 (images de JG du 12/12/2026, une par planche)
+    "objet-questionnaires": ["questionnaires"],
+    "objet-pese-personne": ["pese-personne"],
+    # Parcours statistique, vidéo 4
+    "objet-pot-karite": ["pot-karite"],
+    "objet-jerrican": ["jerrican"],
+    "objet-carnet-comptes": ["carnet-comptes"],
+    "objet-liasse-billets": ["liasse-billets"],
+    "objet-journal": ["journal"],
+    "objet-loupe": ["loupe"],
+    "objet-dossier-cadenas": ["dossier-cadenas"],
+    "objet-chronometre": ["chronometre"],
+    "objet-toise": ["toise"],
 }
+AVEC_CREUX = {"chronometre"}   # boucle du cordon : creux fermé à vider
 DECORS = {"decors-1": ["arret-bus", "salle-de-classe", "bureau-assurance", "marche", "bibliotheque", "terrain-foot"]}   # ordre de lecture de la planche (corrigé le 12/12 : les 4 premiers noms étaient permutés)
+# Décors fournis seuls, en pleine image (sans cadre) : copiés tels quels.
+DECORS_SEULS = {"decor-gare-routiere": "gare-routiere",
+                "decor-kiosque-journaux": "kiosque-journaux",
+                "decor-rue-ecole": "rue-ecole"}
 
 
 def boites_objets(src: Image.Image, n: int, marge: int = 6) -> list[tuple]:
@@ -133,22 +157,89 @@ def boites_decors(src: Image.Image, n: int, retrait: int = 6) -> list[tuple]:
     return [(x0 + retrait, y0 + retrait, x1 - retrait, y1 - retrait) for x0, y0, x1, y1 in boites_objets(src, n, marge=2)]
 
 
+def boite_tout(src: Image.Image, seuil: int = 30, marge: int = 4) -> tuple:
+    """Boîte de tout ce qui n'est pas le fond : une planche à un seul objet fait de plusieurs morceaux (pile de
+    feuilles, enveloppes et stylo) reste entière."""
+    a = np.array(src.convert("RGB")).astype(int)
+    ys, xs = np.nonzero(np.abs(a - a[3, 3]).sum(2) > seuil)
+    return (max(0, xs.min() - marge), max(0, ys.min() - marge), min(src.width, xs.max() + 1 + marge),
+            min(src.height, ys.max() + 1 + marge))
+
+
 def illustrations() -> None:
     (ILLUSTRATIONS / "objets").mkdir(parents=True, exist_ok=True)
     (ILLUSTRATIONS / "decors").mkdir(parents=True, exist_ok=True)
     for planche, noms in OBJETS.items():
         src = Image.open(ILLUSTRATIONS / "sources" / f"{planche}.png")
-        for nom, b in zip(noms, boites_objets(src, len(noms))):
+        # planche à un seul objet : tout ce qui n'est pas le fond (les trois premières, découpées avant, gardent
+        # leur découpe d'origine)
+        entiere = len(noms) == 1 and planche not in ("objet-thermometre", "objet-fiche-satisfaction", "objet-dossiers-sinistres")
+        boites = [boite_tout(src)] if entiere else boites_objets(src, len(noms))
+        for nom, b in zip(noms, boites):
             b = (max(0, b[0] - 4), max(0, b[1] - 4), min(src.width, b[2] + 4), min(src.height, b[3] + 4))
-            detourer(src, b, False, 300, 18).save(ILLUSTRATIONS / "objets" / f"{nom}.png", optimize=True)
+            detourer(src, b, nom in AVEC_CREUX, 300, 18).save(ILLUSTRATIONS / "objets" / f"{nom}.png", optimize=True)
             print(nom)
     for planche, noms in DECORS.items():
         src = Image.open(ILLUSTRATIONS / "sources" / f"{planche}.png").convert("RGB")
         for nom, b in zip(noms, boites_decors(src, len(noms))):
             src.crop(b).save(ILLUSTRATIONS / "decors" / f"{nom}.png", optimize=True)
             print(nom)
+    for planche, nom in DECORS_SEULS.items():
+        Image.open(ILLUSTRATIONS / "sources" / f"{planche}.png").convert("RGB").save(
+            ILLUSTRATIONS / "decors" / f"{nom}.png", optimize=True)
+        print(nom)
+
+
+# ---------------------------------------------------------------- expressions (amélioration 4, 13/12/2026)
+# Planches ChatGPT de JG : 4 états d'un même dessin, de gauche à droite (bouche fermée, entrouverte, « a »,
+# yeux fermés). Le premier devient le personnage `<nom>`, les autres ses variantes `<nom>--parle`, `--a`,
+# `--cligne`, toutes sur la même toile et calées au pixel près sur le premier (corrélation des contours).
+EXPRESSIONS = {"expressions-lina": ("lina-buste", ["", "parle", "a", "cligne"]),
+               "expressions-cubo": ("cubo-face", ["", "parle", "a", "cligne"]),
+               "expressions-john": ("john-presente", ["", "parle", "a", None])}   # 4e = clin d'œil : écarté
+
+
+def _calage(ref: np.ndarray, im: np.ndarray, rayon: int = 12) -> tuple[int, int]:
+    """Décalage (dx, dy) qui superpose au mieux l'opacité de im sur celle de ref."""
+    best, arg = None, (0, 0)
+    h, w = ref.shape
+    for dy in range(-rayon, rayon + 1):
+        for dx in range(-rayon, rayon + 1):
+            a = ref[max(0, dy):h + min(0, dy), max(0, dx):w + min(0, dx)]
+            b = im[max(0, -dy):h + min(0, -dy), max(0, -dx):w + min(0, -dx)]
+            e = np.abs(a - b).mean()
+            if best is None or e < best:
+                best, arg = e, (dx, dy)
+    return arg
+
+
+def expressions() -> None:
+    for planche, (nom, etats) in EXPRESSIONS.items():
+        src = Image.open(DOSSIER / "sources" / f"{planche}.png").convert("RGB")
+        boites = sorted(boites_objets(src, 4), key=lambda b: b[0])
+        # Cubo : sa face est blanche comme le papier, ses creux restent pleins (comme ses autres dessins)
+        creux = not nom.startswith("cubo")
+        ims = [detourer(src, (b[0] - 6, b[1] - 6, b[2] + 6, b[3] + 6), creux, 300, 18) for b in boites]
+        W, H = max(i.width for i in ims) + 40, max(i.height for i in ims) + 40
+        toiles = []
+        for im in ims:                                  # pieds (bas) et centre alignés d'abord
+            t = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+            t.alpha_composite(im, ((W - im.width) // 2, H - 20 - im.height))
+            toiles.append(t)
+        ref = np.asarray(toiles[0])[..., 3].astype(np.float32) / 255
+        for t, etat in zip(toiles, etats):
+            if etat is None:
+                continue
+            if etat:
+                dx, dy = _calage(ref, np.asarray(t)[..., 3].astype(np.float32) / 255)
+                t2 = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+                t2.alpha_composite(t, (dx, dy)) if dx >= 0 and dy >= 0 else t2.paste(t, (dx, dy), t)
+                t = t2
+            t.save(DOSSIER / (f"{nom}--{etat}.png" if etat else f"{nom}.png"), optimize=True)
+            print(nom, etat or "base")
 
 
 if __name__ == "__main__":
     main()
     illustrations()
+    expressions()

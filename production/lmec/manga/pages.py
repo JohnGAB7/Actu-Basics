@@ -11,7 +11,9 @@ réplique de la voix : `a: [k, f]` = début de la réplique k + f × sa durée (
 from __future__ import annotations
 
 import math
+import random
 from functools import lru_cache
+from typing import Callable
 from pathlib import Path
 
 from PIL import Image, ImageDraw
@@ -99,20 +101,40 @@ def perso(nom: str, hauteur: int, miroir: bool = False) -> Image.Image:
     return im.resize((max(1, round(im.width * k)), hauteur), Image.LANCZOS)
 
 
-def vivant(nom: str, hauteur: int, miroir: bool = False):
-    """Sprite animé : légère respiration (étirement vertical de 1,5 %, période 2,4 s), pieds fixes."""
-    base = perso(nom, hauteur, miroir)
+def variantes(nom: str) -> list[str]:
+    """États de bouche et d'yeux fournis pour ce dessin (amélioration 4) : `<nom>--parle`, `<nom>--a`,
+    `<nom>--cligne` dans assets/personnages/manga. Liste vide si le personnage n'en a pas."""
+    return [v for v in ("parle", "a", "cligne") if (PERSONNAGES / f"{nom}--{v}.png").exists()]
+
+
+def vivant(nom: str, hauteur: int, miroir: bool = False, parle: Callable[[float], bool] | None = None):
+    """Sprite animé : légère respiration (étirement vertical de 1,5 %, période 2,4 s), pieds fixes. Si le dessin a
+    ses variantes, le personnage cligne des yeux (toutes les 3,7 s environ) et, quand `parle(u)` est vrai, sa
+    bouche s'ouvre et se ferme au rythme d'une parole (environ 9 changements par seconde)."""
+    etats = variantes(nom)
+    images = {"": perso(nom, hauteur, miroir)}
+    for v in etats:
+        images[v] = perso(f"{nom}--{v}", hauteur, miroir)
+    base = images[""]
+    syllabes = [random.Random(sum(map(ord, nom)) + i).choice(["parle", "a", "parle", ""]) for i in range(64)]
     cache = {}
 
     def sprite(u: float) -> Image.Image:
-        k = round(math.sin(2 * math.pi * u / 2.4) * 4) / 4       # 9 états, mis en cache
-        if k not in cache:
-            h = round(base.height * (1 + 0.015 * k))
+        k = round(math.sin(2 * math.pi * u / 2.4) * 4) / 4       # 9 états de respiration, mis en cache
+        etat = ""
+        if parle is not None and parle(u) and ("parle" in etats or "a" in etats):
+            etat = syllabes[int(u * 9) % len(syllabes)]
+            etat = etat if etat in etats else ("parle" if "parle" in etats else "")
+        elif "cligne" in etats and (u + 0.9) % 3.7 < 0.14:
+            etat = "cligne"
+        if (k, etat) not in cache:
+            src = images[etat]
+            h = round(src.height * (1 + 0.015 * k))
             im = Image.new("RGBA", (base.width, base.height + 8), (0, 0, 0, 0))
-            etire = base.resize((base.width, h), Image.BILINEAR)
+            etire = src.resize((base.width, h), Image.BILINEAR)
             im.alpha_composite(etire, (0, base.height + 8 - h - 4))
-            cache[k] = im
-        return cache[k]
+            cache[(k, etat)] = im
+        return cache[(k, etat)]
     return sprite
 
 
@@ -198,7 +220,10 @@ def page_question(d: dict, lg: str) -> Plan:
 
 
 def page_definition(d: dict, lg: str) -> Plan:
-    """Définition formelle. Répliques : 0 hypothèses, 1 formule (puis lecture en mots)."""
+    """Définition formelle. Répliques : 0 hypothèses, 1 formule (puis lecture en mots).
+    `style: tableau` : la même définition écrite à la craie sur le tableau, John (ou `perso`) à côté."""
+    if d.get("style") == "tableau":
+        return _definition_tableau(d, lg)
     p = Plan(tr(d["voix"], lg))
     A = (M, T_BAS + G, 1320, H - M)
     B = (1320 + G, T_BAS + G, L - M, H - M)
@@ -220,6 +245,46 @@ def page_definition(d: dict, lg: str) -> Plan:
     if d.get("bulle"):
         p.elements.append(Element(bulle(tr(d["bulle"], lg), 48, 300, queue=(0.6, 1.15)), (1620, 400), ref(d.get("a_bulle"), (1, 0.6)),
                                   "pop", son="pop"))
+    return p
+
+
+def _definition_tableau(d: dict, lg: str) -> Plan:
+    from . import craie
+    p = Plan(tr(d["voix"], lg))
+    A = (M, T_BAS + G, L - M, H - M)
+    p.cases = [Case(A, (-1, 0.1))]
+    p.elements.append(bandeau_element(tr(d.get("titre", LIBELLES[lg]["definition"]), lg),
+                                      sous_titre=tr(d.get("sous_titre", ""), lg)))
+    bx0, by0, bx1, by1 = A[0] + 28, A[1] + 24, 1440, A[3] - 22
+    p.elements.append(Element(craie.tableau_noir(bx1 - bx0, by1 - by0), centre((bx0, by0, bx1, by1)), (-1, 0.15),
+                              "fondu", 0.4, clip=clip(A)))
+    gauche, larg = bx0 + 55, bx1 - bx0 - 110
+    taille = int(d.get("taille_texte", 46))
+    lignes = craie.lignes_texte(tr(d["hypotheses"], lg), taille, larg)
+    pas, n = int(taille * 1.32), len(lignes)
+    lect = craie.lignes_texte(tr(d["lecture"], lg), 38, larg)[:1] if d.get("lecture") else []
+    reste = by1 - by0 - 130 - n * pas - 40 - (90 if lect else 0)
+    f = craie.formule_craie(tr(d["formule"], lg), larg, max(120, min(260, reste)), 116)
+    total = n * pas + 40 + f.height + (30 + lect[0].height if lect else 0)
+    haut = by0 + max(55, (by1 - by0 - 40 - total) / 2)          # le bloc est centré sur l'ardoise
+    for i, im in enumerate(lignes):
+        p.elements.append(Element(im, (gauche + im.width / 2, haut + i * pas + im.height / 2),
+                                  (0, 0.04 + 0.86 * i / max(n, 1)), "balayage", craie.duree_ecriture(im), son="craie"))
+    yf = haut + n * pas + 40 + f.height / 2
+    p.elements.append(Element(f, ((bx0 + bx1) / 2, yf), (1, 0.05), "balayage", max(1.2, craie.duree_ecriture(f)),
+                              son="craie"))
+    for im in lect:
+        p.elements.append(Element(im, ((bx0 + bx1) / 2, yf + f.height / 2 + 30 + im.height / 2),
+                                  ref(d.get("a_lecture"), (1, 0.45)), "balayage", craie.duree_ecriture(im), son="craie"))
+    nom = d.get("perso", "john-presente")
+    h = int(d.get("hauteur_perso", 620))
+    miroir = bool(d.get("miroir_perso", not nom.startswith("lina")))   # il montre le tableau ; Lina jamais en miroir
+    parle = (lambda u: p.parle_a(0.3 + u)) if d.get("perso_parle", True) else None
+    p.elements.append(Element(vivant(nom, h, miroir, parle), ((1440 + L - M) / 2 + 10, A[3] - 7 - h / 2 - 4), (-1, 0.3), "glisse",
+                              clip=clip(A)))
+    if d.get("bulle"):
+        p.elements.append(Element(bulle(tr(d["bulle"], lg), 44, 300, queue=(0.5, 1.15)), (1680, 330),
+                                  ref(d.get("a_bulle"), (1, 0.6)), "pop", son="pop"))
     return p
 
 
@@ -294,6 +359,9 @@ def _carte_resultat(lg: str, r: dict, droite: int, y: float, limite: int, defaut
     """Carte jaune du résultat, à droite de la dernière ligne (ou à la position donnée par la fiche)."""
     carte = carte_formule(tr(r["tex"], lg), 380, 200, taille, surligne=True)
     x = r.get("x") or min(droite + 40 + carte.width / 2, limite - carte.width / 2)
+    if not r.get("x") and not r.get("y") and droite + 20 + carte.width > limite:
+        # pas la place à droite de la dernière ligne : la carte passe dessous, sans masquer le calcul
+        x, y = limite - carte.width / 2, y + 85 + carte.height / 2
     return Element(carte, (x, r.get("y", y)), ref(r.get("a"), defaut), "tampon", 0.25, son="tadam")
 
 
@@ -452,12 +520,28 @@ from .pages_donnees import TYPES_DONNEES  # noqa: E402  (types de la statistique
 
 TYPES.update(TYPES_DONNEES)
 
+from .pages_graphiques import TYPES_GRAPHIQUES  # noqa: E402  (graphiques : axe tronqué, double échelle, surface)
+
+TYPES.update(TYPES_GRAPHIQUES)
+from .vectoriel import TYPES_VECTO  # noqa: E402
+TYPES.update(TYPES_VECTO)
+
 
 def construire(page: dict, langue: str) -> Plan:
     t = page.get("type")
     if t not in TYPES:
         raise PageInvalide(f"type de page inconnu « {t} » ({', '.join(TYPES)})")
     try:
-        return TYPES[t](page, langue)
+        p = TYPES[t](page, langue)
     except KeyError as exc:
         raise PageInvalide(f"page « {t} » : champ obligatoire manquant {exc}") from exc
+    if page.get("pause_debut"):               # silence avant la première réplique (jingle d'ouverture)
+        p.avant = float(page["pause_debut"])
+    if page.get("pause_fin"):                 # silence après la dernière réplique (jingle de fin)
+        k = len(p.repliques) - 1
+        p.pauses[k] = p.pauses.get(k, 0.0) + float(page["pause_fin"])
+    for b in page.get("bruitages", []):       # sur toute page : ex. le jingle ACTU-BASICS à l'ouverture et à la fin
+        if not any((DEPOT / "assets/sons/manga" / f"{b['nom']}.{x}").exists() for x in ("wav", "mp3", "ogg")):
+            raise PageInvalide(f"bruitage introuvable : assets/sons/manga/{b['nom']}")
+        p.sons.append((ref(b.get("a"), (-1, 0.0)), b["nom"], float(b.get("volume", 1.0))))
+    return p

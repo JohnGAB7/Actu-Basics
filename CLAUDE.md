@@ -67,6 +67,8 @@ Autonomie et effets (DEC-065, JG, 13/12/2026) : rendre la production aussi auton
 
 Style de référence (DEC-066, JG, 13/12/2026) : le style de la vidéo 6 du Parcours statistique (salle de classe et tableau qui se dessinent, objets tracés, profondeur) est retenu ; les premières vidéos du parcours seront refaites dans ce sens, après les améliorations en cours (leçon à la craie sur le tableau, crayon visible, jingle, personnages plus vivants).
 
+Coopération entre sessions (DEC-069, JG, 14/12/2026, précise DEC-068) : annoncer sur l'issue #88 toutes ses nouveautés (moteur, chartes, vidéos) depuis le dernier message de l'autre session, pour ne jamais faire le même travail : l'une améliore ce que l'autre a fait, et inversement. Les mini-vidéos d'IA (ouvertures, DEC-064) se demandent à JG avec un prompt et une image de départ.
+
 Publications (DEC-049) : les 25 vidéos courtes sont passées en privé le 12/12/2026. Le registre `contenus/registre-publications.yaml` dit ce qui est en ligne ; le tenir à jour avec les liens que JG donne.
 
 Consignes de JG (DEC-050) : toute consigne ou décision de JG est consignée dans `DECISION_LOG.md` (et ici si elle touche le travail courant) dès qu'elle est donnée, et fusionnée dans `main` le jour même. Avec JG, nommer les vidéos par leur titre, jamais par leur seul code.
