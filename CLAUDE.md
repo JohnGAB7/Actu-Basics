@@ -65,6 +65,8 @@ Plans vidéo ElevenLabs (DEC-064, JG, 13/12/2026) : ElevenLabs est ajouté (secr
 
 Autonomie et effets (DEC-065, JG, 13/12/2026) : rendre la production aussi autonome que possible, avec des outils gratuits ou déjà payés. Effets du moteur manga : décors et objets qui se dessinent trait par trait (`decor_trace`, `anim: trace`), travelling à plusieurs plans (`profondeur`), ambiances et bruitages (`ambiance`). Les sons sont créés par Claude sans intervention de JG via les effets sonores d'ElevenLabs (workflow `sons.yml`, secret `ELEVENLABS_API_KEY`), rangés dans `assets/sons/manga/` avec leur provenance ; voix inchangées (DEC-043). Effets réservés aux ouvertures de vidéo et de chapitre (DEC-061).
 
+Style de référence (DEC-066, JG, 13/12/2026) : le style de la vidéo 6 du Parcours statistique (salle de classe et tableau qui se dessinent, objets tracés, profondeur) est retenu ; les premières vidéos du parcours seront refaites dans ce sens, après les améliorations en cours (leçon à la craie sur le tableau, crayon visible, jingle, personnages plus vivants).
+
 Publications (DEC-049) : les 25 vidéos courtes sont passées en privé le 12/12/2026. Le registre `contenus/registre-publications.yaml` dit ce qui est en ligne ; le tenir à jour avec les liens que JG donne.
 
 Consignes de JG (DEC-050) : toute consigne ou décision de JG est consignée dans `DECISION_LOG.md` (et ici si elle touche le travail courant) dès qu'elle est donnée, et fusionnée dans `main` le jour même. Avec JG, nommer les vidéos par leur titre, jamais par leur seul code.
