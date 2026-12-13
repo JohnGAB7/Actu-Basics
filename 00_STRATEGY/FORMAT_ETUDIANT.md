@@ -33,6 +33,8 @@ Chaque chapitre enseigne **une compétence** du cours, qu'on peut évaluer par u
 
 Avant de construire une vidéo, lister les images dont elle a besoin (objets, décors, designs, accessoires de personnages) et les demander d'abord à JG, avec un prompt ChatGPT prêt à coller (gabarit dans `docs/technique/style-manga.md`). JG renvoie les images ; Claude les détoure et les intègre. Aucune vidéo n'est produite sans ses illustrations et ses animations, et jamais de version « nue » en attendant les images. Les nombres, formules et graphiques restent dessinés par le moteur.
 
+Source complémentaire (DEC-060, 13/12/2026) : les images de Pixabay sont autorisées, récupérées par son interface de programmation (clé en secret GitHub `PIXABAY_API_KEY`), téléchargées dans `assets/` avec leur provenance (page, auteur, licence). Illustrations et images vectorielles de préférence, accordées au style manga ; jamais de logo ni de marque reconnaissable.
+
 ## Structure d'un chapitre
 
 1. **Compétence visée**, dite et affichée : « À la fin de ce chapitre, tu sais calculer… ».
@@ -58,6 +60,7 @@ Avant de construire une vidéo, lister les images dont elle a besoin (objets, d�
 - **Résumé** juste avant la clôture (règle du 29/11).
 - **Exercices : énoncé complet d'abord** (DEC-058). Tout l'énoncé est à l'écran avant la pause (pour un tableau : toutes les lignes, colonnes de réponse vides) ; la correction ne remplit ensuite que la partie manquante, sur laquelle porte l'exercice. Un apprenant qui a décroché retrouve toujours la question. Moteur manga : champs `reponses` et `a_reponses` du type `tableau`.
 - **Débit de la voix posé** (DEC-058) : la voix ne doit jamais paraître pressée. Réglage `debit` de `production/tts.yaml` (0,9 par défaut, en français et en anglais), appliqué à toutes les voix après la synthèse.
+- **Animations vectorielles en mode manga** (DEC-059) : les formules, courbes, graphiques et figures se construisent à l'écran trait par trait et se transforment l'une en l'autre, comme sur la chaîne 3Blue1Brown, à l'intérieur des pages manga (personnages, cases, bandeaux). Outil envisagé : Manim, intégré au moteur `production/lmec/` ; généralisation après validation d'un essai par JG. Seulement là où elles servent la compréhension, jamais par décoration ; mais si le rendu vectoriel est meilleur, il est privilégié (DEC-062). Style original et haut de gamme, propre à ACTU-BASICS (DEC-061).
 - Clôture : question au public, appel à liker, commenter, partager et s'abonner (règle du 01/12), au tutoiement en français (règle du 02/12).
 - **Orientation et mot de fin** (DEC-057), en dernier : le titre de la vidéo suivante et ce qu'elle apporte, puis un mot de fin (« Merci de m'avoir suivi, et à très bientôt ! », EN « Thank you for watching, and see you very soon! »). Pour la dernière vidéo d'un parcours : le parcours qui suit.
 

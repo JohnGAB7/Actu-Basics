@@ -29,6 +29,8 @@ Ouverture et fin (DEC-057, JG, 12/12/2026) : chaque vidéo commence par des salu
 
 Exercices et débit de la voix (DEC-058, JG, 12/12/2026) : dans chaque exercice, l'énoncé complet est à l'écran d'abord (tableau : toutes les lignes, colonnes de réponse vides), puis la correction ne complète que la partie manquante. La voix est ralentie (`debit` de `production/tts.yaml`, 0,9 en français et en anglais, toutes voix). Éléments importants de la charte (`00_STRATEGY/FORMAT_ETUDIANT.md`).
 
+Animations vectorielles en mode manga (DEC-059, JG, 13/12/2026) : pour les vidéos à venir, même approche que la chaîne 3Blue1Brown (formules, courbes, graphiques et figures tracés trait par trait, qui se transforment et restent nets), intégrée aux pages manga. Outil envisagé : Manim, dans le moteur `production/lmec/` (pas de second moteur). Un essai sur la vidéo 6 du Parcours statistique est soumis à JG avant généralisation. Précision (DEC-061) : seulement là où l'animation sert la compréhension (construire un graphique, dérouler un calcul ou une démonstration, transformer une formule ou une figure), jamais par décoration, sauf si le rendu vectoriel est meilleur, auquel cas il est privilégié (DEC-062) ; style original et haut de gamme, propre à ACTU-BASICS, sans copier l'apparence de 3Blue1Brown.
+
 Mise en ligne (décision de JG, 2026-11-30) : chaque vidéo livrée s'accompagne d'une fiche de mise en ligne prête à copier (titre, description avec chapitres, playlist, miniature, sous-titres, réglages dont « contenu synthétique », tableau des liens), rangée dans la bibliothèque du projet. La publication reste manuelle, par JG.
 
 Appel à l'action (décision de JG, 2026-12-01) : chaque vidéo invite à liker, commenter, partager et s'abonner, et pose une question au public pour susciter des commentaires.
@@ -54,6 +56,8 @@ Refonte manga (DEC-045, JG, 12/12/2026) : tout le catalogue est refait en manga/
 Personnages (DEC-046) : Lina et Cubo restent ; les nouveaux personnages sont créés au fur et à mesure, à partir de planches que JG fait dessiner. John, mentor actuaire sans âge, est validé. Jamais de photo de JG dans le dépôt. Motif des bandeaux : « mixte panafricain » (DEC-047).
 
 Illustrations (DEC-048) : Claude ne dessine pas les objets, décors ou designs ; il donne à JG un prompt ChatGPT prêt à coller (gabarit dans `docs/technique/style-manga.md`), JG renvoie l'image, Claude la détoure et l'intègre. Nombres, formules et graphiques restent dessinés par le moteur. Jamais de logo dessiné par ChatGPT. Ordre de travail (DEC-052) : les images sont demandées à JG d'abord, avant de construire la vidéo ; aucune vidéo sans ses illustrations et ses animations.
+
+Images Pixabay (DEC-060, JG, 13/12/2026) : Pixabay est une source d'images autorisée, en plus des images dessinées par ChatGPT pour JG. Clé de l'interface de programmation en secret GitHub `PIXABAY_API_KEY` (jamais dans le dépôt). Toute image retenue est téléchargée dans `assets/` avec sa provenance (page, auteur, licence) ; illustrations et images vectorielles de préférence, accordées au style manga ; jamais de logo ni de marque reconnaissable.
 
 Publications (DEC-049) : les 25 vidéos courtes sont passées en privé le 12/12/2026. Le registre `contenus/registre-publications.yaml` dit ce qui est en ligne ; le tenir à jour avec les liens que JG donne.
 
