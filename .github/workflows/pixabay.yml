@@ -1,0 +1,56 @@
+# Recherche d'images Pixabay (DEC-060, DEC-063) : lancée à la main. Les candidats (image, provenance, planche)
+# sont poussés sur une branche de travail, jamais sur main ; Claude choisit, puis copie l'image retenue dans
+# assets/ avec sa provenance. pixabay.com n'est pas joignable depuis l'environnement cloud de Claude : d'où ce workflow.
+name: Recherche Pixabay
+
+on:
+  workflow_dispatch:
+    inputs:
+      recherches:
+        description: "Une recherche par ligne, séparées par « ; » : nom | mots-clés en anglais | type (illustration, vector, photo)"
+        required: true
+      branche:
+        description: "Branche où pousser les candidats (créée si besoin)"
+        required: true
+      nombre:
+        description: "Candidats par recherche"
+        default: "8"
+
+permissions:
+  contents: write
+
+jobs:
+  chercher:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q pyyaml pillow
+      - name: Recherche
+        env:
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+          RECHERCHES: ${{ github.event.inputs.recherches }}
+          NOMBRE: ${{ github.event.inputs.nombre }}
+        run: |
+          printf '%s\n' "$RECHERCHES" | tr ';' '\n' > "$RUNNER_TEMP/recherches.txt"
+          python outils/pixabay/chercher.py "$RUNNER_TEMP/recherches.txt" "$RUNNER_TEMP/pixabay" "$NOMBRE"
+      - name: Pousser les candidats
+        env:
+          BRANCHE: ${{ github.event.inputs.branche }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git ls-remote --exit-code --heads origin "$BRANCHE" > /dev/null; then
+            git fetch -q origin "$BRANCHE" && git checkout -q -B "$BRANCHE" "origin/$BRANCHE"
+          else
+            git checkout -q -b "$BRANCHE"
+          fi
+          mkdir -p recherches/pixabay
+          cp -r "$RUNNER_TEMP/pixabay/." recherches/pixabay/
+          git add recherches/pixabay
+          git commit -q -m "Candidats Pixabay (run ${{ github.run_id }})" || echo "Rien de nouveau"
+          git push -q origin "$BRANCHE"
