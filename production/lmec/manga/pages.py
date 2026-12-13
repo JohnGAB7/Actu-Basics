@@ -276,7 +276,7 @@ def _definition_tableau(d: dict, lg: str) -> Plan:
     for im in lect:
         p.elements.append(Element(im, ((bx0 + bx1) / 2, yf + f.height / 2 + 30 + im.height / 2),
                                   ref(d.get("a_lecture"), (1, 0.45)), "balayage", craie.duree_ecriture(im), son="craie"))
-    nom = d.get("perso", "john-explique")
+    nom = d.get("perso", "john-presente")
     h = int(d.get("hauteur_perso", 620))
     miroir = bool(d.get("miroir_perso", not nom.startswith("lina")))   # il montre le tableau ; Lina jamais en miroir
     parle = (lambda u: p.parle_a(0.3 + u)) if d.get("perso_parle", True) else None

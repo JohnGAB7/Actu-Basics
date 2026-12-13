@@ -48,7 +48,8 @@ SPRITES = {
 }
 
 
-def detourer(src: Image.Image, boite: tuple, creux: bool = False, debris: int = 150, tol: int = 30, tol_creux: int = 12, creux_min: int = 400) -> Image.Image:
+def detourer(src: Image.Image, boite: tuple, creux: bool = False, debris: int = 150, tol: int = 30, tol_creux: int = 12, creux_min: int = 400,
+             creux_max: int | None = None, creux_bords: float | None = None) -> Image.Image:
     from scipy import ndimage   # outil hors ligne : scipy n'est requis que pour redécouper les planches
     a = np.array(src.crop(boite).convert("RGB")).astype(int)
     fond = np.array(FONDS[getattr(src, 'nom_planche', '')] if getattr(src, 'nom_planche', '') in FONDS else a[2, 2])
@@ -59,7 +60,12 @@ def detourer(src: Image.Image, boite: tuple, creux: bool = False, debris: int = 
     lab_c, n = ndimage.label((proche <= tol_creux) & ~transparent)      # creux fermés (entre les jambes…)
     if creux and n:
         tailles = ndimage.sum(np.ones_like(lab_c), lab_c, range(1, n + 1))
-        transparent |= np.isin(lab_c, [i + 1 for i, t in enumerate(tailles) if t >= creux_min])
+        garder = [i + 1 for i, t in enumerate(tailles) if t >= creux_min and (creux_max is None or t <= creux_max)]
+        if creux_bords is not None and garder:          # seulement les creux près des bords (entre bras et corps)
+            cx = ndimage.center_of_mass(np.ones_like(lab_c), lab_c, garder)
+            w = lab_c.shape[1]
+            garder = [k for k, (_, x) in zip(garder, cx) if x < creux_bords * w or x > (1 - creux_bords) * w]
+        transparent |= np.isin(lab_c, garder)
     opaque = ~transparent
     lab_o, n = ndimage.label(opaque)                                      # débris isolés
     if n > 1:
@@ -184,6 +190,56 @@ def illustrations() -> None:
         print(nom)
 
 
+# ---------------------------------------------------------------- expressions (amélioration 4, 13/12/2026)
+# Planches ChatGPT de JG : 4 états d'un même dessin, de gauche à droite (bouche fermée, entrouverte, « a »,
+# yeux fermés). Le premier devient le personnage `<nom>`, les autres ses variantes `<nom>--parle`, `--a`,
+# `--cligne`, toutes sur la même toile et calées au pixel près sur le premier (corrélation des contours).
+EXPRESSIONS = {"expressions-lina": ("lina-buste", ["", "parle", "a", "cligne"]),
+               "expressions-cubo": ("cubo-face", ["", "parle", "a", "cligne"]),
+               "expressions-john": ("john-presente", ["", "parle", "a", None])}   # 4e = clin d'œil : écarté
+
+
+def _calage(ref: np.ndarray, im: np.ndarray, rayon: int = 12) -> tuple[int, int]:
+    """Décalage (dx, dy) qui superpose au mieux l'opacité de im sur celle de ref."""
+    best, arg = None, (0, 0)
+    h, w = ref.shape
+    for dy in range(-rayon, rayon + 1):
+        for dx in range(-rayon, rayon + 1):
+            a = ref[max(0, dy):h + min(0, dy), max(0, dx):w + min(0, dx)]
+            b = im[max(0, -dy):h + min(0, -dy), max(0, -dx):w + min(0, -dx)]
+            e = np.abs(a - b).mean()
+            if best is None or e < best:
+                best, arg = e, (dx, dy)
+    return arg
+
+
+def expressions() -> None:
+    for planche, (nom, etats) in EXPRESSIONS.items():
+        src = Image.open(DOSSIER / "sources" / f"{planche}.png").convert("RGB")
+        boites = sorted(boites_objets(src, 4), key=lambda b: b[0])
+        # Cubo : sa face est blanche comme le papier, ses creux restent pleins (comme ses autres dessins)
+        creux = not nom.startswith("cubo")
+        ims = [detourer(src, (b[0] - 6, b[1] - 6, b[2] + 6, b[3] + 6), creux, 300, 18) for b in boites]
+        W, H = max(i.width for i in ims) + 40, max(i.height for i in ims) + 40
+        toiles = []
+        for im in ims:                                  # pieds (bas) et centre alignés d'abord
+            t = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+            t.alpha_composite(im, ((W - im.width) // 2, H - 20 - im.height))
+            toiles.append(t)
+        ref = np.asarray(toiles[0])[..., 3].astype(np.float32) / 255
+        for t, etat in zip(toiles, etats):
+            if etat is None:
+                continue
+            if etat:
+                dx, dy = _calage(ref, np.asarray(t)[..., 3].astype(np.float32) / 255)
+                t2 = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+                t2.alpha_composite(t, (dx, dy)) if dx >= 0 and dy >= 0 else t2.paste(t, (dx, dy), t)
+                t = t2
+            t.save(DOSSIER / (f"{nom}--{etat}.png" if etat else f"{nom}.png"), optimize=True)
+            print(nom, etat or "base")
+
+
 if __name__ == "__main__":
     main()
     illustrations()
+    expressions()
