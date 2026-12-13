@@ -233,6 +233,28 @@ def test_retenir_avec_suite_demande_une_troisieme_replique_et_montre_la_video_su
         pages.construire(d, "fr")
 
 
+def test_scene_decor_video(tmp_path, monkeypatch):
+    import shutil
+    import subprocess
+    from lmec.manga import pages_donnees
+    if not shutil.which("ffmpeg"):
+        pytest.skip("ffmpeg absent")
+    monkeypatch.setattr(pages_donnees, "VIDEOS", tmp_path)
+    monkeypatch.setattr(pages_donnees, "CACHE_VIDEO", tmp_path / "cache")
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-f", "lavfi", "-i", "testsrc=size=320x240:rate=24:duration=1",
+                    str(tmp_path / "essai.mp4")], check=True)
+    d = {"type": "scene", "decor_video": "essai", "voix": {"fr": ["Une phrase assez longue ici."], "en": ["A long enough sentence here."]}}
+    p = pages.construire(d, "fr")
+    p.caler([2.0])
+    r = Rendu([p])
+    a, b, c = (r.image(p, t).convert("RGB") for t in (0.6, 0.9, p.duree - 0.1))
+    assert a.tobytes() != b.tobytes()                       # le plan bouge
+    assert c.size == (1920, 1080)                           # puis reste figé sur sa dernière image
+    d["decor_video"] = "absent"
+    with pytest.raises(pages.PageInvalide, match="plan vidéo introuvable"):
+        pages.construire(d, "fr")
+
+
 # ---------------------------------------------------------------- graphiques (vidéo 5 du Parcours statistique)
 PAGES_GRAPHIQUES = Path(__file__).resolve().parent / "donnees" / "manga-pages-graphiques.yaml"
 

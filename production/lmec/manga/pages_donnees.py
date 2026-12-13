@@ -624,10 +624,47 @@ def _decor(nom: str, w: int, h: int, opacite: float) -> Image.Image:
     return Image.blend(voile, im, opacite).convert("RGBA")
 
 
+VIDEOS = DEPOT / "assets/videos/manga"
+CACHE_VIDEO = DEPOT / ".cache-video"
+
+
+def _decor_video(nom: str, w: int, h: int, opacite: float):
+    """Plan vidéo court (DEC-064 : généré par JG dans une appli de vidéo IA, à partir d'un décor de la banque) joué
+    comme décor de case : recadré pour couvrir la case, éclairci comme un décor fixe, joué une fois à 30 images/s
+    puis figé sur sa dernière image. Le son du plan est ignoré. Retourne une fonction u (s) -> image."""
+    import hashlib
+    import subprocess
+    chemin = VIDEOS / f"{nom}.mp4"
+    if not chemin.exists():
+        raise PageInvalide(f"plan vidéo introuvable : assets/videos/manga/{nom}.mp4")
+    cle = hashlib.sha1(chemin.read_bytes() + f"{w}x{h}".encode()).hexdigest()[:16]
+    dossier = CACHE_VIDEO / cle
+    if not (dossier / "fini").exists():
+        dossier.mkdir(parents=True, exist_ok=True)
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(chemin), "-an", "-vf",
+                        f"fps=30,scale={w}:{h}:force_original_aspect_ratio=increase:flags=lanczos,crop={w}:{h}",
+                        "-q:v", "2", str(dossier / "%05d.jpg")], check=True)
+        (dossier / "fini").write_text("ok")
+    images = sorted(dossier.glob("*.jpg"))
+    if not images:
+        raise PageInvalide(f"plan vidéo illisible : {nom}")
+    voile = Image.new("RGB", (w, h), E.CASE)
+    memo = {}
+
+    def image(u: float) -> Image.Image:
+        i = min(max(0, int(u * 30)), len(images) - 1)
+        if i not in memo:
+            memo.clear()
+            memo[i] = Image.blend(voile, Image.open(images[i]).convert("RGB"), opacite).convert("RGBA")
+        return memo[i]
+    return image
+
+
 def page_scene(d: dict, lg: str) -> Plan:
     """Scène libre : décor de la banque, personnages, objets illustrés, bulles, onomatopée, liste numérotée
     (sommaire, plan) et cartouche de narration. Sert aux ouvertures, aux transitions et aux conclusions.
-    Champs (tous facultatifs sauf voix) : titre, decor, opacite_decor, persos [{nom, x, hauteur, a, vivant}],
+    Champs (tous facultatifs sauf voix) : titre, decor, decor_video (plan vidéo de assets/videos/manga, joué une fois
+    puis figé ; remplace decor), opacite_decor, persos [{nom, x, hauteur, a, vivant}],
     objets [{nom, x, y, hauteur, a, anim}], bulles [{texte, x, y, largeur, queue, a}], onomatopee {texte, x, y, a},
     liste [{texte, a}], cartouche {texte, a}. Positions en pixels de la page (1920 × 1080)."""
     p = Plan(tr(d["voix"], lg))
@@ -635,7 +672,10 @@ def page_scene(d: dict, lg: str) -> Plan:
     bas = H - M - (150 if d.get("cartouche") else 0)
     A = (M, haut, L - M, bas)
     p.cases = [Case(A, (-1, 0.0))]
-    if d.get("decor"):
+    if d.get("decor_video"):
+        dec = _decor_video(d["decor_video"], A[2] - A[0] - 14, A[3] - A[1] - 14, float(d.get("opacite_decor", 0.45)))
+        p.elements.append(Element(dec, centre(A), (-1, 0.05), "fondu", 0.4, clip=clip(A)))
+    elif d.get("decor"):
         dec = _decor(d["decor"], A[2] - A[0] - 14, A[3] - A[1] - 14, float(d.get("opacite_decor", 0.45)))
         p.elements.append(Element(dec, centre(A), (-1, 0.05), "fondu", 0.4, clip=clip(A)))
     if d.get("liste"):
