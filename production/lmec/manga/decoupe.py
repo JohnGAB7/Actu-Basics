@@ -120,11 +120,15 @@ OBJETS = {
     "objet-journal": ["journal"],
     "objet-loupe": ["loupe"],
     "objet-dossier-cadenas": ["dossier-cadenas"],
+    "objet-chronometre": ["chronometre"],
+    "objet-toise": ["toise"],
 }
+AVEC_CREUX = {"chronometre"}   # boucle du cordon : creux fermé à vider
 DECORS = {"decors-1": ["arret-bus", "salle-de-classe", "bureau-assurance", "marche", "bibliotheque", "terrain-foot"]}   # ordre de lecture de la planche (corrigé le 12/12 : les 4 premiers noms étaient permutés)
 # Décors fournis seuls, en pleine image (sans cadre) : copiés tels quels.
 DECORS_SEULS = {"decor-gare-routiere": "gare-routiere",
-                "decor-kiosque-journaux": "kiosque-journaux"}
+                "decor-kiosque-journaux": "kiosque-journaux",
+                "decor-rue-ecole": "rue-ecole"}
 
 
 def boites_objets(src: Image.Image, n: int, marge: int = 6) -> list[tuple]:
@@ -167,7 +171,7 @@ def illustrations() -> None:
         boites = [boite_tout(src)] if entiere else boites_objets(src, len(noms))
         for nom, b in zip(noms, boites):
             b = (max(0, b[0] - 4), max(0, b[1] - 4), min(src.width, b[2] + 4), min(src.height, b[3] + 4))
-            detourer(src, b, False, 300, 18).save(ILLUSTRATIONS / "objets" / f"{nom}.png", optimize=True)
+            detourer(src, b, nom in AVEC_CREUX, 300, 18).save(ILLUSTRATIONS / "objets" / f"{nom}.png", optimize=True)
             print(nom)
     for planche, noms in DECORS.items():
         src = Image.open(ILLUSTRATIONS / "sources" / f"{planche}.png").convert("RGB")
