@@ -73,9 +73,9 @@ Chaque vidéo doit pouvoir être monétisée et trouvée. Ces règles s'ajoutent
 - **Accroche des 30 premières secondes.** Juste après la salutation, montrer la question de type examen que l'élève saura résoudre à la fin : « À la fin de cette vidéo, tu sauras résoudre ceci. » La même question revient dans l'exercice de synthèse.
 - **Miniature et titre.** Miniature-type : Lina ou Cubo, trois mots au plus, un gros chiffre ou une formule, aux couleurs de la charte. Trois variantes par vidéo, testées avec « Tester et comparer » de YouTube Studio. Le titre part de ce que les élèves tapent vraiment (FR « cours », « exercice corrigé », « bac » ; EN « SOA Exam P », « explained »), puis le nom du parcours.
 - **Shorts.** Trois à cinq Shorts verticaux (9:16, moins de 60 s) par vidéo longue, tirés de ses exemples et erreurs fréquentes, chacun relié à la vidéo longue (« vidéo associée »).
-- **Fiche de mise en ligne.** Elle ajoute : les trois miniatures à tester, l'écran de fin vers la vidéo suivante, le commentaire épinglé (l'exercice de la vidéo), le lien vers la fiche-résumé en PDF sur le site.
-- **Site et fiches.** Les fiches-résumé sont publiées en PDF gratuit sur le site, première étape d'une liste de contacts pour de futurs packs de préparation aux examens.
-- **Deux langues.** Une seule chaîne à deux pistes audio (FR et EN) au lieu de deux chaînes est à étudier. Rien ne change tant que JG n'a pas tranché (décision du 11/11 : deux chaînes, sorties le même jour).
+- **Fiche de mise en ligne** (modèle : `docs/technique/mise-en-ligne-youtube.md`). Elle ajoute : les trois miniatures à tester, l'écran de fin vers la vidéo suivante, le commentaire épinglé (l'exercice de la vidéo), le lien vers la fiche-résumé en PDF sur le site.
+- **Site et fiches.** Les fiches-résumé sont publiées en PDF gratuit sur le site (`docs/fiches/`, générées par `python outils/fiches_pdf/generer.py` à partir des `fiche-resume-<langue>.md` des storyboards), première étape d'une liste de contacts pour de futurs packs de préparation aux examens.
+- **Deux langues.** Vérifié le 14/12 : YouTube permet des pistes audio doublées, mais nos vidéos portent aussi leur texte à l'écran dans chaque langue ; une seule vidéo montrerait le texte français à l'auditeur anglophone. Recommandation : garder deux chaînes (décision du 11/11). Rien ne change sans JG.
 
 ## Fiche-résumé
 
