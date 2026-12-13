@@ -57,6 +57,8 @@ Personnages (DEC-046) : Lina et Cubo restent ; les nouveaux personnages sont cr�
 
 Illustrations (DEC-048) : Claude ne dessine pas les objets, décors ou designs ; il donne à JG un prompt ChatGPT prêt à coller (gabarit dans `docs/technique/style-manga.md`), JG renvoie l'image, Claude la détoure et l'intègre. Nombres, formules et graphiques restent dessinés par le moteur. Jamais de logo dessiné par ChatGPT. Ordre de travail (DEC-052) : les images sont demandées à JG d'abord, avant de construire la vidéo ; aucune vidéo sans ses illustrations et ses animations.
 
+Images Pixabay (DEC-060, JG, 13/12/2026) : Pixabay est une source d'images autorisée, en plus des images dessinées par ChatGPT pour JG. Clé de l'interface de programmation en secret GitHub `PIXABAY_API_KEY` (jamais dans le dépôt). Toute image retenue est téléchargée dans `assets/` avec sa provenance (page, auteur, licence) ; illustrations et images vectorielles de préférence, accordées au style manga ; jamais de logo ni de marque reconnaissable.
+
 Publications (DEC-049) : les 25 vidéos courtes sont passées en privé le 12/12/2026. Le registre `contenus/registre-publications.yaml` dit ce qui est en ligne ; le tenir à jour avec les liens que JG donne.
 
 Consignes de JG (DEC-050) : toute consigne ou décision de JG est consignée dans `DECISION_LOG.md` (et ici si elle touche le travail courant) dès qu'elle est donnée, et fusionnée dans `main` le jour même. Avec JG, nommer les vidéos par leur titre, jamais par leur seul code.
