@@ -76,13 +76,13 @@ pages:
 
   - type: scene
     titre: {fr: "AU PROGRAMME", en: "WHAT YOU WILL LEARN"}
-    x_liste: 720
+    x_liste: 880
     liste:
       - {texte: {fr: "Pourcentages, points et taux", en: "Percentages, points and rates"}, a: [1, 0.0]}
       - {texte: {fr: "Lire et critiquer un graphique", en: "Reading and criticising a chart"}, a: [2, 0.0]}
       - {texte: {fr: "Données, éthique et vie privée", en: "Data, ethics and privacy"}, a: [3, 0.0]}
       - {texte: {fr: "Premier contact avec le hasard", en: "A first look at chance"}, a: [4, 0.0]}
-    persos: [{nom: cubo-tableau, x: 400, hauteur: 380}]
+    persos: [{nom: cubo-tableau, x: 370, hauteur: 340}]
     voix:
       fr: ["Voici les quatre chapitres de cet épisode.",
            "Un, calculer une évolution en points et en pourcentage, et comparer des groupes avec un taux.",
@@ -130,7 +130,7 @@ pages:
     sous_titre: {fr: "deux pourcentages sur la même base", en: "two percentages on the same base"}
     cartouche: {fr: "1 200 contrats auto · 48 sinistrés en 2024 · 60 en 2025", en: "1,200 car policies · 48 with a claim in 2024 · 60 in 2025"}
     lignes:
-      - {tex: {fr: '2024 :\ \dfrac{48}{1\,200}\times 100=0{,}04\times 100=4\ \%', en: '2024:\ \dfrac{48}{1{,}200}\times 100=0.04\times 100=4\%'}, a: [0, 0.5]}
+      - {largeur: 820, tex: {fr: '2024 :\ \dfrac{48}{1\,200}\times 100=0{,}04\times 100=4\ \%', en: '2024:\ \dfrac{48}{1{,}200}\times 100=0.04\times 100=4\%'}, a: [0, 0.5]}
       - {largeur: 820, tex: {fr: '2025 :\ \dfrac{60}{1\,200}\times 100=0{,}05\times 100=5\ \%', en: '2025:\ \dfrac{60}{1{,}200}\times 100=0.05\times 100=5\%'}, a: [1, 0.3]}
     resultat: {tex: {fr: '4\ \%\ \rightarrow\ 5\ \%', en: '4\%\ \rightarrow\ 5\%'}, a: [2, 0.1]}
     verification:
@@ -331,13 +331,15 @@ pages:
       en: ["Chapter two. On page three, the newspaper prints a chart of the company's claims, under the headline: claims are exploding!",
            "Cubo smiles. Before believing a chart, you have to look at its axes."]
 
-  - type: graphique
+  - type: vecto
     titre: {fr: "LE GRAPHIQUE DU JOURNAL", en: "THE NEWSPAPER'S CHART"}
-    forme: barres
-    abscisses: ["2024", "2025"]
-    series: [{valeurs: [480, 492]}]
-    axes: {gauche: {min: 476, max: 494, pas: 2, unite: {fr: "sinistres", en: "claims"}}}
-    signaler_axe: [1, 0.4]
+    animation: axe_tronque
+    donnees:
+      abscisses: ["2024", "2025"]
+      valeurs: [480, 492]
+      tronque: {min: 476, max: 494, pas: 2}
+      unite: {fr: "sinistres", en: "claims"}
+    etapes: [[0, 0.0], [0, 0.3], [0, 0.8]]
     perso: lina-surprise
     bulle: {fr: "Quatre fois plus haut ?", en: "Four times taller?"}
     a_bulle: [0, 0.8]
@@ -368,12 +370,16 @@ pages:
            "Now let us compute the real change. Four hundred and ninety-two minus four hundred and eighty, divided by four hundred and eighty, times one hundred. We get two point five percent.",
            "Claims rose by only two point five percent. Nothing is exploding at all."]
 
-  - type: graphique
+  - type: vecto
     titre: {fr: "MÊMES CHIFFRES, AXE À ZÉRO", en: "SAME NUMBERS, AXIS FROM ZERO"}
-    forme: barres
-    abscisses: ["2024", "2025"]
-    series: [{valeurs: [480, 492]}]
-    axes: {gauche: {min: 0, max: 500, pas: 100, unite: {fr: "sinistres", en: "claims"}}}
+    animation: axe_tronque
+    donnees:
+      abscisses: ["2024", "2025"]
+      valeurs: [480, 492]
+      tronque: {min: 476, max: 494, pas: 2}
+      vers_zero: {min: 0, max: 500, pas: 100}
+      unite: {fr: "sinistres", en: "claims"}
+    etapes: [[0, 0.0], [0, 0.02], [0, 0.05], [0, 0.35], [1, 0.3]]
     perso: cubo-montre
     bulle: {fr: "Presque la même hauteur !", en: "Almost the same height!"}
     a_bulle: [1, 0.2]
@@ -397,14 +403,15 @@ pages:
       en: ["Definition. An axis is truncated when it does not start at zero. On bars, the visible height becomes the value minus the axis minimum, and the gaps look magnified.",
            "A truncated axis is not forbidden. For a line, it shows small variations. But for bars, whose lengths we compare, it misleads. Always check where the axis starts."]
 
-  - type: graphique
+  - type: vecto
     titre: {fr: "DEUXIÈME PIÈGE", en: "SECOND TRAP"}
     sous_titre: {fr: "la double échelle", en: "the dual axis"}
-    abscisses: ["2021", "2022", "2023", "2024", "2025"]
-    series:
-      - {valeurs: [1000, 1100, 1200, 1300, 1400], nom: {fr: "Contrats moto (gauche)", en: "Bike policies (left)"}, a: [0, 0.4]}
-      - {valeurs: [600, 660, 720, 780, 840], axe: droite, couleur: alerte, nom: {fr: "Contrats auto (droite)", en: "Car policies (right)"}, a: [1, 0.1]}
-    axes: {gauche: {min: 1000, max: 1400, pas: 100}, droite: {min: 0, max: 1000, pas: 200}}
+    animation: double_echelle
+    donnees: &double
+      abscisses: ["2021", "2022", "2023", "2024", "2025"]
+      gauche: {valeurs: [1000, 1100, 1200, 1300, 1400], min: 1000, max: 1400, pas: 100, nom: {fr: "Contrats moto (gauche)", en: "Bike policies (left)"}, court: {fr: "moto", en: "bikes"}}
+      droite: {valeurs: [600, 660, 720, 780, 840], min: 0, max: 1000, pas: 200, nom: {fr: "Contrats auto (droite)", en: "Car policies (right)"}, court: {fr: "auto", en: "cars"}}
+    etapes: [[0, 0.3], [1, 0.1], [2, 0.1]]
     perso: lina-reflechie
     bulle: {fr: "Les motos dépassent les autos ?", en: "Bikes overtake cars?"}
     a_bulle: [2, 0.1]
@@ -434,13 +441,34 @@ pages:
            "Car policies go from six hundred to eight hundred and forty. Two hundred and forty divided by six hundred, times one hundred, also gives forty percent.",
            "Both grew by exactly the same amount. The crossing and the difference in slope come only from the choice of the two scales. With two axes, compare the numbers, never the drawings."]
 
-  - type: surface
+  - type: vecto
+    titre: {fr: "LA BONNE MÉTHODE", en: "THE RIGHT METHOD"}
+    sous_titre: {fr: "l'indice base 100", en: "the base 100 index"}
+    animation: double_echelle
+    donnees:
+      <<: *double
+      indice: {min: 100, max: 140, pas: 10}
+    etapes: [[0, 0.0], [0, 0.03], [0, 0.06], [1, 0.1], [2, 0.2]]
+    perso: cubo-montre
+    bulle: {fr: "Les deux courbes n'en font qu'une !", en: "The two lines become one!"}
+    a_bulle: [2, 0.5]
+    voix:
+      fr: ["Pour comparer honnêtement deux séries, on les met sur un seul axe, avec un indice de base cent.",
+           "Chaque valeur est divisée par celle de deux mille vingt et un, puis multipliée par cent. Mille quatre cents sur mille, fois cent, donne cent quarante. Huit cent quarante sur six cents, fois cent, donne aussi cent quarante.",
+           "Les deux courbes se superposent exactement. Les motos et les autos ont progressé de quarante pour cent chacune. Il n'y a aucun dépassement."]
+      en: ["To compare two series honestly, we put them on a single axis, with a base one hundred index.",
+           "Each value is divided by its twenty twenty-one value, then multiplied by one hundred. One thousand four hundred over one thousand, times one hundred, gives one hundred and forty. Eight hundred and forty over six hundred, times one hundred, also gives one hundred and forty.",
+           "The two lines overlap exactly. Bikes and cars both grew by forty percent. There is no overtaking at all."]
+
+  - type: vecto
     titre: {fr: "TROISIÈME PIÈGE", en: "THIRD TRAP"}
     sous_titre: {fr: "la surface trompeuse", en: "the misleading area"}
-    valeurs: [150, 300]
-    etiquettes: ["2024", "2025"]
-    unite: {fr: "contrats", en: "policies"}
-    cartouche: {fr: "L'œil compare des aires : pour une valeur × 2, l'aire doit être × 2.", en: "The eye compares areas: for a value × 2, the area must be × 2."}
+    animation: surface
+    donnees:
+      valeurs: [150, 300]
+      etiquettes: ["2024", "2025"]
+      unite: {fr: "contrats", en: "policies"}
+    cartouche: {fr: "L'œil compare des aires : valeur multipliée par 2, aire multipliée par 2.", en: "The eye compares areas: value times 2, area times 2."}
     voix:
       fr: ["Troisième piège, la surface. L'entreprise est passée de cent cinquante à trois cents contrats habitation. Le journal dessine chaque année par un carré.",
            "La valeur double, alors le dessinateur double le côté du carré. Mais le grand carré contient quatre petits carrés. Son aire est multipliée par quatre, alors que la valeur n'a fait que doubler.",

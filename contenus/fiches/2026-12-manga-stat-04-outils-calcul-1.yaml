@@ -109,17 +109,14 @@ pages:
       en: ["Definition. Let a be an integer and b a non-zero integer. The fraction a over b is the number which, multiplied by b, gives a.",
            "Its value does not change when a and b are divided by the same non-zero number. Simplifying means doing this until a and b have no common divisor left."]
 
-  - type: calcul
+  - type: vecto
     titre: {fr: "EXEMPLE 1.1", en: "EXAMPLE 1.1"}
     sous_titre: {fr: "simplifier puis convertir", en: "simplify then convert"}
-    lignes:
-      - {tex: '\dfrac{18}{24}=\dfrac{18\div 6}{24\div 6}=\dfrac{3}{4}', a: [0, 0.4]}
-      - {tex: {fr: '\dfrac{3}{4}=3\div 4=0{,}75', en: '\dfrac{3}{4}=3\div 4=0.75'}, a: [1, 0.3]}
-      - {largeur: 820, tex: {fr: '0{,}75\times 100=75\ \%', en: '0.75\times 100=75\%'}, a: [2, 0.2]}
-    resultat: {tex: {fr: '\dfrac{18}{24}=\dfrac{3}{4}=0{,}75=75\ \%', en: '\dfrac{18}{24}=\dfrac{3}{4}=0.75=75\%'}, a: [2, 0.7]}
-    verification:
-      a: [3, 0.2]
-      bulle: {fr: "Trois pots sur quatre !", en: "Three jars out of four!"}
+    animation: fraction_grille
+    donnees: {numerateur: 18, denominateur: 24}
+    etapes: [[0, 0.0], [0, 0.3], [0, 0.6], [1, 0.3]]
+    bulle: {fr: "Trois pots sur quatre !", en: "Three jars out of four!"}
+    a_bulle: [3, 0.2]
     voix:
       fr: ["Exemple résolu. Dix-huit et vingt-quatre sont tous les deux divisibles par six. Dix-huit divisé par six donne trois, vingt-quatre divisé par six donne quatre. La fraction vaut trois quarts.",
            "Pour obtenir l'écriture décimale, on divise trois par quatre. On obtient zéro virgule soixante-quinze.",
@@ -278,16 +275,14 @@ pages:
       en: ["Definition. Ten to the power n is a one followed by n zeros. Ten to the power minus n is one divided by ten to the power n.",
            "Every non-zero number can be written in exactly one way as a times ten to the power n, where a is between one and ten, ten excluded. The exponent n gives the order of magnitude of the number."]
 
-  - type: calcul
+  - type: vecto
     titre: {fr: "EXEMPLE 2.1", en: "EXAMPLE 2.1"}
     sous_titre: {fr: "un très grand et un très petit nombre", en: "a very large and a very small number"}
-    lignes:
-      - {tex: {fr: '4\,500\,000\,000=4{,}5\times 1\,000\,000\,000=4{,}5\times 10^{9}', en: '4{,}500{,}000{,}000=4.5\times 1{,}000{,}000{,}000=4.5\times 10^{9}'}, a: [0, 0.4]}
-      - {largeur: 820, tex: {fr: '0{,}00032=3{,}2\times 0{,}0001=3{,}2\times 10^{-4}', en: '0.00032=3.2\times 0.0001=3.2\times 10^{-4}'}, a: [1, 0.4]}
-    resultat: {tex: {fr: '4{,}5\times 10^{9}\quad 3{,}2\times 10^{-4}', en: '4.5\times 10^{9}\quad 3.2\times 10^{-4}'}, a: [2, 0.1]}
-    verification:
-      a: [2, 0.6]
-      bulle: {fr: "Plus besoin de compter les zéros !", en: "No more counting zeros!"}
+    animation: puissances_10
+    donnees: {nombres: ["4500000000", "0.00032"]}
+    etapes: [[0, 0.15], [1, 0.25], [2, 0.1]]
+    bulle: {fr: "Plus besoin de compter les zéros !", en: "No more counting zeros!"}
+    a_bulle: [2, 0.6]
     voix:
       fr: ["Exemple résolu. Quatre milliards cinq cents millions, c'est quatre virgule cinq fois un milliard. Un milliard est un un suivi de neuf zéros, donc dix puissance neuf.",
            "Un très petit nombre maintenant, la probabilité qu'un client déclare un incendie un jour donné, zéro virgule zéro zéro zéro trois deux. C'est trois virgule deux fois un dix-millième, donc trois virgule deux fois dix puissance moins quatre.",
@@ -430,17 +425,14 @@ pages:
       en: ["Definition. Let x one, x two, up to x n be n numbers. The big sigma, the Greek capital letter S, denotes their sum.",
            "We read, sum for i from one to n of x sub i. We replace i by one, then two, and so on up to n, and we add up all the terms."]
 
-  - type: calcul
+  - type: vecto
     titre: {fr: "EXEMPLE 3.1", en: "EXAMPLE 3.1"}
-    sous_titre: {fr: "développer une somme, puis la moyenne", en: "expanding a sum, then the mean"}
-    lignes:
-      - {tex: '\sum_{i=1}^{5}x_i=x_1+x_2+x_3+x_4+x_5', a: [0, 0.4]}
-      - {tex: '=12+15+9+20+14=70', a: [1, 0.3]}
-      - {largeur: 820, tex: {fr: '\bar x=\dfrac{1}{5}\sum_{i=1}^{5}x_i=\dfrac{70}{5}=14', en: '\bar x=\dfrac{1}{5}\sum_{i=1}^{5}x_i=\dfrac{70}{5}=14'}, a: [2, 0.3]}
-    resultat: {tex: {fr: '\bar x=14\ \text{pots par jour}', en: '\bar x=14\ \text{jars per day}'}, a: [2, 0.8]}
-    verification:
-      a: [3, 0.2]
-      bulle: {fr: "La moyenne, c'est une somme divisée par n !", en: "The mean is a sum divided by n!"}
+    sous_titre: {fr: "somme, puis moyenne", en: "sum, then mean"}
+    animation: somme
+    donnees: {valeurs: [12, 15, 9, 20, 14], resultat: {fr: '\bar x=14\ \text{pots par jour}', en: '\bar x=14\ \text{jars per day}'}}
+    etapes: [[0, 0.0], [1, 0.05], [2, 0.05], [2, 0.8]]
+    bulle: {fr: "La moyenne, c'est une somme divisée par n !", en: "The mean is a sum divided by n!"}
+    a_bulle: [3, 0.2]
     voix:
       fr: ["Exemple résolu. Somme pour i allant de un à cinq de x i, c'est x un plus x deux plus x trois plus x quatre plus x cinq.",
            "On remplace par les valeurs du carnet. Douze plus quinze plus neuf plus vingt plus quatorze égale soixante-dix pots dans la semaine.",
@@ -450,6 +442,24 @@ pages:
            "We replace with the values from the book. Twelve plus fifteen plus nine plus twenty plus fourteen equals seventy jars in the week.",
            "The mean, written x bar, is one fifth of the sum of the x i. Seventy divided by five equals fourteen.",
            "You already knew the mean from video one. The sigma symbol simply writes it in one line."]
+
+  - type: vecto
+    titre: {fr: "LA PREUVE EN IMAGE", en: "PROOF IN A PICTURE"}
+    sous_titre: {fr: "les écarts à la moyenne", en: "deviations from the mean"}
+    animation: ecarts_moyenne
+    donnees: {valeurs: [12, 15, 9, 20, 14]}
+    perso: lina-surprise
+    bulle: {fr: "Ils se compensent exactement !", en: "They cancel out exactly!"}
+    a_bulle: [3, 0.3]
+    voix:
+      fr: ["Une propriété de la moyenne, vue en image. On place les ventes des cinq jours, et la ligne de la moyenne, à quatorze pots.",
+           "Chaque jour s'écarte de la moyenne. Lundi moins deux, mardi plus un, mercredi moins cinq, jeudi plus six, et vendredi zéro.",
+           "Empilons ces écarts. Au-dessus de la moyenne, un plus six égale sept. Au-dessous, deux plus cinq égale sept aussi.",
+           "Les écarts se compensent exactement. Avec le symbole sigma, la somme des écarts x i moins x barre vaut zéro, pour n'importe quelle série."]
+      en: ["A property of the mean, seen in a picture. We plot the sales of the five days, and the line of the mean, at fourteen jars.",
+           "Each day lies away from the mean. Monday minus two, Tuesday plus one, Wednesday minus five, Thursday plus six, and Friday zero.",
+           "Let us stack these deviations. Above the mean, one plus six equals seven. Below, two plus five also equals seven.",
+           "The deviations cancel out exactly. With the sigma symbol, the sum of the deviations x i minus x bar is zero, for any series at all."]
 
   - type: calcul
     titre: {fr: "EXEMPLE 3.2", en: "EXAMPLE 3.2"}

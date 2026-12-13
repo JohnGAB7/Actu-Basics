@@ -145,8 +145,8 @@ def axe_tronque(o, d):
             fl = mn.DoubleArrow(o.px(cx, R.y1), o.px(cx, top), color=OR, stroke_width=TRAIT, buff=0,
                                 tip_length=o.lg_px(22))
             acc += [fl, o.texte(fmt(hs[i], lg), 34, ALERTE).next_to(fl, mn.RIGHT, buff=o.lg_px(8))]
-        fois = o.carte(o.texte(mots(lg, f"à l'œil : × {fmt(k, lg, 1 if k % 1 else 0)}",
-                                    f"to the eye: × {fmt(k, lg, 1 if k % 1 else 0)}"), 40, ALERTE), fond=BLANC)
+        fois = o.carte(o.texte(mots(lg, f"à l'œil : {fmt(k, lg, 1 if k % 1 else 0)} fois plus haute",
+                                    f"to the eye: {fmt(k, lg, 1 if k % 1 else 0)} times taller"), 40, ALERTE), fond=BLANC)
         fois.move_to(o.px((R.x0 + R.x1) / 2 + 60, y0 + 70))
         etat["rapport"] = mn.VGroup(cercle, *acc, fois)
         return o.Suite([[mn.Create(cercle)], [mn.GrowFromCenter(a) for a in acc[::2]] + [mn.FadeIn(t) for t in acc[1::2]],
@@ -235,9 +235,10 @@ def double_echelle(o, d):
         nD[0].set_stroke(width=TRAIT - 1)
         nD[0] = mn.DashedVMobject(nD[0], num_dashes=28).set_color(cd)
         gi = R.graduation(lo, hi, p, lg, "gauche", ENCRE)
-        titre = o.carte(o.texte(mots(lg, "une seule échelle : base 100 en ", "one scale only: base 100 in ") + str(labs[0]),
-                                34), fond=BLANC)
-        titre.move_to(o.px(R.x0 + 30, R.y0 - 30)).align_to(o.px(R.x0 + 30, 0), mn.LEFT)
+        titre = o.carte(mn.VGroup(o.texte(mots(lg, "une seule échelle :", "one scale only:"), 34),
+                                  o.texte(mots(lg, "base 100 en ", "base 100 in ") + str(labs[0]), 34))
+                        .arrange(mn.DOWN, buff=o.lg_px(10)), fond=BLANC)
+        titre.move_to(o.px(R.x0 + 40, R.y0 + 40)).align_to(o.px(R.x0 + 40, 0), mn.LEFT)
         sortants = [mn.FadeOut(gd), mn.FadeOut(axes[2]), mn.FadeOut(gg), mn.FadeOut(lg_nom), mn.FadeOut(ld_nom)]
         if "croix" in etat:
             sortants.append(mn.FadeOut(etat["croix"]))
@@ -247,9 +248,13 @@ def double_echelle(o, d):
     def e_conclusion():
         eg = (G["valeurs"][-1] / G["valeurs"][0] - 1) * 100
         ed = (D["valeurs"][-1] / D["valeurs"][0] - 1) * 100
-        t = o.carte(o.texte(mots(lg, f"moto : + {fmt(eg, lg)} %   ·   auto : + {fmt(ed, lg)} %",
-                                 f"bikes: + {fmt(eg, lg)}%   ·   cars: + {fmt(ed, lg)}%"), 38), fond=OR)
-        t.move_to(o.px(R.x1 - 20, R.y1 - 70)).align_to(o.px(R.x1 - 20, 0), mn.RIGHT)
+        cg_, cd_ = G.get("court", G.get("nom", "")), D.get("court", D.get("nom", ""))
+        sep = " : " if lg == "fr" else ": "
+        pc = " %" if lg == "fr" else "%"
+        t = o.carte(mn.VGroup(o.texte(f"{cg_}{sep}+ {fmt(eg, lg)}{pc}", 40, cg),
+                              o.texte(f"{cd_}{sep}+ {fmt(ed, lg)}{pc}", 40, cd)).arrange(mn.DOWN, buff=o.lg_px(14)),
+                    fond=BLANC)
+        t.move_to(o.px(R.x1 - 20, R.y1 - 110)).align_to(o.px(R.x1 - 10, 0), mn.RIGHT)
         return [mn.FadeIn(t, scale=1.3)]
 
     etapes = [e_gauche, e_droite, e_croise]
@@ -445,10 +450,10 @@ def ecarts_moyenne(o, d):
     xs = [R.x0 + (R.x1 - R.x0) * (i + 0.5) / n for i in range(n)]
     Y = lambda val: R.y(val, lo, hi)                                    # noqa: E731
     pts = mn.VGroup(*[mn.Dot(o.px(xs[i], Y(v[i])), radius=o.lg_px(13), color=ENCRE) for i in range(n)])
-    vlab = mn.VGroup(*[o.texte(fmt(v[i], lg), 30).move_to(o.px(xs[i], Y(v[i]) - 34 if v[i] >= m else Y(v[i]) + 34))
+    vlab = mn.VGroup(*[o.texte(fmt(v[i], lg), 36).move_to(o.px(xs[i], Y(v[i]) - 34 if v[i] >= m else Y(v[i]) + 34))
                        for i in range(n)])
     moy = mn.DashedLine(o.px(R.x0 - 20, Y(m)), o.px(R.x1 + 20, Y(m)), color=OR, stroke_width=TRAIT)
-    mlab = o.formule(rf"\bar {nom}={fmt(m, lg, 0 if m == int(m) else 2).replace(',', '{,}')}", 50, ENCRE) \
+    mlab = o.formule(rf"\bar {nom}={fmt(m, lg, 0 if m == int(m) else 2).replace(',', '{,}')}", couleur=ENCRE, taille=56) \
         .next_to(moy, mn.LEFT, buff=o.lg_px(8))
     segs, segl = [], []
     for i in range(n):
@@ -459,7 +464,7 @@ def ecarts_moyenne(o, d):
         s = mn.Line(o.px(xs[i], Y(m)), o.px(xs[i], Y(v[i])), color=c, stroke_width=TRAIT + 6)
         segs.append((s, e))
         lab = ("+" if e > 0 else "−") + fmt(abs(e), lg, 0 if e == int(e) else 2)
-        segl.append(o.texte(lab, 32, c).next_to(s, mn.RIGHT, buff=o.lg_px(10)))
+        segl.append(o.texte(lab, 38, c).next_to(s, mn.RIGHT, buff=o.lg_px(10)))
     # colonnes empilées : au-dessus contre au-dessous, à droite
     cx_p, cx_n = x0 + (x1 - x0) * 0.73, x0 + (x1 - x0) * 0.90
     unite = (R.y1 - R.y0) / (hi - lo)
@@ -478,7 +483,8 @@ def ecarts_moyenne(o, d):
         cibles.append(mn.Line(o.px(cx, a), o.px(cx, b), color=s.get_color(), stroke_width=TRAIT + 14))
     tp = o.texte(mots(lg, "au-dessus", "above"), 28, BLEU).move_to(o.px(cx_p, base + 40))
     tn = o.texte(mots(lg, "au-dessous", "below"), 28, ALERTE).move_to(o.px(cx_n, base + 40))
-    egal = o.carte(o.formule(rf"\sum_{{i=1}}^{{{n}}}({nom}_i-\bar {nom})=0", 70), fond=OR).move_to(o.px((x0 + x1) / 2, y1 - 70))
+    egal = o.carte(o.formule(rf"\sum_{{i=1}}^{{{n}}}({nom}_i-\bar {nom})=0", taille=62), fond=OR).move_to(o.px((cx_p + cx_n) / 2, y1 - 95))
+    o.dans_zone(egal)
     total_p = o.texte(fmt(hp, lg, 0 if hp == int(hp) else 2), 40, BLEU).move_to(o.px(cx_p, base - hp * unite - 36))
     total_n = o.texte(fmt(hn, lg, 0 if hn == int(hn) else 2), 40, ALERTE).move_to(o.px(cx_n, base - hn * unite - 36))
 
