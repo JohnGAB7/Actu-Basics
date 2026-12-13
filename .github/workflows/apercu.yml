@@ -34,7 +34,9 @@ permissions:
 # Un push sur une branche avec PR déclenche « push » et « pull_request » : un seul rendu suffit.
 # Le plus récent annule le précédent (moins de minutes GitHub Actions consommées).
 concurrency:
-  group: apercu-${{ github.event.pull_request.head.ref || github.ref_name }}
+  # Les lancements manuels ont leur propre groupe : un push (ou une fusion) sur main ne doit pas
+  # annuler un rendu lancé à la main (workflow_dispatch) sur main, qui dure plus de deux heures.
+  group: apercu-${{ github.event_name == 'workflow_dispatch' && 'manuel-' || '' }}${{ github.event.pull_request.head.ref || github.ref_name }}
   cancel-in-progress: true
 
 jobs:
