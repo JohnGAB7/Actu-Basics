@@ -194,3 +194,5 @@ Banque actuelle (`assets/illustrations/manga/`, découpée par `python -m lmec.m
 - Toutes les images sont dans le dépôt (DEC-055) : sources de JG dans `assets/illustrations/manga/sources/`, découpes à côté. Avant de demander une image à JG, chercher dans la banque.
 - Type de page `scene` (décor, personnages, objets, bulles, liste, cartouche) : voir `pages_donnees.py`.
 Les formules, arbres et graphiques chiffrés restent dessinés par le moteur (chaque nombre vérifié), jamais par ChatGPT.
+
+**Pixabay (DEC-060)** : source d'images autorisée en complément de ChatGPT. Recherche par l'interface de programmation de Pixabay, avec la clé en secret GitHub `PIXABAY_API_KEY`. Pas d'accès direct depuis l'environnement cloud de Claude : la recherche passe par GitHub Actions ou par JG. L'image retenue est téléchargée dans `assets/illustrations/manga/sources/`. Sa provenance (adresse de la page, auteur, licence Pixabay) est notée à côté, dans un fichier `.txt` de même nom. Elle est ensuite détourée par `decoupe.py`. On choisit de préférence des illustrations ou des images vectorielles qui s'accordent au trait manga. Jamais de logo, de marque ni de personne reconnaissable.

@@ -33,6 +33,8 @@ Chaque chapitre enseigne **une compétence** du cours, qu'on peut évaluer par u
 
 Avant de construire une vidéo, lister les images dont elle a besoin (objets, décors, designs, accessoires de personnages) et les demander d'abord à JG, avec un prompt ChatGPT prêt à coller (gabarit dans `docs/technique/style-manga.md`). JG renvoie les images ; Claude les détoure et les intègre. Aucune vidéo n'est produite sans ses illustrations et ses animations, et jamais de version « nue » en attendant les images. Les nombres, formules et graphiques restent dessinés par le moteur.
 
+Source complémentaire (DEC-060, 13/12/2026) : les images de Pixabay sont autorisées, récupérées par son interface de programmation (clé en secret GitHub `PIXABAY_API_KEY`), téléchargées dans `assets/` avec leur provenance (page, auteur, licence). Illustrations et images vectorielles de préférence, accordées au style manga ; jamais de logo ni de marque reconnaissable.
+
 ## Structure d'un chapitre
 
 1. **Compétence visée**, dite et affichée : « À la fin de ce chapitre, tu sais calculer… ».
