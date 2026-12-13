@@ -1,0 +1,51 @@
+# Effets sonores et ambiances ElevenLabs (DEC-065) : lancé à la main. Les sons (mp3 + provenance) sont poussés
+# dans assets/sons/manga/ sur une branche de travail, jamais sur main. api.elevenlabs.io n'est pas joignable
+# depuis l'environnement cloud de Claude : d'où ce workflow.
+name: Sons ElevenLabs
+
+on:
+  workflow_dispatch:
+    inputs:
+      sons:
+        description: "Un son par ligne, séparés par « ; » : nom | description en anglais | durée (s) | boucle (oui/non)"
+        required: true
+      branche:
+        description: "Branche où pousser les sons (créée si besoin)"
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  creer:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Création des sons
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          SONS: ${{ github.event.inputs.sons }}
+        run: |
+          printf '%s\n' "$SONS" | tr ';' '\n' > "$RUNNER_TEMP/sons.txt"
+          python outils/elevenlabs/sons.py "$RUNNER_TEMP/sons.txt" "$RUNNER_TEMP/sons"
+      - name: Pousser les sons
+        env:
+          BRANCHE: ${{ github.event.inputs.branche }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git ls-remote --exit-code --heads origin "$BRANCHE" > /dev/null; then
+            git fetch -q origin "$BRANCHE" && git checkout -q -B "$BRANCHE" "origin/$BRANCHE"
+          else
+            git checkout -q -b "$BRANCHE"
+          fi
+          mkdir -p assets/sons/manga
+          cp -r "$RUNNER_TEMP/sons/." assets/sons/manga/
+          git add assets/sons/manga
+          git commit -q -m "Sons ElevenLabs (run ${{ github.run_id }})" || echo "Rien de nouveau"
+          git push -q origin "$BRANCHE"

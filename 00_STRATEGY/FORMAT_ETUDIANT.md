@@ -64,6 +64,19 @@ Source complémentaire (DEC-060, 13/12/2026) : les images de Pixabay sont autori
 - Clôture : question au public, appel à liker, commenter, partager et s'abonner (règle du 01/12), au tutoiement en français (règle du 02/12).
 - **Orientation et mot de fin** (DEC-057), en dernier : le titre de la vidéo suivante et ce qu'elle apporte, puis un mot de fin (« Merci de m'avoir suivi, et à très bientôt ! », EN « Thank you for watching, and see you very soon! »). Pour la dernière vidéo d'un parcours : le parcours qui suit.
 
+## Chaîne commercialisable (DEC-067, JG, 13/12/2026)
+
+Chaque vidéo doit pouvoir être monétisée et trouvée. Ces règles s'ajoutent à la structure d'un épisode.
+
+- **Contenu authentique.** YouTube ne monétise pas le contenu « inauthentique » : produit en série sur un gabarit, sans apport propre ([règles de monétisation](https://support.google.com/youtube/answer/1311392), politique renommée le 15/07/2025). Notre apport doit se voir : cours construit, exercices neufs, progression, situations originales. La mise en scène varie d'une vidéo à l'autre (ouverture, décors, type de démonstration). Chaque description contient une phrase d'auteur (pourquoi ce cours, pour qui). La voix de JG viendra plus tard, seulement pour les concepts vraiment complexes. Jamais de photo de JG.
+- **Volume.** La piste finale est à -14 LUFS, la référence de YouTube, avec une crête à -1,5 dBTP. YouTube baisse les vidéos plus fortes mais ne monte jamais les plus faibles. Réglage `CIBLE_LUFS` de `production/lmec/narration.py`, appliqué aussi au moteur manga.
+- **Accroche des 30 premières secondes.** Juste après la salutation, montrer la question de type examen que l'élève saura résoudre à la fin : « À la fin de cette vidéo, tu sauras résoudre ceci. » La même question revient dans l'exercice de synthèse.
+- **Miniature et titre.** Miniature-type : Lina ou Cubo, trois mots au plus, un gros chiffre ou une formule, aux couleurs de la charte. Trois variantes par vidéo, testées avec « Tester et comparer » de YouTube Studio. Le titre part de ce que les élèves tapent vraiment (FR « cours », « exercice corrigé », « bac » ; EN « SOA Exam P », « explained »), puis le nom du parcours.
+- **Shorts.** Trois à cinq Shorts verticaux (9:16, moins de 60 s) par vidéo longue, tirés de ses exemples et erreurs fréquentes, chacun relié à la vidéo longue (« vidéo associée »).
+- **Fiche de mise en ligne** (modèle : `docs/technique/mise-en-ligne-youtube.md`). Elle ajoute : les trois miniatures à tester, l'écran de fin vers la vidéo suivante, le commentaire épinglé (l'exercice de la vidéo), le lien vers la fiche-résumé en PDF sur le site.
+- **Site et fiches.** Les fiches-résumé sont publiées en PDF gratuit sur le site (`docs/fiches/`, générées par `python outils/fiches_pdf/generer.py` à partir des `fiche-resume-<langue>.md` des storyboards), première étape d'une liste de contacts pour de futurs packs de préparation aux examens.
+- **Deux langues.** Vérifié le 14/12 : YouTube permet des pistes audio doublées, mais nos vidéos portent aussi leur texte à l'écran dans chaque langue ; une seule vidéo montrerait le texte français à l'auditeur anglophone. Recommandation : garder deux chaînes (décision du 11/11). Rien ne change sans JG.
+
 ## Fiche-résumé
 
 Chaque épisode est livré avec une **fiche-résumé d'une page** (définitions, formules, méthode, erreurs fréquentes, énoncés des exercices avec leurs réponses), en français et en anglais, rangée avec la vidéo dans la bibliothèque du projet. La description YouTube la mentionne.
