@@ -38,3 +38,15 @@ def test_piste_faible_ramenee_a_la_cible_sans_changer_de_duree(tmp_path):
     with wave.open(str(wav)) as w:
         assert w.getframerate() == 48000 and w.getnchannels() == 1
         assert abs(w.getnframes() / 48000 - duree) < 0.01
+
+
+def test_voix_coupee_de_silences_au_plus_pres_de_la_cible(tmp_path):
+    """Phrases et silences, comme une narration : à 0,5 LUFS de la cible (vraie narration de la vidéo 1 : une passe -14,8, deux passes -14,1)."""
+    sr, duree = 48000, 20.0
+    t = np.arange(int(sr * duree)) / sr
+    parole = 0.05 * np.sin(2 * np.pi * 180 * t) * (1 + 0.6 * np.sin(2 * np.pi * 4 * t))
+    parole *= (np.sin(2 * np.pi * t / 5) > -0.3)          # environ un tiers de silence
+    wav = tmp_path / "narration.wav"
+    _ecrire(wav, parole)
+    normaliser_volume(wav, duree)
+    assert abs(_lufs(wav) - CIBLE_LUFS) < 0.5
