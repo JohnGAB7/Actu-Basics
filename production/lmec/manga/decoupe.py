@@ -3,7 +3,7 @@
 
     python -m lmec.manga.decoupe          (depuis production/)
 
-Sources : assets/personnages/manga/sources/{planche-sprites,fiche-personnages,planche-john}.png
+Sources : assets/personnages/manga/sources/{planche-sprites,fiche-personnages,planche-john,planche-john-enseignant}.png
 Sortie  : assets/personnages/manga/<nom>.png (fond transparent). Les dessins ne sont ni retouchés ni recolorés :
 seul le fond papier est rendu transparent (remplissage depuis les bords, puis creux fermés de la couleur du fond).
 """
@@ -15,7 +15,8 @@ import numpy as np
 from PIL import Image, ImageFilter
 
 DOSSIER = Path(__file__).resolve().parents[3] / "assets/personnages/manga"
-FONDS = {"planche-sprites": (244, 241, 237), "fiche-personnages": (252, 246, 238), "planche-john": (248, 243, 238)}   # couleur du papier
+FONDS = {"planche-sprites": (244, 241, 237), "fiche-personnages": (252, 246, 238), "planche-john": (248, 243, 238),
+         "planche-john-enseignant": (246, 241, 235)}   # couleur du papier
 
 # nom : (planche, boîte x0, y0, x1, y1[, vider les creux fermés couleur papier, surface minimale gardée])
 SPRITES = {
@@ -45,6 +46,20 @@ SPRITES = {
     "john-tablette": ("planche-john", (505, 522, 735, 1024), True, 600, 14),
     "john-salue": ("planche-john", (807, 522, 1039, 1024), True, 600, 14),
     "john-attend": ("planche-john", (1108, 522, 1339, 1024), True, 600, 14),
+    # John en enseignant, blouse claire (planche de JG du 14/12/2026) : « John peut aussi être un enseignant »,
+    # à utiliser au besoin (salle de classe, tableau). Grand seuil de débris : retire les bords des voisins.
+    "john-prof-salue": ("planche-john-enseignant", (0, 0, 335, 1000), True, 20000, 14),
+    "john-prof-neutre": ("planche-john-enseignant", (318, 0, 556, 318), False, 1500, 14),
+    "john-prof-surprise": ("planche-john-enseignant", (556, 0, 786, 318), False, 1500, 14),
+    "john-prof-joie": ("planche-john-enseignant", (786, 0, 1014, 318), False, 1500, 14),
+    "john-prof-reflechi": ("planche-john-enseignant", (1014, 0, 1275, 318), False, 1500, 14),
+    "john-prof-determine": ("planche-john-enseignant", (1275, 0, 1536, 318), False, 1500, 14),
+    "john-prof-presente": ("planche-john-enseignant", (312, 318, 682, 650), True, 1500, 14),
+    "john-prof-montre": ("planche-john-enseignant", (682, 318, 1005, 650), True, 1500, 14),
+    "john-prof-livre": ("planche-john-enseignant", (1005, 318, 1536, 650), True, 1500, 14),
+    "john-prof-cahier": ("planche-john-enseignant", (283, 650, 574, 1000), True, 1500, 14),
+    "john-prof-invite": ("planche-john-enseignant", (574, 650, 938, 1000), True, 1500, 14),
+    "john-prof-pouce": ("planche-john-enseignant", (938, 650, 1219, 1000), True, 1500, 14),
 }
 
 
