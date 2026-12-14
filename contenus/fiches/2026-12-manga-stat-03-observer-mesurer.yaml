@@ -6,6 +6,9 @@
 # gradués jusqu'au type examen), synthèse, résumé, question au public, appel à l'action au tutoiement.
 # Actu-Basics Assurance / Insurance : entreprise fictive, annoncée comme telle. Chaque nombre est recalculé (verifier).
 # Images de JG demandées le 12/12 (DEC-052, DEC-056) : decor gare-routiere, objets pese-personne et questionnaires.
+# Refonte du 14/12 (DEC-066, DEC-067) : ouverture avec jingle, décor tracé, profondeur et ambiance ; accroche
+# d'examen dans les 30 premières secondes ; décors tracés aux ouvertures de chapitre ; définitions au tableau à
+# la craie ; Cubo qui parle. Brouillon : rien n'est validé par JG.
 id: 2026-12-manga-stat-03-observer-mesurer
 type_fiche: manga
 langues: [fr, en]
@@ -44,7 +47,12 @@ pages:
   # ------------------------------------------------------------------ ouverture
   - type: scene
     decor: gare-routiere
-    objets: [{nom: smartphone, x: 760, y: 470, hauteur: 200, a: [0, 0.4]}]
+    decor_trace: true
+    ambiance: rue-matin
+    bruitages: [{nom: jingle, a: [-1, 0.0], volume: 2.5}]
+    pause_debut: 3.0
+    profondeur: 30
+    objets: [{nom: smartphone, x: 760, y: 470, hauteur: 200, anim: trace, a: [0, 0.4]}]
     persos: [{nom: lina-joie, x: 330, hauteur: 560}, {nom: john-reflechi, x: 1600, hauteur: 600, a: [2, 0.0]}]
     onomatopee: {texte: {fr: "WAOUH !", en: "WOW!"}, x: 820, y: 300, a: [1, 0.5]}
     bulles:
@@ -52,19 +60,19 @@ pages:
       - {texte: {fr: "Ou bien les prudents l'installent ?", en: "Or do careful drivers install it?"}, x: 1280, y: 190, largeur: 420, a: [2, 0.4], queue: [0.85, 1.2]}
     cartouche: {texte: {fr: "L'appli protège-t-elle vraiment ? Et nos chiffres sont-ils justes ?", en: "Does the app really protect? And are our numbers right?"}, a: [3, 0.0]}
     voix:
-      fr: ["Salut et bienvenue sur Actu-Basics ! Aujourd'hui, Actu-Basics Assurance, une entreprise fictive, assure cent chauffeurs de taxi collectif et leur propose une appli de conduite prudente.",
+      fr: ["Bonjour et bienvenue sur Actu-Basics ! Aujourd'hui, Actu-Basics Assurance, une entreprise fictive, assure cent chauffeurs de taxi collectif et leur propose une appli de conduite prudente.",
            "Lina compare. Les chauffeurs qui ont l'appli ont eu deux virgule trois fois moins d'accidents que les autres !",
            "John n'est pas convaincu. Et si c'étaient les chauffeurs déjà prudents qui installaient l'appli ?",
-           "L'appli protège-t-elle vraiment ? Et les chiffres eux-mêmes sont-ils justes ? C'est tout le sujet de cet épisode."]
-      en: ["Hi and welcome to Actu-Basics! Today, Actu-Basics Insurance, a fictional company, insures one hundred shared taxi drivers and offers them a safe driving app.",
+           "L'appli protège-t-elle vraiment ? Et les chiffres eux-mêmes sont-ils justes ? C'est tout le sujet de cet épisode. À la fin, tu sauras résoudre une question d'examen : deux agences ne répondent pas autant à un questionnaire. Quelle est la vraie note moyenne de leurs clients ?"]
+      en: ["Hello and welcome to Actu-Basics! Today, Actu-Basics Insurance, a fictional company, insures one hundred shared taxi drivers and offers them a safe driving app.",
            "Lina compares. Drivers with the app had two point three times fewer accidents than the others!",
            "John is not convinced. What if the drivers who were already careful were the ones installing the app?",
-           "Does the app really protect? And are the numbers themselves right? That is what this episode is about."]
+           "Does the app really protect? And are the numbers themselves right? That is what this episode is about. By the end, you will solve an exam question: two branches do not answer a survey equally. What is the true mean score of their customers?"]
 
   - type: scene
     decor: salle-de-classe
     opacite_decor: 0.35
-    persos: [{nom: cubo-joyeux, x: 960, hauteur: 520}]
+    persos: [{nom: cubo-face, x: 960, hauteur: 520, parle: true}]
     bulles: [{texte: {fr: "Prérequis : les vidéos 1 et 2 !", en: "Prerequisite: videos 1 and 2!"}, x: 960, y: 230, largeur: 540, a: [0, 0.2]}]
     voix:
       fr: ["Bienvenue dans le troisième épisode du parcours statistique. Tu as besoin des vidéos un et deux. Population, échantillon, variable, fréquence, moyenne, et l'échantillon tiré au hasard. Rien d'autre."]
@@ -93,7 +101,10 @@ pages:
     titre: {fr: "CHAPITRE 1", en: "CHAPTER 1"}
     sous_titre: {fr: "observer ou expérimenter", en: "observing or experimenting"}
     decor: gare-routiere
-    objets: [{nom: taxi-collectif, x: 1250, y: 560, hauteur: 330, a: [0, 0.3]}, {nom: smartphone, x: 720, y: 430, hauteur: 190, a: [1, 0.2]}]
+    decor_trace: true
+    ambiance: rue-matin
+    profondeur: 24
+    objets: [{nom: taxi-collectif, x: 1250, y: 560, hauteur: 330, anim: trace, a: [0, 0.3]}, {nom: smartphone, x: 720, y: 430, hauteur: 190, anim: trace, a: [1, 0.2]}]
     persos: [{nom: lina-reflechie, x: 330, hauteur: 520}]
     cartouche: {texte: {fr: "100 chauffeurs · 50 ont choisi l'appli · 1 an d'observation", en: "100 drivers · 50 chose the app · 1 year of observation"}, a: [2, 0.2]}
     voix:
@@ -176,6 +187,7 @@ pages:
            "Night drivers, who face more risk, installed the app less often. Night driving, not the app, made the gap."]
 
   - type: definition
+    style: tableau
     titre: {fr: "DÉFINITION", en: "DEFINITION"}
     sous_titre: {fr: "facteur de confusion", en: "confounding factor"}
     hypotheses:
@@ -352,9 +364,12 @@ pages:
     titre: {fr: "CHAPITRE 2", en: "CHAPTER 2"}
     sous_titre: {fr: "données manquantes, erreurs et ruptures de série", en: "missing data, errors and series breaks"}
     decor: bureau-assurance
-    objets: [{nom: questionnaires, x: 820, y: 560, hauteur: 300, a: [0, 0.3]}]
+    decor_trace: true
+    ambiance: bureau
+    profondeur: 24
+    objets: [{nom: questionnaires, x: 820, y: 560, hauteur: 300, anim: trace, a: [0, 0.3]}]
     persos: [{nom: lina-surprise, x: 330, hauteur: 520}, {nom: john-explique, x: 1600, hauteur: 580, a: [1, 0.2]}]
-    bulles: [{texte: {fr: "600 questionnaires jamais revenus ?", en: "600 surveys never came back?"}, x: 640, y: 200, largeur: 460, a: [1, 0.6], queue: [0.2, 1.2]}]
+    bulles: [{texte: {fr: "600 questionnaires jamais revenus ?", en: "600 surveys never came back?"}, x: 640, y: 290, largeur: 460, a: [1, 0.6], queue: [0.2, 1.2]}]
     cartouche: {texte: {fr: "1 000 clients sinistrés interrogés par courrier · 400 réponses", en: "1,000 customers with a claim surveyed by mail · 400 answers"}, a: [0, 0.6]}
     voix:
       fr: ["Chapitre deux. Actu-Basics Assurance a envoyé un questionnaire de satisfaction à mille clients qui ont eu un sinistre. Note de un à cinq.",
@@ -611,7 +626,8 @@ pages:
   - type: scene
     titre: {fr: "CHAPITRE 3", en: "CHAPTER 3"}
     sous_titre: {fr: "mesurer juste : bruit, biais, fiabilité, validité", en: "measuring well: noise, bias, reliability, validity"}
-    objets: [{nom: centre-sante, x: 1350, y: 470, hauteur: 420, a: [0, 0.2]}, {nom: pese-personne, x: 820, y: 640, hauteur: 260, a: [0, 0.6]}]
+    profondeur: 24
+    objets: [{nom: centre-sante, x: 1350, y: 470, hauteur: 420, anim: trace, a: [0, 0.2]}, {nom: pese-personne, x: 820, y: 640, hauteur: 260, anim: trace, a: [0, 0.6]}]
     persos: [{nom: lina-genee, x: 330, hauteur: 520}]
     onomatopee: {texte: {fr: "CLONK !", en: "CLONK!"}, x: 820, y: 400, a: [1, 0.1]}
     bulles: [{texte: {fr: "62 kg ? Je pèse 60 !", en: "62 kg? I weigh 60!"}, x: 560, y: 210, largeur: 420, a: [1, 0.4], queue: [0.2, 1.2]}]
@@ -641,6 +657,7 @@ pages:
            "An instrument is reliable if it gives the same result when the same thing is measured twice. A measurement is valid if it really measures what we want to measure."]
 
   - type: definition
+    style: tableau
     titre: {fr: "DÉFINITION", en: "DEFINITION"}
     sous_titre: {fr: "les trois morceaux d'une mesure", en: "the three pieces of a measurement"}
     hypotheses:
