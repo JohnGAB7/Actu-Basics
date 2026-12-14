@@ -59,7 +59,9 @@ def lire_srt(chemin: Path) -> dict[int, tuple[float, float, str]]:
 
 
 def couper(texte: str, f: ImageFont.FreeTypeFont, largeur: int) -> list[str]:
-    mots, lignes, cour = texte.split(), [], ""
+    # « ? ! : ; % » ou un guillemet fermant ne commence jamais une ligne.
+    texte = re.sub(r"\s+([?!:;»%])", "\u00a0\\1", texte).replace("« ", "«\u00a0")
+    mots, lignes, cour = texte.split(" "), [], ""
     for m in mots:
         essai = (cour + " " + m).strip()
         if f.getlength(essai) <= largeur or not cour:
@@ -91,6 +93,21 @@ def calque_haut(marque: str, titre: str) -> Image.Image:
     if y > Y_VIDEO - 10:
         raise SystemExit(f"Titre trop long : {titre!r}")
     return im
+
+
+def decouper_long(texte: str, max_car: int = 150) -> list[str]:
+    """Coupe un sous-titre trop long en groupes de phrases (après « . ! ? … »), pour rester en grande police."""
+    if len(texte) <= max_car:
+        return [texte]
+    phrases = re.split(r"(?<=[.!?…])\s+(?=[A-ZÀ-ÖØ-Ý«“])", texte)
+    groupes, cour = [], ""
+    for ph in phrases:
+        if cour and len(cour) + 1 + len(ph) > max_car:
+            groupes.append(cour)
+            cour = ph
+        else:
+            cour = (cour + " " + ph).strip()
+    return groupes + ([cour] if cour else [])
 
 
 def calque_sous_titre(texte: str) -> Image.Image:
@@ -135,8 +152,13 @@ def faire_short(video: Path, blocs: dict, n: int, s: dict, langue: str, conf: di
     for k in range(a, b + 1):
         if k in blocs:
             t0, t1, txt = blocs[k]
-            calques.append(calque_sous_titre(txt))
-            fen.append((max(0, t0 - debut), min(duree, t1 - debut)))
+            morceaux = decouper_long(txt)
+            total = sum(len(m) for m in morceaux)
+            for m in morceaux:                       # un long bloc est affiché phrase par phrase
+                t_m = t0 + (t1 - t0) * len(m) / total
+                calques.append(calque_sous_titre(m))
+                fen.append((max(0, t0 - debut), min(duree, t_m - debut)))
+                t0 = t_m
     calques.append(calque_fin(conf["fin"][langue]))
     fen = [(0, duree + FIN_S)] + fen + [(duree, duree + FIN_S)]
     entrees, chemins = [], []
