@@ -46,9 +46,14 @@ editions:
 pages:
   # ------------------------------------------------------------------ ouverture
   - type: scene
+    decor_trace: true
+    ambiance: rue-matin
+    bruitages: [{nom: jingle, a: [-1, 0.0], volume: 2.5}]
+    pause_debut: 3.0
+    profondeur: 30
     decor: kiosque-journaux
-    objets: [{nom: journal, x: 760, y: 520, hauteur: 260, a: [0, 0.5]}]
-    persos: [{nom: lina-salue, x: 330, hauteur: 560}, {nom: cubo-joyeux, x: 1600, hauteur: 420, a: [1, 0.0]}]
+    objets: [{nom: journal, x: 760, y: 520, hauteur: 260, anim: trace, a: [0, 0.5]}]
+    persos: [{nom: lina-salue, x: 330, hauteur: 560}, {nom: cubo-face, parle: true, x: 1600, hauteur: 420, a: [1, 0.0]}]
     bulles:
       - {texte: {fr: "Sinistres : +1 % seulement !", en: "Claims: only +1%!"}, x: 1100, y: 190, largeur: 420, a: [1, 0.3]}
       - {texte: {fr: "Les vols explosent !", en: "Thefts are exploding!"}, x: 1150, y: 380, largeur: 380, a: [2, 0.1]}
@@ -59,16 +64,16 @@ pages:
       fr: ["Bonjour et bienvenue sur Actu-Basics ! Ce matin, Lina passe au kiosque et achète le journal du quartier.",
            "En une, un article sur Actu-Basics Assurance, une entreprise fictive. Les sinistres auto n'auraient augmenté que de un pour cent.",
            "Plus loin, on lit que les vols de motos explosent, que les données des clients sont anonymes, et qu'on a une chance sur vingt-cinq de se faire voler sa moto.",
-           "Quatre gros titres, et derrière chacun, un piège. Dans cet épisode, tu vas apprendre à les démonter un par un."]
+           "Quatre gros titres, et derrière chacun, un piège. Dans cet épisode, tu vas apprendre à les démonter un par un. À la fin, tu sauras résoudre une question d'examen : une prime augmente de vingt pour cent, puis baisse de dix pour cent, quelle est l'évolution totale ?"]
       en: ["Hello and welcome to Actu-Basics! This morning, Lina stops at the kiosk and buys the local newspaper.",
            "On the front page, an article about Actu-Basics Insurance, a fictional company. Car claims supposedly rose by only one percent.",
            "Further on, we read that motorbike thefts are exploding, that customer data is anonymous, and that you have a one in twenty-five chance of having your motorbike stolen.",
-           "Four headlines, and behind each one, a trap. In this episode, you will learn to take them apart one by one."]
+           "Four headlines, and behind each one, a trap. In this episode, you will learn to take them apart one by one. By the end, you will solve an exam question: a premium rises by twenty percent, then falls by ten percent, what is the overall change?"]
 
   - type: scene
     decor: salle-de-classe
     opacite_decor: 0.35
-    persos: [{nom: cubo-explique, x: 960, hauteur: 520}]
+    persos: [{nom: cubo-face, parle: true, x: 960, hauteur: 520}]
     bulles: [{texte: {fr: "Prérequis : les vidéos 1 à 4 !", en: "Prerequisite: videos 1 to 4!"}, x: 960, y: 230, largeur: 560, a: [0, 0.2]}]
     voix:
       fr: ["Bienvenue dans le cinquième épisode du parcours statistique. Tu as besoin des vidéos un à quatre, surtout des fractions, de la règle de trois et des puissances de dix."]
@@ -97,10 +102,13 @@ pages:
 
   # ------------------------------------------------------------------ chapitre 1 · pourcentages, points et taux (S1.08)
   - type: scene
+    decor_trace: true
+    profondeur: 24
+    ambiance: rue-matin
     titre: {fr: "CHAPITRE 1", en: "CHAPTER 1"}
     sous_titre: {fr: "pourcentages, points et taux", en: "percentages, points and rates"}
     decor: kiosque-journaux
-    objets: [{nom: journal, x: 980, y: 520, hauteur: 300, a: [0, 0.2]}]
+    objets: [{nom: journal, x: 980, y: 520, hauteur: 300, anim: trace, a: [0, 0.2]}]
     persos: [{nom: lina-reflechie, x: 330, hauteur: 520}]
     bulles: [{texte: {fr: "De 4 % à 5 % : +1 % seulement ?", en: "From 4% to 5%: only +1%?"}, x: 1300, y: 340, largeur: 460, a: [0, 0.6]}]
     cartouche: {texte: {fr: "Contrats auto d'Actu-Basics Assurance : 4 % sinistrés en 2024, 5 % en 2025", en: "Actu-Basics Insurance car policies: 4% with a claim in 2024, 5% in 2025"}, a: [1, 0.0]}
@@ -111,11 +119,12 @@ pages:
            "The journalist concludes it is an increase of only one percent. Is he right? To find out, we first need to define a percentage."]
 
   - type: definition
+    style: tableau
     titre: {fr: "DÉFINITION", en: "DEFINITION"}
     sous_titre: {fr: "pourcentage", en: "percentage"}
     hypotheses:
-      fr: "Soit une base de b éléments, dont a ont une propriété (a compris entre 0 et b).\nLe pourcentage de la propriété dans cette base est p = (a ÷ b) × 100."
-      en: "Let a base contain b elements, a of which have a property (a between 0 and b).\nThe percentage of the property in this base is p = (a ÷ b) × 100."
+      fr: "Soit une base de b éléments, dont a ont une propriété (a compris entre 0 et b).\nLe pourcentage de la propriété dans cette base est p = (a ÷ b) fois 100."
+      en: "Let a base contain b elements, a of which have a property (a between 0 and b).\nThe percentage of the property in this base is p = (a ÷ b) times 100."
     formule: 'p=\dfrac{a}{b}\times 100'
     lecture: {fr: "Toujours se demander : pour cent de quoi ?", en: "Always ask: percent of what?"}
     bulle: {fr: "Sans base, pas de pourcentage !", en: "No base, no percentage!"}
@@ -145,11 +154,12 @@ pages:
            "Both percentages in the newspaper are right. The problem is the way the change is described."]
 
   - type: definition
+    style: tableau
     titre: {fr: "DÉFINITIONS", en: "DEFINITIONS"}
     sous_titre: {fr: "écart en points et évolution en pourcentage", en: "gap in points and percentage change"}
     hypotheses:
-      fr: "Soient deux pourcentages t1 (départ) et t2 (arrivée), avec t1 > 0.\nL'écart en points de pourcentage est t2 − t1 ; l'évolution en pourcentage est (t2 − t1) ÷ t1 × 100."
-      en: "Let t1 (start) and t2 (end) be two percentages, with t1 > 0.\nThe gap in percentage points is t2 − t1; the percentage change is (t2 − t1) ÷ t1 × 100."
+      fr: "Soient deux pourcentages t1 (départ) et t2 (arrivée), avec t1 > 0.\nL'écart en points de pourcentage est t2 − t1 ; l'évolution en pourcentage est (t2 − t1) ÷ t1 fois 100."
+      en: "Let t1 (start) and t2 (end) be two percentages, with t1 > 0.\nThe gap in percentage points is t2 − t1; the percentage change is (t2 − t1) ÷ t1 times 100."
     formule: {fr: '\text{écart}=t_2-t_1\qquad \text{évolution}=\dfrac{t_2-t_1}{t_1}\times 100', en: '\text{gap}=t_2-t_1\qquad \text{change}=\dfrac{t_2-t_1}{t_1}\times 100'}
     lecture: {fr: "Deux mesures justes du même changement", en: "Two correct measures of the same change"}
     voix:
@@ -189,11 +199,12 @@ pages:
            "A one percent increase would only take four percent to four point zero four percent. Between two percentages, we speak of points, or we compute the change."]
 
   - type: definition
+    style: tableau
     titre: {fr: "DÉFINITION", en: "DEFINITION"}
     sous_titre: {fr: "coefficient multiplicateur", en: "multiplier"}
     hypotheses:
-      fr: "Une évolution de t % multiplie une valeur V par c = 1 + t ÷ 100 (t < 0 pour une baisse).\nDeux évolutions successives multiplient V par le produit c1 × c2."
-      en: "A change of t% multiplies a value V by c = 1 + t ÷ 100 (t < 0 for a decrease).\nTwo successive changes multiply V by the product c1 × c2."
+      fr: "Une évolution de t % multiplie une valeur V par c = 1 + t ÷ 100 (t < 0 pour une baisse).\nDeux évolutions successives multiplient V par le produit c1 fois c2."
+      en: "A change of t% multiplies a value V by c = 1 + t ÷ 100 (t < 0 for a decrease).\nTwo successive changes multiply V by the product c1 times c2."
     formule: 'c=1+\dfrac{t}{100}\qquad V_{\mathrm{final}}=V\times c_1\times c_2'
     lecture: {fr: "On multiplie les coefficients, on n'additionne pas les pourcentages", en: "Multiply the multipliers, never add the percentages"}
     voix:
@@ -319,10 +330,13 @@ pages:
 
   # ------------------------------------------------------------------ chapitre 2 · lire un graphique (S1.09)
   - type: scene
+    decor_trace: true
+    profondeur: 24
+    ambiance: rue-matin
     titre: {fr: "CHAPITRE 2", en: "CHAPTER 2"}
     sous_titre: {fr: "lire et critiquer un graphique", en: "reading and criticising a chart"}
     decor: kiosque-journaux
-    objets: [{nom: journal, x: 980, y: 520, hauteur: 300, a: [0, 0.2]}]
+    objets: [{nom: journal, x: 980, y: 520, hauteur: 300, anim: trace, a: [0, 0.2]}]
     persos: [{nom: lina-surprise, x: 330, hauteur: 520}, {nom: cubo-clin, x: 1600, hauteur: 400, a: [1, 0.2]}]
     bulles: [{texte: {fr: "Les sinistres explosent !", en: "Claims are exploding!"}, x: 1250, y: 340, largeur: 420, a: [0, 0.6]}]
     voix:
@@ -390,11 +404,12 @@ pages:
            "The two bars are almost the same height. That is the faithful picture of a two point five percent rise."]
 
   - type: definition
+    style: tableau
     titre: {fr: "DÉFINITION", en: "DEFINITION"}
     sous_titre: {fr: "axe tronqué", en: "truncated axis"}
     hypotheses:
-      fr: "Un axe est tronqué quand il ne commence pas à zéro.\nSur un diagramme en barres, la hauteur visible devient v − min au lieu de v : les écarts paraissent agrandis."
-      en: "An axis is truncated when it does not start at zero.\nOn a bar chart, the visible height becomes v − min instead of v: gaps look magnified."
+      fr: "Un axe est tronqué quand il ne commence pas à zéro.\nSur un diagramme en barres, la hauteur visible devient v − min au lieu de v : les écarts paraissent agrandis."
+      en: "An axis is truncated when it does not start at zero.\nOn a bar chart, the visible height becomes v − min instead of v: gaps look magnified."
     formule: {fr: '\text{hauteur visible}=v-\min', en: '\text{visible height}=v-\min'}
     lecture: {fr: "Permis pour une courbe, trompeur pour des barres", en: "Fine for a line, misleading for bars"}
     voix:
@@ -540,10 +555,12 @@ pages:
 
   # ------------------------------------------------------------------ chapitre 3 · données, éthique et vie privée (S1.10)
   - type: scene
+    decor_trace: true
+    profondeur: 24
     titre: {fr: "CHAPITRE 3", en: "CHAPTER 3"}
     sous_titre: {fr: "données, éthique et vie privée", en: "data, ethics and privacy"}
     decor: bureau-assurance
-    objets: [{nom: dossier-cadenas, x: 900, y: 560, hauteur: 300, a: [0, 0.3]}]
+    objets: [{nom: dossier-cadenas, x: 900, y: 560, hauteur: 300, anim: trace, a: [0, 0.3]}]
     persos: [{nom: lina-reflechie, x: 330, hauteur: 520}, {nom: john-explique, x: 1600, hauteur: 580, a: [1, 0.1]}]
     bulles: [{texte: {fr: "Sans les noms, c'est anonyme ?", en: "Without names, is it anonymous?"}, x: 640, y: 340, largeur: 440, a: [0, 0.7], queue: [0.2, 1.2]}]
     cartouche: {texte: {fr: "Actu-Basics Assurance partage le fichier de 3 000 clients avec une université", en: "Actu-Basics Insurance shares a file of 3,000 customers with a university"}, a: [1, 0.6]}
@@ -573,6 +590,7 @@ pages:
            "But the district, the birth year and the sex are still there. How many neighbours share exactly these three pieces of information?"]
 
   - type: definition
+    style: tableau
     titre: {fr: "DÉFINITIONS", en: "DEFINITIONS"}
     sous_titre: {fr: "pseudonymiser et anonymiser", en: "pseudonymise and anonymise"}
     hypotheses:
@@ -709,10 +727,13 @@ pages:
 
   # ------------------------------------------------------------------ chapitre 4 · premier contact avec le hasard (S1.11)
   - type: scene
+    decor_trace: true
+    profondeur: 24
+    ambiance: rue-matin
     titre: {fr: "CHAPITRE 4", en: "CHAPTER 4"}
     sous_titre: {fr: "premier contact avec le hasard", en: "a first look at chance"}
     decor: arret-bus
-    objets: [{nom: moto-taxi, x: 1100, y: 560, hauteur: 330, a: [0, 0.3]}, {nom: journal, x: 640, y: 470, hauteur: 220, a: [0, 0.1]}]
+    objets: [{nom: moto-taxi, x: 1100, y: 560, hauteur: 330, anim: trace, a: [0, 0.3]}, {nom: journal, x: 640, y: 470, hauteur: 220, anim: trace, a: [0, 0.1]}]
     persos: [{nom: lina-reflechie, x: 330, hauteur: 520}]
     bulles: [{texte: {fr: "1 chance sur 25 : volée la 25e année ?", en: "1 chance in 25: stolen in year 25?"}, x: 1350, y: 340, largeur: 460, a: [1, 0.2]}]
     voix:
@@ -722,6 +743,7 @@ pages:
            "Lina wonders what that means. Will her bike be stolen in year twenty-five?"]
 
   - type: definition
+    style: tableau
     titre: {fr: "DÉFINITION", en: "DEFINITION"}
     sous_titre: {fr: "une chance, trois écritures", en: "one chance, three ways to write it"}
     hypotheses:
@@ -795,7 +817,7 @@ pages:
     decor: marche
     opacite_decor: 0.35
     objets: [{nom: pieces, x: 520, y: 600, hauteur: 220, a: [0, 0.2]}]
-    persos: [{nom: cubo-explique, x: 1600, hauteur: 420, a: [0, 0.1]}]
+    persos: [{nom: cubo-face, parle: true, x: 1600, hauteur: 420, a: [0, 0.1]}]
     onomatopee: {texte: {fr: "≈ 11 %", en: "≈ 11%"}, x: 960, y: 380, taille: 160, a: [0, 0.6]}
     cartouche: {texte: {fr: "Probabilité d'obtenir exactement 25 pile sur 50 : environ 11 %", en: "Probability of exactly 25 heads out of 50: about 11%"}, a: [0, 0.8]}
     voix:
@@ -886,6 +908,8 @@ pages:
            "Finally, a chance reads as a frequency, every sample contains randomness, and rare does not mean impossible."]
 
   - type: retenir
+    bruitages: [{nom: jingle, a: [2, 1.0, 0.4], volume: 2.5}]
+    pause_fin: 3.0
     formule: {fr: '+1\ \text{point}\neq +1\ \%', en: '+1\ \text{point}\neq +1\%'}
     phrase:
       fr: "Avant de croire un chiffre : pour cent de quoi, où commence l'axe, qui reste identifiable, et quelle part de hasard ?"

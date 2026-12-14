@@ -291,8 +291,9 @@ def _definition_tableau(d: dict, lg: str) -> Plan:
     p.elements.append(Element(vivant(nom, h, miroir, parle), ((1440 + L - M) / 2 + 10, A[3] - 7 - h / 2 - 4), (-1, 0.3), "glisse",
                               clip=clip(A)))
     if d.get("bulle"):
-        p.elements.append(Element(bulle(tr(d["bulle"], lg), 44, 300, queue=(0.5, 1.15)), (1680, 330),
-                                  ref(d.get("a_bulle"), (1, 0.6)), "pop", son="pop"))
+        bu = bulle(tr(d["bulle"], lg), 38, 380, queue=(0.5, 1.15))     # sous le bandeau, au-dessus de la tête
+        p.elements.append(Element(bu, ((1440 + L - M) / 2 + 10, A[1] + 16 + bu.height / 2),
+                                  ref(d.get("a_bulle"), (kf, 0.6)), "pop", son="pop"))
     return p
 
 
