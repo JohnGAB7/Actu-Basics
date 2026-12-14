@@ -71,6 +71,8 @@ Coopération entre sessions (DEC-069, JG, 14/12/2026, précise DEC-068) : annonc
 
 Vidéos vivantes (DEC-070, JG, 14/12/2026) : toujours le plus vivant possible ; les plans d'ouverture animés (DEC-064) se demandent à JG pour chaque vidéo (prompt complet et image de départ) et s'intègrent dès leur arrivée, par un nouveau montage si besoin (voix gardée en cache, rendu en deux temps de la PR #122).
 
+Shorts TikTok (DEC-071, JG, 14/12/2026) : ni logo ni nom ACTU-BASICS à l'image, ni mention de YouTube (carte de fin « lien dans la bio ») ; le nom du parcours peut rester. Mêmes fichiers pour YouTube Shorts.
+
 Publications (DEC-049) : les 25 vidéos courtes sont passées en privé le 12/12/2026. Le registre `contenus/registre-publications.yaml` dit ce qui est en ligne ; le tenir à jour avec les liens que JG donne.
 
 Consignes de JG (DEC-050) : toute consigne ou décision de JG est consignée dans `DECISION_LOG.md` (et ici si elle touche le travail courant) dès qu'elle est donnée, et fusionnée dans `main` le jour même. Avec JG, nommer les vidéos par leur titre, jamais par leur seul code.
