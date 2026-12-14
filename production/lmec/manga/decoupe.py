@@ -137,7 +137,8 @@ DECORS = {"decors-1": ["arret-bus", "salle-de-classe", "bureau-assurance", "marc
 # Décors fournis seuls, en pleine image (sans cadre) : copiés tels quels.
 DECORS_SEULS = {"decor-gare-routiere": "gare-routiere",
                 "decor-kiosque-journaux": "kiosque-journaux",
-                "decor-rue-ecole": "rue-ecole"}
+                "decor-rue-ecole": "rue-ecole",
+                "decor-bureau-executif": "bureau-executif"}
 
 
 def boites_objets(src: Image.Image, n: int, marge: int = 6) -> list[tuple]:
