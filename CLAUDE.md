@@ -75,6 +75,8 @@ Shorts TikTok (DEC-071, JG, 14/12/2026) : jamais de logo ; le nom « Actu-Basics
 
 Rythme de publication (DEC-072, JG, 14/12/2026, dès le 20/12) : une vidéo longue le dimanche (FR 10 h, EN 16 h, heure de Bruxelles) ; quatre Shorts du mardi au vendredi (FR 18 h, EN minuit), dans l'ordre ; à indiquer dans chaque fiche de mise en ligne.
 
+Rangement des livrables (DEC-075, JG, 14/12/2026) : un dossier par vidéo dans la bibliothèque (`actu-basics/parcours-statistique/video-0N-<titre>/`) avec vidéo FR/EN, sous-titres, miniatures, fiches-résumés, fiche de mise en ligne et `shorts/` ; un seul exemplaire de chaque fichier, rien de superflu ; index `LISEZMOI.md`.
+
 Publications (DEC-049) : les 25 vidéos courtes sont passées en privé le 12/12/2026. Le registre `contenus/registre-publications.yaml` dit ce qui est en ligne ; le tenir à jour avec les liens que JG donne.
 
 Consignes de JG (DEC-050) : toute consigne ou décision de JG est consignée dans `DECISION_LOG.md` (et ici si elle touche le travail courant) dès qu'elle est donnée, et fusionnée dans `main` le jour même. Avec JG, nommer les vidéos par leur titre, jamais par leur seul code.
