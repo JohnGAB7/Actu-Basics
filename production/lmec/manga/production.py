@@ -302,6 +302,14 @@ def produire(chemin: Path, args, config_tts: dict, cache_dir: Path, resume: list
             continue
         if not fournisseur.publiable:
             bloquants.append(f"[{langue}] Voix « {fournisseur.nom} » réservée aux tests : non publiable")
+        if getattr(args, "voix_seule", False):   # première étape du rendu en deux temps : la voix remplit le cache
+            shutil.rmtree(dossier, ignore_errors=True)
+            info = (f"voix seule, {stats['synthese']} phrase(s) synthétisée(s), {stats['cache']} reprise(s) du cache, "
+                    f"en {time.time() - t0:.0f} s")
+            infos[langue] = info
+            tableau.append(f"| {langue.upper()} | voix seule | {fournisseur.nom} | {len(plans)} | {time.time() - t0:.0f} s |")
+            print(f"  {langue}: {info}")
+            continue
         for p, audios in zip(plans, voix):
             p.caler([len(x) / 48000 for x in audios])
         duree = sum(p.duree for p in plans)

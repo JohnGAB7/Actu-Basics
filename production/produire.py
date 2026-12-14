@@ -68,6 +68,9 @@ def _afficher(rapport: Rapport) -> None:
 def produire(chemin: Path, args, charte: dict, plateformes: dict, config_tts: dict, resume: list[str]) -> bool:
     if manga.est_manga(chemin):   # style manga Lina et Cubo (DEC-039) : pages de cases, 16:9
         return manga.produire(chemin, args, config_tts, DOSSIER_CACHE, resume)
+    if getattr(args, "voix_seule", False):   # le rendu en deux temps ne concerne que le manga
+        print(f"\n=== {chemin} : --voix-seule ignoré (fiche classique, voix et montage dans la même étape)")
+        return True
     print(f"\n=== {chemin}  (mode {args.mode})")
     try:
         fiche = charger_fiche(chemin)
@@ -300,6 +303,8 @@ def main() -> int:
     parseur.add_argument("--horizontal", action="store_true",
                          help="déclinaison 16:9 (YouTube) d'une fiche verticale, dans sortie/<id>-16x9/")
     parseur.add_argument("--verifier", action="store_true", help="contrôler la fiche sans rien produire")
+    parseur.add_argument("--voix-seule", action="store_true",
+                         help="manga : synthétiser la voix dans le cache .cache-tts sans monter la vidéo (rendu en deux temps)")
     parseur.add_argument("--brouillon-autorise", action="store_true", help=argparse.SUPPRESS)  # ancien nom d'« apercu »
     parseur.add_argument("--charte", type=Path, default=RACINE / "charte.yaml")
     args = parseur.parse_args()

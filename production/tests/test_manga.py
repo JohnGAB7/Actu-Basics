@@ -133,6 +133,20 @@ def test_production_par_produire_py(tmp_path):
     assert "BLOQUÉ" in rapport and "réservée aux tests" in rapport           # voix de test jamais publiable
 
 
+def test_rendu_en_deux_temps_voix_seule_puis_montage(tmp_path):
+    """--voix-seule remplit le cache sans rien monter ; l'étape suivante reprend toute la voix du cache."""
+    cache = tmp_path / "cache"
+    env = dict(os.environ, LMEC_CACHE_TTS=str(cache))
+    base = [sys.executable, str(SCRIPT), str(FICHE), "--voix", "test", "--langues", "fr", "--sortie", str(tmp_path / "s")]
+    r = subprocess.run(base + ["--voix-seule"], capture_output=True, text=True, env=env)
+    assert r.returncode == 0, r.stdout + r.stderr
+    assert "voix seule" in r.stdout and any(cache.glob("*.wav"))
+    assert not (tmp_path / "s" / "2026-12-manga-proba-conditionnelle" / "fr").exists()
+    r = subprocess.run(base + ["--sans-video"], capture_output=True, text=True, env=env)
+    assert r.returncode == 0, r.stdout + r.stderr
+    assert "(0 phrase(s) synthétisée(s)" in r.stdout
+
+
 def test_mode_final_refuse_un_brouillon(tmp_path):
     env = dict(os.environ, LMEC_CACHE_TTS=CACHE)
     r = subprocess.run([sys.executable, str(SCRIPT), str(FICHE), "--mode", "final", "--voix", "test",
