@@ -47,9 +47,14 @@ editions:
 pages:
   # ------------------------------------------------------------------ ouverture
   - type: scene
+    decor_trace: true
+    ambiance: marche
+    bruitages: [{nom: jingle, a: [-1, 0.0], volume: 2.5}]
+    pause_debut: 3.0
+    profondeur: 30
     decor: marche
-    objets: [{nom: pot-karite, x: 820, y: 600, hauteur: 260, a: [0, 0.5]}, {nom: carnet-comptes, x: 1150, y: 640, hauteur: 200, a: [1, 0.3]}]
-    persos: [{nom: lina-salue, x: 330, hauteur: 560}, {nom: cubo-joyeux, x: 1600, hauteur: 420, a: [1, 0.0]}]
+    objets: [{nom: pot-karite, x: 820, y: 600, hauteur: 260, anim: trace, a: [0, 0.5]}, {nom: carnet-comptes, x: 1150, y: 640, hauteur: 200, anim: trace, a: [1, 0.3]}]
+    persos: [{nom: lina-salue, x: 330, hauteur: 560}, {nom: cubo-face, parle: true, x: 1600, hauteur: 420, a: [1, 0.0]}]
     bulles:
       - {texte: {fr: "Ce grand sigma me fait peur…", en: "That big sigma scares me…"}, x: 640, y: 200, largeur: 380, a: [2, 0.2], queue: [0.2, 1.2]}
     cartouche: {texte: {fr: "Fractions, règle de trois, puissances de 10, sommes : les outils de toute la statistique", en: "Fractions, proportions, powers of 10, sums: the tools of all statistics"}, a: [3, 0.0]}
@@ -57,11 +62,11 @@ pages:
       fr: ["Bonjour et bienvenue sur Actu-Basics ! Aujourd'hui, Lina aide sa tante, qui vend du beurre de karité au marché.",
            "Sa tante tient un carnet de comptes, et son stand est assuré par Actu-Basics Assurance, une entreprise fictive.",
            "Dans le carnet, Lina tombe sur une formule avec un grand symbole sigma. Elle a un peu peur.",
-           "Pas de panique. Dans cet épisode, on révise les outils de calcul dont toute la statistique a besoin, un par un."]
+           "Pas de panique. Dans cet épisode, on révise les outils de calcul dont toute la statistique a besoin, un par un. À la fin, tu sauras résoudre une question d'examen : si vingt litres d'huile coûtent vingt-quatre mille francs, combien coûtent trois litres et demi ?"]
       en: ["Hello and welcome to Actu-Basics! Today, Lina is helping her aunt, who sells shea butter at the market.",
            "Her aunt keeps an account book, and her stall is insured by Actu-Basics Insurance, a fictional company.",
            "In the book, Lina comes across a formula with a big sigma symbol. She is a little scared.",
-           "No panic. In this episode, we review the calculation tools that all of statistics needs, one by one."]
+           "No panic. In this episode, we review the calculation tools that all of statistics needs, one by one. By the end, you will solve an exam question: if twenty litres of oil cost twenty-four thousand francs, how much do three and a half litres cost?"]
 
   - type: scene
     titre: {fr: "AU PROGRAMME", en: "WHAT YOU WILL LEARN"}
@@ -83,10 +88,13 @@ pages:
 
   # ------------------------------------------------------------------ chapitre 1 · fractions, ratios, règle de trois (M0.01)
   - type: scene
+    decor_trace: true
+    profondeur: 24
+    ambiance: marche
     titre: {fr: "CHAPITRE 1", en: "CHAPTER 1"}
     sous_titre: {fr: "fractions, ratios et règle de trois", en: "fractions, ratios and proportions"}
     decor: marche
-    objets: [{nom: pot-karite, x: 820, y: 620, hauteur: 280, a: [0, 0.2]}, {nom: jerrican, x: 1180, y: 600, hauteur: 320, a: [1, 0.1]}]
+    objets: [{nom: pot-karite, x: 820, y: 620, hauteur: 280, anim: trace, a: [0, 0.2]}, {nom: jerrican, x: 1180, y: 600, hauteur: 320, anim: trace, a: [1, 0.1]}]
     persos: [{nom: lina-reflechie, x: 330, hauteur: 520}]
     bulles: [{texte: {fr: "18 pots vendus sur 24 : c'est bien ?", en: "18 jars sold out of 24: is that good?"}, x: 1300, y: 340, largeur: 460, a: [0, 0.6]}]
     voix:
@@ -96,11 +104,12 @@ pages:
            "She would like to know what share of her stock she has sold. That is a fraction."]
 
   - type: definition
+    style: tableau
     titre: {fr: "DÉFINITION", en: "DEFINITION"}
     sous_titre: {fr: "fraction et simplification", en: "fraction and simplification"}
     hypotheses:
-      fr: "Soient a un entier et b un entier non nul. La fraction a ÷ b est le nombre qui, multiplié par b, donne a.\nOn ne change pas sa valeur en divisant a et b par un même entier k non nul."
-      en: "Let a be an integer and b a non-zero integer. The fraction a ÷ b is the number which, multiplied by b, gives a.\nIts value does not change when a and b are divided by the same non-zero integer k."
+      fr: "Soient a un entier et b un entier non nul. La fraction a ÷ b est le nombre qui, multiplié par b, donne a.\nOn ne change pas sa valeur en divisant a et b par un même entier k non nul."
+      en: "Let a be an integer and b a non-zero integer. The fraction a ÷ b is the number which, multiplied by b, gives a.\nIts value does not change when a and b are divided by the same non-zero integer k."
     formule: '\dfrac{a}{b}=\dfrac{a\div k}{b\div k}\qquad (k\neq 0)'
     lecture: {fr: "On simplifie jusqu'à ce que a et b n'aient plus de diviseur commun", en: "Simplify until a and b have no common divisor left"}
     voix:
@@ -128,11 +137,12 @@ pages:
            "Three ways of writing the same number. The aunt sold three jars out of four, which is seventy-five percent of her stock."]
 
   - type: definition
+    style: tableau
     titre: {fr: "DÉFINITIONS", en: "DEFINITIONS"}
     sous_titre: {fr: "ratio et proportionnalité", en: "ratio and proportionality"}
     hypotheses:
-      fr: "Un ratio a : b compare deux quantités : pour a parts de l'une, b parts de l'autre.\nDeux grandeurs y et x sont proportionnelles si y = k × x pour un même nombre k ; la règle de trois s'applique alors."
-      en: "A ratio a : b compares two quantities: for a parts of one, b parts of the other.\nTwo quantities y and x are proportional if y = k × x for one fixed number k; proportional reasoning then applies."
+      fr: "Un ratio a : b compare deux quantités : pour a parts de l'une, b parts de l'autre.\nDeux grandeurs y et x sont proportionnelles si y = k fois x pour un même nombre k ; la règle de trois s'applique alors."
+      en: "A ratio a : b compares two quantities: for a parts of one, b parts of the other.\nTwo quantities y and x are proportional if y = k times x for one fixed number k; proportional reasoning then applies."
     formule: {fr: 'y=k\times x\qquad k=\dfrac{y_1}{x_1}\qquad y_2=\dfrac{y_1}{x_1}\times x_2', en: 'y=k\times x\qquad k=\dfrac{y_1}{x_1}\qquad y_2=\dfrac{y_1}{x_1}\times x_2'}
     lecture: {fr: "La règle de trois passe par la valeur pour une unité", en: "Proportional reasoning goes through the value for one unit"}
     voix:
@@ -249,10 +259,13 @@ pages:
 
   # ------------------------------------------------------------------ chapitre 2 · puissances de 10 (M0.02)
   - type: scene
+    decor_trace: true
+    profondeur: 24
+    ambiance: bureau
     titre: {fr: "CHAPITRE 2", en: "CHAPTER 2"}
     sous_titre: {fr: "puissances de 10 et notation scientifique", en: "powers of 10 and scientific notation"}
     decor: bureau-assurance
-    objets: [{nom: liasse-billets, x: 900, y: 580, hauteur: 260, a: [0, 0.3]}]
+    objets: [{nom: liasse-billets, x: 900, y: 580, hauteur: 260, anim: trace, a: [0, 0.3]}]
     persos: [{nom: lina-surprise, x: 330, hauteur: 520}, {nom: john-explique, x: 1600, hauteur: 580, a: [1, 0.1]}]
     bulles: [{texte: {fr: "4 500 000 000 F ? Je compte les zéros…", en: "4,500,000,000 F? Let me count the zeros…"}, x: 700, y: 340, largeur: 460, a: [0, 0.6], queue: [0.2, 1.2]}]
     voix:
@@ -262,11 +275,12 @@ pages:
            "John, our actuary mentor, smiles. To read these big numbers without counting zeros, we use powers of ten."]
 
   - type: definition
+    style: tableau
     titre: {fr: "DÉFINITION", en: "DEFINITION"}
     sous_titre: {fr: "notation scientifique", en: "scientific notation"}
     hypotheses:
-      fr: "Pour n entier positif, 10 puissance n est un 1 suivi de n zéros.\nTout nombre non nul s'écrit a × 10 puissance n, avec n entier et |a| entre 1 et 10 (10 exclu)."
-      en: "For a positive integer n, 10 to the power n is a 1 followed by n zeros.\nEvery non-zero number is a × 10 to the power n, with n an integer and |a| from 1 up to 10 (excluded)."
+      fr: "Pour n entier positif, 10 puissance n est un 1 suivi de n zéros.\nTout nombre non nul s'écrit a fois 10 puissance n, avec n entier et |a| entre 1 et 10 (10 exclu)."
+      en: "For a positive integer n, 10 to the power n is a 1 followed by n zeros.\nEvery non-zero number is a times 10 to the power n, with n an integer and |a| from 1 up to 10 (excluded)."
     formule: 'x=a\times 10^{n}\qquad 1\leq |a|<10'
     lecture: {fr: "L'exposant n donne l'ordre de grandeur", en: "The exponent n gives the order of magnitude"}
     voix:
@@ -292,6 +306,7 @@ pages:
            "Four point five times ten to the nine, and three point two times ten to the minus four. The exponent tells you at once whether a number is huge or tiny."]
 
   - type: definition
+    style: tableau
     titre: {fr: "RÈGLES DE CALCUL", en: "COMPUTATION RULES"}
     sous_titre: {fr: "produits et quotients de puissances de 10", en: "products and quotients of powers of 10"}
     hypotheses:
@@ -378,11 +393,14 @@ pages:
 
   # ------------------------------------------------------------------ chapitre 3 · indices et Σ (M1.01)
   - type: scene
+    decor_trace: true
+    profondeur: 24
+    ambiance: marche
     titre: {fr: "CHAPITRE 3", en: "CHAPTER 3"}
     sous_titre: {fr: "lire une formule : indices et symbole somme", en: "reading a formula: subscripts and the sum symbol"}
     decor: marche
-    objets: [{nom: carnet-comptes, x: 900, y: 580, hauteur: 300, a: [0, 0.3]}]
-    persos: [{nom: lina-reflechie, x: 330, hauteur: 520}, {nom: cubo-explique, x: 1600, hauteur: 420, a: [1, 0.1]}]
+    objets: [{nom: carnet-comptes, x: 900, y: 580, hauteur: 300, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: lina-reflechie, x: 330, hauteur: 520}, {nom: cubo-face, parle: true, x: 1600, hauteur: 420, a: [1, 0.1]}]
     bulles: [{texte: {fr: "Ce sigma, ça se lit comment ?", en: "This sigma, how do you read it?"}, x: 700, y: 340, largeur: 420, a: [0, 0.6], queue: [0.2, 1.2]}]
     voix:
       fr: ["Chapitre trois. Retour au carnet de comptes. La tante a noté les pots vendus chaque jour de la semaine, du lundi au vendredi.",
@@ -412,11 +430,12 @@ pages:
            "We read x subscript three, or x three. It is the number of jars sold on the third day, Wednesday, here nine jars."]
 
   - type: definition
+    style: tableau
     titre: {fr: "DÉFINITION", en: "DEFINITION"}
     sous_titre: {fr: "le symbole somme (sigma)", en: "the summation symbol (sigma)"}
     hypotheses:
-      fr: "Soient n nombres notés x1, x2, …, xn. Le grand sigma (S grec majuscule) note leur somme :\non remplace i par chaque entier de 1 à n, puis on additionne les termes obtenus."
-      en: "Let n numbers be written x1, x2, …, xn. The big sigma (Greek capital S) denotes their sum:\nreplace i by each integer from 1 to n, then add up the terms."
+      fr: "Soient n nombres notés x1, x2, …, xn. Le grand sigma (S grec majuscule) note leur somme :\non remplace i par chaque entier de 1 à n, puis on additionne les termes obtenus."
+      en: "Let n numbers be written x1, x2, …, xn. The big sigma (Greek capital S) denotes their sum:\nreplace i by each integer from 1 to n, then add up the terms."
     formule: '\sum_{i=1}^{n}x_i=x_1+x_2+\cdots+x_n'
     lecture: {fr: "« Somme, pour i allant de 1 à n, de x indice i »", en: "\"Sum, for i from 1 to n, of x sub i\""}
     voix:
@@ -550,6 +569,8 @@ pages:
            "Finally, the sigma symbol reads sum for i from one to n. Replace i by each integer, and add up. A constant comes out of the sum."]
 
   - type: retenir
+    bruitages: [{nom: jingle, a: [2, 1.0, 0.4], volume: 2.5}]
+    pause_fin: 3.0
     formule: '\sum_{i=1}^{n}(x_i-\bar x)=0'
     phrase:
       fr: "Une formule se lit à voix haute : on développe la somme, et on calcule pas à pas."

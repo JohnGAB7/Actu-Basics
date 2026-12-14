@@ -4,6 +4,7 @@ ses personnages et ses animations ; la fiche ne fournit que les textes, les form
 Types de page (documentation : docs/technique/style-manga.md, section « Fiche manga ») :
     question, definition, univers, calcul, erreur, exercice, retenir
     et, dans pages_donnees.py : tableau, ensembles, tri, escalier, regles, codage, qcm
+    et, dans pages_echantillons.py : tableau-pieges, echantillons, cible
 
 Les textes sont bilingues ({fr: …, en: …}) ou neutres (formules, nombres). Chaque élément apparaît sur une
 réplique de la voix : `a: [k, f]` = début de la réplique k + f × sa durée (k compte à partir de 0).
@@ -267,15 +268,23 @@ def _definition_tableau(d: dict, lg: str) -> Plan:
     f = craie.formule_craie(tr(d["formule"], lg), larg, max(120, min(260, reste)), 116)
     total = n * pas + 40 + f.height + (30 + lect[0].height if lect else 0)
     haut = by0 + max(55, (by1 - by0 - 40 - total) / 2)          # le bloc est centré sur l'ardoise
-    for i, im in enumerate(lignes):
-        p.elements.append(Element(im, (gauche + im.width / 2, haut + i * pas + im.height / 2),
-                                  (0, 0.04 + 0.86 * i / max(n, 1)), "balayage", craie.duree_ecriture(im), son="craie"))
+    # Les hypothèses s'écrivent pendant les répliques 0 à kf - 1 (réparties dans l'ordre), la formule à la réplique kf.
+    kf = int(d.get("reponse_formule", 1))
+    if not 1 <= kf < len(p.repliques):
+        raise PageInvalide(f"definition : reponse_formule={kf} hors des répliques 1 à {len(p.repliques) - 1}")
+    groupes = [[i for i in range(n) if i * kf // max(n, 1) == k] for k in range(kf)]
+    for k, groupe in enumerate(groupes):
+        for j, i in enumerate(groupe):
+            im = lignes[i]
+            p.elements.append(Element(im, (gauche + im.width / 2, haut + i * pas + im.height / 2),
+                                      (k, 0.04 + 0.86 * j / len(groupe)), "balayage", craie.duree_ecriture(im),
+                                      son="craie"))
     yf = haut + n * pas + 40 + f.height / 2
-    p.elements.append(Element(f, ((bx0 + bx1) / 2, yf), (1, 0.05), "balayage", max(1.2, craie.duree_ecriture(f)),
+    p.elements.append(Element(f, ((bx0 + bx1) / 2, yf), (kf, 0.05), "balayage", max(1.2, craie.duree_ecriture(f)),
                               son="craie"))
     for im in lect:
         p.elements.append(Element(im, ((bx0 + bx1) / 2, yf + f.height / 2 + 30 + im.height / 2),
-                                  ref(d.get("a_lecture"), (1, 0.45)), "balayage", craie.duree_ecriture(im), son="craie"))
+                                  ref(d.get("a_lecture"), (kf, 0.45)), "balayage", craie.duree_ecriture(im), son="craie"))
     nom = d.get("perso", "john-presente")
     h = int(d.get("hauteur_perso", 620))
     miroir = bool(d.get("miroir_perso", not nom.startswith("lina")))   # il montre le tableau ; Lina jamais en miroir
@@ -283,8 +292,9 @@ def _definition_tableau(d: dict, lg: str) -> Plan:
     p.elements.append(Element(vivant(nom, h, miroir, parle), ((1440 + L - M) / 2 + 10, A[3] - 7 - h / 2 - 4), (-1, 0.3), "glisse",
                               clip=clip(A)))
     if d.get("bulle"):
-        p.elements.append(Element(bulle(tr(d["bulle"], lg), 44, 300, queue=(0.5, 1.15)), (1680, 330),
-                                  ref(d.get("a_bulle"), (1, 0.6)), "pop", son="pop"))
+        bu = bulle(tr(d["bulle"], lg), 38, 380, queue=(0.5, 1.15))     # sous le bandeau, au-dessus de la tête
+        p.elements.append(Element(bu, ((1440 + L - M) / 2 + 10, A[1] + 16 + bu.height / 2),
+                                  ref(d.get("a_bulle"), (kf, 0.6)), "pop", son="pop"))
     return p
 
 

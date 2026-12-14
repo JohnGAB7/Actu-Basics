@@ -434,6 +434,20 @@ def test_definition_au_tableau():
         assert any(e.son == "craie" for e in p.elements)
 
 
+def test_definition_au_tableau_hypotheses_reparties():
+    d = {"type": "definition", "style": "tableau", "reponse_formule": 2,
+         "hypotheses": {"fr": "Soit n individus.\nSoit k modalités.\nFréquence : effectif divisé par n.",
+                        "en": "Let n individuals.\nLet k categories.\nFrequency: count divided by n."},
+         "formule": r"f_j=\dfrac{n_j}{n}",
+         "voix": {lg: ["Une première phrase assez longue.", "Une deuxième phrase assez longue.",
+                       "Une troisième phrase assez longue."] for lg in ("fr", "en")}}
+    p = pages.construire(d, "fr")
+    craies = [e.t[0] for e in p.elements if e.son == "craie"]
+    assert craies[:3] == [0, 0, 1] and craies[3] == 2          # hypothèses sur les répliques 0 et 1, formule en 2
+    with pytest.raises(pages.PageInvalide):
+        pages.construire({**d, "reponse_formule": 3}, "fr")
+
+
 def test_trace_avec_crayon():
     from PIL import Image as I, ImageDraw
     from lmec.manga import effets
@@ -478,3 +492,32 @@ def test_bouche_et_clignement(tmp_path, monkeypatch):
     assert sp(2.8 + 0.0).size == sp(0.0).size
     assert any(sp(u).getpixel((5, 30))[:3] == (0, 0, 255) for u in [i / 30 for i in range(30 * 8)] if not 1.0 <= u <= 3.0)
     P.perso.cache_clear()
+
+
+# ---------------------------------------------------------------- échantillons (vidéo 2 du Parcours statistique, repris de la branche 5ozrmb)
+FICHE_STAT_02 = RACINE / "contenus/fiches/2026-12-manga-stat-02-sources-echantillons-biais.yaml"
+
+
+def test_types_echantillons_construits_dans_les_deux_langues():
+    """Trap board, all-samples demonstration and target (statistics path, video 2)."""
+    toutes = yaml.safe_load(FICHE_STAT_02.read_text(encoding="utf-8"))["pages"]
+    vus = set()
+    for page in toutes:
+        if page["type"] not in {"tableau-pieges", "echantillons", "cible"}:
+            continue
+        plans = [pages.construire(page, lg) for lg in ("fr", "en")]
+        assert len(plans[0].repliques) == len(plans[1].repliques)
+        for p in plans:
+            p.caler([1.0] * len(p.repliques))
+            assert Rendu([p]).image(p, p.duree - 0.2).size == (1920, 1080)
+        vus.add(page["type"])
+    assert vus == {"tableau-pieges", "echantillons", "cible"}
+
+
+def test_echantillons_calcule_la_moyenne_et_le_biais():
+    from lmec.manga.pages_echantillons import _ecart, _pourcent
+    assert _pourcent(47.5, "fr") == "47,5 %" and _pourcent(20, "en", 0) == "20%"
+    assert _ecart(7.5, "fr") == "+ 7,5" and _ecart(-0.5, "en") == "−0.5"
+    with pytest.raises(pages.PageInvalide):
+        pages.construire({"type": "echantillons", "unites": [{"nom": "A"}], "taille": 1,
+                          "voix": {"fr": ["Une phrase de test ici."], "en": ["One test sentence here."]}}, "fr")
