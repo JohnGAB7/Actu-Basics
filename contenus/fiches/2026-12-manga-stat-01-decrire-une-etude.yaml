@@ -3,6 +3,9 @@
 # Format étudiant : 3 chapitres (définition formelle, explication simple, exemples, erreurs fréquentes, exercices
 # gradués jusqu'au type examen), exercice de synthèse, résumé, question au public, appel à l'action au tutoiement.
 # Actu-Basics Assurance / Insurance : entreprise fictive, annoncée comme telle. Chaque nombre est recalculé (verifier).
+# Refonte du 14/12 (DEC-066, DEC-067) : ouverture avec jingle, décor tracé, profondeur et ambiance ; accroche
+# d'examen dans les 30 premières secondes ; décors tracés aux ouvertures de chapitre ; définitions au tableau à
+# la craie ; Cubo qui parle. Brouillon : rien n'est validé par JG.
 id: 2026-12-manga-stat-01-decrire-une-etude
 type_fiche: manga
 langues: [fr, en]
@@ -40,7 +43,12 @@ pages:
   # ------------------------------------------------------------------ ouverture
   - type: scene
     decor: bureau-assurance
-    objets: [{nom: dossiers-sinistres, x: 640, y: 600, hauteur: 230, a: [0, 0.2]}]
+    decor_trace: true
+    ambiance: bureau
+    bruitages: [{nom: jingle, a: [-1, 0.0], volume: 2.5}]
+    pause_debut: 3.0
+    profondeur: 30
+    objets: [{nom: dossiers-sinistres, x: 640, y: 600, hauteur: 230, anim: trace, a: [0, 0.2]}]
     persos: [{nom: lina-surprise, x: 330, hauteur: 560}, {nom: john-reflechi, x: 1600, hauteur: 600, a: [2, 0.0]}]
     onomatopee: {texte: {fr: "BOUM !", en: "THUD!"}, x: 830, y: 420, a: [0, 0.4]}
     bulles:
@@ -48,19 +56,19 @@ pages:
       - {texte: {fr: "Plutôt 0,89…", en: "More like 0.89…"}, x: 1290, y: 210, a: [2, 0.4], queue: [0.85, 1.2]}
     cartouche: {texte: {fr: "Qui a raison ? D'abord : que représente une ligne ?", en: "Who is right? First: what does a row stand for?"}, a: [3, 0.0]}
     voix:
-      fr: ["Salut et bienvenue sur Actu-Basics ! Aujourd'hui, Lina arrive chez Actu-Basics Assurance, une entreprise fictive, avec un fichier de sinistres.",
+      fr: ["Bonjour et bienvenue sur Actu-Basics ! Aujourd'hui, Lina arrive chez Actu-Basics Assurance, une entreprise fictive, avec un fichier de sinistres.",
            "Elle a divisé le nombre de sinistres par le nombre de lignes, et elle trouve un sinistre par contrat.",
            "John fronce les sourcils et répond que la bonne réponse est zéro virgule quatre-vingt-neuf.",
-           "Qui a raison ? Pour le savoir, il faut d'abord savoir ce que représente une ligne."]
-      en: ["Hi and welcome to Actu-Basics! Today, Lina walks into Actu-Basics Insurance, a fictional company, with a file of claims.",
+           "Qui a raison ? Pour le savoir, il faut d'abord savoir ce que représente une ligne. À la fin, tu sauras résoudre une question d'examen : huit contrats, six virgule quatre contrats-années d'exposition et cinq sinistres. Quelle est la fréquence de sinistres ?"]
+      en: ["Hello and welcome to Actu-Basics! Today, Lina walks into Actu-Basics Insurance, a fictional company, with a file of claims.",
            "She divided the number of claims by the number of rows, and she gets one claim per policy.",
            "John frowns and says that the right answer is zero point eight nine.",
-           "Who is right? To find out, we first need to know what a row stands for."]
+           "Who is right? To find out, we first need to know what a row stands for. By the end, you will solve an exam question: eight policies, six point four policy-years of exposure and five claims. What is the claim frequency?"]
 
   - type: scene
     decor: salle-de-classe
     opacite_decor: 0.35
-    persos: [{nom: cubo-joyeux, x: 960, hauteur: 520}]
+    persos: [{nom: cubo-face, x: 960, hauteur: 520, parle: true}]
     bulles: [{texte: {fr: "Prérequis : le niveau bac !", en: "Prerequisite: high school!"}, x: 960, y: 230, largeur: 520, a: [0, 0.2]}]
     voix:
       fr: ["Bienvenue dans le premier épisode du parcours statistique. Ici, aucun prérequis au-delà du baccalauréat. On utilisera seulement la moyenne, la médiane et les fonctions affines vues au lycée, et on les rappellera."]
@@ -89,7 +97,10 @@ pages:
     titre: {fr: "CHAPITRE 1", en: "CHAPTER 1"}
     sous_titre: {fr: "population, unité, échantillon, variable", en: "population, unit, sample, variable"}
     decor: arret-bus
-    objets: [{nom: moto-taxi, x: 1300, y: 560, hauteur: 330, a: [0, 0.3]}, {nom: smartphone, x: 700, y: 420, hauteur: 200, a: [2, 0.0]}]
+    decor_trace: true
+    ambiance: rue-matin
+    profondeur: 24
+    objets: [{nom: moto-taxi, x: 1300, y: 560, hauteur: 330, anim: trace, a: [0, 0.3]}, {nom: smartphone, x: 700, y: 420, hauteur: 200, anim: trace, a: [2, 0.0]}]
     persos: [{nom: lina-reflechie, x: 330, hauteur: 520}]
     cartouche: {texte: {fr: "5 000 clients moto-taxi à Lomé · 200 interrogés", en: "5,000 motorcycle taxi customers in Lomé · 200 surveyed"}, a: [2, 0.2]}
     voix:
@@ -355,6 +366,7 @@ pages:
            "Ratio, we can finally divide two values and say twice as much."]
 
   - type: definition
+    style: tableau
     titre: {fr: "RAPPEL DU LYCÉE", en: "HIGH SCHOOL REMINDER"}
     sous_titre: {fr: "moyenne et médiane", en: "mean and median"}
     hypotheses:
@@ -398,6 +410,7 @@ pages:
            "Temperature in degrees Celsius is continuous, but on an interval scale. Let's see why."]
 
   - type: definition
+    style: tableau
     titre: {fr: "DÉMONSTRATION", en: "PROOF"}
     sous_titre: {fr: "changer d'unité", en: "changing units"}
     hypotheses:
@@ -584,25 +597,20 @@ pages:
 
   # ------------------------------------------------------------------ chapitre 3
   - type: definition
+    style: tableau
     titre: {fr: "CHAPITRE 3 · DÉFINITIONS", en: "CHAPTER 3 · DEFINITIONS"}
     sous_titre: {fr: "table, clé, granularité, exposition", en: "table, key, granularity, exposure"}
     hypotheses:
       fr: "Ligne = unité · colonne = variable · cellule = observation.\nClé : identifie chaque ligne, sans doublon.\nGranularité : ce que représente une ligne.\nExposition : durée couverte, en années."
       en: "Row = unit · column = variable · cell = observation.\nKey: identifies each row, no duplicates.\nGranularity: what one row stands for.\nExposure: time covered, in years."
     formule: {fr: '\mathrm{fr\acute equence}=\dfrac{\mathrm{nombre\ de\ sinistres}}{\mathrm{exposition\ totale}}', en: '\mathrm{frequency}=\dfrac{\mathrm{number\ of\ claims}}{\mathrm{total\ exposure}}'}
-    a_lecture: [4, 0.3]
+    a_lecture: [0, 0.9]
     lecture: {fr: "6 mois = 0,5 contrat-année", en: "6 months = 0.5 policy-year"}
     bulle: {fr: "Une ligne, c'est quoi ?", en: "What is a row?"}
     voix:
-      fr: ["Chapitre trois, une table de données est rectangulaire. Les lignes sont les unités, les colonnes sont les variables, et chaque cellule est une observation.",
-           "La clé est une colonne qui identifie chaque ligne sans doublon, comme le numéro de contrat.",
-           "La granularité, c'est ce que représente une ligne. Un contrat, un sinistre, un client ou un paiement.",
-           "L'exposition est la durée pendant laquelle un contrat est couvert, comptée en années. Six mois comptent pour un demi contrat-année.",
+      fr: ["Chapitre trois, une table de données est rectangulaire. Les lignes sont les unités, les colonnes sont les variables, et chaque cellule est une observation. La clé est une colonne qui identifie chaque ligne sans doublon, comme le numéro de contrat. La granularité, c'est ce que représente une ligne. Un contrat, un sinistre, un client ou un paiement. L'exposition est la durée pendant laquelle un contrat est couvert, comptée en années. Six mois comptent pour un demi contrat-année.",
            "La fréquence de sinistres est le nombre de sinistres divisé par l'exposition totale."]
-      en: ["Chapter three, a data table is rectangular. Rows are units, columns are variables, and each cell is an observation.",
-           "The key is a column that identifies each row with no duplicates, like the policy number.",
-           "Granularity is what one row stands for. A policy, a claim, a customer or a payment.",
-           "Exposure is the length of time a policy is covered, counted in years. Six months count as half a policy-year.",
+      en: ["Chapter three, a data table is rectangular. Rows are units, columns are variables, and each cell is an observation. The key is a column that identifies each row with no duplicates, like the policy number. Granularity is what one row stands for. A policy, a claim, a customer or a payment. Exposure is the length of time a policy is covered, counted in years. Six months count as half a policy-year.",
            "Claim frequency is the number of claims divided by the total exposure."]
 
   - type: tableau
