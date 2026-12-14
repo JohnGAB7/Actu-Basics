@@ -61,8 +61,8 @@ SPRITES = {
     "john-prof-invite": ("planche-john-enseignant", (574, 650, 938, 1000), True, 1500, 14),
     "john-prof-pouce": ("planche-john-enseignant", (938, 650, 1219, 1000), True, 1500, 14),
     # Marvette, personnage récurrent (planches de JG du 14/12/2026), en présentatrice (chemisier bleu canard).
-    # La planche « scientifique en blouse » (planche-marvette-labo.png) n'est pas découpée : sa blouse blanche a la
-    # couleur du papier et se vide avec lui ; une version sur fond transparent ou coloré est demandée à JG.
+    # La planche « scientifique en blouse » sur papier (planche-marvette-labo.png) n'est pas découpée : sa blouse
+    # blanche a la couleur du papier. Sa version transparente est découpée par SPRITES_ALPHA (plus bas).
     "marvette-pied": ("planche-marvette-presentatrice", (0, 0, 300, 1010), True, 20000, dict(tol=14, tol_creux=10)),
     "marvette-neutre": ("planche-marvette-presentatrice", (315, 0, 606, 338), True, 1500, dict(tol=14, tol_creux=4, creux_min=20, creux_max=300, graines="hgd")),
     "marvette-joie": ("planche-marvette-presentatrice", (606, 0, 883, 338), True, 1500, dict(tol=14, tol_creux=4, creux_min=20, creux_max=300, graines="hgd")),
@@ -109,6 +109,36 @@ def detourer(src: Image.Image, boite: tuple, creux: bool = False, debris: int = 
     return im.crop(im.getbbox())
 
 
+def detourer_alpha(src: Image.Image, boite: tuple, part_min: float = 0.2) -> Image.Image:
+    """Planche déjà sur fond transparent : seuil du canal alpha (le halo semi-transparent disparaît), puis seules les
+    composantes d'au moins `part_min` de la plus grande sont gardées (les bords des voisins tombent)."""
+    from scipy import ndimage
+    im = src.crop(boite).convert("RGBA")
+    a = np.array(im)
+    opaque = a[:, :, 3] >= 128
+    lab, n = ndimage.label(ndimage.binary_closing(opaque, iterations=2))
+    if n > 1:
+        tailles = ndimage.sum(np.ones_like(lab), lab, range(1, n + 1))
+        opaque &= np.isin(lab, [i + 1 for i, t in enumerate(tailles) if t >= part_min * tailles.max()])
+    a[:, :, 3] = np.where(opaque, 255, 0).astype(np.uint8)
+    im = Image.fromarray(a)
+    im.putalpha(Image.fromarray(a[:, :, 3]).filter(ImageFilter.GaussianBlur(0.6)))
+    return im.crop(Image.fromarray(a[:, :, 3]).getbbox())
+
+
+# Planches sur fond transparent : nom : (planche, boîte). Marvette scientifique, version transparente de JG (14/12/2026).
+SPRITES_ALPHA = {
+    "marvette-labo-pied": ("planche-marvette-labo-transparente", (0, 0, 318, 1024)),
+    "marvette-labo-neutre": ("planche-marvette-labo-transparente", (298, 0, 547, 430)),
+    "marvette-labo-sourire": ("planche-marvette-labo-transparente", (547, 0, 789, 430)),
+    "marvette-labo-joie": ("planche-marvette-labo-transparente", (789, 0, 1059, 430)),
+    "marvette-labo-reflechie": ("planche-marvette-labo-transparente", (1059, 0, 1340, 430)),
+    "marvette-labo-presente": ("planche-marvette-labo-transparente", (285, 440, 620, 970)),
+    "marvette-labo-cahier": ("planche-marvette-labo-transparente", (620, 440, 912, 970)),
+    "marvette-labo-fiole": ("planche-marvette-labo-transparente", (912, 440, 1330, 970)),
+}
+
+
 def sans_de(im: Image.Image) -> Image.Image:
     """Retire les composantes isolées situées entièrement dans le quart droit (le dé lancé)."""
     from scipy import ndimage   # outil hors ligne : scipy n'est requis que pour redécouper les planches
@@ -132,6 +162,9 @@ def main() -> None:
         print(nom)
         if nom == "lina-lance":       # variante sans le dé en vol : la vidéo l'anime elle-même
             sans_de(im).save(DOSSIER / "lina-lance-sans-de.png", optimize=True)
+    for nom, (planche, boite) in SPRITES_ALPHA.items():
+        detourer_alpha(Image.open(DOSSIER / "sources" / f"{planche}.png"), boite).save(DOSSIER / f"{nom}.png", optimize=True)
+        print(nom)
 
 
 # ---------------------------------------------------------------- illustrations d'objets et de décors
