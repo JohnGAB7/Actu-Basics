@@ -128,6 +128,9 @@ OBJETS = {
     "objet-dossier-cadenas": ["dossier-cadenas"],
     "objet-chronometre": ["chronometre"],
     "objet-toise": ["toise"],
+    # Parcours statistique, vidéo 2 (images de JG du 12/12/2026)
+    "objet-detecteur-fumee": ["detecteur-fumee"],
+    "objet-enveloppe-scellee": ["enveloppe-scellee"],
 }
 AVEC_CREUX = {"chronometre"}   # boucle du cordon : creux fermé à vider
 DECORS = {"decors-1": ["arret-bus", "salle-de-classe", "bureau-assurance", "marche", "bibliotheque", "terrain-foot"]}   # ordre de lecture de la planche (corrigé le 12/12 : les 4 premiers noms étaient permutés)
