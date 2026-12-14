@@ -3,7 +3,7 @@
 
     python -m lmec.manga.decoupe          (depuis production/)
 
-Sources : assets/personnages/manga/sources/{planche-sprites,fiche-personnages,planche-john,planche-john-enseignant}.png
+Sources : assets/personnages/manga/sources/{planche-sprites,fiche-personnages,planche-john,planche-john-enseignant,planche-marvette-presentatrice}.png
 Sortie  : assets/personnages/manga/<nom>.png (fond transparent). Les dessins ne sont ni retouchés ni recolorés :
 seul le fond papier est rendu transparent (remplissage depuis les bords, puis creux fermés de la couleur du fond).
 """
@@ -16,7 +16,7 @@ from PIL import Image, ImageFilter
 
 DOSSIER = Path(__file__).resolve().parents[3] / "assets/personnages/manga"
 FONDS = {"planche-sprites": (244, 241, 237), "fiche-personnages": (252, 246, 238), "planche-john": (248, 243, 238),
-         "planche-john-enseignant": (246, 241, 235)}   # couleur du papier
+         "planche-john-enseignant": (246, 241, 235), "planche-marvette-presentatrice": (250, 247, 240)}   # couleur du papier
 
 # nom : (planche, boîte x0, y0, x1, y1[, vider les creux fermés couleur papier, surface minimale gardée])
 SPRITES = {
@@ -60,17 +60,34 @@ SPRITES = {
     "john-prof-cahier": ("planche-john-enseignant", (283, 650, 574, 1000), True, 1500, 14),
     "john-prof-invite": ("planche-john-enseignant", (574, 650, 938, 1000), True, 1500, 14),
     "john-prof-pouce": ("planche-john-enseignant", (938, 650, 1219, 1000), True, 1500, 14),
+    # Marvette, personnage récurrent (planches de JG du 14/12/2026), en présentatrice (chemisier bleu canard).
+    # La planche « scientifique en blouse » (planche-marvette-labo.png) n'est pas découpée : sa blouse blanche a la
+    # couleur du papier et se vide avec lui ; une version sur fond transparent ou coloré est demandée à JG.
+    "marvette-pied": ("planche-marvette-presentatrice", (0, 0, 300, 1010), True, 20000, dict(tol=14, tol_creux=10)),
+    "marvette-neutre": ("planche-marvette-presentatrice", (315, 0, 606, 338), True, 1500, dict(tol=14, tol_creux=4, creux_min=20, creux_max=300, graines="hgd")),
+    "marvette-joie": ("planche-marvette-presentatrice", (606, 0, 883, 338), True, 1500, dict(tol=14, tol_creux=4, creux_min=20, creux_max=300, graines="hgd")),
+    "marvette-reflechie": ("planche-marvette-presentatrice", (883, 0, 1146, 338), True, 1500, dict(tol=14, tol_creux=4, creux_min=20, creux_max=300, graines="hgd")),
+    "marvette-surprise": ("planche-marvette-presentatrice", (1146, 0, 1410, 338), True, 1500, dict(tol=14, tol_creux=4, creux_min=20, creux_max=300, graines="hgd")),
+    "marvette-presente": ("planche-marvette-presentatrice", (300, 338, 662, 676), True, 1500, dict(tol=14, tol_creux=4, creux_min=20, creux_max=300, graines="hgd")),
+    "marvette-montre": ("planche-marvette-presentatrice", (662, 338, 965, 676), True, 1500, dict(tol=14, tol_creux=4, creux_min=20, creux_max=300, graines="hgd")),
+    "marvette-livre": ("planche-marvette-presentatrice", (965, 338, 1290, 676), True, 1500, dict(tol=14, tol_creux=4, creux_min=20, creux_max=300, graines="hgd")),
+    "marvette-ecoute": ("planche-marvette-presentatrice", (290, 676, 603, 1000), True, 1500, dict(tol=14, tol_creux=4, creux_min=20, creux_max=300, graines="hgd")),
+    "marvette-ecrit": ("planche-marvette-presentatrice", (603, 676, 933, 1000), True, 1500, dict(tol=14, tol_creux=4, creux_min=20, creux_max=300, graines="hgd")),
+    "marvette-pouce": ("planche-marvette-presentatrice", (933, 676, 1285, 1000), True, 1500, dict(tol=14, tol_creux=4, creux_min=20, creux_max=300, graines="hgd")),
 }
 
 
 def detourer(src: Image.Image, boite: tuple, creux: bool = False, debris: int = 150, tol: int = 30, tol_creux: int = 12, creux_min: int = 400,
-             creux_max: int | None = None, creux_bords: float | None = None) -> Image.Image:
+             creux_max: int | None = None, creux_bords: float | None = None, graines: str = "hbgd") -> Image.Image:
     from scipy import ndimage   # outil hors ligne : scipy n'est requis que pour redécouper les planches
     a = np.array(src.crop(boite).convert("RGB")).astype(int)
     fond = np.array(FONDS[getattr(src, 'nom_planche', '')] if getattr(src, 'nom_planche', '') in FONDS else a[2, 2])
     proche = np.abs(a - fond).sum(2)
     lab, _ = ndimage.label(proche <= tol)
-    bords = set(np.unique(np.concatenate([lab[0], lab[-1], lab[:, 0], lab[:, -1]]))) - {0}
+    # graines : bords d'où le papier est vidé (h haut, b bas, g gauche, d droite). Une blouse blanche presque de la
+    # couleur du papier, coupée par le bas ou les côtés de la boîte, ne doit pas être vidée depuis ces bords.
+    cotes = {"h": lab[0], "b": lab[-1], "g": lab[:, 0], "d": lab[:, -1]}
+    bords = set(np.unique(np.concatenate([cotes[c] for c in graines]))) - {0}
     transparent = np.isin(lab, list(bords))
     lab_c, n = ndimage.label((proche <= tol_creux) & ~transparent)      # creux fermés (entre les jambes…)
     if creux and n:
@@ -109,7 +126,8 @@ def main() -> None:
         if planche not in planches:
             planches[planche] = Image.open(DOSSIER / "sources" / f"{planche}.png")
             planches[planche].nom_planche = planche
-        im = detourer(planches[planche], boite, *options)
+        nommes = options.pop() if options and isinstance(options[-1], dict) else {}
+        im = detourer(planches[planche], boite, *options, **nommes)
         im.save(DOSSIER / f"{nom}.png", optimize=True)
         print(nom)
         if nom == "lina-lance":       # variante sans le dé en vol : la vidéo l'anime elle-même
