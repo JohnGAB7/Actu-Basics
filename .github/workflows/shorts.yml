@@ -1,0 +1,99 @@
+# Shorts verticaux (TikTok, YouTube Shorts ; DEC-067, DEC-071) découpés dans une vidéo longue déjà rendue par
+# « Aperçu des contenus ». Lancé à la main. Sans configuration : publie seulement les sous-titres, les métadonnées
+# et la planche de contrôle du rendu sur une branche de travail (pour choisir les blocs des Shorts) ; avec une
+# configuration (`outils/shorts/configs/<fiche>.yaml`) : fabrique les Shorts (artefact) et pousse leurs images de
+# contrôle sur la même branche. Les vidéos ne vont jamais dans Git. L'artefact de l'environnement cloud de Claude
+# n'est pas téléchargeable depuis ce dernier : d'où ce workflow.
+name: Shorts
+
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: "Numéro du run « Aperçu des contenus » qui contient la vidéo longue"
+        required: true
+      fiche:
+        description: "Identifiant de la fiche (ex. 2026-12-manga-stat-02-sources-echantillons-biais)"
+        required: true
+      configuration:
+        description: "Configuration des Shorts (vide : seulement extraire sous-titres et planche)"
+        default: ""
+      langues:
+        description: "Langues"
+        default: "fr en"
+      branche:
+        description: "Branche de travail où pousser sous-titres et images de contrôle"
+        required: true
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  shorts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: |
+          sudo apt-get update -q && sudo apt-get install -y -q ffmpeg > /dev/null
+          pip install -q pyyaml pillow
+      - name: Vidéos longues du run
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN: ${{ github.event.inputs.run_id }}
+          FICHE: ${{ github.event.inputs.fiche }}
+          LANGUES: ${{ github.event.inputs.langues }}
+        run: |
+          for l in $LANGUES; do
+            gh run download "$RUN" -R "$GITHUB_REPOSITORY" -p "apercu-*-$FICHE-$l" -D "$RUNNER_TEMP/rendu/$l"
+          done
+          find "$RUNNER_TEMP/rendu" -maxdepth 6 -type f | head -40
+      - name: Shorts
+        if: github.event.inputs.configuration != ''
+        env:
+          CONF: ${{ github.event.inputs.configuration }}
+          LANGUES: ${{ github.event.inputs.langues }}
+        run: |
+          for l in $LANGUES; do
+            v=$(find "$RUNNER_TEMP/rendu/$l" -path "*/$l/video.mp4" | head -1)
+            s=$(find "$RUNNER_TEMP/rendu/$l" -path "*/$l/sous-titres.srt" | head -1)
+            python outils/shorts/faire.py "$CONF" "$l" "$v" "$s" "$RUNNER_TEMP/shorts"
+          done
+          cd "$RUNNER_TEMP/shorts"
+          for f in short-*.mp4; do   # 6 images de contrôle par Short
+            d=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$f")
+            ffmpeg -v error -y -i "$f" -vf "fps=6/$d,scale=270:-1,tile=6x1" -frames:v 1 "${f%.mp4}.jpg"
+          done
+      - uses: actions/upload-artifact@v4
+        if: github.event.inputs.configuration != ''
+        with:
+          name: shorts-${{ github.event.inputs.fiche }}
+          path: ${{ runner.temp }}/shorts/
+          retention-days: 30
+      - name: Pousser sous-titres et images de contrôle
+        env:
+          BRANCHE: ${{ github.event.inputs.branche }}
+          FICHE: ${{ github.event.inputs.fiche }}
+          LANGUES: ${{ github.event.inputs.langues }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git ls-remote --exit-code --heads origin "$BRANCHE" > /dev/null; then
+            git fetch -q origin "$BRANCHE" && git checkout -q -B "$BRANCHE" "origin/$BRANCHE"
+          else
+            git checkout -q -b "$BRANCHE"
+          fi
+          dest="controle/$FICHE"; mkdir -p "$dest"
+          for l in $LANGUES; do
+            for f in sous-titres.srt metadonnees.json planche-controle.jpg; do
+              p=$(find "$RUNNER_TEMP/rendu/$l" -path "*/$l/$f" | head -1); [ -n "$p" ] && cp "$p" "$dest/$l-$f"
+            done
+          done
+          [ -d "$RUNNER_TEMP/shorts" ] && cp "$RUNNER_TEMP"/shorts/*.jpg "$RUNNER_TEMP"/shorts/*.md "$dest/" 2>/dev/null || true
+          git add controle
+          git commit -q -m "Contrôle Shorts $FICHE (run ${{ github.run_id }})" || echo "Rien de nouveau"
+          git push -q origin "$BRANCHE"
