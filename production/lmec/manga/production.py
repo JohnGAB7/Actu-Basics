@@ -207,8 +207,20 @@ def normaliser_volume(wav: Path, duree: float) -> None:
     YouTube baisse les vidéos plus fortes que -14 LUFS mais ne monte jamais les plus faibles : sans ce réglage, la
     piste manga sortait vers -21 LUFS. loudnorm peut perdre quelques ms en fin de piste : apad complète."""
     tmp = wav.with_name(wav.stem + "-norm.wav")
+    cible = f"I={CIBLE_LUFS}:TP=-1.5:LRA=11"
+    # Deux passes (14/12/2026) : en une passe, loudnorm reste dynamique et la voix coupée de silences sortait vers
+    # -15 LUFS au lieu de -14. La première passe mesure, la seconde applique un gain linéaire calé sur la mesure.
+    mesure = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(wav), "-af", f"loudnorm={cible}:print_format=json",
+                             "-f", "null", "-"], capture_output=True, text=True)
+    filtre = f"loudnorm={cible}"
+    try:
+        m = json.loads(mesure.stderr[mesure.stderr.rindex("{"):mesure.stderr.rindex("}") + 1])
+        filtre += (f":measured_I={m['input_i']}:measured_TP={m['input_tp']}:measured_LRA={m['input_lra']}"
+                   f":measured_thresh={m['input_thresh']}:offset={m['target_offset']}:linear=true")
+    except (ValueError, KeyError):
+        pass                                           # mesure illisible : une passe, comme avant
     r = subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(wav), "-af",
-                        f"loudnorm=I={CIBLE_LUFS}:TP=-1.5:LRA=11,aresample=48000,apad=whole_dur={duree:.3f}",
+                        f"{filtre},aresample=48000,apad=whole_dur={duree:.3f}",
                         "-ar", "48000", "-ac", "1", "-t", f"{duree:.3f}", str(tmp)], capture_output=True, text=True)
     if r.returncode != 0:
         raise ErreurTTS(f"Normalisation du volume impossible : {r.stderr.strip()[:200]}")
