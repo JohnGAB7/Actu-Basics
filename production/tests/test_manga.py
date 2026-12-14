@@ -420,6 +420,20 @@ def test_definition_au_tableau():
         assert any(e.son == "craie" for e in p.elements)
 
 
+def test_definition_au_tableau_hypotheses_reparties():
+    d = {"type": "definition", "style": "tableau", "reponse_formule": 2,
+         "hypotheses": {"fr": "Soit n individus.\nSoit k modalités.\nFréquence : effectif divisé par n.",
+                        "en": "Let n individuals.\nLet k categories.\nFrequency: count divided by n."},
+         "formule": r"f_j=\dfrac{n_j}{n}",
+         "voix": {lg: ["Une première phrase assez longue.", "Une deuxième phrase assez longue.",
+                       "Une troisième phrase assez longue."] for lg in ("fr", "en")}}
+    p = pages.construire(d, "fr")
+    craies = [e.t[0] for e in p.elements if e.son == "craie"]
+    assert craies[:3] == [0, 0, 1] and craies[3] == 2          # hypothèses sur les répliques 0 et 1, formule en 2
+    with pytest.raises(pages.PageInvalide):
+        pages.construire({**d, "reponse_formule": 3}, "fr")
+
+
 def test_trace_avec_crayon():
     from PIL import Image as I, ImageDraw
     from lmec.manga import effets
