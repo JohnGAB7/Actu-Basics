@@ -136,6 +136,20 @@ SPRITES_ALPHA = {
     "marvette-labo-presente": ("planche-marvette-labo-transparente", (285, 440, 620, 970)),
     "marvette-labo-cahier": ("planche-marvette-labo-transparente", (620, 440, 912, 970)),
     "marvette-labo-fiole": ("planche-marvette-labo-transparente", (912, 440, 1330, 970)),
+    # Andrea, scientifique aux cheveux bouclés, nouveau personnage (planche transparente de JG, 14/12/2026, DEC-076).
+    # La pose avec un collègue de dos (en haut, 3e) n'est pas découpée.
+    "andrea-pied": ("planche-andrea-labo-transparente", (0, 0, 279, 1086)),
+    "andrea-cahier": ("planche-andrea-labo-transparente", (290, 0, 524, 380)),
+    "andrea-microscope": ("planche-andrea-labo-transparente", (524, 0, 820, 380)),
+    "andrea-tablette": ("planche-andrea-labo-transparente", (1150, 0, 1440, 380)),
+    "andrea-presente": ("planche-andrea-labo-transparente", (277, 385, 540, 700)),
+    "andrea-reflechie": ("planche-andrea-labo-transparente", (540, 385, 762, 700)),
+    "andrea-surprise": ("planche-andrea-labo-transparente", (762, 385, 992, 700)),
+    "andrea-rire": ("planche-andrea-labo-transparente", (992, 385, 1230, 700)),
+    "andrea-perplexe": ("planche-andrea-labo-transparente", (250, 705, 470, 1086)),
+    "andrea-pouce": ("planche-andrea-labo-transparente", (470, 705, 712, 1086)),
+    "andrea-montre": ("planche-andrea-labo-transparente", (712, 705, 980, 1086)),
+    "andrea-salue": ("planche-andrea-labo-transparente", (953, 705, 1230, 1086)),
 }
 
 
