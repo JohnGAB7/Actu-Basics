@@ -2,7 +2,7 @@
 
 Tenu à jour par toutes les sessions (Claude, ChatGPT) : **DEC-081**. Avant de proposer une date, lire ce fichier ; après toute livraison, y ajouter sa vidéo et l'annoncer sur l'issue #88. La publication reste manuelle, par JG ; aucune vidéo ne part sans sa validation. Heures de Bruxelles.
 
-Dernière mise à jour : 15/12/2026, 18 h 40, JG : ne pas faire attendre les autres parcours (fil « Assembler la vidéo longue Excel Niveau 1 »).
+Dernière mise à jour : 15/12/2026, 19 h 15, créneau proposé pour le Parcours actuariel (fil « Refaire le Parcours Actuariat en manga ») ; avant : 18 h 40, JG : ne pas faire attendre les autres parcours (fil « Assembler la vidéo longue Excel Niveau 1 »).
 
 ## 1. Règles de rythme (DEC-072, complétées par DEC-081)
 
@@ -56,7 +56,7 @@ Jamais deux vidéos longues le même jour, jamais deux Shorts à la même heure 
 
 | Parcours | Contenu | Créneau prévu | État |
 |---|---|---|---|
-| Parcours actuariel (refonte manga) | séances A1 (intérêt et annuités, taux nominaux, perpétuités, prêts, obligations) puis la suite, refaites en manga | mercredis libres (30/12, 06/01, 13/01…), Shorts samedi et lundi après ceux d'Excel, ou autre jour fixe choisi par JG | fil dédié à ouvrir ; dates ajoutées ici à chaque livraison |
+| Parcours actuariel (refonte manga) | 21 vidéos des fondamentaux (A0 le métier, A1 mathématiques financières, A2 probabilités pour l'assurance, A2b statistique pour l'assurance), puis A3 et suivants ; plan : `docs/parcours/parcours-actuariel-manga.md` | **proposition** : vidéo longue le **vendredi** (FR 10 h, EN 16 h), 3 Shorts du **samedi au lundi à 12 h (FR) et 20 h (EN)** ; première date possible : ven. 08/01/2027 (vidéo 1 « Le métier d'actuaire : risque, contrat d'assurance et prime pure »), si JG la valide | fil « Refaire le Parcours Actuariat en manga » ; vidéo 1 en préparation ; dates ajoutées ici à chaque livraison |
 | Parcours probabilités | vidéo 1 | à fixer à la livraison (même logique : un jour fixe par parcours) | fil dédié à ouvrir |
 
 ## 5. Où sont les fiches
