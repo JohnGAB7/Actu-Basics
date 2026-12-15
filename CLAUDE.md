@@ -79,6 +79,8 @@ Calendrier global (DEC-081, JG, 15/12/2026) : toute date de publication tient co
 
 Refonte du Parcours actuariel et Parcours probabilités (DEC-082, JG, 15/12/2026) : les vidéos du Parcours actuariel sont refaites en manga comme les dernières vidéos du Parcours statistique et d'Excel, chaque refonte meilleure que la précédente ; une autre session commence la vidéo 1 du Parcours probabilités ; tout entre au calendrier global ; voix Qwen3 (FR) et Chatterbox (EN).
 
+Compte TikTok (DEC-083, JG, 15/12/2026) : un seul compte Actu-Basics à JG, une liste de lecture par parcours ; tous les Shorts y passent selon le calendrier global ; les originaux restent dans la bibliothèque et les dépôts.
+
 Rangement des livrables (DEC-075, JG, 14/12/2026) : un dossier par vidéo dans la bibliothèque (`actu-basics/parcours-statistique/video-0N-<titre>/`) avec vidéo FR/EN, sous-titres, miniatures, fiches-résumés, fiche de mise en ligne et `shorts/` ; un seul exemplaire de chaque fichier, rien de superflu ; index `LISEZMOI.md`.
 
 Publications (DEC-049) : les 25 vidéos courtes sont passées en privé le 12/12/2026. Le registre `contenus/registre-publications.yaml` dit ce qui est en ligne ; le tenir à jour avec les liens que JG donne.
