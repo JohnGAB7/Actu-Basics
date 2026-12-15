@@ -20,10 +20,12 @@ Jamais deux vidéos longues le même jour, jamais deux Shorts à la même heure 
 | Format | Plateformes | Remarques |
 |---|---|---|
 | Vidéo longue 16:9 | YouTube @actubasics (FR) et @actu-basics_en (EN) | Fiche de mise en ligne de la vidéo. |
-| | Page Facebook (quand JG l'aura créée) | Même jour, 2 h après YouTube ; FR puis EN, ou FR seul selon la page choisie. |
+| | Page Facebook « Actu-Basics » (existe, à réveiller : photo, couverture, bio du kit) | Même jour, 2 h après YouTube : FR puis EN. |
 | | LinkedIn (si JG ouvre le compte) | Surtout Excel (public professionnel) : publication avec le Short de la leçon 1 et le lien YouTube. |
-| Shorts 9:16 (DEC-071) | TikTok (un seul compte Actu-Basics de JG, une liste de lecture par parcours, DEC-083), YouTube Shorts, Reels Instagram et Reels Facebook (si les comptes existent) | Même fichier et même heure partout ; sans logo ni mention de YouTube. Vérifier la durée maximale de chaque plateforme au moment de publier (nos Shorts font moins de 3 min). |
+| Shorts 9:16 (DEC-071) | TikTok (un seul compte Actu-Basics de JG, une liste de lecture par parcours, DEC-083), YouTube Shorts, Reels Instagram (FR sur **actu_basics_fr**, EN sur **actu_basics_en**) et Reels de la page Facebook « Actu-Basics » | Même fichier et même heure partout ; sans logo ni mention de YouTube. Vérifier la durée maximale de chaque plateforme au moment de publier (nos Shorts font moins de 3 min). |
 | Fiche-résumé PDF | Site Actu-Basics (`docs/fiches/`) | En ligne avant la vidéo, lien dans la description. |
+
+Comptes connus (capture de JG, 15/12/2026) : YouTube @actubasics et @actu-basics_en ; page Facebook « Actu-Basics » ; Instagram actu_basics_fr et actu_basics_en ; TikTok : nom à confirmer. Les autres comptes Meta de JG ne servent pas à Actu-Basics.
 
 ## 3. Calendrier
 
