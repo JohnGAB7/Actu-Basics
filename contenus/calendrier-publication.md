@@ -2,7 +2,7 @@
 
 Tenu à jour par toutes les sessions (Claude, ChatGPT) : **DEC-081**. Avant de proposer une date, lire ce fichier ; après toute livraison, y ajouter sa vidéo et l'annoncer sur l'issue #88. La publication reste manuelle, par JG ; aucune vidéo ne part sans sa validation. Heures de Bruxelles.
 
-Dernière mise à jour : 15/12/2026, 19 h 15, créneau proposé pour le Parcours actuariel (fil « Refaire le Parcours Actuariat en manga ») ; avant : 18 h 40, JG : ne pas faire attendre les autres parcours (fil « Assembler la vidéo longue Excel Niveau 1 »).
+Dernière mise à jour : 15/12/2026, 20 h, lignes de la vidéo 1 et emplacement des fiches du Parcours statistique corrigés (fil « Concevoir les leçons ») ; avant : 19 h 15, créneau proposé pour le Parcours actuariel (fil « Refaire le Parcours Actuariat en manga ») ; avant : 18 h 40, JG : ne pas faire attendre les autres parcours (fil « Assembler la vidéo longue Excel Niveau 1 »).
 
 ## 1. Règles de rythme (DEC-072, complétées par DEC-081)
 
@@ -31,8 +31,8 @@ Comptes connus (capture de JG, 15/12/2026) : YouTube @actubasics et @actu-basics
 
 | Date | Jour | Vidéo (titre) | Format | Plateformes | État |
 |---|---|---|---|---|---|
-| 14/12/2026 | dim. | Parcours statistique 1 « Décrire une étude » | longue | YouTube FR + EN | **publiée** |
-| 15 → 18/12 | mar.–ven. | Shorts de la vidéo 1 (4) | Shorts | TikTok, YT Shorts | à confirmer par JG (faits par le fil « Concevoir les leçons ») |
+| 14/12/2026 | lun. | Parcours statistique 1 « Décrire une étude » | longue | YouTube FR + EN | **publiée** (FR et EN, liens dans le registre) |
+| 14 → 17/12 | lun.–jeu. | Shorts de la vidéo 1 (4), dans l'ordre 1, 2, 3, 4 (JG a commencé le lundi 14/12, avant l'entrée en vigueur du rythme) : Short 2 le 15/12, 3 le 16/12, 4 le 17/12 à 18 h (FR) et minuit (EN) | Shorts | TikTok, YT Shorts, Reels | en cours de publication par JG (liens à recevoir) |
 | 20/12 | dim. | Parcours statistique 2 « D'où viennent les données : sources, échantillons et biais de sélection » | longue | YouTube, Facebook | livrée, attend validation JG |
 | 22 → 25/12 | mar.–ven. | Shorts de la vidéo 2 (4) | Shorts | TikTok, YT Shorts, Reels | livrés (deux jeux : JG choisit) |
 | **23/12** | **mer.** | **Excel, les fondations (cours complet du Niveau 1)**, FR 21 min 53, EN 18 min 35 | longue | YouTube, Facebook, LinkedIn | livrée, attend validation JG ; **date proposée** (le 16/12 reste possible si JG valide ce soir) |
@@ -62,7 +62,7 @@ Comptes connus (capture de JG, 15/12/2026) : YouTube @actubasics et @actu-basics
 | Parcours probabilités (DEC-084 : reprend les vidéos 17 à 30 du plan statistique, jusqu'à l'examen P) | vidéo 1 « Expérience aléatoire, univers, événements et définition d'une probabilité » | **proposition** : le samedi (FR 10 h, EN 16 h), dès le **samedi 02/01/2027** si JG valide la vidéo ; ses Shorts du mardi au vendredi à 13 h (FR) et 21 h (EN), pour ne pas croiser ceux du Parcours statistique (18 h, minuit) | fil « Produire la vidéo 1 du Parcours Probabilités » : rendu en cours, attend validation JG |
 
 ## 5. Où sont les fiches
-- Parcours statistique : `mise-en-ligne/parcours-statistique-0N-*.md` dans la bibliothèque du projet (et dossiers DEC-075).
+- Parcours statistique (DEC-075) : un dossier par vidéo dans la bibliothèque du fil « Concevoir les leçons », `actu-basics/parcours-statistique/video-0N-<titre>/` (vidéos FR/EN, sous-titres, miniatures, fiches-résumés, `mise-en-ligne*.md`, `shorts/` avec `LEGENDES-TIKTOK.md`), index `actu-basics/parcours-statistique/LISEZMOI.md`. Fiches de mise en ligne des vidéos 4 à 6 : encore à verser (fil qui les a produites). Liste de lecture TikTok : « Parcours statistique » (DEC-083).
 - Excel : `actu-basics-excel/niveau-1-cours-complet/fiche-mise-en-ligne.md` et `shorts/shorts-fr.md`, `shorts-en.md`.
 - Facebook : `actu-basics/facebook/kit-page-facebook.md`.
 - Liens après publication : `contenus/registre-publications.yaml`.
