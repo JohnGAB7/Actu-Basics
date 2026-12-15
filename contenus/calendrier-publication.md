@@ -2,7 +2,7 @@
 
 Tenu à jour par toutes les sessions (Claude, ChatGPT) : **DEC-081**. Avant de proposer une date, lire ce fichier ; après toute livraison, y ajouter sa vidéo et l'annoncer sur l'issue #88. La publication reste manuelle, par JG ; aucune vidéo ne part sans sa validation. Heures de Bruxelles.
 
-Dernière mise à jour : 15/12/2026, 20 h, lignes de la vidéo 1 et emplacement des fiches du Parcours statistique corrigés (fil « Concevoir les leçons ») ; avant : 19 h 15, créneau proposé pour le Parcours actuariel (fil « Refaire le Parcours Actuariat en manga ») ; avant : 18 h 40, JG : ne pas faire attendre les autres parcours (fil « Assembler la vidéo longue Excel Niveau 1 »).
+Dernière mise à jour : 15/12/2026, 23 h 30, vidéo 1 du Parcours actuariel livrée et proposée le vendredi 08/01 (fil « Refaire le Parcours Actuariat en manga »).
 
 ## 1. Règles de rythme (DEC-072, complétées par DEC-081)
 
@@ -41,6 +41,8 @@ Comptes connus (capture de JG, 15/12/2026) : YouTube @actubasics et @actu-basics
 | 29/12 → 01/01 | mar.–ven. | Shorts de la vidéo 3 (4) | Shorts | idem | livrés |
 | 03/01/2027 | dim. | Parcours statistique 4 « Outils de calcul 1 » | longue | YouTube, Facebook | livrée (avec et sans plan d'ouverture), attend validation JG |
 | 05 → 08/01 | mar.–ven. | Shorts de la vidéo 4 (4) | Shorts | idem | livrés |
+| 08/01 | ven. | Parcours actuariel 1 « Le métier d'actuaire : risque, contrat d'assurance et prime pure », FR 15 min 31, EN 16 min 45 | longue | YouTube, Facebook | livrée le 15/12, attend validation JG ; **date proposée** (créneau du vendredi, DEC-082) ; fiche : `actu-basics/parcours-actuariel/video-01-metier-contrat-prime-pure/` |
+| 09 → 11/01 | sam.–lun. | Shorts de la vidéo actuarielle 1 (3), FR 12 h, EN 20 h | Shorts | TikTok (liste « Parcours actuariel »), YT Shorts, Reels | livrés, attendent validation JG |
 | 10/01 | dim. | Parcours statistique 5 « Pourcentages, graphiques et premières probabilités » | longue | YouTube, Facebook | livrée, attend validation JG |
 | 12 → 15/01 | mar.–ven. | Shorts de la vidéo 5 (4) | Shorts | idem | livrés |
 | 17/01 | dim. | Parcours statistique 6 « Tableaux de fréquences, histogrammes et forme d'une distribution » | longue | YouTube, Facebook | livrée, attend validation JG |
