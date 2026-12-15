@@ -1,0 +1,59 @@
+# Calendrier de publication ACTU-BASICS, toutes vidéos et toutes plateformes
+
+Tenu à jour par toutes les sessions (Claude, ChatGPT) : **DEC-081**. Avant de proposer une date, lire ce fichier ; après toute livraison, y ajouter sa vidéo et l'annoncer sur l'issue #88. La publication reste manuelle, par JG ; aucune vidéo ne part sans sa validation. Heures de Bruxelles.
+
+Dernière mise à jour : 15/12/2026, 18 h 45 (fil « Assembler la vidéo longue Excel Niveau 1 »).
+
+## 1. Règles de rythme (DEC-072, complétées par DEC-081)
+
+| Créneau | Contenu | FR | EN |
+|---|---|---|---|
+| Dimanche | Vidéo longue du Parcours statistique | 10 h | 16 h |
+| Mardi → vendredi | Ses 4 Shorts, dans l'ordre | 18 h | minuit |
+| Mercredi | Vidéo longue hors parcours (Excel, épisodes) : au plus une toutes les deux semaines | 10 h | 16 h |
+| Samedi et lundi | Shorts hors parcours (Excel…), dans l'ordre | 18 h | minuit |
+
+Jamais deux vidéos longues le même jour, jamais deux Shorts à la même heure sur un même compte.
+
+## 2. Plateformes (même fichier, même jour)
+
+| Format | Plateformes | Remarques |
+|---|---|---|
+| Vidéo longue 16:9 | YouTube @actubasics (FR) et @actu-basics_en (EN) | Fiche de mise en ligne de la vidéo. |
+| | Page Facebook (quand JG l'aura créée) | Même jour, 2 h après YouTube ; FR puis EN, ou FR seul selon la page choisie. |
+| | LinkedIn (si JG ouvre le compte) | Surtout Excel (public professionnel) : publication avec le Short de la leçon 1 et le lien YouTube. |
+| Shorts 9:16 (DEC-071) | TikTok, YouTube Shorts, Reels Instagram et Reels Facebook (si les comptes existent) | Même fichier et même heure partout ; sans logo ni mention de YouTube. Vérifier la durée maximale de chaque plateforme au moment de publier (nos Shorts font moins de 3 min). |
+| Fiche-résumé PDF | Site Actu-Basics (`docs/fiches/`) | En ligne avant la vidéo, lien dans la description. |
+
+## 3. Calendrier
+
+| Date | Jour | Vidéo (titre) | Format | Plateformes | État |
+|---|---|---|---|---|---|
+| 14/12/2026 | dim. | Parcours statistique 1 « Décrire une étude » | longue | YouTube FR + EN | **publiée** |
+| 15 → 18/12 | mar.–ven. | Shorts de la vidéo 1 (4) | Shorts | TikTok, YT Shorts | à confirmer par JG (faits par le fil « Concevoir les leçons ») |
+| 20/12 | dim. | Parcours statistique 2 « D'où viennent les données : sources, échantillons et biais de sélection » | longue | YouTube, Facebook | livrée, attend validation JG |
+| 22 → 25/12 | mar.–ven. | Shorts de la vidéo 2 (4) | Shorts | TikTok, YT Shorts, Reels | livrés (deux jeux : JG choisit) |
+| 27/12 | dim. | Parcours statistique 3 « Observer ou expérimenter, mesurer juste et repérer les erreurs de données » | longue | YouTube, Facebook | livrée, attend validation JG |
+| 29/12 → 01/01 | mar.–ven. | Shorts de la vidéo 3 (4) | Shorts | idem | livrés |
+| 03/01/2027 | dim. | Parcours statistique 4 « Outils de calcul 1 » | longue | YouTube, Facebook | livrée (avec et sans plan d'ouverture), attend validation JG |
+| 05 → 08/01 | mar.–ven. | Shorts de la vidéo 4 (4) | Shorts | idem | livrés |
+| **06/01** | **mer.** | **Excel, les fondations (cours complet du Niveau 1)**, FR 21 min 53, EN 18 min 35 | longue | YouTube, Facebook, LinkedIn | livrée, attend validation JG ; **date proposée** (rentrée de janvier, bonnes résolutions) |
+| 09/01 → 13/02 | sam. et lun. | 11 Shorts Excel (7 leçons puis 4 exercices) : 09, 11, 16, 18, 23, 25, 30/01, 01, 06, 08, 13/02 | Shorts | TikTok, YT Shorts, Reels | livrés |
+| 10/01 | dim. | Parcours statistique 5 « Pourcentages, graphiques et premières probabilités » | longue | YouTube, Facebook | livrée, attend validation JG |
+| 12 → 15/01 | mar.–ven. | Shorts de la vidéo 5 (4) | Shorts | idem | livrés |
+| 17/01 | dim. | Parcours statistique 6 « Tableaux de fréquences, histogrammes et forme d'une distribution » | longue | YouTube, Facebook | livrée, attend validation JG |
+| 19 → 22/01 | mar.–ven. | Shorts de la vidéo 6 (4) | Shorts | idem | livrés |
+| 24/01 | dim. | Parcours statistique 7 | longue | | pas encore produite |
+
+## 4. Prêtes mais sans date (décision de JG)
+
+| Vidéo | Où | Pourquoi pas de date |
+|---|---|---|
+| « Probabilités totales et formule de Bayes » (manga) | bibliothèque `actu-basics/parcours-actuariel/bayes-manga/` | à refaire avec salutations et page « À suivre » avant publication |
+| « Pourquoi un échantillon peut mentir », « Les pièges de l'intuition (1) » (ancien format) | bibliothèque `actu-basics/ep-s1b/`, `actu-basics/ep-q3/` | en pause (JG, 13/12) ; créneau du mercredi possible si JG les veut |
+
+## 5. Où sont les fiches
+- Parcours statistique : `mise-en-ligne/parcours-statistique-0N-*.md` dans la bibliothèque du projet (et dossiers DEC-075).
+- Excel : `actu-basics-excel/niveau-1-cours-complet/fiche-mise-en-ligne.md` et `shorts/shorts-fr.md`, `shorts-en.md`.
+- Facebook : `actu-basics/facebook/kit-page-facebook.md`.
+- Liens après publication : `contenus/registre-publications.yaml`.
