@@ -1,0 +1,655 @@
+# Parcours probabilités, vidéo 1 (DEC-082) : « Expérience aléatoire, univers, événements et définition d'une
+# probabilité ». BROUILLON, non validé par JG. Écrite le 15/12/2026 par le fil « Produire la vidéo 1 du Parcours
+# Probabilités », réservée dans TRAVAUX_EN_COURS.md et sur l'issue #88.
+# Compétences : S4.01 (qu'est-ce qu'une probabilité), une partie de S4.02 (la fréquence se stabilise, en simulation)
+# et le langage des événements de S4.05 (contraire, intersection, union, incompatibles), plus la définition formelle
+# d'une loi de probabilité sur un univers fini et l'équiprobabilité (niveau bac, première marche vers l'examen P de
+# la Society of Actuaries). Prérequis : fractions et pourcentages (Parcours statistique, vidéos 4 et 5).
+# Format étudiant : 3 chapitres (définition formelle puis explication simple, démonstrations, exemples résolus,
+# erreurs fréquentes, exercices gradués jusqu'au type examen), résumé, question au public, appel à l'action au
+# tutoiement, salutations et « À suivre » (DEC-057), accroche d'examen dès l'ouverture (DEC-067).
+# Exemples neufs (DEC-054). Actu-Basics Assurance / Insurance : entreprise fictive, annoncée comme telle.
+# Images : toutes dans la banque (DEC-055) : décors terrain-foot, salle-de-classe, marche, bibliotheque ; objets
+# pieces, gobelet-des, parapluie, smartphone, roue, sac-billes. Sons ElevenLabs (DEC-065) : stade, piece, des.
+# Animations vectorielles nouvelles (DEC-059/061/062) : evenements, frequence, deux_des.
+id: 2026-12-manga-proba-01-univers-evenements-probabilite
+type_fiche: manga
+langues: [fr, en]
+competence:
+  fr: "Décrire l'univers d'une expérience aléatoire, écrire des événements et leurs combinaisons (contraire, intersection, union), définir une loi de probabilité sur un univers fini et calculer une probabilité, en particulier dans le cas équiprobable"
+  en: "Describe the sample space of a random experiment, write events and their combinations (complement, intersection, union), define a probability distribution on a finite sample space and compute a probability, in particular in the equally likely case"
+validation:
+  statut: brouillon
+
+editions:
+  fr:
+    titre: "Expérience aléatoire, univers, événements et définition d'une probabilité | Parcours probabilités 1"
+    miniature: "1 CHANCE SUR 6"
+    description: >-
+      Premier épisode du Parcours probabilités, du niveau bac jusqu'aux examens d'actuariat. Sur le terrain de foot,
+      l'arbitre lance une pièce : personne ne sait ce qui va sortir, et pourtant chacun dit « une chance sur deux ».
+      Tu apprends le langage précis du hasard : expérience aléatoire, issues et univers ; événements, contraire,
+      intersection et union ; la définition formelle d'une loi de probabilité et ses conséquences démontrées ; les
+      trois lectures d'une probabilité (symétrie, fréquence, confiance), avec une simulation de mille lancers ; enfin
+      l'équiprobabilité et la formule des cas favorables sur les cas possibles, avec les 36 issues de deux dés.
+      Définitions formelles, démonstrations, exemples résolus pas à pas, animations, erreurs fréquentes et exercices
+      corrigés jusqu'au type examen. Actu-Basics Assurance est une entreprise fictive.
+    hashtags: ["#probabilites", "#maths", "#bac", "#actuariat", "#manga"]
+  en:
+    titre: "Random experiments, sample spaces, events and the definition of probability | Probability path 1"
+    miniature: "1 IN 6 CHANCE"
+    description: >-
+      First episode of the Probability path, from high school to actuarial exams. On the football pitch, the referee
+      tosses a coin: nobody knows what will come up, and yet everyone says "a one in two chance". You learn the
+      precise language of chance: random experiments, outcomes and sample spaces; events, complement, intersection
+      and union; the formal definition of a probability distribution and its proven consequences; the three readings
+      of a probability (symmetry, frequency, degree of belief), with a simulation of a thousand tosses; and finally
+      equally likely outcomes and the favourable-over-possible formula, with the 36 outcomes of two dice. Formal
+      definitions, proofs, worked examples step by step, animations, common mistakes and solved exercises up to exam
+      level. Actu-Basics Insurance is a fictional company.
+    hashtags: ["#probability", "#math", "#SOAExamP", "#actuarial", "#manga"]
+
+pages:
+  # ------------------------------------------------------------------ ouverture
+  - type: scene
+    decor: terrain-foot
+    decor_trace: true
+    ambiance: stade
+    bruitages: [{nom: jingle, a: [-1, 0.0], volume: 2.5}, {nom: piece, a: [1, 0.45], volume: 1.6}]
+    pause_debut: 3.0
+    opacite_decor: 0.65
+    profondeur: 30
+    objets: [{nom: pieces, x: 960, y: 540, hauteur: 230, anim: trace, a: [1, 0.2]}]
+    persos: [{nom: lina-salue, x: 330, hauteur: 560}, {nom: marvette-presente, x: 1600, hauteur: 560, a: [1, 0.0]}]
+    bulles:
+      - {texte: {fr: "Pile ou face ?", en: "Heads or tails?"}, x: 1300, y: 230, largeur: 360, a: [1, 0.6], queue: [0.8, 1.2]}
+    cartouche: {texte: {fr: "Deux dés équilibrés : P(la somme vaut 7) = ?", en: "Two fair dice: P(the sum is 7) = ?"}, a: [3, 0.3]}
+    voix:
+      fr: ["Bonjour et bienvenue dans le Parcours probabilités d'Actu-Basics ! Voici la toute première vidéo de ce nouveau parcours.",
+           "Sur le terrain du quartier, l'arbitre lance une pièce pour savoir quelle équipe donnera le coup d'envoi. Pile ou face, personne ne peut prévoir le résultat.",
+           "Pourtant, tout le monde dit que chaque équipe a une chance sur deux. D'où vient ce nombre, et que veut-il dire exactement ?",
+           "Dans cette vidéo, on apprend le langage précis du hasard. À la fin, tu sauras résoudre cette question d'examen. On lance deux dés équilibrés, quelle est la probabilité que la somme fasse sept ?"]
+      en: ["Hello and welcome to the Actu-Basics Probability path! This is the very first video of this new path.",
+           "On the neighbourhood pitch, the referee tosses a coin to decide which team will kick off. Heads or tails, nobody can predict the result.",
+           "And yet everyone says that each team has a one in two chance. Where does this number come from, and what exactly does it mean?",
+           "In this video, we learn the precise language of chance. By the end, you will solve this exam question. We roll two fair dice, what is the probability that the sum is seven?"]
+
+  - type: scene
+    decor: salle-de-classe
+    opacite_decor: 0.35
+    persos: [{nom: cubo-face, x: 960, hauteur: 520, parle: true}]
+    bulles: [{texte: {fr: "Prérequis : fractions et pourcentages !", en: "Prerequisite: fractions and percentages!"}, x: 960, y: 230, largeur: 620, a: [0, 0.2]}]
+    voix:
+      fr: ["Ce parcours part du niveau du baccalauréat. Tu as seulement besoin des fractions et des pourcentages, vus dans les vidéos quatre et cinq du Parcours statistique."]
+      en: ["This path starts at high school level. You only need fractions and percentages, covered in videos four and five of the Statistics path."]
+
+  - type: scene
+    titre: {fr: "AU PROGRAMME", en: "WHAT YOU WILL LEARN"}
+    x_liste: 880
+    liste:
+      - {texte: {fr: "Expérience aléatoire, univers et événements", en: "Random experiments, sample spaces and events"}, a: [1, 0.0]}
+      - {texte: {fr: "Définir une probabilité", en: "Defining a probability"}, a: [2, 0.0]}
+      - {texte: {fr: "Issues équiprobables : cas favorables sur cas possibles", en: "Equally likely outcomes: favourable over possible"}, a: [3, 0.0]}
+    persos: [{nom: cubo-tableau, x: 370, hauteur: 340}]
+    voix:
+      fr: ["Voici les trois chapitres de cet épisode.",
+           "Un, décrire une expérience aléatoire, son univers et ses événements.",
+           "Deux, définir ce qu'est une probabilité, et comprendre ce qu'elle veut dire.",
+           "Trois, calculer une probabilité quand toutes les issues ont la même chance."]
+      en: ["Here are the three chapters of this episode.",
+           "One, describe a random experiment, its sample space and its events.",
+           "Two, define what a probability is, and understand what it means.",
+           "Three, compute a probability when all the outcomes have the same chance."]
+
+  # ------------------------------------------------------------------ chapitre 1 · univers et événements
+  - type: scene
+    titre: {fr: "CHAPITRE 1", en: "CHAPTER 1"}
+    sous_titre: {fr: "univers et événements", en: "sample spaces and events"}
+    decor: salle-de-classe
+    decor_trace: true
+    ambiance: salle-de-classe
+    profondeur: 24
+    bruitages: [{nom: des, a: [0, 0.55], volume: 1.4}]
+    objets: [{nom: gobelet-des, x: 1000, y: 580, hauteur: 260, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: lina-lance, x: 330, hauteur: 520}]
+    bulles: [{texte: {fr: "Qu'est-ce qui peut sortir ?", en: "What can come up?"}, x: 1320, y: 340, largeur: 440, a: [0, 0.7]}]
+    voix:
+      fr: ["Chapitre un. Lina lance un dé. Avant de calculer la moindre probabilité, il faut savoir décrire précisément tout ce qui peut arriver.",
+           "Pour cela, les mathématiciens utilisent trois mots, expérience aléatoire, issue et univers."]
+      en: ["Chapter one. Lina rolls a die. Before computing any probability, we must be able to describe precisely everything that can happen.",
+           "For this, mathematicians use three words, random experiment, outcome and sample space."]
+
+  - type: definition
+    style: tableau
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "expérience aléatoire, issue, univers", en: "random experiment, outcome, sample space"}
+    hypotheses:
+      fr: "Expérience aléatoire : on connaît tous les résultats possibles, pas celui qui sortira.\nChaque résultat possible est une issue. L'ensemble des issues est l'univers, noté oméga."
+      en: "Random experiment: we know all the possible results, not the one that will occur.\nEach possible result is an outcome. The set of outcomes is the sample space, Omega."
+    formule: '\Omega=\{\omega_1,\ \omega_2,\ \ldots,\ \omega_n\}'
+    lecture: {fr: "Un dé : six issues, de 1 à 6", en: "A die: six outcomes, from 1 to 6"}
+    voix:
+      fr: ["Définition. Une expérience aléatoire est une expérience dont on connaît tous les résultats possibles, sans pouvoir prévoir lequel va se produire. Chaque résultat possible s'appelle une issue.",
+           "L'ensemble de toutes les issues s'appelle l'univers, noté oméga. Autrement dit, l'univers est la liste complète de tout ce qui peut arriver. Pour un dé, il contient six issues, de un à six."]
+      en: ["Definition. A random experiment is an experiment whose possible results are all known, but we cannot predict which one will occur. Each possible result is called an outcome.",
+           "The set of all outcomes is called the sample space, written Omega. In other words, the sample space is the complete list of everything that can happen. For a die, it contains six outcomes, from one to six."]
+
+  - type: tableau
+    titre: {fr: "EXEMPLE 1.1", en: "EXAMPLE 1.1"}
+    sous_titre: {fr: "trois univers", en: "three sample spaces"}
+    colonnes: [{fr: "Expérience", en: "Experiment"}, {fr: "Univers", en: "Sample space"}, {fr: "Issues", en: "Outcomes"}]
+    lignes:
+      - [{fr: "Lancer une pièce", en: "Toss a coin"}, {fr: "{P ; F}", en: "{H, T}"}, "2"]
+      - [{fr: "Lancer un dé", en: "Roll a die"}, {fr: "{1 ; 2 ; 3 ; 4 ; 5 ; 6}", en: "{1, 2, 3, 4, 5, 6}"}, "6"]
+      - [{fr: "Lancer deux pièces", en: "Toss two coins"}, {fr: "{PP ; PF ; FP ; FF}", en: "{HH, HT, TH, TT}"}, "4"]
+    a_lignes: {0: [0, 0.4], 1: [0, 0.6], 2: [0, 0.8]}
+    reponses: [1, 2]
+    a_reponses: {0: [1, 0.1], 1: [1, 0.25], 2: [1, 0.6]}
+    surligne: [{ligne: 2, colonne: 1, a: [2, 0.2], etiquette: {fr: "PF et FP : deux issues", en: "HT and TH: two outcomes"}}]
+    perso: cubo-montre
+    voix:
+      fr: ["Exemple résolu. Décrivons l'univers de trois expériences. On lance une pièce, on lance un dé, puis on lance deux pièces, l'une après l'autre.",
+           "Pour une pièce, deux issues, pile ou face. Pour un dé, six issues. Pour deux pièces, on note le résultat de chacune. Pile pile, pile face, face pile et face face, soit quatre issues.",
+           "Attention, pile face et face pile sont deux issues différentes. Dans l'une, la première pièce donne pile, et dans l'autre, elle donne face."]
+      en: ["Worked example. Let us describe the sample space of three experiments. We toss a coin, we roll a die, then we toss two coins, one after the other.",
+           "For a coin, two outcomes, heads or tails. For a die, six outcomes. For two coins, we record the result of each one. Heads heads, heads tails, tails heads and tails tails, which makes four outcomes.",
+           "Careful, heads tails and tails heads are two different outcomes. In one, the first coin shows heads, and in the other, it shows tails."]
+
+  - type: definition
+    style: tableau
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "événements", en: "events"}
+    hypotheses:
+      fr: "Un événement est une partie de l'univers. Il est réalisé si l'issue obtenue en fait partie.\nL'univers entier est l'événement certain, l'ensemble vide l'événement impossible."
+      en: "An event is a subset of the sample space. It occurs if the outcome obtained belongs to it.\nThe whole sample space is the sure event, the empty set the impossible event."
+    formule: {fr: '\overline{A}\ (\text{pas }A)\qquad A\cap B\ (A\ \text{et}\ B)\qquad A\cup B\ (A\ \text{ou}\ B)', en: '\overline{A}\ (\text{not }A)\qquad A\cap B\ (A\ \text{and}\ B)\qquad A\cup B\ (A\ \text{or}\ B)'}
+    lecture: {fr: "Incompatibles : A et B ne peuvent pas se produire ensemble", en: "Disjoint: A and B cannot occur together"}
+    voix:
+      fr: ["Définition. Un événement est une partie de l'univers, c'est-à-dire un ensemble d'issues. Il est réalisé si l'issue obtenue lui appartient. L'univers tout entier est l'événement certain, et l'ensemble vide est l'événement impossible.",
+           "Avec deux événements A et B, on en fabrique d'autres. Le contraire de A, noté A barre, contient les issues qui ne sont pas dans A. A inter B, c'est A et B à la fois. A union B, c'est A ou B, l'un, l'autre, ou les deux. Enfin, si A et B n'ont aucune issue commune, on dit qu'ils sont incompatibles."]
+      en: ["Definition. An event is a subset of the sample space, that is, a set of outcomes. It occurs if the outcome obtained belongs to it. The whole sample space is the sure event, and the empty set is the impossible event.",
+           "With two events A and B, we build others. The complement of A, written A bar, contains the outcomes that are not in A. A intersection B means A and B at the same time. A union B means A or B, one, the other, or both. Finally, if A and B have no outcome in common, we say they are disjoint."]
+
+  - type: vecto
+    titre: {fr: "EXEMPLE 1.2", en: "EXAMPLE 1.2"}
+    sous_titre: {fr: "les événements d'un dé", en: "the events of a die"}
+    animation: evenements
+    donnees:
+      issues: [1, 2, 3, 4, 5, 6]
+      A: [2, 4, 6]
+      B: [4, 5, 6]
+      nom_A: {fr: "« nombre pair »", en: "\"even number\""}
+      nom_B: {fr: "« au moins 4 »", en: "\"at least 4\""}
+      operations: [contraire_A, inter, union]
+    etapes: [[0, 0.0], [1, 0.0], [1, 0.5], [2, 0.0], [2, 0.5], [3, 0.0]]
+    perso: cubo-montre
+    bulle: {fr: "Une issue, une seule fois !", en: "Each outcome only once!"}
+    a_bulle: [3, 0.6]
+    voix:
+      fr: ["Exemple résolu. On lance un dé. L'univers contient six issues, de un à six.",
+           "Soit A l'événement obtenir un nombre pair. A contient deux, quatre et six. Soit B l'événement obtenir au moins quatre. B contient quatre, cinq et six.",
+           "Le contraire de A contient les nombres impairs, un, trois et cinq. A inter B garde les issues communes à A et à B, quatre et six.",
+           "Enfin, A union B rassemble les issues de A et celles de B, en écrivant chacune une seule fois. Deux, quatre, cinq et six."]
+      en: ["Worked example. We roll a die. The sample space contains six outcomes, from one to six.",
+           "Let A be the event rolling an even number. A contains two, four and six. Let B be the event rolling at least four. B contains four, five and six.",
+           "The complement of A contains the odd numbers, one, three and five. A intersection B keeps the outcomes shared by A and B, four and six.",
+           "Finally, A union B gathers the outcomes of A and those of B, writing each one only once. Two, four, five and six."]
+
+  - type: erreur
+    titre: {fr: "ERREUR FRÉQUENTE", en: "COMMON MISTAKE"}
+    bulle: {fr: "1 et 6 : contraires ?", en: "1 and 6: complements?"}
+    faux: {fr: '\{1\}\ \text{et}\ \{6\}\ \text{contraires}', en: '\{1\}\ \text{and}\ \{6\}\ \text{complements}'}
+    explication: {fr: '\text{le contraire de }\{1\}\text{ est }\{2,3,4,5,6\}', en: '\text{the complement of }\{1\}\text{ is }\{2,3,4,5,6\}'}
+    cartouche: {fr: "Contraires : incompatibles, et à eux deux ils couvrent tout l'univers.", en: "Complements: disjoint, and together they cover the whole sample space."}
+    correction: {fr: '\{1\}\cap\{6\}=\emptyset\ :\ \text{incompatibles, pas contraires}', en: '\{1\}\cap\{6\}=\emptyset:\ \text{disjoint, not complements}'}
+    voix:
+      fr: ["Erreur fréquente, confondre incompatibles et contraires. Obtenir un et obtenir six ne peuvent pas arriver en même temps. Beaucoup en concluent que ce sont deux événements contraires.",
+           "C'est faux. Le contraire de obtenir un, c'est obtenir deux, trois, quatre, cinq ou six. Deux événements contraires sont incompatibles, et en plus, à eux deux, ils couvrent tout l'univers."]
+      en: ["A common mistake is confusing disjoint and complementary events. Rolling a one and rolling a six cannot happen at the same time. Many people conclude that they are complementary events.",
+           "That is wrong. The complement of rolling a one is rolling a two, three, four, five or six. Two complementary events are disjoint, and on top of that, together they cover the whole sample space."]
+
+  - type: exercice
+    sous_titre: {fr: "exercice 1.1 · application", en: "exercise 1.1 · direct application"}
+    pause: 6
+    enonce:
+      fr: "Roue de 8 secteurs. A : « pair », B : « multiple de 3 ».\nÉcris l'univers, A, B, « pas A », « A et B », « A ou B »."
+      en: "Wheel with 8 sectors (1 to 8). A: \"even\", B: \"multiple of 3\".\nWrite the sample space, A, B, \"not A\", \"A and B\", \"A or B\"."
+    taille: 62
+    lignes:
+      - {tex: '\Omega=\{1,2,\ldots,8\}\quad A=\{2,4,6,8\}\quad B=\{3,6\}', a: [1, 0.3]}
+      - {largeur: 820, tex: '\overline{A}=\{1,3,5,7\}', a: [2, 0.3]}
+    resultat: {tex: 'A\cap B=\{6\}\qquad A\cup B=\{2,3,4,6,8\}'}
+    voix:
+      fr: ["À toi ! Une roue de loterie a huit secteurs, numérotés de un à huit. A est l'événement obtenir un nombre pair, et B l'événement obtenir un multiple de trois. Écris l'univers, A et B, puis le contraire de A, A inter B et A union B. Mets la vidéo sur pause.",
+           "L'univers contient les huit issues, de un à huit. A contient deux, quatre, six et huit, et B contient trois et six.",
+           "Le contraire de A contient les nombres impairs, un, trois, cinq et sept.",
+           "A inter B ne contient que six, le seul nombre pair qui est aussi multiple de trois. A union B contient deux, trois, quatre, six et huit."]
+      en: ["Your turn! A lottery wheel has eight sectors, numbered from one to eight. A is the event getting an even number, and B the event getting a multiple of three. Write the sample space, A and B, then the complement of A, A intersection B and A union B. Pause the video.",
+           "The sample space contains the eight outcomes, from one to eight. A contains two, four, six and eight, and B contains three and six.",
+           "The complement of A contains the odd numbers, one, three, five and seven.",
+           "A intersection B only contains six, the only even number that is also a multiple of three. A union B contains two, three, four, six and eight."]
+
+  - type: exercice
+    sous_titre: {fr: "exercice 1.2 · type examen", en: "exercise 1.2 · exam style"}
+    pause: 8
+    enonce:
+      fr: "Deux pièces. A : « au moins un pile », B : « pareilles ».\n(a) A, B, « pas A » ? (b) A et B incompatibles ?"
+      en: "Two coins. A: \"at least one head\", B: \"the same\".\n(a) A, B, \"not A\"? (b) Are A and B disjoint?"
+    taille: 62
+    lignes:
+      - {tex: {fr: '(a)\ A=\{\mathrm{PP},\mathrm{PF},\mathrm{FP}\}\quad B=\{\mathrm{PP},\mathrm{FF}\}', en: '(a)\ A=\{\mathrm{HH},\mathrm{HT},\mathrm{TH}\}\quad B=\{\mathrm{HH},\mathrm{TT}\}'}, a: [1, 0.3]}
+      - {largeur: 820, tex: {fr: '\overline{A}=\{\mathrm{FF}\}', en: '\overline{A}=\{\mathrm{TT}\}'}, a: [2, 0.3]}
+    resultat: {tex: {fr: '(b)\ A\cap B=\{\mathrm{PP}\}\neq\emptyset\ :\ \text{non}', en: '(b)\ A\cap B=\{\mathrm{HH}\}\neq\emptyset:\ \text{no}'}}
+    voix:
+      fr: ["Exercice de type examen. On lance deux pièces. A est l'événement obtenir au moins un pile, et B l'événement les deux pièces tombent du même côté. Écris A, B et le contraire de A, puis dis si A et B sont incompatibles. Mets la vidéo sur pause.",
+           "L'univers contient pile pile, pile face, face pile et face face. Au moins un pile, c'est pile pile, pile face et face pile. Les deux pièces pareilles, c'est pile pile et face face.",
+           "Le contraire de au moins un pile, c'est aucun pile, donc face face, une seule issue.",
+           "A inter B contient pile pile, qui n'est pas vide. A et B peuvent donc se produire ensemble. Ils ne sont pas incompatibles."]
+      en: ["Exam-style exercise. Two coins are tossed. A is the event getting at least one head, and B the event both coins land the same way. Write A, B and the complement of A, then say whether A and B are disjoint. Pause the video.",
+           "The sample space contains heads heads, heads tails, tails heads and tails tails. At least one head means heads heads, heads tails and tails heads. Both coins the same means heads heads and tails tails.",
+           "The complement of at least one head is no head at all, so tails tails, a single outcome.",
+           "A intersection B contains heads heads, which is not empty. So A and B can occur together. They are not disjoint."]
+
+  # ------------------------------------------------------------------ chapitre 2 · définir une probabilité
+  - type: scene
+    titre: {fr: "CHAPITRE 2", en: "CHAPTER 2"}
+    sous_titre: {fr: "définir une probabilité", en: "defining a probability"}
+    decor: marche
+    decor_trace: true
+    ambiance: marche
+    profondeur: 24
+    objets: [{nom: smartphone, x: 1000, y: 600, hauteur: 240, anim: trace, a: [0, 0.3]}, {nom: parapluie, x: 1250, y: 640, hauteur: 300, anim: trace, a: [1, 0.1]}]
+    persos: [{nom: marvette-reflechie, x: 330, hauteur: 540}]
+    bulles: [{texte: {fr: "70 % de pluie… ça veut dire quoi ?", en: "70% chance of rain… what does it mean?"}, x: 1350, y: 250, largeur: 460, a: [0, 0.7]}]
+    voix:
+      fr: ["Chapitre deux. Au marché, Marvette lit la météo sur son téléphone. Soixante-dix pour cent de chances de pluie cet après-midi.",
+           "Faut-il prendre le parapluie ? Et surtout, que veut dire ce nombre ? Pour le savoir, il faut d'abord définir précisément ce qu'est une probabilité."]
+      en: ["Chapter two. At the market, Marvette checks the weather on her phone. A seventy percent chance of rain this afternoon.",
+           "Should she take her umbrella? And above all, what does this number mean? To find out, we must first define precisely what a probability is."]
+
+  - type: definition
+    style: tableau
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "loi de probabilité", en: "probability distribution"}
+    hypotheses:
+      fr: "Univers fini de n issues. Chaque issue reçoit un nombre p, positif ou nul.\nLa somme de tous ces nombres vaut 1. P(A) : somme sur les issues de A."
+      en: "Finite sample space of n outcomes. Each outcome gets a number p, positive or zero.\nAll these numbers add up to 1. P(A): the sum over the outcomes of A."
+    formule: 'p_i\geq 0,\qquad \sum_{i=1}^{n}p_i=1,\qquad P(A)=\sum_{\omega_i\in A}p_i'
+    lecture: {fr: "Un total de 1, réparti entre toutes les issues", en: "A total of 1, shared out among all outcomes"}
+    voix:
+      fr: ["Définition. On prend un univers fini, de n issues. Une loi de probabilité donne à chaque issue oméga i un nombre p i, sa probabilité. Chaque p i est positif ou nul, et la somme de tous les p i vaut un.",
+           "La probabilité d'un événement A est la somme des probabilités des issues qui le composent. En clair, on partage un total de un, c'est-à-dire cent pour cent, entre toutes les issues possibles, et un événement reçoit la part de ses issues."]
+      en: ["Definition. We take a finite sample space, with n outcomes. A probability distribution gives each outcome omega i a number p i, its probability. Each p i is positive or zero, and all the p i add up to one.",
+           "The probability of an event A is the sum of the probabilities of the outcomes it contains. Put simply, we share out a total of one, that is, one hundred percent, among all the possible outcomes, and an event receives the share of its outcomes."]
+
+  - type: scene
+    titre: {fr: "TROIS LECTURES", en: "THREE READINGS"}
+    x_liste: 760
+    liste:
+      - {texte: {fr: "Symétrie : issues interchangeables (un dé)", en: "Symmetry: interchangeable outcomes (a die)"}, a: [1, 0.0]}
+      - {texte: {fr: "Fréquence : part des cas sur de très nombreux essais", en: "Frequency: share of cases over very many trials"}, a: [2, 0.0]}
+      - {texte: {fr: "Confiance : degré de certitude fondé sur l'information", en: "Belief: degree of certainty based on information"}, a: [3, 0.0]}
+    persos: [{nom: john-prof-presente, x: 370, hauteur: 560}]
+    voix:
+      fr: ["Comment donner une valeur à ces nombres ? Il existe trois lectures d'une probabilité, et toutes obéissent à la même définition.",
+           "Un, la symétrie. Quand les issues sont interchangeables, comme les six faces d'un dé bien fait, on leur donne la même probabilité.",
+           "Deux, la fréquence. On répète l'expérience un très grand nombre de fois, et la probabilité est la part des cas où l'événement se produit.",
+           "Trois, le degré de confiance. La météo de Marvette annonce soixante-dix pour cent à partir de ses données et de ses modèles. Pour un après-midi unique, on ne peut ni compter des faces, ni répéter l'expérience."]
+      en: ["How do we give these numbers a value? There are three readings of a probability, and they all obey the same definition.",
+           "One, symmetry. When the outcomes are interchangeable, like the six faces of a well-made die, we give them the same probability.",
+           "Two, frequency. We repeat the experiment a very large number of times, and the probability is the share of cases in which the event occurs.",
+           "Three, degree of belief. Marvette's weather app announces seventy percent from its data and its models. For a single afternoon, we can neither count faces nor repeat the experiment."]
+
+  - type: vecto
+    titre: {fr: "EXEMPLE 2.1", en: "EXAMPLE 2.1"}
+    sous_titre: {fr: "1 000 lancers simulés", en: "1,000 simulated tosses"}
+    animation: frequence
+    donnees: {p: 0.5, n: 1000, graine: 164}
+    etapes: [[0, 0.0], [1, 0.0], [2, 0.0], [3, 0.2]]
+    perso: cubo-montre
+    bulle: {fr: "Le hasard se calme en grand nombre !", en: "Chance settles down in large numbers!"}
+    a_bulle: [3, 0.6]
+    voix:
+      fr: ["Voyons la deuxième lecture en action. Un ordinateur lance une pièce équilibrée mille fois, et calcule après chaque lancer la fréquence des piles. La ligne jaune marque un demi.",
+           "Au début, la fréquence saute dans tous les sens. Après dix lancers, il y a sept piles, soit une fréquence de zéro virgule sept, loin d'un demi.",
+           "Puis les sauts se calment. Après mille lancers, on compte quatre cent quatre-vingt-dix-huit piles, soit une fréquence de zéro virgule quatre cent quatre-vingt-dix-huit, tout près de zéro virgule cinq.",
+           "Au coup par coup, le hasard est imprévisible. Mais sur un grand nombre d'essais, la fréquence se stabilise près de la probabilité. Ce résultat s'appelle la loi des grands nombres, et on le démontrera plus loin dans le parcours."]
+      en: ["Let us see the second reading in action. A computer tosses a fair coin a thousand times, and after each toss computes the frequency of heads. The yellow line marks one half.",
+           "At first, the frequency jumps all over the place. After ten tosses, there are seven heads, a frequency of zero point seven, far from one half.",
+           "Then the jumps calm down. After a thousand tosses, we count four hundred and ninety-eight heads, a frequency of zero point four nine eight, very close to zero point five.",
+           "Toss by toss, chance is unpredictable. But over a large number of trials, the frequency settles near the probability. This result is called the law of large numbers, and we will prove it later in the path."]
+
+  - type: calcul
+    titre: {fr: "EXEMPLE 2.2", en: "EXAMPLE 2.2"}
+    sous_titre: {fr: "un dé truqué", en: "a loaded die"}
+    taille: 62
+    lignes:
+      - {tex: {fr: '5p+0{,}25=1', en: '5p+0.25=1'}, a: [0, 0.6]}
+      - {tex: {fr: 'p=\dfrac{1-0{,}25}{5}=\dfrac{0{,}75}{5}=0{,}15', en: 'p=\dfrac{1-0.25}{5}=\dfrac{0.75}{5}=0.15'}, a: [1, 0.2]}
+      - {largeur: 820, tex: {fr: 'P(\text{pair})=p_2+p_4+p_6=0{,}15+0{,}15+0{,}25', en: 'P(\text{even})=p_2+p_4+p_6=0.15+0.15+0.25'}, a: [2, 0.3]}
+    resultat: {tex: {fr: 'P(\text{pair})=0{,}55', en: 'P(\text{even})=0.55'}, a: [3, 0.1]}
+    verification:
+      a: [3, 0.6]
+      bulle: {fr: "Plus de 50 % : ce dé favorise les pairs !", en: "Over 50%: this die favours even numbers!"}
+    voix:
+      fr: ["Exemple résolu. Un dé est truqué. Le six sort avec une probabilité de zéro virgule vingt-cinq, et les cinq autres faces ont toutes la même probabilité p. Les six probabilités font un au total, donc cinq p plus zéro virgule vingt-cinq égale un.",
+           "On isole p. Un moins zéro virgule vingt-cinq donne zéro virgule soixante-quinze, que l'on divise par cinq. Donc p vaut zéro virgule quinze.",
+           "L'événement obtenir un nombre pair contient deux, quatre et six. On additionne leurs probabilités, zéro virgule quinze, plus zéro virgule quinze, plus zéro virgule vingt-cinq.",
+           "La probabilité d'obtenir un nombre pair vaut zéro virgule cinquante-cinq. Avec ce dé truqué, les nombres pairs sortent plus souvent que les impairs."]
+      en: ["Worked example. A die is loaded. The six comes up with probability zero point two five, and the other five faces all have the same probability p. The six probabilities add up to one, so five p plus zero point two five equals one.",
+           "We solve for p. One minus zero point two five gives zero point seven five, which we divide by five. So p equals zero point one five.",
+           "The event rolling an even number contains two, four and six. We add up their probabilities, zero point one five, plus zero point one five, plus zero point two five.",
+           "The probability of rolling an even number is zero point five five. With this loaded die, even numbers come up more often than odd ones."]
+
+  - type: definition
+    style: tableau
+    titre: {fr: "PROPRIÉTÉS", en: "PROPERTIES"}
+    sous_titre: {fr: "conséquences de la définition", en: "consequences of the definition"}
+    hypotheses:
+      fr: "Pour tous événements A et B d'un univers fini :\nsi A et B sont incompatibles, P(A ou B) = P(A) + P(B)."
+      en: "For any events A and B of a finite sample space:\nif A and B are disjoint, P(A or B) = P(A) + P(B)."
+    formule: 'P(\emptyset)=0,\qquad 0\leq P(A)\leq 1,\qquad P(\overline{A})=1-P(A)'
+    lecture: {fr: "La règle du contraire sert sans cesse", en: "The complement rule is used all the time"}
+    voix:
+      fr: ["Propriétés. De la définition, on tire des règles. Si A et B sont incompatibles, leurs issues sont toutes différentes, donc la probabilité de A union B est la somme des deux probabilités.",
+           "La probabilité de l'ensemble vide vaut zéro, toute probabilité est comprise entre zéro et un, et la probabilité du contraire de A vaut un moins la probabilité de A. Démontrons cette dernière règle."]
+      en: ["Properties. From the definition, we derive rules. If A and B are disjoint, their outcomes are all different, so the probability of A union B is the sum of the two probabilities.",
+           "The probability of the empty set is zero, every probability lies between zero and one, and the probability of the complement of A is one minus the probability of A. Let us prove this last rule."]
+
+  - type: calcul
+    titre: {fr: "DÉMONSTRATION", en: "PROOF"}
+    sous_titre: {fr: "la règle du contraire", en: "the complement rule"}
+    taille: 62
+    lignes:
+      - {tex: {fr: 'A\cap\overline{A}=\emptyset\quad\text{et}\quad A\cup\overline{A}=\Omega', en: 'A\cap\overline{A}=\emptyset\quad\text{and}\quad A\cup\overline{A}=\Omega'}, a: [0, 0.3]}
+      - {largeur: 820, tex: 'P(A)+P(\overline{A})=\sum_{i=1}^{n}p_i=P(\Omega)=1', a: [1, 0.3]}
+    resultat: {tex: 'P(\overline{A})=1-P(A)', a: [2, 0.2]}
+    verification:
+      a: [2, 0.7]
+      bulle: {fr: "« Au moins un » ? Passe par le contraire !", en: "\"At least one\"? Use the complement!"}
+    voix:
+      fr: ["Démonstration. A et son contraire n'ont aucune issue commune, et à eux deux, ils contiennent toutes les issues de l'univers.",
+           "Donc, en additionnant les probabilités des issues de A, puis celles des issues de A barre, on additionne chaque issue de l'univers exactement une fois. Le total vaut la probabilité de l'univers, c'est-à-dire un.",
+           "On obtient la règle du contraire. La probabilité de A barre vaut un moins la probabilité de A. Elle sera très utile pour calculer la probabilité d'avoir au moins un succès."]
+      en: ["Proof. A and its complement have no outcome in common, and together they contain all the outcomes of the sample space.",
+           "So, adding the probabilities of the outcomes of A, then those of the outcomes of A bar, we add every outcome of the sample space exactly once. The total is the probability of the sample space, that is, one.",
+           "We get the complement rule. The probability of A bar equals one minus the probability of A. It will be very useful to compute the probability of at least one success."]
+
+  - type: erreur
+    titre: {fr: "ERREUR FRÉQUENTE", en: "COMMON MISTAKE"}
+    bulle: {fr: "La météo s'est trompée ?", en: "Was the forecast wrong?"}
+    faux: {fr: '\text{pas de pluie}\Rightarrow\text{prévision fausse}', en: '\text{no rain}\Rightarrow\text{wrong forecast}'}
+    explication: {fr: '\text{10 jours annoncés à 70 \% : environ 7 jours de pluie}', en: '\text{10 days forecast at 70\%: about 7 rainy days}'}
+    cartouche: {fr: "Une probabilité se juge sur beaucoup de cas, jamais sur un seul.", en: "A probability is judged over many cases, never over a single one."}
+    correction: {fr: '\text{environ 3 jours sur 10 sans pluie : c’est prévu !}', en: '\text{about 3 days out of 10 without rain: as expected!}'}
+    voix:
+      fr: ["Erreur fréquente, croire qu'une prévision de soixante-dix pour cent de pluie s'est trompée parce qu'il n'a pas plu.",
+           "Une probabilité ne promet rien pour un seul jour. Sur dix jours annoncés à soixante-dix pour cent, une bonne météo voit la pluie environ sept jours, et pas de pluie environ trois jours. Un jour sec fait donc partie de la prévision."]
+      en: ["A common mistake is believing that a seventy percent rain forecast was wrong because it did not rain.",
+           "A probability promises nothing for a single day. Over ten days forecast at seventy percent, a good forecast sees rain on about seven days, and no rain on about three days. So a dry day is part of the forecast."]
+
+  - type: qcm
+    sous_titre: {fr: "exercice 2.1 · application", en: "exercise 2.1 · direct application"}
+    pause: 6
+    enonce:
+      fr: "Actu-Basics Assurance a compté 500 vols sur 12 500 motos assurées, et annonce 4 % de chances de vol par an. Quelle lecture de la probabilité ?"
+      en: "Actu-Basics Insurance counted 500 thefts among 12,500 insured motorbikes, and announces a 4% chance of theft per year. Which reading of probability?"
+    choix:
+      - {fr: "La symétrie", en: "Symmetry"}
+      - {fr: "La fréquence", en: "Frequency"}
+      - {fr: "Le degré de confiance", en: "Degree of belief"}
+    bonne: 1
+    barrer: [{choix: 0, a: [1, 0.3]}, {choix: 2, a: [1, 0.7]}]
+    a_bonne: [2, 0.3]
+    voix:
+      fr: ["À toi ! L'entreprise fictive Actu-Basics Assurance a compté cinq cents vols parmi douze mille cinq cents motos assurées, et annonce quatre pour cent de chances de vol par an. Quelle lecture de la probabilité utilise-t-elle ? Mets la vidéo sur pause.",
+           "Ce n'est pas la symétrie, une moto n'a pas de faces interchangeables comme un dé. Et ce n'est pas un simple avis, elle a compté.",
+           "La bonne réponse est B, la fréquence. Cinq cents divisé par douze mille cinq cents donne zéro virgule zéro quatre, soit quatre pour cent, mesuré sur un grand nombre de motos."]
+      en: ["Your turn! The fictional company Actu-Basics Insurance counted five hundred thefts among twelve thousand five hundred insured motorbikes, and announces a four percent chance of theft per year. Which reading of probability does it use? Pause the video.",
+           "It is not symmetry, a motorbike has no interchangeable faces like a die. And it is not a mere opinion, the company counted.",
+           "The right answer is B, frequency. Five hundred divided by twelve thousand five hundred gives zero point zero four, which is four percent, measured over a large number of motorbikes."]
+
+  - type: exercice
+    sous_titre: {fr: "exercice 2.2 · type examen", en: "exercise 2.2 · exam style"}
+    pause: 8
+    enonce:
+      fr: "Sinistres par an : 0, 1, 2, 3 ; P = 0,60 ; 0,25 ; c ; 0,05.\n(a) c ? (b) P(au moins 1) ? (c) P(au plus 1) ?"
+      en: "Claims per year: 0, 1, 2, 3; P = 0.60, 0.25, c, 0.05.\n(a) c? (b) P(at least 1)? (c) P(at most 1)?"
+    taille: 62
+    lignes:
+      - {tex: {fr: '(a)\ c=1-0{,}60-0{,}25-0{,}05=0{,}10', en: '(a)\ c=1-0.60-0.25-0.05=0.10'}, a: [1, 0.3]}
+      - {largeur: 820, tex: {fr: '(b)\ 1-P(0)=1-0{,}60=0{,}40', en: '(b)\ 1-P(0)=1-0.60=0.40'}, a: [2, 0.4]}
+    resultat: {tex: {fr: '(c)\ P(0)+P(1)=0{,}60+0{,}25=0{,}85', en: '(c)\ P(0)+P(1)=0.60+0.25=0.85'}}
+    voix:
+      fr: ["Exercice de type examen. Chez l'entreprise fictive Actu-Basics Assurance, un client déclare zéro, un, deux ou trois sinistres dans l'année, avec les probabilités zéro virgule soixante, zéro virgule vingt-cinq, c, et zéro virgule zéro cinq. Trouve c, puis la probabilité d'au moins un sinistre, et celle d'au plus un sinistre. Mets la vidéo sur pause.",
+           "Pour la question a, les quatre probabilités font un au total. Donc c égale un, moins zéro virgule soixante, moins zéro virgule vingt-cinq, moins zéro virgule zéro cinq, soit zéro virgule dix.",
+           "Pour la question b, au moins un sinistre est le contraire de aucun sinistre. Un moins zéro virgule soixante donne zéro virgule quarante.",
+           "Pour la question c, au plus un sinistre, c'est zéro ou un sinistre, deux issues incompatibles. Zéro virgule soixante plus zéro virgule vingt-cinq donne zéro virgule quatre-vingt-cinq."]
+      en: ["Exam-style exercise. At the fictional company Actu-Basics Insurance, a client reports zero, one, two or three claims in the year, with probabilities zero point six zero, zero point two five, c, and zero point zero five. Find c, then the probability of at least one claim, and that of at most one claim. Pause the video.",
+           "For question a, the four probabilities add up to one. So c equals one, minus zero point six zero, minus zero point two five, minus zero point zero five, which is zero point one zero.",
+           "For question b, at least one claim is the complement of no claim. One minus zero point six zero gives zero point four zero.",
+           "For question c, at most one claim means zero or one claim, two disjoint outcomes. Zero point six zero plus zero point two five gives zero point eight five."]
+
+  # ------------------------------------------------------------------ chapitre 3 · équiprobabilité
+  - type: scene
+    titre: {fr: "CHAPITRE 3", en: "CHAPTER 3"}
+    sous_titre: {fr: "issues équiprobables", en: "equally likely outcomes"}
+    decor: bibliotheque
+    decor_trace: true
+    profondeur: 24
+    bruitages: [{nom: des, a: [0, 0.6], volume: 1.4}]
+    objets: [{nom: gobelet-des, x: 980, y: 600, hauteur: 250, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: lina-lance, x: 330, hauteur: 520}, {nom: cubo-face, x: 1600, hauteur: 420, parle: true, a: [1, 0.0]}]
+    bulles: [{texte: {fr: "Aucune face n'est favorisée !", en: "No face is favoured!"}, x: 1300, y: 230, largeur: 420, a: [1, 0.3]}]
+    voix:
+      fr: ["Chapitre trois. À la bibliothèque, Lina et Cubo jouent avec deux dés bien équilibrés.",
+           "Ici, aucune face n'est favorisée, toutes les issues ont la même chance. Ce cas est si fréquent qu'il a sa propre formule."]
+      en: ["Chapter three. At the library, Lina and Cubo are playing with two well-balanced dice.",
+           "Here, no face is favoured, all the outcomes have the same chance. This case is so common that it has its own formula."]
+
+  - type: definition
+    style: tableau
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "équiprobabilité", en: "equally likely outcomes"}
+    hypotheses:
+      fr: "Équiprobabilité : les n issues de l'univers ont toutes la même probabilité.\nAlors chaque issue a la probabilité 1/n, et il suffit de compter les issues de A."
+      en: "Equally likely: the n outcomes of the sample space all have the same probability.\nThen each outcome has probability 1/n, and we only need to count the outcomes of A."
+    formule: 'P(A)=\dfrac{\mathrm{card}(A)}{\mathrm{card}(\Omega)}'
+    lecture: {fr: "Nombre de cas favorables sur nombre de cas possibles", en: "Number of favourable cases over number of possible cases"}
+    voix:
+      fr: ["Définition. On parle d'équiprobabilité quand toutes les issues de l'univers ont la même probabilité. C'est le cas d'un dé équilibré, d'une pièce équilibrée, ou d'un tirage au hasard dans un sac.",
+           "La probabilité d'un événement A vaut alors le nombre d'issues de A, appelé son cardinal, divisé par le nombre d'issues de l'univers. Autrement dit, le nombre de cas favorables sur le nombre de cas possibles."]
+      en: ["Definition. Outcomes are equally likely when all the outcomes of the sample space have the same probability. This is the case for a fair die, a fair coin, or a random draw from a bag.",
+           "The probability of an event A is then the number of outcomes in A, called its cardinality, divided by the number of outcomes in the sample space. In other words, the number of favourable cases over the number of possible cases."]
+
+  - type: calcul
+    titre: {fr: "DÉMONSTRATION", en: "PROOF"}
+    sous_titre: {fr: "d'où vient la formule", en: "where the formula comes from"}
+    taille: 62
+    lignes:
+      - {tex: 'n\times p=1\ \Rightarrow\ p=\dfrac{1}{n}', a: [0, 0.4]}
+      - {largeur: 820, tex: 'P(A)=\mathrm{card}(A)\times\dfrac{1}{n}', a: [1, 0.4]}
+    resultat: {tex: 'P(A)=\dfrac{\mathrm{card}(A)}{n}', a: [2, 0.2]}
+    verification:
+      a: [2, 0.7]
+      bulle: {fr: "Juste la définition, sans magie !", en: "Just the definition, no magic!"}
+    voix:
+      fr: ["Démonstration. Si les n issues ont toutes la même probabilité p, leur somme vaut n fois p, et cette somme doit valoir un. Donc p vaut un sur n.",
+           "Un événement A contient un nombre d'issues égal à son cardinal. Sa probabilité est la somme de leurs probabilités, soit le cardinal de A fois un sur n.",
+           "On obtient le cardinal de A divisé par n. La formule n'est donc pas une règle magique, c'est la définition appliquée au cas où tout est équitable."]
+      en: ["Proof. If the n outcomes all have the same probability p, their sum is n times p, and this sum must equal one. So p equals one over n.",
+           "An event A contains a number of outcomes equal to its cardinality. Its probability is the sum of their probabilities, which is the cardinality of A times one over n.",
+           "We get the cardinality of A divided by n. So the formula is not a magic rule, it is the definition applied to the case where everything is fair."]
+
+  - type: calcul
+    titre: {fr: "EXEMPLE 3.1", en: "EXAMPLE 3.1"}
+    sous_titre: {fr: "un dé équilibré", en: "a fair die"}
+    taille: 62
+    lignes:
+      - {tex: {fr: 'A=\{3,\ 6\}\ :\ P(A)=\dfrac{2}{6}=\dfrac{1}{3}', en: 'A=\{3,\ 6\}:\ P(A)=\dfrac{2}{6}=\dfrac{1}{3}'}, a: [1, 0.2]}
+      - {largeur: 820, tex: {fr: 'B=\{2,\ 3,\ 5\}\ :\ P(B)=\dfrac{3}{6}=\dfrac{1}{2}', en: 'B=\{2,\ 3,\ 5\}:\ P(B)=\dfrac{3}{6}=\dfrac{1}{2}'}, a: [2, 0.2]}
+    resultat: {tex: {fr: 'P(A)\approx 0{,}33\qquad P(B)=0{,}5', en: 'P(A)\approx 0.33\qquad P(B)=0.5'}, a: [2, 0.8]}
+    voix:
+      fr: ["Exemple résolu. On lance un dé équilibré. Les six issues sont équiprobables. Cherchons la probabilité d'obtenir un multiple de trois, puis celle d'obtenir un nombre premier.",
+           "Les multiples de trois sont trois et six. Deux cas favorables sur six cas possibles, deux sixièmes, soit un tiers.",
+           "Les nombres premiers jusqu'à six sont deux, trois et cinq. Trois cas favorables sur six, soit un demi. Un tiers vaut environ zéro virgule trente-trois, et un demi vaut zéro virgule cinq."]
+      en: ["Worked example. We roll a fair die. The six outcomes are equally likely. Let us find the probability of rolling a multiple of three, then that of rolling a prime number.",
+           "The multiples of three are three and six. Two favourable cases out of six possible cases, two sixths, which is one third.",
+           "The prime numbers up to six are two, three and five. Three favourable cases out of six, which is one half. One third is about zero point three three, and one half is zero point five."]
+
+  - type: vecto
+    titre: {fr: "EXEMPLE 3.2", en: "EXAMPLE 3.2"}
+    sous_titre: {fr: "deux dés : faire un double", en: "two dice: rolling a double"}
+    animation: deux_des
+    donnees:
+      condition: {double: true}
+      nom: {fr: "A : « faire un double »", en: "A: \"rolling a double\""}
+      contraire: true
+    etapes: [[0, 0.0], [1, 0.0], [2, 0.0], [3, 0.2]]
+    perso: lina-joie
+    voix:
+      fr: ["Exemple résolu. On lance deux dés équilibrés, un orange et un bleu. Chaque issue est un couple, le résultat du premier dé puis celui du second. Six possibilités pour le premier, six pour le second, soit trente-six couples, tous équiprobables.",
+           "Soit A, faire un double. On colorie les cases où les deux dés sont égaux, un et un, deux et deux, et ainsi de suite jusqu'à six et six. Il y en a six.",
+           "La probabilité de faire un double vaut donc six sur trente-six, soit un sixième.",
+           "Et la probabilité de ne pas faire de double ? Par la règle du contraire, un moins six trente-sixièmes, soit trente trente-sixièmes, c'est-à-dire cinq sixièmes."]
+      en: ["Worked example. We roll two fair dice, an orange one and a blue one. Each outcome is a pair, the result of the first die then that of the second. Six possibilities for the first, six for the second, which gives thirty-six pairs, all equally likely.",
+           "Let A be rolling a double. We colour the cells where both dice are equal, one and one, two and two, and so on up to six and six. There are six of them.",
+           "So the probability of rolling a double is six over thirty-six, which is one sixth.",
+           "And the probability of not rolling a double? By the complement rule, one minus six thirty-sixths, which is thirty thirty-sixths, that is, five sixths."]
+
+  - type: erreur
+    titre: {fr: "ERREUR FRÉQUENTE", en: "COMMON MISTAKE"}
+    bulle: {fr: "1 chance sur 11 ?", en: "A 1 in 11 chance?"}
+    faux: {fr: 'P(\text{somme}=12)=\dfrac{1}{11}', en: 'P(\text{sum}=12)=\dfrac{1}{11}'}
+    explication: {fr: '\text{les sommes de 2 à 12 ne sont pas équiprobables}', en: '\text{the sums from 2 to 12 are not equally likely}'}
+    cartouche: {fr: "Cas favorables sur cas possibles : seulement avec des issues équiprobables, ici les 36 couples.", en: "Favourable over possible: only with equally likely outcomes, here the 36 pairs."}
+    correction: {fr: 'P(\text{somme}=12)=P(\{(6,6)\})=\dfrac{1}{36}', en: 'P(\text{sum}=12)=P(\{(6,6)\})=\dfrac{1}{36}'}
+    voix:
+      fr: ["Erreur fréquente. La somme de deux dés peut prendre onze valeurs, de deux à douze. Certains en concluent que la somme vaut douze avec une probabilité de un sur onze.",
+           "C'est faux, car ces onze sommes ne sont pas équiprobables. Une somme de douze n'arrive que par le couple six et six, un seul cas sur trente-six, alors que d'autres sommes arrivent par plusieurs couples. La formule des cas favorables sur les cas possibles ne s'applique qu'à des issues équiprobables."]
+      en: ["A common mistake. The sum of two dice can take eleven values, from two to twelve. Some people conclude that the sum is twelve with probability one over eleven.",
+           "That is wrong, because these eleven sums are not equally likely. A sum of twelve only comes from the pair six and six, a single case out of thirty-six, while other sums come from several pairs. The favourable-over-possible formula only applies to equally likely outcomes."]
+
+  - type: qcm
+    sous_titre: {fr: "exercice 3.1 · application", en: "exercise 3.1 · direct application"}
+    pause: 6
+    enonce:
+      fr: "Un sac contient 5 billes rouges, 3 bleues et 2 vertes. On tire une bille au hasard. Quelle est la probabilité qu'elle ne soit pas rouge ?"
+      en: "A bag holds 5 red marbles, 3 blue and 2 green. One marble is drawn at random. What is the probability that it is not red?"
+    choix:
+      - {fr: "3/10", en: "3/10"}
+      - {fr: "1/2", en: "1/2"}
+      - {fr: "1/3", en: "1/3"}
+    bonne: 1
+    barrer: [{choix: 2, a: [1, 0.3]}, {choix: 0, a: [1, 0.75]}]
+    a_bonne: [2, 0.4]
+    voix:
+      fr: ["À toi ! Un sac contient cinq billes rouges, trois bleues et deux vertes. On tire une bille au hasard. Quelle est la probabilité qu'elle ne soit pas rouge ? Mets la vidéo sur pause.",
+           "Attention, les trois couleurs ne sont pas équiprobables, donc un tiers est faux. Et trois dixièmes ne compte que les billes bleues.",
+           "Les issues équiprobables sont les dix billes. Ne pas être rouge, c'est être bleue ou verte, trois plus deux, soit cinq billes. Cinq sur dix, la bonne réponse est B, un demi."]
+      en: ["Your turn! A bag holds five red marbles, three blue ones and two green ones. One marble is drawn at random. What is the probability that it is not red? Pause the video.",
+           "Careful, the three colours are not equally likely, so one third is wrong. And three tenths only counts the blue marbles.",
+           "The equally likely outcomes are the ten marbles. Not red means blue or green, three plus two, which makes five marbles. Five out of ten, the right answer is B, one half."]
+
+  - type: exercice
+    sous_titre: {fr: "exercice 3.2 · type examen", en: "exercise 3.2 · exam style"}
+    pause: 8
+    enonce:
+      fr: "Deux dés équilibrés. Probabilité que la somme :\n(a) vaille 7 ; (b) soit au moins 10 ; (c) ne vaille pas 7."
+      en: "Two fair dice. Probability that the sum:\n(a) is 7; (b) is at least 10; (c) is not 7."
+    taille: 62
+    lignes:
+      - {tex: {fr: '(a)\ 6\ \text{couples}\ :\ \dfrac{6}{36}=\dfrac{1}{6}', en: '(a)\ 6\ \text{pairs}:\ \dfrac{6}{36}=\dfrac{1}{6}'}, a: [1, 0.6]}
+      - {largeur: 820, tex: {fr: '(b)\ 3+2+1=6\ \text{couples}\ :\ \dfrac{6}{36}=\dfrac{1}{6}', en: '(b)\ 3+2+1=6\ \text{pairs}:\ \dfrac{6}{36}=\dfrac{1}{6}'}, a: [2, 0.6]}
+    resultat: {tex: {fr: '(c)\ 1-\dfrac{1}{6}=\dfrac{5}{6}\approx 83\ \%', en: '(c)\ 1-\dfrac{1}{6}=\dfrac{5}{6}\approx 83\%'}}
+    voix:
+      fr: ["Exercice de type examen, c'est la question du début. On lance deux dés équilibrés. Calcule la probabilité que la somme vaille sept, puis qu'elle soit au moins égale à dix, et enfin qu'elle ne vaille pas sept. Mets la vidéo sur pause.",
+           "Pour la question a, la somme vaut sept avec six couples, un et six, deux et cinq, trois et quatre, quatre et trois, cinq et deux, six et un. La probabilité vaut six sur trente-six, soit un sixième.",
+           "Pour la question b, au moins dix veut dire dix, onze ou douze. Trois couples font dix, deux font onze, et un seul fait douze. Six couples en tout, soit encore un sixième.",
+           "Pour la question c, ne pas valoir sept est le contraire de la question a. Un moins un sixième donne cinq sixièmes, environ quatre-vingt-trois pour cent."]
+      en: ["Exam-style exercise, this is the question from the start. Two fair dice are rolled. Find the probability that the sum is seven, then that it is at least ten, and finally that it is not seven. Pause the video.",
+           "For question a, the sum is seven with six pairs, one and six, two and five, three and four, four and three, five and two, six and one. The probability is six over thirty-six, which is one sixth.",
+           "For question b, at least ten means ten, eleven or twelve. Three pairs give ten, two give eleven, and only one gives twelve. Six pairs in all, so again one sixth.",
+           "For question c, not seven is the complement of question a. One minus one sixth gives five sixths, about eighty-three percent."]
+
+  - type: vecto
+    titre: {fr: "CORRECTION EN IMAGE", en: "THE ANSWER IN PICTURES"}
+    sous_titre: {fr: "la somme vaut 7", en: "the sum is 7"}
+    animation: deux_des
+    donnees:
+      condition: {somme: 7}
+      nom: {fr: "A : « la somme vaut 7 »", en: "A: \"the sum is 7\""}
+      contraire: true
+    etapes: [[0, 0.0], [1, 0.0], [2, 0.0], [3, 0.0]]
+    perso: cubo-montre
+    bulle: {fr: "7, la somme la plus fréquente !", en: "7, the most common sum!"}
+    a_bulle: [3, 0.6]
+    voix:
+      fr: ["Vérifions en image. Voici les trente-six couples, avec la somme écrite dans chaque case.",
+           "Les cases où la somme vaut sept forment une diagonale de six cases.",
+           "Six cas favorables sur trente-six cas possibles, soit un sixième.",
+           "Toutes les autres cases forment le contraire, trente sur trente-six, soit cinq sixièmes. Et aucune autre somme n'a autant de cases que sept."]
+      en: ["Let us check in pictures. Here are the thirty-six pairs, with the sum written in each cell.",
+           "The cells where the sum is seven form a diagonal of six cells.",
+           "Six favourable cases out of thirty-six possible cases, which is one sixth.",
+           "All the other cells form the complement, thirty out of thirty-six, which is five sixths. And no other sum has as many cells as seven."]
+
+  # ------------------------------------------------------------------ clôture
+  - type: scene
+    titre: {fr: "RÉSUMÉ", en: "SUMMARY"}
+    x_liste: 640
+    liste:
+      - {texte: {fr: "Univers : la liste de toutes les issues ; événement : une partie de l'univers", en: "Sample space: the list of all outcomes; event: a subset of it"}, a: [0, 0.3]}
+      - {texte: {fr: "Contraire, « et », « ou » ; incompatibles : rien en commun", en: "Complement, \"and\", \"or\"; disjoint: nothing in common"}, a: [0, 0.7]}
+      - {texte: {fr: "Probabilités positives, de somme 1 ; P(pas A) = 1 − P(A)", en: "Probabilities positive, adding up to 1; P(not A) = 1 − P(A)"}, a: [1, 0.2]}
+      - {texte: {fr: "Équiprobable : cas favorables sur cas possibles", en: "Equally likely: favourable over possible"}, a: [2, 0.1]}
+    persos: [{nom: marvette-joie, x: 330, hauteur: 540}]
+    voix:
+      fr: ["Résumons. L'univers est la liste de toutes les issues d'une expérience aléatoire, et un événement est une partie de cet univers. On combine les événements avec le contraire, le et, et le ou.",
+           "Une loi de probabilité donne à chaque issue un nombre positif ou nul, avec une somme de un. La probabilité du contraire vaut un moins la probabilité de l'événement.",
+           "Enfin, quand les issues sont équiprobables, une probabilité vaut le nombre de cas favorables sur le nombre de cas possibles."]
+      en: ["Let us sum up. The sample space is the list of all the outcomes of a random experiment, and an event is a subset of this sample space. We combine events with the complement, and, and or.",
+           "A probability distribution gives each outcome a number that is positive or zero, adding up to one. The probability of the complement is one minus the probability of the event.",
+           "Finally, when the outcomes are equally likely, a probability equals the number of favourable cases over the number of possible cases."]
+
+  - type: retenir
+    bruitages: [{nom: jingle, a: [2, 1.0, 0.4], volume: 2.5}]
+    pause_fin: 3.0
+    formule: 'P(\overline{A})=1-P(A)\qquad P(A)=\dfrac{\mathrm{card}(A)}{\mathrm{card}(\Omega)}'
+    phrase:
+      fr: "Avant de compter des cas, vérifie qu'ils sont équiprobables."
+      en: "Before counting cases, check that they are equally likely."
+    bulle: {fr: "Ta réponse en commentaire !", en: "Your answer in the comments!"}
+    suite: {fr: "Vidéo 2 : Dénombrer : principe multiplicatif, arrangements et combinaisons", en: "Video 2: Counting: the multiplication rule, permutations and combinations"}
+    voix:
+      fr: ["À retenir, la probabilité du contraire vaut un moins la probabilité de l'événement, et avec des issues équiprobables, on divise les cas favorables par les cas possibles. Avant de compter, vérifie toujours que tes cas sont équiprobables.",
+           "Et toi, voici ta question. Avec trois dés, quelle somme sort le plus souvent, dix ou douze ? Dis-le en commentaire ! Si cet épisode t'a aidé, clique sur j'aime, partage la vidéo et abonne-toi pour suivre le parcours probabilités.",
+           "Merci d'avoir suivi ce premier épisode, et bravo d'être allé jusqu'au bout ! Dans la prochaine vidéo, on apprendra à compter les issues sans les écrire une à une, avec le principe multiplicatif, les arrangements et les combinaisons. À très bientôt !"]
+      en: ["Key takeaway, the probability of the complement is one minus the probability of the event, and with equally likely outcomes, we divide the favourable cases by the possible cases. Before counting, always check that your cases are equally likely.",
+           "Now here is your question. With three dice, which sum comes up more often, ten or twelve? Tell us in the comments! If this episode helped you, like the video, share it and subscribe to follow the probability path.",
+           "Thanks for watching this first episode, and well done for making it to the end! In the next video, we will learn to count outcomes without writing them out one by one, with the multiplication rule, permutations and combinations. See you very soon!"]
+
+verifier:
+  - {expression: "2 * 2", attendu: 4, libelle: "Ex. 1.1 : deux pièces, 4 issues"}
+  - {expression: "8 - 4", attendu: 4, libelle: "Exercice 1.1 : contraire de A (4 issues impaires)"}
+  - {expression: "4 + 2 - 1", attendu: 5, libelle: "Exercice 1.1 : A ou B (4 + 2 issues, 6 commune)"}
+  - {expression: "500 / 12500", attendu: 0.04, tolerance: 0.000001, libelle: "Exercice 2.1 : fréquence des vols"}
+  - {expression: "7 / 10", attendu: 0.7, tolerance: 0.000001, libelle: "Ex. 2.1 : f10"}
+  - {expression: "498 / 1000", attendu: 0.498, tolerance: 0.000001, libelle: "Ex. 2.1 : f1000"}
+  - {expression: "(1 - 0.25) / 5", attendu: 0.15, tolerance: 0.000001, libelle: "Ex. 2.2 : p"}
+  - {expression: "5 * 0.15 + 0.25", attendu: 1, tolerance: 0.000001, libelle: "Ex. 2.2 : somme des probabilités"}
+  - {expression: "0.15 + 0.15 + 0.25", attendu: 0.55, tolerance: 0.000001, libelle: "Ex. 2.2 : P(pair)"}
+  - {expression: "1 - 0.60 - 0.25 - 0.05", attendu: 0.10, tolerance: 0.000001, libelle: "Exercice 2.2 a"}
+  - {expression: "1 - 0.60", attendu: 0.40, tolerance: 0.000001, libelle: "Exercice 2.2 b"}
+  - {expression: "0.60 + 0.25", attendu: 0.85, tolerance: 0.000001, libelle: "Exercice 2.2 c"}
+  - {expression: "2 / 6", attendu: 0.3333333, tolerance: 0.00001, libelle: "Ex. 3.1 : multiple de 3"}
+  - {expression: "3 / 6", attendu: 0.5, tolerance: 0.000001, libelle: "Ex. 3.1 : nombre premier"}
+  - {expression: "6 / 36", attendu: 0.1666667, tolerance: 0.00001, libelle: "Ex. 3.2 : double"}
+  - {expression: "1 - 6 / 36", attendu: 0.8333333, tolerance: 0.00001, libelle: "Ex. 3.2 : pas de double"}
+  - {expression: "(5 + 2) / 10", attendu: 0.7, tolerance: 0.000001, libelle: "Exercice 3.1 : piège (rouges + vertes) écarté"}
+  - {expression: "(3 + 2) / 10", attendu: 0.5, tolerance: 0.000001, libelle: "Exercice 3.1 : pas rouge"}
+  - {expression: "7 - 1", attendu: 6, libelle: "Exercice 3.2 a : couples de somme 7 (s − 1 couples pour s ≤ 7)"}
+  - {expression: "(13 - 10) + (13 - 11) + (13 - 12)", attendu: 6, libelle: "Exercice 3.2 b : somme au moins 10 (13 − s couples pour s ≥ 7)"}
+  - {expression: "1 - 1 / 6", attendu: 0.8333333, tolerance: 0.00001, libelle: "Exercice 3.2 c"}
+  - {expression: "6 * 3 + 3 * 3", attendu: 27, libelle: "Question au public : somme 10 avec trois dés (6 triplets ordonnés de chacun des 3 types à chiffres distincts, 3 de chacun des 3 types avec un double)"}
+  - {expression: "6 * 3 + 3 * 2 + 1", attendu: 25, libelle: "Question au public : somme 12 (6 de chacun de 3 types distincts, 3 de 2 types avec double, 1 triple 4)"}
