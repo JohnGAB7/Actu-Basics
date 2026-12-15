@@ -59,7 +59,7 @@ Comptes connus (capture de JG, 15/12/2026) : YouTube @actubasics et @actu-basics
 | Parcours | Contenu | Créneau prévu | État |
 |---|---|---|---|
 | Parcours actuariel (refonte manga) | séances A1 (intérêt et annuités, taux nominaux, perpétuités, prêts, obligations) puis la suite, refaites en manga | mercredis libres (30/12, 06/01, 13/01…), Shorts samedi et lundi après ceux d'Excel, ou autre jour fixe choisi par JG | fil dédié à ouvrir ; dates ajoutées ici à chaque livraison |
-| Parcours probabilités | vidéo 1 | à fixer à la livraison (même logique : un jour fixe par parcours) | fil dédié à ouvrir |
+| Parcours probabilités (DEC-084 : reprend les vidéos 17 à 30 du plan statistique, jusqu'à l'examen P) | vidéo 1 « Expérience aléatoire, univers, événements et définition d'une probabilité » | **proposition** : le samedi (FR 10 h, EN 16 h), dès le **samedi 02/01/2027** si JG valide la vidéo ; ses Shorts du mardi au vendredi à 13 h (FR) et 21 h (EN), pour ne pas croiser ceux du Parcours statistique (18 h, minuit) | fil « Produire la vidéo 1 du Parcours Probabilités » : rendu en cours, attend validation JG |
 
 ## 5. Où sont les fiches
 - Parcours statistique : `mise-en-ligne/parcours-statistique-0N-*.md` dans la bibliothèque du projet (et dossiers DEC-075).
