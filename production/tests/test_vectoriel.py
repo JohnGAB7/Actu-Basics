@@ -33,6 +33,7 @@ EXEMPLES = {
     "histogramme": ({"bornes": [0, 10, 20, 30], "effectifs": [4, 9, 5]}, 4),
     "portefeuille": ({"contrats": 2000, "probabilite": 3, "cout": 400, "franchise": 50}, 4),
     "croissance": ({"capital": 1000, "taux": 10, "annees": 5}, 4),
+    "actualisation": ({"taux": 5, "flux": [[2, 2000], [5, 3000]]}, 4),
 }
 
 
@@ -55,6 +56,8 @@ def test_chaque_animation_a_un_exemple_et_un_nombre_d_etapes(nom):
     ("portefeuille", {"contrats": 2000, "probabilite": 3, "cout": 400, "franchise": 400}),
     ("croissance", {"capital": 1000, "taux": 10, "annees": 12}),
     ("croissance", {"capital": 1000, "taux": 40, "annees": 5}),
+    ("actualisation", {"taux": 5, "flux": [[5, 3000], [2, 2000]]}),
+    ("actualisation", {"taux": 5, "flux": [[12, 3000]]}),
     ("axe_tronque", {"abscisses": ["a", "b"], "valeurs": [100, 160], "tronque": {"min": 140, "max": 150, "pas": 2}}),
     ("somme", {}),
 ])

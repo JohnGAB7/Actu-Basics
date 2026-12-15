@@ -806,5 +806,83 @@ def croissance(o, d):
     return [e_axes, e_simple, e_compose, e_ecart]
 
 
+# ---------------------------------------------------------------- actualisation : ramener des montants futurs à la date 0
+def actualisation(o, d):
+    """Des montants versés à des dates futures, sur une frise ; chacun est ramené à la date 0 par v^t, v = 1/(1 + i),
+    puis on additionne les valeurs actuelles."""
+    mn, lg = o.mn, o.lg
+    x0, y0, x1, y1 = o.zone
+    pc, flux = d["taux"], [tuple(f) for f in d["flux"]]
+    i = pc / 100
+    n = max(t for t, _ in flux)
+
+    def n_(v, dec=0):
+        return fmt(v, lg, dec).replace(",", "{,}").replace(" ", r"\,")
+
+    def m_(v, dec=0):
+        t = n_(v, dec)
+        return (t + r"\ \text{€}") if lg == "fr" else (r"\text{€}" + t)
+
+    def dec_(v):
+        return 0 if abs(v - round(v)) < 1e-9 else 2
+
+    fx0, fx1, fy = x0 + 120, x1 - 120, y0 + 170
+    X = lambda t: fx0 + (fx1 - fx0) * t / n                                  # noqa: E731
+    frise = mn.Arrow(o.px(fx0 - 40, fy), o.px(fx1 + 70, fy), color=ENCRE, stroke_width=TRAIT, buff=0,
+                     max_tip_length_to_length_ratio=0.03)
+    marques = mn.VGroup()
+    for t in range(n + 1):
+        marques.add(mn.Line(o.px(X(t), fy - 14), o.px(X(t), fy + 14), color=ENCRE, stroke_width=5),
+                    o.texte(str(t), 30).move_to(o.px(X(t), fy + 44)))
+    unite = o.texte(mots(lg, "années", "years"), 28).move_to(o.px(fx1 + 40, fy + 44))
+    vtex = fmt(1 / (1 + i), lg, 6).replace(",", "{,}")
+    fv = o.formule(rf"v=\dfrac{{1}}{{1+i}}=\dfrac{{1}}{{{fmt(1 + i, lg, 2).replace(',', '{,}')}}}={vtex}", taille=56)
+    fv.move_to(o.px((x0 + x1) / 2, y0 + 40))
+    boites, fleches, lignes = [], [], []
+    total = 0.0
+    for k, (t, m) in enumerate(flux):
+        b = o.carte(o.formule(m_(m, dec_(m)), taille=44), fond=BLANC).move_to(o.px(X(t), fy - 70))
+        boites.append(b)
+        arc = mn.CurvedArrow(o.px(X(t), fy + 80), o.px(X(0) + 6, fy + 80), angle=-math.pi / 3, color=ALERTE,
+                             stroke_width=TRAIT - 1)
+        et = o.formule(rf"\times v^{{{t}}}", taille=44, couleur=ALERTE)
+        et.move_to(o.px((X(t) + X(0)) / 2, fy + 80 + (X(t) - X(0)) * 0.16 + 34))
+        fleches.append((arc, et))
+        va = m / (1 + i) ** t
+        total += va
+        lg_ = o.formule(rf"{m_(m, dec_(m))}\times {vtex}^{{{t}}}={m_(va, 2)}", taille=52)
+        lignes.append(lg_)
+    base_y = fy + 80 + (X(n) - X(0)) * 0.16 + 110
+    for k, l_ in enumerate(lignes):
+        l_.move_to(o.px((x0 + x1) / 2, base_y + 70 * k))
+    res = o.carte(o.formule(rf"VA={m_(total, 2)}", taille=60), fond=OR)
+    res.move_to(o.px((x0 + x1) / 2, min(y1 - 50, base_y + 70 * len(lignes) + 40)))
+    larg = o.lg_px(x1 - x0 - 60)
+    for m in (*lignes, res, fv):
+        if m.width > larg:
+            m.scale(larg / m.width)
+    for m in (*lignes, res, fv, *boites):
+        o.dans_zone(m)
+
+    def e_frise():
+        return o.Suite([[mn.Create(frise), mn.FadeIn(marques), mn.FadeIn(unite)],
+                        [mn.LaggedStart(*[mn.FadeIn(b, shift=mn.DOWN * 0.2) for b in boites], lag_ratio=0.3)]])
+
+    def e_v():
+        return [mn.Write(fv)]
+
+    def e_flux():
+        temps = []
+        for (arc, et), l_ in zip(fleches, lignes):
+            temps.append(lambda arc=arc, et=et: [mn.Create(arc), mn.FadeIn(et)])
+            temps.append(lambda l_=l_: [mn.Write(l_)])
+        return o.Suite(temps)
+
+    def e_total():
+        return [mn.FadeIn(res, scale=1.3)]
+
+    return [e_frise, e_v, e_flux, e_total]
+
+
 ANIMATIONS = {f.__name__: f for f in (axe_tronque, double_echelle, surface, puissances_10, somme, ecarts_moyenne,
-                                      fraction_grille, histogramme, portefeuille, croissance)}
+                                      fraction_grille, histogramme, portefeuille, croissance, actualisation)}

@@ -187,6 +187,7 @@ mieux qu'une image fixe (DEC-062), jamais pour décorer.
 | `histogramme` | table de fréquences, axes, barres une à une, polygone, forme de la distribution | 4 | `bornes`, `effectifs`, `forme` |
 | `portefeuille` | n contrats en 100 cases, p % de cases sinistrées, n × p sinistres attendus, coût attendu, puis prime pure p × C (ou p × (C − d) avec une franchise) | 4 | `contrats` (multiple de 100), `probabilite` (pour cent entier), `cout`, `franchise` |
 | `croissance` | un capital placé n années : barres bleues de l'intérêt simple C(1 + i t), puis barres or de l'intérêt composé C(1 + i)^t à côté, année par année, puis l'écart final (les intérêts des intérêts) | 4 | `capital`, `taux` (pour cent), `annees` (2 à 10) |
+| `actualisation` | des montants futurs sur une frise, chacun ramené à la date 0 par une flèche « × v^t » (v = 1/(1 + i)), puis la somme des valeurs actuelles | 4 | `taux` (pour cent), `flux` (1 à 4 couples [date de 1 à 10, montant], dates croissantes) |
 
 Manim tourne dans son propre environnement (`LMEC_MANIM_PYTHON`, action `.github/actions/manim` sur GitHub
 Actions) ; sans LaTeX, les formules passent par le mathtext de matplotlib. Les images sont gardées dans

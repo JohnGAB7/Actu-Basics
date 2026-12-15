@@ -160,5 +160,24 @@ def croissance(d: dict) -> int:
     return 4
 
 
+def actualisation(d: dict) -> int:
+    """Des montants futurs sur une frise, ramenés à la date 0 par v^t, puis additionnés.
+    Étapes : frise et montants ; facteur v ; une flèche par montant ; valeur actuelle totale."""
+    _exiger(d, "taux", "flux")
+    i, flux = d["taux"], d["flux"]
+    if not (isinstance(i, (int, float)) and 0.5 <= i <= 25):
+        raise PageInvalide("vecto actualisation : taux en pour cent (0,5 à 25)")
+    if not (isinstance(flux, list) and 1 <= len(flux) <= 4):
+        raise PageInvalide("vecto actualisation : 1 à 4 flux [date, montant]")
+    dates = []
+    for f in flux:
+        if not (isinstance(f, list) and len(f) == 2 and isinstance(f[0], int) and 1 <= f[0] <= 10 and f[1] > 0):
+            raise PageInvalide("vecto actualisation : chaque flux est [date entière de 1 à 10, montant positif]")
+        dates.append(f[0])
+    if dates != sorted(set(dates)):
+        raise PageInvalide("vecto actualisation : dates croissantes et distinctes")
+    return 4
+
+
 ANIMATIONS = {f.__name__: f for f in (axe_tronque, double_echelle, surface, puissances_10, somme, ecarts_moyenne,
-                                      fraction_grille, histogramme, portefeuille, croissance)}
+                                      fraction_grille, histogramme, portefeuille, croissance, actualisation)}

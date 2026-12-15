@@ -1,0 +1,484 @@
+# Parcours actuariel, vidéo 3 (DEC-082, DEC-085) : « Actualisation, facteur v et taux d'escompte ».
+# BROUILLON, non validé par JG. Écrite le 16/12/2026 par le fil « Refaire le Parcours Actuariat en manga ».
+# JG (16/12, 0 h 50) : les vidéos 3 et 4 du plan en 21 vidéos sont produites, « elles serviront coup sûr », quel que soit
+# l'alignement sur les séances d'Actuarial Lab (carte en attente). Exemples et exercices neufs (DEC-054).
+# Compétences : calculer une valeur actuelle A v^t avec v = 1/(1 + i) ; comparer et additionner des sommes versées à des
+# dates différentes (équation de valeur) ; définir et utiliser le taux d'escompte d = i/(1 + i) = 1 − v.
+# Prérequis : vidéo 2 (intérêt composé). Taux annuel effectif, temps en années, montants en euros.
+# Fil rouge : les 1 200 € de Marvette (vidéo 2) ; Actu-Basics Assurance / Insurance, entreprise fictive annoncée.
+# Images : objets déjà dans assets/ (sablier, tirelire, liasse-billets, banque, calculatrice) ; pas d'image nouvelle.
+id: 2026-12-manga-act-03-actualisation-escompte
+type_fiche: manga
+langues: [fr, en]
+competence:
+  fr: "Calculer une valeur actuelle avec le facteur v, comparer des sommes versées à des dates différentes, et utiliser le taux d'escompte"
+  en: "Compute a present value with the factor v, compare sums paid at different dates, and use the discount rate"
+validation:
+  statut: brouillon
+
+editions:
+  fr:
+    titre: "Actualisation, facteur v et taux d'escompte | Parcours actuariel 3"
+    miniature: "10 000 € DEMAIN = 8 219 € AUJOURD'HUI"
+    description: >-
+      Troisième épisode du Parcours actuariel, du niveau bac jusqu'aux examens professionnels d'actuariat. Combien vaut
+      aujourd'hui une somme promise pour demain ? Tu apprends à actualiser avec le facteur v, à comparer et additionner
+      des sommes versées à des dates différentes grâce à l'équation de valeur, et à utiliser le taux d'escompte, l'intérêt
+      payé d'avance. Définitions formelles, animation de la frise des paiements, exemples résolus pas à pas, erreurs
+      fréquentes et exercices corrigés jusqu'au type examen. Fil rouge : l'épargne de Marvette chez Actu-Basics
+      Assurance, une entreprise fictive.
+    hashtags: ["#actuariat", "#actualisation", "#mathsfinancieres", "#maths", "#manga"]
+  en:
+    titre: "Discounting, the factor v and the discount rate | Actuarial path 3"
+    miniature: "€10,000 TOMORROW = €8,219 TODAY"
+    description: >-
+      Third episode of the Actuarial path, from high school to professional actuarial exams. What is a sum promised for
+      tomorrow worth today? You learn to discount with the factor v, to compare and add sums paid at different dates
+      using the equation of value, and to use the discount rate, interest paid in advance. Formal definitions, an
+      animated payment timeline, worked examples step by step, common mistakes and solved exercises up to exam level.
+      Common thread: Marvette's savings at Actu-Basics Insurance, a fictional company.
+    hashtags: ["#actuarial", "#discounting", "#financialmath", "#maths", "#manga"]
+
+pages:
+  # ------------------------------------------------------------------ ouverture
+  - type: scene
+    decor: bureau-assurance
+    decor_trace: true
+    ambiance: bureau
+    bruitages: [{nom: jingle, a: [-1, 0.0], volume: 2.5}]
+    pause_debut: 3.0
+    opacite_decor: 0.65
+    profondeur: 30
+    objets: [{nom: sablier, x: 1000, y: 580, hauteur: 300, anim: trace, a: [1, 0.2]}]
+    persos: [{nom: john-salue, x: 330, hauteur: 600, parle: true}, {nom: lina-reflechie, x: 1620, hauteur: 520, a: [1, 0.0]}]
+    bulles:
+      - {texte: {fr: "Combien placer aujourd'hui pour avoir 10 000 € plus tard ?", en: "How much to invest today to have €10,000 later?"}, x: 1000, y: 210, largeur: 560, a: [2, 0.2], queue: [0.8, 1.2]}
+    cartouche: {texte: {fr: "Remonter le temps avec les mathématiques", en: "Going back in time with mathematics"}, a: [3, 0.0]}
+    voix:
+      fr: ["Bonjour et bienvenue dans le parcours actuariel d'Actu-Basics ! Je suis John, ton actuaire.",
+           "Dans la vidéo précédente, nous avons fait grandir une somme d'argent dans le futur. Aujourd'hui, nous faisons le chemin inverse.",
+           "Lina voudra dix mille euros dans cinq ans pour ses études. Combien doit-elle placer aujourd'hui ?",
+           "C'est la question la plus fréquente du métier d'actuaire. Ramener une somme future à aujourd'hui s'appelle l'actualisation, et c'est le sujet de cet épisode."]
+      en: ["Hello and welcome to the Actu-Basics actuarial path! I am John, your actuary.",
+           "In the previous video, we grew a sum of money into the future. Today, we go the other way.",
+           "Lina will want ten thousand euros in five years for her studies. How much must she invest today?",
+           "This is the most common question in an actuary's job. Bringing a future sum back to today is called discounting, and it is the topic of this episode."]
+
+  - type: scene
+    titre: {fr: "LA QUESTION D'EXAMEN", en: "THE EXAM QUESTION"}
+    decor: bureau-assurance
+    opacite_decor: 0.3
+    x_liste: 620
+    liste:
+      - {texte: {fr: "4 000 € dans 3 ans et 6 000 € dans 8 ans", en: "€4,000 in 3 years and €6,000 in 8 years"}, a: [0, 0.4]}
+      - {texte: {fr: "Taux de 4 % : valeur actuelle ? taux d'escompte ?", en: "4% rate: present value? discount rate?"}, a: [0, 0.8]}
+      - {texte: {fr: "Quel paiement unique dans 5 ans ?", en: "What single payment in 5 years?"}, a: [1, 0.2]}
+    persos: [{nom: cubo-montre, x: 1700, hauteur: 380}]
+    voix:
+      fr: ["À la fin de cette vidéo, tu sauras résoudre ce problème de type examen. Un assuré d'Actu-Basics Assurance, une entreprise fictive, recevra quatre mille euros dans trois ans et six mille euros dans huit ans. Au taux de quatre pour cent, que vaut cette promesse aujourd'hui ? Et quel est le taux d'escompte ?",
+           "Enfin, quel paiement unique dans cinq ans serait équivalent ? On le résoudra ensemble à la fin."]
+      en: ["By the end of this video, you will solve this exam-style problem. A policyholder of Actu-Basics Insurance, a fictional company, will receive four thousand euros in three years and six thousand euros in eight years. At a rate of four percent, what is this promise worth today? And what is the discount rate?",
+           "Finally, what single payment in five years would be equivalent? We will solve it together at the end."]
+
+  - type: scene
+    decor: bureau-assurance
+    opacite_decor: 0.35
+    persos: [{nom: cubo-face, x: 960, hauteur: 520, parle: true}]
+    bulles: [{texte: {fr: "Prérequis : l'intérêt composé !", en: "Prerequisite: compound interest!"}, x: 960, y: 230, largeur: 560, a: [0, 0.2]}]
+    voix:
+      fr: ["Pour cet épisode, il te faut l'intérêt composé, la valeur acquise C fois un plus i puissance t, vue dans la vidéo deux du parcours."]
+      en: ["For this episode, you need compound interest, the accumulated value C times one plus i to the power t, covered in video two of the path."]
+
+  - type: scene
+    titre: {fr: "AU PROGRAMME", en: "WHAT YOU WILL LEARN"}
+    x_liste: 880
+    liste:
+      - {texte: {fr: "Valeur actuelle et facteur v", en: "Present value and the factor v"}, a: [1, 0.0]}
+      - {texte: {fr: "Comparer des sommes à des dates différentes", en: "Comparing sums at different dates"}, a: [2, 0.0]}
+      - {texte: {fr: "Le taux d'escompte", en: "The discount rate"}, a: [3, 0.0]}
+    persos: [{nom: john-presente, x: 370, hauteur: 520}]
+    voix:
+      fr: ["Voici les trois chapitres de cet épisode.",
+           "Un, la valeur actuelle d'une somme future, avec le facteur d'actualisation v.",
+           "Deux, comment comparer et additionner des sommes versées à des dates différentes.",
+           "Trois, le taux d'escompte, c'est-à-dire l'intérêt payé d'avance."]
+      en: ["Here are the three chapters of this episode.",
+           "One, the present value of a future sum, with the discount factor v.",
+           "Two, how to compare and add sums paid at different dates.",
+           "Three, the discount rate, that is, interest paid in advance."]
+
+  # ------------------------------------------------------------------ chapitre 1 · valeur actuelle
+  - type: scene
+    titre: {fr: "CHAPITRE 1", en: "CHAPTER 1"}
+    sous_titre: {fr: "valeur actuelle et facteur v", en: "present value and the factor v"}
+    decor: bureau-executif
+    decor_trace: true
+    ambiance: bureau
+    profondeur: 24
+    objets: [{nom: tirelire, x: 1000, y: 580, hauteur: 260, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: lina-reflechie, x: 330, hauteur: 520}]
+    bulles: [{texte: {fr: "Un euro de demain vaut moins qu'un euro d'aujourd'hui ?", en: "Is a euro tomorrow worth less than a euro today?"}, x: 1320, y: 330, largeur: 460, a: [0, 0.6]}]
+    voix:
+      fr: ["Passons au chapitre un, la valeur actuelle. Lina se demande pourquoi un euro promis pour demain vaudrait moins qu'un euro d'aujourd'hui.",
+           "C'est simple. L'euro d'aujourd'hui peut être placé, et il rapportera des intérêts. Pour avoir un euro demain, il suffit donc de placer un peu moins d'un euro aujourd'hui."]
+      en: ["Let us move on to chapter one, present value. Lina wonders why a euro promised for tomorrow would be worth less than a euro today.",
+           "It is simple. Today's euro can be invested, and it will earn interest. So to have one euro tomorrow, you only need to invest a little less than one euro today."]
+
+  - type: definition
+    style: tableau
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "valeur actuelle et facteur v", en: "present value and the factor v"}
+    hypotheses:
+      fr: "La valeur actuelle d'une somme A payable dans t années, au taux i, est le capital à placer aujourd'hui\npour obtenir A à la date t. Le facteur d'actualisation est v = 1 / (1 + i)."
+      en: "The present value of an amount A payable in t years, at rate i, is the capital to invest today\nto obtain A at time t. The discount factor is v = 1 / (1 + i)."
+    formule: 'VA=\dfrac{A}{(1+i)^{t}}=A\,v^{t}'
+    lecture: {fr: "Actualiser, c'est diviser par (1 + i) une fois par année", en: "Discounting means dividing by (1 + i) once per year"}
+    voix:
+      fr: ["Définition. La valeur actuelle d'une somme A payable dans t années, au taux i, est le capital qu'il faut placer aujourd'hui pour obtenir A à la date t. On définit le facteur d'actualisation, noté v, égal à un divisé par un plus i. La valeur actuelle vaut alors A fois v puissance t.",
+           "Dit simplement, capitaliser, c'est multiplier par un plus i chaque année, et actualiser, c'est faire l'inverse, diviser par un plus i chaque année. Comme v est plus petit que un, une somme lointaine vaut moins aujourd'hui."]
+      en: ["Definition. The present value of an amount A payable in t years, at rate i, is the capital that must be invested today to obtain A at time t. We define the discount factor, written v, equal to one divided by one plus i. The present value is then A times v to the power t.",
+           "Put simply, accumulating means multiplying by one plus i each year, and discounting means doing the opposite, dividing by one plus i each year. Since v is less than one, a distant sum is worth less today."]
+
+  - type: calcul
+    titre: {fr: "EXEMPLE 1.1", en: "EXAMPLE 1.1"}
+    sous_titre: {fr: "les études de Lina", en: "Lina's studies"}
+    cartouche: {fr: "10 000 € dans 5 ans · taux de 4 % par an · combien placer aujourd'hui ?", en: "€10,000 in 5 years · 4% a year · how much to invest today?"}
+    lignes:
+      - {largeur: 820, tex: {fr: 'v=\dfrac{1}{1{,}04}=0{,}961538', en: 'v=\dfrac{1}{1.04}=0.961538'}, a: [0, 0.6]}
+      - {largeur: 820, tex: {fr: 'v^{5}=0{,}961538^{5}=0{,}821927', en: 'v^{5}=0.961538^{5}=0.821927'}, a: [1, 0.2]}
+      - {largeur: 820, tex: {fr: 'VA=10\,000\times 0{,}821927', en: 'PV=10{,}000\times 0.821927'}, a: [1, 0.6]}
+    resultat: {tex: {fr: 'VA=8\,219{,}27\ \text{€}', en: 'PV=\text{€}8{,}219.27'}, a: [1, 0.9]}
+    verification:
+      a: [2, 0.3]
+      bulle: {fr: "8 219,27 × 1,04 puissance 5 = 10 000 €", en: "8,219.27 × 1.04 to the power 5 = €10,000"}
+    voix:
+      fr: ["Exemple résolu. Lina voudra dix mille euros dans cinq ans, et son placement rapporte quatre pour cent par an. Le facteur v vaut un divisé par un virgule zéro quatre, soit zéro virgule neuf six un cinq trois huit.",
+           "V puissance cinq vaut zéro virgule huit deux un neuf deux sept. La valeur actuelle vaut dix mille fois ce nombre, soit huit mille deux cent dix-neuf euros vingt-sept.",
+           "Vérifions dans l'autre sens. Huit mille deux cent dix-neuf euros vingt-sept, placés cinq ans à quatre pour cent, redonnent bien dix mille euros."]
+      en: ["Worked example. Lina will want ten thousand euros in five years, and her investment earns four percent a year. The factor v is one divided by one point zero four, which is zero point nine six one five three eight.",
+           "V to the power five is zero point eight two one nine two seven. The present value is ten thousand times this number, which is eight thousand two hundred and nineteen euros twenty-seven.",
+           "Let us check the other way round. Eight thousand two hundred and nineteen euros twenty-seven, invested for five years at four percent, does give back ten thousand euros."]
+
+  - type: calcul
+    titre: {fr: "EXEMPLE 1.2", en: "EXAMPLE 1.2"}
+    sous_titre: {fr: "le fil rouge à l'envers", en: "the common thread in reverse"}
+    cartouche: {fr: "Marvette veut 3 376,63 € à 65 ans · 3 % par an · 35 ans", en: "Marvette wants €3,376.63 at 65 · 3% a year · 35 years"}
+    lignes:
+      - {largeur: 820, tex: {fr: 'v^{35}=\dfrac{1}{1{,}03^{35}}=\dfrac{1}{2{,}8139}', en: 'v^{35}=\dfrac{1}{1.03^{35}}=\dfrac{1}{2.8139}'}, a: [0, 0.6]}
+      - {largeur: 820, tex: {fr: 'VA=\dfrac{3\,376{,}63}{2{,}8139}', en: 'PV=\dfrac{3{,}376.63}{2.8139}'}, a: [1, 0.3]}
+    resultat: {tex: {fr: 'VA=1\,200\ \text{€}', en: 'PV=\text{€}1{,}200'}, a: [1, 0.8]}
+    verification:
+      a: [2, 0.2]
+      bulle: {fr: "Ses 1 200 € de la vidéo 2 !", en: "Her €1,200 from video 2!"}
+    voix:
+      fr: ["Exemple résolu, le fil rouge à l'envers. Marvette veut trois mille trois cent soixante-seize euros soixante-trois à soixante-cinq ans, soit dans trente-cinq ans, à trois pour cent. V puissance trente-cinq vaut un divisé par un virgule zéro trois puissance trente-cinq, soit un divisé par deux virgule huit un trois neuf.",
+           "La valeur actuelle vaut trois mille trois cent soixante-seize euros soixante-trois divisés par deux virgule huit un trois neuf, soit mille deux cents euros.",
+           "On retrouve exactement les mille deux cents euros de la vidéo deux. Actualiser et capitaliser sont bien deux opérations inverses."]
+      en: ["Worked example, the common thread in reverse. Marvette wants three thousand three hundred and seventy-six euros sixty-three at sixty-five, that is, in thirty-five years, at three percent. V to the power thirty-five is one divided by one point zero three to the power thirty-five, which is one divided by two point eight one three nine.",
+           "The present value is three thousand three hundred and seventy-six euros sixty-three divided by two point eight one three nine, which is one thousand two hundred euros.",
+           "We find exactly the one thousand two hundred euros from video two. Discounting and accumulating really are inverse operations."]
+
+  - type: erreur
+    titre: {fr: "ERREUR FRÉQUENTE", en: "COMMON MISTAKE"}
+    bulle: {fr: "Actualiser à 4 %, c'est retirer 4 % par an ?", en: "Discounting at 4% means taking off 4% a year?"}
+    faux: {fr: '10\,000\times(1-0{,}04)^{5}=8\,153{,}73\ \text{€}', en: '10{,}000\times(1-0.04)^{5}=\text{€}8{,}153.73'}
+    explication: {fr: '\text{on divise par }1{,}04\text{ : }v=1/1{,}04=0{,}9615\neq 0{,}96', en: '\text{divide by }1.04\text{: }v=1/1.04=0.9615\neq 0.96'}
+    cartouche: {fr: "8 153,73 € placés à 4 % ne redonnent pas 10 000 € : vérifie toujours dans l'autre sens.", en: "€8,153.73 invested at 4% does not give back €10,000: always check the other way round."}
+    correction: {fr: '10\,000\times v^{5}=10\,000/1{,}04^{5}=8\,219{,}27\ \text{€}', en: '10{,}000\times v^{5}=10{,}000/1.04^{5}=\text{€}8{,}219.27'}
+    voix:
+      fr: ["Erreur fréquente, croire qu'actualiser à quatre pour cent revient à retirer quatre pour cent chaque année. On calcule alors dix mille fois zéro virgule quatre-vingt-seize puissance cinq, soit huit mille cent cinquante-trois euros soixante-treize.",
+           "C'est faux. Actualiser, c'est diviser par un virgule zéro quatre, et un sur un virgule zéro quatre vaut zéro virgule neuf six un cinq, pas zéro virgule quatre-vingt-seize. La bonne valeur actuelle est huit mille deux cent dix-neuf euros vingt-sept. Vérifie toujours en capitalisant dans l'autre sens."]
+      en: ["A common mistake is believing that discounting at four percent means taking off four percent every year. You then compute ten thousand times zero point nine six to the power five, which is eight thousand one hundred and fifty-three euros seventy-three.",
+           "That is wrong. Discounting means dividing by one point zero four, and one over one point zero four is zero point nine six one five, not zero point nine six. The right present value is eight thousand two hundred and nineteen euros twenty-seven. Always check by accumulating the other way round."]
+
+  - type: exercice
+    sous_titre: {fr: "exercice 1.1 · application", en: "exercise 1.1 · direct application"}
+    pause: 6
+    enonce:
+      fr: "Moussa devra payer 8 000 € dans 4 ans. Taux de 6 % par an.\nQuelle somme placer aujourd'hui ?"
+      en: "Moussa will have to pay €8,000 in 4 years. Rate of 6% a year.\nWhat sum should he invest today?"
+    lignes:
+      - {largeur: 820, tex: {fr: 'v^{4}=\dfrac{1}{1{,}06^{4}}=0{,}792094', en: 'v^{4}=\dfrac{1}{1.06^{4}}=0.792094'}, a: [1, 0.3]}
+      - {largeur: 820, tex: {fr: 'VA=8\,000\times 0{,}792094', en: 'PV=8{,}000\times 0.792094'}, a: [2, 0.2]}
+    resultat: {tex: {fr: 'VA=6\,336{,}75\ \text{€}', en: 'PV=\text{€}6{,}336.75'}}
+    voix:
+      fr: ["À toi de jouer maintenant ! Moussa devra payer huit mille euros dans quatre ans, et son placement rapporte six pour cent par an. Quelle somme doit-il placer aujourd'hui ? Mets la vidéo sur pause.",
+           "V puissance quatre vaut un divisé par un virgule zéro six puissance quatre, soit zéro virgule sept neuf deux zéro neuf quatre.",
+           "La valeur actuelle vaut huit mille fois zéro virgule sept neuf deux zéro neuf quatre.",
+           "Moussa doit placer six mille trois cent trente-six euros soixante-quinze aujourd'hui."]
+      en: ["Your turn now! Moussa will have to pay eight thousand euros in four years, and his investment earns six percent a year. What sum should he invest today? Pause the video.",
+           "V to the power four is one divided by one point zero six to the power four, which is zero point seven nine two zero nine four.",
+           "The present value is eight thousand times zero point seven nine two zero nine four.",
+           "Moussa must invest six thousand three hundred and thirty-six euros seventy-five today."]
+
+  # ------------------------------------------------------------------ chapitre 2 · comparer des sommes
+  - type: scene
+    titre: {fr: "CHAPITRE 2", en: "CHAPTER 2"}
+    sous_titre: {fr: "comparer des sommes à des dates différentes", en: "comparing sums at different dates"}
+    decor: marche
+    decor_trace: true
+    ambiance: marche
+    profondeur: 24
+    objets: [{nom: liasse-billets, x: 1000, y: 580, hauteur: 240, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: marvette-reflechie, x: 330, hauteur: 540}]
+    bulles: [{texte: {fr: "5 000 € maintenant, ou 5 600 € dans 3 ans ?", en: "€5,000 now, or €5,600 in 3 years?"}, x: 1320, y: 330, largeur: 460, a: [0, 0.6]}]
+    voix:
+      fr: ["Passons au chapitre deux, comparer des sommes versées à des dates différentes. Marvette vend son ancienne voiture. Un acheteur lui propose cinq mille euros tout de suite, un autre cinq mille six cents euros dans trois ans.",
+           "Cinq mille six cents est plus grand que cinq mille. Mais ces deux sommes ne sont pas à la même date, et on ne peut pas les comparer directement."]
+      en: ["Let us move on to chapter two, comparing sums paid at different dates. Marvette is selling her old car. One buyer offers her five thousand euros right now, another five thousand six hundred euros in three years.",
+           "Five thousand six hundred is bigger than five thousand. But these two sums are not at the same date, and they cannot be compared directly."]
+
+  - type: definition
+    style: tableau
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "l'équation de valeur", en: "the equation of value"}
+    hypotheses:
+      fr: "Des sommes versées à des dates différentes ne se comparent et ne s'additionnent qu'à une même date.\nDeux échéanciers sont équivalents, au taux i, s'ils ont la même valeur à une même date, souvent la date 0 :"
+      en: "Sums paid at different dates can only be compared and added at the same date.\nTwo payment schedules are equivalent, at rate i, if they have the same value at the same date, often time 0:"
+    formule: 'VA=A_{1}\,v^{t_{1}}+A_{2}\,v^{t_{2}}+\ldots'
+    lecture: {fr: "On ramène tout à la même date, puis on additionne", en: "Bring everything to the same date, then add"}
+    voix:
+      fr: ["Définition. Des sommes versées à des dates différentes ne peuvent être comparées ou additionnées qu'à une même date. Deux échéanciers de paiements sont équivalents, au taux i, s'ils ont la même valeur à une même date, le plus souvent la date zéro. La valeur actuelle d'un échéancier est la somme des valeurs actuelles de ses paiements.",
+           "Dit simplement, on ne mélange pas des euros de dates différentes. On ramène d'abord chaque somme à la même date, puis on compare ou on additionne. C'est l'outil de base de tout calcul actuariel."]
+      en: ["Definition. Sums paid at different dates can only be compared or added at the same date. Two payment schedules are equivalent, at rate i, if they have the same value at the same date, most often time zero. The present value of a schedule is the sum of the present values of its payments.",
+           "Put simply, we do not mix euros from different dates. We first bring each sum to the same date, then we compare or add. This is the basic tool of every actuarial calculation."]
+
+  - type: calcul
+    titre: {fr: "EXEMPLE 2.1", en: "EXAMPLE 2.1"}
+    sous_titre: {fr: "la voiture de Marvette", en: "Marvette's car"}
+    cartouche: {fr: "5 000 € maintenant ou 5 600 € dans 3 ans · taux de 4 % par an", en: "€5,000 now or €5,600 in 3 years · 4% a year"}
+    lignes:
+      - {largeur: 820, tex: {fr: '1{,}04^{3}=1{,}124864', en: '1.04^{3}=1.124864'}, a: [0, 0.7]}
+      - {largeur: 820, tex: {fr: 'VA=\dfrac{5\,600}{1{,}124864}=4\,978{,}38\ \text{€}', en: 'PV=\dfrac{5{,}600}{1.124864}=\text{€}4{,}978.38'}, a: [1, 0.3]}
+    resultat: {tex: {fr: '4\,978{,}38<5\,000', en: '4{,}978.38<5{,}000'}, a: [1, 0.8]}
+    verification:
+      a: [2, 0.2]
+      bulle: {fr: "Mieux vaut 5 000 € tout de suite !", en: "Better take €5,000 right away!"}
+    voix:
+      fr: ["Exemple résolu. Comparons les deux offres à la date zéro, au taux de quatre pour cent. Un virgule zéro quatre puissance trois vaut un virgule un deux quatre huit six quatre.",
+           "La valeur actuelle des cinq mille six cents euros vaut cinq mille six cents divisé par un virgule un deux quatre huit six quatre, soit quatre mille neuf cent soixante-dix-huit euros trente-huit. C'est moins que cinq mille euros.",
+           "Marvette a donc intérêt à prendre les cinq mille euros tout de suite. Placés à quatre pour cent, ils vaudraient d'ailleurs plus de cinq mille six cents euros dans trois ans."]
+      en: ["Worked example. Let us compare the two offers at time zero, at a rate of four percent. One point zero four to the power three is one point one two four eight six four.",
+           "The present value of the five thousand six hundred euros is five thousand six hundred divided by one point one two four eight six four, which is four thousand nine hundred and seventy-eight euros thirty-eight. That is less than five thousand euros.",
+           "So Marvette is better off taking the five thousand euros right away. Invested at four percent, they would in fact be worth more than five thousand six hundred euros in three years."]
+
+  - type: vecto
+    titre: {fr: "EXEMPLE 2.2", en: "EXAMPLE 2.2"}
+    sous_titre: {fr: "les deux dettes de Moussa", en: "Moussa's two debts"}
+    animation: actualisation
+    donnees: {taux: 5, flux: [[2, 2000], [5, 3000]]}
+    perso: cubo-montre
+    bulle: {fr: "Pas 5 000 €, mais 4 164,64 € !", en: "Not €5,000, but €4,164.64!"}
+    a_bulle: [3, 0.6]
+    voix:
+      fr: ["Exemple résolu. Moussa doit deux mille euros dans deux ans et trois mille euros dans cinq ans. Combien vaut sa dette aujourd'hui, au taux de cinq pour cent ? On place les deux paiements sur une frise.",
+           "Le facteur v vaut un divisé par un virgule zéro cinq, soit zéro virgule neuf cinq deux trois huit un.",
+           "On ramène chaque paiement à la date zéro. Deux mille fois v au carré donne mille huit cent quatorze euros six. Trois mille fois v puissance cinq donne deux mille trois cent cinquante euros cinquante-huit.",
+           "La valeur actuelle de la dette vaut la somme, quatre mille cent soixante-quatre euros soixante-quatre, et non pas cinq mille euros."]
+      en: ["Worked example. Moussa owes two thousand euros in two years and three thousand euros in five years. What is his debt worth today, at a rate of five percent? We place the two payments on a timeline.",
+           "The factor v is one divided by one point zero five, which is zero point nine five two three eight one.",
+           "We bring each payment back to time zero. Two thousand times v squared gives one thousand eight hundred and fourteen euros six. Three thousand times v to the power five gives two thousand three hundred and fifty euros fifty-eight.",
+           "The present value of the debt is the sum, four thousand one hundred and sixty-four euros sixty-four, and not five thousand euros."]
+
+  - type: erreur
+    titre: {fr: "ERREUR FRÉQUENTE", en: "COMMON MISTAKE"}
+    bulle: {fr: "2 000 + 3 000, ça fait 5 000 € ?", en: "2,000 + 3,000 makes €5,000?"}
+    faux: {fr: '2\,000+3\,000=5\,000\ \text{€ aujourd’hui}', en: '2{,}000+3{,}000=\text{€}5{,}000\ \text{today}'}
+    explication: {fr: '\text{dates différentes : on actualise d’abord, puis on additionne}', en: '\text{different dates: discount first, then add}'}
+    cartouche: {fr: "On n'additionne jamais des euros de dates différentes.", en: "Never add euros from different dates."}
+    correction: {fr: '2\,000\,v^{2}+3\,000\,v^{5}=4\,164{,}64\ \text{€}', en: '2{,}000\,v^{2}+3{,}000\,v^{5}=\text{€}4{,}164.64'}
+    voix:
+      fr: ["Erreur fréquente, additionner directement des sommes de dates différentes. Deux mille plus trois mille donne cinq mille euros, mais ce n'est la valeur de la dette à aucune date.",
+           "Il faut d'abord ramener chaque somme à la même date, puis additionner. Aujourd'hui, la dette de Moussa vaut quatre mille cent soixante-quatre euros soixante-quatre."]
+      en: ["A common mistake is adding sums from different dates directly. Two thousand plus three thousand gives five thousand euros, but that is the value of the debt at no date at all.",
+           "We must first bring each sum to the same date, then add. Today, Moussa's debt is worth four thousand one hundred and sixty-four euros sixty-four."]
+
+  - type: qcm
+    sous_titre: {fr: "exercice 2.1 · intermédiaire", en: "exercise 2.1 · intermediate"}
+    pause: 8
+    enonce:
+      fr: "Au taux de 3 %, Lina préfère-t-elle 950 € aujourd'hui ou 1 000 € dans 2 ans ?"
+      en: "At a 3% rate, does Lina prefer €950 today or €1,000 in 2 years?"
+    choix:
+      - {fr: "1 000 € dans 2 ans", en: "€1,000 in 2 years"}
+      - {fr: "950 € aujourd'hui", en: "€950 today"}
+      - {fr: "C'est pareil", en: "It is the same"}
+    bonne: 1
+    barrer: [{choix: 0, a: [1, 0.7]}, {choix: 2, a: [2, 0.0]}]
+    a_bonne: [2, 0.3]
+    voix:
+      fr: ["Exercice intermédiaire. Au taux de trois pour cent, Lina préfère-t-elle neuf cent cinquante euros aujourd'hui, ou mille euros dans deux ans ? Mets la vidéo sur pause, et ramène tout à la date zéro.",
+           "Un virgule zéro trois au carré vaut un virgule zéro six zéro neuf. La valeur actuelle des mille euros vaut mille divisé par un virgule zéro six zéro neuf, soit neuf cent quarante-deux euros soixante.",
+           "La bonne réponse est B. Neuf cent cinquante euros aujourd'hui valent plus que neuf cent quarante-deux euros soixante."]
+      en: ["Intermediate exercise. At a rate of three percent, does Lina prefer nine hundred and fifty euros today, or one thousand euros in two years? Pause the video, and bring everything back to time zero.",
+           "One point zero three squared is one point zero six zero nine. The present value of the thousand euros is one thousand divided by one point zero six zero nine, which is nine hundred and forty-two euros sixty.",
+           "The right answer is B. Nine hundred and fifty euros today are worth more than nine hundred and forty-two euros sixty."]
+
+  # ------------------------------------------------------------------ chapitre 3 · le taux d'escompte
+  - type: scene
+    titre: {fr: "CHAPITRE 3", en: "CHAPTER 3"}
+    sous_titre: {fr: "le taux d'escompte", en: "the discount rate"}
+    decor: bureau-assurance
+    decor_trace: true
+    ambiance: bureau
+    profondeur: 24
+    objets: [{nom: banque, x: 1000, y: 560, hauteur: 300, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: john-determine, x: 330, hauteur: 560}]
+    bulles: [{texte: {fr: "Payer les intérêts… avant d'emprunter ?", en: "Paying the interest… before borrowing?"}, x: 1320, y: 340, largeur: 440, a: [0, 0.6]}]
+    voix:
+      fr: ["Passons au chapitre trois, le taux d'escompte. Jusqu'ici, les intérêts étaient payés à la fin de l'année, avec le capital.",
+           "Mais certains prêts retirent les intérêts dès le départ. L'emprunteur reçoit moins que la somme qu'il remboursera. On parle alors d'intérêt payé d'avance, et de taux d'escompte."]
+      en: ["Let us move on to chapter three, the discount rate. Until now, interest was paid at the end of the year, with the capital.",
+           "But some loans take the interest off at the start. The borrower receives less than the amount they will repay. We then talk about interest paid in advance, and about the discount rate."]
+
+  - type: definition
+    style: tableau
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "le taux d'escompte", en: "the discount rate"}
+    hypotheses:
+      fr: "Le taux d'escompte annuel d est l'intérêt d'une année, payé au début de l'année,\ndivisé par la valeur en fin d'année. Il est lié au taux d'intérêt i par :"
+      en: "The annual discount rate d is one year's interest, paid at the start of the year,\ndivided by the value at the end of the year. It is linked to the interest rate i by:"
+    formule: 'd=\dfrac{i}{1+i}=1-v\qquad i=\dfrac{d}{1-d}'
+    lecture: {fr: "d est toujours un peu plus petit que i", en: "d is always a little smaller than i"}
+    voix:
+      fr: ["Définition. Le taux d'escompte annuel, noté d, est l'intérêt d'une année payé au début de l'année, divisé par la valeur en fin d'année. Il est lié au taux d'intérêt par d égal i divisé par un plus i, ce qui vaut aussi un moins v. Dans l'autre sens, i égal d divisé par un moins d.",
+           "Dit simplement, i compare l'intérêt à ce que l'on a au début, et d compare le même intérêt à ce que l'on a à la fin. Comme la fin est plus grande, d est toujours un peu plus petit que i."]
+      en: ["Definition. The annual discount rate, written d, is one year's interest paid at the start of the year, divided by the value at the end of the year. It is linked to the interest rate by d equals i divided by one plus i, which is also one minus v. The other way round, i equals d divided by one minus d.",
+           "Put simply, i compares the interest to what you have at the start, and d compares the same interest to what you have at the end. Since the end is bigger, d is always a little smaller than i."]
+
+  - type: calcul
+    titre: {fr: "EXEMPLE 3.1", en: "EXAMPLE 3.1"}
+    sous_titre: {fr: "de i à d", en: "from i to d"}
+    cartouche: {fr: "Taux d'intérêt de 5 % par an · quel taux d'escompte ?", en: "Interest rate of 5% a year · what discount rate?"}
+    lignes:
+      - {largeur: 820, tex: {fr: 'd=\dfrac{0{,}05}{1{,}05}=0{,}047619', en: 'd=\dfrac{0.05}{1.05}=0.047619'}, a: [0, 0.6]}
+      - {largeur: 820, tex: {fr: '1-v=1-0{,}952381=0{,}047619', en: '1-v=1-0.952381=0.047619'}, a: [1, 0.3]}
+    resultat: {tex: {fr: 'd=4{,}76\ \%', en: 'd=4.76\%'}, a: [1, 0.8]}
+    verification:
+      a: [2, 0.2]
+      bulle: {fr: "Un peu moins que 5 % !", en: "A little less than 5%!"}
+    voix:
+      fr: ["Exemple résolu. Avec un taux d'intérêt de cinq pour cent, d vaut zéro virgule zéro cinq divisé par un virgule zéro cinq, soit zéro virgule zéro quatre sept six un neuf.",
+           "On retrouve la même chose avec un moins v, un moins zéro virgule neuf cinq deux trois huit un. Le taux d'escompte vaut quatre virgule sept six pour cent.",
+           "Pour cent euros à rembourser dans un an, l'intérêt payé d'avance vaut quatre euros soixante-seize, et l'emprunteur reçoit quatre-vingt-quinze euros vingt-quatre."]
+      en: ["Worked example. With an interest rate of five percent, d is zero point zero five divided by one point zero five, which is zero point zero four seven six one nine.",
+           "We find the same with one minus v, one minus zero point nine five two three eight one. The discount rate is four point seven six percent.",
+           "For one hundred euros to repay in one year, the interest paid in advance is four euros seventy-six, and the borrower receives ninety-five euros twenty-four."]
+
+  - type: calcul
+    titre: {fr: "EXEMPLE 3.2", en: "EXAMPLE 3.2"}
+    sous_titre: {fr: "un prêt escompté", en: "a discounted loan"}
+    cartouche: {fr: "Moussa rembourse 1 000 € dans 1 an · taux d'escompte de 6 %", en: "Moussa repays €1,000 in 1 year · 6% discount rate"}
+    lignes:
+      - {largeur: 820, tex: {fr: '1\,000\times 0{,}06=60\ \text{€ retenus}\qquad 1\,000-60=940\ \text{€ reçus}', en: '1{,}000\times 0.06=\text{€}60\ \text{withheld}\qquad 1{,}000-60=\text{€}940\ \text{received}'}, a: [0, 0.7]}
+      - {largeur: 820, tex: {fr: 'i=\dfrac{60}{940}=\dfrac{0{,}06}{1-0{,}06}=0{,}06383', en: 'i=\dfrac{60}{940}=\dfrac{0.06}{1-0.06}=0.06383'}, a: [1, 0.4]}
+    resultat: {tex: {fr: 'i=6{,}38\ \%', en: 'i=6.38\%'}, a: [1, 0.9]}
+    verification:
+      a: [2, 0.2]
+      bulle: {fr: "6 % d'escompte coûtent 6,38 % d'intérêt", en: "A 6% discount costs 6.38% interest"}
+    voix:
+      fr: ["Exemple résolu. Moussa signe un prêt de mille euros remboursable dans un an, avec un taux d'escompte de six pour cent. La banque retient tout de suite mille fois zéro virgule zéro six, soit soixante euros, et Moussa ne reçoit que neuf cent quarante euros.",
+           "Quel taux d'intérêt paie-t-il vraiment ? Soixante euros pour neuf cent quarante euros reçus, soit zéro virgule zéro six divisé par un moins zéro virgule zéro six. Cela donne six virgule trois huit pour cent.",
+           "Un taux d'escompte de six pour cent coûte donc à Moussa un taux d'intérêt de six virgule trois huit pour cent. Compare toujours les offres avec le même type de taux."]
+      en: ["Worked example. Moussa signs a loan of one thousand euros repayable in one year, with a discount rate of six percent. The bank immediately withholds one thousand times zero point zero six, which is sixty euros, and Moussa only receives nine hundred and forty euros.",
+           "What interest rate is he really paying? Sixty euros for nine hundred and forty euros received, which is zero point zero six divided by one minus zero point zero six. That gives six point three eight percent.",
+           "So a six percent discount rate costs Moussa an interest rate of six point three eight percent. Always compare offers using the same kind of rate."]
+
+  - type: erreur
+    titre: {fr: "ERREUR FRÉQUENTE", en: "COMMON MISTAKE"}
+    bulle: {fr: "d et i, c'est pareil ?", en: "Are d and i the same thing?"}
+    faux: {fr: 'd=6\ \%\ \Rightarrow\ i=6\ \%', en: 'd=6\%\ \Rightarrow\ i=6\%'}
+    explication: {fr: 'i\ \text{rapporte l’intérêt au début,}\ d\ \text{à la fin}', en: 'i\ \text{compares interest to the start,}\ d\ \text{to the end}'}
+    cartouche: {fr: "Un taux d'escompte cache toujours un taux d'intérêt plus élevé.", en: "A discount rate always hides a higher interest rate."}
+    correction: {fr: 'i=\dfrac{d}{1-d}=\dfrac{0{,}06}{0{,}94}=6{,}38\ \%', en: 'i=\dfrac{d}{1-d}=\dfrac{0.06}{0.94}=6.38\%'}
+    voix:
+      fr: ["Erreur fréquente, confondre le taux d'escompte et le taux d'intérêt. Un prêt escompté à six pour cent n'est pas un prêt à six pour cent d'intérêt.",
+           "L'intérêt est le même, soixante euros, mais il est comparé à neuf cent quarante euros reçus, et non à mille euros remboursés. Le vrai taux d'intérêt vaut d divisé par un moins d, soit six virgule trois huit pour cent."]
+      en: ["A common mistake is confusing the discount rate with the interest rate. A loan discounted at six percent is not a loan at six percent interest.",
+           "The interest is the same, sixty euros, but it is compared to nine hundred and forty euros received, not to one thousand euros repaid. The true interest rate is d divided by one minus d, which is six point three eight percent."]
+
+  - type: exercice
+    sous_titre: {fr: "exercice 3.1 · type examen", en: "exercise 3.1 · exam style"}
+    pause: 10
+    enonce:
+      fr: "4 000 € dans 3 ans et 6 000 € dans 8 ans, au taux de 4 %.\n(a) Valeur actuelle ? (b) Taux d'escompte ? (c) Paiement unique dans 5 ans ?"
+      en: "€4,000 in 3 years and €6,000 in 8 years, at 4%.\n(a) Present value? (b) Discount rate? (c) Single payment in 5 years?"
+    lignes:
+      - {largeur: 820, tex: {fr: '(a)\ 4\,000\,v^{3}+6\,000\,v^{8}=3\,555{,}99+4\,384{,}14=7\,940{,}13\ \text{€}', en: '(a)\ 4{,}000\,v^{3}+6{,}000\,v^{8}=3{,}555.99+4{,}384.14=\text{€}7{,}940.13'}, a: [1, 0.3]}
+      - {largeur: 820, tex: {fr: '(b)\ d=\dfrac{0{,}04}{1{,}04}=3{,}85\ \%', en: '(b)\ d=\dfrac{0.04}{1.04}=3.85\%'}, a: [2, 0.3]}
+    resultat: {tex: {fr: '(c)\ 9\,660{,}38\ \text{€}', en: '(c)\ \text{€}9{,}660.38'}}
+    voix:
+      fr: ["Voici le problème de type examen du début. Un assuré recevra quatre mille euros dans trois ans et six mille euros dans huit ans, au taux de quatre pour cent. Calcule la valeur actuelle, puis le taux d'escompte, puis le paiement unique dans cinq ans qui serait équivalent. Mets la vidéo sur pause.",
+           "Pour la question a, quatre mille fois v puissance trois donne trois mille cinq cent cinquante-cinq euros quatre-vingt-dix-neuf. Six mille fois v puissance huit donne quatre mille trois cent quatre-vingt-quatre euros quatorze. La valeur actuelle vaut sept mille neuf cent quarante euros treize.",
+           "Pour la question b, d vaut zéro virgule zéro quatre divisé par un virgule zéro quatre, soit trois virgule huit cinq pour cent.",
+           "Pour la question c, on transporte la valeur actuelle à la date cinq, en multipliant par un virgule zéro quatre puissance cinq, soit un virgule deux un six six cinq trois. Cela donne neuf mille six cent soixante euros trente-huit. Un seul paiement de ce montant dans cinq ans équivaut aux deux paiements promis."]
+      en: ["Here is the exam-style problem from the start. A policyholder will receive four thousand euros in three years and six thousand euros in eight years, at a rate of four percent. Compute the present value, then the discount rate, then the equivalent single payment in five years. Pause the video.",
+           "For question a, four thousand times v to the power three gives three thousand five hundred and fifty-five euros ninety-nine. Six thousand times v to the power eight gives four thousand three hundred and eighty-four euros fourteen. The present value is seven thousand nine hundred and forty euros thirteen.",
+           "For question b, d is zero point zero four divided by one point zero four, which is three point eight five percent.",
+           "For question c, we carry the present value to time five, multiplying by one point zero four to the power five, which is one point two one six six five three. That gives nine thousand six hundred and sixty euros thirty-eight. A single payment of this amount in five years is equivalent to the two promised payments."]
+
+  - type: scene
+    titre: {fr: "RÉSUMÉ", en: "SUMMARY"}
+    x_liste: 640
+    liste:
+      - {texte: {fr: "Facteur d'actualisation : v = 1 / (1 + i)", en: "Discount factor: v = 1 / (1 + i)"}, a: [0, 0.3]}
+      - {texte: {fr: "Valeur actuelle : A v puissance t", en: "Present value: A v to the power t"}, a: [0, 0.7]}
+      - {texte: {fr: "Ramener tout à la même date, puis additionner", en: "Bring everything to one date, then add"}, a: [1, 0.2]}
+      - {texte: {fr: "Taux d'escompte : d = i / (1 + i) = 1 − v", en: "Discount rate: d = i / (1 + i) = 1 − v"}, a: [2, 0.2]}
+    persos: [{nom: john-joie, x: 330, hauteur: 560}]
+    voix:
+      fr: ["Résumons. Le facteur d'actualisation v vaut un divisé par un plus i. La valeur actuelle d'une somme A payable dans t années vaut A fois v puissance t.",
+           "Des sommes versées à des dates différentes se comparent et s'additionnent seulement après avoir été ramenées à la même date.",
+           "Le taux d'escompte d mesure l'intérêt payé d'avance. Il vaut i divisé par un plus i, ou encore un moins v, et il est toujours un peu plus petit que i."]
+      en: ["Let us sum up. The discount factor v equals one divided by one plus i. The present value of an amount A payable in t years is A times v to the power t.",
+           "Sums paid at different dates can be compared and added only after being brought to the same date.",
+           "The discount rate d measures interest paid in advance. It equals i divided by one plus i, or one minus v, and it is always a little smaller than i."]
+
+  - type: retenir
+    bruitages: [{nom: jingle, a: [2, 1.0, 0.4], volume: 2.5}]
+    pause_fin: 3.0
+    formule: 'v=\dfrac{1}{1+i}\qquad VA=A\,v^{t}\qquad d=1-v'
+    phrase:
+      fr: "On ne compare et on n'additionne des euros qu'à la même date : actualiser, c'est diviser par (1 + i) chaque année."
+      en: "Euros are only compared and added at the same date: discounting means dividing by (1 + i) every year."
+    bulle: {fr: "Ta réponse en commentaire !", en: "Your answer in the comments!"}
+    suite: {fr: "Vidéo 4 : Taux équivalents : nominal, effectif et force d'intérêt", en: "Video 4: Equivalent rates: nominal, effective and force of interest"}
+    voix:
+      fr: ["À retenir, actualiser, c'est diviser par un plus i chaque année, et l'on n'additionne jamais des euros de dates différentes sans les ramener à la même date.",
+           "Et toi, voici ta question. Au taux de cinq pour cent, que vaut aujourd'hui une promesse de mille euros dans dix ans ? Donne ta réponse en commentaire, avec ton calcul ! Si cet épisode t'a aidé, clique sur j'aime, partage la vidéo et abonne-toi pour suivre le parcours actuariel.",
+           "Merci d'avoir suivi cet épisode, et bravo d'être allé jusqu'au bout ! Dans la prochaine vidéo, taux équivalents, nominal, effectif et force d'intérêt, nous verrons comment comparer un taux mensuel et un taux annuel. À très bientôt !"]
+      en: ["Key takeaway, discounting means dividing by one plus i every year, and we never add euros from different dates without bringing them to the same date.",
+           "Now here is your question. At a rate of five percent, what is a promise of one thousand euros in ten years worth today? Give your answer in the comments, with your working! If this episode helped you, like the video, share it and subscribe to follow the actuarial path.",
+           "Thanks for watching this episode, and well done for making it to the end! In the next video, equivalent rates, nominal, effective and force of interest, we will see how to compare a monthly rate with an annual rate. See you very soon!"]
+
+verifier:
+  - {expression: "4000 / 1.04 ** 3", attendu: 3555.99, tolerance: 0.005, libelle: "Accroche et exercice 3.1 a : premier paiement"}
+  - {expression: "6000 / 1.04 ** 8", attendu: 4384.14, tolerance: 0.005, libelle: "Exercice 3.1 a : second paiement"}
+  - {expression: "4000 / 1.04 ** 3 + 6000 / 1.04 ** 8", attendu: 7940.13, tolerance: 0.005, libelle: "Exercice 3.1 a : valeur actuelle"}
+  - {expression: "0.04 / 1.04", attendu: 0.0385, tolerance: 0.00005, libelle: "Exercice 3.1 b : taux d'escompte"}
+  - {expression: "1.04 ** 5", attendu: 1.216653, tolerance: 0.000001, libelle: "Exercice 3.1 c : facteur"}
+  - {expression: "(4000 / 1.04 ** 3 + 6000 / 1.04 ** 8) * 1.04 ** 5", attendu: 9660.38, tolerance: 0.005, libelle: "Exercice 3.1 c : paiement unique"}
+  - {expression: "1 / 1.04", attendu: 0.961538, tolerance: 0.000001, libelle: "Ex. 1.1 : v"}
+  - {expression: "1 / 1.04 ** 5", attendu: 0.821927, tolerance: 0.000001, libelle: "Ex. 1.1 : v puissance 5"}
+  - {expression: "10000 / 1.04 ** 5", attendu: 8219.27, tolerance: 0.005, libelle: "Ex. 1.1 : valeur actuelle"}
+  - {expression: "1.03 ** 35", attendu: 2.8139, tolerance: 0.00005, libelle: "Ex. 1.2 : facteur"}
+  - {expression: "3376.63 / 1.03 ** 35", attendu: 1200, tolerance: 0.01, libelle: "Ex. 1.2 : valeur actuelle"}
+  - {expression: "10000 * 0.96 ** 5", attendu: 8153.73, tolerance: 0.005, libelle: "Erreur 1 : mauvais calcul"}
+  - {expression: "1 / 1.06 ** 4", attendu: 0.792094, tolerance: 0.000001, libelle: "Exercice 1.1 : v puissance 4"}
+  - {expression: "8000 / 1.06 ** 4", attendu: 6336.75, tolerance: 0.005, libelle: "Exercice 1.1 : valeur actuelle"}
+  - {expression: "5600 / 1.04 ** 3", attendu: 4978.38, tolerance: 0.005, libelle: "Ex. 2.1 : valeur actuelle"}
+  - {expression: "5000 * 1.04 ** 3", attendu: 5624.32, tolerance: 0.005, libelle: "Ex. 2.1 : 5 000 € placés 3 ans"}
+  - {expression: "1 / 1.05", attendu: 0.952381, tolerance: 0.000001, libelle: "Ex. 2.2 : v"}
+  - {expression: "2000 / 1.05 ** 2", attendu: 1814.06, tolerance: 0.005, libelle: "Ex. 2.2 : premier paiement"}
+  - {expression: "3000 / 1.05 ** 5", attendu: 2350.58, tolerance: 0.005, libelle: "Ex. 2.2 : second paiement"}
+  - {expression: "2000 / 1.05 ** 2 + 3000 / 1.05 ** 5", attendu: 4164.64, tolerance: 0.005, libelle: "Ex. 2.2 : valeur actuelle"}
+  - {expression: "1.03 ** 2", attendu: 1.0609, tolerance: 0.000001, libelle: "Exercice 2.1 : facteur"}
+  - {expression: "1000 / 1.03 ** 2", attendu: 942.60, tolerance: 0.005, libelle: "Exercice 2.1 : valeur actuelle"}
+  - {expression: "0.05 / 1.05", attendu: 0.047619, tolerance: 0.000001, libelle: "Ex. 3.1 : d"}
+  - {expression: "1 - 1 / 1.05", attendu: 0.047619, tolerance: 0.000001, libelle: "Ex. 3.1 : 1 − v"}
+  - {expression: "100 * 0.05 / 1.05", attendu: 4.76, tolerance: 0.005, libelle: "Ex. 3.1 : intérêt d'avance sur 100 €"}
+  - {expression: "100 / 1.05", attendu: 95.24, tolerance: 0.005, libelle: "Ex. 3.1 : somme reçue"}
+  - {expression: "1000 * 0.06", attendu: 60, tolerance: 0.000001, libelle: "Ex. 3.2 : intérêt retenu"}
+  - {expression: "60 / 940", attendu: 0.06383, tolerance: 0.000005, libelle: "Ex. 3.2 : taux d'intérêt"}
+  - {expression: "0.06 / (1 - 0.06)", attendu: 0.06383, tolerance: 0.000005, libelle: "Ex. 3.2 : i = d / (1 − d)"}
+  - {expression: "1000 / 1.05 ** 10", attendu: 613.91, tolerance: 0.005, libelle: "Question du public"}
