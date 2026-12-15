@@ -2,7 +2,7 @@
 
 Tenu à jour par toutes les sessions (Claude, ChatGPT) : **DEC-081**. Avant de proposer une date, lire ce fichier ; après toute livraison, y ajouter sa vidéo et l'annoncer sur l'issue #88. La publication reste manuelle, par JG ; aucune vidéo ne part sans sa validation. Heures de Bruxelles.
 
-Dernière mise à jour : 15/12/2026, 18 h 45 (fil « Assembler la vidéo longue Excel Niveau 1 »).
+Dernière mise à jour : 15/12/2026, 18 h 40, JG : ne pas faire attendre les autres parcours (fil « Assembler la vidéo longue Excel Niveau 1 »).
 
 ## 1. Règles de rythme (DEC-072, complétées par DEC-081)
 
@@ -10,7 +10,7 @@ Dernière mise à jour : 15/12/2026, 18 h 45 (fil « Assembler la vidéo longue 
 |---|---|---|---|
 | Dimanche | Vidéo longue du Parcours statistique | 10 h | 16 h |
 | Mardi → vendredi | Ses 4 Shorts, dans l'ordre | 18 h | minuit |
-| Mercredi | Vidéo longue hors parcours (Excel, épisodes) : au plus une toutes les deux semaines | 10 h | 16 h |
+| Mercredi | Vidéo longue hors parcours (Excel, épisodes, autres parcours), dès qu'elle est validée, sans attendre | 10 h | 16 h |
 | Samedi et lundi | Shorts hors parcours (Excel…), dans l'ordre | 18 h | minuit |
 
 Jamais deux vidéos longues le même jour, jamais deux Shorts à la même heure sur un même compte.
@@ -33,12 +33,12 @@ Jamais deux vidéos longues le même jour, jamais deux Shorts à la même heure 
 | 15 → 18/12 | mar.–ven. | Shorts de la vidéo 1 (4) | Shorts | TikTok, YT Shorts | à confirmer par JG (faits par le fil « Concevoir les leçons ») |
 | 20/12 | dim. | Parcours statistique 2 « D'où viennent les données : sources, échantillons et biais de sélection » | longue | YouTube, Facebook | livrée, attend validation JG |
 | 22 → 25/12 | mar.–ven. | Shorts de la vidéo 2 (4) | Shorts | TikTok, YT Shorts, Reels | livrés (deux jeux : JG choisit) |
+| **23/12** | **mer.** | **Excel, les fondations (cours complet du Niveau 1)**, FR 21 min 53, EN 18 min 35 | longue | YouTube, Facebook, LinkedIn | livrée, attend validation JG ; **date proposée** (le 16/12 reste possible si JG valide ce soir) |
+| 26/12 → 30/01 | sam. et lun. | 11 Shorts Excel (7 leçons puis 4 exercices) : 26, 28/12, 02, 04, 09, 11, 16, 18, 23, 25, 30/01 | Shorts | TikTok, YT Shorts, Reels | livrés |
 | 27/12 | dim. | Parcours statistique 3 « Observer ou expérimenter, mesurer juste et repérer les erreurs de données » | longue | YouTube, Facebook | livrée, attend validation JG |
 | 29/12 → 01/01 | mar.–ven. | Shorts de la vidéo 3 (4) | Shorts | idem | livrés |
 | 03/01/2027 | dim. | Parcours statistique 4 « Outils de calcul 1 » | longue | YouTube, Facebook | livrée (avec et sans plan d'ouverture), attend validation JG |
 | 05 → 08/01 | mar.–ven. | Shorts de la vidéo 4 (4) | Shorts | idem | livrés |
-| **06/01** | **mer.** | **Excel, les fondations (cours complet du Niveau 1)**, FR 21 min 53, EN 18 min 35 | longue | YouTube, Facebook, LinkedIn | livrée, attend validation JG ; **date proposée** (rentrée de janvier, bonnes résolutions) |
-| 09/01 → 13/02 | sam. et lun. | 11 Shorts Excel (7 leçons puis 4 exercices) : 09, 11, 16, 18, 23, 25, 30/01, 01, 06, 08, 13/02 | Shorts | TikTok, YT Shorts, Reels | livrés |
 | 10/01 | dim. | Parcours statistique 5 « Pourcentages, graphiques et premières probabilités » | longue | YouTube, Facebook | livrée, attend validation JG |
 | 12 → 15/01 | mar.–ven. | Shorts de la vidéo 5 (4) | Shorts | idem | livrés |
 | 17/01 | dim. | Parcours statistique 6 « Tableaux de fréquences, histogrammes et forme d'une distribution » | longue | YouTube, Facebook | livrée, attend validation JG |
@@ -49,8 +49,8 @@ Jamais deux vidéos longues le même jour, jamais deux Shorts à la même heure 
 
 | Vidéo | Où | Pourquoi pas de date |
 |---|---|---|
-| « Probabilités totales et formule de Bayes » (manga) | bibliothèque `actu-basics/parcours-actuariel/bayes-manga/` | à refaire avec salutations et page « À suivre » avant publication |
-| « Pourquoi un échantillon peut mentir », « Les pièges de l'intuition (1) » (ancien format) | bibliothèque `actu-basics/ep-s1b/`, `actu-basics/ep-q3/` | en pause (JG, 13/12) ; créneau du mercredi possible si JG les veut |
+| « Probabilités totales et formule de Bayes » (manga) | bibliothèque `actu-basics/parcours-actuariel/bayes-manga/` | à refaire avec salutations et page « À suivre » ; ensuite un mercredi libre (30/12, 06/01…) |
+| « Pourquoi un échantillon peut mentir », « Les pièges de l'intuition (1) » (ancien format) | bibliothèque `actu-basics/ep-s1b/`, `actu-basics/ep-q3/` | en pause (JG, 13/12) ; mercredis libres (30/12, 06/01, 13/01…) si JG les veut |
 
 ## 5. Où sont les fiches
 - Parcours statistique : `mise-en-ligne/parcours-statistique-0N-*.md` dans la bibliothèque du projet (et dossiers DEC-075).
