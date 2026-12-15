@@ -32,6 +32,7 @@ EXEMPLES = {
     "fraction_grille": ({"numerateur": 18, "denominateur": 24}, 4),
     "histogramme": ({"bornes": [0, 10, 20, 30], "effectifs": [4, 9, 5]}, 4),
     "portefeuille": ({"contrats": 2000, "probabilite": 3, "cout": 400, "franchise": 50}, 4),
+    "croissance": ({"capital": 1000, "taux": 10, "annees": 5}, 4),
 }
 
 
@@ -52,6 +53,8 @@ def test_chaque_animation_a_un_exemple_et_un_nombre_d_etapes(nom):
     ("histogramme", {"bornes": [0, 10, 25], "effectifs": [3, 4]}),
     ("portefeuille", {"contrats": 2050, "probabilite": 3, "cout": 400}),
     ("portefeuille", {"contrats": 2000, "probabilite": 3, "cout": 400, "franchise": 400}),
+    ("croissance", {"capital": 1000, "taux": 10, "annees": 12}),
+    ("croissance", {"capital": 1000, "taux": 40, "annees": 5}),
     ("axe_tronque", {"abscisses": ["a", "b"], "valeurs": [100, 160], "tronque": {"min": 140, "max": 150, "pas": 2}}),
     ("somme", {}),
 ])

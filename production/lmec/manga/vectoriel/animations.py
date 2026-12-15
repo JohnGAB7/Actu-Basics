@@ -716,5 +716,95 @@ def portefeuille(o, d):
     return [e_grille, e_sinistres, e_cout, e_prime]
 
 
+# ---------------------------------------------------------------- croissance : intérêt simple contre intérêt composé
+def croissance(o, d):
+    """Un capital C placé n années au taux i : barres de l'intérêt simple C(1 + i t), puis de l'intérêt composé
+    C(1 + i)^t à côté, année par année ; l'écart final est l'intérêt des intérêts."""
+    mn, lg = o.mn, o.lg
+    x0, y0, x1, y1 = o.zone
+    C, pc, n = d["capital"], d["taux"], d["annees"]
+    i = pc / 100
+    simple = [C * (1 + i * t) for t in range(n + 1)]
+    compose = [C * (1 + i) ** t for t in range(n + 1)]
+
+    def n_(v, dec=0):
+        return fmt(v, lg, dec).replace(",", "{,}").replace(" ", r"\,")
+
+    def m_(v, dec=0):
+        t = n_(v, dec)
+        return (t + r"\ \text{€}") if lg == "fr" else (r"\text{€}" + t)
+
+    def dec_(v):
+        return 0 if abs(v - round(v)) < 1e-9 else 2
+
+    R = Repere(o, x0 + 150, y0 + 150, x1 - 520, y1 - 90)
+    hi = compose[-1]
+    pas = pas_joli(hi, 4)
+    hi_ax = math.ceil(hi / pas) * pas
+    gy = R.graduation(0, hi_ax, pas, lg, "gauche", taille=26)
+    largeur = (R.x1 - R.x0) / (n + 1)
+    w = largeur * 0.36
+    X = lambda t: R.x0 + largeur * (t + 0.5)                                # noqa: E731
+    gx = mn.VGroup()
+    for t in range(n + 1):
+        gx.add(o.texte(str(t), 28).move_to(o.px(X(t), R.y1 + 30)))
+    titre_x = o.texte(mots(lg, "années", "years"), 28).move_to(o.px((R.x0 + R.x1) / 2, R.y1 + 66))
+
+    def barre(v, cx, couleur):
+        h = R.y1 - R.y(v, 0, hi_ax)
+        return mn.Rectangle(width=o.lg_px(w), height=o.lg_px(max(h, 1)), color=ENCRE, stroke_width=4,
+                            fill_color=couleur, fill_opacity=1).move_to(o.px(cx, R.y1 - h / 2))
+
+    b_s = [barre(simple[t], X(t) - w / 2 - 3, BLEU) for t in range(n + 1)]
+    b_c = [barre(compose[t], X(t) + w / 2 + 3, OR) for t in range(n + 1)]
+    f_s = o.formule(r"A(t)=C\,(1+i\,t)", taille=64, couleur=BLEU)
+    f_c = o.formule(r"A(t)=C\,(1+i)^{t}", taille=64)
+    leg_s = mn.VGroup(mn.Square(side_length=o.lg_px(34), color=ENCRE, stroke_width=4, fill_color=BLEU, fill_opacity=1),
+                      o.texte(mots(lg, "intérêt simple", "simple interest"), 30))
+    leg_c = mn.VGroup(mn.Square(side_length=o.lg_px(34), color=ENCRE, stroke_width=4, fill_color=OR, fill_opacity=1),
+                      o.texte(mots(lg, "intérêt composé", "compound interest"), 30))
+    for g in (leg_s, leg_c):
+        g.arrange(mn.RIGHT, buff=o.lg_px(14))
+    leg_s.move_to(o.px(x0 + 330, y0 + 40))
+    leg_c.move_to(o.px(x0 + 330, y0 + 95))
+    f_s.next_to(leg_s, mn.RIGHT, buff=o.lg_px(40))
+    f_c.next_to(leg_c, mn.RIGHT, buff=o.lg_px(40))
+    rx = (R.x1 + 60 + x1) / 2
+    ls = o.formule(rf"A({n})={m_(simple[-1], dec_(simple[-1]))}", taille=80, couleur=BLEU)
+    lc = o.formule(rf"A({n})={m_(compose[-1], dec_(compose[-1]))}", taille=80)
+    ecart = compose[-1] - simple[-1]
+    res = o.carte(o.formule(rf"\text{{{mots(lg, 'écart', 'gap')}}}={m_(ecart, dec_(ecart))}", taille=72), fond=OR)
+    note = o.texte(mots(lg, "les intérêts des intérêts", "interest on interest"), 30, ALERTE)
+    larg = o.lg_px(x1 - R.x1 - 80)
+    for m in (ls, lc, res, note):
+        if m.width > larg:
+            m.scale(larg / m.width)
+    ls.move_to(o.px(rx, R.y0 + 60))
+    lc.move_to(o.px(rx, R.y0 + 190))
+    res.move_to(o.px(rx, R.y0 + 340))
+    note.next_to(res, mn.DOWN, buff=o.lg_px(18))
+    for m in (ls, lc, res, note, f_s, f_c, leg_s, leg_c):
+        o.dans_zone(m)
+
+    def e_axes():
+        return o.Suite([[mn.Create(R.axes()), mn.FadeIn(gy), mn.FadeIn(gx), mn.FadeIn(titre_x)]])
+
+    def e_simple():
+        return o.Suite([[mn.FadeIn(leg_s), mn.Write(f_s)],
+                        [mn.LaggedStart(*[mn.GrowFromEdge(b, mn.DOWN) for b in b_s], lag_ratio=0.3)],
+                        [mn.Write(ls)]])
+
+    def e_compose():
+        return o.Suite([[mn.FadeIn(leg_c), mn.Write(f_c)],
+                        [mn.LaggedStart(*[mn.GrowFromEdge(b, mn.DOWN) for b in b_c], lag_ratio=0.3)],
+                        [mn.Write(lc)]])
+
+    def e_ecart():
+        haut = mn.SurroundingRectangle(mn.VGroup(b_s[-1], b_c[-1]), color=ALERTE, stroke_width=TRAIT, buff=0.06)
+        return o.Suite([[mn.Create(haut)], [mn.FadeIn(res, scale=1.3)], [mn.FadeIn(note)]])
+
+    return [e_axes, e_simple, e_compose, e_ecart]
+
+
 ANIMATIONS = {f.__name__: f for f in (axe_tronque, double_echelle, surface, puissances_10, somme, ecarts_moyenne,
-                                      fraction_grille, histogramme, portefeuille)}
+                                      fraction_grille, histogramme, portefeuille, croissance)}
