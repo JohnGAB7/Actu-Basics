@@ -52,6 +52,13 @@ Jamais deux vidéos longues le même jour, jamais deux Shorts à la même heure 
 | « Probabilités totales et formule de Bayes » (manga) | bibliothèque `actu-basics/parcours-actuariel/bayes-manga/` | à refaire avec salutations et page « À suivre » ; ensuite un mercredi libre (30/12, 06/01…) |
 | « Pourquoi un échantillon peut mentir », « Les pièges de l'intuition (1) » (ancien format) | bibliothèque `actu-basics/ep-s1b/`, `actu-basics/ep-q3/` | en pause (JG, 13/12) ; mercredis libres (30/12, 06/01, 13/01…) si JG les veut |
 
+## 4 bis. Parcours à produire (DEC-082, 15/12/2026)
+
+| Parcours | Contenu | Créneau prévu | État |
+|---|---|---|---|
+| Parcours actuariel (refonte manga) | séances A1 (intérêt et annuités, taux nominaux, perpétuités, prêts, obligations) puis la suite, refaites en manga | mercredis libres (30/12, 06/01, 13/01…), Shorts samedi et lundi après ceux d'Excel, ou autre jour fixe choisi par JG | fil dédié à ouvrir ; dates ajoutées ici à chaque livraison |
+| Parcours probabilités | vidéo 1 | à fixer à la livraison (même logique : un jour fixe par parcours) | fil dédié à ouvrir |
+
 ## 5. Où sont les fiches
 - Parcours statistique : `mise-en-ligne/parcours-statistique-0N-*.md` dans la bibliothèque du projet (et dossiers DEC-075).
 - Excel : `actu-basics-excel/niveau-1-cours-complet/fiche-mise-en-ligne.md` et `shorts/shorts-fr.md`, `shorts-en.md`.
