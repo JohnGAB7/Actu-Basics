@@ -35,7 +35,7 @@ English playlist: « Statistics path ».
 | 14 | Corrélation ou causalité, et droite des moindres carrés | Correlation or causation, and the least squares line | S3.06 Corrélation n'est pas causalité ; S3.07 Tracer une droite dans un nuage | fil « Concevoir les leçons » |
 | 15 | Évolutions dans le temps : indices et moyennes mobiles | Change over time: index numbers and moving averages | S3.08 Évolutions dans le temps : indices et moyennes mobiles | fil « Parcours actuariel » |
 | 16 | Explorer un jeu de données de A à Z | Exploring a dataset from A to Z | S3.09 Explorer un jeu de données de A à Z | fil « Concevoir les leçons » |
-| | **Niveau 2 · Probabilités** : ces vidéos passent au Parcours probabilités (DEC-083, `parcours-probabilites.md`), qui va jusqu'à l'examen P | | | |
+| | **Niveau 2 · Probabilités** : ces vidéos passent au Parcours probabilités (DEC-084, `parcours-probabilites.md`), qui va jusqu'à l'examen P | | | |
 | 17 | Définir une probabilité et simuler le hasard | Defining probability and simulating chance | S4.01 Qu'est-ce qu'une probabilité ? ; S4.02 Simuler le hasard | fil « Parcours actuariel » |
 | 18 | Dénombrer : principe multiplicatif et combinaisons | Counting: the multiplication rule and combinations | S4.03 Compter sans tout écrire : le principe multiplicatif ; S4.04 Combinaisons : choisir sans ordre | fil « Concevoir les leçons » |
 | 19 | Union, intersection, complément et paradoxe des anniversaires | Union, intersection, complement and the birthday problem | S4.05 Événements : complément, union, intersection ; S4.06 Le paradoxe des anniversaires | fil « Parcours actuariel » |

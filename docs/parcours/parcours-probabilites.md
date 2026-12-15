@@ -4,7 +4,7 @@
 
 English playlist: « Probability path ».
 
-## Décision de départ (DEC-083, JG, 15/12/2026)
+## Décision de départ (DEC-084, JG, 15/12/2026)
 
 Le Parcours probabilités **reprend** les vidéos de probabilités du plan du Parcours statistique (vidéos 17 à 30, niveau 2 « Probabilités » de `parcours-statistique.md`) **et va plus loin**, jusqu'au niveau de l'examen P (Probability) de la Society of Actuaries. Aucune vidéo de probabilités n'est faite deux fois. Le Parcours statistique garde ses « Outils de calcul » ; une vidéo de probabilités qui en a besoin le dit dans ses prérequis.
 

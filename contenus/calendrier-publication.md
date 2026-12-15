@@ -20,10 +20,12 @@ Jamais deux vidéos longues le même jour, jamais deux Shorts à la même heure 
 | Format | Plateformes | Remarques |
 |---|---|---|
 | Vidéo longue 16:9 | YouTube @actubasics (FR) et @actu-basics_en (EN) | Fiche de mise en ligne de la vidéo. |
-| | Page Facebook (quand JG l'aura créée) | Même jour, 2 h après YouTube ; FR puis EN, ou FR seul selon la page choisie. |
+| | Page Facebook « Actu-Basics » (existe, à réveiller : photo, couverture, bio du kit) | Même jour, 2 h après YouTube : FR puis EN. |
 | | LinkedIn (si JG ouvre le compte) | Surtout Excel (public professionnel) : publication avec le Short de la leçon 1 et le lien YouTube. |
-| Shorts 9:16 (DEC-071) | TikTok, YouTube Shorts, Reels Instagram et Reels Facebook (si les comptes existent) | Même fichier et même heure partout ; sans logo ni mention de YouTube. Vérifier la durée maximale de chaque plateforme au moment de publier (nos Shorts font moins de 3 min). |
+| Shorts 9:16 (DEC-071) | TikTok (un seul compte Actu-Basics de JG, une liste de lecture par parcours, DEC-083), YouTube Shorts, Reels Instagram (FR sur **actu_basics_fr**, EN sur **actu_basics_en**) et Reels de la page Facebook « Actu-Basics » | Même fichier et même heure partout ; sans logo ni mention de YouTube. Vérifier la durée maximale de chaque plateforme au moment de publier (nos Shorts font moins de 3 min). |
 | Fiche-résumé PDF | Site Actu-Basics (`docs/fiches/`) | En ligne avant la vidéo, lien dans la description. |
+
+Comptes connus (capture de JG, 15/12/2026) : YouTube @actubasics et @actu-basics_en ; page Facebook « Actu-Basics » ; Instagram actu_basics_fr et actu_basics_en ; TikTok : nom à confirmer. Les autres comptes Meta de JG ne servent pas à Actu-Basics.
 
 ## 3. Calendrier
 
@@ -57,7 +59,7 @@ Jamais deux vidéos longues le même jour, jamais deux Shorts à la même heure 
 | Parcours | Contenu | Créneau prévu | État |
 |---|---|---|---|
 | Parcours actuariel (refonte manga) | séances A1 (intérêt et annuités, taux nominaux, perpétuités, prêts, obligations) puis la suite, refaites en manga | mercredis libres (30/12, 06/01, 13/01…), Shorts samedi et lundi après ceux d'Excel, ou autre jour fixe choisi par JG | fil dédié à ouvrir ; dates ajoutées ici à chaque livraison |
-| Parcours probabilités (DEC-083 : reprend les vidéos 17 à 30 du plan statistique, jusqu'à l'examen P) | vidéo 1 « Expérience aléatoire, univers, événements et définition d'une probabilité » | **proposition** : le samedi (FR 10 h, EN 16 h), dès le **samedi 02/01/2027** si JG valide la vidéo ; ses Shorts du mardi au vendredi à 13 h (FR) et 21 h (EN), pour ne pas croiser ceux du Parcours statistique (18 h, minuit) | fil « Produire la vidéo 1 du Parcours Probabilités » : rendu en cours, attend validation JG |
+| Parcours probabilités (DEC-084 : reprend les vidéos 17 à 30 du plan statistique, jusqu'à l'examen P) | vidéo 1 « Expérience aléatoire, univers, événements et définition d'une probabilité » | **proposition** : le samedi (FR 10 h, EN 16 h), dès le **samedi 02/01/2027** si JG valide la vidéo ; ses Shorts du mardi au vendredi à 13 h (FR) et 21 h (EN), pour ne pas croiser ceux du Parcours statistique (18 h, minuit) | fil « Produire la vidéo 1 du Parcours Probabilités » : rendu en cours, attend validation JG |
 
 ## 5. Où sont les fiches
 - Parcours statistique : `mise-en-ligne/parcours-statistique-0N-*.md` dans la bibliothèque du projet (et dossiers DEC-075).
