@@ -132,5 +132,19 @@ def histogramme(d: dict) -> int:
     return 4
 
 
+def portefeuille(d: dict) -> int:
+    """Un portefeuille de n contrats en 100 cases, p % sinistrés, coût attendu, prime pure p × C (avec `franchise` :
+    p × (C − d)). Étapes : grille ; sinistres attendus ; coût attendu ; prime pure."""
+    _exiger(d, "contrats", "probabilite", "cout")
+    n, p, c = d["contrats"], d["probabilite"], d["cout"]
+    if not (isinstance(n, int) and n % 100 == 0 and 100 <= n <= 1_000_000):
+        raise PageInvalide("vecto portefeuille : contrats multiple de 100 (100 à 1 000 000)")
+    if not (isinstance(p, int) and 1 <= p <= 30):
+        raise PageInvalide("vecto portefeuille : probabilite en pour cent entier (1 à 30)")
+    if c <= 0 or (d.get("franchise") is not None and not 0 < d["franchise"] < c):
+        raise PageInvalide("vecto portefeuille : coût positif, franchise entre 0 et le coût")
+    return 4
+
+
 ANIMATIONS = {f.__name__: f for f in (axe_tronque, double_echelle, surface, puissances_10, somme, ecarts_moyenne,
-                                      fraction_grille, histogramme)}
+                                      fraction_grille, histogramme, portefeuille)}

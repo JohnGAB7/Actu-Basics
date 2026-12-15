@@ -1,0 +1,609 @@
+# Parcours actuariel, vidéo 1 (DEC-082) : « Le métier d'actuaire : risque, contrat d'assurance et prime pure ».
+# BROUILLON, non validé par JG. Écrite le 15/12/2026 par le fil « Refaire le Parcours Actuariat en manga »
+# (plan : docs/parcours/parcours-actuariel-manga.md). Refonte manga du pilote A0.01 « Actuaire : comment les maths aident
+# à prendre des décisions face au risque » (en ligne depuis le 11/11) et de ses deux extraits ; exemples et exercices neufs.
+# Compétences : décrire le métier d'actuaire et ses trois questions ; nommer les éléments d'un contrat d'assurance ;
+# calculer une prime pure (p × C), l'effet d'une franchise et une prime commerciale avec chargement.
+# Prérequis : pourcentages et multiplication (Parcours statistique, vidéos 4 et 5).
+# Hypothèses (dites à l'écran) : au plus un sinistre de chaque sorte par contrat et par an ; coût fixe ; chargement
+# en pourcentage de la prime pure. Fil rouge proposé : Marvette signe le contrat d'épargne-pension de DEC-020
+# (docs/actuariat/FIL-ROUGE.md), 100 € par mois de 30 à 65 ans ; John est l'actuaire. Actu-Basics Assurance / Insurance :
+# entreprise fictive, annoncée comme telle. Montants en euros dans les deux langues (comme le fil rouge).
+# Faits externes (organismes et examens) : repris du pilote A0.01 validé par JG le 11/11 après relecture ; voix sans sigle.
+# Image : objets/telephone-ecran-casse.png (Pixabay 2034989, DEC-063) ; décors et autres objets déjà dans assets/.
+id: 2026-12-manga-act-01-metier-contrat-prime-pure
+type_fiche: manga
+langues: [fr, en]
+competence:
+  fr: "Décrire le métier d'actuaire, nommer les éléments d'un contrat d'assurance, et calculer une prime pure, l'effet d'une franchise et une prime commerciale"
+  en: "Describe the actuarial profession, name the parts of an insurance contract, and compute a pure premium, the effect of a deductible and a gross premium"
+validation:
+  statut: brouillon
+
+editions:
+  fr:
+    titre: "Le métier d'actuaire : risque, contrat d'assurance et prime pure | Parcours actuariel 1"
+    miniature: "12 € : LE PRIX DU RISQUE"
+    description: >-
+      Premier épisode du Parcours actuariel, du niveau bac jusqu'aux examens professionnels d'actuariat. John,
+      actuaire, ouvre les portes de son métier : mettre des chiffres sur un avenir incertain. Tu apprends ce que fait
+      un actuaire et les trois questions qu'il se pose toujours ; les éléments d'un contrat d'assurance (garantie,
+      exclusions, prime, prestation, franchise, durée) ; et ton premier calcul actuariel : la prime pure, probabilité
+      fois coût, l'effet d'une franchise, puis la prime commerciale. Définitions formelles, animation du portefeuille,
+      exemples résolus pas à pas, erreurs fréquentes et exercices corrigés jusqu'au type examen. Actu-Basics Assurance
+      est une entreprise fictive, et tous ses chiffres sont inventés.
+    hashtags: ["#actuariat", "#assurance", "#primepure", "#maths", "#manga"]
+  en:
+    titre: "The actuarial profession: risk, the insurance contract and the pure premium | Actuarial path 1"
+    miniature: "€12: THE PRICE OF RISK"
+    description: >-
+      First episode of the Actuarial path, from high school to professional actuarial exams. John, an actuary, opens
+      the doors of his profession: putting numbers on an uncertain future. You learn what an actuary does and the three
+      questions they always ask; the parts of an insurance contract (cover, exclusions, premium, benefit, deductible,
+      term); and your first actuarial calculation: the pure premium, probability times cost, the effect of a
+      deductible, then the gross premium. Formal definitions, an animated portfolio, worked examples step by step,
+      common mistakes and solved exercises up to exam level. Actu-Basics Insurance is a fictional company, and all its
+      figures are made up.
+    hashtags: ["#actuarial", "#insurance", "#purepremium", "#maths", "#manga"]
+
+pages:
+  # ------------------------------------------------------------------ ouverture
+  - type: scene
+    decor: bureau-assurance
+    decor_trace: true
+    ambiance: bureau
+    bruitages: [{nom: jingle, a: [-1, 0.0], volume: 2.5}]
+    pause_debut: 3.0
+    opacite_decor: 0.65
+    profondeur: 30
+    objets: [{nom: smartphone, x: 1000, y: 560, hauteur: 260, anim: trace, a: [1, 0.2]}]
+    persos: [{nom: john-salue, x: 330, hauteur: 600, parle: true}, {nom: lina-surprise, x: 1620, hauteur: 520, a: [1, 0.0]}]
+    bulles:
+      - {texte: {fr: "Personne ne sait s'il sera volé… et pourtant, il a un prix !", en: "Nobody knows if it will be stolen… and yet it has a price!"}, x: 1000, y: 200, largeur: 520, a: [2, 0.2], queue: [0.2, 1.2]}
+    cartouche: {texte: {fr: "Mettre un prix sur un risque qui ne s'est pas encore produit", en: "Putting a price on a risk that has not happened yet"}, a: [3, 0.0]}
+    voix:
+      fr: ["Bonjour et bienvenue dans le parcours actuariel d'Actu-Basics ! Je suis John, et je suis actuaire.",
+           "Lina vient d'acheter un téléphone. Sera-t-il volé cette année ? Personne ne le sait, ni Lina, ni moi.",
+           "Pourtant, un assureur doit dire dès aujourd'hui combien coûte la protection de ce téléphone. Comment fixer le prix d'un risque qui ne s'est pas encore produit ?",
+           "C'est exactement le travail d'un actuaire. Dans ce premier épisode, tu découvres le métier, le contrat d'assurance, et ton premier calcul actuariel, la prime pure."]
+      en: ["Hello and welcome to the Actu-Basics actuarial path! I am John, and I am an actuary.",
+           "Lina has just bought a phone. Will it be stolen this year? Nobody knows, not Lina, and not me.",
+           "Yet an insurer must say today how much it costs to protect this phone. How do you set the price of a risk that has not happened yet?",
+           "That is exactly an actuary's job. In this first episode, you discover the profession, the insurance contract, and your first actuarial calculation, the pure premium."]
+
+  - type: scene
+    titre: {fr: "LA QUESTION D'EXAMEN", en: "THE EXAM QUESTION"}
+    decor: bureau-assurance
+    opacite_decor: 0.3
+    x_liste: 620
+    liste:
+      - {texte: {fr: "4 000 téléphones assurés · vol : 2 %, 500 €", en: "4,000 insured phones · theft: 2%, €500"}, a: [0, 0.4]}
+      - {texte: {fr: "Écran cassé : 15 %, 100 € · franchise de 50 €", en: "Broken screen: 15%, €100 · €50 deductible"}, a: [1, 0.0]}
+      - {texte: {fr: "Chargement de 20 % : quelle prime commerciale ?", en: "20% loading: what gross premium?"}, a: [1, 0.6]}
+    persos: [{nom: cubo-montre, x: 1700, hauteur: 380}]
+    voix:
+      fr: ["À la fin de cette vidéo, tu sauras résoudre ce problème de type examen. L'entreprise fictive Actu-Basics Assurance assure quatre mille téléphones. Un vol a deux pour cent de chances de se produire et coûte cinq cents euros.",
+           "Un écran cassé a quinze pour cent de chances et coûte cent euros. Une franchise de cinquante euros s'applique à chaque sinistre. Avec un chargement de vingt pour cent, quelle prime commerciale l'assureur doit-il demander ? On le résoudra ensemble à la fin."]
+      en: ["By the end of this video, you will solve this exam-style problem. The fictional company Actu-Basics Insurance insures four thousand phones. A theft has a two percent chance of happening and costs five hundred euros.",
+           "A broken screen has a fifteen percent chance and costs one hundred euros. A deductible of fifty euros applies to each claim. With a twenty percent loading, what gross premium should the insurer charge? We will solve it together at the end."]
+
+  - type: scene
+    decor: bureau-assurance
+    opacite_decor: 0.35
+    persos: [{nom: cubo-face, x: 960, hauteur: 520, parle: true}]
+    bulles: [{texte: {fr: "Prérequis : les pourcentages !", en: "Prerequisite: percentages!"}, x: 960, y: 230, largeur: 560, a: [0, 0.2]}]
+    voix:
+      fr: ["Ceci est le premier épisode du parcours actuariel. Tu as seulement besoin des pourcentages et de la multiplication, vus dans les vidéos quatre et cinq du parcours statistique."]
+      en: ["This is the first episode of the actuarial path. You only need percentages and multiplication, covered in videos four and five of the statistics path."]
+
+  - type: scene
+    titre: {fr: "AU PROGRAMME", en: "WHAT YOU WILL LEARN"}
+    x_liste: 880
+    liste:
+      - {texte: {fr: "Le métier d'actuaire et ses trois questions", en: "The actuarial profession and its three questions"}, a: [1, 0.0]}
+      - {texte: {fr: "Le contrat d'assurance", en: "The insurance contract"}, a: [2, 0.0]}
+      - {texte: {fr: "Prime pure, franchise et prime commerciale", en: "Pure premium, deductible and gross premium"}, a: [3, 0.0]}
+    persos: [{nom: john-presente, x: 370, hauteur: 520}]
+    voix:
+      fr: ["Voici les trois chapitres de cet épisode.",
+           "Un, ce que fait un actuaire, et les trois questions qu'il se pose toujours.",
+           "Deux, ce que contient un contrat d'assurance, et pourquoi l'assureur fixe son prix avant de connaître ses coûts.",
+           "Trois, la prime pure, l'effet d'une franchise, puis la prime commerciale que paie vraiment le client."]
+      en: ["Here are the three chapters of this episode.",
+           "One, what an actuary does, and the three questions they always ask.",
+           "Two, what an insurance contract contains, and why the insurer sets its price before knowing its costs.",
+           "Three, the pure premium, the effect of a deductible, then the gross premium the customer really pays."]
+
+  # ------------------------------------------------------------------ chapitre 1 · le métier
+  - type: scene
+    titre: {fr: "CHAPITRE 1", en: "CHAPTER 1"}
+    sous_titre: {fr: "le métier d'actuaire", en: "the actuarial profession"}
+    decor: bureau-executif
+    decor_trace: true
+    ambiance: bureau
+    profondeur: 24
+    objets: [{nom: tablette-graphique, x: 1000, y: 560, hauteur: 280, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: lina-reflechie, x: 330, hauteur: 520}]
+    bulles: [{texte: {fr: "Actuaire… c'est un comptable ?", en: "Actuary… is that an accountant?"}, x: 1320, y: 340, largeur: 440, a: [0, 0.6]}]
+    voix:
+      fr: ["Passons au chapitre un, le métier d'actuaire. Lina se demande si un actuaire est une sorte de comptable.",
+           "Pas tout à fait. Un comptable enregistre ce qui s'est déjà passé. Un actuaire, lui, s'occupe de ce qui n'est pas encore arrivé."]
+      en: ["Let us move on to chapter one, the actuarial profession. Lina wonders whether an actuary is a kind of accountant.",
+           "Not quite. An accountant records what has already happened. An actuary deals with what has not happened yet."]
+
+  - type: definition
+    style: tableau
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "l'actuaire", en: "the actuary"}
+    hypotheses:
+      fr: "Un actuaire évalue les conséquences financières d'événements futurs incertains,\navec les probabilités, la statistique et les mathématiques financières."
+      en: "An actuary assesses the financial consequences of uncertain future events,\nusing probability, statistics and financial mathematics."
+    formule: {fr: '\text{coût futur}=\text{probabilité}\ \times\ \text{montant},\ \text{à une date}', en: '\text{future cost}=\text{probability}\ \times\ \text{amount},\ \text{at a date}'}
+    lecture: {fr: "Trois questions : quelle probabilité ? quel montant ? quand ?", en: "Three questions: what probability? what amount? when?"}
+    voix:
+      fr: ["Définition. Un actuaire évalue les conséquences financières d'événements futurs incertains. Il s'appuie sur les probabilités, la statistique et les mathématiques financières.",
+           "Dit simplement, l'actuaire met des chiffres sur l'avenir. Il se pose toujours trois questions. Quelle est la probabilité de l'événement ? Combien coûtera-t-il ? Et quand faudra-t-il payer ?"]
+      en: ["Definition. An actuary assesses the financial consequences of uncertain future events. They rely on probability, statistics and financial mathematics.",
+           "Put simply, an actuary puts numbers on the future. They always ask three questions. What is the probability of the event? How much will it cost? And when will it have to be paid?"]
+
+  - type: scene
+    titre: {fr: "OÙ TRAVAILLENT LES ACTUAIRES", en: "WHERE ACTUARIES WORK"}
+    decor: bureau-executif
+    opacite_decor: 0.3
+    x_liste: 760
+    liste:
+      - {texte: {fr: "Vie et retraite : durée de vie, pensions", en: "Life and pensions: lifetime, pensions"}, a: [0, 0.4]}
+      - {texte: {fr: "Non-vie : auto, maison, téléphones", en: "Non-life: car, home, phones"}, a: [1, 0.0]}
+      - {texte: {fr: "Santé, banque, finance et conseil", en: "Health, banking, finance and consulting"}, a: [2, 0.0]}
+    persos: [{nom: john-explique, x: 330, hauteur: 560, parle: true}]
+    voix:
+      fr: ["Les actuaires travaillent dans plusieurs domaines. En assurance vie et en retraite, ils étudient la durée de vie, l'épargne et les pensions.",
+           "En assurance non-vie, ils fixent les prix et mettent de côté l'argent des sinistres, pour les voitures, les maisons, les téléphones ou les entreprises.",
+           "On les trouve aussi en santé, dans les banques, en finance et dans les cabinets de conseil. Partout, ce sont les mêmes trois questions."]
+      en: ["Actuaries work in several fields. In life insurance and pensions, they study lifetimes, savings and pensions.",
+           "In non-life insurance, they set prices and put aside money for claims, for cars, homes, phones or businesses.",
+           "You also find them in health, in banks, in finance and in consulting firms. Everywhere, it comes down to the same three questions."]
+
+  - type: qcm
+    sous_titre: {fr: "exercice 1.1 · application", en: "exercise 1.1 · direct application"}
+    pause: 6
+    enonce:
+      fr: "Une caisse de retraite veut savoir combien mettre de côté aujourd'hui pour les pensions de 2050. Quelles questions d'actuaire se posent ?"
+      en: "A pension fund wants to know how much to set aside today for the pensions of 2050. Which actuarial questions arise?"
+    choix:
+      - {fr: "Seulement la probabilité", en: "Only the probability"}
+      - {fr: "Seulement le montant et la date", en: "Only the amount and the date"}
+      - {fr: "Les trois : probabilité, montant et date", en: "All three: probability, amount and date"}
+    bonne: 2
+    barrer: [{choix: 0, a: [1, 0.3]}, {choix: 1, a: [1, 0.75]}]
+    a_bonne: [2, 0.3]
+    voix:
+      fr: ["À toi de jouer maintenant ! Une caisse de retraite veut savoir combien mettre de côté aujourd'hui pour payer les pensions de deux mille cinquante. Quelles questions d'actuaire se posent ? Mets la vidéo sur pause.",
+           "La probabilité seule ne suffit pas, il faut aussi le montant des pensions. Le montant et la date ne suffisent pas non plus, car chaque retraité ne sera peut-être plus en vie.",
+           "La bonne réponse est C. Il faut la probabilité que le retraité soit en vie, le montant de la pension, et la date du paiement."]
+      en: ["Your turn now! A pension fund wants to know how much to set aside today to pay the pensions of twenty fifty. Which actuarial questions arise? Pause the video.",
+           "The probability alone is not enough, we also need the amount of the pensions. The amount and the date are not enough either, because each retiree may no longer be alive.",
+           "The right answer is C. We need the probability that the retiree is alive, the amount of the pension, and the date of payment."]
+
+  - type: scene
+    titre: {fr: "DEVENIR ACTUAIRE", en: "BECOMING AN ACTUARY"}
+    decor: bureau-executif
+    opacite_decor: 0.3
+    x_liste: 760
+    liste:
+      - {texte: {fr: "États-Unis et Canada : examens SOA et CAS", en: "United States and Canada: SOA and CAS exams"}, a: [0, 0.5]}
+      - {texte: {fr: "Royaume-Uni : examens de l'IFoA", en: "United Kingdom: IFoA exams"}, a: [1, 0.0]}
+      - {texte: {fr: "France : Institut des actuaires", en: "France: Institut des actuaires"}, a: [1, 0.5]}
+      - {texte: {fr: "Ce parcours : les bases des examens P et FM", en: "This path: the foundations of exams P and FM"}, a: [2, 0.2]}
+    persos: [{nom: marvette-presente, x: 330, hauteur: 560}]
+    voix:
+      fr: ["Le chemin pour devenir actuaire dépend du pays. Aux États-Unis et au Canada, la Society of Actuaries et la Casualty Actuarial Society organisent des séries d'examens professionnels.",
+           "Au Royaume-Uni, c'est l'Institute and Faculty of Actuaries. En France, l'Institut des actuaires reconnaît des formations universitaires et des écoles.",
+           "Ce parcours construit pas à pas les bases des premiers examens, les probabilités et les mathématiques financières. Vérifie toujours le programme officiel de ton pays."]
+      en: ["The path to becoming an actuary depends on the country. In the United States and Canada, the Society of Actuaries and the Casualty Actuarial Society run series of professional exams.",
+           "In the United Kingdom, it is the Institute and Faculty of Actuaries. In France, the Institut des actuaires recognises university and school programmes.",
+           "This path builds, step by step, the foundations of the first exams, probability and financial mathematics. Always check the official syllabus in your country."]
+
+  # ------------------------------------------------------------------ chapitre 2 · le contrat d'assurance
+  - type: scene
+    titre: {fr: "CHAPITRE 2", en: "CHAPTER 2"}
+    sous_titre: {fr: "le contrat d'assurance", en: "the insurance contract"}
+    decor: bureau-assurance
+    decor_trace: true
+    ambiance: bureau
+    profondeur: 24
+    objets: [{nom: contrat, x: 1000, y: 560, hauteur: 300, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: marvette-reflechie, x: 330, hauteur: 520}]
+    bulles: [{texte: {fr: "Qu'est-ce que je signe, au juste ?", en: "What exactly am I signing?"}, x: 1320, y: 340, largeur: 440, a: [0, 0.6]}]
+    voix:
+      fr: ["Passons au chapitre deux, le contrat d'assurance. Marvette entre chez Actu-Basics Assurance, une entreprise fictive, pour signer un contrat.",
+           "Avant toute formule, il faut savoir exactement ce que l'on vend, et donc ce que l'on doit tarifer."]
+      en: ["Let us move on to chapter two, the insurance contract. Marvette walks into Actu-Basics Insurance, a fictional company, to sign a contract.",
+           "Before any formula, we must know exactly what is being sold, and therefore what has to be priced."]
+
+  - type: definition
+    style: tableau
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "le contrat d'assurance", en: "the insurance contract"}
+    hypotheses:
+      fr: "Contrat par lequel l'assureur s'engage, contre une prime, à verser une prestation\nsi un événement aléatoire prévu au contrat se produit pendant sa durée."
+      en: "Contract by which the insurer undertakes, in exchange for a premium, to pay a benefit\nif a random event set out in the contract occurs during its term."
+    formule: {fr: '\text{prime certaine}\ \longleftrightarrow\ \text{prestation incertaine}', en: '\text{certain premium}\ \longleftrightarrow\ \text{uncertain benefit}'}
+    lecture: {fr: "Garantie, exclusions, prime, prestation, franchise, durée", en: "Cover, exclusions, premium, benefit, deductible, term"}
+    voix:
+      fr: ["Définition. Un contrat d'assurance est un contrat par lequel l'assureur s'engage, en échange d'une prime, à verser une prestation si un événement aléatoire prévu au contrat se produit pendant sa durée.",
+           "Dit simplement, c'est un échange. L'assuré paie une petite somme certaine, la prime. En retour, il reçoit la promesse d'une somme plus grosse, mais seulement si le malheur arrive."]
+      en: ["Definition. An insurance contract is a contract by which the insurer undertakes, in exchange for a premium, to pay a benefit if a random event set out in the contract occurs during its term.",
+           "Put simply, it is an exchange. The policyholder pays a small certain amount, the premium. In return, they receive the promise of a larger amount, but only if misfortune strikes."]
+
+  - type: tableau
+    titre: {fr: "EXEMPLE 2.1", en: "EXAMPLE 2.1"}
+    sous_titre: {fr: "le contrat du téléphone de Lina", en: "the contract for Lina's phone"}
+    colonnes: [{fr: "Élément", en: "Element"}, {fr: "Ce qu'il dit", en: "What it says"}, {fr: "Pour Lina", en: "For Lina"}]
+    lignes:
+      - [{fr: "Garantie", en: "Cover"}, {fr: "l'événement couvert", en: "the event covered"}, {fr: "le vol", en: "theft"}]
+      - [{fr: "Exclusions", en: "Exclusions"}, {fr: "ce qui n'est pas couvert", en: "what is not covered"}, {fr: "perte, oubli", en: "loss, forgetting"}]
+      - [{fr: "Prime", en: "Premium"}, {fr: "ce que paie l'assuré", en: "what the insured pays"}, {fr: "15 € par an", en: "€15 a year"}]
+      - [{fr: "Prestation", en: "Benefit"}, {fr: "ce que verse l'assureur", en: "what the insurer pays"}, {fr: "400 €", en: "€400"}]
+      - [{fr: "Franchise", en: "Deductible"}, {fr: "part du sinistre gardée par l'assuré", en: "part of the claim kept by the insured"}, {fr: "aucune", en: "none"}]
+      - [{fr: "Durée", en: "Term"}, {fr: "période couverte", en: "period covered"}, {fr: "1 an", en: "1 year"}]
+    a_lignes: {0: [0, 0.3], 1: [0, 0.45], 2: [0, 0.6], 3: [0, 0.7], 4: [0, 0.8], 5: [0, 0.9]}
+    reponses: [2]
+    a_reponses: {0: [1, 0.1], 1: [1, 0.3], 2: [1, 0.45], 3: [1, 0.6], 4: [1, 0.75], 5: [1, 0.9]}
+    surligne: [{ligne: 2, colonne: 2, a: [2, 0.2], etiquette: {fr: "d'où viennent ces 15 € ?", en: "where does this €15 come from?"}}]
+    perso: lina-joie
+    voix:
+      fr: ["Exemple résolu. Lina assure son téléphone contre le vol. Tout contrat répond aux mêmes six questions, la garantie, les exclusions, la prime, la prestation, la franchise et la durée.",
+           "Pour Lina, la garantie est le vol. La perte et l'oubli sont exclus. Elle paie une prime de quinze euros par an. Si son téléphone est volé, l'assureur verse quatre cents euros. Il n'y a pas de franchise, et le contrat dure un an.",
+           "Une question reste ouverte. D'où viennent ces quinze euros ? Nous les recalculerons au chapitre trois."]
+      en: ["Worked example. Lina insures her phone against theft. Every contract answers the same six questions, the cover, the exclusions, the premium, the benefit, the deductible and the term.",
+           "For Lina, the cover is theft. Loss and forgetting are excluded. She pays a premium of fifteen euros a year. If her phone is stolen, the insurer pays four hundred euros. There is no deductible, and the contract lasts one year.",
+           "One question remains open. Where does this fifteen euros come from? We will work it out again in chapter three."]
+
+  - type: scene
+    titre: {fr: "UN MÉTIER À L'ENVERS", en: "A BACK-TO-FRONT BUSINESS"}
+    decor: bureau-assurance
+    opacite_decor: 0.3
+    x_liste: 760
+    liste:
+      - {texte: {fr: "Boulanger : coût connu, puis prix du pain", en: "Baker: known cost, then price of bread"}, a: [0, 0.4]}
+      - {texte: {fr: "Assureur : prix fixé, puis coûts découverts", en: "Insurer: price set, then costs discovered"}, a: [1, 0.0]}
+      - {texte: {fr: "D'où le besoin de prévoir : c'est l'actuaire", en: "Hence the need to forecast: that is the actuary"}, a: [2, 0.0]}
+    persos: [{nom: john-explique, x: 330, hauteur: 560, parle: true}]
+    voix:
+      fr: ["Voici ce qui rend l'assurance si particulière. Un boulanger connaît le prix de la farine avant de fixer le prix du pain.",
+           "Un assureur, lui, encaisse la prime au début de l'année, et il ne découvre qu'ensuite combien de sinistres il devra payer. Son cycle de production est inversé.",
+           "Il doit donc prévoir ses coûts avant de les connaître. C'est précisément le rôle de l'actuaire."]
+      en: ["Here is what makes insurance so special. A baker knows the price of flour before setting the price of bread.",
+           "An insurer collects the premium at the start of the year, and only discovers afterwards how many claims it will have to pay. Its production cycle is reversed.",
+           "So it must forecast its costs before knowing them. That is precisely the actuary's role."]
+
+  - type: calcul
+    titre: {fr: "EXEMPLE 2.2", en: "EXAMPLE 2.2"}
+    sous_titre: {fr: "le contrat d'épargne de Marvette", en: "Marvette's savings contract"}
+    cartouche: {fr: "Marvette, 30 ans · 100 € par mois jusqu'à 65 ans · fil rouge du parcours", en: "Marvette, 30 · €100 a month until 65 · the path's common thread"}
+    lignes:
+      - {largeur: 820, tex: {fr: '65-30=35\ \text{ans}', en: '65-30=35\ \text{years}'}, a: [0, 0.6]}
+      - {largeur: 820, tex: {fr: '12\times 100=1\,200\ \text{€ par an}', en: '12\times 100=\text{€}1{,}200\ \text{a year}'}, a: [1, 0.2]}
+      - {largeur: 820, tex: {fr: '35\times 1\,200=42\,000\ \text{€ versés}', en: '35\times 1{,}200=\text{€}42{,}000\ \text{paid in}'}, a: [1, 0.6]}
+    resultat: {tex: {fr: '\text{à 65 ans : plus ?}', en: '\text{at 65: more?}'}, a: [2, 0.2]}
+    verification:
+      a: [2, 0.8]
+      bulle: {fr: "Grâce aux intérêts : vidéo 2 !", en: "Thanks to interest: video 2!"}
+    voix:
+      fr: ["Exemple résolu, le fil rouge du parcours. Marvette a trente ans. Elle signe chez Actu-Basics Assurance un contrat d'épargne pour sa retraite, avec cent euros par mois jusqu'à soixante-cinq ans.",
+           "Soixante-cinq moins trente donne trente-cinq ans. Douze mois fois cent euros font mille deux cents euros par an. Trente-cinq fois mille deux cents donne quarante-deux mille euros versés au total.",
+           "Mais à soixante-cinq ans, Marvette recevra bien plus que quarante-deux mille euros, grâce aux intérêts. Combien exactement ? C'est la question de la prochaine vidéo, et nous construirons ce contrat pièce par pièce tout au long du parcours."]
+      en: ["Worked example, the common thread of the path. Marvette is thirty. At Actu-Basics Insurance, she signs a savings contract for her retirement, with one hundred euros a month until the age of sixty-five.",
+           "Sixty-five minus thirty gives thirty-five years. Twelve months times one hundred euros make one thousand two hundred euros a year. Thirty-five times one thousand two hundred gives forty-two thousand euros paid in.",
+           "But at sixty-five, Marvette will receive much more than forty-two thousand euros, thanks to interest. How much exactly? That is the question of the next video, and we will build this contract piece by piece throughout the path."]
+
+  - type: erreur
+    titre: {fr: "ERREUR FRÉQUENTE", en: "COMMON MISTAKE"}
+    bulle: {fr: "La franchise, c'est l'assureur qui la paie ?", en: "Does the insurer pay the deductible?"}
+    faux: {fr: '\text{franchise}=\text{payée par l’assureur}', en: '\text{deductible}=\text{paid by the insurer}'}
+    explication: {fr: '\text{sinistre de }400\text{ €, franchise }50\text{ € : l’assureur verse }350\text{ €}', en: '\text{€}400\text{ claim, €}50\text{ deductible: the insurer pays €}350'}
+    cartouche: {fr: "La franchise est la part du sinistre qui reste à la charge de l'assuré.", en: "The deductible is the part of the claim that the policyholder keeps."}
+    correction: {fr: '\text{prestation}=C-d=400-50=350\text{ €}', en: '\text{benefit}=C-d=400-50=\text{€}350'}
+    voix:
+      fr: ["Erreur fréquente, croire que la franchise est une somme que verse l'assureur.",
+           "C'est l'inverse. La franchise est la part du sinistre que l'assuré garde pour lui. Avec un sinistre de quatre cents euros et une franchise de cinquante euros, l'assureur ne verse que trois cent cinquante euros."]
+      en: ["A common mistake is believing that the deductible is an amount the insurer pays.",
+           "It is the other way round. The deductible is the part of the claim that the policyholder keeps. With a claim of four hundred euros and a deductible of fifty euros, the insurer only pays three hundred and fifty euros."]
+
+  - type: tri
+    titre: {fr: "EXERCICE 2.1", en: "EXERCISE 2.1"}
+    sous_titre: {fr: "intermédiaire · le contrat d'une moto-taxi", en: "intermediate · a motorbike taxi contract"}
+    cases: [{fr: "Garantie", en: "Cover"}, {fr: "Exclusion", en: "Exclusion"}, {fr: "Franchise", en: "Deductible"}, {fr: "Prime", en: "Premium"}]
+    enonce: true
+    a_enonce: [1, 0.05]
+    cartes:
+      - {texte: {fr: "Vol de la moto", en: "Theft of the motorbike"}, case: 0, a: [2, 0.2]}
+      - {texte: {fr: "Conduite sans permis", en: "Riding without a licence"}, case: 1, a: [2, 0.55]}
+      - {texte: {fr: "Les 100 premiers euros", en: "The first €100"}, case: 2, a: [3, 0.1]}
+      - {texte: {fr: "30 € par an", en: "€30 a year"}, case: 3, a: [3, 0.5]}
+    perso: lina-reflechie
+    bulle: {fr: "Mets sur pause !", en: "Pause the video!"}
+    a_bulle: [1, 0.5]
+    voix:
+      fr: ["Exercice intermédiaire. Moussa assure sa moto-taxi chez Actu-Basics Assurance.",
+           "Range chaque élément de son contrat. Le vol de la moto. La conduite sans permis. Les cent premiers euros de chaque sinistre. Trente euros par an. Mets la vidéo sur pause.",
+           "Le vol de la moto est la garantie, l'événement couvert. La conduite sans permis est une exclusion, elle n'est pas couverte.",
+           "Les cent premiers euros restent à la charge de Moussa, c'est la franchise. Et les trente euros par an sont la prime."]
+      en: ["Intermediate exercise. Moussa insures his motorbike taxi with Actu-Basics Insurance.",
+           "Sort each element of his contract. The theft of the motorbike. Riding without a licence. The first hundred euros of each claim. Thirty euros a year. Pause the video.",
+           "The theft of the motorbike is the cover, the event insured. Riding without a licence is an exclusion, it is not covered.",
+           "The first hundred euros stay with Moussa, that is the deductible. And the thirty euros a year are the premium."]
+
+  # ------------------------------------------------------------------ chapitre 3 · prime pure et prime commerciale
+  - type: scene
+    titre: {fr: "CHAPITRE 3", en: "CHAPTER 3"}
+    sous_titre: {fr: "la prime pure", en: "the pure premium"}
+    decor: bureau-assurance
+    decor_trace: true
+    ambiance: bureau
+    profondeur: 24
+    objets: [{nom: calculatrice, x: 1000, y: 560, hauteur: 260, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: john-determine, x: 330, hauteur: 560}]
+    bulles: [{texte: {fr: "Ton premier calcul d'actuaire !", en: "Your first actuarial calculation!"}, x: 1320, y: 340, largeur: 440, a: [0, 0.6]}]
+    voix:
+      fr: ["Passons au chapitre trois, la prime pure. C'est ton premier vrai calcul d'actuaire.",
+           "Nous allons enfin découvrir d'où viennent les quinze euros du contrat de Lina."]
+      en: ["Let us move on to chapter three, the pure premium. This is your first real actuarial calculation.",
+           "We are finally going to find out where the fifteen euros in Lina's contract come from."]
+
+  - type: definition
+    style: tableau
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "la prime pure", en: "the pure premium"}
+    hypotheses:
+      fr: "La prime pure est le coût moyen attendu des sinistres d'un contrat.\nAu plus un sinistre, de probabilité p et de coût C pour l'assureur :"
+      en: "The pure premium is the expected average cost of a contract's claims.\nAt most one claim, with probability p and cost C to the insurer:"
+    formule: '\Pi=p\times C'
+    lecture: {fr: "Ce que l'assureur paiera en moyenne, par contrat", en: "What the insurer will pay on average, per contract"}
+    voix:
+      fr: ["Définition. La prime pure est le coût moyen attendu des sinistres d'un contrat. Si un contrat a au plus un sinistre, de probabilité p, qui coûte C à l'assureur, la prime pure, notée pi, vaut p fois C.",
+           "Dit simplement, c'est ce que l'assureur paiera en moyenne pour chaque contrat. Ni plus, ni moins, sans frais ni bénéfice."]
+      en: ["Definition. The pure premium is the expected average cost of a contract's claims. If a contract has at most one claim, with probability p, costing C to the insurer, the pure premium, written pi, equals p times C.",
+           "Put simply, it is what the insurer will pay on average for each contract. No more, no less, with no costs and no profit."]
+
+  - type: vecto
+    titre: {fr: "EXEMPLE 3.1", en: "EXAMPLE 3.1"}
+    sous_titre: {fr: "pourquoi p fois C ?", en: "why p times C?"}
+    animation: portefeuille
+    donnees: {contrats: 2000, probabilite: 3, cout: 400}
+    perso: cubo-montre
+    bulle: {fr: "Les 60 malchanceux sont payés par tous !", en: "The 60 unlucky ones are paid for by everyone!"}
+    a_bulle: [3, 0.6]
+    voix:
+      fr: ["Exemple résolu. Actu-Basics Assurance assure deux mille téléphones comme celui de Lina. Chaque case de la grille représente vingt contrats.",
+           "Chaque téléphone a trois pour cent de chances d'être volé dans l'année. Deux mille fois zéro virgule zéro trois donne soixante vols attendus.",
+           "Chaque vol coûte quatre cents euros à l'assureur. Soixante fois quatre cents donne vingt-quatre mille euros de sinistres attendus.",
+           "On répartit ce coût sur les deux mille contrats. Vingt-quatre mille divisé par deux mille donne douze euros par contrat. C'est bien zéro virgule zéro trois fois quatre cents, p fois C."]
+      en: ["Worked example. Actu-Basics Insurance insures two thousand phones like Lina's. Each cell of the grid stands for twenty policies.",
+           "Each phone has a three percent chance of being stolen during the year. Two thousand times zero point zero three gives sixty expected thefts.",
+           "Each theft costs the insurer four hundred euros. Sixty times four hundred gives twenty-four thousand euros of expected claims.",
+           "We share this cost over the two thousand policies. Twenty-four thousand divided by two thousand gives twelve euros per policy. That is indeed zero point zero three times four hundred, p times C."]
+
+  - type: calcul
+    titre: {fr: "EXEMPLE 3.2", en: "EXAMPLE 3.2"}
+    sous_titre: {fr: "avec une franchise de 50 €", en: "with a €50 deductible"}
+    cartouche: {fr: "Même contrat · franchise d = 50 € par sinistre", en: "Same contract · deductible d = €50 per claim"}
+    lignes:
+      - {largeur: 820, tex: {fr: 'C-d=400-50=350\ \text{€}', en: 'C-d=400-50=\text{€}350'}, a: [0, 0.5]}
+      - {largeur: 820, tex: {fr: '\Pi=p\times (C-d)=0{,}03\times 350', en: '\Pi=p\times (C-d)=0.03\times 350'}, a: [1, 0.2]}
+    resultat: {tex: {fr: '\Pi=10{,}50\ \text{€}', en: '\Pi=\text{€}10.50'}, a: [1, 0.8]}
+    verification:
+      a: [2, 0.3]
+      bulle: {fr: "1,50 € de moins : 0,03 × 50", en: "€1.50 less: 0.03 × 50"}
+    voix:
+      fr: ["Exemple résolu. Actu-Basics Assurance ajoute une franchise de cinquante euros. Après un vol, l'assureur ne verse plus que quatre cents moins cinquante, soit trois cent cinquante euros.",
+           "La probabilité de vol ne change pas. La prime pure devient zéro virgule zéro trois fois trois cent cinquante, soit dix euros cinquante, au lieu de douze euros.",
+           "Elle baisse d'un euro cinquante, c'est-à-dire zéro virgule zéro trois fois cinquante. La franchise ne joue que lorsqu'il y a un sinistre."]
+      en: ["Worked example. Actu-Basics Insurance adds a deductible of fifty euros. After a theft, the insurer now only pays four hundred minus fifty, which is three hundred and fifty euros.",
+           "The probability of theft does not change. The pure premium becomes zero point zero three times three hundred and fifty, which is ten euros fifty, instead of twelve euros.",
+           "It falls by one euro fifty, that is, zero point zero three times fifty. The deductible only matters when there is a claim."]
+
+  - type: erreur
+    titre: {fr: "ERREUR FRÉQUENTE", en: "COMMON MISTAKE"}
+    bulle: {fr: "3 %, c'est 0,3 ?", en: "Is 3% equal to 0.3?"}
+    faux: {fr: '0{,}3\times 400=120\ \text{€}', en: '0.3\times 400=\text{€}120'}
+    explication: {fr: '3\ \%=\dfrac{3}{100}=0{,}03', en: '3\%=\dfrac{3}{100}=0.03'}
+    cartouche: {fr: "Une prime de 120 € pour un téléphone de 400 € : le résultat doit alerter.", en: "A €120 premium for a €400 phone: the result should ring a bell."}
+    correction: {fr: '0{,}03\times 400=12\ \text{€}', en: '0.03\times 400=\text{€}12'}
+    voix:
+      fr: ["Erreur fréquente, écrire trois pour cent comme zéro virgule trois. On trouve alors une prime de cent vingt euros, dix fois trop.",
+           "Trois pour cent, c'est trois sur cent, soit zéro virgule zéro trois. La prime pure vaut douze euros. Prends l'habitude de vérifier l'ordre de grandeur, une prime de cent vingt euros pour un téléphone de quatre cents euros doit t'alerter."]
+      en: ["A common mistake is writing three percent as zero point three. You then get a premium of one hundred and twenty euros, ten times too much.",
+           "Three percent is three out of a hundred, which is zero point zero three. The pure premium is twelve euros. Get into the habit of checking the order of magnitude, a premium of one hundred and twenty euros for a four hundred euro phone should ring a bell."]
+
+  - type: definition
+    style: tableau
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "la prime commerciale", en: "the gross premium"}
+    hypotheses:
+      fr: "La prime commerciale est le prix payé par l'assuré : la prime pure plus des chargements\n(frais, commissions, marge de sécurité), ici un pourcentage de la prime pure :"
+      en: "The gross premium is the price paid by the policyholder: the pure premium plus loadings\n(expenses, commissions, safety margin), here a percentage of the pure premium:"
+    formule: 'P=\Pi\times (1+\theta)'
+    lecture: {fr: "Vendre à la prime pure, c'est vendre à perte en moyenne", en: "Selling at the pure premium means losing money on average"}
+    voix:
+      fr: ["Définition. La prime commerciale est le prix que paie réellement l'assuré. C'est la prime pure plus des chargements, pour les frais de gestion, les commissions et une marge de sécurité. Avec un chargement au taux thêta de la prime pure, la prime commerciale P vaut pi fois un plus thêta.",
+           "Dit simplement, la prime pure paie les sinistres en moyenne, et rien d'autre. Sans chargement, l'assureur ne pourrait payer ni ses employés, ni les mauvaises années."]
+      en: ["Definition. The gross premium is the price the policyholder actually pays. It is the pure premium plus loadings, for running costs, commissions and a safety margin. With a loading at rate theta of the pure premium, the gross premium P equals pi times one plus theta.",
+           "Put simply, the pure premium pays the claims on average, and nothing else. Without a loading, the insurer could pay neither its staff nor the bad years."]
+
+  - type: calcul
+    titre: {fr: "EXEMPLE 3.3", en: "EXAMPLE 3.3"}
+    sous_titre: {fr: "les 15 € de Lina", en: "Lina's €15"}
+    cartouche: {fr: "Sans franchise · prime pure 12 € · chargement de 25 %", en: "No deductible · pure premium €12 · 25% loading"}
+    lignes:
+      - {largeur: 820, tex: {fr: '\Pi=0{,}03\times 400=12\ \text{€}', en: '\Pi=0.03\times 400=\text{€}12'}, a: [0, 0.5]}
+      - {largeur: 820, tex: {fr: 'P=12\times (1+0{,}25)=12\times 1{,}25', en: 'P=12\times (1+0.25)=12\times 1.25'}, a: [1, 0.2]}
+    resultat: {tex: {fr: 'P=15\ \text{€}', en: 'P=\text{€}15'}, a: [1, 0.8]}
+    verification:
+      a: [2, 0.3]
+      bulle: {fr: "Les 15 € du contrat de Lina !", en: "The €15 in Lina's contract!"}
+    voix:
+      fr: ["Exemple résolu. Retour au contrat de Lina, sans franchise. La prime pure vaut zéro virgule zéro trois fois quatre cents, soit douze euros.",
+           "Actu-Basics Assurance ajoute un chargement de vingt-cinq pour cent de la prime pure. Douze fois un virgule vingt-cinq donne quinze euros.",
+           "Voilà d'où venaient les quinze euros du contrat de Lina. Douze euros paient les vols en moyenne, et trois euros paient les frais et la sécurité."]
+      en: ["Worked example. Back to Lina's contract, with no deductible. The pure premium is zero point zero three times four hundred, which is twelve euros.",
+           "Actu-Basics Insurance adds a loading of twenty-five percent of the pure premium. Twelve times one point two five gives fifteen euros.",
+           "That is where the fifteen euros in Lina's contract came from. Twelve euros pay for thefts on average, and three euros pay for expenses and safety."]
+
+  - type: calcul
+    titre: {fr: "EXEMPLE 3.4", en: "EXAMPLE 3.4"}
+    sous_titre: {fr: "deux garanties : vol et écran cassé", en: "two covers: theft and broken screen"}
+    cartouche: {fr: "Vol : 3 %, 400 € · écran cassé : 10 %, 120 € · au plus un de chaque par an", en: "Theft: 3%, €400 · broken screen: 10%, €120 · at most one of each a year"}
+    lignes:
+      - {largeur: 820, tex: {fr: '\Pi_{vol}=0{,}03\times 400=12\ \text{€}', en: '\Pi_{theft}=0.03\times 400=\text{€}12'}, a: [0, 0.6]}
+      - {largeur: 820, tex: {fr: '\Pi_{écran}=0{,}10\times 120=12\ \text{€}', en: '\Pi_{screen}=0.10\times 120=\text{€}12'}, a: [1, 0.3]}
+      - {largeur: 820, tex: {fr: '\Pi=12+12=24\ \text{€}\qquad P=24\times 1{,}25', en: '\Pi=12+12=\text{€}24\qquad P=24\times 1.25'}, a: [2, 0.2]}
+    resultat: {tex: {fr: 'P=30\ \text{€}', en: 'P=\text{€}30'}, a: [2, 0.8]}
+    objets: [{nom: telephone-ecran-casse, x: 1700, y: 600, hauteur: 300, anim: trace, a: [1, 0.0]}]
+    voix:
+      fr: ["Exemple résolu. Lina ajoute la garantie écran cassé. Un écran a dix pour cent de chances de se casser dans l'année, et la réparation coûte cent vingt euros. On suppose au plus un vol et au plus une casse par an.",
+           "La prime pure du vol reste douze euros. Celle de l'écran vaut zéro virgule dix fois cent vingt, soit douze euros aussi.",
+           "Les primes pures des garanties s'additionnent. Douze plus douze donne vingt-quatre euros. Avec le chargement de vingt-cinq pour cent, vingt-quatre fois un virgule vingt-cinq donne une prime commerciale de trente euros."]
+      en: ["Worked example. Lina adds broken-screen cover. A screen has a ten percent chance of breaking during the year, and the repair costs one hundred and twenty euros. We assume at most one theft and at most one breakage a year.",
+           "The pure premium for theft stays at twelve euros. The one for the screen is zero point one zero times one hundred and twenty, which is twelve euros too.",
+           "The pure premiums of the covers add up. Twelve plus twelve gives twenty-four euros. With the twenty-five percent loading, twenty-four times one point two five gives a gross premium of thirty euros."]
+
+  - type: erreur
+    titre: {fr: "ERREUR FRÉQUENTE N° 3", en: "COMMON MISTAKE #3"}
+    bulle: {fr: "On retire la franchise de la prime ?", en: "Do we subtract the deductible from the premium?"}
+    faux: {fr: '12-50=-38\ \text{€}', en: '12-50=-\text{€}38'}
+    explication: {fr: '\text{la franchise réduit chaque sinistre, pas la prime}', en: '\text{the deductible reduces each claim, not the premium}'}
+    cartouche: {fr: "Une prime négative n'existe pas : la franchise ne joue que s'il y a un sinistre.", en: "A negative premium does not exist: the deductible only applies when there is a claim."}
+    correction: {fr: '\Pi=p\times (C-d)=0{,}03\times 350=10{,}50\ \text{€}', en: '\Pi=p\times (C-d)=0.03\times 350=\text{€}10.50'}
+    voix:
+      fr: ["Autre erreur fréquente, soustraire la franchise directement de la prime. Douze moins cinquante donne une prime négative, ce qui n'a aucun sens.",
+           "La franchise réduit le coût de chaque sinistre, et un sinistre n'arrive qu'avec la probabilité p. On calcule donc p fois C moins d, soit zéro virgule zéro trois fois trois cent cinquante, dix euros cinquante."]
+      en: ["Another common mistake is subtracting the deductible directly from the premium. Twelve minus fifty gives a negative premium, which makes no sense.",
+           "The deductible reduces the cost of each claim, and a claim only happens with probability p. So we compute p times C minus d, which is zero point zero three times three hundred and fifty, ten euros fifty."]
+
+  - type: exercice
+    sous_titre: {fr: "exercice 3.1 · application", en: "exercise 3.1 · direct application"}
+    pause: 6
+    enonce:
+      fr: "Actu-Basics Assurance assure 500 moto-taxis. Vol : probabilité 2 %, coût 1 500 €.\nNombre de vols attendus, coût attendu et prime pure ?"
+      en: "Actu-Basics Insurance insures 500 motorbike taxis. Theft: probability 2%, cost €1,500.\nExpected number of thefts, expected cost and pure premium?"
+    lignes:
+      - {tex: {fr: '500\times 0{,}02=10\ \text{vols}\qquad 10\times 1\,500=15\,000\ \text{€}', en: '500\times 0.02=10\ \text{thefts}\qquad 10\times 1{,}500=\text{€}15{,}000'}, a: [1, 0.3]}
+      - {largeur: 820, tex: {fr: '\dfrac{15\,000}{500}=30\ \text{€}\qquad 0{,}02\times 1\,500=30\ \text{€}', en: '\dfrac{15{,}000}{500}=\text{€}30\qquad 0.02\times 1{,}500=\text{€}30'}, a: [2, 0.2]}
+    resultat: {tex: {fr: '\Pi=30\ \text{€ par moto}', en: '\Pi=\text{€}30\ \text{per motorbike}'}}
+    voix:
+      fr: ["À toi de jouer maintenant ! Actu-Basics Assurance assure cinq cents moto-taxis. Chaque moto a deux pour cent de chances d'être volée, et un vol coûte mille cinq cents euros. Calcule le nombre de vols attendus, le coût attendu, et la prime pure. Mets la vidéo sur pause.",
+           "Cinq cents fois zéro virgule zéro deux donne dix vols attendus. Dix fois mille cinq cents donne quinze mille euros de coût attendu.",
+           "Quinze mille divisé par cinq cents donne trente euros par moto. On retrouve bien zéro virgule zéro deux fois mille cinq cents.",
+           "La prime pure vaut trente euros par moto et par an. C'est d'ailleurs la prime du contrat de Moussa, sans chargement."]
+      en: ["Your turn now! Actu-Basics Insurance insures five hundred motorbike taxis. Each motorbike has a two percent chance of being stolen, and a theft costs one thousand five hundred euros. Compute the expected number of thefts, the expected cost, and the pure premium. Pause the video.",
+           "Five hundred times zero point zero two gives ten expected thefts. Ten times one thousand five hundred gives fifteen thousand euros of expected cost.",
+           "Fifteen thousand divided by five hundred gives thirty euros per motorbike. We do get zero point zero two times one thousand five hundred.",
+           "The pure premium is thirty euros per motorbike per year. That is in fact the premium of Moussa's contract, without any loading."]
+
+  - type: exercice
+    sous_titre: {fr: "exercice 3.2 · intermédiaire", en: "exercise 3.2 · intermediate"}
+    pause: 6
+    enonce:
+      fr: "Même portefeuille, avec une franchise de 200 € par vol.\nNouvelle prime pure ? De combien baisse-t-elle ?"
+      en: "Same portfolio, with a €200 deductible per theft.\nNew pure premium? By how much does it fall?"
+    lignes:
+      - {tex: {fr: '\Pi=0{,}02\times (1\,500-200)=0{,}02\times 1\,300', en: '\Pi=0.02\times (1{,}500-200)=0.02\times 1{,}300'}, a: [1, 0.3]}
+      - {largeur: 820, tex: {fr: '\Pi=26\ \text{€}\qquad 30-26=4=0{,}02\times 200', en: '\Pi=\text{€}26\qquad 30-26=4=0.02\times 200'}, a: [2, 0.2]}
+    resultat: {tex: {fr: '\Pi=26\ \text{€, soit 4 € de moins}', en: '\Pi=\text{€}26\text{, that is €4 less}'}}
+    voix:
+      fr: ["Exercice intermédiaire. Même portefeuille de moto-taxis, mais avec une franchise de deux cents euros par vol. Quelle est la nouvelle prime pure, et de combien baisse-t-elle ? Mets la vidéo sur pause.",
+           "Après un vol, l'assureur verse mille cinq cents moins deux cents, soit mille trois cents euros. La prime pure vaut zéro virgule zéro deux fois mille trois cents.",
+           "Cela donne vingt-six euros. Elle baisse de quatre euros, c'est-à-dire zéro virgule zéro deux fois deux cents.",
+           "La prime pure passe de trente à vingt-six euros. Une franchise de deux cents euros ne fait baisser la prime que de quatre euros, car elle ne joue que deux fois sur cent."]
+      en: ["Intermediate exercise. Same portfolio of motorbike taxis, but with a deductible of two hundred euros per theft. What is the new pure premium, and by how much does it fall? Pause the video.",
+           "After a theft, the insurer pays one thousand five hundred minus two hundred, which is one thousand three hundred euros. The pure premium is zero point zero two times one thousand three hundred.",
+           "That gives twenty-six euros. It falls by four euros, that is, zero point zero two times two hundred.",
+           "The pure premium goes from thirty to twenty-six euros. A two hundred euro deductible only lowers the premium by four euros, because it only applies two times out of a hundred."]
+
+  - type: exercice
+    sous_titre: {fr: "exercice 3.3 · type examen", en: "exercise 3.3 · exam style"}
+    pause: 10
+    enonce:
+      fr: "4 000 téléphones · vol : 2 %, 500 € · écran : 15 %, 100 € · franchise 50 € par sinistre.\n(a) Prime pure ? (b) Prime commerciale, chargement de 20 % ? (c) Total encaissé ?"
+      en: "4,000 phones · theft: 2%, €500 · screen: 15%, €100 · €50 deductible per claim.\n(a) Pure premium? (b) Gross premium, 20% loading? (c) Total collected?"
+    lignes:
+      - {tex: {fr: '(a)\ 0{,}02\times 450+0{,}15\times 50=9+7{,}50=16{,}50\ \text{€}', en: '(a)\ 0.02\times 450+0.15\times 50=9+7.50=\text{€}16.50'}, a: [1, 0.2]}
+      - {largeur: 820, tex: {fr: '(b)\ 16{,}50\times 1{,}20=19{,}80\ \text{€}', en: '(b)\ 16.50\times 1.20=\text{€}19.80'}, a: [2, 0.4]}
+    resultat: {tex: {fr: '(c)\ 4\,000\times 19{,}80=79\,200\ \text{€}', en: '(c)\ 4{,}000\times 19.80=\text{€}79{,}200'}}
+    voix:
+      fr: ["Voici le problème de type examen du début. Actu-Basics Assurance assure quatre mille téléphones. Un vol a deux pour cent de chances et coûte cinq cents euros. Un écran cassé a quinze pour cent de chances et coûte cent euros. Une franchise de cinquante euros s'applique à chaque sinistre. Calcule la prime pure, puis la prime commerciale avec un chargement de vingt pour cent, puis le total des primes encaissées. Mets la vidéo sur pause.",
+           "Pour la question a, on retire la franchise de chaque sinistre. Le vol coûte quatre cent cinquante euros à l'assureur, l'écran cinquante euros. Zéro virgule zéro deux fois quatre cent cinquante donne neuf euros. Zéro virgule quinze fois cinquante donne sept euros cinquante. La prime pure vaut seize euros cinquante.",
+           "Pour la question b, seize euros cinquante fois un virgule vingt donne dix-neuf euros quatre-vingts.",
+           "Pour la question c, quatre mille fois dix-neuf euros quatre-vingts donne soixante-dix-neuf mille deux cents euros encaissés. Remarque que la franchise réduit beaucoup la garantie écran, car elle mange la moitié de chaque réparation."]
+      en: ["Here is the exam-style problem from the start. Actu-Basics Insurance insures four thousand phones. A theft has a two percent chance and costs five hundred euros. A broken screen has a fifteen percent chance and costs one hundred euros. A deductible of fifty euros applies to each claim. Compute the pure premium, then the gross premium with a twenty percent loading, then the total premiums collected. Pause the video.",
+           "For question a, we take the deductible off each claim. A theft costs the insurer four hundred and fifty euros, a screen fifty euros. Zero point zero two times four hundred and fifty gives nine euros. Zero point one five times fifty gives seven euros fifty. The pure premium is sixteen euros fifty.",
+           "For question b, sixteen euros fifty times one point two zero gives nineteen euros eighty.",
+           "For question c, four thousand times nineteen euros eighty gives seventy-nine thousand two hundred euros collected. Notice that the deductible cuts the screen cover a lot, because it eats half of each repair."]
+
+  - type: scene
+    titre: {fr: "RÉSUMÉ", en: "SUMMARY"}
+    x_liste: 640
+    liste:
+      - {texte: {fr: "L'actuaire chiffre l'avenir : probabilité, montant, date", en: "The actuary prices the future: probability, amount, date"}, a: [0, 0.3]}
+      - {texte: {fr: "Contrat : garantie, exclusions, prime, prestation, franchise, durée", en: "Contract: cover, exclusions, premium, benefit, deductible, term"}, a: [1, 0.1]}
+      - {texte: {fr: "Prime pure = p × (C − d), sinistre par sinistre", en: "Pure premium = p × (C − d), claim by claim"}, a: [2, 0.1]}
+      - {texte: {fr: "Prime commerciale = prime pure × (1 + chargement)", en: "Gross premium = pure premium × (1 + loading)"}, a: [2, 0.6]}
+    persos: [{nom: john-joie, x: 330, hauteur: 560}]
+    voix:
+      fr: ["Résumons. L'actuaire met des chiffres sur des événements futurs incertains, avec trois questions, quelle probabilité, quel montant, et quand.",
+           "Un contrat d'assurance échange une prime certaine contre une prestation incertaine. Il précise la garantie, les exclusions, la prime, la prestation, la franchise et la durée.",
+           "La prime pure est le coût moyen des sinistres, p fois C moins la franchise, garantie par garantie. La prime commerciale ajoute les chargements, la prime pure fois un plus thêta."]
+      en: ["Let us sum up. The actuary puts numbers on uncertain future events, with three questions, what probability, what amount, and when.",
+           "An insurance contract exchanges a certain premium for an uncertain benefit. It sets out the cover, the exclusions, the premium, the benefit, the deductible and the term.",
+           "The pure premium is the average cost of claims, p times C minus the deductible, cover by cover. The gross premium adds the loadings, the pure premium times one plus theta."]
+
+  - type: retenir
+    bruitages: [{nom: jingle, a: [2, 1.0, 0.4], volume: 2.5}]
+    pause_fin: 3.0
+    formule: '\Pi=p\times (C-d)\qquad P=\Pi\times (1+\theta)'
+    phrase:
+      fr: "La prime pure paie les sinistres en moyenne ; la franchise ne joue que s'il y a un sinistre."
+      en: "The pure premium pays for claims on average; the deductible only applies when there is a claim."
+    bulle: {fr: "Ta réponse en commentaire !", en: "Your answer in the comments!"}
+    suite: {fr: "Vidéo 2 : Intérêt simple et intérêt composé : faire grandir une somme", en: "Video 2: Simple and compound interest: growing a sum of money"}
+    voix:
+      fr: ["À retenir, la prime pure est la probabilité fois le coût pour l'assureur, franchise déduite. La prime commerciale ajoute les chargements. Vérifie toujours l'ordre de grandeur de ton résultat.",
+           "Et toi, voici ta question. Quel objet de ton quotidien aimerais-tu assurer, et à quel prix ? Dis-le en commentaire, et nous calculerons sa prime pure ensemble ! Si cet épisode t'a aidé, clique sur j'aime, partage la vidéo et abonne-toi pour suivre le parcours actuariel.",
+           "Merci d'avoir suivi ce premier épisode, et bravo d'être allé jusqu'au bout ! Dans la prochaine vidéo, intérêt simple et intérêt composé, nous découvrirons combien vaudra l'épargne de Marvette à soixante-cinq ans. À très bientôt !"]
+      en: ["Key takeaway, the pure premium is the probability times the cost to the insurer, after the deductible. The gross premium adds the loadings. Always check the order of magnitude of your result.",
+           "Now here is your question. Which everyday object would you like to insure, and at what price? Tell us in the comments, and we will compute its pure premium together! If this episode helped you, like the video, share it and subscribe to follow the actuarial path.",
+           "Thanks for watching this first episode, and well done for making it to the end! In the next video, simple and compound interest, we will find out how much Marvette's savings will be worth at sixty-five. See you very soon!"]
+
+verifier:
+  - {expression: "0.02 * (500 - 50) + 0.15 * (100 - 50)", attendu: 16.5, tolerance: 0.000001, libelle: "Accroche et exercice 3.3 a : prime pure"}
+  - {expression: "0.02 * 450", attendu: 9, tolerance: 0.000001, libelle: "Exercice 3.3 a : vol"}
+  - {expression: "0.15 * 50", attendu: 7.5, tolerance: 0.000001, libelle: "Exercice 3.3 a : écran"}
+  - {expression: "16.5 * 1.20", attendu: 19.8, tolerance: 0.000001, libelle: "Exercice 3.3 b : prime commerciale"}
+  - {expression: "4000 * 19.80", attendu: 79200, tolerance: 0.0001, libelle: "Exercice 3.3 c : total encaissé"}
+  - {expression: "65 - 30", attendu: 35, libelle: "Ex. 2.2 : durée"}
+  - {expression: "12 * 100", attendu: 1200, libelle: "Ex. 2.2 : versements annuels"}
+  - {expression: "35 * 1200", attendu: 42000, libelle: "Ex. 2.2 : total versé"}
+  - {expression: "400 - 50", attendu: 350, libelle: "Erreur 2 : prestation après franchise"}
+  - {expression: "2000 * 0.03", attendu: 60, tolerance: 0.000001, libelle: "Ex. 3.1 : vols attendus"}
+  - {expression: "60 * 400", attendu: 24000, tolerance: 0.0001, libelle: "Ex. 3.1 : coût attendu"}
+  - {expression: "24000 / 2000", attendu: 12, tolerance: 0.000001, libelle: "Ex. 3.1 : prime pure"}
+  - {expression: "0.03 * 400", attendu: 12, tolerance: 0.000001, libelle: "Ex. 3.1 : p × C"}
+  - {expression: "2000 / 100", attendu: 20, libelle: "Ex. 3.1 : contrats par case"}
+  - {expression: "0.03 * 350", attendu: 10.5, tolerance: 0.000001, libelle: "Ex. 3.2 : avec franchise"}
+  - {expression: "12 - 10.5", attendu: 1.5, tolerance: 0.000001, libelle: "Ex. 3.2 : baisse"}
+  - {expression: "0.03 * 50", attendu: 1.5, tolerance: 0.000001, libelle: "Ex. 3.2 : baisse = p × d"}
+  - {expression: "0.3 * 400", attendu: 120, tolerance: 0.000001, libelle: "Erreur pourcentage : mauvais calcul"}
+  - {expression: "12 * 1.25", attendu: 15, tolerance: 0.000001, libelle: "Ex. 3.3 : prime commerciale de Lina"}
+  - {expression: "15 - 12", attendu: 3, libelle: "Ex. 3.3 : chargement"}
+  - {expression: "0.10 * 120", attendu: 12, tolerance: 0.000001, libelle: "Ex. 3.4 : écran"}
+  - {expression: "(12 + 12) * 1.25", attendu: 30, tolerance: 0.000001, libelle: "Ex. 3.4 : prime commerciale"}
+  - {expression: "12 - 50", attendu: -38, libelle: "Erreur 3 : prime négative"}
+  - {expression: "500 * 0.02", attendu: 10, tolerance: 0.000001, libelle: "Exercice 3.1 : vols attendus"}
+  - {expression: "10 * 1500", attendu: 15000, libelle: "Exercice 3.1 : coût attendu"}
+  - {expression: "15000 / 500", attendu: 30, tolerance: 0.000001, libelle: "Exercice 3.1 : prime pure"}
+  - {expression: "0.02 * 1500", attendu: 30, tolerance: 0.000001, libelle: "Exercice 3.1 : p × C"}
+  - {expression: "0.02 * (1500 - 200)", attendu: 26, tolerance: 0.000001, libelle: "Exercice 3.2 : avec franchise"}
+  - {expression: "30 - 26", attendu: 4, libelle: "Exercice 3.2 : baisse"}
+  - {expression: "0.02 * 200", attendu: 4, tolerance: 0.000001, libelle: "Exercice 3.2 : baisse = p × d"}
