@@ -1,6 +1,6 @@
 # Parcours actuariel en manga : inventaire, ordre de refonte et méthode
 
-**Statut : découpage en 21 vidéos adopté par JG (DEC-084, 15/12/2026) ; fil rouge et créneau de publication encore proposés.** Version 1 du 15/12/2026 (fil « Refaire le Parcours Actuariat en manga »), écrite pour appliquer DEC-082 : les vidéos du Parcours actuariel sont refaites en manga, comme les dernières vidéos du Parcours statistique et d'Excel, chaque refonte meilleure que la précédente. Voix : Qwen3 en français, Chatterbox en anglais (DEC-043).
+**Statut : découpage en 21 vidéos adopté par JG (DEC-085, 15/12/2026) ; fil rouge et créneau de publication encore proposés.** Version 1 du 15/12/2026 (fil « Refaire le Parcours Actuariat en manga »), écrite pour appliquer DEC-082 : les vidéos du Parcours actuariel sont refaites en manga, comme les dernières vidéos du Parcours statistique et d'Excel, chaque refonte meilleure que la précédente. Voix : Qwen3 en français, Chatterbox en anglais (DEC-043).
 
 English playlist: « Actuarial path ».
 
@@ -75,6 +75,8 @@ Les anciennes séances couvraient jusqu'à six notions en 15 minutes (a1/s01). L
 Ensuite, A3 et suivants (vie et mortalité, provisions, non-vie, tarification…) sont des vidéos nouvelles, écrites directement en manga (plan `docs/actuariat/A3-PLAN.md`, brouillon a3/s01).
 
 **Ordre de production** : dans l'ordre du tableau. La vidéo 1 (le métier) ouvre le parcours, présente John, actuaire, et le fil rouge ; elle ne dépend d'aucune autre. La progression est stricte : chaque vidéo ne s'appuie que sur les précédentes ou sur le Parcours statistique (prérequis dits à l'écran, avec le titre de la vidéo qui les enseigne).
+
+**À arbitrer depuis DEC-084** : le Parcours probabilités (DEC-084) va jusqu'au niveau de l'examen P et pose qu'aucune vidéo de probabilités n'est faite deux fois. Les vidéos 10 à 12 (Bayes, binomiale et Poisson, lois continues) recoupent ce parcours. Proposition : elles deviennent des vidéos d'application à l'assurance (fréquence et coût des sinistres d'Actu-Basics Assurance) qui renvoient au Parcours probabilités pour la théorie, ou elles sortent du Parcours actuariel. À accorder sur #88 et à faire trancher par JG avant d'écrire la vidéo 10.
 
 **Recouvrements à surveiller** : la vidéo 10 (Bayes) recoupe le manga Bayes de la PR #79 (fil « Produire les vidéos du parcours statistique ») et le futur Parcours probabilités ; les vidéos 17 à 20 recoupent le Parcours statistique (estimation, tests). Les vidéos actuarielles partent toujours d'un problème d'assurance, avec la notation des examens ; elles renvoient aux autres parcours pour les bases, sans les refaire. À accorder sur l'issue #88 avant d'écrire ces vidéos.
 

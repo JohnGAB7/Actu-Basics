@@ -77,7 +77,7 @@ Rythme de publication (DEC-072, JG, 14/12/2026, dès le 20/12) : une vidéo long
 
 Calendrier global (DEC-081, JG, 15/12/2026) : toute date de publication tient compte de toutes les vidéos du projet, de toutes les sessions et IA, sur toutes les plateformes (YouTube, Shorts, TikTok, Facebook, Instagram, LinkedIn, site) ; un seul calendrier, `contenus/calendrier-publication.md`, mis à jour à chaque livraison et annoncé sur #88.
 
-Refonte du Parcours actuariel et Parcours probabilités (DEC-082, JG, 15/12/2026) : les vidéos du Parcours actuariel sont refaites en manga comme les dernières vidéos du Parcours statistique et d'Excel, chaque refonte meilleure que la précédente ; une autre session commence la vidéo 1 du Parcours probabilités ; tout entre au calendrier global ; voix Qwen3 (FR) et Chatterbox (EN).
+Refonte du Parcours actuariel et Parcours probabilités (DEC-082, JG, 15/12/2026) : les vidéos du Parcours actuariel sont refaites en manga comme les dernières vidéos du Parcours statistique et d'Excel, chaque refonte meilleure que la précédente ; une autre session commence la vidéo 1 du Parcours probabilités ; tout entre au calendrier global ; voix Qwen3 (FR) et Chatterbox (EN). Le Parcours probabilités reprend les vidéos de probabilités du plan statistique (17 à 30) et va jusqu'à l'examen P (DEC-084) ; plan proposé : `docs/parcours/parcours-probabilites.md`.
 
 Compte TikTok (DEC-083, JG, 15/12/2026) : un seul compte Actu-Basics à JG, une liste de lecture par parcours ; tous les Shorts y passent selon le calendrier global ; les originaux restent dans la bibliothèque et les dépôts.
 

@@ -59,7 +59,7 @@ Comptes connus (capture de JG, 15/12/2026) : YouTube @actubasics et @actu-basics
 | Parcours | Contenu | Créneau prévu | État |
 |---|---|---|---|
 | Parcours actuariel (refonte manga) | 21 vidéos des fondamentaux (A0 le métier, A1 mathématiques financières, A2 probabilités pour l'assurance, A2b statistique pour l'assurance), puis A3 et suivants ; plan : `docs/parcours/parcours-actuariel-manga.md` | **proposition** : vidéo longue le **vendredi** (FR 10 h, EN 16 h), 3 Shorts du **samedi au lundi à 12 h (FR) et 20 h (EN)** ; première date possible : ven. 08/01/2027 (vidéo 1 « Le métier d'actuaire : risque, contrat d'assurance et prime pure »), si JG la valide | fil « Refaire le Parcours Actuariat en manga » ; vidéo 1 en préparation ; dates ajoutées ici à chaque livraison |
-| Parcours probabilités | vidéo 1 | à fixer à la livraison (même logique : un jour fixe par parcours) | fil dédié à ouvrir |
+| Parcours probabilités (DEC-084 : reprend les vidéos 17 à 30 du plan statistique, jusqu'à l'examen P) | vidéo 1 « Expérience aléatoire, univers, événements et définition d'une probabilité » | **proposition** : le samedi (FR 10 h, EN 16 h), dès le **samedi 02/01/2027** si JG valide la vidéo ; ses Shorts du mardi au vendredi à 13 h (FR) et 21 h (EN), pour ne pas croiser ceux du Parcours statistique (18 h, minuit) | fil « Produire la vidéo 1 du Parcours Probabilités » : rendu en cours, attend validation JG |
 
 ## 5. Où sont les fiches
 - Parcours statistique : `mise-en-ligne/parcours-statistique-0N-*.md` dans la bibliothèque du projet (et dossiers DEC-075).
