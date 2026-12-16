@@ -826,7 +826,7 @@ def actualisation(o, d):
     def dec_(v):
         return 0 if abs(v - round(v)) < 1e-9 else 2
 
-    fx0, fx1, fy = x0 + 120, x1 - 120, y0 + 170
+    fx0, fx1, fy = x0 + 120, x1 - 330, y0 + 250
     X = lambda t: fx0 + (fx1 - fx0) * t / n                                  # noqa: E731
     frise = mn.Arrow(o.px(fx0 - 40, fy), o.px(fx1 + 70, fy), color=ENCRE, stroke_width=TRAIT, buff=0,
                      max_tip_length_to_length_ratio=0.03)
@@ -834,34 +834,40 @@ def actualisation(o, d):
     for t in range(n + 1):
         marques.add(mn.Line(o.px(X(t), fy - 14), o.px(X(t), fy + 14), color=ENCRE, stroke_width=5),
                     o.texte(str(t), 30).move_to(o.px(X(t), fy + 44)))
-    unite = o.texte(mots(lg, "années", "years"), 28).move_to(o.px(fx1 + 40, fy + 44))
+    unite = o.texte(mots(lg, "années", "years"), 28).move_to(o.px(fx1 + 100, fy - 40))
     vtex = fmt(1 / (1 + i), lg, 6).replace(",", "{,}")
     fv = o.formule(rf"v=\dfrac{{1}}{{1+i}}=\dfrac{{1}}{{{fmt(1 + i, lg, 2).replace(',', '{,}')}}}={vtex}", taille=56)
-    fv.move_to(o.px((x0 + x1) / 2, y0 + 40))
+    fv.move_to(o.px(x0 + 40, y0 + 45)).align_to(o.px(x0 + 40, 0), mn.LEFT)
     boites, fleches, lignes = [], [], []
     total = 0.0
     for k, (t, m) in enumerate(flux):
         b = o.carte(o.formule(m_(m, dec_(m)), taille=44), fond=BLANC).move_to(o.px(X(t), fy - 70))
         boites.append(b)
-        arc = mn.CurvedArrow(o.px(X(t), fy + 80), o.px(X(0) + 6, fy + 80), angle=-math.pi / 3, color=ALERTE,
-                             stroke_width=TRAIT - 1)
-        et = o.formule(rf"\times v^{{{t}}}", taille=44, couleur=ALERTE)
-        et.move_to(o.px((X(t) + X(0)) / 2, fy + 80 + (X(t) - X(0)) * 0.16 + 34))
+        if t > 0:
+            arc = mn.CurvedArrow(o.px(X(t), fy + 80), o.px(X(0) + 6, fy + 80), angle=-math.pi / 3, color=ALERTE,
+                                 stroke_width=TRAIT - 1)
+            et = o.formule(rf"\times v^{{{t}}}", taille=52, couleur=ALERTE)
+            et.move_to(o.px((X(t) + X(0)) / 2, fy + 80 + (X(t) - X(0)) * 0.134 + 34))
+        else:                                                         # date 0 : facteur 1, rien à actualiser
+            arc = mn.Circle(radius=o.lg_px(26), color=ALERTE, stroke_width=TRAIT - 1).move_to(o.px(X(0), fy))
+            et = o.formule(r"\times 1", taille=44, couleur=ALERTE).move_to(o.px(X(0), fy + 90))
         fleches.append((arc, et))
         va = m / (1 + i) ** t
         total += va
-        lg_ = o.formule(rf"{m_(m, dec_(m))}\times {vtex}^{{{t}}}={m_(va, 2)}", taille=52)
+        terme = rf"{m_(m, dec_(m))}\times {vtex}^{{{t}}}" if t > 0 else m_(m, dec_(m))
+        lg_ = o.formule(rf"{terme}={m_(va, 2)}", taille=52)
         lignes.append(lg_)
-    base_y = fy + 80 + (X(n) - X(0)) * 0.16 + 110
+    base_y = fy + 80 + (X(n) - X(0)) * 0.134 + 100
+    pas_l = min(70, (y1 - 110 - base_y) / max(1, len(lignes)))
     for k, l_ in enumerate(lignes):
-        l_.move_to(o.px((x0 + x1) / 2, base_y + 70 * k))
-    res = o.carte(o.formule(rf"VA={m_(total, 2)}", taille=60), fond=OR)
-    res.move_to(o.px((x0 + x1) / 2, min(y1 - 50, base_y + 70 * len(lignes) + 40)))
+        l_.move_to(o.px((x0 + x1) / 2, base_y + pas_l * k))
+    res = o.carte(o.formule(rf"{mots(lg, 'VA', 'PV')}={m_(total, 2)}", taille=60), fond=OR)
+    res.move_to(o.px((x0 + x1) / 2, min(y1 - 50, base_y + pas_l * len(lignes) + 40)))
     larg = o.lg_px(x1 - x0 - 60)
     for m in (*lignes, res, fv):
         if m.width > larg:
             m.scale(larg / m.width)
-    for m in (*lignes, res, fv, *boites):
+    for m in (*lignes, res, fv, *boites, unite):
         o.dans_zone(m)
 
     def e_frise():

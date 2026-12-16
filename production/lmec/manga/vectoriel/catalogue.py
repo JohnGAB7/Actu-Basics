@@ -167,12 +167,12 @@ def actualisation(d: dict) -> int:
     i, flux = d["taux"], d["flux"]
     if not (isinstance(i, (int, float)) and 0.5 <= i <= 25):
         raise PageInvalide("vecto actualisation : taux en pour cent (0,5 à 25)")
-    if not (isinstance(flux, list) and 1 <= len(flux) <= 4):
-        raise PageInvalide("vecto actualisation : 1 à 4 flux [date, montant]")
+    if not (isinstance(flux, list) and 1 <= len(flux) <= 5):
+        raise PageInvalide("vecto actualisation : 1 à 5 flux [date, montant]")
     dates = []
     for f in flux:
-        if not (isinstance(f, list) and len(f) == 2 and isinstance(f[0], int) and 1 <= f[0] <= 10 and f[1] > 0):
-            raise PageInvalide("vecto actualisation : chaque flux est [date entière de 1 à 10, montant positif]")
+        if not (isinstance(f, list) and len(f) == 2 and isinstance(f[0], int) and 0 <= f[0] <= 10 and f[1] > 0):
+            raise PageInvalide("vecto actualisation : chaque flux est [date entière de 0 à 10, montant positif]")
         dates.append(f[0])
     if dates != sorted(set(dates)):
         raise PageInvalide("vecto actualisation : dates croissantes et distinctes")

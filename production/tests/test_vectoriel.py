@@ -58,6 +58,7 @@ def test_chaque_animation_a_un_exemple_et_un_nombre_d_etapes(nom):
     ("croissance", {"capital": 1000, "taux": 40, "annees": 5}),
     ("actualisation", {"taux": 5, "flux": [[5, 3000], [2, 2000]]}),
     ("actualisation", {"taux": 5, "flux": [[12, 3000]]}),
+    ("actualisation", {"taux": 5, "flux": [[0, 1], [1, 1], [2, 1], [3, 1], [4, 1], [5, 1]]}),
     ("axe_tronque", {"abscisses": ["a", "b"], "valeurs": [100, 160], "tronque": {"min": 140, "max": 150, "pas": 2}}),
     ("somme", {}),
 ])
