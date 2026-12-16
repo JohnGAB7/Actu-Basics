@@ -890,5 +890,73 @@ def actualisation(o, d):
     return [e_frise, e_v, e_flux, e_total]
 
 
+# ---------------------------------------------------------------- fractionnement : capitaliser m fois par an
+def fractionnement(o, d):
+    """Un même taux nominal annuel, capitalisé m fois par an : escalier du facteur (1 + i^(m)/m)^k sur un an pour
+    chaque m, taux effectif obtenu, puis la limite continue e^(i^(m)) en pointillé."""
+    mn, lg = o.mn, o.lg
+    x0, y0, x1, y1 = o.zone
+    pc, freqs = d["taux"], list(d["frequences"])
+    r = pc / 100
+
+    def pct(v):
+        return fmt(100 * v, lg, 4).replace(",", "{,}") + r"\ \%"
+
+    R = Repere(o, x0 + 170, y0 + 110, x1 - 600, y1 - 100)
+    pas = pas_joli(math.exp(r) - 1, 4)
+    hi = 1 + math.ceil((math.exp(r) - 1) / pas) * pas
+    dec = max(0, -int(math.floor(math.log10(pas))))
+    gy = R.graduation(1, hi, pas, lg, "gauche", dec=dec, taille=26)
+    X = lambda t: R.x0 + (R.x1 - R.x0) * t                                    # noqa: E731
+    Y = lambda v: R.y(v, 1, hi)                                               # noqa: E731
+    gx = mn.VGroup()
+    for k in range(5):
+        gx.add(mn.Line(o.px(X(k / 4), R.y1), o.px(X(k / 4), R.y1 + 12), color=ENCRE, stroke_width=4),
+               o.texte(str(3 * k), 26).move_to(o.px(X(k / 4), R.y1 + 34)))
+    unite = o.texte(mots(lg, "mois", "months"), 26).move_to(o.px((R.x0 + R.x1) / 2, R.y1 + 70))
+    nom_y = o.texte(mots(lg, "facteur", "factor"), 26).move_to(o.px(R.x0 + 10, R.y0 - 50))
+    couleurs = [BLEU, OR, GRIS, ENCRE]
+    escaliers, lignes = [], []
+    for k, m in enumerate(freqs):
+        j = r / m
+        pts = [o.px(X(0), Y(1))]
+        for q in range(1, m + 1):
+            pts.append(o.px(X(q / m), Y((1 + j) ** (q - 1))))
+            pts.append(o.px(X(q / m), Y((1 + j) ** q)))
+        esc = mn.VMobject(color=couleurs[k % 4], stroke_width=TRAIT - 1).set_points_as_corners(pts)
+        escaliers.append(esc)
+        eff = (1 + j) ** m - 1
+        lignes.append(o.formule(rf"m={m}:\ i={pct(eff)}", taille=52, couleur=couleurs[k % 4]))
+    courbe = mn.DashedVMobject(mn.VMobject(color=ALERTE, stroke_width=TRAIT - 1).set_points_smoothly(
+        [o.px(X(t / 40), Y(math.exp(r * t / 40))) for t in range(41)]), num_dashes=28)
+    lim = o.carte(o.formule(rf"\text{{{mots(lg, 'continu', 'continuous')}}}:\ e^{{{fmt(r, lg, 2).replace(',', '{,}')}}}-1={pct(math.exp(r) - 1)}",
+                            taille=52, couleur=ALERTE), fond=BLANC)
+    titre = o.formule(rf"i^{{(m)}}={fmt(pc, lg, 0 if pc == int(pc) else 1).replace(',', '{,}')}\ \%\quad 1+i=\left(1+\dfrac{{i^{{(m)}}}}{{m}}\right)^{{m}}", taille=50)
+    rx0 = R.x1 + 90
+    larg = o.lg_px(x1 - rx0 - 30)
+    titre.move_to(o.px((x0 + x1) / 2, y0 + 45))
+    if titre.width > o.lg_px(x1 - x0 - 60):
+        titre.scale(o.lg_px(x1 - x0 - 60) / titre.width)
+    pas_l = min(90, (y1 - 60 - (R.y0 + 40)) / (len(lignes) + 1))
+    for k, l_ in enumerate([*lignes, lim]):
+        if l_.width > larg:
+            l_.scale(larg / l_.width)
+        l_.move_to(o.px(rx0, R.y0 + 40 + pas_l * k + (30 if l_ is lim else 0))).align_to(o.px(rx0, 0), mn.LEFT)
+    for m_ in (*lignes, lim, titre, nom_y):
+        o.dans_zone(m_)
+
+    def e_axes():
+        return o.Suite([[mn.Create(R.axes()), mn.FadeIn(gy), mn.FadeIn(gx), mn.FadeIn(unite), mn.FadeIn(nom_y)],
+                        [mn.Write(titre)]])
+
+    def etape(esc, l_):
+        return lambda: o.Suite([[mn.Create(esc)], [mn.Write(l_)]])
+
+    def e_continu():
+        return o.Suite([[mn.Create(courbe)], [mn.FadeIn(lim, scale=1.3)]])
+
+    return [e_axes, *[etape(e, l_) for e, l_ in zip(escaliers, lignes)], e_continu]
+
+
 ANIMATIONS = {f.__name__: f for f in (axe_tronque, double_echelle, surface, puissances_10, somme, ecarts_moyenne,
-                                      fraction_grille, histogramme, portefeuille, croissance, actualisation)}
+                                      fraction_grille, histogramme, portefeuille, croissance, actualisation, fractionnement)}

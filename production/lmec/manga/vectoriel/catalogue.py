@@ -160,6 +160,19 @@ def croissance(d: dict) -> int:
     return 4
 
 
+def fractionnement(d: dict) -> int:
+    """Un taux nominal capitalisé m fois par an (1 à 4 valeurs de m), puis la limite continue.
+    Étapes : axes et formule ; un escalier par m ; courbe continue."""
+    _exiger(d, "taux", "frequences")
+    i, f = d["taux"], d["frequences"]
+    if not (isinstance(i, (int, float)) and 0.5 <= i <= 25):
+        raise PageInvalide("vecto fractionnement : taux nominal en pour cent (0,5 à 25)")
+    if not (isinstance(f, list) and 1 <= len(f) <= 4 and all(isinstance(m, int) and 1 <= m <= 365 for m in f)
+            and f == sorted(set(f))):
+        raise PageInvalide("vecto fractionnement : frequences = 1 à 4 entiers croissants de 1 à 365")
+    return len(f) + 2
+
+
 def actualisation(d: dict) -> int:
     """Des montants futurs sur une frise, ramenés à la date 0 par v^t, puis additionnés.
     Étapes : frise et montants ; facteur v ; une flèche par montant ; valeur actuelle totale."""
@@ -180,4 +193,4 @@ def actualisation(d: dict) -> int:
 
 
 ANIMATIONS = {f.__name__: f for f in (axe_tronque, double_echelle, surface, puissances_10, somme, ecarts_moyenne,
-                                      fraction_grille, histogramme, portefeuille, croissance, actualisation)}
+                                      fraction_grille, histogramme, portefeuille, croissance, actualisation, fractionnement)}
