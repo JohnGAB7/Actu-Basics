@@ -6,12 +6,12 @@ Prérequis : facteur v et annuité immédiate a n (vidéo 3 « Intérêt compos�
 
 ## 1. Le prix d'une obligation
 
-- **Définition.** Nominal F, coupon c = F q en fin d'année pendant n ans, puis F. Au taux de rendement à l'échéance y : P = Σ c/(1 + y)^t + F/(1 + y)^n = c a n,y + F v_y^n.
+- **Définition.** Nominal F, coupon c = F q en fin d'année pendant n ans, puis F. Au taux de rendement à l'échéance y : P = Σ c/(1 + y)^t + F/(1 + y)^n = c a n + F v^n (annuité et v calculés au taux y).
 - **Exemple 1.1.** 1 000 €, coupon 5 %, 5 ans, y = 4 % : a 5 = 4,451822, v⁵ = 0,821927 ; P = 222,59 + 821,93 = **1 044,52 €**.
 
 ## 2. Prime, pair et décote
 
-- **Définition.** P − F = (c − F y) a n,y : prime si q > y, pair si q = y, décote si q < y. À flux fixés, le prix baisse quand y monte (courbe décroissante et convexe).
+- **Définition.** P − F = (c − F y) a n : prime si q > y, pair si q = y, décote si q < y. À flux fixés, le prix baisse quand y monte (courbe décroissante et convexe).
 - **Exemple 2.1.** Même obligation : **1 044,52 €** à 4 % (prime), **1 000 €** à 5 % (pair), **957,88 €** à 6 % (décote).
 - **Exemple 2.2.** Prime à 4 % : (50 − 40) × 4,451822 = **44,52 €**.
 

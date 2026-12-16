@@ -6,12 +6,12 @@ Prerequisites: factor v and annuity-immediate a n (video 3 "Compound interest an
 
 ## 1. The price of a bond
 
-- **Definition.** Face value F, coupon c = F q at the end of each year for n years, then F. At the yield to maturity y: P = Σ c/(1 + y)^t + F/(1 + y)^n = c a n,y + F v_y^n.
+- **Definition.** Face value F, coupon c = F q at the end of each year for n years, then F. At the yield to maturity y: P = Σ c/(1 + y)^t + F/(1 + y)^n = c a n + F v^n (annuity and v computed at rate y).
 - **Example 1.1.** €1,000, 5% coupon, 5 years, y = 4%: a 5 = 4.451822, v⁵ = 0.821927; P = 222.59 + 821.93 = **€1,044.52**.
 
 ## 2. Premium, par and discount
 
-- **Definition.** P − F = (c − F y) a n,y: premium if q > y, par if q = y, discount if q < y. With fixed cash flows, the price falls when y rises (decreasing, convex curve).
+- **Definition.** P − F = (c − F y) a n: premium if q > y, par if q = y, discount if q < y. With fixed cash flows, the price falls when y rises (decreasing, convex curve).
 - **Example 2.1.** Same bond: **€1,044.52** at 4% (premium), **€1,000** at 5% (par), **€957.88** at 6% (discount).
 - **Example 2.2.** Premium at 4%: (50 − 40) × 4.451822 = **€44.52**.
 
