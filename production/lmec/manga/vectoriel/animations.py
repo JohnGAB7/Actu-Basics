@@ -902,7 +902,7 @@ def fractionnement(o, d):
     def pct(v):
         return fmt(100 * v, lg, 4).replace(",", "{,}") + r"\ \%"
 
-    R = Repere(o, x0 + 170, y0 + 110, x1 - 600, y1 - 100)
+    R = Repere(o, x0 + 170, y0 + 110, x1 - 640, y1 - 100)
     pas = pas_joli(math.exp(r) - 1, 4)
     hi = 1 + math.ceil((math.exp(r) - 1) / pas) * pas
     dec = max(0, -int(math.floor(math.log10(pas))))
@@ -915,7 +915,7 @@ def fractionnement(o, d):
                o.texte(str(3 * k), 26).move_to(o.px(X(k / 4), R.y1 + 34)))
     unite = o.texte(mots(lg, "mois", "months"), 26).move_to(o.px((R.x0 + R.x1) / 2, R.y1 + 70))
     nom_y = o.texte(mots(lg, "facteur", "factor"), 26).move_to(o.px(R.x0 + 10, R.y0 - 50))
-    couleurs = [BLEU, OR, GRIS, ENCRE]
+    couleurs = [BLEU, OR, ENCRE, GRIS]
     escaliers, lignes = [], []
     for k, m in enumerate(freqs):
         j = r / m
@@ -926,11 +926,11 @@ def fractionnement(o, d):
         esc = mn.VMobject(color=couleurs[k % 4], stroke_width=TRAIT - 1).set_points_as_corners(pts)
         escaliers.append(esc)
         eff = (1 + j) ** m - 1
-        lignes.append(o.formule(rf"m={m}:\ i={pct(eff)}", taille=52, couleur=couleurs[k % 4]))
+        lignes.append(o.formule(rf"m={m}:\ {pct(eff)}", taille=60, couleur=couleurs[k % 4]))
     courbe = mn.DashedVMobject(mn.VMobject(color=ALERTE, stroke_width=TRAIT - 1).set_points_smoothly(
         [o.px(X(t / 40), Y(math.exp(r * t / 40))) for t in range(41)]), num_dashes=28)
-    lim = o.carte(o.formule(rf"\text{{{mots(lg, 'continu', 'continuous')}}}:\ e^{{{fmt(r, lg, 2).replace(',', '{,}')}}}-1={pct(math.exp(r) - 1)}",
-                            taille=52, couleur=ALERTE), fond=BLANC)
+    lim = o.carte(o.formule(rf"\text{{{mots(lg, 'continu', 'continuous')}}}:\ {pct(math.exp(r) - 1)}", taille=60,
+                            couleur=ALERTE), fond=BLANC)
     titre = o.formule(rf"i^{{(m)}}={fmt(pc, lg, 0 if pc == int(pc) else 1).replace(',', '{,}')}\ \%\quad 1+i=\left(1+\dfrac{{i^{{(m)}}}}{{m}}\right)^{{m}}", taille=50)
     rx0 = R.x1 + 90
     larg = o.lg_px(x1 - rx0 - 30)
