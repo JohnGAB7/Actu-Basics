@@ -2,7 +2,7 @@
 
 Tenu à jour par toutes les sessions (Claude, ChatGPT) : **DEC-081**. Avant de proposer une date, lire ce fichier ; après toute livraison, y ajouter sa vidéo et l'annoncer sur l'issue #88. La publication reste manuelle, par JG ; aucune vidéo ne part sans sa validation. Heures de Bruxelles.
 
-Dernière mise à jour : 16/12/2026, 1 h 15, vidéo 1 du Parcours probabilités livrée et proposée le samedi 02/01 (fil « Produire la vidéo 1 du Parcours Probabilités »).
+Dernière mise à jour : 16/12/2026, 6 h 30, vidéos actuarielles 2 et 3 livrées (vendredis 15/01 et 22/01), vendredis réservés jusqu'au 19/02 pour les séances A1 s02 à s05 (fil « Refaire le Parcours Actuariat en manga »).
 
 ## 1. Règles de rythme (DEC-072, complétées par DEC-081)
 
@@ -47,9 +47,17 @@ Comptes connus (capture de JG, 15/12/2026) : YouTube @actubasics et @actu-basics
 | 09 → 11/01 | sam.–lun. | Shorts de la vidéo actuarielle 1 (3), FR 12 h, EN 20 h | Shorts | TikTok (liste « Parcours actuariel »), YT Shorts, Reels | livrés, attendent validation JG |
 | 10/01 | dim. | Parcours statistique 5 « Pourcentages, graphiques et premières probabilités » | longue | YouTube, Facebook | livrée, attend validation JG |
 | 12 → 15/01 | mar.–ven. | Shorts de la vidéo 5 (4) | Shorts | idem | livrés |
+| 15/01 | ven. | Parcours actuariel 2 « Intérêt simple et intérêt composé : faire grandir une somme », FR 15 min 22, EN 16 min 54 | longue | YouTube, Facebook | livrée le 16/12, attend validation JG ; **date proposée** (vendredi, DEC-082) ; fiche et zips : `actu-basics/parcours-actuariel/video-02-interet-simple-compose/` |
+| 16 → 18/01 | sam.–lun. | Shorts de la vidéo actuarielle 2 (3), FR 12 h, EN 20 h | Shorts | TikTok (liste « Parcours actuariel »), YT Shorts, Reels | livrés, attendent validation JG |
 | 17/01 | dim. | Parcours statistique 6 « Tableaux de fréquences, histogrammes et forme d'une distribution » | longue | YouTube, Facebook | livrée, attend validation JG |
 | 19 → 22/01 | mar.–ven. | Shorts de la vidéo 6 (4) | Shorts | idem | livrés |
+| 22/01 | ven. | Parcours actuariel 3 « Intérêt composé et annuités certaines » (séance A1 s01 d'Actuarial Lab), FR 18 min 39, EN 20 min 03 | longue | YouTube, Facebook, Actuarial Lab | livrée le 16/12, attend validation JG ; **date proposée** ; fiche et zips : `actu-basics/parcours-actuariel/video-03-interet-compose-annuites/` |
+| 23 → 26/01 | sam.–mar. | Shorts de la vidéo actuarielle 3 (4), FR 12 h, EN 20 h | Shorts | TikTok (liste « Parcours actuariel »), YT Shorts, Reels | livrés, attendent validation JG |
 | 24/01 | dim. | Parcours statistique 7 | longue | | pas encore produite |
+| 29/01 | ven. | Parcours actuariel 4 « Taux nominaux et paiements mensuels » (séance A1 s02) | longue | YouTube, Facebook, Actuarial Lab | rendu en cours (PR #165) ; date réservée ; Shorts sam.→lun./mar. suivants |
+| 05/02 | ven. | Parcours actuariel 5 « Perpétuités et annuités variables » (séance A1 s03) | longue | idem | rendu en cours (PR #166) ; date réservée |
+| 12/02 | ven. | Parcours actuariel 6 « Prêts, amortissement et taux de rendement » (séance A1 s04) | longue | idem | rendu en cours (PR #167) ; date réservée |
+| 19/02 | ven. | Parcours actuariel 7 « Obligations et courbe des taux » (séance A1 s05) | longue | idem | rendu en cours (PR #168) ; date réservée |
 
 ## 4. Prêtes mais sans date (décision de JG)
 
@@ -62,7 +70,7 @@ Comptes connus (capture de JG, 15/12/2026) : YouTube @actubasics et @actu-basics
 
 | Parcours | Contenu | Créneau prévu | État |
 |---|---|---|---|
-| Parcours actuariel (refonte manga) | 21 vidéos des fondamentaux (A0 le métier, A1 mathématiques financières, A2 probabilités pour l'assurance, A2b statistique pour l'assurance), puis A3 et suivants ; plan : `docs/parcours/parcours-actuariel-manga.md` | **proposition** : vidéo longue le **vendredi** (FR 10 h, EN 16 h), 3 Shorts du **samedi au lundi à 12 h (FR) et 20 h (EN)** ; première date possible : ven. 08/01/2027 (vidéo 1 « Le métier d'actuaire : risque, contrat d'assurance et prime pure »), si JG la valide | fil « Refaire le Parcours Actuariat en manga » ; vidéo 1 en préparation ; dates ajoutées ici à chaque livraison |
+| Parcours actuariel (refonte manga) | 21 vidéos des fondamentaux (A0 le métier, A1 mathématiques financières, A2 probabilités pour l'assurance, A2b statistique pour l'assurance), puis A3 et suivants ; plan : `docs/parcours/parcours-actuariel-manga.md` | **proposition** : vidéo longue le **vendredi** (FR 10 h, EN 16 h), 3 Shorts du **samedi au lundi à 12 h (FR) et 20 h (EN)** ; première date possible : ven. 08/01/2027 (vidéo 1 « Le métier d'actuaire : risque, contrat d'assurance et prime pure »), si JG la valide | fil « Refaire le Parcours Actuariat en manga » ; aligné sur Actuarial Lab (DEC-086, DEC-089) : vidéos 1 à 3 livrées, séances A1 s02 à s05 en rendu ; dates du tableau 3 |
 | Parcours probabilités (DEC-084 : reprend les vidéos 17 à 30 du plan statistique, jusqu'à l'examen P) | vidéo 1 « Expérience aléatoire, univers, événements et définition d'une probabilité » | **proposition** : le samedi (FR 10 h, EN 16 h), dès le **samedi 02/01/2027** si JG valide la vidéo ; ses Shorts du mardi au vendredi à 13 h (FR) et 21 h (EN), pour ne pas croiser ceux du Parcours statistique (18 h, minuit) | fil « Produire la vidéo 1 du Parcours Probabilités » : vidéo 1 livrée le 15/12 (zips dans la bibliothèque), attend validation JG ; dates ajoutées au tableau 3 |
 
 ## 5. Où sont les fiches
