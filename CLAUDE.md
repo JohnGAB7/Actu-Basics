@@ -81,7 +81,7 @@ Refonte du Parcours actuariel et Parcours probabilités (DEC-082, JG, 15/12/2026
 
 Compte TikTok (DEC-083, JG, 15/12/2026) : un seul compte Actu-Basics à JG, une liste de lecture par parcours ; tous les Shorts y passent selon le calendrier global ; les originaux restent dans la bibliothèque et les dépôts.
 
-Rangement des livrables (DEC-075, JG, 14/12/2026) : un dossier par vidéo dans la bibliothèque (`actu-basics/parcours-statistique/video-0N-<titre>/`) avec vidéo FR/EN, sous-titres, miniatures, fiches-résumés, fiche de mise en ligne et `shorts/` ; un seul exemplaire de chaque fichier, rien de superflu ; index `LISEZMOI.md`.
+Rangement des livrables (DEC-075, JG, 14/12/2026) : un dossier par vidéo dans la bibliothèque (`actu-basics/parcours-statistique/video-0N-<titre>/`) avec vidéo FR/EN, sous-titres, miniatures, fiches-résumés, fiche de mise en ligne et `shorts/` ; un seul exemplaire de chaque fichier, rien de superflu ; index `LISEZMOI.md`. Les vidéos produites sont rangées en zips structurés dans la bibliothèque (un zip par langue : vidéo, sous-titres, miniature, fiche-résumé ; un zip de Shorts par langue), jamais laissées en artefacts GitHub qui expirent, avec un LISEZMOI qui donne leurs liens ; la fiche de publication couvre toutes les plateformes avec des dates tenant compte des autres vidéos ; les liens YouTube que JG renvoie sont intégrés au registre et aux sites où la vidéo sert (DEC-087, JG, 16/12/2026).
 
 Publications (DEC-049) : les 25 vidéos courtes sont passées en privé le 12/12/2026. Le registre `contenus/registre-publications.yaml` dit ce qui est en ligne ; le tenir à jour avec les liens que JG donne.
 
