@@ -173,6 +173,22 @@ def fractionnement(d: dict) -> int:
     return len(f) + 2
 
 
+def perpetuite(d: dict) -> int:
+    """Une perpétuité (croissante si « croissance » est donnée) : sommes actualisées cumulées sur « annees » ans,
+    puis la limite C/(i − g). Étapes : axes ; barres ; limite."""
+    _exiger(d, "montant", "taux", "annees")
+    c, i, n, g = d["montant"], d["taux"], d["annees"], d.get("croissance", 0)
+    if not (isinstance(c, (int, float)) and 0 < c <= 1_000_000):
+        raise PageInvalide("vecto perpetuite : montant entre 0 et 1 000 000")
+    if not (isinstance(i, (int, float)) and 0.5 <= i <= 25):
+        raise PageInvalide("vecto perpetuite : taux en pour cent (0,5 à 25)")
+    if not (isinstance(g, (int, float)) and -50 < g < i):
+        raise PageInvalide("vecto perpetuite : croissance en pour cent, strictement inférieure au taux")
+    if not (isinstance(n, int) and 10 <= n <= 80):
+        raise PageInvalide("vecto perpetuite : annees entier de 10 à 80")
+    return 3
+
+
 def actualisation(d: dict) -> int:
     """Des montants futurs sur une frise, ramenés à la date 0 par v^t, puis additionnés.
     Étapes : frise et montants ; facteur v ; une flèche par montant ; valeur actuelle totale."""
@@ -193,4 +209,4 @@ def actualisation(d: dict) -> int:
 
 
 ANIMATIONS = {f.__name__: f for f in (axe_tronque, double_echelle, surface, puissances_10, somme, ecarts_moyenne,
-                                      fraction_grille, histogramme, portefeuille, croissance, actualisation, fractionnement)}
+                                      fraction_grille, histogramme, portefeuille, croissance, actualisation, fractionnement, perpetuite)}

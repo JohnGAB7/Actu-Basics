@@ -958,5 +958,79 @@ def fractionnement(o, d):
     return [e_axes, *[etape(e, l_) for e, l_ in zip(escaliers, lignes)], e_continu]
 
 
+# ---------------------------------------------------------------- perpétuité : une somme infinie qui converge
+def perpetuite(o, d):
+    """Un montant C versé chaque année pour toujours (croissant au taux g s'il est donné) : barres des sommes
+    actualisées cumulées année après année, qui s'approchent de la limite C/(i - g) sans la dépasser."""
+    mn, lg = o.mn, o.lg
+    x0, y0, x1, y1 = o.zone
+    C, pc, N = d["montant"], d["taux"], d["annees"]
+    gc = d.get("croissance", 0)
+    i, g = pc / 100, gc / 100
+    lim = C / (i - g)
+    cumul, t = [], 0.0
+    for k in range(1, N + 1):
+        t += C * (1 + g) ** (k - 1) / (1 + i) ** k
+        cumul.append(t)
+
+    def n_(v, dec=0):
+        return fmt(v, lg, dec).replace(",", "{,}").replace(" ", r"\,")
+
+    def m_(v, dec=0):
+        t_ = n_(v, dec)
+        return (t_ + r"\ \text{€}") if lg == "fr" else (r"\text{€}" + t_)
+
+    R = Repere(o, x0 + 190, y0 + 80, x1 - 700, y1 - 100)
+    pas = pas_joli(lim, 4)
+    hi = math.ceil(lim * 1.02 / pas) * pas
+    gy = R.graduation(0, hi, pas, lg, "gauche", taille=26)
+    larg = (R.x1 - R.x0) / N
+    X = lambda k: R.x0 + larg * (k - 0.5)                                     # noqa: E731
+    gx = mn.VGroup()
+    for k in sorted({1, N // 2, N}):
+        gx.add(o.texte(str(k), 26).move_to(o.px(X(k), R.y1 + 30)))
+    unite = o.texte(mots(lg, "années", "years"), 26).move_to(o.px((R.x0 + R.x1) / 2, R.y1 + 66))
+    barres = []
+    for k, v in enumerate(cumul, start=1):
+        h = R.y1 - R.y(v, 0, hi)
+        barres.append(mn.Rectangle(width=o.lg_px(max(larg * 0.78, 3)), height=o.lg_px(max(h, 1)), color=ENCRE,
+                                   stroke_width=2 if N > 25 else 4, fill_color=OR, fill_opacity=1)
+                      .move_to(o.px(X(k), R.y1 - h / 2)))
+    ligne = mn.DashedLine(o.px(R.x0, R.y(lim, 0, hi)), o.px(R.x1 + 20, R.y(lim, 0, hi)), color=ALERTE,
+                          stroke_width=TRAIT - 1, dash_length=0.12)
+    C_, i_ = n_(C, 0 if C == int(C) else 2), fmt(i, lg, 4).rstrip("0").replace(",", "{,}").replace(".", ".")
+    if g:
+        g_ = fmt(g, lg, 4).rstrip("0").replace(",", "{,}")
+        f = o.formule(rf"VA=\dfrac{{C}}{{i-g}}=\dfrac{{{C_}}}{{{i_}-{g_}}}" if lg == "fr" else
+                      rf"PV=\dfrac{{C}}{{i-g}}=\dfrac{{{C_}}}{{{i_}-{g_}}}", taille=66)
+    else:
+        f = o.formule(rf"VA=\dfrac{{C}}{{i}}=\dfrac{{{C_}}}{{{i_}}}" if lg == "fr" else
+                      rf"PV=\dfrac{{C}}{{i}}=\dfrac{{{C_}}}{{{i_}}}", taille=66)
+    res = o.carte(o.formule(rf"{mots(lg, 'VA', 'PV')}={m_(lim)}", taille=64), fond=OR)
+    note = o.formule(rf"{N}\ \text{{{mots(lg, 'ans', 'years')}}}:\ {m_(cumul[-1])}", taille=60, couleur=BLEU)
+    rx = (R.x1 + 60 + x1) / 2
+    lw = o.lg_px(x1 - R.x1 - 70)
+    for m in (f, res, note):
+        if m.width > lw:
+            m.scale(lw / m.width)
+    note.move_to(o.px(rx, R.y0 + 60))
+    f.move_to(o.px(rx, R.y0 + 220))
+    res.move_to(o.px(rx, R.y0 + 380))
+    for m in (f, res, note):
+        o.dans_zone(m)
+
+    def e_axes():
+        return [mn.Create(R.axes()), mn.FadeIn(gy), mn.FadeIn(gx), mn.FadeIn(unite)]
+
+    def e_barres():
+        return o.Suite([[mn.LaggedStart(*[mn.GrowFromEdge(b, mn.DOWN) for b in barres], lag_ratio=0.15)],
+                        [mn.Write(note)]])
+
+    def e_limite():
+        return o.Suite([[mn.Create(ligne)], [mn.Write(f)], [mn.FadeIn(res, scale=1.3)]])
+
+    return [e_axes, e_barres, e_limite]
+
+
 ANIMATIONS = {f.__name__: f for f in (axe_tronque, double_echelle, surface, puissances_10, somme, ecarts_moyenne,
-                                      fraction_grille, histogramme, portefeuille, croissance, actualisation, fractionnement)}
+                                      fraction_grille, histogramme, portefeuille, croissance, actualisation, fractionnement, perpetuite)}
