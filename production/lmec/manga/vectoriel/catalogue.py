@@ -203,6 +203,23 @@ def amortissement(d: dict) -> int:
     return 4
 
 
+def prix_rendement(d: dict) -> int:
+    """Prix d'une obligation selon le rendement : courbe, points aux rendements donnés, tangente.
+    Étapes : axes ; courbe et pair ; points ; tangente."""
+    _exiger(d, "nominal", "coupon", "annees", "rendements")
+    f, q, n, r = d["nominal"], d["coupon"], d["annees"], d["rendements"]
+    if not (isinstance(f, (int, float)) and 0 < f <= 1_000_000):
+        raise PageInvalide("vecto prix_rendement : nominal entre 0 et 1 000 000")
+    if not (isinstance(q, (int, float)) and 0 <= q <= 20):
+        raise PageInvalide("vecto prix_rendement : coupon en pour cent du nominal (0 à 20)")
+    if not (isinstance(n, int) and 1 <= n <= 30):
+        raise PageInvalide("vecto prix_rendement : annees entier de 1 à 30")
+    if not (isinstance(r, list) and 1 <= len(r) <= 3 and all(isinstance(x, (int, float)) and 0.5 <= x <= 20 for x in r)
+            and r == sorted(set(r))):
+        raise PageInvalide("vecto prix_rendement : rendements = 1 à 3 taux croissants en pour cent (0,5 à 20)")
+    return 4
+
+
 def actualisation(d: dict) -> int:
     """Des montants futurs sur une frise, ramenés à la date 0 par v^t, puis additionnés.
     Étapes : frise et montants ; facteur v ; une flèche par montant ; valeur actuelle totale."""
@@ -223,4 +240,4 @@ def actualisation(d: dict) -> int:
 
 
 ANIMATIONS = {f.__name__: f for f in (axe_tronque, double_echelle, surface, puissances_10, somme, ecarts_moyenne,
-                                      fraction_grille, histogramme, portefeuille, croissance, actualisation, fractionnement, perpetuite, amortissement)}
+                                      fraction_grille, histogramme, portefeuille, croissance, actualisation, fractionnement, perpetuite, amortissement, prix_rendement)}

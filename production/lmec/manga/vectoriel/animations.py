@@ -1115,5 +1115,82 @@ def amortissement(o, d):
     return [e_axes, e_interets, e_capital, e_total]
 
 
+# ---------------------------------------------------------------- prix_rendement : le prix d'une obligation selon le rendement
+def prix_rendement(o, d):
+    """Obligation de nominal F, coupon q (pour cent du nominal), n ans : courbe du prix P(y), décroissante et convexe ;
+    points aux rendements donnés (prime au-dessus du pair, décote en dessous) ; tangente (duration) au premier."""
+    mn, lg = o.mn, o.lg
+    x0, y0, x1, y1 = o.zone
+    F, q, n, ys = d["nominal"], d["coupon"] / 100, d["annees"], [r / 100 for r in d["rendements"]]
+    c = F * q
+
+    def prix(y):
+        return sum(c / (1 + y) ** t for t in range(1, n + 1)) + F / (1 + y) ** n
+
+    def m_(v):
+        t = fmt(v, lg, 2).replace(",", "{,}").replace(" ", r"\,")
+        return (t + r"\ \text{€}") if lg == "fr" else (r"\text{€}" + t)
+
+    ya, yb = max(0.0, min(ys) - 0.02), max(ys) + 0.02
+    pa, pb = prix(yb), prix(ya)
+    pas = pas_joli(pb - pa, 4)
+    lo, hi = math.floor(pa / pas) * pas, math.ceil(pb / pas) * pas
+    R = Repere(o, x0 + 190, y0 + 70, x1 - 660, y1 - 120)
+    X = lambda y: R.x0 + (R.x1 - R.x0) * (y - ya) / (yb - ya)              # noqa: E731
+    Y = lambda v: R.y(v, lo, hi)                                             # noqa: E731
+    gy = R.graduation(lo, hi, pas, lg, "gauche", taille=30)
+    gx = mn.VGroup()
+    k0, k1 = math.ceil(ya * 100 - 1e-9), math.floor(yb * 100 + 1e-9)
+    for k in range(k0, k1 + 1):
+        gx.add(o.texte(f"{k} %" if lg == "fr" else f"{k}%", 30).move_to(o.px(X(k / 100), R.y1 + 32)))
+    unite = o.texte(mots(lg, "rendement y", "yield y"), 32).move_to(o.px((R.x0 + R.x1) / 2, R.y1 + 76))
+    courbe = mn.VMobject(color=BLEU, stroke_width=TRAIT).set_points_smoothly(
+        [o.px(X(ya + (yb - ya) * k / 60), Y(prix(ya + (yb - ya) * k / 60))) for k in range(61)])
+    pair = mn.DashedLine(o.px(R.x0, Y(F)), o.px(R.x1 + 20, Y(F)), color=GRIS, stroke_width=TRAIT - 2, dash_length=0.12)
+    pair_t = o.texte(mots(lg, "pair", "par"), 32, GRIS).move_to(o.px(R.x1 - 40, Y(F) - 28))
+    points, lignes = [], []
+    for y in ys:
+        P = prix(y)
+        col = OR if P > F + 0.005 else (ALERTE if P < F - 0.005 else ENCRE)
+        points.append(mn.Dot(o.px(X(y), Y(P)), radius=o.lg_px(11), color=col))
+        etat = mots(lg, "prime", "premium") if P > F + 0.005 else (mots(lg, "décote", "discount") if P < F - 0.005
+                                                                   else mots(lg, "pair", "par"))
+        pc = fmt(100 * y, lg, 0 if abs(100 * y - round(100 * y)) < 1e-9 else 1).replace(",", "{,}")
+        lignes.append(mn.VGroup(o.formule(rf"P({pc}\%)={m_(P)}", taille=60, couleur=ENCRE),
+                                o.texte(etat, 40, col)).arrange(mn.DOWN, aligned_edge=mn.LEFT, buff=0.12))
+    y0_, P0 = ys[0], prix(ys[0])
+    dP = -sum(t * c / (1 + y0_) ** (t + 1) for t in range(1, n + 1)) - n * F / (1 + y0_) ** (n + 1)
+    tg = mn.Line(o.px(X(ya), Y(P0 + dP * (ya - y0_))), o.px(X(yb), Y(P0 + dP * (yb - y0_))), color=ALERTE,
+                 stroke_width=TRAIT - 2)
+    tg_t = o.texte(mots(lg, "tangente : la duration", "tangent: the duration"), 38, ALERTE)
+    rx0 = R.x1 + 100
+    lw = o.lg_px(x1 - rx0 - 20)
+    pas_l = 165
+    for k, l_ in enumerate(lignes):
+        if l_.width > lw:
+            l_.scale(lw / l_.width)
+        l_.move_to(o.px(rx0, R.y0 + 60 + pas_l * k)).align_to(o.px(rx0, 0), mn.LEFT)
+    tg_t.move_to(o.px(rx0, R.y0 + 30 + pas_l * len(lignes))).align_to(o.px(rx0, 0), mn.LEFT)
+    for m in (*lignes, tg_t, pair_t):
+        o.dans_zone(m)
+
+    def e_axes():
+        return [mn.Create(R.axes()), mn.FadeIn(gy), mn.FadeIn(gx), mn.FadeIn(unite)]
+
+    def e_courbe():
+        return o.Suite([[mn.Create(courbe)], [mn.Create(pair), mn.FadeIn(pair_t)]])
+
+    def e_points():
+        temps = []
+        for pt, l_ in zip(points, lignes):
+            temps.append(lambda pt=pt, l_=l_: [mn.FadeIn(pt, scale=1.6), mn.Write(l_)])
+        return o.Suite(temps)
+
+    def e_tangente():
+        return o.Suite([[mn.Create(tg)], [mn.FadeIn(tg_t)]])
+
+    return [e_axes, e_courbe, e_points, e_tangente]
+
+
 ANIMATIONS = {f.__name__: f for f in (axe_tronque, double_echelle, surface, puissances_10, somme, ecarts_moyenne,
-                                      fraction_grille, histogramme, portefeuille, croissance, actualisation, fractionnement, perpetuite, amortissement)}
+                                      fraction_grille, histogramme, portefeuille, croissance, actualisation, fractionnement, perpetuite, amortissement, prix_rendement)}

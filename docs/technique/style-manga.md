@@ -191,6 +191,7 @@ mieux qu'une image fixe (DEC-062), jamais pour décorer.
 | `fractionnement` | un même taux nominal capitalisé m fois par an : un escalier du facteur (1 + i^(m)/m)^k sur un an par valeur de m, le taux effectif obtenu à droite, puis la limite continue e^(i^(m)) en pointillé | 2 + nombre de m | `taux` (nominal, pour cent), `frequences` (1 à 4 entiers croissants de 1 à 365) |
 | `perpetuite` | un montant versé chaque année pour toujours (croissant au taux g si donné) : barres des valeurs actuelles cumulées année après année, qui s'approchent de la limite C/(i − g) en pointillé, puis la formule et la valeur | 3 | `montant`, `taux` (pour cent), `annees` (10 à 80 barres), `croissance` (pour cent, facultatif, < taux) |
 | `amortissement` | un prêt remboursé par échéances constantes P : chaque barre (hauteur P) se partage entre les intérêts, qui diminuent, et le capital remboursé, qui augmente ; puis le total des intérêts n P − L | 4 | `capital`, `taux` (pour cent), `annees` (2 à 12) |
+| `prix_rendement` | le prix d'une obligation en fonction du rendement : courbe décroissante et convexe, ligne du pair, points aux rendements donnés (prime au-dessus, décote en dessous), puis la tangente au premier point (duration) | 4 | `nominal`, `coupon` (pour cent du nominal), `annees`, `rendements` (1 à 3 taux croissants, pour cent) |
 
 Manim tourne dans son propre environnement (`LMEC_MANIM_PYTHON`, action `.github/actions/manim` sur GitHub
 Actions) ; sans LaTeX, les formules passent par le mathtext de matplotlib. Les images sont gardées dans
