@@ -1,6 +1,6 @@
 # Parcours actuariel en manga : inventaire, ordre de refonte et méthode
 
-**Statut : découpage en 21 vidéos adopté par JG (DEC-085, 15/12/2026) ; fil rouge et créneau de publication encore proposés.** Version 1 du 15/12/2026 (fil « Refaire le Parcours Actuariat en manga »), écrite pour appliquer DEC-082 : les vidéos du Parcours actuariel sont refaites en manga, comme les dernières vidéos du Parcours statistique et d'Excel, chaque refonte meilleure que la précédente. Voix : Qwen3 en français, Chatterbox en anglais (DEC-043).
+**Statut : une vidéo manga par séance d'Actuarial Lab, adopté par JG (DEC-086, 16/12/2026, remplace le découpage en 21 vidéos de DEC-085) ; fil rouge et créneau de publication encore proposés.** Version 1 du 15/12/2026 (fil « Refaire le Parcours Actuariat en manga »), écrite pour appliquer DEC-082 : les vidéos du Parcours actuariel sont refaites en manga, comme les dernières vidéos du Parcours statistique et d'Excel, chaque refonte meilleure que la précédente. Voix : Qwen3 en français, Chatterbox en anglais (DEC-043).
 
 English playlist: « Actuarial path ».
 
@@ -12,14 +12,14 @@ Sources : `contenus/registre-publications.yaml`, en-têtes des fiches `contenus/
 
 | Vidéo (titre publié) | Fiche | En ligne depuis | Ce qu'elle devient |
 |---|---|---|---|
-| Actuaire : comment les maths aident à prendre des décisions face au risque | `act-a0-01` | 11/11 | vidéo 1 |
-| 1 000 € aujourd'hui ou dans 30 ans : est-ce vraiment la même somme ? | `act-a1-01` | 11/11 | fondue dans les vidéos 2 et 3 |
-| Pourquoi le coût moyen des sinistres est-il plus prévisible avec 10 000 contrats ? | `act-a2-01` | 11/11 | fondue dans la vidéo 13 |
-| Intérêt simple, intérêt composé et annuités : la valeur du temps | `act-a1-s01` | 29/11 | vidéos 2, 3, 4 et 5 |
-| Taux nominaux et paiements mensuels : 6 % par an, est-ce vraiment 6 % ? | `act-a1-s02` | 29/11 | vidéos 4 et 5 |
-| Perpétuités et annuités variables : combien vaut une rente qui ne s'arrête jamais ? | `act-a1-s03` | 02/12 | vidéo 6 |
-| Prêts et amortissement : dans une mensualité, combien rembourse vraiment ? | `act-a1-s04` | 03/12 | vidéo 7 |
-| Obligations et courbe des taux : pourquoi le prix baisse quand les taux montent ? | `act-a1-s05` | 04/12 | vidéo 8 |
+| Actuaire : comment les maths aident à prendre des décisions face au risque | `act-a0-01` | 11/11 | vidéo 1 (introduction) |
+| 1 000 € aujourd'hui ou dans 30 ans : est-ce vraiment la même somme ? | `act-a1-01` | 11/11 | vidéos 2 et 3 (A1 s01) |
+| Pourquoi le coût moyen des sinistres est-il plus prévisible avec 10 000 contrats ? | `act-a2-01` | 11/11 | vidéo 11 (A2 s04) |
+| Intérêt simple, intérêt composé et annuités : la valeur du temps | `act-a1-s01` | 29/11 | vidéo 3 (A1 s01) |
+| Taux nominaux et paiements mensuels : 6 % par an, est-ce vraiment 6 % ? | `act-a1-s02` | 29/11 | vidéo 4 (A1 s02) |
+| Perpétuités et annuités variables : combien vaut une rente qui ne s'arrête jamais ? | `act-a1-s03` | 02/12 | vidéo 5 (A1 s03) |
+| Prêts et amortissement : dans une mensualité, combien rembourse vraiment ? | `act-a1-s04` | 03/12 | vidéo 6 (A1 s04) |
+| Obligations et courbe des taux : pourquoi le prix baisse quand les taux montent ? | `act-a1-s05` | 04/12 | vidéo 7 (A1 s05) |
 
 Plus six extraits verticaux des trois pilotes (`act-x-*`, validés le 11/11) et la capsule « La valeur du temps » (`act-a1-c01`, site du parcours). Ils sont remplacés par les Shorts des nouvelles vidéos.
 
@@ -27,58 +27,48 @@ Plus six extraits verticaux des trois pilotes (`act-x-*`, validés le 11/11) et 
 
 | Séance | Fiche | Ce qu'elle devient |
 |---|---|---|
-| Probabilités conditionnelles et formule de Bayes | `act-a2-s01` (+ manga Bayes de la PR #79, DEC-038) | vidéo 10 |
-| Nombre de sinistres : binomiale et Poisson | `act-a2-s02` | vidéo 11 |
-| Montant d'un sinistre : lois continues | `act-a2-s03` | vidéo 12 |
-| Mutualisation et loi des grands nombres | `act-a2-s04` (+ PR #74) | vidéo 13 |
-| Fréquence, sévérité et charge totale | `act-a2-s05` | vidéo 14 |
-| Prime pure, franchise et prime commerciale | `act-a2-s06` | vidéo 15 |
-| Estimer une loi de sinistres : la méthode des moments | `act-a2b-s01` | vidéo 17 |
-| Le maximum de vraisemblance | `act-a2b-s02` | vidéo 18 |
-| Intervalles de confiance | `act-a2b-s03` | vidéo 19 |
-| Tests d'adéquation | `act-a2b-s04` | vidéo 20 |
+| Probabilités conditionnelles et formule de Bayes | `act-a2-s01` (+ manga Bayes de la PR #79, DEC-038) | vidéo 8 (A2 s01) |
+| Nombre de sinistres : binomiale et Poisson | `act-a2-s02` | vidéo 9 (A2 s02) |
+| Montant d'un sinistre : lois continues | `act-a2-s03` | vidéo 10 (A2 s03) |
+| Mutualisation et loi des grands nombres | `act-a2-s04` (+ PR #74) | vidéo 11 (A2 s04) |
+| Fréquence, sévérité et charge totale | `act-a2-s05` | vidéo 12 (A2 s05) |
+| Prime pure, franchise et prime commerciale | `act-a2-s06` | vidéo 13 (A2 s06) |
+| Estimer une loi de sinistres : la méthode des moments | `act-a2b-s01` | vidéo 14 (A2b s01) |
+| Le maximum de vraisemblance | `act-a2b-s02` | vidéo 15 (A2b s02) |
+| Intervalles de confiance | `act-a2b-s03` | vidéo 16 (A2b s03) |
+| Tests d'adéquation | `act-a2b-s04` | vidéo 17 (A2b s04) |
 
 Ces brouillons gardent leur valeur : les séances sources de JG (dépôt `parcours-actuariel`), les chiffres déjà vérifiés et les faits sourcés. La refonte reprend leurs **compétences** et leurs **contrôles**, pas leur mise en scène.
 
-## 2. Découpage proposé : une vidéo = deux ou trois compétences
+## 2. Découpage adopté : une vidéo manga par séance d'Actuarial Lab (DEC-086)
 
-Les anciennes séances couvraient jusqu'à six notions en 15 minutes (a1/s01). Le Parcours statistique a montré qu'une vidéo manga au format étudiant (définition, formule, démonstration, deux ou trois exemples, erreurs, trois exercices) tient deux ou trois compétences en 15 à 25 minutes. D'où un nouveau découpage, avec des titres qui nomment les compétences, comme dans le Parcours statistique, et le rattachement aux examens de `PARCOURS-ACTUARIAT-v3.md` (à dire avec prudence).
+Le Parcours actuariel est aligné sur le site Actuarial Lab (dépôt public `JohnGAB7/AB-Actuarial-Lab`, `contenus/parcours.yaml`) : chaque séance du site a sa vidéo (champ `actu_basics.videos`, un identifiant YouTube par langue), et la même vidéo alimente YouTube. Chaque vidéo est **complète** : elle reprend tout ce que contenaient les anciennes vidéos du parcours sur la même matière, pour que rien ne se perde, et aucune vidéo n'en recouvre une autre (JG, 16/12/2026 : « si certaines vidéos seront imbriquées dans d'autres, ça ne sert à rien »).
 
-| N° | Titre (FR) | Title (EN) | Reprend | Examen |
-|---:|---|---|---|---|
-| | **A0 · Le métier** | | | |
-| 1 | Le métier d'actuaire : risque, contrat d'assurance et prime pure | The actuarial profession: risk, the insurance contract and the pure premium | A0.01 et ses 2 extraits | orientation |
-| | **A1 · Mathématiques financières** | | | |
-| 2 | Intérêt simple et intérêt composé : faire grandir une somme | Simple and compound interest: growing a sum of money | a1/s01, A1.01 | SOA FM |
-| 3 | Actualisation, facteur v et taux d'escompte | Discounting, the factor v and the rate of discount | a1/s01, A1.01, capsule C1 | SOA FM |
-| 4 | Taux équivalents : nominal, effectif et force d'intérêt | Equivalent rates: nominal, effective and force of interest | a1/s01, a1/s02 | SOA FM |
-| 5 | Annuités certaines : valeur actuelle, valeur acquise, paiements mensuels | Annuities certain: present value, accumulated value, monthly payments | a1/s01, a1/s02 | SOA FM |
-| 6 | Perpétuités et annuités variables | Perpetuities and varying annuities | a1/s03 | SOA FM |
-| 7 | Prêts : amortissement, capital restant dû et taux de rendement | Loans: amortization, outstanding balance and yield rate | a1/s04 | SOA FM |
-| 8 | Obligations : prix, rendement et courbe des taux | Bonds: price, yield and the yield curve | a1/s05 | SOA FM |
-| 9 | Mathématiques financières : trois problèmes de type examen | Financial mathematics: three exam-style problems | nouveau (v3 §2.4) | SOA FM |
-| | **A2 · Probabilités pour l'assurance** | | | |
-| 10 | Probabilités conditionnelles et formule de Bayes | Conditional probability and Bayes' formula | a2/s01, manga Bayes (DEC-038) | SOA P |
-| 11 | Nombre de sinistres : lois binomiale et de Poisson | Claim counts: binomial and Poisson distributions | a2/s02 | SOA P |
-| 12 | Montant d'un sinistre : lois exponentielle, de Pareto et lognormale | Claim size: exponential, Pareto and lognormal distributions | a2/s03 | SOA P |
-| 13 | Mutualisation et loi des grands nombres | Pooling and the law of large numbers | a2/s04, A2.01 et ses 2 extraits | SOA P |
-| 14 | Fréquence, sévérité et charge totale | Frequency, severity and aggregate losses | a2/s05 | SOA P |
-| 15 | Prime pure, franchise et prime commerciale | Pure premium, deductibles and gross premium | a2/s06 | SOA P |
-| 16 | Probabilités pour l'assurance : trois problèmes de type examen | Probability for insurance: three exam-style problems | nouveau | SOA P |
-| | **A2b · Statistique pour l'assurance** | | | |
-| 17 | Estimer une loi de sinistres : la méthode des moments | Fitting a claim distribution: the method of moments | a2b/s01 | SRM, CS1 |
-| 18 | Le maximum de vraisemblance | Maximum likelihood estimation | a2b/s02 | SRM, CS1 |
-| 19 | Intervalles de confiance pour une fréquence de sinistres | Confidence intervals for a claim frequency | a2b/s03 | SRM, CS1 |
-| 20 | Tests d'adéquation : khi-deux et Kolmogorov-Smirnov | Goodness-of-fit tests: chi-square and Kolmogorov-Smirnov | a2b/s04 | SRM, CS1 |
-| 21 | Statistique pour l'assurance : trois problèmes de type examen | Statistics for insurance: three exam-style problems | nouveau | SRM, CS1 |
+| Ordre | Vidéo | Séance du Lab | Reprend (anciennes vidéos et fiches) |
+|---|---|---|---|
+| 1 | Le métier d'actuaire : risque, contrat d'assurance et prime pure (faite, PR #155) | introduction du parcours | `act-a0-01` et ses extraits |
+| 2 | Intérêt simple et intérêt composé : faire grandir une somme (faite, PR #158) | prérequis de A1 s01 | `act-a1-01` (en partie), début de `act-a1-s01` |
+| 3 | Intérêt composé et annuités certaines | A1 s01 | `act-a1-01`, `act-a1-s01`, capsule `act-a1-c01` ; fiche « Actualisation, facteur v et taux d'escompte » (branche `claude/project-thread-2avjyc-video03`, non rendue) reprise en chapitres |
+| 4 | Taux nominaux et paiements mensuels | A1 s02 | `act-a1-s02` |
+| 5 | Perpétuités et annuités variables | A1 s03 | `act-a1-s03` |
+| 6 | Prêts, amortissement et taux de rendement | A1 s04 | `act-a1-s04` |
+| 7 | Obligations et courbe des taux | A1 s05 | `act-a1-s05` |
+| 8 | Probabilités conditionnelles et formule de Bayes | A2 s01 | `act-a2-s01`, manga Bayes de la PR #79 (DEC-038) |
+| 9 | Nombre de sinistres : binomiale et Poisson | A2 s02 | `act-a2-s02` |
+| 10 | Montant d'un sinistre : lois continues | A2 s03 | `act-a2-s03` |
+| 11 | Mutualisation et loi des grands nombres | A2 s04 | `act-a2-01`, `act-a2-s04` (PR #74) |
+| 12 | Fréquence, sévérité et charge totale | A2 s05 | `act-a2-s05` |
+| 13 | Prime pure, franchise et prime commerciale | A2 s06 | `act-a2-s06` ; renvoie à la vidéo 1 et va plus loin (portefeuille, plusieurs sinistres, type examen) |
+| 14 | Estimer une loi de sinistres : la méthode des moments | A2b s01 | `act-a2b-s01` |
+| 15 | Le maximum de vraisemblance | A2b s02 | `act-a2b-s02` |
+| 16 | Intervalles de confiance : quelle précision pour une fréquence ? | A2b s03 | `act-a2b-s03` |
+| 17 | La loi colle-t-elle aux données ? Tests d'adéquation | A2b s04 | `act-a2b-s04` |
+| 18 | Force de mortalité et espérance de vie | A3 s01 | nouveau |
+| 19 | Valeur actuelle d'une assurance | A3 s02 | nouveau |
 
-Ensuite, A3 et suivants (vie et mortalité, provisions, non-vie, tarification…) sont des vidéos nouvelles, écrites directement en manga (plan `docs/actuariat/A3-PLAN.md`, brouillon a3/s01).
+Les séances suivantes du Lab (A3+, A4…, retraite, non-vie, ALM, risque) auront leur vidéo à mesure qu'elles sont écrites sur le site. Titres repris du site ; la vidéo peut ajouter un sous-titre qui nomme les compétences. Les recouvrements avec le Parcours probabilités (vidéos 8 à 10) et le Parcours statistique (14 à 17) restent à accorder sur l'issue #88 : la vidéo actuarielle part d'un problème d'assurance et renvoie à l'autre parcours pour les bases.
 
-**Ordre de production** : dans l'ordre du tableau. La vidéo 1 (le métier) ouvre le parcours, présente John, actuaire, et le fil rouge ; elle ne dépend d'aucune autre. La progression est stricte : chaque vidéo ne s'appuie que sur les précédentes ou sur le Parcours statistique (prérequis dits à l'écran, avec le titre de la vidéo qui les enseigne).
-
-**À arbitrer depuis DEC-084** : le Parcours probabilités (DEC-084) va jusqu'au niveau de l'examen P et pose qu'aucune vidéo de probabilités n'est faite deux fois. Les vidéos 10 à 12 (Bayes, binomiale et Poisson, lois continues) recoupent ce parcours. Proposition : elles deviennent des vidéos d'application à l'assurance (fréquence et coût des sinistres d'Actu-Basics Assurance) qui renvoient au Parcours probabilités pour la théorie, ou elles sortent du Parcours actuariel. À accorder sur #88 et à faire trancher par JG avant d'écrire la vidéo 10.
-
-**Recouvrements à surveiller** : la vidéo 10 (Bayes) recoupe le manga Bayes de la PR #79 (fil « Produire les vidéos du parcours statistique ») et le futur Parcours probabilités ; les vidéos 17 à 20 recoupent le Parcours statistique (estimation, tests). Les vidéos actuarielles partent toujours d'un problème d'assurance, avec la notation des examens ; elles renvoient aux autres parcours pour les bases, sans les refaire. À accorder sur l'issue #88 avant d'écrire ces vidéos.
+Les vidéos « Actualisation, facteur v et taux d'escompte » et « Taux équivalents » du plan précédent ne sont pas produites à part : elles sont contenues dans les séances A1 s01 et A1 s02.
 
 ## 3. Fil rouge
 
@@ -107,7 +97,7 @@ Liste de contrôle pour chaque vidéo, tirée des vidéos 1 à 6 du Parcours sta
 
 - **Vidéo longue** : un jour fixe pour le parcours, proposé le **vendredi** (FR 10 h, EN 16 h, heure de Bruxelles), une vidéo par semaine dès qu'elle est validée. Le dimanche reste au Parcours statistique et le mercredi aux vidéos hors parcours (Excel…).
 - **Shorts** : trois par vidéo, du **samedi au lundi à 12 h (FR) et 20 h (EN)**, pour ne pas tomber à la même heure que les Shorts du Parcours statistique (mar.–ven. 18 h) et d'Excel (sam. et lun. 18 h).
-- **Première date possible** : vendredi 08/01/2027 pour la vidéo 1, si JG la valide d'ici là ; la date exacte entre au calendrier à la livraison.
+- **Première date possible** : vendredi 08/01/2027 pour la vidéo 1 ; puis une vidéo par vendredi dans l'ordre du tableau de la section 2, si JG la valide d'ici là ; la date exacte entre au calendrier à la livraison.
 - **Anciennes vidéos** : elles restent en ligne jusqu'à la sortie de leur refonte ; JG décide ensuite de les passer en privé ou non (registre `contenus/registre-publications.yaml`).
 
 ## 6. Ce que chaque vidéo a appris
