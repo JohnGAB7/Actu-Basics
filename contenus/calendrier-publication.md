@@ -2,7 +2,7 @@
 
 Tenu à jour par toutes les sessions (Claude, ChatGPT) : **DEC-081**. Avant de proposer une date, lire ce fichier ; après toute livraison, y ajouter sa vidéo et l'annoncer sur l'issue #88. La publication reste manuelle, par JG ; aucune vidéo ne part sans sa validation. Heures de Bruxelles.
 
-Dernière mise à jour : 15/12/2026, 23 h 30, vidéo 1 du Parcours actuariel livrée et proposée le vendredi 08/01 (fil « Refaire le Parcours Actuariat en manga »).
+Dernière mise à jour : 16/12/2026, 1 h 15, vidéo 1 du Parcours probabilités livrée et proposée le samedi 02/01 (fil « Produire la vidéo 1 du Parcours Probabilités »).
 
 ## 1. Règles de rythme (DEC-072, complétées par DEC-081)
 
@@ -39,8 +39,10 @@ Comptes connus (capture de JG, 15/12/2026) : YouTube @actubasics et @actu-basics
 | 26/12 → 30/01 | sam. et lun. | 11 Shorts Excel (7 leçons puis 4 exercices) : 26, 28/12, 02, 04, 09, 11, 16, 18, 23, 25, 30/01 | Shorts | TikTok, YT Shorts, Reels | livrés |
 | 27/12 | dim. | Parcours statistique 3 « Observer ou expérimenter, mesurer juste et repérer les erreurs de données » | longue | YouTube, Facebook | livrée, attend validation JG |
 | 29/12 → 01/01 | mar.–ven. | Shorts de la vidéo 3 (4) | Shorts | idem | livrés |
+| 02/01/2027 | sam. | Parcours probabilités 1 « Expérience aléatoire, univers, événements et définition d'une probabilité », FR 18 min 46, EN 19 min 27 ; YouTube FR 10 h, EN 16 h ; Facebook FR 12 h, EN 18 h ; site dès réception du lien | longue | YouTube, Facebook, site | livrée le 15/12, attend validation JG ; **date proposée** (créneau du samedi, DEC-084) ; fiche et zips : `actu-basics/parcours-probabilites/video-01-univers-evenements-probabilite/` |
 | 03/01/2027 | dim. | Parcours statistique 4 « Outils de calcul 1 » | longue | YouTube, Facebook | livrée (avec et sans plan d'ouverture), attend validation JG |
 | 05 → 08/01 | mar.–ven. | Shorts de la vidéo 4 (4) | Shorts | idem | livrés |
+| 05 → 08/01 | mar.–ven. | Shorts de la vidéo probabilités 1 (4), FR 13 h, EN 21 h | Shorts | TikTok (liste « Parcours probabilités »), YT Shorts, Reels Instagram et Facebook | livrés, attendent validation JG |
 | 08/01 | ven. | Parcours actuariel 1 « Le métier d'actuaire : risque, contrat d'assurance et prime pure », FR 15 min 31, EN 16 min 45 | longue | YouTube, Facebook | livrée le 15/12, attend validation JG ; **date proposée** (créneau du vendredi, DEC-082) ; fiche : `actu-basics/parcours-actuariel/video-01-metier-contrat-prime-pure/` |
 | 09 → 11/01 | sam.–lun. | Shorts de la vidéo actuarielle 1 (3), FR 12 h, EN 20 h | Shorts | TikTok (liste « Parcours actuariel »), YT Shorts, Reels | livrés, attendent validation JG |
 | 10/01 | dim. | Parcours statistique 5 « Pourcentages, graphiques et premières probabilités » | longue | YouTube, Facebook | livrée, attend validation JG |
@@ -61,7 +63,7 @@ Comptes connus (capture de JG, 15/12/2026) : YouTube @actubasics et @actu-basics
 | Parcours | Contenu | Créneau prévu | État |
 |---|---|---|---|
 | Parcours actuariel (refonte manga) | 21 vidéos des fondamentaux (A0 le métier, A1 mathématiques financières, A2 probabilités pour l'assurance, A2b statistique pour l'assurance), puis A3 et suivants ; plan : `docs/parcours/parcours-actuariel-manga.md` | **proposition** : vidéo longue le **vendredi** (FR 10 h, EN 16 h), 3 Shorts du **samedi au lundi à 12 h (FR) et 20 h (EN)** ; première date possible : ven. 08/01/2027 (vidéo 1 « Le métier d'actuaire : risque, contrat d'assurance et prime pure »), si JG la valide | fil « Refaire le Parcours Actuariat en manga » ; vidéo 1 en préparation ; dates ajoutées ici à chaque livraison |
-| Parcours probabilités (DEC-084 : reprend les vidéos 17 à 30 du plan statistique, jusqu'à l'examen P) | vidéo 1 « Expérience aléatoire, univers, événements et définition d'une probabilité » | **proposition** : le samedi (FR 10 h, EN 16 h), dès le **samedi 02/01/2027** si JG valide la vidéo ; ses Shorts du mardi au vendredi à 13 h (FR) et 21 h (EN), pour ne pas croiser ceux du Parcours statistique (18 h, minuit) | fil « Produire la vidéo 1 du Parcours Probabilités » : rendu en cours, attend validation JG |
+| Parcours probabilités (DEC-084 : reprend les vidéos 17 à 30 du plan statistique, jusqu'à l'examen P) | vidéo 1 « Expérience aléatoire, univers, événements et définition d'une probabilité » | **proposition** : le samedi (FR 10 h, EN 16 h), dès le **samedi 02/01/2027** si JG valide la vidéo ; ses Shorts du mardi au vendredi à 13 h (FR) et 21 h (EN), pour ne pas croiser ceux du Parcours statistique (18 h, minuit) | fil « Produire la vidéo 1 du Parcours Probabilités » : vidéo 1 livrée le 15/12 (zips dans la bibliothèque), attend validation JG ; dates ajoutées au tableau 3 |
 
 ## 5. Où sont les fiches
 - Parcours statistique (DEC-075) : un dossier par vidéo dans la bibliothèque du fil « Concevoir les leçons », `actu-basics/parcours-statistique/video-0N-<titre>/` (vidéos FR/EN, sous-titres, miniatures, fiches-résumés, `mise-en-ligne*.md`, `shorts/` avec `LEGENDES-TIKTOK.md`), index `actu-basics/parcours-statistique/LISEZMOI.md`. Fiches de mise en ligne des vidéos 4 à 6 : encore à verser (fil qui les a produites). Liste de lecture TikTok : « Parcours statistique » (DEC-083).
