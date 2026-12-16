@@ -1032,5 +1032,88 @@ def perpetuite(o, d):
     return [e_axes, e_barres, e_limite]
 
 
+# ---------------------------------------------------------------- amortissement : intérêts et capital dans chaque échéance
+def amortissement(o, d):
+    """Un prêt L remboursé par n échéances constantes P : chaque barre (hauteur P) se partage entre les intérêts
+    i B(k-1), qui diminuent, et le capital remboursé P - I(k), qui augmente ; total des intérêts n P - L."""
+    mn, lg = o.mn, o.lg
+    x0, y0, x1, y1 = o.zone
+    L, pc, n = d["capital"], d["taux"], d["annees"]
+    i = pc / 100
+    P = L * i / (1 - (1 + i) ** -n)
+    inter, cap, B = [], [], L
+    for _ in range(n):
+        I = i * B
+        inter.append(I)
+        cap.append(P - I)
+        B -= P - I
+
+    def n_(v, dec=0):
+        return fmt(v, lg, dec).replace(",", "{,}").replace(" ", r"\,")
+
+    def m_(v, dec=2):
+        t = n_(v, dec)
+        return (t + r"\ \text{€}") if lg == "fr" else (r"\text{€}" + t)
+
+    R = Repere(o, x0 + 180, y0 + 90, x1 - 660, y1 - 100)
+    pas = pas_joli(P, 4)
+    hi = math.ceil(P * 1.08 / pas) * pas
+    gy = R.graduation(0, hi, pas, lg, "gauche", taille=26)
+    largeur = (R.x1 - R.x0) / n
+    w = largeur * 0.62
+    X = lambda k: R.x0 + largeur * (k + 0.5)                                  # noqa: E731
+    gx = mn.VGroup(*[o.texte(str(k + 1), 28).move_to(o.px(X(k), R.y1 + 30)) for k in range(n)])
+    unite = o.texte(mots(lg, "échéance", "payment"), 26).move_to(o.px((R.x0 + R.x1) / 2, R.y1 + 66))
+
+    def rect(v_bas, v_haut, cx, couleur):
+        yb, yh = R.y(v_bas, 0, hi), R.y(v_haut, 0, hi)
+        return mn.Rectangle(width=o.lg_px(w), height=o.lg_px(max(yb - yh, 1)), color=ENCRE, stroke_width=4,
+                            fill_color=couleur, fill_opacity=1).move_to(o.px(cx, (yb + yh) / 2))
+
+    b_cap = [rect(0, cap[k], X(k), BLEU) for k in range(n)]
+    b_int = [rect(cap[k], P, X(k), ALERTE) for k in range(n)]
+    ligneP = mn.DashedLine(o.px(R.x0, R.y(P, 0, hi)), o.px(R.x1 + 20, R.y(P, 0, hi)), color=ENCRE,
+                           stroke_width=TRAIT - 2, dash_length=0.12)
+    fP = o.formule(rf"P={m_(P)}", taille=72)
+    leg_i = mn.VGroup(mn.Square(side_length=o.lg_px(34), color=ENCRE, stroke_width=4, fill_color=ALERTE, fill_opacity=1),
+                      o.texte(mots(lg, "intérêts", "interest"), 32))
+    leg_c = mn.VGroup(mn.Square(side_length=o.lg_px(34), color=ENCRE, stroke_width=4, fill_color=BLEU, fill_opacity=1),
+                      o.texte(mots(lg, "capital remboursé", "principal repaid"), 32))
+    for g_ in (leg_i, leg_c):
+        g_.arrange(mn.RIGHT, buff=o.lg_px(14))
+    tot = n * P - L
+    res = o.carte(o.formule(rf"{n}P-L={m_(tot)}", taille=64), fond=OR)
+    note = o.texte(mots(lg, "intérêts payés en tout", "total interest paid"), 30, ALERTE)
+    rx = (R.x1 + 70 + x1) / 2
+    lw = o.lg_px(x1 - R.x1 - 90)
+    for m in (fP, res):
+        if m.width > lw:
+            m.scale(lw / m.width)
+    fP.move_to(o.px(rx, R.y0 + 40))
+    leg_i.move_to(o.px(rx, R.y0 + 170)).align_to(o.px(R.x1 + 90, 0), mn.LEFT)
+    leg_c.move_to(o.px(rx, R.y0 + 230)).align_to(o.px(R.x1 + 90, 0), mn.LEFT)
+    res.move_to(o.px(rx, R.y0 + 360))
+    note.next_to(res, mn.DOWN, buff=o.lg_px(16))
+    for m in (fP, res, leg_i, leg_c, note):
+        o.dans_zone(m)
+
+    def e_axes():
+        return o.Suite([[mn.Create(R.axes()), mn.FadeIn(gy), mn.FadeIn(gx), mn.FadeIn(unite)],
+                        [mn.Write(fP), mn.Create(ligneP)]])
+
+    def e_interets():
+        return o.Suite([[mn.FadeIn(leg_i)],
+                        [mn.LaggedStart(*[mn.GrowFromEdge(b, mn.UP) for b in b_int], lag_ratio=0.3)]])
+
+    def e_capital():
+        return o.Suite([[mn.FadeIn(leg_c)],
+                        [mn.LaggedStart(*[mn.GrowFromEdge(b, mn.DOWN) for b in b_cap], lag_ratio=0.3)]])
+
+    def e_total():
+        return o.Suite([[mn.FadeIn(res, scale=1.3)], [mn.FadeIn(note)]])
+
+    return [e_axes, e_interets, e_capital, e_total]
+
+
 ANIMATIONS = {f.__name__: f for f in (axe_tronque, double_echelle, surface, puissances_10, somme, ecarts_moyenne,
-                                      fraction_grille, histogramme, portefeuille, croissance, actualisation, fractionnement, perpetuite)}
+                                      fraction_grille, histogramme, portefeuille, croissance, actualisation, fractionnement, perpetuite, amortissement)}

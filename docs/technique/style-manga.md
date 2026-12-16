@@ -190,6 +190,7 @@ mieux qu'une image fixe (DEC-062), jamais pour décorer.
 | `actualisation` | des montants futurs sur une frise, chacun ramené à la date 0 par une flèche « × v^t » (v = 1/(1 + i)), puis la somme des valeurs actuelles | 4 | `taux` (pour cent), `flux` (1 à 5 couples [date de 0 à 10, montant], dates croissantes) |
 | `fractionnement` | un même taux nominal capitalisé m fois par an : un escalier du facteur (1 + i^(m)/m)^k sur un an par valeur de m, le taux effectif obtenu à droite, puis la limite continue e^(i^(m)) en pointillé | 2 + nombre de m | `taux` (nominal, pour cent), `frequences` (1 à 4 entiers croissants de 1 à 365) |
 | `perpetuite` | un montant versé chaque année pour toujours (croissant au taux g si donné) : barres des valeurs actuelles cumulées année après année, qui s'approchent de la limite C/(i − g) en pointillé, puis la formule et la valeur | 3 | `montant`, `taux` (pour cent), `annees` (10 à 80 barres), `croissance` (pour cent, facultatif, < taux) |
+| `amortissement` | un prêt remboursé par échéances constantes P : chaque barre (hauteur P) se partage entre les intérêts, qui diminuent, et le capital remboursé, qui augmente ; puis le total des intérêts n P − L | 4 | `capital`, `taux` (pour cent), `annees` (2 à 12) |
 
 Manim tourne dans son propre environnement (`LMEC_MANIM_PYTHON`, action `.github/actions/manim` sur GitHub
 Actions) ; sans LaTeX, les formules passent par le mathtext de matplotlib. Les images sont gardées dans

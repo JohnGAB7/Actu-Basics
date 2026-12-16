@@ -189,6 +189,20 @@ def perpetuite(d: dict) -> int:
     return 3
 
 
+def amortissement(d: dict) -> int:
+    """Un prêt remboursé par échéances constantes : part des intérêts et du capital dans chaque échéance.
+    Étapes : axes et échéance ; intérêts ; capital ; total des intérêts."""
+    _exiger(d, "capital", "taux", "annees")
+    c, i, n = d["capital"], d["taux"], d["annees"]
+    if not (isinstance(c, (int, float)) and 0 < c <= 10_000_000):
+        raise PageInvalide("vecto amortissement : capital entre 0 et 10 000 000")
+    if not (isinstance(i, (int, float)) and 0.5 <= i <= 25):
+        raise PageInvalide("vecto amortissement : taux en pour cent (0,5 à 25)")
+    if not (isinstance(n, int) and 2 <= n <= 12):
+        raise PageInvalide("vecto amortissement : annees entier de 2 à 12")
+    return 4
+
+
 def actualisation(d: dict) -> int:
     """Des montants futurs sur une frise, ramenés à la date 0 par v^t, puis additionnés.
     Étapes : frise et montants ; facteur v ; une flèche par montant ; valeur actuelle totale."""
@@ -209,4 +223,4 @@ def actualisation(d: dict) -> int:
 
 
 ANIMATIONS = {f.__name__: f for f in (axe_tronque, double_echelle, surface, puissances_10, somme, ecarts_moyenne,
-                                      fraction_grille, histogramme, portefeuille, croissance, actualisation, fractionnement, perpetuite)}
+                                      fraction_grille, histogramme, portefeuille, croissance, actualisation, fractionnement, perpetuite, amortissement)}
