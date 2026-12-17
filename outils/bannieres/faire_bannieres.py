@@ -382,6 +382,29 @@ def banniere_excel_sans_logo():
     return im
 
 
+def couverture_facebook():
+    """Couverture de la page Facebook (française) : 1640 x 624, contenu dans la partie centrale
+    visible aussi sur téléphone (environ 1110 px de large). Excel et les trois parcours."""
+    global SUR
+    ox, oy = (W - 1640) // 2, (H - 624) // 2
+    ancien = SUR
+    SUR = (ox + 262, oy + 40, ox + 1378, oy + 546)
+    try:
+        im, x0 = base(None, avec_logo=False)
+        x1 = SUR[2] - 6
+        im = ligne_formules(im, x0 + 10, x1 - 10, SUR[1] + 10, 64)
+        im, wt = titre(im, x0, SUR[1] + 205, 96)
+        slogan = "Éveiller par les chiffres."
+        im = texte(im, (x0 + 4, SUR[1] + 232), slogan, ajuste("bolditalic", 50, slogan, x1 - x0), CREME)
+        im = soulignement(im, x0 + 10, x0 + 560, SUR[1] + 306)
+        im = piliers(im, x0 - 20, x1 + 10, SUR[1] + 350, [(i_tableur, ["Excel"]), (i_barres, ["Statistiques"]),
+                                                          (i_de, ["Probabilités"]),
+                                                          (i_bouclier, ["Actuariat"])], 50, 26)
+    finally:
+        SUR = ancien
+    return im.crop((ox, oy, ox + 1640, oy + 624))
+
+
 def banniere_excel():
     im, x0 = base("logo-dark-en.png")
     x1 = SUR[2] - 10
@@ -414,6 +437,9 @@ def main():
                                                              ["Statistics", "Probability", "Actuarial Science"]),
         "banniere-actu-basics-excel": banniere_excel_sans_logo(),
     }
+    couverture_facebook().convert("RGB").save(sortie / "couverture-facebook-actu-basics-fr-1640x624.png",
+                                              optimize=True)
+    print("écrit couverture Facebook")
     for nom, im in bannieres.items():
         im = im.convert("RGB")
         im.save(sortie / f"{nom}-youtube-2560x1440.png", optimize=True)
