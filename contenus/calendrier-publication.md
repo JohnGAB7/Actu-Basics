@@ -2,7 +2,7 @@
 
 Tenu à jour par toutes les sessions (Claude, ChatGPT) : **DEC-081**. Avant de proposer une date, lire ce fichier ; après toute livraison, y ajouter sa vidéo et l'annoncer sur l'issue #88. La publication reste manuelle, par JG ; aucune vidéo ne part sans sa validation. Heures de Bruxelles.
 
-Dernière mise à jour : 17/12/2026, 22 h 15, inventaire DEC-097 (fil « Organiser la publication de toutes les vidéos validées »).
+Dernière mise à jour : 17/12/2026, 22 h 20 : JG avance au **vendredi 18/12** la vidéo 2 du Parcours statistique et « Excel, les fondations » (lots préparés par le fil « Automatiser la publication », publiés par le robot après l'approbation de JG) ; inventaire DEC-097 (fil « Organiser la publication de toutes les vidéos validées »).
 
 ## 0. Plan vivant (DEC-097) : validation, lots, rangement
 
@@ -27,7 +27,7 @@ Jamais deux vidéos longues le même jour, jamais deux Shorts à la même heure 
 
 | Format | Plateformes | Remarques |
 |---|---|---|
-| Vidéo longue 16:9 | YouTube @actu_basics_fr (FR) et @actu_basics_en (EN), Excel sur @actu_basics_excel (DEC-095) | Fiche de mise en ligne de la vidéo. |
+| Vidéo longue 16:9 | YouTube @actu_basics_fr (FR) et @actu_basics_en (EN), Excel sur @actu_basics_excel en FR **et** EN (chaîne bilingue, une playlist par langue ; JG 17/12) (DEC-095) | Fiche de mise en ligne de la vidéo. |
 | | Page Facebook « Actu-Basics » (existe, à réveiller : photo, couverture, bio du kit) | Même jour, 2 h après YouTube : FR puis EN. |
 | | LinkedIn (si JG ouvre le compte) | Surtout Excel (public professionnel) : publication avec le Short de la leçon 1 et le lien YouTube. |
 | Shorts 9:16 (DEC-071) | TikTok (un seul compte Actu-Basics de JG, une liste de lecture par parcours, DEC-083), YouTube Shorts, Reels Instagram (FR sur **actu_basics_fr**, EN sur **actu_basics_en**) et Reels de la page Facebook « Actu-Basics » | Même fichier et même heure partout ; sans logo ni mention de YouTube. Vérifier la durée maximale de chaque plateforme au moment de publier (nos Shorts font moins de 3 min). |
@@ -41,9 +41,9 @@ Comptes connus (capture de JG, 15/12/2026) : YouTube @actu_basics_fr (FR), @actu
 |---|---|---|---|---|---|
 | 14/12/2026 | lun. | Parcours statistique 1 « Décrire une étude » | longue | YouTube FR + EN | **publiée** (FR et EN, liens dans le registre) |
 | 14 → 17/12 | lun.–jeu. | Shorts de la vidéo 1 (4), dans l'ordre 1, 2, 3, 4 (JG a commencé le lundi 14/12, avant l'entrée en vigueur du rythme) : Short 2 le 15/12, 3 le 16/12, 4 le 17/12 à 18 h (FR) et minuit (EN) | Shorts | TikTok, YT Shorts, Reels | en cours de publication par JG (liens à recevoir) |
-| 20/12 | dim. | Parcours statistique 2 « D'où viennent les données : sources, échantillons et biais de sélection » | longue | YouTube, Facebook | livrée, attend validation JG (issue #188, **à valider d'ici le 18/12** pour tenir la date) |
+| ~~20/12~~ **18/12** | ~~dim.~~ **ven.** | Parcours statistique 2 « D'où viennent les données : sources, échantillons et biais de sélection » | longue | YouTube, Facebook | **avancée au vendredi 18/12** par JG (17/12, 22 h 04 : « on publie demain »), FR 10 h, EN 16 h ; lot du fil « Automatiser la publication » ; validée quand JG approuve le lot dans GitHub ; dimanche 20/12 libre |
 | 22 → 25/12 | mar.–ven. | Shorts de la vidéo 2 (4) | Shorts | TikTok, YT Shorts, Reels | livrés (deux jeux : JG choisit) |
-| **23/12** | **mer.** | **Excel, les fondations (cours complet du Niveau 1)**, FR 21 min 53, EN 18 min 35 | longue | YouTube, Facebook, LinkedIn | livrée, attend validation JG ; **date proposée** (le 16/12 reste possible si JG valide ce soir) |
+| ~~23/12~~ **18/12** | **ven.** | **Excel, les fondations (cours complet du Niveau 1)**, FR 21 min 53, EN 18 min 35 | longue | YouTube **@actu_basics_excel, FR et EN** (chaîne bilingue, playlists FR et EN créées par JG), Facebook, LinkedIn | **avancée au vendredi 18/12** par JG (17/12, 22 h 04) ; lot du fil « Automatiser la publication » ; validée quand JG approuve le lot ; mercredi 23/12 libre |
 | 26/12 → 30/01 | sam. et lun. | 11 Shorts Excel (7 leçons puis 4 exercices) : 26, 28/12, 02, 04, 09, 11, 16, 18, 23, 25, 30/01 | Shorts | TikTok, YT Shorts, Reels | livrés |
 | 27/12 | dim. | Parcours statistique 3 « Observer ou expérimenter, mesurer juste et repérer les erreurs de données » | longue | YouTube, Facebook | livrée, attend validation JG |
 | 29/12 → 01/01 | mar.–ven. | Shorts de la vidéo 3 (4) | Shorts | idem | livrés |

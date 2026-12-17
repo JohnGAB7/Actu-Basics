@@ -1,20 +1,20 @@
 # Vidéos à valider par JG (DEC-097)
 
-**Cases à cocher : [issue #188](https://github.com/JohnGAB7/Actu-Basics/issues/188)** (cliquables sur GitHub, ici simple copie). Mise à jour au moins tous les deux jours par la session « Organiser la publication de toutes les vidéos validées », et par toute session qui livre une vidéo. Dernière mise à jour : 17/12/2026, 22 h 15 (Bruxelles).
+**Cases à cocher : [issue #188](https://github.com/JohnGAB7/Actu-Basics/issues/188)** (cliquables sur GitHub, ici simple copie). Mise à jour au moins tous les deux jours par la session « Organiser la publication de toutes les vidéos validées », et par toute session qui livre une vidéo. Dernière mise à jour : 17/12/2026, 22 h 20 (Bruxelles).
 
 **JG : coche la case d'une vidéo quand tu la valides** (vidéo FR + EN et ses Shorts). Une case cochée suffit : la session qui fait le rappel (tous les deux jours) ou toute autre session la passe alors en « validée » dans le calendrier `contenus/calendrier-publication.md`, prépare son lot pour le robot (`publication/lots/`, DEC-094) et te soumet l'approbation dans GitHub. Une case non cochée = rien ne part. Si tu valides avec une réserve (« avec le plan d'ouverture », « les Shorts du jeu 2 »…), écris-la en commentaire sur l'issue #188.
 
 Copie : la bibliothèque du projet Claude (`mise-en-ligne/videos-a-valider.md`). Heures de Bruxelles.
 
 ### Parcours statistique (dimanche, FR 10 h, EN 16 h ; Shorts mar.–ven. 18 h / minuit)
-- [ ] **2 « D'où viennent les données : sources, échantillons et biais de sélection »** · dimanche **20/12** (le plus urgent : à valider d'ici vendredi 18/12 pour préparer le lot) · préciser : avec ou sans le plan d'ouverture du bureau, et quel jeu de 4 Shorts
+- [ ] **2 « D'où viennent les données : sources, échantillons et biais de sélection »** · **publication avancée à demain vendredi 18/12** (JG, 17/12) : ton approbation du lot dans GitHub vaut validation ; coche aussi la case
 - [ ] **3 « Observer ou expérimenter, mesurer juste et repérer les erreurs de données »** · dimanche 27/12
 - [ ] **4 « Outils de calcul 1 »** · dimanche 03/01 · préciser : avec ou sans plan d'ouverture (marché)
 - [ ] **5 « Pourcentages, graphiques et premières probabilités »** · dimanche 10/01 · préciser : avec ou sans plan d'ouverture (kiosque)
 - [ ] **6 « Tableaux de fréquences, histogrammes et forme d'une distribution »** · dimanche 17/01
 
 ### Excel (@actu_basics_excel ; mercredi FR 10 h, EN 16 h ; Shorts sam. et lun.)
-- [ ] **« Excel, les fondations » (cours complet du Niveau 1)**, FR 21 min 53, EN 18 min 35, 11 Shorts · mercredi 23/12
+- [ ] **« Excel, les fondations » (cours complet du Niveau 1)**, FR 21 min 53, EN 18 min 35, 11 Shorts · **publication avancée à demain vendredi 18/12** sur @actu_basics_excel, FR et EN (JG, 17/12) : ton approbation du lot dans GitHub vaut validation ; coche aussi la case
 
 ### Parcours probabilités (samedi, FR 10 h, EN 16 h ; Shorts mar.–ven. 13 h / 21 h)
 - [ ] **1 « Expérience aléatoire, univers, événements et définition d'une probabilité »**, FR 18 min 48, EN 19 min 30, 4 Shorts · samedi 02/01
