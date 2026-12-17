@@ -88,6 +88,21 @@ class YouTube:
             return "aucune chaîne liée à ce jeton"
         return ", ".join(f"{i['snippet']['title']} ({i['snippet'].get('customUrl', i['id'])})" for i in items)
 
+    def playlists(self) -> list[str]:
+        """Titres des playlists de la chaîne (contrôle, ne modifie rien)."""
+        titres, jeton_page = [], None
+        while True:
+            params = {"part": "snippet", "mine": "true", "maxResults": 50}
+            if jeton_page:
+                params["pageToken"] = jeton_page
+            r = self.s.get(f"{API}/playlists", params=params, headers=self._h(), timeout=60)
+            r.raise_for_status()
+            d = r.json()
+            titres += [it["snippet"]["title"] for it in d.get("items", [])]
+            jeton_page = d.get("nextPageToken")
+            if not jeton_page:
+                return titres
+
     def miniature(self, video_id: str, image: str) -> None:
         type_mime = "image/png" if image.lower().endswith(".png") else "image/jpeg"
         with open(image, "rb") as f:
