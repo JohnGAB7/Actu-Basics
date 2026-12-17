@@ -283,7 +283,7 @@ def soulignement(im, x0, x1, y):
     return Image.alpha_composite(im, c)
 
 
-def base(logo):
+def base(logo, avec_logo=True):
     im = decor(fond())
     # John (sprite officiel john-prof-pouce, DEC-073), à gauche
     john = Image.open(JOHN).convert("RGBA")
@@ -293,6 +293,8 @@ def base(logo):
     ombre.putalpha(john.getchannel("A").point(lambda a: int(a * .55)))
     im = coller(im, ombre.filter(ImageFilter.GaussianBlur(10)), (SUR[0] + 22, SUR[3] - hj + 4))
     im = coller(im, john, (SUR[0] + 14, SUR[3] - hj))
+    if not avec_logo:
+        return vague(im), SUR[0] + 14 + john.width + 50
     # logo officiel, réduit proportionnellement seulement
     lg = Image.open(MARQUE / logo).convert("RGBA")
     dl = 372
@@ -336,6 +338,49 @@ def banniere_langue(logo, pastille_txt, slogan, labels):
     return im
 
 
+def titre(im, x, y, taille):
+    """« Actu-Basics » écrit dans les couleurs du mot du logo (crème puis or)."""
+    f = police("black", taille)
+    im = texte(im, (x, y), "Actu-", f, CREME, "ls")
+    w = ImageDraw.Draw(im).textlength("Actu-", font=f)
+    im = texte(im, (x + w, y), "Basics", f, OR, "ls")
+    return im, w + ImageDraw.Draw(im).textlength("Basics", font=f)
+
+
+def banniere_langue_sans_logo(pastille_txt, slogan, labels):
+    im, x0 = base(None, avec_logo=False)
+    x1 = SUR[2] - 10
+    im = ligne_formules(im, x0 + 40, x1 - 40, SUR[1] + 6, 70)
+    im, wt = titre(im, x0, SUR[1] + 168, 92)
+    im, pw, ph = pastille(im, (x0 + wt + 30, SUR[1] + 104), pastille_txt, 44)
+    f = ajuste("bolditalic", 50, slogan, x1 - x0)
+    im = texte(im, (x0 + 4, SUR[1] + 186), slogan, f, CREME)
+    im = soulignement(im, x0 + 10, x0 + 620, SUR[1] + 254)
+    im = piliers(im, x0 - 10, x1, SUR[1] + 276, [(i_barres, [labels[0]]), (i_de, [labels[1]]),
+                                                  (i_bouclier, [labels[2]])], 54, 32)
+    return im
+
+
+def banniere_excel_sans_logo():
+    im, x0 = base(None, avec_logo=False)
+    x1 = SUR[2] - 10
+    xi = x0 + 260
+    for k, fn in enumerate((i_barres, i_tableur)):
+        im = coller(im, icone(fn, 62), (xi + k * 130, SUR[1] + 8))
+        im = separateur(im, xi + k * 130 + 96, SUR[1] + 16, SUR[1] + 64)
+    im = texte(im, (xi + 2 * 130 + 6, SUR[1] + 40), "Σ", police("bold", 70), CREME, "lm")
+    im, wt = titre(im, x0, SUR[1] + 168, 92)
+    im, pw, ph = pastille(im, (x0 + wt + 30, SUR[1] + 92), "Excel", 58)
+    t = "Learn Excel. Understand data. Work smarter."
+    im = texte(im, (x0 + 4, SUR[1] + 188), t, ajuste("bolditalic", 40, t, x1 - x0), CREME)
+    im = soulignement(im, x0 + 10, x0 + 640, SUR[1] + 246)
+    im = piliers(im, x0 - 10, x1, SUR[1] + 262, [(i_calculette, ["Essential", "Functions"]),
+                                                  (i_barres, ["Data", "Analysis"]),
+                                                  (i_code, ["Automation", "(VBA)"]),
+                                                  (i_bouclier, ["Actuarial", "Applications"])], 48, 28)
+    return im
+
+
 def banniere_excel():
     im, x0 = base("logo-dark-en.png")
     x1 = SUR[2] - 10
@@ -365,6 +410,13 @@ def main():
         "banniere-actu-basics-en": banniere_langue("logo-dark-en.png", "English", "Enlightening through numbers.",
                                                    ["Statistics", "Probability", "Actuarial Science"]),
         "banniere-actu-basics-excel": banniere_excel(),
+        # variantes sans le disque du logo (le logo est déjà la photo de profil de la chaîne)
+        "banniere-actu-basics-fr-sans-logo": banniere_langue_sans_logo("Français", "Éveiller par les chiffres.",
+                                                                       ["Statistiques", "Probabilités", "Actuariat"]),
+        "banniere-actu-basics-en-sans-logo": banniere_langue_sans_logo("English", "Enlightening through numbers.",
+                                                                       ["Statistics", "Probability",
+                                                                        "Actuarial Science"]),
+        "banniere-actu-basics-excel-sans-logo": banniere_excel_sans_logo(),
     }
     for nom, im in bannieres.items():
         im = im.convert("RGB")
