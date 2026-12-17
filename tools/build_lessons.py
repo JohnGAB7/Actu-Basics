@@ -1295,6 +1295,16 @@ def has_any_video(data: dict | None) -> bool:
     return False
 
 
+def has_long_video(data: dict | None) -> bool:
+    """Vrai si une vidéo longue YouTube validée est renseignée (DEC-098 : le site
+    ne montre que les vidéos longues ; les formats courts ne sont que des liens)."""
+    for lg in ("fr", "en"):
+        yt, _ = _video_urls(data, lg)
+        if yt and _youtube_embed_url(yt):
+            return True
+    return False
+
+
 def has_publication_intent(data: dict | None) -> bool:
     """Vrai si la fiche a UNE clé `publication:` (même avec des URLs invalides).
 
@@ -1329,6 +1339,7 @@ def build_video_block(data: dict | None, lang: str) -> str:
             "not_yet": "Non disponible — en préparation",
             "watch_yt": "Regarder sur YouTube ↗",
             "watch_tt": "Regarder sur TikTok ↗",
+            "shorts_h": "Format court",
             "hint": "Les vidéos apparaîtront ici dès leur publication officielle.",
         },
         "en": {
@@ -1339,6 +1350,7 @@ def build_video_block(data: dict | None, lang: str) -> str:
             "not_yet": "Not yet available — in preparation",
             "watch_yt": "Watch on YouTube ↗",
             "watch_tt": "Watch on TikTok ↗",
+            "shorts_h": "Short version",
             "hint": "Videos will appear here once officially published.",
         },
     }[lang]
@@ -1371,51 +1383,22 @@ def build_video_block(data: dict | None, lang: str) -> str:
             f'</div>'
         )
 
-    def slot_tiktok(url: str | None) -> str:
-        safe = _tiktok_safe_url(url) if url else None
-        if safe:
-            # Extraction de l'ID vidéo depuis une URL /video/<ID> officielle.
-            m = re.search(r'/video/(\d{6,25})', safe)
-            if m:
-                vid = m.group(1)
-                # TikTok Player v1 : lecteur officiel embarquable, sans JS tiers.
-                embed = f"https://www.tiktok.com/player/v1/{vid}?music_info=1&description=1"
-                return (
-                    f'<div class="video-frame video-frame-9x16">'
-                    f'<iframe src="{html.escape(embed)}" '
-                    f'title="TikTok" loading="lazy" '
-                    f'allow="fullscreen; encrypted-media; picture-in-picture" '
-                    f'allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>'
-                    f'</div>'
-                    f'<a class="text-link" href="{html.escape(safe)}" target="_blank" rel="noopener">{L["watch_tt"]}</a>'
-                )
-            # URL TikTok valide mais sans ID extractible : lien externe de secours.
-            return (
-                f'<div class="video-frame video-frame-9x16 video-frame-link">'
-                f'<a class="video-link" href="{html.escape(safe)}" target="_blank" rel="noopener">'
-                f'<span class="video-link-label">TikTok</span>'
-                f'<span class="video-link-cta">{L["watch_tt"]}</span>'
-                f'</a></div>'
-            )
-        return (
-            f'<div class="video-frame video-frame-9x16 video-frame-soon">'
-            f'<span class="video-soon">{L["not_yet"]}</span>'
-            f'</div>'
-        )
-
+    # DEC-098 (JG, 17/12/2026) : seule la vidéo longue est intégrée ; les formats
+    # courts (TikTok, Shorts) ne sont que des liens, regroupés dans une zone discrète.
+    safe_tt = _tiktok_safe_url(tt_url) if tt_url else None
+    shorts_zone = (
+        f'<p class="video-shorts"><small>{html.escape(L["shorts_h"])} : '
+        f'<a class="text-link" href="{html.escape(safe_tt)}" target="_blank" rel="noopener">{L["watch_tt"]}</a>'
+        f'</small></p>'
+    ) if safe_tt else ""
     return (
         f'<section class="video-section" aria-label="{html.escape(L["heading"])}">'
         f'<h2>{html.escape(L["heading"])}</h2>'
-        f'<div class="video-grid">'
         f'<figure class="video-slot video-slot-yt">'
         f'<figcaption class="video-caption">{html.escape(L["yt_h"])}</figcaption>'
         f'{slot_youtube(yt_url)}'
         f'</figure>'
-        f'<figure class="video-slot video-slot-tt">'
-        f'<figcaption class="video-caption">{html.escape(L["tt_h"])}</figcaption>'
-        f'{slot_tiktok(tt_url)}'
-        f'</figure>'
-        f'</div>'
+        f'{shorts_zone}'
         f'<p class="muted"><small>{html.escape(L["hint"])}</small></p>'
         f'</section>'
     )
@@ -1982,7 +1965,7 @@ def build_lesson_card(L: dict, lang: str, depth: int = 1) -> str:
     fiche_label = "Fiche disponible" if lang == "fr" else "Lesson available"
     video_label = "Vidéo en ligne" if lang == "fr" else "Video online"
     state_badges = [f'<span class="badge badge-state badge-state-lesson">{html.escape(fiche_label)}</span>']
-    if has_any_video(data):
+    if has_long_video(data):
         state_badges.append(
             f'<span class="badge badge-state badge-state-video">{html.escape(video_label)}</span>'
         )
