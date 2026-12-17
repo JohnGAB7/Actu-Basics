@@ -98,6 +98,8 @@ JG (17/12, 23 h 39) : « les vidéos doivent être mises aussi rapidement que po
 
 Shorts en attente (environ 65 par langue : statistique 2 à 6, Excel, probabilités 1, actuariel 1 à 7) : à deux par jour, environ un mois, du 19/12 à la fin janvier.
 
+- **Anglais** (@JGsLearningEnglish, compte `youtube_anglais` du robot) : JG (17/12, 23 h 51) veut une vidéo **tous les jours ou tous les deux jours**, pour que les participants qui travaillent depuis le site d'anglais la trouvent tout de suite ; les niveaux des participants diffèrent, donc prévenir les sessions qui tiennent le dépôt d'anglais. Ses vidéos n'ont encore aucune ligne ici : la session qui les produit les ajoute à l'issue #188 et à ce calendrier (heure proposée : 7 h, chaîne à part, sans conflit).
+
 ## 4. Prêtes mais sans date (décision de JG)
 
 | Vidéo | Où | Pourquoi pas de date |
