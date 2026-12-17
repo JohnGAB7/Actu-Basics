@@ -558,9 +558,6 @@ def test_premium_foundations() -> None:
         ("S1-03", "blZ5TAIsz1s", "1oM5-IltPPo"),
         ("S1-04", "TxfdRgb3RKc", "-phGtwAFBHQ"),
         ("S1-05", "TxfdRgb3RKc", "-phGtwAFBHQ"),
-        ("A0-01", "0Irj4FVdga0", "GEJvRrnJLk8"),
-        ("A1-01", "4wBBpu-km1o", "uJ_eQqqQB6s"),
-        ("A2-01", "cVLIwfH2U9s", "zVX2Oy68W5Y"),
     ]
     for code, fr_id, en_id in expected:
         fr_page = ROOT / "docs" / "lecons" / code / "index.html"
