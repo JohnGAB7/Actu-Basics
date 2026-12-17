@@ -30,6 +30,7 @@ Dernière mise à jour : 12/12/2026.
 | Kit manga Afrique (10 situations, storyboard 13 pages) | ChatGPT | `chatgpt/manga-africa-support-pack-20261211` | #81 (brouillon) | `docs/creative/manga-afrique/` | DEC-038 : source de situations pour la consolidation Bayes. |
 | A2.04 : garder la vidéo de mutualisation | Claude | `claude/a2-04-ancienne-video` | #74 | 2 fiches A2 | En attente depuis le 07/12. |
 | Épisode manga « Pourcentages, graphiques et hasard » (5 nouveaux types de page manga : graphique, simulation, surface, sommaire et chapitres, chiffre réel) | Claude (fil « état des lieux ») | `claude/project-thread-dtki8m` (repartie de `main` après #87) | à ouvrir | `production/lmec/manga/`, nouvelle fiche manga | Storyboard soumis à JG le 12/12 ; attend sa validation et deux images ChatGPT. |
+| Robot de publication automatique (DEC-094) : YouTube, Facebook, Instagram, TikTok, lots validés par JG | Claude (fil « Automatiser la publication de tous les parcours ») | `claude/project-thread-ewyrj3` | #88 | `.github/workflows/publication*.yml`, `outils/publication/`, `publication/`, `docs/technique/publication-automatique.md` | **17/12** : décision consignée ; robot en construction. Rien n'est publié sans lot validé par JG. |
 
 ## À réserver (non commencé)
 
