@@ -195,17 +195,52 @@ def cmd_publier(gh: GitHub, essai: bool, lot_id: str | None, maintenant=None) ->
     return 1 if erreurs else 0
 
 
+COMPTES = {
+    "youtube": ("youtube_fr", "youtube_en", "youtube_excel"),
+    "meta": ("facebook_actu_basics", "facebook_excel", "instagram_fr", "instagram_en"),
+}
+
+
+def cmd_verifier() -> int:
+    """Pour chaque compte dont les secrets existent : à quelle chaîne ou page mène-t-il ? Rien n'est publié."""
+    from .meta import nom_compte
+    lignes = ["| Compte | Résultat |", "|---|---|"]
+    for c in COMPTES["youtube"]:
+        if not os.environ.get(f"{c.upper()}_REFRESH_TOKEN"):
+            lignes.append(f"| {c} | pas encore de jeton |")
+            continue
+        try:
+            lignes.append(f"| {c} | {yt.YouTube(c).chaine()} |")
+        except Exception as e:
+            lignes.append(f"| {c} | ERREUR : {str(e)[:200]} |")
+    for c in COMPTES["meta"]:
+        if not os.environ.get(f"META_{c.upper()}_TOKEN"):
+            lignes.append(f"| {c} | pas encore de jeton |")
+            continue
+        try:
+            lignes.append(f"| {c} | {nom_compte(c)} |")
+        except Exception as e:
+            lignes.append(f"| {c} | ERREUR : {str(e)[:200]} |")
+    lignes.append(f"| YouTube audité | {'oui' if yt.audite() else 'non'} |")
+    lignes.append(f"| TikTok audité | {'oui' if tk.audite() else 'non'} |")
+    ecrire_resume("## Vérification des accès\n\n" + "\n".join(lignes))
+    return 1 if "ERREUR" in "\n".join(lignes) else 0
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(prog="robot")
     sp = ap.add_subparsers(dest="cmd", required=True)
     r = sp.add_parser("resume"); r.add_argument("--lot", required=True); r.add_argument("--empreinte")
     p = sp.add_parser("publier"); p.add_argument("--essai", action="store_true"); p.add_argument("--lot")
     e = sp.add_parser("empreinte"); e.add_argument("fichier")
+    sp.add_parser("verifier")
     a = ap.parse_args(argv)
     if a.cmd == "empreinte":
         with open(a.fichier, encoding="utf-8") as f:
             print(L.charger(f.read()).empreinte())
         return 0
+    if a.cmd == "verifier":
+        return cmd_verifier()
     gh = depuis_environnement()
     if a.cmd == "resume":
         return cmd_resume(gh, a.lot, a.empreinte)
