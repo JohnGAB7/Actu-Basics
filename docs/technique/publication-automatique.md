@@ -67,7 +67,7 @@ Aucun mot de passe n'est donné à Claude. Les jetons se collent dans GitHub, da
    `https://www.googleapis.com/auth/youtube.upload https://www.googleapis.com/auth/youtube.force-ssl`
    → **Authorize APIs** → choisir la chaîne française **@actu_basics_fr** → **Exchange authorization code for tokens**
    → copier le **Refresh token** → secret `YOUTUBE_FR_REFRESH_TOKEN`.
-   Recommencer pour @actu_basics_en (`YOUTUBE_EN_REFRESH_TOKEN`) et la chaîne Excel @actu_basics (`YOUTUBE_EXCEL_REFRESH_TOKEN`), en cliquant une seule fois sur « Exchange » (un code ne sert qu'une fois). Contrôle : « Robot de publication » → Run workflow → « Vérifier les accès » affiche la chaîne derrière chaque jeton (DEC-095).
+   Recommencer pour @actu_basics_en (`YOUTUBE_EN_REFRESH_TOKEN`) et la chaîne Excel @actu_basics (`YOUTUBE_EXCEL_REFRESH_TOKEN`), et la chaîne d'anglais de JG @JGsLearningEnglish (`YOUTUBE_ANGLAIS_REFRESH_TOKEN`, compte `youtube_anglais`), en cliquant une seule fois sur « Exchange » (un code ne sert qu'une fois). Contrôle : « Robot de publication » → Run workflow → « Vérifier les accès » affiche la chaîne derrière chaque jeton (DEC-095).
 6. Vérifier chaque chaîne par téléphone (https://www.youtube.com/verify) : vidéos de plus de 15 min et miniatures.
 7. **Audit** : formulaire « YouTube API Services – Audit and Quota Extension »
    (https://support.google.com/youtube/contact/yt_api_form). Réponses types : outil interne qui

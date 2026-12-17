@@ -196,7 +196,7 @@ def cmd_publier(gh: GitHub, essai: bool, lot_id: str | None, maintenant=None) ->
 
 
 COMPTES = {
-    "youtube": ("youtube_fr", "youtube_en", "youtube_excel"),
+    "youtube": ("youtube_fr", "youtube_en", "youtube_excel", "youtube_anglais"),
     "meta": ("facebook_actu_basics", "facebook_excel", "instagram_fr", "instagram_en"),
 }
 
