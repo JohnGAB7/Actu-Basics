@@ -4,7 +4,8 @@ Usage : python outils/bannieres/faire_bannieres.py [dossier_sortie]
 Produit, pour chaque chaîne :
   - <nom>-youtube-2560x1440.png : fichier à téléverser sur YouTube (zone sûre 1546 x 423 au centre) ;
   - <nom>-2172x724.png : même bannière aux dimensions des maquettes de JG (recadrage central).
-Le logo officiel (assets/brand/actu-basics/) est seulement réduit proportionnellement, sans autre retouche.
+Version retenue : sans le disque du logo (DEC-092). Les variantes avec logo (banniere_langue, banniere_excel)
+n'utilisent que le fichier officiel, réduit proportionnellement.
 Dépendances : Pillow, matplotlib (formules en mathtext).
 """
 import io
@@ -404,19 +405,14 @@ def banniere_excel():
 def main():
     sortie = Path(sys.argv[1]) if len(sys.argv) > 1 else MARQUE / "bannieres"
     sortie.mkdir(parents=True, exist_ok=True)
+    # Version retenue par JG le 17/12 : sans le disque du logo (déjà la photo de profil de la chaîne),
+    # titre « Actu-Basics » aux couleurs du mot du logo. Les fonctions avec logo restent disponibles.
     bannieres = {
-        "banniere-actu-basics-fr": banniere_langue("logo-dark.png", "Français", "Éveiller par les chiffres.",
-                                                   ["Statistiques", "Probabilités", "Actuariat"]),
-        "banniere-actu-basics-en": banniere_langue("logo-dark-en.png", "English", "Enlightening through numbers.",
-                                                   ["Statistics", "Probability", "Actuarial Science"]),
-        "banniere-actu-basics-excel": banniere_excel(),
-        # variantes sans le disque du logo (le logo est déjà la photo de profil de la chaîne)
-        "banniere-actu-basics-fr-sans-logo": banniere_langue_sans_logo("Français", "Éveiller par les chiffres.",
-                                                                       ["Statistiques", "Probabilités", "Actuariat"]),
-        "banniere-actu-basics-en-sans-logo": banniere_langue_sans_logo("English", "Enlightening through numbers.",
-                                                                       ["Statistics", "Probability",
-                                                                        "Actuarial Science"]),
-        "banniere-actu-basics-excel-sans-logo": banniere_excel_sans_logo(),
+        "banniere-actu-basics-fr": banniere_langue_sans_logo("Français", "Éveiller par les chiffres.",
+                                                             ["Statistiques", "Probabilités", "Actuariat"]),
+        "banniere-actu-basics-en": banniere_langue_sans_logo("English", "Enlightening through numbers.",
+                                                             ["Statistics", "Probability", "Actuarial Science"]),
+        "banniere-actu-basics-excel": banniere_excel_sans_logo(),
     }
     for nom, im in bannieres.items():
         im = im.convert("RGB")
