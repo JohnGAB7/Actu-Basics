@@ -223,9 +223,25 @@ def cmd_verifier() -> int:
             lignes.append(f"| {c} | {nom_compte(c)} |")
         except Exception as e:
             lignes.append(f"| {c} | ERREUR : {str(e)[:200]} |")
+    inventaire = []
+    for c in COMPTES["youtube"]:
+        if not os.environ.get(f"{c.upper()}_REFRESH_TOKEN"):
+            continue
+        try:
+            vids = yt.YouTube(c).videos()
+        except Exception as e:
+            inventaire.append(f"\n### {c}\n\nERREUR : {str(e)[:200]}")
+            continue
+        t = [f"\n### {c} ({len(vids)} vidéos)\n", "| Date | Visibilité | Durée | Titre | Lien |", "|---|---|---|---|---|"]
+        for v in sorted(vids, key=lambda v: v["date"]):
+            vis = v["visibilite"] + (f" → {v['publier_a'][:16]}" if v["publier_a"] else "")
+            titre = v["titre"].replace("|", "/")
+            t.append(f"| {v['date']} | {vis} | {v['duree']} | {titre} | https://youtu.be/{v['id']} |")
+        inventaire.append("\n".join(t))
     lignes.append(f"| YouTube audité | {'oui' if yt.audite() else 'non'} |")
     lignes.append(f"| TikTok audité | {'oui' if tk.audite() else 'non'} |")
-    ecrire_resume("## Vérification des accès\n\n" + "\n".join(lignes))
+    ecrire_resume("## Vérification des accès\n\n" + "\n".join(lignes)
+                  + "\n\n## Inventaire des vidéos\n" + "\n".join(inventaire))
     return 1 if "ERREUR" in "\n".join(lignes) else 0
 
 
