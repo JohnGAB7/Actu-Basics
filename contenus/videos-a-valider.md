@@ -10,7 +10,7 @@ Suivi en ligne : [issue #188](https://github.com/JohnGAB7/Actu-Basics/issues/188
 |---|---|---|---|
 | 14/12 | Parcours statistique 1 « Décrire une étude » | @actu_basics_fr, @actu_basics_en | publiée ; 4 Shorts publiés par JG du 14 au 17/12 |
 | 18/12 | Parcours statistique 2 « D'où viennent les données : sources, échantillons et biais de sélection » | FR 10 h, EN 16 h | programmée (lot approuvé le 17/12) |
-| 18/12 | « Excel, les fondations » (cours complet du Niveau 1) | @actu_basics_excel, FR 13 h, EN 18 h | programmée (lot approuvé le 17/12) |
+| 17/12 | « Excel, les fondations » (cours complet du Niveau 1) | @actu_basics_excel | publique depuis le 17/12 (doublons à supprimer) ; copies du robot annulées ; publication Excel en pause jusqu'au Niveau 2 (JG, 18/12) |
 
 ## File (validées d'office ; lot à préparer, puis approbation de JG la veille à 19 h)
 
@@ -31,7 +31,7 @@ Suivi en ligne : [issue #188](https://github.com/JohnGAB7/Actu-Basics/issues/188
 
 Toutes les vidéos longues à FR 10 h (@actu_basics_fr) et EN 16 h (@actu_basics_en).
 
-**Shorts** (validés d'office aussi) : deux par jour et par langue, FR 12 h et 18 h, EN 20 h et minuit, dans l'ordre de publication des vidéos, dès le lendemain de leur vidéo (statistique 2 à 6, Excel, probabilités 1, actuariel 1 à 7 : environ 65 par langue, jusqu'à fin janvier). TikTok à la main (DEC-096).
+**Shorts** (validés d'office aussi) : deux par jour et par langue, FR 12 h et 18 h, EN 20 h et minuit, dans l'ordre de publication des vidéos, dès le lendemain de leur vidéo (statistique 2 à 6, probabilités 1, actuariel 1 à 7 ; les 11 Shorts Excel attendent la reprise d'Excel). TikTok à la main (DEC-096).
 
 **Anglais** (@JGsLearningEnglish) : une vidéo tous les jours ou tous les deux jours, validées d'office ; file tenue par le fil « Automatiser la publication » à partir du dépôt d'anglais.
 
