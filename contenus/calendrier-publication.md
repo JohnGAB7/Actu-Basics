@@ -71,6 +71,33 @@ Comptes connus (capture de JG, 15/12/2026) : YouTube @actu_basics_fr (FR), @actu
 | 19/02 | ven. | Parcours actuariel 7 « Obligations et courbe des taux » (séance A1 s05), FR 17 min 38, EN 18 min 27 | longue | YouTube, Facebook, Actuarial Lab | livrée le 16/12, attend validation JG ; **date proposée** ; fiche et zips : `actu-basics/parcours-actuariel/video-07-obligations-courbe-taux/` |
 | 20 → 23/02 | sam.–mar. | Shorts de la vidéo actuarielle 7 (4), FR 12 h, EN 20 h | Shorts | TikTok (liste « Parcours actuariel »), YT Shorts, Reels | livrés, attendent validation JG |
 
+## 3 bis. Rythme resserré (proposé le 17/12, en attente du choix de JG)
+
+JG (17/12, 23 h 39) : « les vidéos doivent être mises aussi rapidement que possible, donc ne pas faire un planning trop espacé ». Proposition (une vidéo longue par jour) ; tant que JG n'a pas choisi, le tableau 3 reste la référence.
+
+- **Vidéo longue** : une par jour sur @actu_basics_fr (10 h) et @actu_basics_en (16 h), en alternant les parcours ; chaque vidéo garde l'ordre de son parcours. Une vidéo n'entre dans la file qu'une fois validée (issue #188) : si la suivante n'est pas validée la veille, la première validée de la file prend sa place.
+- **Excel** : @actu_basics_excel a sa propre file (FR 13 h, EN 18 h), sans contrainte avec les autres chaînes.
+- **Shorts** : deux par jour et par langue, dans l'ordre de publication des vidéos, dès le lendemain de leur vidéo : FR 12 h et 18 h, EN 20 h et minuit (TikTok à la main, DEC-096 ; YouTube Shorts et Reels par le robot).
+- **File proposée** (dates au plus tôt, si validées à temps ; toutes avant l'expiration des rendus du 28 au 30/12) :
+
+| Date | Chaînes | Vidéo |
+|---|---|---|
+| 18/12 ven. | FR, EN, Excel | Statistique 2 « D'où viennent les données » et « Excel, les fondations » (programmées) |
+| 19/12 sam. | FR, EN | Statistique 3 « Observer ou expérimenter, mesurer juste et repérer les erreurs de données » |
+| 20/12 dim. | FR, EN | Actuariel 1 « Le métier d'actuaire : risque, contrat d'assurance et prime pure » |
+| 21/12 lun. | FR, EN | Probabilités 1 « Expérience aléatoire, univers, événements et définition d'une probabilité » |
+| 22/12 mar. | FR, EN | Statistique 4 « Outils de calcul 1 » |
+| 23/12 mer. | FR, EN | Actuariel 2 « Intérêt simple et intérêt composé : faire grandir une somme » |
+| 24/12 jeu. | FR, EN | Statistique 5 « Pourcentages, graphiques et premières probabilités » |
+| 25/12 ven. | FR, EN | Actuariel 3 « Intérêt composé et annuités certaines » |
+| 26/12 sam. | FR, EN | Statistique 6 « Tableaux de fréquences, histogrammes et forme d'une distribution » |
+| 27/12 dim. | FR, EN | Actuariel 4 « Taux nominaux et paiements mensuels » |
+| 28/12 lun. | FR, EN | Actuariel 5 « Perpétuités et annuités variables » |
+| 29/12 mar. | FR, EN | Actuariel 6 « Prêts, amortissement et taux de rendement » |
+| 30/12 mer. | FR, EN | Actuariel 7 « Obligations et courbe des taux » |
+
+Shorts en attente (environ 65 par langue : statistique 2 à 6, Excel, probabilités 1, actuariel 1 à 7) : à deux par jour, environ un mois, du 19/12 à la fin janvier.
+
 ## 4. Prêtes mais sans date (décision de JG)
 
 | Vidéo | Où | Pourquoi pas de date |
