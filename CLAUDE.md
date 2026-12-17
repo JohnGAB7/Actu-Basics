@@ -83,6 +83,8 @@ Compte TikTok (DEC-083, JG, 15/12/2026) : un seul compte Actu-Basics à JG, une 
 
 Rangement des livrables (DEC-075, JG, 14/12/2026) : un dossier par vidéo dans la bibliothèque (`actu-basics/parcours-statistique/video-0N-<titre>/`) avec vidéo FR/EN, sous-titres, miniatures, fiches-résumés, fiche de mise en ligne et `shorts/` ; un seul exemplaire de chaque fichier, rien de superflu ; index `LISEZMOI.md`. Les vidéos produites sont rangées en zips structurés dans la bibliothèque (un zip par langue : vidéo, sous-titres, miniature, fiche-résumé ; un zip de Shorts par langue), jamais laissées en artefacts GitHub qui expirent, avec un LISEZMOI qui donne leurs liens ; la fiche de publication couvre toutes les plateformes avec des dates tenant compte des autres vidéos ; les liens YouTube que JG renvoie sont intégrés au registre et aux sites où la vidéo sert (DEC-087, JG, 16/12/2026).
 
+Shorts zippés (DEC-091, JG, 16/12/2026) : dans `shorts/`, un zip par langue (`shorts-fr.zip`, `shorts-en.zip` : MP4, sous-titres, légendes) et les listes `shorts-fr.md` / `shorts-en.md` à côté ; aucun MP4 de Short en vrac.
+
 Publications (DEC-049) : les 25 vidéos courtes sont passées en privé le 12/12/2026. Le registre `contenus/registre-publications.yaml` dit ce qui est en ligne ; le tenir à jour avec les liens que JG donne.
 
 Consignes de JG (DEC-050) : toute consigne ou décision de JG est consignée dans `DECISION_LOG.md` (et ici si elle touche le travail courant) dès qu'elle est donnée, et fusionnée dans `main` le jour même. Avec JG, nommer les vidéos par leur titre, jamais par leur seul code.
