@@ -83,6 +83,10 @@ Publication automatisée (DEC-094, JG, 17/12/2026) : un robot GitHub (GitHub Act
 
 Vidéos sur les sites (DEC-098, JG, 17/12/2026) : les sites n'intègrent que les vidéos longues ; les Shorts et TikTok n'y sont que de simples liens, regroupés dans une zone « Format court ».
 
+Consignes valables pour tous (DEC-099, JG, 17/12/2026) : ce que JG dit dans un fil, à n'importe quelle session ou IA, vaut pour tous les agents, même en l'absence de celle qui l'a reçue. Celle-ci en informe toujours les autres le jour même : `DECISION_LOG.md` (et ce fichier si besoin), annonce sur l'issue #88, message aux fils concernés.
+
+Pilotage « entreprise » (DEC-100, JG, 17/12/2026) : JG est le CEO. Il reçoit chaque semaine par e-mail un rapport PDF d'avancement de tout le projet (`docs/pilotage/`). La réorganisation du projet en entreprise est une proposition tant que JG ne l'a pas validée.
+
 Compte TikTok (DEC-083, JG, 15/12/2026) : un seul compte Actu-Basics à JG, une liste de lecture par parcours ; tous les Shorts y passent selon le calendrier global ; les originaux restent dans la bibliothèque et les dépôts.
 
 Rangement des livrables (DEC-075, JG, 14/12/2026) : un dossier par vidéo dans la bibliothèque (`actu-basics/parcours-statistique/video-0N-<titre>/`) avec vidéo FR/EN, sous-titres, miniatures, fiches-résumés, fiche de mise en ligne et `shorts/` ; un seul exemplaire de chaque fichier, rien de superflu ; index `LISEZMOI.md`. Les vidéos produites sont rangées en zips structurés dans la bibliothèque (un zip par langue : vidéo, sous-titres, miniature, fiche-résumé ; un zip de Shorts par langue), jamais laissées en artefacts GitHub qui expirent, avec un LISEZMOI qui donne leurs liens ; la fiche de publication couvre toutes les plateformes avec des dates tenant compte des autres vidéos ; les liens YouTube que JG renvoie sont intégrés au registre et aux sites où la vidéo sert (DEC-087, JG, 16/12/2026).
