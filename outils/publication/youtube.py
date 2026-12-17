@@ -103,6 +103,37 @@ class YouTube:
             if not jeton_page:
                 return titres
 
+    def videos(self) -> list[dict]:
+        """Toutes les vidéos de la chaîne : id, titre, visibilité, date (contrôle, ne modifie rien)."""
+        r = self.s.get(f"{API}/channels", params={"part": "contentDetails", "mine": "true"}, headers=self._h(), timeout=60)
+        r.raise_for_status()
+        items = r.json().get("items", [])
+        if not items:
+            return []
+        envois = items[0]["contentDetails"]["relatedPlaylists"]["uploads"]
+        ids, jeton_page = [], None
+        while True:
+            params = {"part": "contentDetails", "playlistId": envois, "maxResults": 50}
+            if jeton_page:
+                params["pageToken"] = jeton_page
+            r = self.s.get(f"{API}/playlistItems", params=params, headers=self._h(), timeout=60)
+            r.raise_for_status()
+            d = r.json()
+            ids += [it["contentDetails"]["videoId"] for it in d.get("items", [])]
+            jeton_page = d.get("nextPageToken")
+            if not jeton_page:
+                break
+        res = []
+        for i in range(0, len(ids), 50):
+            r = self.s.get(f"{API}/videos", params={"part": "snippet,status,contentDetails", "id": ",".join(ids[i:i + 50])},
+                           headers=self._h(), timeout=60)
+            r.raise_for_status()
+            for v in r.json().get("items", []):
+                res.append({"id": v["id"], "titre": v["snippet"]["title"], "date": v["snippet"]["publishedAt"][:10],
+                            "visibilite": v["status"]["privacyStatus"], "publier_a": v["status"].get("publishAt", ""),
+                            "duree": v["contentDetails"].get("duration", "")})
+        return res
+
     def miniature(self, video_id: str, image: str) -> None:
         type_mime = "image/png" if image.lower().endswith(".png") else "image/jpeg"
         with open(image, "rb") as f:
