@@ -1,0 +1,124 @@
+"""YouTube Data API v3 : envoi en privé avec date de sortie, miniature, sous-titres, playlist.
+
+Jetons : un client OAuth (YOUTUBE_CLIENT_ID, YOUTUBE_CLIENT_SECRET) et un jeton de
+rafraîchissement par chaîne (par exemple YOUTUBE_FR_REFRESH_TOKEN), obtenus par JG avec
+OAuth Playground (voir docs/technique/publication-automatique.md).
+Tant que le projet Google n'a pas passé l'audit de conformité de YouTube, toute vidéo envoyée
+par l'API reste verrouillée en privé : le robot n'envoie donc rien tant que YOUTUBE_AUDITE
+ne vaut pas « oui ».
+"""
+from __future__ import annotations
+
+import json
+import os
+
+import requests
+
+JETON = "https://oauth2.googleapis.com/token"
+API = "https://www.googleapis.com/youtube/v3"
+ENVOI = "https://www.googleapis.com/upload/youtube/v3"
+
+
+class YouTube:
+    def __init__(self, compte: str, session=None):
+        self.compte = compte
+        self.s = session or requests.Session()
+        self._jeton = None
+
+    def jeton(self) -> str:
+        if not self._jeton:
+            prefixe = self.compte.upper()  # youtube_fr -> YOUTUBE_FR
+            r = self.s.post(JETON, data={
+                "client_id": os.environ["YOUTUBE_CLIENT_ID"],
+                "client_secret": os.environ["YOUTUBE_CLIENT_SECRET"],
+                "refresh_token": os.environ[f"{prefixe}_REFRESH_TOKEN"],
+                "grant_type": "refresh_token"}, timeout=60)
+            r.raise_for_status()
+            self._jeton = r.json()["access_token"]
+        return self._jeton
+
+    def _h(self, **autres):
+        return {"Authorization": f"Bearer {self.jeton()}", **autres}
+
+    def envoyer(self, p: dict, video: str, publier_a: str | None) -> dict:
+        """Envoie la vidéo. publier_a : date RFC 3339 en UTC (vidéo privée jusque-là) ; None = publique tout de suite."""
+        statut = {
+            "privacyStatus": "private" if publier_a else "public",
+            "selfDeclaredMadeForKids": False,
+            "containsSyntheticMedia": bool(p.get("contenu_synthetique", True)),
+            "embeddable": True,
+            "license": "youtube",
+        }
+        if publier_a:
+            statut["publishAt"] = publier_a
+        langue = p.get("langue", "fr")
+        corps = {
+            "snippet": {
+                "title": p["titre"], "description": p["description"],
+                "tags": p.get("tags", []), "categoryId": str(p.get("categorie", 27)),
+                "defaultLanguage": langue, "defaultAudioLanguage": langue,
+            },
+            "status": statut,
+        }
+        taille = os.path.getsize(video)
+        r = self.s.post(f"{ENVOI}/videos", params={"uploadType": "resumable", "part": "snippet,status"},
+                        headers=self._h(**{"Content-Type": "application/json; charset=UTF-8",
+                                           "X-Upload-Content-Length": str(taille),
+                                           "X-Upload-Content-Type": "video/mp4"}),
+                        data=json.dumps(corps), timeout=120)
+        r.raise_for_status()
+        with open(video, "rb") as f:
+            r = self.s.put(r.headers["Location"], data=f,
+                           headers=self._h(**{"Content-Type": "video/mp4", "Content-Length": str(taille)}),
+                           timeout=7200)
+        r.raise_for_status()
+        return r.json()
+
+    def miniature(self, video_id: str, image: str) -> None:
+        type_mime = "image/png" if image.lower().endswith(".png") else "image/jpeg"
+        with open(image, "rb") as f:
+            r = self.s.post(f"{ENVOI}/thumbnails/set", params={"videoId": video_id, "uploadType": "media"},
+                            headers=self._h(**{"Content-Type": type_mime}), data=f.read(), timeout=300)
+        r.raise_for_status()
+
+    def sous_titres(self, video_id: str, srt: str, langue: str, nom: str = "") -> None:
+        meta = json.dumps({"snippet": {"videoId": video_id, "language": langue, "name": nom, "isDraft": False}})
+        with open(srt, "rb") as f:
+            contenu = f.read()
+        frontiere = "actu-basics-frontiere"
+        corps = (f"--{frontiere}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n{meta}\r\n"
+                 f"--{frontiere}\r\nContent-Type: application/octet-stream\r\n\r\n").encode() + contenu + \
+                f"\r\n--{frontiere}--\r\n".encode()
+        r = self.s.post(f"{ENVOI}/captions", params={"uploadType": "multipart", "part": "snippet"},
+                        headers=self._h(**{"Content-Type": f"multipart/related; boundary={frontiere}"}),
+                        data=corps, timeout=300)
+        r.raise_for_status()
+
+    def playlist_id(self, nom_ou_id: str) -> str:
+        if nom_ou_id.startswith("PL") and " " not in nom_ou_id:
+            return nom_ou_id
+        jeton_page = None
+        while True:
+            params = {"part": "snippet", "mine": "true", "maxResults": 50}
+            if jeton_page:
+                params["pageToken"] = jeton_page
+            r = self.s.get(f"{API}/playlists", params=params, headers=self._h(), timeout=60)
+            r.raise_for_status()
+            d = r.json()
+            for it in d.get("items", []):
+                if it["snippet"]["title"].strip().lower() == nom_ou_id.strip().lower():
+                    return it["id"]
+            jeton_page = d.get("nextPageToken")
+            if not jeton_page:
+                raise LookupError(f"playlist « {nom_ou_id} » introuvable sur la chaîne {self.compte} "
+                                  "(le robot n'en crée pas : la créer dans YouTube Studio)")
+
+    def ajouter_playlist(self, video_id: str, playlist: str) -> None:
+        r = self.s.post(f"{API}/playlistItems", params={"part": "snippet"}, headers=self._h(), timeout=60,
+                        json={"snippet": {"playlistId": self.playlist_id(playlist),
+                                          "resourceId": {"kind": "youtube#video", "videoId": video_id}}})
+        r.raise_for_status()
+
+
+def audite() -> bool:
+    return os.environ.get("YOUTUBE_AUDITE", "").strip().lower() in ("oui", "yes", "true", "1")

@@ -1,0 +1,115 @@
+"""Meta Graph API : page Facebook (vidéo longue et Reel, programmés) et Reels Instagram.
+
+Jetons : un jeton de page longue durée par page Facebook (META_<COMPTE>_TOKEN, par exemple
+META_FACEBOOK_ACTU_BASICS_TOKEN) et son identifiant (META_<COMPTE>_ID) ; pour Instagram,
+l'identifiant du compte professionnel (META_INSTAGRAM_FR_ID) et le jeton de la page liée
+(META_INSTAGRAM_FR_TOKEN). Instagram ne sait pas programmer par l'API : le robot publie à l'heure.
+"""
+from __future__ import annotations
+
+import os
+import time
+
+import requests
+
+VERSION = os.environ.get("META_GRAPH_VERSION", "v25.0")
+GRAPH = f"https://graph.facebook.com/{VERSION}"
+GRAPH_VIDEO = f"https://graph-video.facebook.com/{VERSION}"
+RUPLOAD = "https://rupload.facebook.com"
+MORCEAU = 8 * 1024 * 1024
+
+
+def _ids(compte: str) -> tuple[str, str]:
+    prefixe = f"META_{compte.upper()}"
+    return os.environ[f"{prefixe}_ID"], os.environ[f"{prefixe}_TOKEN"]
+
+
+def _verifier(r: requests.Response) -> dict:
+    try:
+        d = r.json()
+    except ValueError:
+        r.raise_for_status()
+        raise
+    if r.status_code >= 400 or "error" in d:
+        raise RuntimeError(f"Meta : {d.get('error', d)}")
+    return d
+
+
+class Facebook:
+    def __init__(self, compte: str, session=None):
+        self.page, self.jeton = _ids(compte)
+        self.s = session or requests.Session()
+
+    def video(self, p: dict, video: str, programme_a: int | None) -> dict:
+        """Vidéo longue, envoi par morceaux (jusqu'à 10 Go et 4 h). programme_a : horodatage Unix ou None."""
+        url = f"{GRAPH_VIDEO}/{self.page}/videos"
+        taille = os.path.getsize(video)
+        d = _verifier(self.s.post(url, data={"access_token": self.jeton, "upload_phase": "start",
+                                             "file_size": taille}, timeout=120))
+        session_id, video_id = d["upload_session_id"], d["video_id"]
+        debut, fin = int(d["start_offset"]), int(d["end_offset"])
+        with open(video, "rb") as f:
+            while debut < fin:
+                f.seek(debut)
+                morceau = f.read(fin - debut)
+                d = _verifier(self.s.post(url, data={"access_token": self.jeton, "upload_phase": "transfer",
+                                                     "upload_session_id": session_id, "start_offset": debut},
+                                          files={"video_file_chunk": ("morceau", morceau)}, timeout=1800))
+                debut, fin = int(d["start_offset"]), int(d["end_offset"])
+        fin_donnees = {"access_token": self.jeton, "upload_phase": "finish", "upload_session_id": session_id,
+                       "title": p["titre"], "description": p["description"]}
+        if programme_a:
+            fin_donnees.update(published="false", scheduled_publish_time=str(programme_a))
+        _verifier(self.s.post(url, data=fin_donnees, timeout=300))
+        return {"id": video_id, "url": f"https://www.facebook.com/{self.page}/videos/{video_id}"}
+
+    def reel(self, p: dict, video: str, programme_a: int | None) -> dict:
+        url = f"{GRAPH}/{self.page}/video_reels"
+        d = _verifier(self.s.post(url, data={"access_token": self.jeton, "upload_phase": "start"}, timeout=120))
+        video_id = d["video_id"]
+        taille = os.path.getsize(video)
+        with open(video, "rb") as f:
+            _verifier(self.s.post(f"{RUPLOAD}/video-upload/{VERSION}/{video_id}", data=f, timeout=1800,
+                                  headers={"Authorization": f"OAuth {self.jeton}", "offset": "0",
+                                           "file_size": str(taille)}))
+        fin = {"access_token": self.jeton, "upload_phase": "finish", "video_id": video_id,
+               "description": p["description"]}
+        if programme_a:
+            fin.update(video_state="SCHEDULED", scheduled_publish_time=str(programme_a))
+        else:
+            fin.update(video_state="PUBLISHED")
+        _verifier(self.s.post(url, data=fin, timeout=300))
+        return {"id": video_id, "url": f"https://www.facebook.com/reel/{video_id}"}
+
+
+class Instagram:
+    def __init__(self, compte: str, session=None, attente=10, essais=60):
+        self.ig, self.jeton = _ids(compte)
+        self.s = session or requests.Session()
+        self.attente, self.essais = attente, essais
+
+    def reel(self, p: dict, video: str) -> dict:
+        d = _verifier(self.s.post(f"{GRAPH}/{self.ig}/media", timeout=120, data={
+            "access_token": self.jeton, "media_type": "REELS", "upload_type": "resumable",
+            "caption": p["legende"], "share_to_feed": "true"}))
+        conteneur = d["id"]
+        taille = os.path.getsize(video)
+        with open(video, "rb") as f:
+            _verifier(self.s.post(d.get("uri") or f"{RUPLOAD}/ig-api-upload/{VERSION}/{conteneur}", data=f,
+                                  timeout=1800, headers={"Authorization": f"OAuth {self.jeton}",
+                                                         "offset": "0", "file_size": str(taille)}))
+        for _ in range(self.essais):
+            etat = _verifier(self.s.get(f"{GRAPH}/{conteneur}", timeout=60,
+                                        params={"fields": "status_code,status", "access_token": self.jeton}))
+            if etat.get("status_code") == "FINISHED":
+                break
+            if etat.get("status_code") in ("ERROR", "EXPIRED"):
+                raise RuntimeError(f"Instagram : traitement refusé ({etat})")
+            time.sleep(self.attente)
+        else:
+            raise RuntimeError("Instagram : traitement trop long, nouvel essai au prochain passage")
+        d = _verifier(self.s.post(f"{GRAPH}/{self.ig}/media_publish", timeout=120,
+                                  data={"access_token": self.jeton, "creation_id": conteneur}))
+        lien = _verifier(self.s.get(f"{GRAPH}/{d['id']}", timeout=60,
+                                    params={"fields": "permalink", "access_token": self.jeton}))
+        return {"id": d["id"], "url": lien.get("permalink", "")}

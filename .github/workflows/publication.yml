@@ -1,0 +1,64 @@
+# Robot de publication (DEC-094) : toutes les 15 minutes, programme ou publie ce qui est dû dans
+# les lots approuvés par JG (voir publication-validation.yml). Les clés des réseaux sont des secrets
+# de l'environnement « publication », réservé à la branche main.
+# Guide : docs/technique/publication-automatique.md
+name: Robot de publication
+
+on:
+  schedule:
+    - cron: "7,22,37,52 * * * *"
+  workflow_dispatch:
+    inputs:
+      essai:
+        description: "Essai à blanc : dire ce qui serait fait, sans rien publier"
+        type: boolean
+        default: true
+      lot:
+        description: "Limiter à un lot (facultatif)"
+        required: false
+
+permissions:
+  contents: write  # lire les lots et écrire leur état (etat.json)
+  actions: read    # lire les approbations de JG
+
+concurrency:
+  group: robot-publication
+  cancel-in-progress: false
+
+jobs:
+  publier:
+    runs-on: ubuntu-latest
+    environment: publication
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q pyyaml requests
+      - name: Programmer et publier
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ESSAI: ${{ github.event_name == 'workflow_dispatch' && inputs.essai && '--essai' || '' }}
+          LOT: ${{ inputs.lot }}
+          YOUTUBE_AUDITE: ${{ vars.YOUTUBE_AUDITE }}
+          TIKTOK_AUDITE: ${{ vars.TIKTOK_AUDITE }}
+          META_GRAPH_VERSION: ${{ vars.META_GRAPH_VERSION }}
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_FR_REFRESH_TOKEN: ${{ secrets.YOUTUBE_FR_REFRESH_TOKEN }}
+          YOUTUBE_EN_REFRESH_TOKEN: ${{ secrets.YOUTUBE_EN_REFRESH_TOKEN }}
+          YOUTUBE_EXCEL_REFRESH_TOKEN: ${{ secrets.YOUTUBE_EXCEL_REFRESH_TOKEN }}
+          META_FACEBOOK_ACTU_BASICS_ID: ${{ vars.META_FACEBOOK_ACTU_BASICS_ID }}
+          META_FACEBOOK_ACTU_BASICS_TOKEN: ${{ secrets.META_FACEBOOK_ACTU_BASICS_TOKEN }}
+          META_FACEBOOK_EXCEL_ID: ${{ vars.META_FACEBOOK_EXCEL_ID }}
+          META_FACEBOOK_EXCEL_TOKEN: ${{ secrets.META_FACEBOOK_EXCEL_TOKEN }}
+          META_INSTAGRAM_FR_ID: ${{ vars.META_INSTAGRAM_FR_ID }}
+          META_INSTAGRAM_FR_TOKEN: ${{ secrets.META_INSTAGRAM_FR_TOKEN }}
+          META_INSTAGRAM_EN_ID: ${{ vars.META_INSTAGRAM_EN_ID }}
+          META_INSTAGRAM_EN_TOKEN: ${{ secrets.META_INSTAGRAM_EN_TOKEN }}
+          TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
+          TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
+          TIKTOK_REFRESH_TOKEN: ${{ secrets.TIKTOK_REFRESH_TOKEN }}
+        run: |
+          python -m outils.publication.robot publier $ESSAI ${LOT:+--lot "$LOT"}
