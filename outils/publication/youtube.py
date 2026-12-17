@@ -141,6 +141,26 @@ class YouTube:
         items = r.json().get("items", [])
         return items[0]["snippet"]["title"] if items else None
 
+    def playlist_ids(self) -> dict[str, str]:
+        """Titre -> identifiant des playlists de la chaîne."""
+        res, jeton_page = {}, None
+        while True:
+            params = {"part": "snippet", "mine": "true", "maxResults": 50}
+            if jeton_page:
+                params["pageToken"] = jeton_page
+            r = self.s.get(f"{API}/playlists", params=params, headers=self._h(), timeout=60)
+            r.raise_for_status()
+            d = r.json()
+            res.update({it["snippet"]["title"]: it["id"] for it in d.get("items", [])})
+            jeton_page = d.get("nextPageToken")
+            if not jeton_page:
+                return res
+
+    def supprimer_playlist(self, playlist_id: str) -> None:
+        """Supprime définitivement la playlist (les vidéos qu'elle contenait ne sont pas touchées)."""
+        r = self.s.delete(f"{API}/playlists", params={"id": playlist_id}, headers=self._h(), timeout=60)
+        r.raise_for_status()
+
     def supprimer(self, video_id: str) -> None:
         """Supprime définitivement la vidéo (irréversible)."""
         r = self.s.delete(f"{API}/videos", params={"id": video_id}, headers=self._h(), timeout=60)
