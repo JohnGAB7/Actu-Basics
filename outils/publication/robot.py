@@ -210,7 +210,9 @@ def cmd_verifier() -> int:
             lignes.append(f"| {c} | pas encore de jeton |")
             continue
         try:
-            lignes.append(f"| {c} | {yt.YouTube(c).chaine()} |")
+            client = yt.YouTube(c)
+            listes = " ; ".join(f"« {t} »" for t in client.playlists()) or "aucune"
+            lignes.append(f"| {c} | {client.chaine()} — playlists : {listes} |")
         except Exception as e:
             lignes.append(f"| {c} | ERREUR : {str(e)[:200]} |")
     for c in COMPTES["meta"]:
