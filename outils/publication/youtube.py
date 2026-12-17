@@ -134,6 +134,18 @@ class YouTube:
                             "duree": v["contentDetails"].get("duration", "")})
         return res
 
+    def titre_de(self, video_id: str) -> str | None:
+        """Titre de la vidéo si elle existe sur cette chaîne, sinon None."""
+        r = self.s.get(f"{API}/videos", params={"part": "snippet", "id": video_id}, headers=self._h(), timeout=60)
+        r.raise_for_status()
+        items = r.json().get("items", [])
+        return items[0]["snippet"]["title"] if items else None
+
+    def supprimer(self, video_id: str) -> None:
+        """Supprime définitivement la vidéo (irréversible)."""
+        r = self.s.delete(f"{API}/videos", params={"id": video_id}, headers=self._h(), timeout=60)
+        r.raise_for_status()
+
     def miniature(self, video_id: str, image: str) -> None:
         type_mime = "image/png" if image.lower().endswith(".png") else "image/jpeg"
         with open(image, "rb") as f:

@@ -245,6 +245,45 @@ def cmd_verifier() -> int:
     return 1 if "ERREUR" in "\n".join(lignes) else 0
 
 
+def cmd_supprimer(fichier: str, essai: bool) -> int:
+    """Supprime les vidéos d'une liste versionnée (publication/suppressions/), décidée par JG.
+    Garde-fous : la vidéo doit exister sur la chaîne du compte indiqué, son titre doit être celui de
+    la liste, et aucun identifiant de « garder » n'est jamais supprimé."""
+    import yaml
+    with open(fichier, encoding="utf-8") as f:
+        doc = yaml.safe_load(f)
+    garder = set(doc.get("garder") or [])
+    lignes = [f"## Suppression {doc.get('suppression', '')}{' (essai à blanc)' if essai else ''}",
+              "", f"Décision : {doc.get('decision', '?')}", "",
+              "| Compte | Vidéo | Titre | Résultat |", "|---|---|---|---|"]
+    clients, erreurs = {}, 0
+    for v in doc.get("videos") or []:
+        c, vid, titre = v["compte"], v["id"], v["titre"]
+        if vid in garder:
+            res = "gardée (liste « garder »)"
+        else:
+            try:
+                client = clients.setdefault(c, yt.YouTube(c))
+                actuel = client.titre_de(vid)
+                if actuel is None:
+                    res = "déjà absente"
+                elif actuel.replace("|", "/").strip() != titre.replace("|", "/").strip():
+                    res = f"NON SUPPRIMÉE : titre différent (« {actuel} »)"
+                    erreurs += 1
+                elif essai:
+                    res = "serait supprimée"
+                else:
+                    client.supprimer(vid)
+                    res = "supprimée"
+            except Exception as e:
+                res = f"ERREUR : {str(e)[:150]}"
+                erreurs += 1
+        lignes.append(f"| {c} | https://youtu.be/{vid} | {titre.replace('|', '/')} | {res} |")
+    ecrire_resume("\n".join(lignes))
+    print("\n".join(lignes))
+    return 1 if erreurs else 0
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(prog="robot")
     sp = ap.add_subparsers(dest="cmd", required=True)
@@ -252,6 +291,7 @@ def main(argv=None) -> int:
     p = sp.add_parser("publier"); p.add_argument("--essai", action="store_true"); p.add_argument("--lot")
     e = sp.add_parser("empreinte"); e.add_argument("fichier")
     sp.add_parser("verifier")
+    s = sp.add_parser("supprimer"); s.add_argument("fichier"); s.add_argument("--essai", action="store_true")
     a = ap.parse_args(argv)
     if a.cmd == "empreinte":
         with open(a.fichier, encoding="utf-8") as f:
@@ -259,6 +299,8 @@ def main(argv=None) -> int:
         return 0
     if a.cmd == "verifier":
         return cmd_verifier()
+    if a.cmd == "supprimer":
+        return cmd_supprimer(a.fichier, a.essai)
     gh = depuis_environnement()
     if a.cmd == "resume":
         return cmd_resume(gh, a.lot, a.empreinte)

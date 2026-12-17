@@ -20,6 +20,9 @@ on:
         description: "Seulement vérifier les accès (quelle chaîne ou page derrière chaque jeton), sans rien publier"
         type: boolean
         default: false
+      supprimer:
+        description: "Liste de suppression décidée par JG (publication/suppressions/<nom>.yaml) ; avec « essai », dit seulement ce qui serait supprimé"
+        required: false
 
 permissions:
   contents: write  # lire les lots et écrire leur état (etat.json)
@@ -66,8 +69,11 @@ jobs:
           TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
           TIKTOK_REFRESH_TOKEN: ${{ secrets.TIKTOK_REFRESH_TOKEN }}
           VERIFIER: ${{ github.event_name == 'workflow_dispatch' && inputs.verifier }}
+          SUPPRIMER: ${{ github.event_name == 'workflow_dispatch' && inputs.supprimer || '' }}
         run: |
-          if [ "$VERIFIER" = "true" ]; then
+          if [ -n "$SUPPRIMER" ]; then
+            python -m outils.publication.robot supprimer "$SUPPRIMER" $ESSAI
+          elif [ "$VERIFIER" = "true" ]; then
             python -m outils.publication.robot verifier
           else
             python -m outils.publication.robot publier $ESSAI ${LOT:+--lot "$LOT"}
