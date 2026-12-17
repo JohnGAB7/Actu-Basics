@@ -279,6 +279,24 @@ def cmd_supprimer(fichier: str, essai: bool) -> int:
                 res = f"ERREUR : {str(e)[:150]}"
                 erreurs += 1
         lignes.append(f"| {c} | https://youtu.be/{vid} | {titre.replace('|', '/')} | {res} |")
+    if doc.get("playlists"):
+        lignes += ["", "| Compte | Playlist | Résultat |", "|---|---|---|"]
+    for pl in doc.get("playlists") or []:
+        c, titre = pl["compte"], pl["titre"]
+        try:
+            client = clients.setdefault(c, yt.YouTube(c))
+            pid = client.playlist_ids().get(titre)
+            if pid is None:
+                res = "déjà absente"
+            elif essai:
+                res = "serait supprimée"
+            else:
+                client.supprimer_playlist(pid)
+                res = "supprimée"
+        except Exception as e:
+            res = f"ERREUR : {str(e)[:150]}"
+            erreurs += 1
+        lignes.append(f"| {c} | {titre.replace('|', '/')} | {res} |")
     ecrire_resume("\n".join(lignes))
     print("\n".join(lignes))
     return 1 if erreurs else 0
