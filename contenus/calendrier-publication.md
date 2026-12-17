@@ -83,9 +83,9 @@ JG (17/12, 23 h 39) : « les vidéos doivent être mises aussi rapidement que po
 | Date | Chaînes | Vidéo |
 |---|---|---|
 | 18/12 ven. | FR, EN, Excel | Statistique 2 « D'où viennent les données » et « Excel, les fondations » (programmées) |
-| 19/12 sam. | FR, EN | Statistique 3 « Observer ou expérimenter, mesurer juste et repérer les erreurs de données » |
-| 20/12 dim. | FR, EN | Actuariel 1 « Le métier d'actuaire : risque, contrat d'assurance et prime pure » |
-| 21/12 lun. | FR, EN | Probabilités 1 « Expérience aléatoire, univers, événements et définition d'une probabilité » |
+| 19/12 sam. | FR, EN | Statistique 3 « Observer ou expérimenter, mesurer juste et repérer les erreurs de données » (lot prêt, run 50181408137, attend le go de JG) |
+| 20/12 dim. | FR, EN | Actuariel 1 « Le métier d'actuaire : risque, contrat d'assurance et prime pure » (lot prêt, run 50181084693, attend le go de JG) |
+| 21/12 lun. | FR, EN | Probabilités 1 « Expérience aléatoire, univers, événements et définition d'une probabilité » (lot prêt, run 50181088130, attend le go de JG) |
 | 22/12 mar. | FR, EN | Statistique 4 « Outils de calcul 1 » |
 | 23/12 mer. | FR, EN | Actuariel 2 « Intérêt simple et intérêt composé : faire grandir une somme » |
 | 24/12 jeu. | FR, EN | Statistique 5 « Pourcentages, graphiques et premières probabilités » |
@@ -100,7 +100,7 @@ Shorts en attente (environ 65 par langue : statistique 2 à 6, Excel, probabilit
 
 - **Excel (JG, 18/12, 0 h 18)** : publication Excel **en pause** jusqu'aux prochaines vidéos ; les 11 Shorts d'« Excel, les fondations » attendent aussi. **Production à planifier : Niveau 2 « Formules essentielles »** (feuille de route du dépôt Excel : opérateurs et priorité des calculs ; SOMME, MOYENNE, MIN, MAX ; NB, NBVAL ; SI, ET, OU ; références absolues et recopie ; gestion des erreurs courantes ; projet de niveau). Format : celui d'« Excel, les fondations » (DEC-077 à 080), vidéo longue du niveau sur @actu_basics_excel (FR 13 h, EN 18 h) et un Short par leçon. Un fil de production dédié est demandé ; il inscrit ses dates ici dès qu'il les connaît.
 
-- **Anglais** (@JGsLearningEnglish, compte `youtube_anglais` du robot) : JG (17/12, 23 h 51) veut une vidéo **tous les jours ou tous les deux jours**, pour que les participants qui travaillent depuis le site d'anglais la trouvent tout de suite ; les niveaux des participants diffèrent, donc prévenir les sessions qui tiennent le dépôt d'anglais. Ses vidéos n'ont encore aucune ligne ici : la session qui les produit les ajoute à l'issue #188 et à ce calendrier (heure proposée : 7 h, chaîne à part, sans conflit).
+- **Anglais** (@JGsLearningEnglish, compte `youtube_anglais`, dépôt `jg-s-learning-english`) : une vidéo par jour à **18 h** ; JG veut finir A1 avant A2. File : sam. 19/12 A1 leçon 3 « Numbers 0 to 20 » (run 50184119685) ; dim. 20/12 A1 leçon 4 « To be: negatives and questions » (run 50183987794) ; lun. 21/12 A1 leçon 5 « Have got » (run 50184104981) ; puis A1 leçons 6 à 8 (rendues le 14/12, textes à écrire), puis A2 041 à 045. Lots : fil « Automatiser la publication » ; go de JG la veille à 19 h 30 dans son agenda. Les anciennes vidéos d'anglais ont été supprimées le 18/12 (« on repart de zéro »).
 
 ## 4. Prêtes mais sans date (décision de JG)
 

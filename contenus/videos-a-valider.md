@@ -1,6 +1,6 @@
 # File de publication des vidéos produites (DEC-097, DEC-101)
 
-Suivi en ligne : [issue #188](https://github.com/JohnGAB7/Actu-Basics/issues/188) ; copie dans la bibliothèque du projet Claude (`mise-en-ligne/videos-a-valider.md`). Dernière mise à jour : 18/12/2026, 0 h 30 (Bruxelles).
+Suivi en ligne : [issue #188](https://github.com/JohnGAB7/Actu-Basics/issues/188) ; copie dans la bibliothèque du projet Claude (`mise-en-ligne/videos-a-valider.md`). Dernière mise à jour : 18/12/2026, 0 h 40 (Bruxelles).
 
 **Validation d'office (DEC-101, JG, 18/12/2026, 0 h 10)** : toute vidéo bien produite est validée automatiquement, sans attendre JG. Elle entre dans la file ci-dessous (une vidéo longue par jour, en alternant les parcours ; calendrier global, section 3 bis). Le fil « Automatiser la publication » prépare son lot ; JG l'approuve dans GitHub (DEC-094), avec un rendez-vous dans son agenda la veille à 19 h. **Toute session qui livre une vidéo l'ajoute ici et sur l'issue #188.** Les ajustements viendront du visionnage de JG sur YouTube et des retours des abonnés.
 
@@ -16,9 +16,9 @@ Suivi en ligne : [issue #188](https://github.com/JohnGAB7/Actu-Basics/issues/188
 
 | Date | Vidéo | Lot |
 |---|---|---|
-| sam. 19/12 | Parcours statistique 3 « Observer ou expérimenter, mesurer juste et repérer les erreurs de données » | à préparer |
-| dim. 20/12 | Parcours actuariel 1 « Le métier d'actuaire : risque, contrat d'assurance et prime pure » | à préparer |
-| lun. 21/12 | Parcours probabilités 1 « Expérience aléatoire, univers, événements et définition d'une probabilité » | à préparer |
+| sam. 19/12 | Parcours statistique 3 « Observer ou expérimenter, mesurer juste et repérer les erreurs de données » | prêt ([run 50181408137](https://github.com/JohnGAB7/Actu-Basics/actions/runs/50181408137)), attend le go de JG |
+| dim. 20/12 | Parcours actuariel 1 « Le métier d'actuaire : risque, contrat d'assurance et prime pure » | prêt ([run 50181084693](https://github.com/JohnGAB7/Actu-Basics/actions/runs/50181084693)), attend le go de JG |
+| lun. 21/12 | Parcours probabilités 1 « Expérience aléatoire, univers, événements et définition d'une probabilité » | prêt ([run 50181088130](https://github.com/JohnGAB7/Actu-Basics/actions/runs/50181088130)), attend le go de JG |
 | mar. 22/12 | Parcours statistique 4 « Outils de calcul 1 » (version avec plan d'ouverture) | à préparer |
 | mer. 23/12 | Parcours actuariel 2 « Intérêt simple et intérêt composé : faire grandir une somme » | à préparer |
 | jeu. 24/12 | Parcours statistique 5 « Pourcentages, graphiques et premières probabilités » (version avec plan d'ouverture) | à préparer |
@@ -33,7 +33,7 @@ Toutes les vidéos longues à FR 10 h (@actu_basics_fr) et EN 16 h (@actu_basics
 
 **Shorts** (validés d'office aussi) : deux par jour et par langue, FR 12 h et 18 h, EN 20 h et minuit, dans l'ordre de publication des vidéos, dès le lendemain de leur vidéo (statistique 2 à 6, probabilités 1, actuariel 1 à 7 ; les 11 Shorts Excel attendent la reprise d'Excel). TikTok à la main (DEC-096).
 
-**Anglais** (@JGsLearningEnglish) : une vidéo tous les jours ou tous les deux jours, validées d'office ; file tenue par le fil « Automatiser la publication » à partir du dépôt d'anglais.
+**Anglais** (@JGsLearningEnglish, 18 h, une par jour, A1 avant A2) : 19/12 A1 leçon 3 « Numbers 0 to 20 », 20/12 A1 leçon 4 « To be: negatives and questions », 21/12 A1 leçon 5 « Have got » (lots prêts) ; puis A1 leçons 6 à 8, puis A2 041 à 045.
 
 ## Hors file
 
