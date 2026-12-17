@@ -4,13 +4,13 @@ Tenu à jour par toutes les sessions (Claude, ChatGPT) : **DEC-081**. Avant de p
 
 Dernière mise à jour : 17/12/2026, 22 h 20 : JG avance au **vendredi 18/12** la vidéo 2 du Parcours statistique et « Excel, les fondations » (lots préparés par le fil « Automatiser la publication », publiés par le robot après l'approbation de JG) ; inventaire DEC-097 (fil « Organiser la publication de toutes les vidéos validées »).
 
-## 0. Plan vivant (DEC-097) : validation, lots, rangement
+## 0. Plan vivant (DEC-097, DEC-101) : file, lots, rangement
 
-- **Validation** : la liste des vidéos créées mais pas encore validées, avec une case à cocher par vidéo pour JG, est l'[issue #188](https://github.com/JohnGAB7/Actu-Basics/issues/188) (copie : `contenus/videos-a-valider.md`, et `mise-en-ligne/videos-a-valider.md` dans la bibliothèque). Rappel à JG au moins tous les deux jours. Toute session qui livre une vidéo l'y ajoute.
-- **État au 17/12, 23 h 30** : Parcours statistique 2 et « Excel, les fondations » validées par JG (approbation de leurs lots) et programmées le 18/12 (liens au registre) ; leurs Shorts restent à valider et à mettre en lot. Avant cela, une seule vidéo validée : Parcours statistique 1 « Décrire une étude » (publiée le 14/12, Shorts publiés à la main par JG du 14 au 17/12). Les 7 leçons Excel du Niveau 1 sont validées et en ligne sur le site Excel ; elles sont reprises dans « Excel, les fondations » et n'ont pas de date YouTube propre. **Toutes les autres lignes du tableau 3 sont des dates proposées pour des vidéos non validées** : aucun lot n'est écrit pour elles.
-- **Dès qu'une case est cochée** : la ligne passe à « validée », un manifeste `publication/lots/<date>-<parcours>-<n°>.yaml` est écrit (modèle `outils/publication/modele-lot.yaml`) et préparé par le flux « Préparer un lot de publication », puis JG l'approuve dans GitHub (DEC-094). TikTok reste manuel (DEC-096) : ses légendes sont dans les fiches de Shorts.
-- **Limite des fichiers sur GitHub** : les rendus des Parcours statistique 2 à 6 expirent le 28/12, probabilités 1 et actuariel 1 le 29/12, actuariel 2 et 3 le 30/12. Le lot doit être préparé avant ; sinon il faut verser les fichiers de la bibliothèque sur une branche (morceaux `.partNNN`).
-- **Après publication** : liens au registre `contenus/registre-publications.yaml`, dossier de la bibliothèque rangé et zippé (DEC-075, 087, 091), ligne passée à « publiée ».
+- **Validation d'office (DEC-101, JG, 18/12)** : toute vidéo bien produite est validée sans attendre JG. Elle entre dans la **file de la section 3 bis** (une vidéo longue par jour, en alternant les parcours ; Excel et anglais sur leurs chaînes). Suivi de la file : [issue #188](https://github.com/JohnGAB7/Actu-Basics/issues/188) (copie : `contenus/videos-a-valider.md`, et `mise-en-ligne/videos-a-valider.md` dans la bibliothèque). Toute session qui livre une vidéo l'y ajoute.
+- **Lots** : le fil « Automatiser la publication » écrit le manifeste `publication/lots/<id>.yaml` et le prépare ; JG approuve chaque lot dans GitHub (DEC-094), annoncé dans son agenda Google la veille à 19 h. TikTok reste manuel (DEC-096).
+- **Limite des fichiers sur GitHub** : les rendus des Parcours statistique 2 à 6 expirent le 28/12, probabilités 1 et actuariel 1 le 29/12, actuariel 2 et 3 le 30/12 : la file les publie avant.
+- **Rangement** : après production, les vidéos qui ne sortent pas tout de suite sont zippées dans la bibliothèque ; après publication, liens au registre `contenus/registre-publications.yaml` et dossier rangé (DEC-075, 087, 091).
+- **Déjà publiées ou programmées** : statistique 1 (14/12) ; statistique 2 et « Excel, les fondations » (18/12).
 
 ## 1. Règles de rythme (DEC-072, complétées par DEC-081)
 
@@ -71,14 +71,14 @@ Comptes connus (capture de JG, 15/12/2026) : YouTube @actu_basics_fr (FR), @actu
 | 19/02 | ven. | Parcours actuariel 7 « Obligations et courbe des taux » (séance A1 s05), FR 17 min 38, EN 18 min 27 | longue | YouTube, Facebook, Actuarial Lab | livrée le 16/12, attend validation JG ; **date proposée** ; fiche et zips : `actu-basics/parcours-actuariel/video-07-obligations-courbe-taux/` |
 | 20 → 23/02 | sam.–mar. | Shorts de la vidéo actuarielle 7 (4), FR 12 h, EN 20 h | Shorts | TikTok (liste « Parcours actuariel »), YT Shorts, Reels | livrés, attendent validation JG |
 
-## 3 bis. Rythme resserré (proposé le 17/12, en attente du choix de JG)
+## 3 bis. File de publication : une vidéo longue par jour (adoptée, DEC-101, 18/12)
 
-JG (17/12, 23 h 39) : « les vidéos doivent être mises aussi rapidement que possible, donc ne pas faire un planning trop espacé ». Proposition (une vidéo longue par jour) ; tant que JG n'a pas choisi, le tableau 3 reste la référence.
+JG (17/12, 23 h 39) : « les vidéos doivent être mises aussi rapidement que possible, donc ne pas faire un planning trop espacé ». JG (18/12, 0 h 10) : toute vidéo bien produite est validée d'office (DEC-101). **Cette file remplace les dates du tableau 3** pour les vidéos qu'elle contient ; le tableau 3 reste pour l'historique et les Shorts déjà datés.
 
-- **Vidéo longue** : une par jour sur @actu_basics_fr (10 h) et @actu_basics_en (16 h), en alternant les parcours ; chaque vidéo garde l'ordre de son parcours. Une vidéo n'entre dans la file qu'une fois validée (issue #188) : si la suivante n'est pas validée la veille, la première validée de la file prend sa place.
+- **Vidéo longue** : une par jour sur @actu_basics_fr (10 h) et @actu_basics_en (16 h), en alternant les parcours ; chaque vidéo garde l'ordre de son parcours. Toute vidéo livrée entre dans la file (validation d'office) ; son lot est préparé par le fil du robot et approuvé par JG dans GitHub (DEC-094).
 - **Excel** : @actu_basics_excel a sa propre file (FR 13 h, EN 18 h), sans contrainte avec les autres chaînes.
 - **Shorts** : deux par jour et par langue, dans l'ordre de publication des vidéos, dès le lendemain de leur vidéo : FR 12 h et 18 h, EN 20 h et minuit (TikTok à la main, DEC-096 ; YouTube Shorts et Reels par le robot).
-- **File proposée** (dates au plus tôt, si validées à temps ; toutes avant l'expiration des rendus du 28 au 30/12) :
+- **File** (toutes avant l'expiration des rendus du 28 au 30/12 ; suivi : issue #188) :
 
 | Date | Chaînes | Vidéo |
 |---|---|---|
