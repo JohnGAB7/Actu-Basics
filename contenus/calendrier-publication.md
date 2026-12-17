@@ -2,7 +2,15 @@
 
 Tenu à jour par toutes les sessions (Claude, ChatGPT) : **DEC-081**. Avant de proposer une date, lire ce fichier ; après toute livraison, y ajouter sa vidéo et l'annoncer sur l'issue #88. La publication reste manuelle, par JG ; aucune vidéo ne part sans sa validation. Heures de Bruxelles.
 
-Dernière mise à jour : 16/12/2026, 7 h 45, vidéos actuarielles 4 à 7 livrées avec leurs Shorts (séances A1 s02 à s05, vendredis 29/01 à 19/02, Shorts du samedi au mardi suivants ; fil « Refaire le Parcours Actuariat en manga »).
+Dernière mise à jour : 17/12/2026, 22 h 15, inventaire DEC-097 (fil « Organiser la publication de toutes les vidéos validées »).
+
+## 0. Plan vivant (DEC-097) : validation, lots, rangement
+
+- **Validation** : la liste des vidéos créées mais pas encore validées, avec une case à cocher par vidéo pour JG, est l'[issue #188](https://github.com/JohnGAB7/Actu-Basics/issues/188) (copie : `contenus/videos-a-valider.md`, et `mise-en-ligne/videos-a-valider.md` dans la bibliothèque). Rappel à JG au moins tous les deux jours. Toute session qui livre une vidéo l'y ajoute.
+- **État au 17/12 au soir** : une seule vidéo validée, Parcours statistique 1 « Décrire une étude » (publiée le 14/12, Shorts publiés à la main par JG du 14 au 17/12). Les 7 leçons Excel du Niveau 1 sont validées et en ligne sur le site Excel ; elles sont reprises dans « Excel, les fondations » et n'ont pas de date YouTube propre. **Toutes les autres lignes du tableau 3 sont des dates proposées pour des vidéos non validées** : aucun lot n'est écrit pour elles.
+- **Dès qu'une case est cochée** : la ligne passe à « validée », un manifeste `publication/lots/<date>-<parcours>-<n°>.yaml` est écrit (modèle `outils/publication/modele-lot.yaml`) et préparé par le flux « Préparer un lot de publication », puis JG l'approuve dans GitHub (DEC-094). TikTok reste manuel (DEC-096) : ses légendes sont dans les fiches de Shorts.
+- **Limite des fichiers sur GitHub** : les rendus des Parcours statistique 2 à 6 expirent le 28/12, probabilités 1 et actuariel 1 le 29/12, actuariel 2 et 3 le 30/12. Le lot doit être préparé avant ; sinon il faut verser les fichiers de la bibliothèque sur une branche (morceaux `.partNNN`).
+- **Après publication** : liens au registre `contenus/registre-publications.yaml`, dossier de la bibliothèque rangé et zippé (DEC-075, 087, 091), ligne passée à « publiée ».
 
 ## 1. Règles de rythme (DEC-072, complétées par DEC-081)
 
@@ -33,7 +41,7 @@ Comptes connus (capture de JG, 15/12/2026) : YouTube @actu_basics_fr (FR), @actu
 |---|---|---|---|---|---|
 | 14/12/2026 | lun. | Parcours statistique 1 « Décrire une étude » | longue | YouTube FR + EN | **publiée** (FR et EN, liens dans le registre) |
 | 14 → 17/12 | lun.–jeu. | Shorts de la vidéo 1 (4), dans l'ordre 1, 2, 3, 4 (JG a commencé le lundi 14/12, avant l'entrée en vigueur du rythme) : Short 2 le 15/12, 3 le 16/12, 4 le 17/12 à 18 h (FR) et minuit (EN) | Shorts | TikTok, YT Shorts, Reels | en cours de publication par JG (liens à recevoir) |
-| 20/12 | dim. | Parcours statistique 2 « D'où viennent les données : sources, échantillons et biais de sélection » | longue | YouTube, Facebook | livrée, attend validation JG |
+| 20/12 | dim. | Parcours statistique 2 « D'où viennent les données : sources, échantillons et biais de sélection » | longue | YouTube, Facebook | livrée, attend validation JG (issue #188, **à valider d'ici le 18/12** pour tenir la date) |
 | 22 → 25/12 | mar.–ven. | Shorts de la vidéo 2 (4) | Shorts | TikTok, YT Shorts, Reels | livrés (deux jeux : JG choisit) |
 | **23/12** | **mer.** | **Excel, les fondations (cours complet du Niveau 1)**, FR 21 min 53, EN 18 min 35 | longue | YouTube, Facebook, LinkedIn | livrée, attend validation JG ; **date proposée** (le 16/12 reste possible si JG valide ce soir) |
 | 26/12 → 30/01 | sam. et lun. | 11 Shorts Excel (7 leçons puis 4 exercices) : 26, 28/12, 02, 04, 09, 11, 16, 18, 23, 25, 30/01 | Shorts | TikTok, YT Shorts, Reels | livrés |
@@ -82,3 +90,4 @@ Comptes connus (capture de JG, 15/12/2026) : YouTube @actu_basics_fr (FR), @actu
 - Excel : `actu-basics-excel/niveau-1-cours-complet/fiche-mise-en-ligne.md` et `shorts/shorts-fr.md`, `shorts-en.md`.
 - Facebook : `actu-basics/facebook/kit-page-facebook.md`.
 - Liens après publication : `contenus/registre-publications.yaml`.
+- **Harmonisation à faire à la validation** (DEC-091, relevé du 17/12) : les dossiers du Parcours actuariel (vidéos 1 à 7) et du Parcours probabilités (vidéo 1) ont leurs Shorts en `shorts-<parcours>-NN-fr.zip` à la racine du dossier, sans liste `.md` à côté ; la règle veut `shorts/shorts-fr.zip`, `shorts/shorts-en.zip`, `shorts/shorts-fr.md`, `shorts/shorts-en.md`. Les dossiers du Parcours statistique 2 à 6 sont dans la bibliothèque du fil « Concevoir les leçons », pas dans celle du projet : à rapatrier ou à verser sur une branche avant de préparer leurs lots.
