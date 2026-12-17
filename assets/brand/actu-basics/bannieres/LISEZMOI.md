@@ -13,6 +13,7 @@ Refaites le 17/12/2026 à partir des maquettes de JG (DEC-092), aux couleurs du 
 | Réseau | Fichier | Taille | Origine |
 |---|---|---|---|
 | Facebook (page française) | `couverture-facebook-actu-basics-fr-1640x624.png` | 1640 × 624 | Même outil et même style que YouTube ; Excel et les trois parcours. Contenu dans la partie centrale (environ 1110 px de large), visible aussi sur téléphone. |
+| Facebook (page Excel) | `couverture-facebook-actu-basics-excel-1640x624.png` | 1640 × 624 | Même style, reprend la bannière YouTube Excel (accroche et quatre piliers en anglais). |
 | TikTok français | `banniere-tiktok-actu-basics-fr.png` | 2172 × 724 | Fournie par JG le 17/12, utilisée telle quelle. |
 | TikTok anglais | `banniere-tiktok-actu-basics-en.png` | 2172 × 724 | Fournie par JG le 17/12, utilisée telle quelle. |
 | Instagram | aucune | — | Pas de bannière : photo de profil = logo sombre officiel (`../logo-dark.png`, `../logo-dark-en.png`). |

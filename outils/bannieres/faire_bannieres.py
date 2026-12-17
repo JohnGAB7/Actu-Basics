@@ -405,6 +405,34 @@ def couverture_facebook():
     return im.crop((ox, oy, ox + 1640, oy + 624))
 
 
+def couverture_facebook_excel():
+    """Couverture de la page Facebook Excel : 1640 x 624, même zone utile que couverture_facebook()."""
+    global SUR
+    ox, oy = (W - 1640) // 2, (H - 624) // 2
+    ancien = SUR
+    SUR = (ox + 262, oy + 40, ox + 1378, oy + 546)
+    try:
+        im, x0 = base(None, avec_logo=False)
+        x1 = SUR[2] - 6
+        xi = x0 + 150
+        for k, fn in enumerate((i_barres, i_tableur)):
+            im = coller(im, icone(fn, 58), (xi + k * 124, SUR[1] + 18))
+            im = separateur(im, xi + k * 124 + 90, SUR[1] + 26, SUR[1] + 70)
+        im = texte(im, (xi + 2 * 124 + 6, SUR[1] + 48), "Σ", police("bold", 66), CREME, "lm")
+        im, wt = titre(im, x0, SUR[1] + 190, 80)
+        im, pw, ph = pastille(im, (x0 + 4, SUR[1] + 208), "Excel", 44)
+        t = "Learn Excel. Understand data. Work smarter."
+        im = texte(im, (x0 + 4, SUR[1] + 208 + ph + 14), t, ajuste("bolditalic", 34, t, x1 - x0), CREME)
+        im = soulignement(im, x0 + 10, x0 + 520, SUR[1] + 208 + ph + 64)
+        im = piliers(im, x0 - 20, x1 + 10, SUR[1] + 372, [(i_calculette, ["Essential", "Functions"]),
+                                                          (i_barres, ["Data", "Analysis"]),
+                                                          (i_code, ["Automation", "(VBA)"]),
+                                                          (i_bouclier, ["Actuarial", "Applications"])], 40, 22)
+    finally:
+        SUR = ancien
+    return im.crop((ox, oy, ox + 1640, oy + 624))
+
+
 def banniere_excel():
     im, x0 = base("logo-dark-en.png")
     x1 = SUR[2] - 10
@@ -439,7 +467,9 @@ def main():
     }
     couverture_facebook().convert("RGB").save(sortie / "couverture-facebook-actu-basics-fr-1640x624.png",
                                               optimize=True)
-    print("écrit couverture Facebook")
+    couverture_facebook_excel().convert("RGB").save(sortie / "couverture-facebook-actu-basics-excel-1640x624.png",
+                                                    optimize=True)
+    print("écrit couvertures Facebook")
     for nom, im in bannieres.items():
         im = im.convert("RGB")
         im.save(sortie / f"{nom}-youtube-2560x1440.png", optimize=True)
