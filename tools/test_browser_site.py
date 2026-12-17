@@ -8,6 +8,7 @@ la navigation clavier. Produit des captures desktop/mobile dans browser-artifact
 from __future__ import annotations
 
 import os
+import re
 import subprocess
 import sys
 import time
@@ -35,6 +36,15 @@ PAGES = [
 ]
 
 
+
+# Les lecteurs YouTube intégrés (vidéo programmée, compte à rebours) gardent le réseau
+# actif et lèvent leurs propres erreurs JavaScript : on les coupe, le test porte sur le site.
+_YOUTUBE = re.compile(r"^https?://([^/]*\.)?(youtube(-nocookie)?\.com|ytimg\.com|googlevideo\.com)/")
+
+
+def _couper_youtube(page) -> None:
+    page.route(_YOUTUBE, lambda route: route.abort())
+
 def wait_for_server(process: subprocess.Popen) -> None:
     for _ in range(80):
         if process.poll() is not None:
@@ -54,6 +64,7 @@ def check(condition: bool, message: str) -> None:
 
 def check_page(browser, browser_name: str, path: str, slug: str, width: int, height: int) -> None:
     page = browser.new_page(viewport={"width": width, "height": height}, device_scale_factor=1)
+    _couper_youtube(page)
     page_errors: list[str] = []
     page.on("pageerror", lambda error: page_errors.append(str(error)))
     response = page.goto(BASE + path, wait_until="networkidle")
@@ -80,6 +91,7 @@ def check_page(browser, browser_name: str, path: str, slug: str, width: int, hei
 
 def check_keyboard_and_mobile_menu(browser, browser_name: str, home_path: str, lang: str) -> None:
     page = browser.new_page(viewport={"width": 390, "height": 844})
+    _couper_youtube(page)
     page.goto(BASE + home_path, wait_until="networkidle")
 
     # Le premier arrêt clavier doit être le lien d'évitement.
@@ -119,6 +131,7 @@ def check_keyboard_and_mobile_menu(browser, browser_name: str, home_path: str, l
 
 def check_library_search(browser, browser_name: str, path: str, lang: str) -> None:
     page = browser.new_page(viewport={"width": 1280, "height": 900})
+    _couper_youtube(page)
     page.goto(BASE + path, wait_until="networkidle")
     search = page.locator("[data-search]")
     check(search.count() == 1, f"{browser_name} {lang}: champ de recherche absent")
@@ -139,6 +152,7 @@ def check_library_search(browser, browser_name: str, path: str, lang: str) -> No
 
 def check_chart_lesson(browser, browser_name: str, path: str, lang: str) -> None:
     page = browser.new_page(viewport={"width": 390, "height": 844})
+    _couper_youtube(page)
     response = page.goto(BASE + path, wait_until="networkidle")
     check(response is not None and response.status == 200,
           f"{browser_name} {lang}: leçon graphique inaccessible")
