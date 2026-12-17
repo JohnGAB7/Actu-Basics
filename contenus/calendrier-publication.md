@@ -98,7 +98,19 @@ JG (17/12, 23 h 39) : « les vidéos doivent être mises aussi rapidement que po
 
 Shorts en attente (environ 65 par langue : statistique 2 à 6, Excel, probabilités 1, actuariel 1 à 7) : à deux par jour, environ un mois, du 19/12 à la fin janvier.
 
-- **Excel (JG, 18/12, 0 h 18)** : publication Excel **en pause** jusqu'aux prochaines vidéos ; les 11 Shorts d'« Excel, les fondations » attendent aussi. **Production à planifier : Niveau 2 « Formules essentielles »** (feuille de route du dépôt Excel : opérateurs et priorité des calculs ; SOMME, MOYENNE, MIN, MAX ; NB, NBVAL ; SI, ET, OU ; références absolues et recopie ; gestion des erreurs courantes ; projet de niveau). Format : celui d'« Excel, les fondations » (DEC-077 à 080), vidéo longue du niveau sur @actu_basics_excel (FR 13 h, EN 18 h) et un Short par leçon. Un fil de production dédié est demandé ; il inscrit ses dates ici dès qu'il les connaît.
+- **Excel (JG, 18/12, 0 h 18)** : publication Excel **en pause** jusqu'aux prochaines vidéos ; les 11 Shorts d'« Excel, les fondations » attendent aussi. **Production à planifier : Niveau 2 « Formules essentielles »** (feuille de route du dépôt Excel : opérateurs et priorité des calculs ; SOMME, MOYENNE, MIN, MAX ; NB, NBVAL ; SI, ET, OU ; références absolues et recopie ; gestion des erreurs courantes ; projet de niveau). Format : celui d'« Excel, les fondations » (DEC-077 à 080), vidéo longue du niveau sur @actu_basics_excel (FR 13 h, EN 18 h) et un Short par leçon. Fil de production : « Produire les vidéos Excel Niveau 2 » (branche `claude/project-thread-fqqggy` des deux dépôts).
+
+  **Planning de production du Niveau 2 « Formules essentielles »** (fil « Produire les vidéos Excel Niveau 2 », 18/12) :
+
+  | Étape | Date visée | Contenu |
+  |---|---|---|
+  | Écriture | ven. 18/12 → sam. 19/12 | 6 leçons au format étudiant (définition, formule, exemples résolus, erreurs fréquentes), exercices gradués jusqu'au type examen, projet de niveau « Suivi des ventes » ; chaque nombre recalculé par un vérificateur ; textes FR et EN ; ouverture, cartes de chapitre, résumé, appel à l'action, suite (Niveau 3) |
+  | Rendu | sam. 19/12 → dim. 20/12 | GitHub Actions (dépôt Excel) : voix FR Qwen3, EN Chatterbox, clip d'ouverture du bureau (DEC-078), cartes de chapitre (DEC-080), -14 LUFS |
+  | Livraison | lun. 21/12 | Vidéo longue FR et EN, sous-titres, miniatures, fiche-résumé, fiche de mise en ligne ; un Short par leçon (6) et par exercice type examen, zips par langue (DEC-091) ; bibliothèque `actu-basics-excel/niveau-2-formules-essentielles/` ; validée d'office si bien produite (DEC-101) |
+  | **Publication proposée** | **mar. 22/12** (« Go du robot » dans l'agenda de JG lun. 21/12, 19 h 30) | **« Excel, les formules essentielles (Niveau 2) »** sur @actu_basics_excel, FR 13 h, EN 18 h, playlists « Niveau 2 — Formules essentielles » / « Level 2 — Essential formulas » (lot à préparer par le fil du robot, approuvé par JG) |
+  | Shorts Excel | dès mer. 23/12 | reprise des Shorts Excel : un par jour et par langue (FR 15 h, EN 22 h : heures libres du compte TikTok commun, accord du fil « Organiser la publication » le 18/12) ; d'abord les 11 d'« Excel, les fondations », puis ceux du Niveau 2 |
+
+  Si une étape glisse, ce fil décale les dates ici et le signale sur #88.
 
 - **Anglais** (@JGsLearningEnglish, compte `youtube_anglais`, dépôt `jg-s-learning-english`) : une vidéo par jour à **18 h** ; JG veut finir A1 avant A2. File : sam. 19/12 A1 leçon 3 « Numbers 0 to 20 » (run 50184119685) ; dim. 20/12 A1 leçon 4 « To be: negatives and questions » (run 50183987794) ; lun. 21/12 A1 leçon 5 « Have got » (run 50184104981) ; puis A1 leçons 6 à 8 (rendues le 14/12, textes à écrire), puis A2 041 à 045. Lots : fil « Automatiser la publication » ; go de JG la veille à 19 h 30 dans son agenda. Les anciennes vidéos d'anglais ont été supprimées le 18/12 (« on repart de zéro »).
 
