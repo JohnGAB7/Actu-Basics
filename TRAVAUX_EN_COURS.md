@@ -32,6 +32,7 @@ Dernière mise à jour : 12/12/2026.
 | A2.04 : garder la vidéo de mutualisation | Claude | `claude/a2-04-ancienne-video` | #74 | 2 fiches A2 | En attente depuis le 07/12. |
 | Épisode manga « Pourcentages, graphiques et hasard » (5 nouveaux types de page manga : graphique, simulation, surface, sommaire et chapitres, chiffre réel) | Claude (fil « état des lieux ») | `claude/project-thread-dtki8m` (repartie de `main` après #87) | à ouvrir | `production/lmec/manga/`, nouvelle fiche manga | Storyboard soumis à JG le 12/12 ; attend sa validation et deux images ChatGPT. |
 | Robot de publication automatique (DEC-094) : YouTube, Facebook, Instagram, TikTok, lots validés par JG | Claude (fil « Automatiser la publication de tous les parcours ») | `claude/project-thread-ewyrj3` | #88 | `.github/workflows/publication*.yml`, `outils/publication/`, `publication/`, `docs/technique/publication-automatique.md` | **17/12** : décision consignée ; robot en construction. Rien n'est publié sans lot validé par JG. |
+| Pilotage « entreprise » (DEC-099, DEC-100) : rapport PDF hebdomadaire d'avancement envoyé à JG par e-mail, proposition d'organisation du projet en entreprise (JG = CEO) | Claude (fil « Structurer le pilotage du projet pour le CEO ») | `claude/project-thread-wrsvfr` | #88 | `docs/pilotage/` | **17/12** : règles consignées ; premier rapport et proposition d'organisation en cours. Rien n'est restructuré avant validation de JG. |
 
 ## À réserver (non commencé)
 
