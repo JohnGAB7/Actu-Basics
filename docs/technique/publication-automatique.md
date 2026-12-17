@@ -92,7 +92,9 @@ Aucun mot de passe n'est donné à Claude. Les jetons se collent dans GitHub, da
    Pareil pour l'anglais (`META_INSTAGRAM_EN_ID`, `META_INSTAGRAM_EN_TOKEN`) et la page Excel
    (`META_FACEBOOK_EXCEL_ID`, `META_FACEBOOK_EXCEL_TOKEN`).
 
-### 3.4 TikTok (plus tard, avec l'audit)
+### 3.4 TikTok (manuel, DEC-096)
+Décision de JG (17/12/2026, DEC-096) : TikTok reste publié à la main. Ce qui suit ne sert que si JG change d'avis.
+
 Sans audit, TikTok n'accepte que des publications privées sur un compte privé : inutile pour nous.
 Quand le compte Actu-Basics existe (DEC-083), Claude prépare sur le site les pages exigées
 (conditions d'utilisation, confidentialité) et la page de connexion ; JG crée l'app sur
