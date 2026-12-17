@@ -74,6 +74,15 @@ class YouTube:
         r.raise_for_status()
         return r.json()
 
+    def chaine(self) -> str:
+        """Nom et adresse de la chaîne liée au jeton (contrôle, ne modifie rien)."""
+        r = self.s.get(f"{API}/channels", params={"part": "snippet", "mine": "true"}, headers=self._h(), timeout=60)
+        r.raise_for_status()
+        items = r.json().get("items", [])
+        if not items:
+            return "aucune chaîne liée à ce jeton"
+        return ", ".join(f"{i['snippet']['title']} ({i['snippet'].get('customUrl', i['id'])})" for i in items)
+
     def miniature(self, video_id: str, image: str) -> None:
         type_mime = "image/png" if image.lower().endswith(".png") else "image/jpeg"
         with open(image, "rb") as f:

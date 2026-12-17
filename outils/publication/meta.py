@@ -35,6 +35,15 @@ def _verifier(r: requests.Response) -> dict:
     return d
 
 
+def nom_compte(compte: str, session=None) -> str:
+    """Nom du compte (page ou Instagram) lié aux identifiants (contrôle, ne modifie rien)."""
+    ident, jeton = _ids(compte)
+    s = session or requests.Session()
+    champs = "username,name" if compte.startswith("instagram") else "name"
+    d = _verifier(s.get(f"{GRAPH}/{ident}", params={"fields": champs, "access_token": jeton}, timeout=60))
+    return d.get("username") or d.get("name") or ident
+
+
 class Facebook:
     def __init__(self, compte: str, session=None):
         self.page, self.jeton = _ids(compte)

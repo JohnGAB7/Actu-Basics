@@ -16,6 +16,10 @@ on:
       lot:
         description: "Limiter à un lot (facultatif)"
         required: false
+      verifier:
+        description: "Seulement vérifier les accès (quelle chaîne ou page derrière chaque jeton), sans rien publier"
+        type: boolean
+        default: false
 
 permissions:
   contents: write  # lire les lots et écrire leur état (etat.json)
@@ -60,5 +64,10 @@ jobs:
           TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
           TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
           TIKTOK_REFRESH_TOKEN: ${{ secrets.TIKTOK_REFRESH_TOKEN }}
+          VERIFIER: ${{ github.event_name == 'workflow_dispatch' && inputs.verifier }}
         run: |
-          python -m outils.publication.robot publier $ESSAI ${LOT:+--lot "$LOT"}
+          if [ "$VERIFIER" = "true" ]; then
+            python -m outils.publication.robot verifier
+          else
+            python -m outils.publication.robot publier $ESSAI ${LOT:+--lot "$LOT"}
+          fi
