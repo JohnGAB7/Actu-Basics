@@ -1,0 +1,216 @@
+"""Robot de publication ACTU-BASICS (DEC-094).
+
+  python -m outils.publication.robot resume --lot <id> [--empreinte <sha>]
+      Contrôle le lot (fichiers et empreinte) et écrit le tableau que JG approuve.
+  python -m outils.publication.robot publier [--essai] [--lot <id>]
+      Pour chaque lot approuvé par JG : programme ou publie ce qui est dû, et note l'état.
+  python -m outils.publication.robot empreinte <lot.yaml>
+      Empreinte d'un manifeste local.
+
+Rien n'est publié sans approbation de JG pour l'empreinte exacte du lot.
+"""
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import os
+import sys
+import tempfile
+import traceback
+
+from . import lot as L
+from . import tiktok as tk
+from . import youtube as yt
+from .github import GitHub, depuis_environnement
+from .meta import Facebook, Instagram
+
+ESSAIS_MAX = 3  # au-delà, l'erreur attend JG ou Claude (statut « erreur » visible dans etat.json)
+NOMS = {"youtube": "YouTube", "facebook": "Facebook (vidéo)", "facebook_reel": "Facebook (Reel)",
+        "instagram": "Instagram (Reel)", "tiktok": "TikTok"}
+
+
+def ecrire_resume(texte: str) -> None:
+    print(texte)
+    chemin = os.environ.get("GITHUB_STEP_SUMMARY")
+    if chemin:
+        with open(chemin, "a", encoding="utf-8") as f:
+            f.write(texte + "\n")
+
+
+def tableau(lot: L.Lot, etat: dict | None = None) -> str:
+    lignes = ["| Quand (Bruxelles) | Plateforme | Compte | Titre ou légende | État |", "|---|---|---|---|---|"]
+    for p in lot.publications:
+        titre = (p.donnees.get("titre") or p.donnees.get("legende") or p.donnees.get("description", ""))
+        titre = titre.splitlines()[0][:80].replace("|", "/")
+        e = (etat or {}).get(p.id, {}).get("statut", "à venir")
+        lignes.append(f"| {L.heure_locale(p.quand)} | {NOMS[p.plateforme]} | {p.compte} | {titre} | {e} |")
+    return "\n".join(lignes)
+
+
+def charger_lot(gh: GitHub, version: dict) -> L.Lot:
+    actif = gh.actif(version, "lot.yaml")
+    if not actif:
+        raise L.LotInvalide(f"{version['name']} : pas de lot.yaml")
+    return L.charger(gh.lire_actif(actif).decode("utf-8"))
+
+
+def verifier_fichier(gh: GitHub, version: dict, lot: L.Lot, nom: str, dossier: str) -> str:
+    actif = gh.actif(version, nom)
+    if not actif:
+        raise L.LotInvalide(f"fichier {nom} absent de la version {version['name']}")
+    chemin = os.path.join(dossier, nom)
+    if not os.path.exists(chemin):
+        gh.telecharger(actif, chemin)
+    if L.sha256_fichier(chemin) != lot.fichiers[nom]["sha256"]:
+        raise L.LotInvalide(f"fichier {nom} : contenu différent de celui du lot approuvé")
+    return chemin
+
+
+def cmd_resume(gh: GitHub, lot_id: str, attendue: str | None) -> int:
+    version = gh.lot(lot_id)
+    lot = charger_lot(gh, version)
+    empreinte = lot.empreinte()
+    with tempfile.TemporaryDirectory() as d:
+        for nom in lot.fichiers:
+            verifier_fichier(gh, version, lot, nom, d)
+            os.remove(os.path.join(d, nom))
+    ecrire_resume(f"## Lot « {lot.id} »\n\n{lot.brut.get('description', '')}\n\n"
+                  f"Empreinte : `{empreinte}`\n\n{len(lot.fichiers)} fichiers contrôlés.\n\n{tableau(lot)}\n\n"
+                  "En approuvant l'étape « Approbation de JG », JG autorise le robot à publier "
+                  "exactement ces publications, à ces heures, avec ces fichiers.")
+    if attendue and attendue != empreinte:
+        ecrire_resume(f"**Empreinte différente de celle annoncée** (`{attendue}`) : ne pas approuver.")
+        return 1
+    return 0
+
+
+def fabriques():
+    return {
+        "youtube": yt.YouTube, "facebook": Facebook, "facebook_reel": Facebook,
+        "instagram": Instagram, "tiktok": tk.TikTok,
+    }
+
+
+def executer(p: L.Publication, que_faire: str, chemins: dict, fab) -> dict:
+    d = p.donnees
+    video = chemins[d["video"]]
+    if p.plateforme == "youtube":
+        client = fab["youtube"](p.compte)
+        publier_a = p.quand.strftime("%Y-%m-%dT%H:%M:%SZ") if que_faire == "programmer" else None
+        res = client.envoyer(d, video, publier_a)
+        vid = res["id"]
+        notes = []
+        for etape, faire in (
+            ("miniature", lambda: d.get("miniature") and client.miniature(vid, chemins[d["miniature"]])),
+            ("sous-titres", lambda: d.get("sous_titres") and client.sous_titres(
+                vid, chemins[d["sous_titres"]["fichier"]], d["sous_titres"].get("langue", d.get("langue", "fr")),
+                d["sous_titres"].get("nom", ""))),
+            ("playlist", lambda: d.get("playlist") and client.ajouter_playlist(vid, d["playlist"])),
+        ):
+            try:
+                faire()
+            except Exception as e:  # la vidéo est envoyée : on note et on continue
+                notes.append(f"{etape} : {e}")
+        return {"id": vid, "url": f"https://youtu.be/{vid}", "notes": notes}
+    if p.plateforme in ("facebook", "facebook_reel"):
+        client = fab[p.plateforme](p.compte)
+        quand = int(p.quand.timestamp()) if que_faire == "programmer" else None
+        return (client.video if p.plateforme == "facebook" else client.reel)(d, video, quand)
+    if p.plateforme == "instagram":
+        return fab["instagram"](p.compte).reel(d, video)
+    if p.plateforme == "tiktok":
+        return fab["tiktok"](p.compte).publier(d, video)
+    raise ValueError(p.plateforme)
+
+
+def bloque(p: L.Publication) -> str | None:
+    if p.plateforme == "youtube" and not yt.audite():
+        return "audit YouTube pas encore passé (YOUTUBE_AUDITE) : à publier à la main"
+    if p.plateforme == "tiktok" and not tk.audite():
+        return "audit TikTok pas encore passé (TIKTOK_AUDITE) : à publier à la main"
+    return None
+
+
+def traiter_lot(gh: GitHub, version: dict, maintenant: dt.datetime, essai: bool, fab=None) -> list[str]:
+    fab = fab or fabriques()
+    lot = charger_lot(gh, version)
+    empreinte = lot.empreinte()
+    approbation = gh.approbation(lot.id, empreinte)
+    if not approbation:
+        return [f"Lot {lot.id} : pas approuvé par JG pour l'empreinte {empreinte[:12]}…, rien n'est fait."]
+    etat = gh.lire_etat(version)
+    journal = []
+    with tempfile.TemporaryDirectory() as dossier:
+        for p in lot.publications:
+            deja = etat.get(p.id, {})
+            if deja.get("statut") in ("programmee", "publiee", "manquee", "a_la_main"):
+                continue
+            if deja.get("statut") == "erreur" and deja.get("essais", 0) >= ESSAIS_MAX:
+                continue
+            que_faire = L.action(p, maintenant)
+            if que_faire == "attendre":
+                continue
+            raison = bloque(p)
+            if que_faire == "manquee" or raison:
+                statut = "manquee" if que_faire == "manquee" else "a_la_main"
+                etat[p.id] = {"statut": statut, "le": maintenant.isoformat(),
+                              "note": raison or "heure dépassée de plus de 2 h : à voir avec JG"}
+                journal.append(f"{p.id} : {etat[p.id]['note']}")
+                if not essai:
+                    gh.ecrire_etat(version, etat)
+                continue
+            if essai:
+                journal.append(f"[essai] {p.id} : {que_faire} sur {NOMS[p.plateforme]} ({p.compte}) "
+                               f"pour {L.heure_locale(p.quand)}")
+                continue
+            try:
+                chemins = {n: verifier_fichier(gh, version, lot, n, dossier) for n in p.fichiers()}
+                res = executer(p, que_faire, chemins, fab)
+                etat[p.id] = {"statut": "programmee" if que_faire == "programmer" else "publiee",
+                              "le": maintenant.isoformat(), "approbation": approbation, **res}
+                journal.append(f"{p.id} : {etat[p.id]['statut']} {res.get('url', '')}")
+            except Exception as e:
+                essais = etat.get(p.id, {}).get("essais", 0) + 1
+                etat[p.id] = {"statut": "erreur", "essais": essais, "le": maintenant.isoformat(),
+                              "erreur": str(e)[:500]}
+                journal.append(f"{p.id} : ERREUR ({e})")
+                traceback.print_exc()
+            gh.ecrire_etat(version, etat)  # après chaque publication, pour ne jamais publier deux fois
+    return journal or [f"Lot {lot.id} : rien à faire maintenant."]
+
+
+def cmd_publier(gh: GitHub, essai: bool, lot_id: str | None, maintenant=None) -> int:
+    maintenant = maintenant or dt.datetime.now(dt.timezone.utc)
+    erreurs = 0
+    for version in gh.lots():
+        if lot_id and version["name"] != f"lot-{lot_id}":
+            continue
+        try:
+            journal = traiter_lot(gh, version, maintenant, essai)
+        except Exception as e:
+            journal = [f"{version['name']} : ERREUR ({e})"]
+            traceback.print_exc()
+        erreurs += sum("ERREUR" in j for j in journal)
+        ecrire_resume(f"### {version['name']}\n" + "\n".join(f"- {j}" for j in journal))
+    return 1 if erreurs else 0
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(prog="robot")
+    sp = ap.add_subparsers(dest="cmd", required=True)
+    r = sp.add_parser("resume"); r.add_argument("--lot", required=True); r.add_argument("--empreinte")
+    p = sp.add_parser("publier"); p.add_argument("--essai", action="store_true"); p.add_argument("--lot")
+    e = sp.add_parser("empreinte"); e.add_argument("fichier")
+    a = ap.parse_args(argv)
+    if a.cmd == "empreinte":
+        with open(a.fichier, encoding="utf-8") as f:
+            print(L.charger(f.read()).empreinte())
+        return 0
+    gh = depuis_environnement()
+    if a.cmd == "resume":
+        return cmd_resume(gh, a.lot, a.empreinte)
+    return cmd_publier(gh, a.essai, a.lot)
+
+
+if __name__ == "__main__":
+    sys.exit(main())
