@@ -33,7 +33,12 @@ class YouTube:
                 "client_secret": os.environ["YOUTUBE_CLIENT_SECRET"],
                 "refresh_token": os.environ[f"{prefixe}_REFRESH_TOKEN"],
                 "grant_type": "refresh_token"}, timeout=60)
-            r.raise_for_status()
+            if r.status_code >= 400:  # message de Google (error, error_description) : jamais de jeton dedans
+                try:
+                    detail = r.json()
+                except ValueError:
+                    detail = r.status_code
+                raise RuntimeError(f"jeton refusé par Google : {detail}")
             self._jeton = r.json()["access_token"]
         return self._jeton
 
