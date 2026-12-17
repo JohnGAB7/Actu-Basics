@@ -112,7 +112,7 @@ def check_keyboard_and_mobile_menu(browser, browser_name: str, home_path: str, l
     toggle.click()
     nav.locator("a").first.click()
     check(not nav.is_visible(), f"{browser_name} {lang}: le menu reste ouvert après navigation")
-    check("/parcours/" in page.url if lang == "fr" else "/en/paths/" in page.url,
+    check("/programme/" in page.url if lang == "fr" else "/en/programme/" in page.url,
           f"{browser_name} {lang}: le premier lien du menu mène à une mauvaise destination ({page.url})")
     page.close()
 
