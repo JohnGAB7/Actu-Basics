@@ -116,3 +116,5 @@ Validation d'office (DEC-101, JG, 18/12/2026) : toute vidéo bien produite est v
 Pages Facebook et Instagram (DEC-105, JG, 18/12/2026) : par les jetons du robot, les agents lisent statistiques, commentaires et messages privés des 5 pages (portée éducative) ; ils préviennent JG et proposent des réponses, jamais envoyées sans sa validation.
 
 Rythme sur Meta (DEC-106, 18/12/2026) : pas de publication en cascade ; au plus une vidéo tous les deux jours par page Facebook ou compte Instagram, heures décalées de YouTube, démarrage progressif. TikTok passe au robot dès l'examen de l'application (DEC-107), même prudence.
+
+Facebook au quotidien (DEC-109, JG, 18/12/2026, remplace le rythme de DEC-106 pour Facebook) : chaque vidéo longue de la file passe sur sa page Facebook le jour de sa sortie YouTube, avec une légende courte (une ou deux phrases, lien YouTube, trois mots-clés) ; pages FR et EN au même niveau chaque soir ; Instagram reste prudent.
