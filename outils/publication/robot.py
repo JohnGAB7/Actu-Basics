@@ -91,6 +91,7 @@ def fabriques():
     }
 
 
+ECART_COMPLEMENTS = dt.timedelta(minutes=90)  # le quota YouTube revient à 9 h (Bruxelles)
 ETAPES_YOUTUBE = ("miniature", "sous-titres", "playlist")
 
 
@@ -159,14 +160,18 @@ def traiter_lot(gh: GitHub, version: dict, maintenant: dt.datetime, essai: bool,
         for p in lot.publications:
             deja = etat.get(p.id, {})
             ratees = etapes_ratees(deja.get("notes")) if p.plateforme == "youtube" else []
-            if deja.get("statut") in ("programmee", "publiee") and ratees and not essai \
+            dernier = deja.get("dernier_complement")
+            espace = not dernier or maintenant - dt.datetime.fromisoformat(dernier) >= ECART_COMPLEMENTS
+            if deja.get("statut") in ("programmee", "publiee") and ratees and not essai and espace \
                     and deja.get("essais_complements", 0) < 20:
                 try:  # refaire miniature, sous-titres ou playlist ratés (quota du jour épuisé, etc.)
-                    chemins = {n: verifier_fichier(gh, version, lot, n, dossier) for n in p.fichiers()}
+                    chemins = {n: verifier_fichier(gh, version, lot, n, dossier)
+                               for n in p.fichiers() if n != p.donnees.get("video")}
                     notes = completer_youtube(fab["youtube"](p.compte), p.donnees, deja["id"], chemins, ratees)
                 except Exception as e:
                     notes = deja.get("notes", []) + [f"complements : {e}"]
-                deja.update(notes=notes, essais_complements=deja.get("essais_complements", 0) + 1)
+                deja.update(notes=notes, essais_complements=deja.get("essais_complements", 0) + 1,
+                            dernier_complement=maintenant.isoformat())
                 etat[p.id] = deja
                 journal.append(f"{p.id} : compléments refaits ({', '.join(ratees)}), "
                                f"{'tout est en place' if not etapes_ratees(notes) else 'encore à refaire : ' + ', '.join(etapes_ratees(notes))}")
