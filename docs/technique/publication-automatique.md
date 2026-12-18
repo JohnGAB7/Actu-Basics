@@ -94,6 +94,16 @@ Aucun mot de passe n'est donné à Claude. Les jetons se collent dans GitHub, da
    variable `META_INSTAGRAM_FR_ID` ; secret `META_INSTAGRAM_FR_TOKEN` = le jeton de cette même page.
    Pareil pour l'anglais (`META_INSTAGRAM_EN_ID`, `META_INSTAGRAM_EN_TOKEN`) et la page Excel
    (`META_FACEBOOK_EXCEL_ID`, `META_FACEBOOK_EXCEL_TOKEN`).
+7. Noms des comptes (18/12/2026, une page Facebook par compte Instagram) :
+
+   | Page Facebook | Instagram | Variables (ID) et secrets (TOKEN) |
+   |---|---|---|
+   | Actu-Basics FR | actu.basics.fr | `META_FACEBOOK_ACTU_BASICS_*`, `META_INSTAGRAM_FR_*` |
+   | Actu-Basics EN | actu.basics.en | `META_FACEBOOK_ACTU_BASICS_EN_*`, `META_INSTAGRAM_EN_*` |
+   | Actu-Basics Excel | actu_basics | `META_FACEBOOK_EXCEL_*`, `META_INSTAGRAM_EXCEL_*` |
+   | JG's Learning English | jgsenglish | `META_FACEBOOK_ANGLAIS_*`, `META_INSTAGRAM_ANGLAIS_*` |
+
+   Dans un lot : `compte: facebook_actu_basics_en`, `instagram_anglais`, etc.
 
 ### 3.4 TikTok (manuel, DEC-096)
 Décision de JG (17/12/2026, DEC-096) : TikTok est publié à la main pour l'instant ; il sera branché sur le robot plus tard, quand JG le demandera, en suivant les étapes ci-dessous.
