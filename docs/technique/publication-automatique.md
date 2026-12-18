@@ -18,6 +18,9 @@ Il ne publie **que ce que JG a approuvé lui-même**.
 3. **JG approuve** : GitHub lui envoie un courriel « Review pending » ; il ouvre le passage, lit le
    tableau, puis « Review deployments » → coche `validation-jg` → **Approve and deploy**
    (possible depuis l'application mobile GitHub). Sans ce clic, rien ne part.
+   **Depuis DEC-103 (JG, 18/12/2026)**, le relecteur obligatoire de `validation-jg` est retiré :
+   un passage de validation réussi (contrôle du lot au vert) suffit, sans clic. Si JG recoche
+   « Required reviewers », son clic redevient nécessaire (le robot exige alors l'approbation de son compte).
 4. **Le robot** (flux « Robot de publication », toutes les 15 minutes) :
    - YouTube et Facebook : envoie la vidéo dès l'approbation, en privé avec la date de sortie
      (la plateforme publie elle-même à l'heure) ;
