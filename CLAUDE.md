@@ -85,7 +85,7 @@ Vidéos sur les sites (DEC-098, JG, 17/12/2026) : les sites n'intègrent que les
 
 Consignes valables pour tous (DEC-099, JG, 17/12/2026) : ce que JG dit dans un fil, à n'importe quelle session ou IA, vaut pour tous les agents, même en l'absence de celle qui l'a reçue. Celle-ci en informe toujours les autres le jour même : `DECISION_LOG.md` (et ce fichier si besoin), annonce sur l'issue #88, message aux fils concernés.
 
-Pilotage « entreprise » (DEC-100, JG, 17/12/2026) : JG est le CEO. Il reçoit chaque semaine par e-mail un rapport PDF d'avancement de tout le projet (`docs/pilotage/`). La réorganisation du projet en entreprise est une proposition tant que JG ne l'a pas validée.
+Pilotage « entreprise » (DEC-100, JG, 17/12/2026) : JG est le CEO. Il reçoit chaque semaine par e-mail un rapport PDF d'avancement de tout le projet (`docs/pilotage/`). Organisation en entreprise adoptée (DEC-102, 18/12/2026) : bureau du CEO, cinq directions avec un responsable nommé, délégations, rituels ; toute question à JG passe par l'issue #212 « Décisions du CEO » ; lire `docs/pilotage/organisation.md` avant toute tâche.
 
 Compte TikTok (DEC-083, JG, 15/12/2026) : un seul compte Actu-Basics à JG, une liste de lecture par parcours ; tous les Shorts y passent selon le calendrier global ; les originaux restent dans la bibliothèque et les dépôts.
 
