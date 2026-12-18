@@ -49,6 +49,19 @@ class Facebook:
         self.page, self.jeton = _ids(compte)
         self.s = session or requests.Session()
 
+    def titre_de(self, video_id: str) -> str | None:
+        """Titre d'une vidéo de la page (None si elle n'existe plus)."""
+        r = self.s.get(f"{GRAPH}/{video_id}", params={"fields": "title,from", "access_token": self.jeton}, timeout=60)
+        if r.status_code in (400, 404):
+            return None
+        d = _verifier(r)
+        if d.get("from", {}).get("id") not in (None, self.page):
+            raise RuntimeError("vidéo d'une autre page")
+        return d.get("title") or ""
+
+    def supprimer(self, video_id: str) -> None:
+        _verifier(self.s.delete(f"{GRAPH}/{video_id}", params={"access_token": self.jeton}, timeout=60))
+
     def video(self, p: dict, video: str, programme_a: int | None) -> dict:
         """Vidéo longue, envoi par morceaux (jusqu'à 10 Go et 4 h). programme_a : horodatage Unix ou None."""
         url = f"{GRAPH_VIDEO}/{self.page}/videos"

@@ -91,6 +91,32 @@ def fabriques():
     }
 
 
+ETAPES_YOUTUBE = ("miniature", "sous-titres", "playlist")
+
+
+def completer_youtube(client, d: dict, vid: str, chemins: dict, etapes) -> list[str]:
+    """Miniature, sous-titres, playlist d'une vidéo déjà envoyée ; renvoie les notes des étapes ratées
+    (souvent le quota du jour : elles sont refaites aux passages suivants)."""
+    actions = {
+        "miniature": lambda: d.get("miniature") and client.miniature(vid, chemins[d["miniature"]]),
+        "sous-titres": lambda: d.get("sous_titres") and client.sous_titres(
+            vid, chemins[d["sous_titres"]["fichier"]], d["sous_titres"].get("langue", d.get("langue", "fr")),
+            d["sous_titres"].get("nom", "")),
+        "playlist": lambda: d.get("playlist") and client.ajouter_playlist(vid, d["playlist"]),
+    }
+    notes = []
+    for etape in etapes:
+        try:
+            actions[etape]()
+        except Exception as e:  # la vidéo est envoyée : on note et on continue
+            notes.append(f"{etape} : {e}")
+    return notes
+
+
+def etapes_ratees(notes: list[str]) -> list[str]:
+    return [e for e in ETAPES_YOUTUBE if any(n.startswith(f"{e} :") for n in notes or [])]
+
+
 def executer(p: L.Publication, que_faire: str, chemins: dict, fab) -> dict:
     d = p.donnees
     video = chemins[d["video"]]
@@ -99,18 +125,7 @@ def executer(p: L.Publication, que_faire: str, chemins: dict, fab) -> dict:
         publier_a = p.quand.strftime("%Y-%m-%dT%H:%M:%SZ") if que_faire == "programmer" else None
         res = client.envoyer(d, video, publier_a)
         vid = res["id"]
-        notes = []
-        for etape, faire in (
-            ("miniature", lambda: d.get("miniature") and client.miniature(vid, chemins[d["miniature"]])),
-            ("sous-titres", lambda: d.get("sous_titres") and client.sous_titres(
-                vid, chemins[d["sous_titres"]["fichier"]], d["sous_titres"].get("langue", d.get("langue", "fr")),
-                d["sous_titres"].get("nom", ""))),
-            ("playlist", lambda: d.get("playlist") and client.ajouter_playlist(vid, d["playlist"])),
-        ):
-            try:
-                faire()
-            except Exception as e:  # la vidéo est envoyée : on note et on continue
-                notes.append(f"{etape} : {e}")
+        notes = completer_youtube(client, d, vid, chemins, ETAPES_YOUTUBE)
         return {"id": vid, "url": f"https://youtu.be/{vid}", "notes": notes}
     if p.plateforme in ("facebook", "facebook_reel"):
         client = fab[p.plateforme](p.compte)
@@ -143,6 +158,20 @@ def traiter_lot(gh: GitHub, version: dict, maintenant: dt.datetime, essai: bool,
     with tempfile.TemporaryDirectory() as dossier:
         for p in lot.publications:
             deja = etat.get(p.id, {})
+            ratees = etapes_ratees(deja.get("notes")) if p.plateforme == "youtube" else []
+            if deja.get("statut") in ("programmee", "publiee") and ratees and not essai \
+                    and deja.get("essais_complements", 0) < 20:
+                try:  # refaire miniature, sous-titres ou playlist ratés (quota du jour épuisé, etc.)
+                    chemins = {n: verifier_fichier(gh, version, lot, n, dossier) for n in p.fichiers()}
+                    notes = completer_youtube(fab["youtube"](p.compte), p.donnees, deja["id"], chemins, ratees)
+                except Exception as e:
+                    notes = deja.get("notes", []) + [f"complements : {e}"]
+                deja.update(notes=notes, essais_complements=deja.get("essais_complements", 0) + 1)
+                etat[p.id] = deja
+                journal.append(f"{p.id} : compléments refaits ({', '.join(ratees)}), "
+                               f"{'tout est en place' if not etapes_ratees(notes) else 'encore à refaire : ' + ', '.join(etapes_ratees(notes))}")
+                gh.ecrire_etat(version, etat)
+                continue
             if deja.get("statut") in ("programmee", "publiee", "manquee", "a_la_main"):
                 continue
             if deja.get("statut") == "erreur" and deja.get("essais", 0) >= ESSAIS_MAX:
@@ -265,7 +294,7 @@ def cmd_supprimer(fichier: str, essai: bool) -> int:
             res = "gardée (liste « garder »)"
         else:
             try:
-                client = clients.setdefault(c, yt.YouTube(c))
+                client = clients.setdefault(c, Facebook(c) if c.startswith("facebook") else yt.YouTube(c))
                 actuel = client.titre_de(vid)
                 if actuel is None:
                     res = "déjà absente"
@@ -280,7 +309,8 @@ def cmd_supprimer(fichier: str, essai: bool) -> int:
             except Exception as e:
                 res = f"ERREUR : {str(e)[:150]}"
                 erreurs += 1
-        lignes.append(f"| {c} | https://youtu.be/{vid} | {titre.replace('|', '/')} | {res} |")
+        lien = f"https://www.facebook.com/{vid}" if c.startswith("facebook") else f"https://youtu.be/{vid}"
+        lignes.append(f"| {c} | {lien} | {titre.replace('|', '/')} | {res} |")
     if doc.get("playlists"):
         lignes += ["", "| Compte | Playlist | Résultat |", "|---|---|---|"]
     for pl in doc.get("playlists") or []:

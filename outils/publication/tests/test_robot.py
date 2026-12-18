@@ -169,3 +169,10 @@ def test_decoupage_tiktok():
     t = 3 * MORCEAU + 123
     m = morceaux(t)
     assert len(m) == 3 and m[-1] == (2 * MORCEAU, t - 1) and m[0] == (0, MORCEAU - 1)
+
+
+def test_etapes_ratees():
+    notes = ["miniature : HttpError 403", "playlist : quota", "autre chose"]
+    assert robot.etapes_ratees(notes) == ["miniature", "playlist"]
+    assert robot.etapes_ratees([]) == []
+    assert robot.etapes_ratees(None) == []
