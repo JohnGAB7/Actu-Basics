@@ -78,23 +78,23 @@ JG (17/12, 23 h 39) : « les vidéos doivent être mises aussi rapidement que po
 - **Vidéo longue** : une par jour sur @actu_basics_fr (10 h) et @actu_basics_en (16 h), en alternant les parcours ; chaque vidéo garde l'ordre de son parcours. Toute vidéo livrée entre dans la file (validation d'office) ; son lot est préparé par le fil du robot et approuvé par JG dans GitHub (DEC-094).
 - **Excel** : @actu_basics_excel a sa propre file (FR 13 h, EN 18 h), sans contrainte avec les autres chaînes.
 - **Shorts** : deux par jour et par langue, dans l'ordre de publication des vidéos, dès le lendemain de leur vidéo : FR 12 h et 18 h, EN 20 h et minuit (TikTok à la main, DEC-096 ; YouTube Shorts et Reels par le robot).
-- **File** (toutes avant l'expiration des rendus du 28 au 30/12 ; suivi : issue #188) :
+- **File** (toutes avant l'expiration des rendus du 28 au 30/12 ; suivi : issue #188 ; approbations : issue #212 ; tenue par le fil Diffusion, DEC-102) :
 
 | Date | Chaînes | Vidéo |
 |---|---|---|
 | 18/12 ven. | FR, EN, Excel | Statistique 2 « D'où viennent les données » et « Excel, les fondations » (programmées) |
-| 19/12 sam. | FR, EN | Statistique 3 « Observer ou expérimenter, mesurer juste et repérer les erreurs de données » (lot prêt, run 50181408137, attend le go de JG) |
-| 20/12 dim. | FR, EN | Actuariel 1 « Le métier d'actuaire : risque, contrat d'assurance et prime pure » (lot prêt, run 50181084693, attend le go de JG) |
-| 21/12 lun. | FR, EN | Probabilités 1 « Expérience aléatoire, univers, événements et définition d'une probabilité » (lot prêt, run 50181088130, attend le go de JG) |
-| 22/12 mar. | FR, EN | Statistique 4 « Outils de calcul 1 » |
-| 23/12 mer. | FR, EN | Actuariel 2 « Intérêt simple et intérêt composé : faire grandir une somme » |
-| 24/12 jeu. | FR, EN | Statistique 5 « Pourcentages, graphiques et premières probabilités » |
-| 25/12 ven. | FR, EN | Actuariel 3 « Intérêt composé et annuités certaines » |
-| 26/12 sam. | FR, EN | Statistique 6 « Tableaux de fréquences, histogrammes et forme d'une distribution » |
-| 27/12 dim. | FR, EN | Actuariel 4 « Taux nominaux et paiements mensuels » |
-| 28/12 lun. | FR, EN | Actuariel 5 « Perpétuités et annuités variables » |
-| 29/12 mar. | FR, EN | Actuariel 6 « Prêts, amortissement et taux de rendement » |
-| 30/12 mer. | FR, EN | Actuariel 7 « Obligations et courbe des taux » |
+| 19/12 sam. | FR, EN | Statistique 3 « Observer ou expérimenter, mesurer juste et repérer les erreurs de données » (lot prêt, run 50181408137 ; JG a dit oui dans le fil le 18/12, clic GitHub de son compte attendu) |
+| 20/12 dim. | FR, EN | Actuariel 1 « Le métier d'actuaire : risque, contrat d'assurance et prime pure » (lot prêt, run 50181084693 ; JG a dit oui le 18/12, clic GitHub attendu) |
+| 21/12 lun. | FR, EN | Probabilités 1 « Expérience aléatoire, univers, événements et définition d'une probabilité » (nouvelle version avec le plan d'ouverture du terrain de foot en montage ; lot à refaire, ne pas approuver le run 50181088130, JG 18/12) |
+| 22/12 mar. | FR, EN, Excel | Statistique 4 « Outils de calcul 1 » (lot prêt, run 50237877428) et « Excel, les formules essentielles » (Niveau 2, Excel FR 13 h / EN 18 h, run 50211607766) |
+| 23/12 mer. | FR, EN | Actuariel 2 « Intérêt simple et intérêt composé : faire grandir une somme » (lot prêt, run 50238405205) |
+| 24/12 jeu. | FR, EN | Statistique 5 « Pourcentages, graphiques et premières probabilités » (lot prêt, run 50237895468) |
+| 25/12 ven. | FR, EN | Actuariel 3 « Intérêt composé et annuités certaines » (lot prêt, run 50238407466) |
+| 26/12 sam. | FR, EN | Statistique 6 « Tableaux de fréquences, histogrammes et forme d'une distribution » (lot prêt, run 50237973007) |
+| 27/12 dim. | FR, EN | Actuariel 4 « Taux nominaux et paiements mensuels » (lot prêt, run 50238619644) |
+| 28/12 lun. | FR, EN | Actuariel 5 « Perpétuités et annuités variables » (lot prêt, run 50238503230) |
+| 29/12 mar. | FR, EN | Actuariel 6 « Prêts, amortissement et taux de rendement » (lot prêt, run 50238782025) |
+| 30/12 mer. | FR, EN | Actuariel 7 « Obligations et courbe des taux » (lot prêt, run 50238840157) |
 
 Shorts en attente (environ 65 par langue : statistique 2 à 6, Excel, probabilités 1, actuariel 1 à 7) : à deux par jour, environ un mois, du 19/12 à la fin janvier.
 
