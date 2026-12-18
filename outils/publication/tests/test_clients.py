@@ -62,6 +62,7 @@ def test_tiktok_prive_si_public_interdit(tmp_path, monkeypatch):
     from outils.publication.tiktok import TikTok
     for k in ("TIKTOK_CLIENT_KEY", "TIKTOK_CLIENT_SECRET", "TIKTOK_REFRESH_TOKEN"):
         monkeypatch.setenv(k, "x")
+    monkeypatch.setenv("TIKTOK_AUDITE", "oui")
     v = tmp_path / "v.mp4"; v.write_bytes(b"0" * 1000)
     ok = {"error": {"code": "ok"}}
     s = Session([Rep({"access_token": "t"}),
@@ -75,3 +76,48 @@ def test_tiktok_prive_si_public_interdit(tmp_path, monkeypatch):
     assert init["source_info"] == {"source": "FILE_UPLOAD", "video_size": 1000, "chunk_size": 1000,
                                    "total_chunk_count": 1}
     assert s.appels[3][2]["headers"]["Content-Range"] == "bytes 0-999/1000"
+
+
+class CoffreMemoire:
+    def __init__(self, jetons): self.jetons = dict(jetons); self.ecritures = 0
+    def lire(self): return dict(self.jetons)
+    def ecrire(self, j): self.jetons = dict(j); self.ecritures += 1
+
+
+def test_tiktok_brouillon_avant_examen_et_jeton_renouvele(tmp_path, monkeypatch):
+    from outils.publication.tiktok import TikTok
+    for k in ("TIKTOK_CLIENT_KEY", "TIKTOK_CLIENT_SECRET"):
+        monkeypatch.setenv(k, "x")
+    monkeypatch.delenv("TIKTOK_AUDITE", raising=False)
+    v = tmp_path / "v.mp4"; v.write_bytes(b"0" * 1000)
+    ok = {"error": {"code": "ok"}}
+    coffre = CoffreMemoire({"tiktok_fr": "ancien"})
+    s = Session([Rep({"access_token": "t", "refresh_token": "nouveau"}),
+                 Rep({**ok, "data": {"publish_id": "P", "upload_url": "https://up"}}),
+                 Rep(),
+                 Rep({**ok, "data": {"status": "SEND_TO_USER_INBOX"}})])
+    res = TikTok("tiktok_fr", s, attente=0, coffre=coffre).publier({"legende": "L"}, str(v))
+    assert res["confidentialite"] == "brouillon"
+    assert s.appels[0][2]["data"]["refresh_token"] == "ancien"
+    assert s.appels[1][1].endswith("/post/publish/inbox/video/init/")
+    assert coffre.jetons == {"tiktok_fr": "nouveau"} and coffre.ecritures == 1
+
+
+def test_coffre_tiktok_chiffre(monkeypatch):
+    from outils.publication import tiktok as tk
+    monkeypatch.setenv("TIKTOK_CLIENT_SECRET", "secret")
+    f = tk._fernet()
+    brut = f.encrypt(b'{"tiktok_fr": "jeton"}')
+    assert b"jeton" not in brut and f.decrypt(brut) == b'{"tiktok_fr": "jeton"}'
+
+
+def test_tiktok_echanger_code(monkeypatch):
+    from outils.publication import tiktok_autoriser as ta
+    for k in ("TIKTOK_CLIENT_KEY", "TIKTOK_CLIENT_SECRET"):
+        monkeypatch.setenv(k, "x")
+    coffre = CoffreMemoire({})
+    s = Session([Rep({"access_token": "a", "refresh_token": "r", "scope": "video.upload"}),
+                 Rep({"data": {"user": {"display_name": "Actu-Basics"}}})])
+    texte = ta.echanger("tiktok_fr", "abc%2A", coffre, s)
+    assert s.appels[0][2]["data"]["code"] == "abc*"
+    assert coffre.jetons == {"tiktok_fr": "r"} and "Actu-Basics" in texte and "r" not in texte.split("«")[0][-3:]

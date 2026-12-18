@@ -141,9 +141,10 @@ def test_publie_une_seule_fois_et_respecte_les_audits(monkeypatch):
     apres = dt.datetime(2027, 1, 5, 12, 7, tzinfo=UTC)
     robot.traiter_lot(gh, gh.version, apres, False, FAB)
     robot.traiter_lot(gh, gh.version, apres + dt.timedelta(minutes=15), False, FAB)
-    assert FauxClient.appels[1:] == [("instagram", "instagram_fr")]
+    # TikTok avant l'examen : le client dépose un brouillon (tiktok.py), le robot ne le bloque plus
+    assert FauxClient.appels[1:] == [("instagram", "instagram_fr"), ("tiktok", "tiktok")]
     assert gh.etat["ig-fr"]["statut"] == "publiee"
-    assert gh.etat["tt"]["statut"] == "a_la_main"
+    assert gh.etat["tt"]["statut"] == "publiee"
 
 
 def test_essai_ne_publie_rien(monkeypatch):
