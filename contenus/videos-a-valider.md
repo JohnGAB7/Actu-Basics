@@ -1,6 +1,6 @@
 # File de publication des vidéos produites (DEC-097, DEC-101)
 
-Suivi en ligne : [issue #188](https://github.com/JohnGAB7/Actu-Basics/issues/188) ; copie dans la bibliothèque du projet Claude (`mise-en-ligne/videos-a-valider.md`). Dernière mise à jour : 18/12/2026, 0 h 40 (Bruxelles).
+Suivi en ligne : [issue #188](https://github.com/JohnGAB7/Actu-Basics/issues/188) ; copie dans la bibliothèque du projet Claude (`mise-en-ligne/videos-a-valider.md`). Dernière mise à jour : 18/12/2026, 3 h 45 (Bruxelles).
 
 **Validation d'office (DEC-101, JG, 18/12/2026, 0 h 10)** : toute vidéo bien produite est validée automatiquement, sans attendre JG. Elle entre dans la file ci-dessous (une vidéo longue par jour, en alternant les parcours ; calendrier global, section 3 bis). Le fil « Automatiser la publication » prépare son lot ; JG l'approuve dans GitHub (DEC-094), avec un rendez-vous dans son agenda la veille à 19 h. **Toute session qui livre une vidéo l'ajoute ici et sur l'issue #188.** Les ajustements viendront du visionnage de JG sur YouTube et des retours des abonnés.
 
@@ -20,6 +20,7 @@ Suivi en ligne : [issue #188](https://github.com/JohnGAB7/Actu-Basics/issues/188
 | dim. 20/12 | Parcours actuariel 1 « Le métier d'actuaire : risque, contrat d'assurance et prime pure » | prêt ([run 50181084693](https://github.com/JohnGAB7/Actu-Basics/actions/runs/50181084693)), attend le go de JG |
 | lun. 21/12 | Parcours probabilités 1 « Expérience aléatoire, univers, événements et définition d'une probabilité » | prêt ([run 50181088130](https://github.com/JohnGAB7/Actu-Basics/actions/runs/50181088130)), attend le go de JG |
 | mar. 22/12 | Parcours statistique 4 « Outils de calcul 1 » (version avec plan d'ouverture) | à préparer |
+| mar. 22/12 | **Excel** : « Excel, les formules essentielles (Niveau 2) », FR 34 min 32, EN 29 min 38, sur @actu_basics_excel FR 13 h, EN 18 h (livrée le 18/12 ; Shorts : 11 du Niveau 1 puis 10 du Niveau 2, un par jour, FR 15 h, EN 22 h) | à préparer |
 | mer. 23/12 | Parcours actuariel 2 « Intérêt simple et intérêt composé : faire grandir une somme » | à préparer |
 | jeu. 24/12 | Parcours statistique 5 « Pourcentages, graphiques et premières probabilités » (version avec plan d'ouverture) | à préparer |
 | ven. 25/12 | Parcours actuariel 3 « Intérêt composé et annuités certaines » | à préparer |
