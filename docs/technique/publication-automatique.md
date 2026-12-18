@@ -106,15 +106,22 @@ Aucun mot de passe n'est donné à Claude. Les jetons se collent dans GitHub, da
 
    Dans un lot : `compte: facebook_actu_basics_en`, `instagram_anglais`, etc.
 
-### 3.4 TikTok (manuel, DEC-096)
-Décision de JG (17/12/2026, DEC-096) : TikTok est publié à la main pour l'instant ; il sera branché sur le robot plus tard, quand JG le demandera, en suivant les étapes ci-dessous.
+### 3.4 TikTok (robot, DEC-107)
+App développeur créée par JG (Login Kit + Content Posting API ; scopes `user.info.basic`, `video.publish`,
+`video.upload` ; page de retour https://johngab7.github.io/Actu-Basics/tiktok/). Environnement `publication` :
+secrets `TIKTOK_CLIENT_KEY`, `TIKTOK_CLIENT_SECRET`, variable `TIKTOK_CLIENT_KEY` (identifiant public, nécessaire
+pour afficher le lien d'autorisation : un secret serait masqué dans le journal).
 
-Sans audit, TikTok n'accepte que des publications privées sur un compte privé : inutile pour nous.
-Quand le compte Actu-Basics existe (DEC-083), Claude prépare sur le site les pages exigées
-(conditions d'utilisation, confidentialité) et la page de connexion ; JG crée l'app sur
-https://developers.tiktok.com (Login Kit + Content Posting API, publication directe), demande l'audit,
-puis colle `TIKTOK_CLIENT_KEY`, `TIKTOK_CLIENT_SECRET`, `TIKTOK_REFRESH_TOKEN` (à renouveler chaque année)
-et met `TIKTOK_AUDITE` = `oui`.
+Relier un compte (une fois par compte : `tiktok_fr`, `tiktok_en`, `tiktok_excel`, `tiktok_anglais`,
+`tiktok_humankind` ; les @ peuvent changer sans rien casser) : Actions › « TikTok : relier un compte » ›
+Run workflow, compte choisi, code vide → le résumé donne un lien ; JG l'ouvre, se connecte au compte,
+accepte, copie le code de la page de retour, puis relance le flux avec ce code (il expire en quelques minutes).
+Le jeton est rangé **chiffré** (clé tirée de `TIKTOK_CLIENT_SECRET`) dans la version brouillon
+`robot-tiktok` ; le robot le renouvelle seul. Ne pas supprimer cette version.
+
+Avant l'examen de l'app (`TIKTOK_AUDITE` ≠ `oui`) : la vidéo arrive en **brouillon** dans la boîte de
+réception TikTok du compte ; JG colle la légende du lot et publie en public depuis l'appli (demande de JG,
+18/12). Après l'examen : `TIKTOK_AUDITE` = `oui`, publication directe. Shorts seulement (JG, 19/12).
 
 ## 4. Vérifier sans risque
 « Actions → Robot de publication → Run workflow » avec **Essai à blanc** coché : le résumé dit ce qui

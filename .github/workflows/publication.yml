@@ -42,7 +42,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install -q pyyaml requests
+      - run: pip install -q pyyaml requests cryptography
       - name: Programmer et publier
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -77,7 +77,7 @@ jobs:
           META_FACEBOOK_HUMANKIND_TOKEN: ${{ secrets.META_FACEBOOK_HUMANKIND_TOKEN }}
           META_INSTAGRAM_HUMANKIND_ID: ${{ vars.META_INSTAGRAM_HUMANKIND_ID }}
           META_INSTAGRAM_HUMANKIND_TOKEN: ${{ secrets.META_INSTAGRAM_HUMANKIND_TOKEN }}
-          TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
+          TIKTOK_CLIENT_KEY: ${{ vars.TIKTOK_CLIENT_KEY || secrets.TIKTOK_CLIENT_KEY }}
           TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
           TIKTOK_REFRESH_TOKEN: ${{ secrets.TIKTOK_REFRESH_TOKEN }}
           VERIFIER: ${{ github.event_name == 'workflow_dispatch' && inputs.verifier }}

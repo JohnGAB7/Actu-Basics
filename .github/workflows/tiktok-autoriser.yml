@@ -1,0 +1,41 @@
+name: "TikTok : relier un compte"
+
+# JG relie chaque compte TikTok au robot (DEC-107). Étape 1 : lancer sans code → le résumé du
+# passage donne un lien d'autorisation. Étape 2 : relancer avec le code affiché par la page de retour.
+on:
+  workflow_dispatch:
+    inputs:
+      compte:
+        description: "Compte du robot"
+        type: choice
+        options: [tiktok_fr, tiktok_en, tiktok_excel, tiktok_anglais, tiktok_humankind]
+      code:
+        description: "Code affiché par la page de retour (laisser vide à l'étape 1)"
+        required: false
+
+permissions:
+  contents: write  # ranger le jeton chiffré dans la version brouillon « robot-tiktok »
+
+jobs:
+  relier:
+    runs-on: ubuntu-latest
+    environment: publication
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q pyyaml requests cryptography
+      - name: Relier
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TIKTOK_CLIENT_KEY: ${{ vars.TIKTOK_CLIENT_KEY || secrets.TIKTOK_CLIENT_KEY }}
+          TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
+          COMPTE: ${{ inputs.compte }}
+          CODE: ${{ inputs.code }}
+        run: |
+          if [ -z "$CODE" ]; then
+            python -m outils.publication.tiktok_autoriser lien "$COMPTE"
+          else
+            python -m outils.publication.tiktok_autoriser echanger "$COMPTE" "$CODE"
+          fi

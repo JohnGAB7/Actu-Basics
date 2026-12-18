@@ -142,8 +142,6 @@ def executer(p: L.Publication, que_faire: str, chemins: dict, fab) -> dict:
 def bloque(p: L.Publication) -> str | None:
     if p.plateforme == "youtube" and not yt.audite():
         return "audit YouTube pas encore passé (YOUTUBE_AUDITE) : à publier à la main"
-    if p.plateforme == "tiktok" and not tk.audite():
-        return "audit TikTok pas encore passé (TIKTOK_AUDITE) : à publier à la main"
     return None
 
 
