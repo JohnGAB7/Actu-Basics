@@ -2,7 +2,7 @@
 
 Ce registre permet aux sessions Claude (et à ChatGPT) de travailler en même temps sur le dépôt sans se marcher dessus (DEC-042). **Le lire avant toute tâche, le tenir à jour dans chaque pull request.** L'état réel fait foi : en cas d'écart, vérifier les pull requests ouvertes et corriger ce fichier.
 
-Dernière mise à jour : 12/12/2026.
+Dernière mise à jour : 18/12/2026 (directions, DEC-102).
 
 ## Règles
 
@@ -14,6 +14,19 @@ Dernière mise à jour : 12/12/2026.
 6. **Rester synchronisé** : fusionner `main` dans sa branche avant de demander une fusion et après chaque fusion d'une décision.
 7. **Terminer** : à la fusion ou à la fermeture, déplacer sa ligne dans « Terminé récemment » (garder les 10 dernières).
 8. **Décisions** : seul JG décide. Une proposition reste une proposition tant qu'elle n'est pas consignée dans `DECISION_LOG.md`.
+
+## Directions (DEC-102)
+
+Chaque chantier relève d'une direction ; son responsable répond de l'avancement dans `docs/pilotage/etat-semaine.yaml`. Détail : `docs/pilotage/organisation.md`. Toute question à JG : [issue #212](https://github.com/JohnGAB7/Actu-Basics/issues/212).
+
+| Direction | Responsable | Chantiers de ce registre |
+|---|---|---|
+| Bureau du CEO | coordinateur + fil « Structurer le pilotage du projet pour le CEO » | pilotage, rapport du lundi, boîte #212, refonte du site (après #194), rangement de la bibliothèque |
+| 1. Pédagogie et contrôle scientifique | ChatGPT (DEC-002) ; relecteur Claude à désigner | kit manga Afrique (#81), plans des parcours, Bayes consolidé (DEC-038) |
+| 2. Studio de production | un chef de programme par parcours | statistique (à désigner), probabilités (#154), actuariel (#155 à #168), Excel (dépôt Excel), anglais (autre projet) |
+| 3. Diffusion et croissance | fil « Automatiser la publication de tous les parcours » | robot, file de publication (#188), calendrier, registre, sites, Meta |
+| 4. Technique | à désigner | moteur `lmec`, Chatterbox et torch figés (#53) |
+| 5. Marque et communauté | à désigner | charte, bannières, personnages, commentaires |
 
 ## En cours
 
@@ -32,7 +45,7 @@ Dernière mise à jour : 12/12/2026.
 | A2.04 : garder la vidéo de mutualisation | Claude | `claude/a2-04-ancienne-video` | #74 | 2 fiches A2 | En attente depuis le 07/12. |
 | Épisode manga « Pourcentages, graphiques et hasard » (5 nouveaux types de page manga : graphique, simulation, surface, sommaire et chapitres, chiffre réel) | Claude (fil « état des lieux ») | `claude/project-thread-dtki8m` (repartie de `main` après #87) | à ouvrir | `production/lmec/manga/`, nouvelle fiche manga | Storyboard soumis à JG le 12/12 ; attend sa validation et deux images ChatGPT. |
 | Robot de publication automatique (DEC-094) : YouTube, Facebook, Instagram, TikTok, lots validés par JG | Claude (fil « Automatiser la publication de tous les parcours ») | `claude/project-thread-ewyrj3` | #88 | `.github/workflows/publication*.yml`, `outils/publication/`, `publication/`, `docs/technique/publication-automatique.md` | **17/12** : décision consignée ; robot en construction. Rien n'est publié sans lot validé par JG. |
-| Pilotage « entreprise » (DEC-099, DEC-100) : rapport PDF hebdomadaire d'avancement envoyé à JG par e-mail, proposition d'organisation du projet en entreprise (JG = CEO) | Claude (fil « Structurer le pilotage du projet pour le CEO ») | `claude/project-thread-wrsvfr` | #88 | `docs/pilotage/` | **17/12** : règles consignées ; premier rapport et proposition d'organisation en cours. Rien n'est restructuré avant validation de JG. |
+| Pilotage « entreprise » (DEC-099, DEC-100) : rapport PDF hebdomadaire d'avancement envoyé à JG par e-mail, proposition d'organisation du projet en entreprise (JG = CEO) | Claude (fil « Structurer le pilotage du projet pour le CEO ») | `claude/project-thread-wrsvfr` | #88 | `docs/pilotage/`, issue #212 | **18/12** : organisation validée par JG (DEC-102) ; boîte #212 ouverte ; rapport du lundi planifié. Suite : zips, index de la bibliothèque, liste non manga, refonte du site après #194. |
 | Excel Niveau 2 « Formules essentielles » : six leçons, exercices, projet de niveau, vidéo longue FR et EN et Shorts (format d'« Excel, les fondations », DEC-077 à 080) | Claude (fil « Produire les vidéos Excel Niveau 2 ») | `claude/project-thread-fqqggy` (ici et dans Actu-Basics-Excel) | #88, Excel #57 | dépôt Excel : `video-production/level-2/`, `courses/02-formulas/` ; ici : `contenus/calendrier-publication.md` (§3 bis) | **18/12** : écrit, rendu et livré (Excel PR #58 ; bibliothèque `actu-basics-excel/niveau-2-formules-essentielles/`). Publication proposée mar. 22/12 sur @actu_basics_excel ; lot à préparer par le fil du robot. |
 
 ## À réserver (non commencé)
