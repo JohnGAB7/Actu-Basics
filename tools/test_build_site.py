@@ -550,15 +550,14 @@ def test_premium_foundations() -> None:
     if not embed or "youtube-nocookie.com/embed/" not in embed:
         F.add(name, "embed YouTube n'utilise pas youtube-nocookie.com")
 
-    # 18 leçons doivent désormais porter un iframe YouTube réel (nocookie).
+    # Leçons qui portent un iframe YouTube réel (nocookie). Les vidéos courtes
+    # sont privées depuis le 12/12/2026 (registre) : S1-02 à S1-05 renvoient aux
+    # épisodes manga 1 et 2 du Parcours statistique, les autres n'ont plus de lecteur.
     expected = [
-        ("M0-01", "IPIHc2fXbP0", "JhF6tp6veYM"),
-        ("M0-02", "Uojf5Th5ZMk", "HS4VXdl--mk"),
-        ("M0-03", "ImeL7bQ8cP4", "E1M888X_W0M"),
-        ("S1-08", "WJYMf_XOrUE", "cU5bH5BV7d4"),
-        ("A0-01", "0Irj4FVdga0", "GEJvRrnJLk8"),
-        ("A1-01", "4wBBpu-km1o", "uJ_eQqqQB6s"),
-        ("A2-01", "cVLIwfH2U9s", "zVX2Oy68W5Y"),
+        ("S1-02", "blZ5TAIsz1s", "1oM5-IltPPo"),
+        ("S1-03", "blZ5TAIsz1s", "1oM5-IltPPo"),
+        ("S1-04", "TxfdRgb3RKc", "-phGtwAFBHQ"),
+        ("S1-05", "TxfdRgb3RKc", "-phGtwAFBHQ"),
     ]
     for code, fr_id, en_id in expected:
         fr_page = ROOT / "docs" / "lecons" / code / "index.html"
