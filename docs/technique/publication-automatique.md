@@ -102,6 +102,7 @@ Aucun mot de passe n'est donné à Claude. Les jetons se collent dans GitHub, da
    | Actu-Basics EN | actu.basics.en | `META_FACEBOOK_ACTU_BASICS_EN_*`, `META_INSTAGRAM_EN_*` |
    | Actu-Basics Excel | actu_basics | `META_FACEBOOK_EXCEL_*`, `META_INSTAGRAM_EXCEL_*` |
    | JG's Learning English | jgsenglish | `META_FACEBOOK_ANGLAIS_*`, `META_INSTAGRAM_ANGLAIS_*` |
+   | HumanKind Rising | humankindrising | `META_FACEBOOK_HUMANKIND_*`, `META_INSTAGRAM_HUMANKIND_*` |
 
    Dans un lot : `compte: facebook_actu_basics_en`, `instagram_anglais`, etc.
 
