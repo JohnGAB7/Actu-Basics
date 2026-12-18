@@ -104,11 +104,11 @@ Shorts en attente (environ 65 par langue : statistique 2 à 6, Excel, probabilit
 
   | Étape | Date visée | Contenu |
   |---|---|---|
-  | Écriture | ven. 18/12 → sam. 19/12 | 6 leçons au format étudiant (définition, formule, exemples résolus, erreurs fréquentes), exercices gradués jusqu'au type examen, projet de niveau « Suivi des ventes » ; chaque nombre recalculé par un vérificateur ; textes FR et EN ; ouverture, cartes de chapitre, résumé, appel à l'action, suite (Niveau 3) |
-  | Rendu | sam. 19/12 → dim. 20/12 | GitHub Actions (dépôt Excel) : voix FR Qwen3, EN Chatterbox, clip d'ouverture du bureau (DEC-078), cartes de chapitre (DEC-080), -14 LUFS |
-  | Livraison | lun. 21/12 | Vidéo longue FR et EN, sous-titres, miniatures, fiche-résumé, fiche de mise en ligne ; un Short par leçon (6) et par exercice type examen, zips par langue (DEC-091) ; bibliothèque `actu-basics-excel/niveau-2-formules-essentielles/` ; validée d'office si bien produite (DEC-101) |
+  | Écriture | ven. 18/12 → sam. 19/12 · **fait le 18/12** | 6 leçons au format étudiant (définition, formule, exemples résolus, erreurs fréquentes), exercices gradués jusqu'au type examen, projet de niveau « Suivi des ventes » ; chaque nombre recalculé par un vérificateur ; textes FR et EN ; ouverture, cartes de chapitre, résumé, appel à l'action, suite (Niveau 3) |
+  | Rendu | sam. 19/12 → dim. 20/12 · **fait le 18/12** (runs 50192563742 et 50205198659, Excel PR #58) | GitHub Actions (dépôt Excel) : voix FR Qwen3, EN Chatterbox, clip d'ouverture du bureau (DEC-078), cartes de chapitre (DEC-080), -14 LUFS |
+  | Livraison | lun. 21/12 · **livrée le 18/12** (FR 34 min 32, EN 29 min 38, 10 Shorts par langue) | Vidéo longue FR et EN, sous-titres, miniatures, fiche-résumé, fiche de mise en ligne ; un Short par leçon (6) et par exercice type examen, zips par langue (DEC-091) ; bibliothèque `actu-basics-excel/niveau-2-formules-essentielles/` ; validée d'office si bien produite (DEC-101) |
   | **Publication proposée** | **mar. 22/12** (« Go du robot » dans l'agenda de JG lun. 21/12, 19 h 30) | **« Excel, les formules essentielles (Niveau 2) »** sur @actu_basics_excel, FR 13 h, EN 18 h, playlists « Niveau 2 — Formules essentielles » / « Level 2 — Essential formulas » (lot à préparer par le fil du robot, approuvé par JG) |
-  | Shorts Excel | dès mer. 23/12 | reprise des Shorts Excel : un par jour et par langue (FR 15 h, EN 22 h : heures libres du compte TikTok commun, accord du fil « Organiser la publication » le 18/12) ; d'abord les 11 d'« Excel, les fondations », puis ceux du Niveau 2 |
+  | Shorts Excel | dès mer. 23/12 | reprise des Shorts Excel : un par jour et par langue (FR 15 h, EN 22 h : heures libres du compte TikTok commun, accord du fil « Organiser la publication » le 18/12) ; d'abord les 11 d'« Excel, les fondations » (23/12 → 02/01), puis les 10 du Niveau 2 (03/01 → 12/01/2027 ; leçons 1 à 6, puis exercices 1, 5, 3, 6) |
 
   Si une étape glisse, ce fil décale les dates ici et le signale sur #88.
 
