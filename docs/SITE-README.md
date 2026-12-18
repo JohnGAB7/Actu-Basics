@@ -104,3 +104,11 @@ Les améliorations suivantes sont déjà intégrées dans la branche du site :
 - harmonisation de la devise de l'exemple A0.01 en euros dans les deux langues.
 
 Les pages de leçons sont générées depuis les fiches YAML validées. Les emplacements vidéo restent facultatifs : aucun lecteur ni lien individuel n'est affiché sans URL vérifiée.
+
+## Parcours et vidéos manga (refonte du 18/12/2026)
+
+Le site suit les trois parcours des chaînes YouTube : Statistiques, Probabilités, Actuariat (`contenus/parcours.yaml`).
+Chaque parcours liste ses vidéos longues manga (`episodes`) : lecteur intégré quand la vidéo est publiée,
+date de sortie sinon, fiche-résumé PDF (`docs/fiches/<parcours>-NN-<langue>.pdf`) et leçons écrites couvertes.
+À chaque publication, la session Diffusion passe l'épisode en `statut: publiee`, ajoute `youtube: {fr, en}`
+et relance `python3 tools/build_lessons.py`. Seules les vidéos longues sont intégrées (DEC-098).

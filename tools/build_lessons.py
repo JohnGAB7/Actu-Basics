@@ -2195,6 +2195,103 @@ def _parcours_statut_label(statut: str, lang: str) -> str:
     return (labels_fr if lang == "fr" else labels_en).get(key, key)
 
 
+# --- Épisodes vidéo manga des parcours (refonte du 18/12/2026) -------------
+
+_MOIS_FR = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet",
+            "août", "septembre", "octobre", "novembre", "décembre"]
+_MOIS_EN = ["January", "February", "March", "April", "May", "June", "July",
+            "August", "September", "October", "November", "December"]
+
+
+def _date_label(d, lang: str) -> str:
+    import datetime as _dt
+    if isinstance(d, str):
+        try:
+            d = _dt.date.fromisoformat(d)
+        except ValueError:
+            return d
+    if not isinstance(d, _dt.date):
+        return ""
+    if lang == "fr":
+        return f"{d.day} {_MOIS_FR[d.month - 1]} {d.year}"
+    return f"{_MOIS_EN[d.month - 1]} {d.day}, {d.year}"
+
+
+def episode_is_live(ep: dict) -> bool:
+    """Un épisode n'est intégré (lecteur) que s'il est publié avec une URL
+    YouTube reconnue dans la langue FR et EN."""
+    yt = ep.get("youtube") or {}
+    return (
+        ep.get("statut") == "publiee"
+        and bool(_youtube_embed_url(yt.get("fr", "")))
+        and bool(_youtube_embed_url(yt.get("en", "")))
+    )
+
+
+def count_live_episodes(p: dict) -> tuple[int, int]:
+    eps = p.get("episodes") or []
+    return sum(1 for e in eps if episode_is_live(e)), len(eps)
+
+
+def render_episodes_section(p: dict, lessons: list[dict], lang: str, depth: int) -> str:
+    """Section « Les vidéos du parcours » : lecteur pour les épisodes publiés,
+    date de sortie sinon ; fiche-résumé PDF et leçons écrites liées."""
+    eps = p.get("episodes") or []
+    if not eps:
+        return ""
+    base = "../" * depth
+    fr = lang == "fr"
+    titles = {L["code"]: _lesson_title_for(L["code"], lessons, lang) for L in lessons}
+    t = {
+        "h2": "Les vidéos du parcours" if fr else "Videos in this path",
+        "intro": ("Une vidéo manga par compétence, dans l'ordre. Chaque vidéo a sa fiche-résumé à télécharger."
+                  if fr else "One manga video per skill, in order. Each video comes with a summary sheet to download."),
+        "ep": "Vidéo" if fr else "Video",
+        "soon": "Sortie le" if fr else "Out on",
+        "prod": "En production" if fr else "In production",
+        "pdf": "Fiche-résumé (PDF)" if fr else "Summary sheet (PDF)",
+        "lessons": "Leçons écrites :" if fr else "Written lessons:",
+        "watch": "Regarder sur YouTube ↗" if fr else "Watch on YouTube ↗",
+    }
+    lesson_path = "lecons" if fr else "en/lessons"
+    items = []
+    for ep in eps:
+        num = int(ep.get("num") or 0)
+        titre = (ep.get("titre") or {}).get(lang, "")
+        parts = [f'<span class="eyebrow">{t["ep"]} {num}</span>',
+                 f'<h3>{md_inline(titre)}</h3>']
+        if episode_is_live(ep):
+            url = (ep.get("youtube") or {}).get(lang, "")
+            emb = _youtube_embed_url(url)
+            parts.append(
+                f'<div class="video-frame video-frame-16x9">'
+                f'<iframe src="{html.escape(emb)}" title="{html.escape(titre)}" loading="lazy" '
+                f'allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" '
+                f'allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>'
+                f'<p><a class="text-link" href="{html.escape(url)}" target="_blank" rel="noopener">{t["watch"]}</a></p>'
+            )
+        elif ep.get("statut") == "programmee" and ep.get("sortie"):
+            parts.append(f'<div class="video-frame video-frame-16x9 video-frame-soon"><span class="video-soon">{t["soon"]} {html.escape(_date_label(ep["sortie"], lang))}</span></div>')
+        else:
+            parts.append(f'<p><span class="tag">{t["prod"]}</span></p>')
+        pdf = (ep.get("fiche_resume") or {}).get(lang)
+        if pdf and (DOCS / pdf).exists():
+            parts.append(f'<p><a class="text-link" href="{base}{html.escape(pdf)}" download>{t["pdf"]}</a></p>')
+        codes = [c for c in (ep.get("lecons") or []) if c in titles]
+        if codes:
+            links = " · ".join(
+                f'<a href="{base}{lesson_path}/{c}/">{c.replace("-", ".")} {html.escape(titles[c])}</a>'
+                for c in codes
+            )
+            parts.append(f'<p class="muted"><small>{t["lessons"]} {links}</small></p>')
+        items.append(f'<article class="card episode-card" id="video-{num}">{"".join(parts)}</article>')
+    return (
+        f'<section class="episodes-section" aria-labelledby="videos-{p.get("slug","")}">'
+        f'<h2 id="videos-{p.get("slug","")}">{t["h2"]}</h2><p>{t["intro"]}</p>'
+        f'<div class="grid-2 episode-grid">{"".join(items)}</div></section>'
+    )
+
+
 def render_parcours_index(parcours_list: list[dict], lessons: list[dict], lang: str) -> str:
     # Compte de leçons disponibles par parcours.
     by_mod: dict[str, list[dict]] = {}
@@ -2288,6 +2385,11 @@ def render_parcours_index(parcours_list: list[dict], lessons: list[dict], lang: 
         mods_chips = "".join(
             f'<span class="mod-chip">{m}</span>' for m in modules
         ) or '<span class="mod-chip mod-chip-empty">—</span>'
+        live, total = count_live_episodes(p)
+        if total:
+            vids = (f"{live}/{total} vidéos en ligne · " if lang == "fr"
+                    else f"{live}/{total} videos online · ")
+            lessons_txt = vids + lessons_txt
 
         cards.append(
             f'<article class="card path-card parcours-card" data-number="{i:02d}">'
@@ -2314,9 +2416,33 @@ def render_parcours_index(parcours_list: list[dict], lessons: list[dict], lang: 
         f'</div></section>'
         f'<section class="section"><div class="container">'
         f'<div class="grid-3">{"".join(cards)}</div>'
+        f'{render_sites_associes(lang)}'
         f'</div></section>'
         f'</main>{footer}</body></html>'
     )
+
+
+def render_sites_associes(lang: str) -> str:
+    sites = load_sites_associes()
+    if not sites:
+        return ""
+    h = "Aussi chez ACTU-BASICS" if lang == "fr" else "Also from ACTU-BASICS"
+    go = "Ouvrir le site ↗" if lang == "fr" else "Open the site ↗"
+    cards = []
+    for st in sites:
+        url = str(st.get("url") or "")
+        if not url.startswith("https://"):
+            continue
+        cards.append(
+            f'<article class="card path-card">'
+            f'<h3>{md_inline((st.get("titre") or {}).get(lang, ""))}</h3>'
+            f'<p>{md_inline((st.get("texte") or {}).get(lang, ""))}</p>'
+            f'<a class="text-link" href="{html.escape(url)}" target="_blank" rel="noopener">{go}</a>'
+            f'</article>'
+        )
+    if not cards:
+        return ""
+    return f'<h2 style="margin-top:48px">{h}</h2><div class="grid-3">{"".join(cards)}</div>'
 
 
 def render_parcours_detail(p: dict, lessons: list[dict], lang: str) -> str:
@@ -2344,7 +2470,7 @@ def render_parcours_detail(p: dict, lessons: list[dict], lang: str) -> str:
             "skip": "Aller au contenu",
             "lesson_word": "leçon",
             "lessons_word": "leçons",
-            "modules_title": "Les modules de ce parcours",
+            "modules_title": "Les leçons écrites de ce parcours",
             "open": "Consulter →",
             "soon": "À venir",
             "empty_mod": "Les leçons de ce module seront ajoutées progressivement.",
@@ -2363,7 +2489,7 @@ def render_parcours_detail(p: dict, lessons: list[dict], lang: str) -> str:
             "skip": "Skip to content",
             "lesson_word": "lesson",
             "lessons_word": "lessons",
-            "modules_title": "Modules in this path",
+            "modules_title": "Written lessons in this path",
             "open": "Open →",
             "soon": "Coming soon",
             "empty_mod": "Lessons for this module will be added progressively.",
@@ -2460,6 +2586,7 @@ def render_parcours_detail(p: dict, lessons: list[dict], lang: str) -> str:
         f'{f"<p>{md_inline(description)}</p>" if description else ""}'
         f'</div></section>'
         f'<section class="section"><div class="container">'
+        f'{render_episodes_section(p, lessons, lang, depth_detail)}'
         f'<h2>{html.escape(L["modules_title"])}</h2>'
         f'{progress_html}'
         f'{"".join(sections)}'
@@ -2527,6 +2654,29 @@ def load_parcours() -> list[dict]:
         raw = yaml.safe_load(f) or {}
     parcours = raw.get("parcours", []) or []
     return sorted(parcours, key=lambda p: p.get("ordre", 999))
+
+
+def load_sites_associes() -> list[dict]:
+    fp = ROOT / "contenus" / "parcours.yaml"
+    if not fp.exists():
+        return []
+    with fp.open(encoding="utf-8") as f:
+        raw = yaml.safe_load(f) or {}
+    return raw.get("sites_associes", []) or []
+
+
+def _cleanup_orphan_parcours(slugs: set[str]) -> int:
+    """Retire les pages de parcours qui ne sont plus déclarés."""
+    import shutil
+    removed = 0
+    for root in (DOCS / "parcours", DOCS / "en" / "paths"):
+        if not root.exists():
+            continue
+        for d in root.iterdir():
+            if d.is_dir() and d.name not in slugs:
+                shutil.rmtree(d)
+                removed += 1
+    return removed
 
 
 def _cleanup_orphans(valid_codes: set[str]) -> int:
@@ -2767,45 +2917,45 @@ def render_module_page(mod: str, lessons: list[dict], parcours_list: list[dict],
 
 _PROGRAMME_PILLARS = [
     {
-        "slug": "foundations",
-        "modules": ["M0"],
+        "slug": "statistique",
+        "modules": ["M0", "S1", "S2", "S3"],
         "fr": {
             "number": "I",
-            "titre": "Fondations",
-            "intro": "Les repères indispensables : lecture des chiffres, fractions, pourcentages, lecture d'un graphique.",
+            "titre": "Statistiques | Comprendre les données",
+            "intro": "Les outils de calcul, puis décrire une étude, collecter, mesurer, résumer et comparer des données.",
         },
         "en": {
             "number": "I",
-            "titre": "Foundations",
-            "intro": "The essentials: reading numbers, fractions, percentages, reading a chart.",
+            "titre": "Statistics | Understanding Data",
+            "intro": "Math tools, then describing a study, collecting, measuring, summarising and comparing data.",
         },
     },
     {
-        "slug": "stats-probas",
-        "modules": ["S1", "S2", "S3", "S4"],
+        "slug": "probabilites",
+        "modules": ["S4"],
         "fr": {
             "number": "II",
-            "titre": "Statistiques et probabilités",
-            "intro": "Décrire les données, comparer, mesurer la dispersion, puis raisonner avec l'incertitude.",
+            "titre": "Probabilités | Comprendre le hasard",
+            "intro": "Expériences aléatoires, dénombrement, probabilités conditionnelles, jusqu'à l'examen P.",
         },
         "en": {
             "number": "II",
-            "titre": "Statistics and probability",
-            "intro": "Describe data, compare groups, measure spread, then reason under uncertainty.",
+            "titre": "Probability | Understanding Randomness",
+            "intro": "Random experiments, counting, conditional probability, up to Exam P.",
         },
     },
     {
-        "slug": "actuariat-finance",
-        "modules": ["A0", "A1", "A2", "A3", "MF1", "MF2"],
+        "slug": "actuariat",
+        "modules": ["A0", "A1", "A2", "A3"],
         "fr": {
             "number": "III",
-            "titre": "Actuariat et mathématiques financières",
-            "intro": "Du calcul actuariel au risque assurable, de l'actualisation aux produits financiers.",
+            "titre": "Actuariat | Les mathématiques de l'assurance",
+            "intro": "Le métier d'actuaire, le risque assurable, puis intérêts, annuités, prêts et obligations.",
         },
         "en": {
             "number": "III",
-            "titre": "Actuarial science and financial mathematics",
-            "intro": "Actuarial computation, insurable risk, discounting and financial products.",
+            "titre": "Actuarial Science | The Mathematics of Insurance",
+            "intro": "The actuarial profession, insurable risk, then interest, annuities, loans and bonds.",
         },
     },
 ]
@@ -3172,6 +3322,7 @@ def main() -> int:
             render_parcours_index(parcours_list, lessons_for_lib, "en"), encoding="utf-8"
         )
         parcours_pages += 2
+        _cleanup_orphan_parcours({p.get("slug", "") for p in parcours_list})
         for p in parcours_list:
             slug = p.get("slug", "")
             if not slug:

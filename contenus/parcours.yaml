@@ -1,51 +1,180 @@
 # Déclaration des parcours d'apprentissage ACTU-BASICS.
 #
-# Chaque parcours regroupe des modules dans un ordre pédagogique.
-# Un module (M0, S1…) correspond au préfixe du code des fiches
-# (M0-01, S4-07…). Les fiches sont rattachées automatiquement.
+# Refonte du 18/12/2026 (DEC-102, demande de JG : le site suit les parcours
+# actuels et n'intègre que les vidéos longues manga, DEC-098).
+# Les trois parcours reprennent les listes de lecture YouTube :
+#   « Statistiques | Comprendre les données »,
+#   « Probabilités | Comprendre le hasard »,
+#   « Actuariat | Les mathématiques de l'assurance ».
 #
-# Ajouter un parcours ou un module ne demande qu'une entrée ici,
-# puis `python3 tools/build_site.py`.
+# - `modules` : modules de leçons écrites (préfixe du code des fiches).
+# - `episodes` : vidéos longues manga du parcours, dans l'ordre.
+#     statut : publiee | programmee | en_production
+#     sortie : date de sortie (AAAA-MM-JJ) ; youtube : URL FR / EN quand
+#     la vidéo est publique ; fiche_resume : PDF dans docs/fiches/ ;
+#     lecons : codes des leçons écrites que l'épisode couvre.
+#   La session Diffusion met à jour statut + youtube à chaque publication
+#   (même moment que contenus/registre-publications.yaml), puis
+#   `python3 tools/build_lessons.py`.
 
 parcours:
-  - slug: stats-probas
+  - slug: statistique
     ordre: 1
     titre:
-      fr: "Statistiques & probabilités — Niveau 1"
-      en: "Statistics & probability — Level 1"
+      fr: "Statistiques | Comprendre les données"
+      en: "Statistics | Understanding Data"
     sous_titre:
-      fr: "Lire un chiffre, construire un indicateur, raisonner sur l'incertain."
-      en: "Read a number, build an indicator, reason under uncertainty."
+      fr: "Décrire une étude, collecter, mesurer et résumer des données, du niveau bac aux examens professionnels."
+      en: "Describe a study, collect, measure and summarise data, from high-school level to professional exams."
     description:
-      fr: "Un parcours d'introduction qui part des rappels de calcul et conduit jusqu'aux probabilités conditionnelles. Chaque module prépare le suivant."
-      en: "An introductory path, from basic arithmetic refreshers up to conditional probability. Each module prepares the next."
-    modules: [M0, S1, S2, S3, S4]
+      fr: "Le Parcours statistique en vidéos manga avec Lina, Cubo, John et Marvette : chaque épisode enseigne une compétence, avec définitions formelles, exemples résolus pas à pas, erreurs fréquentes et exercices corrigés. Les leçons écrites approfondissent chaque notion."
+      en: "The Statistics path as manga videos with Lina, Cubo, John and Marvette: each episode teaches one skill, with formal definitions, step-by-step worked examples, common mistakes and solved exercises. The written lessons go deeper into each idea."
+    modules: [M0, S1, S2, S3]
     statut: en_cours   # en_cours | a_venir | complet
+    episodes:
+      - num: 1
+        titre:
+          fr: "Décrire une étude : population, échantillon, variables et échelles de mesure"
+          en: "Describing a study: population, sample, variables and measurement scales"
+        statut: publiee
+        sortie: 2026-12-14
+        youtube:
+          fr: https://www.youtube.com/watch?v=blZ5TAIsz1s
+          en: https://www.youtube.com/watch?v=1oM5-IltPPo
+        fiche_resume:
+          fr: fiches/statistique-01-fr.pdf
+          en: fiches/statistique-01-en.pdf
+        lecons: [S1-01, S1-02, S1-03]
+      - num: 2
+        titre:
+          fr: "D'où viennent les données : sources, échantillons et biais de sélection"
+          en: "Where data come from: sources, samples and selection bias"
+        statut: publiee
+        sortie: 2026-12-18
+        youtube:
+          fr: https://www.youtube.com/watch?v=TxfdRgb3RKc
+          en: https://www.youtube.com/watch?v=-phGtwAFBHQ
+        fiche_resume:
+          fr: fiches/statistique-02-fr.pdf
+          en: fiches/statistique-02-en.pdf
+        lecons: [S1-04, S1-05]
+      - num: 3
+        titre:
+          fr: "Observer ou expérimenter, mesurer juste et repérer les erreurs de données"
+          en: "Observing or experimenting, measuring well and spotting data errors"
+        statut: programmee
+        sortie: 2026-12-19
+        fiche_resume:
+          fr: fiches/statistique-03-fr.pdf
+          en: fiches/statistique-03-en.pdf
+        lecons: [S1-06, S1-12, S1-07]
+      - num: 4
+        titre:
+          fr: "Outils de calcul 1 : fractions, règle de trois, puissances de 10 et notation Σ"
+          en: "Math tools 1: fractions, proportions, powers of 10 and Σ notation"
+        statut: programmee
+        sortie: 2026-12-22
+        lecons: [M0-01, M0-02]
+      - num: 5
+        titre:
+          fr: "Pourcentages, graphiques et premières probabilités : lire un chiffre sans erreur"
+          en: "Percentages, charts and first probabilities: reading a number correctly"
+        statut: programmee
+        sortie: 2026-12-24
+        lecons: [S1-08, S1-09, S1-10, S1-11]
+      - num: 6
+        titre:
+          fr: "Tableaux de fréquences, histogrammes et forme d'une distribution"
+          en: "Frequency tables, histograms and the shape of a distribution"
+        statut: programmee
+        sortie: 2026-12-26
+        lecons: [S2-01, S2-02, S2-03]
 
-  - slug: actuariat
+  - slug: probabilites
     ordre: 2
     titre:
-      fr: "Sciences actuarielles — Pilier A"
-      en: "Actuarial science — Pillar A"
+      fr: "Probabilités | Comprendre le hasard"
+      en: "Probability | Understanding Randomness"
     sous_titre:
-      fr: "Comprendre le métier d'actuaire : risque, prime, provisions."
-      en: "Understand the actuary's work: risk, premiums, reserves."
+      fr: "Expériences aléatoires, dénombrement, probabilités conditionnelles, jusqu'à l'examen P."
+      en: "Random experiments, counting, conditional probability, all the way to Exam P."
     description:
-      fr: "La probabilité et la statistique au service de la mesure, de la tarification et de la gestion des risques. Les exemples utilisent l'entreprise fictive « JG's Holding »."
-      en: "Probability and statistics put to work for measurement, pricing and risk management. Examples use the fictional company “JG's Holding”."
-    modules: [A0, A1, A2]   # A3+ à ajouter quand les fiches existent
+      fr: "Le Parcours probabilités en vidéos manga : il reprend les notions de probabilités du plan statistique et les conduit jusqu'au niveau de l'examen P d'actuariat, sans sauter une étape de calcul."
+      en: "The Probability path as manga videos: it takes the probability topics of the statistics plan and carries them up to actuarial Exam P level, without skipping a step."
+    modules: [S4]
     statut: en_cours
+    episodes:
+      - num: 1
+        titre:
+          fr: "Expérience aléatoire, univers, événements et définition d'une probabilité"
+          en: "Random experiments, sample spaces, events and the definition of probability"
+        statut: programmee
+        sortie: 2026-12-21
+        fiche_resume:
+          fr: fiches/probabilites-01-fr.pdf
+          en: fiches/probabilites-01-en.pdf
+        lecons: [S4-01, S4-05]
 
-  - slug: finance
+  - slug: actuariat
     ordre: 3
     titre:
-      fr: "Mathématiques financières"
-      en: "Financial mathematics"
+      fr: "Actuariat | Les mathématiques de l'assurance"
+      en: "Actuarial Science | The Mathematics of Insurance"
     sous_titre:
-      fr: "Taux, intérêts, actualisation : la valeur du temps."
-      en: "Rates, interest, discounting: the time value of money."
+      fr: "Le métier d'actuaire, puis les mathématiques financières : intérêts, annuités, prêts, obligations."
+      en: "The actuarial profession, then the mathematics of finance: interest, annuities, loans, bonds."
     description:
-      fr: "Les outils mathématiques pour comparer des flux dans le temps : intérêts simples et composés, actualisation, taux d'équivalence."
-      en: "The math toolkit for comparing cash flows over time: simple and compound interest, discounting, equivalent rates."
-    modules: []          # à alimenter (MF1, MF2…)
-    statut: a_venir
+      fr: "Le Parcours actuariel en vidéos manga, une vidéo par séance de l'Actuarial Lab. Les exemples utilisent Actu-Basics Assurance, une entreprise fictive."
+      en: "The Actuarial path as manga videos, one video per Actuarial Lab session. Examples use Actu-Basics Insurance, a fictional company."
+    modules: [A0, A1, A2]
+    statut: en_cours
+    episodes:
+      - num: 1
+        titre:
+          fr: "Le métier d'actuaire : risque, contrat d'assurance et prime pure"
+          en: "The actuarial profession: risk, the insurance contract and the pure premium"
+        statut: programmee
+        sortie: 2026-12-20
+        fiche_resume: {fr: fiches/actuariat-01-fr.pdf, en: fiches/actuariat-01-en.pdf}
+        lecons: [A0-01, A2-01]
+      - num: 2
+        titre:
+          fr: "Intérêt simple et intérêt composé : faire grandir une somme"
+          en: "Simple and compound interest: growing a sum of money"
+        statut: programmee
+        sortie: 2026-12-23
+        fiche_resume: {fr: fiches/actuariat-02-fr.pdf, en: fiches/actuariat-02-en.pdf}
+        lecons: [A1-01]
+      - num: 3
+        titre: {fr: "Intérêt composé et annuités certaines", en: "Compound interest and annuities certain"}
+        statut: programmee
+        sortie: 2026-12-25
+        fiche_resume: {fr: fiches/actuariat-03-fr.pdf, en: fiches/actuariat-03-en.pdf}
+      - num: 4
+        titre: {fr: "Taux nominaux et paiements mensuels", en: "Nominal rates and monthly payments"}
+        statut: programmee
+        sortie: 2026-12-27
+        fiche_resume: {fr: fiches/actuariat-04-fr.pdf, en: fiches/actuariat-04-en.pdf}
+      - num: 5
+        titre: {fr: "Perpétuités et annuités variables", en: "Perpetuities and varying annuities"}
+        statut: programmee
+        sortie: 2026-12-28
+        fiche_resume: {fr: fiches/actuariat-05-fr.pdf, en: fiches/actuariat-05-en.pdf}
+      - num: 6
+        titre: {fr: "Prêts, amortissement et taux de rendement", en: "Loans, amortization and yield rates"}
+        statut: programmee
+        sortie: 2026-12-29
+        fiche_resume: {fr: fiches/actuariat-06-fr.pdf, en: fiches/actuariat-06-en.pdf}
+      - num: 7
+        titre: {fr: "Obligations et courbe des taux", en: "Bonds and the yield curve"}
+        statut: programmee
+        sortie: 2026-12-30
+        fiche_resume: {fr: fiches/actuariat-07-fr.pdf, en: fiches/actuariat-07-en.pdf}
+
+# Autres sites de la famille ACTU-BASICS (cartes sur la page Parcours).
+sites_associes:
+  - titre: {fr: "Excel | Niveau 1 — Fondations", en: "Excel | Level 1 — Foundations"}
+    texte:
+      fr: "Le cours Excel d'Actu-Basics : vidéos, leçons et fichiers d'exercices."
+      en: "The Actu-Basics Excel course: videos, lessons and exercise files."
+    url: https://johngab7.github.io/Actu-Basics-Excel/
