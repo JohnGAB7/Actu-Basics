@@ -1,0 +1,171 @@
+import datetime as dt
+import hashlib
+import json
+
+import pytest
+import yaml
+
+from outils.publication import lot as L
+from outils.publication import robot
+
+UTC = dt.timezone.utc
+VIDEO = b"video-de-test"
+SHA = hashlib.sha256(VIDEO).hexdigest()
+
+
+def manifeste(**autres):
+    brut = {
+        "lot": "essai-01", "description": "Lot d'essai",
+        "fichiers": {"v.mp4": {"sha256": SHA, "octets": len(VIDEO)}},
+        "publications": [
+            {"id": "yt-fr", "plateforme": "youtube", "compte": "youtube_fr", "quand": "2027-01-02 10:00",
+             "titre": "Titre", "description": "Desc", "video": "v.mp4", "langue": "fr"},
+            {"id": "ig-fr", "plateforme": "instagram", "compte": "instagram_fr", "quand": "2027-01-05 13:00",
+             "legende": "Légende", "video": "v.mp4"},
+            {"id": "tt", "plateforme": "tiktok", "compte": "tiktok", "quand": "2027-01-05 13:00",
+             "legende": "Légende", "video": "v.mp4"},
+        ],
+    }
+    brut.update(autres)
+    return brut
+
+
+def test_heure_bruxelles_en_utc():
+    lot = L.charger(yaml.safe_dump(manifeste(), allow_unicode=True))
+    assert lot.publications[0].quand == dt.datetime(2027, 1, 2, 9, 0, tzinfo=UTC)  # hiver : UTC+1
+
+
+def test_empreinte_change_avec_le_contenu():
+    a = L.charger(yaml.safe_dump(manifeste())).empreinte()
+    b = manifeste(); b["publications"][0]["titre"] = "Autre"
+    assert a != L.charger(yaml.safe_dump(b)).empreinte()
+    c = manifeste(); c["fichiers"]["v.mp4"]["sha256"] = "0" * 64
+    assert a != L.charger(yaml.safe_dump(c)).empreinte()
+    assert a == L.charger(yaml.safe_dump(manifeste())).empreinte()
+
+
+@pytest.mark.parametrize("modif, message", [
+    (lambda b: b["publications"][0].update(titre="x" * 101), "100"),
+    (lambda b: b["publications"][0].update(titre="a < b"), "<"),
+    (lambda b: b["publications"][1].update(video="absent.mp4"), "absent.mp4"),
+    (lambda b: b["publications"][1].update(id="yt-fr"), "double"),
+    (lambda b: b["publications"][2].update(plateforme="myspace"), "inconnue"),
+    (lambda b: b["publications"][0].update(quand="02/01/2027"), "illisible"),
+])
+def test_lot_invalide(modif, message):
+    b = manifeste(); modif(b)
+    with pytest.raises(L.LotInvalide, match=message):
+        L.charger(yaml.safe_dump(b))
+
+
+def test_actions_selon_l_heure():
+    lot = L.charger(yaml.safe_dump(manifeste()))
+    yt, ig = lot.publications[0], lot.publications[1]
+    assert L.action(yt, yt.quand - dt.timedelta(days=200)) == "attendre"
+    assert L.action(yt, yt.quand - dt.timedelta(days=3)) == "programmer"
+    assert L.action(yt, yt.quand - dt.timedelta(minutes=5)) == "attendre"
+    assert L.action(yt, yt.quand + dt.timedelta(minutes=5)) == "publier"
+    assert L.action(ig, ig.quand - dt.timedelta(minutes=5)) == "attendre"
+    assert L.action(ig, ig.quand + dt.timedelta(minutes=10)) == "publier"
+    assert L.action(ig, ig.quand + dt.timedelta(hours=3)) == "manquee"
+
+
+class FauxGitHub:
+    def __init__(self, brut, approuve=True):
+        self.texte = yaml.safe_dump(brut, allow_unicode=True)
+        self.approuve = approuve
+        self.etat = {}
+        self.ecritures = 0
+        self.version = {"name": "lot-essai-01", "assets": [{"name": "lot.yaml", "id": 1},
+                                                           {"name": "v.mp4", "id": 2}]}
+        self.empreinte_demandee = None
+
+    def lots(self):
+        return [self.version]
+
+    def actif(self, version, nom):
+        return next((a for a in version["assets"] if a["name"] == nom), None)
+
+    def lire_actif(self, actif):
+        return self.texte.encode()
+
+    def telecharger(self, actif, chemin):
+        open(chemin, "wb").write(VIDEO)
+
+    def approbation(self, lot_id, empreinte):
+        self.empreinte_demandee = empreinte
+        return "https://github.com/run/1" if self.approuve else None
+
+    def lire_etat(self, version):
+        return json.loads(json.dumps(self.etat))
+
+    def ecrire_etat(self, version, etat):
+        self.etat = json.loads(json.dumps(etat)); self.ecritures += 1
+
+
+class FauxClient:
+    appels = []
+
+    def __init__(self, compte):
+        self.compte = compte
+
+    def envoyer(self, p, video, publier_a):
+        FauxClient.appels.append(("youtube", self.compte, publier_a)); return {"id": "abc"}
+
+    def reel(self, p, video):
+        FauxClient.appels.append(("instagram", self.compte)); return {"id": "ig1", "url": "u"}
+
+    def publier(self, p, video):
+        FauxClient.appels.append(("tiktok", self.compte)); return {"id": "t1"}
+
+
+FAB = {k: FauxClient for k in ("youtube", "facebook", "facebook_reel", "instagram", "tiktok")}
+
+
+def test_rien_sans_approbation(monkeypatch):
+    gh = FauxGitHub(manifeste(), approuve=False)
+    FauxClient.appels = []
+    j = robot.traiter_lot(gh, gh.version, dt.datetime(2027, 1, 5, 12, 5, tzinfo=UTC), False, FAB)
+    assert FauxClient.appels == [] and gh.ecritures == 0 and "pas approuvé" in j[0]
+
+
+def test_publie_une_seule_fois_et_respecte_les_audits(monkeypatch):
+    monkeypatch.setenv("YOUTUBE_AUDITE", "oui")
+    monkeypatch.delenv("TIKTOK_AUDITE", raising=False)
+    gh = FauxGitHub(manifeste())
+    FauxClient.appels = []
+    maintenant = dt.datetime(2026, 12, 30, 9, 0, tzinfo=UTC)
+    robot.traiter_lot(gh, gh.version, maintenant, False, FAB)
+    assert FauxClient.appels == [("youtube", "youtube_fr", "2027-01-02T09:00:00Z")]
+    assert gh.etat["yt-fr"]["statut"] == "programmee"
+    apres = dt.datetime(2027, 1, 5, 12, 7, tzinfo=UTC)
+    robot.traiter_lot(gh, gh.version, apres, False, FAB)
+    robot.traiter_lot(gh, gh.version, apres + dt.timedelta(minutes=15), False, FAB)
+    assert FauxClient.appels[1:] == [("instagram", "instagram_fr")]
+    assert gh.etat["ig-fr"]["statut"] == "publiee"
+    assert gh.etat["tt"]["statut"] == "a_la_main"
+
+
+def test_essai_ne_publie_rien(monkeypatch):
+    monkeypatch.setenv("YOUTUBE_AUDITE", "oui")
+    gh = FauxGitHub(manifeste())
+    FauxClient.appels = []
+    j = robot.traiter_lot(gh, gh.version, dt.datetime(2026, 12, 30, tzinfo=UTC), True, FAB)
+    assert FauxClient.appels == [] and gh.ecritures == 0 and j[0].startswith("[essai]")
+
+
+def test_fichier_modifie_refuse(monkeypatch):
+    monkeypatch.setenv("YOUTUBE_AUDITE", "oui")
+    b = manifeste(); b["fichiers"]["v.mp4"]["sha256"] = "1" * 64
+    gh = FauxGitHub(b)
+    FauxClient.appels = []
+    robot.traiter_lot(gh, gh.version, dt.datetime(2026, 12, 30, tzinfo=UTC), False, FAB)
+    assert FauxClient.appels == [] and gh.etat["yt-fr"]["statut"] == "erreur"
+
+
+def test_decoupage_tiktok():
+    from outils.publication.tiktok import morceaux, MORCEAU
+    assert morceaux(3_000_000) == [(0, 2_999_999)]
+    t = 3 * MORCEAU + 123
+    m = morceaux(t)
+    assert len(m) == 3 and m[-1] == (2 * MORCEAU, t - 1) and m[0] == (0, MORCEAU - 1)

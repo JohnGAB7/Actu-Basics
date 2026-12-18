@@ -1,0 +1,46 @@
+# Validation d'un lot de publication par JG (DEC-094).
+# Lancé par Claude quand un lot est prêt. Le premier travail contrôle les fichiers et affiche le
+# tableau des publications ; le second attend l'approbation de JG (environnement « validation-jg »,
+# seul relecteur : JohnGAB7). Le robot ne publie qu'un lot dont ce passage a réussi avec
+# l'approbation de JG, pour l'empreinte exacte inscrite dans le titre du passage.
+name: Validation d'un lot de publication
+run-name: "Validation lot ${{ inputs.lot }} · ${{ inputs.empreinte }}"
+
+on:
+  workflow_dispatch:
+    inputs:
+      lot:
+        description: "Identifiant du lot (version brouillon lot-<id>)"
+        required: true
+      empreinte:
+        description: "Empreinte annoncée du lot (sha256 du manifeste)"
+        required: true
+
+permissions:
+  contents: write  # lire les versions en brouillon
+  actions: read
+
+jobs:
+  controle:
+    name: Contrôle du lot
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q pyyaml requests
+      - name: Contrôler les fichiers et afficher le lot
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          LOT: ${{ inputs.lot }}
+          EMPREINTE: ${{ inputs.empreinte }}
+        run: python -m outils.publication.robot resume --lot "$LOT" --empreinte "$EMPREINTE"
+
+  approbation:
+    name: Approbation de JG
+    needs: controle
+    runs-on: ubuntu-latest
+    environment: validation-jg
+    steps:
+      - run: echo "Lot ${{ inputs.lot }} approuvé (empreinte ${{ inputs.empreinte }})."

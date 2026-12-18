@@ -1,0 +1,117 @@
+# Publication automatique (DEC-094)
+
+Le robot publie les vidéos longues et les Shorts de tous les parcours sur YouTube, la page Facebook,
+Instagram et TikTok, aux heures du calendrier global (`contenus/calendrier-publication.md`, DEC-081).
+Il ne publie **que ce que JG a approuvé lui-même**.
+
+## 1. Comment ça marche
+
+1. **Claude prépare un lot** (par exemple une semaine, ou une vidéo et ses Shorts) : un manifeste
+   `publication/lots/<id>.yaml` (modèle : `outils/publication/modele-lot.yaml`) tiré de la fiche de mise
+   en ligne et du calendrier, avec la source de chaque fichier (artefact du rendu, ou branche de travail
+   pour les fichiers de la bibliothèque). Le flux « Préparer un lot de publication » rassemble les
+   fichiers, les dépose dans une **version GitHub en brouillon** `lot-<id>` (invisible du public, elle
+   n'expire pas) et calcule l'**empreinte** du lot (SHA-256 du manifeste, qui contient l'empreinte de
+   chaque fichier).
+2. **La validation est lancée** dans la foulée (flux « Validation d'un lot de publication »). Le premier travail
+   contrôle les fichiers et affiche le tableau des publications (heure, réseau, compte, titre).
+3. **JG approuve** : GitHub lui envoie un courriel « Review pending » ; il ouvre le passage, lit le
+   tableau, puis « Review deployments » → coche `validation-jg` → **Approve and deploy**
+   (possible depuis l'application mobile GitHub). Sans ce clic, rien ne part.
+4. **Le robot** (flux « Robot de publication », toutes les 15 minutes) :
+   - YouTube et Facebook : envoie la vidéo dès l'approbation, en privé avec la date de sortie
+     (la plateforme publie elle-même à l'heure) ;
+   - Instagram et TikTok (pas de programmation par l'API) : publie à l'heure ;
+   - note tout dans `etat.json` (dans la version du lot) : programmée, publiée, lien, erreur.
+     Une publication n'est jamais faite deux fois. Plus de 2 h de retard : « manquée », rien n'est publié.
+
+Changer un titre, une heure ou un fichier après l'approbation change l'empreinte : le robot s'arrête
+et il faut un nouveau lot et une nouvelle approbation.
+
+## 2. Ce qui reste manuel
+
+- Sous-titres sur Facebook, liste de lecture TikTok, écran de fin et fiches (cartes) YouTube,
+  commentaire épinglé, « vidéo associée » des Shorts YouTube : l'API ne les gère pas.
+- Tant que **Google** n'a pas audité l'application, toute vidéo envoyée par l'API reste
+  **verrouillée en privé pour toujours** : le robot ne touche pas à YouTube tant que la variable
+  `YOUTUBE_AUDITE` ne vaut pas `oui`, et la mention « à publier à la main » apparaît dans l'état.
+- Même règle pour **TikTok** (`TIKTOK_AUDITE`).
+- Facebook et Instagram ne devraient pas demander d'examen de Meta pour les comptes de JG
+  (application en mode développement, JG administrateur) : ils peuvent marcher dès la mise en place.
+- Annuler un lot pas encore commencé : flux « Préparer un lot de publication » avec « Supprimer ».
+
+## 3. Mise en place par JG (une seule fois)
+
+Aucun mot de passe n'est donné à Claude. Les jetons se collent dans GitHub, dans
+**Settings → Environments → publication → Environment secrets** (secrets) ou
+**Environment variables** (variables).
+
+### 3.1 GitHub (5 min)
+1. Dépôt Actu-Basics → **Settings → Environments → New environment** `validation-jg` :
+   cocher **Required reviewers**, ajouter `JohnGAB7` ; **Deployment branches** : « Selected branches », `main`.
+2. **New environment** `publication` : **Deployment branches** : « Selected branches », `main`
+   (aucun relecteur : c'est le robot ; les clés ne servent qu'à la branche principale).
+
+### 3.2 YouTube (30 min, puis l'audit)
+1. https://console.cloud.google.com → nouveau projet « Actu-Basics Publication ».
+2. **API et services → Bibliothèque** → « YouTube Data API v3 » → Activer.
+3. **Google Auth Platform** (écran de consentement) : type Externe, nom « Actu-Basics Publication »,
+   ton adresse en contact ; accès aux données : `.../auth/youtube.upload` et `.../auth/youtube.force-ssl` ;
+   puis **Audience → Publier l'application** (« En production ») : sinon les jetons expirent au bout
+   de 7 jours. L'avertissement « application non validée » est normal pour un usage personnel.
+4. **Clients → Créer un client** : « Application Web », URI de redirection autorisée
+   `https://developers.google.com/oauthplayground`. Noter l'ID client et le code secret →
+   secrets `YOUTUBE_CLIENT_ID` et `YOUTUBE_CLIENT_SECRET`.
+5. https://developers.google.com/oauthplayground → roue dentée → « Use your own OAuth credentials »
+   (coller l'ID et le secret) → à gauche, saisir
+   `https://www.googleapis.com/auth/youtube.upload https://www.googleapis.com/auth/youtube.force-ssl`
+   → **Authorize APIs** → choisir la chaîne française **@actu_basics_fr** → **Exchange authorization code for tokens**
+   → copier le **Refresh token** → secret `YOUTUBE_FR_REFRESH_TOKEN`.
+   Recommencer pour @actu_basics_en (`YOUTUBE_EN_REFRESH_TOKEN`) et la chaîne Excel @actu_basics_excel (`YOUTUBE_EXCEL_REFRESH_TOKEN`), et la chaîne d'anglais de JG @JGsLearningEnglish (`YOUTUBE_ANGLAIS_REFRESH_TOKEN`, compte `youtube_anglais`), en cliquant une seule fois sur « Exchange » (un code ne sert qu'une fois). Contrôle : « Robot de publication » → Run workflow → « Vérifier les accès » affiche la chaîne derrière chaque jeton (DEC-095).
+6. Vérifier chaque chaîne par téléphone (https://www.youtube.com/verify) : vidéos de plus de 15 min et miniatures.
+7. **Audit** : formulaire « YouTube API Services – Audit and Quota Extension »
+   (https://support.google.com/youtube/contact/yt_api_form). Réponses types : outil interne qui
+   programme les vidéos de nos propres chaînes ; aucun autre utilisateur ; données conservées : aucune.
+   Quand Google confirme, créer la variable `YOUTUBE_AUDITE` = `oui`.
+
+### 3.3 Facebook et Instagram (45 min)
+1. Passer actu_basics_fr et actu_basics_en en **compte professionnel** (Créateur ou Entreprise).
+2. Relier chaque compte Instagram à une **page Facebook** (une page ne peut relier qu'un seul compte
+   Instagram) : actu_basics_fr → page « Actu-Basics » ; actu_basics_en → une page anglaise
+   (à choisir : nouvelle page « Actu-Basics English », ou la page Excel).
+3. https://developers.facebook.com → **Créer une app** → cas d'usage « Gérer tout sur votre Page »
+   et « Gérer les messages et le contenu sur Instagram ». Laisser l'app en **mode développement**.
+4. **Outils → Explorateur de l'API Graph** : choisir l'app, « Obtenir un jeton d'utilisateur »,
+   permissions `pages_show_list`, `pages_read_engagement`, `pages_manage_posts`, `business_management`,
+   `instagram_basic`, `instagram_content_publish` → générer.
+5. **Outils → Débogueur de token d'accès** : coller le jeton → « Prolonger le token d'accès ».
+6. Dans l'Explorateur, avec ce jeton prolongé : `me/accounts` → pour chaque page, copier `id`
+   (variable `META_FACEBOOK_ACTU_BASICS_ID`, …) et `access_token` (secret `META_FACEBOOK_ACTU_BASICS_TOKEN`, …) :
+   ce jeton de page n'expire pas. Puis `<id de la page>?fields=instagram_business_account` →
+   variable `META_INSTAGRAM_FR_ID` ; secret `META_INSTAGRAM_FR_TOKEN` = le jeton de cette même page.
+   Pareil pour l'anglais (`META_INSTAGRAM_EN_ID`, `META_INSTAGRAM_EN_TOKEN`) et la page Excel
+   (`META_FACEBOOK_EXCEL_ID`, `META_FACEBOOK_EXCEL_TOKEN`).
+
+### 3.4 TikTok (manuel, DEC-096)
+Décision de JG (17/12/2026, DEC-096) : TikTok est publié à la main pour l'instant ; il sera branché sur le robot plus tard, quand JG le demandera, en suivant les étapes ci-dessous.
+
+Sans audit, TikTok n'accepte que des publications privées sur un compte privé : inutile pour nous.
+Quand le compte Actu-Basics existe (DEC-083), Claude prépare sur le site les pages exigées
+(conditions d'utilisation, confidentialité) et la page de connexion ; JG crée l'app sur
+https://developers.tiktok.com (Login Kit + Content Posting API, publication directe), demande l'audit,
+puis colle `TIKTOK_CLIENT_KEY`, `TIKTOK_CLIENT_SECRET`, `TIKTOK_REFRESH_TOKEN` (à renouveler chaque année)
+et met `TIKTOK_AUDITE` = `oui`.
+
+## 4. Vérifier sans risque
+« Actions → Robot de publication → Run workflow » avec **Essai à blanc** coché : le résumé dit ce qui
+serait fait, sans rien publier.
+
+## 5. Limites connues
+- Quotas YouTube par défaut : 100 envois par jour et 10 000 unités (sous-titres 400, miniature 50,
+  playlist 50) : largement assez.
+- Instagram : 100 publications par l'API par 24 h glissantes et par compte.
+- GitHub peut retarder un passage programmé de quelques minutes : les heures Instagram et TikTok
+  sont donc « à l'heure, à 15 min près ».
+- Fichiers d'une version GitHub : 2 Gio au plus chacun.
+- Code : `outils/publication/` (tests : `python -m pytest outils/publication/tests`),
+  flux `.github/workflows/publication.yml` et `publication-validation.yml`.
