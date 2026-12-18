@@ -114,3 +114,5 @@ Validation d'office (DEC-101, JG, 18/12/2026) : toute vidéo bien produite est v
 Étapes pour JG (DEC-104, JG, 18/12/2026) : chaque fois que JG doit faire quelque chose lui-même (compte, site, GitHub, application), lui donner toutes les étapes une par une, très détaillées : lien direct, chemin exact de chaque menu et bouton, quoi copier et où le coller, ce qu'il doit voir, sur quel appareil, et comment vérifier ; jamais de renvoi à un ancien message ; rappeler de ne jamais envoyer de mot de passe ni de jeton.
 
 Pages Facebook et Instagram (DEC-105, JG, 18/12/2026) : par les jetons du robot, les agents lisent statistiques, commentaires et messages privés des 5 pages (portée éducative) ; ils préviennent JG et proposent des réponses, jamais envoyées sans sa validation.
+
+Rythme sur Meta (DEC-106, 18/12/2026) : pas de publication en cascade ; au plus une vidéo tous les deux jours par page Facebook ou compte Instagram, heures décalées de YouTube, démarrage progressif. TikTok passe au robot dès l'examen de l'application (DEC-107), même prudence.
