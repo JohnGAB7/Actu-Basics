@@ -8,7 +8,7 @@ et l'implémentation sur la branche `claude/library-v2` (Claude).
 | Principe | État | Détail |
 |---|---|---|
 | Une source de vérité structurée | ✅ | YAML des fiches + `contenus/parcours.yaml` ; HTML généré. |
-| Identifiants stables | ✅ | Codes `M0-01`, `S4-07`, `A0-01`, slugs parcours `stats-probas`, etc. |
+| Identifiants stables | ✅ | Codes `M0-01`, `S4-07`, `A0-01`, slugs parcours `statistique`, etc. |
 | Séparation des objets (unité ≠ leçon ≠ vidéo) | 🟡 | Leçon ↔ vidéo séparées (clé `publication:` optionnelle). Unité du programme ≠ leçon : **pas encore modélisée** (le programme existe dans `programme/catalogue/*.txt` mais n'est pas encore relu par le générateur). |
 | Bilinguisme natif | ✅ | FR/EN reliés, canonical + hreflang fr/en/x-default sur chaque page. |
 | Disponibilité explicite | ✅ (partiel) | Badges « Fiche disponible », « Vidéo en ligne » (si URL publiée). Statuts de parcours : `en_cours` / `a_venir` / `complet`. |
