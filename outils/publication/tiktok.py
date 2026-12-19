@@ -22,7 +22,7 @@ import requests
 API = "https://open.tiktokapis.com/v2"
 COFFRE = "robot-tiktok"
 REDIRECTION = "https://johngab7.github.io/Actu-Basics/tiktok/"
-SCOPES = "user.info.basic,video.publish,video.upload"
+SCOPES = "user.info.basic,video.list,video.publish,video.upload"  # video.list : inventaire (JG 19/12)
 
 
 def _fernet():
@@ -118,6 +118,24 @@ class TikTok:
                 r = self.s.put(d["upload_url"], data=f.read(fin - debut + 1), timeout=1800, headers={
                     "Content-Type": "video/mp4", "Content-Range": f"bytes {debut}-{fin}/{taille}"})
                 r.raise_for_status()
+
+    def videos(self, maximum: int = 200) -> list[dict]:
+        """Vidéos publiques déjà en ligne sur le compte (scope video.list), les plus récentes d'abord."""
+        out, curseur = [], None
+        while len(out) < maximum:
+            corps = {"max_count": 20} | ({"cursor": curseur} if curseur else {})
+            r = self.s.post(f"{API}/video/list/?fields=id,title,video_description,create_time,share_url",
+                            json=corps, timeout=60, headers={"Authorization": f"Bearer {self.jeton()}",
+                                                             "Content-Type": "application/json; charset=UTF-8"})
+            d = r.json()
+            if r.status_code >= 400 or d.get("error", {}).get("code", "ok") != "ok":
+                raise RuntimeError(f"TikTok : {d.get('error', d)}")
+            data = d.get("data", {})
+            out += data.get("videos", [])
+            if not data.get("has_more"):
+                break
+            curseur = data.get("cursor")
+        return out
 
     def brouillon(self, video: str) -> dict:
         """Dépose la vidéo dans la boîte de réception TikTok du compte (scope video.upload) :
