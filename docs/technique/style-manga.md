@@ -185,6 +185,10 @@ mieux qu'une image fixe (DEC-062), jamais pour décorer.
 | `ecarts_moyenne` | preuve en image : écarts au-dessus et au-dessous de la moyenne empilés, somme nulle | 4 | `valeurs`, `nom` |
 | `fraction_grille` | b cases dont a colorées, regroupées par le pgcd, fraction simplifiée, décimal et pourcentage | 4 | `numerateur`, `denominateur` |
 | `histogramme` | table de fréquences, axes, barres une à une, polygone, forme de la distribution | 4 | `bornes`, `effectifs`, `forme` |
+| `portefeuille` | n contrats en 100 cases, p % de cases sinistrées, n × p sinistres attendus, coût attendu, puis prime pure p × C (ou p × (C − d) avec une franchise) | 4 | `contrats` (multiple de 100), `probabilite` (pour cent entier), `cout`, `franchise` |
+| `croissance` | un capital placé n années : barres bleues de l'intérêt simple C(1 + i t), puis barres or de l'intérêt composé C(1 + i)^t à côté, année par année, puis l'écart final (les intérêts des intérêts) | 4 | `capital`, `taux` (pour cent), `annees` (2 à 10) |
+| `actualisation` | des montants futurs sur une frise, chacun ramené à la date 0 par une flèche « × v^t » (v = 1/(1 + i)), puis la somme des valeurs actuelles | 4 | `taux` (pour cent), `flux` (1 à 5 couples [date de 0 à 10, montant], dates croissantes) |
+| `fractionnement` | un même taux nominal capitalisé m fois par an : un escalier du facteur (1 + i^(m)/m)^k sur un an par valeur de m, le taux effectif obtenu à droite, puis la limite continue e^(i^(m)) en pointillé | 2 + nombre de m | `taux` (nominal, pour cent), `frequences` (1 à 4 entiers croissants de 1 à 365) |
 
 Manim tourne dans son propre environnement (`LMEC_MANIM_PYTHON`, action `.github/actions/manim` sur GitHub
 Actions) ; sans LaTeX, les formules passent par le mathtext de matplotlib. Les images sont gardées dans
