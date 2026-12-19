@@ -639,5 +639,256 @@ def histogramme(o, d):
     return [e_table, e_axes, e_barres, e_poly]
 
 
+# ---------------------------------------------------------------- portefeuille : de la probabilité à la prime pure
+def portefeuille(o, d):
+    """n contrats en 100 cases (une case = n/100 contrats), p % des cases sinistrées, coût attendu, puis prime pure
+    p × C ; avec `franchise`, chaque sinistre coûte C − d à l'assureur et la prime pure baisse."""
+    mn, lg = o.mn, o.lg
+    x0, y0, x1, y1 = o.zone
+    n, pc, C = d["contrats"], d["probabilite"], d["cout"]
+    fr_ = d.get("franchise")
+    par_case = n // 100
+    k = round(pc)                                    # cases sinistrées sur 100
+    nb = n * pc / 100                                # sinistres attendus
+
+    def n_(v, dec=0):                                 # nombre en mathtext (espace fine, virgule décimale)
+        return fmt(v, lg, dec).replace(",", "{,}").replace(" ", r"\,")
+
+    def m_(v, dec=0):                                 # montant en mathtext
+        t = n_(v, dec)
+        return (t + r"\ \text{€}") if lg == "fr" else (r"\text{€}" + t)
+
+    def p_(v):
+        t = fmt(v / 100, lg, 2 if round(v) == v else 3).replace(",", "{,}")
+        return t
+
+    c = min(52, (y1 - y0 - 170) / 10)
+    gx, gy = x0 + 50, y0 + 70
+    cases = mn.VGroup(*[mn.Square(side_length=o.lg_px(c * 0.86), color=ENCRE, stroke_width=3, fill_color=BLANC,
+                                  fill_opacity=1).move_to(o.px(gx + c * (j + 0.5), gy + c * (i + 0.5)))
+                        for i in range(10) for j in range(10)])
+    # cases sinistrées réparties dans la grille (pas toutes au début), toujours les mêmes
+    rouges = []                                      # cases sinistrées dispersées dans la grille, toujours les mêmes
+    for i in range(k):
+        j = int((i + 0.5) * 10 / k) * 10 + (i * 7 + 3) % 10
+        while j in rouges:
+            j = (j + 1) % 100
+        rouges.append(j)
+    legende = o.texte(mots(lg, f"{fmt(n, lg)} contrats · 1 case = {par_case} contrats",
+                           f"{fmt(n, lg)} policies · 1 cell = {par_case} policies"), 30)
+    legende.move_to(o.px(gx + 5 * c, gy + 10 * c + 40))
+    o.dans_zone(legende)
+    fx = x0 + 50 + 10 * c + (x1 - (x0 + 50 + 10 * c)) / 2
+    l1 = o.formule(rf"n\,p={n_(n)}\times {p_(pc)}={n_(nb)}", taille=64)
+    l1.move_to(o.px(fx, y0 + 90))
+    t1 = o.texte(mots(lg, "sinistres attendus", "expected claims"), 32, ALERTE).next_to(l1, mn.DOWN, buff=o.lg_px(10))
+    cout = C - fr_ if fr_ else C
+    l2 = o.formule(rf"{n_(nb)}\times {m_(cout)}={m_(nb * cout)}", taille=64).move_to(o.px(fx, y0 + 250))
+    t2 = o.texte(mots(lg, "coût attendu pour l'assureur", "expected cost for the insurer"), 32).next_to(l2, mn.DOWN, buff=o.lg_px(10))
+    l3 = o.formule(rf"\dfrac{{{m_(nb * cout)}}}{{{n_(n)}}}={m_(nb * cout / n, 2 if (nb * cout / n) % 1 else 0)}", taille=64)
+    l3.move_to(o.px(fx, y0 + 430))
+    pp = nb * cout / n
+    if fr_:
+        res_tex = rf"{p_(pc)}\times({m_(C)}-{m_(fr_)})={m_(pp, 2 if pp % 1 else 0)}"
+    else:
+        res_tex = rf"p\times C={p_(pc)}\times {m_(C)}={m_(pp, 2 if pp % 1 else 0)}"
+    res = o.carte(o.formule(res_tex, taille=60), fond=OR).move_to(o.px(fx, y1 - 70))
+    larg = o.lg_px(x1 - (x0 + 50 + 10 * c) - 40)
+    for m in (l1, l2, l3, res):
+        if m.width > larg:
+            m.scale(larg / m.width)
+    for m in (l1, l2, l3, t1, t2, res):
+        o.dans_zone(m)
+
+    def e_grille():
+        return o.Suite([[mn.LaggedStart(*[mn.GrowFromCenter(q) for q in cases], lag_ratio=0.01)], [mn.FadeIn(legende)]])
+
+    def e_sinistres():
+        return o.Suite([[mn.LaggedStart(*[cases[i].animate.set_fill(ALERTE) for i in rouges], lag_ratio=0.3)],
+                        [mn.Write(l1), mn.FadeIn(t1)]])
+
+    def e_cout():
+        return o.Suite([[mn.Write(l2)], [mn.FadeIn(t2)]])
+
+    def e_prime():
+        return o.Suite([[mn.Write(l3)], [mn.FadeIn(res, scale=1.3)]])
+
+    return [e_grille, e_sinistres, e_cout, e_prime]
+
+
+# ---------------------------------------------------------------- croissance : intérêt simple contre intérêt composé
+def croissance(o, d):
+    """Un capital C placé n années au taux i : barres de l'intérêt simple C(1 + i t), puis de l'intérêt composé
+    C(1 + i)^t à côté, année par année ; l'écart final est l'intérêt des intérêts."""
+    mn, lg = o.mn, o.lg
+    x0, y0, x1, y1 = o.zone
+    C, pc, n = d["capital"], d["taux"], d["annees"]
+    i = pc / 100
+    simple = [C * (1 + i * t) for t in range(n + 1)]
+    compose = [C * (1 + i) ** t for t in range(n + 1)]
+
+    def n_(v, dec=0):
+        return fmt(v, lg, dec).replace(",", "{,}").replace(" ", r"\,")
+
+    def m_(v, dec=0):
+        t = n_(v, dec)
+        return (t + r"\ \text{€}") if lg == "fr" else (r"\text{€}" + t)
+
+    def dec_(v):
+        return 0 if abs(v - round(v)) < 1e-9 else 2
+
+    R = Repere(o, x0 + 150, y0 + 150, x1 - 520, y1 - 90)
+    hi = compose[-1]
+    pas = pas_joli(hi, 4)
+    hi_ax = math.ceil(hi / pas) * pas
+    gy = R.graduation(0, hi_ax, pas, lg, "gauche", taille=26)
+    largeur = (R.x1 - R.x0) / (n + 1)
+    w = largeur * 0.36
+    X = lambda t: R.x0 + largeur * (t + 0.5)                                # noqa: E731
+    gx = mn.VGroup()
+    for t in range(n + 1):
+        gx.add(o.texte(str(t), 28).move_to(o.px(X(t), R.y1 + 30)))
+    titre_x = o.texte(mots(lg, "années", "years"), 28).move_to(o.px((R.x0 + R.x1) / 2, R.y1 + 66))
+
+    def barre(v, cx, couleur):
+        h = R.y1 - R.y(v, 0, hi_ax)
+        return mn.Rectangle(width=o.lg_px(w), height=o.lg_px(max(h, 1)), color=ENCRE, stroke_width=4,
+                            fill_color=couleur, fill_opacity=1).move_to(o.px(cx, R.y1 - h / 2))
+
+    b_s = [barre(simple[t], X(t) - w / 2 - 3, BLEU) for t in range(n + 1)]
+    b_c = [barre(compose[t], X(t) + w / 2 + 3, OR) for t in range(n + 1)]
+    f_s = o.formule(r"A(t)=C\,(1+i\,t)", taille=64, couleur=BLEU)
+    f_c = o.formule(r"A(t)=C\,(1+i)^{t}", taille=64)
+    leg_s = mn.VGroup(mn.Square(side_length=o.lg_px(34), color=ENCRE, stroke_width=4, fill_color=BLEU, fill_opacity=1),
+                      o.texte(mots(lg, "intérêt simple", "simple interest"), 30))
+    leg_c = mn.VGroup(mn.Square(side_length=o.lg_px(34), color=ENCRE, stroke_width=4, fill_color=OR, fill_opacity=1),
+                      o.texte(mots(lg, "intérêt composé", "compound interest"), 30))
+    for g in (leg_s, leg_c):
+        g.arrange(mn.RIGHT, buff=o.lg_px(14))
+    leg_s.move_to(o.px(x0 + 330, y0 + 40))
+    leg_c.move_to(o.px(x0 + 330, y0 + 95))
+    f_s.next_to(leg_s, mn.RIGHT, buff=o.lg_px(40))
+    f_c.next_to(leg_c, mn.RIGHT, buff=o.lg_px(40))
+    rx = (R.x1 + 60 + x1) / 2
+    ls = o.formule(rf"A({n})={m_(simple[-1], dec_(simple[-1]))}", taille=80, couleur=BLEU)
+    lc = o.formule(rf"A({n})={m_(compose[-1], dec_(compose[-1]))}", taille=80)
+    ecart = compose[-1] - simple[-1]
+    res = o.carte(o.formule(rf"\text{{{mots(lg, 'écart', 'gap')}}}={m_(ecart, dec_(ecart))}", taille=72), fond=OR)
+    note = o.texte(mots(lg, "les intérêts des intérêts", "interest on interest"), 30, ALERTE)
+    larg = o.lg_px(x1 - R.x1 - 80)
+    for m in (ls, lc, res, note):
+        if m.width > larg:
+            m.scale(larg / m.width)
+    ls.move_to(o.px(rx, R.y0 + 60))
+    lc.move_to(o.px(rx, R.y0 + 190))
+    res.move_to(o.px(rx, R.y0 + 340))
+    note.next_to(res, mn.DOWN, buff=o.lg_px(18))
+    for m in (ls, lc, res, note, f_s, f_c, leg_s, leg_c):
+        o.dans_zone(m)
+
+    def e_axes():
+        return o.Suite([[mn.Create(R.axes()), mn.FadeIn(gy), mn.FadeIn(gx), mn.FadeIn(titre_x)]])
+
+    def e_simple():
+        return o.Suite([[mn.FadeIn(leg_s), mn.Write(f_s)],
+                        [mn.LaggedStart(*[mn.GrowFromEdge(b, mn.DOWN) for b in b_s], lag_ratio=0.3)],
+                        [mn.Write(ls)]])
+
+    def e_compose():
+        return o.Suite([[mn.FadeIn(leg_c), mn.Write(f_c)],
+                        [mn.LaggedStart(*[mn.GrowFromEdge(b, mn.DOWN) for b in b_c], lag_ratio=0.3)],
+                        [mn.Write(lc)]])
+
+    def e_ecart():
+        haut = mn.SurroundingRectangle(mn.VGroup(b_s[-1], b_c[-1]), color=ALERTE, stroke_width=TRAIT, buff=0.06)
+        return o.Suite([[mn.Create(haut)], [mn.FadeIn(res, scale=1.3)], [mn.FadeIn(note)]])
+
+    return [e_axes, e_simple, e_compose, e_ecart]
+
+
+# ---------------------------------------------------------------- actualisation : ramener des montants futurs à la date 0
+def actualisation(o, d):
+    """Des montants versés à des dates futures, sur une frise ; chacun est ramené à la date 0 par v^t, v = 1/(1 + i),
+    puis on additionne les valeurs actuelles."""
+    mn, lg = o.mn, o.lg
+    x0, y0, x1, y1 = o.zone
+    pc, flux = d["taux"], [tuple(f) for f in d["flux"]]
+    i = pc / 100
+    n = max(t for t, _ in flux)
+
+    def n_(v, dec=0):
+        return fmt(v, lg, dec).replace(",", "{,}").replace(" ", r"\,")
+
+    def m_(v, dec=0):
+        t = n_(v, dec)
+        return (t + r"\ \text{€}") if lg == "fr" else (r"\text{€}" + t)
+
+    def dec_(v):
+        return 0 if abs(v - round(v)) < 1e-9 else 2
+
+    fx0, fx1, fy = x0 + 120, x1 - 330, y0 + 250
+    X = lambda t: fx0 + (fx1 - fx0) * t / n                                  # noqa: E731
+    frise = mn.Arrow(o.px(fx0 - 40, fy), o.px(fx1 + 70, fy), color=ENCRE, stroke_width=TRAIT, buff=0,
+                     max_tip_length_to_length_ratio=0.03)
+    marques = mn.VGroup()
+    for t in range(n + 1):
+        marques.add(mn.Line(o.px(X(t), fy - 14), o.px(X(t), fy + 14), color=ENCRE, stroke_width=5),
+                    o.texte(str(t), 30).move_to(o.px(X(t), fy + 44)))
+    unite = o.texte(mots(lg, "années", "years"), 28).move_to(o.px(fx1 + 100, fy - 40))
+    vtex = fmt(1 / (1 + i), lg, 6).replace(",", "{,}")
+    fv = o.formule(rf"v=\dfrac{{1}}{{1+i}}=\dfrac{{1}}{{{fmt(1 + i, lg, 2).replace(',', '{,}')}}}={vtex}", taille=56)
+    fv.move_to(o.px(x0 + 40, y0 + 45)).align_to(o.px(x0 + 40, 0), mn.LEFT)
+    boites, fleches, lignes = [], [], []
+    total = 0.0
+    for k, (t, m) in enumerate(flux):
+        b = o.carte(o.formule(m_(m, dec_(m)), taille=44), fond=BLANC).move_to(o.px(X(t), fy - 70))
+        boites.append(b)
+        if t > 0:
+            arc = mn.CurvedArrow(o.px(X(t), fy + 80), o.px(X(0) + 6, fy + 80), angle=-math.pi / 3, color=ALERTE,
+                                 stroke_width=TRAIT - 1)
+            et = o.formule(rf"\times v^{{{t}}}", taille=52, couleur=ALERTE)
+            et.move_to(o.px((X(t) + X(0)) / 2, fy + 80 + (X(t) - X(0)) * 0.134 + 34))
+        else:                                                         # date 0 : facteur 1, rien à actualiser
+            arc = mn.Circle(radius=o.lg_px(26), color=ALERTE, stroke_width=TRAIT - 1).move_to(o.px(X(0), fy))
+            et = o.formule(r"\times 1", taille=44, couleur=ALERTE).move_to(o.px(X(0), fy + 90))
+        fleches.append((arc, et))
+        va = m / (1 + i) ** t
+        total += va
+        terme = rf"{m_(m, dec_(m))}\times {vtex}^{{{t}}}" if t > 0 else m_(m, dec_(m))
+        lg_ = o.formule(rf"{terme}={m_(va, 2)}", taille=52)
+        lignes.append(lg_)
+    base_y = fy + 80 + (X(n) - X(0)) * 0.134 + 100
+    pas_l = min(70, (y1 - 110 - base_y) / max(1, len(lignes)))
+    for k, l_ in enumerate(lignes):
+        l_.move_to(o.px((x0 + x1) / 2, base_y + pas_l * k))
+    res = o.carte(o.formule(rf"{mots(lg, 'VA', 'PV')}={m_(total, 2)}", taille=60), fond=OR)
+    res.move_to(o.px((x0 + x1) / 2, min(y1 - 50, base_y + pas_l * len(lignes) + 40)))
+    larg = o.lg_px(x1 - x0 - 60)
+    for m in (*lignes, res, fv):
+        if m.width > larg:
+            m.scale(larg / m.width)
+    for m in (*lignes, res, fv, *boites, unite):
+        o.dans_zone(m)
+
+    def e_frise():
+        return o.Suite([[mn.Create(frise), mn.FadeIn(marques), mn.FadeIn(unite)],
+                        [mn.LaggedStart(*[mn.FadeIn(b, shift=mn.DOWN * 0.2) for b in boites], lag_ratio=0.3)]])
+
+    def e_v():
+        return [mn.Write(fv)]
+
+    def e_flux():
+        temps = []
+        for (arc, et), l_ in zip(fleches, lignes):
+            temps.append(lambda arc=arc, et=et: [mn.Create(arc), mn.FadeIn(et)])
+            temps.append(lambda l_=l_: [mn.Write(l_)])
+        return o.Suite(temps)
+
+    def e_total():
+        return [mn.FadeIn(res, scale=1.3)]
+
+    return [e_frise, e_v, e_flux, e_total]
+
+
 ANIMATIONS = {f.__name__: f for f in (axe_tronque, double_echelle, surface, puissances_10, somme, ecarts_moyenne,
-                                      fraction_grille, histogramme)}
+                                      fraction_grille, histogramme, portefeuille, croissance, actualisation)}
