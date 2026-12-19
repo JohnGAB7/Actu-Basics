@@ -121,3 +121,21 @@ def test_tiktok_echanger_code(monkeypatch):
     texte = ta.echanger("tiktok_fr", "abc%2A", coffre, s)
     assert s.appels[0][2]["data"]["code"] == "abc*"
     assert coffre.jetons == {"tiktok_fr": "r"} and "Actu-Basics" in texte and "r" not in texte.split("«")[0][-3:]
+
+
+def test_tiktok_prive_avec_legende_avant_examen(tmp_path, monkeypatch):
+    from outils.publication.tiktok import TikTok
+    for k in ("TIKTOK_CLIENT_KEY", "TIKTOK_CLIENT_SECRET"):
+        monkeypatch.setenv(k, "x")
+    monkeypatch.delenv("TIKTOK_AUDITE", raising=False)
+    v = tmp_path / "v.mp4"; v.write_bytes(b"0" * 1000)
+    ok = {"error": {"code": "ok"}}
+    s = Session([Rep({"access_token": "t"}),
+                 Rep({**ok, "data": {"privacy_level_options": ["SELF_ONLY"]}}),
+                 Rep({**ok, "data": {"publish_id": "P", "upload_url": "https://up"}}),
+                 Rep(),
+                 Rep({**ok, "data": {"status": "PUBLISH_COMPLETE"}})])
+    coffre = CoffreMemoire({"tiktok_fr": "r"})
+    res = TikTok("tiktok_fr", s, attente=0, coffre=coffre).publier({"legende": "L", "mode": "prive"}, str(v))
+    assert res["confidentialite"] == "SELF_ONLY"
+    assert s.appels[2][2]["json"]["post_info"]["title"] == "L"
