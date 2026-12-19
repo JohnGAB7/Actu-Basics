@@ -148,6 +148,12 @@ def action(pub: Publication, maintenant: dt.datetime) -> str:
     « publier » : publier tout de suite (Instagram, TikTok à l'heure, ou retard toléré) ;
     « attendre » : trop tôt ; « manquee » : trop tard, à voir avec JG.
     """
+    if pub.plateforme == "tiktok":
+        # Brouillon TikTok bien avant l'heure (JG, 19/12/2026) : ceux du matin dès 6 h 30,
+        # ceux de l'après-midi et du soir dès 13 h 30 (heure de Bruxelles), jamais 30 min avant.
+        if maintenant - pub.quand > RETARD_TOLERE:
+            return "manquee"
+        return "publier" if maintenant >= depot_tiktok(pub.quand) else "attendre"
     ecart = pub.quand - maintenant
     if ecart < -RETARD_TOLERE:
         return "manquee"
@@ -158,6 +164,14 @@ def action(pub: Publication, maintenant: dt.datetime) -> str:
             return "programmer"
         return "publier" if ecart <= dt.timedelta(0) else "attendre"
     return "publier" if ecart <= dt.timedelta(0) else "attendre"
+
+
+def depot_tiktok(quand: dt.datetime, fuseau: str = "Europe/Brussels") -> dt.datetime:
+    """Heure de dépôt du brouillon TikTok : 6 h 30 pour une sortie avant 13 h 30, sinon 13 h 30
+    (heure locale, même jour) ; jamais après l'heure prévue."""
+    local = quand.astimezone(ZoneInfo(fuseau))
+    h, m = (6, 30) if (local.hour, local.minute) < (13, 30) else (13, 30)
+    return min(quand, local.replace(hour=h, minute=m, second=0, microsecond=0))
 
 
 def heure_locale(moment: dt.datetime, fuseau: str = "Europe/Brussels") -> str:

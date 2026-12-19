@@ -153,3 +153,14 @@ def test_instagram_reel_par_video_url(tmp_path, monkeypatch):
     assert d["video_url"] == "https://raw.example/v.mp4" and "upload_type" not in d
     assert len(s.appels) == 4 and "rupload" not in s.appels[1][1]
     assert res == {"id": "M1", "url": "https://instagram.com/reel/x"}
+
+
+def test_tiktok_videos_pagine(monkeypatch):
+    from outils.publication.tiktok import TikTok
+    t = TikTok.__new__(TikTok)
+    t.jeton = lambda: "J"
+    s = Session([Rep({"data": {"videos": [{"id": "1"}], "has_more": True, "cursor": 5}, "error": {"code": "ok"}}),
+                 Rep({"data": {"videos": [{"id": "2"}], "has_more": False}, "error": {"code": "ok"}})])
+    t.s = s
+    assert [v["id"] for v in t.videos()] == ["1", "2"]
+    assert "/video/list/" in s.appels[0][1] and s.appels[1][2]["json"]["cursor"] == 5
