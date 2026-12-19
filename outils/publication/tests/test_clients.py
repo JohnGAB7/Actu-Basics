@@ -139,3 +139,17 @@ def test_tiktok_prive_avec_legende_avant_examen(tmp_path, monkeypatch):
     res = TikTok("tiktok_fr", s, attente=0, coffre=coffre).publier({"legende": "L", "mode": "prive"}, str(v))
     assert res["confidentialite"] == "SELF_ONLY"
     assert s.appels[2][2]["json"]["post_info"]["title"] == "L"
+
+
+def test_instagram_reel_par_video_url(tmp_path, monkeypatch):
+    from outils.publication.meta import Instagram
+    monkeypatch.setenv("META_INSTAGRAM_FR_ID", "IG")
+    monkeypatch.setenv("META_INSTAGRAM_FR_TOKEN", "JETON")
+    v = tmp_path / "v.mp4"; v.write_bytes(b"1")
+    s = Session([Rep({"id": "C1"}), Rep({"status_code": "FINISHED"}), Rep({"id": "M1"}),
+                 Rep({"permalink": "https://instagram.com/reel/x"})])
+    res = Instagram("instagram_fr", s, attente=0).reel({"legende": "L", "video_url": "https://raw.example/v.mp4"}, str(v))
+    d = s.appels[0][2]["data"]
+    assert d["video_url"] == "https://raw.example/v.mp4" and "upload_type" not in d
+    assert len(s.appels) == 4 and "rupload" not in s.appels[1][1]
+    assert res == {"id": "M1", "url": "https://instagram.com/reel/x"}
