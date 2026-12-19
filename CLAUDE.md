@@ -81,6 +81,8 @@ Refonte du Parcours actuariel et Parcours probabilités (DEC-082, JG, 15/12/2026
 
 Publication automatisée (DEC-094, JG, 17/12/2026) : un robot GitHub (GitHub Actions, API officielles YouTube, Meta pour Facebook et Instagram, TikTok) publie selon le calendrier global ; il ne publie qu'un lot validé par JG lui-même (approbation GitHub de son compte, liée à l'empreinte du lot) ; secrets seulement dans GitHub ; tant que les audits Google et TikTok ne sont pas passés, la publication manuelle continue. TikTok reste manuel pour l'instant et sera branché sur le robot plus tard (DEC-096, JG, 17/12/2026). Depuis DEC-103 (JG, 18/12/2026), le robot publie sans le clic de JG : un passage de validation réussi suffit (relecteur retiré de `validation-jg`). Guide : `docs/technique/publication-automatique.md`.
 
+Labs (DEC-113, JG, 19/12/2026) : le site Actuarial Lab est migré dans le site Actu-Basics (`labs/`, servi sous `/labs/<lab>/`), et chaque parcours a son Lab sur le même modèle (statistique, probabilités, actuariat, un module par vidéo) ; un seul moteur ; logos Actu-Basics FR et EN (mention « Stats · Probas · Actuariat » dès que JG fournit les fichiers). Lire `labs/README.md` avant d'y toucher.
+
 Vidéos sur les sites (DEC-098, JG, 17/12/2026) : les sites n'intègrent que les vidéos longues ; les Shorts et TikTok n'y sont que de simples liens, regroupés dans une zone « Format court ».
 
 Consignes valables pour tous (DEC-099, JG, 17/12/2026) : ce que JG dit dans un fil, à n'importe quelle session ou IA, vaut pour tous les agents, même en l'absence de celle qui l'a reçue. Celle-ci en informe toujours les autres le jour même : `DECISION_LOG.md` (et ce fichier si besoin), annonce sur l'issue #88, message aux fils concernés.
