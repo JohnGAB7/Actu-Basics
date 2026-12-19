@@ -103,6 +103,23 @@ class Facebook:
         _verifier(self.s.post(url, data=fin, timeout=300))
         return {"id": video_id, "url": f"https://www.facebook.com/reel/{video_id}"}
 
+    def story(self, p: dict, video: str) -> dict:
+        """Story vidéo de la Page (API Stories), publiée tout de suite : Meta ne sait pas la programmer.
+        Une story ne prend pas de texte et dure 60 s au plus (le robot coupe la vidéo avant)."""
+        url = f"{GRAPH}/{self.page}/video_stories"
+        d = _verifier(self.s.post(url, data={"access_token": self.jeton, "upload_phase": "start"}, timeout=120))
+        video_id = d["video_id"]
+        taille = os.path.getsize(video)
+        with open(video, "rb") as f:
+            _verifier(self.s.post(d.get("upload_url") or f"{RUPLOAD}/video-upload/{VERSION}/{video_id}", data=f,
+                                  timeout=1800, headers={"Authorization": f"OAuth {self.jeton}", "offset": "0",
+                                                         "file_size": str(taille)}))
+        fin = _verifier(self.s.post(url, timeout=300, data={
+            "access_token": self.jeton, "upload_phase": "finish", "video_id": video_id,
+            "is_ai_generated": "true" if p.get("contenu_synthetique", True) else "false"}))
+        post = fin.get("post_id", video_id)
+        return {"id": str(post), "url": f"https://www.facebook.com/stories/{self.page}/{post}"}
+
 
 class Instagram:
     def __init__(self, compte: str, session=None, attente=10, essais=60):

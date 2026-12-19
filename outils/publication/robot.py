@@ -26,6 +26,7 @@ from .meta import Facebook, Instagram
 
 ESSAIS_MAX = 3  # au-delà, l'erreur attend JG ou Claude (statut « erreur » visible dans etat.json)
 NOMS = {"youtube": "YouTube", "facebook": "Facebook (vidéo)", "facebook_reel": "Facebook (Reel)",
+        "facebook_story": "Facebook (story)",
         "instagram": "Instagram (Reel)", "tiktok": "TikTok"}
 
 
@@ -86,7 +87,7 @@ def cmd_resume(gh: GitHub, lot_id: str, attendue: str | None) -> int:
 
 def fabriques():
     return {
-        "youtube": yt.YouTube, "facebook": Facebook, "facebook_reel": Facebook,
+        "youtube": yt.YouTube, "facebook": Facebook, "facebook_reel": Facebook, "facebook_story": Facebook,
         "instagram": Instagram, "tiktok": tk.TikTok,
     }
 
@@ -127,6 +128,23 @@ def etapes_ratees(notes: list[str]) -> list[str]:
     return [e for e in ETAPES_YOUTUBE if any(n.startswith(f"{e} :") for n in notes or [])]
 
 
+DUREE_STORY = 59  # secondes : une story vidéo de Page ne dépasse pas 60 s (API Stories de Meta)
+
+
+def couper_story(video: str, duree: int = DUREE_STORY) -> str:
+    """Garde les `duree` premières secondes (l'accroche du Short) quand la vidéo est plus longue."""
+    import subprocess
+    r = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", video],
+                       capture_output=True, text=True, check=True)
+    if float(r.stdout.strip() or 0) <= duree:
+        return video
+    sortie = video[:-4] + "-story.mp4"
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", video, "-t", str(duree), "-c:v", "libx264", "-preset",
+                    "veryfast", "-crf", "20", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "128k", "-ar", "48000",
+                    "-ac", "2", "-movflags", "+faststart", sortie], check=True)
+    return sortie
+
+
 def executer(p: L.Publication, que_faire: str, chemins: dict, fab) -> dict:
     d = p.donnees
     video = chemins[d["video"]]
@@ -141,6 +159,8 @@ def executer(p: L.Publication, que_faire: str, chemins: dict, fab) -> dict:
         client = fab[p.plateforme](p.compte)
         quand = int(p.quand.timestamp()) if que_faire == "programmer" else None
         return (client.video if p.plateforme == "facebook" else client.reel)(d, video, quand)
+    if p.plateforme == "facebook_story":
+        return fab["facebook_story"](p.compte).story(d, couper_story(video))
     if p.plateforme == "instagram":
         return fab["instagram"](p.compte).reel(d, video)
     if p.plateforme == "tiktok":

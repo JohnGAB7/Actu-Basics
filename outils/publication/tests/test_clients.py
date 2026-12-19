@@ -164,3 +164,32 @@ def test_tiktok_videos_pagine(monkeypatch):
     t.s = s
     assert [v["id"] for v in t.videos()] == ["1", "2"]
     assert "/video/list/" in s.appels[0][1] and s.appels[1][2]["json"]["cursor"] == 5
+
+
+def test_facebook_story(tmp_path, monkeypatch):
+    from outils.publication.meta import Facebook
+    monkeypatch.setenv("META_FACEBOOK_ACTU_BASICS_ID", "PAGE")
+    monkeypatch.setenv("META_FACEBOOK_ACTU_BASICS_TOKEN", "JETON")
+    v = tmp_path / "v.mp4"; v.write_bytes(b"1234567")
+    s = Session([Rep({"video_id": "S1", "upload_url": "https://rupload.facebook.com/video-upload/v25.0/S1"}),
+                 Rep({"success": True}), Rep({"success": True, "post_id": "P9"})])
+    res = Facebook("facebook_actu_basics", s).story({"video": "v.mp4"}, str(v))
+    assert s.appels[0][1].endswith("/PAGE/video_stories") and s.appels[0][2]["data"]["upload_phase"] == "start"
+    assert s.appels[1][1] == "https://rupload.facebook.com/video-upload/v25.0/S1"
+    assert s.appels[1][2]["headers"]["file_size"] == "7"
+    fin = s.appels[2][2]["data"]
+    assert fin["upload_phase"] == "finish" and fin["video_id"] == "S1" and fin["is_ai_generated"] == "true"
+    assert res["id"] == "P9"
+
+
+def test_couper_story(tmp_path):
+    import subprocess
+    from outils.publication.robot import couper_story
+    v = tmp_path / "v.mp4"
+    subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i", "color=c=black:s=540x960:r=24:d=4",
+                    "-f", "lavfi", "-i", "sine=d=4", "-shortest", "-pix_fmt", "yuv420p", str(v)], check=True)
+    assert couper_story(str(v), 10) == str(v)
+    court = couper_story(str(v), 2)
+    d = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", court],
+                             capture_output=True, text=True).stdout)
+    assert court.endswith("-story.mp4") and d <= 2.2
