@@ -309,6 +309,20 @@ def cmd_verifier() -> int:
             titre = v["titre"].replace("|", "/")
             t.append(f"| {v['date']} | {vis} | {v['duree']} | {titre} | https://youtu.be/{v['id']} |")
         inventaire.append("\n".join(t))
+    from .meta import Instagram
+    for c in [c for c in COMPTES["meta"] if c.startswith("instagram_")]:
+        if not os.environ.get(f"META_{c.upper()}_TOKEN"):
+            continue
+        try:
+            pubs = Instagram(c).publications()
+        except Exception as e:
+            inventaire.append(f"\n### {c}\n\nERREUR : {str(e)[:200]}")
+            continue
+        t = [f"\n### {c} ({len(pubs)} publications)\n", "| Date | Type | Légende | Lien |", "|---|---|---|---|"]
+        for m in pubs:
+            leg = (m.get("caption") or "").replace("|", "/").replace("\n", " ")[:80]
+            t.append(f"| {m.get('timestamp', '')[:16]} | {m.get('media_product_type') or m.get('media_type', '')} | {leg} | {m.get('permalink', '')} |")
+        inventaire.append("\n".join(t))
     for c in ("tiktok_fr", "tiktok_en", "tiktok_excel", "tiktok_anglais", "tiktok_humankind"):
         try:
             vids = tk.TikTok(c).videos()

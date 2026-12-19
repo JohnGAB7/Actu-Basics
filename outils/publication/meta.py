@@ -110,16 +110,31 @@ class Instagram:
         self.s = session or requests.Session()
         self.attente, self.essais = attente, essais
 
+    def publications(self, limite: int = 100) -> list[dict]:
+        """Publications déjà en ligne (date, type, début de légende, lien), les plus récentes d'abord."""
+        d = _verifier(self.s.get(f"{GRAPH}/{self.ig}/media", timeout=60, params={
+            "fields": "timestamp,media_type,media_product_type,caption,permalink",
+            "limit": str(limite), "access_token": self.jeton}))
+        return d.get("data", [])
+
     def reel(self, p: dict, video: str) -> dict:
-        d = _verifier(self.s.post(f"{GRAPH}/{self.ig}/media", timeout=120, data={
-            "access_token": self.jeton, "media_type": "REELS", "upload_type": "resumable",
-            "caption": p["legende"], "share_to_feed": "true"}))
-        conteneur = d["id"]
-        taille = os.path.getsize(video)
-        with open(video, "rb") as f:
-            _verifier(self.s.post(d.get("uri") or f"{RUPLOAD}/ig-api-upload/{VERSION}/{conteneur}", data=f,
-                                  timeout=1800, headers={"Authorization": f"OAuth {self.jeton}",
-                                                         "offset": "0", "file_size": str(taille)}))
+        base = {"access_token": self.jeton, "media_type": "REELS",
+                "caption": p["legende"], "share_to_feed": "true"}
+        if p.get("video_url"):
+            # Instagram va chercher lui-même la vidéo à une adresse publique (dépôt public) :
+            # contourne l'envoi « resumable » qui échoue (ProcessingFailedError, 18/12/2026).
+            d = _verifier(self.s.post(f"{GRAPH}/{self.ig}/media", timeout=120,
+                                      data={**base, "video_url": p["video_url"]}))
+            conteneur = d["id"]
+        else:
+            d = _verifier(self.s.post(f"{GRAPH}/{self.ig}/media", timeout=120,
+                                      data={**base, "upload_type": "resumable"}))
+            conteneur = d["id"]
+            taille = os.path.getsize(video)
+            with open(video, "rb") as f:
+                _verifier(self.s.post(d.get("uri") or f"{RUPLOAD}/ig-api-upload/{VERSION}/{conteneur}", data=f,
+                                      timeout=1800, headers={"Authorization": f"OAuth {self.jeton}",
+                                                             "offset": "0", "file_size": str(taille)}))
         for _ in range(self.essais):
             etat = _verifier(self.s.get(f"{GRAPH}/{conteneur}", timeout=60,
                                         params={"fields": "status_code,status", "access_token": self.jeton}))
