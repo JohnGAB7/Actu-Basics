@@ -31,6 +31,12 @@ EXEMPLES = {
     "ecarts_moyenne": ({"valeurs": [12, 15, 9, 20, 14]}, 4),
     "fraction_grille": ({"numerateur": 18, "denominateur": 24}, 4),
     "histogramme": ({"bornes": [0, 10, 20, 30], "effectifs": [4, 9, 5]}, 4),
+    "portefeuille": ({"contrats": 2000, "probabilite": 3, "cout": 400, "franchise": 50}, 4),
+    "croissance": ({"capital": 1000, "taux": 10, "annees": 5}, 4),
+    "actualisation": ({"taux": 5, "flux": [[2, 2000], [5, 3000]]}, 4),
+    "fractionnement": ({"taux": 6, "frequences": [1, 4, 12]}, 5),
+    "perpetuite": ({"montant": 10000, "taux": 5, "annees": 50}, 3),
+    "amortissement": ({"capital": 10000, "taux": 6, "annees": 5}, 4),
 }
 
 
@@ -49,6 +55,17 @@ def test_chaque_animation_a_un_exemple_et_un_nombre_d_etapes(nom):
     ("surface", {"valeurs": [150, 450.5], "etiquettes": ["a", "b"]}),
     ("fraction_grille", {"numerateur": 3, "denominateur": 4}),
     ("histogramme", {"bornes": [0, 10, 25], "effectifs": [3, 4]}),
+    ("portefeuille", {"contrats": 2050, "probabilite": 3, "cout": 400}),
+    ("portefeuille", {"contrats": 2000, "probabilite": 3, "cout": 400, "franchise": 400}),
+    ("croissance", {"capital": 1000, "taux": 10, "annees": 12}),
+    ("croissance", {"capital": 1000, "taux": 40, "annees": 5}),
+    ("actualisation", {"taux": 5, "flux": [[5, 3000], [2, 2000]]}),
+    ("actualisation", {"taux": 5, "flux": [[12, 3000]]}),
+    ("actualisation", {"taux": 5, "flux": [[0, 1], [1, 1], [2, 1], [3, 1], [4, 1], [5, 1]]}),
+    ("fractionnement", {"taux": 6, "frequences": [12, 4]}),
+    ("fractionnement", {"taux": 6, "frequences": [1, 2, 4, 12, 365]}),
+    ("perpetuite", {"montant": 1, "taux": 2.5, "croissance": 3, "annees": 40}),
+    ("amortissement", {"capital": 10000, "taux": 6, "annees": 30}),
     ("axe_tronque", {"abscisses": ["a", "b"], "valeurs": [100, 160], "tronque": {"min": 140, "max": 150, "pas": 2}}),
     ("somme", {}),
 ])
