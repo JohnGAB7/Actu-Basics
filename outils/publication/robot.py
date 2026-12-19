@@ -154,7 +154,23 @@ def bloque(p: L.Publication) -> str | None:
     return None
 
 
-def traiter_lot(gh: GitHub, version: dict, maintenant: dt.datetime, essai: bool, fab=None) -> list[str]:
+FICHIER_ANNULATIONS = os.path.join(os.path.dirname(__file__), "..", "..", "publication", "annulations.yaml")
+
+
+def annulations(chemin: str = FICHIER_ANNULATIONS) -> set[str]:
+    """Publications retirées d'un lot déjà commencé (« <lot>:<publication> »), décidées dans le fil Diffusion.
+    Un lot commencé ne peut plus être redéposé : cette liste versionnée évite qu'une publication parte."""
+    import yaml
+    if not os.path.isfile(chemin):
+        return set()
+    with open(chemin, encoding="utf-8") as f:
+        d = yaml.safe_load(f) or {}
+    return {str(x) for x in d.get("annulees", [])}
+
+
+def traiter_lot(gh: GitHub, version: dict, maintenant: dt.datetime, essai: bool, fab=None,
+                annulees: set[str] | None = None) -> list[str]:
+    annulees = annulations() if annulees is None else annulees
     fab = fab or fabriques()
     lot = charger_lot(gh, version)
     empreinte = lot.empreinte()
@@ -184,7 +200,14 @@ def traiter_lot(gh: GitHub, version: dict, maintenant: dt.datetime, essai: bool,
                                f"{'tout est en place' if not etapes_ratees(notes) else 'encore à refaire : ' + ', '.join(etapes_ratees(notes))}")
                 gh.ecrire_etat(version, etat)
                 continue
-            if deja.get("statut") in ("programmee", "publiee", "manquee", "a_la_main"):
+            if deja.get("statut") in ("programmee", "publiee", "manquee", "a_la_main", "annulee"):
+                continue
+            if f"{lot.id}:{p.id}" in annulees:
+                etat[p.id] = {"statut": "annulee", "le": maintenant.isoformat(),
+                              "note": "retirée (publication/annulations.yaml)"}
+                journal.append(f"{p.id} : annulée (publication/annulations.yaml)")
+                if not essai:
+                    gh.ecrire_etat(version, etat)
                 continue
             if deja.get("statut") == "erreur" and deja.get("essais", 0) >= ESSAIS_MAX:
                 continue
