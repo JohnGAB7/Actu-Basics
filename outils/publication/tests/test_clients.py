@@ -193,3 +193,18 @@ def test_couper_story(tmp_path):
     d = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", court],
                              capture_output=True, text=True).stdout)
     assert court.endswith("-story.mp4") and d <= 2.2
+
+
+def test_facebook_statistiques(monkeypatch):
+    from outils.publication.meta import Facebook
+    monkeypatch.setenv("META_FACEBOOK_EXCEL_ID", "PAGE")
+    monkeypatch.setenv("META_FACEBOOK_EXCEL_TOKEN", "JETON")
+    s = Session([Rep({"name": "P", "followers_count": 12, "fan_count": 10}),
+                 Rep({"data": [{"id": "V1", "title": "Long", "created_time": "2026-12-18T10:00:00+0000"}]}),
+                 Rep({"data": [{"id": "R1", "description": "Short", "created_time": "2026-12-19T10:00:00+0000"}]}),
+                 Rep(code=400),
+                 Rep({"data": [{"values": [{"value": 57}]}]}),
+                 Rep({"data": [{"values": [{"value": 9}]}]})])
+    st = Facebook("facebook_excel", s).statistiques()
+    assert st["page"]["followers_count"] == 12
+    assert [(v["id"], v["sorte"], v["vues"]) for v in st["videos"]] == [("V1", "vidéo", 57), ("R1", "Reel", 9)]

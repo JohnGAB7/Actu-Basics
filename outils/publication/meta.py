@@ -59,6 +59,38 @@ class Facebook:
             raise RuntimeError("vidéo d'une autre page")
         return d.get("title") or ""
 
+    def statistiques(self, limite: int = 50) -> dict:
+        """Abonnés de la page et vues de ses vidéos et Reels récents (lecture seule, peu d'appels)."""
+        jeton = {"access_token": self.jeton}
+        page = _verifier(self.s.get(f"{GRAPH}/{self.page}", timeout=60,
+                                    params={**jeton, "fields": "name,followers_count,fan_count"}))
+        videos = []
+        for chemin, sorte in (("videos", "vidéo"), ("video_reels", "Reel")):
+            try:
+                d = _verifier(self.s.get(f"{GRAPH}/{self.page}/{chemin}", timeout=60, params={
+                    **jeton, "limit": str(limite), "fields": "id,title,description,created_time,permalink_url"}))
+            except Exception as e:
+                videos.append({"sorte": sorte, "erreur": str(e)[:150]})
+                continue
+            for v in d.get("data", []):
+                videos.append({**v, "sorte": sorte})
+        vus = {}
+        for v in videos:
+            if "id" not in v or v["id"] in vus:
+                continue
+            vus[v["id"]] = v
+            for metrique in ("blue_reels_play_count", "total_video_views", "post_video_views"):
+                try:
+                    d = _verifier(self.s.get(f"{GRAPH}/{v['id']}/video_insights", timeout=60,
+                                             params={**jeton, "metric": metrique}))
+                    vals = (d.get("data") or [{}])[0].get("values") or [{}]
+                    if vals[0].get("value") is not None:
+                        v["vues"] = vals[0]["value"]
+                        break
+                except Exception:
+                    continue
+        return {"page": page, "videos": sorted(vus.values(), key=lambda v: v.get("created_time", ""))}
+
     def supprimer(self, video_id: str) -> None:
         _verifier(self.s.delete(f"{GRAPH}/{video_id}", params={"access_token": self.jeton}, timeout=60))
 

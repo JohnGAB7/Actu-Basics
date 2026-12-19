@@ -357,6 +357,21 @@ def cmd_verifier() -> int:
             leg = (m.get("caption") or "").replace("|", "/").replace("\n", " ")[:80]
             t.append(f"| {m.get('timestamp', '')[:16]} | {m.get('media_product_type') or m.get('media_type', '')} | {leg} | {m.get('permalink', '')} |")
         inventaire.append("\n".join(t))
+    for c in [c for c in COMPTES["meta"] if c.startswith("facebook_")]:
+        if not os.environ.get(f"META_{c.upper()}_TOKEN"):
+            continue
+        try:
+            st = Facebook(c).statistiques()
+        except Exception as e:
+            inventaire.append(f"\n### {c}\n\nERREUR : {str(e)[:200]}")
+            continue
+        pg = st["page"]
+        t = [f"\n### {c} : {pg.get('followers_count', '?')} abonnés, {pg.get('fan_count', '?')} mentions J'aime "
+             f"({len(st['videos'])} vidéos)\n", "| Date | Sorte | Vues | Titre | Lien |", "|---|---|---|---|---|"]
+        for v in st["videos"]:
+            titre = (v.get("title") or v.get("description") or v.get("erreur") or "").replace("|", "/").replace("\n", " ")[:70]
+            t.append(f"| {v.get('created_time', '')[:16]} | {v['sorte']} | {v.get('vues', '?')} | {titre} | {v.get('permalink_url', '')} |")
+        inventaire.append("\n".join(t))
     for c in ("tiktok_fr", "tiktok_en", "tiktok_excel", "tiktok_anglais", "tiktok_humankind"):
         try:
             vids = tk.TikTok(c).videos()
