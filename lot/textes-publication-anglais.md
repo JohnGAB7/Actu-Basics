@@ -784,6 +784,181 @@ Owner + 's + thing. Full lesson: link in bio.
 #learnenglish #possessive #englishtips #englishforbeginners #A1English
 ```
 
+### A1-016 — file du robot : proposition 31/12 à 18 h (longue), Short le lendemain
+
+**Titre YouTube et Facebook** : `There Is / There Are: there's a bank, there are two cafés | English A1 Lesson 16`
+
+**Description**
+```
+Learn there is and there are in English, with negatives and questions.
+
+In this lesson:
+• there is (there's) + singular or uncountable noun
+• there are + plural noun: there are two banks
+• negatives: there isn't, there aren't, there's no, there are no
+• questions: Is there a bus stop near here? Are there any shops?
+• there, their or they're?
+
+Full lesson with audio, exercises and review cards:
+https://johngab7.github.io/JG-s-Learning-English/en/lessons/a1-016/
+
+Next lesson: Prepositions of place (A1-017).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #thereis #englishgrammar #englishforbeginners #A1English
+```
+**Tags** : there is there are, there's, is there are there, there their they're, A1 english, english for beginners, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Describe your street: write one sentence with "there is" and one with "there are".`
+
+**Short, titre (YouTube)** : `There is two banks ❌ There are two banks ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"There is two banks" ❌ → "There are two banks" ✅
+Plural noun: there are. Full lesson: link in bio.
+#learnenglish #thereis #englishtips #englishforbeginners #A1English
+```
+
+### A1-017 — file du robot : proposition 1/01 à 18 h (longue), Short le lendemain
+
+**Titre YouTube et Facebook** : `Prepositions of Place: in, on, at, under, next to | English A1 Lesson 17`
+
+**Description**
+```
+Learn the prepositions of place in English: in, on, at, under, next to, between, opposite.
+
+In this lesson:
+• in: a closed space or an area (in a room, in Liège)
+• on: a surface (on the table, on the wall, on the second floor)
+• at: an exact point or an address (at 8 Rue Léopold, at the station)
+• in the photo, on TV, on the radio, on page 5
+• on the bus, in the car
+
+Full lesson with audio, exercises and review cards:
+https://johngab7.github.io/JG-s-Learning-English/en/lessons/a1-017/
+
+Next lesson: Prepositions of time (A1-018).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #prepositions #englishgrammar #englishforbeginners #A1English
+```
+**Tags** : prepositions of place, in on at, next to, between, opposite, A1 english, english for beginners, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Where is your phone right now? Answer with a preposition of place.`
+
+**Short, titre (YouTube)** : `I'm in the bus ❌ I'm on the bus ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"I'm in the bus" ❌ → "I'm on the bus" ✅
+Bus, train, plane: on. Full lesson: link in bio.
+#learnenglish #prepositions #englishtips #englishforbeginners #A1English
+```
+
+### A1-018 — file du robot : proposition 2/01 à 18 h (longue), Short le lendemain
+
+**Titre YouTube et Facebook** : `Prepositions of Time: at, on, in (at 6, on Monday, in May) | English A1 Lesson 18`
+
+**Description**
+```
+Learn the prepositions of time in English with the pyramid: at, on, in.
+
+In this lesson:
+• at + a clock time or an exact moment: at six, at midnight, at the weekend
+• on + a day or a date: on Monday, on 21 March
+• in + a month, a season, a year, a century: in May, in 2026
+• in the morning, in the afternoon, but at night
+• no preposition before next, last, this, every
+
+Full lesson with audio, exercises and review cards:
+https://johngab7.github.io/JG-s-Learning-English/en/lessons/a1-018/
+
+Next lesson: The alphabet and spelling your name (A1-019).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #prepositions #englishgrammar #englishforbeginners #A1English
+```
+**Tags** : prepositions of time, at on in, at the weekend, in the morning, A1 english, english for beginners, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 When is your birthday? Answer with "on" or "in".`
+
+**Short, titre (YouTube)** : `in Monday ❌ on Monday ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"in Monday" ❌ → "on Monday" ✅
+Days and dates: on. Full lesson: link in bio.
+#learnenglish #prepositions #englishtips #englishforbeginners #A1English
+```
+
+### A1-019 — file du robot : proposition 3/01 à 18 h (longue), Short le lendemain
+
+**Titre YouTube et Facebook** : `The English Alphabet: letters, spelling your name, phone alphabet | English A1 Lesson 19`
+
+**Description**
+```
+Learn the English alphabet and how to spell your name, your email and your address.
+
+In this lesson:
+• the letters in groups that rhyme: A, H, J, K / B, C, D, E…
+• the hard letters for French speakers: E, I, G, J, R, W, Y
+• double letters: double L, double S
+• asking and checking: How do you spell that? Was that M for Mike?
+• the phone alphabet: Alpha, Bravo, Charlie…
+
+Full lesson with audio, exercises and review cards:
+https://johngab7.github.io/JG-s-Learning-English/en/lessons/a1-019/
+
+Next lesson: Numbers from 20 to 1,000 (A1-020).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishalphabet #englishgrammar #englishforbeginners #A1English
+```
+**Tags** : english alphabet, spelling in english, how do you spell, phone alphabet, A1 english, english for beginners, english pronunciation
+
+**Commentaire épinglé** : `Your turn! 👇 Spell your first name in English, letter by letter!`
+
+**Short, titre (YouTube)** : `E said like "eh" ❌ E = /iː/ ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+E sounds like "ee" in English, not like "eh" ✅
+Learn the letters in groups that rhyme. Full lesson: link in bio.
+#learnenglish #englishalphabet #englishtips #englishforbeginners #A1English
+```
+
+### A1-020 — file du robot : proposition 4/01 à 18 h (longue), Short le lendemain
+
+**Titre YouTube et Facebook** : `Numbers from 20 to 1,000 in English: forty, hundred, prices | English A1 Lesson 20`
+
+**Description**
+```
+Learn the numbers from 20 to 1,000 in English, with prices and big numbers.
+
+In this lesson:
+• the tens: twenty, thirty, forty (not fourty), fifty, eighty
+• compound numbers with a hyphen: twenty-one, ninety-nine
+• hundreds: two hundred and fifty (UK), two thousand (no -s)
+• -TEEN or -TY: hear the stress (fourTEEN or FORty)
+• prices: £4.50 = four pounds fifty
+
+Full lesson with audio, exercises and review cards:
+https://johngab7.github.io/JG-s-Learning-English/en/lessons/a1-020/
+
+Next lesson: Telling the time (A1-021).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishnumbers #englishgrammar #englishforbeginners #A1English
+```
+**Tags** : numbers in english, numbers 20 to 1000, forty spelling, hundred thousand, prices in english, A1 english, english for beginners
+
+**Commentaire épinglé** : `Your turn! 👇 Write your year of birth in words!`
+
+**Short, titre (YouTube)** : `fourty ❌ forty ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"fourty" ❌ → "forty" ✅
+Four loses its u in forty. Full lesson: link in bio.
+#learnenglish #englishnumbers #englishtips #englishforbeginners #A1English
+```
+
 ## 7. Après chaque publication
 
 - M'envoyer le **lien YouTube** de chaque vidéo longue (je l'intègre au site).
