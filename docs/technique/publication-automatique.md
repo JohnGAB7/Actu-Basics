@@ -113,8 +113,8 @@ secrets `TIKTOK_CLIENT_KEY`, `TIKTOK_CLIENT_SECRET`, variable `TIKTOK_CLIENT_KEY
 pour afficher le lien d'autorisation : un secret serait masqué dans le journal).
 
 Relier un compte (une fois par compte : `tiktok_fr`, `tiktok_en`, `tiktok_excel`, `tiktok_anglais`,
-`tiktok_humankind` ; les @ peuvent changer sans rien casser) : Actions › « TikTok : relier un compte » ›
-Run workflow, compte choisi, code vide → le résumé donne un lien ; JG l'ouvre, se connecte au compte,
+`tiktok_humankind` ; les @ peuvent changer sans rien casser) : Actions › « TikTok : relier le compte <@> » (un flux par compte) ›
+Run workflow, code vide → le résumé donne un lien ; JG l'ouvre, se connecte au compte,
 accepte, copie le code de la page de retour, puis relance le flux avec ce code (il expire en quelques minutes).
 Le jeton est rangé **chiffré** (clé tirée de `TIKTOK_CLIENT_SECRET`) dans la version brouillon
 `robot-tiktok` ; le robot le renouvelle seul. Ne pas supprimer cette version.

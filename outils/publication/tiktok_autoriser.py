@@ -1,4 +1,4 @@
-"""Relier un compte TikTok au robot (flux « TikTok : relier un compte »).
+"""Relier un compte TikTok au robot (flux « TikTok : relier le compte … »).
 
 1. `lien <compte>` : affiche l'adresse d'autorisation. JG l'ouvre, se connecte au compte TikTok
    voulu et accepte ; la page https://johngab7.github.io/Actu-Basics/tiktok/ affiche un code.
@@ -21,14 +21,15 @@ COMPTES = ("tiktok_fr", "tiktok_en", "tiktok_excel", "tiktok_anglais", "tiktok_h
 
 def lien(compte: str) -> str:
     return "https://www.tiktok.com/v2/auth/authorize/?" + urllib.parse.urlencode({
-        "client_key": os.environ["TIKTOK_CLIENT_KEY"], "scope": tk.SCOPES, "response_type": "code",
-        "redirect_uri": tk.REDIRECTION, "state": compte})
+        "client_key": os.environ["TIKTOK_CLIENT_KEY"].strip(), "scope": tk.SCOPES, "response_type": "code",
+        "redirect_uri": tk.REDIRECTION, "state": compte,
+        "disable_auto_auth": "1"})  # toujours l'écran d'autorisation : on voit quel compte est connecté
 
 
 def echanger(compte: str, code: str, coffre, session=None) -> str:
     s = session or requests.Session()
     r = s.post(f"{tk.API}/oauth/token/", timeout=60, data={
-        "client_key": os.environ["TIKTOK_CLIENT_KEY"], "client_secret": os.environ["TIKTOK_CLIENT_SECRET"],
+        "client_key": os.environ["TIKTOK_CLIENT_KEY"].strip(), "client_secret": os.environ["TIKTOK_CLIENT_SECRET"].strip(),
         "code": urllib.parse.unquote(code.strip()), "grant_type": "authorization_code",
         "redirect_uri": tk.REDIRECTION})
     d = r.json()

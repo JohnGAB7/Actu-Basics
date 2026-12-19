@@ -87,10 +87,10 @@ class TikTok:
             jetons = self.coffre.lire() if self.coffre else {}
             ancien = jetons.get(self.compte) or os.environ.get(f"{self.compte.upper()}_REFRESH_TOKEN")
             if not ancien:
-                raise RuntimeError(f"TikTok : compte {self.compte} pas encore relié (flux « TikTok : relier un compte »)")
+                raise RuntimeError(f"TikTok : compte {self.compte} pas encore relié (flux « TikTok : relier le compte … »)")
             r = self.s.post(f"{API}/oauth/token/", timeout=60, data={
-                "client_key": os.environ["TIKTOK_CLIENT_KEY"],
-                "client_secret": os.environ["TIKTOK_CLIENT_SECRET"],
+                "client_key": os.environ["TIKTOK_CLIENT_KEY"].strip(),
+                "client_secret": os.environ["TIKTOK_CLIENT_SECRET"].strip(),
                 "grant_type": "refresh_token", "refresh_token": ancien})
             r.raise_for_status()
             d = r.json()
