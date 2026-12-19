@@ -1,6 +1,7 @@
 # Bannières et couvertures des réseaux ACTU-BASICS
 
 Refaites le 17/12/2026 à partir des maquettes de JG (DEC-092), aux couleurs du logo sombre officiel. Version retenue par JG : **sans le disque du logo**, qui est déjà la photo de profil de la chaîne, juste à côté de la bannière.
+Depuis le 19/12/2026 (JG), plus de pastille « Français » / « English » : la langue se lit au slogan et au nom de la chaîne.
 
 | Chaîne | À téléverser sur YouTube (2560 × 1440) | Format des maquettes (2172 × 724) |
 |---|---|---|
