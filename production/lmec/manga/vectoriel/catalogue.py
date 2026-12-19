@@ -132,5 +132,112 @@ def histogramme(d: dict) -> int:
     return 4
 
 
+def portefeuille(d: dict) -> int:
+    """Un portefeuille de n contrats en 100 cases, p % sinistrés, coût attendu, prime pure p × C (avec `franchise` :
+    p × (C − d)). Étapes : grille ; sinistres attendus ; coût attendu ; prime pure."""
+    _exiger(d, "contrats", "probabilite", "cout")
+    n, p, c = d["contrats"], d["probabilite"], d["cout"]
+    if not (isinstance(n, int) and n % 100 == 0 and 100 <= n <= 1_000_000):
+        raise PageInvalide("vecto portefeuille : contrats multiple de 100 (100 à 1 000 000)")
+    if not (isinstance(p, int) and 1 <= p <= 30):
+        raise PageInvalide("vecto portefeuille : probabilite en pour cent entier (1 à 30)")
+    if c <= 0 or (d.get("franchise") is not None and not 0 < d["franchise"] < c):
+        raise PageInvalide("vecto portefeuille : coût positif, franchise entre 0 et le coût")
+    return 4
+
+
+def croissance(d: dict) -> int:
+    """Un capital placé n années : barres de l'intérêt simple puis de l'intérêt composé, année par année, et
+    l'écart final. Étapes : axes ; intérêt simple ; intérêt composé ; écart."""
+    _exiger(d, "capital", "taux", "annees")
+    c, i, n = d["capital"], d["taux"], d["annees"]
+    if not (isinstance(c, (int, float)) and 0 < c <= 1_000_000):
+        raise PageInvalide("vecto croissance : capital entre 0 et 1 000 000")
+    if not (isinstance(i, (int, float)) and 0.5 <= i <= 25):
+        raise PageInvalide("vecto croissance : taux en pour cent (0,5 à 25)")
+    if not (isinstance(n, int) and 2 <= n <= 10):
+        raise PageInvalide("vecto croissance : annees entier de 2 à 10")
+    return 4
+
+
+def fractionnement(d: dict) -> int:
+    """Un taux nominal capitalisé m fois par an (1 à 4 valeurs de m), puis la limite continue.
+    Étapes : axes et formule ; un escalier par m ; courbe continue."""
+    _exiger(d, "taux", "frequences")
+    i, f = d["taux"], d["frequences"]
+    if not (isinstance(i, (int, float)) and 0.5 <= i <= 25):
+        raise PageInvalide("vecto fractionnement : taux nominal en pour cent (0,5 à 25)")
+    if not (isinstance(f, list) and 1 <= len(f) <= 4 and all(isinstance(m, int) and 1 <= m <= 365 for m in f)
+            and f == sorted(set(f))):
+        raise PageInvalide("vecto fractionnement : frequences = 1 à 4 entiers croissants de 1 à 365")
+    return len(f) + 2
+
+
+def perpetuite(d: dict) -> int:
+    """Une perpétuité (croissante si « croissance » est donnée) : sommes actualisées cumulées sur « annees » ans,
+    puis la limite C/(i − g). Étapes : axes ; barres ; limite."""
+    _exiger(d, "montant", "taux", "annees")
+    c, i, n, g = d["montant"], d["taux"], d["annees"], d.get("croissance", 0)
+    if not (isinstance(c, (int, float)) and 0 < c <= 1_000_000):
+        raise PageInvalide("vecto perpetuite : montant entre 0 et 1 000 000")
+    if not (isinstance(i, (int, float)) and 0.5 <= i <= 25):
+        raise PageInvalide("vecto perpetuite : taux en pour cent (0,5 à 25)")
+    if not (isinstance(g, (int, float)) and -50 < g < i):
+        raise PageInvalide("vecto perpetuite : croissance en pour cent, strictement inférieure au taux")
+    if not (isinstance(n, int) and 10 <= n <= 80):
+        raise PageInvalide("vecto perpetuite : annees entier de 10 à 80")
+    return 3
+
+
+def amortissement(d: dict) -> int:
+    """Un prêt remboursé par échéances constantes : part des intérêts et du capital dans chaque échéance.
+    Étapes : axes et échéance ; intérêts ; capital ; total des intérêts."""
+    _exiger(d, "capital", "taux", "annees")
+    c, i, n = d["capital"], d["taux"], d["annees"]
+    if not (isinstance(c, (int, float)) and 0 < c <= 10_000_000):
+        raise PageInvalide("vecto amortissement : capital entre 0 et 10 000 000")
+    if not (isinstance(i, (int, float)) and 0.5 <= i <= 25):
+        raise PageInvalide("vecto amortissement : taux en pour cent (0,5 à 25)")
+    if not (isinstance(n, int) and 2 <= n <= 12):
+        raise PageInvalide("vecto amortissement : annees entier de 2 à 12")
+    return 4
+
+
+def prix_rendement(d: dict) -> int:
+    """Prix d'une obligation selon le rendement : courbe, points aux rendements donnés, tangente.
+    Étapes : axes ; courbe et pair ; points ; tangente."""
+    _exiger(d, "nominal", "coupon", "annees", "rendements")
+    f, q, n, r = d["nominal"], d["coupon"], d["annees"], d["rendements"]
+    if not (isinstance(f, (int, float)) and 0 < f <= 1_000_000):
+        raise PageInvalide("vecto prix_rendement : nominal entre 0 et 1 000 000")
+    if not (isinstance(q, (int, float)) and 0 <= q <= 20):
+        raise PageInvalide("vecto prix_rendement : coupon en pour cent du nominal (0 à 20)")
+    if not (isinstance(n, int) and 1 <= n <= 30):
+        raise PageInvalide("vecto prix_rendement : annees entier de 1 à 30")
+    if not (isinstance(r, list) and 1 <= len(r) <= 3 and all(isinstance(x, (int, float)) and 0.5 <= x <= 20 for x in r)
+            and r == sorted(set(r))):
+        raise PageInvalide("vecto prix_rendement : rendements = 1 à 3 taux croissants en pour cent (0,5 à 20)")
+    return 4
+
+
+def actualisation(d: dict) -> int:
+    """Des montants futurs sur une frise, ramenés à la date 0 par v^t, puis additionnés.
+    Étapes : frise et montants ; facteur v ; une flèche par montant ; valeur actuelle totale."""
+    _exiger(d, "taux", "flux")
+    i, flux = d["taux"], d["flux"]
+    if not (isinstance(i, (int, float)) and 0.5 <= i <= 25):
+        raise PageInvalide("vecto actualisation : taux en pour cent (0,5 à 25)")
+    if not (isinstance(flux, list) and 1 <= len(flux) <= 5):
+        raise PageInvalide("vecto actualisation : 1 à 5 flux [date, montant]")
+    dates = []
+    for f in flux:
+        if not (isinstance(f, list) and len(f) == 2 and isinstance(f[0], int) and 0 <= f[0] <= 10 and f[1] > 0):
+            raise PageInvalide("vecto actualisation : chaque flux est [date entière de 0 à 10, montant positif]")
+        dates.append(f[0])
+    if dates != sorted(set(dates)):
+        raise PageInvalide("vecto actualisation : dates croissantes et distinctes")
+    return 4
+
+
 ANIMATIONS = {f.__name__: f for f in (axe_tronque, double_echelle, surface, puissances_10, somme, ecarts_moyenne,
-                                      fraction_grille, histogramme)}
+                                      fraction_grille, histogramme, portefeuille, croissance, actualisation, fractionnement, perpetuite, amortissement, prix_rendement)}
