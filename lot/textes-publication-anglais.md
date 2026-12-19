@@ -1,0 +1,441 @@
+# Plan et fiche de publication — vidéos manga de JG's Learning English
+
+Mis à jour par Claude à chaque nouvelle vidéo validée. Dernière mise à jour : **mercredi 16 décembre 2026, 18 h 10** (les dix premières vidéos sont prêtes, avec leurs textes).
+Plateformes : **YouTube** (vidéo longue + Short), **TikTok**, **Instagram** (Reels), **Facebook** (vidéo longue + Reels).
+La publication reste faite par JG. Rien n'est publié automatiquement.
+
+---
+
+## 1. Le rythme
+
+| Quand | Quoi | Où |
+| --- | --- | --- |
+| **Lundi 18 h** | vidéo longue A1 | YouTube + Facebook (vidéo) |
+| **Mardi 18 h** | Short de la vidéo de lundi | YouTube Shorts + TikTok + Instagram Reels + Facebook Reels |
+| **Jeudi 18 h** | vidéo longue A2 | YouTube + Facebook (vidéo) |
+| **Vendredi 18 h** | Short de la vidéo de jeudi | YouTube Shorts + TikTok + Instagram Reels + Facebook Reels |
+
+- 18 h, heure de Bruxelles : c'est aussi 18 h au Cameroun et midi au Canada (Est).
+- Le rythme suit celui des leçons (deux par semaine). Il ne croise pas Actu-Basics, qui publie le dimanche et ses Shorts du mardi au vendredi à d'autres heures.
+- Lancement (JG, 15/12, 19 h 49) : A1-001 dès ce mardi 15 pour rattraper le lundi, son Short le mercredi 16, puis le rythme normal à partir du jeudi 17.
+- Une vidéo n'entre dans le calendrier qu'une fois **validée par JG**.
+
+## 2. Le calendrier
+
+| Date | Vidéo | Format | État |
+| --- | --- | --- | --- |
+| **mar. 15 déc., dès que possible** | A1-001 The verb "to be" (lancement, rattrape le lundi) | longue | ✅ validée, prête |
+| mer. 16 déc. | A1-001 | Short | ✅ validée, prête |
+| jeu. 17 déc. | A2-041 The past simple: regular verbs | longue | ✅ validée, prête |
+| ven. 18 déc. | A2-041 | Short | ✅ validée, prête |
+| lun. 21 déc. | A1-002 Introducing yourself | longue | ✅ prête |
+| mar. 22 déc. | A1-002 | Short | ✅ prête |
+| jeu. 24 déc. | A2-042 The past simple: irregular verbs | longue | ✅ prête |
+| ven. 25 déc. | A2-042 | Short | ✅ prête |
+| lun. 28 déc. | A1-003 Numbers from 0 to 20 | longue | ✅ prête |
+| mar. 29 déc. | A1-003 | Short | ✅ prête |
+| jeu. 31 déc. | A2-043 The past continuous | longue | ✅ prête |
+| ven. 1er janv. | A2-043 | Short | ✅ prête |
+| lun. 4 janv. | A1-004 "To be": negatives and questions | longue | ✅ prête |
+| mar. 5 janv. | A1-004 | Short | ✅ prête |
+| jeu. 7 janv. | A2-044 "Used to" (past habits) | longue | ✅ prête |
+| ven. 8 janv. | A2-044 | Short | ✅ prête |
+| lun. 11 janv. | A1-005 "Have got" (possession) | longue | ✅ prête |
+| mar. 12 janv. | A1-005 | Short | ✅ prête |
+| jeu. 14 janv. | A2-045 "Be going to" (plans and predictions) | longue | ✅ prête |
+| ven. 15 janv. | A2-045 | Short | ✅ prête |
+
+Les fêtes (24, 25 et 31 décembre, 1er janvier) rapportent moins de vues. Si tu préfères, ces dates se décalent d'un jour sans rien changer d'autre : dis-le-moi.
+
+## 3. Les fichiers
+
+Pour chaque vidéo : `/mnt/project-files/videos-manga/<niveau>/<id>/` contient
+`<id>.mp4` (longue, 16:9), `<id>.srt` (sous-titres anglais), `<id>-short.mp4` (Short, 9:16, sans logo), `<id>-short.srt`, et `<id>.zip` (tout à la fois).
+
+## 4. Comment publier (une fois par vidéo)
+
+**YouTube, vidéo longue (10 min)**
+1. Importer `<id>.mp4`. Titre, description et tags : section 6 ci-dessous.
+2. Miniature : pour l'instant, choisis une image de la vidéo proposée par YouTube (la page avec le grand titre de la leçon) ; je prépare des miniatures sur mesure ensuite. Playlist du niveau (A1 ou A2). Public : « Non, pas conçue pour les enfants ».
+3. Sous-titres : importer `<id>.srt` (anglais, avec horodatage).
+4. Contenu modifié ou synthétique : **Non** (dessin animé, aucune personne ni aucun événement réels).
+5. Écran de fin : « 1 vidéo, 1 abonnement », vidéo = la playlist du niveau.
+6. Planifier à 18 h le jour prévu. Après publication : épingler le commentaire (section 6).
+7. **M'envoyer le lien** : je l'intègre à la page de la leçon sur le site.
+
+**YouTube Shorts** : importer `<id>-short.mp4`, titre et texte du Short (section 6), puis **Vidéo associée** = la vidéo longue de la même leçon.
+
+**TikTok** : importer `<id>-short.mp4`, légende du Short (section 6), **désactiver** les sous-titres automatiques (ils sont déjà dans l'image). Premier commentaire = la question de la vidéo.
+
+**Instagram Reels** : importer `<id>-short.mp4`, même légende, cocher « Partager aussi dans le fil ». Le même jour, une Story avec un sticker quiz.
+
+**Facebook**
+- Si la page n'existe pas encore : facebook.com/pages/create → nom **JG's Learning English**, catégorie **Site web éducatif** ; photo et couverture identiques à YouTube ; relier la page à Instagram (Meta Business Suite) pour publier les Reels des deux côtés en une fois.
+- Vidéo longue : importer `<id>.mp4` comme **vidéo** (pas un lien YouTube : Facebook diffuse beaucoup moins les liens), même titre et même description, sous-titres `<id>.srt`.
+- Short : publier `<id>-short.mp4` en **Reel** (depuis Meta Business Suite avec Instagram, ou directement).
+
+Toujours le **fichier d'origine** sur chaque plateforme, jamais une vidéo téléchargée d'une autre plateforme (un filigrane TikTok fait chuter la diffusion ailleurs).
+
+## 5. On repart de zéro (JG, 15/12/2026, 19 h 13)
+
+Le format a changé : on considère que rien n'a encore été publié. A1-001 est la toute première vidéo de la chaîne, sur les quatre plateformes, dès le **mardi 15 décembre** (choix de JG, 15/12, 19 h 49, pour rattraper le lundi).
+- **Avant la première mise en ligne** : vérifier que les comptes YouTube, TikTok, Instagram et Facebook portent le même nom (JG's Learning English), la même photo, la même bio et le lien du site ; créer les playlists « A1 » et « A2 » sur YouTube (et « Shorts »).
+- **Anciennes vidéos** : les passer en **privé** sur YouTube (comme les anciennes vidéos d'Actu-Basics), pour que la chaîne ne montre que le nouveau format. Rien n'est supprimé, c'est toi qui le fais.
+- **Site** : il intègre encore les anciennes vidéos sur cinq pages de leçons. Dès que tu m'envoies le lien de la nouvelle A1-001, je mets le nouveau lien à sa place et je retire les autres anciennes vidéos (les leçons gardent alors « vidéo bientôt disponible »).
+
+## 6. Textes à copier, vidéo par vidéo
+
+### A1-001 — mardi 15 décembre, dès que possible (longue) et mercredi 16 décembre (Short)
+
+**Titre YouTube** : `The verb TO BE in English: I am, you are, he is | English A1 Lesson 1`
+
+**Description**
+```
+Learn the verb "to be" in the present: I am, you are, he / she / it is, we are, they are, with the short forms (I'm, you're, he's…).
+
+In this lesson:
+• the full forms and the short forms
+• "to be" for age, hunger, cold, fear: I'm 25, not "I have 25 years"
+• "it" for time and weather: It's late. It's cold.
+• a real conversation, then your turn to practise
+
+Full lesson with audio, exercises and review cards:
+https://johngab7.github.io/JG-s-Learning-English/en/lessons/a1-001/
+
+Next lesson: Introducing yourself (A1-002).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #verbtobe #englishforbeginners #A1English
+```
+**Tags** : learn english, verb to be, english grammar, english for beginners, A1 english, I am you are he is, english lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Write one sentence about you with "to be": I'm… / My name is… / I'm from…`
+
+**Short, titre (YouTube)** : `I have 25 years ❌ I'm 25 ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"I have 25 years" ❌ → "I'm 25" ✅
+In English, age uses the verb TO BE. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #englishforbeginners #A1English
+```
+
+### A2-041 — jeudi 17 décembre (longue) et vendredi 18 décembre (Short)
+
+**Titre YouTube** : `Past Simple Regular Verbs: -ED spelling and pronunciation /t/ /d/ /ɪd/ | English A2 Lesson 41`
+
+**Description**
+```
+Learn the past simple of regular verbs: spelling (worked, lived, studied, stopped), negatives with didn't, questions with did, and the three ways to say -ed: /t/, /d/ and /ɪd/.
+
+In this lesson:
+• the -ed spelling rules, step by step
+• didn't + base verb: I didn't work (not "I didn't worked")
+• questions and short answers: Did you…? Yes, I did.
+• how to pronounce -ed
+• a real conversation, then your turn to practise
+
+Full lesson with audio, exercises and review cards:
+https://johngab7.github.io/JG-s-Learning-English/en/lessons/a2-041/
+
+Next lesson: The past simple: irregular verbs (A2-042).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #pastsimple #englishgrammar #englishpronunciation #A2English
+```
+**Tags** : past simple, regular verbs, ed pronunciation, english grammar, A2 english, english lesson, learn english
+
+**Commentaire épinglé** : `Your turn! 👇 What did you do last weekend? Answer with one regular verb in the past: I watched… / I played…`
+
+**Short, titre (YouTube)** : `I didn't worked ❌ I didn't work ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"I didn't worked" ❌ → "I didn't work" ✅
+After did / didn't, use the base verb: "did" already shows the past. Full lesson: link in bio.
+#learnenglish #pastsimple #englishgrammar #englishtips #A2English
+```
+
+### A1-002 — lundi 21 décembre (longue) et mardi 22 décembre (Short)
+
+**Titre YouTube et Facebook** : `How to Introduce Yourself in English: Hello, I'm… Nice to meet you | English A1 Lesson 2`
+
+**Description**
+```
+Learn to introduce yourself in English: greet someone, give your name, nationality, city, job and age, and ask the basic questions.
+
+In this lesson:
+• Hello, Hi, Good morning, Good evening: which one and when
+• I'm… / My name is… (not "I call myself…")
+• I'm from… / I'm a… / I'm 25
+• What's your name? Where are you from? What do you do?
+• a real conversation, then your turn to practise
+
+Full lesson with audio, exercises and review cards:
+https://johngab7.github.io/JG-s-Learning-English/en/lessons/a1-002/
+
+Next lesson: Numbers from 0 to 20 (A1-003).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #introduceyourself #englishforbeginners #spokenenglish #A1English
+```
+**Tags** : learn english, introduce yourself in english, english greetings, english for beginners, A1 english, nice to meet you, english lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Introduce yourself in three sentences: I'm… / I'm from… / I'm a…`
+
+**Short, titre (YouTube)** : `I call myself Lucas ❌ I'm Lucas ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"I call myself Lucas" ❌ → "I'm Lucas" / "My name is Lucas" ✅
+In English, use "to be" or "my name is" for your name. Full lesson: link in bio.
+#learnenglish #englishtips #introduceyourself #englishforbeginners #A1English
+```
+
+### A1-003 — lundi 28 décembre (longue) et mardi 29 décembre (Short)
+
+**Titre YouTube et Facebook** : `Numbers 0 to 20 in English: spelling, -TEEN stress and phone numbers | English A1 Lesson 3`
+
+**Description**
+```
+Learn the numbers from 0 to 20 in English: spelling, the stress of the -teen numbers (thirteen or thirty?) and how to say a phone number.
+
+In this lesson:
+• 0 to 12: each number is a new word
+• 13 to 19: number + -teen (fifteen, not "fiveteen")
+• thirTEEN or THIRty: hear the difference
+• phone numbers with "oh" and "double"
+• a real conversation, then your turn to practise
+
+Full lesson with audio, exercises and review cards:
+https://johngab7.github.io/JG-s-Learning-English/en/lessons/a1-003/
+
+Next lesson: "To be": negatives and questions (A1-004).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishnumbers #englishforbeginners #englishpronunciation #A1English
+```
+**Tags** : numbers in english, english numbers 1 to 20, teen numbers, phone numbers in english, A1 english, english for beginners, english lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Write your favourite number in letters, and tell us why!`
+
+**Short, titre (YouTube)** : `fiveteen ❌ fifteen ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"fiveteen" ❌ → "fifteen" ✅
+Five changes to fif- before -teen. Full lesson: link in bio.
+#learnenglish #englishnumbers #englishtips #englishforbeginners #A1English
+```
+
+### A1-004 — lundi 4 janvier (longue) et mardi 5 janvier (Short)
+
+**Titre YouTube et Facebook** : `TO BE Negatives and Questions: Are you…? Yes, I am. No, I'm not | English A1 Lesson 4`
+
+**Description**
+```
+Learn the negative and the questions of "to be": I'm not, she isn't, are you…?, and the short answers Yes, I am. / No, I'm not.
+
+In this lesson:
+• the negative: I'm not, you aren't, she isn't
+• questions: change the order (Are you…? Is she…?)
+• short answers: Yes, I am (not "Yes, I'm")
+• questions with Where, What, Who
+• a real conversation, then your turn to practise
+
+Full lesson with audio, exercises and review cards:
+https://johngab7.github.io/JG-s-Learning-English/en/lessons/a1-004/
+
+Next lesson: "Have got" (A1-005).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #verbtobe #englishgrammar #englishforbeginners #A1English
+```
+**Tags** : verb to be negative, verb to be questions, short answers, english grammar, A1 english, english for beginners, english lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Answer in the comments: Are you a student? Yes, I am. / No, I'm not.`
+
+**Short, titre (YouTube)** : `Yes, I'm ❌ Yes, I am ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"Yes, I'm." ❌ → "Yes, I am." ✅
+No short form in a positive short answer. Full lesson: link in bio.
+#learnenglish #verbtobe #englishtips #englishgrammar #A1English
+```
+
+### A1-005 — lundi 11 janvier (longue) et mardi 12 janvier (Short)
+
+**Titre YouTube et Facebook** : `HAVE GOT in English: I've got, she's got, Have you got…? | English A1 Lesson 5`
+
+**Description**
+```
+Learn "have got" for possession: I've got a car, she's got two brothers, Have you got a pen? — with negatives, questions and short answers.
+
+In this lesson:
+• have got / has got and the short forms ('ve got, 's got)
+• haven't got / hasn't got
+• Have you got…? Yes, I have. / No, I haven't.
+• "have got" in British English, "have" in American English
+• a real conversation, then your turn to practise
+
+Full lesson with audio, exercises and review cards:
+https://johngab7.github.io/JG-s-Learning-English/en/lessons/a1-005/
+
+Next lesson: The past simple: regular verbs (A2-041).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #havegot #englishgrammar #englishforbeginners #A1English
+```
+**Tags** : have got, has got, have got questions, english grammar, A1 english, british english, english lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Write one thing you have got and one thing you haven't got: I've got… / I haven't got…`
+
+**Short, titre (YouTube)** : `She have got ❌ She has got ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"She have got a car" ❌ → "She has got a car" / "She's got a car" ✅
+With he, she and it: HAS got. Full lesson: link in bio.
+#learnenglish #havegot #englishtips #englishgrammar #A1English
+```
+
+### A2-042 — jeudi 24 décembre (longue) et vendredi 25 décembre (Short)
+
+**Titre YouTube et Facebook** : `Past Simple Irregular Verbs: went, saw, bought — learn them in groups | English A2 Lesson 42`
+
+**Description**
+```
+Learn the most common irregular verbs in the past simple, in groups that are easy to remember, with negatives and questions.
+
+In this lesson:
+• went, saw, took, bought, ate: the most common irregular verbs
+• learn them in groups with similar forms
+• didn't + base verb, Did + subject + base verb
+• bought, thought, taught: the -ought sound
+• a real conversation, then your turn to practise
+
+Full lesson with audio, exercises and review cards:
+https://johngab7.github.io/JG-s-Learning-English/en/lessons/a2-042/
+
+Next lesson: The past continuous (A2-043).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #irregularverbs #pastsimple #englishgrammar #A2English
+```
+**Tags** : irregular verbs, past simple irregular, english irregular verbs list, english grammar, A2 english, english lesson, learn english
+
+**Commentaire épinglé** : `Your turn! 👇 What did you do yesterday? Use two irregular verbs: I went… / I saw… / I bought…`
+
+**Short, titre (YouTube)** : `I goed ❌ I went ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"I goed to the market" ❌ → "I went to the market" ✅
+Go is irregular: went. Full lesson: link in bio.
+#learnenglish #irregularverbs #pastsimple #englishtips #A2English
+```
+
+### A2-043 — jeudi 31 décembre (longue) et vendredi 1er janvier (Short)
+
+**Titre YouTube et Facebook** : `Past Continuous in English: I was working when… | English A2 Lesson 43`
+
+**Description**
+```
+Learn the past continuous (was / were + -ing): what you were doing at a time in the past, and how to use it with when and while.
+
+In this lesson:
+• was / were + verb-ing in all forms
+• At 9 p.m. yesterday, I was watching the news
+• long action + when + short action
+• no -ing with state verbs: I knew (not "I was knowing")
+• a real conversation, then your turn to practise
+
+Full lesson with audio, exercises and review cards:
+https://johngab7.github.io/JG-s-Learning-English/en/lessons/a2-043/
+
+Next lesson: "Used to" (A2-044).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #pastcontinuous #englishgrammar #englishtenses #A2English
+```
+**Tags** : past continuous, was were ing, when and while, english tenses, english grammar, A2 english, english lesson
+
+**Commentaire épinglé** : `Your turn! 👇 What were you doing yesterday at 8 p.m.? Start with "I was…"`
+
+**Short, titre (YouTube)** : `I was knowing ❌ I knew ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"I was knowing the answer" ❌ → "I knew the answer" ✅
+"Know" is a state verb: no -ing. Full lesson: link in bio.
+#learnenglish #pastcontinuous #englishtips #englishgrammar #A2English
+```
+
+### A2-044 — jeudi 7 janvier (longue) et vendredi 8 janvier (Short)
+
+**Titre YouTube et Facebook** : `USED TO in English: past habits and things that changed | English A2 Lesson 44`
+
+**Description**
+```
+Learn "used to" to talk about past habits and situations that have changed: I used to live…, I didn't use to…, Did you use to…?
+
+In this lesson:
+• used to + base verb for every subject
+• didn't use to (not "didn't used to")
+• Did you use to…?
+• then and now: I used to…, but now I…
+• a real conversation, then your turn to practise
+
+Full lesson with audio, exercises and review cards:
+https://johngab7.github.io/JG-s-Learning-English/en/lessons/a2-044/
+
+Next lesson: "Be going to" (A2-045).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #usedto #englishgrammar #spokenenglish #A2English
+```
+**Tags** : used to, didn't use to, past habits, english grammar, A2 english, english lesson, learn english
+
+**Commentaire épinglé** : `Your turn! 👇 Tell us one thing you used to do as a child: I used to…`
+
+**Short, titre (YouTube)** : `I use to get up at 6 ❌ I usually get up at 6 ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"I use to get up at 6" ❌ → "I usually get up at 6" ✅
+There is no present "use to": use usually + present simple. Full lesson: link in bio.
+#learnenglish #usedto #englishtips #englishgrammar #A2English
+```
+
+### A2-045 — jeudi 14 janvier (longue) et vendredi 15 janvier (Short)
+
+**Titre YouTube et Facebook** : `BE GOING TO in English: plans and predictions | English A2 Lesson 45`
+
+**Description**
+```
+Learn "be going to" + base verb to talk about your plans and to make predictions from what you can see now.
+
+In this lesson:
+• am / is / are + going to + base verb
+• plans decided before speaking: I'm going to learn Spanish
+• predictions from what you can see now
+• "gonna" in fast speech: recognise it
+• a real conversation, then your turn to practise
+
+Full lesson with audio, exercises and review cards:
+https://johngab7.github.io/JG-s-Learning-English/en/lessons/a2-045/
+
+Next lesson: Comparatives (A2-046).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #begoingto #englishgrammar #futuretense #A2English
+```
+**Tags** : going to, be going to, future in english, plans and predictions, english grammar, A2 english, english lesson
+
+**Commentaire épinglé** : `Your turn! 👇 What are you going to do this weekend? Start with "I'm going to…"`
+
+**Short, titre (YouTube)** : `I going to travel ❌ I'm going to travel ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"I going to travel" ❌ → "I'm going to travel" ✅
+You need the verb "be": am / is / are + going to. Full lesson: link in bio.
+#learnenglish #begoingto #englishtips #futuretense #A2English
+```
+
+## 7. Après chaque publication
+
+- M'envoyer le **lien YouTube** de chaque vidéo longue (je l'intègre au site).
+- Au bout de 7 jours : vues, taux de clics et durée moyenne de visionnage, pour ajuster les titres et les miniatures.
+- Répondre aux commentaires dans la première heure : c'est ce qui relance la diffusion.
