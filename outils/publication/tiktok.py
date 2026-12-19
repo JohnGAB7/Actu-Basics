@@ -138,7 +138,10 @@ class TikTok:
         raise RuntimeError("TikTok : brouillon toujours en traitement, à vérifier dans l'appli")
 
     def publier(self, p: dict, video: str) -> dict:
-        if not audite():
+        # Avant l'examen : brouillon (sans légende, limite de l'API) ou, si le lot demande
+        # « mode: prive », publication directe visible seulement par le titulaire, avec la légende ;
+        # JG la passe en public dans l'appli (essai du 19/12/2026).
+        if not audite() and p.get("mode") != "prive":
             return self.brouillon(video)
         options = self._post("/post/publish/creator_info/query/", {}).get("privacy_level_options", [])
         niveau = "PUBLIC_TO_EVERYONE" if "PUBLIC_TO_EVERYONE" in options else "SELF_ONLY"
