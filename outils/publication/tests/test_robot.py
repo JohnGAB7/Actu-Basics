@@ -92,6 +92,9 @@ class FauxGitHub:
     def telecharger(self, actif, chemin):
         open(chemin, "wb").write(VIDEO)
 
+    def commenter(self, issue, texte):
+        self.commentaires = getattr(self, "commentaires", []) + [(issue, texte)]
+
     def approbation(self, lot_id, empreinte):
         self.empreinte_demandee = empreinte
         return "https://github.com/run/1" if self.approuve else None
@@ -116,7 +119,7 @@ class FauxClient:
         FauxClient.appels.append(("instagram", self.compte)); return {"id": "ig1", "url": "u"}
 
     def publier(self, p, video):
-        FauxClient.appels.append(("tiktok", self.compte)); return {"id": "t1"}
+        FauxClient.appels.append(("tiktok", self.compte)); return {"id": "t1", "confidentialite": "brouillon"}
 
 
 FAB = {k: FauxClient for k in ("youtube", "facebook", "facebook_reel", "instagram", "tiktok")}
@@ -145,6 +148,9 @@ def test_publie_une_seule_fois_et_respecte_les_audits(monkeypatch):
     assert FauxClient.appels[1:] == [("instagram", "instagram_fr"), ("tiktok", "tiktok")]
     assert gh.etat["ig-fr"]["statut"] == "publiee"
     assert gh.etat["tt"]["statut"] == "publiee"
+    # la légende du brouillon part en notification à JG
+    (issue, texte), = gh.commentaires
+    assert issue == robot.ISSUE_LEGENDES and "@JohnGAB7" in texte and "tiktok" in texte
 
 
 def test_essai_ne_publie_rien(monkeypatch):

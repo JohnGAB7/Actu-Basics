@@ -101,6 +101,10 @@ class GitHub:
                         json={"ref": ref, "inputs": entrees}, timeout=60)
         r.raise_for_status()
 
+    def commenter(self, issue: int, texte: str) -> None:
+        r = self.s.post(f"{API}/repos/{self.depot}/issues/{issue}/comments", json={"body": texte}, timeout=60)
+        r.raise_for_status()
+
     # --- état -------------------------------------------------------------
     def lire_etat(self, version: dict) -> dict:
         a = self.actif(version, "etat.json")
