@@ -39,6 +39,8 @@ Pour toute IA qui reprend la diffusion (publication automatique, DEC-094 à DEC-
 
 ## Brouillons TikTok bien avant l'heure (JG, 19/12/2026 10 h 25)
 JG : « ne pas envoyer les vidéos 30 min avant leur heure… ceux du matin le matin et ceux du soir dans l'après-midi ».
-Le robot (`lot.depot_tiktok`) dépose désormais chaque brouillon TikTok à 6 h 30 (sortie prévue avant 13 h 30)
-ou à 13 h 30 (sortie l'après-midi ou le soir), heure de Bruxelles, quel que soit le `quand` du lot ;
-le `quand` reste l'heure à laquelle JG publie. La tâche planifiée de relance tourne à 6 h 36 et 13 h 36.
+Le robot (`lot.depot_tiktok`) dépose désormais chaque brouillon TikTok à 6 h 30 (sortie prévue avant 14 h 15)
+ou à 14 h 15 (sortie l'après-midi ou le soir), heure de Bruxelles, quel que soit le `quand` du lot ;
+le `quand` reste l'heure à laquelle JG publie. La tâche planifiée de relance tourne à 6 h 36 et 14 h 21.
+
+JG (19/12 10 h 40) : dépôt de l'après-midi à 14 h 15 (au lieu de 13 h 30).
