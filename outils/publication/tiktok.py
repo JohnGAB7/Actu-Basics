@@ -22,7 +22,7 @@ import requests
 API = "https://open.tiktokapis.com/v2"
 COFFRE = "robot-tiktok"
 REDIRECTION = "https://johngab7.github.io/Actu-Basics/tiktok/"
-SCOPES = "user.info.basic,video.list,video.publish,video.upload"  # video.list : inventaire (JG 19/12)
+SCOPES = "user.info.basic,user.info.stats,video.list,video.publish,video.upload"  # inventaire et abonnés (JG 19/12)
 
 
 def _fernet():
