@@ -60,6 +60,7 @@ Chaque chantier relève d'une direction ; son responsable répond de l'avancemen
 
 | Date | Travail | PR |
 |---|---|---|
+| 19/12/2026 | Site : liens vers le site du Parcours actuariel (« Labo actuariel », AB-Actuarial-Lab) dans le menu et le pied de page de toutes les pages, cartes « Mathématiques financières » et « Sciences actuarielles » de l'accueil et des parcours, FR et EN (JG, 19/12 ; fil « Relier Actu-Basics au Parcours actuariel ») | #249 |
 | 12/12/2026 | Prototype manga, fermé sans fusion (repris dans `lmec` par #87) | #80 |
 | 12/12/2026 | Manga Lina, Cubo et John intégré à `lmec`, voix Qwen3 (FR) et Chatterbox (EN), registre des publications, décisions DEC-043 à DEC-050 | #87 |
 | 12/12/2026 | Registre de coordination, DEC-042 | #86 |
