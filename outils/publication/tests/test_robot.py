@@ -216,3 +216,9 @@ def test_plateformes_en_pause(tmp_path):
     f.write_text("plateformes_en_pause: [facebook, instagram]\nannulees: []\n", encoding="utf-8")
     assert robot.plateformes_en_pause(str(f)) == {"facebook", "instagram"}
     assert robot.annulations(str(f)) == set()
+
+
+def test_lot_story_sans_texte():
+    from outils.publication import lot as L
+    assert "facebook_story" in L.PLATEFORMES and L.CHAMPS_OBLIGATOIRES["facebook_story"] == ("video",)
+    assert "facebook_story" not in L.PROGRAMMABLES  # publiée à l'heure par le robot

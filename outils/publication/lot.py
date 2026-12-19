@@ -16,11 +16,12 @@ from zoneinfo import ZoneInfo
 
 import yaml
 
-PLATEFORMES = {"youtube", "facebook", "facebook_reel", "instagram", "tiktok"}
+PLATEFORMES = {"youtube", "facebook", "facebook_reel", "facebook_story", "instagram", "tiktok"}
 CHAMPS_OBLIGATOIRES = {
     "youtube": ("titre", "description", "video"),
     "facebook": ("titre", "description", "video"),
     "facebook_reel": ("description", "video"),
+    "facebook_story": ("video",),  # une story ne prend pas de texte
     "instagram": ("legende", "video"),
     "tiktok": ("legende", "video"),
 }

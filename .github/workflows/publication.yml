@@ -44,6 +44,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -q pyyaml requests cryptography
+      - run: command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)  # stories Facebook : coupe à 59 s
       - name: Programmer et publier
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
