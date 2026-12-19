@@ -639,5 +639,82 @@ def histogramme(o, d):
     return [e_table, e_axes, e_barres, e_poly]
 
 
+# ---------------------------------------------------------------- portefeuille : de la probabilité à la prime pure
+def portefeuille(o, d):
+    """n contrats en 100 cases (une case = n/100 contrats), p % des cases sinistrées, coût attendu, puis prime pure
+    p × C ; avec `franchise`, chaque sinistre coûte C − d à l'assureur et la prime pure baisse."""
+    mn, lg = o.mn, o.lg
+    x0, y0, x1, y1 = o.zone
+    n, pc, C = d["contrats"], d["probabilite"], d["cout"]
+    fr_ = d.get("franchise")
+    par_case = n // 100
+    k = round(pc)                                    # cases sinistrées sur 100
+    nb = n * pc / 100                                # sinistres attendus
+
+    def n_(v, dec=0):                                 # nombre en mathtext (espace fine, virgule décimale)
+        return fmt(v, lg, dec).replace(",", "{,}").replace(" ", r"\,")
+
+    def m_(v, dec=0):                                 # montant en mathtext
+        t = n_(v, dec)
+        return (t + r"\ \text{€}") if lg == "fr" else (r"\text{€}" + t)
+
+    def p_(v):
+        t = fmt(v / 100, lg, 2 if round(v) == v else 3).replace(",", "{,}")
+        return t
+
+    c = min(52, (y1 - y0 - 170) / 10)
+    gx, gy = x0 + 50, y0 + 70
+    cases = mn.VGroup(*[mn.Square(side_length=o.lg_px(c * 0.86), color=ENCRE, stroke_width=3, fill_color=BLANC,
+                                  fill_opacity=1).move_to(o.px(gx + c * (j + 0.5), gy + c * (i + 0.5)))
+                        for i in range(10) for j in range(10)])
+    # cases sinistrées réparties dans la grille (pas toutes au début), toujours les mêmes
+    rouges = []                                      # cases sinistrées dispersées dans la grille, toujours les mêmes
+    for i in range(k):
+        j = int((i + 0.5) * 10 / k) * 10 + (i * 7 + 3) % 10
+        while j in rouges:
+            j = (j + 1) % 100
+        rouges.append(j)
+    legende = o.texte(mots(lg, f"{fmt(n, lg)} contrats · 1 case = {par_case} contrats",
+                           f"{fmt(n, lg)} policies · 1 cell = {par_case} policies"), 30)
+    legende.move_to(o.px(gx + 5 * c, gy + 10 * c + 40))
+    o.dans_zone(legende)
+    fx = x0 + 50 + 10 * c + (x1 - (x0 + 50 + 10 * c)) / 2
+    l1 = o.formule(rf"n\,p={n_(n)}\times {p_(pc)}={n_(nb)}", taille=64)
+    l1.move_to(o.px(fx, y0 + 90))
+    t1 = o.texte(mots(lg, "sinistres attendus", "expected claims"), 32, ALERTE).next_to(l1, mn.DOWN, buff=o.lg_px(10))
+    cout = C - fr_ if fr_ else C
+    l2 = o.formule(rf"{n_(nb)}\times {m_(cout)}={m_(nb * cout)}", taille=64).move_to(o.px(fx, y0 + 250))
+    t2 = o.texte(mots(lg, "coût attendu pour l'assureur", "expected cost for the insurer"), 32).next_to(l2, mn.DOWN, buff=o.lg_px(10))
+    l3 = o.formule(rf"\dfrac{{{m_(nb * cout)}}}{{{n_(n)}}}={m_(nb * cout / n, 2 if (nb * cout / n) % 1 else 0)}", taille=64)
+    l3.move_to(o.px(fx, y0 + 430))
+    pp = nb * cout / n
+    if fr_:
+        res_tex = rf"{p_(pc)}\times({m_(C)}-{m_(fr_)})={m_(pp, 2 if pp % 1 else 0)}"
+    else:
+        res_tex = rf"p\times C={p_(pc)}\times {m_(C)}={m_(pp, 2 if pp % 1 else 0)}"
+    res = o.carte(o.formule(res_tex, taille=60), fond=OR).move_to(o.px(fx, y1 - 70))
+    larg = o.lg_px(x1 - (x0 + 50 + 10 * c) - 40)
+    for m in (l1, l2, l3, res):
+        if m.width > larg:
+            m.scale(larg / m.width)
+    for m in (l1, l2, l3, t1, t2, res):
+        o.dans_zone(m)
+
+    def e_grille():
+        return o.Suite([[mn.LaggedStart(*[mn.GrowFromCenter(q) for q in cases], lag_ratio=0.01)], [mn.FadeIn(legende)]])
+
+    def e_sinistres():
+        return o.Suite([[mn.LaggedStart(*[cases[i].animate.set_fill(ALERTE) for i in rouges], lag_ratio=0.3)],
+                        [mn.Write(l1), mn.FadeIn(t1)]])
+
+    def e_cout():
+        return o.Suite([[mn.Write(l2)], [mn.FadeIn(t2)]])
+
+    def e_prime():
+        return o.Suite([[mn.Write(l3)], [mn.FadeIn(res, scale=1.3)]])
+
+    return [e_grille, e_sinistres, e_cout, e_prime]
+
+
 ANIMATIONS = {f.__name__: f for f in (axe_tronque, double_echelle, surface, puissances_10, somme, ecarts_moyenne,
-                                      fraction_grille, histogramme)}
+                                      fraction_grille, histogramme, portefeuille)}
