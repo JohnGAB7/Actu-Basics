@@ -353,7 +353,8 @@ def banniere_langue_sans_logo(pastille_txt, slogan, labels):
     x1 = SUR[2] - 10
     im = ligne_formules(im, x0 + 40, x1 - 40, SUR[1] + 6, 70)
     im, wt = titre(im, x0, SUR[1] + 168, 92)
-    im, pw, ph = pastille(im, (x0 + wt + 30, SUR[1] + 104), pastille_txt, 44)
+    if pastille_txt:  # JG 19/12 : plus de mention de langue (la langue se lit au slogan et au nom de la chaîne)
+        im, pw, ph = pastille(im, (x0 + wt + 30, SUR[1] + 104), pastille_txt, 44)
     f = ajuste("bolditalic", 50, slogan, x1 - x0)
     im = texte(im, (x0 + 4, SUR[1] + 186), slogan, f, CREME)
     im = soulignement(im, x0 + 10, x0 + 620, SUR[1] + 254)
@@ -459,9 +460,9 @@ def main():
     # Version retenue par JG le 17/12 : sans le disque du logo (déjà la photo de profil de la chaîne),
     # titre « Actu-Basics » aux couleurs du mot du logo. Les fonctions avec logo restent disponibles.
     bannieres = {
-        "banniere-actu-basics-fr": banniere_langue_sans_logo("Français", "Éveiller par les chiffres.",
+        "banniere-actu-basics-fr": banniere_langue_sans_logo(None, "Éveiller par les chiffres.",
                                                              ["Statistiques", "Probabilités", "Actuariat"]),
-        "banniere-actu-basics-en": banniere_langue_sans_logo("English", "Enlightening through numbers.",
+        "banniere-actu-basics-en": banniere_langue_sans_logo(None, "Enlightening through numbers.",
                                                              ["Statistics", "Probability", "Actuarial Science"]),
         "banniere-actu-basics-excel": banniere_excel_sans_logo(),
     }
