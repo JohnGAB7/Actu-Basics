@@ -202,10 +202,10 @@ def test_tiktok_depose_bien_avant():
     matin, soir = P(), P()
     matin.quand = dt.datetime(2026, 12, 20, 11, 30, tzinfo=bx)
     soir.quand = dt.datetime(2026, 12, 20, 17, 30, tzinfo=bx)
-    assert L.depot_tiktok(matin.quand).hour == 6 and L.depot_tiktok(soir.quand).hour == 13
+    assert L.depot_tiktok(matin.quand).hour == 6 and L.depot_tiktok(soir.quand).hour == 14
     assert L.action(matin, dt.datetime(2026, 12, 20, 6, 0, tzinfo=bx)) == "attendre"
     assert L.action(matin, dt.datetime(2026, 12, 20, 6, 40, tzinfo=bx)) == "publier"
-    assert L.action(soir, dt.datetime(2026, 12, 20, 11, 36, tzinfo=bx)) == "attendre"
-    assert L.action(soir, dt.datetime(2026, 12, 20, 13, 36, tzinfo=bx)) == "publier"
+    assert L.action(soir, dt.datetime(2026, 12, 20, 13, 36, tzinfo=bx)) == "attendre"
+    assert L.action(soir, dt.datetime(2026, 12, 20, 14, 20, tzinfo=bx)) == "publier"
     assert L.action(soir, dt.datetime(2026, 12, 20, 19, 0, tzinfo=bx)) == "publier"
     assert L.action(soir, dt.datetime(2026, 12, 20, 20, 0, tzinfo=bx)) == "manquee"
