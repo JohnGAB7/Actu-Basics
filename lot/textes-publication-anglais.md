@@ -959,6 +959,181 @@ Four loses its u in forty. Full lesson: link in bio.
 #learnenglish #englishnumbers #englishtips #englishforbeginners #A1English
 ```
 
+### A1-021 — file du robot : proposition 5/01 à 18 h (longue), Short le lendemain
+
+**Titre YouTube et Facebook** : `Telling the Time in English: o'clock, past, to, half past | English A1 Lesson 21`
+
+**Description**
+```
+Learn how to tell the time in English, the traditional way and the digital way.
+
+In this lesson:
+• What time is it? Excuse me, do you have the time?
+• o'clock, five past, a quarter past, half past, twenty to
+• the digital way: seven fifteen, eleven forty-five
+• morning, afternoon, evening, a.m. and p.m., midday and midnight
+• a real conversation, then your turn to practise
+
+Full lesson with audio, exercises and review cards:
+https://johngab7.github.io/JG-s-Learning-English/en/lessons/a1-021/
+
+Next lesson: Days, months and dates (A1-022).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #tellingthetime #englishforbeginners #A1English
+```
+**Tags** : telling the time, what time is it, o'clock, half past, quarter to, A1 english, english for beginners, english lesson
+
+**Commentaire épinglé** : `Your turn! 👇 What time is it where you are right now? Write it in words!`
+
+**Short, titre (YouTube)** : `It is seven hours ❌ It's seven o'clock ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"It is seven hours" ❌ → "It's seven o'clock" ✅
+Full hours: o'clock. Full lesson: link in bio.
+#learnenglish #tellingthetime #englishtips #englishforbeginners #A1English
+```
+
+### A1-022 — file du robot : proposition 6/01 à 18 h (longue), Short le lendemain
+
+**Titre YouTube et Facebook** : `Days, Months and Dates in English: on Monday, in May, the 2nd of May | English A1 Lesson 22`
+
+**Description**
+```
+Learn the days, the months and how to say and write the date in English.
+
+In this lesson:
+• days and months always start with a capital letter
+• on + day or date, in + month, season or year
+• ordinal numbers: first, second, third, fourteenth
+• writing and saying a date: 14 November, the fourteenth of November
+• yesterday, today, tomorrow
+
+Full lesson with audio, exercises and review cards:
+https://johngab7.github.io/JG-s-Learning-English/en/lessons/a1-022/
+
+Next lesson: Family (A1-023).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishdates #englishforbeginners #A1English
+```
+**Tags** : days of the week, months in english, how to say the date, ordinal numbers, A1 english, english for beginners, english lesson
+
+**Commentaire épinglé** : `Your turn! 👇 When is your birthday? Write the date in words, like "the 2nd of May".`
+
+**Short, titre (YouTube)** : `on monday ❌ on Monday ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"I see her on monday" ❌ → "I see her on Monday" ✅
+Days always take a capital letter. Full lesson: link in bio.
+#learnenglish #englishdates #englishtips #englishforbeginners #A1English
+```
+
+### A1-023 — file du robot : proposition 7/01 à 18 h (longue), Short le lendemain
+
+**Titre YouTube et Facebook** : `Family Words in English: parents, cousins, in-laws | English A1 Lesson 23`
+
+**Description**
+```
+Learn the family words in English and how to present your family.
+
+In this lesson:
+• male and female pairs: brother and sister, uncle and aunt, nephew and niece
+• mum and dad (UK), mom and dad (US)
+• in-laws: mother-in-law, sisters-in-law
+• presenting your family with the possessive 's: my sister's husband
+• a real conversation in Brussels, then your turn to practise
+
+Full lesson with audio, exercises and review cards:
+https://johngab7.github.io/JG-s-Learning-English/en/lessons/a1-023/
+
+Next lesson: Describing a person (A1-024).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishvocabulary #englishforbeginners #A1English
+```
+**Tags** : family words in english, family vocabulary, in-laws, cousin niece nephew, A1 english, english for beginners, english vocabulary
+
+**Commentaire épinglé** : `Your turn! 👇 Present your family in one sentence: "I've got …"`
+
+**Short, titre (YouTube)** : `three childs ❌ three children ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"I have three childs" ❌ → "I have three children" ✅
+Child is irregular: children. Full lesson: link in bio.
+#learnenglish #englishvocabulary #englishtips #englishforbeginners #A1English
+```
+
+### A1-024 — file du robot : proposition 8/01 à 18 h (longue), Short le lendemain
+
+**Titre YouTube et Facebook** : `Describing a Person in English: What does he look like? What is he like? | English A1 Lesson 24`
+
+**Description**
+```
+Learn how to describe a person in English: appearance and character.
+
+In this lesson:
+• What does he look like? (appearance) What is he like? (character) How is he? (health)
+• height, build and age: tall, slim, in his thirties
+• hair and eyes: short curly black hair, blue eyes
+• character: friendly, kind, lazy, shy
+• the order of adjectives, then your turn to practise
+
+Full lesson with audio, exercises and review cards:
+https://johngab7.github.io/JG-s-Learning-English/en/lessons/a1-024/
+
+Next lesson: Colours and clothes (A1-025).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishvocabulary #englishforbeginners #A1English
+```
+**Tags** : describing a person, what does he look like, what is he like, appearance adjectives, A1 english, english for beginners, english vocabulary
+
+**Commentaire épinglé** : `Your turn! 👇 Describe your best friend in one sentence: appearance and character!`
+
+**Short, titre (YouTube)** : `blonds hairs ❌ blond hair ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"He has blue eyes and blonds hairs" ❌ → "He has blue eyes and blond hair" ✅
+Hair is uncountable, adjectives never take an s. Full lesson: link in bio.
+#learnenglish #englishvocabulary #englishtips #englishforbeginners #A1English
+```
+
+### A1-025 — file du robot : proposition 9/01 à 18 h (longue), Short le lendemain
+
+**Titre YouTube et Facebook** : `Colours and Clothes in English: a blue shirt, a pair of jeans | English A1 Lesson 25`
+
+**Description**
+```
+Learn the colours and the clothes in English, and where to put the colour adjective.
+
+In this lesson:
+• colour + noun: a blue shirt, never "a shirt blue"
+• adjectives never take an s: red cars
+• a pair of jeans, trousers, shoes
+• wear (on your body) or carry (in your hand)
+• British and American words: trousers / pants, trainers / sneakers
+
+Full lesson with audio, exercises and review cards:
+https://johngab7.github.io/JG-s-Learning-English/en/lessons/a1-025/
+
+Next lesson: Food and meals (A1-026).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishvocabulary #englishforbeginners #A1English
+```
+**Tags** : colours in english, clothes vocabulary, a pair of, wear or carry, A1 english, english for beginners, english vocabulary
+
+**Commentaire épinglé** : `Your turn! 👇 What are you wearing today? Describe it with colours!`
+
+**Short, titre (YouTube)** : `a shirt blue ❌ a blue shirt ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"a shirt blue" ❌ → "a blue shirt" ✅
+The colour goes before the noun. Full lesson: link in bio.
+#learnenglish #englishvocabulary #englishtips #englishforbeginners #A1English
+```
+
 ## 7. Après chaque publication
 
 - M'envoyer le **lien YouTube** de chaque vidéo longue (je l'intègre au site).

@@ -11,3 +11,4 @@ Déposés le 19/12/2026 par le second compte Claude (fil « Reprendre la créati
 
 - A1-011 à A1-015 (déposés le 19/12, run 50487980599, vérifiés : 10 min à 11 min, Shorts de 1 min 27 à 1 min 44) : mêmes noms de fichiers ; textes section 6. File proposée : A1-011 le 26/12 puis une par jour jusqu'à A1-015 le 30/12, à 18 h, Short le lendemain.
 - A1-016 à A1-020 (déposés le 19/12, run 50509208652, vérifiés : 10 min 16 à 10 min 32, Shorts de 1 min 30 à 1 min 40) : mêmes noms de fichiers ; textes section 6. File proposée : A1-016 le 31/12 puis une par jour jusqu'à A1-020 le 4/01, à 18 h, Short le lendemain.
+- A1-021 à A1-025 (déposés le 20/12, run 50539716923, vérifiés : 9 min 10 à 10 min 13, Shorts de 1 min 19 à 1 min 31) : mêmes noms de fichiers ; textes section 6. File proposée : A1-021 le 5/01 puis une par jour jusqu'à A1-025 le 9/01, à 18 h, Short le lendemain.
