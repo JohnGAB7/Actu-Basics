@@ -31,6 +31,9 @@ EXEMPLES = {
     "ecarts_moyenne": ({"valeurs": [12, 15, 9, 20, 14]}, 4),
     "fraction_grille": ({"numerateur": 18, "denominateur": 24}, 4),
     "histogramme": ({"bornes": [0, 10, 20, 30], "effectifs": [4, 9, 5]}, 4),
+    "evenements": ({"issues": [1, 2, 3, 4, 5, 6], "A": [2, 4, 6], "B": [4, 5, 6], "operations": ["contraire_A", "inter"]}, 5),
+    "deux_des": ({"condition": {"somme": 7}, "contraire": True}, 4),
+    "frequence": ({"p": 0.5, "n": 1000}, 4),
 }
 
 
@@ -51,10 +54,23 @@ def test_chaque_animation_a_un_exemple_et_un_nombre_d_etapes(nom):
     ("histogramme", {"bornes": [0, 10, 25], "effectifs": [3, 4]}),
     ("axe_tronque", {"abscisses": ["a", "b"], "valeurs": [100, 160], "tronque": {"min": 140, "max": 150, "pas": 2}}),
     ("somme", {}),
+    ("evenements", {"issues": [1, 2, 3], "A": [4], "B": [1]}),
+    ("evenements", {"issues": [1, 2, 3], "A": [1], "B": [2], "operations": ["difference"]}),
+    ("deux_des", {"condition": {"somme": 13}}),
+    ("deux_des", {"condition": {"somme": 7, "double": True}}),
+    ("frequence", {"p": 1.2, "n": 1000}),
 ])
 def test_donnees_incoherentes_refusees(animation, donnees):
     with pytest.raises(PageInvalide):
         ANIMATIONS[animation](donnees)
+
+
+def test_issues_deux_des():
+    from lmec.manga.vectoriel.catalogue import issues_deux_des
+    assert len(issues_deux_des({"somme": 7})) == 6
+    assert len(issues_deux_des({"somme_min": 10})) == 6
+    assert len(issues_deux_des({"double": True})) == 6
+    assert len(issues_deux_des({"somme_max": 4})) == 6
 
 
 def test_animation_inconnue_refusee():

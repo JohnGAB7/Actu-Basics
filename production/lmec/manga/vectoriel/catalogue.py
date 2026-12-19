@@ -132,5 +132,61 @@ def histogramme(d: dict) -> int:
     return 4
 
 
+# ---------------------------------------------------------------- probabilités (Parcours probabilités, vidéo 1)
+OPERATIONS = ("contraire_A", "contraire_B", "inter", "union")
+
+
+def evenements(d: dict) -> int:
+    """Univers Ω dessiné en jetons, événement A puis B colorés, puis une étape par opération (contraire de A ou de
+    B, intersection, union) dont la partie est calculée par le moteur. Étapes : Ω ; A ; B ; une par opération."""
+    _exiger(d, "issues", "A", "B")
+    issues = [str(x) for x in d["issues"]]
+    if not 2 <= len(issues) <= 12 or len(set(issues)) != len(issues):
+        raise PageInvalide("vecto evenements : 2 à 12 issues, toutes différentes")
+    for nom in ("A", "B"):
+        partie = [str(x) for x in d[nom]]
+        if not partie or len(set(partie)) != len(partie) or not set(partie) <= set(issues):
+            raise PageInvalide(f"vecto evenements : {nom} doit être une partie non vide de Ω, sans doublon")
+    ops = d.get("operations", ["contraire_A", "inter", "union"])
+    if not 1 <= len(ops) <= 4 or any(o not in OPERATIONS for o in ops):
+        raise PageInvalide(f"vecto evenements : 1 à 4 opérations parmi {', '.join(OPERATIONS)}")
+    return 3 + len(ops)
+
+
+CONDITIONS_DES = ("somme", "somme_min", "somme_max", "double")
+
+
+def issues_deux_des(condition: dict) -> list:
+    """Couples (dé 1, dé 2) qui réalisent la condition (une seule clé de CONDITIONS_DES)."""
+    (cle, v), = condition.items()
+    test = {"somme": lambda i, j: i + j == v, "somme_min": lambda i, j: i + j >= v,
+            "somme_max": lambda i, j: i + j <= v, "double": lambda i, j: (i == j) == bool(v)}[cle]
+    return [(i, j) for i in range(1, 7) for j in range(1, 7) if test(i, j)]
+
+
+def deux_des(d: dict) -> int:
+    """Les 36 issues équiprobables de deux dés (grille 6 × 6, somme dans chaque case), les cases de l'événement
+    surlignées une à une, puis P = k/36 simplifiée ; avec `contraire: true`, les autres cases et 1 − P.
+    Étapes : grille ; cases de l'événement ; probabilité (; contraire)."""
+    _exiger(d, "condition")
+    c = d["condition"]
+    if not isinstance(c, dict) or len(c) != 1 or next(iter(c)) not in CONDITIONS_DES:
+        raise PageInvalide(f"vecto deux_des : condition = une clé parmi {', '.join(CONDITIONS_DES)}")
+    k = len(issues_deux_des(c))
+    if not 0 < k < 36:
+        raise PageInvalide("vecto deux_des : l'événement doit contenir entre 1 et 35 issues")
+    return 4 if d.get("contraire") else 3
+
+
+def frequence(d: dict) -> int:
+    """Fréquence de « pile » (probabilité p) au fil de n lancers simulés (graine fixe, rejouable) sur une échelle
+    logarithmique : elle saute au début puis se stabilise près de p. Étapes : axes et droite p ; les 10 premiers
+    lancers ; jusqu'à n ; lecture."""
+    _exiger(d, "p", "n")
+    if not 0 < d["p"] < 1 or not isinstance(d["n"], int) or not 100 <= d["n"] <= 10000:
+        raise PageInvalide("vecto frequence : 0 < p < 1 et n entier de 100 à 10 000")
+    return 4
+
+
 ANIMATIONS = {f.__name__: f for f in (axe_tronque, double_echelle, surface, puissances_10, somme, ecarts_moyenne,
-                                      fraction_grille, histogramme)}
+                                      fraction_grille, histogramme, evenements, deux_des, frequence)}

@@ -639,5 +639,243 @@ def histogramme(o, d):
     return [e_table, e_axes, e_barres, e_poly]
 
 
+# ---------------------------------------------------------------- événements dans un univers
+def _ensemble_tex(partie, issues):
+    ordre = [x for x in issues if x in partie]
+    if not ordre:
+        return r"\emptyset"
+    return r"\{" + r",\ ".join(rf"\mathrm{{{x}}}" for x in ordre) + r"\}"
+
+
+def evenements(o, d):
+    mn, lg = o.mn, o.lg
+    x0, y0, x1, y1 = o.zone
+    issues = [str(x) for x in d["issues"]]
+    A, B = set(map(str, d["A"])), set(map(str, d["B"]))
+    ops = d.get("operations", ["contraire_A", "inter", "union"])
+    U = set(issues)
+    n = len(issues)
+    par_ligne = n if n <= 8 else math.ceil(n / 2)
+    lignes = math.ceil(n / par_ligne)
+    r = min(60, (x1 - x0 - 200) / par_ligne / 2 - 14)
+    pas = 2 * r + 34
+    bw = max(par_ligne * pas + 120, 600)
+    bx0, by0 = (x0 + x1) / 2 - bw / 2, y0 + 30
+    bh = lignes * pas + 60
+    boite = mn.RoundedRectangle(corner_radius=o.lg_px(24), width=o.lg_px(bw), height=o.lg_px(bh), color=ENCRE,
+                                stroke_width=TRAIT).move_to(o.px(bx0 + bw / 2, by0 + bh / 2))
+    omega = o.formule(r"\Omega", taille=56).move_to(o.px(bx0 + 34, by0 + 36))
+    jetons, cercles, textes = {}, {}, {}
+    for k, x in enumerate(issues):
+        i, j = divmod(k, par_ligne)
+        cx = bx0 + 90 + j * pas + r
+        cy = by0 + 30 + i * pas + r
+        c = mn.Circle(radius=o.lg_px(r), color=ENCRE, stroke_width=5, fill_color=BLANC, fill_opacity=1).move_to(o.px(cx, cy))
+        t = o.texte(x, 40 if len(x) <= 2 else 30).move_to(o.px(cx, cy))
+        cercles[x], textes[x] = c, t
+        jetons[x] = mn.VGroup(c, t)
+    gauche = x0 + 110
+    ecart = min(100, (y1 - by0 - bh - 80) / (3 + len(ops)))
+    ligne_y = [by0 + bh + 40 + ecart * (k + 0.5) for k in range(3 + len(ops))]
+
+    def ligne(k, tex, legende=None, couleur=ENCRE):
+        f = o.formule(tex, taille=min(66, ecart * 0.62), couleur=couleur)
+        f.move_to(o.px(gauche, ligne_y[k])).align_to(o.px(gauche, 0), mn.LEFT)
+        g = mn.VGroup(f)
+        if legende:
+            t = o.texte(legende, 38, GRIS)
+            t.next_to(f, mn.RIGHT, buff=o.lg_px(40))
+            g.add(t)
+        return o.dans_zone(g)
+
+    nom_a, nom_b = d.get("nom_A"), d.get("nom_B")
+    l_omega = ligne(0, r"\Omega=" + _ensemble_tex(U, issues), mots(lg, f"{n} issues", f"{n} outcomes"))
+    l_a = ligne(1, "A=" + _ensemble_tex(A, issues), nom_a, BLEU)
+    l_b = ligne(2, "B=" + _ensemble_tex(B, issues), nom_b, OR)
+    anneaux = {x: mn.Circle(radius=o.lg_px(r + 11), color=OR, stroke_width=TRAIT + 2).move_to(cercles[x]) for x in issues}
+
+    def e_omega():
+        return o.Suite([[mn.Create(boite), mn.Write(omega)],
+                        [mn.LaggedStart(*[mn.GrowFromCenter(jetons[x]) for x in issues], lag_ratio=0.12)],
+                        [mn.FadeIn(l_omega, shift=mn.RIGHT * 0.2)]])
+
+    def e_a():
+        return o.Suite([[mn.LaggedStart(*[mn.AnimationGroup(cercles[x].animate.set_fill(BLEU), textes[x].animate.set_color(BLANC))
+                                          for x in issues if x in A], lag_ratio=0.25)],
+                        [mn.FadeIn(l_a, shift=mn.RIGHT * 0.2)]])
+
+    def e_b():
+        return o.Suite([[mn.LaggedStart(*[mn.Create(anneaux[x]) for x in issues if x in B], lag_ratio=0.25)],
+                        [mn.FadeIn(l_b, shift=mn.RIGHT * 0.2)]])
+
+    etat = {"marques": None}
+    etapes = [e_omega, e_a, e_b]
+    for k, op in enumerate(ops):
+        partie, tex, leg = {
+            "contraire_A": (U - A, r"\overline{A}=", mots(lg, "pas A", "not A")),
+            "contraire_B": (U - B, r"\overline{B}=", mots(lg, "pas B", "not B")),
+            "inter": (A & B, r"A\cap B=", mots(lg, "A et B", "A and B")),
+            "union": (A | B, r"A\cup B=", mots(lg, "A ou B", "A or B")),
+        }[op]
+        if op == "inter" and not partie:
+            leg = mots(lg, "A et B incompatibles", "A and B are disjoint")
+        lf = ligne(3 + k, tex + _ensemble_tex(partie, issues), leg, ALERTE)
+
+        def e_op(partie=partie, lf=lf):
+            marques = mn.VGroup(*[mn.Square(side_length=o.lg_px(2 * r + 34), color=ALERTE, stroke_width=TRAIT)
+                                  .move_to(cercles[x]) for x in issues if x in partie])
+            temps = []
+            if etat["marques"] is not None:
+                temps.append([mn.FadeOut(etat["marques"])])
+            etat["marques"] = marques
+            temps.append([mn.LaggedStart(*[mn.Create(m) for m in marques], lag_ratio=0.2)] if len(marques) else [mn.Indicate(boite)])
+            temps.append([mn.FadeIn(lf, shift=mn.RIGHT * 0.2)])
+            return o.Suite(temps)
+        etapes.append(e_op)
+    return etapes
+
+
+# ---------------------------------------------------------------- deux dés : 36 issues équiprobables
+def _issues_deux_des(condition):
+    (cle, v), = condition.items()
+    test = {"somme": lambda i, j: i + j == v, "somme_min": lambda i, j: i + j >= v,
+            "somme_max": lambda i, j: i + j <= v, "double": lambda i, j: (i == j) == bool(v)}[cle]
+    return [(i, j) for i in range(1, 7) for j in range(1, 7) if test(i, j)]
+
+
+def _frac_tex(a, b):
+    g = math.gcd(a, b)
+    s = rf"\dfrac{{{a}}}{{{b}}}"
+    if g > 1:
+        s += rf"=\dfrac{{{a // g}}}{{{b // g}}}"
+    return s
+
+
+def deux_des(o, d):
+    mn, lg = o.mn, o.lg
+    x0, y0, x1, y1 = o.zone
+    ev = _issues_deux_des(d["condition"])
+    k = len(ev)
+    c = min((y1 - y0 - 120) / 7, (x1 - x0) * 0.56 / 7)
+    gx, gy = x0 + 40, y0 + 70
+    ent = mn.VGroup()
+    for j in range(1, 7):
+        ent.add(o.texte(str(j), 36, BLEU).move_to(o.px(gx + c * (j + 0.5), gy + c * 0.5)))
+        ent.add(o.texte(str(j), 36, ALERTE).move_to(o.px(gx + c * 0.5, gy + c * (j + 0.5))))
+    t1 = o.texte(mots(lg, "dé 1", "die 1"), 28, ALERTE).move_to(o.px(gx + c * 0.5, gy + c * 0.5 - 30))
+    t2 = o.texte(mots(lg, "dé 2", "die 2"), 28, BLEU).move_to(o.px(gx + c * 3.5, gy - 30))
+    ent.add(t1, t2)
+    cases, nombres = {}, {}
+    fx0 = gx + 7 * c + 30
+    for i in range(1, 7):
+        for j in range(1, 7):
+            q = mn.Square(side_length=o.lg_px(c * 0.92), color=ENCRE, stroke_width=4, fill_color=BLANC, fill_opacity=1) \
+                .move_to(o.px(gx + c * (j + 0.5), gy + c * (i + 0.5)))
+            cases[(i, j)] = q
+            nombres[(i, j)] = o.texte(str(i + j), 36).move_to(q).set_z_index(3)
+    grille = mn.VGroup(*[mn.VGroup(cases[q], nombres[q]) for q in sorted(cases)])
+    fx = gx + 7 * c + 30 + (x1 - gx - 7 * c - 30) / 2
+    t36 = o.texte(mots(lg, "36 couples (dé 1, dé 2)\néquiprobables", "36 equally likely\npairs (die 1, die 2)"), 34) \
+        .move_to(o.px(fx, y0 + 120))
+    o.dans_zone(t36)
+    nom = d.get("nom", "A")
+    tnom = o.texte(nom, 34, ENCRE).move_to(o.px(fx, y0 + 250))
+    o.dans_zone(tnom)
+    compte = o.texte(mots(lg, f"{k} cas favorables", f"{k} favourable cases"), 36, ALERTE).move_to(o.px(fx, y0 + 330))
+    o.dans_zone(compte)
+    proba = o.carte(o.formule(r"P(A)=" + _frac_tex(k, 36), taille=64), fond=OR).move_to(o.px(fx, y0 + 470))
+    o.dans_zone(proba)
+    contraire = o.carte(o.formule(r"P(\overline{A})=1-" + rf"\dfrac{{{k}}}{{36}}=" + _frac_tex(36 - k, 36), taille=56)) \
+        .move_to(o.px(fx, y0 + 650))
+    o.dans_zone(contraire)
+
+    def e_grille():
+        return o.Suite([[mn.FadeIn(ent)], [mn.LaggedStart(*[mn.GrowFromCenter(g) for g in grille], lag_ratio=0.03)],
+                        [mn.FadeIn(t36)]])
+
+    def e_cases():
+        return o.Suite([[mn.FadeIn(tnom)],
+                        [mn.LaggedStart(*[cases[q].animate.set_fill(OR) for q in ev], lag_ratio=0.3)],
+                        [mn.FadeIn(compte, scale=1.2)]])
+
+    def e_proba():
+        return [mn.FadeIn(proba, scale=1.3)]
+
+    def e_contraire():
+        autres = [q for q in sorted(cases) if q not in ev]
+        return o.Suite([[mn.LaggedStart(*[cases[q].animate.set_fill(GRIS, opacity=0.45) for q in autres], lag_ratio=0.02)],
+                        [mn.FadeIn(contraire, scale=1.2)]])
+
+    return [e_grille, e_cases, e_proba] + ([e_contraire] if d.get("contraire") else [])
+
+
+# ---------------------------------------------------------------- fréquence qui se stabilise
+def frequence(o, d):
+    import random
+    mn, lg = o.mn, o.lg
+    x0, y0, x1, y1 = o.zone
+    p, n = d["p"], d["n"]
+    rng = random.Random(d.get("graine", 164))
+    tirs = [rng.random() < p for _ in range(n)]
+    cumul, f = 0, []
+    for t in tirs:
+        cumul += t
+        f.append(cumul / (len(f) + 1))
+    R = Repere(o, x0 + 150, y0 + 170, x1 - 70, y1 - 130)
+    lmax = math.log10(n)
+    X = lambda k: R.x0 + math.log10(k) / lmax * (R.x1 - R.x0)          # noqa: E731
+    Y = lambda v: R.y(v, 0, 1)                                          # noqa: E731
+    axes = R.axes()
+    gy = R.graduation(0, 1, 0.25, lg, "gauche", dec=2)
+    gx = mn.VGroup()
+    for e in range(0, int(lmax) + 1):
+        v = 10 ** e
+        gx.add(mn.Line(o.px(X(v), R.y1), o.px(X(v), R.y1 + 12), color=ENCRE, stroke_width=4),
+               o.texte(fmt(v, lg), 28).move_to(o.px(X(v), R.y1 + 40)))
+    lx = o.texte(mots(lg, "nombre de lancers (échelle logarithmique)", "number of tosses (log scale)"), 28, GRIS) \
+        .move_to(o.px((R.x0 + R.x1) / 2, R.y1 + 88))
+    ly = o.texte(mots(lg, "fréquence de pile", "frequency of heads"), 28, GRIS).move_to(o.px(R.x0 + 120, R.y0 - 40))
+    sp = fmt(p, lg, 2).replace(",", "{,}")
+    droite = mn.DashedLine(o.px(R.x0, Y(p)), o.px(R.x1, Y(p)), color=OR, stroke_width=TRAIT, dash_length=o.lg_px(22))
+    lp = o.formule(rf"p={sp}", taille=56, couleur=OR).move_to(o.px(R.x1 - 80, Y(p) + 50))
+    face = mots(lg, ("P", "F"), ("H", "T"))
+    resultats = [o.texte(face[0] if t else face[1], 40, BLEU if t else ALERTE) for t in tirs[:10]]
+    for k, t in enumerate(resultats):
+        t.move_to(o.px(R.x0 + 260 + k * 56, y0 + 50))
+
+    def courbe(a, b, pas=1):
+        ks = list(range(a, b + 1, pas))
+        if ks[-1] != b:
+            ks.append(b)
+        return mn.VMobject(color=BLEU, stroke_width=TRAIT).set_points_as_corners([o.px(X(k), Y(f[k - 1])) for k in ks])
+
+    c1 = courbe(1, 10)
+    c2 = mn.VGroup(courbe(10, 100), courbe(100, n, max(1, n // 400)))
+    s10 = fmt(f[9], lg, 1).replace(",", "{,}")
+    l10 = o.formule(rf"f_{{10}}={sum(tirs[:10])}/10={s10}", taille=54, couleur=ALERTE).move_to(o.px(X(10) + 60, Y(f[9]) - 80))
+    o.dans_zone(l10)
+    sn = fmt(f[-1], lg, 3).replace(",", "{,}")
+    ln = o.carte(o.formule(rf"f_{{{n}}}={sum(tirs)}/{n}={sn}", taille=54)).move_to(o.px(R.x1 - 230, R.y0 + 30))
+    o.dans_zone(ln)
+    lecture = o.carte(o.formule(r"f_n=\dfrac{n_A}{n}\ \to\ P(A)", taille=72), fond=OR).move_to(o.px((R.x0 + R.x1) / 2 - 60, R.y1 - 110))
+    o.dans_zone(lecture)
+
+    def e_axes():
+        return o.Suite([[mn.Create(axes), mn.FadeIn(gx), mn.FadeIn(gy)], [mn.FadeIn(lx), mn.FadeIn(ly)],
+                        [mn.Create(droite), mn.FadeIn(lp)]])
+
+    def e_debut():
+        return o.Suite([[mn.LaggedStart(*[mn.FadeIn(t, scale=1.4) for t in resultats], lag_ratio=0.3), mn.Create(c1)],
+                        [mn.FadeIn(l10)]])
+
+    def e_suite():
+        return o.Suite([[mn.Create(c2)], [mn.FadeIn(ln, scale=1.2)]])
+
+    def e_lecture():
+        return [mn.FadeIn(lecture, scale=1.3)]
+
+    return [e_axes, e_debut, e_suite, e_lecture]
+
+
 ANIMATIONS = {f.__name__: f for f in (axe_tronque, double_echelle, surface, puissances_10, somme, ecarts_moyenne,
-                                      fraction_grille, histogramme)}
+                                      fraction_grille, histogramme, evenements, deux_des, frequence)}
