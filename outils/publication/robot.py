@@ -91,6 +91,15 @@ def fabriques():
     }
 
 
+ISSUE_LEGENDES = int(os.environ.get("TIKTOK_LEGENDES_ISSUE") or 232)  # « Légendes TikTok à coller »
+
+
+def message_legende(p: L.Publication) -> str:
+    return (f"@JohnGAB7 Brouillon TikTok déposé sur **{p.compte}** ({L.heure_locale(p.quand)}) : "
+            f"ouvre l'appli TikTok sur ce compte › Boîte de réception › Notifications système, "
+            f"colle la légende ci-dessous puis publie.\n\n```\n{p.donnees.get('legende', '')}\n```")
+
+
 ECART_COMPLEMENTS = dt.timedelta(minutes=90)  # le quota YouTube revient à 9 h (Bruxelles)
 ETAPES_YOUTUBE = ("miniature", "sous-titres", "playlist")
 
@@ -201,6 +210,11 @@ def traiter_lot(gh: GitHub, version: dict, maintenant: dt.datetime, essai: bool,
                 etat[p.id] = {"statut": "programmee" if que_faire == "programmer" else "publiee",
                               "le": maintenant.isoformat(), "approbation": approbation, **res}
                 journal.append(f"{p.id} : {etat[p.id]['statut']} {res.get('url', '')}")
+                if res.get("confidentialite") == "brouillon":
+                    try:  # TikTok avant l'examen : la légende part en notification à JG (19/12/2026)
+                        gh.commenter(ISSUE_LEGENDES, message_legende(p))
+                    except Exception as e:
+                        journal.append(f"{p.id} : légende non envoyée ({e})")
             except Exception as e:
                 essais = etat.get(p.id, {}).get("essais", 0) + 1
                 etat[p.id] = {"statut": "erreur", "essais": essais, "le": maintenant.isoformat(),
