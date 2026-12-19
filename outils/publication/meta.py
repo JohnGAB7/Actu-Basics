@@ -110,6 +110,13 @@ class Instagram:
         self.s = session or requests.Session()
         self.attente, self.essais = attente, essais
 
+    def publications(self, limite: int = 100) -> list[dict]:
+        """Publications déjà en ligne (date, type, début de légende, lien), les plus récentes d'abord."""
+        d = _verifier(self.s.get(f"{GRAPH}/{self.ig}/media", timeout=60, params={
+            "fields": "timestamp,media_type,media_product_type,caption,permalink",
+            "limit": str(limite), "access_token": self.jeton}))
+        return d.get("data", [])
+
     def reel(self, p: dict, video: str) -> dict:
         base = {"access_token": self.jeton, "media_type": "REELS",
                 "caption": p["legende"], "share_to_feed": "true"}

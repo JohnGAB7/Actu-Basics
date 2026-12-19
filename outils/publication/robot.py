@@ -286,6 +286,20 @@ def cmd_verifier() -> int:
             titre = v["titre"].replace("|", "/")
             t.append(f"| {v['date']} | {vis} | {v['duree']} | {titre} | https://youtu.be/{v['id']} |")
         inventaire.append("\n".join(t))
+    from .meta import Instagram
+    for c in [c for c in COMPTES["meta"] if c.startswith("instagram_")]:
+        if not os.environ.get(f"META_{c.upper()}_TOKEN"):
+            continue
+        try:
+            pubs = Instagram(c).publications()
+        except Exception as e:
+            inventaire.append(f"\n### {c}\n\nERREUR : {str(e)[:200]}")
+            continue
+        t = [f"\n### {c} ({len(pubs)} publications)\n", "| Date | Type | Légende | Lien |", "|---|---|---|---|"]
+        for m in pubs:
+            leg = (m.get("caption") or "").replace("|", "/").replace("\n", " ")[:80]
+            t.append(f"| {m.get('timestamp', '')[:16]} | {m.get('media_product_type') or m.get('media_type', '')} | {leg} | {m.get('permalink', '')} |")
+        inventaire.append("\n".join(t))
     lignes.append(f"| YouTube audité | {'oui' if yt.audite() else 'non'} |")
     lignes.append(f"| TikTok audité | {'oui' if tk.audite() else 'non'} |")
     ecrire_resume("## Vérification des accès\n\n" + "\n".join(lignes)
