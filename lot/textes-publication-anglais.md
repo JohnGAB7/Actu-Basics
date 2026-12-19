@@ -434,7 +434,7 @@ You need the verb "be": am / is / are + going to. Full lesson: link in bio.
 #learnenglish #begoingto #englishtips #futuretense #A2English
 ```
 
-### A1-006 — file du robot : à partir du mardi 22 décembre, 18 h (proposition)
+### A1-006 — file du robot : programmée sur YouTube le 21/12 à 18 h par le fil « Reprendre le travail laissé par l'autre IA » d'Actu-Basics
 
 **Titre YouTube et Facebook** : `The Present Simple in English: he works, she doesn't, does it? | English A1 Lesson 6`
 
@@ -469,7 +469,7 @@ With he, she, it: add -s. Full lesson: link in bio.
 #learnenglish #presentsimple #englishtips #englishforbeginners #A1English
 ```
 
-### A1-007 — file du robot : à partir du mercredi 23 décembre, 18 h (proposition)
+### A1-007 — file du robot : programmée sur YouTube le 22/12 à 18 h par le fil « Reprendre le travail laissé par l'autre IA » d'Actu-Basics
 
 **Titre YouTube et Facebook** : `Adverbs of Frequency: always, usually, often, never… where do they go? | English A1 Lesson 7`
 
@@ -504,7 +504,7 @@ The adverb goes before the main verb. Full lesson: link in bio.
 #learnenglish #adverbsoffrequency #englishtips #englishforbeginners #A1English
 ```
 
-### A1-008 — file du robot : à partir du jeudi 24 décembre, 18 h (proposition)
+### A1-008 — file du robot : programmée sur YouTube le 23/12 à 18 h par le fil « Reprendre le travail laissé par l'autre IA » d'Actu-Basics
 
 **Titre YouTube et Facebook** : `The Present Continuous: I'm working, she's having lunch | English A1 Lesson 8`
 
@@ -539,7 +539,7 @@ The present continuous needs "be". Full lesson: link in bio.
 #learnenglish #presentcontinuous #englishtips #englishforbeginners #A1English
 ```
 
-### A1-009 — file du robot : à partir du vendredi 25 décembre, 18 h (proposition)
+### A1-009 — file du robot : programmée sur YouTube le 24/12 à 18 h par le fil « Reprendre le travail laissé par l'autre IA » d'Actu-Basics
 
 **Titre YouTube et Facebook** : `Present Simple or Present Continuous? I work or I'm working? | English A1 Lesson 9`
 
@@ -574,7 +574,7 @@ Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, 
 #learnenglish #presentsimple #englishtips #englishgrammar #A1English
 ```
 
-### A1-010 — file du robot : à partir du samedi 26 décembre, 18 h (proposition)
+### A1-010 — file du robot : programmée sur YouTube le 25/12 à 18 h par le fil « Reprendre le travail laissé par l'autre IA » d'Actu-Basics
 
 **Titre YouTube et Facebook** : `Subject and Object Pronouns: I or me? he or him? | English A1 Lesson 10`
 
@@ -607,6 +607,181 @@ Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, 
 "I him know" ❌ → "I know him" ✅
 The object pronoun goes after the verb. Full lesson: link in bio.
 #learnenglish #pronouns #englishtips #englishforbeginners #A1English
+```
+
+### A1-011 — file du robot : proposition 26/12 à 18 h (longue), Short le lendemain
+
+**Titre YouTube et Facebook** : `Articles in English: a, an, the or nothing? | English A1 Lesson 11`
+
+**Description**
+```
+Learn when to use a, an, the or no article in English.
+
+In this lesson:
+• a + consonant sound, an + vowel sound: a university, an hour
+• the: something specific, known or unique
+• no article for general ideas: I like dogs, Life is beautiful
+• no article before meals, languages, sports: have breakfast, play football
+• a real conversation in Brussels, then your turn to practise
+
+Full lesson with audio, exercises and review cards:
+https://johngab7.github.io/JG-s-Learning-English/en/lessons/a1-011/
+
+Next lesson: Plural nouns (A1-012).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #articles #englishgrammar #englishforbeginners #A1English
+```
+**Tags** : articles in english, a an the, when to use the, no article, A1 english, english for beginners, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Complete: "I'd like ___ apple and ___ coffee, please."`
+
+**Short, titre (YouTube)** : `I like the dogs ❌ I like dogs ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"I like the dogs" ❌ → "I like dogs" ✅
+General idea in the plural: no article. Full lesson: link in bio.
+#learnenglish #articles #englishtips #englishforbeginners #A1English
+```
+
+### A1-012 — file du robot : proposition 27/12 à 18 h (longue), Short le lendemain
+
+**Titre YouTube et Facebook** : `Plural Nouns in English: -s, -es, -ies and irregular plurals | English A1 Lesson 12`
+
+**Description**
+```
+Learn how to make plural nouns in English, with the spelling rules and the irregular plurals.
+
+In this lesson:
+• the general rule: book → books
+• -s, -sh, -ch, -x + es: buses, dishes, watches, boxes
+• consonant + y → ies: city → cities
+• -f(e) → ves: knife → knives
+• irregular plurals: men, women, children, feet, teeth, people
+
+Full lesson with audio, exercises and review cards:
+https://johngab7.github.io/JG-s-Learning-English/en/lessons/a1-012/
+
+Next lesson: This, that, these, those (A1-013).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #pluralnouns #englishgrammar #englishforbeginners #A1English
+```
+**Tags** : plural nouns, english plurals, irregular plurals, children feet teeth, A1 english, english for beginners, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Write the plural: one child, one tooth, one city.`
+
+**Short, titre (YouTube)** : `two childs ❌ two children ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"two childs" ❌ → "two children" ✅
+Child is irregular: children. Full lesson: link in bio.
+#learnenglish #pluralnouns #englishtips #englishforbeginners #A1English
+```
+
+### A1-013 — file du robot : proposition 28/12 à 18 h (longue), Short le lendemain
+
+**Titre YouTube et Facebook** : `This, That, These, Those: near or far, singular or plural | English A1 Lesson 13`
+
+**Description**
+```
+Learn this, that, these and those in English: near or far, singular or plural.
+
+In this lesson:
+• this + singular, these + plural: things near you
+• that + singular, those + plural: things further away
+• this one, that one: avoid repeating the noun
+• the sound trap: short /ɪ/ in this, long /iː/ in these
+• a real conversation at a market in Yaoundé, then your turn to practise
+
+Full lesson with audio, exercises and review cards:
+https://johngab7.github.io/JG-s-Learning-English/en/lessons/a1-013/
+
+Next lesson: Possessive adjectives (A1-014).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #demonstratives #englishgrammar #englishforbeginners #A1English
+```
+**Tags** : this that these those, demonstratives, near and far, this one that one, A1 english, english for beginners, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Look around you: write one sentence with "these" and one with "that".`
+
+**Short, titre (YouTube)** : `this books ❌ these books ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"this books" ❌ → "these books" ✅
+Plural: these (near), those (far). Full lesson: link in bio.
+#learnenglish #demonstratives #englishtips #englishforbeginners #A1English
+```
+
+### A1-014 — file du robot : proposition 29/12 à 18 h (longue), Short le lendemain
+
+**Titre YouTube et Facebook** : `Possessive Adjectives: my, your, his, her, its, our, their | English A1 Lesson 14`
+
+**Description**
+```
+Learn the possessive adjectives in English: my, your, his, her, its, our, their.
+
+In this lesson:
+• I → my, you → your, he → his, she → her, it → its, we → our, they → their
+• they never change: my car, my cars
+• his or her? It depends on the owner, not on the thing
+• its (possessive) or it's (it is)?
+• a real conversation, then your turn to practise
+
+Full lesson with audio, exercises and review cards:
+https://johngab7.github.io/JG-s-Learning-English/en/lessons/a1-014/
+
+Next lesson: The possessive 's (A1-015).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #possessives #englishgrammar #englishforbeginners #A1English
+```
+**Tags** : possessive adjectives, my your his her, his or her, its or it's, A1 english, english for beginners, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Complete: "Anna loves ___ brother, and Tom loves ___ sister."`
+
+**Short, titre (YouTube)** : `Marie and his brother ❌ her brother ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"Marie and his brother" ❌ → "Marie and her brother" ✅
+His or her depends on the owner. Full lesson: link in bio.
+#learnenglish #possessives #englishtips #englishforbeginners #A1English
+```
+
+### A1-015 — file du robot : proposition 30/12 à 18 h (longue), Short le lendemain
+
+**Titre YouTube et Facebook** : `The Possessive 's in English: Paul's car, my parents' house | English A1 Lesson 15`
+
+**Description**
+```
+Learn the possessive 's in English: Paul's car, my parents' house, the children's toys.
+
+In this lesson:
+• owner + 's + thing: Paul's car, not "the car of Paul"
+• no article before the thing: not "the Paul's car"
+• plural with -s: my parents' house; irregular plural: the children's toys
+• 's can mean is, has or possession: how to tell
+• a real conversation after a party, then your turn to practise
+
+Full lesson with audio, exercises and review cards:
+https://johngab7.github.io/JG-s-Learning-English/en/lessons/a1-015/
+
+Next lesson: There is / there are (A1-016).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #possessive #englishgrammar #englishforbeginners #A1English
+```
+**Tags** : possessive s, apostrophe s, Paul's car, parents' house, A1 english, english for beginners, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Rewrite with 's: "the phone of my sister".`
+
+**Short, titre (YouTube)** : `the car of Paul ❌ Paul's car ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"the car of Paul" ❌ → "Paul's car" ✅
+Owner + 's + thing. Full lesson: link in bio.
+#learnenglish #possessive #englishtips #englishforbeginners #A1English
 ```
 
 ## 7. Après chaque publication

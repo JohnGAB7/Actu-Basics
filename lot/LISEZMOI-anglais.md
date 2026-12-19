@@ -7,4 +7,6 @@ Déposés le 19/12/2026 par le second compte Claude (fil « Reprendre la créati
 - Empreintes : `SHA256SUMS-anglais.txt`.
 - Titres, descriptions, mots-clés, commentaire épinglé, titre et légende du Short : `textes-publication-anglais.md`, section 6 (le calendrier de ce fichier est remplacé par la file du robot : A1 d'abord, une vidéo par jour à 18 h).
 - Voix : John = Chatterbox (timbre am_fenrir), Marvette = voix anglaise Chatterbox d'Actu-Basics, Kemi et secondaires = Kokoro ; bouches calées sur la voix depuis A1-002/A2-042.
-- A1-006 à A1-010 (déposés le 19/12 par le compte principal Claude, run 50462758950, vérifiés) : `en-<id>.mp4.part000` (+ `part001` si besoin, recoller avec `cat`), `en-<id>.srt`, `en-<id>-short.mp4` + `.srt`. Textes : section 6. Dates proposées : A1-006 le 22/12 puis une par jour jusqu'à A1-010 le 26/12, à 18 h.
+- A1-006 à A1-010 (déposés le 19/12 par le compte principal Claude, run 50462758950, vérifiés) : `en-<id>.mp4.part000` (+ `part001` si besoin, recoller avec `cat`), `en-<id>.srt`, `en-<id>-short.mp4` + `.srt`. Textes : section 6. Programmées sur YouTube du 21/12 (A1-006) au 25/12 (A1-010) à 18 h, Shorts le lendemain (lots `2026-12-anglais-a1-0NN.yaml` de la branche `claude/project-thread-bo3wq9`).
+
+- A1-011 à A1-015 (déposés le 19/12, run 50487980599, vérifiés : 10 min à 11 min, Shorts de 1 min 27 à 1 min 44) : mêmes noms de fichiers ; textes section 6. File proposée : A1-011 le 26/12 puis une par jour jusqu'à A1-015 le 30/12, à 18 h, Short le lendemain.
