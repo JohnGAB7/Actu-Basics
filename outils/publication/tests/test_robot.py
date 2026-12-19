@@ -183,3 +183,11 @@ def test_etapes_ratees():
     assert robot.etapes_ratees(notes) == ["miniature", "playlist"]
     assert robot.etapes_ratees([]) == []
     assert robot.etapes_ratees(None) == []
+
+
+def test_annulations_lues(tmp_path):
+    from outils.publication.robot import annulations
+    f = tmp_path / "a.yaml"
+    f.write_text('annulees:\n  - "lot-x:tiktok-a"\n', encoding="utf-8")
+    assert annulations(str(f)) == {"lot-x:tiktok-a"}
+    assert annulations(str(tmp_path / "absent.yaml")) == set()

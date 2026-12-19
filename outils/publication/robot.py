@@ -154,7 +154,23 @@ def bloque(p: L.Publication) -> str | None:
     return None
 
 
-def traiter_lot(gh: GitHub, version: dict, maintenant: dt.datetime, essai: bool, fab=None) -> list[str]:
+FICHIER_ANNULATIONS = os.path.join(os.path.dirname(__file__), "..", "..", "publication", "annulations.yaml")
+
+
+def annulations(chemin: str = FICHIER_ANNULATIONS) -> set[str]:
+    """Publications retirées d'un lot déjà commencé (« <lot>:<publication> »), décidées dans le fil Diffusion.
+    Un lot commencé ne peut plus être redéposé : cette liste versionnée évite qu'une publication parte."""
+    import yaml
+    if not os.path.isfile(chemin):
+        return set()
+    with open(chemin, encoding="utf-8") as f:
+        d = yaml.safe_load(f) or {}
+    return {str(x) for x in d.get("annulees", [])}
+
+
+def traiter_lot(gh: GitHub, version: dict, maintenant: dt.datetime, essai: bool, fab=None,
+                annulees: set[str] | None = None) -> list[str]:
+    annulees = annulations() if annulees is None else annulees
     fab = fab or fabriques()
     lot = charger_lot(gh, version)
     empreinte = lot.empreinte()
@@ -184,7 +200,14 @@ def traiter_lot(gh: GitHub, version: dict, maintenant: dt.datetime, essai: bool,
                                f"{'tout est en place' if not etapes_ratees(notes) else 'encore à refaire : ' + ', '.join(etapes_ratees(notes))}")
                 gh.ecrire_etat(version, etat)
                 continue
-            if deja.get("statut") in ("programmee", "publiee", "manquee", "a_la_main"):
+            if deja.get("statut") in ("programmee", "publiee", "manquee", "a_la_main", "annulee"):
+                continue
+            if f"{lot.id}:{p.id}" in annulees:
+                etat[p.id] = {"statut": "annulee", "le": maintenant.isoformat(),
+                              "note": "retirée (publication/annulations.yaml)"}
+                journal.append(f"{p.id} : annulée (publication/annulations.yaml)")
+                if not essai:
+                    gh.ecrire_etat(version, etat)
                 continue
             if deja.get("statut") == "erreur" and deja.get("essais", 0) >= ESSAIS_MAX:
                 continue
@@ -285,6 +308,18 @@ def cmd_verifier() -> int:
             vis = v["visibilite"] + (f" → {v['publier_a'][:16]}" if v["publier_a"] else "")
             titre = v["titre"].replace("|", "/")
             t.append(f"| {v['date']} | {vis} | {v['duree']} | {titre} | https://youtu.be/{v['id']} |")
+        inventaire.append("\n".join(t))
+    for c in ("tiktok_fr", "tiktok_en", "tiktok_excel", "tiktok_anglais", "tiktok_humankind"):
+        try:
+            vids = tk.TikTok(c).videos()
+        except Exception as e:
+            inventaire.append(f"\n### {c}\n\nERREUR (scope video.list ?) : {str(e)[:200]}")
+            continue
+        t = [f"\n### {c} ({len(vids)} vidéos)\n", "| Date | Titre | Lien |", "|---|---|---|"]
+        for v in sorted(vids, key=lambda v: v.get("create_time", 0)):
+            quand = dt.datetime.fromtimestamp(v.get("create_time", 0), dt.timezone.utc).strftime("%Y-%m-%d %H:%M")
+            titre = (v.get("title") or v.get("video_description") or "").replace("|", "/").replace("\n", " ")[:80]
+            t.append(f"| {quand} | {titre} | {v.get('share_url', '')} |")
         inventaire.append("\n".join(t))
     lignes.append(f"| YouTube audité | {'oui' if yt.audite() else 'non'} |")
     lignes.append(f"| TikTok audité | {'oui' if tk.audite() else 'non'} |")

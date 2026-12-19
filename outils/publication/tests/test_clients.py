@@ -139,3 +139,14 @@ def test_tiktok_prive_avec_legende_avant_examen(tmp_path, monkeypatch):
     res = TikTok("tiktok_fr", s, attente=0, coffre=coffre).publier({"legende": "L", "mode": "prive"}, str(v))
     assert res["confidentialite"] == "SELF_ONLY"
     assert s.appels[2][2]["json"]["post_info"]["title"] == "L"
+
+
+def test_tiktok_videos_pagine(monkeypatch):
+    from outils.publication.tiktok import TikTok
+    t = TikTok.__new__(TikTok)
+    t.jeton = lambda: "J"
+    s = Session([Rep({"data": {"videos": [{"id": "1"}], "has_more": True, "cursor": 5}, "error": {"code": "ok"}}),
+                 Rep({"data": {"videos": [{"id": "2"}], "has_more": False}, "error": {"code": "ok"}})])
+    t.s = s
+    assert [v["id"] for v in t.videos()] == ["1", "2"]
+    assert "/video/list/" in s.appels[0][1] and s.appels[1][2]["json"]["cursor"] == 5
