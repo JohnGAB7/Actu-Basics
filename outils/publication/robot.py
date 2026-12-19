@@ -168,9 +168,21 @@ def annulations(chemin: str = FICHIER_ANNULATIONS) -> set[str]:
     return {str(x) for x in d.get("annulees", [])}
 
 
+def plateformes_en_pause(chemin: str = FICHIER_ANNULATIONS) -> set[str]:
+    """Plateformes que le robot ne touche plus du tout pour l'instant (clé « plateformes_en_pause »),
+    par exemple après un blocage anti-spam de Meta (19/12/2026). Rien n'est marqué : tout reprend quand on la retire."""
+    import yaml
+    if not os.path.isfile(chemin):
+        return set()
+    with open(chemin, encoding="utf-8") as f:
+        d = yaml.safe_load(f) or {}
+    return {str(x) for x in d.get("plateformes_en_pause", [])}
+
+
 def traiter_lot(gh: GitHub, version: dict, maintenant: dt.datetime, essai: bool, fab=None,
-                annulees: set[str] | None = None) -> list[str]:
+                annulees: set[str] | None = None, pauses: set[str] | None = None) -> list[str]:
     annulees = annulations() if annulees is None else annulees
+    pauses = plateformes_en_pause() if pauses is None else pauses
     fab = fab or fabriques()
     lot = charger_lot(gh, version)
     empreinte = lot.empreinte()
@@ -208,6 +220,8 @@ def traiter_lot(gh: GitHub, version: dict, maintenant: dt.datetime, essai: bool,
                 journal.append(f"{p.id} : annulée (publication/annulations.yaml)")
                 if not essai:
                     gh.ecrire_etat(version, etat)
+                continue
+            if p.plateforme in pauses:
                 continue
             if deja.get("statut") == "erreur" and deja.get("essais", 0) >= ESSAIS_MAX:
                 continue
