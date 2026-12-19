@@ -44,3 +44,30 @@ ou à 14 h 15 (sortie l'après-midi ou le soir), heure de Bruxelles, quel que so
 le `quand` reste l'heure à laquelle JG publie. La tâche planifiée de relance tourne à 6 h 36 et 14 h 21.
 
 JG (19/12 10 h 40) : dépôt de l'après-midi à 14 h 15 (au lieu de 13 h 30).
+
+## Pause et suite du travail (JG, 19/12/2026 10 h 41 Bruxelles)
+JG : crédits presque épuisés, aucune tâche Claude jusqu'au **24/12/2026 14 h 15**. Tâches planifiées Claude désactivées
+(relance du robot, mail du matin, point sur la file). Continuent seuls : cron GitHub de `publication.yml`
+(toutes les 3-4 h : il dépose les brouillons TikTok dans la tolérance de 2 h après l'heure prévue), YouTube et Facebook
+programmés nativement jusqu'au 26-30/12.
+
+### Fait le 19/12 matin
+- PR #235 fusionnée : Reel Instagram par `video_url` (dépôt public : URL raw de la branche `claude/project-thread-ewyrj3-fichiers`)
+  et inventaire Instagram dans `verifier`. Aucun Reel encore publié avec ce correctif.
+- PR #238/#239 : brouillons TikTok à 6 h 30 / 14 h 15.
+- Inventaire Instagram (run 50471806258) : instagram_fr = 4 Reels (stat 1, 15-17/12) ; instagram_en = 5 ; instagram_excel = 0 ;
+  instagram_anglais = 3 Reels récents (A1-001 à 003 probablement) + 2 anciens ; instagram_humankind = 24 (dernier 15/12).
+
+### À faire ensuite (dans l'ordre)
+1. Lire l'inventaire (`publication.yml -F inputs[verifier]=true`) avant tout lot.
+2. Instagram (lent, 1 Reel/jour/compte à 14 h 15, alterner les parcours ; un Short seulement après sa vidéo longue YouTube) :
+   FR/EN : stat2 S1, stat2 S2, act1 S1, proba1 S1, stat2 S3, act1 S2, proba1 S2, stat2 S4… ; Excel : leçons 1 à 7 (FR) ;
+   anglais : A1-004 puis A1-005 ; HumanKind : demander d'abord à l'IA HKR quelles vidéos sont déjà sur Instagram.
+   Légendes = celles des Reels Facebook des lots `2026-12-DD-shorts`, `2026-12-excel-n1-fbq`, `2026-12-DD-shorts-anglais`.
+   Champ `video_url` de la publication = `https://raw.githubusercontent.com/JohnGAB7/Actu-Basics/claude/project-thread-ewyrj3-fichiers/<chemin>`.
+   Faire d'abord UN Reel d'essai et vérifier le lien.
+3. Lots TikTok et Reels Facebook après le 26/12 (générateur `outils/publication/generateurs/genshorts.py`).
+4. Shorts de Statistique 3 à 6 à produire ; Shorts anglais A1-006+ à demander au projet anglais ; Shorts d'exercices Excel à copier.
+5. Relier la chaîne YouTube HumanKind Rising (créée par JG le 20/12) au robot ; lots Facebook HKR après le 27/12.
+6. Réactiver les tâches planifiées (relance 6 h 21 / 14 h 21, mail du matin 7 h 12) seulement si JG le demande.
+7. DEC-105 (statistiques, commentaires, messages des pages) : code pas encore écrit.
