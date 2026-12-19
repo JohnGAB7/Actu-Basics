@@ -434,6 +434,181 @@ You need the verb "be": am / is / are + going to. Full lesson: link in bio.
 #learnenglish #begoingto #englishtips #futuretense #A2English
 ```
 
+### A1-006 — file du robot : à partir du mardi 22 décembre, 18 h (proposition)
+
+**Titre YouTube et Facebook** : `The Present Simple in English: he works, she doesn't, does it? | English A1 Lesson 6`
+
+**Description**
+```
+Learn the present simple in English: the -s with he / she / it, negatives with don't / doesn't and questions with do / does.
+
+In this lesson:
+• I / you / we / they + verb, he / she / it + verb-s
+• spelling and sound of the -s: works, watches, studies, goes
+• negatives: I don't eat meat, she doesn't eat meat
+• questions and short answers: Does she work here? Yes, she does.
+• a real conversation in a bakery, then your turn to practise
+
+Full lesson with audio, exercises and review cards:
+https://johngab7.github.io/JG-s-Learning-English/en/lessons/a1-006/
+
+Next lesson: Adverbs of frequency (A1-007).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #presentsimple #englishgrammar #englishforbeginners #A1English
+```
+**Tags** : present simple, present simple english, he she it s, do does questions, don't doesn't, A1 english, english for beginners, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Write one sentence about a friend: what does he or she do every day?`
+
+**Short, titre (YouTube)** : `She work ❌ She works ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"She work in Paris" ❌ → "She works in Paris" ✅
+With he, she, it: add -s. Full lesson: link in bio.
+#learnenglish #presentsimple #englishtips #englishforbeginners #A1English
+```
+
+### A1-007 — file du robot : à partir du mercredi 23 décembre, 18 h (proposition)
+
+**Titre YouTube et Facebook** : `Adverbs of Frequency: always, usually, often, never… where do they go? | English A1 Lesson 7`
+
+**Description**
+```
+Learn the adverbs of frequency in English and where to put them in a sentence.
+
+In this lesson:
+• always, usually, often, sometimes, rarely, never: from 100% to 0%
+• before the main verb (I always take the bus), after "be" (I'm often late)
+• "never" is already negative: I never eat meat
+• How often…? once, twice, three times a week
+• a real conversation with a fitness coach, then your turn to practise
+
+Full lesson with audio, exercises and review cards:
+https://johngab7.github.io/JG-s-Learning-English/en/lessons/a1-007/
+
+Next lesson: The present continuous (A1-008).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #adverbsoffrequency #englishgrammar #englishforbeginners #A1English
+```
+**Tags** : adverbs of frequency, always usually often sometimes never, how often, once twice, A1 english, english for beginners, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 How often do you practise English? Answer with always, usually, often, sometimes or never.`
+
+**Short, titre (YouTube)** : `I go always ❌ I always go ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"I go always to work by bus" ❌ → "I always go to work by bus" ✅
+The adverb goes before the main verb. Full lesson: link in bio.
+#learnenglish #adverbsoffrequency #englishtips #englishforbeginners #A1English
+```
+
+### A1-008 — file du robot : à partir du jeudi 24 décembre, 18 h (proposition)
+
+**Titre YouTube et Facebook** : `The Present Continuous: I'm working, she's having lunch | English A1 Lesson 8`
+
+**Description**
+```
+Learn the present continuous in English: am / is / are + verb-ing, for what is happening now.
+
+In this lesson:
+• the form: I'm working, she isn't working, are you working?
+• spelling of -ing: making, running, lying
+• uses: an action now, a temporary situation, a change in progress
+• "have" for possession has no -ing (I have a car), but "I'm having lunch" is fine
+• a real phone conversation, then your turn to practise
+
+Full lesson with audio, exercises and review cards:
+https://johngab7.github.io/JG-s-Learning-English/en/lessons/a1-008/
+
+Next lesson: Present simple or present continuous? (A1-009).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #presentcontinuous #englishgrammar #englishforbeginners #A1English
+```
+**Tags** : present continuous, present progressive, am is are ing, ing spelling, A1 english, english for beginners, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 What are you doing right now? Answer with "I'm …-ing".`
+
+**Short, titre (YouTube)** : `I working ❌ I'm working ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"I working now" ❌ → "I'm working now" ✅
+The present continuous needs "be". Full lesson: link in bio.
+#learnenglish #presentcontinuous #englishtips #englishforbeginners #A1English
+```
+
+### A1-009 — file du robot : à partir du vendredi 25 décembre, 18 h (proposition)
+
+**Titre YouTube et Facebook** : `Present Simple or Present Continuous? I work or I'm working? | English A1 Lesson 9`
+
+**Description**
+```
+Present simple or present continuous? Learn when to use each one, with signal words and state verbs.
+
+In this lesson:
+• habits, facts, permanent situations → present simple (I work in Brussels)
+• now, temporary situations, changes → present continuous (I'm working now)
+• signal words: every day, usually, never / now, at the moment, this week, Look!
+• state verbs: know, like, want, need (I know her, not "I'm knowing her")
+• a real conversation on a train, then your turn to practise
+
+Full lesson with audio, exercises and review cards:
+https://johngab7.github.io/JG-s-Learning-English/en/lessons/a1-009/
+
+Next lesson: Subject and object pronouns (A1-010).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #presentsimple #presentcontinuous #englishgrammar #A1English
+```
+**Tags** : present simple or present continuous, present simple vs present continuous, state verbs, signal words, A1 english, english for beginners, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Complete: "I usually … , but this week I'm …"`
+
+**Short, titre (YouTube)** : `I'm knowing ❌ I know ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"I'm knowing her very well" ❌ → "I know her very well" ✅
+"Know" is a state verb: present simple. Full lesson: link in bio.
+#learnenglish #presentsimple #englishtips #englishgrammar #A1English
+```
+
+### A1-010 — file du robot : à partir du samedi 26 décembre, 18 h (proposition)
+
+**Titre YouTube et Facebook** : `Subject and Object Pronouns: I or me? he or him? | English A1 Lesson 10`
+
+**Description**
+```
+Learn subject and object pronouns in English: I / me, he / him, she / her, we / us, they / them.
+
+In this lesson:
+• subject before the verb, object after the verb: I know him
+• after a preposition, use the object form: with me, for her, between you and me
+• "It's me" and "Me too" in normal English
+• two objects: Give Ana the book, Give the book to Ana
+• a real conversation about a birthday party, then your turn to practise
+
+Full lesson with audio, exercises and review cards:
+https://johngab7.github.io/JG-s-Learning-English/en/lessons/a1-010/
+
+Next lesson: Articles: a, an, the (A1-011).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #pronouns #englishgrammar #englishforbeginners #A1English
+```
+**Tags** : subject pronouns, object pronouns, I or me, he or him, personal pronouns, A1 english, english for beginners, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Correct this sentence: "This present is for she."`
+
+**Short, titre (YouTube)** : `I him know ❌ I know him ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"I him know" ❌ → "I know him" ✅
+The object pronoun goes after the verb. Full lesson: link in bio.
+#learnenglish #pronouns #englishtips #englishforbeginners #A1English
+```
+
 ## 7. Après chaque publication
 
 - M'envoyer le **lien YouTube** de chaque vidéo longue (je l'intègre au site).
