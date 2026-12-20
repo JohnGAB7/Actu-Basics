@@ -6,6 +6,7 @@ Dernière mise à jour : 17/12/2026, 22 h 20 : JG avance au **vendredi 18/12** l
 
 ## 0. Plan vivant (DEC-097, DEC-101) : file, lots, rangement
 
+- **Deux par jour et stock (DEC-115, JG, 20/12)** : deux publications par jour sur chaque chaîne, toute la semaine, **anglais compris (matin et soir)** ; production arrêtée, relancée chaîne par chaîne quand le stock de vidéos prêtes descend à 10. La file ci-dessous (section 3 bis) est à resserrer en conséquence par le fil Diffusion.
 - **Validation d'office (DEC-101, JG, 18/12)** : toute vidéo bien produite est validée sans attendre JG. Elle entre dans la **file de la section 3 bis** (une vidéo longue par jour, en alternant les parcours ; Excel et anglais sur leurs chaînes). Suivi de la file : [issue #188](https://github.com/JohnGAB7/Actu-Basics/issues/188) (copie : `contenus/videos-a-valider.md`, et `mise-en-ligne/videos-a-valider.md` dans la bibliothèque). Toute session qui livre une vidéo l'y ajoute.
 - **Lots** : le fil « Automatiser la publication » écrit le manifeste `publication/lots/<id>.yaml` et le prépare ; JG approuve chaque lot dans GitHub (DEC-094), annoncé dans son agenda Google la veille à 19 h. TikTok reste manuel (DEC-096).
 - **Limite des fichiers sur GitHub** : les rendus des Parcours statistique 2 à 6 expirent le 28/12, probabilités 1 et actuariel 1 le 29/12, actuariel 2 et 3 le 30/12 : la file les publie avant.
