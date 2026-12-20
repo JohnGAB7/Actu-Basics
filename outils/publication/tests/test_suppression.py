@@ -29,3 +29,22 @@ def test_supprime_seulement_si_titre_identique(tmp_path, monkeypatch):
     assert Faux.supprimees == []
     assert robot.cmd_supprimer(str(f), essai=False) == 1
     assert Faux.supprimees == ["a"]
+
+
+def test_reprogrammer_au_lieu_de_supprimer(tmp_path, monkeypatch):
+    appels = []
+
+    class F(Faux):
+        def reprogrammer(self, vid, quand):
+            appels.append((vid, quand))
+
+    monkeypatch.setattr(yt, "YouTube", F)
+    monkeypatch.setattr(robot, "ecrire_resume", lambda t: None)
+    f = tmp_path / "r.yaml"
+    f.write_text(yaml.safe_dump({"videos": [
+        {"compte": "youtube_anglais", "id": "a", "titre": "Ancienne A", "reprogrammer": ""},
+        {"compte": "youtube_anglais", "id": "a", "titre": "Ancienne A", "reprogrammer": "2027-01-05T17:00:00Z"}]}))
+    Faux.supprimees = []
+    assert robot.cmd_supprimer(str(f), essai=True) == 0 and appels == []
+    assert robot.cmd_supprimer(str(f), essai=False) == 0
+    assert appels == [("a", None), ("a", "2027-01-05T17:00:00Z")] and Faux.supprimees == []
