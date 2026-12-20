@@ -278,6 +278,19 @@ def retour_site(langue: str) -> str:
             f'<span>Actu-Basics</span></a>')
 
 
+ICONES_THEME = ('<svg class="ico-lune" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" '
+                'fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>'
+                '<svg class="ico-soleil" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" '
+                'stroke="currentColor" stroke-width="1.7"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6'
+                'M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>')
+
+
+def bouton_theme(langue: str) -> str:
+    """Light / dark switch, the same on the Actu-Basics site and every Lab (theme.js, JG, 20/12/2026)."""
+    libelle = "Switch to dark mode" if langue == "en" else "Passer en mode sombre"
+    return f'<button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="{libelle}" title="{libelle}">{ICONES_THEME}</button>'
+
+
 def entete(parcours: dict, racine: str, autre: str, langue: str, actif: str = "", base: str | None = None) -> str:
     """Global header: brand, domain menu (inline on wide screens, a sheet on phones), language switch, account."""
     t = TXT[langue]
@@ -292,18 +305,11 @@ def entete(parcours: dict, racine: str, autre: str, langue: str, actif: str = ""
         f'<nav class="nav-links" aria-label="{t["domaines"]}">{liens}</nav>'
         f'<details class="nav-menu"><summary aria-label="{t["menu"]}" aria-controls="nav-sheet" aria-expanded="false"><span></span><span></span></summary>'
         f'<nav class="nav-sheet" id="nav-sheet" aria-label="{t["domaines"]}">{feuille}</nav></details>'
-        f'{bascule(langue, autre)}{bouton_theme(langue)}'
+        f'{bouton_theme(langue)}'
+        f'{bascule(langue, autre)}'
         f'<a class="acct" href="{url_compte(langue)}" aria-label="{t["compte"]}">{ICONE_COMPTE}</a>'
         f'</div></header>')
 
-
-ICONE_THEME = ('<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" '
-               'stroke="currentColor" stroke-width="1.7"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg>')
-
-
-def bouton_theme(langue: str) -> str:
-    """Light / dark switch, shared with the general Actu-Basics site (localStorage « ab-theme », theme.js)."""
-    return f'<button class="theme-toggle" type="button" data-theme-toggle aria-label="{TXT[langue]["theme"]}" title="{TXT[langue]["theme"]}">{ICONE_THEME}</button>'
 
 
 def url_compte(langue: str) -> str:
