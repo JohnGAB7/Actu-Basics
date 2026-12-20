@@ -1484,6 +1484,182 @@ The adjective goes before the noun. Full lesson: link in bio.
 #learnenglish #englishgrammar #englishtips #englishforbeginners #A1English
 ```
 
+### A1-036 — file du robot : proposition 20/01 à 18 h (longue), Short le lendemain
+
+**Titre YouTube et Facebook** : `Linking words in English: and, but, because, or | English A1 Lesson 36`
+
+**Description**
+```
+Learn to join your ideas in English with and, but, because and or.
+
+In this lesson:
+• and: adding an idea
+• but: a contrast
+• because: giving a reason
+• or: choosing, and after a negative (I don't like tea or coffee)
+• making longer, more natural sentences
+
+Full lesson with audio, exercises and review cards:
+https://johngab7.github.io/JG-s-Learning-English/en/lessons/a1-036/
+
+Next lesson: Asking for directions (A1-037).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #englishforbeginners #A1English
+```
+**Tags** : linking words, and but because, conjunctions in english, and or or, A1 english, english for beginners, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Write one sentence about your day with "but" and one with "because"!`
+
+**Short, titre (YouTube)** : `I don't like tea and coffee ❌ tea or coffee ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"I don't like tea and coffee" ❌ → "I don't like tea or coffee" ✅
+After a negative, use or. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #englishforbeginners #A1English
+```
+
+### A1-037 — file du robot : proposition 21/01 à 18 h (longue), Short le lendemain
+
+**Titre YouTube et Facebook** : `Asking for directions in English (turn left, go straight on) | English A1 Lesson 37`
+
+**Description**
+```
+Learn to ask the way and understand directions in English.
+
+In this lesson:
+• asking the way: Excuse me, where is the station?
+• giving directions with the imperative: turn left, go straight on
+• saying where the place is: next to, opposite, between, on the corner
+• distance and time: It's about five minutes on foot.
+• checking you understand
+
+Full lesson with audio, exercises and review cards:
+https://johngab7.github.io/JG-s-Learning-English/en/lessons/a1-037/
+
+Next lesson: Shopping (A1-038).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishvocabulary #englishforbeginners #A1English
+```
+**Tags** : asking for directions, giving directions in english, turn left, go straight on, A1 english, english for beginners, english conversation
+
+**Commentaire épinglé** : `Your turn! 👇 Explain how to go from your home to the nearest shop in two sentences!`
+
+**Short, titre (YouTube)** : `Turn on the left ❌ Turn left ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"Turn on the left" ❌ → "Turn left" ✅
+No preposition after turn. Full lesson: link in bio.
+#learnenglish #englishvocabulary #englishtips #englishforbeginners #A1English
+```
+
+### A1-038 — file du robot : proposition 22/01 à 18 h (longue), Short le lendemain
+
+**Titre YouTube et Facebook** : `Shopping in English: useful phrases in a shop | English A1 Lesson 38`
+
+**Description**
+```
+Learn the English you need in a shop: asking, trying on, paying and returning.
+
+In this lesson:
+• the names of the shops
+• talking to the shop assistant: I'm just looking. Can I help you?
+• trying on and choosing: What size are you? Can I try it on?
+• paying: How much is it? Can I pay by card?
+• returning things: Can I have a refund?
+
+Full lesson with audio, exercises and review cards:
+https://johngab7.github.io/JG-s-Learning-English/en/lessons/a1-038/
+
+Next lesson: Past of "to be" (was / were) (A1-039).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishvocabulary #englishforbeginners #A1English
+```
+**Tags** : shopping in english, english in a shop, shop assistant, can I try it on, A1 english, english for beginners, english conversation
+
+**Commentaire épinglé** : `Your turn! 👇 A shop assistant asks "Can I help you?" — what do you answer?`
+
+**Short, titre (YouTube)** : `I pay the shoes ❌ I pay for the shoes ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"I pay the shoes" ❌ → "I pay for the shoes" ✅
+You pay for something. Full lesson: link in bio.
+#learnenglish #englishvocabulary #englishtips #englishforbeginners #A1English
+```
+
+### A1-039 — file du robot : proposition 23/01 à 18 h (longue), Short le lendemain
+
+**Titre YouTube et Facebook** : `Was or were? The past of "to be" in English | English A1 Lesson 39`
+
+**Description**
+```
+Learn the past of "to be" in English: was and were.
+
+In this lesson:
+• the forms: I was, you were, he was, we were, they were
+• negatives, questions and short answers: wasn't, weren't, Were you…?
+• when we use it
+• "I was born in…"
+• past time expressions: yesterday, last night, two days ago
+
+Full lesson with audio, exercises and review cards:
+https://johngab7.github.io/JG-s-Learning-English/en/lessons/a1-039/
+
+Next lesson: A1 review and check (A1-040).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #englishforbeginners #A1English
+```
+**Tags** : was were, past of to be, was or were, I was born, A1 english, english for beginners, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Where were you yesterday at 8 pm? Answer with was!`
+
+**Short, titre (YouTube)** : `I am born in 1995 ❌ I was born in 1995 ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"I am born in 1995" ❌ → "I was born in 1995" ✅
+Born is always in the past. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #englishforbeginners #A1English
+```
+
+### A1-040 — file du robot : proposition 24/01 à 18 h (longue), Short le lendemain
+
+**Titre YouTube et Facebook** : `A1 English review: check your level in 11 minutes | English A1 Lesson 40`
+
+**Description**
+```
+The big review of the A1 level: check what you know before A2.
+
+In this lesson:
+• "to be" in the present and the past
+• present simple, present continuous, have got
+• nouns and determiners
+• place, time, the clock and dates
+• questions, can, the imperative, would like, like + -ing
+• checking your level
+
+Full lesson with audio, exercises and review cards:
+https://johngab7.github.io/JG-s-Learning-English/en/lessons/a1-040/
+
+Next lesson: The past simple: regular verbs (A2-041).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #englishforbeginners #A1English #englishreview
+```
+**Tags** : A1 english review, english level test, A1 grammar review, check your english level, english for beginners, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 What was the hardest A1 lesson for you? Tell us, then see you in A2!`
+
+**Short, titre (YouTube)** : `I have 30 years ❌ I'm 30 ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"I have 30 years" ❌ → "I'm 30" ✅
+For age, use be. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #englishforbeginners #A1English
+```
+
 ## 7. Après chaque publication
 
 - M'envoyer le **lien YouTube** de chaque vidéo longue (je l'intègre au site).
