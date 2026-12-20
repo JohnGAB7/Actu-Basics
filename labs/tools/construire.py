@@ -683,7 +683,8 @@ def construire_compte_global() -> Path:
         entete_c = (
             f'<header class="nav gutter"><div class="nav-in">'
             f'<span class="brand brand-lockup"><a class="brand-mark" href="{url_site(langue)}" aria-label="{t["retour_ab"]}">'
-            f'<img class="brand-logo" src="{base}assets/logos/{logo_fichier(langue)}" alt="ACTU-BASICS" width="44" height="44"></a>'
+            f'<img class="brand-logo brand-logo-light" src="{base}assets/logos/{logo_fichier(langue, "light")}" alt="ACTU-BASICS" width="44" height="44">'
+            f'<img class="brand-logo brand-logo-dark" src="{base}assets/logos/{logo_fichier(langue)}" alt="" width="44" height="44" loading="lazy"></a>'
             f'<a class="brand-copy" href="{url_site(langue)}"><strong>ACTU-BASICS</strong><small>{e(t["compte"]).upper()}</small></a></span>'
             f'<nav class="nav-links" aria-label="{t["labs"]}">{liens}</nav>'
             f'<details class="nav-menu"><summary aria-label="{t["menu"]}" aria-controls="nav-sheet" aria-expanded="false"><span></span><span></span></summary>'

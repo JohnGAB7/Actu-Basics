@@ -167,3 +167,12 @@ def test_global_account_page_lists_every_path(tmp_path, monkeypatch):
     for nom in builder.labs_disponibles():
         assert f"labs/{nom}/index.html" in page
     assert (sortie / "en" / "index.html").is_file()
+
+
+def test_global_account_page_light_logo_on_light_theme():
+    """Account page: light-disc logo on the light theme, dark disc only on the dark theme (JG, 20/12/2026)."""
+    sortie = builder.construire_compte_global()
+    for page in (sortie / "index.html", sortie / "en" / "index.html"):
+        html = page.read_text(encoding="utf-8")
+        assert 'class="brand-logo brand-logo-light"' in html
+        assert 'class="brand-logo brand-logo-dark"' in html
