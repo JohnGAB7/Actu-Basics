@@ -1134,6 +1134,181 @@ The colour goes before the noun. Full lesson: link in bio.
 #learnenglish #englishvocabulary #englishtips #englishforbeginners #A1English
 ```
 
+### A1-026 — file du robot : proposition 10/01 à 18 h (longue), Short le lendemain
+
+**Titre YouTube et Facebook** : `Food and Meals in English: have breakfast, a piece of bread | English A1 Lesson 26`
+
+**Description**
+```
+Learn the food and meal words in English and how to talk about what you eat.
+
+In this lesson:
+• breakfast, lunch, dinner and a snack
+• have breakfast (not "take"), with no article
+• countable and uncountable food: an egg, some bread
+• a glass of water, a piece of bread, a cup of tea
+• a real conversation in a restaurant, then your turn to practise
+
+Full lesson with audio, exercises and review cards:
+https://johngab7.github.io/JG-s-Learning-English/en/lessons/a1-026/
+
+Next lesson: The home and its rooms (A1-027).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishvocabulary #englishforbeginners #A1English
+```
+**Tags** : food vocabulary, meals in english, have breakfast, a piece of, A1 english, english for beginners, english vocabulary
+
+**Commentaire épinglé** : `Your turn! 👇 What do you usually have for breakfast?`
+
+**Short, titre (YouTube)** : `I take my breakfast ❌ I have breakfast ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"I take my breakfast at 7" ❌ → "I have breakfast at 7" ✅
+For a meal: have, with no article. Full lesson: link in bio.
+#learnenglish #englishvocabulary #englishtips #englishforbeginners #A1English
+```
+
+### A1-027 — file du robot : proposition 11/01 à 18 h (longue), Short le lendemain
+
+**Titre YouTube et Facebook** : `The Home in English: rooms, furniture, flat or apartment | English A1 Lesson 27`
+
+**Description**
+```
+Learn the words for the home in English: rooms, furniture and useful adjectives.
+
+In this lesson:
+• a flat (UK), an apartment (US, Canada), a house, a studio
+• the rooms: living room, kitchen, bedroom, bathroom
+• There is / there are + room or furniture
+• useful adjectives: big, small, bright, quiet, tidy
+• go home, at home (no "to", no article)
+
+Full lesson with audio, exercises and review cards:
+https://johngab7.github.io/JG-s-Learning-English/en/lessons/a1-027/
+
+Next lesson: Can / can't (A1-028).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishvocabulary #englishforbeginners #A1English
+```
+**Tags** : home vocabulary, rooms of the house, furniture in english, flat or apartment, go home, A1 english, english for beginners
+
+**Commentaire épinglé** : `Your turn! 👇 Describe your home in one sentence with "There is" or "There are".`
+
+**Short, titre (YouTube)** : `I go to home ❌ I go home ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"I go to home" ❌ → "I go home" ✅
+No "to" before home. Full lesson: link in bio.
+#learnenglish #englishvocabulary #englishtips #englishforbeginners #A1English
+```
+
+### A1-028 — file du robot : proposition 12/01 à 18 h (longue), Short le lendemain
+
+**Titre YouTube et Facebook** : `Can and Can't in English: ability and permission | English A1 Lesson 28`
+
+**Description**
+```
+Learn can and can't in English, for ability and for permission.
+
+In this lesson:
+• subject + can / can't + base verb: I can swim
+• no s with he, she, it, and no "to" after can
+• questions and short answers: Can you drive? Yes, I can.
+• can for permission: Can I open the window?
+• pronunciation: weak "can" in sentences, strong "can't"
+
+Full lesson with audio, exercises and review cards:
+https://johngab7.github.io/JG-s-Learning-English/en/lessons/a1-028/
+
+Next lesson: Wh- questions (A1-029).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #modalverbs #englishforbeginners #A1English
+```
+**Tags** : can can't, modal verbs, ability, permission, can you, A1 english, english for beginners, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Write one thing you can do and one thing you can't do!`
+
+**Short, titre (YouTube)** : `I can to swim ❌ I can swim ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"I can to swim" ❌ → "I can swim" ✅
+After can: the base verb, no "to". Full lesson: link in bio.
+#learnenglish #modalverbs #englishtips #englishforbeginners #A1English
+```
+
+### A1-029 — file du robot : proposition 13/01 à 18 h (longue), Short le lendemain
+
+**Titre YouTube et Facebook** : `Wh- Questions in English: what, where, who, when, why, how | English A1 Lesson 29`
+
+**Description**
+```
+Learn how to ask Wh- questions in English: what, where, who, when, why, which, how.
+
+In this lesson:
+• question word + auxiliary + subject + verb: Where do you live?
+• is, are, do, does, can: choose the right auxiliary
+• when "who" or "what" is the subject: Who lives here? (no do)
+• how often, how old, how long
+• a real conversation, then your turn to practise
+
+Full lesson with audio, exercises and review cards:
+https://johngab7.github.io/JG-s-Learning-English/en/lessons/a1-029/
+
+Next lesson: How much / how many (A1-030).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishquestions #englishforbeginners #A1English
+```
+**Tags** : wh questions, question words, what where who when why how, word order questions, A1 english, english for beginners, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Ask us a question with "where", "what" or "how"!`
+
+**Short, titre (YouTube)** : `Where you live? ❌ Where do you live? ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"Where you live?" ❌ → "Where do you live?" ✅
+Question word + do / does + subject + verb. Full lesson: link in bio.
+#learnenglish #englishquestions #englishtips #englishforbeginners #A1English
+```
+
+### A1-030 — file du robot : proposition 14/01 à 18 h (longue), Short le lendemain
+
+**Titre YouTube et Facebook** : `How Much or How Many? Countable and uncountable nouns | English A1 Lesson 30`
+
+**Description**
+```
+Learn how much and how many in English, with countable and uncountable nouns and prices.
+
+In this lesson:
+• How many + plural countable noun: How many eggs?
+• How much + uncountable noun: How much water?
+• countable or uncountable: brothers, money, bread
+• prices: How much is it? How much does it cost?
+• a real conversation at a market, then your turn to practise
+
+Full lesson with audio, exercises and review cards:
+https://johngab7.github.io/JG-s-Learning-English/en/lessons/a1-030/
+
+Next lesson: Some and any (A1-031).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #englishforbeginners #A1English
+```
+**Tags** : how much how many, countable uncountable nouns, how much is it, A1 english, english for beginners, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Ask a question with "How many" and one with "How much"!`
+
+**Short, titre (YouTube)** : `How much brothers ❌ How many brothers ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"How much brothers have you got?" ❌ → "How many brothers have you got?" ✅
+Countable plural: how many. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #englishforbeginners #A1English
+```
+
 ## 7. Après chaque publication
 
 - M'envoyer le **lien YouTube** de chaque vidéo longue (je l'intègre au site).
