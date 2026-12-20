@@ -142,6 +142,7 @@ TXT = {
         "compte_desc": "Compte facultatif pour retrouver ta progression partout.",
         "a_venir_seances": "séances à venir", "seances_bientot": "Les séances de ce module arrivent bientôt. En attendant, la vidéo pose les bases.",
         "labs": "Labs", "tous_labs": "Tous les Labs", "site_ab": "Site Actu-Basics",
+        "retour_ab": "Retour à l'accueil du site Actu-Basics",
     },
     "en": {
         "domaines": "Domains", "menu": "Domain menu", "compte": "My account", "confid": "Privacy",
@@ -159,6 +160,7 @@ TXT = {
         "compte_desc": "Optional account to keep your progress on every device.",
         "a_venir_seances": "sessions coming soon", "seances_bientot": "The sessions of this module are coming soon. Meanwhile, the video lays the groundwork.",
         "labs": "Labs", "tous_labs": "All Labs", "site_ab": "Actu-Basics website",
+        "retour_ab": "Back to the Actu-Basics home page",
     },
 }
 
@@ -255,18 +257,47 @@ def bascule(langue: str, autre: str) -> str:
     return f'<span class="langs" role="group" aria-label="Langue · Language">{cote("fr")}{cote("en")}</span>'
 
 
+def url_site(langue: str) -> str:
+    """Home page of the general Actu-Basics site, in the page language."""
+    return SITE_ACTU_BASICS + ("en/" if langue == "en" else "")
+
+
+def retour_site(langue: str) -> str:
+    """Always-visible way back to the general Actu-Basics site, on every Lab page (JG, 20/12/2026)."""
+    return (f'<a class="retour-ab" href="{url_site(langue)}" aria-label="{TXT[langue]["retour_ab"]}" title="{TXT[langue]["retour_ab"]}">'
+            f'<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" '
+            f'stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+            f'<span>Actu-Basics</span></a>')
+
+
+ICONES_THEME = ('<svg class="ico-lune" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" '
+                'fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>'
+                '<svg class="ico-soleil" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" '
+                'stroke="currentColor" stroke-width="1.7"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6'
+                'M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>')
+
+
+def bouton_theme(langue: str) -> str:
+    """Light / dark switch, the same on the Actu-Basics site and every Lab (theme.js, JG, 20/12/2026)."""
+    libelle = "Switch to dark mode" if langue == "en" else "Passer en mode sombre"
+    return f'<button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="{libelle}" title="{libelle}">{ICONES_THEME}</button>'
+
+
 def entete(parcours: dict, racine: str, autre: str, langue: str, actif: str = "", base: str | None = None) -> str:
     """Global header: brand, domain menu (inline on wide screens, a sheet on phones), language switch, account."""
     t = TXT[langue]
     liens = "".join(
         f'<a href="{racine}{d["id"]}/index.html"{" aria-current=\"page\"" if d["id"] == actif else ""}>{e(dom_court(d, langue))}</a>'
         for d in parcours["domaines"]) + f'<a class="nav-labs" href="{url_labs(langue)}">{t["tous_labs"]}</a>'
+    feuille = f'<a class="nav-site" href="{url_site(langue)}">{t["site_ab"]}</a>' + liens
     return (
         f'<header class="nav gutter"><div class="nav-in">'
+        f'{retour_site(langue)}'
         f'{marque(racine, langue, base)}'
         f'<nav class="nav-links" aria-label="{t["domaines"]}">{liens}</nav>'
         f'<details class="nav-menu"><summary aria-label="{t["menu"]}" aria-controls="nav-sheet" aria-expanded="false"><span></span><span></span></summary>'
-        f'<nav class="nav-sheet" id="nav-sheet" aria-label="{t["domaines"]}">{liens}</nav></details>'
+        f'<nav class="nav-sheet" id="nav-sheet" aria-label="{t["domaines"]}">{feuille}</nav></details>'
+        f'{bouton_theme(langue)}'
         f'{bascule(langue, autre)}'
         f'<a class="acct" href="{racine}compte/index.html" aria-label="{t["compte"]}">{ICONE_COMPTE}</a>'
         f'</div></header>')
@@ -285,7 +316,7 @@ def pied(parcours: dict, racine: str, autre: str, langue: str, base: str | None 
         f'<a href="https://github.com/JohnGAB7/Actu-Basics/tree/main/labs">{t["source"]}</a></nav>'
         f'<nav class="pied-col" aria-label="Actu-Basics"><span class="eyebrow">Actu-Basics</span>'
         f'<a href="{url_labs(langue)}">{t["tous_labs"]}</a>'
-        f'<a href="{SITE_ACTU_BASICS}{"en/" if langue == "en" else ""}">{t["site_ab"]}</a></nav>'
+        f'<a href="{url_site(langue)}">{t["site_ab"]}</a></nav>'
         f'</div></footer>')
 
 
@@ -572,7 +603,7 @@ def construire() -> None:
             donnees = dict(s, accueil=racine + "index.html", module_url=racine + m["id"] + "/index.html",
                            module_titre=mod_titre(m, langue), domaine_titre=dom_titre(dom, langue))
             page = g_seance.substitute(
-                titre=e(s["titre"]), site_title=e(titre_site(langue)), marque=marque(racine, langue, base), favicon=base + favicon_url(langue), base=base, accueil=donnees["accueil"], lang=langue, autre=autre,
+                titre=e(s["titre"]), site_title=e(titre_site(langue)), retour=retour_site(langue), theme=bouton_theme(langue), marque=marque(racine, langue, base), favicon=base + favicon_url(langue), base=base, accueil=donnees["accueil"], lang=langue, autre=autre,
                 bascule=bascule(langue, autre), alt_fr=base + sid + "/index.html", alt_en=base + "en/" + sid + "/index.html", compte=t["compte"], racine=racine,
                 progression=t["progression"], etapes=t["etapes"],
                 donnees=json.dumps(donnees, ensure_ascii=False).replace("</", "<\\/"))
