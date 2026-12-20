@@ -270,6 +270,7 @@ function interactif() {
   slider.addEventListener("input", update);
   addEventListener("resize", draw);
   matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change", draw);
+  document.addEventListener("ab-theme", draw);
   requestAnimationFrame(update);
   return box;
 }

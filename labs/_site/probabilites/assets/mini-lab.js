@@ -48,6 +48,7 @@
     draw(c,i,n);
   }
   [capital,rate,years].forEach(function(el){el.addEventListener("input",update);});
+  document.addEventListener("ab-theme",update);
   if(window.ResizeObserver){new ResizeObserver(update).observe(canvas.parentElement);}
   else window.addEventListener("resize",update);
   update();
