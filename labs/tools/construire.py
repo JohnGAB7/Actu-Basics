@@ -40,12 +40,17 @@ LAB_DEFAUT = "actuariat"
 CONTENUS = RACINE / "contenus" / LAB_DEFAUT
 SITE = RACINE / "site"
 SORTIE = RACINE / "_site"
-# Official Actu-Basics logos, never redrawn: only proportionally reduced for the web (brand rules).
-LOGOS = RACINE.parent / "assets" / "brand" / "actu-basics"
+# The single global logo of the Actu-Basics website (docs/assets/img, official files), never redrawn:
+# only proportionally reduced for the web (brand rules). Same logo on the site and in every path (JG, 20/12/2026).
+LOGOS = RACINE.parent / "docs" / "assets" / "img"
 # Where the Labs are served inside the Actu-Basics site (GitHub Pages).
 SITE_ACTU_BASICS = "https://johngab7.github.io/Actu-Basics/"
 # Settings of the current Lab (the « lab » block of parcours.yaml); empty = actuarial defaults.
 LAB: dict = {}
+
+
+# Order of the paths in menus (JG, 20/12/2026): statistics, probability, mathematics, actuarial science.
+ORDRE_PARCOURS = ["statistique", "probabilites", "mathematiques", "actuariat"]
 
 
 def labs_disponibles() -> list[str]:
@@ -141,7 +146,7 @@ TXT = {
         "commencer_f": "Commencer", "progression": "Progression de la séance", "etapes": "Étapes",
         "compte_desc": "Compte facultatif pour retrouver ta progression partout.",
         "a_venir_seances": "séances à venir", "seances_bientot": "Les séances de ce module arrivent bientôt. En attendant, la vidéo pose les bases.",
-        "labs": "Labs", "tous_labs": "Tous les Labs", "site_ab": "Site Actu-Basics",
+        "labs": "Parcours", "tous_labs": "Tous les parcours", "site_ab": "Site Actu-Basics", "theme": "Mode clair ou sombre",
         "retour_ab": "Retour à l'accueil du site Actu-Basics",
     },
     "en": {
@@ -159,7 +164,7 @@ TXT = {
         "commencer_f": "Start", "progression": "Session progress", "etapes": "Steps",
         "compte_desc": "Optional account to keep your progress on every device.",
         "a_venir_seances": "sessions coming soon", "seances_bientot": "The sessions of this module are coming soon. Meanwhile, the video lays the groundwork.",
-        "labs": "Labs", "tous_labs": "All Labs", "site_ab": "Actu-Basics website",
+        "labs": "Paths", "tous_labs": "All paths", "site_ab": "Actu-Basics website", "theme": "Light or dark mode",
         "retour_ab": "Back to the Actu-Basics home page",
     },
 }
@@ -189,7 +194,7 @@ def mod_sous(m: dict, langue: str) -> str:
 
 def titre_site(langue: str) -> str:
     """Public name of the current bilingual Lab."""
-    return lab_texte("nom", langue, "Actuarial Learning Lab by ACTU-BASICS" if langue == "en" else "Laboratoire d’apprentissage actuariel par ACTU-BASICS")
+    return lab_texte("nom", langue, "Actuarial path · ACTU-BASICS" if langue == "en" else "Parcours actuariel · ACTU-BASICS")
 
 
 def dom_court(d: dict, langue: str) -> str:
@@ -210,25 +215,28 @@ def dom_court(d: dict, langue: str) -> str:
 def marque(racine: str, langue: str, base: str | None = None) -> str:
     """Use one cacheable mark; asset paths must not include the language prefix."""
     base = racine if base is None else base
-    libelle = lab_texte("libelle", langue, "ACTUARIAL LEARNING LAB" if langue == "en" else "LABORATOIRE ACTUARIEL")
+    libelle = lab_texte("libelle", langue, "ACTUARIAL PATH" if langue == "en" else "PARCOURS ACTUARIEL")
     signature = "BY ACTU-BASICS" if langue == "en" else "PAR ACTU-BASICS"
     # Official Actu-Basics logo of the page language, dark disc on light and dark backgrounds (charte.yaml, logo.sur_fond_clair).
+    # The logo always leads back to the general Actu-Basics site; the path name leads to the path home (JG, 20/12/2026).
     return (
-        f'<a class="brand brand-lockup" href="{racine}index.html" aria-label="{libelle} — {signature}">'
-        f'<span class="brand-mark">'
-        f'<img class="brand-logo" src="{base}assets/logos/{logo_fichier(langue)}" alt="" width="44" height="44" loading="eager" decoding="async">'
-        f'</span><span class="brand-copy"><strong>{libelle}</strong><small>{signature}</small></span></a>'
+        f'<span class="brand brand-lockup">'
+        f'<a class="brand-mark" href="{url_site(langue)}" aria-label="{TXT[langue]["retour_ab"]}" title="{TXT[langue]["retour_ab"]}">'
+        f'<img class="brand-logo brand-logo-light" src="{base}assets/logos/{logo_fichier(langue, "light")}" alt="ACTU-BASICS" width="44" height="44" loading="eager" decoding="async">'
+        f'<img class="brand-logo brand-logo-dark" src="{base}assets/logos/{logo_fichier(langue)}" alt="" width="44" height="44" loading="lazy" decoding="async">'
+        f'</a><a class="brand-copy" href="{racine}index.html"><strong>{libelle}</strong><small>{signature}</small></a></span>'
     )
 
 
-def logo_fichier(langue: str) -> str:
-    return "logo-dark-en.png" if langue == "en" else "logo-dark.png"
+def logo_fichier(langue: str, variante: str = "dark") -> str:
+    """Logo of the page language: light disc on the light theme, dark disc on the dark theme (as on the site)."""
+    return f"logo-{variante}{'-en' if langue == 'en' else ''}.png"
 
 
 def copier_logos(dossier: Path) -> None:
     """Copy the official logos, proportionally reduced to 256 px when Pillow is available (no crop, no colour change)."""
     dossier.mkdir(parents=True, exist_ok=True)
-    for nom in ("logo-dark.png", "logo-dark-en.png"):
+    for nom in ("logo-dark.png", "logo-dark-en.png", "logo-light.png", "logo-light-en.png"):
         source = LOGOS / nom
         if not source.is_file():
             sys.exit(f"Logo officiel absent : {source}. Aucun logo n'est dessiné à sa place.")
@@ -299,8 +307,14 @@ def entete(parcours: dict, racine: str, autre: str, langue: str, actif: str = ""
         f'<nav class="nav-sheet" id="nav-sheet" aria-label="{t["domaines"]}">{feuille}</nav></details>'
         f'{bouton_theme(langue)}'
         f'{bascule(langue, autre)}'
-        f'<a class="acct" href="{racine}compte/index.html" aria-label="{t["compte"]}">{ICONE_COMPTE}</a>'
+        f'<a class="acct" href="{url_compte(langue)}" aria-label="{t["compte"]}">{ICONE_COMPTE}</a>'
         f'</div></header>')
+
+
+
+def url_compte(langue: str) -> str:
+    """One account page for all of Actu-Basics (JG, 20/12/2026): /compte/ in French, /compte/en/ in English."""
+    return SITE_ACTU_BASICS + ("compte/en/" if langue == "en" else "compte/")
 
 
 def pied(parcours: dict, racine: str, autre: str, langue: str, base: str | None = None) -> str:
@@ -311,7 +325,7 @@ def pied(parcours: dict, racine: str, autre: str, langue: str, base: str | None 
         f'<div class="pied-col">{marque(racine, langue, base)}<p>{t["pied"]}</p></div>'
         f'<nav class="pied-col" aria-label="{t["domaines"]}"><span class="eyebrow">{t["domaines"]}</span>{liens}</nav>'
         f'<nav class="pied-col" aria-label="{t["compte_t"]}"><span class="eyebrow">{t["compte_t"]}</span>'
-        f'<a href="{racine}compte/index.html">{t["compte"]}</a><a href="{racine}compte/index.html#confidentialite">{t["confid"]}</a>'
+        f'<a href="{url_compte(langue)}">{t["compte"]}</a><a href="{url_compte(langue)}#confidentialite">{t["confid"]}</a>'
         f'<a href="{autre}" lang="{"en" if langue == "fr" else "fr"}">{t["autre"]}</a>'
         f'<a href="https://github.com/JohnGAB7/Actu-Basics/tree/main/labs">{t["source"]}</a></nav>'
         f'<nav class="pied-col" aria-label="Actu-Basics"><span class="eyebrow">Actu-Basics</span>'
@@ -321,8 +335,8 @@ def pied(parcours: dict, racine: str, autre: str, langue: str, base: str | None 
 
 
 def url_labs(langue: str) -> str:
-    """Hub of all Labs in the Actu-Basics site (labs/ in French, en/labs/ in English)."""
-    return SITE_ACTU_BASICS + ("en/labs/" if langue == "en" else "labs/")
+    """Page of all the paths in the Actu-Basics site (parcours/ in French, en/paths/ in English)."""
+    return SITE_ACTU_BASICS + ("en/paths/" if langue == "en" else "parcours/")
 
 
 def plan_json(parcours: dict, titres: dict) -> str:
@@ -357,7 +371,7 @@ def page_accueil(parcours: dict, titres: dict, langue: str) -> str:
     nb_modules = sum(len(d["modules"]) for d in parcours["domaines"])
     sous_titre = parcours["sous_titre"] if not en else parcours["sous_titre_en"]
     if en:
-        intro_kicker = "ACTUARIAL LEARNING LAB · BY ACTU-BASICS"
+        intro_kicker = "ACTUARIAL PATH · BY ACTU-BASICS"
         intro_title = "Understand the idea. See the mathematics. Make it work."
         intro_text = "A structured path from foundations to actuarial practice — built around clear explanations, meaningful experiments and hands-on modelling."
         stat_sessions, stat_domains, stat_languages = "SESSIONS", "LEARNING AREAS", "LANGUAGES"
@@ -388,7 +402,7 @@ def page_accueil(parcours: dict, titres: dict, langue: str) -> str:
         mini_chart_aria = "Growth of the capital over time"
         domains_count = "domains"
     else:
-        intro_kicker = "LABORATOIRE D'APPRENTISSAGE ACTUARIEL · PAR ACTU-BASICS"
+        intro_kicker = "PARCOURS ACTUARIEL · PAR ACTU-BASICS"
         intro_title = "Comprendre l'idée. Voir les mathématiques. Les mettre au travail."
         intro_text = "Un parcours structuré des fondamentaux à la pratique actuarielle, construit autour d'explications claires, d'expériences pertinentes et de modélisation concrète."
         stat_sessions, stat_domains, stat_languages = "SÉANCES", "DOMAINES", "LANGUES"
@@ -461,7 +475,7 @@ def page_accueil(parcours: dict, titres: dict, langue: str) -> str:
         f'<div class="hero-copy"><span class="eyebrow">{lab_texte("eyebrow", langue, t["eyebrow"])}</span><h1>{lab_texte("h1", langue, t["h1"])}</h1>'
         f'<p>{e(sous_titre)} {lab_texte("hero", langue, t["hero"])}</p>'
         f'<div class="hero-cta"><a class="cta" href="{cible_debut}" data-reprendre>{A["hero_cta"]} →</a>'
-        f'<a class="cta-2" href="compte/index.html">{ICONE_COMPTE}{t["compte"]}</a></div></div>'
+        f'<a class="cta-2" href="{url_compte(langue)}">{ICONE_COMPTE}{t["compte"]}</a></div></div>'
         f'<aside class="hero-visual" aria-label="{A["hero_art_label"]}"><span class="hero-visual-label">{A["hero_art_label"]}</span>'
         f'<div class="hero-steps">{art}</div><span class="hero-visual-foot">{A["hero_foot"]}</span></aside>'
         f'</div></section>'
@@ -603,8 +617,8 @@ def construire() -> None:
             donnees = dict(s, accueil=racine + "index.html", module_url=racine + m["id"] + "/index.html",
                            module_titre=mod_titre(m, langue), domaine_titre=dom_titre(dom, langue))
             page = g_seance.substitute(
-                titre=e(s["titre"]), site_title=e(titre_site(langue)), retour=retour_site(langue), theme=bouton_theme(langue), marque=marque(racine, langue, base), favicon=base + favicon_url(langue), base=base, accueil=donnees["accueil"], lang=langue, autre=autre,
-                bascule=bascule(langue, autre), alt_fr=base + sid + "/index.html", alt_en=base + "en/" + sid + "/index.html", compte=t["compte"], racine=racine,
+                titre=e(s["titre"]), site_title=e(titre_site(langue)), retour=retour_site(langue), marque=marque(racine, langue, base), favicon=base + favicon_url(langue), base=base, accueil=donnees["accueil"], lang=langue, autre=autre,
+                bascule=bascule(langue, autre), alt_fr=base + sid + "/index.html", alt_en=base + "en/" + sid + "/index.html", compte=t["compte"], racine=racine, theme=bouton_theme(langue), compte_url=url_compte(langue),
                 progression=t["progression"], etapes=t["etapes"],
                 donnees=json.dumps(donnees, ensure_ascii=False).replace("</", "<\\/"))
             cible = sortie / sid / "index.html"
@@ -632,10 +646,62 @@ def construire() -> None:
             for m in d["modules"]:
                 if m.get("seances") or m.get("videos_intro"):
                     ecrire(m["id"], f'{mod_titre(m, langue)} · {nom_site}', mod_sous(m, langue), page_module(d, m, infos, langue), actif=d["id"])
-        compte = (SITE / "gabarits" / ("compte.html" if langue == "fr" else "compte.en.html")).read_text(encoding="utf-8")
-        ecrire("compte", f'{t["compte"]} · {nom_site}', t["compte_desc"], compte)
+        # One account for all of Actu-Basics: the former per-path page (old bookmarks, magic links) leads to it.
+        cible_compte = url_compte(langue)
+        renvoi = (f'<main class="page gutter"><p class="lead"><a href="{cible_compte}">{t["compte"]} →</a></p>'
+                  f'<script>location.replace({json.dumps(cible_compte)} + location.hash);</script></main>')
+        ecrire("compte", f'{t["compte"]} · {nom_site}', t["compte_desc"], renvoi)
     (SORTIE / ".nojekyll").write_text("", encoding="utf-8")
     print(f"Site construit dans {SORTIE}")
+
+
+def construire_compte_global() -> Path:
+    """The single Actu-Basics account page, served at /compte/ (FR) and /compte/en/ (EN) (JG, 20/12/2026).
+
+    Same account script and Supabase project as the paths: signing in once covers every path, on the same origin.
+    """
+    sortie = RACINE / "_site" / "_compte"
+    if sortie.exists():
+        shutil.rmtree(sortie)
+    shutil.copytree(SITE / "assets", sortie / "assets")
+    shutil.copytree(SITE / "vendor", sortie / "assets" / "vendor")
+    copier_logos(sortie / "assets" / "logos")
+    (sortie / "assets" / "config.js").write_text("window.PA_CONFIG = " + json.dumps(config_supabase()) + ";\n", encoding="utf-8")
+    g_page = Template((SITE / "gabarits" / "page.html").read_text(encoding="utf-8"))
+    parcours_labs = []
+    ordre = {nom: k for k, nom in enumerate(ORDRE_PARCOURS)}
+    for nom in sorted(labs_disponibles(), key=lambda n: (ordre.get(n, 99), n)):
+        plan = yaml.safe_load((RACINE / "contenus" / nom / "parcours.yaml").read_text(encoding="utf-8")) or {}
+        lab = plan.get("lab") or {}
+        parcours_labs.append((nom, lab.get("libelle", {}), plan.get("titre", nom)))
+    for langue in LANGUES:
+        t = TXT[langue]
+        base, racine, autre = chemins("", langue)
+        liens = "".join(
+            f'<a href="{SITE_ACTU_BASICS}labs/{nom}/{"en/" if langue == "en" else ""}index.html">'
+            f'{e((libelle.get(langue) or titre).capitalize())}</a>' for nom, libelle, titre in parcours_labs)
+        entete_c = (
+            f'<header class="nav gutter"><div class="nav-in">'
+            f'<span class="brand brand-lockup"><a class="brand-mark" href="{url_site(langue)}" aria-label="{t["retour_ab"]}">'
+            f'<img class="brand-logo" src="{base}assets/logos/{logo_fichier(langue)}" alt="ACTU-BASICS" width="44" height="44"></a>'
+            f'<a class="brand-copy" href="{url_site(langue)}"><strong>ACTU-BASICS</strong><small>{e(t["compte"]).upper()}</small></a></span>'
+            f'<nav class="nav-links" aria-label="{t["labs"]}">{liens}</nav>'
+            f'<details class="nav-menu"><summary aria-label="{t["menu"]}" aria-controls="nav-sheet" aria-expanded="false"><span></span><span></span></summary>'
+            f'<nav class="nav-sheet" id="nav-sheet" aria-label="{t["labs"]}"><a class="nav-site" href="{url_site(langue)}">{t["site_ab"]}</a>{liens}</nav></details>'
+            f'{bascule(langue, autre)}{bouton_theme(langue)}</div></header>')
+        pied_c = (f'<footer class="pied gutter"><div class="pied-in"><div class="pied-col"><p>{t["pied"]}</p></div>'
+                  f'<nav class="pied-col" aria-label="Actu-Basics"><span class="eyebrow">Actu-Basics</span>'
+                  f'<a href="{url_site(langue)}">{t["site_ab"]}</a><a href="{url_labs(langue)}">{t["tous_labs"]}</a></nav></div></footer>')
+        contenu = (SITE / "gabarits" / ("compte.html" if langue == "fr" else "compte.en.html")).read_text(encoding="utf-8")
+        cible = sortie / ("en" if langue == "en" else "") / "index.html"
+        cible.parent.mkdir(parents=True, exist_ok=True)
+        cible.write_text(g_page.substitute(
+            titre=e(f'{t["compte"]} · ACTU-BASICS'), description=e(t["compte_desc"]), favicon=base + favicon_url(langue), base=base,
+            classe="", plan="[]", lang=langue, alt_fr=base + "index.html", alt_en=base + "en/index.html",
+            entete=entete_c, contenu=contenu, pied=pied_c), encoding="utf-8")
+    (sortie / ".nojekyll").write_text("", encoding="utf-8")
+    print(f"Compte commun construit dans {sortie}")
+    return sortie
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -653,6 +719,8 @@ def main(argv: list[str] | None = None) -> int:
                     return 1
             else:
                 construire()
+        if "--verifier" not in args:
+            construire_compte_global()
         if "--verifier" in args:
             print("All Labs are structurally valid.")
         return 0

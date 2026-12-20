@@ -46,8 +46,11 @@ jobs:
         run: |
           mkdir -p _publication
           cp -r docs/. _publication/
+          # Compte commun à tout Actu-Basics (JG, 20/12/2026) : /compte/ (FR) et /compte/en/ (EN).
+          rm -rf _publication/compte && mkdir -p _publication/compte && cp -r labs/_site/_compte/. _publication/compte/
           for lab in labs/_site/*/; do
             nom=$(basename "$lab")
+            [ "$nom" = "_compte" ] && continue
             rm -rf "_publication/labs/$nom"
             mkdir -p "_publication/labs/$nom"
             cp -r "$lab". "_publication/labs/$nom/"

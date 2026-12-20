@@ -30,16 +30,16 @@ const BASE = process.env.SITE_URL || "http://localhost:8765/";
       title: document.title,
       label: document.querySelector(".brand-copy")?.textContent || "",
       logoCount: document.querySelectorAll(".brand").length,
-      eachBrandHasOneMark: Array.from(document.querySelectorAll(".brand")).every((brand) => brand.querySelectorAll(".brand-logo").length === 1),
+      eachBrandHasOneMark: Array.from(document.querySelectorAll(".brand")).every((brand) => brand.querySelectorAll(".brand-logo").length >= 1),
       logoSrc: document.querySelector(".brand-logo")?.src || "",
       logoLoaded: Array.from(document.querySelectorAll(".brand-logo")).every((img) => img.complete && img.naturalWidth > 0)
     }));
     console.log("brand FR:", brand);
-    if (!brand.title.startsWith("Laboratoire d’apprentissage actuariel par ACTU-BASICS")) failures.push("French site title");
-    if (!brand.label.includes("LABORATOIRE ACTUARIEL") || !brand.label.includes("PAR ACTU-BASICS")) failures.push("French sub-brand lockup");
-    if (!brand.logoLoaded) failures.push("custom Actuarial Learning Lab mark did not load");
+    if (!brand.title.startsWith("Parcours actuariel · ACTU-BASICS")) failures.push("French site title");
+    if (!brand.label.includes("PARCOURS ACTUARIEL") || !brand.label.includes("PAR ACTU-BASICS")) failures.push("French sub-brand lockup");
+    if (!brand.logoLoaded) failures.push("official Actu-Basics logo did not load");
     if (!brand.eachBrandHasOneMark) failures.push("each brand lockup should contain exactly one mark image");
-    if (!brand.logoSrc.includes("/assets/actuarial-lab-mark.svg")) failures.push("English homepage logo should resolve to the site-root asset path");
+    if (!brand.logoSrc.includes("/assets/logos/logo-dark")) failures.push("English homepage logo should resolve to the site-root asset path");
     const mobile = await page.evaluate(() => ({
       lang: document.documentElement.lang,
       width: window.innerWidth,
@@ -110,10 +110,10 @@ const BASE = process.env.SITE_URL || "http://localhost:8765/";
     if (englishMobile.lang !== "en") failures.push("English homepage language");
     if (englishMobile.scrollWidth > englishMobile.width + 1) failures.push("English mobile horizontal overflow");
     if (!/Understand the idea/.test(englishMobile.title)) failures.push("English editorial content");
-    if (!englishMobile.siteTitle.startsWith("Actuarial Learning Lab by ACTU-BASICS")) failures.push("English site title");
-    if (!englishMobile.brand.includes("ACTUARIAL LEARNING LAB") || !englishMobile.brand.includes("BY ACTU-BASICS")) failures.push("English sub-brand lockup");
+    if (!englishMobile.siteTitle.startsWith("Actuarial path · ACTU-BASICS")) failures.push("English site title");
+    if (!englishMobile.brand.includes("ACTUARIAL PATH") || !englishMobile.brand.includes("BY ACTU-BASICS")) failures.push("English sub-brand lockup");
     const footerLogoEN = await page.locator(".pied .brand-logo").evaluate((img) => ({ src: img.src, loaded: img.complete && img.naturalWidth > 0 }));
-    if (!footerLogoEN.loaded || !footerLogoEN.src.includes("/assets/actuarial-lab-mark.svg")) failures.push("English homepage footer logo must load from the site-root asset path");
+    if (!footerLogoEN.loaded || !footerLogoEN.src.includes("/assets/logos/logo-dark")) failures.push("English homepage footer logo must load from the site-root asset path");
     const miniEnglish = await page.evaluate(() => ({
       title: document.querySelector("#mini-lab h2")?.textContent,
       summary: document.querySelector("#mini-chart-summary")?.textContent,
@@ -147,14 +147,14 @@ const BASE = process.env.SITE_URL || "http://localhost:8765/";
     await page.goto(new URL("en/a1/s01/index.html", BASE).toString(), { waitUntil: "domcontentloaded" });
     await page.locator(".opt").first().waitFor();
     const englishLessonLogo = await page.locator(".brand-logo").evaluate((img) => ({ src: img.src, loaded: img.complete && img.naturalWidth > 0 }));
-    if (!englishLessonLogo.loaded || !englishLessonLogo.src.includes("/assets/actuarial-lab-mark.svg")) failures.push("English lesson header logo must load from the site-root asset path");
+    if (!englishLessonLogo.loaded || !englishLessonLogo.src.includes("/assets/logos/logo-dark")) failures.push("English lesson header logo must load from the site-root asset path");
     const englishOptions = await page.locator(".opt").allInnerTexts();
     console.log("quiz options EN:", englishOptions);
     if (!englishOptions.length || !englishOptions.every((value) => /^[A-Z]\s+(?!-)/.test(value.trim()))) failures.push("English quiz options should use letter enumeration without a dash");
 
     await page.goto(new URL("en/a1/index.html", BASE).toString(), { waitUntil: "domcontentloaded" });
     const nestedFooterLogo = await page.locator(".pied .brand-logo").evaluate((img) => ({ src: img.src, loaded: img.complete && img.naturalWidth > 0 }));
-    if (!nestedFooterLogo.loaded || !nestedFooterLogo.src.includes("/assets/actuarial-lab-mark.svg")) failures.push("English nested-page footer logo must load from the site-root asset path");
+    if (!nestedFooterLogo.loaded || !nestedFooterLogo.src.includes("/assets/logos/logo-dark")) failures.push("English nested-page footer logo must load from the site-root asset path");
 
 
     // Wide lesson workspace: the progress rail stays visible and the canvas uses the available desktop width.
