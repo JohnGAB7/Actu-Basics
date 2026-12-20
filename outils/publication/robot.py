@@ -406,7 +406,8 @@ def cmd_verifier() -> int:
 
 
 def cmd_supprimer(fichier: str, essai: bool) -> int:
-    """Supprime les vidéos d'une liste versionnée (publication/suppressions/), décidée par JG.
+    """Supprime (ou, avec la clé « reprogrammer », change la date de sortie YouTube de) les vidéos d'une liste
+    versionnée (publication/suppressions/), décidée par JG.
     Garde-fous : la vidéo doit exister sur la chaîne du compte indiqué, son titre doit être celui de
     la liste, et aucun identifiant de « garder » n'est jamais supprimé."""
     import yaml
@@ -430,6 +431,14 @@ def cmd_supprimer(fichier: str, essai: bool) -> int:
                 elif actuel.replace("|", "/").strip() != titre.replace("|", "/").strip():
                     res = f"NON SUPPRIMÉE : titre différent (« {actuel} »)"
                     erreurs += 1
+                elif "reprogrammer" in v:
+                    quand = v["reprogrammer"]  # RFC 3339 UTC, ou vide : en attente (privée, sans date)
+                    cible = f"programmée le {quand}" if quand else "remise en attente (privée, sans date)"
+                    if essai:
+                        res = f"serait {cible}"
+                    else:
+                        client.reprogrammer(vid, quand or None)
+                        res = cible
                 elif essai:
                     res = "serait supprimée"
                 else:
