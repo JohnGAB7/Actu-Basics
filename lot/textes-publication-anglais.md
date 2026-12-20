@@ -1309,6 +1309,181 @@ Countable plural: how many. Full lesson: link in bio.
 #learnenglish #englishgrammar #englishtips #englishforbeginners #A1English
 ```
 
+### A1-031 — file du robot : proposition 15/01 à 18 h (longue), Short le lendemain
+
+**Titre YouTube et Facebook** : `Some and Any in English: Is there any milk? | English A1 Lesson 31`
+
+**Description**
+```
+Learn some and any in English, with countable and uncountable nouns.
+
+In this lesson:
+• some + plural or uncountable noun in positive sentences: some eggs, some milk
+• any in negatives and questions: We haven't got any butter. Is there any milk?
+• some in offers and requests: Would you like some tea?
+• a, an or some?
+• weak and strong pronunciation of some
+
+Full lesson with audio, exercises and review cards:
+https://johngab7.github.io/JG-s-Learning-English/en/lessons/a1-031/
+
+Next lesson: The imperative (A1-032).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #englishforbeginners #A1English
+```
+**Tags** : some and any, countable uncountable, is there any, some or any, A1 english, english for beginners, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 What is in your fridge? Write one sentence with "some" and one with "any".`
+
+**Short, titre (YouTube)** : `There is some milk? ❌ Is there any milk? ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"There is some milk?" ❌ → "Is there any milk?" ✅
+Questions: any, and the verb comes first. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #englishforbeginners #A1English
+```
+
+### A1-032 — file du robot : proposition 16/01 à 18 h (longue), Short le lendemain
+
+**Titre YouTube et Facebook** : `The Imperative in English: open, don't touch, let's go | English A1 Lesson 32`
+
+**Description**
+```
+Learn the imperative in English to give instructions, directions and advice.
+
+In this lesson:
+• the base verb, with no subject: Open the window.
+• negative: Don't + verb (Don't touch!)
+• let's + verb for suggestions: Let's go!
+• please to be polite
+• directions: Go straight on, turn left
+
+Full lesson with audio, exercises and review cards:
+https://johngab7.github.io/JG-s-Learning-English/en/lessons/a1-032/
+
+Next lesson: Like / love / hate + -ing (A1-033).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #englishforbeginners #A1English
+```
+**Tags** : imperative in english, giving instructions, don't, let's, directions in english, A1 english, english for beginners
+
+**Commentaire épinglé** : `Your turn! 👇 Write an instruction for a friend who visits your city!`
+
+**Short, titre (YouTube)** : `To open the door ❌ Open the door ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"To open the door, please" ❌ → "Open the door, please" ✅
+Imperative: the base verb, no "to". Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #englishforbeginners #A1English
+```
+
+### A1-033 — file du robot : proposition 17/01 à 18 h (longue), Short le lendemain
+
+**Titre YouTube et Facebook** : `Like, Love, Hate + -ing: I like swimming | English A1 Lesson 33`
+
+**Description**
+```
+Learn how to talk about likes and dislikes in English: love, like, don't mind, hate + -ing.
+
+In this lesson:
+• love, like, enjoy, don't mind, don't like, can't stand, hate
+• + a noun (I love music) or an -ing verb (I love dancing)
+• like to swim or like swimming
+• What do you like doing in your free time?
+• the -ing sound /ɪŋ/
+
+Full lesson with audio, exercises and review cards:
+https://johngab7.github.io/JG-s-Learning-English/en/lessons/a1-033/
+
+Next lesson: Would like (A1-034).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #englishforbeginners #A1English
+```
+**Tags** : like love hate ing, likes and dislikes, hobbies in english, I like swimming, A1 english, english for beginners, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 What do you love doing at the weekend?`
+
+**Short, titre (YouTube)** : `I like swim ❌ I like swimming ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"I like swim" ❌ → "I like swimming" ✅
+After like: -ing or to + verb. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #englishforbeginners #A1English
+```
+
+### A1-034 — file du robot : proposition 18/01 à 18 h (longue), Short le lendemain
+
+**Titre YouTube et Facebook** : `Would Like: asking politely in English (I'd like a coffee) | English A1 Lesson 34`
+
+**Description**
+```
+Learn would like in English to ask and offer politely.
+
+In this lesson:
+• I'd like + noun: I'd like a coffee, please.
+• I'd like + to + verb: I'd like to book a table.
+• offers: Would you like some tea? Yes, please.
+• I want or I'd like? Be polite in shops and restaurants
+• the short form I'd: hard to hear, important to say
+
+Full lesson with audio, exercises and review cards:
+https://johngab7.github.io/JG-s-Learning-English/en/lessons/a1-034/
+
+Next lesson: Adjectives: position and order (A1-035).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #englishforbeginners #A1English
+```
+**Tags** : would like, I'd like, polite english, ordering in a restaurant, would you like, A1 english, english for beginners
+
+**Commentaire épinglé** : `Your turn! 👇 You are in a café: order something politely with "I'd like"!`
+
+**Short, titre (YouTube)** : `I want a coffee ❌ I'd like a coffee, please ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"I want a coffee" (to a waiter) ❌ → "I'd like a coffee, please" ✅
+More polite: I'd like. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #englishforbeginners #A1English
+```
+
+### A1-035 — file du robot : proposition 19/01 à 18 h (longue), Short le lendemain
+
+**Titre YouTube et Facebook** : `Adjectives in English: position and order (a big red car) | English A1 Lesson 35`
+
+**Description**
+```
+Learn where to put adjectives in English and in what order.
+
+In this lesson:
+• the adjective goes before the noun: a red car, not a car red
+• adjectives never take an s: tall children
+• after be, the adjective is alone: The car is red.
+• the order: opinion, size, age, shape, colour, origin, material
+• a noun used as an adjective: a shoe shop, a bus stop
+
+Full lesson with audio, exercises and review cards:
+https://johngab7.github.io/JG-s-Learning-English/en/lessons/a1-035/
+
+Next lesson: Linking words: and, but, because (A1-036).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #englishforbeginners #A1English
+```
+**Tags** : adjective order, adjectives in english, position of adjectives, a big red car, A1 english, english for beginners, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Describe your bag with two adjectives in the right order!`
+
+**Short, titre (YouTube)** : `a car red ❌ a red car ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"I've got a car red" ❌ → "I've got a red car" ✅
+The adjective goes before the noun. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #englishforbeginners #A1English
+```
+
 ## 7. Après chaque publication
 
 - M'envoyer le **lien YouTube** de chaque vidéo longue (je l'intègre au site).
