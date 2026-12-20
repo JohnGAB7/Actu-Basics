@@ -30,6 +30,20 @@ NOMS = {"youtube": "YouTube", "facebook": "Facebook (vidéo)", "facebook_reel": 
         "instagram": "Instagram (Reel)", "tiktok": "TikTok"}
 
 
+
+def detail(e) -> str:
+    """Message d'erreur avec la raison renvoyée par l'API (quota, accès refusé…)."""
+    texte = str(e)
+    rep = getattr(e, "response", None)
+    if rep is not None:
+        try:
+            err = rep.json().get("error", {})
+            raisons = [x.get("reason") for x in err.get("errors", []) if x.get("reason")]
+            texte += f" [{', '.join(raisons) or err.get('status', '')} : {str(err.get('message', ''))[:160]}]"
+        except Exception:
+            texte += f" [{rep.text[:160]}]"
+    return texte
+
 def ecrire_resume(texte: str) -> None:
     print(texte)
     chemin = os.environ.get("GITHUB_STEP_SUMMARY")
@@ -276,7 +290,7 @@ def traiter_lot(gh: GitHub, version: dict, maintenant: dt.datetime, essai: bool,
                 essais = etat.get(p.id, {}).get("essais", 0) + 1
                 etat[p.id] = {"statut": "erreur", "essais": essais, "le": maintenant.isoformat(),
                               "erreur": str(e)[:500]}
-                journal.append(f"{p.id} : ERREUR ({e})")
+                journal.append(f"{p.id} : ERREUR ({detail(e)})")
                 traceback.print_exc()
             gh.ecrire_etat(version, etat)  # après chaque publication, pour ne jamais publier deux fois
     return journal or [f"Lot {lot.id} : rien à faire maintenant."]
@@ -291,7 +305,7 @@ def cmd_publier(gh: GitHub, essai: bool, lot_id: str | None, maintenant=None) ->
         try:
             journal = traiter_lot(gh, version, maintenant, essai)
         except Exception as e:
-            journal = [f"{version['name']} : ERREUR ({e})"]
+            journal = [f"{version['name']} : ERREUR ({detail(e)})"]
             traceback.print_exc()
         erreurs += sum("ERREUR" in j for j in journal)
         ecrire_resume(f"### {version['name']}\n" + "\n".join(f"- {j}" for j in journal))
@@ -319,7 +333,7 @@ def cmd_verifier() -> int:
             listes = " ; ".join(f"« {t} »" for t in client.playlists()) or "aucune"
             lignes.append(f"| {c} | {client.chaine()} — playlists : {listes} |")
         except Exception as e:
-            lignes.append(f"| {c} | ERREUR : {str(e)[:200]} |")
+            lignes.append(f"| {c} | ERREUR : {detail(e)[:400]} |")
     for c in COMPTES["meta"]:
         if not os.environ.get(f"META_{c.upper()}_TOKEN"):
             lignes.append(f"| {c} | pas encore de jeton |")
@@ -327,7 +341,7 @@ def cmd_verifier() -> int:
         try:
             lignes.append(f"| {c} | {nom_compte(c)} |")
         except Exception as e:
-            lignes.append(f"| {c} | ERREUR : {str(e)[:200]} |")
+            lignes.append(f"| {c} | ERREUR : {detail(e)[:400]} |")
     inventaire = []
     for c in COMPTES["youtube"]:
         if not os.environ.get(f"{c.upper()}_REFRESH_TOKEN"):
@@ -335,7 +349,7 @@ def cmd_verifier() -> int:
         try:
             vids = yt.YouTube(c).videos()
         except Exception as e:
-            inventaire.append(f"\n### {c}\n\nERREUR : {str(e)[:200]}")
+            inventaire.append(f"\n### {c}\n\nERREUR : {detail(e)[:400]}")
             continue
         t = [f"\n### {c} ({len(vids)} vidéos)\n", "| Date | Visibilité | Durée | Titre | Lien |", "|---|---|---|---|---|"]
         for v in sorted(vids, key=lambda v: v["date"]):
@@ -350,7 +364,7 @@ def cmd_verifier() -> int:
         try:
             pubs = Instagram(c).publications()
         except Exception as e:
-            inventaire.append(f"\n### {c}\n\nERREUR : {str(e)[:200]}")
+            inventaire.append(f"\n### {c}\n\nERREUR : {detail(e)[:400]}")
             continue
         t = [f"\n### {c} ({len(pubs)} publications)\n", "| Date | Type | Légende | Lien |", "|---|---|---|---|"]
         for m in pubs:
@@ -363,7 +377,7 @@ def cmd_verifier() -> int:
         try:
             st = Facebook(c).statistiques()
         except Exception as e:
-            inventaire.append(f"\n### {c}\n\nERREUR : {str(e)[:200]}")
+            inventaire.append(f"\n### {c}\n\nERREUR : {detail(e)[:400]}")
             continue
         pg = st["page"]
         t = [f"\n### {c} : {pg.get('followers_count', '?')} abonnés, {pg.get('fan_count', '?')} mentions J'aime "
@@ -376,7 +390,7 @@ def cmd_verifier() -> int:
         try:
             vids = tk.TikTok(c).videos()
         except Exception as e:
-            inventaire.append(f"\n### {c}\n\nERREUR (scope video.list ?) : {str(e)[:200]}")
+            inventaire.append(f"\n### {c}\n\nERREUR (scope video.list ?) : {detail(e)[:400]}")
             continue
         t = [f"\n### {c} ({len(vids)} vidéos)\n", "| Date | Titre | Lien |", "|---|---|---|"]
         for v in sorted(vids, key=lambda v: v.get("create_time", 0)):
@@ -422,7 +436,7 @@ def cmd_supprimer(fichier: str, essai: bool) -> int:
                     client.supprimer(vid)
                     res = "supprimée"
             except Exception as e:
-                res = f"ERREUR : {str(e)[:150]}"
+                res = f"ERREUR : {detail(e)[:300]}"
                 erreurs += 1
         lien = f"https://www.facebook.com/{vid}" if c.startswith("facebook") else f"https://youtu.be/{vid}"
         lignes.append(f"| {c} | {lien} | {titre.replace('|', '/')} | {res} |")
@@ -441,7 +455,7 @@ def cmd_supprimer(fichier: str, essai: bool) -> int:
                 client.supprimer_playlist(pid)
                 res = "supprimée"
         except Exception as e:
-            res = f"ERREUR : {str(e)[:150]}"
+            res = f"ERREUR : {detail(e)[:300]}"
             erreurs += 1
         lignes.append(f"| {c} | {titre.replace('|', '/')} | {res} |")
     ecrire_resume("\n".join(lignes))
