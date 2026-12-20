@@ -1,1 +1,0 @@
-window.PA_CONFIG = {};

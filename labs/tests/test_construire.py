@@ -75,8 +75,8 @@ def test_actu_basics_parent_brand_is_consistent_in_both_languages():
     french = builder.marque("", "fr")
     english = builder.marque("", "en")
 
-    assert "LABORATOIRE ACTUARIEL" in french and "PAR ACTU-BASICS" in french
-    assert "ACTUARIAL LEARNING LAB" in english and "BY ACTU-BASICS" in english
+    assert "PARCOURS ACTUARIEL" in french and "PAR ACTU-BASICS" in french
+    assert "ACTUARIAL PATH" in english and "BY ACTU-BASICS" in english
     # Official Actu-Basics logo of the page language (dark disc, charte.yaml logo.sur_fond_clair).
     assert 'assets/logos/logo-dark.png' in french
     assert 'assets/logos/logo-dark-en.png' in english
@@ -85,8 +85,8 @@ def test_actu_basics_parent_brand_is_consistent_in_both_languages():
     assert 'src="../../assets/logos/logo-dark.png"' in builder.marque("../../", "fr", "../../")
     assert builder.favicon_url("fr") == "assets/logos/logo-dark.png"
     assert builder.favicon_url("en") == "assets/logos/logo-dark-en.png"
-    assert builder.titre_site("fr") == "Laboratoire d’apprentissage actuariel par ACTU-BASICS"
-    assert builder.titre_site("en") == "Actuarial Learning Lab by ACTU-BASICS"
+    assert builder.titre_site("fr") == "Parcours actuariel · ACTU-BASICS"
+    assert builder.titre_site("en") == "Actuarial path · ACTU-BASICS"
 
 
 def test_footer_brand_uses_asset_base_not_language_root():
@@ -112,11 +112,11 @@ def test_short_domain_labels_keep_full_titles_off_navigation_surfaces():
 
 
 def test_lab_brand_names_are_bilingual_and_parent_brand_is_explicit():
-    assert builder.titre_site("fr") == "Laboratoire d’apprentissage actuariel par ACTU-BASICS"
-    assert builder.titre_site("en") == "Actuarial Learning Lab by ACTU-BASICS"
-    assert "LABORATOIRE ACTUARIEL" in builder.marque("", "fr")
+    assert builder.titre_site("fr") == "Parcours actuariel · ACTU-BASICS"
+    assert builder.titre_site("en") == "Actuarial path · ACTU-BASICS"
+    assert "PARCOURS ACTUARIEL" in builder.marque("", "fr")
     assert "PAR ACTU-BASICS" in builder.marque("", "fr")
-    assert "ACTUARIAL LEARNING LAB" in builder.marque("", "en")
+    assert "ACTUARIAL PATH" in builder.marque("", "en")
     assert "BY ACTU-BASICS" in builder.marque("", "en")
 
 
@@ -145,3 +145,25 @@ def test_rich_enumeration_separator_is_removed_before_any_inline_formula_tag():
     assert pattern.sub(r"\1 ", '<strong>A</strong>-<span class="katex">δ=i</span>') == (
         '<strong>A</strong> <span class="katex">δ=i</span>'
     )
+
+
+def test_logo_leads_back_to_actu_basics_and_one_account_for_all_paths():
+    """JG, 20/12/2026: the logo always returns to the general site; one account page for every path."""
+    fr, en = builder.marque("", "fr"), builder.marque("../en/", "en", "../")
+    assert 'class="brand-mark" href="https://johngab7.github.io/Actu-Basics/"' in fr
+    assert 'class="brand-mark" href="https://johngab7.github.io/Actu-Basics/en/"' in en
+    assert builder.url_compte("fr") == "https://johngab7.github.io/Actu-Basics/compte/"
+    assert builder.url_compte("en") == "https://johngab7.github.io/Actu-Basics/compte/en/"
+    parcours = builder.charger_parcours()
+    assert builder.url_compte("fr") in builder.entete(parcours, "", "en/index.html", "fr")
+    assert "data-theme-toggle" in builder.entete(parcours, "", "en/index.html", "fr")
+
+
+def test_global_account_page_lists_every_path(tmp_path, monkeypatch):
+    monkeypatch.setattr(builder, "RACINE", builder.RACINE)
+    sortie = builder.construire_compte_global()
+    page = (sortie / "index.html").read_text(encoding="utf-8")
+    assert "data-compte" in page
+    for nom in builder.labs_disponibles():
+        assert f"labs/{nom}/index.html" in page
+    assert (sortie / "en" / "index.html").is_file()
