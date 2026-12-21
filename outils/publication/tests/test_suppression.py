@@ -48,3 +48,30 @@ def test_reprogrammer_au_lieu_de_supprimer(tmp_path, monkeypatch):
     assert robot.cmd_supprimer(str(f), essai=True) == 0 and appels == []
     assert robot.cmd_supprimer(str(f), essai=False) == 0
     assert appels == [("a", None), ("a", "2027-01-05T17:00:00Z")] and Faux.supprimees == []
+
+
+def test_facebook_reprogrammer_envoie_la_date():
+    from outils.publication import meta
+    envois = []
+
+    class S:
+        def post(self, url, timeout, data):
+            envois.append((url, data))
+
+            class R:
+                status_code = 200
+                ok = True
+                text = "{}"
+
+                def json(self):
+                    return {"success": True}
+
+                def raise_for_status(self):
+                    pass
+            return R()
+
+    fb = meta.Facebook.__new__(meta.Facebook)
+    fb.s, fb.jeton = S(), "j"
+    fb.reprogrammer("123", "2026-12-21T16:00:00Z")
+    url, data = envois[0]
+    assert url.endswith("/123") and data["scheduled_publish_time"] == "1797868800" and data["published"] == "false"
