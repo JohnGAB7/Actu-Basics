@@ -91,6 +91,16 @@ class Facebook:
                     continue
         return {"page": page, "videos": sorted(vus.values(), key=lambda v: v.get("created_time", ""))}
 
+    def reprogrammer(self, video_id: str, publier_a: str | None) -> dict:
+        """Change la date de sortie d'une vidéo programmée de la page, sans la renvoyer.
+        publier_a : RFC 3339 UTC (« 2026-12-21T16:00:00Z »). Meta n'a pas de mise en attente sans date."""
+        if not publier_a:
+            raise ValueError("Facebook : une date de sortie est obligatoire pour reprogrammer")
+        import datetime as _dt
+        quand = int(_dt.datetime.fromisoformat(publier_a.replace("Z", "+00:00")).timestamp())
+        return _verifier(self.s.post(f"{GRAPH}/{video_id}", timeout=60, data={
+            "access_token": self.jeton, "published": "false", "scheduled_publish_time": str(quand)}))
+
     def supprimer(self, video_id: str) -> None:
         _verifier(self.s.delete(f"{GRAPH}/{video_id}", params={"access_token": self.jeton}, timeout=60))
 
