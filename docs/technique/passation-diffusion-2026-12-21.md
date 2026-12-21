@@ -1,4 +1,4 @@
-# Passation du fil Diffusion — 21/12/2026, 0 h 30 (Bruxelles)
+# Passation du fil Diffusion — 21/12/2026 (mise à jour du soir, 22 h 40 Bruxelles)
 
 Fait suite à `passation-diffusion-2026-12-19.md`. Résume tout ce que JG et le fil Diffusion (deuxième compte Claude) ont fait depuis la reprise du 19/12, pour la session qui reprend **jeudi 24/12 à 14 h 01** : elle relance la **production des vidéos** pour refaire du stock (DEC-115, DEC-118). Guide technique : `docs/technique/publication-automatique.md`.
 
@@ -51,20 +51,28 @@ Fait suite à `passation-diffusion-2026-12-19.md`. Résume tout ce que JG et le 
 - v2 et v3 sont remplacés.
 - **v4** (`actu-basics/pilotage/plan-publication-21-27-decembre-v4.pdf` dans la bibliothèque) est **en attente de validation** sur la carte du fil Diffusion.
 
-## 3. Ce que le plan v4 change une fois validé (à faire par le fil Diffusion)
+## 3. Plan v4 : validé par JG le 21/12 à 2 h 28 et appliqué le 21/12
 
-1. YouTube FR/EN : avancer les vidéos déjà programmées pour en mettre 2 par jour. La seule fonction d'envoi du robot accepte `publishAt` ; il faut lui ajouter une fonction « reprogrammer » (`videos.update`, `status.publishAt`).
-2. YouTube Excel :
-   - retirer les 38 Shorts programmés (lots `2026-12-2x-shorts-excel`) ;
-   - Niveau 2 : passer du 22/12 au **lundi 28/12** ;
-   - Niveau 3 : **lundi 4/01** (livrables : dépôt Excel, branche `claude/project-thread-huinjc-livrables-n3`).
-3. Facebook :
-   - retirer les Reels programmés (sauf ceux d'anglais) et les vidéos longues en double ;
-   - reprogrammer 2 vidéos longues par jour, avec leur story ;
-   - lever la pause dans `annulations.yaml`.
-4. TikTok et Instagram FR/EN : Shorts longs à partir du 23/12, à 11 h 30 et 17 h 30 sur TikTok, à 12 h 15 et 18 h 15 sur Instagram : Statistique 3, 4, 5, 6, puis Actuariel 1, 2, 3, puis Probabilités 1.
-5. HumanKind Rising : une seule publication par jour. Retirer les Shorts Facebook de 20 h (`2026-12-humankind-fbq`) et Instagram de 18 h 15 (`instagram-tous-comptes`). Garder le lot `2026-12-20-humankind-longues`.
-6. Anglais : finir l'A1 avant de passer à la suite. Les leçons A2-041 à 045, programmées sur YouTube du 26 au 30/12, attendent la fin de l'A1 (décision demandée à JG le 21/12).
+JG a choisi « Oui, programme tout » sur la carte du plan v4 (`/mnt/project-files/actu-basics/pilotage/plan-publication-21-27-decembre-v4.pdf`).
+
+- **Robot** : il sait maintenant changer la date d'une vidéo déjà programmée sans la renvoyer, sur YouTube et sur Facebook (clé `reprogrammer` dans une liste de `publication/suppressions/`, PR #272 et #273). Pour Facebook, Meta n'accepte pas d'attente sans date.
+- **Facebook** (`2026-12-21-facebook-plan-v4.yaml` et `…-reste.yaml`) :
+  - 26 vidéos déplacées : FR/EN à 2 vidéos longues par jour du 21 au 25/12 (FR 12 h 30 et 17 h, EN 14 h et 19 h 30), Excel Niveau 2 le 28/12 (FR 13 h, EN 18 h), Shorts d'anglais à 20 h le jour de leur vidéo longue ;
+  - 47 retraits : doublons (lots `*-fb`) et Reels FR/EN/Excel. Le premier passage a buté sur la limite passagère de Meta « (#4) Application request limit reached » ; le reste est passé une heure plus tard.
+- **YouTube** (`2026-12-21-youtube-plan-v4.yaml`) : 18 vidéos FR/EN déplacées (FR 10 h et 15 h, EN 16 h et 21 h, du 21 au 25/12) ; Excel Niveau 2 le 28/12 ; les 38 Shorts Excel sont retirés. Les leçons A2-041 à 045 sont remises en attente, privées et sans date (`2026-12-21-anglais-a2-en-attente.yaml`).
+- **Lots** (branche `claude/project-thread-bo3wq9`) :
+  - `2026-12-21-plan-v4-excel-anglais` : Instagram Excel rattrape les leçons 3 à 7 (21-23/12), puis TikTok et Instagram ensemble pour les 4 exercices (23-25/12) ; Shorts d'anglais A1-006 à 010 à 20 h sur TikTok (brouillon pour JG) et Instagram, du 21 au 25/12 ;
+  - `2026-12-23-shorts-longs-statistique` : Shorts longs des Parcours statistique 3 à 6, du 23 au 26/12 (TikTok 11 h 30 et 17 h 30, Instagram 12 h 15 et 18 h 15). Il reste à écrire les lots suivants : Actuariel 1 à 3 et Probabilités 1, à partir du 27/12 (fichiers sur `claude/project-thread-ewyrj3-fichiers`, `lot/shorts-longs/`) ;
+  - `2026-12-2N-youtube-hkr-anglais` (21 à 26/12) : un lot par jour, préparé à 9 h 17, pour ménager le quota. Chacun contient HumanKind Rising à 19 h (FB02 à FB07) et le Short d'anglais à 20 h (A1-006 à 010).
+- **Annulations** : Excel Instagram de l'ancien lot de reprise, anglais de 11 h 30 et 12 h 45, Instagram HumanKind de 18 h 15.
+- **HumanKind Rising sur YouTube** : le jeton marche (chaîne @humankind.rising). JG a publié FB01 « Ton destin a un prix » lui-même (https://youtu.be/lcTyCyq5oh0), sans miniature personnalisée : la chaîne doit encore être vérifiée par téléphone, et JG s'en charge. FB02 est programmée (https://youtu.be/_5i0-o-SX0E).
+- **Publié le 21/12** :
+  - Instagram FR/EN : Parcours statistique 2, Shorts 1 et 2 ;
+  - Instagram Excel : leçons 3 et 4 ;
+  - Instagram anglais : A1-006 ;
+  - Instagram HumanKind : FB02 ;
+  - TikTok : brouillons HumanKind FB02 et anglais A1-006 déposés pour JG.
+  - Rien n'a été manqué.
 
 ## 4. Stock et production (pour jeudi 24/12, 14 h 01)
 
@@ -75,6 +83,7 @@ Fait suite à `passation-diffusion-2026-12-19.md`. Résume tout ce que JG et le 
 
 ## 5. Points de vigilance
 
-- Le cron de `publication.yml` ne passe que toutes les 3 à 5 h (rien entre 11 h 13 et 17 h 11 le 20/12). Il faut relancer le robot à la main (ref `main`, `essai=false`) après chaque créneau Instagram et TikTok, sinon le Reel est « manqué » au-delà de 2 h.
-- Le quota YouTube (10 000 unités par jour pour l'application) s'épuise vite : un envoi coûte 1 600 unités. Il faut regrouper les envois après 9 h.
+- Une tâche planifiée du fil Diffusion relance le robot chaque heure à h 20 (UTC 5 h à 21 h), car le cron de `publication.yml` saute des passages. Avant cela, le cron ne passait que toutes les 3 à 5 h (rien entre 11 h 13 et 17 h 11 le 20/12). Il faut relancer le robot à la main (ref `main`, `essai=false`) après chaque créneau Instagram et TikTok, sinon le Reel est « manqué » au-delà de 2 h.
+- Le quota YouTube (10 000 unités par jour pour l'application) s'épuise vite : un envoi coûte 1 600 unités et des sous-titres 400. Le 20/12, c'est le robot lui-même qui l'a épuisé : il a refait 32 fois les sous-titres des Shorts Excel (« compléments refaits », jusqu'à 20 essais par vidéo). Ces Shorts sont retirés, mais la règle de reprise peut recommencer sur d'autres vidéos. Il faut envoyer au plus 2 à 3 vidéos par jour, après 9 h.
+- Chaque vidéo longue doit partir sur YouTube avec une miniature captivante, si cela ne coûte pas trop en crédits, en quota et en temps (JG, 21/12).
 - Avant tout nouveau lot, lancer l'inventaire (`verifier=true`) et `/mnt/project-files/actu-basics/outils/jour.py <dates>`, qui liste tout ce qui est prévu à une date en tenant compte des annulations et des suppressions.
