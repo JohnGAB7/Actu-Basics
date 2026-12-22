@@ -1,4 +1,4 @@
-# Passation du fil Diffusion — 21/12/2026 (mise à jour du soir, 22 h 40 Bruxelles)
+# Passation du fil Diffusion — 21/12/2026 (mise à jour du 22/12 au soir)
 
 Fait suite à `passation-diffusion-2026-12-19.md`. Résume tout ce que JG et le fil Diffusion (deuxième compte Claude) ont fait depuis la reprise du 19/12, pour la session qui reprend **jeudi 24/12 à 14 h 01** : elle relance la **production des vidéos** pour refaire du stock (DEC-115, DEC-118). Guide technique : `docs/technique/publication-automatique.md`.
 
@@ -73,6 +73,19 @@ JG a choisi « Oui, programme tout » sur la carte du plan v4 (`/mnt/project-fil
   - Instagram HumanKind : FB02 ;
   - TikTok : brouillons HumanKind FB02 et anglais A1-006 déposés pour JG.
   - Rien n'a été manqué.
+
+### Mardi 22/12
+
+- Tout est parti, sans rien de manqué :
+  - Instagram FR/EN : Parcours statistique 2, Shorts 3 et 4 (Instagram est au niveau de TikTok) ;
+  - Instagram Excel : leçons 5 et 6 ;
+  - Instagram anglais : A1-007 ;
+  - Instagram HumanKind : FB03 ;
+  - TikTok : brouillons HumanKind FB03 et anglais A1-007 ;
+  - YouTube : FB03 (https://youtu.be/7FTJK5yX5yI) et Short A1-007 (https://youtu.be/F0BWN7HY_Uw), envoyés par le lot du jour à 9 h 17.
+- Une erreur réseau passagère (« Remote end closed connection ») est survenue à la lecture d'un lot à 18 h 20 ; le passage suivant a tout fait.
+- Il n'y a pas de nouvelle règle de JG.
+- Reste à faire : écrire les lots des Shorts longs Actuariel 1 à 3 et Probabilités 1 (TikTok et Instagram FR/EN, à partir du 27/12).
 
 ## 4. Stock et production (pour jeudi 24/12, 14 h 01)
 
