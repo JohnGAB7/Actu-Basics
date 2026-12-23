@@ -1,0 +1,123 @@
+# English texts for session S02.01. Numbers, answers and tests live in contenus/statistique/stat-02/s01.yaml.
+titre: "Data sources, random samples and selection bias"
+
+etapes:
+  - titre: "The session video"
+    texte: >-
+      The whole session in one Actu-Basics video: the four sources of a figure (census, survey, administrative file,
+      transactions), then the simple random sample, convenience and self-selected samples, and the demonstration that
+      shows why size does not fix a bias. Watch it all before the recap.
+
+  - titre: "The recap"
+    blocs:
+      - p: >-
+          <b>Definitions.</b> A <b>census</b> <i>(recensement)</i> observes every unit of the population. A <b>sample
+          survey</b> <i>(enquête par sondage)</i> only asks part of it, the sample. <b>Administrative data</b>
+          <i>(données administratives)</i> are kept to run a service (policies, reported claims, registrations).
+          <b>Transaction data</b> <i>(données de transaction)</i> record acts: payments, ticket scans, purchases. In plain
+          words: before reading a figure, ask where it comes from.
+      - p: >-
+          Each source has its weak point. A census is complete but soon out of date. An administrative file only holds
+          what was reported. A transaction counts <b>acts</b>, not people: one person can pay ten times. Before comparing
+          two figures, compare their sources and their definitions.
+      - p: >-
+          A <b>simple random sample</b> <i>(échantillon aléatoire simple)</i> of $n$ units is drawn at random from the list
+          of the whole population, so that every group of $n$ units has the same chance of being chosen. A
+          <b>convenience sample</b> <i>(échantillon de convenance)</i> takes the units that are easy to reach; a
+          <b>self-selected sample</b> <i>(échantillon de volontaires)</i> lets people choose themselves.
+      - p: >-
+          The <b>bias</b> <i>(biais)</i> of a method is the average of its estimates, over all the samples it can give,
+          minus the true value. When it comes from the way the sample is chosen, it is a <b>selection bias</b>
+          <i>(biais de sélection)</i>.
+      - formule: |
+          \text{bias} = \text{average estimate} - \text{true value}
+      - note: >-
+          Chance scatters, bias shifts. A bigger sample reduces the effect of chance, never the bias: judge the method
+          first, then the size.
+      - sources:
+          - {titre: "Statistics path, video 2 and its summary sheet", detail: "Data sources, simple random sample, selection bias"}
+          - {titre: "OpenIntro Statistics, chapter 1 (free textbook)", detail: "Sampling, convenience samples and bias"}
+
+  - titre: "Check"
+    intro: "Four questions. Answer without rereading the recap."
+    questions:
+      - q: "The number of card payments a branch receives in a month is…"
+        options: ["sample survey data", "administrative data", "transaction data"]
+        pourquoi:
+          rappel: >-
+            Transaction data record acts, here payments.
+          formule: |-
+            \text{1 row} = \text{1 payment}
+          exemple: >-
+            A client who pays three times counts three times: you count payments, not clients.
+          piege: >-
+            It is not a survey: nobody was asked anything.
+      - q: "Which one is a simple random sample of 50 clients?"
+        options: ["The first 50 clients who walk into the branch on Monday", "50 clients drawn at random from the list of all clients", "The 50 clients who filled in the online form"]
+        pourquoi:
+          rappel: >-
+            A simple random sample is drawn at random from the list of the whole population, and every group of 50
+            clients has the same chance of being chosen.
+          formule: |-
+            \text{same chance for every group of } n
+          exemple: >-
+            Clients who never come on Mondays are as likely to be drawn as the others.
+          piege: >-
+            The first arrivals are a convenience sample; the form gives a self-selected sample.
+      - q: "Of 2,000 employees, 500 take the bus (25%). An interviewer asks 300 employees at the bus stop, 150 of them bus users. What is the bias of the method?"
+        options: ["0 points", "25 points", "50 points"]
+        pourquoi:
+          rappel: >-
+            The bias is the method's average estimate minus the true value.
+          formule: |-
+            \frac{150}{300} - 25\,\%
+          exemple: >-
+            $150 / 300 = 50\%$; $50 - 25 = 25$ points: the bus stop attracts bus users.
+          piege: >-
+            50 points mixes up the estimate (50%) and the bias.
+      - q: "Same method, but 600 employees asked at the stop, 300 of them bus users. The bias…"
+        options: ["is halved", "stays at 25 points", "disappears"]
+        pourquoi:
+          rappel: >-
+            Size reduces the effect of chance, never the bias.
+          formule: |-
+            \frac{300}{600} = \frac{150}{300} = 50\,\%
+          exemple: >-
+            The estimate is still 50% and the bias still $50 - 25 = 25$ points.
+          piege: >-
+            Asking more people at the same place only repeats the same mistake.
+
+  - titre: "By hand"
+    intro: >-
+      Actu-Basics Insurance, a fictional company, wants the average number of claims over 3 years of its 4 clients
+      A, B, C and D. It only asks 2 of them. Method 1: draw 2 clients at random. Method 2: phone them, but D never
+      answers, so 2 clients are drawn from A, B and C. Compute the true mean, the number of possible pairs with method 1,
+      the average estimate of each method and the bias of method 2.
+    donnees:
+      entetes: ['Client', 'A', 'B', 'C', 'D']
+      lignes: [['Claims in 3 years', '0', '1', '2', '5']]
+    champs:
+      - {libelle: 'True mean'}
+      - {libelle: 'Number of pairs (method 1)'}
+      - {libelle: 'Average estimate, method 1'}
+      - {libelle: 'Average estimate, method 2'}
+      - {libelle: 'Bias of method 2'}
+    solution: |
+      True mean: $(0 + 1 + 2 + 5) / 4 = 8 / 4 = 2$ claims.
+      Method 1, the 6 pairs and their mean: AB $0.5$; AC $1$; AD $2.5$; BC $1.5$; BD $3$; CD $3.5$. Average estimate: $(0.5 + 1 + 2.5 + 1.5 + 3 + 3.5) / 6 = 12 / 6 = 2$: zero bias.
+      Method 2, the 3 pairs without D: AB $0.5$; AC $1$; BC $1.5$. Average: $3 / 3 = 1$. Bias: $1 - 2 = -1$ claim.
+      Method 2 always underestimates, because the client with the most claims is never asked; no sample size changes that.
+
+  - titre: "Your turn to code"
+    intro: >-
+      Write the body of the three functions, without AI. All the tests must pass. Hint: <code>combinations(values, n)</code>
+      gives every group of <code>n</code> distinct items of <code>values</code>.
+    tests:
+      - {nom: '150 bus users out of 300 asked give 50%'}
+      - {nom: 'The 6 pairs of clients A, B, C, D have the right means'}
+      - {nom: 'Drawing at random has zero bias'}
+      - {nom: 'Leaving out client D gives a bias of −1'}
+      - {nom: 'There are 120 groups of 3 among 10 units'}
+
+  - titre: "Vocabulary"
+    intro: "Tap a card: the French term and a job-interview sentence."

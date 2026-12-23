@@ -1,0 +1,80 @@
+# English texts for session E2.01.01. Numbers, answers and tests live in contenus/excel/xl-2-01/s01.yaml.
+titre: "Operators and the order of calculation in a formula"
+
+etapes:
+  - titre: "The recap"
+    blocs:
+      - p: >-
+          <b>Definition.</b> An <b>operator</b> <i>(opérateur)</i> tells Excel which calculation to do between two values:
+          <code>+</code> addition, <code>-</code> subtraction, <code>*</code> multiplication, <code>/</code> division,
+          <code>^</code> exponent, and <code>%</code>, which divides by 100. A formula always starts with <code>=</code>.
+      - p: >-
+          <b>Operator precedence</b> <i>(priorité des opérateurs)</i>. When a formula holds several operators, Excel always
+          calculates in this order: 1. parentheses; 2. the minus sign of a number (<code>-2</code>); 3. percent
+          <code>%</code>; 4. exponents <code>^</code>; 5. multiplication and division; 6. addition and subtraction.
+          At the same level, Excel works from left to right.
+      - formule: |
+          \text{( )} \;\to\; \text{sign } - \;\to\; \% \;\to\; \text{exponent} \;\to\; \times\ \div \;\to\; +\ -
+      - p: >-
+          In plain words: it is the school rule, with one exception. <code>=2+3*4</code> returns 14, because multiplication
+          comes first; <code>=(2+3)*4</code> returns 20. But <code>=-2^2</code> returns 4, not −4: in Excel the minus sign
+          belongs to the number and comes before the exponent. To get −4, write <code>=-(2^2)</code>.
+      - note: >-
+          Common mistake: forgetting the parentheses of a surcharge. For a premium in B2 increased by the rate in C2,
+          <code>=B2*(1+C2)</code> is right; <code>=B2*1+C2</code> only adds the rate to the premium. When in doubt, add
+          parentheses: they cost nothing and make the formula easier to read.
+      - sources:
+          - {titre: "Excel path, Level 2, lesson 1", detail: "Operators, precedence, parentheses and the minus-sign trap"}
+          - {titre: "Microsoft, the order in which Excel performs operations in formulas", detail: "Official order: negation, percent, exponent, multiplication and division, addition and subtraction"}
+
+  - titre: "Check"
+    intro: "Four questions. Answer without rereading the recap."
+    questions:
+      - q: "What does <code>=2+3*4</code> return?"
+        pourquoi:
+          rappel: >-
+            Multiplication comes before addition.
+          exemple: >-
+            $3 \times 4 = 12$, then $2 + 12 = 14$.
+          piege: >-
+            20 works from left to right, $(2 + 3) \times 4$, ignoring precedence.
+      - q: "What does <code>=10-4/2</code> return?"
+        pourquoi:
+          rappel: >-
+            Division comes before subtraction.
+          exemple: >-
+            $4 / 2 = 2$, then $10 - 2 = 8$.
+          piege: >-
+            3 computes $(10 - 4) / 2$.
+      - q: "What does <code>=-3^2</code> return in Excel?"
+        pourquoi:
+          rappel: >-
+            In Excel, the minus sign of a number comes before the exponent.
+          exemple: >-
+            $(-3) \times (-3) = 9$. To get −9, write <code>=-(3^2)</code>.
+          piege: >-
+            −9 is the answer of written maths, not Excel's; −6 mixes up the exponent and multiplying by 2.
+      - q: "B2 holds the premium, 150, and C2 the surcharge, 10%. Which formula returns 165?"
+        pourquoi:
+          rappel: >-
+            A surcharge of $t$ multiplies by $1 + t$; the parentheses force the addition before the multiplication.
+          exemple: >-
+            $150 \times 1.10 = 165$.
+          piege: >-
+            <code>=B2*1+C2</code> returns $150 + 0.10 = 150.10$; so does <code>=B2+C2</code>.
+
+  - titre: "By hand"
+    intro: >-
+      Actu-Basics Insurance, a fictional company, entered a base premium in B2, a surcharge in C2 and a duration in
+      years in D2. Without Excel, give the result of each formula:
+      (1) <code>=B2*(1+C2)</code>; (2) <code>=B2*1+C2</code>; (3) <code>=B2/D2*2</code>; (4) <code>=2^D2/4</code>; (5) <code>=-D2^2+B2</code>.
+    donnees:
+      entetes: ['Cell', 'B2', 'C2', 'D2']
+      lignes: [['Value', '240', '15%', '4']]
+    solution: |
+      (1) Parentheses first: $1 + 0.15 = 1.15$, then $240 \times 1.15 = 276$. $\quad$ (2) $240 \times 1 = 240$, then $240 + 0.15 = 240.15$: the surcharge is lost.
+      (3) Same level, left to right: $240 / 4 = 60$, then $60 \times 2 = 120$. $\quad$ (4) Exponent first: $2^4 = 16$, then $16 / 4 = 4$.
+      (5) The minus sign comes before the exponent: $(-4)^2 = 16$, then $16 + 240 = 256$. In written maths you would get $-16 + 240 = 224$.
+
+  - titre: "Vocabulary"
+    intro: "Tap a card: the French term and a job-interview sentence."
