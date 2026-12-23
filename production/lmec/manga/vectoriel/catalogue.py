@@ -239,5 +239,27 @@ def actualisation(d: dict) -> int:
     return 4
 
 
+def arbre_bayes(d: dict) -> int:
+    """Arbre de probabilités à deux niveaux (classes de risque, puis événement), probabilité totale et Bayes.
+    Étapes : poids des classes ; taux de l'événement ; produits et probabilité totale ; Bayes pour la classe cible."""
+    _exiger(d, "classes", "evenement")
+    cl = d["classes"]
+    if not (isinstance(cl, list) and 2 <= len(cl) <= 3):
+        raise PageInvalide("vecto arbre_bayes : 2 ou 3 classes")
+    for c in cl:
+        if not (isinstance(c, dict) and {"nom", "court", "poids", "taux"} <= set(c)):
+            raise PageInvalide("vecto arbre_bayes : chaque classe a nom, court (une lettre), poids et taux (en %)")
+        if not (isinstance(c["poids"], (int, float)) and 0 < c["poids"] < 100):
+            raise PageInvalide("vecto arbre_bayes : poids en pour cent, entre 0 et 100")
+        if not (isinstance(c["taux"], (int, float)) and 0 < c["taux"] < 100):
+            raise PageInvalide("vecto arbre_bayes : taux en pour cent, entre 0 et 100")
+    if abs(sum(c["poids"] for c in cl) - 100) > 1e-9:
+        raise PageInvalide("vecto arbre_bayes : les poids des classes forment une partition (somme 100 %)")
+    if not (isinstance(d.get("cible", 0), int) and 0 <= d.get("cible", 0) < len(cl)):
+        raise PageInvalide("vecto arbre_bayes : cible = indice d'une classe")
+    return 4
+
+
 ANIMATIONS = {f.__name__: f for f in (axe_tronque, double_echelle, surface, puissances_10, somme, ecarts_moyenne,
-                                      fraction_grille, histogramme, portefeuille, croissance, actualisation, fractionnement, perpetuite, amortissement, prix_rendement)}
+                                      fraction_grille, histogramme, portefeuille, croissance, actualisation, fractionnement, perpetuite, amortissement, prix_rendement,
+                                      arbre_bayes)}

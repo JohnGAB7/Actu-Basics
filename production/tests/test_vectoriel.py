@@ -38,6 +38,8 @@ EXEMPLES = {
     "perpetuite": ({"montant": 10000, "taux": 5, "annees": 50}, 3),
     "amortissement": ({"capital": 10000, "taux": 6, "annees": 5}, 4),
     "prix_rendement": ({"nominal": 1000, "coupon": 5, "annees": 5, "rendements": [4, 5, 6]}, 4),
+    "arbre_bayes": ({"classes": [{"nom": "Jeunes", "court": "J", "poids": 20, "taux": 15},
+                                 {"nom": "Autres", "court": "A", "poids": 80, "taux": 5}], "evenement": "sinistre"}, 4),
 }
 
 
@@ -70,6 +72,9 @@ def test_chaque_animation_a_un_exemple_et_un_nombre_d_etapes(nom):
     ("prix_rendement", {"nominal": 1000, "coupon": 5, "annees": 5, "rendements": [6, 4]}),
     ("axe_tronque", {"abscisses": ["a", "b"], "valeurs": [100, 160], "tronque": {"min": 140, "max": 150, "pas": 2}}),
     ("somme", {}),
+    ("arbre_bayes", {"classes": [{"nom": "J", "court": "J", "poids": 20, "taux": 15},
+                                 {"nom": "A", "court": "A", "poids": 70, "taux": 5}], "evenement": "s"}),
+    ("arbre_bayes", {"classes": [{"nom": "J", "court": "J", "poids": 100, "taux": 15}], "evenement": "s"}),
 ])
 def test_donnees_incoherentes_refusees(animation, donnees):
     with pytest.raises(PageInvalide):

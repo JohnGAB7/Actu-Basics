@@ -1192,5 +1192,100 @@ def prix_rendement(o, d):
     return [e_axes, e_courbe, e_points, e_tangente]
 
 
+# ---------------------------------------------------------------- arbre de probabilités et formule de Bayes
+def arbre_bayes(o, d):
+    """Classes de risque (2 ou 3) : branches des poids a priori, puis branches de l'événement (taux par classe et
+    complément) ; produits sur les feuilles de l'événement, probabilité totale, puis Bayes pour la classe `cible`."""
+    mn, lg = o.mn, o.lg
+    x0, y0, x1, y1 = o.zone
+    cl = d["classes"]
+    ev = d["evenement"]
+    cible = d.get("cible", 0)
+    k = len(cl)
+    pw = [c["poids"] / 100 for c in cl]
+    tx = [c["taux"] / 100 for c in cl]
+    jo = [a * b for a, b in zip(pw, tx)]
+    tot = sum(jo)
+    post = jo[cible] / tot
+
+    def p_(v, mini=2):                                 # probabilité en décimal, zéros inutiles retirés
+        for dec in range(mini, 5):
+            if abs(round(v, dec) - v) < 1e-9:
+                break
+        return fmt(v, lg, dec).replace(",", "{,}")
+
+    W, H = x1 - x0, y1 - y0
+    xr, x1n, x2n = x0 + 50, x0 + 0.16 * W, x0 + 0.34 * W
+    ym = y0 + H / 2
+    pas = (H - 60) / (2 * k)
+    yf = [y0 + 30 + pas * (j + 0.5) for j in range(2 * k)]       # feuilles
+    yc = [(yf[2 * i] + yf[2 * i + 1]) / 2 for i in range(k)]     # classes
+    t_ev = ev
+    t_non = mots(lg, "pas de ", "no ") + ev
+
+    racine = mn.Dot(o.px(xr, ym), radius=o.lg_px(12), color=ENCRE)
+    b1, l1, n1 = [], [], []
+    for i in range(k):
+        b1.append(mn.Line(o.px(xr, ym), o.px(x1n, yc[i]), color=ENCRE, stroke_width=TRAIT - 1))
+        lab = o.formule(p_(pw[i]), taille=42, couleur=BLEU)
+        sg = 1 if yc[i] > ym + 1 else -1
+        lab.move_to(o.px((xr + x1n) / 2 - 26, (ym + yc[i]) / 2 + sg * 30))
+        l1.append(lab)
+        n1.append(o.carte(o.texte(cl[i]["nom"], 34), marge=12, bord=4).move_to(o.px(x1n + 70, yc[i])))
+    b2, l2, n2 = [], [], []
+    for i in range(k):
+        xa = x1n + 70 + n1[i].width / o.u / 2
+        for s_, (v, nom) in enumerate(((tx[i], t_ev), (1 - tx[i], t_non))):
+            yy = yf[2 * i + s_]
+            col = ALERTE if s_ == 0 else GRIS
+            b2.append(mn.Line(o.px(xa, yc[i]), o.px(x2n, yy), color=col, stroke_width=TRAIT - 2))
+            lab = o.formule(p_(v), taille=36, couleur=col)
+            sg = 1 if yy > yc[i] else -1
+            lab.move_to(o.px((xa + x2n) / 2 - 22, (yc[i] + yy) / 2 + sg * 26))
+            l2.append(lab)
+            n2.append(o.texte(nom, 28, col).move_to(o.px(x2n + 20, yy)).align_to(o.px(x2n + 20, 0), mn.LEFT))
+    prods = []
+    xp = x2n + 30 + max(m.width for m in n2) / o.u
+    for i in range(k):
+        f = o.formule(rf"{p_(pw[i])}\times {p_(tx[i])}={p_(jo[i])}", taille=36, couleur=ALERTE)
+        f.move_to(o.px(xp + 20, yf[2 * i])).align_to(o.px(xp + 20, 0), mn.LEFT)
+        prods.append(f)
+    xd = xp + 40 + max(m.width for m in prods) / o.u
+    somme = "+".join(p_(j) for j in jo)
+    e_tot = o.formule(rf"P(S)={somme}={p_(tot)}", taille=52)
+    e_tot_t = o.texte(mots(lg, "probabilités totales", "total probability"), 32, ENCRE)
+    bayes = o.formule(rf"P(\mathrm{{{cl[cible]['court']}}}\mid S)=\dfrac{{{p_(jo[cible])}}}{{{p_(tot)}}}={p_(post, 4)}",
+                      taille=54)
+    pc = fmt(100 * post, lg, 2)
+    bayes_t = o.texte((pc + " %") if lg == "fr" else (pc + "%"), 40, ENCRE)
+    carte = o.carte(mn.VGroup(bayes, bayes_t).arrange(mn.DOWN, buff=o.lg_px(14)), fond=OR)
+    larg = o.lg_px(x1 - xd - 20)
+    for m in (e_tot, carte):
+        if m.width > larg:
+            m.scale(larg / m.width)
+    e_tot.move_to(o.px(xd + (x1 - xd) / 2, y0 + 0.30 * H))
+    e_tot_t.next_to(e_tot, mn.DOWN, buff=o.lg_px(12))
+    carte.move_to(o.px(xd + (x1 - xd) / 2, y0 + 0.68 * H))
+    for m in (*prods, e_tot, e_tot_t, carte, *n2):
+        o.dans_zone(m)
+
+    def e_poids():
+        return o.Suite([[mn.FadeIn(racine, scale=1.5)], [mn.Create(b) for b in b1] + [mn.FadeIn(n) for n in n1],
+                        [mn.Write(l_) for l_ in l1]])
+
+    def e_taux():
+        return o.Suite([[mn.Create(b) for b in b2], [mn.FadeIn(n) for n in n2] + [mn.Write(l_) for l_ in l2]])
+
+    def e_produits():
+        return o.Suite([[mn.Write(f)] for f in prods] + [[mn.Write(e_tot), mn.FadeIn(e_tot_t)]])
+
+    def e_bayes():
+        halo = mn.SurroundingRectangle(prods[cible], color=OR, stroke_width=TRAIT, buff=o.lg_px(8))
+        return o.Suite([[mn.Create(halo)], [mn.FadeIn(carte, scale=1.1)]])
+
+    return [e_poids, e_taux, e_produits, e_bayes]
+
+
 ANIMATIONS = {f.__name__: f for f in (axe_tronque, double_echelle, surface, puissances_10, somme, ecarts_moyenne,
-                                      fraction_grille, histogramme, portefeuille, croissance, actualisation, fractionnement, perpetuite, amortissement, prix_rendement)}
+                                      fraction_grille, histogramme, portefeuille, croissance, actualisation, fractionnement, perpetuite, amortissement, prix_rendement,
+                                      arbre_bayes)}
