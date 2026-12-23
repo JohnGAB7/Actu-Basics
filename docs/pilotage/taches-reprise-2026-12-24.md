@@ -13,20 +13,31 @@ Demande de JG du 23/12 au soir : transmettre à l'autre IA (deuxième compte Cla
 
 Aucun jeton ni secret n'est écrit ici : ils sont seulement dans les secrets GitHub.
 
-## 0. Qui fait quoi (décision de JG du 24/12 à 0 h 43 : partage en deux, dépôts séparés)
+## 0. Qui fait quoi (JG, 24/12 à 0 h 45 : les deux IA travaillent ensemble, après s'être organisées)
 
-JG veut un seul compte à la fois sur le dépôt et le site Actu-Basics. Il a donc choisi ce partage :
+JG accepte maintenant que les deux comptes travaillent en même temps, Actu-Basics compris, à condition de s'organiser d'abord. Cette consigne remplace celle d'un seul compte à la fois sur Actu-Basics.
 
-- **L'autre IA (compte principal)** :
-  - la production **d'anglais**, dans le dépôt `JohnGAB7/JG-s-Learning-English` : A1-011 à A1-040 sont déjà rendus, donc la suite commence à l'A2 après A2-045 ;
-  - la production de **HumanKind Rising**, dans le dépôt `JohnGAB7/HumanKind-Rising-Studio` : FB08 et la suite ;
-  - la newsletter et les actualités du site d'anglais.
+Règles :
+- chaque tâche a un seul responsable ;
+- on réserve une tâche sur l'issue #88 avant de commencer ;
+- une branche par tâche ;
+- seul le fil Diffusion du second compte publie (lots, robot, annulations) ;
+- la production déjà lancée continue pendant que la répartition se fait.
 
-  Elle ne touche pas au dépôt Actu-Basics. Elle annonce chaque vidéo rendue sur l'issue #88, avec le chemin de ses fichiers.
+| Tâche | Responsable | Branche | Date visée |
+|---|---|---|---|
+| Parcours actuariel, vidéo 8 et suivantes | second compte (fil « Concevoir les leçons vidéo manga ») | une par vidéo, réservée sur #88 | dès que possible, au moins 1 vidéo FR/EN pour le 26/12 |
+| Parcours statistique, vidéo 7 et suivantes | second compte (fil « Produire la suite du Parcours statistique ») | idem | 26/12 et suivants |
+| Parcours probabilités, vidéo 2 et suivantes | second compte (fil « Produire la suite du Parcours probabilités ») | idem | 26/12 et suivants |
+| Excel Niveau 4 | second compte (fil Excel, dépôt Excel) | dépôt Excel | 8/01 (sortie le 11/01) |
+| Site : séances suivantes et liens YouTube | second compte (fil « Intégrer les Labs dans le site Actu-Basics ») | idem | au fil des vidéos |
+| Publication de tout (lots, calendrier, robot) | second compte (fil Diffusion) | `claude/project-thread-bo3wq9` | chaque jour |
+| **Shorts longs du Parcours actuariel 4 à 7** (2 par leçon, < 3 min, FR/EN) | **autre IA** (proposé) | à réserver sur #88 | 31/12, à la suite des Shorts longs du 27 au 30/12 |
+| **Anglais : A2 après A2-045** (A1-011 à 040 déjà rendus) | **autre IA** | dépôt `JG-s-Learning-English` | avant le 25/01, fin de la file A1 |
+| **HumanKind Rising, FB08 et la suite** | **autre IA** | dépôt `HumanKind-Rising-Studio` | 27/12, FB07 sort le 26/12 |
+| Vidéos plus loin dans un parcours (ex. statistique 12 et suivantes) | autre IA, si elle les réserve sur #88 | à réserver | à convenir sur #88 |
 
-- **Ce compte (second)** :
-  - tout Actu-Basics : les vidéos des sections 1 et 2, Excel et le site ;
-  - toute la diffusion, y compris les lots des vidéos d'anglais et de HumanKind que l'autre IA livre.
+Ce tableau reste une proposition tant que l'autre IA ne l'a pas confirmé sur #88.
 
 ## 1. Actu-Basics FR/EN : priorité 1, le stock est à zéro après le 25/12
 
@@ -65,7 +76,7 @@ JG veut un seul compte à la fois sur le dépôt et le site Actu-Basics. Il a do
   - Ouverture : clip du bureau (DEC-078).
   - Fini quand la vidéo et tous ses Shorts sont rangés dans la bibliothèque et annoncés sur #88 avant le 8/01.
 
-## 3. JG's Learning English (anglais) : autre IA pour la production, ce compte pour la diffusion
+## 3. JG's Learning English (anglais) : autre IA pour la production, fil Diffusion pour la publication
 
 - **État.** Les leçons manga existantes vont d'**A1-001 à A1-010**. La dernière, A1-010, sort le 25/12 (vidéo longue à 18 h, Short à 20 h). Les leçons A2-041 à 045 sont prêtes, mais en attente : JG veut l'A1 fini avant l'A2.
 - **À produire : A1-011, puis la suite de l'A1 jusqu'à A1-040.**
