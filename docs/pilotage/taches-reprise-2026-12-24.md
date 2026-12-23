@@ -1,4 +1,6 @@
-# Tâches pour la reprise du jeudi 24/12/2026 (14 h 01)
+# Tâches pour la reprise de la production (dès maintenant, 24/12/2026)
+
+L'autre IA est déjà de retour (JG, 24/12 à 0 h 40) : commencer tout de suite, sans attendre 14 h 01.
 
 Demande de JG du 23/12 au soir : transmettre à l'autre IA (deuxième compte Claude) les tâches pour continuer les projets. Ce fichier les classe par projet et par priorité. Pour chaque tâche, il dit ce qui est déjà fait, où sont les fichiers et comment savoir que c'est terminé.
 
