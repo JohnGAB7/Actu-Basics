@@ -353,7 +353,8 @@ def banniere_langue_sans_logo(pastille_txt, slogan, labels):
     x1 = SUR[2] - 10
     im = ligne_formules(im, x0 + 40, x1 - 40, SUR[1] + 6, 70)
     im, wt = titre(im, x0, SUR[1] + 168, 92)
-    im, pw, ph = pastille(im, (x0 + wt + 30, SUR[1] + 104), pastille_txt, 44)
+    if pastille_txt:  # JG 19/12 : plus de mention de langue (la langue se lit au slogan et au nom de la chaîne)
+        im, pw, ph = pastille(im, (x0 + wt + 30, SUR[1] + 104), pastille_txt, 44)
     f = ajuste("bolditalic", 50, slogan, x1 - x0)
     im = texte(im, (x0 + 4, SUR[1] + 186), slogan, f, CREME)
     im = soulignement(im, x0 + 10, x0 + 620, SUR[1] + 254)
@@ -382,7 +383,7 @@ def banniere_excel_sans_logo():
     return im
 
 
-def couverture_facebook():
+def couverture_facebook(slogan="Éveiller par les chiffres.", labels=("Statistiques", "Probabilités", "Actuariat")):
     """Couverture de la page Facebook (française) : 1640 x 624, contenu dans la partie centrale
     visible aussi sur téléphone (environ 1110 px de large). Excel et les trois parcours."""
     global SUR
@@ -394,12 +395,11 @@ def couverture_facebook():
         x1 = SUR[2] - 6
         im = ligne_formules(im, x0 + 10, x1 - 10, SUR[1] + 10, 64)
         im, wt = titre(im, x0, SUR[1] + 205, 96)
-        slogan = "Éveiller par les chiffres."
         im = texte(im, (x0 + 4, SUR[1] + 232), slogan, ajuste("bolditalic", 50, slogan, x1 - x0), CREME)
         im = soulignement(im, x0 + 10, x0 + 560, SUR[1] + 306)
-        im = piliers(im, x0 - 20, x1 + 10, SUR[1] + 350, [(i_tableur, ["Excel"]), (i_barres, ["Statistiques"]),
-                                                          (i_de, ["Probabilités"]),
-                                                          (i_bouclier, ["Actuariat"])], 50, 26)
+        # JG 19/12 : la page Excel a sa propre couverture ; ici les trois parcours seulement, sans mention de langue.
+        im = piliers(im, x0 - 20, x1 + 10, SUR[1] + 350, [(i_barres, [labels[0]]), (i_de, [labels[1]]),
+                                                          (i_bouclier, [labels[2]])], 50, 26)
     finally:
         SUR = ancien
     return im.crop((ox, oy, ox + 1640, oy + 624))
@@ -459,14 +459,17 @@ def main():
     # Version retenue par JG le 17/12 : sans le disque du logo (déjà la photo de profil de la chaîne),
     # titre « Actu-Basics » aux couleurs du mot du logo. Les fonctions avec logo restent disponibles.
     bannieres = {
-        "banniere-actu-basics-fr": banniere_langue_sans_logo("Français", "Éveiller par les chiffres.",
+        "banniere-actu-basics-fr": banniere_langue_sans_logo(None, "Éveiller par les chiffres.",
                                                              ["Statistiques", "Probabilités", "Actuariat"]),
-        "banniere-actu-basics-en": banniere_langue_sans_logo("English", "Enlightening through numbers.",
+        "banniere-actu-basics-en": banniere_langue_sans_logo(None, "Enlightening through numbers.",
                                                              ["Statistics", "Probability", "Actuarial Science"]),
         "banniere-actu-basics-excel": banniere_excel_sans_logo(),
     }
     couverture_facebook().convert("RGB").save(sortie / "couverture-facebook-actu-basics-fr-1640x624.png",
                                               optimize=True)
+    couverture_facebook("Enlightening through numbers.",
+                        ("Statistics", "Probability", "Actuarial Science")).convert("RGB").save(
+        sortie / "couverture-facebook-actu-basics-en-1640x624.png", optimize=True)
     couverture_facebook_excel().convert("RGB").save(sortie / "couverture-facebook-actu-basics-excel-1640x624.png",
                                                     optimize=True)
     print("écrit couvertures Facebook")

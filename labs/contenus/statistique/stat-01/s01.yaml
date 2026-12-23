@@ -1,0 +1,169 @@
+# Séance 1 du module S01 (Décrire une étude), porte d'entrée du Parcours statistique (JG, 23/12/2026).
+# Exemple fictif : Actu-Basics Assurance, une entreprise fictive. Les chiffres sont recalculés par tests/test_parcours_seances.py.
+id: stat-01/s01
+module: stat-01
+titre: "Population, variables, échelles et fréquence de sinistres"
+en: "Population, variables, scales and claim frequency"
+duree: 30
+
+actu_basics:
+  # Vidéo manga 1 du Parcours statistique (DEC-086 : une vidéo par séance).
+  episode: "S01 · Describing a study"
+  statut: "vidéo manga publiée sur YouTube le 14/12/2026"
+  accroche_fr: "Avant de calculer quoi que ce soit, que décrit exactement une ligne de ton tableau ?"
+  accroche_en: "Before computing anything, what exactly does one row of your table describe?"
+  videos:
+    - {id: "blZ5TAIsz1s", langue: fr, titre: "Population, échantillon, variables : cours et exercices corrigés"}
+    - {id: "1oM5-IltPPo", langue: en, titre: "Population, sample, variables explained with solved exercises"}
+
+etapes:
+  - type: video
+    titre: "La vidéo de la séance"
+    minutes: 15
+    texte: >-
+      Toute la séance en une vidéo Actu-Basics : la population et l'échantillon, les types de variables, les quatre
+      échelles de mesure, puis la table de données et la fréquence de sinistres, avec des exercices corrigés.
+      Regarde-la en entier avant le rappel.
+
+  - type: rappel
+    titre: "Le rappel"
+    minutes: 6
+    blocs:
+      - p: >-
+          <b>Définition.</b> La <b>population</b> <i>(population)</i> est l'ensemble de toutes les unités visées par
+          l'étude, d'effectif $N$. Une <b>unité statistique</b> <i>(statistical unit)</i> en est un élément. L'<b>échantillon</b>
+          <i>(sample)</i> est la partie de la population réellement observée, d'effectif $n$. Une <b>variable</b> $X$
+          associe à chaque unité une valeur ou une catégorie. En clair : l'unité est « qui » ou « quoi » on observe,
+          la variable est « ce qu'on note » sur elle.
+      - formule: |
+          \text{taux de sondage} = \frac{n}{N}
+      - p: >-
+          Une variable est <b>qualitative nominale</b> si ses catégories n'ont pas d'ordre (la ville), <b>qualitative
+          ordinale</b> si elles en ont un (une satisfaction de 1 à 5), <b>quantitative discrète</b> si on la compte
+          (un nombre de sinistres) et <b>quantitative continue</b> si elle peut prendre toutes les valeurs d'un intervalle
+          (un montant, une durée).
+      - p: >-
+          L'<b>échelle de mesure</b> dit quelles opérations ont un sens. Nominale : $=$ et $\neq$ (effectifs, mode).
+          Ordinale : en plus, $<$ (médiane, quantiles). Intervalle : en plus, les écarts, avec un zéro conventionnel
+          (moyenne, écart-type). Rapport : en plus, les rapports, avec un vrai zéro (« deux fois plus »).
+      - p: >-
+          Dans une <b>table</b>, une ligne est une unité, une colonne une variable. La <b>granularité</b> <i>(grain)</i>
+          dit ce que représente une ligne. L'<b>exposition</b> <i>(exposure)</i> d'un contrat est sa durée de couverture
+          en années : 6 mois valent 0,5 contrat-année. La fréquence de sinistres se rapporte à l'exposition totale :
+      - formule: |
+          \text{fréquence} = \frac{\text{nombre de sinistres}}{\text{exposition totale}}
+      - note: >-
+          D'abord : population, unité, granularité, échelle. Ensuite seulement, on calcule. Diviser par le nombre de
+          contrats au lieu de l'exposition donne une fréquence fausse dès que des contrats ne couvrent pas une année entière.
+      - sources:
+          - {titre: "Parcours statistique, vidéo 1 et sa fiche-résumé", detail: "Population, échantillon, variables, échelles de mesure, exposition"}
+          - {titre: "SOA, examen P (Probability)", url: "https://www.soa.org/education/exam-req/edu-exam-p-detail/", detail: "Vocabulaire des sinistres et de la fréquence, repris dans tout le parcours"}
+
+  - type: quiz
+    titre: "Vérifie"
+    minutes: 3
+    intro: "Quatre questions. Réponds sans relire le rappel."
+    questions:
+      - q: "On interroge 150 clients sur les 3 000 clients d'une agence. Quel est le taux de sondage ?"
+        options: ["5 %", "20 %", "150 %"]
+        reponse: 0
+        pourquoi:
+          rappel: >-
+            Le taux de sondage est la part de la population qui entre dans l'échantillon.
+          formule: |-
+            \frac{n}{N}
+          exemple: >-
+            $150 / 3\,000 = 0{,}05$, soit 5 %.
+          piege: >-
+            20 % vient de $3\,000 / 150 = 20$ : on a inversé $n$ et $N$.
+      - q: "La variable « ville de résidence » codée 1 = Dakar, 2 = Abidjan, 3 = Lomé est…"
+        options: ["quantitative discrète", "qualitative nominale", "qualitative ordinale"]
+        reponse: 1
+        pourquoi:
+          rappel: >-
+            Des catégories sans ordre forment une variable qualitative nominale, même si on les code par des nombres.
+          formule: |-
+            x_1 = x_2 \;\text{ou}\; x_1 \neq x_2
+          exemple: >-
+            On donne les effectifs par ville et le mode ; la moyenne des codes n'a aucun sens.
+          piege: >-
+            Le code numérique ne rend pas la variable quantitative, et Lomé n'est pas « plus » que Dakar.
+      - q: "Pourquoi « 20 °C, c'est deux fois plus chaud que 10 °C » est-il faux ?"
+        options: ["Parce que la température est qualitative", "Parce que l'échelle Celsius est une échelle d'intervalle : son zéro est conventionnel", "Parce que 20 / 10 ne vaut pas 2"]
+        reponse: 1
+        pourquoi:
+          rappel: >-
+            Sur une échelle d'intervalle, les écarts ont un sens mais pas les rapports, car le zéro est choisi par convention.
+          formule: |-
+            y = a x + b,\; b \neq 0 \;\Rightarrow\; \frac{y_1}{y_2} \neq \frac{x_1}{x_2}
+          exemple: >-
+            En Fahrenheit, 20 °C et 10 °C deviennent 68 °F et 50 °F, et $68 / 50 = 1{,}36$, pas 2.
+          piege: >-
+            Le calcul $20 / 10 = 2$ est juste ; c'est son interprétation qui est fausse.
+      - q: "4 contrats : 3 couverts toute l'année, 1 couvert 6 mois ; 2 sinistres en tout. Quelle est la fréquence de sinistres ?"
+        options: ["0,5", "environ 0,57", "2"]
+        reponse: 1
+        pourquoi:
+          rappel: >-
+            La fréquence rapporte le nombre de sinistres à l'exposition totale, en contrats-années.
+          formule: |-
+            \frac{\text{sinistres}}{\text{exposition}}
+          exemple: >-
+            Exposition $1 + 1 + 1 + 0{,}5 = 3{,}5$ ; fréquence $2 / 3{,}5 \approx 0{,}57$.
+          piege: >-
+            0,5 divise par 4 contrats comme si chacun avait couvert une année entière.
+
+  - type: calcul
+    titre: "À la main"
+    minutes: 4
+    intro: >-
+      Actu-Basics Assurance, une entreprise fictive, assure 8 moto-taxis. Une ligne = un contrat. L'exposition est en années.
+      Calcule l'exposition totale $E$, le nombre de sinistres $S$, la fréquence $S/E$ et la part de contrats avec au moins un sinistre.
+    donnees:
+      entetes: ['Contrat', 'C1', 'C2', 'C3', 'C4', 'C5', 'C6', 'C7', 'C8']
+      lignes: [['Exposition', '1', '0,5', '1', '0,25', '0,75', '1', '0,5', '1'], ['Sinistres', '1', '0', '2', '0', '1', '0', '1', '0']]
+    champs:
+      - {cle: exposition, libelle: '$E$', valeur: 6.0, tolerance: 0.005}
+      - {cle: sinistres, libelle: '$S$', valeur: 5.0, tolerance: 0.005}
+      - {cle: frequence, libelle: '$S/E$', valeur: 0.833333, tolerance: 0.005}
+      - {cle: part, libelle: 'Part de contrats sinistrés', valeur: 0.5, tolerance: 0.005}
+    solution: |
+      Exposition : $1 + 0{,}5 + 1 + 0{,}25 + 0{,}75 + 1 + 0{,}5 + 1 = 6$ contrats-années. $\quad$ Sinistres : $1 + 0 + 2 + 0 + 1 + 0 + 1 + 0 = 5$.
+      Fréquence : $5 / 6 \approx 0{,}83$ sinistre par contrat-année. $\quad$ Contrats sinistrés : C1, C3, C5, C7, soit $4 / 8 = 0{,}5$.
+      Piège : $5 / 8 = 0{,}625$ divise par le nombre de contrats et sous-estime la fréquence.
+
+  - type: code
+    titre: "À toi de coder"
+    minutes: 6
+    intro: "Écris le corps des trois fonctions, sans IA. Les tests doivent tous passer."
+    fichier: exercices/stat_01/s01_etude.py
+    depart: |
+      def sampling_rate(n, N):
+          """Share of the population in the sample: n / N."""
+          raise NotImplementedError
+
+      def claim_frequency(claims, exposures):
+          """Number of claims divided by the total exposure, in policy-years."""
+          raise NotImplementedError
+
+      def share_with_claim(claims):
+          """Share of policies with at least one claim."""
+          raise NotImplementedError
+    tests:
+      - {nom: 'Le taux de sondage de 200 clients sur 5 000 vaut 4 %', expr: "abs(sampling_rate(200, 5000) - 0.04) < 1e-12"}
+      - {nom: 'La fréquence des 8 moto-taxis vaut 5/6', expr: "abs(claim_frequency([1, 0, 2, 0, 1, 0, 1, 0], [1, 0.5, 1, 0.25, 0.75, 1, 0.5, 1]) - 5 / 6) < 1e-12"}
+      - {nom: 'La fréquence divise par l’exposition, pas par le nombre de contrats', expr: "abs(claim_frequency([2], [0.5]) - 4) < 1e-12"}
+      - {nom: 'La moitié des 8 contrats a au moins un sinistre', expr: "abs(share_with_claim([1, 0, 2, 0, 1, 0, 1, 0]) - 0.5) < 1e-12"}
+
+  - type: vocabulaire
+    titre: "Vocabulary"
+    minutes: 1
+    intro: "Clique sur une carte : le terme anglais et une phrase d'entretien d'embauche."
+    cartes:
+      - ["Population", "population", "Our target population is every active policyholder on 1 January."]
+      - ["Échantillon", "sample", "We surveyed a random sample of 200 clients out of 5,000."]
+      - ["Unité statistique", "statistical unit", "In this table, the statistical unit is the policy, not the claim."]
+      - ["Variable nominale", "nominal variable", "City is a nominal variable, so I report counts and the mode."]
+      - ["Variable ordinale", "ordinal variable", "Satisfaction from 1 to 5 is ordinal: the median is the safe summary."]
+      - ["Granularité", "grain", "Before joining two tables, check that they have the same grain."]
+      - ["Exposition", "exposure", "Claim frequency is the number of claims per policy-year of exposure."]

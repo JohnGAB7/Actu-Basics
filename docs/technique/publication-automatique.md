@@ -18,6 +18,9 @@ Il ne publie **que ce que JG a approuvé lui-même**.
 3. **JG approuve** : GitHub lui envoie un courriel « Review pending » ; il ouvre le passage, lit le
    tableau, puis « Review deployments » → coche `validation-jg` → **Approve and deploy**
    (possible depuis l'application mobile GitHub). Sans ce clic, rien ne part.
+   **Depuis DEC-103 (JG, 18/12/2026)**, le relecteur obligatoire de `validation-jg` est retiré :
+   un passage de validation réussi (contrôle du lot au vert) suffit, sans clic. Si JG recoche
+   « Required reviewers », son clic redevient nécessaire (le robot exige alors l'approbation de son compte).
 4. **Le robot** (flux « Robot de publication », toutes les 15 minutes) :
    - YouTube et Facebook : envoie la vidéo dès l'approbation, en privé avec la date de sortie
      (la plateforme publie elle-même à l'heure) ;
@@ -67,7 +70,7 @@ Aucun mot de passe n'est donné à Claude. Les jetons se collent dans GitHub, da
    `https://www.googleapis.com/auth/youtube.upload https://www.googleapis.com/auth/youtube.force-ssl`
    → **Authorize APIs** → choisir la chaîne française **@actu_basics_fr** → **Exchange authorization code for tokens**
    → copier le **Refresh token** → secret `YOUTUBE_FR_REFRESH_TOKEN`.
-   Recommencer pour @actu_basics_en (`YOUTUBE_EN_REFRESH_TOKEN`) et la chaîne Excel @actu_basics_excel (`YOUTUBE_EXCEL_REFRESH_TOKEN`), et la chaîne d'anglais de JG @JGsLearningEnglish (`YOUTUBE_ANGLAIS_REFRESH_TOKEN`, compte `youtube_anglais`), en cliquant une seule fois sur « Exchange » (un code ne sert qu'une fois). Contrôle : « Robot de publication » → Run workflow → « Vérifier les accès » affiche la chaîne derrière chaque jeton (DEC-095).
+   Recommencer pour @actu_basics_en (`YOUTUBE_EN_REFRESH_TOKEN`) et la chaîne Excel @actu_basics_excel (`YOUTUBE_EXCEL_REFRESH_TOKEN`), et la chaîne d'anglais de JG @JGsLearningEnglish (`YOUTUBE_ANGLAIS_REFRESH_TOKEN`, compte `youtube_anglais`), et la chaîne HumanKind Rising (`YOUTUBE_HUMANKIND_REFRESH_TOKEN`, compte `youtube_humankind`, 20/12), en cliquant une seule fois sur « Exchange » (un code ne sert qu'une fois). Contrôle : « Robot de publication » → Run workflow → « Vérifier les accès » affiche la chaîne derrière chaque jeton (DEC-095).
 6. Vérifier chaque chaîne par téléphone (https://www.youtube.com/verify) : vidéos de plus de 15 min et miniatures.
 7. **Audit** : formulaire « YouTube API Services – Audit and Quota Extension »
    (https://support.google.com/youtube/contact/yt_api_form). Réponses types : outil interne qui
@@ -91,16 +94,34 @@ Aucun mot de passe n'est donné à Claude. Les jetons se collent dans GitHub, da
    variable `META_INSTAGRAM_FR_ID` ; secret `META_INSTAGRAM_FR_TOKEN` = le jeton de cette même page.
    Pareil pour l'anglais (`META_INSTAGRAM_EN_ID`, `META_INSTAGRAM_EN_TOKEN`) et la page Excel
    (`META_FACEBOOK_EXCEL_ID`, `META_FACEBOOK_EXCEL_TOKEN`).
+7. Noms des comptes (18/12/2026, une page Facebook par compte Instagram) :
 
-### 3.4 TikTok (manuel, DEC-096)
-Décision de JG (17/12/2026, DEC-096) : TikTok est publié à la main pour l'instant ; il sera branché sur le robot plus tard, quand JG le demandera, en suivant les étapes ci-dessous.
+   | Page Facebook | Instagram | Variables (ID) et secrets (TOKEN) |
+   |---|---|---|
+   | Actu-Basics FR | actu.basics.fr | `META_FACEBOOK_ACTU_BASICS_*`, `META_INSTAGRAM_FR_*` |
+   | Actu-Basics EN | actu.basics.en | `META_FACEBOOK_ACTU_BASICS_EN_*`, `META_INSTAGRAM_EN_*` |
+   | Actu-Basics Excel | actu_basics | `META_FACEBOOK_EXCEL_*`, `META_INSTAGRAM_EXCEL_*` |
+   | JG's Learning English | jgsenglish | `META_FACEBOOK_ANGLAIS_*`, `META_INSTAGRAM_ANGLAIS_*` |
+   | HumanKind Rising | humankindrising | `META_FACEBOOK_HUMANKIND_*`, `META_INSTAGRAM_HUMANKIND_*` |
 
-Sans audit, TikTok n'accepte que des publications privées sur un compte privé : inutile pour nous.
-Quand le compte Actu-Basics existe (DEC-083), Claude prépare sur le site les pages exigées
-(conditions d'utilisation, confidentialité) et la page de connexion ; JG crée l'app sur
-https://developers.tiktok.com (Login Kit + Content Posting API, publication directe), demande l'audit,
-puis colle `TIKTOK_CLIENT_KEY`, `TIKTOK_CLIENT_SECRET`, `TIKTOK_REFRESH_TOKEN` (à renouveler chaque année)
-et met `TIKTOK_AUDITE` = `oui`.
+   Dans un lot : `compte: facebook_actu_basics_en`, `instagram_anglais`, etc.
+
+### 3.4 TikTok (robot, DEC-107)
+App développeur créée par JG (Login Kit + Content Posting API ; scopes `user.info.basic`, `video.publish`,
+`video.upload` ; page de retour https://johngab7.github.io/Actu-Basics/tiktok/). Environnement `publication` :
+secrets `TIKTOK_CLIENT_KEY`, `TIKTOK_CLIENT_SECRET`, variable `TIKTOK_CLIENT_KEY` (identifiant public, nécessaire
+pour afficher le lien d'autorisation : un secret serait masqué dans le journal).
+
+Relier un compte (une fois par compte : `tiktok_fr`, `tiktok_en`, `tiktok_excel`, `tiktok_anglais`,
+`tiktok_humankind` ; les @ peuvent changer sans rien casser) : Actions › « TikTok : relier le compte <@> » (un flux par compte) ›
+Run workflow, code vide → le résumé donne un lien ; JG l'ouvre, se connecte au compte,
+accepte, copie le code de la page de retour, puis relance le flux avec ce code (il expire en quelques minutes).
+Le jeton est rangé **chiffré** (clé tirée de `TIKTOK_CLIENT_SECRET`) dans la version brouillon
+`robot-tiktok` ; le robot le renouvelle seul. Ne pas supprimer cette version.
+
+Avant l'examen de l'app (`TIKTOK_AUDITE` ≠ `oui`) : la vidéo arrive en **brouillon** dans la boîte de
+réception TikTok du compte ; JG colle la légende du lot et publie en public depuis l'appli (demande de JG,
+18/12). Après l'examen : `TIKTOK_AUDITE` = `oui`, publication directe. Shorts seulement (JG, 19/12).
 
 ## 4. Vérifier sans risque
 « Actions → Robot de publication → Run workflow » avec **Essai à blanc** coché : le résumé dit ce qui

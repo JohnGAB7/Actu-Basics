@@ -92,6 +92,9 @@ class FauxGitHub:
     def telecharger(self, actif, chemin):
         open(chemin, "wb").write(VIDEO)
 
+    def commenter(self, issue, texte):
+        self.commentaires = getattr(self, "commentaires", []) + [(issue, texte)]
+
     def approbation(self, lot_id, empreinte):
         self.empreinte_demandee = empreinte
         return "https://github.com/run/1" if self.approuve else None
@@ -116,7 +119,7 @@ class FauxClient:
         FauxClient.appels.append(("instagram", self.compte)); return {"id": "ig1", "url": "u"}
 
     def publier(self, p, video):
-        FauxClient.appels.append(("tiktok", self.compte)); return {"id": "t1"}
+        FauxClient.appels.append(("tiktok", self.compte)); return {"id": "t1", "confidentialite": "brouillon"}
 
 
 FAB = {k: FauxClient for k in ("youtube", "facebook", "facebook_reel", "instagram", "tiktok")}
@@ -125,7 +128,7 @@ FAB = {k: FauxClient for k in ("youtube", "facebook", "facebook_reel", "instagra
 def test_rien_sans_approbation(monkeypatch):
     gh = FauxGitHub(manifeste(), approuve=False)
     FauxClient.appels = []
-    j = robot.traiter_lot(gh, gh.version, dt.datetime(2027, 1, 5, 12, 5, tzinfo=UTC), False, FAB)
+    j = robot.traiter_lot(gh, gh.version, dt.datetime(2027, 1, 5, 12, 5, tzinfo=UTC), False, FAB, pauses=set())
     assert FauxClient.appels == [] and gh.ecritures == 0 and "pas approuvé" in j[0]
 
 
@@ -135,22 +138,26 @@ def test_publie_une_seule_fois_et_respecte_les_audits(monkeypatch):
     gh = FauxGitHub(manifeste())
     FauxClient.appels = []
     maintenant = dt.datetime(2026, 12, 30, 9, 0, tzinfo=UTC)
-    robot.traiter_lot(gh, gh.version, maintenant, False, FAB)
+    robot.traiter_lot(gh, gh.version, maintenant, False, FAB, pauses=set())
     assert FauxClient.appels == [("youtube", "youtube_fr", "2027-01-02T09:00:00Z")]
     assert gh.etat["yt-fr"]["statut"] == "programmee"
     apres = dt.datetime(2027, 1, 5, 12, 7, tzinfo=UTC)
-    robot.traiter_lot(gh, gh.version, apres, False, FAB)
-    robot.traiter_lot(gh, gh.version, apres + dt.timedelta(minutes=15), False, FAB)
-    assert FauxClient.appels[1:] == [("instagram", "instagram_fr")]
+    robot.traiter_lot(gh, gh.version, apres, False, FAB, pauses=set())
+    robot.traiter_lot(gh, gh.version, apres + dt.timedelta(minutes=15), False, FAB, pauses=set())
+    # TikTok avant l'examen : le client dépose un brouillon (tiktok.py), le robot ne le bloque plus
+    assert FauxClient.appels[1:] == [("instagram", "instagram_fr"), ("tiktok", "tiktok")]
     assert gh.etat["ig-fr"]["statut"] == "publiee"
-    assert gh.etat["tt"]["statut"] == "a_la_main"
+    assert gh.etat["tt"]["statut"] == "publiee"
+    # la légende du brouillon part en notification à JG
+    (issue, texte), = gh.commentaires
+    assert issue == robot.ISSUE_LEGENDES and "@JohnGAB7" in texte and "tiktok" in texte
 
 
 def test_essai_ne_publie_rien(monkeypatch):
     monkeypatch.setenv("YOUTUBE_AUDITE", "oui")
     gh = FauxGitHub(manifeste())
     FauxClient.appels = []
-    j = robot.traiter_lot(gh, gh.version, dt.datetime(2026, 12, 30, tzinfo=UTC), True, FAB)
+    j = robot.traiter_lot(gh, gh.version, dt.datetime(2026, 12, 30, tzinfo=UTC), True, FAB, pauses=set())
     assert FauxClient.appels == [] and gh.ecritures == 0 and j[0].startswith("[essai]")
 
 
@@ -159,7 +166,7 @@ def test_fichier_modifie_refuse(monkeypatch):
     b = manifeste(); b["fichiers"]["v.mp4"]["sha256"] = "1" * 64
     gh = FauxGitHub(b)
     FauxClient.appels = []
-    robot.traiter_lot(gh, gh.version, dt.datetime(2026, 12, 30, tzinfo=UTC), False, FAB)
+    robot.traiter_lot(gh, gh.version, dt.datetime(2026, 12, 30, tzinfo=UTC), False, FAB, pauses=set())
     assert FauxClient.appels == [] and gh.etat["yt-fr"]["statut"] == "erreur"
 
 
@@ -169,3 +176,49 @@ def test_decoupage_tiktok():
     t = 3 * MORCEAU + 123
     m = morceaux(t)
     assert len(m) == 3 and m[-1] == (2 * MORCEAU, t - 1) and m[0] == (0, MORCEAU - 1)
+
+
+def test_etapes_ratees():
+    notes = ["miniature : HttpError 403", "playlist : quota", "autre chose"]
+    assert robot.etapes_ratees(notes) == ["miniature", "playlist"]
+    assert robot.etapes_ratees([]) == []
+    assert robot.etapes_ratees(None) == []
+
+
+def test_annulations_lues(tmp_path):
+    from outils.publication.robot import annulations
+    f = tmp_path / "a.yaml"
+    f.write_text('annulees:\n  - "lot-x:tiktok-a"\n', encoding="utf-8")
+    assert annulations(str(f)) == {"lot-x:tiktok-a"}
+    assert annulations(str(tmp_path / "absent.yaml")) == set()
+
+
+def test_tiktok_depose_bien_avant():
+    import datetime as dt
+    from zoneinfo import ZoneInfo
+    bx = ZoneInfo("Europe/Brussels")
+    class P:  # publication minimale
+        plateforme = "tiktok"
+    matin, soir = P(), P()
+    matin.quand = dt.datetime(2026, 12, 20, 11, 30, tzinfo=bx)
+    soir.quand = dt.datetime(2026, 12, 20, 17, 30, tzinfo=bx)
+    assert L.depot_tiktok(matin.quand).hour == 6 and L.depot_tiktok(soir.quand).hour == 14
+    assert L.action(matin, dt.datetime(2026, 12, 20, 6, 0, tzinfo=bx)) == "attendre"
+    assert L.action(matin, dt.datetime(2026, 12, 20, 6, 40, tzinfo=bx)) == "publier"
+    assert L.action(soir, dt.datetime(2026, 12, 20, 13, 36, tzinfo=bx)) == "attendre"
+    assert L.action(soir, dt.datetime(2026, 12, 20, 14, 20, tzinfo=bx)) == "publier"
+    assert L.action(soir, dt.datetime(2026, 12, 20, 19, 0, tzinfo=bx)) == "publier"
+    assert L.action(soir, dt.datetime(2026, 12, 20, 20, 0, tzinfo=bx)) == "manquee"
+
+
+def test_plateformes_en_pause(tmp_path):
+    f = tmp_path / "a.yaml"
+    f.write_text("plateformes_en_pause: [facebook, instagram]\nannulees: []\n", encoding="utf-8")
+    assert robot.plateformes_en_pause(str(f)) == {"facebook", "instagram"}
+    assert robot.annulations(str(f)) == set()
+
+
+def test_lot_story_sans_texte():
+    from outils.publication import lot as L
+    assert "facebook_story" in L.PLATEFORMES and L.CHAMPS_OBLIGATOIRES["facebook_story"] == ("video",)
+    assert "facebook_story" not in L.PROGRAMMABLES  # publiée à l'heure par le robot

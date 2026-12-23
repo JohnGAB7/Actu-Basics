@@ -1,0 +1,83 @@
+# SITE ET LABS — construit et publie le site Actu-Basics (dossier docs/) avec les Labs (labs/, un Lab par parcours).
+# Décision de JG du 19/12/2026 : le site Actuarial Lab est migré dans le site Actu-Basics, et chaque parcours a son Lab.
+#
+# Sur une pull request : tests des Labs et construction, publiée comme artefact (rien n'est mis en ligne).
+# Après fusion sur main : publication sur GitHub Pages (docs/ + labs/_site/<lab> servi sous /labs/<lab>/).
+# Prérequis, une seule fois (JG) : Settings > Pages > Source = « GitHub Actions » ; tant que la source reste
+# « Deploy from a branch », le site continue d'être servi depuis docs/ et ce workflow ne change rien en ligne.
+# Comptes des Labs : variables publiques SUPABASE_URL et SUPABASE_PUBLISHABLE_KEY (Settings > Secrets and variables >
+# Actions > Variables). Seule la clé publique sb_publishable_… est acceptée ; sans elles, les comptes sont désactivés.
+name: Site et Labs
+
+on:
+  pull_request:
+    paths: ["docs/**", "labs/**", "assets/brand/actu-basics/**", ".github/workflows/site.yml"]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  construire:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r labs/requirements.txt
+      - name: Tests des Labs (chiffres recalculés, contenus, moteur)
+        working-directory: labs
+        run: python -m pytest
+      - name: Construction des Labs
+        working-directory: labs
+        env:
+          SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+          SUPABASE_PUBLISHABLE_KEY: ${{ vars.SUPABASE_PUBLISHABLE_KEY }}
+        run: python tools/construire.py --tous
+      - name: Assemblage du site (docs/ + Labs)
+        run: |
+          mkdir -p _publication
+          cp -r docs/. _publication/
+          # Compte commun à tout Actu-Basics (JG, 20/12/2026) : /compte/ (FR) et /compte/en/ (EN).
+          rm -rf _publication/compte && mkdir -p _publication/compte && cp -r labs/_site/_compte/. _publication/compte/
+          for lab in labs/_site/*/; do
+            nom=$(basename "$lab")
+            [ "$nom" = "_compte" ] && continue
+            rm -rf "_publication/labs/$nom"
+            mkdir -p "_publication/labs/$nom"
+            cp -r "$lab". "_publication/labs/$nom/"
+          done
+          touch _publication/.nojekyll
+          if grep -q '"url"' _publication/labs/actuariat/assets/config.js; then
+            echo "::notice title=Comptes::Comptes des Labs activés"
+          else
+            echo "::warning title=Comptes::Variables SUPABASE_URL et SUPABASE_PUBLISHABLE_KEY absentes : comptes des Labs désactivés"
+          fi
+          du -sh _publication
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _publication
+  publier:
+    needs: construire
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploiement.outputs.page_url }}
+    steps:
+      - id: deploiement
+        uses: actions/deploy-pages@v4
+        # Tant que JG n'a pas choisi la source « GitHub Actions » (Settings > Pages), la publication est refusée :
+        # le site reste servi depuis docs/ et le workflow ne doit pas apparaître en échec. À retirer après la bascule.
+        continue-on-error: true

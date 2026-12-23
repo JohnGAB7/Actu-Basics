@@ -101,6 +101,10 @@ class GitHub:
                         json={"ref": ref, "inputs": entrees}, timeout=60)
         r.raise_for_status()
 
+    def commenter(self, issue: int, texte: str) -> None:
+        r = self.s.post(f"{API}/repos/{self.depot}/issues/{issue}/comments", json={"body": texte}, timeout=60)
+        r.raise_for_status()
+
     # --- état -------------------------------------------------------------
     def lire_etat(self, version: dict) -> dict:
         a = self.actif(version, "etat.json")
@@ -115,8 +119,10 @@ class GitHub:
         """Adresse du passage de validation approuvé par JG pour ce lot et cette empreinte, sinon None.
 
         Le titre du passage porte le lot et l'empreinte (« Validation lot <id> · <empreinte> ») ;
-        le passage doit avoir réussi, et son environnement « validation-jg » avoir été approuvé
-        par le compte de JG.
+        le passage doit avoir réussi. Si l'environnement « validation-jg » a demandé une
+        approbation, elle doit venir du compte de JG. Depuis DEC-103 (JG, 18/12/2026), JG a retiré
+        le relecteur obligatoire : un passage réussi sans aucune demande d'approbation vaut
+        validation d'office (DEC-101), le contrôle du lot (premier travail) ayant réussi.
         """
         marque = f"lot {lot_id} · {empreinte}"
         runs = self._get(f"/actions/workflows/{FLUX_VALIDATION}/runs",
@@ -124,7 +130,10 @@ class GitHub:
         for run in runs:
             if marque not in run.get("display_title", ""):
                 continue
-            for ap in self._get(f"/actions/runs/{run['id']}/approvals"):
+            approbations = self._get(f"/actions/runs/{run['id']}/approvals")
+            if not approbations:  # aucun relecteur demandé : validation d'office (DEC-103)
+                return run["html_url"]
+            for ap in approbations:
                 envs = {e.get("name") for e in ap.get("environments", [])}
                 if (ap.get("state") == "approved" and ap.get("user", {}).get("login") == APPROBATEUR
                         and ENVIRONNEMENT_VALIDATION in envs):

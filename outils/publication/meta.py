@@ -49,6 +49,61 @@ class Facebook:
         self.page, self.jeton = _ids(compte)
         self.s = session or requests.Session()
 
+    def titre_de(self, video_id: str) -> str | None:
+        """Titre d'une vidéo de la page (None si elle n'existe plus)."""
+        r = self.s.get(f"{GRAPH}/{video_id}", params={"fields": "title,from", "access_token": self.jeton}, timeout=60)
+        if r.status_code in (400, 404):
+            return None
+        d = _verifier(r)
+        if d.get("from", {}).get("id") not in (None, self.page):
+            raise RuntimeError("vidéo d'une autre page")
+        return d.get("title") or ""
+
+    def statistiques(self, limite: int = 50) -> dict:
+        """Abonnés de la page et vues de ses vidéos et Reels récents (lecture seule, peu d'appels)."""
+        jeton = {"access_token": self.jeton}
+        page = _verifier(self.s.get(f"{GRAPH}/{self.page}", timeout=60,
+                                    params={**jeton, "fields": "name,followers_count,fan_count"}))
+        videos = []
+        for chemin, sorte in (("videos", "vidéo"), ("video_reels", "Reel")):
+            try:
+                d = _verifier(self.s.get(f"{GRAPH}/{self.page}/{chemin}", timeout=60, params={
+                    **jeton, "limit": str(limite), "fields": "id,title,description,created_time,permalink_url"}))
+            except Exception as e:
+                videos.append({"sorte": sorte, "erreur": str(e)[:150]})
+                continue
+            for v in d.get("data", []):
+                videos.append({**v, "sorte": sorte})
+        vus = {}
+        for v in videos:
+            if "id" not in v or v["id"] in vus:
+                continue
+            vus[v["id"]] = v
+            for metrique in ("blue_reels_play_count", "total_video_views", "post_video_views"):
+                try:
+                    d = _verifier(self.s.get(f"{GRAPH}/{v['id']}/video_insights", timeout=60,
+                                             params={**jeton, "metric": metrique}))
+                    vals = (d.get("data") or [{}])[0].get("values") or [{}]
+                    if vals[0].get("value") is not None:
+                        v["vues"] = vals[0]["value"]
+                        break
+                except Exception:
+                    continue
+        return {"page": page, "videos": sorted(vus.values(), key=lambda v: v.get("created_time", ""))}
+
+    def reprogrammer(self, video_id: str, publier_a: str | None) -> dict:
+        """Change la date de sortie d'une vidéo programmée de la page, sans la renvoyer.
+        publier_a : RFC 3339 UTC (« 2026-12-21T16:00:00Z »). Meta n'a pas de mise en attente sans date."""
+        if not publier_a:
+            raise ValueError("Facebook : une date de sortie est obligatoire pour reprogrammer")
+        import datetime as _dt
+        quand = int(_dt.datetime.fromisoformat(publier_a.replace("Z", "+00:00")).timestamp())
+        return _verifier(self.s.post(f"{GRAPH}/{video_id}", timeout=60, data={
+            "access_token": self.jeton, "published": "false", "scheduled_publish_time": str(quand)}))
+
+    def supprimer(self, video_id: str) -> None:
+        _verifier(self.s.delete(f"{GRAPH}/{video_id}", params={"access_token": self.jeton}, timeout=60))
+
     def video(self, p: dict, video: str, programme_a: int | None) -> dict:
         """Vidéo longue, envoi par morceaux (jusqu'à 10 Go et 4 h). programme_a : horodatage Unix ou None."""
         url = f"{GRAPH_VIDEO}/{self.page}/videos"
@@ -90,6 +145,23 @@ class Facebook:
         _verifier(self.s.post(url, data=fin, timeout=300))
         return {"id": video_id, "url": f"https://www.facebook.com/reel/{video_id}"}
 
+    def story(self, p: dict, video: str) -> dict:
+        """Story vidéo de la Page (API Stories), publiée tout de suite : Meta ne sait pas la programmer.
+        Une story ne prend pas de texte et dure 60 s au plus (le robot coupe la vidéo avant)."""
+        url = f"{GRAPH}/{self.page}/video_stories"
+        d = _verifier(self.s.post(url, data={"access_token": self.jeton, "upload_phase": "start"}, timeout=120))
+        video_id = d["video_id"]
+        taille = os.path.getsize(video)
+        with open(video, "rb") as f:
+            _verifier(self.s.post(d.get("upload_url") or f"{RUPLOAD}/video-upload/{VERSION}/{video_id}", data=f,
+                                  timeout=1800, headers={"Authorization": f"OAuth {self.jeton}", "offset": "0",
+                                                         "file_size": str(taille)}))
+        fin = _verifier(self.s.post(url, timeout=300, data={
+            "access_token": self.jeton, "upload_phase": "finish", "video_id": video_id,
+            "is_ai_generated": "true" if p.get("contenu_synthetique", True) else "false"}))
+        post = fin.get("post_id", video_id)
+        return {"id": str(post), "url": f"https://www.facebook.com/stories/{self.page}/{post}"}
+
 
 class Instagram:
     def __init__(self, compte: str, session=None, attente=10, essais=60):
@@ -97,16 +169,31 @@ class Instagram:
         self.s = session or requests.Session()
         self.attente, self.essais = attente, essais
 
+    def publications(self, limite: int = 100) -> list[dict]:
+        """Publications déjà en ligne (date, type, début de légende, lien), les plus récentes d'abord."""
+        d = _verifier(self.s.get(f"{GRAPH}/{self.ig}/media", timeout=60, params={
+            "fields": "timestamp,media_type,media_product_type,caption,permalink",
+            "limit": str(limite), "access_token": self.jeton}))
+        return d.get("data", [])
+
     def reel(self, p: dict, video: str) -> dict:
-        d = _verifier(self.s.post(f"{GRAPH}/{self.ig}/media", timeout=120, data={
-            "access_token": self.jeton, "media_type": "REELS", "upload_type": "resumable",
-            "caption": p["legende"], "share_to_feed": "true"}))
-        conteneur = d["id"]
-        taille = os.path.getsize(video)
-        with open(video, "rb") as f:
-            _verifier(self.s.post(d.get("uri") or f"{RUPLOAD}/ig-api-upload/{VERSION}/{conteneur}", data=f,
-                                  timeout=1800, headers={"Authorization": f"OAuth {self.jeton}",
-                                                         "offset": "0", "file_size": str(taille)}))
+        base = {"access_token": self.jeton, "media_type": "REELS",
+                "caption": p["legende"], "share_to_feed": "true"}
+        if p.get("video_url"):
+            # Instagram va chercher lui-même la vidéo à une adresse publique (dépôt public) :
+            # contourne l'envoi « resumable » qui échoue (ProcessingFailedError, 18/12/2026).
+            d = _verifier(self.s.post(f"{GRAPH}/{self.ig}/media", timeout=120,
+                                      data={**base, "video_url": p["video_url"]}))
+            conteneur = d["id"]
+        else:
+            d = _verifier(self.s.post(f"{GRAPH}/{self.ig}/media", timeout=120,
+                                      data={**base, "upload_type": "resumable"}))
+            conteneur = d["id"]
+            taille = os.path.getsize(video)
+            with open(video, "rb") as f:
+                _verifier(self.s.post(d.get("uri") or f"{RUPLOAD}/ig-api-upload/{VERSION}/{conteneur}", data=f,
+                                      timeout=1800, headers={"Authorization": f"OAuth {self.jeton}",
+                                                             "offset": "0", "file_size": str(taille)}))
         for _ in range(self.essais):
             etat = _verifier(self.s.get(f"{GRAPH}/{conteneur}", timeout=60,
                                         params={"fields": "status_code,status", "access_token": self.jeton}))

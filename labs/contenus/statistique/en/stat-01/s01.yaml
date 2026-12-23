@@ -1,0 +1,108 @@
+# English texts for session S01.01. Numbers, answers and tests live in contenus/statistique/stat-01/s01.yaml.
+titre: "Population, variables, scales and claim frequency"
+
+etapes:
+  - titre: "The session video"
+    texte: >-
+      The whole session in one Actu-Basics video: population and sample, types of variables, the four measurement
+      scales, then the data table and the claim frequency, with solved exercises.
+      Watch it all before the recap.
+
+  - titre: "The recap"
+    blocs:
+      - p: >-
+          <b>Definition.</b> The <b>population</b> <i>(population)</i> is the set of all the units the study is about,
+          of size $N$. A <b>statistical unit</b> <i>(unité statistique)</i> is one element of it. The <b>sample</b>
+          <i>(échantillon)</i> is the part of the population actually observed, of size $n$. A <b>variable</b> $X$
+          gives each unit a value or a category. In plain words: the unit is "who" or "what" you observe,
+          the variable is "what you record" about it.
+      - formule: |
+          \text{sampling fraction} = \frac{n}{N}
+      - p: >-
+          A variable is <b>nominal</b> if its categories have no order (the city), <b>ordinal</b> if they do
+          (a satisfaction score from 1 to 5), <b>discrete quantitative</b> if you count it (a number of claims) and
+          <b>continuous quantitative</b> if it can take any value in an interval (an amount, a duration).
+      - p: >-
+          The <b>measurement scale</b> says which operations make sense. Nominal: $=$ and $\neq$ (counts, mode).
+          Ordinal: also $<$ (median, quantiles). Interval: also differences, with a conventional zero
+          (mean, standard deviation). Ratio: also ratios, with a true zero ("twice as much").
+      - p: >-
+          In a <b>table</b>, one row is one unit and one column one variable. The <b>grain</b> <i>(granularité)</i>
+          says what a row stands for. The <b>exposure</b> <i>(exposition)</i> of a policy is its length of cover
+          in years: 6 months count as 0.5 policy-year. The claim frequency is taken over the total exposure:
+      - formule: |
+          \text{frequency} = \frac{\text{number of claims}}{\text{total exposure}}
+      - note: >-
+          First: population, unit, grain, scale. Only then do you compute. Dividing by the number of policies
+          instead of the exposure gives a wrong frequency as soon as some policies do not cover a full year.
+      - sources:
+          - {titre: "Statistics path, video 1 and its summary sheet", detail: "Population, sample, variables, measurement scales, exposure"}
+          - {titre: "SOA, Exam P (Probability)", detail: "Claims and frequency vocabulary, used throughout the path"}
+
+  - titre: "Check"
+    intro: "Four questions. Answer without rereading the recap."
+    questions:
+      - q: "You survey 150 of the 3,000 clients of a branch. What is the sampling fraction?"
+        options: ["5%", "20%", "150%"]
+        pourquoi:
+          rappel: >-
+            The sampling fraction is the share of the population that goes into the sample.
+          exemple: >-
+            $150 / 3{,}000 = 0.05$, that is 5%.
+          piege: >-
+            20% comes from $3{,}000 / 150 = 20$: $n$ and $N$ were swapped.
+      - q: "The variable \"city of residence\" coded 1 = Dakar, 2 = Abidjan, 3 = Lomé is…"
+        options: ["discrete quantitative", "nominal", "ordinal"]
+        pourquoi:
+          rappel: >-
+            Categories with no order make a nominal variable, even when they are coded with numbers.
+          exemple: >-
+            You report counts per city and the mode; the mean of the codes means nothing.
+          piege: >-
+            The numeric code does not make the variable quantitative, and Lomé is not "more" than Dakar.
+      - q: "Why is \"20 °C is twice as hot as 10 °C\" wrong?"
+        options: ["Because temperature is qualitative", "Because Celsius is an interval scale: its zero is a convention", "Because 20 / 10 is not 2"]
+        pourquoi:
+          rappel: >-
+            On an interval scale, differences make sense but ratios do not, because the zero is chosen by convention.
+          exemple: >-
+            In Fahrenheit, 20 °C and 10 °C become 68 °F and 50 °F, and $68 / 50 = 1.36$, not 2.
+          piege: >-
+            The calculation $20 / 10 = 2$ is right; its interpretation is wrong.
+      - q: "4 policies: 3 covered all year, 1 covered 6 months; 2 claims in total. What is the claim frequency?"
+        options: ["0.5", "about 0.57", "2"]
+        pourquoi:
+          rappel: >-
+            The frequency divides the number of claims by the total exposure, in policy-years.
+          exemple: >-
+            Exposure $1 + 1 + 1 + 0.5 = 3.5$; frequency $2 / 3.5 \approx 0.57$.
+          piege: >-
+            0.5 divides by 4 policies as if each had covered a full year.
+
+  - titre: "By hand"
+    intro: >-
+      Actu-Basics Insurance, a fictional company, insures 8 motorbike taxis. One row = one policy. Exposure is in years.
+      Compute the total exposure $E$, the number of claims $S$, the frequency $S/E$ and the share of policies with at least one claim.
+    donnees:
+      entetes: ['Policy', 'C1', 'C2', 'C3', 'C4', 'C5', 'C6', 'C7', 'C8']
+      lignes: [['Exposure', '1', '0.5', '1', '0.25', '0.75', '1', '0.5', '1'], ['Claims', '1', '0', '2', '0', '1', '0', '1', '0']]
+    champs:
+      - {}
+      - {}
+      - {}
+      - {libelle: 'Share of policies with a claim'}
+    solution: |
+      Exposure: $1 + 0.5 + 1 + 0.25 + 0.75 + 1 + 0.5 + 1 = 6$ policy-years. $\quad$ Claims: $1 + 0 + 2 + 0 + 1 + 0 + 1 + 0 = 5$.
+      Frequency: $5 / 6 \approx 0.83$ claim per policy-year. $\quad$ Policies with a claim: C1, C3, C5, C7, so $4 / 8 = 0.5$.
+      Trap: $5 / 8 = 0.625$ divides by the number of policies and understates the frequency.
+
+  - titre: "Your turn to code"
+    intro: "Write the body of the three functions, without AI. All the tests must pass."
+    tests:
+      - {nom: 'The sampling fraction of 200 clients out of 5,000 is 4%'}
+      - {nom: 'The frequency of the 8 motorbike taxis is 5/6'}
+      - {nom: 'The frequency divides by exposure, not by the number of policies'}
+      - {nom: 'Half of the 8 policies have at least one claim'}
+
+  - titre: "Vocabulary"
+    intro: "Tap a card: the French term and a job-interview sentence."

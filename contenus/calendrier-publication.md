@@ -6,6 +6,7 @@ Dernière mise à jour : 17/12/2026, 22 h 20 : JG avance au **vendredi 18/12** l
 
 ## 0. Plan vivant (DEC-097, DEC-101) : file, lots, rangement
 
+- **Deux par jour et stock (DEC-115, JG, 20/12)** : deux publications par jour sur chaque chaîne, toute la semaine, **anglais compris (matin et soir)** ; production arrêtée, relancée chaîne par chaîne quand le stock de vidéos prêtes descend à 10. La file ci-dessous (section 3 bis) est à resserrer en conséquence par le fil Diffusion.
 - **Validation d'office (DEC-101, JG, 18/12)** : toute vidéo bien produite est validée sans attendre JG. Elle entre dans la **file de la section 3 bis** (une vidéo longue par jour, en alternant les parcours ; Excel et anglais sur leurs chaînes). Suivi de la file : [issue #188](https://github.com/JohnGAB7/Actu-Basics/issues/188) (copie : `contenus/videos-a-valider.md`, et `mise-en-ligne/videos-a-valider.md` dans la bibliothèque). Toute session qui livre une vidéo l'y ajoute.
 - **Lots** : le fil « Automatiser la publication » écrit le manifeste `publication/lots/<id>.yaml` et le prépare ; JG approuve chaque lot dans GitHub (DEC-094), annoncé dans son agenda Google la veille à 19 h. TikTok reste manuel (DEC-096).
 - **Limite des fichiers sur GitHub** : les rendus des Parcours statistique 2 à 6 expirent le 28/12, probabilités 1 et actuariel 1 le 29/12, actuariel 2 et 3 le 30/12 : la file les publie avant.
@@ -78,23 +79,23 @@ JG (17/12, 23 h 39) : « les vidéos doivent être mises aussi rapidement que po
 - **Vidéo longue** : une par jour sur @actu_basics_fr (10 h) et @actu_basics_en (16 h), en alternant les parcours ; chaque vidéo garde l'ordre de son parcours. Toute vidéo livrée entre dans la file (validation d'office) ; son lot est préparé par le fil du robot et approuvé par JG dans GitHub (DEC-094).
 - **Excel** : @actu_basics_excel a sa propre file (FR 13 h, EN 18 h), sans contrainte avec les autres chaînes.
 - **Shorts** : deux par jour et par langue, dans l'ordre de publication des vidéos, dès le lendemain de leur vidéo : FR 12 h et 18 h, EN 20 h et minuit (TikTok à la main, DEC-096 ; YouTube Shorts et Reels par le robot).
-- **File** (toutes avant l'expiration des rendus du 28 au 30/12 ; suivi : issue #188) :
+- **File** (toutes avant l'expiration des rendus du 28 au 30/12 ; suivi : issue #188 ; approbations : issue #212 ; tenue par le fil Diffusion, DEC-102) :
 
 | Date | Chaînes | Vidéo |
 |---|---|---|
 | 18/12 ven. | FR, EN, Excel | Statistique 2 « D'où viennent les données » et « Excel, les fondations » (programmées) |
-| 19/12 sam. | FR, EN | Statistique 3 « Observer ou expérimenter, mesurer juste et repérer les erreurs de données » (lot prêt, run 50181408137, attend le go de JG) |
-| 20/12 dim. | FR, EN | Actuariel 1 « Le métier d'actuaire : risque, contrat d'assurance et prime pure » (lot prêt, run 50181084693, attend le go de JG) |
-| 21/12 lun. | FR, EN | Probabilités 1 « Expérience aléatoire, univers, événements et définition d'une probabilité » (lot prêt, run 50181088130, attend le go de JG) |
-| 22/12 mar. | FR, EN | Statistique 4 « Outils de calcul 1 » |
-| 23/12 mer. | FR, EN | Actuariel 2 « Intérêt simple et intérêt composé : faire grandir une somme » |
-| 24/12 jeu. | FR, EN | Statistique 5 « Pourcentages, graphiques et premières probabilités » |
-| 25/12 ven. | FR, EN | Actuariel 3 « Intérêt composé et annuités certaines » |
-| 26/12 sam. | FR, EN | Statistique 6 « Tableaux de fréquences, histogrammes et forme d'une distribution » |
-| 27/12 dim. | FR, EN | Actuariel 4 « Taux nominaux et paiements mensuels » |
-| 28/12 lun. | FR, EN | Actuariel 5 « Perpétuités et annuités variables » |
-| 29/12 mar. | FR, EN | Actuariel 6 « Prêts, amortissement et taux de rendement » |
-| 30/12 mer. | FR, EN | Actuariel 7 « Obligations et courbe des taux » |
+| 19/12 sam. | FR, EN | Statistique 3 « Observer ou expérimenter, mesurer juste et repérer les erreurs de données » (lot prêt, run 50181408137 ; JG a dit oui dans le fil le 18/12, clic GitHub de son compte attendu) |
+| 20/12 dim. | FR, EN | Actuariel 1 « Le métier d'actuaire : risque, contrat d'assurance et prime pure » (lot prêt, run 50181084693 ; JG a dit oui le 18/12, clic GitHub attendu) |
+| 21/12 lun. | FR, EN | Probabilités 1 « Expérience aléatoire, univers, événements et définition d'une probabilité » (nouvelle version avec le plan d'ouverture du terrain de foot en montage ; lot à refaire, ne pas approuver le run 50181088130, JG 18/12) |
+| 22/12 mar. | FR, EN, Excel | Statistique 4 « Outils de calcul 1 » (lot prêt, run 50237877428) et « Excel, les formules essentielles » (Niveau 2, Excel FR 13 h / EN 18 h, run 50211607766) |
+| 23/12 mer. | FR, EN | Actuariel 2 « Intérêt simple et intérêt composé : faire grandir une somme » (lot prêt, run 50238405205) |
+| 24/12 jeu. | FR, EN | Statistique 5 « Pourcentages, graphiques et premières probabilités » (lot prêt, run 50237895468) |
+| 25/12 ven. | FR, EN | Actuariel 3 « Intérêt composé et annuités certaines » (lot prêt, run 50238407466) |
+| 26/12 sam. | FR, EN | Statistique 6 « Tableaux de fréquences, histogrammes et forme d'une distribution » (lot prêt, run 50237973007) |
+| 27/12 dim. | FR, EN | Actuariel 4 « Taux nominaux et paiements mensuels » (lot prêt, run 50238619644) |
+| 28/12 lun. | FR, EN | Actuariel 5 « Perpétuités et annuités variables » (lot prêt, run 50238503230) |
+| 29/12 mar. | FR, EN | Actuariel 6 « Prêts, amortissement et taux de rendement » (lot prêt, run 50238782025) |
+| 30/12 mer. | FR, EN | Actuariel 7 « Obligations et courbe des taux » (lot prêt, run 50238840157) |
 
 Shorts en attente (environ 65 par langue : statistique 2 à 6, Excel, probabilités 1, actuariel 1 à 7) : à deux par jour, environ un mois, du 19/12 à la fin janvier.
 
@@ -113,6 +114,9 @@ Shorts en attente (environ 65 par langue : statistique 2 à 6, Excel, probabilit
   Si une étape glisse, ce fil décale les dates ici et le signale sur #88.
 
 - **Anglais** (@JGsLearningEnglish, compte `youtube_anglais`, dépôt `jg-s-learning-english`) : une vidéo par jour à **18 h** ; JG veut finir A1 avant A2. File : sam. 19/12 A1 leçon 3 « Numbers 0 to 20 » (run 50184119685) ; dim. 20/12 A1 leçon 4 « To be: negatives and questions » (run 50183987794) ; lun. 21/12 A1 leçon 5 « Have got » (run 50184104981) ; puis A1 leçons 6 à 8 (rendues le 14/12, textes à écrire), puis A2 041 à 045. Lots : fil « Automatiser la publication » ; go de JG la veille à 19 h 30 dans son agenda. Les anciennes vidéos d'anglais ont été supprimées le 18/12 (« on repart de zéro »).
+  **Mise à jour du 19/12 (fil « Reprendre le travail laissé par l'autre IA »)** : file réelle du robot = A1-003 le 18/12, A1-004 le 19/12, A1-005 le 20/12, puis **A1-006 « The present simple » le 21/12, A1-007 « Adverbs of frequency » le 22/12, A1-008 « The present continuous » le 23/12, A1-009 « Present simple or present continuous? » le 24/12, A1-010 « Subject and object pronouns » le 25/12**, 18 h (programmées le 19/12 : https://youtu.be/owi5BQ5WKXY, https://youtu.be/cHTxJGh2pmw, https://youtu.be/Am8sO2oltc8, https://youtu.be/A3yvHr31Im0, https://youtu.be/pLmAQuaKiPA ; rendu 50462758950 du dépôt d'anglais). Page Facebook JG's Learning English le même soir à 19 h ; Short manga de chaque leçon le lendemain (22 → 26/12, brouillon TikTok 11 h 30, Reel Facebook 11 h). Lots : `publication/lots/2026-12-anglais-a1-0NN*.yaml` et `2026-12-2N-shorts-anglais-a1-0NN.yaml` (branche `claude/project-thread-bo3wq9`), fichiers sur `claude/project-thread-bo3wq9-anglais`.
+
+- **Shorts Actu-Basics du 27/12 au 03/01 (19/12)** : les 4 Shorts FR et EN des vidéos 3 à 6 du Parcours statistique (bibliothèque du projet, `actu-basics/parcours-statistique/video-0N-*/shorts/`) sont programmés à deux par jour et par compte : brouillons TikTok 11 h 30 et 17 h 30, Reels Facebook FR 11 h / 17 h et EN 14 h / 21 h ; ordre 3-1, 4-1 (27/12) ; 5-1, 3-2 ; 6-1, 4-2 ; 3-3, 5-2 ; 6-2, 4-3 ; 3-4, 5-3 (01/01) ; 6-3, 4-4 ; 5-4, 6-4 (03/01). Lots `2026-12-2N-shorts.yaml` à `2027-01-03-shorts.yaml`. Les Shorts 3 et 4 de l'actuariel 3 et ceux des actuariels 4 à 7 restent à placer (légendes à retrouver).
 
 ## 4. Prêtes mais sans date (décision de JG)
 

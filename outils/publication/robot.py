@@ -26,8 +26,23 @@ from .meta import Facebook, Instagram
 
 ESSAIS_MAX = 3  # au-delà, l'erreur attend JG ou Claude (statut « erreur » visible dans etat.json)
 NOMS = {"youtube": "YouTube", "facebook": "Facebook (vidéo)", "facebook_reel": "Facebook (Reel)",
+        "facebook_story": "Facebook (story)",
         "instagram": "Instagram (Reel)", "tiktok": "TikTok"}
 
+
+
+def detail(e) -> str:
+    """Message d'erreur avec la raison renvoyée par l'API (quota, accès refusé…)."""
+    texte = str(e)
+    rep = getattr(e, "response", None)
+    if rep is not None:
+        try:
+            err = rep.json().get("error", {})
+            raisons = [x.get("reason") for x in err.get("errors", []) if x.get("reason")]
+            texte += f" [{', '.join(raisons) or err.get('status', '')} : {str(err.get('message', ''))[:160]}]"
+        except Exception:
+            texte += f" [{rep.text[:160]}]"
+    return texte
 
 def ecrire_resume(texte: str) -> None:
     print(texte)
@@ -86,9 +101,62 @@ def cmd_resume(gh: GitHub, lot_id: str, attendue: str | None) -> int:
 
 def fabriques():
     return {
-        "youtube": yt.YouTube, "facebook": Facebook, "facebook_reel": Facebook,
+        "youtube": yt.YouTube, "facebook": Facebook, "facebook_reel": Facebook, "facebook_story": Facebook,
         "instagram": Instagram, "tiktok": tk.TikTok,
     }
+
+
+ISSUE_LEGENDES = int(os.environ.get("TIKTOK_LEGENDES_ISSUE") or 232)  # « Légendes TikTok à coller »
+
+
+def message_legende(p: L.Publication) -> str:
+    return (f"@JohnGAB7 Brouillon TikTok déposé sur **{p.compte}** ({L.heure_locale(p.quand)}) : "
+            f"ouvre l'appli TikTok sur ce compte › Boîte de réception › Notifications système, "
+            f"colle la légende ci-dessous puis publie.\n\n```\n{p.donnees.get('legende', '')}\n```")
+
+
+ECART_COMPLEMENTS = dt.timedelta(minutes=90)  # le quota YouTube revient à 9 h (Bruxelles)
+ETAPES_YOUTUBE = ("miniature", "sous-titres", "playlist")
+
+
+def completer_youtube(client, d: dict, vid: str, chemins: dict, etapes) -> list[str]:
+    """Miniature, sous-titres, playlist d'une vidéo déjà envoyée ; renvoie les notes des étapes ratées
+    (souvent le quota du jour : elles sont refaites aux passages suivants)."""
+    actions = {
+        "miniature": lambda: d.get("miniature") and client.miniature(vid, chemins[d["miniature"]]),
+        "sous-titres": lambda: d.get("sous_titres") and client.sous_titres(
+            vid, chemins[d["sous_titres"]["fichier"]], d["sous_titres"].get("langue", d.get("langue", "fr")),
+            d["sous_titres"].get("nom", "")),
+        "playlist": lambda: d.get("playlist") and client.ajouter_playlist(vid, d["playlist"]),
+    }
+    notes = []
+    for etape in etapes:
+        try:
+            actions[etape]()
+        except Exception as e:  # la vidéo est envoyée : on note et on continue
+            notes.append(f"{etape} : {e}")
+    return notes
+
+
+def etapes_ratees(notes: list[str]) -> list[str]:
+    return [e for e in ETAPES_YOUTUBE if any(n.startswith(f"{e} :") for n in notes or [])]
+
+
+DUREE_STORY = 59  # secondes : une story vidéo de Page ne dépasse pas 60 s (API Stories de Meta)
+
+
+def couper_story(video: str, duree: int = DUREE_STORY) -> str:
+    """Garde les `duree` premières secondes (l'accroche du Short) quand la vidéo est plus longue."""
+    import subprocess
+    r = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", video],
+                       capture_output=True, text=True, check=True)
+    if float(r.stdout.strip() or 0) <= duree:
+        return video
+    sortie = video[:-4] + "-story.mp4"
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", video, "-t", str(duree), "-c:v", "libx264", "-preset",
+                    "veryfast", "-crf", "20", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "128k", "-ar", "48000",
+                    "-ac", "2", "-movflags", "+faststart", sortie], check=True)
+    return sortie
 
 
 def executer(p: L.Publication, que_faire: str, chemins: dict, fab) -> dict:
@@ -99,23 +167,14 @@ def executer(p: L.Publication, que_faire: str, chemins: dict, fab) -> dict:
         publier_a = p.quand.strftime("%Y-%m-%dT%H:%M:%SZ") if que_faire == "programmer" else None
         res = client.envoyer(d, video, publier_a)
         vid = res["id"]
-        notes = []
-        for etape, faire in (
-            ("miniature", lambda: d.get("miniature") and client.miniature(vid, chemins[d["miniature"]])),
-            ("sous-titres", lambda: d.get("sous_titres") and client.sous_titres(
-                vid, chemins[d["sous_titres"]["fichier"]], d["sous_titres"].get("langue", d.get("langue", "fr")),
-                d["sous_titres"].get("nom", ""))),
-            ("playlist", lambda: d.get("playlist") and client.ajouter_playlist(vid, d["playlist"])),
-        ):
-            try:
-                faire()
-            except Exception as e:  # la vidéo est envoyée : on note et on continue
-                notes.append(f"{etape} : {e}")
+        notes = completer_youtube(client, d, vid, chemins, ETAPES_YOUTUBE)
         return {"id": vid, "url": f"https://youtu.be/{vid}", "notes": notes}
     if p.plateforme in ("facebook", "facebook_reel"):
         client = fab[p.plateforme](p.compte)
         quand = int(p.quand.timestamp()) if que_faire == "programmer" else None
         return (client.video if p.plateforme == "facebook" else client.reel)(d, video, quand)
+    if p.plateforme == "facebook_story":
+        return fab["facebook_story"](p.compte).story(d, couper_story(video))
     if p.plateforme == "instagram":
         return fab["instagram"](p.compte).reel(d, video)
     if p.plateforme == "tiktok":
@@ -126,12 +185,38 @@ def executer(p: L.Publication, que_faire: str, chemins: dict, fab) -> dict:
 def bloque(p: L.Publication) -> str | None:
     if p.plateforme == "youtube" and not yt.audite():
         return "audit YouTube pas encore passé (YOUTUBE_AUDITE) : à publier à la main"
-    if p.plateforme == "tiktok" and not tk.audite():
-        return "audit TikTok pas encore passé (TIKTOK_AUDITE) : à publier à la main"
     return None
 
 
-def traiter_lot(gh: GitHub, version: dict, maintenant: dt.datetime, essai: bool, fab=None) -> list[str]:
+FICHIER_ANNULATIONS = os.path.join(os.path.dirname(__file__), "..", "..", "publication", "annulations.yaml")
+
+
+def annulations(chemin: str = FICHIER_ANNULATIONS) -> set[str]:
+    """Publications retirées d'un lot déjà commencé (« <lot>:<publication> »), décidées dans le fil Diffusion.
+    Un lot commencé ne peut plus être redéposé : cette liste versionnée évite qu'une publication parte."""
+    import yaml
+    if not os.path.isfile(chemin):
+        return set()
+    with open(chemin, encoding="utf-8") as f:
+        d = yaml.safe_load(f) or {}
+    return {str(x) for x in d.get("annulees", [])}
+
+
+def plateformes_en_pause(chemin: str = FICHIER_ANNULATIONS) -> set[str]:
+    """Plateformes que le robot ne touche plus du tout pour l'instant (clé « plateformes_en_pause »),
+    par exemple après un blocage anti-spam de Meta (19/12/2026). Rien n'est marqué : tout reprend quand on la retire."""
+    import yaml
+    if not os.path.isfile(chemin):
+        return set()
+    with open(chemin, encoding="utf-8") as f:
+        d = yaml.safe_load(f) or {}
+    return {str(x) for x in d.get("plateformes_en_pause", [])}
+
+
+def traiter_lot(gh: GitHub, version: dict, maintenant: dt.datetime, essai: bool, fab=None,
+                annulees: set[str] | None = None, pauses: set[str] | None = None) -> list[str]:
+    annulees = annulations() if annulees is None else annulees
+    pauses = plateformes_en_pause() if pauses is None else pauses
     fab = fab or fabriques()
     lot = charger_lot(gh, version)
     empreinte = lot.empreinte()
@@ -143,7 +228,34 @@ def traiter_lot(gh: GitHub, version: dict, maintenant: dt.datetime, essai: bool,
     with tempfile.TemporaryDirectory() as dossier:
         for p in lot.publications:
             deja = etat.get(p.id, {})
-            if deja.get("statut") in ("programmee", "publiee", "manquee", "a_la_main"):
+            ratees = etapes_ratees(deja.get("notes")) if p.plateforme == "youtube" else []
+            dernier = deja.get("dernier_complement")
+            espace = not dernier or maintenant - dt.datetime.fromisoformat(dernier) >= ECART_COMPLEMENTS
+            if deja.get("statut") in ("programmee", "publiee") and ratees and not essai and espace \
+                    and deja.get("essais_complements", 0) < 20:
+                try:  # refaire miniature, sous-titres ou playlist ratés (quota du jour épuisé, etc.)
+                    chemins = {n: verifier_fichier(gh, version, lot, n, dossier)
+                               for n in p.fichiers() if n != p.donnees.get("video")}
+                    notes = completer_youtube(fab["youtube"](p.compte), p.donnees, deja["id"], chemins, ratees)
+                except Exception as e:
+                    notes = deja.get("notes", []) + [f"complements : {e}"]
+                deja.update(notes=notes, essais_complements=deja.get("essais_complements", 0) + 1,
+                            dernier_complement=maintenant.isoformat())
+                etat[p.id] = deja
+                journal.append(f"{p.id} : compléments refaits ({', '.join(ratees)}), "
+                               f"{'tout est en place' if not etapes_ratees(notes) else 'encore à refaire : ' + ', '.join(etapes_ratees(notes))}")
+                gh.ecrire_etat(version, etat)
+                continue
+            if deja.get("statut") in ("programmee", "publiee", "manquee", "a_la_main", "annulee"):
+                continue
+            if f"{lot.id}:{p.id}" in annulees:
+                etat[p.id] = {"statut": "annulee", "le": maintenant.isoformat(),
+                              "note": "retirée (publication/annulations.yaml)"}
+                journal.append(f"{p.id} : annulée (publication/annulations.yaml)")
+                if not essai:
+                    gh.ecrire_etat(version, etat)
+                continue
+            if p.plateforme in pauses:
                 continue
             if deja.get("statut") == "erreur" and deja.get("essais", 0) >= ESSAIS_MAX:
                 continue
@@ -169,11 +281,16 @@ def traiter_lot(gh: GitHub, version: dict, maintenant: dt.datetime, essai: bool,
                 etat[p.id] = {"statut": "programmee" if que_faire == "programmer" else "publiee",
                               "le": maintenant.isoformat(), "approbation": approbation, **res}
                 journal.append(f"{p.id} : {etat[p.id]['statut']} {res.get('url', '')}")
+                if res.get("confidentialite") == "brouillon":
+                    try:  # TikTok avant l'examen : la légende part en notification à JG (19/12/2026)
+                        gh.commenter(ISSUE_LEGENDES, message_legende(p))
+                    except Exception as e:
+                        journal.append(f"{p.id} : légende non envoyée ({e})")
             except Exception as e:
                 essais = etat.get(p.id, {}).get("essais", 0) + 1
                 etat[p.id] = {"statut": "erreur", "essais": essais, "le": maintenant.isoformat(),
                               "erreur": str(e)[:500]}
-                journal.append(f"{p.id} : ERREUR ({e})")
+                journal.append(f"{p.id} : ERREUR ({detail(e)})")
                 traceback.print_exc()
             gh.ecrire_etat(version, etat)  # après chaque publication, pour ne jamais publier deux fois
     return journal or [f"Lot {lot.id} : rien à faire maintenant."]
@@ -188,7 +305,7 @@ def cmd_publier(gh: GitHub, essai: bool, lot_id: str | None, maintenant=None) ->
         try:
             journal = traiter_lot(gh, version, maintenant, essai)
         except Exception as e:
-            journal = [f"{version['name']} : ERREUR ({e})"]
+            journal = [f"{version['name']} : ERREUR ({detail(e)})"]
             traceback.print_exc()
         erreurs += sum("ERREUR" in j for j in journal)
         ecrire_resume(f"### {version['name']}\n" + "\n".join(f"- {j}" for j in journal))
@@ -196,8 +313,10 @@ def cmd_publier(gh: GitHub, essai: bool, lot_id: str | None, maintenant=None) ->
 
 
 COMPTES = {
-    "youtube": ("youtube_fr", "youtube_en", "youtube_excel", "youtube_anglais"),
-    "meta": ("facebook_actu_basics", "facebook_excel", "instagram_fr", "instagram_en"),
+    "youtube": ("youtube_fr", "youtube_en", "youtube_excel", "youtube_anglais", "youtube_humankind"),
+    "meta": ("facebook_actu_basics", "facebook_actu_basics_en", "facebook_excel", "facebook_anglais",
+             "instagram_fr", "instagram_en", "instagram_excel", "instagram_anglais",
+             "facebook_humankind", "instagram_humankind"),
 }
 
 
@@ -214,7 +333,7 @@ def cmd_verifier() -> int:
             listes = " ; ".join(f"« {t} »" for t in client.playlists()) or "aucune"
             lignes.append(f"| {c} | {client.chaine()} — playlists : {listes} |")
         except Exception as e:
-            lignes.append(f"| {c} | ERREUR : {str(e)[:200]} |")
+            lignes.append(f"| {c} | ERREUR : {detail(e)[:400]} |")
     for c in COMPTES["meta"]:
         if not os.environ.get(f"META_{c.upper()}_TOKEN"):
             lignes.append(f"| {c} | pas encore de jeton |")
@@ -222,7 +341,7 @@ def cmd_verifier() -> int:
         try:
             lignes.append(f"| {c} | {nom_compte(c)} |")
         except Exception as e:
-            lignes.append(f"| {c} | ERREUR : {str(e)[:200]} |")
+            lignes.append(f"| {c} | ERREUR : {detail(e)[:400]} |")
     inventaire = []
     for c in COMPTES["youtube"]:
         if not os.environ.get(f"{c.upper()}_REFRESH_TOKEN"):
@@ -230,13 +349,54 @@ def cmd_verifier() -> int:
         try:
             vids = yt.YouTube(c).videos()
         except Exception as e:
-            inventaire.append(f"\n### {c}\n\nERREUR : {str(e)[:200]}")
+            inventaire.append(f"\n### {c}\n\nERREUR : {detail(e)[:400]}")
             continue
         t = [f"\n### {c} ({len(vids)} vidéos)\n", "| Date | Visibilité | Durée | Titre | Lien |", "|---|---|---|---|---|"]
         for v in sorted(vids, key=lambda v: v["date"]):
             vis = v["visibilite"] + (f" → {v['publier_a'][:16]}" if v["publier_a"] else "")
             titre = v["titre"].replace("|", "/")
             t.append(f"| {v['date']} | {vis} | {v['duree']} | {titre} | https://youtu.be/{v['id']} |")
+        inventaire.append("\n".join(t))
+    from .meta import Instagram
+    for c in [c for c in COMPTES["meta"] if c.startswith("instagram_")]:
+        if not os.environ.get(f"META_{c.upper()}_TOKEN"):
+            continue
+        try:
+            pubs = Instagram(c).publications()
+        except Exception as e:
+            inventaire.append(f"\n### {c}\n\nERREUR : {detail(e)[:400]}")
+            continue
+        t = [f"\n### {c} ({len(pubs)} publications)\n", "| Date | Type | Légende | Lien |", "|---|---|---|---|"]
+        for m in pubs:
+            leg = (m.get("caption") or "").replace("|", "/").replace("\n", " ")[:80]
+            t.append(f"| {m.get('timestamp', '')[:16]} | {m.get('media_product_type') or m.get('media_type', '')} | {leg} | {m.get('permalink', '')} |")
+        inventaire.append("\n".join(t))
+    for c in [c for c in COMPTES["meta"] if c.startswith("facebook_")]:
+        if not os.environ.get(f"META_{c.upper()}_TOKEN"):
+            continue
+        try:
+            st = Facebook(c).statistiques()
+        except Exception as e:
+            inventaire.append(f"\n### {c}\n\nERREUR : {detail(e)[:400]}")
+            continue
+        pg = st["page"]
+        t = [f"\n### {c} : {pg.get('followers_count', '?')} abonnés, {pg.get('fan_count', '?')} mentions J'aime "
+             f"({len(st['videos'])} vidéos)\n", "| Date | Sorte | Vues | Titre | Lien |", "|---|---|---|---|---|"]
+        for v in st["videos"]:
+            titre = (v.get("title") or v.get("description") or v.get("erreur") or "").replace("|", "/").replace("\n", " ")[:70]
+            t.append(f"| {v.get('created_time', '')[:16]} | {v['sorte']} | {v.get('vues', '?')} | {titre} | {v.get('permalink_url', '')} |")
+        inventaire.append("\n".join(t))
+    for c in ("tiktok_fr", "tiktok_en", "tiktok_excel", "tiktok_anglais", "tiktok_humankind"):
+        try:
+            vids = tk.TikTok(c).videos()
+        except Exception as e:
+            inventaire.append(f"\n### {c}\n\nERREUR (scope video.list ?) : {detail(e)[:400]}")
+            continue
+        t = [f"\n### {c} ({len(vids)} vidéos)\n", "| Date | Titre | Lien |", "|---|---|---|"]
+        for v in sorted(vids, key=lambda v: v.get("create_time", 0)):
+            quand = dt.datetime.fromtimestamp(v.get("create_time", 0), dt.timezone.utc).strftime("%Y-%m-%d %H:%M")
+            titre = (v.get("title") or v.get("video_description") or "").replace("|", "/").replace("\n", " ")[:80]
+            t.append(f"| {quand} | {titre} | {v.get('share_url', '')} |")
         inventaire.append("\n".join(t))
     lignes.append(f"| YouTube audité | {'oui' if yt.audite() else 'non'} |")
     lignes.append(f"| TikTok audité | {'oui' if tk.audite() else 'non'} |")
@@ -246,7 +406,8 @@ def cmd_verifier() -> int:
 
 
 def cmd_supprimer(fichier: str, essai: bool) -> int:
-    """Supprime les vidéos d'une liste versionnée (publication/suppressions/), décidée par JG.
+    """Supprime (ou, avec la clé « reprogrammer », change la date de sortie YouTube de) les vidéos d'une liste
+    versionnée (publication/suppressions/), décidée par JG.
     Garde-fous : la vidéo doit exister sur la chaîne du compte indiqué, son titre doit être celui de
     la liste, et aucun identifiant de « garder » n'est jamais supprimé."""
     import yaml
@@ -263,22 +424,31 @@ def cmd_supprimer(fichier: str, essai: bool) -> int:
             res = "gardée (liste « garder »)"
         else:
             try:
-                client = clients.setdefault(c, yt.YouTube(c))
+                client = clients.setdefault(c, Facebook(c) if c.startswith("facebook") else yt.YouTube(c))
                 actuel = client.titre_de(vid)
                 if actuel is None:
                     res = "déjà absente"
                 elif actuel.replace("|", "/").strip() != titre.replace("|", "/").strip():
                     res = f"NON SUPPRIMÉE : titre différent (« {actuel} »)"
                     erreurs += 1
+                elif "reprogrammer" in v:
+                    quand = v["reprogrammer"]  # RFC 3339 UTC, ou vide : en attente (privée, sans date)
+                    cible = f"programmée le {quand}" if quand else "remise en attente (privée, sans date)"
+                    if essai:
+                        res = f"serait {cible}"
+                    else:
+                        client.reprogrammer(vid, quand or None)
+                        res = cible
                 elif essai:
                     res = "serait supprimée"
                 else:
                     client.supprimer(vid)
                     res = "supprimée"
             except Exception as e:
-                res = f"ERREUR : {str(e)[:150]}"
+                res = f"ERREUR : {detail(e)[:300]}"
                 erreurs += 1
-        lignes.append(f"| {c} | https://youtu.be/{vid} | {titre.replace('|', '/')} | {res} |")
+        lien = f"https://www.facebook.com/{vid}" if c.startswith("facebook") else f"https://youtu.be/{vid}"
+        lignes.append(f"| {c} | {lien} | {titre.replace('|', '/')} | {res} |")
     if doc.get("playlists"):
         lignes += ["", "| Compte | Playlist | Résultat |", "|---|---|---|"]
     for pl in doc.get("playlists") or []:
@@ -294,7 +464,7 @@ def cmd_supprimer(fichier: str, essai: bool) -> int:
                 client.supprimer_playlist(pid)
                 res = "supprimée"
         except Exception as e:
-            res = f"ERREUR : {str(e)[:150]}"
+            res = f"ERREUR : {detail(e)[:300]}"
             erreurs += 1
         lignes.append(f"| {c} | {titre.replace('|', '/')} | {res} |")
     ecrire_resume("\n".join(lignes))
