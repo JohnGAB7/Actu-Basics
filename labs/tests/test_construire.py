@@ -176,3 +176,19 @@ def test_global_account_page_light_logo_on_light_theme():
         html = page.read_text(encoding="utf-8")
         assert 'class="brand-logo brand-logo-light"' in html
         assert 'class="brand-logo brand-logo-dark"' in html
+
+
+def test_every_path_is_valid_and_links_its_resources():
+    """Every path (Excel included, JG 23/12/2026) passes the structural check; resources are HTTPS links."""
+    from tools import validation_contenus as v
+    for nom in builder.labs_disponibles():
+        builder.choisir_lab(nom)
+        try:
+            v.choisir_lab(nom)
+            assert v.verifier_parcours(builder.charger_parcours()) == [], nom
+            for _, _, sid in builder.seances(builder.charger_parcours()):
+                assert builder.verifier_seance(builder.charger_seance(sid)) == [], sid
+        finally:
+            builder.choisir_lab("actuariat")
+            v.choisir_lab("actuariat")
+    assert "excel" in builder.labs_disponibles() and "excel" in builder.ORDRE_PARCOURS

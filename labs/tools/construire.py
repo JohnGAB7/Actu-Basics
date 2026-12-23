@@ -50,7 +50,7 @@ LAB: dict = {}
 
 
 # Order of the paths in menus (JG, 20/12/2026): statistics, probability, mathematics, actuarial science.
-ORDRE_PARCOURS = ["statistique", "probabilites", "mathematiques", "actuariat"]
+ORDRE_PARCOURS = ["statistique", "probabilites", "mathematiques", "excel", "actuariat"]
 
 
 def labs_disponibles() -> list[str]:
@@ -148,6 +148,7 @@ TXT = {
         "a_venir_seances": "séances à venir", "seances_bientot": "Les séances de ce module arrivent bientôt. En attendant, la vidéo pose les bases.",
         "labs": "Parcours", "tous_labs": "Tous les parcours", "site_ab": "Site Actu-Basics", "theme": "Mode clair ou sombre",
         "retour_ab": "Retour à l'accueil du site Actu-Basics",
+        "ressources_t": "Leçon complète", "ressource": "Ressource Actu-Basics", "ouvrir": "Ouvrir ↗",
     },
     "en": {
         "domaines": "Domains", "menu": "Domain menu", "compte": "My account", "confid": "Privacy",
@@ -166,6 +167,7 @@ TXT = {
         "a_venir_seances": "sessions coming soon", "seances_bientot": "The sessions of this module are coming soon. Meanwhile, the video lays the groundwork.",
         "labs": "Paths", "tous_labs": "All paths", "site_ab": "Actu-Basics website", "theme": "Light or dark mode",
         "retour_ab": "Back to the Actu-Basics home page",
+        "ressources_t": "Full lesson", "ressource": "Actu-Basics resource", "ouvrir": "Open ↗",
     },
 }
 
@@ -512,9 +514,10 @@ def page_domaine(parcours: dict, d: dict, k: int, langue: str) -> str:
             lignes.append(f'<li><a class="mod" href="../{m["id"]}/index.html" data-module="{m["id"]}"><span class="mod-c">{corps}</span>'
                           f'<span class="mod-s"><span class="mod-n">{t["seance"](len(m["seances"]))}</span>'
                           f'<span class="barre" aria-hidden="true"><i></i></span></span></a></li>')
-        elif m.get("videos_intro"):
+        elif m.get("videos_intro") or m.get("ressources"):
+            etat = t["video_ab"] if m.get("videos_intro") else t["ressources_t"]
             lignes.append(f'<li><a class="mod" href="../{m["id"]}/index.html"><span class="mod-c">{corps}</span>'
-                          f'<span class="mod-s"><span class="mod-n">{t["video_ab"]} · {t["a_venir_seances"]}</span></span></a></li>')
+                          f'<span class="mod-s"><span class="mod-n">{etat} · {t["a_venir_seances"]}</span></span></a></li>')
         else:
             lignes.append(f'<li><span class="mod futur"><span class="mod-c">{corps}</span>'
                           f'<span class="mod-s"><span class="mod-n">{t["a_venir"]}</span></span></span></li>')
@@ -553,6 +556,15 @@ def page_module(d: dict, m: dict, infos: dict, langue: str) -> str:
             f'<span class="sea-n mono" aria-hidden="true">▶</span>'
             f'<span class="sea-c"><span class="sea-t">{e(v["titre"])}</span><span class="sea-en">{meta}</span></span>'
             f'<span class="sea-s"><span class="sea-x" data-sortie-etat>{t["regarder"]}</span></span></a></li>')
+    # Resources of the module on another Actu-Basics site (e.g. the full Excel lesson, its sheet, its workbook).
+    for r in m.get("ressources", []):
+        url = r.get("url_en", r["url"]) if langue == "en" else r["url"]
+        titre = r.get("en", r["titre"]) if langue == "en" else r["titre"]
+        intro.append(
+            f'<li><a class="sea" href="{e(url)}" target="_blank" rel="noopener">'
+            f'<span class="sea-n mono" aria-hidden="true">↗</span>'
+            f'<span class="sea-c"><span class="sea-t">{e(titre)}</span><span class="sea-en">{t["ressource"]}</span></span>'
+            f'<span class="sea-s"><span class="sea-x">{t["ouvrir"]}</span></span></a></li>')
     bloc_intro = (f'<h2 class="eyebrow">{t["intro"]}</h2><ol class="seas">{"".join(intro)}</ol>'
                   f'<h2 class="eyebrow">{t["seances_t"]}</h2>') if intro else ""
     return (
@@ -644,7 +656,7 @@ def construire() -> None:
         for k, d in enumerate(parcours["domaines"], 1):
             ecrire(d["id"], f'{dom_titre(d, langue)} · {nom_site}', dom_accroche(d, langue), page_domaine(parcours, d, k, langue), actif=d["id"])
             for m in d["modules"]:
-                if m.get("seances") or m.get("videos_intro"):
+                if m.get("seances") or m.get("videos_intro") or m.get("ressources"):
                     ecrire(m["id"], f'{mod_titre(m, langue)} · {nom_site}', mod_sous(m, langue), page_module(d, m, infos, langue), actif=d["id"])
         # One account for all of Actu-Basics: the former per-path page (old bookmarks, magic links) leads to it.
         cible_compte = url_compte(langue)

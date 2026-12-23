@@ -82,6 +82,28 @@ YOUTUBE_ID = re.compile(r"^[A-Za-z0-9_-]{11}$")
 SORTIE = re.compile(r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}[+-]\d{2}:\d{2}$")
 
 
+def _verifier_ressources(ressources: Any, label: str) -> list[str]:
+    """Links to other Actu-Basics resources (full lesson, sheet, workbook): HTTPS only, FR title and URL required."""
+    if ressources is None:
+        return []
+    if not isinstance(ressources, list) or not ressources:
+        return [f"{label}: doit être une liste non vide."]
+    errors: list[str] = []
+    for k, r in enumerate(ressources, 1):
+        lab = f"{label} {k}"
+        if not isinstance(r, dict):
+            errors.append(f"{lab}: doit être un objet.")
+            continue
+        errors.extend(_unknown_keys(r, {"titre", "en", "url", "url_en"}, lab))
+        for key in ("titre", "url"):
+            if not _text(r.get(key)):
+                errors.append(f"{lab}: « {key} » est requis.")
+        for key in ("url", "url_en"):
+            if key in r and not (isinstance(r[key], str) and r[key].startswith("https://")):
+                errors.append(f"{lab}: « {key} » doit commencer par https://.")
+    return errors
+
+
 def _verifier_videos(videos: Any, label: str) -> list[str]:
     """Actu-Basics videos: an 11-character YouTube id, a language and a title.
 
@@ -540,8 +562,9 @@ def verifier_parcours(plan: Any) -> list[str]:
             if not isinstance(module, dict):
                 errors.append(f"{module_label}: le module doit être un objet YAML.")
                 continue
-            errors.extend(_unknown_keys(module, {"id", "titre", "en", "seances", "videos_intro"}, module_label))
+            errors.extend(_unknown_keys(module, {"id", "titre", "en", "seances", "videos_intro", "ressources"}, module_label))
             errors.extend(_verifier_videos(module.get("videos_intro"), f"{module_label}, videos_intro"))
+            errors.extend(_verifier_ressources(module.get("ressources"), f"{module_label}, ressources"))
             module_id = module.get("id")
             if not _text(module_id) or module_id in module_ids:
                 errors.append(f"{module_label}: « id » doit être un texte non vide et unique.")
