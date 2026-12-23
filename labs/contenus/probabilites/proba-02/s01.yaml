@@ -1,0 +1,152 @@
+# Séance 1 du module P02 (Dénombrer), deuxième séance du Parcours probabilités (JG, 23/12/2026).
+# Exemple fictif : Actu-Basics Assurance, une entreprise fictive. Les chiffres sont recalculés par tests/test_parcours_seances.py.
+# La vidéo manga 2 du parcours sera ajoutée ici (étape « video » et bloc actu_basics) dès sa sortie sur YouTube.
+id: proba-02/s01
+module: proba-02
+titre: "Principe multiplicatif, factorielle, arrangements et combinaisons"
+en: "The multiplication rule, factorials, permutations and combinations"
+duree: 22
+
+etapes:
+  - type: rappel
+    titre: "Le rappel"
+    minutes: 7
+    blocs:
+      - p: >-
+          <b>Principe multiplicatif</b> <i>(multiplication rule)</i>. Si un choix se fait en étapes successives, avec $n_1$
+          possibilités à la première, $n_2$ à la deuxième, et ainsi de suite, le nombre total de résultats est
+          $n_1 \times n_2 \times \cdots \times n_r$. En clair : un arbre où chaque branche se divise en autant de branches.
+      - p: >-
+          <b>Factorielle</b> <i>(factorial)</i>. Pour un entier $n \geq 1$, $n! = 1 \times 2 \times \cdots \times n$, et par
+          convention $0! = 1$. C'est le nombre de façons de ranger $n$ objets distincts dans un ordre
+          (<b>permutations</b>) : $n$ choix pour la première place, $n - 1$ pour la deuxième, etc.
+      - p: >-
+          <b>Arrangements</b> <i>(k-permutations)</i> : choisir $k$ objets distincts parmi $n$ <b>quand l'ordre compte</b>.
+          <b>Combinaisons</b> <i>(combinations)</i> : choisir $k$ objets distincts parmi $n$ <b>quand l'ordre ne compte pas</b>.
+      - formule: |
+          A_n^k = \frac{n!}{(n-k)!} \qquad \binom{n}{k} = \frac{n!}{k!\,(n-k)!} = \frac{A_n^k}{k!}
+      - p: >-
+          <b>Pourquoi diviser par $k!$ ?</b> Chaque groupe de $k$ objets peut être rangé de $k!$ façons. Les arrangements
+          comptent ces $k!$ ordres séparément, les combinaisons les comptent une seule fois. Exemple : parmi 4 personnes,
+          $A_4^2 = 4 \times 3 = 12$ couples (président, trésorier), mais $\binom{4}{2} = 12 / 2 = 6$ paires.
+      - p: >-
+          <b>Avec remise</b> <i>(with replacement)</i>, un même objet peut revenir : $k$ tirages parmi $n$ donnent $n^k$
+          résultats ordonnés (un code à 4 chiffres : $10^4$). <b>Sans remise</b>, on utilise $A_n^k$ ou $\binom{n}{k}$.
+      - note: >-
+          Avant de calculer, pose deux questions : l'ordre compte-t-il ? Un objet peut-il revenir ? La réponse choisit la
+          formule. Erreur fréquente : utiliser $A_n^k$ pour un comité, où l'ordre ne compte pas.
+      - sources:
+          - {titre: "Parcours probabilités, plan de la vidéo 2", detail: "Principe multiplicatif, arrangements et combinaisons"}
+          - {titre: "SOA, examen P (Probability)", url: "https://www.soa.org/education/exam-req/edu-exam-p-detail/", detail: "Le dénombrement fait partie des probabilités générales du programme"}
+
+  - type: quiz
+    titre: "Vérifie"
+    minutes: 3
+    intro: "Quatre questions. Pose-toi d'abord : l'ordre compte-t-il ? un objet peut-il revenir ?"
+    questions:
+      - q: "Un contrat se choisit avec 3 niveaux de garantie, 4 franchises et 2 rythmes de paiement. Combien de contrats différents ?"
+        options: ["9", "24", "12"]
+        reponse: 1
+        pourquoi:
+          rappel: >-
+            Trois choix successifs : on multiplie les nombres de possibilités.
+          formule: |-
+            3 \times 4 \times 2
+          exemple: >-
+            $3 \times 4 = 12$, puis $12 \times 2 = 24$.
+          piege: >-
+            9 additionne au lieu de multiplier.
+      - q: "Un gestionnaire doit traiter 5 dossiers, un par un. De combien de façons peut-il les ordonner ?"
+        options: ["25", "120", "5"]
+        reponse: 1
+        pourquoi:
+          rappel: >-
+            Ranger $n$ objets distincts dans un ordre : $n!$ façons.
+          formule: |-
+            5! = 5 \times 4 \times 3 \times 2 \times 1
+          exemple: >-
+            $5 \times 4 = 20$, $20 \times 3 = 60$, $60 \times 2 = 120$.
+          piege: >-
+            25 vaut $5^2$ : ni la bonne formule, ni le bon nombre de places.
+      - q: "On forme un comité de 3 personnes parmi 8 souscripteurs. Combien de comités possibles ?"
+        options: ["56", "336", "24"]
+        reponse: 0
+        pourquoi:
+          rappel: >-
+            Dans un comité, l'ordre ne compte pas : c'est une combinaison.
+          formule: |-
+            \binom{8}{3} = \frac{8 \times 7 \times 6}{3!}
+          exemple: >-
+            $8 \times 7 \times 6 = 336$, puis $336 / 6 = 56$.
+          piege: >-
+            336 compte chaque comité 6 fois, une par ordre : ce sont les arrangements.
+      - q: "Un code d'accès a 4 chiffres, de 0 à 9, et un chiffre peut revenir. Combien de codes ?"
+        options: ["5 040", "10 000", "210"]
+        reponse: 1
+        pourquoi:
+          rappel: >-
+            Avec remise et avec ordre : $n^k$ résultats.
+          formule: |-
+            10^4
+          exemple: >-
+            10 choix pour chacune des 4 positions : $10 \times 10 \times 10 \times 10 = 10\,000$.
+          piege: >-
+            5 040 vaut $A_{10}^4$ : il interdit qu'un chiffre revienne. 210 vaut $\binom{10}{4}$ et oublie en plus l'ordre.
+
+  - type: calcul
+    titre: "À la main"
+    minutes: 5
+    intro: >-
+      Actu-Basics Assurance, une entreprise fictive, a une agence de 10 conseillers. Calcule : (1) le nombre de façons
+      d'élire un président et un trésorier (deux personnes différentes) ; (2) le nombre de comités de 3 conseillers ;
+      (3) le nombre de classements des 4 finalistes du concours de l'agence ; (4) la probabilité qu'Awa, une des
+      conseillères, fasse partie d'un comité de 3 tiré au sort.
+    donnees:
+      entetes: ['Grandeur', 'Valeur']
+      lignes: [['Conseillers', '10'], ['Taille du comité', '3'], ['Finalistes', '4']]
+    champs:
+      - {cle: bureau, libelle: '(1) Président et trésorier', valeur: 90.0, tolerance: 0.005}
+      - {cle: comites, libelle: '(2) Comités de 3', valeur: 120.0, tolerance: 0.005}
+      - {cle: classements, libelle: '(3) Classements', valeur: 24.0, tolerance: 0.005}
+      - {cle: proba_awa, libelle: '(4) P(Awa dans le comité)', valeur: 0.3, tolerance: 0.005}
+    solution: |
+      (1) L'ordre compte : $A_{10}^2 = 10 \times 9 = 90$. $\quad$ (2) L'ordre ne compte pas : $\binom{10}{3} = \frac{10 \times 9 \times 8}{3!} = \frac{720}{6} = 120$.
+      (3) $4! = 4 \times 3 \times 2 \times 1 = 24$.
+      (4) Les 120 comités sont équiprobables. Ceux qui contiennent Awa : on choisit ses 2 partenaires parmi les 9 autres, $\binom{9}{2} = \frac{9 \times 8}{2} = 36$. Donc $P = \frac{36}{120} = 0{,}3$, soit $\frac{3}{10}$ : 3 places sur 10 personnes.
+
+  - type: code
+    titre: "À toi de coder"
+    minutes: 6
+    intro: "Écris le corps des trois fonctions, sans IA et sans le module math. Les tests doivent tous passer."
+    fichier: exercices/proba_02/s01_denombrer.py
+    depart: |
+      def factorial(n):
+          """n! = 1 x 2 x ... x n, with 0! = 1. Use a loop."""
+          raise NotImplementedError
+
+      def arrangements(n, k):
+          """Ordered choices of k distinct items among n: n! / (n - k)!."""
+          raise NotImplementedError
+
+      def combinations_count(n, k):
+          """Unordered choices of k distinct items among n: n! / (k! (n - k)!)."""
+          raise NotImplementedError
+    tests:
+      - {nom: '0! vaut 1 et 5! vaut 120', expr: "factorial(0) == 1 and factorial(5) == 120"}
+      - {nom: 'Président et trésorier parmi 10 : 90 façons', expr: "arrangements(10, 2) == 90"}
+      - {nom: 'Comités de 3 parmi 10 : 120', expr: "combinations_count(10, 3) == 120"}
+      - {nom: 'Choisir 3 parmi 8, c’est laisser 5 parmi 8', expr: "combinations_count(8, 3) == combinations_count(8, 5) == 56"}
+      - {nom: 'Mains de 5 cartes dans un jeu de 52 : 2 598 960', expr: "combinations_count(52, 5) == 2598960"}
+
+  - type: vocabulaire
+    titre: "Vocabulary"
+    minutes: 1
+    intro: "Clique sur une carte : le terme anglais et une phrase d'entretien d'embauche."
+    cartes:
+      - ["Principe multiplicatif", "multiplication rule", "By the multiplication rule, 3 levels times 4 deductibles give 12 options."]
+      - ["Factorielle", "factorial", "Five files can be ordered in five factorial, 120, ways."]
+      - ["Permutation", "permutation", "A permutation is one ordering of all the items."]
+      - ["Arrangement", "k-permutation", "Electing a chair and a treasurer is a 2-permutation, because order matters."]
+      - ["Combinaison", "combination", "A committee is a combination: the order of its members does not matter."]
+      - ["Coefficient binomial", "binomial coefficient", "Ten choose three equals 120."]
+      - ["Avec remise", "with replacement", "A 4-digit code is drawn with replacement, so there are 10,000 codes."]

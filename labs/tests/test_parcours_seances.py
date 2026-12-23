@@ -182,3 +182,85 @@ def test_excel_2_02_s01_quiz():
     d = [450, 120, 380, 95, 210]
     assert q[2]["options"][q[2]["reponse"]] == str(max(d) - min(d))
     assert q[3]["options"][q[3]["reponse"]] == "<code>=SOMME(B2:B9)</code>"
+
+
+# --- Séances 2 (24/12/2026) ------------------------------------------------------------------------------------
+
+def test_stat_02_s01_calcul():
+    from itertools import combinations
+    calc = _etape("statistique", "stat-02/s01", "calcul")
+    x = [_nombre(v) for v in calc["donnees"]["lignes"][0][1:]]
+    vraie = sum(x) / len(x)
+    hasard = [sum(p) / 2 for p in combinations(x, 2)]
+    telephone = [sum(p) / 2 for p in combinations(x[:3], 2)]  # D, le dernier client, ne répond jamais
+    attendu = {"vraie": vraie, "paires": len(hasard), "moy_hasard": sum(hasard) / len(hasard),
+               "moy_telephone": sum(telephone) / len(telephone),
+               "biais": sum(telephone) / len(telephone) - vraie}
+    for champ in calc["champs"]:
+        assert isclose(champ["valeur"], attendu[champ["cle"]], abs_tol=1e-9), champ["cle"]
+
+
+def test_stat_02_s01_quiz():
+    q = _etape("statistique", "stat-02/s01", "quiz")["questions"]
+    biais = round((150 / 300 - 500 / 2000) * 100)
+    assert q[2]["options"][q[2]["reponse"]] == f"{biais} points"
+    assert isclose(300 / 600, 150 / 300) and q[3]["options"][q[3]["reponse"]] == f"reste de {biais} points"
+
+
+def test_proba_02_s01_calcul():
+    from math import perm
+    calc = _etape("probabilites", "proba-02/s01", "calcul")
+    n, k, f = (int(_nombre(l[1])) for l in calc["donnees"]["lignes"])
+    attendu = {"bureau": perm(n, 2), "comites": comb(n, k), "classements": perm(f, f),
+               "proba_awa": comb(n - 1, k - 1) / comb(n, k)}
+    for champ in calc["champs"]:
+        assert isclose(champ["valeur"], attendu[champ["cle"]], abs_tol=1e-9), champ["cle"]
+
+
+def test_proba_02_s01_quiz():
+    from math import perm
+    q = _etape("probabilites", "proba-02/s01", "quiz")["questions"]
+    assert q[0]["options"][q[0]["reponse"]] == str(3 * 4 * 2)
+    assert q[1]["options"][q[1]["reponse"]] == str(perm(5, 5))
+    assert q[2]["options"][q[2]["reponse"]] == str(comb(8, 3)) and str(perm(8, 3)) in q[2]["options"]
+    assert q[3]["options"][q[3]["reponse"]] == f"{10 ** 4:,}".replace(",", " ")
+    assert f"{perm(10, 4):,}".replace(",", " ") in q[3]["options"] and str(comb(10, 4)) in q[3]["options"]
+
+
+def test_math_02_s01_calcul():
+    from math import log
+    calc = _etape("mathematiques", "math-02/s01", "calcul")
+    connus = [_nombre(v) for v in calc["donnees"]["lignes"][0][1:4]]
+    assert all(isclose(v, 1000 * 1.05 ** i) for i, v in enumerate(connus))
+    n3 = 1000 * 1.05 ** 3
+    attendu = {"n3": n3, "pente": (n3 - 1000) / 3, "doublement": log(2) / log(1.05), "log": log(n3 / 1000)}
+    for champ in calc["champs"]:
+        assert isclose(champ["valeur"], attendu[champ["cle"]], abs_tol=1e-6), champ["cle"]
+
+
+def test_math_02_s01_quiz():
+    from math import log, log10
+    q = _etape("mathematiques", "math-02/s01", "quiz")["questions"]
+    assert q[0]["options"][q[0]["reponse"]] == str((17 - 5) // (6 - 2))
+    assert 2 ** 3 * 2 ** 4 == 2 ** 7 and q[1]["options"][q[1]["reponse"]] == "2⁷"
+    assert isclose(log(8) - log(2), log(4)) and q[2]["options"][q[2]["reponse"]] == "ln 4"
+    assert q[3]["options"][q[3]["reponse"]] == f"x ≈ {log(20):.2f}".replace(".", ",")
+    assert f"x ≈ {log10(20):.2f}".replace(".", ",") in q[3]["options"]
+
+
+def test_excel_2_01_s01_calcul():
+    calc = _etape("excel", "xl-2-01/s01", "calcul")
+    b2, c2, d2 = (_nombre(x) for x in calc["donnees"]["lignes"][0][1:])
+    # Priorité d'Excel : signe moins, puis %, puis ^, puis * et /, puis + et -, de gauche à droite.
+    attendu = {"f1": b2 * (1 + c2), "f2": b2 * 1 + c2, "f3": b2 / d2 * 2, "f4": 2 ** d2 / 4, "f5": (-d2) ** 2 + b2}
+    for champ in calc["champs"]:
+        assert isclose(champ["valeur"], attendu[champ["cle"]], abs_tol=1e-9), champ["cle"]
+    assert "-16 + 240 = 224" in calc["solution"] and -(d2 ** 2) + b2 == 224
+
+
+def test_excel_2_01_s01_quiz():
+    q = _etape("excel", "xl-2-01/s01", "quiz")["questions"]
+    assert q[0]["options"][q[0]["reponse"]] == str(2 + 3 * 4)
+    assert q[1]["options"][q[1]["reponse"]] == str(int(10 - 4 / 2))
+    assert q[2]["options"][q[2]["reponse"]] == str((-3) ** 2)
+    assert isclose(150 * (1 + 0.10), 165) and q[3]["options"][q[3]["reponse"]] == "<code>=B2*(1+C2)</code>"

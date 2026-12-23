@@ -1,0 +1,156 @@
+# Séance 1 du module M02 (Droites, puissances, exponentielle et logarithme), deuxième séance du Parcours mathématiques (JG, 23/12/2026).
+# Exemple fictif : Actu-Basics Assurance, une entreprise fictive. Les chiffres sont recalculés par tests/test_parcours_seances.py.
+# La vidéo « Outils de calcul 2 » sera ajoutée ici (étape « video » et bloc actu_basics) dès sa sortie sur YouTube.
+id: math-02/s01
+module: math-02
+titre: "Pente d'une droite, puissances, exponentielle et logarithme"
+en: "Slope of a line, powers, exponentials and logarithms"
+duree: 24
+
+etapes:
+  - type: rappel
+    titre: "Le rappel"
+    minutes: 9
+    blocs:
+      - p: >-
+          <b>Droite.</b> Une fonction affine s'écrit $y = ax + b$ : sa courbe est une droite de <b>pente</b> <i>(slope)</i>
+          $a$ et d'<b>ordonnée à l'origine</b> <i>(intercept)</i> $b$. Par deux points $(x_1, y_1)$ et $(x_2, y_2)$ avec
+          $x_1 \neq x_2$ :
+      - formule: |
+          a = \frac{y_2 - y_1}{x_2 - x_1} \qquad b = y_1 - a\,x_1
+      - p: >-
+          En clair : la pente est ce que $y$ gagne quand $x$ avance de 1. Exemple : par $(1, 3)$ et $(4, 12)$,
+          $a = \frac{12 - 3}{4 - 1} = \frac{9}{3} = 3$ et $b = 3 - 3 \times 1 = 0$.
+      - p: >-
+          <b>Puissances.</b> Pour $a > 0$ et des réels $m$, $n$ : $a^m \times a^n = a^{m+n}$, $\frac{a^m}{a^n} = a^{m-n}$,
+          $(a^m)^n = a^{mn}$, $a^0 = 1$ et $a^{-n} = \frac{1}{a^n}$. Ce sont les règles des puissances de 10 du module M01,
+          pour n'importe quelle base.
+      - p: >-
+          <b>Exponentielle et logarithme.</b> Le nombre $e \approx 2{,}71828$ définit la fonction <b>exponentielle</b>
+          <i>(exponential)</i> $x \mapsto e^x$, toujours positive et croissante. Le <b>logarithme népérien</b>
+          <i>(natural logarithm)</i> $\ln$ est sa réciproque : pour $y > 0$, $\ln y = x \iff e^x = y$. Donc $\ln 1 = 0$,
+          $\ln e = 1$ et $\ln(e^x) = x$.
+      - formule: |
+          \ln(ab) = \ln a + \ln b \qquad \ln\frac{a}{b} = \ln a - \ln b \qquad \ln(a^n) = n \ln a
+      - p: >-
+          <b>À quoi ça sert ?</b> À sortir un exposant inconnu. Si une grandeur grandit de 5 % par an, elle vaut
+          $N_0 \times 1{,}05^n$ après $n$ ans. Elle double quand $1{,}05^n = 2$ ; on prend le logarithme des deux côtés :
+          $n \ln 1{,}05 = \ln 2$, donc $n = \frac{\ln 2}{\ln 1{,}05} \approx 14{,}21$ ans.
+      - note: >-
+          Erreurs fréquentes : $\ln(a + b) \neq \ln a + \ln b$ ; $\ln$ n'existe que pour un nombre strictement positif ;
+          et une croissance de 5 % par an n'est pas une droite : chaque année ajoute 5 % d'un montant plus grand.
+      - sources:
+          - {titre: "Parcours mathématiques, plan du module M02", detail: "Droites, puissances, exponentielle et logarithme"}
+          - {titre: "OpenStax, Precalculus 2e, chapitre 6 (manuel libre)", url: "https://openstax.org/details/books/precalculus-2e", detail: "Fonctions exponentielles et logarithmiques"}
+
+  - type: quiz
+    titre: "Vérifie"
+    minutes: 3
+    intro: "Quatre questions. Réponds sans relire le rappel."
+    questions:
+      - q: "Quelle est la pente de la droite qui passe par (2 ; 5) et (6 ; 17) ?"
+        options: ["12", "3", "1/3"]
+        reponse: 1
+        pourquoi:
+          rappel: >-
+            La pente est la variation de $y$ divisée par la variation de $x$.
+          formule: |-
+            a = \frac{17 - 5}{6 - 2}
+          exemple: >-
+            $\frac{12}{4} = 3$.
+          piege: >-
+            12 oublie de diviser par l'écart des $x$ ; 1/3 inverse le rapport.
+      - q: "Que vaut 2³ × 2⁴ ?"
+        options: ["2⁷", "2¹²", "4⁷"]
+        reponse: 0
+        pourquoi:
+          rappel: >-
+            Même base : on additionne les exposants.
+          formule: |-
+            2^3 \times 2^4 = 2^{3+4}
+          exemple: >-
+            $2^7 = 128$, et en effet $8 \times 16 = 128$.
+          piege: >-
+            $2^{12}$ multiplie les exposants ; $4^7$ multiplie les bases.
+      - q: "Que vaut ln(8) − ln(2) ?"
+        options: ["ln 6", "ln 4", "4"]
+        reponse: 1
+        pourquoi:
+          rappel: >-
+            La différence de deux logarithmes est le logarithme du quotient.
+          formule: |-
+            \ln 8 - \ln 2 = \ln \frac{8}{2}
+          exemple: >-
+            $\ln 4 \approx 1{,}386$.
+          piege: >-
+            $\ln 6$ soustrait sous le logarithme ; 4 oublie le logarithme.
+      - q: "Résous eˣ = 20."
+        options: ["x ≈ 1,30", "x = 10", "x ≈ 3,00"]
+        reponse: 2
+        pourquoi:
+          rappel: >-
+            Le logarithme népérien est la réciproque de l'exponentielle : $e^x = y \iff x = \ln y$.
+          formule: |-
+            x = \ln 20
+          exemple: >-
+            $\ln 20 \approx 2{,}996$, soit environ $3{,}00$ ; vérification : $e^3 \approx 20{,}09$.
+          piege: >-
+            1,30 est le logarithme en base 10 de 20 ; 10 divise 20 par 2.
+
+  - type: calcul
+    titre: "À la main"
+    minutes: 5
+    intro: >-
+      Le portefeuille d'Actu-Basics Assurance, une entreprise fictive, compte 1 000 contrats et grandit de 5 % par an :
+      $N(n) = 1\,000 \times 1{,}05^n$. Calcule (1) $N(3)$ ; (2) la pente de la droite qui joint $(0 ; N(0))$ et $(3 ; N(3))$,
+      soit la hausse moyenne par an ; (3) le temps de doublement $\frac{\ln 2}{\ln 1{,}05}$, en années ; (4) $\ln\frac{N(3)}{N(0)}$.
+    donnees:
+      entetes: ['Année $n$', '0', '1', '2', '3']
+      lignes: [['Contrats $N(n)$', '1 000', '1 050', '1 102,5', '?']]
+    champs:
+      - {cle: n3, libelle: '(1) $N(3)$', valeur: 1157.625, tolerance: 0.01}
+      - {cle: pente, libelle: '(2) Pente', valeur: 52.541667, tolerance: 0.01}
+      - {cle: doublement, libelle: '(3) Temps de doublement', valeur: 14.206699, tolerance: 0.01}
+      - {cle: log, libelle: '(4) $\ln(N(3)/N(0))$', valeur: 0.14637, tolerance: 0.0005}
+    solution: |
+      (1) $N(3) = 1\,102{,}5 \times 1{,}05 = 1\,157{,}625$ contrats. $\quad$ (2) $a = \frac{1\,157{,}625 - 1\,000}{3 - 0} = \frac{157{,}625}{3} \approx 52{,}54$ contrats par an.
+      (3) $\ln 2 \approx 0{,}693147$ et $\ln 1{,}05 \approx 0{,}048790$, donc $n \approx 14{,}21$ ans.
+      (4) $\ln\frac{N(3)}{N(0)} = \ln(1{,}05^3) = 3 \ln 1{,}05 \approx 3 \times 0{,}048790 \approx 0{,}1464$.
+      Piège : la droite de pente 52,54 n'est qu'une moyenne ; la vraie hausse est de 50, puis 52,5, puis 55,125 contrats.
+
+  - type: code
+    titre: "À toi de coder"
+    minutes: 6
+    intro: "Écris le corps des trois fonctions, sans IA. <code>log</code> est le logarithme népérien. Les tests doivent tous passer."
+    fichier: exercices/math_02/s01_fonctions.py
+    depart: |
+      from math import log
+
+      def slope(x1, y1, x2, y2):
+          """Slope of the line through (x1, y1) and (x2, y2), with x1 != x2."""
+          raise NotImplementedError
+
+      def grow(start, rate, n):
+          """Value after n periods of growth at a constant rate."""
+          raise NotImplementedError
+
+      def doubling_time(rate):
+          """Number of periods n such that (1 + rate) ** n = 2."""
+          raise NotImplementedError
+    tests:
+      - {nom: 'La droite par (2 ; 5) et (6 ; 17) a une pente de 3', expr: "abs(slope(2, 5, 6, 17) - 3) < 1e-12"}
+      - {nom: '1 000 contrats à 5 % par an en valent 1 157,625 après 3 ans', expr: "abs(grow(1000, 0.05, 3) - 1157.625) < 1e-9"}
+      - {nom: 'À 5 % par an, on double en 14,21 ans environ', expr: "abs(doubling_time(0.05) - 14.2067) < 1e-3"}
+      - {nom: 'Après le temps de doublement, 1 devient 2', expr: "abs(grow(1, 0.07, doubling_time(0.07)) - 2) < 1e-9"}
+
+  - type: vocabulaire
+    titre: "Vocabulary"
+    minutes: 1
+    intro: "Clique sur une carte : le terme anglais et une phrase d'entretien d'embauche."
+    cartes:
+      - ["Pente", "slope", "The slope tells you how much y gains when x goes up by one."]
+      - ["Ordonnée à l'origine", "intercept", "The intercept is the value of y when x is zero."]
+      - ["Exposant", "exponent", "When you multiply powers of the same base, you add the exponents."]
+      - ["Exponentielle", "exponential function", "The exponential function is always positive and increasing."]
+      - ["Logarithme népérien", "natural logarithm", "I took the natural log of both sides to solve for n."]
+      - ["Temps de doublement", "doubling time", "At 5% a year, the doubling time is about 14.2 years."]
