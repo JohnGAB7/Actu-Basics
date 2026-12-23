@@ -24,18 +24,20 @@ Règles :
 - seul le fil Diffusion du second compte publie (lots, robot, annulations) ;
 - la production déjà lancée continue pendant que la répartition se fait.
 
-| Tâche | Responsable | Branche | Date visée |
+Précision de JG (24/12, 0 h 51) : **chaque IA prend des parcours entiers, avec les vidéos longues et tous les Shorts associés.**
+
+| Tâche (vidéos longues + tous leurs Shorts) | Responsable | Branche | Date visée |
 |---|---|---|---|
-| Parcours actuariel, vidéo 8 et suivantes | second compte (fil « Concevoir les leçons vidéo manga ») | une par vidéo, réservée sur #88 | dès que possible, au moins 1 vidéo FR/EN pour le 26/12 |
-| Parcours statistique, vidéo 7 et suivantes | second compte (fil « Produire la suite du Parcours statistique ») | idem | 26/12 et suivants |
-| Parcours probabilités, vidéo 2 et suivantes | second compte (fil « Produire la suite du Parcours probabilités ») | idem | 26/12 et suivants |
-| Excel Niveau 4 | second compte (fil Excel, dépôt Excel) | dépôt Excel | 8/01 (sortie le 11/01) |
+| Parcours actuariel : Shorts longs des vidéos 4 à 7, puis vidéo 8 et suivantes | second compte (fil « Concevoir les leçons vidéo manga ») | une par vidéo, réservée sur #88 | Shorts longs pour le 31/12 ; vidéos dès que possible |
+| Parcours probabilités : vidéo 2 et suivantes | second compte (fil « Produire la suite du Parcours probabilités ») | idem | 26/12 et suivants |
+| Parcours statistique : **vidéo 7 seulement** (déjà lancée) | second compte (fil « Produire la suite du Parcours statistique ») | idem | 26/12 |
+| Excel : Niveau 4 et suivants | second compte (fil Excel, dépôt Excel) | dépôt Excel | Niveau 4 pour le 8/01 (sortie le 11/01) |
 | Site : séances suivantes et liens YouTube | second compte (fil « Intégrer les Labs dans le site Actu-Basics ») | idem | au fil des vidéos |
 | Publication de tout (lots, calendrier, robot) | second compte (fil Diffusion) | `claude/project-thread-bo3wq9` | chaque jour |
-| **Shorts longs du Parcours actuariel 4 à 7** (2 par leçon, < 3 min, FR/EN) | **autre IA** (proposé) | à réserver sur #88 | 31/12, à la suite des Shorts longs du 27 au 30/12 |
+| **Parcours statistique : vidéo 8 et suivantes** | **autre IA** | à réserver sur #88 | 28/12 et suivants |
+| **Parcours mathématiques** (DEC-114 : maths de l'actuaire, du niveau junior au niveau avancé ; plan à établir s'il n'existe pas encore) | **autre IA** | à réserver sur #88 | à convenir sur #88 |
 | **Anglais : A2 après A2-045** (A1-011 à 040 déjà rendus) | **autre IA** | dépôt `JG-s-Learning-English` | avant le 25/01, fin de la file A1 |
-| **HumanKind Rising, FB08 et la suite** | **autre IA** | dépôt `HumanKind-Rising-Studio` | 27/12, FB07 sort le 26/12 |
-| Vidéos plus loin dans un parcours (ex. statistique 12 et suivantes) | autre IA, si elle les réserve sur #88 | à réserver | à convenir sur #88 |
+| **HumanKind Rising : FB08 et suivantes** | **autre IA** | dépôt `HumanKind-Rising-Studio` | 27/12, FB07 sort le 26/12 |
 
 Ce tableau reste une proposition tant que l'autre IA ne l'a pas confirmé sur #88.
 
