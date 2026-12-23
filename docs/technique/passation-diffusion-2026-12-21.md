@@ -1,9 +1,10 @@
-# Passation du fil Diffusion — 21/12/2026 (mise à jour du 22/12 au soir)
+# Passation du fil Diffusion — 21/12/2026 (mise à jour du 23/12 au soir)
 
 Fait suite à `passation-diffusion-2026-12-19.md`. Résume tout ce que JG et le fil Diffusion (deuxième compte Claude) ont fait depuis la reprise du 19/12, pour la session qui reprend **jeudi 24/12 à 14 h 01** : elle relance la **production des vidéos** pour refaire du stock (DEC-115, DEC-118). Guide technique : `docs/technique/publication-automatique.md`.
 
 ## 1. Règles de JG en vigueur (dernières d'abord)
 
+- **Exercices dans l'ordre (JG, 23/12 au soir)** : les Shorts d'exercices sortent toujours dans l'ordre des numéros (1, 2, 3, 4, 5…), après les leçons du niveau, sans jamais sauter un numéro sans le dire. Quand un exercice n'a pas de Short, la légende du Short précédent précise qu'il est à voir dans la vidéo complète sur YouTube (exemple : la légende de l'exercice 5 d'Excel N1 renvoie vers l'exercice 6). L'exercice 2 d'Excel N1 sorti trop tôt le 23/12 est retiré par JG lui-même et republié après le 1.
 - **DEC-118 (20/12 au soir)** : la règle de rythme qui vaut aujourd'hui (détail dans `DECISION_LOG.md`).
   - **YouTube et Facebook Actu-Basics FR/EN** : 2 vidéos longues par jour, plus de Shorts YouTube ni de Reels Facebook.
   - **TikTok et Instagram FR/EN** : 2 Shorts par jour, un parcours fini avant le suivant. À partir du 23/12, ce sont des **Shorts longs** : 2 par leçon, moins de 3 min.
@@ -86,6 +87,16 @@ JG a choisi « Oui, programme tout » sur la carte du plan v4 (`/mnt/project-fil
 - Une erreur réseau passagère (« Remote end closed connection ») est survenue à la lecture d'un lot à 18 h 20 ; le passage suivant a tout fait.
 - Il n'y a pas de nouvelle règle de JG.
 - Reste à faire : écrire les lots des Shorts longs Actuariel 1 à 3 et Probabilités 1 (TikTok et Instagram FR/EN, à partir du 27/12).
+
+### Mercredi 23/12
+
+- Les **Shorts longs** ont commencé : Parcours statistique 3, Shorts longs 1 et 2, sur Instagram FR/EN (publiés) et TikTok FR/EN (brouillons).
+- **Oubli corrigé le matin** : les anciens Shorts TikTok et Instagram FR/EN (4 par leçon) étaient encore programmés à partir du 23/12 ; 54 envois annulés. Un ancien brouillon (« Two fair dice… ») était déjà dans le TikTok EN : JG est prévenu de ne pas le publier.
+- Lot `2026-12-27-shorts-longs-actuariel-probas` écrit et validé : Parcours actuariel 1 à 3 puis probabilités 1, du 27 au 30/12 (TikTok 11 h 30 / 17 h 30, Instagram 12 h 15 / 18 h 15). Légendes reprises des anciens Shorts.
+- **Excel N1, exercices** : la file sortait les exercices dans l'ordre 2, 5, 3, 1. Sur consigne de JG : exercice 1 publié le soir même (Instagram, brouillon TikTok), puis 2 et 3 le 24/12, 4 et 5 le 25/12 (lots `2026-12-23-excel-exercices-1-2-3-5` et `2026-12-25-excel-exercices-4-5`). Les Shorts des exercices 4 et 6 ont été produits par le fil Excel ; le 6 reste en réserve.
+- YouTube : HumanKind FB04 (https://youtu.be/b0XF0feMfN4) et Short A1-008 (https://youtu.be/qwdWb-1I3w0).
+- Un envoi TikTok (Excel) a échoué une fois (404 d'envoi) et est passé au passage suivant ; un Reel Instagram a demandé deux passages (traitement trop long). Rien de manqué.
+- Reste à faire : lot TikTok et Instagram du **Niveau 2 d'Excel** (vidéo longue le 28/12), leçons 1 à 6 puis exercices 1 à 6 dans l'ordre (les exercices 2 et 4 viennent d'être produits, dossier `actu-basics-excel/niveau-2-formules-essentielles/shorts/` de la bibliothèque).
 
 ## 4. Stock et production (pour jeudi 24/12, 14 h 01)
 
