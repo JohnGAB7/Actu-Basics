@@ -13,21 +13,20 @@ Demande de JG du 23/12 au soir : transmettre à l'autre IA (deuxième compte Cla
 
 Aucun jeton ni secret n'est écrit ici : ils sont seulement dans les secrets GitHub.
 
-## 0. Qui fait quoi (pour éviter les doublons)
+## 0. Qui fait quoi (décision de JG du 24/12 à 0 h 43 : partage en deux, dépôts séparés)
 
-**Reste au fil Diffusion de ce compte :**
-- tous les lots de publication (`publication/lots/`, branche `claude/project-thread-bo3wq9`) et les annulations (`publication/annulations.yaml`) ;
-- les relances horaires du robot (`publication.yml`) ;
-- le mail du matin à JG ;
-- la passation du soir.
+JG veut un seul compte à la fois sur le dépôt et le site Actu-Basics. Il a donc choisi ce partage :
 
-Ne crée pas de lot et ne lance pas `publication-preparation.yml` pour une vidéo sans l'annoncer d'abord sur #88 : sinon le même contenu risque de partir deux fois.
+- **L'autre IA (compte principal)** :
+  - la production **d'anglais**, dans le dépôt `JohnGAB7/JG-s-Learning-English` : A1-011 à A1-040 sont déjà rendus, donc la suite commence à l'A2 après A2-045 ;
+  - la production de **HumanKind Rising**, dans le dépôt `JohnGAB7/HumanKind-Rising-Studio` : FB08 et la suite ;
+  - la newsletter et les actualités du site d'anglais.
 
-**Revient à l'autre IA :**
-- la **production** : vidéos longues, Shorts et Shorts longs, fiches de mise en ligne, zips dans la bibliothèque ;
-- les **séances du site**.
+  Elle ne touche pas au dépôt Actu-Basics. Elle annonce chaque vidéo rendue sur l'issue #88, avec le chemin de ses fichiers.
 
-Quand une vidéo est rendue et rangée, annonce-la sur #88 avec ses fichiers. Le fil Diffusion l'inscrit alors au calendrier et écrit son lot.
+- **Ce compte (second)** :
+  - tout Actu-Basics : les vidéos des sections 1 et 2, Excel et le site ;
+  - toute la diffusion, y compris les lots des vidéos d'anglais et de HumanKind que l'autre IA livre.
 
 ## 1. Actu-Basics FR/EN : priorité 1, le stock est à zéro après le 25/12
 
@@ -66,7 +65,7 @@ Quand une vidéo est rendue et rangée, annonce-la sur #88 avec ses fichiers. Le
   - Ouverture : clip du bureau (DEC-078).
   - Fini quand la vidéo et tous ses Shorts sont rangés dans la bibliothèque et annoncés sur #88 avant le 8/01.
 
-## 3. JG's Learning English (anglais) : priorité 1 bis
+## 3. JG's Learning English (anglais) : autre IA pour la production, ce compte pour la diffusion
 
 - **État.** Les leçons manga existantes vont d'**A1-001 à A1-010**. La dernière, A1-010, sort le 25/12 (vidéo longue à 18 h, Short à 20 h). Les leçons A2-041 à 045 sont prêtes, mais en attente : JG veut l'A1 fini avant l'A2.
 - **À produire : A1-011, puis la suite de l'A1 jusqu'à A1-040.**
@@ -74,7 +73,7 @@ Quand une vidéo est rendue et rangée, annonce-la sur #88 avec ses fichiers. Le
   - Rendu avec `render-videos.yml`, `parts=manga`.
 - **Fini quand** la vidéo longue et le Short d'A1-011 sont rendus et annoncés sur #88, idéalement avant le 26/12 au matin pour ne pas laisser de trou (une leçon par jour).
 
-## 4. HumanKind Rising : priorité 3
+## 4. HumanKind Rising : autre IA
 
 - **État.** Les vidéos longues FB02 à FB07 sont programmées jusqu'au 26/12, une par jour et par plateforme (YouTube et Facebook à l'horizontale, TikTok et Instagram à la verticale).
 - **À faire.**
