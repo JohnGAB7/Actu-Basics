@@ -1,0 +1,184 @@
+"""Séances des parcours statistique, probabilités, mathématiques et Excel (JG, 23/12/2026).
+
+Structure, traduction anglaise, chiffres recalculés indépendamment et exercices de code vérifiés contre un corrigé.
+"""
+import importlib
+from contextlib import contextmanager
+from fractions import Fraction
+from math import comb, isclose
+
+import pytest
+
+from tools import construire as c
+from tools import validation_contenus as v
+
+LABS = ["statistique", "probabilites", "mathematiques", "excel"]
+
+
+@contextmanager
+def lab(nom):
+    c.choisir_lab(nom)
+    v.choisir_lab(nom)
+    try:
+        yield
+    finally:
+        c.choisir_lab("actuariat")
+        v.choisir_lab("actuariat")
+
+
+def _seances():
+    out = []
+    for nom in LABS:
+        with lab(nom):
+            out += [(nom, sid) for _, _, sid in c.seances(c.charger_parcours())]
+    return out
+
+
+SEANCES = _seances()
+
+
+def _etape(nom, sid, type_):
+    with lab(nom):
+        return next(e for e in c.charger_seance(sid)["etapes"] if e["type"] == type_)
+
+
+def _nombre(texte):
+    return float(texte.replace(" ", "").replace(",", ".").replace("%", "")) / (100 if "%" in texte else 1)
+
+
+def test_chaque_parcours_de_base_a_des_seances():
+    assert {nom for nom, _ in SEANCES} == set(LABS)
+
+
+@pytest.mark.parametrize("nom,sid", SEANCES, ids=[s for _, s in SEANCES])
+def test_structure_et_traduction(nom, sid):
+    with lab(nom):
+        s = c.charger_seance(sid)
+        assert c.verifier_seance(s) == [], sid
+        assert c.verifier_traduction(sid) == [], sid
+        assert c.charger_seance(sid, "en")["titre"] != s["titre"]
+
+
+
+
+def _codes():
+    out = []
+    for nom, sid in SEANCES:
+        with lab(nom):
+            for e in c.charger_seance(sid)["etapes"]:
+                if e["type"] == "code":
+                    for t in e["tests"]:
+                        out.append((e["fichier"], t))
+    return out
+
+
+CODES = _codes()
+
+
+@pytest.mark.parametrize("fichier,t", CODES, ids=[t["nom"] for _, t in CODES])
+def test_corrige_passe_les_tests(fichier, t):
+    """Garde-fou : le corrigé indépendant passe chaque test, sinon c'est le test qui est faux."""
+    dossier = fichier.split("/")[1]
+    ref = importlib.import_module(f"tests.{dossier}.reference")
+    assert eval(t["expr"], vars(ref).copy())
+
+
+@pytest.mark.parametrize("fichier,t", CODES, ids=[t["nom"] for _, t in CODES])
+def test_ton_code(fichier, t):
+    module = importlib.import_module(fichier.removesuffix(".py").replace("/", "."))
+    try:
+        resultat = eval(t["expr"], vars(module).copy())
+    except NotImplementedError:
+        pytest.skip("Fonction pas encore écrite : à toi de jouer.")
+    assert resultat, t["nom"]
+
+
+@pytest.mark.parametrize("fichier", sorted({f for f, _ in CODES}))
+def test_depart_identique_au_fichier(fichier):
+    """Le code de départ affiché dans la séance est celui du fichier d'exercice (squelettes seulement)."""
+    from pathlib import Path
+    texte = (Path(c.RACINE) / fichier).read_text(encoding="utf-8")
+    assert "raise NotImplementedError" in texte
+    for nom, sid in SEANCES:
+        with lab(nom):
+            for e in c.charger_seance(sid)["etapes"]:
+                if e["type"] == "code" and e["fichier"] == fichier:
+                    for ligne in e["depart"].splitlines():
+                        if ligne.startswith("def "):
+                            assert ligne in texte
+
+
+# --- Chiffres recalculés ---------------------------------------------------------------------------------------
+
+def test_stat_01_s01_calcul():
+    calc = _etape("statistique", "stat-01/s01", "calcul")
+    expo = [_nombre(x) for x in calc["donnees"]["lignes"][0][1:]]
+    sin = [_nombre(x) for x in calc["donnees"]["lignes"][1][1:]]
+    attendu = {"exposition": sum(expo), "sinistres": sum(sin), "frequence": sum(sin) / sum(expo),
+               "part": sum(1 for x in sin if x > 0) / len(sin)}
+    for champ in calc["champs"]:
+        assert isclose(champ["valeur"], attendu[champ["cle"]], abs_tol=1e-6), champ["cle"]
+
+
+def test_stat_01_s01_quiz():
+    q = _etape("statistique", "stat-01/s01", "quiz")["questions"]
+    assert q[0]["options"][q[0]["reponse"]] == f"{150 / 3000:.0%}".replace("%", " %")
+    assert isclose(68 / 50, 1.36) and isclose(20 * 9 / 5 + 32, 68) and isclose(10 * 9 / 5 + 32, 50)
+    assert q[3]["options"][q[3]["reponse"]] == f"environ {2 / 3.5:.2f}".replace(".", ",")
+
+
+def test_proba_01_s01_calcul():
+    calc = _etape("probabilites", "proba-01/s01", "calcul")
+    p = [_nombre(x) for x in calc["donnees"]["lignes"][0][1:] if x != "$c$"]
+    c_ = 1 - sum(p)
+    loi = {0: 0.55, 1: 0.30, 2: c_, 3: 0.04}
+    assert [_nombre(x) for x in calc["donnees"]["lignes"][0][1:] if x != "$c$"] == [loi[0], loi[1], loi[3]]
+    attendu = {"c": c_, "au_moins_1": 1 - loi[0], "au_plus_1": loi[0] + loi[1], "un_ou_deux": loi[1] + loi[2]}
+    for champ in calc["champs"]:
+        assert isclose(champ["valeur"], attendu[champ["cle"]], abs_tol=1e-9), champ["cle"]
+
+
+def test_proba_01_s01_quiz():
+    q = _etape("probabilites", "proba-01/s01", "quiz")["questions"]
+    assert q[0]["options"][q[0]["reponse"]] == str(len({(a, b) for a in "PF" for b in "PF"}))
+    assert q[1]["options"][q[1]["reponse"]] == "{1, 2, 3}"
+    assert q[2]["options"][q[2]["reponse"]] == f"{(1 - 0.4) / 5:.2f}".replace(".", ",")
+    couples = [(i, j) for i in range(1, 7) for j in range(1, 7)]
+    assert Fraction(sum(1 for i, j in couples if i + j == 12), 36) == Fraction(1, 36) and q[3]["options"][q[3]["reponse"]] == "1/36"
+
+
+def test_math_01_s01_calcul():
+    calc = _etape("mathematiques", "math-01/s01", "calcul")
+    x = [_nombre(v) for v in calc["donnees"]["lignes"][0][1:]]
+    attendu = {"somme": sum(x), "carres": sum(v * v for v in x), "lineaire": sum(2 * v - 1 for v in x),
+               "gauss": sum(range(1, 101))}
+    for champ in calc["champs"]:
+        assert isclose(champ["valeur"], attendu[champ["cle"]], abs_tol=1e-9), champ["cle"]
+
+
+def test_math_01_s01_quiz():
+    q = _etape("mathematiques", "math-01/s01", "quiz")["questions"]
+    f = Fraction(12, 18)
+    assert q[0]["options"][q[0]["reponse"]] == f"{f.numerator}/{f.denominator}"
+    assert q[1]["options"][q[1]["reponse"]] == f"{240 / 5 * 8:.0f} €"
+    assert 10 ** 3 * Fraction(1, 10 ** 5) == Fraction(1, 100) and q[2]["options"][q[2]["reponse"]] == "10⁻²"
+    assert q[3]["options"][q[3]["reponse"]] == str(sum(2 * i + 1 for i in range(1, 5)))
+
+
+def test_excel_2_02_s01_calcul():
+    calc = _etape("excel", "xl-2-02/s01", "calcul")
+    cellules = calc["donnees"]["lignes"][0][1:]
+    nombres = [_nombre(x) for x in cellules if x != "(vide)"]  # MOYENNE ignores blank cells
+    attendu = {"somme": sum(nombres), "moyenne": sum(nombres) / len(nombres), "min": min(nombres), "max": max(nombres)}
+    for champ in calc["champs"]:
+        assert isclose(champ["valeur"], attendu[champ["cle"]], abs_tol=1e-9), champ["cle"]
+    assert "13\\,700 / 6 \\approx 2\\,283{,}33" in calc["solution"] and isclose(13700 / 6, 2283.33, abs_tol=0.005)
+
+
+def test_excel_2_02_s01_quiz():
+    q = _etape("excel", "xl-2-02/s01", "quiz")["questions"]
+    assert q[0]["options"][q[0]["reponse"]] == str(7 + 11 + 6)
+    assert q[1]["options"][q[1]["reponse"]] == str((10 + 20 + 30) // 3)
+    d = [450, 120, 380, 95, 210]
+    assert q[2]["options"][q[2]["reponse"]] == str(max(d) - min(d))
+    assert q[3]["options"][q[3]["reponse"]] == "<code>=SOMME(B2:B9)</code>"
