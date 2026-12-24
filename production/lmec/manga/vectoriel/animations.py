@@ -2622,3 +2622,7 @@ ANIMATIONS.update({f.__name__: f for f in (nuage_points, covariance_rectangles, 
 from exploration import EXPLORATION  # noqa: E402  (nettoyer un tableau, comparer deux groupes à x égal : fichier à part)
 
 ANIMATIONS.update(EXPLORATION)
+
+from analyse import ANALYSE  # noqa: E402  (Taylor, intégrales, changements de variables, jacobien : fichier à part)
+
+ANIMATIONS.update(ANALYSE)
