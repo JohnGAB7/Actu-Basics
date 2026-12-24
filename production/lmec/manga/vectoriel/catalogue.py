@@ -627,8 +627,25 @@ def integrale_double(d: dict) -> int:
         raise PageInvalide("vecto integrale_double : « evenement » (LaTeX) requis")
     return 3
 
+
+def ordre(d: dict) -> int:
+    """Minimum et maximum de n variables indépendantes de même loi (« uniforme » sur [a, b] ou « exponentielle » de
+    paramètre lambda), 2 ≤ n ≤ 10 : la fonction de répartition F, puis celle du maximum F^n (décalée vers la droite),
+    puis celle du minimum 1 − (1 − F)^n (décalée vers la gauche), avec leurs espérances. Étapes : F ; max ; min."""
+    _exiger(d, "loi", "n")
+    if d["loi"] not in ("uniforme", "exponentielle"):
+        raise PageInvalide("vecto ordre : loi uniforme ou exponentielle")
+    n = d["n"]
+    if not isinstance(n, int) or isinstance(n, bool) or not 2 <= n <= 10:
+        raise PageInvalide("vecto ordre : n entier entre 2 et 10")
+    d2 = {k: v for k, v in d.items() if k != "n"}
+    d2["intervalle"] = [d.get("a", 0), d.get("b", 1)] if d["loi"] == "uniforme" else [0, "inf"]
+    d2["esperance"] = False
+    densite_aire(d2)
+    return 3
+
 ANIMATIONS = {f.__name__: f for f in (axe_tronque, double_echelle, surface, puissances_10, somme, ecarts_moyenne,
                                       fraction_grille, histogramme, evenements, deux_des, frequence,
                                       arbre_choix, cases_choix, venn, anniversaires, tableau_croise, arbre_proba, loi_discrete,
                                       binomiale_arbre, loi_comptage, densite_aire, loi_jointe,
-                                      somme_iid, esperance_totale, repartition, fgm, integrale_double)}
+                                      somme_iid, esperance_totale, repartition, fgm, integrale_double, ordre)}

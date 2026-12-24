@@ -1,0 +1,423 @@
+# Parcours probabilités, vidéo 17 (DEC-082, DEC-084) : « Minimum, maximum et statistiques d'ordre ».
+# Écrite le 24/12/2026 par le fil « Produire la suite du Parcours probabilités », réservée sur l'issue #88. Validée
+# d'office une fois bien produite (DEC-101). Niveau 3, vers l'examen P.
+# Compétences : loi du maximum F^n, loi du minimum 1 − (1 − F)^n de variables indépendantes de même loi, densités et
+# espérances (loi uniforme), minimum de lois exponentielles indépendantes (taux qui s'additionnent), statistiques
+# d'ordre X_(k) par la loi binomiale.
+# Prérequis : vidéo 7 (loi binomiale), vidéo 9 (loi exponentielle), vidéo 10 (loi uniforme), vidéo 14 (fonction de
+# répartition), vidéo 16 (indépendance de variables continues).
+# Format étudiant : 3 chapitres, définitions formelles puis explication simple, démonstrations, exemples résolus,
+# erreurs fréquentes, exercices gradués jusqu'au type examen P, synthèse = accroche (DEC-067), résumé, question au
+# public, appel à l'action au tutoiement, salutations et « À suivre » (DEC-057).
+# Montants fictifs. Actu-Basics Assurance / Insurance : entreprise fictive, annoncée comme telle.
+# Images : toutes déjà dans la banque (DEC-055) : plan animé bureau-matin ; décors bureau-assurance,
+# salle-de-classe, bibliotheque ; objets chronometre, dossiers-sinistres, calculatrice. Sons : bureau, salle-de-classe.
+# Animation vectorielle : ordre (nouvelle), deux fois.
+id: 2026-12-manga-proba-17-minimum-maximum-statistiques-ordre
+type_fiche: manga
+langues: [fr, en]
+competence:
+  fr: "Trouver la loi du minimum, du maximum et d'une statistique d'ordre de variables indépendantes de même loi"
+  en: "Find the distribution of the minimum, the maximum and an order statistic of independent identically distributed variables"
+validation:
+  statut: brouillon
+
+editions:
+  fr:
+    titre: "Minimum, maximum et statistiques d'ordre | Parcours probabilités 17"
+    miniature: "LA 1re PANNE ?"
+    description: >-
+      Dix-septième épisode du Parcours probabilités, du niveau bac jusqu'aux examens d'actuariat. Chez Actu-Basics
+      Assurance, trois appareils assurés ont des durées de vie indépendantes, exponentielles de moyenne 6 ans :
+      combien de temps attendre en moyenne la première panne, et quelle est la probabilité qu'elle arrive dès la
+      première année ? Tu apprends la loi du maximum F^n, la loi du minimum 1 − (1 − F)^n, animées sur la courbe de
+      F, le minimum de lois exponentielles, puis les statistiques d'ordre avec la loi binomiale. Actu-Basics
+      Assurance est une entreprise fictive. Définitions formelles, démonstrations, erreurs fréquentes et exercices
+      corrigés jusqu'au type examen P. J'ai construit ce cours pour qu'un élève de terminale puisse aller, marche
+      après marche, jusqu'à l'examen P des actuaires.
+    hashtags: ["#probabilites", "#statistiquesdordre", "#actuariat", "#loiexponentielle", "#examenP"]
+  en:
+    titre: "Minimum, maximum and order statistics | Probability path 17"
+    miniature: "THE 1st FAILURE?"
+    description: >-
+      Seventeenth episode of the Probability path, from high school to actuarial exams. At Actu-Basics Insurance,
+      three insured devices have independent lifetimes, exponential with mean 6 years: how long should we wait on
+      average for the first failure, and what is the probability that it happens within the first year? You learn the
+      distribution of the maximum F^n, the distribution of the minimum 1 − (1 − F)^n, animated on the curve of F, the
+      minimum of exponential distributions, then order statistics with the binomial distribution. Actu-Basics
+      Insurance is a fictional company. Formal definitions, proofs, common mistakes and solved exercises up to Exam P
+      level. I built this course so that a high school student can climb, step by step, all the way to the actuarial
+      Exam P.
+    hashtags: ["#probability", "#orderstatistics", "#actuarial", "#exponential", "#SOAExamP"]
+
+pages:
+  # ------------------------------------------------------------------ ouverture
+  - type: scene
+    decor_video: bureau-matin
+    ambiance: bureau
+    bruitages: [{nom: jingle, a: [-1, 0.0], volume: 2.5}]
+    pause_debut: 3.0
+    opacite_decor: 0.65
+    profondeur: 30
+    objets: [{nom: chronometre, x: 900, y: 700, hauteur: 150, anim: trace, a: [1, 0.2]}, {nom: calculatrice, x: 1110, y: 700, hauteur: 130, anim: trace, a: [1, 0.5]}]
+    persos: [{nom: john-reflechi, x: 330, hauteur: 560}, {nom: marvette-presente, x: 1600, hauteur: 560, a: [1, 0.0]}]
+    bulles:
+      - {texte: {fr: "Laquelle lâchera en premier ?", en: "Which one fails first?"}, x: 1280, y: 230, largeur: 440, a: [2, 0.2], queue: [0.8, 1.2]}
+    cartouche: {texte: {fr: "Trois appareils assurés, durées de vie indépendantes, exponentielles de moyenne 6 ans. Durée moyenne avant la première panne ? Probabilité d'une panne dès la première année ?", en: "Three insured devices, independent lifetimes, exponential with mean 6 years. Mean time before the first failure? Probability of a failure within the first year?"}, a: [3, 0.3]}
+    voix:
+      fr: ["Bonjour et bienvenue dans le Parcours probabilités d'Actu-Basics ! Voici la dix-septième vidéo du parcours, sur le minimum, le maximum et les statistiques d'ordre.",
+           "Chez Actu-Basics Assurance, une entreprise fictive, John assure trois appareils d'une même usine. Leurs durées de vie sont indépendantes et suivent chacune la loi exponentielle de moyenne six ans.",
+           "Marvette s'inquiète de la première panne, celle qui déclenchera la première indemnisation. C'est le minimum des trois durées de vie.",
+           "À la fin de cette vidéo, tu sauras résoudre cette question d'examen. Combien de temps faut-il attendre en moyenne avant la première panne ? Et quelle est la probabilité qu'une panne survienne dès la première année ?"]
+      en: ["Hello and welcome to the Actu-Basics Probability path! This is the seventeenth video of the path, about the minimum, the maximum and order statistics.",
+           "At Actu-Basics Insurance, a fictional company, John insures three devices from the same factory. Their lifetimes are independent and each follows the exponential distribution with mean six years.",
+           "Marvette worries about the first failure, the one that will trigger the first payment. It is the minimum of the three lifetimes.",
+           "By the end of this video, you will solve this exam question. How long should we wait on average before the first failure? And what is the probability that a failure occurs within the first year?"]
+
+  - type: scene
+    decor: bibliotheque
+    opacite_decor: 0.35
+    persos: [{nom: cubo-face, x: 960, hauteur: 520}]
+    bulles: [{texte: {fr: "Prérequis : vidéos 7, 9, 10, 14 et 16 !", en: "Prerequisite: videos 7, 9, 10, 14 and 16!"}, x: 960, y: 230, largeur: 700, a: [0, 0.2]}]
+    voix:
+      fr: ["Pour suivre cet épisode, tu as besoin de la loi binomiale de la vidéo sept, des lois exponentielle et uniforme des vidéos neuf et dix, de la fonction de répartition de la vidéo quatorze et de l'indépendance de la vidéo seize."]
+      en: ["To follow this episode, you need the binomial distribution of video seven, the exponential and uniform distributions of videos nine and ten, the distribution function of video fourteen and independence from video sixteen."]
+
+  - type: scene
+    titre: {fr: "AU PROGRAMME", en: "WHAT YOU WILL LEARN"}
+    x_liste: 880
+    liste:
+      - {texte: {fr: "Le maximum", en: "The maximum"}, a: [1, 0.0]}
+      - {texte: {fr: "Le minimum", en: "The minimum"}, a: [2, 0.0]}
+      - {texte: {fr: "Les statistiques d'ordre", en: "Order statistics"}, a: [3, 0.0]}
+    persos: [{nom: cubo-tableau, x: 370, hauteur: 340}]
+    voix:
+      fr: ["Voici les trois chapitres de cet épisode.",
+           "Un, le maximum de plusieurs variables indépendantes, la plus grande valeur.",
+           "Deux, le minimum, la plus petite valeur, et le cas des lois exponentielles.",
+           "Trois, les statistiques d'ordre, quand on range toutes les valeurs de la plus petite à la plus grande."]
+      en: ["Here are the three chapters of this episode.",
+           "One, the maximum of several independent variables, the largest value.",
+           "Two, the minimum, the smallest value, and the case of exponential distributions.",
+           "Three, order statistics, when we sort all the values from the smallest to the largest."]
+
+  # ------------------------------------------------------------------ chapitre 1 · maximum
+  - type: scene
+    titre: {fr: "CHAPITRE 1", en: "CHAPTER 1"}
+    sous_titre: {fr: "le maximum", en: "the maximum"}
+    decor: salle-de-classe
+    decor_trace: true
+    ambiance: salle-de-classe
+    profondeur: 24
+    objets: [{nom: chronometre, x: 1000, y: 690, hauteur: 150, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: john-prof-presente, x: 330, hauteur: 560}, {nom: lina-reflechie, x: 1600, hauteur: 540, a: [1, 0.0]}]
+    bulles: [{texte: {fr: "Le plus lent des trois ?", en: "The slowest of the three?"}, x: 1280, y: 240, largeur: 420, a: [1, 0.2]}]
+    voix:
+      fr: ["Chapitre un. À la fin de ce chapitre, tu sauras trouver la loi du maximum de variables indépendantes. En classe, John chronomètre trois élèves qui terminent un exercice, chacun en un temps aléatoire.",
+           "Lina veut savoir quand toute la classe aura fini. C'est le temps du plus lent, le maximum des trois temps. L'idée clé tient en une phrase. Le maximum est au plus x exactement quand tous les temps sont au plus x."]
+      en: ["Chapter one. By the end of this chapter, you will be able to find the distribution of the maximum of independent variables. In class, John times three students finishing an exercise, each in a random time.",
+           "Lina wants to know when the whole class will be done. It is the time of the slowest one, the maximum of the three times. The key idea fits in one sentence. The maximum is at most x exactly when all the times are at most x."]
+
+  - type: definition
+    style: tableau
+    perso_parle: false
+    titre: {fr: "THÉORÈME", en: "THEOREM"}
+    sous_titre: {fr: "loi du maximum", en: "distribution of the maximum"}
+    hypotheses:
+      fr: "Soient X1, …, Xn indépendantes de même fonction de répartition F, et M leur maximum. M est au plus x si et seulement si chaque Xi est au plus x. Par indépendance, la probabilité est le produit. Si les Xi ont une densité f, on dérive :"
+      en: "Let X1, …, Xn be independent with the same distribution function F, and M their maximum. M is at most x if and only if every Xi is at most x. By independence, the probability is the product. If the Xi have a density f, differentiate:"
+    formule: 'F_M(x)=P(X_1\leq x)\cdots P(X_n\leq x)=F(x)^n\qquad f_M(x)=n\,F(x)^{n-1}f(x)'
+    lecture: {fr: "Le maximum est petit seulement si tous sont petits", en: "The maximum is small only if all of them are small"}
+    voix:
+      fr: ["Théorème. Soient X un à X n des variables indépendantes de même fonction de répartition F, et M leur maximum. M est inférieur ou égal à x si et seulement si chacune des variables est inférieure ou égale à x. Par indépendance, la probabilité de cette intersection est le produit des probabilités. Donc la fonction de répartition du maximum est F de x puissance n.",
+           "Si les variables ont une densité f, on dérive avec la règle d'une puissance, et la densité du maximum vaut n fois F de x puissance n moins un, fois f de x. En clair, le maximum est petit seulement si toutes les variables sont petites, ce qui est rare. Sa loi est poussée vers la droite."]
+      en: ["Theorem. Let X one to X n be independent variables with the same distribution function F, and M their maximum. M is less than or equal to x if and only if each of the variables is less than or equal to x. By independence, the probability of this intersection is the product of the probabilities. So the distribution function of the maximum is F of x to the power n.",
+           "If the variables have a density f, we differentiate with the power rule, and the density of the maximum is n times F of x to the power n minus one, times f of x. Put simply, the maximum is small only if all the variables are small, which is rare. Its distribution is pushed to the right."]
+
+  - type: calcul
+    titre: {fr: "EXEMPLE 1.1", en: "EXAMPLE 1.1"}
+    sous_titre: {fr: "trois délais uniformes sur 10 jours", en: "three uniform delays over 10 days"}
+    taille: 50
+    lignes:
+      - {tex: {fr: 'F(x)=\dfrac{x}{10}\ \text{sur }[0\,;10]\qquad P(M\leq 8)=\left(\dfrac{8}{10}\right)^3=0{,}512', en: 'F(x)=\dfrac{x}{10}\ \text{on }[0,10]\qquad P(M\leq 8)=\left(\dfrac{8}{10}\right)^3=0.512'}, a: [0, 0.5]}
+      - {tex: {fr: 'f_M(x)=3\left(\dfrac{x}{10}\right)^2\dfrac{1}{10}=\dfrac{3x^2}{1000}', en: 'f_M(x)=3\left(\dfrac{x}{10}\right)^2\dfrac{1}{10}=\dfrac{3x^2}{1000}'}, a: [1, 0.3]}
+    resultat: {tex: {fr: 'E(M)=\int_0^{10}x\,\dfrac{3x^2}{1000}\,dx=\dfrac{3}{1000}\times\dfrac{10^4}{4}=7{,}5\ \text{jours}', en: 'E(M)=\int_0^{10}x\,\dfrac{3x^2}{1000}\,dx=\dfrac{3}{1000}\times\dfrac{10^4}{4}=7.5\ \text{days}'}, a: [2, 0.3]}
+    voix:
+      fr: ["Exemple résolu. Chez Actu-Basics Assurance, entreprise fictive, trois clients déclarent un sinistre dans un délai uniforme sur zéro à dix jours, indépendamment. Le dossier commun est complet au maximum M des trois délais. F de x vaut x sur dix, donc la probabilité que tout soit déclaré en huit jours vaut zéro virgule huit au cube, soit zéro virgule cinq cent douze.",
+           "La densité du maximum vaut trois fois x sur dix au carré, fois un dixième, soit trois x carré sur mille, entre zéro et dix.",
+           "L'espérance vaut l'intégrale de x fois trois x carré sur mille, trois millièmes fois dix puissance quatre sur quatre, soit sept virgule cinq jours. Un seul délai vaut cinq jours en moyenne, mais le plus lent des trois en vaut sept virgule cinq."]
+      en: ["Worked example. At Actu-Basics Insurance, a fictional company, three clients report a claim within a delay that is uniform on zero to ten days, independently. The joint file is complete at the maximum M of the three delays. F of x is x over ten, so the probability that everything is reported within eight days is zero point eight cubed, that is zero point five one two.",
+           "The density of the maximum is three times x over ten squared, times one tenth, that is three x squared over one thousand, between zero and ten.",
+           "The mean is the integral of x times three x squared over one thousand, three thousandths times ten to the fourth over four, that is seven point five days. A single delay is five days on average, but the slowest of the three is seven point five."]
+
+  - type: exercice
+    sous_titre: {fr: "exercice 1.1 · application", en: "exercise 1.1 · direct application"}
+    pause: 8
+    enonce:
+      fr: "X1, X2, X3, X4 indépendantes, uniformes sur [0 ; 1].\nProbabilité que le maximum dépasse 0,9 ?"
+      en: "X1, X2, X3, X4 independent, uniform on [0, 1].\nProbability that the maximum exceeds 0.9?"
+    taille: 54
+    lignes:
+      - {tex: {fr: 'P(M\leq 0{,}9)=0{,}9^4=0{,}6561', en: 'P(M\leq 0.9)=0.9^4=0.6561'}, a: [1, 0.5]}
+    resultat: {tex: {fr: 'P(M>0{,}9)=1-0{,}6561=0{,}3439', en: 'P(M>0.9)=1-0.6561=0.3439'}}
+    voix:
+      fr: ["À toi ! Quatre variables indépendantes suivent la loi uniforme sur zéro un. Quelle est la probabilité que leur maximum dépasse zéro virgule neuf ? Mets la vidéo sur pause.",
+           "On passe par le complémentaire. Le maximum est au plus zéro virgule neuf quand les quatre le sont, avec la probabilité zéro virgule neuf puissance quatre, soit zéro virgule six cinq six un.",
+           "La probabilité cherchée vaut un moins zéro virgule six cinq six un, soit zéro virgule trois quatre trois neuf. Une chance sur trois qu'au moins une valeur dépasse zéro virgule neuf."]
+      en: ["Your turn! Four independent variables follow the uniform distribution on zero one. What is the probability that their maximum exceeds zero point nine? Pause the video.",
+           "We use the complement. The maximum is at most zero point nine when all four are, with probability zero point nine to the power four, that is zero point six five six one.",
+           "The probability we want is one minus zero point six five six one, that is zero point three four three nine. One chance in three that at least one value exceeds zero point nine."]
+
+  # ------------------------------------------------------------------ chapitre 2 · minimum
+  - type: scene
+    titre: {fr: "CHAPITRE 2", en: "CHAPTER 2"}
+    sous_titre: {fr: "le minimum", en: "the minimum"}
+    decor: bureau-assurance
+    decor_trace: true
+    ambiance: bureau
+    profondeur: 24
+    objets: [{nom: dossiers-sinistres, x: 1000, y: 690, hauteur: 160, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: andrea-presente, x: 330, hauteur: 560}, {nom: marvette-reflechie, x: 1600, hauteur: 560, a: [1, 0.0]}]
+    bulles: [{texte: {fr: "Et le plus rapide ?", en: "And the fastest?"}, x: 1280, y: 240, largeur: 380, a: [1, 0.2]}]
+    voix:
+      fr: ["Chapitre deux. À la fin de ce chapitre, tu sauras trouver la loi du minimum, en particulier pour des lois exponentielles. Au bureau, Andrea s'intéresse au premier dossier déclaré, le minimum des délais.",
+           "Marvette retourne l'idée du chapitre un. Le minimum dépasse x exactement quand toutes les variables dépassent x. On travaille donc avec les queues, un moins F."]
+      en: ["Chapter two. By the end of this chapter, you will be able to find the distribution of the minimum, in particular for exponential distributions. At the office, Andrea is interested in the first file reported, the minimum of the delays.",
+           "Marvette turns the idea of chapter one around. The minimum exceeds x exactly when all the variables exceed x. So we work with the tails, one minus F."]
+
+  - type: definition
+    style: tableau
+    perso_parle: false
+    titre: {fr: "THÉORÈME", en: "THEOREM"}
+    sous_titre: {fr: "loi du minimum", en: "distribution of the minimum"}
+    hypotheses:
+      fr: "Soit m le minimum de X1, …, Xn indépendantes de fonction de répartition F. m dépasse x si et seulement si chaque Xi dépasse x, d'où P(m > x) = (1 − F(x))^n. Pour des lois exponentielles indépendantes de paramètres lambda_1, …, lambda_n, le minimum suit la loi exponentielle de paramètre lambda_1 + … + lambda_n."
+      en: "Let m be the minimum of X1, …, Xn independent with distribution function F. m exceeds x if and only if every Xi exceeds x, so P(m > x) = (1 − F(x))^n. For independent exponential distributions with parameters lambda_1, …, lambda_n, the minimum follows the exponential distribution with parameter lambda_1 + … + lambda_n."
+    formule: 'F_m(x)=1-\left(1-F(x)\right)^n\qquad P(m>x)=e^{-\lambda_1x}\cdots e^{-\lambda_nx}=e^{-(\lambda_1+\cdots+\lambda_n)x}'
+    lecture: {fr: "Pour le minimum, on multiplie les queues", en: "For the minimum, multiply the tails"}
+    voix:
+      fr: ["Théorème. Soit m le minimum de X un à X n, indépendantes de fonction de répartition F. Le minimum dépasse x si et seulement si chaque variable dépasse x. Par indépendance, la probabilité que le minimum dépasse x vaut un moins F de x, puissance n, et la fonction de répartition du minimum vaut un moins cette quantité.",
+           "Cas très utile à l'examen. Si les variables sont exponentielles et indépendantes, de paramètres lambda un à lambda n, chaque queue vaut e puissance moins lambda i x. Le produit des queues vaut e puissance moins la somme des lambda, fois x. Le minimum suit donc la loi exponentielle de paramètre égal à la somme des paramètres. Les taux s'additionnent."]
+      en: ["Theorem. Let m be the minimum of X one to X n, independent with distribution function F. The minimum exceeds x if and only if every variable exceeds x. By independence, the probability that the minimum exceeds x is one minus F of x, to the power n, and the distribution function of the minimum is one minus this quantity.",
+           "A very useful case for the exam. If the variables are exponential and independent, with parameters lambda one to lambda n, each tail is e to the minus lambda i x. The product of the tails is e to the minus the sum of the lambdas, times x. So the minimum follows the exponential distribution with parameter equal to the sum of the parameters. The rates add up."]
+
+  - type: vecto
+    titre: {fr: "EXEMPLE 2.1", en: "EXAMPLE 2.1"}
+    sous_titre: {fr: "maximum et minimum de trois délais", en: "maximum and minimum of three delays"}
+    animation: ordre
+    donnees: {loi: uniforme, a: 0, b: 10, n: 3}
+    etapes: [[0, 0.2], [1, 0.1], [2, 0.1]]
+    perso: andrea-presente
+    bulle: {fr: "Le min à gauche, le max à droite !", en: "Min to the left, max to the right!"}
+    a_bulle: [2, 0.5]
+    voix:
+      fr: ["Exemple résolu, avec les trois délais uniformes sur zéro dix. En bleu, la fonction de répartition d'un seul délai, la droite x sur dix.",
+           "En rouge, celle du maximum, x sur dix au cube. Elle reste longtemps près de zéro puis monte tard. Son espérance, sept virgule cinq jours, est loin à droite.",
+           "En jaune, celle du minimum, un moins un moins x sur dix, au cube. Elle monte très vite. On peut montrer de la même façon que son espérance vaut deux virgule cinq jours. Pour la loi uniforme sur zéro dix, le minimum et le maximum de trois délais valent en moyenne dix sur quatre et trois fois dix sur quatre."]
+      en: ["Worked example, with the three delays uniform on zero ten. In blue, the distribution function of a single delay, the line x over ten.",
+           "In red, that of the maximum, x over ten cubed. It stays near zero for a long time, then rises late. Its mean, seven point five days, is far to the right.",
+           "In yellow, that of the minimum, one minus one minus x over ten, cubed. It rises very fast. In the same way, we can show that its mean is two point five days. For the uniform distribution on zero ten, the minimum and the maximum of three delays are on average ten over four and three times ten over four."]
+
+  - type: qcm
+    sous_titre: {fr: "exercice 2.1 · piège", en: "exercise 2.1 · trap"}
+    pause: 8
+    enonce:
+      fr: "Deux pannes indépendantes : exponentielles de moyennes 2 ans et 3 ans. Durée moyenne avant la première ?"
+      en: "Two independent failures: exponential with means 2 years and 3 years. Mean time before the first one?"
+    choix:
+      - {fr: "2,5 ans", en: "2.5 years"}
+      - {fr: "2 ans", en: "2 years"}
+      - {fr: "1,2 an", en: "1.2 years"}
+      - {fr: "5 ans", en: "5 years"}
+    bonne: 2
+    barrer: [{choix: 0, a: [1, 0.2]}, {choix: 3, a: [1, 0.5]}, {choix: 1, a: [1, 0.8]}]
+    a_bonne: [2, 0.3]
+    voix:
+      fr: ["À toi ! Deux pannes indépendantes arrivent après des durées exponentielles de moyennes deux ans et trois ans. Quelle est la durée moyenne avant la première panne ? Mets la vidéo sur pause.",
+           "Ce n'est pas deux virgule cinq, la moyenne des moyennes, ni cinq, leur somme. Et ce n'est pas deux ans non plus. Le minimum arrive avant chacune des deux pannes, donc plus tôt que deux ans en moyenne.",
+           "La bonne réponse est C. Les paramètres sont un demi et un tiers. Le minimum est exponentiel de paramètre un demi plus un tiers, cinq sixièmes. Sa moyenne vaut six cinquièmes, un virgule deux an. Ce sont les taux qui s'additionnent, pas les moyennes."]
+      en: ["Your turn! Two independent failures happen after exponential times with means two years and three years. What is the mean time before the first failure? Pause the video.",
+           "It is not two point five, the mean of the means, nor five, their sum. And it is not two years either. The minimum happens before each of the two failures, so earlier than two years on average.",
+           "The right answer is C. The parameters are one half and one third. The minimum is exponential with parameter one half plus one third, five sixths. Its mean is six fifths, one point two years. It is the rates that add up, not the means."]
+
+  - type: erreur
+    titre: {fr: "ERREUR FRÉQUENTE", en: "COMMON MISTAKE"}
+    bulle: {fr: "F_min = F^n ?", en: "F_min = F^n?"}
+    faux: {fr: 'F_{\min}(x)=F(x)^n', en: 'F_{\min}(x)=F(x)^n'}
+    explication: {fr: '\text{F puissance n : c’est la loi du maximum}', en: '\text{F to the n: that is the maximum}'}
+    cartouche: {fr: "Max : tous sous x. Min : tous au-dessus de x.", en: "Max: all below x. Min: all above x."}
+    correction: {fr: 'P(m>x)=(1-F(x))^n\ \Rightarrow\ F_{\min}(x)=1-(1-F(x))^n', en: 'P(m>x)=(1-F(x))^n\ \Rightarrow\ F_{\min}(x)=1-(1-F(x))^n'}
+    voix:
+      fr: ["Erreur fréquente, écrire F puissance n pour le minimum. Le produit des F correspond à l'événement tous les X i sont au plus x, et c'est le maximum qui est au plus x.",
+           "Pour le minimum, il faut l'événement tous les X i dépassent x, et multiplier les queues, un moins F de x, puissance n. Retiens la paire. Pour le maximum, tous en dessous de x. Pour le minimum, tous au-dessus de x."]
+      en: ["A common mistake is writing F to the power n for the minimum. The product of the Fs matches the event all the X i are at most x, and it is the maximum that is at most x.",
+           "For the minimum, we need the event all the X i exceed x, and we multiply the tails, one minus F of x, to the power n. Remember the pair. For the maximum, all below x. For the minimum, all above x."]
+
+  - type: exercice
+    sous_titre: {fr: "exercice 2.2 · application", en: "exercise 2.2 · direct application"}
+    pause: 8
+    enonce:
+      fr: "X1, X2 indépendantes, uniformes sur [0 ; 1].\nProbabilité que le minimum ne dépasse pas 0,5 ?"
+      en: "X1, X2 independent, uniform on [0, 1].\nProbability that the minimum does not exceed 0.5?"
+    taille: 54
+    lignes:
+      - {tex: {fr: 'P(m>0{,}5)=(1-0{,}5)^2=0{,}25', en: 'P(m>0.5)=(1-0.5)^2=0.25'}, a: [1, 0.5]}
+    resultat: {tex: {fr: 'P(m\leq 0{,}5)=1-0{,}25=0{,}75', en: 'P(m\leq 0.5)=1-0.25=0.75'}}
+    voix:
+      fr: ["À toi ! Deux variables indépendantes suivent la loi uniforme sur zéro un. Quelle est la probabilité que leur minimum ne dépasse pas zéro virgule cinq ? Mets la vidéo sur pause.",
+           "Le minimum dépasse zéro virgule cinq quand les deux dépassent zéro virgule cinq, avec la probabilité zéro virgule cinq au carré, zéro virgule vingt-cinq.",
+           "La probabilité cherchée vaut un moins zéro virgule vingt-cinq, soit zéro virgule soixante-quinze. Il suffit qu'une des deux valeurs soit petite."]
+      en: ["Your turn! Two independent variables follow the uniform distribution on zero one. What is the probability that their minimum does not exceed zero point five? Pause the video.",
+           "The minimum exceeds zero point five when both exceed zero point five, with probability zero point five squared, zero point two five.",
+           "The probability we want is one minus zero point two five, that is zero point seven five. It is enough for one of the two values to be small."]
+
+  # ------------------------------------------------------------------ chapitre 3 · statistiques d'ordre
+  - type: scene
+    titre: {fr: "CHAPITRE 3", en: "CHAPTER 3"}
+    sous_titre: {fr: "les statistiques d'ordre", en: "order statistics"}
+    decor: salle-de-classe
+    decor_trace: true
+    ambiance: salle-de-classe
+    profondeur: 24
+    objets: [{nom: calculatrice, x: 1000, y: 700, hauteur: 140, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: john-prof-presente, x: 330, hauteur: 560}, {nom: lina-joie, x: 1600, hauteur: 540, a: [1, 0.0]}]
+    bulles: [{texte: {fr: "Et la valeur du milieu ?", en: "And the middle value?"}, x: 1280, y: 240, largeur: 420, a: [1, 0.2]}]
+    voix:
+      fr: ["Chapitre trois. À la fin de ce chapitre, tu sauras calculer la loi de n'importe quelle valeur classée, la deuxième plus petite, la médiane d'un échantillon, et ainsi de suite. John range les trois temps de ses élèves du plus court au plus long.",
+           "Lina veut la loi du temps du milieu. Le minimum et le maximum sont les deux extrémités. Entre les deux, la loi binomiale de la vidéo sept va tout faire."]
+      en: ["Chapter three. By the end of this chapter, you will be able to compute the distribution of any ranked value, the second smallest, the median of a sample, and so on. John sorts the three times of his students from the shortest to the longest.",
+           "Lina wants the distribution of the middle time. The minimum and the maximum are the two ends. In between, the binomial distribution of video seven will do all the work."]
+
+  - type: definition
+    style: tableau
+    perso_parle: false
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "statistiques d'ordre", en: "order statistics"}
+    hypotheses:
+      fr: "On range X1, …, Xn (indépendantes, de fonction de répartition F) dans l'ordre croissant : X(1), puis X(2), …, jusqu'à X(n). X(1) est le minimum, X(n) le maximum. X(k) est au plus x si et seulement si au moins k des n valeurs sont au plus x. Le nombre de ces valeurs suit la loi binomiale de paramètres n et F(x) :"
+      en: "Sort X1, …, Xn (independent, with distribution function F) in increasing order: X(1), then X(2), …, up to X(n). X(1) is the minimum, X(n) the maximum. X(k) is at most x if and only if at least k of the n values are at most x. The number of these values follows the binomial distribution with parameters n and F(x):"
+    formule: 'P(X_{(k)}\leq x)=\sum_{j=k}^{n}\binom{n}{j}F(x)^j\left(1-F(x)\right)^{n-j}'
+    lecture: {fr: "Compter combien de valeurs tombent sous x", en: "Count how many values fall below x"}
+    voix:
+      fr: ["Définition. On range les variables X un à X n, indépendantes de fonction de répartition F, dans l'ordre croissant. On note X parenthèse un la plus petite, X parenthèse deux la suivante, jusqu'à X parenthèse n, la plus grande. Ce sont les statistiques d'ordre. X parenthèse un est le minimum, X parenthèse n le maximum.",
+           "La k-ième valeur classée est au plus x si et seulement si au moins k des n valeurs sont au plus x. Chaque valeur tombe sous x avec la probabilité F de x, indépendamment des autres. Le nombre de valeurs sous x suit donc la loi binomiale de paramètres n et F de x, et l'on somme ses probabilités de j égale k jusqu'à n."]
+      en: ["Definition. We sort the variables X one to X n, independent with distribution function F, in increasing order. We write X bracket one for the smallest, X bracket two for the next, up to X bracket n, the largest. These are the order statistics. X bracket one is the minimum, X bracket n the maximum.",
+           "The k-th ranked value is at most x if and only if at least k of the n values are at most x. Each value falls below x with probability F of x, independently of the others. So the number of values below x follows the binomial distribution with parameters n and F of x, and we add its probabilities from j equals k up to n."]
+
+  - type: calcul
+    titre: {fr: "EXEMPLE 3.1", en: "EXAMPLE 3.1"}
+    sous_titre: {fr: "le temps du milieu de trois élèves", en: "the middle time of three students"}
+    taille: 50
+    lignes:
+      - {tex: {fr: 'n=3,\ F(0{,}3)=0{,}3\ :\ P(X_{(2)}\leq 0{,}3)=\binom{3}{2}0{,}3^2\times 0{,}7+0{,}3^3', en: 'n=3,\ F(0.3)=0.3:\ P(X_{(2)}\leq 0.3)=\binom{3}{2}0.3^2\times 0.7+0.3^3'}, a: [0, 0.5]}
+      - {tex: {fr: '=0{,}189+0{,}027=0{,}216', en: '=0.189+0.027=0.216'}, a: [1, 0.2]}
+    resultat: {tex: {fr: 'P(X_{(2)}\leq 0{,}5)=3\times 0{,}25\times 0{,}5+0{,}125=0{,}5', en: 'P(X_{(2)}\leq 0.5)=3\times 0.25\times 0.5+0.125=0.5'}, a: [2, 0.2]}
+    voix:
+      fr: ["Exemple résolu. Les temps des trois élèves, en heures, sont uniformes sur zéro un et indépendants. Quelle est la probabilité que le temps du milieu soit au plus zéro virgule trois ? Il faut qu'au moins deux élèves sur trois finissent avant zéro virgule trois, chacun avec la probabilité zéro virgule trois. Exactement deux, trois fois zéro virgule trois au carré fois zéro virgule sept. Ou les trois, zéro virgule trois au cube.",
+           "Cela donne zéro virgule cent quatre-vingt-neuf plus zéro virgule zéro vingt-sept, soit zéro virgule deux cent seize.",
+           "Contrôle de bon sens, en zéro virgule cinq on trouve trois fois zéro virgule vingt-cinq fois zéro virgule cinq, plus zéro virgule cent vingt-cinq, soit exactement un demi. Par symétrie, le temps du milieu a une médiane de zéro virgule cinq. On admet aussi que, pour la loi uniforme sur zéro un, X parenthèse k a pour espérance k sur n plus un."]
+      en: ["Worked example. The times of the three students, in hours, are uniform on zero one and independent. What is the probability that the middle time is at most zero point three? At least two students out of three must finish before zero point three, each with probability zero point three. Exactly two, three times zero point three squared times zero point seven. Or all three, zero point three cubed.",
+           "This gives zero point one eight nine plus zero point zero two seven, that is zero point two one six.",
+           "Sanity check, at zero point five we find three times zero point two five times zero point five, plus zero point one two five, that is exactly one half. By symmetry, the middle time has median zero point five. We also admit that, for the uniform distribution on zero one, X bracket k has mean k over n plus one."]
+
+  - type: exercice
+    sous_titre: {fr: "exercice 3.1 · type examen", en: "exercise 3.1 · exam style"}
+    pause: 8
+    enonce:
+      fr: "4 sinistres indépendants, uniformes sur [0 ; 1] (millions).\nP(le 3e plus petit ne dépasse pas 0,5) ?"
+      en: "4 independent claims, uniform on [0, 1] (millions).\nP(the 3rd smallest does not exceed 0.5)?"
+    taille: 52
+    lignes:
+      - {tex: {fr: 'P(X_{(3)}\leq 0{,}5)=\binom{4}{3}0{,}5^3\times 0{,}5+\binom{4}{4}0{,}5^4=\dfrac{4}{16}+\dfrac{1}{16}', en: 'P(X_{(3)}\leq 0.5)=\binom{4}{3}0.5^3\times 0.5+\binom{4}{4}0.5^4=\dfrac{4}{16}+\dfrac{1}{16}'}, a: [1, 0.5]}
+    resultat: {tex: {fr: 'P(X_{(3)}\leq 0{,}5)=\dfrac{5}{16}=0{,}3125', en: 'P(X_{(3)}\leq 0.5)=\dfrac{5}{16}=0.3125'}}
+    voix:
+      fr: ["Exercice de type examen. Chez Actu-Basics Assurance, entreprise fictive, quatre sinistres indépendants ont des montants uniformes sur zéro un, en millions d'euros. Quelle est la probabilité que le troisième plus petit montant ne dépasse pas zéro virgule cinq ? Mets la vidéo sur pause.",
+           "Il faut qu'au moins trois des quatre montants soient au plus zéro virgule cinq, chacun avec la probabilité un demi. Exactement trois, quatre fois un demi puissance quatre, quatre seizièmes. Les quatre, un seizième.",
+           "Au total, cinq seizièmes, soit zéro virgule trois un deux cinq. Pas besoin de densité, la loi binomiale suffit."]
+      en: ["Exam-style exercise. At Actu-Basics Insurance, a fictional company, four independent claims have amounts uniform on zero one, in millions. What is the probability that the third smallest amount does not exceed zero point five? Pause the video.",
+           "At least three of the four amounts must be at most zero point five, each with probability one half. Exactly three, four times one half to the power four, four sixteenths. All four, one sixteenth.",
+           "In total, five sixteenths, that is zero point three one two five. No density needed, the binomial distribution is enough."]
+
+  # ------------------------------------------------------------------ synthèse (question d'ouverture)
+  - type: exercice
+    sous_titre: {fr: "synthèse · type examen", en: "review · exam style"}
+    pause: 8
+    enonce:
+      fr: "3 durées indépendantes, exponentielles, moyenne 6 ans.\n(a) Moyenne avant la 1re panne ? (b) P(panne en 1re année) ?"
+      en: "3 independent lifetimes, exponential, mean 6 years.\n(a) Mean time to the 1st failure? (b) P(failure in year 1)?"
+    taille: 52
+    lignes:
+      - {tex: {fr: '(a)\ \lambda=\dfrac{1}{6},\ m\sim\mathcal{E}\left(3\times\dfrac{1}{6}\right)=\mathcal{E}(0{,}5)\ \Rightarrow\ E(m)=\dfrac{1}{0{,}5}=2\ \text{ans}', en: '(a)\ \lambda=\dfrac{1}{6},\ m\sim\mathrm{Exp}\left(3\times\dfrac{1}{6}\right)=\mathrm{Exp}(0.5)\ \Rightarrow\ E(m)=\dfrac{1}{0.5}=2\ \text{years}'}, a: [1, 0.5]}
+    resultat: {tex: {fr: '(b)\ P(m\leq 1)=1-e^{-0{,}5}\approx 0{,}3935', en: '(b)\ P(m\leq 1)=1-e^{-0.5}\approx 0.3935'}}
+    voix:
+      fr: ["Exercice de synthèse, c'est la question du début. Trois appareils ont des durées de vie indépendantes, exponentielles de moyenne six ans. Calcule la durée moyenne avant la première panne, puis la probabilité qu'une panne survienne dès la première année. Mets la vidéo sur pause.",
+           "Chaque durée a pour paramètre un sixième. La première panne est le minimum, exponentiel de paramètre trois fois un sixième, soit zéro virgule cinq. Sa moyenne vaut un sur zéro virgule cinq, deux ans, trois fois moins qu'un seul appareil.",
+           "La probabilité d'une panne dès la première année vaut un moins e puissance moins zéro virgule cinq, environ zéro virgule trois neuf trois cinq. Marvette doit prévoir une indemnisation la première année dans près de quatre cas sur dix. John a sa réponse."]
+      en: ["Review exercise, this is the question from the start. Three devices have independent lifetimes, exponential with mean six years. Compute the mean time before the first failure, then the probability that a failure occurs within the first year. Pause the video.",
+           "Each lifetime has parameter one sixth. The first failure is the minimum, exponential with parameter three times one sixth, that is zero point five. Its mean is one over zero point five, two years, three times less than for a single device.",
+           "The probability of a failure within the first year is one minus e to the minus zero point five, about zero point three nine three five. Marvette must plan a payment in the first year in almost four cases out of ten. John has his answer."]
+
+  - type: vecto
+    titre: {fr: "SYNTHÈSE", en: "REVIEW"}
+    sous_titre: {fr: "première et dernière panne", en: "first and last failure"}
+    animation: ordre
+    donnees: {loi: exponentielle, lambda: 0.16666666667, n: 3}
+    etapes: [[0, 0.2], [1, 0.1], [1, 0.6]]
+    perso: john-presente
+    bulle: {fr: "2 ans, puis 11 ans !", en: "2 years, then 11 years!"}
+    a_bulle: [1, 0.7]
+    voix:
+      fr: ["Voici les trois appareils. En bleu, la loi d'une durée de vie, de moyenne six ans.",
+           "En rouge, le maximum, la dernière panne, en moyenne onze ans, six fois un plus un demi plus un tiers. En jaune, le minimum, la première panne, en moyenne deux ans seulement. Avec plusieurs appareils, la première panne arrive vite."]
+      en: ["Here are the three devices. In blue, the distribution of one lifetime, with mean six years.",
+           "In red, the maximum, the last failure, on average eleven years, six times one plus one half plus one third. In yellow, the minimum, the first failure, on average only two years. With several devices, the first failure comes quickly."]
+
+  # ------------------------------------------------------------------ clôture
+  - type: scene
+    titre: {fr: "RÉSUMÉ", en: "SUMMARY"}
+    x_liste: 640
+    liste:
+      - {texte: {fr: "Maximum : F(x) puissance n", en: "Maximum: F(x) to the power n"}, a: [0, 0.3]}
+      - {texte: {fr: "Minimum : 1 − (1 − F(x)) puissance n", en: "Minimum: 1 − (1 − F(x)) to the power n"}, a: [0, 0.8]}
+      - {texte: {fr: "Exponentielles : les taux s'additionnent", en: "Exponentials: the rates add up"}, a: [1, 0.2]}
+      - {texte: {fr: "X(k) : au moins k valeurs sous x", en: "X(k): at least k values below x"}, a: [2, 0.1]}
+    persos: [{nom: marvette-joie, x: 330, hauteur: 540}]
+    voix:
+      fr: ["Résumons. Pour des variables indépendantes de même loi, le maximum a pour fonction de répartition F puissance n, car tous doivent être sous x. Le minimum a pour queue un moins F, puissance n, car tous doivent être au-dessus de x.",
+           "Le minimum de lois exponentielles indépendantes est exponentiel, de paramètre égal à la somme des paramètres. Ce sont les taux qui s'additionnent, pas les moyennes.",
+           "Pour la k-ième valeur classée, on compte combien de valeurs tombent sous x, avec la loi binomiale de paramètres n et F de x, et l'on exige au moins k."]
+      en: ["Let us sum up. For independent identically distributed variables, the maximum has distribution function F to the power n, because all must be below x. The minimum has tail one minus F, to the power n, because all must be above x.",
+           "The minimum of independent exponential distributions is exponential, with parameter equal to the sum of the parameters. It is the rates that add up, not the means.",
+           "For the k-th ranked value, we count how many values fall below x, with the binomial distribution with parameters n and F of x, and we require at least k."]
+
+  - type: retenir
+    bruitages: [{nom: jingle, a: [2, 1.0, 0.4], volume: 2.5}]
+    pause_fin: 3.0
+    formule: 'F_{\max}=F^n\qquad F_{\min}=1-(1-F)^n\qquad \min\ \text{d’exponentielles}:\ \lambda_1+\cdots+\lambda_n'
+    phrase:
+      fr: "Max : tous sous x. Min : tous au-dessus de x. Rang k : au moins k sous x."
+      en: "Max: all below x. Min: all above x. Rank k: at least k below x."
+    bulle: {fr: "Ta réponse en commentaire !", en: "Your answer in the comments!"}
+    suite: {fr: "Vidéo 18 : Variance conditionnelle et mélanges de lois", en: "Video 18: Conditional variance and mixtures"}
+    voix:
+      fr: ["À retenir, la loi du maximum est F puissance n, celle du minimum un moins un moins F puissance n, et pour des exponentielles indépendantes, les taux s'additionnent.",
+           "Et toi, voici ta question. Avec cinq appareils au lieu de trois, toujours de moyenne six ans, quelle serait la durée moyenne avant la première panne ? Dis-le en commentaire ! Si cet épisode t'a aidé, clique sur j'aime, partage la vidéo et abonne-toi pour suivre le parcours probabilités.",
+           "Merci d'avoir suivi cet épisode, et bravo d'être allé jusqu'au bout ! Dans la prochaine vidéo, on découvrira la variance conditionnelle et les mélanges de lois, au cœur de la tarification. Merci de m'avoir suivi, et à très bientôt !"]
+      en: ["Key takeaway, the distribution of the maximum is F to the power n, that of the minimum one minus one minus F to the power n, and for independent exponentials, the rates add up.",
+           "Now here is your question. With five devices instead of three, still with mean six years, what would the mean time before the first failure be? Tell us in the comments! If this episode helped you, like the video, share it and subscribe to follow the probability path.",
+           "Thanks for watching this episode, and well done for making it to the end! In the next video, we will discover conditional variance and mixtures, at the heart of insurance pricing. Thank you for watching, and see you very soon!"]
+
+verifier:
+  - {expression: "0.8**3", attendu: 0.512, tolerance: 0.0000001, libelle: "Ex. 1.1 : P(M <= 8)"}
+  - {expression: "3 / 1000 * 10**4 / 4", attendu: 7.5, tolerance: 0.0000001, libelle: "Ex. 1.1 : E(M)"}
+  - {expression: "1 - 0.9**4", attendu: 0.3439, tolerance: 0.0000001, libelle: "Exercice 1.1"}
+  - {expression: "10 / 4", attendu: 2.5, tolerance: 0.0000001, libelle: "Ex. 2.1 : E(min)"}
+  - {expression: "1 / (1/2 + 1/3)", attendu: 1.2, tolerance: 0.0000001, libelle: "Exercice 2.1 (QCM)"}
+  - {expression: "1 - 0.5**2", attendu: 0.75, tolerance: 0.0000001, libelle: "Exercice 2.2"}
+  - {expression: "3 * 0.3**2 * 0.7 + 0.3**3", attendu: 0.216, tolerance: 0.0000001, libelle: "Ex. 3.1"}
+  - {expression: "3 * 0.25 * 0.5 + 0.125", attendu: 0.5, tolerance: 0.0000001, libelle: "Ex. 3.1 : contrôle"}
+  - {expression: "comb(4, 3) * 0.5**4 + 0.5**4", attendu: 0.3125, tolerance: 0.0000001, libelle: "Exercice 3.1"}
+  - {expression: "1 / (3 / 6)", attendu: 2, tolerance: 0.0000001, libelle: "Synthèse a"}
+  - {expression: "1 - exp(-0.5)", attendu: 0.3935, tolerance: 0.00005, libelle: "Synthèse b"}
+  - {expression: "6 * (1 + 1/2 + 1/3)", attendu: 11, tolerance: 0.0000001, libelle: "Synthèse : E(max)"}
+  - {expression: "6 / 5", attendu: 1.2, tolerance: 0.0000001, libelle: "Question au public"}

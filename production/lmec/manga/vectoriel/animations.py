@@ -2494,8 +2494,72 @@ def integrale_double(o, d):
     return [e_support, e_region, e_bande]
 
 
+# ---------------------------------------------------------------- minimum et maximum
+def ordre(o, d):
+    mn, lg = o.mn, o.lg
+    x0, y0, x1, y1 = o.zone
+    f, F, (lo, hi), esp = _densite(d)
+    n = int(d["n"])
+    if d["loi"] == "uniforme":
+        a, b = lo, hi
+        xmin, xmax = a, b
+        e_max, e_min = a + (b - a) * n / (n + 1), a + (b - a) / (n + 1)
+    else:
+        lam = float(d["lambda"])
+        xmin, xmax = 0.0, 3.2 * sum(1 / k for k in range(1, n + 1)) / lam
+        e_max, e_min = sum(1 / k for k in range(1, n + 1)) / lam, 1 / (n * lam)
+    gx0, gx1 = x0 + 140, x1 - 520
+    gy0, gy1 = y0 + 80, y1 - 170
+    X = lambda x: gx0 + (x - xmin) / (xmax - xmin) * (gx1 - gx0)
+    Y = lambda v: gy1 - v * (gy1 - gy0)
+    axes = mn.VGroup(mn.Line(o.px(gx0, gy1), o.px(gx1 + 30, gy1), color=ENCRE, stroke_width=TRAIT),
+                     mn.Line(o.px(gx0, gy1), o.px(gx0, gy0 - 30), color=ENCRE, stroke_width=TRAIT),
+                     mn.DashedLine(o.px(gx0, Y(1)), o.px(gx1, Y(1)), color=GRIS, stroke_width=3))
+    grad = mn.VGroup(o.formule("1", taille=30).move_to(o.px(gx0 - 30, Y(1))),
+                     o.formule("0", taille=30).move_to(o.px(gx0 - 30, gy1)))
+    pas = pas_joli(xmax - xmin, 5)
+    t = math.ceil(xmin / pas - 1e-9) * pas
+    while t <= xmax + 1e-9:
+        grad.add(mn.Line(o.px(X(t), gy1), o.px(X(t), gy1 + 12), color=ENCRE, stroke_width=4))
+        grad.add(o.formule(_nbm(round(t, 6), lg), taille=28).move_to(o.px(X(t), gy1 + 36)))
+        t += pas
+    xs = [xmin + (xmax - xmin) * i / 240 for i in range(241)]
+    courbe = lambda g, c: mn.VMobject(color=c, stroke_width=TRAIT).set_points_smoothly([o.px(X(x), Y(g(x))) for x in xs])
+    cF = courbe(F, BLEU)
+    cmax = courbe(lambda x: F(x) ** n, ALERTE)
+    cmin = courbe(lambda x: 1 - (1 - F(x)) ** n, OR)
+    lx = gx1 + 70
+    carte_F = o.carte(o.formule(r"F(x)", taille=40, couleur=BLEU), marge=10)
+    carte_max = o.carte(o.formule(rf"F_{{\max}}(x)=F(x)^{{{n}}}", taille=40, couleur=ALERTE), marge=10)
+    carte_min = o.carte(o.formule(rf"F_{{\min}}(x)=1-(1-F(x))^{{{n}}}", taille=40, couleur="#B07A10"), marge=10)
+    e1 = o.formule(rf"E(\max)\approx {_nbm(round(e_max, 3), lg)}" if abs(round(e_max, 3) - e_max) > 1e-9 else
+                   rf"E(\max)={_nbm(round(e_max, 3), lg)}", taille=36, couleur=ALERTE)
+    e2 = o.formule(rf"E(\min)\approx {_nbm(round(e_min, 3), lg)}" if abs(round(e_min, 3) - e_min) > 1e-9 else
+                   rf"E(\min)={_nbm(round(e_min, 3), lg)}", taille=36, couleur="#B07A10")
+    carte_F.next_to(o.px(lx, gy0 + 20), mn.RIGHT, buff=0)
+    carte_max.next_to(o.px(lx, gy0 + 140), mn.RIGHT, buff=0)
+    e1.next_to(carte_max, mn.DOWN, buff=o.lg_px(14)).align_to(carte_max, mn.LEFT)
+    carte_min.next_to(o.px(lx, gy0 + 330), mn.RIGHT, buff=0)
+    e2.next_to(carte_min, mn.DOWN, buff=o.lg_px(14)).align_to(carte_min, mn.LEFT)
+    for m in (carte_F, carte_max, e1, carte_min, e2):
+        o.dans_zone(m)
+    vmax = mn.DashedLine(o.px(X(e_max), gy1), o.px(X(e_max), gy0), color=ALERTE, stroke_width=4)
+    vmin = mn.DashedLine(o.px(X(e_min), gy1), o.px(X(e_min), gy0), color=OR, stroke_width=4)
+
+    def e_F():
+        return o.Suite([[mn.Create(axes), mn.FadeIn(grad)], [mn.Create(cF), mn.FadeIn(carte_F)]])
+
+    def e_max():
+        return o.Suite([[mn.TransformFromCopy(cF, cmax)], [mn.FadeIn(carte_max)], [mn.Create(vmax), mn.FadeIn(e1)]])
+
+    def e_min():
+        return o.Suite([[mn.TransformFromCopy(cF, cmin)], [mn.FadeIn(carte_min)], [mn.Create(vmin), mn.FadeIn(e2)]])
+
+    return [e_F, e_max, e_min]
+
+
 ANIMATIONS = {f.__name__: f for f in (axe_tronque, double_echelle, surface, puissances_10, somme, ecarts_moyenne,
                                       fraction_grille, histogramme, evenements, deux_des, frequence,
                                       arbre_choix, cases_choix, venn, anniversaires,
                                       tableau_croise, arbre_proba, loi_discrete, binomiale_arbre, loi_comptage, densite_aire,
-                                      loi_jointe, somme_iid, esperance_totale, repartition, fgm, integrale_double)}
+                                      loi_jointe, somme_iid, esperance_totale, repartition, fgm, integrale_double, ordre)}
