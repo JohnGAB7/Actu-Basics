@@ -1,0 +1,833 @@
+# Parcours statistique, vidéo 12 (DEC-053, DEC-054) : « Outils de calcul 2 : droites, puissances, exponentielle et logarithme ».
+# Réservée sur l'issue #88 le 24/12/2026 (fil « Produire la vidéo Outils de calcul 2 »).
+# Compétences : M0.03 (repère), M1.02 (équations et droites), M1.03 (puissances et racines), M1.04 (exponentielle et
+# logarithme), M1.05 (factorielle et suites géométriques).
+# Prérequis : vidéo 4 (fractions, règle de trois, puissances de 10, symbole somme).
+# Notations reprises par les vidéos 13 et 14 : y = a x + b, a = pente, b = ordonnée à l'origine ; ln = logarithme népérien,
+# log₁₀ toujours écrit avec sa base. Exemples neufs (DEC-054) : prix d'une course à moto, message transmis, épargne.
+# Images : banque existante (décors gare-routiere, kiosque-journaux, bureau-executif, salle-de-classe ; objets moto-taxi,
+# smartphone, tirelire). Clip d'ouverture demandé à JG (DEC-070) : `decor_video` remplacera `decor_trace` à sa réception.
+# Actu-Basics Assurance / Insurance : entreprise fictive, annoncée comme telle.
+id: 2026-12-manga-stat-12-outils-calcul-2
+type_fiche: manga
+langues: [fr, en]
+competence:
+  fr: "Lire un repère, trouver l'équation d'une droite, calculer avec les puissances, les racines, les suites géométriques et la factorielle, résoudre une équation avec l'exponentielle et le logarithme"
+  en: "Read a coordinate system, find the equation of a line, compute with powers, roots, geometric sequences and factorials, solve an equation with exponentials and logarithms"
+validation:
+  statut: brouillon
+
+editions:
+  fr:
+    titre: "Droites, puissances, exponentielle et logarithme : cours et exercices corrigés | Parcours statistique 12"
+    miniature: "LE LOGARITHME, ENFIN CLAIR"
+    description: >-
+      Douzième épisode du Parcours statistique, du niveau bac jusqu'aux examens d'actuariat. Les outils de calcul dont tu
+      auras besoin pour la corrélation, la régression et les probabilités : lire un repère, trouver l'équation d'une droite
+      (pente et ordonnée à l'origine), calculer avec les puissances et les racines, utiliser une suite géométrique et sa
+      somme, compter des ordres avec la factorielle, puis comprendre le nombre e, l'exponentielle, le logarithme et
+      l'échelle logarithmique. Définitions formelles, démonstrations, exemples résolus pas à pas, graphiques animés, erreurs
+      fréquentes et exercices corrigés jusqu'au type examen. Actu-Basics Assurance est une entreprise fictive.
+    hashtags: ["#maths", "#logarithme", "#exponentielle", "#bac", "#manga"]
+  en:
+    titre: "Lines, powers, exponentials and logarithms: lesson and solved exercises | Statistics path 12"
+    miniature: "LOGARITHMS, FINALLY CLEAR"
+    description: >-
+      Twelfth episode of the Statistics path, from high school to actuarial exams. The math tools you will need for
+      correlation, regression and probability: read a coordinate system, find the equation of a line (slope and intercept),
+      compute with powers and roots, use a geometric sequence and its sum, count orderings with the factorial, then
+      understand the number e, exponentials, logarithms and the logarithmic scale. Formal definitions, proofs, worked
+      examples step by step, animated charts, common mistakes and solved exercises up to exam level. Actu-Basics Insurance
+      is a fictional company.
+    hashtags: ["#math", "#logarithm", "#exponential", "#highschool", "#manga"]
+
+pages:
+  # ------------------------------------------------------------------ ouverture
+  - type: scene
+    decor: gare-routiere
+    decor_trace: true
+    ambiance: rue-matin
+    bruitages: [{nom: jingle, a: [-1, 0.0], volume: 2.5}]
+    pause_debut: 3.0
+    opacite_decor: 0.65
+    profondeur: 30
+    objets: [{nom: moto-taxi, x: 960, y: 640, hauteur: 380, anim: trace, a: [0, 0.4]}]
+    persos: [{nom: lina-reflechie, x: 330, hauteur: 540}, {nom: cubo-face, x: 1600, hauteur: 420, a: [1, 0.0]}]
+    bulles:
+      - {texte: {fr: "Et pour 10 km ?", en: "And for 10 km?"}, x: 660, y: 200, largeur: 420, a: [1, 0.2], queue: [0.2, 1.2]}
+    cartouche: {texte: {fr: "2 km : 500 F   ·   6 km : 1 100 F   ·   10 km : ?", en: "2 km: 500 F   ·   6 km: 1,100 F   ·   10 km: ?"}, a: [0, 0.6]}
+    voix:
+      fr: ["Bonjour et bienvenue dans le parcours statistique d'Actu-Basics ! Aujourd'hui, Lina prend un moto-taxi. Pour deux kilomètres, elle a payé cinq cents francs. Pour six kilomètres, mille cent francs.",
+           "Combien coûtera une course de dix kilomètres ? Lina veut faire une règle de trois. Elle va se tromper de huit cents francs, et tu vas comprendre pourquoi.",
+           "Dans cet épisode, on prépare tes outils de calcul. À la fin, tu sauras résoudre une question d'examen complète. Une entreprise gagne vingt pour cent de clients par an, son concurrent en gagne toujours le même nombre. En quelle année le dépasse-t-elle ?"]
+      en: ["Hello and welcome to the Actu-Basics statistics path! Today, Lina takes a motorcycle taxi. For two kilometres, she paid five hundred francs. For six kilometres, eleven hundred francs.",
+           "How much will a ten-kilometre ride cost? Lina wants to use a simple proportion. She will be wrong by eight hundred francs, and you will understand why.",
+           "In this episode, we get your math tools ready. By the end, you will solve a full exam question. A company gains twenty percent more customers each year, while its competitor always gains the same number. In which year does it overtake the competitor?"]
+
+  - type: scene
+    decor: salle-de-classe
+    opacite_decor: 0.35
+    persos: [{nom: cubo-face, x: 960, hauteur: 520, parle: true}]
+    bulles: [{texte: {fr: "Prérequis : la vidéo 4, Outils de calcul 1 !", en: "Prerequisite: video 4, Math tools 1!"}, x: 960, y: 230, largeur: 620, a: [0, 0.2]}]
+    voix:
+      fr: ["Ceci est le douzième épisode du parcours statistique. Tu as seulement besoin de la vidéo quatre, avec les fractions, la règle de trois, les puissances de dix et le symbole somme. Ces outils serviront dès la prochaine vidéo, sur la corrélation."]
+      en: ["This is the twelfth episode of the statistics path. You only need video four, with fractions, proportions, powers of ten and the summation symbol. These tools will be useful from the very next video, on correlation."]
+
+  - type: scene
+    titre: {fr: "AU PROGRAMME", en: "WHAT YOU WILL LEARN"}
+    x_liste: 760
+    liste:
+      - {texte: {fr: "Repère et droites", en: "Coordinates and lines"}, a: [1, 0.0]}
+      - {texte: {fr: "Puissances, suites et factorielle", en: "Powers, sequences and factorials"}, a: [2, 0.0]}
+      - {texte: {fr: "Exponentielle et logarithme", en: "Exponentials and logarithms"}, a: [3, 0.0]}
+    persos: [{nom: cubo-tableau, x: 370, hauteur: 340}]
+    voix:
+      fr: ["Voici les trois chapitres de cet épisode.",
+           "Un, lire un repère et trouver l'équation d'une droite.",
+           "Deux, calculer avec les puissances, les racines, les suites géométriques et la factorielle.",
+           "Trois, comprendre l'exponentielle et le logarithme, et s'en servir pour résoudre une équation."]
+      en: ["Here are the three chapters of this episode.",
+           "One, read a coordinate system and find the equation of a line.",
+           "Two, compute with powers, roots, geometric sequences and factorials.",
+           "Three, understand exponentials and logarithms, and use them to solve an equation."]
+
+  # ------------------------------------------------------------------ chapitre 1 · repère et droites (M0.03, M1.02)
+  - type: scene
+    titre: {fr: "CHAPITRE 1", en: "CHAPTER 1"}
+    sous_titre: {fr: "repère et droites", en: "coordinates and lines"}
+    decor: gare-routiere
+    decor_trace: true
+    ambiance: rue-matin
+    profondeur: 24
+    objets: [{nom: moto-taxi, x: 1330, y: 620, hauteur: 340, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: lina-neutre, x: 330, hauteur: 520}]
+    bulles: [{texte: {fr: "Un prix, une distance : un point !", en: "A price, a distance: a point!"}, x: 760, y: 370, largeur: 420, a: [1, 0.2], queue: [0.12, 1.15]}]
+    voix:
+      fr: ["Chapitre un. À la fin de ce chapitre, tu sauras trouver l'équation d'une droite à partir de deux points, et t'en servir pour prévoir.",
+           "Chaque course de Lina associe deux nombres, une distance et un prix. Deux nombres, c'est un point sur un graphique. Et des points alignés, c'est une droite."]
+      en: ["Chapter one. By the end of this chapter, you will know how to find the equation of a line from two points, and use it to predict.",
+           "Each of Lina's rides links two numbers, a distance and a price. Two numbers make a point on a chart. And points in a row make a line."]
+
+  - type: definition
+    style: tableau
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "repère et coordonnées", en: "coordinate system"}
+    hypotheses:
+      fr: "Repère : deux axes gradués qui se coupent en O, l'origine.\nTout point M est repéré par deux nombres, dans l'ordre :\nson abscisse x, lue sur l'axe horizontal,\nson ordonnée y, lue sur l'axe vertical."
+      en: "Two graduated axes crossing at a point O, the origin.\nEvery point M is located by two numbers, in this order:\nits x-coordinate, read on the horizontal axis,\nits y-coordinate, read on the vertical axis."
+    formule: {fr: 'M\,(x\,;\,y)\qquad O\,(0\,;\,0)', en: 'M\,(x,\,y)\qquad O\,(0,\,0)'}
+    lecture: {fr: "D'abord vers la droite, ensuite vers le haut", en: "First across, then up"}
+    voix:
+      fr: ["Définition. Un repère, ce sont deux axes gradués qui se coupent en un point, l'origine. Chaque point du plan est repéré par deux nombres, toujours dans le même ordre. D'abord son abscisse, notée x, lue sur l'axe horizontal. Ensuite son ordonnée, notée y, lue sur l'axe vertical.",
+           "On écrit le point M, de coordonnées x et y. Pour le placer, on avance de x vers la droite, puis on monte de y. Si un nombre est négatif, on va dans l'autre sens."]
+      en: ["Definition. A coordinate system is made of two graduated axes that cross at a point, the origin. Every point of the plane is located by two numbers, always in the same order. First its horizontal coordinate, called x. Then its vertical coordinate, called y.",
+           "We write the point M, with coordinates x and y. To place it, we move x to the right, then y up. If a number is negative, we go the other way."]
+
+  - type: definition
+    style: tableau
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "équation d'une droite", en: "equation of a line"}
+    hypotheses:
+      fr: "Une droite non verticale est l'ensemble des points\nM (x ; y) tels que y = a x + b, avec a et b fixés.\na est la pente : ce que gagne y quand x augmente de 1.\nb est l'ordonnée à l'origine : la valeur de y quand x = 0."
+      en: "A non-vertical line is the set of points M (x, y)\nsuch that y = a x + b, with a and b fixed.\na is the slope: what y gains when x increases by 1.\nb is the intercept: the value of y when x = 0."
+    formule: 'y=a\,x+b\qquad\qquad a=\dfrac{y_2-y_1}{x_2-x_1}'
+    lecture: {fr: "Pente : variation de y divisée par variation de x", en: "Slope: change in y divided by change in x"}
+    voix:
+      fr: ["Définition. Une droite qui n'est pas verticale est l'ensemble des points qui vérifient une équation de la forme y égale a fois x, plus b. Le nombre a s'appelle la pente. C'est ce que gagne y quand x augmente de un. Le nombre b s'appelle l'ordonnée à l'origine. C'est la valeur de y quand x vaut zéro.",
+           "Avec deux points de la droite, la pente est la variation de y divisée par la variation de x. Pour la moto, a sera le prix d'un kilomètre de plus, et b le prix à payer avant même de rouler."]
+      en: ["Definition. A line that is not vertical is the set of points that satisfy an equation of the form y equals a times x, plus b. The number a is called the slope. It is what y gains when x increases by one. The number b is called the intercept. It is the value of y when x is zero.",
+           "With two points of the line, the slope is the change in y divided by the change in x. For the motorcycle, a will be the price of one more kilometre, and b the price to pay before even moving."]
+
+  - type: calcul
+    titre: {fr: "DÉMONSTRATION", en: "PROOF"}
+    sous_titre: {fr: "d'où vient la formule de la pente", en: "where the slope formula comes from"}
+    lignes:
+      - {largeur: 900, tex: 'y_1=a\,x_1+b\qquad y_2=a\,x_2+b', a: [0, 0.4]}
+      - {largeur: 900, tex: 'y_2-y_1=(a\,x_2+b)-(a\,x_1+b)', a: [1, 0.1]}
+      - {largeur: 900, tex: 'y_2-y_1=a\,x_2-a\,x_1=a\,(x_2-x_1)', a: [2, 0.1]}
+    resultat: {tex: 'a=\dfrac{y_2-y_1}{x_2-x_1}', a: [3, 0.3]}
+    voix:
+      fr: ["D'où vient cette formule ? Prenons deux points de la même droite. Chacun vérifie l'équation. Pour le premier, y un égale a fois x un, plus b. Pour le second, y deux égale a fois x deux, plus b.",
+           "On soustrait la première égalité de la seconde. Le nombre b apparaît deux fois, une fois avec plus, une fois avec moins.",
+           "Il disparaît donc. Il reste a fois x deux, moins a fois x un, et on met a en facteur.",
+           "Les deux points ont des abscisses différentes, on peut donc diviser par x deux moins x un. On trouve la pente."]
+      en: ["Where does this formula come from? Take two points of the same line. Each one satisfies the equation. For the first, y one equals a times x one, plus b. For the second, y two equals a times x two, plus b.",
+           "We subtract the first equality from the second. The number b appears twice, once with a plus, once with a minus.",
+           "So it vanishes. What remains is a times x two, minus a times x one, and we factor out a.",
+           "The two points have different horizontal coordinates, so we can divide by x two minus x one. We get the slope."]
+
+  - type: vecto
+    titre: {fr: "EXEMPLE 1.1", en: "EXAMPLE 1.1"}
+    sous_titre: {fr: "le prix d'une course à moto", en: "the price of a motorcycle ride"}
+    animation: droite_repere
+    pleine: true
+    donnees:
+      points: [[2, 500], [6, 1100]]
+      x: {min: 0, max: 10, pas: 2}
+      y: {min: 0, max: 1800, pas: 300}
+      nom_x: {fr: "distance (km)", en: "distance (km)"}
+      nom_y: {fr: "prix (F CFA)", en: "price (CFA F)"}
+    etapes: [[0, 0.1], [1, 0.0], [2, 0.0], [3, 0.0]]
+    voix:
+      fr: ["Exemple résolu. On place la première course. On avance de deux kilomètres vers la droite, puis on monte jusqu'à cinq cents francs. C'est le point A.",
+           "La seconde course donne le point B, six kilomètres et mille cent francs. On suppose que le tarif suit une droite. Par deux points, il n'en passe qu'une seule.",
+           "La pente, maintenant. De A à B, la distance augmente de quatre kilomètres, et le prix de six cents francs. Six cents divisé par quatre donne cent cinquante. Chaque kilomètre de plus coûte cent cinquante francs.",
+           "La droite coupe l'axe vertical à deux cents. C'est l'ordonnée à l'origine, le prix de la prise en charge. L'équation est y égale cent cinquante x, plus deux cents."]
+      en: ["Worked example. We place the first ride. We move two kilometres to the right, then up to five hundred francs. This is point A.",
+           "The second ride gives point B, six kilometres and eleven hundred francs. We assume the fare follows a line. Through two points, there is only one.",
+           "Now the slope. From A to B, the distance increases by four kilometres, and the price by six hundred francs. Six hundred divided by four gives one hundred and fifty. Each extra kilometre costs one hundred and fifty francs.",
+           "The line crosses the vertical axis at two hundred. This is the intercept, the pick-up charge. The equation is y equals one hundred and fifty x, plus two hundred."]
+
+  - type: calcul
+    titre: {fr: "EXEMPLE 1.2", en: "EXAMPLE 1.2"}
+    sous_titre: {fr: "calculer b, puis prévoir", en: "compute b, then predict"}
+    lignes:
+      - {largeur: 900, tex: {fr: 'b=y_1-a\,x_1=500-150\times 2', en: 'b=y_1-a\,x_1=500-150\times 2'}, a: [0, 0.4]}
+      - {largeur: 900, tex: 'b=500-300=200', a: [1, 0.1]}
+      - {largeur: 900, tex: {fr: 'x=10\ :\ y=150\times 10+200', en: 'x=10:\ y=150\times 10+200'}, a: [2, 0.2]}
+    resultat: {tex: {fr: 'y=1\,700\ \text{F}', en: 'y=1{,}700\ \text{F}'}, a: [3, 0.1]}
+    voix:
+      fr: ["On peut trouver b sans dessin. Dans l'équation, on isole b. Il vaut y un, moins a fois x un. Avec le point A, cela fait cinq cents, moins cent cinquante fois deux.",
+           "Cent cinquante fois deux égale trois cents. Cinq cents moins trois cents donne deux cents. C'est bien ce qu'on lisait sur le graphique.",
+           "Pour dix kilomètres, on remplace x par dix. Cent cinquante fois dix donne mille cinq cents, et on ajoute deux cents.",
+           "La course de dix kilomètres coûtera mille sept cents francs."]
+      en: ["We can find b without a drawing. In the equation, we isolate b. It equals y one, minus a times x one. With point A, this gives five hundred, minus one hundred and fifty times two.",
+           "One hundred and fifty times two equals three hundred. Five hundred minus three hundred gives two hundred. This is exactly what we read on the chart.",
+           "For ten kilometres, we replace x with ten. One hundred and fifty times ten gives fifteen hundred, and we add two hundred.",
+           "The ten-kilometre ride will cost seventeen hundred francs."]
+
+  - type: erreur
+    titre: {fr: "ERREUR FRÉQUENTE", en: "COMMON MISTAKE"}
+    bulle: {fr: "Règle de trois !", en: "Just a proportion!"}
+    faux: {fr: '10\times\dfrac{500}{2}=2\,500\ \text{F}', en: '10\times\dfrac{500}{2}=2{,}500\ \text{F}'}
+    explication: {fr: 'b=200\neq 0\ \text{: pas proportionnel}', en: 'b=200\neq 0\text{: not proportional}'}
+    cartouche: {fr: "Règle de trois : seulement si la droite passe par l'origine.", en: "Proportions: only if the line passes through the origin."}
+    correction: {fr: '150\times 10+200=1\,700\ \text{F}', en: '150\times 10+200=1{,}700\ \text{F}'}
+    voix:
+      fr: ["Erreur fréquente, faire une règle de trois. Lina divise cinq cents francs par deux kilomètres, et multiplie par dix. Elle trouve deux mille cinq cents francs, huit cents francs de trop.",
+           "Son calcul compte cinq fois la prise en charge, alors qu'on ne la paie qu'une fois. La règle de trois ne marche que si b vaut zéro, donc si la droite passe par l'origine."]
+      en: ["A common mistake is using a simple proportion. Lina divides five hundred francs by two kilometres, and multiplies by ten. She finds twenty-five hundred francs, eight hundred francs too much.",
+           "Her computation counts the pick-up charge five times, but it is paid only once. A proportion only works if b is zero, that is, if the line passes through the origin."]
+
+  - type: vecto
+    titre: {fr: "LIRE UNE PENTE", en: "READING A SLOPE"}
+    sous_titre: {fr: "positive, nulle ou négative", en: "positive, zero or negative"}
+    animation: droites_pentes
+    pleine: true
+    donnees:
+      b: 1
+      pentes: [2, 0, -1]
+      x: {min: -3, max: 3, pas: 1}
+      y: {min: -3, max: 5, pas: 1}
+    etapes: [[0, 0.0], [1, 0.0], [2, 0.0]]
+    voix:
+      fr: ["Que dit le signe de la pente ? Gardons la même ordonnée à l'origine, un, et faisons tourner la droite. Avec une pente de deux, un pas vers la droite fait monter de deux. La droite monte.",
+           "Avec une pente nulle, un pas vers la droite ne change rien. La droite est horizontale. La valeur de y ne dépend pas de x.",
+           "Avec une pente de moins un, un pas vers la droite fait descendre de un. La droite descend. Retiens cela pour la corrélation, où l'on parlera de lien positif ou négatif."]
+      en: ["What does the sign of the slope tell us? Let us keep the same intercept, one, and rotate the line. With a slope of two, one step to the right goes up by two. The line goes up.",
+           "With a slope of zero, one step to the right changes nothing. The line is horizontal. The value of y does not depend on x.",
+           "With a slope of minus one, one step to the right goes down by one. The line goes down. Remember this for correlation, where we will speak of a positive or a negative link."]
+
+  - type: exercice
+    sous_titre: {fr: "exercice 1.1 · application", en: "exercise 1.1 · direct application"}
+    pause: 7
+    enonce:
+      fr: "Une droite passe par A (1 ; 7) et B (4 ; 1).\nTrouve sa pente a, son nombre b, son équation."
+      en: "A line passes through A (1, 7) and B (4, 1).\nFind its slope a, its intercept b, its equation."
+    lignes:
+      - {largeur: 760, tex: 'a=\dfrac{1-7}{4-1}=\dfrac{-6}{3}=-2', a: [1, 0.2]}
+      - {largeur: 760, tex: 'b=7-(-2)\times 1=7+2=9', a: [2, 0.2]}
+    resultat: {tex: 'y=-2\,x+9'}
+    voix:
+      fr: ["À toi ! Une droite passe par le point A, de coordonnées un et sept, et par le point B, de coordonnées quatre et un. Trouve sa pente, son ordonnée à l'origine et son équation. Mets la vidéo sur pause.",
+           "La pente est un moins sept, divisé par quatre moins un. Moins six divisé par trois donne moins deux. La droite descend.",
+           "L'ordonnée à l'origine est sept, moins moins deux fois un. Moins moins deux, c'est plus deux. On trouve neuf.",
+           "L'équation est y égale moins deux x, plus neuf. On vérifie avec B. Moins deux fois quatre donne moins huit, plus neuf, égale un. C'est juste."]
+      en: ["Your turn! A line passes through point A, with coordinates one and seven, and through point B, with coordinates four and one. Find its slope, its intercept and its equation. Pause the video.",
+           "The slope is one minus seven, divided by four minus one. Minus six divided by three gives minus two. The line goes down.",
+           "The intercept is seven, minus minus two times one. Minus minus two is plus two. We find nine.",
+           "The equation is y equals minus two x, plus nine. Let us check with B. Minus two times four gives minus eight, plus nine, equals one. That is correct."]
+
+  - type: exercice
+    sous_titre: {fr: "exercice 1.2 · type examen", en: "exercise 1.2 · exam style"}
+    pause: 8
+    enonce:
+      fr: "Une citerne se vide en suivant une droite :\n900 litres après 2 heures, 600 litres après 5 heures.\n(a) Équation du volume ? (b) Quand sera-t-elle vide ?"
+      en: "A water tank empties along a line:\n900 litres after 2 hours, 600 litres after 5 hours.\n(a) Equation of the volume? (b) When will it be empty?"
+    lignes:
+      - {largeur: 820, tex: 'a=\dfrac{600-900}{5-2}=\dfrac{-300}{3}=-100', a: [1, 0.2]}
+      - {largeur: 820, tex: {fr: 'b=900+100\times 2=1\,100', en: 'b=900+100\times 2=1{,}100'}, a: [2, 0.2]}
+      - {largeur: 820, tex: {fr: '-100\,x+1\,100=0\ \Leftrightarrow\ 100\,x=1\,100', en: '-100\,x+1{,}100=0\ \Leftrightarrow\ 100\,x=1{,}100'}, a: [3, 0.2]}
+    resultat: {tex: {fr: 'x=11\ \text{heures}', en: 'x=11\ \text{hours}'}}
+    voix:
+      fr: ["Exercice de type examen. Une citerne se vide en suivant une droite. Elle contient neuf cents litres après deux heures, et six cents litres après cinq heures. Trouve l'équation du volume, puis dis quand la citerne sera vide. Mets la vidéo sur pause.",
+           "La pente est six cents moins neuf cents, divisé par cinq moins deux. On trouve moins cent. La citerne perd cent litres par heure.",
+           "L'ordonnée à l'origine est neuf cents, plus cent fois deux, soit mille cent litres. C'est le volume de départ.",
+           "Citerne vide veut dire y égale zéro. On résout moins cent x, plus mille cent, égale zéro. Cent x égale mille cent, donc x égale onze. La citerne est vide au bout de onze heures."]
+      en: ["Exam-style exercise. A water tank empties along a line. It holds nine hundred litres after two hours, and six hundred litres after five hours. Find the equation of the volume, then say when the tank will be empty. Pause the video.",
+           "The slope is six hundred minus nine hundred, divided by five minus two. We find minus one hundred. The tank loses one hundred litres per hour.",
+           "The intercept is nine hundred, plus one hundred times two, which is eleven hundred litres. This is the starting volume.",
+           "An empty tank means y equals zero. We solve minus one hundred x, plus eleven hundred, equals zero. One hundred x equals eleven hundred, so x equals eleven. The tank is empty after eleven hours."]
+
+  # ------------------------------------------------------------------ chapitre 2 · puissances, suites, factorielle (M1.03, M1.05)
+  - type: scene
+    titre: {fr: "CHAPITRE 2", en: "CHAPTER 2"}
+    sous_titre: {fr: "puissances, suites et factorielle", en: "powers, sequences and factorials"}
+    decor: kiosque-journaux
+    decor_trace: true
+    ambiance: rue-matin
+    profondeur: 24
+    objets: [{nom: smartphone, x: 1330, y: 600, hauteur: 320, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: lina-surprise, x: 330, hauteur: 520}]
+    bulles: [{texte: {fr: "Un message, puis 3, puis 9…", en: "One message, then 3, then 9…"}, x: 760, y: 370, largeur: 420, a: [1, 0.2], queue: [0.12, 1.15]}]
+    voix:
+      fr: ["Chapitre deux. À la fin de ce chapitre, tu sauras calculer avec les puissances et les racines, et reconnaître une croissance géométrique.",
+           "Lina envoie un message à trois amis. Chacun le transmet à trois autres, et ainsi de suite. On n'ajoute plus toujours le même nombre, on multiplie toujours par le même nombre."]
+      en: ["Chapter two. By the end of this chapter, you will know how to compute with powers and roots, and recognise geometric growth.",
+           "Lina sends a message to three friends. Each one forwards it to three others, and so on. We no longer add the same number each time, we multiply by the same number each time."]
+
+  - type: definition
+    style: tableau
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "puissance d'un nombre", en: "power of a number"}
+    hypotheses:
+      fr: "Soit a un nombre et n un entier, n au moins égal à 1.\na puissance n est le produit de n facteurs égaux à a.\nPour a non nul, on pose de plus :"
+      en: "Let a be a number and n a whole number, n at least 1.\na to the power n is the product of n factors equal to a.\nFor a not zero, we also set:"
+    formule: {fr: 'a^n=a\times a\times\cdots\times a\qquad a^0=1\qquad a^{-n}=\dfrac{1}{a^n}', en: 'a^n=a\times a\times\cdots\times a\qquad a^0=1\qquad a^{-n}=\dfrac{1}{a^n}'}
+    lecture: {fr: "L'exposant compte les facteurs", en: "The exponent counts the factors"}
+    voix:
+      fr: ["Définition. Soit un nombre a, et un entier n supérieur ou égal à un. Le nombre a puissance n est le produit de n facteurs égaux à a. Le nombre n s'appelle l'exposant. Pour a différent de zéro, on ajoute deux conventions.",
+           "D'abord, a puissance zéro vaut un. Et a puissance moins n vaut un, divisé par a puissance n. Un exposant négatif ne donne donc pas un nombre négatif, il donne un inverse. Par exemple, deux puissance moins trois égale un huitième."]
+      en: ["Definition. Let a be a number, and n a whole number, at least one. The number a to the power n is the product of n factors equal to a. The number n is called the exponent. For a different from zero, we add two conventions.",
+           "First, a to the power zero is one. And a to the power minus n is one, divided by a to the power n. So a negative exponent does not give a negative number, it gives an inverse. For example, two to the power minus three equals one eighth."]
+
+  - type: calcul
+    titre: {fr: "LES TROIS RÈGLES", en: "THE THREE RULES"}
+    onomatopee: " "
+    sous_titre: {fr: "démontrées en comptant les facteurs", en: "proved by counting factors"}
+    lignes:
+      - {largeur: 1250, tex: '2^3\times 2^4=(2\times 2\times 2)\times(2\times 2\times 2\times 2)=2^7', a: [0, 0.3]}
+      - {largeur: 1250, tex: '\dfrac{2^5}{2^3}=\dfrac{2\times 2\times 2\times 2\times 2}{2\times 2\times 2}=2\times 2=2^2', a: [1, 0.1]}
+      - {largeur: 1250, tex: '(2^3)^2=2^3\times 2^3=2^{3+3}=2^6', a: [2, 0.1]}
+    resultat: {taille: 60, tex: 'a^m a^n=a^{m+n}\qquad\dfrac{a^m}{a^n}=a^{m-n}\qquad(a^m)^n=a^{mn}', a: [3, 0.1]}
+    voix:
+      fr: ["Trois règles suffisent, et on les démontre en comptant les facteurs. Deux puissance trois fois deux puissance quatre, c'est trois facteurs puis quatre facteurs, donc sept. On additionne les exposants.",
+           "Deux puissance cinq divisé par deux puissance trois. Trois facteurs du haut se simplifient avec les trois du bas, il en reste deux. On soustrait les exposants.",
+           "Deux puissance trois, le tout au carré. C'est deux puissance trois fois deux puissance trois, donc deux puissance six. On multiplie les exposants.",
+           "Ces trois règles restent vraies pour tout nombre a non nul, et pour tous les exposants entiers. Et si m égale n, le quotient vaut un, et la règle donne a puissance zéro. Voilà pourquoi a puissance zéro vaut un."]
+      en: ["Three rules are enough, and we prove them by counting factors. Two to the third times two to the fourth means three factors then four factors, so seven. We add the exponents.",
+           "Two to the fifth divided by two to the third. Three factors at the top cancel with the three at the bottom, and two remain. We subtract the exponents.",
+           "Two to the third, all squared. It is two to the third times two to the third, so two to the sixth. We multiply the exponents.",
+           "These three rules remain true for any non-zero number a, and for all whole exponents, even negative ones. And if m equals n, the quotient is one, and the rule gives a to the power zero. This is why a to the power zero is one."]
+
+  - type: definition
+    style: tableau
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "racine carrée et racine n-ième", en: "square root and nth root"}
+    hypotheses:
+      fr: "Soit a un nombre positif ou nul.\nLa racine carrée de a est l'unique nombre positif ou nul dont le carré vaut a.\nLa racine n-ième de a est celui dont la puissance n vaut a."
+      en: "Let a be a number, zero or positive.\nThe square root of a is the only number, zero or positive, whose square is a.\nThe nth root of a is the one whose nth power is a."
+    formule: '\sqrt{a}=a^{1/2}\qquad \sqrt[n]{a}=a^{1/n}\qquad \sqrt{a\,b}=\sqrt{a}\,\sqrt{b}'
+    lecture: {fr: "Une racine est une puissance d'exposant fractionnaire", en: "A root is a power with a fractional exponent"}
+    voix:
+      fr: ["Définition. Soit a un nombre positif ou nul. Sa racine carrée est l'unique nombre positif ou nul dont le carré vaut a. De même, sa racine d'ordre n est celui dont la puissance n vaut a.",
+           "On l'écrit aussi avec un exposant un demi. Pourquoi ? Parce que a puissance un demi, le tout au carré, donne a puissance un demi fois deux, donc a puissance un. C'est bien la définition de la racine. Et la racine d'un produit est le produit des racines."]
+      en: ["Definition. Let a be a number, zero or positive. Its square root is the only number, zero or positive, whose square is a. In the same way, its root of order n is the one whose power n is a.",
+           "We also write it with an exponent of one half. Why? Because a to the one half, all squared, gives a to the power one half times two, so a to the power one. This is exactly the definition of the root. And the root of a product is the product of the roots."]
+
+  - type: calcul
+    titre: {fr: "EXEMPLE 2.1", en: "EXAMPLE 2.1"}
+    sous_titre: {fr: "une hausse de 44 % en deux ans", en: "a 44% rise in two years"}
+    cartouche: {fr: "Un loyer augmente de 44 % en deux ans : quelle hausse par an ?", en: "A rent rises by 44% in two years: what rise per year?"}
+    lignes:
+      - {largeur: 900, tex: {fr: 'q\times q=q^2=1{,}44', en: 'q\times q=q^2=1.44'}, a: [0, 0.5]}
+      - {largeur: 900, tex: {fr: 'q=\sqrt{1{,}44}=1{,}2\qquad (1{,}2^2=1{,}44)', en: 'q=\sqrt{1.44}=1.2\qquad (1.2^2=1.44)'}, a: [1, 0.1]}
+    resultat: {tex: {fr: '+\,20\ \%\ \text{par an}', en: '+\,20\%\ \text{per year}'}, a: [2, 0.1]}
+    voix:
+      fr: ["Exemple résolu. Un loyer augmente de quarante-quatre pour cent en deux ans, avec le même pourcentage chaque année. On cherche ce pourcentage. Chaque année, le loyer est multiplié par un même nombre q. Au bout de deux ans, il est multiplié par q au carré, qui vaut un virgule quarante-quatre.",
+           "On prend la racine carrée. Racine de un virgule quarante-quatre égale un virgule deux, car un virgule deux fois un virgule deux donne un virgule quarante-quatre.",
+           "La hausse est donc de vingt pour cent par an, et non vingt-deux. Diviser quarante-quatre par deux serait faux, car la seconde hausse s'applique à un loyer déjà augmenté."]
+      en: ["Worked example. A rent rises by forty-four percent in two years, with the same percentage each year. We look for this percentage. Each year, the rent is multiplied by the same number q. After two years, it is multiplied by q squared, which is one point four four.",
+           "We take the square root. The square root of one point four four is one point two, because one point two times one point two gives one point four four.",
+           "So the rise is twenty percent per year, not twenty-two. Dividing forty-four by two would be wrong, because the second rise applies to a rent that has already gone up."]
+
+  - type: erreur
+    titre: {fr: "ERREUR FRÉQUENTE", en: "COMMON MISTAKE"}
+    bulle: {fr: "Racine de 9 plus 16 : 7 !", en: "Root of 9 plus 16: 7!"}
+    faux: '\sqrt{9+16}=3+4=7'
+    explication: '7^2=49\neq 25'
+    cartouche: {fr: "Racines et carrés respectent les produits, pas les sommes.", en: "Roots and squares respect products, not sums."}
+    correction: '\sqrt{9+16}=\sqrt{25}=5'
+    voix:
+      fr: ["Erreur fréquente, couper une racine en deux sur une somme. Lina écrit racine de neuf, plus racine de seize, soit trois plus quatre, égale sept.",
+           "Mais sept au carré vaut quarante-neuf, et non vingt-cinq. Les racines respectent les produits, pas les sommes. On additionne d'abord, vingt-cinq, puis on prend la racine, cinq. C'est pour cela que l'écart-type d'une somme n'est pas la somme des écarts-types."]
+      en: ["A common mistake is splitting a root over a sum. Lina writes the root of nine, plus the root of sixteen, that is three plus four, equals seven.",
+           "But seven squared is forty-nine, not twenty-five. Roots respect products, not sums. We add first, twenty-five, then take the root, five. This is why the standard deviation of a sum is not the sum of the standard deviations."]
+
+  - type: exercice
+    sous_titre: {fr: "exercice 2.1 · application", en: "exercise 2.1 · direct application"}
+    pause: 7
+    enonce:
+      fr: "Calcule (a) et simplifie (b), sans calculatrice."
+      en: "Compute (a) and simplify (b), without a calculator."
+    donnees: {fr: '\text{(a)}\ 2^6\times 2^{-2}\qquad\qquad\text{(b)}\ \sqrt{50}', en: '\text{(a)}\ 2^6\times 2^{-2}\qquad\qquad\text{(b)}\ \sqrt{50}'}
+    lignes:
+      - {largeur: 820, tex: '2^6\times 2^{-2}=2^{6-2}=2^4=16', a: [1, 0.2]}
+      - {largeur: 820, tex: '\sqrt{50}=\sqrt{25\times 2}=\sqrt{25}\times\sqrt{2}', a: [2, 0.1]}
+    resultat: {tex: {fr: '5\sqrt{2}\approx 7{,}07', en: '5\sqrt{2}\approx 7.07'}}
+    voix:
+      fr: ["À toi ! Calcule deux puissance six fois deux puissance moins deux, puis simplifie la racine carrée de cinquante. Mets la vidéo sur pause.",
+           "On additionne les exposants. Six plus moins deux donne quatre, et deux puissance quatre vaut seize.",
+           "Cinquante, c'est vingt-cinq fois deux, et vingt-cinq est un carré. La racine de cinquante est donc cinq fois racine de deux, environ sept virgule zéro sept."]
+      en: ["Your turn! Compute two to the sixth times two to the power minus two, then simplify the square root of fifty. Pause the video.",
+           "We add the exponents. Six plus minus two gives four, and two to the fourth is sixteen.",
+           "Fifty is twenty-five times two, and twenty-five is a perfect square. So the root of fifty is five times the root of two, about seven point zero seven."]
+
+  - type: definition
+    style: tableau
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "suite géométrique", en: "geometric sequence"}
+    hypotheses:
+      fr: "Une suite est une liste numérotée de nombres : u0, u1, u2, u3…\nElle est géométrique de raison q si chaque terme est le précédent multiplié par le même nombre q."
+      en: "A sequence is a numbered list of numbers: u0, u1, u2, u3…\nIt is geometric with ratio q if each term is the previous one multiplied by the same number q."
+    formule: 'u_{n+1}=q\,u_n\qquad\Rightarrow\qquad u_n=u_0\,q^n'
+    lecture: {fr: "n multiplications par q, depuis le terme de départ", en: "n multiplications by q, from the starting term"}
+    voix:
+      fr: ["Définition. Une suite est une liste numérotée de nombres, u zéro, u un, u deux, et ainsi de suite. Elle est géométrique, de raison q, si chaque terme est égal au précédent multiplié par le même nombre q.",
+           "Pour aller du terme zéro au terme n, on multiplie n fois par q. Le terme n vaut donc u zéro, multiplié par q puissance n. Une hausse de vingt pour cent par an, c'est une raison de un virgule deux."]
+      en: ["Definition. A sequence is a numbered list of numbers, u zero, u one, u two, and so on. It is geometric, with ratio q, if each term equals the previous one multiplied by the same number q.",
+           "To go from term zero to term n, we multiply n times by q. So term n equals u zero, multiplied by q to the power n. A rise of twenty percent per year is a ratio of one point two."]
+
+  - type: vecto
+    titre: {fr: "EXEMPLE 2.2", en: "EXAMPLE 2.2"}
+    sous_titre: {fr: "ajouter ou multiplier ?", en: "add or multiply?"}
+    animation: croissance
+    pleine: true
+    donnees:
+      lineaire: {u0: 10, r: 10, nom: {fr: "affiche", en: "poster"}}
+      geometrique: {u0: 2, q: 2, nom: {fr: "message", en: "message"}}
+      n: 6
+      y: {min: 0, max: 140, pas: 20}
+      nom_x: {fr: "heures", en: "hours"}
+      nom_y: {fr: "personnes informées", en: "people informed"}
+      indice: {fr: "heure", en: "hour"}
+    etapes: [[0, 0.3], [1, 0.0], [2, 0.0]]
+    voix:
+      fr: ["Deux façons d'annoncer un concert. Une affiche informe dix personnes tout de suite, puis dix nouvelles personnes chaque heure. On ajoute toujours dix, les points sont sur une droite de pente dix.",
+           "Un message part de deux personnes, et leur nombre double chaque heure. Deux, quatre, huit, seize, trente-deux, soixante-quatre, cent vingt-huit. C'est une suite géométrique de raison deux. Au début, elle paraît ridicule.",
+           "Mais à la cinquième heure, le message passe devant, soixante-quatre contre soixante. Une croissance géométrique, avec une raison plus grande que un, finit toujours par dépasser une droite."]
+      en: ["Two ways to announce a concert. A poster informs ten people right away, then ten new people every hour. We always add ten, and the points lie on a line of slope ten.",
+           "A message starts with two people, and their number doubles every hour. Two, four, eight, sixteen, thirty-two, sixty-four, one hundred and twenty-eight. This is a geometric sequence with ratio two. At first, it looks tiny.",
+           "But at the fifth hour, the message takes the lead, sixty-four against sixty. Geometric growth, with a ratio greater than one, always ends up overtaking a line."]
+
+  - type: vecto
+    titre: {fr: "DÉMONSTRATION", en: "PROOF"}
+    sous_titre: {fr: "la somme d'une suite géométrique", en: "the sum of a geometric sequence"}
+    animation: somme_geometrique
+    pleine: true
+    donnees: {q: 3, n: 4}
+    etapes: [[0, 0.3], [1, 0.0], [2, 0.0], [3, 0.0]]
+    voix:
+      fr: ["Combien de personnes connaissent le message de Lina, elle comprise, si chacun l'envoie à trois autres, quatre fois de suite ? Il faut additionner un, plus trois, plus neuf, plus vingt-sept, plus quatre-vingt-un. Appelons S cette somme.",
+           "L'astuce, c'est de multiplier S par trois. Un devient trois, trois devient neuf, et ainsi de suite. On retrouve presque la même liste, décalée d'un rang.",
+           "Soustrayons. Trois, neuf, vingt-sept et quatre-vingt-un sont dans les deux lignes, ils s'annulent. Il ne reste que les deux bouts, deux cent quarante-trois moins un.",
+           "Trois S moins S, cela fait deux S. Donc S égale deux cent quarante-deux divisé par deux, soit cent vingt et une personnes. Avec une raison q différente de un, le même raisonnement donne la formule générale."]
+      en: ["How many people know Lina's message, herself included, if each one sends it to three others, four times in a row? We must add one, plus three, plus nine, plus twenty-seven, plus eighty-one. Let us call this sum S.",
+           "The trick is to multiply S by three. One becomes three, three becomes nine, and so on. We get almost the same list, shifted by one place.",
+           "Now subtract. Three, nine, twenty-seven and eighty-one are in both lines, so they cancel. Only the two ends remain, two hundred and forty-three minus one.",
+           "Three S minus S is two S. So S equals two hundred and forty-two divided by two, which is one hundred and twenty-one people. With a ratio q different from one, the same reasoning gives the general formula."]
+
+  - type: definition
+    style: tableau
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "factorielle", en: "factorial"}
+    hypotheses:
+      fr: "Soit n un entier, n au moins égal à 1.\nFactorielle n, notée n!, est le produit des entiers de 1 à n.\nPar convention, factorielle zéro vaut 1."
+      en: "Let n be a whole number, n at least 1.\nn factorial, written n!, is the product of all whole numbers from 1 to n.\nBy convention, zero factorial is 1."
+    formule: 'n\,!=1\times 2\times 3\times\cdots\times n\qquad 0\,!=1'
+    lecture: {fr: "Le nombre de façons de ranger n objets différents", en: "The number of ways to order n different objects"}
+    voix:
+      fr: ["Définition. Soit un entier n supérieur ou égal à un. Factorielle n, notée avec un point d'exclamation, est le produit de tous les entiers de un à n. Par convention, factorielle zéro vaut un.",
+           "Par exemple, factorielle cinq égale un fois deux fois trois fois quatre fois cinq, soit cent vingt. À quoi cela sert ? À compter les façons de ranger des objets différents."]
+      en: ["Definition. Let n be a whole number, at least one. The factorial of n, written with an exclamation mark, is the product of all whole numbers from one to n. By convention, zero factorial is one.",
+           "For example, five factorial equals one times two times three times four times five, which is one hundred and twenty. What is it for? Counting the ways to order different objects."]
+
+  - type: vecto
+    titre: {fr: "EXEMPLE 2.3", en: "EXAMPLE 2.3"}
+    sous_titre: {fr: "ranger trois livres", en: "ordering three books"}
+    animation: factorielle
+    pleine: true
+    donnees: {objets: ["A", "B", "C"]}
+    etapes: [[0, 0.3], [1, 0.0], [2, 0.0], [3, 0.0]]
+    voix:
+      fr: ["Lina range trois livres sur une étagère, A, B et C. Pour la première place, elle a trois choix.",
+           "Pour la deuxième place, il ne reste que deux livres. Chaque branche se divise donc en deux.",
+           "Pour la dernière place, il ne reste qu'un livre, donc un seul choix. En suivant chaque chemin, on lit tous les ordres possibles.",
+           "Trois fois deux fois un égale six. Il y a six ordres, et c'est factorielle trois. Avec dix livres, on dépasserait trois millions et demi d'ordres !"]
+      en: ["Lina puts three books on a shelf, A, B and C. For the first place, she has three choices.",
+           "For the second place, only two books are left. So each branch splits in two.",
+           "For the last place, only one book is left, so there is a single choice. Following each path, we read all possible orders.",
+           "Three times two times one equals six. There are six orders, and this is three factorial. With ten books, there would be more than three and a half million orders!"]
+
+  - type: exercice
+    sous_titre: {fr: "exercice 2.2 · intermédiaire", en: "exercise 2.2 · intermediate"}
+    pause: 7
+    enonce:
+      fr: "Une ville de 100 000 habitants grandit de 10 % par an.\nCombien d'habitants après 3 ans ?"
+      en: "A town of 100,000 people grows by 10% per year.\nHow many people after 3 years?"
+    lignes:
+      - {largeur: 820, tex: {fr: 'q=1+0{,}10=1{,}1', en: 'q=1+0.10=1.1'}, a: [1, 0.2]}
+      - {largeur: 820, tex: {fr: '1{,}1^3=1{,}1\times 1{,}1\times 1{,}1=1{,}331', en: '1.1^3=1.1\times 1.1\times 1.1=1.331'}, a: [2, 0.1]}
+      - {largeur: 820, tex: {fr: 'u_3=100\,000\times 1{,}331', en: 'u_3=100{,}000\times 1.331'}, a: [3, 0.1]}
+    resultat: {tex: {fr: '133\,100\ \text{habitants}', en: '133{,}100\ \text{people}'}}
+    voix:
+      fr: ["Exercice intermédiaire. Une ville de cent mille habitants grandit de dix pour cent par an. Combien aura-t-elle d'habitants dans trois ans ? Mets la vidéo sur pause.",
+           "Augmenter de dix pour cent, c'est multiplier par un virgule un. La raison est donc un virgule un.",
+           "On calcule la puissance trois. Un virgule un fois un virgule un donne un virgule vingt et un. Encore fois un virgule un, on trouve un virgule trois cent trente et un.",
+           "On multiplie par cent mille. La ville aura cent trente-trois mille cent habitants. C'est plus que trente pour cent de hausse."]
+      en: ["Intermediate exercise. A town of one hundred thousand people grows by ten percent per year. How many people will it have in three years? Pause the video.",
+           "Growing by ten percent means multiplying by one point one. So the ratio is one point one.",
+           "We compute the third power. One point one times one point one gives one point two one. Times one point one again, we find one point three three one.",
+           "We multiply by one hundred thousand. The town will have one hundred and thirty-three thousand one hundred people. This is more than a thirty percent rise."]
+
+  - type: exercice
+    sous_titre: {fr: "exercice 2.3 · type examen", en: "exercise 2.3 · exam style"}
+    pause: 8
+    enonce:
+      fr: "Lina épargne 1 000 F la première semaine,\npuis le double chaque semaine suivante.\nTotal épargné en 6 semaines ?"
+      en: "Lina saves 1,000 F in the first week,\nthen twice as much each following week.\nTotal saved in 6 weeks?"
+    lignes:
+      - {largeur: 860, tex: {fr: 'S=1\,000\times(1+2+2^2+\cdots+2^5)', en: 'S=1{,}000\times(1+2+2^2+\cdots+2^5)'}, a: [1, 0.2]}
+      - {largeur: 860, tex: '1+2+\cdots+2^5=\dfrac{2^6-1}{2-1}=64-1=63', a: [2, 0.2]}
+    resultat: {tex: {fr: 'S=63\,000\ \text{F}', en: 'S=63{,}000\ \text{F}'}}
+    voix:
+      fr: ["Exercice de type examen. Lina épargne mille francs la première semaine, puis le double chaque semaine suivante. Combien a-t-elle épargné en tout au bout de six semaines ? Mets la vidéo sur pause.",
+           "Les versements forment une suite géométrique de raison deux. On met mille en facteur. Attention, six semaines donnent six termes, et le dernier exposant est cinq.",
+           "On applique la formule de la somme. Deux puissance six moins un, divisé par deux moins un. Soixante-quatre moins un donne soixante-trois.",
+           "On multiplie par mille. Lina a épargné soixante-trois mille francs."]
+      en: ["Exam-style exercise. Lina saves one thousand francs in the first week, then twice as much each following week. How much has she saved in total after six weeks? Pause the video.",
+           "The deposits form a geometric sequence with ratio two. We factor out one thousand. Careful, six weeks give six terms, and the last exponent is five.",
+           "We apply the sum formula. Two to the sixth minus one, divided by two minus one. Sixty-four minus one gives sixty-three.",
+           "We multiply by one thousand. Lina has saved sixty-three thousand francs."]
+
+  # ------------------------------------------------------------------ chapitre 3 · exponentielle et logarithme (M1.04)
+  - type: scene
+    titre: {fr: "CHAPITRE 3", en: "CHAPTER 3"}
+    sous_titre: {fr: "exponentielle et logarithme", en: "exponentials and logarithms"}
+    decor: bureau-executif
+    decor_trace: true
+    ambiance: bureau
+    profondeur: 24
+    objets: [{nom: tirelire, x: 1330, y: 600, hauteur: 280, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: john-reflechi, x: 330, hauteur: 540}]
+    bulles: [{texte: {fr: "Quand mon épargne aura-t-elle doublé ?", en: "When will my savings double?"}, x: 760, y: 370, largeur: 420, a: [1, 0.2], queue: [0.12, 1.15]}]
+    voix:
+      fr: ["Chapitre trois. À la fin de ce chapitre, tu sauras trouver un exposant inconnu grâce au logarithme.",
+           "John place son épargne à huit pour cent par an, et se demande quand elle aura doublé. L'inconnue est dans l'exposant, et aucune de nos opérations ne sait encore aller la chercher."]
+      en: ["Chapter three. By the end of this chapter, you will know how to find an unknown exponent with a logarithm.",
+           "John invests his savings at eight percent per year, and wonders when they will have doubled. The unknown is in the exponent, and none of our operations can reach it yet."]
+
+  - type: vecto
+    titre: {fr: "LE NOMBRE D'EULER", en: "EULER'S NUMBER"}
+    sous_titre: {fr: "découper la croissance de plus en plus fin", en: "cutting growth into finer and finer pieces"}
+    animation: nombre_e
+    pleine: true
+    donnees: {parts: [1, 2, 4, 12, 365]}
+    etapes: [[0, 0.2], [1, 0.0], [2, 0.0], [3, 0.0]]
+    voix:
+      fr: ["Imaginons un franc qui grandit de cent pour cent en un an. Si on ajoute tout à la fin de l'année, un franc devient deux francs.",
+           "Coupons l'année en deux, avec cinquante pour cent à chaque fois. On multiplie deux fois par un virgule cinq, et on obtient deux virgule vingt-cinq. C'est mieux, car la seconde moitié profite de la première.",
+           "Coupons en quatre, puis en douze mois, puis en trois cent soixante-cinq jours. Le résultat augmente encore, mais de moins en moins.",
+           "Il ne dépasse jamais une certaine limite, environ deux virgule sept cent dix-huit. Ce nombre s'appelle e. C'est le résultat d'une croissance continue."]
+      en: ["Imagine one franc that grows by one hundred percent in one year. If everything is added at the end of the year, one franc becomes two francs.",
+           "Cut the year in two, with fifty percent each time. We multiply twice by one point five, and we get two point two five. This is better, because the second half benefits from the first.",
+           "Cut into four, then into twelve months, then into three hundred and sixty-five days. The result still grows, but less and less.",
+           "It never goes beyond a certain limit, about two point seven one eight. This number is called e. It is the result of continuous growth."]
+
+  - type: definition
+    style: tableau
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "la fonction exponentielle", en: "the exponential function"}
+    hypotheses:
+      fr: "Le nombre e est la limite de (1 + 1/n) puissance n quand n grandit sans fin.\nLa fonction exponentielle associe à tout nombre x le nombre e puissance x.\nElle est toujours strictement positive et toujours croissante."
+      en: "The number e is the limit of (1 + 1/n) to the power n as n grows without end.\nThe exponential function maps every number x to e to the power x.\nIt is always strictly positive and always increasing."
+    formule: 'e^{x+y}=e^x\,e^y\qquad e^0=1\qquad e^{-x}=\dfrac{1}{e^x}'
+    lecture: {fr: "Les règles des puissances, pour tout nombre x", en: "The rules of powers, for any number x"}
+    voix:
+      fr: ["Définition. Le nombre e est la limite que nous venons de voir. La fonction exponentielle associe à chaque nombre x le nombre e puissance x, même quand x n'est pas entier. Elle est toujours strictement positive, et toujours croissante.",
+           "Bonne nouvelle, tu connais déjà ses règles. Ce sont celles des puissances. Une somme dans l'exposant devient un produit. Et e puissance zéro vaut un. Enfin, un exposant négatif donne un inverse."]
+      en: ["Definition. The number e is the limit we have just seen. The exponential function maps each number x to e to the power x, even when x is not a whole number. It is always strictly positive, and always increasing.",
+           "Good news, you already know its rules. They are the rules of powers. A sum in the exponent becomes a product. And e to the power zero is one. Finally, a negative exponent gives an inverse."]
+
+  - type: vecto
+    titre: {fr: "L'OPÉRATION INVERSE", en: "THE REVERSE OPERATION"}
+    sous_titre: {fr: "le logarithme, reflet de l'exponentielle", en: "the logarithm, mirror of the exponential"}
+    animation: exp_ln
+    pleine: true
+    donnees: {}
+    etapes: [[0, 0.0], [1, 0.0], [2, 0.0], [3, 0.0]]
+    voix:
+      fr: ["Voici la courbe de l'exponentielle. En zéro, elle vaut un. En un, elle vaut e, environ deux virgule sept. Vers la gauche, elle s'approche de zéro sans jamais l'atteindre.",
+           "Échangeons les rôles de x et de y. La courbe se reflète de l'autre côté de la droite y égale x. Cette nouvelle courbe, c'est le logarithme népérien.",
+           "Chaque point a son reflet. On sait que e puissance zéro égale un, donc le logarithme de un est zéro. Et e puissance un égale e, donc le logarithme de e est un.",
+           "Le logarithme répond à une question. À quelle puissance faut-il élever e pour obtenir a ? Il n'existe que pour a strictement positif, puisque l'exponentielle ne donne que des nombres positifs."]
+      en: ["Here is the curve of the exponential. At zero, it equals one. At one, it equals e, about two point seven. To the left, it gets close to zero without ever reaching it.",
+           "Let us swap the roles of x and y. The curve is reflected on the other side of the line y equals x. This new curve is the natural logarithm.",
+           "Each point has its reflection. We know that e to the power zero equals one, so the logarithm of one is zero. And e to the power one equals e, so the logarithm of e is one.",
+           "The logarithm answers a question. To what power must we raise e to get a? It only exists for a strictly positive, because the exponential only gives positive numbers."]
+
+  - type: definition
+    style: tableau
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "le logarithme népérien", en: "the natural logarithm"}
+    hypotheses:
+      fr: "Soit a un nombre strictement positif.\nSon logarithme népérien, noté ln a, est l'unique nombre x\ntel que e puissance x = a. Il transforme les produits en sommes :"
+      en: "Let a be a strictly positive number.\nIts natural logarithm, written ln a, is the only number x\nsuch that e to the power x = a. It turns products into sums:"
+    formule: '\ln(ab)=\ln a+\ln b\qquad \ln\dfrac{a}{b}=\ln a-\ln b\qquad \ln(a^n)=n\,\ln a'
+    lecture: {fr: "La dernière règle fait descendre l'exposant", en: "The last rule brings the exponent down"}
+    voix:
+      fr: ["Définition. Soit a un nombre strictement positif. Son logarithme népérien est l'unique nombre x tel que e puissance x égale a. Il a trois propriétés à connaître par cœur.",
+           "Le logarithme d'un produit est la somme des logarithmes. Celui d'un quotient est leur différence. Et le logarithme de a puissance n est n fois le logarithme de a. L'exposant descend, et devient un simple facteur."]
+      en: ["Definition. Let a be a strictly positive number. Its natural logarithm is the only number x such that e to the power x equals a. It has three properties to know by heart.",
+           "The logarithm of a product is the sum of the logarithms. The logarithm of a quotient is their difference. And the logarithm of a to the power n is n times the logarithm of a. The exponent comes down, and becomes a simple factor."]
+
+  - type: calcul
+    titre: {fr: "DÉMONSTRATION", en: "PROOF"}
+    onomatopee: " "
+    sous_titre: {fr: "le logarithme d'un produit", en: "the logarithm of a product"}
+    lignes:
+      - {largeur: 1000, tex: {fr: 'x=\ln a\ \text{et}\ y=\ln b\ :\ a=e^x,\ \ b=e^y', en: 'x=\ln a\ \text{and}\ y=\ln b:\ a=e^x,\ \ b=e^y'}, a: [0, 0.3]}
+      - {largeur: 1000, tex: 'a\,b=e^x\times e^y=e^{x+y}', a: [1, 0.1]}
+      - {largeur: 1000, tex: '\ln(ab)=x+y=\ln a+\ln b', a: [2, 0.1]}
+    resultat: {tex: '\ln(a^n)=\ln a+\cdots+\ln a=n\,\ln a', a: [3, 0.1]}
+    voix:
+      fr: ["Pourquoi un produit devient-il une somme ? Appelons x le logarithme de a, et y celui de b. Par définition, a égale e puissance x, et b égale e puissance y.",
+           "On multiplie. e puissance x fois e puissance y donne e puissance x plus y.",
+           "Donc x plus y est l'exposant qui donne a fois b. C'est exactement la définition de son logarithme.",
+           "Et a puissance n est un produit de n facteurs égaux à a. Son logarithme est donc une somme de n termes égaux, soit n fois le logarithme de a."]
+      en: ["Why does a product become a sum? Let x be the logarithm of a, and y the logarithm of b. By definition, a equals e to the power x, and b equals e to the power y.",
+           "We multiply. e to the power x times e to the power y gives e to the power x plus y.",
+           "So x plus y is the exponent that gives a times b. This is exactly the definition of its logarithm.",
+           "And a to the power n is a product of n factors equal to a. So its logarithm is a sum of n equal terms, which is n times the logarithm of a."]
+
+  - type: calcul
+    titre: {fr: "EXEMPLE 3.1", en: "EXAMPLE 3.1"}
+    sous_titre: {fr: "quand l'épargne double-t-elle ?", en: "when do savings double?"}
+    cartouche: {fr: "Épargne placée à 8 % par an : combien d'années pour doubler ?", en: "Savings growing by 8% per year: how many years to double?"}
+    lignes:
+      - {largeur: 860, tex: {fr: '1{,}08^{\,n}\geq 2', en: '1.08^{\,n}\geq 2'}, a: [0, 0.5]}
+      - {largeur: 860, tex: {fr: 'n\,\ln 1{,}08\geq\ln 2', en: 'n\,\ln 1.08\geq\ln 2'}, a: [1, 0.2]}
+      - {largeur: 860, tex: {fr: 'n\geq\dfrac{\ln 2}{\ln 1{,}08}\approx\dfrac{0{,}6931}{0{,}07696}\approx 9{,}01', en: 'n\geq\dfrac{\ln 2}{\ln 1.08}\approx\dfrac{0.6931}{0.07696}\approx 9.01'}, a: [2, 0.2]}
+    resultat: {tex: {fr: '10\ \text{ans}', en: '10\ \text{years}'}, a: [3, 0.2]}
+    voix:
+      fr: ["Exemple résolu. À huit pour cent par an, l'épargne de John est multipliée par un virgule zéro huit chaque année. Elle aura au moins doublé quand un virgule zéro huit puissance n sera supérieur ou égal à deux.",
+           "On prend le logarithme des deux côtés. Il est croissant, donc le sens de l'inégalité ne change pas. L'exposant n descend devant le logarithme.",
+           "On divise par le logarithme de un virgule zéro huit, qui est positif. La calculatrice donne environ neuf virgule zéro un.",
+           "Neuf ans ne suffisent pas, de très peu. En années entières, il faut donc dix ans. On vérifie. Au bout de neuf ans, le facteur vaut un virgule neuf cent quatre-vingt-dix-neuf, et au bout de dix ans, deux virgule seize."]
+      en: ["Worked example. At eight percent per year, John's savings are multiplied by one point zero eight each year. They will have at least doubled when one point zero eight to the power n is greater than or equal to two.",
+           "We take the logarithm of both sides. It is increasing, so the direction of the inequality does not change. The exponent n comes down in front of the logarithm.",
+           "We divide by the logarithm of one point zero eight, which is positive. The calculator gives about nine point zero one.",
+           "Nine years are not enough, by a tiny margin. In whole years, it takes ten years. Let us check. After nine years, the factor is one point nine nine nine, and after ten years, two point one six."]
+
+  - type: erreur
+    titre: {fr: "ERREUR FRÉQUENTE", en: "COMMON MISTAKE"}
+    bulle: {fr: "ln 5 = ln 2 + ln 3 !", en: "ln 5 = ln 2 + ln 3!"}
+    faux: '\ln(2+3)=\ln 2+\ln 3'
+    explication: {fr: '\ln 5\approx 1{,}61\qquad \ln 6\approx 1{,}79', en: '\ln 5\approx 1.61\qquad \ln 6\approx 1.79'}
+    cartouche: {fr: "Le logarithme transforme un produit en somme, jamais une somme en somme.", en: "The logarithm turns a product into a sum, never a sum into a sum."}
+    correction: '\ln 2+\ln 3=\ln(2\times 3)=\ln 6'
+    voix:
+      fr: ["Erreur fréquente, couper le logarithme d'une somme. Lina écrit que le logarithme de deux plus trois est le logarithme de deux, plus celui de trois.",
+           "Mais logarithme de deux plus logarithme de trois, c'est le logarithme du produit, donc de six, et non de cinq. Il n'existe aucune règle simple pour le logarithme d'une somme."]
+      en: ["A common mistake is splitting the logarithm of a sum. Lina writes that the logarithm of two plus three is the logarithm of two, plus the logarithm of three.",
+           "But the logarithm of two plus the logarithm of three is the logarithm of the product, so of six, not of five. There is no simple rule for the logarithm of a sum."]
+
+  - type: vecto
+    titre: {fr: "L'ÉCHELLE LOGARITHMIQUE", en: "THE LOGARITHMIC SCALE"}
+    sous_titre: {fr: "quand la courbe devient une droite", en: "when the curve becomes a line"}
+    animation: echelle_log
+    pleine: true
+    donnees:
+      u0: 5
+      q: 3
+      n: 6
+      y: {min: 0, max: 4000, pas: 1000}
+      decades: 4
+      nom_x: {fr: "jours", en: "days"}
+      nom_y: {fr: "vues", en: "views"}
+    etapes: [[0, 0.1], [1, 0.0], [2, 0.0], [3, 0.0]]
+    voix:
+      fr: ["Une vidéo a cinq vues au départ, le jour zéro, et leur nombre triple chaque jour. Cinq, quinze, quarante-cinq, et déjà trois mille six cent quarante-cinq au sixième jour.",
+           "Sur ce graphique, les premiers jours sont écrasés en bas. Impossible de voir qu'ils triplaient déjà.",
+           "Changeons l'échelle. Le logarithme en base dix, noté log dix, donne l'exposant de dix. Il vaut un pour dix, deux pour cent. À chaque graduation, on multiplie maintenant par dix. La courbe devient une droite.",
+           "Pourquoi ? En prenant le logarithme, le produit devient une somme, et l'exposant n descend. On retrouve l'équation d'une droite, de pente logarithme de trois. C'est ainsi que les statisticiens repèrent une croissance géométrique."]
+      en: ["A video starts with five views, on day zero, and the number triples every day. Five, fifteen, forty-five, and already three thousand six hundred and forty-five on day six.",
+           "On this chart, the first days are squashed at the bottom. It is impossible to see that they were already tripling.",
+           "Let us change the scale. The base ten logarithm, written log ten, gives the exponent of ten. It is one for ten, two for one hundred. At each graduation, we now multiply by ten. The curve becomes a line.",
+           "Why? When we take the logarithm, the product becomes a sum, and the exponent n comes down. We find the equation of a line, whose slope is the logarithm of three. This is how statisticians spot geometric growth."]
+
+  - type: qcm
+    sous_titre: {fr: "exercice 3.1 · application", en: "exercise 3.1 · direct application"}
+    pause: 6
+    enonce:
+      fr: "Quelle expression est égale au logarithme népérien de 8 ?"
+      en: "Which expression equals the natural logarithm of 8?"
+    choix:
+      - {fr: "ln 2 + ln 6", en: "ln 2 + ln 6"}
+      - {fr: "3 ln 2", en: "3 ln 2"}
+      - {fr: "ln 2 fois ln 4", en: "ln 2 times ln 4"}
+    bonne: 1
+    barrer: [{choix: 0, a: [1, 0.2]}, {choix: 2, a: [1, 0.65]}]
+    a_bonne: [2, 0.2]
+    voix:
+      fr: ["À toi ! Quelle expression est égale au logarithme népérien de huit ? Logarithme de deux plus logarithme de six, trois fois logarithme de deux, ou logarithme de deux fois logarithme de quatre ? Mets la vidéo sur pause.",
+           "La réponse A donne le logarithme de deux fois six, donc de douze. La réponse C multiplie deux logarithmes, alors qu'il faudrait les additionner.",
+           "La bonne réponse est B. Huit égale deux puissance trois, et l'exposant descend. On trouve trois fois le logarithme de deux, environ deux virgule zéro huit."]
+      en: ["Your turn! Which expression equals the natural logarithm of eight? Logarithm of two plus logarithm of six, three times logarithm of two, or logarithm of two times logarithm of four? Pause the video.",
+           "Answer A gives the logarithm of two times six, so of twelve. Answer C multiplies two logarithms, when they should be added.",
+           "The right answer is B. Eight equals two to the third, and the exponent comes down. We find three times the logarithm of two, about two point zero eight."]
+
+  - type: exercice
+    sous_titre: {fr: "exercice 3.2 · intermédiaire", en: "exercise 3.2 · intermediate"}
+    pause: 7
+    enonce:
+      fr: "Résous : valeur exacte, puis valeur approchée."
+      en: "Solve: exact value, then approximate value."
+    donnees: '5\,e^{2x}=35'
+    lignes:
+      - {largeur: 820, tex: 'e^{2x}=\dfrac{35}{5}=7', a: [1, 0.2]}
+      - {largeur: 820, tex: '2x=\ln 7', a: [2, 0.2]}
+      - {largeur: 820, tex: {fr: 'x=\dfrac{\ln 7}{2}\approx\dfrac{1{,}946}{2}', en: 'x=\dfrac{\ln 7}{2}\approx\dfrac{1.946}{2}'}, a: [3, 0.1]}
+    resultat: {tex: {fr: 'x\approx 0{,}973', en: 'x\approx 0.973'}}
+    voix:
+      fr: ["Exercice intermédiaire. Résous l'équation cinq fois e puissance deux x égale trente-cinq. Donne la valeur exacte de x, puis une valeur approchée. Mets la vidéo sur pause.",
+           "On isole d'abord l'exponentielle. On divise par cinq, et on obtient e puissance deux x égale sept.",
+           "Par définition du logarithme, deux x est le logarithme de sept.",
+           "On divise par deux. La valeur exacte est logarithme de sept, divisé par deux, soit environ zéro virgule neuf cent soixante-treize."]
+      en: ["Intermediate exercise. Solve the equation five times e to the power two x equals thirty-five. Give the exact value of x, then an approximate value. Pause the video.",
+           "We isolate the exponential first. We divide by five, and we get e to the power two x equals seven.",
+           "By definition of the logarithm, two x is the logarithm of seven.",
+           "We divide by two. The exact value is the logarithm of seven, divided by two, which is about zero point nine seven three."]
+
+  # ------------------------------------------------------------------ exercice de synthèse
+  - type: exercice
+    sous_titre: {fr: "exercice de synthèse · type examen", en: "final exercise · exam style"}
+    pause: 10
+    enonce:
+      fr: "Actu-Basics : 5 000 clients, + 20 % par an.\nConcurrent, droite : an 0, 8 000 ; an 4, 14 000.\nSon équation ? Quand a-t-on 20 000 ? Qui mène ?"
+      en: "Actu-Basics: 5,000 customers, + 20% per year.\nCompetitor, line: year 0, 8,000; year 4, 14,000.\nIts equation? When do we reach 20,000? Who leads?"
+    lignes:
+      - {largeur: 820, tex: {fr: 'a=\dfrac{14\,000-8\,000}{4-0}=1\,500,\quad b=8\,000', en: 'a=\dfrac{14{,}000-8{,}000}{4-0}=1{,}500,\quad b=8{,}000'}, a: [1, 0.2]}
+      - {largeur: 820, tex: {fr: '5\,000\times 1{,}2^{\,n}\geq 20\,000\ \Leftrightarrow\ 1{,}2^{\,n}\geq 4', en: '5{,}000\times 1.2^{\,n}\geq 20{,}000\ \Leftrightarrow\ 1.2^{\,n}\geq 4'}, a: [2, 0.2]}
+      - {largeur: 820, tex: {fr: 'n\geq\dfrac{\ln 4}{\ln 1{,}2}\approx\dfrac{1{,}3863}{0{,}1823}\approx 7{,}60', en: 'n\geq\dfrac{\ln 4}{\ln 1.2}\approx\dfrac{1.3863}{0.1823}\approx 7.60'}, a: [3, 0.2]}
+    resultat: {tex: {fr: 'n=8\ \text{ans}', en: 'n=8\ \text{years}'}}
+    voix:
+      fr: ["Voici la question d'examen annoncée au début. L'entreprise fictive Actu-Basics Assurance a cinq mille clients, et gagne vingt pour cent par an. Son concurrent suit une droite, avec huit mille clients l'année zéro, et quatorze mille l'année quatre. Trouve l'équation du concurrent. Dis en quelle année Actu-Basics atteint vingt mille clients, et qui est alors devant. Mets la vidéo sur pause.",
+           "Le concurrent, d'abord. La pente est quatorze mille moins huit mille, divisé par quatre, soit mille cinq cents clients par an. L'ordonnée à l'origine est huit mille. Son équation est y égale mille cinq cents x, plus huit mille.",
+           "Actu-Basics suit une suite géométrique de raison un virgule deux. On cherche n tel que cinq mille fois un virgule deux puissance n atteigne vingt mille. On divise par cinq mille, et on obtient quatre.",
+           "On prend le logarithme. Le nombre n doit dépasser logarithme de quatre, divisé par logarithme de un virgule deux, environ sept virgule six. En années entières, il faut donc huit ans."]
+      en: ["Here is the exam question announced at the start. The fictional company Actu-Basics Insurance has five thousand customers, and gains twenty percent per year. Its competitor follows a line, with eight thousand customers in year zero, and fourteen thousand in year four. Find the competitor's equation. Say in which year Actu-Basics reaches twenty thousand customers, and who leads then. Pause the video.",
+           "The competitor first. The slope is fourteen thousand minus eight thousand, divided by four, which is fifteen hundred customers per year. The intercept is eight thousand. Its equation is y equals fifteen hundred x, plus eight thousand.",
+           "Actu-Basics follows a geometric sequence with ratio one point two. We look for n such that five thousand times one point two to the power n reaches twenty thousand. We divide by five thousand, and we get four.",
+           "We take the logarithm. The number n must exceed the logarithm of four, divided by the logarithm of one point two, about seven point six. In whole years, it takes eight years."]
+
+  - type: vecto
+    titre: {fr: "CORRECTION", en: "SOLUTION"}
+    sous_titre: {fr: "qui est devant, et quand ?", en: "who leads, and when?"}
+    animation: croissance
+    pleine: true
+    donnees:
+      lineaire: {u0: 8000, r: 1500, nom: {fr: "concurrent", en: "competitor"}}
+      geometrique: {u0: 5000, q: 1.2, nom: "Actu-Basics"}
+      n: 8
+      y: {min: 0, max: 24000, pas: 4000}
+      nom_x: {fr: "années", en: "years"}
+      nom_y: {fr: "clients", en: "customers"}
+      indice: {fr: "année", en: "year"}
+    etapes: [[0, 0.0], [1, 0.0], [2, 0.0]]
+    voix:
+      fr: ["Vérifions sur le graphique. Le concurrent ajoute mille cinq cents clients par an, ses points sont alignés. L'année huit, il en a exactement vingt mille.",
+           "Actu-Basics multiplie par un virgule deux chaque année. Elle part de plus bas, mais sa courbe se redresse. L'année sept, elle a environ dix-sept mille neuf cents clients, encore derrière les dix-huit mille cinq cents du concurrent.",
+           "L'année huit, elle en a environ vingt et un mille cinq cents. Elle dépasse vingt mille clients, et passe devant son concurrent la même année."]
+      en: ["Let us check on the chart. The competitor adds fifteen hundred customers per year, so its points are in line. In year eight, it has exactly twenty thousand.",
+           "Actu-Basics multiplies by one point two each year. It starts lower, but its curve bends upwards. In year seven, it has about seventeen thousand nine hundred customers, still behind the competitor's eighteen thousand five hundred.",
+           "In year eight, it has about twenty-one thousand five hundred. It passes twenty thousand customers, and overtakes its competitor in the same year."]
+
+  # ------------------------------------------------------------------ clôture
+  - type: scene
+    titre: {fr: "RÉSUMÉ", en: "SUMMARY"}
+    x_liste: 640
+    liste:
+      - {texte: {fr: "Droite : pente a, ordonnée à l'origine b", en: "Line: slope a, intercept b"}, a: [0, 0.2]}
+      - {texte: {fr: "Puissances : on additionne les exposants", en: "Powers: add the exponents"}, a: [1, 0.1]}
+      - {texte: {fr: "Suite géométrique : toujours fois q", en: "Geometric sequence: always times q"}, a: [1, 0.5]}
+      - {texte: {fr: "Logarithme : il fait descendre l'exposant", en: "Logarithm: it brings the exponent down"}, a: [2, 0.1]}
+    persos: [{nom: lina-joie, x: 330, hauteur: 520}]
+    voix:
+      fr: ["Résumons. Une droite a pour équation y égale a x plus b. La pente est la variation de y divisée par la variation de x, et l'ordonnée à l'origine est la valeur en zéro.",
+           "Pour multiplier deux puissances d'un même nombre, on additionne les exposants. Une suite géométrique multiplie toujours par la même raison, et factorielle n compte les ordres de n objets.",
+           "Enfin, l'exponentielle décrit une croissance continue, et le logarithme est son inverse. Il transforme les produits en sommes, et fait descendre l'exposant."]
+      en: ["Let us sum up. A line has the equation y equals a x plus b. The slope is the change in y divided by the change in x, and the intercept is the value at zero.",
+           "To multiply two powers of the same number, we add the exponents. A geometric sequence always multiplies by the same ratio, and n factorial counts the orders of n objects.",
+           "Finally, the exponential describes continuous growth, and the logarithm is its inverse. It turns products into sums, and brings the exponent down."]
+
+  - type: retenir
+    bruitages: [{nom: jingle, a: [2, 1.0, 0.4], volume: 2.5}]
+    pause_fin: 3.0
+    formule: 'y=a\,x+b\qquad u_n=u_0\,q^n\qquad \ln(a^n)=n\,\ln a'
+    phrase:
+      fr: "On ajoute toujours autant : une droite. On multiplie toujours par autant : une exponentielle."
+      en: "Always adding the same: a line. Always multiplying by the same: an exponential."
+    bulle: {fr: "Ta réponse en commentaire !", en: "Your answer in the comments!"}
+    suite: {fr: "Vidéo 13 : Nuage de points et coefficient de corrélation", en: "Video 13: Scatter plots and the correlation coefficient"}
+    voix:
+      fr: ["À retenir, si on ajoute toujours autant, on suit une droite. Si on multiplie toujours par autant, on suit une exponentielle.",
+           "Et toi, voici ta question. Pendant trente jours, préfères-tu recevoir mille francs par jour, ou un franc le premier jour, puis le double chaque jour ? Dis-le en commentaire, avec ton calcul ! Si cet épisode t'a aidé, clique sur j'aime, partage la vidéo et abonne-toi pour suivre le parcours statistique.",
+           "Merci d'avoir suivi cet épisode, et bravo d'être allé jusqu'au bout ! Dans la prochaine vidéo, on se servira des droites pour lire un nuage de points et calculer un coefficient de corrélation. À très bientôt !"]
+      en: ["Key takeaway, if we always add the same amount, we follow a line. If we always multiply by the same amount, we follow an exponential.",
+           "Now here is your question. For thirty days, would you rather receive one thousand francs a day, or one franc on the first day, then twice as much each day? Tell us in the comments, with your computation! If this episode helped you, like the video, share it and subscribe to follow the statistics path.",
+           "Thanks for watching this episode, and well done for making it to the end! In the next video, we will use lines to read a scatter plot and compute a correlation coefficient. See you very soon!"]
+
+verifier:
+  - {expression: "(1100 - 500) / (6 - 2)", attendu: 150, tolerance: 0.000001, libelle: "Ex. 1.1 : pente"}
+  - {expression: "500 - 150 * 2", attendu: 200, libelle: "Ex. 1.2 : ordonnée à l'origine"}
+  - {expression: "150 * 10 + 200", attendu: 1700, libelle: "Ex. 1.2 : prix pour 10 km"}
+  - {expression: "10 * 500 / 2 - 1700", attendu: 800, tolerance: 0.000001, libelle: "Erreur : écart de la règle de trois"}
+  - {expression: "(1 - 7) / (4 - 1)", attendu: -2, tolerance: 0.000001, libelle: "Exercice 1.1 : pente"}
+  - {expression: "-2 * 4 + 9", attendu: 1, libelle: "Exercice 1.1 : vérification avec B"}
+  - {expression: "(600 - 900) / (5 - 2)", attendu: -100, tolerance: 0.000001, libelle: "Exercice 1.2 : pente"}
+  - {expression: "900 + 100 * 2", attendu: 1100, libelle: "Exercice 1.2 : ordonnée à l'origine"}
+  - {expression: "1100 / 100", attendu: 11, tolerance: 0.000001, libelle: "Exercice 1.2 : heure où la citerne est vide"}
+  - {expression: "2 ** 3 * 2 ** 4 - 2 ** 7", attendu: 0, libelle: "Règle du produit"}
+  - {expression: "2 ** 5 / 2 ** 3", attendu: 4, tolerance: 0.000001, libelle: "Règle du quotient"}
+  - {expression: "(2 ** 3) ** 2 - 2 ** 6", attendu: 0, libelle: "Règle de la puissance d'une puissance"}
+  - {expression: "1.2 * 1.2", attendu: 1.44, tolerance: 0.000001, libelle: "Ex. 2.1 : facteur annuel"}
+  - {expression: "(9 + 16) ** 0.5", attendu: 5, tolerance: 0.000001, libelle: "Erreur : racine de 25"}
+  - {expression: "2 ** 6 * 2 ** (-2)", attendu: 16, tolerance: 0.000001, libelle: "Exercice 2.1 (a)"}
+  - {expression: "50 ** 0.5", attendu: 7.07, tolerance: 0.005, libelle: "Exercice 2.1 (b)"}
+  - {expression: "2 * 2 ** 5 - (10 + 10 * 5)", attendu: 4, libelle: "Ex. 2.2 : 64 contre 60 à la 5e heure"}
+  - {expression: "1 + 3 + 9 + 27 + 81", attendu: 121, libelle: "Somme géométrique"}
+  - {expression: "(3 ** 5 - 1) / (3 - 1)", attendu: 121, tolerance: 0.000001, libelle: "Somme géométrique : formule"}
+  - {expression: "1 * 2 * 3 * 4 * 5", attendu: 120, libelle: "Factorielle 5"}
+  - {expression: "1 * 2 * 3 * 4 * 5 * 6 * 7 * 8 * 9 * 10", attendu: 3628800, libelle: "Factorielle 10 : plus de trois millions et demi"}
+  - {expression: "100000 * 1.1 ** 3", attendu: 133100, tolerance: 0.001, libelle: "Exercice 2.2"}
+  - {expression: "1000 * (2 ** 6 - 1) / (2 - 1)", attendu: 63000, tolerance: 0.000001, libelle: "Exercice 2.3"}
+  - {expression: "(1 + 1 / 2) ** 2", attendu: 2.25, tolerance: 0.000001, libelle: "Nombre e : n = 2"}
+  - {expression: "(1 + 1 / 365) ** 365", attendu: 2.715, tolerance: 0.0005, libelle: "Nombre e : n = 365"}
+  - {expression: "1.08 ** 9", attendu: 1.999, tolerance: 0.0005, libelle: "Ex. 3.1 : 9 ans ne suffisent pas"}
+  - {expression: "1.08 ** 10", attendu: 2.16, tolerance: 0.005, libelle: "Ex. 3.1 : 10 ans suffisent"}
+  - {expression: "0.693147 / 0.076961", attendu: 9.01, tolerance: 0.005, libelle: "Ex. 3.1 : ln 2 sur ln 1,08"}
+  - {expression: "2.718281828 ** 0.076961", attendu: 1.08, tolerance: 0.00001, libelle: "Ex. 3.1 : ln 1,08"}
+  - {expression: "2.718281828 ** 1.6094", attendu: 5, tolerance: 0.001, libelle: "Erreur : ln 5"}
+  - {expression: "2.718281828 ** 1.7918", attendu: 6, tolerance: 0.001, libelle: "Erreur : ln 6"}
+  - {expression: "5 * 3 ** 6", attendu: 3645, libelle: "Échelle logarithmique : 6e jour"}
+  - {expression: "10 ** 0.47712", attendu: 3, tolerance: 0.0001, libelle: "Échelle logarithmique : log₁₀ 3"}
+  - {expression: "3 * 0.693147", attendu: 2.08, tolerance: 0.005, libelle: "Exercice 3.1 : ln 8"}
+  - {expression: "5 * 2.718281828 ** (2 * 0.972955)", attendu: 35, tolerance: 0.001, libelle: "Exercice 3.2"}
+  - {expression: "(14000 - 8000) / 4", attendu: 1500, tolerance: 0.000001, libelle: "Synthèse : pente du concurrent"}
+  - {expression: "2.718281828 ** 0.182322", attendu: 1.2, tolerance: 0.00001, libelle: "Synthèse : ln 1,2"}
+  - {expression: "1.386294 / 0.182322", attendu: 7.60, tolerance: 0.005, libelle: "Synthèse : ln 4 sur ln 1,2"}
+  - {expression: "5000 * 1.2 ** 7", attendu: 17916, tolerance: 0.5, libelle: "Synthèse : année 7, Actu-Basics"}
+  - {expression: "5000 * 1.2 ** 8", attendu: 21499, tolerance: 0.5, libelle: "Synthèse : année 8, Actu-Basics"}
+  - {expression: "8000 + 1500 * 7", attendu: 18500, libelle: "Synthèse : année 7, concurrent"}
+  - {expression: "8000 + 1500 * 8", attendu: 20000, libelle: "Synthèse : année 8, concurrent"}

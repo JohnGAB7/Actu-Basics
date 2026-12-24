@@ -189,6 +189,14 @@ mieux qu'une image fixe (DEC-062), jamais pour décorer.
 | `quantile_cumule` | polygone des fréquences cumulées, lecture d'un quantile, interpolation dans la classe | 4 | `bornes`, `effectifs`, `ordre`, `nom`, `unite`, `decimales` |
 | `dispersion` | étendue et écart interquartile d'une série ; avec `glisse`, la plus grande valeur s'éloigne : l'étendue s'étire, l'écart interquartile ne bouge pas | 3 (4 avec `glisse`) | `valeurs`, `glisse`, `axe` {min, max, pas}, `unite` |
 | `boite_moustaches` | une série : points, boîte, limites à 1,5 écart interquartile, moustaches et valeurs atypiques ; deux séries : boîtes comparées sur le même axe | 4 (3 avec deux séries) | `series` [{`nom`, `valeurs`}], `axe`, `unite` |
+| `droite_repere` | deux points placés, la droite, la pente en triangle, l'ordonnée à l'origine, l'équation | 4 | `points` [[x, y], [x, y]], `x`, `y` {min, max, pas}, `nom_x`, `nom_y` |
+| `droites_pentes` | une droite pivote autour de b : pente positive, nulle, négative | nombre de pentes | `b`, `pentes` (2 ou 3), `x`, `y` |
+| `croissance` | ajouter toujours autant (droite) contre multiplier toujours par autant (suite géométrique), points et tableau, premier rang de dépassement | 3 | `lineaire` {u0, r, nom}, `geometrique` {u0, q, nom}, `n`, `y`, `nom_x`, `nom_y`, `indice` |
+| `somme_geometrique` | S, q fois S, termes qui s'annulent, résultat et formule générale | 4 | `q`, `n` |
+| `factorielle` | arbre des ordres de trois objets, 3! = 6 | 4 | `objets` (3 lettres) |
+| `nombre_e` | (1 + 1/n) puissance n en barres, et sa limite e | 4 | `parts` [1, 2, …] |
+| `exp_ln` | courbe de l'exponentielle et son reflet, le logarithme népérien | 4 | aucune |
+| `echelle_log` | suite géométrique sur échelle ordinaire, puis logarithmique où elle devient une droite | 4 | `u0`, `q`, `n`, `y`, `decades`, `nom_x`, `nom_y` |
 
 Manim tourne dans son propre environnement (`LMEC_MANIM_PYTHON`, action `.github/actions/manim` sur GitHub
 Actions) ; sans LaTeX, les formules passent par le mathtext de matplotlib. Les images sont gardées dans
