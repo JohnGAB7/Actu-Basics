@@ -9,9 +9,9 @@ Statistics path, video 33 · Prerequisites: videos 9 (standard deviation) and 32
 | Statistic | Standard error | Estimated from the sample |
 |---|---|---|
 | Mean x̄ of n independent observations | σ ÷ √n | s ÷ √n |
-| Proportion p̂ | √(p(1 − p) ÷ n) | √(p̂(1 − p̂) ÷ n) |
+| Proportion p̂ | √(p × (1 − p) ÷ n) | √(p̂ × (1 − p̂) ÷ n) |
 
-**Proof.** The variances of independent variables add up: Var(X₁ + … + Xₙ) = nσ². Dividing by n divides the variance by n²: Var(X̄) = nσ² ÷ n² = σ² ÷ n, so SE = σ ÷ √n. A proportion is the mean of ones (yes) and zeros (no): E(X) = p, E(X²) = p, so σ² = p − p² = p(1 − p).
+**Proof.** Var(X + Y) = Var(X) + Var(Y) + 2 × Cov(X, Y), and the covariance of independent variables is zero (video 13): Var(X₁ + … + Xₙ) = n × σ². Dividing by n divides the variance by n²: Var(X̄) = n × σ² ÷ n² = σ² ÷ n, so SE = σ ÷ √n. A proportion is the mean of ones (yes) and zeros (no): E(X) = p, E(X²) = p, so σ² = E(X²) − E(X)² = p − p² = p × (1 − p).
 
 **Good to know.** Four times as many people: half the error. The standard deviation describes individuals; the standard error describes the statistic, from one sample to another.
 
@@ -19,11 +19,11 @@ Statistics path, video 33 · Prerequisites: videos 9 (standard deviation) and 32
 
 **Definition.** For a random draw of n people, with at least 10 yes and 10 no:
 
-E = 1.96 × √(p̂(1 − p̂) ÷ n), and the interval goes from p̂ − E to p̂ + E.
+E = 1.96 × √(p̂ × (1 − p̂) ÷ n), and the interval goes from p̂ − E to p̂ + E.
 
 The number 1.96 comes from the normal distribution: 95% of the values lie within 1.96 standard deviations of the centre.
 
-**Quick rule.** p(1 − p) = 1/4 − (p − 1/2)² ≤ 1/4, so E ≤ 0.98 ÷ √n, which is less than **1 ÷ √n**. For 1,000 people: about 3 points.
+**Quick rule.** p × (1 − p) = 1/4 − (p − 1/2)² ≤ 1/4, so E ≤ 0.98 ÷ √n, which is less than **1 ÷ √n**. For 1,000 people: about 3 points.
 
 **Example.** 216 yes out of 400: p̂ = 0.54; SE ≈ 0.0249; E ≈ 0.049. Result: 54% ± 4.9 points, from 49.1% to 58.9%. The interval contains 50%: the majority is not proven.
 
@@ -31,7 +31,7 @@ The number 1.96 comes from the normal distribution: 95% of the values lie within
 
 ## 3. Choosing n, comparing, knowing the limits
 
-- **Sample size**: n ≥ (1.96 ÷ E)² × p(1 − p), rounded up. With no information on p, use 1/4. Margin of 3 points: n = 1,068.
+- **Sample size**: n ≥ (1.96 ÷ E)² × p × (1 − p), rounded up. With no information on p, use 1/4. Margin of 3 points: n = 1,068.
 - **Lead between two candidates in the same poll**: SE = √((p_A + p_B − (p_A − p_B)²) ÷ n). With 46% to 42% among 1,000 people: margin of the lead ≈ 5.8 points, more than 4: lead not proven.
 - **Draw without replacement**: multiply the standard error by √((N − n) ÷ (N − 1)), almost 1 when the population N is large.
 - **Limit**: the margin measures only the luck of the draw, never the biases (badly chosen sample, leading question, refusal to answer).

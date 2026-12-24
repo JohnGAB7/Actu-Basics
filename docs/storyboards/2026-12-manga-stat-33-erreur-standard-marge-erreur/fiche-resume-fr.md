@@ -9,9 +9,9 @@ Parcours statistique, vidéo 33 · Prérequis : vidéos 9 (écart-type) et 32 (d
 | Statistique | Erreur standard | Estimée avec l'échantillon |
 |---|---|---|
 | Moyenne x̄ de n observations indépendantes | σ ÷ √n | s ÷ √n |
-| Proportion p̂ | √(p(1 − p) ÷ n) | √(p̂(1 − p̂) ÷ n) |
+| Proportion p̂ | √(p × (1 − p) ÷ n) | √(p̂ × (1 − p̂) ÷ n) |
 
-**Démonstration.** Les variances de variables indépendantes s'ajoutent : Var(X₁ + … + Xₙ) = nσ². Diviser par n divise la variance par n² : Var(X̄) = nσ² ÷ n² = σ² ÷ n, d'où ES = σ ÷ √n. Une proportion est la moyenne de 1 (oui) et de 0 (non) : E(X) = p, E(X²) = p, donc σ² = p − p² = p(1 − p).
+**Démonstration.** Var(X + Y) = Var(X) + Var(Y) + 2 × Cov(X, Y), et la covariance de variables indépendantes est nulle (vidéo 13) : Var(X₁ + … + Xₙ) = n × σ². Diviser par n divise la variance par n² : Var(X̄) = n × σ² ÷ n² = σ² ÷ n, d'où ES = σ ÷ √n. Une proportion est la moyenne de 1 (oui) et de 0 (non) : E(X) = p, E(X²) = p, donc σ² = E(X²) − E(X)² = p − p² = p × (1 − p).
 
 **À savoir.** Quatre fois plus de personnes : erreur divisée par deux. L'écart-type décrit les individus ; l'erreur standard décrit la statistique, d'un échantillon à l'autre.
 
@@ -19,11 +19,11 @@ Parcours statistique, vidéo 33 · Prérequis : vidéos 9 (écart-type) et 32 (d
 
 **Définition.** Pour un tirage aléatoire de n personnes, avec au moins 10 oui et 10 non :
 
-E = 1,96 × √(p̂(1 − p̂) ÷ n), et l'intervalle va de p̂ − E à p̂ + E.
+E = 1,96 × √(p̂ × (1 − p̂) ÷ n), et l'intervalle va de p̂ − E à p̂ + E.
 
 Le nombre 1,96 vient de la loi normale : 95 % des valeurs sont à moins de 1,96 écart-type du centre.
 
-**Règle rapide.** p(1 − p) = 1/4 − (p − 1/2)² ≤ 1/4, donc E ≤ 0,98 ÷ √n, soit moins de **1 ÷ √n**. Pour 1 000 personnes : environ 3 points.
+**Règle rapide.** p × (1 − p) = 1/4 − (p − 1/2)² ≤ 1/4, donc E ≤ 0,98 ÷ √n, soit moins de **1 ÷ √n**. Pour 1 000 personnes : environ 3 points.
 
 **Exemple.** 216 oui sur 400 : p̂ = 0,54 ; ES ≈ 0,0249 ; E ≈ 0,049. Résultat : 54 % ± 4,9 points, de 49,1 % à 58,9 %. L'intervalle contient 50 % : la majorité n'est pas prouvée.
 
@@ -31,7 +31,7 @@ Le nombre 1,96 vient de la loi normale : 95 % des valeurs sont à moins de 1,96 
 
 ## 3. Choisir n, comparer, connaître les limites
 
-- **Taille de l'échantillon** : n ≥ (1,96 ÷ E)² × p(1 − p), arrondi au-dessus. Sans information sur p, prendre 1/4. Marge de 3 points : n = 1 068.
+- **Taille de l'échantillon** : n ≥ (1,96 ÷ E)² × p × (1 − p), arrondi au-dessus. Sans information sur p, prendre 1/4. Marge de 3 points : n = 1 068.
 - **Avance entre deux candidats du même sondage** : ES = √((p_A + p_B − (p_A − p_B)²) ÷ n). Avec 46 % contre 42 % sur 1 000 personnes : marge de l'avance ≈ 5,8 points, plus que 4 : avance non prouvée.
 - **Tirage sans remise** : multiplier l'erreur standard par √((N − n) ÷ (N − 1)), presque 1 quand la population N est grande.
 - **Limite** : la marge mesure seulement le hasard du tirage, jamais les biais (échantillon mal choisi, question orientée, refus de répondre).

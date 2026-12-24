@@ -228,7 +228,7 @@ def variance_proportion(o, d):
     g.add(o.formule("p", taille=52).move_to(o.px((R.x0 + R.x1) / 2, R.y1 + 90)))
     pt = lambda p: o.px(X(p), R.y(p * (1 - p), 0, haut))                  # noqa: E731
     courbe = mn.VMobject(color=BLEU, stroke_width=10).set_points_as_corners([pt(i / 200) for i in range(201)])
-    nom = o.formule("p(1-p)", taille=62, couleur=BLEU).move_to(o.px(X(0.72), R.y(0.1, 0, haut)))
+    nom = o.formule(r"p\times(1-p)", taille=62, couleur=BLEU).move_to(o.px(X(0.72), R.y(0.1, 0, haut)))
     xc = (R.x1 + x1) / 2 + 20
     larg = o.lg_px(x1 - R.x1 - 60)
     H = y1 - y0
@@ -256,7 +256,7 @@ def variance_proportion(o, d):
 
     def e_sommet():
         gd, r, _ = ligne(0.5, ALERTE)
-        c = o.carte(o.formule(r"p(1-p)\leq\dfrac{1}{4}", taille=84), fond=OR)
+        c = o.carte(o.formule(r"p\times(1-p)\leq\dfrac{1}{4}", taille=84), fond=OR)
         if c.width > larg:
             c.scale_to_fit_width(larg)
         c.move_to(o.px(xc, y0 + H * 0.76))
