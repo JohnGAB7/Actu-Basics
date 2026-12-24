@@ -1,0 +1,559 @@
+# Parcours actuariel, vidéo 2 (DEC-082, DEC-085) : « Intérêt simple et intérêt composé : faire grandir une somme ».
+# BROUILLON, non validé par JG. Écrite le 15/12/2026 par le fil « Refaire le Parcours Actuariat en manga »
+# (plan : docs/parcours/parcours-actuariel-manga.md). Exemples et exercices neufs (DEC-054).
+# Compétences : définir l'intérêt et le taux d'intérêt ; calculer une valeur acquise à intérêt simple C(1 + i t) et à
+# intérêt composé C(1 + i)^t, y compris sur une durée non entière ; comparer les deux ; retrouver le taux ou la durée
+# (logarithme népérien) ; temps de doublement.
+# Prérequis : pourcentages, puissances, logarithme népérien (niveau bac) ; vidéo 1 du parcours.
+# Convention : taux annuel, temps en années ; intérêt composé une fois par an (taux effectif annuel). Montants en euros.
+# Fil rouge proposé : l'épargne de Marvette (100 € par mois de 30 à 65 ans, vidéo 1) ; on suit ici sa première année
+# de versements, 1 200 €, placée 35 ans à 3 %. Actu-Basics Assurance / Insurance : entreprise fictive, annoncée.
+# Images : objets/plantes-croissance.png (Pixabay 154734) et objets/banque.png (Pixabay 2010880), DEC-063.
+id: 2026-12-manga-act-02-interet-simple-compose
+type_fiche: manga
+langues: [fr, en]
+competence:
+  fr: "Calculer une valeur acquise à intérêt simple et à intérêt composé, les comparer, et retrouver un taux ou une durée"
+  en: "Compute an accumulated value under simple and compound interest, compare them, and find a rate or a term"
+validation:
+  statut: brouillon
+
+editions:
+  fr:
+    titre: "Intérêt simple et intérêt composé : faire grandir une somme | Parcours actuariel 2"
+    miniature: "1 200 € DEVIENNENT 3 377 €"
+    description: >-
+      Deuxième épisode du Parcours actuariel, du niveau bac jusqu'aux examens professionnels d'actuariat. Combien
+      vaudra demain l'argent placé aujourd'hui ? Tu apprends à calculer une valeur acquise à intérêt simple,
+      C(1 + i t), puis à intérêt composé, C(1 + i) puissance t, à les comparer année par année, et à retrouver un taux
+      ou une durée avec le logarithme népérien, jusqu'au temps de doublement d'un capital. Définitions formelles,
+      animation des deux croissances, exemples résolus pas à pas, erreurs fréquentes et exercices corrigés jusqu'au
+      type examen. Fil rouge : l'épargne-retraite de Marvette chez Actu-Basics Assurance, une entreprise fictive.
+    hashtags: ["#actuariat", "#interetscomposes", "#mathsfinancieres", "#maths", "#manga"]
+  en:
+    titre: "Simple and compound interest: growing a sum of money | Actuarial path 2"
+    miniature: "€1,200 BECOMES €3,377"
+    description: >-
+      Second episode of the Actuarial path, from high school to professional actuarial exams. How much will money
+      invested today be worth tomorrow? You learn to compute an accumulated value under simple interest, C(1 + i t),
+      then under compound interest, C(1 + i) to the power t, to compare them year by year, and to find a rate or a
+      term with the natural logarithm, up to the doubling time of a capital. Formal definitions, an animation of the
+      two kinds of growth, worked examples step by step, common mistakes and solved exercises up to exam level. Common
+      thread: Marvette's retirement savings at Actu-Basics Insurance, a fictional company.
+    hashtags: ["#actuarial", "#compoundinterest", "#financialmath", "#maths", "#manga"]
+
+pages:
+  # ------------------------------------------------------------------ ouverture
+  - type: scene
+    decor: bureau-assurance
+    decor_trace: true
+    ambiance: bureau
+    bruitages: [{nom: jingle, a: [-1, 0.0], volume: 2.5}]
+    pause_debut: 3.0
+    opacite_decor: 0.65
+    profondeur: 30
+    objets: [{nom: plantes-croissance, x: 1000, y: 600, hauteur: 300, anim: trace, a: [1, 0.2]}]
+    persos: [{nom: john-salue, x: 330, hauteur: 600}, {nom: marvette-reflechie, x: 1620, hauteur: 540, a: [1, 0.0]}]
+    bulles:
+      - {texte: {fr: "Mes 1 200 € vont-ils vraiment grandir ?", en: "Will my €1,200 really grow?"}, x: 1000, y: 210, largeur: 520, a: [2, 0.2], queue: [0.8, 1.2]}
+    cartouche: {texte: {fr: "Un euro d'aujourd'hui n'est pas un euro de demain", en: "A euro today is not a euro tomorrow"}, a: [3, 0.0]}
+    voix:
+      fr: ["Bonjour et bienvenue dans le parcours actuariel d'Actu-Basics ! John, notre actuaire, est de retour pour nous guider.",
+           "Tu te souviens de Marvette ? Elle verse cent euros par mois sur son épargne-retraite, chez Actu-Basics Assurance, une entreprise fictive.",
+           "Sa première année de versements, mille deux cents euros, va rester placée trente-cinq ans. Combien vaudra-t-elle à soixante-cinq ans ?",
+           "Pour répondre, il faut comprendre comment une somme grandit avec le temps. C'est le sujet de cet épisode, l'intérêt simple et l'intérêt composé."]
+      en: ["Hello and welcome to the Actu-Basics actuarial path! John, our actuary, is back to guide us.",
+           "Do you remember Marvette? She pays one hundred euros a month into her retirement savings, at Actu-Basics Insurance, a fictional company.",
+           "Her first year of payments, one thousand two hundred euros, will stay invested for thirty-five years. How much will it be worth at sixty-five?",
+           "To answer, we must understand how a sum of money grows over time. That is the topic of this episode, simple interest and compound interest."]
+
+  - type: scene
+    titre: {fr: "LA QUESTION D'EXAMEN", en: "THE EXAM QUESTION"}
+    decor: bureau-assurance
+    opacite_decor: 0.3
+    x_liste: 620
+    liste:
+      - {texte: {fr: "5 000 € deviennent 6 000 € en 4 ans", en: "€5,000 becomes €6,000 in 4 years"}, a: [0, 0.4]}
+      - {texte: {fr: "Intérêt composé : quel taux annuel ?", en: "Compound interest: what annual rate?"}, a: [0, 0.8]}
+      - {texte: {fr: "En combien de temps la somme double-t-elle ?", en: "How long until the sum doubles?"}, a: [1, 0.2]}
+    persos: [{nom: cubo-montre, x: 1700, hauteur: 380}]
+    voix:
+      fr: ["À la fin de cette vidéo, tu sauras résoudre ce problème de type examen. Une somme de cinq mille euros, placée à intérêt composé, devient six mille euros en quatre ans. Quel est le taux annuel ?",
+           "Et à ce taux, en combien de temps la somme de départ double-t-elle ? On le résoudra ensemble à la fin."]
+      en: ["By the end of this video, you will solve this exam-style problem. A sum of five thousand euros, invested at compound interest, becomes six thousand euros in four years. What is the annual rate?",
+           "And at this rate, how long does it take for the starting sum to double? We will solve it together at the end."]
+
+  - type: scene
+    decor: bureau-assurance
+    opacite_decor: 0.35
+    persos: [{nom: cubo-face, x: 960, hauteur: 520}]
+    bulles: [{texte: {fr: "Prérequis : puissances et logarithme !", en: "Prerequisites: powers and logarithm!"}, x: 960, y: 230, largeur: 600, a: [0, 0.2]}]
+    voix:
+      fr: ["Pour cet épisode, tu as besoin des pourcentages, des puissances et, au dernier chapitre, du logarithme népérien vu au lycée. Revois aussi la vidéo un du parcours, le métier d'actuaire."]
+      en: ["For this episode, you need percentages, powers and, in the last chapter, the natural logarithm from high school. Also review video one of the path, the actuarial profession."]
+
+  - type: scene
+    titre: {fr: "AU PROGRAMME", en: "WHAT YOU WILL LEARN"}
+    x_liste: 880
+    liste:
+      - {texte: {fr: "L'intérêt et l'intérêt simple", en: "Interest and simple interest"}, a: [1, 0.0]}
+      - {texte: {fr: "L'intérêt composé", en: "Compound interest"}, a: [2, 0.0]}
+      - {texte: {fr: "Retrouver un taux ou une durée", en: "Finding a rate or a term"}, a: [3, 0.0]}
+    persos: [{nom: john-presente, x: 370, hauteur: 520}]
+    voix:
+      fr: ["Voici les trois chapitres de cet épisode.",
+           "Un, ce qu'est un intérêt, et la manière la plus simple de le calculer, l'intérêt simple.",
+           "Deux, l'intérêt composé, où les intérêts rapportent à leur tour des intérêts.",
+           "Trois, faire le chemin inverse, retrouver un taux ou une durée, et le temps de doublement d'un capital."]
+      en: ["Here are the three chapters of this episode.",
+           "One, what interest is, and the simplest way to compute it, simple interest.",
+           "Two, compound interest, where interest in turn earns interest.",
+           "Three, going the other way, finding a rate or a term, and the doubling time of a capital."]
+
+  # ------------------------------------------------------------------ chapitre 1 · l'intérêt simple
+  - type: scene
+    titre: {fr: "CHAPITRE 1", en: "CHAPTER 1"}
+    sous_titre: {fr: "l'intérêt simple", en: "simple interest"}
+    decor: marche
+    decor_trace: true
+    ambiance: marche
+    profondeur: 24
+    objets: [{nom: liasse-billets, x: 1000, y: 580, hauteur: 240, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: lina-reflechie, x: 330, hauteur: 520}]
+    bulles: [{texte: {fr: "Pourquoi rendre plus que ce qu'on a emprunté ?", en: "Why pay back more than you borrowed?"}, x: 1320, y: 330, largeur: 460, a: [0, 0.6]}]
+    voix:
+      fr: ["Passons au chapitre un, l'intérêt simple. Au marché, Moussa veut emprunter de l'argent pour acheter une deuxième moto-taxi.",
+           "Lina se demande pourquoi il devra rendre plus que ce qu'il a emprunté. La réponse tient en un mot, le temps. Celui qui prête se prive de son argent, et il veut être payé pour cela."]
+      en: ["Let us move on to chapter one, simple interest. At the market, Moussa wants to borrow money to buy a second motorbike taxi.",
+           "Lina wonders why he will have to pay back more than he borrowed. The answer fits in one word, time. The lender goes without their money, and wants to be paid for it."]
+
+  - type: definition
+    style: tableau
+    perso_parle: false
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "intérêt et taux d'intérêt", en: "interest and interest rate"}
+    hypotheses:
+      fr: "L'intérêt est le prix payé pour l'usage d'un capital pendant une durée. Le taux d'intérêt annuel i\nest l'intérêt d'une année divisé par le capital placé au début de cette année."
+      en: "Interest is the price paid for the use of a capital over a period. The annual interest rate i\nis one year's interest divided by the capital invested at the start of that year."
+    formule: {fr: 'i=\dfrac{\text{intérêt de l’année}}{\text{capital en début d’année}}', en: 'i=\dfrac{\text{interest for the year}}{\text{capital at the start of the year}}'}
+    lecture: {fr: "Valeur acquise A(t) : ce que vaut le capital C après t années", en: "Accumulated value A(t): what capital C is worth after t years"}
+    voix:
+      fr: ["Définition. L'intérêt est le prix payé pour l'usage d'un capital pendant une durée. Le taux d'intérêt annuel, noté i, est l'intérêt d'une année divisé par le capital placé au début de cette année.",
+           "Dit simplement, c'est le loyer de l'argent. Si tu places cent euros et que tu en retrouves cent cinq un an plus tard, l'intérêt vaut cinq euros et le taux vaut cinq pour cent. Ce que vaut le capital après t années s'appelle sa valeur acquise, notée A de t."]
+      en: ["Definition. Interest is the price paid for the use of a capital over a period. The annual interest rate, written i, is one year's interest divided by the capital invested at the start of that year.",
+           "Put simply, it is the rent paid on money. If you invest one hundred euros and get one hundred and five a year later, the interest is five euros and the rate is five percent. What the capital is worth after t years is called its accumulated value, written A of t."]
+
+  - type: definition
+    style: tableau
+    perso_parle: false
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "l'intérêt simple", en: "simple interest"}
+    hypotheses:
+      fr: "À intérêt simple, chaque année rapporte le même intérêt C × i, calculé sur le capital de départ seulement.\nAprès t années (t peut être une fraction d'année) :"
+      en: "Under simple interest, each year earns the same interest C × i, computed on the starting capital only.\nAfter t years (t may be a fraction of a year):"
+    formule: 'A(t)=C\,(1+i\,t)'
+    lecture: {fr: "Les intérêts s'ajoutent, mais ne rapportent rien", en: "Interest piles up, but earns nothing"}
+    voix:
+      fr: ["Définition. À intérêt simple, chaque année rapporte le même intérêt, C fois i, calculé uniquement sur le capital de départ. Après t années, la valeur acquise vaut C fois un plus i t. Ici t peut aussi être une fraction d'année.",
+           "Dit simplement, les intérêts s'empilent à côté du capital, mais eux-mêmes ne rapportent rien. La valeur acquise grandit en ligne droite."]
+      en: ["Definition. Under simple interest, each year earns the same interest, C times i, computed only on the starting capital. After t years, the accumulated value is C times one plus i t. Here t can also be a fraction of a year.",
+           "Put simply, the interest piles up next to the capital, but earns nothing itself. The accumulated value grows in a straight line."]
+
+  - type: calcul
+    titre: {fr: "EXEMPLE 1.1", en: "EXAMPLE 1.1"}
+    sous_titre: {fr: "le prêt de Moussa", en: "Moussa's loan"}
+    cartouche: {fr: "2 000 € empruntés · intérêt simple de 5 % par an · 3 ans", en: "€2,000 borrowed · 5% simple interest a year · 3 years"}
+    lignes:
+      - {largeur: 820, tex: {fr: '2\,000\times 0{,}05=100\ \text{€ par an}', en: '2{,}000\times 0.05=\text{€}100\ \text{a year}'}, a: [0, 0.6]}
+      - {largeur: 820, tex: {fr: '1+0{,}05\times 3=1{,}15', en: '1+0.05\times 3=1.15'}, a: [1, 0.1]}
+      - {largeur: 820, tex: {fr: 'A(3)=2\,000\times 1{,}15', en: 'A(3)=2{,}000\times 1.15'}, a: [1, 0.4]}
+    resultat: {tex: {fr: 'A(3)=2\,300\ \text{€}', en: 'A(3)=\text{€}2{,}300'}, a: [1, 0.8]}
+    verification:
+      a: [2, 0.3]
+      bulle: {fr: "3 fois 100 € d'intérêts : 300 €", en: "3 times €100 of interest: €300"}
+    objets: [{nom: moto-taxi, x: 1700, y: 620, hauteur: 260, anim: trace, a: [0, 0.2]}]
+    voix:
+      fr: ["Exemple résolu. Moussa emprunte deux mille euros à intérêt simple, au taux de cinq pour cent par an, pendant trois ans. Chaque année, l'intérêt vaut deux mille fois zéro virgule zéro cinq, soit cent euros.",
+           "Après trois ans, la valeur acquise vaut deux mille fois un plus zéro virgule zéro cinq fois trois, c'est-à-dire deux mille fois un virgule quinze. Moussa doit rendre deux mille trois cents euros.",
+           "Vérifions. Trois années à cent euros d'intérêts font trois cents euros, ajoutés aux deux mille euros empruntés."]
+      en: ["Worked example. Moussa borrows two thousand euros at simple interest, at a rate of five percent a year, for three years. Each year, the interest is two thousand times zero point zero five, which is one hundred euros.",
+           "After three years, the accumulated value is two thousand times one plus zero point zero five times three, that is, two thousand times one point one five. Moussa must pay back two thousand three hundred euros.",
+           "Let us check. Three years at one hundred euros of interest make three hundred euros, added to the two thousand euros borrowed."]
+
+  - type: calcul
+    titre: {fr: "EXEMPLE 1.2", en: "EXAMPLE 1.2"}
+    sous_titre: {fr: "une durée de 9 mois", en: "a term of 9 months"}
+    cartouche: {fr: "Même prêt · remboursé après 9 mois · le temps se compte en années", en: "Same loan · repaid after 9 months · time is counted in years"}
+    lignes:
+      - {largeur: 820, tex: {fr: 't=\dfrac{9}{12}=0{,}75\ \text{an}', en: 't=\dfrac{9}{12}=0.75\ \text{year}'}, a: [0, 0.6]}
+      - {largeur: 820, tex: {fr: '1+0{,}05\times 0{,}75=1{,}0375', en: '1+0.05\times 0.75=1.0375'}, a: [1, 0.1]}
+      - {largeur: 820, tex: {fr: 'A=2\,000\times 1{,}0375', en: 'A=2{,}000\times 1.0375'}, a: [1, 0.4]}
+    resultat: {tex: {fr: 'A=2\,075\ \text{€}', en: 'A=\text{€}2{,}075'}, a: [1, 0.8]}
+    verification:
+      a: [2, 0.2]
+      bulle: {fr: "Les trois quarts de 100 € : 75 €", en: "Three quarters of €100: €75"}
+    voix:
+      fr: ["Exemple résolu. Moussa rembourse finalement après neuf mois. Le taux est annuel, donc le temps doit être compté en années. Neuf mois font neuf douzièmes d'année, soit zéro virgule soixante-quinze an.",
+           "La valeur acquise vaut deux mille fois un plus zéro virgule zéro cinq fois zéro virgule soixante-quinze, soit deux mille fois un virgule zéro trois sept cinq. Moussa rend deux mille soixante-quinze euros.",
+           "C'est logique. En trois quarts d'année, il paie les trois quarts de l'intérêt annuel de cent euros, soit soixante-quinze euros."]
+      en: ["Worked example. Moussa finally repays after nine months. The rate is annual, so time must be counted in years. Nine months make nine twelfths of a year, which is zero point seven five years.",
+           "The accumulated value is two thousand times one plus zero point zero five times zero point seven five, which is two thousand times one point zero three seven five. Moussa pays back two thousand and seventy-five euros.",
+           "That makes sense. In three quarters of a year, he pays three quarters of the yearly interest of one hundred euros, which is seventy-five euros."]
+
+  - type: erreur
+    titre: {fr: "ERREUR FRÉQUENTE", en: "COMMON MISTAKE"}
+    bulle: {fr: "9 mois, donc t = 9 ?", en: "9 months, so t = 9?"}
+    faux: {fr: '2\,000\times(1+0{,}05\times 9)=2\,900\ \text{€}', en: '2{,}000\times(1+0.05\times 9)=\text{€}2{,}900'}
+    explication: {fr: '\text{taux annuel}\ \Rightarrow\ t\ \text{en années : }t=9/12=0{,}75', en: '\text{annual rate}\ \Rightarrow\ t\ \text{in years: }t=9/12=0.75'}
+    cartouche: {fr: "900 € d'intérêts pour 9 mois, plus que pour 3 ans : le résultat doit alerter.", en: "€900 of interest for 9 months, more than for 3 years: the result should ring a bell."}
+    correction: {fr: '2\,000\times(1+0{,}05\times 0{,}75)=2\,075\ \text{€}', en: '2{,}000\times(1+0.05\times 0.75)=\text{€}2{,}075'}
+    voix:
+      fr: ["Erreur fréquente, mettre le nombre de mois à la place de t. On trouve alors deux mille neuf cents euros, soit neuf cents euros d'intérêts pour neuf mois, plus que pour trois ans !",
+           "Le taux et la durée doivent être dans la même unité. Avec un taux annuel, t se compte en années, et neuf mois font zéro virgule soixante-quinze an. La bonne réponse est deux mille soixante-quinze euros."]
+      en: ["A common mistake is putting the number of months in place of t. You then get two thousand nine hundred euros, that is, nine hundred euros of interest for nine months, more than for three years!",
+           "The rate and the term must use the same unit. With an annual rate, t is counted in years, and nine months make zero point seven five years. The right answer is two thousand and seventy-five euros."]
+
+  - type: exercice
+    sous_titre: {fr: "exercice 1.1 · application", en: "exercise 1.1 · direct application"}
+    pause: 6
+    enonce:
+      fr: "Lina place 1 500 € à 4 % d'intérêt simple, 2 ans et demi.\nQuelle est la valeur acquise ?"
+      en: "Lina invests €1,500 at 4% simple interest for 2.5 years.\nWhat is the accumulated value?"
+    lignes:
+      - {largeur: 820, tex: {fr: 't=2{,}5\qquad 0{,}04\times 2{,}5=0{,}10', en: 't=2.5\qquad 0.04\times 2.5=0.10'}, a: [1, 0.3]}
+      - {largeur: 820, tex: {fr: 'A=1\,500\times(1+0{,}10)=1\,500\times 1{,}10', en: 'A=1{,}500\times(1+0.10)=1{,}500\times 1.10'}, a: [2, 0.2]}
+    resultat: {tex: {fr: 'A=1\,650\ \text{€}', en: 'A=\text{€}1{,}650'}}
+    voix:
+      fr: ["À toi de jouer maintenant ! Lina place mille cinq cents euros à intérêt simple, au taux de quatre pour cent par an, pendant deux ans et demi. Quelle est la valeur acquise ? Mets la vidéo sur pause.",
+           "Deux ans et demi font t égal deux virgule cinq. Zéro virgule zéro quatre fois deux virgule cinq donne zéro virgule dix.",
+           "La valeur acquise vaut mille cinq cents fois un virgule dix.",
+           "Lina retrouve mille six cent cinquante euros, dont cent cinquante euros d'intérêts."]
+      en: ["Your turn now! Lina invests one thousand five hundred euros at simple interest, at a rate of four percent a year, for two and a half years. What is the accumulated value? Pause the video.",
+           "Two and a half years means t equals two point five. Zero point zero four times two point five gives zero point one zero.",
+           "The accumulated value is one thousand five hundred times one point one zero.",
+           "Lina gets back one thousand six hundred and fifty euros, including one hundred and fifty euros of interest."]
+
+  # ------------------------------------------------------------------ chapitre 2 · l'intérêt composé
+  - type: scene
+    titre: {fr: "CHAPITRE 2", en: "CHAPTER 2"}
+    sous_titre: {fr: "l'intérêt composé", en: "compound interest"}
+    decor: bureau-assurance
+    decor_trace: true
+    ambiance: bureau
+    profondeur: 24
+    objets: [{nom: banque, x: 1000, y: 560, hauteur: 300, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: marvette-surprise, x: 330, hauteur: 540}]
+    bulles: [{texte: {fr: "Et si mes intérêts rapportaient aussi ?", en: "What if my interest earned interest too?"}, x: 1320, y: 330, largeur: 460, a: [0, 0.6]}]
+    voix:
+      fr: ["Passons au chapitre deux, l'intérêt composé. Marvette laisse ses intérêts sur son compte au lieu de les retirer.",
+           "Alors, l'année suivante, ces intérêts rapportent à leur tour des intérêts. C'est la règle de presque tous les placements, de l'épargne et des contrats d'assurance vie."]
+      en: ["Let us move on to chapter two, compound interest. Marvette leaves her interest in her account instead of taking it out.",
+           "So, the following year, that interest earns interest in turn. This is the rule for almost all investments, savings and life insurance contracts."]
+
+  - type: definition
+    style: tableau
+    perso_parle: false
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "l'intérêt composé", en: "compound interest"}
+    hypotheses:
+      fr: "À intérêt composé, l'intérêt de chaque année s'ajoute au capital et rapporte à son tour.\nChaque année, le capital est multiplié par (1 + i) ; après t années :"
+      en: "Under compound interest, each year's interest is added to the capital and earns in turn.\nEach year, the capital is multiplied by (1 + i); after t years:"
+    formule: 'A(t)=C\,(1+i)^{t}'
+    lecture: {fr: "(1 + i) est le facteur d'accumulation d'une année", en: "(1 + i) is the accumulation factor for one year"}
+    voix:
+      fr: ["Définition. À intérêt composé, l'intérêt de chaque année s'ajoute au capital et rapporte à son tour des intérêts. Chaque année, le capital est donc multiplié par un plus i. Après t années, la valeur acquise vaut C fois un plus i, puissance t.",
+           "Dit simplement, on ne rajoute plus le même montant chaque année, on multiplie toujours par le même nombre. Le nombre un plus i s'appelle le facteur d'accumulation."]
+      en: ["Definition. Under compound interest, each year's interest is added to the capital and in turn earns interest. Each year, the capital is therefore multiplied by one plus i. After t years, the accumulated value is C times one plus i, to the power t.",
+           "Put simply, we no longer add the same amount each year, we always multiply by the same number. The number one plus i is called the accumulation factor."]
+
+  - type: tableau
+    titre: {fr: "EXEMPLE 2.1", en: "EXAMPLE 2.1"}
+    sous_titre: {fr: "1 000 € à 10 %, année par année", en: "€1,000 at 10%, year by year"}
+    colonnes: [{fr: "Année", en: "Year"}, {fr: "Capital au début", en: "Capital at start"}, {fr: "Intérêt de 10 %", en: "10% interest"}, {fr: "Capital à la fin", en: "Capital at end"}]
+    lignes:
+      - [{fr: "1", en: "1"}, {fr: "1 000 €", en: "€1,000"}, {fr: "100 €", en: "€100"}, {fr: "1 100 €", en: "€1,100"}]
+      - [{fr: "2", en: "2"}, {fr: "1 100 €", en: "€1,100"}, {fr: "110 €", en: "€110"}, {fr: "1 210 €", en: "€1,210"}]
+      - [{fr: "3", en: "3"}, {fr: "1 210 €", en: "€1,210"}, {fr: "121 €", en: "€121"}, {fr: "1 331 €", en: "€1,331"}]
+      - [{fr: "4", en: "4"}, {fr: "1 331 €", en: "€1,331"}, {fr: "133,10 €", en: "€133.10"}, {fr: "1 464,10 €", en: "€1,464.10"}]
+      - [{fr: "5", en: "5"}, {fr: "1 464,10 €", en: "€1,464.10"}, {fr: "146,41 €", en: "€146.41"}, {fr: "1 610,51 €", en: "€1,610.51"}]
+    a_lignes: {0: [0, 0.3], 1: [0, 0.45], 2: [0, 0.6], 3: [0, 0.75], 4: [0, 0.9]}
+    reponses: [2, 3]
+    a_reponses: {0: [1, 0.1], 1: [1, 0.4], 2: [1, 0.7], 3: [2, 0.1], 4: [2, 0.4]}
+    surligne: [{ligne: 4, colonne: 3, a: [2, 0.8], etiquette: {fr: "1 000 × 1,1 puissance 5", en: "1,000 × 1.1 to the power 5"}}]
+    perso: marvette-montre
+    voix:
+      fr: ["Exemple résolu. Marvette place mille euros à intérêt composé, au taux de dix pour cent par an, pendant cinq ans. Remplissons le tableau année par année.",
+           "La première année, dix pour cent de mille euros font cent euros, et le capital devient mille cent euros. La deuxième année, l'intérêt se calcule sur mille cent euros, soit cent dix euros, et le capital devient mille deux cent dix euros. La troisième année, cent vingt et un euros d'intérêt, et mille trois cent trente et un euros.",
+           "La quatrième année, cent trente-trois euros dix d'intérêt, et mille quatre cent soixante-quatre euros dix. La cinquième, cent quarante-six euros quarante et un, et mille six cent dix euros cinquante et un. C'est exactement mille fois un virgule un, puissance cinq."]
+      en: ["Worked example. Marvette invests one thousand euros at compound interest, at ten percent a year, for five years. Let us fill in the table year by year.",
+           "In the first year, ten percent of one thousand euros is one hundred euros, and the capital becomes one thousand one hundred euros. In the second year, the interest is computed on one thousand one hundred euros, which is one hundred and ten euros, and the capital becomes one thousand two hundred and ten euros. In the third year, one hundred and twenty-one euros of interest, and one thousand three hundred and thirty-one euros.",
+           "In the fourth year, one hundred and thirty-three euros ten of interest, and one thousand four hundred and sixty-four euros ten. In the fifth, one hundred and forty-six euros forty-one, and one thousand six hundred and ten euros fifty-one. That is exactly one thousand times one point one, to the power five."]
+
+  - type: vecto
+    titre: {fr: "EXEMPLE 2.2", en: "EXAMPLE 2.2"}
+    sous_titre: {fr: "simple ou composé ?", en: "simple or compound?"}
+    animation: croissance
+    donnees: {capital: 1000, taux: 10, annees: 5}
+    perso: cubo-montre
+    bulle: {fr: "L'écart grandit chaque année !", en: "The gap grows every year!"}
+    a_bulle: [3, 0.6]
+    voix:
+      fr: ["Exemple résolu. Comparons les deux règles pour les mille euros de Marvette, à dix pour cent pendant cinq ans. L'axe vertical part bien de zéro.",
+           "À intérêt simple, chaque année ajoute les mêmes cent euros. Les barres bleues montent en escalier régulier. Après cinq ans, mille fois un plus zéro virgule dix fois cinq donne mille cinq cents euros.",
+           "À intérêt composé, chaque année multiplie par un virgule un. Les barres dorées montent de plus en plus vite. Après cinq ans, on retrouve mille six cent dix euros cinquante et un.",
+           "L'écart vaut cent dix euros cinquante et un. Ce sont les intérêts gagnés par les intérêts, et cet écart grandit chaque année."]
+      en: ["Worked example. Let us compare the two rules for Marvette's thousand euros, at ten percent for five years. The vertical axis does start at zero.",
+           "Under simple interest, each year adds the same one hundred euros. The blue bars climb in an even staircase. After five years, one thousand times one plus zero point one zero times five gives one thousand five hundred euros.",
+           "Under compound interest, each year multiplies by one point one. The golden bars climb faster and faster. After five years, we find one thousand six hundred and ten euros fifty-one again.",
+           "The gap is one hundred and ten euros fifty-one. This is the interest earned by the interest, and this gap grows every year."]
+
+  - type: calcul
+    titre: {fr: "EXEMPLE 2.3", en: "EXAMPLE 2.3"}
+    sous_titre: {fr: "les 1 200 € de Marvette à 65 ans", en: "Marvette's €1,200 at 65"}
+    cartouche: {fr: "Fil rouge · 1 200 € versés à 30 ans · 3 % par an · 35 ans", en: "Common thread · €1,200 paid in at 30 · 3% a year · 35 years"}
+    lignes:
+      - {largeur: 820, tex: {fr: '\text{simple : }1\,200\times 2{,}05=2\,460\ \text{€}', en: '\text{simple: }1{,}200\times 2.05=\text{€}2{,}460'}, a: [0, 0.8]}
+      - {largeur: 820, tex: {fr: '\text{composé : }1{,}03^{35}=2{,}8139', en: '\text{compound: }1.03^{35}=2.8139'}, a: [1, 0.3]}
+      - {largeur: 820, tex: {fr: 'A(35)=1\,200\times 2{,}8139', en: 'A(35)=1{,}200\times 2.8139'}, a: [1, 0.6]}
+    resultat: {tex: {fr: 'A(35)=3\,376{,}63\ \text{€}', en: 'A(35)=\text{€}3{,}376.63'}, a: [1, 0.9]}
+    verification:
+      a: [2, 0.3]
+      bulle: {fr: "917 € de plus grâce aux intérêts des intérêts", en: "€917 more thanks to interest on interest"}
+    objets: [{nom: plantes-croissance, x: 1680, y: 640, hauteur: 220, anim: trace, a: [2, 0.0]}]
+    voix:
+      fr: ["Exemple résolu, le fil rouge. La première année de versements de Marvette, mille deux cents euros, reste placée trente-cinq ans au taux de trois pour cent. À intérêt simple, on aurait mille deux cents fois un plus zéro virgule zéro trois fois trente-cinq, soit mille deux cents fois deux virgule zéro cinq, deux mille quatre cent soixante euros.",
+           "À intérêt composé, on calcule un virgule zéro trois puissance trente-cinq à la calculatrice, environ deux virgule huit un trois neuf. Mille deux cents fois ce facteur donne trois mille trois cent soixante-seize euros soixante-trois.",
+           "Sur une longue durée, l'intérêt composé rapporte environ neuf cent dix-sept euros de plus. Plus la durée est longue, plus l'écart se creuse. C'est pour cela que les actuaires raisonnent toujours à intérêt composé pour la retraite."]
+      en: ["Worked example, the common thread. Marvette's first year of payments, one thousand two hundred euros, stays invested for thirty-five years at three percent. Under simple interest, we would have one thousand two hundred times one plus zero point zero three times thirty-five, which is one thousand two hundred times two point zero five, two thousand four hundred and sixty euros.",
+           "Under compound interest, we compute one point zero three to the power thirty-five on a calculator, about two point eight one three nine. One thousand two hundred times this factor gives three thousand three hundred and seventy-six euros sixty-three.",
+           "Over a long period, compound interest earns about nine hundred and seventeen euros more. The longer the term, the wider the gap. That is why actuaries always reason with compound interest for retirement."]
+
+  - type: erreur
+    titre: {fr: "ERREUR FRÉQUENTE", en: "COMMON MISTAKE"}
+    bulle: {fr: "10 % pendant 5 ans, ça fait 50 % ?", en: "10% for 5 years makes 50%?"}
+    faux: {fr: '1{,}1^{5}=1+0{,}1\times 5=1{,}5', en: '1.1^{5}=1+0.1\times 5=1.5'}
+    explication: {fr: '1{,}1^{5}=1{,}1\times 1{,}1\times 1{,}1\times 1{,}1\times 1{,}1', en: '1.1^{5}=1.1\times 1.1\times 1.1\times 1.1\times 1.1'}
+    cartouche: {fr: "Des pourcentages successifs se multiplient, ils ne s'additionnent pas.", en: "Successive percentages multiply, they do not add up."}
+    correction: {fr: '1{,}1^{5}=1{,}61051\ \Rightarrow\ +61{,}051\ \%', en: '1.1^{5}=1.61051\ \Rightarrow\ +61.051\%'}
+    voix:
+      fr: ["Erreur fréquente, croire que dix pour cent par an pendant cinq ans font cinquante pour cent. C'est le calcul de l'intérêt simple, pas celui de l'intérêt composé.",
+           "Un virgule un puissance cinq, c'est un virgule un multiplié cinq fois par lui-même, soit un virgule six un zéro cinq un. La hausse est de soixante et un virgule zéro cinq un pour cent. Des pourcentages successifs se multiplient, ils ne s'additionnent pas."]
+      en: ["A common mistake is believing that ten percent a year for five years makes fifty percent. That is the simple interest calculation, not the compound one.",
+           "One point one to the power five is one point one multiplied by itself five times, which is one point six one zero five one. The increase is sixty-one point zero five one percent. Successive percentages multiply, they do not add up."]
+
+  - type: exercice
+    sous_titre: {fr: "exercice 2.1 · application", en: "exercise 2.1 · direct application"}
+    pause: 6
+    enonce:
+      fr: "Moussa place 3 000 € à 4 % d'intérêt composé, 3 ans.\nValeur acquise, au centime près ?"
+      en: "Moussa invests €3,000 at 4% compound interest, 3 years.\nAccumulated value, to the nearest cent?"
+    lignes:
+      - {largeur: 820, tex: {fr: '1{,}04^{3}=1{,}04\times 1{,}04\times 1{,}04=1{,}124864', en: '1.04^{3}=1.04\times 1.04\times 1.04=1.124864'}, a: [1, 0.3]}
+      - {largeur: 820, tex: {fr: 'A(3)=3\,000\times 1{,}124864', en: 'A(3)=3{,}000\times 1.124864'}, a: [2, 0.2]}
+    resultat: {tex: {fr: 'A=3\,374{,}59\ \text{€}', en: 'A=\text{€}3{,}374.59'}}
+    voix:
+      fr: ["À toi de jouer maintenant ! Moussa place trois mille euros à intérêt composé, au taux de quatre pour cent par an, pendant trois ans. Quelle est la valeur acquise, au centime près ? Mets la vidéo sur pause.",
+           "Le facteur d'accumulation vaut un virgule zéro quatre. Un virgule zéro quatre puissance trois, c'est un virgule zéro quatre fois un virgule zéro quatre fois un virgule zéro quatre, soit un virgule un deux quatre huit six quatre.",
+           "La valeur acquise vaut trois mille fois un virgule un deux quatre huit six quatre.",
+           "Moussa retrouve trois mille trois cent soixante-quatorze euros cinquante-neuf. À intérêt simple, il n'aurait eu que trois mille trois cent soixante euros."]
+      en: ["Your turn now! Moussa invests three thousand euros at compound interest, at four percent a year, for three years. What is the accumulated value, to the nearest cent? Pause the video.",
+           "The accumulation factor is one point zero four. One point zero four to the power three is one point zero four times one point zero four times one point zero four, which is one point one two four eight six four.",
+           "The accumulated value is three thousand times one point one two four eight six four.",
+           "Moussa gets back three thousand three hundred and seventy-four euros fifty-nine. With simple interest, he would only have had three thousand three hundred and sixty euros."]
+
+  - type: qcm
+    sous_titre: {fr: "exercice 2.2 · intermédiaire", en: "exercise 2.2 · intermediate"}
+    pause: 8
+    enonce:
+      fr: "Pour placer 1 000 € pendant 10 ans, quelle offre rapporte le plus ?"
+      en: "To invest €1,000 for 10 years, which offer earns the most?"
+    choix:
+      - {fr: "5 % à intérêt simple : 1 500 €", en: "5% simple interest: €1,500"}
+      - {fr: "4,5 % à intérêt composé : 1 552,97 €", en: "4.5% compound interest: €1,552.97"}
+      - {fr: "Les deux rapportent autant", en: "Both earn the same"}
+    bonne: 1
+    barrer: [{choix: 0, a: [1, 0.6]}, {choix: 2, a: [2, 0.0]}]
+    a_bonne: [2, 0.3]
+    voix:
+      fr: ["Exercice intermédiaire. Pour placer mille euros pendant dix ans, une banque propose cinq pour cent à intérêt simple, une autre quatre virgule cinq pour cent à intérêt composé. Quelle offre rapporte le plus ? Mets la vidéo sur pause, et calcule les deux valeurs acquises.",
+           "À intérêt simple, mille fois un plus zéro virgule zéro cinq fois dix donne mille cinq cents euros. À intérêt composé, mille fois un virgule zéro quatre cinq puissance dix donne mille cinq cent cinquante-deux euros quatre-vingt-dix-sept.",
+           "La bonne réponse est B. Un taux plus petit peut rapporter plus, s'il est composé et que la durée est assez longue."]
+      en: ["Intermediate exercise. To invest one thousand euros for ten years, one bank offers five percent simple interest, another four point five percent compound interest. Which offer earns the most? Pause the video, and compute both accumulated values.",
+           "Under simple interest, one thousand times one plus zero point zero five times ten gives one thousand five hundred euros. Under compound interest, one thousand times one point zero four five to the power ten gives one thousand five hundred and fifty-two euros ninety-seven.",
+           "The right answer is B. A lower rate can earn more, if it is compounded and the term is long enough."]
+
+  # ------------------------------------------------------------------ chapitre 3 · retrouver un taux ou une durée
+  - type: scene
+    titre: {fr: "CHAPITRE 3", en: "CHAPTER 3"}
+    sous_titre: {fr: "retrouver un taux ou une durée", en: "finding a rate or a term"}
+    decor: bureau-executif
+    decor_trace: true
+    ambiance: bureau
+    profondeur: 24
+    objets: [{nom: sablier, x: 1000, y: 560, hauteur: 280, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: john-determine, x: 330, hauteur: 560}]
+    bulles: [{texte: {fr: "On remonte le temps !", en: "Let us go back in time!"}, x: 1320, y: 340, largeur: 440, a: [0, 0.6]}]
+    voix:
+      fr: ["Passons au chapitre trois, retrouver un taux ou une durée. Souvent, on connaît le capital de départ et le capital d'arrivée, et c'est le taux ou la durée qu'il faut trouver.",
+           "C'est exactement la question d'examen du début. Il suffit d'isoler l'inconnue dans la formule de l'intérêt composé."]
+      en: ["Let us move on to chapter three, finding a rate or a term. Often, we know the starting capital and the final capital, and it is the rate or the term that we must find.",
+           "That is exactly the exam question from the start. We just need to isolate the unknown in the compound interest formula."]
+
+  - type: definition
+    style: tableau
+    perso_parle: false
+    titre: {fr: "FORMULES", en: "FORMULAS"}
+    sous_titre: {fr: "taux et durée à intérêt composé", en: "rate and term under compound interest"}
+    hypotheses:
+      fr: "De A = C (1 + i) puissance t, avec C, A et t connus, ou C, A et i connus\n(ln : logarithme népérien, ln(a puissance t) = t ln a) :"
+      en: "From A = C (1 + i) to the power t, with C, A and t known, or C, A and i known\n(ln: natural logarithm, ln(a to the power t) = t ln a):"
+    formule: 'i=\left(\dfrac{A}{C}\right)^{1/t}-1\qquad t=\dfrac{\ln(A/C)}{\ln(1+i)}'
+    lecture: {fr: "Temps de doublement : A/C = 2, donc t = ln 2 / ln(1 + i)", en: "Doubling time: A/C = 2, so t = ln 2 / ln(1 + i)"}
+    voix:
+      fr: ["Voici les deux formules. On part de A égal C fois un plus i, puissance t. On divise par C, et on obtient un plus i puissance t égal A sur C.",
+           "Si l'on cherche le taux, on élève à la puissance un sur t, puis on retire un. Si l'on cherche la durée, on prend le logarithme népérien des deux côtés, car le logarithme fait descendre la puissance. On obtient t égal logarithme de A sur C, divisé par logarithme de un plus i. Pour le temps de doublement, A sur C vaut deux."]
+      en: ["Here are the two formulas. We start from A equals C times one plus i, to the power t. We divide by C, and we get one plus i to the power t equals A over C.",
+           "To find the rate, we raise to the power one over t, then subtract one. To find the term, we take the natural logarithm of both sides, because the logarithm brings the power down. We get t equals the logarithm of A over C, divided by the logarithm of one plus i. For the doubling time, A over C equals two."]
+
+  - type: calcul
+    titre: {fr: "EXEMPLE 3.1", en: "EXAMPLE 3.1"}
+    sous_titre: {fr: "retrouver le taux", en: "finding the rate"}
+    cartouche: {fr: "2 000 € placés deviennent 2 420 € en 2 ans · intérêt composé", en: "€2,000 invested becomes €2,420 in 2 years · compound interest"}
+    lignes:
+      - {largeur: 820, tex: {fr: '\dfrac{A}{C}=\dfrac{2\,420}{2\,000}=1{,}21', en: '\dfrac{A}{C}=\dfrac{2{,}420}{2{,}000}=1.21'}, a: [0, 0.6]}
+      - {largeur: 820, tex: {fr: '(1+i)^{2}=1{,}21\ \Rightarrow\ 1+i=1{,}21^{1/2}=1{,}1', en: '(1+i)^{2}=1.21\ \Rightarrow\ 1+i=1.21^{1/2}=1.1'}, a: [1, 0.3]}
+    resultat: {tex: {fr: 'i=10\ \%', en: 'i=10\%'}, a: [1, 0.9]}
+    verification:
+      a: [2, 0.2]
+      bulle: {fr: "2 000 × 1,1 × 1,1 = 2 420 €", en: "2,000 × 1.1 × 1.1 = €2,420"}
+    voix:
+      fr: ["Exemple résolu. Deux mille euros placés à intérêt composé deviennent deux mille quatre cent vingt euros en deux ans. Quel est le taux ? A sur C vaut deux mille quatre cent vingt divisé par deux mille, soit un virgule vingt et un.",
+           "Un plus i, au carré, vaut un virgule vingt et un. On prend la racine carrée, c'est-à-dire la puissance un demi, et on trouve un plus i égal un virgule un. Le taux vaut donc dix pour cent.",
+           "Vérifions. Deux mille fois un virgule un fois un virgule un donne bien deux mille quatre cent vingt euros."]
+      en: ["Worked example. Two thousand euros invested at compound interest becomes two thousand four hundred and twenty euros in two years. What is the rate? A over C is two thousand four hundred and twenty divided by two thousand, which is one point two one.",
+           "One plus i, squared, equals one point two one. We take the square root, that is, the power one half, and we find one plus i equals one point one. So the rate is ten percent.",
+           "Let us check. Two thousand times one point one times one point one does give two thousand four hundred and twenty euros."]
+
+  - type: calcul
+    titre: {fr: "EXEMPLE 3.2", en: "EXAMPLE 3.2"}
+    sous_titre: {fr: "le temps de doublement à 5 %", en: "the doubling time at 5%"}
+    cartouche: {fr: "Intérêt composé à 5 % par an · quand le capital double-t-il ?", en: "Compound interest at 5% a year · when does the capital double?"}
+    lignes:
+      - {largeur: 820, tex: {fr: '1{,}05^{t}=2\ \Rightarrow\ t\,\ln 1{,}05=\ln 2', en: '1.05^{t}=2\ \Rightarrow\ t\,\ln 1.05=\ln 2'}, a: [0, 0.6]}
+      - {largeur: 820, tex: {fr: 't=\dfrac{\ln 2}{\ln 1{,}05}=\dfrac{0{,}693147}{0{,}048790}', en: 't=\dfrac{\ln 2}{\ln 1.05}=\dfrac{0.693147}{0.048790}'}, a: [1, 0.3]}
+    resultat: {tex: {fr: 't=14{,}21\ \text{ans}', en: 't=14.21\ \text{years}'}, a: [1, 0.9]}
+    verification:
+      a: [2, 0.2]
+      bulle: {fr: "Un peu plus de 14 ans", en: "A little over 14 years"}
+    voix:
+      fr: ["Exemple résolu. À cinq pour cent par an, en combien de temps un capital double-t-il ? On cherche t tel que un virgule zéro cinq puissance t égale deux. On prend le logarithme népérien, et t fois logarithme de un virgule zéro cinq égale logarithme de deux.",
+           "Donc t égale logarithme de deux divisé par logarithme de un virgule zéro cinq, soit zéro virgule six neuf trois un quatre sept divisé par zéro virgule zéro quatre huit sept neuf zéro. Cela donne quatorze virgule deux un ans.",
+           "Le capital double en un peu plus de quatorze ans. Remarque que ce temps ne dépend pas du capital de départ, seulement du taux."]
+      en: ["Worked example. At five percent a year, how long does it take for a capital to double? We look for t such that one point zero five to the power t equals two. We take the natural logarithm, and t times the logarithm of one point zero five equals the logarithm of two.",
+           "So t equals the logarithm of two divided by the logarithm of one point zero five, which is zero point six nine three one four seven divided by zero point zero four eight seven nine zero. That gives fourteen point two one years.",
+           "The capital doubles in a little over fourteen years. Notice that this time does not depend on the starting capital, only on the rate."]
+
+  - type: erreur
+    titre: {fr: "ERREUR FRÉQUENTE", en: "COMMON MISTAKE"}
+    bulle: {fr: "+20 % en 4 ans, donc 5 % par an ?", en: "+20% in 4 years, so 5% a year?"}
+    faux: {fr: 'i=\dfrac{1{,}2-1}{4}=5\ \%', en: 'i=\dfrac{1.2-1}{4}=5\%'}
+    explication: {fr: '5\ \%\ \text{est le taux simple : }1{,}05^{4}=1{,}2155\neq 1{,}2', en: '5\%\ \text{is the simple rate: }1.05^{4}=1.2155\neq 1.2'}
+    cartouche: {fr: "À intérêt composé, on prend la racine 4e, on ne divise pas par 4.", en: "Under compound interest, take the 4th root, do not divide by 4."}
+    correction: {fr: 'i=1{,}2^{1/4}-1=4{,}66\ \%', en: 'i=1.2^{1/4}-1=4.66\%'}
+    voix:
+      fr: ["Erreur fréquente. Cinq mille euros deviennent six mille euros en quatre ans, soit vingt pour cent de plus. Beaucoup divisent vingt pour cent par quatre et répondent cinq pour cent par an.",
+           "Mais cinq pour cent composé pendant quatre ans donne un virgule zéro cinq puissance quatre, soit un virgule deux un cinq cinq, plus de vingt pour cent. À intérêt composé, on prend la racine quatrième de un virgule deux, puis on retire un. On trouve quatre virgule six six pour cent."]
+      en: ["A common mistake. Five thousand euros becomes six thousand euros in four years, which is twenty percent more. Many people divide twenty percent by four and answer five percent a year.",
+           "But five percent compounded for four years gives one point zero five to the power four, which is one point two one five five, more than twenty percent. Under compound interest, we take the fourth root of one point two, then subtract one. We find four point six six percent."]
+
+  - type: exercice
+    sous_titre: {fr: "exercice 3.1 · type examen", en: "exercise 3.1 · exam style"}
+    pause: 10
+    enonce:
+      fr: "Intérêt composé : 5 000 € deviennent 6 000 € en 4 ans.\n(a) Taux ? (b) Doublement ? (c) Valeur à 10 ans ?"
+      en: "Compound interest: €5,000 becomes €6,000 in 4 years.\n(a) Rate? (b) Doubling time? (c) Value at 10 years?"
+    lignes:
+      - {largeur: 820, tex: {fr: '(a)\ i=1{,}2^{1/4}-1=4{,}66\ \%', en: '(a)\ i=1.2^{1/4}-1=4.66\%'}, a: [1, 0.3]}
+      - {largeur: 820, tex: {fr: '(b)\ t=\dfrac{0{,}693147}{0{,}045580}=15{,}21\ \text{ans}', en: '(b)\ t=\dfrac{0.693147}{0.045580}=15.21\ \text{years}'}, a: [2, 0.4]}
+    resultat: {tex: {fr: '(c)\ 7\,887{,}20\ \text{€}', en: '(c)\ \text{€}7{,}887.20'}}
+    voix:
+      fr: ["Voici le problème de type examen du début. Cinq mille euros placés à intérêt composé deviennent six mille euros en quatre ans. Calcule le taux annuel, puis le temps de doublement, puis la valeur acquise après dix ans. Mets la vidéo sur pause.",
+           "Pour la question a, A sur C vaut six mille sur cinq mille, soit un virgule deux. Un plus i vaut un virgule deux puissance un quart, soit un virgule zéro quatre six six trois cinq. Le taux vaut quatre virgule six six pour cent.",
+           "Pour la question b, le logarithme de un plus i vaut le logarithme de un virgule deux divisé par quatre, soit zéro virgule zéro quatre cinq cinq huit zéro. Logarithme de deux divisé par ce nombre donne quinze virgule deux un ans.",
+           "Pour la question c, après dix ans, le capital est multiplié par un virgule deux puissance dix quarts, soit deux fois et demie le gain de quatre ans. Cinq mille fois ce facteur donne sept mille huit cent quatre-vingt-sept euros vingt. Pas besoin d'arrondir le taux, on garde la valeur exacte."]
+      en: ["Here is the exam-style problem from the start. Five thousand euros invested at compound interest becomes six thousand euros in four years. Compute the annual rate, then the doubling time, then the accumulated value after ten years. Pause the video.",
+           "For question a, A over C is six thousand over five thousand, which is one point two. One plus i equals one point two to the power one quarter, which is one point zero four six six three five. The rate is four point six six percent.",
+           "For question b, the logarithm of one plus i equals the logarithm of one point two divided by four, which is zero point zero four five five eight zero. The logarithm of two divided by this number gives fifteen point two one years.",
+           "For question c, after ten years, the capital is multiplied by one point two to the power ten quarters, that is, two and a half times the four-year growth. Five thousand times this factor gives seven thousand eight hundred and eighty-seven euros twenty. No need to round the rate, we keep the exact value."]
+
+  - type: scene
+    titre: {fr: "RÉSUMÉ", en: "SUMMARY"}
+    x_liste: 640
+    liste:
+      - {texte: {fr: "Taux i : intérêt de l'année / capital", en: "Rate i: year's interest / capital"}, a: [0, 0.3]}
+      - {texte: {fr: "Intérêt simple : A(t) = C (1 + i t), en ligne droite", en: "Simple interest: A(t) = C (1 + i t), a straight line"}, a: [1, 0.1]}
+      - {texte: {fr: "Intérêt composé : A(t) = C (1 + i) puissance t", en: "Compound interest: A(t) = C (1 + i) to the power t"}, a: [1, 0.6]}
+      - {texte: {fr: "Durée : t = ln(A / C) / ln(1 + i)", en: "Term: t = ln(A / C) / ln(1 + i)"}, a: [2, 0.1]}
+    persos: [{nom: john-joie, x: 330, hauteur: 560}]
+    voix:
+      fr: ["Résumons. Le taux d'intérêt annuel est l'intérêt d'une année divisé par le capital du début de l'année, et le temps se compte dans la même unité que le taux.",
+           "À intérêt simple, la valeur acquise vaut C fois un plus i t, elle grandit en ligne droite. À intérêt composé, elle vaut C fois un plus i puissance t, car les intérêts rapportent à leur tour.",
+           "Pour retrouver le taux, on prend A sur C puissance un sur t, moins un. Pour retrouver la durée, on divise le logarithme de A sur C par le logarithme de un plus i."]
+      en: ["Let us sum up. The annual interest rate is one year's interest divided by the capital at the start of the year, and time is counted in the same unit as the rate.",
+           "Under simple interest, the accumulated value is C times one plus i t, it grows in a straight line. Under compound interest, it is C times one plus i to the power t, because interest earns interest in turn.",
+           "To find the rate, take A over C to the power one over t, minus one. To find the term, divide the logarithm of A over C by the logarithm of one plus i."]
+
+  - type: retenir
+    bruitages: [{nom: jingle, a: [2, 1.0, 0.4], volume: 2.5}]
+    pause_fin: 3.0
+    formule: 'A(t)=C\,(1+i\,t)\qquad A(t)=C\,(1+i)^{t}'
+    phrase:
+      fr: "À intérêt composé, on multiplie chaque année par (1 + i) : les pourcentages se multiplient, ils ne s'additionnent pas."
+      en: "Under compound interest, we multiply by (1 + i) every year: percentages multiply, they do not add up."
+    bulle: {fr: "Ta réponse en commentaire !", en: "Your answer in the comments!"}
+    suite: {fr: "Vidéo suivante : Intérêt composé et annuités certaines", en: "Next video: Compound interest and annuities certain"}
+    voix:
+      fr: ["À retenir, à intérêt simple la somme grandit en ligne droite, à intérêt composé elle est multipliée chaque année par un plus i. Sur une longue durée, l'écart devient énorme.",
+           "Et toi, voici ta question. À quatre pour cent par an composé, en combien d'années ton épargne double-t-elle ? Donne ta réponse en commentaire, avec ton calcul ! Si cet épisode t'a aidé, clique sur j'aime, partage la vidéo et abonne-toi pour suivre le parcours actuariel.",
+           "Merci d'avoir suivi cet épisode, et bravo d'être allé jusqu'au bout ! Dans la prochaine vidéo, intérêt composé et annuités certaines, nous ferons le chemin inverse, ce que vaut aujourd'hui une somme promise pour demain. À très bientôt !"]
+      en: ["Key takeaway, under simple interest a sum grows in a straight line, under compound interest it is multiplied by one plus i every year. Over a long period, the gap becomes huge.",
+           "Now here is your question. At four percent a year compounded, how many years does it take for your savings to double? Give your answer in the comments, with your working! If this episode helped you, like the video, share it and subscribe to follow the actuarial path.",
+           "Thanks for watching this episode, and well done for making it to the end! In the next video, compound interest and annuities certain, we will go the other way, what a sum promised for tomorrow is worth today. See you very soon!"]
+
+verifier:
+  - {expression: "(6000 / 5000) ** 0.25 - 1", attendu: 0.046635, tolerance: 0.000001, libelle: "Accroche et exercice 3.1 a : taux"}
+  - {expression: "log(1.2) / 4", attendu: 0.045580, tolerance: 0.000001, libelle: "Exercice 3.1 b : ln(1 + i)"}
+  - {expression: "log(2) / (log(1.2) / 4)", attendu: 15.21, tolerance: 0.005, libelle: "Exercice 3.1 b : temps de doublement"}
+  - {expression: "5000 * 1.2 ** 2.5", attendu: 7887.20, tolerance: 0.005, libelle: "Exercice 3.1 c : valeur acquise à 10 ans"}
+  - {expression: "2000 * 0.05", attendu: 100, tolerance: 0.000001, libelle: "Ex. 1.1 : intérêt annuel"}
+  - {expression: "2000 * (1 + 0.05 * 3)", attendu: 2300, tolerance: 0.000001, libelle: "Ex. 1.1 : valeur acquise"}
+  - {expression: "9 / 12", attendu: 0.75, tolerance: 0.000001, libelle: "Ex. 1.2 : durée en années"}
+  - {expression: "2000 * (1 + 0.05 * 0.75)", attendu: 2075, tolerance: 0.000001, libelle: "Ex. 1.2 : valeur acquise"}
+  - {expression: "2000 * (1 + 0.05 * 9)", attendu: 2900, tolerance: 0.000001, libelle: "Erreur 1 : t en mois"}
+  - {expression: "1500 * (1 + 0.04 * 2.5)", attendu: 1650, tolerance: 0.000001, libelle: "Exercice 1.1"}
+  - {expression: "1000 * 1.1 ** 2", attendu: 1210, tolerance: 0.000001, libelle: "Ex. 2.1 : année 2"}
+  - {expression: "1000 * 1.1 ** 3", attendu: 1331, tolerance: 0.000001, libelle: "Ex. 2.1 : année 3"}
+  - {expression: "1000 * 1.1 ** 4", attendu: 1464.10, tolerance: 0.000001, libelle: "Ex. 2.1 : année 4"}
+  - {expression: "1331 * 0.1", attendu: 133.10, tolerance: 0.000001, libelle: "Ex. 2.1 : intérêt année 4"}
+  - {expression: "1464.10 * 0.1", attendu: 146.41, tolerance: 0.000001, libelle: "Ex. 2.1 : intérêt année 5"}
+  - {expression: "1000 * 1.1 ** 5", attendu: 1610.51, tolerance: 0.000001, libelle: "Ex. 2.1 et 2.2 : année 5"}
+  - {expression: "1000 * (1 + 0.1 * 5)", attendu: 1500, tolerance: 0.000001, libelle: "Ex. 2.2 : intérêt simple"}
+  - {expression: "1000 * 1.1 ** 5 - 1500", attendu: 110.51, tolerance: 0.000001, libelle: "Ex. 2.2 : écart"}
+  - {expression: "1200 * (1 + 0.03 * 35)", attendu: 2460, tolerance: 0.000001, libelle: "Ex. 2.3 : intérêt simple"}
+  - {expression: "1.03 ** 35", attendu: 2.8139, tolerance: 0.00005, libelle: "Ex. 2.3 : facteur"}
+  - {expression: "1200 * 1.03 ** 35", attendu: 3376.63, tolerance: 0.005, libelle: "Ex. 2.3 : valeur acquise"}
+  - {expression: "1200 * 1.03 ** 35 - 2460", attendu: 917, tolerance: 0.5, libelle: "Ex. 2.3 : écart"}
+  - {expression: "1.1 ** 5", attendu: 1.61051, tolerance: 0.0000001, libelle: "Erreur 2 : 1,1 puissance 5"}
+  - {expression: "1.04 ** 3", attendu: 1.124864, tolerance: 0.0000001, libelle: "Exercice 2.1 : facteur"}
+  - {expression: "3000 * 1.04 ** 3", attendu: 3374.59, tolerance: 0.005, libelle: "Exercice 2.1 : valeur acquise"}
+  - {expression: "3000 * (1 + 0.04 * 3)", attendu: 3360, tolerance: 0.000001, libelle: "Exercice 2.1 : comparaison simple"}
+  - {expression: "1000 * (1 + 0.05 * 10)", attendu: 1500, tolerance: 0.000001, libelle: "Exercice 2.2 : simple"}
+  - {expression: "1000 * 1.045 ** 10", attendu: 1552.97, tolerance: 0.005, libelle: "Exercice 2.2 : composé"}
+  - {expression: "2420 / 2000", attendu: 1.21, tolerance: 0.000001, libelle: "Ex. 3.1 : A/C"}
+  - {expression: "1.21 ** 0.5", attendu: 1.1, tolerance: 0.000001, libelle: "Ex. 3.1 : 1 + i"}
+  - {expression: "log(2)", attendu: 0.693147, tolerance: 0.000001, libelle: "Ex. 3.2 : ln 2"}
+  - {expression: "log(1.05)", attendu: 0.048790, tolerance: 0.000001, libelle: "Ex. 3.2 : ln 1,05"}
+  - {expression: "log(2) / log(1.05)", attendu: 14.21, tolerance: 0.005, libelle: "Ex. 3.2 : temps de doublement"}
+  - {expression: "(1.2 - 1) / 4", attendu: 0.05, tolerance: 0.000001, libelle: "Erreur 3 : mauvais taux"}
+  - {expression: "1.05 ** 4", attendu: 1.2155, tolerance: 0.00005, libelle: "Erreur 3 : 1,05 puissance 4"}
+  - {expression: "log(2) / log(1.04)", attendu: 17.67, tolerance: 0.005, libelle: "Question du public : doublement à 4 %"}
