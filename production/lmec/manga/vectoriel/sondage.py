@@ -292,8 +292,7 @@ def poids_echantillon(o, d):
 
     def e_echantillon():
         etat["titre"] = titre(mots(lg, f"dans l'échantillon : {n} réponses", f"in the sample: {n} answers"))
-        etat["b"], etat["n"] = mn.always_redraw(barre), mn.always_redraw(noms)
-        etat["r"] = mn.always_redraw(repere)
+        etat["b"], etat["n"], etat["r"] = barre(), noms(), repere()   # fixes hors du glissement : textes redessinés seulement là
         return o.Suite([[mn.FadeIn(etat["titre"]), mn.FadeIn(etat["b"]), mn.FadeIn(etat["n"])],
                         [mn.Create(ligne), mn.FadeIn(unite), mn.FadeIn(pts)], [mn.FadeIn(etat["r"])], 0.5])
 
@@ -309,8 +308,18 @@ def poids_echantillon(o, d):
 
     def e_glisse():
         neuf = titre(mots(lg, "avec les poids : la forme de la population", "with the weights: the shape of the population"))
-        return o.Suite([[mn.FadeOut(etat["poids"]), mn.FadeOut(etat["titre"])], [mn.FadeIn(neuf)]] +
-                       [lambda: [t.animate(rate_func=mn.smooth).set_value(1.0)]] * 1 + [0.8])
+        def glisser():
+            for cle, f in (("b", barre), ("n", noms), ("r", repere)):
+                etat[cle].add_updater(lambda m, f=f: m.become(f()))
+            return [t.animate(rate_func=mn.smooth).set_value(1.0)]
+
+        def poser():
+            for cle, f in (("b", barre), ("n", noms), ("r", repere)):
+                etat[cle].clear_updaters()
+                etat[cle].become(f())
+            return []
+
+        return o.Suite([[mn.FadeOut(etat["poids"]), mn.FadeOut(etat["titre"])], [mn.FadeIn(neuf)], glisser, poser])
 
     def e_calcul():
         somme = "+".join(rf"{tex(court(s['N'], lg))}\times {tex(c_(s['moyenne']))}" for s in S)
