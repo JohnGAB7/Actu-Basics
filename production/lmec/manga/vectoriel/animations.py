@@ -1319,7 +1319,106 @@ def arbre_proba(o, d):
     return etapes
 
 
+# ---------------------------------------------------------------- loi discrète : bâtons, espérance, équilibre
+def _proba_tex(v, lg):
+    if isinstance(v, str) and "/" in v:
+        a, b = v.split("/", 1)
+        return rf"\dfrac{{{a.strip()}}}{{{b.strip()}}}"
+    return _nb(float(v), lg, "P")
+
+
+def _proba_val(v):
+    if isinstance(v, str) and "/" in v:
+        a, b = v.split("/", 1)
+        return int(a) / int(b)
+    return float(v)
+
+
+def loi_discrete(o, d):
+    mn, lg = o.mn, o.lg
+    x0, y0, x1, y1 = o.zone
+    xs, ps = list(d["valeurs"]), list(d["probas"])
+    q = [_proba_val(v) for v in ps]
+    n = len(xs)
+    nom = str(d.get("nom", "X"))
+    # tableau
+    cw, ch = min(150, (x1 - x0 - 230) / n), 84
+    tx = (x0 + x1) / 2 - (cw * n + 190) / 2
+    cases = mn.VGroup()
+    for r, (entete, cellules) in enumerate(((o.formule(rf"x", taille=40), [o.formule(_nb(v, lg, "x"), taille=40) for v in xs]),
+                                            (o.formule(rf"P({nom}=x)", taille=34), [o.formule(_proba_tex(v, lg), taille=40) for v in ps]))):
+        yy = y0 + 30 + ch * (r + 0.5)
+        h = mn.Rectangle(width=o.lg_px(190), height=o.lg_px(ch), color=ENCRE, stroke_width=4, fill_color="#EEF1F5",
+                         fill_opacity=1).move_to(o.px(tx + 95, yy))
+        entete.move_to(h).set_z_index(3)
+        if entete.width > h.width * 0.9:
+            entete.scale_to_fit_width(h.width * 0.9)
+        cases.add(mn.VGroup(h, entete))
+        for j, c in enumerate(cellules):
+            b = mn.Rectangle(width=o.lg_px(cw), height=o.lg_px(ch), color=ENCRE, stroke_width=4, fill_color=BLANC,
+                             fill_opacity=1).move_to(o.px(tx + 190 + cw * (j + 0.5), yy))
+            if c.height > b.height * 0.85:
+                c.scale_to_fit_height(b.height * 0.85)
+            if c.width > b.width * 0.9:
+                c.scale_to_fit_width(b.width * 0.9)
+            c.move_to(b).set_z_index(3)
+            cases.add(mn.VGroup(b, c))
+    # diagramme en bâtons
+    gx0, gx1 = x0 + 150, x1 - 80
+    gy0, gy1 = y0 + 30 + 2 * ch + 110, y1 - 235
+    lo, hi = xs[0], xs[-1]
+    marge = (hi - lo) * 0.12 if hi > lo else 1
+
+    def X(v):
+        return gx0 + (v - lo + marge) / (hi - lo + 2 * marge) * (gx1 - gx0)
+    pmax = max(q)
+    haut = pas_joli(pmax, 4) * math.ceil(pmax / pas_joli(pmax, 4))
+
+    def Y(v):
+        return gy1 - v / haut * (gy1 - gy0)
+    axes = mn.VGroup(mn.Line(o.px(gx0, gy1), o.px(gx1 + 20, gy1), color=ENCRE, stroke_width=TRAIT),
+                     mn.Line(o.px(gx0, gy1), o.px(gx0, gy0 - 20), color=ENCRE, stroke_width=TRAIT))
+    batons, etiq = mn.VGroup(), mn.VGroup()
+    for v, pv, pt in zip(xs, q, ps):
+        batons.add(mn.Line(o.px(X(v), gy1), o.px(X(v), Y(pv)), color=BLEU, stroke_width=14))
+        t = o.formule(_nb(v, lg, "x"), taille=32).move_to(o.px(X(v), gy1 + 62))
+        lab = o.formule(_proba_tex(pt, lg), taille=30).next_to(o.px(X(v), Y(pv)), mn.UP, buff=o.lg_px(8))
+        etiq.add(t, lab)
+    # espérance
+    e = sum(v * pv for v, pv in zip(xs, q))
+    termes = r"+".join(rf"{_nb(v, lg, 'x')}\times {_proba_tex(pt, lg)}" for v, pt in zip(xs, ps))
+    e_txt = _nb(round(e, 3), lg, "x")
+    exact = abs(round(e, 3) - e) < 1e-9
+    carte = o.carte(o.formule(rf"E({nom})=" + termes + ("=" if exact else r"\approx ") + e_txt, taille=42), fond=OR, marge=14)
+    if carte.width > o.lg_px(x1 - x0 - 40):
+        carte.scale_to_fit_width(o.lg_px(x1 - x0 - 40))
+    carte.move_to(o.px((x0 + x1) / 2, y1 - 70))
+    o.dans_zone(carte)
+    # équilibre
+    xe = X(e)
+    pivot = mn.Triangle(color=ALERTE, fill_color=ALERTE, fill_opacity=1).scale(o.lg_px(22))
+    pivot.move_to(o.px(xe, gy1), aligned_edge=mn.UP).shift(mn.DOWN * o.lg_px(4))
+    lib = o.formule(rf"E({nom})", taille=34, couleur=ALERTE).move_to(o.px(xe, gy0 - 40))
+    repere = mn.DashedLine(o.px(xe, gy1), o.px(xe, gy0 - 10), color=ALERTE, stroke_width=4)
+
+    def e_tableau():
+        return o.Suite([[mn.LaggedStart(*[mn.FadeIn(c) for c in cases], lag_ratio=0.06)]])
+
+    def e_batons():
+        return o.Suite([[mn.Create(axes)], [mn.LaggedStart(*[mn.Create(b) for b in batons], lag_ratio=0.25)],
+                        [mn.FadeIn(etiq)]])
+
+    def e_esperance():
+        return o.Suite([[mn.LaggedStart(*[mn.Indicate(b, color=OR) for b in batons], lag_ratio=0.2)],
+                        [mn.FadeIn(carte, scale=1.1)]])
+
+    def e_equilibre():
+        return o.Suite([[mn.FadeIn(pivot, shift=mn.UP * 0.2), mn.FadeIn(lib)], [mn.Create(repere)]])
+
+    return [e_tableau, e_batons, e_esperance, e_equilibre]
+
+
 ANIMATIONS = {f.__name__: f for f in (axe_tronque, double_echelle, surface, puissances_10, somme, ecarts_moyenne,
                                       fraction_grille, histogramme, evenements, deux_des, frequence,
                                       arbre_choix, cases_choix, venn, anniversaires,
-                                      tableau_croise, arbre_proba)}
+                                      tableau_croise, arbre_proba, loi_discrete)}

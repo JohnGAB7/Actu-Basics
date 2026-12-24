@@ -295,6 +295,31 @@ def arbre_proba(d: dict) -> int:
     return 4 if c is None else 5
 
 
+def _proba_valeur(v) -> float:
+    """Probabilité donnée en nombre ou en fraction « a/b »."""
+    if isinstance(v, str) and "/" in v:
+        a, b = v.split("/", 1)
+        return int(a) / int(b)
+    return float(v)
+
+
+def loi_discrete(d: dict) -> int:
+    """Loi d'une variable aléatoire discrète : tableau des valeurs et probabilités (nombres ou fractions « a/b »,
+    somme 1), diagramme en bâtons, produits x × P(X = x) et espérance, puis point d'équilibre E(X) sous le
+    diagramme. Étapes : tableau ; bâtons ; espérance ; équilibre."""
+    _exiger(d, "valeurs", "probas")
+    x, p = d["valeurs"], d["probas"]
+    if not 2 <= len(x) <= 7 or len(p) != len(x) or sorted(x) != list(x) or len(set(x)) != len(x):
+        raise PageInvalide("vecto loi_discrete : 2 à 7 valeurs croissantes distinctes, une probabilité chacune")
+    try:
+        q = [_proba_valeur(v) for v in p]
+    except (ValueError, ZeroDivisionError):
+        raise PageInvalide("vecto loi_discrete : probabilité illisible (nombre ou « a/b »)") from None
+    if any(not 0 <= v <= 1 for v in q) or abs(sum(q) - 1) > 1e-9:
+        raise PageInvalide("vecto loi_discrete : probabilités entre 0 et 1, de somme 1")
+    return 4
+
+
 ANIMATIONS = {f.__name__: f for f in (axe_tronque, double_echelle, surface, puissances_10, somme, ecarts_moyenne,
                                       fraction_grille, histogramme, evenements, deux_des, frequence,
-                                      arbre_choix, cases_choix, venn, anniversaires, tableau_croise, arbre_proba)}
+                                      arbre_choix, cases_choix, venn, anniversaires, tableau_croise, arbre_proba, loi_discrete)}
