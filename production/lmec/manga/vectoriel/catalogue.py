@@ -132,5 +132,211 @@ def histogramme(d: dict) -> int:
     return 4
 
 
+# ---------------------------------------------------------------- probabilités (Parcours probabilités, vidéo 1)
+OPERATIONS = ("contraire_A", "contraire_B", "inter", "union")
+
+
+def evenements(d: dict) -> int:
+    """Univers Ω dessiné en jetons, événement A puis B colorés, puis une étape par opération (contraire de A ou de
+    B, intersection, union) dont la partie est calculée par le moteur. Étapes : Ω ; A ; B ; une par opération."""
+    _exiger(d, "issues", "A", "B")
+    issues = [str(x) for x in d["issues"]]
+    if not 2 <= len(issues) <= 12 or len(set(issues)) != len(issues):
+        raise PageInvalide("vecto evenements : 2 à 12 issues, toutes différentes")
+    for nom in ("A", "B"):
+        partie = [str(x) for x in d[nom]]
+        if not partie or len(set(partie)) != len(partie) or not set(partie) <= set(issues):
+            raise PageInvalide(f"vecto evenements : {nom} doit être une partie non vide de Ω, sans doublon")
+    ops = d.get("operations", ["contraire_A", "inter", "union"])
+    if not 1 <= len(ops) <= 4 or any(o not in OPERATIONS for o in ops):
+        raise PageInvalide(f"vecto evenements : 1 à 4 opérations parmi {', '.join(OPERATIONS)}")
+    return 3 + len(ops)
+
+
+CONDITIONS_DES = ("somme", "somme_min", "somme_max", "double")
+
+
+def issues_deux_des(condition: dict) -> list:
+    """Couples (dé 1, dé 2) qui réalisent la condition (une seule clé de CONDITIONS_DES)."""
+    (cle, v), = condition.items()
+    test = {"somme": lambda i, j: i + j == v, "somme_min": lambda i, j: i + j >= v,
+            "somme_max": lambda i, j: i + j <= v, "double": lambda i, j: (i == j) == bool(v)}[cle]
+    return [(i, j) for i in range(1, 7) for j in range(1, 7) if test(i, j)]
+
+
+def deux_des(d: dict) -> int:
+    """Les 36 issues équiprobables de deux dés (grille 6 × 6, somme dans chaque case), les cases de l'événement
+    surlignées une à une, puis P = k/36 simplifiée ; avec `contraire: true`, les autres cases et 1 − P.
+    Étapes : grille ; cases de l'événement ; probabilité (; contraire)."""
+    _exiger(d, "condition")
+    c = d["condition"]
+    if not isinstance(c, dict) or len(c) != 1 or next(iter(c)) not in CONDITIONS_DES:
+        raise PageInvalide(f"vecto deux_des : condition = une clé parmi {', '.join(CONDITIONS_DES)}")
+    k = len(issues_deux_des(c))
+    if not 0 < k < 36:
+        raise PageInvalide("vecto deux_des : l'événement doit contenir entre 1 et 35 issues")
+    return 4 if d.get("contraire") else 3
+
+
+def frequence(d: dict) -> int:
+    """Fréquence de « pile » (probabilité p) au fil de n lancers simulés (graine fixe, rejouable) sur une échelle
+    logarithmique : elle saute au début puis se stabilise près de p. Étapes : axes et droite p ; les 10 premiers
+    lancers ; jusqu'à n ; lecture."""
+    _exiger(d, "p", "n")
+    if not 0 < d["p"] < 1 or not isinstance(d["n"], int) or not 100 <= d["n"] <= 10000:
+        raise PageInvalide("vecto frequence : 0 < p < 1 et n entier de 100 à 10 000")
+    return 4
+
+
+# ---------------------------------------------------------------- dénombrement (Parcours probabilités, vidéo 2)
+def arbre_choix(d: dict) -> int:
+    """Arbre des choix successifs (principe multiplicatif) : un niveau de branches par étape de choix, avec le
+    produit partiel ; puis le total des chemins. `niveaux` : 2 ou 3 listes {nom, options}, 2 à 4 options chacune,
+    au plus 24 chemins. Étapes : un niveau chacun ; total."""
+    _exiger(d, "niveaux")
+    nv = d["niveaux"]
+    if not isinstance(nv, list) or not 2 <= len(nv) <= 3:
+        raise PageInvalide("vecto arbre_choix : 2 ou 3 niveaux")
+    total = 1
+    for n in nv:
+        if not isinstance(n, dict) or "options" not in n or not 2 <= len(n["options"]) <= 4:
+            raise PageInvalide("vecto arbre_choix : chaque niveau a 2 à 4 options")
+        total *= len(n["options"])
+    if total > 24:
+        raise PageInvalide("vecto arbre_choix : au plus 24 chemins")
+    return len(nv) + 1
+
+
+def cases_choix(d: dict) -> int:
+    """k cases remplies l'une après l'autre parmi n objets distincts, sans remise : n × (n−1) × … choix, produit =
+    arrangements A(n, k) ; avec `combinaisons: true`, les k! ordres d'un même groupe, puis C(n, k) = A(n, k) / k!.
+    Étapes : objets et cases ; remplissage ; produit (; ordres d'un groupe ; division)."""
+    _exiger(d, "n", "k")
+    n, k = d["n"], d["k"]
+    if not isinstance(n, int) or not isinstance(k, int) or not 2 <= k <= 4 or not k < n <= 12:
+        raise PageInvalide("vecto cases_choix : entiers 2 ≤ k ≤ 4 et k < n ≤ 12")
+    obj = d.get("objets")
+    if obj is not None and (len(obj) != n or len(set(map(str, obj))) != n):
+        raise PageInvalide("vecto cases_choix : `objets` = n libellés différents")
+    if d.get("combinaisons") and (obj is None or k > 3):
+        raise PageInvalide("vecto cases_choix : `combinaisons` demande `objets` et k ≤ 3 (k! ordres affichés)")
+    if d.get("cases") is not None and len(d["cases"]) != k:
+        raise PageInvalide("vecto cases_choix : `cases` = k libellés")
+    return 5 if d.get("combinaisons") else 3
+
+
+# ---------------------------------------------------------------- formule de l'union, anniversaires (vidéo 3)
+def venn(d: dict) -> int:
+    """Deux événements A et B dans l'univers (deux disques qui se chevauchent) : A, puis B, puis l'intersection
+    comptée deux fois, puis la réunion et la formule P(A ∪ B) = P(A) + P(B) − P(A ∩ B), calculée par le moteur.
+    `A`, `B`, `inter` : nombres (probabilités ou effectifs, `prefixe` « P » ou « card »). Étapes : 4."""
+    _exiger(d, "A", "B", "inter")
+    a, b, c = d["A"], d["B"], d["inter"]
+    if not all(isinstance(x, (int, float)) and x >= 0 for x in (a, b, c)) or c > min(a, b):
+        raise PageInvalide("vecto venn : A, B, inter positifs et inter ≤ min(A, B)")
+    if d.get("prefixe", "P") not in ("P", "card"):
+        raise PageInvalide("vecto venn : prefixe « P » ou « card »")
+    if d.get("prefixe", "P") == "P" and a + b - c > 1 + 1e-9:
+        raise PageInvalide("vecto venn : P(A ∪ B) dépasse 1")
+    return 4
+
+
+def anniversaires(d: dict) -> int:
+    """Probabilité qu'au moins deux personnes parmi n partagent leur anniversaire (365 jours équiprobables),
+    courbe de n = 1 à `n_max`, droite 1/2, puis une étape par valeur de `marques` (point et valeur calculée).
+    Étapes : axes et droite ; courbe ; une par marque."""
+    _exiger(d, "n_max", "marques")
+    if not isinstance(d["n_max"], int) or not 20 <= d["n_max"] <= 100:
+        raise PageInvalide("vecto anniversaires : n_max entier de 20 à 100")
+    m = d["marques"]
+    if not 1 <= len(m) <= 3 or any(not isinstance(x, int) or not 2 <= x <= d["n_max"] for x in m):
+        raise PageInvalide("vecto anniversaires : 1 à 3 marques entières entre 2 et n_max")
+    return 2 + len(m)
+
+
+# ---------------------------------------------------------------- probabilité conditionnelle (vidéo 4)
+def tableau_croise(d: dict) -> int:
+    """Tableau croisé 2 × 2 d'effectifs avec totaux calculés, puis restriction de l'univers à une ligne (la
+    condition), la case visée et P(colonne | ligne) = case / total de la ligne ; avec `comparer: true`, P(colonne)
+    sur tout l'univers et le verdict indépendants / dépendants. Étapes : tableau ; restriction ; probabilité
+    conditionnelle (; comparaison)."""
+    _exiger(d, "lignes", "colonnes", "effectifs", "condition", "cible")
+    e = d["effectifs"]
+    if len(d["lignes"]) != 2 or len(d["colonnes"]) != 2 or len(e) != 2 or any(len(r) != 2 for r in e):
+        raise PageInvalide("vecto tableau_croise : 2 lignes, 2 colonnes, effectifs 2 × 2")
+    if any(not isinstance(x, int) or x < 0 for r in e for x in r) or sum(map(sum, e)) == 0:
+        raise PageInvalide("vecto tableau_croise : effectifs entiers positifs")
+    if d["condition"] not in (0, 1) or d["cible"] not in (0, 1) or sum(e[d["condition"]]) == 0:
+        raise PageInvalide("vecto tableau_croise : condition et cible = 0 ou 1 (ligne non vide)")
+    return 4 if d.get("comparer") else 3
+
+
+def arbre_proba(d: dict) -> int:
+    """Arbre pondéré à deux niveaux : une partition (2 à 4 groupes, probabilités de somme 1), puis pour chaque groupe
+    l'événement et son contraire (probabilités conditionnelles). Étapes : groupes ; événement sachant chaque groupe ;
+    produits le long des chemins ; probabilités totales (; formule de Bayes pour le groupe `cible`)."""
+    _exiger(d, "groupes", "evenement", "sachant")
+    g, ps = d["groupes"], d["sachant"]
+    if not 2 <= len(g) <= 4 or len(ps) != len(g):
+        raise PageInvalide("vecto arbre_proba : 2 à 4 groupes, une probabilité « sachant » par groupe")
+    for x in g:
+        if not isinstance(x, dict) or "nom" not in x or "p" not in x:
+            raise PageInvalide("vecto arbre_proba : chaque groupe a un nom et une probabilité p")
+    pg = [x["p"] for x in g]
+    if any(not 0 < v < 1 for v in pg) or abs(sum(pg) - 1) > 1e-9:
+        raise PageInvalide("vecto arbre_proba : probabilités des groupes strictement entre 0 et 1, de somme 1")
+    if any(not 0 <= v <= 1 for v in ps):
+        raise PageInvalide("vecto arbre_proba : probabilités « sachant » entre 0 et 1")
+    if sum(a * b for a, b in zip(pg, ps)) == 0:
+        raise PageInvalide("vecto arbre_proba : l'événement doit avoir une probabilité non nulle")
+    c = d.get("cible")
+    if c is not None and c not in range(len(g)):
+        raise PageInvalide("vecto arbre_proba : cible = indice d'un groupe")
+    return 4 if c is None else 5
+
+
+def _proba_valeur(v) -> float:
+    """Probabilité donnée en nombre ou en fraction « a/b »."""
+    if isinstance(v, str) and "/" in v:
+        a, b = v.split("/", 1)
+        return int(a) / int(b)
+    return float(v)
+
+
+def loi_discrete(d: dict) -> int:
+    """Loi d'une variable aléatoire discrète : tableau des valeurs et probabilités (nombres ou fractions « a/b »,
+    somme 1), diagramme en bâtons, produits x × P(X = x) et espérance, puis point d'équilibre E(X) sous le
+    diagramme. Étapes : tableau ; bâtons ; espérance ; équilibre."""
+    _exiger(d, "valeurs", "probas")
+    x, p = d["valeurs"], d["probas"]
+    if not 2 <= len(x) <= 7 or len(p) != len(x) or sorted(x) != list(x) or len(set(x)) != len(x):
+        raise PageInvalide("vecto loi_discrete : 2 à 7 valeurs croissantes distinctes, une probabilité chacune")
+    try:
+        q = [_proba_valeur(v) for v in p]
+    except (ValueError, ZeroDivisionError):
+        raise PageInvalide("vecto loi_discrete : probabilité illisible (nombre ou « a/b »)") from None
+    if any(not 0 <= v <= 1 for v in q) or abs(sum(q) - 1) > 1e-9:
+        raise PageInvalide("vecto loi_discrete : probabilités entre 0 et 1, de somme 1")
+    return 4
+
+
+def binomiale_arbre(d: dict) -> int:
+    """Schéma de Bernoulli en arbre : n épreuves (2 à 4) succès S / échec E de probabilité p (nombre ou « a/b »),
+    chemins à k succès surlignés et comptés, probabilité d'un chemin, puis P(X = k) = C(n, k) p^k (1 - p)^(n - k).
+    Étapes : arbre ; chemins à k succès ; probabilité d'un chemin ; formule."""
+    _exiger(d, "n", "p", "k")
+    n, k = d["n"], d["k"]
+    if not isinstance(n, int) or not 2 <= n <= 4 or not isinstance(k, int) or not 0 <= k <= n:
+        raise PageInvalide("vecto binomiale_arbre : n de 2 à 4, k de 0 à n")
+    try:
+        p = _proba_valeur(d["p"])
+    except (ValueError, ZeroDivisionError):
+        raise PageInvalide("vecto binomiale_arbre : p illisible (nombre ou « a/b »)") from None
+    if not 0 < p < 1:
+        raise PageInvalide("vecto binomiale_arbre : p strictement entre 0 et 1")
+    return 4
+
+
 ANIMATIONS = {f.__name__: f for f in (axe_tronque, double_echelle, surface, puissances_10, somme, ecarts_moyenne,
-                                      fraction_grille, histogramme)}
+                                      fraction_grille, histogramme, evenements, deux_des, frequence,
+                                      arbre_choix, cases_choix, venn, anniversaires, tableau_croise, arbre_proba, loi_discrete, binomiale_arbre)}

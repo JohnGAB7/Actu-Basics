@@ -1,0 +1,744 @@
+# Parcours probabilités, vidéo 2 (DEC-082, DEC-084) : « Dénombrer : principe multiplicatif, arrangements et
+# combinaisons ». Écrite le 24/12/2026 par le fil « Produire la suite du Parcours probabilités », réservée sur
+# l'issue #88. Validée d'office une fois bien produite (DEC-101).
+# Compétences : S4.03 (principe multiplicatif, listes, arrangements, permutations, factorielle) et S4.04
+# (combinaisons, coefficients binomiaux, probabilités par dénombrement, tirages simultanés). Prérequis : vidéo 1
+# (univers, équiprobabilité, règle du contraire).
+# Format étudiant : 3 chapitres (définition formelle puis explication simple, démonstrations animées, exemples
+# résolus, erreurs fréquentes, exercices gradués jusqu'au type examen), exercice de synthèse = accroche (DEC-067),
+# résumé, question au public, appel à l'action au tutoiement, salutations et « À suivre » (DEC-057).
+# Exemples neufs (DEC-054). Actu-Basics Assurance / Insurance : entreprise fictive, annoncée comme telle.
+# Images : toutes déjà dans la banque (DEC-055) : décors gare-routiere (et son plan animé), marche, terrain-foot,
+# bibliotheque, bureau-assurance, salle-de-classe ; objets taxi-collectif, moto-taxi, panier-mangues, chronometre,
+# ballon, dossiers-sinistres, sac-billes, calculatrice. Sons ElevenLabs (DEC-065) : rue-matin, marche, stade, bureau.
+# Animations vectorielles nouvelles (DEC-059/061/062) : arbre_choix (principe multiplicatif), cases_choix
+# (arrangements, puis combinaisons = arrangements / k!).
+id: 2026-12-manga-proba-02-denombrement
+type_fiche: manga
+langues: [fr, en]
+competence:
+  fr: "Dénombrer avec le principe multiplicatif, les listes, les arrangements, les permutations et les combinaisons, et s'en servir pour calculer des probabilités dans le cas équiprobable"
+  en: "Count with the multiplication rule, lists, permutations, arrangements and combinations, and use them to compute probabilities when outcomes are equally likely"
+validation:
+  statut: brouillon
+
+editions:
+  fr:
+    titre: "Dénombrer : principe multiplicatif, arrangements et combinaisons | Parcours probabilités 2"
+    miniature: "120 FAÇONS ?"
+    description: >-
+      Deuxième épisode du Parcours probabilités, du niveau bac jusqu'aux examens d'actuariat. Pour calculer une
+      probabilité avec « cas favorables sur cas possibles », il faut savoir compter les cas sans les écrire un à un.
+      Tu apprends le principe multiplicatif avec des arbres qui se construisent sous tes yeux, les listes avec
+      répétition, la factorielle, les permutations et les arrangements, puis les combinaisons, démontrées en
+      regroupant les ordres d'un même groupe. Ensuite, tu t'en sers pour des tirages simultanés et un audit de
+      dossiers chez Actu-Basics Assurance, une entreprise fictive. Définitions formelles, démonstrations, exemples
+      résolus pas à pas, animations, erreurs fréquentes et exercices corrigés jusqu'au type examen. J'ai construit ce
+      cours pour qu'un élève de terminale puisse aller, marche après marche, jusqu'à l'examen P des actuaires.
+    hashtags: ["#probabilites", "#denombrement", "#combinaisons", "#bac", "#actuariat"]
+  en:
+    titre: "Counting: the multiplication rule, permutations and combinations | Probability path 2"
+    miniature: "120 WAYS?"
+    description: >-
+      Second episode of the Probability path, from high school to actuarial exams. To compute a probability as
+      "favourable over possible", you must be able to count cases without listing them one by one. You learn the
+      multiplication rule with trees that build up before your eyes, lists with repetition, factorials, permutations
+      and arrangements, then combinations, proven by grouping the orders of the same group. Then you use them for
+      simultaneous draws and a file audit at Actu-Basics Insurance, a fictional company. Formal definitions, proofs,
+      worked examples step by step, animations, common mistakes and solved exercises up to exam level. I built this
+      course so that a high school student can climb, step by step, all the way to the actuarial Exam P.
+    hashtags: ["#probability", "#combinatorics", "#SOAExamP", "#math", "#actuarial"]
+
+pages:
+  # ------------------------------------------------------------------ ouverture
+  - type: scene
+    decor: gare-routiere
+    decor_video: gare-routiere-taxis
+    ambiance: rue-matin
+    bruitages: [{nom: jingle, a: [-1, 0.0], volume: 2.5}]
+    pause_debut: 3.0
+    opacite_decor: 0.65
+    profondeur: 30
+    objets: [{nom: taxi-collectif, x: 980, y: 600, hauteur: 260, anim: trace, a: [1, 0.2]}]
+    persos: [{nom: lina-salue, x: 330, hauteur: 560}, {nom: john-salue, x: 1600, hauteur: 580, a: [1, 0.0]}]
+    bulles:
+      - {texte: {fr: "Combien de façons ?", en: "How many ways?"}, x: 1280, y: 230, largeur: 380, a: [2, 0.2], queue: [0.8, 1.2]}
+    cartouche: {texte: {fr: "6 filles, 4 garçons, 3 délégués tirés au sort : P(exactement 2 filles) = ?", en: "6 girls, 4 boys, 3 delegates drawn at random: P(exactly 2 girls) = ?"}, a: [3, 0.3]}
+    voix:
+      fr: ["Bonjour et bienvenue dans le Parcours probabilités d'Actu-Basics ! Voici la deuxième vidéo du parcours, consacrée à l'art de compter.",
+           "À la gare routière, Lina retrouve John, notre mentor actuaire. Pour rejoindre le lycée, elle peut choisir entre plusieurs taxis, puis entre plusieurs rues.",
+           "Combien de trajets différents a-t-elle ? Dès qu'il y a beaucoup de cas, les écrire un par un devient impossible. Il faut des méthodes pour compter vite et sans erreur.",
+           "À la fin de cette vidéo, tu sauras résoudre cette question d'examen. Un club compte six filles et quatre garçons, et on tire au sort trois délégués. Quelle est la probabilité d'avoir exactement deux filles ?"]
+      en: ["Hello and welcome to the Actu-Basics Probability path! This is the second video of the path, all about the art of counting.",
+           "At the bus station, Lina meets John, our actuarial mentor. To get to school, she can choose between several taxis, then between several streets.",
+           "How many different journeys does she have? As soon as there are many cases, listing them one by one becomes impossible. We need methods to count quickly and without mistakes.",
+           "By the end of this video, you will solve this exam question. A club has six girls and four boys, and three delegates are drawn at random. What is the probability of getting exactly two girls?"]
+
+  - type: scene
+    decor: salle-de-classe
+    opacite_decor: 0.35
+    persos: [{nom: cubo-face, x: 960, hauteur: 520}]
+    bulles: [{texte: {fr: "Prérequis : la vidéo 1 du parcours !", en: "Prerequisite: video 1 of the path!"}, x: 960, y: 230, largeur: 640, a: [0, 0.2]}]
+    voix:
+      fr: ["Pour suivre cet épisode, tu as besoin de la vidéo un du Parcours probabilités. L'univers, les événements, la règle du contraire, et surtout la formule des cas favorables sur les cas possibles."]
+      en: ["To follow this episode, you need video one of the Probability path. Sample spaces, events, the complement rule, and above all the formula favourable cases over possible cases."]
+
+  - type: scene
+    titre: {fr: "AU PROGRAMME", en: "WHAT YOU WILL LEARN"}
+    x_liste: 880
+    liste:
+      - {texte: {fr: "Le principe multiplicatif et les arbres", en: "The multiplication rule and trees"}, a: [1, 0.0]}
+      - {texte: {fr: "Factorielle, permutations et arrangements", en: "Factorials, permutations and arrangements"}, a: [2, 0.0]}
+      - {texte: {fr: "Combinaisons et probabilités par dénombrement", en: "Combinations and probabilities by counting"}, a: [3, 0.0]}
+    persos: [{nom: cubo-tableau, x: 370, hauteur: 340}]
+    voix:
+      fr: ["Voici les trois chapitres de cet épisode.",
+           "Un, le principe multiplicatif, pour compter des choix faits les uns après les autres.",
+           "Deux, la factorielle, les permutations et les arrangements, quand l'ordre compte.",
+           "Trois, les combinaisons, quand l'ordre ne compte pas, et leur usage pour calculer des probabilités."]
+      en: ["Here are the three chapters of this episode.",
+           "One, the multiplication rule, to count choices made one after another.",
+           "Two, factorials, permutations and arrangements, when order matters.",
+           "Three, combinations, when order does not matter, and how to use them to compute probabilities."]
+
+  # ------------------------------------------------------------------ chapitre 1 · principe multiplicatif
+  - type: scene
+    titre: {fr: "CHAPITRE 1", en: "CHAPTER 1"}
+    sous_titre: {fr: "le principe multiplicatif", en: "the multiplication rule"}
+    decor: gare-routiere
+    decor_trace: true
+    ambiance: rue-matin
+    profondeur: 24
+    objets: [{nom: taxi-collectif, x: 900, y: 620, hauteur: 230, anim: trace, a: [0, 0.3]}, {nom: moto-taxi, x: 1250, y: 640, hauteur: 260, anim: trace, a: [0, 0.8]}]
+    persos: [{nom: lina-reflechie, x: 330, hauteur: 540}]
+    bulles: [{texte: {fr: "Taxi, moto ou à pied ?", en: "Taxi, motorbike or on foot?"}, x: 1330, y: 260, largeur: 440, a: [1, 0.2]}]
+    voix:
+      fr: ["Chapitre un. À la fin de ce chapitre, tu sauras compter des choix successifs. Lina va d'abord de la gare au marché, en taxi, en moto-taxi ou à pied.",
+           "Puis, du marché au lycée, elle prend soit la rue du pont, soit la rue des écoles. Combien de trajets complets peut-elle faire ? Dessinons tous les cas avec un arbre."]
+      en: ["Chapter one. By the end of this chapter, you will be able to count successive choices. Lina first goes from the station to the market, by taxi, by motorbike taxi or on foot.",
+           "Then, from the market to school, she takes either the bridge street or the school street. How many complete journeys can she make? Let us draw all the cases with a tree."]
+
+  - type: vecto
+    titre: {fr: "EXEMPLE 1.1", en: "EXAMPLE 1.1"}
+    sous_titre: {fr: "l'arbre des trajets", en: "the tree of journeys"}
+    animation: arbre_choix
+    donnees:
+      niveaux:
+        - {nom: {fr: "Gare → marché", en: "Station → market"}, options: [{fr: "Taxi", en: "Taxi"}, {fr: "Moto", en: "Motorbike"}, {fr: "À pied", en: "On foot"}]}
+        - {nom: {fr: "Marché → lycée", en: "Market → school"}, options: [{fr: "Rue du pont", en: "Bridge St"}, {fr: "Rue des écoles", en: "School St"}]}
+      unite: {fr: "trajets", en: "journeys"}
+    etapes: [[0, 0.0], [1, 0.0], [2, 0.0]]
+    perso: cubo-montre
+    bulle: {fr: "Chaque branche se divise en 2 !", en: "Each branch splits in 2!"}
+    a_bulle: [2, 0.5]
+    voix:
+      fr: ["Exemple résolu. Première étape, de la gare au marché. Trois branches partent du point de départ, une pour le taxi, une pour la moto, une pour la marche.",
+           "Deuxième étape. Au bout de chacune de ces trois branches, deux nouvelles branches partent, la rue du pont et la rue des écoles. Trois fois deux, cela fait six.",
+           "Chaque chemin de l'arbre, du départ jusqu'au bout, est un trajet complet. On compte six chemins, donc six trajets. Et on n'avait pas besoin de les écrire, il suffisait de multiplier trois par deux."]
+      en: ["Worked example. First stage, from the station to the market. Three branches leave the starting point, one for the taxi, one for the motorbike, one for walking.",
+           "Second stage. At the end of each of these three branches, two new branches leave, the bridge street and the school street. Three times two makes six.",
+           "Each path of the tree, from the start to the end, is a complete journey. We count six paths, so six journeys. And we did not need to write them out, we only had to multiply three by two."]
+
+  - type: definition
+    style: tableau
+    perso_parle: false
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "principe multiplicatif", en: "multiplication rule"}
+    hypotheses:
+      fr: "Une situation se décrit par k choix successifs. Le 1er choix a n1 possibilités,\npuis, quel que soit ce choix, le 2e en a n2, et ainsi de suite jusqu'au k-ième."
+      en: "A situation is described by k successive choices. The 1st choice has n1 possibilities,\nthen, whatever that choice, the 2nd has n2, and so on up to the k-th."
+    formule: {fr: 'N=n_1\times n_2\times\cdots\times n_k', en: 'N=n_1\times n_2\times\cdots\times n_k'}
+    lecture: {fr: "Choix successifs : « puis » se traduit par « fois »", en: "Successive choices: \"then\" becomes \"times\""}
+    voix:
+      fr: ["Définition. On décrit une situation par k choix successifs. Le premier choix offre n un possibilités. Puis, quel que soit ce premier choix, le deuxième offre n deux possibilités, et ainsi de suite jusqu'au k-ième choix.",
+           "Alors le nombre total de résultats est le produit n un fois n deux, fois, et cetera, fois n k. En clair, dans un arbre, chaque branche se divise toujours en autant de branches, donc le nombre de chemins se multiplie à chaque étape. Le mot puis devient le mot fois."]
+      en: ["Definition. We describe a situation by k successive choices. The first choice offers n one possibilities. Then, whatever this first choice, the second offers n two possibilities, and so on up to the k-th choice.",
+           "Then the total number of results is the product n one times n two, times, and so on, times n k. Put simply, in a tree, each branch always splits into the same number of branches, so the number of paths is multiplied at each stage. The word then becomes the word times."]
+
+  - type: vecto
+    titre: {fr: "EXEMPLE 1.2", en: "EXAMPLE 1.2"}
+    sous_titre: {fr: "les menus de la cantine", en: "the canteen menus"}
+    animation: arbre_choix
+    donnees:
+      niveaux:
+        - {nom: {fr: "Entrée", en: "Starter"}, options: [{fr: "Salade", en: "Salad"}, {fr: "Soupe", en: "Soup"}]}
+        - {nom: {fr: "Plat", en: "Main"}, options: [{fr: "Riz", en: "Rice"}, {fr: "Attiéké", en: "Attiéké"}, {fr: "Foutou", en: "Fufu"}]}
+        - {nom: {fr: "Dessert", en: "Dessert"}, options: [{fr: "Mangue", en: "Mango"}, {fr: "Yaourt", en: "Yoghurt"}]}
+      unite: {fr: "menus", en: "menus"}
+    etapes: [[0, 0.3], [1, 0.0], [2, 0.0], [3, 0.0]]
+    perso: marvette-montre
+    bulle: {fr: "2 × 3 × 2, sans rien oublier !", en: "2 × 3 × 2, nothing forgotten!"}
+    a_bulle: [3, 0.5]
+    voix:
+      fr: ["Exemple résolu avec trois étapes. À la cantine, Marvette compose son menu. Elle choisit d'abord une entrée parmi deux, la salade ou la soupe.",
+           "Puis un plat parmi trois, le riz, l'attiéké ou le foutou. Chaque entrée se prolonge par trois plats, deux fois trois, six débuts de menu.",
+           "Enfin un dessert parmi deux, la mangue ou le yaourt. Chacun des six débuts se divise encore en deux. Six fois deux, douze.",
+           "L'arbre compte douze chemins, donc douze menus différents. Le principe multiplicatif donne directement deux fois trois fois deux, égale douze."]
+      en: ["Worked example with three stages. At the canteen, Marvette builds her menu. She first picks a starter out of two, the salad or the soup.",
+           "Then a main dish out of three, rice, attiéké or fufu. Each starter continues with three main dishes, two times three, six menu beginnings.",
+           "Finally a dessert out of two, mango or yoghurt. Each of the six beginnings splits again into two. Six times two, twelve.",
+           "The tree has twelve paths, so twelve different menus. The multiplication rule gives directly two times three times two, equals twelve."]
+
+  - type: calcul
+    titre: {fr: "EXEMPLE 1.3", en: "EXAMPLE 1.3"}
+    sous_titre: {fr: "le code d'un cadenas", en: "a padlock code"}
+    taille: 62
+    lignes:
+      - {tex: '10\times 10\times 10=10^3=1\,000', a: [0, 0.6]}
+      - {largeur: 820, tex: {fr: '\text{listes de }k\text{ éléments parmi }n\ :\ n^k', en: '\text{lists of }k\text{ items out of }n:\ n^k'}, a: [1, 0.4]}
+    resultat: {tex: {fr: 'P(\text{bon code au 1er essai})=\dfrac{1}{1\,000}=0{,}001', en: 'P(\text{right code on 1st try})=\dfrac{1}{1\,000}=0.001'}, a: [2, 0.3]}
+    verification:
+      a: [2, 0.8]
+      bulle: {fr: "Les chiffres peuvent se répéter !", en: "Digits can repeat!"}
+    voix:
+      fr: ["Exemple résolu. Un cadenas a un code de trois chiffres, chacun de zéro à neuf, et les chiffres peuvent se répéter. Dix possibilités pour le premier chiffre, puis dix pour le deuxième, puis dix pour le troisième. Dix fois dix fois dix, mille codes.",
+           "En général, une liste de k éléments choisis parmi n, avec répétition possible, se compte n fois n, k fois, soit n puissance k. Ici, n vaut dix et k vaut trois.",
+           "Si un voleur essaie un code au hasard, les mille codes sont équiprobables. Sa probabilité de tomber juste du premier coup vaut un sur mille, soit zéro virgule zéro zéro un."]
+      en: ["Worked example. A padlock has a three-digit code, each digit from zero to nine, and digits may repeat. Ten possibilities for the first digit, then ten for the second, then ten for the third. Ten times ten times ten, one thousand codes.",
+           "In general, a list of k items chosen out of n, with repetition allowed, is counted as n times n, k times, that is n to the power k. Here, n is ten and k is three.",
+           "If a thief tries a code at random, the thousand codes are equally likely. His probability of getting it right on the first try is one over a thousand, that is zero point zero zero one."]
+
+  - type: erreur
+    titre: {fr: "ERREUR FRÉQUENTE", en: "COMMON MISTAKE"}
+    bulle: {fr: "Riz OU pâtes : 3 × 2 ?", en: "Rice OR pasta: 3 × 2?"}
+    faux: {fr: '3\times 2=6\ \text{plats}', en: '3\times 2=6\ \text{dishes}'}
+    explication: {fr: '\text{riz (3 sauces) ou pâtes (2 sauces) : un seul choix}', en: '\text{rice (3 sauces) or pasta (2 sauces): one single choice}'}
+    cartouche: {fr: "« Puis » : on multiplie. « Ou » entre des cas qui s'excluent : on additionne.", en: "\"Then\": multiply. \"Or\" between cases that exclude each other: add."}
+    correction: {fr: '3+2=5\ \text{plats}', en: '3+2=5\ \text{dishes}'}
+    voix:
+      fr: ["Erreur fréquente, multiplier à chaque fois. Un restaurant propose soit du riz avec l'une de trois sauces, soit des pâtes avec l'une de deux sauces. Beaucoup calculent trois fois deux, six plats.",
+           "C'est faux. Le client ne choisit pas un riz puis des pâtes, il choisit l'un ou l'autre. Les plats de riz et les plats de pâtes s'excluent, on les additionne. Trois plus deux, cinq plats. On multiplie pour des choix successifs, et on additionne pour des cas qui s'excluent."]
+      en: ["A common mistake is multiplying every time. A restaurant offers either rice with one of three sauces, or pasta with one of two sauces. Many people compute three times two, six dishes.",
+           "That is wrong. The customer does not choose a rice then a pasta, they choose one or the other. Rice dishes and pasta dishes exclude each other, so we add them. Three plus two, five dishes. We multiply for successive choices, and we add for cases that exclude each other."]
+
+  - type: exercice
+    sous_titre: {fr: "exercice 1.1 · application", en: "exercise 1.1 · direct application"}
+    pause: 6
+    enonce:
+      fr: "Lina a 3 tee-shirts, 4 pantalons et 2 paires de chaussures.\nCombien de tenues différentes peut-elle composer ?"
+      en: "Lina has 3 T-shirts, 4 pairs of trousers and 2 pairs of shoes.\nHow many different outfits can she put together?"
+    taille: 62
+    lignes:
+      - {tex: {fr: '\text{3 choix, puis 4, puis 2}', en: '\text{3 choices, then 4, then 2}'}, a: [1, 0.3]}
+    resultat: {tex: {fr: '3\times 4\times 2=24\ \text{tenues}', en: '3\times 4\times 2=24\ \text{outfits}'}}
+    voix:
+      fr: ["À toi ! Lina a trois tee-shirts, quatre pantalons et deux paires de chaussures. Combien de tenues différentes peut-elle composer ? Mets la vidéo sur pause.",
+           "Elle choisit un tee-shirt parmi trois, puis un pantalon parmi quatre, puis des chaussures parmi deux. Ce sont trois choix successifs.",
+           "Par le principe multiplicatif, trois fois quatre fois deux, égale vingt-quatre tenues."]
+      en: ["Your turn! Lina has three T-shirts, four pairs of trousers and two pairs of shoes. How many different outfits can she put together? Pause the video.",
+           "She chooses a T-shirt out of three, then trousers out of four, then shoes out of two. These are three successive choices.",
+           "By the multiplication rule, three times four times two, equals twenty-four outfits."]
+
+  - type: exercice
+    sous_titre: {fr: "exercice 1.2 · type examen", en: "exercise 1.2 · exam style"}
+    pause: 8
+    enonce:
+      fr: "Une plaque : 2 lettres (26 possibles) puis 3 chiffres (0 à 9).\n(a) Combien de plaques ? (b) Plaque au hasard : P(3 chiffres identiques) ?"
+      en: "A plate: 2 letters (26 possible) then 3 digits (0 to 9).\n(a) How many plates? (b) Random plate: P(3 identical digits)?"
+    taille: 62
+    lignes:
+      - {tex: {fr: '(a)\ 26\times 26\times 10\times 10\times 10=676\,000', en: '(a)\ 26\times 26\times 10\times 10\times 10=676\,000'}, a: [1, 0.4]}
+      - {largeur: 820, tex: {fr: '(b)\ \text{favorables : }26\times 26\times 10=6\,760', en: '(b)\ \text{favourable: }26\times 26\times 10=6\,760'}, a: [2, 0.4]}
+    resultat: {tex: {fr: 'P=\dfrac{6\,760}{676\,000}=\dfrac{1}{100}=0{,}01', en: 'P=\dfrac{6\,760}{676\,000}=\dfrac{1}{100}=0.01'}}
+    voix:
+      fr: ["Exercice de type examen. Une plaque d'immatriculation est formée de deux lettres, parmi vingt-six, puis de trois chiffres, de zéro à neuf. Combien de plaques peut-on fabriquer ? Puis, pour une plaque prise au hasard, quelle est la probabilité que ses trois chiffres soient identiques ? Mets la vidéo sur pause.",
+           "Pour la question a, cinq choix successifs. Vingt-six, fois vingt-six, fois dix, fois dix, fois dix. Vingt-six fois vingt-six font six cent soixante-seize, et fois mille, six cent soixante-seize mille plaques.",
+           "Pour la question b, on compte les plaques favorables. Les deux lettres restent libres, vingt-six fois vingt-six. Pour les chiffres, on choisit seulement le chiffre répété, dix possibilités. Six cent soixante-seize fois dix, six mille sept cent soixante plaques.",
+           "Toutes les plaques sont équiprobables. Six mille sept cent soixante divisé par six cent soixante-seize mille, égale un centième, soit zéro virgule zéro un."]
+      en: ["Exam-style exercise. A licence plate is made of two letters, out of twenty-six, then three digits, from zero to nine. How many plates can be made? Then, for a plate taken at random, what is the probability that its three digits are identical? Pause the video.",
+           "For question a, five successive choices. Twenty-six, times twenty-six, times ten, times ten, times ten. Twenty-six times twenty-six is six hundred and seventy-six, and times a thousand, six hundred and seventy-six thousand plates.",
+           "For question b, we count the favourable plates. The two letters stay free, twenty-six times twenty-six. For the digits, we only choose the repeated digit, ten possibilities. Six hundred and seventy-six times ten, six thousand seven hundred and sixty plates.",
+           "All plates are equally likely. Six thousand seven hundred and sixty divided by six hundred and seventy-six thousand, equals one hundredth, that is zero point zero one."]
+
+  # ------------------------------------------------------------------ chapitre 2 · arrangements
+  - type: scene
+    titre: {fr: "CHAPITRE 2", en: "CHAPTER 2"}
+    sous_titre: {fr: "factorielle, permutations, arrangements", en: "factorials, permutations, arrangements"}
+    decor: terrain-foot
+    decor_trace: true
+    ambiance: stade
+    profondeur: 24
+    objets: [{nom: chronometre, x: 980, y: 600, hauteur: 230, anim: trace, a: [0, 0.3]}, {nom: ballon, x: 1240, y: 700, hauteur: 150, anim: trace, a: [1, 0.1]}]
+    persos: [{nom: andrea-presente, x: 330, hauteur: 560}]
+    bulles: [{texte: {fr: "Or, argent, bronze : combien de podiums ?", en: "Gold, silver, bronze: how many podiums?"}, x: 1330, y: 250, largeur: 480, a: [0, 0.8]}]
+    voix:
+      fr: ["Chapitre deux. À la fin de ce chapitre, tu sauras compter des rangements où l'ordre compte. Au terrain du quartier, Andrea chronomètre une course de huit coureurs.",
+           "Les trois premiers montent sur le podium, avec l'or, l'argent et le bronze. Combien de podiums différents sont possibles ? Ici, un même coureur ne peut pas occuper deux places."]
+      en: ["Chapter two. By the end of this chapter, you will be able to count arrangements where order matters. On the neighbourhood pitch, Andrea is timing a race of eight runners.",
+           "The first three step onto the podium, with gold, silver and bronze. How many different podiums are possible? Here, the same runner cannot take two places."]
+
+  - type: vecto
+    titre: {fr: "EXEMPLE 2.1", en: "EXAMPLE 2.1"}
+    sous_titre: {fr: "le podium", en: "the podium"}
+    animation: cases_choix
+    donnees:
+      n: 8
+      k: 3
+      cases: [{fr: "or", en: "gold"}, {fr: "argent", en: "silver"}, {fr: "bronze", en: "bronze"}]
+    etapes: [[0, 0.0], [1, 0.0], [2, 0.0]]
+    perso: cubo-montre
+    bulle: {fr: "Un coureur en moins à chaque place !", en: "One runner fewer for each place!"}
+    a_bulle: [2, 0.5]
+    voix:
+      fr: ["Exemple résolu. Voici les huit coureurs, numérotés de un à huit, et les trois places du podium.",
+           "Pour la médaille d'or, huit coureurs possibles. Une fois l'or attribué, il reste sept coureurs pour l'argent. Puis six pour le bronze.",
+           "Par le principe multiplicatif, huit fois sept fois six, égale trois cent trente-six podiums. Chaque podium est une liste ordonnée de trois coureurs, tous différents."]
+      en: ["Worked example. Here are the eight runners, numbered from one to eight, and the three places on the podium.",
+           "For the gold medal, eight possible runners. Once gold is given, seven runners remain for silver. Then six for bronze.",
+           "By the multiplication rule, eight times seven times six, equals three hundred and thirty-six podiums. Each podium is an ordered list of three runners, all different."]
+
+  - type: definition
+    style: tableau
+    perso_parle: false
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "factorielle et permutations", en: "factorials and permutations"}
+    hypotheses:
+      fr: "Factorielle d'un entier n au moins 1 : produit de tous les entiers de 1 à n ; par convention 0! = 1.\nUne permutation de n objets distincts est une façon de les ranger tous dans un ordre."
+      en: "Factorial of an integer n at least 1: the product of all integers from 1 to n; by convention 0! = 1.\nA permutation of n distinct objects is a way of putting all of them in an order."
+    formule: 'n!=n\times(n-1)\times\cdots\times 2\times 1'
+    lecture: {fr: "n objets distincts se rangent de n! façons", en: "n distinct objects can be ordered in n! ways"}
+    voix:
+      fr: ["Définition. La factorielle d'un entier n, notée n point d'exclamation, est le produit de tous les entiers de un à n. Par exemple, trois factorielle vaut trois fois deux fois un, soit six. Par convention, zéro factorielle vaut un.",
+           "Une permutation de n objets distincts est une façon de les ranger tous, dans un certain ordre. Il y a n factorielle permutations. En effet, n choix pour la première place, puis n moins un pour la deuxième, et ainsi de suite jusqu'à un seul choix pour la dernière."]
+      en: ["Definition. The factorial of an integer n, written n exclamation mark, is the product of all the integers from one to n. For example, three factorial is three times two times one, which is six. By convention, zero factorial equals one.",
+           "A permutation of n distinct objects is a way of putting all of them in a certain order. There are n factorial permutations. Indeed, n choices for the first place, then n minus one for the second, and so on down to a single choice for the last one."]
+
+  - type: calcul
+    titre: {fr: "EXEMPLE 2.2", en: "EXAMPLE 2.2"}
+    sous_titre: {fr: "ranger 5 livres", en: "arranging 5 books"}
+    taille: 62
+    lignes:
+      - {tex: '5!=5\times 4\times 3\times 2\times 1', a: [0, 0.6]}
+      - {largeur: 820, tex: '=20\times 3\times 2\times 1=60\times 2=120', a: [1, 0.2]}
+    resultat: {tex: {fr: '5!=120\ \text{rangements}', en: '5!=120\ \text{orders}'}, a: [1, 0.8]}
+    verification:
+      a: [2, 0.3]
+      bulle: {fr: "10! = 3 628 800 : ça grimpe vite !", en: "10! = 3,628,800: it grows fast!"}
+    voix:
+      fr: ["Exemple résolu. À la bibliothèque, Lina range cinq livres différents sur une étagère. Chaque rangement est une permutation des cinq livres, donc il y en a cinq factorielle, cinq fois quatre fois trois fois deux fois un.",
+           "On calcule pas à pas. Cinq fois quatre, vingt. Vingt fois trois, soixante. Soixante fois deux, cent vingt, et fois un, cent vingt rangements.",
+           "La factorielle grandit très vite. Avec dix livres, on aurait déjà trois millions six cent vingt-huit mille huit cents rangements."]
+      en: ["Worked example. At the library, Lina puts five different books on a shelf. Each order is a permutation of the five books, so there are five factorial of them, five times four times three times two times one.",
+           "We compute step by step. Five times four, twenty. Twenty times three, sixty. Sixty times two, one hundred and twenty, and times one, one hundred and twenty orders.",
+           "The factorial grows very fast. With ten books, there would already be three million six hundred and twenty-eight thousand eight hundred orders."]
+
+  - type: definition
+    style: tableau
+    perso_parle: false
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "arrangements", en: "arrangements (permutations of k out of n)"}
+    hypotheses:
+      fr: "Un arrangement de k objets parmi n (k au plus n) est une liste ordonnée de k objets distincts\nchoisis parmi n. L'ordre compte et il n'y a pas de répétition."
+      en: "An arrangement of k objects out of n (k at most n) is an ordered list of k distinct objects\nchosen out of n. Order matters and there is no repetition."
+    formule: {fr: 'A_n^k=n\times(n-1)\times\cdots\times(n-k+1)=\dfrac{n!}{(n-k)!}', en: 'P(n,k)=n\times(n-1)\times\cdots\times(n-k+1)=\dfrac{n!}{(n-k)!}'}
+    lecture: {fr: "k facteurs, qui descendent à partir de n", en: "k factors, going down from n"}
+    voix:
+      fr: ["Définition. Un arrangement de k objets parmi n est une liste ordonnée de k objets tous distincts, choisis parmi n. L'ordre compte, et aucun objet ne se répète. On note leur nombre A, n, k.",
+           "Il vaut n fois n moins un, et ainsi de suite, jusqu'à n moins k plus un. C'est un produit de k facteurs, qui descendent à partir de n. On peut aussi l'écrire n factorielle divisé par n moins k factorielle. Pour le podium, n vaut huit, k vaut trois, et on retrouve huit fois sept fois six."]
+      en: ["Definition. An arrangement of k objects out of n is an ordered list of k objects, all distinct, chosen out of n. Order matters, and no object repeats. Their number is written P of n and k, also called the number of permutations of k out of n.",
+           "It equals n times n minus one, and so on, down to n minus k plus one. It is a product of k factors, going down from n. We can also write it n factorial divided by n minus k factorial. For the podium, n is eight, k is three, and we get back eight times seven times six."]
+
+  - type: calcul
+    titre: {fr: "DÉMONSTRATION", en: "PROOF"}
+    sous_titre: {fr: "d'où vient n!/(n−k)!", en: "where n!/(n−k)! comes from"}
+    taille: 60
+    lignes:
+      - {tex: {fr: 'A_n^k=n(n-1)\cdots(n-k+1)\times\dfrac{(n-k)!}{(n-k)!}', en: 'P(n,k)=n(n-1)\cdots(n-k+1)\times\dfrac{(n-k)!}{(n-k)!}'}, a: [0, 0.5]}
+      - {largeur: 820, tex: '=\dfrac{n(n-1)\cdots(n-k+1)(n-k)\cdots 1}{(n-k)!}=\dfrac{n!}{(n-k)!}', a: [1, 0.3]}
+    resultat: {tex: '\dfrac{8!}{5!}=\dfrac{40\,320}{120}=336', a: [2, 0.3]}
+    verification:
+      a: [2, 0.8]
+      bulle: {fr: "On retrouve les 336 podiums !", en: "We get the 336 podiums back!"}
+    voix:
+      fr: ["Démonstration. Le principe multiplicatif donne n fois n moins un, jusqu'à n moins k plus un. On multiplie ce produit par n moins k factorielle, et on le divise par la même quantité. Cela ne change rien, car on multiplie par un.",
+           "Au numérateur, on complète la descente. Après n moins k plus un viennent n moins k, n moins k moins un, et ainsi de suite jusqu'à un. Le numérateur devient donc n factorielle. L'arrangement vaut n factorielle divisé par n moins k factorielle.",
+           "Vérifions sur le podium. Huit factorielle vaut quarante mille trois cent vingt, cinq factorielle vaut cent vingt, et quarante mille trois cent vingt divisé par cent vingt donne bien trois cent trente-six."]
+      en: ["Proof. The multiplication rule gives n times n minus one, down to n minus k plus one. We multiply this product by n minus k factorial, and divide it by the same quantity. That changes nothing, since we multiply by one.",
+           "In the numerator, we complete the countdown. After n minus k plus one come n minus k, n minus k minus one, and so on down to one. So the numerator becomes n factorial. The arrangement count equals n factorial divided by n minus k factorial.",
+           "Let us check with the podium. Eight factorial is forty thousand three hundred and twenty, five factorial is one hundred and twenty, and forty thousand three hundred and twenty divided by one hundred and twenty does give three hundred and thirty-six."]
+
+  - type: calcul
+    titre: {fr: "EXEMPLE 2.3", en: "EXAMPLE 2.3"}
+    sous_titre: {fr: "côte à côte ?", en: "side by side?"}
+    taille: 60
+    lignes:
+      - {tex: {fr: '\text{cas possibles : }4!=24', en: '\text{possible cases: }4!=24'}, a: [0, 0.8]}
+      - {largeur: 820, tex: {fr: '\text{favorables : }3!\times 2=6\times 2=12', en: '\text{favourable: }3!\times 2=6\times 2=12'}, a: [2, 0.2]}
+    resultat: {tex: 'P=\dfrac{12}{24}=\dfrac{1}{2}', a: [3, 0.2]}
+    verification:
+      a: [3, 0.7]
+      bulle: {fr: "Colle-les en un seul bloc !", en: "Glue them into a single block!"}
+    voix:
+      fr: ["Exemple résolu, avec une probabilité. Lina, Cubo, Marvette et Andrea s'assoient au hasard sur quatre chaises alignées. Quelle est la probabilité que Lina et Cubo soient côte à côte ? Chaque placement est une permutation des quatre amis, donc quatre factorielle, vingt-quatre placements équiprobables.",
+           "Pour compter les cas favorables, on utilise une astuce. On colle Lina et Cubo ensemble, en un seul bloc.",
+           "Il reste trois éléments à ranger, le bloc, Marvette et Andrea, soit trois factorielle, six façons. Et dans le bloc, Lina peut être à gauche ou à droite de Cubo, deux façons. Six fois deux, douze cas favorables.",
+           "La probabilité vaut douze sur vingt-quatre, soit un demi."]
+      en: ["Worked example, with a probability. Lina, Cubo, Marvette and Andrea sit at random on four chairs in a row. What is the probability that Lina and Cubo sit side by side? Each seating is a permutation of the four friends, so four factorial, twenty-four equally likely seatings.",
+           "To count the favourable cases, we use a trick. We glue Lina and Cubo together, into a single block.",
+           "Three items remain to be arranged, the block, Marvette and Andrea, that is three factorial, six ways. And inside the block, Lina can be to the left or to the right of Cubo, two ways. Six times two, twelve favourable cases.",
+           "The probability is twelve over twenty-four, that is one half."]
+
+  - type: erreur
+    titre: {fr: "ERREUR FRÉQUENTE", en: "COMMON MISTAKE"}
+    bulle: {fr: "3 chiffres différents : 10³ ?", en: "3 different digits: 10³?"}
+    faux: {fr: '10^3=1\,000\ \text{codes à chiffres différents}', en: '10^3=1\,000\ \text{codes with different digits}'}
+    explication: {fr: '\text{un chiffre déjà pris ne peut plus resservir}', en: '\text{a digit already used cannot be used again}'}
+    cartouche: {fr: "Avec répétition : n puissance k. Sans répétition : n × (n − 1) × … (k facteurs).", en: "With repetition: n to the power k. Without repetition: n × (n − 1) × … (k factors)."}
+    correction: {fr: '10\times 9\times 8=720', en: '10\times 9\times 8=720'}
+    voix:
+      fr: ["Erreur fréquente, oublier que les objets ne se répètent pas. Combien de codes de trois chiffres ont leurs trois chiffres tous différents ? Beaucoup répondent dix puissance trois, mille.",
+           "C'est faux. Mille compte aussi les codes comme un un un, où un chiffre se répète. Si les chiffres doivent être différents, il y a dix choix pour le premier, neuf pour le deuxième, huit pour le troisième. Dix fois neuf fois huit, sept cent vingt codes. Avant de compter, demande-toi toujours si la répétition est permise."]
+      en: ["A common mistake is forgetting that objects cannot repeat. How many three-digit codes have their three digits all different? Many people answer ten to the power three, a thousand.",
+           "That is wrong. A thousand also counts codes like one one one, where a digit repeats. If the digits must be different, there are ten choices for the first, nine for the second, eight for the third. Ten times nine times eight, seven hundred and twenty codes. Before counting, always ask yourself whether repetition is allowed."]
+
+  - type: exercice
+    sous_titre: {fr: "exercice 2.1 · application", en: "exercise 2.1 · direct application"}
+    pause: 6
+    enonce:
+      fr: "Une association de 10 membres élit un président, un secrétaire et un trésorier,\ntrois personnes différentes. Combien de bureaux possibles ?"
+      en: "A club of 10 members elects a president, a secretary and a treasurer,\nthree different people. How many possible committees?"
+    taille: 62
+    lignes:
+      - {tex: {fr: '\text{l’ordre compte (les postes), pas de répétition}', en: '\text{order matters (the roles), no repetition}'}, a: [1, 0.3]}
+    resultat: {tex: {fr: 'A_{10}^{3}=10\times 9\times 8=720', en: 'P(10,3)=10\times 9\times 8=720'}}
+    voix:
+      fr: ["À toi ! Une association de dix membres élit un président, un secrétaire et un trésorier, trois personnes différentes. Combien de bureaux différents sont possibles ? Mets la vidéo sur pause.",
+           "Les postes sont différents, donc l'ordre compte. Et une même personne ne peut pas occuper deux postes, donc pas de répétition. C'est un arrangement de trois parmi dix.",
+           "Dix choix pour le président, neuf pour le secrétaire, huit pour le trésorier. Dix fois neuf fois huit, sept cent vingt bureaux."]
+      en: ["Your turn! A club of ten members elects a president, a secretary and a treasurer, three different people. How many different committees are possible? Pause the video.",
+           "The roles are different, so order matters. And the same person cannot hold two roles, so there is no repetition. It is an arrangement of three out of ten.",
+           "Ten choices for president, nine for secretary, eight for treasurer. Ten times nine times eight, seven hundred and twenty committees."]
+
+  - type: exercice
+    sous_titre: {fr: "exercice 2.2 · type examen", en: "exercise 2.2 · exam style"}
+    pause: 8
+    enonce:
+      fr: "Un code secret de 4 chiffres (0 à 9) est choisi au hasard parmi les 10 000 codes.\n(a) Codes à chiffres tous différents ? (b) Leur probabilité ? (c) P(au moins un chiffre répété) ?"
+      en: "A secret 4-digit code (0 to 9) is chosen at random among the 10,000 codes.\n(a) Codes with all digits different? (b) Their probability? (c) P(at least one repeated digit)?"
+    taille: 60
+    lignes:
+      - {tex: {fr: '(a)\ 10\times 9\times 8\times 7=90\times 56=5\,040', en: '(a)\ 10\times 9\times 8\times 7=90\times 56=5\,040'}, a: [1, 0.4]}
+      - {largeur: 820, tex: {fr: '(b)\ \dfrac{5\,040}{10\,000}=0{,}504', en: '(b)\ \dfrac{5\,040}{10\,000}=0.504'}, a: [2, 0.3]}
+    resultat: {tex: {fr: '(c)\ 1-0{,}504=0{,}496', en: '(c)\ 1-0.504=0.496'}}
+    voix:
+      fr: ["Exercice de type examen. Un code secret de quatre chiffres, de zéro à neuf, est choisi au hasard parmi les dix mille codes possibles. Combien de codes ont leurs quatre chiffres tous différents ? Quelle est la probabilité d'en tirer un ? Et quelle est la probabilité qu'au moins un chiffre se répète ? Mets la vidéo sur pause.",
+           "Pour la question a, c'est un arrangement de quatre chiffres parmi dix. Dix fois neuf, quatre-vingt-dix. Huit fois sept, cinquante-six. Quatre-vingt-dix fois cinquante-six, cinq mille quarante codes.",
+           "Pour la question b, les dix mille codes sont équiprobables. Cinq mille quarante divisé par dix mille, zéro virgule cinq cent quatre.",
+           "Pour la question c, au moins un chiffre répété est le contraire de tous les chiffres différents. Un moins zéro virgule cinq cent quatre, égale zéro virgule quatre cent quatre-vingt-seize. Presque une chance sur deux ! Ce passage par le contraire nous servira dans la vidéo suivante, avec le paradoxe des anniversaires."]
+      en: ["Exam-style exercise. A secret code of four digits, from zero to nine, is chosen at random among the ten thousand possible codes. How many codes have their four digits all different? What is the probability of drawing one of them? And what is the probability that at least one digit repeats? Pause the video.",
+           "For question a, it is an arrangement of four digits out of ten. Ten times nine, ninety. Eight times seven, fifty-six. Ninety times fifty-six, five thousand and forty codes.",
+           "For question b, the ten thousand codes are equally likely. Five thousand and forty divided by ten thousand, zero point five zero four.",
+           "For question c, at least one repeated digit is the complement of all digits different. One minus zero point five zero four, equals zero point four nine six. Almost a one in two chance! This use of the complement will help us in the next video, with the birthday problem."]
+
+  # ------------------------------------------------------------------ chapitre 3 · combinaisons
+  - type: scene
+    titre: {fr: "CHAPITRE 3", en: "CHAPTER 3"}
+    sous_titre: {fr: "les combinaisons", en: "combinations"}
+    decor: bureau-assurance
+    decor_trace: true
+    ambiance: bureau
+    profondeur: 24
+    objets: [{nom: dossiers-sinistres, x: 1000, y: 620, hauteur: 260, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: john-presente, x: 330, hauteur: 580}]
+    bulles: [{texte: {fr: "Ici, l'ordre ne compte pas !", en: "Here, order does not matter!"}, x: 1330, y: 250, largeur: 440, a: [1, 0.3]}]
+    voix:
+      fr: ["Chapitre trois. À la fin de ce chapitre, tu sauras compter des groupes où l'ordre ne compte pas. Chez Actu-Basics Assurance, une entreprise fictive, John doit contrôler trois dossiers de sinistres pris parmi cinq.",
+           "Contrôler les dossiers A, B et C, ou C, A et B, c'est exactement le même contrôle. L'ordre ne compte plus. Combien de groupes de trois dossiers peut-il former ?"]
+      en: ["Chapter three. By the end of this chapter, you will be able to count groups where order does not matter. At Actu-Basics Insurance, a fictional company, John must audit three claim files taken out of five.",
+           "Auditing files A, B and C, or C, A and B, is exactly the same audit. Order no longer matters. How many groups of three files can he form?"]
+
+  - type: definition
+    style: tableau
+    perso_parle: false
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "combinaisons", en: "combinations"}
+    hypotheses:
+      fr: "Une combinaison de k objets parmi n (k de 0 à n) est une partie à k éléments\nd'un ensemble à n éléments. L'ordre ne compte pas et il n'y a pas de répétition."
+      en: "A combination of k objects out of n (k from 0 to n) is a subset with k elements\nof a set with n elements. Order does not matter and there is no repetition."
+    formule: '\binom{n}{k}=\dfrac{n!}{k!\,(n-k)!}'
+    lecture: {fr: "Se lit « k parmi n »", en: "Read \"n choose k\""}
+    voix:
+      fr: ["Définition. Une combinaison de k objets parmi n est une partie à k éléments d'un ensemble à n éléments. C'est un groupe, sans ordre et sans répétition.",
+           "Leur nombre se note avec n au-dessus de k entre parenthèses, et se lit k parmi n. Il vaut n factorielle, divisé par k factorielle fois n moins k factorielle. Autrement dit, on compte les listes ordonnées, puis on efface l'ordre. Voyons pourquoi en image."]
+      en: ["Definition. A combination of k objects out of n is a subset with k elements of a set with n elements. It is a group, with no order and no repetition.",
+           "Their number is written n above k in brackets, and read n choose k. It equals n factorial, divided by k factorial times n minus k factorial. In other words, we count the ordered lists, then we erase the order. Let us see why in pictures."]
+
+  - type: vecto
+    titre: {fr: "DÉMONSTRATION", en: "PROOF"}
+    sous_titre: {fr: "effacer l'ordre", en: "erasing the order"}
+    animation: cases_choix
+    donnees:
+      n: 5
+      k: 3
+      objets: ["A", "B", "C", "D", "E"]
+      combinaisons: true
+    etapes: [[0, 0.0], [1, 0.0], [1, 0.75], [2, 0.0], [3, 0.0]]
+    perso: cubo-montre
+    bulle: {fr: "Chaque groupe est compté 3! fois !", en: "Each group is counted 3! times!"}
+    a_bulle: [3, 0.4]
+    voix:
+      fr: ["Démonstration sur les cinq dossiers, A, B, C, D et E. On commence par les ranger dans trois cases, comme si l'ordre comptait.",
+           "Cinq choix pour la première case, quatre pour la deuxième, trois pour la troisième. Cinq fois quatre fois trois, soixante listes ordonnées.",
+           "Mais le groupe A, B, C apparaît plusieurs fois dans ces soixante listes. A B C, A C B, B A C, B C A, C A B et C B A. Ce sont les trois factorielle, six permutations du même groupe.",
+           "Chaque groupe est donc compté six fois. Le nombre de groupes vaut soixante divisé par six, soit dix. En général, k parmi n vaut l'arrangement A n k divisé par k factorielle, ce qui donne n factorielle sur k factorielle fois n moins k factorielle."]
+      en: ["Proof with the five files, A, B, C, D and E. We start by placing them into three boxes, as if order mattered.",
+           "Five choices for the first box, four for the second, three for the third. Five times four times three, sixty ordered lists.",
+           "But the group A, B, C appears several times among these sixty lists. A B C, A C B, B A C, B C A, C A B and C B A. These are the three factorial, six permutations of the same group.",
+           "So each group is counted six times. The number of groups is sixty divided by six, which is ten. In general, n choose k equals the arrangement count P of n and k divided by k factorial, which gives n factorial over k factorial times n minus k factorial."]
+
+  - type: calcul
+    titre: {fr: "EXEMPLE 3.1", en: "EXAMPLE 3.1"}
+    sous_titre: {fr: "3 délégués parmi 10", en: "3 delegates out of 10"}
+    taille: 60
+    lignes:
+      - {tex: '\binom{10}{3}=\dfrac{10!}{3!\,7!}=\dfrac{10\times 9\times 8}{3\times 2\times 1}', a: [0, 0.6]}
+      - {largeur: 820, tex: '=\dfrac{720}{6}=120', a: [1, 0.3]}
+    resultat: {tex: {fr: '120\ \text{groupes, contre }720\ \text{bureaux ordonnés}', en: '120\ \text{groups, versus }720\ \text{ordered committees}'}, a: [2, 0.2]}
+    verification:
+      a: [2, 0.7]
+      bulle: {fr: "Simplifie 7! avant de calculer !", en: "Cancel 7! before computing!"}
+    voix:
+      fr: ["Exemple résolu. Une classe de dix élèves choisit trois délégués, sans poste particulier. C'est trois parmi dix, dix factorielle divisé par trois factorielle fois sept factorielle. On simplifie d'abord par sept factorielle. Il reste dix fois neuf fois huit, sur trois fois deux fois un.",
+           "Dix fois neuf fois huit, sept cent vingt. Trois fois deux fois un, six. Sept cent vingt divisé par six, cent vingt.",
+           "Il y a cent vingt groupes de délégués. Avec des postes différents, on avait sept cent vingt bureaux, six fois plus, car chaque groupe de trois peut se répartir les postes de trois factorielle, six façons."]
+      en: ["Worked example. A class of ten students chooses three delegates, with no particular roles. It is ten choose three, ten factorial divided by three factorial times seven factorial. We first cancel seven factorial. What remains is ten times nine times eight, over three times two times one.",
+           "Ten times nine times eight, seven hundred and twenty. Three times two times one, six. Seven hundred and twenty divided by six, one hundred and twenty.",
+           "There are one hundred and twenty groups of delegates. With different roles, we had seven hundred and twenty committees, six times more, because each group of three can share out the roles in three factorial, six ways."]
+
+  - type: definition
+    style: tableau
+    perso_parle: false
+    titre: {fr: "PROPRIÉTÉS", en: "PROPERTIES"}
+    sous_titre: {fr: "à connaître par cœur", en: "to know by heart"}
+    hypotheses:
+      fr: "Pour tout entier k de 0 à n : choisir les k objets que l'on prend,\nc'est choisir les n − k objets que l'on laisse."
+      en: "For every integer k from 0 to n: choosing the k objects we take\nis the same as choosing the n − k objects we leave."
+    formule: '\binom{n}{0}=\binom{n}{n}=1,\quad \binom{n}{1}=n,\quad \binom{n}{k}=\binom{n}{n-k}'
+    lecture: {fr: "Exemple : 7 parmi 10 = 3 parmi 10 = 120", en: "Example: 10 choose 7 = 10 choose 3 = 120"}
+    voix:
+      fr: ["Propriétés. Zéro parmi n vaut un, car il n'y a qu'une façon de ne rien prendre. De même, n parmi n vaut un, on prend tout. Et un parmi n vaut n, on choisit un seul objet.",
+           "Enfin, k parmi n égale n moins k parmi n. Choisir les k objets que l'on prend revient à choisir les n moins k objets que l'on laisse. Par exemple, choisir sept élèves parmi dix, c'est choisir les trois qui restent, donc cent vingt aussi."]
+      en: ["Properties. The number n choose zero equals one, since there is only one way to take nothing. Likewise, n choose n equals one, we take everything. And n choose one equals n, we pick a single object.",
+           "Finally, n choose k equals n choose n minus k. Choosing the k objects we take amounts to choosing the n minus k objects we leave. For example, choosing seven students out of ten means choosing the three who stay behind, so one hundred and twenty as well."]
+
+  - type: tableau
+    titre: {fr: "MÉTHODE", en: "METHOD"}
+    sous_titre: {fr: "quelle formule choisir ?", en: "which formula?"}
+    colonnes: [{fr: "Situation", en: "Situation"}, {fr: "Ordre ?", en: "Order?"}, {fr: "Répétition ?", en: "Repetition?"}, {fr: "Nombre", en: "Count"}]
+    lignes:
+      - [{fr: "Code de cadenas", en: "Padlock code"}, {fr: "oui", en: "yes"}, {fr: "oui", en: "yes"}, {fr: "n puissance k", en: "n to the power k"}]
+      - [{fr: "Podium", en: "Podium"}, {fr: "oui", en: "yes"}, {fr: "non", en: "no"}, {fr: "n!/(n−k)!", en: "n!/(n−k)!"}]
+      - [{fr: "Groupe, comité", en: "Group, committee"}, {fr: "non", en: "no"}, {fr: "non", en: "no"}, {fr: "n!/(k!(n−k)!)", en: "n!/(k!(n−k)!)"}]
+    a_lignes: {0: [0, 0.4], 1: [0, 0.6], 2: [0, 0.8]}
+    reponses: [3]
+    a_reponses: {0: [1, 0.3], 1: [2, 0.3], 2: [3, 0.3]}
+    perso: marvette-presente
+    voix:
+      fr: ["Méthode. Pour choisir la bonne formule, pose-toi deux questions. L'ordre compte-t-il ? Et un même objet peut-il revenir ?",
+           "Pour un code de cadenas, l'ordre compte et les chiffres peuvent se répéter. Ce sont des listes, n puissance k.",
+           "Pour un podium, l'ordre compte, mais un coureur ne peut pas avoir deux médailles. Ce sont des arrangements, n factorielle sur n moins k factorielle.",
+           "Pour un groupe ou un comité, l'ordre ne compte pas et personne n'est choisi deux fois. Ce sont des combinaisons, k parmi n."]
+      en: ["Method. To choose the right formula, ask yourself two questions. Does order matter? And can the same object come back?",
+           "For a padlock code, order matters and digits can repeat. These are lists, n to the power k.",
+           "For a podium, order matters, but a runner cannot get two medals. These are arrangements, n factorial over n minus k factorial.",
+           "For a group or a committee, order does not matter and nobody is chosen twice. These are combinations, n choose k."]
+
+  - type: scene
+    titre: {fr: "EXEMPLE 3.2", en: "EXAMPLE 3.2"}
+    sous_titre: {fr: "un tirage simultané", en: "a simultaneous draw"}
+    decor: marche
+    decor_trace: true
+    ambiance: marche
+    profondeur: 20
+    objets: [{nom: sac-billes, x: 1000, y: 600, hauteur: 260, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: marvette-reflechie, x: 330, hauteur: 540}]
+    bulles: [{texte: {fr: "5 rouges, 3 vertes : 2 d'un coup !", en: "5 red, 3 green: 2 at once!"}, x: 1330, y: 250, largeur: 460, a: [0, 0.6]}]
+    voix:
+      fr: ["Exemple résolu. Au marché, un jeu propose un sac de huit billes, cinq rouges et trois vertes. Marvette plonge la main et tire deux billes en même temps. Quelle est la probabilité que les deux soient rouges ?",
+           "Un tirage simultané ne fait pas d'ordre entre les deux billes. Chaque résultat est un groupe de deux billes parmi huit, et tous ces groupes sont équiprobables. On va donc compter avec des combinaisons."]
+      en: ["Worked example. At the market, a game offers a bag of eight marbles, five red and three green. Marvette reaches in and draws two marbles at the same time. What is the probability that both are red?",
+           "A simultaneous draw puts no order between the two marbles. Each result is a group of two marbles out of eight, and all these groups are equally likely. So we will count with combinations."]
+
+  - type: calcul
+    titre: {fr: "EXEMPLE 3.2 (SUITE)", en: "EXAMPLE 3.2 (CONTINUED)"}
+    sous_titre: {fr: "deux billes rouges", en: "two red marbles"}
+    taille: 60
+    lignes:
+      - {tex: {fr: '\text{possibles : }\binom{8}{2}=\dfrac{8\times 7}{2\times 1}=28', en: '\text{possible: }\binom{8}{2}=\dfrac{8\times 7}{2\times 1}=28'}, a: [0, 0.5]}
+      - {largeur: 820, tex: {fr: '\text{favorables : }\binom{5}{2}=\dfrac{5\times 4}{2\times 1}=10', en: '\text{favourable: }\binom{5}{2}=\dfrac{5\times 4}{2\times 1}=10'}, a: [1, 0.4]}
+    resultat: {tex: {fr: 'P(2\ \text{rouges})=\dfrac{10}{28}=\dfrac{5}{14}\approx 0{,}357', en: 'P(2\ \text{red})=\dfrac{10}{28}=\dfrac{5}{14}\approx 0.357'}, a: [2, 0.3]}
+    verification:
+      a: [2, 0.8]
+      bulle: {fr: "Favorables et possibles : même façon de compter !", en: "Favourable and possible: counted the same way!"}
+    voix:
+      fr: ["Les cas possibles sont les groupes de deux billes parmi huit. Deux parmi huit, huit fois sept sur deux fois un, cinquante-six sur deux, vingt-huit groupes.",
+           "Les cas favorables sont les groupes de deux billes rouges, choisies parmi les cinq rouges. Deux parmi cinq, cinq fois quatre sur deux, vingt sur deux, dix groupes.",
+           "La probabilité vaut dix sur vingt-huit. On simplifie par deux, cinq quatorzièmes, environ zéro virgule trois cent cinquante-sept. Note bien que les cas favorables et les cas possibles sont comptés de la même façon, sans ordre."]
+      en: ["The possible cases are the groups of two marbles out of eight. Eight choose two, eight times seven over two times one, fifty-six over two, twenty-eight groups.",
+           "The favourable cases are the groups of two red marbles, chosen among the five red ones. Five choose two, five times four over two, twenty over two, ten groups.",
+           "The probability is ten over twenty-eight. Dividing both by two, five fourteenths, about zero point three five seven. Note that the favourable and the possible cases are counted in the same way, without order."]
+
+  - type: erreur
+    titre: {fr: "ERREUR FRÉQUENTE", en: "COMMON MISTAKE"}
+    bulle: {fr: "Un comité de 3 : 720 ?", en: "A committee of 3: 720?"}
+    faux: {fr: '10\times 9\times 8=720\ \text{comités}', en: '10\times 9\times 8=720\ \text{committees}'}
+    explication: {fr: '\text{dans un comité, ABC et CAB sont le même groupe}', en: '\text{in a committee, ABC and CAB are the same group}'}
+    cartouche: {fr: "Le test : si j'échange deux éléments, le résultat change-t-il ? Non : combinaison.", en: "The test: if I swap two elements, does the result change? No: combination."}
+    correction: {fr: '\dfrac{720}{3!}=\dfrac{720}{6}=120\ \text{comités}', en: '\dfrac{720}{3!}=\dfrac{720}{6}=120\ \text{committees}'}
+    voix:
+      fr: ["Erreur fréquente, confondre arrangements et combinaisons. Pour former un comité de trois personnes parmi dix, beaucoup calculent dix fois neuf fois huit, sept cent vingt.",
+           "C'est faux, car ce calcul compte l'ordre. Le test est simple. Si j'échange deux personnes, est-ce un autre résultat ? Pour un comité, non, c'est le même groupe. On divise donc par trois factorielle. Sept cent vingt divisé par six, cent vingt comités."]
+      en: ["A common mistake is confusing arrangements and combinations. To form a committee of three people out of ten, many people compute ten times nine times eight, seven hundred and twenty.",
+           "That is wrong, because this calculation counts order. The test is simple. If I swap two people, is it a different result? For a committee, no, it is the same group. So we divide by three factorial. Seven hundred and twenty divided by six, one hundred and twenty committees."]
+
+  - type: exercice
+    sous_titre: {fr: "exercice 3.1 · application", en: "exercise 3.1 · direct application"}
+    pause: 6
+    enonce:
+      fr: "Six amis se retrouvent et chacun serre la main de chacun des autres, une seule fois.\nCombien de poignées de main en tout ?"
+      en: "Six friends meet and each one shakes hands with each of the others, only once.\nHow many handshakes in total?"
+    taille: 62
+    lignes:
+      - {tex: {fr: '\text{une poignée de main = un groupe de 2 parmi 6}', en: '\text{a handshake = a group of 2 out of 6}'}, a: [1, 0.3]}
+    resultat: {tex: '\binom{6}{2}=\dfrac{6\times 5}{2\times 1}=\dfrac{30}{2}=15'}
+    voix:
+      fr: ["À toi ! Six amis se retrouvent, et chacun serre la main de chacun des autres, une seule fois. Combien de poignées de main y a-t-il en tout ? Mets la vidéo sur pause.",
+           "Une poignée de main, c'est un groupe de deux personnes. Que Lina serre la main de Cubo ou Cubo celle de Lina, c'est la même. L'ordre ne compte pas.",
+           "On calcule deux parmi six, six fois cinq sur deux fois un, trente sur deux, quinze poignées de main."]
+      en: ["Your turn! Six friends meet, and each one shakes hands with each of the others, only once. How many handshakes are there in total? Pause the video.",
+           "A handshake is a group of two people. Whether Lina shakes Cubo's hand or Cubo shakes Lina's, it is the same one. Order does not matter.",
+           "We compute six choose two, six times five over two times one, thirty over two, fifteen handshakes."]
+
+  - type: qcm
+    sous_titre: {fr: "exercice 3.2 · intermédiaire", en: "exercise 3.2 · intermediate"}
+    pause: 6
+    enonce:
+      fr: "Une loterie fait cocher 5 numéros différents parmi 49, sans ordre. Combien de grilles ?"
+      en: "A lottery asks you to tick 5 different numbers out of 49, in no order. How many tickets?"
+    choix:
+      - {fr: "49 puissance 5", en: "49 to the power 5"}
+      - {fr: "49 × 48 × 47 × 46 × 45", en: "49 × 48 × 47 × 46 × 45"}
+      - {fr: "5 parmi 49 = 1 906 884", en: "49 choose 5 = 1,906,884"}
+    bonne: 2
+    barrer: [{choix: 0, a: [1, 0.3]}, {choix: 1, a: [1, 0.75]}]
+    a_bonne: [2, 0.3]
+    voix:
+      fr: ["À toi ! Une loterie fait cocher cinq numéros différents parmi quarante-neuf, sans ordre. Combien de grilles différentes existe-t-il ? Mets la vidéo sur pause.",
+           "Ce n'est pas quarante-neuf puissance cinq, car un numéro ne se coche pas deux fois. Et ce n'est pas l'arrangement, car l'ordre dans lequel on coche ne compte pas.",
+           "La bonne réponse est C. Cinq parmi quarante-neuf, l'arrangement divisé par cinq factorielle, soit un million neuf cent six mille huit cent quatre-vingt-quatre grilles."]
+      en: ["Your turn! A lottery asks you to tick five different numbers out of forty-nine, in no order. How many different tickets are there? Pause the video.",
+           "It is not forty-nine to the power five, because a number cannot be ticked twice. And it is not the arrangement count, because the order in which we tick does not matter.",
+           "The right answer is C. Forty-nine choose five, the arrangement count divided by five factorial, which gives one million nine hundred and six thousand eight hundred and eighty-four tickets."]
+
+  - type: exercice
+    sous_titre: {fr: "exercice 3.3 · type examen", en: "exercise 3.3 · exam style"}
+    pause: 8
+    enonce:
+      fr: "Actu-Basics Assurance (fictive) a 12 dossiers, dont 4 suspects. Un auditeur en tire 3 au hasard.\n(a) P(aucun suspect) ? (b) P(au moins un suspect) ? (c) P(exactement un suspect) ?"
+      en: "Actu-Basics Insurance (fictional) has 12 files, 4 of them suspicious. An auditor draws 3 at random.\n(a) P(no suspicious file)? (b) P(at least one)? (c) P(exactly one)?"
+    taille: 56
+    lignes:
+      - {tex: {fr: '\binom{12}{3}=220\qquad (a)\ \dfrac{\binom{8}{3}}{220}=\dfrac{56}{220}=\dfrac{14}{55}\approx 0{,}255', en: '\binom{12}{3}=220\qquad (a)\ \dfrac{\binom{8}{3}}{220}=\dfrac{56}{220}=\dfrac{14}{55}\approx 0.255'}, a: [1, 0.5]}
+      - {largeur: 820, tex: {fr: '(b)\ 1-\dfrac{14}{55}=\dfrac{41}{55}\approx 0{,}745', en: '(b)\ 1-\dfrac{14}{55}=\dfrac{41}{55}\approx 0.745'}, a: [2, 0.4]}
+    resultat: {tex: {fr: '(c)\ \dfrac{\binom{4}{1}\binom{8}{2}}{220}=\dfrac{4\times 28}{220}=\dfrac{112}{220}=\dfrac{28}{55}\approx 0{,}509', en: '(c)\ \dfrac{\binom{4}{1}\binom{8}{2}}{220}=\dfrac{4\times 28}{220}=\dfrac{112}{220}=\dfrac{28}{55}\approx 0.509'}}
+    voix:
+      fr: ["Exercice de type examen. L'entreprise fictive Actu-Basics Assurance a douze dossiers de sinistres, dont quatre suspects. Un auditeur en tire trois au hasard, en même temps. Calcule la probabilité de n'avoir aucun dossier suspect, puis au moins un, puis exactement un. Mets la vidéo sur pause.",
+           "Les cas possibles sont les groupes de trois parmi douze, douze fois onze fois dix sur six, deux cent vingt. Aucun suspect, c'est trois dossiers parmi les huit non suspects, huit fois sept fois six sur six, cinquante-six. Cinquante-six sur deux cent vingt, quatorze cinquante-cinquièmes, environ zéro virgule deux cent cinquante-cinq.",
+           "Au moins un suspect, c'est le contraire de aucun suspect. Un moins quatorze cinquante-cinquièmes, quarante et un cinquante-cinquièmes, environ zéro virgule sept cent quarante-cinq.",
+           "Exactement un suspect, on choisit un suspect parmi quatre, puis deux dossiers sains parmi huit. Principe multiplicatif, quatre fois vingt-huit, cent douze. Cent douze sur deux cent vingt, vingt-huit cinquante-cinquièmes, environ zéro virgule cinq cent neuf."]
+      en: ["Exam-style exercise. The fictional company Actu-Basics Insurance has twelve claim files, four of them suspicious. An auditor draws three of them at random, at the same time. Find the probability of getting no suspicious file, then at least one, then exactly one. Pause the video.",
+           "The possible cases are the groups of three out of twelve, twelve times eleven times ten over six, two hundred and twenty. No suspicious file means three files out of the eight clean ones, eight times seven times six over six, fifty-six. Fifty-six over two hundred and twenty, fourteen fifty-fifths, about zero point two five five.",
+           "At least one suspicious file is the complement of none. One minus fourteen fifty-fifths, forty-one fifty-fifths, about zero point seven four five.",
+           "Exactly one suspicious file, we choose one suspicious file out of four, then two clean files out of eight. Multiplication rule, four times twenty-eight, one hundred and twelve. One hundred and twelve over two hundred and twenty, twenty-eight fifty-fifths, about zero point five zero nine."]
+
+  # ------------------------------------------------------------------ synthèse (question d'ouverture)
+  - type: exercice
+    sous_titre: {fr: "synthèse · type examen", en: "review · exam style"}
+    pause: 8
+    enonce:
+      fr: "Un club : 6 filles et 4 garçons. On tire au sort 3 délégués.\n(a) Combien de groupes ? (b) P(exactement 2 filles) ? (c) P(au moins une fille) ?"
+      en: "A club: 6 girls and 4 boys. 3 delegates are drawn at random.\n(a) How many groups? (b) P(exactly 2 girls)? (c) P(at least one girl)?"
+    taille: 58
+    lignes:
+      - {tex: {fr: '(a)\ \binom{10}{3}=120\qquad (b)\ \dfrac{\binom{6}{2}\binom{4}{1}}{120}=\dfrac{15\times 4}{120}=\dfrac{1}{2}', en: '(a)\ \binom{10}{3}=120\qquad (b)\ \dfrac{\binom{6}{2}\binom{4}{1}}{120}=\dfrac{15\times 4}{120}=\dfrac{1}{2}'}, a: [1, 0.4]}
+    resultat: {tex: {fr: '(c)\ 1-\dfrac{\binom{4}{3}}{120}=1-\dfrac{4}{120}=\dfrac{29}{30}\approx 0{,}967', en: '(c)\ 1-\dfrac{\binom{4}{3}}{120}=1-\dfrac{4}{120}=\dfrac{29}{30}\approx 0.967'}}
+    voix:
+      fr: ["Exercice de synthèse, c'est la question du début. Un club compte six filles et quatre garçons. On tire au sort trois délégués. Combien de groupes de délégués sont possibles ? Quelle est la probabilité d'avoir exactement deux filles ? Et au moins une fille ? Mets la vidéo sur pause.",
+           "Pour la question a, trois parmi dix, cent vingt groupes, tous équiprobables. Pour la question b, on choisit deux filles parmi six, quinze façons, puis un garçon parmi quatre, quatre façons. Quinze fois quatre, soixante. Soixante sur cent vingt, un demi.",
+           "Pour la question c, on passe par le contraire. Aucune fille, c'est trois garçons parmi quatre, quatre groupes. Un moins quatre sur cent vingt, vingt-neuf trentièmes, environ zéro virgule neuf cent soixante-sept."]
+      en: ["Review exercise, this is the question from the start. A club has six girls and four boys. Three delegates are drawn at random. How many groups of delegates are possible? What is the probability of getting exactly two girls? And at least one girl? Pause the video.",
+           "For question a, ten choose three, one hundred and twenty groups, all equally likely. For question b, we choose two girls out of six, fifteen ways, then one boy out of four, four ways. Fifteen times four, sixty. Sixty over one hundred and twenty, one half.",
+           "For question c, we use the complement. No girl means three boys out of four, four groups. One minus four over one hundred and twenty, twenty-nine thirtieths, about zero point nine six seven."]
+
+  # ------------------------------------------------------------------ clôture
+  - type: scene
+    titre: {fr: "RÉSUMÉ", en: "SUMMARY"}
+    x_liste: 640
+    liste:
+      - {texte: {fr: "Choix successifs : on multiplie ; cas qui s'excluent : on additionne", en: "Successive choices: multiply; cases that exclude each other: add"}, a: [0, 0.3]}
+      - {texte: {fr: "Listes avec répétition : n puissance k ; permutations : n!", en: "Lists with repetition: n to the power k; permutations: n!"}, a: [0, 0.8]}
+      - {texte: {fr: "Arrangements (ordre, sans répétition) : n!/(n−k)!", en: "Arrangements (order, no repetition): n!/(n−k)!"}, a: [1, 0.2]}
+      - {texte: {fr: "Combinaisons (sans ordre) : k parmi n = n!/(k!(n−k)!)", en: "Combinations (no order): n choose k = n!/(k!(n−k)!)"}, a: [2, 0.1]}
+    persos: [{nom: marvette-joie, x: 330, hauteur: 540}]
+    voix:
+      fr: ["Résumons. Pour des choix successifs, on multiplie les nombres de possibilités, c'est le principe multiplicatif. Pour des cas qui s'excluent, on additionne. Les listes avec répétition se comptent n puissance k, et les rangements de n objets, n factorielle.",
+           "Quand l'ordre compte et que rien ne se répète, on compte des arrangements, n factorielle sur n moins k factorielle.",
+           "Quand l'ordre ne compte pas, on compte des combinaisons, k parmi n, en divisant les arrangements par k factorielle. Et pour une probabilité, on compte les cas favorables et les cas possibles de la même façon."]
+      en: ["Let us sum up. For successive choices, we multiply the numbers of possibilities, that is the multiplication rule. For cases that exclude each other, we add. Lists with repetition are counted as n to the power k, and orderings of n objects as n factorial.",
+           "When order matters and nothing repeats, we count arrangements, n factorial over n minus k factorial.",
+           "When order does not matter, we count combinations, n choose k, by dividing the arrangements by k factorial. And for a probability, we count the favourable cases and the possible cases in the same way."]
+
+  - type: retenir
+    bruitages: [{nom: jingle, a: [2, 1.0, 0.4], volume: 2.5}]
+    pause_fin: 3.0
+    formule: {fr: 'A_n^k=\dfrac{n!}{(n-k)!}\qquad \binom{n}{k}=\dfrac{n!}{k!\,(n-k)!}', en: 'P(n,k)=\dfrac{n!}{(n-k)!}\qquad \binom{n}{k}=\dfrac{n!}{k!\,(n-k)!}'}
+    phrase:
+      fr: "Avant de compter : l'ordre compte-t-il ? La répétition est-elle permise ?"
+      en: "Before counting: does order matter? Is repetition allowed?"
+    bulle: {fr: "Ta réponse en commentaire !", en: "Your answer in the comments!"}
+    suite: {fr: "Vidéo 3 : Formule de l'union, règle du complément et paradoxe des anniversaires", en: "Video 3: The addition rule, the complement rule and the birthday problem"}
+    voix:
+      fr: ["À retenir, les arrangements valent n factorielle sur n moins k factorielle, et les combinaisons, k parmi n, valent n factorielle sur k factorielle fois n moins k factorielle. Avant de compter, pose-toi toujours les deux questions, l'ordre compte-t-il, et la répétition est-elle permise ?",
+           "Et toi, voici ta question. Dans une classe de trente élèves, combien de poignées de main si chacun salue tous les autres une fois ? Dis-le en commentaire ! Si cet épisode t'a aidé, clique sur j'aime, partage la vidéo et abonne-toi pour suivre le parcours probabilités.",
+           "Merci d'avoir suivi cet épisode, et bravo d'être allé jusqu'au bout ! Dans la prochaine vidéo, on verra la formule de l'union, la règle du complément et le célèbre paradoxe des anniversaires. Merci de m'avoir suivi, et à très bientôt !"]
+      en: ["Key takeaway, arrangements equal n factorial over n minus k factorial, and combinations, n choose k, equal n factorial over k factorial times n minus k factorial. Before counting, always ask yourself the two questions, does order matter, and is repetition allowed?",
+           "Now here is your question. In a class of thirty students, how many handshakes are there if everyone greets everyone else once? Tell us in the comments! If this episode helped you, like the video, share it and subscribe to follow the probability path.",
+           "Thanks for watching this episode, and well done for making it to the end! In the next video, we will see the addition rule, the complement rule and the famous birthday problem. Thank you for watching, and see you very soon!"]
+
+verifier:
+  - {expression: "3 * 2", attendu: 6, libelle: "Ex. 1.1 : trajets"}
+  - {expression: "2 * 3 * 2", attendu: 12, libelle: "Ex. 1.2 : menus"}
+  - {expression: "10 ** 3", attendu: 1000, libelle: "Ex. 1.3 : codes de cadenas"}
+  - {expression: "1 / 10 ** 3", attendu: 0.001, tolerance: 0.0000001, libelle: "Ex. 1.3 : bon code au premier essai"}
+  - {expression: "3 + 2", attendu: 5, libelle: "Erreur 1 : riz ou pâtes"}
+  - {expression: "3 * 4 * 2", attendu: 24, libelle: "Exercice 1.1 : tenues"}
+  - {expression: "26 * 26 * 10 ** 3", attendu: 676000, libelle: "Exercice 1.2 a : plaques"}
+  - {expression: "26 * 26 * 10", attendu: 6760, libelle: "Exercice 1.2 b : chiffres identiques"}
+  - {expression: "6760 / 676000", attendu: 0.01, tolerance: 0.0000001, libelle: "Exercice 1.2 b : probabilité"}
+  - {expression: "8 * 7 * 6", attendu: 336, libelle: "Ex. 2.1 : podiums"}
+  - {expression: "5 * 4 * 3 * 2 * 1", attendu: 120, libelle: "Ex. 2.2 : 5!"}
+  - {expression: "10 * 9 * 8 * 7 * 6 * 5 * 4 * 3 * 2", attendu: 3628800, libelle: "Ex. 2.2 : 10!"}
+  - {expression: "40320 / 120", attendu: 336, libelle: "Démonstration : 8!/5!"}
+  - {expression: "8 * 7 * 6 * 5 * 4 * 3 * 2", attendu: 40320, libelle: "Démonstration : 8!"}
+  - {expression: "3 * 2 * 1 * 2", attendu: 12, libelle: "Ex. 2.3 : favorables (bloc)"}
+  - {expression: "12 / 24", attendu: 0.5, tolerance: 0.0000001, libelle: "Ex. 2.3 : côte à côte"}
+  - {expression: "10 * 9 * 8", attendu: 720, libelle: "Erreur 2 et exercice 2.1 : arrangements de 3 parmi 10"}
+  - {expression: "10 * 9 * 8 * 7", attendu: 5040, libelle: "Exercice 2.2 a"}
+  - {expression: "90 * 56", attendu: 5040, libelle: "Exercice 2.2 a : calcul intermédiaire"}
+  - {expression: "5040 / 10000", attendu: 0.504, tolerance: 0.0000001, libelle: "Exercice 2.2 b"}
+  - {expression: "1 - 0.504", attendu: 0.496, tolerance: 0.0000001, libelle: "Exercice 2.2 c"}
+  - {expression: "5 * 4 * 3 / 6", attendu: 10, libelle: "Démonstration : 3 parmi 5"}
+  - {expression: "720 / 6", attendu: 120, libelle: "Ex. 3.1 : 3 parmi 10"}
+  - {expression: "8 * 7 / 2", attendu: 28, libelle: "Ex. 3.2 : 2 parmi 8"}
+  - {expression: "5 * 4 / 2", attendu: 10, libelle: "Ex. 3.2 : 2 parmi 5"}
+  - {expression: "10 / 28", attendu: 0.357, tolerance: 0.0005, libelle: "Ex. 3.2 : deux rouges"}
+  - {expression: "6 * 5 / 2", attendu: 15, libelle: "Exercice 3.1 : poignées de main"}
+  - {expression: "49 * 48 * 47 * 46 * 45 / 120", attendu: 1906884, libelle: "Exercice 3.2 : 5 parmi 49"}
+  - {expression: "12 * 11 * 10 / 6", attendu: 220, libelle: "Exercice 3.3 : 3 parmi 12"}
+  - {expression: "8 * 7 * 6 / 6", attendu: 56, libelle: "Exercice 3.3 a : 3 parmi 8"}
+  - {expression: "56 / 220", attendu: 0.2545, tolerance: 0.0005, libelle: "Exercice 3.3 a"}
+  - {expression: "1 - 56 / 220", attendu: 0.7455, tolerance: 0.0005, libelle: "Exercice 3.3 b"}
+  - {expression: "4 * 28 / 220", attendu: 0.5091, tolerance: 0.0005, libelle: "Exercice 3.3 c"}
+  - {expression: "15 * 4 / 120", attendu: 0.5, tolerance: 0.0000001, libelle: "Synthèse b : exactement 2 filles"}
+  - {expression: "1 - 4 / 120", attendu: 0.9667, tolerance: 0.0005, libelle: "Synthèse c : au moins une fille"}
+  - {expression: "30 * 29 / 2", attendu: 435, libelle: "Question au public : poignées de main dans une classe de 30"}

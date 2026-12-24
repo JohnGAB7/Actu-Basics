@@ -639,5 +639,880 @@ def histogramme(o, d):
     return [e_table, e_axes, e_barres, e_poly]
 
 
+# ---------------------------------------------------------------- événements dans un univers
+def _ensemble_tex(partie, issues):
+    ordre = [x for x in issues if x in partie]
+    if not ordre:
+        return r"\emptyset"
+    return r"\{" + r",\ ".join(rf"\mathrm{{{x}}}" for x in ordre) + r"\}"
+
+
+def evenements(o, d):
+    mn, lg = o.mn, o.lg
+    x0, y0, x1, y1 = o.zone
+    issues = [str(x) for x in d["issues"]]
+    A, B = set(map(str, d["A"])), set(map(str, d["B"]))
+    ops = d.get("operations", ["contraire_A", "inter", "union"])
+    U = set(issues)
+    n = len(issues)
+    par_ligne = n if n <= 8 else math.ceil(n / 2)
+    lignes = math.ceil(n / par_ligne)
+    r = min(60, (x1 - x0 - 200) / par_ligne / 2 - 14)
+    pas = 2 * r + 34
+    bw = max(par_ligne * pas + 120, 600)
+    bx0, by0 = (x0 + x1) / 2 - bw / 2, y0 + 30
+    bh = lignes * pas + 60
+    boite = mn.RoundedRectangle(corner_radius=o.lg_px(24), width=o.lg_px(bw), height=o.lg_px(bh), color=ENCRE,
+                                stroke_width=TRAIT).move_to(o.px(bx0 + bw / 2, by0 + bh / 2))
+    omega = o.formule(r"\Omega", taille=56).move_to(o.px(bx0 + 34, by0 + 36))
+    jetons, cercles, textes = {}, {}, {}
+    for k, x in enumerate(issues):
+        i, j = divmod(k, par_ligne)
+        cx = bx0 + 90 + j * pas + r
+        cy = by0 + 30 + i * pas + r
+        c = mn.Circle(radius=o.lg_px(r), color=ENCRE, stroke_width=5, fill_color=BLANC, fill_opacity=1).move_to(o.px(cx, cy))
+        t = o.texte(x, 40 if len(x) <= 2 else 30).move_to(o.px(cx, cy))
+        cercles[x], textes[x] = c, t
+        jetons[x] = mn.VGroup(c, t)
+    gauche = x0 + 110
+    ecart = min(100, (y1 - by0 - bh - 80) / (3 + len(ops)))
+    ligne_y = [by0 + bh + 40 + ecart * (k + 0.5) for k in range(3 + len(ops))]
+
+    def ligne(k, tex, legende=None, couleur=ENCRE):
+        f = o.formule(tex, taille=min(66, ecart * 0.62), couleur=couleur)
+        f.move_to(o.px(gauche, ligne_y[k])).align_to(o.px(gauche, 0), mn.LEFT)
+        g = mn.VGroup(f)
+        if legende:
+            t = o.texte(legende, 38, GRIS)
+            t.next_to(f, mn.RIGHT, buff=o.lg_px(40))
+            g.add(t)
+        return o.dans_zone(g)
+
+    nom_a, nom_b = d.get("nom_A"), d.get("nom_B")
+    l_omega = ligne(0, r"\Omega=" + _ensemble_tex(U, issues), mots(lg, f"{n} issues", f"{n} outcomes"))
+    l_a = ligne(1, "A=" + _ensemble_tex(A, issues), nom_a, BLEU)
+    l_b = ligne(2, "B=" + _ensemble_tex(B, issues), nom_b, OR)
+    anneaux = {x: mn.Circle(radius=o.lg_px(r + 11), color=OR, stroke_width=TRAIT + 2).move_to(cercles[x]) for x in issues}
+
+    def e_omega():
+        return o.Suite([[mn.Create(boite), mn.Write(omega)],
+                        [mn.LaggedStart(*[mn.GrowFromCenter(jetons[x]) for x in issues], lag_ratio=0.12)],
+                        [mn.FadeIn(l_omega, shift=mn.RIGHT * 0.2)]])
+
+    def e_a():
+        return o.Suite([[mn.LaggedStart(*[mn.AnimationGroup(cercles[x].animate.set_fill(BLEU), textes[x].animate.set_color(BLANC))
+                                          for x in issues if x in A], lag_ratio=0.25)],
+                        [mn.FadeIn(l_a, shift=mn.RIGHT * 0.2)]])
+
+    def e_b():
+        return o.Suite([[mn.LaggedStart(*[mn.Create(anneaux[x]) for x in issues if x in B], lag_ratio=0.25)],
+                        [mn.FadeIn(l_b, shift=mn.RIGHT * 0.2)]])
+
+    etat = {"marques": None}
+    etapes = [e_omega, e_a, e_b]
+    for k, op in enumerate(ops):
+        partie, tex, leg = {
+            "contraire_A": (U - A, r"\overline{A}=", mots(lg, "pas A", "not A")),
+            "contraire_B": (U - B, r"\overline{B}=", mots(lg, "pas B", "not B")),
+            "inter": (A & B, r"A\cap B=", mots(lg, "A et B", "A and B")),
+            "union": (A | B, r"A\cup B=", mots(lg, "A ou B", "A or B")),
+        }[op]
+        if op == "inter" and not partie:
+            leg = mots(lg, "A et B incompatibles", "A and B are disjoint")
+        lf = ligne(3 + k, tex + _ensemble_tex(partie, issues), leg, ALERTE)
+
+        def e_op(partie=partie, lf=lf):
+            marques = mn.VGroup(*[mn.Square(side_length=o.lg_px(2 * r + 34), color=ALERTE, stroke_width=TRAIT)
+                                  .move_to(cercles[x]) for x in issues if x in partie])
+            temps = []
+            if etat["marques"] is not None:
+                temps.append([mn.FadeOut(etat["marques"])])
+            etat["marques"] = marques
+            temps.append([mn.LaggedStart(*[mn.Create(m) for m in marques], lag_ratio=0.2)] if len(marques) else [mn.Indicate(boite)])
+            temps.append([mn.FadeIn(lf, shift=mn.RIGHT * 0.2)])
+            return o.Suite(temps)
+        etapes.append(e_op)
+    return etapes
+
+
+# ---------------------------------------------------------------- deux dés : 36 issues équiprobables
+def _issues_deux_des(condition):
+    (cle, v), = condition.items()
+    test = {"somme": lambda i, j: i + j == v, "somme_min": lambda i, j: i + j >= v,
+            "somme_max": lambda i, j: i + j <= v, "double": lambda i, j: (i == j) == bool(v)}[cle]
+    return [(i, j) for i in range(1, 7) for j in range(1, 7) if test(i, j)]
+
+
+def _frac_tex(a, b):
+    g = math.gcd(a, b)
+    s = rf"\dfrac{{{a}}}{{{b}}}"
+    if g > 1:
+        s += rf"=\dfrac{{{a // g}}}{{{b // g}}}"
+    return s
+
+
+def deux_des(o, d):
+    mn, lg = o.mn, o.lg
+    x0, y0, x1, y1 = o.zone
+    ev = _issues_deux_des(d["condition"])
+    k = len(ev)
+    c = min((y1 - y0 - 120) / 7, (x1 - x0) * 0.56 / 7)
+    gx, gy = x0 + 40, y0 + 70
+    ent = mn.VGroup()
+    for j in range(1, 7):
+        ent.add(o.texte(str(j), 36, BLEU).move_to(o.px(gx + c * (j + 0.5), gy + c * 0.5)))
+        ent.add(o.texte(str(j), 36, ALERTE).move_to(o.px(gx + c * 0.5, gy + c * (j + 0.5))))
+    t1 = o.texte(mots(lg, "dé 1", "die 1"), 28, ALERTE).move_to(o.px(gx + c * 0.5, gy + c * 0.5 - 30))
+    t2 = o.texte(mots(lg, "dé 2", "die 2"), 28, BLEU).move_to(o.px(gx + c * 3.5, gy - 30))
+    ent.add(t1, t2)
+    cases, nombres = {}, {}
+    fx0 = gx + 7 * c + 30
+    for i in range(1, 7):
+        for j in range(1, 7):
+            q = mn.Square(side_length=o.lg_px(c * 0.92), color=ENCRE, stroke_width=4, fill_color=BLANC, fill_opacity=1) \
+                .move_to(o.px(gx + c * (j + 0.5), gy + c * (i + 0.5)))
+            cases[(i, j)] = q
+            nombres[(i, j)] = o.texte(str(i + j), 36).move_to(q).set_z_index(3)
+    grille = mn.VGroup(*[mn.VGroup(cases[q], nombres[q]) for q in sorted(cases)])
+    fx = gx + 7 * c + 30 + (x1 - gx - 7 * c - 30) / 2
+    t36 = o.texte(mots(lg, "36 couples (dé 1, dé 2)\néquiprobables", "36 equally likely\npairs (die 1, die 2)"), 34) \
+        .move_to(o.px(fx, y0 + 120))
+    o.dans_zone(t36)
+    nom = d.get("nom", "A")
+    tnom = o.texte(nom, 34, ENCRE).move_to(o.px(fx, y0 + 250))
+    o.dans_zone(tnom)
+    compte = o.texte(mots(lg, f"{k} cas favorables", f"{k} favourable cases"), 36, ALERTE).move_to(o.px(fx, y0 + 330))
+    o.dans_zone(compte)
+    proba = o.carte(o.formule(r"P(A)=" + _frac_tex(k, 36), taille=64), fond=OR).move_to(o.px(fx, y0 + 470))
+    o.dans_zone(proba)
+    contraire = o.carte(o.formule(r"P(\overline{A})=1-" + rf"\dfrac{{{k}}}{{36}}=" + _frac_tex(36 - k, 36), taille=56)) \
+        .move_to(o.px(fx, y0 + 650))
+    o.dans_zone(contraire)
+
+    def e_grille():
+        return o.Suite([[mn.FadeIn(ent)], [mn.LaggedStart(*[mn.GrowFromCenter(g) for g in grille], lag_ratio=0.03)],
+                        [mn.FadeIn(t36)]])
+
+    def e_cases():
+        return o.Suite([[mn.FadeIn(tnom)],
+                        [mn.LaggedStart(*[cases[q].animate.set_fill(OR) for q in ev], lag_ratio=0.3)],
+                        [mn.FadeIn(compte, scale=1.2)]])
+
+    def e_proba():
+        return [mn.FadeIn(proba, scale=1.3)]
+
+    def e_contraire():
+        autres = [q for q in sorted(cases) if q not in ev]
+        return o.Suite([[mn.LaggedStart(*[cases[q].animate.set_fill(GRIS, opacity=0.45) for q in autres], lag_ratio=0.02)],
+                        [mn.FadeIn(contraire, scale=1.2)]])
+
+    return [e_grille, e_cases, e_proba] + ([e_contraire] if d.get("contraire") else [])
+
+
+# ---------------------------------------------------------------- fréquence qui se stabilise
+def frequence(o, d):
+    import random
+    mn, lg = o.mn, o.lg
+    x0, y0, x1, y1 = o.zone
+    p, n = d["p"], d["n"]
+    rng = random.Random(d.get("graine", 164))
+    tirs = [rng.random() < p for _ in range(n)]
+    cumul, f = 0, []
+    for t in tirs:
+        cumul += t
+        f.append(cumul / (len(f) + 1))
+    R = Repere(o, x0 + 150, y0 + 170, x1 - 70, y1 - 130)
+    lmax = math.log10(n)
+    X = lambda k: R.x0 + math.log10(k) / lmax * (R.x1 - R.x0)          # noqa: E731
+    Y = lambda v: R.y(v, 0, 1)                                          # noqa: E731
+    axes = R.axes()
+    gy = R.graduation(0, 1, 0.25, lg, "gauche", dec=2)
+    gx = mn.VGroup()
+    for e in range(0, int(lmax) + 1):
+        v = 10 ** e
+        gx.add(mn.Line(o.px(X(v), R.y1), o.px(X(v), R.y1 + 12), color=ENCRE, stroke_width=4),
+               o.texte(fmt(v, lg), 28).move_to(o.px(X(v), R.y1 + 40)))
+    lx = o.texte(mots(lg, "nombre de lancers (échelle logarithmique)", "number of tosses (log scale)"), 28, GRIS) \
+        .move_to(o.px((R.x0 + R.x1) / 2, R.y1 + 88))
+    ly = o.texte(mots(lg, "fréquence de pile", "frequency of heads"), 28, GRIS).move_to(o.px(R.x0 + 120, R.y0 - 40))
+    sp = fmt(p, lg, 2).replace(",", "{,}")
+    droite = mn.DashedLine(o.px(R.x0, Y(p)), o.px(R.x1, Y(p)), color=OR, stroke_width=TRAIT, dash_length=o.lg_px(22))
+    lp = o.formule(rf"p={sp}", taille=56, couleur=OR).move_to(o.px(R.x1 - 80, Y(p) + 50))
+    face = mots(lg, ("P", "F"), ("H", "T"))
+    resultats = [o.texte(face[0] if t else face[1], 40, BLEU if t else ALERTE) for t in tirs[:10]]
+    for k, t in enumerate(resultats):
+        t.move_to(o.px(R.x0 + 260 + k * 56, y0 + 50))
+
+    def courbe(a, b, pas=1):
+        ks = list(range(a, b + 1, pas))
+        if ks[-1] != b:
+            ks.append(b)
+        return mn.VMobject(color=BLEU, stroke_width=TRAIT).set_points_as_corners([o.px(X(k), Y(f[k - 1])) for k in ks])
+
+    c1 = courbe(1, 10)
+    c2 = mn.VGroup(courbe(10, 100), courbe(100, n, max(1, n // 400)))
+    s10 = fmt(f[9], lg, 1).replace(",", "{,}")
+    l10 = o.formule(rf"f_{{10}}={sum(tirs[:10])}/10={s10}", taille=54, couleur=ALERTE).move_to(o.px(X(10) + 60, Y(f[9]) - 80))
+    o.dans_zone(l10)
+    sn = fmt(f[-1], lg, 3).replace(",", "{,}")
+    ln = o.carte(o.formule(rf"f_{{{n}}}={sum(tirs)}/{n}={sn}", taille=54)).move_to(o.px(R.x1 - 230, R.y0 + 30))
+    o.dans_zone(ln)
+    lecture = o.carte(o.formule(r"f_n=\dfrac{n_A}{n}\ \to\ P(A)", taille=72), fond=OR).move_to(o.px((R.x0 + R.x1) / 2 - 60, R.y1 - 110))
+    o.dans_zone(lecture)
+
+    def e_axes():
+        return o.Suite([[mn.Create(axes), mn.FadeIn(gx), mn.FadeIn(gy)], [mn.FadeIn(lx), mn.FadeIn(ly)],
+                        [mn.Create(droite), mn.FadeIn(lp)]])
+
+    def e_debut():
+        return o.Suite([[mn.LaggedStart(*[mn.FadeIn(t, scale=1.4) for t in resultats], lag_ratio=0.3), mn.Create(c1)],
+                        [mn.FadeIn(l10)]])
+
+    def e_suite():
+        return o.Suite([[mn.Create(c2)], [mn.FadeIn(ln, scale=1.2)]])
+
+    def e_lecture():
+        return [mn.FadeIn(lecture, scale=1.3)]
+
+    return [e_axes, e_debut, e_suite, e_lecture]
+
+
+# ---------------------------------------------------------------- arbre des choix : principe multiplicatif
+def arbre_choix(o, d):
+    mn, lg = o.mn, o.lg
+    x0, y0, x1, y1 = o.zone
+    niveaux = d["niveaux"]
+    tailles = [len(n["options"]) for n in niveaux]
+    nf = math.prod(tailles)
+    haut, bas = y0 + 80, y1 - 140
+    pas_f = (bas - haut) / nf
+    tx = min(32, max(20, pas_f * 0.5))
+    colw = (x1 - x0 - 120) / len(niveaux)
+    rx, ry = x0 + 50, (haut + bas) / 2
+    racine = mn.Dot(o.px(rx, ry), radius=o.lg_px(12), color=ENCRE)
+    # noeuds : niveau i, chemin (tuple d'indices) -> (x, y, carte)
+    noeuds = {(): (rx, ry, racine)}
+    par_niveau = []
+    for i, n in enumerate(niveaux):
+        sous = math.prod(tailles[i + 1:])
+        cx = x0 + 120 + colw * (i + 0.55)
+        liste = []
+        for chemin in [c for c in noeuds if len(c) == i]:
+            for j, opt in enumerate(n["options"]):
+                ch = chemin + (j,)
+                rang = 0
+                for q, v in enumerate(ch):
+                    rang = rang * tailles[q] + v
+                debut = rang * sous
+                cy = haut + pas_f * (debut + sous / 2)
+                t = o.texte(str(opt), tx, ENCRE)
+                carte = o.carte(t, fond=[BLANC, "#DCEBF7", "#FDEBC8"][i % 3], marge=8, bord=4).move_to(o.px(cx, cy))
+                px_, py_, parent = noeuds[chemin]
+                depart = parent.get_right() if chemin else racine.get_center()
+                ligne = mn.Line(depart, carte.get_left(), color=ENCRE, stroke_width=4)
+                noeuds[ch] = (cx, cy, carte)
+                liste.append((ligne, carte))
+        par_niveau.append(liste)
+    entetes = []
+    for i, n in enumerate(niveaux):
+        cx = x0 + 120 + colw * (i + 0.55)
+        e = o.texte(f"{n.get('nom', '')}  ×{tailles[i]}".strip(), 30, ALERTE).move_to(o.px(cx, y0 + 34))
+        entetes.append(o.dans_zone(e))
+    produits = []
+    for i in range(len(niveaux)):
+        tex = r"\times ".join(str(t) for t in tailles[:i + 1])
+        if i:
+            tex += "=" + str(math.prod(tailles[:i + 1]))
+        f = o.formule(tex, taille=56).move_to(o.px((x0 + x1) / 2, y1 - 70))
+        produits.append(f)
+    unite = d.get("unite", mots(lg, "chemins", "paths"))
+    total = o.carte(o.formule(r"\times ".join(map(str, tailles)) + "=" + str(nf), taille=60), fond=OR)
+    lib = o.texte(f"{nf} {unite}", 40, ENCRE)
+    bloc = mn.VGroup(total, lib).arrange(mn.RIGHT, buff=o.lg_px(30)).move_to(o.px((x0 + x1) / 2, y1 - 70))
+    o.dans_zone(bloc)
+    feuilles = [noeuds[c][2] for c in sorted(c for c in noeuds if len(c) == len(niveaux))]
+    etat = {"f": None}
+
+    def e_niveau(i):
+        def e():
+            temps = [[mn.FadeIn(entetes[i])]] if i else [[mn.GrowFromCenter(racine), mn.FadeIn(entetes[i])]]
+            temps.append([mn.LaggedStart(*[mn.AnimationGroup(mn.Create(l), mn.FadeIn(c, shift=mn.RIGHT * 0.15))
+                                           for l, c in par_niveau[i]], lag_ratio=min(0.35, 4 / len(par_niveau[i])))])
+            nouv = produits[i]
+            temps.append([mn.ReplacementTransform(etat["f"], nouv) if etat["f"] is not None else mn.Write(nouv)])
+            etat["f"] = nouv
+            return o.Suite(temps)
+        return e
+
+    def e_total():
+        return o.Suite([[mn.LaggedStart(*[mn.Indicate(f, color=OR, scale_factor=1.15) for f in feuilles],
+                                        lag_ratio=min(0.3, 3 / len(feuilles)))],
+                        [mn.ReplacementTransform(etat["f"], bloc)]])
+
+    return [e_niveau(i) for i in range(len(niveaux))] + [e_total]
+
+
+# ---------------------------------------------------------------- cases remplies : arrangements puis combinaisons
+def cases_choix(o, d):
+    mn, lg = o.mn, o.lg
+    x0, y0, x1, y1 = o.zone
+    n, k = d["n"], d["k"]
+    objets = [str(x) for x in (d.get("objets") or range(1, n + 1))]
+    comb = bool(d.get("combinaisons"))
+    cx = (x0 + x1) / 2
+    r = min(44, (x1 - x0 - 80) / n / 2 - 8)
+    pas = 2 * r + 16
+    yj = y0 + 60
+    jetons = []
+    for i, s in enumerate(objets):
+        c = mn.Circle(radius=o.lg_px(r), color=ENCRE, stroke_width=5, fill_color=BLANC, fill_opacity=1)
+        t = o.texte(s, min(36, r * 0.9) if len(s) <= 2 else min(26, r * 0.6))
+        g = mn.VGroup(c, t).move_to(o.px(cx + (i - (n - 1) / 2) * pas, yj))
+        jetons.append(g)
+    cote = 120
+    ys = yj + (150 if comb else 210)
+    ecart = cote + 70
+    labels = d.get("cases") or [mots(lg, f"{j + 1}{'re' if j == 0 else 'e'}", ["1st", "2nd", "3rd", "4th"][j]) for j in range(k)]
+    cases, noms, comptes = [], [], []
+    for j in range(k):
+        x = cx + (j - (k - 1) / 2) * ecart
+        q = mn.RoundedRectangle(corner_radius=o.lg_px(14), width=o.lg_px(cote), height=o.lg_px(cote), color=ENCRE,
+                                stroke_width=TRAIT).move_to(o.px(x, ys))
+        cases.append(q)
+        noms.append(o.texte(str(labels[j]), 28, GRIS).move_to(o.px(x, ys + cote / 2 + 26)))
+        comptes.append(o.texte(str(n - j), 46, ALERTE).move_to(o.px(x, ys - cote / 2 - 34)))
+    fois = [o.formule(r"\times", taille=50).move_to(o.px(cx + (j + 0.5 - (k - 1) / 2) * ecart, ys)) for j in range(k - 1)]
+    choix = [jetons[i] for i in range(k)]
+    a = math.prod(range(n - k + 1, n + 1))
+    yp = ys + cote / 2 + 100
+    produit = o.formule(r"\times ".join(str(n - j) for j in range(k)) + "=" + fmt(a, lg), taille=60) \
+        .move_to(o.px(cx, yp))
+    lib_a = o.texte(mots(lg, "listes ordonnées", "ordered lists"), 34, GRIS).next_to(produit, mn.RIGHT, buff=o.lg_px(30))
+    bloc_a = o.dans_zone(mn.VGroup(produit, lib_a))
+
+    def e_debut():
+        return o.Suite([[mn.LaggedStart(*[mn.GrowFromCenter(j) for j in jetons], lag_ratio=0.1)],
+                        [mn.LaggedStart(*[mn.Create(q) for q in cases], lag_ratio=0.2), *[mn.FadeIn(t) for t in noms]]])
+
+    copies = []
+
+    def e_remplir():
+        temps = []
+        for j in range(k):
+            cp = choix[j].copy()
+            copies.append(cp)
+            temps.append([mn.FadeIn(comptes[j], scale=1.3)] + ([mn.FadeIn(fois[j - 1])] if j else []))
+            temps.append([cp.animate.move_to(cases[j]), choix[j].animate.set_opacity(0.25)])
+        return o.Suite(temps)
+
+    def e_produit():
+        return [mn.Write(bloc_a)]
+
+    etapes = [e_debut, e_remplir, e_produit]
+    if comb:
+        f = math.factorial(k)
+        groupe = objets[:k]
+        ordres = list(__import__("itertools").permutations(groupe))
+        yo = yp + 110
+        cartes = mn.VGroup(*[o.carte(o.texte("".join(p) if all(len(x) == 1 for x in groupe) else " ".join(p), 32),
+                                     fond="#DCEBF7", marge=10, bord=4) for p in ordres])
+        cartes.arrange(mn.RIGHT, buff=o.lg_px(18)).move_to(o.px(cx, yo))
+        if cartes.width > o.lg_px(x1 - x0 - 60):
+            cartes.scale_to_fit_width(o.lg_px(x1 - x0 - 60))
+        accolade = mn.Brace(cartes, mn.DOWN, color=ALERTE)
+        ens = r"\{" + ",".join(rf"\mathrm{{{x}}}" for x in groupe) + r"\}"
+        lib_o = o.formule(ens + r"\ :\ " + str(k) + "!=" + str(f), taille=46, couleur=ALERTE)
+        txt = o.texte(mots(lg, "ordres, un seul groupe", "orders, one single group"), 30, ALERTE)
+        leg = mn.VGroup(lib_o, txt).arrange(mn.RIGHT, buff=o.lg_px(20)).next_to(accolade, mn.DOWN, buff=o.lg_px(10))
+        c = a // f
+        div = o.carte(o.formule(r"\dfrac{" + fmt(a, lg) + "}{" + str(k) + "!}=" + r"\dfrac{" + fmt(a, lg) + "}{" + str(f)
+                                + "}=" + str(c), taille=56), fond=OR)
+        lib_c = o.texte(mots(lg, f"{c} groupes", f"{c} groups"), 40)
+        bloc_c = mn.VGroup(div, lib_c).arrange(mn.RIGHT, buff=o.lg_px(30))
+        bloc_c.move_to(o.px(cx, y1 - 70))
+        o.dans_zone(bloc_c)
+
+        def e_ordres():
+            return o.Suite([[mn.LaggedStart(*[mn.FadeIn(x, shift=mn.DOWN * 0.15) for x in cartes], lag_ratio=0.2)],
+                            [mn.GrowFromCenter(accolade), mn.FadeIn(leg)]])
+
+        def e_division():
+            return [mn.FadeIn(bloc_c, scale=1.2)]
+        etapes += [e_ordres, e_division]
+    return etapes
+
+
+# ---------------------------------------------------------------- formule de l'union (deux disques)
+def _nb(v, lg, prefixe):
+    if prefixe == "card" or float(v).is_integer() and v > 1:
+        return fmt(v, lg, 0)
+    t = f"{v:.4f}".rstrip("0").rstrip(".")
+    return t.replace(".", "{,}") if lg == "fr" else t
+
+
+def venn(o, d):
+    mn, lg = o.mn, o.lg
+    x0, y0, x1, y1 = o.zone
+    a, b, c = d["A"], d["B"], d["inter"]
+    pre = d.get("prefixe", "P")
+    u = a + b - c
+    cx, cy = (x0 + x1) / 2, y0 + (y1 - y0) * 0.38
+    r = min(190, (y1 - y0) * 0.3)
+    dx = r * 0.62
+    cadre = mn.RoundedRectangle(corner_radius=o.lg_px(20), width=o.lg_px(2 * dx + 2 * r + 160),
+                                height=o.lg_px(2 * r + 150), color=ENCRE, stroke_width=TRAIT).move_to(o.px(cx, cy - 25))
+    omega = o.formule(r"\Omega", taille=50).move_to(cadre.get_corner(mn.UL) + mn.RIGHT * o.lg_px(40) + mn.DOWN * o.lg_px(36))
+    ca = mn.Circle(radius=o.lg_px(r), color=BLEU, stroke_width=TRAIT, fill_color="#DCEBF7", fill_opacity=1).move_to(o.px(cx - dx, cy))
+    cb = mn.Circle(radius=o.lg_px(r), color=OR, stroke_width=TRAIT, fill_color="#FDEBC8", fill_opacity=1).move_to(o.px(cx + dx, cy))
+    na = d.get("nom_A", "A")
+    nb_ = d.get("nom_B", "B")
+    la = o.texte(na, 32, BLEU).move_to(o.px(cx - dx - r * 0.45, cy - r - 45))
+    lb = o.texte(nb_, 32, "#B07A10").move_to(o.px(cx + dx + r * 0.45, cy - r - 45))
+    va = o.formule(_nb(a - c, lg, pre), taille=48).move_to(o.px(cx - dx - r * 0.5, cy))
+    vb = o.formule(_nb(b - c, lg, pre), taille=48).move_to(o.px(cx + dx + r * 0.5, cy))
+    vc = o.formule(_nb(c, lg, pre), taille=48, couleur=ENCRE).move_to(o.px(cx, cy)).set_z_index(5)
+    lentille = mn.Intersection(ca, cb).set_stroke(ALERTE, width=TRAIT).set_fill("#F7C9A8", opacity=1)
+    deux = o.texte(mots(lg, "comptée deux fois !", "counted twice!"), 32, ALERTE).move_to(o.px(cx, cy + r + 20))
+    P = "P" if pre == "P" else r"\mathrm{card}"
+    ya = y1 - 210
+    ta = o.formule(f"{P}(A)={_nb(a, lg, pre)}", taille=50, couleur=BLEU)
+    tb = o.formule(f"{P}(B)={_nb(b, lg, pre)}", taille=50, couleur="#B07A10")
+    tc = o.formule(rf"{P}(A\cap B)={_nb(c, lg, pre)}", taille=50, couleur=ALERTE)
+    ligne1 = mn.VGroup(ta, tb, tc).arrange(mn.RIGHT, buff=o.lg_px(50)).move_to(o.px(cx, ya))
+    o.dans_zone(ligne1)
+    formule = o.carte(o.formule(rf"{P}(A\cup B)={_nb(a, lg, pre)}+{_nb(b, lg, pre)}-{_nb(c, lg, pre)}={_nb(u, lg, pre)}",
+                                taille=58), fond=OR).move_to(o.px(cx, y1 - 80))
+    o.dans_zone(formule)
+    reunion = mn.Union(ca, cb).set_stroke(ALERTE, width=TRAIT + 4).set_fill(opacity=0)
+
+    def e_a():
+        return o.Suite([[mn.Create(cadre), mn.Write(omega)], [mn.DrawBorderThenFill(ca), mn.FadeIn(la)],
+                        [mn.FadeIn(ta, shift=mn.UP * 0.2)]])
+
+    def e_b():
+        return o.Suite([[mn.DrawBorderThenFill(cb), mn.FadeIn(lb)], [mn.FadeIn(tb, shift=mn.UP * 0.2)]])
+
+    def e_inter():
+        return o.Suite([[mn.FadeIn(lentille)], [mn.Write(vc), mn.FadeIn(deux, scale=1.2)], [mn.FadeIn(tc, shift=mn.UP * 0.2)],
+                        [mn.Write(va), mn.Write(vb)]])
+
+    def e_union():
+        return o.Suite([[mn.FadeOut(deux), mn.Create(reunion)], [mn.FadeIn(formule, scale=1.2)]])
+
+    return [e_a, e_b, e_inter, e_union]
+
+
+# ---------------------------------------------------------------- paradoxe des anniversaires
+def proba_anniversaire(n: int, jours: int = 365) -> float:
+    q = 1.0
+    for i in range(n):
+        q *= (jours - i) / jours
+    return 1 - q
+
+
+def anniversaires(o, d):
+    mn, lg = o.mn, o.lg
+    x0, y0, x1, y1 = o.zone
+    nmax = d["n_max"]
+    R = Repere(o, x0 + 120, y0 + 60, x1 - 80, y1 - 110)
+    X = lambda n: R.x0 + (n - 0) / nmax * (R.x1 - R.x0)
+    Y = lambda p: R.y(p, 0, 1)
+    axes = R.axes()
+    grad = R.graduation(0, 1, 0.25, lg, dec=2)
+    pas = 10 if nmax <= 60 else 20
+    gx = mn.VGroup()
+    for n in range(0, nmax + 1, pas):
+        gx.add(mn.Line(o.px(X(n), R.y1), o.px(X(n), R.y1 + 14), color=ENCRE, stroke_width=4))
+        gx.add(o.texte(str(n), 30).move_to(o.px(X(n), R.y1 + 40)))
+    tn = o.texte(mots(lg, "nombre de personnes n", "number of people n"), 30, GRIS).move_to(o.px((R.x0 + R.x1) / 2, R.y1 + 82))
+    o.dans_zone(tn)
+    demi = mn.DashedLine(o.px(R.x0, Y(0.5)), o.px(R.x1, Y(0.5)), color=OR, stroke_width=5)
+    pts = [o.px(X(n), Y(proba_anniversaire(n))) for n in range(1, nmax + 1)]
+    courbe = mn.VMobject(color=ALERTE, stroke_width=TRAIT).set_points_smoothly(pts)
+    marques = []
+    for n in d["marques"]:
+        p = proba_anniversaire(n)
+        pt = mn.Dot(o.px(X(n), Y(p)), radius=o.lg_px(12), color=ENCRE)
+        v = mn.DashedLine(o.px(X(n), R.y1), o.px(X(n), Y(p)), color=ENCRE, stroke_width=4)
+        h = mn.DashedLine(o.px(R.x0, Y(p)), o.px(X(n), Y(p)), color=ENCRE, stroke_width=4)
+        txt = f"{p:.3f}".replace(".", "{,}") if lg == "fr" else f"{p:.3f}"
+        carte = o.carte(o.formule(rf"n={n}\ :\ P\approx {txt}", taille=46), fond=BLANC, marge=14, bord=4)
+        carte.next_to(pt, mn.DR if X(n) < (R.x0 + R.x1) / 2 else mn.DL, buff=o.lg_px(16))
+        o.dans_zone(carte)
+        marques.append((pt, v, h, carte))
+
+    def e_axes():
+        return o.Suite([[mn.Create(axes)], [mn.FadeIn(grad), mn.FadeIn(gx), mn.FadeIn(tn)], [mn.Create(demi)]])
+
+    def e_courbe():
+        return [mn.Create(courbe)]
+
+    def e_marque(k):
+        pt, v, h, carte = marques[k]
+        return lambda: o.Suite([[mn.Create(v), mn.Create(h)], [mn.GrowFromCenter(pt), mn.FadeIn(carte, scale=1.2)]])
+
+    return [e_axes, e_courbe] + [e_marque(k) for k in range(len(marques))]
+
+
+# ---------------------------------------------------------------- tableau croisé : restreindre l'univers
+def tableau_croise(o, d):
+    mn, lg = o.mn, o.lg
+    x0, y0, x1, y1 = o.zone
+    e = d["effectifs"]
+    li, co = d["lignes"], d["colonnes"]
+    i0, j0 = d["condition"], d["cible"]
+    tl = [sum(r) for r in e]
+    tc = [e[0][j] + e[1][j] for j in range(2)]
+    N = sum(tl)
+    cw, ch = min(250, (x1 - x0 - 80) / 4), 86
+    gx = (x0 + x1) / 2 - 2 * cw
+    gy = y0 + 40
+    cases, textes = {}, {}
+    tot = mots(lg, "Total", "Total")
+    contenu = [[""] + [str(c) for c in co] + [tot]]
+    for i in range(2):
+        contenu.append([str(li[i])] + [fmt(e[i][j], lg) for j in range(2)] + [fmt(tl[i], lg)])
+    contenu.append([tot] + [fmt(tc[j], lg) for j in range(2)] + [fmt(N, lg)])
+    for r in range(4):
+        for c in range(4):
+            fond = "#EEF1F5" if (r == 0 or c == 0) else BLANC
+            q = mn.Rectangle(width=o.lg_px(cw), height=o.lg_px(ch), color=ENCRE, stroke_width=4, fill_color=fond,
+                             fill_opacity=1).move_to(o.px(gx + cw * (c + 0.5), gy + ch * (r + 0.5)))
+            t = o.texte(contenu[r][c], 34 if (r and c) else 28, ENCRE)
+            if t.width > q.width * 0.92:
+                t.scale_to_fit_width(q.width * 0.92)
+            t.move_to(q).set_z_index(3)
+            cases[(r, c)], textes[(r, c)] = q, t
+    tableau = mn.VGroup(*[mn.VGroup(cases[k], textes[k]) for k in sorted(cases)])
+    rl = 1 + i0
+    autres = [k for k in cases if k[0] not in (0, rl)]
+    cadre = mn.SurroundingRectangle(mn.VGroup(*[cases[(rl, c)] for c in range(4)]), color=ALERTE, stroke_width=TRAIT + 2, buff=0.02)
+    yb = gy + 4 * ch + 70
+    univers = o.texte(mots(lg, f"Nouvel univers : {li[i0]} ({fmt(tl[i0], lg)})", f"New sample space: {li[i0]} ({fmt(tl[i0], lg)})"),
+                      36, ALERTE).move_to(o.px((x0 + x1) / 2, yb))
+    o.dans_zone(univers)
+    a = e[i0][j0]
+    cond = o.carte(o.formule(rf"P(\text{{{co[j0]}}}\ |\ \text{{{li[i0]}}})=\dfrac{{{a}}}{{{tl[i0]}}}=" + _nb(a / tl[i0], lg, "P"),
+                             taille=54), fond=OR).move_to(o.px((x0 + x1) / 2, yb + 120))
+    o.dans_zone(cond)
+    pg = tc[j0] / N
+    ref_ = o.formule(rf"P(\text{{{co[j0]}}})=\dfrac{{{tc[j0]}}}{{{N}}}=" + _nb(pg, lg, "P"), taille=50).move_to(o.px((x0 + x1) / 2, yb + 250))
+    egal = abs(pg - a / tl[i0]) < 1e-9
+    verdict = o.texte(mots(lg, "égales : indépendants", "equal: independent") if egal else
+                      mots(lg, "différentes : dépendants", "different: dependent"), 38, BLEU if egal else ALERTE)
+    bloc_ref = mn.VGroup(ref_, verdict).arrange(mn.RIGHT, buff=o.lg_px(40)).move_to(o.px((x0 + x1) / 2, yb + 250))
+    o.dans_zone(bloc_ref)
+    cible = cases[(rl, 1 + j0)]
+
+    def e_tableau():
+        return o.Suite([[mn.LaggedStart(*[mn.FadeIn(g) for g in tableau], lag_ratio=0.04)]])
+
+    def e_restreindre():
+        return o.Suite([[*[cases[k].animate.set_fill(GRIS, opacity=0.35) for k in autres],
+                         *[textes[k].animate.set_opacity(0.3) for k in autres]],
+                        [mn.Create(cadre)], [mn.FadeIn(univers, shift=mn.UP * 0.2)]])
+
+    def e_cond():
+        return o.Suite([[cible.animate.set_fill(OR, opacity=1)], [mn.Indicate(textes[(rl, 3)], color=ALERTE)],
+                        [mn.FadeIn(cond, scale=1.2)]])
+
+    def e_comparer():
+        col = [cases[(r, 1 + j0)] for r in (1, 2, 3)]
+        return o.Suite([[*[textes[k].animate.set_opacity(1) for k in autres],
+                         *[cases[k].animate.set_fill("#EEF1F5" if k[1] == 0 else BLANC, opacity=1) for k in autres]],
+                        [mn.Create(mn.SurroundingRectangle(mn.VGroup(*col), color=BLEU, stroke_width=TRAIT, buff=0.02))],
+                        [mn.FadeIn(bloc_ref, shift=mn.UP * 0.2)]])
+
+    return [e_tableau, e_restreindre, e_cond] + ([e_comparer] if d.get("comparer") else [])
+
+
+# ---------------------------------------------------------------- arbre pondéré : probabilités totales et Bayes
+def arbre_proba(o, d):
+    mn, lg = o.mn, o.lg
+    x0, y0, x1, y1 = o.zone
+    groupes, ps, ev = d["groupes"], d["sachant"], str(d["evenement"])
+    n = len(groupes)
+    haut, bas = y0 + 40, y1 - 200
+    pas = (bas - haut) / (2 * n)
+    rx, ry = x0 + 60, (haut + bas) / 2
+    gx, fx, px_ = x0 + 330, x0 + 640, x0 + 740
+    racine = mn.Dot(o.px(rx, ry), radius=o.lg_px(12), color=ENCRE)
+
+    def etiquette(v):
+        t = o.formule(_nb(v, lg, "P"), taille=30)
+        return o.carte(t, fond=BLANC, marge=4, bord=0)
+
+    def symbole(i):
+        g = groupes[i]
+        return str(g["symbole"]) if g.get("symbole") else rf"\text{{{g['nom']}}}"
+
+    niv1, niv2, produits, feuilles_ev = [], [], [], []
+    for i, g in enumerate(groupes):
+        cy = haut + pas * (2 * i + 1)
+        carte = o.carte(o.texte(str(g["nom"]), 30, ENCRE), fond="#DCEBF7", marge=8, bord=4).move_to(o.px(gx, cy))
+        ligne = mn.Line(racine.get_center(), carte.get_left(), color=ENCRE, stroke_width=4)
+        niv1.append((ligne, carte, etiquette(g["p"]).move_to(ligne.get_center())))
+        for k, (tex, v) in enumerate(((ev, ps[i]), (rf"\overline{{{ev}}}", 1 - ps[i]))):
+            fy = haut + pas * (2 * i + k + 0.5)
+            f = o.carte(o.formule(tex, taille=38), fond=BLANC, marge=6, bord=4).move_to(o.px(fx, fy))
+            l2 = mn.Line(carte.get_right(), f.get_left(), color=ENCRE, stroke_width=4)
+            niv2.append((l2, f, etiquette(v).move_to(l2.get_center())))
+            if k == 0:
+                feuilles_ev.append(f)
+                prod = o.formule(_nb(g["p"], lg, "P") + r"\times " + _nb(ps[i], lg, "P") + "=" +
+                                 _nb(g["p"] * ps[i], lg, "P"), taille=42)
+                prod.move_to(o.px(px_, fy), aligned_edge=mn.LEFT)
+                if prod.get_right()[0] > o.px(x1 - 20, fy)[0]:
+                    prod.scale_to_fit_width(o.px(x1 - 20, fy)[0] - o.px(px_, fy)[0]).move_to(o.px(px_, fy), aligned_edge=mn.LEFT)
+                produits.append(prod)
+    termes = [g["p"] * v for g, v in zip(groupes, ps)]
+    total = sum(termes)
+    t_tex = rf"P({ev})=" + "+".join(_nb(t, lg, "P") for t in termes) + "=" + _nb(total, lg, "P")
+    carte_tot = o.carte(o.formule(t_tex, taille=46), fond=OR, marge=16)
+    c = d.get("cible")
+    demi = (x1 - x0) / 2 - 40
+    if c is None:
+        carte_tot.move_to(o.px((x0 + x1) / 2, y1 - 95))
+        if carte_tot.width > o.lg_px(x1 - x0 - 40):
+            carte_tot.scale_to_fit_width(o.lg_px(x1 - x0 - 40))
+    else:
+        if carte_tot.width > o.lg_px(demi):
+            carte_tot.scale_to_fit_width(o.lg_px(demi))
+        carte_tot.move_to(o.px(x0 + 20, y1 - 95), aligned_edge=mn.LEFT)
+        q = termes[c] / total
+        exact = abs(round(q, 3) - q) < 1e-9
+        b_tex = (rf"P({symbole(c)}\,|\,{ev})=\dfrac{{{_nb(termes[c], lg, 'P')}}}{{{_nb(total, lg, 'P')}}}"
+                 + ("=" if exact else r"\approx ") + _nb(round(q, 3), lg, "P"))
+        carte_bay = o.carte(o.formule(b_tex, taille=46), fond="#DCEBF7", marge=16)
+        if carte_bay.width > o.lg_px(demi):
+            carte_bay.scale_to_fit_width(o.lg_px(demi))
+        carte_bay.move_to(o.px(x1 - 20, y1 - 95), aligned_edge=mn.RIGHT)
+    o.dans_zone(carte_tot)
+
+    def e_groupes():
+        return o.Suite([[mn.GrowFromCenter(racine)],
+                        [mn.LaggedStart(*[mn.AnimationGroup(mn.Create(l), mn.FadeIn(k, shift=mn.RIGHT * 0.15))
+                                          for l, k, _ in niv1], lag_ratio=0.3)],
+                        [mn.LaggedStart(*[mn.FadeIn(e, scale=1.3) for _, _, e in niv1], lag_ratio=0.2)]])
+
+    def e_sachant():
+        return o.Suite([[mn.LaggedStart(*[mn.AnimationGroup(mn.Create(l), mn.FadeIn(k, shift=mn.RIGHT * 0.15))
+                                          for l, k, _ in niv2], lag_ratio=0.15)],
+                        [mn.LaggedStart(*[mn.FadeIn(e, scale=1.3) for _, _, e in niv2], lag_ratio=0.1)]])
+
+    def e_produits():
+        return o.Suite([[*[f[0].animate.set_fill(OR, opacity=1) for f in feuilles_ev]],
+                        [mn.LaggedStart(*[mn.Write(p_) for p_ in produits], lag_ratio=0.35)]])
+
+    def e_total():
+        return o.Suite([[mn.LaggedStart(*[mn.Indicate(p_, color=ALERTE, scale_factor=1.12) for p_ in produits],
+                                        lag_ratio=0.3)],
+                        [mn.FadeIn(carte_tot, scale=1.15)]])
+
+    etapes = [e_groupes, e_sachant, e_produits, e_total]
+    if c is not None:
+        def e_bayes():
+            cadre = mn.SurroundingRectangle(mn.VGroup(feuilles_ev[c], produits[c]), color=BLEU, stroke_width=TRAIT,
+                                            buff=0.08)
+            return o.Suite([[mn.Create(cadre)], [mn.FadeIn(carte_bay, scale=1.15)]])
+        etapes.append(e_bayes)
+    return etapes
+
+
+# ---------------------------------------------------------------- loi discrète : bâtons, espérance, équilibre
+def _proba_tex(v, lg):
+    if isinstance(v, str) and "/" in v:
+        a, b = v.split("/", 1)
+        return rf"\dfrac{{{a.strip()}}}{{{b.strip()}}}"
+    return _nb(float(v), lg, "P")
+
+
+def _proba_val(v):
+    if isinstance(v, str) and "/" in v:
+        a, b = v.split("/", 1)
+        return int(a) / int(b)
+    return float(v)
+
+
+def loi_discrete(o, d):
+    mn, lg = o.mn, o.lg
+    x0, y0, x1, y1 = o.zone
+    xs, ps = list(d["valeurs"]), list(d["probas"])
+    q = [_proba_val(v) for v in ps]
+    n = len(xs)
+    nom = str(d.get("nom", "X"))
+    # tableau
+    cw, ch = min(150, (x1 - x0 - 230) / n), 84
+    tx = (x0 + x1) / 2 - (cw * n + 190) / 2
+    cases = mn.VGroup()
+    for r, (entete, cellules) in enumerate(((o.formule(rf"x", taille=40), [o.formule(_nb(v, lg, "x"), taille=40) for v in xs]),
+                                            (o.formule(rf"P({nom}=x)", taille=34), [o.formule(_proba_tex(v, lg), taille=40) for v in ps]))):
+        yy = y0 + 30 + ch * (r + 0.5)
+        h = mn.Rectangle(width=o.lg_px(190), height=o.lg_px(ch), color=ENCRE, stroke_width=4, fill_color="#EEF1F5",
+                         fill_opacity=1).move_to(o.px(tx + 95, yy))
+        entete.move_to(h).set_z_index(3)
+        if entete.width > h.width * 0.9:
+            entete.scale_to_fit_width(h.width * 0.9)
+        cases.add(mn.VGroup(h, entete))
+        for j, c in enumerate(cellules):
+            b = mn.Rectangle(width=o.lg_px(cw), height=o.lg_px(ch), color=ENCRE, stroke_width=4, fill_color=BLANC,
+                             fill_opacity=1).move_to(o.px(tx + 190 + cw * (j + 0.5), yy))
+            if c.height > b.height * 0.85:
+                c.scale_to_fit_height(b.height * 0.85)
+            if c.width > b.width * 0.9:
+                c.scale_to_fit_width(b.width * 0.9)
+            c.move_to(b).set_z_index(3)
+            cases.add(mn.VGroup(b, c))
+    # diagramme en bâtons
+    gx0, gx1 = x0 + 150, x1 - 80
+    gy0, gy1 = y0 + 30 + 2 * ch + 110, y1 - 235
+    lo, hi = xs[0], xs[-1]
+    marge = (hi - lo) * 0.12 if hi > lo else 1
+
+    def X(v):
+        return gx0 + (v - lo + marge) / (hi - lo + 2 * marge) * (gx1 - gx0)
+    pmax = max(q)
+    haut = pas_joli(pmax, 4) * math.ceil(pmax / pas_joli(pmax, 4))
+
+    def Y(v):
+        return gy1 - v / haut * (gy1 - gy0)
+    axes = mn.VGroup(mn.Line(o.px(gx0, gy1), o.px(gx1 + 20, gy1), color=ENCRE, stroke_width=TRAIT),
+                     mn.Line(o.px(gx0, gy1), o.px(gx0, gy0 - 20), color=ENCRE, stroke_width=TRAIT))
+    batons, etiq = mn.VGroup(), mn.VGroup()
+    for v, pv, pt in zip(xs, q, ps):
+        batons.add(mn.Line(o.px(X(v), gy1), o.px(X(v), Y(pv)), color=BLEU, stroke_width=14))
+        t = o.formule(_nb(v, lg, "x"), taille=32).move_to(o.px(X(v), gy1 + 62))
+        lab = o.formule(_proba_tex(pt, lg), taille=30).next_to(o.px(X(v), Y(pv)), mn.UP, buff=o.lg_px(8))
+        etiq.add(t, lab)
+    # espérance
+    e = sum(v * pv for v, pv in zip(xs, q))
+    termes = r"+".join(rf"{_nb(v, lg, 'x')}\times {_proba_tex(pt, lg)}" for v, pt in zip(xs, ps))
+    e_txt = _nb(round(e, 3), lg, "x")
+    exact = abs(round(e, 3) - e) < 1e-9
+    carte = o.carte(o.formule(rf"E({nom})=" + termes + ("=" if exact else r"\approx ") + e_txt, taille=42), fond=OR, marge=14)
+    if carte.width > o.lg_px(x1 - x0 - 40):
+        carte.scale_to_fit_width(o.lg_px(x1 - x0 - 40))
+    carte.move_to(o.px((x0 + x1) / 2, y1 - 70))
+    o.dans_zone(carte)
+    # équilibre
+    xe = X(e)
+    pivot = mn.Triangle(color=ALERTE, fill_color=ALERTE, fill_opacity=1).scale(o.lg_px(22))
+    pivot.move_to(o.px(xe, gy1), aligned_edge=mn.UP).shift(mn.DOWN * o.lg_px(4))
+    lib = o.formule(rf"E({nom})", taille=34, couleur=ALERTE).move_to(o.px(xe, gy0 - 40))
+    repere = mn.DashedLine(o.px(xe, gy1), o.px(xe, gy0 - 10), color=ALERTE, stroke_width=4)
+
+    def e_tableau():
+        return o.Suite([[mn.LaggedStart(*[mn.FadeIn(c) for c in cases], lag_ratio=0.06)]])
+
+    def e_batons():
+        return o.Suite([[mn.Create(axes)], [mn.LaggedStart(*[mn.Create(b) for b in batons], lag_ratio=0.25)],
+                        [mn.FadeIn(etiq)]])
+
+    def e_esperance():
+        return o.Suite([[mn.LaggedStart(*[mn.Indicate(b, color=OR) for b in batons], lag_ratio=0.2)],
+                        [mn.FadeIn(carte, scale=1.1)]])
+
+    def e_equilibre():
+        return o.Suite([[mn.FadeIn(pivot, shift=mn.UP * 0.2), mn.FadeIn(lib)], [mn.Create(repere)]])
+
+    return [e_tableau, e_batons, e_esperance, e_equilibre]
+
+
+# ---------------------------------------------------------------- schéma de Bernoulli en arbre : loi binomiale
+def binomiale_arbre(o, d):
+    mn, lg = o.mn, o.lg
+    x0, y0, x1, y1 = o.zone
+    n, k, pt = d["n"], d["k"], d["p"]
+    pv = _proba_val(pt)
+    if isinstance(pt, str) and "/" in pt:
+        a, b = (int(t) for t in pt.split("/", 1))
+        p_tex, q_tex = rf"\dfrac{{{a}}}{{{b}}}", rf"\dfrac{{{b - a}}}{{{b}}}"
+        pp_tex, qp_tex = rf"\left(\dfrac{{{a}}}{{{b}}}\right)", rf"\left(\dfrac{{{b - a}}}{{{b}}}\right)"
+    else:
+        p_tex, q_tex = _nb(pv, lg, "P"), _nb(round(1 - pv, 6), lg, "P")
+        pp_tex, qp_tex = p_tex, q_tex
+    nf = 2 ** n
+    haut, bas = y0 + 30, y1 - 250
+    pas = (bas - haut) / nf
+    colw = (x1 - x0 - 520) / n
+    rx, ry = x0 + 40, (haut + bas) / 2
+    racine = mn.Dot(o.px(rx, ry), radius=o.lg_px(10), color=ENCRE)
+    noeuds = {"": (rx, ry, racine)}
+    lignes, cartes = [], []
+    tx = min(30, max(18, pas * 0.55))
+    for i in range(n):
+        cx = x0 + 60 + colw * (i + 1)
+        for chemin in [c for c in noeuds if len(c) == i]:
+            for lettre in "SE":
+                ch = chemin + lettre
+                rang = int(ch.replace("S", "0").replace("E", "1"), 2)
+                sous = 2 ** (n - i - 1)
+                cy = haut + pas * (rang * sous + sous / 2)
+                t = o.texte(lettre if lg == "fr" else lettre.replace("E", "F"), tx, ENCRE)
+                c = o.carte(t, fond="#DCEBF7" if lettre == "S" else BLANC, marge=5, bord=3).move_to(o.px(cx, cy))
+                _, _, parent = noeuds[chemin]
+                depart = parent.get_right() if chemin else racine.get_center()
+                lignes.append(mn.Line(depart, c.get_left(), color=ENCRE, stroke_width=3))
+                cartes.append(c)
+                noeuds[ch] = (cx, cy, c)
+    feuilles = sorted(c for c in noeuds if len(c) == n)
+    bons = [f for f in feuilles if f.count("S") == k]
+    xf = x0 + 60 + colw * n + 50
+    etiquettes, cadres = {}, []
+    for f in feuilles:
+        _, cy, _ = noeuds[f]
+        t = o.texte(f if lg == "fr" else f.replace("E", "F"), tx, ENCRE if f in bons else GRIS).move_to(o.px(xf, cy), aligned_edge=mn.LEFT)
+        etiquettes[f] = t
+    for f in bons:
+        cadres.append(mn.SurroundingRectangle(etiquettes[f], color=ALERTE, stroke_width=4, buff=0.05))
+    comb = math.comb(n, k)
+    compte = o.texte(mots(lg, f"{comb} chemin{'s' if comb > 1 else ''} à {k} succès",
+                          f"{comb} path{'s' if comb > 1 else ''} with {k} success{'es' if k != 1 else ''}"), 34, ALERTE)
+    compte.move_to(o.px((x0 + x1) / 2, y1 - 185))
+    o.dans_zone(compte)
+    def puiss(base, e):
+        return base if e == 1 else base + f"^{{{e}}}"
+    facteurs = ([puiss(pp_tex, k)] if k else []) + ([puiss(qp_tex, n - k)] if n - k else [])
+    nom_c = bons[0] if lg == "fr" else bons[0].replace("E", "F")
+    un_chemin = o.formule(rf"P(\mathrm{{{nom_c}}})=" + r"\times ".join(facteurs), taille=40)
+    un_chemin.move_to(o.px((x0 + x1) / 2, y1 - 185))
+    o.dans_zone(un_chemin)
+    val = comb * pv ** k * (1 - pv) ** (n - k)
+    if isinstance(pt, str) and "/" in pt:
+        from fractions import Fraction
+        fr_ = Fraction(comb) * Fraction(a, b) ** k * Fraction(b - a, b) ** (n - k)
+        val_tex = rf"\dfrac{{{fr_.numerator}}}{{{fr_.denominator}}}\approx " + _nb(round(val, 3), lg, "P")
+    else:
+        val_tex = _nb(round(val, 4), lg, "P")
+    formule = o.carte(o.formule(rf"P(X={k})=\binom{{{n}}}{{{k}}}\," + puiss(pp_tex, k) + r"\," + puiss(qp_tex, n - k)
+                                + "=" + val_tex, taille=44), fond=OR, marge=14)
+    if formule.width > o.lg_px(x1 - x0 - 40):
+        formule.scale_to_fit_width(o.lg_px(x1 - x0 - 40))
+    formule.move_to(o.px((x0 + x1) / 2, y1 - 62))
+    o.dans_zone(formule)
+    rappel = mn.VGroup(o.formule(rf"P(S)={p_tex}", taille=38), o.formule(rf"P({mots(lg, 'E', 'F')})={q_tex}", taille=38))
+    rappel.arrange(mn.DOWN, buff=o.lg_px(30)).move_to(o.px(x1 - 110, (haut + bas) / 2))
+    o.dans_zone(rappel)
+
+    def e_arbre():
+        return o.Suite([[mn.GrowFromCenter(racine), mn.FadeIn(rappel)],
+                        [mn.LaggedStart(*[mn.AnimationGroup(mn.Create(l), mn.FadeIn(c)) for l, c in zip(lignes, cartes)],
+                                        lag_ratio=min(0.2, 6 / len(lignes)))],
+                        [mn.LaggedStart(*[mn.FadeIn(etiquettes[f]) for f in feuilles], lag_ratio=0.08)]])
+
+    def e_chemins():
+        return o.Suite([[mn.LaggedStart(*[mn.Create(c) for c in cadres], lag_ratio=0.3)], [mn.FadeIn(compte, shift=mn.UP * 0.2)]])
+
+    def e_un():
+        return o.Suite([[mn.ReplacementTransform(compte, un_chemin)]])
+
+    def e_formule():
+        return o.Suite([[mn.Indicate(un_chemin, color=ALERTE, scale_factor=1.05)], [mn.FadeIn(formule, scale=1.1)]])
+
+    return [e_arbre, e_chemins, e_un, e_formule]
+
+
 ANIMATIONS = {f.__name__: f for f in (axe_tronque, double_echelle, surface, puissances_10, somme, ecarts_moyenne,
-                                      fraction_grille, histogramme)}
+                                      fraction_grille, histogramme, evenements, deux_des, frequence,
+                                      arbre_choix, cases_choix, venn, anniversaires,
+                                      tableau_croise, arbre_proba, loi_discrete, binomiale_arbre)}

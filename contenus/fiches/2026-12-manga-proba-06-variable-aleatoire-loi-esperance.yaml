@@ -1,0 +1,479 @@
+# Parcours probabilités, vidéo 6 (DEC-082, DEC-084) : « Variable aléatoire, loi de probabilité et espérance ».
+# Ouvre le niveau 2 « Variables aléatoires ». Écrite le 24/12/2026 par le fil « Produire la suite du Parcours
+# probabilités », réservée sur l'issue #88. Validée d'office une fois bien produite (DEC-101).
+# Compétences : S5.01 (variable aléatoire discrète et loi de probabilité) et S5.02 (espérance, linéarité).
+# Prérequis : vidéos 1 à 5 (univers, dénombrement, probabilité conditionnelle).
+# Format étudiant : 2 chapitres, définitions formelles puis explication simple, démonstration, exemples résolus,
+# erreurs fréquentes, exercices gradués jusqu'au type examen P, synthèse = accroche (DEC-067), résumé, question au
+# public, appel à l'action au tutoiement, salutations et « À suivre » (DEC-057).
+# Montants en francs (F), fictifs. Actu-Basics Assurance / Insurance : entreprise fictive, annoncée comme telle.
+# Images : toutes déjà dans la banque (DEC-055) : plan animé marche-matin ; décors salle-de-classe, bureau-assurance ;
+# objets gobelet-des, pieces, carnet-comptes. Sons : marche, salle-de-classe, bureau.
+# Animation vectorielle nouvelle : loi_discrete (tableau de la loi, bâtons, espérance, point d'équilibre).
+id: 2026-12-manga-proba-06-variable-aleatoire-loi-esperance
+type_fiche: manga
+langues: [fr, en]
+competence:
+  fr: "Définir une variable aléatoire discrète, établir et contrôler sa loi de probabilité, puis calculer et interpréter son espérance, avec la linéarité E(aX + b) = aE(X) + b"
+  en: "Define a discrete random variable, build and check its probability distribution, then compute and interpret its expected value, with linearity E(aX + b) = aE(X) + b"
+validation:
+  statut: brouillon
+
+editions:
+  fr:
+    titre: "Variable aléatoire, loi de probabilité et espérance | Parcours probabilités 6"
+    miniature: "PRIME : 180 F ?"
+    description: >-
+      Sixième épisode du Parcours probabilités, qui ouvre le niveau des variables aléatoires, du bac jusqu'aux
+      examens d'actuariat. Combien un assureur doit-il demander pour ne pas perdre d'argent en moyenne ? Tu apprends
+      ce qu'est une variable aléatoire discrète, comment établir et vérifier sa loi de probabilité, puis comment
+      calculer son espérance, la moyenne du hasard, vue comme le point d'équilibre d'un diagramme animé. Avec la
+      linéarité de l'espérance, démontrée, et la prime pure d'un contrat chez Actu-Basics Assurance, une entreprise
+      fictive. Définitions formelles, erreurs fréquentes et exercices corrigés jusqu'au type examen P. J'ai construit
+      ce cours pour qu'un élève de terminale puisse aller, marche après marche, jusqu'à l'examen P des actuaires.
+    hashtags: ["#probabilites", "#variablealeatoire", "#esperance", "#bac", "#actuariat"]
+  en:
+    titre: "Random variables, probability distributions and expected value | Probability path 6"
+    miniature: "PREMIUM: 180?"
+    description: >-
+      Sixth episode of the Probability path, opening the random variables level, from high school to actuarial
+      exams. How much must an insurer charge so as not to lose money on average? You learn what a discrete random
+      variable is, how to build and check its probability distribution, then how to compute its expected value, the
+      average of chance, seen as the balance point of an animated chart. With linearity of expectation, proven, and
+      the pure premium of a policy at Actu-Basics Insurance, a fictional company. Formal definitions, common mistakes
+      and solved exercises up to Exam P level. I built this course so that a high school student can climb, step by
+      step, all the way to the actuarial Exam P.
+    hashtags: ["#probability", "#randomvariable", "#expectedvalue", "#SOAExamP", "#actuarial"]
+
+pages:
+  # ------------------------------------------------------------------ ouverture
+  - type: scene
+    decor_video: marche-matin
+    ambiance: marche
+    bruitages: [{nom: jingle, a: [-1, 0.0], volume: 2.5}]
+    pause_debut: 3.0
+    opacite_decor: 0.65
+    profondeur: 30
+    objets: [{nom: gobelet-des, x: 980, y: 640, hauteur: 220, anim: trace, a: [1, 0.2]}]
+    persos: [{nom: lina-surprise, x: 330, hauteur: 540}, {nom: john-explique, x: 1600, hauteur: 560, a: [1, 0.0]}]
+    bulles:
+      - {texte: {fr: "Ce jeu est-il rentable ?", en: "Is this game worth it?"}, x: 1280, y: 230, largeur: 400, a: [2, 0.2], queue: [0.8, 1.2]}
+    cartouche: {texte: {fr: "Contrat : sinistre 0 F (0,90), 1 000 F (0,08), 5 000 F (0,02). Prime minimale pour ne pas perdre en moyenne ?", en: "Policy: claim 0 (0.90), 1,000 (0.08), 5,000 (0.02). Minimum premium so as not to lose on average?"}, a: [3, 0.3]}
+    voix:
+      fr: ["Bonjour et bienvenue dans le Parcours probabilités d'Actu-Basics ! Voici la sixième vidéo du parcours, et le début d'un nouveau niveau, celui des variables aléatoires.",
+           "Au marché, un forain propose un jeu de dé à Lina. John l'arrête. Avant de jouer, il faut savoir combien on gagne en moyenne.",
+           "Ce calcul a un nom, l'espérance. C'est exactement ce que fait un assureur pour fixer le prix d'un contrat.",
+           "À la fin de cette vidéo, tu sauras résoudre cette question d'examen. Chez l'entreprise fictive Actu-Basics Assurance, un contrat coûte zéro franc de sinistre avec une probabilité de zéro virgule quatre-vingt-dix, mille francs avec zéro virgule zéro huit, et cinq mille francs avec zéro virgule zéro deux. Quelle prime minimale l'assureur doit-il demander pour ne pas perdre d'argent en moyenne ?"]
+      en: ["Hello and welcome to the Actu-Basics Probability path! This is the sixth video of the path, and the start of a new level, random variables.",
+           "At the market, a stall holder offers Lina a dice game. John stops her. Before playing, you need to know how much you win on average.",
+           "This calculation has a name, the expected value. It is exactly what an insurer does to set the price of a policy.",
+           "By the end of this video, you will solve this exam question. At the fictional company Actu-Basics Insurance, a policy has a claim of zero with probability zero point nine zero, one thousand with probability zero point zero eight, and five thousand with probability zero point zero two. What minimum premium must the insurer charge so as not to lose money on average?"]
+
+  - type: scene
+    decor: salle-de-classe
+    opacite_decor: 0.35
+    persos: [{nom: cubo-face, x: 960, hauteur: 520}]
+    bulles: [{texte: {fr: "Prérequis : les vidéos 1 à 5 du parcours !", en: "Prerequisite: videos 1 to 5 of the path!"}, x: 960, y: 230, largeur: 680, a: [0, 0.2]}]
+    voix:
+      fr: ["Pour suivre cet épisode, tu as besoin du premier niveau du Parcours probabilités, les vidéos un à cinq. Surtout l'univers, l'équiprobabilité, le dénombrement et la probabilité conditionnelle."]
+      en: ["To follow this episode, you need the first level of the Probability path, videos one to five. Above all the sample space, equally likely outcomes, counting and conditional probability."]
+
+  - type: scene
+    titre: {fr: "AU PROGRAMME", en: "WHAT YOU WILL LEARN"}
+    x_liste: 880
+    liste:
+      - {texte: {fr: "Variable aléatoire et loi de probabilité", en: "Random variables and distributions"}, a: [1, 0.0]}
+      - {texte: {fr: "Espérance : la moyenne du hasard", en: "Expected value: the average of chance"}, a: [2, 0.0]}
+    persos: [{nom: cubo-tableau, x: 370, hauteur: 340}]
+    voix:
+      fr: ["Voici les deux chapitres de cet épisode.",
+           "Un, la variable aléatoire, qui transforme chaque issue en nombre, et sa loi de probabilité.",
+           "Deux, l'espérance, la moyenne du hasard, avec sa propriété la plus utile, la linéarité."]
+      en: ["Here are the two chapters of this episode.",
+           "One, the random variable, which turns each outcome into a number, and its probability distribution.",
+           "Two, the expected value, the average of chance, with its most useful property, linearity."]
+
+  # ------------------------------------------------------------------ chapitre 1 · variable aléatoire et loi
+  - type: scene
+    titre: {fr: "CHAPITRE 1", en: "CHAPTER 1"}
+    sous_titre: {fr: "variable aléatoire et loi", en: "random variable and distribution"}
+    decor: salle-de-classe
+    decor_trace: true
+    ambiance: salle-de-classe
+    profondeur: 24
+    bruitages: [{nom: piece, a: [0, 0.6], volume: 1.4}]
+    objets: [{nom: pieces, x: 1000, y: 640, hauteur: 200, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: marvette-presente, x: 330, hauteur: 560}, {nom: cubo-face, x: 1600, hauteur: 420, a: [1, 0.0]}]
+    bulles: [{texte: {fr: "Combien de piles ?", en: "How many heads?"}, x: 1300, y: 240, largeur: 380, a: [1, 0.2]}]
+    voix:
+      fr: ["Chapitre un. À la fin de ce chapitre, tu sauras définir une variable aléatoire et établir sa loi. Marvette lance trois pièces équilibrées. L'univers contient huit issues, comme pile pile face.",
+           "Mais ce qui l'intéresse, ce n'est pas l'issue elle-même, c'est le nombre de piles obtenus. À chaque issue, on associe un nombre, zéro, un, deux ou trois. Ce nombre qui dépend du hasard s'appelle une variable aléatoire."]
+      en: ["Chapter one. By the end of this chapter, you will be able to define a random variable and build its distribution. Marvette tosses three fair coins. The sample space contains eight outcomes, such as heads heads tails.",
+           "But what interests her is not the outcome itself, it is the number of heads obtained. To each outcome, we attach a number, zero, one, two or three. This number that depends on chance is called a random variable."]
+
+  - type: definition
+    style: tableau
+    perso_parle: false
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "variable aléatoire", en: "random variable"}
+    hypotheses:
+      fr: "Une variable aléatoire X est une fonction qui associe un nombre réel à chaque issue de l'univers.\nElle est discrète quand elle prend un nombre fini de valeurs x1, x2, …, xn."
+      en: "A random variable X is a function that assigns a real number to each outcome of the sample space.\nIt is discrete when it takes a finite number of values x1, x2, …, xn."
+    formule: 'X:\ \Omega\longrightarrow\mathbb{R},\quad \omega\longmapsto X(\omega)'
+    lecture: {fr: "Une issue entre, un nombre sort", en: "An outcome goes in, a number comes out"}
+    voix:
+      fr: ["Définition. Une variable aléatoire X est une fonction qui associe un nombre réel à chaque issue de l'univers. Elle est dite discrète quand elle ne prend qu'un nombre fini de valeurs, x un, x deux, jusqu'à x n.",
+           "En clair, c'est une machine. Une issue entre, un nombre sort. Le nom est trompeur, ce n'est pas une variable au sens de l'algèbre, mais une fonction dont le résultat dépend du hasard."]
+      en: ["Definition. A random variable X is a function that assigns a real number to each outcome of the sample space. It is called discrete when it takes only a finite number of values, x one, x two, up to x n.",
+           "Put simply, it is a machine. An outcome goes in, a number comes out. The name is misleading, it is not a variable in the algebra sense, but a function whose result depends on chance."]
+
+  - type: definition
+    style: tableau
+    perso_parle: false
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "loi de probabilité", en: "probability distribution"}
+    hypotheses:
+      fr: "La loi de probabilité de X donne, pour chaque valeur xi, la probabilité pi = P(X = xi).\nOn la présente dans un tableau. Chaque pi est entre 0 et 1, et leur somme vaut 1."
+      en: "The probability distribution of X gives, for each value xi, the probability pi = P(X = xi).\nIt is shown in a table. Each pi lies between 0 and 1, and they add up to 1."
+    formule: 'p_i=P(X=x_i),\qquad p_1+p_2+\cdots+p_n=1'
+    lecture: {fr: "Toujours vérifier : la somme fait 1", en: "Always check: the sum is 1"}
+    voix:
+      fr: ["Définition. La loi de probabilité de X donne, pour chaque valeur x i, la probabilité p i que X prenne cette valeur. On la présente dans un tableau, les valeurs sur une ligne, les probabilités sur l'autre.",
+           "Chaque probabilité est comprise entre zéro et un, et leur somme vaut un, car les événements X égale x i forment une partition de l'univers. Ce contrôle de la somme est ton meilleur détecteur d'erreurs."]
+      en: ["Definition. The probability distribution of X gives, for each value x i, the probability p i that X takes this value. It is shown in a table, the values on one row, the probabilities on the other.",
+           "Each probability lies between zero and one, and they add up to one, because the events X equals x i form a partition of the sample space. This check on the sum is your best error detector."]
+
+  - type: calcul
+    titre: {fr: "EXEMPLE 1.1", en: "EXAMPLE 1.1"}
+    sous_titre: {fr: "trois pièces", en: "three coins"}
+    taille: 52
+    lignes:
+      - {tex: {fr: 'X=0\ :\ \{FFF\}\qquad X=1\ :\ \{PFF,\,FPF,\,FFP\}', en: 'X=0:\ \{TTT\}\qquad X=1:\ \{HTT,\,THT,\,TTH\}'}, a: [0, 0.6]}
+      - {largeur: 1100, tex: {fr: 'X=2\ :\ \{PPF,\,PFP,\,FPP\}\qquad X=3\ :\ \{PPP\}', en: 'X=2:\ \{HHT,\,HTH,\,THH\}\qquad X=3:\ \{HHH\}'}, a: [1, 0.3]}
+    resultat: {tex: 'P(X=0)=\dfrac{1}{8},\ P(X=1)=\dfrac{3}{8},\ P(X=2)=\dfrac{3}{8},\ P(X=3)=\dfrac{1}{8}', a: [2, 0.2]}
+    verification:
+      a: [2, 0.8]
+      bulle: {fr: "1 + 3 + 3 + 1 = 8 : la somme fait 1 !", en: "1 + 3 + 3 + 1 = 8: the sum is 1!"}
+    voix:
+      fr: ["Exemple résolu. On range les huit issues selon le nombre de piles. Zéro pile, une seule issue, face face face. Un pile, trois issues, selon la place du pile.",
+           "Deux piles, trois issues, selon la place du face. Trois piles, une seule issue, pile pile pile.",
+           "Les huit issues sont équiprobables. La loi de X est donc un huitième, trois huitièmes, trois huitièmes et un huitième. Contrôle, un plus trois plus trois plus un font huit huitièmes, soit un."]
+      en: ["Worked example. We sort the eight outcomes by the number of heads. Zero heads, a single outcome, tails tails tails. One head, three outcomes, depending on where the head is.",
+           "Two heads, three outcomes, depending on where the tail is. Three heads, a single outcome, heads heads heads.",
+           "The eight outcomes are equally likely. So the distribution of X is one eighth, three eighths, three eighths and one eighth. Check, one plus three plus three plus one makes eight eighths, that is one."]
+
+  - type: calcul
+    titre: {fr: "EXEMPLE 1.2", en: "EXAMPLE 1.2"}
+    sous_titre: {fr: "le gain du jeu de dé", en: "the dice game winnings"}
+    cartouche: {fr: "Dé : 6, on gagne 5 F ; 4 ou 5, rien ; 1, 2 ou 3, on perd 2 F.", en: "Fair die: 6, win 5; 4 or 5, nothing; 1, 2 or 3, lose 2."}
+    taille: 54
+    lignes:
+      - {tex: 'P(G=-2)=\dfrac{3}{6}=\dfrac{1}{2}\qquad P(G=0)=\dfrac{2}{6}=\dfrac{1}{3}', a: [0, 0.7]}
+      - {largeur: 900, tex: 'P(G=5)=\dfrac{1}{6}', a: [1, 0.3]}
+    resultat: {tex: '\dfrac{3}{6}+\dfrac{2}{6}+\dfrac{1}{6}=1', a: [2, 0.2]}
+    voix:
+      fr: ["Exemple résolu. Revenons au jeu du forain. On lance un dé équilibré. Avec un six, on gagne cinq francs. Avec un quatre ou un cinq, rien. Avec un, deux ou trois, on perd deux francs. Le gain G est une variable aléatoire, et une perte se compte en négatif. G vaut moins deux avec trois faces sur six, soit un demi, et zéro avec deux faces sur six, soit un tiers.",
+           "G vaut cinq avec une seule face, le six, soit un sixième.",
+           "Contrôle, trois sixièmes plus deux sixièmes plus un sixième font bien un. La loi est correcte."]
+      en: ["Worked example. Back to the stall holder's game. A fair die is rolled. With a six, you win five. With a four or a five, nothing. With a one, two or three, you lose two. The winnings G form a random variable, and a loss counts as negative. G equals minus two with three faces out of six, that is one half, and zero with two faces out of six, that is one third.",
+           "G equals five with a single face, the six, that is one sixth.",
+           "Check, three sixths plus two sixths plus one sixth do make one. The distribution is correct."]
+
+  - type: erreur
+    titre: {fr: "ERREUR FRÉQUENTE", en: "COMMON MISTAKE"}
+    bulle: {fr: "3 valeurs, donc 1/3 ?", en: "3 values, so 1/3?"}
+    faux: 'P(X=0)=P(X=1)=P(X=2)=\dfrac{1}{3}'
+    explication: {fr: '\text{les valeurs ne sont pas équiprobables : } X=1\ \text{a deux issues}', en: '\text{the values are not equally likely: } X=1\ \text{has two outcomes}'}
+    cartouche: {fr: "On compte les issues de l'univers, pas les valeurs de X.", en: "Count the outcomes of the sample space, not the values of X."}
+    correction: 'P(X=0)=\dfrac{1}{4},\ P(X=1)=\dfrac{2}{4},\ P(X=2)=\dfrac{1}{4}'
+    voix:
+      fr: ["Erreur fréquente. Avec deux pièces, le nombre de piles prend trois valeurs, zéro, un ou deux. Beaucoup donnent alors un tiers à chacune. C'est faux, car les valeurs de X ne sont pas équiprobables.",
+           "On revient à l'univers, quatre issues équiprobables. Zéro pile, une issue, un quart. Un pile, deux issues, pile face et face pile, soit deux quarts. Deux piles, une issue, un quart. On compte les issues, jamais les valeurs."]
+      en: ["A common mistake. With two coins, the number of heads takes three values, zero, one or two. Many people then give one third to each. That is wrong, because the values of X are not equally likely.",
+           "Go back to the sample space, four equally likely outcomes. Zero heads, one outcome, one quarter. One head, two outcomes, heads tails and tails heads, that is two quarters. Two heads, one outcome, one quarter. Count the outcomes, never the values."]
+
+  - type: exercice
+    sous_titre: {fr: "exercice 1.1 · application", en: "exercise 1.1 · direct application"}
+    pause: 8
+    enonce:
+      fr: "Une urne contient 2 boules rouges et 3 bleues. On tire 2 boules à la fois.\nX = nombre de boules rouges tirées. Donne la loi de X."
+      en: "An urn holds 2 red and 3 blue balls. Two balls are drawn at once.\nX = number of red balls drawn. Give the distribution of X."
+    taille: 52
+    lignes:
+      - {tex: '\binom{5}{2}=10\qquad P(X=0)=\dfrac{\binom{3}{2}}{10}=\dfrac{3}{10}', a: [1, 0.5]}
+    resultat: {tex: 'P(X=1)=\dfrac{2\times 3}{10}=\dfrac{6}{10}\qquad P(X=2)=\dfrac{1}{10}'}
+    voix:
+      fr: ["À toi ! Une urne contient deux boules rouges et trois bleues, et on tire deux boules à la fois. X est le nombre de boules rouges tirées. Donne la loi de X. Mets la vidéo sur pause.",
+           "Comme dans la vidéo deux, deux parmi cinq donne dix tirages équiprobables. Pour X égale zéro, deux bleues, deux parmi trois, soit trois cas, probabilité trois dixièmes.",
+           "Pour X égale un, une rouge parmi deux et une bleue parmi trois, deux fois trois, six cas, six dixièmes. Pour X égale deux, les deux rouges, un seul cas, un dixième. Contrôle, trois plus six plus un font dix dixièmes."]
+      en: ["Your turn! An urn holds two red balls and three blue ones, and two balls are drawn at once. X is the number of red balls drawn. Give the distribution of X. Pause the video.",
+           "As in video two, five choose two gives ten equally likely draws. For X equals zero, two blue balls, three choose two, that is three cases, probability three tenths.",
+           "For X equals one, one red out of two and one blue out of three, two times three, six cases, six tenths. For X equals two, both red balls, a single case, one tenth. Check, three plus six plus one make ten tenths."]
+
+  - type: exercice
+    sous_titre: {fr: "exercice 1.2 · type examen", en: "exercise 1.2 · exam style"}
+    pause: 8
+    enonce:
+      fr: "X prend les valeurs 0, 1, 2, 3 avec les probabilités 0,1 ; 0,3 ; a ; 0,2.\n(a) Trouve a. (b) P(X au moins 2) ? (c) P(X = 1 | X au moins 1) ?"
+      en: "X takes the values 0, 1, 2, 3 with probabilities 0.1; 0.3; a; 0.2.\n(a) Find a. (b) P(X at least 2)? (c) P(X = 1 | X at least 1)?"
+    taille: 54
+    lignes:
+      - {tex: {fr: '(a)\ a=1-0{,}1-0{,}3-0{,}2=0{,}4\qquad (b)\ 0{,}4+0{,}2=0{,}6', en: '(a)\ a=1-0.1-0.3-0.2=0.4\qquad (b)\ 0.4+0.2=0.6'}, a: [1, 0.5]}
+    resultat: {tex: {fr: '(c)\ \dfrac{P(X=1)}{P(X\geq 1)}=\dfrac{0{,}3}{0{,}9}=\dfrac{1}{3}', en: '(c)\ \dfrac{P(X=1)}{P(X\geq 1)}=\dfrac{0.3}{0.9}=\dfrac{1}{3}'}}
+    voix:
+      fr: ["Exercice de type examen. X prend les valeurs zéro, un, deux et trois avec les probabilités zéro virgule un, zéro virgule trois, a, et zéro virgule deux. Trouve a, puis la probabilité que X soit au moins égal à deux, puis la probabilité que X vaille un sachant que X vaut au moins un. Mets la vidéo sur pause.",
+           "Pour la question a, la somme fait un, donc a vaut un moins zéro virgule un moins zéro virgule trois moins zéro virgule deux, soit zéro virgule quatre. Pour la question b, X vaut deux ou trois, zéro virgule quatre plus zéro virgule deux, soit zéro virgule six.",
+           "Pour la question c, la probabilité conditionnelle de la vidéo quatre. L'événement X égale un est inclus dans X au moins un, donc leur intersection est X égale un. Zéro virgule trois divisé par un moins zéro virgule un, soit zéro virgule trois sur zéro virgule neuf, un tiers."]
+      en: ["Exam-style exercise. X takes the values zero, one, two and three with probabilities zero point one, zero point three, a, and zero point two. Find a, then the probability that X is at least two, then the probability that X equals one given that X is at least one. Pause the video.",
+           "For question a, the sum is one, so a equals one minus zero point one minus zero point three minus zero point two, that is zero point four. For question b, X equals two or three, zero point four plus zero point two, that is zero point six.",
+           "For question c, the conditional probability from video four. The event X equals one is contained in X at least one, so their intersection is X equals one. Zero point three divided by one minus zero point one, that is zero point three over zero point nine, one third."]
+
+  # ------------------------------------------------------------------ chapitre 2 · espérance
+  - type: scene
+    titre: {fr: "CHAPITRE 2", en: "CHAPTER 2"}
+    sous_titre: {fr: "l'espérance", en: "expected value"}
+    decor: bureau-assurance
+    decor_trace: true
+    ambiance: bureau
+    profondeur: 24
+    objets: [{nom: carnet-comptes, x: 1000, y: 640, hauteur: 240, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: john-presente, x: 330, hauteur: 560}]
+    bulles: [{texte: {fr: "Combien en moyenne, sur des milliers de contrats ?", en: "How much on average, over thousands of policies?"}, x: 1330, y: 250, largeur: 500, a: [1, 0.2]}]
+    voix:
+      fr: ["Chapitre deux. À la fin de ce chapitre, tu sauras calculer et interpréter une espérance. Chez Actu-Basics Assurance, John ne sait pas ce que coûtera un contrat précis cette année. Mais sur des milliers de contrats, la moyenne devient prévisible.",
+           "Cette moyenne prévue par la loi s'appelle l'espérance. C'est le premier outil de tout actuaire."]
+      en: ["Chapter two. By the end of this chapter, you will be able to compute and interpret an expected value. At Actu-Basics Insurance, John does not know what one particular policy will cost this year. But over thousands of policies, the average becomes predictable.",
+           "This average predicted by the distribution is called the expected value. It is the first tool of every actuary."]
+
+  - type: definition
+    style: tableau
+    perso_parle: false
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "espérance", en: "expected value"}
+    hypotheses:
+      fr: "L'espérance de la variable aléatoire discrète X, de loi pi = P(X = xi), est le nombre :"
+      en: "The expected value of the discrete random variable X, with distribution pi = P(X = xi), is the number:"
+    formule: 'E(X)=x_1p_1+x_2p_2+\cdots+x_np_n=\sum_{i=1}^{n}x_i\,p_i'
+    lecture: {fr: "La moyenne des valeurs, pondérée par leurs probabilités", en: "The average of the values, weighted by their probabilities"}
+    voix:
+      fr: ["Définition. L'espérance de la variable aléatoire discrète X est la somme des produits, chaque valeur x i multipliée par sa probabilité p i.",
+           "En clair, c'est la moyenne des valeurs de X, pondérée par leurs probabilités. Si on répète l'expérience un très grand nombre de fois, la moyenne des résultats se rapproche de l'espérance, comme la fréquence se rapprochait de la probabilité dans la vidéo un."]
+      en: ["Definition. The expected value of the discrete random variable X is the sum of the products, each value x i multiplied by its probability p i.",
+           "Put simply, it is the average of the values of X, weighted by their probabilities. If we repeat the experiment a very large number of times, the average of the results gets close to the expected value, just as the frequency got close to the probability in video one."]
+
+  - type: vecto
+    titre: {fr: "EXEMPLE 2.1", en: "EXAMPLE 2.1"}
+    sous_titre: {fr: "le point d'équilibre", en: "the balance point"}
+    animation: loi_discrete
+    donnees:
+      valeurs: [0, 1, 2, 3]
+      probas: ["1/8", "3/8", "3/8", "1/8"]
+    etapes: [[0, 0.3], [1, 0.0], [1, 0.8], [2, 0.3]]
+    perso: marvette-montre
+    bulle: {fr: "1,5 pile en moyenne !", en: "1.5 heads on average!"}
+    a_bulle: [2, 0.9]
+    voix:
+      fr: ["Exemple résolu. Voici la loi du nombre de piles en trois lancers, et son diagramme en bâtons. Chaque bâton a pour hauteur la probabilité de la valeur.",
+           "On multiplie chaque valeur par sa probabilité. Zéro fois un huitième, plus un fois trois huitièmes, plus deux fois trois huitièmes, plus trois fois un huitième.",
+           "Cela fait douze huitièmes, soit un virgule cinq. Et voici l'intuition. Si les bâtons étaient des poids posés sur une règle, la règle tiendrait en équilibre exactement sur un virgule cinq. L'espérance est le point d'équilibre de la loi."]
+      en: ["Worked example. Here is the distribution of the number of heads in three tosses, and its bar chart. Each bar has the probability of its value as its height.",
+           "We multiply each value by its probability. Zero times one eighth, plus one times three eighths, plus two times three eighths, plus three times one eighth.",
+           "That makes twelve eighths, that is one point five. And here is the intuition. If the bars were weights placed on a ruler, the ruler would balance exactly at one point five. The expected value is the balance point of the distribution."]
+
+  - type: vecto
+    titre: {fr: "EXEMPLE 2.2", en: "EXAMPLE 2.2"}
+    sous_titre: {fr: "faut-il jouer ?", en: "should you play?"}
+    animation: loi_discrete
+    donnees:
+      valeurs: [-2, 0, 5]
+      probas: ["1/2", "1/3", "1/6"]
+      nom: G
+    etapes: [[0, 0.3], [0, 0.9], [1, 0.0], [1, 0.8]]
+    perso: lina-determinee
+    bulle: {fr: "Je perds 1/6 de franc par partie !", en: "I lose 1/6 per game!"}
+    a_bulle: [1, 1.0]
+    voix:
+      fr: ["Exemple résolu. Revenons au jeu du forain et à la loi du gain G, que nous avons établie au chapitre un.",
+           "L'espérance vaut moins deux fois un demi, plus zéro fois un tiers, plus cinq fois un sixième. Moins un, plus zéro, plus cinq sixièmes, soit moins un sixième, environ moins zéro virgule dix-sept franc. Le point d'équilibre est à gauche de zéro. En moyenne, Lina perd un sixième de franc par partie. Le jeu est défavorable au joueur, et favorable au forain."]
+      en: ["Worked example. Back to the stall holder's game and the distribution of the winnings G, which we built in chapter one.",
+           "The expected value is minus two times one half, plus zero times one third, plus five times one sixth. Minus one, plus zero, plus five sixths, that is minus one sixth, about minus zero point one seven. The balance point is to the left of zero. On average, Lina loses one sixth per game. The game is unfavourable to the player, and favourable to the stall holder."]
+
+  - type: erreur
+    titre: {fr: "ERREUR FRÉQUENTE", en: "COMMON MISTAKE"}
+    bulle: {fr: "1,5 pile : impossible, donc faux ?", en: "1.5 heads: impossible, so wrong?"}
+    faux: {fr: 'E(X)\ \text{doit être une valeur possible de } X', en: 'E(X)\ \text{must be a possible value of } X'}
+    explication: {fr: 'E(X)=1{,}5\ \text{alors que } X\in\{0,1,2,3\}', en: 'E(X)=1.5\ \text{while } X\in\{0,1,2,3\}'}
+    cartouche: {fr: "L'espérance est une moyenne sur un grand nombre d'essais, pas un résultat attendu à chaque essai.", en: "The expected value is an average over many trials, not a result expected on each trial."}
+    correction: {fr: '\text{sur 1 000 essais : environ 1 500 piles}', en: '\text{over 1,000 trials: about 1,500 heads}'}
+    voix:
+      fr: ["Erreur fréquente, croire que l'espérance doit être une valeur possible. On n'obtient jamais un virgule cinq pile en trois lancers, et pourtant l'espérance vaut un virgule cinq.",
+           "L'espérance n'est pas le résultat que l'on attend à chaque essai. C'est une moyenne sur un grand nombre d'essais. Sur mille séries de trois lancers, on obtient environ mille cinq cents piles au total."]
+      en: ["A common mistake is believing that the expected value must be a possible value. You never get one point five heads in three tosses, and yet the expected value is one point five.",
+           "The expected value is not the result you expect on each trial. It is an average over a large number of trials. Over a thousand series of three tosses, you get about one thousand five hundred heads in total."]
+
+  - type: definition
+    style: tableau
+    perso_parle: false
+    titre: {fr: "PROPRIÉTÉ", en: "PROPERTY"}
+    sous_titre: {fr: "linéarité de l'espérance", en: "linearity of expectation"}
+    hypotheses:
+      fr: "Pour tous réels a et b, la variable aX + b prend les valeurs a xi + b avec les mêmes probabilités pi, et :"
+      en: "For all real numbers a and b, the variable aX + b takes the values a xi + b with the same probabilities pi, and:"
+    formule: 'E(aX+b)=a\,E(X)+b'
+    lecture: {fr: "Changer d'unité ou ajouter des frais : on fait pareil sur l'espérance", en: "Change units or add fees: do the same to the expected value"}
+    voix:
+      fr: ["Propriété, la linéarité. Pour tous réels a et b, la variable a X plus b prend les valeurs a x i plus b, avec les mêmes probabilités. Son espérance vaut a fois l'espérance de X, plus b.",
+           "En clair, si tu multiplies tous les montants par a et que tu ajoutes b, par exemple des frais fixes, l'espérance subit exactement la même transformation. Démontrons-le."]
+      en: ["Property, linearity. For all real numbers a and b, the variable a X plus b takes the values a x i plus b, with the same probabilities. Its expected value equals a times the expected value of X, plus b.",
+           "Put simply, if you multiply every amount by a and add b, for example fixed fees, the expected value goes through exactly the same transformation. Let us prove it."]
+
+  - type: calcul
+    titre: {fr: "DÉMONSTRATION", en: "PROOF"}
+    sous_titre: {fr: "linéarité", en: "linearity"}
+    taille: 56
+    lignes:
+      - {tex: 'E(aX+b)=\sum_{i=1}^{n}(a\,x_i+b)\,p_i', a: [0, 0.6]}
+      - {largeur: 1000, tex: '=a\sum_{i=1}^{n}x_i\,p_i+b\sum_{i=1}^{n}p_i', a: [1, 0.3]}
+    resultat: {tex: 'E(aX+b)=a\,E(X)+b\times 1', a: [2, 0.2]}
+    voix:
+      fr: ["Démonstration. Par définition, l'espérance de a X plus b est la somme des valeurs a x i plus b, chacune multipliée par p i.",
+           "On développe et on sépare la somme en deux. D'un côté, a fois la somme des x i p i. De l'autre, b fois la somme des p i.",
+           "La première somme est l'espérance de X. La seconde vaut un, car c'est la somme des probabilités de la loi. On obtient bien a fois l'espérance de X, plus b."]
+      en: ["Proof. By definition, the expected value of a X plus b is the sum of the values a x i plus b, each multiplied by p i.",
+           "We expand and split the sum in two. On one side, a times the sum of the x i p i. On the other, b times the sum of the p i.",
+           "The first sum is the expected value of X. The second equals one, because it is the sum of the probabilities of the distribution. We do get a times the expected value of X, plus b."]
+
+  - type: exercice
+    sous_titre: {fr: "exercice 2.1 · application", en: "exercise 2.1 · direct application"}
+    pause: 6
+    enonce:
+      fr: "On lance un dé équilibré. X est le résultat obtenu.\nCalcule E(X), puis E(10X - 5)."
+      en: "A fair die is rolled. X is the result.\nCompute E(X), then E(10X - 5)."
+    taille: 58
+    lignes:
+      - {tex: {fr: 'E(X)=\dfrac{1+2+3+4+5+6}{6}=\dfrac{21}{6}=3{,}5', en: 'E(X)=\dfrac{1+2+3+4+5+6}{6}=\dfrac{21}{6}=3.5'}, a: [1, 0.4]}
+    resultat: {tex: {fr: 'E(10X-5)=10\times 3{,}5-5=30', en: 'E(10X-5)=10\times 3.5-5=30'}}
+    voix:
+      fr: ["À toi ! On lance un dé équilibré, et X est le résultat obtenu. Calcule l'espérance de X, puis l'espérance de dix X moins cinq. Mets la vidéo sur pause.",
+           "Chaque face a pour probabilité un sixième. L'espérance vaut un plus deux plus trois plus quatre plus cinq plus six, le tout divisé par six. Vingt et un sixièmes, soit trois virgule cinq.",
+           "Par linéarité, l'espérance de dix X moins cinq vaut dix fois trois virgule cinq, moins cinq, soit trente. Inutile de refaire la loi de dix X moins cinq."]
+      en: ["Your turn! A fair die is rolled, and X is the result. Compute the expected value of X, then the expected value of ten X minus five. Pause the video.",
+           "Each face has probability one sixth. The expected value is one plus two plus three plus four plus five plus six, all divided by six. Twenty-one sixths, that is three point five.",
+           "By linearity, the expected value of ten X minus five equals ten times three point five, minus five, that is thirty. No need to rebuild the distribution of ten X minus five."]
+
+  - type: exercice
+    sous_titre: {fr: "exercice 2.2 · type examen", en: "exercise 2.2 · exam style"}
+    pause: 8
+    enonce:
+      fr: "Nombre de sinistres N d'un client : P(N=0) = 0,7 ; P(N=1) = 0,2 ; P(N=2) = 0,1.\nChaque sinistre coûte 500 F, plus 100 F de frais fixes : C = 500N + 100. (a) E(N) ? (b) E(C) ?"
+      en: "Number of claims N of a client: P(N=0) = 0.7; P(N=1) = 0.2; P(N=2) = 0.1.\nEach claim costs 500, plus 100 of fixed fees: C = 500N + 100. (a) E(N)? (b) E(C)?"
+    taille: 56
+    lignes:
+      - {tex: {fr: '(a)\ E(N)=0\times 0{,}7+1\times 0{,}2+2\times 0{,}1=0{,}4', en: '(a)\ E(N)=0\times 0.7+1\times 0.2+2\times 0.1=0.4'}, a: [1, 0.5]}
+    resultat: {tex: {fr: '(b)\ E(C)=500\times 0{,}4+100=300', en: '(b)\ E(C)=500\times 0.4+100=300'}}
+    voix:
+      fr: ["Exercice de type examen. Le nombre de sinistres N d'un client vaut zéro avec une probabilité de zéro virgule sept, un avec zéro virgule deux, et deux avec zéro virgule un. Chaque sinistre coûte cinq cents francs, et l'assureur paie en plus cent francs de frais fixes. Le coût total est C égale cinq cents N plus cent. Calcule l'espérance de N, puis celle de C. Mets la vidéo sur pause.",
+           "Pour la question a, zéro fois zéro virgule sept, plus un fois zéro virgule deux, plus deux fois zéro virgule un. Zéro plus zéro virgule deux plus zéro virgule deux, soit zéro virgule quatre sinistre par client en moyenne.",
+           "Pour la question b, par linéarité, cinq cents fois zéro virgule quatre, plus cent. Deux cents plus cent, soit trois cents francs par client en moyenne."]
+      en: ["Exam-style exercise. The number of claims N of a client equals zero with probability zero point seven, one with zero point two, and two with zero point one. Each claim costs five hundred, and the insurer also pays one hundred of fixed fees. The total cost is C equals five hundred N plus one hundred. Compute the expected value of N, then that of C. Pause the video.",
+           "For question a, zero times zero point seven, plus one times zero point two, plus two times zero point one. Zero plus zero point two plus zero point two, that is zero point four claims per client on average.",
+           "For question b, by linearity, five hundred times zero point four, plus one hundred. Two hundred plus one hundred, that is three hundred per client on average."]
+
+  - type: qcm
+    sous_titre: {fr: "exercice 2.3 · type examen P", en: "exercise 2.3 · Exam P style"}
+    pause: 8
+    enonce:
+      fr: "X prend les valeurs 1, 2 et 3, avec P(X = x) proportionnelle à x.\nQuelle est l'espérance de X ?"
+      en: "X takes the values 1, 2 and 3, with P(X = x) proportional to x.\nWhat is the expected value of X?"
+    choix:
+      - {fr: "2", en: "2"}
+      - {fr: "7/3, environ 2,33", en: "7/3, about 2.33"}
+      - {fr: "14", en: "14"}
+      - {fr: "1/3", en: "1/3"}
+    bonne: 1
+    barrer: [{choix: 0, a: [1, 0.25]}, {choix: 2, a: [1, 0.6]}, {choix: 3, a: [1, 0.85]}]
+    a_bonne: [2, 0.3]
+    voix:
+      fr: ["Exercice de type examen P. X prend les valeurs un, deux et trois, et la probabilité de chaque valeur est proportionnelle à cette valeur. Quelle est l'espérance de X ? Mets la vidéo sur pause.",
+           "Deux serait la réponse si les trois valeurs étaient équiprobables, ce n'est pas le cas. Quatorze oublie de diviser par six. Et un tiers n'est qu'une des probabilités.",
+           "La bonne réponse est B. Les probabilités valent c, deux c et trois c, et leur somme six c vaut un, donc c vaut un sixième. L'espérance vaut un fois un sixième, plus deux fois deux sixièmes, plus trois fois trois sixièmes. Quatorze sixièmes, soit sept tiers, environ deux virgule trente-trois."]
+      en: ["Exam P style exercise. X takes the values one, two and three, and the probability of each value is proportional to that value. What is the expected value of X? Pause the video.",
+           "Two would be the answer if the three values were equally likely, which is not the case. Fourteen forgets to divide by six. And one third is only one of the probabilities.",
+           "The right answer is B. The probabilities are c, two c and three c, and their sum six c equals one, so c equals one sixth. The expected value is one times one sixth, plus two times two sixths, plus three times three sixths. Fourteen sixths, that is seven thirds, about two point three three."]
+
+  # ------------------------------------------------------------------ synthèse (question d'ouverture)
+  - type: exercice
+    sous_titre: {fr: "synthèse · type examen", en: "review · exam style"}
+    pause: 8
+    enonce:
+      fr: "Sinistre annuel X d'un contrat : 0 F (0,90) ; 1 000 F (0,08) ; 5 000 F (0,02).\n(a) Loi correcte ? (b) Prime pure E(X) ? (c) Avec 30 F de frais par contrat, E(X + 30) ?"
+      en: "Annual claim X of a policy: 0 (0.90); 1,000 (0.08); 5,000 (0.02).\n(a) Valid distribution? (b) Pure premium E(X)? (c) With 30 of fees per policy, E(X + 30)?"
+    taille: 54
+    lignes:
+      - {tex: {fr: '(a)\ 0{,}90+0{,}08+0{,}02=1\qquad (b)\ 0+1\,000\times 0{,}08+5\,000\times 0{,}02=180', en: '(a)\ 0.90+0.08+0.02=1\qquad (b)\ 0+1{,}000\times 0.08+5{,}000\times 0.02=180'}, a: [1, 0.5]}
+    resultat: {tex: '(c)\ E(X+30)=180+30=210'}
+    voix:
+      fr: ["Exercice de synthèse, c'est la question du début. Le sinistre annuel X d'un contrat vaut zéro franc avec une probabilité de zéro virgule quatre-vingt-dix, mille francs avec zéro virgule zéro huit, et cinq mille francs avec zéro virgule zéro deux. Vérifie que la loi est correcte, calcule la prime pure, c'est-à-dire l'espérance de X, puis l'espérance du coût total si l'assureur paie aussi trente francs de frais par contrat. Mets la vidéo sur pause.",
+           "Pour la question a, zéro virgule quatre-vingt-dix plus zéro virgule zéro huit plus zéro virgule zéro deux font un, la loi est correcte. Pour la question b, zéro, plus mille fois zéro virgule zéro huit, soit quatre-vingts, plus cinq mille fois zéro virgule zéro deux, soit cent. La prime pure vaut cent quatre-vingts francs.",
+           "Pour la question c, par linéarité, cent quatre-vingts plus trente, soit deux cent dix francs. En dessous de deux cent dix francs par contrat, l'assureur perd de l'argent en moyenne."]
+      en: ["Review exercise, this is the question from the start. The annual claim X of a policy is zero with probability zero point nine zero, one thousand with zero point zero eight, and five thousand with zero point zero two. Check that the distribution is valid, compute the pure premium, that is the expected value of X, then the expected total cost if the insurer also pays thirty of fees per policy. Pause the video.",
+           "For question a, zero point nine zero plus zero point zero eight plus zero point zero two make one, the distribution is valid. For question b, zero, plus one thousand times zero point zero eight, that is eighty, plus five thousand times zero point zero two, that is one hundred. The pure premium is one hundred and eighty.",
+           "For question c, by linearity, one hundred and eighty plus thirty, that is two hundred and ten. Below two hundred and ten per policy, the insurer loses money on average."]
+
+  # ------------------------------------------------------------------ clôture
+  - type: scene
+    titre: {fr: "RÉSUMÉ", en: "SUMMARY"}
+    x_liste: 640
+    liste:
+      - {texte: {fr: "Variable aléatoire : une issue entre, un nombre sort", en: "Random variable: an outcome goes in, a number comes out"}, a: [0, 0.3]}
+      - {texte: {fr: "Loi : tableau des P(X = xi), de somme 1", en: "Distribution: table of P(X = xi), adding up to 1"}, a: [0, 0.9]}
+      - {texte: {fr: "Espérance : somme des xi × pi, point d'équilibre", en: "Expected value: sum of xi × pi, balance point"}, a: [1, 0.2]}
+      - {texte: {fr: "E(aX + b) = aE(X) + b", en: "E(aX + b) = aE(X) + b"}, a: [2, 0.1]}
+    persos: [{nom: marvette-joie, x: 330, hauteur: 540}]
+    voix:
+      fr: ["Résumons. Une variable aléatoire associe un nombre à chaque issue. Sa loi donne la probabilité de chaque valeur, et la somme de ces probabilités vaut toujours un.",
+           "L'espérance est la somme des valeurs multipliées par leurs probabilités. C'est la moyenne sur un grand nombre d'essais, et le point d'équilibre du diagramme en bâtons.",
+           "Enfin, l'espérance est linéaire. L'espérance de a X plus b vaut a fois l'espérance de X, plus b."]
+      en: ["Let us sum up. A random variable assigns a number to each outcome. Its distribution gives the probability of each value, and these probabilities always add up to one.",
+           "The expected value is the sum of the values multiplied by their probabilities. It is the average over many trials, and the balance point of the bar chart.",
+           "Finally, expectation is linear. The expected value of a X plus b equals a times the expected value of X, plus b."]
+
+  - type: retenir
+    bruitages: [{nom: jingle, a: [2, 1.0, 0.4], volume: 2.5}]
+    pause_fin: 3.0
+    formule: 'E(X)=\sum_{i}x_i\,p_i\qquad E(aX+b)=a\,E(X)+b'
+    phrase:
+      fr: "L'espérance, c'est la moyenne du hasard."
+      en: "The expected value is the average of chance."
+    bulle: {fr: "Ta réponse en commentaire !", en: "Your answer in the comments!"}
+    suite: {fr: "Vidéo 7 : Variance d'une variable aléatoire et loi binomiale", en: "Video 7: Variance of a random variable and the binomial distribution"}
+    voix:
+      fr: ["À retenir, l'espérance est la somme des valeurs multipliées par leurs probabilités, et l'espérance de a X plus b vaut a fois l'espérance de X, plus b. L'espérance, c'est la moyenne du hasard.",
+           "Et toi, voici ta question. Tu paies un franc pour lancer deux dés, et tu gagnes dix francs si tu fais un double six. Quelle est l'espérance de ton gain net, et faut-il jouer ? Dis-le en commentaire ! Si cet épisode t'a aidé, clique sur j'aime, partage la vidéo et abonne-toi pour suivre le parcours probabilités.",
+           "Merci d'avoir suivi cet épisode, et bravo d'être allé jusqu'au bout ! Dans la prochaine vidéo, on mesure la dispersion du hasard avec la variance, puis on découvre la loi binomiale. Merci de m'avoir suivi, et à très bientôt !"]
+      en: ["Key takeaway, the expected value is the sum of the values multiplied by their probabilities, and the expected value of a X plus b equals a times the expected value of X, plus b. The expected value is the average of chance.",
+           "Now here is your question. You pay one to roll two dice, and you win ten if you roll a double six. What is the expected value of your net gain, and should you play? Tell us in the comments! If this episode helped you, like the video, share it and subscribe to follow the probability path.",
+           "Thanks for watching this episode, and well done for making it to the end! In the next video, we measure how spread out chance is with the variance, then we discover the binomial distribution. Thank you for watching, and see you very soon!"]
+
+verifier:
+  - {expression: "1/8 + 3/8 + 3/8 + 1/8", attendu: 1, tolerance: 0.0000001, libelle: "Ex. 1.1 : somme de la loi"}
+  - {expression: "3/6 + 2/6 + 1/6", attendu: 1, tolerance: 0.0000001, libelle: "Ex. 1.2 : somme de la loi du gain"}
+  - {expression: "1/4 + 2/4 + 1/4", attendu: 1, tolerance: 0.0000001, libelle: "Erreur : deux pièces"}
+  - {expression: "comb(5, 2)", attendu: 10, libelle: "Exercice 1.1 : tirages"}
+  - {expression: "comb(3, 2) / comb(5, 2)", attendu: 0.3, tolerance: 0.0000001, libelle: "Exercice 1.1 : X = 0"}
+  - {expression: "2 * 3 / comb(5, 2)", attendu: 0.6, tolerance: 0.0000001, libelle: "Exercice 1.1 : X = 1"}
+  - {expression: "1 / comb(5, 2)", attendu: 0.1, tolerance: 0.0000001, libelle: "Exercice 1.1 : X = 2"}
+  - {expression: "1 - 0.1 - 0.3 - 0.2", attendu: 0.4, tolerance: 0.0000001, libelle: "Exercice 1.2 a"}
+  - {expression: "0.4 + 0.2", attendu: 0.6, tolerance: 0.0000001, libelle: "Exercice 1.2 b"}
+  - {expression: "0.3 / 0.9", attendu: 0.3333, tolerance: 0.0005, libelle: "Exercice 1.2 c"}
+  - {expression: "0*1/8 + 1*3/8 + 2*3/8 + 3*1/8", attendu: 1.5, tolerance: 0.0000001, libelle: "Ex. 2.1 : E(X)"}
+  - {expression: "-2*1/2 + 0*1/3 + 5*1/6", attendu: -0.1667, tolerance: 0.0005, libelle: "Ex. 2.2 : E(G)"}
+  - {expression: "21 / 6", attendu: 3.5, tolerance: 0.0000001, libelle: "Exercice 2.1 : E(X)"}
+  - {expression: "10 * 3.5 - 5", attendu: 30, tolerance: 0.0000001, libelle: "Exercice 2.1 : E(10X - 5)"}
+  - {expression: "0*0.7 + 1*0.2 + 2*0.1", attendu: 0.4, tolerance: 0.0000001, libelle: "Exercice 2.2 a"}
+  - {expression: "500 * 0.4 + 100", attendu: 300, tolerance: 0.0000001, libelle: "Exercice 2.2 b"}
+  - {expression: "1*1/6 + 2*2/6 + 3*3/6", attendu: 2.3333, tolerance: 0.0005, libelle: "QCM : 7/3"}
+  - {expression: "0.90 + 0.08 + 0.02", attendu: 1, tolerance: 0.0000001, libelle: "Synthèse a"}
+  - {expression: "1000 * 0.08 + 5000 * 0.02", attendu: 180, tolerance: 0.0000001, libelle: "Synthèse b"}
+  - {expression: "180 + 30", attendu: 210, libelle: "Synthèse c"}
+  - {expression: "10 * 1/36 - 1", attendu: -0.7222, tolerance: 0.0005, libelle: "Question au public : gain net"}

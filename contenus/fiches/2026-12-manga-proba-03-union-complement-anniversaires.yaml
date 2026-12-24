@@ -1,0 +1,638 @@
+# Parcours probabilités, vidéo 3 (DEC-082, DEC-084) : « Formule de l'union, règle du complément et paradoxe des
+# anniversaires ». Écrite le 24/12/2026 par le fil « Produire la suite du Parcours probabilités », réservée sur
+# l'issue #88. Validée d'office une fois bien produite (DEC-101).
+# Compétences : S4.05 (calculs : formule de l'union pour deux, puis trois événements) et S4.06 (règle du complément,
+# « au moins un », paradoxe des anniversaires). Prérequis : vidéos 1 et 2 (contraire, équiprobabilité, listes n^k,
+# arrangements, combinaisons).
+# Format étudiant : 3 chapitres, définitions formelles puis explication simple, démonstrations, exemples résolus,
+# erreurs fréquentes, exercices gradués jusqu'au type examen, synthèse = accroche (DEC-067), résumé, question au
+# public, appel à l'action au tutoiement, salutations et « À suivre » (DEC-057).
+# Actu-Basics Assurance / Insurance : entreprise fictive, annoncée comme telle.
+# Images : toutes déjà dans la banque (DEC-055) : décors rue-ecole (et son plan animé), bibliotheque, bureau-assurance,
+# terrain-foot, salle-de-classe ; objets cartes, contrat, gobelet-des, calculatrice. Sons : rue-matin, bureau, stade,
+# salle-de-classe, des.
+# Animations vectorielles nouvelles : venn (formule de l'union), anniversaires (courbe de la probabilité).
+id: 2026-12-manga-proba-03-union-complement-anniversaires
+type_fiche: manga
+langues: [fr, en]
+competence:
+  fr: "Calculer la probabilité d'une réunion avec la formule de l'union (deux et trois événements), calculer « au moins un » par la règle du complément, et résoudre le paradoxe des anniversaires"
+  en: "Compute the probability of a union with the addition rule (two and three events), compute \"at least one\" with the complement rule, and solve the birthday problem"
+validation:
+  statut: brouillon
+
+editions:
+  fr:
+    titre: "Formule de l'union, règle du complément et paradoxe des anniversaires | Parcours probabilités 3"
+    miniature: "23 ÉLÈVES : 50 %"
+    description: >-
+      Troisième épisode du Parcours probabilités, du niveau bac jusqu'aux examens d'actuariat. Dans une classe de 23
+      élèves, il y a plus d'une chance sur deux que deux élèves fêtent leur anniversaire le même jour. Pour le
+      comprendre, tu apprends la formule de l'union, démontrée avec des disques qui se chevauchent, puis sa version à
+      trois événements, très demandée à l'examen P ; la règle du complément pour calculer « au moins un », avec le
+      pari du chevalier de Méré ; enfin le paradoxe des anniversaires, calculé pas à pas et tracé en courbe. Exemples
+      chez Actu-Basics Assurance, une entreprise fictive. Définitions formelles, démonstrations, animations, erreurs
+      fréquentes et exercices corrigés jusqu'au type examen. J'ai construit ce cours pour qu'un élève de terminale
+      puisse aller, marche après marche, jusqu'à l'examen P des actuaires.
+    hashtags: ["#probabilites", "#anniversaires", "#paradoxe", "#bac", "#actuariat"]
+  en:
+    titre: "The addition rule, the complement rule and the birthday problem | Probability path 3"
+    miniature: "23 PEOPLE: 50%"
+    description: >-
+      Third episode of the Probability path, from high school to actuarial exams. In a class of 23 students, there is
+      more than a one in two chance that two students share a birthday. To understand why, you learn the addition rule
+      for a union, proven with overlapping discs, then its three-event version, a favourite of Exam P; the complement
+      rule to compute "at least one", with the Chevalier de Méré's bet; and finally the birthday problem, computed step
+      by step and drawn as a curve. Examples at Actu-Basics Insurance, a fictional company. Formal definitions, proofs,
+      animations, common mistakes and solved exercises up to exam level. I built this course so that a high school
+      student can climb, step by step, all the way to the actuarial Exam P.
+    hashtags: ["#probability", "#birthdayproblem", "#SOAExamP", "#math", "#actuarial"]
+
+pages:
+  # ------------------------------------------------------------------ ouverture
+  - type: scene
+    decor: rue-ecole
+    decor_video: rue-ecole-matin
+    ambiance: rue-matin
+    bruitages: [{nom: jingle, a: [-1, 0.0], volume: 2.5}]
+    pause_debut: 3.0
+    opacite_decor: 0.65
+    profondeur: 30
+    persos: [{nom: cubo-clin, x: 330, hauteur: 460}, {nom: lina-salue, x: 1600, hauteur: 560, a: [1, 0.0]}]
+    bulles:
+      - {texte: {fr: "Même anniversaire ? Impossible !", en: "Same birthday? No way!"}, x: 700, y: 230, largeur: 420, a: [1, 0.5], queue: [0.2, 1.2]}
+    cartouche: {texte: {fr: "Classe de 23 élèves : P(au moins deux fêtent leur anniversaire le même jour) = ?", en: "Class of 23 students: P(at least two share a birthday) = ?"}, a: [3, 0.3]}
+    voix:
+      fr: ["Bonjour et bienvenue dans le Parcours probabilités d'Actu-Basics ! Voici la troisième vidéo du parcours, avec l'un des résultats les plus surprenants des probabilités.",
+           "Devant le lycée, Cubo fait un pari avec Lina. Dans sa classe de vingt-trois élèves, il est sûr qu'aucun ne fête son anniversaire le même jour qu'un autre. Après tout, il y a trois cent soixante-cinq jours dans l'année.",
+           "Lina sourit. Elle sait que Cubo a de grandes chances de perdre. Pour comprendre pourquoi, il nous faut deux outils, la formule de l'union et la règle du complément.",
+           "À la fin de cette vidéo, tu sauras résoudre cette question d'examen. Dans une classe de vingt-trois élèves, quelle est la probabilité qu'au moins deux élèves fêtent leur anniversaire le même jour ?"]
+      en: ["Hello and welcome to the Actu-Basics Probability path! This is the third video of the path, with one of the most surprising results in probability.",
+           "Outside school, Cubo makes a bet with Lina. In his class of twenty-three students, he is sure that no two share a birthday. After all, there are three hundred and sixty-five days in a year.",
+           "Lina smiles. She knows that Cubo is quite likely to lose. To understand why, we need two tools, the addition rule and the complement rule.",
+           "By the end of this video, you will solve this exam question. In a class of twenty-three students, what is the probability that at least two students share a birthday?"]
+
+  - type: scene
+    decor: salle-de-classe
+    opacite_decor: 0.35
+    persos: [{nom: cubo-face, x: 960, hauteur: 520}]
+    bulles: [{texte: {fr: "Prérequis : les vidéos 1 et 2 du parcours !", en: "Prerequisite: videos 1 and 2 of the path!"}, x: 960, y: 230, largeur: 680, a: [0, 0.2]}]
+    voix:
+      fr: ["Pour suivre cet épisode, tu as besoin des vidéos un et deux du Parcours probabilités. Le contraire d'un événement, les issues équiprobables, et le dénombrement, en particulier les listes et les arrangements."]
+      en: ["To follow this episode, you need videos one and two of the Probability path. The complement of an event, equally likely outcomes, and counting, in particular lists and arrangements."]
+
+  - type: scene
+    titre: {fr: "AU PROGRAMME", en: "WHAT YOU WILL LEARN"}
+    x_liste: 880
+    liste:
+      - {texte: {fr: "La formule de l'union", en: "The addition rule for a union"}, a: [1, 0.0]}
+      - {texte: {fr: "La règle du complément : « au moins un »", en: "The complement rule: \"at least one\""}, a: [2, 0.0]}
+      - {texte: {fr: "Le paradoxe des anniversaires", en: "The birthday problem"}, a: [3, 0.0]}
+    persos: [{nom: cubo-tableau, x: 370, hauteur: 340}]
+    voix:
+      fr: ["Voici les trois chapitres de cet épisode.",
+           "Un, la formule de l'union, pour calculer la probabilité de A ou B.",
+           "Deux, la règle du complément, pour calculer la probabilité d'au moins un succès.",
+           "Trois, le paradoxe des anniversaires, qui combine tout ce que nous avons appris."]
+      en: ["Here are the three chapters of this episode.",
+           "One, the addition rule, to compute the probability of A or B.",
+           "Two, the complement rule, to compute the probability of at least one success.",
+           "Three, the birthday problem, which combines everything we have learned."]
+
+  # ------------------------------------------------------------------ chapitre 1 · formule de l'union
+  - type: scene
+    titre: {fr: "CHAPITRE 1", en: "CHAPTER 1"}
+    sous_titre: {fr: "la formule de l'union", en: "the addition rule"}
+    decor: bibliotheque
+    decor_trace: true
+    profondeur: 24
+    objets: [{nom: cartes, x: 1000, y: 600, hauteur: 260, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: marvette-presente, x: 330, hauteur: 560}]
+    bulles: [{texte: {fr: "Un cœur ou une figure ?", en: "A heart or a face card?"}, x: 1330, y: 260, largeur: 420, a: [1, 0.2]}]
+    voix:
+      fr: ["Chapitre un. À la fin de ce chapitre, tu sauras calculer la probabilité de A ou B. À la bibliothèque, Marvette mélange un jeu de cinquante-deux cartes, avec treize cœurs et douze figures, les valets, dames et rois.",
+           "Elle tire une carte au hasard. Quelle est la probabilité d'obtenir un cœur ou une figure ? Attention, certaines cartes sont les deux à la fois."]
+      en: ["Chapter one. By the end of this chapter, you will be able to compute the probability of A or B. At the library, Marvette shuffles a deck of fifty-two cards, with thirteen hearts and twelve face cards, the jacks, queens and kings.",
+           "She draws a card at random. What is the probability of getting a heart or a face card? Careful, some cards are both at once."]
+
+  - type: definition
+    style: tableau
+    perso_parle: false
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "formule de l'union", en: "addition rule"}
+    hypotheses:
+      fr: "Pour deux événements quelconques A et B d'un même univers,\nla probabilité de « A ou B » s'obtient ainsi :"
+      en: "For any two events A and B of the same sample space,\nthe probability of \"A or B\" is obtained as follows:"
+    formule: 'P(A\cup B)=P(A)+P(B)-P(A\cap B)'
+    lecture: {fr: "On retire l'intersection, comptée deux fois", en: "We subtract the intersection, counted twice"}
+    voix:
+      fr: ["Définition. Pour deux événements quelconques A et B d'un même univers, la probabilité de A union B vaut la probabilité de A, plus la probabilité de B, moins la probabilité de A inter B.",
+           "En clair, quand on additionne A et B, les issues qui sont à la fois dans A et dans B sont comptées deux fois. On les retire donc une fois. Si A et B sont incompatibles, l'intersection est vide, et on retrouve la simple somme de la vidéo un."]
+      en: ["Definition. For any two events A and B of the same sample space, the probability of A union B equals the probability of A, plus the probability of B, minus the probability of A intersection B.",
+           "Put simply, when we add A and B, the outcomes that are in both A and B are counted twice. So we remove them once. If A and B are disjoint, the intersection is empty, and we get back the simple sum from video one."]
+
+  - type: vecto
+    titre: {fr: "EXEMPLE 1.1", en: "EXAMPLE 1.1"}
+    sous_titre: {fr: "cœur ou figure", en: "heart or face card"}
+    animation: venn
+    donnees:
+      A: 13
+      B: 12
+      inter: 3
+      prefixe: card
+      nom_A: {fr: "A : cœur", en: "A: heart"}
+      nom_B: {fr: "B : figure", en: "B: face card"}
+    etapes: [[0, 0.0], [1, 0.0], [2, 0.0], [3, 0.0]]
+    perso: cubo-montre
+    bulle: {fr: "P = 22/52 = 11/26, environ 0,42", en: "P = 22/52 = 11/26, about 0.42"}
+    a_bulle: [3, 0.6]
+    voix:
+      fr: ["Exemple résolu. L'univers contient les cinquante-deux cartes, toutes équiprobables. A, obtenir un cœur, contient treize cartes.",
+           "B, obtenir une figure, contient douze cartes, trois figures dans chacune des quatre couleurs.",
+           "Les cœurs qui sont aussi des figures sont le valet, la dame et le roi de cœur, soit trois cartes. Si on additionne treize et douze, ces trois cartes sont comptées deux fois.",
+           "On les retire une fois. Treize plus douze moins trois, vingt-deux cartes. La probabilité vaut vingt-deux sur cinquante-deux, soit onze vingt-sixièmes, environ zéro virgule quarante-deux."]
+      en: ["Worked example. The sample space contains the fifty-two cards, all equally likely. A, drawing a heart, contains thirteen cards.",
+           "B, drawing a face card, contains twelve cards, three face cards in each of the four suits.",
+           "The hearts that are also face cards are the jack, queen and king of hearts, three cards. If we add thirteen and twelve, these three cards are counted twice.",
+           "We remove them once. Thirteen plus twelve minus three, twenty-two cards. The probability is twenty-two over fifty-two, that is eleven twenty-sixths, about zero point four two."]
+
+  - type: calcul
+    titre: {fr: "DÉMONSTRATION", en: "PROOF"}
+    sous_titre: {fr: "d'où vient le « moins »", en: "where the \"minus\" comes from"}
+    taille: 58
+    lignes:
+      - {tex: {fr: 'A\cup B=(A\setminus B)\cup B\quad\text{(incompatibles)}', en: 'A\cup B=(A\setminus B)\cup B\quad\text{(disjoint)}'}, a: [0, 0.5]}
+      - {largeur: 820, tex: 'P(A\cup B)=P(A\setminus B)+P(B)', a: [1, 0.2]}
+      - {largeur: 820, tex: {fr: 'P(A)=P(A\setminus B)+P(A\cap B)\ \Rightarrow\ P(A\setminus B)=P(A)-P(A\cap B)', en: 'P(A)=P(A\setminus B)+P(A\cap B)\ \Rightarrow\ P(A\setminus B)=P(A)-P(A\cap B)'}, a: [2, 0.2]}
+    resultat: {tex: 'P(A\cup B)=P(A)+P(B)-P(A\cap B)', a: [3, 0.2]}
+    verification:
+      a: [3, 0.7]
+      bulle: {fr: "Tout vient de la somme pour des incompatibles !", en: "It all comes from the sum for disjoint events!"}
+    voix:
+      fr: ["Démonstration. On découpe A union B en deux morceaux qui n'ont rien en commun. D'un côté, A privé de B, les issues de A qui ne sont pas dans B. De l'autre, B tout entier.",
+           "Ces deux morceaux sont incompatibles, donc leurs probabilités s'additionnent. La probabilité de A union B vaut la probabilité de A privé de B, plus la probabilité de B.",
+           "De même, A se découpe en A privé de B et A inter B, deux morceaux incompatibles. Donc la probabilité de A privé de B vaut la probabilité de A moins celle de A inter B.",
+           "On remplace, et on obtient la formule de l'union. Elle découle donc directement de la règle d'addition pour des événements incompatibles, vue dans la vidéo un."]
+      en: ["Proof. We cut A union B into two pieces that have nothing in common. On one side, A without B, the outcomes of A that are not in B. On the other, the whole of B.",
+           "These two pieces are disjoint, so their probabilities add up. The probability of A union B equals the probability of A without B, plus the probability of B.",
+           "Likewise, A splits into A without B and A intersection B, two disjoint pieces. So the probability of A without B equals the probability of A minus that of A intersection B.",
+           "We substitute, and we get the addition rule. So it follows directly from the addition rule for disjoint events, seen in video one."]
+
+  - type: vecto
+    titre: {fr: "EXEMPLE 1.2", en: "EXAMPLE 1.2"}
+    sous_titre: {fr: "auto et habitation", en: "car and home"}
+    animation: venn
+    donnees:
+      A: 0.60
+      B: 0.45
+      inter: 0.25
+      nom_A: {fr: "A : auto", en: "A: car"}
+      nom_B: {fr: "B : habitation", en: "B: home"}
+    etapes: [[0, 0.3], [1, 0.0], [2, 0.0], [3, 0.0]]
+    perso: john-presente
+    bulle: {fr: "Aucune : 1 − 0,80 = 0,20", en: "Neither: 1 − 0.80 = 0.20"}
+    a_bulle: [3, 0.7]
+    voix:
+      fr: ["Exemple résolu, chez l'entreprise fictive Actu-Basics Assurance. On choisit un client au hasard. Soixante pour cent des clients ont une assurance auto.",
+           "Quarante-cinq pour cent ont une assurance habitation.",
+           "Et vingt-cinq pour cent ont les deux. Dans les disques, il reste donc zéro virgule trente-cinq pour l'auto seule, et zéro virgule vingt pour l'habitation seule.",
+           "La probabilité qu'un client ait au moins une des deux vaut zéro virgule soixante, plus zéro virgule quarante-cinq, moins zéro virgule vingt-cinq, soit zéro virgule quatre-vingts. Par le contraire, vingt pour cent des clients n'ont ni l'une ni l'autre."]
+      en: ["Worked example, at the fictional company Actu-Basics Insurance. We pick a client at random. Sixty percent of clients have car insurance.",
+           "Forty-five percent have home insurance.",
+           "And twenty-five percent have both. In the discs, that leaves zero point three five for car only, and zero point two zero for home only.",
+           "The probability that a client has at least one of the two is zero point six zero, plus zero point four five, minus zero point two five, which is zero point eight zero. By the complement, twenty percent of clients have neither."]
+
+  - type: calcul
+    titre: {fr: "POUR L'EXAMEN", en: "FOR THE EXAM"}
+    sous_titre: {fr: "union de trois événements", en: "union of three events"}
+    taille: 60
+    lignes:
+      - {tex: 'P(A\cup B\cup C)=P(A)+P(B)+P(C)', a: [0, 0.3]}
+      - {largeur: 820, tex: '\qquad\qquad -P(A\cap B)-P(A\cap C)-P(B\cap C)', a: [0, 0.7]}
+    resultat: {tex: '\qquad\qquad +P(A\cap B\cap C)', a: [1, 0.2]}
+    verification:
+      a: [1, 0.8]
+      bulle: {fr: "Ajouter, retirer, rajouter !", en: "Add, subtract, add back!"}
+    voix:
+      fr: ["Pour l'examen, la formule s'étend à trois événements. La probabilité de A union B union C vaut la somme des trois probabilités, moins les trois intersections deux à deux, plus l'intersection des trois.",
+           "Pourquoi rajouter la triple intersection ? Une issue qui est dans A, B et C est comptée trois fois dans la somme, puis retirée trois fois avec les intersections deux à deux. Elle ne serait plus comptée du tout. On la rajoute donc une fois."]
+      en: ["For the exam, the rule extends to three events. The probability of A union B union C equals the sum of the three probabilities, minus the three pairwise intersections, plus the intersection of all three.",
+           "Why add back the triple intersection? An outcome that is in A, B and C is counted three times in the sum, then removed three times with the pairwise intersections. It would no longer be counted at all. So we add it back once."]
+
+  - type: calcul
+    titre: {fr: "EXEMPLE 1.3", en: "EXAMPLE 1.3"}
+    sous_titre: {fr: "trois garanties", en: "three coverages"}
+    taille: 56
+    lignes:
+      - {tex: {fr: '0{,}50+0{,}40+0{,}30=1{,}20', en: '0.50+0.40+0.30=1.20'}, a: [0, 0.8]}
+      - {largeur: 820, tex: {fr: '1{,}20-0{,}20-0{,}15-0{,}10=0{,}75', en: '1.20-0.20-0.15-0.10=0.75'}, a: [1, 0.4]}
+    resultat: {tex: {fr: 'P(A\cup B\cup C)=0{,}75+0{,}05=0{,}80', en: 'P(A\cup B\cup C)=0.75+0.05=0.80'}, a: [2, 0.2]}
+    verification:
+      a: [2, 0.8]
+      bulle: {fr: "Aucune garantie : 1 − 0,80 = 0,20", en: "No coverage: 1 − 0.80 = 0.20"}
+    voix:
+      fr: ["Exemple résolu, de type examen. Chez Actu-Basics Assurance, entreprise fictive, un client a la garantie santé avec une probabilité de zéro virgule cinquante, la garantie vie avec zéro virgule quarante, et la garantie voyage avec zéro virgule trente. Santé et vie, zéro virgule vingt. Santé et voyage, zéro virgule quinze. Vie et voyage, zéro virgule dix. Les trois, zéro virgule zéro cinq. On additionne d'abord les trois, cela fait un virgule vingt.",
+           "On retire les trois intersections deux à deux. Un virgule vingt, moins zéro virgule vingt, moins zéro virgule quinze, moins zéro virgule dix, donne zéro virgule soixante-quinze.",
+           "Enfin on rajoute la triple intersection, zéro virgule zéro cinq. La probabilité d'avoir au moins une garantie vaut zéro virgule quatre-vingts, et donc celle de n'en avoir aucune vaut zéro virgule vingt."]
+      en: ["Worked example, exam style. At Actu-Basics Insurance, a fictional company, a client has health cover with probability zero point five zero, life cover with zero point four zero, and travel cover with zero point three zero. Health and life, zero point two zero. Health and travel, zero point one five. Life and travel, zero point one zero. All three, zero point zero five. We first add the three, which makes one point two zero.",
+           "We subtract the three pairwise intersections. One point two zero, minus zero point two zero, minus zero point one five, minus zero point one zero, gives zero point seven five.",
+           "Finally we add back the triple intersection, zero point zero five. The probability of having at least one cover is zero point eight zero, so the probability of having none is zero point two zero."]
+
+  - type: erreur
+    titre: {fr: "ERREUR FRÉQUENTE", en: "COMMON MISTAKE"}
+    bulle: {fr: "Une probabilité de 1,05 ?", en: "A probability of 1.05?"}
+    faux: {fr: 'P(A\cup B)=0{,}60+0{,}45=1{,}05', en: 'P(A\cup B)=0.60+0.45=1.05'}
+    explication: {fr: '\text{les clients qui ont les deux sont comptés deux fois}', en: '\text{clients with both are counted twice}'}
+    cartouche: {fr: "On additionne directement seulement si A et B sont incompatibles. Sinon, on retire l'intersection.", en: "Add directly only if A and B are disjoint. Otherwise, subtract the intersection."}
+    correction: {fr: '0{,}60+0{,}45-0{,}25=0{,}80', en: '0.60+0.45-0.25=0.80'}
+    voix:
+      fr: ["Erreur fréquente, additionner sans réfléchir. Pour l'auto ou l'habitation, certains écrivent zéro virgule soixante plus zéro virgule quarante-cinq, soit un virgule zéro cinq.",
+           "Une probabilité plus grande que un, c'est impossible, le signal d'alarme doit sonner. Les clients qui ont les deux assurances ont été comptés deux fois. La simple somme ne vaut que pour des événements incompatibles. Ici, on retire zéro virgule vingt-cinq, et on trouve zéro virgule quatre-vingts."]
+      en: ["A common mistake is adding without thinking. For car or home, some people write zero point six zero plus zero point four five, which is one point zero five.",
+           "A probability greater than one is impossible, the alarm bell must ring. The clients with both policies were counted twice. The simple sum only works for disjoint events. Here, we subtract zero point two five, and we get zero point eight zero."]
+
+  - type: exercice
+    sous_titre: {fr: "exercice 1.1 · application", en: "exercise 1.1 · direct application"}
+    pause: 6
+    enonce:
+      fr: "On lance un dé équilibré. A : « pair », B : « multiple de 3 ».\nCalcule P(A ou B) avec la formule de l'union."
+      en: "A fair die is rolled. A: \"even\", B: \"multiple of 3\".\nCompute P(A or B) with the addition rule."
+    taille: 60
+    lignes:
+      - {tex: {fr: 'P(A)=\dfrac{3}{6},\quad P(B)=\dfrac{2}{6},\quad P(A\cap B)=P(\{6\})=\dfrac{1}{6}', en: 'P(A)=\dfrac{3}{6},\quad P(B)=\dfrac{2}{6},\quad P(A\cap B)=P(\{6\})=\dfrac{1}{6}'}, a: [1, 0.4]}
+    resultat: {tex: 'P(A\cup B)=\dfrac{3}{6}+\dfrac{2}{6}-\dfrac{1}{6}=\dfrac{4}{6}=\dfrac{2}{3}'}
+    voix:
+      fr: ["À toi ! On lance un dé équilibré. A est l'événement obtenir un nombre pair, et B l'événement obtenir un multiple de trois. Calcule la probabilité de A ou B avec la formule de l'union. Mets la vidéo sur pause.",
+           "A contient deux, quatre et six, soit trois sixièmes. B contient trois et six, soit deux sixièmes. A inter B contient seulement six, soit un sixième.",
+           "Trois sixièmes plus deux sixièmes moins un sixième, quatre sixièmes, soit deux tiers. On vérifie en comptant, A union B contient deux, trois, quatre et six, quatre issues sur six."]
+      en: ["Your turn! A fair die is rolled. A is the event rolling an even number, and B the event rolling a multiple of three. Compute the probability of A or B with the addition rule. Pause the video.",
+           "A contains two, four and six, that is three sixths. B contains three and six, that is two sixths. A intersection B only contains six, that is one sixth.",
+           "Three sixths plus two sixths minus one sixth, four sixths, that is two thirds. We check by counting, A union B contains two, three, four and six, four outcomes out of six."]
+
+  - type: exercice
+    sous_titre: {fr: "exercice 1.2 · type examen", en: "exercise 1.2 · exam style"}
+    pause: 8
+    enonce:
+      fr: "P(A) = 0,7 ; P(B) = 0,5 ; P(A ou B) = 0,85.\n(a) P(A et B) ? (b) P(A mais pas B) ? (c) P(ni A ni B) ?"
+      en: "P(A) = 0.7; P(B) = 0.5; P(A or B) = 0.85.\n(a) P(A and B)? (b) P(A but not B)? (c) P(neither A nor B)?"
+    taille: 60
+    lignes:
+      - {tex: {fr: '(a)\ P(A\cap B)=0{,}7+0{,}5-0{,}85=0{,}35', en: '(a)\ P(A\cap B)=0.7+0.5-0.85=0.35'}, a: [1, 0.4]}
+      - {largeur: 820, tex: {fr: '(b)\ P(A\setminus B)=0{,}7-0{,}35=0{,}35', en: '(b)\ P(A\setminus B)=0.7-0.35=0.35'}, a: [2, 0.4]}
+    resultat: {tex: {fr: '(c)\ 1-0{,}85=0{,}15', en: '(c)\ 1-0.85=0.15'}}
+    voix:
+      fr: ["Exercice de type examen. On sait que la probabilité de A vaut zéro virgule sept, celle de B zéro virgule cinq, et celle de A ou B zéro virgule quatre-vingt-cinq. Trouve la probabilité de A et B, puis celle de A mais pas B, et enfin celle de ni A ni B. Mets la vidéo sur pause.",
+           "Pour la question a, on retourne la formule de l'union. L'intersection vaut zéro virgule sept, plus zéro virgule cinq, moins zéro virgule quatre-vingt-cinq, soit zéro virgule trente-cinq.",
+           "Pour la question b, A se découpe en A mais pas B, et A et B. Zéro virgule sept moins zéro virgule trente-cinq, zéro virgule trente-cinq.",
+           "Pour la question c, ni A ni B est le contraire de A ou B. Un moins zéro virgule quatre-vingt-cinq, zéro virgule quinze."]
+      en: ["Exam-style exercise. We know that the probability of A is zero point seven, that of B is zero point five, and that of A or B is zero point eight five. Find the probability of A and B, then that of A but not B, and finally that of neither A nor B. Pause the video.",
+           "For question a, we turn the addition rule around. The intersection equals zero point seven, plus zero point five, minus zero point eight five, which is zero point three five.",
+           "For question b, A splits into A but not B, and A and B. Zero point seven minus zero point three five, zero point three five.",
+           "For question c, neither A nor B is the complement of A or B. One minus zero point eight five, zero point one five."]
+
+  # ------------------------------------------------------------------ chapitre 2 · règle du complément
+  - type: scene
+    titre: {fr: "CHAPITRE 2", en: "CHAPTER 2"}
+    sous_titre: {fr: "« au moins un » : le complément", en: "\"at least one\": the complement"}
+    decor: terrain-foot
+    decor_trace: true
+    ambiance: stade
+    profondeur: 24
+    bruitages: [{nom: des, a: [1, 0.3], volume: 1.4}]
+    objets: [{nom: gobelet-des, x: 1000, y: 600, hauteur: 250, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: lina-lance, x: 330, hauteur: 520}, {nom: john-reflechi, x: 1600, hauteur: 560, a: [1, 0.0]}]
+    bulles: [{texte: {fr: "Au moins un six en 4 lancers ?", en: "At least one six in 4 rolls?"}, x: 1250, y: 230, largeur: 460, a: [1, 0.5]}]
+    voix:
+      fr: ["Chapitre deux. À la fin de ce chapitre, tu sauras calculer la probabilité d'au moins un succès. Au dix-septième siècle, un joueur français, le chevalier de Méré, pariait qu'il obtiendrait au moins un six en quatre lancers de dé.",
+           "Lina et John refont son pari sur le terrain. Au moins un six, cela peut être un, deux, trois ou quatre six. Beaucoup de cas à compter ! Le contraire, lui, est très simple, aucun six."]
+      en: ["Chapter two. By the end of this chapter, you will be able to compute the probability of at least one success. In the seventeenth century, a French gambler, the Chevalier de Méré, bet that he would get at least one six in four rolls of a die.",
+           "Lina and John replay his bet on the pitch. At least one six could mean one, two, three or four sixes. Many cases to count! Its complement, however, is very simple, no six at all."]
+
+  - type: definition
+    style: tableau
+    perso_parle: false
+    titre: {fr: "MÉTHODE", en: "METHOD"}
+    sous_titre: {fr: "règle du complément", en: "complement rule"}
+    hypotheses:
+      fr: "« Au moins un » a pour contraire « aucun ». Quand « aucun » est plus simple à compter,\non calcule sa probabilité, puis on la retire de 1."
+      en: "\"At least one\" has \"none\" as its complement. When \"none\" is simpler to count,\nwe compute its probability, then subtract it from 1."
+    formule: {fr: 'P(\text{au moins un})=1-P(\text{aucun})', en: 'P(\text{at least one})=1-P(\text{none})'}
+    lecture: {fr: "Le réflexe dès qu'on lit « au moins »", en: "The reflex as soon as you read \"at least\""}
+    voix:
+      fr: ["Méthode. On a démontré dans la vidéo un que la probabilité du contraire de A vaut un moins la probabilité de A. Or le contraire de au moins un, c'est aucun.",
+           "Donc la probabilité d'au moins un vaut un moins la probabilité d'aucun. Dès que tu lis au moins dans un énoncé, pense au contraire, il est souvent bien plus simple à compter."]
+      en: ["Method. We proved in video one that the probability of the complement of A is one minus the probability of A. Now the complement of at least one is none.",
+           "So the probability of at least one equals one minus the probability of none. As soon as you read at least in a question, think of the complement, it is often much simpler to count."]
+
+  - type: calcul
+    titre: {fr: "EXEMPLE 2.1", en: "EXAMPLE 2.1"}
+    sous_titre: {fr: "le pari de Méré", en: "Méré's bet"}
+    taille: 58
+    lignes:
+      - {tex: {fr: '\text{cas possibles : }6^4=1\,296', en: '\text{possible cases: }6^4=1\,296'}, a: [0, 0.6]}
+      - {largeur: 820, tex: {fr: '\text{aucun six : }5^4=625\ \Rightarrow\ P(\text{aucun})=\dfrac{625}{1\,296}\approx 0{,}482', en: '\text{no six: }5^4=625\ \Rightarrow\ P(\text{none})=\dfrac{625}{1\,296}\approx 0.482'}, a: [1, 0.4]}
+    resultat: {tex: {fr: 'P(\text{au moins un six})=1-\dfrac{625}{1\,296}=\dfrac{671}{1\,296}\approx 0{,}518', en: 'P(\text{at least one six})=1-\dfrac{625}{1\,296}=\dfrac{671}{1\,296}\approx 0.518'}, a: [2, 0.3]}
+    verification:
+      a: [2, 0.8]
+      bulle: {fr: "Un peu plus d'une chance sur deux !", en: "A bit more than one in two!"}
+    voix:
+      fr: ["Exemple résolu. Quatre lancers de dé, chacun avec six résultats. Une issue est une liste de quatre résultats, avec répétition. D'après la vidéo deux, il y a six puissance quatre, soit mille deux cent quatre-vingt-seize issues, toutes équiprobables.",
+           "Aucun six, c'est quatre lancers parmi les cinq autres faces. Cinq puissance quatre, six cent vingt-cinq issues. La probabilité de n'avoir aucun six vaut six cent vingt-cinq sur mille deux cent quatre-vingt-seize, environ zéro virgule quatre cent quatre-vingt-deux.",
+           "La probabilité d'au moins un six vaut un moins ce nombre, soit six cent soixante et onze sur mille deux cent quatre-vingt-seize, environ zéro virgule cinq cent dix-huit. Le chevalier de Méré gagnait un peu plus d'une fois sur deux."]
+      en: ["Worked example. Four rolls of a die, each with six results. An outcome is a list of four results, with repetition. From video two, there are six to the power four, that is one thousand two hundred and ninety-six outcomes, all equally likely.",
+           "No six means four rolls among the five other faces. Five to the power four, six hundred and twenty-five outcomes. The probability of no six is six hundred and twenty-five over one thousand two hundred and ninety-six, about zero point four eight two.",
+           "The probability of at least one six is one minus this number, that is six hundred and seventy-one over one thousand two hundred and ninety-six, about zero point five one eight. The Chevalier de Méré won a bit more than one time in two."]
+
+  - type: calcul
+    titre: {fr: "EXEMPLE 2.2", en: "EXAMPLE 2.2"}
+    sous_titre: {fr: "le second pari de Méré", en: "Méré's second bet"}
+    taille: 58
+    lignes:
+      - {tex: {fr: 'P(\text{aucun double six})=\dfrac{35^{24}}{36^{24}}=\left(\dfrac{35}{36}\right)^{24}\approx 0{,}509', en: 'P(\text{no double six})=\dfrac{35^{24}}{36^{24}}=\left(\dfrac{35}{36}\right)^{24}\approx 0.509'}, a: [0, 0.7]}
+    resultat: {tex: {fr: 'P(\text{au moins un double six})\approx 1-0{,}509=0{,}491', en: 'P(\text{at least one double six})\approx 1-0.509=0.491'}, a: [1, 0.4]}
+    verification:
+      a: [2, 0.2]
+      bulle: {fr: "Moins d'une chance sur deux : Méré perdait !", en: "Less than one in two: Méré lost!"}
+    voix:
+      fr: ["Exemple résolu. Méré pariait aussi d'obtenir au moins un double six en vingt-quatre lancers de deux dés. Chaque lancer de deux dés a trente-six issues, dont trente-cinq qui ne sont pas un double six. Aucun double six en vingt-quatre lancers, c'est trente-cinq puissance vingt-quatre cas sur trente-six puissance vingt-quatre, soit trente-cinq trente-sixièmes à la puissance vingt-quatre, environ zéro virgule cinq cent neuf.",
+           "La probabilité d'au moins un double six vaut un moins zéro virgule cinq cent neuf, environ zéro virgule quatre cent quatre-vingt-onze.",
+           "Moins d'une chance sur deux. Méré perdait de l'argent avec ce pari, et sa question a lancé, en mille six cent cinquante-quatre, la correspondance entre Pascal et Fermat, à l'origine du calcul des probabilités."]
+      en: ["Worked example. Méré also bet on getting at least one double six in twenty-four rolls of two dice. Each roll of two dice has thirty-six outcomes, thirty-five of which are not a double six. No double six in twenty-four rolls means thirty-five to the power twenty-four cases out of thirty-six to the power twenty-four, that is thirty-five thirty-sixths to the power twenty-four, about zero point five zero nine.",
+           "The probability of at least one double six is one minus zero point five zero nine, about zero point four nine one.",
+           "Less than one in two. Méré lost money with this bet, and his question launched, in sixteen fifty-four, the letters between Pascal and Fermat, at the origin of probability theory."]
+
+  - type: erreur
+    titre: {fr: "ERREUR FRÉQUENTE", en: "COMMON MISTAKE"}
+    bulle: {fr: "4 lancers : 4 × 1/6 ?", en: "4 rolls: 4 × 1/6?"}
+    faux: {fr: 'P(\text{au moins un six})=4\times\dfrac{1}{6}=\dfrac{4}{6}', en: 'P(\text{at least one six})=4\times\dfrac{1}{6}=\dfrac{4}{6}'}
+    explication: {fr: '\text{avec 7 lancers, on trouverait }\dfrac{7}{6}>1\ !', en: '\text{with 7 rolls, we would get }\dfrac{7}{6}>1!'}
+    cartouche: {fr: "« Un six au 1er lancer » et « un six au 2e » ne sont pas incompatibles : on ne les additionne pas.", en: "\"A six on roll 1\" and \"a six on roll 2\" are not disjoint: we do not add them."}
+    correction: {fr: '1-\left(\dfrac{5}{6}\right)^4\approx 0{,}518', en: '1-\left(\dfrac{5}{6}\right)^4\approx 0.518'}
+    voix:
+      fr: ["Erreur fréquente, additionner les chances. Un sixième par lancer, quatre lancers, donc quatre sixièmes, pensent certains. Avec sept lancers, on trouverait sept sixièmes, plus que un, ce qui est absurde.",
+           "L'erreur vient de la formule de l'union. Obtenir un six au premier lancer et au deuxième peut arriver en même temps, ces événements ne sont pas incompatibles. Il faut passer par le contraire, un moins cinq sixièmes à la puissance quatre."]
+      en: ["A common mistake is adding up the chances. One sixth per roll, four rolls, so four sixths, some people think. With seven rolls, we would get seven sixths, more than one, which is absurd.",
+           "The error comes from the addition rule. Getting a six on the first roll and on the second roll can happen together, these events are not disjoint. We must use the complement, one minus five sixths to the power four."]
+
+  - type: exercice
+    sous_titre: {fr: "exercice 2.1 · application", en: "exercise 2.1 · direct application"}
+    pause: 6
+    enonce:
+      fr: "On lance trois pièces équilibrées.\nQuelle est la probabilité d'obtenir au moins un pile ?"
+      en: "Three fair coins are tossed.\nWhat is the probability of getting at least one head?"
+    taille: 60
+    lignes:
+      - {tex: {fr: '2^3=8\ \text{issues}\ ;\ \text{aucun pile : FFF, une seule}', en: '2^3=8\ \text{outcomes};\ \text{no head: TTT, only one}'}, a: [1, 0.4]}
+    resultat: {tex: {fr: 'P(\text{au moins un pile})=1-\dfrac{1}{8}=\dfrac{7}{8}', en: 'P(\text{at least one head})=1-\dfrac{1}{8}=\dfrac{7}{8}'}}
+    voix:
+      fr: ["À toi ! On lance trois pièces équilibrées. Quelle est la probabilité d'obtenir au moins un pile ? Mets la vidéo sur pause.",
+           "Il y a deux puissance trois, huit issues équiprobables. Le contraire de au moins un pile, c'est aucun pile, donc face face face, une seule issue.",
+           "La probabilité vaut un moins un huitième, soit sept huitièmes."]
+      en: ["Your turn! Three fair coins are tossed. What is the probability of getting at least one head? Pause the video.",
+           "There are two to the power three, eight equally likely outcomes. The complement of at least one head is no head at all, so tails tails tails, a single outcome.",
+           "The probability is one minus one eighth, that is seven eighths."]
+
+  - type: exercice
+    sous_titre: {fr: "exercice 2.2 · type examen", en: "exercise 2.2 · exam style"}
+    pause: 8
+    enonce:
+      fr: "Un code de 3 chiffres (0 à 9) est tiré au hasard parmi les 1 000 codes.\n(a) P(au moins un 7) ? (b) P(au moins un chiffre répété) ?"
+      en: "A 3-digit code (0 to 9) is drawn at random among the 1,000 codes.\n(a) P(at least one 7)? (b) P(at least one repeated digit)?"
+    taille: 60
+    lignes:
+      - {tex: {fr: '(a)\ 1-\dfrac{9^3}{1\,000}=1-\dfrac{729}{1\,000}=0{,}271', en: '(a)\ 1-\dfrac{9^3}{1\,000}=1-\dfrac{729}{1\,000}=0.271'}, a: [1, 0.5]}
+    resultat: {tex: {fr: '(b)\ 1-\dfrac{10\times 9\times 8}{1\,000}=1-\dfrac{720}{1\,000}=0{,}28', en: '(b)\ 1-\dfrac{10\times 9\times 8}{1\,000}=1-\dfrac{720}{1\,000}=0.28'}}
+    voix:
+      fr: ["Exercice de type examen. Un code de trois chiffres, de zéro à neuf, est tiré au hasard parmi les mille codes possibles. Calcule la probabilité qu'il contienne au moins un sept, puis la probabilité qu'au moins un chiffre se répète. Mets la vidéo sur pause.",
+           "Pour la question a, aucun sept, c'est trois chiffres parmi les neuf autres, neuf puissance trois, sept cent vingt-neuf codes. Un moins sept cent vingt-neuf millièmes, zéro virgule deux cent soixante et onze.",
+           "Pour la question b, aucun chiffre répété, c'est trois chiffres tous différents, l'arrangement dix fois neuf fois huit, sept cent vingt codes. Un moins sept cent vingt millièmes, zéro virgule vingt-huit. C'est exactement le raisonnement du paradoxe des anniversaires."]
+      en: ["Exam-style exercise. A three-digit code, from zero to nine, is drawn at random among the thousand possible codes. Find the probability that it contains at least one seven, then the probability that at least one digit repeats. Pause the video.",
+           "For question a, no seven means three digits among the nine others, nine to the power three, seven hundred and twenty-nine codes. One minus seven hundred and twenty-nine thousandths, zero point two seven one.",
+           "For question b, no repeated digit means three digits all different, the arrangement ten times nine times eight, seven hundred and twenty codes. One minus seven hundred and twenty thousandths, zero point two eight. This is exactly the reasoning of the birthday problem."]
+
+  # ------------------------------------------------------------------ chapitre 3 · anniversaires
+  - type: scene
+    titre: {fr: "CHAPITRE 3", en: "CHAPTER 3"}
+    sous_titre: {fr: "le paradoxe des anniversaires", en: "the birthday problem"}
+    decor: salle-de-classe
+    decor_trace: true
+    ambiance: salle-de-classe
+    profondeur: 24
+    objets: [{nom: calculatrice, x: 1000, y: 620, hauteur: 230, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: john-prof-presente, x: 330, hauteur: 580}, {nom: cubo-face, x: 1600, hauteur: 420, a: [1, 0.0]}]
+    bulles: [{texte: {fr: "365 jours… et pourtant !", en: "365 days… and yet!"}, x: 1250, y: 230, largeur: 420, a: [1, 0.3]}]
+    voix:
+      fr: ["Chapitre trois. À la fin de ce chapitre, tu sauras résoudre le paradoxe des anniversaires. En classe, John, en blouse de professeur, reprend le pari de Cubo.",
+           "On cherche la probabilité qu'au moins deux élèves parmi n fêtent leur anniversaire le même jour. Au moins deux qui partagent, cela fait énormément de cas. Le contraire est plus simple, tous les anniversaires sont différents."]
+      en: ["Chapter three. By the end of this chapter, you will be able to solve the birthday problem. In class, John, in his teacher's coat, takes up Cubo's bet.",
+           "We want the probability that at least two students out of n share a birthday. At least two sharing covers a huge number of cases. The complement is simpler, all the birthdays are different."]
+
+  - type: definition
+    style: tableau
+    perso_parle: false
+    titre: {fr: "MODÈLE", en: "MODEL"}
+    sous_titre: {fr: "les hypothèses", en: "the assumptions"}
+    hypotheses:
+      fr: "365 jours (on oublie le 29 février), tous équiprobables, et les dates des n élèves\nchoisies sans lien entre elles : une issue est une liste de n dates."
+      en: "365 days (we ignore 29 February), all equally likely, and the n students' dates\nchosen with no link between them: an outcome is a list of n dates."
+    formule: {fr: '\mathrm{card}(\Omega)=365^n\qquad \text{tous différents : }365\times 364\times\cdots\times(365-n+1)', en: '\mathrm{card}(\Omega)=365^n\qquad \text{all different: }365\times 364\times\cdots\times(365-n+1)'}
+    lecture: {fr: "Listes avec répétition, puis arrangements (vidéo 2)", en: "Lists with repetition, then arrangements (video 2)"}
+    voix:
+      fr: ["Le modèle. On suppose que l'année a trois cent soixante-cinq jours, en oubliant le vingt-neuf février, que tous les jours sont équiprobables, et que les dates des élèves n'ont aucun lien entre elles. Une issue est la liste des n dates d'anniversaire.",
+           "D'après la vidéo deux, il y a trois cent soixante-cinq puissance n listes, toutes équiprobables. Et les listes où toutes les dates sont différentes sont des arrangements, trois cent soixante-cinq fois trois cent soixante-quatre, et ainsi de suite, n facteurs en tout."]
+      en: ["The model. We assume the year has three hundred and sixty-five days, ignoring the twenty-ninth of February, that all days are equally likely, and that the students' dates have no link between them. An outcome is the list of the n birthdays.",
+           "From video two, there are three hundred and sixty-five to the power n lists, all equally likely. And the lists in which all dates are different are arrangements, three hundred and sixty-five times three hundred and sixty-four, and so on, n factors in all."]
+
+  - type: calcul
+    titre: {fr: "EXEMPLE 3.1", en: "EXAMPLE 3.1"}
+    sous_titre: {fr: "avec 3 personnes", en: "with 3 people"}
+    taille: 58
+    lignes:
+      - {tex: {fr: 'P(\text{tous différents})=\dfrac{365\times 364\times 363}{365^3}', en: 'P(\text{all different})=\dfrac{365\times 364\times 363}{365^3}'}, a: [0, 0.6]}
+      - {largeur: 820, tex: {fr: '=\dfrac{365}{365}\times\dfrac{364}{365}\times\dfrac{363}{365}\approx 0{,}9918', en: '=\dfrac{365}{365}\times\dfrac{364}{365}\times\dfrac{363}{365}\approx 0.9918'}, a: [1, 0.3]}
+    resultat: {tex: {fr: 'P(\text{au moins 2 partagent})\approx 1-0{,}9918=0{,}0082', en: 'P(\text{at least 2 share})\approx 1-0.9918=0.0082'}, a: [2, 0.3]}
+    verification:
+      a: [2, 0.8]
+      bulle: {fr: "Avec 3 personnes : moins de 1 % !", en: "With 3 people: under 1%!"}
+    voix:
+      fr: ["Exemple résolu avec trois personnes. Il y a trois cent soixante-cinq puissance trois listes de dates. Les listes où les trois dates sont différentes sont au nombre de trois cent soixante-cinq fois trois cent soixante-quatre fois trois cent soixante-trois.",
+           "On écrit ce quotient comme un produit de trois fractions. La première personne a n'importe quelle date, trois cent soixante-cinq sur trois cent soixante-cinq. La deuxième doit éviter cette date, trois cent soixante-quatre sur trois cent soixante-cinq. La troisième doit éviter les deux premières, trois cent soixante-trois sur trois cent soixante-cinq. Le produit vaut environ zéro virgule neuf neuf un huit.",
+           "La probabilité qu'au moins deux des trois partagent leur anniversaire vaut un moins ce nombre, environ zéro virgule zéro zéro huit deux, moins de un pour cent."]
+      en: ["Worked example with three people. There are three hundred and sixty-five to the power three lists of dates. The lists where the three dates are different number three hundred and sixty-five times three hundred and sixty-four times three hundred and sixty-three.",
+           "We write this ratio as a product of three fractions. The first person has any date, three hundred and sixty-five over three hundred and sixty-five. The second must avoid that date, three hundred and sixty-four over three hundred and sixty-five. The third must avoid the first two, three hundred and sixty-three over three hundred and sixty-five. The product is about zero point nine nine one eight.",
+           "The probability that at least two of the three share a birthday is one minus this number, about zero point zero zero eight two, less than one percent."]
+
+  - type: calcul
+    titre: {fr: "LA FORMULE", en: "THE FORMULA"}
+    sous_titre: {fr: "pour n personnes", en: "for n people"}
+    taille: 58
+    lignes:
+      - {tex: {fr: 'P(\text{tous différents})=\dfrac{365\times 364\times\cdots\times(365-n+1)}{365^n}', en: 'P(\text{all different})=\dfrac{365\times 364\times\cdots\times(365-n+1)}{365^n}'}, a: [0, 0.6]}
+    resultat: {tex: {fr: 'P(\text{au moins 2 partagent})=1-\dfrac{365!}{(365-n)!\ 365^n}', en: 'P(\text{at least 2 share})=1-\dfrac{365!}{(365-n)!\ 365^n}'}, a: [1, 0.3]}
+    verification:
+      a: [1, 0.8]
+      bulle: {fr: "Un arrangement sur une liste !", en: "An arrangement over a list!"}
+    voix:
+      fr: ["La formule générale. Avec n personnes, la probabilité que toutes les dates soient différentes vaut l'arrangement de n dates parmi trois cent soixante-cinq, divisé par trois cent soixante-cinq puissance n.",
+           "La probabilité qu'au moins deux personnes partagent leur anniversaire vaut donc un moins ce quotient. Avec les factorielles, l'arrangement s'écrit trois cent soixante-cinq factorielle sur trois cent soixante-cinq moins n factorielle. Voyons ce que donne cette formule quand n grandit."]
+      en: ["The general formula. With n people, the probability that all dates are different equals the arrangement of n dates out of three hundred and sixty-five, divided by three hundred and sixty-five to the power n.",
+           "So the probability that at least two people share a birthday is one minus this ratio. With factorials, the arrangement is written three hundred and sixty-five factorial over three hundred and sixty-five minus n factorial. Let us see what this formula gives as n grows."]
+
+  - type: vecto
+    titre: {fr: "LA COURBE", en: "THE CURVE"}
+    sous_titre: {fr: "de 1 à 60 personnes", en: "from 1 to 60 people"}
+    animation: anniversaires
+    donnees: {n_max: 60, marques: [10, 23, 50]}
+    etapes: [[0, 0.0], [0, 0.6], [1, 0.0], [2, 0.0], [3, 0.0]]
+    perso: lina-surprise
+    bulle: {fr: "Dès 23 élèves, plus d'une chance sur deux !", en: "From 23 students, more than one in two!"}
+    a_bulle: [2, 0.6]
+    voix:
+      fr: ["Voici la probabilité qu'au moins deux personnes partagent leur anniversaire, calculée pour chaque nombre de personnes, de un à soixante. La ligne pointillée jaune marque un demi. La courbe monte beaucoup plus vite qu'on ne l'imagine.",
+           "Avec dix personnes, la probabilité vaut déjà environ zéro virgule cent dix-sept, plus d'une chance sur dix.",
+           "Avec vingt-trois personnes, elle vaut environ zéro virgule cinq cent sept. La courbe franchit la barre d'un demi.",
+           "Et avec cinquante personnes, environ zéro virgule neuf cent soixante-dix. Une coïncidence est alors presque certaine."]
+      en: ["Here is the probability that at least two people share a birthday, computed for each number of people, from one to sixty. The yellow dotted line marks one half. The curve rises much faster than we imagine.",
+           "With ten people, the probability is already about zero point one one seven, more than a one in ten chance.",
+           "With twenty-three people, it is about zero point five zero seven. The curve crosses the one half mark.",
+           "And with fifty people, about zero point nine seven zero. A coincidence is then almost certain."]
+
+  - type: erreur
+    titre: {fr: "ERREUR FRÉQUENTE", en: "COMMON MISTAKE"}
+    bulle: {fr: "Quelqu'un né le même jour que MOI ?", en: "Someone born on MY birthday?"}
+    faux: {fr: '\text{« deux partagent »}=\text{« quelqu’un partage le mien »}', en: '\text{"two share"}=\text{"someone shares mine"}'}
+    explication: {fr: '\text{23 élèves : }\binom{23}{2}=253\ \text{paires possibles}', en: '\text{23 students: }\binom{23}{2}=253\ \text{possible pairs}'}
+    cartouche: {fr: "Le paradoxe vient des paires : toutes les paires d'élèves comptent, pas seulement celles qui te contiennent.", en: "The paradox comes from pairs: every pair of students counts, not just the pairs that include you."}
+    correction: {fr: 'P(\text{un des 22 autres a ma date})=1-\left(\dfrac{364}{365}\right)^{22}\approx 0{,}059', en: 'P(\text{one of the 22 others has my date})=1-\left(\dfrac{364}{365}\right)^{22}\approx 0.059'}
+    voix:
+      fr: ["Erreur fréquente, confondre deux élèves partagent un anniversaire avec quelqu'un partage mon anniversaire. Ce n'est pas la même question.",
+           "Pour que l'un des vingt-deux autres élèves soit né le même jour que toi, la probabilité ne vaut qu'environ zéro virgule zéro cinq neuf. Mais le paradoxe porte sur toutes les paires d'élèves. Avec vingt-trois élèves, il y a deux parmi vingt-trois, soit deux cent cinquante-trois paires, et chacune peut créer une coïncidence."]
+      en: ["A common mistake is confusing two students share a birthday with someone shares my birthday. It is not the same question.",
+           "For one of the twenty-two other students to be born on the same day as you, the probability is only about zero point zero five nine. But the paradox is about every pair of students. With twenty-three students, there are twenty-three choose two, that is two hundred and fifty-three pairs, and each one can create a coincidence."]
+
+  - type: exercice
+    sous_titre: {fr: "exercice 3.1 · application", en: "exercise 3.1 · direct application"}
+    pause: 6
+    enonce:
+      fr: "Quatre amis sont nés un jour de la semaine au hasard (7 jours équiprobables).\nP(au moins deux sont nés le même jour de la semaine) ?"
+      en: "Four friends were born on a random day of the week (7 equally likely days).\nP(at least two were born on the same weekday)?"
+    taille: 60
+    lignes:
+      - {tex: {fr: '\text{tous différents : }\dfrac{7\times 6\times 5\times 4}{7^4}=\dfrac{840}{2\,401}', en: '\text{all different: }\dfrac{7\times 6\times 5\times 4}{7^4}=\dfrac{840}{2\,401}'}, a: [1, 0.4]}
+    resultat: {tex: {fr: '1-\dfrac{840}{2\,401}=\dfrac{1\,561}{2\,401}\approx 0{,}650', en: '1-\dfrac{840}{2\,401}=\dfrac{1\,561}{2\,401}\approx 0.650'}}
+    voix:
+      fr: ["À toi ! Quatre amis sont nés un jour de la semaine pris au hasard, les sept jours étant équiprobables. Quelle est la probabilité qu'au moins deux soient nés le même jour de la semaine ? Mets la vidéo sur pause.",
+           "Il y a sept puissance quatre, deux mille quatre cent un listes. Les listes où les quatre jours sont différents sont sept fois six fois cinq fois quatre, huit cent quarante.",
+           "La probabilité vaut un moins huit cent quarante sur deux mille quatre cent un, soit mille cinq cent soixante et un sur deux mille quatre cent un, environ zéro virgule six cent cinquante."]
+      en: ["Your turn! Four friends were born on a day of the week taken at random, the seven days being equally likely. What is the probability that at least two were born on the same weekday? Pause the video.",
+           "There are seven to the power four, two thousand four hundred and one lists. The lists where the four days are different number seven times six times five times four, eight hundred and forty.",
+           "The probability is one minus eight hundred and forty over two thousand four hundred and one, that is one thousand five hundred and sixty-one over two thousand four hundred and one, about zero point six five zero."]
+
+  - type: exercice
+    sous_titre: {fr: "exercice 3.2 · type examen", en: "exercise 3.2 · exam style"}
+    pause: 8
+    enonce:
+      fr: "Cinq amis ont chacun un mois de naissance au hasard (12 mois équiprobables).\n(a) Nombre de listes de mois ? (b) Listes à mois tous différents ? (c) P(au moins deux du même mois) ?"
+      en: "Five friends each have a random birth month (12 equally likely months).\n(a) Number of month lists? (b) Lists with all months different? (c) P(at least two share a month)?"
+    taille: 58
+    lignes:
+      - {tex: {fr: '(a)\ 12^5=248\,832\qquad (b)\ 12\times 11\times 10\times 9\times 8=95\,040', en: '(a)\ 12^5=248\,832\qquad (b)\ 12\times 11\times 10\times 9\times 8=95\,040'}, a: [1, 0.5]}
+    resultat: {tex: {fr: '(c)\ 1-\dfrac{95\,040}{248\,832}\approx 1-0{,}382=0{,}618', en: '(c)\ 1-\dfrac{95\,040}{248\,832}\approx 1-0.382=0.618'}}
+    voix:
+      fr: ["Exercice de type examen. Cinq amis ont chacun un mois de naissance pris au hasard, les douze mois étant équiprobables. Combien y a-t-il de listes de mois ? Combien ont des mois tous différents ? Quelle est la probabilité qu'au moins deux amis soient nés le même mois ? Mets la vidéo sur pause.",
+           "Pour la question a, des listes de cinq mois avec répétition, douze puissance cinq, deux cent quarante-huit mille huit cent trente-deux. Pour la question b, un arrangement de cinq mois parmi douze, douze fois onze fois dix fois neuf fois huit, quatre-vingt-quinze mille quarante.",
+           "Pour la question c, le quotient vaut environ zéro virgule trois cent quatre-vingt-deux. Un moins ce nombre donne environ zéro virgule six cent dix-huit. Avec seulement cinq personnes, une coïncidence de mois est plus probable qu'improbable."]
+      en: ["Exam-style exercise. Five friends each have a birth month taken at random, the twelve months being equally likely. How many lists of months are there? How many have all months different? What is the probability that at least two friends were born in the same month? Pause the video.",
+           "For question a, lists of five months with repetition, twelve to the power five, two hundred and forty-eight thousand eight hundred and thirty-two. For question b, an arrangement of five months out of twelve, twelve times eleven times ten times nine times eight, ninety-five thousand and forty.",
+           "For question c, the ratio is about zero point three eight two. One minus this number gives about zero point six one eight. With only five people, a shared month is more likely than not."]
+
+  # ------------------------------------------------------------------ synthèse (question d'ouverture)
+  - type: exercice
+    sous_titre: {fr: "synthèse · type examen", en: "review · exam style"}
+    pause: 8
+    enonce:
+      fr: "Classe de 23 élèves, 365 jours équiprobables.\n(a) Nombre de paires d'élèves ? (b) P(au moins deux ont le même anniversaire) ? (c) P(un élève a le même que la prof) ?"
+      en: "Class of 23 students, 365 equally likely days.\n(a) Number of pairs of students? (b) P(at least two share a birthday)? (c) P(a student shares the teacher's)?"
+    taille: 56
+    lignes:
+      - {tex: {fr: '(a)\ \binom{23}{2}=\dfrac{23\times 22}{2}=253\qquad (b)\ 1-\dfrac{365\times 364\times\cdots\times 343}{365^{23}}\approx 0{,}507', en: '(a)\ \binom{23}{2}=\dfrac{23\times 22}{2}=253\qquad (b)\ 1-\dfrac{365\times 364\times\cdots\times 343}{365^{23}}\approx 0.507'}, a: [1, 0.5]}
+    resultat: {tex: {fr: '(c)\ 1-\left(\dfrac{364}{365}\right)^{23}\approx 0{,}061', en: '(c)\ 1-\left(\dfrac{364}{365}\right)^{23}\approx 0.061'}}
+    voix:
+      fr: ["Exercice de synthèse, c'est la question du début. Une classe compte vingt-trois élèves, et les trois cent soixante-cinq jours sont équiprobables. Combien de paires d'élèves peut-on former ? Quelle est la probabilité qu'au moins deux élèves aient le même anniversaire ? Et quelle est la probabilité qu'au moins un élève ait le même anniversaire que la professeure ? Mets la vidéo sur pause.",
+           "Pour la question a, deux parmi vingt-trois, vingt-trois fois vingt-deux sur deux, deux cent cinquante-trois paires. Pour la question b, un moins l'arrangement de vingt-trois dates, de trois cent soixante-cinq jusqu'à trois cent quarante-trois, divisé par trois cent soixante-cinq puissance vingt-trois. On trouve environ zéro virgule cinq cent sept. Cubo a perdu son pari !",
+           "Pour la question c, aucun élève n'a la date de la professeure si chacun évite ce jour, trois cent soixante-quatre sur trois cent soixante-cinq, vingt-trois fois. Un moins ce produit donne environ zéro virgule zéro six un, beaucoup moins."]
+      en: ["Review exercise, this is the question from the start. A class has twenty-three students, and the three hundred and sixty-five days are equally likely. How many pairs of students can be formed? What is the probability that at least two students share a birthday? And what is the probability that at least one student shares the teacher's birthday? Pause the video.",
+           "For question a, twenty-three choose two, twenty-three times twenty-two over two, two hundred and fifty-three pairs. For question b, one minus the arrangement of twenty-three dates, from three hundred and sixty-five down to three hundred and forty-three, divided by three hundred and sixty-five to the power twenty-three. We get about zero point five zero seven. Cubo lost his bet!",
+           "For question c, no student has the teacher's date if each one avoids that day, three hundred and sixty-four over three hundred and sixty-five, twenty-three times. One minus this product gives about zero point zero six one, much less."]
+
+  # ------------------------------------------------------------------ clôture
+  - type: scene
+    titre: {fr: "RÉSUMÉ", en: "SUMMARY"}
+    x_liste: 640
+    liste:
+      - {texte: {fr: "P(A ou B) = P(A) + P(B) − P(A et B)", en: "P(A or B) = P(A) + P(B) − P(A and B)"}, a: [0, 0.3]}
+      - {texte: {fr: "Trois événements : ajouter, retirer, rajouter", en: "Three events: add, subtract, add back"}, a: [0, 0.8]}
+      - {texte: {fr: "Au moins un = 1 − P(aucun)", en: "At least one = 1 − P(none)"}, a: [1, 0.2]}
+      - {texte: {fr: "Anniversaires : 1 − arrangement / 365 puissance n ; 23 élèves, environ 50,7 %", en: "Birthdays: 1 − arrangement / 365 to the power n; 23 students, about 50.7%"}, a: [2, 0.1]}
+    persos: [{nom: marvette-joie, x: 330, hauteur: 540}]
+    voix:
+      fr: ["Résumons. La probabilité de A ou B vaut la probabilité de A, plus celle de B, moins celle de A et B, car l'intersection est comptée deux fois. Pour trois événements, on ajoute, on retire, puis on rajoute.",
+           "Pour calculer la probabilité d'au moins un succès, on passe par le contraire, un moins la probabilité d'aucun succès.",
+           "Enfin, la probabilité qu'au moins deux personnes parmi n partagent leur anniversaire vaut un moins l'arrangement de n dates divisé par trois cent soixante-cinq puissance n. Dès vingt-trois personnes, elle dépasse un demi."]
+      en: ["Let us sum up. The probability of A or B equals the probability of A, plus that of B, minus that of A and B, since the intersection is counted twice. For three events, we add, subtract, then add back.",
+           "To compute the probability of at least one success, we go through the complement, one minus the probability of no success.",
+           "Finally, the probability that at least two people out of n share a birthday is one minus the arrangement of n dates divided by three hundred and sixty-five to the power n. From twenty-three people on, it is more than one half."]
+
+  - type: retenir
+    bruitages: [{nom: jingle, a: [2, 1.0, 0.4], volume: 2.5}]
+    pause_fin: 3.0
+    formule: {fr: 'P(A\cup B)=P(A)+P(B)-P(A\cap B)\qquad P(\text{au moins un})=1-P(\text{aucun})', en: 'P(A\cup B)=P(A)+P(B)-P(A\cap B)\qquad P(\text{at least one})=1-P(\text{none})'}
+    phrase:
+      fr: "Tu lis « au moins » ? Passe par le contraire."
+      en: "You read \"at least\"? Use the complement."
+    bulle: {fr: "Ta réponse en commentaire !", en: "Your answer in the comments!"}
+    suite: {fr: "Vidéo 4 : Probabilité conditionnelle et indépendance", en: "Video 4: Conditional probability and independence"}
+    voix:
+      fr: ["À retenir, la probabilité de A ou B vaut la probabilité de A plus celle de B moins celle de A et B, et la probabilité d'au moins un vaut un moins celle d'aucun. Dès que tu lis au moins, passe par le contraire.",
+           "Et toi, voici ta question. Combien faut-il de personnes pour que la probabilité d'un anniversaire partagé dépasse quatre-vingt-dix pour cent ? Dis-le en commentaire ! Si cet épisode t'a aidé, clique sur j'aime, partage la vidéo et abonne-toi pour suivre le parcours probabilités.",
+           "Merci d'avoir suivi cet épisode, et bravo d'être allé jusqu'au bout ! Dans la prochaine vidéo, on découvrira la probabilité conditionnelle et l'indépendance, quand une information change les chances. Merci de m'avoir suivi, et à très bientôt !"]
+      en: ["Key takeaway, the probability of A or B equals the probability of A plus that of B minus that of A and B, and the probability of at least one equals one minus that of none. As soon as you read at least, use the complement.",
+           "Now here is your question. How many people are needed for the probability of a shared birthday to exceed ninety percent? Tell us in the comments! If this episode helped you, like the video, share it and subscribe to follow the probability path.",
+           "Thanks for watching this episode, and well done for making it to the end! In the next video, we will discover conditional probability and independence, when a piece of information changes the odds. Thank you for watching, and see you very soon!"]
+
+verifier:
+  - {expression: "13 + 12 - 3", attendu: 22, libelle: "Ex. 1.1 : cœur ou figure (cartes)"}
+  - {expression: "22 / 52", attendu: 0.4231, tolerance: 0.0005, libelle: "Ex. 1.1 : probabilité"}
+  - {expression: "0.60 - 0.25", attendu: 0.35, tolerance: 0.0000001, libelle: "Ex. 1.2 : auto seule"}
+  - {expression: "0.45 - 0.25", attendu: 0.20, tolerance: 0.0000001, libelle: "Ex. 1.2 : habitation seule"}
+  - {expression: "0.60 + 0.45 - 0.25", attendu: 0.80, tolerance: 0.0000001, libelle: "Ex. 1.2 : au moins une"}
+  - {expression: "0.50 + 0.40 + 0.30", attendu: 1.20, tolerance: 0.0000001, libelle: "Ex. 1.3 : somme"}
+  - {expression: "1.20 - 0.20 - 0.15 - 0.10", attendu: 0.75, tolerance: 0.0000001, libelle: "Ex. 1.3 : moins les paires"}
+  - {expression: "0.75 + 0.05", attendu: 0.80, tolerance: 0.0000001, libelle: "Ex. 1.3 : union de trois"}
+  - {expression: "0.60 + 0.45", attendu: 1.05, tolerance: 0.0000001, libelle: "Erreur : somme sans retirer"}
+  - {expression: "3/6 + 2/6 - 1/6", attendu: 0.6667, tolerance: 0.0005, libelle: "Exercice 1.1"}
+  - {expression: "0.7 + 0.5 - 0.85", attendu: 0.35, tolerance: 0.0000001, libelle: "Exercice 1.2 a"}
+  - {expression: "0.7 - 0.35", attendu: 0.35, tolerance: 0.0000001, libelle: "Exercice 1.2 b"}
+  - {expression: "1 - 0.85", attendu: 0.15, tolerance: 0.0000001, libelle: "Exercice 1.2 c"}
+  - {expression: "6 ** 4", attendu: 1296, libelle: "Ex. 2.1 : 6^4"}
+  - {expression: "5 ** 4", attendu: 625, libelle: "Ex. 2.1 : 5^4"}
+  - {expression: "625 / 1296", attendu: 0.482, tolerance: 0.0005, libelle: "Ex. 2.1 : aucun six"}
+  - {expression: "1 - 625 / 1296", attendu: 0.518, tolerance: 0.0005, libelle: "Ex. 2.1 : au moins un six"}
+  - {expression: "(35 / 36) ** 24", attendu: 0.509, tolerance: 0.0005, libelle: "Ex. 2.2 : aucun double six"}
+  - {expression: "1 - (35 / 36) ** 24", attendu: 0.491, tolerance: 0.0005, libelle: "Ex. 2.2 : au moins un double six"}
+  - {expression: "1 - 1 / 8", attendu: 0.875, tolerance: 0.0000001, libelle: "Exercice 2.1"}
+  - {expression: "1 - 9 ** 3 / 1000", attendu: 0.271, tolerance: 0.0000001, libelle: "Exercice 2.2 a"}
+  - {expression: "1 - 10 * 9 * 8 / 1000", attendu: 0.28, tolerance: 0.0000001, libelle: "Exercice 2.2 b"}
+  - {expression: "365 * 364 * 363 / 365 ** 3", attendu: 0.9918, tolerance: 0.00005, libelle: "Ex. 3.1 : tous différents"}
+  - {expression: "1 - 365 * 364 * 363 / 365 ** 3", attendu: 0.0082, tolerance: 0.00005, libelle: "Ex. 3.1 : au moins deux"}
+  - {expression: "1 - 365*364*363*362*361*360*359*358*357*356 / 365 ** 10", attendu: 0.117, tolerance: 0.0005, libelle: "Courbe : n = 10"}
+  - {expression: "1 - 365*364*363*362*361*360*359*358*357*356*355*354*353*352*351*350*349*348*347*346*345*344*343 / 365 ** 23", attendu: 0.507, tolerance: 0.0005, libelle: "Courbe et synthèse b : n = 23"}
+  - {expression: "1 - (364 / 365) ** 22", attendu: 0.059, tolerance: 0.0005, libelle: "Erreur : quelqu'un a ma date (22 autres)"}
+  - {expression: "23 * 22 / 2", attendu: 253, libelle: "Erreur et synthèse a : paires"}
+  - {expression: "7 ** 4", attendu: 2401, libelle: "Exercice 3.1 : 7^4"}
+  - {expression: "7 * 6 * 5 * 4", attendu: 840, libelle: "Exercice 3.1 : tous différents"}
+  - {expression: "1 - 840 / 2401", attendu: 0.650, tolerance: 0.0005, libelle: "Exercice 3.1"}
+  - {expression: "12 ** 5", attendu: 248832, libelle: "Exercice 3.2 a"}
+  - {expression: "12 * 11 * 10 * 9 * 8", attendu: 95040, libelle: "Exercice 3.2 b"}
+  - {expression: "1 - 95040 / 248832", attendu: 0.618, tolerance: 0.0005, libelle: "Exercice 3.2 c"}
+  - {expression: "1 - (364 / 365) ** 23", attendu: 0.061, tolerance: 0.0005, libelle: "Synthèse c"}

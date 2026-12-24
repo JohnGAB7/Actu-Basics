@@ -31,6 +31,19 @@ EXEMPLES = {
     "ecarts_moyenne": ({"valeurs": [12, 15, 9, 20, 14]}, 4),
     "fraction_grille": ({"numerateur": 18, "denominateur": 24}, 4),
     "histogramme": ({"bornes": [0, 10, 20, 30], "effectifs": [4, 9, 5]}, 4),
+    "evenements": ({"issues": [1, 2, 3, 4, 5, 6], "A": [2, 4, 6], "B": [4, 5, 6], "operations": ["contraire_A", "inter"]}, 5),
+    "deux_des": ({"condition": {"somme": 7}, "contraire": True}, 4),
+    "frequence": ({"p": 0.5, "n": 1000}, 4),
+    "arbre_choix": ({"niveaux": [{"nom": "a", "options": ["x", "y", "z"]}, {"nom": "b", "options": ["u", "v"]}]}, 3),
+    "cases_choix": ({"n": 5, "k": 3, "objets": ["A", "B", "C", "D", "E"], "combinaisons": True}, 5),
+    "venn": ({"A": 13, "B": 12, "inter": 3, "prefixe": "card"}, 4),
+    "anniversaires": ({"n_max": 60, "marques": [23, 50]}, 4),
+    "tableau_croise": ({"lignes": ["F", "G"], "colonnes": ["C", "N"], "effectifs": [[30, 90], [20, 60]],
+                        "condition": 0, "cible": 0, "comparer": True}, 4),
+    "arbre_proba": ({"groupes": [{"nom": "P", "p": 0.4}, {"nom": "L", "p": 0.35}, {"nom": "T", "p": 0.25}],
+                     "evenement": "S", "sachant": [0.05, 0.08, 0.12], "cible": 2}, 5),
+    "loi_discrete": ({"valeurs": [-2, 0, 5], "probas": ["1/2", "1/3", "1/6"], "nom": "G"}, 4),
+    "binomiale_arbre": ({"n": 3, "p": "1/6", "k": 2}, 4),
 }
 
 
@@ -51,10 +64,44 @@ def test_chaque_animation_a_un_exemple_et_un_nombre_d_etapes(nom):
     ("histogramme", {"bornes": [0, 10, 25], "effectifs": [3, 4]}),
     ("axe_tronque", {"abscisses": ["a", "b"], "valeurs": [100, 160], "tronque": {"min": 140, "max": 150, "pas": 2}}),
     ("somme", {}),
+    ("evenements", {"issues": [1, 2, 3], "A": [4], "B": [1]}),
+    ("evenements", {"issues": [1, 2, 3], "A": [1], "B": [2], "operations": ["difference"]}),
+    ("deux_des", {"condition": {"somme": 13}}),
+    ("arbre_choix", {"niveaux": [{"options": ["x", "y"]}]}),
+    ("arbre_choix", {"niveaux": [{"options": list("abcd")}, {"options": list("abcd")}, {"options": list("ab")}]}),
+    ("cases_choix", {"n": 3, "k": 3}),
+    ("cases_choix", {"n": 8, "k": 4, "objets": list("ABCDEFGH"), "combinaisons": True}),
+    ("cases_choix", {"n": 5, "k": 3, "combinaisons": True}),
+    ("venn", {"A": 0.5, "B": 0.4, "inter": 0.6}),
+    ("venn", {"A": 0.7, "B": 0.6, "inter": 0.2}),
+    ("anniversaires", {"n_max": 60, "marques": [70]}),
+    ("tableau_croise", {"lignes": ["F"], "colonnes": ["C", "N"], "effectifs": [[1, 2]], "condition": 0, "cible": 0}),
+    ("tableau_croise", {"lignes": ["F", "G"], "colonnes": ["C", "N"], "effectifs": [[0, 0], [1, 2]], "condition": 0, "cible": 0}),
+    ("arbre_proba", {"groupes": [{"nom": "A", "p": 0.5}, {"nom": "B", "p": 0.4}], "evenement": "S", "sachant": [0.1, 0.2]}),
+    ("arbre_proba", {"groupes": [{"nom": "A", "p": 0.5}, {"nom": "B", "p": 0.5}], "evenement": "S", "sachant": [0.1]}),
+    ("arbre_proba", {"groupes": [{"nom": "A", "p": 0.5}, {"nom": "B", "p": 0.5}], "evenement": "S", "sachant": [0, 0]}),
+    ("arbre_proba", {"groupes": [{"nom": "A", "p": 0.5}, {"nom": "B", "p": 0.5}], "evenement": "S", "sachant": [0.1, 0.2],
+                     "cible": 2}),
+    ("loi_discrete", {"valeurs": [0, 1], "probas": [0.5, 0.6]}),
+    ("binomiale_arbre", {"n": 5, "p": 0.5, "k": 2}),
+    ("binomiale_arbre", {"n": 3, "p": 1, "k": 2}),
+    ("binomiale_arbre", {"n": 3, "p": "1/6", "k": 4}),
+    ("loi_discrete", {"valeurs": [1, 0], "probas": [0.5, 0.5]}),
+    ("loi_discrete", {"valeurs": [0, 1], "probas": ["1/x", "1/2"]}),
+    ("deux_des", {"condition": {"somme": 7, "double": True}}),
+    ("frequence", {"p": 1.2, "n": 1000}),
 ])
 def test_donnees_incoherentes_refusees(animation, donnees):
     with pytest.raises(PageInvalide):
         ANIMATIONS[animation](donnees)
+
+
+def test_issues_deux_des():
+    from lmec.manga.vectoriel.catalogue import issues_deux_des
+    assert len(issues_deux_des({"somme": 7})) == 6
+    assert len(issues_deux_des({"somme_min": 10})) == 6
+    assert len(issues_deux_des({"double": True})) == 6
+    assert len(issues_deux_des({"somme_max": 4})) == 6
 
 
 def test_animation_inconnue_refusee():
