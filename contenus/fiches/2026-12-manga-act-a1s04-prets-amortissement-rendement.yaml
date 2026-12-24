@@ -1,0 +1,530 @@
+# Parcours actuariel (DEC-086, DEC-089), vidéo de la séance A1 s04 d'Actuarial Lab : « Prêts, amortissement et taux de rendement ».
+# BROUILLON, non validé par JG. Écrite le 16/12/2026 par le fil « Refaire le Parcours Actuariat en manga ».
+# Refonte manga, complète, de la vidéo en ligne « Prêts et amortissement : dans une mensualité, combien rembourse
+# vraiment ? » (YouTube FR 1bMCOlEm4-Y, EN RnoI8wPN8LA, intégrée à la séance du site).
+# Source de la matière : JohnGAB7/AB-Actuarial-Lab, contenus/a1/s04.yaml (cours, exemples guidés, exercices corrigés) ;
+# ses chiffres (prêt de 10 000 € à 6 % sur 5 ans, projet −1 000, 600, 600, exercices 25 000 € à 3,5 % sur 12 ans et
+# projet −2 000, 1 200, 1 200 à 8 %) sont repris tels quels.
+# Compétences : équation de valeur et échéance constante ; tableau d'amortissement ; solde restant dû par les
+# méthodes prospective et rétrospective ; amortissement constant ; valeur actuelle nette et taux de rendement interne.
+# Voix narratrice (DEC-088) : elle parle de John, Lina, Marvette et Cubo, jamais en leur nom ; bouches immobiles.
+# Les sigles VAN et TRI restent à l'écran ; la voix dit « valeur actuelle nette » et « taux de rendement interne ».
+# Actu-Basics Assurance / Insurance : entreprise fictive, annoncée. Images : objets déjà dans assets/.
+id: 2026-12-manga-act-a1s04-prets-amortissement-rendement
+type_fiche: manga
+langues: [fr, en]
+competence:
+  fr: "Calculer l'échéance constante d'un prêt, construire son tableau d'amortissement, calculer le solde restant dû de deux façons, et évaluer un projet par sa valeur actuelle nette et son taux de rendement interne"
+  en: "Compute the level payment of a loan, build its amortization schedule, compute the outstanding balance in two ways, and assess a project by its net present value and internal rate of return"
+validation:
+  statut: brouillon
+
+editions:
+  fr:
+    titre: "Prêts, amortissement et taux de rendement : dans une échéance, combien rembourse vraiment ? | Parcours actuariel 6"
+    miniature: "1 869 € D'INTÉRÊTS CACHÉS"
+    description: >-
+      Séance A1 s04 du Parcours actuariel, du niveau bac jusqu'aux examens professionnels d'actuariat. Dans chaque
+      échéance d'un prêt, quelle part paie les intérêts et quelle part rembourse vraiment ? Tu apprends à calculer
+      l'échéance constante par l'équation de valeur, à construire le tableau d'amortissement, à calculer le solde
+      restant dû par les méthodes prospective et rétrospective, à comparer avec l'amortissement constant, puis à
+      évaluer un projet par sa valeur actuelle nette et son taux de rendement interne. Exemples fictifs. Définitions
+      formelles, animation de l'échéance qui se partage, exemples résolus pas à pas, erreurs fréquentes et exercices
+      corrigés jusqu'au type examen.
+    hashtags: ["#actuariat", "#pret", "#amortissement", "#examenFM", "#manga"]
+  en:
+    titre: "Loans, amortization and yield rates: how much of a payment really repays the loan? | Actuarial path 6"
+    miniature: "€1,869 OF HIDDEN INTEREST"
+    description: >-
+      Session A1 s04 of the Actuarial path, from high school to professional actuarial exams. In each loan payment,
+      how much pays the interest and how much really repays the loan? You learn to compute the level payment with
+      the equation of value, to build the amortization schedule, to compute the outstanding balance with the
+      prospective and retrospective methods, to compare with level principal repayment, then to assess a project by
+      its net present value and internal rate of return. Fictional examples. Formal definitions, an animation of the
+      payment being split, worked examples step by step, common mistakes and solved exercises up to exam level.
+    hashtags: ["#actuarial", "#loan", "#amortization", "#examFM", "#manga"]
+
+pages:
+  # ------------------------------------------------------------------ ouverture
+  - type: scene
+    decor: bureau-assurance
+    decor_trace: true
+    ambiance: bureau
+    bruitages: [{nom: jingle, a: [-1, 0.0], volume: 2.5}]
+    pause_debut: 3.0
+    opacite_decor: 0.65
+    profondeur: 30
+    objets: [{nom: voiture, x: 1000, y: 600, hauteur: 240, anim: trace, a: [1, 0.2]}]
+    persos: [{nom: john-salue, x: 330, hauteur: 600}, {nom: marvette-reflechie, x: 1620, hauteur: 540, a: [1, 0.0]}]
+    bulles:
+      - {texte: {fr: "Dans mes échéances, combien d'intérêts ?", en: "How much interest is in my payments?"}, x: 1000, y: 210, largeur: 560, a: [2, 0.2], queue: [0.8, 1.2]}
+    cartouche: {texte: {fr: "Une échéance = des intérêts + du capital remboursé", en: "A payment = interest + principal repaid"}, a: [3, 0.0]}
+    voix:
+      fr: ["Bonjour et bienvenue dans le parcours actuariel d'Actu-Basics ! Avec John, notre actuaire, voici la quatrième séance des mathématiques financières.",
+           "Marvette emprunte dix mille euros pour une voiture, à six pour cent par an, et rembourse en cinq échéances annuelles égales.",
+           "Elle se demande quelle part de chaque échéance rembourse vraiment sa dette, et combien elle paiera d'intérêts au total.",
+           "Dans cette séance, tu apprends à calculer une échéance, à construire le tableau d'amortissement, à trouver le solde restant dû, et à mesurer le rendement d'un projet."]
+      en: ["Hello and welcome to the Actu-Basics actuarial path! With John, our actuary, here is the fourth session of financial mathematics.",
+           "Marvette borrows ten thousand euros for a car, at six percent a year, and repays it in five equal annual payments.",
+           "She wonders what part of each payment really repays her debt, and how much interest she will pay in total.",
+           "In this session, you learn to compute a payment, to build the amortization schedule, to find the outstanding balance, and to measure the return of a project."]
+
+  - type: scene
+    titre: {fr: "LA QUESTION D'EXAMEN", en: "THE EXAM QUESTION"}
+    decor: bureau-assurance
+    opacite_decor: 0.3
+    x_liste: 620
+    liste:
+      - {texte: {fr: "Prêt de 25 000 € à 3,5 %, 12 échéances annuelles", en: "Loan of €25,000 at 3.5%, 12 annual payments"}, a: [0, 0.4]}
+      - {texte: {fr: "Échéance ? Solde après 10 échéances ?", en: "Payment? Balance after 10 payments?"}, a: [0, 0.8]}
+      - {texte: {fr: "Intérêts dans la 11e échéance ?", en: "Interest in the 11th payment?"}, a: [1, 0.2]}
+    persos: [{nom: cubo-montre, x: 1700, hauteur: 380}]
+    voix:
+      fr: ["À la fin de cette vidéo, tu sauras résoudre ce problème de type examen. Un prêt fictif de vingt-cinq mille euros, au taux effectif de trois virgule cinq pour cent, est remboursé par douze échéances annuelles constantes. Quelle est l'échéance ? Et quel est le solde restant dû après dix échéances ?",
+           "Et quelle part de la onzième échéance paie des intérêts ? On le résoudra ensemble à la fin."]
+      en: ["By the end of this video, you will solve this exam-style problem. A fictional loan of twenty-five thousand euros, at an effective rate of three point five percent, is repaid by twelve level annual payments. What is the payment? And what is the outstanding balance after ten payments?",
+           "And what part of the eleventh payment pays interest? We will solve it together at the end."]
+
+  - type: scene
+    decor: bureau-assurance
+    opacite_decor: 0.35
+    persos: [{nom: cubo-face, x: 960, hauteur: 520}]
+    bulles: [{texte: {fr: "Prérequis : les annuités certaines !", en: "Prerequisite: annuities certain!"}, x: 960, y: 230, largeur: 560, a: [0, 0.2]}]
+    voix:
+      fr: ["Pour cette séance, il te faut le facteur v, l'annuité immédiate a et la valeur acquise s. Tout cela est dans la séance intérêt composé et annuités certaines."]
+      en: ["For this session, you need the factor v, the annuity-immediate a and the accumulated value s. All of this is in the session on compound interest and annuities certain."]
+
+  - type: scene
+    titre: {fr: "AU PROGRAMME", en: "WHAT YOU WILL LEARN"}
+    x_liste: 880
+    liste:
+      - {texte: {fr: "L'échéance constante", en: "The level payment"}, a: [1, 0.0]}
+      - {texte: {fr: "Tableau d'amortissement et solde", en: "Amortization schedule and balance"}, a: [2, 0.0]}
+      - {texte: {fr: "Amortissement constant", en: "Level principal repayment"}, a: [3, 0.0]}
+      - {texte: {fr: "Valeur actuelle nette et rendement", en: "Net present value and yield"}, a: [4, 0.0]}
+    persos: [{nom: john-presente, x: 370, hauteur: 520}]
+    voix:
+      fr: ["Voici les quatre chapitres de cette séance.",
+           "Un, l'échéance constante d'un prêt, grâce à l'équation de valeur.",
+           "Deux, le tableau d'amortissement, et le solde restant dû calculé de deux façons.",
+           "Trois, un autre plan de remboursement, l'amortissement constant.",
+           "Quatre, la valeur actuelle nette et le taux de rendement interne d'un projet."]
+      en: ["Here are the four chapters of this session.",
+           "One, the level payment of a loan, using the equation of value.",
+           "Two, the amortization schedule, and the outstanding balance computed in two ways.",
+           "Three, another repayment plan, level principal repayment.",
+           "Four, the net present value and the internal rate of return of a project."]
+
+  # ------------------------------------------------------------------ chapitre 1 · échéance constante
+  - type: scene
+    titre: {fr: "CHAPITRE 1", en: "CHAPTER 1"}
+    sous_titre: {fr: "l'échéance constante", en: "the level payment"}
+    decor: bureau-executif
+    decor_trace: true
+    ambiance: bureau
+    profondeur: 24
+    objets: [{nom: contrat, x: 1000, y: 580, hauteur: 280, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: lina-reflechie, x: 330, hauteur: 520}]
+    bulles: [{texte: {fr: "Pourquoi pas 10 000 ÷ 5 = 2 000 € ?", en: "Why not 10,000 ÷ 5 = €2,000?"}, x: 1320, y: 330, largeur: 460, a: [0, 0.6]}]
+    voix:
+      fr: ["Passons au chapitre un, l'échéance constante. Lina propose de diviser dix mille euros par cinq, soit deux mille euros par an.",
+           "Mais la banque prête aujourd'hui et reçoit l'argent plus tard. Les échéances doivent donc rembourser le capital et payer les intérêts. Pour les trouver, on écrit une équation de valeur."]
+      en: ["Let us move on to chapter one, the level payment. Lina suggests dividing ten thousand euros by five, which is two thousand euros a year.",
+           "But the bank lends today and gets the money back later. So the payments must repay the capital and pay the interest. To find them, we write an equation of value."]
+
+  - type: definition
+    style: tableau
+    perso_parle: false
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "équation de valeur et échéance constante", en: "equation of value and level payment"}
+    hypotheses:
+      fr: "Un prêt L, reçu à la date 0, est remboursé par n échéances P en fin de période, au taux effectif i.\nÀ la date 0, la valeur actuelle des échéances égale le montant prêté :"
+      en: "A loan L, received at time 0, is repaid by n payments P at the end of each period, at effective rate i.\nAt time 0, the present value of the payments equals the amount lent:"
+    formule: 'L=P\,a_{\overline{n}|}\qquad P=\dfrac{L}{a_{\overline{n}|}}=\dfrac{L\,i}{1-(1+i)^{-n}}'
+    lecture: {fr: "À taux nul seulement, P = L / n", en: "Only at a zero rate, P = L / n"}
+    voix:
+      fr: ["Définition. Un prêt de montant L, reçu à la date zéro, est remboursé par n échéances égales P, en fin de période, au taux effectif i. L'équation de valeur dit qu'à la date zéro, la valeur actuelle des échéances égale le montant prêté. L égale P fois l'annuité immédiate de n périodes. Donc P égale L divisé par cette annuité, c'est-à-dire L fois i, divisé par un moins un plus i puissance moins n.",
+           "Dit simplement, la banque ne fait ni cadeau ni bénéfice caché au taux convenu. Ce qu'elle prête aujourd'hui vaut exactement ce qu'elle recevra, actualisé. À taux nul seulement, l'échéance vaut L divisé par n."]
+      en: ["Definition. A loan of amount L, received at time zero, is repaid by n equal payments P, at the end of each period, at effective rate i. The equation of value says that at time zero, the present value of the payments equals the amount lent. L equals P times the n-period annuity-immediate. So P equals L divided by this annuity, that is, L times i, divided by one minus one plus i to the power minus n.",
+           "Put simply, at the agreed rate, the bank makes no gift and no hidden profit. What it lends today is worth exactly what it will receive, discounted. Only at a zero rate is the payment L divided by n."]
+
+  - type: calcul
+    titre: {fr: "EXEMPLE 1.1", en: "EXAMPLE 1.1"}
+    sous_titre: {fr: "le prêt de Marvette", en: "Marvette's loan"}
+    cartouche: {fr: "10 000 € à 6 % · 5 échéances annuelles constantes", en: "€10,000 at 6% · 5 level annual payments"}
+    lignes:
+      - {largeur: 820, tex: {fr: 'a_{\overline{5}|}=\dfrac{1-1{,}06^{-5}}{0{,}06}=4{,}212364', en: 'a_{\overline{5}|}=\dfrac{1-1.06^{-5}}{0.06}=4.212364'}, a: [0, 0.6]}
+      - {largeur: 820, tex: {fr: 'P=\dfrac{10\,000}{4{,}212364}', en: 'P=\dfrac{10{,}000}{4.212364}'}, a: [1, 0.3]}
+    resultat: {tex: {fr: 'P=2\,373{,}96\ \text{€}', en: 'P=\text{€}2{,}373.96'}, a: [1, 0.8]}
+    verification:
+      a: [2, 0.3]
+      bulle: {fr: "Plus que 2 000 € : il y a les intérêts !", en: "More than €2,000: there is interest!"}
+    voix:
+      fr: ["Exemple résolu, tiré de la séance du site. L'annuité immédiate de cinq ans à six pour cent vaut un moins un virgule zéro six puissance moins cinq, divisé par zéro virgule zéro six, soit quatre virgule deux un deux trois six quatre.",
+           "L'échéance vaut dix mille divisé par ce nombre, soit deux mille trois cent soixante-treize euros quatre-vingt-seize.",
+           "C'est plus que les deux mille euros de Lina, car chaque échéance paie aussi des intérêts."]
+      en: ["Worked example, taken from the site's session. The five-year annuity-immediate at six percent is one minus one point zero six to the power minus five, divided by zero point zero six, which is four point two one two three six four.",
+           "The payment is ten thousand divided by this number, which is two thousand three hundred and seventy-three euros ninety-six.",
+           "It is more than Lina's two thousand euros, because each payment also pays interest."]
+
+  - type: vecto
+    titre: {fr: "EXEMPLE 1.2", en: "EXAMPLE 1.2"}
+    sous_titre: {fr: "ce que contient chaque échéance", en: "what each payment contains"}
+    animation: amortissement
+    donnees: {capital: 10000, taux: 6, annees: 5}
+    perso: cubo-montre
+    bulle: {fr: "Les intérêts fondent !", en: "The interest melts away!"}
+    a_bulle: [2, 0.6]
+    voix:
+      fr: ["Voyons ce que contient chacune des cinq échéances de deux mille trois cent soixante-treize euros quatre-vingt-seize. Toutes les barres ont la même hauteur.",
+           "En orange, les intérêts. Ils sont calculés sur ce qui reste dû. La première année, six pour cent de dix mille euros, six cents euros. Puis ils diminuent, car la dette baisse.",
+           "En bleu, le capital remboursé, ce qui reste de l'échéance. Il augmente d'année en année, de mille sept cent soixante-treize euros quatre-vingt-seize à deux mille deux cent trente-neuf euros cinquante-neuf.",
+           "Au total, Marvette paie cinq fois l'échéance moins dix mille euros, soit mille huit cent soixante-neuf euros quatre-vingt-deux d'intérêts."]
+      en: ["Let us see what each of the five payments of two thousand three hundred and seventy-three euros ninety-six contains. All the bars have the same height.",
+           "In orange, the interest. It is computed on what is still owed. The first year, six percent of ten thousand euros, six hundred euros. Then it shrinks, because the debt goes down.",
+           "In blue, the principal repaid, what is left of the payment. It grows year after year, from one thousand seven hundred and seventy-three euros ninety-six to two thousand two hundred and thirty-nine euros fifty-nine.",
+           "In total, Marvette pays five times the payment minus ten thousand euros, which is one thousand eight hundred and sixty-nine euros eighty-two of interest."]
+
+  - type: exercice
+    sous_titre: {fr: "exercice 1.1 · application", en: "exercise 1.1 · direct application"}
+    pause: 6
+    enonce:
+      fr: "Prêt de 6 000 € à 4 %, remboursé en 3 échéances\nannuelles constantes. Quelle est l'échéance ?"
+      en: "Loan of €6,000 at 4%, repaid in 3 level annual\npayments. What is the payment?"
+    lignes:
+      - {largeur: 820, tex: {fr: 'a_{\overline{3}|}=\dfrac{1-1{,}04^{-3}}{0{,}04}=2{,}775091', en: 'a_{\overline{3}|}=\dfrac{1-1.04^{-3}}{0.04}=2.775091'}, a: [1, 0.4]}
+      - {largeur: 820, tex: {fr: 'P=\dfrac{6\,000}{2{,}775091}', en: 'P=\dfrac{6{,}000}{2.775091}'}, a: [2, 0.3]}
+    resultat: {tex: {fr: 'P=2\,162{,}09\ \text{€}', en: 'P=\text{€}2{,}162.09'}}
+    voix:
+      fr: ["À toi de jouer maintenant ! Un prêt de six mille euros, au taux de quatre pour cent, est remboursé en trois échéances annuelles constantes. Quelle est l'échéance ? Mets la vidéo sur pause.",
+           "L'annuité immédiate de trois ans à quatre pour cent vaut deux virgule sept sept cinq zéro neuf un.",
+           "L'échéance vaut six mille divisé par ce nombre.",
+           "Cela donne deux mille cent soixante-deux euros neuf. C'est bien un peu plus que six mille divisé par trois."]
+      en: ["Your turn now! A loan of six thousand euros, at a rate of four percent, is repaid in three level annual payments. What is the payment? Pause the video.",
+           "The three-year annuity-immediate at four percent is two point seven seven five zero nine one.",
+           "The payment is six thousand divided by this number.",
+           "That gives two thousand one hundred and sixty-two euros nine. It is indeed a little more than six thousand divided by three."]
+
+  # ------------------------------------------------------------------ chapitre 2 · tableau et solde
+  - type: scene
+    titre: {fr: "CHAPITRE 2", en: "CHAPTER 2"}
+    sous_titre: {fr: "tableau d'amortissement et solde", en: "amortization schedule and balance"}
+    decor: bureau-assurance
+    decor_trace: true
+    ambiance: bureau
+    profondeur: 24
+    objets: [{nom: carnet-comptes, x: 1000, y: 580, hauteur: 270, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: marvette-reflechie, x: 330, hauteur: 540}]
+    bulles: [{texte: {fr: "Et si je rembourse tout après 2 ans ?", en: "What if I repay everything after 2 years?"}, x: 1320, y: 340, largeur: 440, a: [0, 0.6]}]
+    voix:
+      fr: ["Passons au chapitre deux, le tableau d'amortissement et le solde restant dû. Marvette se demande combien elle devrait si elle voulait tout rembourser après deux ans.",
+           "Pour le savoir, on suit la dette année par année, ou on la calcule directement, de deux façons qui donnent le même résultat."]
+      en: ["Let us move on to chapter two, the amortization schedule and the outstanding balance. Marvette wonders how much she would owe if she wanted to repay everything after two years.",
+           "To find out, we follow the debt year by year, or we compute it directly, in two ways that give the same result."]
+
+  - type: definition
+    style: tableau
+    perso_parle: false
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "intérêts, capital remboursé, solde", en: "interest, principal repaid, balance"}
+    hypotheses:
+      fr: "À l'échéance k, les intérêts portent sur le solde du début, le reste de P rembourse le capital.\nLe solde après k échéances se calcule par l'avenir (prospectif) ou par le passé (rétrospectif) :"
+      en: "At payment k, interest is charged on the opening balance, the rest of P repays principal.\nThe balance after k payments is computed from the future (prospective) or the past (retrospective):"
+    formule: 'I_{k}=i\,B_{k-1}\quad B_{k}=B_{k-1}-(P-I_{k})\quad B_{k}=P\,a_{\overline{n-k}|}=L(1+i)^{k}-P\,s_{\overline{k}|}'
+    lecture: {fr: "Les deux méthodes donnent le même solde", en: "Both methods give the same balance"}
+    voix:
+      fr: ["Définition. À l'échéance numéro k, les intérêts valent i fois le solde du début de période, B k moins un. Le reste de l'échéance, P moins les intérêts, rembourse le capital, et le nouveau solde B k est l'ancien moins ce remboursement.",
+           "Le solde après k échéances se calcule aussi directement. Par la méthode prospective, c'est la valeur actuelle des échéances qui restent, P fois l'annuité de n moins k périodes. Par la méthode rétrospective, c'est le prêt capitalisé jusqu'à la date k, moins la valeur acquise des échéances déjà payées. Les deux donnent le même solde."]
+      en: ["Definition. At payment number k, the interest is i times the opening balance, B k minus one. The rest of the payment, P minus the interest, repays principal, and the new balance B k is the old one minus this repayment.",
+           "The balance after k payments can also be computed directly. With the prospective method, it is the present value of the remaining payments, P times the annuity of n minus k periods. With the retrospective method, it is the loan accumulated to time k, minus the accumulated value of the payments already made. Both give the same balance."]
+
+  - type: tableau
+    titre: {fr: "EXEMPLE 2.1", en: "EXAMPLE 2.1"}
+    sous_titre: {fr: "le tableau d'amortissement de Marvette", en: "Marvette's amortization schedule"}
+    colonnes: [{fr: "Échéance", en: "Payment"}, {fr: "Intérêts", en: "Interest"}, {fr: "Capital remboursé", en: "Principal repaid"}, {fr: "Solde", en: "Balance"}]
+    lignes:
+      - [{fr: "1", en: "1"}, {fr: "600,00 €", en: "€600.00"}, {fr: "1 773,96 €", en: "€1,773.96"}, {fr: "8 226,04 €", en: "€8,226.04"}]
+      - [{fr: "2", en: "2"}, {fr: "493,56 €", en: "€493.56"}, {fr: "1 880,40 €", en: "€1,880.40"}, {fr: "6 345,63 €", en: "€6,345.63"}]
+      - [{fr: "3", en: "3"}, {fr: "380,74 €", en: "€380.74"}, {fr: "1 993,23 €", en: "€1,993.23"}, {fr: "4 352,41 €", en: "€4,352.41"}]
+      - [{fr: "4", en: "4"}, {fr: "261,14 €", en: "€261.14"}, {fr: "2 112,82 €", en: "€2,112.82"}, {fr: "2 239,59 €", en: "€2,239.59"}]
+      - [{fr: "5", en: "5"}, {fr: "134,38 €", en: "€134.38"}, {fr: "2 239,59 €", en: "€2,239.59"}, {fr: "0,00 €", en: "€0.00"}]
+    a_lignes: {0: [0, 0.3], 1: [0, 0.45], 2: [0, 0.6], 3: [0, 0.75], 4: [0, 0.9]}
+    reponses: [1, 2, 3]
+    a_reponses: {0: [1, 0.2], 1: [1, 0.5], 2: [1, 0.8], 3: [2, 0.3], 4: [2, 0.7]}
+    surligne: [{ligne: 4, colonne: 3, a: [3, 0.2], etiquette: {fr: "la dette est soldée", en: "the debt is paid off"}}]
+    voix:
+      fr: ["Exemple résolu. On construit le tableau d'amortissement du prêt de Marvette, cinq échéances de deux mille trois cent soixante-treize euros quatre-vingt-seize, au taux de six pour cent.",
+           "Première échéance, intérêts de six cents euros, capital remboursé de mille sept cent soixante-treize euros quatre-vingt-seize, il reste huit mille deux cent vingt-six euros quatre. Deuxième échéance, intérêts de six pour cent de ce solde, quatre cent quatre-vingt-treize euros cinquante-six, et il reste six mille trois cent quarante-cinq euros soixante-trois. Troisième échéance, trois cent quatre-vingts euros soixante-quatorze d'intérêts.",
+           "On continue de la même façon jusqu'à la cinquième échéance, qui rembourse exactement le dernier solde, deux mille deux cent trente-neuf euros cinquante-neuf.",
+           "Le solde final vaut zéro. La dette est soldée, ce qui confirme que l'échéance était juste."]
+      en: ["Worked example. We build the amortization schedule of Marvette's loan, five payments of two thousand three hundred and seventy-three euros ninety-six, at a rate of six percent.",
+           "First payment, interest of six hundred euros, principal repaid of one thousand seven hundred and seventy-three euros ninety-six, and eight thousand two hundred and twenty-six euros four remain. Second payment, interest of six percent of this balance, four hundred and ninety-three euros fifty-six, and six thousand three hundred and forty-five euros sixty-three remain. Third payment, three hundred and eighty euros seventy-four of interest.",
+           "We go on in the same way up to the fifth payment, which repays exactly the last balance, two thousand two hundred and thirty-nine euros fifty-nine.",
+           "The final balance is zero. The debt is paid off, which confirms that the payment was right."]
+
+  - type: calcul
+    titre: {fr: "EXEMPLE 2.2", en: "EXAMPLE 2.2"}
+    sous_titre: {fr: "le solde après 2 échéances, deux méthodes", en: "the balance after 2 payments, two methods"}
+    cartouche: {fr: "P = 2 373,964 € · a 3 = 2,673012 · s 2 = 2,06 · 1,06 au carré = 1,1236", en: "P = €2,373.964 · a 3 = 2.673012 · s 2 = 2.06 · 1.06 squared = 1.1236"}
+    lignes:
+      - {largeur: 820, tex: {fr: '2\,373{,}964\times 2{,}673012=6\,345{,}63\ \text{€}', en: '2{,}373.964\times 2.673012=\text{€}6{,}345.63'}, a: [0, 0.6]}
+      - {largeur: 820, tex: {fr: '11\,236-2\,373{,}964\times 2{,}06', en: '11{,}236-2{,}373.964\times 2.06'}, a: [1, 0.5]}
+    resultat: {tex: {fr: 'B_{2}=6\,345{,}63\ \text{€}', en: 'B_{2}=\text{€}6{,}345.63'}, a: [2, 0.2]}
+    voix:
+      fr: ["Exemple résolu. Méthode prospective, on regarde l'avenir. Après deux échéances, il en reste trois. Le solde vaut l'échéance fois l'annuité de trois ans, deux virgule six sept trois zéro un deux. Cela donne six mille trois cent quarante-cinq euros soixante-trois.",
+           "Méthode rétrospective, on regarde le passé. Les dix mille euros prêtés, capitalisés deux ans, valent onze mille deux cent trente-six euros. On retire la valeur acquise des deux échéances payées, l'échéance fois deux virgule zéro six.",
+           "On retrouve le même solde, six mille trois cent quarante-cinq euros soixante-trois, comme dans le tableau. On garde l'échéance avec trois décimales pour éviter un écart d'arrondi."]
+      en: ["Worked example. Prospective method, we look at the future. After two payments, three remain. The balance is the payment times the three-year annuity, two point six seven three zero one two. That gives six thousand three hundred and forty-five euros sixty-three.",
+           "Retrospective method, we look at the past. The ten thousand euros lent, accumulated for two years, are worth eleven thousand two hundred and thirty-six euros. We subtract the accumulated value of the two payments made, the payment times two point zero six.",
+           "We find the same balance, six thousand three hundred and forty-five euros sixty-three, as in the schedule. We keep the payment to three decimals to avoid a rounding gap."]
+
+  - type: erreur
+    titre: {fr: "ERREUR FRÉQUENTE", en: "COMMON MISTAKE"}
+    bulle: {fr: "Toujours 600 € ?", en: "Always €600?"}
+    faux: {fr: 'I_{3}=0{,}06\times 10\,000=600\ \text{€}', en: 'I_{3}=0.06\times 10{,}000=\text{€}600'}
+    explication: {fr: '\text{intérêts : sur le solde restant}', en: '\text{interest: on the remaining balance}'}
+    cartouche: {fr: "Chaque année, les intérêts se calculent sur ce qui reste dû.", en: "Each year, interest is computed on what is still owed."}
+    correction: {fr: 'I_{3}=0{,}06\times 6\,345{,}63=380{,}74\ \text{€}', en: 'I_{3}=0.06\times 6{,}345.63=\text{€}380.74'}
+    voix:
+      fr: ["Erreur fréquente, calculer les intérêts sur le prêt de départ à chaque échéance. On trouverait six cents euros d'intérêts dans la troisième échéance, comme dans la première.",
+           "Mais à la troisième échéance, Marvette ne doit plus que six mille trois cent quarante-cinq euros soixante-trois. Les intérêts valent six pour cent de ce solde, trois cent quatre-vingts euros soixante-quatorze."]
+      en: ["A common mistake is computing interest on the original loan at every payment. We would find six hundred euros of interest in the third payment, as in the first.",
+           "But at the third payment, Marvette only owes six thousand three hundred and forty-five euros sixty-three. The interest is six percent of this balance, three hundred and eighty euros seventy-four."]
+
+  # ------------------------------------------------------------------ chapitre 3 · amortissement constant
+  - type: scene
+    titre: {fr: "CHAPITRE 3", en: "CHAPTER 3"}
+    sous_titre: {fr: "amortissement constant", en: "level principal repayment"}
+    decor: bureau-assurance
+    decor_trace: true
+    ambiance: bureau
+    profondeur: 24
+    objets: [{nom: calculatrice, x: 1000, y: 590, hauteur: 260, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: lina-determinee, x: 330, hauteur: 520}]
+    bulles: [{texte: {fr: "Et mes 2 000 € par an, alors ?", en: "So what about my €2,000 a year?"}, x: 1320, y: 340, largeur: 440, a: [0, 0.6]}]
+    voix:
+      fr: ["Passons au chapitre trois, l'amortissement constant. L'idée de Lina existe vraiment, à une condition.",
+           "On rembourse chaque année la même part de capital, deux mille euros, et l'on paie en plus les intérêts du solde. L'échéance n'est alors plus constante."]
+      en: ["Let us move on to chapter three, level principal repayment. Lina's idea really exists, on one condition.",
+           "We repay the same share of principal every year, two thousand euros, and we also pay interest on the balance. The payment is then no longer level."]
+
+  - type: definition
+    style: tableau
+    perso_parle: false
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "amortissement constant", en: "level principal repayment"}
+    hypotheses:
+      fr: "Dans un plan à amortissement constant, le capital remboursé est le même à chaque échéance : A = L / n.\nLe solde baisse en ligne droite, et l'échéance k vaut A plus les intérêts du solde :"
+      en: "In a level principal plan, the principal repaid is the same at each payment: A = L / n.\nThe balance falls in a straight line, and payment k is A plus the interest on the balance:"
+    formule: 'A=\dfrac{L}{n}\qquad B_{k}=L-k\,A\qquad P_{k}=A+i\,B_{k-1}'
+    lecture: {fr: "Les échéances diminuent d'année en année si i > 0", en: "Payments decrease year after year if i > 0"}
+    voix:
+      fr: ["Définition. Dans un plan à amortissement constant, le capital remboursé est le même à chaque échéance, A égale L divisé par n. Le solde après k échéances vaut L moins k fois A, il baisse en ligne droite. L'échéance numéro k vaut A plus i fois le solde du début de période.",
+           "Dit simplement, la part de capital est fixe, et les intérêts diminuent avec la dette. Les échéances sont donc plus lourdes au début, puis elles baissent. C'est un autre plan que le prêt à échéances constantes."]
+      en: ["Definition. In a level principal plan, the principal repaid is the same at each payment, A equals L divided by n. The balance after k payments is L minus k times A, it falls in a straight line. Payment number k is A plus i times the opening balance.",
+           "Put simply, the principal share is fixed, and the interest shrinks with the debt. So payments are heavier at first, then they decrease. It is a different plan from the level payment loan."]
+
+  - type: calcul
+    titre: {fr: "EXEMPLE 3.1", en: "EXAMPLE 3.1"}
+    sous_titre: {fr: "le même prêt, autre plan", en: "the same loan, another plan"}
+    cartouche: {fr: "10 000 € à 6 % sur 5 ans · A = 2 000 € par an", en: "€10,000 at 6% over 5 years · A = €2,000 a year"}
+    lignes:
+      - {largeur: 820, tex: {fr: 'P_{1}=2\,000+0{,}06\times 10\,000=2\,600\ \text{€}', en: 'P_{1}=2{,}000+0.06\times 10{,}000=\text{€}2{,}600'}, a: [0, 0.6]}
+      - {largeur: 820, tex: {fr: 'P_{5}=2\,000+0{,}06\times 2\,000=2\,120\ \text{€}', en: 'P_{5}=2{,}000+0.06\times 2{,}000=\text{€}2{,}120'}, a: [1, 0.4]}
+    resultat: {tex: {fr: '\text{intérêts}=1\,800\ \text{€}', en: '\text{interest}=\text{€}1{,}800'}, a: [2, 0.5]}
+    verification:
+      a: [3, 0.3]
+      bulle: {fr: "Échéances constantes : 1 869,82 €", en: "Level payments: €1,869.82"}
+    voix:
+      fr: ["Exemple résolu. Le même prêt de dix mille euros à six pour cent, sur cinq ans, avec amortissement constant de deux mille euros. La première échéance vaut deux mille euros plus six pour cent de dix mille euros, soit deux mille six cents euros.",
+           "La dernière échéance porte sur un solde de deux mille euros. Elle vaut deux mille plus cent vingt, soit deux mille cent vingt euros.",
+           "Les intérêts totaux valent six pour cent de dix mille, huit mille, six mille, quatre mille et deux mille euros, soit mille huit cents euros.",
+           "C'est moins que les mille huit cent soixante-neuf euros quatre-vingt-deux du prêt à échéances constantes, car le capital est remboursé plus vite au début."]
+      en: ["Worked example. The same loan of ten thousand euros at six percent, over five years, with level principal of two thousand euros. The first payment is two thousand euros plus six percent of ten thousand euros, which is two thousand six hundred euros.",
+           "The last payment is on a balance of two thousand euros. It is two thousand plus one hundred and twenty, which is two thousand one hundred and twenty euros.",
+           "Total interest is six percent of ten thousand, eight thousand, six thousand, four thousand and two thousand euros, which is one thousand eight hundred euros.",
+           "That is less than the one thousand eight hundred and sixty-nine euros eighty-two of the level payment loan, because principal is repaid faster at the start."]
+
+  # ------------------------------------------------------------------ chapitre 4 · VAN et TRI
+  - type: scene
+    titre: {fr: "CHAPITRE 4", en: "CHAPTER 4"}
+    sous_titre: {fr: "valeur actuelle nette et rendement", en: "net present value and yield"}
+    decor: bureau-executif
+    decor_trace: true
+    ambiance: bureau
+    profondeur: 24
+    objets: [{nom: tablette-graphique, x: 1000, y: 580, hauteur: 280, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: john-determine, x: 330, hauteur: 560}]
+    bulles: [{texte: {fr: "Ce projet rapporte-t-il assez ?", en: "Does this project earn enough?"}, x: 1320, y: 340, largeur: 440, a: [0, 0.6]}]
+    voix:
+      fr: ["Passons au chapitre quatre, la valeur actuelle nette et le taux de rendement interne. Cette fois, c'est Actu-Basics Assurance, une entreprise fictive, qui investit.",
+           "John doit dire si un projet rapporte assez. Les mêmes outils servent, mais on les lit dans l'autre sens."]
+      en: ["Let us move on to chapter four, the net present value and the internal rate of return. This time, it is Actu-Basics Insurance, a fictional company, that invests.",
+           "John must say whether a project earns enough. The same tools are used, but read the other way round."]
+
+  - type: definition
+    style: tableau
+    perso_parle: false
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "VAN et TRI", en: "NPV and IRR"}
+    hypotheses:
+      fr: "Un projet a des flux C t aux dates t = 0, …, m (négatifs pour les dépenses).\nSa VAN au taux j les actualise tous ; son TRI est un taux qui annule la VAN :"
+      en: "A project has cash flows C t at times t = 0, …, m (negative for spending).\nIts NPV at rate j discounts them all; its IRR is a rate that makes the NPV zero:"
+    formule: '\mathrm{VAN}(j)=\sum_{t=0}^{m}\dfrac{C_{t}}{(1+j)^{t}}\qquad \mathrm{TRI}\ :\ \mathrm{VAN}(j)=0'
+    lecture: {fr: "VAN positive au taux exigé : le projet crée de la valeur", en: "Positive NPV at the required rate: the project creates value"}
+    voix:
+      fr: ["Définition. Un projet a des flux C t aux dates zéro à m, négatifs pour les dépenses et positifs pour les recettes. Sa valeur actuelle nette au taux j est la somme de ces flux actualisés au taux j. Son taux de rendement interne est un taux j qui annule la valeur actuelle nette.",
+           "Dit simplement, la valeur actuelle nette dit combien le projet crée de valeur au taux exigé. Le taux de rendement interne résume ce que le projet rapporte par an. Attention, si les flux changent de signe plusieurs fois, il peut y avoir plusieurs taux de rendement interne, ou aucun."]
+      en: ["Definition. A project has cash flows C t at times zero to m, negative for spending and positive for income. Its net present value at rate j is the sum of these flows discounted at rate j. Its internal rate of return is a rate j that makes the net present value zero.",
+           "Put simply, the net present value says how much value the project creates at the required rate. The internal rate of return sums up what the project earns per year. Be careful, if the flows change sign several times, there may be several internal rates of return, or none."]
+
+  - type: calcul
+    titre: {fr: "EXEMPLE 4.1", en: "EXAMPLE 4.1"}
+    sous_titre: {fr: "un projet simple", en: "a simple project"}
+    cartouche: {fr: "−1 000 € aujourd'hui · +600 € dans 1 an · +600 € dans 2 ans", en: "−€1,000 today · +€600 in 1 year · +€600 in 2 years"}
+    lignes:
+      - {largeur: 820, tex: {fr: '\mathrm{VAN}(10\ \%)=-1\,000+\dfrac{600}{1{,}1}+\dfrac{600}{1{,}21}=41{,}32', en: '\mathrm{NPV}(10\%)=-1{,}000+\dfrac{600}{1.1}+\dfrac{600}{1.21}=41.32'}, a: [0, 0.7]}
+      - {largeur: 820, tex: {fr: 'x=\dfrac{1}{1+j}\ :\ 600x^{2}+600x-1\,000=0', en: 'x=\dfrac{1}{1+j}:\ 600x^{2}+600x-1{,}000=0'}, a: [1, 0.4]}
+      - {largeur: 820, tex: {fr: 'x=\dfrac{-600+1\,661{,}3248}{1\,200}=0{,}884437', en: 'x=\dfrac{-600+1{,}661.3248}{1{,}200}=0.884437'}, a: [2, 0.4]}
+    resultat: {tex: {fr: 'j=13{,}0662\ \%', en: 'j=13.0662\%'}, a: [3, 0.3]}
+    voix:
+      fr: ["Exemple résolu, tiré de la séance du site. Le projet coûte mille euros aujourd'hui et rapporte six cents euros dans un an et dans deux ans. Au taux exigé de dix pour cent, la valeur actuelle nette vaut moins mille, plus six cents sur un virgule un, plus six cents sur un virgule vingt et un, soit quarante et un euros trente-deux. Elle est positive.",
+           "Pour le taux de rendement interne, on pose x égal un sur un plus j. La valeur actuelle nette nulle donne une équation du second degré, six cents x carré plus six cents x moins mille égale zéro.",
+           "Le discriminant vaut deux millions sept cent soixante mille, sa racine mille six cent soixante et un virgule trois deux quatre huit. La racine positive vaut x égal zéro virgule huit huit quatre quatre trois sept.",
+           "Donc j vaut un sur x moins un, soit treize virgule zéro six six deux pour cent. C'est plus que dix pour cent, ce qui confirme la valeur actuelle nette positive."]
+      en: ["Worked example, taken from the site's session. The project costs one thousand euros today and brings in six hundred euros in one year and in two years. At the required rate of ten percent, the net present value is minus one thousand, plus six hundred over one point one, plus six hundred over one point two one, which is forty-one euros thirty-two. It is positive.",
+           "For the internal rate of return, we set x equal to one over one plus j. A zero net present value gives a quadratic equation, six hundred x squared plus six hundred x minus one thousand equals zero.",
+           "The discriminant is two million seven hundred and sixty thousand, its square root one thousand six hundred and sixty-one point three two four eight. The positive root is x equals zero point eight eight four four three seven.",
+           "So j is one over x minus one, which is thirteen point zero six six two percent. That is more than ten percent, which confirms the positive net present value."]
+
+  - type: exercice
+    sous_titre: {fr: "exercice 4.1 · intermédiaire", en: "exercise 4.1 · intermediate"}
+    pause: 8
+    enonce:
+      fr: "Un projet coûte 2 000 € et rapporte 1 200 € dans 1 an\net dans 2 ans. VAN à 8 % ? Quel est son TRI ?"
+      en: "A project costs €2,000 and brings in €1,200 in 1 year\nand in 2 years. NPV at 8%? What is its IRR?"
+    lignes:
+      - {largeur: 820, tex: {fr: '-2\,000+\dfrac{1\,200}{1{,}08}+\dfrac{1\,200}{1{,}08^{2}}=139{,}92\ \text{€}', en: '-2{,}000+\dfrac{1{,}200}{1.08}+\dfrac{1{,}200}{1.08^{2}}=\text{€}139.92'}, a: [1, 0.5]}
+      - {largeur: 820, tex: {fr: '\text{flux}=2\times(-1\,000\ ;\ 600\ ;\ 600)', en: '\text{flows}=2\times(-1{,}000;\ 600;\ 600)'}, a: [2, 0.4]}
+    resultat: {tex: {fr: '\mathrm{TRI}=13{,}0662\ \%', en: '\mathrm{IRR}=13.0662\%'}}
+    voix:
+      fr: ["À toi de jouer ! Un projet coûte deux mille euros aujourd'hui et rapporte mille deux cents euros dans un an et dans deux ans. Calcule sa valeur actuelle nette à huit pour cent, puis son taux de rendement interne. Mets la vidéo sur pause.",
+           "La valeur actuelle nette vaut moins deux mille, plus mille deux cents sur un virgule zéro huit, plus mille deux cents sur un virgule zéro huit au carré. Cela donne cent trente-neuf euros quatre-vingt-douze.",
+           "Pour le taux de rendement interne, remarque que tous les flux sont le double de ceux de l'exemple quatre point un. Multiplier tous les flux par deux ne change pas le taux qui annule la somme.",
+           "Le taux de rendement interne vaut donc encore treize virgule zéro six six deux pour cent."]
+      en: ["Your turn! A project costs two thousand euros today and brings in one thousand two hundred euros in one year and in two years. Compute its net present value at eight percent, then its internal rate of return. Pause the video.",
+           "The net present value is minus two thousand, plus one thousand two hundred over one point zero eight, plus one thousand two hundred over one point zero eight squared. That gives one hundred and thirty-nine euros ninety-two.",
+           "For the internal rate of return, notice that all the flows are double those of example four point one. Multiplying all the flows by two does not change the rate that makes the sum zero.",
+           "So the internal rate of return is again thirteen point zero six six two percent."]
+
+  - type: scene
+    titre: {fr: "HYPOTHÈSES ET LIMITES", en: "ASSUMPTIONS AND LIMITS"}
+    decor: bureau-assurance
+    opacite_decor: 0.3
+    x_liste: 640
+    liste:
+      - {texte: {fr: "Taux effectif de la même période que les échéances", en: "Effective rate for the same period as payments"}, a: [0, 0.3]}
+      - {texte: {fr: "Arrondis : dernière échéance parfois ajustée", en: "Rounding: last payment sometimes adjusted"}, a: [0, 0.8]}
+      - {texte: {fr: "Frais, assurance, taux variable : non inclus", en: "Fees, insurance, variable rate: not included"}, a: [1, 0.3]}
+    persos: [{nom: lina-reflechie, x: 330, hauteur: 520}]
+    voix:
+      fr: ["Ces formules supposent des échéances régulières en fin de période, et un taux effectif de la même période. Un taux nominal mensuel doit d'abord être converti, comme dans la séance taux nominaux et paiements mensuels. En pratique, les arrondis au centime laissent parfois un petit écart, et la dernière échéance est ajustée.",
+           "Les frais, l'assurance emprunteur, les taux variables et la fiscalité ne sont pas inclus. Un vrai crédit demande donc de les ajouter avant de comparer des offres."]
+      en: ["These formulas assume regular payments at the end of each period, and an effective rate for the same period. A monthly nominal rate must first be converted, as in the session on nominal rates and monthly payments. In practice, rounding to the cent sometimes leaves a small gap, and the last payment is adjusted.",
+           "Fees, borrower insurance, variable rates and taxes are not included. So a real loan requires adding them before comparing offers."]
+
+  - type: exercice
+    sous_titre: {fr: "exercice 4.2 · type examen", en: "exercise 4.2 · exam style"}
+    pause: 10
+    enonce:
+      fr: "25 000 € à 3,5 %, 12 échéances annuelles constantes.\n(a) Échéance ? (b) Solde après 10 ? (c) Intérêts 11e ?"
+      en: "€25,000 at 3.5%, 12 level annual payments.\n(a) Payment? (b) Balance after 10? (c) Interest, 11th?"
+    lignes:
+      - {largeur: 820, tex: {fr: '(a)\ P=\dfrac{25\,000}{9{,}663334}=2\,587{,}10\ \text{€}', en: '(a)\ P=\dfrac{25{,}000}{9.663334}=\text{€}2{,}587.10'}, a: [1, 0.5]}
+      - {largeur: 820, tex: {fr: '(b)\ B_{10}=P\,a_{\overline{2}|}=4\,914{,}70\ \text{€}', en: '(b)\ B_{10}=P\,a_{\overline{2}|}=\text{€}4{,}914.70'}, a: [2, 0.5]}
+      - {largeur: 820, tex: {fr: '(c)\ 0{,}035\times 4\,914{,}70', en: '(c)\ 0.035\times 4{,}914.70'}, a: [3, 0.4]}
+    resultat: {tex: {fr: '(c)\ 172{,}01\ \text{€}', en: '(c)\ \text{€}172.01'}}
+    voix:
+      fr: ["Voici le problème de type examen du début. Un prêt de vingt-cinq mille euros, à trois virgule cinq pour cent, est remboursé par douze échéances annuelles constantes. Calcule l'échéance, le solde après dix échéances, et les intérêts contenus dans la onzième. Mets la vidéo sur pause.",
+           "Pour la question a, l'annuité immédiate de douze ans à trois virgule cinq pour cent vaut neuf virgule six six trois trois trois quatre. L'échéance vaut vingt-cinq mille divisé par ce nombre, soit deux mille cinq cent quatre-vingt-sept euros dix.",
+           "Pour la question b, méthode prospective. Il reste deux échéances, donc le solde vaut l'échéance fois l'annuité de deux ans, un virgule huit neuf neuf six neuf quatre. Cela donne quatre mille neuf cent quatorze euros soixante-dix.",
+           "Pour la question c, les intérêts de la onzième échéance portent sur ce solde. Trois virgule cinq pour cent de quatre mille neuf cent quatorze euros soixante-dix donnent cent soixante-douze euros un. Le reste de l'échéance, deux mille quatre cent quinze euros neuf, rembourse le capital."]
+      en: ["Here is the exam-style problem from the start. A loan of twenty-five thousand euros, at three point five percent, is repaid by twelve level annual payments. Compute the payment, the balance after ten payments, and the interest in the eleventh. Pause the video.",
+           "For question a, the twelve-year annuity-immediate at three point five percent is nine point six six three three three four. The payment is twenty-five thousand divided by this number, which is two thousand five hundred and eighty-seven euros ten.",
+           "For question b, prospective method. Two payments remain, so the balance is the payment times the two-year annuity, one point eight nine nine six nine four. That gives four thousand nine hundred and fourteen euros seventy.",
+           "For question c, the interest in the eleventh payment is charged on this balance. Three point five percent of four thousand nine hundred and fourteen euros seventy gives one hundred and seventy-two euros one. The rest of the payment, two thousand four hundred and fifteen euros nine, repays principal."]
+
+  - type: scene
+    titre: {fr: "RÉSUMÉ", en: "SUMMARY"}
+    x_liste: 640
+    liste:
+      - {texte: {fr: "L = P a n, donc P = L / a n", en: "L = P a n, so P = L / a n"}, a: [0, 0.3]}
+      - {texte: {fr: "Intérêts = i fois le solde du début", en: "Interest = i times the opening balance"}, a: [1, 0.2]}
+      - {texte: {fr: "Solde : prospectif = rétrospectif", en: "Balance: prospective = retrospective"}, a: [1, 0.7]}
+      - {texte: {fr: "VAN au taux exigé · TRI : VAN = 0", en: "NPV at the required rate · IRR: NPV = 0"}, a: [2, 0.3]}
+    persos: [{nom: john-joie, x: 330, hauteur: 560}]
+    voix:
+      fr: ["Résumons. L'équation de valeur dit que le prêt égale l'échéance fois l'annuité immédiate. L'échéance vaut donc le prêt divisé par cette annuité.",
+           "Dans chaque échéance, les intérêts valent i fois le solde du début de période, et le reste rembourse le capital. Le solde se calcule par l'avenir ou par le passé, avec le même résultat.",
+           "Pour un projet, la valeur actuelle nette au taux exigé dit s'il crée de la valeur, et le taux de rendement interne est le taux qui l'annule."]
+      en: ["Let us sum up. The equation of value says that the loan equals the payment times the annuity-immediate. So the payment is the loan divided by this annuity.",
+           "In each payment, the interest is i times the opening balance, and the rest repays principal. The balance is computed from the future or from the past, with the same result.",
+           "For a project, the net present value at the required rate says whether it creates value, and the internal rate of return is the rate that makes it zero."]
+
+  - type: retenir
+    bruitages: [{nom: jingle, a: [2, 1.0, 0.4], volume: 2.5}]
+    pause_fin: 3.0
+    formule: 'P=\dfrac{L}{a_{\overline{n}|}}\qquad I_{k}=i\,B_{k-1}\qquad B_{k}=P\,a_{\overline{n-k}|}'
+    phrase:
+      fr: "Les intérêts se paient toujours sur ce qui reste dû : c'est pour cela qu'ils fondent au fil du prêt."
+      en: "Interest is always paid on what is still owed: that is why it melts away over the loan."
+    bulle: {fr: "Ta réponse en commentaire !", en: "Your answer in the comments!"}
+    suite: {fr: "Séance suivante : Obligations et courbe des taux", en: "Next session: Bonds and the yield curve"}
+    voix:
+      fr: ["À retenir, les intérêts se paient toujours sur ce qui reste dû. C'est pour cela qu'ils diminuent au fil du prêt, pendant que le capital remboursé augmente.",
+           "Et toi, voici ta question. Un prêt de six mille euros à quatre pour cent est remboursé sur trois ans, avec amortissement constant. Combien vaut la première échéance ? Donne ta réponse en commentaire, avec ton calcul ! Si cette séance t'a aidé, clique sur j'aime, partage la vidéo et abonne-toi pour suivre le parcours actuariel.",
+           "Merci d'avoir suivi cette séance, et bravo d'être allé jusqu'au bout ! Dans la prochaine vidéo, obligations et courbe des taux, nous verrons comment se calcule le prix d'une obligation. À très bientôt !"]
+      en: ["Key takeaway, interest is always paid on what is still owed. That is why it decreases over the loan, while the principal repaid increases.",
+           "Now here is your question. A loan of six thousand euros at four percent is repaid over three years, with level principal repayment. What is the first payment? Give your answer in the comments, with your working! If this session helped you, like the video, share it and subscribe to follow the actuarial path.",
+           "Thanks for watching this session, and well done for making it to the end! In the next video, bonds and the yield curve, we will see how the price of a bond is computed. See you very soon!"]
+
+verifier:
+  - {expression: "(1 - 1.06 ** -5) / 0.06", attendu: 4.212364, tolerance: 0.000001, libelle: "Ex. 1.1 : a 5"}
+  - {expression: "10000 * 0.06 / (1 - 1.06 ** -5)", attendu: 2373.96, tolerance: 0.005, libelle: "Ex. 1.1 : échéance"}
+  - {expression: "5 * 10000 * 0.06 / (1 - 1.06 ** -5) - 10000", attendu: 1869.82, tolerance: 0.005, libelle: "Ex. 1.2 : intérêts totaux"}
+  - {expression: "10000 * 0.06 / (1 - 1.06 ** -5) - 600", attendu: 1773.96, tolerance: 0.005, libelle: "Ex. 1.2 et 2.1 : capital 1"}
+  - {expression: "(1 - 1.04 ** -3) / 0.04", attendu: 2.775091, tolerance: 0.000001, libelle: "Exercice 1.1 : a 3"}
+  - {expression: "6000 * 0.04 / (1 - 1.04 ** -3)", attendu: 2162.09, tolerance: 0.005, libelle: "Exercice 1.1 : échéance"}
+  - {expression: "10000 - (10000 * 0.06 / (1 - 1.06 ** -5) - 600)", attendu: 8226.04, tolerance: 0.005, libelle: "Ex. 2.1 : solde 1"}
+  - {expression: "0.06 * 8226.036", attendu: 493.56, tolerance: 0.005, libelle: "Ex. 2.1 : intérêts 2"}
+  - {expression: "2373.964 - 493.562", attendu: 1880.40, tolerance: 0.005, libelle: "Ex. 2.1 : capital 2"}
+  - {expression: "10000 * 0.06 / (1 - 1.06 ** -5) * (1 - 1.06 ** -3) / 0.06", attendu: 6345.63, tolerance: 0.005, libelle: "Ex. 2.1 et 2.2 : solde 2"}
+  - {expression: "0.06 * 6345.634", attendu: 380.74, tolerance: 0.005, libelle: "Ex. 2.1 et erreur : intérêts 3"}
+  - {expression: "2373.964 - 380.738", attendu: 1993.23, tolerance: 0.005, libelle: "Ex. 2.1 : capital 3"}
+  - {expression: "10000 * 0.06 / (1 - 1.06 ** -5) * (1 - 1.06 ** -2) / 0.06", attendu: 4352.41, tolerance: 0.005, libelle: "Ex. 2.1 : solde 3"}
+  - {expression: "0.06 * 4352.406", attendu: 261.14, tolerance: 0.005, libelle: "Ex. 2.1 : intérêts 4"}
+  - {expression: "2373.964 - 261.144", attendu: 2112.82, tolerance: 0.005, libelle: "Ex. 2.1 : capital 4"}
+  - {expression: "10000 * 0.06 / (1 - 1.06 ** -5) * (1 - 1.06 ** -1) / 0.06", attendu: 2239.59, tolerance: 0.005, libelle: "Ex. 2.1 : solde 4 et capital 5"}
+  - {expression: "0.06 * 2239.589", attendu: 134.38, tolerance: 0.005, libelle: "Ex. 2.1 : intérêts 5"}
+  - {expression: "(1 - 1.06 ** -3) / 0.06", attendu: 2.673012, tolerance: 0.000001, libelle: "Ex. 2.2 : a 3"}
+  - {expression: "2373.964 * 2.673012", attendu: 6345.63, tolerance: 0.005, libelle: "Ex. 2.2 : prospectif"}
+  - {expression: "1.06 ** 2", attendu: 1.1236, tolerance: 0.000001, libelle: "Ex. 2.2 : facteur"}
+  - {expression: "(1.06 ** 2 - 1) / 0.06", attendu: 2.06, tolerance: 0.000001, libelle: "Ex. 2.2 : s 2"}
+  - {expression: "11236 - 2373.964 * 2.06", attendu: 6345.63, tolerance: 0.005, libelle: "Ex. 2.2 : rétrospectif"}
+  - {expression: "0.06 * 10000", attendu: 600, tolerance: 0.000001, libelle: "Erreur : 6 % du prêt initial"}
+  - {expression: "2000 + 0.06 * 10000", attendu: 2600, tolerance: 0.000001, libelle: "Ex. 3.1 : première échéance"}
+  - {expression: "2000 + 0.06 * 2000", attendu: 2120, tolerance: 0.000001, libelle: "Ex. 3.1 : dernière échéance"}
+  - {expression: "0.06 * (10000 + 8000 + 6000 + 4000 + 2000)", attendu: 1800, tolerance: 0.000001, libelle: "Ex. 3.1 : intérêts totaux"}
+  - {expression: "-1000 + 600 / 1.1 + 600 / 1.21", attendu: 41.32, tolerance: 0.005, libelle: "Ex. 4.1 : VAN à 10 %"}
+  - {expression: "600 ** 2 + 4 * 600 * 1000", attendu: 2760000, tolerance: 0.001, libelle: "Ex. 4.1 : discriminant"}
+  - {expression: "2760000 ** 0.5", attendu: 1661.3248, tolerance: 0.0001, libelle: "Ex. 4.1 : racine du discriminant"}
+  - {expression: "(-600 + 2760000 ** 0.5) / 1200", attendu: 0.884437, tolerance: 0.000001, libelle: "Ex. 4.1 : x"}
+  - {expression: "1200 / (-600 + 2760000 ** 0.5) - 1", attendu: 0.130662, tolerance: 0.000001, libelle: "Ex. 4.1 et exercice 4.1 : TRI"}
+  - {expression: "-2000 + 1200 / 1.08 + 1200 / 1.08 ** 2", attendu: 139.92, tolerance: 0.005, libelle: "Exercice 4.1 : VAN à 8 %"}
+  - {expression: "(1 - 1.035 ** -12) / 0.035", attendu: 9.663334, tolerance: 0.000001, libelle: "Exercice 4.2 a : a 12"}
+  - {expression: "25000 * 0.035 / (1 - 1.035 ** -12)", attendu: 2587.10, tolerance: 0.005, libelle: "Exercice 4.2 a : échéance"}
+  - {expression: "(1 - 1.035 ** -2) / 0.035", attendu: 1.899694, tolerance: 0.000001, libelle: "Exercice 4.2 b : a 2"}
+  - {expression: "25000 * 0.035 / (1 - 1.035 ** -12) * (1 - 1.035 ** -2) / 0.035", attendu: 4914.70, tolerance: 0.005, libelle: "Exercice 4.2 b : solde"}
+  - {expression: "0.035 * 4914.70", attendu: 172.01, tolerance: 0.005, libelle: "Exercice 4.2 c : intérêts"}
+  - {expression: "2587.10 - 172.01", attendu: 2415.09, tolerance: 0.005, libelle: "Exercice 4.2 c : capital remboursé"}
+  - {expression: "6000 / 3 + 0.04 * 6000", attendu: 2240, tolerance: 0.000001, libelle: "Question du public"}

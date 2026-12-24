@@ -116,6 +116,12 @@ def page_tableau(d: dict, lg: str) -> Plan:
     largeurs = [int(b * k) for b in besoins]
     grille, xs, cellules = _grille(colonnes, lignes, largeurs, h_ligne, taille)
     x0 = centre(A)[0] - grille.width / 2
+    # étiquettes de ligne ou de cellule : à droite du tableau ; s'il manque la place, le tableau se décale à gauche
+    # plutôt que de laisser l'étiquette masquer la ligne suivante
+    larg_et = [bulle(tr(s["etiquette"], lg), 40, 320, queue=None).width for s in d.get("surligne", [])
+               if s.get("etiquette") and ("ligne" in s or "cellule" in s)]
+    if larg_et and x0 + grille.width + 36 + max(larg_et) >= A[2] - 20:
+        x0 = max(A[0] + 40, A[2] - 24 - max(larg_et) - 36 - grille.width)
     y0 = A[1] + 40
     # en-tête puis lignes, une à une, pendant la réplique 0
     entete = grille.crop((0, 0, grille.width, h_ligne + 8))

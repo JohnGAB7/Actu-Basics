@@ -1,0 +1,84 @@
+# English texts for session E2.05.01. Numbers, answers and tests live in contenus/excel/xl-2-05/s01.yaml.
+titre: "Copying a formula: relative, absolute and mixed references"
+
+etapes:
+  - titre: "The recap"
+    blocs:
+      - p: >-
+          <b>Definitions.</b> When you copy a formula, Excel shifts its references by the same number of rows and columns as
+          the copy. <code>C2</code> is a <b>relative reference</b> <i>(référence relative)</i>: column and row shift.
+          <code>$C$7</code> is an <b>absolute reference</b> <i>(référence absolue)</i>: nothing moves. <code>$A2</code> and
+          <code>B$1</code> are <b>mixed references</b> <i>(références mixtes)</i>: only one part is locked. On Windows, the F4
+          key cycles through the four forms.
+      - p: >-
+          In plain words: the dollar sign is a padlock. In front of the letter, it locks the column; in front of the number,
+          it locks the row. Use it whenever a copied formula must always point to the same input cell: a total, a rate.
+      - p: >-
+          <b>Example.</b> The premiums are in C2:C6 and their total in C7. In D2, <code>=C2/$C$7</code> gives the share of the
+          first premium. Copied down to D6, it becomes <code>=C3/$C$7</code>, <code>=C4/$C$7</code>, and so on: the premium
+          changes, the total stays. Without the dollar signs, <code>=C2/C7</code> would become <code>=C3/C8</code>, and C8 is
+          empty: <code>#DIV/0!</code>.
+      - note: >-
+          Common mistake: forgetting the dollar signs on the input cell. Always check the formula in the last copied row,
+          not just the one in the first.
+      - sources:
+          - {titre: "Excel path, Level 2, lesson 5", detail: "Relative, absolute and mixed references, the F4 key"}
+          - {titre: "Microsoft, switch between relative, absolute and mixed references", detail: "The $ sign and the F4 key"}
+
+  - titre: "Check"
+    intro: "Four questions. Answer without rereading the recap."
+    questions:
+      - q: "<code>=C2/$C$7</code> is copied from D2 to D4. What does it become?"
+        pourquoi:
+          rappel: >-
+            The relative part shifts by 2 rows; the absolute part does not move.
+          exemple: >-
+            The share of the third premium is always computed against the same total.
+          piege: >-
+            <code>$C$9</code> shifts the absolute reference; <code>=C2/$C$7</code> forgets to shift the relative part.
+      - q: "<code>=$A2*B$1</code> is copied one column to the right and one row down. What does it become?"
+        pourquoi:
+          rappel: >-
+            The dollar sign only locks what follows it: column A in <code>$A2</code>, row 1 in <code>B$1</code>.
+          exemple: >-
+            This is how a multiplication table is written with a single formula.
+          piege: >-
+            <code>$B3</code> shifts a locked column; <code>C$2</code> shifts a locked row.
+      - q: "How many forms does the F4 key cycle through for a reference like C7?"
+        pourquoi:
+          rappel: >-
+            Relative, absolute, and two mixed ones.
+          exemple: >-
+            A fifth press goes back to <code>C7</code>.
+          piege: >-
+            The two mixed forms are often forgotten.
+      - q: "<code>=C2/C7</code> in D2 is copied to D3, and D3 shows <code>#DIV/0!</code>. Why?"
+        options: ["C3 contains text", "Excel cannot divide two cells", "The total shifted to C8, which is empty"]
+        pourquoi:
+          rappel: >-
+            Without dollar signs, the total shifts like everything else.
+          exemple: >-
+            The right starting formula is <code>=C2/$C$7</code>.
+          piege: >-
+            Text would give <code>#VALUE!</code>, not <code>#DIV/0!</code>.
+
+  - titre: "By hand"
+    intro: >-
+      Actu-Basics Insurance, a fictional company, has five premiums in C2:C6, their total in C7 and an increase rate of 5% in
+      F1. In D2, you write <code>=C2/$C$7</code>; in E2, <code>=C2*(1+$F$1)</code>; then you copy both formulas down to row
+      6. Give: (1) the result in D2; (2) the result in D5; (3) the result in E6; (4) the sum of E2:E6.
+    donnees:
+      entetes: ['Cell', 'C2', 'C3', 'C4', 'C5', 'C6', 'C7', 'F1']
+      lignes: [['Value', '200', '300', '500', '400', '600', '2,000', '5%']]
+    champs:
+      - {}
+      - {}
+      - {}
+      - {libelle: '(4) Sum of E2:E6'}
+    solution: |
+      (1) D2: <code>=C2/$C$7</code>, so $200 / 2{,}000 = 0.1$. $\quad$ (2) D5: the formula becomes <code>=C5/$C$7</code>, so $400 / 2{,}000 = 0.2$.
+      (3) E6: <code>=C6*(1+$F$1)</code>, so $600 \times 1.05 = 630$.
+      (4) $2{,}000 \times 1.05 = 2{,}100$, because every premium is multiplied by the same $1.05$: $210 + 315 + 525 + 420 + 630 = 2{,}100$.
+
+  - titre: "Vocabulary"
+    intro: "Tap a card: the French term and a job-interview sentence."
