@@ -107,16 +107,16 @@ def rectangles_integrale(o, d):
     pas = 92
     ytab = y0 + 190
     tete = mn.VGroup(*[o.texte(t, 36, c).move_to(o.px(x, ytab)) for t, x, c in zip(
-        (mots(lg, "tranches", "slices"), mots(lg, "par-dessous", "from below"), mots(lg, "par-dessus", "from above")),
+        (mots(lg, "tranches", "slices"), mots(lg, "dessous", "below"), mots(lg, "dessus", "above")),
         xs, (ENCRE, BLEU, ALERTE))])
     trait = mn.Line(o.px(xs[0] - 90, ytab + 38), o.px(xs[2] + 110, ytab + 38), color=ENCRE, stroke_width=4)
     lignes = []
     for i, n in enumerate(ns):
         h, bas, haut = sommes(n)
         yl = ytab + pas * (i + 1)
-        lignes.append(mn.VGroup(o.formule(str(n), taille=60).move_to(o.px(xs[0], yl)),
-                                o.formule(_dec(sum(bas) * h, lg), taille=60, couleur=BLEU).move_to(o.px(xs[1], yl)),
-                                o.formule(_dec(sum(haut) * h, lg), taille=60, couleur=ALERTE).move_to(o.px(xs[2], yl))))
+        lignes.append(mn.VGroup(o.formule(str(n), taille=70).move_to(o.px(xs[0], yl)),
+                                o.formule(_dec(sum(bas) * h, lg), taille=70, couleur=BLEU).move_to(o.px(xs[1], yl)),
+                                o.formule(_dec(sum(haut) * h, lg), taille=70, couleur=ALERTE).move_to(o.px(xs[2], yl))))
     titre = o.formule(d["tex"], taille=66).move_to(o.px(cxd, y0 + 95))
     appr = "" if exact.denominator in (1, 2, 4, 5, 10) else rf"\approx {_dec(exact, lg)}"
     fin = o.carte(o.formule(rf"\int_{{{_nb(a, lg)}}}^{{{_nb(b, lg)}}}{d['nom']}\,dx={_val(exact, lg)}{appr}", taille=76), fond=OR)
@@ -160,10 +160,10 @@ def aire_signee(o, d):
         etiq = o.formule(("+" if pos else "-") + _val(abs(s), lg), taille=74, couleur=BLEU if pos else ALERTE)
         etiq.move_to(T.p(xm, float(f(xm)) * 0.42)).set_z_index(5)
         parts.append((g, etiq))
-        txt = mots(lg, "Au-dessus de l'axe : compté en plus", "Above the axis: counted as plus") if pos else \
-            mots(lg, "Au-dessous de l'axe : compté en moins", "Below the axis: counted as minus")
-        cartes.append(mn.VGroup(o.texte(txt, 34, BLEU if pos else ALERTE),
-                                o.formule(rf"\int_{{{_nb(u, lg)}}}^{{{_nb(v, lg)}}}f(x)\,dx={_val(s, lg)}", taille=66))
+        txt = mots(lg, "Au-dessus : en plus", "Above: counted as plus") if pos else \
+            mots(lg, "Au-dessous : en moins", "Below: counted as minus")
+        cartes.append(mn.VGroup(o.texte(txt, 38, BLEU if pos else ALERTE),
+                                o.formule(rf"\int_{{{_nb(u, lg)}}}^{{{_nb(v, lg)}}}f(x)\,dx={_val(s, lg)}", taille=84))
                       .arrange(mn.DOWN, buff=o.lg_px(20)))
     t = _aire(d["coefs"], a, b)
     s1, s2 = _aire(d["coefs"], a, c), _aire(d["coefs"], c, b)
@@ -187,7 +187,7 @@ def famille_primitives(o, d):
     g = [Fraction(str(c)) for c in _primitive(d["coefs"])]
     F = lambda x: float(sum(k * Fraction(str(x)) ** i for i, k in enumerate(g)))      # noqa: E731
     f = _f(d["coefs"])
-    T = _Repere(o, d, x0 + 110, y0 + 80, x0 + (x1 - x0) * 0.56, y1 - 60)
+    T = _Repere(o, d, x0 + 110, y0 + 80, x0 + (x1 - x0) * 0.53, y1 - 60)
     axes, grad = T.axes()
     cs, xt = d["constantes"], d["x_tangente"]
     ymax, ymin = d["y"]["max"], d["y"]["min"]
@@ -207,7 +207,8 @@ def famille_primitives(o, d):
     noms = []
     for i, c in enumerate(cs):
         t = o.formule("C=" + _nb(c, lg), taille=48, couleur=ENCRE)
-        noms.append(t.move_to(T.p(0, F(0) + c) + o.lg_px(1) * (mn.RIGHT * 95 + mn.DOWN * 34)).set_z_index(5))
+        u = bornes(c)[1]                                  # au bout de la courbe, à droite
+        noms.append(t.next_to(T.p(u, F(u) + c), mn.RIGHT, buff=o.lg_px(14)).set_z_index(5))
     pente = float(f(xt))
 
     def tangente(c, demi=0.8):
@@ -220,12 +221,12 @@ def famille_primitives(o, d):
     choisie = cs.index(k0)
     l1 = o.formule(d["tex"], taille=66)
     l2 = o.formule(d["tex_primitives"], taille=72)
-    l3 = mn.VGroup(o.texte(mots(lg, f"En x = {xt} : même pente partout", f"At x = {xt}: same slope everywhere"), 36),
-                   o.formule(rf"F'({_nb(xt, lg)})=f({_nb(xt, lg)})={_nb(pente, lg)}", taille=62)).arrange(mn.DOWN, buff=o.lg_px(16))
-    l4 = o.carte(mn.VGroup(o.texte(mots(lg, "Une condition choisit la constante", "One condition selects the constant"), 34),
-                           o.formule(rf"F(0)={_nb(k0, lg)}\ \Rightarrow\ C={_nb(k0, lg)}", taille=66)).arrange(mn.DOWN, buff=o.lg_px(16)),
+    l3 = mn.VGroup(o.texte(mots(lg, f"En x = {xt} : même pente", f"At x = {xt}: same slope"), 38),
+                   o.formule(rf"F'({_nb(xt, lg)})=f({_nb(xt, lg)})={_nb(pente, lg)}", taille=80)).arrange(mn.DOWN, buff=o.lg_px(16))
+    l4 = o.carte(mn.VGroup(o.texte(mots(lg, "Une condition fixe C", "One condition sets C"), 38),
+                           o.formule(rf"F(0)={_nb(k0, lg)}\ \Rightarrow\ C={_nb(k0, lg)}", taille=80)).arrange(mn.DOWN, buff=o.lg_px(16)),
                  fond=OR)
-    cxd = _colonne(o, T, [l1, l2, l3, l4], x1)
+    cxd = _colonne(o, T, [l1, l2, l3, l4], x1, 130)
     for i, m in enumerate((l1, l2, l3, l4)):
         m.move_to(o.px(cxd, y0 + (y1 - y0) * (0.12, 0.30, 0.53, 0.81)[i]))
 
@@ -276,10 +277,10 @@ def aire_accumulee(o, d):
     guide = mn.always_redraw(lambda: mn.DashedLine(H.p(x.get_value(), d["y"]["max"]), B.p(x.get_value(), d["y_aire"]["min"]),
                                                    color=GRIS, stroke_width=4).set_z_index(-1))
     point = mn.always_redraw(lambda: B.point(x.get_value(), A(x.get_value()), ENCRE, 13))
-    nh = o.formule("f(x)", taille=50, couleur=BLEU).move_to(o.px(xm - 40, y0 + 62))
-    nb = o.formule("A(x)", taille=50, couleur=ALERTE).move_to(o.px(xm - 40, ymi + 62))
-    l1 = mn.VGroup(o.formule(d["tex"], taille=60),
-                   o.formule(rf"A(x)=\int_{{{_nb(a, lg)}}}^{{x}}f(t)\,dt", taille=66)).arrange(mn.DOWN, buff=o.lg_px(24))
+    nh = o.formule("f(x)", taille=64, couleur=BLEU).move_to(o.px(xm - 120, y0 + 62))
+    nb = o.formule("A(x)", taille=64, couleur=ALERTE).move_to(o.px(x0 + 300, ymi + 90))
+    l1 = mn.VGroup(o.formule(d["tex"], taille=76),
+                   o.formule(rf"A(x)=\int_{{{_nb(a, lg)}}}^{{x}}f(t)\,dt", taille=82)).arrange(mn.DOWN, buff=o.lg_px(24))
     hauteur = float(f(xt))
     l2 = mn.VGroup(o.texte(mots(lg, f"En x = {xt}", f"At x = {xt}"), 36),
                    o.texte(mots(lg, f"hauteur de f : {hauteur:g}", f"height of f: {hauteur:g}"), 36, BLEU),
@@ -333,9 +334,9 @@ def valeur_moyenne(o, d):
     ligne = mn.Line(T.p(a, float(m)), T.p(b, float(m)), color=ALERTE, stroke_width=9).set_z_index(4)
     var = d.get("variable", "x")
     l1 = o.formule(d["tex"], taille=66)
-    l2 = o.formule(rf"\int_{{{_nb(a, lg)}}}^{{{_nb(b, lg)}}}f({var})\,d{var}={_val(aire, lg)}", taille=70)
-    l3 = mn.VGroup(o.texte(mots(lg, "Même aire, hauteur constante", "Same area, constant height"), 36),
-                   o.formule(rf"m\times({_nb(b, lg)}-{_nb(a, lg)})={_val(aire, lg)}", taille=66)).arrange(mn.DOWN, buff=o.lg_px(18))
+    l2 = o.formule(rf"\int_{{{_nb(a, lg)}}}^{{{_nb(b, lg)}}}{d.get('nom', 'f')}({var})\,d{var}={_val(aire, lg)}", taille=84)
+    l3 = mn.VGroup(o.texte(mots(lg, "Même aire, à plat", "Same area, now flat"), 38),
+                   o.formule(rf"m\times({_nb(b, lg)}-{_nb(a, lg)})={_val(aire, lg)}", taille=80)).arrange(mn.DOWN, buff=o.lg_px(18))
     unite = d.get("unite")
     l4 = mn.VGroup(o.formule(rf"m=\dfrac{{{_val(aire, lg)}}}{{{_nb(b - a, lg)}}}={_val(m, lg)}", taille=84))
     if unite:

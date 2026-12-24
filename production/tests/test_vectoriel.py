@@ -56,6 +56,18 @@ EXEMPLES = {
                                 "y": {"min": -2, "max": 6, "pas": 2}}, 3),
     "parabole_signe": ({"a": 1, "b": -3, "c": -10, "sens": "<=", "x": {"min": -4, "max": 7, "pas": 1},
                         "y": {"min": -15, "max": 15, "pas": 5}}, 4),
+    "rectangles_integrale": ({"coefs": [0, 0, 1], "a": 0, "b": 1, "n": [4, 8, 16, 50], "tex": "f(x)=x^2", "nom": "x^2",
+                              "x": {"min": 0, "max": 1, "pas": 0.25}, "y": {"min": 0, "max": 1, "pas": 0.25}}, 6),
+    "aire_signee": ({"coefs": [4, -2], "a": 0, "b": 5, "zero": 2, "tex": "f(x)=4-2x", "x": {"min": 0, "max": 5, "pas": 1},
+                     "y": {"min": -6, "max": 4, "pas": 2}}, 4),
+    "famille_primitives": ({"coefs": [0, 1], "constantes": [0, 2, -2], "condition": 2, "x_tangente": 1, "tex": "f(x)=x",
+                            "tex_primitives": "F(x)=x^2/2+C", "x": {"min": -3, "max": 3, "pas": 1},
+                            "y": {"min": -3, "max": 6, "pas": 1}}, 4),
+    "aire_accumulee": ({"coefs": [0, 4, -1], "a": 0, "b": 5, "zero": 4, "x_tangente": 2, "tex": "f(x)=4x-x^2",
+                        "x": {"min": 0, "max": 5, "pas": 1}, "y": {"min": -6, "max": 4, "pas": 2},
+                        "y_aire": {"min": 0, "max": 12, "pas": 4}}, 5),
+    "valeur_moyenne": ({"coefs": [0, 0, 1], "a": 0, "b": 3, "tex": "f(x)=x^2", "x": {"min": 0, "max": 3, "pas": 1},
+                        "y": {"min": 0, "max": 10, "pas": 2}}, 4),
 }
 
 
@@ -109,6 +121,14 @@ def test_chaque_animation_a_un_exemple_et_un_nombre_d_etapes(nom):
     ("grands_nombres", {"probabilite": 1, "cout": 10000, "n": 5000}),
     ("charge_totale", {"frequence": 50, "valeurs": [1, 2], "probabilites": [0.5, 0.4], "seuil": 20}),
     ("densite_survie", {"moyenne": 2000, "seuil": 5000, "pareto": {"theta": 4000, "alpha": 1}}),
+    # intégrales : fonction non monotone, « zero » qui n'est pas une racine, condition absente, aire hors du repère, f négative
+    ("rectangles_integrale", {"coefs": [0, 4, -1], "a": 0, "b": 4, "n": [4], "tex": "f", "nom": "f", "x": {"min": 0, "max": 5, "pas": 1}, "y": {"min": -6, "max": 4, "pas": 2}}),
+    ("aire_signee", {"coefs": [4, -2], "a": 0, "b": 5, "zero": 3, "tex": "f", "x": {"min": 0, "max": 5, "pas": 1}, "y": {"min": -6, "max": 4, "pas": 2}}),
+    ("famille_primitives", {"coefs": [0, 1], "constantes": [0, 2], "condition": 1, "x_tangente": 1, "tex": "f",
+                            "tex_primitives": "F", "x": {"min": 0, "max": 5, "pas": 1}, "y": {"min": -6, "max": 4, "pas": 2}}),
+    ("aire_accumulee", {"coefs": [0, 4, -1], "a": 0, "b": 5, "zero": 4, "x_tangente": 2, "tex": "f", "x": {"min": 0, "max": 5, "pas": 1}, "y": {"min": -6, "max": 4, "pas": 2},
+                        "y_aire": {"min": 0, "max": 10, "pas": 2}}),
+    ("valeur_moyenne", {"coefs": [4, -2], "a": 0, "b": 5, "tex": "f", "x": {"min": 0, "max": 5, "pas": 1}, "y": {"min": -6, "max": 4, "pas": 2}}),
 ])
 def test_donnees_incoherentes_refusees(animation, donnees):
     with pytest.raises(PageInvalide):
