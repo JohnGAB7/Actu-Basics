@@ -1,0 +1,256 @@
+1
+00:00:01,198 --> 00:00:04,512
+Une formule ne sert vraiment que si on peut la recopier.
+
+2
+00:00:05,302 --> 00:00:09,419
+Cinquième chapitre, les références relatives, absolues et mixtes.
+
+3
+00:00:10,960 --> 00:00:12,952
+Voici d'abord les définitions.
+
+4
+00:00:13,742 --> 00:00:18,977
+Quand on recopie une formule, Excel décale ses références du même nombre de lignes et
+
+5
+00:00:19,017 --> 00:00:19,722
+de colonnes.
+
+6
+00:00:20,512 --> 00:00:24,823
+Une référence relative, comme C2, se décale entièrement.
+
+7
+00:00:25,613 --> 00:00:31,342
+Une référence absolue, comme $C$7, ne bouge pas, car le dollar fixe la colonne
+
+8
+00:00:31,382 --> 00:00:32,230
+et la ligne.
+
+9
+00:00:33,020 --> 00:00:39,445
+Une référence mixte ne fixe qu'une partie, la colonne dans $A2, ou la ligne dans B$1.
+
+10
+00:00:40,235 --> 00:00:44,005
+Sous Windows, la touche F4 fait défiler ces quatre formes.
+
+11
+00:00:45,345 --> 00:00:47,696
+En clair, le dollar est un cadenas.
+
+12
+00:00:48,486 --> 00:00:51,456
+Placé devant la lettre, il bloque la colonne.
+
+13
+00:00:52,246 --> 00:00:55,038
+Placé devant le chiffre, il bloque la ligne.
+
+14
+00:00:55,828 --> 00:01:00,265
+On l'utilise dès qu'une formule recopiée doit toujours viser la même cellule de
+
+15
+00:01:00,305 --> 00:01:02,362
+paramètre, comme un taux ou un total.
+
+16
+00:01:03,702 --> 00:01:05,504
+Voici un premier exemple.
+
+17
+00:01:06,294 --> 00:01:10,942
+Le total des primes fictives, 15 000 euros, est en C7.
+
+18
+00:01:11,732 --> 00:01:13,639
+On veut la part de chaque conseiller.
+
+19
+00:01:14,429 --> 00:01:18,986
+En D2, on écrit =C2/$C$7.
+
+20
+00:01:19,776 --> 00:01:24,563
+Trois mille six cents divisé par quinze mille font zéro virgule vingt-quatre, soit
+
+21
+00:01:24,603 --> 00:01:25,328
+24 pour cent.
+
+22
+00:01:26,118 --> 00:01:28,726
+On recopie la formule jusqu'en D6.
+
+23
+00:01:29,516 --> 00:01:34,701
+En D3, Excel a écrit =C3/$C$7.
+
+24
+00:01:35,491 --> 00:01:40,938
+La référence C2 est devenue C3, mais le total reste fixé en C7.
+
+25
+00:01:41,728 --> 00:01:46,749
+Petite vérification, les cinq parts additionnées font bien cent pour cent.
+
+26
+00:01:48,789 --> 00:01:51,045
+Voici maintenant l'erreur fréquente.
+
+27
+00:01:51,835 --> 00:01:56,844
+En D2, on a écrit =C2/C7, sans dollar.
+
+28
+00:01:57,634 --> 00:01:59,888
+Le résultat de D2 est juste.
+
+29
+00:02:00,678 --> 00:02:04,720
+Mais on recopie vers le bas, et le total se décale aussi.
+
+30
+00:02:05,510 --> 00:02:10,067
+En D3, la formule devient =C3/C8.
+
+31
+00:02:10,857 --> 00:02:15,682
+La cellule C8 est vide, et Excel compte une cellule vide comme un zéro.
+
+32
+00:02:16,472 --> 00:02:20,125
+On divise donc par zéro, et Excel affiche #DIV/0!
+
+33
+00:02:20,765 --> 00:02:23,997
+Il fallait fixer le total avec $C$7.
+
+34
+00:02:26,037 --> 00:02:30,320
+Deuxième exemple, de type examen, avec une référence mixte.
+
+35
+00:02:31,110 --> 00:02:35,003
+On veut une table des commissions fictives, primes en lignes et taux en
+
+36
+00:02:35,043 --> 00:02:35,502
+colonnes.
+
+37
+00:02:36,292 --> 00:02:40,067
+En B2, on écrit =$A2*B$1.
+
+38
+00:02:40,857 --> 00:02:43,442
+Deux mille fois cinq pour cent font cent euros.
+
+39
+00:02:44,232 --> 00:02:46,581
+On recopie à droite puis vers le bas.
+
+40
+00:02:47,371 --> 00:02:53,743
+En C3, la formule devient =$A3*C$1, et trois mille fois dix pour cent font trois
+
+41
+00:02:53,783 --> 00:02:54,705
+cents euros.
+
+42
+00:02:55,495 --> 00:03:00,220
+Le dollar devant A garde la colonne des primes, et le dollar devant 1 garde la
+
+43
+00:03:00,260 --> 00:03:01,136
+ligne des taux.
+
+44
+00:03:03,184 --> 00:03:05,533
+Cinquième exercice, de type examen.
+
+45
+00:03:06,323 --> 00:03:11,794
+On veut remplir le tableau B2:C3 avec une seule formule écrite en B2, puis recopiée
+
+46
+00:03:11,834 --> 00:03:13,387
+à droite et vers le bas.
+
+47
+00:03:14,177 --> 00:03:17,420
+Chaque case vaut la prime de la ligne fois le taux de la colonne.
+
+48
+00:03:18,210 --> 00:03:21,805
+Quelle formule écrire en B2, et quels résultats obtient-on ?
+
+49
+00:03:22,745 --> 00:03:24,994
+Mets la vidéo en pause et cherche.
+
+50
+00:03:32,534 --> 00:03:34,531
+Voici maintenant la correction.
+
+51
+00:03:35,321 --> 00:03:39,158
+En B2, on écrit =$A2*B$1.
+
+52
+00:03:39,948 --> 00:03:44,735
+Le dollar devant A garde la colonne des primes, et le dollar devant 1 garde la
+
+53
+00:03:44,775 --> 00:03:45,663
+ligne des taux.
+
+54
+00:03:46,453 --> 00:03:50,597
+Mille fois deux pour cent font vingt euros, et mille fois trois pour cent font
+
+55
+00:03:50,637 --> 00:03:51,294
+trente euros.
+
+56
+00:03:52,084 --> 00:03:56,342
+Deux mille cinq cents fois deux pour cent font cinquante euros, et fois trois pour
+
+57
+00:03:56,382 --> 00:03:57,809
+cent, soixante-quinze euros.
+
+58
+00:03:58,599 --> 00:04:04,579
+Sans les dollars, la formule recopiée en C2 deviendrait =B2*C1, ce qui est faux.
+
+59
+00:04:05,369 --> 00:04:07,452
+Il faut donc les deux références mixtes.
+
+60
+00:04:09,986 --> 00:04:12,246
+Retenons l'essentiel de cette leçon.
+
+61
+00:04:13,036 --> 00:04:18,094
+Une référence relative se décale à la recopie, une référence absolue reste fixe,
+
+62
+00:04:18,134 --> 00:04:21,790
+et une référence mixte ne fixe que la colonne ou la ligne.
+
+63
+00:04:22,580 --> 00:04:27,060
+Pour viser un total ou un taux, on utilise une référence absolue.
+
+64
+00:04:27,850 --> 00:04:31,971
+Pour un tableau à double entrée, on utilise des références mixtes.
+
