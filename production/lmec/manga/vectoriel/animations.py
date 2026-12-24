@@ -1154,6 +1154,79 @@ def anniversaires(o, d):
     return [e_axes, e_courbe] + [e_marque(k) for k in range(len(marques))]
 
 
+# ---------------------------------------------------------------- tableau croisé : restreindre l'univers
+def tableau_croise(o, d):
+    mn, lg = o.mn, o.lg
+    x0, y0, x1, y1 = o.zone
+    e = d["effectifs"]
+    li, co = d["lignes"], d["colonnes"]
+    i0, j0 = d["condition"], d["cible"]
+    tl = [sum(r) for r in e]
+    tc = [e[0][j] + e[1][j] for j in range(2)]
+    N = sum(tl)
+    cw, ch = min(250, (x1 - x0 - 80) / 4), 86
+    gx = (x0 + x1) / 2 - 2 * cw
+    gy = y0 + 40
+    cases, textes = {}, {}
+    tot = mots(lg, "Total", "Total")
+    contenu = [[""] + [str(c) for c in co] + [tot]]
+    for i in range(2):
+        contenu.append([str(li[i])] + [fmt(e[i][j], lg) for j in range(2)] + [fmt(tl[i], lg)])
+    contenu.append([tot] + [fmt(tc[j], lg) for j in range(2)] + [fmt(N, lg)])
+    for r in range(4):
+        for c in range(4):
+            fond = "#EEF1F5" if (r == 0 or c == 0) else BLANC
+            q = mn.Rectangle(width=o.lg_px(cw), height=o.lg_px(ch), color=ENCRE, stroke_width=4, fill_color=fond,
+                             fill_opacity=1).move_to(o.px(gx + cw * (c + 0.5), gy + ch * (r + 0.5)))
+            t = o.texte(contenu[r][c], 34 if (r and c) else 28, ENCRE)
+            if t.width > q.width * 0.92:
+                t.scale_to_fit_width(q.width * 0.92)
+            t.move_to(q).set_z_index(3)
+            cases[(r, c)], textes[(r, c)] = q, t
+    tableau = mn.VGroup(*[mn.VGroup(cases[k], textes[k]) for k in sorted(cases)])
+    rl = 1 + i0
+    autres = [k for k in cases if k[0] not in (0, rl)]
+    cadre = mn.SurroundingRectangle(mn.VGroup(*[cases[(rl, c)] for c in range(4)]), color=ALERTE, stroke_width=TRAIT + 2, buff=0.02)
+    yb = gy + 4 * ch + 70
+    univers = o.texte(mots(lg, f"Nouvel univers : {li[i0]} ({fmt(tl[i0], lg)})", f"New sample space: {li[i0]} ({fmt(tl[i0], lg)})"),
+                      36, ALERTE).move_to(o.px((x0 + x1) / 2, yb))
+    o.dans_zone(univers)
+    a = e[i0][j0]
+    cond = o.carte(o.formule(rf"P(\text{{{co[j0]}}}\ |\ \text{{{li[i0]}}})=\dfrac{{{a}}}{{{tl[i0]}}}=" + _nb(a / tl[i0], lg, "P"),
+                             taille=54), fond=OR).move_to(o.px((x0 + x1) / 2, yb + 120))
+    o.dans_zone(cond)
+    pg = tc[j0] / N
+    ref_ = o.formule(rf"P(\text{{{co[j0]}}})=\dfrac{{{tc[j0]}}}{{{N}}}=" + _nb(pg, lg, "P"), taille=50).move_to(o.px((x0 + x1) / 2, yb + 250))
+    egal = abs(pg - a / tl[i0]) < 1e-9
+    verdict = o.texte(mots(lg, "égales : indépendants", "equal: independent") if egal else
+                      mots(lg, "différentes : dépendants", "different: dependent"), 38, BLEU if egal else ALERTE)
+    bloc_ref = mn.VGroup(ref_, verdict).arrange(mn.RIGHT, buff=o.lg_px(40)).move_to(o.px((x0 + x1) / 2, yb + 250))
+    o.dans_zone(bloc_ref)
+    cible = cases[(rl, 1 + j0)]
+
+    def e_tableau():
+        return o.Suite([[mn.LaggedStart(*[mn.FadeIn(g) for g in tableau], lag_ratio=0.04)]])
+
+    def e_restreindre():
+        return o.Suite([[*[cases[k].animate.set_fill(GRIS, opacity=0.35) for k in autres],
+                         *[textes[k].animate.set_opacity(0.3) for k in autres]],
+                        [mn.Create(cadre)], [mn.FadeIn(univers, shift=mn.UP * 0.2)]])
+
+    def e_cond():
+        return o.Suite([[cible.animate.set_fill(OR, opacity=1)], [mn.Indicate(textes[(rl, 3)], color=ALERTE)],
+                        [mn.FadeIn(cond, scale=1.2)]])
+
+    def e_comparer():
+        col = [cases[(r, 1 + j0)] for r in (1, 2, 3)]
+        return o.Suite([[*[textes[k].animate.set_opacity(1) for k in autres],
+                         *[cases[k].animate.set_fill("#EEF1F5" if k[1] == 0 else BLANC, opacity=1) for k in autres]],
+                        [mn.Create(mn.SurroundingRectangle(mn.VGroup(*col), color=BLEU, stroke_width=TRAIT, buff=0.02))],
+                        [mn.FadeIn(bloc_ref, shift=mn.UP * 0.2)]])
+
+    return [e_tableau, e_restreindre, e_cond] + ([e_comparer] if d.get("comparer") else [])
+
+
 ANIMATIONS = {f.__name__: f for f in (axe_tronque, double_echelle, surface, puissances_10, somme, ecarts_moyenne,
                                       fraction_grille, histogramme, evenements, deux_des, frequence,
-                                      arbre_choix, cases_choix, venn, anniversaires)}
+                                      arbre_choix, cases_choix, venn, anniversaires,
+                                      tableau_croise)}

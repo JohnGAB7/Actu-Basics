@@ -254,6 +254,23 @@ def anniversaires(d: dict) -> int:
     return 2 + len(m)
 
 
+# ---------------------------------------------------------------- probabilité conditionnelle (vidéo 4)
+def tableau_croise(d: dict) -> int:
+    """Tableau croisé 2 × 2 d'effectifs avec totaux calculés, puis restriction de l'univers à une ligne (la
+    condition), la case visée et P(colonne | ligne) = case / total de la ligne ; avec `comparer: true`, P(colonne)
+    sur tout l'univers et le verdict indépendants / dépendants. Étapes : tableau ; restriction ; probabilité
+    conditionnelle (; comparaison)."""
+    _exiger(d, "lignes", "colonnes", "effectifs", "condition", "cible")
+    e = d["effectifs"]
+    if len(d["lignes"]) != 2 or len(d["colonnes"]) != 2 or len(e) != 2 or any(len(r) != 2 for r in e):
+        raise PageInvalide("vecto tableau_croise : 2 lignes, 2 colonnes, effectifs 2 × 2")
+    if any(not isinstance(x, int) or x < 0 for r in e for x in r) or sum(map(sum, e)) == 0:
+        raise PageInvalide("vecto tableau_croise : effectifs entiers positifs")
+    if d["condition"] not in (0, 1) or d["cible"] not in (0, 1) or sum(e[d["condition"]]) == 0:
+        raise PageInvalide("vecto tableau_croise : condition et cible = 0 ou 1 (ligne non vide)")
+    return 4 if d.get("comparer") else 3
+
+
 ANIMATIONS = {f.__name__: f for f in (axe_tronque, double_echelle, surface, puissances_10, somme, ecarts_moyenne,
                                       fraction_grille, histogramme, evenements, deux_des, frequence,
-                                      arbre_choix, cases_choix, venn, anniversaires)}
+                                      arbre_choix, cases_choix, venn, anniversaires, tableau_croise)}

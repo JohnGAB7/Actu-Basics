@@ -38,6 +38,8 @@ EXEMPLES = {
     "cases_choix": ({"n": 5, "k": 3, "objets": ["A", "B", "C", "D", "E"], "combinaisons": True}, 5),
     "venn": ({"A": 13, "B": 12, "inter": 3, "prefixe": "card"}, 4),
     "anniversaires": ({"n_max": 60, "marques": [23, 50]}, 4),
+    "tableau_croise": ({"lignes": ["F", "G"], "colonnes": ["C", "N"], "effectifs": [[30, 90], [20, 60]],
+                        "condition": 0, "cible": 0, "comparer": True}, 4),
 }
 
 
@@ -69,6 +71,8 @@ def test_chaque_animation_a_un_exemple_et_un_nombre_d_etapes(nom):
     ("venn", {"A": 0.5, "B": 0.4, "inter": 0.6}),
     ("venn", {"A": 0.7, "B": 0.6, "inter": 0.2}),
     ("anniversaires", {"n_max": 60, "marques": [70]}),
+    ("tableau_croise", {"lignes": ["F"], "colonnes": ["C", "N"], "effectifs": [[1, 2]], "condition": 0, "cible": 0}),
+    ("tableau_croise", {"lignes": ["F", "G"], "colonnes": ["C", "N"], "effectifs": [[0, 0], [1, 2]], "condition": 0, "cible": 0}),
     ("deux_des", {"condition": {"somme": 7, "double": True}}),
     ("frequence", {"p": 1.2, "n": 1000}),
 ])
