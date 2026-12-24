@@ -31,6 +31,7 @@ EXEMPLES = {
     "ecarts_moyenne": ({"valeurs": [12, 15, 9, 20, 14]}, 4),
     "fraction_grille": ({"numerateur": 18, "denominateur": 24}, 4),
     "histogramme": ({"bornes": [0, 10, 20, 30], "effectifs": [4, 9, 5]}, 4),
+    "mediane_moyenne": ({"valeurs": [8, 12, 15, 10, 15], "aberrante": 60}, 4),
 }
 
 
@@ -51,6 +52,8 @@ def test_chaque_animation_a_un_exemple_et_un_nombre_d_etapes(nom):
     ("histogramme", {"bornes": [0, 10, 25], "effectifs": [3, 4]}),
     ("axe_tronque", {"abscisses": ["a", "b"], "valeurs": [100, 160], "tronque": {"min": 140, "max": 150, "pas": 2}}),
     ("somme", {}),
+    ("mediane_moyenne", {"valeurs": [8, 12, 15], "aberrante": 10}),
+    ("mediane_moyenne", {"valeurs": [1, 2, 2]}),
 ])
 def test_donnees_incoherentes_refusees(animation, donnees):
     with pytest.raises(PageInvalide):
