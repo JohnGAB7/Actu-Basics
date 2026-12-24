@@ -1,5 +1,28 @@
 // Pages de navigation (accueil, domaines, modules) : progression lue dans ce navigateur et bouton « Reprendre ».
 // Le plan (ordre conseillé, nombre d'étapes par séance) est intégré à la page par tools/construire.py.
+// YouTube thumbnails: shown straight away, as before the Labs, so a video looks like a video (JG, 24/12/2026).
+// Only the image comes from YouTube (i.ytimg.com, no cookie); the player itself still loads on click.
+// A missing thumbnail (private or scheduled video) comes back as a 120 px placeholder: the plain card stays then.
+(function () {
+  "use strict";
+  document.querySelectorAll("img[data-yt-thumb]").forEach(function (img) {
+    var id = img.getAttribute("data-yt-thumb");
+    if (!/^[A-Za-z0-9_-]{11}$/.test(id)) { img.remove(); return; }
+    var tailles = img.hasAttribute("data-yt-small") ? ["mqdefault"] : ["maxresdefault", "hqdefault"];
+    var essai = function () {
+      if (!tailles.length) { img.remove(); return; }
+      img.src = "https://i.ytimg.com/vi/" + id + "/" + tailles.shift() + ".jpg";
+    };
+    img.addEventListener("load", function () {
+      if (img.naturalWidth <= 120) { essai(); return; }
+      var porteur = img.closest(".video-play, .sea");
+      if (porteur) porteur.classList.add("has-thumb");
+    });
+    img.addEventListener("error", essai);
+    essai();
+  });
+})();
+
 (function () {
   "use strict";
   var EN = document.documentElement.lang === "en";
