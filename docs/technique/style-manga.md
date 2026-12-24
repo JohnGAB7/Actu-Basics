@@ -153,7 +153,7 @@ Champs par type de page (les instants `a: [réplique, fraction]` sont facultatif
 | `question` | situation, information, question | `de`, `onomatopee`, `bulle_cubo`, `cartouche` |
 | `definition` | hypothèses, formule | `sous_titre`, `hypotheses`, `formule`, `lecture`, `bulle` |
 | `univers` | restriction, nouvel univers | `omega`, `garde`, `cible`, `etiquette_omega`, `etiquette_b`, `bulle`, `cartouche` |
-| `calcul` | une par ligne, puis vérification | `titre`, `sous_titre`, `cartouche`, `lignes` (`tex`, `a`, `largeur`), `resultat`, `verification` |
+| `calcul` | une par ligne, puis vérification | `titre`, `sous_titre`, `cartouche`, `lignes` (`tex`, `a`, `largeur`), `resultat` (`tex`, `a`, `largeur` de la carte, 380 par défaut ; trop large, elle passe sous la dernière ligne), `verification` |
 | `erreur` | mauvaise réponse, correction | `titre`, `bulle`, `faux`, `explication`, `cartouche`, `correction` |
 | `exercice` | énoncé (suivi de la pause), puis correction | `sous_titre`, `pause`, `enonce`, `donnees`, `lignes`, `resultat` |
 | `retenir` | résumé, question au public et appel à l'action | `formule`, `phrase`, `bulle` |
@@ -188,6 +188,10 @@ mieux qu'une image fixe (DEC-062), jamais pour décorer.
 | `quantiles_rangs` | valeurs en désordre qui se rangent, rangs, puis chaque quantile lu à son rang (n × p arrondi au-dessus, ou moyenne de deux voisines si n × p est entier) | 2 + nombre de quantiles | `valeurs` (4 à 15), `quantiles` [{`ordre`, `nom`}] (1 à 3) |
 | `quantile_cumule` | polygone des fréquences cumulées, lecture d'un quantile, interpolation dans la classe | 4 | `bornes`, `effectifs`, `ordre`, `nom`, `unite`, `decimales` |
 | `dispersion` | étendue et écart interquartile d'une série ; avec `glisse`, la plus grande valeur s'éloigne : l'étendue s'étire, l'écart interquartile ne bouge pas | 3 (4 avec `glisse`) | `valeurs`, `glisse`, `axe` {min, max, pas}, `unite` |
+| `nuage_points` | nuage de points tracé un à un (lecture d'un point avec `repere`), puis à la demande : point moyen G, contour du nuage ou courbe avec sa lecture, coefficient de corrélation calculé | 2, plus 1 par option | `points` [[x, y]], `axe_x`, `axe_y`, `nom_x`, `nom_y`, `repere`, `moyen`, `sens` {`forme`: allonge ou courbe, `texte`}, `r` |
+| `covariance_rectangles` | quartiers autour du point moyen, rectangles d'aire signée, somme des produits et covariance (division par n) | 4 | `points` (4 à 6), `axe_x`, `axe_y`, `nom_x`, `nom_y` |
+| `correlation_curseur` | un même nuage se resserre ou bascule quand r change, avec un curseur de −1 à 1 (r exact à chaque instant) | nombre de valeurs (2 à 6) | `valeurs`, `textes` |
+| `point_isole` | le dernier point s'éloigne et r est recalculé en direct | 3 | `points`, `vers` [x, y], `axe_x`, `axe_y`, `nom_x`, `nom_y` |
 | `boite_moustaches` | une série : points, boîte, limites à 1,5 écart interquartile, moustaches et valeurs atypiques ; deux séries : boîtes comparées sur le même axe | 4 (3 avec deux séries) | `series` [{`nom`, `valeurs`}], `axe`, `unite` |
 | `masquage` | une valeur s'éloigne : la moyenne et le seuil « moyenne + 3 écarts-types » reculent devant elle, les limites à 1,5 écart interquartile restent fixes ; plafond du score z, racine de n − 1 | 4 | `valeurs`, `depart`, `arrivee`, `axe`, `unite` |
 | `correction_valeur` | une valeur fausse revient à sa place : la barre de la moyenne suit, celle de la médiane résiste | 4 | `valeurs` (les autres), `fausse`, `juste`, `axe` (dès 0), `unite` |

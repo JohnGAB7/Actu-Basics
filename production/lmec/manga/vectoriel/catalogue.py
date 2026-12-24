@@ -449,3 +449,77 @@ ANIMATIONS.update({f.__name__: f for f in (masquage, correction_valeur, boites_g
 from .catalogue_liaisons import LIAISONS  # noqa: E402  (corrélation ou causalité, moindres carrés : fichier à part)
 
 ANIMATIONS.update(LIAISONS)
+
+
+# ---------------------------------------------------------------- nuages de points et corrélation (vidéo 13)
+def correlation(points) -> float:
+    """Coefficient de corrélation linéaire r = cov(x, y) / (σx σy), division par n (r est le même avec n − 1)."""
+    n = len(points)
+    mx, my = sum(p[0] for p in points) / n, sum(p[1] for p in points) / n
+    sxy = sum((x - mx) * (y - my) for x, y in points)
+    sxx, syy = sum((x - mx) ** 2 for x, _ in points), sum((y - my) ** 2 for _, y in points)
+    if sxx == 0 or syy == 0:
+        raise PageInvalide("vecto : corrélation non définie, une des deux variables est constante")
+    return sxy / math.sqrt(sxx * syy)
+
+
+def _nuage(d: dict, mini: int, maxi: int):
+    _exiger(d, "points", "axe_x", "axe_y", "nom_x", "nom_y")
+    _axe(d["axe_x"], "des abscisses")
+    _axe(d["axe_y"], "des ordonnées")
+    if not mini <= len(d["points"]) <= maxi or any(len(p) != 2 for p in d["points"]):
+        raise PageInvalide(f"vecto : nuage de {mini} à {maxi} points [x, y]")
+    for x, y in d["points"]:
+        if not (d["axe_x"]["min"] <= x <= d["axe_x"]["max"] and d["axe_y"]["min"] <= y <= d["axe_y"]["max"]):
+            raise PageInvalide("vecto : point hors des axes")
+
+
+def nuage_points(d: dict) -> int:
+    """Nuage de points tracé un à un. Étapes : axes ; points ; puis, si demandés : `moyen: true` (point moyen G) ;
+    `sens` {forme: allonge | courbe, texte} (contour du nuage ou courbe, avec sa lecture) ; `r: true` (coefficient
+    de corrélation calculé). `repere` : numéro (à partir de 0) du point dont on lit d'abord les coordonnées."""
+    _nuage(d, 4, 30)
+    if "sens" in d:
+        _exiger(d["sens"], "forme", "texte")
+        if d["sens"]["forme"] not in ("allonge", "courbe"):
+            raise PageInvalide("vecto nuage_points : forme « allonge » ou « courbe »")
+    if "repere" in d and not 0 <= d["repere"] < len(d["points"]):
+        raise PageInvalide("vecto nuage_points : repère inconnu")
+    if d.get("r"):
+        correlation(d["points"])
+    return 2 + bool(d.get("moyen")) + ("sens" in d) + bool(d.get("r"))
+
+
+def covariance_rectangles(d: dict) -> int:
+    """La covariance en image : chaque point forme avec le point moyen un rectangle d'aire signée. Étapes : points et
+    point moyen ; quatre quartiers et leurs signes ; rectangles et produits un à un ; somme et covariance."""
+    _nuage(d, 4, 6)
+    return 4
+
+
+def correlation_curseur(d: dict) -> int:
+    """Un même nuage se resserre, s'étale ou bascule quand r change (construit pour avoir exactement ce r).
+    `valeurs` : r successifs ; `textes` : une lecture par valeur. Étapes : une par valeur."""
+    _exiger(d, "valeurs", "textes")
+    if not 2 <= len(d["valeurs"]) <= 6 or len(d["textes"]) != len(d["valeurs"]):
+        raise PageInvalide("vecto correlation_curseur : 2 à 6 valeurs, autant de textes")
+    if not all(-1 <= r <= 1 for r in d["valeurs"]):
+        raise PageInvalide("vecto correlation_curseur : r est compris entre −1 et 1")
+    return len(d["valeurs"])
+
+
+def point_isole(d: dict) -> int:
+    """Le dernier point du nuage s'éloigne jusqu'à `vers` et r, recalculé en direct, change. Étapes : axes et points ;
+    r de départ ; le point s'éloigne."""
+    _nuage(d, 4, 12)
+    _exiger(d, "vers")
+    _nuage({**d, "points": d["points"][:-1] + [d["vers"]]}, 4, 12)
+    correlation(d["points"])
+    return 3
+
+
+ANIMATIONS.update({f.__name__: f for f in (nuage_points, covariance_rectangles, correlation_curseur, point_isole)})
+
+from .catalogue_exploration import EXPLORATION  # noqa: E402  (nettoyer un tableau, comparer deux groupes : fichier à part)
+
+ANIMATIONS.update(EXPLORATION)

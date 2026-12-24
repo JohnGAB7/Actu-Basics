@@ -2217,3 +2217,325 @@ ANIMATIONS.update({f.__name__: f for f in (masquage, correction_valeur, boites_g
 from liaisons import LIAISONS  # noqa: E402  (corrélation ou causalité, moindres carrés : fichier à part)
 
 ANIMATIONS.update(LIAISONS)
+
+
+# ---------------------------------------------------------------- nuages de points et corrélation (vidéo 13)
+def correlation(points):
+    """Même calcul que catalogue.correlation (ce fichier tourne sans le moteur) ; accord vérifié par les tests."""
+    n = len(points)
+    mx, my = sum(p[0] for p in points) / n, sum(p[1] for p in points) / n
+    sxy = sum((x - mx) * (y - my) for x, y in points)
+    return sxy / math.sqrt(sum((x - mx) ** 2 for x, _ in points) * sum((y - my) ** 2 for _, y in points))
+
+
+def signe(v, lg, dec=2):
+    """Nombre avec un vrai signe moins, sans zéros inutiles ni « −0 »."""
+    s = court(abs(v), lg, dec)
+    return s if s == "0" or v > 0 else "−" + s
+
+
+class Nuage:
+    """Repère à deux axes gradués, en pixels, et points d'un nuage."""
+
+    def __init__(self, o, d, x0, y0, x1, y1):
+        self.o, self.ax, self.ay = o, d["axe_x"], d["axe_y"]
+        self.x0, self.y0, self.x1, self.y1 = x0, y0, x1, y1
+        mn = o.mn
+        R = Repere(o, x0, y0, x1, y1)
+        self.axes = R.axes()
+        self.grad = mn.VGroup()
+        for ax, vertical in ((self.ax, False), (self.ay, True)):
+            dec = 0 if float(ax["pas"]).is_integer() else 1
+            for k in range(round((ax["max"] - ax["min"]) / ax["pas"]) + 1):
+                v = ax["min"] + k * ax["pas"]
+                t = o.texte(fmt(v, o.lg, dec), 30)
+                if vertical:
+                    self.grad.add(mn.Line(o.px(x0 - 14, self.Y(v)), o.px(x0, self.Y(v)), color=ENCRE, stroke_width=4),
+                                  t.move_to(o.px(x0 - 24, self.Y(v)), aligned_edge=mn.RIGHT))
+                else:
+                    self.grad.add(mn.Line(o.px(self.X(v), y1), o.px(self.X(v), y1 + 14), color=ENCRE, stroke_width=4),
+                                  t.move_to(o.px(self.X(v), y1 + 38)))
+        self.noms = mn.VGroup(o.texte(d["nom_x"], 32, BLEU).move_to(o.px((x0 + x1) / 2, y1 + 84)),
+                              o.texte(d["nom_y"], 32, BLEU).move_to(o.px(x0 - 60, y0 - 58), aligned_edge=mn.LEFT))
+
+    def X(self, v):
+        return self.x0 + (v - self.ax["min"]) / (self.ax["max"] - self.ax["min"]) * (self.x1 - self.x0)
+
+    def Y(self, v):
+        return self.y1 - (v - self.ay["min"]) / (self.ay["max"] - self.ay["min"]) * (self.y1 - self.y0)
+
+    def p(self, x, y):
+        return self.o.px(self.X(x), self.Y(y))
+
+    def point(self, x, y, couleur=BLEU, r=15):
+        return self.o.mn.Dot(self.p(x, y), radius=self.o.lg_px(r), color=couleur, stroke_color=ENCRE,
+                             stroke_width=4).set_z_index(5)
+
+    def tracer(self):
+        mn = self.o.mn
+        return [mn.Create(self.axes), mn.FadeIn(self.grad), mn.FadeIn(self.noms)]
+
+    def moyen(self, points):
+        """Lignes en pointillés x = x̄ et y = ȳ, losange du point moyen et son nom."""
+        o, mn = self.o, self.o.mn
+        mx, my = sum(p[0] for p in points) / len(points), sum(p[1] for p in points) / len(points)
+        v = mn.DashedLine(o.px(self.X(mx), self.y1), o.px(self.X(mx), self.y0), color=ALERTE, stroke_width=6)
+        h = mn.DashedLine(o.px(self.x0, self.Y(my)), o.px(self.x1, self.Y(my)), color=ALERTE, stroke_width=6)
+        g = mn.Square(side_length=o.lg_px(28), color=ENCRE, stroke_width=5, fill_color=ALERTE, fill_opacity=1) \
+            .rotate(math.pi / 4).move_to(self.p(mx, my)).set_z_index(6)
+        return mx, my, v, h, g
+
+
+def _zone_nuage(o, part=1.0):
+    x0, y0, x1, y1 = o.zone
+    return x0 + 150, y0 + 110, x0 + (x1 - x0) * part - 60, y1 - 125
+
+
+def nuage_points(o, d):
+    mn, lg = o.mn, o.lg
+    pts = d["points"]
+    x0, y0, x1, y1 = o.zone
+    N = Nuage(o, d, *_zone_nuage(o, 0.70 if (d.get("moyen") or "sens" in d or d.get("r")) else 1.0))
+    ordre = sorted(range(len(pts)), key=lambda i: pts[i][0])
+    dots = [N.point(*p) for p in pts]
+    xd = N.x1 + 40                                                        # colonne de droite : cartes de lecture
+    larg = x1 - 24 - xd
+    cartes = []
+
+    def poser(mob, fond):
+        """Carte dans la colonne de droite, sous les précédentes."""
+        if mob.width > o.lg_px(larg - 40):
+            mob.scale_to_fit_width(o.lg_px(larg - 40))
+        c = o.carte(mob, fond=fond, marge=20)
+        haut = (cartes[-1].get_bottom()[1] - o.lg_px(34)) if cartes else o.px(0, y0 + 60)[1]
+        c.move_to(o.px(xd + larg / 2, 0)).shift(mn.UP * (haut - c.get_top()[1]))
+        cartes.append(c)
+        return c
+
+    def e_axes():
+        return N.tracer()
+
+    def e_points():
+        temps = []
+        if "repere" in d:
+            i = d["repere"]
+            ordre.remove(i)
+            x, y = pts[i]
+            gx = mn.DashedLine(o.px(N.X(x), N.y1), N.p(x, y), color=GRIS, stroke_width=6)
+            gy = mn.DashedLine(o.px(N.x0, N.Y(y)), N.p(x, y), color=GRIS, stroke_width=6)
+            nom = o.carte(o.texte(f"({signe(x, lg)} ; {signe(y, lg)})" if lg == "fr" else f"({signe(x, lg)}, {signe(y, lg)})", 34),
+                          fond=BLANC, marge=10, bord=4).move_to(N.p(x, y) + mn.RIGHT * o.lg_px(110) + mn.DOWN * o.lg_px(48))
+            nom.set_z_index(7)
+            temps += [[mn.Create(gx)], [mn.Create(gy)], [mn.GrowFromCenter(dots[i]), mn.FadeIn(nom)], 1.0,
+                      [mn.FadeOut(gx), mn.FadeOut(gy), mn.FadeOut(nom)]]
+        return o.Suite(temps + [[mn.LaggedStart(*[mn.GrowFromCenter(dots[i]) for i in ordre], lag_ratio=0.25)],
+                                [mn.Wait()]])
+
+    def e_moyen():
+        mx, my, v, h, g = N.moyen(pts)
+        G = o.formule(r"G", taille=70, couleur=ALERTE).move_to(N.p(mx, my) + mn.RIGHT * o.lg_px(36) + mn.DOWN * o.lg_px(42)).set_z_index(6)
+        sep = r"\,;\," if lg == "fr" else r",\,"
+        carte = poser(mn.VGroup(o.formule(rf"\bar{{x}}={tex(court(mx, lg))}", taille=72), o.formule(rf"\bar{{y}}={tex(court(my, lg))}", taille=72),
+                                o.formule(rf"G({tex(court(mx, lg))}{sep}{tex(court(my, lg))})", taille=80, couleur=ALERTE))
+                      .arrange(mn.DOWN, buff=o.lg_px(22)), BLANC)
+        return o.Suite([[mn.Create(v), mn.FadeIn(carte[0]), mn.FadeIn(carte[1][0])], [mn.Create(h), mn.FadeIn(carte[1][1])],
+                        [mn.GrowFromCenter(g), mn.FadeIn(G), mn.FadeIn(carte[1][2])], 0.5])
+
+    def e_sens():
+        if d["sens"]["forme"] == "courbe":
+            c = mn.VMobject(color=OR, stroke_width=12).set_points_smoothly([N.p(*pts[i]) for i in sorted(range(len(pts)), key=lambda i: pts[i][0])])
+        else:                                                             # ellipse dans l'axe principal du nuage, en pixels
+            P = [(N.X(x), N.Y(y)) for x, y in pts]
+            mx, my = sum(p[0] for p in P) / len(P), sum(p[1] for p in P) / len(P)
+            a = sum((p[0] - mx) ** 2 for p in P)
+            b = sum((p[1] - my) ** 2 for p in P)
+            ab = sum((p[0] - mx) * (p[1] - my) for p in P)
+            t = 0.5 * math.atan2(2 * ab, a - b)
+            u = [(p[0] - mx) * math.cos(t) + (p[1] - my) * math.sin(t) for p in P]
+            w = [-(p[0] - mx) * math.sin(t) + (p[1] - my) * math.cos(t) for p in P]
+            U, W = max(map(abs, u)) + 46, max(map(abs, w)) + 30
+            k = max(math.hypot(i / U, j / W) for i, j in zip(u, w))       # tous les points à l'intérieur
+            U, W = U * max(1, k * 1.04), W * max(1, k * 1.04)
+            c = mn.Ellipse(width=o.lg_px(2 * U), height=o.lg_px(2 * W), color=OR, stroke_width=12).rotate(-t).move_to(o.px(mx, my))
+        lignes = d["sens"]["texte"].split("\n")
+        carte = poser(mn.VGroup(*[o.texte(s, 38) for s in lignes]).arrange(mn.DOWN, buff=o.lg_px(14)), OR)
+        return o.Suite([[mn.Create(c.set_z_index(3))], [mn.FadeIn(carte, scale=1.2)], 0.5])
+
+    def e_r():
+        r = correlation(pts)
+        egal = "=" if abs(r - round(r, 2)) < 1e-9 else r"\approx "
+        nb = tex(court(abs(round(r, 2)), lg))
+        carte = poser(o.formule(rf"r{egal}{'-' if round(r, 2) < 0 else ''}{nb}", taille=92, couleur=ALERTE), BLANC)
+        return o.Suite([[mn.FadeIn(carte, scale=1.3)], 1.0])
+
+    return [e_axes, e_points] + ([e_moyen] if d.get("moyen") else []) + ([e_sens] if "sens" in d else []) + ([e_r] if d.get("r") else [])
+
+
+def covariance_rectangles(o, d):
+    mn, lg = o.mn, o.lg
+    pts = sorted(d["points"])
+    x0, y0, x1, y1 = o.zone
+    N = Nuage(o, d, *_zone_nuage(o, 0.62))
+    n = len(pts)
+    dots = [N.point(*p) for p in pts]
+    mx, my, v, h, g = N.moyen(pts)
+    G = o.formule("G", taille=66, couleur=ALERTE).move_to(N.p(mx, my) + mn.RIGHT * o.lg_px(34) + mn.DOWN * o.lg_px(40)).set_z_index(6)
+    P = [(x - mx) * (y - my) for x, y in pts]
+    rects = []
+    for (x, y), a in zip(pts, P):
+        w, ht = abs(N.X(x) - N.X(mx)), abs(N.Y(y) - N.Y(my))
+        c = BLEU if a > 0 else ALERTE
+        if a == 0:                                                        # rectangle plat : un simple trait
+            rects.append(mn.Line(N.p(x, y), N.p(mx, my), color=GRIS, stroke_width=14).set_z_index(3))
+            continue
+        q = mn.Rectangle(width=o.lg_px(w), height=o.lg_px(ht), color=c, stroke_width=7, fill_color=CLAIR[c], fill_opacity=1)
+        rects.append(q.move_to((N.p(x, y) + N.p(mx, my)) / 2).set_z_index(1 - w * ht / 1e7))   # petits rectangles devant
+    quart = [((N.x0 + N.X(mx)) / 2, (N.Y(my) + N.y1) / 2, 1), ((N.X(mx) + N.x1) / 2, (N.y0 + N.Y(my)) / 2, 1),
+             ((N.x0 + N.X(mx)) / 2, (N.y0 + N.Y(my)) / 2, -1), ((N.X(mx) + N.x1) / 2, (N.Y(my) + N.y1) / 2, -1)]
+    signes = [o.formule("+" if s > 0 else "-", taille=190, couleur=BLEU if s > 0 else ALERTE).move_to(o.px(a, b)) for a, b, s in quart]
+    xc = (N.x1 + 30 + x1) / 2
+    titre = o.formule(r"(x_i-\bar{x})(y_i-\bar{y})", taille=84).move_to(o.px(xc, y0 + 70))
+    pas = min(80, (y1 - y0 - 420) / n)
+    par = lambda z: tex(court(z, lg)) if z >= 0 else rf"(-{tex(court(-z, lg))})"   # noqa: E731
+    lignes = []
+    for i, ((x, y), a) in enumerate(zip(pts, P)):
+        c = GRIS if a == 0 else BLEU if a > 0 else ALERTE
+        lignes.append(o.formule(rf"{par(x - mx)}\times {par(y - my)}={'-' if a < 0 else ''}{tex(court(abs(a), lg))}", taille=74, couleur=ENCRE if a == 0 else c)
+                      .move_to(o.px(xc, y0 + 160 + pas * i)))
+    S = sum(P)
+    neg = lambda z: ("-" if z < 0 else "") + tex(court(abs(z), lg))       # noqa: E731
+    yt = y0 + 160 + pas * n + 10
+    trait = mn.Line(o.px(xc - 210, yt - 34), o.px(xc + 210, yt - 34), color=ENCRE, stroke_width=5)
+    somme_ = o.formule(rf"\mathrm{{{mots(lg, 'somme', 'sum')}}}={neg(S)}", taille=74).move_to(o.px(xc, yt + 18))
+    final = o.carte(o.formule(rf"\mathrm{{cov}}(x,y)=\dfrac{{{neg(S)}}}{{{n}}}={neg(S / n)}", taille=72), fond=OR, marge=16)
+    final.move_to(o.px(xc, min(yt + 140, y1 - 80)))
+
+    def e_points():
+        return o.Suite([N.tracer(), [mn.LaggedStart(*[mn.GrowFromCenter(q) for q in dots], lag_ratio=0.25)],
+                        [mn.Create(v), mn.Create(h)], [mn.GrowFromCenter(g), mn.FadeIn(G)]])
+
+    def e_quartiers():
+        return o.Suite([[mn.FadeIn(signes[0], scale=1.5), mn.FadeIn(signes[1], scale=1.5)], 0.6,
+                        [mn.FadeIn(signes[2], scale=1.5), mn.FadeIn(signes[3], scale=1.5)], 0.6])
+
+    def e_rectangles():
+        temps = [[mn.FadeOut(mn.VGroup(*signes)), mn.FadeOut(G), mn.FadeIn(titre)]]
+        for q, lig, pt in zip(rects, lignes, dots):
+            temps.append([mn.GrowFromPoint(q, pt.get_center()), mn.Write(lig)])
+        return o.Suite(temps + [0.4])
+
+    def e_somme():
+        return o.Suite([[mn.Create(trait), mn.FadeIn(somme_)], 0.4, [mn.FadeIn(final, scale=1.25)], 0.6])
+
+    return [e_points, e_quartiers, e_rectangles, e_somme]
+
+
+def _paire_orthogonale(n=26, graine=13):
+    """Deux listes centrées, réduites et non corrélées : r·x + √(1 − r²)·e a exactement la corrélation r avec x."""
+    import random
+    al = random.Random(graine)
+    x = [-1.75 + 3.5 * i / (n - 1) + al.uniform(-0.12, 0.12) for i in range(n)]
+    e = [max(-1.9, min(1.9, al.gauss(0, 1))) for _ in range(n)]
+    red = lambda u: [(a - sum(u) / n) / math.sqrt(sum((b - sum(u) / n) ** 2 for b in u) / n) for a in u]   # noqa: E731
+    x, e = red(x), red(e)
+    c = sum(a * b for a, b in zip(x, e)) / n
+    return x, red([b - c * a for a, b in zip(x, e)])
+
+
+def correlation_curseur(o, d):
+    mn, lg = o.mn, o.lg
+    x0, y0, x1, y1 = o.zone
+    vals = d["valeurs"]
+    X, Eps = _paire_orthogonale()
+    cote = min(y1 - y0 - 190, (x1 - x0) * 0.52)
+    larg_n = min(1.5 * cote, (x1 - x0) * 0.56)                            # cadre plus large que haut
+    cx, cy = x0 + 100 + larg_n / 2, y0 + 40 + cote / 2
+    r = mn.ValueTracker(float(vals[0]))
+    ech, echx = cote / 2 / 2.45, larg_n / 2 / 2.0
+    cadre = mn.VGroup(mn.Line(o.px(cx - larg_n / 2, cy + cote / 2), o.px(cx + larg_n / 2, cy + cote / 2), color=ENCRE, stroke_width=TRAIT),
+                      mn.Line(o.px(cx - larg_n / 2, cy + cote / 2), o.px(cx - larg_n / 2, cy - cote / 2), color=ENCRE, stroke_width=TRAIT),
+                      o.formule("x", taille=66).move_to(o.px(cx + larg_n / 2 + 30, cy + cote / 2)),
+                      o.formule("y", taille=66).move_to(o.px(cx - larg_n / 2 - 34, cy - cote / 2 + 16)))
+
+    def place(i):
+        v = r.get_value()
+        y = v * X[i] + math.sqrt(max(0.0, 1 - v * v)) * Eps[i]
+        return o.px(cx + X[i] * echx, cy - y * ech)
+
+    dots = [mn.Dot(place(i), radius=o.lg_px(13), color=BLEU, stroke_color=ENCRE, stroke_width=3) for i in range(len(X))]
+    # curseur de −1 à 1 sous le nuage
+    gx0, gx1, gy = x0 + 130, x1 - 130, y1 - 72
+    C = lambda v: gx0 + (v + 1) / 2 * (gx1 - gx0)                         # noqa: E731
+    regle = mn.VGroup(mn.Line(o.px(gx0, gy), o.px(gx1, gy), color=ENCRE, stroke_width=TRAIT))
+    for v in (-1, -0.5, 0, 0.5, 1):
+        regle.add(mn.Line(o.px(C(v), gy - 12), o.px(C(v), gy + 12), color=ENCRE, stroke_width=5),
+                  o.texte(signe(v, lg), 32).move_to(o.px(C(v), gy + 42)))
+    bouton = mn.always_redraw(lambda: mn.Dot(o.px(C(r.get_value()), gy), radius=o.lg_px(22), color=OR, stroke_color=ENCRE, stroke_width=5).set_z_index(5))
+    xd = (cx + larg_n / 2 + 60 + x1) / 2
+    larg = x1 - (cx + larg_n / 2 + 90)
+
+    def nombre():
+        v = r.get_value()
+        s = f"{abs(v):.2f}".replace(".", "," if lg == "fr" else ".")
+        return o.texte(("r = −" if v < -0.004 else "r = ") + s, 88, ALERTE).move_to(o.px(xd, y0 + 130))
+
+    val = mn.always_redraw(nombre)
+    cartes = []
+    for t in d["textes"]:
+        m = mn.VGroup(*[o.texte(s, 42) for s in t.split("\n")]).arrange(mn.DOWN, buff=o.lg_px(14))
+        if m.width > o.lg_px(larg - 60):
+            m.scale_to_fit_width(o.lg_px(larg - 60))
+        cartes.append(o.carte(m, fond=BLANC, marge=24).move_to(o.px(xd, y0 + 330)))
+
+    def e_depart():
+        return o.Suite([[mn.Create(cadre), mn.Create(regle)], [mn.LaggedStart(*[mn.GrowFromCenter(q) for q in dots], lag_ratio=0.05)],
+                        [mn.FadeIn(bouton), mn.FadeIn(val)], [mn.FadeIn(cartes[0], scale=1.2)], 0.4])
+
+    def e_vers(k):
+        if k == 1:
+            for i, q in enumerate(dots):
+                q.add_updater(lambda m, i=i: m.move_to(place(i)))
+        return o.Suite([[mn.FadeOut(cartes[k - 1])], [r.animate(rate_func=mn.smooth).set_value(float(vals[k]))], 0.2] +
+                       [[mn.FadeIn(cartes[k], scale=1.2)], 0.4])
+
+    return [e_depart] + [lambda k=k: e_vers(k) for k in range(1, len(vals))]
+
+
+def point_isole(o, d):
+    mn, lg = o.mn, o.lg
+    x0, y0, x1, y1 = o.zone
+    pts, (vx, vy) = d["points"], d["vers"]
+    N = Nuage(o, d, *_zone_nuage(o, 0.72))
+    dots = [N.point(*p) for p in pts]
+    ax, ay = pts[-1]
+    t = mn.ValueTracker(0.0)
+    pos = lambda: (ax + (vx - ax) * t.get_value(), ay + (vy - ay) * t.get_value())   # noqa: E731
+    xd = (N.x1 + 40 + x1) / 2
+    cadre = mn.RoundedRectangle(corner_radius=o.lg_px(16), width=o.lg_px(x1 - N.x1 - 70), height=o.lg_px(140), color=ENCRE, stroke_width=6,
+                                fill_color=BLANC, fill_opacity=1).move_to(o.px(xd, y0 + 160))
+
+    def nombre():
+        r = correlation(pts[:-1] + [pos()])
+        s = f"{abs(r):.2f}".replace(".", "," if lg == "fr" else ".")
+        return o.texte(("r = −" if r < -0.004 else "r = ") + s, 70, ALERTE).move_to(cadre)
+
+    val = mn.always_redraw(nombre)
+
+    def e_points():
+        return o.Suite([N.tracer(), [mn.LaggedStart(*[mn.GrowFromCenter(q) for q in dots], lag_ratio=0.25)]])
+
+    def e_r():
+        return o.Suite([[mn.FadeIn(cadre), mn.FadeIn(val)], 1.0])
+
+    def e_glisse():
+        dots[-1].add_updater(lambda m: m.move_to(N.p(*pos())))
+        return o.Suite([[dots[-1].animate.set_fill(ALERTE)], [t.animate(rate_func=mn.smooth).set_value(1.0)], 0.6])
+
+    return [e_points, e_r, e_glisse]
+
+
+ANIMATIONS.update({f.__name__: f for f in (nuage_points, covariance_rectangles, correlation_curseur, point_isole)})
+
+from exploration import EXPLORATION  # noqa: E402  (nettoyer un tableau, comparer deux groupes à x égal : fichier à part)
+
+ANIMATIONS.update(EXPLORATION)
