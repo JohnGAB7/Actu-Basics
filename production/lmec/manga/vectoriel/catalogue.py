@@ -396,3 +396,7 @@ ANIMATIONS = {f.__name__: f for f in (axe_tronque, double_echelle, surface, puis
                                       fraction_grille, histogramme, quantiles_rangs, quantile_cumule, dispersion, boite_moustaches,
                                       portefeuille, croissance, actualisation, fractionnement, perpetuite, amortissement, prix_rendement,
                                       arbre_bayes, binomiale_poisson, mediane_moyenne, densite_survie)}
+
+from .catalogue_echantillonnage import ECHANTILLONNAGE  # noqa: E402  (distribution d'échantillonnage : fichier à part)
+
+ANIMATIONS.update(ECHANTILLONNAGE)
