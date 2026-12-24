@@ -472,10 +472,11 @@ def page_exercice(d: dict, lg: str) -> Plan:
     A = (M, T_BAS + G, 1440, H - M)
     B = (1440 + G, T_BAS + G, L - M, H - M)
     p.cases = [Case(A, (-1, 0.1)), Case(B, (-1, 0.2), trame=True)]
+    enonce = E.cartouche(tr(d["enonce"], lg), 52, 1300)
     p.elements += [
         bandeau_element(tr(d.get("titre", LIBELLES[lg]["exercice"]), lg), fond=E.OR, encre=E.ENCRE,
                         sous_titre=tr(d.get("sous_titre", ""), lg)),
-        Element(E.cartouche(tr(d["enonce"], lg), 52, 1300), (740, 320), (0, 0.1), "glisse"),
+        Element(enonce, (740, 320), (0, 0.1), "glisse"),
         Element(vivant("cubo-montre", 300), (1670, 850), (-1, 0.3), "glisse", clip=clip(B)),
         Element(bulle(LIBELLES[lg]["pause"], 56, 260), (1670, 420), (0, 0.85), "pop", fin=(1, 0.0), son="pop"),
     ]
@@ -486,8 +487,10 @@ def page_exercice(d: dict, lg: str) -> Plan:
                                   fin=(0, 1.0, 0.95 + i), son="tic"))
     y0 = 520
     if d.get("donnees"):            # données chiffrées en formule (les symboles ∩, ∣… n'existent pas dans la police BD)
-        p.elements.append(Element(formule(tr(d["donnees"], lg), 1300, 100, 70), (740, 450), (0, 0.3), "balayage", 0.6))
-        y0 = 580
+        f = formule(tr(d["donnees"], lg), 1300, 100, 70)
+        yd = max(450, 320 + enonce.height // 2 + 15 + f.height // 2)      # jamais sous l'énoncé
+        p.elements.append(Element(f, (740, yd), (0, 0.3), "balayage", 0.6))
+        y0 = yd + 130
     lignes = d["lignes"]
     pas = min(170, (A[3] - 70 - y0) // max(1, len(lignes)))
     els, droite = _lignes_calcul(p, lg, lignes, 80, y0, pas, 1300, d.get("taille", 76))
