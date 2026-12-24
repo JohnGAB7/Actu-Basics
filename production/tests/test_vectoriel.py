@@ -34,6 +34,8 @@ EXEMPLES = {
     "evenements": ({"issues": [1, 2, 3, 4, 5, 6], "A": [2, 4, 6], "B": [4, 5, 6], "operations": ["contraire_A", "inter"]}, 5),
     "deux_des": ({"condition": {"somme": 7}, "contraire": True}, 4),
     "frequence": ({"p": 0.5, "n": 1000}, 4),
+    "arbre_choix": ({"niveaux": [{"nom": "a", "options": ["x", "y", "z"]}, {"nom": "b", "options": ["u", "v"]}]}, 3),
+    "cases_choix": ({"n": 5, "k": 3, "objets": ["A", "B", "C", "D", "E"], "combinaisons": True}, 5),
 }
 
 
@@ -57,6 +59,11 @@ def test_chaque_animation_a_un_exemple_et_un_nombre_d_etapes(nom):
     ("evenements", {"issues": [1, 2, 3], "A": [4], "B": [1]}),
     ("evenements", {"issues": [1, 2, 3], "A": [1], "B": [2], "operations": ["difference"]}),
     ("deux_des", {"condition": {"somme": 13}}),
+    ("arbre_choix", {"niveaux": [{"options": ["x", "y"]}]}),
+    ("arbre_choix", {"niveaux": [{"options": list("abcd")}, {"options": list("abcd")}, {"options": list("ab")}]}),
+    ("cases_choix", {"n": 3, "k": 3}),
+    ("cases_choix", {"n": 8, "k": 4, "objets": list("ABCDEFGH"), "combinaisons": True}),
+    ("cases_choix", {"n": 5, "k": 3, "combinaisons": True}),
     ("deux_des", {"condition": {"somme": 7, "double": True}}),
     ("frequence", {"p": 1.2, "n": 1000}),
 ])

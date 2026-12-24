@@ -877,5 +877,171 @@ def frequence(o, d):
     return [e_axes, e_debut, e_suite, e_lecture]
 
 
+# ---------------------------------------------------------------- arbre des choix : principe multiplicatif
+def arbre_choix(o, d):
+    mn, lg = o.mn, o.lg
+    x0, y0, x1, y1 = o.zone
+    niveaux = d["niveaux"]
+    tailles = [len(n["options"]) for n in niveaux]
+    nf = math.prod(tailles)
+    haut, bas = y0 + 80, y1 - 140
+    pas_f = (bas - haut) / nf
+    tx = min(32, max(20, pas_f * 0.5))
+    colw = (x1 - x0 - 120) / len(niveaux)
+    rx, ry = x0 + 50, (haut + bas) / 2
+    racine = mn.Dot(o.px(rx, ry), radius=o.lg_px(12), color=ENCRE)
+    # noeuds : niveau i, chemin (tuple d'indices) -> (x, y, carte)
+    noeuds = {(): (rx, ry, racine)}
+    par_niveau = []
+    for i, n in enumerate(niveaux):
+        sous = math.prod(tailles[i + 1:])
+        cx = x0 + 120 + colw * (i + 0.55)
+        liste = []
+        for chemin in [c for c in noeuds if len(c) == i]:
+            for j, opt in enumerate(n["options"]):
+                ch = chemin + (j,)
+                rang = 0
+                for q, v in enumerate(ch):
+                    rang = rang * tailles[q] + v
+                debut = rang * sous
+                cy = haut + pas_f * (debut + sous / 2)
+                t = o.texte(str(opt), tx, ENCRE)
+                carte = o.carte(t, fond=[BLANC, "#DCEBF7", "#FDEBC8"][i % 3], marge=8, bord=4).move_to(o.px(cx, cy))
+                px_, py_, parent = noeuds[chemin]
+                depart = parent.get_right() if chemin else racine.get_center()
+                ligne = mn.Line(depart, carte.get_left(), color=ENCRE, stroke_width=4)
+                noeuds[ch] = (cx, cy, carte)
+                liste.append((ligne, carte))
+        par_niveau.append(liste)
+    entetes = []
+    for i, n in enumerate(niveaux):
+        cx = x0 + 120 + colw * (i + 0.55)
+        e = o.texte(f"{n.get('nom', '')}  ×{tailles[i]}".strip(), 30, ALERTE).move_to(o.px(cx, y0 + 34))
+        entetes.append(o.dans_zone(e))
+    produits = []
+    for i in range(len(niveaux)):
+        tex = r"\times ".join(str(t) for t in tailles[:i + 1])
+        if i:
+            tex += "=" + str(math.prod(tailles[:i + 1]))
+        f = o.formule(tex, taille=56).move_to(o.px((x0 + x1) / 2, y1 - 70))
+        produits.append(f)
+    unite = d.get("unite", mots(lg, "chemins", "paths"))
+    total = o.carte(o.formule(r"\times ".join(map(str, tailles)) + "=" + str(nf), taille=60), fond=OR)
+    lib = o.texte(f"{nf} {unite}", 40, ENCRE)
+    bloc = mn.VGroup(total, lib).arrange(mn.RIGHT, buff=o.lg_px(30)).move_to(o.px((x0 + x1) / 2, y1 - 70))
+    o.dans_zone(bloc)
+    feuilles = [noeuds[c][2] for c in sorted(c for c in noeuds if len(c) == len(niveaux))]
+    etat = {"f": None}
+
+    def e_niveau(i):
+        def e():
+            temps = [[mn.FadeIn(entetes[i])]] if i else [[mn.GrowFromCenter(racine), mn.FadeIn(entetes[i])]]
+            temps.append([mn.LaggedStart(*[mn.AnimationGroup(mn.Create(l), mn.FadeIn(c, shift=mn.RIGHT * 0.15))
+                                           for l, c in par_niveau[i]], lag_ratio=min(0.35, 4 / len(par_niveau[i])))])
+            nouv = produits[i]
+            temps.append([mn.ReplacementTransform(etat["f"], nouv) if etat["f"] is not None else mn.Write(nouv)])
+            etat["f"] = nouv
+            return o.Suite(temps)
+        return e
+
+    def e_total():
+        return o.Suite([[mn.LaggedStart(*[mn.Indicate(f, color=OR, scale_factor=1.15) for f in feuilles],
+                                        lag_ratio=min(0.3, 3 / len(feuilles)))],
+                        [mn.ReplacementTransform(etat["f"], bloc)]])
+
+    return [e_niveau(i) for i in range(len(niveaux))] + [e_total]
+
+
+# ---------------------------------------------------------------- cases remplies : arrangements puis combinaisons
+def cases_choix(o, d):
+    mn, lg = o.mn, o.lg
+    x0, y0, x1, y1 = o.zone
+    n, k = d["n"], d["k"]
+    objets = [str(x) for x in (d.get("objets") or range(1, n + 1))]
+    comb = bool(d.get("combinaisons"))
+    cx = (x0 + x1) / 2
+    r = min(44, (x1 - x0 - 80) / n / 2 - 8)
+    pas = 2 * r + 16
+    yj = y0 + 60
+    jetons = []
+    for i, s in enumerate(objets):
+        c = mn.Circle(radius=o.lg_px(r), color=ENCRE, stroke_width=5, fill_color=BLANC, fill_opacity=1)
+        t = o.texte(s, min(36, r * 0.9) if len(s) <= 2 else min(26, r * 0.6))
+        g = mn.VGroup(c, t).move_to(o.px(cx + (i - (n - 1) / 2) * pas, yj))
+        jetons.append(g)
+    cote = 120
+    ys = yj + (150 if comb else 210)
+    ecart = cote + 70
+    labels = d.get("cases") or [mots(lg, f"{j + 1}{'re' if j == 0 else 'e'}", ["1st", "2nd", "3rd", "4th"][j]) for j in range(k)]
+    cases, noms, comptes = [], [], []
+    for j in range(k):
+        x = cx + (j - (k - 1) / 2) * ecart
+        q = mn.RoundedRectangle(corner_radius=o.lg_px(14), width=o.lg_px(cote), height=o.lg_px(cote), color=ENCRE,
+                                stroke_width=TRAIT).move_to(o.px(x, ys))
+        cases.append(q)
+        noms.append(o.texte(str(labels[j]), 28, GRIS).move_to(o.px(x, ys + cote / 2 + 26)))
+        comptes.append(o.texte(str(n - j), 46, ALERTE).move_to(o.px(x, ys - cote / 2 - 34)))
+    fois = [o.formule(r"\times", taille=50).move_to(o.px(cx + (j + 0.5 - (k - 1) / 2) * ecart, ys)) for j in range(k - 1)]
+    choix = [jetons[i] for i in range(k)]
+    a = math.prod(range(n - k + 1, n + 1))
+    yp = ys + cote / 2 + 100
+    produit = o.formule(r"\times ".join(str(n - j) for j in range(k)) + "=" + fmt(a, lg), taille=60) \
+        .move_to(o.px(cx, yp))
+    lib_a = o.texte(mots(lg, "listes ordonnées", "ordered lists"), 34, GRIS).next_to(produit, mn.RIGHT, buff=o.lg_px(30))
+    bloc_a = o.dans_zone(mn.VGroup(produit, lib_a))
+
+    def e_debut():
+        return o.Suite([[mn.LaggedStart(*[mn.GrowFromCenter(j) for j in jetons], lag_ratio=0.1)],
+                        [mn.LaggedStart(*[mn.Create(q) for q in cases], lag_ratio=0.2), *[mn.FadeIn(t) for t in noms]]])
+
+    copies = []
+
+    def e_remplir():
+        temps = []
+        for j in range(k):
+            cp = choix[j].copy()
+            copies.append(cp)
+            temps.append([mn.FadeIn(comptes[j], scale=1.3)] + ([mn.FadeIn(fois[j - 1])] if j else []))
+            temps.append([cp.animate.move_to(cases[j]), choix[j].animate.set_opacity(0.25)])
+        return o.Suite(temps)
+
+    def e_produit():
+        return [mn.Write(bloc_a)]
+
+    etapes = [e_debut, e_remplir, e_produit]
+    if comb:
+        f = math.factorial(k)
+        groupe = objets[:k]
+        ordres = list(__import__("itertools").permutations(groupe))
+        yo = yp + 110
+        cartes = mn.VGroup(*[o.carte(o.texte("".join(p) if all(len(x) == 1 for x in groupe) else " ".join(p), 32),
+                                     fond="#DCEBF7", marge=10, bord=4) for p in ordres])
+        cartes.arrange(mn.RIGHT, buff=o.lg_px(18)).move_to(o.px(cx, yo))
+        if cartes.width > o.lg_px(x1 - x0 - 60):
+            cartes.scale_to_fit_width(o.lg_px(x1 - x0 - 60))
+        accolade = mn.Brace(cartes, mn.DOWN, color=ALERTE)
+        ens = r"\{" + ",".join(rf"\mathrm{{{x}}}" for x in groupe) + r"\}"
+        lib_o = o.formule(ens + r"\ :\ " + str(k) + "!=" + str(f), taille=46, couleur=ALERTE)
+        txt = o.texte(mots(lg, "ordres, un seul groupe", "orders, one single group"), 30, ALERTE)
+        leg = mn.VGroup(lib_o, txt).arrange(mn.RIGHT, buff=o.lg_px(20)).next_to(accolade, mn.DOWN, buff=o.lg_px(10))
+        c = a // f
+        div = o.carte(o.formule(r"\dfrac{" + fmt(a, lg) + "}{" + str(k) + "!}=" + r"\dfrac{" + fmt(a, lg) + "}{" + str(f)
+                                + "}=" + str(c), taille=56), fond=OR)
+        lib_c = o.texte(mots(lg, f"{c} groupes", f"{c} groups"), 40)
+        bloc_c = mn.VGroup(div, lib_c).arrange(mn.RIGHT, buff=o.lg_px(30))
+        bloc_c.move_to(o.px(cx, y1 - 70))
+        o.dans_zone(bloc_c)
+
+        def e_ordres():
+            return o.Suite([[mn.LaggedStart(*[mn.FadeIn(x, shift=mn.DOWN * 0.15) for x in cartes], lag_ratio=0.2)],
+                            [mn.GrowFromCenter(accolade), mn.FadeIn(leg)]])
+
+        def e_division():
+            return [mn.FadeIn(bloc_c, scale=1.2)]
+        etapes += [e_ordres, e_division]
+    return etapes
+
+
 ANIMATIONS = {f.__name__: f for f in (axe_tronque, double_echelle, surface, puissances_10, somme, ecarts_moyenne,
-                                      fraction_grille, histogramme, evenements, deux_des, frequence)}
+                                      fraction_grille, histogramme, evenements, deux_des, frequence,
+                                      arbre_choix, cases_choix)}

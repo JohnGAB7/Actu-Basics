@@ -188,5 +188,43 @@ def frequence(d: dict) -> int:
     return 4
 
 
+# ---------------------------------------------------------------- dénombrement (Parcours probabilités, vidéo 2)
+def arbre_choix(d: dict) -> int:
+    """Arbre des choix successifs (principe multiplicatif) : un niveau de branches par étape de choix, avec le
+    produit partiel ; puis le total des chemins. `niveaux` : 2 ou 3 listes {nom, options}, 2 à 4 options chacune,
+    au plus 24 chemins. Étapes : un niveau chacun ; total."""
+    _exiger(d, "niveaux")
+    nv = d["niveaux"]
+    if not isinstance(nv, list) or not 2 <= len(nv) <= 3:
+        raise PageInvalide("vecto arbre_choix : 2 ou 3 niveaux")
+    total = 1
+    for n in nv:
+        if not isinstance(n, dict) or "options" not in n or not 2 <= len(n["options"]) <= 4:
+            raise PageInvalide("vecto arbre_choix : chaque niveau a 2 à 4 options")
+        total *= len(n["options"])
+    if total > 24:
+        raise PageInvalide("vecto arbre_choix : au plus 24 chemins")
+    return len(nv) + 1
+
+
+def cases_choix(d: dict) -> int:
+    """k cases remplies l'une après l'autre parmi n objets distincts, sans remise : n × (n−1) × … choix, produit =
+    arrangements A(n, k) ; avec `combinaisons: true`, les k! ordres d'un même groupe, puis C(n, k) = A(n, k) / k!.
+    Étapes : objets et cases ; remplissage ; produit (; ordres d'un groupe ; division)."""
+    _exiger(d, "n", "k")
+    n, k = d["n"], d["k"]
+    if not isinstance(n, int) or not isinstance(k, int) or not 2 <= k <= 4 or not k < n <= 12:
+        raise PageInvalide("vecto cases_choix : entiers 2 ≤ k ≤ 4 et k < n ≤ 12")
+    obj = d.get("objets")
+    if obj is not None and (len(obj) != n or len(set(map(str, obj))) != n):
+        raise PageInvalide("vecto cases_choix : `objets` = n libellés différents")
+    if d.get("combinaisons") and (obj is None or k > 3):
+        raise PageInvalide("vecto cases_choix : `combinaisons` demande `objets` et k ≤ 3 (k! ordres affichés)")
+    if d.get("cases") is not None and len(d["cases"]) != k:
+        raise PageInvalide("vecto cases_choix : `cases` = k libellés")
+    return 5 if d.get("combinaisons") else 3
+
+
 ANIMATIONS = {f.__name__: f for f in (axe_tronque, double_echelle, surface, puissances_10, somme, ecarts_moyenne,
-                                      fraction_grille, histogramme, evenements, deux_des, frequence)}
+                                      fraction_grille, histogramme, evenements, deux_des, frequence,
+                                      arbre_choix, cases_choix)}
