@@ -21,7 +21,7 @@
     assumptions:"Assumptions", procedure:"Procedure", outputs:"Outputs", validation:"Validation",
     limits:"Limitations", memo:"Key takeaways", glossary:"Bilingual glossary", mastery:"Mastery checklist",
     references:"Annotated references", tools:"Tools", context:"Context", goal:"Goal",
-    feedback:"Learning feedback", solution:"Worked solution", completed:"Items reviewed", showSolution:"Show the worked solution", tryFirst:"Try on paper first, then compare.", levels:{fondamental:"Level 1 · Fundamentals",intermediaire:"Level 2 · Intermediate",avance:"Level 3 · Exam level"}
+    feedback:"Learning feedback", solution:"Worked solution", completed:"Items reviewed", showSolution:"Show the worked solution", expandAll:"Expand all", collapseAll:"Collapse all", tryFirst:"Try on paper first, then compare.", levels:{fondamental:"Level 1 · Fundamentals",intermediaire:"Level 2 · Intermediate",avance:"Level 3 · Exam level"}
   } : {
     modeSteps:"Parcours guidé", modeSheet:"Fiche autonome", kicker:"FICHE DE RÉFÉRENCE",
     notice:"Prototype éditorial. La structure et les exemples sont vérifiés techniquement ; une revue actuarielle indépendante et des tests auprès d'apprenants restent à effectuer.",
@@ -33,7 +33,7 @@
     assumptions:"Hypothèses", procedure:"Procédure", outputs:"Sorties", validation:"Validation",
     limits:"Limites", memo:"À retenir", glossary:"Glossaire bilingue", mastery:"Checklist de maîtrise",
     references:"Références annotées", tools:"Outils", context:"Contexte", goal:"Objectif",
-    feedback:"Retour pédagogique", solution:"Corrigé détaillé", completed:"Éléments relus", showSolution:"Voir le corrigé détaillé", tryFirst:"Cherche d'abord sur papier, puis compare.", levels:{fondamental:"Niveau 1 · Fondamental",intermediaire:"Niveau 2 · Intermédiaire",avance:"Niveau 3 · Type examen"}
+    feedback:"Retour pédagogique", solution:"Corrigé détaillé", completed:"Éléments relus", showSolution:"Voir le corrigé détaillé", expandAll:"Tout déplier", collapseAll:"Tout replier", tryFirst:"Cherche d'abord sur papier, puis compare.", levels:{fondamental:"Niveau 1 · Fondamental",intermediaire:"Niveau 2 · Intermédiaire",avance:"Niveau 3 · Type examen"}
   };
   const $ = (selector, root=document) => root.querySelector(selector);
   const make = (tag, cls, text) => {
@@ -66,6 +66,34 @@
     if (content) node.append(content);
     return node;
   };
+  // A long block folds behind its title, so a tab stays short; the first one of a tab is open (JG, 24/12/2026).
+  const fold = (title, content, open) => {
+    const node = make("details","reference-block reference-fold");
+    const summary = make("summary","");
+    summary.append(make("h3","",title));
+    node.append(summary);
+    if (content) node.append(content);
+    node.open = !!open;
+    node.addEventListener("toggle",()=>{ if(node.open) renderMath(node); });
+    return node;
+  };
+  // « Tout déplier / Tout replier » at the top of a tab that has folded blocks.
+  const foldAll = (root) => {
+    const items = [...root.querySelectorAll(":scope > details.reference-fold")];
+    if (items.length < 2) return root;
+    const bar = make("div","reference-foldbar");
+    const btn = make("button","reference-foldall");
+    btn.type = "button";
+    const sync = () => { btn.textContent = items.every(d=>d.open) ? copy.collapseAll : copy.expandAll; };
+    btn.addEventListener("click",()=>{ const o=!items.every(d=>d.open); items.forEach(d=>d.open=o); sync(); });
+    items.forEach(d=>d.addEventListener("toggle",sync));
+    sync();
+    bar.append(btn);
+    root.querySelector(":scope > h2").after(bar);
+    return root;
+  };
+  // Tables never cut: the text wraps, and a wide table scrolls sideways inside its frame.
+  const scroller = (table) => { const w = make("div","reference-table-wrap"); w.tabIndex = 0; w.append(table); return w; };
       // Auto-wrap equation-like fragments in all ordinary text nodes, across every content component.
   // Equation-like notation in plain text (a_{n|}, e^{−d/θ}, I_k = iB_{k−1}, x ≈ 1,5) becomes inline math.
   const SCRIPT = String.raw`[_^](?:\{(?:[^{}]|\{[^{}]*\})*\}|\((?:[^()]|\([^()]*\))*\)|[−-]?[\p{L}\d∞]+)`;
@@ -159,39 +187,39 @@ const paragraph = (text) => make("p","",inlineNotation(text));
     (data) => {
       const root=make("div","reference-panel");
       root.append(make("h2","",copy.tabs[1]));
-      (data.sections||[]).forEach(section=>{
-        const node=block(section.titre,paragraph(section.contenu));
+      (data.sections||[]).forEach((section,i)=>{
+        const node=fold(section.titre,paragraph(section.contenu),i===0);
         (section.formules||[]).forEach(item=>{
           node.append(formula(item.formule),paragraph(item.explication));
         });
         root.append(node);
       });
-      return root;
+      return foldAll(root);
     },
     (data) => {
       const root=make("div","reference-panel");
       root.append(make("h2","",copy.tabs[2]));
-      (data.methodes||[]).forEach(method=>{
-        const node=block(method.titre,paragraph(method.quand_utiliser));
+      (data.methodes||[]).forEach((method,i)=>{
+        const node=fold(method.titre,paragraph(method.quand_utiliser),i===0);
         node.append(make("h3","",copy.steps),list(method.etapes,true));
         node.append(make("h3","",copy.checks),list(method.controles));
         node.append(make("h3","",copy.errors),list(method.erreurs));
         root.append(node);
       });
-      return root;
+      return foldAll(root);
     },
     (data) => {
       const root=make("div","reference-panel");
       root.append(make("h2","",copy.tabs[3]));
-      (data.exemples||[]).forEach(example=>{
-        const node=block(example.titre,paragraph(example.enonce));
+      (data.exemples||[]).forEach((example,i)=>{
+        const node=fold(example.titre,paragraph(example.enonce),i===0);
         node.append(make("h3","",copy.reasoning),list(example.raisonnement,true));
         node.append(make("p","reference-result",example.resultat));
         node.append(make("h3","",copy.interpretation),paragraph(example.interpretation));
         node.append(make("h3","",copy.checks),list(example.controles));
         root.append(node);
       });
-      return root;
+      return foldAll(root);
     },
     (data) => {
       const root=make("div","reference-panel");
@@ -213,8 +241,8 @@ const paragraph = (text) => make("p","",inlineNotation(text));
     (data) => {
       const root=make("div","reference-panel");
       root.append(make("h2","",copy.tabs[5]));
-      (data.applications||[]).forEach(app=>{
-        const node=block(app.titre,paragraph(app.contexte));
+      (data.applications||[]).forEach((app,i)=>{
+        const node=fold(app.titre,paragraph(app.contexte),i===0);
         node.append(make("h3","",copy.goal),paragraph(app.objectif));
         const tools=make("div","reference-tools");
         (app.outils||[]).forEach(tool=>tools.append(make("span","",tool.toUpperCase())));
@@ -224,7 +252,7 @@ const paragraph = (text) => make("p","",inlineNotation(text));
         }
         root.append(node);
       });
-      return root;
+      return foldAll(root);
     },
     (data) => {
       const root=make("div","reference-panel");
@@ -241,7 +269,7 @@ const paragraph = (text) => make("p","",inlineNotation(text));
         [term.terme_fr,term.terme_en,term.definition].forEach(value=>tr.append(make("td","",value)));
         body.append(tr);
       });
-      table.append(body);root.append(block(copy.glossary,table));
+      table.append(body);root.append(block(copy.glossary,scroller(table)));
       const checklist=make("div","reference-check");
       (data.maitrise||[]).forEach((item,index)=>{
         const label=make("label","");
