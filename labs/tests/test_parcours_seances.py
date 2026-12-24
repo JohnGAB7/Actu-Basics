@@ -512,6 +512,49 @@ def test_math_04_s01_fiche_chiffres():
     assert isclose(sum(0.5 ** k for k in range(4)), 1.875) and isclose(sum(0.1 ** k for k in range(4)), 1.111)
 
 
+def test_math_05_s01_positionnement():
+    with lab("mathematiques"):
+        q = c.charger_seance("math-05/s01")["etapes"][0]["questions"]
+    assert q[0]["options"][q[0]["reponse"]] == f"x = {(11 - 2) // 3}"
+    assert q[1]["options"][q[1]["reponse"]] == str(1 * 4 + 2 * 5 + 3 * 6)
+    assert q[2]["options"][q[2]["reponse"]] == "x = 3 et y = 2" and 3 + 2 == 5 and 3 - 2 == 1
+
+
+def test_math_05_s01_fiche_chiffres():
+    """Les chiffres de la fiche M05, recalculés."""
+    def mul(A, B):
+        return [[sum(A[i][k] * B[k][j] for k in range(len(B))) for j in range(len(B[0]))] for i in range(len(A))]
+
+    def det(A):
+        return A[0][0] * A[1][1] - A[0][1] * A[1][0]
+
+    def cramer(A, w):
+        d = det(A)
+        return [(A[1][1] * w[0] - A[0][1] * w[1]) / d, (A[0][0] * w[1] - A[1][0] * w[0]) / d]
+
+    A = [[3, 1], [2, 4]]
+    assert mul(A, A) == [[11, 7], [14, 18]] and det(A) == 10 and cramer(A, [7, 18]) == [1, 4]
+    assert det([[2, 5], [1, 3]]) == 1 and det([[2, 4], [1, 2]]) == 0
+    a, b = [[1, 2], [0, 1]], [[2, 0], [1, 3]]
+    assert mul(a, b) == [[4, 6], [1, 3]] and mul(b, a) == [[2, 4], [1, 5]] and det(mul(a, b)) == 6
+    assert mul([[2, 1], [5, 3]], [[3, -1], [-5, 2]]) == [[1, 0], [0, 1]]
+    assert cramer([[2, 1], [1, 3]], [900, 950]) == [350, 200]
+    assert mul([[1, 2, 3], [4, 5, 6]], [[1], [0], [2]]) == [[7], [16]]
+    assert det([[4, 2], [6, 3]]) == 0 and det([[5, -2], [3, 1]]) == 11 and det([[0.5, 0], [0, 4]]) == 2
+    inv = [[0.6, -0.7], [-0.2, 0.4]]
+    assert all(isclose(x, y, abs_tol=1e-12) for r, s_ in zip(mul([[4, 7], [2, 6]], inv), [[1, 0], [0, 1]]) for x, y in zip(r, s_))
+    assert cramer([[1, 2], [3, -1]], [8, 3]) == [2, 3] and det([[1, 2], [3, -1]]) == -7
+    P = [[0.9, 0.1], [0.3, 0.7]]
+    y1 = mul([[800, 200]], P)[0]
+    assert all(isclose(x, y) for x, y in zip(y1, [780, 220]))
+    P2 = mul(P, P)
+    assert all(isclose(x, y) for r, s_ in zip(P2, [[0.84, 0.16], [0.48, 0.52]]) for x, y in zip(r, s_))
+    assert all(isclose(x, y) for x, y in zip(mul([[800, 200]], P2)[0], [768, 232]))
+    assert all(isclose(x, y) for x, y in zip(cramer([[-0.1, 0.3], [1, 1]], [0, 1000]), [750, 250]))
+    assert all(isclose(x, y) for x, y in zip(mul([[750, 250]], P)[0], [750, 250]))
+    assert mul(A, [[1, 0], [0, 1]]) == A and [3 * 1 + 1 * 4, 2 * 1 + 4 * 4] == [7, 18]
+
+
 # --- Chiffres recalculés ---------------------------------------------------------------------------------------
 
 def test_stat_01_s01_calcul():
