@@ -21,3 +21,8 @@ Déposés le 19/12/2026 par le second compte Claude (fil « Reprendre la créati
 - 45 vidéos longues (8 min 30 à 11 min 15) et leurs Shorts (1 min 19 à 2 min), rendues le 24/12 (runs 51475736726, 51475739911, 51475743213, 51475746330, 51475748917, 51475751876 du dépôt JG-s-Learning-English), vérifiées : durée, volume moyen −17,4 à −18,3 dB, planches d'images (visages, aucun logo, aucun lien).
 - Fichiers : `en-<id>.mp4.partNNN` (recoller avec `cat`), `en-<id>.srt`, `en-<id>-short.mp4`, `en-<id>-short.srt` ; empreintes dans `SHA256SUMS-anglais.txt`.
 - Textes de publication : `textes-publication-anglais.md`, section 6, après A2-045 (liens pages.dev). Dates à fixer par le fil Diffusion, après A2-045.
+
+## B1-091 à B1-150 (second compte Claude, 24/12/2026)
+
+- 60 vidéos longues (8 min 45 à 11 min 50) et leurs Shorts, rendues le 24/12 (runs 51519580905 à 51519617537 du dépôt JG-s-Learning-English), vérifiées : durée, volume moyen −17,3 à −18,1 dB, planches d'images (visages, aucun logo, aucun lien).
+- Même nommage que l'A2 ; textes en section 6 après A2-090. Dates à fixer par le fil Diffusion.

@@ -3312,6 +3312,2224 @@ Finished time: past simple (lesson 51). Full lesson: link in bio.
 #learnenglish #englishgrammar #englishtips #A2English #intermediateenglish
 ```
 
+### B1-091 — file du robot : à programmer par le fil Diffusion (après A2-090)
+
+**Titre YouTube et Facebook** : `The present perfect | English B1 Lesson 91 (11 min)`
+
+**Description**
+```
+The present perfect: a clear B1 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• Form
+• Use 1: life experience (ever, never, before)
+• Use 2: a past action with a result now (just, already, yet)
+• Use 3: a situation that continues up to now (for, since, how long)
+• Present perfect or past simple?
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/b1-091/
+
+Next lesson: The present perfect continuous (B1-092).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #B1English #intermediateenglish #thepresentperfect
+```
+**Tags** : the present perfect, the present perfect english, english B1 grammar, B1 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Complete in the comments: He hasn't called ___ last Tuesday.`
+
+**Short, titre (YouTube)** : `I live here since 2015. ❌ I've lived here since 2015. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"I live here since 2015." ❌ → "I've lived here since 2015." ✅
+A situation that started in the past and continues: present perfect, not present simple. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #B1English #intermediateenglish
+```
+
+### B1-092 — file du robot : à programmer par le fil Diffusion (après A2-090)
+
+**Titre YouTube et Facebook** : `The present perfect continuous | English B1 Lesson 92 (11 min)`
+
+**Description**
+```
+The present perfect continuous: a clear B1 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• Form
+• Use 1: an activity continuing up to now
+• Use 2: explaining visible signs
+• Simple or continuous?
+• State verbs don't like the continuous
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/b1-092/
+
+Next lesson: The past perfect (B1-093).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #B1English #intermediateenglish #thepresentperfectcontinuous
+```
+**Tags** : the present perfect continuous, the present perfect continuous english, english B1 grammar, B1 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Complete in the comments: It ___ (snow) since this morning in Quebec.`
+
+**Short, titre (YouTube)** : `I'm waiting for you since 8 o'clock. ❌ I've been waiting for you since 8 o'clock. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"I'm waiting for you since 8 o'clock." ❌ → "I've been waiting for you since 8 o'clock." ✅
+An activity continuing from a starting point: present perfect continuous, not present continuous. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #B1English #intermediateenglish
+```
+
+### B1-093 — file du robot : à programmer par le fil Diffusion (après A2-090)
+
+**Titre YouTube et Facebook** : `The past perfect | English B1 Lesson 93 (11 min)`
+
+**Description**
+```
+The past perfect: a clear B1 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• Form
+• Main use: the earlier action
+• Signal words
+• When the past simple is enough
+• Reported speech and the past perfect continuous
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/b1-093/
+
+Next lesson: “Will” or “be going to”? (B1-094).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #B1English #intermediateenglish #thepastperfect
+```
+**Tags** : the past perfect, the past perfect english, english B1 grammar, B1 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Complete in the comments: ___ you ___ (meet) her before the party?`
+
+**Short, titre (YouTube)** : `When I arrived, the train had already left. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"When I arrived, the train left already." ❌ → "When I arrived, the train had already left." ✅
+The earlier action (the train leaving) takes the past perfect. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #B1English #intermediateenglish
+```
+
+### B1-094 — file du robot : à programmer par le fil Diffusion (après A2-090)
+
+**Titre YouTube et Facebook** : `“Will” or “be going to”? | English B1 Lesson 94 (11 min)`
+
+**Description**
+```
+“Will” or “be going to”?: a clear B1 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• The forms
+• Deciding now or decided before
+• Two kinds of prediction
+• Other uses of will
+• Arrangements: the present continuous
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/b1-094/
+
+Next lesson: The first conditional (B1-095).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #B1English #intermediateenglish #willorbegoingto
+```
+**Tags** : “will” or “be going to”?, “will” or “be going to”? english, english B1 grammar, B1 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Complete in the comments: She's very pale. I think she ___ faint.`
+
+**Short, titre (YouTube)** : `The phone is ringing. – I'll answer it. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"The phone is ringing. – I'm going to answer it." ❌ → "The phone is ringing. – I'll answer it." ✅
+A decision made at that moment: will. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #B1English #intermediateenglish
+```
+
+### B1-095 — file du robot : à programmer par le fil Diffusion (après A2-090)
+
+**Titre YouTube et Facebook** : `The first conditional | English B1 Lesson 95 (10 min)`
+
+**Description**
+```
+The first conditional: a clear B1 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• The structure
+• Questions and negatives
+• Varying the result
+• If or when? Unless?
+• Real-life uses
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/b1-095/
+
+Next lesson: The second conditional (B1-096).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #B1English #intermediateenglish #thefirstconditional
+```
+**Tags** : the first conditional, the first conditional english, english B1 grammar, B1 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Complete in the comments: What ___ you ___ (do) if the flight is cancelled?`
+
+**Short, titre (YouTube)** : `If it will rain, we'll stay at home. ❌ If it rains, we'll stay at home. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"If it will rain, we'll stay at home." ❌ → "If it rains, we'll stay at home." ✅
+No will in the if-clause. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #B1English #intermediateenglish
+```
+
+### B1-096 — file du robot : à programmer par le fil Diffusion (après A2-090)
+
+**Titre YouTube et Facebook** : `The second conditional | English B1 Lesson 96 (10 min)`
+
+**Description**
+```
+The second conditional: a clear B1 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• The structure
+• Real or imaginary? First or second conditional
+• “If I were…” and advice
+• Could, might and questions
+• Politeness and delicate situations
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/b1-096/
+
+Next lesson: The third conditional (B1-097).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #B1English #intermediateenglish #thesecondconditional
+```
+**Tags** : the second conditional, the second conditional english, english B1 grammar, B1 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Complete in the comments: If he ___ (be) more patient, he ___ (be) a good teacher.`
+
+**Short, titre (YouTube)** : `If I would have more time, I would travel. ❌ If I had more time, I would travel. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"If I would have more time, I would travel." ❌ → "If I had more time, I would travel." ✅
+No would in the if-clause: use the past simple. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #B1English #intermediateenglish
+```
+
+### B1-097 — file du robot : à programmer par le fil Diffusion (après A2-090)
+
+**Titre YouTube et Facebook** : `The third conditional | English B1 Lesson 97 (11 min)`
+
+**Description**
+```
+The third conditional: a clear B1 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• The structure
+• Contractions: the 'd puzzle
+• Regret, criticism, relief
+• Could have, might have
+• The three conditionals side by side
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/b1-097/
+
+Next lesson: I wish / if only (B1-098).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #B1English #intermediateenglish #thethirdconditional
+```
+**Tags** : the third conditional, the third conditional english, english B1 grammar, B1 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Complete in the comments: If he ___ (not / eat) that fish, he ___ (not / be) ill.`
+
+**Short, titre (YouTube)** : `If I would have known, I would have come. ❌ If I had known, I would have come. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"If I would have known, I would have come." ❌ → "If I had known, I would have come." ✅
+Past perfect in the if-clause, never would have. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #B1English #intermediateenglish
+```
+
+### B1-098 — file du robot : à programmer par le fil Diffusion (après A2-090)
+
+**Titre YouTube et Facebook** : `I wish / if only | English B1 Lesson 98 (10 min)`
+
+**Description**
+```
+I wish / if only: a clear B1 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• Wishes about the present
+• Wish + could: an ability you don't have
+• Regrets about the past: wish + past perfect
+• If only: the strong version
+• Wish, hope or want?
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/b1-098/
+
+Next lesson: The zero conditional (general truths) (B1-099).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #B1English #intermediateenglish #iwishifonly
+```
+**Tags** : i wish / if only, i wish / if only english, english B1 grammar, B1 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Complete in the comments: My flat is very small. I wish it ___ bigger.`
+
+**Short, titre (YouTube)** : `I wish I have more time. ❌ I wish I had more time. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"I wish I have more time." ❌ → "I wish I had more time." ✅
+A wish about the present: past simple after wish. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #B1English #intermediateenglish
+```
+
+### B1-099 — file du robot : à programmer par le fil Diffusion (après A2-090)
+
+**Titre YouTube et Facebook** : `The zero conditional (general truths) | English B1 Lesson 99 (10 min)`
+
+**Description**
+```
+The zero conditional (general truths): a clear B1 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• The structure
+• General and scientific truths
+• Habits and personal reactions
+• Rules and instructions: imperatives and modals
+• Zero or first conditional?
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/b1-099/
+
+Next lesson: Unless, as long as, provided that (B1-100).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #B1English #intermediateenglish #thezeroconditional
+```
+**Tags** : the zero conditional (general truths), the zero conditional (general truths) english, english B1 grammar, B1 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Complete in the comments: If people ___ (not / sleep) enough, they ___ (feel) irritable.`
+
+**Short, titre (YouTube)** : `If you heat the ice, it melts. ❌ If you heat ice, it melts. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"If you heat the ice, it melts." ❌ → "If you heat ice, it melts." ✅
+General truth: no article before an uncountable noun used in a general sense. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #B1English #intermediateenglish
+```
+
+### B1-100 — file du robot : à programmer par le fil Diffusion (après A2-090)
+
+**Titre YouTube et Facebook** : `Unless, as long as, provided that | English B1 Lesson 100 (11 min)`
+
+**Description**
+```
+Unless, as long as, provided that: a clear B1 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• Unless = if… not
+• As long as, so long as: the essential condition
+• Provided (that), providing (that), on condition that
+• Tenses after these conjunctions
+• Don't confuse: in case, even if, otherwise
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/b1-100/
+
+Next lesson: Relative clauses (who, which, that) (B1-101).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #B1English #intermediateenglish #unlessaslongasprovidedthat
+```
+**Tags** : unless, as long as, provided that, unless, as long as, provided that english, english B1 grammar, B1 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 You can't enter if you don't have a ticket. Answer in the comments!`
+
+**Short, titre (YouTube)** : `Unless you don't study, you'll fail. ❌ Unless you study, you'll fail. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"Unless you don't study, you'll fail." ❌ → "Unless you study, you'll fail." ✅
+Unless already contains the negative: no double negative. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #B1English #intermediateenglish
+```
+
+### B1-101 — file du robot : à programmer par le fil Diffusion (après A2-090)
+
+**Titre YouTube et Facebook** : `Relative clauses (who, which, that) | English B1 Lesson 101 (11 min)`
+
+**Description**
+```
+Relative clauses (who, which, that): a clear B1 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• Who, which, that
+• Subject and object relative clauses
+• Prepositions in relative clauses
+• Defining or non-defining?
+• Where, when, why
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/b1-101/
+
+Next lesson: Relative clauses without a pronoun, and whose (B1-102).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #B1English #intermediateenglish #relativeclauses
+```
+**Tags** : relative clauses (who, which, that), relative clauses (who, which, that) english, english B1 grammar, B1 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Complete in the comments: I have a friend ___ speaks five languages.`
+
+**Short, titre (YouTube)** : `The man which lives here is a doctor. ❌ The man who lives here is a doctor. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"The man which lives here is a doctor." ❌ → "The man who lives here is a doctor." ✅
+For a person: who or that, not which. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #B1English #intermediateenglish
+```
+
+### B1-102 — file du robot : à programmer par le fil Diffusion (après A2-090)
+
+**Titre YouTube et Facebook** : `Relative clauses without a pronoun, and whose | English B1 Lesson 102 (11 min)`
+
+**Description**
+```
+Relative clauses without a pronoun, and whose: a clear B1 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• Leaving out the object pronoun
+• Clauses without a pronoun and with a preposition
+• Whose: possession
+• Common verbs with prepositions in relative clauses
+• Reduced forms with -ing and past participles
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/b1-102/
+
+Next lesson: The passive: present and past (B1-103).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #B1English #intermediateenglish #relativeclauseswithoutapronoun
+```
+**Tags** : relative clauses without a pronoun, and whose, relative clauses without a pronoun, and whose english, english B1 grammar, B1 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Complete in the comments: ___ the woman in the photo?`
+
+**Short, titre (YouTube)** : `The man lives next door is a doctor. ❌ The man who lives next door is a doctor. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"The man lives next door is a doctor." ❌ → "The man who lives next door is a doctor." ✅
+Subject pronoun: it can't be left out. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #B1English #intermediateenglish
+```
+
+### B1-103 — file du robot : à programmer par le fil Diffusion (après A2-090)
+
+**Titre YouTube et Facebook** : `The passive: present and past | English B1 Lesson 103 (10 min)`
+
+**Description**
+```
+The passive: present and past: a clear B1 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• Form
+• Why use the passive?
+• By + the doer
+• Passive or general subject?
+• Beyond the present and past
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/b1-103/
+
+Next lesson: Reported statements (B1-104).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #B1English #intermediateenglish #thepassive
+```
+**Tags** : the passive: present and past, the passive: present and past english, english B1 grammar, B1 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Complete in the comments: These cars ___ (make) in Morocco.`
+
+**Short, titre (YouTube)** : `The house was build in 1990. ❌ The house was built in 1990. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"The house was build in 1990." ❌ → "The house was built in 1990." ✅
+After be, use the past participle (built), not the base verb. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #B1English #intermediateenglish
+```
+
+### B1-104 — file du robot : à programmer par le fil Diffusion (après A2-090)
+
+**Titre YouTube et Facebook** : `Reported statements | English B1 Lesson 104 (11 min)`
+
+**Description**
+```
+Reported statements: a clear B1 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• Say or tell?
+• Moving tenses back (backshift)
+• Pronouns and possessives
+• Time and place words
+• When we don't move tenses back
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/b1-104/
+
+Next lesson: Reported questions (B1-105).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #B1English #intermediateenglish #reportedstatements
+```
+**Tags** : reported statements, reported statements english, english B1 grammar, B1 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Complete in the comments: They ___ us the truth.`
+
+**Short, titre (YouTube)** : `She told me that she was tired. / She said that she was tired. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"She said me that she was tired." ❌ → "She told me that she was tired. / She said that she was tired." ✅
+Say is never followed directly by a person: tell me or say (to me). Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #B1English #intermediateenglish
+```
+
+### B1-105 — file du robot : à programmer par le fil Diffusion (après A2-090)
+
+**Titre YouTube et Facebook** : `Reported questions | English B1 Lesson 105 (10 min)`
+
+**Description**
+```
+Reported questions: a clear B1 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• Wh- questions
+• Yes/no questions: if / whether
+• Pronouns, tenses and time words
+• Requests and orders: ask / tell + to
+• Polite indirect questions
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/b1-105/
+
+Next lesson: Modals of deduction in the present (must, might, can’t) (B1-106).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #B1English #intermediateenglish #reportedquestions
+```
+**Tags** : reported questions, reported questions english, english B1 grammar, B1 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 “Why did you call?” Answer in the comments!`
+
+**Short, titre (YouTube)** : `She asked me where did I live. ❌ She asked me where I lived. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"She asked me where did I live." ❌ → "She asked me where I lived." ✅
+No did and no inversion in a reported question. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #B1English #intermediateenglish
+```
+
+### B1-106 — file du robot : à programmer par le fil Diffusion (après A2-090)
+
+**Titre YouTube et Facebook** : `Modals of deduction in the present (must, might, can’t) | English B1 Lesson 106 (10 min)`
+
+**Description**
+```
+Modals of deduction in the present (must, might, can’t): a clear B1 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• A scale of certainty
+• Must: almost sure it's true
+• Can't: almost sure it's not true
+• Might, may, could: perhaps
+• Continuous form and questions
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/b1-106/
+
+Next lesson: Modals of obligation and prohibition (B1-107).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #B1English #intermediateenglish #modalsofdeductioninthepresent
+```
+**Tags** : modals of deduction in the present (must, might, can’t), modals of deduction in the present (must, might, can’t) english, english B1 grammar, B1 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Complete in the comments: She's wearing a wedding ring. She ___ be married.`
+
+**Short, titre (YouTube)** : `He can't be at home: his car isn't here. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"He mustn't be at home: his car isn't here." ❌ → "He can't be at home: his car isn't here." ✅
+Negative deduction: can't, not mustn't (= prohibition). Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #B1English #intermediateenglish
+```
+
+### B1-107 — file du robot : à programmer par le fil Diffusion (après A2-090)
+
+**Titre YouTube et Facebook** : `Modals of obligation and prohibition | English B1 Lesson 107 (10 min)`
+
+**Description**
+```
+Modals of obligation and prohibition: a clear B1 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• Must or have to?
+• Mustn't or don't have to? The big trap
+• Obligation in the past and future
+• Permission and rules: be allowed to, can
+• Should and ought to: advice
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/b1-107/
+
+Next lesson: Be able to and other forms of can (B1-108).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #B1English #intermediateenglish #modalsofobligationandprohibiti
+```
+**Tags** : modals of obligation and prohibition, modals of obligation and prohibition english, english B1 grammar, B1 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Complete in the comments: We ___ forget Grandma's birthday.`
+
+**Short, titre (YouTube)** : `You don't have to come if you don't want to. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"You mustn't come if you don't want to." ❌ → "You don't have to come if you don't want to." ✅
+Not necessary = don't have to; mustn't = prohibited. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #B1English #intermediateenglish
+```
+
+### B1-108 — file du robot : à programmer par le fil Diffusion (après A2-090)
+
+**Titre YouTube et Facebook** : `Be able to and other forms of can | English B1 Lesson 108 (11 min)`
+
+**Description**
+```
+Be able to and other forms of can: a clear B1 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• Can, could and be able to in the present
+• Where can is impossible
+• Could or was able to in the past?
+• Other meanings of could
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/b1-108/
+
+Next lesson: The future continuous (B1-109).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #B1English #intermediateenglish #beabletoandotherformsofcan
+```
+**Tags** : be able to and other forms of can, be able to and other forms of can english, english B1 grammar, B1 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Complete in the comments: I love ___ work from home.`
+
+**Short, titre (YouTube)** : `I will can help you tomorrow. ❌ I will be able to help you tomorrow. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"I will can help you tomorrow." ❌ → "I will be able to help you tomorrow." ✅
+Can has no future: will be able to. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #B1English #intermediateenglish
+```
+
+### B1-109 — file du robot : à programmer par le fil Diffusion (après A2-090)
+
+**Titre YouTube et Facebook** : `The future continuous | English B1 Lesson 109 (10 min)`
+
+**Description**
+```
+The future continuous: a clear B1 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• Form
+• Use 1: an action in progress at a future time
+• Use 2: what will happen anyway
+• Use 3: a polite question about plans
+• Limits and rules
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/b1-109/
+
+Next lesson: The future perfect (will have done) (B1-110).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #B1English #intermediateenglish #thefuturecontinuous
+```
+**Tags** : the future continuous, the future continuous english, english B1 grammar, B1 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Complete in the comments: ___ you ___ (use) the car tomorrow?`
+
+**Short, titre (YouTube)** : `This time tomorrow I will be flying to Paris. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"This time tomorrow I will flying to Paris." ❌ → "This time tomorrow I will be flying to Paris." ✅
+You need be between will and the -ing verb. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #B1English #intermediateenglish
+```
+
+### B1-110 — file du robot : à programmer par le fil Diffusion (après A2-090)
+
+**Titre YouTube et Facebook** : `The future perfect (will have done) | English B1 Lesson 110 (10 min)`
+
+**Description**
+```
+The future perfect (will have done): a clear B1 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• Form
+• Main use: finished before a future time
+• By, by the time, until: be careful
+• Duration and progress reports
+• A guess about the present or past
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/b1-110/
+
+Next lesson: Separable phrasal verbs (B1-111).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #B1English #intermediateenglish #thefutureperfect
+```
+**Tags** : the future perfect (will have done), the future perfect (will have done) english, english B1 grammar, B1 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Complete in the comments: ___ you ___ (read) the report by Monday?`
+
+**Short, titre (YouTube)** : `By Friday I will finish the report. ❌ By Friday I will have finished the report. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"By Friday I will finish the report." ❌ → "By Friday I will have finished the report." ✅
+Finished before a future time: will have + participle. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #B1English #intermediateenglish
+```
+
+### B1-111 — file du robot : à programmer par le fil Diffusion (après A2-090)
+
+**Titre YouTube et Facebook** : `Separable phrasal verbs | English B1 Lesson 111 (11 min)`
+
+**Description**
+```
+Separable phrasal verbs: a clear B1 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• Three families of phrasal verbs
+• The golden rule: pronouns go in the middle
+• Long objects
+• Twenty separable verbs to know
+• How do you know if a verb is separable?
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/b1-111/
+
+Next lesson: Phrasal verbs for work (B1-112).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #B1English #intermediateenglish #separablephrasalverbs
+```
+**Tags** : separable phrasal verbs, separable phrasal verbs english, english B1 grammar, B1 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 She gave back [the money] last week. Answer in the comments!`
+
+**Short, titre (YouTube)** : `Turn off it. ❌ Turn it off. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"Turn off it." ❌ → "Turn it off." ✅
+Pronoun object: always between the verb and the particle. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #B1English #intermediateenglish
+```
+
+### B1-112 — file du robot : à programmer par le fil Diffusion (après A2-090)
+
+**Titre YouTube et Facebook** : `Phrasal verbs for work | English B1 Lesson 112 (10 min)`
+
+**Description**
+```
+Phrasal verbs for work: a clear B1 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• Organising meetings
+• Doing tasks and projects
+• On the phone and by email
+• Careers and human resources
+• Register: phrasal verb or formal verb?
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/b1-112/
+
+Next lesson: Gerund or infinitive: changes in meaning (stop, remember…) (B1-113).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #B1English #intermediateenglish #phrasalverbsforwork
+```
+**Tags** : phrasal verbs for work, phrasal verbs for work english, english B1 grammar, B1 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Complete in the comments: I tried to call Mr Ngono, but I couldn't get ___.`
+
+**Short, titre (YouTube)** : `We need to advance the meeting. ❌ We need to bring the meeting forward. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"We need to advance the meeting." ❌ → "We need to bring the meeting forward." ✅
+To move a meeting earlier = bring forward. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #B1English #intermediateenglish
+```
+
+### B1-113 — file du robot : à programmer par le fil Diffusion (après A2-090)
+
+**Titre YouTube et Facebook** : `Gerund or infinitive: changes in meaning (stop, remember…) | English B1 Lesson 113 (11 min)`
+
+**Description**
+```
+Gerund or infinitive: changes in meaning (stop, remember…): a clear B1 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• A useful logic
+• Stop, remember, forget
+• Try and regret
+• Go on and mean
+• Little or no difference, and need + -ing
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/b1-113/
+
+Next lesson: Indirect questions (Could you tell me where…?) (B1-114).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #B1English #intermediateenglish #gerundorinfinitive
+```
+**Tags** : gerund or infinitive: changes in meaning (stop, remember…), gerund or infinitive: changes in meaning (stop, remember…) english, english B1 grammar, B1 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Complete in the comments: We stopped ___ (have) lunch in a small village.`
+
+**Short, titre (YouTube)** : `I stopped smoking two years ago. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"I stopped to smoke two years ago. (meaning: I don't smoke now)" ❌ → "I stopped smoking two years ago." ✅
+End an activity: stop + -ing. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #B1English #intermediateenglish
+```
+
+### B1-114 — file du robot : à programmer par le fil Diffusion (après A2-090)
+
+**Titre YouTube et Facebook** : `Indirect questions (Could you tell me where…?) | English B1 Lesson 114 (11 min)`
+
+**Description**
+```
+Indirect questions (Could you tell me where…?): a clear B1 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• Why and when?
+• The word-order rule
+• Remove do, does, did
+• Yes / no questions: if or whether
+• Special cases
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/b1-114/
+
+Next lesson: Articles: special cases (B1-115).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #B1English #intermediateenglish #indirectquestions
+```
+**Tags** : indirect questions (could you tell me where…?), indirect questions (could you tell me where…?) english, english B1 grammar, B1 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 How much did the tickets cost? (Can you tell me…) Answer in the comments!`
+
+**Short, titre (YouTube)** : `Could you tell me where is the bank? ❌ Could you tell me where the bank is? ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"Could you tell me where is the bank?" ❌ → "Could you tell me where the bank is?" ✅
+Subject + verb order in the indirect part. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #B1English #intermediateenglish
+```
+
+### B1-115 — file du robot : à programmer par le fil Diffusion (après A2-090)
+
+**Titre YouTube et Facebook** : `Articles: special cases | English B1 Lesson 115 (11 min)`
+
+**Description**
+```
+Articles: special cases: a clear B1 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• General meaning
+• Places as institutions: purpose or building?
+• Place names
+• Meals, sports, languages, subjects, transport, instruments
+• A / an and the in fixed expressions
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/b1-115/
+
+Next lesson: Quantifiers: each, every, all, whole (B1-116).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #B1English #intermediateenglish #articles
+```
+**Tags** : articles: special cases, articles: special cases english, english B1 grammar, B1 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Complete in the comments: ___ unemployed need more help from ___ government.`
+
+**Short, titre (YouTube)** : `The life is beautiful. ❌ Life is beautiful. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"The life is beautiful." ❌ → "Life is beautiful." ✅
+General meaning: no article. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #B1English #intermediateenglish
+```
+
+### B1-116 — file du robot : à programmer par le fil Diffusion (après A2-090)
+
+**Titre YouTube et Facebook** : `Quantifiers: each, every, all, whole | English B1 Lesson 116 (10 min)`
+
+**Description**
+```
+Quantifiers: each, every, all, whole: a clear B1 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• Every and each
+• Each of, every one of, and the position of each
+• All: plural, uncountable and pronouns
+• Whole: “complete” before a singular noun
+• All day or every day?
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/b1-116/
+
+Next lesson: So and such (B1-117).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #B1English #intermediateenglish #quantifiers
+```
+**Tags** : quantifiers: each, every, all, whole, quantifiers: each, every, all, whole english, english B1 grammar, B1 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Complete in the comments: We were ___ very tired after the trip.`
+
+**Short, titre (YouTube)** : `Every students must bring an ID card. ❌ Every student must bring an ID card. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"Every students must bring an ID card." ❌ → "Every student must bring an ID card." ✅
+every + singular noun. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #B1English #intermediateenglish
+```
+
+### B1-117 — file du robot : à programmer par le fil Diffusion (après A2-090)
+
+**Titre YouTube et Facebook** : `So and such | English B1 Lesson 117 (10 min)`
+
+**Description**
+```
+So and such: a clear B1 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• So + adjective or adverb
+• Such + (a / an) + adjective + noun
+• So many, so much, such a lot of
+• Result: so … that / such … that
+• Other uses and register
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/b1-117/
+
+Next lesson: Although, however, despite (B1-118).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #B1English #intermediateenglish #soandsuch
+```
+**Tags** : so and such, so and such english, english B1 grammar, B1 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Complete in the comments: She spent ___ money on clothes.`
+
+**Short, titre (YouTube)** : `It was so a beautiful day. ❌ It was such a beautiful day. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"It was so a beautiful day." ❌ → "It was such a beautiful day." ✅
+With a noun: such a, not so a. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #B1English #intermediateenglish
+```
+
+### B1-118 — file du robot : à programmer par le fil Diffusion (après A2-090)
+
+**Titre YouTube et Facebook** : `Although, however, despite | English B1 Lesson 118 (10 min)`
+
+**Description**
+```
+Although, however, despite: a clear B1 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• Overview
+• Although, though, even though
+• Despite and in spite of
+• However and nevertheless: linking two sentences
+• Changing from one structure to another
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/b1-118/
+
+Next lesson: Linking cause and consequence (B1-119).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #B1English #intermediateenglish #althoughhoweverdespite
+```
+**Tags** : although, however, despite, although, however, despite english, english B1 grammar, B1 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Complete in the comments: Despite ___ (not / speak) French, he found a job in Quebec.`
+
+**Short, titre (YouTube)** : `Despite the rain, we went out. / In spite of the rain, we went out. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"Despite of the rain, we went out." ❌ → "Despite the rain, we went out. / In spite of the rain, we went out." ✅
+despite without of; in spite of with of. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #B1English #intermediateenglish
+```
+
+### B1-119 — file du robot : à programmer par le fil Diffusion (après A2-090)
+
+**Titre YouTube et Facebook** : `Linking cause and consequence | English B1 Lesson 119 (11 min)`
+
+**Description**
+```
+Linking cause and consequence: a clear B1 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• Cause + clause
+• Cause + noun: because of, due to, owing to, thanks to
+• Consequence in speech: so, that's why, which is why
+• Consequence in writing: therefore, as a result, consequently
+• Cause or consequence? Get the direction right
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/b1-119/
+
+Next lesson: Expressing purpose (to, in order to, so that) (B1-120).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #B1English #intermediateenglish #linkingcauseandconsequence
+```
+**Tags** : linking cause and consequence, linking cause and consequence english, english B1 grammar, B1 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Complete in the comments: The match was postponed ___ heavy rain.`
+
+**Short, titre (YouTube)** : `The flight was cancelled because of the storm. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"The flight was cancelled because the storm." ❌ → "The flight was cancelled because of the storm." ✅
+Before a noun: because of. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #B1English #intermediateenglish
+```
+
+### B1-120 — file du robot : à programmer par le fil Diffusion (après A2-090)
+
+**Titre YouTube et Facebook** : `Expressing purpose (to, in order to, so that) | English B1 Lesson 120 (10 min)`
+
+**Description**
+```
+Expressing purpose (to, in order to, so that): a clear B1 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• To + base verb
+• In order to and so as to: more formal
+• So that + clause
+• For + noun and for + -ing
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/b1-120/
+
+Next lesson: Compound adjectives (well-known, two-hour) (B1-121).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #B1English #intermediateenglish #expressingpurpose
+```
+**Tags** : expressing purpose (to, in order to, so that), expressing purpose (to, in order to, so that) english, english B1 grammar, B1 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Complete in the comments: I wrote it down so that I ___ forget.`
+
+**Short, titre (YouTube)** : `I went to the bank for get money. ❌ I went to the bank to get money. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"I went to the bank for get money." ❌ → "I went to the bank to get money." ✅
+Purpose = to + base, never for. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #B1English #intermediateenglish
+```
+
+### B1-121 — file du robot : à programmer par le fil Diffusion (après A2-090)
+
+**Titre YouTube et Facebook** : `Compound adjectives (well-known, two-hour) | English B1 Lesson 121 (11 min)`
+
+**Description**
+```
+Compound adjectives (well-known, two-hour): a clear B1 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• Number + noun
+• Adverb + past participle: well-known, well-paid
+• Adjective + noun-ed: blue-eyed, open-minded
+• With an -ing participle: English-speaking, good-looking
+• Other patterns and tips
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/b1-121/
+
+Next lesson: Prefixes and suffixes (B1-122).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #B1English #intermediateenglish #compoundadjectives
+```
+**Tags** : compound adjectives (well-known, two-hour), compound adjectives (well-known, two-hour) english, english B1 grammar, B1 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Complete in the comments: She listens to everyone's ideas. She's very ___.`
+
+**Short, titre (YouTube)** : `a two-hours meeting ❌ a two-hour meeting ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"a two-hours meeting" ❌ → "a two-hour meeting" ✅
+In a compound adjective, the noun stays singular. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #B1English #intermediateenglish
+```
+
+### B1-122 — file du robot : à programmer par le fil Diffusion (après A2-090)
+
+**Titre YouTube et Facebook** : `Prefixes and suffixes | English B1 Lesson 122 (11 min)`
+
+**Description**
+```
+Prefixes and suffixes: a clear B1 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• Prefix or suffix
+• Prefixes that make the opposite
+• Other very useful prefixes
+• Suffixes that make nouns
+• Suffixes for adjectives, verbs and adverbs
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/b1-122/
+
+Next lesson: Collocations with make, do, take, have (B1-123).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #B1English #intermediateenglish #prefixesandsuffixes
+```
+**Tags** : prefixes and suffixes, prefixes and suffixes english, english B1 grammar, B1 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 simplify Answer in the comments!`
+
+**Short, titre (YouTube)** : `It's unpossible. ❌ It's impossible. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"It's unpossible." ❌ → "It's impossible." ✅
+Before p, the prefix is im-. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #B1English #intermediateenglish
+```
+
+### B1-123 — file du robot : à programmer par le fil Diffusion (après A2-090)
+
+**Titre YouTube et Facebook** : `Collocations with make, do, take, have | English B1 Lesson 123 (11 min)`
+
+**Description**
+```
+Collocations with make, do, take, have: a clear B1 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• Make
+• Do: perform a task or activity
+• Take: more than “hold and carry”
+• Have: experiences, meals, conversations
+• Pairs that cause problems
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/b1-123/
+
+Next lesson: Common false friends (B1-124).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #B1English #intermediateenglish #collocationswithmakedotakehave
+```
+**Tags** : collocations with make, do, take, have, collocations with make, do, take, have english, english B1 grammar, B1 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Complete in the comments: I ___ a headache. Do you have any medicine?`
+
+**Short, titre (YouTube)** : `I did a mistake. ❌ I made a mistake. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"I did a mistake." ❌ → "I made a mistake." ✅
+A mistake is something you produce: make. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #B1English #intermediateenglish
+```
+
+### B1-124 — file du robot : à programmer par le fil Diffusion (après A2-090)
+
+**Titre YouTube et Facebook** : `Common false friends | English B1 Lesson 124 (10 min)`
+
+**Description**
+```
+Common false friends: a clear B1 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• Words for time and truth
+• Verbs
+• Places, objects and everyday things
+• Describing people
+• Partial friends and a good method
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/b1-124/
+
+Next lesson: Telling a personal story (B1-125).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #B1English #intermediateenglish #commonfalsefriends
+```
+**Tags** : common false friends, common false friends english, english B1 grammar, B1 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 I need some (money / change) for the coffee machine. I only have a ten-euro note. Answer in the comments!`
+
+**Short, titre (YouTube)** : `Currently, I work in a bank, but next month I'm changing jobs. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"Actually, I work in a bank, but next month I'm changing jobs. (= at the moment)" ❌ → "Currently, I work in a bank, but next month I'm changing jobs." ✅
+Actually = in fact; for the present, use currently. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #B1English #intermediateenglish
+```
+
+### B1-125 — file du robot : à programmer par le fil Diffusion (après A2-090)
+
+**Titre YouTube et Facebook** : `Telling a personal story | English B1 Lesson 125 (11 min)`
+
+**Description**
+```
+Telling a personal story: a clear B1 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• The plan of a good story
+• The three story tenses
+• Linking the events
+• Making the story come alive
+• Listening and reacting
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/b1-125/
+
+Next lesson: Giving and justifying your opinion (B1-126).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #B1English #intermediateenglish #tellingapersonalstory
+```
+**Tags** : telling a personal story, telling a personal story english, english B1 grammar, B1 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 I was so relieved, but now I always lock it twice! Answer in the comments!`
+
+**Short, titre (YouTube)** : `Yesterday I have lost my keys. ❌ Yesterday I lost my keys. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"Yesterday I have lost my keys." ❌ → "Yesterday I lost my keys." ✅
+Finished time (yesterday): past simple. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #B1English #intermediateenglish
+```
+
+### B1-126 — file du robot : à programmer par le fil Diffusion (après A2-090)
+
+**Titre YouTube et Facebook** : `Giving and justifying your opinion | English B1 Lesson 126 (10 min)`
+
+**Description**
+```
+Giving and justifying your opinion: a clear B1 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• Saying what you think
+• Giving reasons: reason and example
+• Agreeing, or almost agreeing
+• Disagreeing politely
+• Asking for opinions
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/b1-126/
+
+Next lesson: Taking part in a meeting (B1-127).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #B1English #intermediateenglish #givingandjustifyingyouropinion
+```
+**Tags** : giving and justifying your opinion, giving and justifying your opinion english, english B1 grammar, B1 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Complete in the comments: She speaks several languages, ___ Ewondo and English.`
+
+**Short, titre (YouTube)** : `I'm agree with you. ❌ I agree with you. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"I'm agree with you." ❌ → "I agree with you." ✅
+Agree is a verb, not an adjective. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #B1English #intermediateenglish
+```
+
+### B1-127 — file du robot : à programmer par le fil Diffusion (après A2-090)
+
+**Titre YouTube et Facebook** : `Taking part in a meeting | English B1 Lesson 127 (10 min)`
+
+**Description**
+```
+Taking part in a meeting: a clear B1 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• Meeting vocabulary
+• Opening and following the meeting
+• Taking the floor
+• Checking that you understand
+• Suggesting and agreeing on actions
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/b1-127/
+
+Next lesson: Writing a professional email (B1-128).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #B1English #intermediateenglish #takingpartinameeting
+```
+**Tags** : taking part in a meeting, taking part in a meeting english, english B1 grammar, B1 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Complete in the comments: Let's ___ on to the next item.`
+
+**Short, titre (YouTube)** : `Let's discuss about the budget. ❌ Let's discuss the budget. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"Let's discuss about the budget." ❌ → "Let's discuss the budget." ✅
+Discuss is followed directly by the noun. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #B1English #intermediateenglish
+```
+
+### B1-128 — file du robot : à programmer par le fil Diffusion (après A2-090)
+
+**Titre YouTube et Facebook** : `Writing a professional email | English B1 Lesson 128 (10 min)`
+
+**Description**
+```
+Writing a professional email: a clear B1 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• The six-part structure
+• Greetings and endings
+• Useful phrases for each purpose
+• Asking and reminding politely
+• A complete model
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/b1-128/
+
+Next lesson: Introducing yourself in an interview (B1-129).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #B1English #intermediateenglish #writingaprofessionalemail
+```
+**Tags** : writing a professional email, writing a professional email english, english B1 grammar, B1 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Complete in the comments: ___, we have no rooms left.`
+
+**Short, titre (YouTube)** : `I look forward to hear from you. ❌ I look forward to hearing from you. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"I look forward to hear from you." ❌ → "I look forward to hearing from you." ✅
+Here to is a preposition: + -ing. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #B1English #intermediateenglish
+```
+
+### B1-129 — file du robot : à programmer par le fil Diffusion (après A2-090)
+
+**Titre YouTube et Facebook** : `Introducing yourself in an interview | English B1 Lesson 129 (10 min)`
+
+**Description**
+```
+Introducing yourself in an interview: a clear B1 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• The one-minute introduction
+• The right tense for experience
+• Strengths, with proof
+• The classic questions
+• At the end: your questions
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/b1-129/
+
+Next lesson: Talking about your career plans (B1-130).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #B1English #intermediateenglish #introducingyourselfinanintervi
+```
+**Tags** : introducing yourself in an interview, introducing yourself in an interview english, english B1 grammar, B1 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 I (managed / have managed) teams in several countries, and I still love it. Answer in the comments!`
+
+**Short, titre (YouTube)** : `I work here since five years. ❌ I've worked here for five years. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"I work here since five years." ❌ → "I've worked here for five years." ✅
+It still continues: present perfect; a length of time: for. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #B1English #intermediateenglish
+```
+
+### B1-130 — file du robot : à programmer par le fil Diffusion (après A2-090)
+
+**Titre YouTube et Facebook** : `Talking about your career plans | English B1 Lesson 130 (10 min)`
+
+**Description**
+```
+Talking about your career plans: a clear B1 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• From a sure plan to a dream
+• Verb + to or verb + -ing?
+• Placing the plan in time
+• Career vocabulary
+• Steps and difficulties
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/b1-130/
+
+Next lesson: Explaining a problem and proposing a solution (B1-131).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #B1English #intermediateenglish #talkingaboutyourcareerplans
+```
+**Tags** : talking about your career plans, talking about your career plans english, english B1 grammar, B1 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Complete in the comments: We look forward to ___ (see) you.`
+
+**Short, titre (YouTube)** : `When I finish my studies, I'll travel. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"When I will finish my studies, I'll travel." ❌ → "When I finish my studies, I'll travel." ✅
+No will after when (time). Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #B1English #intermediateenglish
+```
+
+### B1-131 — file du robot : à programmer par le fil Diffusion (après A2-090)
+
+**Titre YouTube et Facebook** : `Explaining a problem and proposing a solution | English B1 Lesson 131 (11 min)`
+
+**Description**
+```
+Explaining a problem and proposing a solution: a clear B1 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• Announcing the problem
+• Explaining the cause and the consequences
+• Suggesting a solution
+• Reacting and agreeing
+• In writing: the structure of an email
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/b1-131/
+
+Next lesson: Comparing options (B1-132).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #B1English #intermediateenglish #explainingaproblemandproposing
+```
+**Tags** : explaining a problem and proposing a solution, explaining a problem and proposing a solution english, english B1 grammar, B1 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Complete in the comments: The bus was late, ___ I missed the start of the class.`
+
+**Short, titre (YouTube)** : `I suggest (that) you call the client. / I suggest calling the client. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"I suggest you to call the client." ❌ → "I suggest (that) you call the client. / I suggest calling the client." ✅
+Suggest + that + subject + verb, or suggest + -ing; never suggest + person + to. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #B1English #intermediateenglish
+```
+
+### B1-132 — file du robot : à programmer par le fil Diffusion (après A2-090)
+
+**Titre YouTube et Facebook** : `Comparing options | English B1 Lesson 132 (12 min)`
+
+**Description**
+```
+Comparing options: a clear B1 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• Reminder
+• Adding nuance: much, a bit, twice as
+• Advantages and disadvantages
+• Recommending and deciding
+• Traps and register
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/b1-132/
+
+Next lesson: Describing a simple chart (B1-133).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #B1English #intermediateenglish #comparingoptions
+```
+**Tags** : comparing options, comparing options english, english B1 grammar, B1 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Complete in the comments: The bus is not as comfortable ___ the train.`
+
+**Short, titre (YouTube)** : `It's more cheaper than the other one. ❌ It's cheaper than the other one. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"It's more cheaper than the other one." ❌ → "It's cheaper than the other one." ✅
+No more with an -er comparative. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #B1English #intermediateenglish
+```
+
+### B1-133 — file du robot : à programmer par le fil Diffusion (après A2-090)
+
+**Titre YouTube et Facebook** : `Describing a simple chart | English B1 Lesson 133 (12 min)`
+
+**Description**
+```
+Describing a simple chart: a clear B1 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• Introducing the chart
+• Verbs and nouns for trends
+• Speed and size of the change
+• Prepositions with figures
+• Organising your description
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/b1-133/
+
+Next lesson: Making a polite complaint (B1-134).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #B1English #intermediateenglish #describingasimplechart
+```
+**Tags** : describing a simple chart, describing a simple chart english, english B1 grammar, B1 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Complete in the comments: There was an increase ___ 500 visitors.`
+
+**Short, titre (YouTube)** : `Sales increased by 10%. / There was an increase of 10%. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"The sales have increased of 10%." ❌ → "Sales increased by 10%. / There was an increase of 10%." ✅
+Verb + by; noun + of. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #B1English #intermediateenglish
+```
+
+### B1-134 — file du robot : à programmer par le fil Diffusion (après A2-090)
+
+**Titre YouTube et Facebook** : `Making a polite complaint | English B1 Lesson 134 (12 min)`
+
+**Description**
+```
+Making a polite complaint: a clear B1 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• Opening the complaint
+• Describing the problem precisely
+• Expressing dissatisfaction calmly
+• Asking for a solution
+• Answering a complaint
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/b1-134/
+
+Next lesson: Small talk (B1-135).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #B1English #intermediateenglish #makingapolitecomplaint
+```
+**Tags** : making a polite complaint, making a polite complaint english, english B1 grammar, B1 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Complete in the comments: I ordered the book three weeks ___.`
+
+**Short, titre (YouTube)** : `I want to complain for the service. ❌ I'd like to complain about the service. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"I want to complain for the service." ❌ → "I'd like to complain about the service." ✅
+Complain about (the topic); complain to (the person). Want sounds too direct. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #B1English #intermediateenglish
+```
+
+### B1-135 — file du robot : à programmer par le fil Diffusion (après A2-090)
+
+**Titre YouTube et Facebook** : `Small talk | English B1 Lesson 135 (9 min)`
+
+**Description**
+```
+Small talk: a clear B1 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• What is small talk for?
+• Ways to start
+• Keeping it going: answer, add, ask
+• Safe topics and topics to avoid
+• Ending the conversation
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/b1-135/
+
+Next lesson: Time expressions (by, until, during, while) (B1-136).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #B1English #intermediateenglish #smalltalk
+```
+**Tags** : small talk, small talk english, english B1 grammar, B1 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 What's your town like? (Yes, I like it. / It's small but lively.) Answer in the comments!`
+
+**Short, titre (YouTube)** : `“What do you do?” “I'm drinking a coffee.” ❌ “What do you do?” “I'm a nurse.” ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"“What do you do?” “I'm drinking a coffee.”" ❌ → "“What do you do?” “I'm a nurse.”" ✅
+The question is about your job. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #B1English #intermediateenglish
+```
+
+### B1-136 — file du robot : à programmer par le fil Diffusion (après A2-090)
+
+**Titre YouTube et Facebook** : `Time expressions (by, until, during, while) | English B1 Lesson 136 (9 min)`
+
+**Description**
+```
+Time expressions (by, until, during, while): a clear B1 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• By or until?
+• During, while or for?
+• For, since and from… to
+• Within, by the time and as soon as
+• On time, in time, at the end, in the end
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/b1-136/
+
+Next lesson: Used to, be used to, get used to (B1-137).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #B1English #intermediateenglish #timeexpressions
+```
+**Tags** : time expressions (by, until, during, while), time expressions (by, until, during, while) english, english B1 grammar, B1 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Complete in the comments: Please switch off your phones ___ the show.`
+
+**Short, titre (YouTube)** : `I'll give you the report by Friday. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"I'll give you the report until Friday. (= not later than Friday)" ❌ → "I'll give you the report by Friday." ✅
+A deadline for one action: by. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #B1English #intermediateenglish
+```
+
+### B1-137 — file du robot : à programmer par le fil Diffusion (après A2-090)
+
+**Titre YouTube et Facebook** : `Used to, be used to, get used to | English B1 Lesson 137 (10 min)`
+
+**Description**
+```
+Used to, be used to, get used to: a clear B1 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• Used to + verb
+• Be used to: it is normal for me
+• Get used to: become familiar
+• How to keep them separate
+• Used to or would?
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/b1-137/
+
+Next lesson: Had better and would rather (B1-138).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #B1English #intermediateenglish #usedtobeusedtogetusedto
+```
+**Tags** : used to, be used to, get used to, used to, be used to, get used to english, english B1 grammar, B1 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Complete in the comments: You'll get used to ___ (work) at night.`
+
+**Short, titre (YouTube)** : `I'm used to get up early. ❌ I'm used to getting up early. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"I'm used to get up early." ❌ → "I'm used to getting up early." ✅
+Be used to + -ing. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #B1English #intermediateenglish
+```
+
+### B1-138 — file du robot : à programmer par le fil Diffusion (après A2-090)
+
+**Titre YouTube et Facebook** : `Had better and would rather | English B1 Lesson 138 (9 min)`
+
+**Description**
+```
+Had better and would rather: a clear B1 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• Had better
+• Had better or should?
+• Would rather: prefer
+• I'd rather you + past simple: talking about another person
+• Would rather or prefer?
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/b1-138/
+
+Next lesson: Verbs of perception (see someone do / doing) (B1-139).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #B1English #intermediateenglish #hadbetterandwouldrather
+```
+**Tags** : had better and would rather, had better and would rather english, english B1 grammar, B1 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Complete in the comments: It's late. We ___ go home.`
+
+**Short, titre (YouTube)** : `You'd better to go. ❌ You'd better go. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"You'd better to go." ❌ → "You'd better go." ✅
+Had better + verb without to. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #B1English #intermediateenglish
+```
+
+### B1-139 — file du robot : à programmer par le fil Diffusion (après A2-090)
+
+**Titre YouTube et Facebook** : `Verbs of perception (see someone do / doing) | English B1 Lesson 139 (9 min)`
+
+**Description**
+```
+Verbs of perception (see someone do / doing): a clear B1 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• The basic structure
+• Base form or -ing: two pictures
+• See, look at, watch; hear, listen to
+• Look, sound, smell, taste, feel + adjective
+• In the passive
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/b1-139/
+
+Next lesson: Adverbs of degree (quite, rather, fairly) (B1-140).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #B1English #intermediateenglish #verbsofperception
+```
+**Tags** : verbs of perception (see someone do / doing), verbs of perception (see someone do / doing) english, english B1 grammar, B1 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Complete in the comments: Can you smell something ___ (burn)?`
+
+**Short, titre (YouTube)** : `I saw him to leave. ❌ I saw him leave. / I saw him leaving. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"I saw him to leave." ❌ → "I saw him leave. / I saw him leaving." ✅
+No to in the active form. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #B1English #intermediateenglish
+```
+
+### B1-140 — file du robot : à programmer par le fil Diffusion (après A2-090)
+
+**Titre YouTube et Facebook** : `Adverbs of degree (quite, rather, fairly) | English B1 Lesson 140 (10 min)`
+
+**Description**
+```
+Adverbs of degree (quite, rather, fairly): a clear B1 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• The scale of degree
+• Fairly, pretty, rather: three kinds of “medium”
+• Quite: be careful, two meanings
+• Word order with a noun
+• Very or absolutely?
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/b1-140/
+
+Next lesson: Expressing necessity: need, have to, it’s necessary (B1-141).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #B1English #intermediateenglish #adverbsofdegree
+```
+**Tags** : adverbs of degree (quite, rather, fairly), adverbs of degree (quite, rather, fairly) english, english B1 grammar, B1 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Complete in the comments: The view was ___ fantastic.`
+
+**Short, titre (YouTube)** : `It's a quite good film. ❌ It's quite a good film. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"It's a quite good film." ❌ → "It's quite a good film." ✅
+Quite goes before a. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #B1English #intermediateenglish
+```
+
+### B1-141 — file du robot : à programmer par le fil Diffusion (après A2-090)
+
+**Titre YouTube et Facebook** : `Expressing necessity: need, have to, it’s necessary | English B1 Lesson 141 (10 min)`
+
+**Description**
+```
+Expressing necessity: need, have to, it’s necessary: a clear B1 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• A person as the subject
+• Have to, need to, must
+• Need: noun, verb or -ing
+• It's necessary, it's important: formal style
+• The negative: three different meanings
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/b1-141/
+
+Next lesson: Checking and clarifying questions (B1-142).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #B1English #intermediateenglish #expressingnecessity
+```
+**Tags** : expressing necessity: need, have to, it’s necessary, expressing necessity: need, have to, it’s necessary english, english B1 grammar, B1 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Complete in the comments: The garden ___ watering.`
+
+**Short, titre (YouTube)** : `It must that I go. ❌ I have to go. / I must go. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"It must that I go." ❌ → "I have to go. / I must go." ✅
+The person is the subject. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #B1English #intermediateenglish
+```
+
+### B1-142 — file du robot : à programmer par le fil Diffusion (après A2-090)
+
+**Titre YouTube et Facebook** : `Checking and clarifying questions | English B1 Lesson 142 (9 min)`
+
+**Description**
+```
+Checking and clarifying questions: a clear B1 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• Say exactly what the problem is
+• Ask about the missing part
+• Check in your own words
+• Check that the other person understands
+• Polite, neutral or informal?
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/b1-142/
+
+Next lesson: Rephrasing: in other words, I mean (B1-143).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #B1English #intermediateenglish #checkingandclarifyingquestions
+```
+**Tags** : checking and clarifying questions, checking and clarifying questions english, english B1 grammar, B1 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Complete in the comments: Sorry, I didn't ___ your name.`
+
+**Short, titre (YouTube)** : `What means “deadline”? ❌ What does “deadline” mean? ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"What means “deadline”?" ❌ → "What does “deadline” mean?" ✅
+A question with does + mean. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #B1English #intermediateenglish
+```
+
+### B1-143 — file du robot : à programmer par le fil Diffusion (après A2-090)
+
+**Titre YouTube et Facebook** : `Rephrasing: in other words, I mean | English B1 Lesson 143 (10 min)`
+
+**Description**
+```
+Rephrasing: in other words, I mean: a clear B1 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• Why and when to rephrase
+• I mean: a tool for every conversation
+• In other words, that is, namely
+• Describing a missing word
+• Making a sentence simple
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/b1-143/
+
+Next lesson: Numbers, percentages and fractions (B1-144).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #B1English #intermediateenglish #rephrasing
+```
+**Tags** : rephrasing: in other words, i mean, rephrasing: in other words, i mean english, english B1 grammar, B1 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Complete in the comments: The road is closed. In other ___, we have to turn back.`
+
+**Short, titre (YouTube)** : `In others words, it's too late. ❌ In other words, it's too late. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"In others words, it's too late." ❌ → "In other words, it's too late." ✅
+Other is an adjective here: no -s. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #B1English #intermediateenglish
+```
+
+### B1-144 — file du robot : à programmer par le fil Diffusion (après A2-090)
+
+**Titre YouTube et Facebook** : `Numbers, percentages and fractions | English B1 Lesson 144 (10 min)`
+
+**Description**
+```
+Numbers, percentages and fractions: a clear B1 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• Large numbers
+• Decimals
+• Percentages
+• Fractions
+• Dates, prices, phone numbers and calculations
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/b1-144/
+
+Next lesson: British, American and Canadian accents (B1-145).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #B1English #intermediateenglish #numberspercentagesandfractions
+```
+**Tags** : numbers, percentages and fractions, numbers, percentages and fractions english, english B1 grammar, B1 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 3/4 Answer in the comments!`
+
+**Short, titre (YouTube)** : `two millions people ❌ two million people ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"two millions people" ❌ → "two million people" ✅
+No -s after a number. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #B1English #intermediateenglish
+```
+
+### B1-145 — file du robot : à programmer par le fil Diffusion (après A2-090)
+
+**Titre YouTube et Facebook** : `British, American and Canadian accents | English B1 Lesson 145 (10 min)`
+
+**Description**
+```
+British, American and Canadian accents: a clear B1 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• One English, many accents
+• Three big differences in sound
+• Words said differently
+• The Canadian accent
+• Vocabulary and spelling
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/b1-145/
+
+Next lesson: Question intonation (B1-146).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #B1English #intermediateenglish #britishamericanandcanadianacce
+```
+**Tags** : british, american and canadian accents, british, american and canadian accents english, english B1 grammar, B1 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 schedule /ˈskedʒuːl/ Answer in the comments!`
+
+**Short, titre (YouTube)** : `She has an english accent. ❌ She has an English accent. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"She has an english accent." ❌ → "She has an English accent." ✅
+Capital letter for languages and nationalities. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #B1English #intermediateenglish
+```
+
+### B1-146 — file du robot : à programmer par le fil Diffusion (après A2-090)
+
+**Titre YouTube et Facebook** : `Question intonation | English B1 Lesson 146 (10 min)`
+
+**Description**
+```
+Question intonation: a clear B1 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• What is intonation?
+• Wh- questions: the voice falls
+• Yes / No questions: the voice rises
+• Choices and lists: rise, rise, fall
+• Question tags: a real question or just agreement?
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/b1-146/
+
+Next lesson: Weak forms (to, of, can) (B1-147).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #B1English #intermediateenglish #questionintonation
+```
+**Tags** : question intonation, question intonation english, english B1 grammar, B1 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Red ( ), blue ( ) or green ( )? (only these three options) Answer in the comments!`
+
+**Short, titre (YouTube)** : `What's your NAME? ↗ ❌ What's your NAME? ↘ ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"What's your NAME? ↗" ❌ → "What's your NAME? ↘" ✅
+A neutral Wh- question: the voice falls. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #B1English #intermediateenglish
+```
+
+### B1-147 — file du robot : à programmer par le fil Diffusion (après A2-090)
+
+**Titre YouTube et Facebook** : `Weak forms (to, of, can) | English B1 Lesson 147 (9 min)`
+
+**Description**
+```
+Weak forms (to, of, can): a clear B1 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• The rhythm of English
+• The schwa, the most common vowel
+• The essential weak forms
+• When to keep the strong form
+• Can or can't?
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/b1-147/
+
+Next lesson: Reading a news article (B1-148).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #B1English #intermediateenglish #weakforms
+```
+**Tags** : weak forms (to, of, can), weak forms (to, of, can) english, english B1 grammar, B1 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 “Can you cook?” “Yes, I can.” (can, in the answer) Answer in the comments!`
+
+**Short, titre (YouTube)** : `You should of called me. ❌ You should have called me. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"You should of called me." ❌ → "You should have called me." ✅
+You hear /əv/, but the word is have. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #B1English #intermediateenglish
+```
+
+### B1-148 — file du robot : à programmer par le fil Diffusion (après A2-090)
+
+**Titre YouTube et Facebook** : `Reading a news article | English B1 Lesson 148 (9 min)`
+
+**Description**
+```
+Reading a news article: a clear B1 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• How an article is built
+• The grammar of headlines
+• Typical headline words
+• The three-reading method
+• Fact, quotation, opinion
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/b1-148/
+
+Next lesson: Writing a short opinion piece (B1-149).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #B1English #intermediateenglish #readinganewsarticle
+```
+**Tags** : reading a news article, reading a news article english, english B1 grammar, B1 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 quit Answer in the comments!`
+
+**Short, titre (YouTube)** : `I read an interesting piece of news. / I read some interesting news. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"I read an interesting new." ❌ → "I read an interesting piece of news. / I read some interesting news." ✅
+News is uncountable. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #B1English #intermediateenglish
+```
+
+### B1-149 — file du robot : à programmer par le fil Diffusion (après A2-090)
+
+**Titre YouTube et Facebook** : `Writing a short opinion piece | English B1 Lesson 149 (10 min)`
+
+**Description**
+```
+Writing a short opinion piece: a clear B1 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• Before you write
+• The four-paragraph plan
+• Linking ideas
+• Writing in the right style
+• A model text and how to check it
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/b1-149/
+
+Next lesson: B1 review and check (B1-150).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #B1English #intermediateenglish #writingashortopinionpiece
+```
+**Tags** : writing a short opinion piece, writing a short opinion piece english, english B1 grammar, B1 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 The bus is cheap, (so / because) many students use it. Answer in the comments!`
+
+**Short, titre (YouTube)** : `People thinks that it's normal. ❌ People think that it's normal. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"People thinks that it's normal." ❌ → "People think that it's normal." ✅
+People is plural. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #B1English #intermediateenglish
+```
+
+### B1-150 — file du robot : à programmer par le fil Diffusion (après A2-090)
+
+**Titre YouTube et Facebook** : `B1 review and check | English B1 Lesson 150 (9 min)`
+
+**Description**
+```
+B1 review and check: a clear B1 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• Tenses
+• Conditionals and wish
+• Modals, passive and reported speech
+• Linking and building sentences
+• Speaking in real life
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/b1-150/
+
+Next: the B2 level starts with lesson B2-151.
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #B1English #intermediateenglish #breviewandcheck
+```
+**Tags** : b1 review and check, b1 review and check english, english B1 grammar, B1 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Complete in the comments: If he had studied, he ___ (pass) the exam.`
+
+**Short, titre (YouTube)** : `I live here since 2020. ❌ I've lived here since 2020. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"I live here since 2020." ❌ → "I've lived here since 2020." ✅
+Since + present perfect. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #B1English #intermediateenglish
+```
+
 ## 7. Après chaque publication
 
 - M'envoyer le **lien YouTube** de chaque vidéo longue (je l'intègre au site).
