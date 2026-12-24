@@ -78,7 +78,7 @@ def parametre_statistique(o, d):
         f = s / k
         anneaux = mn.VGroup(*[mn.Circle(radius=o.lg_px(r + 13), color=BLEU, stroke_width=11).move_to(o.px(*centre[i])) for i in e])
         lig = mn.VGroup(o.texte(mots(lg, f"échantillon {j + 1}", f"sample {j + 1}"), 36, BLEU),
-                        o.formule(rf"\hat{{p}}_{j + 1}=\dfrac{{{s}}}{{{k}}}={tex(court(f, lg, 3))}", taille=56)).arrange(mn.RIGHT, buff=o.lg_px(30))
+                        o.formule(rf"\hat{{p}}_{j + 1}={s}/{k}={tex(court(f, lg, 3))}", taille=70)).arrange(mn.RIGHT, buff=o.lg_px(30))
         haut = y0 + 215
         dispo = yl - 190 - haut
         lig.move_to(o.px((xd0 + xd1) / 2, haut + dispo * (j + 0.5) / len(ech)))
@@ -139,15 +139,15 @@ def tous_les_echantillons(o, d):
     t_gauche.move_to(o.px((x0 + 30 + gx1) / 2, haut - 34))
     hc = pasy * 0.78
     cartes = []
-    ts = 40 if cols == 2 else 34
+    ts, part = (31, 0.33) if cols == 4 else (34, 0.30) if max(v) >= 10 else (42, 0.36)
     for i, (e, s) in enumerate(zip(liste, res)):
         cx, cy = x0 + 30 + pasx * (i % cols + 0.5), haut + pasy * (i // cols + 0.5)
         lc = pasx * 0.92
         fond = mn.RoundedRectangle(corner_radius=o.lg_px(12), width=o.lg_px(lc), height=o.lg_px(hc), color=ENCRE, stroke_width=4,
                                    fill_color=BLANC, fill_opacity=1).move_to(o.px(cx, cy))
-        ec = o.texte(mots(lg, " ; ", ", ").join(str(u) for u in e), ts).move_to(o.px(cx - lc * 0.22, cy))
-        pas = mn.RoundedRectangle(corner_radius=o.lg_px(10), width=o.lg_px(lc * 0.36), height=o.lg_px(hc * 0.74), color=ENCRE,
-                                  stroke_width=3, fill_color=CLAIR[OR], fill_opacity=1).move_to(o.px(cx + lc * 0.28, cy))
+        ec = o.texte(mots(lg, " ; ", ", ").join(str(u) for u in e), ts).move_to(o.px(cx - lc * (0.22 if part == 0.36 else 0.17), cy))
+        pas = mn.RoundedRectangle(corner_radius=o.lg_px(10), width=o.lg_px(lc * part), height=o.lg_px(hc * 0.74), color=ENCRE,
+                                  stroke_width=3, fill_color=CLAIR[OR], fill_opacity=1).move_to(o.px(cx + lc * (0.47 - part / 2), cy))
         cartes.append((mn.VGroup(fond, ec), mn.VGroup(pas, o.texte(court(float(s), lg), ts, ALERTE).move_to(pas))))
 
     # -- empilement, à droite
@@ -155,13 +155,13 @@ def tous_les_echantillons(o, d):
     vals = sorted(dist)
     lo, hi = min(v), max(v)
     ax0, ax1, base = gx1 + 95, x1 - 70, y1 - 150
-    X = lambda u: ax0 + 45 + float((u - lo) / Fraction(hi - lo)) * (ax1 - ax0 - 90)   # noqa: E731
+    X = lambda u: ax0 + 85 + float((u - lo) / Fraction(hi - lo)) * (ax1 - ax0 - 170)   # noqa: E731
     ecart = min(X(b) - X(a) for a, b in zip(vals, vals[1:]))
     lb = min(ecart * 0.86, 150)
-    hb = min((base - (y0 + 290)) / max(dist.values()), 92)
+    hb = min((base - (y0 + 300)) / max(dist.values()), 125)
     axe = mn.VGroup(mn.Line(o.px(ax0, base), o.px(ax1, base), color=ENCRE, stroke_width=TRAIT),
                     *[o.texte(court(float(u), lg), 34).move_to(o.px(X(u), base + 34)) for u in vals])
-    t_axe = o.formule(lettre, taille=54).move_to(o.px(ax1 + 26, base + 4))
+    t_axe = o.formule(lettre, taille=54).move_to(o.px(ax1 + 22, base + 36))
     vus = Counter()
     blocs = []
     for s in res:
@@ -169,7 +169,7 @@ def tous_les_echantillons(o, d):
         vus[s] += 1
         blocs.append(mn.Rectangle(width=o.lg_px(lb), height=o.lg_px(hb), color=ENCRE, stroke_width=4, fill_color=BLEU, fill_opacity=1)
                      .move_to(o.px(X(s), base - hb * (k + 0.5))))
-    probas = [o.formule(rf"\dfrac{{{dist[u]}}}{{{N}}}", taille=40).move_to(o.px(X(u), base - hb * dist[u] - 48)) for u in vals]
+    probas = [o.formule(rf"\dfrac{{{dist[u]}}}{{{N}}}", taille=54).move_to(o.px(X(u), base - hb * dist[u] - 58)) for u in vals]
     pivot = mn.Triangle(color=ENCRE, stroke_width=5, fill_color=ALERTE, fill_opacity=1).scale(o.lg_px(24))
     pivot.move_to(o.px(X(esp), base + 74))
     dec = float(esp)
@@ -214,13 +214,13 @@ class Rangees:
         self.o, self.m = o, m
         x0, y0, x1, y1 = o.zone
         self.x0, self.x1 = x0 + gauche, x1 - droite
-        self.haut, self.bas = y0 + 45, y1 - 95
+        self.haut, self.bas = y0 + 40, y1 - 112
         self.h = (self.bas - self.haut) / k
         mn = o.mn
         self.axe = mn.VGroup()
         for v in range(m + 1):
             self.axe.add(o.texte(str(v), 32).move_to(o.px(self.X(v), self.bas + 32)))
-        self.axe.add(_borner(o, o.texte(titre, 32), self.x1 - self.x0).move_to(o.px((self.x0 + self.x1) / 2, self.bas + 70)))
+        self.axe.add(_borner(o, o.texte(titre, 32), self.x1 - self.x0).move_to(o.px((self.x0 + self.x1) / 2, self.bas + 84)))
 
     def X(self, v):
         return self.x0 + (v + 0.6) / (self.m + 1.2) * (self.x1 - self.x0)
@@ -267,7 +267,7 @@ def trois_distributions(o, d):
     xc, larg = (R.x1 + o.zone[2]) / 2 + 5, o.zone[2] - R.x1 - 60
 
     def carte(i, titre, f, fond):
-        g = mn.VGroup(_borner(o, o.texte(titre, 36), larg - 50), o.formule(f, taille=54)).arrange(mn.DOWN, buff=o.lg_px(16))
+        g = mn.VGroup(_borner(o, o.texte(titre, 36), larg - 50), o.formule(f, taille=76)).arrange(mn.DOWN, buff=o.lg_px(16))
         return _borner(o, o.carte(g, fond=fond, marge=20), larg).move_to(o.px(xc, R.haut + R.h * (i + 0.5)))
 
     ega = lambda x: "=" + tex(court(x, lg))                                           # noqa: E731
@@ -311,7 +311,7 @@ def taille_echantillon(o, d):
     dedans = lambda x: abs(x - mu) <= tol + 1e-9                                       # noqa: E731
     entete = mn.VGroup(o.texte(mots(lg, "à moins de ", "within ") + court(tol, lg), 32),
                        o.texte(mots(lg, "de la vraie moyenne", "of the true mean"), 32)).arrange(mn.DOWN, buff=o.lg_px(6))
-    entete = _borner(o, entete, 300).move_to(o.px(R.x1 + 170, R.haut + 8))
+    entete = _borner(o, entete, 270).move_to(o.px(R.x1 + 170, R.haut + 8))
 
     def rangee(i, n):
         loi = _loi_moyenne(p, n)
