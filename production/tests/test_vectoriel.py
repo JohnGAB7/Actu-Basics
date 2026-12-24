@@ -45,6 +45,7 @@ EXEMPLES = {
     "loi_discrete": ({"valeurs": [-2, 0, 5], "probas": ["1/2", "1/3", "1/6"], "nom": "G"}, 4),
     "binomiale_arbre": ({"n": 3, "p": "1/6", "k": 2}, 4),
     "loi_comptage": ({"loi": "poisson", "lambda": 2, "jusqu_a": 8, "evenement": {"max": 2}}, 3),
+    "loi_jointe": ({"x": [0, 1, 2], "y": [0, 1], "p": [[0.3, 0.2], [0.2, 0.1], [0.1, 0.1]], "somme": True}, 4),
     "densite_aire": ({"loi": "exponentielle", "lambda": 0.2, "intervalle": [10, "inf"], "x_max": 25}, 4),
 }
 
@@ -95,6 +96,9 @@ def test_chaque_animation_a_un_exemple_et_un_nombre_d_etapes(nom):
                       "comparer": {"loi": "poisson", "lambda": 2}}),
     ("loi_comptage", {"loi": "binomiale", "n": 5, "p": 0.2, "jusqu_a": 7, "evenement": {"egal": 2}}),
     ("densite_aire", {"loi": "normale", "intervalle": [0, 1]}),
+    ("loi_jointe", {"x": [0, 1], "y": [0, 1], "p": [[0.5, 0.2], [0.2, 0.2]]}),
+    ("loi_jointe", {"x": [0, 0], "y": [0, 1], "p": [[0.25, 0.25], [0.25, 0.25]]}),
+    ("loi_jointe", {"x": [0, 1], "y": [0, 1], "p": [[0.5, 0.5]]}),
     ("densite_aire", {"loi": "normale", "mu": 0, "sigma": 1, "intervalle": ["-inf", "inf"]}),
     ("densite_aire", {"loi": "pareto", "alpha": 1, "theta": 10, "intervalle": [5, "inf"]}),
     ("densite_aire", {"loi": "lognormale", "mu": 1, "sigma": 1, "intervalle": ["-inf", 2]}),

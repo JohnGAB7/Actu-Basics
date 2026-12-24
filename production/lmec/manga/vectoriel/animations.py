@@ -1852,7 +1852,139 @@ def densite_aire(o, d):
 
 
 
+# ---------------------------------------------------------------- loi jointe d'un couple discret, covariance, somme
+def loi_jointe(o, d):
+    mn, lg = o.mn, o.lg
+    x0, y0, x1, y1 = o.zone
+    xs, ys, p = d["x"], d["y"], d["p"]
+    nx, ny = len(xs), len(ys)
+    px = [sum(r) for r in p]
+    py = [sum(p[i][j] for i in range(nx)) for j in range(ny)]
+    ex = sum(x * q for x, q in zip(xs, px))
+    ey = sum(y * q for y, q in zip(ys, py))
+    exy = sum(xs[i] * ys[j] * p[i][j] for i in range(nx) for j in range(ny))
+    cov = exy - ex * ey
+    r4 = lambda v: round(v + 0.0, 4)
+    N = lambda v: _nb(r4(v), lg, "x") if abs(v) >= 1e-12 else "0"
+    cw = min(220, (x1 - x0 - 60) / (ny + 2))
+    ch = 78
+    gx = (x0 + x1) / 2 - cw * (ny + 2) / 2
+    gy = y0 + 30
+    contenu = {(0, 0): r"X\ \backslash\ Y"}
+    for j, y in enumerate(ys):
+        contenu[(0, 1 + j)] = _nb(y, lg, "x")
+    for i, x in enumerate(xs):
+        contenu[(1 + i, 0)] = _nb(x, lg, "x")
+        for j in range(ny):
+            contenu[(1 + i, 1 + j)] = N(p[i][j])
+        contenu[(1 + i, ny + 1)] = N(px[i])
+    for j in range(ny):
+        contenu[(nx + 1, 1 + j)] = N(py[j])
+    contenu[(nx + 1, ny + 1)] = "1"
+    contenu[(0, ny + 1)] = "P(X=x)"
+    contenu[(nx + 1, 0)] = "P(Y=y)"
+    cases, textes = {}, {}
+    for (r, c), tex in contenu.items():
+        fond = "#EEF1F5" if (r == 0 or c == 0) else "#DCEBF7" if (r == nx + 1 or c == ny + 1) else BLANC
+        q = mn.Rectangle(width=o.lg_px(cw), height=o.lg_px(ch), color=ENCRE, stroke_width=4, fill_color=fond,
+                         fill_opacity=1).move_to(o.px(gx + cw * (c + 0.5), gy + ch * (r + 0.5)))
+        t = o.formule(tex, taille=42 if (r and c) else 38)
+        if t.width > q.width * 0.9:
+            t.scale_to_fit_width(q.width * 0.9)
+        t.move_to(q).set_z_index(3)
+        cases[(r, c)], textes[(r, c)] = q, t
+    coeur = [k for k in cases if k[0] <= nx and k[1] <= ny]
+    marges = [k for k in cases if k not in coeur]
+    tableau = mn.VGroup(*[mn.VGroup(cases[k], textes[k]) for k in sorted(coeur)])
+    entete_d = mn.VGroup(cases[(0, ny + 1)], textes[(0, ny + 1)])
+    lab_b = mn.VGroup(cases[(nx + 1, 0)], textes[(nx + 1, 0)])
+    # cartes de l'étape 3
+    yb = gy + ch * (nx + 2) + 40
+    tex_e = (rf"E(X)={N(ex)}\qquad E(Y)={N(ey)}\qquad E(XY)=\sum xy\,p_{{xy}}={N(exy)}")
+    carte_e = o.carte(o.formule(tex_e, taille=40), fond=BLANC, marge=12, bord=4)
+    carte_e.move_to(o.px((x0 + x1) / 2, yb + 40))
+    if carte_e.width > o.lg_px(x1 - x0 - 40):
+        carte_e.scale_to_fit_width(o.lg_px(x1 - x0 - 40))
+    tex_c = rf"\mathrm{{Cov}}(X,Y)=E(XY)-E(X)E(Y)={N(exy)}-{N(ex)}\times {N(ey)}={N(cov)}"
+    carte_c = o.carte(o.formule(tex_c, taille=42), fond=OR, marge=14)
+    carte_c.move_to(o.px((x0 + x1) / 2, yb + 140))
+    if carte_c.width > o.lg_px(x1 - x0 - 40):
+        carte_c.scale_to_fit_width(o.lg_px(x1 - x0 - 40))
+    indep = all(abs(p[i][j] - px[i] * py[j]) < 1e-9 for i in range(nx) for j in range(ny))
+    if indep:
+        verdict = mots(lg, "p(x, y) = P(X = x) P(Y = y) partout : indépendantes",
+                       "p(x, y) = P(X = x) P(Y = y) everywhere: independent")
+    elif abs(cov) < 1e-12:
+        verdict = mots(lg, "Covariance nulle, mais pas indépendantes !", "Zero covariance, but not independent!")
+    else:
+        verdict = mots(lg, "Covariance non nulle : X et Y sont dépendantes", "Non-zero covariance: X and Y are dependent")
+    t_verdict = o.texte(verdict, 32, BLEU if indep else ALERTE).move_to(o.px((x0 + x1) / 2, yb + 225))
+    o.dans_zone(t_verdict)
+    # étape 4 : loi de S = X + Y
+    sommes = sorted({r4(x + y) for x in xs for y in ys})
+    couleurs = ["#FDEBC8", "#E3F2D9", "#F8DCDC", "#EADCF5", "#FFF4B8", "#D9F0F0", "#FBDDC2"]
+    ps_ = {s: sum(p[i][j] for i in range(nx) for j in range(ny) if r4(xs[i] + ys[j]) == s) for s in sommes}
+    lw = min(150, (x1 - x0 - 200) / len(sommes))
+    sx = (x0 + x1) / 2 - lw * len(sommes) / 2 + 60
+    ligne_s, ligne_p = [], []
+    titre_s = o.formule("s", taille=36).move_to(o.px(sx - 70, yb + 60))
+    titre_p = o.formule("P(S=s)", taille=32).move_to(o.px(sx - 100, yb + 140))
+    for k, s_ in enumerate(sommes):
+        c = couleurs[k % len(couleurs)]
+        qs = mn.Rectangle(width=o.lg_px(lw), height=o.lg_px(70), color=ENCRE, stroke_width=4, fill_color=c,
+                          fill_opacity=1).move_to(o.px(sx + lw * (k + 0.5), yb + 60))
+        qp = mn.Rectangle(width=o.lg_px(lw), height=o.lg_px(70), color=ENCRE, stroke_width=4, fill_color=BLANC,
+                          fill_opacity=1).move_to(o.px(sx + lw * (k + 0.5), yb + 130))
+        ts = o.formule(_nb(s_, lg, "x"), taille=34).move_to(qs).set_z_index(3)
+        tp = o.formule(N(ps_[s_]), taille=34)
+        if tp.width > qp.width * 0.9:
+            tp.scale_to_fit_width(qp.width * 0.9)
+        tp.move_to(qp).set_z_index(3)
+        ligne_s.append(mn.VGroup(qs, ts))
+        ligne_p.append(mn.VGroup(qp, tp))
+    titre_p.next_to(ligne_p[0], mn.LEFT, buff=o.lg_px(14))
+    titre_s.next_to(ligne_s[0], mn.LEFT, buff=o.lg_px(14))
+    es = ex + ey
+    carte_s = o.carte(o.formule(rf"E(S)=E(X)+E(Y)={N(es)}", taille=40), fond=OR, marge=12)
+    carte_s.move_to(o.px((x0 + x1) / 2, yb + 235))
+    o.dans_zone(carte_s)
+
+    def e_tableau():
+        return o.Suite([[mn.LaggedStart(*[mn.FadeIn(g) for g in tableau], lag_ratio=0.04)]])
+
+    def e_marges():
+        anims = []
+        for i in range(nx):
+            ligne = mn.VGroup(*[cases[(1 + i, 1 + j)] for j in range(ny)])
+            anims.append([mn.Indicate(ligne, color=BLEU, scale_factor=1.03),
+                          mn.FadeIn(mn.VGroup(cases[(1 + i, ny + 1)], textes[(1 + i, ny + 1)]), shift=mn.LEFT * 0.2)])
+        for j in range(ny):
+            col = mn.VGroup(*[cases[(1 + i, 1 + j)] for i in range(nx)])
+            anims.append([mn.Indicate(col, color=BLEU, scale_factor=1.03),
+                          mn.FadeIn(mn.VGroup(cases[(nx + 1, 1 + j)], textes[(nx + 1, 1 + j)]), shift=mn.UP * 0.2)])
+        return o.Suite([[mn.FadeIn(entete_d), mn.FadeIn(lab_b)]] + anims +
+                       [[mn.FadeIn(mn.VGroup(cases[(nx + 1, ny + 1)], textes[(nx + 1, ny + 1)]))]])
+
+    def e_cov():
+        return o.Suite([[mn.FadeIn(carte_e, shift=mn.UP * 0.2)], [mn.FadeIn(carte_c, scale=1.15)],
+                        [mn.FadeIn(t_verdict)]])
+
+    def e_somme():
+        etapes = [[mn.FadeOut(carte_e), mn.FadeOut(carte_c), mn.FadeOut(t_verdict)],
+                  [mn.FadeIn(titre_s), mn.FadeIn(titre_p)]]
+        for k, s_ in enumerate(sommes):
+            c = couleurs[k % len(couleurs)]
+            cel = [cases[(1 + i, 1 + j)] for i in range(nx) for j in range(ny) if r4(xs[i] + ys[j]) == s_]
+            etapes.append([*[q.animate.set_fill(c, opacity=1) for q in cel], mn.FadeIn(ligne_s[k]),
+                           mn.FadeIn(ligne_p[k], shift=mn.UP * 0.15)])
+        etapes.append([mn.FadeIn(carte_s, scale=1.15)])
+        return o.Suite(etapes)
+
+    return [e_tableau, e_marges, e_cov] + ([e_somme] if d.get("somme") else [])
+
+
 ANIMATIONS = {f.__name__: f for f in (axe_tronque, double_echelle, surface, puissances_10, somme, ecarts_moyenne,
                                       fraction_grille, histogramme, evenements, deux_des, frequence,
                                       arbre_choix, cases_choix, venn, anniversaires,
-                                      tableau_croise, arbre_proba, loi_discrete, binomiale_arbre, loi_comptage, densite_aire)}
+                                      tableau_croise, arbre_proba, loi_discrete, binomiale_arbre, loi_comptage, densite_aire,
+                                      loi_jointe)}

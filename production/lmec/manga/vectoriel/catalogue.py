@@ -455,7 +455,25 @@ def densite_aire(d: dict) -> int:
         raise PageInvalide("vecto densite_aire : « x_max » au-delà du début de l'intervalle")
     return 4 if d.get("esperance", True) else 3
 
+
+def loi_jointe(d: dict) -> int:
+    """Loi jointe d'un couple (X, Y) discret : tableau des probabilités P(X = x, Y = y) (2 à 4 valeurs « x » en
+    lignes, 2 à 4 valeurs « y » en colonnes, « p » de somme 1), lois marginales calculées, puis E(X), E(Y), E(XY) et
+    Cov(X, Y) avec le verdict d'indépendance ; avec « somme: true », la loi de S = X + Y (cases de même somme
+    colorées). Étapes : tableau ; marges ; covariance (; somme)."""
+    _exiger(d, "x", "y", "p")
+    xs, ys, p = d["x"], d["y"], d["p"]
+    nombre = lambda v: isinstance(v, (int, float)) and not isinstance(v, bool)
+    if not (isinstance(xs, list) and isinstance(ys, list) and 2 <= len(xs) <= 4 and 2 <= len(ys) <= 4
+            and all(map(nombre, xs + ys)) and len(set(xs)) == len(xs) and len(set(ys)) == len(ys)):
+        raise PageInvalide("vecto loi_jointe : 2 à 4 valeurs numériques distinctes pour « x » et pour « y »")
+    if not (isinstance(p, list) and len(p) == len(xs) and all(isinstance(r, list) and len(r) == len(ys) for r in p)):
+        raise PageInvalide("vecto loi_jointe : « p » a une ligne par valeur de x et une colonne par valeur de y")
+    if any(not nombre(v) or v < 0 for r in p for v in r) or abs(sum(map(sum, p)) - 1) > 1e-9:
+        raise PageInvalide("vecto loi_jointe : probabilités positives de somme 1")
+    return 4 if d.get("somme") else 3
+
 ANIMATIONS = {f.__name__: f for f in (axe_tronque, double_echelle, surface, puissances_10, somme, ecarts_moyenne,
                                       fraction_grille, histogramme, evenements, deux_des, frequence,
                                       arbre_choix, cases_choix, venn, anniversaires, tableau_croise, arbre_proba, loi_discrete,
-                                      binomiale_arbre, loi_comptage, densite_aire)}
+                                      binomiale_arbre, loi_comptage, densite_aire, loi_jointe)}

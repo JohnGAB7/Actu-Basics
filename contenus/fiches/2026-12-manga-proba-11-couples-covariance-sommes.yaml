@@ -1,0 +1,520 @@
+# Parcours probabilités, vidéo 11 (DEC-082, DEC-084) : « Couples de variables, covariance et somme de variables
+# aléatoires ». Écrite le 24/12/2026 par le fil « Produire la suite du Parcours probabilités », réservée sur
+# l'issue #88. Validée d'office une fois bien produite (DEC-101).
+# Compétences : S5.10 (loi d'un couple discret, lois marginales, indépendance, covariance, coefficient de
+# corrélation) et S5.11 (espérance et variance d'une somme, de aX + bY, somme de variables indépendantes).
+# Prérequis : vidéos 6 et 7 (espérance, linéarité, variance, formule de Kœnig-Huygens, V(aX + b)) ; vidéo 4
+# (indépendance de deux événements). Les couples continus viendront dans la vidéo 16.
+# Format étudiant : 3 chapitres, définitions formelles puis explication simple, démonstrations, exemples résolus,
+# erreurs fréquentes, exercices gradués jusqu'au type examen P, synthèse = accroche (DEC-067), résumé, question au
+# public, appel à l'action au tutoiement, salutations et « À suivre » (DEC-057).
+# Montants fictifs. Actu-Basics Assurance / Insurance : entreprise fictive, annoncée comme telle.
+# Images : toutes déjà dans la banque (DEC-055) : plan animé kiosque-matin ; décors bureau-assurance,
+# salle-de-classe, marche, bibliotheque ; objets maison, voiture, panier-mangues. Sons : rue-matin, bureau,
+# salle-de-classe, marche.
+# Animation vectorielle : loi_jointe (nouvelle).
+id: 2026-12-manga-proba-11-couples-covariance-sommes
+type_fiche: manga
+langues: [fr, en]
+competence:
+  fr: "Utiliser la loi d'un couple de variables discrètes (lois marginales, indépendance), calculer covariance et corrélation, puis l'espérance et la variance d'une somme de variables aléatoires"
+  en: "Use the joint distribution of two discrete random variables (marginal distributions, independence), compute covariance and correlation, then the mean and variance of a sum of random variables"
+validation:
+  statut: brouillon
+
+editions:
+  fr:
+    titre: "Couples de variables, covariance et sommes | Parcours probabilités 11"
+    miniature: "VARIANCE D'UNE SOMME ?"
+    description: >-
+      Onzième épisode du Parcours probabilités, du niveau bac jusqu'aux examens d'actuariat. Un client
+      d'Actu-Basics Assurance a des sinistres habitation et des sinistres auto : les deux nombres sont-ils liés, et
+      quelle est la variance du nombre total de sinistres ? Tu apprends à lire la loi d'un couple de variables, à en
+      tirer les lois marginales, à tester l'indépendance, puis à calculer la covariance et la corrélation. Enfin, la
+      règle d'or des sommes : V(X + Y) = V(X) + V(Y) + 2 Cov(X, Y), démontrée et animée. Actu-Basics Assurance est
+      une entreprise fictive. Définitions formelles, tableaux animés, erreurs fréquentes et exercices corrigés
+      jusqu'au type examen P. J'ai construit ce cours pour qu'un élève de terminale puisse aller, marche après
+      marche, jusqu'à l'examen P des actuaires.
+    hashtags: ["#probabilites", "#covariance", "#variance", "#bac", "#actuariat"]
+  en:
+    titre: "Joint distributions, covariance and sums | Probability path 11"
+    miniature: "VARIANCE OF A SUM?"
+    description: >-
+      Eleventh episode of the Probability path, from high school to actuarial exams. A client of Actu-Basics
+      Insurance has home claims and car claims: are the two numbers linked, and what is the variance of the total
+      number of claims? You learn to read the joint distribution of two variables, to get the marginal
+      distributions, to test independence, then to compute the covariance and the correlation. Finally, the golden
+      rule of sums: V(X + Y) = V(X) + V(Y) + 2 Cov(X, Y), proven and animated. Actu-Basics Insurance is a fictional
+      company. Formal definitions, animated tables, common mistakes and solved exercises up to Exam P level. I built
+      this course so that a high school student can climb, step by step, all the way to the actuarial Exam P.
+    hashtags: ["#probability", "#covariance", "#variance", "#SOAExamP", "#actuarial"]
+
+pages:
+  # ------------------------------------------------------------------ ouverture
+  - type: scene
+    decor_video: kiosque-matin
+    ambiance: rue-matin
+    bruitages: [{nom: jingle, a: [-1, 0.0], volume: 2.5}]
+    pause_debut: 3.0
+    opacite_decor: 0.65
+    profondeur: 30
+    objets: [{nom: maison, x: 860, y: 640, hauteur: 220, anim: trace, a: [1, 0.2]}, {nom: voiture, x: 1120, y: 680, hauteur: 160, anim: trace, a: [1, 0.5]}]
+    persos: [{nom: lina-reflechie, x: 330, hauteur: 540}, {nom: john-explique, x: 1600, hauteur: 560, a: [1, 0.0]}]
+    bulles:
+      - {texte: {fr: "Maison et voiture : liés ?", en: "Home and car: linked?"}, x: 1280, y: 230, largeur: 420, a: [2, 0.2], queue: [0.8, 1.2]}
+    cartouche: {texte: {fr: "X = sinistres habitation, Y = sinistres auto d'un client. Loi du couple donnée. Cov(X, Y) ? V(X + Y) ?", en: "X = home claims, Y = car claims of a client. Joint distribution given. Cov(X, Y)? V(X + Y)?"}, a: [3, 0.3]}
+    voix:
+      fr: ["Bonjour et bienvenue dans le Parcours probabilités d'Actu-Basics ! Voici la onzième vidéo du parcours, sur les couples de variables, la covariance et la somme de variables aléatoires.",
+           "Lina a assuré sa maison et sa voiture chez Actu-Basics Assurance, une entreprise fictive. John explique que l'assureur suit deux nombres pour chaque client, X, le nombre de sinistres habitation, et Y, le nombre de sinistres auto, dans l'année.",
+           "Un client prudent l'est souvent partout. Les deux nombres sont-ils liés ? Et comment mesurer le risque total, X plus Y ?",
+           "À la fin de cette vidéo, tu sauras résoudre cette question d'examen. On donne la loi du couple X Y dans un tableau. Calcule la covariance de X et Y, puis la variance du nombre total de sinistres, X plus Y."]
+      en: ["Hello and welcome to the Actu-Basics Probability path! This is the eleventh video of the path, about joint distributions, covariance and sums of random variables.",
+           "Lina has insured her home and her car with Actu-Basics Insurance, a fictional company. John explains that the insurer tracks two numbers for each client, X, the number of home claims, and Y, the number of car claims, in the year.",
+           "A careful client is often careful everywhere. Are the two numbers linked? And how do we measure the total risk, X plus Y?",
+           "By the end of this video, you will solve this exam question. The joint distribution of X and Y is given in a table. Compute the covariance of X and Y, then the variance of the total number of claims, X plus Y."]
+
+  - type: scene
+    decor: bibliotheque
+    opacite_decor: 0.35
+    persos: [{nom: cubo-face, x: 960, hauteur: 520}]
+    bulles: [{texte: {fr: "Prérequis : vidéos 4, 6 et 7 !", en: "Prerequisite: videos 4, 6 and 7!"}, x: 960, y: 230, largeur: 640, a: [0, 0.2]}]
+    voix:
+      fr: ["Pour suivre cet épisode, tu as besoin des vidéos six et sept, l'espérance, sa linéarité et la variance, avec la formule de Kœnig-Huygens. Il te faut aussi la vidéo quatre, sur l'indépendance de deux événements. Nous les rappellerons à chaque calcul."]
+      en: ["To follow this episode, you need videos six and seven, the mean, its linearity and the variance, with the shortcut formula. You also need video four, about the independence of two events. We will recall them at each calculation."]
+
+  - type: scene
+    titre: {fr: "AU PROGRAMME", en: "WHAT YOU WILL LEARN"}
+    x_liste: 880
+    liste:
+      - {texte: {fr: "Loi d'un couple, indépendance", en: "Joint distribution, independence"}, a: [1, 0.0]}
+      - {texte: {fr: "Covariance et corrélation", en: "Covariance and correlation"}, a: [2, 0.0]}
+      - {texte: {fr: "Somme de variables aléatoires", en: "Sums of random variables"}, a: [3, 0.0]}
+    persos: [{nom: cubo-tableau, x: 370, hauteur: 340}]
+    voix:
+      fr: ["Voici les trois chapitres de cet épisode.",
+           "Un, la loi d'un couple de variables, ses lois marginales et l'indépendance de deux variables.",
+           "Deux, la covariance et le coefficient de corrélation, qui mesurent le lien entre deux variables.",
+           "Trois, l'espérance et la variance d'une somme de variables aléatoires, l'outil de base de l'assureur."]
+      en: ["Here are the three chapters of this episode.",
+           "One, the joint distribution of two variables, its marginal distributions and the independence of two variables.",
+           "Two, the covariance and the correlation coefficient, which measure the link between two variables.",
+           "Three, the mean and the variance of a sum of random variables, the insurer's basic tool."]
+
+  # ------------------------------------------------------------------ chapitre 1 · loi d'un couple
+  - type: scene
+    titre: {fr: "CHAPITRE 1", en: "CHAPTER 1"}
+    sous_titre: {fr: "loi d'un couple, indépendance", en: "joint distribution, independence"}
+    decor: bureau-assurance
+    decor_trace: true
+    ambiance: bureau
+    profondeur: 24
+    objets: [{nom: maison, x: 900, y: 640, hauteur: 200, anim: trace, a: [0, 0.3]}, {nom: voiture, x: 1130, y: 680, hauteur: 150, anim: trace, a: [0, 0.6]}]
+    persos: [{nom: marvette-presente, x: 330, hauteur: 560}, {nom: andrea-reflechie, x: 1600, hauteur: 560, a: [1, 0.0]}]
+    bulles: [{texte: {fr: "Deux variables à la fois !", en: "Two variables at once!"}, x: 1280, y: 240, largeur: 420, a: [1, 0.2]}]
+    voix:
+      fr: ["Chapitre un. À la fin de ce chapitre, tu sauras lire la loi d'un couple et tester l'indépendance de deux variables. Marvette a compté, chez tous les clients, le nombre de sinistres habitation X, qui vaut zéro, un ou deux, et le nombre de sinistres auto Y, qui vaut zéro ou un.",
+           "Andrea remarque que la loi de X seule et la loi de Y seule ne suffisent pas. Pour savoir si les deux sont liés, il faut la probabilité de chaque paire de valeurs. C'est la loi du couple."]
+      en: ["Chapter one. By the end of this chapter, you will be able to read a joint distribution and test the independence of two variables. Marvette has counted, over all clients, the number of home claims X, which is zero, one or two, and the number of car claims Y, which is zero or one.",
+           "Andrea notices that the distribution of X alone and the distribution of Y alone are not enough. To know whether they are linked, we need the probability of each pair of values. This is the joint distribution."]
+
+  - type: definition
+    style: tableau
+    perso_parle: false
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "loi d'un couple et lois marginales", en: "joint and marginal distributions"}
+    hypotheses:
+      fr: "Soient X et Y deux variables discrètes. La loi du couple (X, Y) donne p(x, y) = P(X = x et Y = y) pour toutes\nles paires de valeurs, de somme 1. Les lois marginales s'obtiennent en sommant une ligne ou une colonne :"
+      en: "Let X and Y be two discrete variables. The joint distribution of (X, Y) gives p(x, y) = P(X = x and Y = y) for all\npairs of values, summing to 1. The marginal distributions are found by summing a row or a column:"
+    formule: 'P(X=x)=\sum_{y}p(x,y)\qquad P(Y=y)=\sum_{x}p(x,y)'
+    lecture: {fr: "Les marges du tableau donnent la loi de X et la loi de Y", en: "The margins of the table give the distributions of X and Y"}
+    voix:
+      fr: ["Définition. Soient X et Y deux variables aléatoires discrètes. La loi du couple X Y donne, pour chaque paire de valeurs x et y, la probabilité p de x y que X vaille x et que Y vaille y. Toutes ces probabilités ont pour somme un.",
+           "En clair, c'est un tableau, une ligne par valeur de X, une colonne par valeur de Y. En sommant une ligne, on obtient la probabilité que X vaille x, par la formule des probabilités totales. En sommant une colonne, celle que Y vaille y. Ce sont les lois marginales, écrites dans les marges du tableau."]
+      en: ["Definition. Let X and Y be two discrete random variables. The joint distribution of X and Y gives, for each pair of values x and y, the probability p of x y that X equals x and Y equals y. All these probabilities sum to one.",
+           "Put simply, it is a table, one row for each value of X, one column for each value of Y. Summing a row gives the probability that X equals x, by the law of total probability. Summing a column gives the probability that Y equals y. These are the marginal distributions, written in the margins of the table."]
+
+  - type: definition
+    style: tableau
+    perso_parle: false
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "variables indépendantes", en: "independent variables"}
+    hypotheses:
+      fr: "X et Y sont indépendantes si, pour toutes les valeurs x et y, les événements X = x et Y = y sont indépendants,\nc'est-à-dire si chaque case du tableau est le produit de ses deux marges :"
+      en: "X and Y are independent if, for all values x and y, the events X = x and Y = y are independent,\nthat is, if each cell of the table is the product of its two margins:"
+    formule: {fr: 'p(x,y)=P(X=x)\times P(Y=y)\quad\text{pour tous }x,\,y', en: 'p(x,y)=P(X=x)\times P(Y=y)\quad\text{for all }x,\,y'}
+    lecture: {fr: "Une seule case qui ne vérifie pas l'égalité suffit : dépendantes", en: "One cell that fails the equality is enough: dependent"}
+    voix:
+      fr: ["Définition. X et Y sont indépendantes si, pour toutes les valeurs x et y, les événements X égale x et Y égale y sont indépendants, au sens de la vidéo quatre. Autrement dit, chaque case du tableau est le produit de sa marge de ligne par sa marge de colonne.",
+           "En clair, connaître X ne change rien aux chances de Y. Attention, il faut vérifier toutes les cases. Une seule case où l'égalité est fausse suffit pour conclure que X et Y sont dépendantes."]
+      en: ["Definition. X and Y are independent if, for all values x and y, the events X equals x and Y equals y are independent, in the sense of video four. In other words, each cell of the table is the product of its row margin and its column margin.",
+           "Put simply, knowing X changes nothing about the chances of Y. Careful, you must check every cell. A single cell where the equality fails is enough to conclude that X and Y are dependent."]
+
+  - type: calcul
+    titre: {fr: "EXEMPLE 1.1", en: "EXAMPLE 1.1"}
+    sous_titre: {fr: "marges et test d'indépendance", en: "margins and independence test"}
+    taille: 50
+    lignes:
+      - {tex: {fr: '\text{Ligne }X=0\ :\ 0{,}3+0{,}2=0{,}5\qquad \text{Colonne }Y=0\ :\ 0{,}3+0{,}2+0{,}1=0{,}6', en: '\text{Row }X=0:\ 0.3+0.2=0.5\qquad \text{Column }Y=0:\ 0.3+0.2+0.1=0.6'}, a: [0, 0.4]}
+      - {tex: {fr: 'p(0,0)=0{,}3=0{,}5\times 0{,}6\qquad p(0,1)=0{,}2=0{,}5\times 0{,}4', en: 'p(0,0)=0.3=0.5\times 0.6\qquad p(0,1)=0.2=0.5\times 0.4'}, a: [1, 0.3]}
+    resultat: {tex: {fr: 'p(1,0)=0{,}2\neq 0{,}3\times 0{,}6=0{,}18\ \Rightarrow\ \text{dépendantes}', en: 'p(1,0)=0.2\neq 0.3\times 0.6=0.18\ \Rightarrow\ \text{dependent}'}, a: [2, 0.3]}
+    voix:
+      fr: ["Exemple résolu. Dans le tableau de Marvette, la ligne X égale zéro contient zéro virgule trois et zéro virgule deux, donc la probabilité que X soit nul vaut zéro virgule cinq. De même, P de X égale un vaut zéro virgule trois et P de X égale deux zéro virgule deux. La colonne Y égale zéro contient zéro virgule trois, zéro virgule deux et zéro virgule un, soit zéro virgule six, et P de Y égale un vaut zéro virgule quatre.",
+           "Testons l'indépendance. La case zéro zéro vaut zéro virgule trois, et zéro virgule cinq fois zéro virgule six donne aussi zéro virgule trois. La case zéro un vaut zéro virgule deux, égale à zéro virgule cinq fois zéro virgule quatre. Pour l'instant, tout va bien.",
+           "Mais la case un zéro vaut zéro virgule deux, alors que zéro virgule trois fois zéro virgule six donne zéro virgule dix-huit. Une case suffit, X et Y sont dépendantes. Il ne fallait pas s'arrêter aux deux premières cases."]
+      en: ["Worked example. In Marvette's table, the row X equals zero contains zero point three and zero point two, so the probability that X is zero equals zero point five. Likewise, P of X equals one is zero point three and P of X equals two is zero point two. The column Y equals zero contains zero point three, zero point two and zero point one, that is zero point six, and P of Y equals one is zero point four.",
+           "Let us test independence. The cell zero zero equals zero point three, and zero point five times zero point six also gives zero point three. The cell zero one equals zero point two, equal to zero point five times zero point four. So far, so good.",
+           "But the cell one zero equals zero point two, while zero point three times zero point six gives zero point one eight. One cell is enough, X and Y are dependent. We could not stop at the first two cells."]
+
+  - type: exercice
+    sous_titre: {fr: "exercice 1.1 · application", en: "exercise 1.1 · direct application"}
+    pause: 8
+    enonce:
+      fr: "X, Y indépendantes, valeurs 0 ou 1, P(X = 1) = 0,4, P(Y = 1) = 0,3.\nComplète la loi du couple : p(0,0), p(0,1), p(1,0), p(1,1)."
+      en: "X, Y independent, values 0 or 1, P(X = 1) = 0.4, P(Y = 1) = 0.3.\nFill in the joint table: p(0,0), p(0,1), p(1,0), p(1,1)."
+    taille: 52
+    lignes:
+      - {tex: {fr: 'p(1,1)=0{,}4\times 0{,}3=0{,}12\qquad p(1,0)=0{,}4\times 0{,}7=0{,}28', en: 'p(1,1)=0.4\times 0.3=0.12\qquad p(1,0)=0.4\times 0.7=0.28'}, a: [1, 0.5]}
+    resultat: {tex: {fr: 'p(0,1)=0{,}6\times 0{,}3=0{,}18\qquad p(0,0)=0{,}6\times 0{,}7=0{,}42', en: 'p(0,1)=0.6\times 0.3=0.18\qquad p(0,0)=0.6\times 0.7=0.42'}}
+    voix:
+      fr: ["À toi ! X et Y valent zéro ou un, elles sont indépendantes, la probabilité que X vaille un est zéro virgule quatre et celle que Y vaille un est zéro virgule trois. Complète le tableau de la loi du couple. Mets la vidéo sur pause.",
+           "Par indépendance, chaque case est le produit des marges. La case un un vaut zéro virgule quatre fois zéro virgule trois, zéro virgule douze. La case un zéro vaut zéro virgule quatre fois zéro virgule sept, zéro virgule vingt-huit.",
+           "La case zéro un vaut zéro virgule six fois zéro virgule trois, zéro virgule dix-huit, et la case zéro zéro zéro virgule six fois zéro virgule sept, zéro virgule quarante-deux. Vérification, la somme vaut bien un."]
+      en: ["Your turn! X and Y take the values zero or one, they are independent, the probability that X equals one is zero point four and the probability that Y equals one is zero point three. Fill in the joint distribution table. Pause the video.",
+           "By independence, each cell is the product of the margins. The cell one one equals zero point four times zero point three, zero point one two. The cell one zero equals zero point four times zero point seven, zero point two eight.",
+           "The cell zero one equals zero point six times zero point three, zero point one eight, and the cell zero zero zero point six times zero point seven, zero point four two. Check, the total is indeed one."]
+
+  # ------------------------------------------------------------------ chapitre 2 · covariance
+  - type: scene
+    titre: {fr: "CHAPITRE 2", en: "CHAPTER 2"}
+    sous_titre: {fr: "covariance et corrélation", en: "covariance and correlation"}
+    decor: salle-de-classe
+    decor_trace: true
+    ambiance: salle-de-classe
+    profondeur: 24
+    persos: [{nom: john-prof-presente, x: 330, hauteur: 560}, {nom: lina-surprise, x: 1600, hauteur: 540, a: [1, 0.0]}]
+    bulles: [{texte: {fr: "Liés, mais à quel point ?", en: "Linked, but how much?"}, x: 1280, y: 240, largeur: 420, a: [1, 0.2]}]
+    voix:
+      fr: ["Chapitre deux. À la fin de ce chapitre, tu sauras calculer et interpréter la covariance et le coefficient de corrélation. En classe, John reprend le tableau de Marvette. X et Y sont dépendantes, mais Lina veut savoir dans quel sens et avec quelle force.",
+           "Quand X est au-dessus de sa moyenne, Y a-t-il tendance à l'être aussi ? Pour le mesurer, on multiplie les écarts à la moyenne de X et de Y, et on fait la moyenne de ce produit. C'est la covariance."]
+      en: ["Chapter two. By the end of this chapter, you will be able to compute and interpret the covariance and the correlation coefficient. In class, John takes Marvette's table again. X and Y are dependent, but Lina wants to know in which direction and how strongly.",
+           "When X is above its mean, does Y tend to be above its mean too? To measure it, we multiply the deviations of X and Y from their means, and take the average of this product. This is the covariance."]
+
+  - type: definition
+    style: tableau
+    perso_parle: false
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "covariance", en: "covariance"}
+    hypotheses:
+      fr: "La covariance de X et Y est l'espérance du produit de leurs écarts à la moyenne. En développant et par linéarité,\non obtient la formule de calcul, avec E(XY) = somme de x y p(x, y) sur toutes les cases :"
+      en: "The covariance of X and Y is the mean of the product of their deviations from the mean. Expanding and by linearity,\nwe get the computing formula, with E(XY) = sum of x y p(x, y) over all cells:"
+    formule: '\mathrm{Cov}(X,Y)=E[(X-E(X))(Y-E(Y))]=E(XY)-E(X)\,E(Y)'
+    lecture: {fr: "Positive : ils varient ensemble. Négative : en sens contraire.", en: "Positive: they move together. Negative: in opposite directions."}
+    voix:
+      fr: ["Définition. La covariance de X et Y est l'espérance du produit de X moins son espérance, par Y moins son espérance. Développons le produit. On obtient X Y, moins X fois E de Y, moins Y fois E de X, plus E de X fois E de Y. Par linéarité de l'espérance, il reste E de X Y moins E de X fois E de Y. C'est la formule de calcul, comme Kœnig-Huygens pour la variance.",
+           "En clair, si X et Y ont tendance à être grands ensemble, les écarts ont le même signe, leur produit est positif, et la covariance aussi. S'ils varient en sens contraire, elle est négative. Et la covariance de X avec lui-même est sa variance."]
+      en: ["Definition. The covariance of X and Y is the mean of the product of X minus its mean, times Y minus its mean. Let us expand the product. We get X Y, minus X times E of Y, minus Y times E of X, plus E of X times E of Y. By linearity of the mean, what remains is E of X Y minus E of X times E of Y. This is the computing formula, like the shortcut formula for the variance.",
+           "Put simply, if X and Y tend to be large together, the deviations have the same sign, their product is positive, and so is the covariance. If they move in opposite directions, it is negative. And the covariance of X with itself is its variance."]
+
+  - type: vecto
+    titre: {fr: "EXEMPLE 2.1", en: "EXAMPLE 2.1"}
+    sous_titre: {fr: "la covariance des sinistres", en: "the covariance of claims"}
+    animation: loi_jointe
+    donnees:
+      x: [0, 1, 2]
+      y: [0, 1]
+      p: [[0.3, 0.2], [0.2, 0.1], [0.1, 0.1]]
+    etapes: [[0, 0.3], [1, 0.2], [2, 0.2]]
+    perso: marvette-presente
+    bulle: {fr: "Un lien faible, mais positif", en: "A weak link, but positive"}
+    a_bulle: [2, 0.9]
+    voix:
+      fr: ["Exemple résolu. Voici le tableau de Marvette, X en lignes, de zéro à deux, Y en colonnes, zéro ou un.",
+           "Les marges donnent les lois. X vaut zéro, un ou deux avec les probabilités zéro virgule cinq, zéro virgule trois et zéro virgule deux. Y vaut zéro ou un avec zéro virgule six et zéro virgule quatre.",
+           "L'espérance de X vaut un fois zéro virgule trois plus deux fois zéro virgule deux, zéro virgule sept. Celle de Y vaut zéro virgule quatre. Pour E de X Y, seules les cases où X et Y sont non nuls comptent, un fois un fois zéro virgule un, plus deux fois un fois zéro virgule un, soit zéro virgule trois. La covariance vaut zéro virgule trois moins zéro virgule sept fois zéro virgule quatre, soit zéro virgule trois moins zéro virgule vingt-huit, zéro virgule zéro deux. Elle est positive, X et Y varient un peu ensemble."]
+      en: ["Worked example. Here is Marvette's table, X in rows, from zero to two, Y in columns, zero or one.",
+           "The margins give the distributions. X equals zero, one or two with probabilities zero point five, zero point three and zero point two. Y equals zero or one with zero point six and zero point four.",
+           "The mean of X is one times zero point three plus two times zero point two, zero point seven. The mean of Y is zero point four. For E of X Y, only the cells where X and Y are non-zero count, one times one times zero point one, plus two times one times zero point one, that is zero point three. The covariance is zero point three minus zero point seven times zero point four, that is zero point three minus zero point two eight, zero point zero two. It is positive, X and Y move slightly together."]
+
+  - type: definition
+    style: tableau
+    perso_parle: false
+    titre: {fr: "PROPRIÉTÉS", en: "PROPERTIES"}
+    sous_titre: {fr: "indépendance et corrélation", en: "independence and correlation"}
+    hypotheses:
+      fr: "Si X et Y sont indépendantes, E(XY) = E(X) E(Y), donc Cov(X, Y) = 0. La réciproque est fausse.\nLe coefficient de corrélation divise la covariance par les écarts-types : il est sans unité, entre -1 et 1."
+      en: "If X and Y are independent, E(XY) = E(X) E(Y), so Cov(X, Y) = 0. The converse is false.\nThe correlation coefficient divides the covariance by the standard deviations: it has no unit, between -1 and 1."
+    formule: {fr: '\text{indépendantes}\ \Rightarrow\ \mathrm{Cov}(X,Y)=0\qquad \rho(X,Y)=\dfrac{\mathrm{Cov}(X,Y)}{\sigma(X)\,\sigma(Y)}\in[-1\,;1]', en: '\text{independent}\ \Rightarrow\ \mathrm{Cov}(X,Y)=0\qquad \rho(X,Y)=\dfrac{\mathrm{Cov}(X,Y)}{\sigma(X)\,\sigma(Y)}\in[-1,1]'}
+    lecture: {fr: "rho proche de 1 ou -1 : lien linéaire fort ; proche de 0 : faible", en: "rho near 1 or -1: strong linear link; near 0: weak"}
+    voix:
+      fr: ["Propriété. Si X et Y sont indépendantes, chaque case vaut le produit des marges. Alors E de X Y, la somme des x y p x y, se factorise en la somme des x P de X égale x, fois la somme des y P de Y égale y, c'est-à-dire E de X fois E de Y. La covariance est donc nulle. Attention, la réciproque est fausse, nous allons le voir.",
+           "La covariance dépend des unités, elle change si l'on compte en euros ou en milliers d'euros. On la divise donc par le produit des écarts-types. On obtient le coefficient de corrélation rho, sans unité, toujours compris entre moins un et un. Proche de un ou de moins un, le lien linéaire est fort. Proche de zéro, il est faible."]
+      en: ["Property. If X and Y are independent, each cell equals the product of the margins. Then E of X Y, the sum of x y p x y, factors into the sum of x P of X equals x, times the sum of y P of Y equals y, that is E of X times E of Y. So the covariance is zero. Careful, the converse is false, as we are about to see.",
+           "The covariance depends on the units, it changes if we count in dollars or in thousands of dollars. So we divide it by the product of the standard deviations. We get the correlation coefficient rho, with no unit, always between minus one and one. Near one or minus one, the linear link is strong. Near zero, it is weak."]
+
+  - type: vecto
+    titre: {fr: "ERREUR FRÉQUENTE", en: "COMMON MISTAKE"}
+    sous_titre: {fr: "covariance nulle, donc indépendantes ?", en: "zero covariance, so independent?"}
+    animation: loi_jointe
+    donnees:
+      x: [-1, 0, 1]
+      y: [0, 1]
+      p: [[0, 0.25], [0.5, 0], [0, 0.25]]
+    etapes: [[0, 0.3], [1, 0.2], [2, 0.1]]
+    perso: lina-genee
+    bulle: {fr: "Cov = 0… et pourtant liés !", en: "Cov = 0… and yet linked!"}
+    a_bulle: [2, 0.9]
+    voix:
+      fr: ["Erreur fréquente, croire qu'une covariance nulle prouve l'indépendance. Voici un contre-exemple. X vaut moins un, zéro ou un, avec les probabilités un quart, un demi et un quart, et Y est le carré de X.",
+           "Les marges donnent, pour X, un quart, un demi, un quart, et pour Y, zéro virgule cinq et zéro virgule cinq.",
+           "L'espérance de X est nulle par symétrie. E de X Y vaut moins un fois un fois un quart, plus un fois un fois un quart, soit zéro. La covariance est donc nulle. Pourtant, Y est entièrement déterminé par X ! La case moins un, zéro vaut zéro, alors que le produit des marges donne un quart fois un demi, un huitième. Les variables sont dépendantes. Une covariance nulle signifie seulement l'absence de lien linéaire."]
+      en: ["A common mistake is believing that a zero covariance proves independence. Here is a counterexample. X equals minus one, zero or one, with probabilities one quarter, one half and one quarter, and Y is the square of X.",
+           "The margins give, for X, one quarter, one half, one quarter, and for Y, zero point five and zero point five.",
+           "The mean of X is zero by symmetry. E of X Y equals minus one times one times one quarter, plus one times one times one quarter, that is zero. So the covariance is zero. Yet Y is entirely determined by X! The cell minus one, zero equals zero, while the product of the margins gives one quarter times one half, one eighth. The variables are dependent. A zero covariance only means there is no linear link."]
+
+  - type: qcm
+    sous_titre: {fr: "exercice 2.1 · piège", en: "exercise 2.1 · trap"}
+    pause: 8
+    enonce:
+      fr: "Cov(X, Y) = 6, V(X) = 9 et V(Y) = 16. Que vaut le coefficient de corrélation rho(X, Y) ?"
+      en: "Cov(X, Y) = 6, V(X) = 9 and V(Y) = 16. What is the correlation coefficient rho(X, Y)?"
+    choix:
+      - {fr: "6 / 144, environ 0,042", en: "6 / 144, about 0.042"}
+      - {fr: "0,5", en: "0.5"}
+      - {fr: "6", en: "6"}
+      - {fr: "2", en: "2"}
+    bonne: 1
+    barrer: [{choix: 0, a: [1, 0.25]}, {choix: 2, a: [1, 0.55]}, {choix: 3, a: [1, 0.85]}]
+    a_bonne: [2, 0.3]
+    voix:
+      fr: ["À toi ! La covariance de X et Y vaut six, la variance de X vaut neuf et celle de Y seize. Que vaut le coefficient de corrélation ? Mets la vidéo sur pause.",
+           "Ce n'est pas six sur cent quarante-quatre, qui divise par le produit des variances au lieu des écarts-types. Ce n'est pas six, la covariance elle-même. Et deux est impossible, un coefficient de corrélation reste entre moins un et un.",
+           "La bonne réponse est B. Les écarts-types valent racine de neuf, trois, et racine de seize, quatre. Rho vaut six divisé par trois fois quatre, six douzièmes, zéro virgule cinq."]
+      en: ["Your turn! The covariance of X and Y is six, the variance of X is nine and the variance of Y is sixteen. What is the correlation coefficient? Pause the video.",
+           "It is not six over one hundred and forty-four, which divides by the product of the variances instead of the standard deviations. It is not six, the covariance itself. And two is impossible, a correlation coefficient stays between minus one and one.",
+           "The right answer is B. The standard deviations are the square root of nine, three, and the square root of sixteen, four. Rho equals six divided by three times four, six twelfths, zero point five."]
+
+  # ------------------------------------------------------------------ chapitre 3 · sommes
+  - type: scene
+    titre: {fr: "CHAPITRE 3", en: "CHAPTER 3"}
+    sous_titre: {fr: "somme de variables aléatoires", en: "sums of random variables"}
+    decor: marche
+    decor_trace: true
+    ambiance: marche
+    profondeur: 24
+    objets: [{nom: panier-mangues, x: 1000, y: 660, hauteur: 210, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: lina-joie, x: 330, hauteur: 540}, {nom: cubo-explique, x: 1600, hauteur: 480, a: [1, 0.0]}]
+    bulles: [{texte: {fr: "Le total varie-t-il plus ?", en: "Does the total vary more?"}, x: 1280, y: 240, largeur: 420, a: [1, 0.2]}]
+    voix:
+      fr: ["Chapitre trois. À la fin de ce chapitre, tu sauras calculer l'espérance et la variance d'une somme de variables aléatoires. Au marché, Lina achète deux paniers de mangues. Le poids de chaque panier varie un peu. Le poids total, lui, varie-t-il davantage ?",
+           "Pour l'assureur, c'est la même question. Le coût total d'un portefeuille est la somme des coûts de chaque contrat. Il doit connaître sa moyenne et sa variance."]
+      en: ["Chapter three. By the end of this chapter, you will be able to compute the mean and the variance of a sum of random variables. At the market, Lina buys two baskets of mangoes. The weight of each basket varies a little. Does the total weight vary more?",
+           "For the insurer, it is the same question. The total cost of a portfolio is the sum of the costs of each policy. The insurer must know its mean and its variance."]
+
+  - type: definition
+    style: tableau
+    perso_parle: false
+    titre: {fr: "THÉORÈME", en: "THEOREM"}
+    sous_titre: {fr: "espérance et variance d'une somme", en: "mean and variance of a sum"}
+    hypotheses:
+      fr: "Pour toutes variables X et Y, l'espérance d'une somme est la somme des espérances. La variance d'une somme\najoute deux fois la covariance. Si X et Y sont indépendantes, les variances s'additionnent simplement."
+      en: "For any variables X and Y, the mean of a sum is the sum of the means. The variance of a sum\nadds twice the covariance. If X and Y are independent, the variances simply add up."
+    formule: 'E(X+Y)=E(X)+E(Y)\qquad V(X+Y)=V(X)+V(Y)+2\,\mathrm{Cov}(X,Y)'
+    lecture: {fr: "Indépendantes : V(X + Y) = V(X) + V(Y)", en: "Independent: V(X + Y) = V(X) + V(Y)"}
+    voix:
+      fr: ["Théorème. Pour toutes variables X et Y, l'espérance de X plus Y est la somme des espérances, toujours, qu'elles soient liées ou non. Pour la variance, il faut ajouter deux fois la covariance. Si X et Y sont indépendantes, la covariance est nulle, et les variances s'additionnent simplement.",
+           "Démontrons-le. La variance de X plus Y est l'espérance du carré de X moins E de X, plus Y moins E de Y. On développe le carré, a plus b au carré égale a carré plus b carré plus deux a b. L'espérance du premier carré est la variance de X, celle du second la variance de Y, et celle du double produit, deux fois la covariance."]
+      en: ["Theorem. For any variables X and Y, the mean of X plus Y is the sum of the means, always, whether they are linked or not. For the variance, we must add twice the covariance. If X and Y are independent, the covariance is zero, and the variances simply add up.",
+           "Let us prove it. The variance of X plus Y is the mean of the square of X minus E of X, plus Y minus E of Y. We expand the square, a plus b squared equals a squared plus b squared plus two a b. The mean of the first square is the variance of X, that of the second the variance of Y, and that of the double product, twice the covariance."]
+
+  - type: vecto
+    titre: {fr: "EXEMPLE 3.1", en: "EXAMPLE 3.1"}
+    sous_titre: {fr: "le nombre total de sinistres", en: "the total number of claims"}
+    animation: loi_jointe
+    donnees:
+      x: [0, 1, 2]
+      y: [0, 1]
+      p: [[0.3, 0.2], [0.2, 0.1], [0.1, 0.1]]
+      somme: true
+    etapes: [[0, 0.3], [0, 0.7], [1, 0.1], [2, 0.1]]
+    perso: cubo-montre
+    bulle: {fr: "E(S) = 0,7 + 0,4 !", en: "E(S) = 0.7 + 0.4!"}
+    a_bulle: [2, 0.9]
+    voix:
+      fr: ["Exemple résolu. Reprenons le tableau de Marvette, et intéressons-nous au nombre total de sinistres, S égale X plus Y. Les marges donnent les lois de X et de Y.",
+           "Nous avons trouvé une covariance de zéro virgule zéro deux. Calculons les variances. E de X au carré vaut un fois zéro virgule trois plus quatre fois zéro virgule deux, un virgule un, donc V de X vaut un virgule un moins zéro virgule sept au carré, zéro virgule soixante et un. Pour Y, zéro virgule quatre moins zéro virgule seize, zéro virgule vingt-quatre.",
+           "Construisons la loi de S. On colorie ensemble les cases de même somme. S vaut zéro dans une seule case, zéro virgule trois. S vaut un dans deux cases, zéro virgule deux plus zéro virgule deux, zéro virgule quatre. Puis S égale deux avec zéro virgule deux, et S égale trois avec zéro virgule un. L'espérance de S est bien zéro virgule sept plus zéro virgule quatre, un virgule un."]
+      en: ["Worked example. Let us take Marvette's table again, and look at the total number of claims, S equals X plus Y. The margins give the distributions of X and Y.",
+           "We found a covariance of zero point zero two. Let us compute the variances. E of X squared is one times zero point three plus four times zero point two, one point one, so V of X is one point one minus zero point seven squared, zero point six one. For Y, zero point four minus zero point one six, zero point two four.",
+           "Let us build the distribution of S. We colour together the cells with the same sum. S equals zero in a single cell, zero point three. S equals one in two cells, zero point two plus zero point two, zero point four. Then S equals two with zero point two, and S equals three with zero point one. The mean of S is indeed zero point seven plus zero point four, one point one."]
+
+  - type: calcul
+    titre: {fr: "EXEMPLE 3.2", en: "EXAMPLE 3.2"}
+    sous_titre: {fr: "deux calculs, un seul résultat", en: "two calculations, one result"}
+    taille: 50
+    lignes:
+      - {tex: {fr: 'V(X+Y)=0{,}61+0{,}24+2\times 0{,}02=0{,}89', en: 'V(X+Y)=0.61+0.24+2\times 0.02=0.89'}, a: [0, 0.5]}
+      - {tex: {fr: 'E(S^2)=1\times 0{,}4+4\times 0{,}2+9\times 0{,}1=2{,}1', en: 'E(S^2)=1\times 0.4+4\times 0.2+9\times 0.1=2.1'}, a: [1, 0.4]}
+    resultat: {tex: {fr: 'V(S)=2{,}1-1{,}1^2=2{,}1-1{,}21=0{,}89', en: 'V(S)=2.1-1.1^2=2.1-1.21=0.89'}, a: [2, 0.2]}
+    voix:
+      fr: ["Par le théorème, la variance de X plus Y vaut zéro virgule soixante et un plus zéro virgule vingt-quatre, plus deux fois zéro virgule zéro deux, soit zéro virgule quatre-vingt-neuf.",
+           "Vérifions avec la loi de S. L'espérance de S au carré vaut un fois zéro virgule quatre, plus quatre fois zéro virgule deux, plus neuf fois zéro virgule un, soit zéro virgule quatre plus zéro virgule huit plus zéro virgule neuf, deux virgule un.",
+           "Par Kœnig-Huygens, la variance de S vaut deux virgule un moins un virgule un au carré, deux virgule un moins un virgule vingt et un, zéro virgule quatre-vingt-neuf. Les deux calculs concordent. Sans la covariance, on aurait trouvé zéro virgule quatre-vingt-cinq, une erreur."]
+      en: ["By the theorem, the variance of X plus Y is zero point six one plus zero point two four, plus two times zero point zero two, that is zero point eight nine.",
+           "Let us check with the distribution of S. The mean of S squared is one times zero point four, plus four times zero point two, plus nine times zero point one, that is zero point four plus zero point eight plus zero point nine, two point one.",
+           "By the shortcut formula, the variance of S is two point one minus one point one squared, two point one minus one point two one, zero point eight nine. The two calculations agree. Without the covariance, we would have found zero point eight five, a mistake."]
+
+  - type: definition
+    style: tableau
+    perso_parle: false
+    titre: {fr: "GÉNÉRALISATION", en: "GENERALIZATION"}
+    sous_titre: {fr: "combinaison aX + bY et n variables", en: "combination aX + bY and n variables"}
+    hypotheses:
+      fr: "Pour tous réels a et b, le même développement du carré donne la première formule.\nPour n variables indépendantes de même loi, de variance sigma², la variance de la somme vaut n sigma²."
+      en: "For all real numbers a and b, the same expansion of the square gives the first formula.\nFor n independent variables with the same distribution and variance sigma², the variance of the sum is n sigma²."
+    formule: 'V(aX+bY)=a^2V(X)+b^2V(Y)+2ab\,\mathrm{Cov}(X,Y)\qquad V(X_1+\cdots+X_n)=n\,\sigma^2'
+    lecture: {fr: "Écart-type de la somme : sigma racine de n, pas n sigma", en: "Standard deviation of the sum: sigma root n, not n sigma"}
+    voix:
+      fr: ["Généralisation. Pour tous réels a et b, le même développement donne la variance de a X plus b Y, égale à a carré V de X, plus b carré V de Y, plus deux a b fois la covariance. Les coefficients sortent au carré, comme dans la vidéo sept.",
+           "Pour n variables indépendantes de même loi, de variance sigma au carré, les covariances sont nulles, et la variance de la somme vaut n sigma au carré. L'écart-type vaut donc sigma racine de n, et non n sigma. C'est la mutualisation, le cœur de l'assurance. Le risque total grandit moins vite que le nombre de contrats."]
+      en: ["Generalization. For all real numbers a and b, the same expansion gives the variance of a X plus b Y, equal to a squared V of X, plus b squared V of Y, plus two a b times the covariance. The coefficients come out squared, as in video seven.",
+           "For n independent variables with the same distribution and variance sigma squared, the covariances are zero, and the variance of the sum is n sigma squared. So the standard deviation is sigma root n, not n sigma. This is risk pooling, the heart of insurance. The total risk grows more slowly than the number of policies."]
+
+  - type: erreur
+    titre: {fr: "ERREUR FRÉQUENTE", en: "COMMON MISTAKE"}
+    bulle: {fr: "V(X - Y) = V(X) - V(Y) ?", en: "V(X - Y) = V(X) - V(Y)?"}
+    faux: 'V(X-Y)=V(X)-V(Y)=9-4=5'
+    explication: {fr: '\text{b = -1 : le coefficient sort au carré, (-1)² = 1}', en: '\text{b = -1: the coefficient comes out squared, (-1)² = 1}'}
+    cartouche: {fr: "X et Y indépendantes, V(X) = 9, V(Y) = 4 : une différence varie autant qu'une somme.", en: "X and Y independent, V(X) = 9, V(Y) = 4: a difference varies as much as a sum."}
+    correction: 'V(X-Y)=V(X)+(-1)^2V(Y)=9+4=13'
+    voix:
+      fr: ["Erreur fréquente, soustraire les variances. X et Y sont indépendantes, de variances neuf et quatre. Certains écrivent que la variance de X moins Y vaut neuf moins quatre, cinq.",
+           "C'est faux. X moins Y, c'est X plus moins un fois Y, et le coefficient moins un sort au carré, ce qui donne un. La variance vaut neuf plus quatre, treize. Une différence de deux variables indépendantes varie autant que leur somme. Une variance n'est jamais négative, et on ne la soustrait jamais."]
+      en: ["A common mistake is subtracting the variances. X and Y are independent, with variances nine and four. Some write that the variance of X minus Y equals nine minus four, five.",
+           "It is wrong. X minus Y is X plus minus one times Y, and the coefficient minus one comes out squared, which gives one. The variance is nine plus four, thirteen. A difference of two independent variables varies as much as their sum. A variance is never negative, and we never subtract variances."]
+
+  - type: exercice
+    sous_titre: {fr: "exercice 3.1 · application", en: "exercise 3.1 · direct application"}
+    pause: 8
+    enonce:
+      fr: "100 contrats indépendants, coût de chacun : moyenne 500 €, écart-type 300 €.\nCoût total S : E(S) ? V(S) ? Écart-type de S ?"
+      en: "100 independent policies, cost of each: mean 500, standard deviation 300.\nTotal cost S: E(S)? V(S)? Standard deviation of S?"
+    taille: 52
+    lignes:
+      - {tex: {fr: 'E(S)=100\times 500=50\,000\qquad V(S)=100\times 300^2=9\,000\,000', en: 'E(S)=100\times 500=50{,}000\qquad V(S)=100\times 300^2=9{,}000{,}000'}, a: [1, 0.5]}
+    resultat: {tex: {fr: '\sigma(S)=300\sqrt{100}=3\,000\quad(\text{et non }30\,000)', en: '\sigma(S)=300\sqrt{100}=3{,}000\quad(\text{not }30{,}000)'}}
+    voix:
+      fr: ["À toi ! Chez Actu-Basics Assurance, entreprise fictive, un portefeuille compte cent contrats indépendants. Le coût de chacun a pour moyenne cinq cents euros et pour écart-type trois cents euros. Calcule l'espérance, la variance et l'écart-type du coût total. Mets la vidéo sur pause.",
+           "L'espérance du total vaut cent fois cinq cents, cinquante mille euros. Par indépendance, la variance vaut cent fois trois cents au carré, cent fois quatre-vingt-dix mille, soit neuf millions.",
+           "L'écart-type vaut la racine de neuf millions, trois mille euros, soit trois cents fois racine de cent. Ce n'est pas cent fois trois cents, trente mille. Le risque relatif passe de soixante pour cent pour un contrat à six pour cent pour le portefeuille."]
+      en: ["Your turn! At Actu-Basics Insurance, a fictional company, a portfolio holds one hundred independent policies. The cost of each has mean five hundred and standard deviation three hundred. Compute the mean, the variance and the standard deviation of the total cost. Pause the video.",
+           "The mean of the total is one hundred times five hundred, fifty thousand. By independence, the variance is one hundred times three hundred squared, one hundred times ninety thousand, that is nine million.",
+           "The standard deviation is the square root of nine million, three thousand, that is three hundred times the square root of one hundred. It is not one hundred times three hundred, thirty thousand. The relative risk drops from sixty percent for one policy to six percent for the portfolio."]
+
+  - type: exercice
+    sous_titre: {fr: "exercice 3.2 · type examen", en: "exercise 3.2 · exam style"}
+    pause: 8
+    enonce:
+      fr: "V(X) = 4, V(Y) = 9, Cov(X, Y) = -2.\n(a) V(X + Y) ? (b) V(2X - Y) ? (c) rho(X, Y) ?"
+      en: "V(X) = 4, V(Y) = 9, Cov(X, Y) = -2.\n(a) V(X + Y)? (b) V(2X - Y)? (c) rho(X, Y)?"
+    taille: 52
+    lignes:
+      - {tex: '(a)\ 4+9+2(-2)=9\qquad (b)\ 4\times 4+9+2\times 2\times(-1)\times(-2)=33', a: [1, 0.5]}
+    resultat: {tex: {fr: '(c)\ \rho=\dfrac{-2}{2\times 3}=-\dfrac{1}{3}\approx -0{,}333', en: '(c)\ \rho=\dfrac{-2}{2\times 3}=-\dfrac{1}{3}\approx -0.333'}}
+    voix:
+      fr: ["Exercice de type examen. La variance de X vaut quatre, celle de Y vaut neuf, et leur covariance vaut moins deux. Calcule la variance de X plus Y, celle de deux X moins Y, et le coefficient de corrélation. Mets la vidéo sur pause.",
+           "Pour la question a, quatre plus neuf plus deux fois moins deux, soit neuf. La covariance négative réduit le risque total. Pour la question b, a vaut deux et b moins un. Deux au carré fois quatre, seize, plus moins un au carré fois neuf, neuf, plus deux fois deux fois moins un fois moins deux, huit. Au total, trente-trois.",
+           "Pour la question c, les écarts-types valent deux et trois. Rho vaut moins deux sur six, moins un tiers, environ moins zéro virgule trois cent trente-trois."]
+      en: ["Exam-style exercise. The variance of X is four, the variance of Y is nine, and their covariance is minus two. Compute the variance of X plus Y, the variance of two X minus Y, and the correlation coefficient. Pause the video.",
+           "For question a, four plus nine plus two times minus two, that is nine. The negative covariance reduces the total risk. For question b, a equals two and b minus one. Two squared times four, sixteen, plus minus one squared times nine, nine, plus two times two times minus one times minus two, eight. In total, thirty-three.",
+           "For question c, the standard deviations are two and three. Rho equals minus two over six, minus one third, about minus zero point three three three."]
+
+  # ------------------------------------------------------------------ synthèse (question d'ouverture)
+  - type: exercice
+    sous_titre: {fr: "synthèse · type examen", en: "review · exam style"}
+    pause: 8
+    enonce:
+      fr: "Pour Y = 0, 1, 2 : ligne X = 0 : 0,4 ; 0,2 ; 0,1 et ligne X = 1 : 0,1 ; 0,1 ; 0,1.\n(a) E et V de X et de Y ? (b) Cov(X, Y) ? (c) V(X + Y) ?"
+      en: "For Y = 0, 1, 2: row X = 0: 0.4; 0.2; 0.1 and row X = 1: 0.1; 0.1; 0.1.\n(a) E and V of X and Y? (b) Cov(X, Y)? (c) V(X + Y)?"
+    taille: 48
+    lignes:
+      - {tex: {fr: '(a)\ E(X)=0{,}3\quad V(X)=0{,}21\quad E(Y)=0{,}7\quad V(Y)=1{,}1-0{,}49=0{,}61', en: '(a)\ E(X)=0.3\quad V(X)=0.21\quad E(Y)=0.7\quad V(Y)=1.1-0.49=0.61'}, a: [1, 0.5]}
+      - {tex: {fr: '(b)\ E(XY)=0{,}1+2\times 0{,}1=0{,}3\qquad \mathrm{Cov}=0{,}3-0{,}3\times 0{,}7=0{,}09', en: '(b)\ E(XY)=0.1+2\times 0.1=0.3\qquad \mathrm{Cov}=0.3-0.3\times 0.7=0.09'}, a: [2, 0.2]}
+    resultat: {tex: {fr: '(c)\ V(X+Y)=0{,}21+0{,}61+2\times 0{,}09=1', en: '(c)\ V(X+Y)=0.21+0.61+2\times 0.09=1'}, a: [2, 0.7]}
+    voix:
+      fr: ["Exercice de synthèse, c'est la question du début. X, le nombre de sinistres habitation, vaut zéro ou un, et Y, le nombre de sinistres auto, vaut zéro, un ou deux. Pour X égale zéro, les probabilités sont zéro virgule quatre, zéro virgule deux et zéro virgule un. Pour X égale un, zéro virgule un, trois fois. Calcule les espérances et les variances, la covariance, puis la variance de X plus Y. Mets la vidéo sur pause.",
+           "Les marges donnent pour X, zéro virgule sept et zéro virgule trois, et pour Y, zéro virgule cinq, zéro virgule trois et zéro virgule deux. L'espérance de X vaut zéro virgule trois, et sa variance zéro virgule trois moins zéro virgule zéro neuf, zéro virgule vingt et un. L'espérance de Y vaut zéro virgule trois plus deux fois zéro virgule deux, zéro virgule sept. E de Y au carré vaut zéro virgule trois plus quatre fois zéro virgule deux, un virgule un, donc V de Y vaut un virgule un moins zéro virgule quarante-neuf, zéro virgule soixante et un.",
+           "E de X Y ne garde que la ligne X égale un, un fois zéro virgule un plus deux fois zéro virgule un, zéro virgule trois. La covariance vaut zéro virgule trois moins zéro virgule trois fois zéro virgule sept, zéro virgule zéro neuf. Enfin, la variance de X plus Y vaut zéro virgule vingt et un plus zéro virgule soixante et un plus deux fois zéro virgule zéro neuf, soit exactement un. John a sa réponse, le lien positif augmente le risque total."]
+      en: ["Review exercise, this is the question from the start. X, the number of home claims, is zero or one, and Y, the number of car claims, is zero, one or two. For X equals zero, the probabilities are zero point four, zero point two and zero point one. For X equals one, zero point one, three times. Compute the means and the variances, the covariance, then the variance of X plus Y. Pause the video.",
+           "The margins give for X, zero point seven and zero point three, and for Y, zero point five, zero point three and zero point two. The mean of X is zero point three, and its variance zero point three minus zero point zero nine, zero point two one. The mean of Y is zero point three plus two times zero point two, zero point seven. E of Y squared is zero point three plus four times zero point two, one point one, so V of Y is one point one minus zero point four nine, zero point six one.",
+           "E of X Y keeps only the row X equals one, one times zero point one plus two times zero point one, zero point three. The covariance is zero point three minus zero point three times zero point seven, zero point zero nine. Finally, the variance of X plus Y is zero point two one plus zero point six one plus two times zero point zero nine, exactly one. John has his answer, the positive link increases the total risk."]
+
+  # ------------------------------------------------------------------ clôture
+  - type: scene
+    titre: {fr: "RÉSUMÉ", en: "SUMMARY"}
+    x_liste: 640
+    liste:
+      - {texte: {fr: "Marges : sommer lignes et colonnes", en: "Margins: sum rows and columns"}, a: [0, 0.3]}
+      - {texte: {fr: "Indépendantes : case = produit des marges", en: "Independent: cell = product of margins"}, a: [0, 0.8]}
+      - {texte: {fr: "Cov = E(XY) - E(X) E(Y)", en: "Cov = E(XY) - E(X) E(Y)"}, a: [1, 0.2]}
+      - {texte: {fr: "V(X + Y) = V(X) + V(Y) + 2 Cov", en: "V(X + Y) = V(X) + V(Y) + 2 Cov"}, a: [2, 0.1]}
+    persos: [{nom: marvette-joie, x: 330, hauteur: 540}]
+    voix:
+      fr: ["Résumons. La loi d'un couple se lit dans un tableau. Les lois marginales s'obtiennent en sommant les lignes et les colonnes. X et Y sont indépendantes si chaque case est le produit de ses marges.",
+           "La covariance vaut E de X Y moins E de X fois E de Y. L'indépendance l'annule, mais une covariance nulle ne prouve pas l'indépendance. Le coefficient de corrélation, entre moins un et un, mesure le lien linéaire.",
+           "L'espérance d'une somme est toujours la somme des espérances. La variance d'une somme ajoute deux fois la covariance, et pour des variables indépendantes, les variances s'additionnent."]
+      en: ["Let us sum up. The joint distribution is read in a table. The marginal distributions are found by summing rows and columns. X and Y are independent if each cell is the product of its margins.",
+           "The covariance is E of X Y minus E of X times E of Y. Independence makes it zero, but a zero covariance does not prove independence. The correlation coefficient, between minus one and one, measures the linear link.",
+           "The mean of a sum is always the sum of the means. The variance of a sum adds twice the covariance, and for independent variables, the variances add up."]
+
+  - type: retenir
+    bruitages: [{nom: jingle, a: [2, 1.0, 0.4], volume: 2.5}]
+    pause_fin: 3.0
+    formule: 'V(X+Y)=V(X)+V(Y)+2\,\mathrm{Cov}(X,Y)'
+    phrase:
+      fr: "Les espérances s'additionnent toujours. Les variances, seulement sans covariance."
+      en: "Means always add up. Variances only add up without covariance."
+    bulle: {fr: "Ta réponse en commentaire !", en: "Your answer in the comments!"}
+    suite: {fr: "Vidéo 12 : Loi des grands nombres et théorème central limite", en: "Video 12: The law of large numbers and the central limit theorem"}
+    voix:
+      fr: ["À retenir, les espérances s'additionnent toujours, et la variance d'une somme vaut la somme des variances plus deux fois la covariance.",
+           "Et toi, voici ta question. Dans l'exercice de synthèse, que vaut le coefficient de corrélation entre les sinistres habitation et auto ? Dis-le en commentaire ! Si cet épisode t'a aidé, clique sur j'aime, partage la vidéo et abonne-toi pour suivre le parcours probabilités.",
+           "Merci d'avoir suivi cet épisode, et bravo d'être allé jusqu'au bout ! Dans la prochaine vidéo, on additionnera un très grand nombre de variables, avec la loi des grands nombres et le théorème central limite. Merci de m'avoir suivi, et à très bientôt !"]
+      en: ["Key takeaway, means always add up, and the variance of a sum equals the sum of the variances plus twice the covariance.",
+           "Now here is your question. In the review exercise, what is the correlation coefficient between home and car claims? Tell us in the comments! If this episode helped you, like the video, share it and subscribe to follow the probability path.",
+           "Thanks for watching this episode, and well done for making it to the end! In the next video, we will add up a very large number of variables, with the law of large numbers and the central limit theorem. Thank you for watching, and see you very soon!"]
+
+verifier:
+  - {expression: "0.3 + 0.2", attendu: 0.5, tolerance: 0.0000001, libelle: "Ex. 1.1 : P(X = 0)"}
+  - {expression: "0.3 + 0.2 + 0.1", attendu: 0.6, tolerance: 0.0000001, libelle: "Ex. 1.1 : P(Y = 0)"}
+  - {expression: "0.5 * 0.6", attendu: 0.3, tolerance: 0.0000001, libelle: "Ex. 1.1 : case (0,0)"}
+  - {expression: "0.5 * 0.4", attendu: 0.2, tolerance: 0.0000001, libelle: "Ex. 1.1 : case (0,1)"}
+  - {expression: "0.3 * 0.6", attendu: 0.18, tolerance: 0.0000001, libelle: "Ex. 1.1 : case (1,0)"}
+  - {expression: "0.4 * 0.3 + 0.4 * 0.7 + 0.6 * 0.3 + 0.6 * 0.7", attendu: 1, tolerance: 0.0000001, libelle: "Exercice 1.1 : somme"}
+  - {expression: "0.6 * 0.7", attendu: 0.42, tolerance: 0.0000001, libelle: "Exercice 1.1 : p(0,0)"}
+  - {expression: "1 * 0.3 + 2 * 0.2", attendu: 0.7, tolerance: 0.0000001, libelle: "Ex. 2.1 : E(X)"}
+  - {expression: "1 * 1 * 0.1 + 2 * 1 * 0.1", attendu: 0.3, tolerance: 0.0000001, libelle: "Ex. 2.1 : E(XY)"}
+  - {expression: "0.3 - 0.7 * 0.4", attendu: 0.02, tolerance: 0.0000001, libelle: "Ex. 2.1 : Cov"}
+  - {expression: "-1 * 1 * 0.25 + 1 * 1 * 0.25", attendu: 0, tolerance: 0.0000001, libelle: "Contre-exemple : E(XY)"}
+  - {expression: "0.25 * 0.5", attendu: 0.125, tolerance: 0.0000001, libelle: "Contre-exemple : produit des marges"}
+  - {expression: "6 / (sqrt(9) * sqrt(16))", attendu: 0.5, tolerance: 0.0000001, libelle: "Exercice 2.1 (QCM)"}
+  - {expression: "6 / 144", attendu: 0.042, tolerance: 0.0005, libelle: "Exercice 2.1 : piège"}
+  - {expression: "1 * 0.3 + 4 * 0.2 - 0.7**2", attendu: 0.61, tolerance: 0.0000001, libelle: "Ex. 3.1 : V(X)"}
+  - {expression: "0.4 - 0.4**2", attendu: 0.24, tolerance: 0.0000001, libelle: "Ex. 3.1 : V(Y)"}
+  - {expression: "0.61 + 0.24 + 2 * 0.02", attendu: 0.89, tolerance: 0.0000001, libelle: "Ex. 3.2 : V(X + Y)"}
+  - {expression: "1 * 0.4 + 4 * 0.2 + 9 * 0.1", attendu: 2.1, tolerance: 0.0000001, libelle: "Ex. 3.2 : E(S²)"}
+  - {expression: "2.1 - 1.1**2", attendu: 0.89, tolerance: 0.0000001, libelle: "Ex. 3.2 : V(S)"}
+  - {expression: "0.61 + 0.24", attendu: 0.85, tolerance: 0.0000001, libelle: "Ex. 3.2 : sans covariance"}
+  - {expression: "9 + 4", attendu: 13, tolerance: 0.0000001, libelle: "Erreur : V(X - Y)"}
+  - {expression: "100 * 500", attendu: 50000, tolerance: 0.0000001, libelle: "Exercice 3.1 : E(S)"}
+  - {expression: "100 * 300**2", attendu: 9000000, tolerance: 0.0000001, libelle: "Exercice 3.1 : V(S)"}
+  - {expression: "sqrt(9000000)", attendu: 3000, tolerance: 0.0000001, libelle: "Exercice 3.1 : écart-type"}
+  - {expression: "3000 / 50000", attendu: 0.06, tolerance: 0.0000001, libelle: "Exercice 3.1 : risque relatif du portefeuille"}
+  - {expression: "4 + 9 + 2 * (-2)", attendu: 9, tolerance: 0.0000001, libelle: "Exercice 3.2 a"}
+  - {expression: "4 * 4 + 9 + 2 * 2 * (-1) * (-2)", attendu: 33, tolerance: 0.0000001, libelle: "Exercice 3.2 b"}
+  - {expression: "-2 / (2 * 3)", attendu: -0.333, tolerance: 0.0005, libelle: "Exercice 3.2 c"}
+  - {expression: "0.3 - 0.3**2", attendu: 0.21, tolerance: 0.0000001, libelle: "Synthèse : V(X)"}
+  - {expression: "1 * 0.3 + 2 * 0.2", attendu: 0.7, tolerance: 0.0000001, libelle: "Synthèse : E(Y)"}
+  - {expression: "1 * 0.3 + 4 * 0.2 - 0.7**2", attendu: 0.61, tolerance: 0.0000001, libelle: "Synthèse : V(Y)"}
+  - {expression: "0.3 - 0.3 * 0.7", attendu: 0.09, tolerance: 0.0000001, libelle: "Synthèse : Cov"}
+  - {expression: "0.21 + 0.61 + 2 * 0.09", attendu: 1, tolerance: 0.0000001, libelle: "Synthèse : V(X + Y)"}
+  - {expression: "0.09 / sqrt(0.21 * 0.61)", attendu: 0.251, tolerance: 0.0005, libelle: "Question au public : corrélation"}
