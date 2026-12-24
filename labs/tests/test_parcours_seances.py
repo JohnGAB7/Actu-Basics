@@ -273,6 +273,137 @@ def test_stat_06_s01_fiche_chiffres():
     assert round(quantile(0.5, 1000, 2000, 0.45, 0.30), 2) == 1166.67 and isclose(quantile(0.9, 2000, 5000, 0.75, 0.20), 4250)
     assert [round(b - a, 2) for a, b in zip([0] + cum[:-1], cum)] == [0.45, 0.30, 0.20, 0.05]
 
+def test_proba_01_s01_positionnement():
+    with lab("probabilites"):
+        q = c.charger_seance("proba-01/s01")["etapes"][0]["questions"]
+    assert q[0]["options"][q[0]["reponse"]] == f"{1 - 0.55 - 0.30 - 0.04:.2f}".replace(".", ",")
+    assert q[1]["options"][q[1]["reponse"]] == "1/6" and Fraction(6, 36) == Fraction(1, 6)
+    assert q[2]["options"][q[2]["reponse"]] == str(len({2, 4, 6} | {5, 6}))
+
+
+def test_proba_01_s01_fiche_chiffres():
+    """Les chiffres de la fiche P01, recalculés."""
+    des = [(i, j) for i in range(1, 7) for j in range(1, 7)]
+    proba = lambda cond: Fraction(sum(1 for d in des if cond(d)), 36)
+    assert proba(lambda d: sum(d) == 7) == Fraction(1, 6) and proba(lambda d: sum(d) == 12) == Fraction(1, 36)
+    assert 1 - proba(lambda d: sum(d) == 2) == Fraction(35, 36)
+    assert proba(lambda d: sum(d) == 8) == Fraction(5, 36) and proba(lambda d: sum(d) <= 10) == Fraction(11, 12)
+    assert isclose((1 - 0.4) / 5, 0.12) and isclose(2 * 0.12 + 0.4, 0.64)
+    assert isclose(1 - 0.7 - 0.2 - 0.02, 0.08)
+    c_ = 1 / sum(Fraction(1, 2) ** k for k in range(4))
+    assert c_ == Fraction(8, 15) and 1 - c_ == Fraction(7, 15)
+    assert c_ * Fraction(1, 2) + c_ * Fraction(1, 4) == Fraction(2, 5)
+    assert sorted({2, 4, 6} & {5, 6}) == [6] and sorted({2, 4, 6} | {5, 6}) == [2, 4, 5, 6]
+
+
+def test_proba_02_s01_positionnement():
+    with lab("probabilites"):
+        q = c.charger_seance("proba-02/s01")["etapes"][0]["questions"]
+    assert q[0]["options"][q[0]["reponse"]] == str(4 * 3 * 2 * 1)
+    assert q[1]["options"][q[1]["reponse"]] == str(720 // 6)
+    assert q[2]["options"][q[2]["reponse"]] == f"{36 / 120:g}".replace(".", ",")
+
+
+def test_proba_02_s01_fiche_chiffres():
+    """Les chiffres de la fiche P02, recalculés."""
+    from math import perm
+    assert 26 * 26 * 10 ** 3 == 676_000 and 26 * 26 * perm(10, 3) == 486_720
+    assert perm(8, 3) == 336 and comb(8, 3) == 56 and comb(8, 5) == 56
+    assert comb(10, 3) == 120 and comb(4, 2) * comb(6, 1) == 36
+    assert [comb(4, k) * comb(6, 3 - k) for k in range(4)] == [20, 60, 36, 4]
+    assert 4 * 5 * 3 == 60 and perm(6, 6) == 720 and perm(7, 2) == 42
+    assert comb(12, 4) == 495 and perm(12, 4) == 11_880
+    assert comb(52, 5) == 2_598_960 and comb(13, 5) == 1287 and round(1287 / 2_598_960, 6) == 0.000495
+    assert comb(20, 5) == 15_504 and comb(16, 5) == 4368 and comb(4, 2) * comb(16, 3) == 3360
+    assert round(4368 / 15_504, 4) == 0.2817 and round(1 - 4368 / 15_504, 4) == 0.7183 and round(3360 / 15_504, 4) == 0.2167
+    assert 36 ** 6 == 2_176_782_336 and perm(36, 6) == 1_402_410_240
+
+
+def test_proba_03_s01_positionnement():
+    with lab("probabilites"):
+        q = c.charger_seance("proba-03/s01")["etapes"][0]["questions"]
+    assert q[0]["options"][q[0]["reponse"]] == f"{0.60 + 0.45 - 0.30:.2f}".replace(".", ",")
+    assert q[1]["options"][q[1]["reponse"]] == f"{1 - 0.42:.2f}".replace(".", ",")
+    assert q[2]["options"][q[2]["reponse"]] == str(5 ** 3)
+
+
+def test_proba_03_s01_fiche_chiffres():
+    """Les chiffres de la fiche P03, recalculés."""
+    def tous_differents(n, jours=365):
+        p = Fraction(1)
+        for i in range(n):
+            p *= Fraction(jours - i, jours)
+        return p
+    assert 1 - Fraction(5 ** 3, 6 ** 3) == Fraction(91, 216) and 1 - Fraction(5 ** 4, 6 ** 4) == Fraction(671, 1296)
+    assert round(float(1 - Fraction(671, 1296)), 3) == 0.482
+    assert round(float(tous_differents(23)), 4) == 0.4927 and round(float(1 - tous_differents(23)), 4) == 0.5073
+    assert round(float(1 - tous_differents(22)), 3) == 0.476 and comb(23, 2) == 253
+    assert round(float(tous_differents(30)), 4) == 0.2937 and 365 - 29 == 336
+    assert 1 - tous_differents(3, 12) == Fraction(17, 72) == Fraction(408, 1728)
+    triple = [0.6, 0.45, 0.2, 0.3, 0.1, 0.08, 0.05]
+    a, b, c_, ab, ac, bc, abc = triple
+    assert isclose(a + b + c_ - ab - ac - bc + abc, 0.82) and isclose(a - ab - ac + abc, 0.25)
+    assert isclose(0.35 + 0.5 - 0.15, 0.7) and isclose(0.4 + 0.3 - 0.55, 0.15)
+    union = 0.28 + 0.07 + 0.05 - 0.06 - 0.04 - 0.02 + 0.01
+    assert isclose(union, 0.29) and isclose(0.28 - 0.06 - 0.04 + 0.01, 0.19)
+    assert isclose(0.07 - 0.06 - 0.02 + 0.01, 0, abs_tol=1e-12) and isclose(0.05 - 0.04 - 0.02 + 0.01, 0, abs_tol=1e-12)
+
+
+def test_proba_04_s01_positionnement():
+    with lab("probabilites"):
+        q = c.charger_seance("proba-04/s01")["etapes"][0]["questions"]
+    assert q[0]["options"][q[0]["reponse"]] == f"{0.03 / 0.2:.2f}".replace(".", ",")
+    assert Fraction(4, 52) * Fraction(3, 51) == Fraction(12, 2652) == Fraction(1, 221)
+    assert q[1]["options"][q[1]["reponse"]].startswith("12/2652")
+    assert q[2]["options"][q[2]["reponse"]] == f"{0.5 + 0.4 - 0.2:.1f}".replace(".", ",")
+
+
+def test_proba_04_s01_fiche_chiffres():
+    """Les chiffres de la fiche P04, recalculés."""
+    F = Fraction
+    assert F(13, 52) * F(12, 51) * F(11, 50) == F(11, 850) == F(1716, 132600)
+    assert F(comb(4, 2), comb(52, 2)) == F(1, 221) and comb(52, 2) == 1326
+    assert isclose(60 / 800, 0.075) and isclose(0.2 * 0.15 + 0.8 * 0.075, 0.09)
+    assert F(16, 20) * F(15, 19) == F(12, 19) == F(comb(16, 2), comb(20, 2))
+    assert 2 * F(4, 20) * F(16, 19) == F(32, 95) and round(32 / 95, 3) == 0.337
+    assert isclose(0.9 * 0.8 * 0.95, 0.684) and round(1 - 0.95 ** 10, 4) == 0.4013 and round(0.95 ** 10, 4) == 0.5987
+    assert isclose(0.1 / 0.25, 0.4) and isclose(0.1 / 0.5, 0.2) and isclose(0.4 * 0.5, 0.2)
+    assert 48 * 47 * 46 == 103_776 and 52 * 51 * 50 == 132_600 and round(103_776 / 132_600, 4) == 0.7826
+    assert isclose(18 / 120, 0.15) and isclose(19 / 380, 0.05) and isclose(37 / 500, 0.074)
+    assert isclose(0.9 ** 3, 0.729) and isclose(3 * 0.1 * 0.9 * 0.9, 0.243) and isclose(0.05 / 0.1 ** 3, 50)
+    assert 16 * 15 * 14 == 3360 and 20 * 19 * 18 == 6840 and round(3360 / 6840, 3) == 0.491 and isclose(0.8 ** 3, 0.512)
+
+
+def test_proba_05_s01_positionnement():
+    with lab("probabilites"):
+        q = c.charger_seance("proba-05/s01")["etapes"][0]["questions"]
+    assert q[0]["options"][q[0]["reponse"]] == f"{0.4 * 0.5 + 0.6 * 0.2:.2f}".replace(".", ",")
+    assert q[1]["options"][q[1]["reponse"]] == f"environ {0.05 / 0.105:.3f}".replace(".", ",")
+    assert Fraction(50, 105) == Fraction(10, 21) and q[2]["reponse"] == 0
+
+
+def test_proba_05_s01_fiche_chiffres():
+    """Les chiffres de la fiche P05, recalculés."""
+    def bayes(priors, vraisemblances):
+        chemins = [p * v for p, v in zip(priors, vraisemblances)]
+        return sum(chemins), [x / sum(chemins) for x in chemins]
+    p_s, post = bayes([0.5, 0.3, 0.2], [0.05, 0.10, 0.25])
+    assert isclose(p_s, 0.105) and [round(x, 3) for x in post] == [0.238, 0.286, 0.476]
+    p_plus, (malade, _) = bayes([0.01, 0.99], [0.9, 0.05])
+    assert isclose(p_plus, 0.0585) and round(malade, 3) == 0.154 and isclose(malade, 90 / 585)
+    assert round(malade, 4) == 0.1538 and round(bayes([malade, 1 - malade], [0.9, 0.05])[1][0], 3) == 0.766
+    assert round(0.01 * 0.81 / (0.01 * 0.81 + 0.99 * 0.0025), 3) == 0.766
+    assert isclose(bayes([0.4, 0.6], [0.5, 0.2])[0], 0.32) and isclose(bayes([0.4, 0.6], [0.5, 0.2])[1][0], 0.625)
+    p_r, (u1, _) = bayes([0.5, 0.5], [3 / 5, 1 / 4])
+    assert isclose(p_r, 0.425) and isclose(u1, 12 / 17)
+    assert 200 * 0.95 == 190 and isclose(9800 * 0.04, 392) and round(190 / 582, 3) == 0.326
+    assert round(bayes([190 / 582, 392 / 582], [0.95, 0.04])[1][0], 2) == 0.92
+    p_s1, (_, mauvais) = bayes([0.7, 0.3], [0.1, 0.3])
+    assert isclose(p_s1, 0.16) and isclose(mauvais, 0.5625) and isclose((1 - mauvais) * 0.1 + mauvais * 0.3, 0.2125)
+    p_acc, post4 = bayes([0.1, 0.3, 0.4, 0.2], [0.08, 0.04, 0.02, 0.05])
+    assert isclose(p_acc, 0.038) and [round(x, 3) for x in post4] == [0.211, 0.316, 0.211, 0.263]
+
+
 # --- Chiffres recalculés ---------------------------------------------------------------------------------------
 
 def test_stat_01_s01_calcul():

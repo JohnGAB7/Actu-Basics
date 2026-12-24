@@ -1,7 +1,251 @@
 # English texts for session P04.01. Numbers, answers and tests live in contenus/probabilites/proba-04/s01.yaml.
 titre: "Conditional probability, the multiplication rule and independence"
 
+fiche:
+  vue_ensemble:
+    question: "How does new information (the driver is young, the first card is an ace) change a probability, and when does it not change it?"
+    pourquoi: "Insurance pricing is a chain of conditional probabilities: the probability of a claim given age, area, vehicle. Confusing \"claim given young\" with \"young given claim\" leads to absurd premiums; wrongly assuming independence between risks (neighbouring houses facing one storm) underestimates extreme losses. These ideas are at the heart of SOA Exam P and prepare Bayes' formula (session P05)."
+    objectifs:
+      - "Compute a conditional probability $P(A \\mid B)$ from the definition or in a contingency table."
+      - "Apply the multiplication rule, including to successive draws without replacement."
+      - "Tell $P(A \\mid B)$ apart from $P(B \\mid A)$."
+      - "Test whether two events are independent, and tell independent from mutually exclusive."
+      - "Use the independence of repeated trials to compute \"at least one\"."
+    prerequis:
+      - "Session P01: events, complement, intersection."
+      - "Session P03: addition rule, complement rule."
+      - "No programming knowledge: the coding exercise starts with a user guide."
+    carte:
+      - "We know $B$ happened: the sample space shrinks to $B$."
+      - "Successive \"and\": multiply the conditionals."
+      - "$P(A \\mid B)$ is not $P(B \\mid A)$."
+      - "Independent: knowing $B$ changes nothing about $A$."
+      - "Independent trials: \"none\" is a product."
+  cours_complet:
+    sections:
+      - titre: "1. Conditional probability"
+        contenu: "Definition. For an event $B$ with $P(B) > 0$, the probability of $A$ given $B$ is $P(A \\mid B) = \\frac{P(A \\cap B)}{P(B)}$. Meaning: we know $B$ has happened; outcomes outside $B$ become impossible, the sample space shrinks to $B$, and we measure the share of $B$ that is also in $A$. Dividing by $P(B)$ brings the total back to 1: $P(B \\mid B) = 1$. With equally likely outcomes, $P(A \\mid B) = \\frac{\\operatorname{card}(A \\cap B)}{\\operatorname{card}(B)}$; in a contingency table of counts, read the intersection cell and divide by the total of the row (or column) of $B$. In plain words: \"given $B$\" means \"among the $B$\"."
+        formules:
+          - explication: "\"By hand\" step: among the 200 young drivers, 30 had a claim, so $P(S \\mid J) = \\frac{30}{200} = 0.15$, or $\\frac{0.03}{0.2}$."
+      - titre: "2. The multiplication rule"
+        contenu: "Property. Multiplying the definition by $P(B)$: $P(A \\cap B) = P(B) \\times P(A \\mid B)$, and likewise $P(A \\cap B) = P(A) \\times P(B \\mid A)$. For three events, apply the rule twice: $P(A \\cap B \\cap C) = P(A) \\times P(B \\mid A) \\times P(C \\mid A \\cap B)$. Typical use: successive draws without replacement, where each draw is made among what is left. Two aces in two cards: $\\frac{4}{52} \\times \\frac{3}{51} = \\frac{12}{2,652} = \\frac{1}{221}$. This matches the counting of session P02: $\\binom{4}{2}/\\binom{52}{2} = 6/1,326 = 1/221$. In plain words: \"and then\" is computed by multiplying, each factor taking into account what has already happened."
+        formules:
+          - explication: "Three hearts without replacement: $\\frac{13}{52} \\times \\frac{12}{51} \\times \\frac{11}{50} = \\frac{1,716}{132,600} = \\frac{11}{850} \\approx 0.0129$."
+      - titre: "3. Do not flip the condition"
+        contenu: "$P(A \\mid B)$ and $P(B \\mid A)$ share the same numerator, $P(A \\cap B)$, but not the same denominator: one reads \"among the $B$\", the other \"among the $A$\". They are equal only if $P(A) = P(B)$. Example from the \"By hand\" step: among young drivers, 15% had a claim ($P(S \\mid J) = 0.15$); among drivers with a claim, one third are young ($P(J \\mid S) = 30/90 \\approx 0.33$). Both figures are right and answer two different questions. The link between them is Bayes' formula, the subject of session P05. In plain words: before any calculation, say out loud \"among whom?\"."
+        formules:
+          - formule: "P(B \\mid A) = \\frac{P(A \\cap B)}{P(A)} \\neq P(A \\mid B) \\quad \\text{in general}"
+            explication: "$P(J \\mid S) = \\frac{0.03}{0.09} \\approx 0.33$ whereas $P(S \\mid J) = \\frac{0.03}{0.2} = 0.15$."
+      - titre: "4. Independence of two events"
+        contenu: "Definition. $A$ and $B$ are independent if $P(A \\cap B) = P(A) \\times P(B)$. If $P(B) > 0$, this is equivalent to $P(A \\mid B) = P(A)$: divide the definition by $P(B)$. Meaning: knowing that $B$ happened does not change the chance of $A$. Property: if $A$ and $B$ are independent, so are $A$ and $\\bar{B}$. Proof: $A$ is the mutually exclusive union of $A \\cap B$ and $A \\cap \\bar{B}$, so $P(A \\cap \\bar{B}) = P(A) - P(A) \\times P(B) = P(A) \\times (1 - P(B)) = P(A) \\times P(\\bar{B})$. Trap: mutually exclusive is not independent. If $A \\cap B = \\varnothing$ with $P(A) > 0$ and $P(B) > 0$, then $P(A \\cap B) = 0 \\neq P(A) \\times P(B)$: knowing $B$ makes $A$ impossible, which is very strong information. In plain words: independent means \"no influence\", mutually exclusive means \"never together\"."
+        formules:
+          - formule: "A, B \\text{ independent} \\iff P(A \\cap B) = P(A) \\times P(B)"
+            explication: "\"By hand\" step: $P(S) \\times P(J) = 0.09 \\times 0.2 = 0.018 \\neq 0.03 = P(S \\cap J)$: claims and youth are not independent."
+      - titre: "5. Independent trials and \"at least one\""
+        contenu: "Definition. Events $A_1, \\dots, A_n$ are mutually independent if the probability of the intersection of any group of them is the product of their probabilities. This is the model of repeated trials with no influence on one another: die rolls, policies whose claims have no common cause. Consequence, with section 4 (complements stay independent): $P(\\text{none}) = (1 - p_1) \\times \\dots \\times (1 - p_n)$, so $P(\\text{at least one}) = 1 - (1 - p_1) \\times \\dots \\times (1 - p_n)$. If all the $p_i$ equal $p$: $1 - (1 - p)^n$. Limit: neighbouring houses facing the same storm are not independent; the product then underestimates the risk of simultaneous claims. In plain words: independence turns \"none\" into a simple product."
+        formules:
+          - formule: "P(\\text{at least one}) = 1 - (1 - p)^n \\quad \\text{(independent trials with the same probability)}"
+            explication: "10 independent policies, each with a claim probability of $0.05$: $1 - 0.95^{10} \\approx 1 - 0.5987 = 0.4013$."
+  methodes:
+    methodes:
+      - titre: "Compute a conditional probability in a contingency table"
+        quand_utiliser: "When the data are a two-way table of counts."
+        etapes:
+          - "Find the condition (\"given\", \"among\"): it is the denominator."
+          - "Read the count of the intersection."
+          - "Divide by the total of the row or column of the condition."
+        controles:
+          - "The conditional probabilities of one row add up to 1."
+        erreurs:
+          - "Dividing by the grand total instead of the total of the condition."
+      - titre: "Apply the multiplication rule to draws"
+        quand_utiliser: "Successive draws without replacement, dependent stages."
+        etapes:
+          - "Write the event as a sequence: first draw, then second…"
+          - "For each stage, compute the probability given the previous ones (what is left)."
+          - "Multiply."
+        controles:
+          - "Compare with a count (session P02) when possible."
+        erreurs:
+          - "Keeping the same denominator at each draw (that is drawing with replacement)."
+      - titre: "Test independence"
+        quand_utiliser: "When asking whether a factor influences a risk."
+        etapes:
+          - "Compute $P(A)$, $P(B)$ and $P(A \\cap B)$."
+          - "Compare $P(A \\cap B)$ with $P(A) \\times P(B)$, or $P(A \\mid B)$ with $P(A)$."
+          - "Equal: independent; otherwise, say in which direction $B$ shifts $A$."
+        controles:
+          - "Two mutually exclusive events with non-zero probabilities are never independent."
+        erreurs:
+          - "Concluding independence because the events \"have nothing to do with each other\" at first sight."
+  exemples_guides:
+    exemples:
+      - titre: "Example 1 · Young drivers and claims"
+        enonce: "With the table of the \"By hand\" step (1,000 clients of Actu-Basics Insurance, a fictitious company), compute $P(S \\mid \\bar{J})$, then compare it with $P(S \\mid J) = 0.15$."
+        raisonnement:
+          - "Among the 800 clients aged 25 and over, 60 had a claim."
+          - "$P(S \\mid \\bar{J}) = \\frac{60}{800} = 0.075$."
+          - "$P(S \\mid J) = 0.15$ is twice as large."
+        resultat: "$P(S \\mid \\bar{J}) = 0.075$, half the figure for young drivers."
+        interpretation: "This is the statistical case for a young-driver surcharge."
+        controles:
+          - "$0.2 \\times 0.15 + 0.8 \\times 0.075 = 0.03 + 0.06 = 0.09 = P(S)$."
+      - titre: "Example 2 · Two files without replacement"
+        enonce: "Out of 20 files, 4 contain an error. 2 are drawn without replacement. Probability that both are correct? Probability that exactly one has an error?"
+        raisonnement:
+          - "Both correct: $\\frac{16}{20} \\times \\frac{15}{19} = \\frac{240}{380} = \\frac{12}{19} \\approx 0.632$."
+          - "Error then correct: $\\frac{4}{20} \\times \\frac{16}{19} = \\frac{64}{380}$; correct then error: $\\frac{16}{20} \\times \\frac{4}{19} = \\frac{64}{380}$."
+          - "Exactly one: $\\frac{128}{380} = \\frac{32}{95} \\approx 0.337$."
+        resultat: "$12/19 \\approx 0.632$; $32/95 \\approx 0.337$."
+        interpretation: "\"Exactly one\" gathers two mutually exclusive orders: add the two paths."
+        controles:
+          - "Counting: $\\binom{16}{2}/\\binom{20}{2} = 120/190 = 12/19$."
+      - titre: "Example 3 · At least one claim on 3 independent policies"
+        enonce: "A client has 3 policies whose claims are assumed independent, with annual probabilities $0.1$; $0.2$ and $0.05$. Probability of at least one claim in the year?"
+        raisonnement:
+          - "No claim: $(1 - 0.1) \\times (1 - 0.2) \\times (1 - 0.05) = 0.9 \\times 0.8 \\times 0.95 = 0.684$."
+          - "At least one: $1 - 0.684 = 0.316$."
+        resultat: "$0.316$."
+        interpretation: "Adding would give $0.35$: years with several claims would be counted several times."
+        controles:
+          - "$0.316$ is larger than the largest of the three probabilities, $0.2$."
+  exercices_corriges:
+    exercices:
+      - titre: "Exercise 1 · Definition"
+        enonce: "$P(A) = 0.5$, $P(B) = 0.25$ and $P(A \\cap B) = 0.1$. Compute $P(A \\mid B)$ and $P(B \\mid A)$."
+        corrige:
+          - "$P(A \\mid B) = 0.1/0.25 = 0.4$."
+          - "$P(B \\mid A) = 0.1/0.5 = 0.2$."
+        feedback: "Same numerator, different denominators."
+      - titre: "Exercise 2 · Independent?"
+        enonce: "$P(A) = 0.4$, $P(B) = 0.5$ and $P(A \\cap B) = 0.2$. Are $A$ and $B$ independent? What is $P(A \\cup B)$?"
+        corrige:
+          - "$0.4 \\times 0.5 = 0.2 = P(A \\cap B)$: independent."
+          - "$P(A \\cup B) = 0.4 + 0.5 - 0.2 = 0.7$ (session P03)."
+        feedback: "Independence gives the intersection; the addition rule does the rest."
+      - titre: "Exercise 3 · Three cards"
+        enonce: "3 cards are drawn without replacement from a 52-card deck. Probability that none is an ace?"
+        corrige:
+          - "$\\frac{48}{52} \\times \\frac{47}{51} \\times \\frac{46}{50} = \\frac{103,776}{132,600} \\approx 0.7826$."
+        feedback: "Through the complement, at least one ace has a probability of about $0.2174$."
+      - titre: "Exercise 4 · A contingency table"
+        enonce: "Out of 500 home policies, 120 are in a flood zone; 18 of these and 19 of the others had a claim. Compute $P(\\text{claim} \\mid \\text{flood})$, $P(\\text{claim} \\mid \\text{no flood})$ and say whether the zone and the claim are independent."
+        corrige:
+          - "$P(\\text{claim} \\mid \\text{flood}) = 18/120 = 0.15$."
+          - "$P(\\text{claim} \\mid \\text{no flood}) = 19/380 = 0.05$."
+          - "$P(\\text{claim}) = 37/500 = 0.074$; the conditionals differ from $0.074$: not independent."
+        feedback: "The risk is three times higher in the flood zone."
+      - titre: "Exercise 5 · Exam style: reinsuring three buildings"
+        enonce: "Actu-Basics Insurance, a fictitious company, insures 3 buildings. Each has a probability $0.1$ of a claim in the year. a) Assuming independence, compute the probability of at least one claim and that of exactly one. b) In fact, the buildings are neighbours: $P(\\text{all three}) = 0.05$. Compare with the value under independence and comment."
+        corrige:
+          - "a) None: $0.9^3 = 0.729$, so at least one: $0.271$."
+          - "Exactly one: 3 choices of the building hit, each $0.1 \\times 0.9 \\times 0.9 = 0.081$, so $3 \\times 0.081 = 0.243$."
+          - "b) Under independence, $P(\\text{all three}) = 0.1^3 = 0.001$. The real value, $0.05$, is 50 times larger."
+          - "The independence assumption badly underestimates the risk of simultaneous claims: that is what catastrophe reinsurance is about."
+        feedback: "Independence is a modelling assumption to be justified, never a reflex."
+  applications_labs:
+    applications:
+      - titre: "Measure the effect of age on claims"
+        contexte: "Actu-Basics Insurance, a fictitious company, wants to know whether the driver's age influences the claim probability."
+        objectif: "Compute the conditional probabilities of the contingency table and test independence, by hand, in Excel, then in Python."
+        entrees:
+          - "Table: under 25, 30 claims out of 200; 25 and over, 60 out of 800."
+        hypotheses:
+          - "A client is drawn at random among the 1,000."
+        procedure:
+          - "By hand: redo the \"By hand\" step and example 1."
+          - "In Excel, counts in B2:C3; =B2/SUM(B2:C2) for $P(S \\mid J)$; =B2/SUM(B2:B3) for $P(J \\mid S)$."
+          - |
+            ```python
+            young = (30, 170)
+            others = (60, 740)
+            n = sum(young) + sum(others)
+            p_s = (young[0] + others[0]) / n
+            p_j = sum(young) / n
+            print(young[0] / sum(young), others[0] / sum(others), round(p_s * p_j, 3), young[0] / n)
+            ```
+        sorties:
+          - "$P(S \\mid J) = 0.15$; $P(S \\mid \\bar{J}) = 0.075$; $P(S) \\times P(J) = 0.018 \\neq 0.03$."
+        validation:
+          - "The three methods agree; $P(S)$ is recovered as a weighted average of the conditionals."
+        limites:
+          - "A difference observed on 1,000 clients may be due to chance; the Statistics path teaches how to test it."
+      - titre: "Compare with and without replacement"
+        contexte: "An auditor wonders whether drawing files with or without replacement changes the result much."
+        objectif: "Compute the probability of 3 correct files out of 3 among 20 (4 with errors), with and without replacement."
+        entrees:
+          - "20 files, 4 with errors, 3 draws."
+        hypotheses:
+          - "Random draws."
+        procedure:
+          - "Without replacement: $\\frac{16}{20} \\times \\frac{15}{19} \\times \\frac{14}{18}$."
+          - "With replacement (independent draws): $0.8^3$."
+        sorties:
+          - "Without replacement: $\\frac{3,360}{6,840} \\approx 0.491$; with replacement: $0.512$."
+        validation:
+          - "The gap shrinks as the number of files grows."
+        limites:
+          - "With a small population, the independence approximation is crude."
+  synthese_references:
+    memo:
+      - "$P(A \\mid B) = \\frac{P(A \\cap B)}{P(B)}$: \"among the $B$\"."
+      - "Multiplication rule: $P(A \\cap B) = P(B) \\times P(A \\mid B)$; draws: \"among what is left\"."
+      - "$P(A \\mid B) \\neq P(B \\mid A)$ in general."
+      - "Independent: $P(A \\cap B) = P(A) \\times P(B)$; mutually exclusive is not independent."
+      - "Independent trials: $P(\\text{at least one}) = 1 - (1 - p)^n$."
+    glossaire:
+      - {definition: "The probability of A when B is known to have happened: P(A ∩ B)/P(B)."}
+      - {definition: "P(A ∩ B) = P(B) × P(A | B)."}
+      - {definition: "Events such that P(A ∩ B) = P(A) × P(B)."}
+      - {definition: "A table of counts by two characteristics."}
+      - {definition: "Each draw is made among what is left."}
+      - {definition: "Every group of events has an intersection whose probability is the product."}
+      - {definition: "Events that cannot happen together; not to be confused with independent."}
+    maitrise:
+      - "I can compute $P(A \\mid B)$ from the definition and in a contingency table."
+      - "I can apply the multiplication rule to draws without replacement."
+      - "I do not confuse $P(A \\mid B)$ with $P(B \\mid A)$."
+      - "I can test independence and tell it from mutual exclusivity."
+      - "I can compute \"at least one\" for independent trials."
+    references:
+      - {titre: "OpenIntro Statistics, chapter 3 (free textbook)", detail: "Conditional probability, contingency tables, independence."}
+      - {titre: "SOA, Exam P (Probability)", detail: "Official syllabus: conditional probability and independence."}
+      - {titre: "Grinstead and Snell, Introduction to Probability, chapter 4 (free textbook)", detail: "Conditional probability and independence."}
+
 etapes:
+  - titre: "Placement test"
+    intro: "Three questions to check the basics this session needs. A mistake? Read the explanation: it is enough to carry on."
+    questions:
+      - q: "What is 0.03 divided by 0.2?"
+        options: ["0.15", "0.006", "1.5"]
+        pourquoi:
+          rappel: >-
+            To divide by a decimal, multiply both numbers by 10 until the divisor is a whole number.
+          exemple: >-
+            Check: $0.15 \times 0.2 = 0.03$.
+          piege: >-
+            0.006 multiplies instead of dividing; 1.5 shifts the decimal point one place too far.
+      - q: "What is 4/52 × 3/51?"
+        options: ["12/2652, that is 1/221", "7/103", "12/52"]
+        pourquoi:
+          rappel: >-
+            Multiply the numerators together and the denominators together.
+          formule: |-
+            \frac{4}{52} \times \frac{3}{51} = \frac{4 \times 3}{52 \times 51} = \frac{12}{2\,652}
+          exemple: >-
+            $2,652 = 12 \times 221$, so the fraction equals $\frac{1}{221}$.
+          piege: >-
+            7/103 adds the numerators and the denominators: that is never the rule.
+      - q: "P(A) = 0.5, P(B) = 0.4 and P(A ∩ B) = 0.2. What is P(A ∪ B)?"
+        options: ["0.7", "0.9", "0.2"]
+        pourquoi:
+          rappel: >-
+            Session P03: add, then remove the intersection counted twice.
+          exemple: >-
+            The shared region, 0.2, is counted only once.
+          piege: >-
+            0.9 forgets to remove the intersection.
+
   - titre: "The recap"
     blocs:
       - p: >-
@@ -13,16 +257,16 @@ etapes:
           In plain words: you know that $B$ happened, so the sample space shrinks to $B$, and you look at the share of $B$
           that is also in $A$. With equally likely outcomes, it is $\frac{\text{outcomes in } A \cap B}{\text{outcomes in } B}$.
       - p: >-
-          <b>Multiplication rule</b> <i>(règle du produit)</i>. Turning the definition around: $P(A \cap B) = P(B)\,P(A \mid B)$.
+          <b>Multiplication rule</b> <i>(règle du produit)</i>. Turning the definition around: $P(A \cap B) = P(B) \times P(A \mid B)$.
           Example: draw 2 cards without replacement from a 52-card deck; the probability of two aces is
           $\frac{4}{52} \times \frac{3}{51} = \frac{12}{2\,652} = \frac{1}{221}$, because after one ace, 3 aces are left among 51 cards.
       - p: >-
-          <b>Independence</b> <i>(indépendance)</i>. $A$ and $B$ are independent if $P(A \cap B) = P(A)\,P(B)$. When
+          <b>Independence</b> <i>(indépendance)</i>. $A$ and $B$ are independent if $P(A \cap B) = P(A) \times P(B)$. When
           $P(B) > 0$, this means $P(A \mid B) = P(A)$: knowing that $B$ happened does not change the chance of $A$.
       - note: >-
           Common mistakes: mixing up $P(A \mid B)$ and $P(B \mid A)$ (the share of young drivers among claimants is not the
           share of claimants among young drivers); and thinking that mutually exclusive events are independent. If $A$ and
-          $B$ are mutually exclusive with non-zero probabilities, $P(A \cap B) = 0 \neq P(A)\,P(B)$: knowing that $B$
+          $B$ are mutually exclusive with non-zero probabilities, $P(A \cap B) = 0 \neq P(A) \times P(B)$: knowing that $B$
           happened makes $A$ impossible.
       - sources:
           - {titre: "Probability path, plan of video 4", detail: "Conditional probability and independence"}
@@ -61,7 +305,7 @@ etapes:
         options: ["Yes, always", "No, because P(A ∩ B) = 0 while P(A) × P(B) > 0", "Only if P(A) = P(B)"]
         pourquoi:
           rappel: >-
-            Independence means $P(A \cap B) = P(A)\,P(B)$; mutually exclusive means $P(A \cap B) = 0$.
+            Independence means $P(A \cap B) = P(A) \times P(B)$; mutually exclusive means $P(A \cap B) = 0$.
           exemple: >-
             If a client had 0 claims, they cannot have had 2: knowing one changes everything for the other.
           piege: >-
@@ -70,7 +314,7 @@ etapes:
   - titre: "By hand"
     intro: >-
       Actu-Basics Insurance, a fictional company, has 1,000 auto clients. One is drawn at random. $J$: they are under 25.
-      $S$: they had a claim this year. Compute $P(S)$, $P(S \mid J)$, $P(J \mid S)$ and the product $P(S)\,P(J)$. Are $S$
+      $S$: they had a claim this year. Compute $P(S)$, $P(S \mid J)$, $P(J \mid S)$ and the product $P(S) \times P(J)$. Are $S$
       and $J$ independent?
     donnees:
       entetes: ['Age', 'Claim', 'No claim', 'Total']
@@ -78,16 +322,103 @@ etapes:
     solution: |
       $P(S) = \frac{90}{1\,000} = 0.09$. $\quad$ $P(S \mid J) = \frac{30}{200} = 0.15$: among young drivers, 15% had a claim.
       $P(J \mid S) = \frac{30}{90} \approx 0.33$: among claimants, one in three is young. It is not the same question.
-      $P(S)\,P(J) = 0.09 \times 0.2 = 0.018$, while $P(S \cap J) = \frac{30}{1\,000} = 0.03$. Since $0.03 \neq 0.018$ (and $P(S \mid J) = 0.15 \neq 0.09$), $S$ and $J$ are not independent.
+      $P(S) \times P(J) = 0.09 \times 0.2 = 0.018$, while $P(S \cap J) = \frac{30}{1\,000} = 0.03$. Since $0.03 \neq 0.018$ (and $P(S \mid J) = 0.15 \neq 0.09$), $S$ and $J$ are not independent.
 
   - titre: "Your turn to code"
-    intro: "Write the body of the three functions, without AI. All the tests must pass."
+    intro: >-
+      You will have Python compute a conditional probability, an independence test and a multiplication rule for draws
+      without replacement. If you have never coded, read the user guide below first: everything you need is there.
+      Write without AI; the hints are there if you get stuck.
+    enonce:
+      - p: >-
+          Actu-Basics Insurance, a fictitious company, has 1,000 auto clients (“By hand” step):
+      - donnees:
+          entetes: ['Age', 'Claim', 'No claim', 'Total']
+          lignes: [['Under 25', '30', '170', '200'], ['25 and over', '60', '740', '800'], ['Total', '90', '910', '1000']]
+      - p: >-
+          As probabilities: $P(J) = 0.2$, $P(S) = 0.09$ and $P(S \cap J) = 0.03$. A computer calculates with tiny
+          rounding errors: <code>0.1 + 0.2</code> gives <code>0.30000000000000004</code>. To test whether two decimal
+          numbers are equal, check that their gap is tiny, with <code>abs(x - y) < tol</code>.
+    fonctions:
+      - role: "Computes $P(A \\mid B)$ from the definition."
+        recoit: "$P(A \\cap B)$ and $P(B)$, with $P(B) > 0$."
+        renvoie: "The ratio $\\frac{P(A \\cap B)}{P(B)}$."
+        exemple: "<code>conditional(0.03, 0.2)</code> returns <code>0.15</code> (up to rounding): $P(S \\mid J)$."
+      - role: "Says whether $A$ and $B$ are independent."
+        recoit: "$P(A)$, $P(B)$, $P(A \\cap B)$ and a tolerance <code>tol</code> for rounding."
+        renvoie: "<code>True</code> if $P(A \\cap B) = P(A) \\times P(B)$ up to <code>tol</code>, otherwise <code>False</code>."
+        exemple: "<code>is_independent(0.09, 0.2, 0.03)</code> returns <code>False</code>: $0.018 \\neq 0.03$."
+      - role: "Computes the probability that $k$ draws without replacement all fall among the \"good\" items."
+        recoit: "<code>good</code>, the number of good items, <code>total</code>, the number of items, and <code>k</code>, the number of draws."
+        renvoie: "The product $\\frac{good}{total} \\times \\frac{good - 1}{total - 1} \\times \\dots$ ($k$ factors)."
+        exemple: "<code>all_good_without_replacement(4, 52, 2)</code> returns $\\frac{1}{221}$: two aces."
+    exemple:
+      texte: >-
+        Two close functions, fully solved: the multiplication rule for an intersection, and “at least one” for $n$
+        independent trials with the same probability.
+      python: |
+        def joint(p_b, p_a_given_b):
+            """Multiplication rule: P(A and B) = P(B) x P(A | B)."""
+            return p_b * p_a_given_b
+
+        def at_least_one_independent(p, n):
+            """P(at least one success in n independent trials of probability p) = 1 - (1 - p)**n."""
+            none = 1
+            for i in range(n):            # one factor (1 - p) per trial
+                none = none * (1 - p)
+            return 1 - none
+
+        print(joint(0.2, 0.15))                    # 0.03: young AND claim
+        print(at_least_one_independent(0.05, 10))  # 0.4012...: at least one claim on 10 policies
+        print(abs(0.1 + 0.2 - 0.3) < 1e-9)         # True: equal up to rounding
+      explication:
+        - "<code>joint(0.2, 0.15)</code> recovers $P(S \\cap J) = 0.2 \\times 0.15 = 0.03$ from $P(J)$ and $P(S \\mid J)$."
+        - "In <code>at_least_one_independent</code>, each round multiplies <code>none</code> by $1 - p$: the independence of the trials is what allows this product."
+        - "The last line shows how to compare two decimal numbers: the gap is around $10^{-17}$, far below $10^{-9}$, hence <code>True</code>."
+        - "<code>tol=1e-9</code> in a signature means: if <code>tol</code> is not given, it is $10^{-9}$."
+    depart: |
+      def conditional(p_a_and_b, p_b):
+          """P(A | B) = P(A and B) / P(B), with P(B) > 0."""
+          raise NotImplementedError   # delete this line and write your calculation
+
+      def is_independent(p_a, p_b, p_a_and_b, tol=1e-9):
+          """True if P(A and B) = P(A) x P(B), up to tol."""
+          raise NotImplementedError   # delete this line and write your calculation
+
+      def all_good_without_replacement(good, total, k):
+          """Probability that k draws without replacement all fall among the good items."""
+          raise NotImplementedError   # delete this line and write your calculation
     tests:
       - {nom: 'P(S | J) = 0.03 / 0.2 = 0.15'}
       - {nom: '0.3 and 0.5 with an intersection of 0.15: independent'}
       - {nom: 'Claims and age of the 1,000 clients: not independent'}
       - {nom: 'Two aces without replacement: 1/221'}
       - {nom: 'Three hearts without replacement: 11/850'}
+    indices:
+      - "<code>conditional</code> fits on one line: <code>return p_a_and_b / p_b</code>."
+      - "<code>is_independent</code>: return the comparison <code>abs(p_a_and_b - p_a * p_b) < tol</code> directly; it is <code>True</code> or <code>False</code>."
+      - "<code>all_good_without_replacement</code> follows the pattern of <code>at_least_one_independent</code>: a variable <code>p = 1</code>, then <code>for i in range(k)</code>."
+      - "At round <code>i</code>, <code>good - i</code> good items are left among <code>total - i</code>: multiply by <code>(good - i) / (total - i)</code>."
+    solution:
+      python: |
+        def conditional(p_a_and_b, p_b):
+            """P(A | B) = P(A and B) / P(B), with P(B) > 0."""
+            return p_a_and_b / p_b
+
+        def is_independent(p_a, p_b, p_a_and_b, tol=1e-9):
+            """True if P(A and B) = P(A) x P(B), up to tol."""
+            return abs(p_a_and_b - p_a * p_b) < tol
+
+        def all_good_without_replacement(good, total, k):
+            """Probability that k draws without replacement all fall among the good items."""
+            p = 1
+            for i in range(k):
+                p = p * (good - i) / (total - i)
+            return p
+      explication:
+        - "<code>conditional(0.03, 0.2)</code> applies the definition: $\\frac{0.03}{0.2} = 0.15$."
+        - "<code>is_independent(0.09, 0.2, 0.03)</code>: $0.09 \\times 0.2 = 0.018$, and $|0.03 - 0.018| = 0.012$ is far above $10^{-9}$, hence <code>False</code>."
+        - "<code>all_good_without_replacement(13, 52, 3)</code>: $\\frac{13}{52} \\times \\frac{12}{51} \\times \\frac{11}{50} = \\frac{11}{850}$, the multiplication rule with \"what is left\" at each draw."
 
   - titre: "Vocabulary"
     intro: "Tap a card: the French term and a job-interview sentence."

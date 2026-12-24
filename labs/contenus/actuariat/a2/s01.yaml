@@ -260,7 +260,7 @@ etapes:
     intro: "Quatre questions avant le cours. Si tu as tout juste, survole le rappel et va directement au calcul."
     questions:
       - q: 'Que vaut $P(A \mid B)$, pour $P(B) > 0$ ?'
-        options: ['$\dfrac{P(A \cap B)}{P(B)}$', '$\dfrac{P(A \cap B)}{P(A)}$', '$P(A)\,P(B)$']
+        options: ['$\dfrac{P(A \cap B)}{P(B)}$', '$\dfrac{P(A \cap B)}{P(A)}$', '$P(A) \times P(B)$']
         reponse: 0
         pourquoi:
           rappel: >-
@@ -270,27 +270,27 @@ etapes:
           exemple: >-
             Si 3 % des assurés sont jeunes et ont un sinistre, et 7 % ont un sinistre, alors $P(\text{jeune} \mid \text{sinistre}) = 3/7$.
           piege: >-
-            Diviser par $P(A)$ donne $P(B \mid A)$, l'autre sens. $P(A)\,P(B)$ ne vaut $P(A \cap B)$ que si $A$ et $B$ sont indépendants.
+            Diviser par $P(A)$ donne $P(B \mid A)$, l'autre sens. $P(A) \times P(B)$ ne vaut $P(A \cap B)$ que si $A$ et $B$ sont indépendants.
       - q: 'Deux événements $A$ et $B$ sont indépendants si…'
-        options: ['$P(A \cap B) = P(A)\,P(B)$', '$A \cap B = \emptyset$', '$P(A) + P(B) = 1$']
+        options: ['$P(A \cap B) = P(A) \times P(B)$', '$A \cap B = \emptyset$', '$P(A) + P(B) = 1$']
         reponse: 0
         pourquoi:
           rappel: >-
             Indépendants : savoir que $B$ est arrivé ne change pas la probabilité de $A$, soit $P(A \mid B) = P(A)$.
           formule: |-
-            P(A \cap B) = P(A)\,P(B) \iff P(A \mid B) = P(A)
+            P(A \cap B) = P(A) \times P(B) \iff P(A \mid B) = P(A)
           exemple: >-
             Deux contrats indépendants avec 5 % de sinistre chacun : les deux ont un sinistre avec probabilité $0{,}05^2 = 0{,}0025$.
           piege: >-
             Incompatibles (disjoints) n'est pas indépendants : si $A$ et $B$ ne peuvent pas arriver ensemble, savoir $B$ exclut $A$.
       - q: 'La formule des probabilités totales, pour une partition $B_1, \dots, B_k$, s''écrit…'
-        options: ['$P(A) = \sum_j P(A \mid B_j)\,P(B_j)$', '$P(A) = \sum_j P(B_j \mid A)$', '$P(A) = \prod_j P(A \mid B_j)$']
+        options: ['$P(A) = \sum_j P(A \mid B_j) \times P(B_j)$', '$P(A) = \sum_j P(B_j \mid A)$', '$P(A) = \prod_j P(A \mid B_j)$']
         reponse: 0
         pourquoi:
           rappel: >-
             On découpe l'univers en classes qui ne se chevauchent pas, puis on additionne la probabilité de $A$ dans chaque classe, pondérée par la taille de la classe.
           formule: |-
-            P(A) = \sum_{j} P(A \mid B_j)\,P(B_j)
+            P(A) = \sum_{j} P(A \mid B_j) \times P(B_j)
           exemple: >-
             20 % de jeunes à 15 % de sinistres, 80 % d'autres à 5 % : $0{,}2 \times 0{,}15 + 0{,}8 \times 0{,}05 = 0{,}07$.
           piege: >-
@@ -302,7 +302,7 @@ etapes:
           rappel: >-
             On connaît souvent la probabilité d'un effet sachant la cause (sinistre sachant la classe). Bayes donne la cause sachant l'effet.
           formule: |-
-            P(B_j \mid A) = \frac{P(A \mid B_j)\,P(B_j)}{\sum_l P(A \mid B_l)\,P(B_l)}
+            P(B_j \mid A) = \frac{P(A \mid B_j) \times P(B_j)}{\sum_l P(A \mid B_l) \times P(B_l)}
           exemple: >-
             $P(\text{jeune} \mid \text{sinistre}) = 0{,}03 / 0{,}07 = 0{,}4286$ : les jeunes font 20 % du portefeuille mais 43 % des sinistres.
           piege: >-
@@ -324,8 +324,8 @@ etapes:
           information ne change rien.
       - formule: |
           \begin{gathered}
-          P(A \mid B) = \frac{P(A \cap B)}{P(B)} \qquad P(A \cap B) = P(A \mid B)\,P(B) \\[6pt]
-          A \perp B \iff P(A \cap B) = P(A)\,P(B)
+          P(A \mid B) = \frac{P(A \cap B)}{P(B)} \qquad P(A \cap B) = P(A \mid B) \times P(B) \\[6pt]
+          A \perp B \iff P(A \cap B) = P(A) \times P(B)
           \end{gathered}
       - p: >-
           Un assureur découpe son portefeuille en <b>classes de risque</b> <i>(risk classes)</i> qui forment une
@@ -333,8 +333,8 @@ etapes:
           la <b>formule de Bayes</b> <i>(Bayes' theorem)</i> remonte d'un sinistre observé vers la classe probable.
       - formule: |
           \begin{gathered}
-          P(A) = \sum_j P(A \mid B_j)\,P(B_j) \\[6pt]
-          P(B_j \mid A) = \frac{P(A \mid B_j)\,P(B_j)}{P(A)}
+          P(A) = \sum_j P(A \mid B_j) \times P(B_j) \\[6pt]
+          P(B_j \mid A) = \frac{P(A \mid B_j) \times P(B_j)}{P(A)}
           \end{gathered}
       - p: >-
           Avec $n$ contrats indépendants de même probabilité $p$, la probabilité qu'aucun n'ait de sinistre vaut
@@ -394,9 +394,9 @@ etapes:
         reponse: 0
         pourquoi:
           rappel: >-
-            Incompatibles : $P(A \cap B) = 0$. Indépendants : $P(A \cap B) = P(A)\,P(B) > 0$. Les deux ne peuvent pas être vrais à la fois.
+            Incompatibles : $P(A \cap B) = 0$. Indépendants : $P(A \cap B) = P(A) \times P(B) > 0$. Les deux ne peuvent pas être vrais à la fois.
           formule: |-
-            P(A \cap B) = 0 \ne P(A)\,P(B)
+            P(A \cap B) = 0 \ne P(A) \times P(B)
           exemple: >-
             « L'assuré a 0 sinistre » et « l'assuré a 2 sinistres » sont incompatibles. Savoir l'un exclut l'autre : c'est une forte dépendance.
           piege: >-

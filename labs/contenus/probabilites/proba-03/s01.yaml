@@ -4,7 +4,7 @@ id: proba-03/s01
 module: proba-03
 titre: "Formule de l'union, règle du complément et paradoxe des anniversaires"
 en: "The addition rule, the complement rule and the birthday problem"
-duree: 42
+duree: 54
 
 actu_basics:
   episode: "P03 · Union and complement"
@@ -15,7 +15,270 @@ actu_basics:
     - {id: "cDixApN2gEg", langue: fr, titre: "Formule de l'union, règle du complément et paradoxe des anniversaires", duree: "20:13", sortie: "2026-12-27T10:00:00+01:00"}
     - {id: "0SUNeupFHC8", langue: en, titre: "The addition rule, the complement rule and the birthday problem", duree: "20:33", sortie: "2026-12-27T16:00:00+01:00"}
 
+fiche:
+  statut: prete
+  vue_ensemble:
+    question: "Comment calculer la probabilité de « A ou B » sans compter deux fois ce qui est commun, et pourquoi 23 personnes suffisent-elles pour qu'un anniversaire commun soit plus probable que non ?"
+    pourquoi: "Un assureur vend plusieurs contrats au même client ; un sinistre peut toucher plusieurs garanties ; un portefeuille cumule plusieurs risques. Additionner les probabilités sans retirer les recoupements surestime le risque, au point de dépasser 1. La formule de l'union et la règle du complément sont, à l'examen P de la SOA, les deux outils les plus utilisés des probabilités générales ; le paradoxe des anniversaires apprend à se méfier de l'intuition et à passer par le contraire."
+    objectifs:
+      - "Démontrer et appliquer la formule de l'union $P(A \\cup B) = P(A) + P(B) - P(A \\cap B)$."
+      - "Calculer « seulement $A$ », « exactement un » et « aucun » à partir de $P(A)$, $P(B)$ et $P(A \\cap B)$."
+      - "Utiliser la règle du complément pour « au moins un »."
+      - "Étendre la formule à trois événements."
+      - "Calculer et expliquer le paradoxe des anniversaires."
+    prerequis:
+      - "Séance P01 : événements, contraire, incompatibles, loi de probabilité."
+      - "Séance P02 : principe multiplicatif, arrangements $A_n^k$."
+      - "Aucune connaissance en programmation : l'exercice de code commence par un mode d'emploi."
+    carte:
+      - "« A ou B » : additionner, puis retirer l'intersection une fois."
+      - "Découper en zones : seulement $A$, seulement $B$, les deux, aucun."
+      - "« Au moins un » : un moins « aucun »."
+      - "Trois événements : ajouter, retirer les paires, rajouter le triple."
+      - "Anniversaires : le complément, « tous différents »."
+    duree_minutes: 54
+  cours_complet:
+    sections:
+      - titre: "1. La formule de l'union"
+        contenu: "Propriété. Pour deux événements $A$ et $B$ quelconques, $P(A \\cup B) = P(A) + P(B) - P(A \\cap B)$. Démonstration avec les règles de la séance P01. On découpe $A \\cup B$ en trois parties incompatibles : « $A$ seulement » ($A \\cap \\bar{B}$), « les deux » ($A \\cap B$) et « $B$ seulement » ($\\bar{A} \\cap B$). De même, $A$ est la réunion incompatible de $A \\cap \\bar{B}$ et de $A \\cap B$, donc $P(A \\cap \\bar{B}) = P(A) - P(A \\cap B)$ ; et $P(\\bar{A} \\cap B) = P(B) - P(A \\cap B)$. En additionnant les trois parties : $P(A) - P(A \\cap B) + P(A \\cap B) + P(B) - P(A \\cap B)$, ce qui donne la formule. En clair : $P(A) + P(B)$ compte deux fois la zone commune ; on la retire une fois."
+        formules:
+          - formule: "P(A \\cup B) = P(A) + P(B) - P(A \\cap B)"
+            explication: "Étape « À la main » : auto $0{,}60$, habitation $0{,}45$, les deux $0{,}30$ ; $P(A \\cup B) = 0{,}60 + 0{,}45 - 0{,}30 = 0{,}75$."
+      - titre: "2. Les zones : seulement, exactement un, aucun"
+        contenu: "Le découpage de la section 1 donne directement les zones d'un diagramme à deux cercles. Seulement $A$ : $P(A) - P(A \\cap B)$. Exactement un des deux : seulement $A$ plus seulement $B$, soit $P(A \\cup B) - P(A \\cap B)$. Aucun des deux : le contraire de l'union, $1 - P(A \\cup B)$. Cas particulier : si $A$ et $B$ sont incompatibles, $P(A \\cap B) = 0$ et l'union est la simple somme. Contrôle : les quatre zones ont une somme égale à 1. En clair : on remplit d'abord le centre (les deux), puis les côtés, puis l'extérieur."
+        formules:
+          - formule: "P(\\text{exactement un}) = P(A \\cup B) - P(A \\cap B), \\qquad P(\\text{aucun}) = 1 - P(A \\cup B)"
+            explication: "Seulement l'auto : $0{,}60 - 0{,}30 = 0{,}30$ ; seulement l'habitation : $0{,}15$ ; exactement un : $0{,}45$ ; aucun : $0{,}25$. Contrôle : $0{,}30 + 0{,}30 + 0{,}15 + 0{,}25 = 1$."
+      - titre: "3. La règle du complément pour « au moins un »"
+        contenu: "Rappel de la séance P01 : $P(\\bar{A}) = 1 - P(A)$. « Au moins un » réunit beaucoup de cas qui se recoupent ; son contraire, « aucun », est souvent un seul cas simple. Exemple démontré par dénombrement (séance P02) : on lance un dé 3 fois ; l'univers des suites ordonnées compte $6^3 = 216$ issues équiprobables ; celles sans six en comptent $5^3 = 125$ (5 choix à chaque lancer). Donc $P(\\text{au moins un six}) = 1 - 125/216 = 91/216 \\approx 0{,}42$. Additionner $\\frac{1}{6}$ trois fois donnerait $0{,}5$ : on compterait plusieurs fois les suites qui ont plusieurs six. En clair : quand les cas se chevauchent, on passe par le contraire."
+        formules:
+          - formule: "P(\\text{au moins un}) = 1 - P(\\text{aucun})"
+            explication: "Trois lancers : $1 - \\frac{5^3}{6^3} = 1 - \\frac{125}{216} = \\frac{91}{216}$."
+      - titre: "4. Trois événements : inclusion-exclusion"
+        contenu: "Propriété. $P(A \\cup B \\cup C) = P(A) + P(B) + P(C) - P(A \\cap B) - P(A \\cap C) - P(B \\cap C) + P(A \\cap B \\cap C)$. Justification : on applique la formule de l'union à $A \\cup B$ et à $C$, puis on vérifie, zone par zone, que chaque issue est comptée exactement une fois. Une issue dans les trois événements est ajoutée 3 fois, retirée 3 fois (par les trois paires), puis rajoutée une fois : $3 - 3 + 1 = 1$. Une issue dans exactement deux événements est ajoutée 2 fois et retirée une fois : $2 - 1 = 1$. En clair : ajouter les seuls, retirer les paires, rajouter le triple."
+        formules:
+          - formule: "P(A \\cup B \\cup C) = P(A) + P(B) + P(C) - P(A \\cap B) - P(A \\cap C) - P(B \\cap C) + P(A \\cap B \\cap C)"
+            explication: "Auto $0{,}6$, habitation $0{,}45$, vie $0{,}2$ ; paires $0{,}3$, $0{,}1$, $0{,}08$ ; les trois $0{,}05$ : $1{,}25 - 0{,}48 + 0{,}05 = 0{,}82$."
+      - titre: "5. Le paradoxe des anniversaires"
+        contenu: "On suppose 365 jours équiprobables (on ignore le 29 février) et $n$ personnes nées au hasard. L'univers est la liste ordonnée des $n$ anniversaires : $365^n$ issues équiprobables (avec remise, séance P02). « Tous différents » : $A_{365}^n = 365 \\times 364 \\times \\dots \\times (365 - n + 1)$ listes (sans remise). Donc $P(\\text{au moins deux le même jour}) = 1 - \\frac{A_{365}^n}{365^n}$, qu'on calcule comme un produit de fractions $\\frac{365}{365} \\times \\frac{364}{365} \\times \\dots$. Pour $n = 22$ on trouve environ $0{,}476$ ; pour $n = 23$, environ $0{,}507$. Pourquoi si peu ? Ce qui compte, ce sont les paires : avec 23 personnes, il y a $\\binom{23}{2} = 253$ paires, chacune pouvant coïncider. En clair : « deux personnes le même jour » est bien plus probable que « quelqu'un le même jour que moi »."
+        formules:
+          - formule: "P(\\text{au moins deux le même jour}) = 1 - \\frac{365}{365} \\times \\frac{364}{365} \\times \\dots \\times \\frac{365 - n + 1}{365}"
+            explication: "$n = 23$ : le produit vaut environ $0{,}4927$, donc la probabilité vaut environ $0{,}5073$, un peu plus d'une chance sur deux."
+  methodes:
+    methodes:
+      - titre: "Calculer « A ou B »"
+        quand_utiliser: "Dès qu'un énoncé dit « ou », « l'un ou l'autre », « au moins un des deux »."
+        etapes:
+          - "Repérer $P(A)$, $P(B)$ et $P(A \\cap B)$ (« les deux », « à la fois »)."
+          - "Appliquer $P(A) + P(B) - P(A \\cap B)$."
+          - "Si $A$ et $B$ sont incompatibles, l'intersection vaut 0."
+        controles:
+          - "Le résultat est au moins $\\max(P(A), P(B))$ et au plus 1."
+        erreurs:
+          - "Oublier de retirer l'intersection, ce qui peut donner plus de 1."
+      - titre: "Remplir un diagramme à deux cercles"
+        quand_utiliser: "Pour « seulement », « exactement un », « aucun »."
+        etapes:
+          - "Écrire $P(A \\cap B)$ au centre."
+          - "Seulement $A$ : $P(A) - P(A \\cap B)$ ; seulement $B$ : $P(B) - P(A \\cap B)$."
+          - "Aucun : 1 moins la somme des trois zones."
+        controles:
+          - "Les quatre zones sont positives et ont une somme égale à 1."
+        erreurs:
+          - "Mettre $P(A)$ dans la zone « seulement $A$ »."
+      - titre: "Calculer « au moins un » par le complément"
+        quand_utiliser: "Plusieurs essais, plusieurs personnes, plusieurs contrats."
+        etapes:
+          - "Écrire le contraire : « aucun »."
+          - "Compter les cas « aucun » (souvent un produit) et les cas possibles."
+          - "Conclure par $1 - P(\\text{aucun})$."
+        controles:
+          - "Le résultat augmente avec le nombre d'essais."
+        erreurs:
+          - "Additionner les probabilités de chaque essai."
+  exemples_guides:
+    exemples:
+      - titre: "Exemple 1 · Auto ou habitation"
+        enonce: "60 % des clients d'Actu-Basics Assurance, une entreprise fictive, ont un contrat auto, 45 % un contrat habitation, 30 % les deux. On tire un client au hasard. Calcule $P(\\text{auto ou habitation})$, $P(\\text{aucun})$ et $P(\\text{exactement un})$."
+        raisonnement:
+          - "Union : $0{,}60 + 0{,}45 - 0{,}30 = 0{,}75$."
+          - "Aucun : $1 - 0{,}75 = 0{,}25$."
+          - "Exactement un : $0{,}75 - 0{,}30 = 0{,}45$."
+        resultat: "$0{,}75$ ; $0{,}25$ ; $0{,}45$."
+        interpretation: "Un client sur quatre n'a ni auto ni habitation : c'est une cible commerciale."
+        controles:
+          - "Zones : $0{,}30 + 0{,}30 + 0{,}15 + 0{,}25 = 1$."
+      - titre: "Exemple 2 · Au moins un six en 4 lancers"
+        enonce: "On lance un dé équilibré 4 fois. Quelle est la probabilité d'obtenir au moins un six ?"
+        raisonnement:
+          - "Univers : $6^4 = 1\\,296$ suites équiprobables."
+          - "Aucun six : $5^4 = 625$ suites."
+          - "$P = 1 - 625/1\\,296 = 671/1\\,296 \\approx 0{,}518$."
+        resultat: "Environ $0{,}518$."
+        interpretation: "C'est un peu plus d'une chance sur deux : 4 lancers suffisent pour que parier sur « au moins un six » soit favorable."
+        controles:
+          - "Avec 3 lancers on avait $0{,}42$ : la probabilité augmente bien."
+      - titre: "Exemple 3 · Anniversaires dans une équipe de 30"
+        enonce: "Une équipe compte 30 personnes. Quelle est la probabilité qu'au moins deux aient le même anniversaire ?"
+        raisonnement:
+          - "Tous différents : $\\frac{365}{365} \\times \\frac{364}{365} \\times \\dots \\times \\frac{336}{365}$ (30 facteurs, le dernier est $365 - 29 = 336$)."
+          - "Ce produit vaut environ $0{,}2937$."
+          - "$P \\approx 1 - 0{,}2937 = 0{,}7063$."
+        resultat: "Environ $0{,}706$."
+        interpretation: "Dans plus de 7 équipes de 30 sur 10, deux collègues fêtent leur anniversaire le même jour."
+        controles:
+          - "$0{,}706 > 0{,}507$ : plus de personnes, plus de chances."
+  exercices_corriges:
+    exercices:
+      - titre: "Exercice 1 · Union simple"
+        niveau: fondamental
+        enonce: "$P(A) = 0{,}35$, $P(B) = 0{,}5$ et $P(A \\cap B) = 0{,}15$. Calcule $P(A \\cup B)$ et $P(\\text{ni } A \\text{ ni } B)$."
+        corrige:
+          - "$P(A \\cup B) = 0{,}35 + 0{,}5 - 0{,}15 = 0{,}7$."
+          - "Ni l'un ni l'autre : $1 - 0{,}7 = 0{,}3$."
+        feedback: "« Ni l'un ni l'autre » est le contraire de « l'un ou l'autre »."
+      - titre: "Exercice 2 · Retrouver l'intersection"
+        niveau: fondamental
+        enonce: "$P(A) = 0{,}4$, $P(B) = 0{,}3$ et $P(A \\cup B) = 0{,}55$. Calcule $P(A \\cap B)$. $A$ et $B$ sont-ils incompatibles ?"
+        corrige:
+          - "$P(A \\cap B) = P(A) + P(B) - P(A \\cup B) = 0{,}4 + 0{,}3 - 0{,}55 = 0{,}15$."
+          - "L'intersection n'est pas nulle : ils ne sont pas incompatibles."
+        feedback: "La formule de l'union se lit dans les deux sens."
+      - titre: "Exercice 3 · Mois de naissance"
+        niveau: intermediaire
+        enonce: "Trois personnes sont nées un mois au hasard, les 12 mois étant équiprobables. Quelle est la probabilité qu'au moins deux soient nées le même mois ?"
+        corrige:
+          - "Tous différents : $\\frac{12 \\times 11 \\times 10}{12^3} = \\frac{1\\,320}{1\\,728}$."
+          - "$P = 1 - \\frac{1\\,320}{1\\,728} = \\frac{408}{1\\,728} = \\frac{17}{72} \\approx 0{,}236$."
+        feedback: "Même raisonnement que les anniversaires, avec 12 « jours » au lieu de 365."
+      - titre: "Exercice 4 · Trois garanties"
+        niveau: intermediaire
+        enonce: "Avec les données de la section 4 (auto $0{,}6$, habitation $0{,}45$, vie $0{,}2$, paires $0{,}3$ ; $0{,}1$ ; $0{,}08$, les trois $0{,}05$), calcule la probabilité qu'un client n'ait aucun des trois contrats, puis qu'il ait seulement l'auto."
+        corrige:
+          - "Union : $0{,}82$, donc aucun : $1 - 0{,}82 = 0{,}18$."
+          - "Seulement l'auto : $P(A) - P(A \\cap B) - P(A \\cap C) + P(A \\cap B \\cap C) = 0{,}6 - 0{,}3 - 0{,}1 + 0{,}05 = 0{,}25$."
+        feedback: "Dans « seulement l'auto », le triple a été retiré deux fois avec les paires : on le rajoute une fois."
+      - titre: "Exercice 5 · Type examen : souscription"
+        niveau: avance
+        enonce: "Dans un portefeuille d'Actu-Basics Assurance, une entreprise fictive, 28 % des assurés ont un contrat auto, 7 % un contrat habitation, 5 % un contrat vie ; 6 % ont auto et habitation, 4 % auto et vie, 2 % habitation et vie, 1 % les trois. Quelle part des assurés n'a ni auto, ni habitation, ni vie ?"
+        corrige:
+          - "Union : $0{,}28 + 0{,}07 + 0{,}05 - 0{,}06 - 0{,}04 - 0{,}02 + 0{,}01 = 0{,}29$."
+          - "Aucun des trois : $1 - 0{,}29 = 0{,}71$."
+          - "Contrôle des zones : seulement habitation $0{,}07 - 0{,}06 - 0{,}02 + 0{,}01 = 0$ ; seulement vie $0{,}05 - 0{,}04 - 0{,}02 + 0{,}01 = 0$ ; seulement auto $0{,}28 - 0{,}06 - 0{,}04 + 0{,}01 = 0{,}19$ ; aucune zone n'est négative, les données sont cohérentes."
+        feedback: "À l'examen, vérifier que chaque zone est positive détecte les énoncés mal recopiés."
+  applications_labs:
+    applications:
+      - titre: "Mesurer le multi-équipement des clients"
+        contexte: "Actu-Basics Assurance, une entreprise fictive, veut connaître la part de clients qui n'ont aucun de ses trois contrats principaux."
+        objectif: "Calculer l'union de trois événements et les zones du diagramme, à la main, dans Excel puis en Python."
+        outils: [sans-code, excel, python]
+        entrees:
+          - "Parts : auto $0{,}6$, habitation $0{,}45$, vie $0{,}2$ ; paires $0{,}3$, $0{,}1$, $0{,}08$ ; les trois $0{,}05$."
+        hypotheses:
+          - "Les parts sont mesurées sur l'ensemble des clients."
+        procedure:
+          - "À la main : refaire la section 4 et l'exercice 4."
+          - "Dans Excel : =B1+B2+B3-B4-B5-B6+B7 pour l'union, puis =1-B8 pour « aucun »."
+          - |
+            ```python
+            a, b, c = 0.6, 0.45, 0.2
+            ab, ac, bc, abc = 0.3, 0.1, 0.08, 0.05
+            union = a + b + c - ab - ac - bc + abc
+            print(round(union, 2), round(1 - union, 2))
+            ```
+        sorties:
+          - "Union $0{,}82$ ; aucun contrat : $0{,}18$."
+        validation:
+          - "Les sept zones du diagramme sont positives et ont une somme égale à $0{,}82$."
+        limites:
+          - "Les parts sont des fréquences observées, prises comme probabilités d'un client tiré au hasard."
+      - titre: "Vérifier le paradoxe des anniversaires par simulation"
+        contexte: "Le résultat de 23 personnes surprend : on le vérifie en simulant beaucoup de groupes."
+        objectif: "Comparer la fréquence simulée d'un anniversaire commun à la valeur exacte $0{,}5073$."
+        outils: [python]
+        entrees:
+          - "10 000 groupes de 23 personnes, anniversaires tirés au hasard parmi 365 jours."
+        hypotheses:
+          - "Jours équiprobables, pas de jumeaux."
+        procedure:
+          - "En Python : pour chaque groupe, tirer 23 nombres avec <code>random.randint(1, 365)</code> et tester <code>len(set(groupe)) < 23</code> (un doublon réduit l'ensemble)."
+          - "Compter la part des groupes avec un doublon."
+        sorties:
+          - "Une fréquence proche de $0{,}51$."
+        validation:
+          - "La fréquence se rapproche de $0{,}5073$ quand on augmente le nombre de groupes."
+        limites:
+          - "Les naissances ne sont pas tout à fait équiprobables selon les jours : la vraie probabilité est un peu plus forte."
+  synthese_references:
+    memo:
+      - "$P(A \\cup B) = P(A) + P(B) - P(A \\cap B)$ ; incompatibles : intersection nulle."
+      - "Seulement $A$ : $P(A) - P(A \\cap B)$ ; exactement un : $P(A \\cup B) - P(A \\cap B)$ ; aucun : $1 - P(A \\cup B)$."
+      - "Au moins un : $1 - P(\\text{aucun})$."
+      - "Trois événements : seuls $-$ paires $+$ triple."
+      - "Anniversaires : $1 - \\frac{A_{365}^n}{365^n}$ ; dès $n = 23$, plus d'une chance sur deux."
+    glossaire:
+      - {terme_fr: "Formule de l'union", terme_en: "Addition rule", definition: "P(A ∪ B) = P(A) + P(B) − P(A ∩ B)."}
+      - {terme_fr: "Intersection", terme_en: "Intersection", definition: "Les issues communes à deux événements : « A et B »."}
+      - {terme_fr: "Réunion", terme_en: "Union", definition: "Les issues de l'un ou de l'autre : « A ou B »."}
+      - {terme_fr: "Incompatibles", terme_en: "Mutually exclusive", definition: "Événements dont l'intersection est vide."}
+      - {terme_fr: "Règle du complément", terme_en: "Complement rule", definition: "P(non A) = 1 − P(A)."}
+      - {terme_fr: "Inclusion-exclusion", terme_en: "Inclusion-exclusion", definition: "Formule de l'union pour plusieurs événements : ajouter, retirer, rajouter."}
+      - {terme_fr: "Diagramme de Venn", terme_en: "Venn diagram", definition: "Dessin en cercles qui découpe l'univers en zones."}
+      - {terme_fr: "Paradoxe des anniversaires", terme_en: "Birthday problem", definition: "Avec 23 personnes, un anniversaire commun est plus probable que non."}
+    maitrise:
+      - "Je sais démontrer et appliquer la formule de l'union."
+      - "Je sais calculer « seulement », « exactement un » et « aucun »."
+      - "Je sais calculer « au moins un » par le complément."
+      - "Je sais appliquer l'inclusion-exclusion à trois événements."
+      - "Je sais calculer et expliquer le paradoxe des anniversaires."
+    references:
+      - {titre: "OpenIntro Statistics, chapitre 3 (manuel libre)", detail: "Règle d'addition, événements disjoints, complément.", url: "https://www.openintro.org/book/os/"}
+      - {titre: "SOA, examen P (Probability)", detail: "Programme officiel : probabilité générale.", url: "https://www.soa.org/education/exam-req/edu-exam-p-detail/"}
+      - {titre: "Grinstead et Snell, Introduction to Probability, chapitre 3 (manuel libre)", detail: "Paradoxe des anniversaires et inclusion-exclusion."}
+
 etapes:
+  - type: quiz
+    titre: "Test de positionnement"
+    minutes: 3
+    intro: "Trois questions pour vérifier les bases utiles à la séance. Une erreur ? Lis l'explication, elle suffit pour continuer."
+    questions:
+      - q: "Que vaut 0,60 + 0,45 − 0,30 ?"
+        options: ["0,75", "1,35", "0,45"]
+        reponse: 0
+        pourquoi:
+          rappel: >-
+            On calcule de gauche à droite : d'abord la somme, puis la soustraction.
+          formule: |-
+            0{,}60 + 0{,}45 = 1{,}05, \quad 1{,}05 - 0{,}30 = 0{,}75
+          exemple: >-
+            Ce calcul est exactement la formule de l'union de l'étape « À la main ».
+          piege: >-
+            1,35 ajoute 0,30 au lieu de le retirer.
+      - q: "Pour un événement A de probabilité 0,42, que vaut la probabilité de son contraire ?"
+        options: ["0,58", "0,42", "1,42"]
+        reponse: 0
+        pourquoi:
+          rappel: >-
+            Séance P01 : $P(\bar{A}) = 1 - P(A)$.
+          formule: |-
+            1 - 0{,}42 = 0{,}58
+          exemple: >-
+            Contrôle : $0{,}42 + 0{,}58 = 1$.
+          piege: >-
+            Une probabilité ne dépasse jamais 1 : 1,42 est impossible.
+      - q: "Combien vaut 5³, c'est-à-dire 5 × 5 × 5 ?"
+        options: ["125", "15", "25"]
+        reponse: 0
+        pourquoi:
+          rappel: >-
+            $5^3$ multiplie 5 par lui-même 3 fois.
+          formule: |-
+            5^3 = 5 \times 5 \times 5 = 125
+          exemple: >-
+            $5 \times 5 = 25$, puis $25 \times 5 = 125$ : le nombre de suites de 3 lancers de dé sans aucun six.
+          piege: >-
+            15 vaut $5 \times 3$ ; 25 s'arrête un facteur trop tôt.
+
   - type: video
     titre: "La vidéo de la séance"
     minutes: 20
@@ -131,30 +394,108 @@ etapes:
 
   - type: code
     titre: "À toi de coder"
-    minutes: 6
-    intro: "Écris le corps des trois fonctions, sans IA. Pour les anniversaires, multiplie les fractions du rappel dans une boucle. Les tests doivent tous passer."
+    minutes: 15
+    intro: >-
+      Tu vas faire calculer par Python la formule de l'union, le complément et le paradoxe des anniversaires. Si tu
+      n'as jamais codé, lis d'abord le mode d'emploi ci-dessous : tout ce dont tu as besoin y est. Écris sans IA ; les
+      indices sont là si tu bloques.
     fichier: exercices/proba_03/s01_union.py
+    enonce:
+      - p: >-
+          Actu-Basics Assurance, une entreprise fictive, connaît ces probabilités pour un client tiré au hasard (étape « À la main ») :
+      - donnees:
+          entetes: ['Événement', 'Auto (A)', 'Habitation (B)', 'Les deux']
+          lignes: [['Probabilité', '0,60', '0,45', '0,30']]
+      - p: >-
+          Pour les anniversaires, tu multiplieras dans une boucle les fractions de la fiche :
+          $\frac{365}{365} \times \frac{364}{365} \times \dots$ Dans <code>birthday(n, days=365)</code>,
+          <code>days=365</code> veut dire que <code>days</code> vaut 365 si on ne le donne pas : <code>birthday(23)</code>
+          utilise 365 jours, <code>birthday(2, days=4)</code> en utilise 4.
+    fonctions:
+      - signature: "union(p_a, p_b, p_a_and_b)"
+        role: "Calcule $P(A \\cup B)$ par la formule de l'union."
+        recoit: "Les trois probabilités $P(A)$, $P(B)$ et $P(A \\cap B)$."
+        renvoie: "Le nombre $P(A) + P(B) - P(A \\cap B)$."
+        exemple: "<code>union(0.60, 0.45, 0.30)</code> renvoie <code>0.75</code> (à l'arrondi près)."
+      - signature: "complement(p)"
+        role: "Calcule la probabilité du contraire."
+        recoit: "<code>p</code>, une probabilité."
+        renvoie: "Le nombre $1 - p$."
+        exemple: "<code>complement(0.75)</code> renvoie <code>0.25</code>."
+      - signature: "birthday(n, days=365)"
+        role: "Calcule la probabilité qu'au moins deux personnes sur $n$ aient le même anniversaire."
+        recoit: "<code>n</code>, le nombre de personnes, et <code>days</code>, le nombre de jours équiprobables."
+        renvoie: "Le nombre $1 - \\frac{days}{days} \\times \\frac{days - 1}{days} \\times \\dots$ ($n$ facteurs)."
+        exemple: "<code>birthday(23)</code> renvoie environ <code>0.5073</code> ; <code>birthday(2, days=4)</code> renvoie <code>0.25</code>."
+    exemple:
+      texte: >-
+        Deux fonctions proches, entièrement résolues : « seulement A » à partir des zones du diagramme, et « au moins
+        un six » en $k$ lancers par le complément et le dénombrement.
+      python: |
+        def only_a(p_a, p_a_and_b):
+            """P(A seulement) = P(A) - P(A et B)."""
+            return p_a - p_a_and_b
+
+        def at_least_one_six(k):
+            """P(au moins un six en k lancers) = 1 - 5**k / 6**k."""
+            no_six = 1
+            for i in range(k):            # un facteur 5/6 par lancer
+                no_six = no_six * 5 / 6
+            return 1 - no_six
+
+        print(only_a(0.60, 0.30))          # 0.3 : seulement l'auto
+        print(at_least_one_six(3))         # 0.4212... = 91/216
+      explication:
+        - "<code>only_a</code> applique la zone « seulement $A$ » de la fiche : $0{,}60 - 0{,}30 = 0{,}30$."
+        - "Dans <code>at_least_one_six</code>, <code>no_six</code> part de 1 et est multiplié $k$ fois par $\\frac{5}{6}$ : on obtient $\\frac{5^k}{6^k}$, la part des suites sans six."
+        - "<code>5 / 6</code> avec une seule barre donne un nombre à virgule (0,8333…) : c'est ce qu'on veut pour une probabilité."
+        - "La dernière ligne applique le complément : $1 - \\frac{125}{216} = \\frac{91}{216} \\approx 0{,}4213$."
     depart: |
       def union(p_a, p_b, p_a_and_b):
-          """P(A or B) = P(A) + P(B) - P(A and B)."""
-          raise NotImplementedError
+          """P(A ou B) = P(A) + P(B) - P(A et B)."""
+          raise NotImplementedError   # efface cette ligne et écris ton calcul
 
       def complement(p):
-          """P(not A) = 1 - P(A)."""
-          raise NotImplementedError
+          """P(non A) = 1 - P(A)."""
+          raise NotImplementedError   # efface cette ligne et écris ton calcul
 
       def birthday(n, days=365):
-          """Probability that at least two of n people share a birthday."""
-          raise NotImplementedError
+          """Probabilité qu'au moins deux personnes sur n aient le même anniversaire."""
+          raise NotImplementedError   # efface cette ligne et écris ton calcul
     tests:
       - {nom: 'Auto ou habitation : 0,75', expr: "abs(union(0.60, 0.45, 0.30) - 0.75) < 1e-12"}
       - {nom: 'Le contraire de 0,75 vaut 0,25', expr: "abs(complement(0.75) - 0.25) < 1e-12"}
       - {nom: 'Avec 23 personnes, on dépasse une chance sur deux', expr: "birthday(23) > 0.5 > birthday(22)"}
       - {nom: '23 personnes : environ 0,5073', expr: "abs(birthday(23) - 0.5073) < 1e-4"}
       - {nom: '2 personnes et 4 jours : 1/4', expr: "abs(birthday(2, days=4) - 0.25) < 1e-12"}
+    indices:
+      - "<code>union</code> et <code>complement</code> tiennent chacune en une ligne <code>return ...</code>."
+      - "<code>birthday</code> suit le modèle de <code>at_least_one_six</code> : une variable <code>all_different = 1</code>, puis une boucle <code>for i in range(n)</code>."
+      - "Au tour <code>i</code>, la personne numéro <code>i + 1</code> doit éviter les <code>i</code> jours déjà pris : multiplie par <code>(days - i) / days</code>."
+      - "Termine par <code>return 1 - all_different</code>. Contrôle à la main : avec 2 personnes et 4 jours, $1 - \\frac{4}{4} \\times \\frac{3}{4} = \\frac{1}{4}$."
+    solution:
+      python: |
+        def union(p_a, p_b, p_a_and_b):
+            """P(A ou B) = P(A) + P(B) - P(A et B)."""
+            return p_a + p_b - p_a_and_b
+
+        def complement(p):
+            """P(non A) = 1 - P(A)."""
+            return 1 - p
+
+        def birthday(n, days=365):
+            """Probabilité qu'au moins deux personnes sur n aient le même anniversaire."""
+            all_different = 1
+            for i in range(n):
+                all_different = all_different * (days - i) / days
+            return 1 - all_different
+      explication:
+        - "<code>union(0.60, 0.45, 0.30)</code> : $0{,}60 + 0{,}45 - 0{,}30 = 0{,}75$, à un arrondi de l'ordinateur près."
+        - "<code>birthday</code> : au premier tour <code>i = 0</code>, on multiplie par $\\frac{365}{365} = 1$ ; au deuxième par $\\frac{364}{365}$, et ainsi de suite. Après 23 tours, <code>all_different</code> vaut environ 0,4927."
+        - "Le produit est égal à $\\frac{A_{365}^n}{365^n}$ (séance P02) : on calcule les fractions une à une, ce qui évite des nombres gigantesques."
 
   - type: vocabulaire
-    titre: "Vocabulary"
+    titre: "Vocabulaire anglais"
     minutes: 1
     intro: "Clique sur une carte : le terme anglais et une phrase d'entretien d'embauche."
     cartes:
