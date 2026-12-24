@@ -319,6 +319,36 @@ def test_proba_02_s01_fiche_chiffres():
     assert 36 ** 6 == 2_176_782_336 and perm(36, 6) == 1_402_410_240
 
 
+def test_proba_03_s01_positionnement():
+    with lab("probabilites"):
+        q = c.charger_seance("proba-03/s01")["etapes"][0]["questions"]
+    assert q[0]["options"][q[0]["reponse"]] == f"{0.60 + 0.45 - 0.30:.2f}".replace(".", ",")
+    assert q[1]["options"][q[1]["reponse"]] == f"{1 - 0.42:.2f}".replace(".", ",")
+    assert q[2]["options"][q[2]["reponse"]] == str(5 ** 3)
+
+
+def test_proba_03_s01_fiche_chiffres():
+    """Les chiffres de la fiche P03, recalculés."""
+    def tous_differents(n, jours=365):
+        p = Fraction(1)
+        for i in range(n):
+            p *= Fraction(jours - i, jours)
+        return p
+    assert 1 - Fraction(5 ** 3, 6 ** 3) == Fraction(91, 216) and 1 - Fraction(5 ** 4, 6 ** 4) == Fraction(671, 1296)
+    assert round(float(1 - Fraction(671, 1296)), 3) == 0.482
+    assert round(float(tous_differents(23)), 4) == 0.4927 and round(float(1 - tous_differents(23)), 4) == 0.5073
+    assert round(float(1 - tous_differents(22)), 3) == 0.476 and comb(23, 2) == 253
+    assert round(float(tous_differents(30)), 4) == 0.2937 and 365 - 29 == 336
+    assert 1 - tous_differents(3, 12) == Fraction(17, 72) == Fraction(408, 1728)
+    triple = [0.6, 0.45, 0.2, 0.3, 0.1, 0.08, 0.05]
+    a, b, c_, ab, ac, bc, abc = triple
+    assert isclose(a + b + c_ - ab - ac - bc + abc, 0.82) and isclose(a - ab - ac + abc, 0.25)
+    assert isclose(0.35 + 0.5 - 0.15, 0.7) and isclose(0.4 + 0.3 - 0.55, 0.15)
+    union = 0.28 + 0.07 + 0.05 - 0.06 - 0.04 - 0.02 + 0.01
+    assert isclose(union, 0.29) and isclose(0.28 - 0.06 - 0.04 + 0.01, 0.19)
+    assert isclose(0.07 - 0.06 - 0.02 + 0.01, 0, abs_tol=1e-12) and isclose(0.05 - 0.04 - 0.02 + 0.01, 0, abs_tol=1e-12)
+
+
 # --- Chiffres recalculés ---------------------------------------------------------------------------------------
 
 def test_stat_01_s01_calcul():
