@@ -13,7 +13,7 @@ Prérequis : vidéo 8 (loi de Poisson, absence de mémoire), vidéos 6 et 7 (esp
 
 ## 2. Loi exponentielle
 
-- **Définition.** λ > 0 : X ~ **E(λ)** a pour densité **f(x) = λ e^(−λx)** pour x ≥ 0 (0 sinon). Loi du temps d'attente du prochain événement, au rythme moyen λ.
+- **Définition.** λ > 0 : X ~ **E(λ)** a pour densité **f(x) = λ × e^(−λx)** pour x ≥ 0 (0 sinon). Loi du temps d'attente du prochain événement, au rythme moyen λ.
 - **Queue (démontrée).** **P(X > t) = e^(−λt)**, P(X ≤ t) = 1 − e^(−λt).
 - **Théorème.** **E(X) = 1/λ**, **V(X) = 1/λ²** (écart-type = moyenne).
 - **Exemple 2.1.** Taxis, moyenne 5 min, λ = 0,2 : P(X > 10) = e^(−2) ≈ 0,135.

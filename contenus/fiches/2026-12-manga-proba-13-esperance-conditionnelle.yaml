@@ -121,7 +121,7 @@ pages:
     hypotheses:
       fr: "Soit x une valeur avec P(X = x) non nulle. La loi de Y sachant X = x donne P(Y = y | X = x) = p(x, y) / P(X = x).\nL'espérance conditionnelle de Y sachant X = x est l'espérance de cette loi :"
       en: "Let x be a value with P(X = x) not zero. The distribution of Y given X = x gives P(Y = y | X = x) = p(x, y) / P(X = x).\nThe conditional expectation of Y given X = x is the mean of this distribution:"
-    formule: 'P(Y=y\mid X=x)=\dfrac{p(x,y)}{P(X=x)}\qquad E(Y\mid X=x)=\sum_y y\,P(Y=y\mid X=x)'
+    formule: 'P(Y=y\mid X=x)=\dfrac{p(x,y)}{P(X=x)}\qquad E(Y\mid X=x)=\sum_y y\times P(Y=y\mid X=x)'
     lecture: {fr: "On divise la ligne par sa marge, puis on calcule une moyenne", en: "Divide the row by its margin, then compute a mean"}
     voix:
       fr: ["Définition. Soit x une valeur de X de probabilité non nulle. La loi de Y sachant X égale x donne, pour chaque y, la probabilité conditionnelle que Y vaille y sachant que X vaut x, égale à p de x y divisé par la probabilité que X vaille x, comme dans la vidéo cinq. L'espérance conditionnelle de Y sachant X égale x est l'espérance de cette loi.",
@@ -219,7 +219,7 @@ pages:
     hypotheses:
       fr: "Si les événements B1, …, Bk forment une partition de l'univers, l'espérance de X est la moyenne des espérances\nconditionnelles, pondérée par les probabilités des groupes. Pour deux variables, E(X) = E(E(X | Y)) :"
       en: "If the events B1, …, Bk form a partition of the sample space, the mean of X is the average of the conditional means,\nweighted by the probabilities of the groups. For two variables, E(X) = E(E(X | Y)):"
-    formule: 'E(X)=\sum_{i}P(B_i)\,E(X\mid B_i)\qquad E(X)=E(E(X\mid Y))'
+    formule: 'E(X)=\sum_{i}P(B_i)\times E(X\mid B_i)\qquad E(X)=E(E(X\mid Y))'
     lecture: {fr: "La moyenne globale est la moyenne pondérée des moyennes de groupe", en: "The overall mean is the weighted mean of the group means"}
     voix:
       fr: ["Théorème, la loi de l'espérance totale. Si les événements B un à B k forment une partition de l'univers, l'espérance de X est la somme des probabilités de B i fois l'espérance de X sachant B i. Pour deux variables, l'espérance de X est l'espérance de la variable aléatoire E de X sachant Y.",
@@ -232,21 +232,21 @@ pages:
     sous_titre: {fr: "loi de l'espérance totale", en: "law of total expectation"}
     enonce: {fr: "On veut montrer que E(E(X | Y)) = E(X), pour des variables discrètes.", en: "We want to show that E(E(X | Y)) = E(X), for discrete variables."}
     lignes:
-      - {tex: 'E\left(E(X\mid Y)\right)=\sum_y P(Y=y)\sum_x x\,P(X=x\mid Y=y)'}
-      - {tex: 'P(Y=y)\,P(X=x\mid Y=y)=P(X=x,\,Y=y)'}
+      - {tex: 'E\left(E(X\mid Y)\right)=\sum_y P(Y=y)\sum_x x\times P(X=x\mid Y=y)'}
+      - {tex: 'P(Y=y)\times P(X=x\mid Y=y)=P(X=x,\,Y=y)'}
       - {tex: 'E\left(E(X\mid Y)\right)=\sum_x x\sum_y P(X=x,\,Y=y)'}
-      - {tex: 'E\left(E(X\mid Y)\right)=\sum_x x\,P(X=x)=E(X)', encadre: true}
+      - {tex: 'E\left(E(X\mid Y)\right)=\sum_x x\times P(X=x)=E(X)', encadre: true}
     voix:
       fr: ["Démonstration au tableau. On veut montrer la loi de l'espérance totale.",
-           "On écrit l'espérance de la variable E de X sachant Y : une moyenne, sur les valeurs de Y, des espérances conditionnelles.",
+           "E de X sachant Y est une variable : elle vaut E de X sachant Y égale y avec la probabilité P de Y égale y. Par la définition de l'espérance, vidéo six, on fait la somme de ces valeurs fois leurs probabilités. Et chaque E de X sachant Y égale y est elle-même la somme des x fois les probabilités conditionnelles, comme défini plus haut dans cette vidéo.",
            "La probabilité de y fois la probabilité conditionnelle donne la probabilité jointe, par les probabilités composées de la vidéo quatre.",
-           "On échange l'ordre des deux sommes.",
-           "La somme sur y des probabilités jointes est la marge de X. Il reste l'espérance de X. C'est démontré."]
+           "On échange l'ordre des deux sommes. C'est permis, car on additionne les mêmes termes, seulement dans un autre ordre.",
+           "La somme sur y des probabilités jointes donne la loi marginale de X, vue dans la vidéo onze. Il reste la somme des x fois P de X égale x, c'est-à-dire l'espérance de X. C'est démontré."]
       en: ["Proof on the board. We want to show the law of total expectation.",
-           "We write the mean of the variable E of X given Y: an average, over the values of Y, of the conditional means.",
+           "E of X given Y is a variable: it equals E of X given Y equals y with probability P of Y equals y. By the definition of the mean, video six, we add these values times their probabilities. And each E of X given Y equals y is itself the sum of x times the conditional probabilities, as defined earlier in this video.",
            "The probability of y times the conditional probability gives the joint probability, by the multiplication rule of video four.",
-           "We swap the order of the two sums.",
-           "The sum over y of the joint probabilities is the margin of X. What remains is the mean of X. It is proven."]
+           "We swap the order of the two sums. This is allowed, because we add the same terms, only in another order.",
+           "The sum over y of the joint probabilities gives the marginal distribution of X, seen in video eleven. What remains is the sum of x times P of X equals x, that is the mean of X. It is proven."]
 
   - type: calcul
     titre: {fr: "VÉRIFICATION", en: "CHECK"}
@@ -364,7 +364,7 @@ pages:
     liste:
       - {texte: {fr: "Loi conditionnelle : ligne / marge", en: "Conditional distribution: row / margin"}, a: [0, 0.3]}
       - {texte: {fr: "E(Y | X) est une variable aléatoire", en: "E(Y | X) is a random variable"}, a: [0, 0.8]}
-      - {texte: {fr: "E(X) = somme de P(Bi) E(X | Bi)", en: "E(X) = sum of P(Bi) E(X | Bi)"}, a: [1, 0.2]}
+      - {texte: {fr: "E(X) = somme de P(Bi) × E(X | Bi)", en: "E(X) = sum of P(Bi) × E(X | Bi)"}, a: [1, 0.2]}
       - {texte: {fr: "E(X) = E(E(X | Y))", en: "E(X) = E(E(X | Y))"}, a: [2, 0.1]}
     persos: [{nom: marvette-joie, x: 330, hauteur: 540}]
     voix:
@@ -378,7 +378,7 @@ pages:
   - type: retenir
     bruitages: [{nom: jingle, a: [2, 1.0, 0.4], volume: 2.5}]
     pause_fin: 3.0
-    formule: 'E(X)=E(E(X\mid Y))=\sum_i P(B_i)\,E(X\mid B_i)'
+    formule: 'E(X)=E(E(X\mid Y))=\sum_i P(B_i)\times E(X\mid B_i)'
     phrase:
       fr: "La moyenne globale est la moyenne pondérée des moyennes de groupe."
       en: "The overall mean is the weighted mean of the group means."

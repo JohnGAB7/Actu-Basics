@@ -13,7 +13,7 @@ Prerequisites: video 8 (Poisson distribution, memorylessness), videos 6 and 7 (m
 
 ## 2. Exponential distribution
 
-- **Definition.** λ > 0: X ~ **Exp(λ)** has density **f(x) = λ e^(−λx)** for x ≥ 0 (0 otherwise). Distribution of the waiting time for the next event, at average rate λ.
+- **Definition.** λ > 0: X ~ **Exp(λ)** has density **f(x) = λ × e^(−λx)** for x ≥ 0 (0 otherwise). Distribution of the waiting time for the next event, at average rate λ.
 - **Tail (proven).** **P(X > t) = e^(−λt)**, P(X ≤ t) = 1 − e^(−λt).
 - **Theorem.** **E(X) = 1/λ**, **V(X) = 1/λ²** (standard deviation = mean).
 - **Example 2.1.** Taxis, mean 5 min, λ = 0.2: P(X > 10) = e^(−2) ≈ 0.135.

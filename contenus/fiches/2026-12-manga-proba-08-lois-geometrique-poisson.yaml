@@ -125,7 +125,7 @@ pages:
     hypotheses:
       fr: "On répète une épreuve de Bernoulli de paramètre p, de façon identique et indépendante, jusqu'au premier succès.\nX est le rang du premier succès : X prend les valeurs 1, 2, 3, et ainsi de suite.\nX suit la loi géométrique de paramètre p, et pour tout entier k supérieur ou égal à 1 :"
       en: "A Bernoulli trial with parameter p is repeated, identically and independently, until the first success.\nX is the trial of the first success: X takes the values 1, 2, 3, and so on.\nX follows the geometric distribution with parameter p, and for every integer k greater than or equal to 1:"
-    formule: 'X\sim\mathcal{G}(p),\qquad P(X=k)=(1-p)^{k-1}\,p'
+    formule: 'X\sim\mathcal{G}(p),\qquad P(X=k)=(1-p)^{k-1}\times p'
     lecture: {fr: "k - 1 échecs d'abord, puis un succès", en: "k - 1 failures first, then one success"}
     voix:
       fr: ["Définition. On répète une épreuve de Bernoulli de paramètre p, de façon identique et indépendante, jusqu'au premier succès. X est le rang du premier succès, il vaut un, deux, trois, et ainsi de suite, sans limite. On dit que X suit la loi géométrique de paramètre p. Pour tout entier k à partir de un, la probabilité que X vaille k est un moins p puissance k moins un, fois p.",
@@ -156,6 +156,7 @@ pages:
 
   - type: calcul
     titre: {fr: "DÉMONSTRATION", en: "PROOF"}
+    ecriture: main
     sous_titre: {fr: "P(X > k) et somme égale à 1", en: "P(X > k) and a total of 1"}
     taille: 52
     lignes:
@@ -163,10 +164,10 @@ pages:
       - {largeur: 1100, tex: {fr: 'P(X\leq k)=1-(1-p)^k\ \to\ 1\ \ \text{quand}\ k\to+\infty', en: 'P(X\leq k)=1-(1-p)^k\ \to\ 1\ \ \text{as}\ k\to+\infty'}, a: [1, 0.4]}
     resultat: {tex: {fr: 'P(X>6)=\left(\dfrac{5}{6}\right)^6\approx 0{,}335', en: 'P(X>6)=\left(\dfrac{5}{6}\right)^6\approx 0.335'}, a: [2, 0.3]}
     voix:
-      fr: ["Démonstration. X est plus grand que k exactement quand les k premières épreuves sont des échecs. Par indépendance, la probabilité vaut un moins p puissance k. Ce résultat est l'outil le plus utile de la loi géométrique.",
+      fr: ["Démonstration. X est plus grand que k exactement quand les k premières épreuves sont des échecs. Les épreuves sont indépendantes, et la probabilité d'une suite d'événements indépendants est le produit des probabilités, vidéo quatre. La probabilité vaut donc un moins p puissance k. Ce résultat est l'outil le plus utile de la loi géométrique.",
            "Par le contraire, la probabilité que X soit inférieur ou égal à k vaut un moins un moins p puissance k. Comme un moins p est strictement entre zéro et un, ses puissances deviennent aussi petites que l'on veut, et cette probabilité tend vers un. Le succès finit donc presque sûrement par arriver, et la somme de tous les bâtons vaut bien un.",
            "Application. La probabilité de ne pas avoir de six en six lancers vaut cinq sixièmes puissance six, environ zéro virgule trois cent trente-cinq. Une fois sur trois, il faut plus de six lancers !"]
-      en: ["Proof. X is greater than k exactly when the first k trials are failures. By independence, the probability is one minus p to the power k. This result is the most useful tool of the geometric distribution.",
+      en: ["Proof. X is greater than k exactly when the first k trials are failures. The trials are independent, and the probability of a sequence of independent events is the product of the probabilities, video four. So the probability is one minus p to the power k. This result is the most useful tool of the geometric distribution.",
            "By the complement, the probability that X is less than or equal to k is one minus one minus p to the power k. Since one minus p is strictly between zero and one, its powers become as small as we like, and this probability tends to one. So success almost surely comes in the end, and the sum of all the bars does equal one.",
            "Application. The probability of no six in six rolls is five sixths to the power six, about zero point three three five. One time in three, it takes more than six rolls!"]
 
@@ -230,7 +231,7 @@ pages:
     faux: 'E(Y)=\dfrac{1}{p}'
     explication: {fr: '\text{Y = échecs avant le succès = X - 1 : valeurs 0, 1, 2, …}', en: '\text{Y = failures before the success = X - 1: values 0, 1, 2, …}'}
     cartouche: {fr: "Lis bien l'énoncé : rang du premier succès, ou nombre d'échecs avant lui ?", en: "Read carefully: trial of the first success, or number of failures before it?"}
-    correction: 'P(Y=k)=(1-p)^k\,p\qquad E(Y)=\dfrac{1}{p}-1=\dfrac{1-p}{p}'
+    correction: 'P(Y=k)=(1-p)^k\times p\qquad E(Y)=\dfrac{1}{p}-1=\dfrac{1-p}{p}'
     voix:
       fr: ["Erreur fréquente, confondre les deux conventions. À l'examen P, la loi géométrique compte souvent le nombre d'échecs avant le premier succès, que l'on note Y. Beaucoup écrivent alors que son espérance vaut un sur p.",
            "C'est faux. Y ne compte pas le succès lui-même, donc Y égale X moins un, et Y prend les valeurs zéro, un, deux, et ainsi de suite. La probabilité que Y vaille k est un moins p puissance k fois p, et l'espérance vaut un sur p moins un, soit un moins p sur p. La variance, elle, ne change pas, car retrancher un ne disperse rien."]
@@ -298,7 +299,7 @@ pages:
     hypotheses:
       fr: "Soit lambda un réel strictement positif. X suit la loi de Poisson de paramètre lambda si X prend les valeurs 0, 1, 2, …\net, pour tout entier k, P(X = k) est donnée ci-dessous. Le nombre e vaut environ 2,718 (touche e^x de la calculatrice)."
       en: "Let lambda be a real number greater than 0. X follows the Poisson distribution with parameter lambda if X takes the values 0, 1, 2, …\nand, for every integer k, P(X = k) is given below. The number e is about 2.718 (the e^x key of a calculator)."
-    formule: 'X\sim\mathcal{P}(\lambda),\qquad P(X=k)=e^{-\lambda}\,\dfrac{\lambda^k}{k!}'
+    formule: 'X\sim\mathcal{P}(\lambda),\qquad P(X=k)=e^{-\lambda}\times \dfrac{\lambda^k}{k!}'
     lecture: {fr: "lambda : nombre moyen d'événements sur la période", en: "lambda: average number of events over the period"}
     voix:
       fr: ["Définition. Soit lambda un nombre strictement positif. Une variable X suit la loi de Poisson de paramètre lambda si elle prend les valeurs entières zéro, un, deux, et ainsi de suite, et si la probabilité que X vaille k est e puissance moins lambda, fois lambda puissance k, sur k factorielle. Le nombre e vaut environ deux virgule sept cent dix-huit, et e puissance moins lambda se calcule avec la touche e puissance x de la calculatrice.",
@@ -312,10 +313,10 @@ pages:
     taille: 52
     lignes:
       - {tex: {fr: 'P(X=0)=e^{-2}\times\dfrac{2^0}{0!}=e^{-2}\approx 0{,}135', en: 'P(X=0)=e^{-2}\times\dfrac{2^0}{0!}=e^{-2}\approx 0.135'}, a: [0, 0.3]}
-      - {tex: {fr: 'P(X=1)=e^{-2}\times\dfrac{2^1}{1!}=2e^{-2}\approx 0{,}271', en: 'P(X=1)=e^{-2}\times\dfrac{2^1}{1!}=2e^{-2}\approx 0.271'}, a: [0, 0.75]}
-      - {tex: {fr: 'P(X=2)=e^{-2}\times\dfrac{2^2}{2!}=2e^{-2}\approx 0{,}271', en: 'P(X=2)=e^{-2}\times\dfrac{2^2}{2!}=2e^{-2}\approx 0.271'}, a: [1, 0.3]}
-      - {tex: {fr: 'P(X\leq 2)=(1+2+2)\,e^{-2}=5e^{-2}\approx 0{,}677', en: 'P(X\leq 2)=(1+2+2)\,e^{-2}=5e^{-2}\approx 0.677'}, a: [1, 0.75]}
-    resultat: {tex: {fr: 'P(X\geq 3)=1-5e^{-2}\approx 0{,}323', en: 'P(X\geq 3)=1-5e^{-2}\approx 0.323'}, a: [2, 0.3]}
+      - {tex: {fr: 'P(X=1)=e^{-2}\times\dfrac{2^1}{1!}=2\times e^{-2}\approx 0{,}271', en: 'P(X=1)=e^{-2}\times\dfrac{2^1}{1!}=2\times e^{-2}\approx 0.271'}, a: [0, 0.75]}
+      - {tex: {fr: 'P(X=2)=e^{-2}\times\dfrac{2^2}{2!}=2\times e^{-2}\approx 0{,}271', en: 'P(X=2)=e^{-2}\times\dfrac{2^2}{2!}=2\times e^{-2}\approx 0.271'}, a: [1, 0.3]}
+      - {tex: {fr: 'P(X\leq 2)=(1+2+2)\times e^{-2}=5\times e^{-2}\approx 0{,}677', en: 'P(X\leq 2)=(1+2+2)\times e^{-2}=5\times e^{-2}\approx 0.677'}, a: [1, 0.75]}
+    resultat: {tex: {fr: 'P(X\geq 3)=1-5\times e^{-2}\approx 0{,}323', en: 'P(X\geq 3)=1-5\times e^{-2}\approx 0.323'}, a: [2, 0.3]}
     voix:
       fr: ["Exemple résolu. Le nombre X de sinistres de demain suit la loi de Poisson de paramètre deux. Aucun sinistre, k égale zéro. Deux puissance zéro vaut un, et zéro factorielle vaut un, donc il reste e puissance moins deux, environ zéro virgule cent trente-cinq. Un sinistre, e puissance moins deux fois deux sur un, soit deux e puissance moins deux, environ zéro virgule deux cent soixante et onze.",
            "Deux sinistres, e puissance moins deux fois quatre sur deux, soit encore deux e puissance moins deux. Au plus deux sinistres, on additionne, un plus deux plus deux, cinq e puissance moins deux, environ zéro virgule six cent soixante-dix-sept.",
@@ -429,8 +430,8 @@ pages:
       en: "The number X of yearly claims of a car fleet follows the Poisson distribution with parameter 3.\nCompute (a) P(X = 0), (b) P(X = 2), (c) P(X at least 2)."
     taille: 52
     lignes:
-      - {tex: {fr: '(a)\ e^{-3}\approx 0{,}0498\qquad (b)\ e^{-3}\times\dfrac{3^2}{2!}=4{,}5\,e^{-3}\approx 0{,}224', en: '(a)\ e^{-3}\approx 0.0498\qquad (b)\ e^{-3}\times\dfrac{3^2}{2!}=4.5\,e^{-3}\approx 0.224'}, a: [1, 0.5]}
-    resultat: {tex: {fr: '(c)\ 1-\left(e^{-3}+3e^{-3}\right)=1-4e^{-3}\approx 0{,}801', en: '(c)\ 1-\left(e^{-3}+3e^{-3}\right)=1-4e^{-3}\approx 0.801'}}
+      - {tex: {fr: '(a)\ e^{-3}\approx 0{,}0498\qquad (b)\ e^{-3}\times\dfrac{3^2}{2!}=4{,}5\times e^{-3}\approx 0{,}224', en: '(a)\ e^{-3}\approx 0.0498\qquad (b)\ e^{-3}\times\dfrac{3^2}{2!}=4.5\times e^{-3}\approx 0.224'}, a: [1, 0.5]}
+    resultat: {tex: {fr: '(c)\ 1-\left(e^{-3}+3\times e^{-3}\right)=1-4\times e^{-3}\approx 0{,}801', en: '(c)\ 1-\left(e^{-3}+3\times e^{-3}\right)=1-4\times e^{-3}\approx 0.801'}}
     voix:
       fr: ["À toi ! Le nombre X de sinistres annuels d'un parc de voitures suit la loi de Poisson de paramètre trois. Calcule la probabilité de zéro sinistre, de deux sinistres, puis d'au moins deux sinistres. Mets la vidéo sur pause.",
            "Pour la question a, e puissance moins trois, environ zéro virgule zéro quatre cent quatre-vingt-dix-huit. Pour la question b, e puissance moins trois fois trois au carré sur deux factorielle, soit quatre virgule cinq e puissance moins trois, environ zéro virgule deux cent vingt-quatre.",
@@ -497,7 +498,7 @@ pages:
   - type: retenir
     bruitages: [{nom: jingle, a: [2, 1.0, 0.4], volume: 2.5}]
     pause_fin: 3.0
-    formule: 'P(X=k)=(1-p)^{k-1}p\qquad P(X=k)=e^{-\lambda}\dfrac{\lambda^k}{k!}'
+    formule: 'P(X=k)=(1-p)^{k-1}\times p\qquad P(X=k)=e^{-\lambda}\times \dfrac{\lambda^k}{k!}'
     phrase:
       fr: "Attendre le premier succès : géométrique. Compter les rares : Poisson."
       en: "Waiting for the first success: geometric. Counting rare events: Poisson."

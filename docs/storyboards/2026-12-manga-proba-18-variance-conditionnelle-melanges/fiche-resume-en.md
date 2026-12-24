@@ -17,7 +17,7 @@ Prerequisites: video 7 (variance), video 8 (Poisson distribution), video 13 (con
 ## 3. Mixtures
 
 - Group i chosen with probability pi, then X from distribution Fi: **F(x) = Σ pi Fi(x)**, **f = Σ pi fi**, **E(X^k) = Σ pi Ei(X^k)**; **V(X) = E(X²) − E(X)²** (never Σ pi Vi).
-- **Example 3.1**: 80% exponential with mean 1,000, 20% with mean 5,000: E = 1,800; E(X²) = 11,600,000; V = 8,360,000; P(X > 3,000) = 0.8 e^(−3) + 0.2 e^(−0.6) ≈ 0.1496.
+- **Example 3.1**: 80% exponential with mean 1,000, 20% with mean 5,000: E = 1,800; E(X²) = 11,600,000; V = 8,360,000; P(X > 3,000) = 0.8 × e^(−3) + 0.2 × e^(−0.6) ≈ 0.1496.
 - **Mixed Poisson**: V(N) = E(L) + V(L) > E(N): overdispersion.
 
 ## Common mistakes

@@ -15,7 +15,7 @@ Prérequis : vidéo 9 (densité, intégrales), vidéo 11 (couples discrets, marg
 ## 2. Lois marginales et indépendance
 
 - **f_X(x) = ∫ f(x, y) dy**, **f_Y(y) = ∫ f(x, y) dx**.
-- **Indépendance** ⇔ **f(x, y) = f_X(x) f_Y(y)** partout ; le support est alors un rectangle.
+- **Indépendance** ⇔ **f(x, y) = f_X(x) × f_Y(y)** partout ; le support est alors un rectangle.
 - **Exemple 2.1** : f = x + y : f_X(x) = x + 1/2, E(X) = 1/3 + 1/4 = 7/12 ; f_X f_Y ≠ f : dépendantes.
 
 ## 3. Lois conditionnelles

@@ -24,7 +24,7 @@ Prérequis : tout le parcours, vidéos 1 à 19. Rien de nouveau n'est enseigné.
 | 5 | Loi jointe (13, 16) | f_Y = 3y², f(x \| y) = 2x / y², E(X \| Y = y) = 2y/3 | 0,4 |
 | 6 | Minimum (17) | survie e^(−5t/12) | 12/5 = 2,4 ans |
 | 7 | Franchise (19) | E(Y_L) = 320, divisé par P(X > 200) = 0,8 | 400 |
-| 8 | Mélange et franchise (18, 19) | 0,3 × 1 000 e^(−0,5) | ≈ 181,96 |
+| 8 | Mélange et franchise (18, 19) | 0,3 × 1 000 × e^(−0,5) | ≈ 181,96 |
 
 ## Pièges fréquents
 

@@ -7,13 +7,13 @@ Prérequis : vidéo 5 (probabilités conditionnelles, probabilités totales, Bay
 ## 1. Espérance conditionnelle
 
 - **Loi conditionnelle.** Si P(X = x) ≠ 0 : **P(Y = y | X = x) = p(x, y) / P(X = x)** (la ligne divisée par sa marge ; somme 1).
-- **Espérance conditionnelle.** **E(Y | X = x) = Σ y P(Y = y | X = x)**.
+- **Espérance conditionnelle.** **E(Y | X = x) = Σ y × P(Y = y | X = x)**.
 - **Exemple 1.1.** Tableau de la vidéo 11 : E(Y | X = 2) = 0,1/0,2 = 0,5 ; E(Y | X = 0) = 0,2/0,5 = 0,4 ; E(Y | X = 1) = 0,1/0,3 = 1/3.
 - **E(Y | X) est une variable aléatoire** : valeurs 0,4 ; 1/3 ; 0,5 avec les probabilités de X, 0,5 ; 0,3 ; 0,2.
 
 ## 2. Loi de l'espérance totale
 
-- **Théorème (démontré).** Partition B1, …, Bk : **E(X) = Σ P(Bi) E(X | Bi)** ; deux variables : **E(X) = E(E(X | Y))**.
+- **Théorème (démontré).** Partition B1, …, Bk : **E(X) = Σ P(Bi) × E(X | Bi)** ; deux variables : **E(X) = E(E(X | Y))**.
 - **Vérification.** E(E(Y | X)) = 0,5 × 0,4 + 0,3 × 1/3 + 0,2 × 0,5 = 0,4 = E(Y).
 - **Exemple 2.1.** Prudents 70 % (0,2 sinistre par an), risqués 30 % (1,5) : E(N) = 0,14 + 0,45 = 0,59.
 

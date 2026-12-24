@@ -13,10 +13,10 @@ Prérequis : vidéos 6 et 7 (espérance, linéarité, variance, Kœnig-Huygens, 
 
 ## 2. Covariance et corrélation
 
-- **Covariance.** **Cov(X, Y) = E[(X − E(X))(Y − E(Y))] = E(XY) − E(X)E(Y)**, avec E(XY) = Σ x y p(x, y). Cov(X, X) = V(X).
+- **Covariance.** **Cov(X, Y) = E[(X − E(X))(Y − E(Y))] = E(XY) − E(X) × E(Y)**, avec E(XY) = Σ x y p(x, y). Cov(X, X) = V(X).
 - **Exemple 2.1.** E(X) = 0,7 ; E(Y) = 0,4 ; E(XY) = 0,1 + 2 × 0,1 = 0,3 ; Cov = 0,3 − 0,28 = 0,02.
 - **Indépendance ⇒ Cov = 0**, mais la réciproque est fausse : X ∈ {−1, 0, 1} (¼, ½, ¼) et Y = X² ont une covariance nulle et sont dépendantes.
-- **Corrélation.** **ρ = Cov(X, Y) / (σ(X) σ(Y))**, sans unité, entre −1 et 1 : mesure le lien linéaire.
+- **Corrélation.** **ρ = Cov(X, Y) / (σ(X) × σ(Y))**, sans unité, entre −1 et 1 : mesure le lien linéaire.
 
 ## 3. Somme de variables aléatoires
 

@@ -7,13 +7,13 @@ Prerequisites: video 5 (conditional probability, total probability, Bayes), vide
 ## 1. Conditional expectation
 
 - **Conditional distribution.** If P(X = x) ≠ 0: **P(Y = y | X = x) = p(x, y) / P(X = x)** (the row divided by its margin; sums to 1).
-- **Conditional expectation.** **E(Y | X = x) = Σ y P(Y = y | X = x)**.
+- **Conditional expectation.** **E(Y | X = x) = Σ y × P(Y = y | X = x)**.
 - **Example 1.1.** Table of video 11: E(Y | X = 2) = 0.1/0.2 = 0.5; E(Y | X = 0) = 0.2/0.5 = 0.4; E(Y | X = 1) = 0.1/0.3 = 1/3.
 - **E(Y | X) is a random variable**: values 0.4, 1/3, 0.5 with the probabilities of X, 0.5, 0.3, 0.2.
 
 ## 2. Law of total expectation
 
-- **Theorem (proven).** Partition B1, …, Bk: **E(X) = Σ P(Bi) E(X | Bi)**; two variables: **E(X) = E(E(X | Y))**.
+- **Theorem (proven).** Partition B1, …, Bk: **E(X) = Σ P(Bi) × E(X | Bi)**; two variables: **E(X) = E(E(X | Y))**.
 - **Check.** E(E(Y | X)) = 0.5 × 0.4 + 0.3 × 1/3 + 0.2 × 0.5 = 0.4 = E(Y).
 - **Example 2.1.** Careful 70% (0.2 claims a year), risky 30% (1.5): E(N) = 0.14 + 0.45 = 0.59.
 

@@ -17,7 +17,7 @@ Prérequis : vidéo 7 (variance), vidéo 8 (loi de Poisson), vidéo 13 (espéran
 ## 3. Mélanges de lois
 
 - Groupe i choisi avec la probabilité pi, puis X dans la loi Fi : **F(x) = Σ pi Fi(x)**, **f = Σ pi fi**, **E(X^k) = Σ pi Ei(X^k)** ; **V(X) = E(X²) − E(X)²** (jamais Σ pi Vi).
-- **Exemple 3.1** : 80 % exponentielle de moyenne 1 000, 20 % de moyenne 5 000 : E = 1 800 ; E(X²) = 11 600 000 ; V = 8 360 000 ; P(X > 3 000) = 0,8 e^(−3) + 0,2 e^(−0,6) ≈ 0,1496.
+- **Exemple 3.1** : 80 % exponentielle de moyenne 1 000, 20 % de moyenne 5 000 : E = 1 800 ; E(X²) = 11 600 000 ; V = 8 360 000 ; P(X > 3 000) = 0,8 × e^(−3) + 0,2 × e^(−0,6) ≈ 0,1496.
 - **Poisson mélangée** : V(N) = E(L) + V(L) > E(N) : surdispersion.
 
 ## Erreurs fréquentes

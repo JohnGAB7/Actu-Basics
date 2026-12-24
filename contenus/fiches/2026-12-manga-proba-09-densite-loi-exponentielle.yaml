@@ -162,7 +162,7 @@ pages:
     hypotheses:
       fr: "Pour une variable continue, une valeur précise a une probabilité nulle : une aire de largeur zéro est nulle.\nDonc les inégalités larges ou strictes donnent la même probabilité. Les sommes deviennent des intégrales :"
       en: "For a continuous variable, a single value has probability zero: an area of width zero is zero.\nSo strict or non-strict inequalities give the same probability. Sums become integrals:"
-    formule: 'P(X=a)=0,\qquad E(X)=\int x\,f(x)\,dx,\qquad V(X)=\int x^2f(x)\,dx-E(X)^2'
+    formule: 'P(X=a)=0,\qquad E(X)=\int x\times f(x)\,dx,\qquad V(X)=\int x^2\times f(x)\,dx-E(X)^2'
     lecture: {fr: "Comme au discret, en remplaçant somme par intégrale", en: "As in the discrete case, replacing sums with integrals"}
     voix:
       fr: ["Propriétés. Pour une variable continue, la probabilité d'une valeur précise est nulle, car c'est l'aire d'un segment de largeur zéro. Attendre exactement trois minutes, pile, a une probabilité nulle. Conséquence pratique, inférieur ou strictement inférieur, c'est la même probabilité.",
@@ -175,8 +175,8 @@ pages:
     sous_titre: {fr: "espérance et variance de la réparation", en: "mean and variance of the repair"}
     taille: 52
     lignes:
-      - {tex: {fr: 'E(X)=\int_0^2 x\cdot\dfrac{x}{2}\,dx=\left[\dfrac{x^3}{6}\right]_0^2=\dfrac{8}{6}=\dfrac{4}{3}\approx 1{,}333', en: 'E(X)=\int_0^2 x\cdot\dfrac{x}{2}\,dx=\left[\dfrac{x^3}{6}\right]_0^2=\dfrac{8}{6}=\dfrac{4}{3}\approx 1.333'}, a: [0, 0.5]}
-      - {tex: 'E(X^2)=\int_0^2 x^2\cdot\dfrac{x}{2}\,dx=\left[\dfrac{x^4}{8}\right]_0^2=\dfrac{16}{8}=2', a: [1, 0.4]}
+      - {tex: {fr: 'E(X)=\int_0^2 x\times\dfrac{x}{2}\,dx=\left[\dfrac{x^3}{6}\right]_0^2=\dfrac{8}{6}=\dfrac{4}{3}\approx 1{,}333', en: 'E(X)=\int_0^2 x\times\dfrac{x}{2}\,dx=\left[\dfrac{x^3}{6}\right]_0^2=\dfrac{8}{6}=\dfrac{4}{3}\approx 1.333'}, a: [0, 0.5]}
+      - {tex: 'E(X^2)=\int_0^2 x^2\times\dfrac{x}{2}\,dx=\left[\dfrac{x^4}{8}\right]_0^2=\dfrac{16}{8}=2', a: [1, 0.4]}
     resultat: {tex: {fr: 'V(X)=2-\left(\dfrac{4}{3}\right)^2=\dfrac{2}{9}\approx 0{,}222', en: 'V(X)=2-\left(\dfrac{4}{3}\right)^2=\dfrac{2}{9}\approx 0.222'}, a: [2, 0.2]}
     voix:
       fr: ["Exemple résolu. L'espérance est l'intégrale de zéro à deux de x fois x sur deux, c'est-à-dire de x au carré sur deux. Une primitive est x au cube sur six. En deux, huit sixièmes, en zéro, zéro. L'espérance vaut quatre tiers, environ un virgule trois cent trente-trois heure, soit une heure et vingt minutes.",
@@ -207,7 +207,7 @@ pages:
       en: "X has density f(x) = c x² on [0, 3], and 0 elsewhere.\nFind c, then compute P(X less than 1)."
     taille: 54
     lignes:
-      - {tex: '\int_0^3 c\,x^2\,dx=c\left[\dfrac{x^3}{3}\right]_0^3=9c=1\ \Rightarrow\ c=\dfrac{1}{9}', a: [1, 0.5]}
+      - {tex: '\int_0^3 c\times x^2\,dx=c\left[\dfrac{x^3}{3}\right]_0^3=9c=1\ \Rightarrow\ c=\dfrac{1}{9}', a: [1, 0.5]}
     resultat: {tex: {fr: 'P(X<1)=\left[\dfrac{x^3}{27}\right]_0^1=\dfrac{1}{27}\approx 0{,}037', en: 'P(X<1)=\left[\dfrac{x^3}{27}\right]_0^1=\dfrac{1}{27}\approx 0.037'}}
     voix:
       fr: ["À toi ! X a pour densité c x au carré entre zéro et trois, et zéro ailleurs. Trouve la constante c, puis calcule la probabilité que X soit inférieur à un. Mets la vidéo sur pause.",
@@ -260,7 +260,7 @@ pages:
     hypotheses:
       fr: "Soit lambda un réel strictement positif. X suit la loi exponentielle de paramètre lambda si X a pour densité\nf(x) = lambda e^(-lambda x) pour x positif, et 0 pour x négatif. Lambda est le rythme moyen des événements."
       en: "Let lambda be a real number greater than 0. X follows the exponential distribution with parameter lambda if X has density\nf(x) = lambda e^(-lambda x) for x non-negative, and 0 for x negative. Lambda is the average rate of events."
-    formule: 'X\sim\mathcal{E}(\lambda),\qquad f(x)=\lambda\,e^{-\lambda x}\quad (x\geq 0)'
+    formule: 'X\sim\mathcal{E}(\lambda),\qquad f(x)=\lambda\times e^{-\lambda x}\quad (x\geq 0)'
     lecture: {fr: "La loi du temps d'attente du prochain événement", en: "The distribution of the waiting time for the next event"}
     voix:
       fr: ["Définition. Soit lambda un nombre strictement positif. X suit la loi exponentielle de paramètre lambda si X a pour densité lambda fois e puissance moins lambda x, pour x positif, et zéro pour x négatif.",
@@ -270,10 +270,11 @@ pages:
 
   - type: calcul
     titre: {fr: "DÉMONSTRATION", en: "PROOF"}
+    ecriture: main
     sous_titre: {fr: "la queue P(X > t)", en: "the tail P(X > t)"}
     taille: 52
     lignes:
-      - {tex: 'P(X>t)=\int_t^{+\infty}\lambda e^{-\lambda x}\,dx=\left[-e^{-\lambda x}\right]_t^{+\infty}=0-\left(-e^{-\lambda t}\right)', a: [0, 0.6]}
+      - {tex: 'P(X>t)=\int_t^{+\infty}\lambda\times e^{-\lambda x}\,dx=\left[-e^{-\lambda x}\right]_t^{+\infty}=0-\left(-e^{-\lambda t}\right)', a: [0, 0.6]}
       - {tex: {fr: 't=0\ :\ P(X>0)=e^{0}=1\ \ \text{(aire totale)}', en: 't=0:\ P(X>0)=e^{0}=1\ \ \text{(total area)}'}, a: [1, 0.4]}
     resultat: {tex: 'P(X>t)=e^{-\lambda t}\qquad P(X\leq t)=1-e^{-\lambda t}', a: [2, 0.2]}
     voix:

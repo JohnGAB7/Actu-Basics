@@ -12,7 +12,7 @@ Prérequis : vidéo 6 (espérance), vidéos 9 et 10 (lois exponentielle et unifo
 
 - Paiement par sinistre : **Y_L = (X − d)+ = max(X − d, 0)** ; **E(Y_L) = ∫_d^∞ S(x) dx**.
 - Paiement par paiement : **E(Y_P) = E(X − d | X > d) = E(Y_L) / S(d)**.
-- **Exemple 1.1** : exponentielle de moyenne 1 000, d = 500 : E(Y_L) = 1 000 e^(−0,5) ≈ 606,53 ; E(Y_P) = 1 000 (absence de mémoire).
+- **Exemple 1.1** : exponentielle de moyenne 1 000, d = 500 : E(Y_L) = 1 000 × e^(−0,5) ≈ 606,53 ; E(Y_P) = 1 000 (absence de mémoire).
 
 ## 3. Perte maximale couverte u (plafond)
 

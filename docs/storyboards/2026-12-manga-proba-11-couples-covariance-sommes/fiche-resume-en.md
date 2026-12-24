@@ -13,10 +13,10 @@ Prerequisites: videos 6 and 7 (mean, linearity, variance, shortcut formula, V(aX
 
 ## 2. Covariance and correlation
 
-- **Covariance.** **Cov(X, Y) = E[(X − E(X))(Y − E(Y))] = E(XY) − E(X)E(Y)**, with E(XY) = Σ x y p(x, y). Cov(X, X) = V(X).
+- **Covariance.** **Cov(X, Y) = E[(X − E(X))(Y − E(Y))] = E(XY) − E(X) × E(Y)**, with E(XY) = Σ x y p(x, y). Cov(X, X) = V(X).
 - **Example 2.1.** E(X) = 0.7; E(Y) = 0.4; E(XY) = 0.1 + 2 × 0.1 = 0.3; Cov = 0.3 − 0.28 = 0.02.
 - **Independence ⇒ Cov = 0**, but the converse is false: X ∈ {−1, 0, 1} (¼, ½, ¼) and Y = X² have zero covariance and are dependent.
-- **Correlation.** **ρ = Cov(X, Y) / (σ(X) σ(Y))**, no unit, between −1 and 1: measures the linear link.
+- **Correlation.** **ρ = Cov(X, Y) / (σ(X) × σ(Y))**, no unit, between −1 and 1: measures the linear link.
 
 ## 3. Sums of random variables
 

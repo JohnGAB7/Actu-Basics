@@ -12,7 +12,7 @@ Prerequisites: video 6 (mean), videos 9 and 10 (exponential and uniform distribu
 
 - Payment per loss: **Y_L = (X − d)+ = max(X − d, 0)**; **E(Y_L) = ∫_d^∞ S(x) dx**.
 - Payment per payment: **E(Y_P) = E(X − d | X > d) = E(Y_L) / S(d)**.
-- **Example 1.1**: exponential with mean 1,000, d = 500: E(Y_L) = 1,000 e^(−0.5) ≈ 606.53; E(Y_P) = 1,000 (memoryless property).
+- **Example 1.1**: exponential with mean 1,000, d = 500: E(Y_L) = 1,000 × e^(−0.5) ≈ 606.53; E(Y_P) = 1,000 (memoryless property).
 
 ## 3. Maximum covered loss u (policy limit)
 

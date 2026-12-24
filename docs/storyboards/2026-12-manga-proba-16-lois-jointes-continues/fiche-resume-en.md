@@ -15,7 +15,7 @@ Prerequisites: video 9 (densities, integrals), video 11 (discrete pairs, margins
 ## 2. Marginals and independence
 
 - **f_X(x) = ∫ f(x, y) dy**, **f_Y(y) = ∫ f(x, y) dx**.
-- **Independence** ⇔ **f(x, y) = f_X(x) f_Y(y)** everywhere; the support is then a rectangle.
+- **Independence** ⇔ **f(x, y) = f_X(x) × f_Y(y)** everywhere; the support is then a rectangle.
 - **Example 2.1**: f = x + y: f_X(x) = x + 1/2, E(X) = 1/3 + 1/4 = 7/12; f_X f_Y ≠ f: dependent.
 
 ## 3. Conditional distributions

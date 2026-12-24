@@ -24,7 +24,7 @@ In Exam P: 30 questions in 3 hours, about 6 minutes per question.
 | 5 | Joint distribution (13, 16) | f_Y = 3y², f(x \| y) = 2x / y², E(X \| Y = y) = 2y/3 | 0.4 |
 | 6 | Minimum (17) | survival e^(−5t/12) | 12/5 = 2.4 years |
 | 7 | Deductible (19) | E(Y_L) = 320, divided by P(X > 200) = 0.8 | 400 |
-| 8 | Mixture and deductible (18, 19) | 0.3 × 1,000 e^(−0.5) | ≈ 181.96 |
+| 8 | Mixture and deductible (18, 19) | 0.3 × 1,000 × e^(−0.5) | ≈ 181.96 |
 
 ## Common traps
 
