@@ -527,7 +527,7 @@ def plan_parcours(parcours: dict, langue: str) -> str:
                 f'<span class="pl-c"><span class="pl-code mono">{e(code)}</span><span class="pl-t">{e(nom)}</span>'
                 f'<span class="pl-en">{e(mod_sous(m, langue))}</span></span><span class="pl-s">{etat}</span></a></li>')
         if lignes:
-            blocs.append(f'<section class="pl-dom"><h3 class="pl-dom-t"><a href="{d["id"]}/index.html">{e(dom_titre(d, langue))}</a></h3>'
+            blocs.append(f'<section class="pl-dom"><h3 class="pl-dom-t"><a href="{d["id"]}/index.html">{e(dom_court(d, langue))}</a></h3>'
                          f'<ol class="pl-list">{"".join(lignes)}</ol></section>')
     futur = ""
     if futurs:
