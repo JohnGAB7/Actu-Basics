@@ -31,6 +31,11 @@ EXEMPLES = {
     "ecarts_moyenne": ({"valeurs": [12, 15, 9, 20, 14]}, 4),
     "fraction_grille": ({"numerateur": 18, "denominateur": 24}, 4),
     "histogramme": ({"bornes": [0, 10, 20, 30], "effectifs": [4, 9, 5]}, 4),
+    "quantiles_rangs": ({"valeurs": [9, 12, 6, 11, 14, 8, 10], "quantiles": [{"ordre": 0.25, "nom": "Q_1"},
+                                                                          {"ordre": 0.75, "nom": "Q_3"}]}, 4),
+    "quantile_cumule": ({"bornes": [0, 10, 20, 30], "effectifs": [4, 9, 5], "ordre": 0.25, "nom": "Q_1"}, 4),
+    "dispersion": ({"valeurs": [6, 7, 8, 9, 10], "glisse": 20, "axe": {"min": 0, "max": 20, "pas": 5}}, 4),
+    "boite_moustaches": ({"series": [{"nom": "A", "valeurs": [6, 7, 8, 9, 10]}], "axe": {"min": 0, "max": 20, "pas": 5}}, 4),
     "portefeuille": ({"contrats": 2000, "probabilite": 3, "cout": 400, "franchise": 50}, 4),
     "croissance": ({"capital": 1000, "taux": 10, "annees": 5}, 4),
     "actualisation": ({"taux": 5, "flux": [[2, 2000], [5, 3000]]}, 4),
@@ -78,6 +83,10 @@ def test_chaque_animation_a_un_exemple_et_un_nombre_d_etapes(nom):
     ("prix_rendement", {"nominal": 1000, "coupon": 5, "annees": 5, "rendements": [6, 4]}),
     ("axe_tronque", {"abscisses": ["a", "b"], "valeurs": [100, 160], "tronque": {"min": 140, "max": 150, "pas": 2}}),
     ("somme", {}),
+    ("quantiles_rangs", {"valeurs": [1, 2, 3, 4], "quantiles": [{"ordre": 1.2, "nom": "q"}]}),
+    ("quantile_cumule", {"bornes": [0, 10, 20], "effectifs": [4, 0], "ordre": 0.5, "nom": "Me"}),
+    ("dispersion", {"valeurs": [6, 7, 8, 9], "glisse": 8, "axe": {"min": 0, "max": 20, "pas": 5}}),
+    ("boite_moustaches", {"series": [{"nom": "A", "valeurs": [6, 7, 8, 30]}], "axe": {"min": 0, "max": 20, "pas": 5}}),
     ("arbre_bayes", {"classes": [{"nom": "J", "court": "J", "poids": 20, "taux": 15},
                                  {"nom": "A", "court": "A", "poids": 70, "taux": 5}], "evenement": "s"}),
     ("arbre_bayes", {"classes": [{"nom": "J", "court": "J", "poids": 100, "taux": 15}], "evenement": "s"}),
@@ -93,6 +102,25 @@ def test_chaque_animation_a_un_exemple_et_un_nombre_d_etapes(nom):
 def test_donnees_incoherentes_refusees(animation, donnees):
     with pytest.raises(PageInvalide):
         ANIMATIONS[animation](donnees)
+
+
+def test_quantiles_regle_du_cours_et_definition():
+    """Règle np (vidéo 8) : valeurs de la fiche, et les deux conditions de la définition formelle."""
+    from lmec.manga.vectoriel.catalogue import quantile, rang_quantile
+    a = [9, 12, 6, 11, 14, 8, 10, 7, 13, 11, 9]
+    b = [1, 2, 3, 5, 8, 10, 12, 15, 17, 18, 19]
+    contrats = [9, 14, 4, 20, 12, 7, 30, 15, 6, 23, 10, 18]
+    sinistres = [20, 25, 30, 40, 45, 50, 55, 60, 70, 75, 80, 100, 110, 120, 210]
+    q = lambda v: [quantile(v, p) for p in (0.25, 0.5, 0.75)]              # noqa: E731
+    assert q(a) == [8, 10, 12] and q(b) == [3, 10, 17]
+    assert q(contrats) == [8, 13, 19] and q(sinistres) == [40, 60, 100]
+    assert q([12, 5, 9, 15, 8, 17, 11]) == [8, 11, 15]
+    assert quantile([12, 15, 18, 20, 24, 30, 36, 45, 60, 95], 0.9) == 77.5
+    assert rang_quantile(0.1, 30) == (3, 4)                                # 0.1 × 30 = 3 exactement, sans arrondi binaire
+    for v in (a, b, contrats, sinistres):
+        for p in (0.1, 0.25, 0.5, 0.75, 0.9):
+            x = quantile(v, p)
+            assert sum(y <= x for y in v) >= p * len(v) - 1e-9 and sum(y >= x for y in v) >= (1 - p) * len(v) - 1e-9
 
 
 def test_animation_inconnue_refusee():
