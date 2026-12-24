@@ -231,8 +231,8 @@ def aire_substitution(o, d):
     bg = [G.aire(f, xs[i], xs[i + 1], CLAIR[OR] if i == k else CLAIR[BLEU], 14, 4) for i in range(n)]
     bd = [D.aire(g, xs[i] ** 2, xs[i + 1] ** 2, CLAIR[OR] if i == k else CLAIR[BLEU], 14, 4) for i in range(n)]
     cg, cd = G.courbe(f, 0, b, ENCRE, 9).set_z_index(4), D.courbe(g, 0, B, ENCRE, 9).set_z_index(4)
-    tg = o.formule(r"x\,e^{-x^2}", taille=80).move_to(o.px((G.x0 + G.x1) / 2, y0 + 84))
-    td = o.formule(r"\dfrac{1}{2}\,e^{-u}", taille=80).move_to(o.px((D.x0 + D.x1) / 2, y0 + 84))
+    tg = o.formule(r"x\times e^{-x^2}", taille=80).move_to(o.px((G.x0 + G.x1) / 2, y0 + 84))
+    td = o.formule(r"\dfrac{1}{2}\times e^{-u}", taille=80).move_to(o.px((D.x0 + D.x1) / 2, y0 + 84))
     aire = 0.5 * (1 - math.exp(-B))
 
     def e_x():
@@ -250,7 +250,7 @@ def aire_substitution(o, d):
 
     def e_egal():
         c = [o.carte(o.formule(s, taille=62), fond=OR).move_to(o.px((R.x0 + R.x1) / 2, y1 - 88)) for R, s in
-             ((G, rf"\int_0^{int(b) if b % 1 == 0 else tex(court(b, lg))}x\,e^{{-x^2}}dx\approx {num(aire, lg, 4)}"),
+             ((G, rf"\int_0^{int(b) if b % 1 == 0 else tex(court(b, lg))}x\times e^{{-x^2}}dx\approx {num(aire, lg, 4)}"),
               (D, rf"\int_0^{int(B) if B % 1 == 0 else tex(court(B, lg))}\frac{{1}}{{2}}\,e^{{-u}}du\approx {num(aire, lg, 4)}"))]
         eg = o.formule("=", taille=110, couleur=ALERTE).move_to(o.px(m - 10, y1 - 88))
         return o.Suite([[mn.FadeIn(c[0], scale=1.2)], [mn.FadeIn(c[1], scale=1.2), mn.FadeIn(eg)], 0.8])
@@ -448,7 +448,7 @@ def cases_polaires(o, d):
 
     def e_courbe():
         fl = mn.Arrow(o.px(gx + cote + 80, (haut + bas) / 2), o.px(px - 70, (haut + bas) / 2), color=ALERTE, stroke_width=10, buff=0)
-        t = mn.VGroup(o.formule(r"x=r\cos\theta", taille=62, couleur=ALERTE), o.formule(r"y=r\sin\theta", taille=62, couleur=ALERTE)) \
+        t = mn.VGroup(o.formule(r"x=r\times\cos\theta", taille=62, couleur=ALERTE), o.formule(r"y=r\times\sin\theta", taille=62, couleur=ALERTE)) \
             .arrange(mn.DOWN, buff=o.lg_px(12)).next_to(fl, mn.UP, buff=o.lg_px(20))
         if t.width > fl.width * 1.05:
             t.scale_to_fit_width(fl.width * 1.05).next_to(fl, mn.UP, buff=o.lg_px(20))
@@ -470,8 +470,8 @@ def cases_polaires(o, d):
         seg = mn.Line(pol(i2, a), pol(i2 + 1, a), color=BLEU, stroke_width=14).set_z_index(6)
         ar = mn.VMobject(color=ALERTE, stroke_width=14).set_points_as_corners([pol(i2 + 1, a + (b - a) * k / 16) for k in range(17)]).set_z_index(6)
         t1 = o.formule(r"dr", taille=60, couleur=BLEU).move_to(pol(i2 + 0.72, a - 0.13)).set_z_index(7)
-        t2 = o.formule(r"r\,d\theta", taille=64, couleur=ALERTE).move_to(pol(i2 + 1.5, (a + b) / 2)).set_z_index(7)
-        carte = o.carte(o.formule(r"dx\,dy=r\,dr\,d\theta", taille=72), fond=OR).move_to(o.px((gx + cote + px) / 2 - 70, y0 + 76)).set_z_index(9)
+        t2 = o.formule(r"r\times d\theta", taille=64, couleur=ALERTE).move_to(pol(i2 + 1.6, (a + b) / 2)).set_z_index(7)
+        carte = o.carte(o.formule(r"dx\,dy=r\times dr\,d\theta", taille=72), fond=OR).move_to(o.px((gx + cote + px) / 2 - 95, y0 + 76)).set_z_index(9)
         fond1 = mn.Rectangle(width=t1.width + o.lg_px(8), height=t1.height + o.lg_px(6), stroke_width=0, fill_color=BLANC, fill_opacity=1).move_to(t1).set_z_index(6)
         return o.Suite([[mn.Create(seg), mn.FadeIn(fond1), mn.FadeIn(t1)], [mn.Create(ar), mn.FadeIn(t2)], [mn.FadeIn(carte, scale=1.2)], 0.6])
 
@@ -530,7 +530,7 @@ def cloche_aire(o, d):
             o.scene.remove(etat["c"])
             o.scene.add(mn.always_redraw(courbe))
             return []
-        carte = C.poser(o.formule(r"\varphi(x)=\dfrac{1}{\sqrt{2\pi}}\,e^{-x^2/2}", taille=80), fond=OR)
+        carte = C.poser(o.formule(r"\varphi(x)=\dfrac{1}{\sqrt{2\pi}}\times e^{-x^2/2}", taille=80), fond=OR)
         return o.Suite([vivre, [k.animate(rate_func=mn.smooth).set_value(1 / rac)], [mn.FadeIn(carte, scale=1.2)], 0.6])
 
     return [e_courbe, e_aire, e_exact, e_divise]
