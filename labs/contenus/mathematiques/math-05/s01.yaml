@@ -1,0 +1,150 @@
+# Séance 1 du module M05 (Matrices, systèmes, projections et SVD), Parcours mathématiques (JG, 24/12/2026).
+# Exemple fictif : Actu-Basics Assurance, une entreprise fictive. Les chiffres sont recalculés par tests/test_parcours_seances.py.
+# La vidéo correspondante sera ajoutée ici (étape « video » et bloc actu_basics) dès sa sortie sur YouTube.
+id: math-05/s01
+module: math-05
+titre: "Matrices : produit, déterminant, inverse et systèmes 2 × 2"
+en: "Matrices: product, determinant, inverse and 2 × 2 systems"
+duree: 25
+
+etapes:
+  - type: rappel
+    titre: "Le rappel"
+    minutes: 10
+    blocs:
+      - p: >-
+          <b>Matrice.</b> Une <b>matrice</b> <i>(matrix)</i> $n \times m$ est un tableau de nombres à $n$ lignes et $m$
+          colonnes ; $a_{ij}$ est le coefficient de la ligne $i$ et de la colonne $j$. Le <b>produit</b> $AB$ d'une matrice
+          $n \times m$ par une matrice $m \times p$ est la matrice $n \times p$ de coefficients :
+      - formule: |
+          (AB)_{ij} = \sum_{k=1}^{m} a_{ik}\,b_{kj}
+      - p: >-
+          En clair : le coefficient $(i, j)$ est la ligne $i$ de $A$ « multipliée » par la colonne $j$ de $B$, terme à terme,
+          puis additionnée. Le nombre de colonnes de $A$ doit égaler le nombre de lignes de $B$. En général,
+          $AB \neq BA$ : l'ordre compte.
+      - p: >-
+          <b>Déterminant et inverse 2 × 2.</b> Pour $A = \begin{pmatrix} a & b \\ c & d \end{pmatrix}$, le
+          <b>déterminant</b> <i>(determinant)</i> est $\det A = ad - bc$. Si $\det A \neq 0$, $A$ a une <b>inverse</b>
+          <i>(inverse)</i> $A^{-1}$, telle que $A A^{-1} = A^{-1} A = I$ :
+      - formule: |
+          A^{-1} = \frac{1}{ad - bc} \begin{pmatrix} d & -b \\ -c & a \end{pmatrix}
+      - p: >-
+          <b>Système linéaire.</b> Le système $ax + by = e$, $cx + dy = f$ s'écrit $A \begin{pmatrix} x \\ y \end{pmatrix}
+          = \begin{pmatrix} e \\ f \end{pmatrix}$. Si $\det A \neq 0$, sa solution unique est
+          $\begin{pmatrix} x \\ y \end{pmatrix} = A^{-1} \begin{pmatrix} e \\ f \end{pmatrix}$, soit
+          $x = \frac{de - bf}{ad - bc}$ et $y = \frac{af - ce}{ad - bc}$ (règle de Cramer).
+      - note: >-
+          Erreurs fréquentes : multiplier coefficient par coefficient au lieu de ligne par colonne ; croire que $AB = BA$ ;
+          oublier le signe moins dans $ad - bc$. Si $\det A = 0$, le système a soit aucune solution, soit une infinité.
+      - sources:
+          - {titre: "Parcours mathématiques, plan du module M05", detail: "Matrices, systèmes, projections et SVD"}
+          - {titre: "Strang, Introduction to Linear Algebra, cours MIT 18.06 (libre)", url: "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/", detail: "Produit de matrices, inverse, systèmes linéaires"}
+
+  - type: quiz
+    titre: "Vérifie"
+    minutes: 3
+    intro: "Quatre questions. Réponds sans relire le rappel."
+    questions:
+      - q: "Que vaut le déterminant de la matrice de lignes (2, 5) et (1, 3) ?"
+        options: ["11", "1", "−1"]
+        reponse: 1
+        pourquoi:
+          rappel: >-
+            Pour une matrice 2 × 2, $\det = ad - bc$.
+          formule: |-
+            2 \times 3 - 5 \times 1
+          exemple: >-
+            $6 - 5 = 1$.
+          piege: >-
+            11 additionne au lieu de soustraire ; −1 calcule $bc - ad$.
+      - q: "A est 2 × 3 et B est 3 × 4. Quelle est la taille de AB ?"
+        options: ["2 × 4", "3 × 3", "4 × 2"]
+        reponse: 0
+        pourquoi:
+          rappel: >-
+            $(n \times m)(m \times p)$ donne $n \times p$ : on garde les lignes de $A$ et les colonnes de $B$.
+          formule: |-
+            (2 \times 3)(3 \times 4) = 2 \times 4
+          exemple: >-
+            Les deux 3 « au milieu » doivent être égaux, puis disparaissent.
+          piege: >-
+            4 × 2 inverse les deux tailles : les lignes viennent de $A$, les colonnes de $B$.
+      - q: "Pour deux matrices carrées A et B de même taille, a-t-on AB = BA ?"
+        options: ["Toujours", "Pas en général", "Jamais"]
+        reponse: 1
+        pourquoi:
+          rappel: >-
+            Le produit de matrices n'est pas commutatif.
+          formule: |-
+            AB \neq BA \;\text{en général}
+          exemple: >-
+            Avec $A$ de lignes (1, 1) et (0, 1), et $B$ de lignes (1, 0) et (1, 1) : $AB$ a pour lignes (2, 1) et (1, 1), mais $BA$ a pour lignes (1, 1) et (1, 2).
+          piege: >-
+            « Jamais » est faux aussi : par exemple, $A I = I A$.
+      - q: "Une matrice diagonale a pour coefficients 2 et 4 sur sa diagonale. Quelle est son inverse ?"
+        options: ["la matrice diagonale de coefficients 1/2 et 1/4", "la matrice diagonale de coefficients −2 et −4", "la matrice diagonale de coefficients 4 et 2"]
+        reponse: 0
+        pourquoi:
+          rappel: >-
+            On inverse chaque coefficient diagonal : le produit doit donner l'identité.
+          formule: |-
+            2 \times \tfrac{1}{2} = 1 \quad 4 \times \tfrac{1}{4} = 1
+          exemple: >-
+            Avec la formule : $\det = 8$, et $\frac{1}{8}$ fois la matrice de diagonale 4 et 2 donne la diagonale $\frac{1}{2}$ et $\frac{1}{4}$.
+          piege: >-
+            −2 et −4 confond inverse et opposé.
+
+  - type: calcul
+    titre: "À la main"
+    minutes: 5
+    intro: >-
+      Actu-Basics Assurance, une entreprise fictive, cherche deux primes $x$ et $y$ (en centaines d'euros) telles que
+      $3x + y = 7$ et $2x + 4y = 18$. Avec $A = \begin{pmatrix} 3 & 1 \\ 2 & 4 \end{pmatrix}$, calcule $\det A$, la solution
+      $x$ et $y$, et le coefficient de la ligne 2, colonne 1 de $A^2 = A \times A$.
+    donnees:
+      entetes: ['Équation', '$x$', '$y$', 'Second membre']
+      lignes: [['1', '3', '1', '7'], ['2', '2', '4', '18']]
+    champs:
+      - {cle: det, libelle: '$\det A$', valeur: 10.0, tolerance: 0.005}
+      - {cle: x, libelle: '$x$', valeur: 1.0, tolerance: 0.005}
+      - {cle: y, libelle: '$y$', valeur: 4.0, tolerance: 0.005}
+      - {cle: a2_21, libelle: '$(A^2)_{21}$', valeur: 14.0, tolerance: 0.005}
+    solution: |
+      $\det A = 3 \times 4 - 1 \times 2 = 12 - 2 = 10$.
+      $x = \frac{4 \times 7 - 1 \times 18}{10} = \frac{28 - 18}{10} = 1$ ; $y = \frac{3 \times 18 - 2 \times 7}{10} = \frac{54 - 14}{10} = 4$. Vérification : $3 + 4 = 7$ et $2 + 16 = 18$.
+      $(A^2)_{21}$ : ligne 2 de $A$ par colonne 1 de $A$, $2 \times 3 + 4 \times 2 = 6 + 8 = 14$.
+
+  - type: code
+    titre: "À toi de coder"
+    minutes: 6
+    intro: "Écris le corps des trois fonctions, sans IA et sans bibliothèque. Une matrice est une liste de lignes. Les tests doivent tous passer."
+    fichier: exercices/math_05/s01_matrices.py
+    depart: |
+      def mat_mult(A, B):
+          """Product AB of an n x m matrix and an m x p matrix, as a list of rows."""
+          raise NotImplementedError
+
+      def det2(A):
+          """Determinant ad - bc of the 2 x 2 matrix [[a, b], [c, d]]."""
+          raise NotImplementedError
+
+      def solve2(A, b):
+          """Solution [x, y] of A [x, y] = b (Cramer's rule)."""
+          raise NotImplementedError
+    tests:
+      - {nom: 'A × A pour A = [[3, 1], [2, 4]]', expr: "mat_mult([[3, 1], [2, 4]], [[3, 1], [2, 4]]) == [[11, 7], [14, 18]]"}
+      - {nom: 'Une matrice 2 × 3 fois une 3 × 1 donne une 2 × 1', expr: "mat_mult([[1, 2, 3], [4, 5, 6]], [[1], [0], [2]]) == [[7], [16]]"}
+      - {nom: 'Le déterminant de [[3, 1], [2, 4]] vaut 10', expr: "det2([[3, 1], [2, 4]]) == 10"}
+      - {nom: 'Les primes du système valent 1 et 4', expr: "all(abs(a - b) < 1e-12 for a, b in zip(solve2([[3, 1], [2, 4]], [7, 18]), [1, 4]))"}
+
+  - type: vocabulaire
+    titre: "Vocabulary"
+    minutes: 1
+    intro: "Clique sur une carte : le terme anglais et une phrase d'entretien d'embauche."
+    cartes:
+      - ["Matrice", "matrix", "I stored the transition probabilities in a matrix."]
+      - ["Produit matriciel", "matrix product", "The matrix product is row times column."]
+      - ["Déterminant", "determinant", "A zero determinant means the system has no unique solution."]
+      - ["Matrice inverse", "inverse matrix", "Multiplying by the inverse matrix solves the system."]
+      - ["Matrice identité", "identity matrix", "A times its inverse gives the identity matrix."]
+      - ["Système linéaire", "linear system", "Pricing two products at once gave a two-by-two linear system."]
