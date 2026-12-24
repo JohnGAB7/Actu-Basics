@@ -189,6 +189,10 @@ mieux qu'une image fixe (DEC-062), jamais pour décorer.
 | `quantile_cumule` | polygone des fréquences cumulées, lecture d'un quantile, interpolation dans la classe | 4 | `bornes`, `effectifs`, `ordre`, `nom`, `unite`, `decimales` |
 | `dispersion` | étendue et écart interquartile d'une série ; avec `glisse`, la plus grande valeur s'éloigne : l'étendue s'étire, l'écart interquartile ne bouge pas | 3 (4 avec `glisse`) | `valeurs`, `glisse`, `axe` {min, max, pas}, `unite` |
 | `boite_moustaches` | une série : points, boîte, limites à 1,5 écart interquartile, moustaches et valeurs atypiques ; deux séries : boîtes comparées sur le même axe | 4 (3 avec deux séries) | `series` [{`nom`, `valeurs`}], `axe`, `unite` |
+| `schema_causal` | X et Y corrélés, flèche directe mise en doute, cause commune Z, flèche barrée | 4 | `x`, `y`, `z` (noms), `lien` |
+| `facteur_confusion` | nuage corrélé, puis coloré selon un troisième facteur : r dans chaque groupe | 4 | `groupes` (2, [{`nom`, `x`, `y`}]), `tous`, `axe_x`, `axe_y`, `nom_x`, `nom_y` |
+| `moindres_carres` | droite d'essai qui pivote autour du point moyen, vrais carrés des résidus, somme tracée en parabole selon la pente, meilleure droite | 5 | `x`, `y`, `essai` (pente), `axe_pente`, `axe_x`, `axe_y`, `nom_x`, `nom_y` |
+| `droite_prediction` | droite des moindres carrés, prédiction lue sur la droite ; avec `extrapoler`, prédiction hors de la zone des données | 2 (3 avec `extrapoler`) | `x`, `y`, `predire`, `extrapoler`, `axe_x`, `axe_y`, `nom_x`, `nom_y` |
 
 Manim tourne dans son propre environnement (`LMEC_MANIM_PYTHON`, action `.github/actions/manim` sur GitHub
 Actions) ; sans LaTeX, les formules passent par le mathtext de matplotlib. Les images sont gardées dans

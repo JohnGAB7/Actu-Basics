@@ -996,3 +996,7 @@ def _deux_boites(o, d):
 ANIMATIONS = {f.__name__: f for f in (axe_tronque, double_echelle, surface, puissances_10, somme, ecarts_moyenne,
                                       fraction_grille, histogramme, quantiles_rangs, quantile_cumule,
                                       dispersion, boite_moustaches)}
+
+from liaisons import LIAISONS  # noqa: E402  (corrélation ou causalité, moindres carrés : fichier à part)
+
+ANIMATIONS.update(LIAISONS)

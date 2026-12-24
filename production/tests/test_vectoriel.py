@@ -36,6 +36,13 @@ EXEMPLES = {
     "quantile_cumule": ({"bornes": [0, 10, 20, 30], "effectifs": [4, 9, 5], "ordre": 0.25, "nom": "Q_1"}, 4),
     "dispersion": ({"valeurs": [6, 7, 8, 9, 10], "glisse": 20, "axe": {"min": 0, "max": 20, "pas": 5}}, 4),
     "boite_moustaches": ({"series": [{"nom": "A", "valeurs": [6, 7, 8, 9, 10]}], "axe": {"min": 0, "max": 20, "pas": 5}}, 4),
+    "schema_causal": ({"x": "jus", "y": "coupures", "z": "chaleur"}, 4),
+    "facteur_confusion": ({"groupes": [{"nom": "A", "x": [2, 3, 4, 3], "y": [2, 3, 2, 1]}, {"nom": "B", "x": [6, 7, 8, 7], "y": [6, 7, 6, 5]}],
+                           "axe_x": {"min": 0, "max": 10, "pas": 2}, "axe_y": {"min": 0, "max": 8, "pas": 2}}, 4),
+    "moindres_carres": ({"x": [26, 28, 30, 32, 34], "y": [32, 36, 53, 58, 71], "essai": 2, "axe_pente": {"min": 1, "max": 9, "pas": 1},
+                         "axe_x": {"min": 24, "max": 36, "pas": 2}, "axe_y": {"min": 20, "max": 80, "pas": 10}}, 5),
+    "droite_prediction": ({"x": [2, 4, 6, 8, 10], "y": [15, 20, 30, 40, 45], "predire": 7,
+                           "axe_x": {"min": 0, "max": 12, "pas": 2}, "axe_y": {"min": 0, "max": 60, "pas": 10}}, 2),
 }
 
 
@@ -60,6 +67,11 @@ def test_chaque_animation_a_un_exemple_et_un_nombre_d_etapes(nom):
     ("quantile_cumule", {"bornes": [0, 10, 20], "effectifs": [4, 0], "ordre": 0.5, "nom": "Me"}),
     ("dispersion", {"valeurs": [6, 7, 8, 9], "glisse": 8, "axe": {"min": 0, "max": 20, "pas": 5}}),
     ("boite_moustaches", {"series": [{"nom": "A", "valeurs": [6, 7, 8, 30]}], "axe": {"min": 0, "max": 20, "pas": 5}}),
+    ("schema_causal", {"x": "jus", "y": "coupures"}),
+    ("moindres_carres", {**EXEMPLES["moindres_carres"][0], "essai": 5}),
+    ("moindres_carres", {**EXEMPLES["moindres_carres"][0], "x": [30, 30, 30, 30, 30]}),
+    ("droite_prediction", {**EXEMPLES["droite_prediction"][0], "predire": 11}),
+    ("droite_prediction", {**EXEMPLES["droite_prediction"][0], "extrapoler": 5}),
 ])
 def test_donnees_incoherentes_refusees(animation, donnees):
     with pytest.raises(PageInvalide):
@@ -83,6 +95,16 @@ def test_quantiles_regle_du_cours_et_definition():
         for p in (0.1, 0.25, 0.5, 0.75, 0.9):
             x = quantile(v, p)
             assert sum(y <= x for y in v) >= p * len(v) - 1e-9 and sum(y >= x for y in v) >= (1 - p) * len(v) - 1e-9
+
+
+def test_droite_des_moindres_carres():
+    """Droites de la vidéo 14, et minimum de la somme des carrés autour de la solution."""
+    from lmec.manga.vectoriel.catalogue_liaisons import droite
+    for x, y, a, b in (([26, 28, 30, 32, 34], [32, 36, 53, 58, 71], 5, -100), ([2, 4, 6, 8], [11, 15, 21, 29], 3, 4),
+                       ([2, 4, 6, 8, 10], [15, 20, 30, 40, 45], 4, 6)):
+        assert droite(x, y) == pytest.approx((a, b))
+        S = lambda p, q: sum((v - p * u - q) ** 2 for u, v in zip(x, y))   # noqa: E731,B023
+        assert all(S(a, b) < S(a + da, b + db) for da in (-0.1, 0, 0.1) for db in (-1, 0, 1) if da or db)
 
 
 def test_animation_inconnue_refusee():
