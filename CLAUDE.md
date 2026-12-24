@@ -5,7 +5,7 @@ Ce dépôt porte désormais la marque ACTU-BASICS. « Le Monde en chiffres / The
 Avant toute modification du moteur de rendu ou production de contenu :
 - lire `00_STRATEGY/BRAND_IDENTITY.md` ;
 - lire `assets/brand/actu-basics/BRAND_GUIDELINES.md` ;
-- utiliser les logos officiels présents dans `assets/brand/actu-basics/` ;
+- utiliser les logos officiels présents dans `assets/brand/actu-basics/` (inventaire : `assets/brand/actu-basics/LISEZMOI.md` ; icônes carrées avec mention « Stats · Probas · Actuariat », « Excel »… dans `icones/` ; bannières YouTube, Facebook et TikTok dans `bannieres/`) ;
 - pour une fiche pédagogique (statistiques, probabilités) : lire `00_STRATEGY/ARCHITECTURE_EDITORIALE.md` et `docs/technique/fiches-pedagogiques.md` ;
 - respecter les slogans : FR « Éveiller par les chiffres. » ; EN « Enlightening through numbers. ».
 
