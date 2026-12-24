@@ -106,7 +106,8 @@ def test_short_domain_labels_keep_full_titles_off_navigation_surfaces():
     homepage = builder.page_accueil(parcours, {first: (len(session["etapes"]), session["titre"])}, "fr")
     assert "Pensions and employee benefits" not in homepage
     assert "Asset-liability management" not in homepage
-    assert '<a href="fondamentaux/index.html">Fondamentaux</a></h3>' in homepage
+    assert '<h3 class="pl-dom-t">Fondamentaux</h3>' in homepage
+    assert '<a class="pl-dom-lien" href="fondamentaux/index.html">' in homepage
 
 
 def test_lab_brand_names_are_bilingual_and_parent_brand_is_explicit():

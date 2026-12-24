@@ -305,6 +305,7 @@ def entete(parcours: dict, racine: str, autre: str, langue: str, actif: str = ""
         f'{retour_site(langue)}'
         f'{marque(racine, langue, base)}'
         f'<nav class="nav-links" aria-label="{t["domaines"]}">{liens}</nav>'
+        f'<details class="nav-more" hidden><summary>{"More" if langue == "en" else "Plus"}<span aria-hidden="true">▾</span></summary><div class="nav-more-sheet"></div></details>'
         f'<details class="nav-menu"><summary aria-label="{t["menu"]}" aria-controls="nav-sheet" aria-expanded="false"><span></span><span></span></summary>'
         f'<nav class="nav-sheet" id="nav-sheet" aria-label="{t["domaines"]}">{feuille}</nav></details>'
         f'{bouton_theme(langue)}'
@@ -527,8 +528,14 @@ def plan_parcours(parcours: dict, langue: str) -> str:
                 f'<span class="pl-c"><span class="pl-code mono">{e(code)}</span><span class="pl-t">{e(nom)}</span>'
                 f'<span class="pl-en">{e(mod_sous(m, langue))}</span></span><span class="pl-s">{etat}</span></a></li>')
         if lignes:
-            blocs.append(f'<section class="pl-dom"><h3 class="pl-dom-t"><a href="{d["id"]}/index.html">{e(dom_court(d, langue))}</a></h3>'
-                         f'<ol class="pl-list">{"".join(lignes)}</ol></section>')
+            # Each domain folds, so the page stays short; the first is open, and the script opens the learner's current one.
+            ouvert = " open" if not blocs else ""
+            nbm = f'{len(lignes)} module{"s" if len(lignes) > 1 else ""}'
+            blocs.append(f'<details class="pl-dom" id="dom-{d["id"]}" data-dom="{d["id"]}"{ouvert}>'
+                         f'<summary><h3 class="pl-dom-t">{e(dom_court(d, langue))}</h3>'
+                         f'<span class="pl-dom-n">{nbm}</span><span class="pl-dom-chev" aria-hidden="true"></span></summary>'
+                         f'<ol class="pl-list">{"".join(lignes)}</ol>'
+                         f'<a class="pl-dom-lien" href="{d["id"]}/index.html">{("See the whole domain →" if en else "Voir tout le domaine →")}</a></details>')
     futur = ""
     if futurs:
         groupes = {}
@@ -539,7 +546,9 @@ def plan_parcours(parcours: dict, langue: str) -> str:
     titre = "Your path, step by step" if en else "Ton parcours, pas à pas"
     aide = ("Follow the list from top to bottom: each line is a video and its session. The button at the top always takes you back to where you stopped."
             if en else "Suis la liste de haut en bas : chaque ligne est une vidéo et sa séance. Le bouton du haut te ramène toujours là où tu t'es arrêté.")
-    return (f'<section class="pl"><div class="pl-head"><h2>{titre}</h2><p class="lead">{aide}</p></div>'
+    bascule_tout = (f'<div class="pl-tools"><button type="button" class="pl-all" data-ouvrir="{("Expand all" if en else "Tout déplier")}"'
+                    f' data-fermer="{("Collapse all" if en else "Tout replier")}">{("Expand all" if en else "Tout déplier")}</button></div>')
+    return (f'<section class="pl"><div class="pl-head"><h2>{titre}</h2><p class="lead">{aide}</p>{bascule_tout}</div>'
             f'{"".join(blocs)}{futur}</section>')
 
 
@@ -738,6 +747,7 @@ def construire_compte_global() -> Path:
             f'<img class="brand-logo brand-logo-dark" src="{base}assets/logos/{logo_fichier(langue)}" alt="" width="44" height="44" loading="lazy"></a>'
             f'<a class="brand-copy" href="{url_site(langue)}"><strong>ACTU-BASICS</strong><small>{e(t["compte"]).upper()}</small></a></span>'
             f'<nav class="nav-links" aria-label="{t["labs"]}">{liens}</nav>'
+            f'<details class="nav-more" hidden><summary>{"More" if langue == "en" else "Plus"}<span aria-hidden="true">▾</span></summary><div class="nav-more-sheet"></div></details>'
             f'<details class="nav-menu"><summary aria-label="{t["menu"]}" aria-controls="nav-sheet" aria-expanded="false"><span></span><span></span></summary>'
             f'<nav class="nav-sheet" id="nav-sheet" aria-label="{t["labs"]}"><a class="nav-site" href="{url_site(langue)}">{t["site_ab"]}</a>{liens}</nav></details>'
             f'{bascule(langue, autre)}{bouton_theme(langue)}</div></header>')
