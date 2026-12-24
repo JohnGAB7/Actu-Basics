@@ -59,16 +59,16 @@ def secante_tangente(o, d):
     ecart = o.formule(_nb(f(bout) - lat, lg), taille=48).move_to(o.px(T.X(bout) + 50, (T.Y(lat) + T.Y(f(bout))) / 2))
     # tableau des pentes, à droite
     cx = (T.x1 + 70 + x1) / 2
-    col = (cx - 150, cx + 140)
+    col = (cx - 185, cx + 85)
     lh = (y1 - y0 - 300) / (len(hs) + 1)
     yl = lambda i: y0 + 70 + lh * i                                        # noqa: E731
     tete = mn.VGroup(o.formule("h", taille=62).move_to(o.px(col[0], yl(0))),
-                     o.texte(mots(lg, "pente de la corde", "slope of the chord"), 38).move_to(o.px(col[1], yl(0))),
+                     _limiter(o.texte(mots(lg, "pente de la corde", "slope of the chord"), 36), o.lg_px(300)).move_to(o.px(col[1], yl(0))),
                      mn.Line(o.px(col[0] - 90, yl(0) + 42), o.px(col[1] + 180, yl(0) + 42), color=ENCRE, stroke_width=TRAIT))
     rangs = [mn.VGroup(o.formule(_nb(k, lg), taille=62).move_to(o.px(col[0], yl(i + 1))),
                        o.formule(_nb(taux(k), lg), taille=62, couleur=ALERTE).move_to(o.px(col[1], yl(i + 1))))
              for i, k in enumerate(hs)]
-    fin = o.carte(_limiter(o.formule(rf"{nom}'({_nb(a, lg)})=\lim_{{h\to 0}}\,\dfrac{{{nom}({_nb(a, lg)}+h)-{nom}({_nb(a, lg)})}}{{h}}={_nb(pente(c, a), lg)}",
+    fin = o.carte(_limiter(o.formule(rf"{nom}′({_nb(a, lg)})=\lim_{{h\to 0}}\,\dfrac{{{nom}({_nb(a, lg)}+h)-{nom}({_nb(a, lg)})}}{{h}}={_nb(pente(c, a), lg)}",
                                      taille=64), o.lg_px(x1 - T.x1 - 130)), fond=OR, marge=20).move_to(o.px(cx, y1 - 110))
     tangente = T.droite(a, f(a), pente(c, a), OR, 13)
     vifs = {}
@@ -149,7 +149,7 @@ def pente_courbe(o, d):
 def aire_produit(o, d):
     mn, lg = o.mn, o.lg
     x0, y0, x1, y1 = o.zone
-    U, V, DU, DV = 520, 400, 170, 140                    # côtés dessinés, en pixels
+    U, V, DU, DV = 480, 390, 220, 170                    # côtés dessinés, en pixels
     gx, by = x0 + 160, y1 - 130                           # coin bas gauche du rectangle
     k = mn.ValueTracker(1.0)
 
@@ -158,23 +158,23 @@ def aire_produit(o, d):
         return mn.Rectangle(width=o.lg_px(w), height=o.lg_px(h), color=ENCRE, stroke_width=TRAIT, fill_color=couleur,
                             fill_opacity=1).move_to(o.px(px + w / 2, py - h / 2))
     base = rect(gx, by, U, V, CLAIR[BLEU])
-    uv = o.formule(r"u\,v", taille=96).move_to(base)
+    uv = o.formule(r"u\times v", taille=96).move_to(base)
     lu = o.formule("u", taille=66).move_to(o.px(gx + U / 2, by + 50))
     lv = o.formule("v", taille=66).move_to(o.px(gx - 48, by - V / 2))
     droite = lambda: rect(gx + U, by, DU * k.get_value(), V, CLAIR[OR])                          # noqa: E731
     haut = lambda: rect(gx, by - V, U, DV * k.get_value(), CLAIR[OR])                            # noqa: E731
     coin = lambda: rect(gx + U, by - V, DU * k.get_value(), DV * k.get_value(), CLAIR[ALERTE])   # noqa: E731
-    ldu = lambda: o.formule(r"\Delta u", taille=56).move_to(o.px(gx + U + DU * k.get_value() / 2 + 6, by + 50))   # noqa: E731
-    ldv = lambda: o.formule(r"\Delta v", taille=56).move_to(o.px(gx - 62, by - V - DV * k.get_value() / 2))       # noqa: E731
-    m1 = o.formule(r"\Delta u\,v", taille=54).move_to(o.px(gx + U + DU / 2, by - V / 2))
-    m2 = o.formule(r"u\,\Delta v", taille=64).move_to(o.px(gx + U / 2, by - V - DV / 2))
-    m3 = o.formule(r"\Delta u\,\Delta v", taille=44).move_to(o.px(gx + U + DU / 2, by - V - DV / 2))
+    ldu = lambda: o.formule(r"\Delta u", taille=50).move_to(o.px(gx + U + DU * k.get_value() / 2 + 6, by + 50))   # noqa: E731
+    ldv = lambda: o.formule(r"\Delta v", taille=50).move_to(o.px(gx - 62, by - V - DV * k.get_value() / 2))       # noqa: E731
+    m1 = o.formule(r"\Delta u\times v", taille=54).move_to(o.px(gx + U + DU / 2, by - V / 2))
+    m2 = o.formule(r"u\times\Delta v", taille=64).move_to(o.px(gx + U / 2, by - V - DV / 2))
+    m3 = o.formule(r"\Delta u\times\Delta v", taille=46).move_to(o.px(gx + U + DU / 2, by - V - DV / 2))
     ex0 = gx + U + DU + 70
     ex, larg = (ex0 + x1) / 2, o.lg_px(x1 - ex0 - 50)
     eqs = [o.formule(t, taille=66) for t in (
-        r"\Delta(u\,v)=\Delta u\,v+u\,\Delta v+\Delta u\,\Delta v",
-        r"\dfrac{\Delta(u\,v)}{h}=\dfrac{\Delta u}{h}\,v+u\,\dfrac{\Delta v}{h}+\dfrac{\Delta u}{h}\,\Delta v",
-        r"(u\,v)'=u'\,v+u\,v'")]
+        r"\Delta(u\times v)=\Delta u\times v+u\times\Delta v+\Delta u\times\Delta v",
+        r"\dfrac{\Delta(u\times v)}{h}=\dfrac{\Delta u}{h}\times v+u\times\dfrac{\Delta v}{h}+\dfrac{\Delta u}{h}\times\Delta v",
+        r"(u\times v)′=u′\times v+u\times v′")]
     for e, y in zip(eqs, (0.16, 0.44, 0.8)):
         _limiter(e, larg).move_to(o.px(ex, y0 + (y1 - y0) * y))
     zero = o.texte(mots(lg, "le coin tend vers 0", "the corner tends to 0"), 42, ALERTE).move_to(o.px(ex, y0 + (y1 - y0) * 0.6))
@@ -235,7 +235,7 @@ def chaine_facteurs(o, d):
         ecarts.append(o.formule(signe + _nb(dx * k, lg), taille=58).next_to(barres[-1], mn.RIGHT, buff=o.lg_px(24)))
     fl = [_limiter(o.formule(rf"\times\,{_nb(k, lg)}\qquad {n}", taille=58), o.lg_px(700)).move_to(
         o.px(gx + 330, (ys[i] + ys[i + 1]) / 2 + 16)) for i, (k, n) in enumerate(zip((f1, f2), d["noms"]))]
-    fin = o.carte(o.formule(rf"{_nb(f1, lg)}\times {_nb(f2, lg)}={_nb(f1 * f2, lg)}\qquad (f\circ g)'(x)=f'(g(x))\times g'(x)", taille=62),
+    fin = o.carte(o.formule(rf"{_nb(f1, lg)}\times {_nb(f2, lg)}={_nb(f1 * f2, lg)}\qquad (f\circ g)′(x)=f′(g(x))\times g′(x)", taille=62),
                   fond=OR, marge=18).move_to(o.px((x0 + x1) / 2, y1 - 62))
 
     def etape(i):
@@ -269,16 +269,16 @@ def approximation_tangente(o, d):
     pc = r"\,\%" if lg == "fr" else r"\%"
 
     def carte(t, fond):
-        lignes = mn.VGroup(o.formule(rf"i={_nb(t, lg)}{pc}", taille=58),
-                           o.formule(rf"\mathrm{{{mots(lg, 'tangente', 'tangent')}}}\quad {eu(tan(t))}", taille=56),
-                           o.formule(rf"\mathrm{{{mots(lg, 'prix', 'price')}\ {mots(lg, 'exact', 'exact')}}}\quad {eu(P(t))}", taille=56),
-                           o.formule(rf"\mathrm{{{mots(lg, 'erreur', 'error')}}}\quad {eu(P(t) - tan(t))}", taille=56, couleur=ALERTE))
-        return o.carte(_limiter(lignes.arrange(mn.DOWN, buff=o.lg_px(14)), lim), fond=fond, marge=20)
+        lignes = mn.VGroup(o.formule(rf"i={_nb(t, lg)}{pc}", taille=52),
+                           o.formule(rf"\mathrm{{{mots(lg, 'tangente', 'tangent')}}}\quad {eu(tan(t))}", taille=50),
+                           o.formule(rf"\mathrm{{{mots(lg, 'prix', 'exact')}\ {mots(lg, 'exact', 'price')}}}\quad {eu(P(t))}", taille=50),
+                           o.formule(rf"\mathrm{{{mots(lg, 'erreur', 'error')}}}\quad {eu(P(t) - tan(t))}", taille=50, couleur=ALERTE))
+        return o.carte(_limiter(lignes.arrange(mn.DOWN, buff=o.lg_px(12)), lim), fond=fond, marge=16)
     haut = o.carte(_limiter(mn.VGroup(o.formule(rf"P({_nb(i0, lg)}{pc})={eu(P(i0))}", taille=58),
-                                      o.formule(rf"P'({_nb(i0, lg)}{pc})={eu(m)}", taille=58)).arrange(mn.DOWN, buff=o.lg_px(16)), lim),
-                   marge=20).move_to(o.px(cx, y0 + (y1 - y0) * 0.16))
+                                      o.formule(rf"P′({_nb(i0, lg)}{pc})={eu(m)}", taille=58)).arrange(mn.DOWN, buff=o.lg_px(16)), lim),
+                   marge=20).move_to(o.px(cx, y0 + (y1 - y0) * 0.13))
     tp, tg = i0 + d["petit"], i0 + d["grand"]
-    c1, c2 = carte(tp, OR).move_to(o.px(cx, y0 + (y1 - y0) * 0.5)), carte(tg, "#FFFFFF").move_to(o.px(cx, y0 + (y1 - y0) * 0.84))
+    c1, c2 = carte(tp, "#FFFFFF").move_to(o.px(cx, y0 + (y1 - y0) * 0.465)), carte(tg, "#FFFFFF").move_to(o.px(cx, y0 + (y1 - y0) * 0.82))
     pp = T.point(tp, P(tp), ALERTE, 11)
     g1, g2 = T.point(tg, P(tg), BLEU, 13), T.point(tg, tan(tg), OR, 13)
     ecart = mn.Line(T.p(tg, tan(tg)), T.p(tg, P(tg)), color=ALERTE, stroke_width=12)

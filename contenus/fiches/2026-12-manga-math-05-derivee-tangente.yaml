@@ -1,0 +1,949 @@
+# Parcours mathématiques, vidéo 5 : « Dérivée : définition, tangente et règles de calcul ».
+# Réservée sur l'issue #88 le 24/12/2026 (fil « Produire la vidéo Dérivée et tangente »).
+# Plan validé par JG le 24/12/2026 (DEC-121) : docs/parcours/parcours-mathematiques.md.
+# Prérequis : vidéos 1 (second degré) et 4 (limites) du parcours, Outils de calcul 2 (Parcours statistique 12).
+# DEC-119 : démonstrations à la craie, ligne par ligne ; calculs au crayon ; graphiques exacts en vectoriel
+# (secante_tangente, pente_courbe, aire_produit, chaine_facteurs, approximation_tangente, écrits pour cette vidéo).
+# DEC-120 : signe × entre deux expressions ; chaque étape justifiée ou rattachée à la vidéo qui l'a montrée.
+# Limites rappelées sans être redémontrées (vidéo 4) : limite d'une somme, d'un produit, et (exp(h) − 1)/h → 1.
+# Exemples neufs (DEC-054) : démarrage d'une moto-taxi, recette d'un étal, prix d'un capital quand le taux bouge.
+# Images : banque existante. Actu-Basics Assurance / Insurance : entreprise fictive, annoncée comme telle.
+id: 2026-12-manga-math-05-derivee-tangente
+type_fiche: manga
+langues: [fr, en]
+competence:
+  fr: "Calculer une dérivée par la définition, écrire l'équation d'une tangente, dériver une somme, un produit, un quotient et une composée"
+  en: "Compute a derivative from the definition, write the equation of a tangent line, differentiate sums, products, quotients and compositions"
+validation:
+  statut: brouillon
+
+editions:
+  fr:
+    titre: "Dérivée et tangente : cours et exercices corrigés | Parcours mathématiques 5"
+    miniature: "LA DÉRIVÉE, ENFIN CLAIRE"
+    description: >-
+      Cinquième épisode du Parcours mathématiques, « Les maths de l'actuaire : des bases aux examens professionnels ».
+      Tu apprends ce qu'est vraiment une dérivée, à écrire l'équation d'une tangente, puis à dériver une somme, un
+      produit, un quotient et une composée. Chaque règle est démontrée au tableau, ligne par ligne, et chaque exercice
+      est corrigé en détail jusqu'au type examen : de combien baisse un prix quand le taux augmente un peu ?
+      Actu-Basics Assurance est une entreprise fictive.
+    hashtags: ["#maths", "#dérivée", "#tangente", "#bac", "#manga"]
+  en:
+    titre: "Derivatives and tangent lines: lesson and solved exercises | Mathematics path 5"
+    miniature: "DERIVATIVES, FINALLY CLEAR"
+    description: >-
+      Fifth episode of the Mathematics path, "Math for actuaries: from the basics to the professional exams". You learn
+      what a derivative really is, how to write the equation of a tangent line, then how to differentiate a sum, a
+      product, a quotient and a composition. Every rule is proved on the board, line by line, and every exercise is
+      solved in detail up to exam level: how much does a price fall when the rate rises slightly?
+      Actu-Basics Insurance is a fictional company.
+    hashtags: ["#math", "#derivative", "#calculus", "#tangentline", "#manga"]
+
+pages:
+  # ------------------------------------------------------------------ ouverture
+  - type: scene
+    decor: bureau-executif
+    decor_trace: true
+    ambiance: bureau
+    bruitages: [{nom: jingle, a: [-1, 0.0], volume: 2.5}]
+    pause_debut: 3.0
+    opacite_decor: 0.7
+    profondeur: 30
+    persos: [{nom: john-tablette, x: 330, hauteur: 560, a: [0, 0.1]}, {nom: marvette-surprise, x: 1560, hauteur: 540, a: [1, 0.0]}]
+    bulles:
+      - {texte: {fr: "Le taux a bougé !", en: "The rate has moved!"}, x: 720, y: 210, largeur: 400, a: [1, 0.2], queue: [0.1, 1.2]}
+    cartouche: {texte: {fr: "1 000 € dans 10 ans : le taux passe de 5 % à 5,1 %. Combien perd le prix ?", en: "€1,000 in 10 years: the rate goes from 5% to 5.1%. How much does the price lose?"}, a: [2, 0.1]}
+    voix:
+      fr: ["Bonjour et bienvenue dans le parcours mathématiques d'Actu-Basics ! John et Marvette travaillent chez Actu-Basics Assurance, une entreprise fictive. Aujourd'hui, on apprend à dériver.",
+           "Leur entreprise doit recevoir mille euros dans dix ans. Le prix actuel de cette somme dépend du taux d'intérêt, et le taux vient de bouger.",
+           "Voici la question d'examen que tu sauras résoudre à la fin de cette vidéo. Le taux passe de cinq à cinq virgule un pour cent. De combien le prix baisse-t-il, sans refaire tout le calcul ?"]
+      en: ["Hello and welcome to the Actu-Basics mathematics path! John and Marvette work at Actu-Basics Insurance, a fictional company. Today, we learn how to differentiate.",
+           "Their company will receive one thousand euros in ten years. The price of this amount today depends on the interest rate, and the rate has just moved.",
+           "Here is the exam question you will be able to solve by the end of this video. The rate goes from five to five point one percent. How much does the price fall, without redoing the whole computation?"]
+
+  - type: scene
+    decor: bibliotheque
+    opacite_decor: 0.35
+    persos: [{nom: cubo-face, x: 960, hauteur: 500, parle: true}]
+    bulles: [{texte: {fr: "Prérequis : vidéo 1 et vidéo 4 (limites)", en: "Prerequisites: video 1 and video 4 (limits)"}, x: 960, y: 230, largeur: 700, a: [0, 0.4]}]
+    voix:
+      fr: ["Cet épisode est le cinquième du parcours. Il utilise les identités remarquables de la vidéo un, et surtout les limites de la vidéo quatre.",
+           "Souviens-toi de l'idée. Quand h tend vers zéro, on regarde vers quel nombre va une expression, sans jamais remplacer h par zéro dans un dénominateur."]
+      en: ["This is the fifth episode of the path. It uses the special products of video one, and above all the limits of video four.",
+           "Remember the idea. When h tends to zero, we look at which number an expression approaches, without ever replacing h with zero in a denominator."]
+
+  - type: scene
+    titre: {fr: "AU PROGRAMME", en: "WHAT YOU WILL LEARN"}
+    x_liste: 760
+    liste:
+      - {texte: {fr: "Nombre dérivé et tangente", en: "Derivative at a point, tangent line"}, a: [1, 0.0]}
+      - {texte: {fr: "Somme, produit et quotient", en: "Sums, products and quotients"}, a: [2, 0.0]}
+      - {texte: {fr: "Fonction composée", en: "The chain rule"}, a: [3, 0.0]}
+    persos: [{nom: cubo-tableau, x: 370, hauteur: 340}]
+    voix:
+      fr: ["Voici les trois chapitres de cet épisode.",
+           "Un, calculer un nombre dérivé avec la définition, et écrire l'équation d'une tangente.",
+           "Deux, dériver une somme, un produit et un quotient avec des règles rapides.",
+           "Trois, dériver une fonction composée, c'est-à-dire une fonction dans une autre."]
+      en: ["Here are the three chapters of this episode.",
+           "One, compute a derivative from the definition, and write the equation of a tangent line.",
+           "Two, differentiate a sum, a product and a quotient with quick rules.",
+           "Three, differentiate a composition, which means a function inside another one."]
+
+  # ------------------------------------------------------------------ chapitre 1 · nombre dérivé et tangente
+  - type: scene
+    titre: {fr: "CHAPITRE 1", en: "CHAPTER 1"}
+    sous_titre: {fr: "nombre dérivé et tangente", en: "derivative and tangent line"}
+    decor: gare-routiere
+    decor_trace: true
+    ambiance: rue-matin
+    profondeur: 24
+    objets: [{nom: moto-taxi, x: 1330, y: 790, hauteur: 400, anim: trace, a: [0, 0.4]}]
+    persos: [{nom: andrea-montre, x: 330, hauteur: 540}]
+    bulles: [{texte: {fr: "Sa vitesse à 3 secondes, exactement ?", en: "Its speed at exactly 3 seconds?"}, x: 780, y: 370, largeur: 440, a: [1, 0.4], queue: [0.1, 1.15]}]
+    voix:
+      fr: ["Chapitre un. À la fin de ce chapitre, tu sauras calculer un nombre dérivé avec la définition, et écrire l'équation d'une tangente.",
+           "Une moto-taxi démarre. Après t secondes, elle a parcouru t au carré mètres. Andrea veut sa vitesse exacte, trois secondes après le départ. Une vitesse, c'est une distance divisée par une durée. Mais à un instant précis, la durée est nulle."]
+      en: ["Chapter one. By the end of this chapter, you will know how to compute a derivative from the definition, and write the equation of a tangent line.",
+           "A motorcycle taxi sets off. After t seconds, it has covered t squared metres. Andrea wants its exact speed, three seconds after the start. A speed is a distance divided by a duration. But at a precise instant, the duration is zero."]
+
+  - type: definition
+    style: tableau
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "le nombre dérivé", en: "the derivative at a point"}
+    hypotheses:
+      fr: "Soit f une fonction définie autour du nombre a.\nTaux de variation entre a et a + h, avec h non nul :\nl'écart f(a + h) − f(a), divisé par h.\nS'il a une limite finie quand h tend vers 0,\nf est dérivable en a, de nombre dérivé :"
+      en: "Let f be a function defined around the number a.\nRate of change between a and a + h, with h not zero:\nthe difference f(a + h) − f(a), divided by h.\nIf it has a finite limit when h tends to 0,\nf is differentiable at a, with derivative:"
+    formule: 'f\/′(a)=\lim_{h\to 0}\ \dfrac{f(a+h)-f(a)}{h}'
+    lecture: {fr: "La vitesse de variation de f, exactement en a", en: "The speed of change of f, exactly at a"}
+    voix:
+      fr: ["Définition. On prend une fonction f, définie autour d'un nombre a. Entre a et a plus h, son taux de variation est l'écart des images, divisé par h. Si ce taux a une limite finie quand h tend vers zéro, on dit que f est dérivable en a.",
+           "Cette limite s'appelle le nombre dérivé de f en a, et se note f prime de a. C'est la vitesse de variation de f, exactement en a. On rencontre aussi la notation d y sur d x."]
+      en: ["Definition. We take a function f, defined around a number a. Between a and a plus h, its rate of change is the difference of the values, divided by h. If this rate has a finite limit when h tends to zero, we say that f is differentiable at a.",
+           "This limit is called the derivative of f at a, and is written f prime of a. It is the speed of change of f, exactly at a. You will also meet the notation d y over d x."]
+
+  - type: vecto
+    titre: {fr: "VOIR LA DÉRIVÉE", en: "SEEING THE DERIVATIVE"}
+    sous_titre: {fr: "la corde devient tangente", en: "the chord becomes a tangent"}
+    animation: secante_tangente
+    pleine: true
+    donnees:
+      coefs: [0, 0, 1]
+      a: 3
+      pas: [2, 1, 0.5, 0.1]
+      nom: d
+      x: {min: 0, max: 6, pas: 1}
+      y: {min: 0, max: 30, pas: 5}
+      nom_x: {fr: "temps (s)", en: "time (s)"}
+      nom_y: {fr: "distance (m)", en: "distance (m)"}
+    etapes: [[0, 0.0], [1, 0.0], [2, 0.0], [3, 0.0]]
+    voix:
+      fr: ["Voici la distance d de la moto-taxi, en fonction du temps. À trois secondes, elle a parcouru neuf mètres.",
+           "Regardons d'abord entre trois et cinq secondes, donc h vaut deux. La moto passe de neuf à vingt-cinq mètres, soit seize mètres en deux secondes. La vitesse moyenne est de huit mètres par seconde. C'est la pente de la corde.",
+           "Diminuons h. Avec h égale un, la pente vaut sept. Avec un demi, elle vaut six virgule cinq. Avec un dixième, elle vaut six virgule un. La corde pivote, et les deux points se rapprochent.",
+           "Quand h tend vers zéro, la corde devient la tangente, et sa pente tend vers six. La vitesse à trois secondes est donc de six mètres par seconde. Voilà le nombre dérivé, c'est la pente de la tangente."]
+      en: ["Here is the distance d of the motorcycle taxi, as a function of time. At three seconds, it has covered nine metres.",
+           "Let us first look between three and five seconds, so h is two. The motorcycle goes from nine to twenty-five metres, so sixteen metres in two seconds. The average speed is eight metres per second. This is the slope of the chord.",
+           "Let us make h smaller. With h equal to one, the slope is seven. With one half, it is six point five. With one tenth, it is six point one. The chord turns, and the two points get closer.",
+           "When h tends to zero, the chord becomes the tangent line, and its slope tends to six. So the speed at three seconds is six metres per second. This is the derivative, it is the slope of the tangent line."]
+
+  - type: demonstration
+    sous_titre: {fr: "la dérivée de x² en a", en: "the derivative of x² at a"}
+    largeur_croquis: 440
+    taille: 74
+    lignes:
+      - {tex: '(a+h)^2-a^2=a^2+2ah+h^2-a^2=2ah+h^2'}
+      - {tex: '\dfrac{(a+h)^2-a^2}{h}=\dfrac{h\times(2a+h)}{h}=2a+h'}
+      - {tex: {fr: 'f\/′(a)=\lim_{h\to 0}\,(2a+h)=2a', en: 'f\/′(a)=\lim_{h\to 0}\,(2a+h)=2a'}, encadre: true}
+    croquis:
+      - {forme: segment, de: [5, 90], vers: [95, 90], a: [0, 0.35]}
+      - {forme: segment, de: [95, 90], vers: [95, 15], a: [0, 0.42]}
+      - {forme: segment, de: [95, 15], vers: [5, 15], a: [0, 0.49]}
+      - {forme: segment, de: [5, 15], vers: [5, 90], a: [0, 0.56]}
+      - {forme: segment, de: [75, 90], vers: [75, 15], couleur: jaune, a: [0, 0.64]}
+      - {forme: segment, de: [5, 32], vers: [95, 32], couleur: jaune, a: [0, 0.7]}
+      - {forme: formule, tex: 'a^2', position: [40, 62], hauteur: 110, largeur: 150, a: [0, 0.76]}
+      - {forme: formule, tex: 'ah', position: [85, 62], hauteur: 62, largeur: 66, couleur: orange, a: [0, 0.82]}
+      - {forme: formule, tex: 'ah', position: [40, 23.5], hauteur: 62, largeur: 90, couleur: orange, a: [0, 0.87]}
+      - {forme: formule, tex: 'h^2', position: [85, 23.5], hauteur: 54, largeur: 60, couleur: bleu, a: [0, 0.92]}
+    voix:
+      fr: ["Démontrons ce résultat pour n'importe quel nombre a. On développe a plus h au carré avec l'identité remarquable, et on retire a au carré. Il reste deux a h, plus h au carré. Sur le dessin, ce sont les deux bandes et le petit coin ajoutés au carré.",
+           "On divise par h. Au numérateur, h est un facteur commun. Comme h n'est pas nul, on simplifie, et il reste deux a plus h.",
+           "Quand h tend vers zéro, deux a ne bouge pas, et h disparaît. Le nombre dérivé en a est deux a. Avec a égale trois, on retrouve bien six."]
+      en: ["Let us prove this result for any number a. We expand a plus h squared with the special product, and we subtract a squared. What remains is two a h, plus h squared. In the drawing, these are the two strips and the small corner added to the square.",
+           "We divide by h. In the numerator, h is a common factor. Since h is not zero, we simplify, and two a plus h remains.",
+           "When h tends to zero, two a does not move, and h disappears. The derivative at a is two a. With a equal to three, we do find six."]
+
+  - type: vecto
+    titre: {fr: "LA FONCTION DÉRIVÉE", en: "THE DERIVATIVE FUNCTION"}
+    sous_titre: {fr: "une pente pour chaque x", en: "one slope for each x"}
+    animation: pente_courbe
+    pleine: true
+    donnees:
+      coefs: [0, 0, 1]
+      arrets: [-2, 0, 2]
+      derivee: 'f\/′(x)=2x'
+      x: {min: -3, max: 3, pas: 1}
+      y: {min: 0, max: 8, pas: 2}
+      y_pente: {min: -6, max: 6, pas: 2}
+    etapes: [[0, 0.15], [1, 0.0], [2, 0.0], [3, 0.0]]
+    voix:
+      fr: ["La fonction dérivée, notée f prime, associe à chaque x le nombre dérivé en x. Traçons-la pour x au carré. En moins deux, la courbe descend, et la pente de la tangente vaut moins quatre. On place ce nombre à droite.",
+           "La tangente glisse vers la droite, et sa pente augmente. En zéro, elle est horizontale, et sa pente est nulle.",
+           "Ensuite, la courbe monte, et la pente devient positive. En deux, elle vaut quatre.",
+           "Tous ces points forment une droite. La dérivée de x au carré est la fonction deux x."]
+      en: ["The derivative function, written f prime, gives for each x the derivative at x. Let us draw it for x squared. At minus two, the curve goes down, and the slope of the tangent is minus four. We plot this number on the right.",
+           "The tangent slides to the right, and its slope increases. At zero, it is horizontal, and its slope is zero.",
+           "Then the curve goes up, and the slope becomes positive. At two, it is four.",
+           "All these points form a straight line. The derivative of x squared is the function two x."]
+
+  - type: demonstration
+    sous_titre: {fr: "la dérivée de 1/x, pour x non nul", en: "the derivative of 1/x, for x not zero"}
+    taille: 88
+    lignes:
+      - {tex: '\dfrac{1}{x+h}-\dfrac{1}{x}=\dfrac{x-(x+h)}{x\times(x+h)}=\dfrac{-h}{x\times(x+h)}'}
+      - {tex: '\dfrac{1}{h}\times\dfrac{-h}{x\times(x+h)}=\dfrac{-1}{x\times(x+h)}'}
+      - {tex: '\left(\dfrac{1}{x}\right)′=\lim_{h\to 0}\ \dfrac{-1}{x\times(x+h)}=-\dfrac{1}{x^2}', encadre: true}
+    voix:
+      fr: ["La même méthode marche pour un sur x. On met l'écart au même dénominateur, x fois x plus h. Au numérateur, x moins x s'annule, et il reste moins h.",
+           "On divise par h, donc on multiplie par un sur h. Les h se simplifient, et il reste moins un au numérateur.",
+           "Quand h tend vers zéro, x plus h tend vers x. La dérivée de un sur x est moins un sur x au carré. Elle est toujours négative, car la courbe descend partout."]
+      en: ["The same method works for one over x. We put the difference over a common denominator, x times x plus h. In the numerator, x minus x cancels, and minus h remains.",
+           "We divide by h, so we multiply by one over h. The h terms cancel, and minus one remains in the numerator.",
+           "When h tends to zero, x plus h tends to x. The derivative of one over x is minus one over x squared. It is always negative, because the curve goes down everywhere."]
+
+  - type: demonstration
+    titre: {fr: "LA TANGENTE", en: "THE TANGENT LINE"}
+    sous_titre: {fr: "d'où vient son équation", en: "where its equation comes from"}
+    largeur_croquis: 450
+    taille: 78
+    enonce: {fr: "La tangente en a passe par le point A (a ; f(a)), avec la pente f′(a).", en: "The tangent at a goes through the point A (a, f(a)), with slope f′(a)."}
+    lignes:
+      - {tex: {fr: 'f\/′(a)=\dfrac{y-f(a)}{x-a}', en: 'f\/′(a)=\dfrac{y-f(a)}{x-a}'}}
+      - {tex: 'y-f(a)=f\/′(a)\times(x-a)'}
+      - {tex: 'y=f(a)+f\/′(a)\times(x-a)', encadre: true}
+    croquis:
+      - {forme: axes, a: [0, 0.1]}
+      - {forme: courbe, points: [[8, 14], [25, 17], [45, 30], [62, 52], [76, 82]], couleur: bleu, a: [0, 0.35]}
+      - {forme: cercle, centre: [45, 30], rayon: 2.5, plein: true, a: [0, 0.6]}
+      - {forme: segment, de: [16, 2], vers: [96, 79], couleur: jaune, a: [0, 0.75]}
+      - {forme: formule, tex: 'A', position: [38, 42], hauteur: 60, largeur: 70, a: [0, 0.65]}
+      - {forme: cercle, centre: [85, 68.5], rayon: 2.5, plein: true, couleur: orange, a: [1, 0.25]}
+      - {forme: segment, de: [45, 30], vers: [85, 30], pointille: true, a: [1, 0.45]}
+      - {forme: segment, de: [85, 30], vers: [85, 68], pointille: true, a: [1, 0.55]}
+      - {forme: formule, tex: 'x-a', position: [65, 20], hauteur: 56, largeur: 110, couleur: orange, a: [1, 0.65]}
+    voix:
+      fr: ["Définition. La tangente à la courbe au point d'abscisse a est la droite qui passe par ce point, et dont la pente est f prime de a.",
+           "Prenons un autre point de cette droite, de coordonnées x et y. La pente, c'est l'écart vertical, y moins f de a, divisé par l'écart horizontal, x moins a.",
+           "On multiplie les deux côtés par x moins a.",
+           "On ajoute f de a des deux côtés. Voilà l'équation de la tangente, à connaître par cœur. On part de la valeur, puis on ajoute la pente fois le déplacement."]
+      en: ["Definition. The tangent line to the curve at the point with abscissa a is the line through this point, whose slope is f prime of a.",
+           "Let us take another point of this line, with coordinates x and y. The slope is the vertical difference, y minus f of a, divided by the horizontal difference, x minus a.",
+           "We multiply both sides by x minus a.",
+           "We add f of a to both sides. Here is the equation of the tangent line, to know by heart. We start from the value, then we add the slope times the move."]
+
+  - type: calcul
+    ecriture: main
+    titre: {fr: "EXEMPLE 1.1", en: "EXAMPLE 1.1"}
+    onomatopee: " "
+    sous_titre: {fr: "équation d'une tangente", en: "equation of a tangent line"}
+    cartouche: {fr: "Tangente à la courbe de f(x) = x² en a = 3", en: "Tangent to the curve of f(x) = x² at a = 3"}
+    lignes:
+      - {largeur: 1000, tex: 'f(3)=3^2=9', a: [0, 0.55]}
+      - {largeur: 1000, tex: 'f\/′(x)=2x\qquad f\/′(3)=2\times 3=6', a: [1, 0.1]}
+      - {largeur: 860, tex: 'y=9+6\times(x-3)=9+6x-18', a: [2, 0.1]}
+    resultat: {tex: 'y=6x-9', a: [2, 0.85]}
+    voix:
+      fr: ["Exemple résolu. On cherche la tangente à la courbe de x au carré, au point d'abscisse trois. On calcule d'abord la valeur. F de trois vaut neuf.",
+           "Ensuite, on calcule la pente. La dérivée est deux x, donc f prime de trois vaut six.",
+           "On remplace dans l'équation. Y égale neuf, plus six fois x moins trois. On développe, neuf plus six x moins dix-huit. La tangente a pour équation y égale six x moins neuf.",
+           "On vérifie avec x égale trois. Dix-huit moins neuf donne neuf, c'est bien l'image de trois. La droite passe par le bon point."]
+      en: ["Worked example. We look for the tangent to the curve of x squared, at the point with abscissa three. First, we compute the value. F of three is nine.",
+           "Then, we compute the slope. The derivative is two x, so f prime of three is six.",
+           "We substitute into the equation. Y equals nine, plus six times x minus three. We expand, nine plus six x minus eighteen. The tangent line has equation y equals six x minus nine.",
+           "Let us check with x equal to three. Eighteen minus nine gives nine, which is the image of three. The line goes through the right point."]
+
+  - type: erreur
+    titre: {fr: "ERREUR FRÉQUENTE", en: "COMMON MISTAKE"}
+    bulle: {fr: "Je mélange tout !", en: "I mix them up!"}
+    faux: 'y=6+9\times(x-3)'
+    explication: {fr: 'x=3\ \Rightarrow\ y=6\neq 9', en: 'x=3\ \Rightarrow\ y=6\neq 9'}
+    cartouche: {fr: "f(a) est la hauteur du point, f′(a) est la pente.", en: "f(a) is the height of the point, f′(a) is the slope."}
+    correction: 'y=9+6\times(x-3)'
+    voix:
+      fr: ["Erreur fréquente, échanger f de a et f prime de a. Lina écrit six, plus neuf fois x moins trois.",
+           "Le contrôle prend cinq secondes. On remplace x par trois. Sa droite donne six, alors que la courbe passe à la hauteur neuf. La valeur se met seule, et la pente multiplie x moins a."]
+      en: ["A common mistake is swapping f of a and f prime of a. Lina writes six, plus nine times x minus three.",
+           "The check takes five seconds. We replace x with three. Her line gives six, while the curve passes at height nine. The value stands alone, and the slope multiplies x minus a."]
+
+  - type: demonstration
+    titre: {fr: "ATTENTION", en: "WATCH OUT"}
+    sous_titre: {fr: "une courbe sans tangente : la valeur absolue", en: "a curve with no tangent: the absolute value"}
+    largeur_croquis: 440
+    taille: 80
+    lignes:
+      - {tex: 'h>0\qquad\dfrac{|0+h|-|0|}{h}=\dfrac{h}{h}=1', a: [0, 0.6]}
+      - {tex: 'h<0\qquad\dfrac{|0+h|-|0|}{h}=\dfrac{-h}{h}=-1', a: [1, 0.1]}
+      - {texte: {fr: "Deux limites différentes : pas de dérivée en 0", en: "Two different limits: no derivative at 0"}, taille: 40, couleur: jaune, encadre: true, a: [2, 0.05]}
+    croquis:
+      - {forme: fleche, de: [0, 20], vers: [100, 20], a: [0, 0.05]}
+      - {forme: segment, de: [50, 20], vers: [90, 85], couleur: jaune, a: [0, 0.35]}
+      - {forme: segment, de: [50, 20], vers: [10, 85], couleur: bleu, a: [0, 0.25]}
+      - {forme: formule, tex: '1', position: [82, 50], hauteur: 60, largeur: 60, couleur: jaune, a: [0, 0.9]}
+      - {forme: formule, tex: '-1', position: [15, 50], hauteur: 60, largeur: 90, couleur: bleu, a: [1, 0.7]}
+      - {forme: cercle, centre: [50, 20], rayon: 5, couleur: orange, a: [2, 0.4]}
+    voix:
+      fr: ["Toutes les fonctions sont-elles dérivables partout ? Non, et voici un exemple. La valeur absolue de x a une courbe en forme de V. Calculons son taux de variation en zéro. Si h est positif, sa valeur absolue est h, et le taux vaut toujours un.",
+           "Si h est négatif, sa valeur absolue est moins h, et le taux vaut toujours moins un.",
+           "Les deux côtés ne donnent pas la même limite. Il n'y a donc pas de nombre dérivé en zéro, et la pointe n'a pas de tangente."]
+      en: ["Is every function differentiable everywhere? No, and here is an example. The absolute value of x has a V-shaped curve. Let us compute its rate of change at zero. If h is positive, its absolute value is h, and the rate is always one.",
+           "If h is negative, its absolute value is minus h, and the rate is always minus one.",
+           "The two sides do not give the same limit. So there is no derivative at zero, and the corner has no tangent line."]
+
+  - type: exercice
+    ecriture: main
+    sous_titre: {fr: "exercice 1.1 · application", en: "exercise 1.1 · direct application"}
+    pause: 8
+    enonce:
+      fr: "Écris l'équation de la tangente à la courbe\nde f(x) = x² au point d'abscisse a = −1."
+      en: "Write the equation of the tangent to the curve\nof f(x) = x² at the point a = −1."
+    lignes:
+      - {largeur: 1000, tex: 'f(-1)=1\qquad f\/′(-1)=2\times(-1)=-2', a: [1, 0.1]}
+      - {largeur: 1000, tex: 'y=1+(-2)\times(x-(-1))', a: [2, 0.1]}
+      - {largeur: 780, tex: 'y=1-2x-2', a: [2, 0.6]}
+    resultat: {tex: 'y=-2x-1', a: [3, 0.1]}
+    voix:
+      fr: ["À ton tour de jouer ! Écris l'équation de la tangente à la courbe de x au carré, au point d'abscisse moins un. Mets la vidéo sur pause.",
+           "La valeur est moins un au carré, donc un. La pente est deux fois moins un, donc moins deux.",
+           "On remplace, avec beaucoup de soin pour les signes. X moins moins un, c'est x plus un. On développe, un moins deux x moins deux.",
+           "La tangente a pour équation y égale moins deux x moins un. Elle descend, et c'est normal, car la courbe descend à gauche de zéro."]
+      en: ["Now it is your turn! Write the equation of the tangent to the curve of x squared, at the point with abscissa minus one. Pause the video.",
+           "The value is minus one squared, so one. The slope is two times minus one, so minus two.",
+           "We substitute, being very careful with the signs. X minus minus one is x plus one. We expand, one minus two x minus two.",
+           "The tangent line has equation y equals minus two x minus one. It goes down, which makes sense, because the curve goes down to the left of zero."]
+
+  - type: exercice
+    ecriture: main
+    sous_titre: {fr: "exercice 1.2 · intermédiaire", en: "exercise 1.2 · intermediate"}
+    pause: 10
+    enonce:
+      fr: "Avec la définition, calcule f′(2)\npour f(x) = x² + 3x."
+      en: "Using the definition, compute f′(2)\nfor f(x) = x² + 3x."
+    lignes:
+      - {largeur: 1250, tex: 'f(2+h)=(2+h)^2+3\times(2+h)=10+7h+h^2', a: [1, 0.1]}
+      - {largeur: 1000, tex: 'f(2+h)-f(2)=7h+h^2', a: [2, 0.2]}
+      - {largeur: 860, tex: '\dfrac{h\times(7+h)}{h}=7+h', a: [3, 0.1]}
+    resultat: {tex: 'f\/′(2)=7', a: [3, 0.75]}
+    voix:
+      fr: ["Exercice intermédiaire. Utilise seulement la définition pour calculer le nombre dérivé en deux de la fonction x au carré, plus trois x. Mets la vidéo sur pause.",
+           "On calcule f de deux plus h. Le carré donne quatre plus quatre h plus h au carré. Le second terme donne six plus trois h. Au total, dix, plus sept h, plus h au carré.",
+           "F de deux vaut quatre plus six, donc dix. On le retire, et il reste sept h plus h au carré.",
+           "On met h en facteur, et on simplifie, car h n'est pas nul. Il reste sept plus h, qui tend vers sept. Le nombre dérivé en deux est sept."]
+      en: ["Intermediate exercise. Use only the definition to compute the derivative at two of the function x squared, plus three x. Pause the video.",
+           "We compute f of two plus h. The square gives four plus four h plus h squared. The second term gives six plus three h. In total, ten, plus seven h, plus h squared.",
+           "F of two is four plus six, so ten. We subtract it, and seven h plus h squared remains.",
+           "We factor out h, and we simplify, because h is not zero. Seven plus h remains, which tends to seven. The derivative at two is seven."]
+
+  - type: qcm
+    sous_titre: {fr: "exercice 1.3 · type examen", en: "exercise 1.3 · exam style"}
+    pause: 8
+    enonce:
+      fr: "Limite de ((5 + h)² − 25) / h quand h tend vers 0 ?"
+      en: "Limit of ((5 + h)² − 25) / h as h tends to 0?"
+    choix:
+      - {fr: "0", en: "0"}
+      - {fr: "10", en: "10"}
+      - {fr: "Elle n'existe pas", en: "It does not exist"}
+    bonne: 1
+    barrer: [{choix: 0, a: [2, 0.1]}, {choix: 2, a: [2, 0.55]}]
+    a_bonne: [1, 0.75]
+    voix:
+      fr: ["Question de type examen. Quelle est la limite de cinq plus h au carré, moins vingt-cinq, le tout divisé par h, quand h tend vers zéro ? Mets la vidéo sur pause.",
+           "Reconnais la définition. Vingt-cinq est le carré de cinq. Cette limite est donc le nombre dérivé de x au carré en cinq. Il vaut deux fois cinq, donc dix. C'est la réponse B, sans aucun calcul de limite.",
+           "La réponse A oublie que le dénominateur tend aussi vers zéro. La réponse C croit que zéro sur zéro interdit toute limite. Or c'est justement le cas de toutes les dérivées."]
+      en: ["Exam-style question. What is the limit of five plus h squared, minus twenty-five, all divided by h, when h tends to zero? Pause the video.",
+           "Recognize the definition. Twenty-five is the square of five. So this limit is the derivative of x squared at five. It is two times five, so ten. This is answer B, without computing any limit.",
+           "Answer A forgets that the denominator also tends to zero. Answer C believes that zero over zero rules out any limit. Yet this is exactly what happens with every derivative."]
+
+  # ------------------------------------------------------------------ chapitre 2 · somme, produit, quotient
+  - type: scene
+    titre: {fr: "CHAPITRE 2", en: "CHAPTER 2"}
+    sous_titre: {fr: "somme, produit et quotient", en: "sums, products and quotients"}
+    decor: marche
+    decor_trace: true
+    ambiance: marche
+    profondeur: 24
+    persos: [{nom: marvette-reflechie, x: 330, hauteur: 540}]
+    bulles: [{texte: {fr: "Le prix et la quantité changent en même temps…", en: "Price and quantity change together…"}, x: 800, y: 370, largeur: 480, a: [1, 0.3], queue: [0.1, 1.15]}]
+    voix:
+      fr: ["Chapitre deux. À la fin de ce chapitre, tu sauras dériver une somme, un produit et un quotient, sans revenir à la définition.",
+           "Marvette suit un étal de mangues. La recette, c'est le prix fois la quantité vendue. Les deux changent chaque jour. À quelle vitesse change leur produit ?"]
+      en: ["Chapter two. By the end of this chapter, you will know how to differentiate a sum, a product and a quotient, without going back to the definition.",
+           "Marvette follows a mango stall. The revenue is the price times the quantity sold. Both change every day. How fast does their product change?"]
+
+  - type: demonstration
+    sous_titre: {fr: "la dérivée d'une puissance", en: "the derivative of a power"}
+    taille: 80
+    lignes:
+      - {tex: '(x+h)^3-x^3=3\times x^2\times h+3\times x\times h^2+h^3'}
+      - {tex: '\dfrac{(x+h)^3-x^3}{h}=3x^2+3\times x\times h+h^2'}
+      - {tex: '(x^3)′=3x^2', a: [2, 0.05]}
+      - {tex: '(x^n)′=n\times x^{n-1}', encadre: true, a: [3, 0.6]}
+    voix:
+      fr: ["Commençons par les puissances. On écrit x plus h au cube comme trois facteurs x plus h, et on développe. Prendre x trois fois donne x au cube, qui s'annule. Prendre h dans un seul facteur est possible de trois façons, d'où trois x au carré h. Prendre h deux fois est aussi possible de trois façons, et trois fois, d'une seule.",
+           "On divise chaque terme par h. Les deux derniers termes contiennent encore h.",
+           "Quand h tend vers zéro, ils disparaissent. La dérivée de x au cube est trois x au carré.",
+           "Avec n facteurs, c'est pareil. Il y a n façons de prendre h une seule fois, et tous les autres termes contiennent au moins h au carré. La dérivée de x puissance n est donc n, fois x puissance n moins un. L'exposant descend devant, puis il diminue d'un."]
+      en: ["Let us start with powers. We write x plus h cubed as three factors x plus h, and we expand. Taking x three times gives x cubed, which cancels. Taking h in only one factor can be done in three ways, hence three x squared h. Taking h twice can also be done in three ways, and three times, in only one.",
+           "We divide each term by h. The last two terms still contain h.",
+           "When h tends to zero, they disappear. The derivative of x cubed is three x squared.",
+           "With n factors, it is the same. There are n ways to take h only once, and all the other terms contain at least h squared. So the derivative of x to the power n is n, times x to the power n minus one. The exponent comes down in front, then it decreases by one."]
+
+  - type: demonstration
+    sous_titre: {fr: "somme et multiple", en: "sum and constant multiple"}
+    taille: 72
+    lignes:
+      - {tex: '\dfrac{[u(x+h)+v(x+h)]-[u(x)+v(x)]}{h}=\dfrac{u(x+h)-u(x)}{h}+\dfrac{v(x+h)-v(x)}{h}'}
+      - {tex: '(u+v)′=u′+v′', encadre: true}
+      - {tex: '\dfrac{k\times u(x+h)-k\times u(x)}{h}=k\times\dfrac{u(x+h)-u(x)}{h}', a: [2, 0.05]}
+      - {tex: {fr: '(k\times u)′=k\times u′\qquad (k)′=0', en: '(k\times u)′=k\times u′\qquad (k)′=0'}, encadre: true, a: [2, 0.6]}
+    voix:
+      fr: ["Passons à la somme de deux fonctions dérivables, u et v. Dans le taux de variation, on regroupe ce qui concerne u, puis ce qui concerne v. On obtient la somme des deux taux.",
+           "La limite d'une somme est la somme des limites, on l'a vu dans la vidéo quatre. La dérivée d'une somme est donc la somme des dérivées.",
+           "Pour un multiple, le nombre k se met en facteur, et il reste devant. Enfin, une constante ne varie pas, donc sa dérivée est nulle."]
+      en: ["Let us move on to the sum of two differentiable functions, u and v. In the rate of change, we group what concerns u, then what concerns v. We get the sum of the two rates.",
+           "The limit of a sum is the sum of the limits, as we saw in video four. So the derivative of a sum is the sum of the derivatives.",
+           "For a multiple, the number k can be factored out, and it stays in front. Finally, a constant does not vary, so its derivative is zero."]
+
+  - type: calcul
+    ecriture: main
+    titre: {fr: "EXEMPLE 2.1", en: "EXAMPLE 2.1"}
+    onomatopee: " "
+    sous_titre: {fr: "dériver un polynôme", en: "differentiating a polynomial"}
+    cartouche: {fr: "Dériver : f(x) = 2x³ − 5x² + 4x − 7", en: "Differentiate: f(x) = 2x³ − 5x² + 4x − 7"}
+    lignes:
+      - {largeur: 1000, tex: '(2x^3)′=2\times 3x^2=6x^2', a: [0, 0.6]}
+      - {largeur: 1000, tex: '(-5x^2)′=-5\times 2x=-10x', a: [1, 0.1]}
+      - {largeur: 780, tex: '(4x)′=4\qquad (-7)′=0', a: [2, 0.1]}
+    resultat: {tex: 'f\/′(x)=6x^2-10x+4', a: [3, 0.1], x: 1080, y: 905}
+    voix:
+      fr: ["Exemple résolu. On dérive terme par terme. Deux x au cube donne deux fois trois x au carré, soit six x au carré.",
+           "Moins cinq x au carré donne moins cinq fois deux x, soit moins dix x.",
+           "Quatre x est une droite de pente quatre, sa dérivée est quatre. Et la constante moins sept a une dérivée nulle.",
+           "On additionne tout. La dérivée est six x au carré, moins dix x, plus quatre."]
+      en: ["Worked example. We differentiate term by term. Two x cubed gives two times three x squared, which is six x squared.",
+           "Minus five x squared gives minus five times two x, which is minus ten x.",
+           "Four x is a line with slope four, so its derivative is four. And the constant minus seven has derivative zero.",
+           "We add everything. The derivative is six x squared, minus ten x, plus four."]
+
+  - type: demonstration
+    sous_titre: {fr: "l'exponentielle est sa propre dérivée", en: "the exponential is its own derivative"}
+    taille: 88
+    lignes:
+      - {tex: '\dfrac{e^{x+h}-e^x}{h}=\dfrac{e^x\times e^h-e^x}{h}=e^x\times\dfrac{e^h-1}{h}'}
+      - {tex: '\lim_{h\to 0}\ \dfrac{e^h-1}{h}=1'}
+      - {tex: '(e^x)′=e^x\times 1=e^x', encadre: true}
+    voix:
+      fr: ["Voici la fonction la plus utile de l'actuaire, l'exponentielle. L'exponentielle d'une somme est un produit. On met e puissance x en facteur, et il sort de la fraction.",
+           "La fraction qui reste ne dépend plus de x. Dans la vidéo quatre, on a montré que sa limite est un.",
+           "La dérivée de e puissance x est donc e puissance x. Sa vitesse de croissance est égale à sa valeur."]
+      en: ["Here is the actuary's most useful function, the exponential. The exponential of a sum is a product. We factor out e to the x, and it leaves the fraction.",
+           "The remaining fraction no longer depends on x. In video four, we showed that its limit is one.",
+           "So the derivative of e to the x is e to the x. Its speed of growth equals its value."]
+
+  - type: vecto
+    titre: {fr: "LE PRODUIT EST UNE AIRE", en: "A PRODUCT IS AN AREA"}
+    sous_titre: {fr: "l'idée derrière la règle", en: "the idea behind the rule"}
+    animation: aire_produit
+    pleine: true
+    donnees: {}
+    etapes: [[0, 0.0], [1, 0.0], [2, 0.0], [3, 0.0]]
+    voix:
+      fr: ["Revenons à la recette de Marvette. Un produit u fois v, c'est l'aire d'un rectangle de côtés u et v.",
+           "Pendant une petite durée h, les deux côtés grandissent un peu. On ajoute delta u en largeur, et delta v en hauteur.",
+           "L'aire gagne trois morceaux. Une bande delta u fois v, une bande u fois delta v, et un petit coin, delta u fois delta v.",
+           "On divise par h, puis h tend vers zéro. Les bandes donnent u prime fois v, et u fois v prime. Le coin, lui, est un produit de deux petits nombres. Il devient négligeable, même divisé par h, car delta v tend vers zéro."]
+      en: ["Let us go back to Marvette's revenue. A product u times v is the area of a rectangle with sides u and v.",
+           "During a short time h, both sides grow a little. We add delta u to the width, and delta v to the height.",
+           "The area gains three pieces. A strip delta u times v, a strip u times delta v, and a small corner, delta u times delta v.",
+           "We divide by h, then h tends to zero. The strips give u prime times v, and u times v prime. The corner is a product of two small numbers. It becomes negligible, even divided by h, because delta v tends to zero."]
+
+  - type: demonstration
+    sous_titre: {fr: "la règle du produit", en: "the product rule"}
+    taille: 72
+    lignes:
+      - {tex: 'u(x+h)=u+\Delta u\qquad v(x+h)=v+\Delta v'}
+      - {tex: '(u+\Delta u)\times(v+\Delta v)-u\times v=\Delta u\times v+u\times\Delta v+\Delta u\times\Delta v'}
+      - {tex: '\dfrac{\Delta u}{h}\times v+u\times\dfrac{\Delta v}{h}+\dfrac{\Delta u}{h}\times\Delta v\ \to\ u′\times v+u\times v′+u′\times 0'}
+      - {tex: '(u\times v)′=u′\times v+u\times v′', encadre: true}
+    voix:
+      fr: ["Écrivons la démonstration. On note delta u l'écart entre u de x plus h, et u de x. Même chose pour v.",
+           "On développe le produit, et on retire u fois v. On retrouve les deux bandes et le coin.",
+           "On divise par h. Delta u sur h tend vers u prime, et delta v sur h tend vers v prime, par définition. Et delta v tend vers zéro, car c'est h multiplié par un taux qui a une limite finie.",
+           "Voilà la règle du produit. On dérive le premier et on garde le second, puis on garde le premier et on dérive le second."]
+      en: ["Let us write the proof. We call delta u the difference between u of x plus h, and u of x. We do the same for v.",
+           "We expand the product, and we subtract u times v. We find the two strips and the corner again.",
+           "We divide by h. Delta u over h tends to u prime, and delta v over h tends to v prime, by definition. And delta v tends to zero, because it is h multiplied by a rate that has a finite limit.",
+           "Here is the product rule. Differentiate the first and keep the second, then keep the first and differentiate the second."]
+
+  - type: calcul
+    ecriture: main
+    titre: {fr: "EXEMPLE 2.2", en: "EXAMPLE 2.2"}
+    onomatopee: " "
+    sous_titre: {fr: "dériver un produit", en: "differentiating a product"}
+    cartouche: {fr: "Dériver : f(x) = x² × eˣ", en: "Differentiate: f(x) = x² × eˣ"}
+    lignes:
+      - {largeur: 1000, tex: 'u=x^2\qquad u′=2x', a: [0, 0.4]}
+      - {largeur: 1000, tex: 'v=e^x\qquad v′=e^x', a: [0, 0.75]}
+      - {largeur: 1000, tex: 'f\/′(x)=2x\times e^x+x^2\times e^x', a: [1, 0.1]}
+    resultat: {tex: 'f\/′(x)=x\times(x+2)\times e^x', a: [2, 0.4], x: 1080, y: 905}
+    voix:
+      fr: ["Deuxième exemple, x au carré, fois e puissance x. On pose u égale x au carré, donc u prime égale deux x. On pose v égale e puissance x, et v prime est la même fonction.",
+           "On applique la règle. U prime fois v, plus u fois v prime. Cela donne deux x fois e puissance x, plus x au carré fois e puissance x.",
+           "On met x et e puissance x en facteur. Il reste x plus deux dans la parenthèse. La forme factorisée sera très utile pour étudier le signe."]
+      en: ["Second example, x squared, times e to the x. Let u be x squared, so u prime is two x. Let v be e to the x, and v prime is the same function.",
+           "We apply the rule. U prime times v, plus u times v prime. This gives two x times e to the x, plus x squared times e to the x.",
+           "We factor out x and e to the x. X plus two remains in the bracket. The factored form will be very useful to study the sign."]
+
+  - type: erreur
+    titre: {fr: "ERREUR FRÉQUENTE", en: "COMMON MISTAKE"}
+    bulle: {fr: "Je dérive chacun !", en: "I take each one!"}
+    faux: '(x^2\times x^3)′=2x\times 3x^2=6x^3'
+    explication: 'x^2\times x^3=x^5\ \Rightarrow\ 5x^4'
+    cartouche: {fr: "La dérivée d'un produit n'est pas le produit des dérivées.", en: "The derivative of a product is not the product of the derivatives."}
+    correction: '2x\times x^3+x^2\times 3x^2=5x^4'
+    voix:
+      fr: ["Erreur fréquente, multiplier les deux dérivées. Lina dérive x au carré fois x au cube, et trouve six x au cube.",
+           "Or ce produit vaut x puissance cinq, dont la dérivée est cinq x puissance quatre. La règle du produit donne bien deux x puissance quatre, plus trois x puissance quatre. Le total est cinq x puissance quatre."]
+      en: ["A common mistake is multiplying the two derivatives. Lina differentiates x squared times x cubed, and finds six x cubed.",
+           "But this product is x to the fifth, whose derivative is five x to the fourth. The product rule does give two x to the fourth, plus three x to the fourth. The total is five x to the fourth."]
+
+  - type: demonstration
+    sous_titre: {fr: "la règle du quotient", en: "the quotient rule"}
+    taille: 78
+    enonce: {fr: "On pose q = u / v, avec v non nul (on admet que q est dérivable).", en: "Let q = u / v, with v not zero (we accept that q is differentiable)."}
+    lignes:
+      - {tex: 'u=q\times v\ \Rightarrow\ u′=q′\times v+q\times v′'}
+      - {tex: 'q′=\dfrac{u′-q\times v′}{v}=\dfrac{u′-\frac{u}{v}\times v′}{v}'}
+      - {tex: '\left(\dfrac{u}{v}\right)′=\dfrac{u′\times v-u\times v′}{v^2}', encadre: true}
+    voix:
+      fr: ["Le quotient se déduit du produit. On appelle q le quotient u sur v, et on admet qu'il est dérivable.",
+           "Dire que q égale u sur v, c'est dire que u égale q fois v. On dérive les deux côtés, avec la règle du produit.",
+           "On isole q prime. On retire q fois v prime, puis on divise par v. Enfin, on remplace q par u sur v.",
+           "On multiplie le haut et le bas par v. Voici la règle du quotient. Attention à l'ordre, on commence par dériver le numérateur, et le signe est un moins."]
+      en: ["The quotient follows from the product. We call q the quotient u over v, and we accept that it is differentiable.",
+           "Saying that q equals u over v means that u equals q times v. We differentiate both sides, with the product rule.",
+           "We isolate q prime. We subtract q times v prime, then we divide by v. Finally, we replace q with u over v.",
+           "We multiply the top and the bottom by v. Here is the quotient rule. Mind the order, we start by differentiating the numerator, and the sign is a minus."]
+
+  - type: calcul
+    ecriture: main
+    titre: {fr: "EXEMPLE 2.3", en: "EXAMPLE 2.3"}
+    onomatopee: " "
+    sous_titre: {fr: "dériver un quotient", en: "differentiating a quotient"}
+    cartouche: {fr: "Dériver : f(x) = (3x − 1) / (x + 2)", en: "Differentiate: f(x) = (3x − 1) / (x + 2)"}
+    lignes:
+      - {largeur: 1000, tex: 'u=3x-1\quad u′=3\qquad v=x+2\quad v′=1', a: [0, 0.4]}
+      - {largeur: 1000, tex: 'f\/′(x)=\dfrac{3\times(x+2)-(3x-1)\times 1}{(x+2)^2}', a: [1, 0.1]}
+      - {largeur: 800, tex: '=\dfrac{3x+6-3x+1}{(x+2)^2}', a: [2, 0.1]}
+    resultat: {tex: 'f\/′(x)=\dfrac{7}{(x+2)^2}', a: [2, 0.75]}
+    voix:
+      fr: ["Troisième exemple, trois x moins un, sur x plus deux, avec x différent de moins deux. Le numérateur a pour dérivée trois, et le dénominateur, un.",
+           "On applique la règle. Trois fois x plus deux, moins trois x moins un fois un, le tout sur x plus deux au carré.",
+           "On développe le numérateur. Le moins change les deux signes de la parenthèse, donc moins trois x plus un. Les trois x s'annulent, et il reste sept."]
+      en: ["Third example, three x minus one, over x plus two, with x different from minus two. The numerator has derivative three, and the denominator, one.",
+           "We apply the rule. Three times x plus two, minus three x minus one times one, all over x plus two squared.",
+           "We expand the numerator. The minus changes both signs in the bracket, so minus three x plus one. The three x terms cancel, and seven remains."]
+
+  - type: exercice
+    ecriture: main
+    sous_titre: {fr: "exercice 2.1 · application", en: "exercise 2.1 · direct application"}
+    pause: 6
+    enonce:
+      fr: "Dérive la fonction, puis calcule f′(1) :"
+      en: "Differentiate the function, then compute f′(1):"
+    donnees: 'f(x)=4x^3-x^2+6'
+    lignes:
+      - {largeur: 900, tex: 'f\/′(x)=4\times 3x^2-2x+0', a: [1, 0.1]}
+      - {largeur: 900, tex: 'f\/′(x)=12x^2-2x', a: [1, 0.7]}
+      - {largeur: 780, tex: 'f\/′(1)=12-2', a: [2, 0.1]}
+    resultat: {tex: 'f\/′(1)=10', a: [2, 0.6]}
+    voix:
+      fr: ["À ton tour de jouer ! Dérive quatre x au cube, moins x au carré, plus six. Calcule ensuite f prime de un. Mets la vidéo sur pause.",
+           "On dérive terme par terme. On obtient douze x au carré, moins deux x. La constante six disparaît.",
+           "On remplace x par un. Douze moins deux donne dix. La courbe monte donc fortement au point d'abscisse un."]
+      en: ["Now it is your turn! Differentiate four x cubed, minus x squared, plus six. Then compute f prime of one. Pause the video.",
+           "We differentiate term by term. We get twelve x squared, minus two x. The constant six disappears.",
+           "We replace x with one. Twelve minus two gives ten. So the curve rises steeply at the point with abscissa one."]
+
+  - type: exercice
+    ecriture: main
+    sous_titre: {fr: "exercice 2.2 · intermédiaire", en: "exercise 2.2 · intermediate"}
+    pause: 8
+    enonce:
+      fr: "Dérive ce produit, puis factorise :"
+      en: "Differentiate this product, then factor:"
+    donnees: 'f(x)=(2x-3)\times e^x'
+    lignes:
+      - {largeur: 1000, tex: 'u=2x-3\quad u′=2\qquad v=e^x\quad v′=e^x', a: [1, 0.1]}
+      - {largeur: 1000, tex: 'f\/′(x)=2\times e^x+(2x-3)\times e^x', a: [2, 0.1]}
+      - {largeur: 740, tex: 'f\/′(x)=(2+2x-3)\times e^x', a: [3, 0.1]}
+    resultat: {tex: '(2x-1)\times e^x', a: [3, 0.7]}
+    voix:
+      fr: ["Exercice intermédiaire. Dérive deux x moins trois, fois e puissance x, puis factorise. Mets la vidéo sur pause.",
+           "On pose u égale deux x moins trois, de dérivée deux. V est e puissance x, égale à sa dérivée.",
+           "La règle du produit donne deux fois e puissance x, plus deux x moins trois, fois e puissance x.",
+           "On met e puissance x en facteur. Deux moins trois donne moins un. La dérivée est deux x moins un, fois e puissance x."]
+      en: ["Intermediate exercise. Differentiate two x minus three, times e to the x, then factor. Pause the video.",
+           "Let u be two x minus three, with derivative two. V is e to the x, equal to its derivative.",
+           "The product rule gives two times e to the x, plus two x minus three, times e to the x.",
+           "We factor out e to the x. Two minus three gives minus one. The derivative is two x minus one, times e to the x."]
+
+  - type: exercice
+    ecriture: main
+    sous_titre: {fr: "exercice 2.3 · type examen", en: "exercise 2.3 · exam style"}
+    pause: 12
+    enonce:
+      fr: "En quels points la tangente est-elle horizontale ?"
+      en: "At which points is the tangent line horizontal?"
+    donnees: 'f(x)=\dfrac{2x}{x^2+1}'
+    lignes:
+      - {largeur: 1100, tex: 'f\/′(x)=\dfrac{2\times(x^2+1)-2x\times 2x}{(x^2+1)^2}=\dfrac{2-2x^2}{(x^2+1)^2}', a: [1, 0.2]}
+      - {largeur: 900, tex: '2-2x^2=0\ \Leftrightarrow\ x^2=1', a: [2, 0.2]}
+      - {largeur: 800, tex: 'f(1)=\dfrac{2}{2}=1\qquad f(-1)=\dfrac{-2}{2}=-1', a: [3, 0.1]}
+    resultat: {tex: {fr: '(1\,;1)\ \ (-1\,;-1)', en: '(1,\,1)\ \ (-1,\,-1)'}, a: [3, 0.75]}
+    voix:
+      fr: ["Exercice de type examen. La fonction est deux x, sur x au carré plus un. En quels points sa courbe a-t-elle une tangente horizontale ? Mets la vidéo sur pause.",
+           "Horizontale veut dire de pente nulle, donc f prime égale zéro. On dérive avec la règle du quotient. Au numérateur, deux x au carré plus deux, moins quatre x au carré. Il reste deux moins deux x au carré.",
+           "Une fraction est nulle quand son numérateur est nul. Le dénominateur, lui, n'est jamais nul. On trouve x au carré égale un, donc x vaut un ou moins un.",
+           "On calcule les hauteurs. F de un vaut un, et f de moins un vaut moins un. Les deux points sont un, un, et moins un, moins un."]
+      en: ["Exam-style exercise. The function is two x, over x squared plus one. At which points does its curve have a horizontal tangent line? Pause the video.",
+           "Horizontal means slope zero, so f prime equals zero. We differentiate with the quotient rule. In the numerator, two x squared plus two, minus four x squared. What remains is two minus two x squared.",
+           "A fraction is zero when its numerator is zero. The denominator is never zero. We find x squared equals one, so x is one or minus one.",
+           "We compute the heights. F of one is one, and f of minus one is minus one. The two points are one, one, and minus one, minus one."]
+
+  # ------------------------------------------------------------------ chapitre 3 · composée
+  - type: scene
+    titre: {fr: "CHAPITRE 3", en: "CHAPTER 3"}
+    sous_titre: {fr: "la fonction composée", en: "the chain rule"}
+    decor: salle-de-classe
+    decor_trace: true
+    ambiance: salle-de-classe
+    profondeur: 24
+    persos: [{nom: john-prof-presente, x: 340, hauteur: 560}]
+    bulles: [{texte: {fr: "Une fonction dans une fonction !", en: "A function inside a function!"}, x: 800, y: 370, largeur: 460, a: [1, 0.4], queue: [0.12, 1.15]}]
+    voix:
+      fr: ["Chapitre trois. À la fin de ce chapitre, tu sauras dériver une fonction composée, la règle la plus utilisée en actuariat.",
+           "Prends trois x moins un, le tout au carré. On calcule d'abord trois x moins un, puis on élève au carré. Deux machines travaillent l'une après l'autre. Comment leurs vitesses se combinent-elles ?"]
+      en: ["Chapter three. By the end of this chapter, you will know how to differentiate a composition, the most used rule in actuarial science.",
+           "Take three x minus one, all squared. We first compute three x minus one, then we square. Two machines work one after the other. How do their speeds combine?"]
+
+  - type: definition
+    style: tableau
+    titre: {fr: "PROPRIÉTÉ", en: "PROPERTY"}
+    sous_titre: {fr: "dériver une composée", en: "the chain rule"}
+    hypotheses:
+      fr: "g est la fonction intérieure, calculée en premier.\nf est la fonction extérieure, calculée ensuite.\nSi g est dérivable en x, et f dérivable en g(x) :"
+      en: "g is the inner function, computed first.\nf is the outer function, computed next.\nIf g is differentiable at x, and f at g(x):"
+    formule: '(f\circ g)′(x)=f\/′(g(x))\times g′(x)'
+    lecture: {fr: "Dérivée de l'extérieur, fois dérivée de l'intérieur", en: "Derivative of the outside, times derivative of the inside"}
+    voix:
+      fr: ["Voici la propriété. La fonction g est à l'intérieur, on la calcule en premier. La fonction f est à l'extérieur, on la calcule ensuite. On suppose que les deux sont dérivables, chacune à l'endroit où on l'utilise.",
+           "La dérivée de la composée est f prime, prise en g de x, fois g prime de x. On dérive l'extérieur sans toucher à l'intérieur, puis on multiplie par la dérivée de l'intérieur."]
+      en: ["Here is the property. The function g is inside, we compute it first. The function f is outside, we compute it next. We assume that both are differentiable, each one at the place where we use it.",
+           "The derivative of the composition is f prime, taken at g of x, times g prime of x. We differentiate the outside without touching the inside, then we multiply by the derivative of the inside."]
+
+  - type: vecto
+    titre: {fr: "DEUX AGRANDISSEMENTS", en: "TWO MAGNIFICATIONS"}
+    sous_titre: {fr: "(3x − 1)² autour de x = 1", en: "(3x − 1)² around x = 1"}
+    animation: chaine_facteurs
+    pleine: true
+    donnees:
+      etiquettes: ['x', 'u=3x-1', 'y=u^2']
+      pas: 0.1
+      facteurs: [3, 4]
+      noms: ['u′=3', '2u=2\times 2=4']
+    etapes: [[0, 0.0], [1, 0.0], [2, 0.0], [3, 0.0]]
+    voix:
+      fr: ["Voyons pourquoi on multiplie. On se place en x égale un, et on avance x d'un dixième.",
+           "La première machine calcule trois x moins un. Sa dérivée est trois, donc l'écart est multiplié par trois. Il devient trois dixièmes.",
+           "La seconde machine élève au carré. En x égale un, u vaut deux, et la dérivée de u au carré est deux u, donc quatre. L'écart est encore multiplié par quatre, à peu près. Il devient environ un virgule deux.",
+           "Au total, l'écart est multiplié par trois fois quatre, donc par douze. Deux agrandissements successifs se multiplient. Voilà pourquoi les dérivées se multiplient."]
+      en: ["Let us see why we multiply. We stand at x equals one, and we move x forward by one tenth.",
+           "The first machine computes three x minus one. Its derivative is three, so the gap is multiplied by three. It becomes three tenths.",
+           "The second machine squares. At x equals one, u is two, and the derivative of u squared is two u, so four. The gap is multiplied again, by about four. It becomes about one point two.",
+           "In total, the gap is multiplied by three times four, so by twelve. Two magnifications in a row multiply. This is why the derivatives multiply."]
+
+  - type: demonstration
+    sous_titre: {fr: "la dérivée d'une composée", en: "the chain rule"}
+    taille: 80
+    enonce: {fr: "On note u = g(x) et k = g(x + h) − g(x), donc g(x + h) = u + k.", en: "Let u = g(x) and k = g(x + h) − g(x), so g(x + h) = u + k."}
+    lignes:
+      - {tex: '\dfrac{f(g(x+h))-f(g(x))}{h}=\dfrac{f(u+k)-f(u)}{h}'}
+      - {tex: '=\dfrac{f(u+k)-f(u)}{k}\times\dfrac{k}{h}'}
+      - {tex: '(f\circ g)′(x)=f\/′(g(x))\times g′(x)', encadre: true}
+    voix:
+      fr: ["Démontrons-le. On note u la valeur g de x, et k l'écart de g entre x et x plus h. Donc g de x plus h est égal à u plus k.",
+           "On écrit le taux de variation de la composée, et on remplace avec u et k.",
+           "On multiplie et on divise par k, quand k n'est pas nul. On voit apparaître deux taux de variation, celui de f, et celui de g.",
+           "Quand h tend vers zéro, k tend aussi vers zéro. Le premier taux tend vers f prime de u, et le second vers g prime de x. Si k s'annule, un argument plus fin, admis ici, donne la même formule."]
+      en: ["Let us prove it. We call u the value g of x, and k the change in g between x and x plus h. So g of x plus h equals u plus k.",
+           "We write the rate of change of the composition, and we substitute u and k.",
+           "We multiply and divide by k, when k is not zero. Two rates of change appear, the one of f, and the one of g.",
+           "When h tends to zero, k also tends to zero. The first rate tends to f prime of u, and the second to g prime of x. If k is ever zero, a finer argument, accepted here, gives the same formula."]
+
+  - type: demonstration
+    titre: {fr: "TROIS CAS UTILES", en: "THREE USEFUL CASES"}
+    sous_titre: {fr: "puissance, exponentielle, logarithme", en: "power, exponential, logarithm"}
+    taille: 78
+    lignes:
+      - {tex: '(u^n)′=n\times u^{n-1}\times u′\qquad (e^u)′=e^u\times u′'}
+      - {tex: 'e^{\ln x}=x\ \Rightarrow\ e^{\ln x}\times(\ln x)′=1'}
+      - {tex: 'x\times(\ln x)′=1\ \Rightarrow\ (\ln x)′=\dfrac{1}{x}', couleur: jaune}
+      - {tex: '(\ln u)′=\dfrac{1}{u}\times u′=\dfrac{u′}{u}', encadre: true}
+    voix:
+      fr: ["Trois cas reviennent sans cesse. Avec une puissance à l'extérieur, on obtient n, fois u puissance n moins un, fois u prime. Avec l'exponentielle, on obtient e puissance u, fois u prime.",
+           "Pour le logarithme, une astuce suffit. Si x est positif, e puissance logarithme de x est égal à x. On admet que le logarithme est dérivable, et on dérive les deux côtés. À droite, x donne un.",
+           "Mais e puissance logarithme de x, c'est x. Donc x fois la dérivée du logarithme vaut un, et cette dérivée est un sur x.",
+           "Avec une fonction u positive à l'intérieur, on obtient u prime sur u."]
+      en: ["Three cases come back all the time. With a power outside, we get n, times u to the n minus one, times u prime. With the exponential, we get e to the u, times u prime.",
+           "For the logarithm, one trick is enough. If x is positive, e to the logarithm of x equals x. We accept that the logarithm is differentiable, and we differentiate both sides. On the right, x gives one.",
+           "But e to the logarithm of x is x. So x times the derivative of the logarithm is one, and this derivative is one over x.",
+           "With a positive function u inside, we get u prime over u."]
+
+  - type: calcul
+    ecriture: main
+    titre: {fr: "EXEMPLE 3.1", en: "EXAMPLE 3.1"}
+    onomatopee: " "
+    sous_titre: {fr: "une puissance composée", en: "a composed power"}
+    cartouche: {fr: "Dériver : f(x) = (2x + 1)⁵", en: "Differentiate: f(x) = (2x + 1)⁵"}
+    lignes:
+      - {largeur: 1000, tex: 'u=2x+1\qquad u′=2', a: [0, 0.5]}
+      - {largeur: 1000, tex: 'f\/′(x)=5\times u^4\times u′', a: [1, 0.1]}
+      - {largeur: 820, tex: 'f\/′(x)=5\times(2x+1)^4\times 2', a: [1, 0.6]}
+    resultat: {tex: '10\times(2x+1)^4', a: [2, 0.1]}
+    voix:
+      fr: ["Exemple résolu, deux x plus un, le tout puissance cinq. L'intérieur est deux x plus un, et sa dérivée est deux.",
+           "L'extérieur est une puissance cinq. On obtient cinq, fois u puissance quatre, fois u prime. On remplace u par deux x plus un, et u prime par deux.",
+           "Cinq fois deux donne dix. Développer la puissance cinq aurait pris une page entière. Ici, trois lignes suffisent."]
+      en: ["Worked example, two x plus one, all to the fifth. The inside is two x plus one, and its derivative is two.",
+           "The outside is a fifth power. We get five, times u to the fourth, times u prime. We replace u with two x plus one, and u prime with two.",
+           "Five times two gives ten. Expanding the fifth power would have taken a whole page. Here, three lines are enough."]
+
+  - type: calcul
+    ecriture: main
+    titre: {fr: "EXEMPLE 3.2", en: "EXAMPLE 3.2"}
+    onomatopee: " "
+    sous_titre: {fr: "une exponentielle d'actuaire", en: "an actuary's exponential"}
+    cartouche: {fr: "Probabilité qu'un sinistre dépasse x euros : S(x)", en: "Probability that a claim exceeds x euros: S(x)"}
+    lignes:
+      - {largeur: 1000, tex: 'S(x)=e^{-x/2000}', a: [0, 0.5]}
+      - {largeur: 1000, tex: 'u=-\dfrac{x}{2000}\qquad u′=-\dfrac{1}{2000}', a: [1, 0.1]}
+      - {largeur: 820, tex: 'S\/′(x)=e^{-x/2000}\times\left(-\dfrac{1}{2000}\right)', a: [2, 0.1]}
+    resultat: {tex: '-\dfrac{1}{2000}\times e^{-x/2000}', a: [2, 0.7]}
+    voix:
+      fr: ["Voici un exemple d'actuaire. Chez Actu-Basics Assurance, entreprise fictive, la probabilité qu'un sinistre dépasse x euros est e puissance moins x sur deux mille.",
+           "L'intérieur est moins x sur deux mille. C'est une droite, de pente moins un sur deux mille.",
+           "On garde l'exponentielle, et on multiplie par la dérivée de l'intérieur. On trouve moins un sur deux mille, fois e puissance moins x sur deux mille.",
+           "Le signe est logique. Plus le montant x est grand, moins il est probable de le dépasser, donc la fonction descend."]
+      en: ["Here is an actuarial example. At Actu-Basics Insurance, a fictional company, the probability that a claim exceeds x euros is e to the minus x over two thousand.",
+           "The inside is minus x over two thousand. It is a line, with slope minus one over two thousand.",
+           "We keep the exponential, and we multiply by the derivative of the inside. We find minus one over two thousand, times e to the minus x over two thousand.",
+           "The sign makes sense. The larger the amount x, the less likely we are to exceed it, so the function goes down."]
+
+  - type: erreur
+    titre: {fr: "ERREUR FRÉQUENTE", en: "COMMON MISTAKE"}
+    bulle: {fr: "Elle ne change pas !", en: "It never changes!"}
+    faux: '(e^{-3x})′=e^{-3x}'
+    explication: {fr: 'u=-3x\ \Rightarrow\ u′=-3', en: 'u=-3x\ \Rightarrow\ u′=-3'}
+    cartouche: {fr: "Ne jamais oublier la dérivée de l'intérieur.", en: "Never forget the derivative of the inside."}
+    correction: '(e^{-3x})′=-3\times e^{-3x}'
+    voix:
+      fr: ["Erreur fréquente, oublier la dérivée de l'intérieur. Lina écrit que la dérivée de e puissance moins trois x est la même fonction.",
+           "Cette règle n'est vraie que pour e puissance x tout seul. Ici, l'intérieur est moins trois x, de dérivée moins trois. Il faut multiplier par moins trois. Le signe le confirme, car cette courbe descend."]
+      en: ["A common mistake is forgetting the derivative of the inside. Lina writes that the derivative of e to the minus three x is the same function.",
+           "This rule is only true for e to the x on its own. Here, the inside is minus three x, with derivative minus three. We must multiply by minus three. The sign confirms it, because this curve goes down."]
+
+  - type: exercice
+    ecriture: main
+    sous_titre: {fr: "exercice 3.1 · application", en: "exercise 3.1 · direct application"}
+    pause: 6
+    enonce:
+      fr: "Dérive cette fonction composée :"
+      en: "Differentiate this composition:"
+    donnees: 'f(x)=(5-2x)^3'
+    lignes:
+      - {largeur: 900, tex: 'u=5-2x\qquad u′=-2', a: [1, 0.1]}
+      - {largeur: 780, tex: 'f\/′(x)=3\times(5-2x)^2\times(-2)', a: [2, 0.1]}
+    resultat: {tex: '-6\times(5-2x)^2', a: [2, 0.7]}
+    voix:
+      fr: ["À ton tour de jouer ! Dérive cinq moins deux x, le tout au cube. Mets la vidéo sur pause.",
+           "L'intérieur est cinq moins deux x. Sa dérivée est moins deux, avec son signe.",
+           "On applique la règle. Trois, fois l'intérieur au carré, fois moins deux. On trouve moins six, fois cinq moins deux x au carré."]
+      en: ["Now it is your turn! Differentiate five minus two x, all cubed. Pause the video.",
+           "The inside is five minus two x. Its derivative is minus two, with its sign.",
+           "We apply the rule. Three, times the inside squared, times minus two. We find minus six, times five minus two x squared."]
+
+  - type: qcm
+    sous_titre: {fr: "exercice 3.2 · intermédiaire", en: "exercise 3.2 · intermediate"}
+    pause: 8
+    enonce:
+      fr: "Quelle est la dérivée de ln(x² + 1) ?"
+      en: "What is the derivative of ln(x² + 1)?"
+    choix:
+      - {fr: "1 / (x² + 1)", en: "1 / (x² + 1)"}
+      - {fr: "2x / (x² + 1)", en: "2x / (x² + 1)"}
+      - {fr: "1 / (2x)", en: "1 / (2x)"}
+    bonne: 1
+    barrer: [{choix: 0, a: [2, 0.1]}, {choix: 2, a: [2, 0.55]}]
+    a_bonne: [1, 0.7]
+    voix:
+      fr: ["Exercice intermédiaire. Quelle est la dérivée du logarithme de x au carré plus un ? Mets la vidéo sur pause.",
+           "L'intérieur est u égale x au carré plus un, et sa dérivée est deux x. La dérivée du logarithme de u est u prime sur u. On obtient deux x, sur x au carré plus un. C'est la réponse B.",
+           "La réponse A oublie la dérivée de l'intérieur. La réponse C remplace l'intérieur par sa dérivée, alors qu'il doit rester intact au dénominateur."]
+      en: ["Intermediate exercise. What is the derivative of the logarithm of x squared plus one? Pause the video.",
+           "The inside is u equals x squared plus one, and its derivative is two x. The derivative of the logarithm of u is u prime over u. We get two x, over x squared plus one. This is answer B.",
+           "Answer A forgets the derivative of the inside. Answer C replaces the inside with its derivative, although it must stay intact in the denominator."]
+
+  - type: exercice
+    ecriture: main
+    sous_titre: {fr: "exercice 3.3 · type examen", en: "exercise 3.3 · exam style"}
+    pause: 12
+    enonce:
+      fr: "Calcule la pente de la tangente au point x = 2 :"
+      en: "Compute the slope of the tangent line at x = 2:"
+    donnees: 'f(x)=x\times e^{-x/2}'
+    lignes:
+      - {largeur: 1200, tex: 'u=x\quad u′=1\qquad v=e^{-x/2}\quad v′=-\dfrac{1}{2}\times e^{-x/2}', a: [1, 0.2]}
+      - {largeur: 1200, tex: 'f\/′(x)=e^{-x/2}-\dfrac{x}{2}\times e^{-x/2}=\left(1-\dfrac{x}{2}\right)\times e^{-x/2}', a: [2, 0.1]}
+      - {largeur: 800, tex: 'f\/′(2)=(1-1)\times e^{-1}', a: [3, 0.1]}
+    resultat: {tex: 'f\/′(2)=0', a: [3, 0.45]}
+    voix:
+      fr: ["Exercice de type examen. La fonction est x, fois e puissance moins x sur deux. Quelle est la pente de sa tangente en deux ? Mets la vidéo sur pause.",
+           "C'est un produit, et le second facteur est une composée. U vaut x, de dérivée un. V est l'exponentielle, et sa dérivée est moins un demi, fois elle-même.",
+           "La règle du produit donne e puissance moins x sur deux, moins x sur deux fois la même exponentielle. On factorise, un moins x sur deux, fois l'exponentielle.",
+           "En x égale deux, la parenthèse vaut zéro. La pente est nulle, et la tangente est horizontale. On verra dans la vidéo six que la courbe atteint là son point le plus haut."]
+      en: ["Exam-style exercise. The function is x, times e to the minus x over two. What is the slope of its tangent line at two? Pause the video.",
+           "It is a product, and the second factor is a composition. U is x, with derivative one. V is the exponential, and its derivative is minus one half, times itself.",
+           "The product rule gives e to the minus x over two, minus x over two times the same exponential. We factor, one minus x over two, times the exponential.",
+           "At x equals two, the bracket is zero. The slope is zero, and the tangent line is horizontal. We will see in video six that the curve reaches its highest point there."]
+
+  # ------------------------------------------------------------------ exercice de synthèse
+  - type: exercice
+    ecriture: main
+    sous_titre: {fr: "exercice de synthèse · type examen", en: "final exercise · exam style"}
+    pause: 12
+    enonce:
+      fr: "1 000 € dans 10 ans valent P(i) = 1 000 × (1 + i)⁻¹⁰.\nLe taux i passe de 5 % à 5,1 %. Estime la baisse du prix."
+      en: "€1,000 in 10 years is worth P(i) = 1,000 × (1 + i)⁻¹⁰.\nThe rate i goes from 5% to 5.1%. Estimate the price drop."
+    lignes:
+      - {largeur: 1000, tex: {fr: 'P\/′(i)=1\,000\times(-10)\times(1+i)^{-11}\times 1', en: 'P\/′(i)=1{,}000\times(-10)\times(1+i)^{-11}\times 1'}, a: [1, 0.3]}
+      - {largeur: 1000, tex: {fr: 'P\/′(0{,}05)=-10\,000\times 1{,}05^{-11}\approx -5\,846{,}79', en: 'P\/′(0.05)=-10{,}000\times 1.05^{-11}\approx -5{,}846.79'}, a: [2, 0.2]}
+      - {largeur: 1000, tex: {fr: 'P(0{,}051)-P(0{,}05)\approx P\/′(0{,}05)\times 0{,}001', en: 'P(0.051)-P(0.05)\approx P\/′(0.05)\times 0.001'}, a: [3, 0.3]}
+    resultat: {tex: {fr: '\approx -5{,}85', en: '\approx -5.85'}, a: [4, 0.2]}
+    voix:
+      fr: ["Voici la question d'examen annoncée au début. Mille euros reçus dans dix ans valent aujourd'hui mille, fois un plus i puissance moins dix. Le taux i passe de cinq à cinq virgule un pour cent. Estime la baisse du prix avec la dérivée. Mets la vidéo sur pause.",
+           "C'est une puissance composée. La règle des puissances vaut aussi pour les exposants négatifs, car x puissance r est l'exponentielle de r fois logarithme de x. L'exposant moins dix descend devant, il devient moins onze, et l'intérieur a pour dérivée un.",
+           "On remplace i par cinq pour cent. La pente vaut environ moins cinq mille huit cent quarante-sept euros, pour un taux qui augmenterait de un, c'est-à-dire de cent pour cent.",
+           "La tangente reste collée à la courbe près du point. L'écart de prix est donc à peu près la pente, fois le déplacement. Le déplacement est un dixième de pour cent, soit un millième.",
+           "On trouve moins cinq euros quatre-vingt-cinq. Le prix baisse d'environ cinq euros quatre-vingt-cinq."]
+      en: ["Here is the exam question announced at the start. One thousand euros received in ten years are worth today one thousand, times one plus i to the minus ten. The rate i goes from five to five point one percent. Estimate the price drop with the derivative. Pause the video.",
+           "This is a composed power. The power rule also holds for negative exponents, because x to the r is the exponential of r times the logarithm of x. The exponent minus ten comes down in front, it becomes minus eleven, and the inside has derivative one.",
+           "We replace i with five percent. The slope is about minus five thousand eight hundred and forty-seven euros, for a rate that would increase by one, which means one hundred percent.",
+           "The tangent line sticks to the curve near the point. So the price change is roughly the slope, times the move. The move is one tenth of a percent, which is one thousandth.",
+           "We find minus five euros and eighty-five cents. The price falls by about five euros and eighty-five cents."]
+
+  - type: vecto
+    titre: {fr: "VÉRIFICATION", en: "CHECK"}
+    sous_titre: {fr: "jusqu'où croire la tangente ?", en: "how far can we trust the tangent?"}
+    animation: approximation_tangente
+    pleine: true
+    donnees:
+      capital: 1000
+      annees: 10
+      taux: 5
+      petit: 0.1
+      grand: 3
+      x: {min: 0, max: 12, pas: 2}
+      y: {min: 0, max: 1000, pas: 200}
+      nom_x: {fr: "taux (%)", en: "rate (%)"}
+      nom_y: {fr: "prix (€)", en: "price (€)"}
+    etapes: [[0, 0.0], [1, 0.0], [2, 0.0], [3, 0.0]]
+    voix:
+      fr: ["Vérifions sur le graphique. Le prix descend quand le taux monte. À cinq pour cent, il vaut environ six cent treize euros et quatre-vingt-onze centimes.",
+           "Voici la tangente en ce point. Elle a la pente que l'on vient de calculer.",
+           "À cinq virgule un pour cent, la tangente donne six cent huit euros et sept centimes. Le prix exact est six cent huit euros et dix centimes. L'erreur est de trois centimes seulement.",
+           "Mais à huit pour cent, on s'éloigne trop. La tangente se trompe de presque vingt-cinq euros. Une dérivée est une mesure locale, excellente tout près du point, mauvaise loin de lui."]
+      en: ["Let us check on the graph. The price falls when the rate rises. At five percent, it is about six hundred and thirteen euros and ninety-one cents.",
+           "Here is the tangent line at this point. It has the slope we have just computed.",
+           "At five point one percent, the tangent gives six hundred and eight euros and seven cents. The exact price is six hundred and eight euros and ten cents. The error is only three cents.",
+           "But at eight percent, we are too far away. The tangent is wrong by almost twenty-five euros. A derivative is a local measure, excellent very close to the point, poor far from it."]
+
+  # ------------------------------------------------------------------ clôture
+  - type: scene
+    titre: {fr: "RÉSUMÉ", en: "SUMMARY"}
+    x_liste: 640
+    liste:
+      - {texte: {fr: "Dérivée = pente de la tangente", en: "Derivative = slope of the tangent"}, a: [0, 0.2]}
+      - {texte: {fr: "Tangente : valeur + pente × déplacement", en: "Tangent: value + slope × move"}, a: [0, 0.7]}
+      - {texte: {fr: "Produit : u′ × v + u × v′", en: "Product: u′ × v + u × v′"}, a: [1, 0.2]}
+      - {texte: {fr: "Quotient : (u′ × v − u × v′) / v²", en: "Quotient: (u′ × v − u × v′) / v²"}, a: [1, 0.55]}
+      - {texte: {fr: "Composée : extérieur × intérieur", en: "Chain rule: outside × inside"}, a: [2, 0.2]}
+    persos: [{nom: lina-joie, x: 330, hauteur: 520}]
+    voix:
+      fr: ["Résumons cet épisode ensemble. Le nombre dérivé est la limite du taux de variation, et c'est la pente de la tangente. L'équation de la tangente part de la valeur, puis ajoute la pente fois le déplacement.",
+           "Pour un produit, on dérive l'un, puis l'autre, et on additionne. Pour un quotient, on soustrait, et on divise par le dénominateur au carré.",
+           "Pour une composée, on dérive l'extérieur, puis on multiplie par la dérivée de l'intérieur."]
+      en: ["Let us sum up this episode. The derivative is the limit of the rate of change, and it is the slope of the tangent line. The equation of the tangent starts from the value, then adds the slope times the move.",
+           "For a product, we differentiate one, then the other, and we add. For a quotient, we subtract, and we divide by the denominator squared.",
+           "For a composition, we differentiate the outside, then we multiply by the derivative of the inside."]
+
+  - type: retenir
+    bruitages: [{nom: jingle, a: [2, 1.0, 0.4], volume: 2.5}]
+    pause_fin: 3.0
+    formule: 'f\/′(a)=\lim_{h\to 0}\ \dfrac{f(a+h)-f(a)}{h}'
+    phrase:
+      fr: "Près du point, la courbe se confond avec sa tangente."
+      en: "Close to the point, the curve looks just like its tangent."
+    bulle: {fr: "Ta réponse en commentaire !", en: "Your answer in the comments!"}
+    suite: {fr: "Vidéo 6 : Étudier une fonction, variations, extremums et convexité", en: "Video 6: Studying a function, monotonicity, extrema and convexity"}
+    voix:
+      fr: ["À retenir, une dérivée n'est rien d'autre qu'une vitesse à un instant précis. Tout près du point, la courbe se confond avec sa tangente.",
+           "Et toi, voici ta question. Après t secondes, la moto-taxi a parcouru t au carré mètres. À quel instant sa vitesse atteint-elle dix mètres par seconde ? Écris ton calcul en commentaire ! Si cet épisode t'a aidé, clique sur j'aime, partage la vidéo et abonne-toi pour suivre le parcours mathématiques.",
+           "Merci d'avoir suivi cet épisode, et bravo d'être allé jusqu'au bout ! Dans la prochaine vidéo, on utilisera la dérivée pour étudier une fonction, et trouver son maximum. À très bientôt pour la suite !"]
+      en: ["Key takeaway, a derivative is nothing more than a speed at a precise instant. Very close to the point, the curve looks just like its tangent line.",
+           "Now here is your question. After t seconds, the motorcycle taxi has covered t squared metres. At what instant does its speed reach ten metres per second? Write your computation in the comments! If this episode helped you, like the video, share it and subscribe to follow the mathematics path.",
+           "Thanks for watching this episode, and well done for making it to the end! In the next video, we will use the derivative to study a function, and find its maximum. See you very soon for the next one!"]
+
+verifier:
+  - {expression: "(5 ** 2 - 3 ** 2) / 2", attendu: 8, libelle: "Moto-taxi : pente pour h = 2"}
+  - {expression: "(4 ** 2 - 3 ** 2) / 1", attendu: 7, libelle: "Moto-taxi : pente pour h = 1"}
+  - {expression: "(3.5 ** 2 - 3 ** 2) / 0.5", attendu: 6.5, tolerance: 0.000001, libelle: "Moto-taxi : pente pour h = 0,5"}
+  - {expression: "(3.1 ** 2 - 3 ** 2) / 0.1", attendu: 6.1, tolerance: 0.000001, libelle: "Moto-taxi : pente pour h = 0,1"}
+  - {expression: "(3.000001 ** 2 - 3 ** 2) / 0.000001", attendu: 6, tolerance: 0.00001, libelle: "Moto-taxi : vitesse à 3 s"}
+  - {expression: "(1 / 2.000001 - 1 / 2) / 0.000001", attendu: -0.25, tolerance: 0.00001, libelle: "Dérivée de 1/x en 2"}
+  - {expression: "6 * 3 - 9", attendu: 9, libelle: "Ex. 1.1 : la tangente passe par (3 ; 9)"}
+  - {expression: "-2 * (-1) - 1", attendu: 1, libelle: "Exercice 1.1 : la tangente passe par (-1 ; 1)"}
+  - {expression: "2 ** 2 + 3 * 2", attendu: 10, libelle: "Exercice 1.2 : f(2)"}
+  - {expression: "((2.000001 ** 2 + 3 * 2.000001) - 10) / 0.000001", attendu: 7, tolerance: 0.00001, libelle: "Exercice 1.2 : f'(2)"}
+  - {expression: "((5.000001) ** 2 - 25) / 0.000001", attendu: 10, tolerance: 0.00001, libelle: "Exercice 1.3 : limite"}
+  - {expression: "((2 * 2.00001 ** 3 - 5 * 2.00001 ** 2 + 4 * 2.00001 - 7) - (2 * 2 ** 3 - 5 * 2 ** 2 + 4 * 2 - 7)) / 0.00001 - (6 * 2 ** 2 - 10 * 2 + 4)", attendu: 0, tolerance: 0.001, libelle: "Ex. 2.1 : dérivée contrôlée en 2"}
+  - {expression: "(1.00001 ** 2 * 2.718281828459045 ** 1.00001 - 2.718281828459045) / 0.00001 - 1 * 3 * 2.718281828459045", attendu: 0, tolerance: 0.001, libelle: "Ex. 2.2 : dérivée contrôlée en 1"}
+  - {expression: "2 * 2 * 2 ** 3 + 2 ** 2 * 3 * 2 ** 2 - 5 * 2 ** 4", attendu: 0, libelle: "Erreur du produit : règle contrôlée en 2"}
+  - {expression: "((3 * 1.00001 - 1) / (1.00001 + 2) - 2 / 3) / 0.00001 - 7 / 9", attendu: 0, tolerance: 0.0001, libelle: "Ex. 2.3 : dérivée contrôlée en 1"}
+  - {expression: "12 * 1 ** 2 - 2 * 1", attendu: 10, libelle: "Exercice 2.1 : f'(1)"}
+  - {expression: "((2 * 1.00001 - 3) * 2.718281828459045 ** 1.00001 + 2.718281828459045) / 0.00001 - 2.718281828459045", attendu: 0, tolerance: 0.001, libelle: "Exercice 2.2 : dérivée contrôlée en 1"}
+  - {expression: "(2 * 0.50001 / (0.50001 ** 2 + 1) - 2 * 0.5 / (0.5 ** 2 + 1)) / 0.00001 - (2 - 2 * 0.5 ** 2) / (0.5 ** 2 + 1) ** 2", attendu: 0, tolerance: 0.0001, libelle: "Exercice 2.3 : dérivée contrôlée en 0,5"}
+  - {expression: "2 * 1 / (1 ** 2 + 1)", attendu: 1, libelle: "Exercice 2.3 : f(1)"}
+  - {expression: "((3 * 1.000001 - 1) ** 2 - 4) / 0.000001", attendu: 12, tolerance: 0.0001, libelle: "Deux agrandissements : facteur 12"}
+  - {expression: "((2 * 1.000001 + 1) ** 5 - 3 ** 5) / 0.000001 / (10 * 3 ** 4)", attendu: 1, tolerance: 0.0001, libelle: "Ex. 3.1 : dérivée contrôlée en 1"}
+  - {expression: "(2.718281828459045 ** (-1001 / 2000) - 2.718281828459045 ** (-1000 / 2000)) / (-1 / 2000 * 2.718281828459045 ** (-1000 / 2000))", attendu: 1, tolerance: 0.001, libelle: "Ex. 3.2 : dérivée contrôlée en 1 000"}
+  - {expression: "((5 - 2 * 1.000001) ** 3 - 27) / 0.000001", attendu: -54, tolerance: 0.001, libelle: "Exercice 3.1 : dérivée contrôlée en 1"}
+  - {expression: "(2.000001 * 2.718281828459045 ** (-2.000001 / 2) - 2 * 2.718281828459045 ** (-1)) / 0.000001", attendu: 0, tolerance: 0.00001, libelle: "Exercice 3.3 : pente nulle en 2"}
+  - {expression: "1000 * 1.05 ** (-10)", attendu: 613.91, tolerance: 0.005, libelle: "Synthèse : prix à 5 %"}
+  - {expression: "-10000 * 1.05 ** (-11)", attendu: -5846.79, tolerance: 0.005, libelle: "Synthèse : P'(5 %)"}
+  - {expression: "-10000 * 1.05 ** (-11) * 0.001", attendu: -5.85, tolerance: 0.005, libelle: "Synthèse : baisse estimée"}
+  - {expression: "1000 * 1.05 ** (-10) - 10000 * 1.05 ** (-11) * 0.001", attendu: 608.07, tolerance: 0.005, libelle: "Vérification : tangente à 5,1 %"}
+  - {expression: "1000 * 1.051 ** (-10)", attendu: 608.10, tolerance: 0.005, libelle: "Vérification : prix exact à 5,1 %"}
+  - {expression: "1000 * 1.08 ** (-10) - (1000 * 1.05 ** (-10) - 10000 * 1.05 ** (-11) * 0.03)", attendu: 24.68, tolerance: 0.01, libelle: "Vérification : erreur à 8 %"}
+  - {expression: "2 * 5", attendu: 10, libelle: "Question au public : vitesse 10 m/s à 5 s"}

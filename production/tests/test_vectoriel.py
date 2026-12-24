@@ -21,6 +21,14 @@ VOIX4 = {"fr": ["Première phrase de la page.", "Deuxième phrase de la page.", 
                 "Fourth sentence of the page."]}
 
 EXEMPLES = {
+    "secante_tangente": ({"coefs": [0, 0, 1], "a": 3, "pas": [2, 1, 0.5, 0.1], "variable": "t", "nom": "d",
+                          "x": {"min": 0, "max": 6, "pas": 1}, "y": {"min": 0, "max": 30, "pas": 5}}, 4),
+    "pente_courbe": ({"coefs": [0, 0, 1], "arrets": [-2, 0, 2], "derivee": "f'(x)=2x", "x": {"min": -3, "max": 3, "pas": 1},
+                      "y": {"min": 0, "max": 8, "pas": 2}, "y_pente": {"min": -6, "max": 6, "pas": 2}}, 4),
+    "aire_produit": ({}, 4),
+    "chaine_facteurs": ({"etiquettes": ["x", "u=3x-1", "y=u^2"], "pas": 0.1, "facteurs": [3, 4], "noms": ["u'(1)", "f'(2)"]}, 4),
+    "approximation_tangente": ({"capital": 1000, "annees": 10, "taux": 5, "petit": 0.1, "grand": 3,
+                                "x": {"min": 0, "max": 12, "pas": 2}, "y": {"min": 0, "max": 1000, "pas": 200}}, 4),
     "axe_tronque": ({"abscisses": ["2024", "2025"], "valeurs": [142, 148], "tronque": {"min": 140, "max": 150, "pas": 2},
                      "vers_zero": {"min": 0, "max": 150, "pas": 25}}, 5),
     "double_echelle": ({"abscisses": ["2021", "2022", "2023"], "gauche": {"valeurs": [10, 12, 14], "min": 10, "max": 15, "pas": 1},
@@ -48,6 +56,7 @@ EXEMPLES = {
     "binomiale_poisson": ({"n": 20, "p": 5, "kmax": 5}, 4),
     "mediane_moyenne": ({"valeurs": [8, 12, 15, 10, 15], "aberrante": 60}, 4),
     "grands_nombres": ({"probabilite": 1, "cout": 10000, "n": 10000}, 4),
+    "charge_totale": ({"frequence": 50, "exponentielle": 2000, "seuil": 130000}, 4),
     "densite_survie": ({"moyenne": 2000, "seuil": 5000, "xmax": 12000,
                         "pareto": {"theta": 4000, "alpha": 3}, "seuil_queue": 20000}, 4),
     "carre_complete": ({"p": 6, "k": 16}, 4),
@@ -97,6 +106,11 @@ def test_chaque_animation_a_un_exemple_et_un_nombre_d_etapes(nom):
     ("quantile_cumule", {"bornes": [0, 10, 20], "effectifs": [4, 0], "ordre": 0.5, "nom": "Me"}),
     ("dispersion", {"valeurs": [6, 7, 8, 9], "glisse": 8, "axe": {"min": 0, "max": 20, "pas": 5}}),
     ("boite_moustaches", {"series": [{"nom": "A", "valeurs": [6, 7, 8, 30]}], "axe": {"min": 0, "max": 20, "pas": 5}}),
+    ("secante_tangente", {"coefs": [0, 0, 1], "a": 3, "pas": [1, 2], "x": {"min": 0, "max": 6, "pas": 1},
+                          "y": {"min": 0, "max": 30, "pas": 5}}),
+    ("pente_courbe", {"coefs": [0, 0, 1], "arrets": [-2, 0, 5], "derivee": "", "x": {"min": -3, "max": 3, "pas": 1},
+                      "y": {"min": -1, "max": 7, "pas": 1}, "y_pente": {"min": -6, "max": 6, "pas": 2}}),
+    ("chaine_facteurs", {"etiquettes": ["x", "u", "y"], "pas": 0.1, "facteurs": [5, 4], "noms": ["a", "b"]}),
     ("arbre_bayes", {"classes": [{"nom": "J", "court": "J", "poids": 20, "taux": 15},
                                  {"nom": "A", "court": "A", "poids": 70, "taux": 5}], "evenement": "s"}),
     ("arbre_bayes", {"classes": [{"nom": "J", "court": "J", "poids": 100, "taux": 15}], "evenement": "s"}),
@@ -106,6 +120,7 @@ def test_chaque_animation_a_un_exemple_et_un_nombre_d_etapes(nom):
     ("mediane_moyenne", {"valeurs": [1, 2, 2]}),
     ("densite_survie", {"moyenne": 2000, "seuil": 9000, "xmax": 8000}),
     ("grands_nombres", {"probabilite": 1, "cout": 10000, "n": 5000}),
+    ("charge_totale", {"frequence": 50, "valeurs": [1, 2], "probabilites": [0.5, 0.4], "seuil": 20}),
     ("densite_survie", {"moyenne": 2000, "seuil": 5000, "pareto": {"theta": 4000, "alpha": 1}}),
 ])
 def test_donnees_incoherentes_refusees(animation, donnees):

@@ -204,6 +204,12 @@ mieux qu'une image fixe (DEC-062), jamais pour décorer.
 | `carre_complete` | x² + p x = k résolu avec des aires : le carré x², le rectangle p x coupé en deux et replié autour, le coin (p/2)² ajouté des deux côtés, puis l'équation (x + p/2)² = k + (p/2)² | 4 | `p` (entier pair positif), `k` (entier, k + (p/2)² carré parfait) |
 | `paraboles_discriminant` | la parabole glisse vers le haut : discriminant positif, nul, négatif, donc deux, une, aucune solution | 3 | `a`, `b`, `c` (trois valeurs), `x` et `y` {min, max, pas} |
 | `parabole_signe` | une inéquation du second degré lue sur la parabole : points d'intersection avec le seuil, partie de la courbe qui convient, projection sur l'axe, ensemble des solutions | 4 | `a`, `b`, `c`, `sens` (« >= » ou « <= »), `seuil` (0 par défaut), `x` et `y` {min, max, pas}, `nom_x`, `nom_y` |
+| `charge_totale` | `frequence` (moyenne de Poisson, 1 à 200), `exponentielle` (moyenne de la sévérité) ou `valeurs` et `probabilites`, `seuil`, `simulations` (défaut 4 000), `graine` (défaut 5) | 4 : histogramme de la charge totale sur des années simulées ; E[S] et écart-type ; courbe normale de même moyenne et variance ; aire au-delà du seuil et carte z, probabilité normale et fréquence simulée |
+| `secante_tangente` | la corde qui devient tangente : h diminue, une ligne de tableau par pente, puis la limite | 4 | `coefs` (polynôme, terme constant d'abord), `a`, `pas` (2 à 5 valeurs de h décroissantes), `variable`, `nom`, `x`, `y`, `nom_x`, `nom_y` |
+| `pente_courbe` | la tangente glisse sur la courbe, sa pente se trace à côté : la fonction dérivée | 4 | `coefs`, `arrets` (3 abscisses), `derivee` (formule), `x`, `y`, `y_pente` |
+| `aire_produit` | la règle du produit : un rectangle u × v dont les côtés grandissent, le coin qui disparaît | 4 | aucune |
+| `chaine_facteurs` | la composée : un petit écart agrandi deux fois, les facteurs se multiplient | 4 | `etiquettes` (3 formules), `pas`, `facteurs` (2, produit au plus 12), `noms` (2 formules) |
+| `approximation_tangente` | prix C(1 + i)^(−n) et sa tangente : très bonne pour un petit écart de taux, mauvaise pour un grand | 4 | `capital`, `annees`, `taux`, `petit`, `grand` (en points de pourcentage), `x`, `y`, `nom_x`, `nom_y` |
 
 Manim tourne dans son propre environnement (`LMEC_MANIM_PYTHON`, action `.github/actions/manim` sur GitHub
 Actions) ; sans LaTeX, les formules passent par le mathtext de matplotlib. Les images sont gardées dans
@@ -249,6 +255,7 @@ Banque actuelle (`assets/illustrations/manga/`, découpée par `python -m lmec.m
   - fonctions : `effets.ordre_ecriture` (ordre d'écriture de gauche à droite), `effets.ecriture`, `effets.baton_craie`, `effets.trace(..., ordre=, pinceau=)`.
 - Personnages vivants (amélioration 4) : si un dessin a ses variantes `<nom>--parle`, `<nom>--a`, `<nom>--cligne` (planche ChatGPT de JG, mêmes pose et cadrage, seuls bouche et yeux changent), le personnage cligne des yeux, et sa bouche bouge pendant les répliques quand `parle: true` (persos d'une page `scene`) ; John au tableau parle par défaut. Dessins disponibles (planches `sources/expressions-*.png` du 14/12, découpées par `decoupe.expressions()`) : `lina-buste`, `cubo-face` (bouche et clignement), `john-presente` (bouche seulement : la 4e image de sa planche était un clin d'œil, écarté). John au tableau = `john-presente`.
 Les formules, arbres et graphiques chiffrés restent dessinés par le moteur (chaque nombre vérifié), jamais par ChatGPT.
+- Signe × (DEC-120) : `\times` entre deux facteurs, jamais `\,` ; `--verifier` liste les produits implicites repérés (`controler_produits` dans `production/lmec/manga/production.py`).
 
 **Pixabay d'abord (DEC-063)** : Claude lance le workflow « Recherche Pixabay » (`pixabay.yml`, champ `recherches` : « nom | mots-clés en anglais | type » séparées par « ; », champ `branche` : une branche de travail). Les candidats, leur provenance et une planche numérotée arrivent sur cette branche. Claude choisit ; si rien ne convient, il demande l'image à JG avec un prompt ChatGPT complet.
 
