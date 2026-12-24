@@ -1657,8 +1657,146 @@ def loi_comptage(o, d):
         etapes.append(e_comparer)
     return etapes
 
+# ---------------------------------------------------------------- densité : probabilité = aire sous la courbe
+def _densite(d):
+    """(f, F, support, espérance) de la loi continue décrite par d."""
+    loi = d["loi"]
+    if loi == "exponentielle":
+        lam = float(d["lambda"])
+        return (lambda x: lam * math.exp(-lam * x) if x >= 0 else 0.0,
+                lambda x: 1 - math.exp(-lam * x) if x > 0 else 0.0, (0.0, math.inf), 1 / lam)
+    if loi == "uniforme":
+        a, b = float(d["a"]), float(d["b"])
+        return (lambda x: 1 / (b - a) if a <= x <= b else 0.0,
+                lambda x: min(max((x - a) / (b - a), 0.0), 1.0), (a, b), (a + b) / 2)
+    k, m = d["k"], float(d["m"])
+    return (lambda x: (k + 1) * x ** k / m ** (k + 1) if 0 <= x <= m else 0.0,
+            lambda x: min(max(x / m, 0.0), 1.0) ** (k + 1), (0.0, m), (k + 1) / (k + 2) * m)
+
+
+def _densite_tex(d, lg):
+    from fractions import Fraction
+    loi = d["loi"]
+    if loi == "exponentielle":
+        lam = _nb(float(d["lambda"]), lg, "x")
+        return rf"f(x)={lam}\,e^{{-{lam}x}}"
+    if loi == "uniforme":
+        return rf"f(x)=\dfrac{{1}}{{{_nb(float(d['b']) - float(d['a']), lg, 'x')}}}"
+    k, m = d["k"], d["m"]
+    c = Fraction(k + 1) / Fraction(m).limit_denominator(1000) ** (k + 1)
+    xk = "" if k == 0 else "x" if k == 1 else f"x^{{{k}}}"
+    if c.denominator == 1:
+        return rf"f(x)={'' if c == 1 and xk else c.numerator}{xk}"
+    num = (xk or "1") if c.numerator == 1 else f"{c.numerator}{xk}"
+    return rf"f(x)=\dfrac{{{num}}}{{{c.denominator}}}"
+
+
+def densite_aire(o, d):
+    mn, lg = o.mn, o.lg
+    x0, y0, x1, y1 = o.zone
+    f, F, (lo, hi), esp = _densite(d)
+    u, v = d["intervalle"]
+    v = math.inf if v == "inf" else float(v)
+    if math.isinf(hi):
+        xmax = float(d.get("x_max", max(4 * esp, (u if math.isinf(v) else v) * 1.3)))
+    else:
+        xmax = float(d.get("x_max", hi + (hi - lo) * 0.15))
+    xmin = 0.0 if lo >= 0 else lo - (hi - lo) * 0.15
+    if d["loi"] == "uniforme":
+        xmin = min(0.0, lo - (hi - lo) * 0.25)
+    fmax = max(f(lo), f(hi if not math.isinf(hi) else lo), f(esp))
+    ymax = pas_joli(fmax * 1.2, 4) * math.ceil(fmax * 1.2 / pas_joli(fmax * 1.2, 4))
+    R = Repere(o, x0 + 130, y0 + 70, x1 - 90, y1 - 250)
+    X = lambda x: R.x0 + (x - xmin) / (xmax - xmin) * (R.x1 - R.x0)
+    Y = lambda y: R.y(y, 0, ymax)
+    axes = R.axes()
+    pas_y = pas_joli(ymax, 4)
+    dec_y = max(0, -math.floor(math.log10(pas_y))) if pas_y < 1 else 0
+    if pas_y < 1 and round(pas_y * 10 ** dec_y) % 1:
+        dec_y += 1
+    grad_y = R.graduation(0, ymax, pas_y, lg, dec=dec_y + (1 if pas_y in (0.25, 0.025) else 0), taille=28)
+    pas_x = pas_joli(xmax - xmin, 6)
+    grad_x = mn.VGroup()
+    t = math.ceil(xmin / pas_x) * pas_x
+    while t <= xmax + 1e-9:
+        grad_x.add(mn.Line(o.px(X(t), R.y1), o.px(X(t), R.y1 + 14), color=ENCRE, stroke_width=4))
+        grad_x.add(o.formule(_nb(round(t, 6), lg, "x"), taille=30).move_to(o.px(X(t), R.y1 + 42)))
+        t += pas_x
+    nom_x = o.formule("x", taille=34).move_to(o.px(R.x1 + 55, R.y1 + 42))
+    # courbe (par morceaux pour les sauts de l'uniforme)
+    n = 160
+    def pts(a, b):
+        return [o.px(X(a + (b - a) * i / n), Y(f(a + (b - a) * i / n))) for i in range(n + 1)]
+    fin = min(hi, xmax)
+    morceaux = [pts(lo, fin)]
+    courbe = mn.VGroup(*[mn.VMobject(color=ALERTE, stroke_width=TRAIT).set_points_as_corners(p) for p in morceaux])
+    if xmin < lo:
+        courbe.add(mn.Line(o.px(X(xmin), Y(0)), o.px(X(lo), Y(0)), color=ALERTE, stroke_width=TRAIT))
+    if d["loi"] == "uniforme" or (d["loi"] == "puissance" and f(hi) > 0):
+        courbe.add(mn.DashedLine(o.px(X(hi), Y(f(hi))), o.px(X(hi), Y(0)), color=ALERTE, stroke_width=4))
+        if hi < xmax:
+            courbe.add(mn.Line(o.px(X(hi), Y(0)), o.px(X(xmax), Y(0)), color=ALERTE, stroke_width=TRAIT))
+    if d["loi"] == "uniforme":
+        courbe.add(mn.DashedLine(o.px(X(lo), Y(0)), o.px(X(lo), Y(f(lo))), color=ALERTE, stroke_width=4))
+    etiq_f = o.carte(o.formule(_densite_tex(d, lg), taille=42), fond=BLANC, marge=12, bord=4)
+    etiq_f.move_to(o.px(R.x1 - 170, R.y0 + 30))
+    o.dans_zone(etiq_f)
+
+    def aire(a, b, couleur, opa):
+        p = pts(a, b)
+        return mn.Polygon(o.px(X(a), Y(0)), *p, o.px(X(b), Y(0)), color=couleur, stroke_width=0,
+                          fill_color=couleur, fill_opacity=opa)
+    tot = aire(lo, fin, "#CFE2F3", 1)
+    carte_tot = o.carte(o.formule(r"\int f(x)\,dx=1" if lg == "en" else r"\int f(x)\,dx=1", taille=40),
+                        fond=BLANC, marge=12, bord=4)
+    carte_tot.move_to(o.px(X((lo + fin) / 2) + 40, Y(fmax * 0.35)))
+    o.dans_zone(carte_tot)
+    vv = min(v, xmax)
+    zone = aire(u, vv, OR, 0.85)
+    val = (1 - F(u)) if math.isinf(v) else F(v) - F(u)
+    us = _nb(float(u), lg, "x")
+    if math.isinf(v):
+        txt = rf"P(X\geq {us})=\int_{{{us}}}^{{+\infty}}f(x)\,dx"
+    else:
+        vs = _nb(float(v), lg, "x")
+        txt = rf"P({us}\leq X\leq {vs})=\int_{{{us}}}^{{{vs}}}f(x)\,dx"
+    exact = abs(round(val, 3) - val) < 1e-9
+    txt += ("=" if exact else r"\approx ") + _nb(round(val, 3), lg, "P")
+    carte_p = o.carte(o.formule(txt, taille=42), fond=OR, marge=14)
+    if carte_p.width > o.lg_px(x1 - x0 - 40):
+        carte_p.scale_to_fit_width(o.lg_px(x1 - x0 - 40))
+    carte_p.move_to(o.px((x0 + x1) / 2, y1 - 150))
+    o.dans_zone(carte_p)
+    bornes = mn.VGroup(mn.DashedLine(o.px(X(u), R.y1), o.px(X(u), Y(f(u))), color=ENCRE, stroke_width=4))
+    if not math.isinf(v) and v <= xmax:
+        bornes.add(mn.DashedLine(o.px(X(v), R.y1), o.px(X(v), Y(f(v))), color=ENCRE, stroke_width=4))
+    # espérance
+    e_txt = _nb(round(esp, 3), lg, "x")
+    e_eg = "=" if abs(round(esp, 3) - esp) < 1e-9 else r"\approx "
+    carte_e = o.carte(o.formule(rf"E(X)=\int x\,f(x)\,dx{e_eg}{e_txt}", taille=40), fond=BLANC, marge=12)
+    carte_e.move_to(o.px((x0 + x1) / 2, y1 - 55))
+    o.dans_zone(carte_e)
+    pivot = mn.DashedLine(o.px(X(esp), R.y1), o.px(X(esp), Y(f(esp)) - 50), color=ALERTE, stroke_width=5)
+    lib = o.formule("E(X)", taille=32, couleur=ALERTE).move_to(o.px(X(esp), Y(f(esp)) - 78))
+    lib.set_z_index(4)
+
+    def e_courbe():
+        return o.Suite([[mn.Create(axes)], [mn.FadeIn(grad_y), mn.FadeIn(grad_x), mn.FadeIn(nom_x)],
+                        [mn.Create(courbe), mn.FadeIn(etiq_f)]])
+
+    def e_total():
+        return o.Suite([[mn.FadeIn(tot)], [mn.FadeIn(carte_tot, scale=1.1)]])
+
+    def e_intervalle():
+        return o.Suite([[mn.FadeOut(carte_tot), mn.Create(bornes)], [mn.FadeIn(zone)], [mn.FadeIn(carte_p, scale=1.1)]])
+
+    def e_esperance():
+        return o.Suite([[mn.Create(pivot), mn.FadeIn(lib)], [mn.FadeIn(carte_e, scale=1.1)]])
+    return [e_courbe, e_total, e_intervalle] + ([e_esperance] if d.get("esperance", True) else [])
+
+
 
 ANIMATIONS = {f.__name__: f for f in (axe_tronque, double_echelle, surface, puissances_10, somme, ecarts_moyenne,
                                       fraction_grille, histogramme, evenements, deux_des, frequence,
                                       arbre_choix, cases_choix, venn, anniversaires,
-                                      tableau_croise, arbre_proba, loi_discrete, binomiale_arbre, loi_comptage)}
+                                      tableau_croise, arbre_proba, loi_discrete, binomiale_arbre, loi_comptage, densite_aire)}

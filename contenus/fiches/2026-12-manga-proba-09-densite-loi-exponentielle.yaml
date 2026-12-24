@@ -1,0 +1,497 @@
+# Parcours probabilités, vidéo 9 (DEC-082, DEC-084) : « Variables continues, densité et loi exponentielle ».
+# Écrite le 24/12/2026 par le fil « Produire la suite du Parcours probabilités », réservée sur l'issue #88. Validée
+# d'office une fois bien produite (DEC-101).
+# Compétences : S5.07 (variable continue, densité, probabilité = aire, P(X = a) = 0, espérance et variance par
+# intégrales) et S5.08 (loi exponentielle : densité, P(X > t) = e^(-lambda t), espérance 1/lambda, variance
+# 1/lambda², absence de mémoire, lien avec la loi de Poisson, médiane).
+# Prérequis : vidéo 8 (loi de Poisson, absence de mémoire) ; vidéos 6 et 7 (espérance, variance) ; intégrale comme
+# aire sous la courbe et primitives usuelles (Outils de calcul 3), rappelées à l'écran.
+# Format étudiant : 2 chapitres, définitions formelles puis explication simple, démonstrations, exemples résolus,
+# erreurs fréquentes, exercices gradués jusqu'au type examen P, synthèse = accroche (DEC-067), résumé, question au
+# public, appel à l'action au tutoiement, salutations et « À suivre » (DEC-057).
+# Montants fictifs. Actu-Basics Assurance / Insurance : entreprise fictive, annoncée comme telle.
+# Images : toutes déjà dans la banque (DEC-055) : plan animé gare-routiere-taxis ; décors arret-bus, gare-routiere,
+# bibliotheque ; objets chronometre, taxi-collectif. Sons : rue-matin, marche.
+# Animation vectorielle : densite_aire (nouvelle).
+id: 2026-12-manga-proba-09-densite-loi-exponentielle
+type_fiche: manga
+langues: [fr, en]
+competence:
+  fr: "Utiliser la densité d'une variable aléatoire continue pour calculer des probabilités, une espérance et une variance, et utiliser la loi exponentielle (attente, absence de mémoire, lien avec la loi de Poisson)"
+  en: "Use the density of a continuous random variable to compute probabilities, a mean and a variance, and use the exponential distribution (waiting times, memorylessness, link with the Poisson distribution)"
+validation:
+  statut: brouillon
+
+editions:
+  fr:
+    titre: "Densité et loi exponentielle | Parcours probabilités 9"
+    miniature: "ATTENDRE + DE 10 MIN ?"
+    description: >-
+      Neuvième épisode du Parcours probabilités, du niveau bac jusqu'aux examens d'actuariat. À la gare routière, on
+      attend en moyenne cinq minutes un taxi collectif : quelle chance d'attendre plus de dix minutes, et qu'est-ce
+      qui change si l'on attend déjà depuis cinq minutes ? Tu passes des valeurs entières aux variables continues :
+      la densité, la probabilité vue comme une aire sous la courbe, l'espérance et la variance par des intégrales.
+      Puis la loi exponentielle, avec sa formule P(X > t) démontrée, son absence de mémoire et son lien avec la loi
+      de Poisson. Exemples chez Actu-Basics Assurance, une entreprise fictive. Définitions formelles, aires animées,
+      erreurs fréquentes et exercices corrigés jusqu'au type examen P. J'ai construit ce cours pour qu'un élève de
+      terminale puisse aller, marche après marche, jusqu'à l'examen P des actuaires.
+    hashtags: ["#probabilites", "#loiexponentielle", "#densite", "#bac", "#actuariat"]
+  en:
+    titre: "Densities and the exponential distribution | Probability path 9"
+    miniature: "WAIT OVER 10 MIN?"
+    description: >-
+      Ninth episode of the Probability path, from high school to actuarial exams. At the bus station, you wait five
+      minutes on average for a shared taxi: what is the chance of waiting more than ten minutes, and what changes if
+      you have already waited five minutes? You move from whole numbers to continuous variables: the density,
+      probability seen as an area under the curve, the mean and the variance as integrals. Then the exponential
+      distribution, with its formula P(X > t) proven, its memoryless property and its link with the Poisson
+      distribution. Examples at Actu-Basics Insurance, a fictional company. Formal definitions, animated areas,
+      common mistakes and solved exercises up to Exam P level. I built this course so that a high school student can
+      climb, step by step, all the way to the actuarial Exam P.
+    hashtags: ["#probability", "#exponentialdistribution", "#density", "#SOAExamP", "#actuarial"]
+
+pages:
+  # ------------------------------------------------------------------ ouverture
+  - type: scene
+    decor_video: gare-routiere-taxis
+    ambiance: rue-matin
+    bruitages: [{nom: jingle, a: [-1, 0.0], volume: 2.5}]
+    pause_debut: 3.0
+    opacite_decor: 0.65
+    profondeur: 30
+    objets: [{nom: chronometre, x: 980, y: 640, hauteur: 220, anim: trace, a: [1, 0.2]}]
+    persos: [{nom: lina-reflechie, x: 330, hauteur: 540}, {nom: andrea-montre, x: 1600, hauteur: 560, a: [1, 0.0]}]
+    bulles:
+      - {texte: {fr: "Ça fait déjà 5 minutes…", en: "It has already been 5 minutes…"}, x: 1280, y: 230, largeur: 420, a: [2, 0.2], queue: [0.8, 1.2]}
+    cartouche: {texte: {fr: "Attente d'un taxi : loi exponentielle, moyenne 5 min. P(attendre plus de 10 min) ? Et si l'on attend déjà depuis 5 min ?", en: "Waiting for a taxi: exponential distribution, mean 5 min. P(waiting more than 10 min)? And if you have already waited 5 min?"}, a: [3, 0.3]}
+    voix:
+      fr: ["Bonjour et bienvenue dans le Parcours probabilités d'Actu-Basics ! Voici la neuvième vidéo du parcours, sur les variables continues, la densité et la loi exponentielle.",
+           "À la gare routière, Lina attend un taxi collectif. Andrea chronomètre. En moyenne, un taxi part toutes les cinq minutes.",
+           "Lina attend déjà depuis cinq minutes. Elle se dit que le taxi va forcément arriver bientôt. A-t-elle raison ?",
+           "À la fin de cette vidéo, tu sauras résoudre cette question d'examen. Le temps d'attente d'un taxi suit une loi exponentielle de moyenne cinq minutes. Quelle est la probabilité d'attendre plus de dix minutes ? Et si l'on attend déjà depuis cinq minutes, quelle est la probabilité d'attendre encore plus de dix minutes ?"]
+      en: ["Hello and welcome to the Actu-Basics Probability path! This is the ninth video of the path, about continuous variables, densities and the exponential distribution.",
+           "At the bus station, Lina is waiting for a shared taxi. Andrea is timing it. On average, a taxi leaves every five minutes.",
+           "Lina has already been waiting for five minutes. She thinks the taxi must surely come soon. Is she right?",
+           "By the end of this video, you will solve this exam question. The waiting time for a taxi follows an exponential distribution with mean five minutes. What is the probability of waiting more than ten minutes? And if you have already waited five minutes, what is the probability of waiting more than ten further minutes?"]
+
+  - type: scene
+    decor: bibliotheque
+    opacite_decor: 0.35
+    persos: [{nom: cubo-face, x: 960, hauteur: 520}]
+    bulles: [{texte: {fr: "Prérequis : vidéo 8 et les intégrales !", en: "Prerequisite: video 8 and integrals!"}, x: 960, y: 230, largeur: 680, a: [0, 0.2]}]
+    voix:
+      fr: ["Pour suivre cet épisode, tu as besoin de la vidéo huit, la loi de Poisson et l'absence de mémoire, et des vidéos six et sept, l'espérance et la variance. Il te faut aussi les intégrales, vues comme des aires sous une courbe, et les primitives usuelles. Nous les rappellerons à chaque calcul."]
+      en: ["To follow this episode, you need video eight, the Poisson distribution and memorylessness, and videos six and seven, the mean and the variance. You also need integrals, seen as areas under a curve, and the usual antiderivatives. We will recall them at each calculation."]
+
+  - type: scene
+    titre: {fr: "AU PROGRAMME", en: "WHAT YOU WILL LEARN"}
+    x_liste: 880
+    liste:
+      - {texte: {fr: "Variable continue et densité", en: "Continuous variables and densities"}, a: [1, 0.0]}
+      - {texte: {fr: "La loi exponentielle", en: "The exponential distribution"}, a: [2, 0.0]}
+    persos: [{nom: cubo-tableau, x: 370, hauteur: 340}]
+    voix:
+      fr: ["Voici les deux chapitres de cet épisode.",
+           "Un, les variables continues et leur densité, où une probabilité devient une aire sous une courbe.",
+           "Deux, la loi exponentielle, la loi des temps d'attente, sans mémoire."]
+      en: ["Here are the two chapters of this episode.",
+           "One, continuous variables and their density, where a probability becomes an area under a curve.",
+           "Two, the exponential distribution, the distribution of waiting times, with no memory."]
+
+  # ------------------------------------------------------------------ chapitre 1 · densité
+  - type: scene
+    titre: {fr: "CHAPITRE 1", en: "CHAPTER 1"}
+    sous_titre: {fr: "variable continue et densité", en: "continuous variables and densities"}
+    decor: arret-bus
+    decor_trace: true
+    ambiance: rue-matin
+    profondeur: 24
+    objets: [{nom: chronometre, x: 1000, y: 650, hauteur: 200, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: cubo-explique, x: 330, hauteur: 520}, {nom: marvette-reflechie, x: 1600, hauteur: 560, a: [1, 0.0]}]
+    bulles: [{texte: {fr: "Exactement 3 minutes, pile ?", en: "Exactly 3 minutes, to the dot?"}, x: 1280, y: 240, largeur: 420, a: [1, 0.2]}]
+    voix:
+      fr: ["Chapitre un. À la fin de ce chapitre, tu sauras calculer une probabilité avec une densité. Jusqu'ici, nos variables prenaient des valeurs isolées, zéro, un, deux. Mais un temps d'attente peut valoir trois minutes, trois minutes et deux secondes, n'importe quel nombre réel.",
+           "Marvette se demande quelle est la probabilité d'attendre exactement trois minutes, pile, au millième de seconde près. Avec une infinité de valeurs possibles, on ne peut plus donner une probabilité à chaque valeur. Il faut une nouvelle idée, la densité."]
+      en: ["Chapter one. By the end of this chapter, you will be able to compute a probability with a density. Until now, our variables took separate values, zero, one, two. But a waiting time can be three minutes, three minutes and two seconds, any real number.",
+           "Marvette wonders what the probability is of waiting exactly three minutes, to the thousandth of a second. With infinitely many possible values, we can no longer give a probability to each value. We need a new idea, the density."]
+
+  - type: definition
+    style: tableau
+    perso_parle: false
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "densité de probabilité", en: "probability density"}
+    hypotheses:
+      fr: "Une variable aléatoire X est continue de densité f si f est positive, d'aire totale égale à 1 sous sa courbe,\net si, pour tous réels a et b avec a inférieur à b, la probabilité que X soit entre a et b est l'aire sous f entre a et b :"
+      en: "A random variable X is continuous with density f if f is non-negative, with total area 1 under its curve,\nand if, for all real numbers a less than b, the probability that X lies between a and b is the area under f from a to b:"
+    formule: 'f(x)\geq 0,\qquad \int_{-\infty}^{+\infty}f(x)\,dx=1,\qquad P(a\leq X\leq b)=\int_a^b f(x)\,dx'
+    lecture: {fr: "Probabilité = aire sous la courbe de densité", en: "Probability = area under the density curve"}
+    voix:
+      fr: ["Définition. Une variable aléatoire X est continue, de densité f, si la fonction f est positive, si l'aire totale sous sa courbe vaut un, et si, pour tous réels a et b, la probabilité que X soit entre a et b est l'intégrale de f de a à b.",
+           "En clair, la probabilité devient une aire. Plus la courbe est haute sur un intervalle, plus X a de chances d'y tomber. Et l'aire totale vaut un, comme la somme de tous les bâtons d'une loi discrète."]
+      en: ["Definition. A random variable X is continuous, with density f, if the function f is non-negative, if the total area under its curve equals one, and if, for all real numbers a and b, the probability that X lies between a and b is the integral of f from a to b.",
+           "Put simply, probability becomes an area. The higher the curve over an interval, the more likely X is to fall there. And the total area equals one, like the sum of all the bars of a discrete distribution."]
+
+  - type: vecto
+    titre: {fr: "EXEMPLE 1.1", en: "EXAMPLE 1.1"}
+    sous_titre: {fr: "durée d'une réparation", en: "length of a repair"}
+    animation: densite_aire
+    donnees:
+      loi: puissance
+      k: 1
+      m: 2
+      intervalle: [0.5, 1.5]
+    etapes: [[0, 0.3], [1, 0.2], [2, 0.3], [3, 0.2]]
+    perso: marvette-presente
+    bulle: {fr: "Une chance sur deux !", en: "One chance in two!"}
+    a_bulle: [2, 0.9]
+    voix:
+      fr: ["Exemple résolu. Chez Actu-Basics Assurance, entreprise fictive, la durée X d'une réparation, en heures, a pour densité f de x égale x sur deux, entre zéro et deux heures, et zéro ailleurs. Voici sa courbe, une droite qui monte.",
+           "Vérifions que c'est bien une densité. La fonction f est positive, et l'aire sous la courbe est un triangle de base deux et de hauteur un, d'aire deux fois un sur deux, soit un.",
+           "Quelle est la probabilité que la réparation dure entre une demi-heure et une heure et demie ? C'est l'aire dorée. Une primitive de x sur deux est x au carré sur quatre. Un virgule cinq au carré sur quatre, moins zéro virgule cinq au carré sur quatre, soit zéro virgule cinq six deux cinq moins zéro virgule zéro six deux cinq, zéro virgule cinq.",
+           "L'espérance se lit comme un point d'équilibre, environ un virgule trois cent trente-trois heure, du côté où la densité est la plus haute. Nous allons la calculer."]
+      en: ["Worked example. At Actu-Basics Insurance, a fictional company, the length X of a repair, in hours, has density f of x equals x over two, between zero and two hours, and zero elsewhere. Here is its curve, a rising straight line.",
+           "Let us check that it is a density. The function f is non-negative, and the area under the curve is a triangle with base two and height one, with area two times one over two, that is one.",
+           "What is the probability that the repair takes between half an hour and an hour and a half? It is the golden area. An antiderivative of x over two is x squared over four. One point five squared over four, minus zero point five squared over four, that is zero point five six two five minus zero point zero six two five, zero point five.",
+           "The mean reads as a balance point, about one point three three three hours, on the side where the density is highest. We are about to compute it."]
+
+  - type: definition
+    style: tableau
+    perso_parle: false
+    titre: {fr: "PROPRIÉTÉS", en: "PROPERTIES"}
+    sous_titre: {fr: "valeur exacte, espérance, variance", en: "single value, mean, variance"}
+    hypotheses:
+      fr: "Pour une variable continue, une valeur précise a une probabilité nulle : une aire de largeur zéro est nulle.\nDonc les inégalités larges ou strictes donnent la même probabilité. Les sommes deviennent des intégrales :"
+      en: "For a continuous variable, a single value has probability zero: an area of width zero is zero.\nSo strict or non-strict inequalities give the same probability. Sums become integrals:"
+    formule: 'P(X=a)=0,\qquad E(X)=\int x\,f(x)\,dx,\qquad V(X)=\int x^2f(x)\,dx-E(X)^2'
+    lecture: {fr: "Comme au discret, en remplaçant somme par intégrale", en: "As in the discrete case, replacing sums with integrals"}
+    voix:
+      fr: ["Propriétés. Pour une variable continue, la probabilité d'une valeur précise est nulle, car c'est l'aire d'un segment de largeur zéro. Attendre exactement trois minutes, pile, a une probabilité nulle. Conséquence pratique, inférieur ou strictement inférieur, c'est la même probabilité.",
+           "L'espérance et la variance se calculent comme au discret, en remplaçant la somme par une intégrale et la probabilité p i par f de x d x. L'espérance est l'intégrale de x fois f de x, et la variance l'intégrale de x au carré fois f de x, moins le carré de l'espérance, par la formule de Kœnig-Huygens."]
+      en: ["Properties. For a continuous variable, the probability of a single value is zero, because it is the area of a segment of width zero. Waiting exactly three minutes, to the dot, has probability zero. Practical consequence, less than or strictly less than gives the same probability.",
+           "The mean and the variance are computed as in the discrete case, replacing the sum with an integral and the probability p i with f of x d x. The mean is the integral of x times f of x, and the variance is the integral of x squared times f of x, minus the square of the mean, by the shortcut formula."]
+
+  - type: calcul
+    titre: {fr: "EXEMPLE 1.2", en: "EXAMPLE 1.2"}
+    sous_titre: {fr: "espérance et variance de la réparation", en: "mean and variance of the repair"}
+    taille: 52
+    lignes:
+      - {tex: {fr: 'E(X)=\int_0^2 x\cdot\dfrac{x}{2}\,dx=\left[\dfrac{x^3}{6}\right]_0^2=\dfrac{8}{6}=\dfrac{4}{3}\approx 1{,}333', en: 'E(X)=\int_0^2 x\cdot\dfrac{x}{2}\,dx=\left[\dfrac{x^3}{6}\right]_0^2=\dfrac{8}{6}=\dfrac{4}{3}\approx 1.333'}, a: [0, 0.5]}
+      - {tex: 'E(X^2)=\int_0^2 x^2\cdot\dfrac{x}{2}\,dx=\left[\dfrac{x^4}{8}\right]_0^2=\dfrac{16}{8}=2', a: [1, 0.4]}
+    resultat: {tex: {fr: 'V(X)=2-\left(\dfrac{4}{3}\right)^2=\dfrac{2}{9}\approx 0{,}222', en: 'V(X)=2-\left(\dfrac{4}{3}\right)^2=\dfrac{2}{9}\approx 0.222'}, a: [2, 0.2]}
+    voix:
+      fr: ["Exemple résolu. L'espérance est l'intégrale de zéro à deux de x fois x sur deux, c'est-à-dire de x au carré sur deux. Une primitive est x au cube sur six. En deux, huit sixièmes, en zéro, zéro. L'espérance vaut quatre tiers, environ un virgule trois cent trente-trois heure, soit une heure et vingt minutes.",
+           "Pour l'espérance de X au carré, on intègre x au carré fois x sur deux, soit x au cube sur deux. Une primitive est x puissance quatre sur huit. En deux, seize huitièmes, soit deux.",
+           "La variance vaut deux moins quatre tiers au carré, soit deux moins seize neuvièmes, deux neuvièmes, environ zéro virgule deux cent vingt-deux."]
+      en: ["Worked example. The mean is the integral from zero to two of x times x over two, that is of x squared over two. An antiderivative is x cubed over six. At two, eight sixths, at zero, zero. The mean is four thirds, about one point three three three hours, that is one hour and twenty minutes.",
+           "For the mean of X squared, we integrate x squared times x over two, that is x cubed over two. An antiderivative is x to the power four over eight. At two, sixteen eighths, that is two.",
+           "The variance is two minus four thirds squared, that is two minus sixteen ninths, two ninths, about zero point two two two."]
+
+  - type: erreur
+    titre: {fr: "ERREUR FRÉQUENTE", en: "COMMON MISTAKE"}
+    bulle: {fr: "f(1) = 0,5, donc P(X = 1) = 0,5 ?", en: "f(1) = 0.5, so P(X = 1) = 0.5?"}
+    faux: {fr: 'P(X=1)=f(1)=0{,}5', en: 'P(X=1)=f(1)=0.5'}
+    explication: {fr: '\text{f n’est pas une probabilité : f peut dépasser 1}', en: '\text{f is not a probability: f can exceed 1}'}
+    cartouche: {fr: "Seules les aires sous f sont des probabilités.", en: "Only areas under f are probabilities."}
+    correction: {fr: 'P(X=1)=0\qquad P(0{,}9\leq X\leq 1{,}1)=\int_{0{,}9}^{1{,}1}\dfrac{x}{2}\,dx=0{,}1', en: 'P(X=1)=0\qquad P(0.9\leq X\leq 1.1)=\int_{0.9}^{1.1}\dfrac{x}{2}\,dx=0.1'}
+    voix:
+      fr: ["Erreur fréquente, lire une probabilité sur la courbe. Pour la réparation, f de un vaut zéro virgule cinq, et certains en déduisent que la probabilité que X vaille un est zéro virgule cinq.",
+           "C'est faux. Une densité n'est pas une probabilité, elle peut même dépasser un, par exemple la densité égale à deux entre zéro et un demi. La probabilité d'une valeur exacte est nulle. Seules les aires comptent. Entre zéro virgule neuf et un virgule un, l'aire vaut un virgule vingt et un sur quatre moins zéro virgule quatre-vingt-un sur quatre, soit zéro virgule un."]
+      en: ["A common mistake is reading a probability off the curve. For the repair, f of one equals zero point five, and some conclude that the probability that X equals one is zero point five.",
+           "It is wrong. A density is not a probability, it can even exceed one, for example the density equal to two between zero and one half. The probability of an exact value is zero. Only areas count. Between zero point nine and one point one, the area is one point two one over four minus zero point eight one over four, that is zero point one."]
+
+  - type: exercice
+    sous_titre: {fr: "exercice 1.1 · application", en: "exercise 1.1 · direct application"}
+    pause: 8
+    enonce:
+      fr: "X a pour densité f(x) = c x² sur [0 ; 3], et 0 ailleurs.\nTrouve c, puis calcule P(X inférieur à 1)."
+      en: "X has density f(x) = c x² on [0, 3], and 0 elsewhere.\nFind c, then compute P(X less than 1)."
+    taille: 54
+    lignes:
+      - {tex: '\int_0^3 c\,x^2\,dx=c\left[\dfrac{x^3}{3}\right]_0^3=9c=1\ \Rightarrow\ c=\dfrac{1}{9}', a: [1, 0.5]}
+    resultat: {tex: {fr: 'P(X<1)=\left[\dfrac{x^3}{27}\right]_0^1=\dfrac{1}{27}\approx 0{,}037', en: 'P(X<1)=\left[\dfrac{x^3}{27}\right]_0^1=\dfrac{1}{27}\approx 0.037'}}
+    voix:
+      fr: ["À toi ! X a pour densité c x au carré entre zéro et trois, et zéro ailleurs. Trouve la constante c, puis calcule la probabilité que X soit inférieur à un. Mets la vidéo sur pause.",
+           "L'aire totale doit valoir un. Une primitive de c x au carré est c x au cube sur trois. Entre zéro et trois, cela donne c fois vingt-sept sur trois, soit neuf c. Neuf c égale un, donc c vaut un neuvième.",
+           "La densité est x au carré sur neuf, de primitive x au cube sur vingt-sept. Entre zéro et un, un sur vingt-sept, environ zéro virgule zéro trente-sept."]
+      en: ["Your turn! X has density c x squared between zero and three, and zero elsewhere. Find the constant c, then compute the probability that X is less than one. Pause the video.",
+           "The total area must equal one. An antiderivative of c x squared is c x cubed over three. Between zero and three, this gives c times twenty-seven over three, that is nine c. Nine c equals one, so c equals one ninth.",
+           "The density is x squared over nine, with antiderivative x cubed over twenty-seven. Between zero and one, one over twenty-seven, about zero point zero three seven."]
+
+  - type: exercice
+    sous_titre: {fr: "exercice 1.2 · type examen", en: "exercise 1.2 · exam style"}
+    pause: 8
+    enonce:
+      fr: "Taux de perte X : densité f(x) = 3x² sur [0 ; 1].\n(a) P(X supérieur à 0,5) ? (b) E(X) ? (c) V(X) ?"
+      en: "Loss ratio X: density f(x) = 3x² on [0, 1].\n(a) P(X greater than 0.5)? (b) E(X)? (c) V(X)?"
+    taille: 52
+    lignes:
+      - {tex: {fr: '(a)\ 1-0{,}5^3=0{,}875\qquad (b)\ \int_0^1 3x^3\,dx=\dfrac{3}{4}', en: '(a)\ 1-0.5^3=0.875\qquad (b)\ \int_0^1 3x^3\,dx=\dfrac{3}{4}'}, a: [1, 0.5]}
+    resultat: {tex: {fr: '(c)\ \int_0^1 3x^4\,dx-\left(\dfrac{3}{4}\right)^2=\dfrac{3}{5}-\dfrac{9}{16}=\dfrac{3}{80}=0{,}0375', en: '(c)\ \int_0^1 3x^4\,dx-\left(\dfrac{3}{4}\right)^2=\dfrac{3}{5}-\dfrac{9}{16}=\dfrac{3}{80}=0.0375'}}
+    voix:
+      fr: ["Exercice de type examen. Chez Actu-Basics Assurance, entreprise fictive, le taux de perte X d'un contrat a pour densité trois x au carré entre zéro et un. Calcule la probabilité que X dépasse zéro virgule cinq, puis l'espérance et la variance de X. Mets la vidéo sur pause.",
+           "Une primitive de trois x au carré est x au cube. Pour la question a, un moins zéro virgule cinq au cube, soit un moins zéro virgule cent vingt-cinq, zéro virgule huit cent soixante-quinze. Pour la question b, on intègre trois x au cube, de primitive trois x puissance quatre sur quatre, soit trois quarts.",
+           "Pour la question c, l'espérance de X au carré est l'intégrale de trois x puissance quatre, soit trois cinquièmes. La variance vaut trois cinquièmes moins neuf seizièmes, soit trois quatre-vingtièmes, zéro virgule zéro trois cent soixante-quinze."]
+      en: ["Exam-style exercise. At Actu-Basics Insurance, a fictional company, the loss ratio X of a policy has density three x squared between zero and one. Compute the probability that X exceeds zero point five, then the mean and the variance of X. Pause the video.",
+           "An antiderivative of three x squared is x cubed. For question a, one minus zero point five cubed, that is one minus zero point one two five, zero point eight seven five. For question b, we integrate three x cubed, with antiderivative three x to the power four over four, that is three quarters.",
+           "For question c, the mean of X squared is the integral of three x to the power four, that is three fifths. The variance is three fifths minus nine sixteenths, that is three eightieths, zero point zero three seven five."]
+
+  # ------------------------------------------------------------------ chapitre 2 · loi exponentielle
+  - type: scene
+    titre: {fr: "CHAPITRE 2", en: "CHAPTER 2"}
+    sous_titre: {fr: "la loi exponentielle", en: "the exponential distribution"}
+    decor: gare-routiere
+    decor_trace: true
+    ambiance: marche
+    profondeur: 24
+    objets: [{nom: taxi-collectif, x: 1000, y: 680, hauteur: 220, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: john-presente, x: 330, hauteur: 560}, {nom: lina-genee, x: 1600, hauteur: 540, a: [1, 0.0]}]
+    bulles: [{texte: {fr: "Un taxi toutes les 5 minutes, en moyenne", en: "One taxi every 5 minutes, on average"}, x: 1280, y: 240, largeur: 460, a: [1, 0.2]}]
+    voix:
+      fr: ["Chapitre deux. À la fin de ce chapitre, tu sauras utiliser la loi exponentielle. À la gare routière, John explique que les départs de taxis arrivent au hasard, au rythme moyen d'un toutes les cinq minutes, soit zéro virgule deux par minute.",
+           "Le nombre de départs sur une durée suit une loi de Poisson, comme dans la vidéo huit. Mais Lina, elle, s'intéresse à autre chose, le temps qu'elle va attendre. Ce temps suit la loi exponentielle."]
+      en: ["Chapter two. By the end of this chapter, you will be able to use the exponential distribution. At the bus station, John explains that taxi departures happen at random, at an average rate of one every five minutes, that is zero point two per minute.",
+           "The number of departures over a period follows a Poisson distribution, as in video eight. But Lina cares about something else, how long she will wait. This time follows the exponential distribution."]
+
+  - type: definition
+    style: tableau
+    perso_parle: false
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "loi exponentielle", en: "exponential distribution"}
+    hypotheses:
+      fr: "Soit lambda un réel strictement positif. X suit la loi exponentielle de paramètre lambda si X a pour densité\nf(x) = lambda e^(-lambda x) pour x positif, et 0 pour x négatif. Lambda est le rythme moyen des événements."
+      en: "Let lambda be a real number greater than 0. X follows the exponential distribution with parameter lambda if X has density\nf(x) = lambda e^(-lambda x) for x non-negative, and 0 for x negative. Lambda is the average rate of events."
+    formule: 'X\sim\mathcal{E}(\lambda),\qquad f(x)=\lambda\,e^{-\lambda x}\quad (x\geq 0)'
+    lecture: {fr: "La loi du temps d'attente du prochain événement", en: "The distribution of the waiting time for the next event"}
+    voix:
+      fr: ["Définition. Soit lambda un nombre strictement positif. X suit la loi exponentielle de paramètre lambda si X a pour densité lambda fois e puissance moins lambda x, pour x positif, et zéro pour x négatif.",
+           "En clair, c'est la loi du temps d'attente du prochain événement, quand les événements arrivent au hasard au rythme moyen lambda. Pour les taxis, lambda vaut zéro virgule deux par minute. La densité est la plus haute en zéro, puis elle décroît sans jamais s'annuler."]
+      en: ["Definition. Let lambda be a positive number. X follows the exponential distribution with parameter lambda if X has density lambda times e to the power minus lambda x, for x non-negative, and zero for x negative.",
+           "Put simply, it is the distribution of the waiting time for the next event, when events happen at random at the average rate lambda. For the taxis, lambda equals zero point two per minute. The density is highest at zero, then it decreases without ever reaching zero."]
+
+  - type: calcul
+    titre: {fr: "DÉMONSTRATION", en: "PROOF"}
+    sous_titre: {fr: "la queue P(X > t)", en: "the tail P(X > t)"}
+    taille: 52
+    lignes:
+      - {tex: 'P(X>t)=\int_t^{+\infty}\lambda e^{-\lambda x}\,dx=\left[-e^{-\lambda x}\right]_t^{+\infty}=0-\left(-e^{-\lambda t}\right)', a: [0, 0.6]}
+      - {tex: {fr: 't=0\ :\ P(X>0)=e^{0}=1\ \ \text{(aire totale)}', en: 't=0:\ P(X>0)=e^{0}=1\ \ \text{(total area)}'}, a: [1, 0.4]}
+    resultat: {tex: 'P(X>t)=e^{-\lambda t}\qquad P(X\leq t)=1-e^{-\lambda t}', a: [2, 0.2]}
+    voix:
+      fr: ["Démonstration. La probabilité que X dépasse t est l'aire sous la densité de t jusqu'à l'infini. Une primitive de lambda e puissance moins lambda x est moins e puissance moins lambda x. À l'infini, elle tend vers zéro. En t, elle vaut moins e puissance moins lambda t.",
+           "Avec t égale zéro, on retrouve e puissance zéro, soit un. L'aire totale vaut bien un, f est bien une densité.",
+           "Retiens ce résultat, la queue de la loi exponentielle vaut e puissance moins lambda t, et donc la probabilité d'attendre au plus t vaut un moins e puissance moins lambda t. Presque tous les exercices s'en servent."]
+      en: ["Proof. The probability that X exceeds t is the area under the density from t to infinity. An antiderivative of lambda e to the power minus lambda x is minus e to the power minus lambda x. At infinity, it tends to zero. At t, it equals minus e to the power minus lambda t.",
+           "With t equal to zero, we get e to the power zero, that is one. The total area does equal one, so f is indeed a density.",
+           "Remember this result, the tail of the exponential distribution is e to the power minus lambda t, so the probability of waiting at most t is one minus e to the power minus lambda t. Almost every exercise uses it."]
+
+  - type: vecto
+    titre: {fr: "EXEMPLE 2.1", en: "EXAMPLE 2.1"}
+    sous_titre: {fr: "plus de dix minutes", en: "more than ten minutes"}
+    animation: densite_aire
+    donnees:
+      loi: exponentielle
+      lambda: 0.2
+      intervalle: [10, "inf"]
+      x_max: 25
+    etapes: [[0, 0.3], [1, 0.2], [2, 0.2], [3, 0.2]]
+    perso: andrea-montre
+    bulle: {fr: "Moyenne 5 minutes = 1/lambda !", en: "Mean 5 minutes = 1/lambda!"}
+    a_bulle: [3, 0.8]
+    voix:
+      fr: ["Exemple résolu. Le temps d'attente X suit la loi exponentielle de paramètre zéro virgule deux. Voici sa densité, zéro virgule deux fois e puissance moins zéro virgule deux x.",
+           "L'aire bleue, sous toute la courbe, vaut un.",
+           "Attendre plus de dix minutes, c'est l'aire dorée, à droite de dix. Elle vaut e puissance moins zéro virgule deux fois dix, soit e puissance moins deux, environ zéro virgule cent trente-cinq. Environ une fois sur sept.",
+           "Et l'espérance vaut cinq minutes. Théorème, si X suit la loi exponentielle de paramètre lambda, son espérance vaut un sur lambda, et sa variance un sur lambda au carré. Un sur zéro virgule deux, cinq minutes, avec un écart-type de cinq minutes lui aussi."]
+      en: ["Worked example. The waiting time X follows the exponential distribution with parameter zero point two. Here is its density, zero point two times e to the power minus zero point two x.",
+           "The blue area, under the whole curve, equals one.",
+           "Waiting more than ten minutes is the golden area, to the right of ten. It equals e to the power minus zero point two times ten, that is e to the power minus two, about zero point one three five. About one time in seven.",
+           "And the mean is five minutes. Theorem, if X follows the exponential distribution with parameter lambda, its mean is one over lambda, and its variance is one over lambda squared. One over zero point two, five minutes, with a standard deviation of five minutes too."]
+
+  - type: calcul
+    titre: {fr: "PROPRIÉTÉ", en: "PROPERTY"}
+    sous_titre: {fr: "absence de mémoire, démontrée", en: "memorylessness, proven"}
+    taille: 52
+    lignes:
+      - {tex: 'P(X>s+t\mid X>s)=\dfrac{P(X>s+t)}{P(X>s)}=\dfrac{e^{-\lambda(s+t)}}{e^{-\lambda s}}', a: [0, 0.6]}
+      - {tex: '=e^{-\lambda t}', a: [1, 0.3]}
+    resultat: {tex: 'P(X>s+t\mid X>s)=P(X>t)', a: [1, 0.8]}
+    verification:
+      a: [2, 0.4]
+      bulle: {fr: "Le taxi ne sait pas que j'attends !", en: "The taxi doesn't know I'm waiting!"}
+    voix:
+      fr: ["Propriété, l'absence de mémoire. Lina attend déjà depuis s minutes. La probabilité d'attendre encore plus de t minutes est une probabilité conditionnelle. Comme pour la loi géométrique, l'intersection est X plus grand que s plus t, et on divise par la probabilité de X plus grand que s.",
+           "On remplace par les queues exponentielles, e puissance moins lambda fois s plus t, divisé par e puissance moins lambda s. Les exponentielles se simplifient, il reste e puissance moins lambda t, c'est-à-dire la probabilité de X plus grand que t.",
+           "Avoir déjà attendu ne rapproche pas le taxi. L'attente restante a la même loi que l'attente de départ. La loi exponentielle est la seule loi continue sans mémoire, c'est la version continue de la loi géométrique."]
+      en: ["Property, memorylessness. Lina has already been waiting for s minutes. The probability of waiting more than t further minutes is a conditional probability. As for the geometric distribution, the intersection is X greater than s plus t, and we divide by the probability of X greater than s.",
+           "We replace them with the exponential tails, e to the power minus lambda times s plus t, divided by e to the power minus lambda s. The exponentials simplify, leaving e to the power minus lambda t, that is the probability of X greater than t.",
+           "Having already waited does not bring the taxi closer. The remaining wait has the same distribution as the original wait. The exponential distribution is the only continuous distribution with no memory, it is the continuous version of the geometric distribution."]
+
+  - type: calcul
+    titre: {fr: "LIEN AVEC POISSON", en: "LINK WITH POISSON"}
+    sous_titre: {fr: "attendre le premier événement", en: "waiting for the first event"}
+    taille: 52
+    lignes:
+      - {tex: {fr: 'N_t\sim\mathcal{P}(\lambda t)\ :\ \text{nombre de départs avant }t', en: 'N_t\sim\mathcal{P}(\lambda t):\ \text{number of departures before }t'}, a: [0, 0.5]}
+      - {tex: {fr: 'T>t\ \Leftrightarrow\ N_t=0\qquad P(T>t)=P(N_t=0)=e^{-\lambda t}', en: 'T>t\ \Leftrightarrow\ N_t=0\qquad P(T>t)=P(N_t=0)=e^{-\lambda t}'}, a: [1, 0.3]}
+    resultat: {tex: 'T\sim\mathcal{E}(\lambda)', a: [1, 0.9]}
+    voix:
+      fr: ["D'où vient la loi exponentielle ? Si les départs suivent une loi de Poisson au rythme lambda, le nombre N t de départs avant l'instant t suit la loi de Poisson de paramètre lambda t, comme nous l'avons vu dans la vidéo huit.",
+           "Le temps T d'attente du premier départ dépasse t exactement quand aucun départ n'a eu lieu avant t. Donc la probabilité que T dépasse t vaut la probabilité que N t soit nul, e puissance moins lambda t. C'est la queue de la loi exponentielle. Le temps d'attente d'un événement de Poisson suit la loi exponentielle de même paramètre."]
+      en: ["Where does the exponential distribution come from? If departures follow a Poisson process at rate lambda, the number N t of departures before time t follows the Poisson distribution with parameter lambda t, as we saw in video eight.",
+           "The waiting time T for the first departure exceeds t exactly when no departure has happened before t. So the probability that T exceeds t equals the probability that N t is zero, e to the power minus lambda t. This is the tail of the exponential distribution. The waiting time for a Poisson event follows the exponential distribution with the same parameter."]
+
+  - type: erreur
+    titre: {fr: "ERREUR FRÉQUENTE", en: "COMMON MISTAKE"}
+    bulle: {fr: "Moyenne 5, donc lambda = 5 ?", en: "Mean 5, so lambda = 5?"}
+    faux: 'P(X>10)=e^{-5\times 10}=e^{-50}'
+    explication: {fr: '\text{lambda est un rythme : moyenne = 1 / lambda}', en: '\text{lambda is a rate: mean = 1 / lambda}'}
+    cartouche: {fr: "Moyenne de 5 minutes : lambda = 1/5 = 0,2 par minute.", en: "Mean of 5 minutes: lambda = 1/5 = 0.2 per minute."}
+    correction: {fr: '\lambda=\dfrac{1}{5}=0{,}2\qquad P(X>10)=e^{-2}\approx 0{,}135', en: '\lambda=\dfrac{1}{5}=0.2\qquad P(X>10)=e^{-2}\approx 0.135'}
+    voix:
+      fr: ["Erreur fréquente, confondre le paramètre et la moyenne. L'attente moyenne vaut cinq minutes, alors certains prennent lambda égale cinq, et trouvent e puissance moins cinquante, une probabilité quasi nulle.",
+           "C'est faux. Lambda est un rythme, zéro virgule deux départ par minute, et la moyenne vaut un sur lambda. Lambda égale un cinquième, et la probabilité d'attendre plus de dix minutes vaut e puissance moins deux, environ zéro virgule cent trente-cinq. À l'examen P, la loi est souvent donnée par sa moyenne, lis bien l'énoncé."]
+      en: ["A common mistake is confusing the parameter and the mean. The average wait is five minutes, so some take lambda equal to five, and find e to the power minus fifty, a probability of almost zero.",
+           "It is wrong. Lambda is a rate, zero point two departures per minute, and the mean is one over lambda. Lambda equals one fifth, and the probability of waiting more than ten minutes is e to the power minus two, about zero point one three five. In Exam P, the distribution is often given by its mean, so read the question carefully."]
+
+  - type: qcm
+    sous_titre: {fr: "exercice 2.1 · piège", en: "exercise 2.1 · trap"}
+    pause: 8
+    enonce:
+      fr: "X suit une loi exponentielle de moyenne 10. Que vaut P(X > 10) ?"
+      en: "X follows an exponential distribution with mean 10. What is P(X > 10)?"
+    choix:
+      - {fr: "0,5", en: "0.5"}
+      - {fr: "e^(-1), environ 0,368", en: "e^(-1), about 0.368"}
+      - {fr: "e^(-10), environ 0,00005", en: "e^(-10), about 0.00005"}
+      - {fr: "0,1", en: "0.1"}
+    bonne: 1
+    barrer: [{choix: 0, a: [1, 0.25]}, {choix: 2, a: [1, 0.55]}, {choix: 3, a: [1, 0.85]}]
+    a_bonne: [2, 0.3]
+    voix:
+      fr: ["À toi ! X suit une loi exponentielle de moyenne dix. Que vaut la probabilité que X dépasse dix ? Mets la vidéo sur pause.",
+           "Ce n'est pas un demi, la moyenne n'est pas la médiane, car la densité penche fortement vers zéro. Ce n'est pas e puissance moins dix, qui prend lambda égale dix. Et zéro virgule un n'a pas de raison d'être.",
+           "La bonne réponse est B. Lambda vaut un dixième, et la queue en dix vaut e puissance moins un dixième fois dix, e puissance moins un, environ zéro virgule trois cent soixante-huit. Une variable exponentielle dépasse sa moyenne seulement environ une fois sur trois."]
+      en: ["Your turn! X follows an exponential distribution with mean ten. What is the probability that X exceeds ten? Pause the video.",
+           "It is not one half, the mean is not the median, because the density leans heavily towards zero. It is not e to the power minus ten, which takes lambda equal to ten. And zero point one has no reason to appear.",
+           "The right answer is B. Lambda equals one tenth, and the tail at ten is e to the power minus one tenth times ten, e to the power minus one, about zero point three six eight. An exponential variable exceeds its mean only about one time in three."]
+
+  - type: exercice
+    sous_titre: {fr: "exercice 2.2 · application", en: "exercise 2.2 · direct application"}
+    pause: 8
+    enonce:
+      fr: "Panne d'une machine après T heures : exponentielle, lambda = 0,5.\n(a) P(T au plus 1) ? (b) P(T entre 1 et 3) ? (c) E(T), écart-type ?"
+      en: "Breakdown after T hours: exponential, lambda = 0.5.\n(a) P(T at most 1)? (b) P(1 to 3)? (c) E(T), std dev?"
+    taille: 52
+    lignes:
+      - {tex: {fr: '(a)\ 1-e^{-0{,}5}\approx 0{,}393\qquad (b)\ e^{-0{,}5}-e^{-1{,}5}\approx 0{,}383', en: '(a)\ 1-e^{-0.5}\approx 0.393\qquad (b)\ e^{-0.5}-e^{-1.5}\approx 0.383'}, a: [1, 0.5]}
+    resultat: {tex: {fr: '(c)\ E(T)=\dfrac{1}{0{,}5}=2\ \text{h}\qquad\sigma(T)=2\ \text{h}', en: '(c)\ E(T)=\dfrac{1}{0.5}=2\ \text{h}\qquad\sigma(T)=2\ \text{h}'}}
+    voix:
+      fr: ["À toi ! La durée T avant la panne d'une machine, en heures, suit la loi exponentielle de paramètre zéro virgule cinq. Calcule la probabilité d'une panne dans la première heure, celle d'une panne entre une et trois heures, puis l'espérance et l'écart-type. Mets la vidéo sur pause.",
+           "Pour la question a, un moins e puissance moins zéro virgule cinq, environ zéro virgule trois cent quatre-vingt-treize. Pour la question b, la probabilité de dépasser une heure moins celle de dépasser trois heures, e puissance moins zéro virgule cinq moins e puissance moins un virgule cinq, soit zéro virgule six zéro sept moins zéro virgule deux deux trois, environ zéro virgule trois cent quatre-vingt-trois.",
+           "Pour la question c, l'espérance vaut un sur zéro virgule cinq, deux heures. La variance vaut un sur zéro virgule vingt-cinq, quatre, donc l'écart-type vaut aussi deux heures."]
+      en: ["Your turn! The time T before a machine breaks down, in hours, follows the exponential distribution with parameter zero point five. Compute the probability of a breakdown in the first hour, the probability of a breakdown between one and three hours, then the mean and the standard deviation. Pause the video.",
+           "For question a, one minus e to the power minus zero point five, about zero point three nine three. For question b, the probability of exceeding one hour minus that of exceeding three hours, e to the power minus zero point five minus e to the power minus one point five, that is zero point six zero seven minus zero point two two three, about zero point three eight three.",
+           "For question c, the mean is one over zero point five, two hours. The variance is one over zero point two five, four, so the standard deviation is also two hours."]
+
+  - type: exercice
+    sous_titre: {fr: "exercice 2.3 · type examen", en: "exercise 2.3 · exam style"}
+    pause: 8
+    enonce:
+      fr: "Appareil assuré : durée de vie exponentielle, moyenne 1 000 h.\n(a) P(plus de 1 500 h) ? (b) Déjà 1 000 h : P(1 500 h de plus) ? (c) Médiane ?"
+      en: "Insured device: exponential lifetime, mean 1,000 h.\n(a) P(over 1,500 h)? (b) Given 1,000 h: P(1,500 more)? (c) Median?"
+    taille: 52
+    lignes:
+      - {tex: {fr: '\lambda=0{,}001\qquad (a)\ e^{-1{,}5}\approx 0{,}223\qquad (b)\ e^{-1{,}5}\approx 0{,}223', en: '\lambda=0.001\qquad (a)\ e^{-1.5}\approx 0.223\qquad (b)\ e^{-1.5}\approx 0.223'}, a: [1, 0.5]}
+    resultat: {tex: {fr: '(c)\ e^{-m/1000}=0{,}5\ \Rightarrow\ m=1000\ln 2\approx 693\ \text{h}', en: '(c)\ e^{-m/1000}=0.5\ \Rightarrow\ m=1000\ln 2\approx 693\ \text{h}'}}
+    voix:
+      fr: ["Exercice de type examen. Chez Actu-Basics Assurance, entreprise fictive, la durée de vie d'un appareil assuré suit une loi exponentielle de moyenne mille heures. Calcule la probabilité qu'il dure plus de mille cinq cents heures, puis, sachant qu'il a déjà fonctionné mille heures, la probabilité qu'il dure encore au moins mille cinq cents heures. Enfin, trouve la médiane. Mets la vidéo sur pause.",
+           "Lambda vaut un millième par heure. Pour la question a, e puissance moins mille cinq cents sur mille, soit e puissance moins un virgule cinq, environ zéro virgule deux cent vingt-trois. Pour la question b, par l'absence de mémoire, les mille heures passées ne comptent pas, c'est la même probabilité, zéro virgule deux cent vingt-trois.",
+           "Pour la question c, la médiane m partage l'aire en deux moitiés, donc e puissance moins m sur mille vaut un demi. En prenant le logarithme népérien, m vaut mille fois logarithme de deux, environ six cent quatre-vingt-treize heures. La médiane est bien plus petite que la moyenne."]
+      en: ["Exam-style exercise. At Actu-Basics Insurance, a fictional company, the lifetime of an insured device follows an exponential distribution with mean one thousand hours. Compute the probability that it lasts more than one thousand five hundred hours, then, given that it has already worked one thousand hours, the probability that it lasts at least one thousand five hundred more hours. Finally, find the median. Pause the video.",
+           "Lambda is one thousandth per hour. For question a, e to the power minus one thousand five hundred over one thousand, that is e to the power minus one point five, about zero point two two three. For question b, by memorylessness, the past one thousand hours do not count, it is the same probability, zero point two two three.",
+           "For question c, the median m splits the area into two halves, so e to the power minus m over one thousand equals one half. Taking the natural logarithm, m equals one thousand times the logarithm of two, about six hundred and ninety-three hours. The median is much smaller than the mean."]
+
+  # ------------------------------------------------------------------ synthèse (question d'ouverture)
+  - type: exercice
+    sous_titre: {fr: "synthèse · type examen", en: "review · exam style"}
+    pause: 8
+    enonce:
+      fr: "Attente d'un taxi : exponentielle, moyenne 5 min.\n(a) P(plus de 10 min) ? (b) Déjà 5 min : P(10 min de plus) ? (c) P(entre 2 et 5 min) ?"
+      en: "Waiting for a taxi: exponential, mean 5 min.\n(a) P(over 10 min)? (b) Already 5 min: P(10 more min)? (c) P(2 to 5 min)?"
+    taille: 52
+    lignes:
+      - {tex: {fr: '\lambda=0{,}2\qquad (a)\ e^{-2}\approx 0{,}135\qquad (b)\ e^{-2}\approx 0{,}135', en: '\lambda=0.2\qquad (a)\ e^{-2}\approx 0.135\qquad (b)\ e^{-2}\approx 0.135'}, a: [1, 0.5]}
+    resultat: {tex: {fr: '(c)\ e^{-0{,}4}-e^{-1}\approx 0{,}670-0{,}368=0{,}302', en: '(c)\ e^{-0.4}-e^{-1}\approx 0.670-0.368=0.302'}}
+    voix:
+      fr: ["Exercice de synthèse, c'est la question du début. Le temps d'attente d'un taxi suit une loi exponentielle de moyenne cinq minutes. Calcule la probabilité d'attendre plus de dix minutes, puis, si l'on attend déjà depuis cinq minutes, la probabilité d'attendre encore plus de dix minutes, et enfin la probabilité d'attendre entre deux et cinq minutes. Mets la vidéo sur pause.",
+           "Lambda vaut un cinquième, zéro virgule deux par minute. Pour la question a, e puissance moins zéro virgule deux fois dix, e puissance moins deux, environ zéro virgule cent trente-cinq. Pour la question b, l'absence de mémoire donne exactement la même probabilité, zéro virgule cent trente-cinq. Lina avait tort, les cinq minutes déjà passées ne la rapprochent pas du taxi.",
+           "Pour la question c, la probabilité de dépasser deux minutes moins celle de dépasser cinq minutes, soit e puissance moins zéro virgule quatre, environ zéro virgule six cent soixante-dix, moins e puissance moins un, environ zéro virgule trois cent soixante-huit, soit environ zéro virgule trois cent deux."]
+      en: ["Review exercise, this is the question from the start. The waiting time for a taxi follows an exponential distribution with mean five minutes. Compute the probability of waiting more than ten minutes, then, if you have already waited five minutes, the probability of waiting more than ten further minutes, and finally the probability of waiting between two and five minutes. Pause the video.",
+           "Lambda equals one fifth, zero point two per minute. For question a, e to the power minus zero point two times ten, e to the power minus two, about zero point one three five. For question b, memorylessness gives exactly the same probability, zero point one three five. Lina was wrong, the five minutes already spent do not bring her closer to the taxi.",
+           "For question c, the probability of exceeding two minutes minus that of exceeding five minutes, that is e to the power minus zero point four, about zero point six seven zero, minus e to the power minus one, about zero point three six eight, that is about zero point three zero two."]
+
+  # ------------------------------------------------------------------ clôture
+  - type: scene
+    titre: {fr: "RÉSUMÉ", en: "SUMMARY"}
+    x_liste: 640
+    liste:
+      - {texte: {fr: "Probabilité = aire sous la densité", en: "Probability = area under the density"}, a: [0, 0.3]}
+      - {texte: {fr: "E(X), V(X) : des intégrales", en: "E(X), V(X): integrals"}, a: [0, 0.9]}
+      - {texte: {fr: "Exponentielle : E = 1/lambda", en: "Exponential: E = 1/lambda"}, a: [1, 0.2]}
+      - {texte: {fr: "Sans mémoire, attente de Poisson", en: "Memoryless, Poisson waiting time"}, a: [2, 0.1]}
+    persos: [{nom: marvette-joie, x: 330, hauteur: 540}]
+    voix:
+      fr: ["Résumons. Une variable continue se décrit par une densité, positive et d'aire totale un. Une probabilité est une aire sous la courbe, et une valeur exacte a une probabilité nulle. L'espérance et la variance s'obtiennent comme au discret, avec des intégrales.",
+           "La loi exponentielle de paramètre lambda a pour densité lambda e puissance moins lambda x. Sa queue vaut e puissance moins lambda t, son espérance un sur lambda et sa variance un sur lambda au carré.",
+           "Elle n'a pas de mémoire, et c'est la loi du temps d'attente d'un événement qui suit une loi de Poisson de même rythme."]
+      en: ["Let us sum up. A continuous variable is described by a density, non-negative with total area one. A probability is an area under the curve, and an exact value has probability zero. The mean and the variance are obtained as in the discrete case, with integrals.",
+           "The exponential distribution with parameter lambda has density lambda e to the power minus lambda x. Its tail is e to the power minus lambda t, its mean one over lambda and its variance one over lambda squared.",
+           "It has no memory, and it is the distribution of the waiting time for an event that follows a Poisson process with the same rate."]
+
+  - type: retenir
+    bruitages: [{nom: jingle, a: [2, 1.0, 0.4], volume: 2.5}]
+    pause_fin: 3.0
+    formule: 'P(a\leq X\leq b)=\int_a^b f(x)\,dx\qquad P(X>t)=e^{-\lambda t}'
+    phrase:
+      fr: "Une probabilité continue est une aire. L'exponentielle n'a pas de mémoire."
+      en: "A continuous probability is an area. The exponential has no memory."
+    bulle: {fr: "Ta réponse en commentaire !", en: "Your answer in the comments!"}
+    suite: {fr: "Vidéo 10 : Loi normale, loi uniforme, log-normale et Pareto", en: "Video 10: Normal, uniform, lognormal and Pareto distributions"}
+    voix:
+      fr: ["À retenir, avec une variable continue, une probabilité est une aire sous la densité, et la loi exponentielle, de queue e puissance moins lambda t, n'a pas de mémoire.",
+           "Et toi, voici ta question. Si l'attente moyenne d'un taxi est de cinq minutes, au bout de combien de temps a-t-on une chance sur deux d'être parti ? Dis-le en commentaire ! Si cet épisode t'a aidé, clique sur j'aime, partage la vidéo et abonne-toi pour suivre le parcours probabilités.",
+           "Merci d'avoir suivi cet épisode, et bravo d'être allé jusqu'au bout ! Dans la prochaine vidéo, on découvrira la plus célèbre des lois continues, la loi normale, avec les lois uniforme, log-normale et de Pareto. Merci de m'avoir suivi, et à très bientôt !"]
+      en: ["Key takeaway, with a continuous variable, a probability is an area under the density, and the exponential distribution, with tail e to the power minus lambda t, has no memory.",
+           "Now here is your question. If the average wait for a taxi is five minutes, after how long do you have a one in two chance of having left? Tell us in the comments! If this episode helped you, like the video, share it and subscribe to follow the probability path.",
+           "Thanks for watching this episode, and well done for making it to the end! In the next video, we will discover the most famous continuous distribution, the normal distribution, along with the uniform, lognormal and Pareto distributions. Thank you for watching, and see you very soon!"]
+
+verifier:
+  - {expression: "2 * 1 / 2", attendu: 1, tolerance: 0.0000001, libelle: "Ex. 1.1 : aire du triangle"}
+  - {expression: "1.5**2 / 4 - 0.5**2 / 4", attendu: 0.5, tolerance: 0.0000001, libelle: "Ex. 1.1 : P(0,5 à 1,5)"}
+  - {expression: "1.5**2 / 4", attendu: 0.5625, tolerance: 0.0000001, libelle: "Ex. 1.1 : 1,5² / 4"}
+  - {expression: "0.5**2 / 4", attendu: 0.0625, tolerance: 0.0000001, libelle: "Ex. 1.1 : 0,5² / 4"}
+  - {expression: "2**3 / 6", attendu: 1.3333, tolerance: 0.0005, libelle: "Ex. 1.2 : E(X) = 4/3"}
+  - {expression: "2**4 / 8", attendu: 2, tolerance: 0.0000001, libelle: "Ex. 1.2 : E(X²)"}
+  - {expression: "2 - (4/3)**2", attendu: 0.2222, tolerance: 0.0005, libelle: "Ex. 1.2 : V(X) = 2/9"}
+  - {expression: "1.1**2 / 4 - 0.9**2 / 4", attendu: 0.1, tolerance: 0.0000001, libelle: "Erreur : P(0,9 à 1,1)"}
+  - {expression: "27 / 3", attendu: 9, tolerance: 0.0000001, libelle: "Exercice 1.1 : 9c = 1"}
+  - {expression: "1 / 27", attendu: 0.037, tolerance: 0.0005, libelle: "Exercice 1.1 : P(X < 1)"}
+  - {expression: "1 - 0.5**3", attendu: 0.875, tolerance: 0.0000001, libelle: "Exercice 1.2 a"}
+  - {expression: "3 / 4", attendu: 0.75, tolerance: 0.0000001, libelle: "Exercice 1.2 b"}
+  - {expression: "3/5 - 9/16", attendu: 0.0375, tolerance: 0.0000001, libelle: "Exercice 1.2 c"}
+  - {expression: "exp(-0.2 * 10)", attendu: 0.135, tolerance: 0.0005, libelle: "Ex. 2.1 : P(X > 10)"}
+  - {expression: "1 / exp(-2)", attendu: 7.39, tolerance: 0.005, libelle: "Ex. 2.1 : une fois sur sept"}
+  - {expression: "1 / 0.2", attendu: 5, tolerance: 0.0000001, libelle: "Ex. 2.1 : E(X)"}
+  - {expression: "sqrt(1 / 0.2**2)", attendu: 5, tolerance: 0.0000001, libelle: "Ex. 2.1 : écart-type"}
+  - {expression: "exp(-1)", attendu: 0.368, tolerance: 0.0005, libelle: "Exercice 2.1 (QCM)"}
+  - {expression: "1 - exp(-0.5)", attendu: 0.393, tolerance: 0.0005, libelle: "Exercice 2.2 a"}
+  - {expression: "exp(-0.5)", attendu: 0.607, tolerance: 0.0005, libelle: "Exercice 2.2 b : e^-0,5"}
+  - {expression: "exp(-1.5)", attendu: 0.223, tolerance: 0.0005, libelle: "Exercice 2.2 b : e^-1,5"}
+  - {expression: "exp(-0.5) - exp(-1.5)", attendu: 0.383, tolerance: 0.0005, libelle: "Exercice 2.2 b"}
+  - {expression: "sqrt(1 / 0.25)", attendu: 2, tolerance: 0.0000001, libelle: "Exercice 2.2 c"}
+  - {expression: "exp(-1500 / 1000)", attendu: 0.223, tolerance: 0.0005, libelle: "Exercice 2.3 a et b"}
+  - {expression: "1000 * log(2)", attendu: 693, tolerance: 0.5, libelle: "Exercice 2.3 c : médiane"}
+  - {expression: "exp(-0.4)", attendu: 0.670, tolerance: 0.0005, libelle: "Synthèse c : e^-0,4"}
+  - {expression: "exp(-0.4) - exp(-1)", attendu: 0.302, tolerance: 0.0005, libelle: "Synthèse c"}
+  - {expression: "0.670 - 0.368", attendu: 0.302, tolerance: 0.0000001, libelle: "Synthèse c : différence affichée"}
+  - {expression: "5 * log(2)", attendu: 3.47, tolerance: 0.005, libelle: "Question au public : médiane"}

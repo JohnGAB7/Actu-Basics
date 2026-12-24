@@ -45,6 +45,7 @@ EXEMPLES = {
     "loi_discrete": ({"valeurs": [-2, 0, 5], "probas": ["1/2", "1/3", "1/6"], "nom": "G"}, 4),
     "binomiale_arbre": ({"n": 3, "p": "1/6", "k": 2}, 4),
     "loi_comptage": ({"loi": "poisson", "lambda": 2, "jusqu_a": 8, "evenement": {"max": 2}}, 3),
+    "densite_aire": ({"loi": "exponentielle", "lambda": 0.2, "intervalle": [10, "inf"], "x_max": 25}, 4),
 }
 
 
@@ -93,6 +94,11 @@ def test_chaque_animation_a_un_exemple_et_un_nombre_d_etapes(nom):
     ("loi_comptage", {"loi": "geometrique", "p": 0.3, "jusqu_a": 6, "evenement": {"egal": 2},
                       "comparer": {"loi": "poisson", "lambda": 2}}),
     ("loi_comptage", {"loi": "binomiale", "n": 5, "p": 0.2, "jusqu_a": 7, "evenement": {"egal": 2}}),
+    ("densite_aire", {"loi": "normale", "intervalle": [0, 1]}),
+    ("densite_aire", {"loi": "uniforme", "a": 2, "b": 6, "intervalle": [3, "inf"]}),
+    ("densite_aire", {"loi": "puissance", "k": 1, "m": 2, "intervalle": [1.5, 0.5]}),
+    ("densite_aire", {"loi": "puissance", "k": 1, "m": 2, "intervalle": [0.5, 3]}),
+    ("densite_aire", {"loi": "exponentielle", "lambda": -1, "intervalle": [0, 1]}),
     ("loi_discrete", {"valeurs": [1, 0], "probas": [0.5, 0.5]}),
     ("loi_discrete", {"valeurs": [0, 1], "probas": ["1/x", "1/2"]}),
     ("deux_des", {"condition": {"somme": 7, "double": True}}),
