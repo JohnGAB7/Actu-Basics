@@ -291,6 +291,29 @@ def mediane_moyenne(d: dict) -> int:
     return 4
 
 
+def densite_survie(d: dict) -> int:
+    """Densité exponentielle de moyenne `moyenne`, aire au-delà de `seuil` ; avec `pareto` {theta, alpha > 1},
+    densité de Pareto (Lomax) et carte de comparaison au-delà de `seuil_queue` ; sinon carte du quantile au
+    `niveau` (en %). Étapes : axes et densité ; aire = probabilité de dépassement ; (Pareto ;) carte."""
+    _exiger(d, "moyenne", "seuil")
+    th, s = d["moyenne"], d["seuil"]
+    xm = d.get("xmax", 4 * th if d.get("pareto") else max(4 * th, -1.15 * th * math.log(1 - d.get("niveau", 99) / 100)))
+    if not (isinstance(th, (int, float)) and 0 < th <= 10_000_000):
+        raise PageInvalide("vecto densite_survie : moyenne positive (au plus 10 000 000)")
+    if not (isinstance(xm, (int, float)) and 0 < s < xm):
+        raise PageInvalide("vecto densite_survie : seuil entre 0 et xmax")
+    par = d.get("pareto")
+    if par is None:
+        if not 50 <= d.get("niveau", 99) < 100:
+            raise PageInvalide("vecto densite_survie : niveau en %, de 50 à moins de 100")
+        return 3
+    if not (isinstance(par, dict) and par.get("theta", 0) > 0 and par.get("alpha", 0) > 1):
+        raise PageInvalide("vecto densite_survie : pareto = {theta > 0, alpha > 1}")
+    if not d.get("seuil_queue", 10 * th) > s:
+        raise PageInvalide("vecto densite_survie : seuil_queue supérieur au seuil")
+    return 4
+
+
 ANIMATIONS = {f.__name__: f for f in (axe_tronque, double_echelle, surface, puissances_10, somme, ecarts_moyenne,
                                       fraction_grille, histogramme, portefeuille, croissance, actualisation, fractionnement, perpetuite, amortissement, prix_rendement,
-                                      arbre_bayes, binomiale_poisson, mediane_moyenne)}
+                                      arbre_bayes, binomiale_poisson, mediane_moyenne, densite_survie)}

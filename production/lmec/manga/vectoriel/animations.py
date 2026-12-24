@@ -1383,6 +1383,135 @@ def binomiale_poisson(o, d):
 
 
 
+# ---------------------------------------------------------------- densité, survie et queue : exponentielle contre Pareto
+def densite_survie(o, d):
+    """Montant d'un sinistre : densité exponentielle de moyenne theta, aire à droite d'un seuil = probabilité de le
+    dépasser ; avec `pareto` (theta, alpha), densité de Pareto (Lomax) superposée et sa queue ; enfin une carte qui
+    compare les deux lois loin dans la queue (`seuil_queue`), ou, sans Pareto, le quantile au `niveau` donné."""
+    mn, lg = o.mn, o.lg
+    x0, y0, x1, y1 = o.zone
+    th = float(d["moyenne"])
+    s = float(d["seuil"])
+    par = d.get("pareto")
+    niv = float(d.get("niveau", 99)) / 100
+    qv = -th * math.log(1 - niv)
+    xm = float(d.get("xmax", 4 * th if par else max(4 * th, 1.15 * qv)))
+
+    def f_exp(x):
+        return math.exp(-x / th) / th
+
+    def S_exp(x):
+        return math.exp(-x / th)
+    if par:
+        tp, al = float(par["theta"]), float(par["alpha"])
+
+        def f_par(x):
+            return al * tp ** al / (tp + x) ** (al + 1)
+
+        def S_par(x):
+            return (tp / (tp + x)) ** al
+
+    def num(v, dec):
+        return fmt(v, lg, dec).replace(",", "{,}").replace(" ", r"\,")
+
+    W = x1 - x0
+    xg = x0 + 0.58 * W
+    R = Repere(o, x0 + 70, y0 + 120, xg - 50, y1 - 130)
+    hi = max(f_exp(0), f_par(0) if par else 0) * 1.12
+
+    def X(v):
+        return R.x0 + v / xm * (R.x1 - R.x0)
+
+    def Y(v):
+        return R.y(v, 0, hi)
+
+    pas = pas_joli(xm, 4)
+    gx = mn.VGroup()
+    k = 0
+    while k * pas <= xm + 1e-9:
+        v = k * pas
+        gx.add(mn.Line(o.px(X(v), R.y1), o.px(X(v), R.y1 + 14), color=ENCRE, stroke_width=4))
+        gx.add(o.texte(fmt(v, lg, 0), 26).move_to(o.px(X(v), R.y1 + 38)))
+        k += 1
+    gx.add(o.texte(mots(lg, "montant x (€)", "amount x (€)"), 28, GRIS).move_to(o.px((R.x0 + R.x1) / 2, R.y1 + 84)))
+    gy = o.texte(mots(lg, "densité f(x)", "density f(x)"), 28, GRIS).move_to(o.px(R.x0 + 110, R.y0 - 40))
+
+    def courbe(fn, coul):
+        pts = [o.px(X(xm * i / 160), Y(fn(xm * i / 160))) for i in range(161)]
+        return mn.VMobject(color=coul, stroke_width=TRAIT).set_points_as_corners(pts)
+
+    def aire(fn, coul):
+        n = 80
+        pts = [o.px(X(s), R.y1)] + [o.px(X(s + (xm - s) * i / n), Y(fn(s + (xm - s) * i / n))) for i in range(n + 1)]
+        pts.append(o.px(X(xm), R.y1))
+        return mn.Polygon(*pts, color=coul, stroke_width=0, fill_color=coul, fill_opacity=0.6)
+
+    ce = courbe(f_exp, BLEU)
+    ae = aire(f_exp, BLEU)
+    ligne_s = mn.DashedLine(o.px(X(s), R.y1), o.px(X(s), R.y0 + 20), color=ENCRE, stroke_width=4)
+    et_s = o.texte(mots(lg, f"seuil {fmt(s, lg, 0)} €", f"threshold €{fmt(s, lg, 0)}"), 28, ENCRE)
+    et_s.move_to(o.px(X(s), R.y0)).shift(mn.RIGHT * et_s.width / 2)
+
+    xc = xg + (x1 - xg) / 2
+    larg = o.lg_px(x1 - xg - 30)
+
+    def ajuste(m):
+        if m.width > larg:
+            m.scale(larg / m.width)
+        return m
+    t_th = num(th, 0)
+    fe = ajuste(o.formule(rf"f(x)=\dfrac{{1}}{{{t_th}}}\,e^{{-x/{t_th}}}", taille=46, couleur=BLEU))
+    ve = ajuste(o.formule(rf"P(X>{num(s, 0)})=e^{{-{num(s, 0)}/{t_th}}}={num(S_exp(s), 4)}", taille=40, couleur=BLEU))
+    fe.move_to(o.px(xc, y0 + 0.10 * (y1 - y0)))
+    ve.next_to(fe, mn.DOWN, buff=o.lg_px(18))
+    objets = [fe, ve, et_s]
+    if par:
+        cp = courbe(f_par, ALERTE)
+        ap = aire(f_par, ALERTE)
+        t_tp = num(tp, 0)
+        fp = ajuste(o.formule(rf"S(x)=\left(\dfrac{{{t_tp}}}{{{t_tp}+x}}\right)^{{{num(al, 0 if al % 1 == 0 else 1)}}}",
+                              taille=46, couleur=ALERTE))
+        vp = ajuste(o.formule(rf"P(X>{num(s, 0)})={num(S_par(s), 4)}", taille=40, couleur=ALERTE))
+        fp.move_to(o.px(xc, y0 + 0.40 * (y1 - y0)))
+        vp.next_to(fp, mn.DOWN, buff=o.lg_px(18))
+        q = float(d.get("seuil_queue", 10 * th))
+        ratio = S_par(q) / S_exp(q)
+        c0 = o.texte(mots(lg, f"Au-delà de {fmt(q, lg, 0)} € :", f"Above €{fmt(q, lg, 0)}:"), 32, ENCRE)
+        c1 = o.formule(rf"\mathrm{{Exp}}\,:\ {num(100 * S_exp(q), 4)}\,\%", taille=46, couleur=BLEU)
+        c2 = o.formule(rf"\mathrm{{Pareto}}\,:\ {num(100 * S_par(q), 2)}\,\%", taille=46, couleur=ALERTE)
+        c3 = o.texte(mots(lg, f"environ {fmt(ratio, lg, 0)} fois plus fréquent !",
+                          f"about {fmt(ratio, lg, 0)} times more frequent!"), 32, ENCRE)
+        carte = ajuste(o.carte(mn.VGroup(c0, c1, c2, c3).arrange(mn.DOWN, buff=o.lg_px(14)), fond=OR))
+        objets += [fp, vp]
+    else:
+        c1 = o.formule(rf"q_{{{num(niv, 2)}}}=-{t_th}\,\ln({num(1 - niv, 2)})", taille=40, couleur=BLEU)
+        c2 = o.formule(rf"q_{{{num(niv, 2)}}}={num(qv, 2)}", taille=44, couleur=ENCRE)
+        carte = ajuste(o.carte(mn.VGroup(c1, c2).arrange(mn.DOWN, buff=o.lg_px(14)), fond=OR))
+        ligne_q = mn.DashedLine(o.px(X(min(qv, xm)), R.y1), o.px(X(min(qv, xm)), R.y0 + 90), color=ALERTE,
+                                stroke_width=4)
+        et_q = o.formule(rf"q_{{{num(niv, 2)}}}", taille=40, couleur=ALERTE).move_to(o.px(X(min(qv, xm)), R.y0 + 60))
+    carte.move_to(o.px(xc, y0 + 0.78 * (y1 - y0)))
+    for m in objets + [carte]:
+        o.dans_zone(m)
+
+    def e_axes():
+        return o.Suite([[mn.Create(R.axes()), mn.FadeIn(gx), mn.FadeIn(gy)], [mn.Write(fe), mn.Create(ce)]])
+
+    def e_aire():
+        return o.Suite([[mn.Create(ligne_s), mn.FadeIn(et_s)], [mn.FadeIn(ae)], [mn.Write(ve)]])
+
+    def e_pareto():
+        return o.Suite([[mn.Write(fp), mn.Create(cp)], [mn.FadeIn(ap)], [mn.Write(vp)]])
+
+    def e_carte():
+        return o.Suite([[mn.FadeIn(carte, scale=1.1)]])
+
+    def e_quantile():
+        return o.Suite([[mn.Create(ligne_q), mn.FadeIn(et_q)], [mn.FadeIn(carte, scale=1.1)]])
+
+    return [e_axes, e_aire, e_pareto, e_carte] if par else [e_axes, e_aire, e_quantile]
+
+
 # ---------------------------------------------------------------- médiane et moyenne : le milieu et le point d'équilibre
 def _dec(v: float) -> int:
     for k in (0, 1, 2):
@@ -1516,4 +1645,4 @@ def mediane_moyenne(o, d):
 
 ANIMATIONS = {f.__name__: f for f in (axe_tronque, double_echelle, surface, puissances_10, somme, ecarts_moyenne,
                                       fraction_grille, histogramme, portefeuille, croissance, actualisation, fractionnement, perpetuite, amortissement, prix_rendement,
-                                      arbre_bayes, binomiale_poisson, mediane_moyenne)}
+                                      arbre_bayes, binomiale_poisson, mediane_moyenne, densite_survie)}
