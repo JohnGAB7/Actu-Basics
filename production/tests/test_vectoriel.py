@@ -78,6 +78,11 @@ EXEMPLES = {
     "echantillons_n1": ({"population": [3, 6, 9]}, 4),
     "score_z": ({"series": [{"nom": "Saut", "moyenne": 380, "ecart": 25, "valeur": 420, "etiquette": "420 cm"}]}, 2),
 }
+BAOBAB = {"nom": "Baobab", "effectifs": [80, 20], "favorables": [40, 18]}
+SOLEIL = {"nom": "Soleil", "effectifs": [20, 80], "favorables": [8, 64]}
+EXEMPLES["mosaique"] = ({"groupes": ["a", "b"], "panneaux": [BAOBAB, SOLEIL]}, 3)
+EXEMPLES["simpson_droites"] = ({"groupes": ["a", "b"], "series": [BAOBAB, SOLEIL], "part_commune": 0.5,
+                                "axe": {"min": 30, "max": 100, "pas": 10}}, 3)
 
 
 def page(animation, donnees, **extra):
@@ -148,6 +153,9 @@ def test_chaque_animation_a_un_exemple_et_un_nombre_d_etapes(nom):
     ("changement_unite", {"valeurs": [3, 12], "plus": 4, "fois": 2, "axe": {"min": 0, "max": 20, "pas": 5}}),
     ("echantillons_n1", {"population": [3, 3, 9]}),
     ("score_z", {"series": [{"nom": "A", "moyenne": 10, "ecart": 0, "valeur": 9, "etiquette": "9"}]}),
+    ("mosaique", {"groupes": ["a", "b"], "panneaux": [{"nom": "x", "effectifs": [10, 20], "favorables": [11, 3]}]}),
+    ("simpson_droites", {"groupes": ["a", "b"], "series": [BAOBAB, SOLEIL], "part_commune": 1,
+                         "axe": {"min": 30, "max": 100, "pas": 10}}),
 ])
 def test_donnees_incoherentes_refusees(animation, donnees):
     with pytest.raises(PageInvalide):

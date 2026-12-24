@@ -3003,3 +3003,118 @@ def score_z(o, d):
 
 ANIMATIONS.update({f.__name__: f for f in (carres_ecarts, bandes_ecart_type, changement_unite, echantillons_n1,
                                            score_z)})
+
+
+# ---------------------------------------------------------------- tableaux croisés et paradoxe de Simpson
+CLAIR_BLEU, CLAIR_OR = "#C9DBEA", "#FBE3B4"        # aplats clairs opaques (un aplat transparent griserait)
+
+
+def _pct(x, lg):
+    """Pourcentage (x entre 0 et 1), une décimale au plus : « 24 % » en français, « 24% » en anglais."""
+    v = round(100 * x, 1)
+    s = fmt(v, lg, 0 if v == int(v) else 1)
+    return s + ("\u00a0%" if lg == "fr" else "%")
+
+
+def mosaique(o, d):
+    mn, lg = o.mn, o.lg
+    x0, y0, x1, y1 = o.zone
+    pan = d["panneaux"]
+    k = len(pan)
+    larg = min(760, (x1 - x0 - 120 * (k + 1)) / k)
+    haut, bas = y0 + 130, y1 - 125
+    fonds, etiquettes, pleins, taux, niveaux, resultats, fusion = [], [], [], [], [], [], []
+    for j, p in enumerate(pan):
+        cx = x0 + (x1 - x0) * (2 * j + 1) / (2 * k)
+        g = cx - larg / 2
+        n, f = p["effectifs"], p["favorables"]
+        total = sum(n)
+        etiquettes.append(o.texte(p["nom"], 46).move_to(o.px(cx, y0 + 52)))
+        x = g
+        for i in range(2):
+            w, t = larg * n[i] / total, f[i] / n[i]
+            clair, vif = ((CLAIR_BLEU, BLEU), (CLAIR_OR, OR))[i]
+            h = (bas - haut) * t
+            fonds.append(mn.Rectangle(width=o.lg_px(w), height=o.lg_px(bas - haut), color=ENCRE, stroke_width=TRAIT,
+                                      fill_color=clair, fill_opacity=1).move_to(o.px(x + w / 2, (haut + bas) / 2)))
+            pleins.append(mn.Rectangle(width=o.lg_px(w), height=o.lg_px(h), color=ENCRE, stroke_width=TRAIT,
+                                       fill_color=vif, fill_opacity=1).move_to(o.px(x + w / 2, bas - h / 2)))
+            etiquettes.append(mn.VGroup(o.texte(d["groupes"][i], 30), o.texte(_pct(n[i] / total, lg), 32))
+                              .arrange(mn.DOWN, buff=o.lg_px(8)).move_to(o.px(x + w / 2, bas + 58)))
+            et = o.texte(_pct(t, lg), 42)
+            if et.width > o.lg_px(w * 0.8):                              # colonne étroite : rester dans sa largeur
+                et.scale_to_fit_width(o.lg_px(w * 0.8))
+            taux.append(et.move_to(o.px(x + w / 2, bas - h - 30)))
+            x += w
+        tt = sum(f) / total
+        h = (bas - haut) * tt
+        niveaux.append(mn.Rectangle(width=o.lg_px(larg), height=o.lg_px(h), color=ENCRE, stroke_width=TRAIT,
+                                    fill_color=ALERTE, fill_opacity=1).move_to(o.px(cx, bas - h / 2)))
+        fusion.append((2 * j, 2 * j + 1, j))
+        resultats.append(o.carte(o.texte("Total" + ("\u00a0: " if lg == "fr" else ": ") + _pct(tt, lg), 44), marge=16)
+                         .move_to(o.px(cx, bas - h / 2)))
+
+    def e_largeurs():
+        return [mn.LaggedStart(*[mn.FadeIn(r) for r in fonds], lag_ratio=0.2),
+                mn.LaggedStart(*[mn.FadeIn(e) for e in etiquettes], lag_ratio=0.15)]
+
+    def e_taux():
+        return o.Suite([[mn.GrowFromEdge(pleins[i], mn.DOWN), mn.FadeIn(taux[i])] for i in range(2 * k)])
+
+    def e_niveau():
+        # les deux aires se fondent en une seule, de même aire : sa hauteur est la moyenne pondérée
+        return o.Suite([[mn.FadeOut(t) for t in taux]
+                        + [mn.ReplacementTransform(mn.VGroup(pleins[a], pleins[b]), mn.VGroup(niveaux[j]))
+                           for a, b, j in fusion],
+                        [mn.FadeIn(r, scale=1.2) for r in resultats], 1.0])
+
+    return [e_largeurs, e_taux, e_niveau]
+
+
+def simpson_droites(o, d):
+    mn, lg = o.mn, o.lg
+    x0, y0, x1, y1 = o.zone
+    lo, hi, pas = d["axe"]["min"], d["axe"]["max"], d["axe"]["pas"]
+    R = Repere(o, x0 + 190, y0 + 90, x1 - 420, y1 - 140)
+    X = lambda q: R.x0 + q * (R.x1 - R.x0)                               # noqa: E731
+    Y = lambda t: R.y(100 * t, lo, hi)                                   # noqa: E731
+    axes = mn.VGroup(R.axes(), R.graduation(lo, hi, pas, lg))
+    for q in (0, 0.2, 0.4, 0.6, 0.8, 1):
+        axes.add(mn.Line(o.px(X(q), R.y1), o.px(X(q), R.y1 + 12), color=ENCRE, stroke_width=4),
+                 o.texte(_pct(q, lg), 28).move_to(o.px(X(q), R.y1 + 38)))
+    axes.add(o.texte(d["groupes"][1], 32).move_to(o.px((X(0) + X(1)) / 2, R.y1 + 92)))
+    axes.add(o.texte(mots(lg, "taux total (%)", "overall rate (%)"), 32).move_to(o.px(R.x0 + 60, y0 + 34)))
+    series, q0 = [], d["part_commune"]
+    for s, c in zip(d["series"], (BLEU, ALERTE)):
+        n, f = s["effectifs"], s["favorables"]
+        a, b = f[0] / n[0], f[1] / n[1]
+        series.append({"c": c, "a": a, "b": b, "part": n[1] / sum(n), "nom": s["nom"]})
+    seg = [mn.Line(o.px(X(0), Y(s["a"])), o.px(X(1), Y(s["b"])), color=s["c"], stroke_width=TRAIT + 3) for s in series]
+    noms = [o.texte(s["nom"], 38, s["c"]).next_to(o.px(X(1), Y(s["b"])), mn.RIGHT, buff=o.lg_px(24)) for s in series]
+    T = lambda s, q: s["a"] + q * (s["b"] - s["a"])                      # noqa: E731
+    cotes = [mn.UP, mn.DOWN]                                             # étiquette au-dessus de l'une, sous l'autre
+
+    def marque(i, q):
+        s = series[i]
+        p = o.px(X(q), Y(T(s, q)))
+        pied = mn.DashedLine(p, o.px(X(q), R.y1), color=s["c"], stroke_width=4)
+        point = mn.Dot(p, radius=o.lg_px(17), color=s["c"]).set_stroke(ENCRE, 5)
+        et = o.carte(o.texte(_pct(T(s, q), lg), 38), marge=10, bord=4).next_to(point, cotes[i], buff=o.lg_px(16))
+        return pied, point, et
+
+    reels = [marque(i, s["part"]) for i, s in enumerate(series)]
+    communs = [marque(i, q0) for i in range(2)]
+
+    def e_axes():
+        return o.Suite([[mn.Create(axes)], [mn.Create(seg[0]), mn.FadeIn(noms[0])], [mn.Create(seg[1]), mn.FadeIn(noms[1])]])
+
+    def e_reels():
+        return o.Suite([[mn.Create(m[0]), mn.FadeIn(m[1], scale=1.5), mn.FadeIn(m[2])] for m in reels])
+
+    def e_communs():
+        return o.Suite([[mn.ReplacementTransform(a, b) for r, c in zip(reels, communs) for a, b in zip(r, c)], 0.6])
+
+    return [e_axes, e_reels, e_communs]
+
+
+ANIMATIONS.update({f.__name__: f for f in (mosaique, simpson_droites)})
