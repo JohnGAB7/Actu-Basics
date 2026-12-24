@@ -101,9 +101,8 @@ Page 7, énoncé : `P(|X-\mu|\geq a)\leq\sigma^2/a^2`
 
 ## Vidéos 8 et 10 (si la page arrive avant leur date de sortie)
 
-- Vidéo 8, page 8 : espérance de la loi géométrique, `E(X)=\sum_{k\geq 1}k\,p\,(1-p)^{k-1}=\dfrac{1}{p}` par la somme des
-  `P(X\geq k)` (déjà dite à la voix) : lignes `E(X)=\sum_{k\geq 1}P(X\geq k)`, `=\sum_{k\geq 1}(1-p)^{k-1}`,
-  `=\dfrac{1}{1-(1-p)}=\dfrac{1}{p}`.
+- Vidéo 8, page 8 : pas de démonstration à écrire. La fiche donne l'intuition de E(X) = 1/p et renvoie la preuve à
+  l'espérance conditionnelle (vidéo 13) ; la série dérivée n'a pas encore été enseignée. Rien à reprendre.
 - Vidéo 10, page 19 : espérance de la loi de Pareto par la survie, lignes `S(x)=\left(\dfrac{\theta}{x+\theta}\right)^{\alpha}`,
   `E(X)=\int_0^{\infty}S(x)\,dx`, `=\left[\dfrac{-\theta^{\alpha}(x+\theta)^{1-\alpha}}{\alpha-1}\right]_0^{\infty}=\dfrac{\theta}{\alpha-1}`
   (pour alpha > 1). Attention : l'espérance par la survie n'est démontrée qu'en vidéo 19 ; en vidéo 10, garder
