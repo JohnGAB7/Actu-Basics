@@ -875,13 +875,15 @@ def dispersion(o, d):
         o.scene.remove(etat["trait"], *etat["trait"])
         etat["e"] = mn.always_redraw(etendue)
         o.scene.add(etat["e"])
-        dots[-1].add_updater(lambda p: p.move_to(o.px(A.X(m.get_value()), yp)))
+        dots[-1].add_updater(lambda p: p.set_fill(ALERTE).move_to(o.px(A.X(m.get_value()), yp)))
         apres = ligne(nom_e, calc_e(v), ALERTE, ye + 58)
         reste = o.carte(o.texte(mots(lg, "ne bouge pas !", "does not move!"), 34), fond=OR, marge=14)
         reste.next_to(ci, mn.RIGHT, buff=o.lg_px(40))
         o.dans_zone(reste)
-        return o.Suite([[dots[-1].animate.set_fill(ALERTE)], [m.animate(rate_func=mn.smooth).set_value(float(v))],
-                        [mn.ReplacementTransform(le, apres)], [mn.FadeIn(reste, scale=1.3)], 0.5])
+        haut = mn.UP * o.lg_px(24)
+        return o.Suite([0.3, [m.animate(rate_func=mn.smooth).set_value(float(v))],
+                        [mn.Succession(mn.FadeOut(le, shift=haut), mn.FadeIn(apres, shift=haut))],
+                        0.4, [mn.FadeIn(reste, scale=1.3)], 0.8])
 
     return [e_points, e_etendue, e_iqr] + ([e_glisse] if "glisse" in d else [])
 
@@ -991,6 +993,137 @@ def _deux_boites(o, d):
         return o.Suite(temps + [0.6])
 
     return [e1, e2, e3]
+
+
+# ---------------------------------------------------------------- médiane et moyenne : le milieu et le point d'équilibre
+def _dec(v: float) -> int:
+    for k in (0, 1, 2):
+        if abs(v - round(v, k)) < 1e-9:
+            return k
+    return 2
+
+
+def mediane_moyenne(o, d):
+    """Valeurs rangées (rangs), médiane trouvée en barrant les extrêmes deux à deux, moyenne comme point d'équilibre
+    d'une balance ; puis, si `aberrante` est donnée, la plus grande valeur s'envole : la moyenne glisse, la médiane
+    ne bouge pas."""
+    mn, lg = o.mn, o.lg
+    x0, y0, x1, y1 = o.zone
+    v = sorted(d["valeurs"])
+    n = len(v)
+    ab = d.get("aberrante")
+    unite = d.get("unite", "")
+    nom = d.get("nom", "x")
+    num = lambda x: fmt(x, lg, _dec(x))                                     # noqa: E731
+    tex = lambda x: num(x).replace(",", "{,}").replace(" ", r"\ ")          # noqa: E731
+    med = (v[(n - 1) // 2] + v[n // 2]) / 2
+    moy = sum(v) / n
+    # -- rangée des valeurs rangées, avec leur rang
+    w = min(150, (x1 - x0 - 80) / n)
+    cy = y0 + 110
+    cxs = [x0 + 40 + w * (i + 0.5) + ((x1 - x0 - 80) - n * w) / 2 for i in range(n)]
+    cartes, rangs = [], []
+    for i in range(n):
+        c = mn.RoundedRectangle(corner_radius=o.lg_px(12), width=o.lg_px(w - 16), height=o.lg_px(84), color=ENCRE,
+                                stroke_width=5, fill_color=BLANC, fill_opacity=1).move_to(o.px(cxs[i], cy))
+        t = o.texte(num(v[i]), 34).move_to(c)
+        if t.width > c.width * 0.86:
+            t.scale_to_fit_width(c.width * 0.86)
+        cartes.append(mn.VGroup(c, t))
+        rangs.append(o.texte(str(i + 1), 24, GRIS).move_to(o.px(cxs[i], cy - 74)))
+    # -- axe horizontal (balance)
+    hi = max(v[-1], ab or v[-1])
+    lo = v[0]
+    marge = (hi - lo) * 0.08 or 1
+    ax0, ax1 = x0 + 90, x1 - 90
+    ay = y0 + (y1 - y0) * 0.62
+    X = lambda val: ax0 + (val - (lo - marge)) / ((hi + marge) - (lo - marge)) * (ax1 - ax0)   # noqa: E731
+    axe = mn.Line(o.px(ax0, ay), o.px(ax1, ay), color=ENCRE, stroke_width=TRAIT + 4)
+    pas = pas_joli(hi - lo + 2 * marge, 6)
+    gx = mn.VGroup()
+    k0 = math.ceil((lo - marge) / pas)
+    while k0 * pas <= hi + marge:
+        val = k0 * pas
+        gx.add(mn.Line(o.px(X(val), ay), o.px(X(val), ay + 14), color=ENCRE, stroke_width=4),
+               o.texte(num(round(val, 6)), 24, GRIS).move_to(o.px(X(val), ay + 58)))
+        k0 += 1
+    ut = o.texte(unite, 24, GRIS).move_to(o.px(ax1, ay + 96))
+    o.dans_zone(ut)
+    pts, places = [], []
+    def hauteur(xp):
+        k = sum(1 for q in places if abs(q - xp) < 36)
+        places.append(xp)
+        return ay - 26 - 40 * k
+    for i in range(n):
+        pts.append(mn.Dot(o.px(X(v[i]), hauteur(X(v[i]))), radius=o.lg_px(17), color=BLEU).set_z_index(4))
+    # -- médiane
+    barres = []
+    for i in range(n // 2 if n % 2 else n // 2 - 1):
+        for j in (i, n - 1 - i):
+            barres.append(mn.Line(cartes[j].get_corner(mn.DL), cartes[j].get_corner(mn.UR), color=ALERTE, stroke_width=TRAIT))
+    milieu = [cartes[(n - 1) // 2]] if n % 2 else [cartes[n // 2 - 1], cartes[n // 2]]
+    cadre = mn.SurroundingRectangle(mn.VGroup(*milieu), color=OR, stroke_width=TRAIT + 2, buff=o.lg_px(8))
+    me_lig = mn.DashedLine(o.px(X(med), ay - 170), o.px(X(med), ay + 4), color=ALERTE, stroke_width=TRAIT)
+    me_txt = o.formule(rf"Me={tex(med)}", couleur=ALERTE, taille=50).next_to(me_lig, mn.UP, buff=o.lg_px(8))
+    o.dans_zone(me_txt)
+    if n % 2 == 0:
+        calc = o.formule(rf"Me=\dfrac{{{tex(v[n // 2 - 1])}+{tex(v[n // 2])}}}{{2}}={tex(med)}", couleur=ALERTE, taille=52)
+    else:
+        calc = o.formule(rf"Me=x_{{({(n + 1) // 2})}}={tex(med)}", couleur=ALERTE, taille=52)
+    calc.move_to(o.px((x0 + x1) / 2, cy + 105))
+    o.dans_zone(calc)
+    # -- moyenne : pivot de la balance
+    def pivot(val):
+        return mn.Triangle(color=ENCRE, stroke_width=5, fill_color=BLEU, fill_opacity=1).scale(o.lg_px(24)) \
+            .move_to(o.px(X(val), ay + 22)).set_z_index(3)
+    piv = pivot(moy)
+    mo_txt = o.formule(rf"\bar {nom}={tex(round(moy, 2))}", couleur=BLEU, taille=50).next_to(piv, mn.DOWN, buff=o.lg_px(52))
+    o.dans_zone(mo_txt)
+
+    def e1():
+        return o.Suite([[mn.LaggedStart(*[mn.FadeIn(c, shift=mn.DOWN * 0.2) for c in cartes], lag_ratio=0.15),
+                         mn.FadeIn(mn.VGroup(*rangs))],
+                        [mn.Create(axe), mn.FadeIn(gx), mn.FadeIn(ut)],
+                        [mn.LaggedStart(*[mn.TransformFromCopy(cartes[i][1], pts[i]) for i in range(n)], lag_ratio=0.12)]])
+
+    def e2():
+        temps = [[mn.Create(barres[2 * i]), mn.Create(barres[2 * i + 1])] for i in range(len(barres) // 2)]
+        temps += [[mn.Create(cadre)], [mn.Write(calc)], [mn.Create(me_lig), mn.FadeIn(me_txt)]]
+        return o.Suite(temps)
+
+    def e3():
+        return o.Suite([[mn.FadeIn(piv, shift=mn.UP * 0.3)], [mn.Write(mo_txt)]])
+
+    if ab is None:
+        res = o.carte(o.formule(rf"Me={tex(med)}\qquad \bar {nom}={tex(round(moy, 2))}", taille=60), fond=OR)
+        res.move_to(o.px((x0 + x1) / 2, y1 - 60))
+        o.dans_zone(res)
+
+        def e4():
+            return [mn.FadeIn(res, scale=1.2)]
+        return [e1, e2, e3, e4]
+
+    v2 = v[:-1] + [ab]
+    moy2 = sum(v2) / n
+    piv2 = pivot(moy2)
+    mo2 = o.formule(rf"\bar {nom}={tex(round(moy2, 2))}", couleur=BLEU, taille=50).next_to(piv2, mn.DOWN, buff=o.lg_px(52))
+    o.dans_zone(mo2)
+    t_ab = o.texte(num(ab), 34, ALERTE).move_to(cartes[-1][1])
+    if t_ab.width > cartes[-1][0].width * 0.86:
+        t_ab.scale_to_fit_width(cartes[-1][0].width * 0.86)
+    places.pop()
+    p2 = mn.Dot(o.px(X(ab), hauteur(X(ab))), radius=o.lg_px(17), color=ALERTE).set_z_index(4)
+    fleche = mn.Arrow(o.px(X(moy), ay + 190), o.px(X(moy2), ay + 190), color=BLEU, stroke_width=TRAIT, buff=0)
+    note = o.carte(o.texte(mots(lg, "Me ne bouge pas", "Me does not move"), 32, ALERTE), fond=BLANC)
+    note.next_to(me_txt, mn.RIGHT, buff=o.lg_px(24))
+    o.dans_zone(note)
+
+    def e4():
+        return o.Suite([[mn.Transform(cartes[-1][1], t_ab), mn.Transform(pts[-1], p2)],
+                        [mn.Transform(piv, piv2), mn.Transform(mo_txt, mo2), mn.GrowArrow(fleche)],
+                        [mn.Indicate(me_txt, color=ALERTE), mn.FadeIn(note)]])
+
+    return [e1, e2, e3, e4]
 
 
 # ---------------------------------------------------------------- variance, écart-type, score z
@@ -1253,5 +1386,5 @@ def score_z(o, d):
 
 ANIMATIONS = {f.__name__: f for f in (axe_tronque, double_echelle, surface, puissances_10, somme, ecarts_moyenne,
                                       fraction_grille, histogramme, quantiles_rangs, quantile_cumule,
-                                      dispersion, boite_moustaches, carres_ecarts, bandes_ecart_type,
-                                      changement_unite, echantillons_n1, score_z)}
+                                      dispersion, boite_moustaches, mediane_moyenne, carres_ecarts,
+                                      bandes_ecart_type, changement_unite, echantillons_n1, score_z)}
