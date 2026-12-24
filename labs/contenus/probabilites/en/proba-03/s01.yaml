@@ -1,0 +1,101 @@
+# English texts for session P03.01. Numbers, answers and tests live in contenus/probabilites/proba-03/s01.yaml.
+titre: "The addition rule, the complement rule and the birthday problem"
+
+etapes:
+  - titre: "The recap"
+    blocs:
+      - p: >-
+          <b>Addition rule</b> <i>(formule de l'union)</i>. For two events $A$ and $B$:
+      - formule: |
+          P(A \cup B) = P(A) + P(B) - P(A \cap B)
+      - p: >-
+          <b>Why the minus?</b> Adding $P(A)$ and $P(B)$ counts twice the outcomes that are in both $A$ and $B$, so you take
+          $P(A \cap B)$ away once. If $A$ and $B$ are <b>mutually exclusive</b> <i>(incompatibles)</i>, that is
+          $A \cap B = \varnothing$, what is left is $P(A \cup B) = P(A) + P(B)$.
+      - p: >-
+          <b>Complement rule</b> <i>(règle du complément)</i>. $A$ and its complement $\bar{A}$ are mutually exclusive and
+          their union is the sample space, so $P(A) + P(\bar{A}) = 1$, that is $P(\bar{A}) = 1 - P(A)$. In plain words: when
+          "at least one" is hard to count, count "none" and subtract from 1.
+      - p: >-
+          <b>Birthday problem</b> <i>(paradoxe des anniversaires)</i>. With $n$ people and 365 equally likely days, the
+          probability that all birthdays are different is the number of k-permutations divided by the number of possible
+          lists (module P02):
+      - formule: |
+          P(\text{at least two on the same day}) = 1 - \frac{A_{365}^n}{365^n} = 1 - \frac{365}{365} \times \frac{364}{365} \times \cdots \times \frac{365 - n + 1}{365}
+      - p: >-
+          From $n = 23$, this probability is above 0.5: there are $\binom{23}{2} = 253$ pairs of people, each of which can match.
+      - note: >-
+          Common mistakes: adding $P(A) + P(B)$ without removing the intersection (you can go above 1); and thinking you need
+          183 people for an even chance, by picturing "someone born on my birthday" instead of "two people on the same day".
+      - sources:
+          - {titre: "Probability path, plan of video 3", detail: "Addition rule, complement, birthday problem"}
+          - {titre: "SOA, Exam P (Probability)", detail: "Addition and complement rules, at the heart of general probability"}
+
+  - titre: "Check"
+    intro: "Four questions. Answer without rereading the recap."
+    questions:
+      - q: "P(A) = 0.5, P(B) = 0.4 and P(A ∩ B) = 0.2. What is P(A ∪ B)?"
+        options: ["0.9", "0.7", "0.2"]
+        pourquoi:
+          rappel: >-
+            Add, then take away the intersection counted twice.
+          exemple: >-
+            $0.9 - 0.2 = 0.7$.
+          piege: >-
+            0.9 forgets to take away the intersection.
+      - q: "A fair die is rolled 3 times. What is the probability of at least one six?"
+        pourquoi:
+          rappel: >-
+            "At least one six" is the complement of "no six". Of the $6^3 = 216$ equally likely outcomes, $5^3 = 125$ have no six.
+          exemple: >-
+            $1 - \frac{125}{216} = \frac{91}{216} \approx 0.42$.
+          piege: >-
+            1/2 adds $\frac{1}{6}$ three times and counts rolls with several sixes twice; 125/216 is the probability of no six.
+      - q: "In a group of 23 people, what is roughly the probability that two of them share a birthday?"
+        options: ["about 0.06", "about 0.51", "about 0.94"]
+        pourquoi:
+          rappel: >-
+            Go through the complement: all birthdays different.
+          exemple: >-
+            $\frac{A_{365}^{23}}{365^{23}} \approx 0.493$, so the probability is about $0.507$.
+          piege: >-
+            0.06 comes from $23 / 365$: the chance that someone shares <i>your</i> birthday, a different question.
+      - q: "A and B are mutually exclusive, with P(A) = 0.3 and P(B) = 0.25. What is P(A ∪ B)?"
+        options: ["0.55", "0.075", "0.475"]
+        pourquoi:
+          rappel: >-
+            Mutually exclusive: the intersection is empty, so $P(A \cap B) = 0$.
+          exemple: >-
+            $0.55$.
+          piege: >-
+            0.075 multiplies instead of adding; 0.475 takes away an intersection that is empty.
+
+  - titre: "By hand"
+    intro: >-
+      At Actu-Basics Insurance, a fictional company, a client is drawn at random. $A$: they have an auto policy.
+      $B$: they have a home policy. Compute $P(A \cup B)$, the probability that they have neither, the probability that
+      they have the auto policy only and the probability that they have exactly one of the two policies.
+    donnees:
+      entetes: ['Event', '$A$', '$B$', '$A \cap B$']
+      lignes: [['Probability', '0.60', '0.45', '0.30']]
+    champs:
+      - {}
+      - {libelle: 'Neither'}
+      - {libelle: 'Auto only'}
+      - {libelle: 'Exactly one'}
+    solution: |
+      Union: $0.60 + 0.45 - 0.30 = 0.75$. $\quad$ Neither: $1 - 0.75 = 0.25$.
+      Auto only: $P(A) - P(A \cap B) = 0.60 - 0.30 = 0.30$; home only: $0.45 - 0.30 = 0.15$.
+      Exactly one: $0.30 + 0.15 = 0.45$, or $P(A \cup B) - P(A \cap B) = 0.75 - 0.30 = 0.45$.
+
+  - titre: "Your turn to code"
+    intro: "Write the body of the three functions, without AI. For birthdays, multiply the fractions of the recap in a loop. All the tests must pass."
+    tests:
+      - {nom: 'Auto or home: 0.75'}
+      - {nom: 'The complement of 0.75 is 0.25'}
+      - {nom: 'With 23 people, the chance is above one in two'}
+      - {nom: '23 people: about 0.5073'}
+      - {nom: '2 people and 4 days: 1/4'}
+
+  - titre: "Vocabulary"
+    intro: "Tap a card: the French term and a job-interview sentence."
