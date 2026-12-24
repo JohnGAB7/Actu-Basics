@@ -455,6 +455,7 @@ def page_accueil(parcours: dict, titres: dict, langue: str) -> str:
             f'<h2>{A["video_heading"]}</h2><p>{A["video_text"]}</p><ol class="home-video-chapters">{chapitres}</ol>'
             f'<a class="start-link" href="{cible_video}">{A["video_action"]} <span aria-hidden="true">→</span></a></div>'
             f'<button type="button" class="video video-play home-video-card" data-yt="{e(v["id"])}" data-yt-titre="{e(v["titre"])}"{sortie} aria-label="{A["video_play"]} : {e(v["titre"])}">'
+            f'<img class="video-thumb" data-yt-thumb="{e(v["id"])}" alt="" decoding="async"><span class="yt-play" aria-hidden="true"></span>'
             f'<span class="video-in"><span class="eyebrow light">Actu-Basics{(" · " + e(v["duree"])) if v.get("duree") else ""}</span>'
             f'<span class="video-q">{e(v["titre"])}</span>'
             f'<span class="play" data-sortie-etat data-sortie-prefixe="{A["video_on"]}">▶ {A["video_play"]}</span></span></button></section>')
@@ -554,6 +555,7 @@ def page_module(d: dict, m: dict, infos: dict, langue: str) -> str:
         intro.append(
             f'<li><a class="sea" href="https://www.youtube.com/watch?v={e(v["id"])}" target="_blank" rel="noopener"{sortie}>'
             f'<span class="sea-n mono" aria-hidden="true">▶</span>'
+            f'<span class="sea-vignette" aria-hidden="true"><img data-yt-thumb="{e(v["id"])}" data-yt-small alt="" decoding="async"></span>'
             f'<span class="sea-c"><span class="sea-t">{e(v["titre"])}</span><span class="sea-en">{meta}</span></span>'
             f'<span class="sea-s"><span class="sea-x" data-sortie-etat>{t["regarder"]}</span></span></a></li>')
     # Resources of the module on another Actu-Basics site (e.g. the full Excel lesson, its sheet, its workbook).
