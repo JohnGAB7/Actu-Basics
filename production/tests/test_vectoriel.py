@@ -46,6 +46,7 @@ EXEMPLES = {
     "nombre_e": ({"parts": [1, 2, 4, 12, 365]}, 4),
     "exp_ln": ({}, 4),
     "echelle_log": ({"u0": 5, "q": 3, "n": 6, "y": {"min": 0, "max": 4000, "pas": 1000}, "decades": 4}, 4),
+    "mediane_moyenne": ({"valeurs": [8, 12, 15, 10, 15], "aberrante": 60}, 4),
 }
 
 
@@ -77,6 +78,8 @@ def test_chaque_animation_a_un_exemple_et_un_nombre_d_etapes(nom):
     ("quantile_cumule", {"bornes": [0, 10, 20], "effectifs": [4, 0], "ordre": 0.5, "nom": "Me"}),
     ("dispersion", {"valeurs": [6, 7, 8, 9], "glisse": 8, "axe": {"min": 0, "max": 20, "pas": 5}}),
     ("boite_moustaches", {"series": [{"nom": "A", "valeurs": [6, 7, 8, 30]}], "axe": {"min": 0, "max": 20, "pas": 5}}),
+    ("mediane_moyenne", {"valeurs": [8, 12, 15], "aberrante": 10}),
+    ("mediane_moyenne", {"valeurs": [1, 2, 2]}),
 ])
 def test_donnees_incoherentes_refusees(animation, donnees):
     with pytest.raises(PageInvalide):
