@@ -29,6 +29,27 @@ Chaque chapitre enseigne **une compétence** du cours, qu'on peut évaluer par u
 - **Les démonstrations** sont faites chaque fois qu'elles servent l'intuition ou la compréhension : d'où vient la formule, pourquoi elle marche, sur un cas simple d'abord, puis en général.
 - Quand le moteur n'a pas l'animation nécessaire, on l'ajoute au moteur (par une PR soumise à JG) plutôt que de remplacer l'animation par du texte.
 
+## Écrire à la main ou animer en vectoriel (DEC-119, JG, 24/12/2026)
+
+Consigne de JG : « la vectorisation est appliquée pour embellir, les démonstrations écrites à la main y sont faites quand c'est nécessaire afin de parfaire la compréhension […] des écritures ou dessins à la main peuvent souvent être plus parlants, mais l'un ne remplace pas l'autre. Chacun à sa place selon la situation. »
+
+**Principe.** Aucune vidéo statique. L'écran suit la voix : ce que la voix démontre ou calcule s'écrit à l'écran au même moment, ligne par ligne. On choisit l'outil selon ce qu'il faut faire comprendre :
+
+| Situation | Outil | Dans le moteur | Exemples tirés des parcours |
+|---|---|---|---|
+| Démonstration : d'où vient une formule, pourquoi elle marche | **Écrit à la main, à la craie**, ligne après ligne, synchronisé avec la voix ; résultat encadré | page `demonstration` | quantile de la loi exponentielle q = −θ ln(1 − p) (Actuariat 10) ; écart-type de la moyenne σ/√n à partir de Var(Sₙ) = nσ² (Actuariat 11) ; formule de Bayes à partir de la définition de la probabilité conditionnelle (Actuariat 8, Probabilités) ; espérance de la binomiale (Actuariat 9) |
+| Calcul pas à pas d'un exemple ou correction d'un exercice | **Écrit à la main, au crayon**, chaque ligne au moment où elle est dite | `ecriture: main` sur une page `calcul` ou `exercice` | variance corrélée 5 095 000 puis 2 257,21 € (Actuariat 11) ; écart-type et score z (Statistique 9) |
+| Définition, propriété, théorème | **Tableau à la craie** : hypothèses, puis formule | `definition` avec `style: tableau` | loi des grands nombres, théorème central limite (Actuariat 11) |
+| Intuition rapide : une flèche, un pointillé, une allure de courbe, un point à entourer | **Croquis à main levée** sur l'ardoise, à côté de la démonstration | `croquis` d'une page `demonstration` | lire le quantile sur la fonction de répartition (Actuariat 10) |
+| Graphique chiffré exact, courbe qui se construit, aire qui se remplit, figure ou formule qui se transforme, simulation | **Animation vectorielle** (Manim), nette et précise | page `vecto` | coût moyen qui se stabilise dans l'entonnoir σ/√n (`grands_nombres`, Actuariat 11) ; queue exponentielle contre Pareto (`densite_survie`, Actuariat 10) ; binomiale et Poisson (`binomiale_poisson`, Actuariat 9) ; arbre de Bayes (`arbre_bayes`, Actuariat 8) |
+| Décor, objet, ambiance | Tracé trait par trait, crayon visible | `decor_trace`, `anim: trace` | ouvertures de vidéo et de chapitre seulement (DEC-061) |
+
+**Combiner les deux.** Les deux se complètent dans un même chapitre : l'animation vectorielle montre le phénomène (la moyenne qui se stabilise), la démonstration à la main explique pourquoi (σ/√n), ou l'inverse (la démonstration donne la formule, l'animation la vérifie sur un exemple chiffré).
+
+**À éviter.** Une démonstration dite par la voix alors que l'écran n'affiche que l'énoncé ; des lignes de calcul qui apparaissent toutes d'un coup ; un graphique chiffré dessiné à main levée (il doit être exact : vectoriel) ; la main levée par décoration.
+
+**Contrôle avant rendu.** Chaque formule importante d'une vidéo est démontrée à la main au moins une fois, quand la démonstration est à la portée du niveau visé (sinon la formule est « admise » et dite comme telle) ; chaque ligne de calcul s'écrit au moment où la voix la dit ; chaque chapitre a au moins une animation (vectorielle ou écrite à la main). Détails techniques : `docs/technique/style-manga.md`, section « Écrit à la main ».
+
 ## Illustrations d'abord (décisions de JG DEC-048 et DEC-052, 12/12/2026)
 
 Avant de construire une vidéo, lister les images dont elle a besoin (objets, décors, designs, accessoires de personnages) et les demander d'abord à JG, avec un prompt ChatGPT prêt à coller (gabarit dans `docs/technique/style-manga.md`). JG renvoie les images ; Claude les détoure et les intègre. Aucune vidéo n'est produite sans ses illustrations et ses animations, et jamais de version « nue » en attendant les images. Les nombres, formules et graphiques restent dessinés par le moteur.

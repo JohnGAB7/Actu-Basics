@@ -21,6 +21,7 @@ from PIL import Image, ImageDraw
 
 from ..formules import image_formule
 from . import encre as E
+from . import effets
 from .scene import Case, Element, Plan, L, H
 
 M, G = 40, 24                 # marge de page, gouttière entre cases
@@ -360,7 +361,12 @@ def _lignes_calcul(p: Plan, lg: str, lignes: list, x0: int, y0: int, pas: int, l
     els, droite = [], x0
     for n, ligne in enumerate(lignes):
         f = formule(tr(ligne["tex"], lg), ligne.get("largeur", larg), min(175, pas - 10), ligne.get("taille", taille))
-        els.append(Element(f, (x0 + f.width / 2, y0 + n * pas), ref(ligne.get("a"), (n, 0.2)), "balayage", 0.7))
+        if ligne.get("ecriture") == "main":      # écrite à la main, crayon visible (règle de JG du 24/12/2026)
+            duree = effets.duree_ecriture(f)
+            els.append(Element(effets.ecriture(f, duree), (x0 + f.width / 2, y0 + n * pas), ref(ligne.get("a"), (n, 0.2)),
+                               "aucun", duree, son="crayon"))
+        else:
+            els.append(Element(f, (x0 + f.width / 2, y0 + n * pas), ref(ligne.get("a"), (n, 0.2)), "balayage", 0.7))
         droite = x0 + f.width
     return els, droite
 
@@ -537,12 +543,16 @@ from .pages_graphiques import TYPES_GRAPHIQUES  # noqa: E402  (graphiques : axe 
 TYPES.update(TYPES_GRAPHIQUES)
 from .vectoriel import TYPES_VECTO  # noqa: E402
 TYPES.update(TYPES_VECTO)
+from .pages_demo import TYPES_DEMO  # noqa: E402  (démonstration au tableau, écrite à la craie)
+TYPES.update(TYPES_DEMO)
 
 
 def construire(page: dict, langue: str) -> Plan:
     t = page.get("type")
     if t not in TYPES:
         raise PageInvalide(f"type de page inconnu « {t} » ({', '.join(TYPES)})")
+    if page.get("ecriture") == "main" and page.get("lignes"):   # toute la page écrite à la main (une ligne peut dire non)
+        page = {**page, "lignes": [{"ecriture": "main", **l} for l in page["lignes"]]}
     try:
         p = TYPES[t](page, langue)
     except KeyError as exc:
