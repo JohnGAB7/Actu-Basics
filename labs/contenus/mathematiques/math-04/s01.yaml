@@ -5,9 +5,273 @@ id: math-04/s01
 module: math-04
 titre: "Dérivée d'une composée, polynômes de Taylor et changement de variable"
 en: "Chain rule, Taylor polynomials and substitution"
-duree: 25
+duree: 40
+
+fiche:
+  statut: prete
+  vue_ensemble:
+    question: "Comment dériver une fonction emboîtée dans une autre, remplacer une fonction compliquée par un polynôme simple près d'un point, et simplifier une intégrale en changeant de variable ?"
+    pourquoi: "Les modèles d'actuariat emboîtent les fonctions : $e^{-\\delta \\times t}$ pour l'actualisation, $\\ln(1 + i)$ pour passer d'un taux annuel à un taux continu. La dérivée d'une composée les dérive ; le polynôme de Taylor justifie les approximations du métier ($\\ln(1 + r) \\approx r$, la règle de 72) ; le changement de variable calcule les intégrales des lois de probabilité de l'examen P de la SOA."
+    objectifs:
+      - "Dériver une composée $f(g(x))$ et démontrer $(\\ln x)' = \\frac{1}{x}$."
+      - "Calculer des dérivées successives et des factorielles."
+      - "Construire le polynôme de Taylor d'ordre $n$ en 0 et justifier ses coefficients."
+      - "Utiliser les développements de $e^x$ et de $\\ln(1 + x)$ et mesurer l'erreur relative."
+      - "Calculer une intégrale par changement de variable, bornes comprises."
+    prerequis:
+      - "Dérivées, tangente, primitives et intégrales (module M03)."
+      - "Exponentielle, logarithme et puissances (module M02)."
+      - "Aucune connaissance en programmation : l'exercice de code commence par un mode d'emploi."
+    carte:
+      - "Composée : dérivée de l'extérieur × dérivée de l'intérieur."
+      - "Dérivées successives : $f''$, $f'''$… et $k! = 1 \\times 2 \\times \\dots \\times k$."
+      - "Taylor : mêmes dérivées en 0, coefficient $\\frac{f^{(k)}(0)}{k!}$."
+      - "$e^x \\approx 1 + x + \\frac{x^2}{2}$ ; $\\ln(1 + x) \\approx x - \\frac{x^2}{2}$."
+      - "Changement de variable : on change aussi les bornes."
+    duree_minutes: 40
+  cours_complet:
+    sections:
+      - titre: "1. Dérivée d'une composée"
+        contenu: "Définition. La composée $h(x) = f(g(x))$ applique d'abord $g$ (la fonction intérieure), puis $f$ (la fonction extérieure) : pour $e^{3 \\times x}$, $g(x) = 3 \\times x$ et $f(u) = e^u$. Propriété : $h'(x) = f'(g(x)) \\times g'(x)$. Raison : le taux d'accroissement de $h$ s'écrit $\\frac{f(g(x + t)) - f(g(x))}{g(x + t) - g(x)} \\times \\frac{g(x + t) - g(x)}{t}$ (on multiplie et divise par la même quantité, supposée non nulle) ; quand $t \\to 0$, le premier facteur tend vers $f'(g(x))$ et le second vers $g'(x)$. Intuition : si $g$ varie 3 fois plus vite que $x$ et $f$ 2 fois plus vite que $g$, alors $h$ varie $2 \\times 3 = 6$ fois plus vite que $x$. Conséquence promise au module M03 : $e^{\\ln x} = x$ pour $x > 0$ ; en dérivant les deux côtés, $e^{\\ln x} \\times (\\ln x)' = 1$, soit $x \\times (\\ln x)' = 1$, donc $(\\ln x)' = \\frac{1}{x}$."
+        formules:
+          - formule: "\\left( f(g(x)) \\right)' = f'(g(x)) \\times g'(x)"
+            explication: "$(e^{3 \\times x})' = e^{3 \\times x} \\times 3$ ; $(e^{x^2})' = e^{x^2} \\times 2 \\times x$ ; $(\\ln(1 + x))' = \\frac{1}{1 + x} \\times 1$."
+      - titre: "2. Dérivées successives et factorielles"
+        contenu: "Définitions. La dérivée seconde $f''$ est la dérivée de $f'$ ; la dérivée troisième $f'''$ celle de $f''$ ; on note $f^{(k)}$ la dérivée $k$-ième et $f^{(0)} = f$. La factorielle de $k$, notée $k!$, est le produit $1 \\times 2 \\times \\dots \\times k$, avec la convention $0! = 1$ : $1! = 1$, $2! = 2$, $3! = 6$, $4! = 24$, $5! = 120$. Propriété clé : en dérivant $k$ fois $x^k$, on obtient $k \\times (k - 1) \\times \\dots \\times 1 = k!$, une constante ; une dérivée de plus donne 0. Exemple : $f(x) = x^3$, $f'(x) = 3 \\times x^2$, $f''(x) = 6 \\times x$, $f'''(x) = 6 = 3!$, $f^{(4)}(x) = 0$. En clair : chaque dérivation fait descendre l'exposant, et après $k$ descentes, il reste le produit de tous les exposants rencontrés."
+        formules:
+          - formule: "k! = 1 \\times 2 \\times \\dots \\times k \\qquad (x^k)^{(k)} = k!"
+            explication: "$(x^4)'''' = 4 \\times 3 \\times 2 \\times 1 = 24 = 4!$."
+      - titre: "3. Le polynôme de Taylor en 0"
+        contenu: "Définition. Le polynôme de Taylor d'ordre $n$ de $f$ en 0 est le polynôme $P_n$ de degré au plus $n$ qui a, en 0, la même valeur et les mêmes $n$ premières dérivées que $f$. Formule : $P_n(x) = \\sum_{k=0}^{n} \\frac{f^{(k)}(0)}{k!} \\times x^k$. Démonstration des coefficients : écrivons $P_n(x) = c_0 + c_1 \\times x + \\dots + c_n \\times x^n$. En dérivant $k$ fois et en prenant $x = 0$, les termes de degré inférieur à $k$ ont disparu (section 2), ceux de degré supérieur contiennent encore un facteur $x$ et valent 0, et le terme $c_k \\times x^k$ donne $c_k \\times k!$. Donc $P_n^{(k)}(0) = k! \\times c_k$ ; pour l'égaler à $f^{(k)}(0)$, il faut $c_k = \\frac{f^{(k)}(0)}{k!}$. À l'ordre 1, on retrouve la tangente en 0 du module M03 : $f(0) + f'(0) \\times x$. Plus $x$ est proche de 0 et plus $n$ est grand, meilleure est l'approximation, en général. En clair : on copie le comportement de $f$ en 0, dérivée après dérivée."
+        formules:
+          - formule: "P_n(x) = f(0) + f'(0) \\times x + \\frac{f''(0)}{2!} \\times x^2 + \\dots + \\frac{f^{(n)}(0)}{n!} \\times x^n"
+            explication: "L'ordre 1 est la tangente ; chaque ordre de plus corrige la courbure."
+      - titre: "4. Les développements de $e^x$ et de $\\ln(1 + x)$"
+        contenu: "Exponentielle : toutes les dérivées de $e^x$ valent $e^x$, donc 1 en 0, et $e^x \\approx \\sum_{k=0}^{n} \\frac{x^k}{k!} = 1 + x + \\frac{x^2}{2} + \\frac{x^3}{6} + \\dots$ Logarithme : pour $f(x) = \\ln(1 + x)$, la dérivée d'une composée donne $f'(x) = (1 + x)^{-1}$, puis $f''(x) = -(1 + x)^{-2}$, $f'''(x) = 2 \\times (1 + x)^{-3}$, $f^{(4)}(x) = -6 \\times (1 + x)^{-4}$ ; en 0 : $0, 1, -1, 2, -6$. Divisés par $k!$ : $1, -\\frac{1}{2}, \\frac{2}{6} = \\frac{1}{3}, -\\frac{6}{24} = -\\frac{1}{4}$, d'où $\\ln(1 + x) \\approx x - \\frac{x^2}{2} + \\frac{x^3}{3} - \\frac{x^4}{4} + \\dots$, le terme $k$ étant $\\frac{(-1)^{k+1}}{k} \\times x^k$. Conséquence : pour un petit taux, $\\ln(1 + r) \\approx r$, ce qui explique la règle de 72 du module M02. Erreur relative d'une approximation : $\\frac{|\\text{approx} - \\text{exact}|}{|\\text{exact}|}$."
+        formules:
+          - formule: "e^x \\approx \\sum_{k=0}^{n} \\frac{x^k}{k!} \\qquad \\ln(1 + x) \\approx \\sum_{k=1}^{n} \\frac{(-1)^{k+1}}{k} \\times x^k"
+            explication: "$e^{0{,}1} \\approx 1 + 0{,}1 + 0{,}005 = 1{,}105$, contre $1{,}105171$ ; erreur relative $\\approx 0{,}0155$ %."
+      - titre: "5. Changement de variable dans une intégrale"
+        contenu: "Propriété. Si $u = g(x)$, alors $\\int_a^b f(g(x)) \\times g'(x) \\, dx = \\int_{g(a)}^{g(b)} f(u) \\, du$. Démonstration : soit $F$ une primitive de $f$. Par la dérivée d'une composée, $(F(g(x)))' = F'(g(x)) \\times g'(x) = f(g(x)) \\times g'(x)$, donc $F(g(x))$ est une primitive de l'intégrande de gauche, et le théorème fondamental (module M03) donne $F(g(b)) - F(g(a))$, qui est exactement l'intégrale de droite. Méthode : repérer une fonction intérieure $g$ dont la dérivée $g'$ apparaît en facteur ; écrire $du = g'(x) \\times dx$ ; changer les bornes ($u$ va de $g(a)$ à $g(b)$) ; intégrer en $u$. En clair : c'est la dérivée d'une composée lue à l'envers."
+        formules:
+          - formule: "\\int_a^b f(g(x)) \\times g'(x) \\, dx = \\int_{g(a)}^{g(b)} f(u) \\, du"
+            explication: "Avec $u = x^2$, $du = 2 \\times x \\, dx$ : $\\int_0^1 2 \\times x \\times e^{x^2} \\, dx = \\int_0^1 e^u \\, du = e - 1 \\approx 1{,}718$."
+  methodes:
+    methodes:
+      - titre: "Dériver une composée"
+        quand_utiliser: "Une fonction usuelle appliquée à autre chose que $x$ : $e^{3 \\times x}$, $\\ln(1 + x^2)$, $(2 \\times x + 1)^5$."
+        etapes:
+          - "Nommer l'intérieur $g(x)$ et l'extérieur $f(u)$."
+          - "Dériver l'extérieur en gardant l'intérieur : $f'(g(x))$."
+          - "Multiplier par la dérivée de l'intérieur $g'(x)$."
+        controles:
+          - "Vérifier avec la dérivée approchée du module M03 en un point."
+        erreurs:
+          - "Oublier le facteur $g'(x)$."
+      - titre: "Écrire un polynôme de Taylor en 0"
+        quand_utiliser: "Approcher une fonction près de 0, justifier une approximation."
+        etapes:
+          - "Calculer $f(0), f'(0), f''(0), \\dots, f^{(n)}(0)$."
+          - "Diviser chacune par $k!$."
+          - "Écrire $\\sum \\frac{f^{(k)}(0)}{k!} \\times x^k$ et contrôler l'erreur sur une valeur connue."
+        controles:
+          - "L'ordre 1 doit être la tangente en 0."
+        erreurs:
+          - "Oublier les factorielles ; utiliser le polynôme loin de 0."
+      - titre: "Changer de variable dans une intégrale"
+        quand_utiliser: "L'intégrande contient une fonction intérieure et, en facteur, sa dérivée (à une constante près)."
+        etapes:
+          - "Poser $u = g(x)$ et calculer $du = g'(x) \\times dx$."
+          - "Changer les bornes : $g(a)$ et $g(b)$."
+          - "Intégrer en $u$, sans revenir à $x$."
+        controles:
+          - "Dériver le résultat $F(g(x))$ redonne l'intégrande."
+        erreurs:
+          - "Garder les anciennes bornes en $x$."
+  exemples_guides:
+    exemples:
+      - titre: "Exemple 1 · Dériver une puissance composée"
+        enonce: "Dérive $h(x) = (2 \\times x + 1)^3$ et calcule $h'(1)$."
+        raisonnement:
+          - "Intérieur $g(x) = 2 \\times x + 1$, $g'(x) = 2$ ; extérieur $f(u) = u^3$, $f'(u) = 3 \\times u^2$."
+          - "$h'(x) = 3 \\times (2 \\times x + 1)^2 \\times 2 = 6 \\times (2 \\times x + 1)^2$."
+          - "$h'(1) = 6 \\times 3^2 = 54$."
+        resultat: "$h'(x) = 6 \\times (2 \\times x + 1)^2$ ; $h'(1) = 54$."
+        interpretation: "Sans le facteur 2 de l'intérieur, on trouverait 27, deux fois trop peu."
+        controles:
+          - "En développant $h(x) = 8 \\times x^3 + 12 \\times x^2 + 6 \\times x + 1$ : $h'(1) = 24 + 24 + 6 = 54$."
+      - titre: "Exemple 2 · Taylor de $e^{0{,}2}$"
+        enonce: "Approche $e^{0{,}2}$ par le polynôme de Taylor d'ordre 3 et calcule l'erreur relative."
+        raisonnement:
+          - "$1 + 0{,}2 + \\frac{0{,}04}{2} + \\frac{0{,}008}{6} = 1 + 0{,}2 + 0{,}02 + 0{,}001333 = 1{,}221333$."
+          - "Valeur exacte : $e^{0{,}2} \\approx 1{,}221403$."
+          - "Erreur relative : $\\frac{0{,}000069}{1{,}221403} \\approx 0{,}0057$ %."
+        resultat: "$1{,}221333$, à $0{,}0057$ % près."
+        interpretation: "Quatre termes suffisent pour une précision de l'ordre de $10^{-4}$ près de 0."
+        controles:
+          - "Le terme suivant, $\\frac{0{,}2^4}{24} \\approx 0{,}000067$, explique presque tout l'écart."
+      - titre: "Exemple 3 · Un changement de variable"
+        enonce: "Calcule $\\int_0^2 \\frac{x}{1 + x^2} \\, dx$."
+        raisonnement:
+          - "Posons $u = 1 + x^2$ : $du = 2 \\times x \\, dx$, donc $x \\, dx = \\frac{du}{2}$."
+          - "Bornes : $u(0) = 1$ et $u(2) = 5$."
+          - "$\\int_1^5 \\frac{1}{2} \\times \\frac{1}{u} \\, du = \\frac{1}{2} \\times (\\ln 5 - \\ln 1) = \\frac{\\ln 5}{2} \\approx 0{,}8047$."
+        resultat: "$\\frac{\\ln 5}{2} \\approx 0{,}8047$."
+        interpretation: "Le facteur $x$ est, à 2 près, la dérivée de l'intérieur $1 + x^2$ : c'est le signal du changement de variable."
+        controles:
+          - "$(\\frac{1}{2} \\times \\ln(1 + x^2))' = \\frac{1}{2} \\times \\frac{2 \\times x}{1 + x^2} = \\frac{x}{1 + x^2}$."
+  exercices_corriges:
+    exercices:
+      - titre: "Exercice 1 · Dériver des composées"
+        niveau: fondamental
+        enonce: "Dérive $e^{x^2 + 1}$, $\\ln(3 \\times x + 2)$ et $(1 - 2 \\times x)^4$ ; calcule la deuxième en $x = 0$."
+        corrige:
+          - "$(e^{x^2 + 1})' = 2 \\times x \\times e^{x^2 + 1}$."
+          - "$(\\ln(3 \\times x + 2))' = \\frac{3}{3 \\times x + 2}$, qui vaut $\\frac{3}{2} = 1{,}5$ en 0."
+          - "$((1 - 2 \\times x)^4)' = 4 \\times (1 - 2 \\times x)^3 \\times (-2) = -8 \\times (1 - 2 \\times x)^3$."
+        feedback: "Le signe moins de la dernière vient de l'intérieur, de dérivée $-2$."
+      - titre: "Exercice 2 · Factorielles et Taylor de $e^{2 \\times x}$"
+        niveau: fondamental
+        enonce: "Calcule $5!$, puis le polynôme de Taylor d'ordre 3 de $e^{2 \\times x}$ en 0."
+        corrige:
+          - "$5! = 1 \\times 2 \\times 3 \\times 4 \\times 5 = 120$."
+          - "Chaque dérivation multiplie par 2 : $f^{(k)}(0) = 2^k$, soit $1, 2, 4, 8$."
+          - "$P_3(x) = 1 + 2 \\times x + \\frac{4}{2} \\times x^2 + \\frac{8}{6} \\times x^3 = 1 + 2 \\times x + 2 \\times x^2 + \\frac{4}{3} \\times x^3$."
+        feedback: "Même résultat en remplaçant $x$ par $2 \\times x$ dans le développement de $e^x$."
+      - titre: "Exercice 3 · Taylor de $\\ln(1{,}1)$"
+        niveau: intermediaire
+        enonce: "Approche $\\ln(1{,}1)$ par le polynôme d'ordre 3 de $\\ln(1 + x)$ et donne l'erreur."
+        corrige:
+          - "$x = 0{,}1$ : $0{,}1 - \\frac{0{,}01}{2} + \\frac{0{,}001}{3} = 0{,}1 - 0{,}005 + 0{,}000333 = 0{,}095333$."
+          - "Valeur exacte : $\\ln 1{,}1 \\approx 0{,}095310$."
+          - "Erreur : $0{,}000023$ environ, proche du terme suivant $\\frac{0{,}1^4}{4} = 0{,}000025$."
+        feedback: "Les signes alternent : l'approximation passe alternativement au-dessus et au-dessous."
+      - titre: "Exercice 4 · Une puissance proche de 1"
+        niveau: intermediaire
+        enonce: "Écris le polynôme de Taylor d'ordre 2 de $(1 + x)^5$ en 0 et approche $1{,}02^5$."
+        corrige:
+          - "$f(0) = 1$ ; $f'(x) = 5 \\times (1 + x)^4$, $f'(0) = 5$ ; $f''(x) = 20 \\times (1 + x)^3$, $f''(0) = 20$."
+          - "$P_2(x) = 1 + 5 \\times x + \\frac{20}{2} \\times x^2 = 1 + 5 \\times x + 10 \\times x^2$."
+          - "$x = 0{,}02$ : $1 + 0{,}1 + 0{,}004 = 1{,}104$, contre $1{,}02^5 \\approx 1{,}104081$."
+        feedback: "L'ordre 1, $1 + 5 \\times x = 1{,}1$, est l'approximation « intérêts simples »."
+      - titre: "Exercice 5 · Type examen : taux continu et part des sinistres réglés"
+        niveau: avance
+        enonce: "Chez Actu-Basics Assurance, une entreprise fictive : a) le taux continu équivalent à un taux annuel de 4 % est $\\delta = \\ln(1{,}04)$. Approche-le à l'ordre 2 et donne l'erreur relative. b) La part des sinistres réglés avant $t$ années est $\\int_0^t 0{,}5 \\times e^{-0{,}5 \\times s} \\, ds$. Calcule-la pour $t = 2$ par changement de variable."
+        corrige:
+          - "a) $\\delta \\approx 0{,}04 - \\frac{0{,}0016}{2} = 0{,}0392$ ; exact $0{,}039221$ ; erreur relative $\\frac{0{,}000021}{0{,}039221} \\approx 0{,}053$ %."
+          - "b) $u = -0{,}5 \\times s$, $du = -0{,}5 \\, ds$, donc $0{,}5 \\, ds = -du$ ; bornes : $u$ va de 0 à $-1$."
+          - "$\\int_0^{-1} -e^u \\, du = -(e^{-1} - e^0) = 1 - e^{-1} \\approx 0{,}6321$, soit environ 63 % des sinistres réglés en 2 ans."
+        feedback: "Ce calcul est celui de la loi exponentielle, l'une des lois les plus utilisées à l'examen P."
+  applications_labs:
+    applications:
+      - titre: "Du taux annuel au taux continu"
+        contexte: "Actu-Basics Assurance, une entreprise fictive, convertit ses taux annuels $i$ en taux continus $\\delta = \\ln(1 + i)$ et veut savoir si l'approximation $i - \\frac{i^2}{2}$ suffit."
+        objectif: "Comparer $\\ln(1 + i)$ et son polynôme de Taylor d'ordre 2, dans Excel et en Python."
+        outils: [excel, python]
+        entrees:
+          - "$i = 3$ %."
+        hypotheses:
+          - "Taux annuel petit (quelques pour cent)."
+        procedure:
+          - "Dans Excel : 0,03 en A1, =LN(1+A1) en B1, =A1-A1^2/2 en C1, =ABS(C1-B1)/B1 en D1."
+          - |
+            ```python
+            from math import log
+            i = 0.03
+            print(log(1 + i), i - i ** 2 / 2)
+            ```
+        sorties:
+          - "$\\ln 1{,}03 \\approx 0{,}029559$ ; approximation $0{,}02955$."
+        validation:
+          - "L'erreur relative, environ $0{,}03$ %, est négligeable pour un taux de quelques pour cent."
+        limites:
+          - "Pour un taux élevé (20 % ou plus), il faut plus de termes."
+      - titre: "Retrouver le nombre $e$"
+        contexte: "Le polynôme de Taylor de $e^x$ en $x = 1$ donne une valeur de $e$ de plus en plus précise."
+        objectif: "Voir la convergence de $\\sum_{k=0}^{n} \\frac{1}{k!}$ vers $e$."
+        outils: [sans-code, python]
+        entrees:
+          - "$n = 5$ puis $n = 10$."
+        hypotheses:
+          - "Les factorielles croissent très vite, donc les termes deviennent minuscules."
+        procedure:
+          - "À la main : $1 + 1 + \\frac{1}{2} + \\frac{1}{6} + \\frac{1}{24} + \\frac{1}{120} \\approx 2{,}716667$."
+          - "En Python, avec la fonction <code>taylor_exp</code> de l'étape de code : <code>taylor_exp(1, 10)</code>."
+        sorties:
+          - "$n = 5$ : $2{,}716667$ ; $n = 10$ : $2{,}7182818$."
+        validation:
+          - "$e \\approx 2{,}7182818$ : 7 décimales justes avec 11 termes."
+        limites:
+          - "Loin de 0, il faut beaucoup plus de termes."
+  synthese_references:
+    memo:
+      - "$(f(g(x)))' = f'(g(x)) \\times g'(x)$ ; d'où $(\\ln x)' = \\frac{1}{x}$."
+      - "$k! = 1 \\times 2 \\times \\dots \\times k$, $0! = 1$ ; $(x^k)^{(k)} = k!$."
+      - "$P_n(x) = \\sum_{k=0}^{n} \\frac{f^{(k)}(0)}{k!} \\times x^k$ ; l'ordre 1 est la tangente."
+      - "$e^x \\approx \\sum \\frac{x^k}{k!}$ ; $\\ln(1 + x) \\approx x - \\frac{x^2}{2} + \\frac{x^3}{3} - \\dots$"
+      - "$\\int_a^b f(g(x)) \\times g'(x) \\, dx = \\int_{g(a)}^{g(b)} f(u) \\, du$ : changer les bornes."
+    glossaire:
+      - {terme_fr: "Composée", terme_en: "Composite function", definition: "Fonction f(g(x)) : on applique g, puis f."}
+      - {terme_fr: "Dérivée d'une composée", terme_en: "Chain rule", definition: "Dérivée de l'extérieur × dérivée de l'intérieur."}
+      - {terme_fr: "Dérivée seconde", terme_en: "Second derivative", definition: "Dérivée de la dérivée."}
+      - {terme_fr: "Factorielle", terme_en: "Factorial", definition: "k! = 1 × 2 × … × k, avec 0! = 1."}
+      - {terme_fr: "Polynôme de Taylor", terme_en: "Taylor polynomial", definition: "Polynôme qui a les mêmes dérivées que f en un point, jusqu'à l'ordre n."}
+      - {terme_fr: "Erreur relative", terme_en: "Relative error", definition: "Écart absolu divisé par la valeur exacte."}
+      - {terme_fr: "Changement de variable", terme_en: "Substitution", definition: "Remplacer g(x) par u dans une intégrale, bornes comprises."}
+    maitrise:
+      - "Je sais dériver une composée et démontrer $(\\ln x)' = \\frac{1}{x}$."
+      - "Je sais calculer des dérivées successives et des factorielles."
+      - "Je sais écrire un polynôme de Taylor en 0 et justifier ses coefficients."
+      - "Je sais approcher $e^x$ et $\\ln(1 + x)$ et mesurer l'erreur relative."
+      - "Je sais calculer une intégrale par changement de variable."
+    references:
+      - {titre: "OpenStax, Calculus Volume 1, sections 3.6 et 5.5 (manuel libre)", detail: "Dérivée d'une composée, changement de variable.", url: "https://openstax.org/details/books/calculus-volume-1"}
+      - {titre: "OpenStax, Calculus Volume 2, chapitre 6 (manuel libre)", detail: "Polynômes et séries de Taylor.", url: "https://openstax.org/details/books/calculus-volume-2"}
+      - {titre: "SOA, examen P (Probability)", detail: "Intégrales des lois continues, dont la loi exponentielle.", url: "https://www.soa.org/education/exam-req/edu-exam-p-detail/"}
 
 etapes:
+  - type: quiz
+    titre: "Test de positionnement"
+    minutes: 3
+    intro: "Trois questions pour vérifier les bases utiles à la séance. Une erreur ? Lis l'explication, elle suffit pour continuer."
+    questions:
+      - q: "Quelle est la dérivée de x³ ?"
+        options: ["3x²", "x²", "3x³"]
+        reponse: 0
+        pourquoi:
+          rappel: >-
+            On descend l'exposant devant et on le diminue de 1 (module M03).
+          formule: |-
+            (x^3)' = 3 \times x^{3-1} = 3 \times x^2
+          exemple: >-
+            En $x = 2$, la pente de $x^3$ vaut $3 \times 4 = 12$.
+          piege: >-
+            $x^2$ oublie le facteur 3 ; $3x^3$ oublie de diminuer l'exposant.
+      - q: "Quelle fonction a pour dérivée 2x ?"
+        options: ["x²", "2", "2x²"]
+        reponse: 0
+        pourquoi:
+          rappel: >-
+            Une primitive se trouve en lisant les règles de dérivation à l'envers (module M03).
+          formule: |-
+            (x^2)' = 2 \times x
+          exemple: >-
+            $x^2 + 5$ convient aussi : la constante disparaît en dérivant.
+          piege: >-
+            2 est la dérivée de $2x$, pas sa primitive ; la dérivée de $2x^2$ est $4x$.
+      - q: "Que vaut e⁰ ?"
+        options: ["1", "0", "e"]
+        reponse: 0
+        pourquoi:
+          rappel: >-
+            Tout nombre strictement positif élevé à la puissance 0 vaut 1 (module M02).
+          formule: |-
+            e^0 = 1 \iff \ln 1 = 0
+          exemple: >-
+            De même, $10^0 = 1$ et $2^0 = 1$.
+          piege: >-
+            0 confond $e^0$ avec $0 \times e$ ; $e$ est $e^1$.
+
   - type: rappel
     titre: "Le rappel"
     minutes: 10
@@ -116,30 +380,117 @@ etapes:
 
   - type: code
     titre: "À toi de coder"
-    minutes: 6
-    intro: "Écris le corps des trois fonctions, sans IA et sans le module math. Les tests doivent tous passer."
+    minutes: 15
+    intro: >-
+      Tu vas faire calculer par Python les polynômes de Taylor de $e^x$ et de $\ln(1 + x)$, puis leur erreur relative,
+      sans le module <code>math</code>. Si tu n'as jamais codé, lis d'abord le mode d'emploi ci-dessous : tout ce dont tu
+      as besoin y est. Écris sans IA ; les indices sont là si tu bloques.
     fichier: exercices/math_04/s01_taylor.py
+    enonce:
+      - p: >-
+          Les actuaires d'Actu-Basics Assurance, une entreprise fictive, approchent des taux sans calculatrice
+          (étape « À la main ») :
+      - donnees:
+          entetes: ['Grandeur', 'Valeur']
+          lignes: [['$x$ pour $e^x$', '0,1'], ['$x$ pour $\ln(1 + x)$', '0,05'], ['$e^{0{,}1}$', '1,105171']]
+      - p: >-
+          En Python, une somme $\sum_{k=0}^{n}$ devient une boucle <code>for k in range(n + 1)</code> (de 0 à $n$ compris),
+          et <code>abs(...)</code> donne la valeur absolue.
+    fonctions:
+      - signature: "taylor_exp(x, n)"
+        role: "Calcule le polynôme de Taylor d'ordre <code>n</code> de $e^x$ en 0, au point <code>x</code>."
+        recoit: "Le point <code>x</code> et l'ordre <code>n</code>, un entier positif."
+        renvoie: "Le nombre $\\sum_{k=0}^{n} \\frac{x^k}{k!}$."
+        exemple: "<code>taylor_exp(0.1, 2)</code> renvoie <code>1.105</code>."
+      - signature: "taylor_log1p(x, n)"
+        role: "Calcule le polynôme de Taylor d'ordre <code>n</code> de $\\ln(1 + x)$ en 0, au point <code>x</code>."
+        recoit: "Le point <code>x</code> et l'ordre <code>n</code>, un entier positif."
+        renvoie: "Le nombre $\\sum_{k=1}^{n} \\frac{(-1)^{k+1}}{k} \\times x^k$."
+        exemple: "<code>taylor_log1p(0.05, 2)</code> renvoie <code>0.04875</code>."
+      - signature: "relative_error(approx, exact)"
+        role: "Calcule l'erreur relative d'une approximation."
+        recoit: "La valeur approchée <code>approx</code> et la valeur exacte <code>exact</code>, non nulle."
+        renvoie: "Le nombre $\\frac{|\\text{approx} - \\text{exact}|}{|\\text{exact}|}$."
+        exemple: "<code>relative_error(1.105, 1.1051709180756477)</code> renvoie environ <code>0.000155</code>."
+    exemple:
+      texte: >-
+        Deux fonctions proches, entièrement résolues : la factorielle, et le polynôme de Taylor de $\frac{1}{1 - x}$, dont
+        toutes les dérivées en 0 valent $k!$ (dérivée d'une composée appliquée à $(1 - x)^{-1}$), donc tous les
+        coefficients valent 1 : $1 + x + x^2 + \dots + x^n$.
+      python: |
+        def factorial(k):
+            """k! = 1 x 2 x ... x k, avec 0! = 1."""
+            result = 1
+            for j in range(1, k + 1):     # j = 1, 2, ..., k
+                result = result * j
+            return result
+
+        def taylor_geometric(x, n):
+            """Polynôme de Taylor de 1 / (1 - x) en 0, ordre n : 1 + x + ... + x**n."""
+            total = 0
+            for k in range(n + 1):        # k = 0, 1, ..., n
+                total = total + x ** k
+            return total
+
+        print(factorial(5))               # 120
+        print(taylor_geometric(0.1, 3))   # 1.111, contre 1 / 0.9 = 1.1111...
+        print(taylor_geometric(0.5, 3))   # 1.875, contre 2 : loin de 0, c'est moins bon
+      explication:
+        - "<code>range(1, k + 1)</code> parcourt 1, 2, …, $k$ : le <code>+ 1</code> est nécessaire, car <code>range</code> s'arrête juste avant sa borne. Pour $k = 0$, la boucle ne tourne pas et on renvoie 1 : c'est la convention $0! = 1$."
+        - "<code>range(n + 1)</code> parcourt 0, 1, …, $n$ : la somme $\\sum_{k=0}^{n}$ de la fiche."
+        - "Près de 0 ($x = 0{,}1$), quatre termes donnent 1,111 pour 1,1111 ; à $x = 0{,}5$, on trouve 1,875 pour 2 : un polynôme de Taylor n'est fiable que près de son point."
+        - "<code>(-1) ** (k + 1)</code> vaut 1 si $k$ est impair et $-1$ si $k$ est pair : c'est ainsi qu'on fait alterner les signes."
     depart: |
       def taylor_exp(x, n):
-          """Taylor polynomial of e^x at 0, up to degree n."""
-          raise NotImplementedError
+          """Taylor polynomial of e^x at 0, up to degree n: sum of x^k / k! for k = 0..n."""
+          raise NotImplementedError   # efface cette ligne et écris ton calcul
 
       def taylor_log1p(x, n):
-          """Taylor polynomial of ln(1 + x) at 0, up to degree n."""
-          raise NotImplementedError
+          """Taylor polynomial of ln(1 + x) at 0, up to degree n: sum of (-1)^(k+1) x^k / k for k = 1..n."""
+          raise NotImplementedError   # efface cette ligne et écris ton calcul
 
       def relative_error(approx, exact):
           """|approx - exact| / |exact|."""
-          raise NotImplementedError
+          raise NotImplementedError   # efface cette ligne et écris ton calcul
     tests:
       - {nom: 'Ordre 2 en 0,1 : 1,105', expr: "abs(taylor_exp(0.1, 2) - 1.105) < 1e-12"}
       - {nom: 'Ordre 15 en 1 : on retrouve e', expr: "abs(taylor_exp(1, 15) - 2.718281828459045) < 1e-11"}
       - {nom: 'ln(1,05) à l’ordre 2 : 0,04875', expr: "abs(taylor_log1p(0.05, 2) - 0.04875) < 1e-12"}
       - {nom: 'ln(1,05) à l’ordre 10 : 13 décimales justes', expr: "abs(taylor_log1p(0.05, 10) - 0.04879016416943205) < 1e-13"}
       - {nom: 'L’erreur relative de 1,105 est d’environ 0,0155 %', expr: "abs(relative_error(1.105, 1.1051709180756477) - 1.5464e-4) < 1e-7"}
+    indices:
+      - "<code>taylor_exp</code> suit le modèle de <code>taylor_geometric</code> ; ajoute à chaque tour <code>x ** k / factorial(k)</code>, en recopiant <code>factorial</code> dans ton fichier."
+      - "Plus court, sans factorielle : garde le terme courant <code>term</code>, qui part de 1 ; à chaque tour, <code>term = term * x / k</code> passe de $\\frac{x^{k-1}}{(k-1)!}$ à $\\frac{x^k}{k!}$."
+      - "<code>taylor_log1p</code> : boucle sur <code>range(1, n + 1)</code> et ajoute <code>(-1) ** (k + 1) * x ** k / k</code>."
+      - "<code>relative_error</code> tient en une ligne avec <code>abs</code>."
+    solution:
+      python: |
+        def taylor_exp(x, n):
+            """Taylor polynomial of e^x at 0, up to degree n: sum of x^k / k! for k = 0..n."""
+            total = 0
+            term = 1                      # x**0 / 0!
+            for k in range(n + 1):
+                total = total + term
+                term = term * x / (k + 1)   # passe à x**(k+1) / (k+1)!
+            return total
+
+        def taylor_log1p(x, n):
+            """Taylor polynomial of ln(1 + x) at 0, up to degree n: sum of (-1)^(k+1) x^k / k for k = 1..n."""
+            total = 0
+            for k in range(1, n + 1):
+                total = total + (-1) ** (k + 1) * x ** k / k
+            return total
+
+        def relative_error(approx, exact):
+            """|approx - exact| / |exact|."""
+            return abs(approx - exact) / abs(exact)
+      explication:
+        - "<code>taylor_exp(0.1, 2)</code> : $1 + 0{,}1 + 0{,}005 = 1{,}105$. Le terme suivant est obtenu en multipliant par $\\frac{x}{k + 1}$, sans recalculer de factorielle."
+        - "<code>taylor_log1p(0.05, 2)</code> : $0{,}05 - \\frac{0{,}0025}{2} = 0{,}04875$, la valeur de l'étape « À la main »."
+        - "<code>relative_error(1.105, ...)</code> : $\\frac{0{,}000171}{1{,}105171} \\approx 0{,}000155$, soit $0{,}0155$ %."
 
   - type: vocabulaire
-    titre: "Vocabulary"
+    titre: "Vocabulaire anglais"
     minutes: 1
     intro: "Clique sur une carte : le terme anglais et une phrase d'entretien d'embauche."
     cartes:
