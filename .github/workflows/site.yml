@@ -110,24 +110,39 @@ jobs:
         with:
           name: github-pages
           path: _artefact
+      - uses: actions/setup-node@v4
+        if: steps.cles.outputs.ok == '1'
+        with:
+          node-version: "22"
       - name: Préparation pour Cloudflare
         if: steps.cles.outputs.ok == '1'
         run: |
           mkdir -p _publication
           tar -xf _artefact/artifact.tar -C _publication
+          # Site Excel (JG, 24/12/2026 : le site Excel est un parcours d'Actu-Basics, sans copie Cloudflare à lui) : ses
+          # pages (niveaux, fiches, pratique), liées par le parcours Excel, sont reconstruites comme dans le dépôt
+          # Actu-Basics-Excel (pages.yml) et servies ici sous /excel-site/, pour ne renvoyer vers aucune adresse github.io.
+          git clone -q --depth 1 https://github.com/JohnGAB7/Actu-Basics-Excel.git _excel
+          (cd _excel && npm install --no-audit --no-fund)
+          mkdir -p _publication/excel-site
+          cp _excel/*.html _excel/robots.txt _excel/sitemap.xml _publication/excel-site/
+          cp -R _excel/assets _excel/data _excel/courses _excel/exercises _excel/projects _excel/fiches _excel/videos _publication/excel-site/
+          (cd _excel && node scripts/prerender_english.mjs --root ../_publication/excel-site)
+          grep -rlZ --include='*.html' --include='*.js' --include='*.json' --include='*.xml' --include='*.txt' 'https://johngab7.github.io/Actu-Basics-Excel' _publication \
+            | xargs -0 -r sed -i -e 's#https://johngab7.github.io/Actu-Basics-Excel/#/excel-site/#g' -e 's#https://johngab7.github.io/Actu-Basics-Excel"#/excel-site/"#g'
           # Cloudflare Pages refuse tout fichier de plus de 25 Mio (les MP4 ne sont liés par aucune page).
           find _publication -type f -size +24M -print -delete
           # Les liens absolus vers l'adresse github.io deviennent relatifs à la racine, pour rester sur Cloudflare.
-          grep -rlZ --include='*.html' --include='*.js' --include='*.xml' --include='*.txt' 'https://johngab7.github.io/Actu-Basics/' _publication \
+          grep -rlZ --include='*.html' --include='*.js' --include='*.xml' --include='*.json' --include='*.txt' 'https://johngab7.github.io/Actu-Basics/' _publication \
             | xargs -0 -r sed -i 's#https://johngab7.github.io/Actu-Basics/#/#g'
+          # Contrôle : plus aucune adresse github.io dans les pages publiées.
+          reste=$(grep -rlE --include='*.html' --include='*.js' --include='*.json' 'https://johngab7\.github\.io/Actu-Basics' _publication | wc -l)
+          echo "Fichiers encore liés à github.io : $reste"
+          [ "$reste" -eq 0 ] || grep -rlE --include='*.html' --include='*.js' --include='*.json' 'https://johngab7\.github\.io/Actu-Basics' _publication | head -20
           n=$(find _publication -type f | wc -l)
           echo "Fichiers : $n"
           # Limite de Cloudflare Pages (gratuit) : 20 000 fichiers.
           [ "$n" -lt 19500 ] || { echo "::error title=Cloudflare::$n fichiers, au-delà de la limite de 20 000"; exit 1; }
-      - uses: actions/setup-node@v4
-        if: steps.cles.outputs.ok == '1'
-        with:
-          node-version: "22"
       - name: Publication sur Cloudflare Pages
         if: steps.cles.outputs.ok == '1'
         env:
