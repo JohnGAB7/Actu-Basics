@@ -185,6 +185,10 @@ mieux qu'une image fixe (DEC-062), jamais pour décorer.
 | `ecarts_moyenne` | preuve en image : écarts au-dessus et au-dessous de la moyenne empilés, somme nulle | 4 | `valeurs`, `nom` |
 | `fraction_grille` | b cases dont a colorées, regroupées par le pgcd, fraction simplifiée, décimal et pourcentage | 4 | `numerateur`, `denominateur` |
 | `histogramme` | table de fréquences, axes, barres une à une, polygone, forme de la distribution | 4 | `bornes`, `effectifs`, `forme` |
+| `quantiles_rangs` | valeurs en désordre qui se rangent, rangs, puis chaque quantile lu à son rang (n × p arrondi au-dessus, ou moyenne de deux voisines si n × p est entier) | 2 + nombre de quantiles | `valeurs` (4 à 15), `quantiles` [{`ordre`, `nom`}] (1 à 3) |
+| `quantile_cumule` | polygone des fréquences cumulées, lecture d'un quantile, interpolation dans la classe | 4 | `bornes`, `effectifs`, `ordre`, `nom`, `unite`, `decimales` |
+| `dispersion` | étendue et écart interquartile d'une série ; avec `glisse`, la plus grande valeur s'éloigne : l'étendue s'étire, l'écart interquartile ne bouge pas | 3 (4 avec `glisse`) | `valeurs`, `glisse`, `axe` {min, max, pas}, `unite` |
+| `boite_moustaches` | une série : points, boîte, limites à 1,5 écart interquartile, moustaches et valeurs atypiques ; deux séries : boîtes comparées sur le même axe | 4 (3 avec deux séries) | `series` [{`nom`, `valeurs`}], `axe`, `unite` |
 
 Manim tourne dans son propre environnement (`LMEC_MANIM_PYTHON`, action `.github/actions/manim` sur GitHub
 Actions) ; sans LaTeX, les formules passent par le mathtext de matplotlib. Les images sont gardées dans
