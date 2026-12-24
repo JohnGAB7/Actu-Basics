@@ -875,13 +875,15 @@ def dispersion(o, d):
         o.scene.remove(etat["trait"], *etat["trait"])
         etat["e"] = mn.always_redraw(etendue)
         o.scene.add(etat["e"])
-        dots[-1].add_updater(lambda p: p.move_to(o.px(A.X(m.get_value()), yp)))
+        dots[-1].add_updater(lambda p: p.set_fill(ALERTE).move_to(o.px(A.X(m.get_value()), yp)))
         apres = ligne(nom_e, calc_e(v), ALERTE, ye + 58)
         reste = o.carte(o.texte(mots(lg, "ne bouge pas !", "does not move!"), 34), fond=OR, marge=14)
         reste.next_to(ci, mn.RIGHT, buff=o.lg_px(40))
         o.dans_zone(reste)
-        return o.Suite([[dots[-1].animate.set_fill(ALERTE)], [m.animate(rate_func=mn.smooth).set_value(float(v))],
-                        [mn.ReplacementTransform(le, apres)], [mn.FadeIn(reste, scale=1.3)], 0.5])
+        haut = mn.UP * o.lg_px(24)
+        return o.Suite([0.3, [m.animate(rate_func=mn.smooth).set_value(float(v))],
+                        [mn.Succession(mn.FadeOut(le, shift=haut), mn.FadeIn(apres, shift=haut))],
+                        0.4, [mn.FadeIn(reste, scale=1.3)], 0.8])
 
     return [e_points, e_etendue, e_iqr] + ([e_glisse] if "glisse" in d else [])
 
