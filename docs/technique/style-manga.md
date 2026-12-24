@@ -221,6 +221,7 @@ mieux qu'une image fixe (DEC-062), jamais pour décorer.
 | `nettoyer_table` | un tableau brut nettoyé sous les yeux de l'élève : ligne copiée barrée, valeur impossible corrigée, ligne incomplète grisée, avec le compte des lignes à droite | 5 | `colonnes`, `lignes`, `doublon` [rang de l'original, rang de la copie], `corriger` {`ligne`, `colonne`, `valeur`}, `manquante` (rang) |
 | `groupes_sur_droite` | deux groupes sur la même droite des moindres carrés : points moyens, écart brut, part liée à x (escalier a × écart des x), puis ce qui reste | 4 | `groupes` (2, [{`nom`, `x`, `y`}]), `titre_part`, `axe_x`, `axe_y`, `nom_x`, `nom_y` |
 | `grands_nombres` | `probabilite` (en %), `cout`, `n` (100, 1 000, 10 000 ou 100 000), `graine` (défaut 7) | 4 : axes (abscisse logarithmique) et ligne p c ; coût moyen par contrat observé quand on ajoute les contrats un à un ; entonnoir p c ± 2 sigma / racine de n ; carte des écarts-types de la moyenne |
+| `charge_totale` | `frequence` (moyenne de Poisson, 1 à 200), `exponentielle` (moyenne de la sévérité) ou `valeurs` et `probabilites`, `seuil`, `simulations` (défaut 4 000), `graine` (défaut 5) | 4 : histogramme de la charge totale sur des années simulées ; E[S] et écart-type ; courbe normale de même moyenne et variance ; aire au-delà du seuil et carte z, probabilité normale et fréquence simulée |
 
 Manim tourne dans son propre environnement (`LMEC_MANIM_PYTHON`, action `.github/actions/manim` sur GitHub
 Actions) ; sans LaTeX, les formules passent par le mathtext de matplotlib. Les images sont gardées dans
@@ -266,6 +267,7 @@ Banque actuelle (`assets/illustrations/manga/`, découpée par `python -m lmec.m
   - fonctions : `effets.ordre_ecriture` (ordre d'écriture de gauche à droite), `effets.ecriture`, `effets.baton_craie`, `effets.trace(..., ordre=, pinceau=)`.
 - Personnages vivants (amélioration 4) : si un dessin a ses variantes `<nom>--parle`, `<nom>--a`, `<nom>--cligne` (planche ChatGPT de JG, mêmes pose et cadrage, seuls bouche et yeux changent), le personnage cligne des yeux, et sa bouche bouge pendant les répliques quand `parle: true` (persos d'une page `scene`) ; John au tableau parle par défaut. Dessins disponibles (planches `sources/expressions-*.png` du 14/12, découpées par `decoupe.expressions()`) : `lina-buste`, `cubo-face` (bouche et clignement), `john-presente` (bouche seulement : la 4e image de sa planche était un clin d'œil, écarté). John au tableau = `john-presente`.
 Les formules, arbres et graphiques chiffrés restent dessinés par le moteur (chaque nombre vérifié), jamais par ChatGPT.
+- Signe × (DEC-120) : `\times` entre deux facteurs, jamais `\,` ; `--verifier` liste les produits implicites repérés (`controler_produits` dans `production/lmec/manga/production.py`).
 
 **Pixabay d'abord (DEC-063)** : Claude lance le workflow « Recherche Pixabay » (`pixabay.yml`, champ `recherches` : « nom | mots-clés en anglais | type » séparées par « ; », champ `branche` : une branche de travail). Les candidats, leur provenance et une planche numérotée arrivent sur cette branche. Claude choisit ; si rien ne convient, il demande l'image à JG avec un prompt ChatGPT complet.
 
