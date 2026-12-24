@@ -8,6 +8,7 @@ from fractions import Fraction
 from math import comb, isclose
 
 import pytest
+from itertools import combinations
 
 from tools import construire as c
 from tools import validation_contenus as v
@@ -167,6 +168,38 @@ def test_stat_01_s01_fiche_chiffres():
     expo = sum(mois.values()) / 12
     assert isclose(expo, 3.5) and round(3 / expo, 3) == 0.857 and isclose(3 / 5, 0.6)
 
+
+def test_stat_02_s01_positionnement():
+    with lab("statistique"):
+        q = c.charger_seance("stat-02/s01")["etapes"][0]["questions"]
+    assert q[0]["options"][q[0]["reponse"]] == f"{150 / 300:.0%}".replace("%", " %")
+    assert q[1]["options"][q[1]["reponse"]] == f"{(0.5 + 1 + 1.5) / 3:g}"
+    assert q[2]["options"][q[2]["reponse"]] == str(len(list(combinations("ABC", 2))))
+
+
+def test_stat_02_s01_fiche_chiffres():
+    """Les chiffres de la fiche S02, recalculés par énumération."""
+    from math import comb, factorial
+    moy = lambda v: sum(v) / len(v)
+    assert factorial(4) == 24 and comb(4, 2) == 6 and comb(10, 3) == 120 and comb(4, 3) == 4
+    # Section 5 and example 3: groups of 3 among the 4 clients.
+    trios = [moy(g) for g in combinations([0, 1, 2, 5], 3)]
+    assert isclose(moy(trios), 2) and isclose(max(trios) - min(trios), 5 / 3)
+    paires = [moy(g) for g in combinations([0, 1, 2, 5], 2)]
+    assert isclose(max(paires) - min(paires), 3) and moy([0, 1, 2]) == 1
+    # Example 2: e-mail file without the client with 3 claims.
+    v = [0, 0, 1, 1, 3]
+    assert comb(5, 2) == 10 and isclose(moy([moy(g) for g in combinations(v, 2)]), moy(v))
+    assert isclose(moy([moy(g) for g in combinations(v[:4], 2)]) - moy(v), -0.5)
+    # Exercises 3 and 4.
+    assert comb(6, 2) == 15 and comb(5, 3) == 10 == comb(5, 2)
+    w = [1, 2, 3, 6]
+    assert isclose(moy([moy(g) for g in combinations(w, 2)]), 3) and isclose(moy([moy(g) for g in combinations(w[:3], 2)]) - 3, -1)
+    # Exercise 5: online form and inverse response-rate weighting.
+    mec, cont = 400 / 2, 1600 / 10
+    assert mec + cont == 360 and round(mec / (mec + cont) * 100, 1) == 55.6 and round(mec / (mec + cont) * 100 - 20, 1) == 35.6
+    assert isclose(800 / 2 / (800 / 2 + 3200 / 10), mec / (mec + cont))
+    assert isclose(mec * 2 / (mec * 2 + cont * 10), 0.2)
 
 # --- Chiffres recalculés ---------------------------------------------------------------------------------------
 

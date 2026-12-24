@@ -1,7 +1,268 @@
 # English texts for session S02.01. Numbers, answers and tests live in contenus/statistique/stat-02/s01.yaml.
 titre: "Data sources, random samples and selection bias"
 
+fiche:
+  vue_ensemble:
+    question: "Where does a figure come from, and does a bigger sample always give a better estimate?"
+    pourquoi: "A correct computation on the wrong data gives a wrong answer with great confidence. Ten thousand answers to a form can be further off than a hundred clients drawn at random, and no formula fixes it afterwards. In insurance, a portfolio built on clients who are easy to reach, or on reported claims only, shifts the frequencies, and therefore the premiums. Judging the method before the size is the reflex that the SOA and CAS exams, and all actuarial work, take for granted."
+    objectifs:
+      - "Recognise the four sources of a figure (census, sample survey, administrative data, transaction data) and the weak point of each."
+      - "Define a simple random sample and count its possible samples with $\\binom{N}{n}$."
+      - "Recognise a convenience or self-selected sample and say which units it leaves out."
+      - "Compute the bias of a method by listing every sample it can give."
+      - "Explain, with figures, why size reduces the spread of the estimates but never the bias."
+    prerequis:
+      - "Session S01: population, statistical unit, sample, sampling fraction."
+      - "Mean of a few numbers, percentages."
+      - "No programming knowledge: the code exercise starts with a user guide."
+    carte:
+      - "Where does the figure come from? The four sources and their weak points."
+      - "How is the sample chosen? The simple random sample and the number of possible samples."
+      - "What does a handy sample leave out? Convenience, volunteers, incomplete sampling frame."
+      - "Is the method wrong on average? The bias, computed by listing."
+      - "And size? It tightens the estimates; it does not re-centre them."
+  cours_complet:
+    sections:
+      - titre: "1. The four sources of a figure"
+        contenu: "Definitions. A census observes every unit of the population ($n = N$). A sample survey only asks part of it, the sample. Administrative data are kept to run a service: policies, reported claims, registrations. Transaction data record acts: payments, ticket scans, purchases. In plain words: each source answers its own question. A census is complete but soon out of date; an administrative file only holds what was reported (a claim never reported is not there); a transaction counts acts, not people, because one client can pay ten times. Before comparing two figures, compare their sources and their definitions."
+      - titre: "2. The simple random sample"
+        contenu: "Definition. A simple random sample of size $n$ is drawn at random from the complete list of the population, so that every group of $n$ distinct units has the same chance of being chosen. That list is called the sampling frame. To know how many groups are possible, we use the factorial: $k! = 1 \\times 2 \\times \\dots \\times k$, with $0! = 1$; for example $4! = 1 \\times 2 \\times 3 \\times 4 = 24$. The number of groups of $n$ units out of $N$, ignoring order, is written $\\binom{N}{n}$ and read “$N$ choose $n$”. Where the formula comes from: the $N$ units can be lined up in $N!$ ways; the first $n$ form the group. Each group appears $n!$ times (order inside the group) multiplied by $(N-n)!$ times (order of the others), hence the division. In plain words: drawing at random gives each of these groups the same chance."
+        formules:
+          - explication: "With the 4 clients A, B, C, D and $n = 2$: $\\binom{4}{2} = \\frac{24}{2 \\times 2} = 6$ pairs (AB, AC, AD, BC, BD, CD). With 10 units and $n = 3$: $\\frac{10!}{3! \\times 7!} = \\frac{10 \\times 9 \\times 8}{6} = 120$ groups."
+      - titre: "3. Convenience and self-selected samples"
+        contenu: "Definitions. A convenience sample takes the units that are easy to reach: the first clients at the branch, the people at a bus stop. A self-selected sample lets the units choose themselves: online form, call for testimonials. An incomplete sampling frame leaves out part of the population: a directory without the clients who have no landline. In all three cases, some units have no chance, or a much smaller chance, of being observed. If those units differ from the others on what is measured, the estimate is shifted. In plain words: the question to ask is “who cannot get into my sample?”."
+      - titre: "4. The bias of a method"
+        contenu: "Definition. A sampling method combined with a computation (for example the sample mean) can produce $K$ possible samples, hence $K$ estimates $\\hat\\theta_1, \\dots, \\hat\\theta_K$. When these samples all have the same chance, its bias is the average of these estimates minus the true value $\\theta$. When the bias comes from the way units are chosen, it is called selection bias. A zero bias does not mean every estimate is right: it means the method is not wrong on average, neither upwards nor downwards. In plain words: the bias measures how far the method aims from the target."
+        formules:
+          - explication: "“By hand” step: the phone method never reaches D. Its 3 pairs give $0.5$, $1$ and $1.5$, with mean $3/3 = 1$; the true mean is $2$; bias $= 1 - 2 = -1$ claim. Drawing at random, with its 6 pairs, has a mean of $12/6 = 2$: zero bias."
+      - titre: "5. Size tightens, it does not re-centre"
+        contenu: "Property. Enlarging the sample of an unbiased method tightens its estimates around the true value. Enlarging the sample of a biased method tightens them too, but around the wrong value. Demonstration on the 4 clients (0, 1, 2 and 5 claims, true mean 2). Drawing 2 clients at random: the 6 means range from $0.5$ to $3.5$. Drawing 3 clients at random: the $\\binom{4}{3} = 4$ groups give ABC $3/3 = 1$, ABD $6/3 = 2$, ACD $7/3 \\approx 2.33$ and BCD $8/3 \\approx 2.67$; their mean is $(3 + 6 + 7 + 8)/12 = 24/12 = 2$, still unbiased, and the gap between the smallest and the largest estimate drops from 3 to about $1.67$. By phone, without D, a group of 3 can only be ABC: estimate 1, bias still $-1$. In plain words: chance scatters, bias shifts; size only deals with the scatter."
+        formules:
+          - explication: "Mean of the 4 estimates of size 3: add the 4 group sums, then divide by 3 (group size) and by 4 (number of groups)."
+  methodes:
+    methodes:
+      - titre: "Judging the source of a figure"
+        quand_utiliser: "Before comparing two figures or relying on a published figure."
+        etapes:
+          - "Name the source: census, survey, administrative file or transactions."
+          - "Say what one row counts: a person, a policy, an act."
+          - "Look for what the source does not see: unreported cases, non-respondents, repeated acts."
+          - "Check the date and the definition before any comparison."
+        controles:
+          - "Two figures being compared have the same unit and the same definition."
+        erreurs:
+          - "Counting payments while believing you count clients."
+          - "Taking reported claims for all claims."
+      - titre: "Computing the bias of a method by listing"
+        quand_utiliser: "When the population is small enough to list every possible sample, in an exercise or to check a reasoning."
+        etapes:
+          - "Compute the true value $\\theta$ on the whole population."
+          - "List all the units the method can reach."
+          - "List all groups of $n$ units among them; check their number with $\\binom{N}{n}$."
+          - "Compute the estimate of each group, then the average of the estimates."
+          - "Subtract: bias $=$ average estimate $- \\theta$."
+        controles:
+          - "The number of groups listed equals $\\binom{\\text{reachable units}}{n}$."
+          - "With a draw at random from the whole population, the bias of the mean is 0."
+        erreurs:
+          - "Counting AB and BA as two groups."
+          - "Mixing up the average estimate and the bias."
+      - titre: "Choosing between a big sample and a good sample"
+        quand_utiliser: "When hesitating between many voluntary answers and few units drawn at random."
+        etapes:
+          - "For each method, write who cannot get into the sample."
+          - "If those units differ on what is measured, the method is biased, whatever its size."
+          - "Between two unbiased methods, prefer the bigger one: its estimates are tighter."
+        controles:
+          - "Doubling the size of a biased method does not change its bias."
+        erreurs:
+          - "Believing that 10,000 answers are necessarily better than 100."
+  exemples_guides:
+    exemples:
+      - titre: "Example 1 · Recognising the source and its weak point"
+        enonce: "Actu-Basics Insurance, a fictitious company, has four figures: a) the number of policies in force on 1 January; b) the answers of 400 clients drawn at random to a questionnaire; c) the number of premium payments by mobile money in March; d) the population of the country at the last national census. Give the source of each and its weak point."
+        raisonnement:
+          - "a) Administrative file, kept to manage the policies. Weak point: it only holds what was recorded, for example not policies cancelled orally."
+          - "b) Sample survey: 400 clients out of the whole client base. Weak point: only respondents are observed."
+          - "c) Transaction data: one row per payment. Weak point: a client who pays every month counts several times."
+          - "d) Census: the whole population. Weak point: it dates from the year it was taken."
+        resultat: "a) administrative; b) survey; c) transaction; d) census."
+        interpretation: "Comparing March's number of payments with the number of policies in force makes no sense without knowing how many payments each client makes."
+        controles:
+          - "Each weak point says what the source does not see."
+      - titre: "Example 2 · An e-mail file that leaves out a client"
+        enonce: "Five clients had 0, 0, 1, 1 and 3 claims. We want their mean number of claims by asking 2 clients. Method A: draw at random from the 5. Method B: draw from the clients who have an e-mail address, which excludes the client with 3 claims. Compute the bias of each method."
+        raisonnement:
+          - "True mean: $(0 + 0 + 1 + 1 + 3)/5 = 5/5 = 1$ claim."
+          - "Method A: $\\binom{5}{2} = \\frac{120}{2 \\times 6} = 10$ pairs. Each client is in 4 pairs, so the sum of the 10 pair totals is $4 \\times 5 = 20$ and the mean of the 10 means is $20/(2 \\times 10) = 1$: zero bias."
+          - "Method B: 4 reachable clients (0, 0, 1, 1), $\\binom{4}{2} = 6$ pairs: one pair (0, 0) with mean 0, four pairs (0, 1) with mean $0.5$, one pair (1, 1) with mean 1."
+          - "Average estimate of B: $(0 + 4 \\times 0.5 + 1)/6 = 3/6 = 0.5$."
+          - "Bias of B: $0.5 - 1 = -0.5$ claim."
+        resultat: "Method A: bias 0; method B: bias $-0.5$ claim."
+        interpretation: "Method B halves the mean number of claims, because the client with the most claims has no e-mail address."
+        controles:
+          - "Method B can never give more than 1: all its estimates are too low or right."
+      - titre: "Example 3 · Going from 2 to 3 clients asked"
+        enonce: "Take the 4 clients of the “By hand” step (0, 1, 2 and 5 claims, true mean 2). Compute the possible estimates with a random draw of 3 clients, their mean and their range, then the bias of the phone method (D never answers) with 3 clients."
+        raisonnement:
+          - "Number of groups of 3 out of 4: $\\binom{4}{3} = \\frac{24}{6 \\times 1} = 4$."
+          - "ABC: $(0 + 1 + 2)/3 = 1$; ABD: $(0 + 1 + 5)/3 = 2$; ACD: $7/3 \\approx 2.33$; BCD: $8/3 \\approx 2.67$."
+          - "Mean: $(3 + 6 + 7 + 8)/12 = 2$: zero bias."
+          - "Range: $8/3 - 1 = 5/3 \\approx 1.67$, against $3.5 - 0.5 = 3$ with 2 clients."
+          - "By phone, without D, the only group of 3 is ABC: estimate 1, bias $1 - 2 = -1$."
+        resultat: "Random draw: bias 0, range down from 3 to about 1.67; phone: bias still $-1$."
+        interpretation: "One more client tightens the estimates of the random draw; it changes nothing to the bias of the phone method."
+        controles:
+          - "The phone bias is the same with 2 and with 3 clients."
+  exercices_corriges:
+    exercices:
+      - titre: "Exercise 1 · Which source?"
+        enonce: "Give the source of each figure: a) the number of claims reported to Actu-Basics Insurance, a fictitious company, in 2026; b) the number of checkout passages in a supermarket in one day; c) the share of households with a car, estimated on 3,000 households drawn at random; d) the number of inhabitants of each municipality, counted door to door across the whole country."
+        corrige:
+          - "a) Administrative data: they only hold the reported claims."
+          - "b) Transaction data: a client who goes through twice counts twice."
+          - "c) Sample survey: 3,000 households drawn at random."
+          - "d) Census: every unit is counted."
+        feedback: "If you hesitate between “administrative” and “transaction”, ask whether a row is a managed file or a recorded act."
+      - titre: "Exercise 2 · Which sample?"
+        enonce: "For each case, say whether it is a simple random sample, a convenience sample or a self-selected sample, and name the units left out: a) the first 100 clients who call customer service on Monday; b) 100 policy numbers drawn at random from the complete file; c) the clients who answer a poll published on the company's Facebook page."
+        corrige:
+          - "a) Convenience. Left out: clients who do not call, or not on Monday; those who call often have a problem."
+          - "b) Simple random: every group of 100 policies has the same chance. Nobody is left out if the file is complete."
+          - "c) Self-selected. Left out: clients who do not follow the page or do not feel like answering."
+        feedback: "The key phrase is “at random from the complete list”: without it, it is not a simple random sample."
+      - titre: "Exercise 3 · Counting the possible samples"
+        enonce: "How many different simple random samples can be drawn: a) 2 clients out of 6; b) 3 branches out of 5; c) 3 units out of 10? Show the factorials."
+        corrige:
+          - "a) $\\binom{6}{2} = \\frac{6!}{2! \\times 4!} = \\frac{720}{2 \\times 24} = 15$."
+          - "b) $\\binom{5}{3} = \\frac{5!}{3! \\times 2!} = \\frac{120}{6 \\times 2} = 10$."
+          - "c) $\\binom{10}{3} = \\frac{10 \\times 9 \\times 8}{3 \\times 2 \\times 1} = \\frac{720}{6} = 120$: simplify $10!$ by $7!$ before computing."
+        feedback: "Quick check: $\\binom{N}{n} = \\binom{N}{N-n}$. Choosing the 3 branches kept is the same as choosing the 2 left out: $\\binom{5}{3} = \\binom{5}{2} = 10$."
+      - titre: "Exercise 4 · Bias of an e-mail survey"
+        enonce: "Four agents had 1, 2, 3 and 6 claims to handle in a week. We ask 2 of them. Method A: draw at random from the 4. Method B: we only ask those who answer e-mails, and the agent with 6 claims never answers. Compute the bias of each method."
+        corrige:
+          - "True mean: $(1 + 2 + 3 + 6)/4 = 12/4 = 3$."
+          - "Method A, the 6 pairs: $1.5$; $2$; $3.5$; $2.5$; $4$; $4.5$. Mean: $18/6 = 3$. Bias: 0."
+          - "Method B, the 3 pairs without the agent with 6: $1.5$; $2$; $2.5$. Mean: $6/3 = 2$."
+          - "Bias of B: $2 - 3 = -1$ claim."
+        feedback: "A method that can never reach the extreme values on one side is almost always biased towards the other side."
+      - titre: "Exercise 5 · Exam style: the online form and its correction"
+        enonce: "Actu-Basics Insurance, a fictitious company, has 2,000 clients, 400 of them dissatisfied. It sends an online form to all. Half of the dissatisfied answer, but only one satisfied client in ten. a) How many answers does it receive, and what share of dissatisfied clients does it measure? b) What is the bias, in points? c) If it sent the same form to 4,000 clients with the same proportions, would the bias change? d) Knowing the response rates, how can the true share be recovered?"
+        corrige:
+          - "True share of dissatisfied clients: $400/2\\,000 = 20$%."
+          - "a) Answers from dissatisfied clients: $400/2 = 200$; satisfied: $1\\,600 \\times 1/10 = 160$; total $360$. Measured share: $200/360 \\approx 55.6$%."
+          - "b) Bias: $55.6 - 20 \\approx 35.6$ points."
+          - "c) No: with 4,000 clients, there would be 400 and 320 answers, and $400/720 \\approx 55.6$% again. More answers, same bias."
+          - "d) Give each answer a weight equal to the inverse of its response rate: 2 for a dissatisfied client, 10 for a satisfied one. Weighted dissatisfied: $200 \\times 2 = 400$; weighted satisfied: $160 \\times 10 = 1\\,600$; share $= 400/2\\,000 = 20$%."
+        feedback: "Weighting by the inverse of the response rate fixes the bias only if those rates are known. Without them, change the method, not the size."
+  applications_labs:
+    applications:
+      - titre: "Measuring the bias of a phone survey"
+        contexte: "Actu-Basics Insurance, a fictitious company, wants to know whether its phone survey, which never reaches client D, can be used to estimate the mean number of claims of its 4 clients."
+        objectif: "List every sample of each method, compute the average estimate and the bias, by hand, in Excel, then in Python."
+        entrees:
+          - "Claims in 3 years: A 0, B 1, C 2, D 5."
+          - "Sample size: 2 clients."
+        hypotheses:
+          - "Every reachable pair has the same chance of being drawn."
+          - "D never answers the phone."
+        procedure:
+          - "By hand: list the 6 pairs, then the 3 pairs without D, as in the “By hand” step."
+          - "In Excel, write the 6 pair means in B2:B7 and the 3 means without D in C2:C4, then =AVERAGE(B2:B7)-2 and =AVERAGE(C2:C4)-2."
+          - |
+            ```python
+            from itertools import combinations
+            claims = {"A": 0, "B": 1, "C": 2, "D": 5}
+            true_mean = sum(claims.values()) / 4
+            random_draw = [(claims[a] + claims[b]) / 2 for a, b in combinations("ABCD", 2)]
+            phone = [(claims[a] + claims[b]) / 2 for a, b in combinations("ABC", 2)]
+            print(sum(random_draw) / len(random_draw) - true_mean, sum(phone) / len(phone) - true_mean)  # 0.0 -1.0
+            ```
+        sorties:
+          - "Bias of the random draw: 0; bias of the phone method: −1 claim."
+        validation:
+          - "The three methods give the same values."
+          - "The number of pairs listed is $\\binom{4}{2} = 6$ and $\\binom{3}{2} = 3$."
+        limites:
+          - "Listing only works for small populations: with 1,000 clients and 50 asked, the number of groups is astronomical; the Probability path will give other tools."
+      - titre: "Writing the provenance sheet of a figure"
+        contexte: "Before publishing an indicator, a team documents where it comes from to avoid misleading comparisons."
+        objectif: "Produce, for one figure, a sheet giving its source, its unit, its date, its sampling frame and the units it does not see."
+        entrees:
+          - "The share of dissatisfied clients measured by the online form of exercise 5."
+        hypotheses:
+          - "The response rates are known."
+        procedure:
+          - "Write the source and what one row represents."
+          - "Write the target population and the population actually reached."
+          - "State the expected bias and the possible correction."
+        sorties:
+          - "A five-line sheet attached to the indicator."
+        validation:
+          - "A reader who does not know the study understands why the raw figure of 55.6% overstates the real share of 20%."
+        limites:
+          - "The sheet flags a bias; it does not replace a better collection method."
+  synthese_references:
+    memo:
+      - "Before reading a figure: which source, which unit, which date?"
+      - "Simple random sample: drawn at random from the complete list; $\\binom{N}{n} = \\frac{N!}{n! \\times (N-n)!}$ possible groups."
+      - "Convenience, volunteers, incomplete frame: ask who cannot get into the sample."
+      - "Bias $=$ average estimate of the method $-$ true value."
+      - "Chance scatters, bias shifts: size reduces the scatter, never the bias."
+    glossaire:
+      - {definition: "Observation of every unit of the population."}
+      - {definition: "Observation of only part of the population, the sample."}
+      - {definition: "Data kept to run a service, limited to what is reported."}
+      - {definition: "Data that record acts, not people."}
+      - {definition: "The list of units from which the sample is drawn."}
+      - {definition: "A sample in which every group of n units has the same chance of being chosen."}
+      - {definition: "A sample made of the units that are easy to reach."}
+      - {definition: "Bias caused by the way the observed units are chosen."}
+    maitrise:
+      - "I can name the source of a figure and say what it does not see."
+      - "I can count the possible samples with the factorial and $\\binom{N}{n}$."
+      - "I can recognise a convenience or self-selected sample and the units it leaves out."
+      - "I can compute the bias of a method by listing its samples."
+      - "I can explain why a bigger sample does not fix a bias."
+    references:
+      - {titre: "OpenIntro Statistics, chapter 1 (free textbook)", detail: "Sampling, convenience samples and bias, with solved exercises."}
+      - {titre: "S. L. Lohr, Sampling: Design and Analysis, chapters 1 and 2", detail: "The university reference on the simple random sample, the sampling frame and selection bias."}
+      - {titre: "W. G. Cochran, Sampling Techniques, 1977", detail: "The classic treatise on sampling, including inverse-probability weighting."}
+
 etapes:
+  - titre: "Placement test"
+    intro: "Three questions to check the basics this session needs. A mistake? Read the explanation: it is enough to carry on."
+    questions:
+      - q: "What is 150 divided by 300, as a percentage?"
+        options: ["5%", "50%", "15%"]
+        pourquoi:
+          rappel: >-
+            A percentage is a fraction of 100: divide, then multiply by 100.
+          exemple: >-
+            $0.5 \times 100 = 50$, so 50%.
+          piege: >-
+            5% comes from a misplaced decimal point: 150 is half of 300, not a twentieth.
+      - q: "What is the mean of 0.5, 1 and 1.5?"
+        options: ["1", "1.5", "3"]
+        pourquoi:
+          rappel: >-
+            The mean is the sum of the values divided by how many there are.
+          exemple: >-
+            There are 3 values, so the sum 3 is divided by 3.
+          piege: >-
+            3 is the sum, not the mean: the division is missing.
+      - q: "With three clients A, B and C, how many different pairs can be formed (AB and BA are the same pair)?"
+        options: ["3", "6", "9"]
+        pourquoi:
+          rappel: >-
+            A pair is a group of two distinct clients; order does not matter.
+          formule: |-
+            \text{AB},\ \text{AC},\ \text{BC}
+          exemple: >-
+            A goes with B or C, then B is left with C: 3 pairs in all.
+          piege: >-
+            6 counts AB and BA as two pairs; 9 even counts AA, BB and CC.
+
   - titre: "The session video"
     texte: >-
       The whole session in one Actu-Basics video: the four sources of a figure (census, survey, administrative file,
@@ -110,14 +371,111 @@ etapes:
 
   - titre: "Your turn to code"
     intro: >-
-      Write the body of the three functions, without AI. All the tests must pass. Hint: <code>combinations(values, n)</code>
-      gives every group of <code>n</code> distinct items of <code>values</code>.
+      You will have Python compute the biases of the “By hand” step. If you have never coded, open the user guide below
+      first: everything you need is there. Write without AI; the hints are there if you get stuck.
+    enonce:
+      - p: >-
+          Actu-Basics Insurance, a fictitious company, wants the mean number of claims of its 4 clients by asking
+          only 2 of them. Here are their claims over 3 years:
+      - donnees:
+          entetes: ['Client', 'A', 'B', 'C', 'D']
+          lignes: [['Claims in 3 years', '0', '1', '2', '5']]
+      - p: >-
+          In Python, these values are written as a list: <code>[0, 1, 2, 5]</code>. For the phone method, which never
+          reaches D, remove its value: <code>[0, 1, 2]</code>. The true mean is 2.
+      - p: >-
+          Python can already list every group: <code>combinations(values, n)</code> gives, one by one, all the groups of
+          <code>n</code> distinct items of the list <code>values</code>, without repeating AB and BA. The first line of the
+          file, <code>from itertools import combinations</code>, makes this tool available.
+    fonctions:
+      - role: "Computes a share: the number of units with the feature, divided by the sample size."
+        recoit: "<code>count</code>, the number of units concerned, and <code>n</code>, the number of units asked."
+        renvoie: "The number <code>count / n</code>, between 0 and 1."
+        exemple: "<code>proportion(150, 300)</code> returns <code>0.5</code>: 150 bus users out of 300 asked."
+      - role: "Computes the mean of every possible sample of <code>n</code> distinct units."
+        recoit: "<code>values</code>, the list of values of all the reachable units, and <code>n</code>, the sample size."
+        renvoie: "The list of means, one per group."
+        exemple: "<code>sample_means([0, 1, 2], 2)</code> returns <code>[0.5, 1.0, 1.5]</code>: the pairs AB, AC and BC."
+      - role: "Computes the bias of a method: the average of its estimates minus the true value."
+        recoit: "<code>estimates</code>, the list of possible estimates, and <code>true_value</code>, the true value."
+        renvoie: "A number: 0 if the method is not wrong on average, negative if it underestimates."
+        exemple: "<code>method_bias([0.5, 1.0, 1.5], 2)</code> returns <code>-1.0</code>."
+    exemple:
+      texte: >-
+        Two similar functions, fully solved, so you see the moves before making them yourself: the sum of each pair of a
+        list, and the largest number of a list.
+      python: |
+        from itertools import combinations
+
+        def pair_totals(values):
+            """Sum of each pair of distinct values."""
+            totals = []                          # empty list, to be filled
+            for group in combinations(values, 2):   # group is (0, 1), then (0, 2), then (1, 2)
+                totals.append(sum(group))        # add the sum of the group at the end of the list
+            return totals
+
+        def largest(values):
+            """Largest value of the list."""
+            best = values[0]                     # start from the first element
+            for v in values:
+                if v > best:
+                    best = v
+            return best
+
+        print(pair_totals([0, 1, 2]))   # [1, 2, 3]
+        print(largest([0, 1, 2, 5]))    # 5
+      explication:
+        - "<code>totals = []</code> creates an empty list; <code>totals.append(x)</code> adds <code>x</code> at the end of the list."
+        - "<code>combinations([0, 1, 2], 2)</code> gives the groups <code>(0, 1)</code>, <code>(0, 2)</code> and <code>(1, 2)</code>: the <code>for</code> loop receives them one by one in <code>group</code>."
+        - "<code>sum(group)</code> adds the items of a group: $0 + 1 = 1$, $0 + 2 = 2$, $1 + 2 = 3$. The function returns <code>[1, 2, 3]</code>."
+        - "In <code>largest</code>, <code>values[0]</code> is the first element of the list (Python counts from 0). The loop replaces <code>best</code> each time it finds a bigger one: 0, then 1, 2 and finally 5."
+    depart: |
+      from itertools import combinations
+
+      def proportion(count, n):
+          """Share of the n units asked that have the feature: count / n."""
+          raise NotImplementedError   # delete this line and write your computation
+
+      def sample_means(values, n):
+          """Mean of every possible sample of n distinct units."""
+          raise NotImplementedError   # delete this line and write your computation
+
+      def method_bias(estimates, true_value):
+          """Bias of a method: the average of its estimates minus the true value."""
+          raise NotImplementedError   # delete this line and write your computation
     tests:
       - {nom: '150 bus users out of 300 asked give 50%'}
       - {nom: 'The 6 pairs of clients A, B, C, D have the right means'}
       - {nom: 'Drawing at random has zero bias'}
       - {nom: 'Leaving out client D gives a bias of −1'}
       - {nom: 'There are 120 groups of 3 among 10 units'}
+    indices:
+      - "<code>proportion</code> fits on one line: replace <code>raise NotImplementedError</code> with <code>return count / n</code>. Keep the 4 spaces at the start of the line."
+      - "<code>sample_means</code> follows the model of <code>pair_totals</code>, with two changes: <code>combinations(values, n)</code> instead of <code>combinations(values, 2)</code>, and the mean <code>sum(group) / n</code> instead of the sum."
+      - "<code>method_bias</code>: the average of the estimates is <code>sum(estimates) / len(estimates)</code>; all that is left is to subtract <code>true_value</code>."
+      - "If the test with 120 groups fails, check that you use <code>n</code>, and not the number 2, in <code>combinations</code>."
+    solution:
+      python: |
+        from itertools import combinations
+
+        def proportion(count, n):
+            """Share of the n units asked that have the feature: count / n."""
+            return count / n
+
+        def sample_means(values, n):
+            """Mean of every possible sample of n distinct units."""
+            means = []
+            for group in combinations(values, n):
+                means.append(sum(group) / n)
+            return means
+
+        def method_bias(estimates, true_value):
+            """Bias of a method: the average of its estimates minus the true value."""
+            return sum(estimates) / len(estimates) - true_value
+      explication:
+        - "<code>proportion</code> translates the definition of a share: $150 / 300 = 0.5$."
+        - "<code>sample_means([0, 1, 2, 5], 2)</code> goes through the $\\binom{4}{2} = 6$ pairs and returns their means $0.5$; $1$; $2.5$; $1.5$; $3$; $3.5$. With <code>list(range(10))</code>, the numbers 0 to 9, and $n = 3$, it returns $\\binom{10}{3} = 120$ of them."
+        - "<code>method_bias</code> applies bias $=$ average estimate $-$ true value: $12/6 - 2 = 0$ for the random draw, $3/3 - 2 = -1$ for the phone method."
 
   - titre: "Vocabulary"
     intro: "Tap a card: the French term and a job-interview sentence."
