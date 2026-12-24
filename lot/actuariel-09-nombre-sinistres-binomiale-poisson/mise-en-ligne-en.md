@@ -1,12 +1,12 @@
 # YouTube upload sheet: Actuarial path video 9, "Number of claims: binomial and Poisson distributions, mean and variance"
 
-Prepared on 24/12/2026 from the 24/12 render (manga, Chatterbox voice). DEC-067 template. Status: draft, **not validated by JG**. Claude publishes nothing: you upload and publish, on the date of the global calendar (DEC-081), set by the Diffusion thread.
+Prepared on 24/12/2026 (new DEC-120 version: chalk proofs, × sign) from the 24/12 render (manga, Chatterbox voice). DEC-067 template. Status: draft, **not validated by JG**. Claude publishes nothing: you upload and publish, on the date of the global calendar (DEC-081), set by the Diffusion thread.
 
 Common settings: altered or synthetic content "Yes" (synthetic voice), not made for kids, category Education, language English, playlist "Actuarial path".
 
 ## Files
 
-- Video: `video-en.mp4` (split in the repository: `cat video-en.mp4.part* > video-en.mp4`) (18:36)
+- Video: `video-en.mp4` (split in the repository: `cat video-en.mp4.part* > video-en.mp4`) (22:50)
 - Thumbnail: `miniature-en.jpg`
 - Subtitles: `sous-titres-en.srt`, uploaded with timing
 - Free summary sheet: `fiche-resume-en.pdf`
@@ -36,30 +36,33 @@ Your question: a policy has one claim a year on average, following a Poisson dis
 Chapters:
 0:00 How many claims next year?
 0:45 The exam question
-1:15 What you will learn
+1:16 What you will learn
 1:40 Chapter 1: discrete distribution, mean and variance
 2:00 Definition: mass function, expected value, variance
 2:49 Example 1.1: distribution of a policy's number of claims
-3:39 Example 1.2: variance, standard deviation and cost
-4:36 Common mistake
-5:00 Exercise 1.1: fundamental · your turn
-5:57 Chapter 2: the binomial distribution
-6:24 Definition: binomial distribution
-7:30 Example 2.1: 10 independent policies at 10%
-8:29 Common mistake
-8:53 Exercise 2.1 · intermediate
-9:38 Chapter 3: the Poisson distribution
-10:01 Definition: Poisson distribution
-10:45 Example 3.1: at least two claims, lambda = 0.3
-11:48 Common mistake
-12:07 Exercise 3.1 · direct application
-12:46 Chapter 4: binomial or Poisson?
-13:09 Example 4.1: 20 policies at 5% versus Poisson with mean 1
-14:24 Common mistake
-14:54 Assumptions and overdispersion
-15:36 Exercise 4.1 · exam style
-16:54 Summary
-17:43 Key takeaway, question and what's next
+3:40 Example 1.2: variance, standard deviation and cost
+4:45 Common mistake
+5:11 Exercise 1.1: fundamental · your turn
+6:08 Chapter 2: the binomial distribution
+6:36 Definition: binomial distribution
+7:40 Proof: sum of independent variables
+9:23 Proof: mean and variance of the binomial
+10:17 Example 2.1: 10 independent policies at 10%
+11:15 Common mistake
+11:39 Exercise 2.1 · intermediate
+12:24 Chapter 3: the Poisson distribution
+12:47 Definition: Poisson distribution
+13:33 Proof: mean and variance of the Poisson distribution
+14:56 Example 3.1: at least two claims, lambda = 0.3
+16:00 Common mistake
+16:20 Exercise 3.1 · direct application
+16:58 Chapter 4: binomial or Poisson?
+17:20 Example 4.1: 20 policies at 5% versus Poisson with mean 1
+18:34 Common mistake
+19:04 Assumptions and overdispersion
+19:46 Exercise 4.1 · exam style
+21:06 Summary
+21:57 Key takeaway, question and what's next
 
 Free summary sheet (PDF): [link to add]
 Previous video: Conditional probability and Bayes' theorem
