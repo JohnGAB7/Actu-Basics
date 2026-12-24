@@ -1,0 +1,605 @@
+# Parcours probabilités, vidéo 10 (DEC-082, DEC-084) : « Loi normale, loi uniforme, log-normale et Pareto ».
+# Écrite le 24/12/2026 par le fil « Produire la suite du Parcours probabilités », réservée sur l'issue #88. Validée
+# d'office une fois bien produite (DEC-101).
+# Compétences : S5.09 (loi normale : densité, paramètres, centrer-réduire, table de la loi normale centrée réduite,
+# symétrie, règle 68-95-99,7, quantiles) et S5.14 (autres lois continues : uniforme, log-normale, Pareto ; queues
+# lourdes des montants de sinistres).
+# Prérequis : vidéo 9 (densité, probabilité = aire, espérance et variance par intégrales, loi exponentielle) ;
+# vidéos 6 et 7 (linéarité de l'espérance, V(aX + b) = a² V(X)) ; logarithme et exponentielle (Outils de calcul).
+# Format étudiant : 3 chapitres, définitions formelles puis explication simple, démonstrations, exemples résolus,
+# erreurs fréquentes, exercices gradués jusqu'au type examen P, synthèse = accroche (DEC-067), résumé, question au
+# public, appel à l'action au tutoiement, salutations et « À suivre » (DEC-057).
+# Valeurs de Phi (loi normale centrée réduite) données à l'écran à chaque calcul, à 4 décimales.
+# Montants fictifs. Actu-Basics Assurance / Insurance : entreprise fictive, annoncée comme telle.
+# Images : toutes déjà dans la banque (DEC-055) : plan animé bureau-agence-matin ; décors arret-bus,
+# salle-de-classe, bureau-assurance, bibliotheque ; objets chronometre, toise, dossiers-sinistres. Sons : bureau,
+# rue-matin, salle-de-classe.
+# Animation vectorielle : densite_aire (étendue aux lois normale, log-normale et Pareto).
+id: 2026-12-manga-proba-10-normale-uniforme-lognormale-pareto
+type_fiche: manga
+langues: [fr, en]
+competence:
+  fr: "Calculer des probabilités, des quantiles et des espérances avec les lois uniforme, normale (centrer-réduire, table, règle 68-95-99,7), log-normale et de Pareto"
+  en: "Compute probabilities, percentiles and means with the uniform, normal (standardizing, table, 68-95-99.7 rule), lognormal and Pareto distributions"
+validation:
+  statut: brouillon
+
+editions:
+  fr:
+    titre: "Loi normale, uniforme, log-normale et Pareto | Parcours probabilités 10"
+    miniature: "SINISTRE > 2 000 € ?"
+    description: >-
+      Dixième épisode du Parcours probabilités, du niveau bac jusqu'aux examens d'actuariat. Chez Actu-Basics
+      Assurance, le logarithme du montant d'un sinistre suit une loi normale : quelle chance qu'un sinistre dépasse
+      2 000 euros, et quel est le montant moyen ? Tu découvres la loi uniforme, puis la célèbre loi normale : densité
+      en cloche, centrer-réduire, lecture de la table, règle 68-95-99,7 et quantiles. Enfin les lois des gros
+      montants, la log-normale et la loi de Pareto, avec leurs queues lourdes. Actu-Basics Assurance est une
+      entreprise fictive. Définitions formelles, aires animées, démonstrations, erreurs fréquentes et exercices
+      corrigés jusqu'au type examen P. J'ai construit ce cours pour qu'un élève de terminale puisse aller, marche
+      après marche, jusqu'à l'examen P des actuaires.
+    hashtags: ["#probabilites", "#loinormale", "#lognormale", "#bac", "#actuariat"]
+  en:
+    titre: "Normal, uniform, lognormal and Pareto distributions | Probability path 10"
+    miniature: "CLAIM > 2,000?"
+    description: >-
+      Tenth episode of the Probability path, from high school to actuarial exams. At Actu-Basics Insurance, the
+      logarithm of a claim amount follows a normal distribution: what is the chance that a claim exceeds 2,000, and
+      what is the average claim? You discover the uniform distribution, then the famous normal distribution: the bell
+      curve, standardizing, reading the table, the 68-95-99.7 rule and percentiles. Finally the distributions of
+      large amounts, the lognormal and the Pareto, with their heavy tails. Actu-Basics Insurance is a fictional
+      company. Formal definitions, animated areas, proofs, common mistakes and solved exercises up to Exam P level. I
+      built this course so that a high school student can climb, step by step, all the way to the actuarial Exam P.
+    hashtags: ["#probability", "#normaldistribution", "#lognormal", "#SOAExamP", "#actuarial"]
+
+pages:
+  # ------------------------------------------------------------------ ouverture
+  - type: scene
+    decor_video: bureau-agence-matin
+    ambiance: bureau
+    bruitages: [{nom: jingle, a: [-1, 0.0], volume: 2.5}]
+    pause_debut: 3.0
+    opacite_decor: 0.65
+    profondeur: 30
+    objets: [{nom: dossiers-sinistres, x: 980, y: 640, hauteur: 230, anim: trace, a: [1, 0.2]}]
+    persos: [{nom: marvette-presente, x: 330, hauteur: 560}, {nom: john-reflechi, x: 1600, hauteur: 560, a: [1, 0.0]}]
+    bulles:
+      - {texte: {fr: "Et les très gros sinistres ?", en: "What about the huge claims?"}, x: 1280, y: 230, largeur: 420, a: [2, 0.2], queue: [0.8, 1.2]}
+    cartouche: {texte: {fr: "ln(montant d'un sinistre) suit N(7 ; 1²). P(sinistre supérieur à 2 000 €) ? Montant moyen ?", en: "ln(claim amount) follows N(7, 1²). P(claim over 2,000)? Average claim?"}, a: [3, 0.3]}
+    voix:
+      fr: ["Bonjour et bienvenue dans le Parcours probabilités d'Actu-Basics ! Voici la dixième vidéo du parcours, sur la loi normale, la loi uniforme, la loi log-normale et la loi de Pareto.",
+           "Chez Actu-Basics Assurance, une entreprise fictive, Marvette range les dossiers de sinistres. La plupart sont petits, mais quelques-uns sont énormes. John se demande quelle loi peut décrire de tels montants.",
+           "Les sinistres moyens ne font pas peur. Ce sont les très gros sinistres qui coûtent cher à l'assureur, et il faut savoir mesurer leur probabilité.",
+           "À la fin de cette vidéo, tu sauras résoudre cette question d'examen. Le logarithme du montant d'un sinistre suit une loi normale de moyenne sept et d'écart-type un. Quelle est la probabilité qu'un sinistre dépasse deux mille euros ? Et quel est le montant moyen d'un sinistre ?"]
+      en: ["Hello and welcome to the Actu-Basics Probability path! This is the tenth video of the path, about the normal, uniform, lognormal and Pareto distributions.",
+           "At Actu-Basics Insurance, a fictional company, Marvette is filing claim folders. Most claims are small, but a few are huge. John wonders which distribution can describe such amounts.",
+           "Average claims are not frightening. It is the very large claims that cost the insurer a lot, and we must be able to measure their probability.",
+           "By the end of this video, you will solve this exam question. The logarithm of a claim amount follows a normal distribution with mean seven and standard deviation one. What is the probability that a claim exceeds two thousand? And what is the average claim amount?"]
+
+  - type: scene
+    decor: bibliotheque
+    opacite_decor: 0.35
+    persos: [{nom: cubo-face, x: 960, hauteur: 520}]
+    bulles: [{texte: {fr: "Prérequis : vidéo 9 et les logarithmes !", en: "Prerequisite: video 9 and logarithms!"}, x: 960, y: 230, largeur: 700, a: [0, 0.2]}]
+    voix:
+      fr: ["Pour suivre cet épisode, tu as besoin de la vidéo neuf, la densité et la loi exponentielle, et des vidéos six et sept, avec l'espérance et la variance de a X plus b. Il te faut aussi le logarithme népérien et l'exponentielle. Nous les rappellerons à chaque calcul."]
+      en: ["To follow this episode, you need video nine, densities and the exponential distribution, and videos six and seven, with the mean and the variance of a X plus b. You also need the natural logarithm and the exponential function. We will recall them at each calculation."]
+
+  - type: scene
+    titre: {fr: "AU PROGRAMME", en: "WHAT YOU WILL LEARN"}
+    x_liste: 880
+    liste:
+      - {texte: {fr: "La loi uniforme", en: "The uniform distribution"}, a: [1, 0.0]}
+      - {texte: {fr: "La loi normale", en: "The normal distribution"}, a: [2, 0.0]}
+      - {texte: {fr: "Log-normale et Pareto", en: "Lognormal and Pareto"}, a: [3, 0.0]}
+    persos: [{nom: cubo-tableau, x: 370, hauteur: 340}]
+    voix:
+      fr: ["Voici les trois chapitres de cet épisode.",
+           "Un, la loi uniforme, la plus simple des lois continues, où toutes les valeurs d'un intervalle se valent.",
+           "Deux, la loi normale, la célèbre courbe en cloche, avec sa table et ses quantiles.",
+           "Trois, les lois des gros montants, la log-normale et la loi de Pareto, très utilisées en assurance."]
+      en: ["Here are the three chapters of this episode.",
+           "One, the uniform distribution, the simplest continuous distribution, where all values of an interval are equally likely.",
+           "Two, the normal distribution, the famous bell curve, with its table and its percentiles.",
+           "Three, the distributions of large amounts, the lognormal and the Pareto, widely used in insurance."]
+
+  # ------------------------------------------------------------------ chapitre 1 · loi uniforme
+  - type: scene
+    titre: {fr: "CHAPITRE 1", en: "CHAPTER 1"}
+    sous_titre: {fr: "la loi uniforme", en: "the uniform distribution"}
+    decor: arret-bus
+    decor_trace: true
+    ambiance: rue-matin
+    profondeur: 24
+    objets: [{nom: chronometre, x: 1000, y: 650, hauteur: 200, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: lina-reflechie, x: 330, hauteur: 540}, {nom: andrea-montre, x: 1600, hauteur: 560, a: [1, 0.0]}]
+    bulles: [{texte: {fr: "Un bus toutes les 15 minutes, pile", en: "A bus every 15 minutes, exactly"}, x: 1280, y: 240, largeur: 440, a: [1, 0.2]}]
+    voix:
+      fr: ["Chapitre un. À la fin de ce chapitre, tu sauras utiliser la loi uniforme. À l'arrêt de bus, les bus passent exactement toutes les quinze minutes, à heures fixes.",
+           "Lina arrive à l'arrêt sans regarder l'horaire, à un instant pris au hasard. Son attente peut valoir n'importe quelle durée entre zéro et quinze minutes, et aucune n'est plus probable qu'une autre. C'est la loi uniforme."]
+      en: ["Chapter one. By the end of this chapter, you will be able to use the uniform distribution. At the bus stop, buses come exactly every fifteen minutes, on a fixed timetable.",
+           "Lina arrives at the stop without checking the timetable, at a random moment. Her wait can be any length between zero and fifteen minutes, and none is more likely than another. This is the uniform distribution."]
+
+  - type: definition
+    style: tableau
+    perso_parle: false
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "loi uniforme sur [a ; b]", en: "uniform distribution on [a, b]"}
+    hypotheses:
+      fr: "Soient a et b deux réels avec a inférieur à b. X suit la loi uniforme sur [a ; b] si sa densité est constante\nsur [a ; b] et nulle ailleurs. L'aire totale vaut 1, donc la constante vaut 1 / (b - a). Pour c et d dans [a ; b] :"
+      en: "Let a and b be real numbers with a less than b. X follows the uniform distribution on [a, b] if its density is constant\non [a, b] and zero elsewhere. The total area is 1, so the constant is 1 / (b - a). For c and d in [a, b]:"
+    formule: 'f(x)=\dfrac{1}{b-a}\qquad P(c\leq X\leq d)=\dfrac{d-c}{b-a}'
+    lecture: {fr: "Probabilité = longueur favorable / longueur totale", en: "Probability = favourable length / total length"}
+    voix:
+      fr: ["Définition. Soient a et b deux réels, avec a inférieur à b. X suit la loi uniforme sur l'intervalle a b si sa densité est constante sur cet intervalle et nulle ailleurs. Comme l'aire totale vaut un, et que c'est un rectangle de largeur b moins a, la hauteur vaut un sur b moins a.",
+           "En clair, l'aire entre c et d est un rectangle de largeur d moins c. La probabilité est donc la longueur favorable divisée par la longueur totale. C'est l'équiprobabilité de la vidéo un, transposée aux intervalles."]
+      en: ["Definition. Let a and b be real numbers, with a less than b. X follows the uniform distribution on the interval from a to b if its density is constant on this interval and zero elsewhere. Since the total area is one, and it is a rectangle of width b minus a, the height is one over b minus a.",
+           "Put simply, the area between c and d is a rectangle of width d minus c. The probability is therefore the favourable length divided by the total length. It is the equally likely outcomes of video one, carried over to intervals."]
+
+  - type: vecto
+    titre: {fr: "EXEMPLE 1.1", en: "EXAMPLE 1.1"}
+    sous_titre: {fr: "attendre le bus", en: "waiting for the bus"}
+    animation: densite_aire
+    donnees:
+      loi: uniforme
+      a: 0
+      b: 15
+      intervalle: [10, 15]
+    etapes: [[0, 0.3], [1, 0.2], [2, 0.3], [3, 0.2]]
+    perso: lina-joie
+    bulle: {fr: "Une chance sur trois !", en: "One chance in three!"}
+    a_bulle: [2, 0.9]
+    voix:
+      fr: ["Exemple résolu. L'attente X de Lina, en minutes, suit la loi uniforme sur l'intervalle de zéro à quinze. Sa densité vaut un quinzième, une ligne horizontale.",
+           "Vérifions. L'aire sous la courbe est un rectangle de largeur quinze et de hauteur un quinzième, soit quinze fois un quinzième, un.",
+           "Quelle est la probabilité d'attendre plus de dix minutes ? C'est l'aire dorée, un rectangle de largeur quinze moins dix, cinq, et de hauteur un quinzième. Cinq quinzièmes, soit un tiers, environ zéro virgule trois cent trente-trois.",
+           "L'espérance est au milieu de l'intervalle, par symétrie, zéro plus quinze divisé par deux, sept virgule cinq minutes."]
+      en: ["Worked example. Lina's wait X, in minutes, follows the uniform distribution on the interval from zero to fifteen. Its density equals one fifteenth, a horizontal line.",
+           "Let us check. The area under the curve is a rectangle of width fifteen and height one fifteenth, that is fifteen times one fifteenth, one.",
+           "What is the probability of waiting more than ten minutes? It is the golden area, a rectangle of width fifteen minus ten, five, and height one fifteenth. Five fifteenths, that is one third, about zero point three three three.",
+           "The mean is in the middle of the interval, by symmetry, zero plus fifteen divided by two, seven point five minutes."]
+
+  - type: calcul
+    titre: {fr: "DÉMONSTRATION", en: "PROOF"}
+    sous_titre: {fr: "espérance et variance de la loi uniforme", en: "mean and variance of the uniform distribution"}
+    taille: 50
+    lignes:
+      - {tex: 'E(X)=\int_a^b \dfrac{x}{b-a}\,dx=\dfrac{b^2-a^2}{2(b-a)}=\dfrac{a+b}{2}', a: [0, 0.5]}
+      - {tex: 'E(X^2)=\int_a^b \dfrac{x^2}{b-a}\,dx=\dfrac{b^3-a^3}{3(b-a)}=\dfrac{a^2+ab+b^2}{3}', a: [1, 0.4]}
+      - {tex: 'V(X)=\dfrac{a^2+ab+b^2}{3}-\dfrac{(a+b)^2}{4}=\dfrac{a^2-2ab+b^2}{12}', a: [2, 0.4]}
+    resultat: {tex: {fr: 'V(X)=\dfrac{(b-a)^2}{12}\qquad [0\,;15]\ :\ V=\dfrac{225}{12}=18{,}75', en: 'V(X)=\dfrac{(b-a)^2}{12}\qquad [0,15]:\ V=\dfrac{225}{12}=18.75'}, a: [3, 0.2]}
+    voix:
+      fr: ["Démonstration. L'espérance est l'intégrale de x sur b moins a, entre a et b. Une primitive de x est x au carré sur deux, ce qui donne b au carré moins a au carré, sur deux fois b moins a. Comme b au carré moins a au carré égale b moins a fois b plus a, on simplifie, et l'espérance vaut a plus b sur deux, le milieu.",
+           "Pour l'espérance de X au carré, une primitive de x au carré est x au cube sur trois. On obtient b au cube moins a au cube sur trois fois b moins a. Et b au cube moins a au cube égale b moins a, fois a au carré plus a b plus b au carré. Il reste a au carré plus a b plus b au carré, sur trois.",
+           "La variance vaut ce résultat moins le carré de l'espérance. On réduit au même dénominateur douze. Quatre fois a au carré plus a b plus b au carré, moins trois fois a plus b au carré, donne a au carré moins deux a b plus b au carré.",
+           "C'est b moins a au carré. La variance de la loi uniforme vaut b moins a au carré sur douze. Pour l'attente de Lina, quinze au carré sur douze, soit deux cent vingt-cinq sur douze, dix-huit virgule soixante-quinze."]
+      en: ["Proof. The mean is the integral of x over b minus a, between a and b. An antiderivative of x is x squared over two, which gives b squared minus a squared, over two times b minus a. Since b squared minus a squared equals b minus a times b plus a, we simplify, and the mean is a plus b over two, the midpoint.",
+           "For the mean of X squared, an antiderivative of x squared is x cubed over three. We get b cubed minus a cubed over three times b minus a. And b cubed minus a cubed equals b minus a, times a squared plus a b plus b squared. What remains is a squared plus a b plus b squared, over three.",
+           "The variance is this result minus the square of the mean. We use the common denominator twelve. Four times a squared plus a b plus b squared, minus three times a plus b squared, gives a squared minus two a b plus b squared.",
+           "That is b minus a squared. The variance of the uniform distribution is b minus a squared over twelve. For Lina's wait, fifteen squared over twelve, that is two hundred and twenty-five over twelve, eighteen point seven five."]
+
+  - type: exercice
+    sous_titre: {fr: "exercice 1.1 · application", en: "exercise 1.1 · direct application"}
+    pause: 8
+    enonce:
+      fr: "X suit la loi uniforme sur [2 ; 6].\n(a) P(X supérieur à 5) ? (b) P(X = 4) ? (c) E(X) et V(X) ?"
+      en: "X follows the uniform distribution on [2, 6].\n(a) P(X greater than 5)? (b) P(X = 4)? (c) E(X) and V(X)?"
+    taille: 54
+    lignes:
+      - {tex: {fr: '(a)\ \dfrac{6-5}{6-2}=\dfrac{1}{4}=0{,}25\qquad (b)\ P(X=4)=0', en: '(a)\ \dfrac{6-5}{6-2}=\dfrac{1}{4}=0.25\qquad (b)\ P(X=4)=0'}, a: [1, 0.5]}
+    resultat: {tex: {fr: '(c)\ E(X)=\dfrac{2+6}{2}=4\qquad V(X)=\dfrac{(6-2)^2}{12}=\dfrac{4}{3}\approx 1{,}333', en: '(c)\ E(X)=\dfrac{2+6}{2}=4\qquad V(X)=\dfrac{(6-2)^2}{12}=\dfrac{4}{3}\approx 1.333'}}
+    voix:
+      fr: ["À toi ! X suit la loi uniforme sur l'intervalle de deux à six. Calcule la probabilité que X dépasse cinq, la probabilité que X vaille exactement quatre, puis l'espérance et la variance. Mets la vidéo sur pause.",
+           "Pour la question a, la longueur favorable vaut six moins cinq, un, et la longueur totale six moins deux, quatre. La probabilité vaut un quart. Pour la question b, une valeur exacte a une probabilité nulle, comme dans la vidéo neuf.",
+           "Pour la question c, l'espérance est le milieu, deux plus six sur deux, quatre. La variance vaut quatre au carré sur douze, seize douzièmes, quatre tiers, environ un virgule trois cent trente-trois."]
+      en: ["Your turn! X follows the uniform distribution on the interval from two to six. Compute the probability that X exceeds five, the probability that X equals exactly four, then the mean and the variance. Pause the video.",
+           "For question a, the favourable length is six minus five, one, and the total length six minus two, four. The probability is one quarter. For question b, an exact value has probability zero, as in video nine.",
+           "For question c, the mean is the midpoint, two plus six over two, four. The variance is four squared over twelve, sixteen twelfths, four thirds, about one point three three three."]
+
+  # ------------------------------------------------------------------ chapitre 2 · loi normale
+  - type: scene
+    titre: {fr: "CHAPITRE 2", en: "CHAPTER 2"}
+    sous_titre: {fr: "la loi normale", en: "the normal distribution"}
+    decor: salle-de-classe
+    decor_trace: true
+    ambiance: salle-de-classe
+    profondeur: 24
+    objets: [{nom: toise, x: 1000, y: 620, hauteur: 300, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: john-prof-presente, x: 330, hauteur: 560}, {nom: marvette-surprise, x: 1600, hauteur: 560, a: [1, 0.0]}]
+    bulles: [{texte: {fr: "Beaucoup autour de 170 cm…", en: "Lots around 170 cm…"}, x: 1280, y: 240, largeur: 440, a: [1, 0.2]}]
+    voix:
+      fr: ["Chapitre deux. À la fin de ce chapitre, tu sauras calculer une probabilité et un quantile avec la loi normale. En classe, John mesure les élèves à la toise. Les tailles se regroupent autour d'une valeur centrale, cent soixante-dix centimètres.",
+           "Marvette remarque que les tailles très petites et très grandes sont rares, et à peu près aussi rares d'un côté que de l'autre. La courbe qui décrit ces tailles a une forme de cloche. C'est la loi normale, la plus utilisée de toutes les lois continues."]
+      en: ["Chapter two. By the end of this chapter, you will be able to compute a probability and a percentile with the normal distribution. In class, John measures the students with a height gauge. The heights cluster around a central value, one hundred and seventy centimetres.",
+           "Marvette notices that very short and very tall heights are rare, and about as rare on one side as on the other. The curve that describes these heights is bell-shaped. It is the normal distribution, the most widely used of all continuous distributions."]
+
+  - type: definition
+    style: tableau
+    perso_parle: false
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "loi normale de paramètres mu et sigma²", en: "normal distribution with parameters mu and sigma²"}
+    hypotheses:
+      fr: "Soient mu un réel et sigma un réel strictement positif. X suit la loi normale N(mu ; sigma²) si sa densité est\nla courbe en cloche ci-dessous, symétrique autour de mu. On admet que E(X) = mu et V(X) = sigma²."
+      en: "Let mu be a real number and sigma a real number greater than 0. X follows the normal distribution N(mu, sigma²) if its\ndensity is the bell curve below, symmetric about mu. We accept that E(X) = mu and V(X) = sigma²."
+    formule: 'f(x)=\dfrac{1}{\sigma\sqrt{2\pi}}\,e^{-\frac{(x-\mu)^2}{2\sigma^2}}\qquad E(X)=\mu,\quad V(X)=\sigma^2'
+    lecture: {fr: "Une cloche centrée en mu, de largeur sigma", en: "A bell centred at mu, with width sigma"}
+    voix:
+      fr: ["Définition. Soient mu un réel et sigma un réel strictement positif. X suit la loi normale de paramètres mu et sigma au carré si sa densité vaut un sur sigma racine de deux pi, fois e puissance moins x moins mu au carré sur deux sigma au carré. Son espérance vaut mu et sa variance sigma au carré, résultat que nous admettons.",
+           "En clair, c'est une cloche symétrique, centrée en mu, la moyenne. Sigma, l'écart-type, règle sa largeur. Plus sigma est grand, plus la cloche est large et basse. Attention, on note la loi avec la variance sigma au carré, pas avec l'écart-type."]
+      en: ["Definition. Let mu be a real number and sigma a positive real number. X follows the normal distribution with parameters mu and sigma squared if its density equals one over sigma root two pi, times e to the power minus x minus mu squared over two sigma squared. Its mean is mu and its variance sigma squared, a result we accept.",
+           "Put simply, it is a symmetric bell, centred at mu, the mean. Sigma, the standard deviation, sets its width. The larger sigma is, the wider and lower the bell. Careful, the distribution is written with the variance sigma squared, not with the standard deviation."]
+
+  - type: vecto
+    titre: {fr: "EXEMPLE 2.1", en: "EXAMPLE 2.1"}
+    sous_titre: {fr: "la taille des élèves", en: "students' heights"}
+    animation: densite_aire
+    donnees:
+      loi: normale
+      mu: 170
+      sigma: 10
+      intervalle: ["-inf", 185]
+    etapes: [[0, 0.3], [1, 0.2], [2, 0.3], [3, 0.2]]
+    perso: john-prof-montre
+    bulle: {fr: "Pas de primitive simple…", en: "No simple antiderivative…"}
+    a_bulle: [2, 0.9]
+    voix:
+      fr: ["Exemple. La taille X d'un élève, en centimètres, suit la loi normale de moyenne cent soixante-dix et d'écart-type dix. Voici sa densité, une cloche centrée en cent soixante-dix.",
+           "Comme toute densité, elle délimite une aire totale égale à un. Presque toute cette aire se trouve entre cent quarante et deux cents centimètres, à moins de trois écarts-types de la moyenne.",
+           "Quelle est la probabilité qu'un élève mesure au plus cent quatre-vingt-cinq centimètres ? C'est l'aire dorée. Problème, la densité normale n'a pas de primitive qu'on sache écrire. La machine trouve environ zéro virgule neuf cent trente-trois. À la main, on utilise une table, et c'est ce que nous allons apprendre.",
+           "L'espérance est au centre de la cloche, par symétrie, cent soixante-dix centimètres."]
+      en: ["Example. The height X of a student, in centimetres, follows the normal distribution with mean one hundred and seventy and standard deviation ten. Here is its density, a bell centred at one hundred and seventy.",
+           "Like any density, it encloses a total area equal to one. Almost all of this area lies between one hundred and forty and two hundred centimetres, within three standard deviations of the mean.",
+           "What is the probability that a student is at most one hundred and eighty-five centimetres tall? It is the golden area. Problem, the normal density has no antiderivative that we can write down. The machine finds about zero point nine three three. By hand, we use a table, and that is what we are going to learn.",
+           "The mean is at the centre of the bell, by symmetry, one hundred and seventy centimetres."]
+
+  - type: definition
+    style: tableau
+    perso_parle: false
+    titre: {fr: "PROPRIÉTÉ", en: "PROPERTY"}
+    sous_titre: {fr: "centrer et réduire", en: "standardizing"}
+    hypotheses:
+      fr: "Si X suit N(mu ; sigma²), alors Z = (X - mu) / sigma suit la loi normale centrée réduite N(0 ; 1).\nLa table donne Phi(z) = P(Z au plus z) pour z positif. Par symétrie de la cloche autour de 0 :"
+      en: "If X follows N(mu, sigma²), then Z = (X - mu) / sigma follows the standard normal distribution N(0, 1).\nThe table gives Phi(z) = P(Z at most z) for z non-negative. By symmetry of the bell about 0:"
+    formule: 'Z=\dfrac{X-\mu}{\sigma}\sim\mathcal{N}(0\,;1)\qquad P(X\leq x)=\Phi\!\left(\dfrac{x-\mu}{\sigma}\right)\qquad \Phi(-z)=1-\Phi(z)'
+    lecture: {fr: "Une seule table suffit pour toutes les lois normales", en: "One table is enough for every normal distribution"}
+    voix:
+      fr: ["Propriété. Si X suit la loi normale de moyenne mu et d'écart-type sigma, alors Z égale X moins mu, divisé par sigma, suit la loi normale centrée réduite, de moyenne zéro et d'écart-type un. Par la vidéo sept, l'espérance de Z vaut mu moins mu sur sigma, zéro, et sa variance sigma au carré sur sigma au carré, un. On admet qu'elle reste normale.",
+           "On note grand phi de z la probabilité que Z soit au plus z. Une table donne ses valeurs pour z positif. Pour z négatif, on utilise la symétrie de la cloche, grand phi de moins z égale un moins grand phi de z. Ainsi, une seule table suffit pour toutes les lois normales."]
+      en: ["Property. If X follows the normal distribution with mean mu and standard deviation sigma, then Z equals X minus mu, divided by sigma, follows the standard normal distribution, with mean zero and standard deviation one. By video seven, the mean of Z is mu minus mu over sigma, zero, and its variance sigma squared over sigma squared, one. We accept that it stays normal.",
+           "We write capital phi of z for the probability that Z is at most z. A table gives its values for non-negative z. For negative z, we use the symmetry of the bell, capital phi of minus z equals one minus capital phi of z. So one table is enough for every normal distribution."]
+
+  - type: calcul
+    titre: {fr: "EXEMPLE 2.2", en: "EXAMPLE 2.2"}
+    sous_titre: {fr: "lire la table", en: "reading the table"}
+    taille: 50
+    lignes:
+      - {tex: {fr: 'P(X\leq 185)=\Phi\!\left(\dfrac{185-170}{10}\right)=\Phi(1{,}5)=0{,}9332', en: 'P(X\leq 185)=\Phi\!\left(\dfrac{185-170}{10}\right)=\Phi(1.5)=0.9332'}, a: [0, 0.5]}
+      - {tex: {fr: 'P(X>185)=1-0{,}9332=0{,}0668', en: 'P(X>185)=1-0.9332=0.0668'}, a: [1, 0.3]}
+      - {tex: {fr: 'P(160\leq X\leq 180)=\Phi(1)-\Phi(-1)=2\,\Phi(1)-1', en: 'P(160\leq X\leq 180)=\Phi(1)-\Phi(-1)=2\,\Phi(1)-1'}, a: [2, 0.4]}
+    resultat: {tex: {fr: '2\times 0{,}8413-1=0{,}6826\quad\text{soit environ }68\ \%', en: '2\times 0.8413-1=0.6826\quad\text{about }68\%'}, a: [2, 0.75]}
+    voix:
+      fr: ["Exemple résolu. Pour un élève de mesurer au plus cent quatre-vingt-cinq centimètres, on centre et on réduit. Cent quatre-vingt-cinq moins cent soixante-dix, quinze, divisé par dix, un virgule cinq. La table donne grand phi de un virgule cinq égale zéro virgule neuf trois trois deux. On retrouve le résultat de la machine.",
+           "Pour mesurer plus de cent quatre-vingt-cinq centimètres, on prend le complémentaire. Un moins zéro virgule neuf trois trois deux, soit zéro virgule zéro six six huit, environ sept élèves sur cent.",
+           "Pour mesurer entre cent soixante et cent quatre-vingts centimètres, on centre et on réduit les deux bornes, moins un et un. La probabilité vaut grand phi de un moins grand phi de moins un. Par symétrie, grand phi de moins un égale un moins grand phi de un, et il reste deux grand phi de un moins un. La table donne grand phi de un égale zéro virgule huit quatre un trois. Deux fois zéro virgule huit quatre un trois moins un, zéro virgule six huit deux six, environ soixante-huit pour cent."]
+      en: ["Worked example. For a student to be at most one hundred and eighty-five centimetres tall, we standardize. One hundred and eighty-five minus one hundred and seventy, fifteen, divided by ten, one point five. The table gives capital phi of one point five equals zero point nine three three two. We find the machine's result again.",
+           "To be taller than one hundred and eighty-five centimetres, we take the complement. One minus zero point nine three three two, that is zero point zero six six eight, about seven students in a hundred.",
+           "To be between one hundred and sixty and one hundred and eighty centimetres, we standardize both bounds, minus one and one. The probability is capital phi of one minus capital phi of minus one. By symmetry, capital phi of minus one equals one minus capital phi of one, which leaves two capital phi of one minus one. The table gives capital phi of one equals zero point eight four one three. Two times zero point eight four one three minus one, zero point six eight two six, about sixty-eight percent."]
+
+  - type: calcul
+    titre: {fr: "RÈGLE 68-95-99,7", en: "THE 68-95-99.7 RULE"}
+    sous_titre: {fr: "et lecture inverse : les quantiles", en: "and reading backwards: percentiles"}
+    taille: 50
+    lignes:
+      - {tex: {fr: 'P(|Z|\leq 1)\approx 0{,}683\qquad P(|Z|\leq 2)\approx 0{,}954\qquad P(|Z|\leq 3)\approx 0{,}997', en: 'P(|Z|\leq 1)\approx 0.683\qquad P(|Z|\leq 2)\approx 0.954\qquad P(|Z|\leq 3)\approx 0.997'}, a: [0, 0.5]}
+      - {tex: {fr: '\Phi(1{,}645)=0{,}95\qquad \Phi(1{,}96)=0{,}975', en: '\Phi(1.645)=0.95\qquad \Phi(1.96)=0.975'}, a: [1, 0.4]}
+      - {tex: {fr: 'P(X>q)=0{,}05\ \Leftrightarrow\ \dfrac{q-170}{10}=1{,}645', en: 'P(X>q)=0.05\ \Leftrightarrow\ \dfrac{q-170}{10}=1.645'}, a: [2, 0.4]}
+    resultat: {tex: {fr: 'q=170+1{,}645\times 10=186{,}45\ \text{cm}', en: 'q=170+1.645\times 10=186.45\ \text{cm}'}, a: [2, 0.8]}
+    voix:
+      fr: ["Trois valeurs à connaître par cœur. Une variable normale tombe à moins d'un écart-type de sa moyenne environ soixante-huit fois sur cent, à moins de deux écarts-types environ quatre-vingt-quinze fois sur cent, et à moins de trois écarts-types quatre-vingt-dix-neuf virgule sept fois sur cent.",
+           "Deux autres valeurs de la table servent sans cesse à l'examen. Grand phi de un virgule six quatre cinq vaut zéro virgule quatre-vingt-quinze, et grand phi de un virgule quatre-vingt-seize vaut zéro virgule neuf cent soixante-quinze.",
+           "Lecture inverse. Quelle taille q n'est dépassée que par cinq pour cent des élèves ? On cherche q tel que la probabilité de dépasser q vaut zéro virgule zéro cinq, donc grand phi vaut zéro virgule quatre-vingt-quinze en q moins cent soixante-dix sur dix. La table donne un virgule six quatre cinq. Donc q vaut cent soixante-dix plus un virgule six quatre cinq fois dix, cent quatre-vingt-six virgule quarante-cinq centimètres. C'est le quantile à quatre-vingt-quinze pour cent."]
+      en: ["Three values to know by heart. A normal variable falls within one standard deviation of its mean about sixty-eight times in a hundred, within two standard deviations about ninety-five times in a hundred, and within three standard deviations ninety-nine point seven times in a hundred.",
+           "Two other table values are used all the time in the exam. Capital phi of one point six four five is zero point nine five, and capital phi of one point nine six is zero point nine seven five.",
+           "Reading backwards. Which height q is exceeded by only five percent of the students? We look for q such that the probability of exceeding q is zero point zero five, so capital phi equals zero point nine five at q minus one hundred and seventy over ten. The table gives one point six four five. So q equals one hundred and seventy plus one point six four five times ten, one hundred and eighty-six point four five centimetres. It is the ninety-fifth percentile."]
+
+  - type: erreur
+    titre: {fr: "ERREUR FRÉQUENTE", en: "COMMON MISTAKE"}
+    bulle: {fr: "On divise par 100 ?", en: "Divide by 100?"}
+    faux: {fr: 'P(X\leq 185)=\Phi\!\left(\dfrac{185-170}{100}\right)=\Phi(0{,}15)', en: 'P(X\leq 185)=\Phi\!\left(\dfrac{185-170}{100}\right)=\Phi(0.15)'}
+    explication: {fr: '\text{Le 2e paramètre est la variance : on divise par l’écart-type}', en: '\text{2nd parameter = variance: divide by the std dev}'}
+    cartouche: {fr: "N(170 ; 100) : variance 100, écart-type racine de 100 = 10.", en: "N(170, 100): variance 100, standard deviation square root of 100 = 10."}
+    correction: {fr: '\sigma=\sqrt{100}=10\qquad P(X\leq 185)=\Phi(1{,}5)=0{,}9332', en: '\sigma=\sqrt{100}=10\qquad P(X\leq 185)=\Phi(1.5)=0.9332'}
+    voix:
+      fr: ["Erreur fréquente, diviser par la variance. L'énoncé dit que X suit la loi normale cent soixante-dix, cent. Certains divisent alors quinze par cent, et lisent grand phi de zéro virgule quinze.",
+           "C'est faux. Le second paramètre est la variance. On centre et on réduit avec l'écart-type, la racine carrée de cent, soit dix. On retrouve grand phi de un virgule cinq, zéro virgule neuf trois trois deux. À l'examen P, vérifie toujours si l'énoncé donne la variance ou l'écart-type."]
+      en: ["A common mistake is dividing by the variance. The question says that X follows the normal distribution one hundred and seventy, one hundred. Some then divide fifteen by one hundred, and read capital phi of zero point one five.",
+           "It is wrong. The second parameter is the variance. We standardize with the standard deviation, the square root of one hundred, that is ten. We find capital phi of one point five again, zero point nine three three two. In Exam P, always check whether the question gives the variance or the standard deviation."]
+
+  - type: qcm
+    sous_titre: {fr: "exercice 2.1 · piège", en: "exercise 2.1 · trap"}
+    pause: 8
+    enonce:
+      fr: "X suit N(50 ; 16). On donne Phi(1) = 0,8413 et Phi(0,25) = 0,5987. Que vaut P(X inférieur à 46) ?"
+      en: "X follows N(50, 16). Given Phi(1) = 0.8413 and Phi(0.25) = 0.5987. What is P(X less than 46)?"
+    choix:
+      - {fr: "0,8413", en: "0.8413"}
+      - {fr: "0,1587", en: "0.1587"}
+      - {fr: "0,4013", en: "0.4013"}
+      - {fr: "0,3413", en: "0.3413"}
+    bonne: 1
+    barrer: [{choix: 0, a: [1, 0.25]}, {choix: 2, a: [1, 0.55]}, {choix: 3, a: [1, 0.85]}]
+    a_bonne: [2, 0.3]
+    voix:
+      fr: ["À toi ! X suit la loi normale de moyenne cinquante et de variance seize. On donne grand phi de un et grand phi de zéro virgule vingt-cinq. Que vaut la probabilité que X soit inférieur à quarante-six ? Mets la vidéo sur pause.",
+           "Ce n'est pas zéro virgule huit quatre un trois, qui oublie que quarante-six est sous la moyenne. Ce n'est pas zéro virgule quatre zéro un trois, qui divise par la variance seize. Et zéro virgule trois quatre un trois est l'aire entre la moyenne et un écart-type.",
+           "La bonne réponse est B. L'écart-type vaut racine de seize, quatre. On centre et on réduit, quarante-six moins cinquante sur quatre, moins un. Par symétrie, grand phi de moins un égale un moins zéro virgule huit quatre un trois, soit zéro virgule un cinq huit sept."]
+      en: ["Your turn! X follows the normal distribution with mean fifty and variance sixteen. We are given capital phi of one and capital phi of zero point two five. What is the probability that X is less than forty-six? Pause the video.",
+           "It is not zero point eight four one three, which forgets that forty-six is below the mean. It is not zero point four zero one three, which divides by the variance sixteen. And zero point three four one three is the area between the mean and one standard deviation.",
+           "The right answer is B. The standard deviation is the square root of sixteen, four. We standardize, forty-six minus fifty over four, minus one. By symmetry, capital phi of minus one equals one minus zero point eight four one three, that is zero point one five eight seven."]
+
+  - type: exercice
+    sous_titre: {fr: "exercice 2.2 · type examen", en: "exercise 2.2 · exam style"}
+    pause: 8
+    enonce:
+      fr: "Coût annuel X des sinistres d'un client : N(1 000 ; 200²).\n(a) P(X supérieur à 1 300) ? (b) P(800 à 1 200) ? (c) Montant dépassé avec probabilité 2,5 % ?"
+      en: "Annual claim cost X of a client: N(1,000, 200²).\n(a) P(X over 1,300)? (b) P(800 to 1,200)? (c) Amount exceeded with probability 2.5%?"
+    taille: 52
+    lignes:
+      - {tex: {fr: '(a)\ 1-\Phi(1{,}5)=0{,}0668\qquad (b)\ 2\,\Phi(1)-1=0{,}6826', en: '(a)\ 1-\Phi(1.5)=0.0668\qquad (b)\ 2\,\Phi(1)-1=0.6826'}, a: [1, 0.5]}
+    resultat: {tex: {fr: '(c)\ q=1000+1{,}96\times 200=1392', en: '(c)\ q=1000+1.96\times 200=1392'}}
+    voix:
+      fr: ["Exercice de type examen. Chez Actu-Basics Assurance, entreprise fictive, le coût annuel des sinistres d'un client suit la loi normale de moyenne mille et d'écart-type deux cents. Calcule la probabilité que ce coût dépasse mille trois cents, puis qu'il soit entre huit cents et mille deux cents. Enfin, trouve le montant qui n'est dépassé qu'avec une probabilité de deux virgule cinq pour cent. Mets la vidéo sur pause.",
+           "Pour la question a, mille trois cents moins mille, trois cents, divisé par deux cents, un virgule cinq. Un moins grand phi de un virgule cinq, zéro virgule zéro six six huit. Pour la question b, les bornes réduites valent moins un et un, et la probabilité vaut deux grand phi de un moins un, zéro virgule six huit deux six.",
+           "Pour la question c, grand phi doit valoir zéro virgule neuf sept cinq, donc la valeur réduite vaut un virgule quatre-vingt-seize. Le montant vaut mille plus un virgule quatre-vingt-seize fois deux cents, soit mille trois cent quatre-vingt-douze."]
+      en: ["Exam-style exercise. At Actu-Basics Insurance, a fictional company, the annual claim cost of a client follows the normal distribution with mean one thousand and standard deviation two hundred. Compute the probability that this cost exceeds one thousand three hundred, then that it lies between eight hundred and one thousand two hundred. Finally, find the amount exceeded with a probability of only two point five percent. Pause the video.",
+           "For question a, one thousand three hundred minus one thousand, three hundred, divided by two hundred, one point five. One minus capital phi of one point five, zero point zero six six eight. For question b, the standardized bounds are minus one and one, and the probability is two capital phi of one minus one, zero point six eight two six.",
+           "For question c, capital phi must equal zero point nine seven five, so the standardized value is one point nine six. The amount is one thousand plus one point nine six times two hundred, that is one thousand three hundred and ninety-two."]
+
+  # ------------------------------------------------------------------ chapitre 3 · log-normale et Pareto
+  - type: scene
+    titre: {fr: "CHAPITRE 3", en: "CHAPTER 3"}
+    sous_titre: {fr: "les lois des gros montants", en: "distributions of large amounts"}
+    decor: bureau-assurance
+    decor_trace: true
+    ambiance: bureau
+    profondeur: 24
+    objets: [{nom: dossiers-sinistres, x: 1000, y: 650, hauteur: 230, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: john-explique, x: 330, hauteur: 560}, {nom: andrea-reflechie, x: 1600, hauteur: 560, a: [1, 0.0]}]
+    bulles: [{texte: {fr: "Pas de sinistre négatif !", en: "No negative claims!"}, x: 1280, y: 240, largeur: 420, a: [1, 0.2]}]
+    voix:
+      fr: ["Chapitre trois. À la fin de ce chapitre, tu sauras utiliser les lois log-normale et de Pareto. Retour chez Actu-Basics Assurance. Andrea remarque qu'une loi normale ne convient pas aux montants de sinistres. Un montant n'est jamais négatif, et la cloche est symétrique.",
+           "Or les sinistres sont très dissymétriques, beaucoup de petits montants et quelques montants énormes. On dit que leur loi a une queue lourde, à droite. John présente deux lois faites pour cela, la log-normale et la loi de Pareto."]
+      en: ["Chapter three. By the end of this chapter, you will be able to use the lognormal and Pareto distributions. Back at Actu-Basics Insurance. Andrea notices that a normal distribution does not suit claim amounts. An amount is never negative, and the bell is symmetric.",
+           "Yet claims are very lopsided, many small amounts and a few huge ones. We say that their distribution has a heavy tail, on the right. John presents two distributions built for this, the lognormal and the Pareto."]
+
+  - type: definition
+    style: tableau
+    perso_parle: false
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "loi log-normale", en: "lognormal distribution"}
+    hypotheses:
+      fr: "Une variable X strictement positive suit la loi log-normale de paramètres mu et sigma² si ln X suit N(mu ; sigma²).\nComme ln est croissante, X au plus x équivaut à ln X au plus ln x. On admet la formule de l'espérance :"
+      en: "A positive variable X follows the lognormal distribution with parameters mu and sigma² if ln X follows N(mu, sigma²).\nSince ln is increasing, X at most x is equivalent to ln X at most ln x. We accept the formula for the mean:"
+    formule: {fr: 'P(X\leq x)=\Phi\!\left(\dfrac{\ln x-\mu}{\sigma}\right)\qquad E(X)=e^{\mu+\sigma^2/2}\qquad \text{médiane}=e^{\mu}', en: 'P(X\leq x)=\Phi\!\left(\dfrac{\ln x-\mu}{\sigma}\right)\qquad E(X)=e^{\mu+\sigma^2/2}\qquad \text{median}=e^{\mu}'}
+    lecture: {fr: "On passe au logarithme, puis on lit la table", en: "Take the logarithm, then read the table"}
+    voix:
+      fr: ["Définition. Une variable X strictement positive suit la loi log-normale de paramètres mu et sigma au carré si son logarithme népérien suit la loi normale de paramètres mu et sigma au carré.",
+           "En clair, on passe au logarithme. Comme le logarithme est croissant, X est au plus x exactement quand logarithme de X est au plus logarithme de x. On centre, on réduit, et on lit la table. La médiane vaut e puissance mu. L'espérance vaut e puissance mu plus sigma au carré sur deux, formule admise ici et démontrée dans la vidéo quinze. Elle dépasse la médiane, à cause des gros montants."]
+      en: ["Definition. A positive variable X follows the lognormal distribution with parameters mu and sigma squared if its natural logarithm follows the normal distribution with parameters mu and sigma squared.",
+           "Put simply, we take the logarithm. Since the logarithm is increasing, X is at most x exactly when the logarithm of X is at most the logarithm of x. We standardize, and read the table. The median is e to the power mu. The mean is e to the power mu plus sigma squared over two, a formula accepted here and proven in video fifteen. It exceeds the median, because of the large amounts."]
+
+  - type: vecto
+    titre: {fr: "EXEMPLE 3.1", en: "EXAMPLE 3.1"}
+    sous_titre: {fr: "les sinistres log-normaux", en: "lognormal claims"}
+    animation: densite_aire
+    donnees:
+      loi: lognormale
+      mu: 7
+      sigma: 1
+      intervalle: [2000, "inf"]
+      x_max: 8000
+    etapes: [[0, 0.3], [1, 0.2], [2, 0.3], [3, 0.2]]
+    perso: andrea-presente
+    bulle: {fr: "Plus d'un sinistre sur quatre !", en: "More than one claim in four!"}
+    a_bulle: [2, 0.9]
+    voix:
+      fr: ["Exemple. Chez Actu-Basics Assurance, entreprise fictive, le logarithme du montant X d'un sinistre suit la loi normale de moyenne sept et d'écart-type un. Voici la densité de X. Elle monte vite, puis redescend lentement, avec une longue queue vers la droite.",
+           "L'aire totale sous la courbe vaut toujours un, même si la courbe s'étire très loin. Ici, l'écran s'arrête à huit mille euros, mais la queue continue.",
+           "Quelle est la probabilité qu'un sinistre dépasse deux mille euros ? C'est l'aire dorée, environ zéro virgule deux cent soixante-quatorze. Nous allons la retrouver avec la table.",
+           "L'espérance vaut e puissance sept virgule cinq, environ mille huit cent huit euros. Elle est à droite du sommet de la courbe, tirée par les gros sinistres."]
+      en: ["Example. At Actu-Basics Insurance, a fictional company, the logarithm of a claim amount X follows the normal distribution with mean seven and standard deviation one. Here is the density of X. It rises fast, then falls slowly, with a long tail to the right.",
+           "The total area under the curve is still one, even though the curve stretches very far. Here, the screen stops at eight thousand, but the tail goes on.",
+           "What is the probability that a claim exceeds two thousand? It is the golden area, about zero point two seven four. We will find it again with the table.",
+           "The mean is e to the power seven point five, about one thousand eight hundred and eight. It lies to the right of the peak of the curve, pulled by the large claims."]
+
+  - type: calcul
+    titre: {fr: "EXEMPLE 3.2", en: "EXAMPLE 3.2"}
+    sous_titre: {fr: "le calcul à la main", en: "the calculation by hand"}
+    taille: 50
+    lignes:
+      - {tex: {fr: 'P(X>2000)=P(\ln X>\ln 2000)\qquad \ln 2000\approx 7{,}60', en: 'P(X>2000)=P(\ln X>\ln 2000)\qquad \ln 2000\approx 7.60'}, a: [0, 0.5]}
+      - {tex: {fr: '=1-\Phi\!\left(\dfrac{7{,}60-7}{1}\right)=1-\Phi(0{,}60)=1-0{,}7257=0{,}2743', en: '=1-\Phi\!\left(\dfrac{7.60-7}{1}\right)=1-\Phi(0.60)=1-0.7257=0.2743'}, a: [1, 0.4]}
+    resultat: {tex: {fr: 'E(X)=e^{7+1/2}=e^{7{,}5}\approx 1808\qquad \text{médiane}=e^{7}\approx 1097', en: 'E(X)=e^{7+1/2}=e^{7.5}\approx 1808\qquad \text{median}=e^{7}\approx 1097'}, a: [2, 0.2]}
+    voix:
+      fr: ["Exemple résolu. Le sinistre dépasse deux mille euros exactement quand son logarithme dépasse logarithme de deux mille, environ sept virgule soixante.",
+           "On centre et on réduit, sept virgule soixante moins sept, divisé par un, zéro virgule soixante. La table donne grand phi de zéro virgule six égale zéro virgule sept deux cinq sept. Le complémentaire vaut zéro virgule deux sept quatre trois, plus d'un sinistre sur quatre.",
+           "L'espérance vaut e puissance sept plus un demi, e puissance sept virgule cinq, environ mille huit cent huit euros. La médiane vaut e puissance sept, environ mille quatre-vingt-dix-sept euros. Un sinistre sur deux coûte moins de mille quatre-vingt-dix-sept euros, mais la moyenne monte à mille huit cent huit euros à cause des gros sinistres."]
+      en: ["Worked example. The claim exceeds two thousand exactly when its logarithm exceeds the logarithm of two thousand, about seven point six zero.",
+           "We standardize, seven point six zero minus seven, divided by one, zero point six zero. The table gives capital phi of zero point six equals zero point seven two five seven. The complement is zero point two seven four three, more than one claim in four.",
+           "The mean is e to the power seven plus one half, e to the power seven point five, about one thousand eight hundred and eight. The median is e to the power seven, about one thousand and ninety-seven. One claim in two costs less than one thousand and ninety-seven, but the mean climbs to one thousand eight hundred and eight because of the large claims."]
+
+  - type: definition
+    style: tableau
+    perso_parle: false
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "loi de Pareto (examen P)", en: "Pareto distribution (Exam P)"}
+    hypotheses:
+      fr: "Soient alpha et theta deux réels strictement positifs. X suit la loi de Pareto de paramètres alpha et theta si X a pour\ndensité la fonction ci-dessous pour x positif. Sa queue décroît comme une puissance de x, bien plus lentement qu'une exponentielle."
+      en: "Let alpha and theta be positive real numbers. X follows the Pareto distribution with parameters alpha and theta if X has\nthe density below for x non-negative. Its tail decreases like a power of x, much more slowly than an exponential."
+    formule: 'f(x)=\dfrac{\alpha\,\theta^{\alpha}}{(x+\theta)^{\alpha+1}}\qquad P(X>x)=\left(\dfrac{\theta}{x+\theta}\right)^{\alpha}\qquad E(X)=\dfrac{\theta}{\alpha-1}\ (\alpha>1)'
+    lecture: {fr: "La loi des très gros sinistres", en: "The distribution of very large claims"}
+    voix:
+      fr: ["Définition. Soient alpha et theta deux réels strictement positifs. X suit la loi de Pareto de paramètres alpha et theta si sa densité vaut alpha theta puissance alpha, divisé par x plus theta, puissance alpha plus un, pour x positif. C'est la forme utilisée à l'examen P.",
+           "Sa queue vaut theta sur x plus theta, puissance alpha. Elle décroît comme une puissance de x, bien plus lentement qu'une exponentielle. Les très gros sinistres y restent possibles. Son espérance vaut theta sur alpha moins un, à condition qu'alpha dépasse un. Sinon, l'espérance est infinie."]
+      en: ["Definition. Let alpha and theta be positive real numbers. X follows the Pareto distribution with parameters alpha and theta if its density equals alpha theta to the power alpha, divided by x plus theta, to the power alpha plus one, for x non-negative. This is the form used in Exam P.",
+           "Its tail equals theta over x plus theta, to the power alpha. It decreases like a power of x, much more slowly than an exponential. Very large claims remain possible. Its mean is theta over alpha minus one, provided that alpha exceeds one. Otherwise, the mean is infinite."]
+
+  - type: calcul
+    titre: {fr: "DÉMONSTRATION", en: "PROOF"}
+    sous_titre: {fr: "la queue de la loi de Pareto", en: "the tail of the Pareto distribution"}
+    taille: 50
+    lignes:
+      - {tex: 'P(X>x)=\int_x^{+\infty}\alpha\,\theta^{\alpha}(t+\theta)^{-\alpha-1}\,dt=\left[-\theta^{\alpha}(t+\theta)^{-\alpha}\right]_x^{+\infty}', a: [0, 0.5]}
+      - {tex: '=0+\theta^{\alpha}(x+\theta)^{-\alpha}=\left(\dfrac{\theta}{x+\theta}\right)^{\alpha}', a: [1, 0.4]}
+    resultat: {tex: {fr: 'x=0\ :\ P(X>0)=1\ \ \text{(aire totale)}', en: 'x=0:\ P(X>0)=1\ \ \text{(total area)}'}, a: [2, 0.2]}
+    voix:
+      fr: ["Démonstration. La queue est l'aire sous la densité de x jusqu'à l'infini. On écrit la densité avec une puissance négative, t plus theta puissance moins alpha moins un. Une primitive est moins theta puissance alpha, fois t plus theta puissance moins alpha. On le vérifie en dérivant, la puissance moins alpha descend devant et donne bien alpha theta puissance alpha, fois t plus theta puissance moins alpha moins un.",
+           "À l'infini, t plus theta puissance moins alpha tend vers zéro, car alpha est positif. En x, il reste theta puissance alpha fois x plus theta puissance moins alpha, c'est-à-dire theta sur x plus theta, puissance alpha.",
+           "Avec x égale zéro, on trouve theta sur theta, puissance alpha, soit un. L'aire totale vaut bien un, f est bien une densité."]
+      en: ["Proof. The tail is the area under the density from x to infinity. We write the density with a negative power, t plus theta to the power minus alpha minus one. An antiderivative is minus theta to the power alpha, times t plus theta to the power minus alpha. We check it by differentiating, the power minus alpha comes down in front and gives alpha theta to the power alpha, times t plus theta to the power minus alpha minus one.",
+           "At infinity, t plus theta to the power minus alpha tends to zero, because alpha is positive. At x, what remains is theta to the power alpha times x plus theta to the power minus alpha, that is theta over x plus theta, to the power alpha.",
+           "With x equal to zero, we get theta over theta, to the power alpha, that is one. The total area is indeed one, so f is a density."]
+
+  - type: vecto
+    titre: {fr: "EXEMPLE 3.3", en: "EXAMPLE 3.3"}
+    sous_titre: {fr: "des sinistres de Pareto", en: "Pareto claims"}
+    animation: densite_aire
+    donnees:
+      loi: pareto
+      alpha: 3
+      theta: 2000
+      intervalle: [3000, "inf"]
+      x_max: 8000
+    etapes: [[0, 0.3], [1, 0.2], [2, 0.3], [3, 0.2]]
+    perso: john-presente
+    bulle: {fr: "La queue ne s'éteint pas vite !", en: "The tail fades slowly!"}
+    a_bulle: [2, 0.9]
+    voix:
+      fr: ["Exemple résolu. Pour un autre contrat d'Actu-Basics Assurance, entreprise fictive, le montant d'un sinistre suit la loi de Pareto de paramètres alpha égale trois et theta égale deux mille. Voici sa densité, la plus haute en zéro, avec une queue très étirée.",
+           "L'aire totale vaut un, comme nous venons de le démontrer.",
+           "Quelle est la probabilité qu'un sinistre dépasse trois mille euros ? La queue vaut deux mille sur trois mille plus deux mille, puissance trois, soit deux cinquièmes au cube, huit cent vingt-cinquièmes, zéro virgule zéro six quatre.",
+           "L'espérance vaut theta sur alpha moins un, deux mille sur deux, soit mille euros."]
+      en: ["Worked example. For another Actu-Basics Insurance policy, a fictional company, a claim amount follows the Pareto distribution with parameters alpha equals three and theta equals two thousand. Here is its density, highest at zero, with a very stretched tail.",
+           "The total area is one, as we have just proven.",
+           "What is the probability that a claim exceeds three thousand? The tail equals two thousand over three thousand plus two thousand, to the power three, that is two fifths cubed, eight one hundred twenty-fifths, zero point zero six four.",
+           "The mean is theta over alpha minus one, two thousand over two, that is one thousand."]
+
+  - type: erreur
+    titre: {fr: "ERREUR FRÉQUENTE", en: "COMMON MISTAKE"}
+    bulle: {fr: "Moyenne = e^7 ?", en: "Mean = e^7?"}
+    faux: {fr: 'E(X)=e^{E(\ln X)}=e^{7}\approx 1097', en: 'E(X)=e^{E(\ln X)}=e^{7}\approx 1097'}
+    explication: {fr: '\text{e puissance mu est la médiane, pas l’espérance}', en: '\text{e to the mu is the median, not the mean}'}
+    cartouche: {fr: "L'exponentielle ne passe pas à travers l'espérance.", en: "The exponential does not pass through the expectation."}
+    correction: {fr: 'E(X)=e^{\mu+\sigma^2/2}=e^{7{,}5}\approx 1808', en: 'E(X)=e^{\mu+\sigma^2/2}=e^{7.5}\approx 1808'}
+    voix:
+      fr: ["Erreur fréquente, prendre e puissance mu pour l'espérance. Le logarithme du sinistre a pour espérance sept, alors certains en déduisent que le sinistre moyen vaut e puissance sept, environ mille quatre-vingt-dix-sept euros.",
+           "C'est faux. E puissance sept est la médiane. L'espérance de e puissance une variable n'est pas e puissance son espérance. La bonne formule ajoute sigma au carré sur deux, et donne e puissance sept virgule cinq, environ mille huit cent huit euros. Avec la mauvaise formule, l'assureur sous-estimerait ses sinistres de près de quarante pour cent."]
+      en: ["A common mistake is taking e to the power mu as the mean. The logarithm of the claim has mean seven, so some conclude that the average claim is e to the power seven, about one thousand and ninety-seven.",
+           "It is wrong. E to the power seven is the median. The mean of e to the power of a variable is not e to the power of its mean. The right formula adds sigma squared over two, and gives e to the power seven point five, about one thousand eight hundred and eight. With the wrong formula, the insurer would underestimate its claims by almost forty percent."]
+
+  - type: exercice
+    sous_titre: {fr: "exercice 3.1 · type examen", en: "exercise 3.1 · exam style"}
+    pause: 8
+    enonce:
+      fr: "Sinistre X : loi de Pareto, alpha = 2, theta = 500.\n(a) P(X supérieur à 500) ? (b) E(X) ? (c) Médiane ?"
+      en: "Claim X: Pareto distribution, alpha = 2, theta = 500.\n(a) P(X greater than 500)? (b) E(X)? (c) Median?"
+    taille: 52
+    lignes:
+      - {tex: {fr: '(a)\ \left(\dfrac{500}{1000}\right)^2=0{,}25\qquad (b)\ E(X)=\dfrac{500}{2-1}=500', en: '(a)\ \left(\dfrac{500}{1000}\right)^2=0.25\qquad (b)\ E(X)=\dfrac{500}{2-1}=500'}, a: [1, 0.5]}
+    resultat: {tex: {fr: '(c)\ \left(\dfrac{500}{m+500}\right)^2=0{,}5\ \Rightarrow\ m=500\sqrt{2}-500\approx 207', en: '(c)\ \left(\dfrac{500}{m+500}\right)^2=0.5\ \Rightarrow\ m=500\sqrt{2}-500\approx 207'}}
+    voix:
+      fr: ["Exercice de type examen. Chez Actu-Basics Assurance, entreprise fictive, le montant X d'un sinistre suit la loi de Pareto de paramètres alpha égale deux et theta égale cinq cents. Calcule la probabilité que X dépasse cinq cents, puis l'espérance et la médiane de X. Mets la vidéo sur pause.",
+           "Pour la question a, la queue vaut cinq cents sur cinq cents plus cinq cents, au carré, soit un demi au carré, zéro virgule vingt-cinq. Pour la question b, l'espérance vaut cinq cents sur deux moins un, cinq cents.",
+           "Pour la question c, la médiane m a une queue égale à un demi. Cinq cents sur m plus cinq cents, au carré, égale un demi. On prend la racine carrée, m plus cinq cents égale cinq cents racine de deux. Donc m vaut environ deux cent sept. La médiane est bien plus petite que l'espérance, signe d'une queue lourde."]
+      en: ["Exam-style exercise. At Actu-Basics Insurance, a fictional company, a claim amount X follows the Pareto distribution with parameters alpha equals two and theta equals five hundred. Compute the probability that X exceeds five hundred, then the mean and the median of X. Pause the video.",
+           "For question a, the tail equals five hundred over five hundred plus five hundred, squared, that is one half squared, zero point two five. For question b, the mean is five hundred over two minus one, five hundred.",
+           "For question c, the median m has a tail equal to one half. Five hundred over m plus five hundred, squared, equals one half. Taking the square root, m plus five hundred equals five hundred root two. So m is about two hundred and seven. The median is much smaller than the mean, a sign of a heavy tail."]
+
+  # ------------------------------------------------------------------ synthèse (question d'ouverture)
+  - type: exercice
+    sous_titre: {fr: "synthèse · type examen", en: "review · exam style"}
+    pause: 8
+    enonce:
+      fr: "ln(sinistre X) suit N(7 ; 1). On donne Phi(0,6) = 0,7257.\n(a) P(X supérieur à 2 000) ? (b) E(X) ? (c) Médiane ?"
+      en: "ln(claim X) follows N(7, 1). Given Phi(0.6) = 0.7257.\n(a) P(X over 2,000)? (b) E(X)? (c) Median?"
+    taille: 52
+    lignes:
+      - {tex: {fr: '(a)\ \ln 2000\approx 7{,}60\qquad 1-\Phi(0{,}60)=1-0{,}7257=0{,}2743', en: '(a)\ \ln 2000\approx 7.60\qquad 1-\Phi(0.60)=1-0.7257=0.2743'}, a: [1, 0.5]}
+    resultat: {tex: {fr: '(b)\ e^{7{,}5}\approx 1808\qquad (c)\ e^{7}\approx 1097', en: '(b)\ e^{7.5}\approx 1808\qquad (c)\ e^{7}\approx 1097'}}
+    voix:
+      fr: ["Exercice de synthèse, c'est la question du début. Le logarithme du montant X d'un sinistre suit la loi normale de moyenne sept et d'écart-type un. Calcule la probabilité qu'un sinistre dépasse deux mille euros, puis le montant moyen et le montant médian. Mets la vidéo sur pause.",
+           "Pour la question a, on passe au logarithme, logarithme de deux mille, environ sept virgule soixante. La valeur réduite vaut zéro virgule soixante, et la probabilité vaut un moins zéro virgule sept deux cinq sept, zéro virgule deux sept quatre trois.",
+           "Pour la question b, e puissance sept plus un demi, environ mille huit cent huit euros. Pour la question c, e puissance sept, environ mille quatre-vingt-dix-sept euros. John a sa réponse, plus d'un sinistre sur quatre dépasse deux mille euros."]
+      en: ["Review exercise, this is the question from the start. The logarithm of a claim amount X follows the normal distribution with mean seven and standard deviation one. Compute the probability that a claim exceeds two thousand, then the mean and the median amount. Pause the video.",
+           "For question a, we take the logarithm, the logarithm of two thousand, about seven point six zero. The standardized value is zero point six zero, and the probability is one minus zero point seven two five seven, zero point two seven four three.",
+           "For question b, e to the power seven plus one half, about one thousand eight hundred and eight. For question c, e to the power seven, about one thousand and ninety-seven. John has his answer, more than one claim in four exceeds two thousand."]
+
+  # ------------------------------------------------------------------ clôture
+  - type: scene
+    titre: {fr: "RÉSUMÉ", en: "SUMMARY"}
+    x_liste: 640
+    liste:
+      - {texte: {fr: "Uniforme : longueur / longueur", en: "Uniform: length / length"}, a: [0, 0.3]}
+      - {texte: {fr: "Normale : Z = (X - mu) / sigma", en: "Normal: Z = (X - mu) / sigma"}, a: [1, 0.2]}
+      - {texte: {fr: "Log-normale : passer au ln", en: "Lognormal: take the ln"}, a: [2, 0.1]}
+      - {texte: {fr: "Pareto : queue (theta / (x + theta))^alpha", en: "Pareto: tail (theta / (x + theta))^alpha"}, a: [2, 0.7]}
+    persos: [{nom: marvette-joie, x: 330, hauteur: 540}]
+    voix:
+      fr: ["Résumons. La loi uniforme sur a b a une densité constante. Une probabilité y est une longueur divisée par b moins a, l'espérance est le milieu et la variance vaut b moins a au carré sur douze.",
+           "La loi normale de moyenne mu et d'écart-type sigma est une cloche symétrique. On centre et on réduit avec l'écart-type, puis on lit la table de grand phi, avec la symétrie pour les valeurs négatives.",
+           "La log-normale se traite en passant au logarithme. Sa médiane vaut e puissance mu et son espérance e puissance mu plus sigma au carré sur deux. La loi de Pareto a une queue en puissance, et une espérance égale à theta sur alpha moins un."]
+      en: ["Let us sum up. The uniform distribution on a b has a constant density. A probability is a length divided by b minus a, the mean is the midpoint and the variance is b minus a squared over twelve.",
+           "The normal distribution with mean mu and standard deviation sigma is a symmetric bell. We standardize with the standard deviation, then read the table of capital phi, using symmetry for negative values.",
+           "The lognormal is handled by taking the logarithm. Its median is e to the power mu and its mean e to the power mu plus sigma squared over two. The Pareto distribution has a power tail, and a mean equal to theta over alpha minus one."]
+
+  - type: retenir
+    bruitages: [{nom: jingle, a: [2, 1.0, 0.4], volume: 2.5}]
+    pause_fin: 3.0
+    formule: 'Z=\dfrac{X-\mu}{\sigma}\sim\mathcal{N}(0\,;1)\qquad P(X\leq x)=\Phi\!\left(\dfrac{x-\mu}{\sigma}\right)'
+    phrase:
+      fr: "On centre, on réduit, on lit la table. Les gros sinistres ont des queues lourdes."
+      en: "Standardize, then read the table. Large claims have heavy tails."
+    bulle: {fr: "Ta réponse en commentaire !", en: "Your answer in the comments!"}
+    suite: {fr: "Vidéo 11 : Couples de variables, covariance et somme de variables aléatoires", en: "Video 11: Joint distributions, covariance and sums of random variables"}
+    voix:
+      fr: ["À retenir, pour une loi normale, on centre, on réduit avec l'écart-type, et on lit la table. Et les montants de sinistres, eux, ont des queues lourdes, log-normales ou de Pareto.",
+           "Et toi, voici ta question. Pour la loi de Pareto de paramètres trois et deux mille, quel montant de sinistre est dépassé une fois sur deux ? Dis-le en commentaire ! Si cet épisode t'a aidé, clique sur j'aime, partage la vidéo et abonne-toi pour suivre le parcours probabilités.",
+           "Merci d'avoir suivi cet épisode, et bravo d'être allé jusqu'au bout ! Dans la prochaine vidéo, on étudiera plusieurs variables à la fois, avec les couples de variables, la covariance et la somme de variables aléatoires. Merci de m'avoir suivi, et à très bientôt !"]
+      en: ["Key takeaway, for a normal distribution, standardize with the standard deviation and read the table. And claim amounts have heavy tails, lognormal or Pareto.",
+           "Now here is your question. For the Pareto distribution with parameters three and two thousand, which claim amount is exceeded one time in two? Tell us in the comments! If this episode helped you, like the video, share it and subscribe to follow the probability path.",
+           "Thanks for watching this episode, and well done for making it to the end! In the next video, we will study several variables at once, with joint distributions, covariance and sums of random variables. Thank you for watching, and see you very soon!"]
+
+verifier:
+  - {expression: "(15 - 10) / 15", attendu: 0.3333, tolerance: 0.0005, libelle: "Ex. 1.1 : P(X > 10)"}
+  - {expression: "(0 + 15) / 2", attendu: 7.5, tolerance: 0.0000001, libelle: "Ex. 1.1 : E(X)"}
+  - {expression: "15**2 / 12", attendu: 18.75, tolerance: 0.0000001, libelle: "Démonstration : V uniforme [0 ; 15]"}
+  - {expression: "(15**3 / 3) / 15 - 7.5**2", attendu: 18.75, tolerance: 0.0000001, libelle: "Démonstration : E(X²) - E(X)²"}
+  - {expression: "(6 - 5) / (6 - 2)", attendu: 0.25, tolerance: 0.0000001, libelle: "Exercice 1.1 a"}
+  - {expression: "(6 - 2)**2 / 12", attendu: 1.3333, tolerance: 0.0005, libelle: "Exercice 1.1 c : V(X)"}
+  - {expression: "(185 - 170) / 10", attendu: 1.5, tolerance: 0.0000001, libelle: "Ex. 2.2 : z = 1,5"}
+  - {expression: "0.5 * (1 + erf(1.5 / sqrt(2)))", attendu: 0.9332, tolerance: 0.00005, libelle: "Ex. 2.2 : Phi(1,5)"}
+  - {expression: "1 - 0.9332", attendu: 0.0668, tolerance: 0.0000001, libelle: "Ex. 2.2 : P(X > 185)"}
+  - {expression: "0.5 * (1 + erf(1 / sqrt(2)))", attendu: 0.8413, tolerance: 0.00005, libelle: "Phi(1)"}
+  - {expression: "2 * 0.8413 - 1", attendu: 0.6826, tolerance: 0.0000001, libelle: "Ex. 2.2 : P(160 à 180)"}
+  - {expression: "2 * 0.5 * (1 + erf(2 / sqrt(2))) - 1", attendu: 0.954, tolerance: 0.0005, libelle: "Règle : 2 écarts-types"}
+  - {expression: "2 * 0.5 * (1 + erf(3 / sqrt(2))) - 1", attendu: 0.997, tolerance: 0.0005, libelle: "Règle : 3 écarts-types"}
+  - {expression: "0.5 * (1 + erf(1.645 / sqrt(2)))", attendu: 0.95, tolerance: 0.00005, libelle: "Phi(1,645)"}
+  - {expression: "0.5 * (1 + erf(1.96 / sqrt(2)))", attendu: 0.975, tolerance: 0.00005, libelle: "Phi(1,96)"}
+  - {expression: "170 + 1.645 * 10", attendu: 186.45, tolerance: 0.0000001, libelle: "Quantile à 95 %"}
+  - {expression: "0.5 * (1 + erf(0.15 / sqrt(2)))", attendu: 0.5596, tolerance: 0.0005, libelle: "Erreur : Phi(0,15)"}
+  - {expression: "1 - 0.8413", attendu: 0.1587, tolerance: 0.0000001, libelle: "Exercice 2.1 (QCM)"}
+  - {expression: "1 - 0.5 * (1 + erf(0.25 / sqrt(2)))", attendu: 0.4013, tolerance: 0.00005, libelle: "Exercice 2.1 : piège variance"}
+  - {expression: "0.8413 - 0.5", attendu: 0.3413, tolerance: 0.0000001, libelle: "Exercice 2.1 : piège aire centrale"}
+  - {expression: "1000 + 1.96 * 200", attendu: 1392, tolerance: 0.0000001, libelle: "Exercice 2.2 c"}
+  - {expression: "log(2000)", attendu: 7.60, tolerance: 0.005, libelle: "Ex. 3.2 : ln 2000"}
+  - {expression: "0.5 * (1 + erf(0.6 / sqrt(2)))", attendu: 0.7257, tolerance: 0.00005, libelle: "Phi(0,6)"}
+  - {expression: "1 - 0.7257", attendu: 0.2743, tolerance: 0.0000001, libelle: "Ex. 3.2 et synthèse a"}
+  - {expression: "1 - 0.5 * (1 + erf((log(2000) - 7) / sqrt(2)))", attendu: 0.274, tolerance: 0.0005, libelle: "Ex. 3.1 : aire exacte"}
+  - {expression: "exp(7.5)", attendu: 1808, tolerance: 0.5, libelle: "Ex. 3.2 : E(X)"}
+  - {expression: "exp(7)", attendu: 1097, tolerance: 0.5, libelle: "Ex. 3.2 : médiane"}
+  - {expression: "1 - exp(7) / exp(7.5)", attendu: 0.39, tolerance: 0.005, libelle: "Erreur : sous-estimation de près de 40 %"}
+  - {expression: "(2000 / (3000 + 2000))**3", attendu: 0.064, tolerance: 0.0000001, libelle: "Ex. 3.3 : P(X > 3 000)"}
+  - {expression: "2000 / (3 - 1)", attendu: 1000, tolerance: 0.0000001, libelle: "Ex. 3.3 : E(X)"}
+  - {expression: "(500 / 1000)**2", attendu: 0.25, tolerance: 0.0000001, libelle: "Exercice 3.1 a"}
+  - {expression: "500 / (2 - 1)", attendu: 500, tolerance: 0.0000001, libelle: "Exercice 3.1 b"}
+  - {expression: "500 * sqrt(2) - 500", attendu: 207, tolerance: 0.5, libelle: "Exercice 3.1 c : médiane"}
+  - {expression: "2000 * (2**(1/3) - 1)", attendu: 520, tolerance: 0.5, libelle: "Question au public : médiane Pareto"}
