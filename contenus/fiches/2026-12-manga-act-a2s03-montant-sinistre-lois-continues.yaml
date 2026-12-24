@@ -1,0 +1,600 @@
+# Parcours actuariel (DEC-086), vidéo 10 : séance A2 s03 « Montant d'un sinistre : lois continues ».
+# BROUILLON. Écrite le 24/12/2026 par le fil « Concevoir les leçons » (tout le Parcours actuariel à ce fil, Shorts
+# compris, consigne de JG du 23/12).
+# Source de la matière : labs/contenus/actuariat/a2/s03.yaml (cours, exemples guidés, exercices corrigés) ; chiffres
+# repris : exponentielle de moyenne 2 000 € (dépassement de 5 000 € : 8,21 % ; quantile 99 % : 9 210,34 €) ;
+# exponentielle de moyenne 3 000 € (dépassement de 6 000 € : 13,53 %) ; Pareto (Lomax) de paramètres 4 000 € et 3
+# (8,78 % ; moyenne 2 000 € ; écart-type 3 464,10 €) ; Pareto de paramètres 1 000 € et 2,5 (moyenne 666,67 € ;
+# quantile 99 % : 5 309,57 €). Exemples neufs : intervalle 1 000 à 3 000 €, médiane de l'exponentielle, absence de
+# mémoire, comparaison des queues au-delà de 20 000 €.
+# Compétences : variable continue, densité (aire = probabilité), fonction de répartition, survie, quantile et valeur à
+# risque ; loi exponentielle (moyenne, variance, absence de mémoire) ; loi de Pareto (Lomax) et queue lourde.
+# La normale et la lognormale demandent la loi normale, pas encore enseignée : elles viendront plus loin.
+# Prérequis enseignés avant : vidéo 8 (probabilité conditionnelle), vidéo 9 (loi, espérance, variance), exponentielle
+# et logarithme népérien (niveau bac). Vidéo suivante : « Mutualisation et loi des grands nombres » (A2 s04).
+# Voix narratrice (DEC-088) : elle parle des personnages, jamais en leur nom ; bouches immobiles.
+id: 2026-12-manga-act-a2s03-montant-sinistre-lois-continues
+type_fiche: manga
+langues: [fr, en]
+competence:
+  fr: "Décrire le montant d'un sinistre par une loi continue : densité, fonction de répartition, survie et quantile (valeur à risque) ; calculer avec la loi exponentielle et la loi de Pareto, et comparer leurs queues"
+  en: "Describe a claim amount with a continuous distribution: density, cumulative distribution function, survival function and quantile (value at risk); compute with the exponential and Pareto distributions, and compare their tails"
+validation:
+  statut: brouillon
+
+editions:
+  fr:
+    titre: "Montant d'un sinistre : densité, survie, quantile, loi exponentielle et loi de Pareto | Parcours actuariel 10"
+    miniature: "MÊME MOYENNE, 100 FOIS PLUS DE RISQUE"
+    description: >-
+      Séance A2 s03 du Parcours actuariel, du niveau bac jusqu'aux examens professionnels d'actuariat (examen P de la
+      Society of Actuaries). Deux sinistres ont le même coût moyen : pourquoi le risque d'un très gros sinistre peut-il
+      être cent fois plus grand ? Tu apprends à décrire un montant par sa densité, sa fonction de répartition et sa
+      fonction de survie, à calculer un quantile et une valeur à risque, à utiliser la loi exponentielle et la loi de
+      Pareto, et à comparer leurs queues sur un graphique animé. Exemples fictifs. Définitions formelles, exemples
+      résolus pas à pas, erreurs fréquentes et exercices corrigés jusqu'au type examen.
+    hashtags: ["#actuariat", "#probabilites", "#loiexponentielle", "#examenP", "#manga"]
+  en:
+    titre: "Claim size: density, survival, quantile, exponential and Pareto distributions | Actuarial path 10"
+    miniature: "SAME MEAN, 100 TIMES THE RISK"
+    description: >-
+      Session A2 s03 of the Actuarial path, from high school to professional actuarial exams (Society of Actuaries
+      Exam P). Two claims have the same average cost: why can the risk of a very large claim be a hundred times
+      higher? You learn to describe an amount with its density, cumulative distribution function and survival
+      function, to compute a quantile and a value at risk, to use the exponential and Pareto distributions, and to
+      compare their tails on an animated chart. Fictional examples. Formal definitions, worked examples step by step,
+      common mistakes and solved exercises up to exam level.
+    hashtags: ["#actuarial", "#probability", "#exponential", "#examP", "#manga"]
+
+pages:
+  # ------------------------------------------------------------------ ouverture
+  - type: scene
+    decor: bureau-assurance
+    decor_trace: true
+    ambiance: bureau
+    bruitages: [{nom: jingle, a: [-1, 0.0], volume: 2.5}]
+    pause_debut: 3.0
+    opacite_decor: 0.65
+    profondeur: 30
+    objets: [{nom: maison, x: 1000, y: 600, hauteur: 260, anim: trace, a: [1, 0.2]}]
+    persos: [{nom: john-salue, x: 330, hauteur: 600}, {nom: marvette-surprise, x: 1620, hauteur: 560, a: [1, 0.0]}]
+    bulles:
+      - {texte: {fr: "Même coût moyen… même risque ?", en: "Same average cost… same risk?"}, x: 1000, y: 210, largeur: 560, a: [2, 0.2], queue: [0.8, 1.2]}
+    cartouche: {texte: {fr: "Le montant d'un sinistre", en: "The size of a claim"}, a: [3, 0.0]}
+    voix:
+      fr: ["Bonjour et bienvenue dans le parcours actuariel d'Actu-Basics ! Avec John, notre actuaire, on continue le module sur les probabilités pour l'assurance.",
+           "Après le nombre de sinistres, voici leur montant. Chez Actu-Basics Assurance, une entreprise fictive, Marvette compare deux produits d'habitation.",
+           "Pour les deux produits, un sinistre coûte en moyenne deux mille euros. Marvette pense donc que les deux risques se valent.",
+           "John lui montre que non. Dans cette séance, tu apprends à décrire un montant par une loi continue, et à mesurer le risque des très gros sinistres."]
+      en: ["Hello and welcome to the Actu-Basics actuarial path! With John, our actuary, we continue the module on probability for insurance.",
+           "After the number of claims, here is their amount. At Actu-Basics Insurance, a fictional company, Marvette compares two home insurance products.",
+           "For both products, a claim costs two thousand euros on average. So Marvette thinks the two risks are the same.",
+           "John shows her they are not. In this session, you learn to describe an amount with a continuous distribution, and to measure the risk of very large claims."]
+
+  - type: scene
+    titre: {fr: "LA QUESTION D'EXAMEN", en: "THE EXAM QUESTION"}
+    decor: bureau-assurance
+    opacite_decor: 0.3
+    x_liste: 640
+    liste:
+      - {texte: {fr: "Montant : loi de Pareto, 1 000 € et 2,5", en: "Amount: Pareto distribution, €1,000 and 2.5"}, a: [0, 0.4]}
+      - {texte: {fr: "Montant moyen d'un sinistre ?", en: "Average claim amount?"}, a: [1, 0.2]}
+      - {texte: {fr: "Seuil dépassé une fois sur cent ?", en: "Threshold exceeded once in a hundred?"}, a: [1, 0.8]}
+    persos: [{nom: cubo-montre, x: 1700, hauteur: 380}]
+    voix:
+      fr: ["À la fin de cette vidéo, tu sauras résoudre ce problème de type examen. Le montant d'un sinistre suit une loi de Pareto de paramètres mille euros et deux virgule cinq.",
+           "Quel est le montant moyen d'un sinistre ? Et quel seuil n'est dépassé qu'une fois sur cent ? On le résoudra ensemble à la fin."]
+      en: ["By the end of this video, you will solve this exam-style problem. The amount of a claim follows a Pareto distribution with parameters one thousand euros and two point five.",
+           "What is the average claim amount? And which threshold is exceeded only once in a hundred? We will solve it together at the end."]
+
+  - type: scene
+    decor: bureau-assurance
+    opacite_decor: 0.35
+    persos: [{nom: cubo-face, x: 960, hauteur: 520}]
+    bulles: [{texte: {fr: "Prérequis : loi, espérance, exponentielle et logarithme !", en: "Prerequisite: distribution, mean, exponential and logarithm!"}, x: 960, y: 230, largeur: 680, a: [0, 0.2]}]
+    voix:
+      fr: ["Pour cette séance, il te faut la loi d'une variable, l'espérance et la variance, vues dans la vidéo précédente, et la probabilité conditionnelle de la vidéo huit.",
+           "Il te faut aussi la fonction exponentielle et le logarithme népérien, du niveau bac. Rappel, le logarithme népérien défait l'exponentielle. Le logarithme de e puissance a vaut a."]
+      en: ["For this session, you need the distribution of a variable, the expected value and variance, seen in the previous video, and the conditional probability of video eight.",
+           "You also need the exponential function and the natural logarithm, from high school. Reminder, the natural logarithm undoes the exponential. The logarithm of e to the power a equals a."]
+
+  - type: scene
+    titre: {fr: "AU PROGRAMME", en: "WHAT YOU WILL LEARN"}
+    x_liste: 880
+    liste:
+      - {texte: {fr: "Densité, répartition et survie", en: "Density, distribution and survival"}, a: [1, 0.0]}
+      - {texte: {fr: "Quantile et valeur à risque", en: "Quantile and value at risk"}, a: [2, 0.0]}
+      - {texte: {fr: "La loi exponentielle", en: "The exponential distribution"}, a: [3, 0.0]}
+      - {texte: {fr: "La loi de Pareto et la queue lourde", en: "The Pareto distribution and the heavy tail"}, a: [4, 0.0]}
+    persos: [{nom: john-presente, x: 370, hauteur: 520}]
+    voix:
+      fr: ["Voici les quatre chapitres de cette séance.",
+           "Un, la densité, la fonction de répartition et la fonction de survie.",
+           "Deux, le quantile et la valeur à risque.",
+           "Trois, les propriétés de la loi exponentielle.",
+           "Quatre, la loi de Pareto, et ce que les actuaires appellent une queue lourde."]
+      en: ["Here are the four chapters of this session.",
+           "One, the density, the cumulative distribution function and the survival function.",
+           "Two, the quantile and the value at risk.",
+           "Three, the properties of the exponential distribution.",
+           "Four, the Pareto distribution, and what actuaries call a heavy tail."]
+
+  # ------------------------------------------------------------------ chapitre 1 · densité, répartition, survie
+  - type: scene
+    titre: {fr: "CHAPITRE 1", en: "CHAPTER 1"}
+    sous_titre: {fr: "densité, répartition et survie", en: "density, distribution and survival"}
+    decor: salle-de-classe
+    decor_trace: true
+    ambiance: salle-de-classe
+    profondeur: 24
+    objets: [{nom: liasse-billets, x: 1000, y: 600, hauteur: 240, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: john-prof-presente, x: 330, hauteur: 560}]
+    bulles: [{texte: {fr: "Exactement 2 000,00 € ? Probabilité nulle !", en: "Exactly €2,000.00? Zero probability!"}, x: 1320, y: 320, largeur: 520, a: [1, 0.3]}]
+    voix:
+      fr: ["Passons au chapitre un, densité, répartition et survie. Un nombre de sinistres prend des valeurs isolées, zéro, un, deux. Un montant, lui, peut prendre n'importe quelle valeur positive, au centime près, et même entre deux centimes.",
+           "La probabilité d'un montant exact, par exemple deux mille euros pile, est nulle. On ne parle donc plus de la probabilité d'une valeur, mais de la probabilité d'un intervalle."]
+      en: ["Let us move on to chapter one, density, distribution and survival. A number of claims takes isolated values, zero, one, two. An amount, however, can take any positive value, to the cent, and even between two cents.",
+           "The probability of an exact amount, for instance exactly two thousand euros, is zero. So we no longer talk about the probability of a value, but about the probability of an interval."]
+
+  - type: definition
+    style: tableau
+    perso_parle: false
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "densité, répartition, survie", en: "density, distribution function, survival"}
+    hypotheses:
+      fr: "Une variable continue X a une densité f, positive ou nulle, d'aire totale 1. La probabilité d'un intervalle est l'aire\nsous f entre ses bornes. F(x) = P(X au plus x) est la fonction de répartition, S(x) = P(X > x) la fonction de survie."
+      en: "A continuous variable X has a density f, zero or positive, with total area 1. The probability of an interval is the area\nunder f between its bounds. F(x) = P(X at most x) is the distribution function, S(x) = P(X > x) the survival function."
+    formule: 'P(a<X\leq b)=\int_{a}^{b}f(t)\,dt=F(b)-F(a)\qquad S(x)=1-F(x)'
+    lecture: {fr: "Probabilité = aire sous la densité · la densité n'est pas une probabilité", en: "Probability = area under the density · the density is not a probability"}
+    voix:
+      fr: ["Définition. Une variable aléatoire continue X a une densité f, positive ou nulle, dont l'aire totale sous la courbe vaut un. La probabilité que X tombe dans un intervalle est l'aire sous la densité entre les bornes de l'intervalle. On l'écrit avec une intégrale, qui est cette aire. La fonction de répartition F de x est la probabilité que X soit au plus égal à x. La fonction de survie S de x est la probabilité que X dépasse x. Elle vaut un moins F de x.",
+           "Dit simplement, la densité dit où les montants se concentrent. Là où elle est haute, les montants sont fréquents. Pour une probabilité, on mesure toujours une aire. Et pour un dépassement de seuil, la question favorite de l'assureur, on utilise la survie."]
+      en: ["Definition. A continuous random variable X has a density f, zero or positive, whose total area under the curve equals one. The probability that X falls in an interval is the area under the density between the bounds of the interval. We write it with an integral, which is this area. The distribution function F of x is the probability that X is at most x. The survival function S of x is the probability that X exceeds x. It equals one minus F of x.",
+           "Put simply, the density tells where amounts are concentrated. Where it is high, amounts are frequent. For a probability, we always measure an area. And for exceeding a threshold, the insurer's favourite question, we use the survival function."]
+
+  - type: definition
+    style: tableau
+    perso_parle: false
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "loi exponentielle de moyenne thêta", en: "exponential distribution with mean theta"}
+    hypotheses:
+      fr: "Un montant positif X suit la loi exponentielle de paramètre thêta > 0 (thêta est un montant, ici en euros) si, pour x positif ou nul :"
+      en: "A positive amount X follows the exponential distribution with parameter theta > 0 (theta is an amount, here in euros) if, for x zero or positive:"
+    formule: 'f(x)=\dfrac{1}{\theta}e^{-x/\theta}\qquad F(x)=1-e^{-x/\theta}\qquad S(x)=e^{-x/\theta}'
+    lecture: {fr: "Survie : e puissance moins (seuil divisé par thêta)", en: "Survival: e to the power minus (threshold divided by theta)"}
+    voix:
+      fr: ["Définition. Un montant positif X suit la loi exponentielle de paramètre thêta, strictement positif, si sa densité vaut un sur thêta, fois e puissance moins x sur thêta. Sa fonction de répartition vaut un moins e puissance moins x sur thêta, et sa survie vaut e puissance moins x sur thêta. On verra au chapitre trois que thêta est la moyenne.",
+           "Dit simplement, la densité est la plus haute en zéro, puis elle décroît. Les petits sinistres sont les plus fréquents, et les gros deviennent de plus en plus rares. Pour la survie, on divise le seuil par thêta, et l'on prend e puissance moins ce rapport."]
+      en: ["Definition. A positive amount X follows the exponential distribution with parameter theta, strictly positive, if its density equals one over theta, times e to the power minus x over theta. Its distribution function equals one minus e to the power minus x over theta, and its survival function equals e to the power minus x over theta. We will see in chapter three that theta is the mean.",
+           "Put simply, the density is highest at zero, then it decreases. Small claims are the most frequent, and large ones become rarer and rarer. For the survival, we divide the threshold by theta, and take e to the power minus this ratio."]
+
+  - type: calcul
+    titre: {fr: "EXEMPLE 1.1", en: "EXAMPLE 1.1"}
+    sous_titre: {fr: "un sinistre entre 1 000 € et 3 000 €", en: "a claim between €1,000 and €3,000"}
+    cartouche: {fr: "Montant : loi exponentielle, thêta = 2 000 €", en: "Amount: exponential distribution, theta = €2,000"}
+    lignes:
+      - {largeur: 1000, tex: {fr: 'F(3\,000)=1-e^{-1{,}5}=1-0{,}2231=0{,}7769', en: 'F(3{,}000)=1-e^{-1.5}=1-0.2231=0.7769'}, a: [0, 0.6]}
+      - {largeur: 1000, tex: {fr: 'F(1\,000)=1-e^{-0{,}5}=1-0{,}6065=0{,}3935', en: 'F(1{,}000)=1-e^{-0.5}=1-0.6065=0.3935'}, a: [1, 0.3]}
+      - {largeur: 900, tex: {fr: 'P(1\,000<X\leq 3\,000)=0{,}7769-0{,}3935', en: 'P(1{,}000<X\leq 3{,}000)=0.7769-0.3935'}, a: [2, 0.3]}
+    resultat: {tex: {fr: '0{,}3834', en: '0.3834'}, a: [3, 0.2]}
+    verification:
+      a: [3, 0.8]
+      bulle: {fr: "38 % des sinistres dans cet intervalle !", en: "38% of claims in this interval!"}
+    voix:
+      fr: ["Exemple résolu. Le montant d'un sinistre suit une loi exponentielle de paramètre deux mille euros. Quelle est la probabilité qu'il soit compris entre mille et trois mille euros ? On calcule F de trois mille. Trois mille divisé par deux mille donne un virgule cinq. Un moins e puissance moins un virgule cinq, soit un moins zéro virgule deux deux trois un, égale zéro virgule sept sept six neuf.",
+           "Puis F de mille. Mille divisé par deux mille donne zéro virgule cinq. Un moins e puissance moins zéro virgule cinq, soit un moins zéro virgule six zéro six cinq, égale zéro virgule trois neuf trois cinq.",
+           "La probabilité de l'intervalle est la différence, F de trois mille moins F de mille.",
+           "Elle vaut zéro virgule trois huit trois quatre.",
+           "Environ trente-huit pour cent des sinistres coûtent entre mille et trois mille euros."]
+      en: ["Worked example. The amount of a claim follows an exponential distribution with parameter two thousand euros. What is the probability that it lies between one thousand and three thousand euros? We compute F of three thousand. Three thousand divided by two thousand gives one point five. One minus e to the power minus one point five, which is one minus zero point two two three one, equals zero point seven seven six nine.",
+           "Then F of one thousand. One thousand divided by two thousand gives zero point five. One minus e to the power minus zero point five, which is one minus zero point six zero six five, equals zero point three nine three five.",
+           "The probability of the interval is the difference, F of three thousand minus F of one thousand.",
+           "It equals zero point three eight three four.",
+           "About thirty-eight percent of claims cost between one thousand and three thousand euros."]
+
+  - type: erreur
+    titre: {fr: "ERREUR FRÉQUENTE", en: "COMMON MISTAKE"}
+    bulle: {fr: "Une densité de 2 : probabilité de 200 % ?", en: "A density of 2: a 200% probability?"}
+    faux: {fr: 'f(0)=\dfrac{1}{0{,}5}=2\ \Rightarrow\ P(X=0)=2', en: 'f(0)=\dfrac{1}{0.5}=2\ \Rightarrow\ P(X=0)=2'}
+    explication: {fr: '\text{une densité n''est pas une probabilité}', en: '\text{a density is not a probability}'}
+    cartouche: {fr: "Une probabilité continue est toujours une aire.", en: "A continuous probability is always an area."}
+    correction: {fr: 'P(X=0)=0\qquad P(X\leq 0{,}1)=1-e^{-0{,}2}=0{,}1813', en: 'P(X=0)=0\qquad P(X\leq 0.1)=1-e^{-0.2}=0.1813'}
+    voix:
+      fr: ["Erreur fréquente, lire la densité comme une probabilité. Comptons les montants en milliers d'euros, avec une loi exponentielle de paramètre zéro virgule cinq, soit cinq cents euros. La densité en zéro vaut un sur zéro virgule cinq, soit deux. Une probabilité de deux est impossible.",
+           "La densité n'est pas une probabilité, elle peut dépasser un. La probabilité d'un montant exact est nulle. Pour une probabilité, on prend une aire. Par exemple, un sinistre d'au plus cent euros a pour probabilité un moins e puissance moins zéro virgule deux, soit zéro virgule un huit un trois."]
+      en: ["A common mistake is reading the density as a probability. Let us count amounts in thousands of euros, with an exponential distribution with parameter zero point five, so five hundred euros. The density at zero is one over zero point five, which is two. A probability of two is impossible.",
+           "The density is not a probability, it can exceed one. The probability of an exact amount is zero. For a probability, we take an area. For instance, a claim of at most one hundred euros has probability one minus e to the power minus zero point two, which is zero point one eight one three."]
+
+  - type: exercice
+    sous_titre: {fr: "exercice 1.1 · fondamental", en: "exercise 1.1 · fundamental"}
+    pause: 7
+    enonce:
+      fr: "Montant : loi exponentielle, thêta = 3 000 €.\nCalcule P(X > 6 000) puis P(3 000 < X au plus 6 000)."
+      en: "Amount: exponential distribution, theta = €3,000.\nCompute P(X > 6,000) then P(3,000 < X at most 6,000)."
+    lignes:
+      - {tex: {fr: 'S(6\,000)=e^{-6\,000/3\,000}=e^{-2}=0{,}1353', en: 'S(6{,}000)=e^{-6{,}000/3{,}000}=e^{-2}=0.1353'}, a: [1, 0.4]}
+      - {tex: {fr: 'P(3\,000<X\leq 6\,000)=S(3\,000)-S(6\,000)=e^{-1}-e^{-2}', en: 'P(3{,}000<X\leq 6{,}000)=S(3{,}000)-S(6{,}000)=e^{-1}-e^{-2}'}, a: [2, 0.3]}
+      - {largeur: 820, tex: {fr: '=0{,}3679-0{,}1353', en: '=0.3679-0.1353'}, a: [3, 0.3]}
+    resultat: {tex: {fr: '0{,}1353\ \text{et}\ 0{,}2325', en: '0.1353\ \text{and}\ 0.2325'}}
+    voix:
+      fr: ["À toi de jouer ! Le montant suit une loi exponentielle de paramètre trois mille euros. Calcule la probabilité de dépasser six mille euros, puis celle d'un montant entre trois mille et six mille euros. Mets la vidéo sur pause.",
+           "Un dépassement, c'est la survie. Six mille divisé par trois mille donne deux. La survie vaut e puissance moins deux, soit zéro virgule un trois cinq trois.",
+           "Pour l'intervalle, on peut aussi utiliser la survie. La probabilité de dépasser trois mille, moins celle de dépasser six mille. Soit e puissance moins un, moins e puissance moins deux.",
+           "Cela fait zéro virgule trois six sept neuf, moins zéro virgule un trois cinq trois.",
+           "La probabilité de dépasser six mille euros vaut zéro virgule un trois cinq trois, et celle de l'intervalle vaut zéro virgule deux trois deux cinq."]
+      en: ["Your turn! The amount follows an exponential distribution with parameter three thousand euros. Compute the probability of exceeding six thousand euros, then that of an amount between three thousand and six thousand euros. Pause the video.",
+           "Exceeding a threshold means survival. Six thousand divided by three thousand gives two. The survival is e to the power minus two, which is zero point one three five three.",
+           "For the interval, we can also use the survival. The probability of exceeding three thousand, minus that of exceeding six thousand. That is e to the power minus one, minus e to the power minus two.",
+           "That makes zero point three six seven nine, minus zero point one three five three.",
+           "The probability of exceeding six thousand euros is zero point one three five three, and that of the interval is zero point two three two five."]
+
+  # ------------------------------------------------------------------ chapitre 2 · quantile et valeur à risque
+  - type: scene
+    titre: {fr: "CHAPITRE 2", en: "CHAPTER 2"}
+    sous_titre: {fr: "quantile et valeur à risque", en: "quantile and value at risk"}
+    decor: bureau-executif
+    decor_trace: true
+    ambiance: bureau
+    profondeur: 24
+    objets: [{nom: tablette-graphique, x: 1000, y: 590, hauteur: 260, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: andrea-reflechie, x: 330, hauteur: 540}]
+    bulles: [{texte: {fr: "Quel montant n'est dépassé qu'une fois sur cent ?", en: "Which amount is exceeded only once in a hundred?"}, x: 1320, y: 330, largeur: 520, a: [1, 0.3]}]
+    voix:
+      fr: ["Passons au chapitre deux, le quantile et la valeur à risque. Andrea doit fixer une réserve pour les gros sinistres.",
+           "Elle ne demande plus une probabilité pour un seuil donné. Elle demande l'inverse, le seuil qui correspond à une probabilité donnée. C'est un quantile."]
+      en: ["Let us move on to chapter two, the quantile and the value at risk. Andrea must set a reserve for large claims.",
+           "She no longer asks for a probability for a given threshold. She asks the reverse, the threshold that matches a given probability. This is a quantile."]
+
+  - type: definition
+    style: tableau
+    perso_parle: false
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "quantile et valeur à risque (VaR)", en: "quantile and value at risk (VaR)"}
+    hypotheses:
+      fr: "Pour une loi continue et un niveau p entre 0 et 1, le quantile q p est le montant tel que F(q p) = p.\nLa valeur à risque au niveau p (VaR) est ce quantile : il est dépassé avec la probabilité 1 - p."
+      en: "For a continuous distribution and a level p between 0 and 1, the quantile q p is the amount such that F(q p) = p.\nThe value at risk at level p (VaR) is this quantile: it is exceeded with probability 1 - p."
+    formule: 'F(q_{p})=p\qquad P(X>q_{p})=1-p\qquad \mathrm{exponentielle}:\ q_{p}=-\theta\,\ln(1-p)'
+    lecture: {fr: "Quantile 99 % : dépassé une fois sur cent · médiane : quantile 50 %", en: "99% quantile: exceeded once in a hundred · median: 50% quantile"}
+    voix:
+      fr: ["Définition. Pour une loi continue et un niveau p compris entre zéro et un, le quantile d'ordre p est le montant q p tel que F de q p égale p. Il est donc dépassé avec la probabilité un moins p. La valeur à risque au niveau p est ce quantile. Pour la loi exponentielle, il vaut moins thêta fois le logarithme de un moins p.",
+           "Dit simplement, le quantile à quatre-vingt-dix-neuf pour cent est le montant que quatre-vingt-dix-neuf pour cent des sinistres ne dépassent pas. Seul un sinistre sur cent va au-delà. La médiane est le quantile à cinquante pour cent."]
+      en: ["Definition. For a continuous distribution and a level p between zero and one, the quantile of order p is the amount q p such that F of q p equals p. It is therefore exceeded with probability one minus p. The value at risk at level p is this quantile. For the exponential distribution, it equals minus theta times the logarithm of one minus p.",
+           "Put simply, the ninety-nine percent quantile is the amount that ninety-nine percent of claims do not exceed. Only one claim in a hundred goes beyond. The median is the fifty percent quantile."]
+
+  - type: calcul
+    titre: {fr: "EXEMPLE 2.1", en: "EXAMPLE 2.1"}
+    sous_titre: {fr: "démonstration : le quantile de l'exponentielle", en: "proof: the quantile of the exponential"}
+    cartouche: {fr: "Montant : loi exponentielle, thêta = 2 000 €, niveau p = 0,99", en: "Amount: exponential distribution, theta = €2,000, level p = 0.99"}
+    lignes:
+      - {tex: {fr: '1-e^{-q/\theta}=p\ \Leftrightarrow\ e^{-q/\theta}=1-p', en: '1-e^{-q/\theta}=p\ \Leftrightarrow\ e^{-q/\theta}=1-p'}, a: [0, 0.6]}
+      - {tex: {fr: '-\dfrac{q}{\theta}=\ln(1-p)', en: '-\dfrac{q}{\theta}=\ln(1-p)'}, a: [1, 0.3]}
+      - {tex: {fr: 'q=-\theta\,\ln(1-p)', en: 'q=-\theta\,\ln(1-p)'}, a: [1, 0.8]}
+      - {largeur: 900, tex: {fr: 'q_{0{,}99}=-2\,000\times\ln(0{,}01)=-2\,000\times(-4{,}6052)', en: 'q_{0.99}=-2{,}000\times\ln(0.01)=-2{,}000\times(-4.6052)'}, a: [2, 0.3]}
+    resultat: {tex: {fr: 'q_{0{,}99}=9\,210{,}34\ \text{€}', en: 'q_{0.99}=9{,}210.34'}, a: [3, 0.2]}
+    verification:
+      a: [3, 0.8]
+      bulle: {fr: "Vérifié : 1 sinistre sur 100 au-delà !", en: "Checked: 1 claim in 100 beyond!"}
+    voix:
+      fr: ["Démontrons la formule du quantile. On cherche q tel que F de q égale p. Donc un moins e puissance moins q sur thêta égale p. On isole l'exponentielle, e puissance moins q sur thêta égale un moins p.",
+           "On prend le logarithme des deux côtés, puisque le logarithme défait l'exponentielle. Moins q sur thêta égale le logarithme de un moins p. On multiplie par moins thêta, et q égale moins thêta fois le logarithme de un moins p.",
+           "Application au niveau quatre-vingt-dix-neuf pour cent, avec thêta égal deux mille euros. Un moins zéro virgule quatre-vingt-dix-neuf donne zéro virgule zéro un. Le logarithme de zéro virgule zéro un vaut moins quatre virgule six zéro cinq deux. On calcule moins deux mille, fois moins quatre virgule six zéro cinq deux.",
+           "Le quantile à quatre-vingt-dix-neuf pour cent vaut neuf mille deux cent dix euros et trente-quatre centimes.",
+           "On vérifie. La survie en ce point vaut e puissance moins quatre virgule six zéro cinq deux, soit zéro virgule zéro un. Un sinistre sur cent dépasse bien ce montant."]
+      en: ["Let us prove the quantile formula. We look for q such that F of q equals p. So one minus e to the power minus q over theta equals p. We isolate the exponential, e to the power minus q over theta equals one minus p.",
+           "We take the logarithm of both sides, since the logarithm undoes the exponential. Minus q over theta equals the logarithm of one minus p. We multiply by minus theta, and q equals minus theta times the logarithm of one minus p.",
+           "Application at the ninety-nine percent level, with theta equal to two thousand euros. One minus zero point nine nine gives zero point zero one. The logarithm of zero point zero one is minus four point six zero five two. We compute minus two thousand, times minus four point six zero five two.",
+           "The ninety-nine percent quantile is nine thousand two hundred and ten euros and thirty-four cents.",
+           "Let us check. The survival at this point is e to the power minus four point six zero five two, which is zero point zero one. One claim in a hundred does exceed this amount."]
+
+  - type: vecto
+    titre: {fr: "EXEMPLE 2.2", en: "EXAMPLE 2.2"}
+    sous_titre: {fr: "l'aire au-delà d'un seuil, puis le quantile 99 %", en: "the area beyond a threshold, then the 99% quantile"}
+    animation: densite_survie
+    donnees: {moyenne: 2000, seuil: 5000, niveau: 99}
+    perso: cubo-montre
+    bulle: {fr: "1 sinistre sur 100 au-delà de 9 210 € !", en: "1 claim in 100 above €9,210!"}
+    a_bulle: [2, 0.8]
+    voix:
+      fr: ["Voyons-le sur un graphique. En abscisse, le montant du sinistre en euros. En bleu, la densité exponentielle de paramètre deux mille euros. Elle part haut, puis descend vers zéro.",
+           "Plaçons un seuil à cinq mille euros. L'aire colorée, à droite du seuil, est la probabilité de le dépasser. Elle vaut e puissance moins cinq mille sur deux mille, soit e puissance moins deux virgule cinq, c'est-à-dire zéro virgule zéro huit deux un. Environ huit sinistres sur cent dépassent cinq mille euros.",
+           "Plus loin, la ligne orange marque le quantile à quatre-vingt-dix-neuf pour cent, neuf mille deux cent dix euros et trente-quatre centimes. À sa droite, il ne reste qu'un pour cent de l'aire."]
+      en: ["Let us see it on a chart. On the horizontal axis, the claim amount in euros. In blue, the exponential density with parameter two thousand euros. It starts high, then falls towards zero.",
+           "Let us place a threshold at five thousand euros. The coloured area, to the right of the threshold, is the probability of exceeding it. It equals e to the power minus five thousand over two thousand, so e to the power minus two point five, that is zero point zero eight two one. About eight claims in a hundred exceed five thousand euros.",
+           "Further on, the orange line marks the ninety-nine percent quantile, nine thousand two hundred and ten euros and thirty-four cents. To its right, only one percent of the area remains."]
+
+  - type: erreur
+    titre: {fr: "ERREUR FRÉQUENTE", en: "COMMON MISTAKE"}
+    bulle: {fr: "VaR 99 % : dépassée 99 fois sur 100 ?", en: "99% VaR: exceeded 99 times in 100?"}
+    faux: {fr: 'P(X>q_{0{,}99})=0{,}99', en: 'P(X>q_{0.99})=0.99'}
+    explication: {fr: '\text{0,99 est la probabilité d''être en dessous}', en: '\text{0.99 is the probability of being below}'}
+    cartouche: {fr: "Le quantile 99 % est dépassé avec la probabilité 1 %.", en: "The 99% quantile is exceeded with probability 1%."}
+    correction: {fr: 'P(X\leq q_{0{,}99})=0{,}99\qquad P(X>q_{0{,}99})=0{,}01', en: 'P(X\leq q_{0.99})=0.99\qquad P(X>q_{0.99})=0.01'}
+    voix:
+      fr: ["Erreur fréquente, croire que la valeur à risque à quatre-vingt-dix-neuf pour cent est dépassée quatre-vingt-dix-neuf fois sur cent.",
+           "C'est l'inverse. Quatre-vingt-dix-neuf pour cent des sinistres restent en dessous du quantile. Il n'est dépassé qu'avec la probabilité un pour cent. Le niveau p se lit toujours avec la fonction de répartition, et le dépassement avec la survie."]
+      en: ["A common mistake is believing that the ninety-nine percent value at risk is exceeded ninety-nine times in a hundred.",
+           "It is the reverse. Ninety-nine percent of claims stay below the quantile. It is exceeded only with probability one percent. The level p is always read with the distribution function, and the excess with the survival function."]
+
+  - type: exercice
+    sous_titre: {fr: "exercice 2.1 · intermédiaire", en: "exercise 2.1 · intermediate"}
+    pause: 7
+    enonce:
+      fr: "Montant : loi exponentielle, thêta = 3 000 €.\nCalcule la médiane et compare-la à la moyenne, 3 000 €."
+      en: "Amount: exponential distribution, theta = €3,000.\nCompute the median and compare it with the mean, €3,000."
+    lignes:
+      - {tex: {fr: 'q_{0{,}5}=-3\,000\times\ln(1-0{,}5)=-3\,000\times\ln(0{,}5)', en: 'q_{0.5}=-3{,}000\times\ln(1-0.5)=-3{,}000\times\ln(0.5)'}, a: [1, 0.4]}
+      - {largeur: 820, tex: {fr: '=3\,000\times\ln 2=3\,000\times 0{,}6931', en: '=3{,}000\times\ln 2=3{,}000\times 0.6931'}, a: [2, 0.3]}
+    resultat: {tex: {fr: '2\,079{,}44\ \text{€}<3\,000\ \text{€}', en: '2{,}079.44<3{,}000'}}
+    voix:
+      fr: ["À toi de jouer ! Le montant suit une loi exponentielle de paramètre trois mille euros, qui est aussi sa moyenne. Calcule sa médiane, et compare-la à la moyenne. Mets la vidéo sur pause.",
+           "La médiane est le quantile à cinquante pour cent. Moins trois mille, fois le logarithme de un moins zéro virgule cinq, c'est-à-dire le logarithme de zéro virgule cinq.",
+           "Le logarithme de zéro virgule cinq vaut moins le logarithme de deux. On obtient trois mille fois zéro virgule six neuf trois un.",
+           "La médiane vaut deux mille soixante-dix-neuf euros et quarante-quatre centimes, moins que la moyenne de trois mille euros. Quelques gros sinistres tirent la moyenne vers le haut. La moitié des sinistres coûte moins de deux mille quatre-vingts euros environ."]
+      en: ["Your turn! The amount follows an exponential distribution with parameter three thousand euros, which is also its mean. Compute its median, and compare it with the mean. Pause the video.",
+           "The median is the fifty percent quantile. Minus three thousand, times the logarithm of one minus zero point five, that is the logarithm of zero point five.",
+           "The logarithm of zero point five equals minus the logarithm of two. We get three thousand times zero point six nine three one.",
+           "The median is two thousand and seventy-nine euros and forty-four cents, less than the mean of three thousand euros. A few large claims pull the mean up. Half of the claims cost less than about two thousand and eighty euros."]
+
+  # ------------------------------------------------------------------ chapitre 3 · loi exponentielle
+  - type: scene
+    titre: {fr: "CHAPITRE 3", en: "CHAPTER 3"}
+    sous_titre: {fr: "la loi exponentielle", en: "the exponential distribution"}
+    decor: bureau-assurance
+    decor_trace: true
+    ambiance: bureau
+    profondeur: 24
+    objets: [{nom: dossiers-sinistres, x: 1000, y: 600, hauteur: 250, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: lina-reflechie, x: 330, hauteur: 520}]
+    bulles: [{texte: {fr: "Ce sinistre dépasse déjà 5 000 €… et après ?", en: "This claim is already above €5,000… what next?"}, x: 1320, y: 330, largeur: 520, a: [1, 0.3]}]
+    voix:
+      fr: ["Passons au chapitre trois, la loi exponentielle. Lina instruit un dossier dont le coût a déjà dépassé cinq mille euros.",
+           "Elle se demande quelle chance il a de dépasser encore deux mille euros de plus. La loi exponentielle donne une réponse étonnante."]
+      en: ["Let us move on to chapter three, the exponential distribution. Lina handles a file whose cost has already exceeded five thousand euros.",
+           "She wonders what chance it has of going two thousand euros further. The exponential distribution gives a surprising answer."]
+
+  - type: definition
+    style: tableau
+    perso_parle: false
+    titre: {fr: "PROPRIÉTÉS", en: "PROPERTIES"}
+    sous_titre: {fr: "moyenne, variance, absence de mémoire", en: "mean, variance, memorylessness"}
+    hypotheses:
+      fr: "Si X suit la loi exponentielle de paramètre thêta, sa moyenne vaut thêta, sa variance thêta au carré, son écart-type thêta.\nPour tous montants s et t positifs, elle est sans mémoire :"
+      en: "If X follows the exponential distribution with parameter theta, its mean is theta, its variance theta squared, its standard\ndeviation theta. For all positive amounts s and t, it is memoryless:"
+    formule: 'E[X]=\theta\qquad \mathrm{Var}(X)=\theta^{2}\qquad P(X>s+t\mid X>s)=P(X>t)'
+    lecture: {fr: "Avoir déjà dépassé s ne change pas la chance d'aller t plus loin", en: "Having already exceeded s does not change the chance of going t further"}
+    voix:
+      fr: ["Propriétés. Si X suit la loi exponentielle de paramètre thêta, son espérance vaut thêta, sa variance thêta au carré, et son écart-type thêta. Pour l'espérance, on fait comme pour une loi discrète, mais la somme des valeurs fois leurs probabilités devient une intégrale de x fois la densité. Son calcul, admis ici, donne thêta. Enfin, pour tous montants s et t positifs, la probabilité de dépasser s plus t, sachant que X dépasse s, égale la probabilité de dépasser t.",
+           "Dit simplement, la loi exponentielle n'a pas de mémoire. Un sinistre qui a déjà dépassé un seuil a exactement la même chance d'aller plus loin qu'un sinistre neuf. Pour des montants réels, c'est souvent trop optimiste, et c'est ce qui motive le chapitre quatre."]
+      en: ["Properties. If X follows the exponential distribution with parameter theta, its expected value is theta, its variance theta squared, and its standard deviation theta. For the expected value, we proceed as for a discrete distribution, but the sum of values times their probabilities becomes an integral of x times the density. Its computation, accepted here, gives theta. Finally, for all positive amounts s and t, the probability of exceeding s plus t, given that X exceeds s, equals the probability of exceeding t.",
+           "Put simply, the exponential distribution has no memory. A claim that has already exceeded a threshold has exactly the same chance of going further as a brand new claim. For real amounts, this is often too optimistic, and that is what motivates chapter four."]
+
+  - type: calcul
+    titre: {fr: "EXEMPLE 3.1", en: "EXAMPLE 3.1"}
+    sous_titre: {fr: "démonstration de l'absence de mémoire", en: "proof of memorylessness"}
+    cartouche: {fr: "Thêta = 2 000 € · sachant X > 5 000 €, X > 7 000 € ?", en: "Theta = €2,000 · given X > €5,000, X > €7,000?"}
+    lignes:
+      - {tex: {fr: 'P(X>7\,000\mid X>5\,000)=\dfrac{P(X>7\,000)}{P(X>5\,000)}', en: 'P(X>7{,}000\mid X>5{,}000)=\dfrac{P(X>7{,}000)}{P(X>5{,}000)}'}, a: [0, 0.6]}
+      - {tex: {fr: '=\dfrac{e^{-3{,}5}}{e^{-2{,}5}}=e^{-3{,}5+2{,}5}=e^{-1}', en: '=\dfrac{e^{-3.5}}{e^{-2.5}}=e^{-3.5+2.5}=e^{-1}'}, a: [1, 0.3]}
+      - {largeur: 900, tex: {fr: 'e^{-1}=e^{-2\,000/2\,000}=P(X>2\,000)', en: 'e^{-1}=e^{-2{,}000/2{,}000}=P(X>2{,}000)'}, a: [2, 0.3]}
+    resultat: {tex: {fr: '0{,}3679', en: '0.3679'}, a: [3, 0.2]}
+    verification:
+      a: [3, 0.8]
+      bulle: {fr: "Comme un sinistre tout neuf !", en: "Just like a brand new claim!"}
+    voix:
+      fr: ["Démontrons-le sur un exemple. Thêta vaut deux mille euros, et le sinistre dépasse déjà cinq mille euros. Par la formule de la probabilité conditionnelle, vue dans la vidéo huit, on divise la probabilité des deux événements par celle de la condition. Dépasser sept mille et cinq mille à la fois, c'est dépasser sept mille. On divise donc la survie en sept mille par la survie en cinq mille.",
+           "Sept mille sur deux mille donne trois virgule cinq, et cinq mille sur deux mille donne deux virgule cinq. On divise e puissance moins trois virgule cinq par e puissance moins deux virgule cinq. Diviser deux puissances de e revient à soustraire les exposants. Il reste e puissance moins un.",
+           "Or e puissance moins un, c'est aussi e puissance moins deux mille sur deux mille, la probabilité qu'un sinistre neuf dépasse deux mille euros.",
+           "La probabilité vaut zéro virgule trois six sept neuf.",
+           "Les cinq mille premiers euros sont oubliés. Seuls comptent les deux mille euros de plus. Le même calcul, avec des lettres, démontre la propriété pour tous s et t."]
+      en: ["Let us prove it on an example. Theta is two thousand euros, and the claim already exceeds five thousand euros. By the conditional probability formula, seen in video eight, we divide the probability of both events by that of the condition. Exceeding seven thousand and five thousand at the same time means exceeding seven thousand. So we divide the survival at seven thousand by the survival at five thousand.",
+           "Seven thousand over two thousand gives three point five, and five thousand over two thousand gives two point five. We divide e to the power minus three point five by e to the power minus two point five. Dividing two powers of e means subtracting the exponents. What remains is e to the power minus one.",
+           "Now e to the power minus one is also e to the power minus two thousand over two thousand, the probability that a new claim exceeds two thousand euros.",
+           "The probability is zero point three six seven nine.",
+           "The first five thousand euros are forgotten. Only the extra two thousand euros count. The same computation, with letters, proves the property for all s and t."]
+
+  - type: exercice
+    sous_titre: {fr: "exercice 3.1 · application", en: "exercise 3.1 · direct application"}
+    pause: 6
+    enonce:
+      fr: "Montant : loi exponentielle, thêta = 4 000 €.\nSachant X > 10 000 €, probabilité que X > 12 000 € ?"
+      en: "Amount: exponential distribution, theta = €4,000.\nGiven X > €10,000, probability that X > €12,000?"
+    lignes:
+      - {tex: {fr: 'P(X>12\,000\mid X>10\,000)=P(X>2\,000)', en: 'P(X>12{,}000\mid X>10{,}000)=P(X>2{,}000)'}, a: [1, 0.4]}
+      - {largeur: 820, tex: {fr: '=e^{-2\,000/4\,000}=e^{-0{,}5}', en: '=e^{-2{,}000/4{,}000}=e^{-0.5}'}, a: [2, 0.3]}
+    resultat: {tex: {fr: '0{,}6065', en: '0.6065'}}
+    voix:
+      fr: ["À toi de jouer ! Le montant suit une loi exponentielle de paramètre quatre mille euros. Sachant que le sinistre dépasse dix mille euros, quelle est la probabilité qu'il dépasse douze mille euros ? Mets la vidéo sur pause.",
+           "Par l'absence de mémoire, seuls comptent les deux mille euros de plus. La probabilité est celle de dépasser deux mille euros.",
+           "Deux mille divisé par quatre mille donne zéro virgule cinq. On prend e puissance moins zéro virgule cinq.",
+           "La probabilité vaut zéro virgule six zéro six cinq, soit environ soixante et un pour cent."]
+      en: ["Your turn! The amount follows an exponential distribution with parameter four thousand euros. Given that the claim exceeds ten thousand euros, what is the probability that it exceeds twelve thousand euros? Pause the video.",
+           "By memorylessness, only the extra two thousand euros count. The probability is that of exceeding two thousand euros.",
+           "Two thousand divided by four thousand gives zero point five. We take e to the power minus zero point five.",
+           "The probability is zero point six zero six five, about sixty-one percent."]
+
+  # ------------------------------------------------------------------ chapitre 4 · Pareto et queue lourde
+  - type: scene
+    titre: {fr: "CHAPITRE 4", en: "CHAPTER 4"}
+    sous_titre: {fr: "la loi de Pareto et la queue lourde", en: "the Pareto distribution and the heavy tail"}
+    decor: salle-de-classe
+    decor_trace: true
+    ambiance: salle-de-classe
+    profondeur: 24
+    objets: [{nom: maison, x: 1000, y: 600, hauteur: 250, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: john-prof-reflechi, x: 330, hauteur: 540}]
+    bulles: [{texte: {fr: "Les très gros sinistres arrivent plus souvent qu'on ne croit !", en: "Very large claims happen more often than you think!"}, x: 1320, y: 330, largeur: 520, a: [1, 0.3]}]
+    voix:
+      fr: ["Passons au chapitre quatre, la loi de Pareto et la queue lourde. John rappelle que les incendies et les tempêtes produisent parfois des sinistres énormes.",
+           "Avec une loi exponentielle, ces montants extrêmes deviennent presque impossibles, car sa survie chute très vite. Il faut une loi dont la survie décroît plus lentement. C'est la loi de Pareto."]
+      en: ["Let us move on to chapter four, the Pareto distribution and the heavy tail. John recalls that fires and storms sometimes produce huge claims.",
+           "With an exponential distribution, such extreme amounts become almost impossible, because its survival drops very fast. We need a distribution whose survival decreases more slowly. This is the Pareto distribution."]
+
+  - type: definition
+    style: tableau
+    perso_parle: false
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "loi de Pareto (Lomax)", en: "Pareto distribution (Lomax)"}
+    hypotheses:
+      fr: "Un montant positif X suit la loi de Pareto (type II, dite de Lomax) de paramètres thêta > 0 et alpha > 0 si sa survie S\nest celle ci-dessous, pour x positif ou nul. Sa moyenne existe si alpha > 1, sa variance si alpha > 2."
+      en: "A positive amount X follows the Pareto distribution (type II, called Lomax) with parameters theta > 0 and alpha > 0 if its\nsurvival S is the one below, for x zero or positive. Its mean exists if alpha > 1, its variance if alpha > 2."
+    formule: 'S(x)=\left(\dfrac{\theta}{\theta+x}\right)^{\alpha}\qquad E[X]=\dfrac{\theta}{\alpha-1}\qquad \mathrm{Var}(X)=\dfrac{\alpha\,\theta^{2}}{(\alpha-1)^{2}(\alpha-2)}'
+    lecture: {fr: "Quantile : q p = thêta ((1 - p) puissance -1/alpha - 1)", en: "Quantile: q p = theta ((1 - p) to the power -1/alpha - 1)"}
+    voix:
+      fr: ["Définition. Un montant positif X suit la loi de Pareto de type deux, aussi appelée loi de Lomax, de paramètres thêta et alpha strictement positifs, si sa survie vaut thêta sur thêta plus x, le tout puissance alpha. Sa moyenne existe si alpha dépasse un, et vaut thêta sur alpha moins un. Sa variance existe si alpha dépasse deux, et vaut alpha thêta au carré, sur alpha moins un au carré, fois alpha moins deux.",
+           "Dit simplement, la survie de Pareto décroît comme une puissance de x, beaucoup plus lentement qu'une exponentielle. Plus alpha est petit, plus la queue est lourde, c'est-à-dire plus les très gros sinistres restent probables. Si alpha est trop petit, la moyenne elle-même n'existe plus."]
+      en: ["Definition. A positive amount X follows the Pareto distribution of type two, also called the Lomax distribution, with parameters theta and alpha strictly positive, if its survival equals theta over theta plus x, all to the power alpha. Its mean exists if alpha exceeds one, and equals theta over alpha minus one. Its variance exists if alpha exceeds two, and equals alpha theta squared, over alpha minus one squared, times alpha minus two.",
+           "Put simply, the Pareto survival decreases like a power of x, much more slowly than an exponential. The smaller alpha is, the heavier the tail, that is, the more likely very large claims remain. If alpha is too small, the mean itself no longer exists."]
+
+  - type: calcul
+    titre: {fr: "EXEMPLE 4.1", en: "EXAMPLE 4.1"}
+    sous_titre: {fr: "Pareto : thêta = 4 000 €, alpha = 3", en: "Pareto: theta = €4,000, alpha = 3"}
+    cartouche: {fr: "Dépassement de 5 000 €, moyenne, variance et écart-type", en: "Exceeding €5,000, mean, variance and standard deviation"}
+    lignes:
+      - {tex: {fr: 'S(5\,000)=\left(\dfrac{4\,000}{9\,000}\right)^{3}=\dfrac{64}{729}=0{,}0878', en: 'S(5{,}000)=\left(\dfrac{4{,}000}{9{,}000}\right)^{3}=\dfrac{64}{729}=0.0878'}, a: [0, 0.6]}
+      - {tex: {fr: 'E[X]=\dfrac{4\,000}{3-1}=2\,000\ \text{€}', en: 'E[X]=\dfrac{4{,}000}{3-1}=2{,}000'}, a: [1, 0.3]}
+      - {largeur: 900, tex: {fr: '\mathrm{Var}(X)=\dfrac{3\times 4\,000^{2}}{2^{2}\times 1}=12\,000\,000', en: '\mathrm{Var}(X)=\dfrac{3\times 4{,}000^{2}}{2^{2}\times 1}=12{,}000{,}000'}, a: [2, 0.3]}
+    resultat: {tex: {fr: '\sigma=\sqrt{12\,000\,000}=3\,464{,}10\ \text{€}', en: '\sigma=\sqrt{12{,}000{,}000}=3{,}464.10'}, a: [3, 0.2]}
+    verification:
+      a: [3, 0.8]
+      bulle: {fr: "Même moyenne que l'exponentielle de 2 000 € !", en: "Same mean as the €2,000 exponential!"}
+    voix:
+      fr: ["Exemple résolu, tiré de la séance du site. Le montant suit une loi de Pareto de paramètres quatre mille euros et trois. Pour la survie en cinq mille, quatre mille plus cinq mille fait neuf mille. Quatre mille sur neuf mille, puissance trois, soit quatre neuvièmes au cube, soixante-quatre sur sept cent vingt-neuf. Cela vaut zéro virgule zéro huit sept huit.",
+           "La moyenne existe, car alpha vaut trois, plus que un. Elle vaut quatre mille sur trois moins un, soit deux mille euros.",
+           "La variance existe, car alpha dépasse deux. Trois fois quatre mille au carré, divisé par deux au carré fois un. Elle vaut douze millions d'euros au carré.",
+           "L'écart-type est sa racine carrée, trois mille quatre cent soixante-quatre euros et dix centimes.",
+           "La moyenne est la même que celle de l'exponentielle de paramètre deux mille. Mais l'écart-type est bien plus grand, trois mille quatre cent soixante-quatre euros contre deux mille."]
+      en: ["Worked example, taken from the site's session. The amount follows a Pareto distribution with parameters four thousand euros and three. For the survival at five thousand, four thousand plus five thousand makes nine thousand. Four thousand over nine thousand, to the power three, so four ninths cubed, sixty-four over seven hundred and twenty-nine. That equals zero point zero eight seven eight.",
+           "The mean exists, because alpha is three, more than one. It equals four thousand over three minus one, which is two thousand euros.",
+           "The variance exists, because alpha exceeds two. Three times four thousand squared, divided by two squared times one. It equals twelve million squared euros.",
+           "The standard deviation is its square root, three thousand four hundred and sixty-four euros and ten cents.",
+           "The mean is the same as that of the exponential with parameter two thousand. But the standard deviation is much larger, three thousand four hundred and sixty-four euros against two thousand."]
+
+  - type: vecto
+    titre: {fr: "EXEMPLE 4.2", en: "EXAMPLE 4.2"}
+    sous_titre: {fr: "même moyenne, queues très différentes", en: "same mean, very different tails"}
+    animation: densite_survie
+    donnees: {moyenne: 2000, seuil: 5000, xmax: 12000, pareto: {theta: 4000, alpha: 3}, seuil_queue: 20000}
+    perso: cubo-montre
+    bulle: {fr: "Même moyenne, risque 100 fois plus grand !", en: "Same mean, 100 times the risk!"}
+    a_bulle: [3, 0.8]
+    voix:
+      fr: ["Comparons les deux lois sur le même graphique. En bleu, la densité exponentielle de moyenne deux mille euros.",
+           "Au-delà de cinq mille euros, son aire vaut zéro virgule zéro huit deux un, comme on l'a calculé.",
+           "En orange, la densité de Pareto de paramètres quatre mille et trois, de même moyenne. Elle part plus haut, puis elle descend beaucoup plus lentement. Au-delà de cinq mille euros, son aire vaut zéro virgule zéro huit sept huit, à peine plus.",
+           "Mais allons loin dans la queue, au-delà de vingt mille euros. Pour l'exponentielle, e puissance moins dix, soit zéro virgule zéro zéro quatre cinq pour cent. Pour Pareto, quatre mille sur vingt-quatre mille, au cube, soit un sur deux cent seize, environ zéro virgule quarante-six pour cent. C'est environ cent deux fois plus fréquent ! Pour un réassureur, ce n'est pas du tout le même risque."]
+      en: ["Let us compare both distributions on the same chart. In blue, the exponential density with a mean of two thousand euros.",
+           "Beyond five thousand euros, its area equals zero point zero eight two one, as we computed.",
+           "In orange, the Pareto density with parameters four thousand and three, with the same mean. It starts higher, then it falls much more slowly. Beyond five thousand euros, its area equals zero point zero eight seven eight, barely more.",
+           "But let us go far into the tail, beyond twenty thousand euros. For the exponential, e to the power minus ten, which is zero point zero zero four five percent. For the Pareto, four thousand over twenty-four thousand, cubed, which is one over two hundred and sixteen, about zero point four six percent. That is about one hundred and two times more frequent! For a reinsurer, this is not the same risk at all."]
+
+  - type: erreur
+    titre: {fr: "ERREUR FRÉQUENTE", en: "COMMON MISTAKE"}
+    bulle: {fr: "Même moyenne, donc même risque ?", en: "Same mean, so same risk?"}
+    faux: {fr: 'E_{\mathrm{Exp}}=E_{\mathrm{Par}}\ \Rightarrow\ \text{même risque}', en: 'E_{\mathrm{Exp}}=E_{\mathrm{Par}}\ \Rightarrow\ \text{same risk}'}
+    explication: {fr: '\text{la moyenne ne dit rien de la queue}', en: '\text{the mean says nothing about the tail}'}
+    cartouche: {fr: "Compare aussi les quantiles élevés et les dépassements.", en: "Also compare high quantiles and exceedance probabilities."}
+    correction: {fr: 'q_{0{,}99}:\ 9\,210\ \text{€ (Exp)}\quad 14\,566\ \text{€ (Pareto)}', en: 'q_{0.99}:\ 9{,}210\ \text{(Exp)}\quad 14{,}566\ \text{(Pareto)}'}
+    voix:
+      fr: ["Erreur fréquente, comparer deux lois de montants par leur seule moyenne. Les deux lois ont une moyenne de deux mille euros, mais elles ne présentent pas le même risque.",
+           "Comparons leurs quantiles à quatre-vingt-dix-neuf pour cent. Pour l'exponentielle, neuf mille deux cent dix euros. Pour Pareto, quatre mille fois zéro virgule zéro un puissance moins un tiers, moins un, soit quatre mille fois trois virgule six quatre un six. Cela fait quatorze mille cinq cent soixante-six euros, plus de cinquante pour cent de plus. On compare donc toujours la médiane, les quantiles élevés et les dépassements de seuils."]
+      en: ["A common mistake is comparing two amount distributions by their mean alone. Both distributions have a mean of two thousand euros, but they do not carry the same risk.",
+           "Let us compare their ninety-nine percent quantiles. For the exponential, nine thousand two hundred and ten euros. For the Pareto, four thousand times zero point zero one to the power minus one third, minus one, so four thousand times three point six four one six. That makes fourteen thousand five hundred and sixty-six euros, more than fifty percent higher. So we always compare the median, the high quantiles and the threshold exceedances."]
+
+  - type: exercice
+    sous_titre: {fr: "exercice 4.1 · type examen", en: "exercise 4.1 · exam style"}
+    pause: 10
+    enonce:
+      fr: "Montant : loi de Pareto (Lomax), thêta = 1 000 € et alpha = 2,5.\nCalcule la moyenne, puis le quantile 99 %."
+      en: "Amount: Pareto distribution (Lomax), theta = €1,000 and alpha = 2.5.\nCompute the mean, then the 99% quantile."
+    lignes:
+      - {tex: {fr: 'E[X]=\dfrac{1\,000}{2{,}5-1}=\dfrac{1\,000}{1{,}5}=666{,}67\ \text{€}', en: 'E[X]=\dfrac{1{,}000}{2.5-1}=\dfrac{1{,}000}{1.5}=666.67'}, a: [1, 0.4]}
+      - {tex: {fr: '\left(\dfrac{1\,000}{1\,000+q}\right)^{2{,}5}=0{,}01\ \Leftrightarrow\ \dfrac{1\,000+q}{1\,000}=0{,}01^{-1/2{,}5}=6{,}3096', en: '\left(\dfrac{1{,}000}{1{,}000+q}\right)^{2.5}=0.01\ \Leftrightarrow\ \dfrac{1{,}000+q}{1{,}000}=0.01^{-1/2.5}=6.3096'}, a: [2, 0.3]}
+      - {largeur: 820, tex: {fr: 'q_{0{,}99}=1\,000\times(6{,}3096-1)', en: 'q_{0.99}=1{,}000\times(6.3096-1)'}, a: [3, 0.3]}
+    resultat: {tex: {fr: '666{,}67\ \text{€}\ \text{et}\ 5\,309{,}57\ \text{€}', en: '666.67\ \text{and}\ 5{,}309.57'}}
+    voix:
+      fr: ["Voici le problème de type examen du début. Le montant suit une loi de Pareto de paramètres mille euros et deux virgule cinq. Calcule le montant moyen, puis le quantile à quatre-vingt-dix-neuf pour cent. Mets la vidéo sur pause.",
+           "Alpha vaut deux virgule cinq, plus que un, donc la moyenne existe. Mille sur deux virgule cinq moins un, soit mille sur un virgule cinq, six cent soixante-six euros et soixante-sept centimes.",
+           "Le quantile à quatre-vingt-dix-neuf pour cent est dépassé avec la probabilité zéro virgule zéro un. On écrit que la survie en q vaut zéro virgule zéro un. On élève les deux côtés à la puissance moins un sur deux virgule cinq. Mille plus q, sur mille, égale zéro virgule zéro un puissance moins zéro virgule quatre, soit six virgule trois zéro neuf six.",
+           "On multiplie par mille, puis on retire mille. Le quantile vaut mille fois six virgule trois zéro neuf six moins un.",
+           "La moyenne vaut six cent soixante-six euros et soixante-sept centimes, et le quantile à quatre-vingt-dix-neuf pour cent vaut cinq mille trois cent neuf euros et cinquante-sept centimes. C'est la formule générale du quantile de Pareto, avec thêta égal mille et alpha égal deux virgule cinq. Le seuil des un pour cent est près de huit fois la moyenne. C'est la marque d'une queue lourde."]
+      en: ["Here is the exam-style problem from the start. The amount follows a Pareto distribution with parameters one thousand euros and two point five. Compute the average amount, then the ninety-nine percent quantile. Pause the video.",
+           "Alpha is two point five, more than one, so the mean exists. One thousand over two point five minus one, so one thousand over one point five, six hundred and sixty-six euros and sixty-seven cents.",
+           "The ninety-nine percent quantile is exceeded with probability zero point zero one. We write that the survival at q equals zero point zero one. We raise both sides to the power minus one over two point five. One thousand plus q, over one thousand, equals zero point zero one to the power minus zero point four, which is six point three zero nine six.",
+           "We multiply by one thousand, then subtract one thousand. The quantile equals one thousand times six point three zero nine six minus one.",
+           "The mean is six hundred and sixty-six euros and sixty-seven cents, and the ninety-nine percent quantile is five thousand three hundred and nine euros and fifty-seven cents. This is the general Pareto quantile formula, with theta equal to one thousand and alpha equal to two point five. The one percent threshold is nearly eight times the mean. That is the mark of a heavy tail."]
+
+  # ------------------------------------------------------------------ résumé et fin
+  - type: scene
+    titre: {fr: "RÉSUMÉ", en: "SUMMARY"}
+    decor: bureau-assurance
+    opacite_decor: 0.3
+    x_liste: 700
+    liste:
+      - {texte: {fr: "Probabilité = aire sous la densité", en: "Probability = area under the density"}, a: [0, 0.3]}
+      - {texte: {fr: "Dépassement : survie S(x) = 1 - F(x)", en: "Exceedance: survival S(x) = 1 - F(x)"}, a: [0, 0.8]}
+      - {texte: {fr: "Quantile q p : F(q p) = p, dépassé avec 1 - p", en: "Quantile q p: F(q p) = p, exceeded with 1 - p"}, a: [1, 0.3]}
+      - {texte: {fr: "Exponentielle : moyenne thêta, sans mémoire", en: "Exponential: mean theta, memoryless"}, a: [2, 0.3]}
+      - {texte: {fr: "Pareto : queue lourde, comparer les quantiles", en: "Pareto: heavy tail, compare the quantiles"}, a: [3, 0.3]}
+    persos: [{nom: john-presente, x: 330, hauteur: 520}]
+    voix:
+      fr: ["Résumons. Pour un montant continu, une probabilité est une aire sous la densité. La fonction de répartition donne la probabilité d'être en dessous d'un seuil, et la survie celle de le dépasser.",
+           "Le quantile d'ordre p est le montant dont la fonction de répartition vaut p. Il est dépassé avec la probabilité un moins p. C'est la valeur à risque.",
+           "La loi exponentielle a pour moyenne thêta, pour survie e puissance moins x sur thêta, et elle n'a pas de mémoire.",
+           "La loi de Pareto a une queue lourde. À moyenne égale, elle rend les très gros sinistres bien plus probables. On compare donc toujours les quantiles élevés, pas seulement les moyennes. Les lois normale et lognormale viendront plus loin dans le parcours, après la loi normale."]
+      en: ["Let us sum up. For a continuous amount, a probability is an area under the density. The distribution function gives the probability of being below a threshold, and the survival function that of exceeding it.",
+           "The quantile of order p is the amount at which the distribution function equals p. It is exceeded with probability one minus p. It is the value at risk.",
+           "The exponential distribution has mean theta, survival e to the power minus x over theta, and no memory.",
+           "The Pareto distribution has a heavy tail. With the same mean, it makes very large claims much more likely. So we always compare the high quantiles, not only the means. The normal and lognormal distributions will come later in the path, after the normal distribution itself."]
+
+  - type: retenir
+    bruitages: [{nom: jingle, a: [2, 1.0, 0.4], volume: 2.5}]
+    pause_fin: 3.0
+    formule: 'P(X>x)=S(x)\qquad q_{p}=F^{-1}(p)'
+    phrase:
+      fr: "Un montant se décrit par sa densité ; le risque se lit dans la queue : survie et quantiles élevés."
+      en: "An amount is described by its density; the risk is read in the tail: survival and high quantiles."
+    bulle: {fr: "Ta réponse en commentaire !", en: "Your answer in the comments!"}
+    suite: {fr: "Vidéo suivante : Mutualisation et loi des grands nombres", en: "Next video: Risk pooling and the law of large numbers"}
+    voix:
+      fr: ["À retenir, un montant de sinistre se décrit par sa densité, et son risque se lit dans la queue, avec la survie et les quantiles élevés.",
+           "Et toi, voici ta question. Le montant d'un sinistre suit une loi exponentielle de moyenne mille euros. Quelle est la probabilité qu'un sinistre dépasse deux mille euros ? Donne ta réponse en commentaire, avec ton calcul ! Si cette séance t'a aidé, clique sur j'aime, partage la vidéo et abonne-toi pour suivre le parcours actuariel.",
+           "Merci d'avoir suivi cette séance, et bravo d'être allé jusqu'au bout ! Dans la prochaine vidéo, mutualisation et loi des grands nombres, tu découvriras pourquoi un assureur gagne en sécurité en assurant beaucoup de monde. À très bientôt !"]
+      en: ["Key takeaway, a claim amount is described by its density, and its risk is read in the tail, with the survival function and the high quantiles.",
+           "Now here is your question. The amount of a claim follows an exponential distribution with a mean of one thousand euros. What is the probability that a claim exceeds two thousand euros? Give your answer in the comments, with your calculation! If this session helped you, like the video, share it and subscribe to follow the actuarial path.",
+           "Thanks for watching this session, and well done for making it to the end! In the next video, risk pooling and the law of large numbers, you will discover why an insurer gains safety by insuring many people. See you very soon!"]
+
+verifier:
+  - {expression: "exp(-1.5)", attendu: 0.2231, tolerance: 0.00005, libelle: "Ex. 1.1 : e puissance -1,5"}
+  - {expression: "1 - exp(-1.5)", attendu: 0.7769, tolerance: 0.00005, libelle: "Ex. 1.1 : F(3 000)"}
+  - {expression: "1 - exp(-0.5)", attendu: 0.3935, tolerance: 0.00005, libelle: "Ex. 1.1 : F(1 000)"}
+  - {expression: "exp(-0.5) - exp(-1.5)", attendu: 0.3834, tolerance: 0.00005, libelle: "Ex. 1.1 : intervalle"}
+  - {expression: "1 / 0.5", attendu: 2, tolerance: 0.000001, libelle: "Erreur : densité en 0"}
+  - {expression: "1 - exp(-0.1 / 0.5)", attendu: 0.1813, tolerance: 0.00005, libelle: "Erreur : P(X au plus 0,1)"}
+  - {expression: "exp(-6000 / 3000)", attendu: 0.1353, tolerance: 0.00005, libelle: "Exercice 1.1 : S(6 000)"}
+  - {expression: "exp(-1)", attendu: 0.3679, tolerance: 0.00005, libelle: "Exercice 1.1 : S(3 000)"}
+  - {expression: "exp(-1) - exp(-2)", attendu: 0.2325, tolerance: 0.00005, libelle: "Exercice 1.1 : intervalle"}
+  - {expression: "log(0.01)", attendu: -4.6052, tolerance: 0.00005, libelle: "Ex. 2.1 : ln(0,01)"}
+  - {expression: "-2000 * log(0.01)", attendu: 9210.34, tolerance: 0.005, libelle: "Ex. 2.1 : quantile 99 %"}
+  - {expression: "exp(-9210.34 / 2000)", attendu: 0.01, tolerance: 0.000001, libelle: "Ex. 2.1 : vérification"}
+  - {expression: "exp(-5000 / 2000)", attendu: 0.0821, tolerance: 0.00005, libelle: "Ex. 2.2 : P(X > 5 000)"}
+  - {expression: "log(2)", attendu: 0.6931, tolerance: 0.00005, libelle: "Exercice 2.1 : ln 2"}
+  - {expression: "3000 * log(2)", attendu: 2079.44, tolerance: 0.005, libelle: "Exercice 2.1 : médiane"}
+  - {expression: "exp(-7000 / 2000) / exp(-5000 / 2000)", attendu: 0.3679, tolerance: 0.00005, libelle: "Ex. 3.1 : sans mémoire"}
+  - {expression: "exp(-2000 / 2000)", attendu: 0.3679, tolerance: 0.00005, libelle: "Ex. 3.1 : P(X > 2 000)"}
+  - {expression: "exp(-2000 / 4000)", attendu: 0.6065, tolerance: 0.00005, libelle: "Exercice 3.1"}
+  - {expression: "(4000 / 9000) ** 3", attendu: 0.0878, tolerance: 0.00005, libelle: "Ex. 4.1 : S(5 000)"}
+  - {expression: "64 / 729", attendu: 0.0878, tolerance: 0.00005, libelle: "Ex. 4.1 : 64/729"}
+  - {expression: "4000 / (3 - 1)", attendu: 2000, tolerance: 0.000001, libelle: "Ex. 4.1 : moyenne"}
+  - {expression: "3 * 4000 ** 2 / ((3 - 1) ** 2 * (3 - 2))", attendu: 12000000, tolerance: 0.5, libelle: "Ex. 4.1 : variance"}
+  - {expression: "(3 * 4000 ** 2 / 4) ** 0.5", attendu: 3464.10, tolerance: 0.005, libelle: "Ex. 4.1 : écart-type"}
+  - {expression: "100 * exp(-20000 / 2000)", attendu: 0.0045, tolerance: 0.00005, libelle: "Ex. 4.2 : exponentielle au-delà de 20 000 (%)"}
+  - {expression: "100 * (4000 / 24000) ** 3", attendu: 0.46, tolerance: 0.005, libelle: "Ex. 4.2 : Pareto au-delà de 20 000 (%)"}
+  - {expression: "1 / 216", attendu: 0.00463, tolerance: 0.000005, libelle: "Ex. 4.2 : 1/216"}
+  - {expression: "(4000 / 24000) ** 3 / exp(-10)", attendu: 102, tolerance: 0.5, libelle: "Ex. 4.2 : rapport"}
+  - {expression: "0.01 ** (-1 / 3)", attendu: 4.6416, tolerance: 0.00005, libelle: "Erreur : 0,01 puissance -1/3"}
+  - {expression: "4000 * (0.01 ** (-1 / 3) - 1)", attendu: 14566, tolerance: 0.5, libelle: "Erreur : quantile 99 % de Pareto"}
+  - {expression: "1000 / (2.5 - 1)", attendu: 666.67, tolerance: 0.005, libelle: "Exercice 4.1 : moyenne"}
+  - {expression: "0.01 ** (-1 / 2.5)", attendu: 6.3096, tolerance: 0.00005, libelle: "Exercice 4.1 : 0,01 puissance -0,4"}
+  - {expression: "1000 * (0.01 ** (-1 / 2.5) - 1)", attendu: 5309.57, tolerance: 0.005, libelle: "Exercice 4.1 : quantile 99 %"}
+  - {expression: "5309.57 / 666.67", attendu: 7.96, tolerance: 0.005, libelle: "Exercice 4.1 : près de 8 fois la moyenne"}
+  - {expression: "exp(-2000 / 1000)", attendu: 0.1353, tolerance: 0.00005, libelle: "Question du public : P(X > 2 000)"}
