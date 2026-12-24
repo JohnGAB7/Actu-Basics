@@ -497,8 +497,31 @@ def somme_iid(d: dict) -> int:
         raise PageInvalide("vecto somme_iid : « n » = 2 à 4 entiers croissants de 1 à 60")
     return len(n) + 1
 
+
+def esperance_totale(d: dict) -> int:
+    """Loi de l'espérance totale sur un arbre : une partition (2 à 4 « groupes » {nom, p, esperance[, variance]},
+    probabilités de somme 1), l'espérance conditionnelle E(X | groupe) au bout de chaque branche, les produits
+    p × E(X | groupe), puis E(X) = somme des produits ; avec « variance: true » (chaque groupe a sa variance), la loi
+    de la variance totale V(X) = E(V(X | G)) + V(E(X | G)). Étapes : groupes ; espérances conditionnelles ;
+    produits ; total (; variance totale)."""
+    _exiger(d, "groupes")
+    g = d["groupes"]
+    nombre = lambda v: isinstance(v, (int, float)) and not isinstance(v, bool)
+    if not isinstance(g, list) or not 2 <= len(g) <= 4:
+        raise PageInvalide("vecto esperance_totale : 2 à 4 groupes")
+    for x in g:
+        if not isinstance(x, dict) or not all(k in x for k in ("nom", "p", "esperance")):
+            raise PageInvalide("vecto esperance_totale : chaque groupe a nom, p et esperance")
+        if not nombre(x["p"]) or not 0 < x["p"] <= 1 or not nombre(x["esperance"]):
+            raise PageInvalide("vecto esperance_totale : p dans ]0 ; 1], esperance nombre")
+        if d.get("variance") and (not nombre(x.get("variance")) or x["variance"] < 0):
+            raise PageInvalide("vecto esperance_totale : « variance: true » demande une variance positive par groupe")
+    if abs(sum(x["p"] for x in g) - 1) > 1e-9:
+        raise PageInvalide("vecto esperance_totale : probabilités des groupes de somme 1")
+    return 5 if d.get("variance") else 4
+
 ANIMATIONS = {f.__name__: f for f in (axe_tronque, double_echelle, surface, puissances_10, somme, ecarts_moyenne,
                                       fraction_grille, histogramme, evenements, deux_des, frequence,
                                       arbre_choix, cases_choix, venn, anniversaires, tableau_croise, arbre_proba, loi_discrete,
                                       binomiale_arbre, loi_comptage, densite_aire, loi_jointe,
-                                      somme_iid)}
+                                      somme_iid, esperance_totale)}

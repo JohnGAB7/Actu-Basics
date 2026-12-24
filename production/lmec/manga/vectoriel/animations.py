@@ -2088,8 +2088,84 @@ def somme_iid(o, d):
     return [premier] + [suivant(i) for i in range(1, len(etats))] + [normale]
 
 
+# ---------------------------------------------------------------- loi de l'espérance totale (et de la variance totale)
+def esperance_totale(o, d):
+    mn, lg = o.mn, o.lg
+    x0, y0, x1, y1 = o.zone
+    groupes = d["groupes"]
+    nom = str(d.get("nom", "X"))
+    n = len(groupes)
+    avec_v = bool(d.get("variance"))
+    haut, bas = y0 + 40, y1 - (300 if avec_v else 190)
+    pas = (bas - haut) / n
+    rx, ry = x0 + 70, (haut + bas) / 2
+    gx, ex = x0 + 340, x0 + 600
+    N = lambda v: _nb(round(v, 4), lg, "x") if abs(v) >= 1e-12 else "0"
+    racine = mn.Dot(o.px(rx, ry), radius=o.lg_px(12), color=ENCRE)
+    branches, feuilles, produits = [], [], []
+    for i, g in enumerate(groupes):
+        cy = haut + pas * (i + 0.5)
+        carte = o.carte(o.texte(str(g["nom"]), 30, ENCRE), fond="#DCEBF7", marge=8, bord=4).move_to(o.px(gx, cy))
+        ligne = mn.Line(racine.get_center(), carte.get_left(), color=ENCRE, stroke_width=4)
+        et = o.carte(o.formule(_nb(g["p"], lg, "P"), taille=30), fond=BLANC, marge=4, bord=0).move_to(ligne.get_center())
+        branches.append(mn.VGroup(ligne, carte, et))
+        tex_e = rf"E({nom}\,|\,\text{{{g['nom']}}})={N(g['esperance'])}"
+        if avec_v:
+            tex_e += rf"\quad V={N(g['variance'])}"
+        f = o.carte(o.formule(tex_e, taille=38), fond=BLANC, marge=8, bord=4)
+        f.move_to(o.px(ex, cy), aligned_edge=mn.LEFT)
+        l2 = mn.Line(carte.get_right(), f.get_left(), color=ENCRE, stroke_width=4)
+        feuilles.append(mn.VGroup(l2, f))
+        prod = o.formule(_nb(g["p"], lg, "P") + r"\times " + N(g["esperance"]) + "=" + N(g["p"] * g["esperance"]),
+                         taille=42, couleur=ALERTE)
+        prod.next_to(f, mn.RIGHT, buff=o.lg_px(24))
+        if prod.get_right()[0] > o.px(x1 - 10, cy)[0]:
+            prod.scale_to_fit_width(o.px(x1 - 10, cy)[0] - f.get_right()[0] - o.lg_px(24)).next_to(f, mn.RIGHT, buff=o.lg_px(24))
+        produits.append(prod)
+    e = sum(g["p"] * g["esperance"] for g in groupes)
+    t_tex = rf"E({nom})=\sum P(G)\,E({nom}\,|\,G)=" + "+".join(N(g["p"] * g["esperance"]) for g in groupes) + "=" + N(e)
+    carte_tot = o.carte(o.formule(t_tex, taille=44), fond=OR, marge=16)
+    if carte_tot.width > o.lg_px(x1 - x0 - 40):
+        carte_tot.scale_to_fit_width(o.lg_px(x1 - x0 - 40))
+    carte_tot.move_to(o.px((x0 + x1) / 2, bas + 90))
+    etapes_v = []
+    if avec_v:
+        ev = sum(g["p"] * g["variance"] for g in groupes)
+        ve = sum(g["p"] * g["esperance"] ** 2 for g in groupes) - e * e
+        tex_v = (rf"V({nom})=E(V({nom}\,|\,G))+V(E({nom}\,|\,G))={N(ev)}+{N(ve)}={N(ev + ve)}")
+        carte_v = o.carte(o.formule(tex_v, taille=42), fond="#DCEBF7", marge=14)
+        if carte_v.width > o.lg_px(x1 - x0 - 40):
+            carte_v.scale_to_fit_width(o.lg_px(x1 - x0 - 40))
+        carte_v.move_to(o.px((x0 + x1) / 2, bas + 205))
+        o.dans_zone(carte_v)
+
+        def e_variance():
+            return o.Suite([[mn.FadeIn(carte_v, scale=1.15)]])
+        etapes_v = [e_variance]
+    o.dans_zone(carte_tot)
+
+    def e_groupes():
+        return o.Suite([[mn.FadeIn(racine)],
+                        [mn.LaggedStart(*[mn.Succession(mn.Create(b[0]), mn.FadeIn(b[1]), mn.FadeIn(b[2]))
+                                          for b in branches], lag_ratio=0.3)]])
+
+    def e_feuilles():
+        return o.Suite([[mn.LaggedStart(*[mn.Succession(mn.Create(f[0]), mn.FadeIn(f[1], shift=mn.RIGHT * 0.2))
+                                          for f in feuilles], lag_ratio=0.35)]])
+
+    def e_produits():
+        return o.Suite([[mn.LaggedStart(*[mn.Write(p_) for p_ in produits], lag_ratio=0.35)]])
+
+    def e_total():
+        return o.Suite([[mn.LaggedStart(*[mn.Indicate(p_, color=OR, scale_factor=1.12) for p_ in produits],
+                                        lag_ratio=0.3)],
+                        [mn.FadeIn(carte_tot, scale=1.15)]])
+
+    return [e_groupes, e_feuilles, e_produits, e_total] + etapes_v
+
+
 ANIMATIONS = {f.__name__: f for f in (axe_tronque, double_echelle, surface, puissances_10, somme, ecarts_moyenne,
                                       fraction_grille, histogramme, evenements, deux_des, frequence,
                                       arbre_choix, cases_choix, venn, anniversaires,
                                       tableau_croise, arbre_proba, loi_discrete, binomiale_arbre, loi_comptage, densite_aire,
-                                      loi_jointe, somme_iid)}
+                                      loi_jointe, somme_iid, esperance_totale)}

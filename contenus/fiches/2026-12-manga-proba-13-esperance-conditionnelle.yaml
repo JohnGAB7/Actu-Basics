@@ -1,0 +1,389 @@
+# Parcours probabilités, vidéo 13 (DEC-082, DEC-084) : « Espérance conditionnelle et loi de l'espérance totale ».
+# Écrite le 24/12/2026 par le fil « Produire la suite du Parcours probabilités », réservée sur l'issue #88. Validée
+# d'office une fois bien produite (DEC-101).
+# Compétences : S5.15 (loi conditionnelle, espérance conditionnelle E(Y | X = x), E(Y | X) comme variable aléatoire,
+# loi de l'espérance totale E(X) = E(E(X | Y)) et sa forme par partition, applications à l'assurance).
+# Prérequis : vidéo 11 (loi d'un couple, lois marginales) ; vidéo 5 (probabilités conditionnelles, probabilités
+# totales, Bayes) ; vidéo 6 (espérance). La loi de la variance totale viendra dans la vidéo 18.
+# Format étudiant : 2 chapitres, définitions formelles puis explication simple, démonstration, exemples résolus,
+# erreurs fréquentes, exercices gradués jusqu'au type examen P, synthèse = accroche (DEC-067), résumé, question au
+# public, appel à l'action au tutoiement, salutations et « À suivre » (DEC-057).
+# Montants fictifs. Actu-Basics Assurance / Insurance : entreprise fictive, annoncée comme telle.
+# Images : toutes déjà dans la banque (DEC-055) : plan animé rue-ecole-matin ; décors bureau-assurance, rue-ecole,
+# bibliotheque ; objets voiture, moto-taxi, de, pieces. Sons : rue-matin, bureau.
+# Animations vectorielles : loi_jointe (vidéo 11) et esperance_totale (nouvelle).
+id: 2026-12-manga-proba-13-esperance-conditionnelle
+type_fiche: manga
+langues: [fr, en]
+competence:
+  fr: "Calculer une loi et une espérance conditionnelles, interpréter E(Y | X) comme une variable aléatoire et utiliser la loi de l'espérance totale"
+  en: "Compute a conditional distribution and a conditional expectation, interpret E(Y | X) as a random variable and use the law of total expectation"
+validation:
+  statut: brouillon
+
+editions:
+  fr:
+    titre: "Espérance conditionnelle et espérance totale | Parcours probabilités 13"
+    miniature: "PRUDENT OU RISQUÉ ?"
+    description: >-
+      Treizième épisode du Parcours probabilités, du niveau bac jusqu'aux examens d'actuariat. Chez Actu-Basics
+      Assurance, 70 % des conducteurs sont prudents et 30 % risqués : combien de sinistres attendre pour un client
+      pris au hasard, et quelle part des sinistres vient des conducteurs risqués ? Tu apprends la loi
+      conditionnelle, l'espérance conditionnelle E(Y | X = x), puis E(Y | X) vue comme une variable aléatoire. Enfin,
+      la loi de l'espérance totale, démontrée et animée sur un arbre, un outil central de l'examen P. Actu-Basics
+      Assurance est une entreprise fictive. Définitions formelles, démonstration, erreurs fréquentes et exercices
+      corrigés jusqu'au type examen P. J'ai construit ce cours pour qu'un élève de terminale puisse aller, marche
+      après marche, jusqu'à l'examen P des actuaires.
+    hashtags: ["#probabilites", "#esperanceconditionnelle", "#actuariat", "#bac", "#examenP"]
+  en:
+    titre: "Conditional expectation and the law of total expectation | Probability path 13"
+    miniature: "SAFE OR RISKY?"
+    description: >-
+      Thirteenth episode of the Probability path, from high school to actuarial exams. At Actu-Basics Insurance, 70%
+      of drivers are careful and 30% are risky: how many claims should we expect for a client picked at random, and
+      what share of the claims comes from risky drivers? You learn the conditional distribution, the conditional
+      expectation E(Y | X = x), then E(Y | X) seen as a random variable. Finally, the law of total expectation, proven
+      and animated on a tree, a central tool of Exam P. Actu-Basics Insurance is a fictional company. Formal
+      definitions, proof, common mistakes and solved exercises up to Exam P level. I built this course so that a high
+      school student can climb, step by step, all the way to the actuarial Exam P.
+    hashtags: ["#probability", "#conditionalexpectation", "#actuarial", "#SOAExamP", "#statistics"]
+
+pages:
+  # ------------------------------------------------------------------ ouverture
+  - type: scene
+    decor_video: rue-ecole-matin
+    ambiance: rue-matin
+    bruitages: [{nom: jingle, a: [-1, 0.0], volume: 2.5}]
+    pause_debut: 3.0
+    opacite_decor: 0.65
+    profondeur: 30
+    objets: [{nom: voiture, x: 880, y: 680, hauteur: 170, anim: trace, a: [1, 0.2]}, {nom: moto-taxi, x: 1130, y: 660, hauteur: 200, anim: trace, a: [1, 0.5]}]
+    persos: [{nom: marvette-presente, x: 330, hauteur: 560}, {nom: john-reflechi, x: 1600, hauteur: 560, a: [1, 0.0]}]
+    bulles:
+      - {texte: {fr: "Prudent ou risqué ?", en: "Careful or risky?"}, x: 1280, y: 230, largeur: 400, a: [2, 0.2], queue: [0.8, 1.2]}
+    cartouche: {texte: {fr: "70 % de prudents (0,2 sinistre par an en moyenne), 30 % de risqués (1,5). Nombre moyen pour un client ? Part des sinistres des risqués ?", en: "70% careful drivers (0.2 claims a year on average), 30% risky (1.5). Mean for a client? Share of claims from risky drivers?"}, a: [3, 0.3]}
+    voix:
+      fr: ["Bonjour et bienvenue dans le Parcours probabilités d'Actu-Basics ! Voici la treizième vidéo du parcours, sur l'espérance conditionnelle et la loi de l'espérance totale.",
+           "Dans la rue, Marvette observe les conducteurs. Chez Actu-Basics Assurance, une entreprise fictive, soixante-dix pour cent des clients sont prudents, avec en moyenne zéro virgule deux sinistre par an. Les trente pour cent restants sont risqués, avec en moyenne un virgule cinq sinistre par an.",
+           "John ne sait pas, en signant un contrat, si le client est prudent ou risqué. Il doit pourtant prévoir le nombre moyen de sinistres.",
+           "À la fin de cette vidéo, tu sauras résoudre cette question d'examen. Quel est le nombre moyen de sinistres par an d'un client pris au hasard ? Et quelle part de tous les sinistres vient des conducteurs risqués ?"]
+      en: ["Hello and welcome to the Actu-Basics Probability path! This is the thirteenth video of the path, about conditional expectation and the law of total expectation.",
+           "In the street, Marvette watches the drivers. At Actu-Basics Insurance, a fictional company, seventy percent of clients are careful, with on average zero point two claims a year. The remaining thirty percent are risky, with on average one point five claims a year.",
+           "When signing a policy, John does not know whether the client is careful or risky. Yet he must predict the average number of claims.",
+           "By the end of this video, you will solve this exam question. What is the average number of claims a year for a client picked at random? And what share of all claims comes from risky drivers?"]
+
+  - type: scene
+    decor: bibliotheque
+    opacite_decor: 0.35
+    persos: [{nom: cubo-face, x: 960, hauteur: 520}]
+    bulles: [{texte: {fr: "Prérequis : vidéos 5, 6 et 11 !", en: "Prerequisite: videos 5, 6 and 11!"}, x: 960, y: 230, largeur: 640, a: [0, 0.2]}]
+    voix:
+      fr: ["Pour suivre cet épisode, tu as besoin de la vidéo cinq, les probabilités conditionnelles, les probabilités totales et la formule de Bayes, de la vidéo six, l'espérance, et de la vidéo onze, la loi d'un couple et ses lois marginales. Nous les rappellerons à chaque calcul."]
+      en: ["To follow this episode, you need video five, conditional probabilities, total probability and Bayes' formula, video six, the expected value, and video eleven, joint and marginal distributions. We will recall them at each calculation."]
+
+  - type: scene
+    titre: {fr: "AU PROGRAMME", en: "WHAT YOU WILL LEARN"}
+    x_liste: 880
+    liste:
+      - {texte: {fr: "L'espérance conditionnelle", en: "Conditional expectation"}, a: [1, 0.0]}
+      - {texte: {fr: "La loi de l'espérance totale", en: "The law of total expectation"}, a: [2, 0.0]}
+    persos: [{nom: cubo-tableau, x: 370, hauteur: 340}]
+    voix:
+      fr: ["Voici les deux chapitres de cet épisode.",
+           "Un, l'espérance conditionnelle, la moyenne d'une variable quand on connaît une information.",
+           "Deux, la loi de l'espérance totale, qui recolle les moyennes de chaque groupe pour obtenir la moyenne globale."]
+      en: ["Here are the two chapters of this episode.",
+           "One, conditional expectation, the mean of a variable when some information is known.",
+           "Two, the law of total expectation, which puts the means of each group back together to get the overall mean."]
+
+  # ------------------------------------------------------------------ chapitre 1 · espérance conditionnelle
+  - type: scene
+    titre: {fr: "CHAPITRE 1", en: "CHAPTER 1"}
+    sous_titre: {fr: "l'espérance conditionnelle", en: "conditional expectation"}
+    decor: bureau-assurance
+    decor_trace: true
+    ambiance: bureau
+    profondeur: 24
+    objets: [{nom: voiture, x: 1000, y: 680, hauteur: 160, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: andrea-presente, x: 330, hauteur: 560}, {nom: lina-reflechie, x: 1600, hauteur: 540, a: [1, 0.0]}]
+    bulles: [{texte: {fr: "Et si on sait déjà X ?", en: "What if we already know X?"}, x: 1280, y: 240, largeur: 420, a: [1, 0.2]}]
+    voix:
+      fr: ["Chapitre un. À la fin de ce chapitre, tu sauras calculer une loi et une espérance conditionnelles. Andrea reprend le tableau de la vidéo onze. X est le nombre de sinistres habitation, zéro, un ou deux, et Y le nombre de sinistres auto, zéro ou un.",
+           "Lina pose une question. Si l'on sait qu'un client a déjà eu deux sinistres habitation, combien de sinistres auto attendre en moyenne ? On ne regarde plus tout le tableau, seulement la ligne X égale deux."]
+      en: ["Chapter one. By the end of this chapter, you will be able to compute a conditional distribution and a conditional expectation. Andrea takes the table of video eleven again. X is the number of home claims, zero, one or two, and Y the number of car claims, zero or one.",
+           "Lina asks a question. If we know that a client has already had two home claims, how many car claims should we expect on average? We no longer look at the whole table, only at the row X equals two."]
+
+  - type: definition
+    style: tableau
+    perso_parle: false
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "loi et espérance conditionnelles", en: "conditional distribution and expectation"}
+    hypotheses:
+      fr: "Soit x une valeur avec P(X = x) non nulle. La loi de Y sachant X = x donne P(Y = y | X = x) = p(x, y) / P(X = x).\nL'espérance conditionnelle de Y sachant X = x est l'espérance de cette loi :"
+      en: "Let x be a value with P(X = x) not zero. The distribution of Y given X = x gives P(Y = y | X = x) = p(x, y) / P(X = x).\nThe conditional expectation of Y given X = x is the mean of this distribution:"
+    formule: 'P(Y=y\mid X=x)=\dfrac{p(x,y)}{P(X=x)}\qquad E(Y\mid X=x)=\sum_y y\,P(Y=y\mid X=x)'
+    lecture: {fr: "On divise la ligne par sa marge, puis on calcule une moyenne", en: "Divide the row by its margin, then compute a mean"}
+    voix:
+      fr: ["Définition. Soit x une valeur de X de probabilité non nulle. La loi de Y sachant X égale x donne, pour chaque y, la probabilité conditionnelle que Y vaille y sachant que X vaut x, égale à p de x y divisé par la probabilité que X vaille x, comme dans la vidéo cinq. L'espérance conditionnelle de Y sachant X égale x est l'espérance de cette loi.",
+           "En clair, on garde seulement la ligne X égale x du tableau. On divise chaque case par la marge de cette ligne, pour que la somme fasse un. Puis on calcule la moyenne de Y avec ces nouvelles probabilités."]
+      en: ["Definition. Let x be a value of X with non-zero probability. The distribution of Y given X equals x gives, for each y, the conditional probability that Y equals y given that X equals x, equal to p of x y divided by the probability that X equals x, as in video five. The conditional expectation of Y given X equals x is the mean of this distribution.",
+           "Put simply, we keep only the row X equals x of the table. We divide each cell by the margin of this row, so that the total is one. Then we compute the mean of Y with these new probabilities."]
+
+  - type: vecto
+    titre: {fr: "RAPPEL", en: "REMINDER"}
+    sous_titre: {fr: "le tableau de la vidéo 11", en: "the table of video 11"}
+    animation: loi_jointe
+    donnees:
+      x: [0, 1, 2]
+      y: [0, 1]
+      p: [[0.3, 0.2], [0.2, 0.1], [0.1, 0.1]]
+    etapes: [[0, 0.2], [0, 0.7], [1, 0.2]]
+    perso: andrea-presente
+    bulle: {fr: "Une ligne, une loi !", en: "One row, one distribution!"}
+    a_bulle: [1, 0.7]
+    voix:
+      fr: ["Voici le tableau de la loi du couple, avec ses marges. La ligne X égale deux contient zéro virgule un et zéro virgule un, pour une marge de zéro virgule deux.",
+           "Rappelons aussi les espérances globales, zéro virgule sept pour X et zéro virgule quatre pour Y, et la covariance positive, zéro virgule zéro deux. Elle annonce que Y a tendance à grandir avec X. L'espérance conditionnelle va le montrer ligne par ligne."]
+      en: ["Here is the joint distribution table, with its margins. The row X equals two contains zero point one and zero point one, for a margin of zero point two.",
+           "Let us also recall the overall means, zero point seven for X and zero point four for Y, and the positive covariance, zero point zero two. It suggests that Y tends to grow with X. Conditional expectation will show it row by row."]
+
+  - type: calcul
+    titre: {fr: "EXEMPLE 1.1", en: "EXAMPLE 1.1"}
+    sous_titre: {fr: "espérance de Y ligne par ligne", en: "mean of Y row by row"}
+    taille: 50
+    lignes:
+      - {tex: {fr: 'X=2\ :\ P(Y=1\mid X=2)=\dfrac{0{,}1}{0{,}2}=0{,}5\qquad E(Y\mid X=2)=0{,}5', en: 'X=2:\ P(Y=1\mid X=2)=\dfrac{0.1}{0.2}=0.5\qquad E(Y\mid X=2)=0.5'}, a: [0, 0.5]}
+      - {tex: {fr: 'X=0\ :\ E(Y\mid X=0)=\dfrac{0{,}2}{0{,}5}=0{,}4\qquad X=1\ :\ E(Y\mid X=1)=\dfrac{0{,}1}{0{,}3}=\dfrac{1}{3}', en: 'X=0:\ E(Y\mid X=0)=\dfrac{0.2}{0.5}=0.4\qquad X=1:\ E(Y\mid X=1)=\dfrac{0.1}{0.3}=\dfrac{1}{3}'}, a: [1, 0.4]}
+    resultat: {tex: {fr: 'E(Y\mid X)\in\{0{,}4\,;\ 1/3\,;\ 0{,}5\}\ \text{avec les probabilités }0{,}5\,;\ 0{,}3\,;\ 0{,}2', en: 'E(Y\mid X)\in\{0.4,\ 1/3,\ 0.5\}\ \text{with probabilities }0.5,\ 0.3,\ 0.2'}, a: [2, 0.3]}
+    voix:
+      fr: ["Exemple résolu. Sachant X égale deux, on divise la ligne par sa marge, zéro virgule deux. Y vaut zéro ou un avec les probabilités zéro virgule cinq et zéro virgule cinq. L'espérance conditionnelle vaut zéro fois zéro virgule cinq plus un fois zéro virgule cinq, soit zéro virgule cinq. Elle dépasse la moyenne globale de Y, zéro virgule quatre.",
+           "De même, sachant X égale zéro, la probabilité que Y vaille un est zéro virgule deux sur zéro virgule cinq, zéro virgule quatre, et c'est aussi l'espérance conditionnelle. Sachant X égale un, elle vaut zéro virgule un sur zéro virgule trois, un tiers.",
+           "Remarque importante. Avant de connaître X, l'espérance conditionnelle de Y sachant X est elle-même aléatoire. Elle vaut zéro virgule quatre, un tiers ou zéro virgule cinq, avec les probabilités de X, zéro virgule cinq, zéro virgule trois et zéro virgule deux. C'est une variable aléatoire, que l'on note E de Y sachant X."]
+      en: ["Worked example. Given X equals two, we divide the row by its margin, zero point two. Y equals zero or one with probabilities zero point five and zero point five. The conditional expectation is zero times zero point five plus one times zero point five, that is zero point five. It exceeds the overall mean of Y, zero point four.",
+           "Likewise, given X equals zero, the probability that Y equals one is zero point two over zero point five, zero point four, and this is also the conditional expectation. Given X equals one, it is zero point one over zero point three, one third.",
+           "Important remark. Before X is known, the conditional expectation of Y given X is itself random. It equals zero point four, one third or zero point five, with the probabilities of X, zero point five, zero point three and zero point two. It is a random variable, written E of Y given X."]
+
+  - type: erreur
+    titre: {fr: "ERREUR FRÉQUENTE", en: "COMMON MISTAKE"}
+    bulle: {fr: "E(Y | X = 2) = 1 × 0,1 ?", en: "E(Y | X = 2) = 1 × 0.1?"}
+    faux: {fr: 'E(Y\mid X=2)=0\times 0{,}1+1\times 0{,}1=0{,}1', en: 'E(Y\mid X=2)=0\times 0.1+1\times 0.1=0.1'}
+    explication: {fr: '\text{Les cases de la ligne ne somment pas à 1 : il faut diviser par 0,2}', en: '\text{The row cells do not sum to 1: divide by 0.2}'}
+    cartouche: {fr: "Une loi conditionnelle doit avoir une somme égale à 1.", en: "A conditional distribution must sum to 1."}
+    correction: {fr: 'E(Y\mid X=2)=1\times\dfrac{0{,}1}{0{,}2}=0{,}5', en: 'E(Y\mid X=2)=1\times\dfrac{0.1}{0.2}=0.5'}
+    voix:
+      fr: ["Erreur fréquente, oublier de diviser par la marge. Certains calculent l'espérance de Y sachant X égale deux directement avec les cases du tableau, et trouvent un fois zéro virgule un, soit zéro virgule un.",
+           "C'est faux. Les cases de la ligne ont pour somme zéro virgule deux, pas un. Ce sont des probabilités jointes, pas conditionnelles. Il faut diviser par la marge, zéro virgule deux, et l'on trouve zéro virgule cinq. Vérifie toujours que ta loi conditionnelle a une somme égale à un."]
+      en: ["A common mistake is forgetting to divide by the margin. Some compute the mean of Y given X equals two directly with the cells of the table, and find one times zero point one, that is zero point one.",
+           "It is wrong. The cells of the row sum to zero point two, not one. They are joint probabilities, not conditional ones. We must divide by the margin, zero point two, and we find zero point five. Always check that your conditional distribution sums to one."]
+
+  - type: exercice
+    sous_titre: {fr: "exercice 1.1 · application", en: "exercise 1.1 · direct application"}
+    pause: 8
+    enonce:
+      fr: "Y vaut 0, 1 ou 2. Ligne X = 1 du tableau : 0,1 ; 0,2 ; 0,1.\nLoi de Y sachant X = 1 ? E(Y | X = 1) ?"
+      en: "Y is 0, 1 or 2. Row X = 1 of the table: 0.1; 0.2; 0.1.\nDistribution of Y given X = 1? E(Y | X = 1)?"
+    taille: 52
+    lignes:
+      - {tex: {fr: 'P(X=1)=0{,}4\qquad \text{loi}\ :\ 0{,}25\,;\ 0{,}5\,;\ 0{,}25', en: 'P(X=1)=0.4\qquad \text{distribution}:\ 0.25,\ 0.5,\ 0.25'}, a: [1, 0.5]}
+    resultat: {tex: {fr: 'E(Y\mid X=1)=0\times 0{,}25+1\times 0{,}5+2\times 0{,}25=1', en: 'E(Y\mid X=1)=0\times 0.25+1\times 0.5+2\times 0.25=1'}}
+    voix:
+      fr: ["À toi ! Y vaut zéro, un ou deux. Dans le tableau de la loi d'un couple, la ligne X égale un contient zéro virgule un, zéro virgule deux et zéro virgule un. Donne la loi de Y sachant X égale un, puis l'espérance conditionnelle. Mets la vidéo sur pause.",
+           "La marge de la ligne vaut zéro virgule un plus zéro virgule deux plus zéro virgule un, soit zéro virgule quatre. On divise chaque case par zéro virgule quatre, et l'on obtient zéro virgule vingt-cinq, zéro virgule cinq et zéro virgule vingt-cinq. La somme fait bien un.",
+           "L'espérance conditionnelle vaut zéro fois zéro virgule vingt-cinq, plus un fois zéro virgule cinq, plus deux fois zéro virgule vingt-cinq, soit exactement un."]
+      en: ["Your turn! Y is zero, one or two. In a joint distribution table, the row X equals one contains zero point one, zero point two and zero point one. Give the distribution of Y given X equals one, then the conditional expectation. Pause the video.",
+           "The margin of the row is zero point one plus zero point two plus zero point one, that is zero point four. We divide each cell by zero point four, and we get zero point two five, zero point five and zero point two five. The total is indeed one.",
+           "The conditional expectation is zero times zero point two five, plus one times zero point five, plus two times zero point two five, that is exactly one."]
+
+  # ------------------------------------------------------------------ chapitre 2 · espérance totale
+  - type: scene
+    titre: {fr: "CHAPITRE 2", en: "CHAPTER 2"}
+    sous_titre: {fr: "la loi de l'espérance totale", en: "the law of total expectation"}
+    decor: rue-ecole
+    decor_trace: true
+    ambiance: rue-matin
+    profondeur: 24
+    objets: [{nom: moto-taxi, x: 1000, y: 660, hauteur: 200, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: john-explique, x: 330, hauteur: 560}, {nom: marvette-reflechie, x: 1600, hauteur: 560, a: [1, 0.0]}]
+    bulles: [{texte: {fr: "Une moyenne de moyennes ?", en: "A mean of means?"}, x: 1280, y: 240, largeur: 420, a: [1, 0.2]}]
+    voix:
+      fr: ["Chapitre deux. À la fin de ce chapitre, tu sauras utiliser la loi de l'espérance totale. Revenons aux conducteurs. John connaît la moyenne de chaque groupe, prudents et risqués, et la taille de chaque groupe.",
+           "Marvette propose de faire la moyenne des deux moyennes. Mais les groupes n'ont pas la même taille. Il faut une moyenne pondérée, et c'est exactement ce que dit la loi de l'espérance totale."]
+      en: ["Chapter two. By the end of this chapter, you will be able to use the law of total expectation. Back to the drivers. John knows the mean of each group, careful and risky, and the size of each group.",
+           "Marvette suggests averaging the two means. But the groups do not have the same size. We need a weighted mean, and this is exactly what the law of total expectation says."]
+
+  - type: definition
+    style: tableau
+    perso_parle: false
+    titre: {fr: "THÉORÈME", en: "THEOREM"}
+    sous_titre: {fr: "loi de l'espérance totale", en: "law of total expectation"}
+    hypotheses:
+      fr: "Si les événements B1, …, Bk forment une partition de l'univers, l'espérance de X est la moyenne des espérances\nconditionnelles, pondérée par les probabilités des groupes. Pour deux variables, E(X) = E(E(X | Y)) :"
+      en: "If the events B1, …, Bk form a partition of the sample space, the mean of X is the average of the conditional means,\nweighted by the probabilities of the groups. For two variables, E(X) = E(E(X | Y)):"
+    formule: 'E(X)=\sum_{i}P(B_i)\,E(X\mid B_i)\qquad E(X)=E(E(X\mid Y))'
+    lecture: {fr: "La moyenne globale est la moyenne pondérée des moyennes de groupe", en: "The overall mean is the weighted mean of the group means"}
+    voix:
+      fr: ["Théorème, la loi de l'espérance totale. Si les événements B un à B k forment une partition de l'univers, l'espérance de X est la somme des probabilités de B i fois l'espérance de X sachant B i. Pour deux variables, l'espérance de X est l'espérance de la variable aléatoire E de X sachant Y.",
+           "Démontrons-la pour des variables discrètes. La somme sur y de P de Y égale y, fois la somme sur x de x fois P de X égale x sachant Y égale y, fait apparaître la probabilité jointe. On échange les sommes, et la somme sur y des probabilités jointes donne la marge de X. Il reste la somme des x fois P de X égale x, c'est-à-dire l'espérance de X. C'est la formule des probabilités totales de la vidéo cinq, appliquée aux moyennes."]
+      en: ["Theorem, the law of total expectation. If the events B one to B k form a partition of the sample space, the mean of X is the sum of the probabilities of B i times the mean of X given B i. For two variables, the mean of X is the mean of the random variable E of X given Y.",
+           "Let us prove it for discrete variables. The sum over y of P of Y equals y, times the sum over x of x times P of X equals x given Y equals y, brings out the joint probability. We swap the sums, and the sum over y of the joint probabilities gives the margin of X. What remains is the sum of x times P of X equals x, that is the mean of X. It is the law of total probability of video five, applied to means."]
+
+  - type: calcul
+    titre: {fr: "VÉRIFICATION", en: "CHECK"}
+    sous_titre: {fr: "sur le tableau de la vidéo 11", en: "on the table of video 11"}
+    taille: 52
+    lignes:
+      - {tex: {fr: 'E(E(Y\mid X))=0{,}5\times 0{,}4+0{,}3\times\dfrac{1}{3}+0{,}2\times 0{,}5', en: 'E(E(Y\mid X))=0.5\times 0.4+0.3\times\dfrac{1}{3}+0.2\times 0.5'}, a: [0, 0.5]}
+      - {tex: {fr: '=0{,}2+0{,}1+0{,}1=0{,}4', en: '=0.2+0.1+0.1=0.4'}, a: [0, 0.9]}
+    resultat: {tex: {fr: 'E(Y)=0{,}4\quad\text{: on retrouve la marge}', en: 'E(Y)=0.4\quad\text{: the margin again}'}, a: [1, 0.3]}
+    voix:
+      fr: ["Vérifions sur notre tableau. L'espérance de la variable E de Y sachant X vaut zéro virgule cinq fois zéro virgule quatre, plus zéro virgule trois fois un tiers, plus zéro virgule deux fois zéro virgule cinq. Cela donne zéro virgule deux plus zéro virgule un plus zéro virgule un, soit zéro virgule quatre.",
+           "C'est bien l'espérance de Y lue dans les marges, zéro virgule quatre. La moyenne des moyennes conditionnelles, pondérée par les probabilités de X, redonne la moyenne globale."]
+      en: ["Let us check on our table. The mean of the variable E of Y given X is zero point five times zero point four, plus zero point three times one third, plus zero point two times zero point five. This gives zero point two plus zero point one plus zero point one, that is zero point four.",
+           "It is indeed the mean of Y read in the margins, zero point four. The mean of the conditional means, weighted by the probabilities of X, gives back the overall mean."]
+
+  - type: vecto
+    titre: {fr: "EXEMPLE 2.1", en: "EXAMPLE 2.1"}
+    sous_titre: {fr: "prudents et risqués", en: "careful and risky drivers"}
+    animation: esperance_totale
+    donnees:
+      nom: N
+      groupes:
+        - {nom: {fr: "Prudents", en: "Careful"}, p: 0.7, esperance: 0.2}
+        - {nom: {fr: "Risqués", en: "Risky"}, p: 0.3, esperance: 1.5}
+    etapes: [[0, 0.3], [1, 0.2], [2, 0.2], [2, 0.8]]
+    perso: john-presente
+    bulle: {fr: "Pondérer, pas juste moyenner !", en: "Weight, don't just average!"}
+    a_bulle: [2, 0.9]
+    voix:
+      fr: ["Exemple résolu. Soit N le nombre de sinistres d'un client pris au hasard. La partition comporte deux groupes, les prudents, avec la probabilité zéro virgule sept, et les risqués, avec zéro virgule trois.",
+           "Au bout de chaque branche, l'espérance conditionnelle. Zéro virgule deux sinistre par an pour un prudent, un virgule cinq pour un risqué.",
+           "On multiplie le long de chaque branche. Zéro virgule sept fois zéro virgule deux, zéro virgule quatorze. Zéro virgule trois fois un virgule cinq, zéro virgule quarante-cinq.",
+           "On additionne, et l'espérance de N vaut zéro virgule quatorze plus zéro virgule quarante-cinq, soit zéro virgule cinquante-neuf sinistre par an. La moyenne simple des deux moyennes, zéro virgule quatre-vingt-cinq, aurait été fausse."]
+      en: ["Worked example. Let N be the number of claims of a client picked at random. The partition has two groups, careful drivers, with probability zero point seven, and risky drivers, with zero point three.",
+           "At the end of each branch, the conditional expectation. Zero point two claims a year for a careful driver, one point five for a risky one.",
+           "We multiply along each branch. Zero point seven times zero point two, zero point one four. Zero point three times one point five, zero point four five.",
+           "We add up, and the mean of N is zero point one four plus zero point four five, that is zero point five nine claims a year. The simple average of the two means, zero point eight five, would have been wrong."]
+
+  - type: qcm
+    sous_titre: {fr: "exercice 2.1 · piège", en: "exercise 2.1 · trap"}
+    pause: 8
+    enonce:
+      fr: "On lance un dé équilibré, qui donne N. Puis on lance N pièces équilibrées. Nombre moyen de piles ?"
+      en: "We roll a fair die, which gives N. Then we toss N fair coins. Average number of heads?"
+    choix:
+      - {fr: "3,5", en: "3.5"}
+      - {fr: "0,5", en: "0.5"}
+      - {fr: "3", en: "3"}
+      - {fr: "1,75", en: "1.75"}
+    bonne: 3
+    barrer: [{choix: 0, a: [1, 0.25]}, {choix: 1, a: [1, 0.55]}, {choix: 2, a: [1, 0.85]}]
+    a_bonne: [2, 0.3]
+    voix:
+      fr: ["À toi ! On lance un dé équilibré, qui donne un nombre N. Puis on lance N pièces équilibrées. Quel est le nombre moyen de piles ? Mets la vidéo sur pause.",
+           "Ce n'est pas trois virgule cinq, qui est le nombre moyen de pièces lancées, pas de piles. Ce n'est pas zéro virgule cinq, la probabilité d'un pile. Et trois serait la moyenne de piles avec six pièces.",
+           "La bonne réponse est D. Sachant N, le nombre de piles suit la loi binomiale de paramètres N et un demi, d'espérance N sur deux. Par la loi de l'espérance totale, la moyenne vaut l'espérance de N sur deux, trois virgule cinq sur deux, soit un virgule soixante-quinze."]
+      en: ["Your turn! We roll a fair die, which gives a number N. Then we toss N fair coins. What is the average number of heads? Pause the video.",
+           "It is not three point five, which is the average number of coins tossed, not of heads. It is not zero point five, the probability of one head. And three would be the average number of heads with six coins.",
+           "The right answer is D. Given N, the number of heads follows the binomial distribution with parameters N and one half, with mean N over two. By the law of total expectation, the average is the mean of N over two, three point five over two, that is one point seven five."]
+
+  - type: exercice
+    sous_titre: {fr: "exercice 2.2 · type examen", en: "exercise 2.2 · exam style"}
+    pause: 8
+    enonce:
+      fr: "60 % petits (400 €), 30 % moyens (2 000 €), 10 % graves (15 000 €).\n(a) Coût moyen ? (b) Part du coût due aux graves ?"
+      en: "60% small (400), 30% medium (2,000), 10% severe (15,000).\n(a) Mean cost? (b) Share of the cost due to severe claims?"
+    taille: 52
+    lignes:
+      - {tex: {fr: '(a)\ 0{,}6\times 400+0{,}3\times 2000+0{,}1\times 15\,000=240+600+1500=2340', en: '(a)\ 0.6\times 400+0.3\times 2000+0.1\times 15{,}000=240+600+1500=2340'}, a: [1, 0.5]}
+    resultat: {tex: {fr: '(b)\ \dfrac{1500}{2340}\approx 0{,}641\quad\text{soit environ }64\ \%', en: '(b)\ \dfrac{1500}{2340}\approx 0.641\quad\text{about }64\%'}}
+    voix:
+      fr: ["Exercice de type examen. Chez Actu-Basics Assurance, entreprise fictive, soixante pour cent des sinistres sont petits, de coût moyen quatre cents euros, trente pour cent sont moyens, de coût moyen deux mille euros, et dix pour cent sont graves, de coût moyen quinze mille euros. Calcule le coût moyen d'un sinistre, puis la part du coût total due aux sinistres graves. Mets la vidéo sur pause.",
+           "Par la loi de l'espérance totale, le coût moyen vaut zéro virgule six fois quatre cents, deux cent quarante, plus zéro virgule trois fois deux mille, six cents, plus zéro virgule un fois quinze mille, mille cinq cents. Au total, deux mille trois cent quarante euros.",
+           "Les sinistres graves apportent mille cinq cents euros sur les deux mille trois cent quarante de la moyenne. Leur part vaut mille cinq cents sur deux mille trois cent quarante, environ zéro virgule six cent quarante et un. Un sinistre sur dix fait près des deux tiers du coût."]
+      en: ["Exam-style exercise. At Actu-Basics Insurance, a fictional company, sixty percent of claims are small, with mean cost four hundred, thirty percent are medium, with mean cost two thousand, and ten percent are severe, with mean cost fifteen thousand. Compute the mean cost of a claim, then the share of the total cost due to severe claims. Pause the video.",
+           "By the law of total expectation, the mean cost is zero point six times four hundred, two hundred and forty, plus zero point three times two thousand, six hundred, plus zero point one times fifteen thousand, one thousand five hundred. In total, two thousand three hundred and forty.",
+           "Severe claims contribute one thousand five hundred out of the two thousand three hundred and forty of the mean. Their share is one thousand five hundred over two thousand three hundred and forty, about zero point six four one. One claim in ten makes almost two thirds of the cost."]
+
+  - type: erreur
+    titre: {fr: "ERREUR FRÉQUENTE", en: "COMMON MISTAKE"}
+    bulle: {fr: "Moyenne simple ?", en: "Simple mean?"}
+    faux: {fr: 'E(N)=\dfrac{0{,}2+1{,}5}{2}=0{,}85', en: 'E(N)=\dfrac{0.2+1.5}{2}=0.85'}
+    explication: {fr: '\text{Les groupes n’ont pas la même probabilité : il faut pondérer}', en: '\text{The groups do not have the same probability: weight them}'}
+    cartouche: {fr: "Moyenne simple seulement si tous les groupes ont la même probabilité.", en: "A simple mean only if all groups have the same probability."}
+    correction: {fr: 'E(N)=0{,}7\times 0{,}2+0{,}3\times 1{,}5=0{,}59', en: 'E(N)=0.7\times 0.2+0.3\times 1.5=0.59'}
+    voix:
+      fr: ["Erreur fréquente, faire la moyenne simple des moyennes. Certains calculent zéro virgule deux plus un virgule cinq, divisé par deux, soit zéro virgule quatre-vingt-cinq sinistre par an.",
+           "C'est faux. Cette moyenne simple suppose que les deux groupes ont la même taille. Or il y a soixante-dix pour cent de prudents. Il faut pondérer par les probabilités des groupes, et l'on trouve zéro virgule cinquante-neuf. L'erreur surestimerait les sinistres de près de quarante-cinq pour cent."]
+      en: ["A common mistake is taking the simple mean of the means. Some compute zero point two plus one point five, divided by two, that is zero point eight five claims a year.",
+           "It is wrong. This simple mean assumes that both groups have the same size. Yet seventy percent are careful drivers. We must weight by the probabilities of the groups, and we find zero point five nine. The mistake would overestimate claims by almost forty-five percent."]
+
+  # ------------------------------------------------------------------ synthèse (question d'ouverture)
+  - type: exercice
+    sous_titre: {fr: "synthèse · type examen", en: "review · exam style"}
+    pause: 8
+    enonce:
+      fr: "Prudents : 70 %, 0,2 sinistre par an. Risqués : 30 %, 1,5.\n(a) Moyenne par client ? (b) Part des sinistres des risqués ?"
+      en: "Careful: 70%, 0.2 claims a year. Risky: 30%, 1.5.\n(a) Mean per client? (b) Share of claims from risky drivers?"
+    taille: 52
+    lignes:
+      - {tex: {fr: '(a)\ E(N)=0{,}7\times 0{,}2+0{,}3\times 1{,}5=0{,}14+0{,}45=0{,}59', en: '(a)\ E(N)=0.7\times 0.2+0.3\times 1.5=0.14+0.45=0.59'}, a: [1, 0.5]}
+    resultat: {tex: {fr: '(b)\ \dfrac{0{,}45}{0{,}59}\approx 0{,}763\quad\text{soit environ }76\ \%', en: '(b)\ \dfrac{0.45}{0.59}\approx 0.763\quad\text{about }76\%'}}
+    voix:
+      fr: ["Exercice de synthèse, c'est la question du début. Soixante-dix pour cent des clients sont prudents, avec zéro virgule deux sinistre par an en moyenne, et trente pour cent sont risqués, avec un virgule cinq. Calcule le nombre moyen de sinistres d'un client pris au hasard, puis la part de tous les sinistres due aux conducteurs risqués. Mets la vidéo sur pause.",
+           "Par la loi de l'espérance totale, zéro virgule sept fois zéro virgule deux plus zéro virgule trois fois un virgule cinq, soit zéro virgule quatorze plus zéro virgule quarante-cinq, zéro virgule cinquante-neuf sinistre par an.",
+           "Sur les zéro virgule cinquante-neuf sinistres moyens, zéro virgule quarante-cinq viennent des risqués. Leur part vaut zéro virgule quarante-cinq sur zéro virgule cinquante-neuf, environ zéro virgule sept cent soixante-trois. C'est l'esprit de la formule de Bayes. Trente pour cent des clients causent plus des trois quarts des sinistres. John a sa réponse."]
+      en: ["Review exercise, this is the question from the start. Seventy percent of clients are careful, with zero point two claims a year on average, and thirty percent are risky, with one point five. Compute the average number of claims of a client picked at random, then the share of all claims due to risky drivers. Pause the video.",
+           "By the law of total expectation, zero point seven times zero point two plus zero point three times one point five, that is zero point one four plus zero point four five, zero point five nine claims a year.",
+           "Out of the zero point five nine average claims, zero point four five come from risky drivers. Their share is zero point four five over zero point five nine, about zero point seven six three. This is the spirit of Bayes' formula. Thirty percent of the clients cause more than three quarters of the claims. John has his answer."]
+
+  # ------------------------------------------------------------------ clôture
+  - type: scene
+    titre: {fr: "RÉSUMÉ", en: "SUMMARY"}
+    x_liste: 640
+    liste:
+      - {texte: {fr: "Loi conditionnelle : ligne / marge", en: "Conditional distribution: row / margin"}, a: [0, 0.3]}
+      - {texte: {fr: "E(Y | X) est une variable aléatoire", en: "E(Y | X) is a random variable"}, a: [0, 0.8]}
+      - {texte: {fr: "E(X) = somme de P(Bi) E(X | Bi)", en: "E(X) = sum of P(Bi) E(X | Bi)"}, a: [1, 0.2]}
+      - {texte: {fr: "E(X) = E(E(X | Y))", en: "E(X) = E(E(X | Y))"}, a: [2, 0.1]}
+    persos: [{nom: marvette-joie, x: 330, hauteur: 540}]
+    voix:
+      fr: ["Résumons. La loi de Y sachant X égale x s'obtient en divisant la ligne du tableau par sa marge. L'espérance conditionnelle est l'espérance de cette loi. Avant de connaître X, E de Y sachant X est une variable aléatoire.",
+           "La loi de l'espérance totale dit que la moyenne globale est la moyenne pondérée des moyennes de chaque groupe, avec les probabilités des groupes comme poids.",
+           "Sous sa forme générale, l'espérance de X est l'espérance de E de X sachant Y. Dans la vidéo dix-huit, la même idée donnera la loi de la variance totale."]
+      en: ["Let us sum up. The distribution of Y given X equals x is obtained by dividing the row of the table by its margin. The conditional expectation is the mean of this distribution. Before X is known, E of Y given X is a random variable.",
+           "The law of total expectation says that the overall mean is the weighted mean of the means of each group, with the probabilities of the groups as weights.",
+           "In its general form, the mean of X is the mean of E of X given Y. In video eighteen, the same idea will give the law of total variance."]
+
+  - type: retenir
+    bruitages: [{nom: jingle, a: [2, 1.0, 0.4], volume: 2.5}]
+    pause_fin: 3.0
+    formule: 'E(X)=E(E(X\mid Y))=\sum_i P(B_i)\,E(X\mid B_i)'
+    phrase:
+      fr: "La moyenne globale est la moyenne pondérée des moyennes de groupe."
+      en: "The overall mean is the weighted mean of the group means."
+    bulle: {fr: "Ta réponse en commentaire !", en: "Your answer in the comments!"}
+    suite: {fr: "Vidéo 14 : Fonction de répartition, quantiles et changement de variable", en: "Video 14: Distribution functions, percentiles and transformations"}
+    voix:
+      fr: ["À retenir, l'espérance globale est la moyenne pondérée des espérances conditionnelles, E de X égale E de E de X sachant Y.",
+           "Et toi, voici ta question. Si la part des conducteurs risqués passait de trente à quarante pour cent, quel serait le nombre moyen de sinistres par client ? Dis-le en commentaire ! Si cet épisode t'a aidé, clique sur j'aime, partage la vidéo et abonne-toi pour suivre le parcours probabilités.",
+           "Merci d'avoir suivi cet épisode, et bravo d'être allé jusqu'au bout ! Dans la prochaine vidéo, on entrera dans le niveau trois, vers l'examen P, avec la fonction de répartition, les quantiles et le changement de variable. Merci de m'avoir suivi, et à très bientôt !"]
+      en: ["Key takeaway, the overall mean is the weighted mean of the conditional means, E of X equals E of E of X given Y.",
+           "Now here is your question. If the share of risky drivers went from thirty to forty percent, what would the average number of claims per client be? Tell us in the comments! If this episode helped you, like the video, share it and subscribe to follow the probability path.",
+           "Thanks for watching this episode, and well done for making it to the end! In the next video, we will enter level three, towards Exam P, with distribution functions, percentiles and transformations. Thank you for watching, and see you very soon!"]
+
+verifier:
+  - {expression: "0.1 / 0.2", attendu: 0.5, tolerance: 0.0000001, libelle: "Ex. 1.1 : P(Y = 1 | X = 2)"}
+  - {expression: "0.2 / 0.5", attendu: 0.4, tolerance: 0.0000001, libelle: "Ex. 1.1 : E(Y | X = 0)"}
+  - {expression: "0.1 / 0.3", attendu: 0.3333, tolerance: 0.0005, libelle: "Ex. 1.1 : E(Y | X = 1)"}
+  - {expression: "0.5 * 0.4 + 0.3 / 3 + 0.2 * 0.5", attendu: 0.4, tolerance: 0.0000001, libelle: "Vérification : E(E(Y | X))"}
+  - {expression: "0.1 + 0.2 + 0.1", attendu: 0.4, tolerance: 0.0000001, libelle: "Exercice 1.1 : marge"}
+  - {expression: "0.1 / 0.4", attendu: 0.25, tolerance: 0.0000001, libelle: "Exercice 1.1 : loi conditionnelle"}
+  - {expression: "1 * 0.5 + 2 * 0.25", attendu: 1, tolerance: 0.0000001, libelle: "Exercice 1.1 : E(Y | X = 1)"}
+  - {expression: "0.7 * 0.2 + 0.3 * 1.5", attendu: 0.59, tolerance: 0.0000001, libelle: "Ex. 2.1 et synthèse a"}
+  - {expression: "(0.2 + 1.5) / 2", attendu: 0.85, tolerance: 0.0000001, libelle: "Erreur : moyenne simple"}
+  - {expression: "0.85 / 0.59 - 1", attendu: 0.44, tolerance: 0.01, libelle: "Erreur : surestimation"}
+  - {expression: "3.5 / 2", attendu: 1.75, tolerance: 0.0000001, libelle: "Exercice 2.1 (QCM)"}
+  - {expression: "0.6 * 400 + 0.3 * 2000 + 0.1 * 15000", attendu: 2340, tolerance: 0.0000001, libelle: "Exercice 2.2 a"}
+  - {expression: "1500 / 2340", attendu: 0.641, tolerance: 0.0005, libelle: "Exercice 2.2 b"}
+  - {expression: "0.45 / 0.59", attendu: 0.763, tolerance: 0.0005, libelle: "Synthèse b"}
+  - {expression: "0.6 * 0.2 + 0.4 * 1.5", attendu: 0.72, tolerance: 0.0000001, libelle: "Question au public"}
