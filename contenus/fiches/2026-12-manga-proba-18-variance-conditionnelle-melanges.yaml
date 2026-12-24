@@ -1,0 +1,449 @@
+# Parcours probabilités, vidéo 18 (DEC-082, DEC-084) : « Variance conditionnelle et mélanges de lois ».
+# Écrite le 24/12/2026 par le fil « Produire la suite du Parcours probabilités », réservée sur l'issue #88. Validée
+# d'office une fois bien produite (DEC-101). Niveau 3, vers l'examen P.
+# Compétences : variance conditionnelle V(X | Y = y) et V(X | Y) comme variable aléatoire, loi de la variance totale
+# V(X) = E(V(X | Y)) + V(E(X | Y)) (démontrée), mélanges de lois (fonction de répartition, moments, variance),
+# loi de Poisson mélangée (surdispersion), différence entre mélange et somme pondérée.
+# Prérequis : vidéo 7 (variance), vidéo 8 (loi de Poisson), vidéo 9 (loi exponentielle), vidéo 10 (loi uniforme),
+# vidéo 13 (espérance conditionnelle, loi de l'espérance totale).
+# Format étudiant : 3 chapitres, définitions formelles puis explication simple, démonstration, exemples résolus,
+# erreurs fréquentes, exercices gradués jusqu'au type examen P, synthèse = accroche (DEC-067), résumé, question au
+# public, appel à l'action au tutoiement, salutations et « À suivre » (DEC-057).
+# Montants fictifs. Actu-Basics Assurance / Insurance : entreprise fictive, annoncée comme telle.
+# Images : toutes déjà dans la banque (DEC-055) : plan animé rue-ecole-matin ; décors bureau-assurance,
+# salle-de-classe, bibliotheque ; objets voiture, moto-taxi, dossiers-sinistres, calculatrice. Sons : rue-matin,
+# bureau, salle-de-classe.
+# Animations vectorielles : loi_jointe (vidéo 11) et esperance_totale avec variance (vidéo 13).
+id: 2026-12-manga-proba-18-variance-conditionnelle-melanges
+type_fiche: manga
+langues: [fr, en]
+competence:
+  fr: "Calculer une variance conditionnelle, utiliser la loi de la variance totale et calculer les moments et les probabilités d'un mélange de lois"
+  en: "Compute a conditional variance, use the law of total variance and compute the moments and probabilities of a mixture"
+validation:
+  statut: brouillon
+
+editions:
+  fr:
+    titre: "Variance conditionnelle et mélanges de lois | Parcours probabilités 18"
+    miniature: "PLUS QUE POISSON ?"
+    description: >-
+      Dix-huitième épisode du Parcours probabilités, du niveau bac jusqu'aux examens d'actuariat. Chez Actu-Basics
+      Assurance, 70 % des conducteurs sont prudents (loi de Poisson de moyenne 0,2) et 30 % risqués (Poisson de
+      moyenne 1,5) : quelle est la variance du nombre de sinistres d'un client pris au hasard, et suit-il encore une
+      loi de Poisson ? Tu apprends la variance conditionnelle, la loi de la variance totale, démontrée et animée sur
+      un arbre, puis les mélanges de lois, au cœur de la tarification. Actu-Basics Assurance est une entreprise
+      fictive. Définitions formelles, démonstration, erreurs fréquentes et exercices corrigés jusqu'au type examen P.
+      J'ai construit ce cours pour qu'un élève de terminale puisse aller, marche après marche, jusqu'à l'examen P des
+      actuaires.
+    hashtags: ["#probabilites", "#variancetotale", "#melange", "#actuariat", "#examenP"]
+  en:
+    titre: "Conditional variance and mixtures | Probability path 18"
+    miniature: "MORE THAN POISSON?"
+    description: >-
+      Eighteenth episode of the Probability path, from high school to actuarial exams. At Actu-Basics Insurance, 70%
+      of drivers are careful (Poisson distribution with mean 0.2) and 30% are risky (Poisson with mean 1.5): what is
+      the variance of the number of claims of a client picked at random, and is it still a Poisson distribution? You
+      learn conditional variance, the law of total variance, proven and animated on a tree, then mixtures of
+      distributions, at the heart of insurance pricing. Actu-Basics Insurance is a fictional company. Formal
+      definitions, proof, common mistakes and solved exercises up to Exam P level. I built this course so that a high
+      school student can climb, step by step, all the way to the actuarial Exam P.
+    hashtags: ["#probability", "#totalvariance", "#mixture", "#actuarial", "#SOAExamP"]
+
+pages:
+  # ------------------------------------------------------------------ ouverture
+  - type: scene
+    decor_video: rue-ecole-matin
+    ambiance: rue-matin
+    bruitages: [{nom: jingle, a: [-1, 0.0], volume: 2.5}]
+    pause_debut: 3.0
+    opacite_decor: 0.65
+    profondeur: 30
+    objets: [{nom: voiture, x: 880, y: 680, hauteur: 170, anim: trace, a: [1, 0.2]}, {nom: moto-taxi, x: 1130, y: 660, hauteur: 200, anim: trace, a: [1, 0.5]}]
+    persos: [{nom: marvette-presente, x: 330, hauteur: 560}, {nom: john-reflechi, x: 1600, hauteur: 560, a: [1, 0.0]}]
+    bulles:
+      - {texte: {fr: "Et la variance ?", en: "And the variance?"}, x: 1280, y: 230, largeur: 380, a: [2, 0.2], queue: [0.8, 1.2]}
+    cartouche: {texte: {fr: "Prudents (70 %) : Poisson de moyenne 0,2. Risqués (30 %) : Poisson de moyenne 1,5. Variance du nombre de sinistres d'un client pris au hasard ? Est-ce une loi de Poisson ?", en: "Careful (70%): Poisson with mean 0.2. Risky (30%): Poisson with mean 1.5. Variance of the number of claims of a client picked at random? Is it a Poisson distribution?"}, a: [3, 0.3]}
+    voix:
+      fr: ["Bonjour et bienvenue dans le Parcours probabilités d'Actu-Basics ! Voici la dix-huitième vidéo du parcours, sur la variance conditionnelle et les mélanges de lois.",
+           "Retour dans la rue avec Marvette. Chez Actu-Basics Assurance, une entreprise fictive, soixante-dix pour cent des conducteurs sont prudents, et leur nombre de sinistres annuel suit la loi de Poisson de moyenne zéro virgule deux. Les trente pour cent de risqués suivent la loi de Poisson de moyenne un virgule cinq.",
+           "Dans la vidéo treize, John a trouvé la moyenne pour un client pris au hasard, zéro virgule cinquante-neuf sinistre par an. Mais pour fixer ses réserves, il lui faut aussi la variance.",
+           "À la fin de cette vidéo, tu sauras résoudre cette question d'examen. Quelle est la variance du nombre de sinistres d'un client pris au hasard ? Et ce nombre suit-il encore une loi de Poisson ?"]
+      en: ["Hello and welcome to the Actu-Basics Probability path! This is the eighteenth video of the path, about conditional variance and mixtures.",
+           "Back in the street with Marvette. At Actu-Basics Insurance, a fictional company, seventy percent of drivers are careful, and their yearly number of claims follows the Poisson distribution with mean zero point two. The thirty percent of risky drivers follow the Poisson distribution with mean one point five.",
+           "In video thirteen, John found the mean for a client picked at random, zero point five nine claims a year. But to set his reserves, he also needs the variance.",
+           "By the end of this video, you will solve this exam question. What is the variance of the number of claims of a client picked at random? And does this number still follow a Poisson distribution?"]
+
+  - type: scene
+    decor: bibliotheque
+    opacite_decor: 0.35
+    persos: [{nom: cubo-face, x: 960, hauteur: 520}]
+    bulles: [{texte: {fr: "Prérequis : vidéos 7, 8 et 13 !", en: "Prerequisite: videos 7, 8 and 13!"}, x: 960, y: 230, largeur: 640, a: [0, 0.2]}]
+    voix:
+      fr: ["Pour suivre cet épisode, tu as besoin de la variance de la vidéo sept, de la loi de Poisson de la vidéo huit, et surtout de la vidéo treize, l'espérance conditionnelle et la loi de l'espérance totale. Nous les rappellerons à chaque calcul."]
+      en: ["To follow this episode, you need the variance of video seven, the Poisson distribution of video eight, and above all video thirteen, conditional expectation and the law of total expectation. We will recall them at each calculation."]
+
+  - type: scene
+    titre: {fr: "AU PROGRAMME", en: "WHAT YOU WILL LEARN"}
+    x_liste: 880
+    liste:
+      - {texte: {fr: "La variance conditionnelle", en: "Conditional variance"}, a: [1, 0.0]}
+      - {texte: {fr: "La loi de la variance totale", en: "The law of total variance"}, a: [2, 0.0]}
+      - {texte: {fr: "Les mélanges de lois", en: "Mixtures"}, a: [3, 0.0]}
+    persos: [{nom: cubo-tableau, x: 370, hauteur: 340}]
+    voix:
+      fr: ["Voici les trois chapitres de cet épisode.",
+           "Un, la variance conditionnelle, la dispersion d'une variable quand on connaît une information.",
+           "Deux, la loi de la variance totale, qui sépare la dispersion dans chaque groupe et la dispersion entre les groupes.",
+           "Trois, les mélanges de lois, quand une population réunit plusieurs groupes de lois différentes."]
+      en: ["Here are the three chapters of this episode.",
+           "One, conditional variance, the spread of a variable when some information is known.",
+           "Two, the law of total variance, which separates the spread within each group from the spread between the groups.",
+           "Three, mixtures, when a population brings together several groups with different distributions."]
+
+  # ------------------------------------------------------------------ chapitre 1 · variance conditionnelle
+  - type: scene
+    titre: {fr: "CHAPITRE 1", en: "CHAPTER 1"}
+    sous_titre: {fr: "la variance conditionnelle", en: "conditional variance"}
+    decor: bureau-assurance
+    decor_trace: true
+    ambiance: bureau
+    profondeur: 24
+    objets: [{nom: dossiers-sinistres, x: 1000, y: 690, hauteur: 160, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: andrea-presente, x: 330, hauteur: 560}, {nom: lina-reflechie, x: 1600, hauteur: 540, a: [1, 0.0]}]
+    bulles: [{texte: {fr: "La dispersion dans une ligne ?", en: "The spread within a row?"}, x: 1280, y: 240, largeur: 440, a: [1, 0.2]}]
+    voix:
+      fr: ["Chapitre un. À la fin de ce chapitre, tu sauras calculer une variance conditionnelle. Andrea reprend le tableau des vidéos onze et treize, avec X le nombre de sinistres habitation et Y le nombre de sinistres auto.",
+           "Dans la vidéo treize, Lina a calculé la moyenne de Y dans chaque ligne. Elle veut maintenant mesurer la dispersion de Y dans chaque ligne."]
+      en: ["Chapter one. By the end of this chapter, you will be able to compute a conditional variance. Andrea takes the table of videos eleven and thirteen again, with X the number of home claims and Y the number of car claims.",
+           "In video thirteen, Lina computed the mean of Y in each row. She now wants to measure the spread of Y in each row."]
+
+  - type: definition
+    style: tableau
+    perso_parle: false
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "variance conditionnelle", en: "conditional variance"}
+    hypotheses:
+      fr: "La variance conditionnelle de Y sachant X = x est la variance de la loi conditionnelle de Y sachant X = x. Avant de connaître X, V(Y | X) est une variable aléatoire, comme E(Y | X) dans la vidéo 13 :"
+      en: "The conditional variance of Y given X = x is the variance of the conditional distribution of Y given X = x. Before X is known, V(Y | X) is a random variable, like E(Y | X) in video 13:"
+    formule: 'V(Y\mid X=x)=E(Y^2\mid X=x)-E(Y\mid X=x)^2'
+    lecture: {fr: "La formule de la vidéo 7, appliquée à la loi conditionnelle", en: "The formula of video 7, applied to the conditional distribution"}
+    voix:
+      fr: ["Définition. La variance conditionnelle de Y sachant X égale x est la variance de la loi conditionnelle de Y sachant X égale x. Elle se calcule par la formule de la vidéo sept, l'espérance conditionnelle de Y au carré moins le carré de l'espérance conditionnelle de Y.",
+           "En clair, on garde la ligne X égale x, on la divise par sa marge, puis on calcule une variance ordinaire. Et avant de connaître X, la variance conditionnelle de Y sachant X est une variable aléatoire, qui prend une valeur pour chaque ligne."]
+      en: ["Definition. The conditional variance of Y given X equals x is the variance of the conditional distribution of Y given X equals x. It is computed with the formula of video seven, the conditional mean of Y squared minus the square of the conditional mean of Y.",
+           "Put simply, we keep the row X equals x, divide it by its margin, then compute an ordinary variance. And before X is known, the conditional variance of Y given X is a random variable, which takes one value for each row."]
+
+  - type: vecto
+    titre: {fr: "RAPPEL", en: "REMINDER"}
+    sous_titre: {fr: "le tableau des vidéos 11 et 13", en: "the table of videos 11 and 13"}
+    animation: loi_jointe
+    donnees:
+      x: [0, 1, 2]
+      y: [0, 1]
+      p: [[0.3, 0.2], [0.2, 0.1], [0.1, 0.1]]
+    etapes: [[0, 0.2], [0, 0.7], [1, 0.3]]
+    perso: andrea-presente
+    bulle: {fr: "Y vaut 0 ou 1 : Bernoulli !", en: "Y is 0 or 1: Bernoulli!"}
+    a_bulle: [1, 0.3]
+    voix:
+      fr: ["Voici le tableau de la loi du couple, avec ses marges. Dans la vidéo treize, nous avons trouvé les espérances conditionnelles de Y, zéro virgule quatre, un tiers et zéro virgule cinq pour X égale zéro, un et deux.",
+           "Comme Y ne vaut que zéro ou un, chaque loi conditionnelle est une loi de Bernoulli. Sa variance vaut p fois un moins p, avec p l'espérance conditionnelle. Rappelons enfin que Y, de moyenne zéro virgule quatre, a pour variance zéro virgule quatre fois zéro virgule six, soit zéro virgule vingt-quatre."]
+      en: ["Here is the joint distribution table, with its margins. In video thirteen, we found the conditional means of Y, zero point four, one third and zero point five for X equals zero, one and two.",
+           "Since Y is only zero or one, each conditional distribution is a Bernoulli distribution. Its variance is p times one minus p, with p the conditional mean. Finally, recall that Y, with mean zero point four, has variance zero point four times zero point six, that is zero point two four."]
+
+  - type: calcul
+    titre: {fr: "EXEMPLE 1.1", en: "EXAMPLE 1.1"}
+    sous_titre: {fr: "la variance de Y ligne par ligne", en: "the variance of Y row by row"}
+    taille: 50
+    lignes:
+      - {tex: {fr: 'V(Y\mid X=0)=0{,}4\times 0{,}6=0{,}24\qquad V(Y\mid X=1)=\dfrac{1}{3}\times\dfrac{2}{3}=\dfrac{2}{9}', en: 'V(Y\mid X=0)=0.4\times 0.6=0.24\qquad V(Y\mid X=1)=\dfrac{1}{3}\times\dfrac{2}{3}=\dfrac{2}{9}'}, a: [0, 0.5]}
+      - {tex: {fr: 'V(Y\mid X=2)=0{,}5\times 0{,}5=0{,}25', en: 'V(Y\mid X=2)=0.5\times 0.5=0.25'}, a: [1, 0.3]}
+    resultat: {tex: {fr: 'V(Y\mid X)\in\{0{,}24\,;\ 2/9\,;\ 0{,}25\}\ \text{avec les probabilités }0{,}5\,;\ 0{,}3\,;\ 0{,}2', en: 'V(Y\mid X)\in\{0.24,\ 2/9,\ 0.25\}\ \text{with probabilities }0.5,\ 0.3,\ 0.2'}, a: [2, 0.2]}
+    voix:
+      fr: ["Exemple résolu. Sachant X égale zéro, Y suit la loi de Bernoulli de paramètre zéro virgule quatre, de variance zéro virgule quatre fois zéro virgule six, zéro virgule vingt-quatre. Sachant X égale un, le paramètre vaut un tiers, et la variance un tiers fois deux tiers, deux neuvièmes.",
+           "Sachant X égale deux, le paramètre vaut un demi, et la variance un demi fois un demi, zéro virgule vingt-cinq.",
+           "Avant de connaître X, la variance conditionnelle de Y sachant X est donc une variable aléatoire. Elle vaut zéro virgule vingt-quatre, deux neuvièmes ou zéro virgule vingt-cinq, avec les probabilités de X, zéro virgule cinq, zéro virgule trois et zéro virgule deux."]
+      en: ["Worked example. Given X equals zero, Y follows the Bernoulli distribution with parameter zero point four, with variance zero point four times zero point six, zero point two four. Given X equals one, the parameter is one third, and the variance one third times two thirds, two ninths.",
+           "Given X equals two, the parameter is one half, and the variance one half times one half, zero point two five.",
+           "Before X is known, the conditional variance of Y given X is therefore a random variable. It equals zero point two four, two ninths or zero point two five, with the probabilities of X, zero point five, zero point three and zero point two."]
+
+  # ------------------------------------------------------------------ chapitre 2 · variance totale
+  - type: scene
+    titre: {fr: "CHAPITRE 2", en: "CHAPTER 2"}
+    sous_titre: {fr: "la loi de la variance totale", en: "the law of total variance"}
+    decor: rue-ecole
+    decor_trace: true
+    ambiance: rue-matin
+    profondeur: 24
+    objets: [{nom: moto-taxi, x: 1000, y: 660, hauteur: 200, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: john-explique, x: 330, hauteur: 560}, {nom: marvette-reflechie, x: 1600, hauteur: 560, a: [1, 0.0]}]
+    bulles: [{texte: {fr: "Dans les groupes, ou entre eux ?", en: "Within groups, or between them?"}, x: 1280, y: 240, largeur: 460, a: [1, 0.2]}]
+    voix:
+      fr: ["Chapitre deux. À la fin de ce chapitre, tu sauras utiliser la loi de la variance totale. Dans la rue, John explique que les sinistres varient pour deux raisons.",
+           "Marvette les nomme. D'abord, dans chaque groupe, les clients n'ont pas tous le même nombre de sinistres. Ensuite, les groupes eux-mêmes ont des moyennes différentes. La variance totale additionne ces deux sources."]
+      en: ["Chapter two. By the end of this chapter, you will be able to use the law of total variance. In the street, John explains that claims vary for two reasons.",
+           "Marvette names them. First, within each group, the clients do not all have the same number of claims. Then, the groups themselves have different means. The total variance adds up these two sources."]
+
+  - type: definition
+    style: tableau
+    perso_parle: false
+    titre: {fr: "THÉORÈME", en: "THEOREM"}
+    sous_titre: {fr: "loi de la variance totale", en: "law of total variance"}
+    hypotheses:
+      fr: "Pour deux variables X et Y, la variance de X est la moyenne des variances conditionnelles (dispersion dans les groupes) plus la variance des espérances conditionnelles (dispersion entre les groupes) :"
+      en: "For two variables X and Y, the variance of X is the mean of the conditional variances (spread within the groups) plus the variance of the conditional means (spread between the groups):"
+    formule: 'V(X)=E\left(V(X\mid Y)\right)+V\left(E(X\mid Y)\right)'
+    lecture: {fr: "Dispersion dans les groupes + dispersion entre les groupes", en: "Spread within groups + spread between groups"}
+    voix:
+      fr: ["Théorème, la loi de la variance totale. La variance de X est l'espérance de la variance conditionnelle de X sachant Y, plus la variance de l'espérance conditionnelle de X sachant Y. Le premier terme mesure la dispersion dans les groupes, le second la dispersion entre les groupes.",
+           "Démontrons-la. Par la loi de l'espérance totale, l'espérance de X au carré est l'espérance de l'espérance conditionnelle de X au carré, c'est-à-dire l'espérance de V de X sachant Y plus E de X sachant Y au carré. On retranche le carré de l'espérance de X, égale à l'espérance de E de X sachant Y. Il reste l'espérance de V de X sachant Y, plus l'espérance de E de X sachant Y au carré, moins le carré de son espérance, qui est la variance de E de X sachant Y."]
+      en: ["Theorem, the law of total variance. The variance of X is the mean of the conditional variance of X given Y, plus the variance of the conditional mean of X given Y. The first term measures the spread within the groups, the second the spread between the groups.",
+           "Let us prove it. By the law of total expectation, the mean of X squared is the mean of the conditional mean of X squared, that is the mean of V of X given Y plus E of X given Y squared. We subtract the square of the mean of X, which equals the mean of E of X given Y. What remains is the mean of V of X given Y, plus the mean of E of X given Y squared, minus the square of its mean, which is the variance of E of X given Y."]
+
+  - type: calcul
+    titre: {fr: "VÉRIFICATION", en: "CHECK"}
+    sous_titre: {fr: "sur le tableau", en: "on the table"}
+    taille: 46
+    lignes:
+      - {tex: {fr: 'E(V(Y\mid X))=0{,}5\times 0{,}24+0{,}3\times\dfrac{2}{9}+0{,}2\times 0{,}25=0{,}12+0{,}0667+0{,}05=0{,}2367', en: 'E(V(Y\mid X))=0.5\times 0.24+0.3\times\dfrac{2}{9}+0.2\times 0.25=0.12+0.0667+0.05=0.2367'}, a: [0, 0.5]}
+      - {tex: {fr: 'V(E(Y\mid X))=E\left(E(Y\mid X)^2\right)-0{,}4^2=0{,}1633-0{,}16=0{,}0033', en: 'V(E(Y\mid X))=E\left(E(Y\mid X)^2\right)-0.4^2=0.1633-0.16=0.0033'}, a: [1, 0.4]}
+    resultat: {tex: {fr: '0{,}2367+0{,}0033=0{,}24=V(Y)', en: '0.2367+0.0033=0.24=V(Y)'}, a: [2, 0.2]}
+    voix:
+      fr: ["Vérifions sur le tableau. La moyenne des variances conditionnelles vaut zéro virgule cinq fois zéro virgule vingt-quatre, plus zéro virgule trois fois deux neuvièmes, plus zéro virgule deux fois zéro virgule vingt-cinq, soit environ zéro virgule deux trois six sept.",
+           "La variance des espérances conditionnelles vaut la moyenne de leurs carrés, environ zéro virgule un six trois trois, moins le carré de leur moyenne, zéro virgule quatre au carré, zéro virgule seize. Cela donne environ zéro virgule zéro zéro trois trois.",
+           "La somme vaut zéro virgule vingt-quatre, exactement la variance de Y. Ici, presque toute la dispersion est dans les lignes, car les moyennes des lignes sont proches les unes des autres."]
+      en: ["Let us check on the table. The mean of the conditional variances is zero point five times zero point two four, plus zero point three times two ninths, plus zero point two times zero point two five, about zero point two three six seven.",
+           "The variance of the conditional means is the mean of their squares, about zero point one six three three, minus the square of their mean, zero point four squared, zero point one six. This gives about zero point zero zero three three.",
+           "The total is zero point two four, exactly the variance of Y. Here, almost all the spread is within the rows, because the means of the rows are close to each other."]
+
+  - type: exercice
+    sous_titre: {fr: "exercice 2.1 · application", en: "exercise 2.1 · direct application"}
+    pause: 8
+    enonce:
+      fr: "Groupe A (60 %) : coût moyen 100 €, variance 400. Groupe B (40 %) : moyenne 300 €, variance 900.\nE(X) ? V(X) ?"
+      en: "Group A (60%): mean cost 100, variance 400. Group B (40%): mean 300, variance 900.\nE(X)? V(X)?"
+    taille: 48
+    lignes:
+      - {tex: {fr: 'E(X)=0{,}6\times 100+0{,}4\times 300=180\qquad E(V)=0{,}6\times 400+0{,}4\times 900=600', en: 'E(X)=0.6\times 100+0.4\times 300=180\qquad E(V)=0.6\times 400+0.4\times 900=600'}, a: [1, 0.4]}
+    resultat: {tex: {fr: 'V(E)=0{,}6\times 100^2+0{,}4\times 300^2-180^2=9\,600\qquad V(X)=600+9\,600=10\,200', en: 'V(E)=0.6\times 100^2+0.4\times 300^2-180^2=9{,}600\qquad V(X)=600+9{,}600=10{,}200'}}
+    voix:
+      fr: ["À toi ! Soixante pour cent des sinistres sont du groupe A, de coût moyen cent euros et de variance quatre cents. Quarante pour cent sont du groupe B, de coût moyen trois cents euros et de variance neuf cents. Calcule l'espérance et la variance du coût d'un sinistre. Mets la vidéo sur pause.",
+           "L'espérance vaut zéro virgule six fois cent plus zéro virgule quatre fois trois cents, soit cent quatre-vingts euros. La moyenne des variances vaut zéro virgule six fois quatre cents plus zéro virgule quatre fois neuf cents, soit six cents.",
+           "La variance des moyennes vaut zéro virgule six fois dix mille plus zéro virgule quatre fois quatre-vingt-dix mille, quarante-deux mille, moins cent quatre-vingts au carré, trente-deux mille quatre cents. Cela donne neuf mille six cents. Au total, dix mille deux cents. Ici, c'est l'écart entre les groupes qui domine."]
+      en: ["Your turn! Sixty percent of claims are from group A, with mean cost one hundred and variance four hundred. Forty percent are from group B, with mean cost three hundred and variance nine hundred. Compute the mean and the variance of the cost of a claim. Pause the video.",
+           "The mean is zero point six times one hundred plus zero point four times three hundred, that is one hundred and eighty. The mean of the variances is zero point six times four hundred plus zero point four times nine hundred, that is six hundred.",
+           "The variance of the means is zero point six times ten thousand plus zero point four times ninety thousand, forty-two thousand, minus one hundred and eighty squared, thirty-two thousand four hundred. This gives nine thousand six hundred. In total, ten thousand two hundred. Here, the gap between the groups dominates."]
+
+  - type: erreur
+    titre: {fr: "ERREUR FRÉQUENTE", en: "COMMON MISTAKE"}
+    bulle: {fr: "Moyenne des variances ?", en: "Mean of the variances?"}
+    faux: {fr: 'V(X)=0{,}6\times 400+0{,}4\times 900=600', en: 'V(X)=0.6\times 400+0.4\times 900=600'}
+    explication: {fr: '\text{Il manque la dispersion entre les groupes, V(E(X | G))}', en: '\text{The spread between the groups, V(E(X | G)), is missing}'}
+    cartouche: {fr: "Variance totale = dans les groupes + entre les groupes.", en: "Total variance = within groups + between groups."}
+    correction: {fr: 'V(X)=600+9\,600=10\,200', en: 'V(X)=600+9{,}600=10{,}200'}
+    voix:
+      fr: ["Erreur fréquente, prendre la moyenne des variances pour la variance totale. Dans l'exercice, on trouverait seulement six cents.",
+           "C'est faux, et très faux ici. On oublie que les deux groupes n'ont pas la même moyenne, cent et trois cents euros. Cet écart entre les groupes ajoute neuf mille six cents à la variance. La variance totale vaut dix mille deux cents, dix-sept fois plus."]
+      en: ["A common mistake is taking the mean of the variances as the total variance. In the exercise, we would only find six hundred.",
+           "It is wrong, and very wrong here. We forget that the two groups do not have the same mean, one hundred and three hundred. This gap between the groups adds nine thousand six hundred to the variance. The total variance is ten thousand two hundred, seventeen times more."]
+
+  # ------------------------------------------------------------------ chapitre 3 · mélanges
+  - type: scene
+    titre: {fr: "CHAPITRE 3", en: "CHAPTER 3"}
+    sous_titre: {fr: "les mélanges de lois", en: "mixtures"}
+    decor: salle-de-classe
+    decor_trace: true
+    ambiance: salle-de-classe
+    profondeur: 24
+    objets: [{nom: calculatrice, x: 1000, y: 700, hauteur: 140, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: john-prof-presente, x: 330, hauteur: 560}, {nom: lina-reflechie, x: 1600, hauteur: 540, a: [1, 0.0]}]
+    bulles: [{texte: {fr: "On tire d'abord le groupe ?", en: "We draw the group first?"}, x: 1280, y: 240, largeur: 440, a: [1, 0.2]}]
+    voix:
+      fr: ["Chapitre trois. À la fin de ce chapitre, tu sauras calculer la fonction de répartition, l'espérance et la variance d'un mélange de lois. En classe, John décrit un tirage en deux temps.",
+           "Lina résume. On tire d'abord le groupe au hasard, avec ses probabilités. Puis on tire la valeur dans la loi de ce groupe. La loi obtenue s'appelle un mélange."]
+      en: ["Chapter three. By the end of this chapter, you will be able to compute the distribution function, the mean and the variance of a mixture. In class, John describes a two-stage draw.",
+           "Lina sums it up. First we draw the group at random, with its probabilities. Then we draw the value from the distribution of this group. The resulting distribution is called a mixture."]
+
+  - type: definition
+    style: tableau
+    perso_parle: false
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "mélange de lois", en: "mixture"}
+    hypotheses:
+      fr: "X est un mélange des lois F1, …, Fk avec les poids p1, …, pk (de somme 1) si l'on choisit le groupe i avec la probabilité pi, puis X dans la loi Fi. Par les probabilités totales, la fonction de répartition, la densité et les moments sont des moyennes pondérées. La variance, non :"
+      en: "X is a mixture of the distributions F1, …, Fk with weights p1, …, pk (summing to 1) if we choose group i with probability pi, then X from distribution Fi. By total probability, the distribution function, the density and the moments are weighted means. The variance is not:"
+    formule: 'F(x)=\sum_i p_i F_i(x)\qquad E(X^k)=\sum_i p_i E_i(X^k)\qquad V(X)=E(X^2)-E(X)^2'
+    lecture: {fr: "On pondère les probabilités et les moments, jamais les variances", en: "Weight probabilities and moments, never variances"}
+    voix:
+      fr: ["Définition. X est un mélange des lois F un à F k, avec les poids p un à p k de somme un, si l'on choisit d'abord le groupe i avec la probabilité p i, puis la valeur de X dans la loi F i. Par la formule des probabilités totales, la fonction de répartition du mélange est la moyenne pondérée des F i. De même pour la densité, et pour chaque moment, l'espérance de X, de X au carré, et ainsi de suite.",
+           "Mais la variance n'est pas la moyenne pondérée des variances, nous venons de le voir. On calcule l'espérance et le moment d'ordre deux du mélange, puis la variance par la formule de la vidéo sept. Ou bien on applique la loi de la variance totale, qui donne le même résultat."]
+      en: ["Definition. X is a mixture of the distributions F one to F k, with weights p one to p k summing to one, if we first choose group i with probability p i, then the value of X from distribution F i. By the law of total probability, the distribution function of the mixture is the weighted mean of the F i. The same holds for the density, and for each moment, the mean of X, of X squared, and so on.",
+           "But the variance is not the weighted mean of the variances, as we have just seen. We compute the mean and the second moment of the mixture, then the variance with the formula of video seven. Or we apply the law of total variance, which gives the same result."]
+
+  - type: calcul
+    titre: {fr: "EXEMPLE 3.1", en: "EXAMPLE 3.1"}
+    sous_titre: {fr: "petits et gros sinistres", en: "small and large claims"}
+    taille: 44
+    lignes:
+      - {tex: {fr: 'E(X)=0{,}8\times 1\,000+0{,}2\times 5\,000=1\,800', en: 'E(X)=0.8\times 1{,}000+0.2\times 5{,}000=1{,}800'}, a: [0, 0.5]}
+      - {tex: {fr: 'E(X^2)=0{,}8\times 2\times 1\,000^2+0{,}2\times 2\times 5\,000^2=11\,600\,000', en: 'E(X^2)=0.8\times 2\times 1{,}000^2+0.2\times 2\times 5{,}000^2=11{,}600{,}000'}, a: [1, 0.3]}
+      - {tex: {fr: 'V(X)=11\,600\,000-1\,800^2=8\,360\,000', en: 'V(X)=11{,}600{,}000-1{,}800^2=8{,}360{,}000'}, a: [1, 0.7]}
+    resultat: {tex: {fr: 'P(X>3\,000)=0{,}8\,e^{-3}+0{,}2\,e^{-0{,}6}\approx 0{,}0398+0{,}1098=0{,}1496', en: 'P(X>3{,}000)=0.8\,e^{-3}+0.2\,e^{-0.6}\approx 0.0398+0.1098=0.1496'}, a: [2, 0.4]}
+    voix:
+      fr: ["Exemple résolu. Chez Actu-Basics Assurance, entreprise fictive, quatre-vingts pour cent des sinistres sont petits, de loi exponentielle de moyenne mille euros, et vingt pour cent sont gros, de loi exponentielle de moyenne cinq mille euros. L'espérance du mélange vaut zéro virgule huit fois mille plus zéro virgule deux fois cinq mille, mille huit cents euros.",
+           "Pour une loi exponentielle de moyenne m, le moment d'ordre deux vaut deux m au carré, la variance m au carré plus le carré de la moyenne. Le moment d'ordre deux du mélange vaut zéro virgule huit fois deux millions plus zéro virgule deux fois cinquante millions, onze millions six cent mille. La variance vaut onze millions six cent mille moins mille huit cents au carré, soit huit millions trois cent soixante mille.",
+           "Et la queue du mélange est la moyenne pondérée des queues. La probabilité de dépasser trois mille euros vaut zéro virgule huit e puissance moins trois plus zéro virgule deux e puissance moins zéro virgule six, environ zéro virgule un quatre neuf six. Les gros sinistres en fournissent presque les trois quarts."]
+      en: ["Worked example. At Actu-Basics Insurance, a fictional company, eighty percent of claims are small, exponential with mean one thousand, and twenty percent are large, exponential with mean five thousand. The mean of the mixture is zero point eight times one thousand plus zero point two times five thousand, one thousand eight hundred.",
+           "For an exponential distribution with mean m, the second moment is two m squared, the variance m squared plus the square of the mean. The second moment of the mixture is zero point eight times two million plus zero point two times fifty million, eleven million six hundred thousand. The variance is eleven million six hundred thousand minus one thousand eight hundred squared, that is eight million three hundred and sixty thousand.",
+           "And the tail of the mixture is the weighted mean of the tails. The probability of exceeding three thousand is zero point eight e to the minus three plus zero point two e to the minus zero point six, about zero point one four nine six. The large claims provide almost three quarters of it."]
+
+  - type: erreur
+    titre: {fr: "ERREUR FRÉQUENTE", en: "COMMON MISTAKE"}
+    bulle: {fr: "Mélange = 0,8 X1 + 0,2 X2 ?", en: "Mixture = 0.8 X1 + 0.2 X2?"}
+    faux: {fr: 'V(X)=0{,}8^2V_1+0{,}2^2V_2', en: 'V(X)=0.8^2V_1+0.2^2V_2'}
+    explication: {fr: '\text{Un mélange choisit UNE loi au hasard}', en: '\text{A mixture picks ONE distribution at random}'}
+    cartouche: {fr: "Mélange : on pondère les probabilités, pas les variables.", en: "Mixture: weight the probabilities, not the variables."}
+    correction: {fr: 'F(x)=0{,}8\,F_1(x)+0{,}2\,F_2(x)\qquad V(X)=E(X^2)-E(X)^2', en: 'F(x)=0.8\,F_1(x)+0.2\,F_2(x)\qquad V(X)=E(X^2)-E(X)^2'}
+    voix:
+      fr: ["Erreur fréquente, confondre un mélange avec une somme pondérée de variables. Certains écrivent X égale zéro virgule huit X un plus zéro virgule deux X deux, et calculent la variance avec les carrés des poids.",
+           "C'est faux. Dans un mélange, chaque sinistre vient d'un seul groupe, choisi au hasard. On ne mélange pas les montants, on mélange les lois. Ce sont les probabilités et les moments qui se pondèrent, puis la variance se calcule par E de X au carré moins le carré de E de X."]
+      en: ["A common mistake is confusing a mixture with a weighted sum of variables. Some write X equals zero point eight X one plus zero point two X two, and compute the variance with the squares of the weights.",
+           "It is wrong. In a mixture, each claim comes from a single group, chosen at random. We do not mix the amounts, we mix the distributions. It is the probabilities and the moments that are weighted, then the variance is computed as E of X squared minus the square of E of X."]
+
+  - type: qcm
+    sous_titre: {fr: "exercice 3.1 · piège", en: "exercise 3.1 · trap"}
+    pause: 8
+    enonce:
+      fr: "Mélange 50 % / 50 % d'une loi uniforme sur [0 ; 2] et d'une loi uniforme sur [0 ; 4]. Que vaut P(X au plus 1) ?"
+      en: "A 50% / 50% mixture of a uniform distribution on [0, 2] and a uniform distribution on [0, 4]. What is P(X at most 1)?"
+    choix:
+      - {fr: "0,5", en: "0.5"}
+      - {fr: "0,375", en: "0.375"}
+      - {fr: "0,25", en: "0.25"}
+      - {fr: "1/3", en: "1/3"}
+    bonne: 1
+    barrer: [{choix: 0, a: [1, 0.2]}, {choix: 2, a: [1, 0.5]}, {choix: 3, a: [1, 0.8]}]
+    a_bonne: [2, 0.3]
+    voix:
+      fr: ["À toi ! Un mélange à cinquante cinquante d'une loi uniforme sur zéro deux et d'une loi uniforme sur zéro quatre. Quelle est la probabilité que X soit au plus un ? Mets la vidéo sur pause.",
+           "Zéro virgule cinq ne vaut que pour la première loi, et zéro virgule vingt-cinq que pour la seconde. Un tiers vient d'une loi uniforme sur zéro trois, la moyenne des deux intervalles, ce qui n'a pas de sens pour un mélange.",
+           "La bonne réponse est B. On pondère les fonctions de répartition. Zéro virgule cinq fois un demi, plus zéro virgule cinq fois un quart, soit zéro virgule deux cinq plus zéro virgule un deux cinq, zéro virgule trois sept cinq."]
+      en: ["Your turn! A fifty-fifty mixture of a uniform distribution on zero two and a uniform distribution on zero four. What is the probability that X is at most one? Pause the video.",
+           "Zero point five only holds for the first distribution, and zero point two five only for the second. One third comes from a uniform distribution on zero three, the average of the two intervals, which makes no sense for a mixture.",
+           "The right answer is B. We weight the distribution functions. Zero point five times one half, plus zero point five times one quarter, that is zero point two five plus zero point one two five, zero point three seven five."]
+
+  - type: exercice
+    sous_titre: {fr: "exercice 3.2 · type examen", en: "exercise 3.2 · exam style"}
+    pause: 8
+    enonce:
+      fr: "Sachant L = l, N suit la loi de Poisson de moyenne l. L suit la loi uniforme sur [0 ; 2].\nE(N) ? V(N) ?"
+      en: "Given L = l, N follows the Poisson distribution with mean l. L is uniform on [0, 2].\nE(N)? V(N)?"
+    taille: 50
+    lignes:
+      - {tex: {fr: 'E(N)=E(E(N\mid L))=E(L)=1\qquad E(V(N\mid L))=E(L)=1', en: 'E(N)=E(E(N\mid L))=E(L)=1\qquad E(V(N\mid L))=E(L)=1'}, a: [1, 0.5]}
+    resultat: {tex: {fr: 'V(N)=E(L)+V(L)=1+\dfrac{2^2}{12}=\dfrac{4}{3}', en: 'V(N)=E(L)+V(L)=1+\dfrac{2^2}{12}=\dfrac{4}{3}'}}
+    voix:
+      fr: ["Exercice de type examen. Le taux de sinistres L d'un client suit la loi uniforme sur zéro deux. Sachant L égale l, son nombre de sinistres N suit la loi de Poisson de moyenne l. Calcule l'espérance et la variance de N. Mets la vidéo sur pause.",
+           "Sachant L, la moyenne et la variance de la loi de Poisson valent toutes deux L. Par la loi de l'espérance totale, l'espérance de N est l'espérance de L, un. La moyenne des variances conditionnelles vaut aussi l'espérance de L, un.",
+           "La variance des moyennes conditionnelles est la variance de L. Pour la loi uniforme sur zéro deux, elle vaut deux au carré sur douze, un tiers, comme dans la vidéo dix. La variance de N vaut un plus un tiers, quatre tiers. Elle dépasse la moyenne, ce n'est pas une loi de Poisson."]
+      en: ["Exam-style exercise. The claim rate L of a client follows the uniform distribution on zero two. Given L equals l, the number of claims N follows the Poisson distribution with mean l. Compute the mean and the variance of N. Pause the video.",
+           "Given L, the mean and the variance of the Poisson distribution are both equal to L. By the law of total expectation, the mean of N is the mean of L, one. The mean of the conditional variances is also the mean of L, one.",
+           "The variance of the conditional means is the variance of L. For the uniform distribution on zero two, it is two squared over twelve, one third, as in video ten. The variance of N is one plus one third, four thirds. It exceeds the mean, so it is not a Poisson distribution."]
+
+  # ------------------------------------------------------------------ synthèse (question d'ouverture)
+  - type: vecto
+    titre: {fr: "SYNTHÈSE", en: "REVIEW"}
+    sous_titre: {fr: "prudents et risqués, la variance", en: "careful and risky drivers, the variance"}
+    animation: esperance_totale
+    donnees:
+      nom: N
+      variance: true
+      groupes:
+        - {nom: {fr: "Prudents", en: "Careful"}, p: 0.7, esperance: 0.2, variance: 0.2}
+        - {nom: {fr: "Risqués", en: "Risky"}, p: 0.3, esperance: 1.5, variance: 1.5}
+    etapes: [[0, 0.3], [1, 0.2], [1, 0.6], [2, 0.2], [3, 0.1]]
+    perso: john-presente
+    bulle: {fr: "0,9449, pas 0,59 !", en: "0.9449, not 0.59!"}
+    a_bulle: [3, 0.6]
+    voix:
+      fr: ["Exercice de synthèse, c'est la question du début. Soixante-dix pour cent de prudents, de loi de Poisson de moyenne zéro virgule deux, et trente pour cent de risqués, de moyenne un virgule cinq. Pour une loi de Poisson, la variance est égale à la moyenne.",
+           "Au bout de chaque branche, l'espérance et la variance conditionnelles, zéro virgule deux et zéro virgule deux, puis un virgule cinq et un virgule cinq. Comme dans la vidéo treize, l'espérance de N vaut zéro virgule cinquante-neuf.",
+           "Dispersion dans les groupes, zéro virgule sept fois zéro virgule deux plus zéro virgule trois fois un virgule cinq, encore zéro virgule cinquante-neuf. Dispersion entre les groupes, zéro virgule sept fois zéro virgule deux au carré plus zéro virgule trois fois un virgule cinq au carré, zéro virgule sept zéro trois, moins zéro virgule cinquante-neuf au carré, soit environ zéro virgule trois cinq quatre neuf.",
+           "La variance totale vaut zéro virgule cinq neuf plus zéro virgule trois cinq quatre neuf, environ zéro virgule neuf quatre quatre neuf.",
+           "Elle dépasse la moyenne, zéro virgule cinquante-neuf. Une loi de Poisson aurait une variance égale à sa moyenne. Le mélange n'est donc pas une loi de Poisson, il est surdispersé, comme les vrais portefeuilles d'assurance. John a sa réponse."]
+      en: ["Review exercise, this is the question from the start. Seventy percent careful drivers, Poisson with mean zero point two, and thirty percent risky drivers, with mean one point five. For a Poisson distribution, the variance equals the mean.",
+           "At the end of each branch, the conditional mean and variance, zero point two and zero point two, then one point five and one point five. As in video thirteen, the mean of N is zero point five nine.",
+           "Spread within the groups, zero point seven times zero point two plus zero point three times one point five, zero point five nine again. Spread between the groups, zero point seven times zero point two squared plus zero point three times one point five squared, zero point seven zero three, minus zero point five nine squared, about zero point three five four nine.",
+           "The total variance is zero point five nine plus zero point three five four nine, about zero point nine four four nine.",
+           "It exceeds the mean, zero point five nine. A Poisson distribution would have a variance equal to its mean. So the mixture is not a Poisson distribution, it is overdispersed, like real insurance portfolios. John has his answer."]
+
+  - type: exercice
+    sous_titre: {fr: "synthèse · le calcul complet", en: "review · the full calculation"}
+    pause: 6
+    enonce:
+      fr: "Prudents 70 % : Poisson(0,2). Risqués 30 % : Poisson(1,5).\n(a) V(N) ? (b) Loi de Poisson ?"
+      en: "Careful 70%: Poisson(0.2). Risky 30%: Poisson(1.5).\n(a) V(N)? (b) Poisson distribution?"
+    taille: 48
+    lignes:
+      - {tex: {fr: 'E(V)=0{,}59\qquad V(E)=0{,}7\times 0{,}2^2+0{,}3\times 1{,}5^2-0{,}59^2=0{,}703-0{,}3481=0{,}3549', en: 'E(V)=0.59\qquad V(E)=0.7\times 0.2^2+0.3\times 1.5^2-0.59^2=0.703-0.3481=0.3549'}, a: [1, 0.5]}
+    resultat: {tex: {fr: '(a)\ V(N)=0{,}9449\qquad (b)\ V(N)>E(N)=0{,}59\ \text{: non, surdispersion}', en: '(a)\ V(N)=0.9449\qquad (b)\ V(N)>E(N)=0.59\ \text{: no, overdispersion}'}}
+    voix:
+      fr: ["Voici le calcul complet à recopier. Mets la vidéo sur pause si tu veux le refaire seul.",
+           "La moyenne des variances vaut zéro virgule cinq neuf, et la variance des moyennes vaut zéro virgule sept zéro trois moins zéro virgule trois quatre huit un, soit zéro virgule trois cinq quatre neuf.",
+           "La variance de N vaut zéro virgule neuf quatre quatre neuf, plus que la moyenne. Ce n'est pas une loi de Poisson."]
+      en: ["Here is the full calculation to copy. Pause the video if you want to redo it on your own.",
+           "The mean of the variances is zero point five nine, and the variance of the means is zero point seven zero three minus zero point three four eight one, that is zero point three five four nine.",
+           "The variance of N is zero point nine four four nine, more than the mean. It is not a Poisson distribution."]
+
+  # ------------------------------------------------------------------ clôture
+  - type: scene
+    titre: {fr: "RÉSUMÉ", en: "SUMMARY"}
+    x_liste: 640
+    liste:
+      - {texte: {fr: "V(Y | X = x) : variance d'une ligne", en: "V(Y | X = x): variance of a row"}, a: [0, 0.3]}
+      - {texte: {fr: "V(X) = E(V(X | Y)) + V(E(X | Y))", en: "V(X) = E(V(X | Y)) + V(E(X | Y))"}, a: [1, 0.2]}
+      - {texte: {fr: "Mélange : pondérer F et les moments", en: "Mixture: weight F and the moments"}, a: [2, 0.1]}
+      - {texte: {fr: "Poisson mélangée : variance > moyenne", en: "Mixed Poisson: variance > mean"}, a: [2, 0.7]}
+    persos: [{nom: marvette-joie, x: 330, hauteur: 540}]
+    voix:
+      fr: ["Résumons. La variance conditionnelle de Y sachant X égale x est la variance de la loi conditionnelle, et avant de connaître X, c'est une variable aléatoire.",
+           "La loi de la variance totale ajoute la dispersion dans les groupes, la moyenne des variances, et la dispersion entre les groupes, la variance des moyennes.",
+           "Dans un mélange, on pondère la fonction de répartition, la densité et les moments, jamais les variances. Et un mélange de lois de Poisson a une variance plus grande que sa moyenne."]
+      en: ["Let us sum up. The conditional variance of Y given X equals x is the variance of the conditional distribution, and before X is known, it is a random variable.",
+           "The law of total variance adds the spread within the groups, the mean of the variances, and the spread between the groups, the variance of the means.",
+           "In a mixture, we weight the distribution function, the density and the moments, never the variances. And a mixture of Poisson distributions has a variance larger than its mean."]
+
+  - type: retenir
+    bruitages: [{nom: jingle, a: [2, 1.0, 0.4], volume: 2.5}]
+    pause_fin: 3.0
+    formule: 'V(X)=E\left(V(X\mid Y)\right)+V\left(E(X\mid Y)\right)'
+    phrase:
+      fr: "Variance totale = dispersion dans les groupes + dispersion entre les groupes."
+      en: "Total variance = spread within groups + spread between groups."
+    bulle: {fr: "Ta réponse en commentaire !", en: "Your answer in the comments!"}
+    suite: {fr: "Vidéo 19 : Probabilités et assurance : franchise, plafond et coassurance", en: "Video 19: Probability and insurance: deductibles, policy limits and coinsurance"}
+    voix:
+      fr: ["À retenir, la variance de X est l'espérance de la variance conditionnelle plus la variance de l'espérance conditionnelle, la dispersion dans les groupes plus la dispersion entre les groupes.",
+           "Et toi, voici ta question. Si tous les conducteurs avaient la même moyenne de zéro virgule cinquante-neuf sinistre par an, quelle serait la variance du nombre de sinistres ? Dis-le en commentaire ! Si cet épisode t'a aidé, clique sur j'aime, partage la vidéo et abonne-toi pour suivre le parcours probabilités.",
+           "Merci d'avoir suivi cet épisode, et bravo d'être allé jusqu'au bout ! Dans la prochaine vidéo, on appliquera tout cela aux contrats d'assurance, avec la franchise, le plafond et la coassurance. Merci de m'avoir suivi, et à très bientôt !"]
+      en: ["Key takeaway, the variance of X is the mean of the conditional variance plus the variance of the conditional mean, the spread within the groups plus the spread between the groups.",
+           "Now here is your question. If all drivers had the same mean of zero point five nine claims a year, what would the variance of the number of claims be? Tell us in the comments! If this episode helped you, like the video, share it and subscribe to follow the probability path.",
+           "Thanks for watching this episode, and well done for making it to the end! In the next video, we will apply all this to insurance policies, with deductibles, policy limits and coinsurance. Thank you for watching, and see you very soon!"]
+
+verifier:
+  - {expression: "0.4 * 0.6", attendu: 0.24, tolerance: 0.0000001, libelle: "Ex. 1.1 : V(Y | X = 0)"}
+  - {expression: "(1/3) * (2/3)", attendu: 0.2222, tolerance: 0.0001, libelle: "Ex. 1.1 : V(Y | X = 1)"}
+  - {expression: "0.5 * 0.24 + 0.3 * 2/9 + 0.2 * 0.25", attendu: 0.2367, tolerance: 0.0001, libelle: "Vérification : E(V)"}
+  - {expression: "0.5 * 0.16 + 0.3 / 9 + 0.2 * 0.25 - 0.16", attendu: 0.0033, tolerance: 0.0001, libelle: "Vérification : V(E)"}
+  - {expression: "0.5 * 0.24 + 0.3 * 2/9 + 0.2 * 0.25 + 0.5 * 0.16 + 0.3 / 9 + 0.2 * 0.25 - 0.16", attendu: 0.24, tolerance: 0.0000001, libelle: "Vérification : total"}
+  - {expression: "0.6 * 100 + 0.4 * 300", attendu: 180, tolerance: 0.0000001, libelle: "Exercice 2.1 : E(X)"}
+  - {expression: "0.6 * 400 + 0.4 * 900", attendu: 600, tolerance: 0.0000001, libelle: "Exercice 2.1 : E(V)"}
+  - {expression: "0.6 * 100**2 + 0.4 * 300**2 - 180**2", attendu: 9600, tolerance: 0.000001, libelle: "Exercice 2.1 : V(E)"}
+  - {expression: "0.8 * 1000 + 0.2 * 5000", attendu: 1800, tolerance: 0.0000001, libelle: "Ex. 3.1 : E(X)"}
+  - {expression: "0.8 * 2 * 1000**2 + 0.2 * 2 * 5000**2 - 1800**2", attendu: 8360000, tolerance: 0.01, libelle: "Ex. 3.1 : V(X)"}
+  - {expression: "0.8 * exp(-3) + 0.2 * exp(-0.6)", attendu: 0.1496, tolerance: 0.00005, libelle: "Ex. 3.1 : queue"}
+  - {expression: "0.5 * 0.5 + 0.5 * 0.25", attendu: 0.375, tolerance: 0.0000001, libelle: "Exercice 3.1 (QCM)"}
+  - {expression: "1 + 2**2 / 12", attendu: 1.3333, tolerance: 0.0001, libelle: "Exercice 3.2"}
+  - {expression: "0.7 * 0.2**2 + 0.3 * 1.5**2 - 0.59**2", attendu: 0.3549, tolerance: 0.0000001, libelle: "Synthèse : V(E)"}
+  - {expression: "0.59 + 0.3549", attendu: 0.9449, tolerance: 0.0000001, libelle: "Synthèse : V(N)"}
