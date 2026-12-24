@@ -226,7 +226,7 @@ pages:
     hypotheses:
       fr: "Si B1, …, Bn forment une partition de l'univers, alors pour tout événement A :"
       en: "If B1, …, Bn form a partition of the sample space, then for every event A:"
-    formule: 'P(A)=P(B_1)\,P(A\,|\,B_1)+\cdots+P(B_n)\,P(A\,|\,B_n)'
+    formule: 'P(A)=P(B_1)\times P(A\,|\,B_1)+\cdots+P(B_n)\times P(A\,|\,B_n)'
     lecture: {fr: "Chaque risque compte selon le poids de son groupe", en: "Each risk counts according to the weight of its group"}
     voix:
       fr: ["Théorème, la formule des probabilités totales. Si B un jusqu'à B n forment une partition de l'univers, alors pour tout événement A, la probabilité de A est la somme des produits, probabilité du groupe fois probabilité de A sachant ce groupe.",
@@ -241,14 +241,14 @@ pages:
     lignes:
       - {tex: 'A=(A\cap B_1)\cup(A\cap B_2)\cup\cdots\cup(A\cap B_n)', a: [0, 0.6]}
       - {largeur: 1000, tex: 'P(A)=P(A\cap B_1)+\cdots+P(A\cap B_n)', a: [1, 0.3]}
-    resultat: {tex: 'P(A)=\sum_{i=1}^{n}P(B_i)\,P(A\,|\,B_i)', a: [2, 0.2]}
+    resultat: {tex: 'P(A)=\sum_{i=1}^{n}P(B_i)\times P(A\,|\,B_i)', a: [2, 0.2]}
     voix:
       fr: ["Démonstration. Comme les groupes couvrent tout l'univers, A se découpe en morceaux, A inter B un, A inter B deux, et ainsi de suite jusqu'à A inter B n.",
-           "Ces morceaux sont incompatibles deux à deux, car les groupes le sont. La probabilité de A est donc la somme des probabilités des morceaux.",
-           "Enfin, par la formule des probabilités composées, chaque morceau vaut la probabilité du groupe fois la probabilité de A sachant ce groupe. On obtient la formule, écrite ici avec le symbole somme."]
+           "Ces morceaux sont incompatibles deux à deux, car les groupes le sont. Par la règle d'addition des événements incompatibles, vue dans la vidéo un, la probabilité de A est donc la somme des probabilités des morceaux.",
+           "Enfin, par la formule des probabilités composées de la vidéo quatre, chaque morceau vaut la probabilité du groupe fois la probabilité de A sachant ce groupe. On obtient la formule, écrite ici avec le symbole somme."]
       en: ["Proof. Since the groups cover the whole sample space, A splits into pieces, A intersection B one, A intersection B two, and so on up to A intersection B n.",
-           "These pieces are pairwise disjoint, because the groups are. So the probability of A is the sum of the probabilities of the pieces.",
-           "Finally, by the multiplication rule, each piece equals the probability of the group times the probability of A given that group. We get the formula, written here with the summation symbol."]
+           "These pieces are pairwise disjoint, because the groups are. By the addition rule for disjoint events, seen in video one, the probability of A is the sum of the probabilities of the pieces.",
+           "Finally, by the multiplication rule of video four, each piece equals the probability of the group times the probability of A given that group. We get the formula, written here with the summation symbol."]
 
   - type: vecto
     titre: {fr: "EXEMPLE 2.1", en: "EXAMPLE 2.1"}
@@ -346,7 +346,7 @@ pages:
     hypotheses:
       fr: "Si B1, …, Bn forment une partition de l'univers et si P(A) n'est pas nulle,\nalors pour chaque groupe Bk (le dénominateur se calcule par les probabilités totales) :"
       en: "If B1, …, Bn form a partition of the sample space and P(A) is not zero,\nthen for each group Bk (the denominator comes from total probability):"
-    formule: 'P(B_k\,|\,A)=\dfrac{P(B_k)\,P(A\,|\,B_k)}{P(A)}'
+    formule: 'P(B_k\,|\,A)=\dfrac{P(B_k)\times P(A\,|\,B_k)}{P(A)}'
     lecture: {fr: "Le chemin qui passe par Bk, divisé par tous les chemins vers A", en: "The path through Bk, divided by all the paths to A"}
     voix:
       fr: ["Théorème, la formule de Bayes. Si B un jusqu'à B n forment une partition et si la probabilité de A n'est pas nulle, alors la probabilité du groupe B k sachant A vaut la probabilité de B k fois la probabilité de A sachant B k, divisée par la probabilité de A.",
@@ -360,8 +360,8 @@ pages:
     taille: 54
     lignes:
       - {tex: 'P(B_k\,|\,A)=\dfrac{P(B_k\cap A)}{P(A)}', a: [0, 0.6]}
-      - {largeur: 1000, tex: 'P(B_k\cap A)=P(B_k)\,P(A\,|\,B_k)', a: [1, 0.3]}
-    resultat: {tex: 'P(B_k\,|\,A)=\dfrac{P(B_k)\,P(A\,|\,B_k)}{\sum_{i}P(B_i)\,P(A\,|\,B_i)}', a: [2, 0.2]}
+      - {largeur: 1000, tex: 'P(B_k\cap A)=P(B_k)\times P(A\,|\,B_k)', a: [1, 0.3]}
+    resultat: {tex: 'P(B_k\,|\,A)=\dfrac{P(B_k)\times P(A\,|\,B_k)}{\sum_{i}P(B_i)\times P(A\,|\,B_i)}', a: [2, 0.2]}
     voix:
       fr: ["Démonstration, en trois étapes déjà connues. D'abord, la définition de la probabilité conditionnelle. La probabilité de B k sachant A vaut la probabilité de B k inter A divisée par la probabilité de A.",
            "Ensuite, la formule des probabilités composées remplace le numérateur par la probabilité de B k fois la probabilité de A sachant B k.",
@@ -501,7 +501,7 @@ pages:
   - type: retenir
     bruitages: [{nom: jingle, a: [2, 1.0, 0.4], volume: 2.5}]
     pause_fin: 3.0
-    formule: 'P(A)=\sum_i P(B_i)\,P(A\,|\,B_i)\qquad P(B_k\,|\,A)=\dfrac{P(B_k)\,P(A\,|\,B_k)}{P(A)}'
+    formule: 'P(A)=\sum_i P(B_i)\times P(A\,|\,B_i)\qquad P(B_k\,|\,A)=\dfrac{P(B_k)\times P(A\,|\,B_k)}{P(A)}'
     phrase:
       fr: "Bayes : un chemin divisé par tous les chemins."
       en: "Bayes: one path divided by all the paths."

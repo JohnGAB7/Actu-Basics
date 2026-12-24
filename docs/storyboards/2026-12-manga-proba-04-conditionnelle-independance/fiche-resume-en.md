@@ -18,13 +18,13 @@ Prerequisites: videos 1 to 3 of the path (events, intersection, complement, coun
 - **Definition.** A and B are independent if **P(A ∩ B) = P(A) × P(B)**; if P(B) ≠ 0, this is equivalent to P(A | B) = P(A): knowing B does not change the odds of A.
 - **Example 2.1.** Die: A = even, B = {1, 2}: 1/6 = 1/2 × 1/3, independent. C = {1, 2, 3}: 1/6 ≠ 1/4, dependent.
 - **Example 2.2.** 1,000 clients: 80 born in March, 8 of whom had an accident; 100 accidents in all. P(accident | March) = 0.1 = P(accident): independent.
-- **Complements (proof).** If A and B are independent, so are Ā and B: P(Ā ∩ B) = P(B) − P(A)P(B) = (1 − P(A))P(B). Likewise Ā and B̄.
+- **Complements (proof).** If A and B are independent, so are Ā and B: P(Ā ∩ B) = P(B) − P(A) × P(B) = (1 − P(A)) × P(B). Likewise Ā and B̄.
 - **Several independent trials.** P(A₁ ∩ … ∩ Aₙ) = P(A₁) × … × P(Aₙ). Example: no six in 4 rolls, (5/6)⁴.
 
 ## Common mistakes
 
 - Swapping the condition: P(accident | young) = 0.2 but P(young | accident) = 40/100 = 0.4.
-- Confusing disjoint and independent: two disjoint events with nonzero probabilities are always dependent (P(A ∩ B) = 0 ≠ P(A)P(B)).
+- Confusing disjoint and independent: two disjoint events with nonzero probabilities are always dependent (P(A ∩ B) = 0 ≠ P(A) × P(B)).
 - Guessing independence "by eye" instead of computing it.
 
 ## Exercises (answers)
@@ -36,4 +36,4 @@ Prerequisites: videos 1 to 3 of the path (events, intersection, complement, coun
 5. **Review** Sport 0.40, maths 0.25, both 0.10: (a) P(maths | sport) = 0.25; (b) 0.40 × 0.25 = 0.10: independent; (c) P(sport or maths) = 0.55.
 6. **Audience question** Two coins, A = 1st heads, B = 2nd heads, C = both the same: pairwise independent (each pair: 1/4 = 1/2 × 1/2), but not mutually independent (P(A ∩ B ∩ C) = 1/4 ≠ 1/8).
 
-**Key takeaway.** P(A | B) = P(A ∩ B) / P(B); independent ⇔ P(A ∩ B) = P(A) P(B). After the bar, the new sample space: never swap it.
+**Key takeaway.** P(A | B) = P(A ∩ B) / P(B); independent ⇔ P(A ∩ B) = P(A) × P(B). After the bar, the new sample space: never swap it.

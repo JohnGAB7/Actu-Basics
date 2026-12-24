@@ -10,12 +10,12 @@ Prerequisites: video 6 (distribution, expected value, linearity), video 2 (combi
 - **Example 1.1.** Game A (0 or 2) and game B (−9 or 11), one chance in two: same mean 1, but V(A) = 1, V(B) = 100; σ = 1 and 10.
 - **Shortcut formula (proven).** **V(X) = E(X²) − E(X)²**, with E(X²) = Σ xi² pi.
 - **Example 1.2.** Three coins: E(X²) = 24/8 = 3; V(X) = 3 − 1.5² = 0.75; σ ≈ 0.866.
-- **Affine transformation.** **V(aX + b) = a² V(X)**, σ(aX + b) = |a| σ(X).
+- **Affine transformation.** **V(aX + b) = a² × V(X)**, σ(aX + b) = |a| σ(X).
 
 ## 2. Binomial distribution
 
 - **Bernoulli.** A trial with two outcomes: success (p), failure (1 − p). Bernoulli scheme: n identical and independent repetitions. The number X of successes follows **B(n, p)**.
-- **Theorem.** **P(X = k) = C(n, k) p^k (1 − p)^(n − k)** for k = 0, …, n (number of paths × probability of one path); **E(X) = np**, **V(X) = np(1 − p)**.
+- **Theorem.** **P(X = k) = C(n, k) p^k × (1 − p)^(n − k)** for k = 0, …, n (number of paths × probability of one path); **E(X) = np**, **V(X) = np(1 − p)**.
 - **Example 2.1.** Three penalty kicks, p = 0.7: P(X = 2) = 3 × 0.7² × 0.3 = 0.441.
 - **Example 2.2.** Full distribution: 0.027; 0.189; 0.441; 0.343; E(X) = 2.1 = 3 × 0.7.
 
@@ -34,4 +34,4 @@ Prerequisites: video 6 (distribution, expected value, linearity), video 2 (combi
 5. **Review** 10-question quiz with 4 choices, guessing: X ~ B(10, 0.25); P(X = 5) = 252 × 0.25⁵ × 0.75⁵ ≈ 0.058; E(X) = 2.5; σ ≈ 1.37.
 6. **Audience question** 20 questions: E = 5; σ = √3.75 ≈ 1.94.
 
-**Key takeaway.** V(X) = E(X²) − E(X)²; V(aX + b) = a² V(X); binomial: number of paths × probability of one path, E = np, V = np(1 − p).
+**Key takeaway.** V(X) = E(X²) − E(X)²; V(aX + b) = a² × V(X); binomial: number of paths × probability of one path, E = np, V = np(1 − p).

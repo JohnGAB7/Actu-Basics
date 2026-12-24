@@ -13,10 +13,10 @@ Prérequis : vidéos 1 à 5 du parcours. Montants en francs (F), fictifs. Actu-B
 
 ## 2. Espérance
 
-- **Définition.** **E(X) = x1 p1 + … + xn pn = Σ xi pi** : moyenne des valeurs pondérée par leurs probabilités ; moyenne des résultats sur un grand nombre d'essais ; point d'équilibre du diagramme en bâtons.
+- **Définition.** **E(X) = x1 p1 + … + xn pn = Σ xi × pi** : moyenne des valeurs pondérée par leurs probabilités ; moyenne des résultats sur un grand nombre d'essais ; point d'équilibre du diagramme en bâtons.
 - **Exemple 2.1.** Trois pièces : E(X) = 12/8 = 1,5.
 - **Exemple 2.2.** Jeu de dé : E(G) = −1 + 0 + 5/6 = −1/6 ≈ −0,17 F : jeu défavorable au joueur.
-- **Linéarité (démontrée).** **E(aX + b) = a E(X) + b**, car Σ (a xi + b) pi = a Σ xi pi + b Σ pi et Σ pi = 1.
+- **Linéarité (démontrée).** **E(aX + b) = a × E(X) + b**, car Σ (a xi + b) pi = a Σ xi × pi + b Σ pi et Σ pi = 1.
 
 ## Erreurs fréquentes
 
@@ -34,4 +34,4 @@ Prérequis : vidéos 1 à 5 du parcours. Montants en francs (F), fictifs. Actu-B
 6. **Synthèse** Sinistre 0 F (0,90), 1 000 F (0,08), 5 000 F (0,02) : loi correcte ; prime pure E(X) = 180 F ; avec 30 F de frais, E(X + 30) = 210 F.
 7. **Question au public** Mise 1 F, gain 10 F si double six : E(gain net) = 10/36 − 1 ≈ −0,72 F, jeu défavorable.
 
-**À retenir.** E(X) = Σ xi pi ; E(aX + b) = a E(X) + b. L'espérance, c'est la moyenne du hasard.
+**À retenir.** E(X) = Σ xi × pi ; E(aX + b) = a × E(X) + b. L'espérance, c'est la moyenne du hasard.

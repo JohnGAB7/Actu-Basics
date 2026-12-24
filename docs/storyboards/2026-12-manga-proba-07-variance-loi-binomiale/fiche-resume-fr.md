@@ -10,12 +10,12 @@ Prérequis : vidéo 6 (loi, espérance, linéarité), vidéo 2 (combinaisons), v
 - **Exemple 1.1.** Jeu A (0 ou 2) et jeu B (−9 ou 11), une chance sur deux : même espérance 1, mais V(A) = 1, V(B) = 100 ; σ = 1 et 10.
 - **Kœnig-Huygens (démontrée).** **V(X) = E(X²) − E(X)²**, avec E(X²) = Σ xi² pi.
 - **Exemple 1.2.** Trois pièces : E(X²) = 24/8 = 3 ; V(X) = 3 − 1,5² = 0,75 ; σ ≈ 0,866.
-- **Transformation affine.** **V(aX + b) = a² V(X)**, σ(aX + b) = |a| σ(X).
+- **Transformation affine.** **V(aX + b) = a² × V(X)**, σ(aX + b) = |a| σ(X).
 
 ## 2. Loi binomiale
 
 - **Bernoulli.** Épreuve à deux issues : succès (p), échec (1 − p). Schéma de Bernoulli : n répétitions identiques et indépendantes. Le nombre X de succès suit **B(n, p)**.
-- **Théorème.** **P(X = k) = C(n, k) p^k (1 − p)^(n − k)** pour k = 0, …, n (nombre de chemins × probabilité d'un chemin) ; **E(X) = np**, **V(X) = np(1 − p)**.
+- **Théorème.** **P(X = k) = C(n, k) p^k × (1 − p)^(n − k)** pour k = 0, …, n (nombre de chemins × probabilité d'un chemin) ; **E(X) = np**, **V(X) = np(1 − p)**.
 - **Exemple 2.1.** Trois tirs au but, p = 0,7 : P(X = 2) = 3 × 0,7² × 0,3 = 0,441.
 - **Exemple 2.2.** Loi complète : 0,027 ; 0,189 ; 0,441 ; 0,343 ; E(X) = 2,1 = 3 × 0,7.
 
@@ -34,4 +34,4 @@ Prérequis : vidéo 6 (loi, espérance, linéarité), vidéo 2 (combinaisons), v
 5. **Synthèse** QCM de 10 questions à 4 choix au hasard : X ~ B(10 ; 0,25) ; P(X = 5) = 252 × 0,25⁵ × 0,75⁵ ≈ 0,058 ; E(X) = 2,5 ; σ ≈ 1,37.
 6. **Question au public** 20 questions : E = 5 ; σ = √3,75 ≈ 1,94.
 
-**À retenir.** V(X) = E(X²) − E(X)² ; V(aX + b) = a² V(X) ; binomiale : nombre de chemins × probabilité d'un chemin, E = np, V = np(1 − p).
+**À retenir.** V(X) = E(X²) − E(X)² ; V(aX + b) = a² × V(X) ; binomiale : nombre de chemins × probabilité d'un chemin, E = np, V = np(1 − p).

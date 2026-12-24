@@ -12,13 +12,13 @@ Prérequis : vidéos 1 à 4 du parcours (probabilité conditionnelle, probabilit
 ## 2. Formule des probabilités totales
 
 - **Partition.** B1, …, Bn de probabilités non nulles, incompatibles deux à deux, de réunion Ω (exemple : B et B̄).
-- **Théorème.** **P(A) = P(B1) P(A | B1) + … + P(Bn) P(A | Bn)** : somme des chemins qui mènent à A.
+- **Théorème.** **P(A) = P(B1) × P(A | B1) + … + P(Bn) × P(A | Bn)** : somme des chemins qui mènent à A.
 - **Démonstration.** A = (A ∩ B1) ∪ … ∪ (A ∩ Bn), morceaux incompatibles ; puis probabilités composées.
 - **Exemple 2.1.** Usages 0,40 / 0,35 / 0,25 ; sinistre 0,05 / 0,08 / 0,12 : P(S) = 0,02 + 0,028 + 0,03 = 0,078.
 
 ## 3. Formule de Bayes
 
-- **Théorème.** Si P(A) ≠ 0 : **P(Bk | A) = P(Bk) P(A | Bk) / P(A)**, avec P(A) donné par les probabilités totales : un chemin divisé par tous les chemins vers A.
+- **Théorème.** Si P(A) ≠ 0 : **P(Bk | A) = P(Bk) × P(A | Bk) / P(A)**, avec P(A) donné par les probabilités totales : un chemin divisé par tous les chemins vers A.
 - **Démonstration.** Définition de P(Bk | A), puis probabilités composées au numérateur et probabilités totales au dénominateur.
 - **Exemple 3.1.** P(passagers | sinistre) = 0,03 / 0,078 = 5/13 ≈ 0,385 (contre 0,25 avant le sinistre).
 - **Exemple 3.2.** Dossiers : H 0,2, N 0,8 ; signalés 70 % des H, 10 % des N : P(F) = 0,22 ; P(H | F) = 0,14 / 0,22 = 7/11 ≈ 0,636.
@@ -39,4 +39,4 @@ Prérequis : vidéos 1 à 4 du parcours (probabilité conditionnelle, probabilit
 6. **Synthèse** Maladie 1 %, test positif 95 % des malades et 5 % des sains : (a) P(+) = 0,059 ; (b) P(M | +) ≈ 0,161 ; (c) sur 10 000 personnes, 95 malades positifs contre 495 sains positifs.
 7. **Question au public** Second test positif (indépendant) : départ 0,161 → P(M | ++) ≈ 0,785.
 
-**À retenir.** P(A) = Σ P(Bi) P(A | Bi) ; P(Bk | A) = P(Bk) P(A | Bk) / P(A). Bayes : un chemin divisé par tous les chemins.
+**À retenir.** P(A) = Σ P(Bi) × P(A | Bi) ; P(Bk | A) = P(Bk) × P(A | Bk) / P(A). Bayes : un chemin divisé par tous les chemins.

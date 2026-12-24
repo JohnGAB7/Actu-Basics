@@ -121,7 +121,7 @@ pages:
     hypotheses:
       fr: "La variance de X est l'espérance du carré de l'écart à l'espérance. L'écart-type est sa racine carrée.\nOn note souvent E(X) par la lettre grecque mu."
       en: "The variance of X is the expected value of the squared deviation from the mean. The standard deviation is its square root.\nE(X) is often written with the Greek letter mu."
-    formule: 'V(X)=E\left[(X-\mu)^2\right]=\sum_{i}(x_i-\mu)^2\,p_i\qquad \sigma(X)=\sqrt{V(X)}'
+    formule: 'V(X)=E\left[(X-\mu)^2\right]=\sum_{i}(x_i-\mu)^2\times p_i\qquad \sigma(X)=\sqrt{V(X)}'
     lecture: {fr: "Grand écart-type : résultats très dispersés, donc risqués", en: "Large standard deviation: very spread out results, so risky"}
     voix:
       fr: ["Définition. La variance de X est l'espérance du carré de l'écart entre X et son espérance, que l'on note souvent mu. C'est la somme des carrés des écarts, x i moins mu au carré, pondérés par les probabilités. L'écart-type, noté sigma, est la racine carrée de la variance.",
@@ -156,7 +156,7 @@ pages:
     hypotheses:
       fr: "La variance est l'espérance du carré, moins le carré de l'espérance.\nE(X²) se calcule comme E(X), en remplaçant chaque valeur xi par son carré."
       en: "The variance is the mean of the square, minus the square of the mean.\nE(X²) is computed like E(X), replacing each value xi with its square."
-    formule: 'V(X)=E(X^2)-\left(E(X)\right)^2,\qquad E(X^2)=\sum_i x_i^2\,p_i'
+    formule: 'V(X)=E(X^2)-\left(E(X)\right)^2,\qquad E(X^2)=\sum_i x_i^2\times p_i'
     lecture: {fr: "Souvent bien plus rapide à calculer", en: "Often much faster to compute"}
     voix:
       fr: ["Propriété, la formule de Kœnig-Huygens. La variance de X est égale à l'espérance de X au carré, moins le carré de l'espérance de X. Pour calculer l'espérance de X au carré, on fait comme pour l'espérance, en remplaçant chaque valeur par son carré.",
@@ -169,8 +169,8 @@ pages:
     sous_titre: {fr: "Kœnig-Huygens", en: "shortcut formula"}
     taille: 54
     lignes:
-      - {tex: 'V(X)=\sum_i\left(x_i^2-2\mu x_i+\mu^2\right)p_i', a: [0, 0.6]}
-      - {largeur: 1100, tex: '=\sum_i x_i^2p_i-2\mu\sum_i x_ip_i+\mu^2\sum_i p_i=E(X^2)-2\mu\cdot\mu+\mu^2', a: [1, 0.3]}
+      - {tex: 'V(X)=\sum_i\left(x_i^2-2\mu x_i+\mu^2\right)\times p_i', a: [0, 0.6]}
+      - {largeur: 1100, tex: '=\sum_i x_i^2\times p_i-2\mu\sum_i x_i\times p_i+\mu^2\sum_i p_i=E(X^2)-2\mu\times\mu+\mu^2', a: [1, 0.3]}
     resultat: {tex: 'V(X)=E(X^2)-\mu^2', a: [2, 0.2]}
     voix:
       fr: ["Démonstration. On développe le carré de l'écart, x i moins mu au carré, ce qui donne x i au carré, moins deux mu x i, plus mu au carré.",
@@ -204,7 +204,7 @@ pages:
     hypotheses:
       fr: "Ajouter une constante b décale toutes les valeurs sans changer les écarts.\nMultiplier par a multiplie les écarts par a, donc leurs carrés par a au carré."
       en: "Adding a constant b shifts all the values without changing the deviations.\nMultiplying by a multiplies the deviations by a, so their squares by a squared."
-    formule: 'V(aX+b)=a^2\,V(X)\qquad\sigma(aX+b)=|a|\,\sigma(X)'
+    formule: 'V(aX+b)=a^2\times V(X)\qquad\sigma(aX+b)=|a|\times \sigma(X)'
     lecture: {fr: "Le b disparaît, le a passe au carré", en: "The b disappears, the a gets squared"}
     voix:
       fr: ["Propriété. La variance de a X plus b vaut a au carré fois la variance de X, et l'écart-type vaut la valeur absolue de a fois l'écart-type de X.",
@@ -215,10 +215,10 @@ pages:
   - type: erreur
     titre: {fr: "ERREUR FRÉQUENTE", en: "COMMON MISTAKE"}
     bulle: {fr: "Comme l'espérance ?", en: "Like the mean?"}
-    faux: 'V(-2X+5)=-2\,V(X)+5'
+    faux: 'V(-2X+5)=-2\times V(X)+5'
     explication: {fr: '\text{une variance n’est jamais négative, et le 5 ne disperse rien}', en: '\text{a variance is never negative, and the 5 spreads nothing}'}
     cartouche: {fr: "La linéarité vaut pour l'espérance, pas pour la variance.", en: "Linearity holds for the mean, not for the variance."}
-    correction: 'V(-2X+5)=(-2)^2\,V(X)=4\,V(X)'
+    correction: 'V(-2X+5)=(-2)^2\times V(X)=4\times V(X)'
     voix:
       fr: ["Erreur fréquente, traiter la variance comme l'espérance. On écrit alors que la variance de moins deux X plus cinq vaut moins deux fois la variance de X, plus cinq.",
            "C'est faux à double titre. Une variance est une somme de carrés, elle n'est jamais négative, et la constante cinq ne disperse rien. La bonne réponse est moins deux au carré, soit quatre fois la variance de X."]
@@ -324,7 +324,7 @@ pages:
     hypotheses:
       fr: "Si X suit la loi binomiale de paramètres n et p, alors pour tout entier k de 0 à n,\net son espérance et sa variance valent np et np(1 - p) :"
       en: "If X follows the binomial distribution with parameters n and p, then for every integer k from 0 to n,\nand its mean and variance equal np and np(1 - p):"
-    formule: 'P(X=k)=\binom{n}{k}\,p^k\,(1-p)^{n-k}'
+    formule: 'P(X=k)=\binom{n}{k}\times p^k\times (1-p)^{n-k}'
     lecture: {fr: "E(X) = np et V(X) = np(1 - p)", en: "E(X) = np and V(X) = np(1 - p)"}
     voix:
       fr: ["Théorème. Si X suit la loi binomiale de paramètres n et p, la probabilité d'obtenir exactement k succès vaut k parmi n, fois p puissance k, fois un moins p puissance n moins k. Son espérance vaut n p et sa variance n p fois un moins p.",
@@ -429,7 +429,7 @@ pages:
     x_liste: 640
     liste:
       - {texte: {fr: "V(X) = E(X²) - E(X)², écart-type = racine de V(X)", en: "V(X) = E(X²) - E(X)², standard deviation = root of V(X)"}, a: [0, 0.3]}
-      - {texte: {fr: "V(aX + b) = a² V(X)", en: "V(aX + b) = a² V(X)"}, a: [0, 0.9]}
+      - {texte: {fr: "V(aX + b) = a² × V(X)", en: "V(aX + b) = a² × V(X)"}, a: [0, 0.9]}
       - {texte: {fr: "Binomiale : n épreuves identiques et indépendantes, 2 issues", en: "Binomial: n identical independent trials, 2 outcomes"}, a: [1, 0.2]}
       - {texte: {fr: "Chemins × probabilité d'un chemin ; E = np, V = np(1 - p)", en: "Paths × probability of one path; E = np, V = np(1 - p)"}, a: [2, 0.1]}
     persos: [{nom: marvette-joie, x: 330, hauteur: 540}]
@@ -444,7 +444,7 @@ pages:
   - type: retenir
     bruitages: [{nom: jingle, a: [2, 1.0, 0.4], volume: 2.5}]
     pause_fin: 3.0
-    formule: 'V(X)=E(X^2)-E(X)^2\qquad P(X=k)=\binom{n}{k}p^k(1-p)^{n-k}'
+    formule: 'V(X)=E(X^2)-E(X)^2\qquad P(X=k)=\binom{n}{k}\times p^k\times (1-p)^{n-k}'
     phrase:
       fr: "Binomiale : nombre de chemins × probabilité d'un chemin."
       en: "Binomial: number of paths × probability of one path."

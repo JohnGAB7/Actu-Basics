@@ -18,13 +18,13 @@ Prérequis : vidéos 1 à 3 du parcours (événements, intersection, contraire, 
 - **Définition.** A et B sont indépendants si **P(A ∩ B) = P(A) × P(B)** ; si P(B) ≠ 0, c'est équivalent à P(A | B) = P(A) : savoir B ne change pas les chances de A.
 - **Exemple 2.1.** Dé : A = pair, B = {1, 2} : 1/6 = 1/2 × 1/3, indépendants. C = {1, 2, 3} : 1/6 ≠ 1/4, dépendants.
 - **Exemple 2.2.** 1 000 clients : 80 nés en mars dont 8 accidentés ; 100 accidents en tout. P(accident | mars) = 0,1 = P(accident) : indépendants.
-- **Contraires (démonstration).** Si A et B sont indépendants, Ā et B le sont : P(Ā ∩ B) = P(B) − P(A)P(B) = (1 − P(A))P(B). De même Ā et B̄.
+- **Contraires (démonstration).** Si A et B sont indépendants, Ā et B le sont : P(Ā ∩ B) = P(B) − P(A) × P(B) = (1 − P(A)) × P(B). De même Ā et B̄.
 - **Plusieurs épreuves indépendantes.** P(A₁ ∩ … ∩ Aₙ) = P(A₁) × … × P(Aₙ). Exemple : aucun six en 4 lancers, (5/6)⁴.
 
 ## Erreurs fréquentes
 
 - Inverser la condition : P(accident | jeune) = 0,2 mais P(jeune | accident) = 40/100 = 0,4.
-- Confondre incompatibles et indépendants : deux événements incompatibles de probabilités non nulles sont toujours dépendants (P(A ∩ B) = 0 ≠ P(A)P(B)).
+- Confondre incompatibles et indépendants : deux événements incompatibles de probabilités non nulles sont toujours dépendants (P(A ∩ B) = 0 ≠ P(A) × P(B)).
 - Deviner l'indépendance « à l'œil » au lieu de la calculer.
 
 ## Exercices (réponses)
@@ -36,4 +36,4 @@ Prérequis : vidéos 1 à 3 du parcours (événements, intersection, contraire, 
 5. **Synthèse** Sport 0,40, maths 0,25, les deux 0,10 : (a) P(maths | sport) = 0,25 ; (b) 0,40 × 0,25 = 0,10 : indépendants ; (c) P(sport ou maths) = 0,55.
 6. **Question au public** Deux pièces, A = 1re pile, B = 2e pile, C = les deux pareilles : indépendants deux à deux (chaque paire : 1/4 = 1/2 × 1/2), mais pas mutuellement (P(A ∩ B ∩ C) = 1/4 ≠ 1/8).
 
-**À retenir.** P(A | B) = P(A ∩ B) / P(B) ; indépendants ⇔ P(A ∩ B) = P(A) P(B). Après la barre, le nouvel univers : on ne l'échange jamais.
+**À retenir.** P(A | B) = P(A ∩ B) / P(B) ; indépendants ⇔ P(A ∩ B) = P(A) × P(B). Après la barre, le nouvel univers : on ne l'échange jamais.

@@ -13,10 +13,10 @@ Prerequisites: videos 1 to 5 of the path. Fictional amounts. Actu-Basics Insuran
 
 ## 2. Expected value
 
-- **Definition.** **E(X) = x1 p1 + … + xn pn = Σ xi pi**: average of the values weighted by their probabilities; average of the results over many trials; balance point of the bar chart.
+- **Definition.** **E(X) = x1 p1 + … + xn pn = Σ xi × pi**: average of the values weighted by their probabilities; average of the results over many trials; balance point of the bar chart.
 - **Example 2.1.** Three coins: E(X) = 12/8 = 1.5.
 - **Example 2.2.** Dice game: E(G) = −1 + 0 + 5/6 = −1/6 ≈ −0.17: unfavourable to the player.
-- **Linearity (proven).** **E(aX + b) = a E(X) + b**, since Σ (a xi + b) pi = a Σ xi pi + b Σ pi and Σ pi = 1.
+- **Linearity (proven).** **E(aX + b) = a × E(X) + b**, since Σ (a xi + b) pi = a Σ xi × pi + b Σ pi and Σ pi = 1.
 
 ## Common mistakes
 
@@ -34,4 +34,4 @@ Prerequisites: videos 1 to 5 of the path. Fictional amounts. Actu-Basics Insuran
 6. **Review** Claim 0 (0.90), 1,000 (0.08), 5,000 (0.02): valid distribution; pure premium E(X) = 180; with 30 of fees, E(X + 30) = 210.
 7. **Audience question** Stake 1, win 10 on a double six: E(net gain) = 10/36 − 1 ≈ −0.72, unfavourable.
 
-**Key takeaway.** E(X) = Σ xi pi; E(aX + b) = a E(X) + b. The expected value is the average of chance.
+**Key takeaway.** E(X) = Σ xi × pi; E(aX + b) = a × E(X) + b. The expected value is the average of chance.
