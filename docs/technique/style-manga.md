@@ -212,6 +212,7 @@ mieux qu'une image fixe (DEC-062), jamais pour décorer.
 | `droite_prediction` | droite des moindres carrés, prédiction lue sur la droite ; avec `extrapoler`, prédiction hors de la zone des données | 2 (3 avec `extrapoler`) | `x`, `y`, `predire`, `extrapoler`, `axe_x`, `axe_y`, `nom_x`, `nom_y` |
 | `nettoyer_table` | un tableau brut nettoyé sous les yeux de l'élève : ligne copiée barrée, valeur impossible corrigée, ligne incomplète grisée, avec le compte des lignes à droite | 5 | `colonnes`, `lignes`, `doublon` [rang de l'original, rang de la copie], `corriger` {`ligne`, `colonne`, `valeur`}, `manquante` (rang) |
 | `groupes_sur_droite` | deux groupes sur la même droite des moindres carrés : points moyens, écart brut, part liée à x (escalier a × écart des x), puis ce qui reste | 4 | `groupes` (2, [{`nom`, `x`, `y`}]), `titre_part`, `axe_x`, `axe_y`, `nom_x`, `nom_y` |
+| `grands_nombres` | `probabilite` (en %), `cout`, `n` (100, 1 000, 10 000 ou 100 000), `graine` (défaut 7) | 4 : axes (abscisse logarithmique) et ligne p c ; coût moyen par contrat observé quand on ajoute les contrats un à un ; entonnoir p c ± 2 sigma / racine de n ; carte des écarts-types de la moyenne |
 
 Manim tourne dans son propre environnement (`LMEC_MANIM_PYTHON`, action `.github/actions/manim` sur GitHub
 Actions) ; sans LaTeX, les formules passent par le mathtext de matplotlib. Les images sont gardées dans
