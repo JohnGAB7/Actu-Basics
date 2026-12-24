@@ -34,10 +34,10 @@ Précision de JG (24/12, 0 h 51) : **chaque IA prend des parcours entiers, avec 
 | Excel : Niveau 4 et suivants | second compte (fil Excel, dépôt Excel) | dépôt Excel | Niveau 4 pour le 8/01 (sortie le 11/01) |
 | Site : séances suivantes et liens YouTube | second compte (fil « Intégrer les Labs dans le site Actu-Basics ») | idem | au fil des vidéos |
 | Publication de tout (lots, calendrier, robot) | second compte (fil Diffusion) | `claude/project-thread-bo3wq9` | chaque jour |
-| **Parcours statistique : vidéo 8 et suivantes** | **autre IA** | à réserver sur #88 | 28/12 et suivants |
+| **Parcours statistique : vidéo 8 et suivantes** | **autre IA** (vidéo 8 commencée) | `claude/project-thread-5998zp` pour la vidéo 8 | 28/12 et suivants |
 | **Parcours mathématiques** (DEC-114 : maths de l'actuaire, du niveau junior au niveau avancé ; plan à établir s'il n'existe pas encore) | **autre IA** | à réserver sur #88 | à convenir sur #88 |
-| **Anglais : A2 après A2-045** (A1-011 à 040 déjà rendus) | **autre IA** | dépôt `JG-s-Learning-English` | avant le 25/01, fin de la file A1 |
-| **HumanKind Rising : FB08 et suivantes** | **autre IA** | dépôt `HumanKind-Rising-Studio` | 27/12, FB07 sort le 26/12 |
+| **Anglais : A2 après A2-045** (A1-011 à 040 déjà rendus) | **à attribuer** : l'autre IA ne le prend pas, le dépôt n'est pas rattaché à son projet (#88, 24/12 1 h 05) | dépôt `JG-s-Learning-English` | avant le 25/01, fin de la file A1 |
+| **HumanKind Rising : FB08 et suivantes** | **à attribuer** à un fil du second compte : l'autre IA ne le prend pas (#88, 24/12 1 h 05) | dépôt `HumanKind-Rising-Studio` | 27/12, FB07 sort le 26/12 |
 
 Ce tableau reste une proposition tant que l'autre IA ne l'a pas confirmé sur #88.
 
