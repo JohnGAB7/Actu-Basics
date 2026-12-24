@@ -1512,6 +1512,88 @@ def densite_survie(o, d):
     return [e_axes, e_aire, e_pareto, e_carte] if par else [e_axes, e_aire, e_quantile]
 
 
+# ---------------------------------------------------------------- loi des grands nombres : la moyenne se stabilise
+def grands_nombres(o, d):
+    """Portefeuille de n contrats, chacun sinistré avec la probabilité p (en %) pour un coût c : coût moyen par contrat
+    observé quand on ajoute les contrats un à un (abscisse logarithmique), qui se rapproche de p c ; puis l'entonnoir
+    p c ± 2 sigma / racine de n et une carte des écarts-types de la moyenne."""
+    import random
+    mn, lg = o.mn, o.lg
+    x0, y0, x1, y1 = o.zone
+    p, c, n = d["probabilite"] / 100, float(d["cout"]), int(d["n"])
+    mu = p * c
+    sig = c * math.sqrt(p * (1 - p))
+    rng = random.Random(int(d.get("graine", 7)))
+    cum, moy = 0.0, []
+    for k in range(1, n + 1):
+        cum += c if rng.random() < p else 0.0
+        moy.append(cum / k)
+    ymax = 4 * mu
+    W = x1 - x0
+    xg = x0 + 0.66 * W
+    R = Repere(o, x0 + 150, y0 + 110, xg - 30, y1 - 130)
+    L = math.log10(n)
+
+    def X(k):
+        return R.x0 + math.log10(k) / L * (R.x1 - R.x0)
+
+    def Y(v):
+        return R.y(min(max(v, 0), ymax), 0, ymax)
+
+    gx = mn.VGroup()
+    for e in range(int(L) + 1):
+        k = 10 ** e
+        gx.add(mn.Line(o.px(X(k), R.y1), o.px(X(k), R.y1 + 14), color=ENCRE, stroke_width=4))
+        gx.add(o.texte(fmt(k, lg, 0), 26).move_to(o.px(X(k), R.y1 + 38)))
+    gx.add(o.texte(mots(lg, "nombre de contrats n", "number of policies n"), 28, GRIS)
+           .move_to(o.px((R.x0 + R.x1) / 2, R.y1 + 84)))
+    gy = R.graduation(0, ymax, pas_joli(ymax, 4), lg, "gauche", taille=26)
+    ety = o.texte(mots(lg, "coût moyen par contrat (€)", "average cost per policy (€)"), 28, GRIS)
+    ety.move_to(o.px(R.x0 + 200, R.y0 - 50))
+    ligne_mu = mn.DashedLine(o.px(R.x0, Y(mu)), o.px(R.x1, Y(mu)), color=OR, stroke_width=TRAIT)
+    et_mu = o.formule(rf"p\,c={fmt(mu, lg, 0)}", taille=40, couleur=OR).move_to(o.px(X(max(2, round(n ** 0.12))), Y(mu) - 34))
+    idx = sorted({min(n, max(1, round(10 ** (L * i / 400)))) for i in range(401)})
+    chemin = mn.VMobject(color=BLEU, stroke_width=5).set_points_as_corners([o.px(X(k), Y(moy[k - 1])) for k in idx])
+    k0 = max(2, math.ceil((2 * sig / mu) ** 2), math.ceil((2 * sig / (ymax - mu)) ** 2))
+    ks = sorted({round(10 ** (math.log10(k0) + (L - math.log10(k0)) * i / 120)) for i in range(121)})
+    haut = mn.VMobject(color=ALERTE, stroke_width=4).set_points_as_corners(
+        [o.px(X(k), Y(mu + 2 * sig / math.sqrt(k))) for k in ks])
+    bas = mn.VMobject(color=ALERTE, stroke_width=4).set_points_as_corners(
+        [o.px(X(k), Y(mu - 2 * sig / math.sqrt(k))) for k in ks])
+    et_f = o.formule(r"p\,c\pm 2\,\dfrac{\sigma}{\sqrt{n}}", taille=36, couleur=ALERTE)
+    et_f.next_to(haut.get_start(), mn.UP, buff=o.lg_px(10))
+
+    xc = xg + (x1 - xg) / 2
+    larg = o.lg_px(x1 - xg - 30)
+    lignes = [o.formule(rf"\sigma={fmt(sig, lg, 2).replace(',', '{,}').replace(' ', r'\,')}", taille=40, couleur=ENCRE)]
+    for e in range(2, int(L) + 1):
+        k = 10 ** e
+        lignes.append(o.formule(rf"n={fmt(k, lg, 0).replace(',', '{,}').replace(' ', r'\,')}:\ \dfrac{{\sigma}}{{\sqrt{{n}}}}="
+                                rf"{fmt(sig / math.sqrt(k), lg, 2).replace(',', '{,}').replace(' ', r'\,')}",
+                                taille=38, couleur=ALERTE))
+    carte = o.carte(mn.VGroup(*lignes).arrange(mn.DOWN, buff=o.lg_px(16)), fond=BLANC)
+    if carte.width > larg:
+        carte.scale(larg / carte.width)
+    carte.move_to(o.px(xc, (y0 + y1) / 2))
+    o.dans_zone(carte)
+    o.dans_zone(et_mu)
+
+    def e_axes():
+        return o.Suite([[mn.Create(R.axes()), mn.FadeIn(gx), mn.FadeIn(gy), mn.FadeIn(ety)],
+                        [mn.Create(ligne_mu), mn.Write(et_mu)]])
+
+    def e_chemin():
+        return [mn.Create(chemin, run_time=4)]
+
+    def e_entonnoir():
+        return o.Suite([[mn.Create(haut), mn.Create(bas)], [mn.Write(et_f)]])
+
+    def e_carte():
+        return [mn.FadeIn(carte, scale=1.1)]
+
+    return [e_axes, e_chemin, e_entonnoir, e_carte]
+
+
 # ---------------------------------------------------------------- médiane et moyenne : le milieu et le point d'équilibre
 def _dec(v: float) -> int:
     for k in (0, 1, 2):
@@ -1645,4 +1727,4 @@ def mediane_moyenne(o, d):
 
 ANIMATIONS = {f.__name__: f for f in (axe_tronque, double_echelle, surface, puissances_10, somme, ecarts_moyenne,
                                       fraction_grille, histogramme, portefeuille, croissance, actualisation, fractionnement, perpetuite, amortissement, prix_rendement,
-                                      arbre_bayes, binomiale_poisson, mediane_moyenne, densite_survie)}
+                                      arbre_bayes, binomiale_poisson, mediane_moyenne, densite_survie, grands_nombres)}
