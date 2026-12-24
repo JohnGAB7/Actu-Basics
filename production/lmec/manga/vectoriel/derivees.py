@@ -219,7 +219,7 @@ def chaine_facteurs(o, d):
     x0, y0, x1, y1 = o.zone
     f1, f2 = d["facteurs"]
     dx = d["pas"]
-    larg_max = x1 - x0 - 620
+    larg_max = x1 - x0 - 700
     base = larg_max / (f1 * f2)                           # longueur dessinée de dx, en pixels
     gx = x0 + 420
     ys = [y0 + (y1 - y0) * t for t in (0.13, 0.43, 0.73)]
@@ -235,7 +235,7 @@ def chaine_facteurs(o, d):
         ecarts.append(o.formule(signe + _nb(dx * k, lg), taille=58).next_to(barres[-1], mn.RIGHT, buff=o.lg_px(24)))
     fl = [_limiter(o.formule(rf"\times\,{_nb(k, lg)}\qquad {n}", taille=58), o.lg_px(700)).move_to(
         o.px(gx + 330, (ys[i] + ys[i + 1]) / 2 + 16)) for i, (k, n) in enumerate(zip((f1, f2), d["noms"]))]
-    fin = o.carte(o.formule(rf"{_nb(f1, lg)}\times {_nb(f2, lg)}={_nb(f1 * f2, lg)}\qquad (f\circ g)′(x)=f′(g(x))\times g′(x)", taille=62),
+    fin = o.carte(o.formule(rf"{_nb(f1, lg)}\times {_nb(f2, lg)}={_nb(f1 * f2, lg)}\qquad (f\circ g)′(x)=f\/′(g(x))\times g′(x)", taille=62),
                   fond=OR, marge=18).move_to(o.px((x0 + x1) / 2, y1 - 62))
 
     def etape(i):
