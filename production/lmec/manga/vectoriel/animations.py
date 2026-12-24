@@ -2326,3 +2326,7 @@ def parabole_signe(o, d):
 
 
 ANIMATIONS.update({f.__name__: f for f in (carre_complete, paraboles_discriminant, parabole_signe)})
+
+from derivees import DERIVEES  # noqa: E402  (dérivée, Parcours mathématiques 5 : fichier à part)
+
+ANIMATIONS.update(DERIVEES)
