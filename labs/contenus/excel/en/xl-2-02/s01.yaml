@@ -1,0 +1,86 @@
+# English texts for session E2.02.01. Numbers, answers and checks live in contenus/excel/xl-2-02/s01.yaml.
+titre: "Summarizing a column: SUM, AVERAGE, MIN and MAX"
+
+etapes:
+  - titre: "The recap"
+    blocs:
+      - p: >-
+          <b>Definition.</b> A <b>function</b> <i>(fonction)</i> is a ready-made calculation, called by its name
+          followed by its <b>arguments</b> in brackets. For a <b>range</b> <i>(plage)</i> such as B2:B6:
+          <code>=SUM(B2:B6)</code> adds the numbers, <code>=AVERAGE(B2:B6)</code> divides that sum by the number of numeric values,
+          <code>=MIN(B2:B6)</code> returns the smallest and <code>=MAX(B2:B6)</code> the largest.
+      - formule: |
+          \text{AVERAGE} = \frac{\text{SUM of the numbers}}{\text{number of cells holding a number}}
+      - p: >-
+          In plain words: one formula summarizes a whole column. Instead of <code>=B2+B3+B4+B5+B6</code>, you write <code>=SUM(B2:B6)</code>,
+          shorter, and the formula stays right if you insert a row inside the range. The gap between the largest
+          and the smallest value is <code>=MAX(B2:B6)-MIN(B2:B6)</code>.
+      - p: >-
+          <b>Blank cell or zero?</b> AVERAGE ignores blank cells and text, but counts zeros. With
+          12, 8, 15, a blank cell and 9, the average is $44 / 4 = 11$; if the blank cell holds 0, it is
+          $44 / 5 = 8.8$. Missing data is not a zero: do not replace a blank with 0 without a reason.
+      - note: >-
+          Common mistake: a range that is too short. <code>=SUM(B2:B5)</code> silently leaves out row 6. Always check that
+          the range Excel colours covers every row, and check a total by hand on a small example.
+      - sources:
+          - {titre: "Excel path, Level 2, lesson 2", detail: "SUM, AVERAGE, MIN and MAX, examples and the blank-cell trap"}
+          - {titre: "Microsoft, AVERAGE function help", detail: "Blank cells and text are ignored, zeros are counted"}
+
+  - titre: "Check"
+    intro: "Four questions. Answer without rereading the recap."
+    questions:
+      - q: "B2:B4 holds 7, 11 and 6. What does <code>=SUM(B2:B4)</code> return?"
+        options: ["24", "18", "3"]
+        pourquoi:
+          rappel: >-
+            SUM adds all the numbers in the range.
+          exemple: >-
+            $7 + 11 + 6 = 24$.
+          piege: >-
+            18 leaves out the last cell; 3 counts the cells instead of adding them.
+      - q: "C2:C5 holds 10, a blank cell, 20 and 30. What does <code>=AVERAGE(C2:C5)</code> return?"
+        options: ["15", "20", "60"]
+        pourquoi:
+          rappel: >-
+            AVERAGE divides the sum by the number of cells holding a number; the blank cell is ignored.
+          exemple: >-
+            $60 / 3 = 20$.
+          piege: >-
+            15 divides by 4 as if the blank cell were 0; 60 is the sum, not the average.
+      - q: "D2:D6 holds 450, 120, 380, 95 and 210. What does <code>=MAX(D2:D6)-MIN(D2:D6)</code> return?"
+        options: ["355", "330", "450"]
+        pourquoi:
+          rappel: >-
+            MAX returns the largest value, MIN the smallest; their difference is the range of the values.
+          exemple: >-
+            $450 - 95 = 355$.
+          piege: >-
+            330 takes 120 as the minimum although 95 is smaller; 450 forgets to subtract the minimum.
+      - q: "The premium column runs from B2 to B9. Which formula gives the exact total?"
+        options: ["<code>=SUM(B2:B8)</code>", "<code>=SUM(B2:B9)</code>", "<code>=SUM(B2,B9)</code>"]
+        pourquoi:
+          rappel: >-
+            The colon means the whole range between two cells; the comma separates two arguments.
+          exemple: >-
+            <code>=SUM(B2:B9)</code> adds the 8 premiums.
+          piege: >-
+            <code>=SUM(B2:B8)</code> leaves out the last row; <code>=SUM(B2,B9)</code> only adds two cells.
+
+  - titre: "By hand"
+    intro: >-
+      Actu-Basics Insurance, a fictional company, records the premiums collected by six advisers in B2:B7. The fourth
+      adviser's premium is not entered yet: B5 is blank. Give the result of <code>=SUM(B2:B7)</code>, <code>=AVERAGE(B2:B7)</code>, <code>=MIN(B2:B7)</code> and <code>=MAX(B2:B7)</code>, in euros.
+    donnees:
+      entetes: ['Cell', 'B2', 'B3', 'B4', 'B5', 'B6', 'B7']
+      lignes: [['Premium (€)', '2,400', '3,100', '1,900', '(blank)', '2,800', '3,500']]
+    champs:
+      - {libelle: '=SUM'}
+      - {libelle: '=AVERAGE'}
+      - {}
+      - {}
+    solution: |
+      SUM: $2{,}400 + 3{,}100 + 1{,}900 + 2{,}800 + 3{,}500 = 13{,}700$. $\quad$ AVERAGE: the blank cell is ignored, $13{,}700 / 5 = 2{,}740$.
+      MIN: $1{,}900$. $\quad$ MAX: $3{,}500$. $\quad$ If B5 held 0, the average would drop to $13{,}700 / 6 \approx 2{,}283.33$ and the minimum to 0: missing data is not a zero.
+
+  - titre: "Vocabulary"
+    intro: "Tap a card: the English function name and a job-interview sentence."

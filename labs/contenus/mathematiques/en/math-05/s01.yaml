@@ -1,0 +1,96 @@
+# English texts for session M05.01. Numbers, answers and tests live in contenus/mathematiques/math-05/s01.yaml.
+titre: "Matrices: product, determinant, inverse and 2 × 2 systems"
+
+etapes:
+  - titre: "The recap"
+    blocs:
+      - p: >-
+          <b>Matrix.</b> An $n \times m$ <b>matrix</b> <i>(matrice)</i> is an array of numbers with $n$ rows and $m$ columns;
+          $a_{ij}$ is the entry in row $i$ and column $j$. The <b>product</b> $AB$ of an $n \times m$ matrix and an
+          $m \times p$ matrix is the $n \times p$ matrix with entries:
+      - formule: |
+          (AB)_{ij} = \sum_{k=1}^{m} a_{ik}\,b_{kj}
+      - p: >-
+          In plain words: entry $(i, j)$ is row $i$ of $A$ "multiplied" by column $j$ of $B$, term by term, then added up. The
+          number of columns of $A$ must equal the number of rows of $B$. In general, $AB \neq BA$: order matters.
+      - p: >-
+          <b>Determinant and inverse, 2 × 2.</b> For $A = \begin{pmatrix} a & b \\ c & d \end{pmatrix}$, the
+          <b>determinant</b> <i>(déterminant)</i> is $\det A = ad - bc$. If $\det A \neq 0$, $A$ has an <b>inverse</b>
+          <i>(inverse)</i> $A^{-1}$, such that $A A^{-1} = A^{-1} A = I$:
+      - formule: |
+          A^{-1} = \frac{1}{ad - bc} \begin{pmatrix} d & -b \\ -c & a \end{pmatrix}
+      - p: >-
+          <b>Linear system.</b> The system $ax + by = e$, $cx + dy = f$ is written $A \begin{pmatrix} x \\ y \end{pmatrix}
+          = \begin{pmatrix} e \\ f \end{pmatrix}$. If $\det A \neq 0$, its unique solution is
+          $\begin{pmatrix} x \\ y \end{pmatrix} = A^{-1} \begin{pmatrix} e \\ f \end{pmatrix}$, that is
+          $x = \frac{de - bf}{ad - bc}$ and $y = \frac{af - ce}{ad - bc}$ (Cramer's rule).
+      - note: >-
+          Common mistakes: multiplying entry by entry instead of row by column; thinking that $AB = BA$; forgetting the minus
+          sign in $ad - bc$. If $\det A = 0$, the system has either no solution or infinitely many.
+      - sources:
+          - {titre: "Mathematics path, plan of module M05", detail: "Matrices, systems, projections and SVD"}
+          - {titre: "Strang, Introduction to Linear Algebra, MIT course 18.06 (free)", detail: "Matrix product, inverse, linear systems"}
+
+  - titre: "Check"
+    intro: "Four questions. Answer without rereading the recap."
+    questions:
+      - q: "What is the determinant of the matrix with rows (2, 5) and (1, 3)?"
+        pourquoi:
+          rappel: >-
+            For a 2 × 2 matrix, $\det = ad - bc$.
+          exemple: >-
+            $6 - 5 = 1$.
+          piege: >-
+            11 adds instead of subtracting; −1 computes $bc - ad$.
+      - q: "A is 2 × 3 and B is 3 × 4. What is the size of AB?"
+        pourquoi:
+          rappel: >-
+            $(n \times m)(m \times p)$ gives $n \times p$: keep the rows of $A$ and the columns of $B$.
+          exemple: >-
+            The two 3s "in the middle" must be equal, then they drop out.
+          piege: >-
+            4 × 2 swaps the two sizes: the rows come from $A$, the columns from $B$.
+      - q: "For two square matrices A and B of the same size, is AB = BA?"
+        options: ["Always", "Not in general", "Never"]
+        pourquoi:
+          rappel: >-
+            The matrix product is not commutative.
+          formule: |-
+            AB \neq BA \;\text{in general}
+          exemple: >-
+            With $A$ with rows (1, 1) and (0, 1), and $B$ with rows (1, 0) and (1, 1): $AB$ has rows (2, 1) and (1, 1), but $BA$ has rows (1, 1) and (1, 2).
+          piege: >-
+            "Never" is wrong too: for example, $A I = I A$.
+      - q: "A diagonal matrix has entries 2 and 4 on its diagonal. What is its inverse?"
+        options: ["the diagonal matrix with entries 1/2 and 1/4", "the diagonal matrix with entries −2 and −4", "the diagonal matrix with entries 4 and 2"]
+        pourquoi:
+          rappel: >-
+            Invert each diagonal entry: the product must give the identity.
+          exemple: >-
+            With the formula: $\det = 8$, and $\frac{1}{8}$ times the matrix with diagonal 4 and 2 gives the diagonal $\frac{1}{2}$ and $\frac{1}{4}$.
+          piege: >-
+            −2 and −4 mixes up inverse and opposite.
+
+  - titre: "By hand"
+    intro: >-
+      Actu-Basics Insurance, a fictional company, looks for two premiums $x$ and $y$ (in hundreds) such that $3x + y = 7$
+      and $2x + 4y = 18$. With $A = \begin{pmatrix} 3 & 1 \\ 2 & 4 \end{pmatrix}$, compute $\det A$, the solution $x$ and $y$,
+      and the entry in row 2, column 1 of $A^2 = A \times A$.
+    donnees:
+      entetes: ['Equation', '$x$', '$y$', 'Right-hand side']
+      lignes: [['1', '3', '1', '7'], ['2', '2', '4', '18']]
+    solution: |
+      $\det A = 3 \times 4 - 1 \times 2 = 12 - 2 = 10$.
+      $x = \frac{4 \times 7 - 1 \times 18}{10} = \frac{28 - 18}{10} = 1$; $y = \frac{3 \times 18 - 2 \times 7}{10} = \frac{54 - 14}{10} = 4$. Check: $3 + 4 = 7$ and $2 + 16 = 18$.
+      $(A^2)_{21}$: row 2 of $A$ times column 1 of $A$, $2 \times 3 + 4 \times 2 = 6 + 8 = 14$.
+
+  - titre: "Your turn to code"
+    intro: "Write the body of the three functions, without AI and without a library. A matrix is a list of rows. All the tests must pass."
+    tests:
+      - {nom: 'A × A for A = [[3, 1], [2, 4]]'}
+      - {nom: 'A 2 × 3 matrix times a 3 × 1 one gives a 2 × 1'}
+      - {nom: 'The determinant of [[3, 1], [2, 4]] is 10'}
+      - {nom: 'The premiums of the system are 1 and 4'}
+
+  - titre: "Vocabulary"
+    intro: "Tap a card: the French term and a job-interview sentence."

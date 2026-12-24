@@ -1,0 +1,49 @@
+# Shorts longs (JG, 20/12/2026) : réunit les Shorts déjà rendus deux par deux (outils/shorts/fusionner.py)
+# et pousse les MP4 sur une branche de travail, prêts pour les lots du robot.
+name: Shorts longs
+
+on:
+  workflow_dispatch:
+    inputs:
+      source:
+        description: "Branche qui contient les Shorts d'origine"
+        required: true
+      plan:
+        description: "Plan de fusion (chemin dans la branche source, YAML)"
+        required: true
+      dossier:
+        description: "Dossier des Shorts d'origine dans la branche source"
+        required: true
+      sortie:
+        description: "Dossier de sortie dans la branche source"
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  fusion:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: moteur
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.inputs.source }}
+          path: travail
+      - run: |
+          sudo apt-get update -q && sudo apt-get install -y -q ffmpeg > /dev/null
+          pip install -q pyyaml
+      - name: Fusion
+        run: |
+          cd travail
+          python ../moteur/outils/shorts/fusionner.py "${{ github.event.inputs.dossier }}" "${{ github.event.inputs.sortie }}" "${{ github.event.inputs.plan }}"
+      - name: Pousser
+        run: |
+          cd travail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "${{ github.event.inputs.sortie }}"
+          git commit -m "Shorts longs : ${{ github.event.inputs.sortie }}" && git push

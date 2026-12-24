@@ -1,0 +1,108 @@
+# English texts for session S06.01. Numbers, answers and tests live in contenus/statistique/stat-06/s01.yaml.
+titre: "Frequency table, cumulative frequencies and histogram"
+
+etapes:
+  - titre: "The session video"
+    texte: >-
+      The whole session in one Actu-Basics video: table of counts and frequencies, cumulative frequencies, bar chart for a
+      discrete variable, histogram for a continuous variable, bins of unequal widths and the shape of a distribution.
+      Watch it all before the recap.
+
+  - titre: "The recap"
+    blocs:
+      - p: >-
+          <b>Definitions.</b> The <b>count</b> <i>(effectif)</i> $n_i$ of a value or a bin is the number of units that fall
+          in it. Its <b>relative frequency</b> <i>(fréquence)</i> is $f_i = \frac{n_i}{n}$, where $n$ is the total count;
+          the frequencies add up to 1. The <b>cumulative frequency</b> <i>(fréquence cumulée)</i> of a bin is the sum of the
+          frequencies of that bin and the ones before it.
+      - p: >-
+          <b>Which chart?</b> For a discrete variable (a number of claims), a <b>bar chart</b> <i>(diagramme en barres)</i>:
+          one bar per value, separate from the others. For a continuous variable (a duration, an amount), group the values
+          into <b>bins</b> $[a ; b[$ and draw a <b>histogram</b> <i>(histogramme)</i>: rectangles that touch, one per bin.
+      - p: >-
+          <b>Bins of unequal widths.</b> In a histogram, the <b>area</b> of a rectangle stands for the frequency. Its height
+          is therefore the <b>density</b>:
+      - formule: |
+          \text{height} = \frac{f_i}{b_i - a_i} \qquad \text{area} = \text{height} \times \text{width} = f_i
+      - p: >-
+          In plain words: a bin twice as wide holding the same frequency must be half as tall, or the eye thinks it matters
+          more. For the <b>shape</b>, look at the peak, the symmetry and the tails: a long tail towards large values gives a
+          <b>right-skewed</b> <i>(étalée à droite)</i> distribution, common for amounts and durations.
+      - note: >-
+          Common mistakes: using the count as the height when the bins do not have the same width; leaving gaps between the
+          rectangles of a histogram; forgetting whether the bounds are included or excluded.
+      - sources:
+          - {titre: "Statistics path, video 6 and its summary sheet", detail: "Frequency tables, histograms, shape of a distribution"}
+          - {titre: "OpenIntro Statistics, chapter 2 (free textbook)", detail: "Histograms and the shape of distributions"}
+
+  - titre: "Check"
+    intro: "Four questions. Answer without rereading the recap."
+    questions:
+      - q: "Of 50 policies, 12 had exactly 2 claims. What is the relative frequency of the value 2?"
+        options: ["12", "0.24", "24"]
+        pourquoi:
+          rappel: >-
+            The relative frequency is the count divided by the total count.
+          exemple: >-
+            $12 / 50 = 0.24$, that is 24%.
+          piege: >-
+            12 is the count; 24 is the frequency in percent without the % sign.
+      - q: "To show claim settlement times (a continuous variable), which chart do you choose?"
+        options: ["a bar chart with separate bars", "a histogram", "a pie chart"]
+        pourquoi:
+          rappel: >-
+            A continuous variable is grouped into bins; a histogram has rectangles that touch.
+          exemple: >-
+            Times from 0 to 10 days, 10 to 20 days, and so on, form adjacent bins.
+          piege: >-
+            Separate bars suit discrete variables such as a number of claims.
+      - q: "Bins [0 ; 10[ with 30 policies and [10 ; 30[ with 40 policies. With height = count / width, which bin has the taller bar?"
+        options: ["[0 ; 10[, with 3 policies per unit", "[10 ; 30[, because it has 40 policies", "Both have the same height"]
+        pourquoi:
+          rappel: >-
+            The height takes the width of the bin into account.
+          exemple: >-
+            The first bin is taller: its policies are more tightly packed.
+          piege: >-
+            Using the count as the height gives too much weight to the widest bin.
+      - q: "A distribution has a peak on the left and a long tail towards large values. It is…"
+        options: ["symmetric", "right-skewed", "bimodal"]
+        pourquoi:
+          rappel: >-
+            The skew is named after the side of the long tail.
+          formule: |-
+            \text{tail on the right} \Rightarrow \text{right-skewed}
+          exemple: >-
+            Most claims are settled quickly, a few take months.
+          piege: >-
+            Bimodal means two peaks, not a long tail.
+
+  - titre: "By hand"
+    intro: >-
+      Actu-Basics Insurance, a fictional company, grouped the settlement times of 20 claims, in days. Compute the relative
+      frequency of the bin $[10 ; 20[$, the cumulative frequency up to 20 days, the height (density) of the bins
+      $[20 ; 40[$ and $[40 ; 80[$, and the share of claims settled in 20 days or more.
+    donnees:
+      entetes: ['Time (days)', '[0 ; 10[', '[10 ; 20[', '[20 ; 40[', '[40 ; 80[']
+      lignes: [['Count', '6', '8', '4', '2']]
+    champs:
+      - {libelle: 'Frequency of [10 ; 20['}
+      - {libelle: 'Cumulative frequency at 20 days'}
+      - {libelle: 'Height of [20 ; 40['}
+      - {libelle: 'Height of [40 ; 80['}
+      - {libelle: 'Share settled in 20 days or more'}
+    solution: |
+      Total: $6 + 8 + 4 + 2 = 20$. Frequencies: $0.3$; $0.4$; $0.2$; $0.1$. $\quad$ Cumulative at 20 days: $0.3 + 0.4 = 0.7$.
+      Heights: $[20 ; 40[$: $0.2 / 20 = 0.01$; $[40 ; 80[$: $0.1 / 40 = 0.0025$. The first two bins have heights $0.3 / 10 = 0.03$ and $0.4 / 10 = 0.04$.
+      20 days or more: $1 - 0.7 = 0.3$. The shape is right-skewed: a peak between 10 and 20 days, then a long tail.
+
+  - titre: "Your turn to code"
+    intro: "Write the body of the three functions, without AI. A bin [a ; b[ contains a but not b. All the tests must pass."
+    tests:
+      - {nom: 'The times go into the right bins'}
+      - {nom: 'A right bound is excluded: 10 goes into [10 ; 20['}
+      - {nom: 'Cumulative frequencies of the 20 claims'}
+      - {nom: 'Heights of the histogram of the 20 claims'}
+
+  - titre: "Vocabulary"
+    intro: "Tap a card: the French term and a job-interview sentence."

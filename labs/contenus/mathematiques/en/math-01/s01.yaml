@@ -1,0 +1,106 @@
+# English texts for session M01.01. Numbers, answers and tests live in contenus/mathematiques/math-01/s01.yaml.
+titre: "Fractions, proportions, powers of 10 and Σ notation"
+
+etapes:
+  - titre: "The session video"
+    texte: >-
+      The whole session in one Actu-Basics video (Statistics path 4): fractions, ratios and proportions, powers of 10
+      and scientific notation, then reading a formula with its indices and the summation sign Σ.
+      Watch it all before the recap.
+
+  - titre: "The recap"
+    blocs:
+      - p: >-
+          <b>Fraction.</b> For $b \neq 0$, $\frac{a}{b}$ is the number which, multiplied by $b$, gives $a$. Dividing the
+          numerator and the denominator by the same non-zero number does not change its value: you <b>reduce</b> it by
+          their greatest common divisor. Example: $\frac{12}{18} = \frac{2 \times 6}{3 \times 6} = \frac{2}{3}$.
+      - p: >-
+          <b>Proportionality and the rule of three.</b> Two quantities are proportional if $y = kx$ for one fixed
+          coefficient $k$. If $x$ matches $y$, then $x'$ matches $y' = y \times \frac{x'}{x}$. In plain words:
+          go through the value for one unit, $\frac{y}{x}$, then multiply.
+      - p: >-
+          <b>Powers of 10.</b> For integers $a$ and $b$: $10^a \times 10^b = 10^{a+b}$, $\frac{10^a}{10^b} = 10^{a-b}$,
+          $(10^a)^b = 10^{ab}$ and $10^0 = 1$. The <b>scientific notation</b> of a positive number is $m \times 10^k$
+          with $1 \leq m < 10$: $45{,}000 = 4.5 \times 10^4$ and $0.003 = 3 \times 10^{-3}$.
+      - p: >-
+          <b>Σ notation.</b> $\sum_{i=1}^{n} x_i$ reads "sum of the $x_i$ for $i$ from 1 to $n$" and equals
+          $x_1 + x_2 + \dots + x_n$. It is <b>linear</b>: constants come out of the sum, and a constant
+          added $n$ times counts $n$ times.
+      - formule: |
+          \begin{gathered}
+          \sum_{i=1}^{n} (a x_i + b) = a \sum_{i=1}^{n} x_i + n b \\[6pt]
+          \sum_{i=1}^{n} i = \frac{n(n+1)}{2}
+          \end{gathered}
+      - p: >-
+          <b>Proof of the second formula.</b> Write the sum $S = 1 + 2 + \dots + n$ twice, the second time
+          backwards. Each column is worth $n + 1$, and there are $n$ columns: $2S = n(n+1)$, so $S = \frac{n(n+1)}{2}$.
+          For $n = 100$: $S = 100 \times 101 / 2 = 5{,}050$.
+      - note: >-
+          Classic traps: $\sum (x_i^2) \neq (\sum x_i)^2$, and $\sum_{i=1}^{n} b = n b$, not $b$.
+          Both rules come back throughout statistics: mean, variance, expected value.
+      - sources:
+          - {titre: "Statistics path, video 4 \"Calculation tools 1\"", detail: "Fractions, proportions, powers of 10 and Σ notation"}
+          - {titre: "SOA, Exam P (Probability)", detail: "The basic calculations assumed at the exam"}
+
+  - titre: "Check"
+    intro: "Four questions. Answer without rereading the recap."
+    questions:
+      - q: "What is 12/18 in lowest terms?"
+        options: ["2/3", "6/9", "3/2"]
+        pourquoi:
+          rappel: >-
+            Divide the numerator and the denominator by their greatest common divisor.
+          exemple: >-
+            The greatest common divisor of 12 and 18 is 6: $\frac{12}{18} = \frac{2}{3}$.
+          piege: >-
+            6/9 is right but not fully reduced; 3/2 flips the fraction.
+      - q: "5 policies cost 240 in administration expenses. How much do 8 policies cost, with proportional expenses?"
+        options: ["384", "243", "150"]
+        pourquoi:
+          rappel: >-
+            Go through the cost of one policy, then multiply.
+          exemple: >-
+            $240 / 5 = 48$ per policy, then $48 \times 8 = 384$.
+          piege: >-
+            243 adds 3 instead of adding 3 policies; 150 computes $240 \times 5 / 8$, flipping the ratio.
+      - q: "What is 10³ × 10⁻⁵?"
+        options: ["10⁻¹⁵", "10⁻²", "10⁸"]
+        pourquoi:
+          rappel: >-
+            To multiply powers of 10, add the exponents.
+          exemple: >-
+            $3 + (-5) = -2$, so $10^{-2} = 0.01$.
+          piege: >-
+            $10^{-15}$ multiplies the exponents; that is the rule for $(10^a)^b$, not for the product.
+      - q: "What is the sum of (2i + 1) for i from 1 to 4?"
+        options: ["9", "21", "24"]
+        pourquoi:
+          rappel: >-
+            The sum is linear: the 2 comes out, and the constant 1 is added 4 times.
+          exemple: >-
+            $2 \times 10 + 4 = 24$; check: $3 + 5 + 7 + 9 = 24$.
+          piege: >-
+            21 counts the constant only once; 9 only takes the last term.
+
+  - titre: "By hand"
+    intro: >-
+      At Actu-Basics Insurance, a fictional company, four branches report $x_i$ claims in the week.
+      Compute $\sum x_i$, $\sum x_i^2$, $\sum (2x_i - 1)$ for $i$ from 1 to 4, then $\sum_{i=1}^{100} i$.
+    donnees:
+      entetes: ['$i$', '1', '2', '3', '4']
+      lignes: [['$x_i$', '3', '5', '2', '6']]
+    solution: |
+      $\sum x_i = 3 + 5 + 2 + 6 = 16$. $\quad$ $\sum x_i^2 = 9 + 25 + 4 + 36 = 74$, not $16^2 = 256$.
+      Linearity: $\sum (2x_i - 1) = 2 \times 16 - 4 \times 1 = 28$.
+      Gauss: $\sum_{i=1}^{100} i = 100 \times 101 / 2 = 5{,}050$.
+
+  - titre: "Your turn to code"
+    intro: "Write the body of the three functions, without AI. All the tests must pass."
+    tests:
+      - {nom: '8 policies with proportional expenses cost 384'}
+      - {nom: 'The sum of 2x - 1 over the four branches is 28'}
+      - {nom: 'The sum of the integers from 1 to 100 is 5,050'}
+      - {nom: 'The Gauss formula matches the direct sum for n from 1 to 50'}
+
+  - titre: "Vocabulary"
+    intro: "Tap a card: the French term and a job-interview sentence."

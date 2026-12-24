@@ -1,0 +1,106 @@
+# English texts for session S05.01. Numbers, answers and tests live in contenus/statistique/stat-05/s01.yaml.
+titre: "Points or percent, chained changes, rates and misleading charts"
+
+etapes:
+  - titre: "The session video"
+    texte: >-
+      The whole session in one Actu-Basics video: change in points and in percent, growth factors and rates per 1,000,
+      truncated axes and misleading areas, personal data and re-identification, then a first look at chance. Watch it
+      all before the recap.
+
+  - titre: "The recap"
+    blocs:
+      - p: >-
+          <b>Percent change</b> <i>(évolution en pourcentage)</i>. When a quantity goes from $V_0$ to $V_1$, its relative
+          change is $t = \frac{V_1 - V_0}{V_0}$, and its <b>growth factor</b> is $1 + t = \frac{V_1}{V_0}$. Successive changes
+          <b>multiply</b>:
+      - formule: |
+          1 + t_{\text{overall}} = (1 + t_1)(1 + t_2) \cdots (1 + t_k)
+      - p: >-
+          <b>Percentage points</b> <i>(points de pourcentage)</i>. When the quantity is itself a rate, the difference between
+          two rates is given in points. A claim rate going from 4% to 5% gains 1 point, which is a rise of
+          $\frac{5 - 4}{4} = 25\,\%$. Both sentences are right; "+1%" is wrong.
+      - p: >-
+          <b>Rate per 1,000</b>. To compare groups of different sizes, divide events by the group size:
+          $\text{rate} = 1\,000 \times \frac{\text{events}}{\text{size}}$. 30 thefts out of 10,000 bikes and 9 thefts out of
+          1,500 bikes give 3 and 6 per 1,000: the small group is the riskier one.
+      - p: >-
+          <b>Charts.</b> A vertical axis that does not start at 0 (<b>truncated axis</b>) blows up gaps: bars of 96 and 98 on
+          an axis starting at 95 look like a ratio of $\frac{98 - 95}{96 - 95} = 3$, while $\frac{98}{96} \approx 1.02$. A
+          picture enlarged in both directions multiplies its area by the square of the ratio.
+      - note: >-
+          Common mistakes: adding successive percentages (+20% then −10% is not +10%); saying "+1%" for +1 point; comparing
+          raw counts between groups of different sizes.
+      - sources:
+          - {titre: "Statistics path, video 5 and its summary sheet", detail: "Points and percent, rates, misleading charts, first probabilities"}
+          - {titre: "OpenIntro Statistics, chapter 2 (free textbook)", detail: "Reading and making honest charts"}
+
+  - titre: "Check"
+    intro: "Four questions. Answer without rereading the recap."
+    questions:
+      - q: "The claim rate goes from 4% to 5%. By how much did it rise, in percent?"
+        options: ["1%", "25%", "20%"]
+        pourquoi:
+          rappel: >-
+            The relative change divides the gap by the starting value; the gap itself is given in points.
+          exemple: >-
+            $1 / 4 = 0.25$: +25%, that is +1 point.
+          piege: >-
+            1% mixes up points and percent; 20% divides by the end value.
+      - q: "A premium rises by 20%, then falls by 10%. What is its overall change?"
+        options: ["+8%", "+10%", "−2%"]
+        pourquoi:
+          rappel: >-
+            Growth factors multiply.
+          exemple: >-
+            $1.2 \times 0.9 = 1.08$, that is +8%.
+          piege: >-
+            +10% adds the two percentages, which do not apply to the same base.
+      - q: "27 thefts for 6,000 insured bikes. What is the rate per 1,000?"
+        options: ["27", "4.5", "0.45"]
+        pourquoi:
+          rappel: >-
+            Divide the events by the group size, then multiply by 1,000.
+          exemple: >-
+            $27 / 6{,}000 = 0.0045$, then $\times 1{,}000 = 4.5$ thefts per 1,000 bikes.
+          piege: >-
+            0.45 is the rate in percent (0.45%), not per 1,000.
+      - q: "Two bars of 96 and 98, on an axis starting at 95. How many times taller does the second one look?"
+        options: ["about 1.02 times", "3 times", "2 times"]
+        pourquoi:
+          rappel: >-
+            On a truncated axis, you only see the part of the bars above where the axis starts.
+          exemple: >-
+            $3 / 1 = 3$: the bar looks 3 times taller, while the real ratio is $98 / 96 \approx 1.02$.
+          piege: >-
+            1.02 is the real ratio, not the one the eye sees.
+
+  - titre: "By hand"
+    intro: >-
+      Actu-Basics Insurance, a fictional company, publishes three figures. Compute: (1) the change in the claim rate, in
+      points; (2) the same change in percent; (3) the final premium; (4) its overall change, in percent; (5) the theft
+      rate per 1,000 bikes.
+    donnees:
+      entetes: ['Quantity', 'Values']
+      lignes: [['Claim rate', '6% then 7.5%'], ['Premium of 500', '+20% then −10%'], ['Thefts', '27 for 6,000 bikes']]
+    champs:
+      - {libelle: '(1) Gap, in points'}
+      - {libelle: '(2) Rise, in %'}
+      - {libelle: '(3) Final premium'}
+      - {libelle: '(4) Overall change, in %'}
+      - {libelle: '(5) Thefts per 1,000'}
+    solution: |
+      (1) $7.5 - 6 = 1.5$ points. $\quad$ (2) $\frac{7.5 - 6}{6} = \frac{1.5}{6} = 0.25$, that is +25%.
+      (3) $500 \times 1.2 = 600$, then $600 \times 0.9 = 540$. $\quad$ (4) $\frac{540}{500} = 1.08$, that is +8%, not +10%.
+      (5) $1{,}000 \times \frac{27}{6{,}000} = 4.5$ thefts per 1,000 bikes.
+
+  - titre: "Your turn to code"
+    intro: "Write the body of the three functions, without AI. Percentages are decimals: 0.2 for +20%. All the tests must pass."
+    tests:
+      - {nom: 'From 6% to 7.5%: +25%'}
+      - {nom: '+20% then −10%: +8%'}
+      - {nom: '+10% then −10%: a 1% fall'}
+      - {nom: '27 thefts for 6,000 bikes: 4.5 per 1,000'}
+
+  - titre: "Vocabulary"
+    intro: "Tap a card: the French term and a job-interview sentence."

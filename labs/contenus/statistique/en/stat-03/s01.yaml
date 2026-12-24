@@ -1,0 +1,114 @@
+# English texts for session S03.01. Numbers, answers and tests live in contenus/statistique/stat-03/s01.yaml.
+titre: "Observing or experimenting, non-response and measurement error"
+
+etapes:
+  - titre: "The session video"
+    texte: >-
+      The whole session in one Actu-Basics video: observational study, experiment and randomized trial, confounders,
+      then missing data, breaks in series and file errors, and finally noise, bias, reliability and validity of a
+      measurement. Watch it all before the recap.
+
+  - titre: "The recap"
+    blocs:
+      - p: >-
+          <b>Definitions.</b> In an <b>observational study</b> <i>(étude observationnelle)</i>, you observe without
+          intervening: each unit ends up in its group without the investigator putting it there. In an <b>experiment</b>
+          <i>(expérience)</i>, the investigator decides who gets the treatment; in a <b>randomized trial</b> <i>(essai
+          randomisé)</i>, chance decides. A <b>confounder</b> <i>(facteur de confusion)</i> is a characteristic linked to both
+          the group and the outcome.
+      - p: >-
+          In plain words: if drivers choose the app themselves, and night drivers take it less often, the gap in
+          accidents may come from night driving, not from the app. Drawing at random cuts that link. A gap between groups
+          that chose themselves is never, on its own, proof of a cause.
+      - p: >-
+          <b>Non-response.</b> The <b>response rate</b> is the number of respondents divided by the number of units asked.
+          If not answering depends on what you measure, the respondents' mean is biased. When you know the size of each
+          group, weight each group mean by that size:
+      - formule: |
+          \bar{x}_{\text{weighted}} = \frac{\sum_k N_k\,\bar{x}_k}{\sum_k N_k}
+      - p: >-
+          <b>Measurement.</b> A measurement is $x_i = v + b + e_i$: the true value $v$, the <b>bias</b> $b$ (always the
+          same) and the <b>noise</b> $e_i$ (different each time). The mean of $n$ measurements is
+          $v + b + \frac{e_1 + \cdots + e_n}{n}$: the mean noise gets closer to 0 as $n$ grows, but $b$ stays. An instrument
+          is <b>reliable</b> if it gives the same result twice; it is <b>valid</b> if it measures what you want.
+      - note: >-
+          More data reduce noise, never bias. Before comparing a series over time, check that the definition and the method
+          have not changed: otherwise it is a <b>break in series</b>.
+      - sources:
+          - {titre: "Statistics path, video 3 and its summary sheet", detail: "Observing or experimenting, non-response, breaks in series, noise and bias"}
+          - {titre: "OpenIntro Statistics, chapter 1 (free textbook)", detail: "Observational studies, experiments and confounders"}
+
+  - titre: "Check"
+    intro: "Four questions. Answer without rereading the recap."
+    questions:
+      - q: "You compare clients who chose the prevention option with those who did not. This is…"
+        options: ["an experiment", "an observational study", "a randomized trial"]
+        pourquoi:
+          rappel: >-
+            The clients put themselves in their group: nobody intervened.
+          formule: |-
+            \text{group chosen by the unit} \Rightarrow \text{observational}
+          exemple: >-
+            Those who choose prevention may already be more careful: a possible confounder.
+          piege: >-
+            For a randomized trial, chance would have to assign the option.
+      - q: "A confounder is a characteristic linked…"
+        options: ["to the group only", "to the outcome only", "to both the group and the outcome"]
+        pourquoi:
+          rappel: >-
+            It distorts the comparison because it changes who is in each group and acts on the outcome.
+          formule: |-
+            \text{group} \leftarrow \text{factor} \rightarrow \text{outcome}
+          exemple: >-
+            Night driving makes the app less common and accidents more common.
+          piege: >-
+            A characteristic linked to the outcome only does not create a gap between the groups.
+      - q: "Reported claims: 200, 210, 220, then 480 and 500 after switching to online reporting. What is the rise of the last year, with the same method?"
+        options: ["about 4%", "about 127%", "about 118%"]
+        pourquoi:
+          rappel: >-
+            After a break in series, only compare years measured with the same method.
+          exemple: >-
+            $500 / 480 \approx 1.042$, a rise of about 4%.
+          piege: >-
+            127% comes from $500 / 220$ and 118% from $480 / 220$: they compare two different methods.
+      - q: "A 20 kg parcel is weighed 4 times: 21.2; 20.9; 21.1; 20.8 kg. What is the bias of the scale?"
+        options: ["0 kg", "1 kg", "0.4 kg"]
+        pourquoi:
+          rappel: >-
+            The bias is the mean of the measurements minus the true value.
+          exemple: >-
+            $84 / 4 = 21$, then $21 - 20 = 1$ kg: the scale is reliable but not accurate.
+          piege: >-
+            0.4 kg is the gap between the largest and the smallest weighing: that is noise, not bias.
+
+  - titre: "By hand"
+    intro: >-
+      Actu-Basics Insurance, a fictional company, asks its 1,000 clients who had a claim about their satisfaction, from 1
+      to 5. Clients paid quickly answer more often. Compute the overall response rate, the respondents' mean, the mean
+      weighted by group size (if each group looks like its respondents) and the gap between the two.
+    donnees:
+      entetes: ['Group', 'Clients', 'Respondents', 'Respondents’ mean score']
+      lignes: [['Paid within a month', '600', '360', '4.5'], ['Paid after a month', '400', '80', '2.5']]
+    champs:
+      - {libelle: 'Response rate'}
+      - {libelle: 'Respondents’ mean'}
+      - {libelle: 'Weighted mean'}
+      - {libelle: 'Gap'}
+    solution: |
+      Rate: $(360 + 80) / 1{,}000 = 440 / 1{,}000 = 0.44$.
+      Respondents: $\frac{360 \times 4.5 + 80 \times 2.5}{440} = \frac{1{,}620 + 200}{440} = \frac{1{,}820}{440} \approx 4.14$.
+      Weighted: $\frac{600 \times 4.5 + 400 \times 2.5}{1{,}000} = \frac{2{,}700 + 1{,}000}{1{,}000} = 3.7$. $\quad$ Gap: $4.14 - 3.7 \approx 0.44$ point.
+      Unhappy clients rarely answer: the respondents' mean makes satisfaction look better.
+
+  - titre: "Your turn to code"
+    intro: "Write the body of the three functions, without AI. All the tests must pass."
+    tests:
+      - {nom: '440 respondents out of 1,000: rate 0.44'}
+      - {nom: 'The respondents’ mean is 1,820 / 440'}
+      - {nom: 'The mean weighted by group size is 3.7'}
+      - {nom: 'The scale of the 20 kg parcel has a bias of 1 kg'}
+      - {nom: 'Unbiased measurements give zero bias'}
+
+  - titre: "Vocabulary"
+    intro: "Tap a card: the French term and a job-interview sentence."

@@ -1,0 +1,93 @@
+# English texts for session P04.01. Numbers, answers and tests live in contenus/probabilites/proba-04/s01.yaml.
+titre: "Conditional probability, the multiplication rule and independence"
+
+etapes:
+  - titre: "The recap"
+    blocs:
+      - p: >-
+          <b>Definition.</b> For an event $B$ with non-zero probability, the <b>probability of $A$ given $B$</b>
+          <i>(probabilité conditionnelle)</i> is:
+      - formule: |
+          P(A \mid B) = \frac{P(A \cap B)}{P(B)}
+      - p: >-
+          In plain words: you know that $B$ happened, so the sample space shrinks to $B$, and you look at the share of $B$
+          that is also in $A$. With equally likely outcomes, it is $\frac{\text{outcomes in } A \cap B}{\text{outcomes in } B}$.
+      - p: >-
+          <b>Multiplication rule</b> <i>(règle du produit)</i>. Turning the definition around: $P(A \cap B) = P(B)\,P(A \mid B)$.
+          Example: draw 2 cards without replacement from a 52-card deck; the probability of two aces is
+          $\frac{4}{52} \times \frac{3}{51} = \frac{12}{2\,652} = \frac{1}{221}$, because after one ace, 3 aces are left among 51 cards.
+      - p: >-
+          <b>Independence</b> <i>(indépendance)</i>. $A$ and $B$ are independent if $P(A \cap B) = P(A)\,P(B)$. When
+          $P(B) > 0$, this means $P(A \mid B) = P(A)$: knowing that $B$ happened does not change the chance of $A$.
+      - note: >-
+          Common mistakes: mixing up $P(A \mid B)$ and $P(B \mid A)$ (the share of young drivers among claimants is not the
+          share of claimants among young drivers); and thinking that mutually exclusive events are independent. If $A$ and
+          $B$ are mutually exclusive with non-zero probabilities, $P(A \cap B) = 0 \neq P(A)\,P(B)$: knowing that $B$
+          happened makes $A$ impossible.
+      - sources:
+          - {titre: "Probability path, plan of video 4", detail: "Conditional probability and independence"}
+          - {titre: "SOA, Exam P (Probability)", detail: "Conditional probability and independence, part of general probability"}
+
+  - titre: "Check"
+    intro: "Four questions. Answer without rereading the recap."
+    questions:
+      - q: "P(A ∩ B) = 0.12 and P(B) = 0.4. What is P(A | B)?"
+        options: ["0.048", "0.3", "0.52"]
+        pourquoi:
+          rappel: >-
+            Divide the probability of the intersection by that of the known event.
+          exemple: >-
+            $0.12 / 0.4 = 0.3$.
+          piege: >-
+            0.048 multiplies instead of dividing; 0.52 adds.
+      - q: "2 cards are drawn without replacement from a 52-card deck. What is the probability of two aces?"
+        pourquoi:
+          rappel: >-
+            Multiplication rule: the second card is drawn from what is left.
+          exemple: >-
+            $\frac{12}{2\,652} = \frac{1}{221}$.
+          piege: >-
+            1/169 is $\frac{4}{52} \times \frac{4}{52}$: that is drawing with replacement.
+      - q: "A and B are independent, P(A) = 0.3 and P(B) = 0.5. What is P(A ∩ B)?"
+        options: ["0.8", "0.15", "0.65"]
+        pourquoi:
+          rappel: >-
+            Independent: the probability of the intersection is the product of the probabilities.
+          exemple: >-
+            $0.3 \times 0.5 = 0.15$.
+          piege: >-
+            0.8 adds; 0.65 uses the addition rule.
+      - q: "A and B are mutually exclusive, with P(A) > 0 and P(B) > 0. Are they independent?"
+        options: ["Yes, always", "No, because P(A ∩ B) = 0 while P(A) × P(B) > 0", "Only if P(A) = P(B)"]
+        pourquoi:
+          rappel: >-
+            Independence means $P(A \cap B) = P(A)\,P(B)$; mutually exclusive means $P(A \cap B) = 0$.
+          exemple: >-
+            If a client had 0 claims, they cannot have had 2: knowing one changes everything for the other.
+          piege: >-
+            Mutually exclusive and independent are two different ideas, and here they rule each other out.
+
+  - titre: "By hand"
+    intro: >-
+      Actu-Basics Insurance, a fictional company, has 1,000 auto clients. One is drawn at random. $J$: they are under 25.
+      $S$: they had a claim this year. Compute $P(S)$, $P(S \mid J)$, $P(J \mid S)$ and the product $P(S)\,P(J)$. Are $S$
+      and $J$ independent?
+    donnees:
+      entetes: ['Age', 'Claim', 'No claim', 'Total']
+      lignes: [['Under 25', '30', '170', '200'], ['25 and over', '60', '740', '800'], ['Total', '90', '910', '1000']]
+    solution: |
+      $P(S) = \frac{90}{1\,000} = 0.09$. $\quad$ $P(S \mid J) = \frac{30}{200} = 0.15$: among young drivers, 15% had a claim.
+      $P(J \mid S) = \frac{30}{90} \approx 0.33$: among claimants, one in three is young. It is not the same question.
+      $P(S)\,P(J) = 0.09 \times 0.2 = 0.018$, while $P(S \cap J) = \frac{30}{1\,000} = 0.03$. Since $0.03 \neq 0.018$ (and $P(S \mid J) = 0.15 \neq 0.09$), $S$ and $J$ are not independent.
+
+  - titre: "Your turn to code"
+    intro: "Write the body of the three functions, without AI. All the tests must pass."
+    tests:
+      - {nom: 'P(S | J) = 0.03 / 0.2 = 0.15'}
+      - {nom: '0.3 and 0.5 with an intersection of 0.15: independent'}
+      - {nom: 'Claims and age of the 1,000 clients: not independent'}
+      - {nom: 'Two aces without replacement: 1/221'}
+      - {nom: 'Three hearts without replacement: 11/850'}
+
+  - titre: "Vocabulary"
+    intro: "Tap a card: the French term and a job-interview sentence."

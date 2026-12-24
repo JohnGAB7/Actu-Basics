@@ -1,0 +1,50 @@
+# Préparer un lot de publication (DEC-094) : rassemble les fichiers (artefacts de rendu ou branche de
+# travail), les dépose dans une version GitHub en brouillon « lot-<id> » avec le manifeste et son
+# empreinte, puis lance la validation par JG. Lancé par Claude sur sa branche (le manifeste y est).
+name: Préparer un lot de publication
+
+on:
+  workflow_dispatch:
+    inputs:
+      manifeste:
+        description: "Chemin du manifeste du lot dans la branche (publication/lots/<id>.yaml)"
+        required: true
+      valider:
+        description: "Lancer ensuite la validation par JG"
+        type: boolean
+        default: true
+      supprimer:
+        description: "Supprimer ce lot au lieu de le préparer (lot d'essai, lot remplacé, jamais un lot commencé)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: preparation-${{ inputs.manifeste }}
+  cancel-in-progress: false
+
+jobs:
+  preparer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q pyyaml requests
+      - name: Préparer ou supprimer le lot
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          MANIFESTE: ${{ inputs.manifeste }}
+          VALIDER: ${{ inputs.valider && '--valider' || '' }}
+          SUPPRIMER: ${{ inputs.supprimer }}
+        run: |
+          if [ "$SUPPRIMER" = "true" ]; then
+            python -m outils.publication.supprimer_lot "$MANIFESTE"
+          else
+            python -m outils.publication.preparer_lot "$MANIFESTE" --sources $VALIDER
+          fi

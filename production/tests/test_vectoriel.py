@@ -41,6 +41,7 @@ EXEMPLES = {
     "arbre_bayes": ({"classes": [{"nom": "Jeunes", "court": "J", "poids": 20, "taux": 15},
                                  {"nom": "Autres", "court": "A", "poids": 80, "taux": 5}], "evenement": "sinistre"}, 4),
     "binomiale_poisson": ({"n": 20, "p": 5, "kmax": 5}, 4),
+    "mediane_moyenne": ({"valeurs": [8, 12, 15, 10, 15], "aberrante": 60}, 4),
 }
 
 
@@ -78,6 +79,8 @@ def test_chaque_animation_a_un_exemple_et_un_nombre_d_etapes(nom):
     ("arbre_bayes", {"classes": [{"nom": "J", "court": "J", "poids": 100, "taux": 15}], "evenement": "s"}),
     ("binomiale_poisson", {"n": 20, "p": 0}),
     ("binomiale_poisson", {"n": 3, "p": 5, "kmax": 5}),
+    ("mediane_moyenne", {"valeurs": [8, 12, 15], "aberrante": 10}),
+    ("mediane_moyenne", {"valeurs": [1, 2, 2]}),
 ])
 def test_donnees_incoherentes_refusees(animation, donnees):
     with pytest.raises(PageInvalide):
