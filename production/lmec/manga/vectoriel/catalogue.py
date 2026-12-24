@@ -260,6 +260,20 @@ def arbre_bayes(d: dict) -> int:
     return 4
 
 
+def binomiale_poisson(d: dict) -> int:
+    """Binomiale (n, p en %) et Poisson de moyenne n p, barres pour k = 0 … kmax.
+    Étapes : axes ; binomiale ; Poisson ; comparaison de P(0) et P(au moins 1)."""
+    _exiger(d, "n", "p")
+    n, p, km = d["n"], d["p"], d.get("kmax", 5)
+    if not (isinstance(n, int) and 1 <= n <= 200):
+        raise PageInvalide("vecto binomiale_poisson : n entier entre 1 et 200")
+    if not 0 < p < 100:
+        raise PageInvalide("vecto binomiale_poisson : p en %, strictement entre 0 et 100")
+    if not (isinstance(km, int) and 2 <= km <= min(8, n)):
+        raise PageInvalide("vecto binomiale_poisson : kmax entier entre 2 et 8 (et au plus n)")
+    return 4
+
+
 ANIMATIONS = {f.__name__: f for f in (axe_tronque, double_echelle, surface, puissances_10, somme, ecarts_moyenne,
                                       fraction_grille, histogramme, portefeuille, croissance, actualisation, fractionnement, perpetuite, amortissement, prix_rendement,
-                                      arbre_bayes)}
+                                      arbre_bayes, binomiale_poisson)}

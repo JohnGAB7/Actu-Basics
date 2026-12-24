@@ -1286,6 +1286,101 @@ def arbre_bayes(o, d):
     return [e_poids, e_taux, e_produits, e_bayes]
 
 
+def binomiale_poisson(o, d):
+    """Nombre de sinistres d'un portefeuille : barres de la binomiale (n, p), puis de la Poisson de même moyenne
+    lambda = n p, côte à côte pour k = 0 … kmax ; enfin comparaison de P(0 sinistre) et P(au moins 1)."""
+    mn, lg = o.mn, o.lg
+    x0, y0, x1, y1 = o.zone
+    n, p = int(d["n"]), d["p"] / 100
+    km = int(d.get("kmax", 5))
+    lam = n * p
+    bi = [math.comb(n, k) * p ** k * (1 - p) ** (n - k) for k in range(km + 1)]
+    po = [math.exp(-lam) * lam ** k / math.factorial(k) for k in range(km + 1)]
+
+    def d4(v):
+        return fmt(v, lg, 4).replace(",", "{,}")
+
+    W = x1 - x0
+    xg = x0 + 0.60 * W                                   # séparation graphique / colonne de droite
+    R = Repere(o, x0 + 110, y0 + 110, xg - 40, y1 - 130)
+    hi = max(bi + po)
+    pas = pas_joli(hi, 4)
+    hi_ax = math.ceil(hi / pas) * pas
+    slot = (R.x1 - R.x0) / (km + 1)
+    bw = slot * 0.36
+    cx = [R.x0 + slot * (k + 0.5) for k in range(km + 1)]
+    gx = mn.VGroup()
+    for k in range(km + 1):
+        gx.add(o.texte(str(k), 30).move_to(o.px(cx[k], R.y1 + 34)))
+    gx.add(o.texte(mots(lg, "nombre de sinistres k", "number of claims k"), 28, GRIS)
+           .move_to(o.px((R.x0 + R.x1) / 2, R.y1 + 80)))
+    dec = 2 if pas < 0.1 else 1
+    gy = R.graduation(0, hi_ax, pas, lg, "gauche", dec=dec, taille=26)
+
+    def barres(vals, dx, coul):
+        g = []
+        for k, v in enumerate(vals):
+            h = max(2.0, R.y1 - R.y(v, 0, hi_ax))
+            g.append(mn.Rectangle(width=o.lg_px(bw), height=o.lg_px(h), color=ENCRE, stroke_width=4,
+                                  fill_color=coul, fill_opacity=1).move_to(o.px(cx[k] + dx, R.y1 - h / 2)))
+        return g
+    bb, bp = barres(bi, -bw / 2, BLEU), barres(po, bw / 2, OR)
+    leg_b = o.formule(rf"\mathrm{{Bin}}({n};\,{fmt(p, lg, 2).replace(',', '{,}')})" if lg == "fr"
+                      else rf"\mathrm{{Bin}}({n},\,{fmt(p, lg, 2)})", taille=34, couleur=BLEU)
+    leg_p = o.formule(rf"\mathrm{{Poisson}}(\lambda={fmt(lam, lg, 2 if lam % 1 else 0).replace(',', '{,}')})",
+                      taille=34, couleur=ALERTE)
+    leg_b.move_to(o.px(R.x1 - 10, R.y0 - 50)).align_to(o.px(R.x1, 0), mn.RIGHT)
+    leg_p.next_to(leg_b, mn.DOWN, buff=o.lg_px(10)).align_to(leg_b, mn.RIGHT)
+
+    xc = xg + (x1 - xg) / 2
+    larg = o.lg_px(x1 - xg - 30)
+
+    def ajuste(m):
+        if m.width > larg:
+            m.scale(larg / m.width)
+        return m
+    fb = ajuste(o.formule(rf"P(X=k)=\binom{{{n}}}{{k}}\,{d4(p).rstrip('0').rstrip(',{}')}^{{k}}\,"
+                          rf"{d4(1 - p).rstrip('0').rstrip(',{}')}^{{{n}-k}}", taille=48, couleur=BLEU))
+    fp = ajuste(o.formule(rf"P(N=k)=e^{{-{fmt(lam, lg, 2 if lam % 1 else 0).replace(',', '{,}')}}}\,"
+                          rf"\dfrac{{{fmt(lam, lg, 2 if lam % 1 else 0).replace(',', '{,}')}^{{k}}}}{{k!}}",
+                          taille=48, couleur=ALERTE))
+    tb = ajuste(o.formule(rf"P(X=0)={d4(bi[0])}\quad P(X=1)={d4(bi[1])}", taille=40, couleur=BLEU))
+    tp = ajuste(o.formule(rf"P(N=0)={d4(po[0])}\quad P(N=1)={d4(po[1])}", taille=40, couleur=ALERTE))
+    cb = ajuste(o.formule(rf"P(X\geq 1)=1-{d4(bi[0])}={d4(1 - bi[0])}", taille=44, couleur=BLEU))
+    cp = ajuste(o.formule(rf"P(N\geq 1)=1-{d4(po[0])}={d4(1 - po[0])}", taille=44, couleur=ALERTE))
+    ecart = abs(bi[0] - po[0])
+    ce = o.texte(mots(lg, f"écart : {fmt(100 * ecart, lg, 2)} point" + ("s" if ecart >= 0.02 else ""),
+                      f"gap: {fmt(100 * ecart, lg, 2)} percentage points"), 32, ENCRE)
+    carte = o.carte(mn.VGroup(cb, cp, ce).arrange(mn.DOWN, buff=o.lg_px(14)), fond=OR)
+    ajuste(carte)
+    fb.move_to(o.px(xc, y0 + 0.10 * (y1 - y0)))
+    tb.next_to(fb, mn.DOWN, buff=o.lg_px(16))
+    fp.move_to(o.px(xc, y0 + 0.40 * (y1 - y0)))
+    tp.next_to(fp, mn.DOWN, buff=o.lg_px(16))
+    carte.move_to(o.px(xc, y0 + 0.78 * (y1 - y0)))
+    for m in (fb, tb, fp, tp, carte, leg_b, leg_p):
+        o.dans_zone(m)
+
+    def e_axes():
+        return [mn.Create(R.axes()), mn.FadeIn(gx), mn.FadeIn(gy)]
+
+    def e_binomiale():
+        return o.Suite([[mn.Write(fb), mn.FadeIn(leg_b)],
+                        [mn.LaggedStart(*[mn.GrowFromEdge(b, mn.DOWN) for b in bb], lag_ratio=0.2)],
+                        [mn.Write(tb)]])
+
+    def e_poisson():
+        return o.Suite([[mn.Write(fp), mn.FadeIn(leg_p)],
+                        [mn.LaggedStart(*[mn.GrowFromEdge(b, mn.DOWN) for b in bp], lag_ratio=0.2)],
+                        [mn.Write(tp)]])
+
+    def e_comparer():
+        halo = mn.SurroundingRectangle(mn.VGroup(bb[0], bp[0]), color=ALERTE, stroke_width=TRAIT, buff=o.lg_px(8))
+        return o.Suite([[mn.Create(halo)], [mn.FadeIn(carte, scale=1.1)]])
+
+    return [e_axes, e_binomiale, e_poisson, e_comparer]
+
+
 ANIMATIONS = {f.__name__: f for f in (axe_tronque, double_echelle, surface, puissances_10, somme, ecarts_moyenne,
                                       fraction_grille, histogramme, portefeuille, croissance, actualisation, fractionnement, perpetuite, amortissement, prix_rendement,
-                                      arbre_bayes)}
+                                      arbre_bayes, binomiale_poisson)}
