@@ -38,8 +38,10 @@ SEANCES = _seances()
 
 
 def _etape(nom, sid, type_):
+    # The placement test, when there is one, is not the session's own quiz.
     with lab(nom):
-        return next(e for e in c.charger_seance(sid)["etapes"] if e["type"] == type_)
+        return next(e for e in c.charger_seance(sid)["etapes"]
+                    if e["type"] == type_ and not e["titre"].startswith("Test de positionnement"))
 
 
 def _nombre(texte):
@@ -106,6 +108,64 @@ def test_depart_identique_au_fichier(fichier):
                     for ligne in e["depart"].splitlines():
                         if ligne.startswith("def "):
                             assert ligne in texte
+
+
+def _guides():
+    out = []
+    for nom, sid in SEANCES:
+        for langue in ("fr", "en"):
+            with lab(nom):
+                for e in c.charger_seance(sid, langue)["etapes"]:
+                    if e["type"] == "code" and ("solution" in e or "exemple" in e):
+                        out.append((f"{sid}-{langue}", e))
+    return out
+
+
+GUIDES = _guides()
+
+
+@pytest.mark.parametrize("sid,e", GUIDES, ids=[s for s, _ in GUIDES])
+def test_solution_expliquee_passe_les_tests(sid, e):
+    """La solution montrée dans la séance passe tous les tests ; l'exemple résolu s'exécute sans erreur."""
+    import contextlib, io
+    if "solution" in e:
+        espace = {}
+        exec(e["solution"]["python"], espace)
+        for t in e["tests"]:
+            assert eval(t["expr"], dict(espace)), t["nom"]
+    if "exemple" in e:
+        with contextlib.redirect_stdout(io.StringIO()) as sortie:
+            exec(e["exemple"]["python"], {})
+        # The worked example teaches other functions than the ones to write.
+        noms = {l.split("(")[0][4:] for l in e["depart"].splitlines() if l.startswith("def ")}
+        assert not any(f"def {n}(" in e["exemple"]["python"] for n in noms)
+
+
+def test_stat_01_s01_positionnement():
+    with lab("statistique"):
+        q = c.charger_seance("stat-01/s01")["etapes"][0]["questions"]
+    assert q[0]["options"][q[0]["reponse"]] == f"{150 / 3000:.0%}".replace("%", " %")
+    assert q[1]["options"][q[1]["reponse"]] == f"{9 / 12:.2f}".replace(".", ",")
+    assert q[2]["options"][q[2]["reponse"]] == str(1 + 0 + 2 + 0)
+
+
+def test_stat_01_s01_fiche_chiffres():
+    """Les chiffres des exemples et exercices de la fiche, recalculés."""
+    assert isclose(sum([12, 12, 6, 6, 3, 9]) / 12, 4) and isclose(3 / 4, 0.75)
+    assert sorted([1, 2, 2, 4, 5])[2] == 2 and isclose(sum([1, 2, 2, 4, 5]) / 5, 2.8) and isclose(sum([1, 2, 2, 4, 10]) / 5, 3.8)
+    assert isclose(250 / 10000, 0.025) and isclose(300 / 12000, 0.025)
+    assert round(30 * 9 / 5 + 32) == 86 and round(15 * 9 / 5 + 32) == 59 and round(86 / 59, 2) == 1.46
+    e = sum([12, 6, 3, 9, 12]) / 12
+    assert isclose(e, 3.5) and round(4 / e, 2) == 1.14 and isclose(4 / 5, 0.8) and isclose(3 / 5, 0.6)
+    assert 500 + 500 + 400 + 600 + 300 == 2300 and 500 + 400 + 600 + 300 == 1800
+    # Calendar-year 2026 earned exposure of annual policies written on these dates (months covered in 2026).
+    mois = {(2025, 7): 6, (2025, 10): 9, (2026, 1): 12, (2026, 4): 9, (2026, 7): 6}
+    for (an, m), attendu in mois.items():
+        debut = (an - 2026) * 12 + (m - 1)          # months from 1 Jan 2026 to the start of cover
+        couvert = min(debut + 12, 12) - max(debut, 0)
+        assert couvert == attendu
+    expo = sum(mois.values()) / 12
+    assert isclose(expo, 3.5) and round(3 / expo, 3) == 0.857 and isclose(3 / 5, 0.6)
 
 
 # --- Chiffres recalculés ---------------------------------------------------------------------------------------

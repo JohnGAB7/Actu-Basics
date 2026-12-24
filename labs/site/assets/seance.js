@@ -24,6 +24,20 @@ const UI = {
     loadFail: "Python n'a pas pu se charger. Vérifie ta connexion, ou lance les tests du dépôt avec pytest.",
     badReply: "Réponse invalide du moteur Python.", unreadable: "Réponse illisible du moteur Python.",
     loadTimeout: (s) => `Le chargement de Python a dépassé ${s} secondes.`, cantSend: "Impossible d'envoyer le code au moteur Python.",
+    guideT: "Jamais codé ? Lis ceci d'abord (3 minutes)",
+    guide: [
+      "<b>Une fonction</b> est une petite machine : elle reçoit des valeurs (ses <b>paramètres</b>) et renvoie un résultat. La ligne <code>def taux(n, N):</code> crée la fonction <code>taux</code>, qui reçoit deux valeurs nommées <code>n</code> et <code>N</code>.",
+      "<b>Le corps</b> de la fonction, ce sont les lignes décalées de 4 espaces sous le <code>def</code>. Le décalage n'est pas décoratif : c'est lui qui dit à Python que ces lignes font partie de la fonction.",
+      "<b>return</b> renvoie le résultat : <code>return n / N</code> calcule n divisé par N et le donne à celui qui a appelé la fonction. Sans <code>return</code>, la fonction ne renvoie rien.",
+      "<b>raise NotImplementedError</b> veut dire « pas encore écrit ». C'est une ligne d'attente : <b>efface-la</b> et remplace-la par ton calcul, terminé par un <code>return</code>.",
+      "<b>Une liste</b> s'écrit entre crochets : <code>[1, 0, 2]</code>. <code>sum(liste)</code> fait la somme de ses éléments (ici 3) et <code>len(liste)</code> compte ses éléments (ici 3). La ligne <code>for x in liste:</code> parcourt les éléments un par un ; <code>if x > 0:</code> n'exécute la suite que si la condition est vraie.",
+      "<b>Les décimales</b> s'écrivent avec un point : <code>0.5</code>, jamais <code>0,5</code>. Le texte après <code>#</code> est un commentaire : Python l'ignore.",
+      "<b>Les tests</b> appellent tes fonctions avec des valeurs connues et comparent le résultat à la bonne réponse. Vert : c'est juste. Rouge : lis le message, corrige, relance. « Fonction pas encore écrite » : la ligne <code>raise NotImplementedError</code> est encore là.",
+    ],
+    statement: "L'énoncé", functions: "Les fonctions à écrire", takes: "Reçoit", gives: "Renvoie", eg: "Exemple",
+    worked: "Exemple résolu, pas à pas", yourTurn: "À toi : écris ton code ici",
+    hintBtn: "Un indice", hintNext: "Indice suivant", hintOf: (k, n) => `Indice ${k} sur ${n}`, hintsLbl: "Bloqué ?",
+    solCode: "Voir la solution expliquée", solWarn: "Essaie d'abord, avec les indices : on apprend en cherchant, pas en lisant la réponse.",
     locale: "fr-BE",
   },
   en: {
@@ -46,6 +60,20 @@ const UI = {
     loadFail: "Python could not load. Check your connection, or run the repository tests with pytest.",
     badReply: "Invalid reply from the Python engine.", unreadable: "Unreadable reply from the Python engine.",
     loadTimeout: (s) => `Loading Python took more than ${s} seconds.`, cantSend: "Could not send the code to the Python engine.",
+    guideT: "Never coded before? Read this first (3 minutes)",
+    guide: [
+      "<b>A function</b> is a small machine: it takes values (its <b>parameters</b>) and gives back a result. The line <code>def rate(n, N):</code> creates the function <code>rate</code>, which takes two values named <code>n</code> and <code>N</code>.",
+      "<b>The body</b> of the function is the lines indented by 4 spaces under the <code>def</code>. The indentation is not decoration: it tells Python that these lines belong to the function.",
+      "<b>return</b> gives back the result: <code>return n / N</code> computes n divided by N and hands it to whoever called the function. Without <code>return</code>, the function gives nothing back.",
+      "<b>raise NotImplementedError</b> means “not written yet”. It is a placeholder line: <b>delete it</b> and replace it with your computation, ending with a <code>return</code>.",
+      "<b>A list</b> is written between square brackets: <code>[1, 0, 2]</code>. <code>sum(list)</code> adds up its elements (here 3) and <code>len(list)</code> counts them (here 3). The line <code>for x in list:</code> goes through the elements one by one; <code>if x > 0:</code> runs what follows only when the condition is true.",
+      "<b>Decimals</b> use a point: <code>0.5</code>, never <code>0,5</code>. Text after <code>#</code> is a comment: Python ignores it.",
+      "<b>The tests</b> call your functions with known values and compare the result with the right answer. Green: correct. Red: read the message, fix, run again. “Function not written yet”: the <code>raise NotImplementedError</code> line is still there.",
+    ],
+    statement: "The problem", functions: "The functions to write", takes: "Takes", gives: "Returns", eg: "Example",
+    worked: "Worked example, step by step", yourTurn: "Your turn: write your code here",
+    hintBtn: "A hint", hintNext: "Next hint", hintOf: (k, n) => `Hint ${k} of ${n}`, hintsLbl: "Stuck?",
+    solCode: "Show the explained solution", solWarn: "Try first, with the hints: you learn by searching, not by reading the answer.",
     locale: "en-GB",
   },
 }[LANG];
@@ -307,6 +335,33 @@ function lecteur(v) {
   return bouton;
 }
 
+/* ---------- Aides de l'exercice de code ---------- */
+function guide() {
+  return el("details", { class: "code-guide" }, el("summary", {}, UI.guideT), el("ul", {}, ...UI.guide.map((x) => el("li", { html: x }))));
+}
+// Read-only Python, highlighted like the editor.
+function codeLu(src) {
+  const ta = el("textarea", { class: "code-read", readonly: "" });
+  ta.value = src.replace(/\n$/, "");
+  const box = el("div", { class: "editor code-ro" }, ta);
+  requestAnimationFrame(() => {
+    if (!window.CodeMirror) return;
+    CodeMirror.fromTextArea(ta, { mode: "python", readOnly: true, lineNumbers: true, viewportMargin: Infinity });
+  });
+  return box;
+}
+function blocs(liste) {
+  return liste.map((b) => {
+    if (b.p) return el("p", { html: b.p });
+    if (b.formule) return tex(b.formule);
+    if (b.note) return el("aside", { class: "note" }, el("p", { html: b.note }));
+    if (b.donnees) return el("div", { class: "tbl" }, el("table", {},
+      el("thead", {}, el("tr", {}, ...b.donnees.entetes.map((h) => el("th", { html: h })))),
+      el("tbody", {}, ...b.donnees.lignes.map((r) => el("tr", {}, ...r.map((c) => el("td", { html: c })))))));
+    return "";
+  });
+}
+
 /* ---------- Étapes ---------- */
 const R = {
   video(e) {
@@ -416,6 +471,20 @@ const R = {
     return [t, fields, el("div", { class: "row" }, check), sol];
   },
   code(e, i) {
+    // Beginner-friendly frame (JG, 24/12/2026): guide, statement with its data, functions to write,
+    // a worked example, then the editor, progressive hints and an explained solution.
+    const avant = [guide()];
+    if (e.enonce) avant.push(el("section", { class: "code-sec" }, el("h3", { class: "code-h" }, UI.statement), ...blocs(e.enonce)));
+    if (e.fonctions) avant.push(el("section", { class: "code-sec" }, el("h3", { class: "code-h" }, UI.functions),
+      el("div", { class: "fn-cards" }, ...e.fonctions.map((f) => el("article", { class: "fn-card" },
+        el("code", { class: "fn-sig" }, document.createTextNode(f.signature)),
+        el("p", { html: f.role }),
+        el("dl", {}, el("dt", {}, UI.takes), el("dd", { html: f.recoit }), el("dt", {}, UI.gives), el("dd", { html: f.renvoie }),
+          f.exemple ? el("dt", {}, UI.eg) : null, f.exemple ? el("dd", { html: f.exemple }) : null))))));
+    if (e.exemple) avant.push(el("section", { class: "code-sec worked" }, el("h3", { class: "code-h" }, UI.worked),
+      e.exemple.texte ? el("p", { html: e.exemple.texte }) : null, codeLu(e.exemple.python),
+      el("ol", { class: "code-steps" }, ...e.exemple.explication.map((x) => el("li", { html: x })))));
+    if (avant.length > 1) avant.push(el("h3", { class: "code-h" }, UI.yourTurn));
     const ta = el("textarea", { id: "code", spellcheck: "false", "aria-label": UI.codeAria });
     ta.value = store.get(":code", null) || e.depart;
     const res = el("ol", { class: "results", "aria-live": "polite" },
@@ -423,7 +492,7 @@ const R = {
     const summary = el("p", { class: "res-sum" }, UI.runHint);
     const run = el("button", { class: "btn", type: "button" }, el("span", {}, UI.run), el("kbd", {}, "Ctrl ↵"));
     const reset = el("button", { class: "btn ghost", type: "button" }, UI.reset);
-    const shell = el("div", { class: "editor" }, el("div", { class: "editor-bar" }, el("span", { class: "dots" }, el("i"), el("i"), el("i")), el("span", { class: "mono fname" }, document.createTextNode(e.fichier.split("/").pop()))), ta);
+    const shell = el("div", { class: "editor" }, el("div", { class: "editor-bar" }, el("span", { class: "dots" }, el("i"), el("i"), el("i")), el("code", { class: "mono fname" }, document.createTextNode(e.fichier.split("/").pop()))), ta);
     let cm = null;
     const value = () => (cm ? cm.getValue() : ta.value);
     requestAnimationFrame(() => {
@@ -462,8 +531,29 @@ const R = {
       }
       run.disabled = false; stop.hidden = true;
     });
-    const where = el("p", { class: "hint" }, UI.repo, el("code", {}, e.fichier), UI.repoEnd);
-    return [shell, el("div", { class: "row" }, run, stop, reset), el("div", { class: "results-box" }, summary, res), where];
+    const where = el("p", { class: "hint" }, UI.repo, el("code", {}, document.createTextNode(e.fichier)), UI.repoEnd);
+    const apres = [];
+    if (e.indices && e.indices.length) {
+      const liste = el("ol", { class: "hints" });
+      const btn = el("button", { class: "btn ghost", type: "button" }, UI.hintBtn);
+      const etat = el("span", { class: "hint" });
+      let k = 0;
+      btn.addEventListener("click", () => {
+        const li = el("li", { html: e.indices[k] }); liste.append(li); math(li); k++;
+        etat.textContent = UI.hintOf(k, e.indices.length);
+        btn.textContent = UI.hintNext;
+        if (k === e.indices.length) btn.hidden = true;
+      });
+      apres.push(el("section", { class: "code-sec hints-box" }, el("h3", { class: "code-h" }, UI.hintsLbl), liste, el("div", { class: "row" }, btn, etat)));
+    }
+    if (e.solution) {
+      const d = el("details", { class: "solution code-sol" }, el("summary", {}, UI.solCode),
+        el("p", { class: "hint" }, UI.solWarn), codeLu(e.solution.python),
+        el("ol", { class: "code-steps" }, ...e.solution.explication.map((x) => el("li", { html: x }))));
+      d.addEventListener("toggle", () => { if (d.open) d.querySelectorAll(".CodeMirror").forEach((c) => c.CodeMirror && c.CodeMirror.refresh()); });
+      apres.push(d);
+    }
+    return [...avant, shell, el("div", { class: "row" }, run, stop, reset), el("div", { class: "results-box" }, summary, res), ...apres, where];
   },
   vocabulaire(e, i) {
     const seen = new Set();

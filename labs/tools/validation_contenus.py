@@ -138,7 +138,7 @@ def _verifier_videos(videos: Any, label: str) -> list[str]:
 # "formule" is the sole exception: only its \text{...} labels may be translated.
 NON_TRADUISIBLES = {
     "id", "module", "en", "actu_basics", "type", "minutes", "duree", "table", "taux",
-    "reponse", "valeur", "tolerance", "cle", "expr", "fichier", "depart", "interactif",
+    "reponse", "valeur", "tolerance", "cle", "expr", "fichier", "interactif", "signature",
     "url", "cartes", "statut", "formule", "media", "niveau", "outils",
     "terme_fr", "terme_en", "cible",
 }
@@ -172,6 +172,13 @@ def _formule_sans_libelles(formule: str) -> str:
     return re.sub(r"\\text\{[^{}]*\}", r"\\text{}", formule)
 
 
+CODE_TRADUISIBLE = {"depart", "python"}
+
+
+def _defs(code: str) -> list[str]:
+    return [ligne.strip() for ligne in code.splitlines() if ligne.strip().startswith("def ")]
+
+
 def fusionner_overlay(base: Any, overlay: Any, chemin: str = "séance") -> Any:
     """Merge a sparse English overlay after enforcing its structural contract."""
     if isinstance(overlay, dict):
@@ -183,6 +190,10 @@ def fusionner_overlay(base: Any, overlay: Any, chemin: str = "séance") -> Any:
                 raise ValueError(f"{chemin}.{key} : clé absente du français")
             if key in NON_TRADUISIBLES and key != "formule":
                 raise ValueError(f"{chemin}.{key} : ce champ reste dans le fichier français")
+            if key in CODE_TRADUISIBLE:
+                # Python may translate its comments and docstrings, never its definitions.
+                if not isinstance(base[key], str) or not isinstance(value, str) or _defs(value) != _defs(base[key]):
+                    raise ValueError(f"{chemin}.{key} : le code traduit doit garder les mêmes lignes « def »")
             if key == "formule":
                 if not isinstance(base[key], str) or not isinstance(value, str):
                     raise ValueError(f"{chemin}.{key} : la formule doit rester un texte")
@@ -251,6 +262,9 @@ def verifier_overlay_traduction(
             for key, value in original.items():
                 if key in NON_TRADUISIBLES:
                     continue
+                if key in CODE_TRADUISIBLE and key not in translated and "def " in str(value) \
+                        and not re.search(r"[àâçéèêëîïôûùü]", str(value)):
+                    continue  # Code written in English may stay as it is on the English page.
                 if key not in translated:
                     if _contient_texte_a_traduire(value):
                         missing.append(f"{path}.{key}")
@@ -354,7 +368,8 @@ def verifier_seance(session: Any, *, session_id: str = "<inconnue>") -> list[str
             "rappel": {"type", "titre", "minutes", "blocs"},
             "quiz": {"type", "titre", "minutes", "intro", "questions"},
             "calcul": {"type", "titre", "minutes", "intro", "donnees", "champs", "solution"},
-            "code": {"type", "titre", "minutes", "intro", "fichier", "depart", "tests"},
+            "code": {"type", "titre", "minutes", "intro", "fichier", "depart", "tests",
+                     "enonce", "fonctions", "exemple", "indices", "solution"},
             "vocabulaire": {"type", "titre", "minutes", "intro", "cartes"},
         }[step_type]
         errors.extend(_unknown_keys(step, step_keys, label))
@@ -488,6 +503,7 @@ def verifier_seance(session: Any, *, session_id: str = "<inconnue>") -> list[str
                 errors.append(f"{label}: « fichier » doit être un chemin relatif sûr sous exercices/.")
             elif not exercise.is_file():
                 errors.append(f"{label}: fichier d'exercice introuvable : {step['fichier']!r}.")
+            errors.extend(_verifier_code_guide(step, label))
             tests = step.get("tests")
             if not isinstance(tests, list) or not tests:
                 errors.append(f"{label}: « tests » doit être une liste non vide.")
@@ -645,3 +661,50 @@ def main() -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
+
+
+def _verifier_code_guide(step: dict, label: str) -> list[str]:
+    """Optional beginner frame of a code step: statement, functions, worked example, hints, solution."""
+    errors: list[str] = []
+    if "enonce" in step:
+        blocs = step["enonce"]
+        if not isinstance(blocs, list) or not blocs:
+            errors.append(f"{label}: « enonce » doit être une liste non vide de blocs.")
+        else:
+            for k, b in enumerate(blocs, 1):
+                if not isinstance(b, dict) or len(b) != 1 or next(iter(b)) not in {"p", "note", "formule", "donnees"}:
+                    errors.append(f"{label}, énoncé {k}: un bloc p, note, formule ou donnees est attendu.")
+                elif "donnees" in b:
+                    d = b["donnees"]
+                    if not (isinstance(d, dict) and isinstance(d.get("entetes"), list) and isinstance(d.get("lignes"), list)
+                            and all(_text(h) for h in d["entetes"])
+                            and all(isinstance(r, list) and len(r) == len(d["entetes"]) for r in d["lignes"])):
+                        errors.append(f"{label}, énoncé {k}: tableau « donnees » mal formé.")
+    if "fonctions" in step:
+        fns = step["fonctions"]
+        if not isinstance(fns, list) or not fns:
+            errors.append(f"{label}: « fonctions » doit être une liste non vide.")
+        else:
+            defs = [l.strip() for l in str(step.get("depart", "")).splitlines() if l.strip().startswith("def ")]
+            for k, f in enumerate(fns, 1):
+                if not isinstance(f, dict):
+                    errors.append(f"{label}, fonction {k}: un objet est attendu.")
+                    continue
+                errors.extend(_unknown_keys(f, {"signature", "role", "recoit", "renvoie", "exemple"}, f"{label}, fonction {k}"))
+                if not all(_text(f.get(x)) for x in ("signature", "role", "recoit", "renvoie")):
+                    errors.append(f"{label}, fonction {k}: signature, role, recoit et renvoie sont requis.")
+                elif f"def {f['signature']}:" not in defs:
+                    errors.append(f"{label}, fonction {k}: « {f['signature']} » n'est pas une fonction du code de départ.")
+    for cle in ("exemple", "solution"):
+        if cle in step:
+            x = step[cle]
+            if not isinstance(x, dict) or not _text(x.get("python")) or not isinstance(x.get("explication"), list) \
+                    or not x["explication"] or not all(_text(t) for t in x["explication"]):
+                errors.append(f"{label}: « {cle} » doit contenir « python » et une liste « explication ».")
+            else:
+                errors.extend(_unknown_keys(x, {"texte", "python", "explication"}, f"{label}, {cle}"))
+    if "indices" in step:
+        ind = step["indices"]
+        if not isinstance(ind, list) or not ind or not all(_text(t) for t in ind):
+            errors.append(f"{label}: « indices » doit être une liste non vide de textes.")
+    return errors
