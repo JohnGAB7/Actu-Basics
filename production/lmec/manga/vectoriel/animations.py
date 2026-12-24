@@ -9,8 +9,9 @@ from __future__ import annotations
 
 import math
 from decimal import Decimal
+from fractions import Fraction
 
-from rendu_manim import ALERTE, BLANC, BLEU, ENCRE, GRIS, OR
+from rendu_manim import ALERTE, BLANC, BLEU, CASE, ENCRE, GRIS, OR
 
 TRAIT = 6
 
@@ -637,6 +638,361 @@ def histogramme(o, d):
         return o.Suite(temps)
 
     return [e_table, e_axes, e_barres, e_poly]
+
+
+# ---------------------------------------------------------------- quantiles : rangs, lecture, dispersion, boîte
+# Aplats clairs opaques : une couleur à demi transparente grise au passage par la vidéo transparente de Manim.
+CLAIR = {OR: "#FBE3B4", BLEU: "#C9DBEA", ALERTE: "#F9CFB5"}
+
+
+def rang_quantile(p, n):
+    """Même règle que catalogue.rang_quantile (ce fichier tourne sans le moteur) ; accord vérifié par les tests."""
+    np_ = Fraction(str(p)) * n
+    if np_.denominator == 1:
+        return int(np_), int(np_) + 1
+    k = math.ceil(np_)
+    return k, k
+
+
+def quantile(valeurs, p):
+    v = sorted(valeurs)
+    i, j = rang_quantile(p, len(v))
+    return (v[i - 1] + v[j - 1]) / 2
+
+
+def court(v, lg, dec=2):
+    """Nombre sans zéros inutiles : 8 ; 2,75 ; 12,86."""
+    s = f"{v:,.{dec}f}"
+    if "." in s:
+        s = s.rstrip("0").rstrip(".")
+    return s.replace(",", " ").replace(".", ",") if lg == "fr" else s
+
+
+def tex(s):
+    return s.replace(",", "{,}").replace(" ", r"\,")
+
+
+def quantiles_rangs(o, d):
+    mn, lg = o.mn, o.lg
+    x0, y0, x1, y1 = o.zone
+    vals, qs = d["valeurs"], d["quantiles"]
+    n = len(vals)
+    ordre = sorted(range(n), key=lambda i: vals[i])                      # position rangée → position observée
+    pas = min(118, (x1 - x0 - 80) / n)
+    cote = pas * 0.84
+    X = lambda k: (x0 + x1) / 2 + (k - (n - 1) / 2) * pas                 # noqa: E731
+    yc = y0 + 185
+    cartes = []
+    for i in range(n):
+        r = mn.RoundedRectangle(corner_radius=o.lg_px(10), width=o.lg_px(cote), height=o.lg_px(cote), color=ENCRE,
+                                stroke_width=5, fill_color=BLANC, fill_opacity=1)
+        cartes.append(mn.VGroup(r, o.texte(court(vals[i], lg), min(46, cote * 0.5))).move_to(o.px(X(i), yc)))
+    titre1 = o.texte(mots(lg, "valeurs observées", "observed values"), 34, GRIS).move_to(o.px((x0 + x1) / 2, y0 + 62))
+    titre2 = o.texte(mots(lg, "valeurs rangées", "sorted values"), 34, BLEU).move_to(titre1)
+    rangs = [o.formule(rf"x_{{({k + 1})}}", taille=54, couleur=BLEU).move_to(o.px(X(k), yc + cote / 2 + 40)) for k in range(n)]
+    H0 = yc + cote / 2 + 225                                              # première ligne de calcul
+    hl = min(150, (y1 - 80 - H0) / max(1, len(qs) - 1))
+    teintes = [OR, BLEU, ALERTE]
+
+    def e_observees():
+        return o.Suite([[mn.FadeIn(titre1)], [mn.LaggedStart(*[mn.GrowFromCenter(c) for c in cartes], lag_ratio=0.12)], 0.6])
+
+    def e_ranger():
+        return o.Suite([[mn.ReplacementTransform(titre1, titre2)] +
+                        [cartes[i].animate(path_arc=0.7).move_to(o.px(X(k), yc)) for k, i in enumerate(ordre)],
+                        [mn.LaggedStart(*[mn.FadeIn(r, shift=mn.UP * 0.1) for r in rangs], lag_ratio=0.12)], 0.6])
+
+    def e_quantile(j):
+        q, c = qs[j], teintes[j]
+        a, b = rang_quantile(q["ordre"], n)
+        v = quantile(vals, q["ordre"])
+        va, vb = vals[ordre[a - 1]], vals[ordre[b - 1]]
+        produit = Fraction(str(q["ordre"])) * n
+        debut = rf"{n}\times {tex(court(q['ordre'], lg, 3))}={tex(court(float(produit), lg, 3))}"
+        y = H0 + hl * j
+        l1 = o.formule(debut, taille=74)
+        if a == b:
+            regle = o.texte(mots(lg, f"non entier : rang {a}", f"not whole: rank {a}"), 34, GRIS)
+            fin = rf"{q['nom']}=x_{{({a})}}={tex(court(v, lg))}"
+        else:
+            regle = o.texte(mots(lg, f"entier : rangs {a} et {b}", f"whole: ranks {a} and {b}"), 34, GRIS)
+            fin = rf"{q['nom']}=\dfrac{{{tex(court(va, lg))}+{tex(court(vb, lg))}}}{{2}}={tex(court(v, lg))}"
+        l2 = o.carte(o.formule(fin, taille=70 if a == b else 56), fond=BLANC, marge=12, bord=7)
+        l2[0].set_stroke(c)
+        l1.move_to(o.px(x0 + 60, y), aligned_edge=mn.LEFT)
+        regle.move_to(o.px(x0 + (x1 - x0) * 0.47, y))
+        l2.move_to(o.px(x1 - 50, y), aligned_edge=mn.RIGHT)
+        cibles = [cartes[ordre[k - 1]] for k in ({a} if a == b else (a, b))]
+        cadre = mn.VGroup(*[mn.RoundedRectangle(corner_radius=o.lg_px(12), width=o.lg_px(cote + 12), height=o.lg_px(cote + 12),
+                                                color=c, stroke_width=12).move_to(m) for m in cibles])
+        xm = (X(a - 1) + X(b - 1)) / 2
+        nom = o.formule(q["nom"], taille=72).move_to(o.px(xm, yc + cote / 2 + 112))
+        return o.Suite([[mn.Write(l1)], [mn.FadeIn(regle, shift=mn.RIGHT * 0.15)],
+                        [mn.Create(cadre)] + [m[0].animate.set_fill(CLAIR[c], opacity=1) for m in cibles] +
+                        [mn.FadeIn(nom, shift=mn.UP * 0.15)], [mn.FadeIn(l2, scale=1.2)], 0.5])
+
+    return [e_observees, e_ranger] + [lambda j=j: e_quantile(j) for j in range(len(qs))]
+
+
+def quantile_cumule(o, d):
+    mn, lg = o.mn, o.lg
+    x0, y0, x1, y1 = o.zone
+    b, n, p = d["bornes"], d["effectifs"], d["ordre"]
+    tot = sum(n)
+    F = [Fraction(0)]
+    for e in n:
+        F.append(F[-1] + Fraction(e, tot))
+    pf = Fraction(str(p))
+    j = next(i for i in range(1, len(F)) if F[i] >= pf)                   # classe du quantile
+    q = b[j - 1] + float((pf - F[j - 1]) / (F[j] - F[j - 1])) * (b[j] - b[j - 1])
+    R = Repere(o, x0 + 150, y0 + 90, x0 + (x1 - x0) * 0.60, y1 - 120)
+    Xv = lambda v: R.x0 + (v - b[0]) / (b[-1] - b[0]) * (R.x1 - R.x0)     # noqa: E731
+    Yv = lambda f: R.y(float(f), 0, 1)                                    # noqa: E731
+    gx = mn.VGroup()
+    for v in b:
+        gx.add(mn.Line(o.px(Xv(v), R.y1), o.px(Xv(v), R.y1 + 12), color=ENCRE, stroke_width=4),
+               o.texte(fmt(v, lg), 28).move_to(o.px(Xv(v), R.y1 + 38)))
+    gy = R.graduation(0, 1, 0.25, lg, dec=2, taille=28)
+    unite = o.texte(d.get("unite", ""), 28).move_to(o.px((R.x0 + R.x1) / 2, R.y1 + 84))
+    nomy = o.texte(mots(lg, "fréquence cumulée", "cumulative frequency"), 28).move_to(o.px(R.x0 + 30, R.y0 - 46), aligned_edge=mn.LEFT)
+    pts = [o.px(Xv(b[i]), Yv(F[i])) for i in range(len(b))]
+    seg = [mn.Line(pts[i], pts[i + 1], color=BLEU, stroke_width=9) for i in range(len(n))]
+    dots = [mn.Dot(t, radius=o.lg_px(11), color=BLEU).set_z_index(4) for t in pts]
+    y = Yv(pf)
+    horiz = mn.DashedLine(o.px(R.x0, y), o.px(Xv(q), y), color=ALERTE, stroke_width=7)
+    vert = mn.DashedLine(o.px(Xv(q), y), o.px(Xv(q), R.y1), color=ALERTE, stroke_width=7)
+    croix = mn.Dot(o.px(Xv(q), y), radius=o.lg_px(15), color=ALERTE).set_z_index(5)
+    ptxt = o.carte(o.formule(rf"p={tex(court(p, lg))}", taille=60), fond=BLANC, marge=10, bord=4) \
+        .move_to(o.px(Xv(b[j]) + 150, y))
+    fond = mn.Polygon(o.px(Xv(b[j - 1]), R.y1), o.px(Xv(b[j]), R.y1), o.px(Xv(b[j]), R.y0), o.px(Xv(b[j - 1]), R.y0),
+                      stroke_width=0, fill_color=CLAIR[OR], fill_opacity=1).set_z_index(-1)
+    qtxt = o.formule(d["nom"], taille=66, couleur=ALERTE).move_to(o.px(Xv(q) + 48, R.y1 - 44))
+    c = lambda v: tex(court(float(v), lg, 3))                             # noqa: E731
+    approx = "=" if abs(q - round(q, 2)) < 1e-9 else r"\approx "
+    cx = (R.x1 + x1) / 2 + 20
+    w = x1 - R.x1 - 60
+    l1 = o.formule(rf"\dfrac{{{d['nom']}-{c(b[j - 1])}}}{{{c(b[j])}-{c(b[j - 1])}}}=\dfrac{{{c(p)}-{c(F[j - 1])}}}{{{c(F[j])}-{c(F[j - 1])}}}", taille=76)
+    l2 = o.formule(rf"{d['nom']}={c(b[j - 1])}+{c(b[j] - b[j - 1])}\times\dfrac{{{c(pf - F[j - 1])}}}{{{c(F[j] - F[j - 1])}}}", taille=76)
+    l3 = o.formule(rf"{d['nom']}{approx}{tex(court(q, lg, d.get('decimales', 1)))}", taille=88)
+    for m in (l1, l2):
+        if m.width > o.lg_px(w):
+            m.scale_to_fit_width(o.lg_px(w))
+    l1.move_to(o.px(cx, y0 + 170))
+    l2.move_to(o.px(cx, y0 + 350))
+    l3 = o.carte(l3, fond=OR).move_to(o.px(cx, y0 + 520))
+
+    def e_polygone():
+        return o.Suite([[mn.Create(R.axes()), mn.FadeIn(gx), mn.FadeIn(gy), mn.FadeIn(unite), mn.FadeIn(nomy)], [mn.GrowFromCenter(dots[0])]] +
+                       [[mn.Create(seg[i]), mn.GrowFromCenter(dots[i + 1])] for i in range(len(n))])
+
+    def e_hauteur():
+        return o.Suite([[mn.Create(horiz), mn.FadeIn(ptxt)], [mn.GrowFromCenter(croix)]])
+
+    def e_descente():
+        return o.Suite([[mn.FadeIn(fond)], [mn.Create(vert)], [mn.FadeIn(qtxt, scale=1.4)]])
+
+    def e_calcul():
+        return o.Suite([[mn.Write(l1)], 0.8, [mn.Write(l2)], 0.8, [mn.FadeIn(l3, scale=1.3)], 0.6])
+
+    return [e_polygone, e_hauteur, e_descente, e_calcul]
+
+
+class Axe:
+    """Axe horizontal gradué et points empilés (valeurs égales l'une sur l'autre)."""
+
+    def __init__(self, o, ax, x0, x1, y, unite=""):
+        self.o, self.lo, self.hi, self.x0, self.x1, self.y = o, ax["min"], ax["max"], x0, x1, y
+        mn = o.mn
+        self.mob = mn.VGroup(mn.Line(o.px(x0 - 20, y), o.px(x1 + 20, y), color=ENCRE, stroke_width=TRAIT))
+        dec = 0 if float(ax["pas"]).is_integer() else 1
+        for k in range(round((ax["max"] - ax["min"]) / ax["pas"]) + 1):
+            v = ax["min"] + k * ax["pas"]
+            self.mob.add(mn.Line(o.px(self.X(v), y), o.px(self.X(v), y + 14), color=ENCRE, stroke_width=4),
+                         o.texte(fmt(v, o.lg, dec), 30).move_to(o.px(self.X(v), y + 42)))
+        if unite:
+            self.mob.add(o.texte(unite, 30).move_to(o.px((x0 + x1) / 2, y + 88)))
+
+    def X(self, v):
+        return self.x0 + (v - self.lo) / (self.hi - self.lo) * (self.x1 - self.x0)
+
+    def points(self, vals, y, r=12, couleur=BLEU):
+        vus, dots = {}, []
+        for v in sorted(vals):
+            k = vus[v] = vus.get(v, -1) + 1
+            dots.append(self.o.mn.Dot(self.o.px(self.X(v), y - k * 2.2 * r), radius=self.o.lg_px(r), color=couleur,
+                                      stroke_color=ENCRE, stroke_width=3))
+        return dots
+
+
+def _crochet(o, xa, xb, y, couleur, h=16):
+    """Double flèche horizontale bornée, de xa à xb (px)."""
+    mn = o.mn
+    return mn.VGroup(mn.Line(o.px(xa, y), o.px(xb, y), color=couleur, stroke_width=9),
+                     mn.Line(o.px(xa, y - h), o.px(xa, y + h), color=couleur, stroke_width=9),
+                     mn.Line(o.px(xb, y - h), o.px(xb, y + h), color=couleur, stroke_width=9))
+
+
+def dispersion(o, d):
+    mn, lg = o.mn, o.lg
+    x0, y0, x1, y1 = o.zone
+    vals = sorted(d["valeurs"])
+    A = Axe(o, d["axe"], x0 + 90, x1 - 90, y0 + (y1 - y0) * 0.50, d.get("unite", ""))
+    yp = A.y - 26
+    dots = A.points(vals, yp)
+    q1, q3 = quantile(vals, 0.25), quantile(vals, 0.75)
+    m = mn.ValueTracker(float(vals[-1]))
+    ye, yi = y0 + 95, y1 - 90
+    etendue = lambda: _crochet(o, A.X(vals[0]), A.X(m.get_value()), ye, ALERTE)   # noqa: E731
+    calc_e = lambda mx: rf"{tex(court(mx, lg))}-{tex(court(vals[0], lg))}={tex(court(mx - vals[0], lg))}"   # noqa: E731
+    nom_e, nom_i = mots(lg, "étendue", "range"), mots(lg, "écart interquartile", "interquartile range")
+
+    def ligne(nom, calcul, couleur, y):
+        g = mn.VGroup(o.texte(nom, 38, couleur), o.formule("=" + calcul, taille=68)).arrange(mn.RIGHT, buff=o.lg_px(16))
+        return g.move_to(o.px((x0 + x1) / 2, y))
+
+    le = ligne(nom_e, calc_e(vals[-1]), ALERTE, ye + 58)
+    li = ligne(nom_i, rf"Q_3-Q_1={tex(court(q3, lg))}-{tex(court(q1, lg))}={tex(court(q3 - q1, lg))}", BLEU, yi + 44)
+    bande = mn.Rectangle(width=o.lg_px(A.X(q3) - A.X(q1)), height=o.lg_px(130), stroke_width=0, fill_color=CLAIR[OR],
+                         fill_opacity=1).move_to(o.px((A.X(q1) + A.X(q3)) / 2, A.y - 65)).set_z_index(-1)
+    ci = _crochet(o, A.X(q1), A.X(q3), yi - 34, BLEU)
+    noms = mn.VGroup(o.formule("Q_1", taille=60).move_to(o.px(A.X(q1) - 42, A.y - 104)),
+                     o.formule("Q_3", taille=60).move_to(o.px(A.X(q3) + 42, A.y - 104)))
+    etat = {}
+
+    def e_points():
+        return o.Suite([[mn.Create(A.mob)], [mn.LaggedStart(*[mn.FadeIn(p, shift=mn.DOWN * 0.5) for p in dots], lag_ratio=0.12)]])
+
+    def e_etendue():
+        etat["trait"] = etendue()
+        return o.Suite([[mn.Create(etat["trait"])], [mn.FadeIn(le)], 0.5])
+
+    def e_iqr():
+        return o.Suite([[mn.FadeIn(bande), mn.FadeIn(noms)], [mn.Create(ci)], [mn.FadeIn(li)], 0.5])
+
+    def e_glisse():
+        v = d["glisse"]
+        # le trait dessiné laisse la place à un trait qui suit la plus grande valeur
+        o.scene.remove(etat["trait"], *etat["trait"])
+        etat["e"] = mn.always_redraw(etendue)
+        o.scene.add(etat["e"])
+        dots[-1].add_updater(lambda p: p.set_fill(ALERTE).move_to(o.px(A.X(m.get_value()), yp)))
+        apres = ligne(nom_e, calc_e(v), ALERTE, ye + 58)
+        reste = o.carte(o.texte(mots(lg, "ne bouge pas !", "does not move!"), 34), fond=OR, marge=14)
+        reste.next_to(ci, mn.RIGHT, buff=o.lg_px(40))
+        o.dans_zone(reste)
+        haut = mn.UP * o.lg_px(24)
+        return o.Suite([0.3, [m.animate(rate_func=mn.smooth).set_value(float(v))],
+                        [mn.Succession(mn.FadeOut(le, shift=haut), mn.FadeIn(apres, shift=haut))],
+                        0.4, [mn.FadeIn(reste, scale=1.3)], 0.8])
+
+    return [e_points, e_etendue, e_iqr] + ([e_glisse] if "glisse" in d else [])
+
+
+def _boite(o, A, vals, y, h):
+    """Pièces d'une boîte à moustaches (convention de Tukey : 1,5 écart interquartile)."""
+    mn = o.mn
+    q1, q2, q3 = (quantile(vals, p) for p in (0.25, 0.5, 0.75))
+    bas, haut = q1 - 1.5 * (q3 - q1), q3 + 1.5 * (q3 - q1)
+    dedans = [v for v in vals if bas <= v <= haut]
+    ma, mb = min(dedans), max(dedans)
+    X = A.X
+    b = dict(q1=q1, q2=q2, q3=q3, bas=bas, haut=haut, ma=ma, mb=mb, hors=[v for v in vals if not bas <= v <= haut])
+    b["rect"] = mn.Rectangle(width=o.lg_px(X(q3) - X(q1)), height=o.lg_px(h), color=ENCRE, stroke_width=TRAIT, fill_color=OR,
+                             fill_opacity=1).move_to(o.px((X(q1) + X(q3)) / 2, y))
+    b["med"] = mn.Line(o.px(X(q2), y - h / 2), o.px(X(q2), y + h / 2), color=ALERTE, stroke_width=12)
+    b["mous"] = [mn.VGroup(mn.Line(o.px(X(u), y), o.px(X(v), y), color=ENCRE, stroke_width=TRAIT),
+                           mn.Line(o.px(X(v), y - h * 0.28), o.px(X(v), y + h * 0.28), color=ENCRE, stroke_width=TRAIT))
+                 for u, v in ((q1, ma), (q3, mb))]
+    b["atyp"] = [mn.Dot(o.px(X(v), y), radius=o.lg_px(14), color=ALERTE, stroke_color=ENCRE, stroke_width=3) for v in b["hors"]]
+    return b
+
+
+def boite_moustaches(o, d):
+    mn, lg = o.mn, o.lg
+    x0, y0, x1, y1 = o.zone
+    S = d["series"]
+    if len(S) == 2:
+        return _deux_boites(o, d)
+    vals = sorted(S[0]["valeurs"])
+    A = Axe(o, d["axe"], x0 + 90, x1 - 90, y1 - 130, d.get("unite", ""))
+    h = 130
+    yb = y0 + (A.y - y0) * 0.46
+    B = _boite(o, A, vals, yb, h)
+    yp = A.y - 26
+    dots = A.points(vals, yp, 11)
+    nom = o.texte(S[0]["nom"], 36, BLEU).move_to(o.px((x0 + x1) / 2, y0 + 40))
+    X = A.X
+    guides = mn.VGroup(*[mn.DashedLine(o.px(X(B[k]), A.y), o.px(X(B[k]), yb + h / 2), color=GRIS, stroke_width=5) for k in ("q1", "q2", "q3")])
+    # Q1 et Q3 sous la boîte, médiane au-dessus : les étiquettes ne se touchent jamais
+    et = mn.VGroup(o.formule(rf"Q_1={tex(court(B['q1'], lg))}", taille=58).move_to(o.px(X(B["q1"]) - 12, yb + h / 2 + 44), aligned_edge=mn.RIGHT),
+                   o.formule(rf"Me={tex(court(B['q2'], lg))}", taille=58, couleur=ALERTE).move_to(o.px(X(B["q2"]), yb - h / 2 - 40)),
+                   o.formule(rf"Q_3={tex(court(B['q3'], lg))}", taille=58).move_to(o.px(X(B["q3"]) + 12, yb + h / 2 + 44), aligned_edge=mn.LEFT))
+    ecart = B["q3"] - B["q1"]
+    lim, ltx = mn.VGroup(), mn.VGroup()
+    k15 = tex(court(1.5, lg))
+    for v, base, signe, sens in ((B["bas"], B["q1"], "-", mn.LEFT), (B["haut"], B["q3"], "+", mn.RIGHT)):
+        t = o.formule(rf"{tex(court(base, lg))}{signe}{k15}\times {tex(court(ecart, lg))}={tex(court(v, lg))}", taille=56, couleur=ALERTE)
+        if A.lo <= v <= A.hi:
+            lim.add(mn.DashedLine(o.px(X(v), yb - h / 2 - 78), o.px(X(v), A.y), color=ALERTE, stroke_width=6))
+            t.move_to(o.px(X(v), yb - h / 2 - 112))
+        else:                                                             # limite hors de l'axe : écrite au bord
+            t.move_to(o.px(x0 if signe == "-" else x1, yb - h / 2 - 112))
+        ltx.add(o.dans_zone(t))
+
+    def e_points():
+        return o.Suite([[mn.Create(A.mob), mn.FadeIn(nom)], [mn.LaggedStart(*[mn.FadeIn(p, shift=mn.DOWN * 0.5) for p in dots], lag_ratio=0.12)]])
+
+    def e_boite():
+        return o.Suite([[mn.Create(guides[0]), mn.FadeIn(et[0])], [mn.Create(guides[1]), mn.FadeIn(et[1])],
+                        [mn.Create(guides[2]), mn.FadeIn(et[2])], [mn.GrowFromCenter(B["rect"])], [mn.Create(B["med"])], 0.4])
+
+    def e_limites():
+        return o.Suite([[mn.FadeOut(guides), *[mn.Create(z) for z in lim]], [mn.Write(ltx)], 0.5])
+
+    def e_moustaches():
+        temps = [[mn.Create(m) for m in B["mous"]]]
+        if B["atyp"]:
+            mot = o.carte(o.texte(mots(lg, "valeur atypique", "outlier"), 34), fond=BLANC, marge=12)
+            mot.move_to(o.px(X(B["hors"][-1]), yb + 66))
+            temps.append([mn.GrowFromCenter(a) for a in B["atyp"]])
+            temps.append([mn.FadeIn(o.dans_zone(mot), scale=1.3)])
+        return o.Suite(temps + [0.6])
+
+    return [e_points, e_boite, e_limites, e_moustaches]
+
+
+def _deux_boites(o, d):
+    mn, lg = o.mn, o.lg
+    x0, y0, x1, y1 = o.zone
+    S = d["series"]
+    A = Axe(o, d["axe"], x0 + 90, x1 - 90, y1 - 130, d.get("unite", ""))
+    h = 96
+    ys = [y0 + (A.y - y0) * 0.24, y0 + (A.y - y0) * 0.70]
+    B = [_boite(o, A, s["valeurs"], y, h) for s, y in zip(S, ys)]
+    noms = [o.texte(s["nom"], 36, BLEU).move_to(o.px(x0 + 40, y - h / 2 - 34), aligned_edge=mn.LEFT) for s, y in zip(S, ys)]
+
+    def boite(i):
+        b = B[i]
+        temps = [[mn.FadeIn(noms[i])], [mn.GrowFromCenter(b["rect"])], [mn.Create(b["med"])], [mn.Create(m) for m in b["mous"]]]
+        if b["atyp"]:
+            temps.append([mn.GrowFromCenter(a) for a in b["atyp"]])
+        return temps
+
+    def e1():
+        return o.Suite([[mn.Create(A.mob)]] + boite(0) + [0.4])
+
+    def e2():
+        return o.Suite(boite(1) + [0.4])
+
+    def e3():
+        temps = []
+        for b, y in zip(B, ys):
+            t = o.formule(rf"Q_3-Q_1={tex(court(b['q3'], lg))}-{tex(court(b['q1'], lg))}={tex(court(b['q3'] - b['q1'], lg))}", taille=62, couleur=BLEU)
+            t.move_to(o.px((A.X(b["q1"]) + A.X(b["q3"])) / 2, y + h / 2 + 76))
+            temps += [[mn.Create(_crochet(o, A.X(b["q1"]), A.X(b["q3"]), y + h / 2 + 26, BLEU, 12))], [mn.FadeIn(t)]]
+        return o.Suite(temps + [0.6])
+
+    return [e1, e2, e3]
 
 
 # ---------------------------------------------------------------- portefeuille : de la probabilité à la prime pure
@@ -1381,8 +1737,6 @@ def binomiale_poisson(o, d):
     return [e_axes, e_binomiale, e_poisson, e_comparer]
 
 
-
-
 # ---------------------------------------------------------------- densité, survie et queue : exponentielle contre Pareto
 def densite_survie(o, d):
     """Montant d'un sinistre : densité exponentielle de moyenne theta, aire à droite d'un seuil = probabilité de le
@@ -1643,9 +1997,1012 @@ def mediane_moyenne(o, d):
     return [e1, e2, e3, e4]
 
 
+# ---------------------------------------------------------------- loi des grands nombres : la moyenne se stabilise
+def grands_nombres(o, d):
+    """Portefeuille de n contrats, chacun sinistré avec la probabilité p (en %) pour un coût c : coût moyen par contrat
+    observé quand on ajoute les contrats un à un (abscisse logarithmique), qui se rapproche de p c ; puis l'entonnoir
+    p c ± 2 sigma / racine de n et une carte des écarts-types de la moyenne."""
+    import random
+    mn, lg = o.mn, o.lg
+    x0, y0, x1, y1 = o.zone
+    p, c, n = d["probabilite"] / 100, float(d["cout"]), int(d["n"])
+    mu = p * c
+    sig = c * math.sqrt(p * (1 - p))
+    rng = random.Random(int(d.get("graine", 7)))
+    cum, moy = 0.0, []
+    for k in range(1, n + 1):
+        cum += c if rng.random() < p else 0.0
+        moy.append(cum / k)
+    ymax = 4 * mu
+    W = x1 - x0
+    xg = x0 + 0.66 * W
+    R = Repere(o, x0 + 150, y0 + 110, xg - 30, y1 - 130)
+    L = math.log10(n)
+
+    def X(k):
+        return R.x0 + math.log10(k) / L * (R.x1 - R.x0)
+
+    def Y(v):
+        return R.y(min(max(v, 0), ymax), 0, ymax)
+
+    gx = mn.VGroup()
+    for e in range(int(L) + 1):
+        k = 10 ** e
+        gx.add(mn.Line(o.px(X(k), R.y1), o.px(X(k), R.y1 + 14), color=ENCRE, stroke_width=4))
+        gx.add(o.texte(fmt(k, lg, 0), 26).move_to(o.px(X(k), R.y1 + 38)))
+    gx.add(o.texte(mots(lg, "nombre de contrats n", "number of policies n"), 28, GRIS)
+           .move_to(o.px((R.x0 + R.x1) / 2, R.y1 + 84)))
+    gy = R.graduation(0, ymax, pas_joli(ymax, 4), lg, "gauche", taille=26)
+    ety = o.texte(mots(lg, "coût moyen par contrat (€)", "average cost per policy (€)"), 28, GRIS)
+    ety.move_to(o.px(R.x0 + 200, R.y0 - 50))
+    ligne_mu = mn.DashedLine(o.px(R.x0, Y(mu)), o.px(R.x1, Y(mu)), color=OR, stroke_width=TRAIT)
+    et_mu = o.formule(rf"p\,c={fmt(mu, lg, 0)}", taille=40, couleur=OR).move_to(o.px(X(max(2, round(n ** 0.12))), Y(mu) - 34))
+    idx = sorted({min(n, max(1, round(10 ** (L * i / 400)))) for i in range(401)})
+    chemin = mn.VMobject(color=BLEU, stroke_width=5).set_points_as_corners([o.px(X(k), Y(moy[k - 1])) for k in idx])
+    k0 = max(2, math.ceil((2 * sig / mu) ** 2), math.ceil((2 * sig / (ymax - mu)) ** 2))
+    ks = sorted({round(10 ** (math.log10(k0) + (L - math.log10(k0)) * i / 120)) for i in range(121)})
+    haut = mn.VMobject(color=ALERTE, stroke_width=4).set_points_as_corners(
+        [o.px(X(k), Y(mu + 2 * sig / math.sqrt(k))) for k in ks])
+    bas = mn.VMobject(color=ALERTE, stroke_width=4).set_points_as_corners(
+        [o.px(X(k), Y(mu - 2 * sig / math.sqrt(k))) for k in ks])
+    et_f = o.formule(r"p\,c\pm 2\,\dfrac{\sigma}{\sqrt{n}}", taille=36, couleur=ALERTE)
+    et_f.next_to(haut.get_start(), mn.UP, buff=o.lg_px(10))
+
+    xc = xg + (x1 - xg) / 2
+    larg = o.lg_px(x1 - xg - 30)
+    lignes = [o.formule(rf"\sigma={fmt(sig, lg, 2).replace(',', '{,}').replace(' ', r'\,')}", taille=40, couleur=ENCRE)]
+    for e in range(2, int(L) + 1):
+        k = 10 ** e
+        lignes.append(o.formule(rf"n={fmt(k, lg, 0).replace(',', '{,}').replace(' ', r'\,')}:\ \dfrac{{\sigma}}{{\sqrt{{n}}}}="
+                                rf"{fmt(sig / math.sqrt(k), lg, 2).replace(',', '{,}').replace(' ', r'\,')}",
+                                taille=38, couleur=ALERTE))
+    carte = o.carte(mn.VGroup(*lignes).arrange(mn.DOWN, buff=o.lg_px(16)), fond=BLANC)
+    if carte.width > larg:
+        carte.scale(larg / carte.width)
+    carte.move_to(o.px(xc, (y0 + y1) / 2))
+    o.dans_zone(carte)
+    o.dans_zone(et_mu)
+
+    def e_axes():
+        return o.Suite([[mn.Create(R.axes()), mn.FadeIn(gx), mn.FadeIn(gy), mn.FadeIn(ety)],
+                        [mn.Create(ligne_mu), mn.Write(et_mu)]])
+
+    def e_chemin():
+        return [mn.Create(chemin, run_time=4)]
+
+    def e_entonnoir():
+        return o.Suite([[mn.Create(haut), mn.Create(bas)], [mn.Write(et_f)]])
+
+    def e_carte():
+        return [mn.FadeIn(carte, scale=1.1)]
+
+    return [e_axes, e_chemin, e_entonnoir, e_carte]
+
+
+# ---------------------------------------------------------------- charge totale : Poisson composé et loi normale
+def charge_totale(o, d):
+    """Charge totale S = X1 + … + XN d'un portefeuille (N de Poisson de moyenne `frequence`, sévérité exponentielle
+    de moyenne `exponentielle` ou discrète `valeurs` / `probabilites`) : histogramme de `simulations` années simulées,
+    espérance et écart-type, courbe normale de même moyenne et de même variance, aire au-delà du `seuil`."""
+    import random
+    mn, lg = o.mn, o.lg
+    x0, y0, x1, y1 = o.zone
+    lam = float(d["frequence"])
+    if "exponentielle" in d:
+        th = float(d["exponentielle"])
+        ex, ex2 = th, 2 * th * th
+        tirage = lambda r: r.expovariate(1 / th)                                   # noqa: E731
+    else:
+        vals, prs = [float(v) for v in d["valeurs"]], [float(q) for q in d["probabilites"]]
+        ex = sum(v * q for v, q in zip(vals, prs))
+        ex2 = sum(v * v * q for v, q in zip(vals, prs))
+        tirage = lambda r: r.choices(vals, prs)[0]                                  # noqa: E731
+    es, sd = lam * ex, math.sqrt(lam * ex2)
+    s = float(d["seuil"])
+    rng = random.Random(int(d.get("graine", 5)))
+    nsim = int(d.get("simulations", 4000))
+    sims = []
+    for _ in range(nsim):
+        n, temps = 0, rng.expovariate(lam)
+        while temps < 1:
+            n += 1
+            temps += rng.expovariate(lam)
+        sims.append(sum(tirage(rng) for _ in range(n)))
+    lo, hi = max(0.0, es - 4 * sd), es + 4 * sd
+    nb = 32
+    largeur = (hi - lo) / nb
+    comptes = [0] * nb
+    for v in sims:
+        k = int((v - lo) / largeur)
+        if 0 <= k < nb:
+            comptes[k] += 1
+    dens = [c / (nsim * largeur) for c in comptes]
+    phi = lambda x: math.exp(-0.5 * ((x - es) / sd) ** 2) / (sd * math.sqrt(2 * math.pi))   # noqa: E731
+    ymax = max(max(dens), phi(es)) * 1.15
+    W = x1 - x0
+    xg = x0 + 0.64 * W
+    R = Repere(o, x0 + 70, y0 + 90, xg - 30, y1 - 130)
+
+    def X(v):
+        return R.x0 + (v - lo) / (hi - lo) * (R.x1 - R.x0)
+
+    def Y(v):
+        return R.y(min(v, ymax), 0, ymax)
+
+    num = lambda x, k=0: fmt(x, lg, k).replace(",", "{,}").replace(" ", r"\,")          # noqa: E731
+    barres = mn.VGroup()
+    for k, h in enumerate(dens):
+        if h <= 0:
+            continue
+        a, b = X(lo + k * largeur), X(lo + (k + 1) * largeur)
+        r = mn.Rectangle(width=o.lg_px(b - a), height=max(o.lg_px(R.y1 - Y(h)), 1e-3), color=ENCRE, stroke_width=2,
+                         fill_color=BLEU, fill_opacity=0.55)
+        r.move_to(o.px((a + b) / 2, (R.y1 + Y(h)) / 2))
+        barres.add(r)
+    pas = pas_joli(hi - lo, 4)
+    gx = mn.VGroup()
+    v = math.ceil(lo / pas) * pas
+    while v <= hi:
+        gx.add(mn.Line(o.px(X(v), R.y1), o.px(X(v), R.y1 + 14), color=ENCRE, stroke_width=4))
+        gx.add(o.texte(fmt(v, lg, 0), 24).move_to(o.px(X(v), R.y1 + 36)))
+        v += pas
+    gx.add(o.texte(mots(lg, f"charge totale S (€), {fmt(nsim, lg, 0)} années simulées",
+                        f"aggregate loss S (€), {fmt(nsim, lg, 0)} simulated years"), 26, GRIS)
+           .move_to(o.px((R.x0 + R.x1) / 2, R.y1 + 80)))
+    ligne_e = mn.DashedLine(o.px(X(es), R.y1), o.px(X(es), R.y0), color=OR, stroke_width=TRAIT)
+    et_e = o.formule(rf"E[S]={num(es)}", taille=42, couleur=OR).move_to(o.px(X(es), R.y0 - 28))
+    fleche = mn.DoubleArrow(o.px(X(es) + 6, R.y0 + 150), o.px(X(es + sd), R.y0 + 150), color=ENCRE, stroke_width=4, buff=0,
+                            tip_length=o.lg_px(18))
+    et_sd = o.formule(rf"\sigma_S={num(sd)}", taille=38, couleur=ENCRE)
+    et_sd.move_to(o.px(X(es + sd) + 20, R.y0 + 110)).shift(mn.RIGHT * et_sd.width / 2)
+    pts = [o.px(X(lo + (hi - lo) * i / 160), Y(phi(lo + (hi - lo) * i / 160))) for i in range(161)]
+    cloche = mn.VMobject(color=ALERTE, stroke_width=TRAIT).set_points_as_corners(pts)
+    xs_ = min(max(s, lo), hi)
+    aire = mn.Polygon(*([o.px(X(xs_), R.y1)] + [o.px(X(xs_ + (hi - xs_) * i / 80), Y(phi(xs_ + (hi - xs_) * i / 80)))
+                                               for i in range(81)] + [o.px(X(hi), R.y1)]),
+                      color=ALERTE, stroke_width=0, fill_color=ALERTE, fill_opacity=0.6)
+    ligne_s = mn.DashedLine(o.px(X(xs_), R.y1), o.px(X(xs_), R.y0 + 250), color=ENCRE, stroke_width=4)
+    et_s = o.formule(num(s), taille=36, couleur=ENCRE).move_to(o.px(X(xs_), R.y0 + 225))
+    z = (s - es) / sd
+    p_norm = 0.5 * math.erfc(z / math.sqrt(2))
+    p_sim = sum(v > s for v in sims) / nsim
+    xc = xg + (x1 - xg) / 2
+    larg = o.lg_px(x1 - xg - 30)
+
+    def ajuste(m):
+        if m.width > larg:
+            m.scale(larg / m.width)
+        return m
+    l1 = o.formule(rf"z=\dfrac{{{num(s)}-{num(es)}}}{{{num(sd)}}}={num(z, 2)}", taille=46, couleur=ENCRE)
+    l2 = o.formule(rf"P(S>{num(s)})\approx {num(100 * p_norm, 2)}\,\%", taille=48, couleur=ALERTE)
+    l3 = o.texte(mots(lg, f"simulation : {fmt(100 * p_sim, lg, 1)} %", f"simulation: {fmt(100 * p_sim, lg, 1)}%"), 30, BLEU)
+    carte = ajuste(o.carte(mn.VGroup(l1, l2, l3).arrange(mn.DOWN, buff=o.lg_px(16)), fond=BLANC))
+    carte.move_to(o.px(xc, (y0 + y1) / 2))
+    leg = o.texte(mots(lg, "loi normale de même moyenne et variance", "normal curve, same mean and variance"), 26, ALERTE)
+    ajuste(leg).move_to(o.px(xc, y0 + 60))
+    for m in (carte, leg, et_e):
+        o.dans_zone(m)
+
+    def e_hist():
+        return o.Suite([[mn.Create(R.axes()), mn.FadeIn(gx)],
+                        [mn.LaggedStart(*[mn.GrowFromEdge(b, mn.DOWN) for b in barres], lag_ratio=0.06, run_time=3)]])
+
+    def e_moments():
+        return o.Suite([[mn.Create(ligne_e), mn.Write(et_e)], [mn.GrowFromCenter(fleche), mn.Write(et_sd)]])
+
+    def e_cloche():
+        return o.Suite([[mn.Create(cloche, run_time=2.5)], [mn.FadeIn(leg)]])
+
+    def e_queue():
+        return o.Suite([[mn.Create(ligne_s), mn.Write(et_s), mn.FadeIn(aire)], [mn.FadeIn(carte, scale=1.1)]])
+
+    return [e_hist, e_moments, e_cloche, e_queue]
+
+
 ANIMATIONS = {f.__name__: f for f in (axe_tronque, double_echelle, surface, puissances_10, somme, ecarts_moyenne,
-                                      fraction_grille, histogramme, portefeuille, croissance, actualisation, fractionnement, perpetuite, amortissement, prix_rendement,
-                                      arbre_bayes, binomiale_poisson, mediane_moyenne, densite_survie)}
+                                      fraction_grille, histogramme, portefeuille, croissance, actualisation,
+                                      fractionnement, perpetuite, amortissement, prix_rendement, arbre_bayes,
+                                      binomiale_poisson, densite_survie, quantiles_rangs, quantile_cumule,
+                                      dispersion, boite_moustaches, mediane_moyenne, grands_nombres, charge_totale)}
+
+
+# ---------------------------------------------------------------- valeurs atypiques et comparaison de groupes (vidéo 10)
+def moyenne(v):
+    return sum(v) / len(v)
+
+
+def ecart_type(v):
+    """Écart-type d'une série complète (division par n), notation de la vidéo 9."""
+    m = moyenne(v)
+    return math.sqrt(sum((x - m) ** 2 for x in v) / len(v))
+
+
+def _essaim(o, A, vals, y, r):
+    """Points posés sur l'axe et empilés dès qu'ils se toucheraient (valeurs proches bien visibles)."""
+    poses, dots = [], []
+    for v in sorted(vals):
+        x, k = A.X(v), 0
+        while any(j == k and abs(x - u) < 2.1 * r for u, j in poses):
+            k += 1
+        poses.append((x, k))
+        dots.append(o.mn.Dot(o.px(x, y - k * 2.1 * r), radius=o.lg_px(r), color=BLEU, stroke_color=ENCRE, stroke_width=2))
+    return dots
+
+
+def masquage(o, d):
+    mn, lg = o.mn, o.lg
+    x0, y0, x1, y1 = o.zone
+    vals, n = sorted(d["valeurs"]), len(d["valeurs"]) + 1
+    A = Axe(o, d["axe"], x0 + 90, x1 - 90, y1 - 130, d.get("unite", ""))
+    X, yp = A.X, A.y - 24
+    dots = _essaim(o, A, vals, yp, 9)
+    m = mn.ValueTracker(float(d["depart"]))
+    v = m.get_value
+    serie = lambda: vals + [v()]                                          # noqa: E731
+    mobile = mn.Dot(o.px(X(v()), yp), radius=o.lg_px(17), color=ALERTE, stroke_color=ENCRE, stroke_width=3).set_z_index(4)
+    mobile.add_updater(lambda p: p.move_to(o.px(X(v()), yp)))
+    q1, q3 = quantile(serie(), 0.25), quantile(serie(), 0.75)
+    bas, haut = q1 - 1.5 * (q3 - q1), q3 + 1.5 * (q3 - q1)
+    h_l, h_z = A.y - 185, A.y - 330                                       # hauteurs des deux règles
+    # règle des limites : une bande fixe, étiquetée à droite
+    bande = mn.Rectangle(width=o.lg_px(X(haut) - X(bas)), height=o.lg_px(A.y - h_l + 24), stroke_width=0, fill_color=CLAIR[OR],
+                         fill_opacity=1).move_to(o.px((X(bas) + X(haut)) / 2, (A.y + h_l - 24) / 2)).set_z_index(-2)
+    trait_l = _crochet(o, X(bas), X(haut), h_l, ENCRE)
+    nom_l = o.texte(mots(lg, f"limites fixes : {court(bas, lg)} et {court(haut, lg)}", f"fixed fences: {court(bas, lg)} and {court(haut, lg)}"), 36)
+    nom_l.move_to(o.px(X(haut) + 36, h_l), aligned_edge=mn.LEFT)
+    # fond opaque : les repères bleus passent derrière l'étiquette
+    nom_l = mn.VGroup(mn.Rectangle(width=nom_l.width + o.lg_px(20), height=nom_l.height + o.lg_px(16), stroke_width=0,
+                                   fill_color=CASE, fill_opacity=1).move_to(nom_l), nom_l).set_z_index(3)
+
+    def regle_z():
+        s = serie()
+        a, b = moyenne(s), moyenne(s) + 3 * ecart_type(s)
+        g = _crochet(o, X(a), X(b), h_z, BLEU)
+        g.add(mn.DashedLine(o.px(X(b), h_z), o.px(X(b), A.y), color=BLEU, stroke_width=6))
+        g.add(mn.Line(o.px(X(a), h_z), o.px(X(a), A.y), color=BLEU, stroke_width=5))
+        return g
+
+    def noms_z():
+        s = serie()
+        a, b = moyenne(s), moyenne(s) + 3 * ecart_type(s)
+        t1 = o.texte(mots(lg, "moyenne", "mean"), 32, BLEU).move_to(o.px(X(a), h_z - 42))
+        t2 = o.texte(mots(lg, "moyenne + 3 écarts-types", "mean + 3 standard deviations"), 32, BLEU).move_to(o.px(X(b), h_z - 42))
+        o.dans_zone(t2)
+        if t2.get_left()[0] < t1.get_right()[0] + o.lg_px(24):            # trop proches : la moyenne s'écrit plus haut
+            t1.shift(mn.UP * o.lg_px(44))
+        return mn.VGroup(t1, t2)
+
+    def compteur():
+        s = serie()
+        z = (v() - moyenne(s)) / ecart_type(s)
+        # tronqué, jamais arrondi à 3 : le plafond n'est pas atteint
+        zt = f"{math.floor(z * 1000) / 1000:.3f}".replace(".", "," if lg == "fr" else ".")
+        g = mn.VGroup(o.texte(f"x = {fmt(round(v(), 0), lg)}", 44, ALERTE), o.texte(f"score z = {zt}" if lg == "fr" else f"z-score = {zt}", 44, BLEU))
+        g.arrange(mn.RIGHT, buff=o.lg_px(70))
+        return g.move_to(o.px((x0 + x1) / 2, y0 + 60))
+
+    etat = {}
+
+    def e_points():
+        return o.Suite([[mn.Create(A.mob)], [mn.LaggedStart(*[mn.FadeIn(p, shift=mn.DOWN * 0.5) for p in dots], lag_ratio=0.12)],
+                        [mn.GrowFromCenter(mobile)], [mn.FadeIn(bande), mn.Create(trait_l), mn.FadeIn(nom_l)], 0.4])
+
+    def e_regle():
+        etat["f"] = [regle_z(), noms_z(), compteur()]
+
+        def vivre():
+            o.scene.remove(*etat["f"])
+            etat["v"] = [mn.always_redraw(f) for f in (regle_z, noms_z, compteur)]
+            o.scene.add(*etat["v"])
+            return []
+        return o.Suite([[mn.Create(etat["f"][0])], [mn.FadeIn(etat["f"][1])], [mn.FadeIn(etat["f"][2])], vivre])
+
+    def e_glisse():
+        return o.Suite([[m.animate(rate_func=mn.smooth).set_value(float(d["arrivee"]))], 0.15])
+
+    def e_plafond():
+        k = math.isqrt(n - 1)
+        val = f"={k}" if k * k == n - 1 else rf"\approx {tex(court(math.sqrt(n - 1), lg))}"
+        c = o.carte(o.formule(rf"z\leq\sqrt{{n-1}}=\sqrt{{{n - 1}}}{val}", taille=84), fond=OR)
+        c.move_to(o.px((x0 + x1) / 2, (y0 + 60 + h_z) / 2 + 10))
+        return o.Suite([[mn.FadeIn(c, scale=1.3)], 1.0])
+
+    return [e_points, e_regle, e_glisse, e_plafond]
+
+
+def correction_valeur(o, d):
+    mn, lg = o.mn, o.lg
+    x0, y0, x1, y1 = o.zone
+    autres = sorted(d["valeurs"])
+    A = Axe(o, d["axe"], x0 + 90, x1 - 90, y1 - 130, d.get("unite", ""))
+    X, yp = A.X, A.y - 24
+    dots = _essaim(o, A, autres, yp, 9)
+    m = mn.ValueTracker(float(d["fausse"]))
+    v = m.get_value
+    voisins = [dots[i] for i, w in enumerate(autres) if abs(X(w) - X(d["juste"])) < 27]    # elle se pose sur la pile
+    haut_pile = max([(yp - (o.d["hauteur"] / 2 - p.get_center()[1] / o.u)) + 27 for p in voisins], default=0.0)
+    part = lambda: (v() - d["fausse"]) / (d["juste"] - d["fausse"])       # noqa: E731
+    mobile = mn.Dot(o.px(X(v()), yp), radius=o.lg_px(17), color=ALERTE, stroke_color=ENCRE, stroke_width=3).set_z_index(4)
+    mobile.add_updater(lambda p: p.move_to(o.px(X(v()), yp - max(0.0, part() - 0.9) * 10 * haut_pile)))
+    etiq = o.texte(fmt(d["fausse"], lg), 38, ALERTE).move_to(o.px(X(d["fausse"]), yp - 50))
+    ym, yd, h = y0 + (A.y - y0) * 0.22, y0 + (A.y - y0) * 0.52, 78
+
+    def barre(f, nom, y, couleur):
+        def dessin():
+            r = f(autres + [v()])
+            b = mn.Rectangle(width=o.lg_px(X(r) - X(0)), height=o.lg_px(h), color=ENCRE, stroke_width=TRAIT, fill_color=couleur,
+                             fill_opacity=1).move_to(o.px((X(0) + X(r)) / 2, y))
+            t = o.texte(f"{nom} : {fmt(round(r, 0), lg)}" if lg == "fr" else f"{nom}: {fmt(round(r, 0), lg)}", 42)
+            return mn.VGroup(b, t.move_to(o.px(X(r) + 30, y), aligned_edge=mn.LEFT))
+        return dessin
+
+    b_moy = barre(moyenne, mots(lg, "moyenne", "mean"), ym, BLEU)
+    b_med = barre(lambda s: quantile(s, 0.5), mots(lg, "médiane", "median"), yd, OR)
+    etat = {}
+
+    def e_points():
+        return o.Suite([[mn.Create(A.mob)], [mn.LaggedStart(*[mn.FadeIn(p, shift=mn.DOWN * 0.5) for p in dots], lag_ratio=0.12)],
+                        [mn.GrowFromCenter(mobile), mn.FadeIn(etiq)], 0.4])
+
+    def e_barres():
+        etat["f"] = [b_moy(), b_med()]
+
+        def vivre():
+            o.scene.remove(*etat["f"])
+            o.scene.add(*[mn.always_redraw(f) for f in (b_moy, b_med)])
+            return []
+        return o.Suite([[mn.GrowFromEdge(etat["f"][0], mn.LEFT)], [mn.GrowFromEdge(etat["f"][1], mn.LEFT)], vivre])
+
+    def e_corrige():
+        return o.Suite([[mn.FadeOut(etiq)], [m.animate(rate_func=mn.smooth).set_value(float(d["juste"]))],
+                        [mn.ScaleInPlace(mobile, 1.0)]])
+
+    def e_bilan():
+        av, ap = autres + [d["fausse"]], autres + [d["juste"]]
+        lignes = []
+        for f, y in ((moyenne, ym), (lambda s: quantile(s, 0.5), yd)):
+            a, b = f(av), f(ap)
+            s = rf"{tex(fmt(a, lg))}\ \rightarrow\ {tex(fmt(b, lg))}"
+            c = o.carte(o.formule(s, taille=78), fond=OR if abs(a - b) > 1e-9 else BLANC)
+            lignes.append(c.move_to(o.px(x1 - 330, y)))
+        return o.Suite([[mn.FadeIn(lignes[0], scale=1.3)], [mn.FadeIn(lignes[1], scale=1.3)], 0.6])
+
+    return [e_points, e_barres, e_corrige, e_bilan]
+
+
+def boites_groupes(o, d):
+    mn, lg = o.mn, o.lg
+    x0, y0, x1, y1 = o.zone
+    S, k = d["series"], len(d["series"])
+    droite = x1 - 400                                                     # colonne des nombres comparés
+    A = Axe(o, d["axe"], x0 + 90, droite, y1 - 130, d.get("unite", ""))
+    pas = (A.y - 20 - y0) / k
+    h = min(96, pas * 0.42)
+    ys = [y0 + pas * (i + 0.5) + 22 for i in range(k)]
+    B = [_boite(o, A, s["valeurs"], y, h) for s, y in zip(S, ys)]
+    noms = [o.texte(s["nom"], 36, BLEU).move_to(o.px(x0 + 40, y - h / 2 - 30), aligned_edge=mn.LEFT) for s, y in zip(S, ys)]
+
+    def e_boite(i):
+        b = B[i]
+        temps = [[mn.FadeIn(noms[i])], [mn.GrowFromCenter(b["rect"])], [mn.Create(b["med"])], [mn.Create(t) for t in b["mous"]]]
+        if b["atyp"]:
+            temps.append([mn.GrowFromCenter(a) for a in b["atyp"]])
+        return o.Suite(([[mn.Create(A.mob)]] if i == 0 else []) + temps + [0.4])
+
+    def losange(x, y, r=17):
+        return mn.Polygon(*[o.px(x + a * r, y + b * r) for a, b in ((0, -1), (1, 0), (0, 1), (-1, 0))], color=ENCRE, stroke_width=5,
+                          fill_color=BLANC, fill_opacity=1).set_z_index(6)
+
+    def e_moyennes():
+        ms = [moyenne(s["valeurs"]) for s in S]
+        pieces = [[mn.GrowFromCenter(losange(A.X(m), y))] for m, y in zip(ms, ys)]
+        leg = mn.VGroup(losange(0, 0), o.texte(mots(lg, "moyenne", "mean"), 34)).arrange(mn.RIGHT, buff=o.lg_px(14))
+        leg.move_to(o.px((droite + x1) / 2 + 10, A.y + 42))
+        return o.Suite([[mn.FadeIn(leg)]] + pieces + [0.5])
+
+    def e_compare():
+        temps = []
+        for b, y in zip(B, ys):
+            t1 = o.formule(rf"Me={tex(court(b['q2'], lg))}", taille=62, couleur=ALERTE)
+            t2 = o.formule(rf"{mots(lg, 'EI', 'IQR')}={tex(court(b['q3'] - b['q1'], lg))}", taille=62, couleur=BLEU)
+            g = mn.VGroup(t1, t2).arrange(mn.RIGHT, buff=o.lg_px(34))
+            if g.width > o.lg_px(x1 - droite - 90):
+                g.scale_to_fit_width(o.lg_px(x1 - droite - 90))
+            temps.append([mn.FadeIn(g.move_to(o.px((droite + x1) / 2 + 20, y)), shift=mn.RIGHT * 0.2)])
+        return o.Suite(temps + [0.6])
+
+    return [lambda i=i: e_boite(i) for i in range(k)] + ([e_moyennes] if d.get("moyennes") else []) + [e_compare]
+
+
+ANIMATIONS.update({f.__name__: f for f in (masquage, correction_valeur, boites_groupes)})
+
+from liaisons import LIAISONS  # noqa: E402  (corrélation ou causalité, moindres carrés : fichier à part)
+
+ANIMATIONS.update(LIAISONS)
+
+
+# ---------------------------------------------------------------- nuages de points et corrélation (vidéo 13)
+def correlation(points):
+    """Même calcul que catalogue.correlation (ce fichier tourne sans le moteur) ; accord vérifié par les tests."""
+    n = len(points)
+    mx, my = sum(p[0] for p in points) / n, sum(p[1] for p in points) / n
+    sxy = sum((x - mx) * (y - my) for x, y in points)
+    return sxy / math.sqrt(sum((x - mx) ** 2 for x, _ in points) * sum((y - my) ** 2 for _, y in points))
+
+
+def signe(v, lg, dec=2):
+    """Nombre avec un vrai signe moins, sans zéros inutiles ni « −0 »."""
+    s = court(abs(v), lg, dec)
+    return s if s == "0" or v > 0 else "−" + s
+
+
+class Nuage:
+    """Repère à deux axes gradués, en pixels, et points d'un nuage."""
+
+    def __init__(self, o, d, x0, y0, x1, y1):
+        self.o, self.ax, self.ay = o, d["axe_x"], d["axe_y"]
+        self.x0, self.y0, self.x1, self.y1 = x0, y0, x1, y1
+        mn = o.mn
+        R = Repere(o, x0, y0, x1, y1)
+        self.axes = R.axes()
+        self.grad = mn.VGroup()
+        for ax, vertical in ((self.ax, False), (self.ay, True)):
+            dec = 0 if float(ax["pas"]).is_integer() else 1
+            for k in range(round((ax["max"] - ax["min"]) / ax["pas"]) + 1):
+                v = ax["min"] + k * ax["pas"]
+                t = o.texte(fmt(v, o.lg, dec), 30)
+                if vertical:
+                    self.grad.add(mn.Line(o.px(x0 - 14, self.Y(v)), o.px(x0, self.Y(v)), color=ENCRE, stroke_width=4),
+                                  t.move_to(o.px(x0 - 24, self.Y(v)), aligned_edge=mn.RIGHT))
+                else:
+                    self.grad.add(mn.Line(o.px(self.X(v), y1), o.px(self.X(v), y1 + 14), color=ENCRE, stroke_width=4),
+                                  t.move_to(o.px(self.X(v), y1 + 38)))
+        self.noms = mn.VGroup(o.texte(d["nom_x"], 32, BLEU).move_to(o.px((x0 + x1) / 2, y1 + 84)),
+                              o.texte(d["nom_y"], 32, BLEU).move_to(o.px(x0 - 60, y0 - 58), aligned_edge=mn.LEFT))
+
+    def X(self, v):
+        return self.x0 + (v - self.ax["min"]) / (self.ax["max"] - self.ax["min"]) * (self.x1 - self.x0)
+
+    def Y(self, v):
+        return self.y1 - (v - self.ay["min"]) / (self.ay["max"] - self.ay["min"]) * (self.y1 - self.y0)
+
+    def p(self, x, y):
+        return self.o.px(self.X(x), self.Y(y))
+
+    def point(self, x, y, couleur=BLEU, r=15):
+        return self.o.mn.Dot(self.p(x, y), radius=self.o.lg_px(r), color=couleur, stroke_color=ENCRE,
+                             stroke_width=4).set_z_index(5)
+
+    def tracer(self):
+        mn = self.o.mn
+        return [mn.Create(self.axes), mn.FadeIn(self.grad), mn.FadeIn(self.noms)]
+
+    def moyen(self, points):
+        """Lignes en pointillés x = x̄ et y = ȳ, losange du point moyen et son nom."""
+        o, mn = self.o, self.o.mn
+        mx, my = sum(p[0] for p in points) / len(points), sum(p[1] for p in points) / len(points)
+        v = mn.DashedLine(o.px(self.X(mx), self.y1), o.px(self.X(mx), self.y0), color=ALERTE, stroke_width=6)
+        h = mn.DashedLine(o.px(self.x0, self.Y(my)), o.px(self.x1, self.Y(my)), color=ALERTE, stroke_width=6)
+        g = mn.Square(side_length=o.lg_px(28), color=ENCRE, stroke_width=5, fill_color=ALERTE, fill_opacity=1) \
+            .rotate(math.pi / 4).move_to(self.p(mx, my)).set_z_index(6)
+        return mx, my, v, h, g
+
+
+def _zone_nuage(o, part=1.0):
+    x0, y0, x1, y1 = o.zone
+    return x0 + 150, y0 + 110, x0 + (x1 - x0) * part - 60, y1 - 125
+
+
+def nuage_points(o, d):
+    mn, lg = o.mn, o.lg
+    pts = d["points"]
+    x0, y0, x1, y1 = o.zone
+    N = Nuage(o, d, *_zone_nuage(o, 0.70 if (d.get("moyen") or "sens" in d or d.get("r")) else 1.0))
+    ordre = sorted(range(len(pts)), key=lambda i: pts[i][0])
+    dots = [N.point(*p) for p in pts]
+    xd = N.x1 + 40                                                        # colonne de droite : cartes de lecture
+    larg = x1 - 24 - xd
+    cartes = []
+
+    def poser(mob, fond):
+        """Carte dans la colonne de droite, sous les précédentes."""
+        if mob.width > o.lg_px(larg - 40):
+            mob.scale_to_fit_width(o.lg_px(larg - 40))
+        c = o.carte(mob, fond=fond, marge=20)
+        haut = (cartes[-1].get_bottom()[1] - o.lg_px(34)) if cartes else o.px(0, y0 + 60)[1]
+        c.move_to(o.px(xd + larg / 2, 0)).shift(mn.UP * (haut - c.get_top()[1]))
+        cartes.append(c)
+        return c
+
+    def e_axes():
+        return N.tracer()
+
+    def e_points():
+        temps = []
+        if "repere" in d:
+            i = d["repere"]
+            ordre.remove(i)
+            x, y = pts[i]
+            gx = mn.DashedLine(o.px(N.X(x), N.y1), N.p(x, y), color=GRIS, stroke_width=6)
+            gy = mn.DashedLine(o.px(N.x0, N.Y(y)), N.p(x, y), color=GRIS, stroke_width=6)
+            nom = o.carte(o.texte(f"({signe(x, lg)} ; {signe(y, lg)})" if lg == "fr" else f"({signe(x, lg)}, {signe(y, lg)})", 34),
+                          fond=BLANC, marge=10, bord=4).move_to(N.p(x, y) + mn.RIGHT * o.lg_px(110) + mn.DOWN * o.lg_px(48))
+            nom.set_z_index(7)
+            temps += [[mn.Create(gx)], [mn.Create(gy)], [mn.GrowFromCenter(dots[i]), mn.FadeIn(nom)], 1.0,
+                      [mn.FadeOut(gx), mn.FadeOut(gy), mn.FadeOut(nom)]]
+        return o.Suite(temps + [[mn.LaggedStart(*[mn.GrowFromCenter(dots[i]) for i in ordre], lag_ratio=0.25)],
+                                [mn.Wait()]])
+
+    def e_moyen():
+        mx, my, v, h, g = N.moyen(pts)
+        G = o.formule(r"G", taille=70, couleur=ALERTE).move_to(N.p(mx, my) + mn.RIGHT * o.lg_px(36) + mn.DOWN * o.lg_px(42)).set_z_index(6)
+        sep = r"\,;\," if lg == "fr" else r",\,"
+        carte = poser(mn.VGroup(o.formule(rf"\bar{{x}}={tex(court(mx, lg))}", taille=72), o.formule(rf"\bar{{y}}={tex(court(my, lg))}", taille=72),
+                                o.formule(rf"G({tex(court(mx, lg))}{sep}{tex(court(my, lg))})", taille=80, couleur=ALERTE))
+                      .arrange(mn.DOWN, buff=o.lg_px(22)), BLANC)
+        return o.Suite([[mn.Create(v), mn.FadeIn(carte[0]), mn.FadeIn(carte[1][0])], [mn.Create(h), mn.FadeIn(carte[1][1])],
+                        [mn.GrowFromCenter(g), mn.FadeIn(G), mn.FadeIn(carte[1][2])], 0.5])
+
+    def e_sens():
+        if d["sens"]["forme"] == "courbe":
+            c = mn.VMobject(color=OR, stroke_width=12).set_points_smoothly([N.p(*pts[i]) for i in sorted(range(len(pts)), key=lambda i: pts[i][0])])
+        else:                                                             # ellipse dans l'axe principal du nuage, en pixels
+            P = [(N.X(x), N.Y(y)) for x, y in pts]
+            mx, my = sum(p[0] for p in P) / len(P), sum(p[1] for p in P) / len(P)
+            a = sum((p[0] - mx) ** 2 for p in P)
+            b = sum((p[1] - my) ** 2 for p in P)
+            ab = sum((p[0] - mx) * (p[1] - my) for p in P)
+            t = 0.5 * math.atan2(2 * ab, a - b)
+            u = [(p[0] - mx) * math.cos(t) + (p[1] - my) * math.sin(t) for p in P]
+            w = [-(p[0] - mx) * math.sin(t) + (p[1] - my) * math.cos(t) for p in P]
+            U, W = max(map(abs, u)) + 46, max(map(abs, w)) + 30
+            k = max(math.hypot(i / U, j / W) for i, j in zip(u, w))       # tous les points à l'intérieur
+            U, W = U * max(1, k * 1.04), W * max(1, k * 1.04)
+            c = mn.Ellipse(width=o.lg_px(2 * U), height=o.lg_px(2 * W), color=OR, stroke_width=12).rotate(-t).move_to(o.px(mx, my))
+        lignes = d["sens"]["texte"].split("\n")
+        carte = poser(mn.VGroup(*[o.texte(s, 38) for s in lignes]).arrange(mn.DOWN, buff=o.lg_px(14)), OR)
+        return o.Suite([[mn.Create(c.set_z_index(3))], [mn.FadeIn(carte, scale=1.2)], 0.5])
+
+    def e_r():
+        r = correlation(pts)
+        egal = "=" if abs(r - round(r, 2)) < 1e-9 else r"\approx "
+        nb = tex(court(abs(round(r, 2)), lg))
+        carte = poser(o.formule(rf"r{egal}{'-' if round(r, 2) < 0 else ''}{nb}", taille=92, couleur=ALERTE), BLANC)
+        return o.Suite([[mn.FadeIn(carte, scale=1.3)], 1.0])
+
+    return [e_axes, e_points] + ([e_moyen] if d.get("moyen") else []) + ([e_sens] if "sens" in d else []) + ([e_r] if d.get("r") else [])
+
+
+def covariance_rectangles(o, d):
+    mn, lg = o.mn, o.lg
+    pts = sorted(d["points"])
+    x0, y0, x1, y1 = o.zone
+    N = Nuage(o, d, *_zone_nuage(o, 0.62))
+    n = len(pts)
+    dots = [N.point(*p) for p in pts]
+    mx, my, v, h, g = N.moyen(pts)
+    G = o.formule("G", taille=66, couleur=ALERTE).move_to(N.p(mx, my) + mn.RIGHT * o.lg_px(34) + mn.DOWN * o.lg_px(40)).set_z_index(6)
+    P = [(x - mx) * (y - my) for x, y in pts]
+    rects = []
+    for (x, y), a in zip(pts, P):
+        w, ht = abs(N.X(x) - N.X(mx)), abs(N.Y(y) - N.Y(my))
+        c = BLEU if a > 0 else ALERTE
+        if a == 0:                                                        # rectangle plat : un simple trait
+            rects.append(mn.Line(N.p(x, y), N.p(mx, my), color=GRIS, stroke_width=14).set_z_index(3))
+            continue
+        q = mn.Rectangle(width=o.lg_px(w), height=o.lg_px(ht), color=c, stroke_width=7, fill_color=CLAIR[c], fill_opacity=1)
+        rects.append(q.move_to((N.p(x, y) + N.p(mx, my)) / 2).set_z_index(1 - w * ht / 1e7))   # petits rectangles devant
+    quart = [((N.x0 + N.X(mx)) / 2, (N.Y(my) + N.y1) / 2, 1), ((N.X(mx) + N.x1) / 2, (N.y0 + N.Y(my)) / 2, 1),
+             ((N.x0 + N.X(mx)) / 2, (N.y0 + N.Y(my)) / 2, -1), ((N.X(mx) + N.x1) / 2, (N.Y(my) + N.y1) / 2, -1)]
+    signes = [o.formule("+" if s > 0 else "-", taille=190, couleur=BLEU if s > 0 else ALERTE).move_to(o.px(a, b)) for a, b, s in quart]
+    xc = (N.x1 + 30 + x1) / 2
+    titre = o.formule(r"(x_i-\bar{x})(y_i-\bar{y})", taille=84).move_to(o.px(xc, y0 + 70))
+    pas = min(80, (y1 - y0 - 420) / n)
+    par = lambda z: tex(court(z, lg)) if z >= 0 else rf"(-{tex(court(-z, lg))})"   # noqa: E731
+    lignes = []
+    for i, ((x, y), a) in enumerate(zip(pts, P)):
+        c = GRIS if a == 0 else BLEU if a > 0 else ALERTE
+        lignes.append(o.formule(rf"{par(x - mx)}\times {par(y - my)}={'-' if a < 0 else ''}{tex(court(abs(a), lg))}", taille=74, couleur=ENCRE if a == 0 else c)
+                      .move_to(o.px(xc, y0 + 160 + pas * i)))
+    S = sum(P)
+    neg = lambda z: ("-" if z < 0 else "") + tex(court(abs(z), lg))       # noqa: E731
+    yt = y0 + 160 + pas * n + 10
+    trait = mn.Line(o.px(xc - 210, yt - 34), o.px(xc + 210, yt - 34), color=ENCRE, stroke_width=5)
+    somme_ = o.formule(rf"\mathrm{{{mots(lg, 'somme', 'sum')}}}={neg(S)}", taille=74).move_to(o.px(xc, yt + 18))
+    final = o.carte(o.formule(rf"\mathrm{{cov}}(x,y)=\dfrac{{{neg(S)}}}{{{n}}}={neg(S / n)}", taille=72), fond=OR, marge=16)
+    final.move_to(o.px(xc, min(yt + 140, y1 - 80)))
+
+    def e_points():
+        return o.Suite([N.tracer(), [mn.LaggedStart(*[mn.GrowFromCenter(q) for q in dots], lag_ratio=0.25)],
+                        [mn.Create(v), mn.Create(h)], [mn.GrowFromCenter(g), mn.FadeIn(G)]])
+
+    def e_quartiers():
+        return o.Suite([[mn.FadeIn(signes[0], scale=1.5), mn.FadeIn(signes[1], scale=1.5)], 0.6,
+                        [mn.FadeIn(signes[2], scale=1.5), mn.FadeIn(signes[3], scale=1.5)], 0.6])
+
+    def e_rectangles():
+        temps = [[mn.FadeOut(mn.VGroup(*signes)), mn.FadeOut(G), mn.FadeIn(titre)]]
+        for q, lig, pt in zip(rects, lignes, dots):
+            temps.append([mn.GrowFromPoint(q, pt.get_center()), mn.Write(lig)])
+        return o.Suite(temps + [0.4])
+
+    def e_somme():
+        return o.Suite([[mn.Create(trait), mn.FadeIn(somme_)], 0.4, [mn.FadeIn(final, scale=1.25)], 0.6])
+
+    return [e_points, e_quartiers, e_rectangles, e_somme]
+
+
+def _paire_orthogonale(n=26, graine=13):
+    """Deux listes centrées, réduites et non corrélées : r·x + √(1 − r²)·e a exactement la corrélation r avec x."""
+    import random
+    al = random.Random(graine)
+    x = [-1.75 + 3.5 * i / (n - 1) + al.uniform(-0.12, 0.12) for i in range(n)]
+    e = [max(-1.9, min(1.9, al.gauss(0, 1))) for _ in range(n)]
+    red = lambda u: [(a - sum(u) / n) / math.sqrt(sum((b - sum(u) / n) ** 2 for b in u) / n) for a in u]   # noqa: E731
+    x, e = red(x), red(e)
+    c = sum(a * b for a, b in zip(x, e)) / n
+    return x, red([b - c * a for a, b in zip(x, e)])
+
+
+def correlation_curseur(o, d):
+    mn, lg = o.mn, o.lg
+    x0, y0, x1, y1 = o.zone
+    vals = d["valeurs"]
+    X, Eps = _paire_orthogonale()
+    cote = min(y1 - y0 - 190, (x1 - x0) * 0.52)
+    larg_n = min(1.5 * cote, (x1 - x0) * 0.56)                            # cadre plus large que haut
+    cx, cy = x0 + 100 + larg_n / 2, y0 + 40 + cote / 2
+    r = mn.ValueTracker(float(vals[0]))
+    ech, echx = cote / 2 / 2.45, larg_n / 2 / 2.0
+    cadre = mn.VGroup(mn.Line(o.px(cx - larg_n / 2, cy + cote / 2), o.px(cx + larg_n / 2, cy + cote / 2), color=ENCRE, stroke_width=TRAIT),
+                      mn.Line(o.px(cx - larg_n / 2, cy + cote / 2), o.px(cx - larg_n / 2, cy - cote / 2), color=ENCRE, stroke_width=TRAIT),
+                      o.formule("x", taille=66).move_to(o.px(cx + larg_n / 2 + 30, cy + cote / 2)),
+                      o.formule("y", taille=66).move_to(o.px(cx - larg_n / 2 - 34, cy - cote / 2 + 16)))
+
+    def place(i):
+        v = r.get_value()
+        y = v * X[i] + math.sqrt(max(0.0, 1 - v * v)) * Eps[i]
+        return o.px(cx + X[i] * echx, cy - y * ech)
+
+    dots = [mn.Dot(place(i), radius=o.lg_px(13), color=BLEU, stroke_color=ENCRE, stroke_width=3) for i in range(len(X))]
+    # curseur de −1 à 1 sous le nuage
+    gx0, gx1, gy = x0 + 130, x1 - 130, y1 - 72
+    C = lambda v: gx0 + (v + 1) / 2 * (gx1 - gx0)                         # noqa: E731
+    regle = mn.VGroup(mn.Line(o.px(gx0, gy), o.px(gx1, gy), color=ENCRE, stroke_width=TRAIT))
+    for v in (-1, -0.5, 0, 0.5, 1):
+        regle.add(mn.Line(o.px(C(v), gy - 12), o.px(C(v), gy + 12), color=ENCRE, stroke_width=5),
+                  o.texte(signe(v, lg), 32).move_to(o.px(C(v), gy + 42)))
+    bouton = mn.always_redraw(lambda: mn.Dot(o.px(C(r.get_value()), gy), radius=o.lg_px(22), color=OR, stroke_color=ENCRE, stroke_width=5).set_z_index(5))
+    xd = (cx + larg_n / 2 + 60 + x1) / 2
+    larg = x1 - (cx + larg_n / 2 + 90)
+
+    def nombre():
+        v = r.get_value()
+        s = f"{abs(v):.2f}".replace(".", "," if lg == "fr" else ".")
+        return o.texte(("r = −" if v < -0.004 else "r = ") + s, 88, ALERTE).move_to(o.px(xd, y0 + 130))
+
+    val = mn.always_redraw(nombre)
+    cartes = []
+    for t in d["textes"]:
+        m = mn.VGroup(*[o.texte(s, 42) for s in t.split("\n")]).arrange(mn.DOWN, buff=o.lg_px(14))
+        if m.width > o.lg_px(larg - 60):
+            m.scale_to_fit_width(o.lg_px(larg - 60))
+        cartes.append(o.carte(m, fond=BLANC, marge=24).move_to(o.px(xd, y0 + 330)))
+
+    def e_depart():
+        return o.Suite([[mn.Create(cadre), mn.Create(regle)], [mn.LaggedStart(*[mn.GrowFromCenter(q) for q in dots], lag_ratio=0.05)],
+                        [mn.FadeIn(bouton), mn.FadeIn(val)], [mn.FadeIn(cartes[0], scale=1.2)], 0.4])
+
+    def e_vers(k):
+        if k == 1:
+            for i, q in enumerate(dots):
+                q.add_updater(lambda m, i=i: m.move_to(place(i)))
+        return o.Suite([[mn.FadeOut(cartes[k - 1])], [r.animate(rate_func=mn.smooth).set_value(float(vals[k]))], 0.2] +
+                       [[mn.FadeIn(cartes[k], scale=1.2)], 0.4])
+
+    return [e_depart] + [lambda k=k: e_vers(k) for k in range(1, len(vals))]
+
+
+def point_isole(o, d):
+    mn, lg = o.mn, o.lg
+    x0, y0, x1, y1 = o.zone
+    pts, (vx, vy) = d["points"], d["vers"]
+    N = Nuage(o, d, *_zone_nuage(o, 0.72))
+    dots = [N.point(*p) for p in pts]
+    ax, ay = pts[-1]
+    t = mn.ValueTracker(0.0)
+    pos = lambda: (ax + (vx - ax) * t.get_value(), ay + (vy - ay) * t.get_value())   # noqa: E731
+    xd = (N.x1 + 40 + x1) / 2
+    cadre = mn.RoundedRectangle(corner_radius=o.lg_px(16), width=o.lg_px(x1 - N.x1 - 70), height=o.lg_px(140), color=ENCRE, stroke_width=6,
+                                fill_color=BLANC, fill_opacity=1).move_to(o.px(xd, y0 + 160))
+
+    def nombre():
+        r = correlation(pts[:-1] + [pos()])
+        s = f"{abs(r):.2f}".replace(".", "," if lg == "fr" else ".")
+        return o.texte(("r = −" if r < -0.004 else "r = ") + s, 70, ALERTE).move_to(cadre)
+
+    val = mn.always_redraw(nombre)
+
+    def e_points():
+        return o.Suite([N.tracer(), [mn.LaggedStart(*[mn.GrowFromCenter(q) for q in dots], lag_ratio=0.25)]])
+
+    def e_r():
+        return o.Suite([[mn.FadeIn(cadre), mn.FadeIn(val)], 1.0])
+
+    def e_glisse():
+        dots[-1].add_updater(lambda m: m.move_to(N.p(*pos())))
+        return o.Suite([[dots[-1].animate.set_fill(ALERTE)], [t.animate(rate_func=mn.smooth).set_value(1.0)], 0.6])
+
+    return [e_points, e_r, e_glisse]
+
+
+ANIMATIONS.update({f.__name__: f for f in (nuage_points, covariance_rectangles, correlation_curseur, point_isole)})
+
+from exploration import EXPLORATION  # noqa: E402  (nettoyer un tableau, comparer deux groupes à x égal : fichier à part)
+
+ANIMATIONS.update(EXPLORATION)
+
+
+# ---------------------------------------------------------------- variance, écart-type, score z
+def moyenne_ecart(vals):
+    """Moyenne et écart-type d'une série complète (division par n), comme catalogue.moyenne_ecart."""
+    m = sum(vals) / len(vals)
+    return m, math.sqrt(sum((v - m) ** 2 for v in vals) / len(vals))
+
+
+def egal(v, dec=2):
+    """« = » si la valeur affichée est exacte, « ≈ » sinon."""
+    return "=" if abs(v - round(v, dec)) < 1e-9 else r"\approx "
+
+
+def signe_plus(v, lg):
+    return ("+" if v > 0 else "") + tex(court(v, lg))
+
+
+def carres_ecarts(o, d):
+    mn, lg = o.mn, o.lg
+    x0, y0, x1, y1 = o.zone
+    vals = d["valeurs"]
+    n = len(vals)
+    m, s = moyenne_ecart(vals)
+    ec = [v - m for v in vals]
+    haut, bas = max(0, max(ec)), max(0, -min(ec))
+    xg = x0 + 60
+    large = (x1 - x0) * 0.62
+    jeu = 58                                                              # espace entre deux carrés
+    u = min((y1 - y0 - 230) / (haut + bas), (large - n * jeu) / max(1e-9, sum(abs(e) for e in ec)))
+    ym = y0 + 110 + haut * u
+    xs, x = [], xg + 70
+    for e in ec:
+        xs.append(x)
+        x += abs(e) * u + jeu
+    xd = x + 10
+    ligne = mn.Line(o.px(xg - 20, ym), o.px(xd, ym), color=ENCRE, stroke_width=TRAIT)
+    lm = o.formule(rf"\bar{{x}}={tex(court(m, lg))}", taille=60).move_to(o.px(xd + 14, ym), aligned_edge=mn.LEFT)
+    Y = lambda e: ym - e * u                                              # noqa: E731
+    dots = [mn.Dot(o.px(a, Y(e)), radius=o.lg_px(14), color=BLEU, stroke_color=ENCRE, stroke_width=3).set_z_index(4) for a, e in zip(xs, ec)]
+    noms = [o.texte(court(v, lg), 34).move_to(o.px(a, Y(e) - 38 if e >= 0 else Y(e) + 38)) for v, a, e in zip(vals, xs, ec)]
+    traits = [mn.Line(o.px(a, ym), o.px(a, Y(e)), color=ALERTE, stroke_width=10).set_z_index(3) for a, e in zip(xs, ec)]
+    let = [o.formule(signe_plus(e, lg), taille=56, couleur=ALERTE).move_to(o.px(a - 12, (ym + Y(e)) / 2 if e else ym + 34), aligned_edge=mn.RIGHT)
+           for a, e in zip(xs, ec)]
+    carres, aires = [], []
+    for a, e in zip(xs, ec):
+        c = abs(e) * u
+        r = mn.Rectangle(width=o.lg_px(max(c, 1)), height=o.lg_px(max(c, 1)), color=ENCRE, stroke_width=5, fill_color=CLAIR[OR],
+                         fill_opacity=1).move_to(o.px(a + c / 2, (ym + Y(e)) / 2))
+        carres.append(r)
+        t = o.formule(tex(court(e * e, lg)), taille=min(84, max(50, c * 0.5)))
+        aires.append(t.move_to(r) if e else t.move_to(o.px(a + 26, ym + 34)))
+    cx = (xd + 150 + x1) / 2
+    w = x1 - xd - 190
+    somme = "+".join(tex(court(e * e, lg)) for e in ec)
+    tot = sum(e * e for e in ec)
+    l1 = o.formule(rf"\dfrac{{{somme}}}{{{n}}}=\dfrac{{{tex(court(tot, lg))}}}{{{n}}}", taille=80)
+    if l1.width > o.lg_px(w):
+        l1.scale_to_fit_width(o.lg_px(w))
+    l1.move_to(o.px(cx, y0 + 110))
+    l2 = o.carte(o.formule(rf"\sigma^2{egal(s * s)}{tex(court(s * s, lg))}", taille=84), fond=BLANC, marge=16).move_to(o.px(cx, y0 + 250))
+    c = s * u
+    moyen = mn.Rectangle(width=o.lg_px(c), height=o.lg_px(c), color=ENCRE, stroke_width=TRAIT, fill_color=OR, fill_opacity=1)
+    moyen.move_to(o.px(cx, y0 + 345 + c / 2))
+    legende = o.texte(mots(lg, "carré\nmoyen", "mean\nsquare"), 32, GRIS)
+    if c >= 130:                                                          # dans le carré s'il est assez grand
+        legende.set_color(ENCRE).move_to(moyen).set_z_index(6)
+    else:
+        legende.next_to(moyen, mn.LEFT, buff=o.lg_px(14))
+    cote = mn.Line(moyen.get_corner(mn.DL), moyen.get_corner(mn.DR), color=ALERTE, stroke_width=16).set_z_index(5)
+    unite = d.get("unite", "")
+    fin = rf"\sigma=\sqrt{{{tex(court(s * s, lg))}}}{egal(s)}{tex(court(s, lg))}" + (rf"\ \mathrm{{{unite}}}" if unite else "")
+    l3 = o.carte(o.formule(fin, taille=88), fond=OR, marge=18).move_to(o.px(cx, y0 + 345 + c + 100))
+
+    def e_points():
+        return o.Suite([[mn.Create(ligne), mn.FadeIn(lm)], [mn.LaggedStart(*[mn.FadeIn(mn.VGroup(p, t), shift=mn.DOWN * 0.3) for p, t in zip(dots, noms)], lag_ratio=0.2)], 0.5])
+
+    def e_ecarts():
+        return o.Suite([[mn.LaggedStart(*[mn.Create(t) for t in traits], lag_ratio=0.25)],
+                        [mn.LaggedStart(*[mn.FadeIn(t) for t in let], lag_ratio=0.25)], 0.4])
+
+    def e_carres():
+        return o.Suite([[mn.LaggedStart(*[mn.GrowFromPoint(r, t.get_center()) for r, t in zip(carres, traits)], lag_ratio=0.25)],
+                        [mn.LaggedStart(*[mn.FadeIn(t, scale=1.3) for t in aires], lag_ratio=0.25)], 0.4])
+
+    def e_moyenne():
+        return o.Suite([[mn.Write(l1)], [mn.TransformFromCopy(mn.VGroup(*carres), moyen), mn.FadeIn(legende)], [mn.FadeIn(l2, scale=1.2)], 0.4])
+
+    def e_racine():
+        return o.Suite([[mn.Create(cote)], [mn.FadeIn(l3, scale=1.3)], 0.6])
+
+    return [e_points, e_ecarts, e_carres, e_moyenne, e_racine]
+
+
+def _bande(o, A, m, s, y, h):
+    """Bande [moyenne − écart-type ; moyenne + écart-type] et trait de la moyenne, à la hauteur y (bas de la bande)."""
+    mn = o.mn
+    r = mn.Rectangle(width=o.lg_px(A.X(m + s) - A.X(m - s)), height=o.lg_px(h), stroke_width=0, fill_color=CLAIR[OR], fill_opacity=1)
+    r.move_to(o.px(A.X(m), y - h / 2)).set_z_index(-1)
+    return r, mn.Line(o.px(A.X(m), y), o.px(A.X(m), y - h), color=ALERTE, stroke_width=8)
+
+
+def bandes_ecart_type(o, d):
+    mn, lg = o.mn, o.lg
+    x0, y0, x1, y1 = o.zone
+    S = d["series"]
+    A = Axe(o, d["axe"], x0 + 90, x1 - 90, y1 - 120, d.get("unite", ""))
+    h = 110
+    pas = (A.y - y0) / len(S)
+    ys = [y0 + pas * i + pas * 0.62 for i in range(len(S))]
+    noms, pts, sols, bandes, fleches, calc = [], [], [], [], [], []
+    for ser, y in zip(S, ys):
+        m, s = moyenne_ecart(ser["valeurs"])
+        noms.append(o.texte(ser["nom"], 38, BLEU).move_to(o.px(x0 + 50, y - h - 26), aligned_edge=mn.LEFT))
+        sols.append(mn.Line(o.px(A.x0, y), o.px(A.x1, y), color=GRIS, stroke_width=4))
+        pts.append(A.points(ser["valeurs"], y - 18, 14))
+        r, t = _bande(o, A, m, s, y, h)
+        bandes.append((r, t))
+        fleches.append(mn.VGroup(_crochet(o, A.X(m - s), A.X(m), y + 26, BLEU, 11), _crochet(o, A.X(m), A.X(m + s), y + 26, BLEU, 11)))
+        f = o.formule(rf"\bar{{x}}={tex(court(m, lg))}\quad\sigma{egal(s)}{tex(court(s, lg))}", taille=68)
+        calc.append(f.move_to(o.px(A.X(m), y + 70)))
+
+    def e_points():
+        temps = [[mn.Create(A.mob)]]
+        for i in range(len(S)):
+            temps += [[mn.FadeIn(noms[i]), mn.Create(sols[i])], [mn.LaggedStart(*[mn.FadeIn(p, shift=mn.DOWN * 0.4) for p in pts[i]], lag_ratio=0.15)]]
+        return o.Suite(temps + [0.3])
+
+    def e_bande(i):
+        return o.Suite([[mn.Create(bandes[i][1])], [mn.GrowFromCenter(bandes[i][0]), mn.Create(fleches[i])], [mn.FadeIn(calc[i])], 0.5])
+
+    return [e_points] + [lambda i=i: e_bande(i) for i in range(len(S))]
+
+
+def changement_unite(o, d):
+    mn, lg = o.mn, o.lg
+    x0, y0, x1, y1 = o.zone
+    v, b, a = d["valeurs"], d["plus"], d["fois"]
+    A = Axe(o, d["axe"], x0 + 250, x1 - 400, y1 - 120, d.get("unite", ""))
+    h = 96
+    pas = (A.y - y0) / 3
+    ys = [y0 + pas * (i + 0.80) for i in range(3)]
+    series = [v, [x + b for x in v], [a * x for x in v]]
+    noms = ["x", rf"x+{tex(court(b, lg))}", rf"{tex(court(a, lg))}\,x"]
+    R = []
+    for vals, nom, y in zip(series, noms, ys):
+        m, s = moyenne_ecart(vals)
+        r, t = _bande(o, A, m, s, y, h)
+        R.append(dict(nom=o.formule(nom, taille=80).move_to(o.px(x0 + 125, y - h / 2)),
+                      sol=mn.Line(o.px(A.x0, y), o.px(A.x1, y), color=GRIS, stroke_width=4), pts=A.points(vals, y - 18, 13),
+                      bande=r, trait=t,
+                      calc=mn.VGroup(o.formule(rf"\bar{{x}}={tex(court(m, lg))}".replace("x", "x" if y == ys[0] else "y"), taille=62),
+                                     o.formule(rf"\sigma{egal(s)}{tex(court(s, lg))}", taille=72, couleur=ALERTE)).arrange(mn.DOWN, buff=o.lg_px(14))
+                      .move_to(o.px(x1 - 190, y - h / 2))))
+
+    def e_base():
+        r = R[0]
+        return o.Suite([[mn.Create(A.mob), mn.FadeIn(r["nom"]), mn.Create(r["sol"])], [mn.LaggedStart(*[mn.FadeIn(p, shift=mn.DOWN * 0.4) for p in r["pts"]], lag_ratio=0.15)],
+                        [mn.GrowFromCenter(r["bande"]), mn.Create(r["trait"])], [mn.FadeIn(r["calc"])], 0.4])
+
+    def e_copie(i):
+        r, q = R[i], R[0]
+        return o.Suite([[mn.FadeIn(r["nom"]), mn.Create(r["sol"])], [mn.TransformFromCopy(p, z) for p, z in zip(q["pts"], r["pts"])],
+                        [mn.TransformFromCopy(q["bande"], r["bande"]), mn.Create(r["trait"])], [mn.FadeIn(r["calc"], scale=1.2)], 0.4])
+
+    return [e_base, lambda: e_copie(1), lambda: e_copie(2)]
+
+
+def echantillons_n1(o, d):
+    mn, lg = o.mn, o.lg
+    x0, y0, x1, y1 = o.zone
+    pop = d["population"]
+    k = len(pop)
+    m, s = moyenne_ecart(pop)
+    var = s * s
+    tirages = [(a, b) for a in pop for b in pop]
+    dev = [((a - b) ** 2) / 2 for a, b in tirages]                        # somme des carrés des écarts, deux valeurs
+    lt = (x1 - x0) * 0.56
+    cw, ch = (lt - 60) / k, (y1 - y0 - 190) / k
+    pcartes = mn.VGroup(*[o.carte(o.formule(tex(court(v, lg)), taille=70), fond=CLAIR[BLEU], marge=16, bord=5) for v in pop]).arrange(mn.RIGHT, buff=o.lg_px(24))
+    titre = o.texte(mots(lg, "population :", "population:"), 36, BLEU)
+    ptxt = o.formule(rf"\sigma^2={tex(court(var, lg))}", taille=80)
+    tete = mn.VGroup(titre, pcartes, ptxt).arrange(mn.RIGHT, buff=o.lg_px(34)).move_to(o.px(x0 + 50, y0 + 80), aligned_edge=mn.LEFT)
+    cases, val_n, val_n1 = [], [], []
+    for i, ((a, b), q) in enumerate(zip(tirages, dev)):
+        cx, cy = x0 + 40 + cw * (i % k + 0.5), y0 + 165 + ch * (i // k + 0.5)
+        r = mn.RoundedRectangle(corner_radius=o.lg_px(12), width=o.lg_px(cw - 18), height=o.lg_px(ch - 16), color=ENCRE, stroke_width=5,
+                                fill_color=BLANC, fill_opacity=1).move_to(o.px(cx, cy))
+        cases.append(mn.VGroup(r, o.formule(rf"{tex(court(a, lg))}\ ;\ {tex(court(b, lg))}", taille=62).move_to(o.px(cx, cy - ch * 0.20))))
+        val_n.append(o.formule(tex(court(q / 2, lg)), taille=72, couleur=BLEU).move_to(o.px(cx, cy + ch * 0.17)))
+        val_n1.append(o.formule(tex(court(q, lg)), taille=72, couleur=ALERTE).move_to(o.px(cx, cy + ch * 0.17)))
+    cxd = (x0 + lt + 40 + x1) / 2
+    N = len(tirages)
+
+    def bloc(div, moy, couleur, juste, y):
+        t = o.formule(rf"\text{{{mots(lg, 'diviser par', 'divide by')}}}\ {div}", taille=66, couleur=couleur)
+        f = o.formule(rf"\text{{{mots(lg, 'moyenne', 'mean')}}}=\dfrac{{{tex(court(moy * N, lg))}}}{{{N}}}={tex(court(moy, lg))}", taille=70)
+        v = o.carte(o.texte(mots(lg, "trop petit !", "too small!") if not juste else mots(lg, "juste !", "correct!"), 40), fond=OR if juste else CLAIR[ALERTE], marge=14)
+        return mn.VGroup(t, f, v).arrange(mn.DOWN, buff=o.lg_px(22)).move_to(o.px(cxd, y))
+
+    b1 = bloc("n=2", sum(dev) / 2 / N, BLEU, False, y0 + (y1 - y0) * 0.28)
+    b2 = bloc("n-1=1", sum(dev) / N, ALERTE, True, y0 + (y1 - y0) * 0.74)
+
+    def e_pop():
+        return o.Suite([[mn.FadeIn(titre)], [mn.LaggedStart(*[mn.GrowFromCenter(c) for c in pcartes], lag_ratio=0.3)], [mn.Write(ptxt)], 0.4])
+
+    def e_tirages():
+        return o.Suite([[mn.LaggedStart(*[mn.FadeIn(c, scale=0.8) for c in cases], lag_ratio=0.2)], 0.3])
+
+    def e_n():
+        return o.Suite([[mn.LaggedStart(*[mn.FadeIn(t) for t in val_n], lag_ratio=0.2)], [mn.FadeIn(b1[0])], [mn.Write(b1[1])], [mn.FadeIn(b1[2], scale=1.3)], 0.4])
+
+    def e_n1():
+        return o.Suite([[mn.LaggedStart(*[mn.ReplacementTransform(p, q) for p, q in zip(val_n, val_n1)], lag_ratio=0.2)], [mn.FadeIn(b2[0])], [mn.Write(b2[1])],
+                        [mn.FadeIn(b2[2], scale=1.3)], 0.6])
+
+    return [e_pop, e_tirages, e_n, e_n1]
+
+
+def score_z(o, d):
+    mn, lg = o.mn, o.lg
+    x0, y0, x1, y1 = o.zone
+    S = d["series"]
+    X0, X1 = x0 + 110, x1 - 640
+    X = lambda z: X0 + (z + 3) / 6 * (X1 - X0)                            # noqa: E731
+    pas = (y1 - y0) / len(S)
+    B = []
+    for i, ser in enumerate(S):
+        m, s, v = ser["moyenne"], ser["ecart"], ser["valeur"]
+        z = (v - m) / s
+        y = y0 + pas * (i + 0.66)
+        axe = mn.VGroup(mn.Line(o.px(X0 - 30, y), o.px(X1 + 30, y), color=ENCRE, stroke_width=TRAIT),
+                        *[mn.Line(o.px(X(k), y - 10), o.px(X(k), y + 14), color=ENCRE, stroke_width=5) for k in range(-3, 4)])
+        reels = [o.texte(court(m + k * s, lg), 32).move_to(o.px(X(k), y + 46)) for k in range(-3, 4)]
+        zs = [o.formule(str(k), taille=62, couleur=BLEU).move_to(o.px(X(k), y + 48)) for k in range(-3, 4)]
+        nom = o.texte(ser["nom"], 38, BLEU).move_to(o.px(x0 + 50, y - pas * 0.50), aligned_edge=mn.LEFT)
+        centre = mn.Line(o.px(X(0), y), o.px(X(0), y - 62), color=GRIS, stroke_width=6)
+        cm = o.formule(rf"\bar{{x}}", taille=60, couleur=GRIS).move_to(o.px(X(0), y - 88))
+        pt = mn.Dot(o.px(X(z), y), radius=o.lg_px(17), color=ALERTE, stroke_color=ENCRE, stroke_width=4).set_z_index(5)
+        et = o.carte(o.texte(ser["etiquette"], 34), fond=BLANC, marge=10, bord=4).move_to(o.px(X(z), y - 66))
+        bras = mn.Line(o.px(X(0), y), o.px(X(z), y), color=ALERTE, stroke_width=14).set_z_index(3)
+        gauche = tex(court(v, lg)), tex(court(m, lg)), tex(court(s, lg))
+        f = o.formule(rf"z=\dfrac{{{gauche[0]}-{gauche[1]}}}{{{gauche[2]}}}{egal(z)}{tex(court(z, lg))}", taille=84)
+        f = o.carte(f, fond=OR if d.get("gagnant") == i else BLANC, marge=20).move_to(o.px((X1 + 40 + x1) / 2, y - 20))
+        if f.width > o.lg_px(x1 - X1 - 70):
+            f.scale_to_fit_width(o.lg_px(x1 - X1 - 70))
+        B.append(dict(axe=axe, reels=reels, zs=zs, nom=nom, centre=centre, cm=cm, pt=pt, et=et, bras=bras, f=f))
+
+    def e_axe(i):
+        b = B[i]
+        return o.Suite([[mn.FadeIn(b["nom"]), mn.Create(b["axe"])], [mn.LaggedStart(*[mn.FadeIn(t) for t in b["reels"]], lag_ratio=0.1)],
+                        [mn.Create(b["centre"]), mn.FadeIn(b["cm"])], [mn.GrowFromCenter(b["pt"]), mn.FadeIn(b["et"], shift=mn.DOWN * 0.3)], 0.3])
+
+    def e_z(i):
+        b = B[i]
+        return o.Suite([[mn.ReplacementTransform(p, q) for p, q in zip(b["reels"], b["zs"])], [mn.Create(b["bras"])], [mn.FadeIn(b["f"], scale=1.2)], 0.5])
+
+    return [lambda i=i: e_axe(i) for i in range(len(S))] + [lambda i=i: e_z(i) for i in range(len(S))]
+
+
+ANIMATIONS.update({f.__name__: f for f in (carres_ecarts, bandes_ecart_type, changement_unite, echantillons_n1,
+                                           score_z)})
 
 
 # ---------------------------------------------------------------- tableaux croisés et paradoxe de Simpson

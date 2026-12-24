@@ -5,7 +5,7 @@ Ce dépôt porte désormais la marque ACTU-BASICS. « Le Monde en chiffres / The
 Avant toute modification du moteur de rendu ou production de contenu :
 - lire `00_STRATEGY/BRAND_IDENTITY.md` ;
 - lire `assets/brand/actu-basics/BRAND_GUIDELINES.md` ;
-- utiliser les logos officiels présents dans `assets/brand/actu-basics/` ;
+- utiliser les logos officiels présents dans `assets/brand/actu-basics/` (inventaire : `assets/brand/actu-basics/LISEZMOI.md` ; icônes carrées avec mention « Stats · Probas · Actuariat », « Excel »… dans `icones/` ; bannières YouTube, Facebook et TikTok dans `bannieres/`) ;
 - pour une fiche pédagogique (statistiques, probabilités) : lire `00_STRATEGY/ARCHITECTURE_EDITORIALE.md` et `docs/technique/fiches-pedagogiques.md` ;
 - respecter les slogans : FR « Éveiller par les chiffres. » ; EN « Enlightening through numbers. ».
 
@@ -30,6 +30,10 @@ Ouverture et fin (DEC-057, JG, 12/12/2026) : chaque vidéo commence par des salu
 Exercices et débit de la voix (DEC-058, JG, 12/12/2026) : dans chaque exercice, l'énoncé complet est à l'écran d'abord (tableau : toutes les lignes, colonnes de réponse vides), puis la correction ne complète que la partie manquante. La voix est ralentie (`debit` de `production/tts.yaml`, 0,9 en français et en anglais, toutes voix). Éléments importants de la charte (`00_STRATEGY/FORMAT_ETUDIANT.md`).
 
 Animations vectorielles en mode manga (DEC-059, JG, 13/12/2026) : pour les vidéos à venir, même approche que la chaîne 3Blue1Brown (formules, courbes, graphiques et figures tracés trait par trait, qui se transforment et restent nets), intégrée aux pages manga. Outil envisagé : Manim, dans le moteur `production/lmec/` (pas de second moteur). Un essai sur la vidéo 6 du Parcours statistique est soumis à JG avant généralisation. Précision (DEC-061) : seulement là où l'animation sert la compréhension (construire un graphique, dérouler un calcul ou une démonstration, transformer une formule ou une figure), jamais par décoration, sauf si le rendu vectoriel est meilleur, auquel cas il est privilégié (DEC-062) ; style original et haut de gamme, propre à ACTU-BASICS, sans copier l'apparence de 3Blue1Brown.
+
+Écrire à la main ou animer en vectoriel (DEC-119, JG, 24/12/2026) : chacun à sa place, l'un ne remplace pas l'autre. Démonstrations écrites à la main à la craie, ligne par ligne au rythme de la voix (page `demonstration`, croquis à main levée), calculs écrits au crayon (`ecriture: main`), graphiques chiffrés et transformations en vectoriel ; jamais une démonstration dite sans être écrite à l'écran. Règle et exemples : `00_STRATEGY/FORMAT_ETUDIANT.md`.
+
+Signe × et démonstrations complètes (DEC-120, JG, 24/12/2026) : toujours le signe × entre deux expressions (E[N] × E[X]), un coefficient numérique comme 2θ restant usuel ; dans une démonstration, aucune étape supposée connue : chaque passage est justifié sur place ou rattaché à la séance précédente qui l'a montré, cité à la voix. Le vérificateur signale les produits implicites. Détail dans `00_STRATEGY/FORMAT_ETUDIANT.md`.
 
 Mise en ligne (décision de JG, 2026-11-30) : chaque vidéo livrée s'accompagne d'une fiche de mise en ligne prête à copier (titre, description avec chapitres, playlist, miniature, sous-titres, réglages dont « contenu synthétique », tableau des liens), rangée dans la bibliothèque du projet. La publication reste manuelle, par JG.
 

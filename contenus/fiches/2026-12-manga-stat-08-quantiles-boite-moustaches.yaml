@@ -1,0 +1,708 @@
+# Parcours statistique, vidéo 8 (DEC-053, DEC-054) : « Quantiles, quartiles, écart interquartile et boîte à moustaches ».
+# Réservée sur l'issue #88 le 24/12/2026 (fil « Produire la vidéo Quantiles et quartiles »).
+# Compétences : S2.06 (quantiles, quartiles et boîte à moustaches), S2.07 (mesurer la dispersion simplement).
+# Prérequis : vidéos 1 à 7 du parcours (fréquences cumulées, histogramme, moyenne, médiane, valeurs rangées x_(i)).
+# Fil rouge : deux lignes de bus, onze matins chronométrés, même moyenne et même médiane. Exemples neufs (DEC-054).
+# Convention des quantiles : np non entier, valeur de rang np arrondi au-dessus ; np entier, moyenne des valeurs de rangs
+# np et np + 1. C'est la règle de la médiane de la vidéo 7, étendue à tout p. Avec 7, 11 ou 15 valeurs, elle donne les
+# mêmes quartiles que la règle du lycée français et que les « médianes des moitiés ». Les autres conventions sont dites.
+# Images : banque existante seulement (décors arret-bus et salle-de-classe, objets chronometre, taxi-collectif, loupe).
+# Actu-Basics Assurance / Insurance : entreprise fictive, annoncée comme telle.
+id: 2026-12-manga-stat-08-quantiles-boite-moustaches
+type_fiche: manga
+langues: [fr, en]
+competence:
+  fr: "Calculer un quantile et les quartiles d'une série ou d'un tableau en classes, mesurer la dispersion par l'étendue et l'écart interquartile, construire et comparer des boîtes à moustaches"
+  en: "Compute a quantile and the quartiles of a data set or a grouped table, measure spread with the range and the interquartile range, build and compare box plots"
+validation:
+  statut: brouillon
+
+editions:
+  fr:
+    titre: "Quartiles et boîte à moustaches : cours et exercices corrigés | Parcours statistique 8"
+    miniature: "MÊME MOYENNE, PAS LE MÊME BUS"
+    description: >-
+      Huitième épisode du Parcours statistique, du niveau bac jusqu'aux examens d'actuariat. Deux lignes de bus ont la
+      même attente moyenne et la même attente médiane, et pourtant l'une est bien plus risquée que l'autre. Tu apprends à
+      calculer un quantile, les quartiles et un centile, sur une liste de valeurs ou dans un tableau en classes ; à mesurer
+      la dispersion avec l'étendue et l'écart interquartile ; enfin à construire une boîte à moustaches, à repérer une
+      valeur atypique et à comparer deux groupes. Définitions formelles, démonstrations, exemples résolus pas à pas,
+      graphiques animés, erreurs fréquentes et exercices corrigés jusqu'au type examen. Actu-Basics Assurance est une
+      entreprise fictive.
+    hashtags: ["#statistiques", "#quartiles", "#boiteamoustaches", "#bac", "#manga"]
+  en:
+    titre: "Quartiles, interquartile range and box plots: lesson and solved exercises | Statistics path 8"
+    miniature: "SAME MEAN, NOT THE SAME BUS"
+    description: >-
+      Eighth episode of the Statistics path, from high school to actuarial exams. Two bus lines have the same mean waiting
+      time and the same median, and yet one is far riskier than the other. You learn to compute a quantile, the quartiles
+      and a percentile, from a list of values or from a grouped table; to measure spread with the range and the
+      interquartile range; and finally to build a box plot, spot an outlier and compare two groups. Formal definitions,
+      proofs, worked examples step by step, animated charts, common mistakes and solved exercises up to exam level.
+      Actu-Basics Insurance is a fictional company.
+    hashtags: ["#statistics", "#quartiles", "#boxplot", "#highschool", "#manga"]
+
+pages:
+  # ------------------------------------------------------------------ ouverture
+  - type: scene
+    decor: arret-bus
+    decor_video: arret-bus-matin
+    ambiance: rue-matin
+    bruitages: [{nom: jingle, a: [-1, 0.0], volume: 2.5}]
+    pause_debut: 3.0
+    opacite_decor: 0.65
+    profondeur: 30
+    objets: [{nom: chronometre, x: 1000, y: 580, hauteur: 260, anim: trace, a: [1, 0.2]}]
+    persos: [{nom: lina-reflechie, x: 330, hauteur: 540, a: [-1, 5.0]}, {nom: cubo-face, x: 1600, hauteur: 420, a: [1, 0.0]}]
+    bulles:
+      - {texte: {fr: "Ligne A ou ligne B ?", en: "Line A or line B?"}, x: 660, y: 200, largeur: 420, a: [2, 0.2], queue: [0.2, 1.2]}
+    cartouche: {texte: {fr: "Même moyenne, même médiane : 10 minutes. Et pourtant…", en: "Same mean, same median: 10 minutes. And yet…"}, a: [2, 0.6]}
+    voix:
+      fr: ["Bonjour et bienvenue sur Actu-Basics ! Aujourd'hui, Lina doit choisir son bus pour aller à l'école.",
+           "Pendant onze matins, elle a chronométré l'attente à l'arrêt, sur la ligne A et sur la ligne B.",
+           "Surprise, les deux lignes ont la même attente moyenne, dix minutes, et la même médiane, dix minutes aussi. Pourtant, sur l'une des deux, Lina arrive souvent en retard. Laquelle ?",
+           "Dans cet épisode, on apprend à mesurer ce que la moyenne cache. À la fin, tu sauras résoudre une question d'examen complète. Calculer les quartiles de quinze sinistres, tracer la boîte à moustaches, et dire si le plus gros montant est atypique."]
+      en: ["Hello and welcome to Actu-Basics! Today, Lina has to choose her bus to get to school.",
+           "For eleven mornings, she timed the wait at the bus stop, on line A and on line B.",
+           "Surprise, both lines have the same mean wait, ten minutes, and the same median, ten minutes too. Yet on one of the two, Lina is often late. Which one?",
+           "In this episode, we learn to measure what the mean hides. By the end, you will solve a full exam question. Compute the quartiles of fifteen claims, draw the box plot, and say whether the largest amount is an outlier."]
+
+  - type: scene
+    decor: salle-de-classe
+    opacite_decor: 0.35
+    persos: [{nom: cubo-face, x: 960, hauteur: 520, parle: true}]
+    bulles: [{texte: {fr: "Prérequis : les vidéos 1 à 7 !", en: "Prerequisite: videos 1 to 7!"}, x: 960, y: 230, largeur: 560, a: [0, 0.2]}]
+    voix:
+      fr: ["Ceci est le huitième épisode du parcours statistique. Tu as besoin des vidéos un à sept, surtout des fréquences cumulées et de la médiane."]
+      en: ["This is the eighth episode of the statistics path. You need videos one to seven, especially cumulative frequencies and the median."]
+
+  - type: scene
+    titre: {fr: "AU PROGRAMME", en: "WHAT YOU WILL LEARN"}
+    x_liste: 880
+    liste:
+      - {texte: {fr: "Quantiles, quartiles et centiles", en: "Quantiles, quartiles and percentiles"}, a: [1, 0.0]}
+      - {texte: {fr: "Étendue et écart interquartile", en: "Range and interquartile range"}, a: [2, 0.0]}
+      - {texte: {fr: "La boîte à moustaches", en: "The box plot"}, a: [3, 0.0]}
+    persos: [{nom: cubo-tableau, x: 370, hauteur: 340}]
+    voix:
+      fr: ["Voici les trois chapitres de cet épisode.",
+           "Un, couper des données rangées en quatre parts, avec les quantiles et les quartiles.",
+           "Deux, mesurer la dispersion avec l'étendue et l'écart interquartile.",
+           "Trois, construire une boîte à moustaches, puis comparer deux groupes d'un coup d'œil."]
+      en: ["Here are the three chapters of this episode.",
+           "One, cut sorted data into four parts, with quantiles and quartiles.",
+           "Two, measure spread with the range and the interquartile range.",
+           "Three, build a box plot, then compare two groups at a glance."]
+
+  # ------------------------------------------------------------------ chapitre 1 · quantiles et quartiles (S2.06)
+  - type: scene
+    titre: {fr: "CHAPITRE 1", en: "CHAPTER 1"}
+    sous_titre: {fr: "quantiles et quartiles", en: "quantiles and quartiles"}
+    decor: salle-de-classe
+    decor_trace: true
+    ambiance: salle-de-classe
+    profondeur: 24
+    objets: [{nom: chronometre, x: 1000, y: 580, hauteur: 260, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: lina-reflechie, x: 330, hauteur: 520}]
+    bulles: [{texte: {fr: "La médiane coupe en deux. Et en quatre ?", en: "Cut in two… and in four?"}, x: 1320, y: 340, largeur: 460, a: [1, 0.2]}]
+    voix:
+      fr: ["Chapitre un. La médiane coupe les données rangées en deux moitiés. Elle dit où est le milieu, mais rien de plus.",
+           "Pour en savoir davantage, on coupe à d'autres endroits, au quart, aux trois quarts, ou à quatre-vingt-dix pour cent. Ces points de coupure s'appellent des quantiles."]
+      en: ["Chapter one. The median cuts the sorted data into two halves. It tells where the middle is, but nothing more.",
+           "To learn more, we cut at other places, at one quarter, at three quarters, or at ninety percent. These cut points are called quantiles."]
+
+  - type: definition
+    style: tableau
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "quantile et quartiles", en: "quantile and quartiles"}
+    hypotheses:
+      fr: "Soit n valeurs, et p entre 0 et 1. Un quantile d'ordre p est une valeur q telle que :\n• au moins une part p des valeurs est inférieure ou égale à q,\n• au moins une part 1 − p est supérieure ou égale à q."
+      en: "Let there be n values, and p between 0 and 1. A quantile of order p is a value q such that:\n• at least a share p of the values is less than or equal to q,\n• at least a share 1 − p is greater than or equal to q."
+    formule: {fr: 'Q_1=q_{0{,}25}\qquad Me=q_{0{,}5}\qquad Q_3=q_{0{,}75}', en: 'Q_1=q_{0.25}\qquad Me=q_{0.5}\qquad Q_3=q_{0.75}'}
+    lecture: {fr: "Un quart des valeurs environ dans chaque part", en: "About one quarter of the values in each part"}
+    voix:
+      fr: ["Définition. On a n valeurs, et une proportion p entre zéro et un. Un quantile d'ordre p est une valeur q qui vérifie deux conditions. Au moins une part p des valeurs est inférieure ou égale à q, et au moins une part un moins p est supérieure ou égale à q.",
+           "Le premier quartile est le quantile d'ordre zéro virgule vingt-cinq. La médiane est le quantile d'ordre zéro virgule cinq. Le troisième quartile est le quantile d'ordre zéro virgule soixante-quinze. Ils coupent les données en quatre parts. Avec cent parts, on parle de centiles."]
+      en: ["Definition. We have n values, and a proportion p between zero and one. A quantile of order p is a value q that meets two conditions. At least a share p of the values is less than or equal to q, and at least a share one minus p is greater than or equal to q.",
+           "The first quartile is the quantile of order zero point two five. The median is the quantile of order zero point five. The third quartile is the quantile of order zero point seven five. They cut the data into four parts. With one hundred parts, we speak of percentiles."]
+
+  - type: definition
+    style: tableau
+    titre: {fr: "MÉTHODE", en: "METHOD"}
+    sous_titre: {fr: "calculer un quantile", en: "computing a quantile"}
+    hypotheses:
+      fr: "1. Ranger les valeurs. 2. Calculer le produit n fois p.\nPas entier : on arrondit au-dessus, c'est le rang k.\nEntier, égal à k : moyenne des valeurs de rangs k et k + 1."
+      en: "1. Sort the values. 2. Compute the product n times p.\nNot whole: round up, this is the rank k.\nWhole, equal to k: average the values of ranks k and k + 1."
+    formule: {fr: 'q_p=x_{(k)}\qquad \text{ou}\qquad q_p=\dfrac{x_{(k)}+x_{(k+1)}}{2}', en: 'q_p=x_{(k)}\qquad \text{or}\qquad q_p=\dfrac{x_{(k)}+x_{(k+1)}}{2}'}
+    lecture: {fr: "La règle de la médiane, étendue à toute proportion p", en: "The median rule, extended to any proportion p"}
+    voix:
+      fr: ["Voici la méthode. On range d'abord les valeurs, de la plus petite à la plus grande. Puis on calcule n fois p. Si le résultat n'est pas entier, on l'arrondit au-dessus, et on obtient un rang k. S'il est entier, on garde deux rangs, k et k plus un.",
+           "Dans le premier cas, le quantile est la valeur de rang k. Dans le second, c'est la moyenne des deux valeurs voisines. C'est exactement la règle de la médiane, étendue à toute proportion p."]
+      en: ["Here is the method. First, we sort the values, from smallest to largest. Then we compute n times p. If the result is not a whole number, we round it up, and we get a rank k. If it is whole, we keep two ranks, k and k plus one.",
+           "In the first case, the quantile is the value of rank k. In the second, it is the average of the two neighbouring values. It is exactly the median rule, extended to any proportion p."]
+
+  - type: vecto
+    titre: {fr: "EXEMPLE 1.1", en: "EXAMPLE 1.1"}
+    sous_titre: {fr: "les quartiles de la ligne A", en: "the quartiles of line A"}
+    animation: quantiles_rangs
+    pleine: true
+    donnees:
+      valeurs: [9, 12, 6, 11, 14, 8, 10, 7, 13, 11, 9]
+      quantiles: [{ordre: 0.25, nom: 'Q_1'}, {ordre: 0.5, nom: 'Me'}, {ordre: 0.75, nom: 'Q_3'}]
+    etapes: [[0, 0.1], [1, 0.0], [2, 0.0], [3, 0.0], [4, 0.0]]
+    voix:
+      fr: ["Exemple résolu. Voici les onze temps d'attente de la ligne A, en minutes, dans l'ordre des matins.",
+           "Première étape, on range. Six, sept, huit, neuf, neuf, dix, onze, onze, douze, treize et quatorze. Chaque valeur reçoit son rang, de un à onze.",
+           "Premier quartile. Onze fois zéro virgule vingt-cinq égale deux virgule soixante-quinze. Ce n'est pas entier, on arrondit au-dessus, rang trois. Le premier quartile vaut huit minutes.",
+           "Médiane. Onze fois zéro virgule cinq égale cinq virgule cinq. On arrondit au-dessus, rang six. La médiane vaut dix minutes.",
+           "Troisième quartile. Onze fois zéro virgule soixante-quinze égale huit virgule vingt-cinq. On arrondit au-dessus, rang neuf. Le troisième quartile vaut douze minutes."]
+      en: ["Worked example. Here are the eleven waiting times of line A, in minutes, in the order of the mornings.",
+           "First step, we sort. Six, seven, eight, nine, nine, ten, eleven, eleven, twelve, thirteen and fourteen. Each value gets its rank, from one to eleven.",
+           "First quartile. Eleven times zero point two five equals two point seven five. It is not whole, so we round up, rank three. The first quartile is eight minutes.",
+           "Median. Eleven times zero point five equals five point five. We round up, rank six. The median is ten minutes.",
+           "Third quartile. Eleven times zero point seven five equals eight point two five. We round up, rank nine. The third quartile is twelve minutes."]
+
+  - type: calcul
+    titre: {fr: "DÉMONSTRATION", en: "PROOF"}
+    sous_titre: {fr: "pourquoi arrondir au-dessus ?", en: "why round up?"}
+    lignes:
+      - {largeur: 820, tex: {fr: 'x_{(2)}=7\ :\ 2\ \text{valeurs}\leq 7,\quad 2<2{,}75', en: 'x_{(2)}=7:\ 2\ \text{values}\leq 7,\quad 2<2.75'}, a: [0, 0.5]}
+      - {largeur: 820, tex: {fr: 'x_{(3)}=8\ :\ 3\ \text{valeurs}\leq 8,\quad 3\geq 2{,}75', en: 'x_{(3)}=8:\ 3\ \text{values}\leq 8,\quad 3\geq 2.75'}, a: [1, 0.1]}
+      - {largeur: 820, tex: {fr: 'x_{(3)}=8\ :\ 9\ \text{valeurs}\geq 8,\quad 9\geq 8{,}25', en: 'x_{(3)}=8:\ 9\ \text{values}\geq 8,\quad 9\geq 8.25'}, a: [2, 0.1]}
+      - {largeur: 820, tex: {fr: 'x_{(4)}=9\ :\ 8\ \text{valeurs}\geq 9,\quad 8<8{,}25', en: 'x_{(4)}=9:\ 8\ \text{values}\geq 9,\quad 8<8.25'}, a: [3, 0.1]}
+    resultat: {tex: 'Q_1=x_{(3)}=8', a: [3, 0.7]}
+    voix:
+      fr: ["Pourquoi arrondir au-dessus ? Revenons à la définition. Il faut au moins onze fois zéro virgule vingt-cinq, soit deux virgule soixante-quinze valeurs en dessous ou égales. Avec sept minutes, il n'y en a que deux. C'est insuffisant.",
+           "Avec huit minutes, il y a trois valeurs inférieures ou égales. Trois dépasse deux virgule soixante-quinze, la première condition est remplie.",
+           "Il faut aussi au moins onze fois zéro virgule soixante-quinze, soit huit virgule vingt-cinq valeurs au-dessus ou égales. Huit minutes en a neuf. La seconde condition est remplie.",
+           "Avec neuf minutes, il n'y a plus que huit valeurs supérieures ou égales. C'est insuffisant. La seule valeur possible est donc huit, celle de rang trois."]
+      en: ["Why round up? Let us go back to the definition. We need at least eleven times zero point two five, which is two point seven five values below or equal. With seven minutes, there are only two. That is not enough.",
+           "With eight minutes, there are three values less than or equal. Three is more than two point seven five, so the first condition is met.",
+           "We also need at least eleven times zero point seven five, which is eight point two five values above or equal. Eight minutes has nine of them. The second condition is met.",
+           "With nine minutes, only eight values are greater than or equal. That is not enough. So the only possible value is eight, the one of rank three."]
+
+  - type: vecto
+    titre: {fr: "EXEMPLE 1.2", en: "EXAMPLE 1.2"}
+    sous_titre: {fr: "quand n fois p est entier", en: "when n times p is whole"}
+    animation: quantiles_rangs
+    pleine: true
+    donnees:
+      valeurs: [9, 14, 4, 20, 12, 7, 30, 15, 6, 23, 10, 18]
+      quantiles: [{ordre: 0.25, nom: 'Q_1'}, {ordre: 0.5, nom: 'Me'}, {ordre: 0.75, nom: 'Q_3'}]
+    etapes: [[0, 0.3], [1, 0.0], [2, 0.0], [3, 0.0], [4, 0.0]]
+    voix:
+      fr: ["Deuxième exemple. L'entreprise fictive Actu-Basics Assurance compte les contrats signés chaque mois, pendant douze mois.",
+           "On range les douze valeurs. Quatre, six, sept, neuf, dix, douze, quatorze, quinze, dix-huit, vingt, vingt-trois et trente.",
+           "Premier quartile. Douze fois zéro virgule vingt-cinq égale trois, un nombre entier. On prend la moyenne des rangs trois et quatre. Sept plus neuf, divisé par deux, donne huit contrats.",
+           "Médiane. Douze fois zéro virgule cinq égale six. On prend les rangs six et sept. Douze plus quatorze, divisé par deux, donne treize contrats.",
+           "Troisième quartile. Douze fois zéro virgule soixante-quinze égale neuf. On prend les rangs neuf et dix. Dix-huit plus vingt, divisé par deux, donne dix-neuf contrats."]
+      en: ["Second example. The fictional company Actu-Basics Insurance counts the policies signed each month, for twelve months.",
+           "We sort the twelve values. Four, six, seven, nine, ten, twelve, fourteen, fifteen, eighteen, twenty, twenty-three and thirty.",
+           "First quartile. Twelve times zero point two five equals three, a whole number. We average ranks three and four. Seven plus nine, divided by two, gives eight policies.",
+           "Median. Twelve times zero point five equals six. We take ranks six and seven. Twelve plus fourteen, divided by two, gives thirteen policies.",
+           "Third quartile. Twelve times zero point seven five equals nine. We take ranks nine and ten. Eighteen plus twenty, divided by two, gives nineteen policies."]
+
+  - type: tableau
+    titre: {fr: "BON À SAVOIR", en: "GOOD TO KNOW"}
+    sous_titre: {fr: "il existe plusieurs règles", en: "several rules exist"}
+    colonnes: [{fr: "Règle, pour 12 valeurs", en: "Rule, for 12 values"}, {fr: "Calcul", en: "Computation"}, {fr: "Q1", en: "Q1"}]
+    lignes:
+      - [{fr: "Cette vidéo", en: "This video"}, {fr: "(7 + 9) ÷ 2", en: "(7 + 9) ÷ 2"}, "8"]
+      - [{fr: "Lycée français", en: "French high school"}, {fr: "rang 3", en: "rank 3"}, "7"]
+      - [{fr: "Tableur", en: "Spreadsheet"}, {fr: "7 + 0,75 fois 2", en: "7 + 0.75 times 2"}, {fr: "8,5", en: "8.5"}]
+    a_lignes: {0: [0, 0.3], 1: [1, 0.1], 2: [1, 0.6]}
+    cartouche: {fr: "À l'examen, applique la règle donnée par l'énoncé ou le cours.", en: "In an exam, apply the rule given by the question or the course."}
+    a_cartouche: [2, 0.1]
+    taille: 58
+    perso: cubo-montre
+    voix:
+      fr: ["Bon à savoir. Ta calculatrice donne peut-être un autre résultat que nous. Ce n'est pas une erreur. Pour nos douze valeurs, notre règle donne huit.",
+           "Au lycée français, quand n fois p est entier, on garde seulement la valeur de ce rang, ici sept. Un tableur, lui, avance d'une fraction entre deux valeurs, et trouve huit virgule cinq.",
+           "Les écarts sont petits, et ils disparaissent presque avec beaucoup de données. À l'examen, applique la règle donnée par l'énoncé ou par ton cours."]
+      en: ["Good to know. Your calculator may give a different result from ours. That is not a mistake. For our twelve values, our rule gives eight.",
+           "In French high schools, when n times p is whole, only the value of that rank is kept, here seven. A spreadsheet moves a fraction of the way between two values, and finds eight point five.",
+           "The gaps are small, and they almost vanish with a lot of data. In an exam, apply the rule given by the question or by your course."]
+
+  - type: erreur
+    titre: {fr: "ERREUR FRÉQUENTE", en: "COMMON MISTAKE"}
+    bulle: {fr: "Rang 3, donc 6 !", en: "Rank 3, so 6!"}
+    faux: '9,\ 12,\ 6,\ \ldots\ \Rightarrow\ Q_1=6'
+    explication: {fr: '\text{6 est la plus petite valeur, pas le quart}', en: '\text{6 is the smallest value, not the quarter}'}
+    cartouche: {fr: "Les rangs n'ont de sens que sur des valeurs rangées.", en: "Ranks only make sense on sorted values."}
+    correction: '6,\ 7,\ 8,\ \ldots\ \Rightarrow\ Q_1=8'
+    voix:
+      fr: ["Erreur fréquente, oublier de ranger. Dans la liste des matins, la troisième valeur est six. Lina écrit donc un premier quartile de six minutes.",
+           "Mais six est la plus petite valeur de toutes. Aucune autre n'est en dessous. On range toujours avant de compter les rangs, et on trouve huit minutes."]
+      en: ["A common mistake is forgetting to sort. In the list of mornings, the third value is six. So Lina writes a first quartile of six minutes.",
+           "But six is the smallest value of all. No other value lies below it. Always sort before counting ranks, and you find eight minutes."]
+
+  - type: definition
+    style: tableau
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "quantile dans un tableau en classes", en: "quantile in a grouped table"}
+    hypotheses:
+      fr: "Valeurs groupées en classes : on cherche la classe [a ; b[ où la fréquence cumulée atteint p : F(a) est sous p, F(b) ne l'est plus.\nOn suppose les valeurs réparties régulièrement dans la classe."
+      en: "Values grouped into classes: find the class [a, b[ where the cumulative frequency reaches p: F(a) is below p, F(b) is not.\nValues are assumed evenly spread inside the class."
+    formule: 'q_p=a+(b-a)\times\dfrac{p-F(a)}{F(b)-F(a)}'
+    lecture: {fr: "On avance dans la classe en proportion de ce qui manque", en: "Move through the class in proportion to what is missing"}
+    voix:
+      fr: ["Définition. Si on n'a qu'un tableau en classes, on ne connaît plus chaque valeur. On cherche la classe de a à b où la fréquence cumulée atteint p. Et on suppose que les valeurs sont réparties régulièrement dans cette classe.",
+           "Le quantile vaut alors a, plus la largeur de la classe, multipliée par la part du chemin à parcourir. Cette part est p moins la fréquence cumulée en a, divisé par la fréquence de la classe. On appelle cela une interpolation linéaire."]
+      en: ["Definition. If we only have a grouped table, we no longer know each value. We look for the class from a to b where the cumulative frequency reaches p. And we assume the values are evenly spread inside this class.",
+           "The quantile is then a, plus the width of the class, multiplied by the share of the way to go. This share is p minus the cumulative frequency at a, divided by the frequency of the class. This is called linear interpolation."]
+
+  - type: vecto
+    titre: {fr: "EXEMPLE 1.3", en: "EXAMPLE 1.3"}
+    sous_titre: {fr: "lire un quartile sur la courbe", en: "reading a quartile on the curve"}
+    animation: quantile_cumule
+    pleine: true
+    donnees:
+      bornes: [0, 10, 20, 30, 40, 50, 60]
+      effectifs: [6, 14, 10, 6, 3, 1]
+      ordre: 0.25
+      nom: 'Q_1'
+      unite: {fr: "temps de trajet (minutes)", en: "travel time (minutes)"}
+    etapes: [[0, 0.2], [1, 0.0], [2, 0.0], [3, 0.0]]
+    voix:
+      fr: ["Exemple résolu. Reprenons les quarante temps de trajet de la vidéo six. Les fréquences cumulées valent zéro virgule quinze à dix minutes, zéro virgule cinquante à vingt minutes, puis montent jusqu'à un.",
+           "On cherche le premier quartile. On part donc de la hauteur zéro virgule vingt-cinq, et on avance jusqu'à la courbe.",
+           "On descend ensuite jusqu'à l'axe des temps. On arrive dans la classe de dix à vingt minutes.",
+           "Le calcul donne la valeur précise. La part du chemin est zéro virgule vingt-cinq moins zéro virgule quinze, soit zéro virgule dix, divisé par zéro virgule trente-cinq. On multiplie par la largeur dix, on ajoute dix, et on trouve environ douze virgule neuf minutes. Un quart de la classe met moins de treize minutes."]
+      en: ["Worked example. Let us take the forty travel times from video six. The cumulative frequencies are zero point one five at ten minutes, zero point five at twenty minutes, then they rise up to one.",
+           "We are looking for the first quartile. So we start from the height zero point two five, and move across to the curve.",
+           "We then go down to the time axis. We land in the class from ten to twenty minutes.",
+           "The computation gives the precise value. The share of the way is zero point two five minus zero point one five, which is zero point one, divided by zero point three five. We multiply by the width ten, we add ten, and we find about twelve point nine minutes. One quarter of the class takes less than thirteen minutes."]
+
+  - type: exercice
+    sous_titre: {fr: "exercice 1.1 · application", en: "exercise 1.1 · direct application"}
+    pause: 7
+    enonce:
+      fr: "Notes de sept élèves : 12, 5, 9, 15, 8, 17, 11.\nCalcule les trois quartiles : Q1, médiane et Q3."
+      en: "Marks of seven students: 12, 5, 9, 15, 8, 17, 11.\nCompute the three quartiles: Q1, median and Q3."
+    lignes:
+      - {largeur: 700, tex: '5,\ 8,\ 9,\ 11,\ 12,\ 15,\ 17', a: [1, 0.2]}
+      - {largeur: 700, tex: {fr: '7\times 0{,}25=1{,}75\ \rightarrow\ x_{(2)}=8', en: '7\times 0.25=1.75\ \rightarrow\ x_{(2)}=8'}, a: [2, 0.2]}
+      - {largeur: 700, tex: {fr: '7\times 0{,}5=3{,}5\ \rightarrow\ x_{(4)}=11', en: '7\times 0.5=3.5\ \rightarrow\ x_{(4)}=11'}, a: [3, 0.1]}
+      - {largeur: 700, tex: {fr: '7\times 0{,}75=5{,}25\ \rightarrow\ x_{(6)}=15', en: '7\times 0.75=5.25\ \rightarrow\ x_{(6)}=15'}, a: [3, 0.5]}
+    resultat: {tex: 'Q_1=8\qquad Me=11\qquad Q_3=15'}
+    voix:
+      fr: ["À toi ! Voici les notes de sept élèves. Douze, cinq, neuf, quinze, huit, dix-sept et onze. Calcule le premier quartile, la médiane et le troisième quartile. Mets la vidéo sur pause.",
+           "On range d'abord. Cinq, huit, neuf, onze, douze, quinze et dix-sept.",
+           "Sept fois zéro virgule vingt-cinq donne un virgule soixante-quinze, donc le rang deux. Le premier quartile vaut huit.",
+           "Sept fois zéro virgule cinq donne trois virgule cinq, donc le rang quatre, et la médiane vaut onze. Sept fois zéro virgule soixante-quinze donne cinq virgule vingt-cinq, donc le rang six, et le troisième quartile vaut quinze."]
+      en: ["Your turn! Here are the marks of seven students. Twelve, five, nine, fifteen, eight, seventeen and eleven. Compute the first quartile, the median and the third quartile. Pause the video.",
+           "We sort first. Five, eight, nine, eleven, twelve, fifteen and seventeen.",
+           "Seven times zero point two five gives one point seven five, so rank two. The first quartile is eight.",
+           "Seven times zero point five gives three point five, so rank four, and the median is eleven. Seven times zero point seven five gives five point two five, so rank six, and the third quartile is fifteen."]
+
+  - type: exercice
+    sous_titre: {fr: "exercice 1.2 · type examen", en: "exercise 1.2 · exam style"}
+    pause: 8
+    enonce:
+      fr: "Dix sinistres, en milliers de F CFA :\n12, 15, 18, 20, 24, 30, 36, 45, 60, 95.\nMédiane, premier quartile et 90e centile ?"
+      en: "Ten claims, in thousands of CFA F:\n12, 15, 18, 20, 24, 30, 36, 45, 60, 95.\nMedian, first quartile and 90th percentile?"
+    lignes:
+      - {largeur: 820, tex: {fr: '10\times 0{,}5=5\ \rightarrow\ Me=\dfrac{24+30}{2}=27', en: '10\times 0.5=5\ \rightarrow\ Me=\dfrac{24+30}{2}=27'}, a: [1, 0.2]}
+      - {largeur: 820, tex: {fr: '10\times 0{,}25=2{,}5\ \rightarrow\ Q_1=x_{(3)}=18', en: '10\times 0.25=2.5\ \rightarrow\ Q_1=x_{(3)}=18'}, a: [2, 0.2]}
+      - {largeur: 820, tex: {fr: '10\times 0{,}9=9\ \rightarrow\ q_{0{,}9}=\dfrac{60+95}{2}', en: '10\times 0.9=9\ \rightarrow\ q_{0.9}=\dfrac{60+95}{2}'}, a: [3, 0.2]}
+    resultat: {tex: {fr: 'q_{0{,}9}=77{,}5\ \text{milliers de F}', en: 'q_{0.9}=77.5\ \text{thousand F}'}}
+    voix:
+      fr: ["Exercice de type examen. Voici dix sinistres déjà rangés, en milliers de francs CFA. Douze, quinze, dix-huit, vingt, vingt-quatre, trente, trente-six, quarante-cinq, soixante et quatre-vingt-quinze. Calcule la médiane, le premier quartile et le quatre-vingt-dixième centile. Mets la vidéo sur pause.",
+           "Dix fois zéro virgule cinq égale cinq, un entier. On prend la moyenne des rangs cinq et six. Vingt-quatre plus trente, divisé par deux, donne vingt-sept.",
+           "Dix fois zéro virgule vingt-cinq égale deux virgule cinq. On arrondit au-dessus, rang trois. Le premier quartile vaut dix-huit.",
+           "Dix fois zéro virgule neuf égale neuf, un entier. On prend la moyenne des rangs neuf et dix. Soixante plus quatre-vingt-quinze, divisé par deux, donne soixante-dix-sept virgule cinq, soit soixante-dix-sept mille cinq cents francs. Un actuaire surveille ce centile de près, car il décrit les gros sinistres."]
+      en: ["Exam-style exercise. Here are ten claims already sorted, in thousands of CFA francs. Twelve, fifteen, eighteen, twenty, twenty-four, thirty, thirty-six, forty-five, sixty and ninety-five. Compute the median, the first quartile and the ninetieth percentile. Pause the video.",
+           "Ten times zero point five equals five, a whole number. We average ranks five and six. Twenty-four plus thirty, divided by two, gives twenty-seven.",
+           "Ten times zero point two five equals two point five. We round up, rank three. The first quartile is eighteen.",
+           "Ten times zero point nine equals nine, a whole number. We average ranks nine and ten. Sixty plus ninety-five, divided by two, gives seventy-seven point five, which is seventy-seven thousand five hundred francs. An actuary watches this percentile closely, because it describes the large claims."]
+
+  # ------------------------------------------------------------------ chapitre 2 · dispersion (S2.07)
+  - type: scene
+    titre: {fr: "CHAPITRE 2", en: "CHAPTER 2"}
+    sous_titre: {fr: "mesurer la dispersion", en: "measuring spread"}
+    decor: arret-bus
+    decor_trace: true
+    ambiance: rue-matin
+    profondeur: 24
+    objets: [{nom: taxi-collectif, x: 1000, y: 620, hauteur: 260, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: marvette-montre, x: 330, hauteur: 520}]
+    bulles: [{texte: {fr: "Même centre, pas la même régularité !", en: "Same centre, not the same regularity!"}, x: 1320, y: 340, largeur: 460, a: [1, 0.2]}]
+    voix:
+      fr: ["Chapitre deux. Marvette prend la ligne B. Ses onze attentes, une fois rangées, sont un, deux, trois, cinq, huit, dix, douze, quinze, dix-sept, dix-huit et dix-neuf minutes.",
+           "La moyenne vaut dix, et la médiane vaut dix, exactement comme sur la ligne A. Mais certains jours le bus arrive tout de suite, et d'autres jours il se fait attendre presque vingt minutes. Il faut mesurer cette dispersion."]
+      en: ["Chapter two. Marvette takes line B. Her eleven waits, once sorted, are one, two, three, five, eight, ten, twelve, fifteen, seventeen, eighteen and nineteen minutes.",
+           "The mean is ten, and the median is ten, exactly as on line A. But on some days the bus comes right away, and on other days it takes almost twenty minutes. We need to measure this spread."]
+
+  - type: definition
+    style: tableau
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "étendue et écart interquartile", en: "range and interquartile range"}
+    hypotheses:
+      fr: "Étendue : la plus grande valeur moins la plus petite.\nÉcart interquartile : troisième quartile moins premier quartile."
+      en: "Range: the largest value minus the smallest.\nInterquartile range: third quartile minus first quartile."
+    formule: {fr: 'E=x_{(n)}-x_{(1)}\qquad EI=Q_3-Q_1', en: 'R=x_{(n)}-x_{(1)}\qquad IQR=Q_3-Q_1'}
+    lecture: {fr: "L'écart interquartile est la largeur de la moitié centrale", en: "The interquartile range is the width of the middle half"}
+    voix:
+      fr: ["Définition. L'étendue est la plus grande valeur moins la plus petite. L'écart interquartile est le troisième quartile moins le premier quartile.",
+           "L'étendue mesure la largeur de toutes les données. L'écart interquartile mesure la largeur de la moitié centrale, celle qui reste quand on laisse de côté le quart le plus bas et le quart le plus haut. Les deux s'expriment dans l'unité des données."]
+      en: ["Definition. The range is the largest value minus the smallest. The interquartile range is the third quartile minus the first quartile.",
+           "The range measures the width of all the data. The interquartile range measures the width of the middle half, what remains when we set aside the lowest quarter and the highest quarter. Both are expressed in the unit of the data."]
+
+  - type: tableau
+    titre: {fr: "EXEMPLE 2.1", en: "EXAMPLE 2.1"}
+    sous_titre: {fr: "comparer les deux lignes", en: "comparing the two lines"}
+    colonnes: [{fr: "Attente (min)", en: "Wait (min)"}, {fr: "Ligne A", en: "Line A"}, {fr: "Ligne B", en: "Line B"}]
+    lignes:
+      - [{fr: "Moyenne", en: "Mean"}, "110 ÷ 11 = 10", "110 ÷ 11 = 10"]
+      - [{fr: "Médiane", en: "Median"}, "10", "10"]
+      - [{fr: "Étendue", en: "Range"}, "14 − 6 = 8", "19 − 1 = 18"]
+      - [{fr: "Quartiles", en: "Quartiles"}, {fr: "8 et 12", en: "8 and 12"}, {fr: "3 et 17", en: "3 and 17"}]
+      - [{fr: "Écart interquartile", en: "Interquartile range"}, "12 − 8 = 4", "17 − 3 = 14"]
+    a_lignes: {0: [0, 0.4], 1: [0, 0.7], 2: [1, 0.1], 3: [2, 0.1], 4: [3, 0.1]}
+    surligne: [{ligne: 4, a: [3, 0.6], couleur: alerte}]
+    perso: marvette-joie
+    voix:
+      fr: ["Exemple résolu. Sur chaque ligne, les onze attentes font cent dix minutes au total, donc dix minutes en moyenne. Et la médiane, au rang six, vaut dix minutes des deux côtés.",
+           "Passons à l'étendue. Sur la ligne A, quatorze moins six égale huit minutes. Sur la ligne B, dix-neuf moins un égale dix-huit minutes.",
+           "Pour les quartiles, on garde les rangs trois et neuf. Huit et douze sur la ligne A. Trois et dix-sept sur la ligne B.",
+           "L'écart interquartile vaut donc douze moins huit, soit quatre minutes sur la ligne A, et dix-sept moins trois, soit quatorze minutes sur la ligne B. La ligne B est bien plus imprévisible. Lina choisit la ligne A."]
+      en: ["Worked example. On each line, the eleven waits add up to one hundred and ten minutes, so ten minutes on average. And the median, at rank six, is ten minutes on both sides.",
+           "Now the range. On line A, fourteen minus six equals eight minutes. On line B, nineteen minus one equals eighteen minutes.",
+           "For the quartiles, we keep ranks three and nine. Eight and twelve on line A. Three and seventeen on line B.",
+           "So the interquartile range is twelve minus eight, which is four minutes on line A, and seventeen minus three, which is fourteen minutes on line B. Line B is far less predictable. Lina chooses line A."]
+
+  - type: vecto
+    titre: {fr: "EXEMPLE 2.2", en: "EXAMPLE 2.2"}
+    sous_titre: {fr: "un jour de panne", en: "a breakdown day"}
+    animation: dispersion
+    donnees:
+      valeurs: [6, 7, 8, 9, 9, 10, 11, 11, 12, 13, 14]
+      glisse: 30
+      axe: {min: 4, max: 32, pas: 4}
+      unite: {fr: "attente sur la ligne A (minutes)", en: "wait on line A (minutes)"}
+    etapes: [[0, 0.1], [1, 0.0], [2, 0.0], [3, 0.1]]
+    perso: cubo-montre
+    bulle: {fr: "Robuste !", en: "Robust!"}
+    a_bulle: [3, 0.75]
+    voix:
+      fr: ["Laquelle de ces deux mesures est la plus fiable ? Reprenons les onze attentes de la ligne A.",
+           "L'étendue va de la plus petite valeur à la plus grande. Quatorze moins six égale huit minutes.",
+           "L'écart interquartile va du premier au troisième quartile. Douze moins huit égale quatre minutes.",
+           "Imagine maintenant une panne. Le dernier matin, l'attente passe de quatorze à trente minutes. L'étendue bondit de huit à vingt-quatre minutes, à cause d'un seul matin. L'écart interquartile, lui, ne bouge pas, car les rangs trois et neuf n'ont pas changé. On dit qu'il est robuste."]
+      en: ["Which of these two measures is more reliable? Let us take the eleven waits of line A again.",
+           "The range goes from the smallest value to the largest. Fourteen minus six equals eight minutes.",
+           "The interquartile range goes from the first to the third quartile. Twelve minus eight equals four minutes.",
+           "Now imagine a breakdown. On the last morning, the wait goes from fourteen to thirty minutes. The range jumps from eight to twenty-four minutes, because of a single morning. The interquartile range does not move, because ranks three and nine have not changed. We say that it is robust."]
+
+  - type: calcul
+    titre: {fr: "DÉMONSTRATION", en: "PROOF"}
+    sous_titre: {fr: "changer d'unité ou ajouter un forfait", en: "changing units or adding a flat fee"}
+    cartouche: {fr: "Chaque valeur x devient y = ax + b, avec a positif.", en: "Each value x becomes y = ax + b, with a positive."}
+    lignes:
+      - {largeur: 860, tex: "Q_1(y)=a\\,Q_1+b\\qquad Q_3(y)=a\\,Q_3+b", a: [1, 0.2]}
+      - {largeur: 860, tex: "Q_3(y)-Q_1(y)=(a\\,Q_3+b)-(a\\,Q_1+b)", a: [2, 0.1]}
+      - {largeur: 640, tex: "=a\\,Q_3-a\\,Q_1+b-b", a: [2, 0.6]}
+    resultat: {tex: "=a\\,(Q_3-Q_1)", a: [3, 0.1]}
+    voix:
+      fr: ["Une propriété très utile en assurance. On multiplie toutes les valeurs par un nombre positif a, puis on ajoute un montant fixe b.",
+           "L'ordre des valeurs ne change pas, donc les rangs non plus. Chaque quartile est simplement transformé comme les autres valeurs. Il devient a fois le quartile, plus b.",
+           "On soustrait les deux nouveaux quartiles. Le montant b apparaît une fois avec un plus et une fois avec un moins, il disparaît.",
+           "Il reste a fois l'ancien écart interquartile. Ajouter un forfait ne change pas la dispersion. Multiplier par a la multiplie par a."]
+      en: ["A very useful property in insurance. We multiply all the values by a positive number a, then we add a fixed amount b.",
+           "The order of the values does not change, so neither do the ranks. Each quartile is simply transformed like the other values. It becomes a times the quartile, plus b.",
+           "We subtract the two new quartiles. The amount b appears once with a plus and once with a minus, so it disappears.",
+           "What remains is a times the old interquartile range. Adding a flat fee does not change the spread. Multiplying by a multiplies it by a."]
+
+  - type: erreur
+    titre: {fr: "ERREUR FRÉQUENTE", en: "COMMON MISTAKE"}
+    bulle: {fr: "Rangs 9 et 3 : l'écart fait 6 !", en: "9 minus 3, so 6!"}
+    faux: '9-3=6'
+    explication: {fr: '\text{9 et 3 sont des rangs, pas des minutes}', en: '\text{9 and 3 are ranks, not minutes}'}
+    cartouche: {fr: "On soustrait les valeurs placées à ces rangs, jamais les rangs.", en: "Subtract the values found at these ranks, never the ranks."}
+    correction: 'x_{(9)}-x_{(3)}=12-8=4'
+    voix:
+      fr: ["Erreur fréquente, confondre le rang et la valeur. Le troisième quartile est au rang neuf, le premier au rang trois, et Lina répond neuf moins trois, soit six.",
+           "Neuf et trois disent seulement où regarder. On soustrait les valeurs qui se trouvent à ces rangs. Douze moins huit égale quatre minutes."]
+      en: ["A common mistake is mixing up the rank and the value. The third quartile is at rank nine, the first at rank three, and Lina answers nine minus three, which is six.",
+           "Nine and three only say where to look. We subtract the values found at these ranks. Twelve minus eight equals four minutes."]
+
+  - type: exercice
+    sous_titre: {fr: "exercice 2.1 · application", en: "exercise 2.1 · direct application"}
+    pause: 7
+    enonce:
+      fr: "Kilo de tomates (F) : 300, 350, 400, 450, 500, 650, 900.\nCalcule l'étendue et l'écart interquartile."
+      en: "Kilo of tomatoes (F): 300, 350, 400, 450, 500, 650, 900.\nCompute the range and the interquartile range."
+    lignes:
+      - {largeur: 820, tex: {fr: 'E=900-300=600', en: 'R=900-300=600'}, a: [1, 0.3]}
+      - {largeur: 820, tex: 'Q_1=x_{(2)}=350\qquad Q_3=x_{(6)}=650', a: [2, 0.3]}
+    resultat: {tex: {fr: 'EI=650-350=300\ \text{F}', en: 'IQR=650-350=300\ \text{F}'}}
+    voix:
+      fr: ["À toi ! Voici le prix du kilo de tomates sur sept marchés, en francs CFA. Trois cents, trois cent cinquante, quatre cents, quatre cent cinquante, cinq cents, six cent cinquante et neuf cents. Calcule l'étendue et l'écart interquartile. Mets la vidéo sur pause.",
+           "L'étendue est la plus grande valeur moins la plus petite. Neuf cents moins trois cents égale six cents francs.",
+           "Avec sept valeurs, on a déjà vu que les quartiles sont aux rangs deux et six. Ce sont trois cent cinquante et six cent cinquante francs.",
+           "Six cent cinquante moins trois cent cinquante donne trois cents francs. C'est l'écart interquartile, deux fois plus petit que l'étendue."]
+      en: ["Your turn! Here is the price of a kilo of tomatoes at seven markets, in CFA francs. Three hundred, three hundred and fifty, four hundred, four hundred and fifty, five hundred, six hundred and fifty, and nine hundred. Compute the range and the interquartile range. Pause the video.",
+           "The range is the largest value minus the smallest. Nine hundred minus three hundred equals six hundred francs.",
+           "With seven values, we have already seen that the quartiles are at ranks two and six. They are three hundred and fifty and six hundred and fifty francs.",
+           "Six hundred and fifty minus three hundred and fifty gives three hundred francs. That is the interquartile range, half the size of the range."]
+
+  - type: exercice
+    sous_titre: {fr: "exercice 2.2 · type examen", en: "exercise 2.2 · exam style"}
+    pause: 8
+    enonce:
+      fr: "Sinistres : Q1 = 50 et Q3 = 90 (milliers de F CFA).\nInflation de 10 %, puis 5 de frais fixes sur chacun.\nNouveaux quartiles et nouvel écart interquartile ?"
+      en: "Claims: Q1 = 50 and Q3 = 90 (thousand CFA F).\nInflation of 10%, then a fixed cost of 5 on each.\nNew quartiles and new interquartile range?"
+    lignes:
+      - {largeur: 820, tex: {fr: "Q_1(y)=1{,}1\\times 50+5=60", en: "Q_1(y)=1.1\\times 50+5=60"}, a: [1, 0.3]}
+      - {largeur: 820, tex: {fr: "Q_3(y)=1{,}1\\times 90+5=104", en: "Q_3(y)=1.1\\times 90+5=104"}, a: [2, 0.2]}
+    resultat: {tex: {fr: "104-60=44=1{,}1\\times 40", en: "104-60=44=1.1\\times 40"}}
+    voix:
+      fr: ["Exercice de type examen. Des sinistres ont pour premier quartile cinquante, et pour troisième quartile quatre-vingt-dix, en milliers de francs CFA. L'inflation les augmente de dix pour cent, puis on ajoute cinq de frais fixes à chacun. Quels sont les nouveaux quartiles, et le nouvel écart interquartile ? Mets la vidéo sur pause.",
+           "Augmenter de dix pour cent, c'est multiplier par un virgule un. Un virgule un fois cinquante donne cinquante-cinq. On ajoute cinq, le premier quartile devient soixante.",
+           "Un virgule un fois quatre-vingt-dix donne quatre-vingt-dix-neuf. On ajoute cinq, le troisième quartile devient cent quatre.",
+           "Le nouvel écart est cent quatre moins soixante, soit quarante-quatre. C'est bien un virgule un fois l'ancien écart, quarante. Les frais fixes n'ont eu aucun effet sur la dispersion."]
+      en: ["Exam-style exercise. A set of claims has a first quartile of fifty and a third quartile of ninety, in thousands of CFA francs. Inflation raises them by ten percent, then a fixed cost of five is added to each. What are the new quartiles, and the new interquartile range? Pause the video.",
+           "Raising by ten percent means multiplying by one point one. One point one times fifty gives fifty-five. We add five, and the first quartile becomes sixty.",
+           "One point one times ninety gives ninety-nine. We add five, and the third quartile becomes one hundred and four.",
+           "The new interquartile range is one hundred and four minus sixty, which is forty-four. It is indeed one point one times the old one, forty. The fixed cost had no effect on the spread."]
+
+  # ------------------------------------------------------------------ chapitre 3 · boîte à moustaches (S2.06)
+  - type: scene
+    titre: {fr: "CHAPITRE 3", en: "CHAPTER 3"}
+    sous_titre: {fr: "la boîte à moustaches", en: "the box plot"}
+    decor: salle-de-classe
+    decor_trace: true
+    ambiance: salle-de-classe
+    profondeur: 24
+    objets: [{nom: loupe, x: 1000, y: 580, hauteur: 260, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: lina-surprise, x: 330, hauteur: 520}]
+    bulles: [{texte: {fr: "Une boîte… avec des moustaches ?", en: "A box… with whiskers?"}, x: 1320, y: 340, largeur: 460, a: [0, 0.6]}]
+    voix:
+      fr: ["Chapitre trois. Peut-on voir le centre, la dispersion et les valeurs bizarres sur un seul dessin ? Oui, avec la boîte à moustaches.",
+           "Ce graphique a été popularisé par le statisticien américain John Tukey dans les années soixante-dix. Il tient en quelques traits, et on le trouve aujourd'hui dans tous les logiciels de statistique."]
+      en: ["Chapter three. Can we see the centre, the spread and the strange values in a single picture? Yes, with the box plot.",
+           "This chart was made popular by the American statistician John Tukey in the nineteen seventies. It takes only a few strokes, and today it is found in every statistics package."]
+
+  - type: definition
+    style: tableau
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "boîte à moustaches", en: "box plot"}
+    hypotheses:
+      fr: "La boîte va du premier au troisième quartile, un trait marque la médiane.\nLes moustaches vont jusqu'aux dernières valeurs situées entre les deux limites.\nUne valeur au-delà des limites est atypique : on la marque par un point."
+      en: "The box goes from the first to the third quartile, a line marks the median.\nThe whiskers reach the last values located between the two fences.\nA value beyond the fences is an outlier: it is marked with a dot."
+    formule: {fr: 'Q_1-1{,}5\,(Q_3-Q_1)\qquad Q_3+1{,}5\,(Q_3-Q_1)', en: 'Q_1-1.5\,(Q_3-Q_1)\qquad Q_3+1.5\,(Q_3-Q_1)'}
+    lecture: {fr: "Les deux limites : un écart et demi de chaque côté", en: "The two fences: one and a half ranges on each side"}
+    voix:
+      fr: ["Définition. La boîte va du premier au troisième quartile, et un trait marque la médiane. De chaque côté, une moustache va jusqu'à la dernière valeur située entre deux limites. Une valeur au-delà est dite atypique, et on la marque par un point.",
+           "Les limites se calculent ainsi. Le premier quartile moins un virgule cinq fois l'écart interquartile, et le troisième quartile plus un virgule cinq fois l'écart interquartile. Attention, dans certains cours, les moustaches vont simplement du minimum au maximum."]
+      en: ["Definition. The box goes from the first to the third quartile, and a line marks the median. On each side, a whisker reaches the last value located between two fences. A value beyond them is called an outlier, and it is marked with a dot.",
+           "The fences are computed like this. The first quartile minus one point five times the interquartile range, and the third quartile plus one point five times the interquartile range. Be careful, in some courses, the whiskers simply go from the minimum to the maximum."]
+
+  - type: vecto
+    titre: {fr: "EXEMPLE 3.1", en: "EXAMPLE 3.1"}
+    sous_titre: {fr: "construire la boîte, trait par trait", en: "building the box, stroke by stroke"}
+    animation: boite_moustaches
+    pleine: true
+    donnees:
+      series: [{nom: {fr: "ligne A, avec le jour de panne", en: "line A, with the breakdown day"}, valeurs: [6, 7, 8, 9, 9, 10, 11, 11, 12, 13, 30]}]
+      axe: {min: 0, max: 32, pas: 4}
+      unite: {fr: "attente (minutes)", en: "wait (minutes)"}
+    etapes: [[0, 0.1], [1, 0.0], [2, 0.0], [3, 0.0]]
+    voix:
+      fr: ["Exemple résolu. Voici les attentes de la ligne A, avec le jour de panne à trente minutes.",
+           "On trace les trois quartiles. Huit, dix et douze minutes. La boîte va de huit à douze, et le trait de la médiane est à dix.",
+           "On calcule les limites. L'écart interquartile vaut quatre, et un virgule cinq fois quatre égale six. En bas, huit moins six égale deux. En haut, douze plus six égale dix-huit.",
+           "La plus petite valeur au-dessus de deux est six, et la plus grande valeur sous dix-huit est treize. Les moustaches s'arrêtent là. Trente minutes dépasse dix-huit. C'est une valeur atypique, on la marque par un point."]
+      en: ["Worked example. Here are the waits on line A, with the breakdown day at thirty minutes.",
+           "We draw the three quartiles. Eight, ten and twelve minutes. The box goes from eight to twelve, and the median line is at ten.",
+           "We compute the fences. The interquartile range is four, and one point five times four equals six. At the bottom, eight minus six equals two. At the top, twelve plus six equals eighteen.",
+           "The smallest value above two is six, and the largest value below eighteen is thirteen. The whiskers stop there. Thirty minutes is beyond eighteen. It is an outlier, and we mark it with a dot."]
+
+  - type: vecto
+    titre: {fr: "EXEMPLE 3.2", en: "EXAMPLE 3.2"}
+    sous_titre: {fr: "comparer les deux lignes", en: "comparing the two lines"}
+    animation: boite_moustaches
+    donnees:
+      series:
+        - {nom: {fr: "ligne A", en: "line A"}, valeurs: [6, 7, 8, 9, 9, 10, 11, 11, 12, 13, 14]}
+        - {nom: {fr: "ligne B", en: "line B"}, valeurs: [1, 2, 3, 5, 8, 10, 12, 15, 17, 18, 19]}
+      axe: {min: 0, max: 20, pas: 2}
+      unite: {fr: "attente (minutes)", en: "wait (minutes)"}
+    etapes: [[0, 0.1], [1, 0.0], [2, 0.0]]
+    perso: lina-joie
+    bulle: {fr: "Je prends la ligne A !", en: "I take line A!"}
+    a_bulle: [3, 0.2]
+    voix:
+      fr: ["Comparons maintenant les deux lignes, sans jour de panne. Sur la ligne A, la boîte va de huit à douze, et les moustaches de six à quatorze.",
+           "Sur la ligne B, la boîte va de trois à dix-sept, et les moustaches de un à dix-neuf. Aucune valeur n'est atypique, ni d'un côté ni de l'autre.",
+           "Les deux traits de médiane sont alignés sur dix minutes. Mais la boîte de la ligne B est bien plus large, quatorze minutes contre quatre.",
+           "Voilà la réponse à la question du début. Le centre est le même, mais la ligne A est régulière. Pour arriver à l'heure, Lina prend la ligne A."]
+      en: ["Now let us compare the two lines, without the breakdown day. On line A, the box goes from eight to twelve, and the whiskers from six to fourteen.",
+           "On line B, the box goes from three to seventeen, and the whiskers from one to nineteen. No value is an outlier, on either side.",
+           "The two median lines are aligned on ten minutes. But the box of line B is much wider, fourteen minutes against four.",
+           "Here is the answer to the opening question. The centre is the same, but line A is regular. To be on time, Lina takes line A."]
+
+  - type: erreur
+    titre: {fr: "ERREUR FRÉQUENTE", en: "COMMON MISTAKE"}
+    bulle: {fr: "Long, donc plein !", en: "Long, so full!"}
+    faux: {fr: '\text{partie longue}\Rightarrow\text{plus de valeurs}', en: '\text{long part}\Rightarrow\text{more values}'}
+    explication: {fr: '\text{chaque partie}\approx 25\ \%\ \text{des valeurs}', en: '\text{each part}\approx 25\%\ \text{of the values}'}
+    cartouche: {fr: "Deux moustaches et deux moitiés de boîte : quatre parts d'environ un quart.", en: "Two whiskers and two halves of the box: four parts of about one quarter."}
+    correction: {fr: '\text{partie longue}\Rightarrow\text{valeurs dispersées}', en: '\text{long part}\Rightarrow\text{spread-out values}'}
+    voix:
+      fr: ["Erreur fréquente, croire que la partie la plus longue du dessin contient le plus de valeurs.",
+           "Les quartiles coupent les données en quatre parts d'effectifs presque égaux. Chaque moustache et chaque moitié de boîte contient environ un quart des valeurs. Une partie longue dit seulement que ces valeurs sont plus dispersées."]
+      en: ["A common mistake is believing that the longest part of the picture holds the most values.",
+           "The quartiles cut the data into four parts of almost equal size. Each whisker and each half of the box holds about one quarter of the values. A long part only says that these values are more spread out."]
+
+  - type: qcm
+    sous_titre: {fr: "exercice 3.1 · application", en: "exercise 3.1 · direct application"}
+    pause: 6
+    enonce:
+      fr: "Une boîte à moustaches sans valeur atypique : minimum 2, quartiles 5, 6 et 12, maximum 15. Quelle part des valeurs environ se trouve entre 6 et 12 ?"
+      en: "A box plot without outliers: minimum 2, quartiles 5, 6 and 12, maximum 15. About what share of the values lies between 6 and 12?"
+    choix:
+      - {fr: "25 %", en: "25%"}
+      - {fr: "46 %", en: "46%"}
+      - {fr: "50 %", en: "50%"}
+    bonne: 0
+    barrer: [{choix: 1, a: [1, 0.2]}, {choix: 2, a: [1, 0.7]}]
+    a_bonne: [2, 0.2]
+    voix:
+      fr: ["À toi ! Une boîte à moustaches, sans valeur atypique, a pour minimum deux, pour quartiles cinq, six et douze, et pour maximum quinze. Quelle part des valeurs se trouve environ entre six et douze ? Vingt-cinq, quarante-six ou cinquante pour cent ? Mets la vidéo sur pause.",
+           "Quarante-six pour cent, c'est la longueur six divisée par l'étendue treize. Mais une longueur n'est pas un effectif. Cinquante pour cent, c'est toute la boîte, de cinq à douze.",
+           "La bonne réponse est A, vingt-cinq pour cent. Entre la médiane et le troisième quartile, il y a toujours environ un quart des valeurs."]
+      en: ["Your turn! A box plot, without outliers, has a minimum of two, quartiles of five, six and twelve, and a maximum of fifteen. About what share of the values lies between six and twelve? Twenty-five, forty-six or fifty percent? Pause the video.",
+           "Forty-six percent is the length six divided by the range thirteen. But a length is not a count. Fifty percent is the whole box, from five to twelve.",
+           "The right answer is A, twenty-five percent. Between the median and the third quartile, there is always about one quarter of the values."]
+
+  - type: exercice
+    sous_titre: {fr: "exercice 3.2 · intermédiaire", en: "exercise 3.2 · intermediate"}
+    pause: 7
+    enonce:
+      fr: "Âges dans une agence : Q1 = 20 ans, Q3 = 32 ans.\n48 ans est-il un âge atypique ? Et 55 ans ?"
+      en: "Ages at a branch: Q1 = 20 years, Q3 = 32 years.\nIs 48 an outlier? What about 55?"
+    lignes:
+      - {largeur: 820, tex: {fr: '1{,}5\times(32-20)=1{,}5\times 12=18', en: '1.5\times(32-20)=1.5\times 12=18'}, a: [1, 0.2]}
+      - {largeur: 820, tex: '20-18=2\qquad 32+18=50', a: [2, 0.2]}
+    resultat: {tex: {fr: '48\leq 50\ \text{: non}\qquad 55>50\ \text{: oui}', en: '48\leq 50\text{: no}\qquad 55>50\text{: yes}'}}
+    voix:
+      fr: ["Exercice intermédiaire. Les âges des clients d'une agence ont pour premier quartile vingt ans, et pour troisième quartile trente-deux ans. Un client de quarante-huit ans est-il atypique ? Et un client de cinquante-cinq ans ? Mets la vidéo sur pause.",
+           "L'écart interquartile vaut trente-deux moins vingt, soit douze ans. On multiplie par un virgule cinq, et on trouve dix-huit.",
+           "La limite basse est vingt moins dix-huit, soit deux ans. La limite haute est trente-deux plus dix-huit, soit cinquante ans.",
+           "Quarante-huit ans est sous la limite, ce client n'est pas atypique. Cinquante-cinq ans la dépasse, ce client est atypique. Cela ne veut pas dire que son âge est faux, seulement qu'il mérite un regard."]
+      en: ["Intermediate exercise. The ages of the customers of a branch have a first quartile of twenty years and a third quartile of thirty-two years. Is a forty-eight-year-old customer an outlier? What about a fifty-five-year-old? Pause the video.",
+           "The interquartile range is thirty-two minus twenty, which is twelve years. We multiply by one point five, and we find eighteen.",
+           "The lower fence is twenty minus eighteen, which is two years. The upper fence is thirty-two plus eighteen, which is fifty years.",
+           "Forty-eight is below the fence, so this customer is not an outlier. Fifty-five is beyond it, so this customer is an outlier. It does not mean the age is wrong, only that it deserves a look."]
+
+  # ------------------------------------------------------------------ exercice de synthèse
+  - type: exercice
+    sous_titre: {fr: "exercice de synthèse · type examen", en: "final exercise · exam style"}
+    pause: 10
+    enonce:
+      fr: "15 sinistres : 20, 25, 30, 40, 45, 50, 55, 60, 70,\n75, 80, 100, 110, 120, 210 (milliers de F CFA).\nQuartiles ? Écart interquartile ? 210 est-il atypique ?"
+      en: "15 claims: 20, 25, 30, 40, 45, 50, 55, 60, 70,\n75, 80, 100, 110, 120, 210 (thousand CFA F).\nQuartiles? Interquartile range? Is 210 an outlier?"
+    lignes:
+      - {largeur: 820, tex: {fr: '15\times 0{,}25=3{,}75\ \rightarrow\ Q_1=x_{(4)}=40', en: '15\times 0.25=3.75\ \rightarrow\ Q_1=x_{(4)}=40'}, a: [1, 0.2]}
+      - {largeur: 820, tex: {fr: '15\times 0{,}5=7{,}5\ \rightarrow\ Me=x_{(8)}=60', en: '15\times 0.5=7.5\ \rightarrow\ Me=x_{(8)}=60'}, a: [2, 0.1]}
+      - {largeur: 820, tex: {fr: '15\times 0{,}75=11{,}25\ \rightarrow\ Q_3=x_{(12)}=100', en: '15\times 0.75=11.25\ \rightarrow\ Q_3=x_{(12)}=100'}, a: [2, 0.6]}
+    resultat: {tex: 'Q_3-Q_1=100-40=60'}
+    voix:
+      fr: ["Voici la question d'examen annoncée au début. L'entreprise fictive Actu-Basics Assurance a payé quinze sinistres, affichés à l'écran, du plus petit, vingt mille francs, au plus gros, deux cent dix mille francs. Calcule les trois quartiles et l'écart interquartile. Dis si le montant de deux cent dix est atypique, puis trace la boîte. Mets la vidéo sur pause.",
+           "Quinze fois zéro virgule vingt-cinq égale trois virgule soixante-quinze. On arrondit au-dessus, rang quatre. Le premier quartile vaut quarante.",
+           "Quinze fois zéro virgule cinq égale sept virgule cinq, rang huit, et la médiane vaut soixante. Quinze fois zéro virgule soixante-quinze égale onze virgule vingt-cinq, rang douze, et le troisième quartile vaut cent.",
+           "L'écart interquartile vaut cent moins quarante, soit soixante, donc soixante mille francs."]
+      en: ["Here is the exam question announced at the start. The fictional company Actu-Basics Insurance paid fifteen claims, shown on screen, from the smallest, twenty thousand francs, to the largest, two hundred and ten thousand francs. Compute the three quartiles and the interquartile range. Say whether the amount of two hundred and ten is an outlier, then draw the box plot. Pause the video.",
+           "Fifteen times zero point two five equals three point seven five. We round up, rank four. The first quartile is forty.",
+           "Fifteen times zero point five equals seven point five, rank eight, and the median is sixty. Fifteen times zero point seven five equals eleven point two five, rank twelve, and the third quartile is one hundred.",
+           "The interquartile range is one hundred minus forty, which is sixty, so sixty thousand francs."]
+
+  - type: vecto
+    titre: {fr: "CORRECTION", en: "SOLUTION"}
+    sous_titre: {fr: "la boîte des quinze sinistres", en: "the box plot of the fifteen claims"}
+    animation: boite_moustaches
+    pleine: true
+    donnees:
+      series: [{nom: {fr: "quinze sinistres", en: "fifteen claims"}, valeurs: [20, 25, 30, 40, 45, 50, 55, 60, 70, 75, 80, 100, 110, 120, 210]}]
+      axe: {min: 0, max: 220, pas: 20}
+      unite: {fr: "montant (milliers de F CFA)", en: "amount (thousand CFA F)"}
+    etapes: [[0, 0.0], [0, 0.5], [1, 0.0], [2, 0.0]]
+    voix:
+      fr: ["Traçons la boîte à moustaches. On place les quinze montants sur l'axe, puis la boîte de quarante à cent, avec le trait de la médiane à soixante.",
+           "Un virgule cinq fois soixante égale quatre-vingt-dix. La limite basse est quarante moins quatre-vingt-dix, soit moins cinquante. Aucun montant n'est en dessous. La limite haute est cent plus quatre-vingt-dix, soit cent quatre-vingt-dix.",
+           "La moustache de gauche s'arrête à vingt, le plus petit montant. Celle de droite s'arrête à cent vingt, le dernier montant sous la limite. Deux cent dix dépasse cent quatre-vingt-dix, ce sinistre est donc atypique. L'actuaire ne l'efface pas. Il cherche à le comprendre."]
+      en: ["Let us draw the box plot. We place the fifteen amounts on the axis, then the box from forty to one hundred, with the median line at sixty.",
+           "One point five times sixty equals ninety. The lower fence is forty minus ninety, which is minus fifty. No amount lies below it. The upper fence is one hundred plus ninety, which is one hundred and ninety.",
+           "The left whisker stops at twenty, the smallest amount. The right one stops at one hundred and twenty, the last amount below the fence. Two hundred and ten is beyond one hundred and ninety, so this claim is an outlier. The actuary does not erase it. The actuary tries to understand it."]
+
+  # ------------------------------------------------------------------ clôture
+  - type: scene
+    titre: {fr: "RÉSUMÉ", en: "SUMMARY"}
+    x_liste: 640
+    liste:
+      - {texte: {fr: "Quantile : ranger, n fois p, lire au bon rang", en: "Quantile: sort, n times p, read at the rank"}, a: [0, 0.2]}
+      - {texte: {fr: "En classes : interpoler dans la classe", en: "Grouped data: interpolate in the class"}, a: [0, 0.7]}
+      - {texte: {fr: "Étendue : sensible. Écart interquartile : robuste", en: "Range: sensitive. Interquartile range: robust"}, a: [1, 0.1]}
+      - {texte: {fr: "Boîte : quartiles, moustaches, atypiques", en: "Box plot: quartiles, whiskers, outliers"}, a: [2, 0.1]}
+    persos: [{nom: lina-joie, x: 330, hauteur: 520}]
+    voix:
+      fr: ["Résumons. Pour un quantile, on range les valeurs, on calcule n fois p, et on lit la valeur au bon rang. Dans un tableau en classes, on interpole sur les fréquences cumulées.",
+           "L'étendue mesure toute la largeur des données, mais une seule valeur extrême suffit à la changer. L'écart interquartile mesure la moitié centrale, et il est robuste.",
+           "Enfin, la boîte à moustaches montre les trois quartiles, deux moustaches et les valeurs atypiques. C'est l'outil idéal pour comparer des groupes."]
+      en: ["Let us sum up. For a quantile, we sort the values, compute n times p, and read the value at the right rank. In a grouped table, we interpolate on the cumulative frequencies.",
+           "The range measures the full width of the data, but a single extreme value is enough to change it. The interquartile range measures the middle half, and it is robust.",
+           "Finally, the box plot shows the three quartiles, two whiskers and the outliers. It is the ideal tool to compare groups."]
+
+  - type: retenir
+    bruitages: [{nom: jingle, a: [2, 1.0, 0.4], volume: 2.5}]
+    pause_fin: 3.0
+    formule: {fr: 'EI=Q_3-Q_1\qquad Q_3+1{,}5\times EI', en: 'IQR=Q_3-Q_1\qquad Q_3+1.5\times IQR'}
+    phrase:
+      fr: "Le centre ne suffit pas : regarde toujours la dispersion avant de comparer."
+      en: "The centre is not enough: always look at the spread before comparing."
+    bulle: {fr: "Ta réponse en commentaire !", en: "Your answer in the comments!"}
+    suite: {fr: "Vidéo 9 : Variance, écart-type et score z", en: "Video 9: Variance, standard deviation and z-scores"}
+    voix:
+      fr: ["À retenir, deux groupes peuvent avoir le même centre et des dispersions très différentes. Regarde toujours l'écart interquartile avant de comparer.",
+           "Et toi, voici ta question. Préfères-tu un bus régulier, ou un bus parfois très rapide et parfois très lent ? Dis-le en commentaire, et explique ton choix ! Si cet épisode t'a aidé, clique sur j'aime, partage la vidéo et abonne-toi pour suivre le parcours statistique.",
+           "Merci d'avoir suivi cet épisode, et bravo d'être allé jusqu'au bout ! Dans la prochaine vidéo, on mesurera la dispersion autour de la moyenne, avec la variance, l'écart-type et le score z. À très bientôt !"]
+      en: ["Key takeaway, two groups can have the same centre and very different spreads. Always look at the interquartile range before comparing.",
+           "Now here is your question. Would you rather have a regular bus, or a bus that is sometimes very fast and sometimes very slow? Tell us in the comments, and explain your choice! If this episode helped you, like the video, share it and subscribe to follow the statistics path.",
+           "Thanks for watching this episode, and well done for making it to the end! In the next video, we will measure spread around the mean, with the variance, the standard deviation and the z-score. See you very soon!"]
+
+verifier:
+  - {expression: "11 * 0.25", attendu: 2.75, tolerance: 0.000001, libelle: "Ex. 1.1 : np pour Q1, rang 3"}
+  - {expression: "11 * 0.5", attendu: 5.5, tolerance: 0.000001, libelle: "Ex. 1.1 : np pour la médiane, rang 6"}
+  - {expression: "11 * 0.75", attendu: 8.25, tolerance: 0.000001, libelle: "Ex. 1.1 : np pour Q3, rang 9"}
+  - {expression: "(7 + 9) / 2", attendu: 8, libelle: "Ex. 1.2 : Q1"}
+  - {expression: "(12 + 14) / 2", attendu: 13, libelle: "Ex. 1.2 : médiane"}
+  - {expression: "(18 + 20) / 2", attendu: 19, libelle: "Ex. 1.2 : Q3"}
+  - {expression: "7 + 0.75 * 2", attendu: 8.5, tolerance: 0.000001, libelle: "Bon à savoir : tableur, position 11 fois 0,25 + 1 = 3,75"}
+  - {expression: "10 + 10 * (0.25 - 0.15) / (0.50 - 0.15)", attendu: 12.857143, tolerance: 0.00001, libelle: "Ex. 1.3 : Q1 interpolé"}
+  - {expression: "7 * 0.25", attendu: 1.75, tolerance: 0.000001, libelle: "Exercice 1.1 : rang 2"}
+  - {expression: "7 * 0.75", attendu: 5.25, tolerance: 0.000001, libelle: "Exercice 1.1 : rang 6"}
+  - {expression: "(24 + 30) / 2", attendu: 27, libelle: "Exercice 1.2 : médiane"}
+  - {expression: "(60 + 95) / 2", attendu: 77.5, tolerance: 0.000001, libelle: "Exercice 1.2 : 90e centile"}
+  - {expression: "(6 + 7 + 8 + 9 + 9 + 10 + 11 + 11 + 12 + 13 + 14) / 11", attendu: 10, tolerance: 0.000001, libelle: "Ex. 2.1 : moyenne A"}
+  - {expression: "(1 + 2 + 3 + 5 + 8 + 10 + 12 + 15 + 17 + 18 + 19) / 11", attendu: 10, tolerance: 0.000001, libelle: "Ex. 2.1 : moyenne B"}
+  - {expression: "14 - 6", attendu: 8, libelle: "Ex. 2.1 : étendue A"}
+  - {expression: "19 - 1", attendu: 18, libelle: "Ex. 2.1 : étendue B"}
+  - {expression: "12 - 8", attendu: 4, libelle: "Ex. 2.1 : écart interquartile A"}
+  - {expression: "17 - 3", attendu: 14, libelle: "Ex. 2.1 : écart interquartile B"}
+  - {expression: "30 - 6", attendu: 24, libelle: "Ex. 2.2 : étendue avec la panne"}
+  - {expression: "900 - 300", attendu: 600, libelle: "Exercice 2.1 : étendue"}
+  - {expression: "650 - 350", attendu: 300, libelle: "Exercice 2.1 : écart interquartile"}
+  - {expression: "1.1 * 50 + 5", attendu: 60, tolerance: 0.000001, libelle: "Exercice 2.2 : Q1"}
+  - {expression: "1.1 * 90 + 5", attendu: 104, tolerance: 0.000001, libelle: "Exercice 2.2 : Q3"}
+  - {expression: "1.1 * (90 - 50)", attendu: 44, tolerance: 0.000001, libelle: "Exercice 2.2 : écart"}
+  - {expression: "8 - 1.5 * 4", attendu: 2, tolerance: 0.000001, libelle: "Ex. 3.1 : limite basse"}
+  - {expression: "12 + 1.5 * 4", attendu: 18, tolerance: 0.000001, libelle: "Ex. 3.1 : limite haute"}
+  - {expression: "3 - 1.5 * 14", attendu: -18, tolerance: 0.000001, libelle: "Ex. 3.2 : limite basse B, aucune valeur atypique"}
+  - {expression: "6 / 13 * 100", attendu: 46.15, tolerance: 0.01, libelle: "Exercice 3.1 : réponse B, longueur sur étendue"}
+  - {expression: "32 + 1.5 * (32 - 20)", attendu: 50, tolerance: 0.000001, libelle: "Exercice 3.2 : limite haute"}
+  - {expression: "20 - 1.5 * (32 - 20)", attendu: 2, tolerance: 0.000001, libelle: "Exercice 3.2 : limite basse"}
+  - {expression: "15 * 0.25", attendu: 3.75, tolerance: 0.000001, libelle: "Synthèse : rang 4"}
+  - {expression: "15 * 0.75", attendu: 11.25, tolerance: 0.000001, libelle: "Synthèse : rang 12"}
+  - {expression: "40 - 1.5 * 60", attendu: -50, tolerance: 0.000001, libelle: "Synthèse : limite basse"}
+  - {expression: "100 + 1.5 * 60", attendu: 190, tolerance: 0.000001, libelle: "Synthèse : limite haute"}

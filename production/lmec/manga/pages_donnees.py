@@ -293,7 +293,8 @@ def page_tri(d: dict, lg: str) -> Plan:
     [{texte, case, a}] ; facultatifs : titre, bulle, a_bulle, perso. Par défaut, les cartes partent l'une après
     l'autre, réparties sur toutes les répliques.
     Exercice (DEC-058) : `enonce: true` pose d'abord toutes les cartes en attente sous les cases (énoncé complet,
-    dès `a_enonce`, par défaut réplique 0 ; ou `a_enonce` de chaque carte), puis chacune vole vers sa case à son `a`."""
+    dès `a_enonce`, par défaut réplique 0 ; ou `a_enonce` de chaque carte), puis chacune vole vers sa case à son `a`.
+    `hauteur_case` (470 px par défaut) : la réduire laisse la place à une troisième rangée de cartes en attente."""
     p = Plan(tr(d["voix"], lg))
     haut = _titre(p, d, lg)
     cases = [tr(c, lg) for c in d["cases"]]
@@ -303,7 +304,7 @@ def page_tri(d: dict, lg: str) -> Plan:
     p.cases = [Case(A, (-1, 0.0))]
     n = len(cases)
     largeur = (A[2] - A[0] - 80 - (n - 1) * 30) / n
-    haut_case = 470
+    haut_case = int(d.get("hauteur_case", 470))
     boites = []
     for i, nom in enumerate(cases):
         x = A[0] + 40 + i * (largeur + 30)
