@@ -4,6 +4,7 @@ sont incohérentes et renvoie le nombre d'étapes, c'est-à-dire d'instants à c
 from __future__ import annotations
 
 import math
+from fractions import Fraction
 
 from ..pages import PageInvalide
 
@@ -130,6 +131,83 @@ def histogramme(d: dict) -> int:
     if len({round(b[i + 1] - b[i], 9) for i in range(len(n))}) != 1:
         raise PageInvalide("vecto histogramme : classes d'amplitude égale")
     return 4
+
+
+def rang_quantile(p, n: int) -> tuple[int, int]:
+    """Rangs (à partir de 1) des valeurs rangées qui donnent le quantile d'ordre p : (k, k) avec k = ⌈np⌉ si np
+    n'est pas entier, (np, np + 1), à moyenner, sinon. Même règle que la médiane de la vidéo 7."""
+    np_ = Fraction(str(p)) * n
+    if np_.denominator == 1:
+        return int(np_), int(np_) + 1
+    k = math.ceil(np_)
+    return k, k
+
+
+def quantile(valeurs, p) -> float:
+    """Quantile d'ordre p d'une série, avec la règle de rang_quantile."""
+    v = sorted(valeurs)
+    i, j = rang_quantile(p, len(v))
+    return (v[i - 1] + v[j - 1]) / 2
+
+
+def _ordre(p):
+    if not isinstance(p, (int, float)) or not 0 < p < 1:
+        raise PageInvalide("vecto : l'ordre d'un quantile est strictement entre 0 et 1")
+
+
+def quantiles_rangs(d: dict) -> int:
+    """Des valeurs en désordre se rangent, reçoivent leur rang, puis chaque quantile est lu à son rang (np arrondi
+    au-dessus, ou moyenne de deux voisines si np est entier). `quantiles` : [{ordre, nom}], nom en mathtext.
+    Étapes : valeurs observées ; valeurs rangées et rangs ; une par quantile."""
+    _exiger(d, "valeurs", "quantiles")
+    if not 4 <= len(d["valeurs"]) <= 15 or not 1 <= len(d["quantiles"]) <= 3:
+        raise PageInvalide("vecto quantiles_rangs : 4 à 15 valeurs, 1 à 3 quantiles")
+    for q in d["quantiles"]:
+        _exiger(q, "ordre", "nom")
+        _ordre(q["ordre"])
+    return 2 + len(d["quantiles"])
+
+
+def quantile_cumule(d: dict) -> int:
+    """Polygone des fréquences cumulées et lecture d'un quantile par interpolation dans sa classe. Étapes : axes et
+    polygone ; droite horizontale à la hauteur p ; descente vers l'axe ; calcul de l'interpolation."""
+    _exiger(d, "bornes", "effectifs", "ordre", "nom")
+    b, n = d["bornes"], d["effectifs"]
+    if len(b) != len(n) + 1 or not 2 <= len(n) <= 8 or any(b[i + 1] <= b[i] for i in range(len(n))) or min(n) <= 0:
+        raise PageInvalide("vecto quantile_cumule : bornes croissantes, une de plus que d'effectifs positifs (2 à 8)")
+    _ordre(d["ordre"])
+    return 4
+
+
+def dispersion(d: dict) -> int:
+    """Étendue et écart interquartile d'une même série sur un axe ; avec `glisse` (nouvelle plus grande valeur), le
+    maximum s'éloigne : l'étendue s'étire, l'écart interquartile ne bouge pas.
+    Étapes : axe et valeurs ; étendue ; écart interquartile ; [valeur qui glisse]."""
+    _exiger(d, "valeurs", "axe")
+    _axe(d["axe"], "des valeurs")
+    v = list(d["valeurs"]) + ([d["glisse"]] if "glisse" in d else [])
+    if not 4 <= len(d["valeurs"]) <= 15 or not all(d["axe"]["min"] <= x <= d["axe"]["max"] for x in v):
+        raise PageInvalide("vecto dispersion : 4 à 15 valeurs, toutes sur l'axe")
+    if "glisse" in d:
+        if d["glisse"] <= max(d["valeurs"]):
+            raise PageInvalide("vecto dispersion : la valeur qui glisse devient plus grande que toutes les autres")
+        return 4
+    return 3
+
+
+def boite_moustaches(d: dict) -> int:
+    """Une série : la boîte à moustaches se construit à partir des points. Étapes : axe et points ; boîte (quartiles
+    et médiane) ; limites à 1,5 écart interquartile ; moustaches et valeurs atypiques.
+    Deux séries : les deux boîtes sur le même axe. Étapes : première ; seconde ; écarts interquartiles comparés."""
+    _exiger(d, "series", "axe")
+    _axe(d["axe"], "des valeurs")
+    if not 1 <= len(d["series"]) <= 2:
+        raise PageInvalide("vecto boite_moustaches : une ou deux séries")
+    for s in d["series"]:
+        _exiger(s, "nom", "valeurs")
+        if not 4 <= len(s["valeurs"]) <= 20 or not all(d["axe"]["min"] <= x <= d["axe"]["max"] for x in s["valeurs"]):
+            raise PageInvalide("vecto boite_moustaches : 4 à 20 valeurs par série, toutes sur l'axe")
+    return 4 if len(d["series"]) == 1 else 3
 
 
 def portefeuille(d: dict) -> int:
@@ -330,8 +408,10 @@ def grands_nombres(d: dict) -> int:
 
 
 ANIMATIONS = {f.__name__: f for f in (axe_tronque, double_echelle, surface, puissances_10, somme, ecarts_moyenne,
-                                      fraction_grille, histogramme, portefeuille, croissance, actualisation, fractionnement, perpetuite, amortissement, prix_rendement,
-                                      arbre_bayes, binomiale_poisson, mediane_moyenne, densite_survie, grands_nombres)}
+                                      fraction_grille, histogramme, quantiles_rangs, quantile_cumule, dispersion, boite_moustaches,
+                                      portefeuille, croissance, actualisation, fractionnement, perpetuite, amortissement, prix_rendement,
+                                      arbre_bayes, binomiale_poisson, mediane_moyenne, densite_survie,
+                                      grands_nombres)}
 
 
 # ---------------------------------------------------------------- Parcours mathématiques 1 (second degré)
