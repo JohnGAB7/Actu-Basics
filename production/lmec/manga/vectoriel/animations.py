@@ -1594,6 +1594,126 @@ def grands_nombres(o, d):
     return [e_axes, e_chemin, e_entonnoir, e_carte]
 
 
+# ---------------------------------------------------------------- charge totale : Poisson composé et loi normale
+def charge_totale(o, d):
+    """Charge totale S = X1 + … + XN d'un portefeuille (N de Poisson de moyenne `frequence`, sévérité exponentielle
+    de moyenne `exponentielle` ou discrète `valeurs` / `probabilites`) : histogramme de `simulations` années simulées,
+    espérance et écart-type, courbe normale de même moyenne et de même variance, aire au-delà du `seuil`."""
+    import random
+    mn, lg = o.mn, o.lg
+    x0, y0, x1, y1 = o.zone
+    lam = float(d["frequence"])
+    if "exponentielle" in d:
+        th = float(d["exponentielle"])
+        ex, ex2 = th, 2 * th * th
+        tirage = lambda r: r.expovariate(1 / th)                                   # noqa: E731
+    else:
+        vals, prs = [float(v) for v in d["valeurs"]], [float(q) for q in d["probabilites"]]
+        ex = sum(v * q for v, q in zip(vals, prs))
+        ex2 = sum(v * v * q for v, q in zip(vals, prs))
+        tirage = lambda r: r.choices(vals, prs)[0]                                  # noqa: E731
+    es, sd = lam * ex, math.sqrt(lam * ex2)
+    s = float(d["seuil"])
+    rng = random.Random(int(d.get("graine", 5)))
+    nsim = int(d.get("simulations", 4000))
+    sims = []
+    for _ in range(nsim):
+        n, temps = 0, rng.expovariate(lam)
+        while temps < 1:
+            n += 1
+            temps += rng.expovariate(lam)
+        sims.append(sum(tirage(rng) for _ in range(n)))
+    lo, hi = max(0.0, es - 4 * sd), es + 4 * sd
+    nb = 32
+    largeur = (hi - lo) / nb
+    comptes = [0] * nb
+    for v in sims:
+        k = int((v - lo) / largeur)
+        if 0 <= k < nb:
+            comptes[k] += 1
+    dens = [c / (nsim * largeur) for c in comptes]
+    phi = lambda x: math.exp(-0.5 * ((x - es) / sd) ** 2) / (sd * math.sqrt(2 * math.pi))   # noqa: E731
+    ymax = max(max(dens), phi(es)) * 1.15
+    W = x1 - x0
+    xg = x0 + 0.64 * W
+    R = Repere(o, x0 + 70, y0 + 90, xg - 30, y1 - 130)
+
+    def X(v):
+        return R.x0 + (v - lo) / (hi - lo) * (R.x1 - R.x0)
+
+    def Y(v):
+        return R.y(min(v, ymax), 0, ymax)
+
+    num = lambda x, k=0: fmt(x, lg, k).replace(",", "{,}").replace(" ", r"\,")          # noqa: E731
+    barres = mn.VGroup()
+    for k, h in enumerate(dens):
+        if h <= 0:
+            continue
+        a, b = X(lo + k * largeur), X(lo + (k + 1) * largeur)
+        r = mn.Rectangle(width=o.lg_px(b - a), height=max(o.lg_px(R.y1 - Y(h)), 1e-3), color=ENCRE, stroke_width=2,
+                         fill_color=BLEU, fill_opacity=0.55)
+        r.move_to(o.px((a + b) / 2, (R.y1 + Y(h)) / 2))
+        barres.add(r)
+    pas = pas_joli(hi - lo, 4)
+    gx = mn.VGroup()
+    v = math.ceil(lo / pas) * pas
+    while v <= hi:
+        gx.add(mn.Line(o.px(X(v), R.y1), o.px(X(v), R.y1 + 14), color=ENCRE, stroke_width=4))
+        gx.add(o.texte(fmt(v, lg, 0), 24).move_to(o.px(X(v), R.y1 + 36)))
+        v += pas
+    gx.add(o.texte(mots(lg, f"charge totale S (€), {fmt(nsim, lg, 0)} années simulées",
+                        f"aggregate loss S (€), {fmt(nsim, lg, 0)} simulated years"), 26, GRIS)
+           .move_to(o.px((R.x0 + R.x1) / 2, R.y1 + 80)))
+    ligne_e = mn.DashedLine(o.px(X(es), R.y1), o.px(X(es), R.y0), color=OR, stroke_width=TRAIT)
+    et_e = o.formule(rf"E[S]={num(es)}", taille=42, couleur=OR).move_to(o.px(X(es), R.y0 - 28))
+    fleche = mn.DoubleArrow(o.px(X(es) + 6, R.y0 + 150), o.px(X(es + sd), R.y0 + 150), color=ENCRE, stroke_width=4, buff=0,
+                            tip_length=o.lg_px(18))
+    et_sd = o.formule(rf"\sigma_S={num(sd)}", taille=38, couleur=ENCRE)
+    et_sd.move_to(o.px(X(es + sd) + 20, R.y0 + 110)).shift(mn.RIGHT * et_sd.width / 2)
+    pts = [o.px(X(lo + (hi - lo) * i / 160), Y(phi(lo + (hi - lo) * i / 160))) for i in range(161)]
+    cloche = mn.VMobject(color=ALERTE, stroke_width=TRAIT).set_points_as_corners(pts)
+    xs_ = min(max(s, lo), hi)
+    aire = mn.Polygon(*([o.px(X(xs_), R.y1)] + [o.px(X(xs_ + (hi - xs_) * i / 80), Y(phi(xs_ + (hi - xs_) * i / 80)))
+                                               for i in range(81)] + [o.px(X(hi), R.y1)]),
+                      color=ALERTE, stroke_width=0, fill_color=ALERTE, fill_opacity=0.6)
+    ligne_s = mn.DashedLine(o.px(X(xs_), R.y1), o.px(X(xs_), R.y0 + 250), color=ENCRE, stroke_width=4)
+    et_s = o.formule(num(s), taille=36, couleur=ENCRE).move_to(o.px(X(xs_), R.y0 + 225))
+    z = (s - es) / sd
+    p_norm = 0.5 * math.erfc(z / math.sqrt(2))
+    p_sim = sum(v > s for v in sims) / nsim
+    xc = xg + (x1 - xg) / 2
+    larg = o.lg_px(x1 - xg - 30)
+
+    def ajuste(m):
+        if m.width > larg:
+            m.scale(larg / m.width)
+        return m
+    l1 = o.formule(rf"z=\dfrac{{{num(s)}-{num(es)}}}{{{num(sd)}}}={num(z, 2)}", taille=46, couleur=ENCRE)
+    l2 = o.formule(rf"P(S>{num(s)})\approx {num(100 * p_norm, 2)}\,\%", taille=48, couleur=ALERTE)
+    l3 = o.texte(mots(lg, f"simulation : {fmt(100 * p_sim, lg, 1)} %", f"simulation: {fmt(100 * p_sim, lg, 1)}%"), 30, BLEU)
+    carte = ajuste(o.carte(mn.VGroup(l1, l2, l3).arrange(mn.DOWN, buff=o.lg_px(16)), fond=BLANC))
+    carte.move_to(o.px(xc, (y0 + y1) / 2))
+    leg = o.texte(mots(lg, "loi normale de même moyenne et variance", "normal curve, same mean and variance"), 26, ALERTE)
+    ajuste(leg).move_to(o.px(xc, y0 + 60))
+    for m in (carte, leg, et_e):
+        o.dans_zone(m)
+
+    def e_hist():
+        return o.Suite([[mn.Create(R.axes()), mn.FadeIn(gx)],
+                        [mn.LaggedStart(*[mn.GrowFromEdge(b, mn.DOWN) for b in barres], lag_ratio=0.06, run_time=3)]])
+
+    def e_moments():
+        return o.Suite([[mn.Create(ligne_e), mn.Write(et_e)], [mn.GrowFromCenter(fleche), mn.Write(et_sd)]])
+
+    def e_cloche():
+        return o.Suite([[mn.Create(cloche, run_time=2.5)], [mn.FadeIn(leg)]])
+
+    def e_queue():
+        return o.Suite([[mn.Create(ligne_s), mn.Write(et_s), mn.FadeIn(aire)], [mn.FadeIn(carte, scale=1.1)]])
+
+    return [e_hist, e_moments, e_cloche, e_queue]
+
+
 # ---------------------------------------------------------------- médiane et moyenne : le milieu et le point d'équilibre
 def _dec(v: float) -> int:
     for k in (0, 1, 2):
@@ -1727,4 +1847,4 @@ def mediane_moyenne(o, d):
 
 ANIMATIONS = {f.__name__: f for f in (axe_tronque, double_echelle, surface, puissances_10, somme, ecarts_moyenne,
                                       fraction_grille, histogramme, portefeuille, croissance, actualisation, fractionnement, perpetuite, amortissement, prix_rendement,
-                                      arbre_bayes, binomiale_poisson, mediane_moyenne, densite_survie, grands_nombres)}
+                                      arbre_bayes, binomiale_poisson, mediane_moyenne, densite_survie, grands_nombres, charge_totale)}
