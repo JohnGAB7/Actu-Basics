@@ -15,6 +15,11 @@ def marge(p, n, z=Z95):
     return z * math.sqrt(p * (1 - p) / n)
 
 
+def _pc(lg):
+    """Signe pour cent d'une formule : précédé d'une espace fine en français seulement."""
+    return r"\,\%" if lg == "fr" else r"\%"
+
+
 def _abscisses(o, R, ax, taille=30):
     """Graduation horizontale sous le repère R ; renvoie (x en pixels d'une valeur, dessin)."""
     mn = o.mn
@@ -33,12 +38,12 @@ def erreur_standard_n(o, d):
     x0, y0, x1, y1 = o.zone
     mu, sg, N = d["mu"], d["sigma"], d["tailles"]
     W = x1 - x0
-    A = Repere(o, x0 + 60, y0 + 190, x0 + W * 0.50, y1 - 125)
-    B = Repere(o, x0 + W * 0.60, y0 + 190, x1 - 60, y1 - 125)
+    A = Repere(o, x0 + 60, y0 + 300, x0 + W * 0.50, y1 - 125)
+    B = Repere(o, x0 + W * 0.60, y0 + 260, x1 - 60, y1 - 125)
     XA, ga = _abscisses(o, A, d["axe_x"])
     XB, gb = _abscisses(o, B, d["axe_n"])
     es_max = d["axe_es"]["max"]
-    gb.add(B.graduation(0, es_max, d["axe_es"]["pas"], lg))
+    gb.add(B.graduation(0, es_max, d["axe_es"]["pas"], lg, dec=1))
     ga.add(o.texte(d.get("nom_x") or mots(lg, "moyenne de l'échantillon", "sample mean"), 32).move_to(o.px((A.x0 + A.x1) / 2, A.y1 + 90)))
     gb.add(o.texte(mots(lg, "taille n de l'échantillon", "sample size n"), 32).move_to(o.px((B.x0 + B.x1) / 2, B.y1 + 90)))
     base = mn.Line(o.px(A.x0, A.y1), o.px(A.x1 + 20, A.y1), color=ENCRE, stroke_width=6)
@@ -76,7 +81,7 @@ def erreur_standard_n(o, d):
         s = es(n)
         g = o.formule(rf"\dfrac{{{tex(court(sg, lg))}}}{{\sqrt{{{n}}}}}=\dfrac{{{tex(court(sg, lg))}}}{{{tex(court(math.sqrt(n), lg))}}}={tex(court(s, lg))}", taille=62)
         h = mn.VGroup(o.formule(rf"n={n}", taille=62, couleur=ALERTE), g).arrange(mn.RIGHT, buff=o.lg_px(46))
-        return o.carte(h, fond=CLAIR[OR], marge=18).move_to(o.px((x0 + x1) / 2, y0 + 72))
+        return o.carte(h, fond=CLAIR[OR], marge=18).move_to(o.px((x0 + x1) / 2, y0 + 105))
 
     etat = {}
 
@@ -126,6 +131,7 @@ def sondages_repetes(o, d):
         trait = mn.Line(o.px(X(100 * (q - m)), y), o.px(X(100 * (q + m)), y), color=c, stroke_width=9 if ok else 13)
         bouts = [mn.Line(o.px(X(100 * (q + s * m)), y - 9), o.px(X(100 * (q + s * m)), y + 9), color=c, stroke_width=7) for s in (-1, 1)]
         segs.append(mn.VGroup(trait, *bouts, mn.Dot(o.px(X(100 * q), y), radius=o.lg_px(10), color=OR, stroke_color=ENCRE, stroke_width=3)).set_z_index(4))
+        segs[-1][-1].set_z_index(6)
     xc = (R.x1 + x1) / 2 + 20
     H = y1 - y0
     larg = o.lg_px(x1 - R.x1 - 70)
@@ -137,11 +143,11 @@ def sondages_repetes(o, d):
 
     q = K[0] / n
     un = ajuster(o.carte(mn.VGroup(o.texte(mots(lg, "sondage 1", "poll 1"), 38),
-                                   o.formule(rf"\hat{{p}}={tex(court(100 * q, lg, 1))}\,\%", taille=72),
+                                   o.formule(rf"\hat{{p}}={tex(court(100 * q, lg, 1))}{_pc(lg)}", taille=72),
                                    o.formule(rf"\pm\,{tex(court(100 * marge(q, n), lg, 1))}", taille=72)).arrange(mn.DOWN, buff=o.lg_px(20)), fond=BLANC), y0 + H * 0.24)
     nb = sum(touche)
     bilan = ajuster(o.carte(mn.VGroup(o.texte(mots(lg, "touchent la vraie valeur", "hit the true value"), 36, BLEU),
-                                      o.formule(rf"\dfrac{{{nb}}}{{{len(K)}}}={tex(court(100 * nb / len(K), lg, 1))}\,\%", taille=84)).arrange(mn.DOWN, buff=o.lg_px(22)),
+                                      o.formule(rf"\dfrac{{{nb}}}{{{len(K)}}}={tex(court(100 * nb / len(K), lg, 1))}{_pc(lg)}", taille=84)).arrange(mn.DOWN, buff=o.lg_px(22)),
                             fond=CLAIR[OR]), y0 + H * 0.66)
 
     def e_axe():
@@ -173,7 +179,7 @@ def marge_sondage(o, d):
     ligne = mn.Line(o.px(X(seuil), R.y1), o.px(X(seuil), R.y0 - 10), color=ALERTE, stroke_width=9).set_z_index(3)
     nom_s = o.texte(court(seuil, lg) + pc, 42, ALERTE).move_to(o.px(X(seuil), R.y0 - 48))
     est = mn.DashedLine(o.px(X(100 * p), R.y1), o.px(X(100 * p), R.y0 - 10), color=BLEU, stroke_width=6)
-    nom_e = o.formule(rf"\hat{{p}}={tex(court(100 * p, lg, 1))}\,\%", taille=56, couleur=BLEU).move_to(o.px(X(100 * p), R.y0 - 48))
+    nom_e = o.formule(rf"\hat{{p}}={tex(court(100 * p, lg, 1))}{_pc(lg)}", taille=56, couleur=BLEU).move_to(o.px(X(100 * p), R.y0 - 48))
     if X(100 * p) - X(seuil) < 190:                                      # noms trop proches : chacun de son côté
         nom_s.move_to(o.px(X(seuil) - 70, R.y0 - 48))
         nom_e.move_to(o.px(X(100 * p) + 90, R.y0 - 48))
@@ -222,7 +228,7 @@ def variance_proportion(o, d):
     g.add(o.formule("p", taille=52).move_to(o.px((R.x0 + R.x1) / 2, R.y1 + 90)))
     pt = lambda p: o.px(X(p), R.y(p * (1 - p), 0, haut))                  # noqa: E731
     courbe = mn.VMobject(color=BLEU, stroke_width=10).set_points_as_corners([pt(i / 200) for i in range(201)])
-    nom = o.formule("p(1-p)", taille=62, couleur=BLEU).move_to(o.px(X(0.5), R.y(0.115, 0, haut)))
+    nom = o.formule("p(1-p)", taille=62, couleur=BLEU).move_to(o.px(X(0.72), R.y(0.1, 0, haut)))
     xc = (R.x1 + x1) / 2 + 20
     larg = o.lg_px(x1 - R.x1 - 60)
     H = y1 - y0
