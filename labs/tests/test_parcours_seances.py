@@ -349,6 +349,31 @@ def test_proba_03_s01_fiche_chiffres():
     assert isclose(0.07 - 0.06 - 0.02 + 0.01, 0, abs_tol=1e-12) and isclose(0.05 - 0.04 - 0.02 + 0.01, 0, abs_tol=1e-12)
 
 
+def test_proba_04_s01_positionnement():
+    with lab("probabilites"):
+        q = c.charger_seance("proba-04/s01")["etapes"][0]["questions"]
+    assert q[0]["options"][q[0]["reponse"]] == f"{0.03 / 0.2:.2f}".replace(".", ",")
+    assert Fraction(4, 52) * Fraction(3, 51) == Fraction(12, 2652) == Fraction(1, 221)
+    assert q[1]["options"][q[1]["reponse"]].startswith("12/2652")
+    assert q[2]["options"][q[2]["reponse"]] == f"{0.5 + 0.4 - 0.2:.1f}".replace(".", ",")
+
+
+def test_proba_04_s01_fiche_chiffres():
+    """Les chiffres de la fiche P04, recalculés."""
+    F = Fraction
+    assert F(13, 52) * F(12, 51) * F(11, 50) == F(11, 850) == F(1716, 132600)
+    assert F(comb(4, 2), comb(52, 2)) == F(1, 221) and comb(52, 2) == 1326
+    assert isclose(60 / 800, 0.075) and isclose(0.2 * 0.15 + 0.8 * 0.075, 0.09)
+    assert F(16, 20) * F(15, 19) == F(12, 19) == F(comb(16, 2), comb(20, 2))
+    assert 2 * F(4, 20) * F(16, 19) == F(32, 95) and round(32 / 95, 3) == 0.337
+    assert isclose(0.9 * 0.8 * 0.95, 0.684) and round(1 - 0.95 ** 10, 4) == 0.4013 and round(0.95 ** 10, 4) == 0.5987
+    assert isclose(0.1 / 0.25, 0.4) and isclose(0.1 / 0.5, 0.2) and isclose(0.4 * 0.5, 0.2)
+    assert 48 * 47 * 46 == 103_776 and 52 * 51 * 50 == 132_600 and round(103_776 / 132_600, 4) == 0.7826
+    assert isclose(18 / 120, 0.15) and isclose(19 / 380, 0.05) and isclose(37 / 500, 0.074)
+    assert isclose(0.9 ** 3, 0.729) and isclose(3 * 0.1 * 0.9 * 0.9, 0.243) and isclose(0.05 / 0.1 ** 3, 50)
+    assert 16 * 15 * 14 == 3360 and 20 * 19 * 18 == 6840 and round(3360 / 6840, 3) == 0.491 and isclose(0.8 ** 3, 0.512)
+
+
 # --- Chiffres recalculés ---------------------------------------------------------------------------------------
 
 def test_stat_01_s01_calcul():
