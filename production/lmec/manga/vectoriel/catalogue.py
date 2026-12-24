@@ -445,3 +445,7 @@ def boites_groupes(d: dict) -> int:
 
 
 ANIMATIONS.update({f.__name__: f for f in (masquage, correction_valeur, boites_groupes)})
+
+from .catalogue_liaisons import LIAISONS  # noqa: E402  (corrélation ou causalité, moindres carrés : fichier à part)
+
+ANIMATIONS.update(LIAISONS)

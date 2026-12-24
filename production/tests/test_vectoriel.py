@@ -53,6 +53,13 @@ EXEMPLES = {
     "mediane_moyenne": ({"valeurs": [8, 12, 15, 10, 15], "aberrante": 60}, 4),
     "densite_survie": ({"moyenne": 2000, "seuil": 5000, "xmax": 12000,
                         "pareto": {"theta": 4000, "alpha": 3}, "seuil_queue": 20000}, 4),
+    "schema_causal": ({"x": "jus", "y": "coupures", "z": "chaleur"}, 4),
+    "facteur_confusion": ({"groupes": [{"nom": "A", "x": [2, 3, 4, 3], "y": [2, 3, 2, 1]}, {"nom": "B", "x": [6, 7, 8, 7], "y": [6, 7, 6, 5]}],
+                           "axe_x": {"min": 0, "max": 10, "pas": 2}, "axe_y": {"min": 0, "max": 8, "pas": 2}}, 4),
+    "moindres_carres": ({"x": [26, 28, 30, 32, 34], "y": [32, 36, 53, 58, 71], "essai": 2, "axe_pente": {"min": 1, "max": 9, "pas": 1},
+                         "axe_x": {"min": 24, "max": 36, "pas": 2}, "axe_y": {"min": 20, "max": 80, "pas": 10}}, 5),
+    "droite_prediction": ({"x": [2, 4, 6, 8, 10], "y": [15, 20, 30, 40, 45], "predire": 7,
+                           "axe_x": {"min": 0, "max": 12, "pas": 2}, "axe_y": {"min": 0, "max": 60, "pas": 10}}, 2),
 }
 
 
@@ -102,6 +109,11 @@ def test_chaque_animation_a_un_exemple_et_un_nombre_d_etapes(nom):
     ("mediane_moyenne", {"valeurs": [1, 2, 2]}),
     ("densite_survie", {"moyenne": 2000, "seuil": 9000, "xmax": 8000}),
     ("densite_survie", {"moyenne": 2000, "seuil": 5000, "pareto": {"theta": 4000, "alpha": 1}}),
+    ("schema_causal", {"x": "jus", "y": "coupures"}),
+    ("moindres_carres", {**EXEMPLES["moindres_carres"][0], "essai": 5}),
+    ("moindres_carres", {**EXEMPLES["moindres_carres"][0], "x": [30, 30, 30, 30, 30]}),
+    ("droite_prediction", {**EXEMPLES["droite_prediction"][0], "predire": 11}),
+    ("droite_prediction", {**EXEMPLES["droite_prediction"][0], "extrapoler": 5}),
 ])
 def test_donnees_incoherentes_refusees(animation, donnees):
     with pytest.raises(PageInvalide):
@@ -135,6 +147,16 @@ def test_plafond_du_score_z():
     mangues = [310, 320, 330, 340, 350, 350, 360, 370, 380]
     assert all(z(mangues + [x]) < 3 for x in (500, 3500, 10 ** 6))
     assert z([5] * 10 + [9]) == pytest.approx(sqrt(10)) and sqrt(10) > 3
+
+
+def test_droite_des_moindres_carres():
+    """Droites de la vidéo 14, et minimum de la somme des carrés autour de la solution."""
+    from lmec.manga.vectoriel.catalogue_liaisons import droite
+    for x, y, a, b in (([26, 28, 30, 32, 34], [32, 36, 53, 58, 71], 5, -100), ([2, 4, 6, 8], [11, 15, 21, 29], 3, 4),
+                       ([2, 4, 6, 8, 10], [15, 20, 30, 40, 45], 4, 6)):
+        assert droite(x, y) == pytest.approx((a, b))
+        S = lambda p, q: sum((v - p * u - q) ** 2 for u, v in zip(x, y))   # noqa: E731,B023
+        assert all(S(a, b) < S(a + da, b + db) for da in (-0.1, 0, 0.1) for db in (-1, 0, 1) if da or db)
 
 
 def test_animation_inconnue_refusee():
