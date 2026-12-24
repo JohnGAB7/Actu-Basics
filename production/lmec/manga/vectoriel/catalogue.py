@@ -392,16 +392,23 @@ def loi_comptage(d: dict) -> int:
 
 def densite_aire(d: dict) -> int:
     """Densité d'une variable continue : courbe de f (« exponentielle » de paramètre lambda, « uniforme » sur [a, b],
-    ou « puissance » f(x) = (k + 1) x^k / m^(k + 1) sur [0, m]), aire totale égale à 1, aire sur l'« intervalle »
-    [u, v] (v peut valoir « inf ») calculée par la machine, puis l'espérance (sauf « esperance: false »).
-    Étapes : courbe ; aire totale ; intervalle ; [espérance]."""
+    « puissance » f(x) = (k + 1) x^k / m^(k + 1) sur [0, m], « normale » de paramètres mu et sigma, « lognormale »
+    (ln X normale de paramètres mu et sigma) ou « pareto » de paramètres alpha et theta, f(x) = alpha theta^alpha /
+    (x + theta)^(alpha + 1)), aire totale égale à 1, aire sur l'« intervalle » [u, v] calculée par la machine (u peut
+    valoir « -inf » pour la normale, v « inf » pour un support non borné), puis l'espérance (sauf « esperance:
+    false »). Étapes : courbe ; aire totale ; intervalle ; [espérance]."""
     _exiger(d, "loi", "intervalle")
     loi = d["loi"]
+    inf = float("inf")
+
+    def positif(*cles, borne=1e6):
+        for c in cles:
+            v = d.get(c)
+            if not isinstance(v, (int, float)) or isinstance(v, bool) or not 0 < v <= borne:
+                raise PageInvalide(f"vecto densite_aire : « {c} » nombre strictement positif")
     if loi == "exponentielle":
-        lam = d.get("lambda")
-        if not isinstance(lam, (int, float)) or not 0 < lam <= 10:
-            raise PageInvalide("vecto densite_aire : lambda entre 0 (exclu) et 10")
-        lo, hi = 0, float("inf")
+        positif("lambda", borne=10)
+        lo, hi = 0, inf
     elif loi == "uniforme":
         a, b = d.get("a"), d.get("b")
         if not all(isinstance(v, (int, float)) for v in (a, b)) or not a < b:
@@ -412,22 +419,41 @@ def densite_aire(d: dict) -> int:
         if not isinstance(k, int) or not 0 <= k <= 4 or not isinstance(m, (int, float)) or m <= 0:
             raise PageInvalide("vecto densite_aire : puissance avec k entier de 0 à 4 et m > 0")
         lo, hi = 0, m
+    elif loi == "normale":
+        positif("sigma")
+        if not isinstance(d.get("mu"), (int, float)):
+            raise PageInvalide("vecto densite_aire : « mu » nombre")
+        lo, hi = -inf, inf
+    elif loi == "lognormale":
+        positif("sigma", borne=3)
+        if not isinstance(d.get("mu"), (int, float)) or abs(d["mu"]) > 20:
+            raise PageInvalide("vecto densite_aire : « mu » nombre (logarithme)")
+        lo, hi = 0, inf
+    elif loi == "pareto":
+        positif("alpha", "theta")
+        lo, hi = 0, inf
+        if d.get("esperance", True) and d["alpha"] <= 1:
+            raise PageInvalide("vecto densite_aire : espérance infinie si alpha au plus 1 (esperance: false)")
     else:
-        raise PageInvalide("vecto densite_aire : « loi » parmi exponentielle, uniforme, puissance")
+        raise PageInvalide("vecto densite_aire : « loi » parmi exponentielle, uniforme, puissance, normale, "
+                           "lognormale, pareto")
     iv = d["intervalle"]
-    if not isinstance(iv, list) or len(iv) != 2 or not isinstance(iv[0], (int, float)):
-        raise PageInvalide("vecto densite_aire : « intervalle » [u, v] (v nombre ou « inf »)")
+    if not isinstance(iv, list) or len(iv) != 2:
+        raise PageInvalide("vecto densite_aire : « intervalle » [u, v]")
     u, v = iv
+    if u == "-inf":
+        if loi != "normale":
+            raise PageInvalide("vecto densite_aire : « -inf » seulement pour la normale")
+        u = -inf
     if v == "inf":
-        if loi != "exponentielle":
-            raise PageInvalide("vecto densite_aire : « inf » seulement pour l'exponentielle")
-        v = float("inf")
-    if not isinstance(v, (int, float)) or not lo <= u < v <= hi:
+        if hi != inf:
+            raise PageInvalide("vecto densite_aire : « inf » seulement pour un support non borné")
+        v = inf
+    if not all(isinstance(t, (int, float)) for t in (u, v)) or not lo <= u < v <= hi or (u == -inf and v == inf):
         raise PageInvalide("vecto densite_aire : intervalle croissant, dans le support de la loi")
-    if "x_max" in d and (not isinstance(d["x_max"], (int, float)) or d["x_max"] <= max(lo, u)):
+    if "x_max" in d and (not isinstance(d["x_max"], (int, float)) or d["x_max"] <= max(lo, u if u > -inf else lo)):
         raise PageInvalide("vecto densite_aire : « x_max » au-delà du début de l'intervalle")
     return 4 if d.get("esperance", True) else 3
-
 
 ANIMATIONS = {f.__name__: f for f in (axe_tronque, double_echelle, surface, puissances_10, somme, ecarts_moyenne,
                                       fraction_grille, histogramme, evenements, deux_des, frequence,

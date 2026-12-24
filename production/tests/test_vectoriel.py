@@ -95,6 +95,9 @@ def test_chaque_animation_a_un_exemple_et_un_nombre_d_etapes(nom):
                       "comparer": {"loi": "poisson", "lambda": 2}}),
     ("loi_comptage", {"loi": "binomiale", "n": 5, "p": 0.2, "jusqu_a": 7, "evenement": {"egal": 2}}),
     ("densite_aire", {"loi": "normale", "intervalle": [0, 1]}),
+    ("densite_aire", {"loi": "normale", "mu": 0, "sigma": 1, "intervalle": ["-inf", "inf"]}),
+    ("densite_aire", {"loi": "pareto", "alpha": 1, "theta": 10, "intervalle": [5, "inf"]}),
+    ("densite_aire", {"loi": "lognormale", "mu": 1, "sigma": 1, "intervalle": ["-inf", 2]}),
     ("densite_aire", {"loi": "uniforme", "a": 2, "b": 6, "intervalle": [3, "inf"]}),
     ("densite_aire", {"loi": "puissance", "k": 1, "m": 2, "intervalle": [1.5, 0.5]}),
     ("densite_aire", {"loi": "puissance", "k": 1, "m": 2, "intervalle": [0.5, 3]}),
@@ -156,3 +159,12 @@ def test_rendu_manim_suit_la_voix(tmp_path, monkeypatch):
     assert debut.tobytes() != fin.tobytes()
     clip = next(e.sprite for e in p.elements if isinstance(e.sprite, Clip))
     assert clip.n >= int(p.duree * 24) - 2
+
+
+@pytest.mark.parametrize("donnees, etapes", [
+    ({"loi": "normale", "mu": 70, "sigma": 10, "intervalle": ["-inf", 85]}, 4),
+    ({"loi": "lognormale", "mu": 7, "sigma": 1, "intervalle": [2000, "inf"], "x_max": 8000}, 4),
+    ({"loi": "pareto", "alpha": 3, "theta": 2000, "intervalle": [3000, "inf"], "esperance": False}, 3),
+])
+def test_densites_normale_lognormale_pareto(donnees, etapes):
+    assert ANIMATIONS["densite_aire"](donnees) == etapes

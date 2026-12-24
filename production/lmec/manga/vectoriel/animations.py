@@ -1658,6 +1658,10 @@ def loi_comptage(o, d):
     return etapes
 
 # ---------------------------------------------------------------- densité : probabilité = aire sous la courbe
+def _phi(z):
+    return 0.5 * (1 + math.erf(z / math.sqrt(2)))
+
+
 def _densite(d):
     """(f, F, support, espérance) de la loi continue décrite par d."""
     loi = d["loi"]
@@ -1669,6 +1673,22 @@ def _densite(d):
         a, b = float(d["a"]), float(d["b"])
         return (lambda x: 1 / (b - a) if a <= x <= b else 0.0,
                 lambda x: min(max((x - a) / (b - a), 0.0), 1.0), (a, b), (a + b) / 2)
+    if loi == "normale":
+        mu, sg = float(d["mu"]), float(d["sigma"])
+        return (lambda x: math.exp(-(x - mu) ** 2 / (2 * sg * sg)) / (sg * math.sqrt(2 * math.pi)),
+                lambda x: 1.0 if x == math.inf else 0.0 if x == -math.inf else _phi((x - mu) / sg),
+                (-math.inf, math.inf), mu)
+    if loi == "lognormale":
+        mu, sg = float(d["mu"]), float(d["sigma"])
+        return (lambda x: math.exp(-(math.log(x) - mu) ** 2 / (2 * sg * sg)) / (x * sg * math.sqrt(2 * math.pi))
+                if x > 0 else 0.0,
+                lambda x: 1.0 if x == math.inf else _phi((math.log(x) - mu) / sg) if x > 0 else 0.0,
+                (0.0, math.inf), math.exp(mu + sg * sg / 2))
+    if loi == "pareto":
+        al, th = float(d["alpha"]), float(d["theta"])
+        return (lambda x: al * th ** al / (x + th) ** (al + 1) if x >= 0 else 0.0,
+                lambda x: 1.0 if x == math.inf else 1 - (th / (x + th)) ** al if x > 0 else 0.0,
+                (0.0, math.inf), th / (al - 1) if al > 1 else math.inf)
     k, m = d["k"], float(d["m"])
     return (lambda x: (k + 1) * x ** k / m ** (k + 1) if 0 <= x <= m else 0.0,
             lambda x: min(max(x / m, 0.0), 1.0) ** (k + 1), (0.0, m), (k + 1) / (k + 2) * m)
@@ -1677,11 +1697,20 @@ def _densite(d):
 def _densite_tex(d, lg):
     from fractions import Fraction
     loi = d["loi"]
+    sep = r"\,;\," if lg == "fr" else ","
     if loi == "exponentielle":
         lam = _nb(float(d["lambda"]), lg, "x")
         return rf"f(x)={lam}\,e^{{-{lam}x}}"
     if loi == "uniforme":
         return rf"f(x)=\dfrac{{1}}{{{_nb(float(d['b']) - float(d['a']), lg, 'x')}}}"
+    if loi == "normale":
+        return rf"X\sim\mathcal{{N}}({_nb(float(d['mu']), lg, 'x')}{sep}{_nb(float(d['sigma']), lg, 'x')}^2)"
+    if loi == "lognormale":
+        return rf"\ln X\sim\mathcal{{N}}({_nb(float(d['mu']), lg, 'x')}{sep}{_nb(float(d['sigma']), lg, 'x')}^2)"
+    if loi == "pareto":
+        al, th = _nb(float(d["alpha"]), lg, "x"), _nbm(float(d["theta"]), lg, "card")
+        al1 = _nb(float(d["alpha"]) + 1, lg, "x")
+        return rf"f(x)=\dfrac{{{al}\times {th}^{{{al}}}}}{{(x+{th})^{{{al1}}}}}"
     k, m = d["k"], d["m"]
     c = Fraction(k + 1) / Fraction(m).limit_denominator(1000) ** (k + 1)
     xk = "" if k == 0 else "x" if k == 1 else f"x^{{{k}}}"
@@ -1691,20 +1720,41 @@ def _densite_tex(d, lg):
     return rf"f(x)=\dfrac{{{num}}}{{{c.denominator}}}"
 
 
+def _nbm(v, lg, prefixe="x"):
+    """Nombre pour mathtext, avec un séparateur de milliers qui ne disparaît pas."""
+    t = _nb(v, lg, prefixe)
+    return t.replace(" ", r"\,") if lg == "fr" else t.replace(",", "{,}")
+
+
 def densite_aire(o, d):
     mn, lg = o.mn, o.lg
     x0, y0, x1, y1 = o.zone
     f, F, (lo, hi), esp = _densite(d)
     u, v = d["intervalle"]
     v = math.inf if v == "inf" else float(v)
-    if math.isinf(hi):
-        xmax = float(d.get("x_max", max(4 * esp, (u if math.isinf(v) else v) * 1.3)))
+    u = -math.inf if u == "-inf" else float(u)
+    loi = d["loi"]
+    if loi == "normale":
+        mu, sg = float(d["mu"]), float(d["sigma"])
+        xmin, xmax = mu - 4 * sg, float(d.get("x_max", mu + 4 * sg))
+    elif math.isinf(hi):
+        bout = u if math.isinf(v) else v
+        if loi == "lognormale":
+            defaut = max(math.exp(float(d["mu"]) + 2 * float(d["sigma"])), bout * 1.3)
+        elif loi == "pareto":
+            defaut = max(float(d["theta"]) * 4, bout * 1.3)
+        else:
+            defaut = max(4 * esp, bout * 1.3)
+        xmax = float(d.get("x_max", defaut))
+        xmin = 0.0
     else:
         xmax = float(d.get("x_max", hi + (hi - lo) * 0.15))
-    xmin = 0.0 if lo >= 0 else lo - (hi - lo) * 0.15
-    if d["loi"] == "uniforme":
+        xmin = 0.0 if lo >= 0 else lo - (hi - lo) * 0.15
+    if loi == "uniforme":
         xmin = min(0.0, lo - (hi - lo) * 0.25)
-    fmax = max(f(lo), f(hi if not math.isinf(hi) else lo), f(esp))
+    a_vis, b_vis = max(lo, xmin), min(hi, xmax)
+    echant = [a_vis + (b_vis - a_vis) * i / 200 for i in range(201)]
+    fmax = max(f(x) for x in echant if x > 0 or loi not in ("lognormale",))
     ymax = pas_joli(fmax * 1.2, 4) * math.ceil(fmax * 1.2 / pas_joli(fmax * 1.2, 4))
     R = Repere(o, x0 + 130, y0 + 70, x1 - 90, y1 - 250)
     X = lambda x: R.x0 + (x - xmin) / (xmax - xmin) * (R.x1 - R.x0)
@@ -1720,15 +1770,15 @@ def densite_aire(o, d):
     t = math.ceil(xmin / pas_x) * pas_x
     while t <= xmax + 1e-9:
         grad_x.add(mn.Line(o.px(X(t), R.y1), o.px(X(t), R.y1 + 14), color=ENCRE, stroke_width=4))
-        grad_x.add(o.formule(_nb(round(t, 6), lg, "x"), taille=30).move_to(o.px(X(t), R.y1 + 42)))
+        grad_x.add(o.formule(_nbm(round(t, 6), lg), taille=30).move_to(o.px(X(t), R.y1 + 42)))
         t += pas_x
     nom_x = o.formule("x", taille=34).move_to(o.px(R.x1 + 55, R.y1 + 42))
     # courbe (par morceaux pour les sauts de l'uniforme)
     n = 160
     def pts(a, b):
         return [o.px(X(a + (b - a) * i / n), Y(f(a + (b - a) * i / n))) for i in range(n + 1)]
-    fin = min(hi, xmax)
-    morceaux = [pts(lo, fin)]
+    fin = b_vis
+    morceaux = [pts(a_vis if loi != "lognormale" else max(a_vis, 1e-9), fin)]
     courbe = mn.VGroup(*[mn.VMobject(color=ALERTE, stroke_width=TRAIT).set_points_as_corners(p) for p in morceaux])
     if xmin < lo:
         courbe.add(mn.Line(o.px(X(xmin), Y(0)), o.px(X(lo), Y(0)), color=ALERTE, stroke_width=TRAIT))
@@ -1746,19 +1796,22 @@ def densite_aire(o, d):
         p = pts(a, b)
         return mn.Polygon(o.px(X(a), Y(0)), *p, o.px(X(b), Y(0)), color=couleur, stroke_width=0,
                           fill_color=couleur, fill_opacity=opa)
-    tot = aire(lo, fin, "#CFE2F3", 1)
+    tot = aire(a_vis, fin, "#CFE2F3", 1)
     carte_tot = o.carte(o.formule(r"\int f(x)\,dx=1" if lg == "en" else r"\int f(x)\,dx=1", taille=40),
                         fond=BLANC, marge=12, bord=4)
-    carte_tot.move_to(o.px(X((lo + fin) / 2) + 40, Y(fmax * 0.35)))
+    carte_tot.move_to(o.px(X((a_vis + fin) / 2) + 40, Y(fmax * 0.35)))
     o.dans_zone(carte_tot)
-    vv = min(v, xmax)
-    zone = aire(u, vv, OR, 0.85)
-    val = (1 - F(u)) if math.isinf(v) else F(v) - F(u)
-    us = _nb(float(u), lg, "x")
-    if math.isinf(v):
+    vv, uu = min(v, xmax), max(u, xmin)
+    zone = aire(uu if loi != "lognormale" else max(uu, 1e-9), vv, OR, 0.85)
+    val = F(v) - F(u)
+    us = "" if math.isinf(u) else _nbm(float(u), lg)
+    if math.isinf(u):
+        vs = _nbm(float(v), lg)
+        txt = rf"P(X\leq {vs})=\int_{{-\infty}}^{{{vs}}}f(x)\,dx"
+    elif math.isinf(v):
         txt = rf"P(X\geq {us})=\int_{{{us}}}^{{+\infty}}f(x)\,dx"
     else:
-        vs = _nb(float(v), lg, "x")
+        vs = _nbm(float(v), lg)
         txt = rf"P({us}\leq X\leq {vs})=\int_{{{us}}}^{{{vs}}}f(x)\,dx"
     exact = abs(round(val, 3) - val) < 1e-9
     txt += ("=" if exact else r"\approx ") + _nb(round(val, 3), lg, "P")
@@ -1767,12 +1820,15 @@ def densite_aire(o, d):
         carte_p.scale_to_fit_width(o.lg_px(x1 - x0 - 40))
     carte_p.move_to(o.px((x0 + x1) / 2, y1 - 150))
     o.dans_zone(carte_p)
-    bornes = mn.VGroup(mn.DashedLine(o.px(X(u), R.y1), o.px(X(u), Y(f(u))), color=ENCRE, stroke_width=4))
+    bornes = mn.VGroup()
+    if not math.isinf(u):
+        bornes.add(mn.DashedLine(o.px(X(u), R.y1), o.px(X(u), Y(f(u))), color=ENCRE, stroke_width=4))
     if not math.isinf(v) and v <= xmax:
         bornes.add(mn.DashedLine(o.px(X(v), R.y1), o.px(X(v), Y(f(v))), color=ENCRE, stroke_width=4))
     # espérance
-    e_txt = _nb(round(esp, 3), lg, "x")
-    e_eg = "=" if abs(round(esp, 3) - esp) < 1e-9 else r"\approx "
+    nd = 3 if esp < 100 else 0
+    e_txt = _nbm(round(esp, nd), lg)
+    e_eg = "=" if abs(round(esp, nd) - esp) < 1e-9 else r"\approx "
     carte_e = o.carte(o.formule(rf"E(X)=\int x\,f(x)\,dx{e_eg}{e_txt}", taille=40), fond=BLANC, marge=12)
     carte_e.move_to(o.px((x0 + x1) / 2, y1 - 55))
     o.dans_zone(carte_e)
