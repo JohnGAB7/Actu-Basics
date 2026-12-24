@@ -1,0 +1,563 @@
+# Parcours probabilités, vidéo 20 (DEC-082, DEC-084) : « Problèmes de synthèse type examen P ».
+# Écrite le 24/12/2026 par le fil « Produire la suite du Parcours probabilités », réservée sur l'issue #88. Validée
+# d'office une fois bien produite (DEC-101). Niveau 3, dernière vidéo du parcours.
+# Compétences : résoudre en temps limité des problèmes à choix multiples de type examen P, qui mêlent les vidéos 1 à 19
+# (Bayes, formule de l'union, loi de Poisson, théorème central limite, lois jointes continues et espérance
+# conditionnelle, minimum de variables exponentielles, franchise, mélange), avec une méthode en quatre étapes.
+# Rien de nouveau n'est enseigné : chaque outil renvoie à sa vidéo.
+# Format étudiant : méthode formelle d'abord, puis 7 problèmes corrigés pas à pas en 3 manches, erreurs fréquentes,
+# synthèse = accroche (DEC-067), résumé, question au public, appel à l'action au tutoiement, salutations et suite
+# (DEC-057).
+# Montants fictifs. Actu-Basics Assurance / Insurance : entreprise fictive, annoncée comme telle.
+# Images : toutes déjà dans la banque (DEC-055) : plan animé rue-ecole-matin ; décors salle-de-classe, bibliotheque,
+# bureau-assurance, rue-ecole ; objets chronometre, calculatrice, dossiers-sinistres, voiture. Sons : rue-matin,
+# bureau, salle-de-classe.
+# Animations vectorielles : densite_aire (normale, vidéo 10) et paiement (vidéo 19).
+id: 2026-12-manga-proba-20-problemes-synthese-examen-p
+type_fiche: manga
+langues: [fr, en]
+competence:
+  fr: "Résoudre en temps limité des problèmes de probabilités de type examen P qui mêlent tout le parcours"
+  en: "Solve timed Exam P style probability problems that combine the whole path"
+validation:
+  statut: brouillon
+
+editions:
+  fr:
+    titre: "Problèmes de synthèse type examen P : 8 questions corrigées | Parcours probabilités 20"
+    miniature: "PRÊT POUR L'EXAMEN P ?"
+    description: >-
+      Vingtième et dernier épisode du Parcours probabilités, du niveau bac jusqu'aux examens d'actuariat. Huit
+      problèmes à choix multiples de type examen P, chronométrés, qui mêlent tout le parcours : formule de Bayes,
+      formule de l'union, loi de Poisson, théorème central limite, lois jointes et espérance conditionnelle, minimum
+      de lois exponentielles, franchise et mélange de lois. Pour chacun, une méthode en quatre étapes et la correction
+      complète, pas à pas. Actu-Basics Assurance est une entreprise fictive. J'ai construit ce cours pour qu'un élève
+      de terminale puisse aller, marche après marche, jusqu'à l'examen P des actuaires.
+    hashtags: ["#probabilites", "#examenP", "#revision", "#actuariat", "#QCM"]
+  en:
+    titre: "Exam P style mixed problems: 8 solved questions | Probability path 20"
+    miniature: "READY FOR EXAM P?"
+    description: >-
+      Twentieth and final episode of the Probability path, from high school to actuarial exams. Eight timed
+      multiple-choice problems in the style of Exam P, combining the whole path: Bayes' theorem, the addition rule,
+      the Poisson distribution, the central limit theorem, joint distributions and conditional expectation, the
+      minimum of exponential distributions, deductibles and mixtures. For each one, a four-step method and the full
+      solution, step by step. Actu-Basics Insurance is a fictional company. I built this course so that a high school
+      student can climb, step by step, all the way to the actuarial Exam P.
+    hashtags: ["#probability", "#SOAExamP", "#review", "#actuarial", "#MCQ"]
+
+pages:
+  # ------------------------------------------------------------------ ouverture
+  - type: scene
+    decor_video: rue-ecole-matin
+    ambiance: rue-matin
+    bruitages: [{nom: jingle, a: [-1, 0.0], volume: 2.5}]
+    pause_debut: 3.0
+    opacite_decor: 0.65
+    profondeur: 30
+    objets: [{nom: chronometre, x: 900, y: 680, hauteur: 170, anim: trace, a: [1, 0.2]}, {nom: dossiers-sinistres, x: 1130, y: 690, hauteur: 160, anim: trace, a: [1, 0.5]}]
+    persos: [{nom: marvette-presente, x: 330, hauteur: 560}, {nom: john-reflechi, x: 1600, hauteur: 560, a: [1, 0.0]}]
+    bulles:
+      - {texte: {fr: "Six minutes par question ?", en: "Six minutes per question?"}, x: 1280, y: 230, largeur: 400, a: [2, 0.2], queue: [0.8, 1.2]}
+    cartouche: {texte: {fr: "70 % des sinistres ne coûtent rien ; les autres suivent la loi exponentielle de moyenne 1 000 €. Franchise 500 €. Paiement moyen de l'assureur par sinistre ?", en: "70% of claims cost nothing; the others follow the exponential distribution with mean 1,000. Deductible 500. Insurer's expected payment per claim?"}, a: [3, 0.3]}
+    voix:
+      fr: ["Bonjour et bienvenue dans le Parcours probabilités d'Actu-Basics ! Voici la vingtième et dernière vidéo du parcours, des problèmes de synthèse de type examen P.",
+           "Retour dans la rue avec Marvette, qui prépare l'examen P des actuaires. À l'examen, il y a trente questions à choix multiples en trois heures, soit six minutes par question. Chaque question mêle plusieurs vidéos du parcours.",
+           "John lui propose un entraînement, huit problèmes chronométrés, chez Actu-Basics Assurance, une entreprise fictive.",
+           "Voici le dernier, la question que tu sauras résoudre à la fin. Soixante-dix pour cent des sinistres ne coûtent rien, et les autres suivent la loi exponentielle de moyenne mille euros. Avec une franchise de cinq cents euros, quel est le paiement moyen de l'assureur par sinistre ?"]
+      en: ["Hello and welcome to the Actu-Basics Probability path! This is the twentieth and final video of the path, mixed problems in the style of Exam P.",
+           "Back in the street with Marvette, who is preparing the actuarial Exam P. In the exam, there are thirty multiple-choice questions in three hours, that is six minutes per question. Each question combines several videos of the path.",
+           "John offers her a training session, eight timed problems, at Actu-Basics Insurance, a fictional company.",
+           "Here is the last one, the question you will solve by the end. Seventy percent of claims cost nothing, and the others follow the exponential distribution with mean one thousand. With a deductible of five hundred, what is the insurer's expected payment per claim?"]
+
+  - type: scene
+    decor: bibliotheque
+    opacite_decor: 0.35
+    persos: [{nom: cubo-face, x: 960, hauteur: 520}]
+    bulles: [{texte: {fr: "Prérequis : tout le parcours, vidéos 1 à 19 !", en: "Prerequisite: the whole path, videos 1 to 19!"}, x: 960, y: 230, largeur: 760, a: [0, 0.2]}]
+    voix:
+      fr: ["Cet épisode n'enseigne rien de nouveau. Il utilise tout le parcours, des vidéos un à dix-neuf. À chaque problème, nous dirons quelle vidéo revoir si tu bloques."]
+      en: ["This episode teaches nothing new. It uses the whole path, from videos one to nineteen. For each problem, we will say which video to review if you get stuck."]
+
+  - type: scene
+    titre: {fr: "AU PROGRAMME", en: "WHAT YOU WILL LEARN"}
+    x_liste: 880
+    liste:
+      - {texte: {fr: "La méthode en quatre étapes", en: "The four-step method"}, a: [1, 0.0]}
+      - {texte: {fr: "Manche 1 : probabilités générales", en: "Round 1: general probability"}, a: [2, 0.0]}
+      - {texte: {fr: "Manche 2 : une variable aléatoire", en: "Round 2: one random variable"}, a: [3, 0.0]}
+      - {texte: {fr: "Manche 3 : plusieurs variables et assurance", en: "Round 3: several variables and insurance"}, a: [4, 0.0]}
+    persos: [{nom: cubo-tableau, x: 370, hauteur: 340}]
+    voix:
+      fr: ["Voici le programme de cet entraînement.",
+           "D'abord, une méthode en quatre étapes, à appliquer à chaque question.",
+           "Manche un, les probabilités générales, Bayes et la formule de l'union.",
+           "Manche deux, une variable aléatoire, la loi de Poisson et le théorème central limite.",
+           "Manche trois, plusieurs variables et l'assurance, les lois jointes, le minimum et la franchise."]
+      en: ["Here is the program of this training session.",
+           "First, a four-step method, to apply to each question.",
+           "Round one, general probability, Bayes and the addition rule.",
+           "Round two, one random variable, the Poisson distribution and the central limit theorem.",
+           "Round three, several variables and insurance, joint distributions, the minimum and the deductible."]
+
+  - type: scene
+    titre: {fr: "LA MÉTHODE", en: "THE METHOD"}
+    x_liste: 880
+    liste:
+      - {texte: {fr: "Nommer les variables et leurs lois", en: "Name the variables and their distributions"}, a: [1, 0.0]}
+      - {texte: {fr: "Écrire ce qu'on cherche en symboles", en: "Write what is asked in symbols"}, a: [2, 0.0]}
+      - {texte: {fr: "Choisir l'outil et calculer", en: "Choose the tool and compute"}, a: [3, 0.0]}
+      - {texte: {fr: "Vérifier l'ordre de grandeur", en: "Check the order of magnitude"}, a: [4, 0.0]}
+    persos: [{nom: john-prof-presente, x: 370, hauteur: 520}]
+    voix:
+      fr: ["Voici la méthode, à suivre à chaque question, sans exception.",
+           "Un, nommer les variables et leurs lois. Par exemple, N le nombre de sinistres, de loi de Poisson de moyenne deux.",
+           "Deux, écrire ce qu'on cherche en symboles, une probabilité conditionnelle, une espérance, un paiement par sinistre ou par paiement. C'est l'étape où l'on évite la plupart des pièges.",
+           "Trois, choisir l'outil, la formule de Bayes, le complément, le théorème central limite, et calculer.",
+           "Quatre, vérifier l'ordre de grandeur. Une probabilité est entre zéro et un, et un paiement avec franchise est plus petit que la perte moyenne."]
+      en: ["Here is the method, to follow for every question, without exception.",
+           "One, name the variables and their distributions. For example, N the number of claims, Poisson with mean two.",
+           "Two, write what is asked in symbols, a conditional probability, a mean, a payment per loss or per payment. This is the step where most traps are avoided.",
+           "Three, choose the tool, Bayes' theorem, the complement, the central limit theorem, and compute.",
+           "Four, check the order of magnitude. A probability is between zero and one, and a payment with a deductible is smaller than the mean loss."]
+
+  # ------------------------------------------------------------------ manche 1
+  - type: scene
+    titre: {fr: "MANCHE 1", en: "ROUND 1"}
+    sous_titre: {fr: "probabilités générales", en: "general probability"}
+    decor: salle-de-classe
+    decor_trace: true
+    ambiance: salle-de-classe
+    profondeur: 24
+    objets: [{nom: chronometre, x: 1000, y: 700, hauteur: 150, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: john-prof-presente, x: 330, hauteur: 560}, {nom: lina-reflechie, x: 1600, hauteur: 540, a: [1, 0.0]}]
+    bulles: [{texte: {fr: "Le chrono est lancé !", en: "The clock is running!"}, x: 1280, y: 240, largeur: 380, a: [1, 0.2]}]
+    voix:
+      fr: ["Manche un, les probabilités générales. En classe, John lance le chronomètre.",
+           "Lina se prépare. Pour chaque problème, mets la vidéo sur pause, cherche pendant six minutes au plus, puis regarde la correction."]
+      en: ["Round one, general probability. In class, John starts the stopwatch.",
+           "Lina gets ready. For each problem, pause the video, search for six minutes at most, then watch the solution."]
+
+  - type: qcm
+    sous_titre: {fr: "problème 1 · Bayes (vidéo 5)", en: "problem 1 · Bayes (video 5)"}
+    pause: 10
+    enonce:
+      fr: "20 % des assurés sont des jeunes conducteurs. Un jeune a un accident dans l'année avec la probabilité 0,3, un autre assuré avec 0,1. Un assuré a eu un accident : probabilité que ce soit un jeune ?"
+      en: "20% of policyholders are young drivers. A young driver has an accident in the year with probability 0.3, another policyholder with 0.1. A policyholder had an accident: probability that it is a young driver?"
+    choix:
+      - {fr: "0,14", en: "0.14"}
+      - {fr: "0,20", en: "0.20"}
+      - {fr: "0,30", en: "0.30"}
+      - {fr: "0,43", en: "0.43"}
+      - {fr: "0,60", en: "0.60"}
+    bonne: 3
+    barrer: [{choix: 0, a: [1, 0.2]}, {choix: 1, a: [1, 0.4]}, {choix: 2, a: [1, 0.6]}, {choix: 4, a: [1, 0.8]}]
+    a_bonne: [2, 0.3]
+    voix:
+      fr: ["Problème un. Vingt pour cent des assurés sont des jeunes conducteurs. Un jeune a un accident dans l'année avec la probabilité zéro virgule trois, un autre assuré avec la probabilité zéro virgule un. Un assuré a eu un accident. Quelle est la probabilité que ce soit un jeune ? Mets la vidéo sur pause.",
+           "Zéro virgule quatorze est la probabilité d'avoir un accident, le dénominateur. Zéro virgule vingt est la probabilité a priori, et zéro virgule trente la probabilité dans l'autre sens, l'accident sachant jeune. Zéro virgule soixante ne correspond à aucun calcul juste.",
+           "La bonne réponse est D, zéro virgule quarante-trois. Voici la correction pas à pas."]
+      en: ["Problem one. Twenty percent of policyholders are young drivers. A young driver has an accident in the year with probability zero point three, another policyholder with probability zero point one. A policyholder had an accident. What is the probability that it is a young driver? Pause the video.",
+           "Zero point one four is the probability of an accident, the denominator. Zero point two zero is the prior probability, and zero point three zero the probability the other way round, accident given young. Zero point six zero matches no correct calculation.",
+           "The right answer is D, zero point four three. Here is the step-by-step solution."]
+
+  - type: calcul
+    titre: {fr: "CORRECTION 1", en: "SOLUTION 1"}
+    sous_titre: {fr: "probabilités totales, puis Bayes", en: "total probability, then Bayes"}
+    taille: 50
+    lignes:
+      - {tex: {fr: 'P(A)=0{,}2\times 0{,}3+0{,}8\times 0{,}1=0{,}06+0{,}08=0{,}14', en: 'P(A)=0.2\times 0.3+0.8\times 0.1=0.06+0.08=0.14'}, a: [0, 0.5]}
+    resultat: {tex: {fr: 'P(J\mid A)=\dfrac{P(J\cap A)}{P(A)}=\dfrac{0{,}06}{0{,}14}=\dfrac{3}{7}\approx 0{,}43', en: 'P(J\mid A)=\dfrac{P(J\cap A)}{P(A)}=\dfrac{0.06}{0.14}=\dfrac{3}{7}\approx 0.43'}, a: [1, 0.3]}
+    voix:
+      fr: ["Étape un, on nomme J l'événement jeune et A l'événement accident. Étape deux, on cherche la probabilité de J sachant A, dans le sens inverse des données, c'est donc la formule de Bayes de la vidéo cinq. Par les probabilités totales, la probabilité d'un accident vaut zéro virgule deux fois zéro virgule trois plus zéro virgule huit fois zéro virgule un, soit zéro virgule zéro six plus zéro virgule zéro huit, zéro virgule quatorze.",
+           "La probabilité cherchée vaut zéro virgule zéro six divisé par zéro virgule quatorze, trois septièmes, environ zéro virgule quarante-trois. Étape quatre, c'est plus que vingt pour cent, ce qui est logique, car un accident rend le jeune conducteur plus probable."]
+      en: ["Step one, we call J the event young and A the event accident. Step two, we want the probability of J given A, the reverse of the data, so it is Bayes' theorem from video five. By total probability, the probability of an accident is zero point two times zero point three plus zero point eight times zero point one, that is zero point zero six plus zero point zero eight, zero point one four.",
+           "The required probability is zero point zero six divided by zero point one four, three sevenths, about zero point four three. Step four, it is more than twenty percent, which makes sense, because an accident makes a young driver more likely."]
+
+  - type: qcm
+    sous_titre: {fr: "problème 2 · union (vidéo 3)", en: "problem 2 · addition rule (video 3)"}
+    pause: 10
+    enonce:
+      fr: "60 % des clients ont une assurance auto, 50 % une assurance habitation, et 10 % n'ont ni l'une ni l'autre. Probabilité qu'un client ait exactement une des deux ?"
+      en: "60% of clients have car insurance, 50% have home insurance, and 10% have neither. Probability that a client has exactly one of the two?"
+    choix:
+      - {fr: "0,2", en: "0.2"}
+      - {fr: "0,5", en: "0.5"}
+      - {fr: "0,7", en: "0.7"}
+      - {fr: "0,8", en: "0.8"}
+      - {fr: "0,9", en: "0.9"}
+    bonne: 2
+    barrer: [{choix: 0, a: [1, 0.2]}, {choix: 1, a: [1, 0.4]}, {choix: 3, a: [1, 0.6]}, {choix: 4, a: [1, 0.8]}]
+    a_bonne: [2, 0.3]
+    voix:
+      fr: ["Problème deux. Soixante pour cent des clients ont une assurance auto, cinquante pour cent une assurance habitation, et dix pour cent n'ont ni l'une ni l'autre. Quelle est la probabilité qu'un client ait exactement une des deux assurances ? Mets la vidéo sur pause.",
+           "Zéro virgule deux est la probabilité d'avoir les deux, et zéro virgule neuf celle d'en avoir au moins une. Zéro virgule cinq et zéro virgule huit viennent de calculs incomplets.",
+           "La bonne réponse est C, zéro virgule sept. Voici la correction."]
+      en: ["Problem two. Sixty percent of clients have car insurance, fifty percent have home insurance, and ten percent have neither. What is the probability that a client has exactly one of the two? Pause the video.",
+           "Zero point two is the probability of having both, and zero point nine that of having at least one. Zero point five and zero point eight come from incomplete calculations.",
+           "The right answer is C, zero point seven. Here is the solution."]
+
+  - type: calcul
+    titre: {fr: "CORRECTION 2", en: "SOLUTION 2"}
+    sous_titre: {fr: "complément, union, puis exactement une", en: "complement, union, then exactly one"}
+    taille: 50
+    lignes:
+      - {tex: {fr: 'P(A\cup H)=1-0{,}1=0{,}9\qquad P(A\cap H)=0{,}6+0{,}5-0{,}9=0{,}2', en: 'P(A\cup H)=1-0.1=0.9\qquad P(A\cap H)=0.6+0.5-0.9=0.2'}, a: [0, 0.5]}
+    resultat: {tex: {fr: 'P(\text{exactement une})=P(A\cup H)-P(A\cap H)=0{,}9-0{,}2=0{,}7', en: 'P(\text{exactly one})=P(A\cup H)-P(A\cap H)=0.9-0.2=0.7'}, a: [1, 0.3]}
+    voix:
+      fr: ["On nomme A l'assurance auto et H l'assurance habitation. Par la règle du complément de la vidéo trois, au moins une des deux a la probabilité un moins zéro virgule un, zéro virgule neuf. Par la formule de l'union, les deux à la fois ont la probabilité zéro virgule six plus zéro virgule cinq moins zéro virgule neuf, zéro virgule deux.",
+           "Exactement une, c'est au moins une, mais pas les deux. La probabilité vaut zéro virgule neuf moins zéro virgule deux, zéro virgule sept."]
+      en: ["We call A car insurance and H home insurance. By the complement rule of video three, at least one of the two has probability one minus zero point one, zero point nine. By the addition rule, both at once have probability zero point six plus zero point five minus zero point nine, zero point two.",
+           "Exactly one means at least one, but not both. The probability is zero point nine minus zero point two, zero point seven."]
+
+  # ------------------------------------------------------------------ manche 2
+  - type: scene
+    titre: {fr: "MANCHE 2", en: "ROUND 2"}
+    sous_titre: {fr: "une variable aléatoire", en: "one random variable"}
+    decor: bureau-assurance
+    decor_trace: true
+    ambiance: bureau
+    profondeur: 24
+    objets: [{nom: calculatrice, x: 1000, y: 700, hauteur: 140, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: andrea-presente, x: 330, hauteur: 560}, {nom: marvette-reflechie, x: 1600, hauteur: 560, a: [1, 0.0]}]
+    bulles: [{texte: {fr: "Quelle loi, d'abord ?", en: "Which distribution, first?"}, x: 1280, y: 240, largeur: 400, a: [1, 0.2]}]
+    voix:
+      fr: ["Manche deux, une variable aléatoire. Au bureau, Andrea a préparé deux problèmes sur les sinistres du mois.",
+           "Marvette applique la méthode. Avant tout calcul, elle cherche quelle est la variable, et quelle est sa loi."]
+      en: ["Round two, one random variable. At the office, Andrea has prepared two problems about the month's claims.",
+           "Marvette applies the method. Before any calculation, she looks for the variable, and its distribution."]
+
+  - type: qcm
+    sous_titre: {fr: "problème 3 · Poisson (vidéo 8)", en: "problem 3 · Poisson (video 8)"}
+    pause: 10
+    enonce:
+      fr: "Le nombre de sinistres d'un mois suit la loi de Poisson de moyenne 2. Probabilité d'avoir au moins 2 sinistres dans le mois ?"
+      en: "The number of claims in a month follows the Poisson distribution with mean 2. Probability of at least 2 claims in the month?"
+    choix:
+      - {fr: "0,27", en: "0.27"}
+      - {fr: "0,41", en: "0.41"}
+      - {fr: "0,59", en: "0.59"}
+      - {fr: "0,68", en: "0.68"}
+      - {fr: "0,86", en: "0.86"}
+    bonne: 2
+    barrer: [{choix: 0, a: [1, 0.2]}, {choix: 1, a: [1, 0.4]}, {choix: 3, a: [1, 0.6]}, {choix: 4, a: [1, 0.8]}]
+    a_bonne: [2, 0.3]
+    voix:
+      fr: ["Problème trois. Le nombre de sinistres d'un mois suit la loi de Poisson de moyenne deux. Quelle est la probabilité d'avoir au moins deux sinistres dans le mois ? Mets la vidéo sur pause.",
+           "Zéro virgule vingt-sept est la probabilité d'exactement deux sinistres. Zéro virgule quarante et un est celle d'au plus un sinistre, le complément. Zéro virgule quatre-vingt-six est celle d'au moins un sinistre, et zéro virgule soixante-huit celle d'au plus deux.",
+           "La bonne réponse est C, zéro virgule cinquante-neuf. Voici la correction."]
+      en: ["Problem three. The number of claims in a month follows the Poisson distribution with mean two. What is the probability of at least two claims in the month? Pause the video.",
+           "Zero point two seven is the probability of exactly two claims. Zero point four one is that of at most one claim, the complement. Zero point eight six is that of at least one claim, and zero point six eight that of at most two.",
+           "The right answer is C, zero point five nine. Here is the solution."]
+
+  - type: calcul
+    titre: {fr: "CORRECTION 3", en: "SOLUTION 3"}
+    sous_titre: {fr: "le complément", en: "the complement"}
+    taille: 50
+    lignes:
+      - {tex: {fr: 'P(N=0)+P(N=1)=e^{-2}+2\,e^{-2}=3\,e^{-2}\approx 0{,}4060', en: 'P(N=0)+P(N=1)=e^{-2}+2\,e^{-2}=3\,e^{-2}\approx 0.4060'}, a: [0, 0.5]}
+    resultat: {tex: {fr: 'P(N\geq 2)=1-3\,e^{-2}\approx 0{,}5940', en: 'P(N\geq 2)=1-3\,e^{-2}\approx 0.5940'}, a: [1, 0.3]}
+    voix:
+      fr: ["On nomme N le nombre de sinistres, de loi de Poisson de moyenne deux. Au moins deux, c'est une infinité de valeurs, donc on passe par le complément, au plus un. Avec la formule de la vidéo huit, la probabilité de zéro vaut e puissance moins deux, et celle de un vaut deux e puissance moins deux. Leur somme vaut trois e puissance moins deux, environ zéro virgule quatre zéro six.",
+           "La probabilité d'au moins deux sinistres vaut un moins trois e puissance moins deux, environ zéro virgule cinq neuf quatre."]
+      en: ["We call N the number of claims, Poisson with mean two. At least two means infinitely many values, so we use the complement, at most one. With the formula of video eight, the probability of zero is e to the minus two, and that of one is two e to the minus two. Their sum is three e to the minus two, about zero point four zero six.",
+           "The probability of at least two claims is one minus three e to the minus two, about zero point five nine four."]
+
+  - type: qcm
+    sous_titre: {fr: "problème 4 · central limite (vidéo 12)", en: "problem 4 · central limit (video 12)"}
+    pause: 10
+    enonce:
+      fr: "100 sinistres indépendants, chacun de moyenne 500 € et d'écart-type 200 €. X est leur total. Valeur approchée de P(X > 52 000) ?"
+      en: "100 independent claims, each with mean 500 and standard deviation 200. X is their total. Approximate value of P(X > 52,000)?"
+    choix:
+      - {fr: "0,02", en: "0.02"}
+      - {fr: "0,07", en: "0.07"}
+      - {fr: "0,16", en: "0.16"}
+      - {fr: "0,31", en: "0.31"}
+      - {fr: "0,50", en: "0.50"}
+    bonne: 2
+    barrer: [{choix: 0, a: [1, 0.2]}, {choix: 1, a: [1, 0.4]}, {choix: 3, a: [1, 0.6]}, {choix: 4, a: [1, 0.8]}]
+    a_bonne: [2, 0.3]
+    voix:
+      fr: ["Problème quatre. Cent sinistres indépendants ont chacun une moyenne de cinq cents euros et un écart-type de deux cents euros. X est leur total. Quelle est la valeur approchée de la probabilité que X dépasse cinquante-deux mille euros ? Mets la vidéo sur pause.",
+           "Zéro virgule zéro deux vient d'un écart-type de mille au lieu de deux mille. Zéro virgule trente et un compte les deux côtés de la cloche. Zéro virgule cinquante serait la réponse pour un seuil égal à la moyenne, et zéro virgule zéro sept ne vient d'aucun calcul juste.",
+           "La bonne réponse est C, zéro virgule seize. Voici la correction, avec l'animation."]
+      en: ["Problem four. One hundred independent claims each have a mean of five hundred and a standard deviation of two hundred. X is their total. What is the approximate probability that X exceeds fifty-two thousand? Pause the video.",
+           "Zero point zero two comes from a standard deviation of one thousand instead of two thousand. Zero point three one counts both sides of the bell. Zero point five zero would be the answer for a threshold equal to the mean, and zero point zero seven comes from no correct calculation.",
+           "The right answer is C, zero point one six. Here is the solution, with the animation."]
+
+  - type: calcul
+    titre: {fr: "CORRECTION 4", en: "SOLUTION 4"}
+    sous_titre: {fr: "espérance et variance d'une somme, puis centrer-réduire", en: "mean and variance of a sum, then standardize"}
+    taille: 48
+    lignes:
+      - {tex: {fr: 'E(X)=100\times 500=50\,000\qquad V(X)=100\times 200^2=4\,000\,000\qquad \sigma_X=2\,000', en: 'E(X)=100\times 500=50{,}000\qquad V(X)=100\times 200^2=4{,}000{,}000\qquad \sigma_X=2{,}000'}, a: [0, 0.5]}
+    resultat: {tex: {fr: 'P(X>52\,000)\approx P\left(Z>\dfrac{52\,000-50\,000}{2\,000}\right)=P(Z>1)\approx 0{,}1587', en: 'P(X>52{,}000)\approx P\left(Z>\dfrac{52{,}000-50{,}000}{2{,}000}\right)=P(Z>1)\approx 0.1587'}, a: [1, 0.3]}
+    voix:
+      fr: ["Pour une somme de variables indépendantes, vidéo onze, les espérances et les variances s'additionnent. L'espérance du total vaut cent fois cinq cents, cinquante mille euros. La variance vaut cent fois deux cents au carré, quatre millions, et l'écart-type deux mille euros. Attention, on additionne les variances, jamais les écarts-types.",
+           "Par le théorème central limite de la vidéo douze, X suit à peu près la loi normale. On centre et on réduit, cinquante-deux mille moins cinquante mille, divisé par deux mille, donne un. La probabilité que Z dépasse un vaut environ zéro virgule un cinq huit sept."]
+      en: ["For a sum of independent variables, video eleven, the means and the variances add up. The mean of the total is one hundred times five hundred, fifty thousand. The variance is one hundred times two hundred squared, four million, and the standard deviation two thousand. Careful, we add the variances, never the standard deviations.",
+           "By the central limit theorem of video twelve, X is approximately normal. We standardize, fifty-two thousand minus fifty thousand, divided by two thousand, gives one. The probability that Z exceeds one is about zero point one five eight seven."]
+
+  - type: vecto
+    titre: {fr: "ANIMATION", en: "ANIMATION"}
+    sous_titre: {fr: "le total des 100 sinistres", en: "the total of the 100 claims"}
+    animation: densite_aire
+    donnees: {loi: normale, mu: 50000, sigma: 2000, intervalle: [52000, "inf"], esperance: false}
+    etapes: [[0, 0.3], [1, 0.2], [1, 0.6]]
+    perso: andrea-presente
+    bulle: {fr: "Un écart-type au-dessus : 16 % !", en: "One standard deviation above: 16%!"}
+    a_bulle: [1, 0.8]
+    voix:
+      fr: ["Voici la densité normale approchée du total X, centrée en cinquante mille euros, avec un écart-type de deux mille euros.",
+           "L'aire totale vaut un. L'aire dorée, à droite de cinquante-deux mille, un écart-type au-dessus de la moyenne, vaut environ zéro virgule un cinq neuf. Retiens ce repère, un écart-type au-dessus de la moyenne, il reste environ seize pour cent."]
+      en: ["Here is the approximate normal density of the total X, centred at fifty thousand, with a standard deviation of two thousand.",
+           "The total area is one. The golden area, to the right of fifty-two thousand, one standard deviation above the mean, is about zero point one five nine. Remember this benchmark, one standard deviation above the mean, about sixteen percent remains."]
+
+  # ------------------------------------------------------------------ manche 3
+  - type: scene
+    titre: {fr: "MANCHE 3", en: "ROUND 3"}
+    sous_titre: {fr: "plusieurs variables et assurance", en: "several variables and insurance"}
+    decor: rue-ecole
+    decor_trace: true
+    ambiance: rue-matin
+    profondeur: 24
+    objets: [{nom: voiture, x: 1000, y: 680, hauteur: 170, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: john-explique, x: 330, hauteur: 560}, {nom: marvette-reflechie, x: 1600, hauteur: 560, a: [1, 0.0]}]
+    bulles: [{texte: {fr: "Les plus longs, enfin !", en: "The longest ones, finally!"}, x: 1280, y: 240, largeur: 400, a: [1, 0.2]}]
+    voix:
+      fr: ["Manche trois, plusieurs variables et l'assurance. Dans la rue, John annonce les problèmes les plus longs.",
+           "Marvette sait qu'ici, l'étape deux est décisive. Il faut écrire exactement ce qu'on cherche avant de calculer."]
+      en: ["Round three, several variables and insurance. In the street, John announces the longest problems.",
+           "Marvette knows that here, step two is decisive. We must write exactly what is asked before computing."]
+
+  - type: qcm
+    sous_titre: {fr: "problème 5 · loi jointe (vidéos 13 et 16)", en: "problem 5 · joint distribution (videos 13 and 16)"}
+    pause: 10
+    enonce:
+      fr: "(X, Y) a pour densité jointe f(x, y) = 6x pour 0 < x < y < 1, et 0 ailleurs. Que vaut E(X | Y = 0,6) ?"
+      en: "(X, Y) has joint density f(x, y) = 6x for 0 < x < y < 1, and 0 elsewhere. What is E(X | Y = 0.6)?"
+    choix:
+      - {fr: "0,2", en: "0.2"}
+      - {fr: "0,3", en: "0.3"}
+      - {fr: "0,4", en: "0.4"}
+      - {fr: "0,5", en: "0.5"}
+      - {fr: "0,6", en: "0.6"}
+    bonne: 2
+    barrer: [{choix: 0, a: [1, 0.2]}, {choix: 1, a: [1, 0.4]}, {choix: 3, a: [1, 0.6]}, {choix: 4, a: [1, 0.8]}]
+    a_bonne: [2, 0.3]
+    voix:
+      fr: ["Problème cinq. Le couple X Y a pour densité jointe six x, pour x entre zéro et y, et y plus petit que un, et zéro ailleurs. Quelle est l'espérance de X sachant que Y vaut zéro virgule six ? Mets la vidéo sur pause.",
+           "Zéro virgule trois est la moitié de zéro virgule six, le résultat d'une loi conditionnelle uniforme, ce qui est faux ici, car la densité grandit avec x. Zéro virgule cinq est l'espérance de X sans condition. Zéro virgule six est la borne, et zéro virgule deux ne vient d'aucun calcul juste.",
+           "La bonne réponse est C, zéro virgule quatre. Voici la correction."]
+      en: ["Problem five. The pair X Y has joint density six x, for x between zero and y, and y smaller than one, and zero elsewhere. What is the mean of X given that Y equals zero point six? Pause the video.",
+           "Zero point three is half of zero point six, the result of a uniform conditional distribution, which is wrong here, because the density grows with x. Zero point five is the mean of X without condition. Zero point six is the bound, and zero point two comes from no correct calculation.",
+           "The right answer is C, zero point four. Here is the solution."]
+
+  - type: calcul
+    titre: {fr: "CORRECTION 5", en: "SOLUTION 5"}
+    sous_titre: {fr: "marginale, conditionnelle, puis espérance", en: "marginal, conditional, then mean"}
+    taille: 48
+    lignes:
+      - {tex: {fr: 'f_Y(y)=\int_0^{y}6x\,dx=3y^2\qquad f(x\mid y)=\dfrac{6x}{3y^2}=\dfrac{2x}{y^2}\ \text{pour }0<x<y', en: 'f_Y(y)=\int_0^{y}6x\,dx=3y^2\qquad f(x\mid y)=\dfrac{6x}{3y^2}=\dfrac{2x}{y^2}\ \text{for }0<x<y'}, a: [0, 0.5]}
+      - {tex: {fr: 'E(X\mid Y=y)=\int_0^{y}x\,\dfrac{2x}{y^2}\,dx=\dfrac{2}{y^2}\times\dfrac{y^3}{3}=\dfrac{2y}{3}', en: 'E(X\mid Y=y)=\int_0^{y}x\,\dfrac{2x}{y^2}\,dx=\dfrac{2}{y^2}\times\dfrac{y^3}{3}=\dfrac{2y}{3}'}, a: [1, 0.3]}
+    resultat: {tex: {fr: 'E(X\mid Y=0{,}6)=\dfrac{2\times 0{,}6}{3}=0{,}4', en: 'E(X\mid Y=0.6)=\dfrac{2\times 0.6}{3}=0.4'}, a: [2, 0.2]}
+    voix:
+      fr: ["Avec la vidéo seize, la densité marginale de Y s'obtient en intégrant la densité jointe en x, de zéro à y. On trouve trois y au carré. La densité conditionnelle de X sachant Y égale y est la densité jointe divisée par la marginale, deux x sur y au carré, pour x entre zéro et y.",
+           "Avec la vidéo treize, l'espérance conditionnelle est l'intégrale de x fois cette densité, de zéro à y. On obtient deux sur y au carré fois y au cube sur trois, soit deux y sur trois.",
+           "Pour y égale zéro virgule six, on trouve deux fois zéro virgule six sur trois, zéro virgule quatre. Vérification, c'est entre zéro et zéro virgule six, et plus proche de zéro virgule six, car la densité grandit avec x."]
+      en: ["With video sixteen, the marginal density of Y is obtained by integrating the joint density in x, from zero to y. We find three y squared. The conditional density of X given Y equals y is the joint density divided by the marginal, two x over y squared, for x between zero and y.",
+           "With video thirteen, the conditional mean is the integral of x times this density, from zero to y. We get two over y squared times y cubed over three, that is two y over three.",
+           "For y equals zero point six, we find two times zero point six over three, zero point four. Check, it is between zero and zero point six, and closer to zero point six, because the density grows with x."]
+
+  - type: qcm
+    sous_titre: {fr: "problème 6 · minimum (vidéo 17)", en: "problem 6 · minimum (video 17)"}
+    pause: 10
+    enonce:
+      fr: "Deux machines indépendantes ont des durées de vie exponentielles de moyennes 4 ans et 6 ans. Durée moyenne avant la première panne ?"
+      en: "Two independent machines have exponential lifetimes with means 4 years and 6 years. Expected time until the first failure?"
+    choix:
+      - {fr: "1,2 an", en: "1.2 years"}
+      - {fr: "2 ans", en: "2 years"}
+      - {fr: "2,4 ans", en: "2.4 years"}
+      - {fr: "4 ans", en: "4 years"}
+      - {fr: "5 ans", en: "5 years"}
+    bonne: 2
+    barrer: [{choix: 0, a: [1, 0.2]}, {choix: 1, a: [1, 0.4]}, {choix: 3, a: [1, 0.6]}, {choix: 4, a: [1, 0.8]}]
+    a_bonne: [2, 0.3]
+    voix:
+      fr: ["Problème six. Deux machines indépendantes ont des durées de vie exponentielles, de moyennes quatre ans et six ans. Quelle est la durée moyenne avant la première panne ? Mets la vidéo sur pause.",
+           "Cinq ans est la moyenne des deux moyennes, et quatre ans la plus petite moyenne. Deux ans vient de quatre divisé par deux, et un virgule deux an de l'inverse de la somme des moyennes, multiplié par douze.",
+           "La bonne réponse est C, deux virgule quatre ans. Voici la correction."]
+      en: ["Problem six. Two independent machines have exponential lifetimes, with means four years and six years. What is the expected time until the first failure? Pause the video.",
+           "Five years is the average of the two means, and four years the smaller mean. Two years comes from four divided by two, and one point two years from the inverse of the sum of the means, times twelve.",
+           "The right answer is C, two point four years. Here is the solution."]
+
+  - type: calcul
+    titre: {fr: "CORRECTION 6", en: "SOLUTION 6"}
+    sous_titre: {fr: "la survie du minimum", en: "the survival function of the minimum"}
+    taille: 50
+    lignes:
+      - {tex: {fr: 'P(\min>t)=P(T_1>t)\,P(T_2>t)=e^{-t/4}\,e^{-t/6}=e^{-\frac{5}{12}t}', en: 'P(\min>t)=P(T_1>t)\,P(T_2>t)=e^{-t/4}\,e^{-t/6}=e^{-\frac{5}{12}t}'}, a: [0, 0.5]}
+    resultat: {tex: {fr: 'E(\min(T_1,T_2))=\dfrac{12}{5}=2{,}4\ \text{ans}', en: 'E(\min(T_1,T_2))=\dfrac{12}{5}=2.4\ \text{years}'}, a: [1, 0.3]}
+    voix:
+      fr: ["On nomme T un et T deux les durées de vie. La première panne arrive au minimum des deux. Avec la vidéo dix-sept, le minimum dépasse t si les deux durées dépassent t. Par indépendance, sa survie est le produit, e puissance moins t sur quatre fois e puissance moins t sur six, soit e puissance moins cinq douzièmes de t.",
+           "Le minimum suit donc la loi exponentielle de paramètre cinq douzièmes, de moyenne douze cinquièmes, deux virgule quatre ans. Vérification, c'est moins que quatre ans, la plus petite des deux moyennes."]
+      en: ["We call T one and T two the lifetimes. The first failure happens at the minimum of the two. With video seventeen, the minimum exceeds t if both lifetimes exceed t. By independence, its survival function is the product, e to the minus t over four times e to the minus t over six, that is e to the minus five twelfths of t.",
+           "So the minimum follows the exponential distribution with parameter five twelfths, with mean twelve fifths, two point four years. Check, it is less than four years, the smaller of the two means."]
+
+  - type: qcm
+    sous_titre: {fr: "problème 7 · franchise (vidéo 19)", en: "problem 7 · deductible (video 19)"}
+    pause: 10
+    enonce:
+      fr: "Une perte suit la loi uniforme sur [0 ; 1 000]. Franchise 200. Paiement moyen de l'assureur par paiement ?"
+      en: "A loss is uniform on [0, 1,000]. Deductible 200. Insurer's expected payment per payment?"
+    choix:
+      - {fr: "300", en: "300"}
+      - {fr: "320", en: "320"}
+      - {fr: "400", en: "400"}
+      - {fr: "480", en: "480"}
+      - {fr: "500", en: "500"}
+    bonne: 2
+    barrer: [{choix: 0, a: [1, 0.2]}, {choix: 1, a: [1, 0.4]}, {choix: 3, a: [1, 0.6]}, {choix: 4, a: [1, 0.8]}]
+    a_bonne: [2, 0.3]
+    voix:
+      fr: ["Problème sept. Une perte suit la loi uniforme sur zéro mille. La franchise vaut deux cents euros. Quel est le paiement moyen de l'assureur par paiement ? Mets la vidéo sur pause.",
+           "Trois cents est la perte moyenne moins la franchise, l'erreur classique. Trois cent vingt est le paiement par sinistre, et non par paiement. Cinq cents est la perte moyenne, sans franchise. Quatre cent quatre-vingts ne correspond à aucun calcul juste.",
+           "La bonne réponse est C, quatre cents euros. Voici la correction."]
+      en: ["Problem seven. A loss is uniform on zero one thousand. The deductible is two hundred. What is the insurer's expected payment per payment? Pause the video.",
+           "Three hundred is the mean loss minus the deductible, the classic mistake. Three hundred and twenty is the payment per loss, not per payment. Five hundred is the mean loss, without a deductible. Four hundred and eighty matches no correct calculation.",
+           "The right answer is C, four hundred. Here is the solution."]
+
+  - type: calcul
+    titre: {fr: "CORRECTION 7", en: "SOLUTION 7"}
+    sous_titre: {fr: "par sinistre, puis par paiement", en: "per loss, then per payment"}
+    taille: 48
+    lignes:
+      - {tex: {fr: 'E(Y_L)=\int_{200}^{1\,000}\left(1-\dfrac{x}{1\,000}\right)dx=\left[x-\dfrac{x^2}{2\,000}\right]_{200}^{1\,000}=500-180=320', en: 'E(Y_L)=\int_{200}^{1{,}000}\left(1-\dfrac{x}{1{,}000}\right)dx=\left[x-\dfrac{x^2}{2{,}000}\right]_{200}^{1{,}000}=500-180=320'}, a: [0, 0.5]}
+    resultat: {tex: {fr: 'E(Y_P)=\dfrac{E(Y_L)}{P(X>200)}=\dfrac{320}{0{,}8}=400', en: 'E(Y_P)=\dfrac{E(Y_L)}{P(X>200)}=\dfrac{320}{0.8}=400'}, a: [1, 0.3]}
+    voix:
+      fr: ["Avec la vidéo dix-neuf, le paiement moyen par sinistre est l'aire sous la survie, un moins x sur mille, à droite de deux cents. Avec la primitive x moins x au carré sur deux mille, on obtient cinq cents en mille, et cent quatre-vingts en deux cents. La différence vaut trois cent vingt euros.",
+           "Étape deux, l'énoncé demande le paiement par paiement. On divise par la probabilité de dépasser la franchise, zéro virgule huit. On obtient quatre cents euros."]
+      en: ["With video nineteen, the expected payment per loss is the area under the survival function, one minus x over one thousand, to the right of two hundred. With the antiderivative x minus x squared over two thousand, we get five hundred at one thousand, and one hundred and eighty at two hundred. The difference is three hundred and twenty.",
+           "Step two, the problem asks for the payment per payment. We divide by the probability of exceeding the deductible, zero point eight. We get four hundred."]
+
+  - type: erreur
+    titre: {fr: "ERREUR FRÉQUENTE", en: "COMMON MISTAKE"}
+    bulle: {fr: "Par sinistre ou par paiement ?", en: "Per loss or per payment?"}
+    faux: {fr: 'E(Y_P)=320', en: 'E(Y_P)=320'}
+    explication: {fr: '\text{320 est le paiement moyen par sinistre, pas par paiement}', en: '\text{320 is the expected payment per loss, not per payment}'}
+    cartouche: {fr: "Étape 2 : souligne le mot exact de l'énoncé.", en: "Step 2: underline the exact word of the problem."}
+    correction: {fr: 'E(Y_P)=\dfrac{320}{0{,}8}=400', en: 'E(Y_P)=\dfrac{320}{0.8}=400'}
+    voix:
+      fr: ["Erreur fréquente, s'arrêter au mauvais résultat. Le paiement par sinistre, trois cent vingt, fait partie des choix proposés, justement pour piéger ceux qui lisent trop vite.",
+           "À l'examen, les mauvaises réponses sont souvent les résultats des erreurs les plus courantes. Avant de cocher, relis la question et souligne le mot exact, par sinistre ou par paiement, au moins ou exactement, sachant quoi."]
+      en: ["A common mistake is stopping at the wrong result. The payment per loss, three hundred and twenty, is among the choices, precisely to trap those who read too fast.",
+           "In the exam, the wrong answers are often the results of the most common mistakes. Before ticking, reread the question and underline the exact word, per loss or per payment, at least or exactly, given what."]
+
+  # ------------------------------------------------------------------ synthèse (question d'ouverture)
+  - type: qcm
+    sous_titre: {fr: "problème 8 · la question du début", en: "problem 8 · the opening question"}
+    pause: 10
+    enonce:
+      fr: "70 % des sinistres ne coûtent rien ; les autres suivent la loi exponentielle de moyenne 1 000. Franchise 500. Paiement moyen de l'assureur par sinistre ?"
+      en: "70% of claims cost nothing; the others follow the exponential distribution with mean 1,000. Deductible 500. Insurer's expected payment per claim?"
+    choix:
+      - {fr: "150", en: "150"}
+      - {fr: "182", en: "182"}
+      - {fr: "300", en: "300"}
+      - {fr: "455", en: "455"}
+      - {fr: "607", en: "607"}
+    bonne: 1
+    barrer: [{choix: 0, a: [1, 0.2]}, {choix: 2, a: [1, 0.4]}, {choix: 3, a: [1, 0.6]}, {choix: 4, a: [1, 0.8]}]
+    a_bonne: [2, 0.3]
+    voix:
+      fr: ["Problème huit, c'est la question du début. Soixante-dix pour cent des sinistres ne coûtent rien, et les autres suivent la loi exponentielle de moyenne mille euros. Avec une franchise de cinq cents euros, quel est le paiement moyen par sinistre ? Mets la vidéo sur pause.",
+           "Six cent sept oublie les sinistres nuls. Trois cents est la perte moyenne, sans franchise. Cent cinquante retire la franchise à la moyenne, et quatre cent cinquante-cinq vient d'un mauvais poids.",
+           "La bonne réponse est B, environ cent quatre-vingt-deux euros. Voici la correction, avec l'animation."]
+      en: ["Problem eight, this is the opening question. Seventy percent of claims cost nothing, and the others follow the exponential distribution with mean one thousand. With a deductible of five hundred, what is the expected payment per claim? Pause the video.",
+           "Six hundred and seven forgets the zero claims. Three hundred is the mean loss, without a deductible. One hundred and fifty subtracts the deductible from the mean, and four hundred and fifty-five comes from a wrong weight.",
+           "The right answer is B, about one hundred and eighty-two. Here is the solution, with the animation."]
+
+  - type: vecto
+    titre: {fr: "SYNTHÈSE", en: "REVIEW"}
+    sous_titre: {fr: "les sinistres qui coûtent quelque chose", en: "the claims that cost something"}
+    animation: paiement
+    donnees: {loi: exponentielle, lambda: 0.001, franchise: 500, x_max: 4000}
+    etapes: [[0, 0.3], [1, 0.2], [1, 0.6]]
+    perso: john-presente
+    bulle: {fr: "Puis fois 0,3 !", en: "Then times 0.3!"}
+    a_bulle: [2, 0.3]
+    voix:
+      fr: ["C'est un mélange, vidéo dix-huit. Avec la probabilité zéro virgule sept, la perte vaut zéro et l'assureur ne paie rien. Avec la probabilité zéro virgule trois, la perte suit la loi exponentielle de moyenne mille, de survie e puissance moins x sur mille.",
+           "Dans ce second groupe, le paiement moyen est l'aire dorée à droite de la franchise, mille fois e puissance moins zéro virgule cinq, environ six cent six euros et cinquante-trois centimes.",
+           "Les moments d'un mélange se pondèrent. Le paiement moyen vaut zéro virgule sept fois zéro, plus zéro virgule trois fois six cent six virgule cinquante-trois, environ cent quatre-vingt-un euros et quatre-vingt-seize centimes. Marvette a sa réponse."]
+      en: ["It is a mixture, video eighteen. With probability zero point seven, the loss is zero and the insurer pays nothing. With probability zero point three, the loss follows the exponential distribution with mean one thousand, with survival function e to the minus x over one thousand.",
+           "In this second group, the expected payment is the golden area to the right of the deductible, one thousand times e to the minus zero point five, about six hundred and six point five three.",
+           "The moments of a mixture are weighted. The expected payment is zero point seven times zero, plus zero point three times six hundred and six point five three, about one hundred and eighty-one point nine six. Marvette has her answer."]
+
+  - type: exercice
+    sous_titre: {fr: "synthèse · le calcul complet", en: "review · the full calculation"}
+    pause: 6
+    enonce:
+      fr: "Perte nulle avec la probabilité 0,7, sinon exponentielle de moyenne 1 000. Franchise 500.\n(a) Par sinistre ? (b) Probabilité d'un paiement ?"
+      en: "Zero loss with probability 0.7, otherwise exponential with mean 1,000. Deductible 500.\n(a) Per claim? (b) Probability of a payment?"
+    taille: 48
+    lignes:
+      - {tex: {fr: 'E(Y_L)=0{,}7\times 0+0{,}3\times 1\,000\,e^{-0{,}5}\approx 0{,}3\times 606{,}53\approx 181{,}96', en: 'E(Y_L)=0.7\times 0+0.3\times 1{,}000\,e^{-0.5}\approx 0.3\times 606.53\approx 181.96'}, a: [1, 0.5]}
+    resultat: {tex: {fr: '(a)\ 181{,}96\qquad (b)\ P(X>500)=0{,}3\,e^{-0{,}5}\approx 0{,}1820', en: '(a)\ 181.96\qquad (b)\ P(X>500)=0.3\,e^{-0.5}\approx 0.1820'}}
+    voix:
+      fr: ["Voici le calcul complet à recopier, avec une question de plus, la probabilité qu'un sinistre donne lieu à un paiement. Mets la vidéo sur pause si tu veux le refaire seul.",
+           "Par sinistre, zéro virgule trois fois mille e puissance moins zéro virgule cinq, environ cent quatre-vingt-un euros et quatre-vingt-seize centimes.",
+           "Un paiement a lieu si la perte dépasse cinq cents euros. Il faut être dans le second groupe, puis dépasser la franchise, soit zéro virgule trois fois e puissance moins zéro virgule cinq, environ zéro virgule dix-huit."]
+      en: ["Here is the full calculation to copy, with one more question, the probability that a claim leads to a payment. Pause the video if you want to redo it on your own.",
+           "Per claim, zero point three times one thousand e to the minus zero point five, about one hundred and eighty-one point nine six.",
+           "A payment occurs if the loss exceeds five hundred. We must be in the second group, then exceed the deductible, that is zero point three times e to the minus zero point five, about zero point one eight."]
+
+  # ------------------------------------------------------------------ clôture
+  - type: scene
+    titre: {fr: "RÉSUMÉ", en: "SUMMARY"}
+    x_liste: 640
+    liste:
+      - {texte: {fr: "Méthode : loi, symboles, outil, vérification", en: "Method: distribution, symbols, tool, check"}, a: [0, 0.3]}
+      - {texte: {fr: "Sens inverse des données : Bayes", en: "Reverse of the data: Bayes"}, a: [1, 0.2]}
+      - {texte: {fr: "Au moins : le complément", en: "At least: the complement"}, a: [1, 0.6]}
+      - {texte: {fr: "Somme : variances additionnées, puis loi normale", en: "Sum: add variances, then normal"}, a: [2, 0.1]}
+      - {texte: {fr: "Assurance : aire sous la survie", en: "Insurance: area under the survival curve"}, a: [2, 0.6]}
+    persos: [{nom: marvette-joie, x: 330, hauteur: 540}]
+    voix:
+      fr: ["Résumons. À chaque question, la même méthode, nommer les lois, écrire ce qu'on cherche en symboles, choisir l'outil, puis vérifier l'ordre de grandeur.",
+           "Quand on cherche une probabilité dans le sens inverse des données, c'est la formule de Bayes. Quand on lit au moins, on pense au complément.",
+           "Pour une somme de variables indépendantes, on additionne les variances, puis on applique le théorème central limite. Et en assurance, le paiement moyen est une aire sous la fonction de survie."]
+      en: ["Let us sum up. For each question, the same method, name the distributions, write what is asked in symbols, choose the tool, then check the order of magnitude.",
+           "When we look for a probability in the reverse direction of the data, it is Bayes' theorem. When we read at least, we think of the complement.",
+           "For a sum of independent variables, we add the variances, then apply the central limit theorem. And in insurance, the expected payment is an area under the survival function."]
+
+  - type: retenir
+    bruitages: [{nom: jingle, a: [2, 1.0, 0.4], volume: 2.5}]
+    pause_fin: 3.0
+    formule: 'P(A\mid B)=\dfrac{P(B\mid A)\,P(A)}{P(B)}\qquad E(Y_L)=\int_d^{u}S(x)\,dx'
+    phrase:
+      fr: "Nommer la loi, écrire en symboles, choisir l'outil, vérifier."
+      en: "Name the distribution, write in symbols, choose the tool, check."
+    bulle: {fr: "Ta réponse en commentaire !", en: "Your answer in the comments!"}
+    suite: {fr: "Suite : le Parcours actuariel, cap sur les examens", en: "Next: the Actuarial path, heading for the exams"}
+    voix:
+      fr: ["À retenir, la méthode en quatre étapes, nommer la loi, écrire ce qu'on cherche en symboles, choisir l'outil, et vérifier le résultat.",
+           "Et toi, voici ta question. Combien de ces huit problèmes as-tu réussis du premier coup, et lequel t'a le plus piégé ? Dis-le en commentaire ! Si ce parcours t'a aidé, clique sur j'aime, partage la vidéo et abonne-toi pour suivre la suite.",
+           "Merci d'avoir suivi ce parcours jusqu'au bout, bravo pour ce chemin, du lancer de dé jusqu'à l'examen P ! La suite t'attend dans le Parcours actuariel, cap sur les examens d'actuariat. Merci de m'avoir suivi, et à très bientôt !"]
+      en: ["Key takeaway, the four-step method, name the distribution, write what is asked in symbols, choose the tool, and check the result.",
+           "Now here is your question. How many of these eight problems did you solve on the first try, and which one trapped you the most? Tell us in the comments! If this path helped you, like the video, share it and subscribe to follow what comes next.",
+           "Thank you for following this path to the end, and well done for this journey, from rolling a die all the way to Exam P! What comes next awaits you in the Actuarial path, heading for the actuarial exams. Thank you for watching, and see you very soon!"]
+
+verifier:
+  - {expression: "0.2 * 0.3 / (0.2 * 0.3 + 0.8 * 0.1)", attendu: 0.4286, tolerance: 0.0001, libelle: "Problème 1 : Bayes"}
+  - {expression: "(1 - 0.1) - (0.6 + 0.5 - 0.9)", attendu: 0.7, tolerance: 0.0000001, libelle: "Problème 2 : exactement une"}
+  - {expression: "1 - 3 * exp(-2)", attendu: 0.5940, tolerance: 0.0001, libelle: "Problème 3 : Poisson"}
+  - {expression: "(52000 - 100 * 500) / sqrt(100 * 200**2)", attendu: 1, tolerance: 0.0000001, libelle: "Problème 4 : z"}
+  - {expression: "2 * 0.6 / 3", attendu: 0.4, tolerance: 0.0000001, libelle: "Problème 5 : E(X | Y = 0,6)"}
+  - {expression: "1 / (1/4 + 1/6)", attendu: 2.4, tolerance: 0.0000001, libelle: "Problème 6 : E(min)"}
+  - {expression: "(1000 - 1000**2 / 2000) - (200 - 200**2 / 2000)", attendu: 320, tolerance: 0.0000001, libelle: "Problème 7 : par sinistre"}
+  - {expression: "320 / 0.8", attendu: 400, tolerance: 0.0000001, libelle: "Problème 7 : par paiement"}
+  - {expression: "0.3 * 1000 * exp(-0.5)", attendu: 181.96, tolerance: 0.005, libelle: "Problème 8 : par sinistre"}
+  - {expression: "0.3 * exp(-0.5)", attendu: 0.1820, tolerance: 0.0001, libelle: "Problème 8 : probabilité d'un paiement"}
