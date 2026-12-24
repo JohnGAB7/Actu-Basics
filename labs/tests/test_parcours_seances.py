@@ -483,6 +483,35 @@ def test_math_03_s01_fiche_chiffres():
     assert isclose(0.5 * sum(sq(i * 0.5) for i in range(4)), 1.75)
 
 
+def test_math_04_s01_positionnement():
+    with lab("mathematiques"):
+        q = c.charger_seance("math-04/s01")["etapes"][0]["questions"]
+    assert q[0]["options"][q[0]["reponse"]] == "3x²"
+    assert q[1]["options"][q[1]["reponse"]] == "x²"
+    assert q[2]["options"][q[2]["reponse"]] == "1"
+
+
+def test_math_04_s01_fiche_chiffres():
+    """Les chiffres de la fiche M04, recalculés."""
+    from math import exp, log, factorial
+
+    t3 = 1 + 0.2 + 0.02 + 0.2 ** 3 / 6
+    assert round(t3, 6) == 1.221333 and round(exp(0.2), 6) == 1.221403
+    assert round((exp(0.2) - t3) / exp(0.2) * 100, 4) == 0.0057 and round(0.2 ** 4 / 24, 6) == 0.000067
+    assert 6 * 3 ** 2 == 54 and 24 + 24 + 6 == 54 and factorial(5) == 120 and factorial(4) == 24
+    assert round(log(5) / 2, 4) == 0.8047 and 8 / 6 == 4 / 3
+    t = 0.1 - 0.005 + 0.001 / 3
+    assert round(t, 6) == 0.095333 and round(log(1.1), 6) == 0.09531 and round(t - log(1.1), 6) == 0.000023
+    assert isclose(1 + 5 * 0.02 + 10 * 0.02 ** 2, 1.104) and round(1.02 ** 5, 6) == 1.104081
+    assert round(log(1.04), 6) == 0.039221 and round((log(1.04) - 0.0392) / log(1.04) * 100, 3) == 0.053
+    assert round(1 - exp(-1), 4) == 0.6321 and round(log(1.03), 6) == 0.029559
+    assert round((log(1.03) - 0.02955) / log(1.03) * 100, 2) == 0.03
+    assert round(sum(1 / factorial(k) for k in range(6)), 6) == 2.716667
+    assert round(sum(1 / factorial(k) for k in range(11)), 7) == 2.7182818
+    assert round((exp(0.1) - 1.105) / exp(0.1) * 100, 4) == 0.0155
+    assert isclose(sum(0.5 ** k for k in range(4)), 1.875) and isclose(sum(0.1 ** k for k in range(4)), 1.111)
+
+
 # --- Chiffres recalculés ---------------------------------------------------------------------------------------
 
 def test_stat_01_s01_calcul():
