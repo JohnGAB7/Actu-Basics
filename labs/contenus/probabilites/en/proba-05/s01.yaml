@@ -1,0 +1,99 @@
+# English texts for session P05.01. Numbers, answers and tests live in contenus/probabilites/proba-05/s01.yaml.
+titre: "Trees, the law of total probability and Bayes' theorem"
+
+etapes:
+  - titre: "The recap"
+    blocs:
+      - p: >-
+          <b>Partition.</b> Events $B_1, \ldots, B_k$ form a <b>partition</b> <i>(partition)</i> of the sample space if they
+          are pairwise mutually exclusive and their union is the sample space: each outcome falls in exactly one $B_i$. In a
+          <b>tree diagram</b> <i>(arbre)</i>, they are the branches leaving the same node; their probabilities add up to 1.
+      - p: >-
+          <b>Law of total probability</b> <i>(formule des probabilités totales)</i>. With the multiplication rule (module
+          P04), each path is worth $P(B_i)\,P(A \mid B_i)$, and you add up the paths that lead to $A$:
+      - formule: |
+          P(A) = \sum_{i=1}^{k} P(B_i)\,P(A \mid B_i)
+      - p: >-
+          <b>Bayes' theorem</b> <i>(formule de Bayes)</i>. It turns the conditioning around: knowing $A$, what is the
+          probability of each $B_j$?
+      - formule: |
+          P(B_j \mid A) = \frac{P(B_j)\,P(A \mid B_j)}{\sum_{i} P(B_i)\,P(A \mid B_i)}
+      - p: >-
+          In plain words: of all the paths that lead to $A$, what share goes through $B_j$? The numerator is that path, the
+          denominator is $P(A)$. $P(B_j)$ is called the <b>prior</b> probability and $P(B_j \mid A)$ the <b>posterior</b>
+          probability.
+      - note: >-
+          Common mistake: mixing up $P(A \mid B)$ and $P(B \mid A)$. A test that detects 90% of sick people can give mostly
+          false positives if the disease is rare: only Bayes' theorem answers "am I sick, given that my test is positive?".
+      - sources:
+          - {titre: "Probability path, plan of video 5", detail: "Trees, total probability, Bayes' theorem"}
+          - {titre: "SOA, Exam P (Probability)", detail: "Total probability and Bayes' theorem, very common on the exam"}
+
+  - titre: "Check"
+    intro: "Four questions. Draw the tree before computing."
+    questions:
+      - q: "P(B) = 0.4, P(A | B) = 0.5 and P(A | B̄) = 0.2. What is P(A)?"
+        options: ["0.7", "0.32", "0.35"]
+        pourquoi:
+          rappel: >-
+            Add the two paths that lead to $A$.
+          exemple: >-
+            $0.4 \times 0.5 + 0.6 \times 0.2 = 0.2 + 0.12 = 0.32$.
+          piege: >-
+            0.7 adds the two conditional probabilities; 0.35 averages them without weighting.
+      - q: "Same situation. What is P(B | A)?"
+        options: ["0.625", "0.5", "0.2"]
+        pourquoi:
+          rappel: >-
+            Bayes' theorem: the path through $B$, divided by $P(A)$.
+          exemple: >-
+            $0.2 / 0.32 = 0.625$.
+          piege: >-
+            0.5 is $P(A \mid B)$, the probability the other way round.
+      - q: "A disease affects 1% of people. The test is positive for 90% of sick people and 5% of healthy people. If your test is positive, what is roughly the probability that you are sick?"
+        options: ["about 0.90", "about 0.15", "about 0.05"]
+        pourquoi:
+          rappel: >-
+            Apply Bayes with the partition sick, not sick.
+          exemple: >-
+            $\frac{0.009}{0.009 + 0.0495} = \frac{0.009}{0.0585} \approx 0.154$.
+          piege: >-
+            0.90 is the probability of a positive test given that you are sick, not the other way round.
+      - q: "In a tree, what is the sum of the probabilities of the branches leaving the same node?"
+        options: ["1", "0", "the number of branches"]
+        pourquoi:
+          rappel: >-
+            The branches of a node form a partition: one of them must happen.
+          exemple: >-
+            Careful 0.5, average 0.3, risky 0.2: $0.5 + 0.3 + 0.2 = 1$.
+          piege: >-
+            If the sum is not 1, a branch is missing or a probability is wrong.
+
+  - titre: "By hand"
+    intro: >-
+      Actu-Basics Insurance, a fictional company, sorts its drivers into three profiles. A driver is drawn at random; $S$:
+      they have a claim during the year. Compute $P(S)$, then, given that they had a claim, the probability that they are
+      risky and the probability that they are careful, and finally $P(\bar{S})$.
+    donnees:
+      entetes: ['Profile', 'Careful', 'Average', 'Risky']
+      lignes: [['Share of drivers', '0.50', '0.30', '0.20'], ['P(S | profile)', '0.05', '0.10', '0.25']]
+    champs:
+      - {}
+      - {libelle: '$P(\text{risky} \mid S)$'}
+      - {libelle: '$P(\text{careful} \mid S)$'}
+      - {}
+    solution: |
+      Paths: careful $0.50 \times 0.05 = 0.025$; average $0.30 \times 0.10 = 0.03$; risky $0.20 \times 0.25 = 0.05$.
+      $P(S) = 0.025 + 0.03 + 0.05 = 0.105$. $\quad$ $P(\text{risky} \mid S) = \frac{0.05}{0.105} \approx 0.476$; $P(\text{careful} \mid S) = \frac{0.025}{0.105} \approx 0.238$.
+      $P(\bar{S}) = 1 - 0.105 = 0.895$. Risky drivers are only 20% of drivers, but nearly half of those with a claim.
+
+  - titre: "Your turn to code"
+    intro: "Write the body of the three functions, without AI. All the tests must pass."
+    tests:
+      - {nom: 'Probability of a claim: 0.105'}
+      - {nom: 'Profiles given a claim: 0.238; 0.286; 0.476'}
+      - {nom: 'The posterior probabilities add up to 1'}
+      - {nom: 'Positive test, disease at 1%: about 0.154'}
+
+  - titre: "Vocabulary"
+    intro: "Tap a card: the French term and a job-interview sentence."
