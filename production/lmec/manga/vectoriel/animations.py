@@ -2262,8 +2262,103 @@ def repartition(o, d):
     return [e_densite, e_repartition, e_quantile]
 
 
+# ---------------------------------------------------------------- fonction génératrice des moments
+def _fgm_loi(d, lg):
+    """(M, E(X), E(X²), tex de M(t)) pour une loi usuelle."""
+    loi = d["loi"]
+    n_ = lambda v: _nbm(v, lg)
+    if loi == "bernoulli":
+        p = float(d["p"])
+        return (lambda t: 1 - p + p * math.exp(t)), p, p, rf"M(t)={n_(round(1 - p, 6))}+{n_(p)}\,e^{{t}}"
+    if loi == "binomiale":
+        n, p = int(d["n"]), float(d["p"])
+        return ((lambda t: (1 - p + p * math.exp(t)) ** n), n * p, n * p * (1 - p) + (n * p) ** 2,
+                rf"M(t)=({n_(round(1 - p, 6))}+{n_(p)}\,e^{{t}})^{{{n}}}")
+    if loi == "poisson":
+        lam = float(d["lambda"])
+        return (lambda t: math.exp(lam * (math.exp(t) - 1))), lam, lam + lam ** 2, rf"M(t)=e^{{{n_(lam)}(e^{{t}}-1)}}"
+    if loi == "exponentielle":
+        lam = float(d["lambda"])
+        return ((lambda t: lam / (lam - t)), 1 / lam, 2 / lam ** 2,
+                rf"M(t)=\dfrac{{{n_(lam)}}}{{{n_(lam)}-t}}")
+    mu, sg = float(d["mu"]), float(d["sigma"])
+    return ((lambda t: math.exp(mu * t + sg * sg * t * t / 2)), mu, sg * sg + mu * mu,
+            rf"M(t)=e^{{{n_(mu)}t+{n_(round(sg * sg / 2, 6))}t^{{2}}}}")
+
+
+def fgm(o, d):
+    mn, lg = o.mn, o.lg
+    x0, y0, x1, y1 = o.zone
+    M, e1, e2, tex = _fgm_loi(d, lg)
+    loi = d["loi"]
+    h = float(d.get("t_max", 0.5 * float(d["lambda"]) if loi == "exponentielle" else
+                    (min(0.5, 1 / float(d["sigma"])) if loi == "normale" else 0.5)))
+    ts = [-h + 2 * h * i / 200 for i in range(201)]
+    vals = [M(t) for t in ts]
+    ymax = max(vals) * 1.12
+    ymin = 0.0
+    gx0, gx1 = x0 + 160, x1 - 120
+    gy0, gy1 = y0 + 120, y1 - 230
+    X = lambda t: gx0 + (t + h) / (2 * h) * (gx1 - gx0)
+    Y = lambda v: gy1 - (v - ymin) / (ymax - ymin) * (gy1 - gy0)
+    axes = mn.VGroup(mn.Line(o.px(gx0, gy1), o.px(gx1 + 30, gy1), color=ENCRE, stroke_width=TRAIT),
+                     mn.Line(o.px(X(0), gy1), o.px(X(0), gy0 - 30), color=ENCRE, stroke_width=TRAIT))
+    lab_t = o.formule("t", taille=36).move_to(o.px(gx1 + 50, gy1))
+    pas = pas_joli(2 * h, 4)
+    grad = mn.VGroup()
+    k = math.ceil(-h / pas - 1e-9)
+    while k * pas <= h + 1e-9:
+        t = k * pas
+        grad.add(mn.Line(o.px(X(t), gy1), o.px(X(t), gy1 + 12), color=ENCRE, stroke_width=4))
+        grad.add(o.formule(_nbm(round(t, 6), lg), taille=28).move_to(o.px(X(t), gy1 + 36)))
+        k += 1
+    pas_y = pas_joli(ymax, 4)
+    v = pas_y
+    while v <= ymax + 1e-9:
+        grad.add(mn.Line(o.px(X(0), Y(v)), o.px(X(0) - 12, Y(v)), color=ENCRE, stroke_width=4))
+        grad.add(o.formule(_nbm(round(v, 6), lg), taille=28).next_to(o.px(X(0) - 16, Y(v)), mn.LEFT, buff=0.05))
+        v += pas_y
+    courbe = mn.VMobject(color=BLEU, stroke_width=TRAIT).set_points_smoothly([o.px(X(t), Y(m)) for t, m in zip(ts, vals)])
+    titre = o.carte(o.formule(tex, taille=40), marge=12).move_to(o.px(gx0 + 250, y0 + 50))
+    o.dans_zone(titre)
+    pt = mn.Dot(o.px(X(0), Y(1)), radius=o.lg_px(10), color=ALERTE)
+    lab1 = o.formule("M(0)=1", taille=32, couleur=ALERTE).next_to(o.px(X(0), Y(1)), mn.RIGHT + mn.DOWN, buff=0.12)
+    # tangente : y = 1 + e1 t, coupée au cadre
+    tA, tB = -h, h
+    if e1 != 0:
+        for borne in (ymin, ymax):
+            tb = (borne - 1) / e1
+            if -h < tb < h:
+                if tb < 0:
+                    tA = max(tA, tb)
+                else:
+                    tB = min(tB, tb)
+    tang = mn.Line(o.px(X(tA), Y(1 + e1 * tA)), o.px(X(tB), Y(1 + e1 * tB)), color=OR, stroke_width=TRAIT)
+    c1 = o.carte(o.formule(rf"M^{{\prime}}(0)=E(X)={_nbm(round(e1, 4), lg)}", taille=42), fond=OR, marge=12)
+    var = e2 - e1 ** 2
+    c2 = o.carte(o.formule(rf"M^{{\prime\prime}}(0)=E(X^{{2}})={_nbm(round(e2, 4), lg)}\qquad "
+                           rf"V(X)={_nbm(round(e2, 4), lg)}-{_nbm(round(e1, 4), lg)}^{{2}}={_nbm(round(var, 4), lg)}",
+                           taille=40), marge=12)
+    c1.move_to(o.px((x0 + x1) / 2, y1 - 110))
+    c2.move_to(o.px((x0 + x1) / 2, y1 - 40))
+    o.dans_zone(c1)
+    o.dans_zone(c2)
+
+    def e_courbe():
+        return o.Suite([[mn.Create(axes), mn.FadeIn(grad), mn.FadeIn(lab_t)], [mn.FadeIn(titre)],
+                        [mn.Create(courbe)], [mn.FadeIn(pt, scale=1.5), mn.FadeIn(lab1)]])
+
+    def e_tangente():
+        return o.Suite([[mn.Create(tang)], [mn.FadeIn(c1, scale=1.15)]])
+
+    def e_second():
+        return o.Suite([[mn.Indicate(courbe, color=BLEU, scale_factor=1.02)], [mn.FadeIn(c2, scale=1.15)]])
+
+    return [e_courbe, e_tangente, e_second]
+
+
 ANIMATIONS = {f.__name__: f for f in (axe_tronque, double_echelle, surface, puissances_10, somme, ecarts_moyenne,
                                       fraction_grille, histogramme, evenements, deux_des, frequence,
                                       arbre_choix, cases_choix, venn, anniversaires,
                                       tableau_croise, arbre_proba, loi_discrete, binomiale_arbre, loi_comptage, densite_aire,
-                                      loi_jointe, somme_iid, esperance_totale, repartition)}
+                                      loi_jointe, somme_iid, esperance_totale, repartition, fgm)}

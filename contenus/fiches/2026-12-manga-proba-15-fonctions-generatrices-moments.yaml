@@ -1,0 +1,491 @@
+# Parcours probabilités, vidéo 15 (DEC-082, DEC-084) : « Fonctions génératrices des moments ».
+# Écrite le 24/12/2026 par le fil « Produire la suite du Parcours probabilités », réservée sur l'issue #88. Validée
+# d'office une fois bien produite (DEC-101). Niveau 3, vers l'examen P.
+# Compétences : fonction génératrice des moments M(t) = E(e^{tX}) (cas discret et continu), calcul pour les lois
+# usuelles (Bernoulli, Poisson, exponentielle), moments par dérivation M^(k)(0) = E(X^k), variance, unicité,
+# somme de variables indépendantes M_{X+Y} = M_X M_Y (somme de Poisson, binomiale comme somme de Bernoulli).
+# Prérequis : vidéo 7 (variance, loi binomiale), vidéo 8 (loi de Poisson), vidéo 9 (loi exponentielle, intégrales),
+# vidéo 10 (loi normale), vidéo 11 (indépendance, E(XY) = E(X) E(Y)).
+# Format étudiant : 3 chapitres, définitions formelles puis explication simple, démonstrations, exemples résolus,
+# erreurs fréquentes, exercices gradués jusqu'au type examen P, synthèse = accroche (DEC-067), résumé, question au
+# public, appel à l'action au tutoiement, salutations et « À suivre » (DEC-057).
+# Montants fictifs. Actu-Basics Assurance / Insurance : entreprise fictive, annoncée comme telle.
+# Images : toutes déjà dans la banque (DEC-055) : plan animé bureau-matin ; décors bureau-assurance,
+# salle-de-classe, bibliotheque ; objets voiture, maison, calculatrice, pieces. Sons : bureau, salle-de-classe.
+# Animation vectorielle : fgm (nouvelle), deux fois.
+id: 2026-12-manga-proba-15-fonctions-generatrices-moments
+type_fiche: manga
+langues: [fr, en]
+competence:
+  fr: "Calculer une fonction génératrice des moments, en tirer l'espérance et la variance, et l'utiliser pour trouver la loi d'une somme de variables indépendantes"
+  en: "Compute a moment generating function, derive the mean and variance from it, and use it to find the distribution of a sum of independent variables"
+validation:
+  statut: brouillon
+
+editions:
+  fr:
+    titre: "Fonctions génératrices des moments | Parcours probabilités 15"
+    miniature: "2 + 3 = 5 ?"
+    description: >-
+      Quinzième épisode du Parcours probabilités, du niveau bac jusqu'aux examens d'actuariat. Chez Actu-Basics
+      Assurance, les sinistres auto suivent une loi de Poisson de moyenne 2 par mois et les sinistres habitation,
+      indépendants, une loi de Poisson de moyenne 3 : quelle est la loi du total, et la probabilité d'exactement deux
+      sinistres ? Tu apprends la fonction génératrice des moments M(t) = E(e^{tX}), son calcul pour les lois de
+      Bernoulli, de Poisson et exponentielle, les moments par dérivation, animés sur la courbe, puis l'unicité et la
+      règle des sommes de variables indépendantes. Actu-Basics Assurance est une entreprise fictive. Définitions
+      formelles, démonstrations, erreurs fréquentes et exercices corrigés jusqu'au type examen P. J'ai construit ce
+      cours pour qu'un élève de terminale puisse aller, marche après marche, jusqu'à l'examen P des actuaires.
+    hashtags: ["#probabilites", "#fonctiongeneratrice", "#actuariat", "#loidepoisson", "#examenP"]
+  en:
+    titre: "Moment generating functions | Probability path 15"
+    miniature: "2 + 3 = 5?"
+    description: >-
+      Fifteenth episode of the Probability path, from high school to actuarial exams. At Actu-Basics Insurance, car
+      claims follow a Poisson distribution with mean 2 a month and home claims, independent, a Poisson distribution
+      with mean 3: what is the distribution of the total, and the probability of exactly two claims? You learn the
+      moment generating function M(t) = E(e^{tX}), how to compute it for the Bernoulli, Poisson and exponential
+      distributions, moments by differentiation, animated on the curve, then uniqueness and the rule for sums of
+      independent variables. Actu-Basics Insurance is a fictional company. Formal definitions, proofs, common
+      mistakes and solved exercises up to Exam P level. I built this course so that a high school student can climb,
+      step by step, all the way to the actuarial Exam P.
+    hashtags: ["#probability", "#mgf", "#actuarial", "#poisson", "#SOAExamP"]
+
+pages:
+  # ------------------------------------------------------------------ ouverture
+  - type: scene
+    decor_video: bureau-matin
+    ambiance: bureau
+    bruitages: [{nom: jingle, a: [-1, 0.0], volume: 2.5}]
+    pause_debut: 3.0
+    opacite_decor: 0.65
+    profondeur: 30
+    objets: [{nom: voiture, x: 880, y: 690, hauteur: 160, anim: trace, a: [1, 0.2]}, {nom: maison, x: 1120, y: 680, hauteur: 180, anim: trace, a: [1, 0.5]}]
+    persos: [{nom: marvette-presente, x: 330, hauteur: 560}, {nom: john-reflechi, x: 1600, hauteur: 560, a: [1, 0.0]}]
+    bulles:
+      - {texte: {fr: "Et le total ?", en: "And the total?"}, x: 1280, y: 230, largeur: 380, a: [2, 0.2], queue: [0.8, 1.2]}
+    cartouche: {texte: {fr: "Sinistres auto : loi de Poisson de moyenne 2 par mois. Sinistres habitation, indépendants : Poisson de moyenne 3. Loi du total ? Probabilité d'exactement 2 sinistres ?", en: "Car claims: Poisson distribution with mean 2 a month. Home claims, independent: Poisson with mean 3. Distribution of the total? Probability of exactly 2 claims?"}, a: [3, 0.3]}
+    voix:
+      fr: ["Bonjour et bienvenue dans le Parcours probabilités d'Actu-Basics ! Voici la quinzième vidéo du parcours, sur les fonctions génératrices des moments.",
+           "Chez Actu-Basics Assurance, une entreprise fictive, Marvette suit deux portefeuilles. Le nombre de sinistres auto d'un mois suit une loi de Poisson de moyenne deux. Le nombre de sinistres habitation, indépendant du premier, suit une loi de Poisson de moyenne trois.",
+           "John doit prévoir le nombre total de sinistres du mois. Additionner deux variables aléatoires, ce n'est pas additionner deux nombres. Quelle est la loi du total ?",
+           "À la fin de cette vidéo, tu sauras résoudre cette question d'examen. Quelle est la loi du nombre total de sinistres, et quelle est la probabilité d'en avoir exactement deux dans le mois ?"]
+      en: ["Hello and welcome to the Actu-Basics Probability path! This is the fifteenth video of the path, about moment generating functions.",
+           "At Actu-Basics Insurance, a fictional company, Marvette follows two portfolios. The number of car claims in a month follows a Poisson distribution with mean two. The number of home claims, independent of the first, follows a Poisson distribution with mean three.",
+           "John must predict the total number of claims in the month. Adding two random variables is not like adding two numbers. What is the distribution of the total?",
+           "By the end of this video, you will solve this exam question. What is the distribution of the total number of claims, and what is the probability of exactly two claims in the month?"]
+
+  - type: scene
+    decor: bibliotheque
+    opacite_decor: 0.35
+    persos: [{nom: cubo-face, x: 960, hauteur: 520}]
+    bulles: [{texte: {fr: "Prérequis : vidéos 7 à 11 !", en: "Prerequisite: videos 7 to 11!"}, x: 960, y: 230, largeur: 600, a: [0, 0.2]}]
+    voix:
+      fr: ["Pour suivre cet épisode, tu as besoin des vidéos sept à onze. La variance et la loi binomiale, les lois de Poisson, exponentielle et normale, et l'indépendance, avec la règle E de X Y égale E de X fois E de Y. Nous les rappellerons à chaque calcul."]
+      en: ["To follow this episode, you need videos seven to eleven. The variance and the binomial distribution, the Poisson, exponential and normal distributions, and independence, with the rule E of X Y equals E of X times E of Y. We will recall them at each calculation."]
+
+  - type: scene
+    titre: {fr: "AU PROGRAMME", en: "WHAT YOU WILL LEARN"}
+    x_liste: 880
+    liste:
+      - {texte: {fr: "La fonction génératrice des moments", en: "The moment generating function"}, a: [1, 0.0]}
+      - {texte: {fr: "Les moments par dérivation", en: "Moments by differentiation"}, a: [2, 0.0]}
+      - {texte: {fr: "Unicité et sommes indépendantes", en: "Uniqueness and independent sums"}, a: [3, 0.0]}
+    persos: [{nom: cubo-tableau, x: 370, hauteur: 340}]
+    voix:
+      fr: ["Voici les trois chapitres de cet épisode.",
+           "Un, la fonction génératrice des moments, une fonction qui résume toute une loi.",
+           "Deux, les moments par dérivation, pour obtenir l'espérance et la variance sans calculer de somme.",
+           "Trois, l'unicité et la règle des sommes de variables indépendantes, qui répond à la question de John."]
+      en: ["Here are the three chapters of this episode.",
+           "One, the moment generating function, a function that sums up a whole distribution.",
+           "Two, moments by differentiation, to get the mean and the variance without computing a sum.",
+           "Three, uniqueness and the rule for sums of independent variables, which answers John's question."]
+
+  # ------------------------------------------------------------------ chapitre 1 · définition
+  - type: scene
+    titre: {fr: "CHAPITRE 1", en: "CHAPTER 1"}
+    sous_titre: {fr: "la fonction génératrice des moments", en: "the moment generating function"}
+    decor: salle-de-classe
+    decor_trace: true
+    ambiance: salle-de-classe
+    profondeur: 24
+    objets: [{nom: pieces, x: 1000, y: 700, hauteur: 130, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: john-prof-presente, x: 330, hauteur: 560}, {nom: lina-reflechie, x: 1600, hauteur: 540, a: [1, 0.0]}]
+    bulles: [{texte: {fr: "Toute une loi dans une fonction ?", en: "A whole distribution in one function?"}, x: 1280, y: 240, largeur: 460, a: [1, 0.2]}]
+    voix:
+      fr: ["Chapitre un. À la fin de ce chapitre, tu sauras calculer la fonction génératrice des moments d'une loi discrète ou continue. En classe, John présente un outil un peu étrange, l'espérance de e puissance t X.",
+           "Lina se demande à quoi peut servir une telle fonction. Patience, elle va contenir l'espérance, la variance, et même toute la loi."]
+      en: ["Chapter one. By the end of this chapter, you will be able to compute the moment generating function of a discrete or continuous distribution. In class, John presents a rather strange tool, the mean of e to the t X.",
+           "Lina wonders what such a function could be used for. Be patient, it will contain the mean, the variance, and even the whole distribution."]
+
+  - type: definition
+    style: tableau
+    perso_parle: false
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "fonction génératrice des moments", en: "moment generating function"}
+    hypotheses:
+      fr: "La fonction génératrice des moments de X est M(t) = E(e^(tX)), pour les réels t proches de 0 où cette espérance existe. Elle se calcule avec la loi de X, par une somme dans le cas discret, par une intégrale avec la densité dans le cas continu. Toujours M(0) = 1."
+      en: "The moment generating function of X is M(t) = E(e^(tX)), for the real numbers t near 0 where this mean exists. It is computed with the distribution of X, by a sum in the discrete case, by an integral with the density in the continuous case. Always M(0) = 1."
+    formule: 'M_X(t)=E\left(e^{tX}\right)=\sum_x e^{tx}\,P(X=x)\qquad M_X(t)=\int e^{tx}f(x)\,dx'
+    lecture: {fr: "Une moyenne de e puissance t X, pour chaque t", en: "A mean of e to the t X, for each t"}
+    voix:
+      fr: ["Définition. La fonction génératrice des moments de X est la fonction M définie par M de t égale l'espérance de e puissance t X, pour les réels t proches de zéro où cette espérance existe. Dans le cas discret, c'est la somme des e puissance t x fois la probabilité que X vaille x. Dans le cas continu, c'est l'intégrale de e puissance t x fois la densité.",
+           "En clair, pour chaque nombre t, on transforme X en e puissance t X et l'on prend la moyenne. En t égale zéro, e puissance zéro vaut un, donc M de zéro vaut toujours un. C'est une première vérification de tous tes calculs."]
+      en: ["Definition. The moment generating function of X is the function M defined by M of t equals the mean of e to the t X, for the real numbers t near zero where this mean exists. In the discrete case, it is the sum of e to the t x times the probability that X equals x. In the continuous case, it is the integral of e to the t x times the density.",
+           "Put simply, for each number t, we turn X into e to the t X and take the mean. At t equals zero, e to the zero is one, so M of zero is always one. It is a first check for all your calculations."]
+
+  - type: calcul
+    titre: {fr: "EXEMPLE 1.1", en: "EXAMPLE 1.1"}
+    sous_titre: {fr: "Bernoulli et Poisson", en: "Bernoulli and Poisson"}
+    taille: 40
+    lignes:
+      - {tex: {fr: '\text{Bernoulli : }M(t)=e^{0}(1-p)+e^{t}\,p=1-p+p\,e^{t}', en: '\text{Bernoulli: }M(t)=e^{0}(1-p)+e^{t}\,p=1-p+p\,e^{t}'}, a: [0, 0.5]}
+      - {tex: {fr: '\text{Poisson : }M(t)=\sum_{k\geq 0}e^{tk}\,e^{-\lambda}\dfrac{\lambda^k}{k!}=e^{-\lambda}\sum_{k\geq 0}\dfrac{(\lambda e^{t})^k}{k!}', en: '\text{Poisson: }M(t)=\sum_{k\geq 0}e^{tk}\,e^{-\lambda}\dfrac{\lambda^k}{k!}=e^{-\lambda}\sum_{k\geq 0}\dfrac{(\lambda e^{t})^k}{k!}'}, a: [1, 0.3]}
+      - {tex: {fr: '\sum_{k\geq 0}\dfrac{u^k}{k!}=1+u+\dfrac{u^2}{2!}+\dfrac{u^3}{3!}+\cdots=e^{u}', en: '\sum_{k\geq 0}\dfrac{u^k}{k!}=1+u+\dfrac{u^2}{2!}+\dfrac{u^3}{3!}+\cdots=e^{u}'}, a: [2, 0.2]}
+    resultat: {tex: {fr: 'M(t)=e^{-\lambda}\,e^{\lambda e^{t}}=e^{\lambda(e^{t}-1)}', en: 'M(t)=e^{-\lambda}\,e^{\lambda e^{t}}=e^{\lambda(e^{t}-1)}'}, a: [3, 0.3]}
+    voix:
+      fr: ["Exemple résolu. Une variable de Bernoulli vaut zéro avec la probabilité un moins p et un avec la probabilité p. Sa fonction génératrice vaut e puissance zéro fois un moins p, plus e puissance t fois p, soit un moins p plus p e puissance t.",
+           "Pour la loi de Poisson de paramètre lambda, on somme e puissance t k fois e puissance moins lambda fois lambda puissance k sur k factorielle. On sort e puissance moins lambda, et l'on regroupe lambda puissance k et e puissance t k en lambda e puissance t, le tout puissance k.",
+           "Il nous faut un résultat nouveau, la série de l'exponentielle, que nous admettons. Pour tout nombre u, la somme de u puissance k sur k factorielle, un plus u plus u carré sur deux factorielle, et ainsi de suite, vaut e puissance u. C'est d'ailleurs pour cela que les probabilités de Poisson ont une somme égale à un.",
+           "Avec u égale lambda e puissance t, la somme vaut e puissance lambda e puissance t. Donc M de t égale e puissance lambda fois e puissance t moins un. Vérification, en t égale zéro, l'exposant est nul et M de zéro vaut bien un."]
+      en: ["Worked example. A Bernoulli variable equals zero with probability one minus p and one with probability p. Its generating function is e to the zero times one minus p, plus e to the t times p, that is one minus p plus p e to the t.",
+           "For the Poisson distribution with parameter lambda, we sum e to the t k times e to the minus lambda times lambda to the k over k factorial. We take e to the minus lambda out, and we group lambda to the k and e to the t k into lambda e to the t, all to the power k.",
+           "We need a new result, the exponential series, which we admit. For every number u, the sum of u to the k over k factorial, one plus u plus u squared over two factorial, and so on, equals e to the u. This is actually why Poisson probabilities add up to one.",
+           "With u equals lambda e to the t, the sum is e to the lambda e to the t. So M of t equals e to the lambda times e to the t minus one. Check, at t equals zero, the exponent is zero and M of zero is indeed one."]
+
+  - type: calcul
+    titre: {fr: "EXEMPLE 1.2", en: "EXAMPLE 1.2"}
+    sous_titre: {fr: "la loi exponentielle", en: "the exponential distribution"}
+    taille: 50
+    lignes:
+      - {tex: {fr: 'M(t)=\int_0^{+\infty}e^{tx}\,\lambda e^{-\lambda x}\,dx=\lambda\int_0^{+\infty}e^{-(\lambda-t)x}\,dx', en: 'M(t)=\int_0^{+\infty}e^{tx}\,\lambda e^{-\lambda x}\,dx=\lambda\int_0^{+\infty}e^{-(\lambda-t)x}\,dx'}, a: [0, 0.5]}
+      - {tex: {fr: '=\lambda\left[\dfrac{-e^{-(\lambda-t)x}}{\lambda-t}\right]_0^{+\infty}=\lambda\times\dfrac{1}{\lambda-t}\quad\text{si }t<\lambda', en: '=\lambda\left[\dfrac{-e^{-(\lambda-t)x}}{\lambda-t}\right]_0^{+\infty}=\lambda\times\dfrac{1}{\lambda-t}\quad\text{if }t<\lambda'}, a: [1, 0.3]}
+    resultat: {tex: {fr: 'M(t)=\dfrac{\lambda}{\lambda-t}\quad(t<\lambda)', en: 'M(t)=\dfrac{\lambda}{\lambda-t}\quad(t<\lambda)'}, a: [2, 0.2]}
+    voix:
+      fr: ["Exemple résolu, avec une densité. Pour la loi exponentielle de paramètre lambda, on intègre de zéro à plus l'infini e puissance t x fois lambda e puissance moins lambda x. On regroupe les exponentielles, il reste lambda fois l'intégrale de e puissance moins lambda moins t, fois x.",
+           "Comme dans la vidéo neuf, une primitive de e puissance moins a x est moins e puissance moins a x sur a, avec ici a égale lambda moins t. Si t est inférieur à lambda, a est positif et l'exponentielle tend vers zéro à l'infini. L'intégrale vaut un sur lambda moins t.",
+           "Donc M de t égale lambda sur lambda moins t, seulement pour t inférieur à lambda. Au-delà, l'intégrale est infinie. C'est pourquoi on se limite aux t proches de zéro."]
+      en: ["Worked example, with a density. For the exponential distribution with parameter lambda, we integrate from zero to plus infinity e to the t x times lambda e to the minus lambda x. We group the exponentials, and what remains is lambda times the integral of e to the minus lambda minus t, times x.",
+           "As in video nine, an antiderivative of e to the minus a x is minus e to the minus a x over a, with here a equals lambda minus t. If t is less than lambda, a is positive and the exponential tends to zero at infinity. The integral is one over lambda minus t.",
+           "So M of t equals lambda over lambda minus t, only for t less than lambda. Beyond that, the integral is infinite. This is why we stick to t near zero."]
+
+  - type: exercice
+    sous_titre: {fr: "exercice 1.1 · application", en: "exercise 1.1 · direct application"}
+    pause: 8
+    enonce:
+      fr: "N vaut 0, 1 ou 2 avec les probabilités 0,5 ; 0,3 ; 0,2.\nFonction génératrice des moments de N ? Vérifie M(0)."
+      en: "N equals 0, 1 or 2 with probabilities 0.5; 0.3; 0.2.\nMoment generating function of N? Check M(0)."
+    taille: 54
+    lignes:
+      - {tex: {fr: 'M(t)=0{,}5\,e^{0}+0{,}3\,e^{t}+0{,}2\,e^{2t}=0{,}5+0{,}3\,e^{t}+0{,}2\,e^{2t}', en: 'M(t)=0.5\,e^{0}+0.3\,e^{t}+0.2\,e^{2t}=0.5+0.3\,e^{t}+0.2\,e^{2t}'}, a: [1, 0.5]}
+    resultat: {tex: {fr: 'M(0)=0{,}5+0{,}3+0{,}2=1', en: 'M(0)=0.5+0.3+0.2=1'}}
+    voix:
+      fr: ["À toi ! Le nombre N de sinistres vaut zéro, un ou deux avec les probabilités zéro virgule cinq, zéro virgule trois et zéro virgule deux. Écris sa fonction génératrice des moments, puis vérifie M de zéro. Mets la vidéo sur pause.",
+           "Chaque valeur x apporte e puissance t x fois sa probabilité. Zéro virgule cinq fois e puissance zéro, plus zéro virgule trois e puissance t, plus zéro virgule deux e puissance deux t.",
+           "En t égale zéro, toutes les exponentielles valent un, et M de zéro vaut zéro virgule cinq plus zéro virgule trois plus zéro virgule deux, soit un. Nous garderons cette fonction pour le chapitre deux."]
+      en: ["Your turn! The number N of claims equals zero, one or two with probabilities zero point five, zero point three and zero point two. Write its moment generating function, then check M of zero. Pause the video.",
+           "Each value x brings e to the t x times its probability. Zero point five times e to the zero, plus zero point three e to the t, plus zero point two e to the two t.",
+           "At t equals zero, all the exponentials equal one, and M of zero is zero point five plus zero point three plus zero point two, that is one. We will keep this function for chapter two."]
+
+  # ------------------------------------------------------------------ chapitre 2 · moments
+  - type: scene
+    titre: {fr: "CHAPITRE 2", en: "CHAPTER 2"}
+    sous_titre: {fr: "les moments par dérivation", en: "moments by differentiation"}
+    decor: bureau-assurance
+    decor_trace: true
+    ambiance: bureau
+    profondeur: 24
+    objets: [{nom: calculatrice, x: 1000, y: 700, hauteur: 140, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: andrea-presente, x: 330, hauteur: 560}, {nom: marvette-reflechie, x: 1600, hauteur: 560, a: [1, 0.0]}]
+    bulles: [{texte: {fr: "Pourquoi « des moments » ?", en: "Why \"moments\"?"}, x: 1280, y: 240, largeur: 420, a: [1, 0.2]}]
+    voix:
+      fr: ["Chapitre deux. À la fin de ce chapitre, tu sauras obtenir l'espérance et la variance en dérivant la fonction génératrice. Andrea explique le nom. Les moments de X sont les espérances de X, de X au carré, de X au cube, et ainsi de suite.",
+           "Marvette veut savoir comment une seule fonction peut les contenir tous. La réponse est dans ses dérivées en zéro."]
+      en: ["Chapter two. By the end of this chapter, you will be able to get the mean and the variance by differentiating the generating function. Andrea explains the name. The moments of X are the means of X, of X squared, of X cubed, and so on.",
+           "Marvette wants to know how a single function can contain them all. The answer lies in its derivatives at zero."]
+
+  - type: definition
+    style: tableau
+    perso_parle: false
+    titre: {fr: "THÉORÈME", en: "THEOREM"}
+    sous_titre: {fr: "les moments sont les dérivées en 0", en: "moments are the derivatives at 0"}
+    hypotheses:
+      fr: "Si M existe autour de 0, la dérivée k-ième de M en 0 est le moment d'ordre k : M'(0) = E(X), M''(0) = E(X²). On en déduit la variance par la formule de la vidéo 7, V(X) = E(X²) − E(X)²."
+      en: "If M exists around 0, the k-th derivative of M at 0 is the moment of order k: M'(0) = E(X), M''(0) = E(X²). We deduce the variance with the formula of video 7, V(X) = E(X²) − E(X)²."
+    formule: 'M^{(k)}(0)=E\left(X^k\right)\qquad V(X)=M^{\prime\prime}(0)-M^{\prime}(0)^2'
+    lecture: {fr: "Dériver k fois, puis poser t = 0", en: "Differentiate k times, then set t = 0"}
+    voix:
+      fr: ["Théorème. Si M existe autour de zéro, sa dérivée d'ordre k en zéro est le moment d'ordre k, l'espérance de X puissance k. En particulier, M prime de zéro égale E de X, et M seconde de zéro égale E de X au carré. La variance s'en déduit par la formule de la vidéo sept, E de X au carré moins le carré de E de X.",
+           "Démontrons-le dans le cas discret. M de t est la somme des e puissance t x fois p de x. On dérive chaque terme, la dérivée de e puissance t x par rapport à t vaut x e puissance t x. Donc M prime de t est la somme des x e puissance t x p de x, et en t égale zéro, il reste la somme des x p de x, c'est-à-dire E de X. En dérivant encore, chaque terme prend un nouveau facteur x, et l'on trouve E de X au carré."]
+      en: ["Theorem. If M exists around zero, its derivative of order k at zero is the moment of order k, the mean of X to the power k. In particular, M prime of zero equals E of X, and M double prime of zero equals E of X squared. The variance follows from the formula of video seven, E of X squared minus the square of E of X.",
+           "Let us prove it in the discrete case. M of t is the sum of e to the t x times p of x. We differentiate each term, the derivative of e to the t x with respect to t is x e to the t x. So M prime of t is the sum of x e to the t x p of x, and at t equals zero, what remains is the sum of x p of x, that is E of X. Differentiating again, each term gets a new factor x, and we find E of X squared."]
+
+  - type: vecto
+    titre: {fr: "EXEMPLE 2.1", en: "EXAMPLE 2.1"}
+    sous_titre: {fr: "la loi de Poisson de paramètre 2", en: "the Poisson distribution with parameter 2"}
+    animation: fgm
+    donnees: {loi: poisson, lambda: 2}
+    etapes: [[0, 0.2], [1, 0.2], [2, 0.3]]
+    perso: andrea-presente
+    bulle: {fr: "La pente en 0, c'est E(X) !", en: "The slope at 0 is E(X)!"}
+    a_bulle: [1, 0.7]
+    voix:
+      fr: ["Exemple résolu. Voici la fonction génératrice de la loi de Poisson de paramètre deux, e puissance deux fois e puissance t moins un. La courbe passe par le point zéro un, comme toutes les fonctions génératrices.",
+           "On dérive avec la règle de la fonction composée. M prime de t égale deux e puissance t fois M de t. En zéro, deux fois un fois un, soit deux. La tangente en zéro a pour pente deux, c'est l'espérance, la moyenne de la loi de Poisson, comme dans la vidéo huit.",
+           "On dérive encore, en dérivant un produit. M seconde de t égale deux e puissance t fois M de t, plus deux e puissance t fois M prime de t. En zéro, deux plus deux fois deux, soit six. C'est E de X au carré. La variance vaut six moins deux au carré, soit deux. Pour la loi de Poisson, la variance est égale à l'espérance."]
+      en: ["Worked example. Here is the generating function of the Poisson distribution with parameter two, e to the two times e to the t minus one. The curve goes through the point zero one, like every generating function.",
+           "We differentiate with the chain rule. M prime of t equals two e to the t times M of t. At zero, two times one times one, that is two. The tangent at zero has slope two, it is the mean of the Poisson distribution, as in video eight.",
+           "We differentiate again, differentiating a product. M double prime of t equals two e to the t times M of t, plus two e to the t times M prime of t. At zero, two plus two times two, that is six. This is E of X squared. The variance is six minus two squared, that is two. For the Poisson distribution, the variance equals the mean."]
+
+  - type: calcul
+    titre: {fr: "EXEMPLE 2.2", en: "EXAMPLE 2.2"}
+    sous_titre: {fr: "espérance et variance de la loi exponentielle", en: "mean and variance of the exponential distribution"}
+    taille: 50
+    lignes:
+      - {tex: {fr: 'M(t)=\lambda(\lambda-t)^{-1}\qquad M^{\prime}(t)=\lambda(\lambda-t)^{-2}\qquad M^{\prime\prime}(t)=2\lambda(\lambda-t)^{-3}', en: 'M(t)=\lambda(\lambda-t)^{-1}\qquad M^{\prime}(t)=\lambda(\lambda-t)^{-2}\qquad M^{\prime\prime}(t)=2\lambda(\lambda-t)^{-3}'}, a: [0, 0.5]}
+      - {tex: {fr: 'E(X)=M^{\prime}(0)=\dfrac{1}{\lambda}\qquad E(X^2)=M^{\prime\prime}(0)=\dfrac{2}{\lambda^2}', en: 'E(X)=M^{\prime}(0)=\dfrac{1}{\lambda}\qquad E(X^2)=M^{\prime\prime}(0)=\dfrac{2}{\lambda^2}'}, a: [1, 0.3]}
+    resultat: {tex: {fr: 'V(X)=\dfrac{2}{\lambda^2}-\dfrac{1}{\lambda^2}=\dfrac{1}{\lambda^2}', en: 'V(X)=\dfrac{2}{\lambda^2}-\dfrac{1}{\lambda^2}=\dfrac{1}{\lambda^2}'}, a: [2, 0.2]}
+    voix:
+      fr: ["Exemple résolu. Écrivons M de t comme lambda fois lambda moins t, puissance moins un. En dérivant, la puissance moins un donne moins un fois la puissance moins deux, et la dérivée de lambda moins t vaut moins un. Les deux signes moins se compensent, M prime de t égale lambda fois lambda moins t puissance moins deux. De même, M seconde de t égale deux lambda fois lambda moins t puissance moins trois.",
+           "En t égale zéro, M prime de zéro égale lambda sur lambda au carré, un sur lambda. Et M seconde de zéro égale deux lambda sur lambda au cube, deux sur lambda au carré.",
+           "La variance vaut deux sur lambda au carré moins un sur lambda au carré, soit un sur lambda au carré. On retrouve les résultats de la vidéo neuf, sans aucune intégration par parties."]
+      en: ["Worked example. Let us write M of t as lambda times lambda minus t, to the power minus one. Differentiating, the power minus one gives minus one times the power minus two, and the derivative of lambda minus t is minus one. The two minus signs cancel out, M prime of t equals lambda times lambda minus t to the power minus two. Likewise, M double prime of t equals two lambda times lambda minus t to the power minus three.",
+           "At t equals zero, M prime of zero equals lambda over lambda squared, one over lambda. And M double prime of zero equals two lambda over lambda cubed, two over lambda squared.",
+           "The variance is two over lambda squared minus one over lambda squared, that is one over lambda squared. We find the results of video nine again, without any integration by parts."]
+
+  - type: erreur
+    titre: {fr: "ERREUR FRÉQUENTE", en: "COMMON MISTAKE"}
+    bulle: {fr: "V(X) = M''(0) ?", en: "V(X) = M''(0)?"}
+    faux: {fr: 'V(X)=M^{\prime\prime}(0)=6', en: 'V(X)=M^{\prime\prime}(0)=6'}
+    explication: {fr: '\text{M seconde de 0 donne E(X au carré), pas la variance}', en: '\text{M double prime of 0 gives E(X squared), not the variance}'}
+    cartouche: {fr: "Variance = M''(0) − M'(0)², toujours.", en: "Variance = M''(0) − M'(0)², always."}
+    correction: {fr: 'V(X)=M^{\prime\prime}(0)-M^{\prime}(0)^2=6-2^2=2', en: 'V(X)=M^{\prime\prime}(0)-M^{\prime}(0)^2=6-2^2=2'}
+    voix:
+      fr: ["Erreur fréquente, prendre M seconde de zéro pour la variance. Pour la loi de Poisson de paramètre deux, certains annoncent une variance de six.",
+           "C'est faux. M seconde de zéro est le moment d'ordre deux, l'espérance de X au carré. Pour la variance, il faut retrancher le carré de l'espérance, six moins deux au carré, soit deux. Pense à la formule de la vidéo sept, E de X au carré moins E de X au carré."]
+      en: ["A common mistake is taking M double prime of zero for the variance. For the Poisson distribution with parameter two, some announce a variance of six.",
+           "It is wrong. M double prime of zero is the moment of order two, the mean of X squared. For the variance, we must subtract the square of the mean, six minus two squared, that is two. Remember the formula of video seven, E of X squared minus E of X, squared."]
+
+  - type: exercice
+    sous_titre: {fr: "exercice 2.1 · application", en: "exercise 2.1 · direct application"}
+    pause: 8
+    enonce:
+      fr: "M(t) = 0,5 + 0,3 e^t + 0,2 e^(2t) (exercice 1.1).\nCalcule E(N) et V(N) par dérivation."
+      en: "M(t) = 0.5 + 0.3 e^t + 0.2 e^(2t) (exercise 1.1).\nCompute E(N) and V(N) by differentiation."
+    taille: 50
+    lignes:
+      - {tex: {fr: 'M^{\prime}(t)=0{,}3\,e^{t}+0{,}4\,e^{2t}\qquad M^{\prime\prime}(t)=0{,}3\,e^{t}+0{,}8\,e^{2t}', en: 'M^{\prime}(t)=0.3\,e^{t}+0.4\,e^{2t}\qquad M^{\prime\prime}(t)=0.3\,e^{t}+0.8\,e^{2t}'}, a: [1, 0.5]}
+    resultat: {tex: {fr: 'E(N)=0{,}7\qquad E(N^2)=1{,}1\qquad V(N)=1{,}1-0{,}7^2=0{,}61', en: 'E(N)=0.7\qquad E(N^2)=1.1\qquad V(N)=1.1-0.7^2=0.61'}}
+    voix:
+      fr: ["À toi ! Reprends la fonction génératrice de l'exercice un point un, zéro virgule cinq plus zéro virgule trois e puissance t plus zéro virgule deux e puissance deux t. Calcule l'espérance et la variance de N par dérivation. Mets la vidéo sur pause.",
+           "La dérivée de e puissance deux t vaut deux e puissance deux t. Donc M prime de t égale zéro virgule trois e puissance t plus zéro virgule quatre e puissance deux t. En dérivant encore, M seconde de t égale zéro virgule trois e puissance t plus zéro virgule huit e puissance deux t.",
+           "En zéro, l'espérance vaut zéro virgule trois plus zéro virgule quatre, soit zéro virgule sept. E de N au carré vaut zéro virgule trois plus zéro virgule huit, un virgule un. La variance vaut un virgule un moins zéro virgule sept au carré, soit zéro virgule soixante et un."]
+      en: ["Your turn! Take the generating function of exercise one point one, zero point five plus zero point three e to the t plus zero point two e to the two t. Compute the mean and the variance of N by differentiation. Pause the video.",
+           "The derivative of e to the two t is two e to the two t. So M prime of t equals zero point three e to the t plus zero point four e to the two t. Differentiating again, M double prime of t equals zero point three e to the t plus zero point eight e to the two t.",
+           "At zero, the mean is zero point three plus zero point four, that is zero point seven. E of N squared is zero point three plus zero point eight, one point one. The variance is one point one minus zero point seven squared, that is zero point six one."]
+
+  - type: exercice
+    sous_titre: {fr: "exercice 2.2 · type examen", en: "exercise 2.2 · exam style"}
+    pause: 8
+    enonce:
+      fr: "Sinistre X (milliers d'euros) : M(t) = (1 − 3t)^(−2), t < 1/3.\nCalcule E(X) et V(X)."
+      en: "Claim X (in thousands): M(t) = (1 − 3t)^(−2), t < 1/3.\nCompute E(X) and V(X)."
+    taille: 50
+    lignes:
+      - {tex: {fr: 'M^{\prime}(t)=-2(1-3t)^{-3}\times(-3)=6(1-3t)^{-3}\qquad M^{\prime\prime}(t)=54(1-3t)^{-4}', en: 'M^{\prime}(t)=-2(1-3t)^{-3}\times(-3)=6(1-3t)^{-3}\qquad M^{\prime\prime}(t)=54(1-3t)^{-4}'}, a: [1, 0.5]}
+    resultat: {tex: {fr: 'E(X)=6\qquad E(X^2)=54\qquad V(X)=54-36=18', en: 'E(X)=6\qquad E(X^2)=54\qquad V(X)=54-36=18'}}
+    voix:
+      fr: ["Exercice de type examen. Chez Actu-Basics Assurance, entreprise fictive, le montant X d'un sinistre, en milliers d'euros, a pour fonction génératrice un moins trois t, puissance moins deux, pour t inférieur à un tiers. Calcule l'espérance et la variance de X. Mets la vidéo sur pause.",
+           "On dérive une puissance d'une fonction. Moins deux fois un moins trois t puissance moins trois, fois la dérivée de un moins trois t, moins trois. Cela donne six fois un moins trois t puissance moins trois. On recommence, six fois moins trois fois moins trois, cinquante-quatre, fois un moins trois t puissance moins quatre.",
+           "En zéro, l'espérance vaut six, donc six mille euros, et E de X au carré vaut cinquante-quatre. La variance vaut cinquante-quatre moins six au carré, soit dix-huit, en millions d'euros au carré. Pas besoin de connaître la loi, la fonction génératrice suffit."]
+      en: ["Exam-style exercise. At Actu-Basics Insurance, a fictional company, the amount X of a claim, in thousands, has generating function one minus three t, to the power minus two, for t less than one third. Compute the mean and the variance of X. Pause the video.",
+           "We differentiate a power of a function. Minus two times one minus three t to the power minus three, times the derivative of one minus three t, minus three. This gives six times one minus three t to the power minus three. Again, six times minus three times minus three, fifty-four, times one minus three t to the power minus four.",
+           "At zero, the mean is six, so six thousand, and E of X squared is fifty-four. The variance is fifty-four minus six squared, that is eighteen, in millions squared. No need to know the distribution, the generating function is enough."]
+
+  # ------------------------------------------------------------------ chapitre 3 · unicité et sommes
+  - type: scene
+    titre: {fr: "CHAPITRE 3", en: "CHAPTER 3"}
+    sous_titre: {fr: "unicité et sommes indépendantes", en: "uniqueness and independent sums"}
+    decor: bureau-assurance
+    decor_trace: true
+    ambiance: bureau
+    profondeur: 24
+    objets: [{nom: maison, x: 1000, y: 690, hauteur: 170, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: john-explique, x: 330, hauteur: 560}, {nom: lina-reflechie, x: 1600, hauteur: 540, a: [1, 0.0]}]
+    bulles: [{texte: {fr: "Une somme devient un produit ?", en: "A sum becomes a product?"}, x: 1280, y: 240, largeur: 440, a: [1, 0.2]}]
+    voix:
+      fr: ["Chapitre trois. À la fin de ce chapitre, tu sauras trouver la loi d'une somme de variables indépendantes avec les fonctions génératrices. John revient à ses deux portefeuilles, auto et habitation.",
+           "Lina découvre la propriété magique. Pour des variables indépendantes, la fonction génératrice de la somme est le produit des fonctions génératrices."]
+      en: ["Chapter three. By the end of this chapter, you will be able to find the distribution of a sum of independent variables with generating functions. John goes back to his two portfolios, car and home.",
+           "Lina discovers the magic property. For independent variables, the generating function of the sum is the product of the generating functions."]
+
+  - type: definition
+    style: tableau
+    perso_parle: false
+    titre: {fr: "THÉORÈME", en: "THEOREM"}
+    sous_titre: {fr: "unicité et produit", en: "uniqueness and product"}
+    hypotheses:
+      fr: "Unicité (admise) : si deux variables ont la même fonction génératrice autour de 0, elles ont la même loi. Si X et Y sont indépendantes, la fonction génératrice de X + Y est le produit des fonctions génératrices. Enfin, pour a et b réels, M de aX + b en t vaut e^(bt) M_X(at)."
+      en: "Uniqueness (admitted): if two variables have the same generating function around 0, they have the same distribution. If X and Y are independent, the generating function of X + Y is the product of the generating functions. Finally, for real a and b, M of aX + b at t is e^(bt) M_X(at)."
+    formule: 'M_{X+Y}(t)=M_X(t)\,M_Y(t)\qquad M_{aX+b}(t)=e^{bt}M_X(at)'
+    lecture: {fr: "Indépendance : la somme devient un produit", en: "Independence: the sum becomes a product"}
+    voix:
+      fr: ["Théorème. Premier point, l'unicité, que nous admettons. Si deux variables ont la même fonction génératrice autour de zéro, elles ont la même loi. La fonction génératrice est comme une empreinte digitale de la loi.",
+           "Deuxième point, si X et Y sont indépendantes, la fonction génératrice de X plus Y est le produit des deux. Démonstration. E de e puissance t fois X plus Y égale E de e puissance t X fois e puissance t Y. Ces deux variables sont indépendantes, comme X et Y, donc l'espérance du produit est le produit des espérances, la règle de la vidéo onze. On obtient M X de t fois M Y de t.",
+           "Troisième point, pour une transformation affine a X plus b, e puissance t fois a X plus b égale e puissance b t fois e puissance a t X. On sort la constante, et M de a X plus b en t vaut e puissance b t fois M X de a t."]
+      en: ["Theorem. First point, uniqueness, which we admit. If two variables have the same generating function around zero, they have the same distribution. The generating function is like a fingerprint of the distribution.",
+           "Second point, if X and Y are independent, the generating function of X plus Y is the product of the two. Proof. E of e to the t times X plus Y equals E of e to the t X times e to the t Y. These two variables are independent, like X and Y, so the mean of the product is the product of the means, the rule of video eleven. We get M X of t times M Y of t.",
+           "Third point, for an affine transformation a X plus b, e to the t times a X plus b equals e to the b t times e to the a t X. We take the constant out, and M of a X plus b at t is e to the b t times M X of a t."]
+
+  - type: calcul
+    titre: {fr: "EXEMPLE 3.1", en: "EXAMPLE 3.1"}
+    sous_titre: {fr: "la binomiale, somme de Bernoulli", en: "the binomial, a sum of Bernoulli variables"}
+    taille: 50
+    lignes:
+      - {tex: {fr: 'S=X_1+\cdots+X_n\ \text{indépendantes de Bernoulli}(p)', en: 'S=X_1+\cdots+X_n\ \text{independent Bernoulli}(p)'}, a: [0, 0.4]}
+      - {tex: {fr: 'M_S(t)=M_{X_1}(t)\cdots M_{X_n}(t)=\left(1-p+p\,e^{t}\right)^n', en: 'M_S(t)=M_{X_1}(t)\cdots M_{X_n}(t)=\left(1-p+p\,e^{t}\right)^n'}, a: [0, 0.8]}
+    resultat: {tex: {fr: 'M_S^{\prime}(0)=n\,p\qquad S\sim\mathcal{B}(n\,;p)', en: 'M_S^{\prime}(0)=n\,p\qquad S\sim\mathcal{B}(n,p)'}, a: [1, 0.3]}
+    voix:
+      fr: ["Exemple résolu. Soit S la somme de n variables de Bernoulli indépendantes de paramètre p, comme le nombre de succès dans n essais de la vidéo sept. Par le théorème, la fonction génératrice de S est le produit des n fonctions génératrices, chacune égale à un moins p plus p e puissance t. Donc M S de t égale un moins p plus p e puissance t, puissance n.",
+           "En dérivant, n fois un moins p plus p e puissance t, puissance n moins un, fois p e puissance t. En zéro, il reste n p, l'espérance de la loi binomiale. Et par unicité, cette fonction est l'empreinte de la loi binomiale de paramètres n et p. La binomiale est bien une somme de Bernoulli indépendantes."]
+      en: ["Worked example. Let S be the sum of n independent Bernoulli variables with parameter p, like the number of successes in n trials of video seven. By the theorem, the generating function of S is the product of the n generating functions, each equal to one minus p plus p e to the t. So M S of t equals one minus p plus p e to the t, to the power n.",
+           "Differentiating, n times one minus p plus p e to the t, to the power n minus one, times p e to the t. At zero, what remains is n p, the mean of the binomial distribution. And by uniqueness, this function is the fingerprint of the binomial distribution with parameters n and p. The binomial is indeed a sum of independent Bernoulli variables."]
+
+  - type: erreur
+    titre: {fr: "ERREUR FRÉQUENTE", en: "COMMON MISTAKE"}
+    bulle: {fr: "On additionne ?", en: "Do we add them?"}
+    faux: {fr: 'M_{X+Y}(t)=M_X(t)+M_Y(t)', en: 'M_{X+Y}(t)=M_X(t)+M_Y(t)'}
+    explication: {fr: '\text{En t = 0, on trouverait 1 + 1 = 2 : impossible}', en: '\text{At t = 0, we would get 1 + 1 = 2: impossible}'}
+    cartouche: {fr: "Produit, et seulement si X et Y sont indépendantes.", en: "Product, and only if X and Y are independent."}
+    correction: {fr: 'M_{X+Y}(t)=M_X(t)\,M_Y(t)\quad\text{(X et Y indépendantes)}', en: 'M_{X+Y}(t)=M_X(t)\,M_Y(t)\quad\text{(X and Y independent)}'}
+    voix:
+      fr: ["Erreur fréquente, additionner les fonctions génératrices. Comme on additionne X et Y, certains additionnent M X et M Y.",
+           "C'est faux, et un test rapide le montre. En t égale zéro, on trouverait un plus un, deux, alors que toute fonction génératrice vaut un en zéro. La somme des variables donne un produit d'exponentielles, donc un produit de fonctions génératrices. Et cette règle exige l'indépendance."]
+      en: ["A common mistake is adding the generating functions. Since we add X and Y, some add M X and M Y.",
+           "It is wrong, and a quick test shows it. At t equals zero, we would get one plus one, two, whereas every generating function equals one at zero. The sum of the variables gives a product of exponentials, so a product of generating functions. And this rule requires independence."]
+
+  - type: qcm
+    sous_titre: {fr: "exercice 3.1 · piège", en: "exercise 3.1 · trap"}
+    pause: 8
+    enonce:
+      fr: "X a pour fonction génératrice M(t) = e^(3t + 2t²). Quelle est la loi de X ?"
+      en: "X has moment generating function M(t) = e^(3t + 2t²). What is the distribution of X?"
+    choix:
+      - {fr: "N(3 ; 2)", en: "N(3, 2)"}
+      - {fr: "Poisson de paramètre 3", en: "Poisson with parameter 3"}
+      - {fr: "N(3 ; 4)", en: "N(3, 4)"}
+      - {fr: "N(2 ; 3)", en: "N(2, 3)"}
+    bonne: 2
+    barrer: [{choix: 1, a: [1, 0.2]}, {choix: 3, a: [1, 0.5]}, {choix: 0, a: [1, 0.8]}]
+    a_bonne: [2, 0.3]
+    voix:
+      fr: ["À toi ! La variable X a pour fonction génératrice e puissance trois t plus deux t au carré. On admet que la loi normale d'espérance mu et de variance sigma au carré a pour fonction génératrice e puissance mu t plus sigma au carré t au carré sur deux. Quelle est la loi de X ? Mets la vidéo sur pause.",
+           "Ce n'est pas la loi de Poisson, dont la fonction génératrice contient e puissance t dans l'exposant. Ce n'est pas la normale d'espérance deux, car le coefficient de t est trois. Et attention au piège, deux n'est pas la variance.",
+           "La bonne réponse est C. On identifie mu égale trois, et sigma au carré sur deux égale deux, donc sigma au carré égale quatre. Par unicité, X suit la loi normale d'espérance trois et de variance quatre, notée N de trois, quatre."]
+      en: ["Your turn! The variable X has generating function e to the three t plus two t squared. We admit that the normal distribution with mean mu and variance sigma squared has generating function e to the mu t plus sigma squared t squared over two. What is the distribution of X? Pause the video.",
+           "It is not the Poisson distribution, whose generating function has e to the t in the exponent. It is not the normal with mean two, because the coefficient of t is three. And watch out for the trap, two is not the variance.",
+           "The right answer is C. We identify mu equals three, and sigma squared over two equals two, so sigma squared equals four. By uniqueness, X follows the normal distribution with mean three and variance four, written N of three, four."]
+
+  - type: exercice
+    sous_titre: {fr: "exercice 3.2 · type examen", en: "exercise 3.2 · exam style"}
+    pause: 8
+    enonce:
+      fr: "M_X = (0,6 + 0,4 e^t)³, M_Y = (0,6 + 0,4 e^t)², indépendantes.\n(a) Loi de X + Y ? (b) P(X + Y = 0) ? (c) E(X + Y) ?"
+      en: "M_X = (0.6 + 0.4 e^t)³, M_Y = (0.6 + 0.4 e^t)², independent.\n(a) Distribution of X + Y? (b) P(X + Y = 0)? (c) Mean?"
+    taille: 50
+    lignes:
+      - {tex: {fr: '(a)\ M_{X+Y}(t)=(0{,}6+0{,}4\,e^{t})^5\ \Rightarrow\ X+Y\sim\mathcal{B}(5\,;0{,}4)', en: '(a)\ M_{X+Y}(t)=(0.6+0.4\,e^{t})^5\ \Rightarrow\ X+Y\sim\mathcal{B}(5,0.4)'}, a: [1, 0.5]}
+    resultat: {tex: {fr: '(b)\ 0{,}6^5\approx 0{,}0778\qquad (c)\ 5\times 0{,}4=2', en: '(b)\ 0.6^5\approx 0.0778\qquad (c)\ 5\times 0.4=2'}}
+    voix:
+      fr: ["Exercice de type examen. X et Y sont indépendantes, X a pour fonction génératrice zéro virgule six plus zéro virgule quatre e puissance t, au cube, et Y la même expression au carré. Trouve la loi de X plus Y, la probabilité que X plus Y soit nul, et son espérance. Mets la vidéo sur pause.",
+           "Par indépendance, on multiplie. La puissance trois fois la puissance deux donne la puissance cinq. Par unicité, X plus Y suit la loi binomiale de paramètres cinq et zéro virgule quatre.",
+           "La somme est nulle quand les cinq essais échouent, avec la probabilité zéro virgule six puissance cinq, environ zéro virgule zéro sept sept huit. L'espérance vaut n p, cinq fois zéro virgule quatre, soit deux."]
+      en: ["Exam-style exercise. X and Y are independent, X has generating function zero point six plus zero point four e to the t, cubed, and Y the same expression squared. Find the distribution of X plus Y, the probability that X plus Y is zero, and its mean. Pause the video.",
+           "By independence, we multiply. The power three times the power two gives the power five. By uniqueness, X plus Y follows the binomial distribution with parameters five and zero point four.",
+           "The sum is zero when all five trials fail, with probability zero point six to the power five, about zero point zero seven seven eight. The mean is n p, five times zero point four, that is two."]
+
+  # ------------------------------------------------------------------ synthèse (question d'ouverture)
+  - type: exercice
+    sous_titre: {fr: "synthèse · type examen", en: "review · exam style"}
+    pause: 8
+    enonce:
+      fr: "N1 : Poisson, moyenne 2 ; N2 : Poisson, moyenne 3, indépendante.\n(a) Loi de S = N1 + N2 ? (b) P(S = 2) ?"
+      en: "N1: Poisson, mean 2; N2: Poisson, mean 3, independent.\n(a) Distribution of S = N1 + N2? (b) P(S = 2)?"
+    taille: 50
+    lignes:
+      - {tex: {fr: '(a)\ M_S(t)=e^{2(e^{t}-1)}\,e^{3(e^{t}-1)}=e^{5(e^{t}-1)}\ \Rightarrow\ S\sim\mathcal{P}(5)', en: '(a)\ M_S(t)=e^{2(e^{t}-1)}\,e^{3(e^{t}-1)}=e^{5(e^{t}-1)}\ \Rightarrow\ S\sim\mathrm{Poisson}(5)'}, a: [1, 0.5]}
+    resultat: {tex: {fr: '(b)\ P(S=2)=e^{-5}\,\dfrac{5^2}{2!}\approx 0{,}0842', en: '(b)\ P(S=2)=e^{-5}\,\dfrac{5^2}{2!}\approx 0.0842'}}
+    voix:
+      fr: ["Exercice de synthèse, c'est la question du début. Le nombre de sinistres auto N un suit la loi de Poisson de moyenne deux, et le nombre de sinistres habitation N deux, indépendant, la loi de Poisson de moyenne trois. Trouve la loi du total S, puis la probabilité d'exactement deux sinistres. Mets la vidéo sur pause.",
+           "Par indépendance, on multiplie les fonctions génératrices. E puissance deux fois e puissance t moins un, fois e puissance trois fois e puissance t moins un, donne e puissance cinq fois e puissance t moins un, car les exposants s'additionnent. C'est l'empreinte de la loi de Poisson de paramètre cinq. Par unicité, S suit cette loi.",
+           "La probabilité de deux sinistres vaut e puissance moins cinq fois cinq au carré sur deux factorielle, soit douze virgule cinq e puissance moins cinq, environ zéro virgule zéro huit quatre deux. Les paramètres de lois de Poisson indépendantes s'additionnent. John a sa réponse."]
+      en: ["Review exercise, this is the question from the start. The number of car claims N one follows the Poisson distribution with mean two, and the number of home claims N two, independent, the Poisson distribution with mean three. Find the distribution of the total S, then the probability of exactly two claims. Pause the video.",
+           "By independence, we multiply the generating functions. E to the two times e to the t minus one, times e to the three times e to the t minus one, gives e to the five times e to the t minus one, because the exponents add up. It is the fingerprint of the Poisson distribution with parameter five. By uniqueness, S follows this distribution.",
+           "The probability of two claims is e to the minus five times five squared over two factorial, that is twelve point five e to the minus five, about zero point zero eight four two. The parameters of independent Poisson distributions add up. John has his answer."]
+
+  - type: vecto
+    titre: {fr: "SYNTHÈSE", en: "REVIEW"}
+    sous_titre: {fr: "l'empreinte de la loi de Poisson de paramètre 5", en: "the fingerprint of the Poisson distribution with parameter 5"}
+    animation: fgm
+    donnees: {loi: poisson, lambda: 5, t_max: 0.3}
+    etapes: [[0, 0.2], [1, 0.1], [1, 0.6]]
+    perso: john-presente
+    bulle: {fr: "Moyenne 5, variance 5 !", en: "Mean 5, variance 5!"}
+    a_bulle: [1, 0.7]
+    voix:
+      fr: ["Voici l'empreinte du total, e puissance cinq fois e puissance t moins un. Elle passe par le point zéro un.",
+           "Sa pente en zéro vaut cinq, l'espérance du total, deux plus trois. Et la dérivée seconde donne une variance de cinq, elle aussi égale à deux plus trois, comme il se doit pour des variables indépendantes."]
+      en: ["Here is the fingerprint of the total, e to the five times e to the t minus one. It goes through the point zero one.",
+           "Its slope at zero is five, the mean of the total, two plus three. And the second derivative gives a variance of five, also equal to two plus three, as it should be for independent variables."]
+
+  # ------------------------------------------------------------------ clôture
+  - type: scene
+    titre: {fr: "RÉSUMÉ", en: "SUMMARY"}
+    x_liste: 640
+    liste:
+      - {texte: {fr: "M(t) = E(e^(tX)), et M(0) = 1", en: "M(t) = E(e^(tX)), and M(0) = 1"}, a: [0, 0.3]}
+      - {texte: {fr: "M'(0) = E(X), M''(0) = E(X²)", en: "M'(0) = E(X), M''(0) = E(X²)"}, a: [1, 0.2]}
+      - {texte: {fr: "Même fonction, même loi", en: "Same function, same distribution"}, a: [2, 0.1]}
+      - {texte: {fr: "Indépendantes : M de la somme = produit", en: "Independent: M of the sum = product"}, a: [2, 0.6]}
+    persos: [{nom: marvette-joie, x: 330, hauteur: 540}]
+    voix:
+      fr: ["Résumons. La fonction génératrice des moments est M de t égale l'espérance de e puissance t X. Elle vaut toujours un en zéro. Retiens celles des lois de Bernoulli, de Poisson et exponentielle.",
+           "Ses dérivées en zéro donnent les moments, M prime de zéro égale E de X, M seconde de zéro égale E de X au carré, et la variance est M seconde de zéro moins le carré de M prime de zéro.",
+           "Deux lois de même fonction génératrice sont égales. Et pour des variables indépendantes, la fonction génératrice de la somme est le produit. C'est ainsi que les lois de Poisson indépendantes s'additionnent."]
+      en: ["Let us sum up. The moment generating function is M of t equals the mean of e to the t X. It always equals one at zero. Remember those of the Bernoulli, Poisson and exponential distributions.",
+           "Its derivatives at zero give the moments, M prime of zero equals E of X, M double prime of zero equals E of X squared, and the variance is M double prime of zero minus the square of M prime of zero.",
+           "Two distributions with the same generating function are equal. And for independent variables, the generating function of the sum is the product. This is how independent Poisson distributions add up."]
+
+  - type: retenir
+    bruitages: [{nom: jingle, a: [2, 1.0, 0.4], volume: 2.5}]
+    pause_fin: 3.0
+    formule: 'M_X(t)=E(e^{tX})\qquad M^{(k)}(0)=E(X^k)\qquad M_{X+Y}=M_X\,M_Y'
+    phrase:
+      fr: "Les moments sont les dérivées en 0, et la somme indépendante devient un produit."
+      en: "Moments are the derivatives at 0, and an independent sum becomes a product."
+    bulle: {fr: "Ta réponse en commentaire !", en: "Your answer in the comments!"}
+    suite: {fr: "Vidéo 16 : Lois jointes continues, lois marginales et conditionnelles", en: "Video 16: Continuous joint distributions, marginal and conditional distributions"}
+    voix:
+      fr: ["À retenir, M de t égale E de e puissance t X, ses dérivées en zéro donnent les moments, et pour des variables indépendantes, la fonction génératrice de la somme est le produit.",
+           "Et toi, voici ta question. Si un troisième portefeuille indépendant, de Poisson de moyenne un, s'ajoutait aux deux autres, quelle serait la probabilité de n'avoir aucun sinistre dans le mois ? Dis-le en commentaire ! Si cet épisode t'a aidé, clique sur j'aime, partage la vidéo et abonne-toi pour suivre le parcours probabilités.",
+           "Merci d'avoir suivi cet épisode, et bravo d'être allé jusqu'au bout ! Dans la prochaine vidéo, on passera aux couples de variables continues, avec les lois jointes, marginales et conditionnelles. Merci de m'avoir suivi, et à très bientôt !"]
+      en: ["Key takeaway, M of t equals E of e to the t X, its derivatives at zero give the moments, and for independent variables, the generating function of the sum is the product.",
+           "Now here is your question. If a third independent portfolio, Poisson with mean one, were added to the other two, what would the probability of no claims in the month be? Tell us in the comments! If this episode helped you, like the video, share it and subscribe to follow the probability path.",
+           "Thanks for watching this episode, and well done for making it to the end! In the next video, we will move on to pairs of continuous variables, with joint, marginal and conditional distributions. Thank you for watching, and see you very soon!"]
+
+verifier:
+  - {expression: "0.5 + 0.3 + 0.2", attendu: 1, tolerance: 0.0000001, libelle: "Exercice 1.1 : M(0)"}
+  - {expression: "2 + 2 * 2", attendu: 6, tolerance: 0.0000001, libelle: "Ex. 2.1 : M''(0) Poisson 2"}
+  - {expression: "6 - 2**2", attendu: 2, tolerance: 0.0000001, libelle: "Ex. 2.1 : variance"}
+  - {expression: "0.3 + 0.4", attendu: 0.7, tolerance: 0.0000001, libelle: "Exercice 2.1 : E(N)"}
+  - {expression: "0.3 + 0.8", attendu: 1.1, tolerance: 0.0000001, libelle: "Exercice 2.1 : E(N²)"}
+  - {expression: "1.1 - 0.7**2", attendu: 0.61, tolerance: 0.0000001, libelle: "Exercice 2.1 : V(N)"}
+  - {expression: "0.5 * 0 + 0.3 * 1 + 0.2 * 2", attendu: 0.7, tolerance: 0.0000001, libelle: "Exercice 2.1 : contrôle direct"}
+  - {expression: "2 * 3", attendu: 6, tolerance: 0.0000001, libelle: "Exercice 2.2 : E(X)"}
+  - {expression: "6 * 3 * 3", attendu: 54, tolerance: 0.0000001, libelle: "Exercice 2.2 : E(X²)"}
+  - {expression: "54 - 36", attendu: 18, tolerance: 0.0000001, libelle: "Exercice 2.2 : V(X)"}
+  - {expression: "2 * 2", attendu: 4, tolerance: 0.0000001, libelle: "Exercice 3.1 : sigma²"}
+  - {expression: "0.6**5", attendu: 0.0778, tolerance: 0.00005, libelle: "Exercice 3.2 b"}
+  - {expression: "5 * 0.4", attendu: 2, tolerance: 0.0000001, libelle: "Exercice 3.2 c"}
+  - {expression: "exp(-5) * 25 / 2", attendu: 0.0842, tolerance: 0.00005, libelle: "Synthèse b"}
+  - {expression: "exp(-6)", attendu: 0.00248, tolerance: 0.000005, libelle: "Question au public"}

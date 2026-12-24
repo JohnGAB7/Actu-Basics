@@ -539,8 +539,42 @@ def repartition(d: dict) -> int:
         raise PageInvalide("vecto repartition : « x_max » positif")
     return 3
 
+
+_LOIS_FGM = {"bernoulli": ("p",), "binomiale": ("n", "p"), "poisson": ("lambda",), "exponentielle": ("lambda",),
+             "normale": ("mu", "sigma")}
+
+
+def fgm(d: dict) -> int:
+    """Fonction génératrice des moments M(t) = E(e^{tX}) d'une loi usuelle (« bernoulli » p, « binomiale » n et p,
+    « poisson » lambda, « exponentielle » lambda, « normale » mu et sigma), tracée autour de t = 0 (« t_max »
+    facultatif ; pour l'exponentielle, t_max < lambda) : la courbe passe par (0, 1), sa tangente en 0 a pour pente
+    E(X) = M'(0), puis M''(0) = E(X²) et V(X) = M''(0) − M'(0)². Étapes : courbe ; tangente ; second moment."""
+    _exiger(d, "loi")
+    loi = d["loi"]
+    if loi not in _LOIS_FGM:
+        raise PageInvalide("vecto fgm : loi bernoulli, binomiale, poisson, exponentielle ou normale")
+    _exiger(d, *_LOIS_FGM[loi])
+    nombre = lambda v: isinstance(v, (int, float)) and not isinstance(v, bool)
+    for c in _LOIS_FGM[loi]:
+        if not nombre(d[c]):
+            raise PageInvalide(f"vecto fgm : « {c} » doit être un nombre")
+    if "p" in d and loi in ("bernoulli", "binomiale") and not 0 < d["p"] < 1:
+        raise PageInvalide("vecto fgm : 0 < p < 1")
+    if loi == "binomiale" and (not isinstance(d["n"], int) or not 1 <= d["n"] <= 100):
+        raise PageInvalide("vecto fgm : n entier entre 1 et 100")
+    if loi in ("poisson", "exponentielle") and not 0 < d["lambda"] <= 1e4:
+        raise PageInvalide("vecto fgm : lambda strictement positif")
+    if loi == "normale" and not d["sigma"] > 0:
+        raise PageInvalide("vecto fgm : sigma strictement positif")
+    if "t_max" in d:
+        if not nombre(d["t_max"]) or d["t_max"] <= 0:
+            raise PageInvalide("vecto fgm : t_max strictement positif")
+        if loi == "exponentielle" and d["t_max"] >= d["lambda"]:
+            raise PageInvalide("vecto fgm : pour l'exponentielle, t_max < lambda")
+    return 3
+
 ANIMATIONS = {f.__name__: f for f in (axe_tronque, double_echelle, surface, puissances_10, somme, ecarts_moyenne,
                                       fraction_grille, histogramme, evenements, deux_des, frequence,
                                       arbre_choix, cases_choix, venn, anniversaires, tableau_croise, arbre_proba, loi_discrete,
                                       binomiale_arbre, loi_comptage, densite_aire, loi_jointe,
-                                      somme_iid, esperance_totale, repartition)}
+                                      somme_iid, esperance_totale, repartition, fgm)}
