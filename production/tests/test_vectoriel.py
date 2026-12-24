@@ -43,6 +43,7 @@ EXEMPLES = {
     "arbre_proba": ({"groupes": [{"nom": "P", "p": 0.4}, {"nom": "L", "p": 0.35}, {"nom": "T", "p": 0.25}],
                      "evenement": "S", "sachant": [0.05, 0.08, 0.12], "cible": 2}, 5),
     "loi_discrete": ({"valeurs": [-2, 0, 5], "probas": ["1/2", "1/3", "1/6"], "nom": "G"}, 4),
+    "binomiale_arbre": ({"n": 3, "p": "1/6", "k": 2}, 4),
 }
 
 
@@ -82,6 +83,9 @@ def test_chaque_animation_a_un_exemple_et_un_nombre_d_etapes(nom):
     ("arbre_proba", {"groupes": [{"nom": "A", "p": 0.5}, {"nom": "B", "p": 0.5}], "evenement": "S", "sachant": [0.1, 0.2],
                      "cible": 2}),
     ("loi_discrete", {"valeurs": [0, 1], "probas": [0.5, 0.6]}),
+    ("binomiale_arbre", {"n": 5, "p": 0.5, "k": 2}),
+    ("binomiale_arbre", {"n": 3, "p": 1, "k": 2}),
+    ("binomiale_arbre", {"n": 3, "p": "1/6", "k": 4}),
     ("loi_discrete", {"valeurs": [1, 0], "probas": [0.5, 0.5]}),
     ("loi_discrete", {"valeurs": [0, 1], "probas": ["1/x", "1/2"]}),
     ("deux_des", {"condition": {"somme": 7, "double": True}}),

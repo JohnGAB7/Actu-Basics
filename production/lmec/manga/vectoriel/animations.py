@@ -1418,7 +1418,101 @@ def loi_discrete(o, d):
     return [e_tableau, e_batons, e_esperance, e_equilibre]
 
 
+# ---------------------------------------------------------------- schéma de Bernoulli en arbre : loi binomiale
+def binomiale_arbre(o, d):
+    mn, lg = o.mn, o.lg
+    x0, y0, x1, y1 = o.zone
+    n, k, pt = d["n"], d["k"], d["p"]
+    pv = _proba_val(pt)
+    if isinstance(pt, str) and "/" in pt:
+        a, b = (int(t) for t in pt.split("/", 1))
+        p_tex, q_tex = rf"\dfrac{{{a}}}{{{b}}}", rf"\dfrac{{{b - a}}}{{{b}}}"
+        pp_tex, qp_tex = rf"\left(\dfrac{{{a}}}{{{b}}}\right)", rf"\left(\dfrac{{{b - a}}}{{{b}}}\right)"
+    else:
+        p_tex, q_tex = _nb(pv, lg, "P"), _nb(round(1 - pv, 6), lg, "P")
+        pp_tex, qp_tex = p_tex, q_tex
+    nf = 2 ** n
+    haut, bas = y0 + 30, y1 - 250
+    pas = (bas - haut) / nf
+    colw = (x1 - x0 - 520) / n
+    rx, ry = x0 + 40, (haut + bas) / 2
+    racine = mn.Dot(o.px(rx, ry), radius=o.lg_px(10), color=ENCRE)
+    noeuds = {"": (rx, ry, racine)}
+    lignes, cartes = [], []
+    tx = min(30, max(18, pas * 0.55))
+    for i in range(n):
+        cx = x0 + 60 + colw * (i + 1)
+        for chemin in [c for c in noeuds if len(c) == i]:
+            for lettre in "SE":
+                ch = chemin + lettre
+                rang = int(ch.replace("S", "0").replace("E", "1"), 2)
+                sous = 2 ** (n - i - 1)
+                cy = haut + pas * (rang * sous + sous / 2)
+                t = o.texte(lettre if lg == "fr" else lettre.replace("E", "F"), tx, ENCRE)
+                c = o.carte(t, fond="#DCEBF7" if lettre == "S" else BLANC, marge=5, bord=3).move_to(o.px(cx, cy))
+                _, _, parent = noeuds[chemin]
+                depart = parent.get_right() if chemin else racine.get_center()
+                lignes.append(mn.Line(depart, c.get_left(), color=ENCRE, stroke_width=3))
+                cartes.append(c)
+                noeuds[ch] = (cx, cy, c)
+    feuilles = sorted(c for c in noeuds if len(c) == n)
+    bons = [f for f in feuilles if f.count("S") == k]
+    xf = x0 + 60 + colw * n + 50
+    etiquettes, cadres = {}, []
+    for f in feuilles:
+        _, cy, _ = noeuds[f]
+        t = o.texte(f if lg == "fr" else f.replace("E", "F"), tx, ENCRE if f in bons else GRIS).move_to(o.px(xf, cy), aligned_edge=mn.LEFT)
+        etiquettes[f] = t
+    for f in bons:
+        cadres.append(mn.SurroundingRectangle(etiquettes[f], color=ALERTE, stroke_width=4, buff=0.05))
+    comb = math.comb(n, k)
+    compte = o.texte(mots(lg, f"{comb} chemin{'s' if comb > 1 else ''} à {k} succès",
+                          f"{comb} path{'s' if comb > 1 else ''} with {k} success{'es' if k != 1 else ''}"), 34, ALERTE)
+    compte.move_to(o.px((x0 + x1) / 2, y1 - 185))
+    o.dans_zone(compte)
+    def puiss(base, e):
+        return base if e == 1 else base + f"^{{{e}}}"
+    facteurs = ([puiss(pp_tex, k)] if k else []) + ([puiss(qp_tex, n - k)] if n - k else [])
+    nom_c = bons[0] if lg == "fr" else bons[0].replace("E", "F")
+    un_chemin = o.formule(rf"P(\mathrm{{{nom_c}}})=" + r"\times ".join(facteurs), taille=40)
+    un_chemin.move_to(o.px((x0 + x1) / 2, y1 - 185))
+    o.dans_zone(un_chemin)
+    val = comb * pv ** k * (1 - pv) ** (n - k)
+    if isinstance(pt, str) and "/" in pt:
+        from fractions import Fraction
+        fr_ = Fraction(comb) * Fraction(a, b) ** k * Fraction(b - a, b) ** (n - k)
+        val_tex = rf"\dfrac{{{fr_.numerator}}}{{{fr_.denominator}}}\approx " + _nb(round(val, 3), lg, "P")
+    else:
+        val_tex = _nb(round(val, 4), lg, "P")
+    formule = o.carte(o.formule(rf"P(X={k})=\binom{{{n}}}{{{k}}}\," + puiss(pp_tex, k) + r"\," + puiss(qp_tex, n - k)
+                                + "=" + val_tex, taille=44), fond=OR, marge=14)
+    if formule.width > o.lg_px(x1 - x0 - 40):
+        formule.scale_to_fit_width(o.lg_px(x1 - x0 - 40))
+    formule.move_to(o.px((x0 + x1) / 2, y1 - 62))
+    o.dans_zone(formule)
+    rappel = mn.VGroup(o.formule(rf"P(S)={p_tex}", taille=38), o.formule(rf"P({mots(lg, 'E', 'F')})={q_tex}", taille=38))
+    rappel.arrange(mn.DOWN, buff=o.lg_px(30)).move_to(o.px(x1 - 110, (haut + bas) / 2))
+    o.dans_zone(rappel)
+
+    def e_arbre():
+        return o.Suite([[mn.GrowFromCenter(racine), mn.FadeIn(rappel)],
+                        [mn.LaggedStart(*[mn.AnimationGroup(mn.Create(l), mn.FadeIn(c)) for l, c in zip(lignes, cartes)],
+                                        lag_ratio=min(0.2, 6 / len(lignes)))],
+                        [mn.LaggedStart(*[mn.FadeIn(etiquettes[f]) for f in feuilles], lag_ratio=0.08)]])
+
+    def e_chemins():
+        return o.Suite([[mn.LaggedStart(*[mn.Create(c) for c in cadres], lag_ratio=0.3)], [mn.FadeIn(compte, shift=mn.UP * 0.2)]])
+
+    def e_un():
+        return o.Suite([[mn.ReplacementTransform(compte, un_chemin)]])
+
+    def e_formule():
+        return o.Suite([[mn.Indicate(un_chemin, color=ALERTE, scale_factor=1.05)], [mn.FadeIn(formule, scale=1.1)]])
+
+    return [e_arbre, e_chemins, e_un, e_formule]
+
+
 ANIMATIONS = {f.__name__: f for f in (axe_tronque, double_echelle, surface, puissances_10, somme, ecarts_moyenne,
                                       fraction_grille, histogramme, evenements, deux_des, frequence,
                                       arbre_choix, cases_choix, venn, anniversaires,
-                                      tableau_croise, arbre_proba, loi_discrete)}
+                                      tableau_croise, arbre_proba, loi_discrete, binomiale_arbre)}

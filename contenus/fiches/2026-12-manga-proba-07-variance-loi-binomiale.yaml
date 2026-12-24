@@ -1,0 +1,489 @@
+# Parcours probabilités, vidéo 7 (DEC-082, DEC-084) : « Variance d'une variable aléatoire et loi binomiale ».
+# Écrite le 24/12/2026 par le fil « Produire la suite du Parcours probabilités », réservée sur l'issue #88. Validée
+# d'office une fois bien produite (DEC-101).
+# Compétences : S5.03 (variance, écart-type, formule de Kœnig-Huygens, V(aX + b)) et S5.04 (épreuve et schéma de
+# Bernoulli, loi binomiale, espérance np et variance np(1 - p)).
+# Prérequis : vidéo 6 (loi, espérance, linéarité) ; vidéo 2 (combinaisons) ; vidéo 4 (indépendance) ; vidéo 5 (arbres).
+# Format étudiant : 2 chapitres, définitions formelles puis explication simple, démonstration, exemples résolus,
+# erreurs fréquentes, exercices gradués jusqu'au type examen P, synthèse = accroche (DEC-067), résumé, question au
+# public, appel à l'action au tutoiement, salutations et « À suivre » (DEC-057).
+# Montants fictifs. Actu-Basics Assurance / Insurance : entreprise fictive, annoncée comme telle.
+# Images : toutes déjà dans la banque (DEC-055) : plan animé rue-ecole-matin ; décors bibliotheque, terrain-foot ;
+# objets questionnaires, pieces, ballon. Sons : rue-matin, bureau, stade.
+# Animations vectorielles : binomiale_arbre (nouvelle) et loi_discrete (vidéo 6).
+id: 2026-12-manga-proba-07-variance-loi-binomiale
+type_fiche: manga
+langues: [fr, en]
+competence:
+  fr: "Calculer et interpréter la variance et l'écart-type d'une variable aléatoire, reconnaître un schéma de Bernoulli et calculer des probabilités, l'espérance et la variance d'une loi binomiale"
+  en: "Compute and interpret the variance and standard deviation of a random variable, recognise a Bernoulli scheme and compute probabilities, the mean and the variance of a binomial distribution"
+validation:
+  statut: brouillon
+
+editions:
+  fr:
+    titre: "Variance et loi binomiale | Parcours probabilités 7"
+    miniature: "QCM AU HASARD ?"
+    description: >-
+      Septième épisode du Parcours probabilités, du niveau bac jusqu'aux examens d'actuariat. Tu réponds au hasard à
+      un QCM de dix questions : quelle chance d'en réussir exactement cinq, et combien de bonnes réponses en moyenne ?
+      Tu apprends d'abord à mesurer le risque d'une variable aléatoire avec la variance et l'écart-type, et la
+      formule de Kœnig-Huygens, démontrée. Puis le schéma de Bernoulli et la loi binomiale, avec un arbre animé qui
+      compte les chemins, son espérance np et sa variance np(1 - p). Exemples chez Actu-Basics Assurance, une
+      entreprise fictive. Définitions formelles, erreurs fréquentes et exercices corrigés jusqu'au type examen P.
+      J'ai construit ce cours pour qu'un élève de terminale puisse aller, marche après marche, jusqu'à l'examen P des
+      actuaires.
+    hashtags: ["#probabilites", "#loibinomiale", "#variance", "#bac", "#actuariat"]
+  en:
+    titre: "Variance and the binomial distribution | Probability path 7"
+    miniature: "GUESSING A QUIZ?"
+    description: >-
+      Seventh episode of the Probability path, from high school to actuarial exams. You guess at random on a ten
+      question multiple choice test: what is the chance of getting exactly five right, and how many right answers on
+      average? You first learn to measure the risk of a random variable with the variance and the standard
+      deviation, and the shortcut formula, proven. Then the Bernoulli scheme and the binomial distribution, with an
+      animated tree that counts the paths, its mean np and its variance np(1 - p). Examples at Actu-Basics Insurance,
+      a fictional company. Formal definitions, common mistakes and solved exercises up to Exam P level. I built this
+      course so that a high school student can climb, step by step, all the way to the actuarial Exam P.
+    hashtags: ["#probability", "#binomialdistribution", "#variance", "#SOAExamP", "#actuarial"]
+
+pages:
+  # ------------------------------------------------------------------ ouverture
+  - type: scene
+    decor_video: rue-ecole-matin
+    ambiance: rue-matin
+    bruitages: [{nom: jingle, a: [-1, 0.0], volume: 2.5}]
+    pause_debut: 3.0
+    opacite_decor: 0.65
+    profondeur: 30
+    objets: [{nom: questionnaires, x: 980, y: 640, hauteur: 230, anim: trace, a: [1, 0.2]}]
+    persos: [{nom: lina-genee, x: 330, hauteur: 540}, {nom: andrea-reflechie, x: 1600, hauteur: 560, a: [1, 0.0]}]
+    bulles:
+      - {texte: {fr: "Et si je réponds au hasard ?", en: "What if I just guess?"}, x: 1280, y: 230, largeur: 420, a: [2, 0.2], queue: [0.8, 1.2]}
+    cartouche: {texte: {fr: "QCM : 10 questions, 4 choix chacune, réponses au hasard. P(exactement 5 bonnes) ? Moyenne ? Écart-type ?", en: "Quiz: 10 questions, 4 choices each, random guesses. P(exactly 5 right)? Mean? Standard deviation?"}, a: [3, 0.3]}
+    voix:
+      fr: ["Bonjour et bienvenue dans le Parcours probabilités d'Actu-Basics ! Voici la septième vidéo du parcours, sur la variance et la loi binomiale.",
+           "Devant l'école, Lina n'a pas révisé son questionnaire à choix multiples. Elle confie à Andrea qu'elle compte répondre au hasard.",
+           "Andrea sourit. Le hasard, ça se calcule, et même très précisément.",
+           "À la fin de cette vidéo, tu sauras résoudre cette question d'examen. Un questionnaire compte dix questions, avec quatre choix chacune, et on répond au hasard. Quelle est la probabilité d'avoir exactement cinq bonnes réponses ? Combien de bonnes réponses obtient-on en moyenne, et avec quel écart-type ?"]
+      en: ["Hello and welcome to the Actu-Basics Probability path! This is the seventh video of the path, about variance and the binomial distribution.",
+           "In front of the school, Lina has not studied for her multiple choice test. She tells Andrea that she plans to guess at random.",
+           "Andrea smiles. Chance can be calculated, and very precisely too.",
+           "By the end of this video, you will solve this exam question. A test has ten questions, with four choices each, and you guess at random. What is the probability of getting exactly five right answers? How many right answers do you get on average, and with what standard deviation?"]
+
+  - type: scene
+    decor: bibliotheque
+    opacite_decor: 0.35
+    persos: [{nom: cubo-face, x: 960, hauteur: 520}]
+    bulles: [{texte: {fr: "Prérequis : la vidéo 6, espérance !", en: "Prerequisite: video 6, expected value!"}, x: 960, y: 230, largeur: 680, a: [0, 0.2]}]
+    voix:
+      fr: ["Pour suivre cet épisode, tu as besoin de la vidéo six, la loi d'une variable aléatoire et son espérance. On utilisera aussi les combinaisons de la vidéo deux et l'indépendance de la vidéo quatre."]
+      en: ["To follow this episode, you need video six, the distribution of a random variable and its expected value. We will also use the combinations of video two and the independence of video four."]
+
+  - type: scene
+    titre: {fr: "AU PROGRAMME", en: "WHAT YOU WILL LEARN"}
+    x_liste: 880
+    liste:
+      - {texte: {fr: "Variance et écart-type", en: "Variance and standard deviation"}, a: [1, 0.0]}
+      - {texte: {fr: "Schéma de Bernoulli et loi binomiale", en: "Bernoulli scheme and binomial distribution"}, a: [2, 0.0]}
+    persos: [{nom: cubo-tableau, x: 370, hauteur: 340}]
+    voix:
+      fr: ["Voici les deux chapitres de cet épisode.",
+           "Un, la variance et l'écart-type, qui mesurent à quel point une variable aléatoire s'écarte de son espérance.",
+           "Deux, le schéma de Bernoulli et la loi binomiale, la loi du nombre de succès quand on répète une même épreuve."]
+      en: ["Here are the two chapters of this episode.",
+           "One, the variance and the standard deviation, which measure how far a random variable strays from its expected value.",
+           "Two, the Bernoulli scheme and the binomial distribution, the distribution of the number of successes when we repeat the same trial."]
+
+  # ------------------------------------------------------------------ chapitre 1 · variance et écart-type
+  - type: scene
+    titre: {fr: "CHAPITRE 1", en: "CHAPTER 1"}
+    sous_titre: {fr: "variance et écart-type", en: "variance and standard deviation"}
+    decor: bibliotheque
+    decor_trace: true
+    ambiance: bureau
+    profondeur: 24
+    bruitages: [{nom: piece, a: [0, 0.6], volume: 1.4}]
+    objets: [{nom: pieces, x: 1000, y: 640, hauteur: 200, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: marvette-reflechie, x: 330, hauteur: 560}, {nom: andrea-presente, x: 1600, hauteur: 560, a: [1, 0.0]}]
+    bulles: [{texte: {fr: "Même espérance… même risque ?", en: "Same mean… same risk?"}, x: 1280, y: 240, largeur: 420, a: [1, 0.2]}]
+    voix:
+      fr: ["Chapitre un. À la fin de ce chapitre, tu sauras calculer et interpréter une variance. Andrea propose deux jeux à pile ou face. Au jeu A, on gagne zéro ou deux, avec une chance sur deux chacun. Au jeu B, on perd neuf ou on gagne onze, avec une chance sur deux chacun.",
+           "Les deux jeux ont la même espérance, un. Pourtant, Marvette sent bien que le jeu B est bien plus risqué. L'espérance ne dit rien de la dispersion. Il faut un second nombre, la variance."]
+      en: ["Chapter one. By the end of this chapter, you will be able to compute and interpret a variance. Andrea offers two coin games. In game A, you win zero or two, with a one in two chance each. In game B, you lose nine or win eleven, with a one in two chance each.",
+           "Both games have the same expected value, one. Yet Marvette can tell that game B is far riskier. The expected value says nothing about spread. We need a second number, the variance."]
+
+  - type: definition
+    style: tableau
+    perso_parle: false
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "variance et écart-type", en: "variance and standard deviation"}
+    hypotheses:
+      fr: "La variance de X est l'espérance du carré de l'écart à l'espérance. L'écart-type est sa racine carrée.\nOn note souvent E(X) par la lettre grecque mu."
+      en: "The variance of X is the expected value of the squared deviation from the mean. The standard deviation is its square root.\nE(X) is often written with the Greek letter mu."
+    formule: 'V(X)=E\left[(X-\mu)^2\right]=\sum_{i}(x_i-\mu)^2\,p_i\qquad \sigma(X)=\sqrt{V(X)}'
+    lecture: {fr: "Grand écart-type : résultats très dispersés, donc risqués", en: "Large standard deviation: very spread out results, so risky"}
+    voix:
+      fr: ["Définition. La variance de X est l'espérance du carré de l'écart entre X et son espérance, que l'on note souvent mu. C'est la somme des carrés des écarts, x i moins mu au carré, pondérés par les probabilités. L'écart-type, noté sigma, est la racine carrée de la variance.",
+           "En clair, la variance mesure à quel point les résultats s'éloignent de la moyenne. On élève au carré pour que les écarts au-dessus et au-dessous ne s'annulent pas. Et on prend la racine pour revenir à l'unité de X."]
+      en: ["Definition. The variance of X is the expected value of the square of the deviation between X and its expected value, often written mu. It is the sum of the squared deviations, x i minus mu squared, weighted by the probabilities. The standard deviation, written sigma, is the square root of the variance.",
+           "Put simply, the variance measures how far the results move away from the mean. We square so that deviations above and below do not cancel out. And we take the square root to get back to the unit of X."]
+
+  - type: calcul
+    titre: {fr: "EXEMPLE 1.1", en: "EXAMPLE 1.1"}
+    sous_titre: {fr: "jeu A contre jeu B", en: "game A versus game B"}
+    taille: 54
+    lignes:
+      - {tex: 'V(A)=(0-1)^2\times\dfrac{1}{2}+(2-1)^2\times\dfrac{1}{2}=1', a: [0, 0.6]}
+      - {largeur: 1100, tex: 'V(B)=(-9-1)^2\times\dfrac{1}{2}+(11-1)^2\times\dfrac{1}{2}=100', a: [1, 0.3]}
+    resultat: {tex: '\sigma(A)=1\qquad\sigma(B)=10', a: [2, 0.2]}
+    verification:
+      a: [2, 0.8]
+      bulle: {fr: "Le jeu B est dix fois plus dispersé !", en: "Game B is ten times more spread out!"}
+    voix:
+      fr: ["Exemple résolu. Pour le jeu A, l'espérance vaut un. Les écarts sont moins un et plus un, leurs carrés valent un. La variance vaut un fois un demi plus un fois un demi, soit un.",
+           "Pour le jeu B, l'espérance vaut aussi un. Les écarts sont moins dix et plus dix, leurs carrés valent cent. La variance vaut cent fois un demi plus cent fois un demi, soit cent.",
+           "Les écarts-types valent un et dix. Même espérance, mais le jeu B est dix fois plus dispersé. C'est exactement ce que mesure un assureur quand il parle de risque."]
+      en: ["Worked example. For game A, the expected value is one. The deviations are minus one and plus one, their squares equal one. The variance is one times one half plus one times one half, that is one.",
+           "For game B, the expected value is also one. The deviations are minus ten and plus ten, their squares equal one hundred. The variance is one hundred times one half plus one hundred times one half, that is one hundred.",
+           "The standard deviations are one and ten. Same expected value, but game B is ten times more spread out. This is exactly what an insurer measures when talking about risk."]
+
+  - type: definition
+    style: tableau
+    perso_parle: false
+    titre: {fr: "PROPRIÉTÉ", en: "PROPERTY"}
+    sous_titre: {fr: "formule de Kœnig-Huygens", en: "shortcut formula"}
+    hypotheses:
+      fr: "La variance est l'espérance du carré, moins le carré de l'espérance.\nE(X²) se calcule comme E(X), en remplaçant chaque valeur xi par son carré."
+      en: "The variance is the mean of the square, minus the square of the mean.\nE(X²) is computed like E(X), replacing each value xi with its square."
+    formule: 'V(X)=E(X^2)-\left(E(X)\right)^2,\qquad E(X^2)=\sum_i x_i^2\,p_i'
+    lecture: {fr: "Souvent bien plus rapide à calculer", en: "Often much faster to compute"}
+    voix:
+      fr: ["Propriété, la formule de Kœnig-Huygens. La variance de X est égale à l'espérance de X au carré, moins le carré de l'espérance de X. Pour calculer l'espérance de X au carré, on fait comme pour l'espérance, en remplaçant chaque valeur par son carré.",
+           "Cette formule évite de calculer tous les écarts, et c'est celle que l'on utilise presque toujours à l'examen. Démontrons-la."]
+      en: ["Property, the shortcut formula. The variance of X equals the expected value of X squared, minus the square of the expected value of X. To compute the expected value of X squared, do as for the expected value, replacing each value by its square.",
+           "This formula avoids computing all the deviations, and it is the one used almost every time in exams. Let us prove it."]
+
+  - type: calcul
+    titre: {fr: "DÉMONSTRATION", en: "PROOF"}
+    sous_titre: {fr: "Kœnig-Huygens", en: "shortcut formula"}
+    taille: 54
+    lignes:
+      - {tex: 'V(X)=\sum_i\left(x_i^2-2\mu x_i+\mu^2\right)p_i', a: [0, 0.6]}
+      - {largeur: 1100, tex: '=\sum_i x_i^2p_i-2\mu\sum_i x_ip_i+\mu^2\sum_i p_i=E(X^2)-2\mu\cdot\mu+\mu^2', a: [1, 0.3]}
+    resultat: {tex: 'V(X)=E(X^2)-\mu^2', a: [2, 0.2]}
+    voix:
+      fr: ["Démonstration. On développe le carré de l'écart, x i moins mu au carré, ce qui donne x i au carré, moins deux mu x i, plus mu au carré.",
+           "On sépare la somme en trois. La première somme est l'espérance de X au carré. La deuxième vaut moins deux mu fois l'espérance de X, c'est-à-dire moins deux mu au carré. La troisième vaut mu au carré fois la somme des probabilités, qui vaut un.",
+           "Il reste l'espérance de X au carré, moins deux mu au carré, plus mu au carré. Soit l'espérance de X au carré moins mu au carré."]
+      en: ["Proof. We expand the squared deviation, x i minus mu squared, which gives x i squared, minus two mu x i, plus mu squared.",
+           "We split the sum into three. The first sum is the expected value of X squared. The second equals minus two mu times the expected value of X, that is minus two mu squared. The third equals mu squared times the sum of the probabilities, which is one.",
+           "What remains is the expected value of X squared, minus two mu squared, plus mu squared. That is the expected value of X squared minus mu squared."]
+
+  - type: calcul
+    titre: {fr: "EXEMPLE 1.2", en: "EXAMPLE 1.2"}
+    sous_titre: {fr: "trois pièces", en: "three coins"}
+    taille: 54
+    lignes:
+      - {tex: {fr: 'E(X)=1{,}5\qquad E(X^2)=0\times\dfrac{1}{8}+1\times\dfrac{3}{8}+4\times\dfrac{3}{8}+9\times\dfrac{1}{8}=\dfrac{24}{8}=3', en: 'E(X)=1.5\qquad E(X^2)=0\times\dfrac{1}{8}+1\times\dfrac{3}{8}+4\times\dfrac{3}{8}+9\times\dfrac{1}{8}=\dfrac{24}{8}=3'}, a: [0, 0.7]}
+      - {largeur: 900, tex: {fr: 'V(X)=3-1{,}5^2=3-2{,}25=0{,}75', en: 'V(X)=3-1.5^2=3-2.25=0.75'}, a: [1, 0.3]}
+    resultat: {tex: {fr: '\sigma(X)=\sqrt{0{,}75}\approx 0{,}866', en: '\sigma(X)=\sqrt{0.75}\approx 0.866'}, a: [2, 0.2]}
+    voix:
+      fr: ["Exemple résolu. Reprenons le nombre de piles en trois lancers, d'espérance un virgule cinq. Pour l'espérance de X au carré, on élève les valeurs au carré, zéro, un, quatre et neuf, et on garde les mêmes probabilités. On obtient vingt-quatre huitièmes, soit trois.",
+           "Par la formule de Kœnig-Huygens, la variance vaut trois moins un virgule cinq au carré, soit trois moins deux virgule vingt-cinq, zéro virgule soixante-quinze.",
+           "L'écart-type est la racine de zéro virgule soixante-quinze, environ zéro virgule huit cent soixante-six pile."]
+      en: ["Worked example. Let us go back to the number of heads in three tosses, with expected value one point five. For the expected value of X squared, we square the values, zero, one, four and nine, and keep the same probabilities. We get twenty-four eighths, that is three.",
+           "By the shortcut formula, the variance is three minus one point five squared, that is three minus two point two five, zero point seven five.",
+           "The standard deviation is the square root of zero point seven five, about zero point eight six six heads."]
+
+  - type: definition
+    style: tableau
+    perso_parle: false
+    titre: {fr: "PROPRIÉTÉ", en: "PROPERTY"}
+    sous_titre: {fr: "variance de aX + b", en: "variance of aX + b"}
+    hypotheses:
+      fr: "Ajouter une constante b décale toutes les valeurs sans changer les écarts.\nMultiplier par a multiplie les écarts par a, donc leurs carrés par a au carré."
+      en: "Adding a constant b shifts all the values without changing the deviations.\nMultiplying by a multiplies the deviations by a, so their squares by a squared."
+    formule: 'V(aX+b)=a^2\,V(X)\qquad\sigma(aX+b)=|a|\,\sigma(X)'
+    lecture: {fr: "Le b disparaît, le a passe au carré", en: "The b disappears, the a gets squared"}
+    voix:
+      fr: ["Propriété. La variance de a X plus b vaut a au carré fois la variance de X, et l'écart-type vaut la valeur absolue de a fois l'écart-type de X.",
+           "La raison est simple. Ajouter b décale toutes les valeurs et la moyenne de la même quantité, donc les écarts ne changent pas. Multiplier par a multiplie chaque écart par a, donc chaque carré par a au carré."]
+      en: ["Property. The variance of a X plus b equals a squared times the variance of X, and the standard deviation equals the absolute value of a times the standard deviation of X.",
+           "The reason is simple. Adding b shifts all the values and the mean by the same amount, so the deviations do not change. Multiplying by a multiplies each deviation by a, so each square by a squared."]
+
+  - type: erreur
+    titre: {fr: "ERREUR FRÉQUENTE", en: "COMMON MISTAKE"}
+    bulle: {fr: "Comme l'espérance ?", en: "Like the mean?"}
+    faux: 'V(-2X+5)=-2\,V(X)+5'
+    explication: {fr: '\text{une variance n’est jamais négative, et le 5 ne disperse rien}', en: '\text{a variance is never negative, and the 5 spreads nothing}'}
+    cartouche: {fr: "La linéarité vaut pour l'espérance, pas pour la variance.", en: "Linearity holds for the mean, not for the variance."}
+    correction: 'V(-2X+5)=(-2)^2\,V(X)=4\,V(X)'
+    voix:
+      fr: ["Erreur fréquente, traiter la variance comme l'espérance. On écrit alors que la variance de moins deux X plus cinq vaut moins deux fois la variance de X, plus cinq.",
+           "C'est faux à double titre. Une variance est une somme de carrés, elle n'est jamais négative, et la constante cinq ne disperse rien. La bonne réponse est moins deux au carré, soit quatre fois la variance de X."]
+      en: ["A common mistake is treating the variance like the mean. People then write that the variance of minus two X plus five equals minus two times the variance of X, plus five.",
+           "It is wrong twice over. A variance is a sum of squares, it is never negative, and the constant five spreads nothing. The right answer is minus two squared, that is four times the variance of X."]
+
+  - type: exercice
+    sous_titre: {fr: "exercice 1.1 · application", en: "exercise 1.1 · direct application"}
+    pause: 8
+    enonce:
+      fr: "On lance un dé équilibré. X est le résultat, d'espérance 3,5.\nCalcule E(X²), puis V(X) et l'écart-type."
+      en: "A fair die is rolled. X is the result, with mean 3.5.\nCompute E(X²), then V(X) and the standard deviation."
+    taille: 54
+    lignes:
+      - {tex: {fr: 'E(X^2)=\dfrac{1+4+9+16+25+36}{6}=\dfrac{91}{6}', en: 'E(X^2)=\dfrac{1+4+9+16+25+36}{6}=\dfrac{91}{6}'}, a: [1, 0.5]}
+    resultat: {tex: {fr: 'V(X)=\dfrac{91}{6}-3{,}5^2=\dfrac{35}{12}\approx 2{,}917\qquad\sigma\approx 1{,}708', en: 'V(X)=\dfrac{91}{6}-3.5^2=\dfrac{35}{12}\approx 2.917\qquad\sigma\approx 1.708'}}
+    voix:
+      fr: ["À toi ! On lance un dé équilibré, et X est le résultat, d'espérance trois virgule cinq. Calcule l'espérance de X au carré, puis la variance et l'écart-type. Mets la vidéo sur pause.",
+           "Les carrés des faces sont un, quatre, neuf, seize, vingt-cinq et trente-six. Leur somme vaut quatre-vingt-onze, on divise par six, quatre-vingt-onze sixièmes.",
+           "La variance vaut quatre-vingt-onze sixièmes moins trois virgule cinq au carré, soit trente-cinq douzièmes, environ deux virgule neuf cent dix-sept. L'écart-type vaut environ un virgule sept cent huit."]
+      en: ["Your turn! A fair die is rolled, and X is the result, with expected value three point five. Compute the expected value of X squared, then the variance and the standard deviation. Pause the video.",
+           "The squares of the faces are one, four, nine, sixteen, twenty-five and thirty-six. Their sum is ninety-one, we divide by six, ninety-one sixths.",
+           "The variance is ninety-one sixths minus three point five squared, that is thirty-five twelfths, about two point nine one seven. The standard deviation is about one point seven zero eight."]
+
+  - type: exercice
+    sous_titre: {fr: "exercice 1.2 · type examen", en: "exercise 1.2 · exam style"}
+    pause: 8
+    enonce:
+      fr: "Sinistres N : P(N=0) = 0,7 ; P(N=1) = 0,2 ; P(N=2) = 0,1 (vidéo 6 : E(N) = 0,4).\nCoût C = 500N + 100. (a) V(N) ? (b) V(C) et écart-type de C ?"
+      en: "Claims N: P(N=0) = 0.7; P(N=1) = 0.2; P(N=2) = 0.1 (video 6: E(N) = 0.4).\nCost C = 500N + 100. (a) V(N)? (b) V(C) and standard deviation of C?"
+    taille: 54
+    lignes:
+      - {tex: {fr: '(a)\ E(N^2)=1\times 0{,}2+4\times 0{,}1=0{,}6\qquad V(N)=0{,}6-0{,}4^2=0{,}44', en: '(a)\ E(N^2)=1\times 0.2+4\times 0.1=0.6\qquad V(N)=0.6-0.4^2=0.44'}, a: [1, 0.5]}
+    resultat: {tex: {fr: '(b)\ V(C)=500^2\times 0{,}44=110\,000\qquad\sigma(C)\approx 331{,}7', en: '(b)\ V(C)=500^2\times 0.44=110{,}000\qquad\sigma(C)\approx 331.7'}}
+    voix:
+      fr: ["Exercice de type examen. On reprend le nombre de sinistres N de la vidéo six, zéro avec zéro virgule sept, un avec zéro virgule deux, deux avec zéro virgule un, d'espérance zéro virgule quatre. Le coût est C égale cinq cents N plus cent. Calcule la variance de N, puis la variance et l'écart-type de C. Mets la vidéo sur pause.",
+           "Pour la question a, l'espérance de N au carré vaut un fois zéro virgule deux plus quatre fois zéro virgule un, soit zéro virgule six. La variance vaut zéro virgule six moins zéro virgule quatre au carré, soit zéro virgule six moins zéro virgule seize, zéro virgule quarante-quatre.",
+           "Pour la question b, les cent francs de frais disparaissent, et cinq cents passe au carré. Deux cent cinquante mille fois zéro virgule quarante-quatre, soit cent dix mille. L'écart-type est la racine de cent dix mille, environ trois cent trente et un virgule sept."]
+      en: ["Exam-style exercise. We take the number of claims N from video six, zero with zero point seven, one with zero point two, two with zero point one, with expected value zero point four. The cost is C equals five hundred N plus one hundred. Compute the variance of N, then the variance and the standard deviation of C. Pause the video.",
+           "For question a, the expected value of N squared is one times zero point two plus four times zero point one, that is zero point six. The variance is zero point six minus zero point four squared, that is zero point six minus zero point one six, zero point four four.",
+           "For question b, the one hundred of fees disappears, and five hundred gets squared. Two hundred and fifty thousand times zero point four four, that is one hundred and ten thousand. The standard deviation is the square root of one hundred and ten thousand, about three hundred and thirty-one point seven."]
+
+  # ------------------------------------------------------------------ chapitre 2 · loi binomiale
+  - type: scene
+    titre: {fr: "CHAPITRE 2", en: "CHAPTER 2"}
+    sous_titre: {fr: "la loi binomiale", en: "the binomial distribution"}
+    decor: terrain-foot
+    decor_trace: true
+    ambiance: stade
+    profondeur: 24
+    objets: [{nom: ballon, x: 1000, y: 700, hauteur: 160, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: lina-determinee, x: 330, hauteur: 540}]
+    bulles: [{texte: {fr: "Trois tirs au but, 70 % de réussite : combien de buts ?", en: "Three penalty kicks, 70% success: how many goals?"}, x: 1330, y: 250, largeur: 520, a: [1, 0.2]}]
+    voix:
+      fr: ["Chapitre deux. À la fin de ce chapitre, tu sauras reconnaître et utiliser une loi binomiale. Au terrain du quartier, Lina tire trois penalties. Elle marque à chaque tir avec une probabilité de zéro virgule sept, quel que soit le résultat des autres tirs.",
+           "Le nombre de buts est une variable aléatoire, qui vaut zéro, un, deux ou trois. Quelle est sa loi ? C'est l'exemple type de la loi binomiale."]
+      en: ["Chapter two. By the end of this chapter, you will be able to recognise and use a binomial distribution. On the neighbourhood pitch, Lina takes three penalty kicks. She scores on each kick with probability zero point seven, whatever the result of the other kicks.",
+           "The number of goals is a random variable, which equals zero, one, two or three. What is its distribution? It is the textbook example of the binomial distribution."]
+
+  - type: definition
+    style: tableau
+    perso_parle: false
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "schéma de Bernoulli", en: "Bernoulli scheme"}
+    hypotheses:
+      fr: "Une épreuve de Bernoulli a deux issues : succès S, de probabilité p, et échec E, de probabilité 1 - p.\nUn schéma de Bernoulli répète n fois cette épreuve, de façon identique et indépendante.\nLe nombre X de succès suit alors la loi binomiale de paramètres n et p."
+      en: "A Bernoulli trial has two outcomes: success S, with probability p, and failure F, with probability 1 - p.\nA Bernoulli scheme repeats this trial n times, identically and independently.\nThe number X of successes then follows the binomial distribution with parameters n and p."
+    formule: 'X\sim\mathcal{B}(n,\,p)'
+    lecture: {fr: "Deux issues, n répétitions identiques et indépendantes", en: "Two outcomes, n identical and independent repetitions"}
+    voix:
+      fr: ["Définition. Une épreuve de Bernoulli n'a que deux issues, le succès, de probabilité p, et l'échec, de probabilité un moins p. Un schéma de Bernoulli répète n fois cette épreuve, de façon identique et indépendante.",
+           "Le nombre X de succès suit alors la loi binomiale de paramètres n et p, notée B de n p. Pour Lina, trois tirs, succès marquer, p égale zéro virgule sept. Le nombre de buts suit la loi binomiale de paramètres trois et zéro virgule sept."]
+      en: ["Definition. A Bernoulli trial has only two outcomes, success, with probability p, and failure, with probability one minus p. A Bernoulli scheme repeats this trial n times, identically and independently.",
+           "The number X of successes then follows the binomial distribution with parameters n and p, written B of n p. For Lina, three kicks, success means scoring, p equals zero point seven. The number of goals follows the binomial distribution with parameters three and zero point seven."]
+
+  - type: vecto
+    titre: {fr: "EXEMPLE 2.1", en: "EXAMPLE 2.1"}
+    sous_titre: {fr: "exactement deux buts", en: "exactly two goals"}
+    animation: binomiale_arbre
+    donnees:
+      n: 3
+      p: 0.7
+      k: 2
+    etapes: [[0, 0.3], [1, 0.3], [2, 0.3], [3, 0.3]]
+    perso: lina-joie
+    bulle: {fr: "0,441 : presque une chance sur deux !", en: "0.441: almost one chance in two!"}
+    a_bulle: [3, 0.9]
+    voix:
+      fr: ["Exemple résolu. L'arbre des trois tirs a huit chemins, de S S S à E E E. Chaque branche S porte zéro virgule sept, chaque branche E zéro virgule trois.",
+           "On cherche exactement deux buts. Trois chemins ont exactement deux S, S S E, S E S et E S S. C'est le nombre de façons de placer deux succès parmi trois tirs, deux parmi trois, qui vaut trois.",
+           "Par indépendance, chacun de ces chemins a la même probabilité, zéro virgule sept au carré fois zéro virgule trois, soit zéro virgule quarante-neuf fois zéro virgule trois, zéro virgule cent quarante-sept.",
+           "On additionne les trois chemins, trois fois zéro virgule cent quarante-sept. La probabilité de marquer exactement deux buts vaut zéro virgule quatre cent quarante et un."]
+      en: ["Worked example. The tree of the three kicks has eight paths, from S S S to F F F. Each S branch carries zero point seven, each F branch zero point three.",
+           "We want exactly two goals. Three paths have exactly two S, S S F, S F S and F S S. That is the number of ways to place two successes among three kicks, three choose two, which equals three.",
+           "By independence, each of these paths has the same probability, zero point seven squared times zero point three, that is zero point four nine times zero point three, zero point one four seven.",
+           "We add the three paths, three times zero point one four seven. The probability of scoring exactly two goals is zero point four four one."]
+
+  - type: definition
+    style: tableau
+    perso_parle: false
+    titre: {fr: "THÉORÈME", en: "THEOREM"}
+    sous_titre: {fr: "loi binomiale", en: "binomial distribution"}
+    hypotheses:
+      fr: "Si X suit la loi binomiale de paramètres n et p, alors pour tout entier k de 0 à n,\net son espérance et sa variance valent np et np(1 - p) :"
+      en: "If X follows the binomial distribution with parameters n and p, then for every integer k from 0 to n,\nand its mean and variance equal np and np(1 - p):"
+    formule: 'P(X=k)=\binom{n}{k}\,p^k\,(1-p)^{n-k}'
+    lecture: {fr: "E(X) = np et V(X) = np(1 - p)", en: "E(X) = np and V(X) = np(1 - p)"}
+    voix:
+      fr: ["Théorème. Si X suit la loi binomiale de paramètres n et p, la probabilité d'obtenir exactement k succès vaut k parmi n, fois p puissance k, fois un moins p puissance n moins k. Son espérance vaut n p et sa variance n p fois un moins p.",
+           "La formule se lit comme l'arbre. Chaque chemin à k succès a pour probabilité p puissance k fois un moins p puissance n moins k, par indépendance. Et il y a k parmi n chemins, car on choisit les places des k succès parmi les n épreuves. L'espérance et la variance seront démontrées dans une prochaine vidéo, vérifions-les déjà sur un exemple."]
+      en: ["Theorem. If X follows the binomial distribution with parameters n and p, the probability of getting exactly k successes equals n choose k, times p to the power k, times one minus p to the power n minus k. Its mean is n p and its variance n p times one minus p.",
+           "The formula reads like the tree. Each path with k successes has probability p to the power k times one minus p to the power n minus k, by independence. And there are n choose k paths, because we choose the places of the k successes among the n trials. The mean and variance will be proven in a later video, so let us check them on an example now."]
+
+  - type: vecto
+    titre: {fr: "EXEMPLE 2.2", en: "EXAMPLE 2.2"}
+    sous_titre: {fr: "la loi complète", en: "the full distribution"}
+    animation: loi_discrete
+    donnees:
+      valeurs: [0, 1, 2, 3]
+      probas: [0.027, 0.189, 0.441, 0.343]
+    etapes: [[0, 0.3], [1, 0.0], [1, 0.8], [2, 0.3]]
+    perso: andrea-presente
+    bulle: {fr: "E(X) = 3 × 0,7 = 2,1 !", en: "E(X) = 3 × 0.7 = 2.1!"}
+    a_bulle: [2, 0.9]
+    voix:
+      fr: ["Exemple résolu. Avec la formule, zéro but a pour probabilité zéro virgule trois au cube, soit zéro virgule zéro vingt-sept. Un but, trois fois zéro virgule sept fois zéro virgule trois au carré, soit zéro virgule cent quatre-vingt-neuf. Deux buts, zéro virgule quatre cent quarante et un. Trois buts, zéro virgule sept au cube, soit zéro virgule trois cent quarante-trois.",
+           "La somme fait bien un. L'espérance vaut zéro virgule cent quatre-vingt-neuf, plus deux fois zéro virgule quatre cent quarante et un, plus trois fois zéro virgule trois cent quarante-trois, soit deux virgule un.",
+           "Et n p vaut trois fois zéro virgule sept, soit deux virgule un. La formule est vérifiée. En moyenne, Lina marque deux virgule un buts sur trois tirs."]
+      en: ["Worked example. With the formula, zero goals has probability zero point three cubed, that is zero point zero two seven. One goal, three times zero point seven times zero point three squared, that is zero point one eight nine. Two goals, zero point four four one. Three goals, zero point seven cubed, that is zero point three four three.",
+           "The sum does equal one. The expected value is zero point one eight nine, plus two times zero point four four one, plus three times zero point three four three, that is two point one.",
+           "And n p equals three times zero point seven, that is two point one. The formula checks out. On average, Lina scores two point one goals out of three kicks."]
+
+  - type: erreur
+    titre: {fr: "ERREUR FRÉQUENTE", en: "COMMON MISTAKE"}
+    bulle: {fr: "Un seul chemin suffit ?", en: "One path is enough?"}
+    faux: {fr: 'P(X=2)=0{,}7^2\times 0{,}3=0{,}147', en: 'P(X=2)=0.7^2\times 0.3=0.147'}
+    explication: {fr: '\text{c’est la probabilité d’un seul chemin, par exemple SSE}', en: '\text{that is the probability of a single path, for example SSF}'}
+    cartouche: {fr: "N'oublie jamais le coefficient binomial : il compte les chemins.", en: "Never forget the binomial coefficient: it counts the paths."}
+    correction: {fr: 'P(X=2)=\binom{3}{2}\times 0{,}147=3\times 0{,}147=0{,}441', en: 'P(X=2)=\binom{3}{2}\times 0.147=3\times 0.147=0.441'}
+    voix:
+      fr: ["Erreur fréquente, oublier le coefficient binomial. Zéro virgule sept au carré fois zéro virgule trois, soit zéro virgule cent quarante-sept, c'est la probabilité d'un seul chemin, par exemple but, but, raté.",
+           "Mais les deux buts peuvent arriver dans trois ordres différents. Il faut multiplier par deux parmi trois, soit trois. La bonne réponse est zéro virgule quatre cent quarante et un."]
+      en: ["A common mistake is forgetting the binomial coefficient. Zero point seven squared times zero point three, that is zero point one four seven, is the probability of a single path, for example goal, goal, miss.",
+           "But the two goals can happen in three different orders. You must multiply by three choose two, that is three. The right answer is zero point four four one."]
+
+  - type: qcm
+    sous_titre: {fr: "exercice 2.1 · reconnaître", en: "exercise 2.1 · recognise"}
+    pause: 8
+    enonce:
+      fr: "Laquelle de ces variables suit une loi binomiale ?"
+      en: "Which of these variables follows a binomial distribution?"
+    choix:
+      - {fr: "Nombre d'as en tirant 3 cartes sans remise", en: "Number of aces when drawing 3 cards without replacement"}
+      - {fr: "Nombre de six en 10 lancers d'un dé", en: "Number of sixes in 10 rolls of a die"}
+      - {fr: "Nombre de lancers avant le premier six", en: "Number of rolls before the first six"}
+      - {fr: "Somme de deux dés", en: "Sum of two dice"}
+    bonne: 1
+    barrer: [{choix: 0, a: [1, 0.25]}, {choix: 2, a: [1, 0.55]}, {choix: 3, a: [1, 0.85]}]
+    a_bonne: [2, 0.3]
+    voix:
+      fr: ["À toi ! Laquelle de ces quatre variables suit une loi binomiale ? Mets la vidéo sur pause.",
+           "Les cartes tirées sans remise ne sont pas indépendantes, la probabilité change à chaque tirage. Le nombre de lancers avant le premier six n'a pas de nombre d'épreuves fixé à l'avance. Et la somme de deux dés ne compte pas des succès.",
+           "La bonne réponse est B. Dix lancers identiques et indépendants, deux issues, six ou pas six, avec p égale un sixième. Le nombre de six suit la loi binomiale de paramètres dix et un sixième."]
+      en: ["Your turn! Which of these four variables follows a binomial distribution? Pause the video.",
+           "Cards drawn without replacement are not independent, the probability changes at each draw. The number of rolls before the first six has no number of trials fixed in advance. And the sum of two dice does not count successes.",
+           "The right answer is B. Ten identical and independent rolls, two outcomes, six or not six, with p equal to one sixth. The number of sixes follows the binomial distribution with parameters ten and one sixth."]
+
+  - type: exercice
+    sous_titre: {fr: "exercice 2.2 · type examen", en: "exercise 2.2 · exam style"}
+    pause: 8
+    enonce:
+      fr: "Actu-Basics Assurance (fictive) : 5 clients indépendants, chacun sinistré avec la probabilité 0,1.\nX = nombre de sinistrés. (a) P(X = 0) ? (b) P(X = 1) ? (c) P(X au moins 2) ? (d) E(X), V(X) ?"
+      en: "Actu-Basics Insurance (fictional): 5 independent clients, each with a claim with probability 0.1.\nX = number with a claim. (a) P(X = 0)? (b) P(X = 1)? (c) P(X at least 2)? (d) E(X), V(X)?"
+    taille: 52
+    lignes:
+      - {tex: {fr: '(a)\ 0{,}9^5=0{,}59049\qquad (b)\ 5\times 0{,}1\times 0{,}9^4=0{,}32805', en: '(a)\ 0.9^5=0.59049\qquad (b)\ 5\times 0.1\times 0.9^4=0.32805'}, a: [1, 0.5]}
+    resultat: {tex: {fr: '(c)\ 1-0{,}59049-0{,}32805=0{,}08146\qquad (d)\ 0{,}5\ ;\ 0{,}45', en: '(c)\ 1-0.59049-0.32805=0.08146\qquad (d)\ 0.5;\ 0.45'}}
+    voix:
+      fr: ["Exercice de type examen. Chez l'entreprise fictive Actu-Basics Assurance, cinq clients indépendants ont chacun un sinistre dans l'année avec une probabilité de zéro virgule un. X est le nombre de clients sinistrés. Calcule la probabilité de zéro sinistré, d'un seul, d'au moins deux, puis l'espérance et la variance de X. Mets la vidéo sur pause.",
+           "X suit la loi binomiale de paramètres cinq et zéro virgule un. Pour la question a, zéro virgule neuf puissance cinq, soit zéro virgule cinq neuf zéro quatre neuf. Pour la question b, cinq fois zéro virgule un fois zéro virgule neuf puissance quatre, soit zéro virgule trois deux huit zéro cinq.",
+           "Pour la question c, par le contraire, un moins les deux résultats précédents, soit zéro virgule zéro huit un quatre six. Pour la question d, l'espérance vaut cinq fois zéro virgule un, zéro virgule cinq, et la variance cinq fois zéro virgule un fois zéro virgule neuf, zéro virgule quarante-cinq."]
+      en: ["Exam-style exercise. At the fictional company Actu-Basics Insurance, five independent clients each have a claim in the year with probability zero point one. X is the number of clients with a claim. Find the probability of zero claims, of exactly one, of at least two, then the mean and variance of X. Pause the video.",
+           "X follows the binomial distribution with parameters five and zero point one. For question a, zero point nine to the power five, that is zero point five nine zero four nine. For question b, five times zero point one times zero point nine to the power four, that is zero point three two eight zero five.",
+           "For question c, by the complement, one minus the two previous results, that is zero point zero eight one four six. For question d, the mean is five times zero point one, zero point five, and the variance five times zero point one times zero point nine, zero point four five."]
+
+  # ------------------------------------------------------------------ synthèse (question d'ouverture)
+  - type: exercice
+    sous_titre: {fr: "synthèse · type examen", en: "review · exam style"}
+    pause: 8
+    enonce:
+      fr: "QCM : 10 questions, 4 choix chacune, réponses au hasard. X = nombre de bonnes réponses.\n(a) Loi de X ? (b) P(X = 5) ? (c) E(X) et écart-type ?"
+      en: "Quiz: 10 questions, 4 choices each, random guesses. X = number of right answers.\n(a) Distribution of X? (b) P(X = 5)? (c) E(X) and standard deviation?"
+    taille: 52
+    lignes:
+      - {tex: {fr: '(a)\ \mathcal{B}(10\,;\,0{,}25)\qquad (b)\ \binom{10}{5}\,0{,}25^5\,0{,}75^5=252\times 0{,}25^5\times 0{,}75^5\approx 0{,}058', en: '(a)\ \mathcal{B}(10,\,0.25)\qquad (b)\ \binom{10}{5}\,0.25^5\,0.75^5=252\times 0.25^5\times 0.75^5\approx 0.058'}, a: [1, 0.5]}
+    resultat: {tex: {fr: '(c)\ E(X)=10\times 0{,}25=2{,}5\qquad\sigma=\sqrt{10\times 0{,}25\times 0{,}75}\approx 1{,}37', en: '(c)\ E(X)=10\times 0.25=2.5\qquad\sigma=\sqrt{10\times 0.25\times 0.75}\approx 1.37'}}
+    voix:
+      fr: ["Exercice de synthèse, c'est la question du début. Un questionnaire compte dix questions à quatre choix, et on répond au hasard. X est le nombre de bonnes réponses. Donne la loi de X, puis la probabilité d'exactement cinq bonnes réponses, puis l'espérance et l'écart-type. Mets la vidéo sur pause.",
+           "Pour la question a, dix épreuves identiques et indépendantes, succès bonne réponse, de probabilité un quart. X suit la loi binomiale de paramètres dix et zéro virgule vingt-cinq. Pour la question b, cinq parmi dix vaut deux cent cinquante-deux, fois zéro virgule vingt-cinq puissance cinq, fois zéro virgule soixante-quinze puissance cinq, soit environ zéro virgule zéro cinquante-huit.",
+           "Pour la question c, l'espérance vaut dix fois zéro virgule vingt-cinq, deux virgule cinq bonnes réponses. La variance vaut dix fois zéro virgule vingt-cinq fois zéro virgule soixante-quinze, soit un virgule huit cent soixante-quinze, et l'écart-type environ un virgule trente-sept. Répondre au hasard, c'est en moyenne deux ou trois points sur dix, Lina a intérêt à réviser !"]
+      en: ["Review exercise, this is the question from the start. A test has ten questions with four choices, and you guess at random. X is the number of right answers. Give the distribution of X, then the probability of exactly five right answers, then the mean and the standard deviation. Pause the video.",
+           "For question a, ten identical and independent trials, success means a right answer, with probability one quarter. X follows the binomial distribution with parameters ten and zero point two five. For question b, ten choose five equals two hundred and fifty-two, times zero point two five to the power five, times zero point seven five to the power five, about zero point zero five eight.",
+           "For question c, the mean is ten times zero point two five, two point five right answers. The variance is ten times zero point two five times zero point seven five, that is one point eight seven five, and the standard deviation is about one point three seven. Guessing gives two or three points out of ten on average, so Lina had better study!"]
+
+  # ------------------------------------------------------------------ clôture
+  - type: scene
+    titre: {fr: "RÉSUMÉ", en: "SUMMARY"}
+    x_liste: 640
+    liste:
+      - {texte: {fr: "V(X) = E(X²) - E(X)², écart-type = racine de V(X)", en: "V(X) = E(X²) - E(X)², standard deviation = root of V(X)"}, a: [0, 0.3]}
+      - {texte: {fr: "V(aX + b) = a² V(X)", en: "V(aX + b) = a² V(X)"}, a: [0, 0.9]}
+      - {texte: {fr: "Binomiale : n épreuves identiques et indépendantes, 2 issues", en: "Binomial: n identical independent trials, 2 outcomes"}, a: [1, 0.2]}
+      - {texte: {fr: "Chemins × probabilité d'un chemin ; E = np, V = np(1 - p)", en: "Paths × probability of one path; E = np, V = np(1 - p)"}, a: [2, 0.1]}
+    persos: [{nom: marvette-joie, x: 330, hauteur: 540}]
+    voix:
+      fr: ["Résumons. La variance mesure la dispersion autour de l'espérance. On la calcule avec la formule de Kœnig-Huygens, l'espérance du carré moins le carré de l'espérance, et l'écart-type en est la racine. Une constante ajoutée disparaît, et un facteur passe au carré.",
+           "Quand on répète n fois, de façon identique et indépendante, une épreuve à deux issues, le nombre de succès suit la loi binomiale de paramètres n et p.",
+           "La probabilité de k succès vaut k parmi n fois p puissance k fois un moins p puissance n moins k. L'espérance vaut n p, et la variance n p fois un moins p."]
+      en: ["Let us sum up. The variance measures the spread around the mean. We compute it with the shortcut formula, the mean of the square minus the square of the mean, and the standard deviation is its square root. An added constant disappears, and a factor gets squared.",
+           "When a two-outcome trial is repeated n times, identically and independently, the number of successes follows the binomial distribution with parameters n and p.",
+           "The probability of k successes is n choose k times p to the power k times one minus p to the power n minus k. The mean is n p, and the variance n p times one minus p."]
+
+  - type: retenir
+    bruitages: [{nom: jingle, a: [2, 1.0, 0.4], volume: 2.5}]
+    pause_fin: 3.0
+    formule: 'V(X)=E(X^2)-E(X)^2\qquad P(X=k)=\binom{n}{k}p^k(1-p)^{n-k}'
+    phrase:
+      fr: "Binomiale : nombre de chemins × probabilité d'un chemin."
+      en: "Binomial: number of paths × probability of one path."
+    bulle: {fr: "Ta réponse en commentaire !", en: "Your answer in the comments!"}
+    suite: {fr: "Vidéo 8 : Lois géométrique et de Poisson", en: "Video 8: Geometric and Poisson distributions"}
+    voix:
+      fr: ["À retenir, la variance est l'espérance du carré moins le carré de l'espérance, et une loi binomiale se calcule comme le nombre de chemins fois la probabilité d'un chemin.",
+           "Et toi, voici ta question. Si le questionnaire avait vingt questions à quatre choix, combien de bonnes réponses obtiendrait-on en moyenne au hasard, et avec quel écart-type ? Dis-le en commentaire ! Si cet épisode t'a aidé, clique sur j'aime, partage la vidéo et abonne-toi pour suivre le parcours probabilités.",
+           "Merci d'avoir suivi cet épisode, et bravo d'être allé jusqu'au bout ! Dans la prochaine vidéo, on attend le premier succès avec la loi géométrique, puis on compte les événements rares avec la loi de Poisson. Merci de m'avoir suivi, et à très bientôt !"]
+      en: ["Key takeaway, the variance is the mean of the square minus the square of the mean, and a binomial probability is the number of paths times the probability of one path.",
+           "Now here is your question. If the test had twenty questions with four choices, how many right answers would you get on average by guessing, and with what standard deviation? Tell us in the comments! If this episode helped you, like the video, share it and subscribe to follow the probability path.",
+           "Thanks for watching this episode, and well done for making it to the end! In the next video, we wait for the first success with the geometric distribution, then we count rare events with the Poisson distribution. Thank you for watching, and see you very soon!"]
+
+verifier:
+  - {expression: "(0-1)**2 * 0.5 + (2-1)**2 * 0.5", attendu: 1, tolerance: 0.0000001, libelle: "Ex. 1.1 : V(A)"}
+  - {expression: "(-9-1)**2 * 0.5 + (11-1)**2 * 0.5", attendu: 100, tolerance: 0.0000001, libelle: "Ex. 1.1 : V(B)"}
+  - {expression: "-9 * 0.5 + 11 * 0.5", attendu: 1, tolerance: 0.0000001, libelle: "Ex. 1.1 : E(B)"}
+  - {expression: "0*1/8 + 1*3/8 + 4*3/8 + 9*1/8", attendu: 3, tolerance: 0.0000001, libelle: "Ex. 1.2 : E(X²)"}
+  - {expression: "3 - 1.5**2", attendu: 0.75, tolerance: 0.0000001, libelle: "Ex. 1.2 : V(X)"}
+  - {expression: "sqrt(0.75)", attendu: 0.866, tolerance: 0.0005, libelle: "Ex. 1.2 : écart-type"}
+  - {expression: "(1+4+9+16+25+36) / 6 - 3.5**2", attendu: 2.9167, tolerance: 0.0005, libelle: "Exercice 1.1 : V(X)"}
+  - {expression: "35 / 12", attendu: 2.9167, tolerance: 0.0005, libelle: "Exercice 1.1 : 35/12"}
+  - {expression: "sqrt(35 / 12)", attendu: 1.708, tolerance: 0.0005, libelle: "Exercice 1.1 : écart-type"}
+  - {expression: "1*0.2 + 4*0.1 - 0.4**2", attendu: 0.44, tolerance: 0.0000001, libelle: "Exercice 1.2 a"}
+  - {expression: "500**2 * 0.44", attendu: 110000, tolerance: 0.001, libelle: "Exercice 1.2 b : V(C)"}
+  - {expression: "sqrt(110000)", attendu: 331.7, tolerance: 0.05, libelle: "Exercice 1.2 b : écart-type"}
+  - {expression: "comb(3, 2) * 0.7**2 * 0.3", attendu: 0.441, tolerance: 0.0000001, libelle: "Ex. 2.1 : P(X = 2)"}
+  - {expression: "0.7**2 * 0.3", attendu: 0.147, tolerance: 0.0000001, libelle: "Ex. 2.1 : un chemin"}
+  - {expression: "0.3**3", attendu: 0.027, tolerance: 0.0000001, libelle: "Ex. 2.2 : P(X = 0)"}
+  - {expression: "3 * 0.7 * 0.3**2", attendu: 0.189, tolerance: 0.0000001, libelle: "Ex. 2.2 : P(X = 1)"}
+  - {expression: "0.7**3", attendu: 0.343, tolerance: 0.0000001, libelle: "Ex. 2.2 : P(X = 3)"}
+  - {expression: "0.027 + 0.189 + 0.441 + 0.343", attendu: 1, tolerance: 0.0000001, libelle: "Ex. 2.2 : somme"}
+  - {expression: "0.189 + 2*0.441 + 3*0.343", attendu: 2.1, tolerance: 0.0000001, libelle: "Ex. 2.2 : E(X)"}
+  - {expression: "3 * 0.7", attendu: 2.1, tolerance: 0.0000001, libelle: "Ex. 2.2 : np"}
+  - {expression: "0.9**5", attendu: 0.59049, tolerance: 0.0000001, libelle: "Exercice 2.2 a"}
+  - {expression: "5 * 0.1 * 0.9**4", attendu: 0.32805, tolerance: 0.0000001, libelle: "Exercice 2.2 b"}
+  - {expression: "1 - 0.9**5 - 5 * 0.1 * 0.9**4", attendu: 0.08146, tolerance: 0.0000001, libelle: "Exercice 2.2 c"}
+  - {expression: "5 * 0.1 * 0.9", attendu: 0.45, tolerance: 0.0000001, libelle: "Exercice 2.2 d : V(X)"}
+  - {expression: "comb(10, 5) * 0.25**5 * 0.75**5", attendu: 0.0584, tolerance: 0.0005, libelle: "Synthèse b"}
+  - {expression: "sqrt(10 * 0.25 * 0.75)", attendu: 1.369, tolerance: 0.0005, libelle: "Synthèse c"}
+  - {expression: "20 * 0.25", attendu: 5, tolerance: 0.0000001, libelle: "Question au public : moyenne"}
+  - {expression: "sqrt(20 * 0.25 * 0.75)", attendu: 1.936, tolerance: 0.0005, libelle: "Question au public : écart-type"}

@@ -320,6 +320,23 @@ def loi_discrete(d: dict) -> int:
     return 4
 
 
+def binomiale_arbre(d: dict) -> int:
+    """Schéma de Bernoulli en arbre : n épreuves (2 à 4) succès S / échec E de probabilité p (nombre ou « a/b »),
+    chemins à k succès surlignés et comptés, probabilité d'un chemin, puis P(X = k) = C(n, k) p^k (1 - p)^(n - k).
+    Étapes : arbre ; chemins à k succès ; probabilité d'un chemin ; formule."""
+    _exiger(d, "n", "p", "k")
+    n, k = d["n"], d["k"]
+    if not isinstance(n, int) or not 2 <= n <= 4 or not isinstance(k, int) or not 0 <= k <= n:
+        raise PageInvalide("vecto binomiale_arbre : n de 2 à 4, k de 0 à n")
+    try:
+        p = _proba_valeur(d["p"])
+    except (ValueError, ZeroDivisionError):
+        raise PageInvalide("vecto binomiale_arbre : p illisible (nombre ou « a/b »)") from None
+    if not 0 < p < 1:
+        raise PageInvalide("vecto binomiale_arbre : p strictement entre 0 et 1")
+    return 4
+
+
 ANIMATIONS = {f.__name__: f for f in (axe_tronque, double_echelle, surface, puissances_10, somme, ecarts_moyenne,
                                       fraction_grille, histogramme, evenements, deux_des, frequence,
-                                      arbre_choix, cases_choix, venn, anniversaires, tableau_croise, arbre_proba, loi_discrete)}
+                                      arbre_choix, cases_choix, venn, anniversaires, tableau_croise, arbre_proba, loi_discrete, binomiale_arbre)}
