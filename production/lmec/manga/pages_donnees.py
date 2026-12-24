@@ -95,8 +95,10 @@ def page_tableau(d: dict, lg: str) -> Plan:
     somme {colonne, tex, a}, bulle, a_bulle, cartouche, perso.
     Exercice (DEC-058) : `reponses` = indices des colonnes à compléter. Tout l'énoncé (toutes les lignes, colonnes
     de réponse vides) s'affiche pendant la réplique 0 ; chaque cellule de réponse se remplit ensuite, ligne par ligne,
-    pendant la correction (`a_reponses` {ligne: [réplique, fraction]}, par défaut réplique 1 répartie sur les lignes)."""
-    p = Plan(tr(d["voix"], lg))
+    pendant la correction (`a_reponses` {ligne: [réplique, fraction]}, par défaut réplique 1 répartie sur les lignes).
+    `pause` (secondes, facultatif) : silence avec compte à rebours après l'énoncé (réplique 0)."""
+    pause = float(d.get("pause", 0))
+    p = Plan(tr(d["voix"], lg), pauses={0: pause} if pause else {})
     haut = _titre(p, d, lg)
     colonnes = [tr(c, lg) for c in d["colonnes"]]
     lignes = [[str(tr(v, lg)) for v in ligne] for ligne in d["lignes"]]
@@ -188,6 +190,10 @@ def page_tableau(d: dict, lg: str) -> Plan:
                                   ref(d.get("a_cartouche"), (len(p.repliques) - 1, 0.0)), "glisse"))
     nom = d.get("perso", "cubo-tableau")
     p.elements.append(Element(vivant(nom, 330), (centre(B)[0], B[3] - 175), (-1, 0.3), "glisse", clip=clip(B)))
+    n_pause = int(pause)
+    for i in range(n_pause):                     # compte à rebours : n, …, 1, une seconde chacun
+        p.elements.append(Element(E.sfx(str(n_pause - i), 200, couleur=E.OR, angle=0), (centre(B)[0], B[1] + 180),
+                                  (0, 1.0, 0.1 + i), "pop", 0.2, fin=(0, 1.0, 0.95 + i), son="tic"))
     if d.get("bulle"):
         p.elements.append(Element(bulle(tr(d["bulle"], lg), 46, 300, queue=(0.5, 1.15)), (centre(B)[0], B[1] + 150),
                                   ref(d.get("a_bulle"), (0, 0.7)), "pop", son="pop"))

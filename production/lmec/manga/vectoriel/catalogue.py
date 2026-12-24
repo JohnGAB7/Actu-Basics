@@ -134,3 +134,47 @@ def histogramme(d: dict) -> int:
 
 ANIMATIONS = {f.__name__: f for f in (axe_tronque, double_echelle, surface, puissances_10, somme, ecarts_moyenne,
                                       fraction_grille, histogramme)}
+
+
+def _groupes(panneau: dict, nom: str):
+    """Effectif de chaque groupe (entier positif) et taux entre 0 et 1, calculé sur les effectifs."""
+    _exiger(panneau, "effectifs", "favorables")
+    n, f = panneau["effectifs"], panneau["favorables"]
+    if len(n) != len(f) or len(n) != 2 or not all(isinstance(v, int) for v in [*n, *f]) \
+            or not all(0 <= b <= a and a > 0 for a, b in zip(n, f)):
+        raise PageInvalide(f"vecto {nom} : deux groupes, effectifs entiers, favorables entre 0 et l'effectif")
+
+
+def mosaique(d: dict) -> int:
+    """Taux de deux groupes en mosaïque : largeur = part du groupe, hauteur = taux, donc aire = part × taux ; l'aire
+    totale est ensuite mise à niveau, sa hauteur est le taux total (moyenne pondérée). Un ou deux `panneaux`
+    [{nom, effectifs, favorables}]. Étapes : largeurs ; taux ; mise à niveau."""
+    _exiger(d, "groupes", "panneaux")
+    if len(d["groupes"]) != 2 or len(d["panneaux"]) not in (1, 2):
+        raise PageInvalide("vecto mosaique : deux groupes, un ou deux panneaux")
+    for p in d["panneaux"]:
+        _exiger(p, "nom")
+        _groupes(p, "mosaique")
+    return 3
+
+
+def simpson_droites(d: dict) -> int:
+    """Taux total de deux séries selon la part du second groupe : deux segments (moyennes pondérées), un point par
+    série à sa vraie répartition (inversion), puis les deux points glissent à la même répartition `part_commune`.
+    Étapes : axes et segments ; points réels ; même répartition."""
+    _exiger(d, "groupes", "series", "part_commune", "axe")
+    if len(d["groupes"]) != 2 or len(d["series"]) != 2:
+        raise PageInvalide("vecto simpson_droites : deux groupes et deux séries")
+    for s in d["series"]:
+        _exiger(s, "nom")
+        _groupes(s, "simpson_droites")
+        if not all(d["axe"]["min"] <= 100 * f / n <= d["axe"]["max"] for n, f in zip(s["effectifs"], s["favorables"])):
+            raise PageInvalide("vecto simpson_droites : taux hors de l'axe")
+    _axe(d["axe"], "des taux")
+    if not 0 < d["part_commune"] < 1:
+        raise PageInvalide("vecto simpson_droites : part_commune strictement entre 0 et 1")
+    return 3
+
+
+# Tableaux croisés et paradoxe de Simpson (vidéo 11 du Parcours statistique)
+ANIMATIONS.update({f.__name__: f for f in (mosaique, simpson_droites)})

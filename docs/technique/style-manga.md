@@ -157,7 +157,7 @@ Champs par type de page (les instants `a: [réplique, fraction]` sont facultatif
 | `erreur` | mauvaise réponse, correction | `titre`, `bulle`, `faux`, `explication`, `cartouche`, `correction` |
 | `exercice` | énoncé (suivi de la pause), puis correction | `sous_titre`, `pause`, `enonce`, `donnees`, `lignes`, `resultat` |
 | `retenir` | résumé, question au public et appel à l'action | `formule`, `phrase`, `bulle` |
-| `tableau` | construction ligne par ligne, puis surlignages | `colonnes`, `lignes`, `surligne` ([{`ligne`, `colonne` ou `cellule`}, `etiquette`, `a`, `fin`]), `somme` ({`colonne`, `tex`, `a`}), `cartouche`, `bulle`, `perso` |
+| `tableau` | construction ligne par ligne, puis surlignages | `colonnes`, `lignes`, `surligne` ([{`ligne`, `colonne` ou `cellule`}, `etiquette`, `a`, `fin`]), `somme` ({`colonne`, `tex`, `a`}), `cartouche`, `bulle`, `perso`, `pause` (compte à rebours après l'énoncé d'un exercice) |
 | `ensembles` | une par disque, puis l'échantillon | `disques` ([{`etiquette`, `a`}], du plus grand au plus petit), `points`, `echantillon`, `exclus`, `a_echantillon`, `a_exclus`, `cartouche`, `bulle` |
 | `tri` | réparties entre les cartes | `cases` (2 à 4), `cartes` ([{`texte`, `case`, `a`}]), `bulle`, `perso` |
 | `escalier` | 0 présentation, puis une par marche | `marches` ([{`nom`, `operation`, `resume`, `a`}]), `bulle` |
@@ -185,6 +185,8 @@ mieux qu'une image fixe (DEC-062), jamais pour décorer.
 | `ecarts_moyenne` | preuve en image : écarts au-dessus et au-dessous de la moyenne empilés, somme nulle | 4 | `valeurs`, `nom` |
 | `fraction_grille` | b cases dont a colorées, regroupées par le pgcd, fraction simplifiée, décimal et pourcentage | 4 | `numerateur`, `denominateur` |
 | `histogramme` | table de fréquences, axes, barres une à une, polygone, forme de la distribution | 4 | `bornes`, `effectifs`, `forme` |
+| `mosaique` | taux de deux groupes en mosaïque (largeur = part du groupe, hauteur = taux), puis mise à niveau de l'aire : le total est la moyenne pondérée ; deux panneaux pour montrer un paradoxe de Simpson | 3 | `groupes` (2), `panneaux` [{`nom`, `effectifs`, `favorables`}] (1 ou 2) |
+| `simpson_droites` | taux total selon la part du second groupe : deux segments, un point par série à sa vraie répartition, puis les points glissent à la même répartition | 3 | `groupes` (2), `series` [{`nom`, `effectifs`, `favorables`}] (2), `part_commune`, `axe` {min, max, pas} |
 
 Manim tourne dans son propre environnement (`LMEC_MANIM_PYTHON`, action `.github/actions/manim` sur GitHub
 Actions) ; sans LaTeX, les formules passent par le mathtext de matplotlib. Les images sont gardées dans

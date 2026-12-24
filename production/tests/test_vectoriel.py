@@ -34,6 +34,13 @@ EXEMPLES = {
 }
 
 
+BAOBAB = {"nom": "Baobab", "effectifs": [80, 20], "favorables": [40, 18]}
+SOLEIL = {"nom": "Soleil", "effectifs": [20, 80], "favorables": [8, 64]}
+EXEMPLES["mosaique"] = ({"groupes": ["a", "b"], "panneaux": [BAOBAB, SOLEIL]}, 3)
+EXEMPLES["simpson_droites"] = ({"groupes": ["a", "b"], "series": [BAOBAB, SOLEIL], "part_commune": 0.5,
+                                "axe": {"min": 30, "max": 100, "pas": 10}}, 3)
+
+
 def page(animation, donnees, **extra):
     return {"type": "vecto", "titre": {"fr": "ESSAI", "en": "TEST"}, "animation": animation, "donnees": donnees,
             "voix": VOIX4, **extra}
@@ -51,6 +58,9 @@ def test_chaque_animation_a_un_exemple_et_un_nombre_d_etapes(nom):
     ("histogramme", {"bornes": [0, 10, 25], "effectifs": [3, 4]}),
     ("axe_tronque", {"abscisses": ["a", "b"], "valeurs": [100, 160], "tronque": {"min": 140, "max": 150, "pas": 2}}),
     ("somme", {}),
+    ("mosaique", {"groupes": ["a", "b"], "panneaux": [{"nom": "x", "effectifs": [10, 20], "favorables": [11, 3]}]}),
+    ("simpson_droites", {"groupes": ["a", "b"], "series": [BAOBAB, SOLEIL], "part_commune": 1,
+                         "axe": {"min": 30, "max": 100, "pas": 10}}),
 ])
 def test_donnees_incoherentes_refusees(animation, donnees):
     with pytest.raises(PageInvalide):
