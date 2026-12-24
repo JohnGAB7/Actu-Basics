@@ -45,6 +45,11 @@ EXEMPLES = {
     "grands_nombres": ({"probabilite": 1, "cout": 10000, "n": 10000}, 4),
     "densite_survie": ({"moyenne": 2000, "seuil": 5000, "xmax": 12000,
                         "pareto": {"theta": 4000, "alpha": 3}, "seuil_queue": 20000}, 4),
+    "carre_complete": ({"p": 6, "k": 16}, 4),
+    "paraboles_discriminant": ({"a": 1, "b": -4, "c": [3, 4, 5], "x": {"min": -1, "max": 5, "pas": 1},
+                                "y": {"min": -2, "max": 6, "pas": 2}}, 3),
+    "parabole_signe": ({"a": 1, "b": -3, "c": -10, "sens": "<=", "x": {"min": -4, "max": 7, "pas": 1},
+                        "y": {"min": -15, "max": 15, "pas": 5}}, 4),
 }
 
 
@@ -77,6 +82,12 @@ def test_chaque_animation_a_un_exemple_et_un_nombre_d_etapes(nom):
     ("prix_rendement", {"nominal": 1000, "coupon": 5, "annees": 5, "rendements": [6, 4]}),
     ("axe_tronque", {"abscisses": ["a", "b"], "valeurs": [100, 160], "tronque": {"min": 140, "max": 150, "pas": 2}}),
     ("somme", {}),
+    ("carre_complete", {"p": 5, "k": 6}),
+    ("carre_complete", {"p": 6, "k": 10}),
+    ("paraboles_discriminant", {"a": 1, "b": -4, "c": [5, 4, 3], "x": {"min": -1, "max": 5, "pas": 1},
+                                "y": {"min": -2, "max": 6, "pas": 2}}),
+    ("parabole_signe", {"a": 1, "b": 0, "c": 4, "sens": ">=", "x": {"min": -3, "max": 3, "pas": 1},
+                        "y": {"min": 0, "max": 10, "pas": 2}}),
     ("arbre_bayes", {"classes": [{"nom": "J", "court": "J", "poids": 20, "taux": 15},
                                  {"nom": "A", "court": "A", "poids": 70, "taux": 5}], "evenement": "s"}),
     ("arbre_bayes", {"classes": [{"nom": "J", "court": "J", "poids": 100, "taux": 15}], "evenement": "s"}),

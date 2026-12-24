@@ -1,14 +1,16 @@
 # Playlist « Parcours mathématiques » (manga) : plan des vidéos
 
-**Statut : proposition, à valider par JG.** Version 1 du 24/12/2026 (fil « Construire le Parcours mathématiques »).
+**Statut : plan validé par JG le 24/12/2026 (23 vidéos), DEC-121.** Fil « Construire le Parcours mathématiques ».
+
+**Appellation (JG, 24/12/2026)** : « Les maths de l'actuaire : des bases aux examens professionnels » (EN : « Math for actuaries: from the basics to the professional exams »). Trois étapes : **Fondations**, **Outils de l'actuaire**, **Vers les examens** (EN : Foundations, The actuary's toolkit, Toward the exams). On ne dit plus « du niveau junior au niveau avancé ».
 
 English playlist: « Mathematics path ».
 
 ## Objectif
 
-DEC-114 : les mathématiques de l'actuaire, du niveau junior au niveau avancé. Point de départ : le baccalauréat. Arrivée : les mathématiques supposées connues ou utilisées aux examens de la Society of Actuaries, et les bases nécessaires pour lire un cours de probabilités avancées.
+DEC-114 : les mathématiques de l'actuaire, des bases aux examens professionnels. Point de départ : le baccalauréat. Arrivée : les mathématiques supposées connues ou utilisées aux examens de la Society of Actuaries, et les bases nécessaires pour lire un cours de probabilités avancées.
 
-**23 vidéos nouvelles**, en trois niveaux : 6 junior, 8 intermédiaires, 9 avancées. Chacune dure 15 à 25 minutes, sort en français et en anglais, avec ses Shorts, sa fiche-résumé et sa fiche de mise en ligne.
+**23 vidéos nouvelles**, en trois étapes : 6 de fondations, 8 sur les outils de l'actuaire, 9 vers les examens. Chacune dure 15 à 25 minutes, sort en français et en anglais, avec ses Shorts, sa fiche-résumé et sa fiche de mise en ligne.
 
 ## Ce qui existe déjà et n'est pas refait
 
@@ -20,7 +22,7 @@ Aucune vidéo n'est faite deux fois. La playlist réutilise trois vidéos du Par
 | Statistique 12, « Outils de calcul 2 » (livrée) | repère et droites, puissances et racines, suites géométriques, factorielle, exponentielle et logarithme | avant la vidéo 1 | M02 |
 | Statistique 31, « Outils de calcul 4 » (en cours) | développements de Taylor, intégration par parties, changement de variable, intégrales doubles et jacobien | entre les vidéos 7 et 8 | M04 |
 
-Les autres « Outils de calcul » du plan statistique, pas encore commencés, passeraient dans ce parcours, où ils ont la place d'être enseignés avec exemples et exercices. Le Parcours statistique y renverrait :
+Les autres « Outils de calcul » du plan statistique, pas encore commencés, passent dans ce parcours, où ils ont la place d'être enseignés avec exemples et exercices. Le Parcours statistique y renvoie :
 
 | Prévu au Parcours statistique | Devient ici |
 |---|---|
@@ -37,14 +39,14 @@ Les nombres de la colonne « Prérequis » sont ceux de ce parcours. La colonne 
 
 | N° | Titre (FR) | Title (EN) | Compétences | Prérequis | Main et animation | Module du site |
 |---:|---|---|---|---|---|---|
-| | **Niveau junior · Consolider le programme du baccalauréat** | | | | | |
+| | **Fondations · Consolider le programme du baccalauréat** | | | | | |
 | 1 | Équations, inéquations et second degré | Equations, inequalities and quadratics | factoriser et résoudre par produit nul ; résoudre une équation du second degré par le discriminant ; dresser un tableau de signes et résoudre une inéquation | Statistique 4, Statistique 12 | main : formule du second degré en complétant le carré ; animé : parabole et ses racines | M02 |
 | 2 | Fonctions : domaine, composée et fonction réciproque | Functions: domain, composition and inverse functions | trouver un domaine et une image ; composer deux fonctions ; vérifier qu'une fonction est bijective et calculer sa réciproque | 1, Statistique 12 | main : réciproque de 1 − exp(−x/θ) ; animé : reflet par rapport à y = x | M02 |
 | 3 | Suites et raisonnement par récurrence | Sequences and proof by induction | écrire une suite explicite ou récurrente ; démontrer une propriété par récurrence ; résoudre une récurrence u(n+1) = a u(n) + b | 1, Statistique 12 | main : sommes des entiers et des carrés ; animé : suite en escalier vers son point fixe | M02 |
 | 4 | Limites et continuité | Limits and continuity | calculer une limite, lever une forme indéterminée ; comparer les croissances ; prouver qu'une équation a une solution par le théorème des valeurs intermédiaires | 2, 3 | main : limite de (exp(x) − 1)/x ; animé : zoom sur la courbe près du point | M03 |
 | 5 | Dérivée : définition, tangente et règles de calcul | Derivatives: definition, tangent line and rules | calculer une dérivée par la définition ; équation d'une tangente ; dériver somme, produit, quotient et composée | 4 | main : dérivées de x², du produit et de la composée ; animé : corde qui devient tangente | M03 |
 | 6 | Étudier une fonction : variations, extremums et convexité | Studying a function: monotonicity, extrema and convexity | dresser un tableau de variations ; trouver un maximum ou un minimum ; lire la convexité avec la dérivée seconde | 1, 5 | main : maximum de x(1 − x) et de x exp(−x) ; animé : tangente qui roule sur la courbe | M03 |
-| | **Niveau intermédiaire · Analyse et algèbre linéaire** | | | | | |
+| | **Outils de l'actuaire · Analyse et algèbre linéaire** | | | | | |
 | 7 | Intégrale, primitive et théorème fondamental de l'analyse | Integrals, antiderivatives and the fundamental theorem of calculus | relier intégrale et aire ; calculer une primitive ; calculer une intégrale et une valeur moyenne | 5, 6 | main : théorème fondamental ; animé : rectangles qui s'affinent sous la courbe | M03 |
 | 8 | Intégrales impropres et fonction gamma | Improper integrals and the gamma function | décider si une intégrale sur un intervalle infini converge ; reconnaître les intégrales des lois exponentielle et de Pareto ; utiliser Γ(n + 1) = n! | 4, 7, Statistique 31 | main : Γ(x + 1) = x Γ(x) par parties ; animé : aire finie sous une courbe infinie | M04 |
 | 9 | Séries numériques et séries entières | Infinite series and power series | étudier la convergence (série géométrique, comparaison, critère du rapport) ; trouver un rayon de convergence ; sommer en dérivant terme à terme | 3, 4, 5, Statistique 31 | main : somme des n qⁿ ; animé : sommes partielles qui se stabilisent | M04 |
@@ -53,7 +55,7 @@ Les nombres de la colonne « Prérequis » sont ceux de ce parcours. La colonne 
 | 12 | Systèmes linéaires, déterminant, rang et matrice inverse | Linear systems, determinants, rank and matrix inverses | résoudre un système par le pivot de Gauss ; calculer un déterminant et une inverse ; dire si un système a zéro, une ou une infinité de solutions | 1, 11 | main : pivot de Gauss ligne par ligne ; animé : aire multipliée par le déterminant | M05 |
 | 13 | Valeurs propres, diagonalisation et puissances d'une matrice | Eigenvalues, diagonalization and matrix powers | trouver valeurs et vecteurs propres ; diagonaliser ; calculer A puissance n et l'état limite d'un bonus-malus | 1, 12 | main : polynôme caractéristique d'une matrice 2 × 2 ; animé : directions qui ne tournent pas | M05 |
 | 14 | Projections, moindres carrés, matrices définies positives et décomposition en valeurs singulières | Projections, least squares, positive definite matrices and the singular value decomposition | projeter un vecteur ; établir les équations normales ; reconnaître une matrice définie positive ; lire une décomposition en valeurs singulières | 12, 13 | main : équations normales par l'orthogonalité ; animé : projection sur un plan | M05 |
-| | **Niveau avancé · Les outils des examens avancés et du calcul des risques** | | | | | |
+| | **Vers les examens · Les outils des examens avancés et du calcul des risques** | | | | | |
 | 15 | Optimisation : convexité et multiplicateurs de Lagrange | Optimization: convexity and Lagrange multipliers | reconnaître un problème convexe ; optimiser sous contrainte ; interpréter le multiplicateur | 10, 14 | main : condition de Lagrange ; animé : ligne de niveau qui touche la contrainte | M06 |
 | 16 | Calcul numérique : virgule flottante, Newton-Raphson, trapèzes et Simpson | Numerical methods: floating point, Newton-Raphson, trapezoids and Simpson | estimer une erreur d'arrondi ; résoudre une équation par dichotomie et Newton-Raphson ; approcher une intégrale | 5, 7, Statistique 31 | main : formule de Newton par la tangente ; animé : tangentes successives vers la racine | M06 |
 | 17 | Équations différentielles du premier ordre et méthode d'Euler | First-order differential equations and Euler's method | résoudre une équation séparable ou linéaire ; relier taux instantané et survie ; approcher une solution pas à pas | 7, 16 | main : survie à partir du taux instantané de mortalité ; animé : champ de pentes et pas d'Euler | nouveau |
@@ -75,7 +77,7 @@ Programmes officiels consultés le 24/12/2026 :
 
 Les vidéos 19 à 22 (démonstrations, convergence, mesure, Lebesgue) ne sont demandées par aucun de ces quatre programmes. Elles préparent aux cours de master et aux métiers quantitatifs.
 
-## Ordre de production proposé
+## Ordre de production
 
 La numérotation est l'ordre d'apprentissage. Pour la production, les vidéos **5 « Dérivée »** et **7 « Intégrale »** sont prioritaires avec la vidéo 1 : la vidéo 9 du Parcours probabilités (« Variables continues, densité et loi exponentielle ») les cite comme prérequis (« Outils de calcul 3 »), et elles n'existent pas encore. Viennent ensuite 2, 3, 4 et 6, puis l'ordre du tableau.
 
@@ -83,8 +85,7 @@ La numérotation est l'ordre d'apprentissage. Pour la production, les vidéos **
 
 Les mêmes que les autres parcours : une vidéo = deux ou trois compétences évaluables, titres qui nomment les compétences, progression stricte (chaque prérequis précède la vidéo, contrôlé par un script), exemples et exercices neufs, format étudiant (`00_STRATEGY/FORMAT_ETUDIANT.md`), démonstrations écrites au tableau (DEC-119), images de la banque puis Pixabay puis ChatGPT via JG, voix Qwen3 (FR) et Chatterbox (EN). Chaque vidéo livrée est rangée dans un seul dossier, avec ses Shorts dans `shorts/`, et annonce sur l'issue #88 où ils se trouvent. Chaque vidéo reprend ce que la précédente a appris.
 
-## Suite à donner après la validation de JG
+## Suite à donner
 
-- Consigner la décision dans `DECISION_LOG.md` et faire renvoyer le plan du Parcours statistique (25, 50, 66, 67) vers ce parcours.
 - Site : faire correspondre les modules M02 à M07 aux vidéos ci-dessus et créer un module pour les équations différentielles (vidéos 17 et 18), avec la session qui tient le site.
 - Dates : au calendrier global (`contenus/calendrier-publication.md`), par le fil Diffusion.
