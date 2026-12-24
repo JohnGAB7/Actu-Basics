@@ -152,9 +152,10 @@ pages:
     sous_titre: {fr: "le biais de non-réponse", en: "nonresponse bias"}
     enonce: {fr: "R : ceux qui répondent. M : ceux qui manquent, en proportion t.", en: "R: those who respond. M: those who are missing, in proportion t."}
     lignes:
-      - {tex: '\mu=(1-t)\,\mu_R+t\,\mu_M'}
-      - {tex: '\mu_R-\mu=\mu_R-(1-t)\,\mu_R-t\,\mu_M'}
-      - {tex: {fr: '\text{biais}=t\,(\mu_R-\mu_M)', en: '\text{bias}=t\,(\mu_R-\mu_M)'}, encadre: true}
+      - {tex: '\mu=(1-t)\times\mu_R+t\times\mu_M'}
+      - {tex: '\mu_R-\mu=\mu_R-(1-t)\times\mu_R-t\times\mu_M'}
+      - {tex: '\mu_R-\mu=t\times\mu_R-t\times\mu_M'}
+      - {tex: {fr: '\text{biais}=t\times(\mu_R-\mu_M)', en: '\text{bias}=t\times(\mu_R-\mu_M)'}, encadre: true}
       - {tex: {fr: '0{,}4\times(40-65)=-10\ \text{points}', en: '0.4\times(40-65)=-10\ \text{points}'}}
     croquis:
       - {forme: segment, de: [10, 10], vers: [10, 90], a: [1, 0.2]}
@@ -164,17 +165,19 @@ pages:
       - {forme: formule, tex: '\mu_M', position: [48, 65], couleur: orange, a: [1, 0.65]}
       - {forme: segment, de: [2, 50], vers: [66, 50], couleur: jaune, pointille: true, a: [2, 0.2]}
       - {forme: formule, tex: '\mu', position: [80, 50], couleur: jaune, a: [2, 0.3]}
-      - {forme: fleche, de: [92, 50], vers: [92, 40], a: [3, 0.4]}
+      - {forme: fleche, de: [92, 50], vers: [92, 40], a: [4, 0.4]}
     voix:
       fr: ["Combien se trompe-t-on ? Démontrons-le. On coupe la population en deux. Ceux qui répondraient, R, et ceux qui manqueraient, M, en proportion t.",
-           "La vraie moyenne mu mélange les deux groupes. Un moins t fois la moyenne de ceux qui répondent, plus t fois la moyenne de ceux qui manquent.",
-           "Le sondage mesure seulement mu R. On calcule l'erreur, mu R moins mu, et on remplace mu par le mélange.",
-           "Mu R moins un moins t fois mu R, il reste t fois mu R. On met t en facteur. Le biais est la part des absents, multipliée par l'écart entre les deux groupes.",
+           "La vraie moyenne mu est la moyenne pondérée des deux groupes, vue dans la vidéo sept. Un moins t fois la moyenne de ceux qui répondent, plus t fois la moyenne de ceux qui manquent.",
+           "Le sondage mesure seulement mu R. On calcule l'erreur, mu R moins mu, et on remplace mu par la ligne du dessus. Le signe moins change les deux termes.",
+           "On regroupe les mu R. Un moins la parenthèse un moins t, cela fait t. Il reste donc t fois mu R, moins t fois mu M.",
+           "On met t en facteur. Le biais est la part des absents, multipliée par l'écart entre les deux groupes.",
            "Ici, soixante-cinq pour cent des absents auraient dit oui. Zéro virgule quatre fois quarante moins soixante-cinq, cela fait moins dix points. C'est bien l'écart entre quarante et cinquante."]
       en: ["How large is the error? Let us prove it. We split the population in two. Those who would respond, R, and those who would be missing, M, in proportion t.",
-           "The true mean mu mixes the two groups. One minus t times the mean of those who respond, plus t times the mean of those who are missing.",
-           "The poll only measures mu R. We compute the error, mu R minus mu, and we replace mu by the mixture.",
-           "Mu R minus one minus t times mu R leaves t times mu R. We factor out t. The bias is the share of missing people, multiplied by the gap between the two groups.",
+           "The true mean mu is the weighted mean of the two groups, seen in video seven. One minus t times the mean of those who respond, plus t times the mean of those who are missing.",
+           "The poll only measures mu R. We compute the error, mu R minus mu, and we replace mu by the line above. The minus sign applies to both terms.",
+           "We gather the mu R terms. One minus the bracket one minus t makes t. So t times mu R remains, minus t times mu M.",
+           "We factor out t. The bias is the share of missing people, multiplied by the gap between the two groups.",
            "Here, sixty-five percent of the missing people would have said yes. Zero point four times forty minus sixty-five makes minus ten points. This is exactly the gap between forty and fifty."]
 
   - type: definition
@@ -242,18 +245,21 @@ pages:
     enonce: {fr: "On veut que chaque groupe h pèse exactement N(h).", en: "We want each group h to weigh exactly N(h)."}
     lignes:
       - {tex: 'r_h\times w_h=r_h\times\dfrac{N_h}{r_h}=N_h'}
-      - {tex: '\hat{\mu}=\dfrac{r_1 w_1\,\bar{y}_1+r_2 w_2\,\bar{y}_2}{N}'}
-      - {tex: '\hat{\mu}=\dfrac{N_1}{N}\,\bar{y}_1+\dfrac{N_2}{N}\,\bar{y}_2', encadre: true}
+      - {tex: '\bar{y}_h=\dfrac{S_h}{r_h}\quad\Rightarrow\quad S_h=r_h\times\bar{y}_h'}
+      - {tex: '\hat{\mu}=\dfrac{w_1\times S_1+w_2\times S_2}{N}=\dfrac{w_1\times r_1\times\bar{y}_1+w_2\times r_2\times\bar{y}_2}{N}'}
+      - {tex: '\hat{\mu}=\dfrac{N_1}{N}\times\bar{y}_1+\dfrac{N_2}{N}\times\bar{y}_2', encadre: true}
       - {tex: {fr: '0{,}5\times 80+0{,}5\times 20=50', en: '0.5\times 80+0.5\times 20=50'}}
     voix:
       fr: ["Pourquoi cela marche-t-il ? Au tableau. On veut que chaque groupe pèse son vrai effectif, N h.",
            "Dans le groupe h, il y a r h répondants, et chacun pèse N h sur r h. Les r h se simplifient, et le groupe pèse bien N h.",
-           "L'estimation est la somme des réponses pondérées, divisée par N. Dans un groupe, la somme des réponses est le nombre de répondants fois leur moyenne, y barre. On multiplie par le poids, et on additionne les deux groupes.",
+           "Appelons S h la somme des réponses du groupe. La moyenne, y barre, est cette somme divisée par le nombre de répondants. Donc la somme est le nombre de répondants, multiplié par leur moyenne.",
+           "L'estimation est la somme des réponses pondérées, divisée par la somme des poids, qui vaut N. Dans un groupe, tout le monde a le même poids. On multiplie donc chaque somme par son poids, et on remplace S h.",
            "Or on vient de voir que les répondants fois leur poids donnent l'effectif du groupe. L'estimation est donc la moyenne des groupes, avec leurs vraies parts dans la population.",
            "Pour Marvette, un demi fois quatre-vingts plus un demi fois vingt égale cinquante. Mais attention, y barre est la moyenne des répondants du groupe. Si, dans un même groupe, les absents pensent autrement, une part du biais reste."]
       en: ["Why does it work? Let us go to the board. We want each group to weigh its true size, N h.",
            "In group h, there are r h respondents, and each one weighs N h over r h. The r h cancel out, and the group does weigh N h.",
-           "The estimate is the sum of the weighted answers, divided by N. Within a group, the sum of the answers is the number of respondents times their mean, y bar. We multiply by the weight, and we add up the two groups.",
+           "Let S h be the sum of the answers in the group. The mean, y bar, is this sum divided by the number of respondents. So the sum is the number of respondents, multiplied by their mean.",
+           "The estimate is the sum of the weighted answers, divided by the sum of the weights, which is N. Within a group, everyone has the same weight. So we multiply each sum by its weight, and we replace S h.",
            "But we have just seen that the respondents times their weight give the size of the group. So the estimate is the mean of the groups, with their true shares in the population.",
            "For Marvette, one half times eighty plus one half times twenty equals fifty. But be careful, y bar is the mean of the respondents of the group. If, within the same group, the missing people think differently, part of the bias remains."]
 
@@ -365,7 +371,7 @@ pages:
     hypotheses:
       fr: "Marge : la répartition connue d'une seule variable dans la population.\nCaler : modifier le moins possible les poids de départ d, pour que l'échantillon pondéré retrouve chaque total connu T."
       en: "Margin: the known breakdown of a single variable in the population.\nCalibrating: changing the starting weights d as little as possible, so that the weighted sample recovers each known total T."
-    formule: {fr: '\sum_i w_i\,x_i=T_x\qquad w_i\ \text{proche de}\ d_i', en: '\sum_i w_i\,x_i=T_x\qquad w_i\ \text{close to}\ d_i'}
+    formule: {fr: '\sum_i w_i\times x_i=T_x\qquad w_i\ \text{proche de}\ d_i', en: '\sum_i w_i\times x_i=T_x\qquad w_i\ \text{close to}\ d_i'}
     lecture: {fr: "Méthode par passages successifs : raking, en anglais", en: "Going back and forth between the margins: raking"}
     voix:
       fr: ["Définition. Une marge est la répartition connue d'une seule variable. Caler un échantillon, c'est modifier le moins possible les poids de départ, pour que l'échantillon pondéré retrouve chaque total connu de la population.",
@@ -467,21 +473,24 @@ pages:
     sous_titre: {fr: "pourquoi caler réduit l'erreur", en: "why calibration reduces the error"}
     enonce: {fr: "Chaque réponse y suit une droite, plus un reste e.", en: "Each answer y follows a line, plus a residual e."}
     lignes:
-      - {tex: 'y_i=a+b\,x_i+e_i'}
-      - {tex: '\sum w_i\,y_i=a\sum w_i+b\sum w_i\,x_i+\sum w_i\,e_i'}
-      - {tex: '\sum w_i\,y_i=a\,N+b\,T_x+\sum w_i\,e_i', encadre: true}
+      - {tex: 'y_i=a+b\times x_i+e_i'}
+      - {tex: 'w_i\times y_i=a\times w_i+b\times w_i\times x_i+w_i\times e_i'}
+      - {tex: '\sum w_i\times y_i=a\times\sum w_i+b\times\sum w_i\times x_i+\sum w_i\times e_i'}
+      - {tex: '\sum w_i\times y_i=a\times N+b\times T_x+\sum w_i\times e_i', encadre: true}
       - {texte: {fr: "Les deux premiers termes sont exacts : seul e peut tromper.", en: "The first two terms are exact: only e can mislead us."}, taille: 40}
     voix:
-      fr: ["Pourquoi le calage aide-t-il autant ? Supposons que chaque réponse y dépende d'une variable x connue, comme sur une droite de régression.",
+      fr: ["Pourquoi le calage aide-t-il autant ? Supposons que chaque réponse y dépende d'une variable x connue, comme sur la droite des moindres carrés de la vidéo quatorze.",
            "On écrit y i égale a plus b x i, plus un reste e i.",
-           "On multiplie par les poids, et on additionne. La somme se coupe en trois morceaux.",
+           "On multiplie toute la ligne par le poids w i. Chacun des trois termes est multiplié.",
+           "On additionne sur toutes les personnes. Les nombres a et b sont les mêmes pour tout le monde, donc ils sortent de la somme.",
            "Or l'échantillon est calé. La somme des poids est exactement N, et la somme des w i x i est exactement le vrai total, T x.",
-           "Les deux premiers morceaux sont donc parfaits, sans aucune erreur. L'erreur vient seulement des restes. Plus les variables de calage expliquent la réponse, plus les restes sont petits. Dans l'exemple d'Andrea, l'âge et le lieu expliquent tout, et quarante-sept pour cent est la valeur exacte."]
-      en: ["Why does calibration help so much? Suppose that each answer y depends on a known variable x, as on a regression line.",
+           "Les deux premiers termes sont donc parfaits, sans aucune erreur. L'erreur vient seulement des restes. Plus les variables de calage expliquent la réponse, plus les restes sont petits. Dans l'exemple d'Andrea, l'âge et le lieu expliquent tout, et quarante-sept pour cent est la valeur exacte."]
+      en: ["Why does calibration help so much? Suppose that each answer y depends on a known variable x, as on the least squares line of video fourteen.",
            "We write y i equals a plus b x i, plus a residual e i.",
-           "We multiply by the weights, and we add everything up. The sum splits into three pieces.",
+           "We multiply the whole line by the weight w i. Each of the three terms gets multiplied.",
+           "We add up over all the people. The numbers a and b are the same for everyone, so they come out of the sum.",
            "Now the sample is calibrated. The sum of the weights is exactly N, and the sum of w i x i is exactly the true total, T x.",
-           "So the first two pieces are perfect, with no error at all. The error only comes from the residuals. The better the calibration variables explain the answer, the smaller the residuals. In Andrea's example, age and place explain everything, and forty-seven percent is the exact value."]
+           "So the first two terms are perfect, with no error at all. The error only comes from the residuals. The better the calibration variables explain the answer, the smaller the residuals. In Andrea's example, age and place explain everything, and forty-seven percent is the exact value."]
 
   - type: erreur
     titre: {fr: "ERREUR FRÉQUENTE", en: "COMMON MISTAKE"}
@@ -579,21 +588,21 @@ pages:
     sous_titre: {fr: "les poids inégaux, formule de Kish", en: "unequal weights, Kish's formula"}
     enonce: {fr: "Réponses indépendantes, de même variance ; poids fixés.", en: "Independent answers, same variance; fixed weights."}
     lignes:
-      - {tex: 'V_{w}=\dfrac{\sum w_i^2\,\sigma^2}{(\sum w_i)^2}\qquad V_{\mathrm{simple}}=\dfrac{\sigma^2}{n}'}
-      - {tex: '\mathrm{deff}=\dfrac{V_w}{V_{\mathrm{simple}}}=\dfrac{n\sum w_i^2}{(\sum w_i)^2}'}
-      - {tex: '\mathrm{deff}=\dfrac{(\sum w_i^2)/n}{\bar{w}^2}=\dfrac{\bar{w}^2+\sigma_w^2}{\bar{w}^2}'}
+      - {tex: 'V_{w}=\mathrm{Var}\left(\dfrac{\sum w_i\times y_i}{\sum w_i}\right)=\dfrac{\sum w_i^2\times\sigma^2}{(\sum w_i)^2}'}
+      - {tex: '\mathrm{deff}=V_w\div\dfrac{\sigma^2}{n}=\dfrac{n\times\sum w_i^2}{(\sum w_i)^2}'}
+      - {tex: '\mathrm{deff}=\dfrac{(\sum w_i^2)/n}{(\sum w_i)^2/n^2}=\dfrac{\bar{w}^2+\sigma_w^2}{\bar{w}^2}'}
       - {tex: '\mathrm{deff}=1+(\sigma_w/\bar{w})^2=1+CV^2', encadre: true}
     voix:
       fr: ["Première cause de perte, les poids inégaux. Démontrons la formule de Leslie Kish. Les réponses sont indépendantes, avec la même variance sigma carré, et les poids sont fixés.",
-           "On cherche la variance de la moyenne pondérée. Une constante sort au carré, et les variances s'ajoutent. On obtient la somme des w carrés fois sigma carré, sur le carré de la somme des poids.",
-           "On divise par sigma carré sur n, la variance du tirage simple. Sigma carré disparaît. Il reste n fois la somme des carrés, sur le carré de la somme.",
-           "On divise en haut et en bas par n carré. En haut, la moyenne des carrés est le carré de la moyenne plus la variance des poids. En bas, il reste le carré de la moyenne.",
-           "L'effet de plan est donc un plus le carré du coefficient de variation des poids, c'est-à-dire leur écart-type divisé par leur moyenne. Des poids tous égaux donnent un, et aucune perte."]
+           "On cherche la variance de la moyenne pondérée. Comme dans la vidéo trente-trois, une constante sort au carré, et les variances de réponses indépendantes s'ajoutent. On obtient la somme des w carrés fois sigma carré, sur le carré de la somme des poids.",
+           "On divise par sigma carré sur n, la variance d'une moyenne simple, démontrée aussi dans la vidéo trente-trois. Diviser par sigma carré sur n, c'est multiplier par n sur sigma carré. Sigma carré disparaît. Il reste n fois la somme des carrés, sur le carré de la somme.",
+           "On divise en haut et en bas par n carré. En haut, on lit la moyenne des carrés. D'après la vidéo neuf, la variance est la moyenne des carrés moins le carré de la moyenne. Donc la moyenne des carrés est le carré de la moyenne plus la variance des poids. En bas, la somme divisée par n est la moyenne, et il reste son carré.",
+           "On sépare la fraction en deux. L'effet de plan est donc un plus le carré du coefficient de variation des poids, c'est-à-dire leur écart-type divisé par leur moyenne. Des poids tous égaux donnent un, et aucune perte."]
       en: ["The first cause of loss is unequal weights. Let us prove Leslie Kish's formula. The answers are independent, with the same variance sigma squared, and the weights are fixed.",
-           "We want the variance of the weighted mean. A constant comes out squared, and the variances add up. We get the sum of the squared weights times sigma squared, over the square of the sum of the weights.",
-           "We divide by sigma squared over n, the variance under simple random sampling. Sigma squared vanishes. We are left with n times the sum of the squares, over the square of the sum.",
-           "We divide the top and the bottom by n squared. On top, the mean of the squares is the square of the mean plus the variance of the weights. At the bottom, the square of the mean remains.",
-           "So the design effect is one plus the square of the coefficient of variation of the weights, which means their standard deviation divided by their mean. Equal weights give one, and no loss."]
+           "We want the variance of the weighted mean. As in video thirty-three, a constant comes out squared, and the variances of independent answers add up. We get the sum of the squared weights times sigma squared, over the square of the sum of the weights.",
+           "We divide by sigma squared over n, the variance of a simple mean, also proved in video thirty-three. Dividing by sigma squared over n means multiplying by n over sigma squared. Sigma squared vanishes. We are left with n times the sum of the squares, over the square of the sum.",
+           "We divide the top and the bottom by n squared. On top, we read the mean of the squares. From video nine, the variance is the mean of the squares minus the square of the mean. So the mean of the squares is the square of the mean plus the variance of the weights. At the bottom, the sum divided by n is the mean, and its square remains.",
+           "We split the fraction in two. So the design effect is one plus the square of the coefficient of variation of the weights, which means their standard deviation divided by their mean. Equal weights give one, and no loss."]
 
   - type: calcul
     ecriture: main
@@ -619,9 +628,10 @@ pages:
     sous_titre: {fr: "l'effet de grappe", en: "the cluster effect"}
     enonce: {fr: "m personnes d'un même village ; deux réponses ont pour corrélation rho.", en: "m people from the same village; two answers have correlation rho."}
     lignes:
-      - {tex: '\mathrm{Var}(y_1+\cdots+y_m)=m\,\sigma^2+m(m-1)\,\rho\,\sigma^2'}
-      - {tex: '\mathrm{Var}(\bar{y})=\dfrac{\sigma^2}{m}\,\left[1+(m-1)\,\rho\right]'}
-      - {tex: '\mathrm{deff}=1+(m-1)\,\rho', encadre: true}
+      - {tex: '\mathrm{Cov}(y_i,y_j)=\rho\times\sigma\times\sigma=\rho\times\sigma^2'}
+      - {tex: '\mathrm{Var}(y_1+\cdots+y_m)=m\times\sigma^2+m\times(m-1)\times\rho\times\sigma^2'}
+      - {tex: '\mathrm{Var}(\bar{y})=\dfrac{\mathrm{Var}(y_1+\cdots+y_m)}{m^2}=\dfrac{\sigma^2}{m}\times\left[1+(m-1)\times\rho\right]'}
+      - {tex: '\mathrm{deff}=1+(m-1)\times\rho', encadre: true}
     largeur_croquis: 400
     croquis:
       - {forme: cercle, centre: [50, 52], rayon: 44, a: [0, 0.3]}
@@ -635,13 +645,15 @@ pages:
       - {forme: formule, tex: '\rho', position: [50, 76], couleur: bleu, a: [1, 0.55]}
     voix:
       fr: ["Deuxième cause de perte, les grappes. On interroge m personnes dans un même village. Elles se ressemblent, et leurs réponses ont entre elles une corrélation rho.",
-           "La variance de la somme contient m variances, plus toutes les covariances. Il y a m fois m moins un couples ordonnés, et chaque covariance vaut rho sigma carré.",
-           "On divise par m carré pour passer à la moyenne, et on met sigma carré sur m en facteur. Entre crochets, il reste un plus m moins un fois rho.",
-           "Avec des réponses indépendantes, on aurait seulement sigma carré sur m. L'effet de plan est donc un plus m moins un, fois rho. La formule reste la même avec plusieurs villages de même taille, tirés indépendamment."]
+           "Par définition, la corrélation est la covariance divisée par les deux écarts-types. Ici, les deux écarts-types valent sigma. La covariance de deux réponses est donc rho fois sigma carré.",
+           "La variance d'une somme est démontrée dans la vidéo onze du parcours probabilités. On ajoute les m variances, puis la covariance de chaque couple. Chaque personne forme un couple avec les m moins un autres, donc il y a m fois m moins un couples ordonnés.",
+           "La moyenne est la somme divisée par m, donc sa variance est divisée par m carré. On met sigma carré sur m en facteur. Entre crochets, il reste un plus m moins un fois rho.",
+           "Avec des réponses indépendantes, on aurait seulement sigma carré sur m. L'effet de plan est donc un plus m moins un, fois rho. Avec plusieurs villages de même taille, tirés indépendamment, les deux variances sont divisées par le nombre de villages. Leur rapport ne change pas."]
       en: ["The second cause of loss is clusters. We interview m people in the same village. They are similar, and their answers have a correlation rho with each other.",
-           "The variance of the sum contains m variances, plus all the covariances. There are m times m minus one ordered pairs, and each covariance equals rho sigma squared.",
-           "We divide by m squared to get the mean, and we factor out sigma squared over m. Between the brackets, one plus m minus one times rho remains.",
-           "With independent answers, we would only have sigma squared over m. So the design effect is one plus m minus one, times rho. The formula stays the same with several villages of equal size, drawn independently."]
+           "By definition, the correlation is the covariance divided by the two standard deviations. Here, both standard deviations equal sigma. So the covariance of two answers is rho times sigma squared.",
+           "The variance of a sum is proved in video eleven of the Probability path. We add the m variances, then the covariance of each pair. Each person forms a pair with the m minus one others, so there are m times m minus one ordered pairs.",
+           "The mean is the sum divided by m, so its variance is divided by m squared. We factor out sigma squared over m. Between the brackets, one plus m minus one times rho remains.",
+           "With independent answers, we would only have sigma squared over m. So the design effect is one plus m minus one, times rho. With several villages of equal size, drawn independently, both variances are divided by the number of villages. Their ratio does not change."]
 
   - type: vecto
     titre: {fr: "EXEMPLE 3.2", en: "EXAMPLE 3.2"}
@@ -672,9 +684,9 @@ pages:
     lecture: {fr: "Résultat sans la grappe j, moins résultat complet", en: "Result without cluster j, minus full result"}
     voix:
       fr: ["En pratique, une enquête mélange strates, grappes et poids calés, et aucune formule simple ne suffit. On utilise alors des poids de réplication. On refait l'estimation avec plusieurs jeux de poids, et on regarde comment le résultat bouge. Le jackknife retire une grappe à la fois. Le bootstrap tire de nouvelles grappes au hasard, avec remise.",
-           "Pour le jackknife, thêta chapeau j est le résultat sans la grappe j. On additionne les carrés des écarts au résultat complet, puis on multiplie par k moins un sur k. De grandes enquêtes publiques fournissent ces poids avec leurs données. La grande enquête annuelle du bureau du recensement américain en donne quatre-vingts jeux, avec sa propre formule."]
+           "Pour le jackknife, thêta chapeau j est le résultat sans la grappe j. On additionne les carrés des écarts au résultat complet, puis on multiplie par k moins un sur k. Cette formule est admise ici. Pour une simple moyenne, elle redonne exactement la variance des grappes divisée par k. De grandes enquêtes publiques fournissent ces poids avec leurs données. La grande enquête annuelle du bureau du recensement américain en donne quatre-vingts jeux, avec sa propre formule."]
       en: ["In practice, a survey mixes strata, clusters and calibrated weights, and no simple formula is enough. So we use replicate weights. We compute the estimate again with several sets of weights, and we watch how the result moves. The jackknife leaves out one cluster at a time. The bootstrap draws new clusters at random, with replacement.",
-           "For the jackknife, theta hat j is the result without cluster j. We add up the squared gaps to the full result, then we multiply by k minus one over k. Large public surveys provide these weights with their data. The yearly American Community Survey gives eighty sets of them, with its own formula."]
+           "For the jackknife, theta hat j is the result without cluster j. We add up the squared gaps to the full result, then we multiply by k minus one over k. We accept this formula here. For a simple mean, it gives exactly the variance of the clusters divided by k. Large public surveys provide these weights with their data. The yearly American Community Survey gives eighty sets of them, with its own formula."]
 
   - type: vecto
     titre: {fr: "EXEMPLE 3.3", en: "EXAMPLE 3.3"}
@@ -702,10 +714,10 @@ pages:
       - {largeur: 1290, tex: {fr: '\mathrm{deff}=\dfrac{10{,}5}{6{,}25}=1{,}68', en: '\mathrm{deff}=\dfrac{10.5}{6.25}=1.68'}, a: [1, 0.1]}
     resultat: {tex: {fr: 'n_{\text{eff}}=\dfrac{400}{1{,}68}\approx 238', en: 'n_{\text{eff}}=\dfrac{400}{1.68}\approx 238'}, a: [2, 0.05], largeur: 520}
     voix:
-      fr: ["Comparons avec la formule du tirage simple, pour quatre cents réponses et cinquante pour cent de oui. La racine de cinquante fois cinquante sur quatre cents vaut deux virgule cinq points.",
+      fr: ["Comparons avec la formule du tirage simple, démontrée dans la vidéo trente-trois, pour quatre cents réponses et cinquante pour cent de oui. La racine de cinquante fois cinquante sur quatre cents vaut deux virgule cinq points.",
            "Cette formule oublie que les voisins se ressemblent. L'effet de plan est le rapport des variances, dix virgule cinq sur six virgule vingt-cinq, soit un virgule soixante-huit.",
            "La taille efficace est quatre cents divisé par un virgule soixante-huit, environ deux cent trente-huit. Quatre villages suffisent pour apprendre le calcul. Une vraie enquête en utilise bien plus, car une variance estimée avec quatre grappes est elle-même très incertaine."]
-      en: ["Let us compare with the formula for simple random sampling, for four hundred answers and fifty percent yes. The square root of fifty times fifty over four hundred equals two point five points.",
+      en: ["Let us compare with the formula for simple random sampling, proved in video thirty-three, for four hundred answers and fifty percent yes. The square root of fifty times fifty over four hundred equals two point five points.",
            "This formula forgets that neighbours are similar. The design effect is the ratio of the variances, ten point five over six point two five, which is one point six eight.",
            "The effective size is four hundred divided by one point six eight, about two hundred and thirty-eight. Four villages are enough to learn the computation. A real survey uses many more, because a variance estimated from four clusters is itself very uncertain."]
 
@@ -801,11 +813,11 @@ pages:
       fr: ["Trois, le résultat redressé. Quarante pour cent de soixante-dix plus soixante pour cent de trente, vingt-huit plus dix-huit, donc quarante-six pour cent. Le résultat brut était trente-huit.",
            "Quatre, l'effet de plan. Cinq cents fois six cent vingt-cinq, sur cinq cents au carré, égale un virgule vingt-cinq. La taille efficace est quatre cents.",
            "Cinq, l'erreur standard, avec la taille efficace. La racine de quarante-six fois cinquante-quatre sur quatre cents vaut environ deux virgule quarante-neuf points.",
-           "La marge d'erreur est un virgule quatre-vingt-seize fois l'erreur standard, soit environ quatre virgule neuf points. Avec cinq cents réponses, on aurait annoncé quatre virgule quatre. Et cette marge couvre seulement le hasard du tirage, jamais le biais qui reste."]
+           "Comme dans la vidéo trente-trois, la marge d'erreur est un virgule quatre-vingt-seize fois l'erreur standard, soit environ quatre virgule neuf points. Avec cinq cents réponses, on aurait annoncé quatre virgule quatre. Et cette marge couvre seulement le hasard du tirage, jamais le biais qui reste."]
       en: ["Three, the weighted result. Forty percent of seventy plus sixty percent of thirty, twenty-eight plus eighteen, so forty-six percent. The raw result was thirty-eight.",
            "Four, the design effect. Five hundred times six hundred and twenty-five, over five hundred squared, equals one point two five. The effective size is four hundred.",
            "Five, the standard error, with the effective size. The square root of forty-six times fifty-four over four hundred is about two point four nine points.",
-           "The margin of error is one point nine six times the standard error, about four point nine points. With five hundred answers, we would have announced four point four. And this margin only covers the chance of the draw, never the bias that remains."]
+           "As in video thirty-three, the margin of error is one point nine six times the standard error, about four point nine points. With five hundred answers, we would have announced four point four. And this margin only covers the chance of the draw, never the bias that remains."]
 
   # ------------------------------------------------------------------ résumé et clôture
   - type: scene

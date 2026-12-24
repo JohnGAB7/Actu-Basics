@@ -218,6 +218,7 @@ mieux qu'une image fixe (DEC-062), jamais pour décorer.
 | `taille_efficace` | n / (1 + (m − 1) ρ) selon la taille m des grappes, lecture d'un point, réponses « perdues » grisées | 4 | `n`, `taille_grappe`, `rho`, `axe_m` {max, pas} |
 | `jackknife` | une grappe retirée à la fois : moyenne des autres, écart, carré, puis variance et erreur standard | 4 | `valeurs` (3 à 6 grappes de même taille), `noms`, `axe` (dès 0) |
 | `grands_nombres` | `probabilite` (en %), `cout`, `n` (100, 1 000, 10 000 ou 100 000), `graine` (défaut 7) | 4 : axes (abscisse logarithmique) et ligne p c ; coût moyen par contrat observé quand on ajoute les contrats un à un ; entonnoir p c ± 2 sigma / racine de n ; carte des écarts-types de la moyenne |
+| `charge_totale` | `frequence` (moyenne de Poisson, 1 à 200), `exponentielle` (moyenne de la sévérité) ou `valeurs` et `probabilites`, `seuil`, `simulations` (défaut 4 000), `graine` (défaut 5) | 4 : histogramme de la charge totale sur des années simulées ; E[S] et écart-type ; courbe normale de même moyenne et variance ; aire au-delà du seuil et carte z, probabilité normale et fréquence simulée |
 
 Manim tourne dans son propre environnement (`LMEC_MANIM_PYTHON`, action `.github/actions/manim` sur GitHub
 Actions) ; sans LaTeX, les formules passent par le mathtext de matplotlib. Les images sont gardées dans
@@ -263,6 +264,7 @@ Banque actuelle (`assets/illustrations/manga/`, découpée par `python -m lmec.m
   - fonctions : `effets.ordre_ecriture` (ordre d'écriture de gauche à droite), `effets.ecriture`, `effets.baton_craie`, `effets.trace(..., ordre=, pinceau=)`.
 - Personnages vivants (amélioration 4) : si un dessin a ses variantes `<nom>--parle`, `<nom>--a`, `<nom>--cligne` (planche ChatGPT de JG, mêmes pose et cadrage, seuls bouche et yeux changent), le personnage cligne des yeux, et sa bouche bouge pendant les répliques quand `parle: true` (persos d'une page `scene`) ; John au tableau parle par défaut. Dessins disponibles (planches `sources/expressions-*.png` du 14/12, découpées par `decoupe.expressions()`) : `lina-buste`, `cubo-face` (bouche et clignement), `john-presente` (bouche seulement : la 4e image de sa planche était un clin d'œil, écarté). John au tableau = `john-presente`.
 Les formules, arbres et graphiques chiffrés restent dessinés par le moteur (chaque nombre vérifié), jamais par ChatGPT.
+- Signe × (DEC-120) : `\times` entre deux facteurs, jamais `\,` ; `--verifier` liste les produits implicites repérés (`controler_produits` dans `production/lmec/manga/production.py`).
 
 **Pixabay d'abord (DEC-063)** : Claude lance le workflow « Recherche Pixabay » (`pixabay.yml`, champ `recherches` : « nom | mots-clés en anglais | type » séparées par « ; », champ `branche` : une branche de travail). Les candidats, leur provenance et une planche numérotée arrivent sur cette branche. Claude choisit ; si rien ne convient, il demande l'image à JG avec un prompt ChatGPT complet.
 
