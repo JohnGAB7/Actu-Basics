@@ -47,6 +47,7 @@ EXEMPLES = {
                                  {"nom": "Autres", "court": "A", "poids": 80, "taux": 5}], "evenement": "sinistre"}, 4),
     "binomiale_poisson": ({"n": 20, "p": 5, "kmax": 5}, 4),
     "mediane_moyenne": ({"valeurs": [8, 12, 15, 10, 15], "aberrante": 60}, 4),
+    "grands_nombres": ({"probabilite": 1, "cout": 10000, "n": 10000}, 4),
     "densite_survie": ({"moyenne": 2000, "seuil": 5000, "xmax": 12000,
                         "pareto": {"theta": 4000, "alpha": 3}, "seuil_queue": 20000}, 4),
 }
@@ -93,6 +94,7 @@ def test_chaque_animation_a_un_exemple_et_un_nombre_d_etapes(nom):
     ("mediane_moyenne", {"valeurs": [8, 12, 15], "aberrante": 10}),
     ("mediane_moyenne", {"valeurs": [1, 2, 2]}),
     ("densite_survie", {"moyenne": 2000, "seuil": 9000, "xmax": 8000}),
+    ("grands_nombres", {"probabilite": 1, "cout": 10000, "n": 5000}),
     ("densite_survie", {"moyenne": 2000, "seuil": 5000, "pareto": {"theta": 4000, "alpha": 1}}),
 ])
 def test_donnees_incoherentes_refusees(animation, donnees):
