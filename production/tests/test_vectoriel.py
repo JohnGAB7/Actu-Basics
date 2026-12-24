@@ -36,6 +36,8 @@ EXEMPLES = {
     "frequence": ({"p": 0.5, "n": 1000}, 4),
     "arbre_choix": ({"niveaux": [{"nom": "a", "options": ["x", "y", "z"]}, {"nom": "b", "options": ["u", "v"]}]}, 3),
     "cases_choix": ({"n": 5, "k": 3, "objets": ["A", "B", "C", "D", "E"], "combinaisons": True}, 5),
+    "venn": ({"A": 13, "B": 12, "inter": 3, "prefixe": "card"}, 4),
+    "anniversaires": ({"n_max": 60, "marques": [23, 50]}, 4),
 }
 
 
@@ -64,6 +66,9 @@ def test_chaque_animation_a_un_exemple_et_un_nombre_d_etapes(nom):
     ("cases_choix", {"n": 3, "k": 3}),
     ("cases_choix", {"n": 8, "k": 4, "objets": list("ABCDEFGH"), "combinaisons": True}),
     ("cases_choix", {"n": 5, "k": 3, "combinaisons": True}),
+    ("venn", {"A": 0.5, "B": 0.4, "inter": 0.6}),
+    ("venn", {"A": 0.7, "B": 0.6, "inter": 0.2}),
+    ("anniversaires", {"n_max": 60, "marques": [70]}),
     ("deux_des", {"condition": {"somme": 7, "double": True}}),
     ("frequence", {"p": 1.2, "n": 1000}),
 ])

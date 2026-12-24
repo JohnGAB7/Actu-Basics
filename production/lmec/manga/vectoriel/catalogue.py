@@ -225,6 +225,35 @@ def cases_choix(d: dict) -> int:
     return 5 if d.get("combinaisons") else 3
 
 
+# ---------------------------------------------------------------- formule de l'union, anniversaires (vidéo 3)
+def venn(d: dict) -> int:
+    """Deux événements A et B dans l'univers (deux disques qui se chevauchent) : A, puis B, puis l'intersection
+    comptée deux fois, puis la réunion et la formule P(A ∪ B) = P(A) + P(B) − P(A ∩ B), calculée par le moteur.
+    `A`, `B`, `inter` : nombres (probabilités ou effectifs, `prefixe` « P » ou « card »). Étapes : 4."""
+    _exiger(d, "A", "B", "inter")
+    a, b, c = d["A"], d["B"], d["inter"]
+    if not all(isinstance(x, (int, float)) and x >= 0 for x in (a, b, c)) or c > min(a, b):
+        raise PageInvalide("vecto venn : A, B, inter positifs et inter ≤ min(A, B)")
+    if d.get("prefixe", "P") not in ("P", "card"):
+        raise PageInvalide("vecto venn : prefixe « P » ou « card »")
+    if d.get("prefixe", "P") == "P" and a + b - c > 1 + 1e-9:
+        raise PageInvalide("vecto venn : P(A ∪ B) dépasse 1")
+    return 4
+
+
+def anniversaires(d: dict) -> int:
+    """Probabilité qu'au moins deux personnes parmi n partagent leur anniversaire (365 jours équiprobables),
+    courbe de n = 1 à `n_max`, droite 1/2, puis une étape par valeur de `marques` (point et valeur calculée).
+    Étapes : axes et droite ; courbe ; une par marque."""
+    _exiger(d, "n_max", "marques")
+    if not isinstance(d["n_max"], int) or not 20 <= d["n_max"] <= 100:
+        raise PageInvalide("vecto anniversaires : n_max entier de 20 à 100")
+    m = d["marques"]
+    if not 1 <= len(m) <= 3 or any(not isinstance(x, int) or not 2 <= x <= d["n_max"] for x in m):
+        raise PageInvalide("vecto anniversaires : 1 à 3 marques entières entre 2 et n_max")
+    return 2 + len(m)
+
+
 ANIMATIONS = {f.__name__: f for f in (axe_tronque, double_echelle, surface, puissances_10, somme, ecarts_moyenne,
                                       fraction_grille, histogramme, evenements, deux_des, frequence,
-                                      arbre_choix, cases_choix)}
+                                      arbre_choix, cases_choix, venn, anniversaires)}

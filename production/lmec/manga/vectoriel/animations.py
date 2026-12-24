@@ -1042,6 +1042,118 @@ def cases_choix(o, d):
     return etapes
 
 
+# ---------------------------------------------------------------- formule de l'union (deux disques)
+def _nb(v, lg, prefixe):
+    if prefixe == "card" or float(v).is_integer() and v > 1:
+        return fmt(v, lg, 0)
+    t = f"{v:.4f}".rstrip("0").rstrip(".")
+    return t.replace(".", "{,}") if lg == "fr" else t
+
+
+def venn(o, d):
+    mn, lg = o.mn, o.lg
+    x0, y0, x1, y1 = o.zone
+    a, b, c = d["A"], d["B"], d["inter"]
+    pre = d.get("prefixe", "P")
+    u = a + b - c
+    cx, cy = (x0 + x1) / 2, y0 + (y1 - y0) * 0.38
+    r = min(190, (y1 - y0) * 0.3)
+    dx = r * 0.62
+    cadre = mn.RoundedRectangle(corner_radius=o.lg_px(20), width=o.lg_px(2 * dx + 2 * r + 160),
+                                height=o.lg_px(2 * r + 150), color=ENCRE, stroke_width=TRAIT).move_to(o.px(cx, cy - 25))
+    omega = o.formule(r"\Omega", taille=50).move_to(cadre.get_corner(mn.UL) + mn.RIGHT * o.lg_px(40) + mn.DOWN * o.lg_px(36))
+    ca = mn.Circle(radius=o.lg_px(r), color=BLEU, stroke_width=TRAIT, fill_color="#DCEBF7", fill_opacity=1).move_to(o.px(cx - dx, cy))
+    cb = mn.Circle(radius=o.lg_px(r), color=OR, stroke_width=TRAIT, fill_color="#FDEBC8", fill_opacity=1).move_to(o.px(cx + dx, cy))
+    na = d.get("nom_A", "A")
+    nb_ = d.get("nom_B", "B")
+    la = o.texte(na, 32, BLEU).move_to(o.px(cx - dx - r * 0.45, cy - r - 45))
+    lb = o.texte(nb_, 32, "#B07A10").move_to(o.px(cx + dx + r * 0.45, cy - r - 45))
+    va = o.formule(_nb(a - c, lg, pre), taille=48).move_to(o.px(cx - dx - r * 0.5, cy))
+    vb = o.formule(_nb(b - c, lg, pre), taille=48).move_to(o.px(cx + dx + r * 0.5, cy))
+    vc = o.formule(_nb(c, lg, pre), taille=48, couleur=ENCRE).move_to(o.px(cx, cy)).set_z_index(5)
+    lentille = mn.Intersection(ca, cb).set_stroke(ALERTE, width=TRAIT).set_fill("#F7C9A8", opacity=1)
+    deux = o.texte(mots(lg, "comptée deux fois !", "counted twice!"), 32, ALERTE).move_to(o.px(cx, cy + r + 20))
+    P = "P" if pre == "P" else r"\mathrm{card}"
+    ya = y1 - 210
+    ta = o.formule(f"{P}(A)={_nb(a, lg, pre)}", taille=50, couleur=BLEU)
+    tb = o.formule(f"{P}(B)={_nb(b, lg, pre)}", taille=50, couleur="#B07A10")
+    tc = o.formule(rf"{P}(A\cap B)={_nb(c, lg, pre)}", taille=50, couleur=ALERTE)
+    ligne1 = mn.VGroup(ta, tb, tc).arrange(mn.RIGHT, buff=o.lg_px(50)).move_to(o.px(cx, ya))
+    o.dans_zone(ligne1)
+    formule = o.carte(o.formule(rf"{P}(A\cup B)={_nb(a, lg, pre)}+{_nb(b, lg, pre)}-{_nb(c, lg, pre)}={_nb(u, lg, pre)}",
+                                taille=58), fond=OR).move_to(o.px(cx, y1 - 80))
+    o.dans_zone(formule)
+    reunion = mn.Union(ca, cb).set_stroke(ALERTE, width=TRAIT + 4).set_fill(opacity=0)
+
+    def e_a():
+        return o.Suite([[mn.Create(cadre), mn.Write(omega)], [mn.DrawBorderThenFill(ca), mn.FadeIn(la)],
+                        [mn.FadeIn(ta, shift=mn.UP * 0.2)]])
+
+    def e_b():
+        return o.Suite([[mn.DrawBorderThenFill(cb), mn.FadeIn(lb)], [mn.FadeIn(tb, shift=mn.UP * 0.2)]])
+
+    def e_inter():
+        return o.Suite([[mn.FadeIn(lentille)], [mn.Write(vc), mn.FadeIn(deux, scale=1.2)], [mn.FadeIn(tc, shift=mn.UP * 0.2)],
+                        [mn.Write(va), mn.Write(vb)]])
+
+    def e_union():
+        return o.Suite([[mn.FadeOut(deux), mn.Create(reunion)], [mn.FadeIn(formule, scale=1.2)]])
+
+    return [e_a, e_b, e_inter, e_union]
+
+
+# ---------------------------------------------------------------- paradoxe des anniversaires
+def proba_anniversaire(n: int, jours: int = 365) -> float:
+    q = 1.0
+    for i in range(n):
+        q *= (jours - i) / jours
+    return 1 - q
+
+
+def anniversaires(o, d):
+    mn, lg = o.mn, o.lg
+    x0, y0, x1, y1 = o.zone
+    nmax = d["n_max"]
+    R = Repere(o, x0 + 120, y0 + 60, x1 - 80, y1 - 110)
+    X = lambda n: R.x0 + (n - 0) / nmax * (R.x1 - R.x0)
+    Y = lambda p: R.y(p, 0, 1)
+    axes = R.axes()
+    grad = R.graduation(0, 1, 0.25, lg, dec=2)
+    pas = 10 if nmax <= 60 else 20
+    gx = mn.VGroup()
+    for n in range(0, nmax + 1, pas):
+        gx.add(mn.Line(o.px(X(n), R.y1), o.px(X(n), R.y1 + 14), color=ENCRE, stroke_width=4))
+        gx.add(o.texte(str(n), 30).move_to(o.px(X(n), R.y1 + 40)))
+    tn = o.texte(mots(lg, "nombre de personnes n", "number of people n"), 30, GRIS).move_to(o.px((R.x0 + R.x1) / 2, R.y1 + 82))
+    o.dans_zone(tn)
+    demi = mn.DashedLine(o.px(R.x0, Y(0.5)), o.px(R.x1, Y(0.5)), color=OR, stroke_width=5)
+    pts = [o.px(X(n), Y(proba_anniversaire(n))) for n in range(1, nmax + 1)]
+    courbe = mn.VMobject(color=ALERTE, stroke_width=TRAIT).set_points_smoothly(pts)
+    marques = []
+    for n in d["marques"]:
+        p = proba_anniversaire(n)
+        pt = mn.Dot(o.px(X(n), Y(p)), radius=o.lg_px(12), color=ENCRE)
+        v = mn.DashedLine(o.px(X(n), R.y1), o.px(X(n), Y(p)), color=ENCRE, stroke_width=4)
+        h = mn.DashedLine(o.px(R.x0, Y(p)), o.px(X(n), Y(p)), color=ENCRE, stroke_width=4)
+        txt = f"{p:.3f}".replace(".", "{,}") if lg == "fr" else f"{p:.3f}"
+        carte = o.carte(o.formule(rf"n={n}\ :\ P\approx {txt}", taille=46), fond=BLANC, marge=14, bord=4)
+        carte.next_to(pt, mn.DR if X(n) < (R.x0 + R.x1) / 2 else mn.DL, buff=o.lg_px(16))
+        o.dans_zone(carte)
+        marques.append((pt, v, h, carte))
+
+    def e_axes():
+        return o.Suite([[mn.Create(axes)], [mn.FadeIn(grad), mn.FadeIn(gx), mn.FadeIn(tn)], [mn.Create(demi)]])
+
+    def e_courbe():
+        return [mn.Create(courbe)]
+
+    def e_marque(k):
+        pt, v, h, carte = marques[k]
+        return lambda: o.Suite([[mn.Create(v), mn.Create(h)], [mn.GrowFromCenter(pt), mn.FadeIn(carte, scale=1.2)]])
+
+    return [e_axes, e_courbe] + [e_marque(k) for k in range(len(marques))]
+
+
 ANIMATIONS = {f.__name__: f for f in (axe_tronque, double_echelle, surface, puissances_10, somme, ecarts_moyenne,
                                       fraction_grille, histogramme, evenements, deux_des, frequence,
-                                      arbre_choix, cases_choix)}
+                                      arbre_choix, cases_choix, venn, anniversaires)}
