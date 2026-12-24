@@ -554,3 +554,16 @@ def test_demonstration_au_tableau_ecrite_a_la_main():
     d.rectangle([150, 10, 170, 30], fill=(0, 0, 0, 255))
     r = effets.ordre_ecriture(im)
     assert r[20, 20] < r[20, 160]                        # écrit de gauche à droite
+
+
+def test_signe_fois_entre_expressions():
+    """DEC-120 : « E[N] E[X] » est signalé, « E[N] × E[X] », « 2x », « 5\\,000 » et « \\,dt » ne le sont pas."""
+    from lmec.manga.production import controler_produits
+    page = lambda tex: {"pages": [{"type": "calcul", "lignes": [{"tex": tex}]}]}
+    assert controler_produits(page(r"E[S]=E[N]\,E[X]"))
+    assert controler_produits(page(r"\mathrm{Var}(S)=\left(E[N^{2}]-E[N]^{2}\right)(E[X])^{2}"))
+    assert controler_produits(page({"fr": r"P(A)\,P(B)", "en": r"P(A)\,P(B)"}))
+    for propre in (r"E[S]=E[N]\times E[X]", r"2\theta^{2}", r"5\,000\times 2", r"\int_{0}^{x}f(t)\,dt",
+                   r"0{,}3\,e^{-0{,}3}", r"50\,000\ \text{€}", r"\mathcal{N}\left(n\mu,\,n\sigma^{2}\right)",
+                   r"E[X]=2\,000\qquad E[N]=5"):
+        assert not controler_produits(page(propre)), propre
