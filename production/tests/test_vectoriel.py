@@ -36,6 +36,11 @@ EXEMPLES = {
     "quantile_cumule": ({"bornes": [0, 10, 20, 30], "effectifs": [4, 9, 5], "ordre": 0.25, "nom": "Q_1"}, 4),
     "dispersion": ({"valeurs": [6, 7, 8, 9, 10], "glisse": 20, "axe": {"min": 0, "max": 20, "pas": 5}}, 4),
     "boite_moustaches": ({"series": [{"nom": "A", "valeurs": [6, 7, 8, 9, 10]}], "axe": {"min": 0, "max": 20, "pas": 5}}, 4),
+    "nuage_points": ({"points": [[2, 7], [4, 13], [6, 11], [8, 14], [10, 15]], "axe_x": {"min": 0, "max": 12, "pas": 2}, "axe_y": {"min": 4, "max": 18, "pas": 2}, "nom_x": "x", "nom_y": "y", "moyen": True,
+                      "sens": {"forme": "allonge", "texte": "croissant"}, "r": True}, 5),
+    "covariance_rectangles": ({"points": [[2, 7], [4, 13], [6, 11], [8, 14], [10, 15]], "axe_x": {"min": 0, "max": 12, "pas": 2}, "axe_y": {"min": 4, "max": 18, "pas": 2}, "nom_x": "x", "nom_y": "y"}, 4),
+    "correlation_curseur": ({"valeurs": [1, 0, -0.9], "textes": ["a", "b", "c"]}, 3),
+    "point_isole": ({"points": [[2, 7], [4, 13], [6, 11], [8, 14], [10, 15]], "vers": [12, 5], "axe_x": {"min": 0, "max": 12, "pas": 2}, "axe_y": {"min": 4, "max": 18, "pas": 2}, "nom_x": "x", "nom_y": "y"}, 3),
 }
 
 
@@ -60,6 +65,11 @@ def test_chaque_animation_a_un_exemple_et_un_nombre_d_etapes(nom):
     ("quantile_cumule", {"bornes": [0, 10, 20], "effectifs": [4, 0], "ordre": 0.5, "nom": "Me"}),
     ("dispersion", {"valeurs": [6, 7, 8, 9], "glisse": 8, "axe": {"min": 0, "max": 20, "pas": 5}}),
     ("boite_moustaches", {"series": [{"nom": "A", "valeurs": [6, 7, 8, 30]}], "axe": {"min": 0, "max": 20, "pas": 5}}),
+    ("nuage_points", {"points": [[2, 7], [4, 13], [6, 11], [8, 30]], "axe_x": {"min": 0, "max": 12, "pas": 2}, "axe_y": {"min": 4, "max": 18, "pas": 2}, "nom_x": "x", "nom_y": "y"}),
+    ("nuage_points", {"points": [[2, 7], [4, 7], [6, 7], [8, 7]], "axe_x": {"min": 0, "max": 12, "pas": 2}, "axe_y": {"min": 4, "max": 18, "pas": 2}, "nom_x": "x", "nom_y": "y", "r": True}),
+    ("covariance_rectangles", {"points": [[2, 7], [4, 13]], "axe_x": {"min": 0, "max": 12, "pas": 2}, "axe_y": {"min": 4, "max": 18, "pas": 2}, "nom_x": "x", "nom_y": "y"}),
+    ("correlation_curseur", {"valeurs": [0, 1.2], "textes": ["a", "b"]}),
+    ("point_isole", {"points": [[2, 7], [4, 13], [6, 11], [8, 14], [10, 15]], "vers": [40, 5], "axe_x": {"min": 0, "max": 12, "pas": 2}, "axe_y": {"min": 4, "max": 18, "pas": 2}, "nom_x": "x", "nom_y": "y"}),
 ])
 def test_donnees_incoherentes_refusees(animation, donnees):
     with pytest.raises(PageInvalide):
@@ -124,3 +134,41 @@ def test_rendu_manim_suit_la_voix(tmp_path, monkeypatch):
     assert debut.tobytes() != fin.tobytes()
     clip = next(e.sprite for e in p.elements if isinstance(e.sprite, Clip))
     assert clip.n >= int(p.duree * 24) - 2
+
+
+def test_correlation_valeurs_du_cours():
+    """Vidéo 13 : coefficients annoncés dans la fiche, et r insensible aux unités."""
+    from lmec.manga.vectoriel.catalogue import correlation
+    eleves = [[2, 7], [4, 13], [6, 11], [8, 14], [10, 15]]
+    assert correlation(eleves) == pytest.approx(0.85)
+    assert correlation([[60 * x, 1.1 * y + 5] for x, y in eleves]) == pytest.approx(0.85)
+    assert correlation([[1, 9], [2, 11], [3, 5], [4, 7], [5, 3]]) == pytest.approx(-0.8)
+    assert correlation([[5, 40], [10, 70], [15, 50], [20, 60], [25, 80]]) == pytest.approx(0.7)
+    assert correlation([[1, 2], [2, 8], [3, 10], [4, 8], [5, 2]]) == pytest.approx(0)
+    musique = [[2, 9], [2, 13], [4, 9], [4, 13], [3, 11]]
+    assert correlation(musique + [[3, 12]]) == pytest.approx(0)
+    assert correlation(musique + [[14, 19]]) == pytest.approx(0.86, abs=0.005)
+    with pytest.raises(PageInvalide):
+        correlation([[1, 5], [2, 5], [3, 5]])
+
+
+def test_correlation_curseur_a_exactement_le_r_annonce():
+    """Les deux séries de base sont centrées, réduites et non corrélées (animations.py se lit sans Manim)."""
+    import importlib.util, sys, types
+    from pathlib import Path
+    dossier = Path(__file__).resolve().parents[1] / "lmec" / "manga" / "vectoriel"
+    faux = types.ModuleType("rendu_manim")
+    for c in ("ALERTE", "BLANC", "BLEU", "ENCRE", "GRIS", "OR"):
+        setattr(faux, c, "#" + c)
+    avant = sys.modules.get("rendu_manim")
+    sys.modules["rendu_manim"] = faux
+    try:
+        spec = importlib.util.spec_from_file_location("animations_sous_test", dossier / "animations.py")
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+    finally:
+        sys.modules.pop("rendu_manim") if avant is None else sys.modules.__setitem__("rendu_manim", avant)
+    x, e = module._paire_orthogonale()
+    for r in (1, 0.85, 0.4, 0, -0.9):
+        pts = [[a, r * a + (1 - r * r) ** 0.5 * b] for a, b in zip(x, e)]
+        assert module.correlation(pts) == pytest.approx(r, abs=1e-9)
