@@ -1,0 +1,526 @@
+# Parcours probabilités, vidéo 14 (DEC-082, DEC-084) : « Fonction de répartition, quantiles et changement de variable ».
+# Écrite le 24/12/2026 par le fil « Produire la suite du Parcours probabilités », réservée sur l'issue #88. Validée
+# d'office une fois bien produite (DEC-101). Première vidéo du niveau 3, vers l'examen P.
+# Compétences : fonction de répartition (définition, propriétés, cas discret en escalier, cas continu F' = f),
+# quantiles (définition générale, médiane, centiles, cas discret), loi de g(X) par la méthode de la fonction de
+# répartition, formule de la densité, quantiles d'une transformée croissante.
+# Prérequis : vidéo 6 (variable discrète), vidéo 9 (densité, loi exponentielle), vidéo 10 (uniforme, Pareto).
+# Format étudiant : 3 chapitres, définitions formelles puis explication simple, démonstration, exemples résolus,
+# erreurs fréquentes, exercices gradués jusqu'au type examen P, synthèse = accroche (DEC-067), résumé, question au
+# public, appel à l'action au tutoiement, salutations et « À suivre » (DEC-057).
+# Montants fictifs. Actu-Basics Assurance / Insurance : entreprise fictive, annoncée comme telle.
+# Images : toutes déjà dans la banque (DEC-055) : plan animé bureau-agence-matin ; décors bureau-assurance,
+# salle-de-classe, bibliotheque ; objets dossiers-sinistres, calculatrice, chronometre. Sons : bureau, salle-de-classe.
+# Animation vectorielle : repartition (nouvelle), trois fois.
+id: 2026-12-manga-proba-14-repartition-quantiles-changement-variable
+type_fiche: manga
+langues: [fr, en]
+competence:
+  fr: "Utiliser la fonction de répartition, calculer un quantile et trouver la loi d'une variable transformée Y = g(X)"
+  en: "Use the cumulative distribution function, compute a percentile and find the distribution of a transformed variable Y = g(X)"
+validation:
+  statut: brouillon
+
+editions:
+  fr:
+    titre: "Fonction de répartition, quantiles et changement de variable | Parcours probabilités 14"
+    miniature: "+10 % D'INFLATION ?"
+    description: >-
+      Quatorzième épisode du Parcours probabilités, du niveau bac jusqu'aux examens d'actuariat, et premier du
+      niveau vers l'examen P. Chez Actu-Basics Assurance, le coût d'un sinistre suit une loi exponentielle de
+      moyenne 1 000 €, et l'an prochain tous les coûts augmentent de 10 % : quels sont la médiane et le 95e centile
+      du coût de l'an prochain ? Tu apprends la fonction de répartition F(x) = P(X ≤ x), animée à partir de la
+      densité, les quantiles (médiane, centiles, cas discret) et le changement de variable Y = g(X) par la méthode
+      de la fonction de répartition, avec la formule de la densité démontrée. Actu-Basics Assurance est une
+      entreprise fictive. Définitions formelles, démonstrations, erreurs fréquentes et exercices corrigés jusqu'au
+      type examen P. J'ai construit ce cours pour qu'un élève de terminale puisse aller, marche après marche,
+      jusqu'à l'examen P des actuaires.
+    hashtags: ["#probabilites", "#fonctionderepartition", "#quantile", "#actuariat", "#examenP"]
+  en:
+    titre: "Distribution functions, percentiles and transformations | Probability path 14"
+    miniature: "+10% INFLATION?"
+    description: >-
+      Fourteenth episode of the Probability path, from high school to actuarial exams, and the first one of the level
+      towards Exam P. At Actu-Basics Insurance, the cost of a claim follows an exponential distribution with mean
+      1,000, and next year all costs go up by 10%: what are the median and the 95th percentile of next year's cost?
+      You learn the cumulative distribution function F(x) = P(X ≤ x), animated from the density, percentiles
+      (median, percentiles, discrete case) and transformations Y = g(X) with the distribution function method,
+      including the proven density formula. Actu-Basics Insurance is a fictional company. Formal definitions, proofs,
+      common mistakes and solved exercises up to Exam P level. I built this course so that a high school student can
+      climb, step by step, all the way to the actuarial Exam P.
+    hashtags: ["#probability", "#cdf", "#percentile", "#actuarial", "#SOAExamP"]
+
+pages:
+  # ------------------------------------------------------------------ ouverture
+  - type: scene
+    decor_video: bureau-agence-matin
+    ambiance: bureau
+    bruitages: [{nom: jingle, a: [-1, 0.0], volume: 2.5}]
+    pause_debut: 3.0
+    opacite_decor: 0.65
+    profondeur: 30
+    objets: [{nom: dossiers-sinistres, x: 900, y: 690, hauteur: 170, anim: trace, a: [1, 0.2]}, {nom: calculatrice, x: 1110, y: 700, hauteur: 130, anim: trace, a: [1, 0.5]}]
+    persos: [{nom: john-reflechi, x: 330, hauteur: 560}, {nom: andrea-presente, x: 1600, hauteur: 560, a: [1, 0.0]}]
+    bulles:
+      - {texte: {fr: "Et avec 10 % de plus ?", en: "And with 10% more?"}, x: 1280, y: 230, largeur: 420, a: [2, 0.2], queue: [0.8, 1.2]}
+    cartouche: {texte: {fr: "Coût d'un sinistre : loi exponentielle de moyenne 1 000 €. L'an prochain, tous les coûts augmentent de 10 %. Médiane et 95e centile du coût de l'an prochain ?", en: "Cost of a claim: exponential distribution with mean 1,000. Next year, all costs go up by 10%. Median and 95th percentile of next year's cost?"}, a: [3, 0.3]}
+    voix:
+      fr: ["Bonjour et bienvenue dans le Parcours probabilités d'Actu-Basics ! Voici la quatorzième vidéo du parcours, la première du niveau trois, vers l'examen P. Elle porte sur la fonction de répartition, les quantiles et le changement de variable.",
+           "Chez Actu-Basics Assurance, une entreprise fictive, John étudie le coût des sinistres. Le coût d'un sinistre suit une loi exponentielle de moyenne mille euros.",
+           "Andrea annonce une mauvaise nouvelle. L'an prochain, avec l'inflation, tous les coûts augmenteront de dix pour cent. Le nouveau coût est donc un virgule un fois l'ancien.",
+           "À la fin de cette vidéo, tu sauras résoudre cette question d'examen. Quelle est la médiane du coût de l'an prochain ? Et quel est son quatre-vingt-quinzième centile, le montant dépassé par seulement cinq pour cent des sinistres ?"]
+      en: ["Hello and welcome to the Actu-Basics Probability path! This is the fourteenth video of the path, the first one of level three, towards Exam P. It is about distribution functions, percentiles and transformations.",
+           "At Actu-Basics Insurance, a fictional company, John studies the cost of claims. The cost of a claim follows an exponential distribution with mean one thousand.",
+           "Andrea brings bad news. Next year, with inflation, all costs will go up by ten percent. The new cost is therefore one point one times the old one.",
+           "By the end of this video, you will solve this exam question. What is the median of next year's cost? And what is its ninety-fifth percentile, the amount exceeded by only five percent of the claims?"]
+
+  - type: scene
+    decor: bibliotheque
+    opacite_decor: 0.35
+    persos: [{nom: cubo-face, x: 960, hauteur: 520}]
+    bulles: [{texte: {fr: "Prérequis : vidéos 6, 9 et 10 !", en: "Prerequisite: videos 6, 9 and 10!"}, x: 960, y: 230, largeur: 640, a: [0, 0.2]}]
+    voix:
+      fr: ["Pour suivre cet épisode, tu as besoin de la vidéo six, les variables aléatoires discrètes, de la vidéo neuf, la densité et la loi exponentielle, et de la vidéo dix, les lois uniforme et de Pareto. Nous les rappellerons à chaque calcul."]
+      en: ["To follow this episode, you need video six, discrete random variables, video nine, densities and the exponential distribution, and video ten, the uniform and Pareto distributions. We will recall them at each calculation."]
+
+  - type: scene
+    titre: {fr: "AU PROGRAMME", en: "WHAT YOU WILL LEARN"}
+    x_liste: 880
+    liste:
+      - {texte: {fr: "La fonction de répartition", en: "The distribution function"}, a: [1, 0.0]}
+      - {texte: {fr: "Les quantiles", en: "Percentiles"}, a: [2, 0.0]}
+      - {texte: {fr: "Le changement de variable", en: "Transformations"}, a: [3, 0.0]}
+    persos: [{nom: cubo-tableau, x: 370, hauteur: 340}]
+    voix:
+      fr: ["Voici les trois chapitres de cet épisode.",
+           "Un, la fonction de répartition, qui cumule les probabilités de gauche à droite.",
+           "Deux, les quantiles, qui lisent la fonction de répartition à l'envers.",
+           "Trois, le changement de variable, pour trouver la loi d'une variable transformée, comme un coût après inflation."]
+      en: ["Here are the three chapters of this episode.",
+           "One, the distribution function, which adds up probabilities from left to right.",
+           "Two, percentiles, which read the distribution function backwards.",
+           "Three, transformations, to find the distribution of a transformed variable, like a cost after inflation."]
+
+  # ------------------------------------------------------------------ chapitre 1 · fonction de répartition
+  - type: scene
+    titre: {fr: "CHAPITRE 1", en: "CHAPTER 1"}
+    sous_titre: {fr: "la fonction de répartition", en: "the distribution function"}
+    decor: salle-de-classe
+    decor_trace: true
+    ambiance: salle-de-classe
+    profondeur: 24
+    objets: [{nom: chronometre, x: 1000, y: 690, hauteur: 150, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: john-prof-presente, x: 330, hauteur: 560}, {nom: lina-reflechie, x: 1600, hauteur: 540, a: [1, 0.0]}]
+    bulles: [{texte: {fr: "Une seule fonction pour tout ?", en: "One function for everything?"}, x: 1280, y: 240, largeur: 440, a: [1, 0.2]}]
+    voix:
+      fr: ["Chapitre un. À la fin de ce chapitre, tu sauras définir et utiliser la fonction de répartition d'une variable aléatoire. En classe, John rappelle qu'une variable discrète se décrit par sa loi, et une variable continue par sa densité.",
+           "Lina aimerait un outil commun aux deux cas. C'est la fonction de répartition. Elle donne, pour chaque nombre x, la probabilité que la variable ne dépasse pas x."]
+      en: ["Chapter one. By the end of this chapter, you will be able to define and use the distribution function of a random variable. In class, John recalls that a discrete variable is described by its distribution, and a continuous one by its density.",
+           "Lina would like a tool that works in both cases. It is the distribution function. For each number x, it gives the probability that the variable does not exceed x."]
+
+  - type: definition
+    style: tableau
+    perso_parle: false
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "fonction de répartition", en: "cumulative distribution function"}
+    hypotheses:
+      fr: "La fonction de répartition de X est définie pour tout réel x par F(x) = P(X inférieur ou égal à x). Elle est croissante, tend vers 0 en moins l'infini et vers 1 en plus l'infini. Pour a < b, P(a < X, X au plus b) = F(b) − F(a). Si X a une densité f :"
+      en: "The distribution function of X is defined for every real x by F(x) = P(X less than or equal to x). It is increasing, tends to 0 at minus infinity and to 1 at plus infinity. For a < b, P(a < X, X at most b) = F(b) − F(a). If X has a density f:"
+    formule: 'F(x)=P(X\leq x)\qquad F(x)=\int_{-\infty}^{x}f(t)\,dt\qquad F^{\prime}(x)=f(x)'
+    lecture: {fr: "F cumule les probabilités de la gauche jusqu'à x", en: "F adds up the probabilities from the left up to x"}
+    voix:
+      fr: ["Définition. La fonction de répartition de X est la fonction F définie pour tout réel x par F de x égale la probabilité que X soit inférieur ou égal à x. Elle est croissante, tend vers zéro en moins l'infini et vers un en plus l'infini. Pour a inférieur à b, la probabilité que X soit entre a exclu et b inclus vaut F de b moins F de a.",
+           "Si X a une densité f, F de x est l'aire sous la densité à gauche de x, l'intégrale de f de moins l'infini à x. Et en dérivant, F prime égale f. La densité est la pente de la fonction de répartition.",
+           "En clair, F de x est une probabilité cumulée. On part de la gauche et l'on additionne toute la probabilité rencontrée jusqu'à x. C'est pourquoi F ne peut que monter, de zéro jusqu'à un."]
+      en: ["Definition. The distribution function of X is the function F defined for every real x by F of x equals the probability that X is less than or equal to x. It is increasing, tends to zero at minus infinity and to one at plus infinity. For a less than b, the probability that X lies between a excluded and b included is F of b minus F of a.",
+           "If X has a density f, F of x is the area under the density to the left of x, the integral of f from minus infinity to x. And by differentiating, F prime equals f. The density is the slope of the distribution function.",
+           "Put simply, F of x is a cumulative probability. We start from the left and add up all the probability met up to x. This is why F can only go up, from zero to one."]
+
+  - type: calcul
+    titre: {fr: "EXEMPLE 1.1", en: "EXAMPLE 1.1"}
+    sous_titre: {fr: "une variable discrète : un escalier", en: "a discrete variable: a staircase"}
+    taille: 48
+    lignes:
+      - {tex: {fr: 'P(N=0)=0{,}5\qquad P(N=1)=0{,}3\qquad P(N=2)=0{,}2', en: 'P(N=0)=0.5\qquad P(N=1)=0.3\qquad P(N=2)=0.2'}, a: [0, 0.4]}
+      - {tex: {fr: 'F(x)=0\ (x<0)\quad 0{,}5\ (0\leq x<1)\quad 0{,}8\ (1\leq x<2)\quad 1\ (x\geq 2)', en: 'F(x)=0\ (x<0)\quad 0.5\ (0\leq x<1)\quad 0.8\ (1\leq x<2)\quad 1\ (x\geq 2)'}, a: [1, 0.3]}
+    resultat: {tex: {fr: 'F(1{,}5)=P(N\leq 1{,}5)=0{,}5+0{,}3=0{,}8', en: 'F(1.5)=P(N\leq 1.5)=0.5+0.3=0.8'}, a: [2, 0.3]}
+    voix:
+      fr: ["Exemple résolu. Le nombre N de sinistres d'un client vaut zéro avec la probabilité zéro virgule cinq, un avec zéro virgule trois et deux avec zéro virgule deux.",
+           "Avant zéro, aucune probabilité n'est rencontrée, F vaut zéro. En zéro, F saute de zéro virgule cinq. En un, elle saute encore de zéro virgule trois et vaut zéro virgule huit. En deux, elle atteint un. Entre deux sauts, F reste plate. Pour une variable discrète, F est un escalier, et chaque marche a la hauteur d'une probabilité.",
+           "Par exemple, F de un virgule cinq est la probabilité que N soit au plus un virgule cinq, c'est-à-dire que N vaille zéro ou un. Elle vaut zéro virgule cinq plus zéro virgule trois, soit zéro virgule huit."]
+      en: ["Worked example. The number N of claims of a client equals zero with probability zero point five, one with zero point three and two with zero point two.",
+           "Before zero, no probability is met, so F is zero. At zero, F jumps by zero point five. At one, it jumps again by zero point three and equals zero point eight. At two, it reaches one. Between two jumps, F stays flat. For a discrete variable, F is a staircase, and each step has the height of a probability.",
+           "For example, F of one point five is the probability that N is at most one point five, that is, that N equals zero or one. It is zero point five plus zero point three, that is zero point eight."]
+
+  - type: vecto
+    titre: {fr: "EXEMPLE 1.2", en: "EXAMPLE 1.2"}
+    sous_titre: {fr: "de la densité à la fonction de répartition", en: "from the density to the distribution function"}
+    animation: repartition
+    donnees: {loi: exponentielle, lambda: 0.2, quantile: 0.5}
+    etapes: [[0, 0.3], [1, 0.1], [2, 0.2]]
+    perso: john-prof-presente
+    bulle: {fr: "L'aire devient une courbe !", en: "The area becomes a curve!"}
+    a_bulle: [1, 0.6]
+    voix:
+      fr: ["Exemple résolu. La durée T avant le premier sinistre d'un client, en années, suit la loi exponentielle de paramètre lambda égale zéro virgule deux, de moyenne cinq ans. En haut, sa densité, zéro virgule deux fois e puissance moins zéro virgule deux t.",
+           "En bas, on trace la fonction de répartition. À mesure que l'aire bleue s'étend sous la densité, la courbe de F monte. Le calcul donne F de t égale l'intégrale de zéro à t de zéro virgule deux e puissance moins zéro virgule deux u, soit un moins e puissance moins zéro virgule deux t. Elle part de zéro et s'approche de un sans jamais l'atteindre.",
+           "Enfin, on lit F à l'envers. La hauteur zéro virgule cinq est atteinte en t environ trois virgule quarante-sept ans. C'est la médiane, que nous retrouverons au chapitre deux."]
+      en: ["Worked example. The time T before a client's first claim, in years, follows the exponential distribution with parameter lambda equals zero point two, with mean five years. At the top, its density, zero point two times e to the minus zero point two t.",
+           "At the bottom, we draw the distribution function. As the blue area spreads under the density, the curve of F goes up. The calculation gives F of t equals the integral from zero to t of zero point two e to the minus zero point two u, that is one minus e to the minus zero point two t. It starts at zero and gets closer to one without ever reaching it.",
+           "Finally, we read F backwards. The height zero point five is reached at t about three point four seven years. This is the median, which we will meet again in chapter two."]
+
+  - type: calcul
+    titre: {fr: "EXEMPLE 1.3", en: "EXAMPLE 1.3"}
+    sous_titre: {fr: "une probabilité par différence", en: "a probability as a difference"}
+    taille: 50
+    lignes:
+      - {tex: {fr: 'P(2<T\leq 5)=F(5)-F(2)=(1-e^{-1})-(1-e^{-0{,}4})', en: 'P(2<T\leq 5)=F(5)-F(2)=(1-e^{-1})-(1-e^{-0.4})'}, a: [0, 0.5]}
+      - {tex: {fr: '=e^{-0{,}4}-e^{-1}=0{,}6703-0{,}3679', en: '=e^{-0.4}-e^{-1}=0.6703-0.3679'}, a: [1, 0.2]}
+    resultat: {tex: {fr: 'P(2<T\leq 5)\approx 0{,}3024', en: 'P(2<T\leq 5)\approx 0.3024'}, a: [1, 0.7]}
+    voix:
+      fr: ["Avec F, une probabilité sur un intervalle devient une simple différence. La probabilité que le premier sinistre arrive après deux ans mais au plus tard à cinq ans vaut F de cinq moins F de deux, soit un moins e puissance moins un, moins un moins e puissance moins zéro virgule quatre.",
+           "Les un se simplifient. Il reste e puissance moins zéro virgule quatre moins e puissance moins un, soit zéro virgule six sept zéro trois moins zéro virgule trois six sept neuf, environ zéro virgule trois zéro deux quatre. Plus besoin de recalculer une intégrale."]
+      en: ["With F, a probability over an interval becomes a simple difference. The probability that the first claim comes after two years but at the latest at five years is F of five minus F of two, that is one minus e to the minus one, minus one minus e to the minus zero point four.",
+           "The ones cancel out. What remains is e to the minus zero point four minus e to the minus one, that is zero point six seven zero three minus zero point three six seven nine, about zero point three zero two four. No need to compute an integral again."]
+
+  - type: exercice
+    sous_titre: {fr: "exercice 1.1 · application", en: "exercise 1.1 · direct application"}
+    pause: 8
+    enonce:
+      fr: "F(x) = x² / 9 pour x entre 0 et 3 (0 avant, 1 après).\n(a) P(X dans ]1 ; 2]) ? (b) Densité de X ?"
+      en: "F(x) = x² / 9 for x between 0 and 3 (0 before, 1 after).\n(a) P(X in (1, 2])? (b) Density of X?"
+    taille: 52
+    lignes:
+      - {tex: {fr: '(a)\ F(2)-F(1)=\dfrac{4}{9}-\dfrac{1}{9}=\dfrac{3}{9}=\dfrac{1}{3}', en: '(a)\ F(2)-F(1)=\dfrac{4}{9}-\dfrac{1}{9}=\dfrac{3}{9}=\dfrac{1}{3}'}, a: [1, 0.5]}
+    resultat: {tex: {fr: '(b)\ f(x)=F^{\prime}(x)=\dfrac{2x}{9}\quad\text{pour }0\leq x\leq 3', en: '(b)\ f(x)=F^{\prime}(x)=\dfrac{2x}{9}\quad\text{for }0\leq x\leq 3'}}
+    voix:
+      fr: ["À toi ! La variable X a pour fonction de répartition F de x égale x au carré sur neuf, pour x entre zéro et trois. F vaut zéro avant zéro et un après trois. Calcule la probabilité que X soit entre un exclu et deux inclus, puis la densité de X. Mets la vidéo sur pause.",
+           "Pour la question a, on fait une différence. F de deux moins F de un, soit quatre neuvièmes moins un neuvième, trois neuvièmes, un tiers.",
+           "Pour la question b, la densité est la dérivée de F. La dérivée de x au carré sur neuf vaut deux x sur neuf, entre zéro et trois, et zéro ailleurs. Vérifions, l'aire sous deux x sur neuf de zéro à trois vaut neuf sur neuf, un."]
+      en: ["Your turn! The variable X has distribution function F of x equals x squared over nine, for x between zero and three. F is zero before zero and one after three. Compute the probability that X lies between one excluded and two included, then the density of X. Pause the video.",
+           "For question a, we take a difference. F of two minus F of one, that is four ninths minus one ninth, three ninths, one third.",
+           "For question b, the density is the derivative of F. The derivative of x squared over nine is two x over nine, between zero and three, and zero elsewhere. Let us check, the area under two x over nine from zero to three is nine over nine, one."]
+
+  # ------------------------------------------------------------------ chapitre 2 · quantiles
+  - type: scene
+    titre: {fr: "CHAPITRE 2", en: "CHAPTER 2"}
+    sous_titre: {fr: "les quantiles", en: "percentiles"}
+    decor: bureau-assurance
+    decor_trace: true
+    ambiance: bureau
+    profondeur: 24
+    objets: [{nom: dossiers-sinistres, x: 1000, y: 690, hauteur: 160, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: marvette-presente, x: 330, hauteur: 560}, {nom: john-reflechi, x: 1600, hauteur: 560, a: [1, 0.0]}]
+    bulles: [{texte: {fr: "Quel montant n'est dépassé qu'une fois sur dix ?", en: "Which amount is exceeded only once in ten?"}, x: 1280, y: 240, largeur: 480, a: [1, 0.2]}]
+    voix:
+      fr: ["Chapitre deux. À la fin de ce chapitre, tu sauras calculer un quantile, pour une loi continue comme pour une loi discrète. Au bureau, Marvette prépare la réassurance des gros sinistres.",
+           "John pose la question à l'envers. On ne cherche plus une probabilité à partir d'un montant, mais un montant à partir d'une probabilité. Quel montant n'est dépassé que par dix pour cent des sinistres ?"]
+      en: ["Chapter two. By the end of this chapter, you will be able to compute a percentile, for a continuous distribution as well as for a discrete one. At the office, Marvette prepares the reinsurance of large claims.",
+           "John asks the question the other way round. We no longer look for a probability from an amount, but for an amount from a probability. Which amount is exceeded by only ten percent of the claims?"]
+
+  - type: definition
+    style: tableau
+    perso_parle: false
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "quantile d'ordre q", en: "percentile of order q"}
+    hypotheses:
+      fr: "Soit q entre 0 et 1. Le quantile d'ordre q de X est le plus petit réel x_q tel que F(x_q) atteigne q. Si F est continue et strictement croissante, c'est l'unique solution de F(x_q) = q. La médiane est x_0,5 ; le 95e centile est x_0,95."
+      en: "Let q be between 0 and 1. The percentile of order q of X is the smallest real x_q such that F(x_q) reaches q. If F is continuous and strictly increasing, it is the unique solution of F(x_q) = q. The median is x_0.5; the 95th percentile is x_0.95."
+    formule: {fr: 'x_q=\min\{x\ :\ F(x)\geq q\}\qquad F(x_q)=q\ \text{(cas continu)}', en: 'x_q=\min\{x:\ F(x)\geq q\}\qquad F(x_q)=q\ \text{(continuous case)}'}
+    lecture: {fr: "On lit la fonction de répartition à l'envers", en: "Read the distribution function backwards"}
+    voix:
+      fr: ["Définition. Soit q un nombre strictement compris entre zéro et un. Le quantile d'ordre q de X est le plus petit réel x q tel que F de x q soit supérieur ou égal à q. Si F est continue et strictement croissante, c'est l'unique solution de l'équation F de x q égale q. La médiane est le quantile d'ordre zéro virgule cinq, et le quatre-vingt-quinzième centile est le quantile d'ordre zéro virgule quatre-vingt-quinze.",
+           "En clair, on lit la fonction de répartition à l'envers. On part de la hauteur q sur l'axe vertical, on va horizontalement jusqu'à la courbe, puis on descend lire x q. Une proportion q des valeurs est en dessous, et une proportion un moins q au-dessus."]
+      en: ["Definition. Let q be a number strictly between zero and one. The percentile of order q of X is the smallest real x q such that F of x q is greater than or equal to q. If F is continuous and strictly increasing, it is the unique solution of the equation F of x q equals q. The median is the percentile of order zero point five, and the ninety-fifth percentile is the percentile of order zero point nine five.",
+           "Put simply, we read the distribution function backwards. We start from the height q on the vertical axis, go across to the curve, then go down to read x q. A proportion q of the values lies below, and a proportion one minus q above."]
+
+  - type: vecto
+    titre: {fr: "EXEMPLE 2.1", en: "EXAMPLE 2.1"}
+    sous_titre: {fr: "le 90e centile d'une loi de Pareto", en: "the 90th percentile of a Pareto distribution"}
+    animation: repartition
+    donnees: {loi: pareto, alpha: 3, theta: 2000, quantile: 0.9}
+    etapes: [[0, 0.3], [0, 0.8], [1, 0.1]]
+    perso: marvette-presente
+    bulle: {fr: "90 % en dessous !", en: "90% below!"}
+    a_bulle: [1, 0.5]
+    voix:
+      fr: ["Exemple résolu. Comme dans la vidéo dix, le montant X d'un sinistre suit la loi de Pareto de paramètres alpha égale trois et thêta égale deux mille. Sa queue vaut deux mille sur x plus deux mille, au cube, donc F de x égale un moins cette queue.",
+           "On cherche le quatre-vingt-dixième centile. On pose F de x égale zéro virgule neuf, donc la queue vaut zéro virgule un. Deux mille sur x plus deux mille, au cube, égale zéro virgule un. On prend la racine cubique et l'on inverse. X plus deux mille égale deux mille fois dix puissance un tiers, soit deux mille fois deux virgule un cinq quatre quatre, environ quatre mille trois cent neuf. Le centile vaut environ deux mille trois cent neuf euros.",
+           "Seulement dix pour cent des sinistres dépassent deux mille trois cent neuf euros. C'est un bon seuil pour la réassurance de Marvette."]
+      en: ["Worked example. As in video ten, the amount X of a claim follows the Pareto distribution with parameters alpha equals three and theta equals two thousand. Its tail is two thousand over x plus two thousand, cubed, so F of x equals one minus this tail.",
+           "We look for the ninetieth percentile. We set F of x equals zero point nine, so the tail equals zero point one. Two thousand over x plus two thousand, cubed, equals zero point one. We take the cube root and invert. X plus two thousand equals two thousand times ten to the power one third, that is two thousand times two point one five four four, about four thousand three hundred and nine. The percentile is about two thousand three hundred and nine.",
+           "Only ten percent of the claims exceed two thousand three hundred and nine. It is a good threshold for Marvette's reinsurance."]
+
+  - type: calcul
+    titre: {fr: "EXEMPLE 2.2", en: "EXAMPLE 2.2"}
+    sous_titre: {fr: "quantiles d'une variable discrète", en: "percentiles of a discrete variable"}
+    taille: 50
+    lignes:
+      - {tex: {fr: 'F(0)=0{,}5\qquad F(1)=0{,}8\qquad F(2)=1', en: 'F(0)=0.5\qquad F(1)=0.8\qquad F(2)=1'}, a: [0, 0.5]}
+      - {tex: {fr: '\text{médiane : }F(0)=0{,}5\geq 0{,}5\ \Rightarrow\ x_{0{,}5}=0', en: '\text{median: }F(0)=0.5\geq 0.5\ \Rightarrow\ x_{0.5}=0'}, a: [1, 0.3]}
+    resultat: {tex: {fr: 'x_{0{,}9}\ :\ F(1)=0{,}8<0{,}9\leq F(2)\ \Rightarrow\ x_{0{,}9}=2', en: 'x_{0.9}:\ F(1)=0.8<0.9\leq F(2)\ \Rightarrow\ x_{0.9}=2'}, a: [2, 0.3]}
+    voix:
+      fr: ["Exemple résolu, avec le nombre de sinistres N de l'exemple un point un. Son escalier vaut zéro virgule cinq en zéro, zéro virgule huit en un et un en deux.",
+           "Pour une variable discrète, l'équation F égale q n'a souvent pas de solution, car F saute. On prend le plus petit x où F atteint ou dépasse q. Pour la médiane, F de zéro vaut déjà zéro virgule cinq, donc la médiane vaut zéro.",
+           "Pour le quatre-vingt-dixième centile, F de un vaut zéro virgule huit, encore moins que zéro virgule neuf, et F de deux vaut un. Le centile vaut donc deux. On ne fait jamais d'interpolation entre les marches."]
+      en: ["Worked example, with the number of claims N of example one point one. Its staircase equals zero point five at zero, zero point eight at one and one at two.",
+           "For a discrete variable, the equation F equals q often has no solution, because F jumps. We take the smallest x where F reaches or exceeds q. For the median, F of zero is already zero point five, so the median is zero.",
+           "For the ninetieth percentile, F of one is zero point eight, still less than zero point nine, and F of two is one. So the percentile is two. We never interpolate between the steps."]
+
+  - type: erreur
+    titre: {fr: "ERREUR FRÉQUENTE", en: "COMMON MISTAKE"}
+    bulle: {fr: "x_0,9 = F(0,9) ?", en: "x_0.9 = F(0.9)?"}
+    faux: {fr: 'x_{0{,}9}=F(0{,}9)\approx 0{,}0013', en: 'x_{0.9}=F(0.9)\approx 0.0013'}
+    explication: {fr: '\text{On cherche un montant : il faut résoudre }F(x)=0{,}9', en: '\text{We want an amount: solve }F(x)=0.9'}
+    cartouche: {fr: "Un quantile est une valeur de X, pas une probabilité.", en: "A percentile is a value of X, not a probability."}
+    correction: {fr: 'F(x_{0{,}9})=0{,}9\ \Rightarrow\ x_{0{,}9}=2000\,(10^{1/3}-1)\approx 2309', en: 'F(x_{0.9})=0.9\ \Rightarrow\ x_{0.9}=2000\,(10^{1/3}-1)\approx 2{,}309'}
+    voix:
+      fr: ["Erreur fréquente, calculer F de zéro virgule neuf au lieu de résoudre une équation. Certains remplacent x par zéro virgule neuf dans la fonction de répartition, et trouvent une probabilité minuscule, environ zéro virgule zéro zéro un trois.",
+           "C'est faux. F transforme un montant en probabilité. Le quantile fait l'inverse, il transforme une probabilité en montant. Il faut résoudre F de x égale zéro virgule neuf, et l'on retrouve environ deux mille trois cent neuf euros. Un quantile s'exprime dans l'unité de X, ici en euros."]
+      en: ["A common mistake is computing F of zero point nine instead of solving an equation. Some plug zero point nine into the distribution function, and find a tiny probability, about zero point zero zero one three.",
+           "It is wrong. F turns an amount into a probability. The percentile does the opposite, it turns a probability into an amount. We must solve F of x equals zero point nine, and we find again about two thousand three hundred and nine. A percentile is expressed in the unit of X, here in currency."]
+
+  - type: exercice
+    sous_titre: {fr: "exercice 2.1 · application", en: "exercise 2.1 · direct application"}
+    pause: 8
+    enonce:
+      fr: "Coût d'un sinistre : exponentielle de moyenne 1 000 €.\nQuel est le 95e centile du coût ?"
+      en: "Cost of a claim: exponential distribution with mean 1,000.\nWhat is the 95th percentile of the cost?"
+    taille: 52
+    lignes:
+      - {tex: {fr: '1-e^{-x/1000}=0{,}95\ \Rightarrow\ e^{-x/1000}=0{,}05\ \Rightarrow\ x=-1000\,\ln 0{,}05', en: '1-e^{-x/1000}=0.95\ \Rightarrow\ e^{-x/1000}=0.05\ \Rightarrow\ x=-1000\,\ln 0.05'}, a: [1, 0.5]}
+    resultat: {tex: {fr: 'x_{0{,}95}=1000\,\ln 20\approx 2\,996\ \text{€}', en: 'x_{0.95}=1000\,\ln 20\approx 2{,}996'}}
+    voix:
+      fr: ["À toi ! Le coût d'un sinistre suit la loi exponentielle de moyenne mille euros, donc de paramètre lambda égale un millième. Calcule le quatre-vingt-quinzième centile du coût. Mets la vidéo sur pause.",
+           "La fonction de répartition vaut un moins e puissance moins x sur mille. On pose qu'elle vaut zéro virgule quatre-vingt-quinze. Alors e puissance moins x sur mille égale zéro virgule zéro cinq. On prend le logarithme népérien, et x égale moins mille fois logarithme de zéro virgule zéro cinq.",
+           "Moins logarithme de zéro virgule zéro cinq, c'est logarithme de vingt, environ deux virgule neuf neuf cinq sept. Le centile vaut environ deux mille neuf cent quatre-vingt-seize euros. Cinq pour cent des sinistres coûtent plus que cela."]
+      en: ["Your turn! The cost of a claim follows the exponential distribution with mean one thousand, so with parameter lambda equals one thousandth. Compute the ninety-fifth percentile of the cost. Pause the video.",
+           "The distribution function is one minus e to the minus x over one thousand. We set it equal to zero point nine five. Then e to the minus x over one thousand equals zero point zero five. We take the natural logarithm, and x equals minus one thousand times the logarithm of zero point zero five.",
+           "Minus the logarithm of zero point zero five is the logarithm of twenty, about two point nine nine five seven. The percentile is about two thousand nine hundred and ninety-six. Five percent of the claims cost more than that."]
+
+  - type: exercice
+    sous_titre: {fr: "exercice 2.2 · type examen", en: "exercise 2.2 · exam style"}
+    pause: 8
+    enonce:
+      fr: "Sinistre X : loi de Pareto, alpha = 2, theta = 500.\nQuel est le 99e centile de X ?"
+      en: "Claim X: Pareto distribution, alpha = 2, theta = 500.\nWhat is the 99th percentile of X?"
+    taille: 52
+    lignes:
+      - {tex: {fr: '\left(\dfrac{500}{x+500}\right)^2=0{,}01\ \Rightarrow\ \dfrac{500}{x+500}=0{,}1\ \Rightarrow\ x+500=5000', en: '\left(\dfrac{500}{x+500}\right)^2=0.01\ \Rightarrow\ \dfrac{500}{x+500}=0.1\ \Rightarrow\ x+500=5000'}, a: [1, 0.5]}
+    resultat: {tex: {fr: 'x_{0{,}99}=4\,500\ \text{€}', en: 'x_{0.99}=4{,}500'}}
+    voix:
+      fr: ["Exercice de type examen. Chez Actu-Basics Assurance, entreprise fictive, le montant X d'un sinistre suit la loi de Pareto de paramètres alpha égale deux et thêta égale cinq cents. Calcule le quatre-vingt-dix-neuvième centile. Mets la vidéo sur pause.",
+           "On pose F de x égale zéro virgule quatre-vingt-dix-neuf, donc la queue vaut zéro virgule zéro un. Cinq cents sur x plus cinq cents, au carré, égale zéro virgule zéro un. On prend la racine carrée, cinq cents sur x plus cinq cents égale zéro virgule un. Donc x plus cinq cents égale cinq mille.",
+           "Le centile vaut quatre mille cinq cents euros. Un sinistre sur cent dépasse quatre mille cinq cents euros, neuf fois le paramètre thêta. C'est la queue épaisse de la loi de Pareto."]
+      en: ["Exam-style exercise. At Actu-Basics Insurance, a fictional company, the amount X of a claim follows the Pareto distribution with parameters alpha equals two and theta equals five hundred. Compute the ninety-ninth percentile. Pause the video.",
+           "We set F of x equals zero point nine nine, so the tail equals zero point zero one. Five hundred over x plus five hundred, squared, equals zero point zero one. We take the square root, five hundred over x plus five hundred equals zero point one. So x plus five hundred equals five thousand.",
+           "The percentile is four thousand five hundred. One claim in a hundred exceeds four thousand five hundred, nine times the parameter theta. This is the heavy tail of the Pareto distribution."]
+
+  # ------------------------------------------------------------------ chapitre 3 · changement de variable
+  - type: scene
+    titre: {fr: "CHAPITRE 3", en: "CHAPTER 3"}
+    sous_titre: {fr: "le changement de variable", en: "transformations"}
+    decor: bureau-assurance
+    decor_trace: true
+    ambiance: bureau
+    profondeur: 24
+    objets: [{nom: calculatrice, x: 1000, y: 700, hauteur: 140, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: andrea-montre, x: 330, hauteur: 560}, {nom: lina-reflechie, x: 1600, hauteur: 540, a: [1, 0.0]}]
+    bulles: [{texte: {fr: "Quelle loi pour Y = g(X) ?", en: "Which distribution for Y = g(X)?"}, x: 1280, y: 240, largeur: 440, a: [1, 0.2]}]
+    voix:
+      fr: ["Chapitre trois. À la fin de ce chapitre, tu sauras trouver la loi d'une variable transformée Y égale g de X. Andrea montre que les assureurs transforment sans cesse leurs variables, avec l'inflation, un changement de monnaie ou un carré.",
+           "Lina se demande quelle est la loi de Y quand on connaît celle de X. La méthode la plus sûre passe par la fonction de répartition."]
+      en: ["Chapter three. By the end of this chapter, you will be able to find the distribution of a transformed variable Y equals g of X. Andrea shows that insurers keep transforming their variables, with inflation, a change of currency or a square.",
+           "Lina wonders what the distribution of Y is when we know that of X. The safest method goes through the distribution function."]
+
+  - type: definition
+    style: tableau
+    perso_parle: false
+    titre: {fr: "THÉORÈME", en: "THEOREM"}
+    sous_titre: {fr: "méthode de la fonction de répartition", en: "the distribution function method"}
+    hypotheses:
+      fr: "Soit Y = g(X) avec g strictement croissante. Alors F_Y(y) = P(g(X) au plus y) = P(X au plus h(y)) = F_X(h(y)), où h est la réciproque de g, et les quantiles suivent : y_q = g(x_q). Si X a une densité, on dérive (avec une valeur absolue si g est décroissante) :"
+      en: "Let Y = g(X) with g strictly increasing. Then F_Y(y) = P(g(X) at most y) = P(X at most h(y)) = F_X(h(y)), where h is the inverse of g, and percentiles follow: y_q = g(x_q). If X has a density, differentiate (with an absolute value if g is decreasing):"
+    formule: 'F_Y(y)=F_X\!\left(g^{-1}(y)\right)\qquad f_Y(y)=f_X\!\left(g^{-1}(y)\right)\left|\dfrac{d}{dy}g^{-1}(y)\right|'
+    lecture: {fr: "On isole X dans l'événement, puis on dérive", en: "Isolate X inside the event, then differentiate"}
+    voix:
+      fr: ["Théorème, la méthode de la fonction de répartition. Soit Y égale g de X, avec g strictement croissante. La fonction de répartition de Y en y est la probabilité que g de X soit au plus y. Comme g est croissante, c'est la probabilité que X soit au plus g moins un de y, la réciproque de g. Donc F Y de y égale F X de g moins un de y.",
+           "Conséquence directe, les quantiles suivent la transformation. Si F X de x q vaut q, alors F Y de g de x q vaut aussi q. Le quantile de Y est g du quantile de X.",
+           "Si X a une densité, on dérive avec la règle de dérivation d'une fonction composée. La densité de Y est f X de g moins un de y, fois la dérivée de g moins un. Si g est décroissante, l'inégalité se retourne, F Y de y vaut un moins F X de g moins un de y, et l'on met une valeur absolue sur la dérivée."]
+      en: ["Theorem, the distribution function method. Let Y equals g of X, with g strictly increasing. The distribution function of Y at y is the probability that g of X is at most y. Since g is increasing, it is the probability that X is at most g inverse of y, the inverse function of g. So F Y of y equals F X of g inverse of y.",
+           "A direct consequence, percentiles follow the transformation. If F X of x q is q, then F Y of g of x q is q as well. The percentile of Y is g of the percentile of X.",
+           "If X has a density, we differentiate with the chain rule. The density of Y is f X of g inverse of y, times the derivative of g inverse. If g is decreasing, the inequality flips, F Y of y is one minus F X of g inverse of y, and we put an absolute value on the derivative."]
+
+  - type: calcul
+    titre: {fr: "EXEMPLE 3.1", en: "EXAMPLE 3.1"}
+    sous_titre: {fr: "le carré d'une variable uniforme", en: "the square of a uniform variable"}
+    taille: 50
+    lignes:
+      - {tex: {fr: 'X\sim\mathcal{U}[0\,;1],\ Y=X^2\ :\ F_Y(y)=P(X^2\leq y)=P(X\leq\sqrt{y})=\sqrt{y}', en: 'X\sim\mathcal{U}[0,1],\ Y=X^2:\ F_Y(y)=P(X^2\leq y)=P(X\leq\sqrt{y})=\sqrt{y}'}, a: [0, 0.5]}
+      - {tex: {fr: 'f_Y(y)=\dfrac{1}{2\sqrt{y}}\quad\text{pour }0<y\leq 1', en: 'f_Y(y)=\dfrac{1}{2\sqrt{y}}\quad\text{for }0<y\leq 1'}, a: [1, 0.3]}
+    resultat: {tex: {fr: 'P(Y\leq 0{,}25)=\sqrt{0{,}25}=0{,}5\qquad\text{médiane de }Y=0{,}5^2=0{,}25', en: 'P(Y\leq 0.25)=\sqrt{0.25}=0.5\qquad\text{median of }Y=0.5^2=0.25'}, a: [2, 0.3]}
+    voix:
+      fr: ["Exemple résolu. X suit la loi uniforme sur l'intervalle de zéro à un, et Y égale X au carré. Pour y entre zéro et un, la probabilité que X au carré soit au plus y est la probabilité que X soit au plus racine de y, car X est positif. Pour la loi uniforme, elle vaut racine de y.",
+           "On dérive. La densité de Y vaut un sur deux racine de y, pour y entre zéro exclu et un. Elle est très grande près de zéro. Élever au carré un nombre entre zéro et un le rapproche de zéro, donc les valeurs de Y s'entassent près de zéro.",
+           "Par exemple, la probabilité que Y soit au plus zéro virgule vingt-cinq vaut racine de zéro virgule vingt-cinq, soit zéro virgule cinq. La médiane de Y est donc zéro virgule vingt-cinq, le carré de la médiane de X. Les quantiles suivent bien la transformation."]
+      en: ["Worked example. X follows the uniform distribution on the interval from zero to one, and Y equals X squared. For y between zero and one, the probability that X squared is at most y is the probability that X is at most the square root of y, because X is positive. For the uniform distribution, it equals the square root of y.",
+           "We differentiate. The density of Y is one over two times the square root of y, for y between zero excluded and one. It is very large near zero. Squaring a number between zero and one brings it closer to zero, so the values of Y pile up near zero.",
+           "For example, the probability that Y is at most zero point two five is the square root of zero point two five, that is zero point five. So the median of Y is zero point two five, the square of the median of X. Percentiles do follow the transformation."]
+
+  - type: calcul
+    titre: {fr: "EXEMPLE 3.2", en: "EXAMPLE 3.2"}
+    sous_titre: {fr: "une transformation décroissante", en: "a decreasing transformation"}
+    taille: 50
+    lignes:
+      - {tex: {fr: 'X\sim\mathcal{E}(1),\ Y=e^{-X}\ :\ F_Y(y)=P(e^{-X}\leq y)=P(X\geq -\ln y)', en: 'X\sim\mathrm{Exp}(1),\ Y=e^{-X}:\ F_Y(y)=P(e^{-X}\leq y)=P(X\geq -\ln y)'}, a: [0, 0.5]}
+      - {tex: {fr: '=e^{-(-\ln y)}=e^{\ln y}=y\quad\text{pour }0<y<1', en: '=e^{-(-\ln y)}=e^{\ln y}=y\quad\text{for }0<y<1'}, a: [1, 0.3]}
+    resultat: {tex: {fr: 'Y\sim\mathcal{U}[0\,;1]', en: 'Y\sim\mathcal{U}[0,1]'}, a: [2, 0.2]}
+    voix:
+      fr: ["Exemple résolu, avec une transformation décroissante. X suit la loi exponentielle de paramètre un, et Y égale e puissance moins X. Y est au plus y quand e puissance moins X est au plus y, c'est-à-dire, en prenant le logarithme et en changeant de signe, quand X est au moins moins logarithme de y. L'inégalité s'est retournée.",
+           "Par la queue de la loi exponentielle, cette probabilité vaut e puissance moins, moins logarithme de y, c'est-à-dire e puissance logarithme de y, soit y, pour y entre zéro et un.",
+           "Surprise, F Y de y égale y. C'est la fonction de répartition de la loi uniforme sur zéro un. Une transformation bien choisie peut changer complètement la forme d'une loi. C'est ainsi que les ordinateurs simulent des lois à partir de nombres uniformes."]
+      en: ["Worked example, with a decreasing transformation. X follows the exponential distribution with parameter one, and Y equals e to the minus X. Y is at most y when e to the minus X is at most y, that is, taking the logarithm and changing the sign, when X is at least minus the logarithm of y. The inequality has flipped.",
+           "By the tail of the exponential distribution, this probability equals e to the minus, minus logarithm of y, that is e to the logarithm of y, which is y, for y between zero and one.",
+           "Surprise, F Y of y equals y. It is the distribution function of the uniform distribution on zero one. A well-chosen transformation can completely change the shape of a distribution. This is how computers simulate distributions from uniform numbers."]
+
+  - type: erreur
+    titre: {fr: "ERREUR FRÉQUENTE", en: "COMMON MISTAKE"}
+    bulle: {fr: "Oublier la dérivée ?", en: "Forget the derivative?"}
+    faux: {fr: 'Y=2X\ :\ f_Y(y)=f_X(y/2)=1\ \text{sur }[0\,;2]', en: 'Y=2X:\ f_Y(y)=f_X(y/2)=1\ \text{on }[0,2]'}
+    explication: {fr: '\text{L’aire vaudrait 2 : il manque le facteur }\dfrac{d}{dy}\,\dfrac{y}{2}=\dfrac{1}{2}', en: '\text{The area would be 2: the factor }\dfrac{d}{dy}\,\dfrac{y}{2}=\dfrac{1}{2}\text{ is missing}'}
+    cartouche: {fr: "Vérifie toujours que l'aire sous la nouvelle densité vaut 1.", en: "Always check that the area under the new density is 1."}
+    correction: {fr: 'f_Y(y)=f_X\!\left(\dfrac{y}{2}\right)\times\dfrac{1}{2}=\dfrac{1}{2}\ \text{sur }[0\,;2]', en: 'f_Y(y)=f_X\!\left(\dfrac{y}{2}\right)\times\dfrac{1}{2}=\dfrac{1}{2}\ \text{on }[0,2]'}
+    voix:
+      fr: ["Erreur fréquente, oublier la dérivée de la réciproque. X suit la loi uniforme sur zéro un et Y égale deux X. Certains remplacent seulement x par y sur deux dans la densité, et trouvent une densité égale à un sur l'intervalle de zéro à deux.",
+           "C'est faux. L'aire sous cette prétendue densité vaudrait deux, pas un. En étirant les valeurs sur un intervalle deux fois plus long, la probabilité s'étale et la densité est divisée par deux. Il faut multiplier par la dérivée de y sur deux, un demi. La bonne densité vaut un demi sur l'intervalle de zéro à deux. Vérifie toujours que l'aire totale vaut un."]
+      en: ["A common mistake is forgetting the derivative of the inverse. X follows the uniform distribution on zero one and Y equals two X. Some only replace x by y over two in the density, and find a density equal to one on the interval from zero to two.",
+           "It is wrong. The area under this so-called density would be two, not one. By stretching the values over an interval twice as long, the probability spreads out and the density is divided by two. We must multiply by the derivative of y over two, one half. The correct density is one half on the interval from zero to two. Always check that the total area is one."]
+
+  - type: qcm
+    sous_titre: {fr: "exercice 3.1 · piège", en: "exercise 3.1 · trap"}
+    pause: 8
+    enonce:
+      fr: "X suit la loi uniforme sur [0 ; 10] et Y = 2X + 3. Que vaut P(Y au plus égal à 13) ?"
+      en: "X follows the uniform distribution on [0, 10] and Y = 2X + 3. What is P(Y at most 13)?"
+    choix:
+      - {fr: "0,65", en: "0.65"}
+      - {fr: "1,3", en: "1.3"}
+      - {fr: "0,5", en: "0.5"}
+      - {fr: "1", en: "1"}
+    bonne: 2
+    barrer: [{choix: 1, a: [1, 0.2]}, {choix: 0, a: [1, 0.5]}, {choix: 3, a: [1, 0.8]}]
+    a_bonne: [2, 0.3]
+    voix:
+      fr: ["À toi ! X suit la loi uniforme sur l'intervalle de zéro à dix, et Y égale deux X plus trois. Quelle est la probabilité que Y soit au plus treize ? Mets la vidéo sur pause.",
+           "Un virgule trois est impossible, une probabilité ne dépasse jamais un. Zéro virgule soixante-cinq vient d'un oubli du plus trois, treize divisé par deux, six virgule cinq. Et un vient d'un oubli de la division par deux.",
+           "La bonne réponse est C. On isole X. Deux X plus trois au plus treize équivaut à deux X au plus dix, donc X au plus cinq. Pour la loi uniforme sur zéro dix, cette probabilité vaut cinq sur dix, zéro virgule cinq."]
+      en: ["Your turn! X follows the uniform distribution on the interval from zero to ten, and Y equals two X plus three. What is the probability that Y is at most thirteen? Pause the video.",
+           "One point three is impossible, a probability never exceeds one. Zero point six five comes from forgetting the plus three, thirteen divided by two, six point five. And one comes from forgetting to divide by two.",
+           "The right answer is C. We isolate X. Two X plus three at most thirteen is the same as two X at most ten, so X at most five. For the uniform distribution on zero ten, this probability is five over ten, zero point five."]
+
+  - type: exercice
+    sous_titre: {fr: "exercice 3.2 · type examen", en: "exercise 3.2 · exam style"}
+    pause: 8
+    enonce:
+      fr: "X : loi exponentielle de moyenne 2, et Y = X².\n(a) P(Y > 9) ? (b) Médiane de Y ? (c) Densité de Y ?"
+      en: "X: exponential distribution with mean 2, and Y = X².\n(a) P(Y > 9)? (b) Median of Y? (c) Density of Y?"
+    taille: 48
+    lignes:
+      - {tex: {fr: '(a)\ P(X^2>9)=P(X>3)=e^{-3/2}\approx 0{,}2231\qquad (b)\ (2\ln 2)^2\approx 1{,}922', en: '(a)\ P(X^2>9)=P(X>3)=e^{-3/2}\approx 0.2231\qquad (b)\ (2\ln 2)^2\approx 1.922'}, a: [1, 0.5]}
+    resultat: {tex: {fr: '(c)\ F_Y(y)=1-e^{-\sqrt{y}/2}\ \Rightarrow\ f_Y(y)=\dfrac{e^{-\sqrt{y}/2}}{4\sqrt{y}}\quad (y>0)', en: '(c)\ F_Y(y)=1-e^{-\sqrt{y}/2}\ \Rightarrow\ f_Y(y)=\dfrac{e^{-\sqrt{y}/2}}{4\sqrt{y}}\quad (y>0)'}}
+    voix:
+      fr: ["Exercice de type examen. X suit la loi exponentielle de moyenne deux, et Y égale X au carré. Calcule la probabilité que Y dépasse neuf, la médiane de Y, puis la densité de Y. Mets la vidéo sur pause.",
+           "Pour la question a, comme X est positif, Y dépasse neuf quand X dépasse trois. La queue de la loi exponentielle donne e puissance moins trois demis, environ zéro virgule deux deux trois un. Pour la question b, le carré est croissant sur les nombres positifs, donc la médiane de Y est le carré de la médiane de X. Celle-ci vaut deux fois logarithme de deux, et son carré vaut environ un virgule neuf deux deux.",
+           "Pour la question c, F Y de y égale la probabilité que X soit au plus racine de y, soit un moins e puissance moins racine de y sur deux. On dérive avec la règle de la fonction composée. La dérivée de racine de y sur deux vaut un sur quatre racine de y, d'où la densité e puissance moins racine de y sur deux, divisé par quatre racine de y, pour y positif."]
+      en: ["Exam-style exercise. X follows the exponential distribution with mean two, and Y equals X squared. Compute the probability that Y exceeds nine, the median of Y, then the density of Y. Pause the video.",
+           "For question a, since X is positive, Y exceeds nine when X exceeds three. The tail of the exponential distribution gives e to the minus three halves, about zero point two two three one. For question b, squaring is increasing on positive numbers, so the median of Y is the square of the median of X. That one is two times the logarithm of two, and its square is about one point nine two two.",
+           "For question c, F Y of y equals the probability that X is at most the square root of y, that is one minus e to the minus square root of y over two. We differentiate with the chain rule. The derivative of the square root of y over two is one over four times the square root of y, hence the density e to the minus square root of y over two, divided by four times the square root of y, for positive y."]
+
+  # ------------------------------------------------------------------ synthèse (question d'ouverture)
+  - type: exercice
+    sous_titre: {fr: "synthèse · type examen", en: "review · exam style"}
+    pause: 8
+    enonce:
+      fr: "X : exponentielle de moyenne 1 000 €. Y = 1,1 X (inflation de 10 %).\n(a) Loi de Y ? (b) Médiane et 95e centile de Y ?"
+      en: "X: exponential, mean 1,000. Y = 1.1 X (10% inflation).\n(a) Distribution of Y? (b) Median and 95th percentile of Y?"
+    taille: 50
+    lignes:
+      - {tex: {fr: '(a)\ F_Y(y)=P\!\left(X\leq\dfrac{y}{1{,}1}\right)=1-e^{-y/1100}\quad\text{: exponentielle de moyenne }1\,100', en: '(a)\ F_Y(y)=P\!\left(X\leq\dfrac{y}{1.1}\right)=1-e^{-y/1100}\quad\text{: exponential with mean }1{,}100'}, a: [1, 0.5]}
+    resultat: {tex: {fr: '(b)\ 1100\ln 2\approx 762\ \text{€}\qquad 1100\ln 20\approx 3\,295\ \text{€}', en: '(b)\ 1100\ln 2\approx 762\qquad 1100\ln 20\approx 3{,}295'}}
+    voix:
+      fr: ["Exercice de synthèse, c'est la question du début. Le coût X d'un sinistre suit la loi exponentielle de moyenne mille euros, et le coût de l'an prochain vaut Y égale un virgule un fois X. Trouve la loi de Y, puis sa médiane et son quatre-vingt-quinzième centile. Mets la vidéo sur pause.",
+           "Par la méthode de la fonction de répartition, Y est au plus y quand X est au plus y sur un virgule un. On obtient un moins e puissance moins y sur mille cent. Y suit donc la loi exponentielle de moyenne mille cent euros. L'inflation multiplie la moyenne par un virgule un.",
+           "Les quantiles suivent la transformation. La médiane de X vaut mille fois logarithme de deux, et celle de Y mille cent fois logarithme de deux, environ sept cent soixante-deux euros. Le quatre-vingt-quinzième centile de Y vaut mille cent fois logarithme de vingt, environ trois mille deux cent quatre-vingt-quinze euros. John a sa réponse."]
+      en: ["Review exercise, this is the question from the start. The cost X of a claim follows the exponential distribution with mean one thousand, and next year's cost is Y equals one point one times X. Find the distribution of Y, then its median and its ninety-fifth percentile. Pause the video.",
+           "With the distribution function method, Y is at most y when X is at most y over one point one. We get one minus e to the minus y over one thousand one hundred. So Y follows the exponential distribution with mean one thousand one hundred. Inflation multiplies the mean by one point one.",
+           "Percentiles follow the transformation. The median of X is one thousand times the logarithm of two, and that of Y is one thousand one hundred times the logarithm of two, about seven hundred and sixty-two. The ninety-fifth percentile of Y is one thousand one hundred times the logarithm of twenty, about three thousand two hundred and ninety-five. John has his answer."]
+
+  - type: vecto
+    titre: {fr: "SYNTHÈSE", en: "REVIEW"}
+    sous_titre: {fr: "le 95e centile après inflation", en: "the 95th percentile after inflation"}
+    animation: repartition
+    donnees: {loi: exponentielle, lambda: 0.000909090909, quantile: 0.95}
+    etapes: [[0, 0.2], [0, 0.6], [1, 0.1]]
+    perso: john-presente
+    bulle: {fr: "Environ 3 295 € !", en: "About 3,295!"}
+    a_bulle: [1, 0.6]
+    voix:
+      fr: ["Voyons-le en image. En haut, la densité du coût de l'an prochain, exponentielle de moyenne mille cent euros. En bas, sa fonction de répartition se trace à mesure que l'aire s'accumule.",
+           "On part de la hauteur zéro virgule quatre-vingt-quinze, on rejoint la courbe, puis on descend. Le quatre-vingt-quinzième centile vaut environ trois mille deux cent quatre-vingt-quinze euros. Seuls cinq pour cent des sinistres de l'an prochain dépasseront ce montant."]
+      en: ["Let us see it in a picture. At the top, the density of next year's cost, exponential with mean one thousand one hundred. At the bottom, its distribution function is drawn as the area builds up.",
+           "We start from the height zero point nine five, go across to the curve, then go down. The ninety-fifth percentile is about three thousand two hundred and ninety-five. Only five percent of next year's claims will exceed this amount."]
+
+  # ------------------------------------------------------------------ clôture
+  - type: scene
+    titre: {fr: "RÉSUMÉ", en: "SUMMARY"}
+    x_liste: 640
+    liste:
+      - {texte: {fr: "F(x) = P(X au plus x), et F' = f", en: "F(x) = P(X at most x), and F' = f"}, a: [0, 0.3]}
+      - {texte: {fr: "P(X dans ]a ; b]) = F(b) − F(a)", en: "P(X in (a, b]) = F(b) − F(a)"}, a: [0, 0.8]}
+      - {texte: {fr: "Quantile : plus petit x où F atteint q", en: "Percentile: smallest x where F reaches q"}, a: [1, 0.2]}
+      - {texte: {fr: "Y = g(X) : isoler X, puis dériver", en: "Y = g(X): isolate X, then differentiate"}, a: [2, 0.1]}
+    persos: [{nom: marvette-joie, x: 330, hauteur: 540}]
+    voix:
+      fr: ["Résumons. La fonction de répartition F de x est la probabilité que X soit au plus x. Elle monte de zéro à un, en escalier pour une variable discrète, et sa dérivée est la densité pour une variable continue. La probabilité d'un intervalle est une différence de valeurs de F.",
+           "Le quantile d'ordre q est le plus petit x où F atteint q. On lit F à l'envers, sans interpoler entre les marches d'un escalier.",
+           "Pour Y égale g de X, on isole X dans l'événement, puis on dérive, sans oublier la dérivée de la réciproque. Pour une transformation croissante, les quantiles suivent, le quantile de Y est g du quantile de X."]
+      en: ["Let us sum up. The distribution function F of x is the probability that X is at most x. It goes up from zero to one, as a staircase for a discrete variable, and its derivative is the density for a continuous variable. The probability of an interval is a difference of values of F.",
+           "The percentile of order q is the smallest x where F reaches q. We read F backwards, without interpolating between the steps of a staircase.",
+           "For Y equals g of X, we isolate X inside the event, then differentiate, without forgetting the derivative of the inverse. For an increasing transformation, percentiles follow, the percentile of Y is g of the percentile of X."]
+
+  - type: retenir
+    bruitages: [{nom: jingle, a: [2, 1.0, 0.4], volume: 2.5}]
+    pause_fin: 3.0
+    formule: 'F_Y(y)=F_X\!\left(g^{-1}(y)\right)\qquad y_q=g(x_q)'
+    phrase:
+      fr: "Pour une transformation croissante, on isole X et les quantiles suivent."
+      en: "For an increasing transformation, isolate X and the percentiles follow."
+    bulle: {fr: "Ta réponse en commentaire !", en: "Your answer in the comments!"}
+    suite: {fr: "Vidéo 15 : Fonctions génératrices des moments", en: "Video 15: Moment generating functions"}
+    voix:
+      fr: ["À retenir, pour Y égale g de X avec g croissante, F Y de y égale F X de g moins un de y, et le quantile de Y est g du quantile de X.",
+           "Et toi, voici ta question. Si l'inflation était de vingt pour cent au lieu de dix, quelle serait la médiane du coût de l'an prochain ? Dis-le en commentaire ! Si cet épisode t'a aidé, clique sur j'aime, partage la vidéo et abonne-toi pour suivre le parcours probabilités.",
+           "Merci d'avoir suivi cet épisode, et bravo d'être allé jusqu'au bout ! Dans la prochaine vidéo, on découvrira les fonctions génératrices des moments, un outil puissant pour les sommes de variables. Merci de m'avoir suivi, et à très bientôt !"]
+      en: ["Key takeaway, for Y equals g of X with g increasing, F Y of y equals F X of g inverse of y, and the percentile of Y is g of the percentile of X.",
+           "Now here is your question. If inflation were twenty percent instead of ten, what would the median of next year's cost be? Tell us in the comments! If this episode helped you, like the video, share it and subscribe to follow the probability path.",
+           "Thanks for watching this episode, and well done for making it to the end! In the next video, we will discover moment generating functions, a powerful tool for sums of variables. Thank you for watching, and see you very soon!"]
+
+verifier:
+  - {expression: "0.5 + 0.3", attendu: 0.8, tolerance: 0.0000001, libelle: "Ex. 1.1 : F(1,5)"}
+  - {expression: "exp(-0.4) - exp(-1)", attendu: 0.3024, tolerance: 0.00005, libelle: "Ex. 1.3 : P(2 < T <= 5)"}
+  - {expression: "5 * log(2)", attendu: 3.47, tolerance: 0.005, libelle: "Ex. 1.2 : médiane"}
+  - {expression: "4/9 - 1/9", attendu: 0.3333, tolerance: 0.0005, libelle: "Exercice 1.1 a"}
+  - {expression: "2 * 3**2 / 2 / 9", attendu: 1, tolerance: 0.0000001, libelle: "Exercice 1.1 b : aire"}
+  - {expression: "2000 * 10**(1/3) - 2000", attendu: 2309, tolerance: 0.5, libelle: "Ex. 2.1 : 90e centile Pareto"}
+  - {expression: "10**(1/3)", attendu: 2.1544, tolerance: 0.00005, libelle: "Ex. 2.1 : racine cubique de 10"}
+  - {expression: "1 - (2000 / 2000.9)**3", attendu: 0.0013, tolerance: 0.00005, libelle: "Erreur : F(0,9)"}
+  - {expression: "1000 * log(20)", attendu: 2996, tolerance: 0.5, libelle: "Exercice 2.1"}
+  - {expression: "log(20)", attendu: 2.9957, tolerance: 0.00005, libelle: "Exercice 2.1 : ln 20"}
+  - {expression: "500 / sqrt(0.01) - 500", attendu: 4500, tolerance: 0.0000001, libelle: "Exercice 2.2"}
+  - {expression: "sqrt(0.25)", attendu: 0.5, tolerance: 0.0000001, libelle: "Ex. 3.1"}
+  - {expression: "(13 - 3) / 2 / 10", attendu: 0.5, tolerance: 0.0000001, libelle: "Exercice 3.1 (QCM)"}
+  - {expression: "exp(-1.5)", attendu: 0.2231, tolerance: 0.00005, libelle: "Exercice 3.2 a"}
+  - {expression: "(2 * log(2))**2", attendu: 1.922, tolerance: 0.0005, libelle: "Exercice 3.2 b"}
+  - {expression: "1100 * log(2)", attendu: 762, tolerance: 0.5, libelle: "Synthèse : médiane"}
+  - {expression: "1100 * log(20)", attendu: 3295, tolerance: 0.5, libelle: "Synthèse : 95e centile"}
+  - {expression: "1200 * log(2)", attendu: 832, tolerance: 0.5, libelle: "Question au public"}

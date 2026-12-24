@@ -520,8 +520,27 @@ def esperance_totale(d: dict) -> int:
         raise PageInvalide("vecto esperance_totale : probabilités des groupes de somme 1")
     return 5 if d.get("variance") else 4
 
+
+def repartition(d: dict) -> int:
+    """Fonction de répartition d'une loi continue (mêmes lois et paramètres que densite_aire) : la densité en haut,
+    puis l'aire cumulée qui balaie la densité pendant que la courbe de F(x) = P(X ≤ x) se trace en bas, puis le
+    « quantile » d'ordre q (0 < q < 1) lu à rebours : F(x_q) = q. Étapes : densité ; répartition ; quantile."""
+    _exiger(d, "loi", "quantile")
+    q = d["quantile"]
+    if not isinstance(q, (int, float)) or isinstance(q, bool) or not 0 < q < 1:
+        raise PageInvalide("vecto repartition : « quantile » strictement entre 0 et 1")
+    loi = d["loi"]
+    bornes = {"uniforme": [d.get("a"), d.get("b")], "puissance": [0, d.get("m")], "normale": ["-inf", d.get("mu")]}
+    d2 = {k: v for k, v in d.items() if k not in ("quantile", "x_max")}
+    d2["intervalle"] = bornes.get(loi, [0, "inf"])
+    d2["esperance"] = False
+    densite_aire(d2)
+    if "x_max" in d and (not isinstance(d["x_max"], (int, float)) or d["x_max"] <= 0):
+        raise PageInvalide("vecto repartition : « x_max » positif")
+    return 3
+
 ANIMATIONS = {f.__name__: f for f in (axe_tronque, double_echelle, surface, puissances_10, somme, ecarts_moyenne,
                                       fraction_grille, histogramme, evenements, deux_des, frequence,
                                       arbre_choix, cases_choix, venn, anniversaires, tableau_croise, arbre_proba, loi_discrete,
                                       binomiale_arbre, loi_comptage, densite_aire, loi_jointe,
-                                      somme_iid, esperance_totale)}
+                                      somme_iid, esperance_totale, repartition)}

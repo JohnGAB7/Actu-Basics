@@ -2164,8 +2164,106 @@ def esperance_totale(o, d):
     return [e_groupes, e_feuilles, e_produits, e_total] + etapes_v
 
 
+# ---------------------------------------------------------------- fonction de répartition et quantile
+def repartition(o, d):
+    mn, lg = o.mn, o.lg
+    x0, y0, x1, y1 = o.zone
+    f, F, (lo, hi), esp = _densite(d)
+    q = float(d["quantile"])
+    loi = d["loi"]
+    a_, b_ = (lo if not math.isinf(lo) else -1e9), (hi if not math.isinf(hi) else 1e12)
+    for _ in range(200):                       # quantile par dichotomie
+        m_ = (a_ + b_) / 2
+        if F(m_) < q:
+            a_ = m_
+        else:
+            b_ = m_
+    xq = (a_ + b_) / 2
+    if loi == "normale":
+        mu, sg = float(d["mu"]), float(d["sigma"])
+        xmin, xmax = mu - 4 * sg, mu + 4 * sg
+    elif loi == "uniforme":
+        w = hi - lo
+        xmin, xmax = min(0.0, lo - 0.25 * w), hi + 0.25 * w
+    elif loi == "puissance":
+        xmin, xmax = 0.0, hi * 1.2
+    elif loi == "lognormale":
+        xmin, xmax = 0.0, max(math.exp(float(d["mu"]) + 2 * float(d["sigma"])), xq * 1.3)
+    elif loi == "pareto":
+        xmin, xmax = 0.0, max(float(d["theta"]) * 4, xq * 1.3)
+    else:
+        xmin, xmax = 0.0, max(4 * esp, xq * 1.3)
+    xmax = float(d.get("x_max", xmax))
+    a_vis, b_vis = max(lo, xmin), min(hi, xmax)
+    if loi == "lognormale":
+        a_vis = max(a_vis, 1e-9)
+    gx0, gx1 = x0 + 140, x1 - 80
+    X = lambda x: gx0 + (x - xmin) / (xmax - xmin) * (gx1 - gx0)
+    # panneau du haut : densité
+    hy0, hy1 = y0 + 40, y0 + (y1 - y0) * 0.40
+    by0, by1 = y0 + (y1 - y0) * 0.50, y1 - 150
+    echant = [a_vis + (b_vis - a_vis) * i / 240 for i in range(241)]
+    fmax = max(f(x) for x in echant)
+    Yh = lambda v: hy1 - v / (fmax * 1.15) * (hy1 - hy0)
+    Yb = lambda v: by1 - v * (by1 - by0)
+    axe_h = mn.VGroup(mn.Line(o.px(gx0, hy1), o.px(gx1 + 20, hy1), color=ENCRE, stroke_width=TRAIT),
+                      mn.Line(o.px(gx0, hy1), o.px(gx0, hy0 - 10), color=ENCRE, stroke_width=TRAIT))
+    axe_b = mn.VGroup(mn.Line(o.px(gx0, by1), o.px(gx1 + 20, by1), color=ENCRE, stroke_width=TRAIT),
+                      mn.Line(o.px(gx0, by1), o.px(gx0, by0 - 20), color=ENCRE, stroke_width=TRAIT))
+    lab_f = o.formule("f(x)", taille=36).move_to(o.px(gx0 - 70, hy0 + 10))
+    lab_F = o.formule(r"F(x)=P(X\leq x)", taille=34).next_to(o.px(gx1, by0 - 48), mn.LEFT, buff=0)
+    un = mn.VGroup(mn.DashedLine(o.px(gx0, Yb(1)), o.px(gx1, Yb(1)), color=GRIS, stroke_width=3),
+                   o.formule("1", taille=32).move_to(o.px(gx0 - 30, Yb(1))),
+                   o.formule("0", taille=32).move_to(o.px(gx0 - 30, by1)))
+    pas_x = pas_joli(xmax - xmin, 6)
+    grad = mn.VGroup()
+    t = math.ceil(xmin / pas_x) * pas_x
+    while t <= xmax + 1e-9:
+        txt = _nbm(round(t, 6), lg, "card" if abs(t) >= 1000 else "x")
+        grad.add(o.formule(txt, taille=28).move_to(o.px(X(t), by1 + 32)))
+        t += pas_x
+    pts_f = [o.px(X(x), Yh(f(x))) for x in echant]
+    courbe_f = mn.VMobject(color=ALERTE, stroke_width=TRAIT).set_points_smoothly(pts_f)
+    tranches = mn.VGroup()
+    nt = 60
+    for i in range(nt):
+        u0 = a_vis + (b_vis - a_vis) * i / nt
+        u1 = a_vis + (b_vis - a_vis) * (i + 1) / nt
+        pts = [o.px(X(u0), hy1)] + [o.px(X(u0 + (u1 - u0) * k / 4), Yh(f(u0 + (u1 - u0) * k / 4))) for k in range(5)] + [o.px(X(u1), hy1)]
+        tranches.add(mn.Polygon(*pts, stroke_width=1.5, stroke_color="#CFE2F3", fill_color="#CFE2F3", fill_opacity=1))
+    xs_F = [xmin + (xmax - xmin) * i / 240 for i in range(241)]
+    courbe_F = mn.VMobject(color=BLEU, stroke_width=TRAIT).set_points_smoothly([o.px(X(x), Yb(F(x))) for x in xs_F])
+    # quantile
+    zone_q = [x for x in echant if x <= xq]
+    poly_q = mn.Polygon(*([o.px(X(a_vis), hy1)] + [o.px(X(x), Yh(f(x))) for x in zone_q] +
+                          [o.px(X(xq), Yh(f(xq))), o.px(X(xq), hy1)]),
+                        stroke_width=0, fill_color=OR, fill_opacity=0.9)
+    h_q = mn.DashedLine(o.px(gx0, Yb(q)), o.px(X(xq), Yb(q)), color=OR, stroke_width=5)
+    v_q = mn.DashedLine(o.px(X(xq), Yb(q)), o.px(X(xq), hy1), color=OR, stroke_width=5)
+    lab_q = o.formule(_nb(q, lg, "P"), taille=32, couleur="#B07A10").move_to(o.px(gx0 - (90 if q > 0.85 else 44), Yb(q)))
+    pt = mn.Dot(o.px(X(xq), Yb(q)), radius=o.lg_px(9), color=ALERTE)
+    approx = abs(round(xq, 3) - xq) > 1e-9
+    val = _nbm(round(xq, 1) if abs(xq) >= 1000 else round(xq, 3), lg, "card" if abs(xq) >= 1000 else "x")
+    carte = o.carte(o.formule(rf"F(x_q)={_nb(q, lg, 'P')}\ \Rightarrow\ x_q" + (r"\approx " if approx else "=") + val,
+                              taille=42), fond=OR, marge=14).move_to(o.px((x0 + x1) / 2, y1 - 60))
+    o.dans_zone(carte)
+
+    def e_densite():
+        return o.Suite([[mn.Create(axe_h), mn.FadeIn(lab_f)], [mn.Create(courbe_f)]])
+
+    def e_repartition():
+        return o.Suite([[mn.Create(axe_b), mn.FadeIn(un), mn.FadeIn(grad), mn.FadeIn(lab_F)],
+                        [mn.LaggedStart(*[mn.FadeIn(t_) for t_ in tranches], lag_ratio=0.6), mn.Create(courbe_F)]])
+
+    def e_quantile():
+        return o.Suite([[mn.FadeIn(lab_q), mn.Create(h_q)], [mn.FadeIn(pt, scale=1.5)],
+                        [mn.Create(v_q), mn.FadeIn(poly_q)], [mn.FadeIn(carte, scale=1.15)]])
+
+    return [e_densite, e_repartition, e_quantile]
+
+
 ANIMATIONS = {f.__name__: f for f in (axe_tronque, double_echelle, surface, puissances_10, somme, ecarts_moyenne,
                                       fraction_grille, histogramme, evenements, deux_des, frequence,
                                       arbre_choix, cases_choix, venn, anniversaires,
                                       tableau_croise, arbre_proba, loi_discrete, binomiale_arbre, loi_comptage, densite_aire,
-                                      loi_jointe, somme_iid, esperance_totale)}
+                                      loi_jointe, somme_iid, esperance_totale, repartition)}
