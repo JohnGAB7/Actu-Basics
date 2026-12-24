@@ -249,6 +249,30 @@ def test_stat_05_s01_fiche_chiffres():
     f = prod(1 + t for t in [0.2, -0.1, 0.05])
     assert isclose(500 * f, 567) and round(f - 1, 4) == 0.134 and round(f ** (1 / 3) - 1, 4) == 0.0428
 
+def test_stat_06_s01_positionnement():
+    with lab("statistique"):
+        q = c.charger_seance("stat-06/s01")["etapes"][0]["questions"]
+    assert q[0]["options"][q[0]["reponse"]] == f"{6 / 20:g}".replace(".", ",")
+    assert q[1]["options"][q[1]["reponse"]] == f"{0.1 / 40:g}".replace(".", ",")
+    assert q[2]["options"][q[2]["reponse"]] == "Non"
+
+
+def test_stat_06_s01_fiche_chiffres():
+    """Les chiffres de la fiche S06, recalculés."""
+    quantile = lambda q, a, b, fa, f: a + (q - fa) / f * (b - a)
+    assert [x / 50 for x in (30, 12, 6, 2)] == [0.6, 0.24, 0.12, 0.04]
+    f = [x / 20 for x in (6, 8, 4, 2)]
+    assert isclose(sum(fi * w for fi, w in zip([0.03, 0.04, 0.01, 0.0025], [10, 10, 20, 40])), 1)
+    assert isclose(quantile(0.5, 10, 20, f[0], f[1]), 15)
+    assert [x / 40 for x in (22, 10, 6, 2)] == [0.55, 0.25, 0.15, 0.05]
+    v, bornes = [1, 3, 4, 4.9, 5, 6, 7, 9.9, 10, 12, 15, 19], [0, 5, 10, 20]
+    assert [sum(bornes[i] <= x < bornes[i + 1] for x in v) for i in range(3)] == [4, 4, 4]
+    assert round((1 / 3) / 5, 3) == 0.067 and round((1 / 3) / 10, 3) == 0.033
+    assert isclose(70 / 400 / 7, 0.025) and isclose(200 / 400 / 20, 0.025) and round(130 / 400 / 30, 4) == 0.0108
+    cum = [0.45, 0.75, 0.95, 1]
+    assert round(quantile(0.5, 1000, 2000, 0.45, 0.30), 2) == 1166.67 and isclose(quantile(0.9, 2000, 5000, 0.75, 0.20), 4250)
+    assert [round(b - a, 2) for a, b in zip([0] + cum[:-1], cum)] == [0.45, 0.30, 0.20, 0.05]
+
 # --- Chiffres recalculés ---------------------------------------------------------------------------------------
 
 def test_stat_01_s01_calcul():
