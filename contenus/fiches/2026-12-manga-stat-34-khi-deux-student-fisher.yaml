@@ -5,7 +5,7 @@
 # Parcours probabilités. Notions rappelées brièvement : loi normale centrée réduite, espérance et variance d'une somme.
 # Conventions : quantile d'ordre p = nombre q tel que P(X ≤ q) = p ; s² divisée par n − 1. Les tests d'hypothèses viennent plus tard :
 # ici, on dit « compatible » ou « surprenant », jamais « on rejette ».
-# DEC-119 : les cinq démonstrations sont écrites à la craie, ligne par ligne ; les calculs au crayon ; les courbes sont vectorielles.
+# DEC-119 : les six démonstrations sont écrites à la craie, ligne par ligne ; les calculs au crayon ; les courbes sont vectorielles.
 # Fil rouge neuf : une machine d'un atelier imaginaire remplit des pots de beurre de karité de 500 g. Données inventées.
 id: 2026-12-manga-stat-34-khi-deux-student-fisher
 type_fiche: manga
@@ -24,7 +24,7 @@ editions:
       Trente-quatrième épisode du Parcours statistique, du niveau bac jusqu'aux examens d'actuariat. D'où viennent les lois du
       khi-deux, de Student et de Fisher ? Tu les fabriques toi-même, à partir de la loi normale, et tu apprends à lire leurs
       tables. Au programme : somme de carrés et loi du khi-deux, pourquoi n moins un degrés de liberté, loi de Student quand
-      l'écart-type est inconnu, rapport de deux variances et loi de Fisher. Définitions, cinq démonstrations écrites au tableau,
+      l'écart-type est inconnu, rapport de deux variances et loi de Fisher. Définitions, six démonstrations écrites au tableau,
       courbes animées, erreurs fréquentes et exercices corrigés jusqu'au type examen. Les données sont inventées pour le cours.
     hashtags: ["#statistiques", "#khideux", "#loidestudent", "#exercicecorrige", "#manga"]
   en:
@@ -34,7 +34,7 @@ editions:
       Thirty-fourth episode of the Statistics path, from high school to actuarial exams. Where do the chi-square, Student and
       Fisher distributions come from? You build them yourself, from the normal distribution, and you learn to read their tables.
       What you will learn: sums of squares and the chi-square distribution, why n minus one degrees of freedom, the Student
-      distribution when the standard deviation is unknown, ratios of two variances and the Fisher distribution. Definitions, five
+      distribution when the standard deviation is unknown, ratios of two variances and the Fisher distribution. Definitions, six
       proofs written on the board, animated curves, common mistakes and solved exercises up to exam level. The data are made up
       for the lesson.
     hashtags: ["#statistics", "#chisquare", "#tdistribution", "#fdistribution", "#manga"]
@@ -164,33 +164,57 @@ pages:
            "The orange curve is the exact density of the chi-square distribution with three degrees of freedom. It fits the histogram. So this distribution did not fall from the sky, we have just built it from the normal distribution."]
 
   - type: demonstration
-    sous_titre: {fr: "espérance et variance du khi-deux", en: "mean and variance of the chi-square"}
-    enonce: {fr: "Montrons que E(X) = k et V(X) = 2k.", en: "Let us show that E(X) = k and V(X) = 2k."}
+    sous_titre: {fr: "espérance du khi-deux", en: "mean of the chi-square"}
+    enonce: {fr: "Montrons que E(X) = k.", en: "Let us show that E(X) = k."}
     largeur_croquis: 390
     lignes:
-      - {tex: 'E(Z^2)=V(Z)+E(Z)^2=1+0=1', a: [1, 0.05]}
-      - {tex: 'E(X)=1+1+\cdots+1=k', encadre: true, a: [2, 0.05]}
-      - {tex: 'E(Z^4)=\int z^3\cdot z\,\varphi(z)\,dz=3\int z^2\,\varphi(z)\,dz=3', a: [3, 0.1]}
-      - {tex: 'V(Z^2)=E(Z^4)-E(Z^2)^2=3-1=2', a: [4, 0.05]}
-      - {tex: 'V(X)=2+2+\cdots+2=2k', encadre: true, a: [5, 0.05]}
+      - {tex: 'V(Z)=E(Z^2)-E(Z)^2', a: [1, 0.05]}
+      - {tex: 'E(Z^2)=V(Z)+E(Z)^2=1+0=1', a: [2, 0.05]}
+      - {tex: 'E(X)=E(Z_1^2)+\cdots+E(Z_k^2)', a: [3, 0.05]}
+      - {tex: 'E(X)=1+1+\cdots+1=k', encadre: true, a: [4, 0.05]}
     croquis:
-      - {forme: axes, a: [2, 0.45]}
-      - {forme: courbe, points: [[0, 0], [8, 45], [20, 72], [38, 50], [62, 20], [100, 4]], couleur: jaune, a: [2, 0.55]}
-      - {forme: segment, de: [36, 0], vers: [36, 88], pointille: true, couleur: orange, a: [2, 0.7]}
-      - {forme: formule, tex: 'E(X)=k', position: [62, 90], couleur: orange, a: [2, 0.8]}
+      - {forme: axes, a: [4, 0.4]}
+      - {forme: courbe, points: [[0, 0], [8, 45], [20, 72], [38, 50], [62, 20], [100, 4]], couleur: jaune, a: [4, 0.5]}
+      - {forme: segment, de: [36, 0], vers: [36, 88], pointille: true, couleur: orange, a: [4, 0.65]}
+      - {forme: formule, tex: 'E(X)=k', position: [62, 90], couleur: orange, a: [4, 0.75]}
     voix:
-      fr: ["Cherchons l'espérance et la variance de cette loi. On démontre qu'elles valent k, et deux k.",
-           "Pour un seul carré, l'espérance de Z au carré est la variance de Z, plus le carré de son espérance. Cela fait un plus zéro, donc un.",
-           "L'espérance d'une somme est la somme des espérances. On additionne k fois le nombre un, et on trouve k. En moyenne, chaque carré apporte un.",
-           "Pour la variance, il faut l'espérance de Z puissance quatre. On intègre par parties, car z fois phi de z est la dérivée de moins phi de z. On obtient trois fois l'espérance de Z au carré, donc trois.",
-           "La variance de Z au carré est alors trois moins un au carré, soit deux.",
-           "Les carrés sont indépendants, donc leurs variances s'additionnent. On additionne k fois le nombre deux, et on trouve deux k. C'est démontré."]
-      en: ["Let us find the mean and the variance of this distribution. We prove that they are k, and two k.",
-           "For a single square, the mean of Z squared is the variance of Z, plus the square of its mean. That makes one plus zero, so one.",
-           "The mean of a sum is the sum of the means. We add the number one k times, and we find k. On average, each square brings one.",
-           "For the variance, we need the mean of Z to the fourth power. We integrate by parts, because z times phi of z is the derivative of minus phi of z. We get three times the mean of Z squared, so three.",
-           "The variance of Z squared is then three minus one squared, which is two.",
-           "The squares are independent, so their variances add up. We add the number two k times, and we find two k. The proof is complete."]
+      fr: ["Cherchons d'abord l'espérance de cette loi. On démontre qu'elle est égale à k.",
+           "Partons d'une formule démontrée dans la vidéo neuf. La variance est la moyenne des carrés, moins le carré de la moyenne.",
+           "On isole l'espérance de Z au carré. C'est la variance de Z, plus le carré de son espérance. Cela fait un plus zéro, donc un.",
+           "X est la somme de k carrés. L'espérance d'une somme est la somme des espérances, comme pour une moyenne que l'on calcule morceau par morceau.",
+           "On additionne donc k fois le nombre un, et on trouve k. En moyenne, chaque carré apporte un."]
+      en: ["Let us first find the mean of this distribution. We prove that it is equal to k.",
+           "We start from a formula proved in video nine. The variance is the mean of the squares, minus the square of the mean.",
+           "We isolate the mean of Z squared. It is the variance of Z, plus the square of its mean. That makes one plus zero, so one.",
+           "X is the sum of k squares. The mean of a sum is the sum of the means, just like an average computed piece by piece.",
+           "So we add the number one k times, and we find k. On average, each square brings one."]
+
+  - type: demonstration
+    sous_titre: {fr: "variance du khi-deux", en: "variance of the chi-square"}
+    enonce: {fr: "Montrons que V(X) = 2k.", en: "Let us show that V(X) = 2k."}
+    taille: 76
+    lignes:
+      - {tex: "\\varphi'(z)=-z\\times\\varphi(z)", a: [1, 0.1]}
+      - {tex: 'E(Z^4)=\int z^4\times\varphi(z)\,dz=\int z^3\times z\times\varphi(z)\,dz', a: [2, 0.05]}
+      - {tex: 'E(Z^4)=\left[-z^3\times\varphi(z)\right]+\int 3z^2\times\varphi(z)\,dz', a: [3, 0.05]}
+      - {tex: 'E(Z^4)=0+3\times E(Z^2)=3\times 1=3', a: [4, 0.05]}
+      - {tex: 'V(Z^2)=E(Z^4)-E(Z^2)^2=3-1^2=2', a: [5, 0.05]}
+      - {tex: 'V(X)=2+2+\cdots+2=2k', encadre: true, a: [6, 0.05]}
+    voix:
+      fr: ["Passons à la variance. On démontre qu'elle est égale à deux k. Il nous faut d'abord l'espérance de Z puissance quatre.",
+           "Phi est la densité de la loi normale. C'est une constante, fois l'exponentielle de moins z au carré sur deux. Quand on la dérive, on trouve moins z, fois phi de z.",
+           "L'espérance de Z puissance quatre est l'intégrale de z puissance quatre, fois la densité. On écrit z puissance quatre comme z au cube, fois z.",
+           "On intègre par parties. La primitive de z fois phi de z est moins phi de z, et la dérivée de z au cube est trois z au carré.",
+           "Le crochet est nul, car l'exponentielle écrase z au cube aux deux bouts de l'axe. Il reste trois fois l'espérance de Z au carré, donc trois.",
+           "On reprend la formule de la variance, cette fois pour Z au carré. C'est trois, moins un au carré, soit deux.",
+           "Les carrés sont indépendants. Le hasard de l'un ne compense pas celui de l'autre, donc leurs variances s'additionnent. On ajoute k fois le nombre deux, et on trouve deux k. C'est démontré."]
+      en: ["Now the variance. We prove that it is equal to two k. We first need the mean of Z to the power four.",
+           "Phi is the density of the normal distribution. It is a constant, times the exponential of minus z squared over two. When we differentiate it, we find minus z, times phi of z.",
+           "The mean of Z to the power four is the integral of z to the power four, times the density. We write z to the power four as z cubed, times z.",
+           "We integrate by parts. The antiderivative of z times phi of z is minus phi of z, and the derivative of z cubed is three z squared.",
+           "The bracket is zero, because the exponential crushes z cubed at both ends of the axis. What remains is three times the mean of Z squared, so three.",
+           "We use the variance formula again, this time for Z squared. It is three, minus one squared, which is two.",
+           "The squares are independent. The randomness of one does not offset the other, so their variances add up. We add the number two k times, and we find two k. The proof is complete."]
 
   - type: vecto
     titre: {fr: "LA FAMILLE", en: "THE FAMILY"}
@@ -251,27 +275,30 @@ pages:
   - type: demonstration
     titre: {fr: "THÉORÈME ET DÉMONSTRATION", en: "THEOREM AND PROOF"}
     sous_titre: {fr: "loi de la variance", en: "law of the variance"}
-    enonce: {fr: "Échantillon normal de moyenne mu et d'écart-type sigma : quelle loi pour S² ?", en: "Normal sample with mean mu and standard deviation sigma: which law for S²?"}
-    taille: 76
+    enonce: {fr: "Échantillon de loi normale : quelle loi pour S² ?", en: "Normal sample: which law for S²?"}
+    taille: 74
     lignes:
       - {tex: 'X_i-\mu=(X_i-\bar{X})+(\bar{X}-\mu)', a: [1, 0.05]}
-      - {tex: '\sum(X_i-\mu)^2=\sum(X_i-\bar{X})^2+n\,(\bar{X}-\mu)^2', a: [2, 0.05]}
-      - {tex: '\sum\left(\dfrac{X_i-\mu}{\sigma}\right)^2=\dfrac{(n-1)\,S^2}{\sigma^2}+\left(\dfrac{\bar{X}-\mu}{\sigma/\sqrt{n}}\right)^2', a: [3, 0.05]}
-      - {tex: {fr: '\chi^2(n)\ \ =\quad ?\quad +\ \ \chi^2(1)', en: '\chi^2(n)\ \ =\quad ?\quad +\ \ \chi^2(1)'}, couleur: orange, a: [4, 0.05]}
-      - {tex: '\dfrac{(n-1)\,S^2}{\sigma^2}\ \sim\ \chi^2(n-1)', encadre: true, a: [5, 0.05]}
+      - {tex: '2\times(\bar{X}-\mu)\times\sum(X_i-\bar{X})=0', a: [2, 0.1]}
+      - {tex: '\sum(X_i-\mu)^2=\sum(X_i-\bar{X})^2+n\times(\bar{X}-\mu)^2', a: [3, 0.05]}
+      - {tex: '\sum(X_i-\mu)^2/\sigma^2=(n-1)\times S^2/\sigma^2+(\bar{X}-\mu)^2/(\sigma^2/n)', a: [4, 0.05]}
+      - {tex: '\chi^2(n)\ \ =\quad ?\quad +\ \ \chi^2(1)', couleur: orange, a: [5, 0.05]}
+      - {tex: '(n-1)\times S^2/\sigma^2\ \sim\ \chi^2(n-1)', encadre: true, a: [6, 0.05]}
     voix:
       fr: ["Démontrons-le pour un échantillon de loi normale. Quelle est la loi de la variance de l'échantillon ?",
            "On coupe l'écart à la vraie moyenne en deux morceaux. L'écart à la moyenne de l'échantillon, plus l'écart entre les deux moyennes.",
-           "On met au carré et on additionne. Le double produit disparaît, car la somme des écarts à la moyenne de l'échantillon est nulle.",
-           "On divise tout par sigma au carré. La somme du milieu devient n moins un, fois S au carré, sur sigma au carré, par définition de S au carré.",
-           "À gauche, il y a n carrés normaux indépendants, donc un khi-deux à n degrés. À droite, un seul carré normal, donc un khi-deux à un degré. Le terme du milieu prend les degrés qui restent.",
-           "Il suit donc la loi du khi-deux à n moins un degrés de liberté. On a admis un point, l'indépendance entre la moyenne et la variance de l'échantillon. C'est le théorème de Cochran, propre à la loi normale."]
+           "On met au carré, puis on additionne. Le double produit contient la somme des écarts à la moyenne de l'échantillon. On vient de voir qu'elle est nulle, donc il disparaît.",
+           "Il reste les deux carrés. Le second est le même pour les n valeurs, donc on le compte n fois.",
+           "On divise tout par sigma au carré. La somme du milieu devient n moins un, fois S au carré, sur sigma au carré, par définition de S au carré. Multiplier par n, c'est aussi diviser par un sur n.",
+           "À gauche, il y a n carrés normaux indépendants, donc un khi-deux à n degrés. À droite, le carré de la moyenne centrée et réduite, donc un khi-deux à un degré. Il reste n moins un degrés pour le terme du milieu.",
+           "Il suit donc la loi du khi-deux à n moins un degrés de liberté. Ce partage des degrés s'appuie sur un résultat que l'on admet, le théorème de Cochran. Il dit que, pour une loi normale, la moyenne et la variance de l'échantillon sont indépendantes."]
       en: ["Let us prove it for a normal sample. What is the distribution of the sample variance?",
            "We split the gap to the true mean into two pieces. The gap to the sample mean, plus the gap between the two means.",
-           "We square and we add up. The cross term vanishes, because the sum of the gaps to the sample mean is zero.",
-           "We divide everything by sigma squared. The middle sum becomes n minus one, times S squared, over sigma squared, by definition of S squared.",
-           "On the left, there are n independent normal squares, so a chi-square with n degrees. On the right, a single normal square, so a chi-square with one degree. The middle term takes the degrees that remain.",
-           "So it follows the chi-square distribution with n minus one degrees of freedom. We accepted one point without proof, the independence between the sample mean and the sample variance. It is Cochran's theorem, and it is specific to the normal distribution."]
+           "We square, then we add up. The cross term contains the sum of the gaps to the sample mean. We have just seen that it is zero, so the cross term vanishes.",
+           "The two squares remain. The second one is the same for the n values, so we count it n times.",
+           "We divide everything by sigma squared. The middle sum becomes n minus one, times S squared, over sigma squared, by definition of S squared. Multiplying by n is the same as dividing by one over n.",
+           "On the left, there are n independent normal squares, so a chi-square with n degrees. On the right, the square of the standardized mean, so a chi-square with one degree. This leaves n minus one degrees for the middle term.",
+           "So it follows the chi-square distribution with n minus one degrees of freedom. This sharing of the degrees relies on a result that we accept without proof, Cochran's theorem. It says that, for a normal distribution, the sample mean and the sample variance are independent."]
 
   - type: calcul
     ecriture: main
@@ -298,10 +325,10 @@ pages:
   - type: erreur
     titre: {fr: "ERREUR FRÉQUENTE", en: "COMMON MISTAKE"}
     bulle: {fr: "5 pots, donc 5 degrés !", en: "5 jars, so 5 degrees!"}
-    faux: '\dfrac{(n-1)\,S^2}{\sigma^2}\sim\chi^2(5)'
+    faux: '\dfrac{(n-1)\times S^2}{\sigma^2}\sim\chi^2(5)'
     explication: {fr: '\mu\ \text{remplacée par}\ \bar{x}\ :\ -1', en: '\mu\ \text{replaced by}\ \bar{x}\,:\ -1'}
     cartouche: {fr: "Chaque paramètre estimé avec les données coûte un degré de liberté.", en: "Each parameter estimated from the data costs one degree of freedom."}
-    correction: '\dfrac{(n-1)\,S^2}{\sigma^2}\sim\chi^2(4)'
+    correction: '\dfrac{(n-1)\times S^2}{\sigma^2}\sim\chi^2(4)'
     voix:
       fr: ["Erreur fréquente, prendre autant de degrés de liberté que de données. Lina a cinq pots, et elle lit la ligne cinq de la table.",
            "Mais la vraie moyenne a été remplacée par la moyenne de l'échantillon. Chaque paramètre estimé avec les données coûte un degré de liberté. Avec cinq pots, on lit donc la ligne quatre."]
@@ -407,22 +434,25 @@ pages:
     sous_titre: {fr: "la moyenne, sigma inconnu", en: "the mean, sigma unknown"}
     perso: john-prof-montre
     enonce: {fr: "Échantillon normal. On remplace sigma par S dans la moyenne réduite.", en: "Normal sample. We replace sigma with S in the standardized mean."}
-    taille: 78
+    taille: 76
     lignes:
-      - {tex: {fr: 'Z=\dfrac{\bar{X}-\mu}{\sigma/\sqrt{n}}\ \sim\ N(0\,;1)', en: 'Z=\dfrac{\bar{X}-\mu}{\sigma/\sqrt{n}}\ \sim\ N(0,1)'}, a: [1, 0.05]}
-      - {tex: 'U=\dfrac{(n-1)\,S^2}{\sigma^2}\sim\chi^2(n-1)\ \Rightarrow\ \sqrt{\dfrac{U}{n-1}}=\dfrac{S}{\sigma}', a: [2, 0.05]}
-      - {tex: 'T=\dfrac{Z}{\sqrt{U/(n-1)}}=\dfrac{\bar{X}-\mu}{\sigma/\sqrt{n}}\times\dfrac{\sigma}{S}', a: [3, 0.05]}
-      - {tex: 'T=\dfrac{\bar{X}-\mu}{S/\sqrt{n}}\ \sim\ t(n-1)', encadre: true, a: [4, 0.05]}
+      - {tex: {fr: 'Z=(\bar{X}-\mu)/(\sigma/\sqrt{n})\ \sim\ N(0\,;1)', en: 'Z=(\bar{X}-\mu)/(\sigma/\sqrt{n})\ \sim\ N(0,1)'}, a: [1, 0.05]}
+      - {tex: 'U=(n-1)\times S^2/\sigma^2\ \sim\ \chi^2(n-1)', a: [2, 0.05]}
+      - {tex: 'U/(n-1)=S^2/\sigma^2\ \Rightarrow\ \sqrt{U/(n-1)}=S/\sigma', a: [3, 0.05]}
+      - {tex: 'T=Z/\sqrt{U/(n-1)}=Z\times\sigma/S', a: [4, 0.05]}
+      - {tex: 'T=(\bar{X}-\mu)/(S/\sqrt{n})\ \sim\ t(n-1)', encadre: true, a: [5, 0.05]}
     voix:
       fr: ["Voici le théorème le plus utile de la vidéo. On prend un échantillon normal, et on remplace sigma par S.",
-           "Avec le vrai sigma, la moyenne centrée et réduite, Z, suit la loi normale centrée réduite.",
-           "On vient de démontrer que U, égal à n moins un fois S au carré sur sigma au carré, suit un khi-deux à n moins un degrés. Divisé par n moins un, puis sous la racine, il ne reste que S sur sigma.",
-           "On forme le rapport T de la définition. Diviser par S sur sigma, c'est multiplier par sigma sur S.",
+           "On admet qu'une somme de variables normales indépendantes reste normale. Avec le vrai sigma, la moyenne centrée et réduite, Z, suit donc la loi normale centrée réduite.",
+           "On vient de démontrer que U, égal à n moins un fois S au carré sur sigma au carré, suit un khi-deux à n moins un degrés.",
+           "On divise U par n moins un, il reste S au carré sur sigma au carré. Puis on prend la racine, et on obtient S sur sigma.",
+           "On forme le rapport T de la définition. On en a le droit, car Z ne dépend que de la moyenne, U ne dépend que de la variance, et Cochran dit qu'elles sont indépendantes. Diviser par S sur sigma, c'est multiplier par sigma sur S.",
            "Les deux sigma se simplifient. Il reste la moyenne moins mu, divisée par S sur racine de n. Ce rapport suit la loi de Student à n moins un degrés de liberté. La valeur inconnue sigma a disparu, et c'est tout l'intérêt."]
       en: ["Here is the most useful theorem of this video. We take a normal sample, and we replace sigma with S.",
-           "With the true sigma, the standardized mean, Z, follows the standard normal distribution.",
-           "We have just proved that U, equal to n minus one times S squared over sigma squared, follows a chi-square with n minus one degrees. Divided by n minus one, then under the root, only S over sigma remains.",
-           "We form the ratio T from the definition. Dividing by S over sigma is the same as multiplying by sigma over S.",
+           "We accept that a sum of independent normal variables stays normal. So with the true sigma, the standardized mean, Z, follows the standard normal distribution.",
+           "We have just proved that U, equal to n minus one times S squared over sigma squared, follows a chi-square with n minus one degrees.",
+           "We divide U by n minus one, which leaves S squared over sigma squared. Then we take the root, and we get S over sigma.",
+           "We form the ratio T from the definition. We are allowed to, because Z depends only on the mean, U depends only on the variance, and Cochran says they are independent. Dividing by S over sigma is the same as multiplying by sigma over S.",
            "The two sigmas cancel out. What remains is the mean minus mu, divided by S over the square root of n. This ratio follows the Student distribution with n minus one degrees of freedom. The unknown sigma is gone, and that is the whole point."]
 
   - type: calcul
@@ -512,11 +542,11 @@ pages:
     enonce:
       fr: "Z normale réduite, U khi-deux à 4 degrés, indépendantes.\nTrouve c tel que :"
       en: "Independent: Z standard normal, U chi-square, 4 degrees.\nFind c such that:"
-    donnees: {fr: 'P(Z>c\,\sqrt{U})=0{,}05\qquad t_{0{,}95}(4)=2{,}132', en: 'P(Z>c\,\sqrt{U})=0.05\qquad t_{0.95}(4)=2.132'}
+    donnees: {fr: 'P(Z>c\times\sqrt{U})=0{,}05\qquad t_{0{,}95}(4)=2{,}132', en: 'P(Z>c\times\sqrt{U})=0.05\qquad t_{0.95}(4)=2.132'}
     lignes:
-      - {largeur: 860, tex: 'T=Z\,/\,\sqrt{U/4}=2\,Z\,/\,\sqrt{U}\ \sim\ t(4)', a: [1, 0.1]}
-      - {largeur: 860, tex: 'Z>c\,\sqrt{U}\ \Leftrightarrow\ 2\,Z\,/\,\sqrt{U}>2\,c', a: [2, 0.1]}
-      - {largeur: 860, tex: {fr: '2\,c=t_{0{,}95}(4)=2{,}132', en: '2\,c=t_{0.95}(4)=2.132'}, a: [3, 0.1]}
+      - {largeur: 860, tex: 'T=Z/\sqrt{U/4}=2Z/\sqrt{U}\ \sim\ t(4)', a: [1, 0.1]}
+      - {largeur: 860, tex: 'Z>c\times\sqrt{U}\ \Leftrightarrow\ 2Z/\sqrt{U}>2c', a: [2, 0.1]}
+      - {largeur: 860, tex: {fr: '2c=t_{0{,}95}(4)=2{,}132', en: '2c=t_{0.95}(4)=2.132'}, a: [3, 0.1]}
     resultat: {tex: {fr: 'c=1{,}066', en: 'c=1.066'}, a: [3, 0.7]}
     voix:
       fr: ["Exercice de type examen. Z est normale centrée réduite, U suit un khi-deux à quatre degrés, et elles sont indépendantes. Trouve le nombre c, tel que Z dépasse c fois racine de U avec une probabilité de cinq pour cent. La table est donnée. Mets la vidéo sur pause.",
@@ -584,21 +614,21 @@ pages:
     enonce: {fr: "Deux échantillons normaux indépendants, de même vrai sigma.", en: "Two independent normal samples, with the same true sigma."}
     taille: 78
     lignes:
-      - {tex: 'U=\dfrac{(n_1-1)\,S_1^2}{\sigma^2}\sim\chi^2(n_1-1)\quad\Rightarrow\quad\dfrac{U}{n_1-1}=\dfrac{S_1^2}{\sigma^2}', a: [1, 0.05]}
-      - {tex: 'V=\dfrac{(n_2-1)\,S_2^2}{\sigma^2}\sim\chi^2(n_2-1)\quad\Rightarrow\quad\dfrac{V}{n_2-1}=\dfrac{S_2^2}{\sigma^2}', a: [2, 0.05]}
-      - {tex: '\dfrac{U/(n_1-1)}{V/(n_2-1)}=\dfrac{S_1^2/\sigma^2}{S_2^2/\sigma^2}=\dfrac{S_1^2}{S_2^2}', a: [3, 0.05]}
-      - {tex: {fr: '\dfrac{S_1^2}{S_2^2}\ \sim\ F(n_1-1\,;\,n_2-1)', en: '\dfrac{S_1^2}{S_2^2}\ \sim\ F(n_1-1,\,n_2-1)'}, encadre: true, a: [4, 0.05]}
+      - {tex: 'U=(n_1-1)\times S_1^2/\sigma^2\sim\chi^2(n_1-1)\ \Rightarrow\ U/(n_1-1)=S_1^2/\sigma^2', a: [1, 0.05]}
+      - {tex: 'V=(n_2-1)\times S_2^2/\sigma^2\sim\chi^2(n_2-1)\ \Rightarrow\ V/(n_2-1)=S_2^2/\sigma^2', a: [2, 0.05]}
+      - {tex: '(S_1^2/\sigma^2)\div(S_2^2/\sigma^2)=S_1^2/S_2^2', a: [3, 0.05]}
+      - {tex: {fr: 'S_1^2/S_2^2\ \sim\ F(n_1-1\,;n_2-1)', en: 'S_1^2/S_2^2\ \sim\ F(n_1-1,\,n_2-1)'}, encadre: true, a: [4, 0.05]}
     voix:
       fr: ["Montrons que le rapport de deux variances suit une loi de Fisher. On prend deux échantillons normaux indépendants, avec le même vrai sigma.",
            "Pour le premier, le théorème du chapitre un donne un khi-deux à n un moins un degrés. Divisé par ses degrés, il reste S un au carré sur sigma au carré.",
            "Pour le second, c'est la même chose. Il reste S deux au carré sur sigma au carré.",
            "On fait le rapport. Les deux sigma au carré se simplifient, et il reste S un au carré sur S deux au carré.",
-           "C'est exactement la définition de la loi de Fisher, avec n un moins un et n deux moins un degrés de liberté."]
+           "Les deux échantillons sont indépendants, donc U et V aussi. C'est exactement la définition de la loi de Fisher, avec n un moins un et n deux moins un degrés de liberté."]
       en: ["Let us show that the ratio of two variances follows a Fisher distribution. We take two independent normal samples, with the same true sigma.",
            "For the first one, the theorem of chapter one gives a chi-square with n one minus one degrees. Divided by its degrees, it leaves S one squared over sigma squared.",
            "For the second one, it is the same. It leaves S two squared over sigma squared.",
            "We take the ratio. The two sigma squared cancel out, and S one squared over S two squared remains.",
-           "This is exactly the definition of the Fisher distribution, with n one minus one and n two minus one degrees of freedom."]
+           "The two samples are independent, so U and V are too. This is exactly the definition of the Fisher distribution, with n one minus one and n two minus one degrees of freedom."]
 
   - type: vecto
     titre: {fr: "EXEMPLE 3.1", en: "EXAMPLE 3.1"}
@@ -632,20 +662,23 @@ pages:
     enonce: {fr: "Retourner le rapport, et mettre Student au carré.", en: "Flipping the ratio, and squaring Student."}
     taille: 76
     lignes:
-      - {tex: {fr: 'F\sim F(k_1\,;k_2)\ \Rightarrow\ \dfrac{1}{F}=\dfrac{V/k_2}{U/k_1}\sim F(k_2\,;k_1)', en: 'F\sim F(k_1,k_2)\ \Rightarrow\ \dfrac{1}{F}=\dfrac{V/k_2}{U/k_1}\sim F(k_2,k_1)'}, a: [1, 0.05]}
-      - {tex: {fr: 'F_{0{,}05}(k_2\,;k_1)=\dfrac{1}{F_{0{,}95}(k_1\,;k_2)}', en: 'F_{0.05}(k_2,k_1)=\dfrac{1}{F_{0.95}(k_1,k_2)}'}, encadre: true, a: [2, 0.05]}
-      - {tex: {fr: 'T^2=\dfrac{Z^2}{U/k}=\dfrac{Z^2/1}{U/k}\ \sim\ F(1\,;k)', en: 'T^2=\dfrac{Z^2}{U/k}=\dfrac{Z^2/1}{U/k}\ \sim\ F(1,k)'}, encadre: true, a: [3, 0.05]}
-      - {tex: {fr: 't_{0{,}975}(10)^2=2{,}228^2\approx 4{,}96\approx F_{0{,}95}(1\,;10)', en: 't_{0.975}(10)^2=2.228^2\approx 4.96\approx F_{0.95}(1,10)'}, a: [4, 0.05]}
+      - {tex: {fr: 'F\sim F(k_1\,;k_2)\ \Rightarrow\ 1/F=(V/k_2)\div(U/k_1)\sim F(k_2\,;k_1)', en: 'F\sim F(k_1,k_2)\ \Rightarrow\ 1/F=(V/k_2)\div(U/k_1)\sim F(k_2,k_1)'}, a: [1, 0.05]}
+      - {tex: {fr: 'P(F>q)=0{,}05\ \Rightarrow\ P(1/F<1/q)=0{,}05', en: 'P(F>q)=0.05\ \Rightarrow\ P(1/F<1/q)=0.05'}, a: [2, 0.05]}
+      - {tex: {fr: 'F_{0{,}05}(k_2\,;k_1)=1/F_{0{,}95}(k_1\,;k_2)', en: 'F_{0.05}(k_2,k_1)=1/F_{0.95}(k_1,k_2)'}, encadre: true, a: [3, 0.05]}
+      - {tex: {fr: 'T^2=Z^2\div(U/k)=(Z^2/1)\div(U/k)\ \sim\ F(1\,;k)', en: 'T^2=Z^2\div(U/k)=(Z^2/1)\div(U/k)\ \sim\ F(1,k)'}, encadre: true, a: [4, 0.05]}
+      - {tex: {fr: 't_{0{,}975}(10)^2=2{,}228^2\approx 4{,}96\approx F_{0{,}95}(1\,;10)', en: 't_{0.975}(10)^2=2.228^2\approx 4.96\approx F_{0.95}(1,10)'}, a: [5, 0.05]}
     voix:
       fr: ["Deux propriétés font gagner du temps à l'examen. On retourne le rapport, puis on met Student au carré.",
            "Si on retourne le rapport, le numérateur et le dénominateur échangent leurs places. L'inverse de F suit donc encore une loi de Fisher, avec les degrés échangés.",
-           "Une petite valeur de l'inverse correspond à une grande valeur de F. Le quantile d'ordre cinq pour cent est donc l'inverse du quantile d'ordre quatre-vingt-quinze pour cent, avec les degrés échangés.",
-           "Mettons maintenant T au carré. On obtient Z au carré, divisé par U sur k. Au numérateur, un khi-deux à un degré. C'est donc une loi de Fisher à un et k degrés de liberté.",
+           "Notons q le quantile d'ordre quatre-vingt-quinze pour cent de F. F dépasse q dans cinq pour cent des cas. Or dépasser q, c'est avoir un inverse plus petit que un sur q.",
+           "L'inverse de F est donc sous un sur q dans cinq pour cent des cas. Le quantile d'ordre cinq pour cent est donc l'inverse du quantile d'ordre quatre-vingt-quinze pour cent, avec les degrés échangés.",
+           "Mettons maintenant T au carré. La racine disparaît, et on obtient Z au carré, divisé par U sur k. Au numérateur, un seul carré normal, donc un khi-deux à un degré. C'est donc une loi de Fisher à un et k degrés de liberté.",
            "Vérifions avec les tables. Pour dix degrés, le quantile de Student est deux virgule deux cent vingt-huit. Son carré vaut environ quatre virgule quatre-vingt-seize, et la table de Fisher donne bien la même valeur, à l'arrondi près."]
       en: ["Two properties save time in exams. We flip the ratio, then we square Student.",
            "If we flip the ratio, the numerator and the denominator swap places. So the inverse of F still follows a Fisher distribution, with the degrees swapped.",
-           "A small value of the inverse matches a large value of F. So the quantile of order five percent is the inverse of the quantile of order ninety-five percent, with the degrees swapped.",
-           "Now let us square T. We get Z squared, divided by U over k. In the numerator, a chi-square with one degree. So it is a Fisher distribution with one and k degrees of freedom.",
+           "Let q be the quantile of order ninety-five percent of F. F exceeds q five percent of the time. But exceeding q means having an inverse smaller than one over q.",
+           "So the inverse of F is below one over q five percent of the time. The quantile of order five percent is the inverse of the quantile of order ninety-five percent, with the degrees swapped.",
+           "Now let us square T. The root disappears, and we get Z squared, divided by U over k. In the numerator, a single normal square, so a chi-square with one degree. So it is a Fisher distribution with one and k degrees of freedom.",
            "Let us check with the tables. For ten degrees, the Student quantile is two point two two eight. Its square is about four point nine six, and the Fisher table does give the same value, up to rounding."]
 
   - type: erreur
@@ -687,10 +720,10 @@ pages:
     enonce:
       fr: "Six variables indépendantes, normales centrées réduites.\nQuelle est la loi de W ?"
       en: "Six independent standard normal variables.\nWhat is the distribution of W?"
-    donnees: 'W=2\,(Z_1^2+Z_2^2)\,/\,(Z_3^2+Z_4^2+Z_5^2+Z_6^2)'
+    donnees: 'W=2\times(Z_1^2+Z_2^2)/(Z_3^2+Z_4^2+Z_5^2+Z_6^2)'
     lignes:
       - {largeur: 1300, tex: {fr: 'U=Z_1^2+Z_2^2\sim\chi^2(2)\quad V=Z_3^2+\cdots+Z_6^2\sim\chi^2(4)', en: 'U=Z_1^2+Z_2^2\sim\chi^2(2)\quad V=Z_3^2+\cdots+Z_6^2\sim\chi^2(4)'}, a: [1, 0.05]}
-      - {largeur: 900, tex: '\dfrac{U/2}{V/4}=\dfrac{4\,U}{2\,V}=\dfrac{2\,U}{V}=W', a: [2, 0.05]}
+      - {largeur: 900, tex: '\dfrac{U/2}{V/4}=\dfrac{4U}{2V}=\dfrac{2U}{V}=W', a: [2, 0.05]}
     resultat: {tex: {fr: 'W\sim F(2\,;4)', en: 'W\sim F(2,4)'}, a: [3, 0.2]}
     voix:
       fr: ["Exercice de type examen. On a six variables indépendantes, normales centrées réduites. W est deux fois la somme des deux premiers carrés, divisée par la somme des quatre autres. Quelle est sa loi ? Mets la vidéo sur pause.",
@@ -806,7 +839,7 @@ pages:
   - type: retenir
     bruitages: [{nom: jingle, a: [2, 1.0, 0.4], volume: 2.5}]
     pause_fin: 3.0
-    formule: '\dfrac{(n-1)S^2}{\sigma^2}\sim\chi^2(n-1)\qquad \dfrac{\bar{X}-\mu}{S/\sqrt{n}}\sim t(n-1)'
+    formule: '\dfrac{(n-1)\times S^2}{\sigma^2}\sim\chi^2(n-1)\qquad \dfrac{\bar{X}-\mu}{S/\sqrt{n}}\sim t(n-1)'
     phrase:
       fr: "Sigma remplacé par s : on passe à Student."
       en: "Sigma replaced by s: switch to Student."
