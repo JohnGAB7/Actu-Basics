@@ -41,6 +41,7 @@ EXEMPLES = {
     "covariance_rectangles": ({"points": [[2, 7], [4, 13], [6, 11], [8, 14], [10, 15]], "axe_x": {"min": 0, "max": 12, "pas": 2}, "axe_y": {"min": 4, "max": 18, "pas": 2}, "nom_x": "x", "nom_y": "y"}, 4),
     "correlation_curseur": ({"valeurs": [1, 0, -0.9], "textes": ["a", "b", "c"]}, 3),
     "point_isole": ({"points": [[2, 7], [4, 13], [6, 11], [8, 14], [10, 15]], "vers": [12, 5], "axe_x": {"min": 0, "max": 12, "pas": 2}, "axe_y": {"min": 4, "max": 18, "pas": 2}, "nom_x": "x", "nom_y": "y"}, 3),
+    "mediane_moyenne": ({"valeurs": [8, 12, 15, 10, 15], "aberrante": 60}, 4),
 }
 
 
@@ -70,6 +71,8 @@ def test_chaque_animation_a_un_exemple_et_un_nombre_d_etapes(nom):
     ("covariance_rectangles", {"points": [[2, 7], [4, 13]], "axe_x": {"min": 0, "max": 12, "pas": 2}, "axe_y": {"min": 4, "max": 18, "pas": 2}, "nom_x": "x", "nom_y": "y"}),
     ("correlation_curseur", {"valeurs": [0, 1.2], "textes": ["a", "b"]}),
     ("point_isole", {"points": [[2, 7], [4, 13], [6, 11], [8, 14], [10, 15]], "vers": [40, 5], "axe_x": {"min": 0, "max": 12, "pas": 2}, "axe_y": {"min": 4, "max": 18, "pas": 2}, "nom_x": "x", "nom_y": "y"}),
+    ("mediane_moyenne", {"valeurs": [8, 12, 15], "aberrante": 10}),
+    ("mediane_moyenne", {"valeurs": [1, 2, 2]}),
 ])
 def test_donnees_incoherentes_refusees(animation, donnees):
     with pytest.raises(PageInvalide):

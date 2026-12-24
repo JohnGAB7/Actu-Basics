@@ -280,7 +280,16 @@ function interactif() {
 const YT_ID = /^[A-Za-z0-9_-]{11}$/;
 function lecteur(v) {
   const meta = v.duree || "";
+  // YouTube thumbnail shown straight away (JG, 24/12/2026): only the image, from i.ytimg.com, no cookie.
+  // A private or scheduled video answers with a 120 px placeholder: the plain card stays then.
+  const vignette = el("img", { class: "video-thumb", alt: "", decoding: "async" });
+  const tailles = ["maxresdefault", "hqdefault"];
+  const essai = () => tailles.length ? (vignette.src = "https://i.ytimg.com/vi/" + v.id + "/" + tailles.shift() + ".jpg") : vignette.remove();
+  vignette.addEventListener("load", () => vignette.naturalWidth <= 120 ? essai() : bouton.classList.add("has-thumb"));
+  vignette.addEventListener("error", essai);
   const bouton = el("button", { type: "button", class: "video video-play", "aria-label": UI.play + " : " + v.titre },
+    vignette,
+    el("span", { class: "yt-play", "aria-hidden": "true" }),
     el("div", { class: "video-in" },
       el("span", { class: "eyebrow light" }, "Actu-Basics" + (meta ? " · " + meta : "")),
       el("p", { class: "video-q" }, v.titre),
@@ -294,6 +303,7 @@ function lecteur(v) {
     });
     bouton.replaceWith(f);
   });
+  essai();
   return bouton;
 }
 

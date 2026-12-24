@@ -210,9 +210,26 @@ def boite_moustaches(d: dict) -> int:
     return 4 if len(d["series"]) == 1 else 3
 
 
+def mediane_moyenne(d: dict) -> int:
+    """Valeurs rangées avec leur rang ; médiane (extrêmes barrés deux à deux) ; moyenne comme point d'équilibre ;
+    puis, avec `aberrante` (nouvelle plus grande valeur), la moyenne glisse et la médiane reste. Étapes : 4."""
+    _exiger(d, "valeurs")
+    v = d["valeurs"]
+    if not 3 <= len(v) <= 9 or not all(isinstance(x, (int, float)) for x in v):
+        raise PageInvalide("vecto mediane_moyenne : 3 à 9 nombres")
+    s = sorted(v)
+    ab = d.get("aberrante")
+    if ab is not None and (not isinstance(ab, (int, float)) or ab <= s[-1]):
+        raise PageInvalide("vecto mediane_moyenne : aberrante plus grande que la plus grande valeur")
+    for m in (sum(v) / len(v), (sum(s[:-1]) + ab) / len(v) if ab is not None else 0.0):
+        if abs(m - round(m, 2)) > 1e-9:
+            raise PageInvalide("vecto mediane_moyenne : moyennes à deux décimales au plus")
+    return 4
+
+
 ANIMATIONS = {f.__name__: f for f in (axe_tronque, double_echelle, surface, puissances_10, somme, ecarts_moyenne,
                                       fraction_grille, histogramme, quantiles_rangs, quantile_cumule,
-                                      dispersion, boite_moustaches)}
+                                      dispersion, boite_moustaches, mediane_moyenne)}
 
 
 # ---------------------------------------------------------------- nuages de points et corrélation (vidéo 13)
