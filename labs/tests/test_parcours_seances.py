@@ -8,6 +8,7 @@ from fractions import Fraction
 from math import comb, isclose
 
 import pytest
+from itertools import combinations
 
 from tools import construire as c
 from tools import validation_contenus as v
@@ -167,6 +168,110 @@ def test_stat_01_s01_fiche_chiffres():
     expo = sum(mois.values()) / 12
     assert isclose(expo, 3.5) and round(3 / expo, 3) == 0.857 and isclose(3 / 5, 0.6)
 
+
+def test_stat_02_s01_positionnement():
+    with lab("statistique"):
+        q = c.charger_seance("stat-02/s01")["etapes"][0]["questions"]
+    assert q[0]["options"][q[0]["reponse"]] == f"{150 / 300:.0%}".replace("%", " %")
+    assert q[1]["options"][q[1]["reponse"]] == f"{(0.5 + 1 + 1.5) / 3:g}"
+    assert q[2]["options"][q[2]["reponse"]] == str(len(list(combinations("ABC", 2))))
+
+
+def test_stat_02_s01_fiche_chiffres():
+    """Les chiffres de la fiche S02, recalculés par énumération."""
+    from math import comb, factorial
+    moy = lambda v: sum(v) / len(v)
+    assert factorial(4) == 24 and comb(4, 2) == 6 and comb(10, 3) == 120 and comb(4, 3) == 4
+    # Section 5 and example 3: groups of 3 among the 4 clients.
+    trios = [moy(g) for g in combinations([0, 1, 2, 5], 3)]
+    assert isclose(moy(trios), 2) and isclose(max(trios) - min(trios), 5 / 3)
+    paires = [moy(g) for g in combinations([0, 1, 2, 5], 2)]
+    assert isclose(max(paires) - min(paires), 3) and moy([0, 1, 2]) == 1
+    # Example 2: e-mail file without the client with 3 claims.
+    v = [0, 0, 1, 1, 3]
+    assert comb(5, 2) == 10 and isclose(moy([moy(g) for g in combinations(v, 2)]), moy(v))
+    assert isclose(moy([moy(g) for g in combinations(v[:4], 2)]) - moy(v), -0.5)
+    # Exercises 3 and 4.
+    assert comb(6, 2) == 15 and comb(5, 3) == 10 == comb(5, 2)
+    w = [1, 2, 3, 6]
+    assert isclose(moy([moy(g) for g in combinations(w, 2)]), 3) and isclose(moy([moy(g) for g in combinations(w[:3], 2)]) - 3, -1)
+    # Exercise 5: online form and inverse response-rate weighting.
+    mec, cont = 400 / 2, 1600 / 10
+    assert mec + cont == 360 and round(mec / (mec + cont) * 100, 1) == 55.6 and round(mec / (mec + cont) * 100 - 20, 1) == 35.6
+    assert isclose(800 / 2 / (800 / 2 + 3200 / 10), mec / (mec + cont))
+    assert isclose(mec * 2 / (mec * 2 + cont * 10), 0.2)
+
+def test_stat_03_s01_positionnement():
+    with lab("statistique"):
+        q = c.charger_seance("stat-03/s01")["etapes"][0]["questions"]
+    assert q[0]["options"][q[0]["reponse"]] == f"{(360 + 80) / 1000:g}".replace(".", ",")
+    assert q[1]["options"][q[1]["reponse"]] == f"{(3 * 4 + 2) / 4:g}".replace(".", ",")
+    assert q[2]["options"][q[2]["reponse"]] == f"{(21 + 19 + 20 + 20) / 4:g}"
+
+
+def test_stat_03_s01_fiche_chiffres():
+    """Les chiffres de la fiche S03, recalculés."""
+    pond = lambda m, w: sum(a * b for a, b in zip(m, w)) / sum(w)
+    # Confounder: app and night driving; prevention option and age.
+    assert isclose(80 * 0.05 + 20 * 0.20, 8) and isclose(20 * 0.05 + 80 * 0.20, 17)
+    assert isclose(160 * 0.05 + 40 * 0.15, 14) and isclose(40 * 0.05 + 160 * 0.15, 26)
+    assert isclose(14 / 200, 0.07) and isclose(26 / 200, 0.13)
+    # Non-response: example 2 and exercise 4.
+    assert isclose(pond([4.5, 2.5], [600, 400]), 3.7) and round(pond([4.5, 2.5], [360, 80]), 2) == 4.14
+    assert isclose(80 / 400, 0.2) and isclose(360 / 600, 0.6)
+    assert isclose(pond([3.8, 2.6], [420, 60]), 3.65) and isclose(pond([3.8, 2.6], [700, 300]), 3.44) and isclose(480 / 1000, 0.48)
+    # Break in series.
+    assert round(220 / 210 - 1, 3) == 0.048 and round(500 / 480 - 1, 3) == 0.042 and round(480 / 220 - 1, 2) == 1.18
+    # Scales.
+    a, b = [20.4, 19.7, 20.2, 19.7], [21.0, 21.1, 20.9, 21.0]
+    assert isclose(sum(a) / 4, 20) and isclose(sum(b) / 4, 21)
+    assert isclose(max(abs(x - 20) for x in a), 0.4) and isclose(max(abs(x - 21) for x in b), 0.1)
+    assert isclose(sum([21.2, 20.9, 21.1, 20.8]) / 4, 21)
+
+def test_stat_05_s01_positionnement():
+    with lab("statistique"):
+        q = c.charger_seance("stat-05/s01")["etapes"][0]["questions"]
+    assert q[0]["options"][q[0]["reponse"]] == f"{500 * 0.2:g}"
+    assert q[1]["options"][q[1]["reponse"]] == f"{1.2 * 0.9:g}".replace(".", ",")
+    assert q[2]["options"][q[2]["reponse"]] == f"{7.5 / 100:g}".replace(".", ",")
+
+
+def test_stat_05_s01_fiche_chiffres():
+    """Les chiffres de la fiche S05, recalculés."""
+    from math import prod, sqrt
+    assert isclose(prod([1.2, 0.9]), 1.08) and isclose(prod([1.1, 0.9]), 0.99) and round(1 / 1.08 - 1, 3) == -0.074
+    assert isclose((6 - 8) / 8, -0.25) and isclose(prod([1.1, 1.1]), 1.21) and isclose(prod([0.8, 1.2]), 0.96)
+    assert isclose(1.05 ** 3, 1.157625) and isclose(400 * 0.8, 320) and isclose(320 / 0.8, 400)
+    assert isclose(1000 * 45 / 9000, 5) and isclose(1000 * 18 / 2400, 7.5) and isclose(2.5 / 5, 0.5)
+    assert isclose(1000 * 30 / 10000, 3) and isclose(1000 * 9 / 1500, 6)
+    assert isclose(2420 / 2000, 1.21) and isclose(sqrt(1.21), 1.1) and round(2000 * 1.105 ** 2) == 2442
+    assert isclose((2420 - 1900) / (2000 - 1900), 5.2) and isclose((98 - 95) / (96 - 95), 3) and round(98 / 96, 2) == 1.02
+    f = prod(1 + t for t in [0.2, -0.1, 0.05])
+    assert isclose(500 * f, 567) and round(f - 1, 4) == 0.134 and round(f ** (1 / 3) - 1, 4) == 0.0428
+
+def test_stat_06_s01_positionnement():
+    with lab("statistique"):
+        q = c.charger_seance("stat-06/s01")["etapes"][0]["questions"]
+    assert q[0]["options"][q[0]["reponse"]] == f"{6 / 20:g}".replace(".", ",")
+    assert q[1]["options"][q[1]["reponse"]] == f"{0.1 / 40:g}".replace(".", ",")
+    assert q[2]["options"][q[2]["reponse"]] == "Non"
+
+
+def test_stat_06_s01_fiche_chiffres():
+    """Les chiffres de la fiche S06, recalculés."""
+    quantile = lambda q, a, b, fa, f: a + (q - fa) / f * (b - a)
+    assert [x / 50 for x in (30, 12, 6, 2)] == [0.6, 0.24, 0.12, 0.04]
+    f = [x / 20 for x in (6, 8, 4, 2)]
+    assert isclose(sum(fi * w for fi, w in zip([0.03, 0.04, 0.01, 0.0025], [10, 10, 20, 40])), 1)
+    assert isclose(quantile(0.5, 10, 20, f[0], f[1]), 15)
+    assert [x / 40 for x in (22, 10, 6, 2)] == [0.55, 0.25, 0.15, 0.05]
+    v, bornes = [1, 3, 4, 4.9, 5, 6, 7, 9.9, 10, 12, 15, 19], [0, 5, 10, 20]
+    assert [sum(bornes[i] <= x < bornes[i + 1] for x in v) for i in range(3)] == [4, 4, 4]
+    assert round((1 / 3) / 5, 3) == 0.067 and round((1 / 3) / 10, 3) == 0.033
+    assert isclose(70 / 400 / 7, 0.025) and isclose(200 / 400 / 20, 0.025) and round(130 / 400 / 30, 4) == 0.0108
+    cum = [0.45, 0.75, 0.95, 1]
+    assert round(quantile(0.5, 1000, 2000, 0.45, 0.30), 2) == 1166.67 and isclose(quantile(0.9, 2000, 5000, 0.75, 0.20), 4250)
+    assert [round(b - a, 2) for a, b in zip([0] + cum[:-1], cum)] == [0.45, 0.30, 0.20, 0.05]
 
 # --- Chiffres recalculés ---------------------------------------------------------------------------------------
 

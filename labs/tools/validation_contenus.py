@@ -659,10 +659,6 @@ def main() -> int:
     return 0
 
 
-if __name__ == "__main__":
-    raise SystemExit(main())
-
-
 def _verifier_code_guide(step: dict, label: str) -> list[str]:
     """Optional beginner frame of a code step: statement, functions, worked example, hints, solution."""
     errors: list[str] = []
@@ -708,3 +704,7 @@ def _verifier_code_guide(step: dict, label: str) -> list[str]:
         if not isinstance(ind, list) or not ind or not all(_text(t) for t in ind):
             errors.append(f"{label}: « indices » doit être une liste non vide de textes.")
     return errors
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
