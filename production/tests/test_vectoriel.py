@@ -67,6 +67,13 @@ EXEMPLES = {
                         "doublon": [0, 3], "corriger": {"ligne": 1, "colonne": 1, "valeur": "3"}, "manquante": 4}, 5),
     "groupes_sur_droite": ({"groupes": [{"nom": "A", "x": [1, 3], "y": [15, 25]}, {"nom": "B", "x": [4, 8], "y": [30, 50]}],
                             "axe_x": {"min": 0, "max": 10, "pas": 2}, "axe_y": {"min": 0, "max": 60, "pas": 10}}, 4),
+    "carres_normales": ({"valeurs": [1.2, -0.5, 2]}, 4),
+    "simulation_loi": ({"loi": "khi2", "ddl": [3], "n": 2000, "graine": 34, "axe": {"min": 0, "max": 12, "pas": 2}}, 4),
+    "famille_lois": ({"loi": "fisher", "ddl": [[2, 5], [5, 10], [10, 30]], "axe": {"min": 0, "max": 5, "pas": 1}, "ymax": 1}, 3),
+    "lecture_quantile": ({"loi": "student", "ddl": [4], "ordre": 0.975, "lignes": [3, 4, 5], "colonnes": [0.95, 0.975],
+                          "axe": {"min": -5, "max": 5, "pas": 1}, "bilateral": True, "observe": {"valeur": 1.633, "nom": "t"}}, 4),
+    "degres_liberte": ({"ecarts": [0, -4, 3, -1, 2]}, 4),
+    "arbre_lois": ({}, 5),
     "droite_prediction": ({"x": [2, 4, 6, 8, 10], "y": [15, 20, 30, 40, 45], "predire": 7,
                            "axe_x": {"min": 0, "max": 12, "pas": 2}, "axe_y": {"min": 0, "max": 60, "pas": 10}}, 2),
 }
@@ -131,6 +138,13 @@ def test_chaque_animation_a_un_exemple_et_un_nombre_d_etapes(nom):
     ("nettoyer_table", {**EXEMPLES["nettoyer_table"][0], "corriger": {"ligne": 0, "colonne": 1, "valeur": "3"}}),
     ("groupes_sur_droite", {**EXEMPLES["groupes_sur_droite"][0], "groupes": EXEMPLES["groupes_sur_droite"][0]["groupes"][::-1]}),
     ("groupes_sur_droite", {**EXEMPLES["groupes_sur_droite"][0], "groupes": EXEMPLES["groupes_sur_droite"][0]["groupes"][:1]}),
+    ("carres_normales", {"valeurs": [1.2, 3]}),
+    ("simulation_loi", {**EXEMPLES["simulation_loi"][0], "ddl": [3, 4]}),
+    ("simulation_loi", {**EXEMPLES["simulation_loi"][0], "loi": "gamma"}),
+    ("famille_lois", {**EXEMPLES["famille_lois"][0], "montrer": 2}),
+    ("lecture_quantile", {**EXEMPLES["lecture_quantile"][0], "ddl": [9]}),
+    ("lecture_quantile", {**EXEMPLES["lecture_quantile"][0], "observe": {"valeur": 12, "nom": "t"}}),
+    ("degres_liberte", {"ecarts": [1, 2, 3]}),
     ("droite_prediction", {**EXEMPLES["droite_prediction"][0], "predire": 11}),
     ("droite_prediction", {**EXEMPLES["droite_prediction"][0], "extrapoler": 5}),
 ])
@@ -243,7 +257,7 @@ def test_correlation_curseur_a_exactement_le_r_annonce():
     faux = types.ModuleType("rendu_manim")
     for c in ("ALERTE", "BLANC", "BLEU", "CASE", "ENCRE", "GRIS", "OR"):
         setattr(faux, c, "#" + c)
-    noms = ("rendu_manim", "animations", "liaisons", "exploration")      # animations.py charge les autres modules
+    noms = ("rendu_manim", "animations", "liaisons", "exploration", "lois_echantillon", "densites")      # animations.py charge les autres modules
     avant = {n: sys.modules.pop(n, None) for n in noms}
     sys.modules["rendu_manim"] = faux
     sys.path.insert(0, str(dossier))
@@ -259,3 +273,26 @@ def test_correlation_curseur_a_exactement_le_r_annonce():
     for r in (1, 0.85, 0.4, 0, -0.9):
         pts = [[a, r * a + (1 - r * r) ** 0.5 * b] for a, b in zip(x, e)]
         assert module.correlation(pts) == pytest.approx(r, abs=1e-9)
+
+
+def test_lois_khi2_student_fisher_valeurs_des_tables():
+    """Vidéo 34 : quantiles des tables usuelles, queues annoncées par la voix, et liens entre les trois lois."""
+    from math import exp, log
+    from lmec.manga.vectoriel.densites import densite, moments, quantile_loi as q, repartition as r
+    tables = [("khi2", [1], 0.95, 3.841), ("khi2", [3], 0.95, 7.815), ("khi2", [5], 0.95, 11.070), ("khi2", [10], 0.95, 18.307),
+              ("khi2", [15], 0.95, 24.996), ("student", [1], 0.975, 12.706), ("student", [4], 0.975, 2.776), ("student", [4], 0.95, 2.132),
+              ("student", [8], 0.975, 2.306), ("student", [9], 0.975, 2.262), ("student", [10], 0.975, 2.228), ("student", [15], 0.975, 2.131),
+              ("student", [30], 0.975, 2.042), ("normale", [], 0.975, 1.960), ("fisher", [5, 10], 0.95, 3.326), ("fisher", [10, 5], 0.95, 4.735),
+              ("fisher", [1, 10], 0.95, 4.965), ("fisher", [15, 9], 0.95, 3.006), ("fisher", [10, 5], 0.05, 0.3007)]
+    for loi, ddl, p, attendu in tables:
+        assert q(loi, ddl, p) == pytest.approx(attendu, abs=0.0006), (loi, ddl, p)
+    assert q("student", [10], 0.975) ** 2 == pytest.approx(q("fisher", [1, 10], 0.95))
+    assert q("fisher", [10, 5], 0.05) == pytest.approx(1 / q("fisher", [5, 10], 0.95))
+    assert q("khi2", [2], 0.95) == pytest.approx(-2 * log(0.05)) and 1 - r("khi2", [2], 4) == pytest.approx(exp(-2))
+    assert 2 * (1 - r("student", [4], 1.96)) == pytest.approx(0.1216, abs=0.0001)
+    for loi, ddl, haut in (("khi2", [5], 120), ("fisher", [5, 12], 400)):                  # aire et espérance par trapèzes
+        pas = haut / 80000
+        xs = [pas * i for i in range(80001)]
+        ys = [densite(loi, ddl, x) for x in xs]
+        assert sum(ys) * pas == pytest.approx(1, abs=2e-3)
+        assert sum(x * y for x, y in zip(xs, ys)) * pas == pytest.approx(moments(loi, ddl)[0], abs=5e-3)

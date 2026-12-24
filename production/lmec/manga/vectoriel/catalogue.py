@@ -523,3 +523,7 @@ ANIMATIONS.update({f.__name__: f for f in (nuage_points, covariance_rectangles, 
 from .catalogue_exploration import EXPLORATION  # noqa: E402  (nettoyer un tableau, comparer deux groupes : fichier à part)
 
 ANIMATIONS.update(EXPLORATION)
+
+from .catalogue_lois import LOIS  # noqa: E402  (lois du khi-deux, de Student et de Fisher : fichier à part)
+
+ANIMATIONS.update(LOIS)
