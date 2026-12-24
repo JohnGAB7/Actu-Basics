@@ -665,8 +665,208 @@ def paiement(d: dict) -> int:
     densite_aire(d2)
     return 3
 
+def portefeuille(d: dict) -> int:
+    """Un portefeuille de n contrats en 100 cases, p % sinistrés, coût attendu, prime pure p × C (avec `franchise` :
+    p × (C − d)). Étapes : grille ; sinistres attendus ; coût attendu ; prime pure."""
+    _exiger(d, "contrats", "probabilite", "cout")
+    n, p, c = d["contrats"], d["probabilite"], d["cout"]
+    if not (isinstance(n, int) and n % 100 == 0 and 100 <= n <= 1_000_000):
+        raise PageInvalide("vecto portefeuille : contrats multiple de 100 (100 à 1 000 000)")
+    if not (isinstance(p, int) and 1 <= p <= 30):
+        raise PageInvalide("vecto portefeuille : probabilite en pour cent entier (1 à 30)")
+    if c <= 0 or (d.get("franchise") is not None and not 0 < d["franchise"] < c):
+        raise PageInvalide("vecto portefeuille : coût positif, franchise entre 0 et le coût")
+    return 4
+
+
+def croissance(d: dict) -> int:
+    """Un capital placé n années : barres de l'intérêt simple puis de l'intérêt composé, année par année, et
+    l'écart final. Étapes : axes ; intérêt simple ; intérêt composé ; écart."""
+    _exiger(d, "capital", "taux", "annees")
+    c, i, n = d["capital"], d["taux"], d["annees"]
+    if not (isinstance(c, (int, float)) and 0 < c <= 1_000_000):
+        raise PageInvalide("vecto croissance : capital entre 0 et 1 000 000")
+    if not (isinstance(i, (int, float)) and 0.5 <= i <= 25):
+        raise PageInvalide("vecto croissance : taux en pour cent (0,5 à 25)")
+    if not (isinstance(n, int) and 2 <= n <= 10):
+        raise PageInvalide("vecto croissance : annees entier de 2 à 10")
+    return 4
+
+
+def fractionnement(d: dict) -> int:
+    """Un taux nominal capitalisé m fois par an (1 à 4 valeurs de m), puis la limite continue.
+    Étapes : axes et formule ; un escalier par m ; courbe continue."""
+    _exiger(d, "taux", "frequences")
+    i, f = d["taux"], d["frequences"]
+    if not (isinstance(i, (int, float)) and 0.5 <= i <= 25):
+        raise PageInvalide("vecto fractionnement : taux nominal en pour cent (0,5 à 25)")
+    if not (isinstance(f, list) and 1 <= len(f) <= 4 and all(isinstance(m, int) and 1 <= m <= 365 for m in f)
+            and f == sorted(set(f))):
+        raise PageInvalide("vecto fractionnement : frequences = 1 à 4 entiers croissants de 1 à 365")
+    return len(f) + 2
+
+
+def perpetuite(d: dict) -> int:
+    """Une perpétuité (croissante si « croissance » est donnée) : sommes actualisées cumulées sur « annees » ans,
+    puis la limite C/(i − g). Étapes : axes ; barres ; limite."""
+    _exiger(d, "montant", "taux", "annees")
+    c, i, n, g = d["montant"], d["taux"], d["annees"], d.get("croissance", 0)
+    if not (isinstance(c, (int, float)) and 0 < c <= 1_000_000):
+        raise PageInvalide("vecto perpetuite : montant entre 0 et 1 000 000")
+    if not (isinstance(i, (int, float)) and 0.5 <= i <= 25):
+        raise PageInvalide("vecto perpetuite : taux en pour cent (0,5 à 25)")
+    if not (isinstance(g, (int, float)) and -50 < g < i):
+        raise PageInvalide("vecto perpetuite : croissance en pour cent, strictement inférieure au taux")
+    if not (isinstance(n, int) and 10 <= n <= 80):
+        raise PageInvalide("vecto perpetuite : annees entier de 10 à 80")
+    return 3
+
+
+def amortissement(d: dict) -> int:
+    """Un prêt remboursé par échéances constantes : part des intérêts et du capital dans chaque échéance.
+    Étapes : axes et échéance ; intérêts ; capital ; total des intérêts."""
+    _exiger(d, "capital", "taux", "annees")
+    c, i, n = d["capital"], d["taux"], d["annees"]
+    if not (isinstance(c, (int, float)) and 0 < c <= 10_000_000):
+        raise PageInvalide("vecto amortissement : capital entre 0 et 10 000 000")
+    if not (isinstance(i, (int, float)) and 0.5 <= i <= 25):
+        raise PageInvalide("vecto amortissement : taux en pour cent (0,5 à 25)")
+    if not (isinstance(n, int) and 2 <= n <= 12):
+        raise PageInvalide("vecto amortissement : annees entier de 2 à 12")
+    return 4
+
+
+def prix_rendement(d: dict) -> int:
+    """Prix d'une obligation selon le rendement : courbe, points aux rendements donnés, tangente.
+    Étapes : axes ; courbe et pair ; points ; tangente."""
+    _exiger(d, "nominal", "coupon", "annees", "rendements")
+    f, q, n, r = d["nominal"], d["coupon"], d["annees"], d["rendements"]
+    if not (isinstance(f, (int, float)) and 0 < f <= 1_000_000):
+        raise PageInvalide("vecto prix_rendement : nominal entre 0 et 1 000 000")
+    if not (isinstance(q, (int, float)) and 0 <= q <= 20):
+        raise PageInvalide("vecto prix_rendement : coupon en pour cent du nominal (0 à 20)")
+    if not (isinstance(n, int) and 1 <= n <= 30):
+        raise PageInvalide("vecto prix_rendement : annees entier de 1 à 30")
+    if not (isinstance(r, list) and 1 <= len(r) <= 3 and all(isinstance(x, (int, float)) and 0.5 <= x <= 20 for x in r)
+            and r == sorted(set(r))):
+        raise PageInvalide("vecto prix_rendement : rendements = 1 à 3 taux croissants en pour cent (0,5 à 20)")
+    return 4
+
+
+def actualisation(d: dict) -> int:
+    """Des montants futurs sur une frise, ramenés à la date 0 par v^t, puis additionnés.
+    Étapes : frise et montants ; facteur v ; une flèche par montant ; valeur actuelle totale."""
+    _exiger(d, "taux", "flux")
+    i, flux = d["taux"], d["flux"]
+    if not (isinstance(i, (int, float)) and 0.5 <= i <= 25):
+        raise PageInvalide("vecto actualisation : taux en pour cent (0,5 à 25)")
+    if not (isinstance(flux, list) and 1 <= len(flux) <= 5):
+        raise PageInvalide("vecto actualisation : 1 à 5 flux [date, montant]")
+    dates = []
+    for f in flux:
+        if not (isinstance(f, list) and len(f) == 2 and isinstance(f[0], int) and 0 <= f[0] <= 10 and f[1] > 0):
+            raise PageInvalide("vecto actualisation : chaque flux est [date entière de 0 à 10, montant positif]")
+        dates.append(f[0])
+    if dates != sorted(set(dates)):
+        raise PageInvalide("vecto actualisation : dates croissantes et distinctes")
+    return 4
+
+
+def arbre_bayes(d: dict) -> int:
+    """Arbre de probabilités à deux niveaux (classes de risque, puis événement), probabilité totale et Bayes.
+    Étapes : poids des classes ; taux de l'événement ; produits et probabilité totale ; Bayes pour la classe cible."""
+    _exiger(d, "classes", "evenement")
+    cl = d["classes"]
+    if not (isinstance(cl, list) and 2 <= len(cl) <= 3):
+        raise PageInvalide("vecto arbre_bayes : 2 ou 3 classes")
+    for c in cl:
+        if not (isinstance(c, dict) and {"nom", "court", "poids", "taux"} <= set(c)):
+            raise PageInvalide("vecto arbre_bayes : chaque classe a nom, court (une lettre), poids et taux (en %)")
+        if not (isinstance(c["poids"], (int, float)) and 0 < c["poids"] < 100):
+            raise PageInvalide("vecto arbre_bayes : poids en pour cent, entre 0 et 100")
+        if not (isinstance(c["taux"], (int, float)) and 0 < c["taux"] < 100):
+            raise PageInvalide("vecto arbre_bayes : taux en pour cent, entre 0 et 100")
+    if abs(sum(c["poids"] for c in cl) - 100) > 1e-9:
+        raise PageInvalide("vecto arbre_bayes : les poids des classes forment une partition (somme 100 %)")
+    if not (isinstance(d.get("cible", 0), int) and 0 <= d.get("cible", 0) < len(cl)):
+        raise PageInvalide("vecto arbre_bayes : cible = indice d'une classe")
+    return 4
+
+
+def binomiale_poisson(d: dict) -> int:
+    """Binomiale (n, p en %) et Poisson de moyenne n p, barres pour k = 0 … kmax.
+    Étapes : axes ; binomiale ; Poisson ; comparaison de P(0) et P(au moins 1)."""
+    _exiger(d, "n", "p")
+    n, p, km = d["n"], d["p"], d.get("kmax", 5)
+    if not (isinstance(n, int) and 1 <= n <= 200):
+        raise PageInvalide("vecto binomiale_poisson : n entier entre 1 et 200")
+    if not 0 < p < 100:
+        raise PageInvalide("vecto binomiale_poisson : p en %, strictement entre 0 et 100")
+    if not (isinstance(km, int) and 2 <= km <= min(8, n)):
+        raise PageInvalide("vecto binomiale_poisson : kmax entier entre 2 et 8 (et au plus n)")
+    return 4
+
+
+def mediane_moyenne(d: dict) -> int:
+    """Valeurs rangées avec leur rang ; médiane (extrêmes barrés deux à deux) ; moyenne comme point d'équilibre ;
+    puis, avec `aberrante` (nouvelle plus grande valeur), la moyenne glisse et la médiane reste. Étapes : 4."""
+    _exiger(d, "valeurs")
+    v = d["valeurs"]
+    if not 3 <= len(v) <= 9 or not all(isinstance(x, (int, float)) for x in v):
+        raise PageInvalide("vecto mediane_moyenne : 3 à 9 nombres")
+    s = sorted(v)
+    ab = d.get("aberrante")
+    if ab is not None and (not isinstance(ab, (int, float)) or ab <= s[-1]):
+        raise PageInvalide("vecto mediane_moyenne : aberrante plus grande que la plus grande valeur")
+    for m in (sum(v) / len(v), (sum(s[:-1]) + ab) / len(v) if ab is not None else 0.0):
+        if abs(m - round(m, 2)) > 1e-9:
+            raise PageInvalide("vecto mediane_moyenne : moyennes à deux décimales au plus")
+    return 4
+
+
+def densite_survie(d: dict) -> int:
+    """Densité exponentielle de moyenne `moyenne`, aire au-delà de `seuil` ; avec `pareto` {theta, alpha > 1},
+    densité de Pareto (Lomax) et carte de comparaison au-delà de `seuil_queue` ; sinon carte du quantile au
+    `niveau` (en %). Étapes : axes et densité ; aire = probabilité de dépassement ; (Pareto ;) carte."""
+    _exiger(d, "moyenne", "seuil")
+    th, s = d["moyenne"], d["seuil"]
+    xm = d.get("xmax", 4 * th if d.get("pareto") else max(4 * th, -1.15 * th * math.log(1 - d.get("niveau", 99) / 100)))
+    if not (isinstance(th, (int, float)) and 0 < th <= 10_000_000):
+        raise PageInvalide("vecto densite_survie : moyenne positive (au plus 10 000 000)")
+    if not (isinstance(xm, (int, float)) and 0 < s < xm):
+        raise PageInvalide("vecto densite_survie : seuil entre 0 et xmax")
+    par = d.get("pareto")
+    if par is None:
+        if not 50 <= d.get("niveau", 99) < 100:
+            raise PageInvalide("vecto densite_survie : niveau en %, de 50 à moins de 100")
+        return 3
+    if not (isinstance(par, dict) and par.get("theta", 0) > 0 and par.get("alpha", 0) > 1):
+        raise PageInvalide("vecto densite_survie : pareto = {theta > 0, alpha > 1}")
+    if not d.get("seuil_queue", 10 * th) > s:
+        raise PageInvalide("vecto densite_survie : seuil_queue supérieur au seuil")
+    return 4
+
+
+def grands_nombres(d: dict) -> int:
+    """Coût moyen par contrat observé quand n grandit (abscisse logarithmique), entonnoir p c ± 2 sigma / racine de n,
+    carte des écarts-types de la moyenne. `probabilite` en %, `cout`, `n` (puissance de 10, 100 à 100 000), `graine`.
+    Étapes : axes et p c ; trajectoire ; entonnoir ; carte."""
+    _exiger(d, "probabilite", "cout", "n")
+    p, c, n = d["probabilite"], d["cout"], d["n"]
+    if not (isinstance(p, (int, float)) and 0 < p < 100):
+        raise PageInvalide("vecto grands_nombres : probabilite en %, strictement entre 0 et 100")
+    if not (isinstance(c, (int, float)) and 0 < c <= 10_000_000):
+        raise PageInvalide("vecto grands_nombres : cout positif (au plus 10 000 000)")
+    if n not in (100, 1_000, 10_000, 100_000):
+        raise PageInvalide("vecto grands_nombres : n = 100, 1 000, 10 000 ou 100 000")
+    return 4
+
+
 ANIMATIONS = {f.__name__: f for f in (axe_tronque, double_echelle, surface, puissances_10, somme, ecarts_moyenne,
-                                      fraction_grille, histogramme, evenements, deux_des, frequence,
-                                      arbre_choix, cases_choix, venn, anniversaires, tableau_croise, arbre_proba, loi_discrete,
-                                      binomiale_arbre, loi_comptage, densite_aire, loi_jointe,
-                                      somme_iid, esperance_totale, repartition, fgm, integrale_double, ordre, paiement)}
+                                       fraction_grille, histogramme, evenements, deux_des, frequence, arbre_choix,
+                                       cases_choix, venn, anniversaires, tableau_croise, arbre_proba, loi_discrete,
+                                       binomiale_arbre, loi_comptage, densite_aire, loi_jointe, somme_iid,
+                                       esperance_totale, repartition, fgm, integrale_double, ordre, paiement,
+                                       portefeuille, croissance, actualisation, fractionnement, perpetuite,
+                                       amortissement, prix_rendement, arbre_bayes, binomiale_poisson,
+                                       mediane_moyenne, densite_survie, grands_nombres)}

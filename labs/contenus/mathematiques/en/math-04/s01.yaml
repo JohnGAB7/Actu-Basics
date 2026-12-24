@@ -1,0 +1,100 @@
+# English texts for session M04.01. Numbers, answers and tests live in contenus/mathematiques/math-04/s01.yaml.
+titre: "Chain rule, Taylor polynomials and substitution"
+
+etapes:
+  - titre: "The recap"
+    blocs:
+      - p: >-
+          <b>Chain rule</b> <i>(dérivée d'une composée)</i>. If $h(x) = f(g(x))$, then $h'(x) = f'(g(x))\,g'(x)$. In plain
+          words: differentiate the outer function keeping the inside, then multiply by the derivative of the inside.
+          Examples: $(e^{3x})' = 3e^{3x}$; $(e^{x^2})' = 2x\,e^{x^2}$; $(\ln(1 + x))' = \frac{1}{1 + x}$.
+      - p: >-
+          <b>Taylor polynomial</b> <i>(polynôme de Taylor)</i>. Near 0, a smooth enough function is approximated by the
+          polynomial that has the same derivatives at 0, up to order $n$:
+      - formule: |
+          f(x) \approx f(0) + f'(0)\,x + \frac{f''(0)}{2!}\,x^2 + \cdots + \frac{f^{(n)}(0)}{n!}\,x^n
+      - formule: |
+          e^x \approx 1 + x + \frac{x^2}{2} + \frac{x^3}{6} \qquad \ln(1 + x) \approx x - \frac{x^2}{2} + \frac{x^3}{3}
+      - p: >-
+          <b>Where do these coefficients come from?</b> Every derivative of $e^x$ is $e^x$, so 1 at 0: the order-$k$ term is
+          $\frac{x^k}{k!}$. For $\ln(1 + x)$, the derivatives at 0 are $1, -1, 2, -6, \ldots$, which gives
+          $\frac{(-1)^{k+1}}{k}\,x^k$. The smaller $x$, the better the approximation: $e^{0.1} \approx 1.105$, against
+          $1.10517$ in reality.
+      - p: >-
+          <b>Substitution</b> <i>(changement de variable)</i>. It is the chain rule read backwards: if $u = g(x)$, then
+          $\int_a^b f(g(x))\,g'(x)\,dx = \int_{g(a)}^{g(b)} f(u)\,du$. Example: with $u = x^2$, $du = 2x\,dx$, and
+          $\int_0^1 2x\,e^{x^2}\,dx = \int_0^1 e^u\,du = e - 1 \approx 1.718$.
+      - note: >-
+          Common mistakes: forgetting to multiply by the derivative of the inside; forgetting the factorials in Taylor;
+          keeping the old bounds after a substitution. A Taylor polynomial is only reliable near the point where it is written.
+      - sources:
+          - {titre: "Mathematics path, plan of module M04", detail: "Taylor, integrals and changes of variables"}
+          - {titre: "OpenStax, Calculus Volume 2, chapter 6 (free textbook)", detail: "Taylor series and polynomials"}
+
+  - titre: "Check"
+    intro: "Four questions. Answer without rereading the recap."
+    questions:
+      - q: "What is the Taylor polynomial of order 2 of eˣ at 0?"
+        pourquoi:
+          rappel: >-
+            Every derivative of $e^x$ is 1 at 0; divide the order-$k$ term by $k!$.
+          exemple: >-
+            At $x = 0.1$: $1 + 0.1 + 0.005 = 1.105$.
+          piege: >-
+            $1 + x + x^2$ forgets to divide by $2! = 2$; $x + x^2/2$ forgets $f(0) = 1$.
+      - q: "With Taylor at order 1, what is ln(1.02) roughly?"
+        options: ["0.2", "0.02", "1.02"]
+        pourquoi:
+          rappel: >-
+            At order 1, $\ln(1 + x) \approx x$.
+          exemple: >-
+            $x = 0.02$, so $\ln(1.02) \approx 0.02$ (the true value is $0.0198$).
+          piege: >-
+            1.02 forgets the logarithm; 0.2 is off by a factor of 10.
+      - q: "What is the derivative of e³ˣ?"
+        pourquoi:
+          rappel: >-
+            Chain rule: the derivative of the outside, times the derivative of the inside.
+          exemple: >-
+            The inside is $3x$, with derivative 3.
+          piege: >-
+            $e^{3x}$ forgets the derivative of the inside.
+      - q: "To compute the integral of 2x·exp(x²) from 0 to 2, set u = x². What are the new bounds?"
+        options: ["0 and 2", "0 and 4", "1 and 4"]
+        pourquoi:
+          rappel: >-
+            The bounds follow the variable: $u$ goes from $g(a)$ to $g(b)$.
+          exemple: >-
+            $u$ goes from 0 to 4, and the integral is $e^4 - 1 \approx 53.6$.
+          piege: >-
+            Keeping 0 and 2 mixes up the old and the new variable.
+
+  - titre: "By hand"
+    intro: >-
+      The actuaries of Actu-Basics Insurance, a fictional company, approximate rates without a calculator. Compute (1) the
+      Taylor polynomial of order 2 of $e^x$ at $x = 0.1$; (2) its error compared with $e^{0.1} \approx 1.105171$; (3) the
+      polynomial of order 2 of $\ln(1 + x)$ at $x = 0.05$; (4) the integral $\int_0^1 2x\,e^{x^2}\,dx$.
+    donnees:
+      entetes: ['Quantity', 'Value']
+      lignes: [['$x$ for $e^x$', '0.1'], ['$x$ for $\ln(1 + x)$', '0.05'], ['$e$', '2.718282']]
+    champs:
+      - {}
+      - {libelle: '(2) Error'}
+      - {}
+      - {libelle: '(4) Integral'}
+    solution: |
+      (1) $1 + 0.1 + \frac{0.01}{2} = 1 + 0.1 + 0.005 = 1.105$. $\quad$ (2) $1.105171 - 1.105 = 0.000171$: the next term, $\frac{0.1^3}{6} \approx 0.000167$, explains almost all of it.
+      (3) $0.05 - \frac{0.0025}{2} = 0.05 - 0.00125 = 0.04875$ (the true value is $0.048790$).
+      (4) $u = x^2$, $du = 2x\,dx$, $u$ goes from 0 to 1: $\int_0^1 e^u\,du = e^1 - e^0 = 2.718282 - 1 = 1.718282$.
+
+  - titre: "Your turn to code"
+    intro: "Write the body of the three functions, without AI and without the math module. All the tests must pass."
+    tests:
+      - {nom: 'Order 2 at 0.1: 1.105'}
+      - {nom: 'Order 15 at 1: you get e back'}
+      - {nom: 'ln(1.05) at order 2: 0.04875'}
+      - {nom: 'ln(1.05) at order 10: 13 correct decimals'}
+      - {nom: 'The relative error of 1.105 is about 0.0155%'}
+
+  - titre: "Vocabulary"
+    intro: "Tap a card: the French term and a job-interview sentence."

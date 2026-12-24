@@ -1,0 +1,102 @@
+# English texts for session M02.01. Numbers, answers and tests live in contenus/mathematiques/math-02/s01.yaml.
+titre: "Slope of a line, powers, exponentials and logarithms"
+
+etapes:
+  - titre: "The recap"
+    blocs:
+      - p: >-
+          <b>Line.</b> An affine function is written $y = ax + b$: its graph is a line with <b>slope</b> <i>(pente)</i> $a$
+          and <b>intercept</b> <i>(ordonnée à l'origine)</i> $b$. Through two points $(x_1, y_1)$ and $(x_2, y_2)$ with
+          $x_1 \neq x_2$:
+      - formule: |
+          a = \frac{y_2 - y_1}{x_2 - x_1} \qquad b = y_1 - a\,x_1
+      - p: >-
+          In plain words: the slope is what $y$ gains when $x$ moves up by 1. Example: through $(1, 3)$ and $(4, 12)$,
+          $a = \frac{12 - 3}{4 - 1} = \frac{9}{3} = 3$ and $b = 3 - 3 \times 1 = 0$.
+      - p: >-
+          <b>Powers.</b> For $a > 0$ and real numbers $m$, $n$: $a^m \times a^n = a^{m+n}$, $\frac{a^m}{a^n} = a^{m-n}$,
+          $(a^m)^n = a^{mn}$, $a^0 = 1$ and $a^{-n} = \frac{1}{a^n}$. These are the rules for powers of 10 from module M01, for any base.
+      - p: >-
+          <b>Exponential and logarithm.</b> The number $e \approx 2.71828$ defines the <b>exponential function</b>
+          <i>(exponentielle)</i> $x \mapsto e^x$, always positive and increasing. The <b>natural logarithm</b>
+          <i>(logarithme népérien)</i> $\ln$ is its inverse: for $y > 0$, $\ln y = x \iff e^x = y$. So $\ln 1 = 0$,
+          $\ln e = 1$ and $\ln(e^x) = x$.
+      - formule: |
+          \ln(ab) = \ln a + \ln b \qquad \ln\frac{a}{b} = \ln a - \ln b \qquad \ln(a^n) = n \ln a
+      - p: >-
+          <b>What is it for?</b> To bring down an unknown exponent. If a quantity grows by 5% a year, it is worth
+          $N_0 \times 1.05^n$ after $n$ years. It doubles when $1.05^n = 2$; take the log of both sides:
+          $n \ln 1.05 = \ln 2$, so $n = \frac{\ln 2}{\ln 1.05} \approx 14.21$ years.
+      - note: >-
+          Common mistakes: $\ln(a + b) \neq \ln a + \ln b$; $\ln$ only exists for a strictly positive number; and growth of
+          5% a year is not a line: each year adds 5% of a bigger amount.
+      - sources:
+          - {titre: "Mathematics path, plan of module M02", detail: "Lines, powers, exponentials and logarithms"}
+          - {titre: "OpenStax, Precalculus 2e, chapter 6 (free textbook)", detail: "Exponential and logarithmic functions"}
+
+  - titre: "Check"
+    intro: "Four questions. Answer without rereading the recap."
+    questions:
+      - q: "What is the slope of the line through (2, 5) and (6, 17)?"
+        pourquoi:
+          rappel: >-
+            The slope is the change in $y$ divided by the change in $x$.
+          exemple: >-
+            $\frac{12}{4} = 3$.
+          piege: >-
+            12 forgets to divide by the change in $x$; 1/3 flips the ratio.
+      - q: "What is 2³ × 2⁴?"
+        pourquoi:
+          rappel: >-
+            Same base: add the exponents.
+          exemple: >-
+            $2^7 = 128$, and indeed $8 \times 16 = 128$.
+          piege: >-
+            $2^{12}$ multiplies the exponents; $4^7$ multiplies the bases.
+      - q: "What is ln(8) − ln(2)?"
+        pourquoi:
+          rappel: >-
+            The difference of two logarithms is the logarithm of the quotient.
+          exemple: >-
+            $\ln 4 \approx 1.386$.
+          piege: >-
+            $\ln 6$ subtracts inside the logarithm; 4 forgets the logarithm.
+      - q: "Solve eˣ = 20."
+        options: ["x ≈ 1.30", "x = 10", "x ≈ 3.00"]
+        pourquoi:
+          rappel: >-
+            The natural logarithm is the inverse of the exponential: $e^x = y \iff x = \ln y$.
+          exemple: >-
+            $\ln 20 \approx 2.996$, about $3.00$; check: $e^3 \approx 20.09$.
+          piege: >-
+            1.30 is the logarithm of 20 in base 10; 10 divides 20 by 2.
+
+  - titre: "By hand"
+    intro: >-
+      The portfolio of Actu-Basics Insurance, a fictional company, holds 1,000 policies and grows by 5% a year:
+      $N(n) = 1{,}000 \times 1.05^n$. Compute (1) $N(3)$; (2) the slope of the line joining $(0, N(0))$ and $(3, N(3))$,
+      that is the average rise per year; (3) the doubling time $\frac{\ln 2}{\ln 1.05}$, in years; (4) $\ln\frac{N(3)}{N(0)}$.
+    donnees:
+      entetes: ['Year $n$', '0', '1', '2', '3']
+      lignes: [['Policies $N(n)$', '1,000', '1,050', '1,102.5', '?']]
+    champs:
+      - {}
+      - {libelle: '(2) Slope'}
+      - {libelle: '(3) Doubling time'}
+      - {}
+    solution: |
+      (1) $N(3) = 1{,}102.5 \times 1.05 = 1{,}157.625$ policies. $\quad$ (2) $a = \frac{1{,}157.625 - 1{,}000}{3 - 0} = \frac{157.625}{3} \approx 52.54$ policies a year.
+      (3) $\ln 2 \approx 0.693147$ and $\ln 1.05 \approx 0.048790$, so $n \approx 14.21$ years.
+      (4) $\ln\frac{N(3)}{N(0)} = \ln(1.05^3) = 3 \ln 1.05 \approx 3 \times 0.048790 \approx 0.1464$.
+      Trap: the line with slope 52.54 is only an average; the real rise is 50, then 52.5, then 55.125 policies.
+
+  - titre: "Your turn to code"
+    intro: "Write the body of the three functions, without AI. <code>log</code> is the natural logarithm. All the tests must pass."
+    tests:
+      - {nom: 'The line through (2, 5) and (6, 17) has slope 3'}
+      - {nom: '1,000 policies at 5% a year become 1,157.625 after 3 years'}
+      - {nom: 'At 5% a year, it doubles in about 14.21 years'}
+      - {nom: 'After the doubling time, 1 becomes 2'}
+
+  - titre: "Vocabulary"
+    intro: "Tap a card: the French term and a job-interview sentence."

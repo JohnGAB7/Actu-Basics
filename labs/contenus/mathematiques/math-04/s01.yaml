@@ -1,0 +1,150 @@
+# Séance 1 du module M04 (Développements de Taylor, intégrales et changements de variables), Parcours mathématiques (JG, 24/12/2026).
+# Exemple fictif : Actu-Basics Assurance, une entreprise fictive. Les chiffres sont recalculés par tests/test_parcours_seances.py.
+# La vidéo correspondante sera ajoutée ici (étape « video » et bloc actu_basics) dès sa sortie sur YouTube.
+id: math-04/s01
+module: math-04
+titre: "Dérivée d'une composée, polynômes de Taylor et changement de variable"
+en: "Chain rule, Taylor polynomials and substitution"
+duree: 25
+
+etapes:
+  - type: rappel
+    titre: "Le rappel"
+    minutes: 10
+    blocs:
+      - p: >-
+          <b>Dérivée d'une composée</b> <i>(chain rule)</i>. Si $h(x) = f(g(x))$, alors $h'(x) = f'(g(x))\,g'(x)$. En clair :
+          on dérive la fonction extérieure en gardant l'intérieur, puis on multiplie par la dérivée de l'intérieur.
+          Exemples : $(e^{3x})' = 3e^{3x}$ ; $(e^{x^2})' = 2x\,e^{x^2}$ ; $(\ln(1 + x))' = \frac{1}{1 + x}$.
+      - p: >-
+          <b>Polynôme de Taylor</b> <i>(Taylor polynomial)</i>. Près de 0, une fonction assez régulière est approchée par
+          le polynôme qui a les mêmes dérivées qu'elle en 0, jusqu'à l'ordre $n$ :
+      - formule: |
+          f(x) \approx f(0) + f'(0)\,x + \frac{f''(0)}{2!}\,x^2 + \cdots + \frac{f^{(n)}(0)}{n!}\,x^n
+      - formule: |
+          e^x \approx 1 + x + \frac{x^2}{2} + \frac{x^3}{6} \qquad \ln(1 + x) \approx x - \frac{x^2}{2} + \frac{x^3}{3}
+      - p: >-
+          <b>D'où viennent ces coefficients ?</b> Toutes les dérivées de $e^x$ valent $e^x$, donc 1 en 0 : le terme d'ordre
+          $k$ est $\frac{x^k}{k!}$. Pour $\ln(1 + x)$, les dérivées en 0 valent $1, -1, 2, -6, \ldots$, ce qui donne
+          $\frac{(-1)^{k+1}}{k}\,x^k$. Plus $x$ est petit, plus l'approximation est bonne : $e^{0{,}1} \approx 1{,}105$,
+          contre $1{,}10517$ en réalité.
+      - p: >-
+          <b>Changement de variable</b> <i>(substitution)</i>. C'est la dérivée d'une composée lue à l'envers : si $u = g(x)$,
+          alors $\int_a^b f(g(x))\,g'(x)\,dx = \int_{g(a)}^{g(b)} f(u)\,du$. Exemple : avec $u = x^2$, $du = 2x\,dx$, et
+          $\int_0^1 2x\,e^{x^2}\,dx = \int_0^1 e^u\,du = e - 1 \approx 1{,}718$.
+      - note: >-
+          Erreurs fréquentes : oublier de multiplier par la dérivée de l'intérieur ; oublier les factorielles dans Taylor ;
+          garder les anciennes bornes après un changement de variable. Un polynôme de Taylor n'est fiable que près du point
+          où on l'écrit.
+      - sources:
+          - {titre: "Parcours mathématiques, plan du module M04", detail: "Taylor, intégrales et changements de variables"}
+          - {titre: "OpenStax, Calculus Volume 2, chapitre 6 (manuel libre)", url: "https://openstax.org/details/books/calculus-volume-2", detail: "Séries et polynômes de Taylor"}
+
+  - type: quiz
+    titre: "Vérifie"
+    minutes: 3
+    intro: "Quatre questions. Réponds sans relire le rappel."
+    questions:
+      - q: "Quel est le polynôme de Taylor d'ordre 2 de eˣ en 0 ?"
+        options: ["1 + x + x²/2", "1 + x + x²", "x + x²/2"]
+        reponse: 0
+        pourquoi:
+          rappel: >-
+            Toutes les dérivées de $e^x$ valent 1 en 0 ; on divise le terme d'ordre $k$ par $k!$.
+          formule: |-
+            1 + x + \frac{x^2}{2!}
+          exemple: >-
+            En $x = 0{,}1$ : $1 + 0{,}1 + 0{,}005 = 1{,}105$.
+          piege: >-
+            $1 + x + x^2$ oublie de diviser par $2! = 2$ ; $x + x^2/2$ oublie $f(0) = 1$.
+      - q: "Avec Taylor à l'ordre 1, que vaut environ ln(1,02) ?"
+        options: ["0,2", "0,02", "1,02"]
+        reponse: 1
+        pourquoi:
+          rappel: >-
+            À l'ordre 1, $\ln(1 + x) \approx x$.
+          formule: |-
+            \ln(1 + x) \approx x
+          exemple: >-
+            $x = 0{,}02$, donc $\ln(1{,}02) \approx 0{,}02$ (la vraie valeur est $0{,}0198$).
+          piege: >-
+            1,02 oublie le logarithme ; 0,2 se trompe d'un facteur 10.
+      - q: "Quelle est la dérivée de e³ˣ ?"
+        options: ["e³ˣ", "3e³ˣ", "3x · e³ˣ"]
+        reponse: 1
+        pourquoi:
+          rappel: >-
+            Dérivée d'une composée : la dérivée de l'extérieur, fois la dérivée de l'intérieur.
+          formule: |-
+            (e^{3x})' = e^{3x} \times 3
+          exemple: >-
+            L'intérieur est $3x$, de dérivée 3.
+          piege: >-
+            $e^{3x}$ oublie la dérivée de l'intérieur.
+      - q: "Pour calculer l'intégrale de 2x·exp(x²) entre 0 et 2, on pose u = x². Quelles sont les nouvelles bornes ?"
+        options: ["0 et 2", "0 et 4", "1 et 4"]
+        reponse: 1
+        pourquoi:
+          rappel: >-
+            Les bornes suivent la variable : $u$ va de $g(a)$ à $g(b)$.
+          formule: |-
+            u(0) = 0^2,\quad u(2) = 2^2
+          exemple: >-
+            $u$ va de 0 à 4, et l'intégrale vaut $e^4 - 1 \approx 53{,}6$.
+          piege: >-
+            Garder 0 et 2 mélange l'ancienne et la nouvelle variable.
+
+  - type: calcul
+    titre: "À la main"
+    minutes: 5
+    intro: >-
+      Les actuaires d'Actu-Basics Assurance, une entreprise fictive, approchent des taux sans calculatrice. Calcule
+      (1) le polynôme de Taylor d'ordre 2 de $e^x$ en $x = 0{,}1$ ; (2) son erreur par rapport à $e^{0{,}1} \approx 1{,}105171$ ;
+      (3) le polynôme d'ordre 2 de $\ln(1 + x)$ en $x = 0{,}05$ ; (4) l'intégrale $\int_0^1 2x\,e^{x^2}\,dx$.
+    donnees:
+      entetes: ['Grandeur', 'Valeur']
+      lignes: [['$x$ pour $e^x$', '0,1'], ['$x$ pour $\ln(1 + x)$', '0,05'], ['$e$', '2,718282']]
+    champs:
+      - {cle: taylor_e, libelle: '(1) $1 + x + x^2/2$', valeur: 1.105, tolerance: 0.0005}
+      - {cle: erreur, libelle: '(2) Erreur', valeur: 0.000171, tolerance: 0.00002}
+      - {cle: taylor_ln, libelle: '(3) $x - x^2/2$', valeur: 0.04875, tolerance: 0.00005}
+      - {cle: integrale, libelle: '(4) Intégrale', valeur: 1.718282, tolerance: 0.0005}
+    solution: |
+      (1) $1 + 0{,}1 + \frac{0{,}01}{2} = 1 + 0{,}1 + 0{,}005 = 1{,}105$. $\quad$ (2) $1{,}105171 - 1{,}105 = 0{,}000171$ : le terme suivant, $\frac{0{,}1^3}{6} \approx 0{,}000167$, en explique presque tout.
+      (3) $0{,}05 - \frac{0{,}0025}{2} = 0{,}05 - 0{,}00125 = 0{,}04875$ (la vraie valeur est $0{,}048790$).
+      (4) $u = x^2$, $du = 2x\,dx$, $u$ va de 0 à 1 : $\int_0^1 e^u\,du = e^1 - e^0 = 2{,}718282 - 1 = 1{,}718282$.
+
+  - type: code
+    titre: "À toi de coder"
+    minutes: 6
+    intro: "Écris le corps des trois fonctions, sans IA et sans le module math. Les tests doivent tous passer."
+    fichier: exercices/math_04/s01_taylor.py
+    depart: |
+      def taylor_exp(x, n):
+          """Taylor polynomial of e^x at 0, up to degree n."""
+          raise NotImplementedError
+
+      def taylor_log1p(x, n):
+          """Taylor polynomial of ln(1 + x) at 0, up to degree n."""
+          raise NotImplementedError
+
+      def relative_error(approx, exact):
+          """|approx - exact| / |exact|."""
+          raise NotImplementedError
+    tests:
+      - {nom: 'Ordre 2 en 0,1 : 1,105', expr: "abs(taylor_exp(0.1, 2) - 1.105) < 1e-12"}
+      - {nom: 'Ordre 15 en 1 : on retrouve e', expr: "abs(taylor_exp(1, 15) - 2.718281828459045) < 1e-11"}
+      - {nom: 'ln(1,05) à l’ordre 2 : 0,04875', expr: "abs(taylor_log1p(0.05, 2) - 0.04875) < 1e-12"}
+      - {nom: 'ln(1,05) à l’ordre 10 : 13 décimales justes', expr: "abs(taylor_log1p(0.05, 10) - 0.04879016416943205) < 1e-13"}
+      - {nom: 'L’erreur relative de 1,105 est d’environ 0,0155 %', expr: "abs(relative_error(1.105, 1.1051709180756477) - 1.5464e-4) < 1e-7"}
+
+  - type: vocabulaire
+    titre: "Vocabulary"
+    minutes: 1
+    intro: "Clique sur une carte : le terme anglais et une phrase d'entretien d'embauche."
+    cartes:
+      - ["Dérivée d'une composée", "chain rule", "By the chain rule, the derivative of e to the 3x is 3 e to the 3x."]
+      - ["Polynôme de Taylor", "Taylor polynomial", "A second-order Taylor polynomial is enough for small rates."]
+      - ["Approximation", "approximation", "For small x, ln of 1 plus x is approximately x."]
+      - ["Changement de variable", "substitution", "With the substitution u equals x squared, the integral becomes easy."]
+      - ["Erreur relative", "relative error", "The relative error of the approximation is below 0.02%."]
