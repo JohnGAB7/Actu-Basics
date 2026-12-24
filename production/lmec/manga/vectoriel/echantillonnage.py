@@ -154,7 +154,7 @@ def tous_les_echantillons(o, d):
     dist = Counter(res)
     vals = sorted(dist)
     lo, hi = min(v), max(v)
-    ax0, ax1, base = gx1 + 95, x1 - 70, y1 - 150
+    ax0, ax1, base = gx1 + 95, x1 - 70, y1 - 168
     X = lambda u: ax0 + 85 + float((u - lo) / Fraction(hi - lo)) * (ax1 - ax0 - 170)   # noqa: E731
     ecart = min(X(b) - X(a) for a, b in zip(vals, vals[1:]))
     lb = min(ecart * 0.86, 150)
@@ -169,9 +169,9 @@ def tous_les_echantillons(o, d):
         vus[s] += 1
         blocs.append(mn.Rectangle(width=o.lg_px(lb), height=o.lg_px(hb), color=ENCRE, stroke_width=4, fill_color=BLEU, fill_opacity=1)
                      .move_to(o.px(X(s), base - hb * (k + 0.5))))
-    probas = [o.formule(rf"\dfrac{{{dist[u]}}}{{{N}}}", taille=54).move_to(o.px(X(u), base - hb * dist[u] - 58)) for u in vals]
-    pivot = mn.Triangle(color=ENCRE, stroke_width=5, fill_color=ALERTE, fill_opacity=1).scale(o.lg_px(24))
-    pivot.move_to(o.px(X(esp), base + 74))
+    probas = [o.formule(rf"\dfrac{{{dist[u]}}}{{{N}}}", taille=54).move_to(o.px(X(u), base - hb * dist[u] - 72)) for u in vals]
+    pivot = mn.Triangle(color=ENCRE, stroke_width=5, fill_color=ALERTE, fill_opacity=1).scale(o.lg_px(20))
+    pivot.move_to(o.px(X(esp), base + 76))
     dec = float(esp)
     val = court(dec, lg)
     egal = "=" if abs(dec - round(dec, 2)) < 1e-9 else r"\approx "
@@ -179,7 +179,7 @@ def tous_les_echantillons(o, d):
         ft = rf"\mathrm{{E}}(M){egal}{tex(val)}\ <\ {tex(court(float(param), lg))}"
     else:
         ft = rf"\mathrm{{E}}(\bar{{X}})={tex(val)}=\mu"
-    c_esp = o.formule(ft, taille=56, couleur=ALERTE).next_to(pivot, mn.DOWN, buff=o.lg_px(10))
+    c_esp = o.formule(ft, taille=56, couleur=ALERTE).next_to(pivot, mn.DOWN, buff=o.lg_px(12))
     o.dans_zone(c_esp, 6)
 
     def e_pop():

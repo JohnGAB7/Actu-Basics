@@ -10,8 +10,8 @@ Structure de la fiche : voir docs/technique/style-manga.md, section « Fiche man
 from __future__ import annotations
 
 import json
-import re
 import os
+import re
 import shutil
 import subprocess
 import time
@@ -155,6 +155,39 @@ def decouper_voix(replique: str) -> list[str]:
     return sortie
 
 
+# Signe × entre deux expressions (DEC-120, JG 24/12/2026) : « E[N] × E[X] », jamais « E[N] E[X] ». Repère les
+# produits implicites écrits « \, » devant une lettre, une commande ou une parenthèse (pas un coefficient numérique
+# comme 2x, ni le séparateur de milliers, ni \,\text, ni le dx d'une intégrale) et deux expressions accolées
+# (« ](… », « )E[ »). Avertissement non bloquant : les anciennes fiches ne sont pas refaites.
+_CLES_TEX = {"tex", "formule", "faux", "correction", "explication", "resultat"}
+_PRODUITS_IMPLICITES = (
+    re.compile(r"(?<![0-9,])(?<![0-9]\})\\,(?!\\text|\\mathrm\{d\}|d[a-z]\b|\d|\\ )"
+               r"(?=[A-Za-z(]|\\(?!quad|qquad|,|;|text|ldots|dots|cdots))"),
+    re.compile(r"[\])](?:\\right\))?\s*(?=E\[|\\mathrm\{Var\}|\\left\(|\((?!\s*[-+]?\d))"),
+)
+
+
+def controler_produits(brut: dict) -> list[str]:
+    """Produits implicites entre expressions dans les formules (signe × manquant)."""
+    sortie = []
+
+    def visite(x, chemin, cle=None):
+        if isinstance(x, dict):
+            for k, v in x.items():
+                visite(v, f"{chemin}.{k}", k if k in _CLES_TEX else cle if k in ("fr", "en") else None)
+        elif isinstance(x, list):
+            for i, v in enumerate(x):
+                visite(v, f"{chemin}[{i}]", cle)
+        elif isinstance(x, str) and cle:
+            for motif in _PRODUITS_IMPLICITES:
+                for t in motif.finditer(x):
+                    sortie.append(f"{chemin} : signe × manquant entre deux expressions, « {x[max(0, t.start() - 20):t.end() + 12]} »")
+
+    for i, page in enumerate(brut.get("pages") or []):
+        visite(page, f"pages[{i}]")
+    return sortie
+
+
 def controler_voix(brut: dict, langues) -> list[str]:
     """Contrôle bloquant au chargement : aucun morceau de voix qui commence en minuscule ou trop court."""
     err = []
@@ -276,7 +309,10 @@ def produire(chemin: Path, args, config_tts: dict, cache_dir: Path, resume: list
         langues = [l for l in langues if l in brut["langues"]]
     if brut["validation"]["statut"] != "valide":
         (bloquants if args.mode == "final" else avert).append("Fiche en brouillon : non validée par JG")
+    avert += controler_produits(brut)
     if getattr(args, "verifier", False):
+        for a in avert[1:] if avert and avert[0].startswith("Fiche en brouillon") else avert:
+            print(f"⚠️ {a}")
         print("✅ Fiche manga cohérente (pages, répliques FR/EN, calculs)" if not bloquants else "\n".join(bloquants))
         return not bloquants
     racine = Path(args.sortie) / brut["id"]

@@ -25,7 +25,7 @@ Parcours statistique, vidéo 32 · Compétences S6.01 et S6.02 · Prérequis : m
 |---|---|---|---|---|---|
 | Probabilité | 1/6 | 1/6 | 2/6 | 1/6 | 1/6 |
 
-**Démonstration.** E(X̄) = (E(X₁) + … + E(Xₙ)) ÷ n = nμ ÷ n = **μ**, avec ou sans remise : la moyenne de l'échantillon est sans biais. Le maximum, lui, est biaisé : E(M) = 40 ÷ 6 ≈ 6,67 < 8.
+**Démonstration.** E(X̄) = (E(X₁) + … + E(Xₙ)) ÷ n = n × μ ÷ n = **μ**, avec ou sans remise : la moyenne de l'échantillon est sans biais. Le maximum, lui, est biaisé : E(M) = 40 ÷ 6 ≈ 6,67 < 8.
 
 ## 3. Lire la distribution, effet de n
 

@@ -25,7 +25,7 @@ Statistics path, video 32 · Skills S6.01 and S6.02 · Prerequisites: mean, vari
 |---|---|---|---|---|---|
 | Probability | 1/6 | 1/6 | 2/6 | 1/6 | 1/6 |
 
-**Proof.** E(X̄) = (E(X₁) + … + E(Xₙ)) ÷ n = nμ ÷ n = **μ**, with or without replacement: the sample mean is unbiased. The maximum is biased: E(M) = 40 ÷ 6 ≈ 6.67 < 8.
+**Proof.** E(X̄) = (E(X₁) + … + E(Xₙ)) ÷ n = n × μ ÷ n = **μ**, with or without replacement: the sample mean is unbiased. The maximum is biased: E(M) = 40 ÷ 6 ≈ 6.67 < 8.
 
 ## 3. Reading the distribution, effect of n
 
