@@ -6,6 +6,7 @@
   let data;
   try { data = JSON.parse(source.textContent); } catch { return; }
   const sheet = data.fiche;
+  const data_id = data.id;
   if (!sheet || sheet.statut !== "prete") return;
 
   const lang = document.documentElement.lang === "en" ? "en" : "fr";
@@ -20,7 +21,7 @@
     assumptions:"Assumptions", procedure:"Procedure", outputs:"Outputs", validation:"Validation",
     limits:"Limitations", memo:"Key takeaways", glossary:"Bilingual glossary", mastery:"Mastery checklist",
     references:"Annotated references", tools:"Tools", context:"Context", goal:"Goal",
-    feedback:"Learning feedback", solution:"Worked solution", completed:"Items reviewed"
+    feedback:"Learning feedback", solution:"Worked solution", completed:"Items reviewed", showSolution:"Show the worked solution", tryFirst:"Try on paper first, then compare.", levels:{fondamental:"Level 1 · Fundamentals",intermediaire:"Level 2 · Intermediate",avance:"Level 3 · Exam level"}
   } : {
     modeSteps:"Parcours guidé", modeSheet:"Fiche autonome", kicker:"FICHE DE RÉFÉRENCE",
     notice:"Prototype éditorial. La structure et les exemples sont vérifiés techniquement ; une revue actuarielle indépendante et des tests auprès d'apprenants restent à effectuer.",
@@ -32,7 +33,7 @@
     assumptions:"Hypothèses", procedure:"Procédure", outputs:"Sorties", validation:"Validation",
     limits:"Limites", memo:"À retenir", glossary:"Glossaire bilingue", mastery:"Checklist de maîtrise",
     references:"Références annotées", tools:"Outils", context:"Contexte", goal:"Objectif",
-    feedback:"Retour pédagogique", solution:"Corrigé détaillé", completed:"Éléments relus"
+    feedback:"Retour pédagogique", solution:"Corrigé détaillé", completed:"Éléments relus", showSolution:"Voir le corrigé détaillé", tryFirst:"Cherche d'abord sur papier, puis compare.", levels:{fondamental:"Niveau 1 · Fondamental",intermediaire:"Niveau 2 · Intermédiaire",avance:"Niveau 3 · Type examen"}
   };
   const $ = (selector, root=document) => root.querySelector(selector);
   const make = (tag, cls, text) => {
@@ -197,9 +198,14 @@ const paragraph = (text) => make("p","",inlineNotation(text));
       root.append(make("h2","",copy.tabs[4]));
       (data.exercices||[]).forEach(exercise=>{
         const node=block(exercise.titre,paragraph(exercise.enonce));
-        const level=make("span","eyebrow",exercise.niveau);
-        node.append(level,make("h3","",copy.solution),list(exercise.corrige,true));
-        node.append(make("h3","",copy.feedback),paragraph(exercise.feedback));
+        // Level first, statement, then the worked solution folded: the learner tries before reading (JG, 24/12/2026).
+        const level=make("span","reference-level reference-level-"+exercise.niveau,(copy.levels||{})[exercise.niveau]||exercise.niveau);
+        node.prepend(level);
+        const fold=make("details","reference-solution");
+        const summary=make("summary","",copy.showSolution);
+        fold.append(summary,make("p","reference-try",copy.tryFirst),make("h3","",copy.solution),list(exercise.corrige,true),make("h3","",copy.feedback),paragraph(exercise.feedback));
+        fold.addEventListener("toggle",()=>{ if(fold.open) renderMath(fold); });
+        node.append(fold);
         root.append(node);
       });
       return root;
@@ -241,6 +247,10 @@ const paragraph = (text) => make("p","",inlineNotation(text));
         const label=make("label","");
         const input=make("input","");
         input.type="checkbox";input.id="reference-check-"+index;
+        // The mastery checklist is kept in this browser, per session.
+        const key="parcours:"+(data_id||"")+":maitrise:"+index;
+        try{input.checked=localStorage.getItem(key)==="1";}catch{}
+        input.addEventListener("change",()=>{try{localStorage.setItem(key,input.checked?"1":"0");}catch{}});
         label.append(input,make("span","",item));checklist.append(label);
       });
       root.append(block(copy.mastery,checklist));
