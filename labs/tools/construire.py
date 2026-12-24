@@ -482,28 +482,65 @@ def page_accueil(parcours: dict, titres: dict, langue: str) -> str:
         f'<aside class="hero-visual" aria-label="{A["hero_art_label"]}"><span class="hero-visual-label">{A["hero_art_label"]}</span>'
         f'<div class="hero-steps">{art}</div><span class="hero-visual-foot">{A["hero_foot"]}</span></aside>'
         f'</div></section>'
-        f'<main class="home home-redesign gutter">'
-        f'<section class="home-intro"><div class="home-intro-copy"><span class="eyebrow">{A["intro_kicker"]}</span>'
-        f'<h2>{A["intro_title"]}</h2><p>{A["intro_text"]}</p></div>'
-        f'<div class="home-stats" aria-label="{("Curriculum overview" if en else "Aperçu du parcours")}">'
-        f'<div class="home-stat"><strong>{nb_seances:02d}</strong><span>{A["stat_sessions"]}</span></div>'
-        f'<div class="home-stat"><strong>{len(parcours["domaines"]):02d}</strong><span>{A["stat_domains"]}</span></div>'
-        f'<div class="home-stat"><strong>FR · EN</strong><span>{A["stat_languages"]}</span></div></div></section>'
-        f'{video_home}'
-        f'<section class="start-feature"><div class="start-feature-copy"><span class="eyebrow">{A["start_kicker"]}</span>'
-        f'<h2>{A["start_title"]}</h2><p>{A["start_text"]}</p>'
-        f'<a class="start-link" href="{cible_debut}">{A["start_action"]} <span aria-hidden="true">↗</span></a></div>'
-        f'<div class="start-feature-meta"><span class="start-index mono">01 / {nb_modules:02d}</span>'
-        f'<span class="start-domain">{e(dom_court(premier_dom, langue))}</span>'
-        f'<strong>{e(mod_titre(premier_module, langue))}</strong>'
-        f'<span class="start-duration">{( "One session at a time" if en else "Une séance à la fois")}</span></div></section>'
-        f'{mini_lab}'
-        f'<section class="home-domains"><div class="home-head"><span class="eyebrow">{A["domains_kicker"]}</span>'
-        f'<h2>{A["domains_heading"]}</h2><p class="lead">{A["domains_text"]}</p></div>'
-        f'<div class="doms">{"".join(cartes)}</div></section>'
-        f'<section class="home-method"><div class="home-head"><span class="eyebrow">{A["method_kicker"]}</span>'
-        f'<h2>{A["method_heading"]}</h2></div><div class="method-grid">{method_html}</div>'
-        f'<p class="method-note">{A["method_note"]}</p></section></main>')
+        f'<main class="home home-plan gutter">{plan_parcours(parcours, langue)}{mini_lab}</main>')
+
+
+def video_module(m: dict, langue: str) -> dict | None:
+    """The module's Actu-Basics video in the page language: its intro video, else its first session's video."""
+    videos = m.get("videos_intro") or (charger_seance(m["seances"][0]).get("actu_basics", {}).get("videos", []) if m.get("seances") else [])
+    return next((v for v in videos if v["langue"] == langue), None)
+
+
+def plan_parcours(parcours: dict, langue: str) -> str:
+    """The whole path as one ordered list a learner can follow alone (JG, 24/12/2026: « on s'y perd »).
+
+    Available modules first, in the advised order and grouped by domain; planned modules folded at the end.
+    """
+    t = TXT[langue]
+    en = langue == "en"
+    blocs, futurs, n = [], [], 0
+    for d in parcours["domaines"]:
+        lignes = []
+        for m in d["modules"]:
+            if not (m.get("seances") or m.get("videos_intro") or m.get("ressources")):
+                futurs.append((d, m))
+                continue
+            n += 1
+            v = video_module(m, langue)
+            code, nom = mod_titre(m, langue).split(" · ", 1) if " · " in mod_titre(m, langue) else ("", mod_titre(m, langue))
+            nb = len(m.get("seances", []))
+            seule = nb == 1
+            cible = f'{m["seances"][0]}/index.html' if seule else f'{m["id"]}/index.html'
+            if nb:
+                etat = (f'<span class="pl-meta">{t["seance"](nb)}</span><span class="barre" aria-hidden="true"><i></i></span>'
+                        f'<span class="pl-x" data-etat>{"Start →" if en else "Commencer →"}</span>')
+                attrs = f' data-module="{m["id"]}"' + (f' data-seance="{m["seances"][0]}"' if seule else "")
+            else:
+                sortie = f' data-sortie="{e(v["sortie"])}"' if v and v.get("sortie") else ""
+                etat = (f'<span class="pl-meta">{"Video · sessions coming soon" if en else "Vidéo · séances bientôt"}</span>'
+                        f'<span class="pl-x" data-sortie-etat>{"Watch →" if en else "Regarder →"}</span>')
+                attrs = sortie
+            vignette = (f'<span class="pl-thumb" aria-hidden="true"><img data-yt-thumb="{e(v["id"])}" data-yt-small alt="" decoding="async"></span>'
+                        if v else '<span class="pl-thumb pl-thumb-vide" aria-hidden="true"></span>')
+            lignes.append(
+                f'<li><a class="pl-row" href="{cible}"{attrs}><span class="pl-n mono">{n:02d}</span>{vignette}'
+                f'<span class="pl-c"><span class="pl-code mono">{e(code)}</span><span class="pl-t">{e(nom)}</span>'
+                f'<span class="pl-en">{e(mod_sous(m, langue))}</span></span><span class="pl-s">{etat}</span></a></li>')
+        if lignes:
+            blocs.append(f'<section class="pl-dom"><h3 class="pl-dom-t"><a href="{d["id"]}/index.html">{e(dom_titre(d, langue))}</a></h3>'
+                         f'<ol class="pl-list">{"".join(lignes)}</ol></section>')
+    futur = ""
+    if futurs:
+        groupes = {}
+        for d, m in futurs:
+            groupes.setdefault(dom_titre(d, langue), []).append(mod_titre(m, langue))
+        corps = "".join(f'<div class="pl-futur-d"><b>{e(dt)}</b><span>{e(" · ".join(ms))}</span></div>' for dt, ms in groupes.items())
+        futur = (f'<details class="pl-futur"><summary>{("Coming next: " if en else "À venir : ")}{len(futurs)} modules</summary>{corps}</details>')
+    titre = "Your path, step by step" if en else "Ton parcours, pas à pas"
+    aide = ("Follow the list from top to bottom: each line is a video and its session. The button at the top always takes you back to where you stopped."
+            if en else "Suis la liste de haut en bas : chaque ligne est une vidéo et sa séance. Le bouton du haut te ramène toujours là où tu t'es arrêté.")
+    return (f'<section class="pl"><div class="pl-head"><h2>{titre}</h2><p class="lead">{aide}</p></div>'
+            f'{"".join(blocs)}{futur}</section>')
 
 
 def page_domaine(parcours: dict, d: dict, k: int, langue: str) -> str:
