@@ -1,0 +1,953 @@
+# Parcours statistique, vidéo 31 (DEC-053, DEC-054) : « Outils de calcul 4 : développements de Taylor, intégrales et
+# changements de variables ». Réservée sur l'issue #88 le 24/12/2026 (fil « Développements de Taylor et intégrales »).
+# Compétences : M2.04 (Taylor), M2.05 (primitives, intégration par parties, changement de variable), M2.06 (intégrales
+# doubles, jacobien).
+# Prérequis : vidéo 12 (exponentielle, logarithme, factorielle). Dérivée et intégrale (vidéo 25, pas encore produite)
+# sont rappelées ici.
+# DEC-119 : chaque démonstration est écrite à la craie ligne par ligne (`demonstration`), les calculs au crayon
+# (`ecriture: main`), les figures chiffrées en vectoriel. Admis et dits comme tels : reste de Lagrange, Fubini, théorème
+# général du changement de variables à deux dimensions.
+# Fil rouge : les tirs de Lina sur une cible ; d'où vient racine de 2π dans la loi normale.
+# Images : banque existante. Actu-Basics Assurance / Insurance : entreprise fictive, annoncée comme telle.
+id: 2026-12-manga-stat-31-outils-calcul-4
+type_fiche: manga
+langues: [fr, en]
+competence:
+  fr: "Approcher une fonction par un développement de Taylor et borner l'erreur, calculer une intégrale par primitive, par parties ou par changement de variable, calculer une intégrale double avec le jacobien"
+  en: "Approximate a function with a Taylor expansion and bound the error, compute an integral with an antiderivative, by parts or by substitution, compute a double integral with the Jacobian"
+validation:
+  statut: brouillon
+
+editions:
+  fr:
+    titre: "Taylor, intégration par parties, jacobien : cours et exercices corrigés | Parcours statistique 31"
+    miniature: "D'OÙ VIENT RACINE DE 2 PI ?"
+    description: >-
+      Trente et unième épisode du Parcours statistique, du niveau bac jusqu'aux examens d'actuariat. Les outils d'analyse
+      dont tu auras besoin pour les estimateurs, les tests et les lois continues : développement de Taylor et majoration de
+      l'erreur, primitives, intégration par parties, changement de variable, intégrale double, jacobien et coordonnées
+      polaires. Tu verras aussi d'où vient racine de 2π dans la loi normale, avec la démonstration complète écrite au
+      tableau. Définitions formelles, démonstrations, exemples résolus pas à pas, figures animées, erreurs fréquentes et
+      exercices corrigés jusqu'au type examen. Actu-Basics Assurance est une entreprise fictive.
+    hashtags: ["#maths", "#integrale", "#taylor", "#actuariat", "#manga"]
+  en:
+    titre: "Taylor expansion, integration by parts, Jacobian: lesson and exercises | Statistics path 31"
+    miniature: "WHERE DOES ROOT 2 PI COME FROM?"
+    description: >-
+      Episode thirty-one of the Statistics path, from high school to actuarial exams. The calculus tools you will need for
+      estimators, tests and continuous distributions: Taylor expansions and error bounds, antiderivatives, integration by
+      parts, substitution, double integrals, the Jacobian and polar coordinates. You will also see where root 2π comes from
+      in the normal distribution, with the full proof written on the board. Formal definitions, proofs, worked examples
+      step by step, animated figures, common mistakes and solved exercises up to exam level. Actu-Basics Insurance is a
+      fictional company.
+    hashtags: ["#math", "#integral", "#taylorseries", "#actuarial", "#manga"]
+
+pages:
+  # ------------------------------------------------------------------ ouverture
+  - type: scene
+    decor: terrain-foot
+    decor_trace: true
+    bruitages: [{nom: jingle, a: [-1, 0.0], volume: 2.5}]
+    pause_debut: 3.0
+    opacite_decor: 0.85
+    profondeur: 28
+    persos: [{nom: lina-determinee, x: 330, hauteur: 540, a: [0, 0.1]}, {nom: cubo-face, x: 1600, hauteur: 420, a: [1, 0.0]}]
+    objets: [{nom: ballon, x: 1010, y: 640, hauteur: 200, anim: trace, a: [0, 0.35]}]
+    bulles:
+      - {texte: {fr: "Au centre, ou presque !", en: "Dead centre, or almost!"}, x: 690, y: 210, largeur: 420, a: [1, 0.2], queue: [0.2, 1.2]}
+    cartouche: {texte: {fr: "À moins de 2 du centre : avec quelle probabilité ?", en: "Less than 2 from the centre: with what probability?"}, a: [1, 0.4]}
+    voix:
+      fr: ["Bonjour et bienvenue dans le parcours statistique d'Actu-Basics ! Aujourd'hui, Lina tire sur une cible. À chaque tir, le ballon s'écarte un peu du centre, sur le côté et en hauteur.",
+           "Quelle est la probabilité que le ballon arrive près du centre ? Il y a deux écarts, donc deux variables à la fois. Il nous faut de nouveaux outils.",
+           "À la fin de cet épisode, tu sauras résoudre cette question d'examen en entier. Et tu sauras enfin d'où vient racine de deux pi, dans la formule de la loi normale."]
+      en: ["Hello and welcome to the Actu-Basics statistics path! Today, Lina shoots at a target. On each shot, the ball misses the centre a little, sideways and in height.",
+           "What is the probability that the ball lands near the centre? There are two gaps, so two variables at once. We need new tools.",
+           "By the end of this episode, you will solve this exam question in full. And you will finally know where the square root of two pi comes from, in the formula of the normal distribution."]
+
+  - type: scene
+    decor: salle-de-classe
+    opacite_decor: 0.35
+    persos: [{nom: cubo-face, x: 960, hauteur: 520, parle: true}]
+    bulles: [{texte: {fr: "Prérequis : la vidéo 12, Outils de calcul 2 !", en: "Prerequisite: video 12, Math tools 2!"}, x: 960, y: 230, largeur: 620, a: [0, 0.2]}]
+    voix:
+      fr: ["Ceci est l'épisode trente et un du parcours statistique. Tu as besoin de la vidéo douze, avec les puissances, l'exponentielle, le logarithme et la factorielle. La dérivée et l'intégrale seront rappelées ici, à partir de zéro."]
+      en: ["This is episode thirty-one of the statistics path. You need video twelve, with powers, exponentials, logarithms and factorials. Derivatives and integrals will be recalled here, from scratch."]
+
+  - type: scene
+    titre: {fr: "AU PROGRAMME", en: "WHAT YOU WILL LEARN"}
+    x_liste: 760
+    liste:
+      - {texte: {fr: "Approcher : Taylor", en: "Approximate: Taylor"}, a: [1, 0.0]}
+      - {texte: {fr: "Intégrer : par parties, par changement de variable", en: "Integrate: by parts, by substitution"}, a: [2, 0.0]}
+      - {texte: {fr: "Intégrer à deux variables : le jacobien", en: "Two variables: the Jacobian"}, a: [3, 0.0]}
+    persos: [{nom: cubo-tableau, x: 370, hauteur: 340}]
+    voix:
+      fr: ["Voici les trois chapitres de cet épisode.",
+           "Un, remplacer une fonction compliquée par un polynôme, et mesurer l'erreur commise.",
+           "Deux, calculer une intégrale, avec une primitive, par parties, ou en changeant de variable.",
+           "Trois, calculer une intégrale à deux variables, avec le jacobien et les coordonnées polaires."]
+      en: ["Here are the three chapters of this episode.",
+           "One, replace a complicated function with a polynomial, and measure the error.",
+           "Two, compute an integral, with an antiderivative, by parts, or by changing the variable.",
+           "Three, compute an integral with two variables, using the Jacobian and polar coordinates."]
+
+  # ------------------------------------------------------------------ chapitre 1 · Taylor (M2.04)
+  - type: scene
+    titre: {fr: "CHAPITRE 1", en: "CHAPTER 1"}
+    sous_titre: {fr: "développements de Taylor", en: "Taylor expansions"}
+    decor: bureau-executif
+    decor_trace: true
+    ambiance: bureau
+    profondeur: 24
+    objets: [{nom: calculatrice, x: 1330, y: 620, hauteur: 320, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: andrea-reflechie, x: 330, hauteur: 520}]
+    bulles: [{texte: {fr: "Comment fait-elle, cette machine ?", en: "How does this machine do it?"}, x: 760, y: 370, largeur: 420, a: [1, 0.2], queue: [0.12, 1.15]}]
+    voix:
+      fr: ["Chapitre un. À la fin de ce chapitre, tu sauras approcher une fonction par un polynôme, et garantir la précision du résultat.",
+           "Andrea tape e puissance zéro virgule un sur sa calculatrice. La machine ne sait faire que des additions et des multiplications. Pourtant, elle répond. Son secret, c'est de remplacer l'exponentielle par un polynôme."]
+      en: ["Chapter one. By the end of this chapter, you will know how to approximate a function with a polynomial, and guarantee the accuracy of the result.",
+           "Andrea types e to the power zero point one on her calculator. The machine can only add and multiply. Yet it gives an answer. Its secret is to replace the exponential with a polynomial."]
+
+  - type: definition
+    style: tableau
+    titre: {fr: "RAPPEL", en: "REMINDER"}
+    sous_titre: {fr: "la dérivée", en: "the derivative"}
+    hypotheses:
+      fr: "Soit f une fonction définie autour d'un nombre a.\nSa dérivée en a est la limite, si elle existe et est finie,\nde ce quotient quand h tend vers 0.\nOn dérive encore : dérivée seconde, dérivée troisième…"
+      en: "Let f be a function defined around a number a.\nIts derivative at a is the limit, if it exists and is finite,\nof this quotient when h tends to 0.\nDifferentiate again: second derivative, third derivative…"
+    formule: 'f''(a)=\lim_{h\to 0}\ \dfrac{f(a+h)-f(a)}{h}'
+    lecture: {fr: "La dérivée est la pente de la courbe en a", en: "The derivative is the slope of the curve at a"}
+    voix:
+      fr: ["Un rappel, d'abord. La dérivée d'une fonction en un point a est la limite d'un taux de variation. On avance de h, on regarde de combien la fonction a varié, et on divise par h. En dérivant la dérivée, on obtient la dérivée seconde, et ainsi de suite.",
+           "Quand h tend vers zéro, ce quotient devient la pente de la courbe au point a. Une dérivée positive, la courbe monte. Une dérivée négative, la courbe descend."]
+      en: ["First, a reminder. The derivative of a function at a point a is the limit of a rate of change. We move by h, we look at how much the function has changed, and we divide by h. Differentiating the derivative gives the second derivative, and so on.",
+           "When h tends to zero, this quotient becomes the slope of the curve at the point a. With a positive derivative, the curve goes up. With a negative derivative, the curve goes down."]
+
+  - type: calcul
+    ecriture: main
+    titre: {fr: "RAPPEL", en: "REMINDER"}
+    sous_titre: {fr: "les dérivées à connaître", en: "derivatives to know"}
+    onomatopee: " "
+    lignes:
+      - {largeur: 900, tex: '(x^n)''=n\,x^{n-1}\qquad (e^x)''=e^x', a: [0, 0.15]}
+      - {largeur: 900, tex: '(\ln x)''=\dfrac{1}{x}\qquad (uv)''=u''v+uv''', a: [1, 0.1]}
+      - {largeur: 900, tex: '\left(f(g(x))\right)''=f''(g(x))\times g''(x)', a: [2, 0.1]}
+    resultat: {largeur: 520, tex: '(e^{-x})''=-e^{-x}', a: [3, 0.2]}
+    voix:
+      fr: ["Voici les dérivées à connaître. Celle de x puissance n est n fois x puissance n moins un. Celle de l'exponentielle est l'exponentielle elle-même.",
+           "Celle du logarithme est un sur x. Pour un produit, on dérive chaque facteur à son tour, et on additionne.",
+           "Pour une fonction composée, on dérive la fonction extérieure, puis on multiplie par la dérivée de l'intérieur.",
+           "Par exemple, la dérivée de e puissance moins x est moins e puissance moins x. L'intérieur, moins x, a pour dérivée moins un."]
+      en: ["Here are the derivatives to know. For x to the power n, it is n times x to the power n minus one. For the exponential, it is the exponential itself.",
+           "For the logarithm, it is one over x. For a product, we differentiate each factor in turn, and we add.",
+           "For a composite function, we differentiate the outer function, then multiply by the derivative of the inside.",
+           "For example, the derivative of e to the minus x is minus e to the minus x. The inside, minus x, has derivative minus one."]
+
+  - type: definition
+    style: tableau
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "polynôme de Taylor", en: "Taylor polynomial"}
+    hypotheses:
+      fr: "Soit f une fonction n fois dérivable en a.\nSon polynôme de Taylor d'ordre n en a est la somme\nci-dessous, où l'on utilise la dérivée d'ordre k de f en a,\npour k allant de 0 à n (ordre 0 : la fonction elle-même)."
+      en: "Let f be a function, n times differentiable at a.\nIts Taylor polynomial of order n at a is the sum below.\nIt uses the k-th derivative of f at a,\nfor k from 0 to n (order 0: the function itself)."
+    formule: 'T_n(x)=\sum_{k=0}^{n}\dfrac{f^{(k)}(a)}{k!}\,(x-a)^k'
+    lecture: {fr: "Même valeur, même pente, même courbure que f en a", en: "Same value, same slope, same curvature as f at a"}
+    voix:
+      fr: ["Définition. Soit une fonction f, n fois dérivable au point a. Son polynôme de Taylor d'ordre n est une somme. On y trouve la valeur de f en a, puis toutes ses dérivées en a, jusqu'à l'ordre n.",
+           "Chaque terme est la dérivée d'ordre k, divisée par factorielle k, fois x moins a, puissance k. Dès l'ordre deux, ce polynôme a la même valeur que f en a, la même pente, la même courbure. Près de a, il lui ressemble donc beaucoup."]
+      en: ["Definition. Let f be a function, n times differentiable at the point a. Its Taylor polynomial of order n is a sum. It uses the value of f at a, then all its derivatives at a, up to order n.",
+           "Each term is the derivative of order k, divided by k factorial, times x minus a, to the power k. From order two on, this polynomial has the same value as f at a, the same slope, the same curvature. So near a, it looks very much like f."]
+
+  - type: demonstration
+    sous_titre: {fr: "d'où viennent les factorielles", en: "where the factorials come from"}
+    enonce: {fr: "On cherche un polynôme P qui copie f en 0 : même valeur, même pente, même courbure.", en: "We look for a polynomial P that copies f at 0: same value, same slope, same curvature."}
+    lignes:
+      - {tex: 'P(x)=c_0+c_1x+c_2x^2'}
+      - {tex: 'P(0)=c_0=f(0)'}
+      - {tex: 'P''(x)=c_1+2\,c_2x\ \Rightarrow\ c_1=f''(0)'}
+      - {tex: 'P''''(x)=2\,c_2\ \Rightarrow\ c_2=\dfrac{f''''(0)}{2}'}
+      - {tex: 'T_2(x)=f(0)+f''(0)\,x+\dfrac{f''''(0)}{2!}\,x^2', encadre: true}
+    croquis:
+      - {forme: axes, a: [1, 0.2]}
+      - {forme: courbe, points: [[0, 14], [30, 26], [60, 50], [80, 78], [92, 100]], a: [1, 0.4]}
+      - {forme: cercle, centre: [0, 14], rayon: 2.5, plein: true, couleur: jaune, a: [2, 0.3]}
+      - {forme: segment, de: [0, 14], vers: [95, 44], couleur: bleu, a: [3, 0.4]}
+      - {forme: courbe, points: [[0, 14], [30, 25], [60, 45], [98, 82]], couleur: orange, pointille: true, a: [4, 0.4]}
+      - {forme: formule, tex: 'f', position: [76, 94], a: [1, 0.7]}
+      - {forme: formule, tex: 'P', position: [100, 70], couleur: orange, a: [4, 0.7]}
+    voix:
+      fr: ["Pourquoi diviser par des factorielles ? Démontrons-le à l'ordre deux, au point zéro. On cherche un polynôme qui copie la fonction f au point zéro.",
+           "Écrivons ce polynôme avec trois coefficients inconnus. Une constante, un coefficient de x, un coefficient de x au carré.",
+           "En zéro, tous les termes en x disparaissent. Il reste la constante, qui doit donc valoir f de zéro.",
+           "On dérive une fois, puis on remplace x par zéro. Il reste c un, qui doit valoir la pente de f en zéro.",
+           "On dérive encore. Le carré a fait descendre un facteur deux. Donc c deux est la dérivée seconde, divisée par deux.",
+           "Voilà le polynôme de Taylor d'ordre deux. Avec x puissance k, dériver k fois fait descendre k, puis k moins un, jusqu'à un. C'est exactement factorielle k."]
+      en: ["Why divide by factorials? Let us prove it at order two, at the point zero. We look for a polynomial that copies the function f at zero.",
+           "We write this polynomial with three unknown coefficients. A constant, a coefficient of x, a coefficient of x squared.",
+           "At zero, all the terms in x vanish. Only the constant remains, so it must equal f of zero.",
+           "We differentiate once, then replace x with zero. Only c one remains, and it must equal the slope of f at zero.",
+           "We differentiate again. The square brought down a factor of two. So c two is the second derivative, divided by two.",
+           "Here is the Taylor polynomial of order two. With x to the power k, differentiating k times brings down k, then k minus one, down to one. That is exactly k factorial."]
+
+  - type: vecto
+    titre: {fr: "EXEMPLE 1.1", en: "EXAMPLE 1.1"}
+    sous_titre: {fr: "l'exponentielle en 0", en: "the exponential at 0"}
+    animation: taylor_approche
+    pleine: true
+    donnees:
+      fonction: exp
+      ordres: [1, 2, 3]
+      x: 1
+      axe_x: {min: -2, max: 2, pas: 1}
+      axe_y: {min: -1, max: 6, pas: 1}
+    voix:
+      fr: ["Exemple résolu, l'exponentielle au point zéro. Toutes ses dérivées sont égales à elle-même, et elles valent donc toutes un en zéro. Regarde les polynômes se construire.",
+           "À l'ordre un, on obtient un plus x. C'est la tangente, une simple droite qui touche la courbe en zéro.",
+           "À l'ordre deux, on ajoute x au carré sur deux. La droite se courbe, et colle à l'exponentielle bien plus longtemps.",
+           "À l'ordre trois, on ajoute x au cube sur factorielle trois, c'est-à-dire sur six. Près de zéro, l'œil ne voit plus de différence.",
+           "En x égal un, le polynôme d'ordre trois donne environ deux virgule six cent soixante-sept. Le vrai nombre e vaut environ deux virgule sept cent dix-huit. Chaque terme de plus réduit l'écart."]
+      en: ["Worked example, the exponential at zero. All its derivatives equal the function itself, so they all equal one at zero. Watch the polynomials being built.",
+           "At order one, we get one plus x. This is the tangent, a simple line that touches the curve at zero.",
+           "At order two, we add x squared over two. The line bends, and follows the exponential much longer.",
+           "At order three, we add x cubed over three factorial, that is, over six. Near zero, the eye can no longer see a difference.",
+           "At x equals one, the polynomial of order three gives about two point six six seven. The true number e is about two point seven one eight. Each extra term reduces the gap."]
+
+  - type: definition
+    style: tableau
+    titre: {fr: "THÉORÈME (ADMIS)", en: "THEOREM (NO PROOF)"}
+    sous_titre: {fr: "le reste de Lagrange", en: "the Lagrange remainder"}
+    hypotheses:
+      fr: "Soit f une fonction n + 1 fois dérivable, à dérivées\ncontinues, sur un intervalle qui contient a et x.\nAlors il existe un nombre c entre a et x tel que :"
+      en: "Let f be n + 1 times differentiable, with continuous\nderivatives, on an interval containing a and x.\nThen there is a number c between a and x such that:"
+    formule: 'f(x)=T_n(x)+\dfrac{f^{(n+1)}(c)}{(n+1)!}\,(x-a)^{n+1}'
+    lecture: {fr: "Le dernier terme est l'erreur : on la majore", en: "The last term is the error: we bound it"}
+    voix:
+      fr: ["Quelle est la taille de l'erreur ? Un théorème répond, et nous l'admettons ici. La fonction doit être dérivable n plus une fois, avec des dérivées continues, entre a et x.",
+           "Alors l'erreur ressemble au terme suivant du développement. La seule différence, c'est que la dérivée est prise en un point c, situé quelque part entre a et x. On ne connaît pas c, mais on peut majorer cette dérivée."]
+      en: ["How big is the error? A theorem gives the answer, and we accept it here without proof. The function must be differentiable n plus one times, with continuous derivatives, between a and x.",
+           "Then the error looks like the next term of the expansion. The only difference is that the derivative is taken at a point c, somewhere between a and x. We do not know c, but we can bound this derivative."]
+
+  - type: calcul
+    ecriture: main
+    titre: {fr: "EXEMPLE 1.2", en: "EXAMPLE 1.2"}
+    sous_titre: {fr: "e puissance 0,1 sans calculatrice", en: "e to the 0.1 without a calculator"}
+    lignes:
+      - {largeur: 1000, tex: {fr: 'T_2(0{,}1)=1+0{,}1+\dfrac{0{,}1^2}{2}=1{,}105', en: 'T_2(0.1)=1+0.1+\dfrac{0.1^2}{2}=1.105'}, a: [0, 0.35]}
+      - {largeur: 1000, tex: {fr: 'e^{0{,}1}-1{,}105=\dfrac{e^c}{3!}\times 0{,}1^3\qquad 0<c<0{,}1', en: 'e^{0.1}-1.105=\dfrac{e^c}{3!}\times 0.1^3\qquad 0<c<0.1'}, a: [1, 0.1]}
+      - {largeur: 1000, tex: {fr: 'e^c<e^{0{,}5}<4^{0{,}5}=2', en: 'e^c<e^{0.5}<4^{0.5}=2'}, a: [2, 0.2]}
+      - {largeur: 1000, tex: {fr: '0<\text{erreur}<\dfrac{2}{6}\times 0{,}001<0{,}00034', en: '0<\text{error}<\dfrac{2}{6}\times 0.001<0.00034'}, a: [3, 0.1]}
+    resultat: {largeur: 700, tex: {fr: '1{,}105<e^{0{,}1}<1{,}10534', en: '1.105<e^{0.1}<1.10534'}, a: [4, 0.1]}
+    voix:
+      fr: ["Calculons e puissance zéro virgule un, comme la machine d'Andrea. À l'ordre deux, on additionne un, puis zéro virgule un, puis zéro virgule zéro un divisé par deux. On trouve un virgule cent cinq.",
+           "Et l'erreur ? D'après le théorème, c'est e puissance c, sur factorielle trois, fois zéro virgule un au cube. Le nombre c est entre zéro et zéro virgule un.",
+           "On majore e puissance c. Il est plus petit que e puissance zéro virgule cinq, la racine carrée de e. Comme e est plus petit que quatre, cette racine est plus petite que deux.",
+           "L'erreur est donc plus petite que deux sixièmes de un millième. C'est moins de quatre dix-millièmes.",
+           "On a donc encadré e puissance zéro virgule un, avec trois décimales exactes. Et tout cela, à la main !"]
+      en: ["Let us compute e to the power zero point one, like Andrea's machine. At order two, we add one, then zero point one, then zero point zero one divided by two. We get one point one zero five.",
+           "What about the error? By the theorem, it is e to the c, over three factorial, times zero point one cubed. The number c is between zero and zero point one.",
+           "We bound e to the c. It is smaller than e to the power zero point five, the square root of e. Since e is smaller than four, this root is smaller than two.",
+           "So the error is smaller than two sixths of one thousandth. That is less than four ten-thousandths.",
+           "We have trapped e to the power zero point one, with three correct decimals. And all of this by hand!"]
+
+  - type: calcul
+    ecriture: main
+    titre: {fr: "EXEMPLE 1.3", en: "EXAMPLE 1.3"}
+    sous_titre: {fr: "le logarithme près de 1", en: "the logarithm near 1"}
+    lignes:
+      - {largeur: 1000, tex: 'f(x)=\ln(1+x)\qquad f(0)=0', a: [0, 0.2]}
+      - {largeur: 1000, tex: 'f''(x)=\dfrac{1}{1+x}\qquad f''(0)=1', a: [1, 0.1]}
+      - {largeur: 1000, tex: 'f''''(x)=-\dfrac{1}{(1+x)^2}\qquad f''''(0)=-1', a: [2, 0.1]}
+      - {largeur: 1000, tex: '\ln(1+x)\approx x-\dfrac{x^2}{2}', a: [3, 0.1]}
+    resultat: {largeur: 900, tex: {fr: '\ln(1{,}05)\approx 0{,}05-\dfrac{0{,}0025}{2}=0{,}04875', en: '\ln(1.05)\approx 0.05-\dfrac{0.0025}{2}=0.04875'}, a: [4, 0.1]}
+    voix:
+      fr: ["Autre exemple, très utilisé en finance et en statistique. On développe le logarithme de un plus x au point zéro. En zéro, il vaut logarithme de un, donc zéro.",
+           "La dérivée première est un sur un plus x. En zéro, elle vaut un.",
+           "On dérive encore. La dérivée seconde est moins un, sur un plus x au carré. En zéro, elle vaut moins un.",
+           "On assemble. Le logarithme de un plus x est proche de x, moins x au carré sur deux.",
+           "Avec x égal cinq pour cent, on trouve zéro virgule zéro quatre mille huit cent soixante-quinze. La vraie valeur, arrondie, est zéro virgule zéro quatre mille huit cent soixante-dix-neuf."]
+      en: ["Another example, widely used in finance and statistics. We expand the logarithm of one plus x at zero. At zero, it is the logarithm of one, so zero.",
+           "The first derivative is one over one plus x. At zero, it equals one.",
+           "We differentiate again. The second derivative is minus one, over one plus x squared. At zero, it equals minus one.",
+           "We put everything together. The logarithm of one plus x is close to x, minus x squared over two.",
+           "With x equal to five percent, we get zero point zero four eight seven five. The true value, rounded, is zero point zero four eight seven nine."]
+
+  - type: vecto
+    titre: {fr: "ERREUR FRÉQUENTE", en: "COMMON MISTAKE"}
+    sous_titre: {fr: "utiliser Taylor loin du point", en: "using Taylor far from the point"}
+    animation: taylor_approche
+    pleine: true
+    donnees:
+      fonction: ln1p
+      ordres: [1, 2, 4]
+      x: 2
+      loin: true
+      axe_x: {min: -1, max: 3, pas: 1}
+      axe_y: {min: -3, max: 3, pas: 1}
+    voix:
+      fr: ["Erreur fréquente, utiliser un développement loin de son point de départ. Reprenons le logarithme de un plus x, développé en zéro.",
+           "La tangente touche bien la courbe en zéro, puis elle s'en éloigne.",
+           "À l'ordre deux, c'est meilleur près de zéro. Mais au-delà de un, la parabole redescend, alors que le logarithme continue de monter.",
+           "On pourrait ajouter des termes, avec le même calcul de dérivées. Ici, à l'ordre quatre, le polynôme plonge encore plus vite.",
+           "En x égal deux, on trouve environ moins un virgule trois, au lieu de un virgule un. Pour cette fonction, ajouter des termes n'aide que si x est compris entre moins un et un, avec un inclus. Vérifie toujours que x est proche de a."]
+      en: ["A common mistake is using an expansion far from its starting point. Take the logarithm of one plus x again, expanded at zero.",
+           "The tangent does touch the curve at zero, then it moves away.",
+           "At order two, it is better near zero. But beyond one, the parabola comes back down, while the logarithm keeps rising.",
+           "We could add more terms, with the same computation of derivatives. Here, at order four, the polynomial dives even faster.",
+           "At x equals two, we get about minus one point three, instead of one point one. For this function, adding terms only helps if x is between minus one and one, with one included. Always check that x is close to a."]
+
+  - type: exercice
+    ecriture: main
+    sous_titre: {fr: "exercice 1.1 · application", en: "exercise 1.1 · direct application"}
+    pause: 7
+    enonce:
+      fr: "Développe la racine carrée de 1 + x\nen 0, à l'ordre 2. Déduis-en la racine de 1,2."
+      en: "Expand the square root of 1 + x at 0,\nto order 2. Deduce the square root of 1.2."
+    lignes:
+      - {largeur: 860, tex: 'f''(x)=\dfrac{1}{2}(1+x)^{-1/2}\qquad f''(0)=\dfrac{1}{2}', a: [1, 0.1]}
+      - {largeur: 860, tex: 'f''''(x)=-\dfrac{1}{4}(1+x)^{-3/2}\qquad f''''(0)=-\dfrac{1}{4}', a: [2, 0.1]}
+      - {largeur: 860, tex: {fr: 'T_2(x)=1+\dfrac{x}{2}-\dfrac{x^2}{8}\qquad T_2(0{,}2)=1+0{,}1-0{,}005', en: 'T_2(x)=1+\dfrac{x}{2}-\dfrac{x^2}{8}\qquad T_2(0.2)=1+0.1-0.005'}, a: [3, 0.1]}
+    resultat: {tex: {fr: '\sqrt{1{,}2}\approx 1{,}095', en: '\sqrt{1.2}\approx 1.095'}}
+    voix:
+      fr: ["À toi ! Développe la racine carrée de un plus x, au point zéro, à l'ordre deux. Puis donne une valeur approchée de la racine de un virgule deux. Mets la vidéo sur pause.",
+           "La racine carrée est une puissance un demi. Sa dérivée est un demi, fois un plus x, puissance moins un demi. En zéro, elle vaut un demi.",
+           "On dérive encore. Un demi fois moins un demi donne moins un quart. En zéro, la dérivée seconde vaut donc moins un quart.",
+           "On la divise par factorielle deux, d'où moins un huitième. Le polynôme est un, plus x sur deux, moins x au carré sur huit. Avec x égal zéro virgule deux, on trouve un virgule zéro quatre-vingt-quinze. La calculatrice donne un virgule zéro neuf cent cinquante-quatre."]
+      en: ["Your turn! Expand the square root of one plus x, at zero, to order two. Then give an approximation of the square root of one point two. Pause the video.",
+           "The square root is a power of one half. Its derivative is one half, times one plus x, to the power minus one half. At zero, it equals one half.",
+           "We differentiate again. One half times minus one half gives minus one quarter. So at zero, the second derivative equals minus one quarter.",
+           "We divide it by two factorial, hence minus one eighth. The polynomial is one, plus x over two, minus x squared over eight. With x equal to zero point two, we get one point zero nine five. The calculator gives one point zero nine five four."]
+
+  - type: exercice
+    ecriture: main
+    sous_titre: {fr: "exercice 1.2 · type examen", en: "exercise 1.2 · exam style"}
+    pause: 8
+    enonce:
+      fr: "Actu-Basics Assurance (fictive) : P est la probabilité\nd'au moins un sinistre. (a) P à l'ordre 2 ? (b) Erreur ?"
+      en: "Actu-Basics Insurance (fictional): P is the probability\nof at least one claim. (a) P at order 2? (b) Error?"
+    donnees: {fr: 'P=1-e^{-x},\quad x=0{,}04', en: 'P=1-e^{-x},\quad x=0.04'}
+    lignes:
+      - {largeur: 860, tex: 'f(0)=0\qquad f''(0)=1\qquad f''''(0)=-1', a: [1, 0.2]}
+      - {largeur: 860, tex: {fr: 'P\approx x-\dfrac{x^2}{2}=0{,}04-\dfrac{0{,}0016}{2}=0{,}0392', en: 'P\approx x-\dfrac{x^2}{2}=0.04-\dfrac{0.0016}{2}=0.0392'}, a: [2, 0.1]}
+      - {largeur: 860, tex: {fr: '|\text{erreur}|=\dfrac{e^{-c}}{3!}\times 0{,}04^3<\dfrac{0{,}000064}{6}<0{,}000011', en: '|\text{error}|=\dfrac{e^{-c}}{3!}\times 0.04^3<\dfrac{0.000064}{6}<0.000011'}, a: [3, 0.1]}
+    resultat: {tex: {fr: 'P\approx 3{,}92\ \%', en: 'P\approx 3.92\ \%'}}
+    voix:
+      fr: ["Exercice de type examen. Chez l'entreprise fictive Actu-Basics Assurance, la probabilité d'avoir au moins un sinistre est un moins e puissance moins x, avec x égal zéro virgule zéro quatre. Calcule cette probabilité à l'ordre deux, puis majore l'erreur. Mets la vidéo sur pause.",
+           "La fonction vaut zéro en zéro. Sa dérivée est e puissance moins x, qui vaut un en zéro. Sa dérivée seconde est l'opposé, donc moins un.",
+           "Le développement est x, moins x au carré sur deux. On trouve zéro virgule zéro quatre, moins zéro virgule zéro zéro zéro huit, soit trois virgule quatre-vingt-douze pour cent.",
+           "La dérivée troisième est e puissance moins x, plus petite que un quand x est positif. L'erreur est donc plus petite que x au cube sur six, environ un cent-millième. La valeur trois virgule quatre-vingt-douze pour cent est très fiable."]
+      en: ["Exam-style exercise. At the fictional company Actu-Basics Insurance, the probability of at least one claim is one minus e to the minus x, with x equal to zero point zero four. Compute this probability at order two, then bound the error. Pause the video.",
+           "The function is zero at zero. Its derivative is e to the minus x, which equals one at zero. Its second derivative is the opposite, so minus one.",
+           "The expansion is x, minus x squared over two. We get zero point zero four, minus zero point zero zero zero eight, which is three point nine two percent.",
+           "The third derivative is e to the minus x, smaller than one when x is positive. So the error is smaller than x cubed over six, about one hundred-thousandth. The value three point nine two percent is very reliable."]
+
+  # ------------------------------------------------------------------ chapitre 2 · intégrales (M2.05)
+  - type: scene
+    titre: {fr: "CHAPITRE 2", en: "CHAPTER 2"}
+    sous_titre: {fr: "calculer une intégrale", en: "computing an integral"}
+    decor: marche
+    decor_trace: true
+    ambiance: marche
+    profondeur: 24
+    objets: [{nom: jerrican, x: 1330, y: 620, hauteur: 340, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: marvette-reflechie, x: 330, hauteur: 520}]
+    bulles: [{texte: {fr: "Le robinet coule de plus en plus fort !", en: "The tap flows faster and faster!"}, x: 760, y: 370, largeur: 420, a: [1, 0.2], queue: [0.12, 1.15]}]
+    voix:
+      fr: ["Chapitre deux. À la fin de ce chapitre, tu sauras calculer une intégrale de trois façons, avec une primitive, par parties, et par changement de variable.",
+           "Marvette remplit son bidon à un robinet qui coule de plus en plus fort. Le débit change à chaque instant. Pour connaître la quantité d'eau totale, il faut additionner une infinité de petites quantités. C'est le rôle de l'intégrale."]
+      en: ["Chapter two. By the end of this chapter, you will know how to compute an integral in three ways, with an antiderivative, by parts, and by substitution.",
+           "Marvette fills her can at a tap that flows faster and faster. The flow changes at every instant. To know the total amount of water, we must add infinitely many small amounts. This is the job of the integral."]
+
+  - type: definition
+    style: tableau
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "intégrale et primitive", en: "integral and antiderivative"}
+    hypotheses:
+      fr: "Soit f une fonction continue sur l'intervalle [a ; b].\nSon intégrale de a à b est l'aire entre la courbe et l'axe,\ncomptée en négatif sous l'axe.\nUne primitive de f est une fonction F de dérivée f."
+      en: "Let f be a continuous function on the interval [a, b].\nIts integral from a to b is the area between the curve\nand the axis, counted as negative below the axis.\nAn antiderivative of f is a function F with derivative f."
+    formule: '\int_a^b f(x)\,dx=F(b)-F(a)=\left[F(x)\right]_a^b'
+    lecture: {fr: "Primitive au bout, moins primitive au début", en: "Antiderivative at the end, minus at the start"}
+    voix:
+      fr: ["Définition. Soit une fonction f continue entre a et b. Son intégrale est l'aire comprise entre la courbe et l'axe horizontal, comptée en négatif quand la courbe passe sous l'axe. Une primitive de f est une fonction, notée grand F, dont la dérivée est f.",
+           "Le théorème fondamental relie les deux. L'intégrale de a à b est égale à la primitive en b, moins la primitive en a. Plus besoin de mesurer une aire, il suffit de trouver une primitive."]
+      en: ["Definition. Let f be a continuous function between a and b. Its integral is the area between the curve and the horizontal axis, counted as negative when the curve goes below the axis. An antiderivative of f is a function, written capital F, whose derivative is f.",
+           "The fundamental theorem links the two. The integral from a to b equals the antiderivative at b, minus the antiderivative at a. No need to measure an area, we only need an antiderivative."]
+
+  - type: demonstration
+    sous_titre: {fr: "le théorème fondamental", en: "the fundamental theorem"}
+    enonce: {fr: "A(x) est l'aire sous la courbe de f, entre a et x.", en: "A(x) is the area under the curve of f, between a and x."}
+    lignes:
+      - {tex: 'A(x+h)-A(x)\approx f(x)\times h'}
+      - {tex: '\dfrac{A(x+h)-A(x)}{h}\ \longrightarrow\ f(x)'}
+      - {tex: {fr: 'A''=f=F''\ \Rightarrow\ A=F+\text{constante}', en: 'A''=f=F''\ \Rightarrow\ A=F+\text{constant}'}}
+      - {tex: '\int_a^b f(x)\,dx=A(b)-A(a)=F(b)-F(a)', encadre: true}
+    croquis:
+      - {forme: axes, a: [0, 0.3]}
+      - {forme: courbe, points: [[0, 40], [30, 52], [60, 72], [100, 88]], couleur: jaune, a: [0, 0.45]}
+      - {forme: segment, de: [15, 0], vers: [15, 46], a: [0, 0.6]}
+      - {forme: segment, de: [55, 0], vers: [55, 69], a: [0, 0.7]}
+      - {forme: formule, tex: 'A(x)', position: [35, 25], a: [0, 0.8]}
+      - {forme: segment, de: [70, 0], vers: [70, 77], couleur: orange, a: [1, 0.2]}
+      - {forme: segment, de: [55, 69], vers: [70, 69], couleur: orange, a: [1, 0.35]}
+      - {forme: formule, tex: 'h', position: [62, 12], hauteur: 56, couleur: orange, a: [1, 0.5]}
+    voix:
+      fr: ["D'où vient ce résultat ? Notons grand A de x l'aire sous la courbe, entre a et x. Quand x avance, cette aire change.",
+           "Si x avance d'un petit pas h, on ajoute une bande très fine. C'est presque un rectangle, de hauteur f de x et de largeur h.",
+           "On divise par h, et on fait tendre h vers zéro. Comme f est continue, l'approximation devient exacte, et la dérivée de l'aire est f de x.",
+           "L'aire est donc une primitive de f. Deux primitives d'une même fonction, sur un intervalle, ne diffèrent que d'une constante.",
+           "Cette constante disparaît dans la soustraction. L'aire de a à b est bien grand F de b, moins grand F de a."]
+      en: ["Where does this result come from? Let capital A of x be the area under the curve, between a and x. When x moves forward, this area changes.",
+           "If x moves by a small step h, we add a very thin strip. It is almost a rectangle, with height f of x and width h.",
+           "We divide by h, and let h tend to zero. Since f is continuous, the approximation becomes exact, and the derivative of the area is f of x.",
+           "So the area is an antiderivative of f. Two antiderivatives of the same function, on an interval, differ only by a constant.",
+           "This constant vanishes in the subtraction. The area from a to b is indeed capital F of b, minus capital F of a."]
+
+  - type: vecto
+    titre: {fr: "EXEMPLE 2.1", en: "EXAMPLE 2.1"}
+    sous_titre: {fr: "l'aire sous une parabole", en: "the area under a parabola"}
+    animation: aire_rectangles
+    pleine: true
+    donnees: {b: 3, n: [3, 12, 48]}
+    voix:
+      fr: ["Exemple résolu. Le débit du robinet de Marvette est x au carré, en litres par minute. Combien d'eau reçoit-elle entre zéro et trois minutes ? C'est l'aire sous cette courbe.",
+           "Avec trois rectangles, un par minute, on trouve un plus quatre plus neuf, soit quatorze. C'est trop, car les rectangles dépassent.",
+           "Avec douze rectangles, on trouve environ dix virgule deux. L'excès diminue.",
+           "Avec quarante-huit rectangles, on trouve environ neuf virgule trois. Les rectangles épousent presque la courbe.",
+           "La primitive donne la valeur exacte. Une primitive de x au carré est x au cube sur trois. Trois au cube, vingt-sept, divisé par trois, moins zéro. Marvette reçoit exactement neuf litres."]
+      en: ["Worked example. The flow of Marvette's tap is x squared, in litres per minute. How much water does she get between zero and three minutes? It is the area under this curve.",
+           "With three rectangles, one per minute, we get one plus four plus nine, which is fourteen. That is too much, because the rectangles stick out.",
+           "With twelve rectangles, we get about ten point two. The excess shrinks.",
+           "With forty-eight rectangles, we get about nine point three. The rectangles almost hug the curve.",
+           "The antiderivative gives the exact value. An antiderivative of x squared is x cubed over three. Three cubed, twenty-seven, divided by three, minus zero. Marvette gets exactly nine litres."]
+
+  - type: demonstration
+    titre: {fr: "THÉORÈME ET PREUVE", en: "THEOREM AND PROOF"}
+    sous_titre: {fr: "l'intégration par parties", en: "integration by parts"}
+    enonce: {fr: "Soient u et v deux fonctions dérivables, à dérivées continues, sur [a ; b].", en: "Let u and v be differentiable, with continuous derivatives, on [a, b]."}
+    lignes:
+      - {tex: '(uv)''=u''v+uv'''}
+      - {tex: '\left[uv\right]_a^b=\int_a^b u''v\,dx+\int_a^b uv''\,dx'}
+      - {tex: '\int_a^b uv''\,dx=\left[uv\right]_a^b-\int_a^b u''v\,dx', encadre: true}
+    voix:
+      fr: ["Deuxième méthode, l'intégration par parties. Elle sert quand on intègre un produit. On prend deux fonctions, u et v, dérivables, avec des dérivées continues.",
+           "La preuve tient en deux lignes. On part de la dérivée d'un produit. C'est u prime v, plus u v prime.",
+           "On intègre les deux côtés de a à b. À gauche, l'intégrale d'une dérivée redonne la fonction, prise entre a et b.",
+           "On isole la dernière intégrale. Voilà la formule. On échange une intégrale difficile contre une autre, qu'on espère plus simple."]
+      en: ["Second method, integration by parts. It is used to integrate a product. We take two functions, u and v, differentiable, with continuous derivatives.",
+           "The proof takes two lines. We start from the derivative of a product. It is u prime v, plus u v prime.",
+           "We integrate both sides from a to b. On the left, the integral of a derivative gives back the function, taken between a and b.",
+           "We isolate the last integral. Here is the formula. We trade a difficult integral for another one, hopefully simpler."]
+
+  - type: calcul
+    ecriture: main
+    titre: {fr: "EXEMPLE 2.2", en: "EXAMPLE 2.2"}
+    sous_titre: {fr: "un produit avec l'exponentielle", en: "a product with the exponential"}
+    lignes:
+      - {largeur: 1050, tex: {fr: '\int_0^2 x\,e^{-x}dx\ :\quad u=x,\ \ v''=e^{-x}', en: '\int_0^2 x\,e^{-x}dx:\quad u=x,\ \ v''=e^{-x}'}, a: [0, 0.15]}
+      - {largeur: 1050, tex: 'u''=1\qquad v=-e^{-x}', a: [1, 0.1]}
+      - {largeur: 1050, tex: '=\left[-x\,e^{-x}\right]_0^2+\int_0^2 e^{-x}dx', a: [2, 0.1]}
+      - {largeur: 1050, tex: '=-2\,e^{-2}+\left[-e^{-x}\right]_0^2=-2\,e^{-2}-e^{-2}+1', a: [3, 0.1]}
+    resultat: {largeur: 700, tex: {fr: '1-3\,e^{-2}\approx 0{,}594', en: '1-3\,e^{-2}\approx 0.594'}, a: [4, 0.1]}
+    voix:
+      fr: ["Exemple résolu. On veut l'intégrale de x fois e puissance moins x, de zéro à deux. On choisit u égal x, car il devient plus simple quand on le dérive. Et v prime égal e puissance moins x.",
+           "On dérive u, on trouve un. On cherche une primitive de v prime, c'est moins e puissance moins x.",
+           "On applique la formule. Le crochet contient u fois v. Devant la seconde intégrale, moins et moins donnent plus.",
+           "Le crochet vaut moins deux e puissance moins deux, moins zéro. L'autre intégrale vaut moins e puissance moins deux, plus un.",
+           "On regroupe. Il reste un, moins trois e puissance moins deux, environ zéro virgule cinq cent quatre-vingt-quatorze."]
+      en: ["Worked example. We want the integral of x times e to the minus x, from zero to two. We choose u equal to x, because it gets simpler when differentiated. And v prime equal to e to the minus x.",
+           "We differentiate u, and get one. We look for an antiderivative of v prime, which is minus e to the minus x.",
+           "We apply the formula. The bracket contains u times v. In front of the second integral, minus and minus give plus.",
+           "The bracket is minus two e to the minus two, minus zero. The other integral is minus e to the minus two, plus one.",
+           "We collect the terms. What remains is one, minus three e to the minus two, about zero point five nine four."]
+
+  - type: demonstration
+    titre: {fr: "THÉORÈME ET PREUVE", en: "THEOREM AND PROOF"}
+    sous_titre: {fr: "le changement de variable", en: "substitution"}
+    enonce: {fr: "Sur [a ; b], g est dérivable à dérivée continue ; f est continue, de primitive F, sur un intervalle contenant les valeurs de g.", en: "On [a, b], g is differentiable with continuous derivative; f is continuous, with antiderivative F, on an interval containing the values of g."}
+    lignes:
+      - {tex: '\left(F(g(x))\right)''=f(g(x))\,g''(x)'}
+      - {tex: '\int_a^b f(g(x))\,g''(x)\,dx=F(g(b))-F(g(a))'}
+      - {tex: '\int_a^b f(g(x))\,g''(x)\,dx=\int_{g(a)}^{g(b)}f(u)\,du', encadre: true}
+    voix:
+      fr: ["Troisième méthode, le changement de variable. On pose u égal g de x. La fonction g est dérivable, à dérivée continue, et f est continue. Notons grand F une primitive de f.",
+           "On dérive grand F de g de x, comme une fonction composée. On trouve f de g de x, fois g prime de x.",
+           "On intègre de a à b. L'intégrale vaut grand F de g de b, moins grand F de g de a.",
+           "Or c'est exactement l'intégrale de f, entre g de a et g de b. Retiens que trois choses changent, la fonction, le petit d x, et surtout les bornes."]
+      en: ["Third method, substitution, also called change of variable. We set u equal to g of x. The function g is differentiable, with a continuous derivative, and f is continuous. Let capital F be an antiderivative of f.",
+           "We differentiate capital F of g of x, as a composite function. We get f of g of x, times g prime of x.",
+           "We integrate from a to b. The integral equals capital F of g of b, minus capital F of g of a.",
+           "But this is exactly the integral of f, between g of a and g of b. Remember that three things change, the function, the small d x, and above all the bounds."]
+
+  - type: vecto
+    titre: {fr: "EXEMPLE 2.3", en: "EXAMPLE 2.3"}
+    sous_titre: {fr: "les aires se conservent", en: "areas are preserved"}
+    animation: aire_substitution
+    pleine: true
+    donnees: {b: 2, bandes: 8}
+    voix:
+      fr: ["Voyons ce que cela veut dire sur une figure. On veut l'aire sous x fois e puissance moins x au carré, de zéro à deux. On la découpe en huit bandes de même largeur.",
+           "On pose u égal x au carré. Suis la bande jaune. Elle change de largeur et de hauteur, mais son aire reste la même.",
+           "Toutes les bandes font de même. Celles de droite s'élargissent beaucoup, et leur hauteur diminue d'autant. L'axe allait jusqu'à deux, il va maintenant jusqu'à quatre.",
+           "Les deux aires sont égales, environ zéro virgule quarante-neuf. Mais à droite, la fonction est une simple exponentielle, bien plus facile à intégrer."]
+      en: ["Let us see what this means on a picture. We want the area under x times e to the minus x squared, from zero to two. We cut it into eight strips of equal width.",
+           "We set u equal to x squared. Follow the yellow strip. Its width and its height change, but its area stays the same.",
+           "All the strips do the same. Those on the right get much wider, and their height drops accordingly. The axis went up to two, now it goes up to four.",
+           "The two areas are equal, about zero point four nine. But on the right, the function is a simple exponential, much easier to integrate."]
+
+  - type: calcul
+    ecriture: main
+    titre: {fr: "EXEMPLE 2.3 (SUITE)", en: "EXAMPLE 2.3 (CONTINUED)"}
+    sous_titre: {fr: "le calcul exact", en: "the exact computation"}
+    lignes:
+      - {largeur: 1000, tex: 'u=x^2\qquad du=2x\,dx\qquad x\,dx=\dfrac{1}{2}\,du', a: [0, 0.1]}
+      - {largeur: 1000, tex: 'x=0\Rightarrow u=0\qquad x=2\Rightarrow u=4', a: [1, 0.1]}
+      - {largeur: 1000, tex: '\int_0^2 x\,e^{-x^2}dx=\dfrac{1}{2}\int_0^4 e^{-u}du', a: [2, 0.1]}
+      - {largeur: 1000, tex: '=\dfrac{1}{2}\left[-e^{-u}\right]_0^4=\dfrac{1}{2}\left(1-e^{-4}\right)', a: [3, 0.1]}
+    resultat: {largeur: 420, tex: {fr: '\approx 0{,}4908', en: '\approx 0.4908'}, a: [3, 0.8]}
+    voix:
+      fr: ["Écrivons le calcul. On pose u égal x au carré. En dérivant, petit d u égale deux x, petit d x. Donc x, petit d x, égale un demi de petit d u.",
+           "Ensuite, les bornes. Quand x vaut zéro, u vaut zéro. Quand x vaut deux, u vaut quatre.",
+           "On remplace tout. Il reste un demi de l'intégrale de e puissance moins u, de zéro à quatre.",
+           "Une primitive est moins e puissance moins u. On trouve un demi, fois un moins e puissance moins quatre. C'est environ zéro virgule quatre mille neuf cent huit."]
+      en: ["Let us write the computation. We set u equal to x squared. Differentiating, d u equals two x, d x. So x, d x, equals one half of d u.",
+           "Next, the bounds. When x is zero, u is zero. When x is two, u is four.",
+           "We replace everything. What remains is one half of the integral of e to the minus u, from zero to four.",
+           "An antiderivative is minus e to the minus u. We get one half, times one minus e to the minus four. That is about zero point four nine zero eight."]
+
+  - type: erreur
+    titre: {fr: "ERREUR FRÉQUENTE", en: "COMMON MISTAKE"}
+    bulle: {fr: "Je garde les bornes !", en: "I keep the bounds!"}
+    faux: {fr: '\dfrac{1}{2}\int_0^2 e^{-u}du\approx 0{,}4323', en: '\dfrac{1}{2}\int_0^2 e^{-u}du\approx 0.4323'}
+    explication: 'x=2\ \Rightarrow\ u=x^2=4'
+    cartouche: {fr: "Nouvelle variable, nouvelles bornes.", en: "New variable, new bounds."}
+    correction: {fr: '\dfrac{1}{2}\int_0^4 e^{-u}du\approx 0{,}4908', en: '\dfrac{1}{2}\int_0^4 e^{-u}du\approx 0.4908'}
+    voix:
+      fr: ["Erreur fréquente, garder les anciennes bornes. Lina change bien la fonction, mais elle intègre encore de zéro à deux. Elle trouve zéro virgule quatre mille trois cent vingt-trois.",
+           "Or zéro et deux sont des valeurs de x, pas de u. Quand x vaut deux, u vaut quatre. Dès que tu changes de variable, change aussi les bornes."]
+      en: ["A common mistake is keeping the old bounds. Lina changes the function correctly, but she still integrates from zero to two. She finds zero point four three two three.",
+           "But zero and two are values of x, not of u. When x is two, u is four. As soon as you change the variable, change the bounds too."]
+
+  - type: exercice
+    ecriture: main
+    sous_titre: {fr: "exercice 2.1 · application", en: "exercise 2.1 · direct application"}
+    pause: 7
+    enonce:
+      fr: "Calcule cette intégrale par parties."
+      en: "Compute this integral by parts."
+    donnees: '\int_0^1 x\,e^{x}\,dx'
+    lignes:
+      - {largeur: 860, tex: 'u=x,\ \ v''=e^x\qquad u''=1,\ \ v=e^x', a: [1, 0.1]}
+      - {largeur: 860, tex: '\left[x\,e^x\right]_0^1-\int_0^1 e^x dx=e-\left[e^x\right]_0^1', a: [2, 0.1]}
+      - {largeur: 860, tex: '=e-(e-1)', a: [3, 0.1]}
+    resultat: {tex: '\int_0^1 x\,e^x\,dx=1', largeur: 480}
+    voix:
+      fr: ["À toi ! Calcule l'intégrale de x fois e puissance x, de zéro à un, par parties. Mets la vidéo sur pause.",
+           "On prend u égal x, de dérivée un. Et v prime égal e puissance x, dont une primitive est e puissance x.",
+           "Le crochet vaut e, moins zéro. On lui retire l'intégrale de e puissance x.",
+           "Cette intégrale vaut e moins un. Donc e, moins e, plus un. Le résultat est exactement un."]
+      en: ["Your turn! Compute the integral of x times e to the x, from zero to one, by parts. Pause the video.",
+           "We take u equal to x, with derivative one. And v prime equal to e to the x, which has e to the x as an antiderivative.",
+           "The bracket equals e, minus zero. We subtract the integral of e to the x.",
+           "This integral equals e minus one. So e, minus e, plus one. The result is exactly one."]
+
+  - type: exercice
+    ecriture: main
+    sous_titre: {fr: "exercice 2.2 · type examen", en: "exercise 2.2 · exam style"}
+    pause: 8
+    enonce:
+      fr: "Le coût d'un sinistre suit une loi exponentielle.\nSon coût moyen, en euros, est m. Calcule m."
+      en: "The cost of a claim follows an exponential distribution.\nIts mean cost, in euros, is m. Compute m."
+    donnees: {fr: 'm=\int_0^{+\infty}x\,\dfrac{1}{1\,000}\,e^{-x/1\,000}\,dx', en: 'm=\int_0^{+\infty}x\,\dfrac{1}{1{,}000}\,e^{-x/1{,}000}\,dx'}
+    lignes:
+      - {largeur: 860, tex: {fr: 'u=x,\ \ u''=1\qquad v=-e^{-x/1\,000}', en: 'u=x,\ \ u''=1\qquad v=-e^{-x/1{,}000}'}, a: [1, 0.35]}
+      - {largeur: 860, tex: {fr: '\left[-x\,e^{-x/1\,000}\right]_0^{B}=-B\,e^{-B/1\,000}\ \longrightarrow\ 0', en: '\left[-x\,e^{-x/1{,}000}\right]_0^{B}=-B\,e^{-B/1{,}000}\ \longrightarrow\ 0'}, a: [2, 0.1]}
+      - {largeur: 860, tex: {fr: '\int_0^{B}e^{-x/1\,000}dx=1\,000\,(1-e^{-B/1\,000})\ \longrightarrow\ 1\,000', en: '\int_0^{B}e^{-x/1{,}000}dx=1{,}000\,(1-e^{-B/1{,}000})\ \longrightarrow\ 1{,}000'}, a: [3, 0.1]}
+    resultat: {tex: {fr: 'm=1\,000\ \text{euros}', en: 'm=1{,}000\ \text{euros}'}}
+    voix:
+      fr: ["Exercice de type examen. Le coût d'un sinistre suit une loi exponentielle. Son coût moyen est cette intégrale, de zéro à l'infini. Calcule-la. Mets la vidéo sur pause.",
+           "La borne infinie signifie une limite. On intègre de zéro à grand B, puis on fait tendre grand B vers l'infini. Par parties, on prend u égal x, et pour v, moins e puissance moins x sur mille.",
+           "Le crochet vaut moins grand B, fois e puissance moins grand B sur mille. L'exponentielle l'emporte sur grand B, donc ce terme tend vers zéro.",
+           "L'autre intégrale vaut mille, fois un moins e puissance moins grand B sur mille. Elle tend vers mille. Le coût moyen est donc mille euros, le paramètre de la loi."]
+      en: ["Exam-style exercise. The cost of a claim follows an exponential distribution. Its mean cost is this integral, from zero to infinity. Compute it. Pause the video.",
+           "The infinite bound means a limit. We integrate from zero to capital B, then let capital B tend to infinity. By parts, we take u equal to x, and for v, minus e to the minus x over one thousand.",
+           "The bracket equals minus capital B, times e to the minus capital B over one thousand. The exponential beats capital B, so this term tends to zero.",
+           "The other integral equals one thousand, times one minus e to the minus capital B over one thousand. It tends to one thousand. So the mean cost is one thousand euros, the parameter of the distribution."]
+
+  # ------------------------------------------------------------------ chapitre 3 · intégrales doubles, jacobien (M2.06)
+  - type: scene
+    titre: {fr: "CHAPITRE 3", en: "CHAPTER 3"}
+    sous_titre: {fr: "intégrales doubles et jacobien", en: "double integrals and the Jacobian"}
+    decor: terrain-foot
+    ambiance: rue-matin
+    profondeur: 24
+    objets: [{nom: ballon, x: 1330, y: 640, hauteur: 220, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: lina-surprise, x: 330, hauteur: 520}]
+    bulles: [{texte: {fr: "Deux écarts en même temps !", en: "Two gaps at the same time!"}, x: 760, y: 370, largeur: 420, a: [1, 0.2], queue: [0.12, 1.15]}]
+    voix:
+      fr: ["Chapitre trois. À la fin de ce chapitre, tu sauras calculer une intégrale double, et changer de variables avec le jacobien.",
+           "Revenons à la cible de Lina. Chaque tir a deux écarts, x sur le côté et y en hauteur. On n'additionne plus sur un segment, on additionne sur une surface."]
+      en: ["Chapter three. By the end of this chapter, you will know how to compute a double integral, and change variables with the Jacobian.",
+           "Back to Lina's target. Each shot has two gaps, x sideways and y in height. We no longer add along a segment, we add over a surface."]
+
+  - type: definition
+    style: tableau
+    titre: {fr: "DÉFINITION, THÉORÈME", en: "DEFINITION, THEOREM"}
+    sous_titre: {fr: "intégrale double, Fubini (admis)", en: "double integral, Fubini (no proof)"}
+    hypotheses:
+      fr: "Soit f continue sur un domaine D du plan : x va de a à b,\net pour chaque x, y va de g(x) à h(x), g et h continues.\nL'intégrale double de f sur D est le volume entre D\net la surface de hauteur f(x, y), négatif sous le plan."
+      en: "Let f be continuous on a domain D: x goes from a to b,\nand for each x, y goes from g(x) to h(x), g and h continuous.\nThe double integral of f over D is the volume between D\nand the surface of height f(x, y), negative below the plane."
+    formule: '\iint_D f(x,y)\,dx\,dy=\int_a^b\left(\int_{g(x)}^{h(x)}f(x,y)\,dy\right)dx'
+    lecture: {fr: "On intègre tranche par tranche", en: "We integrate slice by slice"}
+    voix:
+      fr: ["Définition. Prenons un domaine D du plan, où x va de a à b, et où y va d'une courbe g à une courbe h. L'intégrale double de f sur D est le volume compris entre le domaine et la surface de hauteur f. On le compte en négatif sous le plan.",
+           "Le théorème de Fubini, que nous admettons, donne la méthode. On fixe x, et on intègre d'abord en y, comme si x était un nombre. Puis on intègre le résultat en x. On coupe le volume en tranches, comme un pain."]
+      en: ["Definition. Take a domain D of the plane, where x goes from a to b, and y goes from a curve g to a curve h. The double integral of f over D is the volume between the domain and the surface of height f. It is counted as negative below the plane.",
+           "Fubini's theorem, which we accept without proof, gives the method. We fix x, and integrate first in y, as if x were a number. Then we integrate the result in x. We cut the volume into slices, like a loaf of bread."]
+
+  - type: vecto
+    titre: {fr: "EXEMPLE 3.1", en: "EXAMPLE 3.1"}
+    sous_titre: {fr: "trouver les bornes d'un triangle", en: "finding the bounds of a triangle"}
+    animation: domaine_tranches
+    pleine: true
+    donnees: {c: 2}
+    voix:
+      fr: ["Exemple résolu. Le domaine est un triangle. On y va de zéro à deux pour x, et y reste entre zéro et x.",
+           "Fixons x, et suivons la tranche verticale. Elle commence en bas, à y égal zéro. Elle s'arrête en haut, sur la droite y égal x.",
+           "Puis la tranche balaie le triangle, de x égal zéro à x égal deux. On lit les bornes de l'intégrale. En dedans, y de zéro à x. En dehors, x de zéro à deux.",
+           "On peut aussi couper à l'horizontale. Pour un y fixé, x part de la droite, où x égale y, et va jusqu'à deux. Les bornes changent, mais le résultat sera le même."]
+      en: ["Worked example. The domain is a triangle. Here x goes from zero to two, and y stays between zero and x.",
+           "Let us fix x, and follow the vertical slice. It starts at the bottom, at y equals zero. It stops at the top, on the line y equals x.",
+           "Then the slice sweeps the triangle, from x equals zero to x equals two. We read the bounds of the integral. Inside, y from zero to x. Outside, x from zero to two.",
+           "We can also cut horizontally. For a fixed y, x starts from the line, where x equals y, and goes up to two. The bounds change, but the result will be the same."]
+
+  - type: calcul
+    ecriture: main
+    titre: {fr: "EXEMPLE 3.1 (SUITE)", en: "EXAMPLE 3.1 (CONTINUED)"}
+    sous_titre: {fr: "intégrer x y sur ce triangle", en: "integrating x y over this triangle"}
+    lignes:
+      - {largeur: 1050, tex: '\int_0^x xy\,dy=x\left[\dfrac{y^2}{2}\right]_0^x=\dfrac{x^3}{2}', a: [0, 0.3]}
+      - {largeur: 1050, tex: '\int_0^2\dfrac{x^3}{2}\,dx=\left[\dfrac{x^4}{8}\right]_0^2=\dfrac{16}{8}=2', a: [1, 0.1]}
+      - {largeur: 1050, tex: '\int_y^2 xy\,dx=y\left[\dfrac{x^2}{2}\right]_y^2=2y-\dfrac{y^3}{2}', a: [2, 0.2]}
+      - {largeur: 1050, tex: '\int_0^2\left(2y-\dfrac{y^3}{2}\right)dy=\left[y^2-\dfrac{y^4}{8}\right]_0^2=4-2=2', a: [3, 0.1]}
+    resultat: {largeur: 520, tex: '\iint_D xy\,dx\,dy=2', a: [3, 0.75]}
+    voix:
+      fr: ["Intégrons la fonction x fois y sur ce triangle. D'abord en y, de zéro à x. Le nombre x sort de l'intégrale, comme une constante. Il reste x fois x au carré sur deux, donc x au cube sur deux.",
+           "Ensuite en x, de zéro à deux. Une primitive est x puissance quatre sur huit. Seize divisé par huit, cela fait deux.",
+           "Vérifions avec l'autre ordre. D'abord en x, de y à deux. On trouve deux y, moins y au cube sur deux.",
+           "Puis en y, de zéro à deux. On trouve quatre moins deux, encore deux. Les deux ordres donnent bien le même volume."]
+      en: ["Let us integrate the function x times y over this triangle. First in y, from zero to x. The number x comes out of the integral, like a constant. What remains is x times x squared over two, so x cubed over two.",
+           "Then in x, from zero to two. An antiderivative is x to the fourth over eight. Sixteen divided by eight gives two.",
+           "Let us check with the other order. First in x, from y to two. We get two y, minus y cubed over two.",
+           "Then in y, from zero to two. We get four minus two, again two. Both orders give the same volume."]
+
+  - type: vecto
+    titre: {fr: "L'IDÉE DU JACOBIEN", en: "THE JACOBIAN IDEA"}
+    sous_titre: {fr: "une grille qui se déforme", en: "a grid that gets distorted"}
+    animation: jacobien_grille
+    pleine: true
+    donnees:
+      matrice: [[2, 1], [1, 2]]
+      axe_x: {min: -1, max: 4, pas: 1}
+      axe_y: {min: -1, max: 4, pas: 1}
+    voix:
+      fr: ["Et si on changeait les deux variables à la fois ? Voici la grille des variables u et v. Le carré jaune a une aire égale à un.",
+           "On pose x égal deux u plus v, et y égal u plus deux v. Regarde la grille se pencher et s'étirer. Le carré devient un parallélogramme.",
+           "Ses deux côtés sont les images des deux côtés du carré. Le premier va au point de coordonnées deux et un. Le second va au point de coordonnées un et deux. L'aire est passée de un à trois.",
+           "Ce facteur trois se calcule. Deux fois deux, moins un fois un. C'est le jacobien. Il dit par combien les petites aires sont multipliées."]
+      en: ["What if we changed both variables at once? Here is the grid of the variables u and v. The yellow square has an area of one.",
+           "We set x equal to two u plus v, and y equal to u plus two v. Watch the grid tilt and stretch. The square becomes a parallelogram.",
+           "Its two sides are the images of the two sides of the square. The first goes to the point with coordinates two and one. The second goes to the point with coordinates one and two. The area has gone from one to three.",
+           "This factor of three can be computed. Two times two, minus one times one. This is the Jacobian. It tells us by how much small areas are multiplied."]
+
+  - type: demonstration
+    sous_titre: {fr: "l'aire d'un parallélogramme", en: "the area of a parallelogram"}
+    enonce: {fr: "Côtés : (a, c) et (b, d), positifs, avec ad plus grand que bc.", en: "Sides: (a, c) and (b, d), positive, with ad greater than bc."}
+    lignes:
+      - {tex: '(a+b)(c+d)=ac+ad+bc+bd'}
+      - {tex: '-\,2\times\dfrac{ac}{2}\ -\,2\times\dfrac{bd}{2}\ -\,2\times bc'}
+      - {tex: 'ac+ad+bc+bd-ac-bd-2bc'}
+      - {tex: {fr: '\text{aire}=ad-bc', en: '\text{area}=ad-bc'}, encadre: true}
+    croquis:
+      - {forme: segment, de: [0, 0], vers: [67, 33], couleur: jaune, a: [0, 0.25]}
+      - {forme: segment, de: [0, 0], vers: [33, 67], couleur: jaune, a: [0, 0.4]}
+      - {forme: segment, de: [67, 33], vers: [100, 100], couleur: jaune, a: [0, 0.55]}
+      - {forme: segment, de: [33, 67], vers: [100, 100], couleur: jaune, a: [0, 0.7]}
+      - {forme: segment, de: [0, 0], vers: [100, 0], a: [1, 0.1]}
+      - {forme: segment, de: [100, 0], vers: [100, 100], a: [1, 0.2]}
+      - {forme: segment, de: [100, 100], vers: [0, 100], a: [1, 0.3]}
+      - {forme: segment, de: [0, 100], vers: [0, 0], a: [1, 0.4]}
+      - {forme: segment, de: [67, 0], vers: [67, 33], couleur: orange, a: [2, 0.2]}
+      - {forme: segment, de: [67, 33], vers: [100, 33], couleur: orange, a: [2, 0.3]}
+      - {forme: segment, de: [0, 67], vers: [33, 67], couleur: orange, a: [2, 0.4]}
+      - {forme: segment, de: [33, 67], vers: [33, 100], couleur: orange, a: [2, 0.5]}
+      - {forme: formule, tex: 'bc', position: [84, 16], hauteur: 56, couleur: orange, a: [2, 0.6]}
+      - {forme: formule, tex: 'bc', position: [16, 84], hauteur: 56, couleur: orange, a: [2, 0.7]}
+    voix:
+      fr: ["Démontrons cette formule. Le parallélogramme a pour côtés le vecteur de coordonnées a et c, et le vecteur de coordonnées b et d. On suppose ces nombres positifs, et a d plus grand que b c.",
+           "On l'enferme dans un grand rectangle, de largeur a plus b, et de hauteur c plus d. On développe son aire, avec quatre termes.",
+           "On retire les morceaux qui dépassent. Deux triangles d'aire a c sur deux, deux triangles d'aire b d sur deux, et deux petits rectangles d'aire b c.",
+           "On remplace, et presque tout se simplifie. Les termes a c et b d disparaissent, et il reste un seul b c, avec le signe moins.",
+           "L'aire du parallélogramme est a d moins b c. Dans les autres cas, le signe peut changer, et on prend la valeur absolue."]
+      en: ["Let us prove this formula. The parallelogram has as sides the vector with coordinates a and c, and the vector with coordinates b and d. We assume these numbers are positive, and a d greater than b c.",
+           "We enclose it in a large rectangle, with width a plus b, and height c plus d. We expand its area, with four terms.",
+           "We remove the pieces that stick out. Two triangles of area a c over two, two triangles of area b d over two, and two small rectangles of area b c.",
+           "We substitute, and almost everything cancels. The terms a c and b d vanish, and a single b c remains, with a minus sign.",
+           "The area of the parallelogram is a d minus b c. In other cases, the sign may change, and we take the absolute value."]
+
+  - type: definition
+    style: tableau
+    titre: {fr: "DÉFINITION, THÉORÈME", en: "DEFINITION, THEOREM"}
+    sous_titre: {fr: "jacobien (théorème admis)", en: "Jacobian (theorem, no proof)"}
+    hypotheses:
+      fr: "On écrit x et y en fonction de u et v, sans perdre ni répéter\nde point, avec des dérivées partielles continues.\nQuand (u, v) parcourt E, (x, y) parcourt D.\nJ est le jacobien, supposé non nul."
+      en: "Write x and y as functions of u and v, one-to-one,\nwith continuous partial derivatives.\nWhen (u, v) runs over E, (x, y) runs over D.\nJ is the Jacobian, assumed non-zero."
+    formule: 'J=\dfrac{\partial x}{\partial u}\,\dfrac{\partial y}{\partial v}-\dfrac{\partial x}{\partial v}\,\dfrac{\partial y}{\partial u}\qquad\iint_D f\,dx\,dy=\iint_E f\,|J|\,du\,dv'
+    lecture: {fr: "Petite aire en (x, y) = |J| fois petite aire en (u, v)", en: "Small area in (x, y) = |J| times small area in (u, v)"}
+    voix:
+      fr: ["Voici la règle générale. Les nouvelles variables u et v décrivent chaque point du domaine une seule fois. Une dérivée partielle est une dérivée ordinaire, où l'on ne fait bouger qu'une variable, l'autre restant fixe. On suppose ces dérivées continues, et le jacobien non nul.",
+           "Le jacobien est la même différence de produits, avec les quatre dérivées partielles. Vue de très près, toute transformation ressemble à celle de la grille. On admet le théorème. On remplace f, on change le domaine, et on multiplie par la valeur absolue du jacobien."]
+      en: ["Here is the general rule. The new variables u and v describe each point of the domain exactly once. A partial derivative is an ordinary derivative, where only one variable moves, while the other stays fixed. We assume these derivatives are continuous, and the Jacobian is not zero.",
+           "The Jacobian is the same difference of products, with the four partial derivatives. Seen from very close, any transformation looks like that of the grid. We accept the theorem. We replace f, we change the domain, and we multiply by the absolute value of the Jacobian."]
+
+  - type: demonstration
+    sous_titre: {fr: "les coordonnées polaires", en: "polar coordinates"}
+    enonce: {fr: "Un point est repéré par sa distance r au centre et par son angle.", en: "A point is located by its distance r to the centre and by its angle."}
+    lignes:
+      - {tex: 'x=r\cos\theta\qquad y=r\sin\theta'}
+      - {tex: '\dfrac{\partial x}{\partial r}=\cos\theta\qquad\dfrac{\partial x}{\partial\theta}=-r\sin\theta'}
+      - {tex: '\dfrac{\partial y}{\partial r}=\sin\theta\qquad\dfrac{\partial y}{\partial\theta}=r\cos\theta'}
+      - {tex: 'J=\cos\theta\times r\cos\theta-(-r\sin\theta)\times\sin\theta'}
+      - {tex: 'J=r\,(\cos^2\theta+\sin^2\theta)=r', encadre: true}
+    croquis:
+      - {forme: axes, a: [0, 0.2]}
+      - {forme: segment, de: [0, 0], vers: [70, 60], couleur: jaune, a: [0, 0.35]}
+      - {forme: cercle, centre: [70, 60], rayon: 2.5, plein: true, couleur: jaune, a: [0, 0.5]}
+      - {forme: formule, tex: 'r', position: [32, 42], hauteur: 60, couleur: jaune, a: [0, 0.6]}
+      - {forme: courbe, points: [[27, 0], [26, 11], [20, 17]], couleur: orange, a: [0, 0.75]}
+      - {forme: formule, tex: '\theta', position: [38, 12], hauteur: 60, couleur: orange, a: [0, 0.85]}
+      - {forme: segment, de: [70, 60], vers: [70, 0], pointille: true, a: [1, 0.4]}
+      - {forme: segment, de: [70, 60], vers: [0, 60], pointille: true, a: [1, 0.6]}
+    voix:
+      fr: ["Pour un disque ou une cible, les coordonnées polaires sont idéales. On repère un point par sa distance au centre, r, et par son angle, thêta.",
+           "La trigonométrie donne x égal r cosinus thêta, et y égal r sinus thêta.",
+           "On dérive x. Par rapport à r, on trouve cosinus thêta. Par rapport à thêta, moins r sinus thêta.",
+           "On dérive y. Par rapport à r, on trouve sinus thêta. Par rapport à thêta, r cosinus thêta.",
+           "On calcule le jacobien, avec le premier produit moins le second. Les deux signes moins vont se transformer en plus.",
+           "On met r en facteur. Cosinus au carré plus sinus au carré vaut un. Le jacobien est donc r, tout simplement."]
+      en: ["For a disc or a target, polar coordinates are ideal. We locate a point by its distance to the centre, r, and by its angle, theta.",
+           "Trigonometry gives x equal to r cosine theta, and y equal to r sine theta.",
+           "We differentiate x. With respect to r, we get cosine theta. With respect to theta, minus r sine theta.",
+           "We differentiate y. With respect to r, we get sine theta. With respect to theta, r cosine theta.",
+           "We compute the Jacobian, the first product minus the second. The two minus signs will turn into a plus.",
+           "We factor out r. Cosine squared plus sine squared equals one. So the Jacobian is simply r."]
+
+  - type: vecto
+    titre: {fr: "POURQUOI LE FACTEUR R ?", en: "WHY THE FACTOR R?"}
+    sous_titre: {fr: "des cases de plus en plus grandes", en: "cells that get bigger and bigger"}
+    animation: cases_polaires
+    pleine: true
+    donnees: {rayon: 4}
+    voix:
+      fr: ["Voyons ce facteur r sur la cible. À gauche, une grille régulière, la distance r en bas, l'angle thêta en hauteur. Toutes les cases sont pareilles.",
+           "On passe en coordonnées cartésiennes. La grille s'enroule autour du centre, et devient un quart de cible.",
+           "Compare la case jaune et la case orange. À gauche, elles ont la même aire. À droite, près du centre, la case est minuscule. Loin du centre, elle est grande.",
+           "Une petite case a pour côtés petit d r, et un arc de longueur r fois petit d thêta. Son aire est donc r, petit d r, petit d thêta. Plus on s'éloigne, plus r est grand, et plus la case compte."]
+      en: ["Let us see this factor r on the target. On the left, a regular grid, the distance r along the bottom, the angle theta going up. All the cells are identical.",
+           "We switch to Cartesian coordinates. The grid wraps around the centre, and becomes a quarter of a target.",
+           "Compare the yellow cell and the orange cell. On the left, they have the same area. On the right, near the centre, the cell is tiny. Far from the centre, it is large.",
+           "A small cell has as sides d r, and an arc of length r times d theta. So its area is r, d r, d theta. The further we go, the larger r is, and the more the cell counts."]
+
+  - type: erreur
+    titre: {fr: "ERREUR FRÉQUENTE", en: "COMMON MISTAKE"}
+    bulle: {fr: "L'aire du disque de rayon 3 !", en: "The area of the disc of radius 3!"}
+    faux: '\int_0^{2\pi}\int_0^3 dr\,d\theta=6\pi'
+    explication: 'dx\,dy=r\,dr\,d\theta'
+    cartouche: {fr: "Contrôle : pi fois 3 au carré donne 9 pi.", en: "Check: pi times 3 squared gives 9 pi."}
+    correction: '\int_0^{2\pi}\int_0^3 r\,dr\,d\theta=2\pi\times\dfrac{9}{2}=9\pi'
+    voix:
+      fr: ["Erreur fréquente, oublier le facteur r. Lina cherche l'aire d'un disque de rayon trois. Elle intègre petit d r, petit d thêta, et trouve six pi.",
+           "Mais l'aire d'un disque de rayon trois est neuf pi. Il manquait le jacobien. Avec r, l'intégrale intérieure vaut neuf demis, et deux pi fois neuf demis donne bien neuf pi."]
+      en: ["A common mistake is forgetting the factor r. Lina wants the area of a disc of radius three. She integrates d r, d theta, and finds six pi.",
+           "But the area of a disc of radius three is nine pi. The Jacobian was missing. With r, the inner integral equals nine halves, and two pi times nine halves gives nine pi."]
+
+  - type: vecto
+    titre: {fr: "EXEMPLE 3.2", en: "EXAMPLE 3.2"}
+    sous_titre: {fr: "l'aire sous la cloche", en: "the area under the bell curve"}
+    animation: cloche_aire
+    pleine: true
+    donnees: {}
+    voix:
+      fr: ["Voici enfin la courbe en cloche de la loi normale, e puissance moins x au carré sur deux. Quelle est l'aire totale sous cette courbe ? Aucune primitive ne s'écrit avec les fonctions usuelles.",
+           "Remplissons l'aire à partir du centre, et regardons le compteur. Il monte vite, puis il se stabilise autour de deux virgule cinq.",
+           "Ce nombre est exactement la racine carrée de deux pi. D'où vient ce pi, alors qu'il n'y a aucun cercle ? On va le démontrer.",
+           "En divisant la hauteur par racine de deux pi, l'aire devient un. C'est la densité de la loi normale centrée réduite, car une probabilité totale vaut toujours un."]
+      en: ["Here at last is the bell curve of the normal distribution, e to the minus x squared over two. What is the total area under this curve? No antiderivative can be written with the usual functions.",
+           "Let us fill the area from the centre, and watch the counter. It climbs fast, then settles around two point five.",
+           "This number is exactly the square root of two pi. Where does this pi come from, when there is no circle? We are going to prove it.",
+           "If we divide the height by the square root of two pi, the area becomes one. This is the density of the standard normal distribution, because a total probability always equals one."]
+
+  - type: demonstration
+    sous_titre: {fr: "d'où vient racine de deux pi", en: "where root two pi comes from"}
+    lignes:
+      - {tex: 'I=\int_{-\infty}^{+\infty}e^{-x^2/2}dx>0', a: [0, 0.2]}
+      - {tex: 'I^2=\iint e^{-(x^2+y^2)/2}\,dx\,dy', a: [1, 0.08]}
+      - {tex: 'I^2=\int_0^{2\pi}\int_0^{+\infty}e^{-r^2/2}\,r\,dr\,d\theta', a: [2, 0.08]}
+      - {tex: 'I^2=2\pi\left[-e^{-r^2/2}\right]_0^{+\infty}=2\pi', a: [3, 0.08]}
+      - {tex: 'I=\sqrt{2\pi}', encadre: true, a: [4, 0.08]}
+    croquis:
+      - {forme: segment, de: [0, 50], vers: [100, 50], a: [1, 0.3]}
+      - {forme: segment, de: [50, 0], vers: [50, 100], a: [1, 0.4]}
+      - {forme: cercle, centre: [50, 50], rayon: 12, couleur: jaune, a: [2, 0.2]}
+      - {forme: cercle, centre: [50, 50], rayon: 25, couleur: jaune, a: [2, 0.35]}
+      - {forme: cercle, centre: [50, 50], rayon: 38, couleur: jaune, a: [2, 0.5]}
+      - {forme: fleche, de: [50, 50], vers: [76, 68], couleur: orange, a: [2, 0.7]}
+      - {forme: formule, tex: 'r', position: [62, 66], hauteur: 60, couleur: orange, a: [2, 0.8]}
+    voix:
+      fr: ["Voici l'une des plus belles démonstrations des mathématiques. Appelons grand I cette aire, un nombre positif. L'idée est de calculer grand I au carré.",
+           "Le carré est le produit de deux intégrales, l'une en x, l'autre en y. Comme les exponentielles se multiplient, on obtient une intégrale double, sur tout le plan.",
+           "Or x au carré plus y au carré, c'est r au carré. On passe en polaires, avec un tour complet, et sans oublier le facteur r. Voilà le cercle caché !",
+           "Grâce à ce r, la primitive existe. C'est moins e puissance moins r au carré sur deux. Le crochet vaut un, et le tour complet donne deux pi.",
+           "Grand I au carré vaut deux pi. Comme grand I est positif, il vaut racine de deux pi. Maintenant, tu sais d'où vient ce nombre."]
+      en: ["Here is one of the most beautiful proofs in mathematics. Let us call this area capital I, a positive number. The idea is to compute capital I squared.",
+           "The square is the product of two integrals, one in x, the other in y. Since exponentials multiply, we get a double integral, over the whole plane.",
+           "But x squared plus y squared is r squared. We switch to polar coordinates, with a full turn, and without forgetting the factor r. Here is the hidden circle!",
+           "Thanks to this r, the antiderivative exists. It is minus e to the minus r squared over two. The bracket equals one, and the full turn gives two pi.",
+           "Capital I squared equals two pi. Since capital I is positive, it equals the square root of two pi. Now you know where this number comes from."]
+
+  - type: exercice
+    ecriture: main
+    sous_titre: {fr: "exercice 3.1 · application", en: "exercise 3.1 · direct application"}
+    pause: 7
+    enonce:
+      fr: "x = u + v et y = u − v, avec u et v entre 0 et 1.\nJacobien ? Aire du domaine D parcouru par (x, y) ?"
+      en: "x = u + v and y = u − v, with u and v between 0 and 1.\nJacobian? Area of the domain D covered by (x, y)?"
+    lignes:
+      - {largeur: 860, tex: '\dfrac{\partial x}{\partial u}=1\quad\dfrac{\partial x}{\partial v}=1\quad\dfrac{\partial y}{\partial u}=1\quad\dfrac{\partial y}{\partial v}=-1', a: [1, 0.1]}
+      - {largeur: 860, tex: 'J=1\times(-1)-1\times 1=-2\qquad|J|=2', a: [2, 0.1]}
+      - {largeur: 860, tex: '\int_0^1\int_0^1 2\,du\,dv=2', a: [3, 0.1]}
+    resultat: {tex: {fr: '\text{aire}(D)=2', en: '\text{area}(D)=2'}}
+    voix:
+      fr: ["À toi ! On pose x égal u plus v, et y égal u moins v. Les variables u et v vont de zéro à un. Calcule le jacobien, puis l'aire du domaine parcouru par x et y. Mets la vidéo sur pause.",
+           "Les dérivées partielles sont des nombres. Un et un pour x, puis un et moins un pour y.",
+           "Le jacobien est un fois moins un, moins un fois un, donc moins deux. Sa valeur absolue est deux.",
+           "L'aire du domaine est l'intégrale de un, donc de la valeur absolue du jacobien, sur le carré de côté un. On trouve deux. Une aire négative aurait révélé l'oubli de la valeur absolue."]
+      en: ["Your turn! We set x equal to u plus v, and y equal to u minus v. The variables u and v go from zero to one. Compute the Jacobian, then the area of the domain covered by x and y. Pause the video.",
+           "The partial derivatives are numbers. One and one for x, then one and minus one for y.",
+           "The Jacobian is one times minus one, minus one times one, so minus two. Its absolute value is two.",
+           "The area of the domain is the integral of one, so of the absolute value of the Jacobian, over the unit square. We get two. A negative area would have revealed a forgotten absolute value."]
+
+  - type: exercice
+    ecriture: main
+    sous_titre: {fr: "exercice 3.2 · intermédiaire", en: "exercise 3.2 · intermediate"}
+    pause: 8
+    enonce:
+      fr: "D est le disque de centre O et de rayon 2.\nCalcule cette intégrale en coordonnées polaires."
+      en: "D is the disc with centre O and radius 2.\nCompute this integral in polar coordinates."
+    donnees: '\iint_D (x^2+y^2)\,dx\,dy'
+    lignes:
+      - {largeur: 860, tex: '=\int_0^{2\pi}\int_0^2 r^2\times r\,dr\,d\theta', a: [1, 0.2]}
+      - {largeur: 860, tex: '\int_0^2 r^3\,dr=\left[\dfrac{r^4}{4}\right]_0^2=\dfrac{16}{4}=4', a: [2, 0.1]}
+      - {largeur: 860, tex: '\int_0^{2\pi}4\,d\theta=4\times 2\pi=8\pi', a: [3, 0.1]}
+    resultat: {tex: {fr: '8\pi\approx 25{,}1', en: '8\pi\approx 25.1'}}
+    voix:
+      fr: ["Exercice intermédiaire. Calcule l'intégrale de x au carré plus y au carré, sur le disque de centre O et de rayon deux. Mets la vidéo sur pause.",
+           "En polaires, x au carré plus y au carré devient r au carré. On multiplie par le jacobien, r. La distance r va de zéro à deux, et l'angle fait un tour complet.",
+           "L'intégrale intérieure est celle de r au cube. Une primitive est r puissance quatre sur quatre. Seize sur quatre donne quatre.",
+           "On intègre ensuite la constante quatre sur un tour complet, deux pi. On trouve huit pi, environ vingt-cinq virgule un."]
+      en: ["Intermediate exercise. Compute the integral of x squared plus y squared, over the disc with centre O and radius two. Pause the video.",
+           "In polar coordinates, x squared plus y squared becomes r squared. We multiply by the Jacobian, r. The distance r goes from zero to two, and the angle makes a full turn.",
+           "The inner integral is that of r cubed. An antiderivative is r to the fourth over four. Sixteen over four gives four.",
+           "Then we integrate the constant four over a full turn, two pi. We get eight pi, about twenty-five point one."]
+
+  # ------------------------------------------------------------------ exercice de synthèse
+  - type: exercice
+    ecriture: main
+    sous_titre: {fr: "exercice de synthèse · type examen", en: "final exercise · exam style"}
+    pause: 10
+    enonce:
+      fr: "Écarts X et Y du tir : indépendants, loi normale centrée réduite.\nP(R) : probabilité d'être à moins de R du centre.\nFormule ? Valeur pour R = 2 ? Pour R = 0,2, par Taylor ?"
+      en: "Gaps X and Y of the shot: independent, standard normal.\nP(R): probability of being less than R from the centre.\nFormula? Value for R = 2? For R = 0.2, with Taylor?"
+    donnees: {fr: '\text{densité}\ \ \dfrac{1}{2\pi}\,e^{-(x^2+y^2)/2}', en: '\text{density}\ \ \dfrac{1}{2\pi}\,e^{-(x^2+y^2)/2}'}
+    lignes:
+      - {largeur: 900, tex: 'P(R)=\dfrac{1}{2\pi}\int_0^{2\pi}\int_0^R e^{-r^2/2}\,r\,dr\,d\theta', a: [1, 0.3]}
+      - {largeur: 900, tex: 'u=\dfrac{r^2}{2}\ \Rightarrow\ P(R)=\int_0^{R^2/2}e^{-u}du=1-e^{-R^2/2}', a: [2, 0.1]}
+      - {largeur: 420, tex: {fr: 'P(2)=1-e^{-2}\approx 0{,}865', en: 'P(2)=1-e^{-2}\approx 0.865'}, a: [3, 0.1]}
+    resultat: {tex: {fr: 'P(0{,}2)\approx 0{,}02-\dfrac{0{,}02^2}{2}=0{,}0198', en: 'P(0.2)\approx 0.02-\dfrac{0.02^2}{2}=0.0198'}, largeur: 700, a: [4, 0.35]}
+    voix:
+      fr: ["Voici la question d'examen annoncée au début. Les deux écarts du tir sont indépendants, et suivent la loi normale centrée réduite. Leur densité commune est à l'écran. Trouve la probabilité d'être à moins de grand R du centre. Calcule-la pour deux, puis pour zéro virgule deux, avec un développement de Taylor à l'ordre deux. Mets la vidéo sur pause.",
+           "On intègre la densité sur le disque de rayon grand R. En polaires, la distance va de zéro à grand R, et le jacobien apporte le facteur r.",
+           "L'angle donne deux pi, qui se simplifie. On pose u égal r au carré sur deux, donc petit d u égale r, petit d r. La borne devient grand R au carré sur deux. On trouve un, moins e puissance moins grand R au carré sur deux.",
+           "Pour grand R égal deux, l'exposant est moins deux. La probabilité est environ zéro virgule huit cent soixante-cinq. Lina réussit près de quatre-vingt-sept tirs sur cent.",
+           "Pour grand R égal zéro virgule deux, l'exposant est moins zéro virgule zéro deux, tout près de zéro. Taylor suffit, comme au chapitre un. On trouve zéro virgule zéro cent quatre-vingt-dix-huit, environ deux tirs sur cent."]
+      en: ["Here is the exam question announced at the start. The two gaps of the shot are independent, and follow the standard normal distribution. Their joint density is on the screen. Find the probability of being less than capital R from the centre. Compute it for two, then for zero point two, with a Taylor expansion of order two. Pause the video.",
+           "We integrate the density over the disc of radius capital R. In polar coordinates, the distance goes from zero to capital R, and the Jacobian brings the factor r.",
+           "The angle gives two pi, which cancels. We set u equal to r squared over two, so d u equals r, d r. The bound becomes capital R squared over two. We get one, minus e to the minus capital R squared over two.",
+           "For capital R equal to two, the exponent is minus two. The probability is about zero point eight six five. Lina succeeds in nearly eighty-seven shots out of a hundred.",
+           "For capital R equal to zero point two, the exponent is minus zero point zero two, very close to zero. Taylor is enough, as in chapter one. We get zero point zero one nine eight, about two shots out of a hundred."]
+
+  # ------------------------------------------------------------------ clôture
+  - type: scene
+    titre: {fr: "RÉSUMÉ", en: "SUMMARY"}
+    x_liste: 640
+    liste:
+      - {texte: {fr: "Taylor : un polynôme qui copie f près de a", en: "Taylor: a polynomial that copies f near a"}, a: [0, 0.1]}
+      - {texte: {fr: "Le reste : majorer l'erreur", en: "The remainder: bound the error"}, a: [0, 0.6]}
+      - {texte: {fr: "Par parties : pour un produit", en: "By parts: for a product"}, a: [1, 0.2]}
+      - {texte: {fr: "Changer de variable : bornes comprises", en: "Substitution: bounds included"}, a: [1, 0.6]}
+      - {texte: {fr: "Deux variables : fois |J|, et r en polaires", en: "Two variables: times |J|, and r in polar"}, a: [2, 0.2]}
+    persos: [{nom: lina-joie, x: 330, hauteur: 520}]
+    voix:
+      fr: ["Résumons. Le polynôme de Taylor copie une fonction près d'un point, avec ses dérivées divisées par des factorielles. Le reste de Lagrange permet de majorer l'erreur.",
+           "Une intégrale se calcule avec une primitive. Pour un produit, on pense à l'intégration par parties. Pour une fonction composée, on change de variable, sans oublier les bornes.",
+           "Avec deux variables, on intègre tranche par tranche. Et quand on change de variables, on multiplie par la valeur absolue du jacobien, c'est-à-dire r en coordonnées polaires."]
+      en: ["Let us sum up. The Taylor polynomial copies a function near a point, using its derivatives divided by factorials. The Lagrange remainder lets us bound the error.",
+           "An integral is computed with an antiderivative. For a product, think of integration by parts. For a composite function, change the variable, without forgetting the bounds.",
+           "With two variables, we integrate slice by slice. And when we change variables, we multiply by the absolute value of the Jacobian, which is r in polar coordinates."]
+
+  - type: retenir
+    bruitages: [{nom: jingle, a: [2, 1.0, 0.4], volume: 2.5}]
+    pause_fin: 3.0
+    formule: 'f(x)\approx f(a)+f''(a)(x-a)+\dfrac{f''''(a)}{2}(x-a)^2\qquad dx\,dy=|J|\,du\,dv'
+    phrase:
+      fr: "Changer de variable, c'est changer la fonction, les bornes et la taille des petits morceaux."
+      en: "Changing variables means changing the function, the bounds and the size of the small pieces."
+    bulle: {fr: "Ta réponse en commentaire !", en: "Your answer in the comments!"}
+    suite: {fr: "Vidéo 32 : Paramètre, statistique et distribution d'échantillonnage", en: "Video 32: Parameters, statistics and sampling distributions"}
+    voix:
+      fr: ["À retenir, changer de variable, c'est changer la fonction, les bornes, et la taille des petits morceaux.",
+           "Et toi, voici ta question. Sans calculatrice, avec Taylor à l'ordre deux, combien vaut e puissance zéro virgule deux ? Dis-le en commentaire, avec ton calcul ! Si cet épisode t'a aidé, clique sur j'aime, partage la vidéo et abonne-toi pour suivre le parcours statistique.",
+           "Merci d'avoir suivi cet épisode, et bravo d'être allé jusqu'au bout ! Dans la prochaine vidéo, on passera de l'échantillon à la population, avec la distribution d'échantillonnage. À très bientôt !"]
+      en: ["Key takeaway, changing variables means changing the function, the bounds, and the size of the small pieces.",
+           "Now here is your question. Without a calculator, with Taylor at order two, what is e to the power zero point two? Tell us in the comments, with your computation! If this episode helped you, like the video, share it and subscribe to follow the statistics path.",
+           "Thanks for watching this episode, and well done for making it to the end! In the next video, we will go from the sample to the population, with sampling distributions. See you very soon!"]
+
+verifier:
+  - {expression: "1 + 1 + 1 / 2 + 1 / 6", attendu: 2.667, tolerance: 0.0005, libelle: "Ex. 1.1 : T3(1)"}
+  - {expression: "1 + 0.1 + 0.1 ** 2 / 2", attendu: 1.105, tolerance: 0.0000001, libelle: "Ex. 1.2 : T2(0,1)"}
+  - {expression: "2 / 6 * 0.001", attendu: 0.000333, tolerance: 0.000001, libelle: "Ex. 1.2 : majorant de l'erreur, sous 0,00034"}
+  - {expression: "2.718281828 ** 0.1", attendu: 1.10517, tolerance: 0.000005, libelle: "Ex. 1.2 : valeur réelle, entre 1,105 et 1,10534"}
+  - {expression: "0.05 - 0.05 ** 2 / 2", attendu: 0.04875, tolerance: 0.0000001, libelle: "Ex. 1.3 : ln 1,05 approché"}
+  - {expression: "2.718281828 ** 0.04879", attendu: 1.05, tolerance: 0.000005, libelle: "Ex. 1.3 : ln 1,05 réel"}
+  - {expression: "2 - 2 ** 2 / 2 + 2 ** 3 / 3 - 2 ** 4 / 4", attendu: -1.333, tolerance: 0.0005, libelle: "Erreur : T4(2) pour ln(1 + x)"}
+  - {expression: "2.718281828 ** 1.0986", attendu: 3, tolerance: 0.0001, libelle: "Erreur : ln 3"}
+  - {expression: "1 + 0.2 / 2 - 0.2 ** 2 / 8", attendu: 1.095, tolerance: 0.0000001, libelle: "Exercice 1.1"}
+  - {expression: "1.2 ** 0.5", attendu: 1.0954, tolerance: 0.00005, libelle: "Exercice 1.1 : valeur réelle"}
+  - {expression: "0.04 - 0.04 ** 2 / 2", attendu: 0.0392, tolerance: 0.0000001, libelle: "Exercice 1.2 : P à l'ordre 2"}
+  - {expression: "0.04 ** 3 / 6", attendu: 0.0000107, tolerance: 0.0000001, libelle: "Exercice 1.2 : majorant"}
+  - {expression: "1 - 2.718281828 ** (-0.04)", attendu: 0.03921, tolerance: 0.000005, libelle: "Exercice 1.2 : valeur réelle"}
+  - {expression: "1 + 4 + 9", attendu: 14, libelle: "Ex. 2.1 : 3 rectangles"}
+  - {expression: "(3 / 12) ** 3 * 12 * 13 * 25 / 6", attendu: 10.156, tolerance: 0.0005, libelle: "Ex. 2.1 : 12 rectangles"}
+  - {expression: "(3 / 48) ** 3 * 48 * 49 * 97 / 6", attendu: 9.283, tolerance: 0.0005, libelle: "Ex. 2.1 : 48 rectangles"}
+  - {expression: "3 ** 3 / 3", attendu: 9, tolerance: 0.0000001, libelle: "Ex. 2.1 : valeur exacte"}
+  - {expression: "1 - 3 * 2.718281828 ** (-2)", attendu: 0.594, tolerance: 0.0005, libelle: "Ex. 2.2"}
+  - {expression: "(1 - 2.718281828 ** (-4)) / 2", attendu: 0.4908, tolerance: 0.00005, libelle: "Ex. 2.3"}
+  - {expression: "(1 - 2.718281828 ** (-2)) / 2", attendu: 0.4323, tolerance: 0.00005, libelle: "Erreur : bornes gardées"}
+  - {expression: "2 ** 4 / 8", attendu: 2, tolerance: 0.0000001, libelle: "Ex. 3.1 : premier ordre"}
+  - {expression: "2 ** 2 - 2 ** 4 / 8", attendu: 2, tolerance: 0.0000001, libelle: "Ex. 3.1 : second ordre"}
+  - {expression: "2 * 2 - 1 * 1", attendu: 3, libelle: "Grille : jacobien"}
+  - {expression: "(2 * 3.14159265) ** 0.5", attendu: 2.5066, tolerance: 0.00005, libelle: "Racine de 2 pi"}
+  - {expression: "1 * (-1) - 1 * 1", attendu: -2, libelle: "Exercice 3.1 : jacobien"}
+  - {expression: "8 * 3.14159265", attendu: 25.1, tolerance: 0.05, libelle: "Exercice 3.2"}
+  - {expression: "1 - 2.718281828 ** (-2)", attendu: 0.865, tolerance: 0.0005, libelle: "Synthèse : R = 2"}
+  - {expression: "0.2 ** 2 / 2", attendu: 0.02, tolerance: 0.0000001, libelle: "Synthèse : exposant pour R = 0,2"}
+  - {expression: "0.02 - 0.02 ** 2 / 2", attendu: 0.0198, tolerance: 0.0000001, libelle: "Synthèse : R = 0,2 par Taylor"}
+  - {expression: "1 - 2.718281828 ** (-0.02)", attendu: 0.0198, tolerance: 0.000005, libelle: "Synthèse : R = 0,2, valeur réelle"}
