@@ -1,0 +1,32 @@
+# Copie des vidéos de la bibliothèque du projet sur GitHub (autorisée par JG le 24/12/2026).
+# La bibliothèque partagée est pleine : Claude dépose chaque dossier vidéo en ZIP, découpé en
+# morceaux de 95 Mo, dans transit/bibliotheque/ sur sa branche ; ce workflow recolle les
+# morceaux, vérifie l'empreinte et téléverse le ZIP dans la version brouillon
+# « bibliotheque-2026-12-24 ». Rien n'est effacé. Le nom ne commence pas par « lot- » :
+# le robot de publication l'ignore.
+name: Copier la bibliothèque sur GitHub
+
+on:
+  push:
+    branches: [claude/project-thread-xwo504]
+    paths: ["transit/bibliotheque/**"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: bibliotheque
+  cancel-in-progress: false
+
+jobs:
+  copier:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q requests
+      - name: Recoller, vérifier et téléverser
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          DEPOT: ${{ github.repository }}
+        run: python outils/bibliotheque/televerser.py transit/bibliotheque/lot.json
