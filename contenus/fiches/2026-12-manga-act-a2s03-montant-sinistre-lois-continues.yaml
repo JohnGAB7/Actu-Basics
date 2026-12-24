@@ -163,12 +163,33 @@ pages:
     formule: 'f(x)=\dfrac{1}{\theta}e^{-x/\theta}\qquad F(x)=1-e^{-x/\theta}\qquad S(x)=e^{-x/\theta}'
     lecture: {fr: "Survie : e puissance moins (seuil divisé par thêta)", en: "Survival: e to the power minus (threshold divided by theta)"}
     voix:
-      fr: ["Définition. Un montant positif X suit la loi exponentielle de paramètre thêta, strictement positif, si sa densité vaut un sur thêta, fois e puissance moins x sur thêta. Sa fonction de répartition vaut un moins e puissance moins x sur thêta, et sa survie vaut e puissance moins x sur thêta. On verra au chapitre trois que thêta est la moyenne.",
+      fr: ["Définition. Un montant positif X suit la loi exponentielle de paramètre thêta, strictement positif, si sa densité vaut un sur thêta, fois e puissance moins x sur thêta. Sa fonction de répartition vaut un moins e puissance moins x sur thêta, et sa survie vaut e puissance moins x sur thêta. On démontre ces formules juste après, et l'on verra au chapitre trois que thêta est la moyenne.",
            "Dit simplement, la densité est la plus haute en zéro, puis elle décroît. Les petits sinistres sont les plus fréquents, et les gros deviennent de plus en plus rares. Pour la survie, on divise le seuil par thêta, et l'on prend e puissance moins ce rapport."]
-      en: ["Definition. A positive amount X follows the exponential distribution with parameter theta, strictly positive, if its density equals one over theta, times e to the power minus x over theta. Its distribution function equals one minus e to the power minus x over theta, and its survival function equals e to the power minus x over theta. We will see in chapter three that theta is the mean.",
+      en: ["Definition. A positive amount X follows the exponential distribution with parameter theta, strictly positive, if its density equals one over theta, times e to the power minus x over theta. Its distribution function equals one minus e to the power minus x over theta, and its survival function equals e to the power minus x over theta. We prove these formulas right after, and we will see in chapter three that theta is the mean.",
            "Put simply, the density is highest at zero, then it decreases. Small claims are the most frequent, and large ones become rarer and rarer. For the survival, we divide the threshold by theta, and take e to the power minus this ratio."]
 
+  - type: demonstration
+    sous_titre: {fr: "la répartition de l'exponentielle", en: "the distribution function of the exponential"}
+    enonce: {fr: "F(x) est l'aire sous la densité, de 0 à x. Outil de terminale : une primitive de e^(at) est e^(at) / a.", en: "F(x) is the area under the density, from 0 to x. High-school tool: an antiderivative of e^(at) is e^(at) / a."}
+    lignes:
+      - {tex: 'F(x)=\int_{0}^{x}\frac{1}{\theta}e^{-t/\theta}\,dt'}
+      - {tex: 'F(x)=\left[-e^{-t/\theta}\right]_{0}^{x}=-e^{-x/\theta}+1'}
+      - {tex: 'F(x)=1-e^{-x/\theta}\qquad S(x)=1-F(x)=e^{-x/\theta}', encadre: true}
+      - {tex: '\lim_{x\to+\infty}F(x)=1'}
+    voix:
+      fr: ["Démonstration au tableau. La fonction de répartition est l'aire sous la densité, de zéro jusqu'à x. Il nous faut une primitive d'une exponentielle, comme en terminale.",
+           "On écrit F de x comme l'intégrale, de zéro à x, de un sur thêta fois e puissance moins t sur thêta.",
+           "La dérivée de moins e puissance moins t sur thêta vaut un sur thêta fois e puissance moins t sur thêta. C'est donc une primitive. On l'évalue en x, puis en zéro, où elle vaut moins un.",
+           "On obtient un moins e puissance moins x sur thêta. La survie, un moins F, vaut e puissance moins x sur thêta.",
+           "Quand x devient très grand, e puissance moins x sur thêta tend vers zéro, et F tend vers un. L'aire totale vaut bien un, c'est bien une densité."]
+      en: ["Proof on the blackboard. The distribution function is the area under the density, from zero up to x. We need an antiderivative of an exponential, as in high school.",
+           "We write F of x as the integral, from zero to x, of one over theta times e to the minus t over theta.",
+           "The derivative of minus e to the minus t over theta is one over theta times e to the minus t over theta. So it is an antiderivative. We evaluate it at x, then at zero, where it equals minus one.",
+           "We get one minus e to the minus x over theta. The survival function, one minus F, is e to the minus x over theta.",
+           "When x becomes very large, e to the minus x over theta tends to zero, and F tends to one. The total area is indeed one, so it is a genuine density."]
+
   - type: calcul
+    ecriture: main
     titre: {fr: "EXEMPLE 1.1", en: "EXAMPLE 1.1"}
     sous_titre: {fr: "un sinistre entre 1 000 € et 3 000 €", en: "a claim between €1,000 and €3,000"}
     cartouche: {fr: "Montant : loi exponentielle, thêta = 2 000 €", en: "Amount: exponential distribution, theta = €2,000"}
@@ -206,6 +227,7 @@ pages:
            "The density is not a probability, it can exceed one. The probability of an exact amount is zero. For a probability, we take an area. For instance, a claim of at most one hundred euros has probability one minus e to the power minus zero point two, which is zero point one eight one three."]
 
   - type: exercice
+    ecriture: main
     sous_titre: {fr: "exercice 1.1 · fondamental", en: "exercise 1.1 · fundamental"}
     pause: 7
     enonce:
@@ -253,7 +275,7 @@ pages:
     hypotheses:
       fr: "Pour une loi continue et un niveau p entre 0 et 1, le quantile q p est le montant tel que F(q p) = p.\nLa valeur à risque au niveau p (VaR) est ce quantile : il est dépassé avec la probabilité 1 - p."
       en: "For a continuous distribution and a level p between 0 and 1, the quantile q p is the amount such that F(q p) = p.\nThe value at risk at level p (VaR) is this quantile: it is exceeded with probability 1 - p."
-    formule: 'F(q_{p})=p\qquad P(X>q_{p})=1-p\qquad \mathrm{exponentielle}:\ q_{p}=-\theta\,\ln(1-p)'
+    formule: 'F(q_{p})=p\qquad P(X>q_{p})=1-p\qquad \mathrm{exponentielle}:\ q_{p}=-\theta\times\ln(1-p)'
     lecture: {fr: "Quantile 99 % : dépassé une fois sur cent · médiane : quantile 50 %", en: "99% quantile: exceeded once in a hundred · median: 50% quantile"}
     voix:
       fr: ["Définition. Pour une loi continue et un niveau p compris entre zéro et un, le quantile d'ordre p est le montant q p tel que F de q p égale p. Il est donc dépassé avec la probabilité un moins p. La valeur à risque au niveau p est ce quantile. Pour la loi exponentielle, il vaut moins thêta fois le logarithme de un moins p.",
@@ -262,13 +284,14 @@ pages:
            "Put simply, the ninety-nine percent quantile is the amount that ninety-nine percent of claims do not exceed. Only one claim in a hundred goes beyond. The median is the fifty percent quantile."]
 
   - type: calcul
+    ecriture: main
     titre: {fr: "EXEMPLE 2.1", en: "EXAMPLE 2.1"}
     sous_titre: {fr: "démonstration : le quantile de l'exponentielle", en: "proof: the quantile of the exponential"}
     cartouche: {fr: "Montant : loi exponentielle, thêta = 2 000 €, niveau p = 0,99", en: "Amount: exponential distribution, theta = €2,000, level p = 0.99"}
     lignes:
       - {tex: {fr: '1-e^{-q/\theta}=p\ \Leftrightarrow\ e^{-q/\theta}=1-p', en: '1-e^{-q/\theta}=p\ \Leftrightarrow\ e^{-q/\theta}=1-p'}, a: [0, 0.6]}
       - {tex: {fr: '-\dfrac{q}{\theta}=\ln(1-p)', en: '-\dfrac{q}{\theta}=\ln(1-p)'}, a: [1, 0.3]}
-      - {tex: {fr: 'q=-\theta\,\ln(1-p)', en: 'q=-\theta\,\ln(1-p)'}, a: [1, 0.8]}
+      - {tex: {fr: 'q=-\theta\times\ln(1-p)', en: 'q=-\theta\times\ln(1-p)'}, a: [1, 0.8]}
       - {largeur: 900, tex: {fr: 'q_{0{,}99}=-2\,000\times\ln(0{,}01)=-2\,000\times(-4{,}6052)', en: 'q_{0.99}=-2{,}000\times\ln(0.01)=-2{,}000\times(-4.6052)'}, a: [2, 0.3]}
     resultat: {tex: {fr: 'q_{0{,}99}=9\,210{,}34\ \text{€}', en: 'q_{0.99}=9{,}210.34'}, a: [3, 0.2]}
     verification:
@@ -316,6 +339,7 @@ pages:
            "It is the reverse. Ninety-nine percent of claims stay below the quantile. It is exceeded only with probability one percent. The level p is always read with the distribution function, and the excess with the survival function."]
 
   - type: exercice
+    ecriture: main
     sous_titre: {fr: "exercice 2.1 · intermédiaire", en: "exercise 2.1 · intermediate"}
     pause: 7
     enonce:
@@ -363,12 +387,33 @@ pages:
     formule: 'E[X]=\theta\qquad \mathrm{Var}(X)=\theta^{2}\qquad P(X>s+t\mid X>s)=P(X>t)'
     lecture: {fr: "Avoir déjà dépassé s ne change pas la chance d'aller t plus loin", en: "Having already exceeded s does not change the chance of going t further"}
     voix:
-      fr: ["Propriétés. Si X suit la loi exponentielle de paramètre thêta, son espérance vaut thêta, sa variance thêta au carré, et son écart-type thêta. Pour l'espérance, on fait comme pour une loi discrète, mais la somme des valeurs fois leurs probabilités devient une intégrale de x fois la densité. Son calcul, admis ici, donne thêta. Enfin, pour tous montants s et t positifs, la probabilité de dépasser s plus t, sachant que X dépasse s, égale la probabilité de dépasser t.",
+      fr: ["Propriétés. Si X suit la loi exponentielle de paramètre thêta, son espérance vaut thêta, sa variance thêta au carré, et son écart-type thêta. Pour l'espérance, on fait comme pour une loi discrète, mais la somme des valeurs fois leurs probabilités devient une intégrale de x fois la densité. On le démontre juste après. Enfin, pour tous montants s et t positifs, la probabilité de dépasser s plus t, sachant que X dépasse s, égale la probabilité de dépasser t.",
            "Dit simplement, la loi exponentielle n'a pas de mémoire. Un sinistre qui a déjà dépassé un seuil a exactement la même chance d'aller plus loin qu'un sinistre neuf. Pour des montants réels, c'est souvent trop optimiste, et c'est ce qui motive le chapitre quatre."]
-      en: ["Properties. If X follows the exponential distribution with parameter theta, its expected value is theta, its variance theta squared, and its standard deviation theta. For the expected value, we proceed as for a discrete distribution, but the sum of values times their probabilities becomes an integral of x times the density. Its computation, accepted here, gives theta. Finally, for all positive amounts s and t, the probability of exceeding s plus t, given that X exceeds s, equals the probability of exceeding t.",
+      en: ["Properties. If X follows the exponential distribution with parameter theta, its expected value is theta, its variance theta squared, and its standard deviation theta. For the expected value, we proceed as for a discrete distribution, but the sum of values times their probabilities becomes an integral of x times the density. We prove it right after. Finally, for all positive amounts s and t, the probability of exceeding s plus t, given that X exceeds s, equals the probability of exceeding t.",
            "Put simply, the exponential distribution has no memory. A claim that has already exceeded a threshold has exactly the same chance of going further as a brand new claim. For real amounts, this is often too optimistic, and that is what motivates chapter four."]
 
+  - type: demonstration
+    sous_titre: {fr: "espérance et variance de l'exponentielle", en: "mean and variance of the exponential"}
+    enonce: {fr: "Loi continue : E[X] = intégrale de x × f(x). Outils de terminale : intégration par parties ; x × e^(−x/thêta) et x² × e^(−x/thêta) tendent vers 0 en l'infini.", en: "Continuous distribution: E[X] = integral of x × f(x). High-school tools: integration by parts; x × e^(−x/theta) and x² × e^(−x/theta) tend to 0 at infinity."}
+    lignes:
+      - {tex: 'E[X]=\int_{0}^{+\infty}x\times\frac{1}{\theta}e^{-x/\theta}\,dx'}
+      - {tex: 'E[X]=\left[-x\times e^{-x/\theta}\right]_{0}^{+\infty}+\int_{0}^{+\infty}e^{-x/\theta}\,dx=0+\theta=\theta'}
+      - {tex: 'E[X^{2}]=\left[-x^{2}\times e^{-x/\theta}\right]_{0}^{+\infty}+\int_{0}^{+\infty}2x\times e^{-x/\theta}\,dx=2\theta\times E[X]=2\theta^{2}'}
+      - {tex: '\mathrm{Var}(X)=E[X^{2}]-(E[X])^{2}=2\theta^{2}-\theta^{2}=\theta^{2}', encadre: true}
+    voix:
+      fr: ["Démonstration au tableau. Pour une loi continue, l'espérance est l'intégrale de x fois la densité, comme une somme de valeurs pondérées. On utilise l'intégration par parties de terminale, et un fait de croissances comparées : quand x devient très grand, x ou x au carré, fois e puissance moins x sur thêta tend vers zéro.",
+           "On écrit l'espérance, l'intégrale de zéro à l'infini de x fois la densité.",
+           "Par parties, on dérive x, ce qui donne un, et on intègre la densité, dont une primitive est moins e puissance moins x sur thêta. Le crochet vaut zéro aux deux bornes. Il reste l'intégrale de e puissance moins x sur thêta, qui vaut thêta. L'espérance vaut donc thêta.",
+           "Même méthode pour l'espérance de X au carré. Le crochet est encore nul, et la dérivée de x au carré est deux x. L'intégrale qui reste vaut deux thêta fois l'espérance de X, soit deux thêta au carré.",
+           "Avec la formule de la vidéo neuf, la variance vaut deux thêta au carré moins thêta au carré, soit thêta au carré. L'écart-type vaut donc thêta."]
+      en: ["Proof on the blackboard. For a continuous distribution, the expected value is the integral of x times the density, like a sum of weighted values. We use high-school integration by parts, and a growth comparison fact: as x becomes very large, x or x squared, times e to the minus x over theta tends to zero.",
+           "We write the expected value, the integral from zero to infinity of x times the density.",
+           "By parts, we differentiate x, which gives one, and we integrate the density, whose antiderivative is minus e to the minus x over theta. The bracket is zero at both ends. What remains is the integral of e to the minus x over theta, which is theta. So the expected value is theta.",
+           "Same method for the expected value of X squared. The bracket is again zero, and the derivative of x squared is two x. The remaining integral is two theta times the expected value of X, which is two theta squared.",
+           "With the formula from video nine, the variance is two theta squared minus theta squared, which is theta squared. So the standard deviation is theta."]
+
   - type: calcul
+    ecriture: main
     titre: {fr: "EXEMPLE 3.1", en: "EXAMPLE 3.1"}
     sous_titre: {fr: "démonstration de l'absence de mémoire", en: "proof of memorylessness"}
     cartouche: {fr: "Thêta = 2 000 € · sachant X > 5 000 €, X > 7 000 € ?", en: "Theta = €2,000 · given X > €5,000, X > €7,000?"}
@@ -393,6 +438,7 @@ pages:
            "The first five thousand euros are forgotten. Only the extra two thousand euros count. The same computation, with letters, proves the property for all s and t."]
 
   - type: exercice
+    ecriture: main
     sous_titre: {fr: "exercice 3.1 · application", en: "exercise 3.1 · direct application"}
     pause: 6
     enonce:
@@ -437,15 +483,36 @@ pages:
     hypotheses:
       fr: "Un montant positif X suit la loi de Pareto (type II, dite de Lomax) de paramètres thêta > 0 et alpha > 0 si sa survie S\nest celle ci-dessous, pour x positif ou nul. Sa moyenne existe si alpha > 1, sa variance si alpha > 2."
       en: "A positive amount X follows the Pareto distribution (type II, called Lomax) with parameters theta > 0 and alpha > 0 if its\nsurvival S is the one below, for x zero or positive. Its mean exists if alpha > 1, its variance if alpha > 2."
-    formule: 'S(x)=\left(\dfrac{\theta}{\theta+x}\right)^{\alpha}\qquad E[X]=\dfrac{\theta}{\alpha-1}\qquad \mathrm{Var}(X)=\dfrac{\alpha\,\theta^{2}}{(\alpha-1)^{2}(\alpha-2)}'
+    formule: 'S(x)=\left(\dfrac{\theta}{\theta+x}\right)^{\alpha}\qquad E[X]=\dfrac{\theta}{\alpha-1}\qquad \mathrm{Var}(X)=\dfrac{\alpha\times\theta^{2}}{(\alpha-1)^{2}\times(\alpha-2)}'
     lecture: {fr: "Quantile : q p = thêta ((1 - p) puissance -1/alpha - 1)", en: "Quantile: q p = theta ((1 - p) to the power -1/alpha - 1)"}
     voix:
-      fr: ["Définition. Un montant positif X suit la loi de Pareto de type deux, aussi appelée loi de Lomax, de paramètres thêta et alpha strictement positifs, si sa survie vaut thêta sur thêta plus x, le tout puissance alpha. Sa moyenne existe si alpha dépasse un, et vaut thêta sur alpha moins un. Sa variance existe si alpha dépasse deux, et vaut alpha thêta au carré, sur alpha moins un au carré, fois alpha moins deux.",
+      fr: ["Définition. Un montant positif X suit la loi de Pareto de type deux, aussi appelée loi de Lomax, de paramètres thêta et alpha strictement positifs, si sa survie vaut thêta sur thêta plus x, le tout puissance alpha. Sa moyenne existe si alpha dépasse un, et vaut thêta sur alpha moins un. Sa variance existe si alpha dépasse deux, et vaut alpha thêta au carré, sur alpha moins un au carré, fois alpha moins deux. On démontre la moyenne juste après.",
            "Dit simplement, la survie de Pareto décroît comme une puissance de x, beaucoup plus lentement qu'une exponentielle. Plus alpha est petit, plus la queue est lourde, c'est-à-dire plus les très gros sinistres restent probables. Si alpha est trop petit, la moyenne elle-même n'existe plus."]
-      en: ["Definition. A positive amount X follows the Pareto distribution of type two, also called the Lomax distribution, with parameters theta and alpha strictly positive, if its survival equals theta over theta plus x, all to the power alpha. Its mean exists if alpha exceeds one, and equals theta over alpha minus one. Its variance exists if alpha exceeds two, and equals alpha theta squared, over alpha minus one squared, times alpha minus two.",
+      en: ["Definition. A positive amount X follows the Pareto distribution of type two, also called the Lomax distribution, with parameters theta and alpha strictly positive, if its survival equals theta over theta plus x, all to the power alpha. Its mean exists if alpha exceeds one, and equals theta over alpha minus one. Its variance exists if alpha exceeds two, and equals alpha theta squared, over alpha minus one squared, times alpha minus two. We prove the mean right after.",
            "Put simply, the Pareto survival decreases like a power of x, much more slowly than an exponential. The smaller alpha is, the heavier the tail, that is, the more likely very large claims remain. If alpha is too small, the mean itself no longer exists."]
 
+  - type: demonstration
+    sous_titre: {fr: "la moyenne de Pareto", en: "the Pareto mean"}
+    enonce: {fr: "S = 1 − F, donc la densité f est l'opposé de la dérivée de S. On intègre par parties, comme pour l'exponentielle (alpha > 1).", en: "S = 1 − F, so the density f is minus the derivative of S. We integrate by parts, as for the exponential (alpha > 1)."}
+    lignes:
+      - {tex: 'E[X]=\int_{0}^{+\infty}x\times f(x)\,dx=\left[-x\times S(x)\right]_{0}^{+\infty}+\int_{0}^{+\infty}S(x)\,dx'}
+      - {tex: 'E[X]=\int_{0}^{+\infty}\theta^{\alpha}\times(\theta+x)^{-\alpha}\,dx=\theta^{\alpha}\times\left[\frac{(\theta+x)^{1-\alpha}}{1-\alpha}\right]_{0}^{+\infty}'}
+      - {tex: 'E[X]=\theta^{\alpha}\times\frac{\theta^{1-\alpha}}{\alpha-1}=\frac{\theta}{\alpha-1}', encadre: true}
+      - {texte: {fr: "Variance : même méthode, plus longue (admise).", en: "Variance: same method, longer (accepted)."}}
+    voix:
+      fr: ["Démonstration au tableau. Comme la survie S vaut un moins F, la densité f est l'opposé de la dérivée de S. On calcule la moyenne de Pareto par parties, comme pour l'exponentielle.",
+           "On dérive x et on intègre f, dont une primitive est moins S. Quand alpha dépasse un, x fois S de x tend vers zéro à l'infini, et le crochet est nul. La moyenne d'un montant positif est donc l'aire sous sa courbe de survie. C'est un outil très utilisé en actuariat.",
+           "Pour Pareto, la survie vaut thêta puissance alpha, fois thêta plus x puissance moins alpha. Une primitive de thêta plus x puissance moins alpha est thêta plus x puissance un moins alpha, divisé par un moins alpha.",
+           "Comme un moins alpha est négatif, ce terme tend vers zéro à l'infini. Il reste la valeur en zéro, et la moyenne vaut thêta sur alpha moins un.",
+           "La variance s'obtient de la même façon, avec l'intégrale de deux x fois la survie. Le calcul est plus long, on admet ici la formule de la définition."]
+      en: ["Proof on the blackboard. Since the survival function S is one minus F, the density f is minus the derivative of S. We compute the Pareto mean by parts, as for the exponential.",
+           "We differentiate x and integrate f, whose antiderivative is minus S. When alpha exceeds one, x times S of x tends to zero at infinity, and the bracket is zero. So the mean of a positive amount is the area under its survival curve. This tool is widely used in actuarial work.",
+           "For Pareto, the survival function is theta to the alpha, times theta plus x to the minus alpha. An antiderivative of theta plus x to the minus alpha is theta plus x to the one minus alpha, divided by one minus alpha.",
+           "Since one minus alpha is negative, this term tends to zero at infinity. What remains is the value at zero, and the mean is theta over alpha minus one.",
+           "The variance is obtained the same way, with the integral of two x times the survival function. The computation is longer, so we accept the formula of the definition here."]
+
   - type: calcul
+    ecriture: main
     titre: {fr: "EXEMPLE 4.1", en: "EXAMPLE 4.1"}
     sous_titre: {fr: "Pareto : thêta = 4 000 €, alpha = 3", en: "Pareto: theta = €4,000, alpha = 3"}
     cartouche: {fr: "Dépassement de 5 000 €, moyenne, variance et écart-type", en: "Exceeding €5,000, mean, variance and standard deviation"}
@@ -501,6 +568,7 @@ pages:
            "Let us compare their ninety-nine percent quantiles. For the exponential, nine thousand two hundred and ten euros. For the Pareto, four thousand times zero point zero one to the power minus one third, minus one, so four thousand times three point six four one six. That makes fourteen thousand five hundred and sixty-six euros, more than fifty percent higher. So we always compare the median, the high quantiles and the threshold exceedances."]
 
   - type: exercice
+    ecriture: main
     sous_titre: {fr: "exercice 4.1 · type examen", en: "exercise 4.1 · exam style"}
     pause: 10
     enonce:
