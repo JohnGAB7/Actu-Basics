@@ -374,6 +374,36 @@ def test_proba_04_s01_fiche_chiffres():
     assert 16 * 15 * 14 == 3360 and 20 * 19 * 18 == 6840 and round(3360 / 6840, 3) == 0.491 and isclose(0.8 ** 3, 0.512)
 
 
+def test_proba_05_s01_positionnement():
+    with lab("probabilites"):
+        q = c.charger_seance("proba-05/s01")["etapes"][0]["questions"]
+    assert q[0]["options"][q[0]["reponse"]] == f"{0.4 * 0.5 + 0.6 * 0.2:.2f}".replace(".", ",")
+    assert q[1]["options"][q[1]["reponse"]] == f"environ {0.05 / 0.105:.3f}".replace(".", ",")
+    assert Fraction(50, 105) == Fraction(10, 21) and q[2]["reponse"] == 0
+
+
+def test_proba_05_s01_fiche_chiffres():
+    """Les chiffres de la fiche P05, recalculés."""
+    def bayes(priors, vraisemblances):
+        chemins = [p * v for p, v in zip(priors, vraisemblances)]
+        return sum(chemins), [x / sum(chemins) for x in chemins]
+    p_s, post = bayes([0.5, 0.3, 0.2], [0.05, 0.10, 0.25])
+    assert isclose(p_s, 0.105) and [round(x, 3) for x in post] == [0.238, 0.286, 0.476]
+    p_plus, (malade, _) = bayes([0.01, 0.99], [0.9, 0.05])
+    assert isclose(p_plus, 0.0585) and round(malade, 3) == 0.154 and isclose(malade, 90 / 585)
+    assert round(malade, 4) == 0.1538 and round(bayes([malade, 1 - malade], [0.9, 0.05])[1][0], 3) == 0.766
+    assert round(0.01 * 0.81 / (0.01 * 0.81 + 0.99 * 0.0025), 3) == 0.766
+    assert isclose(bayes([0.4, 0.6], [0.5, 0.2])[0], 0.32) and isclose(bayes([0.4, 0.6], [0.5, 0.2])[1][0], 0.625)
+    p_r, (u1, _) = bayes([0.5, 0.5], [3 / 5, 1 / 4])
+    assert isclose(p_r, 0.425) and isclose(u1, 12 / 17)
+    assert 200 * 0.95 == 190 and isclose(9800 * 0.04, 392) and round(190 / 582, 3) == 0.326
+    assert round(bayes([190 / 582, 392 / 582], [0.95, 0.04])[1][0], 2) == 0.92
+    p_s1, (_, mauvais) = bayes([0.7, 0.3], [0.1, 0.3])
+    assert isclose(p_s1, 0.16) and isclose(mauvais, 0.5625) and isclose((1 - mauvais) * 0.1 + mauvais * 0.3, 0.2125)
+    p_acc, post4 = bayes([0.1, 0.3, 0.4, 0.2], [0.08, 0.04, 0.02, 0.05])
+    assert isclose(p_acc, 0.038) and [round(x, 3) for x in post4] == [0.211, 0.316, 0.211, 0.263]
+
+
 # --- Chiffres recalculés ---------------------------------------------------------------------------------------
 
 def test_stat_01_s01_calcul():
