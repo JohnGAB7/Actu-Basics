@@ -473,7 +473,32 @@ def loi_jointe(d: dict) -> int:
         raise PageInvalide("vecto loi_jointe : probabilités positives de somme 1")
     return 4 if d.get("somme") else 3
 
+
+def somme_iid(d: dict) -> int:
+    """Théorème central limite : loi exacte de la somme S_n de n copies indépendantes d'une variable discrète
+    (« loi » : « de » pour un dé équilibré, ou {valeurs: entiers, probas: somme 1}), pour chaque n de la liste
+    « n » (2 à 4 valeurs croissantes, au plus 60), puis la courbe de la loi normale N(n mu ; n sigma²) posée sur
+    le dernier diagramme. Étapes : une par valeur de n ; courbe normale."""
+    _exiger(d, "loi", "n")
+    loi = d["loi"]
+    if loi != "de":
+        if not isinstance(loi, dict) or "valeurs" not in loi or "probas" not in loi:
+            raise PageInvalide("vecto somme_iid : « loi » vaut « de » ou {valeurs, probas}")
+        v, q = loi["valeurs"], loi["probas"]
+        if (not isinstance(v, list) or not isinstance(q, list) or len(v) != len(q) or not 2 <= len(v) <= 8
+                or any(not isinstance(x, int) or isinstance(x, bool) for x in v) or len(set(v)) != len(v)
+                or any(not isinstance(x, (int, float)) or x < 0 for x in q) or abs(sum(q) - 1) > 1e-9):
+            raise PageInvalide("vecto somme_iid : 2 à 8 valeurs entières distinctes, probabilités de somme 1")
+        if max(v) - min(v) > 20:
+            raise PageInvalide("vecto somme_iid : valeurs dans un intervalle de longueur au plus 20")
+    n = d["n"]
+    if (not isinstance(n, list) or not 2 <= len(n) <= 4 or any(not isinstance(k, int) or not 1 <= k <= 60 for k in n)
+            or sorted(set(n)) != n):
+        raise PageInvalide("vecto somme_iid : « n » = 2 à 4 entiers croissants de 1 à 60")
+    return len(n) + 1
+
 ANIMATIONS = {f.__name__: f for f in (axe_tronque, double_echelle, surface, puissances_10, somme, ecarts_moyenne,
                                       fraction_grille, histogramme, evenements, deux_des, frequence,
                                       arbre_choix, cases_choix, venn, anniversaires, tableau_croise, arbre_proba, loi_discrete,
-                                      binomiale_arbre, loi_comptage, densite_aire, loi_jointe)}
+                                      binomiale_arbre, loi_comptage, densite_aire, loi_jointe,
+                                      somme_iid)}

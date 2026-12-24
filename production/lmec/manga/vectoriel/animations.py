@@ -1983,8 +1983,113 @@ def loi_jointe(o, d):
     return [e_tableau, e_marges, e_cov] + ([e_somme] if d.get("somme") else [])
 
 
+# ---------------------------------------------------------------- théorème central limite : loi de la somme de n copies
+def somme_iid(o, d):
+    mn, lg = o.mn, o.lg
+    x0, y0, x1, y1 = o.zone
+    if d["loi"] == "de":
+        vals, probs = list(range(1, 7)), [1 / 6] * 6
+    else:
+        vals, probs = list(d["loi"]["valeurs"]), [float(q) for q in d["loi"]["probas"]]
+    mu = sum(v * q for v, q in zip(vals, probs))
+    var = sum(v * v * q for v, q in zip(vals, probs)) - mu * mu
+    base = dict(zip(vals, probs))
+    h = 0
+    for v in vals:
+        h = math.gcd(h, abs(v - vals[0]))
+    h = h or 1
+
+    def loi_somme(n):
+        dist = {0: 1.0}
+        for _ in range(n):
+            nouv = {}
+            for s_, a in dist.items():
+                for v, q in base.items():
+                    nouv[s_ + v] = nouv.get(s_ + v, 0) + a * q
+            dist = nouv
+        return dict(sorted((k, v) for k, v in dist.items() if v > 1e-12))
+
+    gx0, gx1 = x0 + 130, x1 - 70
+    gy0, gy1 = y0 + 150, y1 - 210
+    etats = []
+    for n in d["n"]:
+        dist = loi_somme(n)
+        ks = list(dist)
+        lo, hi = ks[0], ks[-1]
+        if len(ks) > 40:                            # on centre sur la masse utile
+            m, s_ = n * mu, math.sqrt(n * var)
+            lo, hi = max(lo, math.floor(m - 4 * s_)), min(hi, math.ceil(m + 4 * s_))
+        larg_u = (gx1 - gx0) / (hi - lo + h)
+
+        def X(x, lo=lo):
+            return gx0 + (x - lo + h / 2) * larg_u
+        pmax = max(dist.values())
+        haut = pas_joli(pmax, 4) * math.ceil(pmax * 1.1 / pas_joli(pmax, 4))
+
+        def Y(v, haut=haut):
+            return gy1 - v / haut * (gy1 - gy0)
+        axes = mn.VGroup(mn.Line(o.px(gx0, gy1), o.px(gx1 + 20, gy1), color=ENCRE, stroke_width=TRAIT),
+                         mn.Line(o.px(gx0, gy1), o.px(gx0, gy0 - 30), color=ENCRE, stroke_width=TRAIT))
+        barres = mn.VGroup()
+        w = max(larg_u * h * 0.82, 2)
+        for k, v in dist.items():
+            if lo <= k <= hi:
+                barres.add(mn.Rectangle(width=o.lg_px(w), height=max(o.lg_px(gy1 - Y(v)), 0.001), color=ENCRE,
+                                        stroke_width=2 if w > 8 else 0, fill_color=BLEU, fill_opacity=0.85)
+                           .move_to(o.px(X(k), (gy1 + Y(v)) / 2)))
+        pas_x = max(h, pas_joli(hi - lo, 6))
+        pas_x = h * max(1, round(pas_x / h))
+        grads = mn.VGroup()
+        t = math.ceil(lo / pas_x) * pas_x
+        while t <= hi:
+            grads.add(o.formule(_nb(t, lg, "card") if t > 1 else str(t), taille=34).move_to(o.px(X(t), gy1 + 38)))
+            t += pas_x
+        pas_y = pas_joli(haut, 4)
+        dec = max(0, -math.floor(math.log10(pas_y))) + (1 if round(pas_y / 10 ** math.floor(math.log10(pas_y)), 6) == 2.5 else 0)
+        t = pas_y
+        while t <= haut + 1e-12:
+            grads.add(o.formule(_nb(round(t, dec), lg, "x"), taille=32).move_to(o.px(gx0 - 66, Y(t))))
+            t += pas_y
+        tex_n = (r"X" if n == 1 else rf"S_{{{n}}}=X_1+\cdots+X_{{{n}}}" if n > 2 else r"S_2=X_1+X_2")
+        titre = o.formule(tex_n, taille=50).move_to(o.px((x0 + x1) / 2, y0 + 34))
+        cadre_n = o.carte(o.formule(rf"n={n}", taille=40), fond=OR, marge=10).move_to(o.px(x1 - 120, y0 + 34))
+        etats.append((mn.VGroup(axes, barres, grads, titre, cadre_n), n, lo, hi, X, Y))
+    # courbe normale sur le dernier état
+    grp, n, lo, hi, X, Y = etats[-1]
+    m, s_ = n * mu, math.sqrt(n * var)
+    f = lambda x: h * math.exp(-(x - m) ** 2 / (2 * s_ * s_)) / (s_ * math.sqrt(2 * math.pi))
+    pts = [o.px(X(lo - h / 2 + (hi - lo + h) * i / 200), Y(f(lo - h / 2 + (hi - lo + h) * i / 200))) for i in range(201)]
+    courbe = mn.VMobject(color=ALERTE, stroke_width=TRAIT + 1).set_points_smoothly(pts).set_z_index(5)
+    mus, vs = _nb(round(m, 3), lg, "x"), _nb(round(n * var, 3), lg, "x")
+    sep = r"\,;\," if lg == "fr" else ","
+    tex = rf"S_{{{n}}}\approx\mathcal{{N}}(n\mu{sep}n\sigma^2)=\mathcal{{N}}({mus}{sep}{vs})"
+    carte = o.carte(o.formule(tex, taille=42), fond=BLANC, marge=14, bord=4).move_to(o.px((x0 + x1) / 2, y1 - 80))
+    o.dans_zone(carte)
+
+    def montrer(g):
+        lag = min(0.05, 1.5 / max(len(g[1]), 1))
+        return [[mn.FadeIn(g[2]), mn.FadeIn(g[3]), mn.FadeIn(g[4], scale=1.2)],
+                [mn.LaggedStart(*[mn.GrowFromEdge(b, mn.DOWN) for b in g[1]], lag_ratio=lag)]]
+
+    def premier():
+        g = etats[0][0]
+        return o.Suite([[mn.FadeIn(g[0])]] + montrer(g))
+
+    def suivant(i):
+        def e():
+            a, g = etats[i - 1][0], etats[i][0]
+            return o.Suite([[mn.FadeOut(a[1]), mn.FadeOut(a[2]), mn.FadeOut(a[3]), mn.FadeOut(a[4])],
+                            [mn.FadeOut(a[0]), mn.FadeIn(g[0])]] + montrer(g))
+        return e
+
+    def normale():
+        return o.Suite([[mn.Create(courbe)], [mn.FadeIn(carte, shift=mn.UP * 0.2)]])
+
+    return [premier] + [suivant(i) for i in range(1, len(etats))] + [normale]
+
+
 ANIMATIONS = {f.__name__: f for f in (axe_tronque, double_echelle, surface, puissances_10, somme, ecarts_moyenne,
                                       fraction_grille, histogramme, evenements, deux_des, frequence,
                                       arbre_choix, cases_choix, venn, anniversaires,
                                       tableau_croise, arbre_proba, loi_discrete, binomiale_arbre, loi_comptage, densite_aire,
-                                      loi_jointe)}
+                                      loi_jointe, somme_iid)}

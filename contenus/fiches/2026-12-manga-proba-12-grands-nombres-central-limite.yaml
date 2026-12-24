@@ -1,0 +1,473 @@
+# Parcours probabilités, vidéo 12 (DEC-082, DEC-084) : « Loi des grands nombres et théorème central limite ».
+# Écrite le 24/12/2026 par le fil « Produire la suite du Parcours probabilités », réservée sur l'issue #88. Validée
+# d'office une fois bien produite (DEC-101).
+# Compétences : S5.12 (moyenne empirique, espérance et variance de la moyenne, inégalité de Bienaymé-Tchebychev,
+# loi des grands nombres) et S5.13 (théorème central limite pour la somme et la moyenne, approximation normale de
+# la loi binomiale, correction de continuité, applications à l'assurance).
+# Prérequis : vidéo 11 (somme de variables indépendantes, V = n sigma²) ; vidéo 10 (loi normale, table de Phi,
+# quantile 1,645) ; vidéo 7 (variance, loi binomiale).
+# Format étudiant : 2 chapitres, définitions formelles puis explication simple, démonstrations, exemples résolus,
+# erreurs fréquentes, exercices gradués jusqu'au type examen P, synthèse = accroche (DEC-067), résumé, question au
+# public, appel à l'action au tutoiement, salutations et « À suivre » (DEC-057).
+# Montants fictifs. Actu-Basics Assurance / Insurance : entreprise fictive, annoncée comme telle.
+# Images : toutes déjà dans la banque (DEC-055) : plan animé bureau-matin ; décors salle-de-classe,
+# bureau-assurance, bibliotheque ; objets dossiers-sinistres, calculatrice, pieces, de. Sons : bureau,
+# salle-de-classe, piece, des.
+# Animations vectorielles : frequence (existante) et somme_iid (nouvelle).
+id: 2026-12-manga-proba-12-grands-nombres-central-limite
+type_fiche: manga
+langues: [fr, en]
+competence:
+  fr: "Calculer l'espérance et la variance d'une moyenne, majorer un écart avec l'inégalité de Bienaymé-Tchebychev, énoncer la loi des grands nombres et utiliser le théorème central limite (somme, moyenne, loi binomiale, correction de continuité)"
+  en: "Compute the mean and variance of a sample mean, bound a deviation with Chebyshev's inequality, state the law of large numbers and use the central limit theorem (sum, mean, binomial distribution, continuity correction)"
+validation:
+  statut: brouillon
+
+editions:
+  fr:
+    titre: "Loi des grands nombres et théorème central limite | Parcours probabilités 12"
+    miniature: "100 CONTRATS = 1 CLOCHE"
+    description: >-
+      Douzième épisode du Parcours probabilités, du niveau bac jusqu'aux examens d'actuariat. Actu-Basics Assurance
+      réunit 100 contrats indépendants : quelle est la probabilité que le coût total dépasse 55 000 euros, et quelle
+      prime fixer pour ne perdre qu'une fois sur vingt ? Tu découvres la moyenne empirique, l'inégalité de
+      Bienaymé-Tchebychev et la loi des grands nombres, qui explique pourquoi l'assurance fonctionne. Puis le
+      théorème central limite : la somme de nombreuses variables suit presque une loi normale, quelle que soit leur
+      loi. Approximation de la loi binomiale et correction de continuité comprises. Actu-Basics Assurance est une
+      entreprise fictive. Définitions formelles, animations, démonstrations, erreurs fréquentes et exercices corrigés
+      jusqu'au type examen P. J'ai construit ce cours pour qu'un élève de terminale puisse aller, marche après
+      marche, jusqu'à l'examen P des actuaires.
+    hashtags: ["#probabilites", "#theoremecentrallimite", "#loidesgrandsnombres", "#bac", "#actuariat"]
+  en:
+    titre: "Law of large numbers and central limit theorem | Probability path 12"
+    miniature: "100 POLICIES = 1 BELL"
+    description: >-
+      Twelfth episode of the Probability path, from high school to actuarial exams. Actu-Basics Insurance pools 100
+      independent policies: what is the probability that the total cost exceeds 55,000, and which premium should be
+      charged to lose only one time in twenty? You discover the sample mean, Chebyshev's inequality and the law of
+      large numbers, which explains why insurance works. Then the central limit theorem: the sum of many variables
+      is almost normal, whatever their distribution. Normal approximation of the binomial and continuity correction
+      included. Actu-Basics Insurance is a fictional company. Formal definitions, animations, proofs, common mistakes
+      and solved exercises up to Exam P level. I built this course so that a high school student can climb, step by
+      step, all the way to the actuarial Exam P.
+    hashtags: ["#probability", "#centrallimittheorem", "#lawoflargenumbers", "#SOAExamP", "#actuarial"]
+
+pages:
+  # ------------------------------------------------------------------ ouverture
+  - type: scene
+    decor_video: bureau-matin
+    ambiance: bureau
+    bruitages: [{nom: jingle, a: [-1, 0.0], volume: 2.5}]
+    pause_debut: 3.0
+    opacite_decor: 0.65
+    profondeur: 30
+    objets: [{nom: dossiers-sinistres, x: 900, y: 640, hauteur: 220, anim: trace, a: [1, 0.2]}, {nom: calculatrice, x: 1130, y: 680, hauteur: 150, anim: trace, a: [1, 0.5]}]
+    persos: [{nom: andrea-presente, x: 330, hauteur: 560}, {nom: john-reflechi, x: 1600, hauteur: 560, a: [1, 0.0]}]
+    bulles:
+      - {texte: {fr: "Quelle prime pour 100 contrats ?", en: "What premium for 100 policies?"}, x: 1280, y: 230, largeur: 440, a: [2, 0.2], queue: [0.8, 1.2]}
+    cartouche: {texte: {fr: "100 contrats indépendants, coût moyen 500 €, écart-type 300 €. P(total supérieur à 55 000 €) ? Prime pour ne perdre qu'1 fois sur 20 ?", en: "100 independent policies, mean cost 500, standard deviation 300. P(total over 55,000)? Premium to lose only 1 time in 20?"}, a: [3, 0.3]}
+    voix:
+      fr: ["Bonjour et bienvenue dans le Parcours probabilités d'Actu-Basics ! Voici la douzième vidéo du parcours, sur la loi des grands nombres et le théorème central limite, deux des plus beaux résultats des probabilités.",
+           "Chez Actu-Basics Assurance, une entreprise fictive, Andrea gère un portefeuille de cent contrats indépendants. Le coût de chaque contrat est imprévisible, avec une moyenne de cinq cents euros et un écart-type de trois cents euros.",
+           "John se demande quelle prime totale encaisser. Trop basse, l'assureur perd de l'argent. Trop haute, les clients partent.",
+           "À la fin de cette vidéo, tu sauras résoudre cette question d'examen. Quelle est la probabilité que le coût total des cent contrats dépasse cinquante-cinq mille euros ? Et quelle prime totale faut-il encaisser pour que l'assureur ne perde qu'une fois sur vingt ?"]
+      en: ["Hello and welcome to the Actu-Basics Probability path! This is the twelfth video of the path, about the law of large numbers and the central limit theorem, two of the most beautiful results in probability.",
+           "At Actu-Basics Insurance, a fictional company, Andrea manages a portfolio of one hundred independent policies. The cost of each policy is unpredictable, with a mean of five hundred and a standard deviation of three hundred.",
+           "John wonders what total premium to collect. Too low, the insurer loses money. Too high, the clients leave.",
+           "By the end of this video, you will solve this exam question. What is the probability that the total cost of the one hundred policies exceeds fifty-five thousand? And what total premium must be collected so that the insurer loses only one time in twenty?"]
+
+  - type: scene
+    decor: bibliotheque
+    opacite_decor: 0.35
+    persos: [{nom: cubo-face, x: 960, hauteur: 520}]
+    bulles: [{texte: {fr: "Prérequis : vidéos 10 et 11 !", en: "Prerequisite: videos 10 and 11!"}, x: 960, y: 230, largeur: 640, a: [0, 0.2]}]
+    voix:
+      fr: ["Pour suivre cet épisode, tu as besoin de la vidéo onze, la variance d'une somme de variables indépendantes, et de la vidéo dix, la loi normale et sa table. La vidéo sept, sur la variance et la loi binomiale, servira aussi. Nous les rappellerons à chaque calcul."]
+      en: ["To follow this episode, you need video eleven, the variance of a sum of independent variables, and video ten, the normal distribution and its table. Video seven, on the variance and the binomial distribution, will also help. We will recall them at each calculation."]
+
+  - type: scene
+    titre: {fr: "AU PROGRAMME", en: "WHAT YOU WILL LEARN"}
+    x_liste: 880
+    liste:
+      - {texte: {fr: "La loi des grands nombres", en: "The law of large numbers"}, a: [1, 0.0]}
+      - {texte: {fr: "Le théorème central limite", en: "The central limit theorem"}, a: [2, 0.0]}
+    persos: [{nom: cubo-tableau, x: 370, hauteur: 340}]
+    voix:
+      fr: ["Voici les deux chapitres de cet épisode.",
+           "Un, la loi des grands nombres, qui dit que la moyenne de nombreuses observations se rapproche de l'espérance.",
+           "Deux, le théorème central limite, qui donne la loi approchée d'une somme ou d'une moyenne, une loi normale."]
+      en: ["Here are the two chapters of this episode.",
+           "One, the law of large numbers, which says that the mean of many observations gets close to the expected value.",
+           "Two, the central limit theorem, which gives the approximate distribution of a sum or a mean, a normal distribution."]
+
+  # ------------------------------------------------------------------ chapitre 1 · loi des grands nombres
+  - type: scene
+    titre: {fr: "CHAPITRE 1", en: "CHAPTER 1"}
+    sous_titre: {fr: "la loi des grands nombres", en: "the law of large numbers"}
+    decor: salle-de-classe
+    decor_trace: true
+    ambiance: salle-de-classe
+    bruitages: [{nom: piece, a: [1, 0.2], volume: 1.5}]
+    profondeur: 24
+    objets: [{nom: pieces, x: 1000, y: 650, hauteur: 180, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: john-prof-presente, x: 330, hauteur: 560}, {nom: lina-reflechie, x: 1600, hauteur: 540, a: [1, 0.0]}]
+    bulles: [{texte: {fr: "Pile une fois sur deux… à la longue ?", en: "Heads half the time… in the long run?"}, x: 1280, y: 240, largeur: 460, a: [1, 0.2]}]
+    voix:
+      fr: ["Chapitre un. À la fin de ce chapitre, tu sauras calculer l'espérance et la variance d'une moyenne, et utiliser la loi des grands nombres. En classe, John lance une pièce. Sur dix lancers, Lina obtient sept piles. La pièce est-elle truquée ?",
+           "Pas forcément. Sur peu de lancers, la fréquence saute beaucoup. Mais sur des milliers de lancers, elle se stabilise près d'un demi. Nous l'avons observé dans la vidéo un. Aujourd'hui, nous allons le démontrer."]
+      en: ["Chapter one. By the end of this chapter, you will be able to compute the mean and the variance of a sample mean, and use the law of large numbers. In class, John tosses a coin. Out of ten tosses, Lina gets seven heads. Is the coin rigged?",
+           "Not necessarily. Over few tosses, the frequency jumps a lot. But over thousands of tosses, it settles near one half. We observed it in video one. Today, we are going to prove it."]
+
+  - type: definition
+    style: tableau
+    perso_parle: false
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "moyenne empirique", en: "sample mean"}
+    hypotheses:
+      fr: "Soient X1, …, Xn des variables indépendantes de même loi, d'espérance mu et de variance sigma².\nLeur moyenne empirique est la moyenne des n observations. Elle est elle-même une variable aléatoire :"
+      en: "Let X1, …, Xn be independent variables with the same distribution, mean mu and variance sigma².\nTheir sample mean is the average of the n observations. It is itself a random variable:"
+    formule: '\overline{X}_n=\dfrac{X_1+\cdots+X_n}{n}\qquad E(\overline{X}_n)=\mu\qquad V(\overline{X}_n)=\dfrac{\sigma^2}{n}'
+    lecture: {fr: "Même centre, mais dispersion divisée par n", en: "Same centre, but spread divided by n"}
+    voix:
+      fr: ["Définition. Soient X un à X n des variables aléatoires indépendantes, de même loi, d'espérance mu et de variance sigma au carré. Leur moyenne empirique, X barre n, est leur somme divisée par n. Elle varie d'un échantillon à l'autre, c'est donc une variable aléatoire.",
+           "Son espérance vaut mu, et sa variance sigma au carré sur n. En clair, la moyenne vise toujours le bon centre, et sa dispersion diminue quand n grandit. Démontrons-le."]
+      en: ["Definition. Let X one to X n be independent random variables, with the same distribution, mean mu and variance sigma squared. Their sample mean, X bar n, is their sum divided by n. It varies from one sample to another, so it is a random variable.",
+           "Its mean is mu, and its variance sigma squared over n. Put simply, the sample mean always aims at the right centre, and its spread shrinks as n grows. Let us prove it."]
+
+  - type: calcul
+    titre: {fr: "DÉMONSTRATION", en: "PROOF"}
+    sous_titre: {fr: "espérance et variance de la moyenne", en: "mean and variance of the sample mean"}
+    taille: 50
+    lignes:
+      - {tex: 'E(\overline{X}_n)=\dfrac{1}{n}(E(X_1)+\cdots+E(X_n))=\dfrac{1}{n}\times n\mu=\mu', a: [0, 0.5]}
+      - {tex: 'V(\overline{X}_n)=\dfrac{1}{n^2}\,V(X_1+\cdots+X_n)=\dfrac{1}{n^2}\times n\sigma^2', a: [1, 0.4]}
+    resultat: {tex: 'V(\overline{X}_n)=\dfrac{\sigma^2}{n}\qquad \sigma(\overline{X}_n)=\dfrac{\sigma}{\sqrt{n}}', a: [2, 0.2]}
+    voix:
+      fr: ["Démonstration. Par linéarité de l'espérance, l'espérance de la moyenne est un sur n fois la somme des n espérances, toutes égales à mu. On obtient un sur n fois n mu, soit mu.",
+           "Pour la variance, le coefficient un sur n sort au carré, comme dans la vidéo sept. Il reste un sur n au carré fois la variance de la somme. Comme les variables sont indépendantes, la variance de la somme vaut n sigma au carré, par la vidéo onze.",
+           "On simplifie, la variance de la moyenne vaut sigma au carré sur n, et son écart-type sigma sur racine de n. Avec cent observations, l'écart-type est divisé par dix."]
+      en: ["Proof. By linearity of the mean, the mean of the sample mean is one over n times the sum of the n means, all equal to mu. We get one over n times n mu, that is mu.",
+           "For the variance, the coefficient one over n comes out squared, as in video seven. What remains is one over n squared times the variance of the sum. Since the variables are independent, the variance of the sum is n sigma squared, by video eleven.",
+           "Simplifying, the variance of the sample mean is sigma squared over n, and its standard deviation sigma over root n. With one hundred observations, the standard deviation is divided by ten."]
+
+  - type: definition
+    style: tableau
+    perso_parle: false
+    titre: {fr: "THÉORÈME", en: "THEOREM"}
+    sous_titre: {fr: "inégalité de Bienaymé-Tchebychev", en: "Chebyshev's inequality"}
+    hypotheses:
+      fr: "Pour toute variable X d'espérance mu et de variance sigma², et tout réel a strictement positif,\nla probabilité de s'écarter de mu d'au moins a est au plus sigma² / a² :"
+      en: "For any variable X with mean mu and variance sigma², and any real number a greater than 0,\nthe probability of deviating from mu by at least a is at most sigma² / a²:"
+    formule: 'P(|X-\mu|\geq a)\leq\dfrac{\sigma^2}{a^2}'
+    lecture: {fr: "Une petite variance interdit les grands écarts", en: "A small variance rules out large deviations"}
+    voix:
+      fr: ["Théorème, l'inégalité de Bienaymé-Tchebychev. Pour toute variable X d'espérance mu et de variance sigma au carré, et pour tout réel a strictement positif, la probabilité que X s'écarte de mu d'au moins a est au plus sigma au carré sur a au carré.",
+           "Démontrons-la pour une variable discrète. La variance est la somme des x moins mu au carré, fois p. Gardons seulement les valeurs où l'écart vaut au moins a. Chaque terme gardé vaut au moins a au carré fois p. Donc sigma au carré est au moins a au carré fois la probabilité de ces valeurs. On divise par a au carré, et c'est fini."]
+      en: ["Theorem, Chebyshev's inequality. For any variable X with mean mu and variance sigma squared, and for any real number a greater than zero, the probability that X deviates from mu by at least a is at most sigma squared over a squared.",
+           "Let us prove it for a discrete variable. The variance is the sum of x minus mu squared, times p. Let us keep only the values where the deviation is at least a. Each term kept is at least a squared times p. So sigma squared is at least a squared times the probability of these values. We divide by a squared, and we are done."]
+
+  - type: definition
+    style: tableau
+    perso_parle: false
+    titre: {fr: "THÉORÈME", en: "THEOREM"}
+    sous_titre: {fr: "loi des grands nombres", en: "law of large numbers"}
+    hypotheses:
+      fr: "On applique l'inégalité de Bienaymé-Tchebychev à la moyenne empirique, de variance sigma² / n.\nPour tout écart a strictement positif, la majoration tend vers 0 quand n tend vers l'infini :"
+      en: "We apply Chebyshev's inequality to the sample mean, with variance sigma² / n.\nFor any deviation a greater than 0, the bound tends to 0 as n tends to infinity:"
+    formule: 'P(|\overline{X}_n-\mu|\geq a)\leq\dfrac{\sigma^2}{n\,a^2}\ \longrightarrow\ 0\quad (n\to+\infty)'
+    lecture: {fr: "La moyenne observée se rapproche de l'espérance", en: "The observed mean gets close to the expected value"}
+    voix:
+      fr: ["Théorème, la loi des grands nombres. Appliquons l'inégalité de Bienaymé-Tchebychev à la moyenne empirique, dont la variance vaut sigma au carré sur n. Pour tout écart a strictement positif, la probabilité que la moyenne s'écarte de mu d'au moins a est au plus sigma au carré sur n a au carré. Quand n tend vers l'infini, cette majoration tend vers zéro.",
+           "En clair, avec assez d'observations, la moyenne observée est presque sûrement aussi proche qu'on veut de l'espérance. C'est pour cela que l'assurance fonctionne. Sur un grand portefeuille, le coût moyen par contrat devient prévisible."]
+      en: ["Theorem, the law of large numbers. Let us apply Chebyshev's inequality to the sample mean, whose variance is sigma squared over n. For any deviation a greater than zero, the probability that the sample mean deviates from mu by at least a is at most sigma squared over n a squared. As n tends to infinity, this bound tends to zero.",
+           "Put simply, with enough observations, the observed mean is almost surely as close as we want to the expected value. This is why insurance works. Over a large portfolio, the average cost per policy becomes predictable."]
+
+  - type: vecto
+    titre: {fr: "EXEMPLE 1.1", en: "EXAMPLE 1.1"}
+    sous_titre: {fr: "2 000 lancers de pièce", en: "2,000 coin tosses"}
+    animation: frequence
+    donnees: {p: 0.5, n: 2000}
+    etapes: [[0, 0.2], [0, 0.6], [1, 0.2], [2, 0.1]]
+    perso: lina-joie
+    bulle: {fr: "Elle se stabilise !", en: "It settles down!"}
+    a_bulle: [2, 0.5]
+    voix:
+      fr: ["Exemple. Lançons une pièce équilibrée deux mille fois, et suivons la fréquence de pile. Cette fréquence est la moyenne empirique des variables qui valent un pour pile et zéro pour face, d'espérance un demi. Au début, elle saute dans tous les sens.",
+           "Puis elle se resserre autour d'un demi. Par Bienaymé-Tchebychev, avec une variance d'un quart, la probabilité qu'après deux mille lancers la fréquence s'écarte d'un demi d'au moins zéro virgule zéro cinq est au plus un quart sur deux mille fois zéro virgule zéro zéro vingt-cinq, soit zéro virgule zéro cinq.",
+           "À la longue, la fréquence se rapproche d'un demi. C'est la loi des grands nombres sous nos yeux."]
+      en: ["Example. Let us toss a fair coin two thousand times, and follow the frequency of heads. This frequency is the sample mean of variables equal to one for heads and zero for tails, with mean one half. At first, it jumps all over the place.",
+           "Then it tightens around one half. By Chebyshev's inequality, with a variance of one quarter, the probability that after two thousand tosses the frequency deviates from one half by at least zero point zero five is at most one quarter over two thousand times zero point zero zero two five, that is zero point zero five.",
+           "In the long run, the frequency gets close to one half. This is the law of large numbers before our eyes."]
+
+  - type: erreur
+    titre: {fr: "ERREUR FRÉQUENTE", en: "COMMON MISTAKE"}
+    bulle: {fr: "7 piles : face va rattraper !", en: "7 heads: tails will catch up!"}
+    faux: {fr: 'P(\text{face}\mid 7\text{ piles})>0{,}5', en: 'P(\text{tails}\mid 7\text{ heads})>0.5'}
+    explication: {fr: '\text{Les lancers sont indépendants : la pièce n’a pas de mémoire}', en: '\text{The tosses are independent: the coin has no memory}'}
+    cartouche: {fr: "La loi des grands nombres ne compense pas : elle dilue les écarts dans la masse.", en: "The law of large numbers does not compensate: it dilutes deviations in the crowd."}
+    correction: {fr: 'P(\text{face au 11e lancer})=0{,}5\qquad \dfrac{7+1000}{10+2000}\approx 0{,}501', en: 'P(\text{tails on toss 11})=0.5\qquad \dfrac{7+1000}{10+2000}\approx 0.501'}
+    voix:
+      fr: ["Erreur fréquente, croire que le hasard compense. Après sept piles sur dix lancers, certains pensent que face devient plus probable, pour rattraper le retard. C'est l'erreur du joueur.",
+           "C'est faux. Les lancers sont indépendants, la pièce n'a pas de mémoire, et face garde la probabilité un demi. La loi des grands nombres ne corrige pas les écarts, elle les dilue. Avec deux mille lancers de plus, environ mille piles, la fréquence vaut mille sept sur deux mille dix, environ zéro virgule cinq zéro un. Les deux piles d'avance ne pèsent presque plus rien."]
+      en: ["A common mistake is believing that chance compensates. After seven heads in ten tosses, some think that tails becomes more likely, to catch up. This is the gambler's fallacy.",
+           "It is wrong. The tosses are independent, the coin has no memory, and tails keeps probability one half. The law of large numbers does not correct deviations, it dilutes them. With two thousand more tosses, about one thousand heads, the frequency is one thousand and seven over two thousand and ten, about zero point five zero one. The two extra heads weigh almost nothing."]
+
+  - type: exercice
+    sous_titre: {fr: "exercice 1.1 · application", en: "exercise 1.1 · direct application"}
+    pause: 8
+    enonce:
+      fr: "100 dés : mu = 3,5, sigma² = 35/12, moyenne M.\n(a) E(M), V(M) ? (b) Majorer P(|M - 3,5| au moins 0,5)."
+      en: "100 fair dice: mu = 3.5, sigma² = 35/12, mean M.\n(a) E(M), V(M)? (b) Bound P(|M - 3.5| at least 0.5)."
+    taille: 52
+    lignes:
+      - {tex: {fr: '(a)\ E(\overline{X})=3{,}5\qquad V(\overline{X})=(35/12)/100\approx 0{,}0292', en: '(a)\ E(\overline{X})=3.5\qquad V(\overline{X})=(35/12)/100\approx 0.0292'}, a: [1, 0.5]}
+    resultat: {tex: {fr: '(b)\ P(|\overline{X}-3{,}5|\geq 0{,}5)\leq\dfrac{0{,}0292}{0{,}5^2}\approx 0{,}117', en: '(b)\ P(|\overline{X}-3.5|\geq 0.5)\leq\dfrac{0.0292}{0.5^2}\approx 0.117'}}
+    voix:
+      fr: ["À toi ! On lance cent dés équilibrés. Un dé a pour espérance trois virgule cinq et pour variance trente-cinq douzièmes, comme dans la vidéo sept. Calcule l'espérance et la variance de la moyenne des cent résultats, puis majore la probabilité qu'elle s'écarte de trois virgule cinq d'au moins zéro virgule cinq. Mets la vidéo sur pause.",
+           "L'espérance de la moyenne vaut trois virgule cinq. Sa variance vaut trente-cinq douzièmes divisé par cent, environ zéro virgule zéro deux neuf deux.",
+           "Par Bienaymé-Tchebychev, la probabilité est au plus zéro virgule zéro deux neuf deux sur zéro virgule cinq au carré, zéro virgule vingt-cinq, soit environ zéro virgule cent dix-sept. La moyenne de cent dés s'écarte rarement de plus d'un demi point."]
+      en: ["Your turn! We roll one hundred fair dice. A die has mean three point five and variance thirty-five twelfths, as in video seven. Compute the mean and the variance of the average of the one hundred results, then bound the probability that it deviates from three point five by at least zero point five. Pause the video.",
+           "The mean of the average is three point five. Its variance is thirty-five twelfths divided by one hundred, about zero point zero two nine two.",
+           "By Chebyshev's inequality, the probability is at most zero point zero two nine two over zero point five squared, zero point two five, that is about zero point one one seven. The average of one hundred dice rarely deviates by more than half a point."]
+
+  # ------------------------------------------------------------------ chapitre 2 · théorème central limite
+  - type: scene
+    titre: {fr: "CHAPITRE 2", en: "CHAPTER 2"}
+    sous_titre: {fr: "le théorème central limite", en: "the central limit theorem"}
+    decor: bureau-assurance
+    decor_trace: true
+    ambiance: bureau
+    bruitages: [{nom: des, a: [1, 0.2], volume: 1.5}]
+    profondeur: 24
+    objets: [{nom: de, x: 1000, y: 660, hauteur: 150, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: marvette-presente, x: 330, hauteur: 560}, {nom: cubo-explique, x: 1600, hauteur: 480, a: [1, 0.0]}]
+    bulles: [{texte: {fr: "Et la forme de la loi ?", en: "And the shape of the distribution?"}, x: 1280, y: 240, largeur: 420, a: [1, 0.2]}]
+    voix:
+      fr: ["Chapitre deux. À la fin de ce chapitre, tu sauras utiliser le théorème central limite. La loi des grands nombres dit où va la moyenne. Mais Marvette veut plus, la loi complète du coût total, pour calculer des probabilités.",
+           "Cubo propose une expérience. On lance un dé, puis deux dés, puis cinq, puis trente, et l'on regarde la loi de la somme. Une forme bien connue va apparaître."]
+      en: ["Chapter two. By the end of this chapter, you will be able to use the central limit theorem. The law of large numbers says where the mean goes. But Marvette wants more, the full distribution of the total cost, to compute probabilities.",
+           "Cubo suggests an experiment. We roll one die, then two dice, then five, then thirty, and we look at the distribution of the sum. A well-known shape is about to appear."]
+
+  - type: vecto
+    titre: {fr: "EXPÉRIENCE", en: "EXPERIMENT"}
+    sous_titre: {fr: "la somme de n dés", en: "the sum of n dice"}
+    animation: somme_iid
+    donnees: {loi: de, n: [1, 2, 5, 30]}
+    etapes: [[0, 0.2], [1, 0.1], [2, 0.1], [3, 0.1], [4, 0.1]]
+    perso: cubo-montre
+    bulle: {fr: "La cloche apparaît !", en: "The bell appears!"}
+    a_bulle: [4, 0.5]
+    voix:
+      fr: ["Avec un seul dé, la loi est plate, les six faces ont chacune la probabilité un sixième.",
+           "Avec deux dés, la loi de la somme forme un triangle, de deux à douze, avec un sommet en sept, comme dans la vidéo trois.",
+           "Avec cinq dés, les bords s'arrondissent. La forme ressemble déjà à une cloche.",
+           "Avec trente dés, la somme va de trente à cent quatre-vingts, et sa loi est une cloche presque parfaite, centrée en cent cinq.",
+           "Posons dessus la loi normale de même espérance, trente fois trois virgule cinq, cent cinq, et de même variance, trente fois trente-cinq douzièmes, quatre-vingt-sept virgule cinq. Elle épouse les barres. C'est le théorème central limite."]
+      en: ["With a single die, the distribution is flat, the six faces each have probability one sixth.",
+           "With two dice, the distribution of the sum forms a triangle, from two to twelve, with a peak at seven, as in video three.",
+           "With five dice, the edges become rounded. The shape already looks like a bell.",
+           "With thirty dice, the sum goes from thirty to one hundred and eighty, and its distribution is an almost perfect bell, centred at one hundred and five.",
+           "Let us lay on top the normal distribution with the same mean, thirty times three point five, one hundred and five, and the same variance, thirty times thirty-five twelfths, eighty-seven point five. It fits the bars. This is the central limit theorem."]
+
+  - type: definition
+    style: tableau
+    perso_parle: false
+    titre: {fr: "THÉORÈME", en: "THEOREM"}
+    sous_titre: {fr: "théorème central limite (admis)", en: "central limit theorem (accepted)"}
+    hypotheses:
+      fr: "Soient X1, …, Xn indépendantes, de même loi quelconque, d'espérance mu et de variance sigma². Quand n est grand\n(en pratique, n au moins 30), la somme et la moyenne suivent approximativement des lois normales :"
+      en: "Let X1, …, Xn be independent, with the same distribution of any shape, mean mu and variance sigma². When n is large\n(in practice, n at least 30), the sum and the mean approximately follow normal distributions:"
+    formule: {fr: 'S_n\approx\mathcal{N}(n\mu\,;\,n\sigma^2)\qquad \overline{X}_n\approx\mathcal{N}\!\left(\mu\,;\,\dfrac{\sigma^2}{n}\right)', en: 'S_n\approx\mathcal{N}(n\mu,\,n\sigma^2)\qquad \overline{X}_n\approx\mathcal{N}\!\left(\mu,\,\dfrac{\sigma^2}{n}\right)'}
+    lecture: {fr: "On centre, on réduit, on lit la table de Phi", en: "Standardize, then read the table of Phi"}
+    voix:
+      fr: ["Théorème central limite, que nous admettons. Soient X un à X n des variables indépendantes, de même loi, de forme quelconque, d'espérance mu et de variance sigma au carré. Quand n est grand, en pratique au moins trente, la somme suit approximativement la loi normale de moyenne n mu et de variance n sigma au carré. La moyenne suit approximativement la loi normale de moyenne mu et de variance sigma au carré sur n.",
+           "En clair, la forme de départ n'a presque plus d'importance. Seules comptent l'espérance et la variance. On centre, on réduit avec l'écart-type de la somme, sigma racine de n, ou de la moyenne, sigma sur racine de n, puis on lit la table, comme dans la vidéo dix."]
+      en: ["The central limit theorem, which we accept. Let X one to X n be independent variables, with the same distribution, of any shape, with mean mu and variance sigma squared. When n is large, in practice at least thirty, the sum approximately follows the normal distribution with mean n mu and variance n sigma squared. The mean approximately follows the normal distribution with mean mu and variance sigma squared over n.",
+           "Put simply, the starting shape hardly matters any more. Only the mean and the variance count. We standardize with the standard deviation of the sum, sigma root n, or of the mean, sigma over root n, then read the table, as in video ten."]
+
+  - type: calcul
+    titre: {fr: "EXEMPLE 2.1", en: "EXAMPLE 2.1"}
+    sous_titre: {fr: "30 dés, et la correction de continuité", en: "30 dice, and the continuity correction"}
+    taille: 50
+    lignes:
+      - {tex: {fr: 'P(S\geq 120)\approx 1-\Phi\!\left(\dfrac{120-105}{\sqrt{87{,}5}}\right)=1-\Phi(1{,}60)=0{,}0548', en: 'P(S\geq 120)\approx 1-\Phi\!\left(\dfrac{120-105}{\sqrt{87.5}}\right)=1-\Phi(1.60)=0.0548'}, a: [0, 0.6]}
+      - {tex: {fr: 'S\ \text{entière}\ :\ P(S\geq 120)=P(S\geq 119{,}5)\approx 1-\Phi(1{,}55)=0{,}0606', en: 'S\ \text{integer}:\ P(S\geq 120)=P(S\geq 119.5)\approx 1-\Phi(1.55)=0.0606'}, a: [1, 0.5]}
+    resultat: {tex: {fr: '\text{Valeur exacte}\ :\ 0{,}0607', en: '\text{Exact value}:\ 0.0607'}, a: [2, 0.3]}
+    voix:
+      fr: ["Exemple résolu. On lance trente dés. Quelle est la probabilité que la somme atteigne au moins cent vingt ? La somme a pour espérance cent cinq et pour variance quatre-vingt-sept virgule cinq, d'écart-type environ neuf virgule trente-cinq. On centre et on réduit, cent vingt moins cent cinq, quinze, divisé par neuf virgule trente-cinq, environ un virgule soixante. La table donne zéro virgule neuf quatre cinq deux, et la probabilité vaut environ zéro virgule zéro cinq quatre huit.",
+           "On peut faire mieux. La somme est un nombre entier, et chaque barre occupe un intervalle d'une unité, de moins un demi à plus un demi autour de sa valeur. Atteindre cent vingt, c'est donc dépasser cent dix-neuf virgule cinq pour la loi normale. C'est la correction de continuité. La valeur réduite devient un virgule cinquante-cinq, et la probabilité zéro virgule zéro six zéro six.",
+           "La valeur exacte, calculée par la machine, vaut zéro virgule zéro six zéro sept. Avec la correction de continuité, l'approximation est presque parfaite."]
+      en: ["Worked example. We roll thirty dice. What is the probability that the sum reaches at least one hundred and twenty? The sum has mean one hundred and five and variance eighty-seven point five, with standard deviation about nine point three five. We standardize, one hundred and twenty minus one hundred and five, fifteen, divided by nine point three five, about one point six zero. The table gives zero point nine four five two, and the probability is about zero point zero five four eight.",
+           "We can do better. The sum is a whole number, and each bar covers an interval of one unit, from minus one half to plus one half around its value. Reaching one hundred and twenty therefore means exceeding one hundred and nineteen point five for the normal distribution. This is the continuity correction. The standardized value becomes one point five five, and the probability zero point zero six zero six.",
+           "The exact value, computed by the machine, is zero point zero six zero seven. With the continuity correction, the approximation is almost perfect."]
+
+  - type: definition
+    style: tableau
+    perso_parle: false
+    titre: {fr: "CONSÉQUENCE", en: "CONSEQUENCE"}
+    sous_titre: {fr: "approximation normale de la loi binomiale", en: "normal approximation of the binomial"}
+    hypotheses:
+      fr: "Une variable binomiale B(n ; p) est une somme de n variables de Bernoulli indépendantes. Si np et n(1 - p)\nvalent au moins 5, elle suit approximativement une loi normale, avec correction de continuité :"
+      en: "A binomial variable B(n, p) is a sum of n independent Bernoulli variables. If np and n(1 - p)\nare at least 5, it approximately follows a normal distribution, with continuity correction:"
+    formule: {fr: 'B(n\,;p)\approx\mathcal{N}(np\,;\,np(1-p))\qquad P(X\geq k)\approx P(Y\geq k-0{,}5)', en: 'B(n,p)\approx\mathcal{N}(np,\,np(1-p))\qquad P(X\geq k)\approx P(Y\geq k-0.5)'}
+    lecture: {fr: "Moyenne np, variance np(1 - p), vues dans la vidéo 7", en: "Mean np, variance np(1 - p), seen in video 7"}
+    voix:
+      fr: ["Conséquence. Une variable de loi binomiale de paramètres n et p compte les succès de n épreuves indépendantes. C'est donc une somme de n variables de Bernoulli indépendantes, d'espérance p et de variance p fois un moins p.",
+           "Par le théorème central limite, si n p et n fois un moins p valent au moins cinq, elle suit approximativement la loi normale de moyenne n p et de variance n p fois un moins p, comme dans la vidéo sept. Comme elle est entière, on applique la correction de continuité, avec un demi."]
+      en: ["Consequence. A binomial variable with parameters n and p counts the successes of n independent trials. So it is a sum of n independent Bernoulli variables, with mean p and variance p times one minus p.",
+           "By the central limit theorem, if n p and n times one minus p are at least five, it approximately follows the normal distribution with mean n p and variance n p times one minus p, as in video seven. Since it is a whole number, we apply the continuity correction, with one half."]
+
+  - type: exercice
+    sous_titre: {fr: "exercice 2.1 · application", en: "exercise 2.1 · direct application"}
+    pause: 8
+    enonce:
+      fr: "400 lancers d'une pièce, X = nombre de piles.\nP(X au moins 220) avec correction ? Phi(1,95) = 0,9744."
+      en: "400 coin tosses, X = number of heads.\nP(X at least 220) with correction? Phi(1.95) = 0.9744."
+    taille: 52
+    lignes:
+      - {tex: {fr: 'np=200\qquad np(1-p)=100\qquad \sigma=10', en: 'np=200\qquad np(1-p)=100\qquad \sigma=10'}, a: [1, 0.5]}
+    resultat: {tex: {fr: 'P(X\geq 220)\approx 1-\Phi\!\left(\dfrac{219{,}5-200}{10}\right)=1-0{,}9744=0{,}0256', en: 'P(X\geq 220)\approx 1-\Phi\!\left(\dfrac{219.5-200}{10}\right)=1-0.9744=0.0256'}}
+    voix:
+      fr: ["À toi ! On lance quatre cents fois une pièce équilibrée, et X compte les piles. Avec la correction de continuité, calcule la probabilité d'obtenir au moins deux cent vingt piles. Mets la vidéo sur pause.",
+           "X suit la loi binomiale de paramètres quatre cents et un demi. Sa moyenne vaut deux cents, sa variance quatre cents fois un demi fois un demi, cent, et son écart-type dix.",
+           "Avec la correction, on remplace deux cent vingt par deux cent dix-neuf virgule cinq. La valeur réduite vaut dix-neuf virgule cinq sur dix, un virgule quatre-vingt-quinze. La probabilité vaut un moins zéro virgule neuf sept quatre quatre, soit zéro virgule zéro deux cinq six. La valeur exacte est zéro virgule zéro deux cinq cinq."]
+      en: ["Your turn! A fair coin is tossed four hundred times, and X counts the heads. With the continuity correction, compute the probability of getting at least two hundred and twenty heads. Pause the video.",
+           "X follows the binomial distribution with parameters four hundred and one half. Its mean is two hundred, its variance four hundred times one half times one half, one hundred, and its standard deviation ten.",
+           "With the correction, we replace two hundred and twenty with two hundred and nineteen point five. The standardized value is nineteen point five over ten, one point nine five. The probability is one minus zero point nine seven four four, that is zero point zero two five six. The exact value is zero point zero two five five."]
+
+  - type: erreur
+    titre: {fr: "ERREUR FRÉQUENTE", en: "COMMON MISTAKE"}
+    bulle: {fr: "Écart-type du total : 100 × 300 ?", en: "Total std dev: 100 × 300?"}
+    faux: {fr: '\sigma(S)=100\times 300=30\,000', en: '\sigma(S)=100\times 300=30{,}000'}
+    explication: {fr: '\text{Ce sont les variances qui s’additionnent, pas les écarts-types}', en: '\text{Variances add up, not standard deviations}'}
+    cartouche: {fr: "Somme : sigma racine de n. Moyenne : sigma sur racine de n.", en: "Sum: sigma root n. Mean: sigma over root n."}
+    correction: {fr: '\sigma(S)=300\sqrt{100}=3\,000\qquad \sigma(\overline{X})=\dfrac{300}{\sqrt{100}}=30', en: '\sigma(S)=300\sqrt{100}=3{,}000\qquad \sigma(\overline{X})=\dfrac{300}{\sqrt{100}}=30'}
+    voix:
+      fr: ["Erreur fréquente, additionner les écarts-types. Pour le portefeuille de cent contrats d'écart-type trois cents euros, certains prennent cent fois trois cents, trente mille euros, comme écart-type du total.",
+           "C'est faux. Ce sont les variances qui s'additionnent. La variance du total vaut cent fois trois cents au carré, et l'écart-type trois cents fois racine de cent, trois mille euros. Et pour la moyenne par contrat, on divise par racine de n, trois cents sur dix, trente euros. Retiens, sigma racine de n pour la somme, sigma sur racine de n pour la moyenne."]
+      en: ["A common mistake is adding standard deviations. For the portfolio of one hundred policies with standard deviation three hundred, some take one hundred times three hundred, thirty thousand, as the standard deviation of the total.",
+           "It is wrong. Variances add up. The variance of the total is one hundred times three hundred squared, and the standard deviation three hundred times the square root of one hundred, three thousand. And for the mean per policy, we divide by root n, three hundred over ten, thirty. Remember, sigma root n for the sum, sigma over root n for the mean."]
+
+  - type: qcm
+    sous_titre: {fr: "exercice 2.2 · piège", en: "exercise 2.2 · trap"}
+    pause: 8
+    enonce:
+      fr: "100 observations indépendantes d'écart-type sigma = 20. Que vaut l'écart-type de leur moyenne ?"
+      en: "100 independent observations with standard deviation sigma = 20. What is the standard deviation of their mean?"
+    choix:
+      - {fr: "20", en: "20"}
+      - {fr: "0,2", en: "0.2"}
+      - {fr: "2", en: "2"}
+      - {fr: "200", en: "200"}
+    bonne: 2
+    barrer: [{choix: 0, a: [1, 0.25]}, {choix: 1, a: [1, 0.55]}, {choix: 3, a: [1, 0.85]}]
+    a_bonne: [2, 0.3]
+    voix:
+      fr: ["À toi ! On fait cent observations indépendantes, d'écart-type vingt. Que vaut l'écart-type de leur moyenne ? Mets la vidéo sur pause.",
+           "Ce n'est pas vingt, la moyenne est moins dispersée qu'une observation. Ce n'est pas zéro virgule deux, qui divise par n au lieu de racine de n. Et deux cents est l'écart-type de la somme.",
+           "La bonne réponse est C. L'écart-type de la moyenne vaut vingt sur racine de cent, vingt sur dix, soit deux."]
+      en: ["Your turn! We make one hundred independent observations, with standard deviation twenty. What is the standard deviation of their mean? Pause the video.",
+           "It is not twenty, the mean is less spread out than one observation. It is not zero point two, which divides by n instead of root n. And two hundred is the standard deviation of the sum.",
+           "The right answer is C. The standard deviation of the mean is twenty over the square root of one hundred, twenty over ten, that is two."]
+
+  - type: exercice
+    sous_titre: {fr: "exercice 2.3 · type examen", en: "exercise 2.3 · exam style"}
+    pause: 8
+    enonce:
+      fr: "64 assurés : moyenne 200 €, écart-type 80 €. Phi(2) = 0,9772.\nP(sinistre moyen des 64 supérieur à 220 €) ?"
+      en: "64 policyholders: mean 200, std dev 80. Phi(2) = 0.9772.\nP(average claim of the 64 over 220)?"
+    taille: 52
+    lignes:
+      - {tex: '\sigma(\overline{X})=\dfrac{80}{\sqrt{64}}=\dfrac{80}{8}=10', a: [1, 0.5]}
+    resultat: {tex: {fr: 'P(\overline{X}>220)\approx 1-\Phi\!\left(\dfrac{220-200}{10}\right)=1-\Phi(2)=0{,}0228', en: 'P(\overline{X}>220)\approx 1-\Phi\!\left(\dfrac{220-200}{10}\right)=1-\Phi(2)=0.0228'}}
+    voix:
+      fr: ["Exercice de type examen. Chez Actu-Basics Assurance, entreprise fictive, soixante-quatre assurés indépendants ont chacun un sinistre annuel de moyenne deux cents euros et d'écart-type quatre-vingts euros. Calcule la probabilité que le sinistre moyen des soixante-quatre assurés dépasse deux cent vingt euros. Mets la vidéo sur pause.",
+           "Par le théorème central limite, la moyenne suit approximativement une loi normale de moyenne deux cents. Son écart-type vaut quatre-vingts sur racine de soixante-quatre, quatre-vingts sur huit, dix euros.",
+           "On centre et on réduit, deux cent vingt moins deux cents, vingt, divisé par dix, deux. La probabilité vaut un moins grand phi de deux, un moins zéro virgule neuf sept sept deux, soit zéro virgule zéro deux deux huit. Les montants étant continus, pas de correction de continuité."]
+      en: ["Exam-style exercise. At Actu-Basics Insurance, a fictional company, sixty-four independent policyholders each have an annual claim with mean two hundred and standard deviation eighty. Compute the probability that the average claim of the sixty-four policyholders exceeds two hundred and twenty. Pause the video.",
+           "By the central limit theorem, the mean approximately follows a normal distribution with mean two hundred. Its standard deviation is eighty over the square root of sixty-four, eighty over eight, ten.",
+           "We standardize, two hundred and twenty minus two hundred, twenty, divided by ten, two. The probability is one minus capital phi of two, one minus zero point nine seven seven two, that is zero point zero two two eight. Since amounts are continuous, there is no continuity correction."]
+
+  # ------------------------------------------------------------------ synthèse (question d'ouverture)
+  - type: exercice
+    sous_titre: {fr: "synthèse · type examen", en: "review · exam style"}
+    pause: 8
+    enonce:
+      fr: "100 contrats : moyenne 500 €, écart-type 300 €. Phi(1,67) = 0,9525.\n(a) P(total supérieur à 55 000 €) ? (b) Prime : perte 1 fois sur 20 ?"
+      en: "100 policies: mean 500, std dev 300. Phi(1.67) = 0.9525.\n(a) P(total over 55,000)? (b) Premium: loss 1 time in 20?"
+    taille: 50
+    lignes:
+      - {tex: {fr: 'E(S)=50\,000\qquad\sigma(S)=300\sqrt{100}=3\,000\qquad (a)\ 1-\Phi(1{,}67)=0{,}0475', en: 'E(S)=50{,}000\qquad\sigma(S)=300\sqrt{100}=3{,}000\qquad (a)\ 1-\Phi(1.67)=0.0475'}, a: [1, 0.5]}
+    resultat: {tex: {fr: '(b)\ P(S>c)=0{,}05\ \Rightarrow\ c=50\,000+1{,}645\times 3\,000=54\,935', en: '(b)\ P(S>c)=0.05\ \Rightarrow\ c=50{,}000+1.645\times 3{,}000=54{,}935'}}
+    voix:
+      fr: ["Exercice de synthèse, c'est la question du début. Cent contrats indépendants, chacun de coût moyen cinq cents euros et d'écart-type trois cents euros. Calcule la probabilité que le coût total dépasse cinquante-cinq mille euros, puis la prime totale qui ne serait dépassée qu'une fois sur vingt. Mets la vidéo sur pause.",
+           "Le coût total a pour espérance cent fois cinq cents, cinquante mille euros, et pour écart-type trois cents fois racine de cent, trois mille euros. Par le théorème central limite, il suit approximativement une loi normale. La valeur réduite vaut cinq mille sur trois mille, environ un virgule soixante-sept, et la probabilité un moins zéro virgule neuf cinq deux cinq, zéro virgule zéro quatre sept cinq.",
+           "Pour la question b, on cherche la prime c dépassée avec une probabilité de cinq pour cent. La valeur réduite vaut un virgule six quatre cinq, comme dans la vidéo dix. La prime vaut cinquante mille plus un virgule six quatre cinq fois trois mille, soit cinquante-quatre mille neuf cent trente-cinq euros, environ cinq cent quarante-neuf euros par contrat. Andrea et John ont leur réponse."]
+      en: ["Review exercise, this is the question from the start. One hundred independent policies, each with mean cost five hundred and standard deviation three hundred. Compute the probability that the total cost exceeds fifty-five thousand, then the total premium that would be exceeded only one time in twenty. Pause the video.",
+           "The total cost has mean one hundred times five hundred, fifty thousand, and standard deviation three hundred times the square root of one hundred, three thousand. By the central limit theorem, it approximately follows a normal distribution. The standardized value is five thousand over three thousand, about one point six seven, and the probability one minus zero point nine five two five, zero point zero four seven five.",
+           "For question b, we look for the premium c exceeded with a probability of five percent. The standardized value is one point six four five, as in video ten. The premium is fifty thousand plus one point six four five times three thousand, that is fifty-four thousand nine hundred and thirty-five, about five hundred and forty-nine per policy. Andrea and John have their answer."]
+
+  # ------------------------------------------------------------------ clôture
+  - type: scene
+    titre: {fr: "RÉSUMÉ", en: "SUMMARY"}
+    x_liste: 640
+    liste:
+      - {texte: {fr: "E(moyenne) = mu, V(moyenne) = sigma² / n", en: "E(mean) = mu, V(mean) = sigma² / n"}, a: [0, 0.3]}
+      - {texte: {fr: "Tchebychev, loi des grands nombres", en: "Chebyshev, law of large numbers"}, a: [0, 0.8]}
+      - {texte: {fr: "TCL : S proche de N(n mu ; n sigma²)", en: "CLT: S close to N(n mu, n sigma²)"}, a: [1, 0.2]}
+      - {texte: {fr: "Binomiale : correction de continuité", en: "Binomial: continuity correction"}, a: [2, 0.1]}
+    persos: [{nom: marvette-joie, x: 330, hauteur: 540}]
+    voix:
+      fr: ["Résumons. La moyenne de n observations indépendantes a pour espérance mu et pour variance sigma au carré sur n. Par l'inégalité de Bienaymé-Tchebychev, elle se rapproche de mu quand n grandit. C'est la loi des grands nombres.",
+           "Le théorème central limite dit plus. Pour n grand, la somme suit approximativement la loi normale de moyenne n mu et de variance n sigma au carré, et la moyenne celle de moyenne mu et de variance sigma au carré sur n, quelle que soit la loi de départ.",
+           "Pour une loi binomiale, ou toute somme à valeurs entières, on ajoute la correction de continuité d'un demi. Et l'on additionne toujours les variances, jamais les écarts-types."]
+      en: ["Let us sum up. The mean of n independent observations has mean mu and variance sigma squared over n. By Chebyshev's inequality, it gets close to mu as n grows. This is the law of large numbers.",
+           "The central limit theorem says more. For large n, the sum approximately follows the normal distribution with mean n mu and variance n sigma squared, and the mean the one with mean mu and variance sigma squared over n, whatever the starting distribution.",
+           "For a binomial distribution, or any whole-number sum, we add the continuity correction of one half. And we always add variances, never standard deviations."]
+
+  - type: retenir
+    bruitages: [{nom: jingle, a: [2, 1.0, 0.4], volume: 2.5}]
+    pause_fin: 3.0
+    formule: {fr: 'S_n\approx\mathcal{N}(n\mu\,;\,n\sigma^2)\qquad \overline{X}_n\approx\mathcal{N}\!\left(\mu\,;\,\dfrac{\sigma^2}{n}\right)', en: 'S_n\approx\mathcal{N}(n\mu,\,n\sigma^2)\qquad \overline{X}_n\approx\mathcal{N}\!\left(\mu,\,\dfrac{\sigma^2}{n}\right)'}
+    phrase:
+      fr: "Beaucoup de petits hasards indépendants font une cloche."
+      en: "Many small independent random effects make a bell."
+    bulle: {fr: "Ta réponse en commentaire !", en: "Your answer in the comments!"}
+    suite: {fr: "Vidéo 13 : Espérance conditionnelle et loi de l'espérance totale", en: "Video 13: Conditional expectation and the law of total expectation"}
+    voix:
+      fr: ["À retenir, beaucoup de petits hasards indépendants font une cloche. La somme et la moyenne suivent approximativement des lois normales, et c'est ce qui permet à l'assureur de calculer ses primes.",
+           "Et toi, voici ta question. Avec quatre cents contrats au lieu de cent, mêmes moyenne et écart-type, quelle prime par contrat faut-il pour ne perdre qu'une fois sur vingt ? Dis-le en commentaire ! Si cet épisode t'a aidé, clique sur j'aime, partage la vidéo et abonne-toi pour suivre le parcours probabilités.",
+           "Merci d'avoir suivi cet épisode, et bravo d'être allé jusqu'au bout ! Dans la prochaine vidéo, on découvrira l'espérance conditionnelle et la loi de l'espérance totale. Merci de m'avoir suivi, et à très bientôt !"]
+      en: ["Key takeaway, many small independent random effects make a bell. The sum and the mean approximately follow normal distributions, and this is what allows the insurer to compute its premiums.",
+           "Now here is your question. With four hundred policies instead of one hundred, same mean and standard deviation, what premium per policy is needed to lose only one time in twenty? Tell us in the comments! If this episode helped you, like the video, share it and subscribe to follow the probability path.",
+           "Thanks for watching this episode, and well done for making it to the end! In the next video, we will discover conditional expectation and the law of total expectation. Thank you for watching, and see you very soon!"]
+
+verifier:
+  - {expression: "100 * 500", attendu: 50000, tolerance: 0.0000001, libelle: "Synthèse : E(S)"}
+  - {expression: "300 * sqrt(100)", attendu: 3000, tolerance: 0.0000001, libelle: "Synthèse : écart-type de S"}
+  - {expression: "0.25 / (2000 * 0.05**2)", attendu: 0.05, tolerance: 0.0000001, libelle: "Ex. 1.1 : borne de Tchebychev"}
+  - {expression: "(7 + 1000) / (10 + 2000)", attendu: 0.501, tolerance: 0.0005, libelle: "Erreur : dilution"}
+  - {expression: "35 / 12 / 100", attendu: 0.0292, tolerance: 0.00005, libelle: "Exercice 1.1 a"}
+  - {expression: "0.0292 / 0.5**2", attendu: 0.117, tolerance: 0.0005, libelle: "Exercice 1.1 b"}
+  - {expression: "30 * 3.5", attendu: 105, tolerance: 0.0000001, libelle: "Expérience : E(S30)"}
+  - {expression: "30 * 35 / 12", attendu: 87.5, tolerance: 0.0000001, libelle: "Expérience : V(S30)"}
+  - {expression: "sqrt(87.5)", attendu: 9.35, tolerance: 0.005, libelle: "Ex. 2.1 : écart-type"}
+  - {expression: "15 / sqrt(87.5)", attendu: 1.60, tolerance: 0.005, libelle: "Ex. 2.1 : z"}
+  - {expression: "1 - 0.5 * (1 + erf(1.60 / sqrt(2)))", attendu: 0.0548, tolerance: 0.00005, libelle: "Ex. 2.1 : sans correction"}
+  - {expression: "(119.5 - 105) / sqrt(87.5)", attendu: 1.55, tolerance: 0.005, libelle: "Ex. 2.1 : z corrigé"}
+  - {expression: "1 - 0.5 * (1 + erf(1.55 / sqrt(2)))", attendu: 0.0606, tolerance: 0.00005, libelle: "Ex. 2.1 : avec correction"}
+  - {expression: "400 * 0.5 * 0.5", attendu: 100, tolerance: 0.0000001, libelle: "Exercice 2.1 : variance"}
+  - {expression: "(219.5 - 200) / 10", attendu: 1.95, tolerance: 0.0000001, libelle: "Exercice 2.1 : z"}
+  - {expression: "0.5 * (1 + erf(1.95 / sqrt(2)))", attendu: 0.9744, tolerance: 0.00005, libelle: "Phi(1,95)"}
+  - {expression: "1 - 0.9744", attendu: 0.0256, tolerance: 0.0000001, libelle: "Exercice 2.1"}
+  - {expression: "sum(comb(400, k) for k in range(220, 401)) / 2**400", attendu: 0.0255, tolerance: 0.00005, libelle: "Exercice 2.1 : valeur exacte"}
+  - {expression: "300 / sqrt(100)", attendu: 30, tolerance: 0.0000001, libelle: "Erreur : écart-type de la moyenne"}
+  - {expression: "20 / sqrt(100)", attendu: 2, tolerance: 0.0000001, libelle: "Exercice 2.2 (QCM)"}
+  - {expression: "80 / sqrt(64)", attendu: 10, tolerance: 0.0000001, libelle: "Exercice 2.3 : écart-type de la moyenne"}
+  - {expression: "1 - 0.5 * (1 + erf(2 / sqrt(2)))", attendu: 0.0228, tolerance: 0.00005, libelle: "Exercice 2.3"}
+  - {expression: "5000 / 3000", attendu: 1.67, tolerance: 0.005, libelle: "Synthèse a : z"}
+  - {expression: "0.5 * (1 + erf(1.67 / sqrt(2)))", attendu: 0.9525, tolerance: 0.00005, libelle: "Phi(1,67)"}
+  - {expression: "1 - 0.9525", attendu: 0.0475, tolerance: 0.0000001, libelle: "Synthèse a"}
+  - {expression: "50000 + 1.645 * 3000", attendu: 54935, tolerance: 0.0000001, libelle: "Synthèse b"}
+  - {expression: "54935 / 100", attendu: 549, tolerance: 0.5, libelle: "Synthèse b : par contrat"}
+  - {expression: "(200000 + 1.645 * 300 * sqrt(400)) / 400", attendu: 524.7, tolerance: 0.05, libelle: "Question au public"}
