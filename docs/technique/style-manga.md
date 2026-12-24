@@ -212,6 +212,13 @@ mieux qu'une image fixe (DEC-062), jamais pour décorer.
 | `droite_prediction` | droite des moindres carrés, prédiction lue sur la droite ; avec `extrapoler`, prédiction hors de la zone des données | 2 (3 avec `extrapoler`) | `x`, `y`, `predire`, `extrapoler`, `axe_x`, `axe_y`, `nom_x`, `nom_y` |
 | `nettoyer_table` | un tableau brut nettoyé sous les yeux de l'élève : ligne copiée barrée, valeur impossible corrigée, ligne incomplète grisée, avec le compte des lignes à droite | 5 | `colonnes`, `lignes`, `doublon` [rang de l'original, rang de la copie], `corriger` {`ligne`, `colonne`, `valeur`}, `manquante` (rang) |
 | `groupes_sur_droite` | deux groupes sur la même droite des moindres carrés : points moyens, écart brut, part liée à x (escalier a × écart des x), puis ce qui reste | 4 | `groupes` (2, [{`nom`, `x`, `y`}]), `titre_part`, `axe_x`, `axe_y`, `nom_x`, `nom_y` |
+| `grands_nombres` | `probabilite` (en %), `cout`, `n` (100, 1 000, 10 000 ou 100 000), `graine` (défaut 7) | 4 : axes (abscisse logarithmique) et ligne p c ; coût moyen par contrat observé quand on ajoute les contrats un à un ; entonnoir p c ± 2 sigma / racine de n ; carte des écarts-types de la moyenne |
+| `carres_normales` | des valeurs normales centrées réduites, le carré géométrique construit sur chacune, puis leur somme : une valeur du khi-deux | 4 | `valeurs` (2 à 4, entre −2,5 et 2,5) |
+| `simulation_loi` | une loi fabriquée à partir de tirages normaux : l'histogramme se remplit, puis la densité exacte se pose dessus | 4 | `loi` (khi2, student, fisher), `ddl` ([k] ou [k1, k2]), `n` (200 à 20 000), `graine`, `axe`, `classes` |
+| `famille_lois` | la densité se déforme quand les degrés de liberté changent, avec espérance et variance ; pour Student, la loi normale en gris et l'aire des queues au-delà de c | un par jeu de degrés | `loi`, `ddl` (2 à 6 listes), `axe`, `ymax`, `montrer` (« moments » ou c) |
+| `lecture_quantile` | la case de la table s'allume (ligne et colonne), le quantile se place sur la courbe avec l'aire restante, puis la valeur calculée | 3 (4 avec `observe`) | `loi`, `ddl`, `ordre`, `lignes`, `colonnes` (ordres, ou k1 pour Fisher), `axe`, `bilateral`, `observe` {`valeur`, `nom`} |
+| `degres_liberte` | des écarts de somme nulle : tous libres sauf le dernier, imposé ; n − 1 degrés de liberté | 4 | `ecarts` (3 à 7 entiers de somme nulle) |
+| `arbre_lois` | de la loi normale au khi-deux, à Student et à Fisher, puis T² et F(1 ; k) | 5 | aucune |
 
 Manim tourne dans son propre environnement (`LMEC_MANIM_PYTHON`, action `.github/actions/manim` sur GitHub
 Actions) ; sans LaTeX, les formules passent par le mathtext de matplotlib. Les images sont gardées dans
