@@ -201,6 +201,33 @@ def test_stat_02_s01_fiche_chiffres():
     assert isclose(800 / 2 / (800 / 2 + 3200 / 10), mec / (mec + cont))
     assert isclose(mec * 2 / (mec * 2 + cont * 10), 0.2)
 
+def test_stat_03_s01_positionnement():
+    with lab("statistique"):
+        q = c.charger_seance("stat-03/s01")["etapes"][0]["questions"]
+    assert q[0]["options"][q[0]["reponse"]] == f"{(360 + 80) / 1000:g}".replace(".", ",")
+    assert q[1]["options"][q[1]["reponse"]] == f"{(3 * 4 + 2) / 4:g}".replace(".", ",")
+    assert q[2]["options"][q[2]["reponse"]] == f"{(21 + 19 + 20 + 20) / 4:g}"
+
+
+def test_stat_03_s01_fiche_chiffres():
+    """Les chiffres de la fiche S03, recalculés."""
+    pond = lambda m, w: sum(a * b for a, b in zip(m, w)) / sum(w)
+    # Confounder: app and night driving; prevention option and age.
+    assert isclose(80 * 0.05 + 20 * 0.20, 8) and isclose(20 * 0.05 + 80 * 0.20, 17)
+    assert isclose(160 * 0.05 + 40 * 0.15, 14) and isclose(40 * 0.05 + 160 * 0.15, 26)
+    assert isclose(14 / 200, 0.07) and isclose(26 / 200, 0.13)
+    # Non-response: example 2 and exercise 4.
+    assert isclose(pond([4.5, 2.5], [600, 400]), 3.7) and round(pond([4.5, 2.5], [360, 80]), 2) == 4.14
+    assert isclose(80 / 400, 0.2) and isclose(360 / 600, 0.6)
+    assert isclose(pond([3.8, 2.6], [420, 60]), 3.65) and isclose(pond([3.8, 2.6], [700, 300]), 3.44) and isclose(480 / 1000, 0.48)
+    # Break in series.
+    assert round(220 / 210 - 1, 3) == 0.048 and round(500 / 480 - 1, 3) == 0.042 and round(480 / 220 - 1, 2) == 1.18
+    # Scales.
+    a, b = [20.4, 19.7, 20.2, 19.7], [21.0, 21.1, 20.9, 21.0]
+    assert isclose(sum(a) / 4, 20) and isclose(sum(b) / 4, 21)
+    assert isclose(max(abs(x - 20) for x in a), 0.4) and isclose(max(abs(x - 21) for x in b), 0.1)
+    assert isclose(sum([21.2, 20.9, 21.1, 20.8]) / 4, 21)
+
 # --- Chiffres recalculés ---------------------------------------------------------------------------------------
 
 def test_stat_01_s01_calcul():
