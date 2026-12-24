@@ -1,0 +1,888 @@
+# Parcours statistique, vidéo 36 (DEC-053, DEC-054) : « Non-réponse, calage sur marges et variance sous plan complexe ».
+# Réservée sur l'issue #88 le 24/12/2026 (fil « Produire la vidéo Non-réponse et calage »).
+# Compétences : S6.07 (non-réponse et redressement), S6.08 (calage sur marges), S6.09 (variance sous plan complexe).
+# Prérequis : vidéos 33 (erreur standard) et 35 (plans de sondage) ; variance, covariance et indépendance rappelées en une phrase.
+# Notations communes avec les vidéos 32, 33 et 35 : N et n (population, personnes tirées), strates ou groupes h, N_h, poids de
+# sondage d = 1/π = N/n. Ici : r répondants, r_h par groupe, poids final w, poids relatif g (moyenne 1), effet de plan deff,
+# taille efficace n_eff = n / deff, corrélation dans une grappe ρ, taille d'une grappe m.
+# Fil rouge neuf : une ville imaginaire de 10 000 adultes, « payes-tu au marché avec ton téléphone ? ». Données inventées.
+# Démonstrations à la craie (DEC-119) : biais de non-réponse, poids de redressement, calage, formule de Kish, effet de grappe.
+# Images : banque existante (décors marche, bureau-executif, gare-routiere, salle-de-classe ; objets smartphone, questionnaires, loupe, calculatrice).
+id: 2026-12-manga-stat-36-non-reponse-calage
+type_fiche: manga
+langues: [fr, en]
+competence:
+  fr: "Corriger un sondage quand certains ne répondent pas : calculer le biais de non-réponse et des poids de redressement, caler sur plusieurs marges, puis mesurer la précision avec l'effet de plan, la taille efficace et des poids de réplication"
+  en: "Correct a survey when some people do not answer: compute nonresponse bias and adjustment weights, calibrate to several margins, then measure precision with the design effect, the effective sample size and replicate weights"
+validation:
+  statut: brouillon
+
+editions:
+  fr:
+    titre: "Non-réponse, calage sur marges et effet de plan : cours et exercices corrigés | Parcours statistique 36"
+    miniature: "QUI NE RÉPOND PAS ?"
+    description: >-
+      Trente-sixième épisode du Parcours statistique, du niveau bac jusqu'aux examens d'actuariat. Un sondage annonce 40 %,
+      la vérité est 50 %, et personne n'a menti : certains n'ont pas répondu. Tu apprends à calculer le biais de
+      non-réponse, à redresser un échantillon avec des poids, à caler sur plusieurs marges à la fois, puis à mesurer la vraie
+      précision d'une enquête avec l'effet de plan, la taille efficace et les poids de réplication. Définitions, cinq
+      démonstrations écrites au tableau, calculs complets, animations, erreurs fréquentes et exercices corrigés jusqu'au type
+      examen. Les données sont inventées pour le cours.
+    hashtags: ["#statistiques", "#sondage", "#exercicecorrige", "#actuariat", "#manga"]
+  en:
+    titre: "Survey nonresponse, calibration (raking) and design effects explained | Statistics path 36"
+    miniature: "WHO DID NOT ANSWER?"
+    description: >-
+      Thirty-sixth episode of the Statistics path, from high school to actuarial exams. A poll says 40%, the truth is 50%, and
+      nobody lied: some people did not answer. You learn to compute nonresponse bias, to adjust a sample with weights, to
+      calibrate to several margins at once (raking), then to measure the true precision of a survey with the design effect,
+      the effective sample size and replicate weights. Definitions, five proofs written on the board, full computations,
+      animations, common mistakes and solved exercises up to exam level. The data are made up for the lesson.
+    hashtags: ["#statistics", "#survey", "#weighting", "#actuary", "#manga"]
+
+pages:
+  # ------------------------------------------------------------------ ouverture
+  - type: scene
+    decor: marche
+    decor_trace: true
+    ambiance: marche
+    bruitages: [{nom: jingle, a: [-1, 0.0], volume: 2.5}]
+    pause_debut: 3.0
+    opacite_decor: 0.9
+    profondeur: 24
+    objets: [{nom: smartphone, x: 1500, y: 700, hauteur: 260, anim: trace, a: [0, 0.4]}]
+    persos: [{nom: marvette-presente, x: 380, hauteur: 640}]
+    bulles:
+      - {texte: {fr: "Payes-tu avec ton téléphone ?", en: "Do you pay with your phone?"}, x: 880, y: 250, largeur: 440, a: [0, 0.5], queue: [0.05, 1.2]}
+    cartouche: {texte: {fr: "Sondage : 40 %. Vérité : 50 %.", en: "Poll: 40%. Truth: 50%."}, a: [1, 0.3]}
+    voix:
+      fr: ["Bonjour et bienvenue sur Actu-Basics ! Dans une ville imaginaire, Marvette pose une question à mille personnes tirées au hasard. Payes-tu au marché avec ton téléphone ?",
+           "Son sondage annonce quarante pour cent de oui. La vérité est cinquante pour cent. Pourtant, personne n'a menti, et le tirage était parfait !",
+           "Le problème vient de ceux qui n'ont pas répondu. À la fin de cet épisode, tu sauras résoudre cette question d'examen. Corriger un sondage avec des poids, puis calculer sa vraie marge d'erreur."]
+      en: ["Hello and welcome to Actu-Basics! In an imaginary town, Marvette asks one question to one thousand people drawn at random. Do you pay with your phone at the market?",
+           "Her poll says forty percent yes. The truth is fifty percent. Yet nobody lied, and the random draw was perfect!",
+           "The problem comes from those who did not answer. By the end of this episode, you will be able to solve this exam question. Correct a poll with weights, then compute its true margin of error."]
+
+  - type: scene
+    decor: salle-de-classe
+    opacite_decor: 0.35
+    persos: [{nom: cubo-face, x: 960, hauteur: 520, parle: true}]
+    bulles: [{texte: {fr: "Prérequis : les vidéos 33 et 35 !", en: "Prerequisite: videos 33 and 35!"}, x: 960, y: 230, largeur: 680, a: [0, 0.2]}]
+    voix:
+      fr: ["Ceci est le trente-sixième épisode du parcours statistique. Tu as besoin de l'erreur standard, vue dans la vidéo trente-trois, et des plans de sondage, vus dans la vidéo trente-cinq. Rappel en une phrase, le poids de sondage d'une personne est le nombre d'habitants qu'elle représente."]
+      en: ["This is the thirty-sixth episode of the statistics path. You need the standard error, seen in video thirty-three, and survey designs, seen in video thirty-five. A one-sentence reminder, the design weight of a person is the number of inhabitants that this person stands for."]
+
+  - type: scene
+    titre: {fr: "AU PROGRAMME", en: "WHAT YOU WILL LEARN"}
+    x_liste: 760
+    liste:
+      - {texte: {fr: "Non-réponse : le biais et les poids", en: "Nonresponse: the bias and the weights"}, a: [1, 0.0]}
+      - {texte: {fr: "Calage sur plusieurs marges", en: "Calibration to several margins"}, a: [2, 0.0]}
+      - {texte: {fr: "Effet de plan et vraie précision", en: "Design effect and true precision"}, a: [3, 0.0]}
+    persos: [{nom: cubo-tableau, x: 370, hauteur: 340}]
+    voix:
+      fr: ["Voici les trois chapitres de cet épisode.",
+           "Un, calculer l'erreur due aux absents, et la corriger avec des poids.",
+           "Deux, corriger sur plusieurs critères à la fois, c'est le calage sur marges.",
+           "Trois, mesurer la vraie précision d'une enquête, avec l'effet de plan."]
+      en: ["Here are the three chapters of this episode.",
+           "One, compute the error caused by the missing people, and correct it with weights.",
+           "Two, correct on several criteria at once, this is called calibration.",
+           "Three, measure the true precision of a survey, with the design effect."]
+
+  # ------------------------------------------------------------------ chapitre 1 · non-réponse et redressement
+  - type: scene
+    titre: {fr: "CHAPITRE 1", en: "CHAPTER 1"}
+    sous_titre: {fr: "la non-réponse et les poids", en: "nonresponse and weights"}
+    decor: bureau-executif
+    decor_trace: true
+    ambiance: bureau
+    profondeur: 24
+    objets: [{nom: questionnaires, x: 1080, y: 850, hauteur: 260, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: marvette-reflechie, x: 330, hauteur: 540}]
+    bulles: [{texte: {fr: "400 appels sans réponse…", en: "400 calls, no answer…"}, x: 1340, y: 330, largeur: 460, a: [0, 0.5]}]
+    voix:
+      fr: ["Chapitre un. Marvette a tiré mille numéros, et six cents personnes seulement ont répondu. Il manque donc quatre cents réponses.",
+           "Peut-on faire comme si ces quatre cents personnes n'existaient pas ? Oui, seulement si elles ressemblent aux autres. Donnons d'abord un nom à ce problème."]
+      en: ["Chapter one. Marvette drew one thousand numbers, and only six hundred people answered. So four hundred answers are missing.",
+           "Can we act as if these four hundred people did not exist? Only if they are similar to the others. Let us first give this problem a name."]
+
+  - type: definition
+    style: tableau
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "la non-réponse", en: "nonresponse"}
+    taille_texte: 44
+    reponse_formule: 2
+    hypotheses:
+      fr: "Non-réponse totale : une personne tirée ne donne aucune réponse.\nNon-réponse partielle : elle répond, mais saute certaines questions."
+      en: "Unit nonresponse: a person drawn in the sample gives no answer at all.\nItem nonresponse: the person answers, but skips some questions."
+    formule: {fr: '\text{taux de réponse}=\dfrac{r}{n}=\dfrac{600}{1\,000}=60\,\%', en: '\text{response rate}=\dfrac{r}{n}=\dfrac{600}{1{,}000}=60\,\%'}
+    lecture: {fr: "n : personnes tirées ; r : personnes qui répondent", en: "n: people drawn; r: people who answer"}
+    voix:
+      fr: ["Définition. La non-réponse est totale quand une personne tirée ne donne aucune réponse. Elle est absente, ou elle refuse.",
+           "La non-réponse est partielle quand la personne participe, mais saute certaines questions, par exemple son revenu. On corrige la non-réponse totale avec des poids. Pour la partielle, on remplace souvent la case vide par une valeur estimée, c'est l'imputation.",
+           "On note n le nombre de personnes tirées, et r le nombre de répondants. Le taux de réponse est r sur n. Ici, six cents sur mille, donc soixante pour cent."]
+      en: ["Definition. Unit nonresponse means that a person in the sample gives no answer at all. The person is absent, or refuses.",
+           "Item nonresponse means that the person takes part, but skips some questions, the income for example. We correct unit nonresponse with weights. For item nonresponse, we often replace the empty cell by an estimated value, this is called imputation.",
+           "We write n for the number of people drawn, and r for the number of respondents. The response rate is r over n. Here, six hundred over one thousand, so sixty percent."]
+
+  - type: tableau
+    titre: {fr: "EXEMPLE 1.1", en: "EXAMPLE 1.1"}
+    sous_titre: {fr: "qui a répondu ?", en: "who answered?"}
+    colonnes: [{fr: "Groupe", en: "Group"}, {fr: "Tirés", en: "Drawn"}, {fr: "Répondants", en: "Respondents"}, {fr: "Taux", en: "Rate"}, {fr: "Oui", en: "Yes"}, {fr: "% de oui", en: "% yes"}]
+    lignes:
+      - [{fr: "Moins de 35 ans", en: "Under 35"}, "500", "200", {fr: "40 %", en: "40%"}, "160", {fr: "80 %", en: "80%"}]
+      - [{fr: "35 ans et plus", en: "35 and over"}, "500", "400", {fr: "80 %", en: "80%"}, "80", {fr: "20 %", en: "20%"}]
+      - ["Total", {fr: "1 000", en: "1,000"}, "600", {fr: "60 %", en: "60%"}, "240", {fr: "40 %", en: "40%"}]
+    a_lignes: {0: [0, 0.3], 1: [1, 0.05], 2: [2, 0.05]}
+    surligne:
+      - {colonne: 3, couleur: alerte, a: [2, 0.55]}
+    cartouche: {fr: "Les jeunes paient par téléphone, mais répondent peu.", en: "Young people pay by phone, but rarely answer."}
+    a_cartouche: [2, 0.7]
+    perso: marvette-montre
+    voix:
+      fr: ["Regardons qui a répondu. La ville compte dix mille adultes, la moitié a moins de trente-cinq ans. Sur cinq cents jeunes tirés, deux cents répondent, et cent soixante disent oui, soit quatre-vingts pour cent.",
+           "Chez les plus de trente-cinq ans, quatre cents personnes répondent sur cinq cents, et quatre-vingts disent oui, soit vingt pour cent.",
+           "Au total, deux cent quarante oui sur six cents réponses, donc quarante pour cent. Mais les jeunes ont répondu deux fois moins souvent, et ce sont eux qui paient par téléphone. Le résultat penche du mauvais côté."]
+      en: ["Let us see who answered. The town has ten thousand adults, and half of them are under thirty-five. Out of five hundred young people drawn, two hundred answer, and one hundred and sixty say yes, which is eighty percent.",
+           "Among people aged thirty-five and over, four hundred answer out of five hundred, and eighty say yes, which is twenty percent.",
+           "In total, two hundred and forty yes out of six hundred answers, so forty percent. But young people answered half as often, and they are the ones who pay by phone. The result leans the wrong way."]
+
+  - type: demonstration
+    sous_titre: {fr: "le biais de non-réponse", en: "nonresponse bias"}
+    enonce: {fr: "R : ceux qui répondent. M : ceux qui manquent, en proportion t.", en: "R: those who respond. M: those who are missing, in proportion t."}
+    lignes:
+      - {tex: '\mu=(1-t)\,\mu_R+t\,\mu_M'}
+      - {tex: '\mu_R-\mu=\mu_R-(1-t)\,\mu_R-t\,\mu_M'}
+      - {tex: {fr: '\text{biais}=t\,(\mu_R-\mu_M)', en: '\text{bias}=t\,(\mu_R-\mu_M)'}, encadre: true}
+      - {tex: {fr: '0{,}4\times(40-65)=-10\ \text{points}', en: '0.4\times(40-65)=-10\ \text{points}'}}
+    croquis:
+      - {forme: segment, de: [10, 10], vers: [10, 90], a: [1, 0.2]}
+      - {forme: segment, de: [10, 40], vers: [30, 40], couleur: bleu, a: [1, 0.35]}
+      - {forme: formule, tex: '\mu_R', position: [48, 40], couleur: bleu, a: [1, 0.4]}
+      - {forme: segment, de: [10, 65], vers: [30, 65], couleur: orange, a: [1, 0.6]}
+      - {forme: formule, tex: '\mu_M', position: [48, 65], couleur: orange, a: [1, 0.65]}
+      - {forme: segment, de: [2, 50], vers: [66, 50], couleur: jaune, pointille: true, a: [2, 0.2]}
+      - {forme: formule, tex: '\mu', position: [80, 50], couleur: jaune, a: [2, 0.3]}
+      - {forme: fleche, de: [92, 50], vers: [92, 40], a: [3, 0.4]}
+    voix:
+      fr: ["Combien se trompe-t-on ? Démontrons-le. On coupe la population en deux. Ceux qui répondraient, R, et ceux qui manqueraient, M, en proportion t.",
+           "La vraie moyenne mu mélange les deux groupes. Un moins t fois la moyenne de ceux qui répondent, plus t fois la moyenne de ceux qui manquent.",
+           "Le sondage mesure seulement mu R. On calcule l'erreur, mu R moins mu, et on remplace mu par le mélange.",
+           "Mu R moins un moins t fois mu R, il reste t fois mu R. On met t en facteur. Le biais est la part des absents, multipliée par l'écart entre les deux groupes.",
+           "Ici, soixante-cinq pour cent des absents auraient dit oui. Zéro virgule quatre fois quarante moins soixante-cinq, cela fait moins dix points. C'est bien l'écart entre quarante et cinquante."]
+      en: ["How large is the error? Let us prove it. We split the population in two. Those who would respond, R, and those who would be missing, M, in proportion t.",
+           "The true mean mu mixes the two groups. One minus t times the mean of those who respond, plus t times the mean of those who are missing.",
+           "The poll only measures mu R. We compute the error, mu R minus mu, and we replace mu by the mixture.",
+           "Mu R minus one minus t times mu R leaves t times mu R. We factor out t. The bias is the share of missing people, multiplied by the gap between the two groups.",
+           "Here, sixty-five percent of the missing people would have said yes. Zero point four times forty minus sixty-five makes minus ten points. This is exactly the gap between forty and fifty."]
+
+  - type: definition
+    style: tableau
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "le poids de redressement", en: "the adjustment weight"}
+    taille_texte: 44
+    hypotheses:
+      fr: "Groupe h : N(h) personnes dans la population de taille N, r(h) répondants sur r.\nPost-stratifier : donner à chaque groupe sa vraie place dans la population."
+      en: "Group h: N(h) people in the population of size N, r(h) respondents out of r.\nPost-stratification: give each group its true place in the population."
+    formule: {fr: 'w_h=\dfrac{N_h}{r_h}\qquad g_h=\dfrac{\text{part dans la population}}{\text{part chez les répondants}}', en: 'w_h=\dfrac{N_h}{r_h}\qquad g_h=\dfrac{\text{share in the population}}{\text{share among respondents}}'}
+    lecture: {fr: "g > 1 : groupe trop rare ; g < 1 : groupe trop présent", en: "g > 1: group too rare; g < 1: group too present"}
+    voix:
+      fr: ["Voici la correction. Définition. Dans le groupe h, il y a N h personnes dans la population, et r h répondants. Post-stratifier, c'est donner à chaque groupe sa vraie place dans la population.",
+           "Le poids final w h est N h divisé par r h. C'est le nombre d'habitants que représente chaque répondant. Le poids relatif g h compare deux parts, celle du groupe dans la population, et celle du groupe chez les répondants. Un groupe trop rare reçoit un poids plus grand que un."]
+      en: ["Here is the correction. Definition. In group h, there are N h people in the population, and r h respondents. Post-stratification means giving each group its true place in the population.",
+           "The final weight w h is N h divided by r h. It is the number of inhabitants that each respondent stands for. The relative weight g h compares two shares, the share of the group in the population, and its share among the respondents. A group that is too rare gets a weight above one."]
+
+  - type: calcul
+    ecriture: main
+    titre: {fr: "EXEMPLE 1.2", en: "EXAMPLE 1.2"}
+    sous_titre: {fr: "les poids de Marvette", en: "Marvette's weights"}
+    cartouche: {fr: "5 000 jeunes : 200 réponses. 5 000 autres : 400 réponses.", en: "5,000 young: 200 answers. 5,000 others: 400 answers."}
+    lignes:
+      - {largeur: 1040, tex: {fr: 'w_1=\dfrac{5\,000}{200}=25\qquad w_2=\dfrac{5\,000}{400}=12{,}5', en: 'w_1=\dfrac{5{,}000}{200}=25\qquad w_2=\dfrac{5{,}000}{400}=12.5'}, a: [0, 0.2]}
+      - {largeur: 1040, tex: {fr: 'g_1=\dfrac{1/2}{200/600}=1{,}5\qquad g_2=\dfrac{1/2}{400/600}=0{,}75', en: 'g_1=\dfrac{1/2}{200/600}=1.5\qquad g_2=\dfrac{1/2}{400/600}=0.75'}, a: [1, 0.1]}
+      - {largeur: 900, tex: {fr: '\dfrac{160\times 1{,}5+80\times 0{,}75}{200\times 1{,}5+400\times 0{,}75}=\dfrac{240+60}{600}', en: '\dfrac{160\times 1.5+80\times 0.75}{200\times 1.5+400\times 0.75}=\dfrac{240+60}{600}'}, a: [2, 0.1]}
+    resultat: {tex: '50\,\%', a: [2, 0.85]}
+    voix:
+      fr: ["Calculons. Les jeunes sont cinq mille, pour deux cents réponses. Chaque jeune répondant représente vingt-cinq habitants. Chez les autres, cinq mille divisé par quatre cents, donc douze virgule cinq.",
+           "Pour les poids relatifs, les jeunes sont la moitié de la ville, mais un tiers des répondants. Un demi divisé par un tiers égale un virgule cinq. Pour les autres, un demi divisé par deux tiers égale zéro virgule soixante-quinze.",
+           "On refait le résultat avec les poids. Cent soixante oui fois un virgule cinq, plus quatre-vingts oui fois zéro virgule soixante-quinze, cela fait trois cents. En bas, la somme des poids est six cents. On obtient cinquante pour cent, la vraie valeur."]
+      en: ["Let us compute. There are five thousand young people, for two hundred answers. Each young respondent stands for twenty-five inhabitants. For the others, five thousand divided by four hundred, so twelve point five.",
+           "For the relative weights, young people are half of the town, but one third of the respondents. One half divided by one third equals one point five. For the others, one half divided by two thirds equals zero point seven five.",
+           "We compute the result again with the weights. One hundred and sixty yes times one point five, plus eighty yes times zero point seven five, makes three hundred. At the bottom, the sum of the weights is six hundred. We get fifty percent, the true value."]
+
+  - type: vecto
+    titre: {fr: "EN IMAGES", en: "IN PICTURES"}
+    sous_titre: {fr: "chaque réponse change de taille", en: "each answer changes size"}
+    animation: redressement
+    pleine: true
+    donnees:
+      personnes_par_point: 10
+      legende_oui: {fr: "en jaune : oui", en: "in yellow: yes"}
+      groupes:
+        - {nom: {fr: "Moins de 35 ans", en: "Under 35"}, contactes: 50, repondants: 20, oui: 16, oui_absents: 24}
+        - {nom: {fr: "35 ans et plus", en: "35 and over"}, contactes: 50, repondants: 40, oui: 8, oui_absents: 2}
+    etapes: [[0, 0.0], [1, 0.0], [2, 0.0], [3, 0.0], [4, 0.0], [5, 0.0]]
+    voix:
+      fr: ["Revoyons tout cela en images. Voici les mille personnes tirées. Chaque point en représente dix.",
+           "Les absents deviennent gris. Trois cents chez les jeunes, cent chez les autres.",
+           "Les oui sont en jaune, les non en bleu. Le résultat brut donne quarante pour cent.",
+           "Maintenant, on applique les poids. Les réponses des jeunes grossissent, celles des autres rétrécissent. Les deux groupes occupent enfin la même place.",
+           "Le résultat redressé remonte à cinquante pour cent.",
+           "Et si les absents avaient parlé ? Leurs réponses donneraient cinq cents oui sur mille, donc cinquante pour cent. Ici, la correction est exacte, car dans chaque groupe d'âge, les absents répondraient comme les présents."]
+      en: ["Let us see all this in pictures. Here are the one thousand people drawn. Each dot stands for ten of them.",
+           "The missing people turn grey. Three hundred among the young, one hundred among the others.",
+           "Yes answers are yellow, no answers are blue. The raw result gives forty percent.",
+           "Now we apply the weights. The answers of young people grow, those of the others shrink. The two groups finally take up the same space.",
+           "The weighted result goes up to fifty percent.",
+           "What if the missing people had spoken? Their answers would give five hundred yes out of one thousand, so fifty percent. Here, the correction is exact, because in each age group, the missing people would answer like the others."]
+
+  - type: demonstration
+    sous_titre: {fr: "pourquoi les poids corrigent", en: "why the weights work"}
+    enonce: {fr: "On veut que chaque groupe h pèse exactement N(h).", en: "We want each group h to weigh exactly N(h)."}
+    lignes:
+      - {tex: 'r_h\times w_h=r_h\times\dfrac{N_h}{r_h}=N_h'}
+      - {tex: '\hat{\mu}=\dfrac{r_1 w_1\,\bar{y}_1+r_2 w_2\,\bar{y}_2}{N}'}
+      - {tex: '\hat{\mu}=\dfrac{N_1}{N}\,\bar{y}_1+\dfrac{N_2}{N}\,\bar{y}_2', encadre: true}
+      - {tex: {fr: '0{,}5\times 80+0{,}5\times 20=50', en: '0.5\times 80+0.5\times 20=50'}}
+    voix:
+      fr: ["Pourquoi cela marche-t-il ? Au tableau. On veut que chaque groupe pèse son vrai effectif, N h.",
+           "Dans le groupe h, il y a r h répondants, et chacun pèse N h sur r h. Les r h se simplifient, et le groupe pèse bien N h.",
+           "L'estimation est la somme des réponses pondérées, divisée par N. Dans un groupe, la somme des réponses est le nombre de répondants fois leur moyenne, y barre. On multiplie par le poids, et on additionne les deux groupes.",
+           "Or on vient de voir que les répondants fois leur poids donnent l'effectif du groupe. L'estimation est donc la moyenne des groupes, avec leurs vraies parts dans la population.",
+           "Pour Marvette, un demi fois quatre-vingts plus un demi fois vingt égale cinquante. Mais attention, y barre est la moyenne des répondants du groupe. Si, dans un même groupe, les absents pensent autrement, une part du biais reste."]
+      en: ["Why does it work? Let us go to the board. We want each group to weigh its true size, N h.",
+           "In group h, there are r h respondents, and each one weighs N h over r h. The r h cancel out, and the group does weigh N h.",
+           "The estimate is the sum of the weighted answers, divided by N. Within a group, the sum of the answers is the number of respondents times their mean, y bar. We multiply by the weight, and we add up the two groups.",
+           "But we have just seen that the respondents times their weight give the size of the group. So the estimate is the mean of the groups, with their true shares in the population.",
+           "For Marvette, one half times eighty plus one half times twenty equals fifty. But be careful, y bar is the mean of the respondents of the group. If, within the same group, the missing people think differently, part of the bias remains."]
+
+  - type: erreur
+    titre: {fr: "ERREUR FRÉQUENTE", en: "COMMON MISTAKE"}
+    bulle: {fr: "Redressé, donc vrai !", en: "Weighted, so true!"}
+    faux: {fr: '\text{redressé}\Rightarrow\text{sans biais}', en: '\text{weighted}\Rightarrow\text{unbiased}'}
+    explication: {fr: '\dfrac{160+300\times 0{,}6}{500}=68\,\%', en: '\dfrac{160+300\times 0.6}{500}=68\,\%'}
+    cartouche: {fr: "Si 60 % seulement des jeunes absents disent oui, l'âge ne suffit plus.", en: "If only 60% of the missing young people say yes, age is not enough."}
+    correction: {fr: '0{,}5\times 68+0{,}5\times 20=44\neq 50', en: '0.5\times 68+0.5\times 20=44\neq 50'}
+    voix:
+      fr: ["Erreur fréquente, croire qu'un échantillon redressé vaut un échantillon parfait. Lina voit cinquante pour cent, et elle n'a plus aucun doute.",
+           "Imaginons que les jeunes absents paient un peu moins par téléphone, soixante pour cent au lieu de quatre-vingts. Chez les jeunes, la vraie part serait cent soixante plus cent quatre-vingts, sur cinq cents, soit soixante-huit pour cent.",
+           "La vérité serait alors quarante-quatre pour cent, et pas cinquante. Le redressement corrige seulement ce qui est lié aux variables utilisées. Et une variable sans lien avec la réponse, comme la première lettre du nom, ne corrige rien."]
+      en: ["A common mistake is believing that a weighted sample is as good as a perfect sample. Lina sees fifty percent, and she has no doubt left.",
+           "Imagine that the missing young people pay by phone a little less, sixty percent instead of eighty. Among the young, the true share would be one hundred and sixty plus one hundred and eighty, over five hundred, which is sixty-eight percent.",
+           "The truth would then be forty-four percent, not fifty. Weighting only corrects what is linked to the variables used. And a variable with no link to the answers, like the first letter of the name, corrects nothing."]
+
+  - type: tri
+    titre: {fr: "À TOI !", en: "YOUR TURN!"}
+    sous_titre: {fr: "exercice 1.1 · application", en: "exercise 1.1 · direct application"}
+    enonce: true
+    hauteur_case: 430
+    cases: [{fr: "TOTALE", en: "UNIT"}, {fr: "PARTIELLE", en: "ITEM"}, {fr: "AUTRE PROBLÈME", en: "OTHER PROBLEM"}]
+    cartes:
+      - {texte: {fr: "Cinq appels, personne", en: "Five calls, nobody"}, case: 0, a: [1, 0.1]}
+      - {texte: {fr: "Revenu : case vide", en: "Income: empty cell"}, case: 1, a: [2, 0.1]}
+      - {texte: {fr: "Sans téléphone, jamais tiré", en: "No phone, never drawn"}, case: 2, a: [3, 0.1]}
+      - {texte: {fr: "Refuse dès le bonjour", en: "Refuses right away"}, case: 0, a: [1, 0.6]}
+      - {texte: {fr: "S'arrête à la moitié", en: "Stops halfway"}, case: 1, a: [2, 0.6]}
+    bulle: {fr: "Pause !", en: "Pause!"}
+    a_bulle: [0, 0.7]
+    perso: lina-reflechie
+    voix:
+      fr: ["À toi ! Non-réponse totale, non-réponse partielle, ou autre problème ? Cinq appels et personne ne décroche. La case du revenu est vide. Une personne sans téléphone n'a jamais pu être tirée. Une autre refuse dès le bonjour. Une dernière s'arrête à la moitié. Mets la vidéo sur pause.",
+           "Personne ne décroche, ou la personne refuse tout de suite. On n'a aucune réponse, la non-réponse est totale.",
+           "Le revenu manque, ou la fin du questionnaire manque. On a une partie des réponses, la non-réponse est partielle.",
+           "La personne sans téléphone n'était pas dans la liste de départ. Ce n'est pas une non-réponse, c'est un défaut de couverture."]
+      en: ["Your turn! Unit nonresponse, item nonresponse, or another problem? Five calls and nobody picks up. The income cell is empty. A person without a phone could never be drawn. Another one refuses right away. A last one stops halfway. Pause the video.",
+           "Nobody picks up, or the person refuses at once. We have no answer at all, this is unit nonresponse.",
+           "The income is missing, or the end of the questionnaire is missing. We have some of the answers, this is item nonresponse.",
+           "The person without a phone was not on the initial list. This is not nonresponse, it is a coverage error."]
+
+  - type: exercice
+    ecriture: main
+    sous_titre: {fr: "exercice 1.2 · intermédiaire", en: "exercise 1.2 · intermediate"}
+    pause: 8
+    enonce:
+      fr: "Villages : 40 % des habitants, 25 % des réponses.\nOui : 30 % (villages), 70 % (ville). Redresse."
+      en: "Villages: 40% of inhabitants, 25% of answers.\nYes: 30% (villages), 70% (town). Adjust."
+    lignes:
+      - {largeur: 1000, tex: {fr: '0{,}25\times 30+0{,}75\times 70=60\ \text{(brut)}', en: '0.25\times 30+0.75\times 70=60\ \text{(raw)}'}, a: [1, 0.1]}
+      - {largeur: 1000, tex: {fr: 'g=\dfrac{40}{25}=1{,}6\quad\text{et}\quad\dfrac{60}{75}=0{,}8', en: 'g=\dfrac{40}{25}=1.6\quad\text{and}\quad\dfrac{60}{75}=0.8'}, a: [2, 0.1]}
+      - {largeur: 1000, tex: {fr: '0{,}4\times 30+0{,}6\times 70=12+42', en: '0.4\times 30+0.6\times 70=12+42'}, a: [3, 0.1]}
+    resultat: {tex: '54\,\%'}
+    voix:
+      fr: ["Exercice intermédiaire. Les villages comptent quarante pour cent des habitants, mais vingt-cinq pour cent des réponses. Trente pour cent des villageois disent oui, contre soixante-dix pour cent en ville. Calcule le résultat brut, les poids relatifs, puis le résultat redressé. Mets la vidéo sur pause.",
+           "Le résultat brut est un quart de trente plus trois quarts de soixante-dix, soit soixante pour cent.",
+           "Le poids des villages est quarante divisé par vingt-cinq, soit un virgule six. Celui de la ville est soixante divisé par soixante-quinze, soit zéro virgule huit.",
+           "Le résultat redressé utilise les vraies parts. Quarante pour cent de trente plus soixante pour cent de soixante-dix, soit douze plus quarante-deux, cinquante-quatre pour cent."]
+      en: ["Intermediate exercise. Villages hold forty percent of the inhabitants, but twenty-five percent of the answers. Thirty percent of villagers say yes, against seventy percent in town. Compute the raw result, the relative weights, then the weighted result. Pause the video.",
+           "The raw result is one quarter of thirty plus three quarters of seventy, which is sixty percent.",
+           "The weight of the villages is forty divided by twenty-five, which is one point six. The weight of the town is sixty divided by seventy-five, which is zero point eight.",
+           "The weighted result uses the true shares. Forty percent of thirty plus sixty percent of seventy, which is twelve plus forty-two, fifty-four percent."]
+
+  - type: exercice
+    ecriture: main
+    sous_titre: {fr: "exercice 1.3 · type examen", en: "exercise 1.3 · exam style"}
+    pause: 8
+    enonce:
+      fr: "Taux de réponse : 70 %. Dépense moyenne : 50 chez les\nrépondants, 30 chez les absents. Biais ? Vraie moyenne ?"
+      en: "Response rate: 70%. Mean spending: 50 for respondents,\n30 for the missing people. Bias? True mean?"
+    lignes:
+      - {largeur: 820, tex: {fr: 't=1-0{,}7=0{,}3', en: 't=1-0.7=0.3'}, a: [1, 0.1]}
+      - {largeur: 820, tex: {fr: '0{,}3\times(50-30)=6', en: '0.3\times(50-30)=6'}, a: [2, 0.1]}
+    resultat: {tex: '\mu=50-6=44', largeur: 520}
+    voix:
+      fr: ["Exercice de type examen. Le taux de réponse est de soixante-dix pour cent. Une étude complémentaire montre que la dépense moyenne est de cinquante chez les répondants, et de trente chez les absents. Quel est le biais, et quelle est la vraie moyenne ? Mets la vidéo sur pause.",
+           "La part des absents est un moins zéro virgule sept, soit zéro virgule trois.",
+           "Le biais est zéro virgule trois fois cinquante moins trente, donc zéro virgule trois fois vingt, soit six. Le sondage surestime la dépense.",
+           "La vraie moyenne est cinquante moins six, soit quarante-quatre. On vérifie, soixante-dix pour cent de cinquante plus trente pour cent de trente, trente-cinq plus neuf, égale bien quarante-quatre."]
+      en: ["Exam-style exercise. The response rate is seventy percent. A follow-up study shows that the mean spending is fifty for the respondents, and thirty for the missing people. What is the bias, and what is the true mean? Pause the video.",
+           "The share of missing people is one minus zero point seven, which is zero point three.",
+           "The bias is zero point three times fifty minus thirty, so zero point three times twenty, which is six. The survey overestimates the spending.",
+           "The true mean is fifty minus six, which is forty-four. As a check, seventy percent of fifty plus thirty percent of thirty, thirty-five plus nine, does equal forty-four."]
+
+  # ------------------------------------------------------------------ chapitre 2 · calage sur marges
+  - type: scene
+    titre: {fr: "CHAPITRE 2", en: "CHAPTER 2"}
+    sous_titre: {fr: "le calage sur marges", en: "calibration to margins"}
+    decor: gare-routiere
+    decor_trace: true
+    ambiance: rue-matin
+    profondeur: 24
+    objets: [{nom: loupe, x: 1000, y: 620, hauteur: 240, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: andrea-tablette, x: 330, hauteur: 560}]
+    bulles: [{texte: {fr: "Et l'âge ET le lieu ?", en: "What about age AND place?"}, x: 1340, y: 330, largeur: 460, a: [1, 0.1]}]
+    voix:
+      fr: ["Chapitre deux. Andrea refait l'enquête dans une autre ville, avec deux cents réponses. Cette fois, elle connaît deux répartitions de la population, par âge, et par lieu.",
+           "Elle voudrait corriger l'âge et le lieu en même temps. Mais elle ne connaît pas le croisement des deux, par exemple le nombre de jeunes dans les villages. Comment faire ?"]
+      en: ["Chapter two. Andrea runs the survey again in another town, with two hundred answers. This time, she knows two breakdowns of the population, by age, and by place.",
+           "She would like to correct age and place at the same time. But she does not know how the two cross, for example the number of young people in the villages. What can she do?"]
+
+  - type: definition
+    style: tableau
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "le calage sur marges", en: "calibration"}
+    taille_texte: 44
+    hypotheses:
+      fr: "Marge : la répartition connue d'une seule variable dans la population.\nCaler : modifier le moins possible les poids de départ d, pour que l'échantillon pondéré retrouve chaque total connu T."
+      en: "Margin: the known breakdown of a single variable in the population.\nCalibrating: changing the starting weights d as little as possible, so that the weighted sample recovers each known total T."
+    formule: {fr: '\sum_i w_i\,x_i=T_x\qquad w_i\ \text{proche de}\ d_i', en: '\sum_i w_i\,x_i=T_x\qquad w_i\ \text{close to}\ d_i'}
+    lecture: {fr: "Méthode par passages successifs : raking, en anglais", en: "Going back and forth between the margins: raking"}
+    voix:
+      fr: ["Définition. Une marge est la répartition connue d'une seule variable. Caler un échantillon, c'est modifier le moins possible les poids de départ, pour que l'échantillon pondéré retrouve chaque total connu de la population.",
+           "Pour chaque variable x utilisée, la somme des w i fois x i doit être égale au vrai total. Si x vaut un pour les jeunes et zéro pour les autres, cette somme est simplement le nombre pondéré de jeunes."]
+      en: ["Definition. A margin is the known breakdown of a single variable. Calibrating a sample means changing the starting weights as little as possible, so that the weighted sample recovers each known total of the population.",
+           "For each variable x that we use, the sum of w i times x i must equal the true total. If x is one for young people and zero for the others, this sum is simply the weighted number of young people."]
+
+  - type: escalier
+    titre: {fr: "MÉTHODE", en: "METHOD"}
+    sous_titre: {fr: "le calage pas à pas", en: "raking step by step"}
+    marches:
+      - {nom: {fr: "LIGNES", en: "ROWS"}, operation: '\times\dfrac{T}{\mathrm{total}}', resume: {fr: "on ajuste l'âge", en: "adjust for age"}, a: [1, 0.0]}
+      - {nom: {fr: "COLONNES", en: "COLUMNS"}, operation: '\times\dfrac{T}{\mathrm{total}}', resume: {fr: "on ajuste le lieu", en: "adjust for place"}, a: [2, 0.0]}
+      - {nom: {fr: "RECOMMENCER", en: "REPEAT"}, operation: '\mathrm{1,\ 2,\ 1,\ 2}', resume: {fr: "tant qu'il reste un écart", en: "while a gap remains"}, a: [3, 0.0]}
+      - {nom: {fr: "ARRÊTER", en: "STOP"}, operation: '\approx T', resume: {fr: "toutes les marges sont bonnes", en: "all the margins are right"}, a: [3, 0.6]}
+    voix:
+      fr: ["Voici la méthode. On corrige une marge après l'autre, et on recommence.",
+           "D'abord les lignes, ici l'âge. On multiplie chaque ligne par le total voulu, divisé par le total obtenu.",
+           "Ensuite les colonnes, ici le lieu, avec la même règle. Mais ce passage dérange un peu les lignes !",
+           "Alors on recommence, lignes, colonnes, lignes, colonnes. L'écart devient de plus en plus petit. On s'arrête quand toutes les marges sont bonnes."]
+      en: ["Here is the method. We correct one margin after the other, and we start again.",
+           "First the rows, here the age. We multiply each row by the target total, divided by the current total.",
+           "Then the columns, here the place, with the same rule. But this pass disturbs the rows a little!",
+           "So we start again, rows, columns, rows, columns. The gap gets smaller and smaller. We stop when all the margins are right."]
+
+  - type: calcul
+    ecriture: main
+    titre: {fr: "EXEMPLE 2.1", en: "EXAMPLE 2.1"}
+    sous_titre: {fr: "les deux premiers passages", en: "the first two passes"}
+    cartouche: {fr: "Départ : 25, 25 et 50, 100. Cibles : 80, 120 puis 110, 90.", en: "Start: 25, 25 and 50, 100. Targets: 80, 120 then 110, 90."}
+    lignes:
+      - {largeur: 1040, tex: {fr: '\dfrac{80}{50}=1{,}6\ \Rightarrow\ 40,\ 40\qquad \dfrac{120}{150}=0{,}8\ \Rightarrow\ 40,\ 80', en: '\dfrac{80}{50}=1.6\ \Rightarrow\ 40,\ 40\qquad \dfrac{120}{150}=0.8\ \Rightarrow\ 40,\ 80'}, a: [1, 0.05]}
+      - {largeur: 1040, tex: {fr: '\text{ville}:\ 40+40=80\qquad \dfrac{110}{80}=1{,}375\ \Rightarrow\ 55,\ 55', en: '\text{town}:\ 40+40=80\qquad \dfrac{110}{80}=1.375\ \Rightarrow\ 55,\ 55'}, a: [2, 0.05]}
+      - {largeur: 1040, tex: {fr: '\text{villages}:\ 40+80=120\qquad \dfrac{90}{120}=0{,}75\ \Rightarrow\ 30,\ 60', en: '\text{villages}:\ 40+80=120\qquad \dfrac{90}{120}=0.75\ \Rightarrow\ 30,\ 60'}, a: [2, 0.5]}
+      - {largeur: 520, tex: {fr: '\text{jeunes}:\ 55+30', en: '\text{young}:\ 55+30'}, a: [3, 0.1]}
+    resultat: {tex: '85\neq 80', a: [3, 0.45], largeur: 250}
+    voix:
+      fr: ["Andrea a cinquante réponses de jeunes, vingt-cinq en ville et vingt-cinq dans les villages. Et cent cinquante réponses des autres, cinquante et cent. Dans la population, il y a quarante pour cent de jeunes, et cinquante-cinq pour cent de gens en ville. Sur deux cents, cela fait quatre-vingts jeunes, et cent dix personnes en ville.",
+           "Premier passage, les lignes. Quatre-vingts divisé par cinquante égale un virgule six. Les jeunes passent à quarante et quarante. Cent vingt divisé par cent cinquante égale zéro virgule huit. Les autres passent à quarante et quatre-vingts.",
+           "Deuxième passage, les colonnes. En ville, il y a maintenant quatre-vingts, et on en veut cent dix. On multiplie par un virgule trois cent soixante-quinze, et on obtient cinquante-cinq et cinquante-cinq. Dans les villages, cent vingt au lieu de quatre-vingt-dix. On multiplie par zéro virgule soixante-quinze, cela donne trente et soixante.",
+           "On vérifie les lignes. Cinquante-cinq plus trente, quatre-vingt-cinq jeunes au lieu de quatre-vingts. L'écart est petit, mais il faut recommencer."]
+      en: ["Andrea has fifty answers from young people, twenty-five in town and twenty-five in the villages. And one hundred and fifty answers from the others, fifty and one hundred. In the population, forty percent are young, and fifty-five percent live in town. Out of two hundred, that makes eighty young people, and one hundred and ten people in town.",
+           "First pass, the rows. Eighty divided by fifty equals one point six. The young go to forty and forty. One hundred and twenty divided by one hundred and fifty equals zero point eight. The others go to forty and eighty.",
+           "Second pass, the columns. In town, we now have eighty, and we want one hundred and ten. We multiply by one point three seven five, and we get fifty-five and fifty-five. In the villages, one hundred and twenty instead of ninety. We multiply by zero point seven five, which gives thirty and sixty.",
+           "We check the rows. Fifty-five plus thirty, eighty-five young people instead of eighty. The gap is small, but we have to start again."]
+
+  - type: vecto
+    titre: {fr: "EXEMPLE 2.2", en: "EXAMPLE 2.2"}
+    sous_titre: {fr: "le calage jusqu'au bout", en: "raking to the end"}
+    animation: calage
+    pleine: true
+    donnees:
+      table: [[25, 25], [50, 100]]
+      cibles_lignes: [80, 120]
+      cibles_colonnes: [110, 90]
+      noms_lignes: [{fr: "jeunes", en: "young"}, {fr: "autres", en: "others"}]
+      noms_colonnes: [{fr: "ville", en: "town"}, {fr: "villages", en: "villages"}]
+      cycles: 2
+    etapes: [[0, 0.0], [1, 0.0], [2, 0.0], [3, 0.0], [4, 0.0]]
+    voix:
+      fr: ["Laissons tourner la méthode. Voici le tableau de départ, les totaux obtenus, et les cibles en jaune. À droite, on suit le plus grand écart entre un total et sa cible. Au départ, dix-sept points et demi.",
+           "Premier passage, les lignes. Chaque carré grandit ou rétrécit. Les totaux des lignes deviennent justes, ceux des colonnes ne le sont pas encore.",
+           "Deuxième passage, les colonnes. Il reste deux points et demi d'écart sur les lignes.",
+           "On recommence, lignes, puis colonnes. Après le quatrième passage, l'écart est inférieur à un dixième de point. Le calage a convergé, et il est très rapide.",
+           "Chaque réponse reçoit enfin son poids, l'effectif calé divisé par le nombre de réponses. Un jeune de la ville compte pour deux virgule zéro neuf. Un plus âgé des villages, pour zéro virgule soixante-deux."]
+      en: ["Let us run the method. Here is the starting table, the current totals, and the targets in yellow. On the right, we follow the largest gap between a total and its target. At the start, seventeen and a half points.",
+           "First pass, the rows. Each square grows or shrinks. The row totals become right, the column totals are not right yet.",
+           "Second pass, the columns. A gap of two and a half points remains on the rows.",
+           "We start again, rows, then columns. After the fourth pass, the gap is below one tenth of a point. The raking has converged, and it is very fast.",
+           "Each answer finally gets its weight, the calibrated count divided by the number of answers. A young person from the town counts for two point zero nine. An older person from the villages, for zero point six two."]
+
+  - type: tableau
+    titre: {fr: "EXEMPLE 2.3", en: "EXAMPLE 2.3"}
+    sous_titre: {fr: "le résultat calé", en: "the calibrated result"}
+    colonnes: [{fr: "Groupe", en: "Group"}, {fr: "Réponses", en: "Answers"}, {fr: "% de oui", en: "% yes"}, {fr: "Oui (brut)", en: "Yes (raw)"}, {fr: "Effectif calé", en: "Calibrated"}, {fr: "Oui (calé)", en: "Yes (calibrated)"}]
+    taille: 40
+    lignes:
+      - [{fr: "Jeunes, ville", en: "Young, town"}, "25", {fr: "80 %", en: "80%"}, "20", {fr: "52,2", en: "52.2"}, {fr: "41,8", en: "41.8"}]
+      - [{fr: "Jeunes, villages", en: "Young, villages"}, "25", {fr: "60 %", en: "60%"}, "15", {fr: "28", en: "28"}, {fr: "16,8", en: "16.8"}]
+      - [{fr: "Autres, ville", en: "Others, town"}, "50", {fr: "40 %", en: "40%"}, "20", {fr: "57,8", en: "57.8"}, {fr: "23,1", en: "23.1"}]
+      - [{fr: "Autres, villages", en: "Others, villages"}, "100", {fr: "20 %", en: "20%"}, "20", {fr: "62", en: "62"}, {fr: "12,4", en: "12.4"}]
+      - ["Total", "200", "", "75", "200", "94"]
+    a_lignes: {0: [0, 0.1], 1: [0, 0.25], 2: [0, 0.4], 3: [0, 0.55], 4: [0, 0.75]}
+    reponses: [4, 5]
+    a_reponses: {0: [1, 0.05], 1: [1, 0.2], 2: [1, 0.35], 3: [1, 0.5], 4: [1, 0.7]}
+    surligne: [{ligne: 4, a: [1, 0.8]}]
+    cartouche: {fr: "Brut : 75 / 200 = 37,5 %. Calé : 94 / 200 = 47 %.", en: "Raw: 75 / 200 = 37.5%. Calibrated: 94 / 200 = 47%."}
+    a_cartouche: [2, 0.1]
+    perso: andrea-montre
+    voix:
+      fr: ["Que devient le résultat ? Voici les réponses des quatre groupes. Quatre-vingts pour cent de oui chez les jeunes de la ville, vingt pour cent chez les plus âgés des villages. Au total, soixante-quinze oui sur deux cents.",
+           "Avec les effectifs calés, on multiplie chaque pourcentage par le nouvel effectif. Cinquante-deux virgule deux fois quatre-vingts pour cent font quarante et un virgule huit, et ainsi de suite. Le total devient environ quatre-vingt-quatorze oui.",
+           "Le résultat brut était trente-sept virgule cinq pour cent. Le résultat calé est quarante-sept pour cent, presque dix points de plus."]
+      en: ["What happens to the result? Here are the answers of the four groups. Eighty percent yes for young people in town, twenty percent for older people in the villages. In total, seventy-five yes out of two hundred.",
+           "With the calibrated counts, we multiply each percentage by the new count. Fifty-two point two times eighty percent makes forty-one point eight, and so on. The total becomes about ninety-four yes.",
+           "The raw result was thirty-seven point five percent. The calibrated result is forty-seven percent, almost ten points more."]
+
+  - type: demonstration
+    sous_titre: {fr: "pourquoi caler réduit l'erreur", en: "why calibration reduces the error"}
+    enonce: {fr: "Chaque réponse y suit une droite, plus un reste e.", en: "Each answer y follows a line, plus a residual e."}
+    lignes:
+      - {tex: 'y_i=a+b\,x_i+e_i'}
+      - {tex: '\sum w_i\,y_i=a\sum w_i+b\sum w_i\,x_i+\sum w_i\,e_i'}
+      - {tex: '\sum w_i\,y_i=a\,N+b\,T_x+\sum w_i\,e_i', encadre: true}
+      - {texte: {fr: "Les deux premiers termes sont exacts : seul e peut tromper.", en: "The first two terms are exact: only e can mislead us."}, taille: 40}
+    voix:
+      fr: ["Pourquoi le calage aide-t-il autant ? Supposons que chaque réponse y dépende d'une variable x connue, comme sur une droite de régression.",
+           "On écrit y i égale a plus b x i, plus un reste e i.",
+           "On multiplie par les poids, et on additionne. La somme se coupe en trois morceaux.",
+           "Or l'échantillon est calé. La somme des poids est exactement N, et la somme des w i x i est exactement le vrai total, T x.",
+           "Les deux premiers morceaux sont donc parfaits, sans aucune erreur. L'erreur vient seulement des restes. Plus les variables de calage expliquent la réponse, plus les restes sont petits. Dans l'exemple d'Andrea, l'âge et le lieu expliquent tout, et quarante-sept pour cent est la valeur exacte."]
+      en: ["Why does calibration help so much? Suppose that each answer y depends on a known variable x, as on a regression line.",
+           "We write y i equals a plus b x i, plus a residual e i.",
+           "We multiply by the weights, and we add everything up. The sum splits into three pieces.",
+           "Now the sample is calibrated. The sum of the weights is exactly N, and the sum of w i x i is exactly the true total, T x.",
+           "So the first two pieces are perfect, with no error at all. The error only comes from the residuals. The better the calibration variables explain the answer, the smaller the residuals. In Andrea's example, age and place explain everything, and forty-seven percent is the exact value."]
+
+  - type: erreur
+    titre: {fr: "ERREUR FRÉQUENTE", en: "COMMON MISTAKE"}
+    bulle: {fr: "Je cale sur 12 critères !", en: "I use 12 criteria!"}
+    faux: {fr: '\text{plus de marges}\Rightarrow\text{mieux}', en: '\text{more margins}\Rightarrow\text{better}'}
+    explication: {fr: '\text{poids de }0{,}2\ \text{à}\ 8', en: '\text{weights from }0.2\ \text{to}\ 8'}
+    cartouche: {fr: "Une seule personne compte alors autant que 40 autres.", en: "One person then counts as much as 40 others."}
+    correction: {fr: '\dfrac{8}{0{,}2}=40\ \Rightarrow\ \text{moins précis}', en: '\dfrac{8}{0.2}=40\ \Rightarrow\ \text{less precise}'}
+    voix:
+      fr: ["Erreur fréquente, caler sur le plus de critères possible. Lina en veut douze, pour ne rien oublier.",
+           "Avec trop de critères, certains groupes deviennent minuscules, et les poids explosent. S'ils vont de zéro virgule deux à huit, une personne compte autant que quarante autres.",
+           "Le résultat dépend alors de quelques réponses, et la précision s'effondre. On garde peu de variables, bien liées à la question et à la non-réponse, et on limite souvent les poids extrêmes. Reste à mesurer cette perte, c'est le chapitre trois."]
+      en: ["A common mistake is calibrating to as many criteria as possible. Lina wants twelve of them, so as not to forget anything.",
+           "With too many criteria, some groups become tiny, and the weights explode. If they go from zero point two to eight, one person counts as much as forty others.",
+           "The result then depends on a few answers, and precision collapses. We keep few variables, closely linked to the question and to nonresponse, and we often limit extreme weights. We still have to measure this loss, and that is chapter three."]
+
+  - type: exercice
+    ecriture: main
+    sous_titre: {fr: "exercice 2.1 · application", en: "exercise 2.1 · direct application"}
+    pause: 8
+    enonce:
+      fr: "Une ligne contient 30 et 10 réponses. Sa cible est 60.\nEffectifs après le passage en lignes ?"
+      en: "A row holds 30 and 10 answers. Its target is 60.\nCounts after the row pass?"
+    lignes:
+      - {largeur: 820, tex: '30+10=40', a: [1, 0.1]}
+      - {largeur: 820, tex: {fr: '\dfrac{60}{40}=1{,}5', en: '\dfrac{60}{40}=1.5'}, a: [2, 0.1]}
+      - {largeur: 820, tex: {fr: '30\times 1{,}5=45\qquad 10\times 1{,}5=15', en: '30\times 1.5=45\qquad 10\times 1.5=15'}, a: [3, 0.05]}
+    resultat: {tex: '45+15=60'}
+    voix:
+      fr: ["Exercice d'application. Dans un tableau, une ligne contient trente et dix réponses. Le total voulu pour cette ligne est soixante. Que deviennent les deux effectifs après le passage en lignes ? Mets la vidéo sur pause.",
+           "On calcule d'abord le total de la ligne. Trente plus dix égale quarante.",
+           "Le facteur est le total voulu divisé par le total obtenu. Soixante divisé par quarante égale un virgule cinq.",
+           "On multiplie chaque case. Trente devient quarante-cinq, dix devient quinze. Et quarante-cinq plus quinze égale bien soixante."]
+      en: ["Application exercise. In a table, a row holds thirty and ten answers. The target total for this row is sixty. What do the two counts become after the row pass? Pause the video.",
+           "First, we compute the total of the row. Thirty plus ten equals forty.",
+           "The factor is the target total divided by the current total. Sixty divided by forty equals one point five.",
+           "We multiply each cell. Thirty becomes forty-five, ten becomes fifteen. And forty-five plus fifteen does equal sixty."]
+
+  - type: qcm
+    sous_titre: {fr: "exercice 2.2 · type examen", en: "exercise 2.2 · exam style"}
+    pause: 8
+    enonce:
+      fr: "Un échantillon est calé sur l'âge et la région. Quelle affirmation est vraie ?"
+      en: "A sample is calibrated to age and region. Which statement is true?"
+    choix:
+      - {fr: "Il n'a plus aucun biais de non-réponse.", en: "It has no nonresponse bias left."}
+      - {fr: "Le croisement de l'âge et de la région est exact.", en: "The age by region table is exact too."}
+      - {fr: "Il retrouve les totaux connus par âge et par région.", en: "It recovers the known totals by age and by region."}
+      - {fr: "Tous les répondants ont le même poids.", en: "All respondents have the same weight."}
+    bonne: 2
+    barrer: [{choix: 0, a: [1, 0.05]}, {choix: 1, a: [1, 0.4]}, {choix: 3, a: [1, 0.75]}]
+    a_bonne: [2, 0.1]
+    voix:
+      fr: ["Exercice de type examen. Un échantillon est calé sur l'âge et sur la région. Quelle affirmation est vraie ? Lis bien les quatre propositions, et mets la vidéo sur pause.",
+           "La phrase A est fausse, car un biais lié à une autre variable peut rester. La phrase B est fausse, car on connaît seulement les marges, pas le croisement. La phrase D est fausse, puisque les poids changent d'un groupe à l'autre.",
+           "La bonne réponse est C. Par construction, l'échantillon calé retrouve chaque total connu, par âge, et par région. C'est exactement la définition."]
+      en: ["Exam-style exercise. A sample is calibrated to age and to region. Which statement is true? Read the four statements carefully, and pause the video.",
+           "Sentence A is false, because a bias linked to another variable may remain. Sentence B is false, because we only know the margins, not how they cross. Sentence D is false, since the weights change from one group to another.",
+           "The right answer is C. By construction, the calibrated sample recovers each known total, by age, and by region. This is exactly the definition."]
+
+  # ------------------------------------------------------------------ chapitre 3 · variance sous plan complexe
+  - type: scene
+    titre: {fr: "CHAPITRE 3", en: "CHAPTER 3"}
+    sous_titre: {fr: "la vraie précision d'une enquête", en: "the true precision of a survey"}
+    decor: salle-de-classe
+    decor_trace: true
+    ambiance: salle-de-classe
+    profondeur: 24
+    objets: [{nom: calculatrice, x: 1000, y: 600, hauteur: 250, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: lina-determinee, x: 330, hauteur: 520}]
+    bulles: [{texte: {fr: "1\u00a0000 réponses, 1\u00a0000 informations ?", en: "1,000 answers, 1,000 pieces of information?"}, x: 1330, y: 340, largeur: 480, a: [0, 0.4]}]
+    voix:
+      fr: ["Chapitre trois. Lina a une enquête de mille réponses, avec des poids, et des villages entiers interrogés. Elle applique la formule habituelle de l'erreur standard.",
+           "Cette formule suppose un tirage aléatoire simple, avec des réponses indépendantes et de même poids. Ici, elle est trop optimiste. Il nous faut un nombre qui mesure cette perte."]
+      en: ["Chapter three. Lina has a survey of one thousand answers, with weights, and whole villages interviewed. She applies the usual formula for the standard error.",
+           "This formula assumes simple random sampling, with independent answers and equal weights. Here, it is too optimistic. We need a number that measures this loss."]
+
+  - type: definition
+    style: tableau
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "l'effet de plan", en: "the design effect"}
+    taille_texte: 44
+    hypotheses:
+      fr: "Effet de plan : variance de l'estimation avec le vrai plan, divisée par la variance d'un tirage aléatoire simple de même taille n.\nTaille efficace : la taille du tirage simple qui serait aussi précis."
+      en: "Design effect: variance of the estimate under the actual design, divided by the variance under simple random sampling with the same size n.\nEffective size: the size of the simple random sample that would be as precise."
+    formule: {fr: '\mathrm{deff}=\dfrac{V_{\text{plan}}}{V_{\text{simple}}}\qquad n_{\text{eff}}=\dfrac{n}{\mathrm{deff}}', en: '\mathrm{deff}=\dfrac{V_{\text{design}}}{V_{\text{simple}}}\qquad n_{\text{eff}}=\dfrac{n}{\mathrm{deff}}'}
+    lecture: {fr: "Erreur standard : multipliée par la racine de deff", en: "Standard error: multiplied by the square root of deff"}
+    voix:
+      fr: ["Définition. L'effet de plan est un rapport de deux variances. En haut, celle de l'estimation avec le vrai plan de sondage. En bas, celle d'un tirage aléatoire simple de même taille. La taille efficace est la taille du tirage simple qui serait aussi précis.",
+           "Elle est égale à n divisé par l'effet de plan. Un effet de plan de deux veut dire que la moitié des réponses n'apporte rien de neuf. Et comme l'erreur standard est la racine de la variance, elle est multipliée par la racine de l'effet de plan."]
+      en: ["Definition. The design effect is a ratio of two variances. On top, the variance of the estimate under the actual design. At the bottom, the variance under simple random sampling with the same size. The effective size is the size of the simple random sample that would be as precise.",
+           "It equals n divided by the design effect. A design effect of two means that half of the answers bring nothing new. And since the standard error is the square root of the variance, it is multiplied by the square root of the design effect."]
+
+  - type: demonstration
+    sous_titre: {fr: "les poids inégaux, formule de Kish", en: "unequal weights, Kish's formula"}
+    enonce: {fr: "Réponses indépendantes, de même variance ; poids fixés.", en: "Independent answers, same variance; fixed weights."}
+    lignes:
+      - {tex: 'V_{w}=\dfrac{\sum w_i^2\,\sigma^2}{(\sum w_i)^2}\qquad V_{\mathrm{simple}}=\dfrac{\sigma^2}{n}'}
+      - {tex: '\mathrm{deff}=\dfrac{V_w}{V_{\mathrm{simple}}}=\dfrac{n\sum w_i^2}{(\sum w_i)^2}'}
+      - {tex: '\mathrm{deff}=\dfrac{(\sum w_i^2)/n}{\bar{w}^2}=\dfrac{\bar{w}^2+\sigma_w^2}{\bar{w}^2}'}
+      - {tex: '\mathrm{deff}=1+(\sigma_w/\bar{w})^2=1+CV^2', encadre: true}
+    voix:
+      fr: ["Première cause de perte, les poids inégaux. Démontrons la formule de Leslie Kish. Les réponses sont indépendantes, avec la même variance sigma carré, et les poids sont fixés.",
+           "On cherche la variance de la moyenne pondérée. Une constante sort au carré, et les variances s'ajoutent. On obtient la somme des w carrés fois sigma carré, sur le carré de la somme des poids.",
+           "On divise par sigma carré sur n, la variance du tirage simple. Sigma carré disparaît. Il reste n fois la somme des carrés, sur le carré de la somme.",
+           "On divise en haut et en bas par n carré. En haut, la moyenne des carrés est le carré de la moyenne plus la variance des poids. En bas, il reste le carré de la moyenne.",
+           "L'effet de plan est donc un plus le carré du coefficient de variation des poids, c'est-à-dire leur écart-type divisé par leur moyenne. Des poids tous égaux donnent un, et aucune perte."]
+      en: ["The first cause of loss is unequal weights. Let us prove Leslie Kish's formula. The answers are independent, with the same variance sigma squared, and the weights are fixed.",
+           "We want the variance of the weighted mean. A constant comes out squared, and the variances add up. We get the sum of the squared weights times sigma squared, over the square of the sum of the weights.",
+           "We divide by sigma squared over n, the variance under simple random sampling. Sigma squared vanishes. We are left with n times the sum of the squares, over the square of the sum.",
+           "We divide the top and the bottom by n squared. On top, the mean of the squares is the square of the mean plus the variance of the weights. At the bottom, the square of the mean remains.",
+           "So the design effect is one plus the square of the coefficient of variation of the weights, which means their standard deviation divided by their mean. Equal weights give one, and no loss."]
+
+  - type: calcul
+    ecriture: main
+    titre: {fr: "EXEMPLE 3.1", en: "EXAMPLE 3.1"}
+    sous_titre: {fr: "le sondage de Marvette", en: "Marvette's poll"}
+    cartouche: {fr: "200 réponses de poids 1,5 et 400 réponses de poids 0,75", en: "200 answers with weight 1.5 and 400 answers with weight 0.75"}
+    lignes:
+      - {largeur: 1020, tex: {fr: '\sum w_i=200\times 1{,}5+400\times 0{,}75=600', en: '\sum w_i=200\times 1.5+400\times 0.75=600'}, a: [0, 0.35]}
+      - {largeur: 1020, tex: {fr: '\sum w_i^2=200\times 2{,}25+400\times 0{,}5625=675', en: '\sum w_i^2=200\times 2.25+400\times 0.5625=675'}, a: [1, 0.05]}
+      - {largeur: 780, tex: {fr: '\mathrm{deff}=\dfrac{600\times 675}{600^2}=\dfrac{675}{600}=1{,}125', en: '\mathrm{deff}=\dfrac{600\times 675}{600^2}=\dfrac{675}{600}=1.125'}, a: [2, 0.05]}
+    resultat: {tex: {fr: 'n_{\text{eff}}=\dfrac{600}{1{,}125}\approx 533', en: 'n_{\text{eff}}=\dfrac{600}{1.125}\approx 533'}, a: [3, 0.1], largeur: 420}
+    voix:
+      fr: ["Reprenons le sondage de Marvette, six cents réponses redressées. La somme des poids est deux cents fois un virgule cinq, plus quatre cents fois zéro virgule soixante-quinze, soit six cents.",
+           "La somme des carrés est deux cents fois deux virgule vingt-cinq, plus quatre cents fois zéro virgule cinq mille six cent vingt-cinq. Quatre cent cinquante plus deux cent vingt-cinq égale six cent soixante-quinze.",
+           "L'effet de plan est six cents fois six cent soixante-quinze, sur six cents au carré. Il vaut un virgule cent vingt-cinq.",
+           "Six cents divisé par un virgule cent vingt-cinq donne environ cinq cent trente-trois. Le redressement a enlevé dix points de biais, et il coûte l'équivalent de soixante-sept réponses. C'est un très bon échange !"]
+      en: ["Let us go back to Marvette's poll, six hundred weighted answers. The sum of the weights is two hundred times one point five, plus four hundred times zero point seven five, which is six hundred.",
+           "The sum of the squares is two hundred times two point two five, plus four hundred times zero point five six two five. Four hundred and fifty plus two hundred and twenty-five equals six hundred and seventy-five.",
+           "The design effect is six hundred times six hundred and seventy-five, over six hundred squared. It equals one point one two five.",
+           "Six hundred divided by one point one two five gives about five hundred and thirty-three. The weighting removed ten points of bias, and it costs the equivalent of sixty-seven answers. That is a very good trade!"]
+
+  - type: demonstration
+    sous_titre: {fr: "l'effet de grappe", en: "the cluster effect"}
+    enonce: {fr: "m personnes d'un même village ; deux réponses ont pour corrélation rho.", en: "m people from the same village; two answers have correlation rho."}
+    lignes:
+      - {tex: '\mathrm{Var}(y_1+\cdots+y_m)=m\,\sigma^2+m(m-1)\,\rho\,\sigma^2'}
+      - {tex: '\mathrm{Var}(\bar{y})=\dfrac{\sigma^2}{m}\,\left[1+(m-1)\,\rho\right]'}
+      - {tex: '\mathrm{deff}=1+(m-1)\,\rho', encadre: true}
+    largeur_croquis: 400
+    croquis:
+      - {forme: cercle, centre: [50, 52], rayon: 44, a: [0, 0.3]}
+      - {forme: cercle, centre: [32, 66], rayon: 5, plein: true, couleur: jaune, a: [0, 0.45]}
+      - {forme: cercle, centre: [68, 66], rayon: 5, plein: true, couleur: jaune, a: [0, 0.5]}
+      - {forme: cercle, centre: [32, 38], rayon: 5, plein: true, couleur: jaune, a: [0, 0.55]}
+      - {forme: cercle, centre: [68, 38], rayon: 5, plein: true, couleur: jaune, a: [0, 0.6]}
+      - {forme: segment, de: [38, 66], vers: [62, 66], couleur: bleu, a: [1, 0.35]}
+      - {forme: segment, de: [32, 44], vers: [32, 60], couleur: bleu, a: [1, 0.4]}
+      - {forme: segment, de: [37, 42], vers: [63, 62], couleur: bleu, a: [1, 0.45]}
+      - {forme: formule, tex: '\rho', position: [50, 76], couleur: bleu, a: [1, 0.55]}
+    voix:
+      fr: ["Deuxième cause de perte, les grappes. On interroge m personnes dans un même village. Elles se ressemblent, et leurs réponses ont entre elles une corrélation rho.",
+           "La variance de la somme contient m variances, plus toutes les covariances. Il y a m fois m moins un couples ordonnés, et chaque covariance vaut rho sigma carré.",
+           "On divise par m carré pour passer à la moyenne, et on met sigma carré sur m en facteur. Entre crochets, il reste un plus m moins un fois rho.",
+           "Avec des réponses indépendantes, on aurait seulement sigma carré sur m. L'effet de plan est donc un plus m moins un, fois rho. La formule reste la même avec plusieurs villages de même taille, tirés indépendamment."]
+      en: ["The second cause of loss is clusters. We interview m people in the same village. They are similar, and their answers have a correlation rho with each other.",
+           "The variance of the sum contains m variances, plus all the covariances. There are m times m minus one ordered pairs, and each covariance equals rho sigma squared.",
+           "We divide by m squared to get the mean, and we factor out sigma squared over m. Between the brackets, one plus m minus one times rho remains.",
+           "With independent answers, we would only have sigma squared over m. So the design effect is one plus m minus one, times rho. The formula stays the same with several villages of equal size, drawn independently."]
+
+  - type: vecto
+    titre: {fr: "EXEMPLE 3.2", en: "EXAMPLE 3.2"}
+    sous_titre: {fr: "50 villages, 20 personnes par village", en: "50 villages, 20 people per village"}
+    animation: taille_efficace
+    pleine: true
+    donnees: {n: 1000, taille_grappe: 20, rho: 0.05, axe_m: {max: 60, pas: 10}}
+    etapes: [[0, 0.0], [1, 0.0], [2, 0.0], [3, 0.0]]
+    voix:
+      fr: ["Voici mille réponses, prises dans cinquante villages, avec vingt personnes par village. Si les voisins ne se ressemblaient pas du tout, mille réponses vaudraient mille réponses.",
+           "Prenons une petite ressemblance, rho égale zéro virgule zéro cinq. La taille efficace s'effondre quand on interroge plus de personnes au même endroit.",
+           "Lisons la courbe à vingt. L'effet de plan est un plus dix-neuf fois zéro virgule zéro cinq, soit un virgule quatre-vingt-quinze.",
+           "Mille divisé par un virgule quatre-vingt-quinze donne environ cinq cent treize. Presque la moitié des réponses n'apporte rien de neuf ! Mieux vaut plus de villages, et moins de personnes par village."]
+      en: ["Here are one thousand answers, taken in fifty villages, with twenty people per village. If neighbours were not similar at all, one thousand answers would be worth one thousand answers.",
+           "Take a small similarity, rho equals zero point zero five. The effective size collapses when we interview more people in the same place.",
+           "Let us read the curve at twenty. The design effect is one plus nineteen times zero point zero five, which is one point nine five.",
+           "One thousand divided by one point nine five gives about five hundred and thirteen. Almost half of the answers bring nothing new! It is better to have more villages, and fewer people per village."]
+
+  - type: definition
+    style: tableau
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "les poids de réplication", en: "replicate weights"}
+    taille_texte: 42
+    hypotheses:
+      fr: "On refait l'estimation avec k jeux de poids légèrement différents, puis on mesure comment le résultat bouge.\nJackknife : on retire une grappe à la fois. Bootstrap : on retire au sort des grappes, avec remise."
+      en: "We compute the estimate again with k slightly different sets of weights, then we measure how the result moves.\nJackknife: we leave out one cluster at a time. Bootstrap: we redraw clusters at random, with replacement."
+    formule: {fr: '\hat{V}_{\text{jackknife}}=\dfrac{k-1}{k}\sum_{j=1}^{k}\left(\hat{\theta}_{(j)}-\hat{\theta}\right)^2', en: '\hat{V}_{\text{jackknife}}=\dfrac{k-1}{k}\sum_{j=1}^{k}\left(\hat{\theta}_{(j)}-\hat{\theta}\right)^2'}
+    lecture: {fr: "Résultat sans la grappe j, moins résultat complet", en: "Result without cluster j, minus full result"}
+    voix:
+      fr: ["En pratique, une enquête mélange strates, grappes et poids calés, et aucune formule simple ne suffit. On utilise alors des poids de réplication. On refait l'estimation avec plusieurs jeux de poids, et on regarde comment le résultat bouge. Le jackknife retire une grappe à la fois. Le bootstrap tire de nouvelles grappes au hasard, avec remise.",
+           "Pour le jackknife, thêta chapeau j est le résultat sans la grappe j. On additionne les carrés des écarts au résultat complet, puis on multiplie par k moins un sur k. De grandes enquêtes publiques fournissent ces poids avec leurs données. La grande enquête annuelle du bureau du recensement américain en donne quatre-vingts jeux, avec sa propre formule."]
+      en: ["In practice, a survey mixes strata, clusters and calibrated weights, and no simple formula is enough. So we use replicate weights. We compute the estimate again with several sets of weights, and we watch how the result moves. The jackknife leaves out one cluster at a time. The bootstrap draws new clusters at random, with replacement.",
+           "For the jackknife, theta hat j is the result without cluster j. We add up the squared gaps to the full result, then we multiply by k minus one over k. Large public surveys provide these weights with their data. The yearly American Community Survey gives eighty sets of them, with its own formula."]
+
+  - type: vecto
+    titre: {fr: "EXEMPLE 3.3", en: "EXAMPLE 3.3"}
+    sous_titre: {fr: "le jackknife, village par village", en: "the jackknife, village by village"}
+    animation: jackknife
+    pleine: true
+    donnees: {valeurs: [41, 50, 56, 53], noms: ["A", "B", "C", "D"], axe: {min: 0, max: 60, pas: 10}}
+    etapes: [[0, 0.0], [1, 0.0], [2, 0.0], [3, 0.0]]
+    voix:
+      fr: ["Un petit exemple, pour tout calculer. Quatre villages, cent réponses dans chacun. Les pourcentages de oui sont quarante et un, cinquante, cinquante-six et cinquante-trois. Leur moyenne est cinquante.",
+           "On retire le village A. La moyenne des trois autres est cent cinquante-neuf divisé par trois, soit cinquante-trois. Sans le village B, on trouve cinquante. Sans le village C, quarante-huit. Et sans le village D, quarante-neuf.",
+           "Les écarts à cinquante sont trois, zéro, moins deux et moins un. Leurs carrés sont neuf, zéro, quatre et un. Leur somme est quatorze.",
+           "La variance estimée est trois quarts de quatorze, soit dix virgule cinq. Sa racine donne l'erreur standard, environ trois virgule vingt-quatre points."]
+      en: ["Here is a small example, so that we can compute everything. Four villages, one hundred answers in each. The percentages of yes are forty-one, fifty, fifty-six and fifty-three. Their mean is fifty.",
+           "We leave out village A. The mean of the three others is one hundred and fifty-nine divided by three, which is fifty-three. Without village B, we find fifty. Without village C, forty-eight. And without village D, forty-nine.",
+           "The gaps to fifty are three, zero, minus two and minus one. Their squares are nine, zero, four and one. Their sum is fourteen.",
+           "The estimated variance is three quarters of fourteen, which is ten point five. Its square root gives the standard error, about three point two four points."]
+
+  - type: calcul
+    ecriture: main
+    titre: {fr: "EXEMPLE 3.4", en: "EXAMPLE 3.4"}
+    sous_titre: {fr: "la formule habituelle se trompe", en: "the usual formula is wrong"}
+    lignes:
+      - {largeur: 1290, tex: {fr: '\sqrt{\dfrac{50\times 50}{400}}=\sqrt{6{,}25}=2{,}5\ \text{points}', en: '\sqrt{\dfrac{50\times 50}{400}}=\sqrt{6.25}=2.5\ \text{points}'}, a: [0, 0.3]}
+      - {largeur: 1290, tex: {fr: '\mathrm{deff}=\dfrac{10{,}5}{6{,}25}=1{,}68', en: '\mathrm{deff}=\dfrac{10.5}{6.25}=1.68'}, a: [1, 0.1]}
+    resultat: {tex: {fr: 'n_{\text{eff}}=\dfrac{400}{1{,}68}\approx 238', en: 'n_{\text{eff}}=\dfrac{400}{1.68}\approx 238'}, a: [2, 0.05], largeur: 520}
+    voix:
+      fr: ["Comparons avec la formule du tirage simple, pour quatre cents réponses et cinquante pour cent de oui. La racine de cinquante fois cinquante sur quatre cents vaut deux virgule cinq points.",
+           "Cette formule oublie que les voisins se ressemblent. L'effet de plan est le rapport des variances, dix virgule cinq sur six virgule vingt-cinq, soit un virgule soixante-huit.",
+           "La taille efficace est quatre cents divisé par un virgule soixante-huit, environ deux cent trente-huit. Quatre villages suffisent pour apprendre le calcul. Une vraie enquête en utilise bien plus, car une variance estimée avec quatre grappes est elle-même très incertaine."]
+      en: ["Let us compare with the formula for simple random sampling, for four hundred answers and fifty percent yes. The square root of fifty times fifty over four hundred equals two point five points.",
+           "This formula forgets that neighbours are similar. The design effect is the ratio of the variances, ten point five over six point two five, which is one point six eight.",
+           "The effective size is four hundred divided by one point six eight, about two hundred and thirty-eight. Four villages are enough to learn the computation. A real survey uses many more, because a variance estimated from four clusters is itself very uncertain."]
+
+  - type: erreur
+    titre: {fr: "ERREUR FRÉQUENTE", en: "COMMON MISTAKE"}
+    bulle: {fr: "n = 10\u00a0000 !", en: "n = 10,000!"}
+    faux: {fr: '\sqrt{\dfrac{50\times 50}{10\,000}}=0{,}5\ \text{point}', en: '\sqrt{\dfrac{50\times 50}{10{,}000}}=0.5\ \text{point}'}
+    explication: {fr: 'n\neq\sum w_i', en: 'n\neq\sum w_i'}
+    cartouche: {fr: "Les poids disent qui l'on représente, pas combien ont répondu.", en: "Weights tell who is represented, not how many answered."}
+    correction: {fr: '\sqrt{\dfrac{50\times 50}{533}}\approx 2{,}2\ \text{points}', en: '\sqrt{\dfrac{50\times 50}{533}}\approx 2.2\ \text{points}'}
+    voix:
+      fr: ["Erreur fréquente, prendre la somme des poids pour la taille de l'échantillon. Avec les poids finaux de Marvette, vingt-cinq et douze virgule cinq, la somme est dix mille. Lina trouve une erreur standard d'un demi-point.",
+           "Mais six cents personnes ont répondu, pas dix mille ! Et l'on a vu que ces six cents réponses en valent cinq cent trente-trois. La bonne erreur standard est environ deux virgule deux points, quatre fois plus."]
+      en: ["A common mistake is taking the sum of the weights for the sample size. With Marvette's final weights, twenty-five and twelve point five, the sum is ten thousand. Lina finds a standard error of half a point.",
+           "But six hundred people answered, not ten thousand! And we saw that these six hundred answers are worth five hundred and thirty-three. The right standard error is about two point two points, four times as large."]
+
+  - type: exercice
+    ecriture: main
+    sous_titre: {fr: "exercice 3.1 · application", en: "exercise 3.1 · direct application"}
+    pause: 8
+    enonce:
+      fr: "1 360 réponses. Les poids ont un coefficient de\nvariation de 0,6. Effet de plan ? Taille efficace ?"
+      en: "1,360 answers. The weights have a coefficient of\nvariation of 0.6. Design effect? Effective size?"
+    lignes:
+      - {largeur: 820, tex: {fr: '\mathrm{deff}=1+0{,}6^2=1{,}36', en: '\mathrm{deff}=1+0.6^2=1.36'}, a: [1, 0.1]}
+    resultat: {tex: {fr: '\dfrac{1\,360}{1{,}36}=1\,000', en: '\dfrac{1{,}360}{1.36}=1{,}000'}, largeur: 480}
+    voix:
+      fr: ["Exercice d'application. Une enquête compte mille trois cent soixante réponses. Le coefficient de variation des poids est zéro virgule six. Quel est l'effet de plan, et quelle est la taille efficace ? Mets la vidéo sur pause.",
+           "On applique la formule de Kish. Un plus zéro virgule six au carré, donc un plus zéro virgule trente-six, soit un virgule trente-six.",
+           "La taille efficace est mille trois cent soixante divisé par un virgule trente-six, soit exactement mille."]
+      en: ["Application exercise. A survey has one thousand three hundred and sixty answers. The coefficient of variation of the weights is zero point six. What is the design effect, and what is the effective size? Pause the video.",
+           "We apply Kish's formula. One plus zero point six squared, so one plus zero point three six, which is one point three six.",
+           "The effective size is one thousand three hundred and sixty divided by one point three six, which is exactly one thousand."]
+
+  - type: exercice
+    ecriture: main
+    sous_titre: {fr: "exercice 3.2 · type examen", en: "exercise 3.2 · exam style"}
+    pause: 8
+    enonce:
+      fr: "60 classes, 31 élèves par classe, corrélation 0,1.\nErreur standard simple : 1,2. Et la vraie ?"
+      en: "60 classes, 31 students per class, correlation 0.1.\nSimple standard error: 1.2. What is the true one?"
+    lignes:
+      - {largeur: 820, tex: {fr: '\mathrm{deff}=1+30\times 0{,}1=4', en: '\mathrm{deff}=1+30\times 0.1=4'}, a: [1, 0.1]}
+      - {largeur: 820, tex: '\dfrac{60\times 31}{4}=\dfrac{1\,860}{4}=465', a: [2, 0.05]}
+    resultat: {tex: {fr: '1{,}2\times\sqrt{4}=2{,}4', en: '1.2\times\sqrt{4}=2.4'}, largeur: 480}
+    voix:
+      fr: ["Exercice de type examen. On interroge tous les élèves de soixante classes, trente et un par classe. La corrélation dans une classe est zéro virgule un. La formule simple donne une erreur standard de un virgule deux. Quelle est la taille efficace, et quelle est la vraie erreur standard ? Mets la vidéo sur pause.",
+           "L'effet de plan est un plus trente fois zéro virgule un, soit quatre.",
+           "Il y a soixante fois trente et un, mille huit cent soixante élèves. Divisé par quatre, cela fait quatre cent soixante-cinq.",
+           "L'erreur standard est multipliée par la racine de quatre, donc par deux. Elle vaut deux virgule quatre."]
+      en: ["Exam-style exercise. We survey all the students of sixty classes, thirty-one per class. The correlation within a class is zero point one. The simple formula gives a standard error of one point two. What is the effective size, and what is the true standard error? Pause the video.",
+           "The design effect is one plus thirty times zero point one, which is four.",
+           "There are sixty times thirty-one, one thousand eight hundred and sixty students. Divided by four, that makes four hundred and sixty-five.",
+           "The standard error is multiplied by the square root of four, so by two. It equals two point four."]
+
+  # ------------------------------------------------------------------ exercice de synthèse
+  - type: tableau
+    titre: {fr: "À TOI !", en: "YOUR TURN!"}
+    sous_titre: {fr: "exercice de synthèse · type examen", en: "final exercise · exam style"}
+    pause: 12
+    colonnes: [{fr: "Groupe", en: "Group"}, {fr: "Population", en: "Population"}, {fr: "Réponses", en: "Answers"}, {fr: "% de oui", en: "% yes"}, {fr: "Poids g", en: "Weight g"}, {fr: "Somme des g", en: "Sum of g"}, {fr: "Somme des g²", en: "Sum of g²"}]
+    taille: 42
+    lignes:
+      - [{fr: "Jeunes", en: "Young"}, {fr: "40 %", en: "40%"}, "100", {fr: "70 %", en: "70%"}, "2", "200", "400"]
+      - [{fr: "Autres", en: "Others"}, {fr: "60 %", en: "60%"}, "400", {fr: "30 %", en: "30%"}, {fr: "0,75", en: "0.75"}, "300", "225"]
+      - ["Total", {fr: "100 %", en: "100%"}, "500", {fr: "38 %", en: "38%"}, "", "500", "625"]
+    a_lignes: {0: [0, 0.15], 1: [0, 0.3], 2: [0, 0.45]}
+    reponses: [4, 5, 6]
+    a_reponses: {0: [1, 0.2], 1: [1, 0.65], 2: [2, 0.5]}
+    surligne: [{ligne: 2, a: [2, 0.6]}]
+    cartouche: {fr: "Résultat redressé ? Effet de plan ? Marge d'erreur à 95 % ?", en: "Weighted result? Design effect? 95% margin of error?"}
+    a_cartouche: [0, 0.6]
+    perso: cubo-montre
+    voix:
+      fr: ["Voici la question d'examen annoncée au début. Un sondage reçoit cinq cents réponses, cent chez les jeunes et quatre cents chez les autres. Les jeunes sont quarante pour cent de la population. Ils disent oui à soixante-dix pour cent, les autres à trente pour cent. Calcule le résultat redressé, l'effet de plan, puis la marge d'erreur à quatre-vingt-quinze pour cent. Mets la vidéo sur pause.",
+           "Un, les poids. Les jeunes sont vingt pour cent des réponses. Quarante divisé par vingt égale deux. Les autres sont quatre-vingts pour cent des réponses. Soixante divisé par quatre-vingts égale zéro virgule soixante-quinze.",
+           "Deux, les sommes. Cent fois deux font deux cents, et quatre cents fois zéro virgule soixante-quinze font trois cents. Pour les carrés, cent fois quatre font quatre cents, et quatre cents fois zéro virgule cinq mille six cent vingt-cinq font deux cent vingt-cinq. Au total, cinq cents et six cent vingt-cinq."]
+      en: ["Here is the exam question announced at the start. A poll receives five hundred answers, one hundred from young people and four hundred from the others. Young people are forty percent of the population. Seventy percent of them say yes, against thirty percent of the others. Compute the weighted result, the design effect, then the ninety-five percent margin of error. Pause the video.",
+           "One, the weights. Young people are twenty percent of the answers. Forty divided by twenty equals two. The others are eighty percent of the answers. Sixty divided by eighty equals zero point seven five.",
+           "Two, the sums. One hundred times two makes two hundred, and four hundred times zero point seven five makes three hundred. For the squares, one hundred times four makes four hundred, and four hundred times zero point five six two five makes two hundred and twenty-five. In total, five hundred and six hundred and twenty-five."]
+
+  - type: calcul
+    ecriture: main
+    titre: {fr: "CORRECTION", en: "SOLUTION"}
+    sous_titre: {fr: "le résultat et sa vraie marge", en: "the result and its true margin"}
+    lignes:
+      - {largeur: 1290, tex: {fr: '0{,}4\times 70+0{,}6\times 30=28+18=46\,\%', en: '0.4\times 70+0.6\times 30=28+18=46\,\%'}, a: [0, 0.05]}
+      - {largeur: 1290, tex: {fr: '\mathrm{deff}=\dfrac{500\times 625}{500^2}=1{,}25\qquad n_{\text{eff}}=\dfrac{500}{1{,}25}=400', en: '\mathrm{deff}=\dfrac{500\times 625}{500^2}=1.25\qquad n_{\text{eff}}=\dfrac{500}{1.25}=400'}, a: [1, 0.05]}
+      - {largeur: 1290, tex: {fr: '\sqrt{\dfrac{46\times 54}{400}}=\sqrt{6{,}21}\approx 2{,}49\ \text{points}', en: '\sqrt{\dfrac{46\times 54}{400}}=\sqrt{6.21}\approx 2.49\ \text{points}'}, a: [2, 0.05]}
+      - {largeur: 700, tex: {fr: '1{,}96\times 2{,}49\approx 4{,}9', en: '1.96\times 2.49\approx 4.9'}, a: [3, 0.05]}
+    resultat: {tex: {fr: '46\,\%\pm 4{,}9', en: '46\,\%\pm 4.9'}, a: [3, 0.45], largeur: 460}
+    voix:
+      fr: ["Trois, le résultat redressé. Quarante pour cent de soixante-dix plus soixante pour cent de trente, vingt-huit plus dix-huit, donc quarante-six pour cent. Le résultat brut était trente-huit.",
+           "Quatre, l'effet de plan. Cinq cents fois six cent vingt-cinq, sur cinq cents au carré, égale un virgule vingt-cinq. La taille efficace est quatre cents.",
+           "Cinq, l'erreur standard, avec la taille efficace. La racine de quarante-six fois cinquante-quatre sur quatre cents vaut environ deux virgule quarante-neuf points.",
+           "La marge d'erreur est un virgule quatre-vingt-seize fois l'erreur standard, soit environ quatre virgule neuf points. Avec cinq cents réponses, on aurait annoncé quatre virgule quatre. Et cette marge couvre seulement le hasard du tirage, jamais le biais qui reste."]
+      en: ["Three, the weighted result. Forty percent of seventy plus sixty percent of thirty, twenty-eight plus eighteen, so forty-six percent. The raw result was thirty-eight.",
+           "Four, the design effect. Five hundred times six hundred and twenty-five, over five hundred squared, equals one point two five. The effective size is four hundred.",
+           "Five, the standard error, with the effective size. The square root of forty-six times fifty-four over four hundred is about two point four nine points.",
+           "The margin of error is one point nine six times the standard error, about four point nine points. With five hundred answers, we would have announced four point four. And this margin only covers the chance of the draw, never the bias that remains."]
+
+  # ------------------------------------------------------------------ résumé et clôture
+  - type: scene
+    titre: {fr: "RÉSUMÉ", en: "SUMMARY"}
+    x_liste: 640
+    liste:
+      - {texte: {fr: "Biais : part des absents fois l'écart", en: "Bias: share of missing times the gap"}, a: [0, 0.1]}
+      - {texte: {fr: "Poids : vraie part sur part observée", en: "Weight: true share over observed share"}, a: [0, 0.6]}
+      - {texte: {fr: "Calage : lignes, colonnes, et on recommence", en: "Raking: rows, columns, and repeat"}, a: [1, 0.05]}
+      - {texte: {fr: "Effet de plan : poids inégaux et grappes", en: "Design effect: unequal weights, clusters"}, a: [2, 0.05]}
+      - {texte: {fr: "Réplication : retirer, refaire, comparer", en: "Replication: leave out, redo, compare"}, a: [2, 0.6]}
+    persos: [{nom: lina-joie, x: 330, hauteur: 520}]
+    voix:
+      fr: ["Résumons. Le biais de non-réponse est la part des absents, multipliée par l'écart entre présents et absents. Le poids de redressement est la part dans la population, divisée par la part chez les répondants.",
+           "Le calage corrige plusieurs marges à la fois, lignes, puis colonnes, et on recommence jusqu'à retrouver tous les totaux connus.",
+           "L'effet de plan mesure la perte de précision, un plus le carré du coefficient de variation pour les poids, un plus m moins un fois rho pour les grappes. Et quand le plan est complexe, on utilise des poids de réplication."]
+      en: ["Let us sum up. Nonresponse bias is the share of missing people, multiplied by the gap between the respondents and the missing people. The adjustment weight is the share in the population, divided by the share among the respondents.",
+           "Raking corrects several margins at once, rows, then columns, and we repeat until we recover all the known totals.",
+           "The design effect measures the loss of precision, one plus the squared coefficient of variation for the weights, one plus m minus one times rho for the clusters. And when the design is complex, we use replicate weights."]
+
+  - type: retenir
+    formule: {fr: 'g=\dfrac{\text{vraie part}}{\text{part observée}}\qquad n_{\text{eff}}=\dfrac{n}{\mathrm{deff}}', en: 'g=\dfrac{\text{true share}}{\text{observed share}}\qquad n_{\text{eff}}=\dfrac{n}{\mathrm{deff}}'}
+    phrase:
+      fr: "Les poids réduisent le biais ; l'effet de plan dit ce qu'ils coûtent en précision."
+      en: "Weights reduce the bias; the design effect tells what they cost in precision."
+    bulle: {fr: "Ta réponse en commentaire !", en: "Your answer in the comments!"}
+    suite: {fr: "Parcours statistique, vidéo 37 : Qualité d'un estimateur : biais, variance, erreur quadratique et consistance", en: "Statistics path, video 37: Estimator quality: bias, variance, mean squared error and consistency"}
+    voix:
+      fr: ["À retenir, le poids est la vraie part divisée par la part observée. Les poids réduisent le biais, et l'effet de plan dit combien ils coûtent en précision.",
+           "Et toi, voici ta question. As-tu déjà refusé de répondre à un sondage, et pourquoi ? Dis-le en commentaire ! Si cet épisode t'a aidé, clique sur j'aime, partage la vidéo et abonne-toi pour suivre le parcours statistique.",
+           "Dans la prochaine vidéo, on compare des estimateurs, avec le biais, la variance et l'erreur quadratique moyenne. Tu sauras enfin choisir entre un résultat précis et un résultat juste. Merci de m'avoir suivi, et à très bientôt !"]
+      en: ["Key takeaway, the weight is the true share divided by the observed share. Weights reduce the bias, and the design effect tells how much they cost in precision.",
+           "Now here is your question. Have you ever refused to answer a survey, and why? Tell us in the comments! If this episode helped you, like the video, share it and subscribe to follow the statistics path.",
+           "In the next video, we compare estimators, with bias, variance and mean squared error. You will finally be able to choose between a precise result and an accurate one. Thank you for watching, and see you very soon!"]
+
+verifier:
+  - {expression: "160 + 80", attendu: 240, libelle: "Ex. 1.1 : oui bruts"}
+  - {expression: "100 * 240 / 600", attendu: 40, tolerance: 0.000001, libelle: "Ex. 1.1 : résultat brut"}
+  - {expression: "100 * (300 * 0.8 + 100 * 0.2) / 400", attendu: 65, tolerance: 0.000001, libelle: "Oui chez les absents"}
+  - {expression: "0.4 * (40 - 65)", attendu: -10, tolerance: 0.000001, libelle: "Biais de non-réponse"}
+  - {expression: "5000 / 200", attendu: 25, tolerance: 0.000001, libelle: "Ex. 1.2 : poids final des jeunes"}
+  - {expression: "5000 / 400", attendu: 12.5, tolerance: 0.000001, libelle: "Ex. 1.2 : poids final des autres"}
+  - {expression: "0.5 / (200 / 600)", attendu: 1.5, tolerance: 0.000001, libelle: "Ex. 1.2 : poids relatif des jeunes"}
+  - {expression: "0.5 / (400 / 600)", attendu: 0.75, tolerance: 0.000001, libelle: "Ex. 1.2 : poids relatif des autres"}
+  - {expression: "100 * (160 * 1.5 + 80 * 0.75) / (200 * 1.5 + 400 * 0.75)", attendu: 50, tolerance: 0.000001, libelle: "Ex. 1.2 : résultat redressé"}
+  - {expression: "160 + 80 + 240 + 20", attendu: 500, libelle: "Si tous avaient répondu"}
+  - {expression: "100 * (160 + 300 * 0.6) / 500", attendu: 68, tolerance: 0.000001, libelle: "Erreur ch. 1 : vraie part des jeunes"}
+  - {expression: "0.5 * 68 + 0.5 * 20", attendu: 44, tolerance: 0.000001, libelle: "Erreur ch. 1 : vérité"}
+  - {expression: "0.25 * 30 + 0.75 * 70", attendu: 60, tolerance: 0.000001, libelle: "Exercice 1.2 : brut"}
+  - {expression: "0.4 * 30 + 0.6 * 70", attendu: 54, tolerance: 0.000001, libelle: "Exercice 1.2 : redressé"}
+  - {expression: "50 - 0.3 * (50 - 30)", attendu: 44, tolerance: 0.000001, libelle: "Exercice 1.3"}
+  - {expression: "0.7 * 50 + 0.3 * 30", attendu: 44, tolerance: 0.000001, libelle: "Exercice 1.3 : vérification"}
+  - {expression: "25 * 1.6 * 1.375", attendu: 55, tolerance: 0.000001, libelle: "Ex. 2.1 : jeunes, ville, 2 passages"}
+  - {expression: "100 * 0.8 * 0.75", attendu: 60, tolerance: 0.000001, libelle: "Ex. 2.1 : autres, villages, 2 passages"}
+  - {expression: "100 * (110 - 75) / 200", attendu: 17.5, tolerance: 0.000001, libelle: "Ex. 2.2 : écart de départ"}
+  - {expression: "100 * (85 - 80) / 200", attendu: 2.5, tolerance: 0.000001, libelle: "Ex. 2.2 : écart après 2 passages"}
+  - {expression: "20 + 15 + 20 + 20", attendu: 75, libelle: "Ex. 2.3 : oui bruts"}
+  - {expression: "52.2 * 0.8 + 28 * 0.6 + 57.8 * 0.4 + 62 * 0.2", attendu: 94, tolerance: 0.1, libelle: "Ex. 2.3 : oui calés"}
+  - {expression: "100 * (0.2 + 0.4 * 0.4 + 0.2 * 0.55)", attendu: 47, tolerance: 0.000001, libelle: "Ex. 2.3 : valeur exacte (modèle 20 + 40 jeune + 20 ville)"}
+  - {expression: "200 * 1.5 ** 2 + 400 * 0.75 ** 2", attendu: 675, tolerance: 0.000001, libelle: "Ex. 3.1 : somme des carrés"}
+  - {expression: "600 / 1.125", attendu: 533.3, tolerance: 0.05, libelle: "Ex. 3.1 : taille efficace"}
+  - {expression: "1 + ((1.5 - 1) ** 2 / 3 + (0.75 - 1) ** 2 * 2 / 3)", attendu: 1.125, tolerance: 0.000001, libelle: "Ex. 3.1 : par le coefficient de variation"}
+  - {expression: "1 + 19 * 0.05", attendu: 1.95, tolerance: 0.000001, libelle: "Ex. 3.2 : effet de plan"}
+  - {expression: "1000 / 1.95", attendu: 512.8, tolerance: 0.05, libelle: "Ex. 3.2 : taille efficace"}
+  - {expression: "(41 + 50 + 56 + 53) / 4", attendu: 50, tolerance: 0.000001, libelle: "Ex. 3.3 : moyenne"}
+  - {expression: "((159 / 3 - 50) ** 2 + (150 / 3 - 50) ** 2 + (144 / 3 - 50) ** 2 + (147 / 3 - 50) ** 2) * 3 / 4", attendu: 10.5, tolerance: 0.000001, libelle: "Ex. 3.3 : variance jackknife"}
+  - {expression: "10.5 ** 0.5", attendu: 3.24, tolerance: 0.005, libelle: "Ex. 3.3 : erreur standard"}
+  - {expression: "(50 * 50 / 400) ** 0.5", attendu: 2.5, tolerance: 0.000001, libelle: "Ex. 3.4 : formule simple"}
+  - {expression: "400 / (10.5 / 6.25)", attendu: 238, tolerance: 0.2, libelle: "Ex. 3.4 : taille efficace"}
+  - {expression: "200 * 25 + 400 * 12.5", attendu: 10000, tolerance: 0.000001, libelle: "Erreur ch. 3 : somme des poids finaux"}
+  - {expression: "(50 * 50 / 533.333) ** 0.5", attendu: 2.2, tolerance: 0.05, libelle: "Erreur ch. 3 : bonne erreur standard"}
+  - {expression: "1360 / (1 + 0.6 ** 2)", attendu: 1000, tolerance: 0.000001, libelle: "Exercice 3.1"}
+  - {expression: "60 * 31 / (1 + 30 * 0.1)", attendu: 465, tolerance: 0.000001, libelle: "Exercice 3.2 : taille efficace"}
+  - {expression: "1.2 * 4 ** 0.5", attendu: 2.4, tolerance: 0.000001, libelle: "Exercice 3.2 : erreur standard"}
+  - {expression: "(100 * 70 + 400 * 30) / 500", attendu: 38, tolerance: 0.000001, libelle: "Synthèse : brut"}
+  - {expression: "0.4 * 70 + 0.6 * 30", attendu: 46, tolerance: 0.000001, libelle: "Synthèse : redressé"}
+  - {expression: "100 * 2 ** 2 + 400 * 0.75 ** 2", attendu: 625, tolerance: 0.000001, libelle: "Synthèse : somme des carrés"}
+  - {expression: "(46 * 54 / 400) ** 0.5", attendu: 2.49, tolerance: 0.005, libelle: "Synthèse : erreur standard"}
+  - {expression: "1.96 * (46 * 54 / 400) ** 0.5", attendu: 4.9, tolerance: 0.05, libelle: "Synthèse : marge d'erreur"}
+  - {expression: "1.96 * (46 * 54 / 500) ** 0.5", attendu: 4.4, tolerance: 0.05, libelle: "Synthèse : marge sans l'effet de plan"}

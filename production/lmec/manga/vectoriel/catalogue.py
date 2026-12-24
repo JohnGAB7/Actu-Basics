@@ -538,3 +538,7 @@ ANIMATIONS.update({f.__name__: f for f in (nuage_points, covariance_rectangles, 
 from .catalogue_exploration import EXPLORATION  # noqa: E402  (nettoyer un tableau, comparer deux groupes : fichier à part)
 
 ANIMATIONS.update(EXPLORATION)
+
+from .catalogue_sondage import SONDAGE  # noqa: E402  (non-réponse, calage, grappes, poids de réplication : fichier à part)
+
+ANIMATIONS.update(SONDAGE)
