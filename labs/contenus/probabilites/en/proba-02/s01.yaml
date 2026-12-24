@@ -1,0 +1,100 @@
+# English texts for session P02.01. Numbers, answers and tests live in contenus/probabilites/proba-02/s01.yaml.
+titre: "The multiplication rule, factorials, permutations and combinations"
+
+etapes:
+  - titre: "The recap"
+    blocs:
+      - p: >-
+          <b>Multiplication rule</b> <i>(principe multiplicatif)</i>. If a choice is made in successive steps, with $n_1$
+          possibilities at the first, $n_2$ at the second, and so on, the total number of outcomes is
+          $n_1 \times n_2 \times \cdots \times n_r$. In plain words: a tree where each branch splits into that many branches.
+      - p: >-
+          <b>Factorial</b> <i>(factorielle)</i>. For an integer $n \geq 1$, $n! = 1 \times 2 \times \cdots \times n$, and by
+          convention $0! = 1$. It is the number of ways to put $n$ distinct objects in an order (<b>permutations</b>):
+          $n$ choices for the first place, $n - 1$ for the second, and so on.
+      - p: >-
+          <b>k-permutations</b> <i>(arrangements)</i>: choosing $k$ distinct objects among $n$ <b>when order matters</b>.
+          <b>Combinations</b> <i>(combinaisons)</i>: choosing $k$ distinct objects among $n$ <b>when order does not matter</b>.
+      - formule: |
+          A_n^k = \frac{n!}{(n-k)!} \qquad \binom{n}{k} = \frac{n!}{k!\,(n-k)!} = \frac{A_n^k}{k!}
+      - p: >-
+          <b>Why divide by $k!$?</b> Each group of $k$ objects can be ordered in $k!$ ways. k-permutations count these $k!$
+          orders separately; combinations count them once. Example: among 4 people, $A_4^2 = 4 \times 3 = 12$
+          (chair, treasurer) couples, but $\binom{4}{2} = 12 / 2 = 6$ pairs.
+      - p: >-
+          <b>With replacement</b> <i>(avec remise)</i>, the same object can come back: $k$ draws among $n$ give $n^k$
+          ordered outcomes (a 4-digit code: $10^4$). <b>Without replacement</b>, use $A_n^k$ or $\binom{n}{k}$.
+      - note: >-
+          Before computing, ask two questions: does order matter? Can an object come back? The answer picks the formula.
+          Common mistake: using $A_n^k$ for a committee, where order does not matter.
+      - sources:
+          - {titre: "Probability path, plan of video 2", detail: "Multiplication rule, permutations and combinations"}
+          - {titre: "SOA, Exam P (Probability)", detail: "Counting is part of the general probability syllabus"}
+
+  - titre: "Check"
+    intro: "Four questions. First ask yourself: does order matter? Can an object come back?"
+    questions:
+      - q: "A policy is built from 3 coverage levels, 4 deductibles and 2 payment schedules. How many different policies?"
+        pourquoi:
+          rappel: >-
+            Three successive choices: multiply the numbers of possibilities.
+          exemple: >-
+            $3 \times 4 = 12$, then $12 \times 2 = 24$.
+          piege: >-
+            9 adds instead of multiplying.
+      - q: "A claims handler must process 5 files, one at a time. In how many orders can they do it?"
+        pourquoi:
+          rappel: >-
+            Putting $n$ distinct objects in an order: $n!$ ways.
+          exemple: >-
+            $5 \times 4 = 20$, $20 \times 3 = 60$, $60 \times 2 = 120$.
+          piege: >-
+            25 is $5^2$: neither the right formula nor the right number of places.
+      - q: "A committee of 3 is formed among 8 underwriters. How many committees are possible?"
+        pourquoi:
+          rappel: >-
+            In a committee, order does not matter: it is a combination.
+          exemple: >-
+            $8 \times 7 \times 6 = 336$, then $336 / 6 = 56$.
+          piege: >-
+            336 counts each committee 6 times, once per order: those are k-permutations.
+      - q: "An access code has 4 digits, from 0 to 9, and a digit can repeat. How many codes?"
+        options: ["5,040", "10,000", "210"]
+        pourquoi:
+          rappel: >-
+            With replacement and with order: $n^k$ outcomes.
+          exemple: >-
+            10 choices for each of the 4 positions: $10 \times 10 \times 10 \times 10 = 10{,}000$.
+          piege: >-
+            5,040 is $A_{10}^4$: it forbids a digit from repeating. 210 is $\binom{10}{4}$ and also ignores order.
+
+  - titre: "By hand"
+    intro: >-
+      Actu-Basics Insurance, a fictional company, has a branch of 10 advisers. Compute: (1) the number of ways to elect a
+      chair and a treasurer (two different people); (2) the number of committees of 3 advisers; (3) the number of
+      rankings of the branch contest's 4 finalists; (4) the probability that Awa, one of the advisers, is in a committee
+      of 3 drawn at random.
+    donnees:
+      entetes: ['Quantity', 'Value']
+      lignes: [['Advisers', '10'], ['Committee size', '3'], ['Finalists', '4']]
+    champs:
+      - {libelle: '(1) Chair and treasurer'}
+      - {libelle: '(2) Committees of 3'}
+      - {libelle: '(3) Rankings'}
+      - {libelle: '(4) P(Awa on the committee)'}
+    solution: |
+      (1) Order matters: $A_{10}^2 = 10 \times 9 = 90$. $\quad$ (2) Order does not matter: $\binom{10}{3} = \frac{10 \times 9 \times 8}{3!} = \frac{720}{6} = 120$.
+      (3) $4! = 4 \times 3 \times 2 \times 1 = 24$.
+      (4) The 120 committees are equally likely. Those with Awa: choose her 2 partners among the 9 others, $\binom{9}{2} = \frac{9 \times 8}{2} = 36$. So $P = \frac{36}{120} = 0.3$, that is $\frac{3}{10}$: 3 seats for 10 people.
+
+  - titre: "Your turn to code"
+    intro: "Write the body of the three functions, without AI and without the math module. All the tests must pass."
+    tests:
+      - {nom: '0! is 1 and 5! is 120'}
+      - {nom: 'Chair and treasurer among 10: 90 ways'}
+      - {nom: 'Committees of 3 among 10: 120'}
+      - {nom: 'Choosing 3 of 8 is leaving out 5 of 8'}
+      - {nom: '5-card hands from a deck of 52: 2,598,960'}
+
+  - titre: "Vocabulary"
+    intro: "Tap a card: the French term and a job-interview sentence."

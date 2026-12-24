@@ -1,0 +1,96 @@
+# English texts for session E2.04.01. Numbers, answers and tests live in contenus/excel/xl-2-04/s01.yaml.
+titre: "Letting Excel decide: IF, AND and OR"
+
+etapes:
+  - titre: "The recap"
+    blocs:
+      - p: >-
+          <b>Definition.</b> <code>=IF(test,value_if_true,value_if_false)</code> evaluates a <b>logical test</b> <i>(test
+          logique)</i>, which returns TRUE or FALSE, then shows the first value if the test is true and the second one
+          otherwise. Comparisons are written <code>=</code>, <code>&lt;&gt;</code> (not equal), <code>&lt;</code>,
+          <code>&gt;</code>, <code>&lt;=</code> and <code>&gt;=</code>. A text answer goes between quotation marks.
+      - p: >-
+          <b>Combining tests.</b> <code>=AND(test1,test2)</code> returns TRUE if <b>all</b> the tests are true;
+          <code>=OR(test1,test2)</code> returns TRUE if <b>at least one</b> test is true. Put them inside the test of IF:
+          <code>=IF(AND(C2&gt;=25,D2=0),"Discount","No discount")</code>.
+      - p: >-
+          In plain words: IF is a railway switch. If the condition is met, Excel takes the first track, otherwise the second.
+          A value can also be a calculation: <code>=IF(D2&gt;0,B2*1.1,B2)</code> raises by 10% the premium of clients who
+          had a claim and leaves the others unchanged.
+      - note: >-
+          Common mistakes: "at least 25" is <code>&gt;=25</code>, "more than 25" is <code>&gt;25</code>; text without
+          quotation marks gives the <code>#NAME?</code> error; and AND is not OR: with AND, a single false condition is enough
+          to make everything FALSE.
+      - sources:
+          - {titre: "Excel path, Level 2, lesson 4", detail: "IF, AND, OR and the \"at least\" trap"}
+          - {titre: "Microsoft, IF function help", detail: "Syntax and examples, with AND and OR"}
+
+  - titre: "Check"
+    intro: "Four questions. Answer without rereading the recap."
+    questions:
+      - q: "B2 holds 10. What does <code>=IF(B2&gt;=10,\"Yes\",\"No\")</code> return?"
+        options: ["No", "Yes", "#VALUE!"]
+        pourquoi:
+          rappel: >-
+            <code>&gt;=</code> means "greater than or equal to": 10 meets the condition.
+          exemple: >-
+            The test is TRUE, so IF returns the first value, "Yes".
+          piege: >-
+            "No" would be the answer of <code>=IF(B2&gt;10,…)</code>, where 10 is not strictly greater than 10.
+      - q: "What does <code>=AND(5&gt;3,2&gt;4)</code> return?"
+        options: ["TRUE", "FALSE", "#N/A"]
+        pourquoi:
+          rappel: >-
+            AND is TRUE only if all the tests are true.
+          formule: |-
+            \text{TRUE and FALSE} = \text{FALSE}
+          exemple: >-
+            $5 > 3$ is true, but $2 > 4$ is false: one false test is enough.
+          piege: >-
+            TRUE would be the answer of OR.
+      - q: "What does <code>=OR(5&gt;3,2&gt;4)</code> return?"
+        options: ["FALSE", "#N/A", "TRUE"]
+        pourquoi:
+          rappel: >-
+            OR is TRUE as soon as at least one test is true.
+          formule: |-
+            \text{TRUE or FALSE} = \text{TRUE}
+          exemple: >-
+            $5 > 3$ is true, and that is enough.
+          piege: >-
+            FALSE would be the answer of AND.
+      - q: "Which formula shows \"Discount\" for a client aged at least 25 (C2) with no claim (D2)?"
+        options: ["<code>=IF(OR(C2&gt;=25,D2=0),\"Discount\",\"No discount\")</code>", "<code>=IF(AND(C2&gt;=25,D2=0),\"Discount\",\"No discount\")</code>", "<code>=IF(AND(C2&gt;25,D2=0),\"Discount\",\"No discount\")</code>"]
+        pourquoi:
+          rappel: >-
+            Both conditions must be met: that is AND; "at least 25" is <code>&gt;=25</code>.
+          formule: |-
+            \text{age} \geq 25 \;\text{and}\; \text{claims} = 0
+          exemple: >-
+            A 25-year-old client with no claim gets the discount.
+          piege: >-
+            OR would give the discount to a young client with no claim; <code>&gt;25</code> would take it away from a client
+            who is exactly 25.
+
+  - titre: "By hand"
+    intro: >-
+      Actu-Basics Insurance, a fictional company, follows six clients: premium in B, age in C, number of claims in D.
+      Compute: (1) how many clients get "Discount" with <code>=IF(AND(C2&gt;=25,D2=0),"Discount","No discount")</code>;
+      (2) how many are "To review" with <code>=IF(OR(D2&gt;=1,C2&lt;21),"To review","OK")</code>; (3) the result of
+      <code>=IF(D2&gt;0,B2*1.1,B2)</code> for the client in row 3; (4) the total of the premiums after this increase.
+    donnees:
+      entetes: ['Row', '2', '3', '4', '5', '6', '7']
+      lignes: [['Premium B', '400', '520', '380', '610', '450', '700'], ['Age C', '32', '23', '45', '19', '28', '51'], ['Claims D', '0', '1', '2', '0', '0', '1']]
+    champs:
+      - {libelle: '(1) "Discount" clients'}
+      - {libelle: '(2) "To review" clients'}
+      - {libelle: '(3) Increased premium, row 3'}
+      - {libelle: '(4) Increased total'}
+    solution: |
+      (1) At least 25 and 0 claims: rows 2 (32 years old) and 6 (28 years old), so 2. Row 5 has no claim but is 19.
+      (2) At least one claim or under 21: rows 3, 4, 5 and 7, so 4.
+      (3) Row 3: 1 claim, so $520 \times 1.1 = 572$.
+      (4) $400 + 572 + 418 + 610 + 450 + 770 = 3\,220$, because rows 3, 4 and 7 are increased ($380 \times 1.1 = 418$ and $700 \times 1.1 = 770$).
+
+  - titre: "Vocabulary"
+    intro: "Tap a card: the English name of the function and a job-interview sentence."
