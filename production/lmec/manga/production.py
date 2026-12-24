@@ -181,7 +181,7 @@ def controler_produits(brut: dict) -> list[str]:
         elif isinstance(x, str) and cle:
             for motif in _PRODUITS_IMPLICITES:
                 for t in motif.finditer(x):
-                    sortie.append(f"{chemin} : signe × manquant entre deux expressions, « {x[max(0, t.start() - 20):t.end() + 12]} »")
+                    sortie.append(f"{chemin} : signe de multiplication manquant (× ou ·) entre deux expressions, « {x[max(0, t.start() - 20):t.end() + 12]} »")
 
     for i, page in enumerate(brut.get("pages") or []):
         visite(page, f"pages[{i}]")
