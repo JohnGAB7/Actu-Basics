@@ -1,0 +1,170 @@
+# Séance 1 du module S03 (Observer ou expérimenter, mesurer juste), troisième séance du Parcours statistique (JG, 24/12/2026).
+# Exemple fictif : Actu-Basics Assurance, une entreprise fictive. Les chiffres sont recalculés par tests/test_parcours_seances.py.
+id: stat-03/s01
+module: stat-03
+titre: "Observer ou expérimenter, non-réponse et erreurs de mesure"
+en: "Observing or experimenting, non-response and measurement error"
+duree: 39
+
+actu_basics:
+  # Vidéo manga 3 du Parcours statistique (DEC-086 : une vidéo par séance).
+  episode: "S03 · Observing, experimenting, measuring"
+  statut: "vidéo manga publiée sur YouTube le 19/12/2026"
+  accroche_fr: "Les chauffeurs qui utilisent l'appli ont deux fois moins d'accidents. L'appli en est-elle la cause ?"
+  accroche_en: "Drivers who use the app have half as many accidents. Is the app the cause?"
+  videos:
+    - {id: "9HLhXjJA64Y", langue: fr, titre: "Observer ou expérimenter, mesurer juste et repérer les erreurs de données"}
+    - {id: "UPXeP4ItvU0", langue: en, titre: "Observing or experimenting, measuring well and spotting data errors"}
+
+etapes:
+  - type: video
+    titre: "La vidéo de la séance"
+    minutes: 18
+    texte: >-
+      Toute la séance en une vidéo Actu-Basics : étude observationnelle, expérience et essai randomisé, facteur de
+      confusion, puis données manquantes, ruptures de série et erreurs de fichier, et enfin bruit, biais, fiabilité et
+      validité d'une mesure. Regarde-la en entier avant le rappel.
+
+  - type: rappel
+    titre: "Le rappel"
+    minutes: 6
+    blocs:
+      - p: >-
+          <b>Définitions.</b> Dans une <b>étude observationnelle</b> <i>(observational study)</i>, on observe sans
+          intervenir : chaque unité se retrouve dans son groupe sans que l'enquêteur l'y ait mise. Dans une
+          <b>expérience</b> <i>(experiment)</i>, l'enquêteur décide qui reçoit le traitement ; dans un <b>essai randomisé</b>
+          <i>(randomized trial)</i>, c'est le hasard qui décide. Un <b>facteur de confusion</b> <i>(confounder)</i> est une
+          caractéristique liée à la fois au groupe et au résultat.
+      - p: >-
+          En clair : si les chauffeurs choisissent eux-mêmes l'appli, et que ceux qui conduisent la nuit la prennent
+          moins, l'écart d'accidents peut venir de la nuit et non de l'appli. Le tirage au sort coupe ce lien. Un écart entre
+          groupes qui se sont choisis eux-mêmes n'est jamais, à lui seul, la preuve d'une cause.
+      - p: >-
+          <b>Non-réponse.</b> Le <b>taux de réponse</b> est le nombre de répondants divisé par le nombre d'unités
+          interrogées. Si ne pas répondre dépend de ce que l'on mesure, la moyenne des répondants est biaisée. Quand on
+          connaît la taille de chaque groupe, on pondère chaque moyenne de groupe par cette taille :
+      - formule: |
+          \bar{x}_{\text{pondérée}} = \frac{\sum_k N_k\,\bar{x}_k}{\sum_k N_k}
+      - p: >-
+          <b>Mesure.</b> Une mesure s'écrit $x_i = v + b + e_i$ : la vraie valeur $v$, le <b>biais</b> $b$ (toujours le même)
+          et le <b>bruit</b> $e_i$ (qui change à chaque fois). La moyenne de $n$ mesures vaut
+          $v + b + \frac{e_1 + \cdots + e_n}{n}$ : la moyenne des bruits se rapproche de 0 quand $n$ grandit, mais $b$ reste.
+          Un instrument <b>fiable</b> donne le même résultat deux fois ; il est <b>valide</b> s'il mesure ce que l'on veut.
+      - note: >-
+          Plus de données réduisent le bruit, jamais le biais. Avant de comparer une série dans le temps, vérifie que la
+          définition et la méthode n'ont pas changé : sinon, c'est une <b>rupture de série</b>.
+      - sources:
+          - {titre: "Parcours statistique, vidéo 3 et sa fiche-résumé", detail: "Observer ou expérimenter, non-réponse, rupture de série, bruit et biais"}
+          - {titre: "OpenIntro Statistics, chapitre 1 (manuel libre)", url: "https://www.openintro.org/book/os/", detail: "Études observationnelles, expériences et facteurs de confusion"}
+
+  - type: quiz
+    titre: "Vérifie"
+    minutes: 3
+    intro: "Quatre questions. Réponds sans relire le rappel."
+    questions:
+      - q: "On compare les clients qui ont choisi l'option prévention à ceux qui ne l'ont pas choisie. C'est…"
+        options: ["une expérience", "une étude observationnelle", "un essai randomisé"]
+        reponse: 1
+        pourquoi:
+          rappel: >-
+            Les clients se sont mis eux-mêmes dans leur groupe : personne n'est intervenu.
+          formule: |-
+            \text{groupe choisi par l'unité} \Rightarrow \text{observationnelle}
+          exemple: >-
+            Ceux qui choisissent la prévention sont peut-être déjà plus prudents : c'est un facteur de confusion possible.
+          piege: >-
+            Pour un essai randomisé, il faudrait que le hasard attribue l'option.
+      - q: "Un facteur de confusion est une caractéristique liée…"
+        options: ["au groupe seulement", "au résultat seulement", "à la fois au groupe et au résultat"]
+        reponse: 2
+        pourquoi:
+          rappel: >-
+            Il fausse la comparaison parce qu'il change la composition des groupes et agit sur le résultat.
+          formule: |-
+            \text{groupe} \leftarrow \text{facteur} \rightarrow \text{résultat}
+          exemple: >-
+            Conduire la nuit rend l'appli moins fréquente et les accidents plus fréquents.
+          piege: >-
+            Une caractéristique liée au seul résultat ne crée pas d'écart entre les groupes.
+      - q: "Sinistres déclarés : 200, 210, 220, puis 480 et 500 après le passage à la déclaration en ligne. Quelle hausse de la dernière année, à méthode égale ?"
+        options: ["environ 4 %", "environ 127 %", "environ 118 %"]
+        reponse: 0
+        pourquoi:
+          rappel: >-
+            Après une rupture de série, on ne compare que des années mesurées avec la même méthode.
+          formule: |-
+            \frac{500}{480}
+          exemple: >-
+            $500 / 480 \approx 1{,}042$, soit environ 4 % de hausse.
+          piege: >-
+            127 % vient de $500 / 220$ et 118 % de $480 / 220$ : ils comparent deux méthodes différentes.
+      - q: "Un colis de 20 kg est pesé 4 fois : 21,2 ; 20,9 ; 21,1 ; 20,8 kg. Quel est le biais de la balance ?"
+        options: ["0 kg", "1 kg", "0,4 kg"]
+        reponse: 1
+        pourquoi:
+          rappel: >-
+            Le biais est la moyenne des mesures moins la vraie valeur.
+          formule: |-
+            \frac{21{,}2 + 20{,}9 + 21{,}1 + 20{,}8}{4} - 20
+          exemple: >-
+            $84 / 4 = 21$, puis $21 - 20 = 1$ kg : la balance est fiable mais pas juste.
+          piege: >-
+            0,4 kg est l'écart entre la plus grande et la plus petite pesée : c'est le bruit, pas le biais.
+
+  - type: calcul
+    titre: "À la main"
+    minutes: 5
+    intro: >-
+      Actu-Basics Assurance, une entreprise fictive, interroge ses 1 000 clients sinistrés sur leur satisfaction, de 1 à 5.
+      Les clients réglés vite répondent plus souvent. Calcule le taux de réponse global, la moyenne des répondants, la
+      moyenne pondérée par la taille des groupes (si chaque groupe ressemble à ses répondants) et l'écart entre les deux.
+    donnees:
+      entetes: ['Groupe', 'Clients', 'Répondants', 'Note moyenne des répondants']
+      lignes: [['Réglés en moins d’un mois', '600', '360', '4,5'], ['Réglés après un mois', '400', '80', '2,5']]
+    champs:
+      - {cle: taux, libelle: 'Taux de réponse', valeur: 0.44, tolerance: 0.005}
+      - {cle: repondants, libelle: 'Moyenne des répondants', valeur: 4.136364, tolerance: 0.005}
+      - {cle: ponderee, libelle: 'Moyenne pondérée', valeur: 3.7, tolerance: 0.005}
+      - {cle: ecart, libelle: 'Écart', valeur: 0.436364, tolerance: 0.005}
+    solution: |
+      Taux : $(360 + 80) / 1\,000 = 440 / 1\,000 = 0{,}44$.
+      Répondants : $\frac{360 \times 4{,}5 + 80 \times 2{,}5}{440} = \frac{1\,620 + 200}{440} = \frac{1\,820}{440} \approx 4{,}14$.
+      Pondérée : $\frac{600 \times 4{,}5 + 400 \times 2{,}5}{1\,000} = \frac{2\,700 + 1\,000}{1\,000} = 3{,}7$. $\quad$ Écart : $4{,}14 - 3{,}7 \approx 0{,}44$ point.
+      Les clients mécontents répondent peu : la moyenne des répondants embellit la satisfaction.
+
+  - type: code
+    titre: "À toi de coder"
+    minutes: 6
+    intro: "Écris le corps des trois fonctions, sans IA. Les tests doivent tous passer."
+    fichier: exercices/stat_03/s01_mesures.py
+    depart: |
+      def response_rate(respondents, asked):
+          """Share of the units asked who answered: respondents / asked."""
+          raise NotImplementedError
+
+      def weighted_mean(means, weights):
+          """Mean of group means weighted by group sizes: sum(w * m) / sum(w)."""
+          raise NotImplementedError
+
+      def measurement_bias(measures, true_value):
+          """Bias of an instrument: the average of its measures minus the true value."""
+          raise NotImplementedError
+    tests:
+      - {nom: '440 répondants sur 1 000 : taux de 0,44', expr: "abs(response_rate(440, 1000) - 0.44) < 1e-12"}
+      - {nom: 'La moyenne des répondants vaut 1 820 / 440', expr: "abs(weighted_mean([4.5, 2.5], [360, 80]) - 1820 / 440) < 1e-12"}
+      - {nom: 'La moyenne pondérée par la taille des groupes vaut 3,7', expr: "abs(weighted_mean([4.5, 2.5], [600, 400]) - 3.7) < 1e-12"}
+      - {nom: 'La balance du colis de 20 kg a un biais de 1 kg', expr: "abs(measurement_bias([21.2, 20.9, 21.1, 20.8], 20) - 1) < 1e-9"}
+      - {nom: 'Des mesures sans biais donnent un biais nul', expr: "abs(measurement_bias([60.3, 59.8, 60.1, 59.9, 59.9], 60)) < 1e-9"}
+
+  - type: vocabulaire
+    titre: "Vocabulary"
+    minutes: 1
+    intro: "Clique sur une carte : le terme anglais et une phrase d'entretien d'embauche."
+    cartes:
+      - ["Étude observationnelle", "observational study", "This is an observational study, so I can't claim the app causes fewer accidents."]
+      - ["Essai randomisé", "randomized trial", "In a randomized trial, chance decides who gets the treatment."]
+      - ["Facteur de confusion", "confounder", "Night driving is a confounder: it affects both app use and accidents."]
+      - ["Taux de réponse", "response rate", "With a 44% response rate, I checked who was missing."]
+      - ["Rupture de série", "break in series", "The jump in 2026 is a break in series, not a real increase."]
+      - ["Bruit et biais", "noise and bias", "More data reduces noise, but not bias."]
+      - ["Fiable, valide", "reliable, valid", "The scale is reliable but not valid until it is calibrated."]

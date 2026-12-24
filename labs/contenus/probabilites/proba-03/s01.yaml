@@ -1,0 +1,152 @@
+# Séance 1 du module P03 (Formule de l'union, complément, anniversaires), troisième séance du Parcours probabilités (JG, 24/12/2026).
+# Exemple fictif : Actu-Basics Assurance, une entreprise fictive. Les chiffres sont recalculés par tests/test_parcours_seances.py.
+# La vidéo manga 3 du parcours sera ajoutée ici (étape « video » et bloc actu_basics) dès sa sortie sur YouTube.
+id: proba-03/s01
+module: proba-03
+titre: "Formule de l'union, règle du complément et paradoxe des anniversaires"
+en: "The addition rule, the complement rule and the birthday problem"
+duree: 22
+
+etapes:
+  - type: rappel
+    titre: "Le rappel"
+    minutes: 7
+    blocs:
+      - p: >-
+          <b>Formule de l'union</b> <i>(addition rule)</i>. Pour deux événements $A$ et $B$ :
+      - formule: |
+          P(A \cup B) = P(A) + P(B) - P(A \cap B)
+      - p: >-
+          <b>Pourquoi le moins ?</b> En additionnant $P(A)$ et $P(B)$, on compte deux fois les issues qui sont à la fois
+          dans $A$ et dans $B$ : on retire donc une fois $P(A \cap B)$. Si $A$ et $B$ sont <b>incompatibles</b>
+          <i>(mutually exclusive)</i>, c'est-à-dire $A \cap B = \varnothing$, il reste $P(A \cup B) = P(A) + P(B)$.
+      - p: >-
+          <b>Règle du complément</b> <i>(complement rule)</i>. $A$ et son contraire $\bar{A}$ sont incompatibles et
+          leur union est l'univers, donc $P(A) + P(\bar{A}) = 1$, soit $P(\bar{A}) = 1 - P(A)$. En clair : quand
+          « au moins un » est difficile à compter, on compte « aucun » et on retire de 1.
+      - p: >-
+          <b>Paradoxe des anniversaires</b> <i>(birthday problem)</i>. Avec $n$ personnes et 365 jours équiprobables, la
+          probabilité que tous les anniversaires soient différents est le nombre d'arrangements divisé par le nombre de
+          listes possibles (module P02) :
+      - formule: |
+          P(\text{au moins deux le même jour}) = 1 - \frac{A_{365}^n}{365^n} = 1 - \frac{365}{365} \times \frac{364}{365} \times \cdots \times \frac{365 - n + 1}{365}
+      - p: >-
+          Dès $n = 23$, cette probabilité dépasse 0,5 : il y a $\binom{23}{2} = 253$ paires de personnes, chacune pouvant
+          coïncider.
+      - note: >-
+          Erreurs fréquentes : additionner $P(A) + P(B)$ sans retirer l'intersection (on peut dépasser 1) ; et croire qu'il
+          faut 183 personnes pour une chance sur deux, en pensant à « quelqu'un né le même jour que moi » au lieu de
+          « deux personnes le même jour ».
+      - sources:
+          - {titre: "Parcours probabilités, plan de la vidéo 3", detail: "Formule de l'union, complément, paradoxe des anniversaires"}
+          - {titre: "SOA, examen P (Probability)", url: "https://www.soa.org/education/exam-req/edu-exam-p-detail/", detail: "Règles d'addition et de complément, au cœur des probabilités générales"}
+
+  - type: quiz
+    titre: "Vérifie"
+    minutes: 3
+    intro: "Quatre questions. Réponds sans relire le rappel."
+    questions:
+      - q: "P(A) = 0,5, P(B) = 0,4 et P(A ∩ B) = 0,2. Que vaut P(A ∪ B) ?"
+        options: ["0,9", "0,7", "0,2"]
+        reponse: 1
+        pourquoi:
+          rappel: >-
+            On additionne, puis on retire l'intersection comptée deux fois.
+          formule: |-
+            P(A) + P(B) - P(A \cap B)
+          exemple: >-
+            $0{,}9 - 0{,}2 = 0{,}7$.
+          piege: >-
+            0,9 oublie de retirer l'intersection.
+      - q: "On lance un dé équilibré 3 fois. Quelle est la probabilité d'obtenir au moins un six ?"
+        options: ["1/2", "91/216", "125/216"]
+        reponse: 1
+        pourquoi:
+          rappel: >-
+            « Au moins un six » est le contraire de « aucun six ». Sur les $6^3 = 216$ issues équiprobables, $5^3 = 125$ n'ont aucun six.
+          formule: |-
+            1 - \frac{5^3}{6^3}
+          exemple: >-
+            $1 - \frac{125}{216} = \frac{91}{216} \approx 0{,}42$.
+          piege: >-
+            1/2 additionne $\frac{1}{6}$ trois fois et compte deux fois les lancers avec plusieurs six ; 125/216 est la probabilité de n'avoir aucun six.
+      - q: "Dans un groupe de 23 personnes, quelle est environ la probabilité que deux d'entre elles aient le même anniversaire ?"
+        options: ["environ 0,06", "environ 0,51", "environ 0,94"]
+        reponse: 1
+        pourquoi:
+          rappel: >-
+            On passe par le complément : tous les anniversaires différents.
+          formule: |-
+            1 - \frac{A_{365}^{23}}{365^{23}}
+          exemple: >-
+            $\frac{A_{365}^{23}}{365^{23}} \approx 0{,}493$, donc la probabilité cherchée vaut environ $0{,}507$.
+          piege: >-
+            0,06 vient de $23 / 365$ : la chance que quelqu'un partage <i>ton</i> anniversaire, une tout autre question.
+      - q: "A et B sont incompatibles, avec P(A) = 0,3 et P(B) = 0,25. Que vaut P(A ∪ B) ?"
+        options: ["0,55", "0,075", "0,475"]
+        reponse: 0
+        pourquoi:
+          rappel: >-
+            Incompatibles : l'intersection est vide, donc $P(A \cap B) = 0$.
+          formule: |-
+            P(A) + P(B) - 0
+          exemple: >-
+            $0{,}55$.
+          piege: >-
+            0,075 multiplie au lieu d'additionner ; 0,475 retire une intersection qui est vide.
+
+  - type: calcul
+    titre: "À la main"
+    minutes: 5
+    intro: >-
+      Chez Actu-Basics Assurance, une entreprise fictive, on tire un client au hasard. $A$ : il a un contrat auto.
+      $B$ : il a un contrat habitation. Calcule $P(A \cup B)$, la probabilité qu'il n'ait aucun des deux, la probabilité
+      qu'il ait seulement l'auto et la probabilité qu'il ait exactement un des deux contrats.
+    donnees:
+      entetes: ['Événement', '$A$', '$B$', '$A \cap B$']
+      lignes: [['Probabilité', '0,60', '0,45', '0,30']]
+    champs:
+      - {cle: union, libelle: '$P(A \cup B)$', valeur: 0.75, tolerance: 0.005}
+      - {cle: aucun, libelle: 'Aucun des deux', valeur: 0.25, tolerance: 0.005}
+      - {cle: auto_seul, libelle: 'Seulement l’auto', valeur: 0.30, tolerance: 0.005}
+      - {cle: exactement_un, libelle: 'Exactement un', valeur: 0.45, tolerance: 0.005}
+    solution: |
+      Union : $0{,}60 + 0{,}45 - 0{,}30 = 0{,}75$. $\quad$ Aucun : $1 - 0{,}75 = 0{,}25$.
+      Seulement l'auto : $P(A) - P(A \cap B) = 0{,}60 - 0{,}30 = 0{,}30$ ; seulement l'habitation : $0{,}45 - 0{,}30 = 0{,}15$.
+      Exactement un : $0{,}30 + 0{,}15 = 0{,}45$, ou encore $P(A \cup B) - P(A \cap B) = 0{,}75 - 0{,}30 = 0{,}45$.
+
+  - type: code
+    titre: "À toi de coder"
+    minutes: 6
+    intro: "Écris le corps des trois fonctions, sans IA. Pour les anniversaires, multiplie les fractions du rappel dans une boucle. Les tests doivent tous passer."
+    fichier: exercices/proba_03/s01_union.py
+    depart: |
+      def union(p_a, p_b, p_a_and_b):
+          """P(A or B) = P(A) + P(B) - P(A and B)."""
+          raise NotImplementedError
+
+      def complement(p):
+          """P(not A) = 1 - P(A)."""
+          raise NotImplementedError
+
+      def birthday(n, days=365):
+          """Probability that at least two of n people share a birthday."""
+          raise NotImplementedError
+    tests:
+      - {nom: 'Auto ou habitation : 0,75', expr: "abs(union(0.60, 0.45, 0.30) - 0.75) < 1e-12"}
+      - {nom: 'Le contraire de 0,75 vaut 0,25', expr: "abs(complement(0.75) - 0.25) < 1e-12"}
+      - {nom: 'Avec 23 personnes, on dépasse une chance sur deux', expr: "birthday(23) > 0.5 > birthday(22)"}
+      - {nom: '23 personnes : environ 0,5073', expr: "abs(birthday(23) - 0.5073) < 1e-4"}
+      - {nom: '2 personnes et 4 jours : 1/4', expr: "abs(birthday(2, days=4) - 0.25) < 1e-12"}
+
+  - type: vocabulaire
+    titre: "Vocabulary"
+    minutes: 1
+    intro: "Clique sur une carte : le terme anglais et une phrase d'entretien d'embauche."
+    cartes:
+      - ["Formule de l'union", "addition rule", "By the addition rule, I subtract the overlap once."]
+      - ["Intersection", "intersection", "The intersection is the clients with both an auto and a home policy."]
+      - ["Incompatibles", "mutually exclusive", "Two mutually exclusive events cannot happen together."]
+      - ["Événement contraire", "complement", "It is easier to compute the complement: no claim at all."]
+      - ["Au moins un", "at least one", "For 'at least one', I use one minus the probability of none."]
+      - ["Paradoxe des anniversaires", "birthday problem", "The birthday problem shows that 23 people are enough for a 50% chance."]

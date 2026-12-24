@@ -1,0 +1,147 @@
+# Séance 1 du module P04 (Probabilité conditionnelle et indépendance), Parcours probabilités (JG, 24/12/2026).
+# Exemple fictif : Actu-Basics Assurance, une entreprise fictive. Les chiffres sont recalculés par tests/test_parcours_seances.py.
+# La vidéo manga 4 du parcours sera ajoutée ici (étape « video » et bloc actu_basics) dès sa sortie sur YouTube.
+id: proba-04/s01
+module: proba-04
+titre: "Probabilité conditionnelle, règle du produit et indépendance"
+en: "Conditional probability, the multiplication rule and independence"
+duree: 23
+
+etapes:
+  - type: rappel
+    titre: "Le rappel"
+    minutes: 8
+    blocs:
+      - p: >-
+          <b>Définition.</b> Pour un événement $B$ de probabilité non nulle, la <b>probabilité de $A$ sachant $B$</b>
+          <i>(conditional probability)</i> est :
+      - formule: |
+          P(A \mid B) = \frac{P(A \cap B)}{P(B)}
+      - p: >-
+          En clair : on sait que $B$ s'est produit, donc l'univers se réduit à $B$, et on regarde quelle part de $B$ est
+          aussi dans $A$. Avec des issues équiprobables, c'est $\frac{\text{issues dans } A \cap B}{\text{issues dans } B}$.
+      - p: >-
+          <b>Règle du produit</b> <i>(multiplication rule)</i>. En retournant la définition :
+          $P(A \cap B) = P(B)\,P(A \mid B)$. Exemple : tirer 2 cartes sans remise dans un jeu de 52 ; la probabilité de deux
+          as vaut $\frac{4}{52} \times \frac{3}{51} = \frac{12}{2\,652} = \frac{1}{221}$, car après un as il en reste 3 sur 51 cartes.
+      - p: >-
+          <b>Indépendance</b> <i>(independence)</i>. $A$ et $B$ sont indépendants si $P(A \cap B) = P(A)\,P(B)$. Quand
+          $P(B) > 0$, cela revient à $P(A \mid B) = P(A)$ : savoir que $B$ s'est produit ne change pas la chance de $A$.
+      - note: >-
+          Erreurs fréquentes : confondre $P(A \mid B)$ et $P(B \mid A)$ (la part des jeunes parmi les sinistrés n'est pas la
+          part des sinistrés parmi les jeunes) ; et croire que des événements incompatibles sont indépendants. Si $A$ et $B$
+          sont incompatibles et de probabilités non nulles, $P(A \cap B) = 0 \neq P(A)\,P(B)$ : savoir que $B$ s'est produit
+          rend $A$ impossible.
+      - sources:
+          - {titre: "Parcours probabilités, plan de la vidéo 4", detail: "Probabilité conditionnelle et indépendance"}
+          - {titre: "SOA, examen P (Probability)", url: "https://www.soa.org/education/exam-req/edu-exam-p-detail/", detail: "Probabilité conditionnelle et indépendance, au programme des probabilités générales"}
+
+  - type: quiz
+    titre: "Vérifie"
+    minutes: 3
+    intro: "Quatre questions. Réponds sans relire le rappel."
+    questions:
+      - q: "P(A ∩ B) = 0,12 et P(B) = 0,4. Que vaut P(A | B) ?"
+        options: ["0,048", "0,3", "0,52"]
+        reponse: 1
+        pourquoi:
+          rappel: >-
+            On divise la probabilité de l'intersection par celle de l'événement connu.
+          formule: |-
+            P(A \mid B) = \frac{P(A \cap B)}{P(B)}
+          exemple: >-
+            $0{,}12 / 0{,}4 = 0{,}3$.
+          piege: >-
+            0,048 multiplie au lieu de diviser ; 0,52 additionne.
+      - q: "On tire 2 cartes sans remise dans un jeu de 52. Quelle est la probabilité d'avoir deux as ?"
+        options: ["1/221", "1/169", "2/13"]
+        reponse: 0
+        pourquoi:
+          rappel: >-
+            Règle du produit : la deuxième carte se tire parmi ce qui reste.
+          formule: |-
+            \frac{4}{52} \times \frac{3}{51}
+          exemple: >-
+            $\frac{12}{2\,652} = \frac{1}{221}$.
+          piege: >-
+            1/169 vaut $\frac{4}{52} \times \frac{4}{52}$ : c'est le tirage avec remise.
+      - q: "A et B sont indépendants, P(A) = 0,3 et P(B) = 0,5. Que vaut P(A ∩ B) ?"
+        options: ["0,8", "0,15", "0,65"]
+        reponse: 1
+        pourquoi:
+          rappel: >-
+            Indépendants : la probabilité de l'intersection est le produit des probabilités.
+          formule: |-
+            P(A \cap B) = P(A)\,P(B)
+          exemple: >-
+            $0{,}3 \times 0{,}5 = 0{,}15$.
+          piege: >-
+            0,8 additionne ; 0,65 applique la formule de l'union.
+      - q: "A et B sont incompatibles, avec P(A) > 0 et P(B) > 0. Sont-ils indépendants ?"
+        options: ["Oui, toujours", "Non, car P(A ∩ B) = 0 alors que P(A) × P(B) > 0", "Seulement si P(A) = P(B)"]
+        reponse: 1
+        pourquoi:
+          rappel: >-
+            Indépendance veut dire $P(A \cap B) = P(A)\,P(B)$ ; incompatibles veut dire $P(A \cap B) = 0$.
+          formule: |-
+            0 \neq P(A)\,P(B)
+          exemple: >-
+            Si un client a eu 0 sinistre, il ne peut pas en avoir eu 2 : savoir l'un change tout pour l'autre.
+          piege: >-
+            Incompatible et indépendant sont deux idées différentes, et ici elles s'excluent.
+
+  - type: calcul
+    titre: "À la main"
+    minutes: 5
+    intro: >-
+      Actu-Basics Assurance, une entreprise fictive, a 1 000 clients auto. On en tire un au hasard. $J$ : il a moins de
+      25 ans. $S$ : il a eu un sinistre cette année. Calcule $P(S)$, $P(S \mid J)$, $P(J \mid S)$ et le produit
+      $P(S)\,P(J)$. $S$ et $J$ sont-ils indépendants ?
+    donnees:
+      entetes: ['Âge', 'Sinistre', 'Pas de sinistre', 'Total']
+      lignes: [['Moins de 25 ans', '30', '170', '200'], ['25 ans et plus', '60', '740', '800'], ['Total', '90', '910', '1000']]
+    champs:
+      - {cle: p_s, libelle: '$P(S)$', valeur: 0.09, tolerance: 0.005}
+      - {cle: s_sachant_j, libelle: '$P(S \mid J)$', valeur: 0.15, tolerance: 0.005}
+      - {cle: j_sachant_s, libelle: '$P(J \mid S)$', valeur: 0.333333, tolerance: 0.005}
+      - {cle: produit, libelle: '$P(S)\,P(J)$', valeur: 0.018, tolerance: 0.0005}
+    solution: |
+      $P(S) = \frac{90}{1\,000} = 0{,}09$. $\quad$ $P(S \mid J) = \frac{30}{200} = 0{,}15$ : parmi les jeunes, 15 % ont un sinistre.
+      $P(J \mid S) = \frac{30}{90} \approx 0{,}33$ : parmi les sinistrés, un tiers sont jeunes. Ce n'est pas la même question.
+      $P(S)\,P(J) = 0{,}09 \times 0{,}2 = 0{,}018$, alors que $P(S \cap J) = \frac{30}{1\,000} = 0{,}03$. Comme $0{,}03 \neq 0{,}018$ (et $P(S \mid J) = 0{,}15 \neq 0{,}09$), $S$ et $J$ ne sont pas indépendants.
+
+  - type: code
+    titre: "À toi de coder"
+    minutes: 6
+    intro: "Écris le corps des trois fonctions, sans IA. Les tests doivent tous passer."
+    fichier: exercices/proba_04/s01_conditionnelle.py
+    depart: |
+      def conditional(p_a_and_b, p_b):
+          """P(A | B) = P(A and B) / P(B), with P(B) > 0."""
+          raise NotImplementedError
+
+      def is_independent(p_a, p_b, p_a_and_b, tol=1e-9):
+          """True if P(A and B) = P(A) x P(B), up to tol."""
+          raise NotImplementedError
+
+      def all_good_without_replacement(good, total, k):
+          """Probability that k draws without replacement all fall among the good items."""
+          raise NotImplementedError
+    tests:
+      - {nom: 'P(S | J) = 0,03 / 0,2 = 0,15', expr: "abs(conditional(0.03, 0.2) - 0.15) < 1e-12"}
+      - {nom: '0,3 et 0,5 avec une intersection de 0,15 : indépendants', expr: "is_independent(0.3, 0.5, 0.15)"}
+      - {nom: 'Sinistre et âge des 1 000 clients : pas indépendants', expr: "not is_independent(0.09, 0.2, 0.03)"}
+      - {nom: 'Deux as sans remise : 1/221', expr: "abs(all_good_without_replacement(4, 52, 2) - 1 / 221) < 1e-12"}
+      - {nom: 'Trois cœurs sans remise : 11/850', expr: "abs(all_good_without_replacement(13, 52, 3) - 11 / 850) < 1e-12"}
+
+  - type: vocabulaire
+    titre: "Vocabulary"
+    minutes: 1
+    intro: "Clique sur une carte : le terme anglais et une phrase d'entretien d'embauche."
+    cartes:
+      - ["Probabilité conditionnelle", "conditional probability", "The conditional probability of a claim given a young driver is 15%."]
+      - ["Sachant", "given", "P of S given J is not the same as P of J given S."]
+      - ["Règle du produit", "multiplication rule", "By the multiplication rule, two aces have probability 4/52 times 3/51."]
+      - ["Indépendance", "independence", "Under independence, the joint probability is the product."]
+      - ["Sans remise", "without replacement", "Drawing without replacement changes the odds for the second card."]
+      - ["Tableau croisé", "contingency table", "I built a contingency table of age band against claims."]

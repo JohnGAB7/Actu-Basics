@@ -1,0 +1,99 @@
+# English texts for session M03.01. Numbers, answers and tests live in contenus/mathematiques/math-03/s01.yaml.
+titre: "Derivative, tangent line, antiderivative and integral"
+
+etapes:
+  - titre: "The recap"
+    blocs:
+      - p: >-
+          <b>Derivative.</b> The <b>derivative</b> <i>(dérivée)</i> of $f$ at $a$ is the limit of the difference quotient,
+          when it exists:
+      - formule: |
+          f'(a) = \lim_{h \to 0} \frac{f(a + h) - f(a)}{h}
+      - p: >-
+          In plain words: it is the slope of the line that touches the curve at $a$, the <b>tangent line</b>
+          <i>(tangente)</i>, with equation $y = f'(a)(x - a) + f(a)$. The rate of change between two points, seen in module
+          M02, is the slope of a chord; the derivative is what it becomes as the two points get closer.
+      - p: >-
+          <b>Rules.</b> $(x^n)' = n x^{n-1}$; $(e^{x})' = e^{x}$; $(\ln x)' = \frac{1}{x}$ for $x > 0$; a constant has a zero
+          derivative; $(u + v)' = u' + v'$ and $(k\,u)' = k\,u'$. Example: for $f(x) = 3x^2 - 4x + 1$, $f'(x) = 6x - 4$.
+      - p: >-
+          <b>Integral.</b> For $f$ positive on $[a, b]$, the <b>integral</b> <i>(intégrale)</i> $\int_a^b f(x)\,dx$ is the
+          area under the curve. An <b>antiderivative</b> <i>(primitive)</i> of $f$ is a function $F$ such that $F' = f$. The
+          fundamental theorem of calculus links the two:
+      - formule: |
+          \int_a^b f(x)\,dx = F(b) - F(a) \qquad \text{average value} = \frac{1}{b - a}\int_a^b f(x)\,dx
+      - p: >-
+          An antiderivative of $x^n$ is $\frac{x^{n+1}}{n+1}$ for $n \neq -1$. Example: $\int_0^3 2x\,dx = \left[x^2\right]_0^3 = 9 - 0 = 9$,
+          the area of the triangle with base 3 and height 6: $\frac{3 \times 6}{2} = 9$.
+      - note: >-
+          Common mistakes: differentiating $x^n$ as $n x^n$; forgetting to subtract $F(a)$; mixing up the average slope
+          between two points and the derivative at one point. When no antiderivative can be found, approximate the integral
+          with trapezoids: that is what you will code below.
+      - sources:
+          - {titre: "Mathematics path, plan of module M03", detail: "Derivatives and integrals"}
+          - {titre: "OpenStax, Calculus Volume 1, chapters 3 and 5 (free textbook)", detail: "Derivatives, fundamental theorem of calculus"}
+
+  - titre: "Check"
+    intro: "Four questions. Answer without rereading the recap."
+    questions:
+      - q: "What is the derivative of x⁴?"
+        pourquoi:
+          rappel: >-
+            Bring the exponent down in front and lower it by 1.
+          exemple: >-
+            $(x^4)' = 4 x^3$.
+          piege: >-
+            $4x^4$ forgets to lower the exponent; $x^3$ forgets the factor 4.
+      - q: "f(x) = 5 ln x. What is f'(2)?"
+        options: ["5 ln 2", "2.5", "10"]
+        pourquoi:
+          rappel: >-
+            The derivative of $\ln x$ is $\frac{1}{x}$, and a constant factor stays in front.
+          exemple: >-
+            $f'(2) = \frac{5}{2} = 2.5$.
+          piege: >-
+            5 ln 2 is the value of $f(2)$, not $f'(2)$.
+      - q: "What is the integral of 2x from 0 to 3?"
+        pourquoi:
+          rappel: >-
+            An antiderivative of $2x$ is $x^2$; compute $F(3) - F(0)$.
+          exemple: >-
+            $9 - 0 = 9$, the area of the triangle with base 3 and height 6.
+          piege: >-
+            6 is the value of $2x$ at 3, not the area.
+      - q: "f(x) = x² − 5x. What is f'(3)?"
+        pourquoi:
+          rappel: >-
+            Differentiate term by term.
+          exemple: >-
+            $f'(3) = 6 - 5 = 1$.
+          piege: >-
+            −6 is $f(3) = 9 - 15$; 4 differentiates $-5x$ as $-5$ but forgets to double $x$.
+
+  - titre: "By hand"
+    intro: >-
+      At Actu-Basics Insurance, a fictional company, the cost of a model (in thousands) follows $f(x) = 3x^2 - 4x + 1$.
+      Compute $f'(2)$, the intercept of the tangent line at $x = 2$, the integral $\int_0^2 f(x)\,dx$ and the average value
+      of $f$ on $[0, 2]$.
+    champs:
+      - {}
+      - {libelle: 'Intercept of the tangent line'}
+      - {}
+      - {libelle: 'Average value'}
+    solution: |
+      $f'(x) = 6x - 4$, so $f'(2) = 12 - 4 = 8$. $\quad$ $f(2) = 12 - 8 + 1 = 5$; tangent line: $y = 8(x - 2) + 5 = 8x - 11$, with intercept $-11$.
+      Antiderivative: $F(x) = x^3 - 2x^2 + x$. $\int_0^2 f(x)\,dx = F(2) - F(0) = (8 - 8 + 2) - 0 = 2$.
+      Average value: $\frac{2}{2 - 0} = 1$. Trap: the mean of $f(0)$ and $f(2)$, $\frac{1 + 5}{2} = 3$, is not the average value of a curve.
+
+  - titre: "Your turn to code"
+    intro: >-
+      Write the body of the three functions, without AI. <code>f</code> is a Python function: call it with
+      <code>f(x)</code>. All the tests must pass.
+    tests:
+      - {nom: 'The derivative of 1 − 4x + 3x² is −4 + 6x'}
+      - {nom: 'The approximate derivative of f at 2 is 8'}
+      - {nom: 'The integral of f from 0 to 2 is 2'}
+      - {nom: 'One trapezoid is enough for a line: the integral of x from 0 to 3 is 4.5'}
+
+  - titre: "Vocabulary"
+    intro: "Tap a card: the French term and a job-interview sentence."
