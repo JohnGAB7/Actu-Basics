@@ -452,6 +452,37 @@ def test_math_02_s01_fiche_chiffres():
     assert round(log(1.5) / log(1.05), 2) == 8.31 and 1000 * 1.05 ** 8 < 1500
 
 
+def test_math_03_s01_positionnement():
+    with lab("mathematiques"):
+        q = c.charger_seance("math-03/s01")["etapes"][0]["questions"]
+    assert q[0]["options"][q[0]["reponse"]] == str((8 - 2) // (3 - 1))
+    assert q[1]["options"][q[1]["reponse"]] == "x⁵"
+    assert q[2]["options"][q[2]["reponse"]] == str(4 * 6 // 2)
+
+
+def test_math_03_s01_fiche_chiffres():
+    """Les chiffres de la fiche M03, recalculés."""
+    from math import exp, log, sqrt
+
+    def trap(f, a, b, n):
+        h = (b - a) / n
+        return h * ((f(a) + f(b)) / 2 + sum(f(a + i * h) for i in range(1, n)))
+
+    sq = lambda x: x ** 2
+    assert isclose(((3 + 0.1) ** 2 - 9) / 0.1, 6.1) and isclose(((3 + 0.01) ** 2 - 9) / 0.01, 6.01)
+    assert 3 ** 2 - 6 * 3 + 10 == 1 and 3 * 2 ** 2 - 3 == 9 and 2 ** 3 - 3 * 2 == 2 and 9 * 2 - 16 == 2
+    C = lambda q: 2 * q ** 2 - 40 * q + 500
+    assert C(10) == 300 and C(9) == C(11) == 302
+    assert (2 ** 3 + 2) - 0 == 10 and 12 * 1 - 2 == 10 and 3 ** 2 - 4 * 3 + 1 == -2 and 2 * 3 - 8 == -2
+    assert (9 + 3) - (1 + 1) == 10 and round(exp(1) - 1, 4) == 1.7183 and round(log(4), 4) == 1.3863
+    assert trap(sq, 0, 2, 2) == 3 and trap(sq, 0, 2, 4) == 2.75 and round(8 / 3 - 2.75, 4) == -0.0833
+    assert isclose(0.01 * 10 ** 2, 1) and isclose(0.01 * 5 ** 2, 0.25) and round(sqrt(50), 3) == 7.071
+    g = lambda x: exp(-x * x)
+    assert round(trap(g, 0, 1, 4), 5) == 0.74298 and round(trap(g, 0, 1, 1000), 5) == 0.74682
+    assert abs((log(2.001) - log(1.999)) / 0.002 - 0.5) < 1e-7
+    assert isclose(0.5 * sum(sq(i * 0.5) for i in range(4)), 1.75)
+
+
 # --- Chiffres recalculés ---------------------------------------------------------------------------------------
 
 def test_stat_01_s01_calcul():
