@@ -396,3 +396,7 @@ ANIMATIONS = {f.__name__: f for f in (axe_tronque, double_echelle, surface, puis
                                       fraction_grille, histogramme, quantiles_rangs, quantile_cumule, dispersion, boite_moustaches,
                                       portefeuille, croissance, actualisation, fractionnement, perpetuite, amortissement, prix_rendement,
                                       arbre_bayes, binomiale_poisson, mediane_moyenne, densite_survie)}
+
+from .catalogue_temps import TEMPS  # noqa: E402  (évolutions, indices, moyennes mobiles : fichier à part)
+
+ANIMATIONS.update(TEMPS)
