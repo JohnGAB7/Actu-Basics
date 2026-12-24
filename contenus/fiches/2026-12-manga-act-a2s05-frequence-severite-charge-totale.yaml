@@ -156,30 +156,34 @@ pages:
 
   - type: demonstration
     sous_titre: {fr: "la moyenne de la charge totale", en: "the mean of the aggregate loss"}
-    enonce: {fr: "À démontrer : E[S] = E[N] × E[X]. On raisonne cas par cas, selon le nombre de sinistres.", en: "To prove: E[S] = E[N] × E[X]. We reason case by case, according to the number of claims."}
+    enonce: {fr: "À démontrer : E[S] = E[N] × E[X]. Outils : probabilités totales (vidéo 8), définition de l'espérance (vidéo 9), espérance d'une somme (vidéo 11).", en: "To prove: E[S] = E[N] × E[X]. Tools: total probability (video 8), definition of expected value (video 9), expected value of a sum (video 11)."}
     lignes:
-      - {tex: 'E[S\mid N=n]=E[X_{1}+\dots+X_{n}]=n\,E[X]'}
-      - {tex: 'E[S]=\sum_{n}P(N=n)\,E[S\mid N=n]'}
-      - {tex: 'E[S]=\sum_{n}P(N=n)\,n\,E[X]'}
-      - {tex: 'E[S]=E[X]\sum_{n}n\,P(N=n)=E[N]\,E[X]', encadre: true}
+      - {tex: 'E[S\mid N=n]=E[X_{1}+\dots+X_{n}]=n\times E[X]'}
+      - {tex: 'E[S]=\sum_{s}s\times P(S=s)=\sum_{s}s\times\sum_{n}P(N=n)\times P(S=s\mid N=n)'}
+      - {tex: 'E[S]=\sum_{n}P(N=n)\times E[S\mid N=n]'}
+      - {tex: 'E[S]=\sum_{n}P(N=n)\times n\times E[X]'}
+      - {tex: 'E[S]=E[X]\times\sum_{n}n\times P(N=n)=E[N]\times E[X]', encadre: true}
+    largeur_croquis: 300
     croquis:
-      - {forme: segment, de: [0, 50], vers: [40, 90]}
-      - {forme: segment, de: [0, 50], vers: [40, 50]}
-      - {forme: segment, de: [0, 50], vers: [40, 10]}
-      - {forme: texte, texte: {fr: "N=0 : 0", en: "N=0: 0"}, position: [70, 90]}
-      - {forme: texte, texte: {fr: "N=1 : E[X]", en: "N=1: E[X]"}, position: [72, 50]}
-      - {forme: texte, texte: {fr: "N=2 : 2 E[X]", en: "N=2: 2 E[X]"}, position: [72, 10]}
+      - {forme: segment, de: [0, 50], vers: [30, 90]}
+      - {forme: segment, de: [0, 50], vers: [30, 50]}
+      - {forme: segment, de: [0, 50], vers: [30, 10]}
+      - {forme: texte, texte: {fr: "N=0 : 0", en: "N=0: 0"}, position: [74, 90]}
+      - {forme: texte, texte: {fr: "N=1 : E[X]", en: "N=1: E[X]"}, position: [76, 50]}
+      - {forme: texte, texte: {fr: "N=2 : 2 × E[X]", en: "N=2: 2 × E[X]"}, position: [76, 10]}
     voix:
       fr: ["Démonstration au tableau. On veut montrer que la moyenne de la charge totale est égale au nombre moyen de sinistres multiplié par le montant moyen d'un sinistre. On raisonne cas par cas, selon le nombre de sinistres.",
-           "Premier cas, on suppose qu'il y a exactement n sinistres. La charge est alors une somme de n montants, et l'espérance d'une somme est la somme des espérances. La moyenne de la charge sachant N égal n vaut donc n fois E de X.",
-           "Comme pour la formule des probabilités totales, la moyenne générale est la moyenne de ces moyennes par cas, pondérée par la probabilité de chaque cas.",
-           "On remplace chaque moyenne par cas par n fois E de X.",
-           "E de X ne dépend pas de n, on le sort de la somme. Il reste la somme des n fois P de N égal n, qui est exactement l'espérance de N. La moyenne de la charge totale vaut E de N fois E de X."]
+           "Premier cas, on suppose qu'il y a exactement n sinistres. Les montants sont indépendants du nombre de sinistres, donc savoir que N vaut n ne change pas leur loi. La charge est alors une somme de n montants, et, comme on l'a vu dans la vidéo onze, l'espérance d'une somme est la somme des espérances. La moyenne de la charge sachant N égal n vaut donc n fois E de X.",
+           "D'où vient la moyenne générale ? Par la définition de la vidéo neuf, E de S est la somme des valeurs s, chacune multipliée par sa probabilité. Et chaque probabilité P de S égal s se découpe selon le nombre de sinistres, avec la formule des probabilités totales de la vidéo huit.",
+           "On échange l'ordre des deux sommes. Pour chaque n, il reste P de N égal n, multiplié par la somme des s fois P de S égal s sachant N égal n. Cette dernière somme est la moyenne de S sachant N égal n. La moyenne générale est donc la moyenne des moyennes par cas, pondérée par la probabilité de chaque cas. Pour des montants continus, les sommes sur s deviennent des intégrales, comme dans la vidéo dix, et le raisonnement reste le même.",
+           "On remplace chaque moyenne par cas par n fois E de X, trouvé à la première ligne.",
+           "E de X ne dépend pas de n, on le sort de la somme. Il reste la somme des n fois P de N égal n. C'est la définition de l'espérance de N, vue dans la vidéo neuf. La moyenne de la charge totale vaut E de N fois E de X."]
       en: ["Proof on the blackboard. We want to show that the mean of the aggregate loss equals the average number of claims multiplied by the average amount of one claim. We reason case by case, according to the number of claims.",
-           "First case, we assume there are exactly n claims. The loss is then a sum of n amounts, and the expected value of a sum is the sum of the expected values. So the mean of the loss given N equals n is n times E of X.",
-           "As with the law of total probability, the overall mean is the average of these case means, weighted by the probability of each case.",
-           "We replace each case mean by n times E of X.",
-           "E of X does not depend on n, so we take it out of the sum. What remains is the sum of n times P of N equals n, which is exactly the expected value of N. The mean of the aggregate loss is E of N times E of X."]
+           "First case, we assume there are exactly n claims. The amounts are independent of the number of claims, so knowing that N equals n does not change their distribution. The loss is then a sum of n amounts, and, as we saw in video eleven, the expected value of a sum is the sum of the expected values. So the mean of the loss given N equals n is n times E of X.",
+           "Where does the overall mean come from? By the definition of video nine, E of S is the sum of the values s, each multiplied by its probability. And each probability P of S equals s splits according to the number of claims, with the law of total probability of video eight.",
+           "We swap the order of the two sums. For each n, what remains is P of N equals n, multiplied by the sum of s times P of S equals s given N equals n. This last sum is the mean of S given N equals n. So the overall mean is the average of the case means, weighted by the probability of each case. For continuous amounts, the sums over s become integrals, as in video ten, and the reasoning stays the same.",
+           "We replace each case mean by n times E of X, found on the first line.",
+           "E of X does not depend on n, so we take it out of the sum. What remains is the sum of n times P of N equals n. That is the definition of the expected value of N, seen in video nine. The mean of the aggregate loss is E of N times E of X."]
 
   - type: calcul
     ecriture: main
@@ -205,10 +209,10 @@ pages:
   - type: erreur
     titre: {fr: "ERREUR FRÉQUENTE", en: "COMMON MISTAKE"}
     bulle: {fr: "E[S] = N × E[X] ?", en: "E[S] = N × E[X]?"}
-    faux: {fr: 'E[S]=N\,E[X]', en: 'E[S]=N\,E[X]'}
+    faux: {fr: 'E[S]=N\times E[X]', en: 'E[S]=N\times E[X]'}
     explication: {fr: '\text{c''est encore aléatoire : c''est }E[S\mid N]', en: '\text{still random: it is }E[S\mid N]'}
     cartouche: {fr: "Une espérance est un nombre : on fait aussi la moyenne sur N.", en: "An expected value is a number: also average over N."}
-    correction: {fr: 'E[S]=E[N]\,E[X]', en: 'E[S]=E[N]\,E[X]'}
+    correction: {fr: 'E[S]=E[N]\times E[X]', en: 'E[S]=E[N]\times E[X]'}
     voix:
       fr: ["Erreur fréquente, écrire que la moyenne de la charge vaut N fois E de X. Cette quantité dépend encore du nombre de sinistres, elle est donc aléatoire.",
            "C'est la moyenne sachant N, pas la moyenne tout court. Une espérance est un nombre. On fait encore la moyenne sur N, et l'on obtient E de N fois E de X."]
@@ -261,7 +265,7 @@ pages:
     hypotheses:
       fr: "Sous les hypothèses du modèle collectif (montants indépendants, de même loi, indépendants de N),\nla variance de la charge totale a deux termes :"
       en: "Under the assumptions of the collective risk model (amounts independent, identically distributed, independent of N),\nthe variance of the aggregate loss has two terms:"
-    formule: '\mathrm{Var}(S)=E[N]\,\mathrm{Var}(X)+\mathrm{Var}(N)\,(E[X])^{2}'
+    formule: '\mathrm{Var}(S)=E[N]\times \mathrm{Var}(X)+\mathrm{Var}(N)\times (E[X])^{2}'
     lecture: {fr: "Premier terme : sévérité · second terme : fréquence", en: "First term: severity · second term: frequency"}
     voix:
       fr: ["Propriété. Sous les hypothèses du modèle collectif, la variance de la charge totale vaut E de N fois la variance de X, plus la variance de N fois E de X au carré.",
@@ -271,26 +275,26 @@ pages:
 
   - type: demonstration
     sous_titre: {fr: "la variance de la charge totale", en: "the variance of the aggregate loss"}
-    enonce: {fr: "Outil de la vidéo 9 : pour toute variable Y, E[Y²] = Var(Y) + (E[Y])². On calcule E[S²] cas par cas.", en: "Tool from video 9: for any variable Y, E[Y²] = Var(Y) + (E[Y])². We compute E[S²] case by case."}
+    enonce: {fr: "Outil de la vidéo 9 : Var(Y) = E[Y²] − (E[Y])², donc E[Y²] = Var(Y) + (E[Y])². On calcule E[S²] cas par cas.", en: "Tool from video 9: Var(Y) = E[Y²] − (E[Y])², so E[Y²] = Var(Y) + (E[Y])². We compute E[S²] case by case."}
     lignes:
-      - {tex: 'E[S^{2}\mid N=n]=n\,\mathrm{Var}(X)+n^{2}\,(E[X])^{2}'}
-      - {tex: 'E[S^{2}]=E[N]\,\mathrm{Var}(X)+E[N^{2}]\,(E[X])^{2}'}
-      - {tex: '\mathrm{Var}(S)=E[S^{2}]-(E[N]\,E[X])^{2}'}
-      - {tex: '\mathrm{Var}(S)=E[N]\,\mathrm{Var}(X)+\left(E[N^{2}]-E[N]^{2}\right)(E[X])^{2}'}
-      - {tex: '\mathrm{Var}(S)=E[N]\,\mathrm{Var}(X)+\mathrm{Var}(N)\,(E[X])^{2}', encadre: true}
+      - {tex: 'E[S^{2}\mid N=n]=n\times \mathrm{Var}(X)+n^{2}\times (E[X])^{2}'}
+      - {tex: 'E[S^{2}]=E[N]\times \mathrm{Var}(X)+E[N^{2}]\times (E[X])^{2}'}
+      - {tex: '\mathrm{Var}(S)=E[S^{2}]-(E[N]\times E[X])^{2}'}
+      - {tex: '\mathrm{Var}(S)=E[N]\times \mathrm{Var}(X)+\left(E[N^{2}]-E[N]^{2}\right)\times (E[X])^{2}'}
+      - {tex: '\mathrm{Var}(S)=E[N]\times \mathrm{Var}(X)+\mathrm{Var}(N)\times (E[X])^{2}', encadre: true}
     voix:
-      fr: ["Démonstration au tableau. L'outil est celui de la vidéo neuf, pour toute variable, l'espérance du carré vaut la variance plus le carré de l'espérance. On calcule l'espérance de S au carré, cas par cas.",
-           "Sachant n sinistres, la somme de n montants indépendants a pour variance n fois la variance de X, et pour moyenne n fois E de X. L'espérance du carré vaut donc n fois la variance de X, plus n au carré fois E de X au carré.",
-           "On fait la moyenne sur N, comme pour l'espérance. Le n devient E de N, et le n au carré devient E de N au carré.",
-           "La variance de S est l'espérance de S au carré, moins le carré de sa moyenne, E de N fois E de X.",
-           "On remplace et on regroupe les termes en E de X au carré. Il apparaît E de N au carré, moins le carré de E de N.",
-           "Cette différence est exactement la variance de N. On obtient la formule, E de N fois la variance de X, plus la variance de N fois E de X au carré."]
-      en: ["Proof on the blackboard. The tool is the one from video nine, for any variable, the expected value of the square equals the variance plus the square of the expected value. We compute the expected value of S squared, case by case.",
-           "Given n claims, the sum of n independent amounts has variance n times the variance of X, and mean n times E of X. So the expected value of its square is n times the variance of X, plus n squared times E of X squared.",
-           "We average over N, as for the expected value. The n becomes E of N, and the n squared becomes E of N squared.",
-           "The variance of S is the expected value of S squared, minus the square of its mean, E of N times E of X.",
-           "We substitute and group the terms in E of X squared. We get E of N squared, minus the square of E of N.",
-           "This difference is exactly the variance of N. We obtain the formula, E of N times the variance of X, plus the variance of N times E of X squared."]
+      fr: ["Démonstration au tableau. Dans la vidéo neuf, la variance est l'espérance du carré, moins le carré de l'espérance. En faisant passer ce carré de l'autre côté, l'espérance du carré vaut la variance plus le carré de l'espérance. On calcule l'espérance de S au carré, cas par cas.",
+           "Sachant n sinistres, S est une somme de n montants indépendants. D'après la vidéo onze, sa moyenne vaut n fois E de X, et sa variance n fois la variance de X, car les variances de variables indépendantes s'additionnent. L'espérance de son carré vaut donc n fois la variance de X, plus le carré de n fois E de X, soit n au carré fois le carré de E de X.",
+           "On fait la moyenne sur N, exactement comme dans la démonstration précédente. La moyenne générale est la moyenne des moyennes par cas, pondérée par la probabilité de chaque cas. La somme des n fois P de N égal n donne E de N. La somme des n au carré fois P de N égal n donne l'espérance de N au carré, avec la même définition de la vidéo neuf.",
+           "La variance de S est l'espérance de S au carré, moins le carré de sa moyenne. Cette moyenne vaut E de N fois E de X, d'après la démonstration précédente.",
+           "On remplace l'espérance de S au carré par la deuxième ligne. Le carré d'un produit est le produit des carrés, donc le carré de E de N fois E de X vaut le carré de E de N, fois le carré de E de X. On regroupe les deux termes qui contiennent le carré de E de X. Il apparaît l'espérance de N au carré, moins le carré de E de N.",
+           "Par la définition de la vidéo neuf, cette différence est exactement la variance de N. On obtient la formule, E de N fois la variance de X, plus la variance de N fois le carré de E de X."]
+      en: ["Proof on the blackboard. In video nine, the variance is the expected value of the square, minus the square of the expected value. Moving that square to the other side, the expected value of the square equals the variance plus the square of the expected value. We compute the expected value of S squared, case by case.",
+           "Given n claims, S is a sum of n independent amounts. From video eleven, its mean is n times E of X, and its variance is n times the variance of X, because variances of independent variables add up. So the expected value of its square is n times the variance of X, plus the square of n times E of X, that is n squared times the square of E of X.",
+           "We average over N, exactly as in the previous proof. The overall mean is the average of the case means, weighted by the probability of each case. The sum of n times P of N equals n gives E of N. The sum of n squared times P of N equals n gives the expected value of N squared, with the same definition from video nine.",
+           "The variance of S is the expected value of S squared, minus the square of its mean. That mean is E of N times E of X, from the previous proof.",
+           "We replace the expected value of S squared by the second line. The square of a product is the product of the squares, so the square of E of N times E of X is the square of E of N, times the square of E of X. We group the two terms that contain the square of E of X. We get the expected value of N squared, minus the square of E of N.",
+           "By the definition of video nine, this difference is exactly the variance of N. We obtain the formula, E of N times the variance of X, plus the variance of N times the square of E of X."]
 
   - type: calcul
     ecriture: main
@@ -317,7 +321,7 @@ pages:
     titre: {fr: "ERREUR FRÉQUENTE", en: "COMMON MISTAKE"}
     bulle: {fr: "Un seul terme ?", en: "Just one term?"}
     faux: {fr: '\mathrm{Var}(S)=10\times 0=0', en: '\mathrm{Var}(S)=10\times 0=0'}
-    explication: {fr: '\text{oubli du terme de fréquence }\mathrm{Var}(N)\,(E[X])^{2}', en: '\text{the frequency term }\mathrm{Var}(N)\,(E[X])^{2}\text{ is missing}'}
+    explication: {fr: '\text{oubli du terme de fréquence }\mathrm{Var}(N)\times (E[X])^{2}', en: '\text{the frequency term }\mathrm{Var}(N)\times (E[X])^{2}\text{ is missing}'}
     cartouche: {fr: "Le nombre de sinistres varie aussi : ne jamais oublier le second terme.", en: "The number of claims varies too: never forget the second term."}
     correction: {fr: '\mathrm{Var}(S)=0+9\times 5\,000^{2}=225\,000\,000', en: '\mathrm{Var}(S)=0+9\times 5{,}000^{2}=225{,}000{,}000'}
     voix:
@@ -369,26 +373,26 @@ pages:
 
   - type: demonstration
     sous_titre: {fr: "Poisson composé et second moment", en: "compound Poisson and second moment"}
-    enonce: {fr: "Si N suit une Poisson de paramètre lambda, alors E[N] = Var(N) = lambda. On l'appelle modèle de Poisson composé.", en: "If N follows a Poisson distribution with parameter lambda, then E[N] = Var(N) = lambda. This is the compound Poisson model."}
+    enonce: {fr: "Vidéo 9 : si N suit une Poisson de paramètre lambda, alors E[N] = Var(N) = lambda. On l'appelle modèle de Poisson composé.", en: "Video 9: if N follows a Poisson distribution with parameter lambda, then E[N] = Var(N) = lambda. This is the compound Poisson model."}
     lignes:
-      - {tex: '\mathrm{Var}(S)=\lambda\,\mathrm{Var}(X)+\lambda\,(E[X])^{2}'}
-      - {tex: '\mathrm{Var}(S)=\lambda\left(\mathrm{Var}(X)+(E[X])^{2}\right)'}
-      - {tex: 'E[S]=\lambda\,E[X]\qquad \mathrm{Var}(S)=\lambda\,E[X^{2}]', encadre: true}
+      - {tex: '\mathrm{Var}(S)=\lambda\times \mathrm{Var}(X)+\lambda\times (E[X])^{2}'}
+      - {tex: '\mathrm{Var}(S)=\lambda\times\left(\mathrm{Var}(X)+(E[X])^{2}\right)'}
+      - {tex: 'E[S]=\lambda\times E[X]\qquad \mathrm{Var}(S)=\lambda\times E[X^{2}]', encadre: true}
       - {texte: {fr: "Montants exponentiels de moyenne thêta (vidéo 10) :", en: "Exponential amounts with mean theta (video 10):"}}
-      - {tex: 'E[X^{2}]=\theta^{2}+\theta^{2}=2\,\theta^{2}'}
+      - {tex: 'E[X^{2}]=\mathrm{Var}(X)+(E[X])^{2}=\theta^{2}+\theta^{2}=2\theta^{2}'}
     voix:
-      fr: ["Démonstration au tableau. Si N suit une loi de Poisson de paramètre lambda, sa moyenne et sa variance valent toutes deux lambda. On parle alors de modèle de Poisson composé.",
-           "Dans la formule générale, on remplace E de N et la variance de N par lambda.",
+      fr: ["Démonstration au tableau. Dans la vidéo neuf, on a vu que si N suit une loi de Poisson de paramètre lambda, sa moyenne et sa variance valent toutes deux lambda. On parle alors de modèle de Poisson composé.",
+           "Dans la formule de la variance démontrée au chapitre deux, on remplace E de N et la variance de N par lambda.",
            "On met lambda en facteur. Entre parenthèses, on reconnaît la variance plus le carré de la moyenne.",
-           "C'est l'espérance de X au carré, le second moment. Pour un Poisson composé, la moyenne vaut lambda fois E de X, et la variance vaut lambda fois E de X au carré.",
+           "D'après l'outil de la vidéo neuf, c'est l'espérance de X au carré, le second moment. Pour un Poisson composé, la moyenne vaut lambda fois E de X, et la variance vaut lambda fois l'espérance de X au carré.",
            "Cas fréquent, des montants exponentiels de moyenne thêta, comme dans la vidéo dix.",
-           "Leur variance vaut thêta au carré. Le second moment vaut donc thêta au carré plus thêta au carré, soit deux thêta au carré."]
-      en: ["Proof on the blackboard. If N follows a Poisson distribution with parameter lambda, its mean and its variance are both equal to lambda. We then speak of the compound Poisson model.",
-           "In the general formula, we replace E of N and the variance of N by lambda.",
+           "La vidéo dix a donné leur moyenne, thêta, et leur variance, thêta au carré. Avec le même outil, le second moment vaut la variance plus le carré de la moyenne, soit thêta au carré plus thêta au carré, deux thêta au carré."]
+      en: ["Proof on the blackboard. In video nine, we saw that if N follows a Poisson distribution with parameter lambda, its mean and its variance are both equal to lambda. We then speak of the compound Poisson model.",
+           "In the variance formula proved in chapter two, we replace E of N and the variance of N by lambda.",
            "We factor out lambda. Inside the brackets, we recognise the variance plus the square of the mean.",
-           "That is the expected value of X squared, the second moment. For a compound Poisson, the mean is lambda times E of X, and the variance is lambda times E of X squared.",
+           "By the tool of video nine, that is the expected value of X squared, the second moment. For a compound Poisson, the mean is lambda times E of X, and the variance is lambda times the expected value of X squared.",
            "A frequent case, exponential amounts with mean theta, as in video ten.",
-           "Their variance is theta squared. So the second moment is theta squared plus theta squared, which is two theta squared."]
+           "Video ten gave their mean, theta, and their variance, theta squared. With the same tool, the second moment is the variance plus the square of the mean, that is theta squared plus theta squared, two theta squared."]
 
   - type: calcul
     ecriture: main
@@ -542,7 +546,7 @@ pages:
       - {texte: {fr: "Charge totale : somme de N montants", en: "Aggregate loss: sum of N amounts"}, a: [0, 0.3]}
       - {texte: {fr: "Moyenne : E[N] × E[X]", en: "Mean: E[N] × E[X]"}, a: [1, 0.3]}
       - {texte: {fr: "Variance : sévérité + fréquence", en: "Variance: severity + frequency"}, a: [2, 0.3]}
-      - {texte: {fr: "Poisson composé : variance lambda E[X²]", en: "Compound Poisson: variance lambda E[X²]"}, a: [3, 0.3]}
+      - {texte: {fr: "Poisson composé : variance lambda × E[X²]", en: "Compound Poisson: variance lambda × E[X²]"}, a: [3, 0.3]}
       - {texte: {fr: "Années chères : loi normale", en: "Expensive years: normal distribution"}, a: [4, 0.3]}
     persos: [{nom: john-presente, x: 330, hauteur: 520}]
     voix:
@@ -560,7 +564,7 @@ pages:
   - type: retenir
     bruitages: [{nom: jingle, a: [2, 1.0, 0.4], volume: 2.5}]
     pause_fin: 3.0
-    formule: 'E[S]=E[N]\,E[X]'
+    formule: 'E[S]=E[N]\times E[X]'
     phrase:
       fr: "La charge moyenne est la fréquence moyenne fois la sévérité moyenne ; sa variance ajoute le risque des deux."
       en: "The mean loss is mean frequency times mean severity; its variance adds the risk of both."
