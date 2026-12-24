@@ -21,6 +21,7 @@ from PIL import Image, ImageDraw
 
 from ..formules import image_formule
 from . import encre as E
+from . import effets
 from .scene import Case, Element, Plan, L, H
 
 M, G = 40, 24                 # marge de page, gouttière entre cases
@@ -360,14 +361,19 @@ def _lignes_calcul(p: Plan, lg: str, lignes: list, x0: int, y0: int, pas: int, l
     els, droite = [], x0
     for n, ligne in enumerate(lignes):
         f = formule(tr(ligne["tex"], lg), ligne.get("largeur", larg), min(175, pas - 10), ligne.get("taille", taille))
-        els.append(Element(f, (x0 + f.width / 2, y0 + n * pas), ref(ligne.get("a"), (n, 0.2)), "balayage", 0.7))
+        if ligne.get("ecriture") == "main":      # écrite à la main, crayon visible (règle de JG du 24/12/2026)
+            duree = effets.duree_ecriture(f)
+            els.append(Element(effets.ecriture(f, duree), (x0 + f.width / 2, y0 + n * pas), ref(ligne.get("a"), (n, 0.2)),
+                               "aucun", duree, son="crayon"))
+        else:
+            els.append(Element(f, (x0 + f.width / 2, y0 + n * pas), ref(ligne.get("a"), (n, 0.2)), "balayage", 0.7))
         droite = x0 + f.width
     return els, droite
 
 
 def _carte_resultat(lg: str, r: dict, droite: int, y: float, limite: int, defaut: tuple, taille: int = 84) -> Element:
     """Carte jaune du résultat, à droite de la dernière ligne (ou à la position donnée par la fiche)."""
-    carte = carte_formule(tr(r["tex"], lg), 380, 200, taille, surligne=True)
+    carte = carte_formule(tr(r["tex"], lg), int(r.get("largeur", 380)), 200, taille, surligne=True)
     x = r.get("x") or min(droite + 40 + carte.width / 2, limite - carte.width / 2)
     if not r.get("x") and not r.get("y") and droite + 20 + carte.width > limite:
         # pas la place à droite de la dernière ligne : la carte passe dessous, sans masquer le calcul
@@ -399,7 +405,9 @@ def page_calcul(d: dict, lg: str) -> Plan:
     carte = _carte_resultat(lg, r, droite, yr, A[2] - 30, (len(lignes) - 1, 0.85))
     sfx = E.sfx(tr(d.get("onomatopee", LIBELLES[lg]["tadam"]), lg), 90, angle=-8)
     cx, cw, ch = carte.pos[0], carte.sprite.width, carte.sprite.height
-    if cx + cw / 2 + 20 + sfx.width < A[2] - 10:          # à droite de la carte : ne masque aucune ligne
+    if carte.pos[1] > yr + 10:                            # carte passée sous la dernière ligne : onomatopée à sa gauche
+        pos_sfx = (max(A[0] + 20 + sfx.width / 2, cx - cw / 2 - 30 - sfx.width / 2), carte.pos[1])
+    elif cx + cw / 2 + 20 + sfx.width < A[2] - 10:        # à droite de la carte : ne masque aucune ligne
         pos_sfx = (cx + cw / 2 + 20 + sfx.width / 2, yr)
     elif yr + ch / 2 + 20 + sfx.height < A[3] - 10:       # sinon dessous
         pos_sfx = (cx, yr + ch / 2 + 10 + sfx.height / 2)
@@ -535,12 +543,16 @@ from .pages_graphiques import TYPES_GRAPHIQUES  # noqa: E402  (graphiques : axe 
 TYPES.update(TYPES_GRAPHIQUES)
 from .vectoriel import TYPES_VECTO  # noqa: E402
 TYPES.update(TYPES_VECTO)
+from .pages_demo import TYPES_DEMO  # noqa: E402  (démonstration au tableau, écrite à la craie)
+TYPES.update(TYPES_DEMO)
 
 
 def construire(page: dict, langue: str) -> Plan:
     t = page.get("type")
     if t not in TYPES:
         raise PageInvalide(f"type de page inconnu « {t} » ({', '.join(TYPES)})")
+    if page.get("ecriture") == "main" and page.get("lignes"):   # toute la page écrite à la main (une ligne peut dire non)
+        page = {**page, "lignes": [{"ecriture": "main", **l} for l in page["lignes"]]}
     try:
         p = TYPES[t](page, langue)
     except KeyError as exc:
