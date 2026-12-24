@@ -44,7 +44,7 @@ class Plan2:
                 t = o.texte(signe(v, o.lg), 28)
                 if vertical:
                     g.add(mn.Line(o.px(ox - 9, self.Y(v)), o.px(ox + 9, self.Y(v)), color=ENCRE, stroke_width=4),
-                          t.move_to(o.px(ox - 20, self.Y(v)), aligned_edge=mn.RIGHT))
+                          t.move_to(o.px(ox - 34, self.Y(v)), aligned_edge=mn.RIGHT))
                 else:
                     g.add(mn.Line(o.px(self.X(v), oy - 9), o.px(self.X(v), oy + 9), color=ENCRE, stroke_width=4),
                           t.move_to(o.px(self.X(v), oy + 34)))
@@ -128,7 +128,7 @@ def taylor_approche(o, d):
     droite = x0 + (x1 - x0) * 0.60
     P = Plan2(o, d["axe_x"], d["axe_y"], x0 + 90, y0 + 90, droite - 60, y1 - 60)
     a, b = d["axe_x"]["min"], d["axe_x"]["max"]
-    C = Colonne(o, (droite + 30 + x1) / 2, x1 - droite - 70, y0 + 40)
+    C = Colonne(o, (droite + 30 + x1) / 2, x1 - droite - 70, y0 + 30, 14)
     vraie = P.courbe(f, max(a, borne) if borne is not None else a, b, ENCRE, 13)
     teintes = [OR, ALERTE, BLEU]
     xv = d["x"]
@@ -140,12 +140,12 @@ def taylor_approche(o, d):
     def e_courbe():
         zero = mn.Dot(P.p(0, f(0)), radius=o.lg_px(14), color=ENCRE).set_z_index(6)
         return o.Suite([[mn.Create(P.axes("x", "y"))], [mn.Create(vraie.set_z_index(3))],
-                        [mn.GrowFromCenter(zero), mn.FadeIn(C.poser(o.formule(rf"f(x)={f_tex}", taille=84)))]])
+                        [mn.GrowFromCenter(zero), mn.FadeIn(C.poser(o.formule(rf"f(x)={f_tex}", taille=58)))]])
 
     def e_ordre(i):
         n, coul = d["ordres"][i], teintes[i]
         c = P.courbe(poly(n), a, b, coul, 10).set_z_index(4)
-        mob = o.formule(rf"T_{n}(x)={_polynome_tex([coef(k) for k in range(n + 1)], nom)}", taille=80, couleur=ENCRE)
+        mob = o.formule(rf"T_{n}(x)={_polynome_tex([coef(k) for k in range(n + 1)], nom)}", taille=54, couleur=ENCRE)
         carte = C.poser(mob, fond=CLAIR[coul])
         if etat["poly"] is None:
             anims = [mn.Create(c)]
@@ -164,8 +164,8 @@ def taylor_approche(o, d):
         dec = d.get("decimales", 3)
         r1 = o.formule(rf"T_{n}({num(xv, lg, d.get('dec_x', 1)) if xv % 1 else int(xv)})"
                        rf"{'=' if abs(round(t, dec) - t) < 1e-9 else chr(92) + 'approx '}{num(t, lg, dec) if t % 1 else int(t)}",
-                       taille=74, couleur=ALERTE if d.get("loin") else ENCRE)
-        r2 = o.formule(rf"f({num(xv, lg, d.get('dec_x', 1)) if xv % 1 else int(xv)})\approx {num(v, lg, dec)}", taille=74)
+                       taille=54, couleur=ALERTE if d.get("loin") else ENCRE)
+        r2 = o.formule(rf"f({num(xv, lg, d.get('dec_x', 1)) if xv % 1 else int(xv)})\approx {num(v, lg, dec)}", taille=54)
         carte = C.poser(mn.VGroup(r1, r2).arrange(mn.DOWN, buff=o.lg_px(20), aligned_edge=mn.LEFT), fond=BLANC if d.get("loin") else OR)
         return o.Suite([[mn.Create(l) for l in lignes], [mn.GrowFromCenter(p) for p in pts], [mn.FadeIn(carte, scale=1.2)], 0.8])
 
@@ -193,7 +193,7 @@ def aire_rectangles(o, d):
                            for i in range(n)]).set_z_index(1)
 
     def e_axes():
-        t = o.formule(r"y=x^2", taille=70).move_to(P.p(b * 0.62, f(b * 0.62)) + mn.LEFT * o.lg_px(120) + mn.UP * o.lg_px(30))
+        t = o.formule(r"y=x^2", taille=70).move_to(P.p(b * 0.36, hy * 0.72))
         return o.Suite([[mn.Create(P.axes("x", "y"))], [mn.Create(courbe), mn.FadeIn(t)]])
 
     def e_n(n):
@@ -223,16 +223,16 @@ def aire_substitution(o, d):
     B = b * b
     f, g = (lambda x: x * math.exp(-x * x)), (lambda u: 0.5 * math.exp(-u))   # noqa: E731
     m = (x0 + x1) / 2
-    haut, bas = y0 + 190, y1 - 200
-    G = Plan2(o, {"min": 0, "max": b, "pas": 1}, {"min": 0, "max": 0.55, "pas": 0.25}, x0 + 100, haut, m - 110, bas)
-    D = Plan2(o, {"min": 0, "max": B, "pas": 1}, {"min": 0, "max": 0.55, "pas": 0.25}, m + 90, haut, x1 - 100, bas)
+    haut, bas = y0 + 205, y1 - 235
+    G = Plan2(o, {"min": 0, "max": b, "pas": 1}, {"min": 0, "max": 0.5, "pas": 0.5}, x0 + 100, haut, m - 110, bas)
+    D = Plan2(o, {"min": 0, "max": B, "pas": 1}, {"min": 0, "max": 0.5, "pas": 0.5}, m + 90, haut, x1 - 100, bas)
     xs = [b * i / n for i in range(n + 1)]
     k = n // 2                                                             # bande suivie
     bg = [G.aire(f, xs[i], xs[i + 1], CLAIR[OR] if i == k else CLAIR[BLEU], 14, 4) for i in range(n)]
     bd = [D.aire(g, xs[i] ** 2, xs[i + 1] ** 2, CLAIR[OR] if i == k else CLAIR[BLEU], 14, 4) for i in range(n)]
     cg, cd = G.courbe(f, 0, b, ENCRE, 9).set_z_index(4), D.courbe(g, 0, B, ENCRE, 9).set_z_index(4)
-    tg = o.formule(r"x\,e^{-x^2}", taille=80).move_to(o.px((G.x0 + G.x1) / 2, y0 + 62))
-    td = o.formule(r"\dfrac{1}{2}\,e^{-u}", taille=80).move_to(o.px((D.x0 + D.x1) / 2, y0 + 62))
+    tg = o.formule(r"x\,e^{-x^2}", taille=80).move_to(o.px((G.x0 + G.x1) / 2, y0 + 84))
+    td = o.formule(r"\dfrac{1}{2}\,e^{-u}", taille=80).move_to(o.px((D.x0 + D.x1) / 2, y0 + 84))
     aire = 0.5 * (1 - math.exp(-B))
 
     def e_x():
@@ -249,10 +249,10 @@ def aire_substitution(o, d):
         return o.Suite([[mn.LaggedStart(*[mn.TransformFromCopy(bg[i], bd[i]) for i in range(n) if i != k], lag_ratio=0.35)], 0.4])
 
     def e_egal():
-        c = [o.carte(o.formule(s, taille=62), fond=OR).move_to(o.px((R.x0 + R.x1) / 2, y1 - 72)) for R, s in
+        c = [o.carte(o.formule(s, taille=62), fond=OR).move_to(o.px((R.x0 + R.x1) / 2, y1 - 88)) for R, s in
              ((G, rf"\int_0^{int(b) if b % 1 == 0 else tex(court(b, lg))}x\,e^{{-x^2}}dx\approx {num(aire, lg, 4)}"),
-              (D, rf"\int_0^{int(B) if B % 1 == 0 else tex(court(B, lg))}\dfrac{{1}}{{2}}e^{{-u}}du\approx {num(aire, lg, 4)}"))]
-        eg = o.formule("=", taille=110, couleur=ALERTE).move_to(o.px(m - 10, y1 - 72))
+              (D, rf"\int_0^{int(B) if B % 1 == 0 else tex(court(B, lg))}\frac{{1}}{{2}}\,e^{{-u}}du\approx {num(aire, lg, 4)}"))]
+        eg = o.formule("=", taille=110, couleur=ALERTE).move_to(o.px(m - 10, y1 - 88))
         return o.Suite([[mn.FadeIn(c[0], scale=1.2)], [mn.FadeIn(c[1], scale=1.2), mn.FadeIn(eg)], 0.8])
 
     return [e_x, e_bande, e_u, e_egal]
@@ -393,7 +393,7 @@ def jacobien_grille(o, d):
     def e_aire():
         fl = [mn.Arrow(P.p(0, 0), P.p(*q), color=k, stroke_width=11, buff=0, tip_length=o.lg_px(26)).set_z_index(5)
               for q, k in (((a, c), ALERTE), ((b, e), BLEU))]
-        t = o.texte(mots(lg, f"aire {court(abs(det), lg)}", f"area {court(abs(det), lg)}"), 44).move_to(P.p((a + b) / 2, (c + e) / 2)).set_z_index(6)
+        t = o.texte(mots(lg, f"aire {court(abs(det), lg)}", f"area {court(abs(det), lg)}"), 38).move_to(P.p((a + b) / 2, (c + e) / 2)).set_z_index(6)
         return o.Suite([[mn.GrowArrow(fl[0])], [mn.GrowArrow(fl[1])], [mn.FadeIn(t, scale=1.4)]])
 
     def e_det():
@@ -427,8 +427,9 @@ def cases_polaires(o, d):
 
     def arc(i, j, fond, ep=4):
         a, b = (math.pi / 2) * j / nt, (math.pi / 2) * (j + 1) / nt
-        pts = [pol(i + 1, a + (b - a) * k / 12) for k in range(13)] + [pol(i, b - (b - a) * k / 12) for k in range(13)]
-        return mn.Polygon(*pts, color=ENCRE, stroke_width=ep, fill_color=fond, fill_opacity=1)
+        pts = [pol(i + 1, a + (b - a) * k / 12) for k in range(13)] + ([pol(i, b - (b - a) * k / 12) for k in range(13)] if i else [pol(0, 0)])
+        return mn.Polygon(*pts, color=ENCRE, stroke_width=ep, fill_color=fond, fill_opacity=1,
+                          joint_type=mn.LineJointType.ROUND)            # sans pointe à l'origine
 
     j0, i1, i2 = 2, 0, R - 1
 
@@ -469,8 +470,8 @@ def cases_polaires(o, d):
         seg = mn.Line(pol(i2, a), pol(i2 + 1, a), color=BLEU, stroke_width=14).set_z_index(6)
         ar = mn.VMobject(color=ALERTE, stroke_width=14).set_points_as_corners([pol(i2 + 1, a + (b - a) * k / 16) for k in range(17)]).set_z_index(6)
         t1 = o.formule(r"dr", taille=60, couleur=BLEU).move_to(pol(i2 + 0.72, a - 0.13)).set_z_index(7)
-        t2 = o.formule(r"r\,d\theta", taille=64, couleur=ALERTE).move_to(pol(i2 + 1.3, (a + b) / 2)).set_z_index(7)
-        carte = o.carte(o.formule(r"dx\,dy=r\,dr\,d\theta", taille=72), fond=OR).move_to(o.px((gx + cote + px) / 2, bas - 40)).set_z_index(9)
+        t2 = o.formule(r"r\,d\theta", taille=64, couleur=ALERTE).move_to(pol(i2 + 1.5, (a + b) / 2)).set_z_index(7)
+        carte = o.carte(o.formule(r"dx\,dy=r\,dr\,d\theta", taille=72), fond=OR).move_to(o.px((gx + cote + px) / 2 - 70, y0 + 76)).set_z_index(9)
         fond1 = mn.Rectangle(width=t1.width + o.lg_px(8), height=t1.height + o.lg_px(6), stroke_width=0, fill_color=BLANC, fill_opacity=1).move_to(t1).set_z_index(6)
         return o.Suite([[mn.Create(seg), mn.FadeIn(fond1), mn.FadeIn(t1)], [mn.Create(ar), mn.FadeIn(t2)], [mn.FadeIn(carte, scale=1.2)], 0.6])
 

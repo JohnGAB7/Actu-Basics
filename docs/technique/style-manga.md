@@ -197,6 +197,13 @@ mieux qu'une image fixe (DEC-062), jamais pour décorer.
 | `masquage` | une valeur s'éloigne : la moyenne et le seuil « moyenne + 3 écarts-types » reculent devant elle, les limites à 1,5 écart interquartile restent fixes ; plafond du score z, racine de n − 1 | 4 | `valeurs`, `depart`, `arrivee`, `axe`, `unite` |
 | `correction_valeur` | une valeur fausse revient à sa place : la barre de la moyenne suit, celle de la médiane résiste | 4 | `valeurs` (les autres), `fausse`, `juste`, `axe` (dès 0), `unite` |
 | `boites_groupes` | deux à quatre boîtes à moustaches sur le même axe, moyennes en losanges, médianes et écarts interquartiles en colonne | nombre de séries + 1 (+ 1 avec `moyennes`) | `series` [{`nom`, `valeurs`}], `moyennes`, `axe`, `unite` |
+| `taylor_approche` | une fonction et ses polynômes de Taylor en 0, qui la suivent de plus en plus loin | nombre d'ordres + 2 | `fonction` (exp ou ln1p), `ordres` croissants, `x`, `loin`, `axe_x`, `axe_y` |
+| `aire_rectangles` | aire sous x², de 0 à `b`, par des rectangles de plus en plus fins | nombre de `n` + 2 | `b`, `n` (2 à 4 valeurs, de 2 à 60) |
+| `aire_substitution` | changement de variable u = x² : chaque bande d'aire se retrouve, égale, en u | 4 | `b`, `bandes` |
+| `domaine_tranches` | triangle 0 ≤ y ≤ x ≤ `c` balayé dans les deux ordres d'intégration | 4 | `c` |
+| `jacobien_grille` | grille déformée par une application linéaire ; le carré unité devient un parallélogramme | 4 | `matrice` [[a, b], [c, d]], `axe_x`, `axe_y` |
+| `cases_polaires` | cases (r, θ) égales qui deviennent des cases d'aire r dr dθ | 4 | `rayon` |
+| `cloche_aire` | aire sous exp(-x²/2), compteur, puis division par √2π | 4 | aucune |
 | `portefeuille` | n contrats en 100 cases, p % de cases sinistrées, n × p sinistres attendus, coût attendu, puis prime pure p × C (ou p × (C − d) avec une franchise) | 4 | `contrats` (multiple de 100), `probabilite` (pour cent entier), `cout`, `franchise` |
 | `croissance` | un capital placé n années : barres bleues de l'intérêt simple C(1 + i t), puis barres or de l'intérêt composé C(1 + i)^t à côté, année par année, puis l'écart final (les intérêts des intérêts) | 4 | `capital`, `taux` (pour cent), `annees` (2 à 10) |
 | `actualisation` | des montants futurs sur une frise, chacun ramené à la date 0 par une flèche « × v^t » (v = 1/(1 + i)), puis la somme des valeurs actuelles | 4 | `taux` (pour cent), `flux` (1 à 5 couples [date de 0 à 10, montant], dates croissantes) |

@@ -486,7 +486,9 @@ def page_exercice(d: dict, lg: str) -> Plan:
                                   fin=(0, 1.0, 0.95 + i), son="tic"))
     y0 = 520
     if d.get("donnees"):            # données chiffrées en formule (les symboles ∩, ∣… n'existent pas dans la police BD)
-        p.elements.append(Element(formule(tr(d["donnees"], lg), 1300, 100, 70), (740, 450), (0, 0.3), "balayage", 0.6))
+        f = formule(tr(d["donnees"], lg), 1300, 100, 70)
+        bas = 320 + p.elements[1].sprite.height / 2         # sous le cartouche de l'énoncé, jamais derrière lui
+        p.elements.append(Element(f, (740, max(450, bas + 8 + f.height / 2)), (0, 0.3), "balayage", 0.6))
         y0 = 580
     lignes = d["lignes"]
     pas = min(170, (A[3] - 70 - y0) // max(1, len(lignes)))
