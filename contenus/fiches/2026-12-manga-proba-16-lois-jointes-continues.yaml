@@ -1,0 +1,454 @@
+# Parcours probabilités, vidéo 16 (DEC-082, DEC-084) : « Lois jointes continues, lois marginales et conditionnelles ».
+# Écrite le 24/12/2026 par le fil « Produire la suite du Parcours probabilités », réservée sur l'issue #88. Validée
+# d'office une fois bien produite (DEC-101). Niveau 3, vers l'examen P.
+# Compétences : densité jointe (positivité, intégrale double égale à 1, constante de normalisation), probabilité
+# d'un événement par intégrale double avec bornes bien posées, densités marginales, critère d'indépendance (produit
+# ET support rectangulaire), densité conditionnelle et espérance conditionnelle continues.
+# Prérequis : vidéo 9 (densité, intégrales), vidéo 11 (couples discrets, marges, indépendance), vidéo 13
+# (loi et espérance conditionnelles discrètes).
+# Format étudiant : 3 chapitres, définitions formelles puis explication simple, exemples résolus, erreurs
+# fréquentes, exercices gradués jusqu'au type examen P, synthèse = accroche (DEC-067), résumé, question au public,
+# appel à l'action au tutoiement, salutations et « À suivre » (DEC-057).
+# Montants fictifs. Actu-Basics Assurance / Insurance : entreprise fictive, annoncée comme telle.
+# Images : toutes déjà dans la banque (DEC-055) : plan animé bureau-agence-matin ; décors bureau-assurance,
+# salle-de-classe, bibliotheque ; objets voiture, dossiers-sinistres, calculatrice. Sons : bureau, salle-de-classe.
+# Animation vectorielle : integrale_double (nouvelle), trois fois.
+id: 2026-12-manga-proba-16-lois-jointes-continues
+type_fiche: manga
+langues: [fr, en]
+competence:
+  fr: "Utiliser une densité jointe : intégrale double sur un événement, densités marginales, indépendance, densité et espérance conditionnelles"
+  en: "Use a joint density: double integral over an event, marginal densities, independence, conditional density and expectation"
+validation:
+  statut: brouillon
+
+editions:
+  fr:
+    titre: "Lois jointes continues, marginales et conditionnelles | Parcours probabilités 16"
+    miniature: "DOUBLE INTÉGRALE"
+    description: >-
+      Seizième épisode du Parcours probabilités, du niveau bac jusqu'aux examens d'actuariat. Chez Actu-Basics
+      Assurance, un accident entraîne des dommages matériels X et des frais médicaux Y, en milliers d'euros, de
+      densité jointe f(x, y) = x + y sur le carré unité : quelle est la probabilité que le total ne dépasse pas
+      1 000 € ? Tu apprends la densité jointe, l'intégrale double sur un événement, animée bande par bande, les
+      densités marginales, le critère d'indépendance et son piège, puis la densité et l'espérance conditionnelles.
+      Actu-Basics Assurance est une entreprise fictive. Définitions formelles, exemples résolus, erreurs fréquentes
+      et exercices corrigés jusqu'au type examen P. J'ai construit ce cours pour qu'un élève de terminale puisse
+      aller, marche après marche, jusqu'à l'examen P des actuaires.
+    hashtags: ["#probabilites", "#densitejointe", "#integraledouble", "#actuariat", "#examenP"]
+  en:
+    titre: "Continuous joint distributions, marginal and conditional distributions | Probability path 16"
+    miniature: "DOUBLE INTEGRAL"
+    description: >-
+      Sixteenth episode of the Probability path, from high school to actuarial exams. At Actu-Basics Insurance, an
+      accident causes property damage X and medical costs Y, in thousands, with joint density f(x, y) = x + y on the
+      unit square: what is the probability that the total does not exceed 1,000? You learn joint densities, the
+      double integral over an event, animated strip by strip, marginal densities, the independence criterion and its
+      trap, then conditional densities and expectations. Actu-Basics Insurance is a fictional company. Formal
+      definitions, worked examples, common mistakes and solved exercises up to Exam P level. I built this course so
+      that a high school student can climb, step by step, all the way to the actuarial Exam P.
+    hashtags: ["#probability", "#jointdistribution", "#doubleintegral", "#actuarial", "#SOAExamP"]
+
+pages:
+  # ------------------------------------------------------------------ ouverture
+  - type: scene
+    decor_video: bureau-agence-matin
+    ambiance: bureau
+    bruitages: [{nom: jingle, a: [-1, 0.0], volume: 2.5}]
+    pause_debut: 3.0
+    opacite_decor: 0.65
+    profondeur: 30
+    objets: [{nom: voiture, x: 880, y: 690, hauteur: 160, anim: trace, a: [1, 0.2]}, {nom: dossiers-sinistres, x: 1120, y: 690, hauteur: 160, anim: trace, a: [1, 0.5]}]
+    persos: [{nom: andrea-presente, x: 330, hauteur: 560}, {nom: john-reflechi, x: 1600, hauteur: 560, a: [1, 0.0]}]
+    bulles:
+      - {texte: {fr: "Deux montants à la fois ?", en: "Two amounts at once?"}, x: 1280, y: 230, largeur: 420, a: [2, 0.2], queue: [0.8, 1.2]}
+    cartouche: {texte: {fr: "Dommages X et frais médicaux Y (milliers d'euros) : densité jointe f(x, y) = x + y sur le carré [0 ; 1] × [0 ; 1]. Probabilité que le total ne dépasse pas 1 000 € ?", en: "Damage X and medical costs Y (thousands): joint density f(x, y) = x + y on the square [0, 1] × [0, 1]. Probability that the total does not exceed 1,000?"}, a: [3, 0.3]}
+    voix:
+      fr: ["Bonjour et bienvenue dans le Parcours probabilités d'Actu-Basics ! Voici la seizième vidéo du parcours, sur les lois jointes continues, les lois marginales et les lois conditionnelles.",
+           "Chez Actu-Basics Assurance, une entreprise fictive, Andrea étudie les accidents de voiture. Chaque accident entraîne deux montants, les dommages matériels X et les frais médicaux Y, en milliers d'euros, tous deux entre zéro et un.",
+           "John sait que ces deux montants ne sont pas indépendants. Il faut décrire leur loi ensemble, avec une densité jointe, ici f de x y égale x plus y sur le carré unité.",
+           "À la fin de cette vidéo, tu sauras résoudre cette question d'examen. Quelle est la probabilité que le total des deux montants ne dépasse pas mille euros ? Et quelle est la loi des seuls dommages X ?"]
+      en: ["Hello and welcome to the Actu-Basics Probability path! This is the sixteenth video of the path, about continuous joint distributions, marginal distributions and conditional distributions.",
+           "At Actu-Basics Insurance, a fictional company, Andrea studies car accidents. Each accident causes two amounts, the property damage X and the medical costs Y, in thousands, both between zero and one.",
+           "John knows that these two amounts are not independent. We must describe their distribution together, with a joint density, here f of x y equals x plus y on the unit square.",
+           "By the end of this video, you will solve this exam question. What is the probability that the total of the two amounts does not exceed one thousand? And what is the distribution of the damage X alone?"]
+
+  - type: scene
+    decor: bibliotheque
+    opacite_decor: 0.35
+    persos: [{nom: cubo-face, x: 960, hauteur: 520}]
+    bulles: [{texte: {fr: "Prérequis : vidéos 9, 11 et 13 !", en: "Prerequisite: videos 9, 11 and 13!"}, x: 960, y: 230, largeur: 640, a: [0, 0.2]}]
+    voix:
+      fr: ["Pour suivre cet épisode, tu as besoin de la vidéo neuf, la densité et les intégrales, de la vidéo onze, la loi d'un couple discret et ses marges, et de la vidéo treize, la loi et l'espérance conditionnelles. Ici, chaque somme devient une intégrale."]
+      en: ["To follow this episode, you need video nine, densities and integrals, video eleven, the distribution of a discrete pair and its margins, and video thirteen, conditional distributions and expectations. Here, every sum becomes an integral."]
+
+  - type: scene
+    titre: {fr: "AU PROGRAMME", en: "WHAT YOU WILL LEARN"}
+    x_liste: 880
+    liste:
+      - {texte: {fr: "La densité jointe", en: "The joint density"}, a: [1, 0.0]}
+      - {texte: {fr: "Lois marginales et indépendance", en: "Marginals and independence"}, a: [2, 0.0]}
+      - {texte: {fr: "Lois conditionnelles", en: "Conditional distributions"}, a: [3, 0.0]}
+    persos: [{nom: cubo-tableau, x: 370, hauteur: 340}]
+    voix:
+      fr: ["Voici les trois chapitres de cet épisode.",
+           "Un, la densité jointe et le calcul d'une probabilité par une intégrale double.",
+           "Deux, les lois marginales, qui isolent chaque variable, et le critère d'indépendance.",
+           "Trois, les lois conditionnelles, quand on connaît déjà la valeur d'une des deux variables."]
+      en: ["Here are the three chapters of this episode.",
+           "One, the joint density and computing a probability with a double integral.",
+           "Two, marginal distributions, which isolate each variable, and the independence criterion.",
+           "Three, conditional distributions, when the value of one of the two variables is already known."]
+
+  # ------------------------------------------------------------------ chapitre 1 · densité jointe
+  - type: scene
+    titre: {fr: "CHAPITRE 1", en: "CHAPTER 1"}
+    sous_titre: {fr: "la densité jointe", en: "the joint density"}
+    decor: salle-de-classe
+    decor_trace: true
+    ambiance: salle-de-classe
+    profondeur: 24
+    objets: [{nom: calculatrice, x: 1000, y: 700, hauteur: 140, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: john-prof-presente, x: 330, hauteur: 560}, {nom: lina-reflechie, x: 1600, hauteur: 540, a: [1, 0.0]}]
+    bulles: [{texte: {fr: "Une aire devient un volume ?", en: "An area becomes a volume?"}, x: 1280, y: 240, largeur: 440, a: [1, 0.2]}]
+    voix:
+      fr: ["Chapitre un. À la fin de ce chapitre, tu sauras vérifier une densité jointe et calculer une probabilité par une intégrale double. En classe, John rappelle que, pour une seule variable, une probabilité est une aire sous la densité.",
+           "Lina devine la suite. Pour deux variables, la densité est une surface au-dessus du plan, et une probabilité devient un volume sous cette surface."]
+      en: ["Chapter one. By the end of this chapter, you will be able to check a joint density and compute a probability with a double integral. In class, John recalls that, for a single variable, a probability is an area under the density.",
+           "Lina guesses what comes next. For two variables, the density is a surface above the plane, and a probability becomes a volume under this surface."]
+
+  - type: definition
+    style: tableau
+    perso_parle: false
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "densité jointe", en: "joint density"}
+    hypotheses:
+      fr: "Le couple (X, Y) a pour densité jointe f si f(x, y) est positive ou nulle, si son intégrale double sur tout le plan vaut 1, et si, pour toute région A du plan, la probabilité que (X, Y) tombe dans A est l'intégrale double de f sur A :"
+      en: "The pair (X, Y) has joint density f if f(x, y) is non-negative, if its double integral over the whole plane is 1, and if, for every region A of the plane, the probability that (X, Y) falls in A is the double integral of f over A:"
+    formule: 'P((X,Y)\in A)=\iint_A f(x,y)\,dy\,dx\qquad \iint f(x,y)\,dy\,dx=1'
+    lecture: {fr: "On intègre d'abord en y, bande par bande, puis en x", en: "Integrate in y first, strip by strip, then in x"}
+    voix:
+      fr: ["Définition. Le couple X Y a pour densité jointe f si f de x y est positive ou nulle partout, si son intégrale double sur tout le plan vaut un, et si, pour toute région A du plan, la probabilité que le couple tombe dans A est l'intégrale double de f sur A.",
+           "En pratique, on calcule une intégrale double comme deux intégrales simples emboîtées. Pour chaque x fixé, on intègre en y sur la bande verticale de la région, entre sa borne basse et sa borne haute, qui peuvent dépendre de x. Puis on intègre le résultat en x. C'est la vidéo neuf, appliquée deux fois."]
+      en: ["Definition. The pair X Y has joint density f if f of x y is non-negative everywhere, if its double integral over the whole plane is one, and if, for every region A of the plane, the probability that the pair falls in A is the double integral of f over A.",
+           "In practice, we compute a double integral as two nested single integrals. For each fixed x, we integrate in y over the vertical strip of the region, between its lower bound and its upper bound, which may depend on x. Then we integrate the result in x. It is video nine, applied twice."]
+
+  - type: calcul
+    titre: {fr: "EXEMPLE 1.1", en: "EXAMPLE 1.1"}
+    sous_titre: {fr: "vérifier une densité jointe", en: "checking a joint density"}
+    taille: 50
+    lignes:
+      - {tex: {fr: '\int_0^1\left(\int_0^1(x+y)\,dy\right)dx=\int_0^1\left[xy+\dfrac{y^2}{2}\right]_0^1dx=\int_0^1\left(x+\dfrac{1}{2}\right)dx', en: '\int_0^1\left(\int_0^1(x+y)\,dy\right)dx=\int_0^1\left[xy+\dfrac{y^2}{2}\right]_0^1dx=\int_0^1\left(x+\dfrac{1}{2}\right)dx'}, a: [0, 0.6]}
+    resultat: {tex: {fr: '=\left[\dfrac{x^2}{2}+\dfrac{x}{2}\right]_0^1=\dfrac{1}{2}+\dfrac{1}{2}=1', en: '=\left[\dfrac{x^2}{2}+\dfrac{x}{2}\right]_0^1=\dfrac{1}{2}+\dfrac{1}{2}=1'}, a: [1, 0.3]}
+    voix:
+      fr: ["Exemple résolu. Vérifions que f de x y égale x plus y, sur le carré unité et nulle ailleurs, est une densité jointe. Elle est bien positive sur le carré. Pour x fixé, on intègre x plus y en y de zéro à un. Une primitive en y est x y plus y carré sur deux, ce qui donne x plus un demi.",
+           "Puis on intègre x plus un demi en x de zéro à un, x carré sur deux plus x sur deux, soit un demi plus un demi, un. L'intégrale double vaut un, f est bien une densité jointe."]
+      en: ["Worked example. Let us check that f of x y equals x plus y, on the unit square and zero elsewhere, is a joint density. It is indeed non-negative on the square. For fixed x, we integrate x plus y in y from zero to one. An antiderivative in y is x y plus y squared over two, which gives x plus one half.",
+           "Then we integrate x plus one half in x from zero to one, x squared over two plus x over two, that is one half plus one half, one. The double integral is one, so f is indeed a joint density."]
+
+  - type: vecto
+    titre: {fr: "EXEMPLE 1.2", en: "EXAMPLE 1.2"}
+    sous_titre: {fr: "la probabilité que Y ne dépasse pas X", en: "the probability that Y does not exceed X"}
+    animation: integrale_double
+    donnees:
+      termes: [[1, 1, 0], [1, 0, 1]]
+      support: {x: [0, 1], bas: [0, 0], haut: [0, 1]}
+      region: {bas: [0, 0], haut: [1, 0]}
+      evenement: 'Y\leq X'
+    etapes: [[0, 0.2], [1, 0.1], [2, 0.1]]
+    perso: john-prof-presente
+    bulle: {fr: "Bande par bande !", en: "Strip by strip!"}
+    a_bulle: [1, 0.5]
+    voix:
+      fr: ["Exemple résolu. Le support est le carré unité, en bleu, avec la densité x plus y. On cherche la probabilité que les frais médicaux Y ne dépassent pas les dommages X.",
+           "La région Y inférieur ou égal à X est le triangle sous la diagonale, en orange. On la remplit bande par bande. Pour chaque x, la bande verticale va de y égale zéro jusqu'à y égale x.",
+           "On intègre donc x plus y en y de zéro à x, ce qui donne x carré plus x carré sur deux, trois demis x carré. Puis on intègre en x de zéro à un, trois demis fois un tiers, soit un demi. Par symétrie de x plus y, c'était attendu."]
+      en: ["Worked example. The support is the unit square, in blue, with the density x plus y. We look for the probability that the medical costs Y do not exceed the damage X.",
+           "The region Y less than or equal to X is the triangle below the diagonal, in orange. We fill it strip by strip. For each x, the vertical strip goes from y equals zero up to y equals x.",
+           "So we integrate x plus y in y from zero to x, which gives x squared plus x squared over two, three halves x squared. Then we integrate in x from zero to one, three halves times one third, that is one half. By the symmetry of x plus y, this was expected."]
+
+  - type: qcm
+    sous_titre: {fr: "exercice 1.1 · application", en: "exercise 1.1 · direct application"}
+    pause: 8
+    enonce:
+      fr: "f(x, y) = c (x + 2y) sur le carré [0 ; 1] × [0 ; 1], nulle ailleurs. Que vaut c ?"
+      en: "f(x, y) = c (x + 2y) on the square [0, 1] × [0, 1], zero elsewhere. What is c?"
+    choix:
+      - {fr: "1", en: "1"}
+      - {fr: "3/2", en: "3/2"}
+      - {fr: "1/3", en: "1/3"}
+      - {fr: "2/3", en: "2/3"}
+    bonne: 3
+    barrer: [{choix: 0, a: [1, 0.2]}, {choix: 1, a: [1, 0.5]}, {choix: 2, a: [1, 0.8]}]
+    a_bonne: [2, 0.3]
+    voix:
+      fr: ["À toi ! La fonction c fois x plus deux y, sur le carré unité et nulle ailleurs, est une densité jointe. Que vaut la constante c ? Mets la vidéo sur pause.",
+           "L'intégrale double de x plus deux y vaut un demi pour le x, plus un pour le deux y, soit trois demis. Ce n'est donc pas un. Trois demis est la valeur de l'intégrale, pas la constante. Et un tiers n'annule rien.",
+           "La bonne réponse est D. Il faut c fois trois demis égale un, donc c égale deux tiers. La constante est toujours l'inverse de l'intégrale double sans la constante."]
+      en: ["Your turn! The function c times x plus two y, on the unit square and zero elsewhere, is a joint density. What is the constant c? Pause the video.",
+           "The double integral of x plus two y is one half for the x, plus one for the two y, that is three halves. So it is not one. Three halves is the value of the integral, not the constant. And one third fits nothing.",
+           "The right answer is D. We need c times three halves equals one, so c equals two thirds. The constant is always the inverse of the double integral without the constant."]
+
+  - type: erreur
+    titre: {fr: "ERREUR FRÉQUENTE", en: "COMMON MISTAKE"}
+    bulle: {fr: "y de 0 à 1 ?", en: "y from 0 to 1?"}
+    faux: {fr: 'P(X+Y\leq 1)=\int_0^1\int_0^1(x+y)=1', en: 'P(X+Y\leq 1)=\int_0^1\int_0^1(x+y)=1'}
+    explication: {fr: '\text{On a intégré sur tout le carré : la bande s’arrête à }y=1-x', en: '\text{We integrated over the whole square: the strip stops at }y=1-x'}
+    cartouche: {fr: "Dessine toujours la région avant de poser les bornes.", en: "Always draw the region before setting the bounds."}
+    correction: {fr: 'P(X+Y\leq 1)=\int_0^1\int_0^{1-x}(x+y)\,dy\,dx', en: 'P(X+Y\leq 1)=\int_0^1\int_0^{1-x}(x+y)\,dy\,dx'}
+    voix:
+      fr: ["Erreur fréquente, reprendre les bornes du support au lieu de celles de l'événement. Pour la probabilité que X plus Y ne dépasse pas un, certains intègrent y de zéro à un et trouvent un, une certitude absurde.",
+           "C'est faux. La région X plus Y inférieur ou égal à un est le triangle sous la droite y égale un moins x. Pour chaque x, la bande verticale s'arrête à un moins x. Dessine toujours la région avant d'écrire les bornes. Nous ferons ce calcul en synthèse."]
+      en: ["A common mistake is reusing the bounds of the support instead of those of the event. For the probability that X plus Y does not exceed one, some integrate y from zero to one and find one, an absurd certainty.",
+           "It is wrong. The region X plus Y less than or equal to one is the triangle below the line y equals one minus x. For each x, the vertical strip stops at one minus x. Always draw the region before writing the bounds. We will do this calculation in the review."]
+
+  # ------------------------------------------------------------------ chapitre 2 · marginales
+  - type: scene
+    titre: {fr: "CHAPITRE 2", en: "CHAPTER 2"}
+    sous_titre: {fr: "lois marginales et indépendance", en: "marginals and independence"}
+    decor: bureau-assurance
+    decor_trace: true
+    ambiance: bureau
+    profondeur: 24
+    objets: [{nom: dossiers-sinistres, x: 1000, y: 690, hauteur: 160, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: marvette-presente, x: 330, hauteur: 560}, {nom: andrea-reflechie, x: 1600, hauteur: 560, a: [1, 0.0]}]
+    bulles: [{texte: {fr: "Et la loi de X seule ?", en: "And the distribution of X alone?"}, x: 1280, y: 240, largeur: 440, a: [1, 0.2]}]
+    voix:
+      fr: ["Chapitre deux. À la fin de ce chapitre, tu sauras calculer les densités marginales et tester l'indépendance. Au bureau, Marvette n'a besoin que des dommages X pour fixer une franchise.",
+           "Andrea rappelle la vidéo onze. Pour un couple discret, la loi de X s'obtenait en additionnant une ligne du tableau. Pour un couple continu, on intègre."]
+      en: ["Chapter two. By the end of this chapter, you will be able to compute marginal densities and test independence. At the office, Marvette only needs the damage X to set a deductible.",
+           "Andrea recalls video eleven. For a discrete pair, the distribution of X was obtained by adding a row of the table. For a continuous pair, we integrate."]
+
+  - type: definition
+    style: tableau
+    perso_parle: false
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "densités marginales et indépendance", en: "marginal densities and independence"}
+    hypotheses:
+      fr: "La densité marginale de X s'obtient en intégrant la densité jointe en y, celle de Y en intégrant en x. X et Y sont indépendantes si et seulement si f(x, y) = f_X(x) f_Y(y) pour tous x et y. Le support doit alors être un rectangle."
+      en: "The marginal density of X is obtained by integrating the joint density in y, that of Y by integrating in x. X and Y are independent if and only if f(x, y) = f_X(x) f_Y(y) for all x and y. The support must then be a rectangle."
+    formule: 'f_X(x)=\int f(x,y)\,dy\qquad f_Y(y)=\int f(x,y)\,dx\qquad f(x,y)=f_X(x)\,f_Y(y)'
+    lecture: {fr: "On « écrase » la densité jointe sur un axe", en: "We \"flatten\" the joint density onto one axis"}
+    voix:
+      fr: ["Définition. La densité marginale de X s'obtient en intégrant la densité jointe en y, sur toutes les valeurs possibles de y. Celle de Y s'obtient en intégrant en x. Les variables X et Y sont indépendantes si et seulement si la densité jointe est le produit des deux densités marginales, pour tous x et y.",
+           "En clair, on écrase la surface de la densité jointe sur un seul axe, comme on additionnait une ligne du tableau. Attention, le produit doit valoir partout, y compris hors du support. C'est pourquoi des variables indépendantes ont toujours un support en forme de rectangle."]
+      en: ["Definition. The marginal density of X is obtained by integrating the joint density in y, over all possible values of y. That of Y is obtained by integrating in x. The variables X and Y are independent if and only if the joint density is the product of the two marginal densities, for all x and y.",
+           "Put simply, we flatten the surface of the joint density onto a single axis, as we added a row of the table. Careful, the product must hold everywhere, including outside the support. This is why independent variables always have a rectangle-shaped support."]
+
+  - type: calcul
+    titre: {fr: "EXEMPLE 2.1", en: "EXAMPLE 2.1"}
+    sous_titre: {fr: "dommages et frais médicaux", en: "damage and medical costs"}
+    taille: 50
+    lignes:
+      - {tex: {fr: 'f_X(x)=\int_0^1(x+y)\,dy=x+\dfrac{1}{2}\qquad f_Y(y)=y+\dfrac{1}{2}\qquad (0\leq x,y\leq 1)', en: 'f_X(x)=\int_0^1(x+y)\,dy=x+\dfrac{1}{2}\qquad f_Y(y)=y+\dfrac{1}{2}\qquad (0\leq x,y\leq 1)'}, a: [0, 0.5]}
+      - {tex: {fr: 'E(X)=\int_0^1x\left(x+\dfrac{1}{2}\right)dx=\dfrac{1}{3}+\dfrac{1}{4}=\dfrac{7}{12}', en: 'E(X)=\int_0^1x\left(x+\dfrac{1}{2}\right)dx=\dfrac{1}{3}+\dfrac{1}{4}=\dfrac{7}{12}'}, a: [1, 0.3]}
+    resultat: {tex: {fr: 'f_X(x)\,f_Y(y)=xy+\dfrac{x+y}{2}+\dfrac{1}{4}\neq x+y\quad\text{: dépendantes}', en: 'f_X(x)\,f_Y(y)=xy+\dfrac{x+y}{2}+\dfrac{1}{4}\neq x+y\quad\text{: dependent}'}, a: [2, 0.3]}
+    voix:
+      fr: ["Exemple résolu. La densité marginale de X est l'intégrale de x plus y en y de zéro à un, déjà calculée, x plus un demi, pour x entre zéro et un. Par symétrie, celle de Y est y plus un demi.",
+           "L'espérance des dommages vaut l'intégrale de x fois x plus un demi, soit un tiers plus un quart, sept douzièmes, environ cinq cent quatre-vingt-trois euros.",
+           "Le produit des marginales vaut x y plus x plus y sur deux plus un quart. Ce n'est pas x plus y, par exemple en x égale y égale zéro on trouve un quart au lieu de zéro. Les dommages et les frais médicaux sont dépendants."]
+      en: ["Worked example. The marginal density of X is the integral of x plus y in y from zero to one, already computed, x plus one half, for x between zero and one. By symmetry, that of Y is y plus one half.",
+           "The mean damage is the integral of x times x plus one half, that is one third plus one quarter, seven twelfths, about five hundred and eighty-three.",
+           "The product of the marginals is x y plus x plus y over two plus one quarter. It is not x plus y, for example at x equals y equals zero we get one quarter instead of zero. The damage and the medical costs are dependent."]
+
+  - type: exercice
+    sous_titre: {fr: "exercice 2.1 · application", en: "exercise 2.1 · direct application"}
+    pause: 8
+    enonce:
+      fr: "f(x, y) = x y sur le rectangle [0 ; 1] × [0 ; 2], nulle ailleurs.\nDensités marginales ? X et Y sont-elles indépendantes ?"
+      en: "f(x, y) = x y on the rectangle [0, 1] × [0, 2], zero elsewhere.\nMarginal densities? Are X and Y independent?"
+    taille: 52
+    lignes:
+      - {tex: {fr: 'f_X(x)=\int_0^2xy\,dy=x\times 2=2x\qquad f_Y(y)=\int_0^1xy\,dx=\dfrac{y}{2}', en: 'f_X(x)=\int_0^2xy\,dy=x\times 2=2x\qquad f_Y(y)=\int_0^1xy\,dx=\dfrac{y}{2}'}, a: [1, 0.5]}
+    resultat: {tex: {fr: 'f_X(x)\,f_Y(y)=2x\times\dfrac{y}{2}=xy=f(x,y)\quad\text{: indépendantes}', en: 'f_X(x)\,f_Y(y)=2x\times\dfrac{y}{2}=xy=f(x,y)\quad\text{: independent}'}}
+    voix:
+      fr: ["À toi ! La densité jointe vaut x y sur le rectangle où x va de zéro à un et y de zéro à deux, et zéro ailleurs. Calcule les densités marginales, puis dis si X et Y sont indépendantes. Mets la vidéo sur pause.",
+           "Pour X, on intègre x y en y de zéro à deux. Une primitive est x y carré sur deux, qui vaut deux x. Pour Y, on intègre en x de zéro à un, x carré sur deux fois y, soit y sur deux.",
+           "Le produit vaut deux x fois y sur deux, soit x y, exactement la densité jointe, et le support est un rectangle. X et Y sont indépendantes."]
+      en: ["Your turn! The joint density is x y on the rectangle where x goes from zero to one and y from zero to two, and zero elsewhere. Compute the marginal densities, then say whether X and Y are independent. Pause the video.",
+           "For X, we integrate x y in y from zero to two. An antiderivative is x y squared over two, which equals two x. For Y, we integrate in x from zero to one, x squared over two times y, that is y over two.",
+           "The product is two x times y over two, that is x y, exactly the joint density, and the support is a rectangle. X and Y are independent."]
+
+  - type: erreur
+    titre: {fr: "ERREUR FRÉQUENTE", en: "COMMON MISTAKE"}
+    bulle: {fr: "f = 2 se factorise ?", en: "f = 2 factors?"}
+    faux: {fr: 'f=2\ \Rightarrow\ \text{indépendantes}', en: 'f=2\ \Rightarrow\ \text{independent}'}
+    explication: {fr: '\text{Le support est un triangle : connaître X limite Y}', en: '\text{The support is a triangle: knowing X restricts Y}'}
+    cartouche: {fr: "Indépendance : produit partout ET support rectangulaire.", en: "Independence: product everywhere AND a rectangular support."}
+    correction: {fr: 'f_X(x)=2x,\ f_Y(y)=2(1-y),\ f_X f_Y\neq 2\ \text{: dépendantes}', en: 'f_X(x)=2x,\ f_Y(y)=2(1-y),\ f_X f_Y\neq 2\ \text{: dependent}'}
+    voix:
+      fr: ["Erreur fréquente, conclure à l'indépendance parce que la formule se factorise. La densité vaut deux sur le triangle où y est entre zéro et x, et x inférieur à un. La constante deux semble se factoriser, et certains concluent que X et Y sont indépendantes.",
+           "C'est faux. Sur ce triangle, savoir que X vaut zéro virgule deux force Y à rester sous zéro virgule deux. Les marginales valent deux x et deux fois un moins y, et leur produit n'est pas égal à deux. Il faut le produit partout et un support rectangulaire."]
+      en: ["A common mistake is concluding independence because the formula factors. The density is two on the triangle where y is between zero and x, and x is less than one. The constant two seems to factor, and some conclude that X and Y are independent.",
+           "It is wrong. On this triangle, knowing that X equals zero point two forces Y to stay below zero point two. The marginals are two x and two times one minus y, and their product is not equal to two. We need the product everywhere and a rectangular support."]
+
+  # ------------------------------------------------------------------ chapitre 3 · conditionnelles
+  - type: scene
+    titre: {fr: "CHAPITRE 3", en: "CHAPTER 3"}
+    sous_titre: {fr: "lois conditionnelles", en: "conditional distributions"}
+    decor: bureau-assurance
+    decor_trace: true
+    ambiance: bureau
+    profondeur: 24
+    objets: [{nom: voiture, x: 1000, y: 690, hauteur: 160, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: john-explique, x: 330, hauteur: 560}, {nom: lina-reflechie, x: 1600, hauteur: 540, a: [1, 0.0]}]
+    bulles: [{texte: {fr: "Et si on connaît déjà X ?", en: "What if we already know X?"}, x: 1280, y: 240, largeur: 420, a: [1, 0.2]}]
+    voix:
+      fr: ["Chapitre trois. À la fin de ce chapitre, tu sauras calculer une densité conditionnelle et une espérance conditionnelle continues. L'expert vient de chiffrer les dommages d'un accident à cinq cents euros. John veut prévoir les frais médicaux.",
+           "Lina reconnaît la vidéo treize. On divisait une ligne du tableau par sa marge. Ici, on divise la densité jointe par la densité marginale."]
+      en: ["Chapter three. By the end of this chapter, you will be able to compute a continuous conditional density and conditional expectation. The assessor has just valued the damage of an accident at five hundred. John wants to predict the medical costs.",
+           "Lina recognizes video thirteen. We divided a row of the table by its margin. Here, we divide the joint density by the marginal density."]
+
+  - type: definition
+    style: tableau
+    perso_parle: false
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "densité et espérance conditionnelles", en: "conditional density and expectation"}
+    hypotheses:
+      fr: "Pour x tel que f_X(x) > 0, la densité conditionnelle de Y sachant X = x est la densité jointe divisée par la marginale de X. L'espérance conditionnelle est l'espérance de cette densité, et la loi de l'espérance totale reste vraie."
+      en: "For x such that f_X(x) > 0, the conditional density of Y given X = x is the joint density divided by the marginal of X. The conditional expectation is the mean of this density, and the law of total expectation still holds."
+    formule: 'f_{Y\mid X}(y\mid x)=\dfrac{f(x,y)}{f_X(x)}\qquad E(Y\mid X=x)=\int y\,f_{Y\mid X}(y\mid x)\,dy'
+    lecture: {fr: "Une coupe de la surface, remise à l'échelle pour avoir une aire égale à 1", en: "A slice of the surface, rescaled to have area 1"}
+    voix:
+      fr: ["Définition. Pour une valeur x où la densité marginale de X est strictement positive, la densité conditionnelle de Y sachant X égale x est la densité jointe f de x y divisée par f X de x. L'espérance conditionnelle est l'intégrale de y fois cette densité conditionnelle. Et la loi de l'espérance totale de la vidéo treize reste vraie.",
+           "En clair, on coupe la surface de la densité jointe le long de la droite verticale d'abscisse x. Cette coupe n'a pas une aire égale à un. On la divise par son aire, qui est justement f X de x, et l'on obtient une vraie densité pour Y."]
+      en: ["Definition. For a value x where the marginal density of X is strictly positive, the conditional density of Y given X equals x is the joint density f of x y divided by f X of x. The conditional expectation is the integral of y times this conditional density. And the law of total expectation of video thirteen still holds.",
+           "Put simply, we slice the surface of the joint density along the vertical line at x. This slice does not have area one. We divide it by its area, which is exactly f X of x, and we get a true density for Y."]
+
+  - type: calcul
+    titre: {fr: "EXEMPLE 3.1", en: "EXAMPLE 3.1"}
+    sous_titre: {fr: "les frais médicaux sachant X = 0,5", en: "medical costs given X = 0.5"}
+    taille: 50
+    lignes:
+      - {tex: {fr: 'f_{Y\mid X}(y\mid 0{,}5)=\dfrac{0{,}5+y}{0{,}5+0{,}5}=0{,}5+y\qquad(0\leq y\leq 1)', en: 'f_{Y\mid X}(y\mid 0.5)=\dfrac{0.5+y}{0.5+0.5}=0.5+y\qquad(0\leq y\leq 1)'}, a: [0, 0.5]}
+      - {tex: {fr: 'P(Y\leq 0{,}5\mid X=0{,}5)=\int_0^{0{,}5}(0{,}5+y)\,dy=0{,}25+0{,}125=0{,}375', en: 'P(Y\leq 0.5\mid X=0.5)=\int_0^{0.5}(0.5+y)\,dy=0.25+0.125=0.375'}, a: [1, 0.3]}
+    resultat: {tex: {fr: 'E(Y\mid X=0{,}5)=\int_0^1y\,(0{,}5+y)\,dy=\dfrac{1}{4}+\dfrac{1}{3}=\dfrac{7}{12}', en: 'E(Y\mid X=0.5)=\int_0^1y\,(0.5+y)\,dy=\dfrac{1}{4}+\dfrac{1}{3}=\dfrac{7}{12}'}, a: [2, 0.3]}
+    voix:
+      fr: ["Exemple résolu. Sachant X égale zéro virgule cinq, la densité conditionnelle de Y vaut zéro virgule cinq plus y, divisé par la marginale en zéro virgule cinq, zéro virgule cinq plus zéro virgule cinq, soit un. Il reste zéro virgule cinq plus y, pour y entre zéro et un.",
+           "La probabilité que les frais médicaux ne dépassent pas cinq cents euros, sachant ces dommages, vaut l'intégrale de zéro à zéro virgule cinq de zéro virgule cinq plus y. Cela donne zéro virgule vingt-cinq plus zéro virgule cent vingt-cinq, soit zéro virgule trois cent soixante-quinze.",
+           "L'espérance conditionnelle vaut l'intégrale de y fois zéro virgule cinq plus y, soit un quart plus un tiers, sept douzièmes. John prévoit environ cinq cent quatre-vingt-trois euros de frais médicaux pour cet accident."]
+      en: ["Worked example. Given X equals zero point five, the conditional density of Y is zero point five plus y, divided by the marginal at zero point five, zero point five plus zero point five, that is one. What remains is zero point five plus y, for y between zero and one.",
+           "The probability that the medical costs do not exceed five hundred, given this damage, is the integral from zero to zero point five of zero point five plus y. This gives zero point two five plus zero point one two five, that is zero point three seven five.",
+           "The conditional expectation is the integral of y times zero point five plus y, that is one quarter plus one third, seven twelfths. John predicts about five hundred and eighty-three of medical costs for this accident."]
+
+  - type: exercice
+    sous_titre: {fr: "exercice 3.1 · type examen", en: "exercise 3.1 · exam style"}
+    pause: 8
+    enonce:
+      fr: "f(x, y) = 2 sur le triangle 0 < y < x < 1.\n(a) f_X ? (b) E(Y | X = x) ? (c) P(X + Y au plus 1) ?"
+      en: "f(x, y) = 2 on the triangle 0 < y < x < 1.\n(a) f_X? (b) E(Y | X = x)? (c) P(X + Y at most 1)?"
+    taille: 50
+    lignes:
+      - {tex: {fr: '(a)\ f_X(x)=\int_0^x2\,dy=2x\qquad (b)\ f_{Y\mid X}(y\mid x)=\dfrac{2}{2x}=\dfrac{1}{x}\ \text{sur }[0\,;x],\ E(Y\mid X=x)=\dfrac{x}{2}', en: '(a)\ f_X(x)=\int_0^x2\,dy=2x\qquad (b)\ f_{Y\mid X}(y\mid x)=\dfrac{2}{2x}=\dfrac{1}{x}\ \text{on }[0,x],\ E(Y\mid X=x)=\dfrac{x}{2}'}, a: [1, 0.5]}
+    resultat: {tex: {fr: '(c)\ \text{aire du triangle }(0,0),(1,0),(0{,}5\,;0{,}5)=\dfrac{1}{4},\ \text{donc }P=2\times\dfrac{1}{4}=\dfrac{1}{2}', en: '(c)\ \text{area of the triangle }(0,0),(1,0),(0.5,0.5)=\dfrac{1}{4},\ \text{so }P=2\times\dfrac{1}{4}=\dfrac{1}{2}'}}
+    voix:
+      fr: ["Exercice de type examen. La densité jointe vaut deux sur le triangle où y est entre zéro et x, et x inférieur à un. Calcule la densité marginale de X, l'espérance de Y sachant X égale x, puis la probabilité que X plus Y ne dépasse pas un. Mets la vidéo sur pause.",
+           "Pour la question a, pour x fixé, y va de zéro à x. L'intégrale de deux sur cette bande vaut deux x. Pour la question b, la densité conditionnelle vaut deux sur deux x, un sur x, constante sur l'intervalle de zéro à x. C'est la loi uniforme sur cet intervalle, d'espérance x sur deux.",
+           "Pour la question c, la densité est constante, donc la probabilité vaut deux fois l'aire de la région. La région est le triangle de sommets zéro zéro, un zéro et zéro virgule cinq zéro virgule cinq, de base un et de hauteur zéro virgule cinq, d'aire un quart. La probabilité vaut un demi."]
+      en: ["Exam-style exercise. The joint density is two on the triangle where y is between zero and x, and x is less than one. Compute the marginal density of X, the mean of Y given X equals x, then the probability that X plus Y does not exceed one. Pause the video.",
+           "For question a, for fixed x, y goes from zero to x. The integral of two over this strip is two x. For question b, the conditional density is two over two x, one over x, constant on the interval from zero to x. It is the uniform distribution on this interval, with mean x over two.",
+           "For question c, the density is constant, so the probability is two times the area of the region. The region is the triangle with vertices zero zero, one zero and zero point five zero point five, with base one and height zero point five, so area one quarter. The probability is one half."]
+
+  - type: vecto
+    titre: {fr: "CORRECTION 3.1 (c)", en: "SOLUTION 3.1 (c)"}
+    sous_titre: {fr: "la région sur le triangle", en: "the region on the triangle"}
+    animation: integrale_double
+    donnees:
+      termes: [[2, 0, 0]]
+      support: {x: [0, 1], bas: [0, 0], haut: [1, 0]}
+      region: {bas: [0, 0], haut: [-1, 1]}
+      evenement: 'X+Y\leq 1'
+    etapes: [[0, 0.2], [0, 0.7], [1, 0.3]]
+    perso: lina-joie
+    bulle: {fr: "Deux fois un quart !", en: "Two times one quarter!"}
+    a_bulle: [1, 0.6]
+    voix:
+      fr: ["Voyons-le en image. Le support est le triangle bleu sous la diagonale, où la densité vaut deux.",
+           "La droite x plus y égale un coupe ce triangle. La région est le triangle orange, rempli bande par bande. Pour x jusqu'à un demi, la bande monte jusqu'à la diagonale, puis jusqu'à la droite un moins x. Deux fois l'aire un quart donne bien un demi."]
+      en: ["Let us see it in a picture. The support is the blue triangle below the diagonal, where the density is two.",
+           "The line x plus y equals one cuts this triangle. The region is the orange triangle, filled strip by strip. For x up to one half, the strip goes up to the diagonal, then up to the line one minus x. Two times the area one quarter does give one half."]
+
+  # ------------------------------------------------------------------ synthèse (question d'ouverture)
+  - type: exercice
+    sous_titre: {fr: "synthèse · type examen", en: "review · exam style"}
+    pause: 8
+    enonce:
+      fr: "f(x, y) = x + y sur [0 ; 1] × [0 ; 1] (milliers d'euros).\n(a) P(X + Y au plus 1) ? (b) Densité de X ?"
+      en: "f(x, y) = x + y on [0, 1] × [0, 1] (thousands).\n(a) P(X + Y at most 1)? (b) Density of X?"
+    taille: 50
+    lignes:
+      - {tex: {fr: '(a)\ \int_0^1\int_0^{1-x}(x+y)\,dy\,dx=\int_0^1\left(x(1-x)+\dfrac{(1-x)^2}{2}\right)dx=\int_0^1\dfrac{1-x^2}{2}\,dx', en: '(a)\ \int_0^1\int_0^{1-x}(x+y)\,dy\,dx=\int_0^1\left(x(1-x)+\dfrac{(1-x)^2}{2}\right)dx=\int_0^1\dfrac{1-x^2}{2}\,dx'}, a: [1, 0.5]}
+    resultat: {tex: {fr: '=\dfrac{1}{2}-\dfrac{1}{6}=\dfrac{1}{3}\qquad (b)\ f_X(x)=x+\dfrac{1}{2}\ \text{sur }[0\,;1]', en: '=\dfrac{1}{2}-\dfrac{1}{6}=\dfrac{1}{3}\qquad (b)\ f_X(x)=x+\dfrac{1}{2}\ \text{on }[0,1]'}}
+    voix:
+      fr: ["Exercice de synthèse, c'est la question du début. Les dommages X et les frais médicaux Y, en milliers d'euros, ont pour densité jointe x plus y sur le carré unité. Calcule la probabilité que le total ne dépasse pas mille euros, puis la densité des dommages X. Mets la vidéo sur pause.",
+           "Pour la question a, pour chaque x, la bande va de y égale zéro à y égale un moins x. L'intégrale de x plus y en y donne x fois un moins x, plus un moins x au carré sur deux. En développant, il reste un moins x carré, le tout sur deux.",
+           "On intègre en x de zéro à un, un demi moins un sixième, soit un tiers. Un accident sur trois coûte au plus mille euros au total. Pour la question b, la densité marginale de X vaut x plus un demi, comme au chapitre deux. John a sa réponse."]
+      en: ["Review exercise, this is the question from the start. The damage X and the medical costs Y, in thousands, have joint density x plus y on the unit square. Compute the probability that the total does not exceed one thousand, then the density of the damage X. Pause the video.",
+           "For question a, for each x, the strip goes from y equals zero to y equals one minus x. Integrating x plus y in y gives x times one minus x, plus one minus x squared over two. Expanding, what remains is one minus x squared, all over two.",
+           "We integrate in x from zero to one, one half minus one sixth, that is one third. One accident in three costs at most one thousand in total. For question b, the marginal density of X is x plus one half, as in chapter two. John has his answer."]
+
+  - type: vecto
+    titre: {fr: "SYNTHÈSE", en: "REVIEW"}
+    sous_titre: {fr: "un total d'au plus 1 000 €", en: "a total of at most 1,000"}
+    animation: integrale_double
+    donnees:
+      termes: [[1, 1, 0], [1, 0, 1]]
+      support: {x: [0, 1], bas: [0, 0], haut: [0, 1]}
+      region: {bas: [0, 0], haut: [-1, 1]}
+      evenement: 'X+Y\leq 1'
+    etapes: [[0, 0.2], [0, 0.6], [1, 0.2]]
+    perso: john-presente
+    bulle: {fr: "Un accident sur trois !", en: "One accident in three!"}
+    a_bulle: [1, 0.6]
+    voix:
+      fr: ["Voici la région du total au plus mille euros. Sur le carré bleu de densité x plus y, la droite x plus y égale un découpe le triangle orange.",
+           "Bande par bande, de y égale zéro à un moins x, la machine retrouve un tiers. Attention, ce n'est pas un demi, l'aire du triangle. La densité est plus faible près de l'origine, là où les deux montants sont petits."]
+      en: ["Here is the region of a total of at most one thousand. On the blue square with density x plus y, the line x plus y equals one cuts out the orange triangle.",
+           "Strip by strip, from y equals zero to one minus x, the machine finds one third again. Careful, it is not one half, the area of the triangle. The density is lower near the origin, where both amounts are small."]
+
+  # ------------------------------------------------------------------ clôture
+  - type: scene
+    titre: {fr: "RÉSUMÉ", en: "SUMMARY"}
+    x_liste: 640
+    liste:
+      - {texte: {fr: "P(A) = intégrale double de f sur A", en: "P(A) = double integral of f over A"}, a: [0, 0.3]}
+      - {texte: {fr: "Bornes : dessiner la région d'abord", en: "Bounds: draw the region first"}, a: [0, 0.8]}
+      - {texte: {fr: "Marginale : intégrer l'autre variable", en: "Marginal: integrate out the other variable"}, a: [1, 0.2]}
+      - {texte: {fr: "Conditionnelle : jointe / marginale", en: "Conditional: joint / marginal"}, a: [2, 0.1]}
+    persos: [{nom: marvette-joie, x: 330, hauteur: 540}]
+    voix:
+      fr: ["Résumons. Une densité jointe est positive et d'intégrale double égale à un. La probabilité d'une région est l'intégrale double de f sur cette région, calculée bande par bande, avec des bornes lues sur le dessin.",
+           "La densité marginale de X s'obtient en intégrant en y. X et Y sont indépendantes quand la densité jointe est le produit des marginales, ce qui exige un support rectangulaire.",
+           "La densité conditionnelle de Y sachant X égale x est la densité jointe divisée par la marginale de X, et l'espérance conditionnelle s'en déduit par une intégrale."]
+      en: ["Let us sum up. A joint density is non-negative with a double integral equal to one. The probability of a region is the double integral of f over this region, computed strip by strip, with bounds read from the drawing.",
+           "The marginal density of X is obtained by integrating in y. X and Y are independent when the joint density is the product of the marginals, which requires a rectangular support.",
+           "The conditional density of Y given X equals x is the joint density divided by the marginal of X, and the conditional expectation follows with an integral."]
+
+  - type: retenir
+    bruitages: [{nom: jingle, a: [2, 1.0, 0.4], volume: 2.5}]
+    pause_fin: 3.0
+    formule: 'P(A)=\iint_A f\qquad f_X(x)=\int f(x,y)\,dy\qquad f_{Y\mid X}=\dfrac{f}{f_X}'
+    phrase:
+      fr: "Dessiner la région, intégrer bande par bande, diviser par la marginale pour conditionner."
+      en: "Draw the region, integrate strip by strip, divide by the marginal to condition."
+    bulle: {fr: "Ta réponse en commentaire !", en: "Your answer in the comments!"}
+    suite: {fr: "Vidéo 17 : Minimum, maximum et statistiques d'ordre", en: "Video 17: Minimum, maximum and order statistics"}
+    voix:
+      fr: ["À retenir, une probabilité est une intégrale double sur la région, la marginale intègre l'autre variable, et la conditionnelle divise la jointe par la marginale.",
+           "Et toi, voici ta question. Avec la densité x plus y sur le carré unité, quelle est la probabilité que les frais médicaux Y dépassent un demi ? Dis-le en commentaire ! Si cet épisode t'a aidé, clique sur j'aime, partage la vidéo et abonne-toi pour suivre le parcours probabilités.",
+           "Merci d'avoir suivi cet épisode, et bravo d'être allé jusqu'au bout ! Dans la prochaine vidéo, on étudiera le minimum, le maximum et les statistiques d'ordre de plusieurs variables. Merci de m'avoir suivi, et à très bientôt !"]
+      en: ["Key takeaway, a probability is a double integral over the region, the marginal integrates out the other variable, and the conditional divides the joint by the marginal.",
+           "Now here is your question. With the density x plus y on the unit square, what is the probability that the medical costs Y exceed one half? Tell us in the comments! If this episode helped you, like the video, share it and subscribe to follow the probability path.",
+           "Thanks for watching this episode, and well done for making it to the end! In the next video, we will study the minimum, the maximum and the order statistics of several variables. Thank you for watching, and see you very soon!"]
+
+verifier:
+  - {expression: "1/2 + 1/2", attendu: 1, tolerance: 0.0000001, libelle: "Ex. 1.1 : intégrale double"}
+  - {expression: "1.5 / 3", attendu: 0.5, tolerance: 0.0000001, libelle: "Ex. 1.2 : P(Y <= X)"}
+  - {expression: "1 / (1/2 + 1)", attendu: 0.6667, tolerance: 0.0001, libelle: "Exercice 1.1 : c"}
+  - {expression: "1/3 + 1/4", attendu: 0.5833, tolerance: 0.0001, libelle: "Ex. 2.1 : E(X)"}
+  - {expression: "2 * 1/2", attendu: 1, tolerance: 0.0000001, libelle: "Exercice 2.1 : aire de y/2 sur [0 ; 2]"}
+  - {expression: "0.25 + 0.125", attendu: 0.375, tolerance: 0.0000001, libelle: "Ex. 3.1 : P(Y <= 0,5 | X = 0,5)"}
+  - {expression: "1/4 + 1/3", attendu: 0.5833, tolerance: 0.0001, libelle: "Ex. 3.1 : E(Y | X = 0,5)"}
+  - {expression: "2 * (1 * 0.5 / 2)", attendu: 0.5, tolerance: 0.0000001, libelle: "Exercice 3.1 c"}
+  - {expression: "1/2 - 1/6", attendu: 0.3333, tolerance: 0.0001, libelle: "Synthèse a"}
+  - {expression: "1 - (0.5**2/2 + 0.5/2)", attendu: 0.625, tolerance: 0.0000001, libelle: "Question au public"}

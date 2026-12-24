@@ -2357,8 +2357,145 @@ def fgm(o, d):
     return [e_courbe, e_tangente, e_second]
 
 
+def _dbl_integrale(termes, x_bornes, bas, haut, n=2000):
+    """Intégrale de f(x, y) = somme c x^px y^py sur {x0 < x < x1, bas(x) < y < haut(x)}, bornes affines
+    [pente, ordonnée] ; intégration exacte en y, Simpson en x (bornes coupées si haut < bas)."""
+    x0, x1 = x_bornes
+    if x1 <= x0:
+        return 0.0
+
+    def g(x):
+        a, b = bas[0] * x + bas[1], haut[0] * x + haut[1]
+        if b <= a:
+            return 0.0
+        return sum(c * x ** px * (b ** (py + 1) - a ** (py + 1)) / (py + 1) for c, px, py in termes)
+    h = (x1 - x0) / n
+    s = g(x0) + g(x1) + sum((4 if i % 2 else 2) * g(x0 + i * h) for i in range(1, n))
+    return s * h / 3
+
+
+def _dbl_tex(termes, lg):
+    morceaux = []
+    for c, px, py in termes:
+        m = "" if c == 1 and (px or py) else _nbm(c, lg)
+        m += ("x" if px == 1 else f"x^{{{px}}}" if px else "") + ("y" if py == 1 else f"y^{{{py}}}" if py else "")
+        morceaux.append(m)
+    return "f(x,y)=" + "+".join(morceaux)
+
+
+def integrale_double(o, d):
+    mn, lg = o.mn, o.lg
+    x0, y0, x1, y1 = o.zone
+    termes = d["termes"]
+    sup, reg = d["support"], d["region"]
+    sx0, sx1 = sup["x"]
+    rx0, rx1 = reg.get("x", sup["x"])
+    rx0, rx1 = max(rx0, sx0), min(rx1, sx1)
+    lin = lambda a, x: a[0] * x + a[1]
+    sb = lambda x: lin(sup["bas"], x)
+    sh = lambda x: lin(sup["haut"], x)
+    rb = lambda x: max(sb(x), lin(reg["bas"], x))
+    rh = lambda x: min(sh(x), lin(reg["haut"], x))
+    xs = [sx0 + (sx1 - sx0) * i / 200 for i in range(201)]
+    ymin = min(0.0, min(sb(x) for x in xs))
+    ymax = max(sh(x) for x in xs)
+    xmin, xmax = min(0.0, sx0), sx1
+    cote = min(y1 - y0 - 200, (x1 - x0) * 0.5)
+    ech = cote / max(xmax - xmin, ymax - ymin)
+    gx0, gy1 = x0 + 150, y0 + 60 + cote
+    X = lambda x: gx0 + (x - xmin) * ech
+    Y = lambda y: gy1 - (y - ymin) * ech
+    axes = mn.VGroup(mn.Line(o.px(X(xmin), Y(0)), o.px(X(xmax) + 50, Y(0)), color=ENCRE, stroke_width=TRAIT),
+                     mn.Line(o.px(X(0), Y(ymin)), o.px(X(0), Y(ymax) - 50), color=ENCRE, stroke_width=TRAIT))
+    labs = mn.VGroup(o.formule("x", taille=36).move_to(o.px(X(xmax) + 75, Y(0))),
+                     o.formule("y", taille=36).move_to(o.px(X(0), Y(ymax) - 75)))
+    grad = mn.VGroup()
+    pas = pas_joli(max(xmax - xmin, ymax - ymin), 4)
+    k = math.ceil(xmin / pas - 1e-9)
+    while k * pas <= xmax + 1e-9:
+        if k:
+            grad.add(mn.Line(o.px(X(k * pas), Y(0)), o.px(X(k * pas), Y(0) + 12), color=ENCRE, stroke_width=4),
+                     o.formule(_nbm(round(k * pas, 6), lg), taille=28).move_to(o.px(X(k * pas), Y(0) + 36)))
+        k += 1
+    k = math.ceil(ymin / pas - 1e-9)
+    while k * pas <= ymax + 1e-9:
+        if k:
+            grad.add(mn.Line(o.px(X(0), Y(k * pas)), o.px(X(0) - 12, Y(k * pas)), color=ENCRE, stroke_width=4),
+                     o.formule(_nbm(round(k * pas, 6), lg), taille=28).next_to(o.px(X(0) - 16, Y(k * pas)), mn.LEFT, buff=0.05))
+        k += 1
+    grad.add(o.formule("0", taille=28).move_to(o.px(X(0) - 24, Y(0) + 30)))
+    poly_sup = mn.Polygon(*([o.px(X(x), Y(sb(x))) for x in xs] + [o.px(X(x), Y(sh(x))) for x in reversed(xs)]),
+                          color=BLEU, stroke_width=4, fill_color="#CFE2F3", fill_opacity=0.9)
+    f_tex = o.carte(o.formule(_dbl_tex(termes, lg), taille=40), marge=12)
+    f_tex.next_to(o.px(X(xmax) + 120, Y(ymax)), mn.RIGHT, buff=0).align_to(o.px(0, Y(ymax)), mn.UP)
+    o.dans_zone(f_tex)
+    # bandes de la région
+    nb = 36
+    bandes = mn.VGroup()
+    for i in range(nb):
+        u0 = rx0 + (rx1 - rx0) * i / nb
+        u1 = rx0 + (rx1 - rx0) * (i + 1) / nb
+        pts_b = [o.px(X(u), Y(rb(u))) for u in (u0, u1)]
+        pts_h = [o.px(X(u), Y(rh(u))) for u in (u1, u0)]
+        if rh(u0) - rb(u0) <= 1e-9 and rh(u1) - rb(u1) <= 1e-9:
+            continue
+        bandes.add(mn.Polygon(*(pts_b + pts_h), stroke_width=1.5, stroke_color=OR, fill_color=OR, fill_opacity=0.85))
+    bords = mn.VGroup()
+    for cle in ("bas", "haut"):
+        a = reg[cle]
+        if a != sup[cle]:
+            pts = [(x, lin(a, x)) for x in xs if sb(x) - 1e-9 <= lin(a, x) <= sh(x) + 1e-9]
+            if len(pts) > 1:
+                bords.add(mn.Line(o.px(X(pts[0][0]), Y(pts[0][1])), o.px(X(pts[-1][0]), Y(pts[-1][1])),
+                                  color=ALERTE, stroke_width=TRAIT))
+    # bande typique
+    xm = rx0 + (rx1 - rx0) * 0.45
+    w = (rx1 - rx0) / 30
+    bande = mn.Rectangle(width=w * ech * o.lg_px(1), height=max(0.01, (rh(xm) - rb(xm)) * ech * o.lg_px(1)),
+                         color=ALERTE, stroke_width=5, fill_color=ALERTE, fill_opacity=0.6)
+    bande.move_to(o.px(X(xm), Y((rb(xm) + rh(xm)) / 2)))
+    fleche_b = mn.Dot(o.px(X(xm), Y(rb(xm))), radius=o.lg_px(8), color=ENCRE)
+    fleche_h = mn.Dot(o.px(X(xm), Y(rh(xm))), radius=o.lg_px(8), color=ENCRE)
+    termes_t = [tuple(u) for u in termes]
+
+    def gr(x):
+        a, b = rb(x), rh(x)
+        if b <= a:
+            return 0.0
+        return sum(c * x ** px * (b ** (py + 1) - a ** (py + 1)) / (py + 1) for c, px, py in termes_t)
+    n = 2000
+    h = (rx1 - rx0) / n
+    P = (gr(rx0) + gr(rx1) + sum((4 if i % 2 else 2) * gr(rx0 + i * h) for i in range(1, n))) * h / 3
+    val = _nbm(round(P, 4), lg)
+    from fractions import Fraction
+    fr_ = Fraction(P).limit_denominator(48)
+    exact = abs(float(fr_) - P) < 1e-6 and fr_.denominator > 1
+    res = rf"P({d['evenement']})=" + (rf"\dfrac{{{fr_.numerator}}}{{{fr_.denominator}}}\approx {val}" if exact else
+                                       ((r"\approx " if abs(round(P, 4) - P) > 1e-9 else "") + val))
+    carte = o.carte(o.formule(res, taille=44), fond=OR, marge=14)
+    carte.next_to(o.px(X(xmax) + 120, (Y(ymax) + Y(ymin)) / 2 + 60), mn.RIGHT, buff=0)
+    o.dans_zone(carte)
+    integ = o.formule(r"\iint_{A} f(x,y)\,dy\,dx", taille=44)
+    integ.next_to(carte, mn.UP, buff=o.lg_px(30))
+    o.dans_zone(integ)
+
+    def e_support():
+        return o.Suite([[mn.Create(axes), mn.FadeIn(labs), mn.FadeIn(grad)], [mn.DrawBorderThenFill(poly_sup)],
+                        [mn.FadeIn(f_tex)]])
+
+    def e_region():
+        return o.Suite([[mn.Create(b) for b in bords] or [mn.Wait()],
+                        [mn.LaggedStart(*[mn.FadeIn(b_) for b_ in bandes], lag_ratio=0.5)]])
+
+    def e_bande():
+        return o.Suite([[mn.FadeIn(bande), mn.FadeIn(fleche_b), mn.FadeIn(fleche_h)], [mn.FadeIn(integ)],
+                        [mn.FadeIn(carte, scale=1.15)]])
+
+    return [e_support, e_region, e_bande]
+
+
 ANIMATIONS = {f.__name__: f for f in (axe_tronque, double_echelle, surface, puissances_10, somme, ecarts_moyenne,
                                       fraction_grille, histogramme, evenements, deux_des, frequence,
                                       arbre_choix, cases_choix, venn, anniversaires,
                                       tableau_croise, arbre_proba, loi_discrete, binomiale_arbre, loi_comptage, densite_aire,
-                                      loi_jointe, somme_iid, esperance_totale, repartition, fgm)}
+                                      loi_jointe, somme_iid, esperance_totale, repartition, fgm, integrale_double)}

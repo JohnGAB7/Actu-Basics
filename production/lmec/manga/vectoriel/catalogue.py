@@ -573,8 +573,62 @@ def fgm(d: dict) -> int:
             raise PageInvalide("vecto fgm : pour l'exponentielle, t_max < lambda")
     return 3
 
+
+def _dbl_integrale(termes, x_bornes, bas, haut, n=2000):
+    """Intégrale de f(x, y) = somme c x^px y^py sur {x0 < x < x1, bas(x) < y < haut(x)}, bornes affines
+    [pente, ordonnée] ; intégration exacte en y, Simpson en x (bornes coupées si haut < bas)."""
+    x0, x1 = x_bornes
+    if x1 <= x0:
+        return 0.0
+
+    def g(x):
+        a, b = bas[0] * x + bas[1], haut[0] * x + haut[1]
+        if b <= a:
+            return 0.0
+        return sum(c * x ** px * (b ** (py + 1) - a ** (py + 1)) / (py + 1) for c, px, py in termes)
+    h = (x1 - x0) / n
+    s = g(x0) + g(x1) + sum((4 if i % 2 else 2) * g(x0 + i * h) for i in range(1, n))
+    return s * h / 3
+
+
+def _affine(v, nom):
+    if (not isinstance(v, list) or len(v) != 2
+            or not all(isinstance(t, (int, float)) and not isinstance(t, bool) for t in v)):
+        raise PageInvalide(f"vecto integrale_double : « {nom} » = [pente, ordonnée]")
+
+
+def integrale_double(d: dict) -> int:
+    """Densité jointe f(x, y) = somme des « termes » [c, px, py] (c x^px y^py) sur un « support » {x: [x0, x1],
+    bas: [pente, ordonnée], haut: [pente, ordonnée]} (y entre deux droites ; aire sous f égale à 1, vérifiée), puis
+    l'événement {bas_r(x) < y < haut_r(x)} (« region », mêmes clés, x facultatif), hachuré bande par bande, une
+    bande verticale typique avec ses bornes, et la probabilité calculée par la machine (« evenement » : écriture
+    LaTeX de l'événement, ex. « X+Y\\leq 1 »). Étapes : support ; région ; bande et résultat."""
+    _exiger(d, "termes", "support", "region", "evenement")
+    t = d["termes"]
+    if (not isinstance(t, list) or not 1 <= len(t) <= 4 or not all(
+            isinstance(u, list) and len(u) == 3 and isinstance(u[0], (int, float)) and not isinstance(u[0], bool)
+            and all(isinstance(k, int) and 0 <= k <= 4 for k in u[1:]) for u in t)):
+        raise PageInvalide("vecto integrale_double : 1 à 4 termes [c, px, py], puissances entières de 0 à 4")
+    for cle in ("support", "region"):
+        z = d[cle]
+        if not isinstance(z, dict):
+            raise PageInvalide(f"vecto integrale_double : « {cle} » est un dictionnaire")
+        _exiger(z, "bas", "haut")
+        _affine(z["bas"], cle + ".bas")
+        _affine(z["haut"], cle + ".haut")
+    sx = d["support"].get("x")
+    if (not isinstance(sx, list) or len(sx) != 2 or not all(isinstance(v, (int, float)) for v in sx)
+            or not sx[0] < sx[1]):
+        raise PageInvalide("vecto integrale_double : support.x = [x0, x1] avec x0 < x1")
+    tot = _dbl_integrale(t, sx, d["support"]["bas"], d["support"]["haut"])
+    if abs(tot - 1) > 1e-3:
+        raise PageInvalide(f"vecto integrale_double : l'intégrale de f sur le support vaut {tot:.4f}, pas 1")
+    if not isinstance(d["evenement"], str) or not d["evenement"].strip():
+        raise PageInvalide("vecto integrale_double : « evenement » (LaTeX) requis")
+    return 3
+
 ANIMATIONS = {f.__name__: f for f in (axe_tronque, double_echelle, surface, puissances_10, somme, ecarts_moyenne,
                                       fraction_grille, histogramme, evenements, deux_des, frequence,
                                       arbre_choix, cases_choix, venn, anniversaires, tableau_croise, arbre_proba, loi_discrete,
                                       binomiale_arbre, loi_comptage, densite_aire, loi_jointe,
-                                      somme_iid, esperance_totale, repartition, fgm)}
+                                      somme_iid, esperance_totale, repartition, fgm, integrale_double)}
