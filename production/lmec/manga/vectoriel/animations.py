@@ -1226,7 +1226,100 @@ def tableau_croise(o, d):
     return [e_tableau, e_restreindre, e_cond] + ([e_comparer] if d.get("comparer") else [])
 
 
+# ---------------------------------------------------------------- arbre pondéré : probabilités totales et Bayes
+def arbre_proba(o, d):
+    mn, lg = o.mn, o.lg
+    x0, y0, x1, y1 = o.zone
+    groupes, ps, ev = d["groupes"], d["sachant"], str(d["evenement"])
+    n = len(groupes)
+    haut, bas = y0 + 40, y1 - 200
+    pas = (bas - haut) / (2 * n)
+    rx, ry = x0 + 60, (haut + bas) / 2
+    gx, fx, px_ = x0 + 330, x0 + 640, x0 + 740
+    racine = mn.Dot(o.px(rx, ry), radius=o.lg_px(12), color=ENCRE)
+
+    def etiquette(v):
+        t = o.formule(_nb(v, lg, "P"), taille=30)
+        return o.carte(t, fond=BLANC, marge=4, bord=0)
+
+    def symbole(i):
+        g = groupes[i]
+        return str(g["symbole"]) if g.get("symbole") else rf"\text{{{g['nom']}}}"
+
+    niv1, niv2, produits, feuilles_ev = [], [], [], []
+    for i, g in enumerate(groupes):
+        cy = haut + pas * (2 * i + 1)
+        carte = o.carte(o.texte(str(g["nom"]), 30, ENCRE), fond="#DCEBF7", marge=8, bord=4).move_to(o.px(gx, cy))
+        ligne = mn.Line(racine.get_center(), carte.get_left(), color=ENCRE, stroke_width=4)
+        niv1.append((ligne, carte, etiquette(g["p"]).move_to(ligne.get_center())))
+        for k, (tex, v) in enumerate(((ev, ps[i]), (rf"\overline{{{ev}}}", 1 - ps[i]))):
+            fy = haut + pas * (2 * i + k + 0.5)
+            f = o.carte(o.formule(tex, taille=38), fond=BLANC, marge=6, bord=4).move_to(o.px(fx, fy))
+            l2 = mn.Line(carte.get_right(), f.get_left(), color=ENCRE, stroke_width=4)
+            niv2.append((l2, f, etiquette(v).move_to(l2.get_center())))
+            if k == 0:
+                feuilles_ev.append(f)
+                prod = o.formule(_nb(g["p"], lg, "P") + r"\times " + _nb(ps[i], lg, "P") + "=" +
+                                 _nb(g["p"] * ps[i], lg, "P"), taille=42)
+                prod.move_to(o.px(px_, fy), aligned_edge=mn.LEFT)
+                if prod.get_right()[0] > o.px(x1 - 20, fy)[0]:
+                    prod.scale_to_fit_width(o.px(x1 - 20, fy)[0] - o.px(px_, fy)[0]).move_to(o.px(px_, fy), aligned_edge=mn.LEFT)
+                produits.append(prod)
+    termes = [g["p"] * v for g, v in zip(groupes, ps)]
+    total = sum(termes)
+    t_tex = rf"P({ev})=" + "+".join(_nb(t, lg, "P") for t in termes) + "=" + _nb(total, lg, "P")
+    carte_tot = o.carte(o.formule(t_tex, taille=46), fond=OR, marge=16)
+    c = d.get("cible")
+    demi = (x1 - x0) / 2 - 40
+    if c is None:
+        carte_tot.move_to(o.px((x0 + x1) / 2, y1 - 95))
+        if carte_tot.width > o.lg_px(x1 - x0 - 40):
+            carte_tot.scale_to_fit_width(o.lg_px(x1 - x0 - 40))
+    else:
+        if carte_tot.width > o.lg_px(demi):
+            carte_tot.scale_to_fit_width(o.lg_px(demi))
+        carte_tot.move_to(o.px(x0 + 20, y1 - 95), aligned_edge=mn.LEFT)
+        q = termes[c] / total
+        exact = abs(round(q, 3) - q) < 1e-9
+        b_tex = (rf"P({symbole(c)}\,|\,{ev})=\dfrac{{{_nb(termes[c], lg, 'P')}}}{{{_nb(total, lg, 'P')}}}"
+                 + ("=" if exact else r"\approx ") + _nb(round(q, 3), lg, "P"))
+        carte_bay = o.carte(o.formule(b_tex, taille=46), fond="#DCEBF7", marge=16)
+        if carte_bay.width > o.lg_px(demi):
+            carte_bay.scale_to_fit_width(o.lg_px(demi))
+        carte_bay.move_to(o.px(x1 - 20, y1 - 95), aligned_edge=mn.RIGHT)
+    o.dans_zone(carte_tot)
+
+    def e_groupes():
+        return o.Suite([[mn.GrowFromCenter(racine)],
+                        [mn.LaggedStart(*[mn.AnimationGroup(mn.Create(l), mn.FadeIn(k, shift=mn.RIGHT * 0.15))
+                                          for l, k, _ in niv1], lag_ratio=0.3)],
+                        [mn.LaggedStart(*[mn.FadeIn(e, scale=1.3) for _, _, e in niv1], lag_ratio=0.2)]])
+
+    def e_sachant():
+        return o.Suite([[mn.LaggedStart(*[mn.AnimationGroup(mn.Create(l), mn.FadeIn(k, shift=mn.RIGHT * 0.15))
+                                          for l, k, _ in niv2], lag_ratio=0.15)],
+                        [mn.LaggedStart(*[mn.FadeIn(e, scale=1.3) for _, _, e in niv2], lag_ratio=0.1)]])
+
+    def e_produits():
+        return o.Suite([[*[f[0].animate.set_fill(OR, opacity=1) for f in feuilles_ev]],
+                        [mn.LaggedStart(*[mn.Write(p_) for p_ in produits], lag_ratio=0.35)]])
+
+    def e_total():
+        return o.Suite([[mn.LaggedStart(*[mn.Indicate(p_, color=ALERTE, scale_factor=1.12) for p_ in produits],
+                                        lag_ratio=0.3)],
+                        [mn.FadeIn(carte_tot, scale=1.15)]])
+
+    etapes = [e_groupes, e_sachant, e_produits, e_total]
+    if c is not None:
+        def e_bayes():
+            cadre = mn.SurroundingRectangle(mn.VGroup(feuilles_ev[c], produits[c]), color=BLEU, stroke_width=TRAIT,
+                                            buff=0.08)
+            return o.Suite([[mn.Create(cadre)], [mn.FadeIn(carte_bay, scale=1.15)]])
+        etapes.append(e_bayes)
+    return etapes
+
+
 ANIMATIONS = {f.__name__: f for f in (axe_tronque, double_echelle, surface, puissances_10, somme, ecarts_moyenne,
                                       fraction_grille, histogramme, evenements, deux_des, frequence,
                                       arbre_choix, cases_choix, venn, anniversaires,
-                                      tableau_croise)}
+                                      tableau_croise, arbre_proba)}

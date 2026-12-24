@@ -1,0 +1,543 @@
+# Parcours probabilités, vidéo 5 (DEC-082, DEC-084) : « Arbres, probabilités totales et formule de Bayes ». Écrite le
+# 24/12/2026 par le fil « Produire la suite du Parcours probabilités », réservée sur l'issue #88. Validée d'office
+# une fois bien produite (DEC-101).
+# Référence Bayes consolidée (DEC-038) : part du storyboard de 14 pages de
+# `docs/storyboards/2026-12-probabilites-totales-bayes/` (usages des véhicules 40/35/25 % et sinistres 5/8/12 %,
+# dossier signalé, erreurs « additionner les taux » et « inverser la condition », exercices 3,2 % et 5/9, QCM 8/17),
+# reprend l'arbre pondéré de la PR #79 (refait en animation vectorielle `arbre_proba`) et deux situations de la PR #81
+# (trajet bus ou taxi collectif, mangues de trois fournisseurs). Chiffres tous fictifs.
+# Compétences : S4.09 (arbres pondérés), S4.10 (formule des probabilités totales), S4.11 (formule de Bayes).
+# Prérequis : vidéos 1 à 4 (probabilité conditionnelle, probabilités composées).
+# Format étudiant : 3 chapitres, définitions formelles puis explication simple, démonstrations, exemples résolus,
+# erreurs fréquentes, exercices gradués jusqu'au type examen (QCM type examen P), synthèse = accroche (DEC-067),
+# résumé, question au public, appel à l'action au tutoiement, salutations et « À suivre » (DEC-057).
+# Images : toutes déjà dans la banque (DEC-055) : plan animé bureau-agence-matin ; décors arret-bus, bureau-assurance,
+# bureau-executif ; objets test-medical, taxi-collectif, moto-taxi, dossiers-sinistres. Sons : bureau, rue-matin.
+id: 2026-12-manga-proba-05-arbres-probabilites-totales-bayes
+type_fiche: manga
+langues: [fr, en]
+competence:
+  fr: "Construire et utiliser un arbre pondéré, calculer une probabilité avec la formule des probabilités totales, et retrouver une cause avec la formule de Bayes"
+  en: "Build and use a probability tree, compute a probability with the law of total probability, and find a cause with Bayes' theorem"
+validation:
+  statut: brouillon
+
+editions:
+  fr:
+    titre: "Arbres, probabilités totales et formule de Bayes | Parcours probabilités 5"
+    miniature: "TEST POSITIF : 16 % ?"
+    description: >-
+      Cinquième épisode du Parcours probabilités, du niveau bac jusqu'aux examens d'actuariat. Un test médical fiable
+      à 95 % est positif, et pourtant la probabilité d'être malade n'est que de 16 % : la formule de Bayes explique
+      ce paradoxe. Tu apprends à construire un arbre pondéré, à calculer une probabilité avec la formule des
+      probabilités totales, puis à remonter de l'effet à la cause avec la formule de Bayes, avec un arbre animé qui se
+      construit sous tes yeux. Exemples chez Actu-Basics Assurance, une entreprise fictive. Définitions formelles,
+      démonstrations, erreurs fréquentes et exercices corrigés jusqu'au type examen P. J'ai construit ce cours pour
+      qu'un élève de terminale puisse aller, marche après marche, jusqu'à l'examen P des actuaires.
+    hashtags: ["#probabilites", "#formuledebayes", "#probabilitestotales", "#bac", "#actuariat"]
+  en:
+    titre: "Probability trees, total probability and Bayes' theorem | Probability path 5"
+    miniature: "POSITIVE TEST: 16%?"
+    description: >-
+      Fifth episode of the Probability path, from high school to actuarial exams. A medical test that is 95% reliable
+      comes back positive, and yet the probability of being ill is only 16%: Bayes' theorem explains this paradox.
+      You learn to build a probability tree, to compute a probability with the law of total probability, then to go
+      back from the effect to the cause with Bayes' theorem, with an animated tree that builds itself before your
+      eyes. Examples at Actu-Basics Insurance, a fictional company. Formal definitions, proofs, common mistakes and
+      solved exercises up to Exam P level. I built this course so that a high school student can climb, step by
+      step, all the way to the actuarial Exam P.
+    hashtags: ["#probability", "#bayestheorem", "#totalprobability", "#SOAExamP", "#actuarial"]
+
+pages:
+  # ------------------------------------------------------------------ ouverture
+  - type: scene
+    decor_video: bureau-agence-matin
+    ambiance: bureau
+    bruitages: [{nom: jingle, a: [-1, 0.0], volume: 2.5}]
+    pause_debut: 3.0
+    opacite_decor: 0.65
+    profondeur: 30
+    objets: [{nom: test-medical, x: 980, y: 620, hauteur: 240, anim: trace, a: [1, 0.2]}]
+    persos: [{nom: marvette-labo-presente, x: 330, hauteur: 560}, {nom: john-surprise, x: 1600, hauteur: 560, a: [1, 0.0]}]
+    bulles:
+      - {texte: {fr: "Positif… donc malade à 95 % ?", en: "Positive… so 95% ill?"}, x: 1280, y: 230, largeur: 430, a: [2, 0.2], queue: [0.8, 1.2]}
+    cartouche: {texte: {fr: "Maladie : 1 % des gens. Test : 95 % des malades positifs, 5 % des sains positifs. Positif : P(malade) = ?", en: "Disease: 1% of people. Test: 95% of the ill positive, 5% of the healthy positive. Positive: P(ill) = ?"}, a: [3, 0.3]}
+    voix:
+      fr: ["Bonjour et bienvenue dans le Parcours probabilités d'Actu-Basics ! Voici la cinquième vidéo du parcours, celle des arbres et de la célèbre formule de Bayes.",
+           "Chez l'entreprise fictive Actu-Basics Assurance, Marvette présente à John un test de dépistage. Il détecte quatre-vingt-quinze pour cent des malades, et ne se trompe que sur cinq pour cent des personnes saines.",
+           "Un client passe le test, et le résultat est positif. John s'inquiète, est-il malade à quatre-vingt-quinze pour cent ? Pas du tout, et tu vas comprendre pourquoi.",
+           "À la fin de cette vidéo, tu sauras résoudre cette question d'examen. Une maladie touche un pour cent de la population. Le test est positif pour quatre-vingt-quinze pour cent des malades et pour cinq pour cent des personnes saines. Si le test est positif, quelle est la probabilité d'être malade ?"]
+      en: ["Hello and welcome to the Actu-Basics Probability path! This is the fifth video of the path, the one about trees and the famous Bayes' theorem.",
+           "At the fictional company Actu-Basics Insurance, Marvette shows John a screening test. It detects ninety-five percent of ill people, and is wrong for only five percent of healthy people.",
+           "A client takes the test, and the result is positive. John worries, is he ninety-five percent likely to be ill? Not at all, and you are going to understand why.",
+           "By the end of this video, you will solve this exam question. A disease affects one percent of the population. The test is positive for ninety-five percent of ill people and for five percent of healthy people. If the test is positive, what is the probability of being ill?"]
+
+  - type: scene
+    decor: bureau-assurance
+    opacite_decor: 0.35
+    persos: [{nom: cubo-face, x: 960, hauteur: 520}]
+    bulles: [{texte: {fr: "Prérequis : la vidéo 4, probabilité conditionnelle !", en: "Prerequisite: video 4, conditional probability!"}, x: 960, y: 230, largeur: 760, a: [0, 0.2]}]
+    voix:
+      fr: ["Pour suivre cet épisode, tu as besoin des vidéos un à quatre du Parcours probabilités, surtout la quatrième. La probabilité conditionnelle et la formule des probabilités composées."]
+      en: ["To follow this episode, you need videos one to four of the Probability path, especially the fourth one. Conditional probability and the multiplication rule."]
+
+  - type: scene
+    titre: {fr: "AU PROGRAMME", en: "WHAT YOU WILL LEARN"}
+    x_liste: 880
+    liste:
+      - {texte: {fr: "Les arbres pondérés", en: "Probability trees"}, a: [1, 0.0]}
+      - {texte: {fr: "La formule des probabilités totales", en: "The law of total probability"}, a: [2, 0.0]}
+      - {texte: {fr: "La formule de Bayes", en: "Bayes' theorem"}, a: [3, 0.0]}
+    persos: [{nom: cubo-tableau, x: 370, hauteur: 340}]
+    voix:
+      fr: ["Voici les trois chapitres de cet épisode.",
+           "Un, les arbres pondérés, pour représenter des épreuves successives.",
+           "Deux, la formule des probabilités totales, pour calculer une probabilité groupe par groupe.",
+           "Trois, la formule de Bayes, pour remonter de ce que l'on observe à sa cause."]
+      en: ["Here are the three chapters of this episode.",
+           "One, probability trees, to represent successive trials.",
+           "Two, the law of total probability, to compute a probability group by group.",
+           "Three, Bayes' theorem, to go back from what we observe to its cause."]
+
+  # ------------------------------------------------------------------ chapitre 1 · arbres pondérés
+  - type: scene
+    titre: {fr: "CHAPITRE 1", en: "CHAPTER 1"}
+    sous_titre: {fr: "les arbres pondérés", en: "probability trees"}
+    decor: arret-bus
+    decor_trace: true
+    ambiance: rue-matin
+    profondeur: 24
+    objets: [{nom: taxi-collectif, x: 1000, y: 650, hauteur: 230, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: lina-reflechie, x: 330, hauteur: 540}]
+    bulles: [{texte: {fr: "Bus ou taxi ? Et si j'arrive en retard ?", en: "Bus or taxi? And what if I'm late?"}, x: 1330, y: 250, largeur: 470, a: [1, 0.2]}]
+    voix:
+      fr: ["Chapitre un. À la fin de ce chapitre, tu sauras construire et lire un arbre pondéré. Chaque matin, Lina prend le bus sept fois sur dix, et le taxi collectif trois fois sur dix.",
+           "En bus, elle arrive en retard avec une probabilité de zéro virgule deux. En taxi, avec une probabilité de zéro virgule un. Deux épreuves s'enchaînent, le choix du transport puis le retard. Un arbre va tout organiser."]
+      en: ["Chapter one. By the end of this chapter, you will be able to build and read a probability tree. Every morning, Lina takes the bus seven times out of ten, and the shared taxi three times out of ten.",
+           "By bus, she is late with probability zero point two. By taxi, with probability zero point one. Two trials follow one another, the choice of transport and then being late. A tree will organise everything."]
+
+  - type: definition
+    style: tableau
+    perso_parle: false
+    titre: {fr: "RÈGLES", en: "RULES"}
+    sous_titre: {fr: "l'arbre pondéré", en: "the probability tree"}
+    hypotheses:
+      fr: "1. Les branches issues d'un même nœud portent des probabilités de somme 1.\n2. Au second niveau, ce sont des probabilités conditionnelles.\n3. La probabilité d'un chemin est le produit des probabilités de ses branches."
+      en: "1. The branches leaving the same node carry probabilities that add up to 1.\n2. On the second level, they are conditional probabilities.\n3. The probability of a path is the product of the probabilities on its branches."
+    formule: 'P(B\cap R)=P(B)\times P(R\,|\,B)'
+    lecture: {fr: "Règle 3 : la formule des probabilités composées", en: "Rule 3: the multiplication rule"}
+    voix:
+      fr: ["Voici les règles d'un arbre pondéré. Un, les branches qui partent d'un même nœud portent des probabilités dont la somme vaut un, car elles couvrent tous les cas possibles.",
+           "Deux, au second niveau, chaque branche porte une probabilité conditionnelle, par exemple la probabilité du retard sachant que Lina a pris le bus. Trois, la probabilité d'un chemin est le produit des probabilités de ses branches. C'est exactement la formule des probabilités composées de la vidéo quatre."]
+      en: ["Here are the rules of a probability tree. One, the branches leaving the same node carry probabilities that add up to one, because they cover all possible cases.",
+           "Two, on the second level, each branch carries a conditional probability, for example the probability of being late given that Lina took the bus. Three, the probability of a path is the product of the probabilities on its branches. This is exactly the multiplication rule from video four."]
+
+  - type: vecto
+    titre: {fr: "EXEMPLE 1.1", en: "EXAMPLE 1.1"}
+    sous_titre: {fr: "le trajet de Lina", en: "Lina's journey"}
+    animation: arbre_proba
+    donnees:
+      groupes: [{nom: "Bus", p: 0.7, symbole: "B"}, {nom: "Taxi", p: 0.3, symbole: "T"}]
+      evenement: "R"
+      sachant: [0.2, 0.1]
+    etapes: [[0, 0.3], [1, 0.3], [2, 0.3], [3, 0.3]]
+    perso: lina-determinee
+    bulle: {fr: "En retard 17 % des matins !", en: "Late 17% of mornings!"}
+    a_bulle: [3, 0.9]
+    voix:
+      fr: ["Exemple résolu. Depuis la racine, deux branches, le bus avec zéro virgule sept et le taxi avec zéro virgule trois. La somme vaut bien un.",
+           "Au bout de chaque branche, deux nouvelles branches, R pour le retard et R barre pour l'arrivée à l'heure. Après le bus, zéro virgule deux et zéro virgule huit. Après le taxi, zéro virgule un et zéro virgule neuf.",
+           "On multiplie le long des chemins qui mènent au retard. Bus puis retard, zéro virgule sept fois zéro virgule deux, soit zéro virgule quatorze. Taxi puis retard, zéro virgule trois fois zéro virgule un, soit zéro virgule zéro trois.",
+           "Ces deux chemins sont incompatibles, on additionne. La probabilité que Lina soit en retard vaut zéro virgule dix-sept. Ce dernier geste s'appelle la formule des probabilités totales, on la démontre au chapitre deux."]
+      en: ["Worked example. From the root, two branches, the bus with zero point seven and the taxi with zero point three. They do add up to one.",
+           "At the end of each branch, two new branches, R for being late and R bar for arriving on time. After the bus, zero point two and zero point eight. After the taxi, zero point one and zero point nine.",
+           "We multiply along the paths that lead to being late. Bus then late, zero point seven times zero point two, that is zero point one four. Taxi then late, zero point three times zero point one, that is zero point zero three.",
+           "These two paths are disjoint, so we add. The probability that Lina is late is zero point one seven. This last step is called the law of total probability, and we prove it in chapter two."]
+
+  - type: erreur
+    titre: {fr: "ERREUR FRÉQUENTE", en: "COMMON MISTAKE"}
+    bulle: {fr: "0,2 : c'est P(bus et retard) ?", en: "0.2: is that P(bus and late)?"}
+    faux: {fr: 'P(B\cap R)=0{,}2', en: 'P(B\cap R)=0.2'}
+    explication: {fr: '0{,}2=P(R\,|\,B)\ :\ \text{probabilité sur la branche}', en: '0.2=P(R\,|\,B):\ \text{probability on the branch}'}
+    cartouche: {fr: "Une branche du second niveau porte P(R | B). Le chemin entier donne P(B et R).", en: "A second-level branch carries P(R | B). The whole path gives P(B and R)."}
+    correction: {fr: 'P(B\cap R)=0{,}7\times 0{,}2=0{,}14', en: 'P(B\cap R)=0.7\times 0.2=0.14'}
+    voix:
+      fr: ["Erreur fréquente, lire le nombre d'une branche du second niveau comme la probabilité du chemin. Le zéro virgule deux sur la branche du retard n'est pas la probabilité de prendre le bus et d'être en retard.",
+           "C'est la probabilité du retard sachant que Lina a pris le bus. Pour le chemin entier, on multiplie par la probabilité du bus. Zéro virgule sept fois zéro virgule deux, soit zéro virgule quatorze."]
+      en: ["A common mistake is reading the number on a second-level branch as the probability of the path. The zero point two on the late branch is not the probability of taking the bus and being late.",
+           "It is the probability of being late given that Lina took the bus. For the whole path, we multiply by the probability of the bus. Zero point seven times zero point two, that is zero point one four."]
+
+  - type: exercice
+    sous_titre: {fr: "exercice 1.1 · application", en: "exercise 1.1 · direct application"}
+    pause: 8
+    enonce:
+      fr: "Sac : 5 rouges, 3 vertes, deux tirages sans remise.\nArbre : (a) P(deux vertes) ? (b) P(une de chaque) ?"
+      en: "Bag: 5 red, 3 green, two draws without replacement.\nTree: (a) P(two green)? (b) P(one of each)?"
+    taille: 56
+    lignes:
+      - {tex: '(a)\ \dfrac{3}{8}\times\dfrac{2}{7}=\dfrac{6}{56}=\dfrac{3}{28}', a: [1, 0.4]}
+    resultat: {tex: '(b)\ \dfrac{5}{8}\times\dfrac{3}{7}+\dfrac{3}{8}\times\dfrac{5}{7}=\dfrac{30}{56}=\dfrac{15}{28}'}
+    voix:
+      fr: ["À toi ! Un sac contient cinq billes rouges et trois vertes, et on tire deux billes sans remise. À l'aide d'un arbre, calcule la probabilité de tirer deux vertes, puis celle de tirer une bille de chaque couleur. Mets la vidéo sur pause.",
+           "Pour deux vertes, un seul chemin. Verte au premier tirage, trois huitièmes, puis verte sachant verte, deux septièmes, car il reste deux vertes sur sept billes. Six cinquante-sixièmes, soit trois vingt-huitièmes.",
+           "Pour une bille de chaque couleur, deux chemins. Rouge puis verte, cinq huitièmes fois trois septièmes. Verte puis rouge, trois huitièmes fois cinq septièmes. On additionne, trente cinquante-sixièmes, soit quinze vingt-huitièmes, environ zéro virgule cinq cent trente-six."]
+      en: ["Your turn! A bag holds five red marbles and three green ones, and two marbles are drawn without replacement. Using a tree, find the probability of drawing two green marbles, then that of drawing one marble of each colour. Pause the video.",
+           "For two green, a single path. Green on the first draw, three eighths, then green given green, two sevenths, because two green remain out of seven marbles. Six fifty-sixths, that is three twenty-eighths.",
+           "For one marble of each colour, two paths. Red then green, five eighths times three sevenths. Green then red, three eighths times five sevenths. We add, thirty fifty-sixths, that is fifteen twenty-eighths, about zero point five three six."]
+
+  # ------------------------------------------------------------------ chapitre 2 · probabilités totales
+  - type: scene
+    titre: {fr: "CHAPITRE 2", en: "CHAPTER 2"}
+    sous_titre: {fr: "les probabilités totales", en: "total probability"}
+    decor: bureau-assurance
+    decor_trace: true
+    ambiance: bureau
+    profondeur: 24
+    objets: [{nom: moto-taxi, x: 1000, y: 640, hauteur: 250, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: marvette-presente, x: 330, hauteur: 560}]
+    bulles: [{texte: {fr: "Trois usages, trois risques : quel risque global ?", en: "Three uses, three risks: what overall risk?"}, x: 1330, y: 250, largeur: 500, a: [1, 0.2]}]
+    voix:
+      fr: ["Chapitre deux. À la fin de ce chapitre, tu sauras calculer une probabilité avec la formule des probabilités totales. Chez Actu-Basics Assurance, les véhicules assurés servent aux déplacements personnels, aux livraisons ou au transport de passagers.",
+           "Chaque usage a son propre risque de sinistre. Marvette veut le risque global d'un client pris au hasard. Il faut d'abord découper la population en groupes qui ne se chevauchent pas."]
+      en: ["Chapter two. By the end of this chapter, you will be able to compute a probability with the law of total probability. At Actu-Basics Insurance, insured vehicles are used for personal travel, deliveries or carrying passengers.",
+           "Each use has its own claim risk. Marvette wants the overall risk of a client picked at random. First, we must split the population into groups that do not overlap."]
+
+  - type: definition
+    style: tableau
+    perso_parle: false
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "partition de l'univers", en: "partition of the sample space"}
+    hypotheses:
+      fr: "Des événements B1, B2, …, Bn de probabilités non nulles forment une partition de l'univers\ns'ils sont incompatibles deux à deux et si leur réunion est l'univers tout entier."
+      en: "Events B1, B2, …, Bn with nonzero probabilities form a partition of the sample space\nif they are pairwise disjoint and their union is the whole sample space."
+    formule: 'B_i\cap B_j=\emptyset\ (i\neq j)\qquad B_1\cup B_2\cup\cdots\cup B_n=\Omega'
+    lecture: {fr: "Chaque issue est dans un groupe, et un seul", en: "Each outcome is in one group, and only one"}
+    voix:
+      fr: ["Définition. Des événements B un, B deux, jusqu'à B n, de probabilités non nulles, forment une partition de l'univers s'ils sont incompatibles deux à deux et si leur réunion est l'univers tout entier.",
+           "En clair, chaque issue tombe dans un groupe, et dans un seul. Les trois usages des véhicules forment une partition. Un événement B et son contraire aussi, c'est la partition la plus simple."]
+      en: ["Definition. Events B one, B two, up to B n, with nonzero probabilities, form a partition of the sample space if they are pairwise disjoint and their union is the whole sample space.",
+           "Put simply, each outcome falls into one group, and only one. The three uses of the vehicles form a partition. An event B and its complement do too, this is the simplest partition."]
+
+  - type: definition
+    style: tableau
+    perso_parle: false
+    titre: {fr: "THÉORÈME", en: "THEOREM"}
+    sous_titre: {fr: "formule des probabilités totales", en: "law of total probability"}
+    hypotheses:
+      fr: "Si B1, …, Bn forment une partition de l'univers, alors pour tout événement A :"
+      en: "If B1, …, Bn form a partition of the sample space, then for every event A:"
+    formule: 'P(A)=P(B_1)\,P(A\,|\,B_1)+\cdots+P(B_n)\,P(A\,|\,B_n)'
+    lecture: {fr: "Chaque risque compte selon le poids de son groupe", en: "Each risk counts according to the weight of its group"}
+    voix:
+      fr: ["Théorème, la formule des probabilités totales. Si B un jusqu'à B n forment une partition de l'univers, alors pour tout événement A, la probabilité de A est la somme des produits, probabilité du groupe fois probabilité de A sachant ce groupe.",
+           "En clair, c'est une moyenne des risques de chaque groupe, pondérée par la taille des groupes. Sur l'arbre, c'est la somme des chemins qui mènent à A."]
+      en: ["Theorem, the law of total probability. If B one up to B n form a partition of the sample space, then for every event A, the probability of A is the sum of the products, probability of the group times probability of A given that group.",
+           "Put simply, it is an average of the risks of each group, weighted by the size of the groups. On the tree, it is the sum of the paths that lead to A."]
+
+  - type: calcul
+    titre: {fr: "DÉMONSTRATION", en: "PROOF"}
+    sous_titre: {fr: "probabilités totales", en: "total probability"}
+    taille: 54
+    lignes:
+      - {tex: 'A=(A\cap B_1)\cup(A\cap B_2)\cup\cdots\cup(A\cap B_n)', a: [0, 0.6]}
+      - {largeur: 1000, tex: 'P(A)=P(A\cap B_1)+\cdots+P(A\cap B_n)', a: [1, 0.3]}
+    resultat: {tex: 'P(A)=\sum_{i=1}^{n}P(B_i)\,P(A\,|\,B_i)', a: [2, 0.2]}
+    voix:
+      fr: ["Démonstration. Comme les groupes couvrent tout l'univers, A se découpe en morceaux, A inter B un, A inter B deux, et ainsi de suite jusqu'à A inter B n.",
+           "Ces morceaux sont incompatibles deux à deux, car les groupes le sont. La probabilité de A est donc la somme des probabilités des morceaux.",
+           "Enfin, par la formule des probabilités composées, chaque morceau vaut la probabilité du groupe fois la probabilité de A sachant ce groupe. On obtient la formule, écrite ici avec le symbole somme."]
+      en: ["Proof. Since the groups cover the whole sample space, A splits into pieces, A intersection B one, A intersection B two, and so on up to A intersection B n.",
+           "These pieces are pairwise disjoint, because the groups are. So the probability of A is the sum of the probabilities of the pieces.",
+           "Finally, by the multiplication rule, each piece equals the probability of the group times the probability of A given that group. We get the formula, written here with the summation symbol."]
+
+  - type: vecto
+    titre: {fr: "EXEMPLE 2.1", en: "EXAMPLE 2.1"}
+    sous_titre: {fr: "le risque global", en: "the overall risk"}
+    animation: arbre_proba
+    donnees:
+      groupes: [{nom: {fr: "Personnel", en: "Personal"}, p: 0.40, symbole: "P"}, {nom: {fr: "Livraison", en: "Delivery"}, p: 0.35, symbole: "L"}, {nom: {fr: "Passagers", en: "Passengers"}, p: 0.25, symbole: "T"}]
+      evenement: "S"
+      sachant: [0.05, 0.08, 0.12]
+    etapes: [[0, 0.3], [1, 0.3], [2, 0.3], [3, 0.3]]
+    perso: marvette-montre
+    bulle: {fr: "7,8 %, et non 25 % !", en: "7.8%, not 25%!"}
+    a_bulle: [3, 0.9]
+    voix:
+      fr: ["Exemple résolu. Quarante pour cent des véhicules servent aux déplacements personnels, trente-cinq pour cent aux livraisons et vingt-cinq pour cent au transport de passagers. Les trois branches font bien un.",
+           "Le risque de sinistre, noté S, vaut zéro virgule zéro cinq pour un usage personnel, zéro virgule zéro huit pour les livraisons et zéro virgule douze pour les passagers.",
+           "On multiplie le long de chaque chemin vers S. Zéro virgule quatre fois zéro virgule zéro cinq, zéro virgule zéro deux. Zéro virgule trente-cinq fois zéro virgule zéro huit, zéro virgule zéro vingt-huit. Zéro virgule vingt-cinq fois zéro virgule douze, zéro virgule zéro trois.",
+           "Par la formule des probabilités totales, on additionne les trois chemins. La probabilité d'un sinistre vaut zéro virgule zéro soixante-dix-huit, soit sept virgule huit pour cent."]
+      en: ["Worked example. Forty percent of vehicles are used for personal travel, thirty-five percent for deliveries and twenty-five percent for carrying passengers. The three branches do add up to one.",
+           "The claim risk, written S, is zero point zero five for personal use, zero point zero eight for deliveries and zero point one two for passengers.",
+           "We multiply along each path to S. Zero point four times zero point zero five, zero point zero two. Zero point three five times zero point zero eight, zero point zero two eight. Zero point two five times zero point one two, zero point zero three.",
+           "By the law of total probability, we add the three paths. The probability of a claim is zero point zero seven eight, that is seven point eight percent."]
+
+  - type: erreur
+    titre: {fr: "ERREUR FRÉQUENTE", en: "COMMON MISTAKE"}
+    bulle: {fr: "5 % + 8 % + 12 % = 25 % ?", en: "5% + 8% + 12% = 25%?"}
+    faux: {fr: 'P(S)=0{,}05+0{,}08+0{,}12=0{,}25', en: 'P(S)=0.05+0.08+0.12=0.25'}
+    explication: {fr: '\text{chaque taux ne concerne qu’une partie des clients}', en: '\text{each rate only concerns part of the clients}'}
+    cartouche: {fr: "Il faut pondérer chaque taux par le poids de son groupe.", en: "Each rate must be weighted by the size of its group."}
+    correction: {fr: 'P(S)=0{,}4\times 0{,}05+0{,}35\times 0{,}08+0{,}25\times 0{,}12=0{,}078', en: 'P(S)=0.4\times 0.05+0.35\times 0.08+0.25\times 0.12=0.078'}
+    voix:
+      fr: ["Erreur fréquente, additionner directement les taux. Cinq pour cent plus huit pour cent plus douze pour cent donnerait vingt-cinq pour cent, un risque global plus grand que chacun des risques, ce qui est absurde.",
+           "Chaque taux ne concerne qu'une partie des clients. Il faut le multiplier par le poids de son groupe, puis additionner. Le risque global vaut sept virgule huit pour cent, toujours compris entre le plus petit et le plus grand des taux."]
+      en: ["A common mistake is adding the rates directly. Five percent plus eight percent plus twelve percent would give twenty-five percent, an overall risk larger than each of the risks, which is absurd.",
+           "Each rate only concerns part of the clients. It must be multiplied by the weight of its group, then added. The overall risk is seven point eight percent, always between the smallest and the largest rate."]
+
+  - type: exercice
+    sous_titre: {fr: "exercice 2.1 · application", en: "exercise 2.1 · direct application"}
+    pause: 6
+    enonce:
+      fr: "Deux groupes représentent 40 % et 60 % des assurés. Leurs taux de sinistre\nsont 5 % et 2 %. Calcule la probabilité globale d'un sinistre."
+      en: "Two groups make up 40% and 60% of policyholders. Their claim rates\nare 5% and 2%. Compute the overall probability of a claim."
+    taille: 58
+    lignes:
+      - {tex: {fr: 'P(S)=0{,}4\times 0{,}05+0{,}6\times 0{,}02', en: 'P(S)=0.4\times 0.05+0.6\times 0.02'}, a: [1, 0.4]}
+    resultat: {tex: {fr: 'P(S)=0{,}02+0{,}012=0{,}032', en: 'P(S)=0.02+0.012=0.032'}}
+    voix:
+      fr: ["À toi ! Deux groupes représentent quarante pour cent et soixante pour cent des assurés, avec des taux de sinistre de cinq pour cent et de deux pour cent. Calcule la probabilité globale d'un sinistre. Mets la vidéo sur pause.",
+           "Les deux groupes forment une partition. Par la formule des probabilités totales, zéro virgule quatre fois zéro virgule zéro cinq, plus zéro virgule six fois zéro virgule zéro deux.",
+           "Zéro virgule zéro deux plus zéro virgule zéro douze, soit zéro virgule zéro trente-deux, trois virgule deux pour cent."]
+      en: ["Your turn! Two groups make up forty percent and sixty percent of policyholders, with claim rates of five percent and two percent. Compute the overall probability of a claim. Pause the video.",
+           "The two groups form a partition. By the law of total probability, zero point four times zero point zero five, plus zero point six times zero point zero two.",
+           "Zero point zero two plus zero point zero one two, that is zero point zero three two, three point two percent."]
+
+  - type: exercice
+    sous_titre: {fr: "exercice 2.2 · type examen", en: "exercise 2.2 · exam style"}
+    pause: 8
+    enonce:
+      fr: "Au marché, Aïcha achète ses mangues chez trois fournisseurs : A (50 %), B (30 %), C (20 %).\nMangue abîmée : 0,1 chez A, 0,2 chez B, 0,3 chez C. (a) P(abîmée) ? (b) P(en bon état) ?"
+      en: "At the market, Aïcha buys her mangoes from three suppliers: A (50%), B (30%), C (20%).\nDamaged mango: 0.1 from A, 0.2 from B, 0.3 from C. (a) P(damaged)? (b) P(in good condition)?"
+    taille: 56
+    lignes:
+      - {tex: {fr: '(a)\ 0{,}5\times 0{,}1+0{,}3\times 0{,}2+0{,}2\times 0{,}3=0{,}05+0{,}06+0{,}06=0{,}17', en: '(a)\ 0.5\times 0.1+0.3\times 0.2+0.2\times 0.3=0.05+0.06+0.06=0.17'}, a: [1, 0.5]}
+    resultat: {tex: {fr: '(b)\ 1-0{,}17=0{,}83', en: '(b)\ 1-0.17=0.83'}}
+    voix:
+      fr: ["Exercice de type examen. Au marché, Aïcha achète ses mangues chez trois fournisseurs, A pour la moitié, B pour trente pour cent et C pour vingt pour cent. Une mangue est abîmée avec une probabilité de zéro virgule un chez A, zéro virgule deux chez B et zéro virgule trois chez C. Calcule la probabilité qu'une mangue soit abîmée, puis qu'elle soit en bon état. Mets la vidéo sur pause.",
+           "Pour la question a, les trois fournisseurs forment une partition. Zéro virgule cinq fois zéro virgule un, plus zéro virgule trois fois zéro virgule deux, plus zéro virgule deux fois zéro virgule trois. Zéro virgule zéro cinq plus zéro virgule zéro six plus zéro virgule zéro six, soit zéro virgule dix-sept.",
+           "Pour la question b, par la règle du contraire, un moins zéro virgule dix-sept, soit zéro virgule quatre-vingt-trois."]
+      en: ["Exam-style exercise. At the market, Aïcha buys her mangoes from three suppliers, A for half of them, B for thirty percent and C for twenty percent. A mango is damaged with probability zero point one from A, zero point two from B and zero point three from C. Find the probability that a mango is damaged, then that it is in good condition. Pause the video.",
+           "For question a, the three suppliers form a partition. Zero point five times zero point one, plus zero point three times zero point two, plus zero point two times zero point three. Zero point zero five plus zero point zero six plus zero point zero six, that is zero point one seven.",
+           "For question b, by the complement rule, one minus zero point one seven, that is zero point eight three."]
+
+  # ------------------------------------------------------------------ chapitre 3 · formule de Bayes
+  - type: scene
+    titre: {fr: "CHAPITRE 3", en: "CHAPTER 3"}
+    sous_titre: {fr: "la formule de Bayes", en: "Bayes' theorem"}
+    decor: bureau-executif
+    decor_trace: true
+    ambiance: bureau
+    profondeur: 24
+    objets: [{nom: dossiers-sinistres, x: 1000, y: 640, hauteur: 250, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: john-reflechi, x: 330, hauteur: 560}]
+    bulles: [{texte: {fr: "Un sinistre est déclaré : de quel groupe vient-il ?", en: "A claim is filed: which group does it come from?"}, x: 1330, y: 250, largeur: 520, a: [1, 0.2]}]
+    voix:
+      fr: ["Chapitre trois. À la fin de ce chapitre, tu sauras remonter de l'effet à la cause avec la formule de Bayes. Un sinistre vient d'être déclaré, et John se demande quelle est la probabilité que le véhicule transporte des passagers.",
+           "On connaît le risque de chaque groupe, la probabilité du sinistre sachant le groupe. Mais John veut l'inverse, la probabilité du groupe sachant le sinistre. C'est le travail de la formule de Bayes."]
+      en: ["Chapter three. By the end of this chapter, you will be able to go back from the effect to the cause with Bayes' theorem. A claim has just been filed, and John wonders what the probability is that the vehicle carries passengers.",
+           "We know the risk of each group, the probability of a claim given the group. But John wants the reverse, the probability of the group given the claim. This is the job of Bayes' theorem."]
+
+  - type: definition
+    style: tableau
+    perso_parle: false
+    titre: {fr: "THÉORÈME", en: "THEOREM"}
+    sous_titre: {fr: "formule de Bayes", en: "Bayes' theorem"}
+    hypotheses:
+      fr: "Si B1, …, Bn forment une partition de l'univers et si P(A) n'est pas nulle,\nalors pour chaque groupe Bk (le dénominateur se calcule par les probabilités totales) :"
+      en: "If B1, …, Bn form a partition of the sample space and P(A) is not zero,\nthen for each group Bk (the denominator comes from total probability):"
+    formule: 'P(B_k\,|\,A)=\dfrac{P(B_k)\,P(A\,|\,B_k)}{P(A)}'
+    lecture: {fr: "Le chemin qui passe par Bk, divisé par tous les chemins vers A", en: "The path through Bk, divided by all the paths to A"}
+    voix:
+      fr: ["Théorème, la formule de Bayes. Si B un jusqu'à B n forment une partition et si la probabilité de A n'est pas nulle, alors la probabilité du groupe B k sachant A vaut la probabilité de B k fois la probabilité de A sachant B k, divisée par la probabilité de A.",
+           "Sur l'arbre, c'est simple. Au numérateur, le chemin qui passe par le groupe B k et arrive à A. Au dénominateur, la somme de tous les chemins qui arrivent à A, donnée par les probabilités totales."]
+      en: ["Theorem, Bayes' theorem. If B one up to B n form a partition and the probability of A is not zero, then the probability of group B k given A equals the probability of B k times the probability of A given B k, divided by the probability of A.",
+           "On the tree, it is simple. In the numerator, the path that goes through group B k and reaches A. In the denominator, the sum of all the paths that reach A, given by total probability."]
+
+  - type: calcul
+    titre: {fr: "DÉMONSTRATION", en: "PROOF"}
+    sous_titre: {fr: "formule de Bayes", en: "Bayes' theorem"}
+    taille: 54
+    lignes:
+      - {tex: 'P(B_k\,|\,A)=\dfrac{P(B_k\cap A)}{P(A)}', a: [0, 0.6]}
+      - {largeur: 1000, tex: 'P(B_k\cap A)=P(B_k)\,P(A\,|\,B_k)', a: [1, 0.3]}
+    resultat: {tex: 'P(B_k\,|\,A)=\dfrac{P(B_k)\,P(A\,|\,B_k)}{\sum_{i}P(B_i)\,P(A\,|\,B_i)}', a: [2, 0.2]}
+    voix:
+      fr: ["Démonstration, en trois étapes déjà connues. D'abord, la définition de la probabilité conditionnelle. La probabilité de B k sachant A vaut la probabilité de B k inter A divisée par la probabilité de A.",
+           "Ensuite, la formule des probabilités composées remplace le numérateur par la probabilité de B k fois la probabilité de A sachant B k.",
+           "Enfin, la formule des probabilités totales remplace le dénominateur par la somme de tous les chemins. La formule de Bayes n'est donc qu'une combinaison de ce que tu sais déjà."]
+      en: ["Proof, in three steps you already know. First, the definition of conditional probability. The probability of B k given A equals the probability of B k intersection A divided by the probability of A.",
+           "Next, the multiplication rule replaces the numerator by the probability of B k times the probability of A given B k.",
+           "Finally, the law of total probability replaces the denominator by the sum of all the paths. So Bayes' theorem is only a combination of what you already know."]
+
+  - type: vecto
+    titre: {fr: "EXEMPLE 3.1", en: "EXAMPLE 3.1"}
+    sous_titre: {fr: "remonter au groupe", en: "back to the group"}
+    animation: arbre_proba
+    donnees:
+      groupes: [{nom: {fr: "Personnel", en: "Personal"}, p: 0.40, symbole: "P"}, {nom: {fr: "Livraison", en: "Delivery"}, p: 0.35, symbole: "L"}, {nom: {fr: "Passagers", en: "Passengers"}, p: 0.25, symbole: "T"}]
+      evenement: "S"
+      sachant: [0.05, 0.08, 0.12]
+      cible: 2
+    etapes: [[0, 0.0], [0, 0.6], [1, 0.0], [1, 0.6], [2, 0.0]]
+    perso: john-explique
+    bulle: {fr: "De 25 % à 38 % !", en: "From 25% to 38%!"}
+    a_bulle: [2, 0.8]
+    voix:
+      fr: ["Exemple résolu. On reprend l'arbre des trois usages. Le risque global de sinistre, déjà calculé, vaut zéro virgule zéro soixante-dix-huit.",
+           "Le chemin qui passe par le transport de passagers et arrive au sinistre vaut zéro virgule zéro trois. Par la formule de Bayes, on le divise par la somme de tous les chemins vers le sinistre.",
+           "Zéro virgule zéro trois divisé par zéro virgule zéro soixante-dix-huit, soit cinq treizièmes, environ zéro virgule trois cent quatre-vingt-cinq. Avant le sinistre, un véhicule sur quatre transportait des passagers. Sachant le sinistre, c'est presque quatre sur dix."]
+      en: ["Worked example. We take the tree of the three uses again. The overall claim risk, already computed, is zero point zero seven eight.",
+           "The path that goes through carrying passengers and reaches the claim is zero point zero three. By Bayes' theorem, we divide it by the sum of all the paths to the claim.",
+           "Zero point zero three divided by zero point zero seven eight, that is five thirteenths, about zero point three eight five. Before the claim, one vehicle in four carried passengers. Given the claim, it is almost four in ten."]
+
+  - type: erreur
+    titre: {fr: "ERREUR FRÉQUENTE", en: "COMMON MISTAKE"}
+    bulle: {fr: "P(T | S) = P(S | T) ?", en: "P(T | S) = P(S | T)?"}
+    faux: {fr: 'P(T\,|\,S)=P(S\,|\,T)=0{,}12', en: 'P(T\,|\,S)=P(S\,|\,T)=0.12'}
+    explication: {fr: 'P(S\,|\,T)=0{,}12\quad\text{mais}\quad P(T\,|\,S)\approx 0{,}385', en: 'P(S\,|\,T)=0.12\quad\text{but}\quad P(T\,|\,S)\approx 0.385'}
+    cartouche: {fr: "Le risque dans un groupe n'est pas la part de ce groupe parmi les sinistres.", en: "The risk within a group is not the share of that group among the claims."}
+    correction: {fr: 'P(T\,|\,S)=\dfrac{0{,}25\times 0{,}12}{0{,}078}=\dfrac{5}{13}', en: 'P(T\,|\,S)=\dfrac{0.25\times 0.12}{0.078}=\dfrac{5}{13}'}
+    voix:
+      fr: ["Erreur fréquente, inverser la condition, comme dans la vidéo quatre. Zéro virgule douze, c'est le risque de sinistre parmi les véhicules de passagers.",
+           "La probabilité qu'un véhicule sinistré transporte des passagers est une autre question, avec un autre univers, les sinistres. Elle vaut cinq treizièmes, environ zéro virgule trois cent quatre-vingt-cinq. Pour passer de l'une à l'autre, il faut la formule de Bayes."]
+      en: ["A common mistake is swapping the condition, as in video four. Zero point one two is the claim risk among passenger vehicles.",
+           "The probability that a vehicle with a claim carries passengers is a different question, with a different sample space, the claims. It is five thirteenths, about zero point three eight five. To go from one to the other, you need Bayes' theorem."]
+
+  - type: calcul
+    titre: {fr: "EXEMPLE 3.2", en: "EXAMPLE 3.2"}
+    sous_titre: {fr: "un dossier signalé", en: "a flagged file"}
+    cartouche: {fr: "Risque élevé H : 20 %, normal N : 80 %. Signalé F : 70 % des H, 10 % des N.", en: "High risk H: 20%, normal N: 80%. Flagged F: 70% of H, 10% of N."}
+    taille: 54
+    lignes:
+      - {tex: {fr: 'P(F)=0{,}2\times 0{,}7+0{,}8\times 0{,}1=0{,}14+0{,}08=0{,}22', en: 'P(F)=0.2\times 0.7+0.8\times 0.1=0.14+0.08=0.22'}, a: [0, 0.7]}
+      - {largeur: 900, tex: {fr: 'P(H\,|\,F)=\dfrac{0{,}2\times 0{,}7}{0{,}22}=\dfrac{0{,}14}{0{,}22}', en: 'P(H\,|\,F)=\dfrac{0.2\times 0.7}{0.22}=\dfrac{0.14}{0.22}'}, a: [1, 0.3]}
+    resultat: {tex: {fr: 'P(H\,|\,F)=\dfrac{7}{11}\approx 0{,}636', en: 'P(H\,|\,F)=\dfrac{7}{11}\approx 0.636'}, a: [2, 0.2]}
+    voix:
+      fr: ["Exemple résolu. Chez Actu-Basics Assurance, vingt pour cent des dossiers sont classés à risque élevé, et quatre-vingts pour cent à risque normal. Un logiciel signale soixante-dix pour cent des dossiers à risque élevé, mais aussi dix pour cent des dossiers normaux. Par les probabilités totales, la probabilité qu'un dossier soit signalé vaut zéro virgule quatorze plus zéro virgule zéro huit, soit zéro virgule vingt-deux.",
+           "Un dossier est signalé. Par la formule de Bayes, la probabilité qu'il soit à risque élevé vaut zéro virgule quatorze divisé par zéro virgule vingt-deux.",
+           "On obtient sept onzièmes, environ zéro virgule six cent trente-six. Le signalement fait passer la probabilité d'un risque élevé de vingt pour cent à près de soixante-quatre pour cent."]
+      en: ["Worked example. At Actu-Basics Insurance, twenty percent of files are classed as high risk, and eighty percent as normal risk. Software flags seventy percent of high-risk files, but also ten percent of normal files. By total probability, the probability that a file is flagged is zero point one four plus zero point zero eight, that is zero point two two.",
+           "A file is flagged. By Bayes' theorem, the probability that it is high risk is zero point one four divided by zero point two two.",
+           "We get seven elevenths, about zero point six three six. The flag raises the probability of high risk from twenty percent to almost sixty-four percent."]
+
+  - type: exercice
+    sous_titre: {fr: "exercice 3.1 · application", en: "exercise 3.1 · direct application"}
+    pause: 8
+    enonce:
+      fr: "Le groupe A représente 20 % des assurés, avec un taux de sinistre de 10 %. Le groupe B\nreprésente 80 %, avec un taux de 2 %. Un sinistre a lieu : P(A | sinistre) ?"
+      en: "Group A makes up 20% of policyholders, with a claim rate of 10%. Group B\nmakes up 80%, with a rate of 2%. A claim occurs: P(A | claim)?"
+    taille: 56
+    lignes:
+      - {tex: {fr: 'P(S)=0{,}2\times 0{,}1+0{,}8\times 0{,}02=0{,}02+0{,}016=0{,}036', en: 'P(S)=0.2\times 0.1+0.8\times 0.02=0.02+0.016=0.036'}, a: [1, 0.5]}
+    resultat: {tex: {fr: 'P(A\,|\,S)=\dfrac{0{,}02}{0{,}036}=\dfrac{5}{9}\approx 0{,}556', en: 'P(A\,|\,S)=\dfrac{0.02}{0.036}=\dfrac{5}{9}\approx 0.556'}}
+    voix:
+      fr: ["À toi ! Le groupe A représente vingt pour cent des assurés, avec un taux de sinistre de dix pour cent. Le groupe B représente quatre-vingts pour cent, avec un taux de deux pour cent. Un sinistre a lieu. Quelle est la probabilité que l'assuré soit dans le groupe A ? Mets la vidéo sur pause.",
+           "D'abord le dénominateur, par les probabilités totales. Zéro virgule deux fois zéro virgule un, plus zéro virgule huit fois zéro virgule zéro deux, soit zéro virgule zéro deux plus zéro virgule zéro seize, zéro virgule zéro trente-six.",
+           "Puis la formule de Bayes. Zéro virgule zéro deux divisé par zéro virgule zéro trente-six, soit cinq neuvièmes, environ zéro virgule cinq cent cinquante-six."]
+      en: ["Your turn! Group A makes up twenty percent of policyholders, with a claim rate of ten percent. Group B makes up eighty percent, with a rate of two percent. A claim occurs. What is the probability that the policyholder is in group A? Pause the video.",
+           "First the denominator, by total probability. Zero point two times zero point one, plus zero point eight times zero point zero two, that is zero point zero two plus zero point zero one six, zero point zero three six.",
+           "Then Bayes' theorem. Zero point zero two divided by zero point zero three six, that is five ninths, about zero point five five six."]
+
+  - type: qcm
+    sous_titre: {fr: "exercice 3.2 · type examen P", en: "exercise 3.2 · Exam P style"}
+    pause: 8
+    enonce:
+      fr: "Trois groupes A, B, C : 20 %, 50 %, 30 % des assurés ; taux de sinistre 8 %, 3 %, 1 %.\nUn sinistre a lieu. Probabilité que l'assuré soit dans le groupe A ?"
+      en: "Three groups A, B, C: 20%, 50%, 30% of policyholders; claim rates 8%, 3%, 1%.\nA claim occurs. Probability that the policyholder is in group A?"
+    choix:
+      - {fr: "0,034", en: "0.034"}
+      - {fr: "0,08", en: "0.08"}
+      - {fr: "0,20", en: "0.20"}
+      - {fr: "8/17, environ 0,471", en: "8/17, about 0.471"}
+    bonne: 3
+    barrer: [{choix: 0, a: [1, 0.2]}, {choix: 1, a: [1, 0.55]}, {choix: 2, a: [1, 0.85]}]
+    a_bonne: [2, 0.3]
+    voix:
+      fr: ["Exercice de type examen P. Trois groupes A, B et C représentent vingt, cinquante et trente pour cent des assurés. Leurs taux de sinistre sont de huit, trois et un pour cent. Un sinistre a lieu. Quelle est la probabilité que l'assuré soit dans le groupe A ? Mets la vidéo sur pause.",
+           "Zéro virgule zéro trente-quatre est la probabilité globale du sinistre, pas la réponse. Zéro virgule zéro huit est le risque dans le groupe A, c'est la condition inversée. Et zéro virgule vingt est la part du groupe A avant de savoir qu'il y a eu un sinistre.",
+           "La bonne réponse est D. Par les probabilités totales, zéro virgule zéro seize plus zéro virgule zéro quinze plus zéro virgule zéro zéro trois, soit zéro virgule zéro trente-quatre. Par la formule de Bayes, zéro virgule zéro seize divisé par zéro virgule zéro trente-quatre, soit huit dix-septièmes, environ zéro virgule quatre cent soixante et onze."]
+      en: ["Exam P style exercise. Three groups A, B and C make up twenty, fifty and thirty percent of policyholders. Their claim rates are eight, three and one percent. A claim occurs. What is the probability that the policyholder is in group A? Pause the video.",
+           "Zero point zero three four is the overall probability of a claim, not the answer. Zero point zero eight is the risk within group A, that is the swapped condition. And zero point two zero is the share of group A before we know there was a claim.",
+           "The right answer is D. By total probability, zero point zero one six plus zero point zero one five plus zero point zero zero three, that is zero point zero three four. By Bayes' theorem, zero point zero one six divided by zero point zero three four, that is eight seventeenths, about zero point four seven one."]
+
+  # ------------------------------------------------------------------ synthèse (question d'ouverture)
+  - type: exercice
+    sous_titre: {fr: "synthèse · type examen", en: "review · exam style"}
+    pause: 8
+    enonce:
+      fr: "Maladie : P(M) = 0,01. Test : P(positif | M) = 0,95 ; P(positif | non M) = 0,05.\n(a) P(positif) ? (b) P(M | positif) ? (c) Pourquoi si peu ?"
+      en: "Disease: P(M) = 0.01. Test: P(positive | M) = 0.95; P(positive | not M) = 0.05.\n(a) P(positive)? (b) P(M | positive)? (c) Why so low?"
+    taille: 54
+    lignes:
+      - {tex: {fr: '(a)\ 0{,}01\times 0{,}95+0{,}99\times 0{,}05=0{,}0095+0{,}0495=0{,}059', en: '(a)\ 0.01\times 0.95+0.99\times 0.05=0.0095+0.0495=0.059'}, a: [1, 0.5]}
+    resultat: {tex: {fr: '(b)\ P(M\,|\,+)=\dfrac{0{,}0095}{0{,}059}\approx 0{,}161', en: '(b)\ P(M\,|\,+)=\dfrac{0.0095}{0.059}\approx 0.161'}}
+    voix:
+      fr: ["Exercice de synthèse, c'est la question du début. Une maladie touche un pour cent de la population. Le test est positif pour quatre-vingt-quinze pour cent des malades et pour cinq pour cent des personnes saines. Calcule la probabilité d'un test positif, puis la probabilité d'être malade sachant que le test est positif, et explique pourquoi elle est si faible. Mets la vidéo sur pause.",
+           "Pour la question a, les malades et les personnes saines forment une partition. Zéro virgule zéro un fois zéro virgule quatre-vingt-quinze, plus zéro virgule quatre-vingt-dix-neuf fois zéro virgule zéro cinq. Zéro virgule zéro zéro quatre-vingt-quinze plus zéro virgule zéro quatre cent quatre-vingt-quinze, soit zéro virgule zéro cinquante-neuf.",
+           "Pour la question b, par la formule de Bayes, zéro virgule zéro zéro quatre-vingt-quinze divisé par zéro virgule zéro cinquante-neuf, environ zéro virgule seize. Pour la question c, sur dix mille personnes, il y a quatre-vingt-quinze malades positifs, mais quatre cent quatre-vingt-quinze personnes saines positives. Les faux positifs sont bien plus nombreux, car les personnes saines sont quatre-vingt-dix-neuf fois plus nombreuses."]
+      en: ["Review exercise, this is the question from the start. A disease affects one percent of the population. The test is positive for ninety-five percent of ill people and for five percent of healthy people. Find the probability of a positive test, then the probability of being ill given a positive test, and explain why it is so low. Pause the video.",
+           "For question a, ill people and healthy people form a partition. Zero point zero one times zero point nine five, plus zero point nine nine times zero point zero five. Zero point zero zero nine five plus zero point zero four nine five, that is zero point zero five nine.",
+           "For question b, by Bayes' theorem, zero point zero zero nine five divided by zero point zero five nine, about zero point one six. For question c, out of ten thousand people, there are ninety-five ill people who test positive, but four hundred and ninety-five healthy people who test positive. False positives are far more numerous, because healthy people are ninety-nine times more numerous."]
+
+  # ------------------------------------------------------------------ clôture
+  - type: scene
+    titre: {fr: "RÉSUMÉ", en: "SUMMARY"}
+    x_liste: 640
+    liste:
+      - {texte: {fr: "Arbre : somme 1 à chaque nœud, produit le long d'un chemin", en: "Tree: sum 1 at each node, product along a path"}, a: [0, 0.3]}
+      - {texte: {fr: "Probabilités totales : somme des chemins qui mènent à A", en: "Total probability: sum of the paths that lead to A"}, a: [1, 0.2]}
+      - {texte: {fr: "Bayes : un chemin divisé par tous les chemins vers A", en: "Bayes: one path divided by all the paths to A"}, a: [2, 0.1]}
+      - {texte: {fr: "P(B | A) n'est pas P(A | B) !", en: "P(B | A) is not P(A | B)!"}, a: [2, 0.8]}
+    persos: [{nom: marvette-joie, x: 330, hauteur: 540}]
+    voix:
+      fr: ["Résumons. Dans un arbre pondéré, les branches issues d'un même nœud ont une somme égale à un, et la probabilité d'un chemin est le produit de ses branches.",
+           "Quand des groupes forment une partition, la formule des probabilités totales donne la probabilité de A comme la somme des chemins qui mènent à A.",
+           "Et la formule de Bayes remonte à la cause. La probabilité d'un groupe sachant A est le chemin qui passe par ce groupe, divisé par tous les chemins vers A. Ne confonds jamais les deux sens d'une probabilité conditionnelle."]
+      en: ["Let us sum up. In a probability tree, the branches leaving the same node add up to one, and the probability of a path is the product of its branches.",
+           "When groups form a partition, the law of total probability gives the probability of A as the sum of the paths that lead to A.",
+           "And Bayes' theorem goes back to the cause. The probability of a group given A is the path through that group, divided by all the paths to A. Never confuse the two directions of a conditional probability."]
+
+  - type: retenir
+    bruitages: [{nom: jingle, a: [2, 1.0, 0.4], volume: 2.5}]
+    pause_fin: 3.0
+    formule: 'P(A)=\sum_i P(B_i)\,P(A\,|\,B_i)\qquad P(B_k\,|\,A)=\dfrac{P(B_k)\,P(A\,|\,B_k)}{P(A)}'
+    phrase:
+      fr: "Bayes : un chemin divisé par tous les chemins."
+      en: "Bayes: one path divided by all the paths."
+    bulle: {fr: "Ta réponse en commentaire !", en: "Your answer in the comments!"}
+    suite: {fr: "Vidéo 6 : Variable aléatoire, loi de probabilité et espérance", en: "Video 6: Random variables, probability distributions and expected value"}
+    voix:
+      fr: ["À retenir, la probabilité de A est la somme des chemins qui mènent à A, et la probabilité d'un groupe sachant A est un chemin divisé par tous les chemins.",
+           "Et toi, voici ta question. Le client du début refait le test, et il est encore positif. Quelle est maintenant la probabilité qu'il soit malade ? Indice, la probabilité de départ n'est plus un pour cent. Donne ta réponse en commentaire ! Si cet épisode t'a aidé, clique sur j'aime, partage la vidéo et abonne-toi pour suivre le parcours probabilités.",
+           "Merci d'avoir suivi cet épisode, et bravo d'être allé jusqu'au bout ! Dans la prochaine vidéo, on ouvre le niveau deux du parcours avec les variables aléatoires, leur loi de probabilité et leur espérance. Merci de m'avoir suivi, et à très bientôt !"]
+      en: ["Key takeaway, the probability of A is the sum of the paths that lead to A, and the probability of a group given A is one path divided by all the paths.",
+           "Now here is your question. The client from the start takes the test again, and it is positive again. What is the probability now that he is ill? Hint, the starting probability is no longer one percent. Give your answer in the comments! If this episode helped you, like the video, share it and subscribe to follow the probability path.",
+           "Thanks for watching this episode, and well done for making it to the end! In the next video, we open level two of the path with random variables, their probability distribution and their expected value. Thank you for watching, and see you very soon!"]
+
+verifier:
+  - {expression: "0.7 * 0.2", attendu: 0.14, tolerance: 0.0000001, libelle: "Ex. 1.1 : bus puis retard"}
+  - {expression: "0.3 * 0.1", attendu: 0.03, tolerance: 0.0000001, libelle: "Ex. 1.1 : taxi puis retard"}
+  - {expression: "0.7 * 0.2 + 0.3 * 0.1", attendu: 0.17, tolerance: 0.0000001, libelle: "Ex. 1.1 : P(retard)"}
+  - {expression: "3/8 * 2/7", attendu: 0.1071, tolerance: 0.0005, libelle: "Exercice 1.1 a : 3/28"}
+  - {expression: "5/8 * 3/7 + 3/8 * 5/7", attendu: 0.5357, tolerance: 0.0005, libelle: "Exercice 1.1 b : 15/28"}
+  - {expression: "0.40 + 0.35 + 0.25", attendu: 1, tolerance: 0.0000001, libelle: "Ex. 2.1 : partition"}
+  - {expression: "0.40 * 0.05 + 0.35 * 0.08 + 0.25 * 0.12", attendu: 0.078, tolerance: 0.0000001, libelle: "Ex. 2.1 : P(S)"}
+  - {expression: "0.05 + 0.08 + 0.12", attendu: 0.25, tolerance: 0.0000001, libelle: "Erreur : somme des taux"}
+  - {expression: "0.4 * 0.05 + 0.6 * 0.02", attendu: 0.032, tolerance: 0.0000001, libelle: "Exercice 2.1"}
+  - {expression: "0.5 * 0.1 + 0.3 * 0.2 + 0.2 * 0.3", attendu: 0.17, tolerance: 0.0000001, libelle: "Exercice 2.2 a"}
+  - {expression: "1 - 0.17", attendu: 0.83, tolerance: 0.0000001, libelle: "Exercice 2.2 b"}
+  - {expression: "0.25 * 0.12 / 0.078", attendu: 0.3846, tolerance: 0.0005, libelle: "Ex. 3.1 : P(T | S) = 5/13"}
+  - {expression: "5 / 13", attendu: 0.3846, tolerance: 0.0005, libelle: "Ex. 3.1 : 5/13"}
+  - {expression: "0.2 * 0.7 + 0.8 * 0.1", attendu: 0.22, tolerance: 0.0000001, libelle: "Ex. 3.2 : P(F)"}
+  - {expression: "0.14 / 0.22", attendu: 0.636, tolerance: 0.0005, libelle: "Ex. 3.2 : P(H | F) = 7/11"}
+  - {expression: "7 / 11", attendu: 0.636, tolerance: 0.0005, libelle: "Ex. 3.2 : 7/11"}
+  - {expression: "0.2 * 0.1 + 0.8 * 0.02", attendu: 0.036, tolerance: 0.0000001, libelle: "Exercice 3.1 : P(S)"}
+  - {expression: "0.02 / 0.036", attendu: 0.5556, tolerance: 0.0005, libelle: "Exercice 3.1 : 5/9"}
+  - {expression: "0.2 * 0.08 + 0.5 * 0.03 + 0.3 * 0.01", attendu: 0.034, tolerance: 0.0000001, libelle: "QCM : P(S)"}
+  - {expression: "0.016 / 0.034", attendu: 0.4706, tolerance: 0.0005, libelle: "QCM : 8/17"}
+  - {expression: "0.01 * 0.95 + 0.99 * 0.05", attendu: 0.059, tolerance: 0.0000001, libelle: "Synthèse a"}
+  - {expression: "0.0095 / 0.059", attendu: 0.161, tolerance: 0.0005, libelle: "Synthèse b"}
+  - {expression: "10000 * 0.01 * 0.95", attendu: 95, tolerance: 0.0000001, libelle: "Synthèse c : malades positifs"}
+  - {expression: "10000 * 0.99 * 0.05", attendu: 495, tolerance: 0.0000001, libelle: "Synthèse c : sains positifs"}
+  - {expression: "(0.0095 / 0.059) * 0.95 / ((0.0095 / 0.059) * 0.95 + (1 - 0.0095 / 0.059) * 0.05)", attendu: 0.785, tolerance: 0.0005, libelle: "Question au public : second test positif"}

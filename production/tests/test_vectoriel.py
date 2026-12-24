@@ -40,6 +40,8 @@ EXEMPLES = {
     "anniversaires": ({"n_max": 60, "marques": [23, 50]}, 4),
     "tableau_croise": ({"lignes": ["F", "G"], "colonnes": ["C", "N"], "effectifs": [[30, 90], [20, 60]],
                         "condition": 0, "cible": 0, "comparer": True}, 4),
+    "arbre_proba": ({"groupes": [{"nom": "P", "p": 0.4}, {"nom": "L", "p": 0.35}, {"nom": "T", "p": 0.25}],
+                     "evenement": "S", "sachant": [0.05, 0.08, 0.12], "cible": 2}, 5),
 }
 
 
@@ -73,6 +75,11 @@ def test_chaque_animation_a_un_exemple_et_un_nombre_d_etapes(nom):
     ("anniversaires", {"n_max": 60, "marques": [70]}),
     ("tableau_croise", {"lignes": ["F"], "colonnes": ["C", "N"], "effectifs": [[1, 2]], "condition": 0, "cible": 0}),
     ("tableau_croise", {"lignes": ["F", "G"], "colonnes": ["C", "N"], "effectifs": [[0, 0], [1, 2]], "condition": 0, "cible": 0}),
+    ("arbre_proba", {"groupes": [{"nom": "A", "p": 0.5}, {"nom": "B", "p": 0.4}], "evenement": "S", "sachant": [0.1, 0.2]}),
+    ("arbre_proba", {"groupes": [{"nom": "A", "p": 0.5}, {"nom": "B", "p": 0.5}], "evenement": "S", "sachant": [0.1]}),
+    ("arbre_proba", {"groupes": [{"nom": "A", "p": 0.5}, {"nom": "B", "p": 0.5}], "evenement": "S", "sachant": [0, 0]}),
+    ("arbre_proba", {"groupes": [{"nom": "A", "p": 0.5}, {"nom": "B", "p": 0.5}], "evenement": "S", "sachant": [0.1, 0.2],
+                     "cible": 2}),
     ("deux_des", {"condition": {"somme": 7, "double": True}}),
     ("frequence", {"p": 1.2, "n": 1000}),
 ])

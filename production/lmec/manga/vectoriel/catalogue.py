@@ -271,6 +271,30 @@ def tableau_croise(d: dict) -> int:
     return 4 if d.get("comparer") else 3
 
 
+def arbre_proba(d: dict) -> int:
+    """Arbre pondéré à deux niveaux : une partition (2 à 4 groupes, probabilités de somme 1), puis pour chaque groupe
+    l'événement et son contraire (probabilités conditionnelles). Étapes : groupes ; événement sachant chaque groupe ;
+    produits le long des chemins ; probabilités totales (; formule de Bayes pour le groupe `cible`)."""
+    _exiger(d, "groupes", "evenement", "sachant")
+    g, ps = d["groupes"], d["sachant"]
+    if not 2 <= len(g) <= 4 or len(ps) != len(g):
+        raise PageInvalide("vecto arbre_proba : 2 à 4 groupes, une probabilité « sachant » par groupe")
+    for x in g:
+        if not isinstance(x, dict) or "nom" not in x or "p" not in x:
+            raise PageInvalide("vecto arbre_proba : chaque groupe a un nom et une probabilité p")
+    pg = [x["p"] for x in g]
+    if any(not 0 < v < 1 for v in pg) or abs(sum(pg) - 1) > 1e-9:
+        raise PageInvalide("vecto arbre_proba : probabilités des groupes strictement entre 0 et 1, de somme 1")
+    if any(not 0 <= v <= 1 for v in ps):
+        raise PageInvalide("vecto arbre_proba : probabilités « sachant » entre 0 et 1")
+    if sum(a * b for a, b in zip(pg, ps)) == 0:
+        raise PageInvalide("vecto arbre_proba : l'événement doit avoir une probabilité non nulle")
+    c = d.get("cible")
+    if c is not None and c not in range(len(g)):
+        raise PageInvalide("vecto arbre_proba : cible = indice d'un groupe")
+    return 4 if c is None else 5
+
+
 ANIMATIONS = {f.__name__: f for f in (axe_tronque, double_echelle, surface, puissances_10, somme, ecarts_moyenne,
                                       fraction_grille, histogramme, evenements, deux_des, frequence,
-                                      arbre_choix, cases_choix, venn, anniversaires, tableau_croise)}
+                                      arbre_choix, cases_choix, venn, anniversaires, tableau_croise, arbre_proba)}
