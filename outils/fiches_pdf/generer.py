@@ -72,6 +72,11 @@ def _pdf(pages: list[tuple[Path, Path]]) -> None:
     subprocess.run(["node", "-e", script], check=True)
 
 
+# Thème clair ou sombre du site (choix mémorisé), comme sur les autres pages.
+THEME = ('<script>(function(){var t=null;try{t=localStorage.getItem("ab-theme")}catch(e){}if(!t)t=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t)})();</script>'
+         '<script src="../assets/js/theme.js" defer></script>')
+
+
 def _index(fiches: list[tuple[str, str, str]]) -> str:
     lignes = {"fr": [], "en": []}
     for episode, langue, titre in fiches:
@@ -79,6 +84,7 @@ def _index(fiches: list[tuple[str, str, str]]) -> str:
     return ('<!doctype html><html lang="fr"><head><meta charset="utf-8">'
             '<meta name="viewport" content="width=device-width,initial-scale=1">'
             '<title>Fiches-résumé gratuites · ACTU-BASICS</title><link rel="stylesheet" href="../assets/css/main.css">'
+            + THEME +
             '</head><body><main id="contenu"><section class="section"><div class="container">'
             '<span class="eyebrow">Gratuit · Free</span><h1>Fiches-résumé des vidéos</h1>'
             "<p>Une page par épisode : définitions, formules, méthode, erreurs fréquentes et exercices corrigés.</p>"
