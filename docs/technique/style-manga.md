@@ -157,7 +157,7 @@ Champs par type de page (les instants `a: [réplique, fraction]` sont facultatif
 | `erreur` | mauvaise réponse, correction | `titre`, `bulle`, `faux`, `explication`, `cartouche`, `correction` |
 | `exercice` | énoncé (suivi de la pause), puis correction | `sous_titre`, `pause`, `enonce`, `donnees`, `lignes`, `resultat` |
 | `retenir` | résumé, question au public et appel à l'action | `formule`, `phrase`, `bulle` |
-| `tableau` | construction ligne par ligne, puis surlignages | `colonnes`, `lignes`, `surligne` ([{`ligne`, `colonne` ou `cellule`}, `etiquette`, `a`, `fin`]), `somme` ({`colonne`, `tex`, `a`}), `cartouche`, `bulle`, `perso` |
+| `tableau` | construction ligne par ligne, puis surlignages | `colonnes`, `lignes`, `surligne` ([{`ligne`, `colonne` ou `cellule`}, `etiquette`, `a`, `fin`]), `somme` ({`colonne`, `tex`, `a`}), `cartouche`, `bulle`, `perso`, `pause` (secondes de compte à rebours après l'énoncé, pour un exercice) |
 | `ensembles` | une par disque, puis l'échantillon | `disques` ([{`etiquette`, `a`}], du plus grand au plus petit), `points`, `echantillon`, `exclus`, `a_echantillon`, `a_exclus`, `cartouche`, `bulle` |
 | `tri` | réparties entre les cartes | `cases` (2 à 4), `cartes` ([{`texte`, `case`, `a`}]), `bulle`, `perso` |
 | `escalier` | 0 présentation, puis une par marche | `marches` ([{`nom`, `operation`, `resume`, `a`}]), `bulle` |
@@ -210,6 +210,8 @@ mieux qu'une image fixe (DEC-062), jamais pour décorer.
 | `facteur_confusion` | nuage corrélé, puis coloré selon un troisième facteur : r dans chaque groupe | 4 | `groupes` (2, [{`nom`, `x`, `y`}]), `tous`, `axe_x`, `axe_y`, `nom_x`, `nom_y` |
 | `moindres_carres` | droite d'essai qui pivote autour du point moyen, vrais carrés des résidus, somme tracée en parabole selon la pente, meilleure droite | 5 | `x`, `y`, `essai` (pente), `axe_pente`, `axe_x`, `axe_y`, `nom_x`, `nom_y` |
 | `droite_prediction` | droite des moindres carrés, prédiction lue sur la droite ; avec `extrapoler`, prédiction hors de la zone des données | 2 (3 avec `extrapoler`) | `x`, `y`, `predire`, `extrapoler`, `axe_x`, `axe_y`, `nom_x`, `nom_y` |
+| `nettoyer_table` | un tableau brut nettoyé sous les yeux de l'élève : ligne copiée barrée, valeur impossible corrigée, ligne incomplète grisée, avec le compte des lignes à droite | 5 | `colonnes`, `lignes`, `doublon` [rang de l'original, rang de la copie], `corriger` {`ligne`, `colonne`, `valeur`}, `manquante` (rang) |
+| `groupes_sur_droite` | deux groupes sur la même droite des moindres carrés : points moyens, écart brut, part liée à x (escalier a × écart des x), puis ce qui reste | 4 | `groupes` (2, [{`nom`, `x`, `y`}]), `titre_part`, `axe_x`, `axe_y`, `nom_x`, `nom_y` |
 
 Manim tourne dans son propre environnement (`LMEC_MANIM_PYTHON`, action `.github/actions/manim` sur GitHub
 Actions) ; sans LaTeX, les formules passent par le mathtext de matplotlib. Les images sont gardées dans
