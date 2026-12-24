@@ -392,6 +392,30 @@ def densite_survie(d: dict) -> int:
     return 4
 
 
+def charge_totale(d: dict) -> int:
+    """Charge totale d'un Poisson composé : `frequence` (moyenne de Poisson, 1 à 200), sévérité `exponentielle`
+    (moyenne) ou `valeurs` et `probabilites` (somme 1), `seuil`, `simulations` (500 à 8 000), `graine`.
+    Étapes : histogramme simulé ; espérance et écart-type ; courbe normale ; aire au-delà du seuil et carte."""
+    _exiger(d, "frequence", "seuil")
+    lam = d["frequence"]
+    if not (isinstance(lam, (int, float)) and 1 <= lam <= 200):
+        raise PageInvalide("vecto charge_totale : frequence (moyenne de Poisson) de 1 à 200")
+    if "exponentielle" in d:
+        if not (isinstance(d["exponentielle"], (int, float)) and 0 < d["exponentielle"] <= 10_000_000):
+            raise PageInvalide("vecto charge_totale : exponentielle = moyenne positive (au plus 10 000 000)")
+    else:
+        v, p = d.get("valeurs"), d.get("probabilites")
+        if not (isinstance(v, list) and isinstance(p, list) and len(v) == len(p) >= 1
+                and all(isinstance(x, (int, float)) and x > 0 for x in v)
+                and all(isinstance(x, (int, float)) and x > 0 for x in p) and abs(sum(p) - 1) < 1e-9):
+            raise PageInvalide("vecto charge_totale : `exponentielle`, ou `valeurs` positives et `probabilites` de somme 1")
+    if not 500 <= d.get("simulations", 4000) <= 8000:
+        raise PageInvalide("vecto charge_totale : simulations de 500 à 8 000")
+    if not (isinstance(d["seuil"], (int, float)) and d["seuil"] > 0):
+        raise PageInvalide("vecto charge_totale : seuil positif")
+    return 4
+
+
 def grands_nombres(d: dict) -> int:
     """Coût moyen par contrat observé quand n grandit (abscisse logarithmique), entonnoir p c ± 2 sigma / racine de n,
     carte des écarts-types de la moyenne. `probabilite` en %, `cout`, `n` (puissance de 10, 100 à 100 000), `graine`.
@@ -410,7 +434,8 @@ def grands_nombres(d: dict) -> int:
 ANIMATIONS = {f.__name__: f for f in (axe_tronque, double_echelle, surface, puissances_10, somme, ecarts_moyenne,
                                       fraction_grille, histogramme, quantiles_rangs, quantile_cumule, dispersion, boite_moustaches,
                                       portefeuille, croissance, actualisation, fractionnement, perpetuite, amortissement, prix_rendement,
-                                      arbre_bayes, binomiale_poisson, mediane_moyenne, densite_survie, grands_nombres)}
+                                      arbre_bayes, binomiale_poisson, mediane_moyenne, densite_survie,
+                                      grands_nombres, charge_totale)}
 
 from .catalogue_temps import TEMPS  # noqa: E402  (évolutions, indices, moyennes mobiles : fichier à part)
 

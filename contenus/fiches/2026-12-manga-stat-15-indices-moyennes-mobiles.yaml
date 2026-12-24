@@ -193,10 +193,10 @@ pages:
     voix:
       fr: ["Pourquoi cette formule ? Écrivons les trois coefficients à la suite. Le y un du premier se simplifie avec celui du deuxième, puis le y deux se simplifie aussi. Il reste y trois sur y zéro.",
            "Si les trois coefficients sont égaux à un plus m, leur produit est la puissance trois de un plus m. Il doit donner le même résultat global.",
-           "Il suffit de prendre la racine cubique. On vérifie, un virgule deux fois un virgule deux donne un virgule quarante-quatre. Encore fois un virgule deux, cela fait bien un virgule sept cent vingt-huit."]
+           "On cherche donc le nombre dont la puissance trois vaut un virgule sept cent vingt-huit. C'est la racine cubique, définie dans la vidéo douze. On vérifie, un virgule deux fois un virgule deux donne un virgule quarante-quatre. Encore fois un virgule deux, cela fait bien un virgule sept cent vingt-huit."]
       en: ["Why this formula? Let us write the three multipliers in a row. The y one of the first cancels with that of the second, then y two cancels too. What is left is y three over y zero.",
            "If the three multipliers are all equal to one plus m, their product is one plus m to the power three. It must give the same overall result.",
-           "We just take the cube root. Let us check, one point two times one point two gives one point four four. Times one point two again, we do get one point seven two eight."]
+           "So we look for the number whose third power is one point seven two eight. It is the cube root, defined in video twelve. Let us check, one point two times one point two gives one point four four. Times one point two again, we do get one point seven two eight."]
 
   - type: exercice
     ecriture: main
@@ -303,7 +303,7 @@ pages:
     sous_titre: {fr: "changer de base sans les prix", en: "changing the base without the prices"}
     enonce: {fr: "On connaît les indices de base 0, on veut la base b.", en: "We know the indices with base 0, we want base b."}
     lignes:
-      - {tex: '\dfrac{I_{t/0}}{I_{b/0}}=\dfrac{100\,y_t/y_0}{100\,y_b/y_0}=\dfrac{y_t}{y_b}', a: [0, 0.35]}
+      - {tex: '\dfrac{I_{t/0}}{I_{b/0}}=\dfrac{100\times y_t/y_0}{100\times y_b/y_0}=\dfrac{y_t}{y_b}', a: [0, 0.35]}
       - {tex: 'I_{t/b}=100\times\dfrac{I_{t/0}}{I_{b/0}}', encadre: true, a: [1, 0.05]}
       - {tex: {fr: 'I_{2024/2023}=100\times\dfrac{130}{120}\approx 108{,}3', en: 'I_{2024/2023}=100\times\dfrac{130}{120}\approx 108.3'}, a: [2, 0.35]}
     voix:
@@ -354,7 +354,7 @@ pages:
     hypotheses:
       fr: "Un panier de plusieurs biens : p est le prix, q la quantité.\nOn compare le coût du même panier aux deux dates.\nLaspeyres L : quantités de la base. Paasche P : quantités récentes."
       en: "A basket of several goods: p is the price, q the quantity.\nWe compare the cost of the same basket at both dates.\nLaspeyres L: base quantities. Paasche P: recent quantities."
-    formule: 'L=100\times\dfrac{\sum p_1q_0}{\sum p_0q_0}\qquad P=100\times\dfrac{\sum p_1q_1}{\sum p_0q_1}'
+    formule: 'L=100\times\dfrac{\sum p_1\times q_0}{\sum p_0\times q_0}\qquad P=100\times\dfrac{\sum p_1\times q_1}{\sum p_0\times q_1}'
     lecture: {fr: "Seuls les prix changent, les quantités sont fixes", en: "Only prices change, quantities are fixed"}
     perso: john-presente
     voix:
@@ -387,17 +387,34 @@ pages:
 
   - type: demonstration
     sous_titre: {fr: "L est une moyenne pondérée d'indices", en: "L is a weighted mean of indices"}
-    enonce: {fr: "Poids w : la part de chaque bien dans la dépense de base.", en: "Weight w: the share of each good in base spending."}
     lignes:
-      - {tex: 'p_1q_0=p_0q_0\times\dfrac{p_1}{p_0}', a: [0, 0.25]}
-      - {tex: 'L=\dfrac{\sum p_0q_0\times 100\,p_1/p_0}{\sum p_0q_0}=\sum w\,I', a: [0, 0.55]}
-      - {tex: 'L=\dfrac{5}{15}\times 130+\dfrac{8}{15}\times 140+\dfrac{2}{15}\times 90', a: [1, 0.1]}
-      - {tex: 'L=\dfrac{650+1120+180}{15}=\dfrac{1950}{15}=130', encadre: true, a: [2, 0.05]}
+      - {tex: 'p_1\times q_0=p_0\times\dfrac{p_1}{p_0}\times q_0', a: [0, 0.35]}
+      - {tex: 'w=\dfrac{p_0\times q_0}{\sum p_0\times q_0}', a: [1, 0.2]}
+      - {tex: 'L=\dfrac{\sum p_0\times q_0\times 100\times p_1/p_0}{\sum p_0\times q_0}', a: [2, 0.05]}
+      - {tex: 'L=\sum w\times I', encadre: true, a: [2, 0.55]}
     voix:
-      fr: ["Voici une autre façon de voir l'indice de Laspeyres. On écrit le prix récent comme le prix de base, fois le rapport des deux prix. L'indice de chaque bien apparaît, multiplié par sa part dans la dépense de base. C'est une moyenne pondérée.",
+      fr: ["Voici une autre façon de voir l'indice de Laspeyres. On écrit le prix récent comme le prix de base, fois le rapport des deux prix. C'est permis, car le prix de base se simplifie.",
+           "On appelle w le poids d'un bien, c'est-à-dire sa part dans la dépense de base. C'est sa dépense, divisée par la dépense totale.",
+           "On remplace au numérateur de Laspeyres. Cent fois le rapport des prix, c'est l'indice du bien. On divise chaque terme par la dépense totale, et le poids apparaît. L'indice de Laspeyres est la somme des poids fois les indices. C'est une moyenne pondérée, comme dans la vidéo sept."]
+      en: ["Here is another way to see the Laspeyres index. We write the recent price as the base price times the ratio of the two prices. This is allowed, because the base price cancels out.",
+           "We call w the weight of a good, which means its share in base spending. It is its spending, divided by the total spending.",
+           "We substitute in the numerator of Laspeyres. One hundred times the ratio of the prices is the index of the good. We divide each term by the total spending, and the weight appears. The Laspeyres index is the sum of the weights times the indices. It is a weighted mean, as in video seven."]
+
+  - type: calcul
+    ecriture: main
+    titre: {fr: "VÉRIFICATION", en: "CHECK"}
+    sous_titre: {fr: "avec le panier de Marvette", en: "with Marvette's basket"}
+    cartouche: {fr: "Dépense de base : 5 000 + 8 000 + 2 000 = 15 000 F", en: "Base spending: 5,000 + 8,000 + 2,000 = 15,000 F"}
+    lignes:
+      - {largeur: 1180, tex: {fr: '\dfrac{5\,000}{15\,000}=\dfrac{5}{15}\quad\dfrac{8\,000}{15\,000}=\dfrac{8}{15}\quad\dfrac{2\,000}{15\,000}=\dfrac{2}{15}', en: '\dfrac{5{,}000}{15{,}000}=\dfrac{5}{15}\quad\dfrac{8{,}000}{15{,}000}=\dfrac{8}{15}\quad\dfrac{2{,}000}{15{,}000}=\dfrac{2}{15}'}, a: [0, 0.4]}
+      - {largeur: 1180, tex: 'L=\dfrac{5}{15}\times 130+\dfrac{8}{15}\times 140+\dfrac{2}{15}\times 90', a: [1, 0.45]}
+      - {largeur: 520, tex: 'L=\dfrac{650+1120+180}{15}=\dfrac{1950}{15}', a: [2, 0.1]}
+    resultat: {tex: 'L=130', a: [2, 0.55]}
+    voix:
+      fr: ["Vérifions avec le panier de Marvette. Elle dépensait cinq mille francs de mangues, huit mille de taxi et deux mille d'eau, sur quinze mille au total. On divise chaque dépense par le total.",
            "Les mangues pèsent cinq quinzièmes, le taxi huit quinzièmes, et l'eau deux quinzièmes. Leurs indices valent cent trente, cent quarante et quatre-vingt-dix.",
            "Six cent cinquante, plus mille cent vingt, plus cent quatre-vingts, donne mille neuf cent cinquante. On divise par quinze, on retrouve cent trente. Le taxi pèse le plus lourd, c'est lui qui tire l'indice vers le haut."]
-      en: ["Here is another way to see the Laspeyres index. We write the recent price as the base price times the ratio of the two prices. The index of each good appears, multiplied by its share in base spending. It is a weighted mean.",
+      en: ["Let us check with Marvette's basket. She spent five thousand francs on mangoes, eight thousand on the taxi and two thousand on water, out of fifteen thousand in total. We divide each spending by the total.",
            "The mangoes weigh five fifteenths, the taxi eight fifteenths, and the water two fifteenths. Their indices are one hundred and thirty, one hundred and forty, and ninety.",
            "Six hundred and fifty, plus one thousand one hundred and twenty, plus one hundred and eighty, gives one thousand nine hundred and fifty. We divide by fifteen, and we find one hundred and thirty again. The taxi weighs the most, so it pulls the index up."]
 
@@ -444,8 +461,8 @@ pages:
       fr: "Rentrée 2023 : 5 cahiers à 400 F, 20 stylos à 100 F.\nEn 2025 : 500 F le cahier, 110 F le stylo.\nCalcule l'indice de Laspeyres, base 100 en 2023."
       en: "2023: 5 notebooks at 400 F, 20 pens at 100 F.\nIn 2025: 500 F per notebook, 110 F per pen.\nCompute the Laspeyres index, base 100 in 2023."
     lignes:
-      - {largeur: 1080, tex: {fr: '\sum p_0q_0=5\times 400+20\times 100=4\,000', en: '\sum p_0q_0=5\times 400+20\times 100=4{,}000'}, a: [1, 0.2]}
-      - {largeur: 1080, tex: {fr: '\sum p_1q_0=5\times 500+20\times 110=4\,700', en: '\sum p_1q_0=5\times 500+20\times 110=4{,}700'}, a: [2, 0.2]}
+      - {largeur: 1080, tex: {fr: '\sum p_0\times q_0=5\times 400+20\times 100=4\,000', en: '\sum p_0\times q_0=5\times 400+20\times 100=4{,}000'}, a: [1, 0.2]}
+      - {largeur: 1080, tex: {fr: '\sum p_1\times q_0=5\times 500+20\times 110=4\,700', en: '\sum p_1\times q_0=5\times 500+20\times 110=4{,}700'}, a: [2, 0.2]}
       - {largeur: 700, tex: {fr: 'L=100\times\dfrac{4\,700}{4\,000}', en: 'L=100\times\dfrac{4{,}700}{4{,}000}'}, a: [3, 0.05]}
     resultat: {tex: {fr: '117{,}5', en: '117.5'}, a: [3, 0.4]}
     voix:
@@ -507,7 +524,7 @@ pages:
     hypotheses:
       fr: "Soit k = 2a + 1 un nombre impair, appelé l'ordre.\nLa moyenne mobile centrée à la date t est la moyenne des k valeurs autour de t : a avant, celle de t, et a après."
       en: "Let k = 2a + 1 be an odd number, called the order.\nThe centred moving average at date t is the mean of the k values around t: a before, the one at t, and a after."
-    formule: 'M_t=\dfrac{1}{k}\left(y_{t-a}+\ldots+y_t+\ldots+y_{t+a}\right)'
+    formule: 'M_t=\dfrac{1}{k}\times\left(y_{t-a}+\ldots+y_t+\ldots+y_{t+a}\right)'
     lecture: {fr: "Une moyenne calculée dans une fenêtre qui glisse", en: "A mean computed in a sliding window"}
     voix:
       fr: ["Définition. Soit k un nombre impair, égal à deux a plus un. On l'appelle l'ordre. La moyenne mobile centrée à la date t est la moyenne des k valeurs autour de t. On prend a valeurs avant, la valeur de la date t, et a valeurs après.",
@@ -545,7 +562,7 @@ pages:
     hypotheses:
       fr: "Données par trimestre : le cycle compte 4 saisons, un nombre pair.\nPour rester centré sur t, on prend 5 valeurs, et les deux du bord comptent pour moitié : la même saison y apparaît deux fois."
       en: "Quarterly data: the cycle has 4 seasons, an even number.\nTo stay centred on t, we take 5 values, and the two at the edges count for one half: the same season appears there twice."
-    formule: 'M_t=\dfrac{1}{4}\left(\frac{1}{2}y_{t-2}+y_{t-1}+y_t+y_{t+1}+\frac{1}{2}y_{t+2}\right)'
+    formule: 'M_t=\dfrac{1}{4}\times\left(\frac{1}{2}y_{t-2}+y_{t-1}+y_t+y_{t+1}+\frac{1}{2}y_{t+2}\right)'
     lecture: {fr: "Ordre = longueur du cycle : la saison disparaît", en: "Order = length of the cycle: the season vanishes"}
     voix:
       fr: ["Avec des données par trimestre, le cycle compte quatre saisons. Quatre est pair, il n'y a pas de date au milieu de quatre valeurs. L'astuce est de prendre cinq valeurs. Les deux du bord sont le même trimestre, à un an d'écart, alors chacune compte pour moitié.",
@@ -584,7 +601,7 @@ pages:
       - {tex: 'S_{t-1}+S_t+S_{t+1}+S_{t+2}=0', a: [1, 0.05]}
       - {tex: 'T_{t-1}+T_{t+1}=2\,T_t', a: [2, 0.2]}
       - {tex: '\frac{1}{2}T_{t-2}+\frac{1}{2}T_{t+2}=T_t', a: [2, 0.5]}
-      - {tex: '4M_t=T_t+2T_t+T_t\ \Rightarrow\ M_t=T_t', encadre: true, a: [3, 0.0]}
+      - {tex: '4M_t=T_t+2T_t+T_t\ \Rightarrow\ M_t=T_t', encadre: true, a: [3, 0.15]}
     croquis:
       - {forme: axes, a: [2, 0.0]}
       - {forme: segment, de: [5, 20], vers: [95, 84], couleur: jaune, a: [2, 0.05]}
@@ -596,14 +613,14 @@ pages:
       - {forme: formule, tex: 'T_t', position: [46, 66], hauteur: 50, largeur: 90, couleur: jaune, a: [2, 0.15]}
       - {forme: formule, tex: 't', position: [50, 6], hauteur: 40, largeur: 60, a: [2, 0.2]}
     voix:
-      fr: ["Pourquoi est-ce si parfait ? La moyenne mobile de la somme est la somme des moyennes mobiles, on traite donc la saison, puis la tendance. Pour la saison, les deux valeurs du bord sont le même trimestre, donc elles sont égales. Leurs deux moitiés font une valeur entière.",
+      fr: ["Pourquoi est-ce si parfait ? Dans la moyenne mobile, on additionne des tendances et des saisons. L'ordre d'une addition ne change rien, on peut donc regrouper les saisons d'un côté, et les tendances de l'autre. Pour la saison, les deux valeurs du bord sont le même trimestre, donc elles sont égales. Leurs deux moitiés font une valeur entière.",
            "Il reste les quatre saisons, une fois chacune. Leur somme est nulle, par définition. La saison disparaît.",
            "Pour la tendance, c'est une droite. Ce qu'on perd à gauche de t, on le gagne à droite. Les valeurs symétriques ont donc pour moyenne T à la date t, et la moyenne mobile aussi.",
-           "La moyenne mobile redonne exactement la tendance. C'est démontré ! Avec de vraies données, il reste les accidents, mais ils sont très atténués."]
-      en: ["Why is it so perfect? The moving average of the sum is the sum of the moving averages, so we treat the season, then the trend. For the season, the two values at the edges are the same quarter, so they are equal. Their two halves make one full value.",
+           "Comptons. Les deux bords donnent une fois T, les deux voisines deux fois T, et la date t une fois T. Cela fait quatre fois T, et on divise par quatre. La moyenne mobile redonne exactement la tendance. C'est démontré ! Avec de vraies données, il reste les accidents, mais ils sont très atténués."]
+      en: ["Why is it so perfect? In the moving average, we add trends and seasons. The order of an addition changes nothing, so we can group the seasons on one side, and the trends on the other. For the season, the two values at the edges are the same quarter, so they are equal. Their two halves make one full value.",
            "What is left is the four seasons, once each. Their sum is zero, by definition. The season vanishes.",
            "As for the trend, it is a straight line. What we lose on the left of t, we gain on the right. So symmetric values have T at date t as their mean, and so does the moving average.",
-           "The moving average gives back exactly the trend. It is proven! With real data, the noise remains, but it is strongly reduced."]
+           "Let us count. The two edges give T once, the two neighbours give T twice, and date t gives T once. That makes four times T, and we divide by four. The moving average gives back exactly the trend. It is proven! With real data, the noise remains, but it is strongly reduced."]
 
   - type: tableau
     titre: {fr: "EXEMPLE 3.3", en: "EXAMPLE 3.3"}

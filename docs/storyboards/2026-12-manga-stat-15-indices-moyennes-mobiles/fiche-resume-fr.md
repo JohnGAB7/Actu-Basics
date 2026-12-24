@@ -15,8 +15,8 @@ Parcours statistique, vidéo 15 · Compétence S3.08 · Prérequis : vidéos 5, 
 |---|---|---|
 | Indice simple base 100 | I = 100 × yₜ ÷ y₀ | mangues 500 F puis 650 F : 130 |
 | Changement de base | 100 × indice à la date t ÷ indice à la nouvelle base | 100 × 130 ÷ 120 ≈ 108,3 |
-| Laspeyres (quantités de base) | L = 100 × Σp₁q₀ ÷ Σp₀q₀ | 100 × 19 500 ÷ 15 000 = 130 |
-| Paasche (quantités récentes) | P = 100 × Σp₁q₁ ÷ Σp₀q₁ | 100 × 15 000 ÷ 12 000 = 125 |
+| Laspeyres (quantités de base) | L = 100 × Σ(p₁ × q₀) ÷ Σ(p₀ × q₀) | 100 × 19 500 ÷ 15 000 = 130 |
+| Paasche (quantités récentes) | P = 100 × Σ(p₁ × q₁) ÷ Σ(p₀ × q₁) | 100 × 15 000 ÷ 12 000 = 125 |
 | Valeur réelle | nominale × 100 ÷ indice des prix | 180 000 × 100 ÷ 125 = 144 000 F |
 
 **Démonstration.** L est la moyenne des indices de chaque bien, pondérée par sa part dans la dépense de base : (5 × 130 + 8 × 140 + 2 × 90) ÷ 15 = 130.

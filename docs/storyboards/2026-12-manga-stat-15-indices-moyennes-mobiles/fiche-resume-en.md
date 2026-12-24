@@ -15,8 +15,8 @@ Statistics path, video 15 · Skill S3.08 · Prerequisites: videos 5, 7 and 12
 |---|---|---|
 | Simple base 100 index | I = 100 × yₜ ÷ y₀ | mangoes 500 F then 650 F: 130 |
 | Changing the base | 100 × index at date t ÷ index at the new base | 100 × 130 ÷ 120 ≈ 108.3 |
-| Laspeyres (base quantities) | L = 100 × Σp₁q₀ ÷ Σp₀q₀ | 100 × 19,500 ÷ 15,000 = 130 |
-| Paasche (recent quantities) | P = 100 × Σp₁q₁ ÷ Σp₀q₁ | 100 × 15,000 ÷ 12,000 = 125 |
+| Laspeyres (base quantities) | L = 100 × Σ(p₁ × q₀) ÷ Σ(p₀ × q₀) | 100 × 19,500 ÷ 15,000 = 130 |
+| Paasche (recent quantities) | P = 100 × Σ(p₁ × q₁) ÷ Σ(p₀ × q₁) | 100 × 15,000 ÷ 12,000 = 125 |
 | Real value | nominal × 100 ÷ price index | 180,000 × 100 ÷ 125 = 144,000 F |
 
 **Proof.** L is the mean of the indices of the goods, weighted by their share in base spending: (5 × 130 + 8 × 140 + 2 × 90) ÷ 15 = 130.
