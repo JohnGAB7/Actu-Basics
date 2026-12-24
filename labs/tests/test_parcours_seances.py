@@ -404,6 +404,29 @@ def test_proba_05_s01_fiche_chiffres():
     assert isclose(p_acc, 0.038) and [round(x, 3) for x in post4] == [0.211, 0.316, 0.211, 0.263]
 
 
+def test_math_01_s01_positionnement():
+    with lab("mathematiques"):
+        q = c.charger_seance("math-01/s01")["etapes"][0]["questions"]
+    assert q[0]["options"][q[0]["reponse"]] == str(240 // 5)
+    assert q[1]["options"][q[1]["reponse"]] == str(3 + 5 + 7 + 9)
+    assert q[2]["options"][q[2]["reponse"]] == str(6 ** 2)
+
+
+def test_math_01_s01_fiche_chiffres():
+    """Les chiffres de la fiche M01, recalculés."""
+    F = Fraction
+    assert F(12, 18) == F(2, 3) and F(1, 4) + F(1, 6) == F(5, 12) and F(2, 3) * F(9, 4) == F(3, 2)
+    assert F(18, 240) == F(3, 40) and isclose(3 / 40, 0.075)
+    assert isclose(2.4 * 6.5, 15.6) and 240_000 * 650 == 156_000_000
+    assert isclose(1.1 * 40 + 5 * 3, 59) and isclose(59 / 5, 11.8) and isclose(1.1 * 8 + 3, 11.8)
+    assert F(45, 60) == F(3, 4) and F(1, 3) + F(1, 4) == F(7, 12) and F(3, 5) / F(9, 10) == F(2, 3)
+    assert isclose(7.50 / 3 * 5, 12.50) and 20 + 2 * 20 == 60
+    assert isclose(5.2 * 3.8, 19.76) and isclose(0.00052 * 3_800_000, 1976)
+    assert sum(range(1, 21)) == 210 and sum(4 * i - 3 for i in range(1, 21)) == 780 and sum(range(11, 21)) == 155
+    assert sum(200 + 4 * i for i in range(1, 51)) == 15_100 and sum(range(1, 51)) == 1275 and 200 + 4 * 25.5 == 302
+    assert sum(3 * i + 2 for i in range(1, 11)) == 185 and isclose(4.5e4 * 2e-3, 90)
+
+
 # --- Chiffres recalculés ---------------------------------------------------------------------------------------
 
 def test_stat_01_s01_calcul():
