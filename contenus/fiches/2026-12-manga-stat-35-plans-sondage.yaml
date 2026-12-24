@@ -129,7 +129,7 @@ pages:
     cartouche: {fr: "Ville de 10 000 ménages, 200 ménages tirés au sort. Écart-type : 13 (milliers de F CFA).", en: "City of 10,000 households, 200 drawn at random. Standard deviation: 13 (thousand CFA F)."}
     lignes:
       - {largeur: 860, tex: {fr: '\pi_i=\dfrac{n}{N}=\dfrac{200}{10\,000}=0{,}02', en: '\pi_i=\dfrac{n}{N}=\dfrac{200}{10{,}000}=0.02'}, a: [0, 0.5]}
-      - {largeur: 860, tex: {fr: 'V(\bar{x})=\dfrac{\sigma^2}{n}=\dfrac{13^2}{200}=\dfrac{169}{200}=0{,}845', en: 'V(\bar{x})=\dfrac{\sigma^2}{n}=\dfrac{13^2}{200}=\dfrac{169}{200}=0.845'}, a: [1, 0.2]}
+      - {largeur: 860, tex: {fr: '\mathrm{Var}(\bar{x})=\dfrac{\sigma^2}{n}=\dfrac{13^2}{200}=\dfrac{169}{200}=0{,}845', en: '\mathrm{Var}(\bar{x})=\dfrac{\sigma^2}{n}=\dfrac{13^2}{200}=\dfrac{169}{200}=0.845'}, a: [1, 0.2]}
     resultat: {tex: {fr: '\sqrt{0{,}845}\approx 0{,}92', en: '\sqrt{0.845}\approx 0.92'}, a: [2, 0.2]}
     voix:
       fr: ["Commençons par le plan le plus simple. Andrea tire deux cents ménages parmi dix mille. Chacun a donc deux chances sur cent d'être interrogé.",
@@ -147,7 +147,7 @@ pages:
     hypotheses:
       fr: "Strates : des groupes qui partagent la population, chaque individu dans un seul groupe.\nSondage stratifié : un tirage aléatoire simple dans chaque strate, indépendant des autres.\nPoids de la strate h : sa part dans la population."
       en: "Strata: groups that split the population, each individual in exactly one group.\nStratified sampling: a simple random draw in every stratum, independent of the others.\nWeight of stratum h: its share of the population."
-    formule: '\bar{x}_{st}=\sum_{h} W_h\,\bar{x}_h\qquad W_h=\dfrac{N_h}{N}'
+    formule: '\bar{x}_{st}=\sum_{h} W_h\times \bar{x}_h\qquad W_h=\dfrac{N_h}{N}'
     lecture: {fr: "Moyenne des strates, pondérée par leur part", en: "Mean of the strata, weighted by their share"}
     voix:
       fr: ["Définition. Les strates sont des groupes qui partagent la population. Chaque individu est dans une strate, et une seule. Un sondage stratifié fait un tirage aléatoire simple dans chaque strate, indépendamment des autres.",
@@ -209,7 +209,7 @@ pages:
     ecriture: main
     cartouche: {fr: "Moyennes trouvées : 20 au centre, 30 en banlieue, 50 en périphérie (milliers de F CFA).", en: "Means found: 20 in the center, 30 in the suburbs, 50 in the outskirts (thousand CFA F)."}
     lignes:
-      - {largeur: 1000, tex: '\bar{x}_{st}=W_1\,\bar{x}_1+W_2\,\bar{x}_2+W_3\,\bar{x}_3', a: [1, 0.1]}
+      - {largeur: 1000, tex: '\bar{x}_{st}=W_1\times \bar{x}_1+W_2\times \bar{x}_2+W_3\times \bar{x}_3', a: [1, 0.1]}
       - {largeur: 1000, tex: {fr: '=0{,}6\times 20+0{,}3\times 30+0{,}1\times 50', en: '=0.6\times 20+0.3\times 30+0.1\times 50'}, a: [1, 0.55]}
       - {largeur: 600, tex: '=12+9+5', a: [2, 0.1]}
     resultat: {tex: '=26', a: [2, 0.5]}
@@ -226,31 +226,35 @@ pages:
     enonce: {fr: "À montrer : l'estimateur est sans biais.", en: "To show: the estimator is unbiased."}
     lignes:
       - {tex: '\mathrm{E}(\bar{x}_h)=\mu_h'}
-      - {tex: '\mathrm{E}(\bar{x}_{st})={\sum}_h W_h\,\mathrm{E}(\bar{x}_h)={\sum}_h W_h\,\mu_h'}
-      - {tex: '={\sum}_h\dfrac{N_h}{N}\,\mu_h=\dfrac{1}{N}\,{\sum}_h N_h\,\mu_h'}
-      - {tex: '=\dfrac{1}{N}\,{\sum}_{i=1}^{N}x_i=\mu', encadre: true}
+      - {tex: '\mathrm{E}(\bar{x}_{st})={\sum}_h W_h\times \mathrm{E}(\bar{x}_h)={\sum}_h W_h\times \mu_h'}
+      - {tex: 'N\times\mathrm{E}(\bar{x}_{st})={\sum}_h\ N_h\times\mu_h\qquad (N\times W_h=N_h)'}
+      - {tex: {fr: 'N_h\times\mu_h=\text{somme des }x_i\text{ de la strate }h', en: 'N_h\times\mu_h=\text{sum of the }x_i\text{ in stratum }h'}}
+      - {tex: 'N\times\mathrm{E}(\bar{x}_{st})={\sum}_{i=1}^{N}x_i=N\times\mu\quad\Rightarrow\quad\mathrm{E}(\bar{x}_{st})=\mu', encadre: true}
     voix:
       fr: ["Démontrons que cette méthode vise juste. Il faut montrer que l'espérance de la moyenne stratifiée est égale à la moyenne de toute la population.",
-           "Dans la strate h, le tirage est aléatoire simple. On sait donc que l'espérance de sa moyenne d'échantillon est mu indice h, la vraie moyenne de la strate.",
-           "L'espérance d'une somme est la somme des espérances. L'espérance de la moyenne stratifiée est donc la somme des parts multipliées par les vraies moyennes.",
-           "On remplace chaque part par grand N indice h sur grand N, puis on sort un sur grand N de la somme.",
-           "Or, l'effectif d'une strate fois sa moyenne, c'est la somme de toutes ses valeurs. En ajoutant les strates, on obtient la somme de toute la population. Divisée par grand N, c'est mu. L'estimateur est sans biais."]
+           "Dans la strate h, le tirage est aléatoire simple. La vidéo trente-deux a montré que l'espérance de la moyenne d'échantillon est alors la vraie moyenne, ici mu indice h.",
+           "L'espérance d'une somme est la somme des espérances, et une constante sort de l'espérance. C'est la linéarité, vue dans le Parcours probabilités. Il reste la somme des parts multipliées par les vraies moyennes.",
+           "On multiplie les deux côtés par grand N. La part d'une strate est son effectif divisé par grand N. Donc grand N fois la part, c'est l'effectif de la strate.",
+           "Regardons un seul terme. La moyenne d'une strate est la somme de ses valeurs, divisée par son effectif. Donc l'effectif fois la moyenne redonne la somme des valeurs de la strate.",
+           "En ajoutant toutes les strates, on obtient la somme de toute la population, donc grand N fois mu. On divise les deux côtés par grand N, et il reste mu. L'estimateur est sans biais."]
       en: ["Let us prove that this method is on target. We must show that the expected value of the stratified mean equals the mean of the whole population.",
-           "In stratum h, the draw is simple random. So we know that the expected value of its sample mean is mu sub h, the true mean of the stratum.",
-           "The expected value of a sum is the sum of the expected values. So the expected value of the stratified mean is the sum of the shares times the true means.",
-           "We replace each share by capital N sub h over capital N, then we take one over capital N out of the sum.",
-           "Now, the size of a stratum times its mean is the sum of all its values. Adding the strata gives the sum over the whole population. Divided by capital N, it is mu. The estimator is unbiased."]
+           "In stratum h, the draw is simple random. Video thirty-two showed that the expected value of the sample mean is then the true mean, here mu sub h.",
+           "The expected value of a sum is the sum of the expected values, and a constant comes out of the expected value. This is linearity, seen in the Probability path. What remains is the sum of the shares times the true means.",
+           "We multiply both sides by capital N. The share of a stratum is its size divided by capital N. So capital N times the share is the size of the stratum.",
+           "Look at a single term. The mean of a stratum is the sum of its values divided by its size. So the size times the mean gives back the sum of the values in the stratum.",
+           "Adding all the strata gives the sum over the whole population, so capital N times mu. We divide both sides by capital N, and mu is left. The estimator is unbiased."]
 
   - type: demonstration
     titre: {fr: "DÉMONSTRATION", en: "PROOF"}
     sous_titre: {fr: "la variance coupée en deux", en: "the variance split in two"}
     enonce: {fr: "Dans la strate h, on coupe l'écart à la moyenne en deux.", en: "In stratum h, we split the gap to the mean in two."}
-    largeur_croquis: 320
+    largeur_croquis: 290
     lignes:
       - {tex: 'x-\mu=(x-\mu_h)+(\mu_h-\mu)'}
-      - {tex: {fr: '(x-\mu)^2=(x-\mu_h)^2+2\,(x-\mu_h)(\mu_h-\mu)+(\mu_h-\mu)^2', en: '(x-\mu)^2=(x-\mu_h)^2+2\,(x-\mu_h)(\mu_h-\mu)+(\mu_h-\mu)^2'}}
+      - {tex: {fr: '(x-\mu)^2=(x-\mu_h)^2+2\times (x-\mu_h)\times(\mu_h-\mu)+(\mu_h-\mu)^2', en: '(x-\mu)^2=(x-\mu_h)^2+2\times (x-\mu_h)\times(\mu_h-\mu)+(\mu_h-\mu)^2'}}
+      - {tex: {fr: '\text{en moyenne :}\quad 2\times(\mu_h-\mu_h)\times(\mu_h-\mu)=0', en: '\text{on average:}\quad 2\times(\mu_h-\mu_h)\times(\mu_h-\mu)=0'}}
       - {tex: {fr: '\text{moyenne dans }h:\quad \sigma_h^2+0+(\mu_h-\mu)^2', en: '\text{mean within }h:\quad \sigma_h^2+0+(\mu_h-\mu)^2'}}
-      - {tex: '\sigma^2={\sum}_h W_h\,\sigma_h^2+{\sum}_h W_h\,(\mu_h-\mu)^2', encadre: true}
+      - {tex: '\sigma^2={\sum}_h W_h\times \sigma_h^2+{\sum}_h W_h\times (\mu_h-\mu)^2', encadre: true}
     croquis:
       - {forme: fleche, de: [0, 30], vers: [105, 30], a: [0, 0.4]}
       - {forme: segment, de: [15, 22], vers: [15, 38], couleur: jaune, a: [1, 0.1]}
@@ -265,31 +269,33 @@ pages:
       fr: ["Pourquoi stratifier rend-il l'estimation plus précise ? La réponse est dans la variance. Prenons un individu de la strate h, et regardons son écart à la moyenne générale mu.",
            "On passe par la moyenne de sa strate. L'écart de x à mu est l'écart de x à la moyenne de sa strate, plus l'écart de cette moyenne à mu. Sur le croquis, on met deux flèches bout à bout.",
            "On élève au carré. On obtient le premier carré, plus le double produit, plus le second carré.",
-           "On prend la moyenne dans la strate. Le premier carré donne la variance de la strate. Le double produit disparaît, car les écarts à une moyenne s'annulent en moyenne. Le dernier carré est constant, il reste tel quel.",
-           "On réunit les strates avec leurs parts. La variance totale est la somme de deux morceaux. La variance dans les strates, plus la variance entre les strates."]
+           "On prend la moyenne de tout cela dans la strate. Commençons par le double produit. L'écart de mu h à mu est le même pour toute la strate. Et la moyenne de x moins mu h, c'est mu h moins mu h, donc zéro. Le double produit disparaît.",
+           "La moyenne du premier carré est, par définition, la variance de la strate, vue dans la vidéo neuf. Le dernier carré est constant, il reste tel quel.",
+           "Pour réunir les strates, on fait la moyenne de ces résultats, chacun pondéré par la part de sa strate. La variance totale est la somme de deux morceaux. La variance dans les strates, plus la variance entre les strates."]
       en: ["Why does stratifying make the estimate more precise? The answer lies in the variance. Take an individual of stratum h, and look at the gap to the overall mean mu.",
            "We go through the mean of the stratum. The gap from x to mu is the gap from x to the mean of its stratum, plus the gap from that mean to mu. On the sketch, we put two arrows end to end.",
            "We square it. We get the first square, plus the double product, plus the second square.",
-           "We take the mean within the stratum. The first square gives the variance of the stratum. The double product vanishes, because gaps to a mean cancel out on average. The last square is constant, it stays as it is.",
-           "We combine the strata with their shares. The total variance is the sum of two pieces. The variance within the strata, plus the variance between the strata."]
+           "We take the mean of all this within the stratum. Start with the double product. The gap from mu h to mu is the same for the whole stratum. And the mean of x minus mu h is mu h minus mu h, so zero. The double product vanishes.",
+           "The mean of the first square is, by definition, the variance of the stratum, seen in video nine. The last square is constant, it stays as it is.",
+           "To combine the strata, we average these results, each one weighted by the share of its stratum. The total variance is the sum of two pieces. The variance within the strata, plus the variance between the strata."]
 
   - type: demonstration
     titre: {fr: "DÉMONSTRATION", en: "PROOF"}
     sous_titre: {fr: "la variance du plan stratifié", en: "the variance of the stratified design"}
     enonce: {fr: "Les tirages des strates sont indépendants : les variances s'ajoutent.", en: "The draws in the strata are independent: the variances add up."}
     lignes:
-      - {tex: 'V(\bar{x}_{st})={\sum}_h W_h^2\,V(\bar{x}_h)={\sum}_h W_h^2\,\dfrac{\sigma_h^2}{n_h}'}
-      - {tex: {fr: 'n_h=n\,W_h\ :\qquad {\sum}_h W_h^2\,\dfrac{\sigma_h^2}{n\,W_h}', en: 'n_h=n\,W_h:\qquad {\sum}_h W_h^2\,\dfrac{\sigma_h^2}{n\,W_h}'}}
-      - {tex: 'V_{prop}=\dfrac{1}{n}\,{\sum}_h W_h\,\sigma_h^2\ \leq\ \dfrac{\sigma^2}{n}', encadre: true}
+      - {tex: '\mathrm{Var}(\bar{x}_{st})={\sum}_h W_h^2\times \mathrm{Var}(\bar{x}_h)={\sum}_h W_h^2\times \dfrac{\sigma_h^2}{n_h}'}
+      - {tex: {fr: 'n_h=n\times W_h\ :\qquad {\sum}_h W_h^2\times \dfrac{\sigma_h^2}{n\times W_h}', en: 'n_h=n\times W_h:\qquad {\sum}_h W_h^2\times \dfrac{\sigma_h^2}{n\times W_h}'}}
+      - {tex: 'V_{prop}=\dfrac{1}{n}\times {\sum}_h W_h\times \sigma_h^2\ \leq\ \dfrac{\sigma^2}{n}', encadre: true}
     voix:
-      fr: ["Calculons maintenant la variance de la moyenne stratifiée. Les tirages des strates sont indépendants, donc les variances s'ajoutent.",
-           "Un facteur sort d'une variance au carré. On obtient la somme des parts au carré, fois la variance de chaque moyenne, sigma h au carré divisé par n h.",
-           "Avec l'allocation proportionnelle, on remplace n h par n fois la part. Une part se simplifie.",
-           "Il reste un sur n, fois la somme des parts multipliées par les variances des strates. C'est seulement la variance dans les strates. Le morceau entre les strates a disparu. Le plan proportionnel n'est donc jamais moins précis que le tirage aléatoire simple."]
-      en: ["Now let us compute the variance of the stratified mean. The draws in the strata are independent, so the variances add up.",
-           "A factor comes out of a variance squared. We get the sum of the squared shares, times the variance of each mean, sigma h squared divided by n h.",
-           "With proportional allocation, we replace n h by n times the share. One share cancels out.",
-           "What remains is one over n, times the sum of the shares multiplied by the variances of the strata. It is only the variance within the strata. The piece between the strata is gone. So the proportional design is never less precise than simple random sampling."]
+      fr: ["Calculons maintenant la variance de la moyenne stratifiée. Les tirages des strates sont indépendants, donc les variances s'ajoutent, comme dans le Parcours probabilités.",
+           "Une constante sort d'une variance au carré, car la variance est une moyenne de carrés. Et la vidéo trente-trois a montré que la variance d'une moyenne est la variance divisée par le nombre de tirages. Ici, c'est sigma h au carré divisé par n h.",
+           "Avec l'allocation proportionnelle, on remplace n h par n fois la part. En haut, la part est au carré, en bas elle est simple. Une part se simplifie.",
+           "Il reste un sur n, fois la somme des parts multipliées par les variances des strates. C'est seulement la variance dans les strates. Le morceau entre les strates a disparu. Or ce morceau est une somme de carrés, il n'est jamais négatif. Le plan proportionnel n'est donc jamais moins précis que le tirage aléatoire simple."]
+      en: ["Now let us compute the variance of the stratified mean. The draws in the strata are independent, so the variances add up, as in the Probability path.",
+           "A constant comes out of a variance squared, because a variance is a mean of squares. And video thirty-three showed that the variance of a mean is the variance divided by the number of draws. Here, it is sigma h squared divided by n h.",
+           "With proportional allocation, we replace n h by n times the share. The share is squared on top, and simple at the bottom. One share cancels out.",
+           "What remains is one over n, times the sum of the shares multiplied by the variances of the strata. It is only the variance within the strata. The piece between the strata is gone. That piece is a sum of squares, it is never negative. So the proportional design is never less precise than simple random sampling."]
 
   - type: tableau
     titre: {fr: "EXEMPLE 1.4", en: "EXAMPLE 1.4"}
@@ -322,7 +328,7 @@ pages:
     hypotheses:
       fr: "Allocation de Neyman : le partage des n tirages qui rend la variance la plus petite possible.\nOn tire plus dans une strate si elle est grande, ou si ses valeurs sont dispersées."
       en: "Neyman allocation: the split of the n draws that makes the variance as small as possible.\nDraw more in a stratum if it is large, or if its values are spread out."
-    formule: 'n_h=n\,\dfrac{W_h\,\sigma_h}{\sum_k W_k\,\sigma_k}\qquad V_{min}=\dfrac{1}{n}\left(\sum_h W_h\,\sigma_h\right)^2'
+    formule: 'n_h=n\times \dfrac{W_h\times \sigma_h}{\sum_k W_k\times \sigma_k}\qquad V_{min}=\dfrac{1}{n}\times\left(\sum_h W_h\times \sigma_h\right)^2'
     lecture: {fr: "Part × écart-type, ramené au total", en: "Share × standard deviation, over the total"}
     voix:
       fr: ["Peut-on faire encore mieux ? Oui, avec l'allocation de Neyman. C'est le partage des tirages qui rend la variance la plus petite possible. On tire plus dans une strate si elle est grande, ou si ses valeurs sont très dispersées.",
@@ -332,31 +338,49 @@ pages:
 
   - type: demonstration
     titre: {fr: "DÉMONSTRATION", en: "PROOF"}
-    sous_titre: {fr: "Neyman est le meilleur partage", en: "Neyman is the best split"}
+    sous_titre: {fr: "l'inégalité de Cauchy-Schwarz", en: "the Cauchy-Schwarz inequality"}
     lignes:
-      - {tex: '\left({\sum}_h\, a_h\,b_h\right)^2\leq\ {\sum}_h\, a_h^2\times{\sum}_h\, b_h^2'}
-      - {tex: 'a_h=\dfrac{W_h\,\sigma_h}{\sqrt{n_h}}\qquad b_h=\sqrt{n_h}\qquad a_h\,b_h=W_h\,\sigma_h'}
-      - {tex: '\left({\sum}_h W_h\,\sigma_h\right)^2\leq\ {\sum}_h\dfrac{W_h^2\,\sigma_h^2}{n_h}\times{\sum}_h n_h=V(\bar{x}_{st})\times n'}
-      - {tex: 'V(\bar{x}_{st})\geq\dfrac{1}{n}\left({\sum}_h W_h\,\sigma_h\right)^2', encadre: true}
-      - {tex: {fr: '\text{égalité si}\ \ \dfrac{a_h}{b_h}=\dfrac{W_h\,\sigma_h}{n_h}\ \ \text{est constant}', en: '\text{equality if}\ \ \dfrac{a_h}{b_h}=\dfrac{W_h\,\sigma_h}{n_h}\ \ \text{is constant}'}}
+      - {tex: 'A={\sum}_h\ a_h^2\qquad B={\sum}_h\ b_h^2\qquad P={\sum}_h\ a_h\times b_h'}
+      - {tex: '0\leq{\sum}_h\ (a_h-t\times b_h)^2=A-2\times t\times P+t^2\times B'}
+      - {tex: 't=\dfrac{P}{B}:\qquad A-2\times\dfrac{P^2}{B}+\dfrac{P^2}{B}=A-\dfrac{P^2}{B}\geq 0'}
+      - {tex: 'P^2\leq A\times B', encadre: true}
     voix:
-      fr: ["Démontrons que ce partage est le meilleur. On utilise l'inégalité de Cauchy-Schwarz. Le carré d'une somme de produits ne dépasse jamais le produit des deux sommes de carrés.",
+      fr: ["Pour montrer que ce partage est le meilleur, il nous faut un outil, l'inégalité de Cauchy-Schwarz. Démontrons-la d'abord. On prend deux listes de nombres, a h et b h. On note grand A la somme des carrés des a h, grand B la somme des carrés des b h, et grand P la somme des produits.",
+           "Voici l'astuce. Une somme de carrés n'est jamais négative, quel que soit le nombre t. On développe chaque carré, a h au carré, moins deux fois t fois a h fois b h, plus t au carré fois b h au carré. En additionnant, on retrouve A, P et B.",
+           "Cela vaut pour tout t, donc on choisit celui qui nous arrange, P divisé par B. Moins deux fois P au carré sur B, plus une fois P au carré sur B, il reste moins P au carré sur B.",
+           "On multiplie par B, qui est positif. Le carré de la somme des produits ne dépasse jamais A fois B. Et l'égalité demande que tous les carrés soient nuls, donc que chaque a h soit égal à t fois b h. Retiens cela, on s'en sert tout de suite."]
+      en: ["To show that this split is the best one, we need a tool, the Cauchy-Schwarz inequality. Let us prove it first. Take two lists of numbers, a h and b h. We call capital A the sum of the squares of the a h, capital B the sum of the squares of the b h, and capital P the sum of the products.",
+           "Here is the trick. A sum of squares is never negative, whatever the number t. We expand each square, a h squared, minus two times t times a h times b h, plus t squared times b h squared. Adding them up, we find A, P and B again.",
+           "This holds for every t, so we choose the one that suits us, P divided by B. Minus two times P squared over B, plus one time P squared over B, leaves minus P squared over B.",
+           "We multiply by B, which is positive. The square of the sum of the products never exceeds A times B. And equality requires all the squares to be zero, so each a h must equal t times b h. Remember this, we use it right away."]
+
+  - type: demonstration
+    titre: {fr: "DÉMONSTRATION", en: "PROOF"}
+    sous_titre: {fr: "Neyman est le meilleur partage", en: "Neyman is the best split"}
+    enonce: {fr: "Le carré de P ne dépasse jamais A fois B : choisissons les a et les b.", en: "The square of P never exceeds A times B: let us choose the a's and b's."}
+    lignes:
+      - {tex: 'a_h=\dfrac{W_h\times \sigma_h}{\sqrt{n_h}}\qquad b_h=\sqrt{n_h}\qquad a_h\times b_h=W_h\times \sigma_h'}
+      - {tex: '\left({\sum}_h W_h\times \sigma_h\right)^2\leq\ {\sum}_h\dfrac{W_h^2\times \sigma_h^2}{n_h}\times{\sum}_h n_h=\mathrm{Var}(\bar{x}_{st})\times n'}
+      - {tex: '\mathrm{Var}(\bar{x}_{st})\geq\dfrac{1}{n}\times\left({\sum}_h W_h\times \sigma_h\right)^2', encadre: true}
+      - {tex: {fr: '\text{égalité si }n_h\text{ est proportionnel à }W_h\times\sigma_h', en: '\text{equality if }n_h\text{ is proportional to }W_h\times\sigma_h'}}
+    voix:
+      fr: ["Démontrons maintenant que le partage de Neyman est le meilleur. On part de l'inégalité que l'on vient d'établir. Le carré d'une somme de produits ne dépasse jamais le produit des deux sommes de carrés.",
            "On choisit a h égal à la part fois l'écart-type, divisé par racine de n h. On choisit b h égal à racine de n h. Leur produit est simplement la part fois l'écart-type.",
-           "L'inégalité s'écrit alors ainsi. À droite, la première somme est exactement la variance de la moyenne stratifiée. La deuxième somme est le nombre total de tirages, n.",
+           "L'inégalité s'écrit alors ainsi. À droite, la première somme est exactement la variance de la moyenne stratifiée, calculée tout à l'heure. La deuxième somme est le nombre total de tirages, n.",
            "On divise par n. Quel que soit le partage, la variance ne descend jamais sous cette valeur.",
-           "Et la valeur est atteinte quand le rapport de a h à b h est constant, donc quand n h est proportionnel à la part fois l'écart-type. C'est exactement le partage de Neyman."]
-      en: ["Let us prove that this split is the best one. We use the Cauchy-Schwarz inequality. The square of a sum of products never exceeds the product of the two sums of squares.",
+           "Et la valeur est atteinte quand le rapport de a h à b h est constant, donc quand n h est proportionnel à la part fois l'écart-type. Comme les n h ont pour somme n, on obtient exactement le partage de Neyman."]
+      en: ["Now let us prove that the Neyman split is the best one. We start from the inequality we have just established. The square of a sum of products never exceeds the product of the two sums of squares.",
            "We choose a h equal to the share times the standard deviation, divided by the square root of n h. We choose b h equal to the square root of n h. Their product is simply the share times the standard deviation.",
-           "The inequality then reads like this. On the right, the first sum is exactly the variance of the stratified mean. The second sum is the total number of draws, n.",
+           "The inequality then reads like this. On the right, the first sum is exactly the variance of the stratified mean, computed a moment ago. The second sum is the total number of draws, n.",
            "We divide by n. Whatever the split, the variance never goes below this value.",
-           "And this value is reached when the ratio of a h to b h is constant, so when n h is proportional to the share times the standard deviation. This is exactly the Neyman split."]
+           "And this value is reached when the ratio of a h to b h is constant, so when n h is proportional to the share times the standard deviation. Since the n h add up to n, we get exactly the Neyman split."]
 
   - type: calcul
     titre: {fr: "EXEMPLE 1.5", en: "EXAMPLE 1.5"}
     sous_titre: {fr: "Neyman pour la ville", en: "Neyman for the city"}
     ecriture: main
     lignes:
-      - {largeur: 1290, tex: {fr: 'W_h\,\sigma_h:\quad 0{,}6\times 5=3\qquad 0{,}3\times 10=3\qquad 0{,}1\times 20=2', en: 'W_h\,\sigma_h:\quad 0.6\times 5=3\qquad 0.3\times 10=3\qquad 0.1\times 20=2'}, a: [0, 0.2]}
+      - {largeur: 1290, tex: {fr: 'W_h\times \sigma_h:\quad 0{,}6\times 5=3\qquad 0{,}3\times 10=3\qquad 0{,}1\times 20=2', en: 'W_h\times \sigma_h:\quad 0.6\times 5=3\qquad 0.3\times 10=3\qquad 0.1\times 20=2'}, a: [0, 0.2]}
       - {largeur: 1290, tex: 'n_1=n_2=200\times\dfrac{3}{8}=75\qquad n_3=200\times\dfrac{2}{8}=50', a: [1, 0.2]}
       - {largeur: 900, tex: {fr: 'V_{min}=\dfrac{(3+3+2)^2}{200}=\dfrac{64}{200}=0{,}32', en: 'V_{min}=\dfrac{(3+3+2)^2}{200}=\dfrac{64}{200}=0.32'}, a: [2, 0.1]}
     resultat: {tex: {fr: '\sqrt{0{,}32}\approx 0{,}57', en: '\sqrt{0.32}\approx 0.57'}, a: [2, 0.7]}
@@ -521,7 +545,7 @@ pages:
     hypotheses:
       fr: "Effet de plan : la variance obtenue avec le plan, divisée par celle du tirage aléatoire simple de même taille.\nRho : la corrélation entre deux individus de la même grappe.\nHypothèse : des grappes de même taille b, entièrement interrogées."
       en: "Design effect: the variance under the design, divided by the variance of a simple random sample of the same size.\nRho: the correlation between two individuals of the same cluster.\nAssumption: clusters of equal size b, fully interviewed."
-    formule: '\mathrm{deff}=1+(b-1)\,\rho\qquad n_{\mathrm{eff}}=\dfrac{n}{\mathrm{deff}}'
+    formule: '\mathrm{deff}=1+(b-1)\times \rho\qquad n_{\mathrm{eff}}=\dfrac{n}{\mathrm{deff}}'
     lecture: {fr: "Taille efficace : ce que valent les n réponses", en: "Effective size: what the n answers are worth"}
     voix:
       fr: ["Définition. L'effet de plan est la variance obtenue avec le plan, divisée par la variance d'un tirage aléatoire simple de même taille. La lettre rho désigne la corrélation entre deux individus de la même grappe. On suppose que toutes les grappes ont la même taille, b, et qu'on y interroge tout le monde.",
@@ -532,33 +556,35 @@ pages:
   - type: demonstration
     titre: {fr: "DÉMONSTRATION", en: "PROOF"}
     sous_titre: {fr: "d'où vient 1 + (b − 1) rho", en: "where 1 + (b − 1) rho comes from"}
-    enonce: {fr: "Variance d'une somme : variances + covariances des paires.", en: "Variance of a sum: variances + covariances of the pairs."}
     largeur_croquis: 330
     lignes:
-      - {tex: 'V(x_1+\cdots+x_b)=b\,\sigma^2+b\,(b-1)\,\rho\,\sigma^2'}
-      - {tex: {fr: 'V(\text{moyenne})=\dfrac{b\,\sigma^2\,[1+(b-1)\rho]}{b^2}=\dfrac{\sigma^2}{b}\,[1+(b-1)\rho]', en: 'V(\text{mean})=\dfrac{b\,\sigma^2\,[1+(b-1)\rho]}{b^2}=\dfrac{\sigma^2}{b}\,[1+(b-1)\rho]'}}
-      - {tex: 'V(\bar{x})=\dfrac{1}{m}\times\dfrac{\sigma^2}{b}\,[1+(b-1)\rho]\qquad (n=m\,b)'}
-      - {tex: 'V(\bar{x})=\dfrac{\sigma^2}{n}\,[1+(b-1)\,\rho]', encadre: true}
+      - {tex: '\mathrm{Cov}(x_i,\,x_j)=\rho\times\sigma\times\sigma=\rho\times\sigma^2', a: [1, 0.4]}
+      - {tex: '\mathrm{Var}(x_1+\cdots+x_b)=b\times\sigma^2+b\times(b-1)\times\rho\times\sigma^2', a: [2, 0.1]}
+      - {tex: {fr: '=b\times\sigma^2\times D\quad\text{avec}\ \ D=1+(b-1)\times\rho', en: '=b\times\sigma^2\times D\quad\text{with}\ \ D=1+(b-1)\times\rho'}, a: [3, 0.1]}
+      - {tex: {fr: '\text{moyenne d''une grappe :}\ \ \dfrac{b\times\sigma^2\times D}{b^2}=\dfrac{\sigma^2}{b}\times D', en: '\text{mean of one cluster:}\ \ \dfrac{b\times\sigma^2\times D}{b^2}=\dfrac{\sigma^2}{b}\times D'}, a: [4, 0.1]}
+      - {tex: '\mathrm{Var}(\bar{x})=\dfrac{1}{m}\times\dfrac{\sigma^2}{b}\times D=\dfrac{\sigma^2}{n}\times D', a: [5, 0.1], encadre: true}
     croquis:
-      - {forme: cercle, centre: [20, 80], rayon: 9, couleur: bleu, a: [1, 0.1]}
-      - {forme: cercle, centre: [80, 80], rayon: 9, couleur: bleu, a: [1, 0.15]}
-      - {forme: cercle, centre: [20, 25], rayon: 9, couleur: bleu, a: [1, 0.2]}
-      - {forme: cercle, centre: [80, 25], rayon: 9, couleur: bleu, a: [1, 0.25]}
-      - {forme: fleche, de: [32, 80], vers: [68, 80], couleur: jaune, a: [1, 0.55]}
-      - {forme: fleche, de: [20, 68], vers: [20, 38], couleur: jaune, a: [1, 0.6]}
-      - {forme: fleche, de: [30, 70], vers: [70, 36], couleur: jaune, a: [1, 0.65]}
-      - {forme: formule, tex: '\rho', position: [58, 64], couleur: jaune, a: [1, 0.75]}
+      - {forme: cercle, centre: [20, 80], rayon: 9, couleur: bleu, a: [2, 0.1]}
+      - {forme: cercle, centre: [80, 80], rayon: 9, couleur: bleu, a: [2, 0.15]}
+      - {forme: cercle, centre: [20, 25], rayon: 9, couleur: bleu, a: [2, 0.2]}
+      - {forme: cercle, centre: [80, 25], rayon: 9, couleur: bleu, a: [2, 0.25]}
+      - {forme: fleche, de: [32, 80], vers: [68, 80], couleur: jaune, a: [2, 0.55]}
+      - {forme: fleche, de: [20, 68], vers: [20, 38], couleur: jaune, a: [2, 0.6]}
+      - {forme: fleche, de: [30, 70], vers: [70, 36], couleur: jaune, a: [2, 0.65]}
+      - {forme: formule, tex: '\rho', position: [58, 64], couleur: jaune, a: [2, 0.75]}
     voix:
-      fr: ["D'où vient cette formule ? Rappelle-toi la variance d'une somme. On ajoute toutes les variances, puis les covariances de toutes les paires.",
+      fr: ["D'où vient cette formule ? Rappelle-toi la variance d'une somme, vue dans le Parcours probabilités. On ajoute toutes les variances, puis les covariances de toutes les paires.",
+           "Commençons par une paire. La corrélation est la covariance divisée par le produit des deux écarts-types, on l'a vu dans la vidéo treize. Les deux écarts-types valent sigma, donc la covariance vaut rho fois sigma au carré.",
            "Dans une grappe, il y a b individus, donc b fois sigma au carré. Chacun des b individus forme une paire avec les b moins un autres. Cela fait b fois b moins un paires, et chaque covariance vaut rho fois sigma au carré.",
-           "Pour la moyenne de la grappe, on divise la somme par b, donc la variance par b au carré. On met b sigma au carré en facteur, et un b se simplifie.",
-           "On fait ensuite la moyenne de m grappes tirées indépendamment. La variance est encore divisée par m. Et m fois b, c'est n, le nombre total de réponses.",
-           "Il reste sigma au carré sur n, la variance du tirage aléatoire simple, multipliée par un plus b moins un fois rho. C'est l'effet de plan."]
-      en: ["Where does this formula come from? Recall the variance of a sum. We add all the variances, then the covariances of all the pairs.",
+           "On met b fois sigma au carré en facteur. Il reste un crochet, un plus b moins un fois rho, que l'on note grand D.",
+           "Pour la moyenne de la grappe, on divise la somme par b. La variance est alors divisée par b au carré, car une constante sort au carré. Un b se simplifie.",
+           "On fait ensuite la moyenne de m grappes tirées indépendamment, donc la variance est divisée par m. Or m fois b, c'est n, le nombre total de réponses. On retrouve sigma au carré sur n, la variance du tirage aléatoire simple, multipliée par grand D. Voilà l'effet de plan."]
+      en: ["Where does this formula come from? Recall the variance of a sum, seen in the Probability path. We add all the variances, then the covariances of all the pairs.",
+           "Start with one pair. The correlation is the covariance divided by the product of the two standard deviations, as seen in video thirteen. Both standard deviations are sigma, so the covariance is rho times sigma squared.",
            "In a cluster, there are b individuals, so b times sigma squared. Each of the b individuals forms a pair with the b minus one others. That makes b times b minus one pairs, and each covariance is rho times sigma squared.",
-           "For the mean of the cluster, we divide the sum by b, so the variance by b squared. We factor out b sigma squared, and one b cancels out.",
-           "We then take the mean of m clusters drawn independently. The variance is divided by m once more. And m times b is n, the total number of answers.",
-           "What remains is sigma squared over n, the variance of simple random sampling, multiplied by one plus b minus one times rho. This is the design effect."]
+           "We factor out b times sigma squared. A bracket is left, one plus b minus one times rho, which we call capital D.",
+           "For the mean of the cluster, we divide the sum by b. The variance is then divided by b squared, because a constant comes out squared. One b cancels out.",
+           "We then take the mean of m clusters drawn independently, so the variance is divided by m. And m times b is n, the total number of answers. We find sigma squared over n, the variance of simple random sampling, multiplied by capital D. That is the design effect."]
 
   - type: calcul
     titre: {fr: "EXEMPLE 2.1", en: "EXAMPLE 2.1"}
@@ -567,7 +593,7 @@ pages:
     cartouche: {fr: "m = 10, b = 20, n = 200, variance 169, rho = 0,05.", en: "m = 10, b = 20, n = 200, variance 169, rho = 0.05."}
     lignes:
       - {largeur: 1000, tex: {fr: '\mathrm{deff}=1+(20-1)\times 0{,}05=1+0{,}95=1{,}95', en: '\mathrm{deff}=1+(20-1)\times 0.05=1+0.95=1.95'}, a: [0, 0.4]}
-      - {largeur: 1000, tex: {fr: 'V(\bar{x})=0{,}845\times 1{,}95\approx 1{,}648\qquad \sqrt{1{,}648}\approx 1{,}28', en: 'V(\bar{x})=0.845\times 1.95\approx 1.648\qquad \sqrt{1.648}\approx 1.28'}, a: [1, 0.1]}
+      - {largeur: 1000, tex: {fr: '\mathrm{Var}(\bar{x})=0{,}845\times 1{,}95\approx 1{,}648\qquad \sqrt{1{,}648}\approx 1{,}28', en: '\mathrm{Var}(\bar{x})=0.845\times 1.95\approx 1.648\qquad \sqrt{1.648}\approx 1.28'}, a: [1, 0.1]}
     resultat: {tex: {fr: 'n_{\mathrm{eff}}=\dfrac{200}{1{,}95}\approx 103', en: 'n_{\mathrm{eff}}=\dfrac{200}{1.95}\approx 103'}, a: [2, 0.1], largeur: 520}
     voix:
       fr: ["Calculons pour la ville. Vingt moins un égale dix-neuf. Dix-neuf fois zéro virgule zéro cinq égale zéro virgule quatre-vingt-quinze. L'effet de plan est donc un virgule quatre-vingt-quinze.",
@@ -688,7 +714,7 @@ pages:
     hypotheses:
       fr: "Poids de sondage de l'individu i : l'inverse de sa probabilité d'inclusion.\nIl dit combien d'individus de la population chaque réponse représente."
       en: "Sampling weight of individual i: the inverse of the inclusion probability.\nIt tells how many individuals of the population each answer stands for."
-    formule: '\hat{T}=\sum_{i\in S}d_i\,x_i\qquad \bar{x}_d=\dfrac{\sum_{i\in S}d_i\,x_i}{\sum_{i\in S}d_i}\qquad d_i=\dfrac{1}{\pi_i}'
+    formule: '\hat{T}=\sum_{i\in S}d_i\times x_i\qquad \bar{x}_d=\dfrac{\sum_{i\in S}d_i\times x_i}{\sum_{i\in S}d_i}\qquad d_i=\dfrac{1}{\pi_i}'
     lecture: {fr: "Total estimé, puis moyenne pondérée", en: "Estimated total, then weighted mean"}
     voix:
       fr: ["Définition. Le poids de sondage d'un individu est l'inverse de sa probabilité d'inclusion. Il dit combien d'individus de la population chaque réponse représente. Si tu as une chance sur cent d'être interrogé, tu parles pour cent personnes.",
@@ -725,19 +751,19 @@ pages:
     enonce: {fr: "On note I = 1 si l'individu i est tiré, et I = 0 sinon.", en: "We write I = 1 if individual i is drawn, and I = 0 otherwise."}
     lignes:
       - {tex: '\mathrm{E}(I_i)=1\times\pi_i+0\times(1-\pi_i)=\pi_i'}
-      - {tex: '\hat{T}={\sum}_{i\in S}\dfrac{x_i}{\pi_i}={\sum}_{i=1}^{N}I_i\,\dfrac{x_i}{\pi_i}'}
-      - {tex: '\mathrm{E}(\hat{T})={\sum}_{i=1}^{N}\mathrm{E}(I_i)\,\dfrac{x_i}{\pi_i}={\sum}_{i=1}^{N}\pi_i\,\dfrac{x_i}{\pi_i}'}
+      - {tex: '\hat{T}={\sum}_{i\in S}\dfrac{x_i}{\pi_i}={\sum}_{i=1}^{N}I_i\times \dfrac{x_i}{\pi_i}'}
+      - {tex: '\mathrm{E}(\hat{T})={\sum}_{i=1}^{N}\mathrm{E}(I_i)\times \dfrac{x_i}{\pi_i}={\sum}_{i=1}^{N}\pi_i\times \dfrac{x_i}{\pi_i}'}
       - {tex: '\mathrm{E}(\hat{T})={\sum}_{i=1}^{N}x_i=T', encadre: true}
     voix:
       fr: ["Pourquoi l'inverse de la probabilité, et pas autre chose ? Donnons à chaque individu de la population un interrupteur. Il vaut un si l'individu est tiré, et zéro sinon.",
            "Son espérance est un fois pi i, plus zéro fois un moins pi i. Elle vaut donc pi i, la probabilité d'inclusion.",
            "Le total estimé est une somme sur l'échantillon. Grâce aux interrupteurs, on l'écrit comme une somme sur toute la population. Les absents comptent pour zéro.",
-           "On prend l'espérance. Les valeurs x i et les probabilités pi i sont fixes, seuls les interrupteurs dépendent du hasard. On remplace chaque espérance par pi i.",
+           "On prend l'espérance, terme par terme. Les valeurs x i et les probabilités pi i sont fixes, seuls les interrupteurs dépendent du hasard. Ce qui est fixe sort de l'espérance. On remplace chaque espérance par pi i.",
            "Les deux pi i se simplifient, et il reste la somme de toutes les valeurs, le vrai total. Cela marche pour n'importe quel plan, à condition que chaque probabilité soit strictement positive."]
       en: ["Why the inverse of the probability, and not something else? Let us give each individual of the population a switch. It equals one if the individual is drawn, and zero otherwise.",
            "Its expected value is one times pi i, plus zero times one minus pi i. So it equals pi i, the inclusion probability.",
            "The estimated total is a sum over the sample. Thanks to the switches, we write it as a sum over the whole population. Those who are absent count for zero.",
-           "We take the expected value. The values x i and the probabilities pi i are fixed, only the switches depend on chance. We replace each expected value by pi i.",
+           "We take the expected value, term by term. The values x i and the probabilities pi i are fixed, only the switches depend on chance. What is fixed comes out of the expected value. We replace each expected value by pi i.",
            "The two pi i cancel out, and what remains is the sum of all the values, the true total. It works for any design, provided that every probability is strictly positive."]
 
   - type: calcul
@@ -883,7 +909,7 @@ pages:
   - type: retenir
     bruitages: [{nom: jingle, a: [2, 1.0, 0.4], volume: 2.5}]
     pause_fin: 3.0
-    formule: 'd_i=\dfrac{1}{\pi_i}\qquad \bar{x}_d=\dfrac{\sum d_i\,x_i}{\sum d_i}'
+    formule: 'd_i=\dfrac{1}{\pi_i}\qquad \bar{x}_d=\dfrac{\sum d_i\times x_i}{\sum d_i}'
     phrase:
       fr: "Une réponse représente autant de personnes que l'inverse de sa probabilité d'être tirée."
       en: "An answer stands for as many people as the inverse of its probability of being drawn."

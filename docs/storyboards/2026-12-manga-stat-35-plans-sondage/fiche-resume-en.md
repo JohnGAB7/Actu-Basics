@@ -6,27 +6,27 @@ Statistics path, video 35 · Skill S6.04 · Prerequisites: videos 2, 9 and 33
 
 ## 1. Sampling design and stratification
 
-**Definitions.** A **sampling design** is the rule, written in advance, that gives each possible sample its probability of being drawn. The **inclusion probability** π(i) is the probability that individual i is in the sample; it must be strictly positive for everyone. Simple random sampling: π(i) = n ÷ N and V(x̄) = σ² ÷ n.
+**Definitions.** A **sampling design** is the rule, written in advance, that gives each possible sample its probability of being drawn. The **inclusion probability** π(i) is the probability that individual i is in the sample; it must be strictly positive for everyone. Simple random sampling: π(i) = n ÷ N and Var(x̄) = σ² ÷ n.
 
-**Stratified sampling.** Split the population into strata and take an independent simple random draw in **every** stratum. Unbiased estimator: x̄(st) = Σ W(h) x̄(h).
+**Stratified sampling.** Split the population into strata and take an independent simple random draw in **every** stratum. Unbiased estimator: x̄(st) = Σ W(h) × x̄(h).
 
 | Design | Draws in stratum h | Variance of the mean | City (n = 200) |
 |---|---|---|---|
 | Simple random | by chance | σ² ÷ n | 169 ÷ 200 = 0.845 |
-| Proportional | n W(h) | (1 ÷ n) Σ W(h) σ(h)² | 85 ÷ 200 = 0.425 |
-| Neyman | n W(h) σ(h) ÷ Σ W(k) σ(k) | (1 ÷ n) (Σ W(h) σ(h))² | 64 ÷ 200 = 0.32 |
+| Proportional | n × W(h) | (1 ÷ n) × Σ W(h) × σ(h)² | 85 ÷ 200 = 0.425 |
+| Neyman | n × W(h) × σ(h) ÷ Σ W(k) × σ(k) | (1 ÷ n) × (Σ W(h) × σ(h))² | 64 ÷ 200 = 0.32 |
 
-**Why it helps.** σ² = Σ W(h) σ(h)² + Σ W(h) (μ(h) − μ)²: variance **within** the strata, plus variance **between** the strata. The proportional design removes the second one (here 169 = 85 + 84).
+**Why it helps.** σ² = Σ W(h) × σ(h)² + Σ W(h) × (μ(h) − μ)²: variance **within** the strata, plus variance **between** the strata. The proportional design removes the second one (here 169 = 85 + 84).
 
-**Neyman is optimal.** Cauchy-Schwarz with a(h) = W(h) σ(h) ÷ √n(h) and b(h) = √n(h): (Σ W(h) σ(h))² ≤ V × n, with equality if n(h) is proportional to W(h) σ(h).
+**Neyman is optimal.** For every t, Σ (a(h) − t × b(h))² ≥ 0; with t = P ÷ B, this gives P² ≤ A × B (Cauchy-Schwarz; A, B: sums of squares, P: sum of products). Take a(h) = W(h) × σ(h) ÷ √n(h) and b(h) = √n(h): (Σ W(h) × σ(h))² ≤ Var(x̄(st)) × n, with equality if n(h) is proportional to W(h) × σ(h).
 
 ## 2. Clusters
 
 **Definition.** Draw m clusters out of M and interview everyone in them: π(i) = m ÷ M. **Two stages**: then draw b individuals out of the B in each cluster: π(i) = (m ÷ M) × (b ÷ B).
 
-**Design effect** (clusters of equal size b, ρ = correlation between two individuals of the same cluster): deff = 1 + (b − 1) ρ; V(x̄) = (σ² ÷ n) × deff; effective size = n ÷ deff.
+**Design effect** (clusters of equal size b, ρ = correlation between two individuals of the same cluster): deff = 1 + (b − 1) × ρ; Var(x̄) = (σ² ÷ n) × deff; effective size = n ÷ deff.
 
-**Proof.** Sum over a cluster: bσ² + b(b − 1)ρσ². Divide by b² for the cluster mean, then by m for the mean of m independent clusters; since n = mb, what remains is (σ² ÷ n)[1 + (b − 1)ρ].
+**Proof.** Sum over a cluster: b × σ² + b × (b − 1) × ρ × σ². Divide by b² for the cluster mean, then by m for the mean of m independent clusters; since n = m × b, what remains is (σ² ÷ n) × [1 + (b − 1) × ρ].
 
 **Example.** m = 10, b = 20, ρ = 0.05: deff = 1.95; standard error ≈ 1.28 instead of 0.92; 200 answers are worth about 103.
 
@@ -38,7 +38,7 @@ Statistics path, video 35 · Skill S6.04 · Prerequisites: videos 2, 9 and 33
 
 ## 3. Weights
 
-**Definition.** Sampling weight: d(i) = 1 ÷ π(i), the number of individuals each answer stands for. Estimated total (Horvitz-Thompson): T̂ = Σ d(i) x(i). Weighted mean: Σ d(i) x(i) ÷ Σ d(i).
+**Definition.** Sampling weight: d(i) = 1 ÷ π(i), the number of individuals each answer stands for. Estimated total (Horvitz-Thompson): T̂ = Σ d(i) × x(i). Weighted mean: Σ d(i) × x(i) ÷ Σ d(i).
 
 **Proof.** I(i) = 1 if i is drawn, 0 otherwise: E(I(i)) = π(i). So E(T̂) = Σ π(i) × x(i) ÷ π(i) = Σ x(i) = T, for any design where every π(i) is positive.
 

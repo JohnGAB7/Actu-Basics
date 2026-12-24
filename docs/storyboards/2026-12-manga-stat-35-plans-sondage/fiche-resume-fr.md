@@ -6,27 +6,27 @@ Parcours statistique, vidéo 35 · Compétence S6.04 · Prérequis : vidéos 2, 
 
 ## 1. Plan de sondage et stratification
 
-**Définitions.** Un **plan de sondage** est la règle, écrite à l'avance, qui donne à chaque échantillon possible sa probabilité d'être tiré. La **probabilité d'inclusion** π(i) est la probabilité que l'individu i soit dans l'échantillon ; elle doit être strictement positive pour tous. Tirage aléatoire simple : π(i) = n ÷ N et V(x̄) = σ² ÷ n.
+**Définitions.** Un **plan de sondage** est la règle, écrite à l'avance, qui donne à chaque échantillon possible sa probabilité d'être tiré. La **probabilité d'inclusion** π(i) est la probabilité que l'individu i soit dans l'échantillon ; elle doit être strictement positive pour tous. Tirage aléatoire simple : π(i) = n ÷ N et Var(x̄) = σ² ÷ n.
 
-**Sondage stratifié.** On partage la population en strates et on fait un tirage aléatoire simple, indépendant, dans **chaque** strate. Estimateur sans biais : x̄(st) = Σ W(h) x̄(h).
+**Sondage stratifié.** On partage la population en strates et on fait un tirage aléatoire simple, indépendant, dans **chaque** strate. Estimateur sans biais : x̄(st) = Σ W(h) × x̄(h).
 
 | Plan | Tirages dans la strate h | Variance de la moyenne | Ville (n = 200) |
 |---|---|---|---|
 | Aléatoire simple | au hasard | σ² ÷ n | 169 ÷ 200 = 0,845 |
-| Proportionnel | n W(h) | (1 ÷ n) Σ W(h) σ(h)² | 85 ÷ 200 = 0,425 |
-| Neyman | n W(h) σ(h) ÷ Σ W(k) σ(k) | (1 ÷ n) (Σ W(h) σ(h))² | 64 ÷ 200 = 0,32 |
+| Proportionnel | n × W(h) | (1 ÷ n) × Σ W(h) × σ(h)² | 85 ÷ 200 = 0,425 |
+| Neyman | n × W(h) × σ(h) ÷ Σ W(k) × σ(k) | (1 ÷ n) × (Σ W(h) × σ(h))² | 64 ÷ 200 = 0,32 |
 
-**Pourquoi on y gagne.** σ² = Σ W(h) σ(h)² + Σ W(h) (μ(h) − μ)² : variance **dans** les strates, plus variance **entre** les strates. Le plan proportionnel supprime la seconde (ici 169 = 85 + 84).
+**Pourquoi on y gagne.** σ² = Σ W(h) × σ(h)² + Σ W(h) × (μ(h) − μ)² : variance **dans** les strates, plus variance **entre** les strates. Le plan proportionnel supprime la seconde (ici 169 = 85 + 84).
 
-**Neyman est optimal.** Cauchy-Schwarz avec a(h) = W(h) σ(h) ÷ √n(h) et b(h) = √n(h) : (Σ W(h) σ(h))² ≤ V × n, avec égalité si n(h) est proportionnel à W(h) σ(h).
+**Neyman est optimal.** Pour tout t, Σ (a(h) − t × b(h))² ≥ 0 ; avec t = P ÷ B, on obtient P² ≤ A × B (Cauchy-Schwarz ; A, B : sommes des carrés, P : somme des produits). On prend a(h) = W(h) × σ(h) ÷ √n(h) et b(h) = √n(h) : (Σ W(h) × σ(h))² ≤ Var(x̄(st)) × n, avec égalité si n(h) est proportionnel à W(h) × σ(h).
 
 ## 2. Grappes
 
 **Définition.** On tire m grappes parmi M et on interroge tous leurs individus : π(i) = m ÷ M. **Deux degrés** : on tire ensuite b individus sur les B de chaque grappe : π(i) = (m ÷ M) × (b ÷ B).
 
-**Effet de plan** (grappes de même taille b, ρ = corrélation entre deux individus d'une même grappe) : deff = 1 + (b − 1) ρ ; V(x̄) = (σ² ÷ n) × deff ; taille efficace = n ÷ deff.
+**Effet de plan** (grappes de même taille b, ρ = corrélation entre deux individus d'une même grappe) : deff = 1 + (b − 1) × ρ ; Var(x̄) = (σ² ÷ n) × deff ; taille efficace = n ÷ deff.
 
-**Démonstration.** Somme d'une grappe : bσ² + b(b − 1)ρσ². On divise par b² pour la moyenne de la grappe, puis par m pour la moyenne de m grappes indépendantes ; comme n = mb, il reste (σ² ÷ n)[1 + (b − 1)ρ].
+**Démonstration.** Somme d'une grappe : b × σ² + b × (b − 1) × ρ × σ². On divise par b² pour la moyenne de la grappe, puis par m pour la moyenne de m grappes indépendantes ; comme n = m × b, il reste (σ² ÷ n) × [1 + (b − 1) × ρ].
 
 **Exemple.** m = 10, b = 20, ρ = 0,05 : deff = 1,95 ; erreur standard ≈ 1,28 au lieu de 0,92 ; 200 réponses en valent environ 103.
 
@@ -38,7 +38,7 @@ Parcours statistique, vidéo 35 · Compétence S6.04 · Prérequis : vidéos 2, 
 
 ## 3. Poids
 
-**Définition.** Poids de sondage : d(i) = 1 ÷ π(i), le nombre d'individus que chaque réponse représente. Total estimé (Horvitz-Thompson) : T̂ = Σ d(i) x(i). Moyenne pondérée : Σ d(i) x(i) ÷ Σ d(i).
+**Définition.** Poids de sondage : d(i) = 1 ÷ π(i), le nombre d'individus que chaque réponse représente. Total estimé (Horvitz-Thompson) : T̂ = Σ d(i) × x(i). Moyenne pondérée : Σ d(i) × x(i) ÷ Σ d(i).
 
 **Démonstration.** I(i) = 1 si i est tiré, 0 sinon : E(I(i)) = π(i). Donc E(T̂) = Σ π(i) × x(i) ÷ π(i) = Σ x(i) = T, pour n'importe quel plan où tous les π(i) sont positifs.
 
