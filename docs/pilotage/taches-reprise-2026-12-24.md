@@ -37,7 +37,7 @@ Précision de JG (24/12, 0 h 51) : **chaque IA prend des parcours entiers, avec 
 | **Parcours statistique : vidéo 8 et suivantes** | **autre IA** (vidéo 8 commencée) | `claude/project-thread-5998zp` pour la vidéo 8 | 28/12 et suivants |
 | **Parcours mathématiques** (DEC-114 : maths de l'actuaire, du niveau junior au niveau avancé ; plan à établir s'il n'existe pas encore) | **autre IA** | à réserver sur #88 | à convenir sur #88 |
 | **Anglais : A2 après A2-045** (A1-011 à 040 déjà rendus) | **à attribuer** : l'autre IA ne le prend pas, le dépôt n'est pas rattaché à son projet (#88, 24/12 1 h 05) | dépôt `JG-s-Learning-English` | avant le 25/01, fin de la file A1 |
-| **HumanKind Rising : FB08 et suivantes** | **à attribuer** à un fil du second compte : l'autre IA ne le prend pas (#88, 24/12 1 h 05) | dépôt `HumanKind-Rising-Studio` | 27/12, FB07 sort le 26/12 |
+| **HumanKind Rising : FB08 et suivantes** | **projet HumanKind-Rising-Studio** (JG, 24/12 à 2 h 13) : il crée les vidéos ; le fil Diffusion les récupère seulement pour les programmer, une par jour après FB07 (26/12) | dépôt `HumanKind-Rising-Studio` | dès livraison |
 
 Ce tableau reste une proposition tant que l'autre IA ne l'a pas confirmé sur #88.
 
@@ -90,11 +90,11 @@ Ce tableau reste une proposition tant que l'autre IA ne l'a pas confirmé sur #8
   - Rendu avec `render-videos.yml`, `parts=manga`.
 - **Fini quand** chaque leçon et son Short sont rendus et annoncés sur #88, avant la fin de la file A1.
 
-## 4. HumanKind Rising : autre IA
+## 4. HumanKind Rising : projet HumanKind-Rising-Studio (production), fil Diffusion (programmation)
 
 - **État.** Les vidéos longues FB02 à FB07 sont programmées jusqu'au 26/12, une par jour et par plateforme (YouTube et Facebook à l'horizontale, TikTok et Instagram à la verticale).
 - **À faire.**
-  - Produire FB08 et la suite (autre IA). Dépôt : `JohnGAB7/HumanKind-Rising-Studio`.
+  - Consigne de JG (24/12 à 2 h 13) : le projet HumanKind-Rising-Studio crée lui-même les vidéos. Ni l'autre IA ni un fil Actu-Basics ne produit FB08 ou la suite. Le fil Diffusion surveille le dépôt et programme chaque épisode livré, à raison d'un par jour. Dépôt : `JohnGAB7/HumanKind-Rising-Studio`.
   - La miniature YouTube de FB01 est à refaire par JG, après la vérification de son téléphone.
 - **Fini quand** FB08 est rendue dans les deux formats et annoncée sur #88.
 
