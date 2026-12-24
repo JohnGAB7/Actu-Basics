@@ -7,18 +7,18 @@ Prerequisites: law of total probability and independence (video 8), mean, varian
 ## 1. The aggregate loss and its mean
 
 - **Definition.** Frequency N: number of claims. Severity Xᵢ: amount of claim i, independent, with the same distribution as X, independent of N. Aggregate loss **S = X₁ + … + X_N** (S = 0 if N = 0).
-- **Proof.** E[S | N = n] = n E[X]; E[S] = Σ P(N = n) E[S | N = n] = E[X] Σ n P(N = n) = **E[N] E[X]**.
+- **Proof** (total probability, video 8; definition of expected value, video 9; expected value of a sum, video 11). E[S] = Σₛ s × P(S = s) = Σₙ P(N = n) × E[S | N = n], and E[S | N = n] = n × E[X] (amounts independent of N); so E[S] = E[X] × Σ n × P(N = n) = **E[N] × E[X]**.
 - **Example 1.1.** 100 policies at 10%, €5,000 per claim: E[N] = 10; E[S] = 10 × 5,000 = **€50,000**.
 
 ## 2. The variance of the aggregate loss
 
-- **Property.** **Var(S) = E[N] Var(X) + Var(N) (E[X])²**: severity term, then frequency term.
-- **Proof.** E[S² | N = n] = n Var(X) + n² (E[X])²; E[S²] = E[N] Var(X) + E[N²] (E[X])²; Var(S) = E[S²] − (E[N] E[X])² = E[N] Var(X) + (E[N²] − E[N]²)(E[X])².
+- **Property.** **Var(S) = E[N] × Var(X) + Var(N) × (E[X])²**: severity term, then frequency term.
+- **Proof** (E[Y²] = Var(Y) + (E[Y])², video 9; variance of an independent sum, video 11). E[S² | N = n] = n × Var(X) + n² × (E[X])²; E[S²] = E[N] × Var(X) + E[N²] × (E[X])²; Var(S) = E[S²] − (E[N] × E[X])² = E[N] × Var(X) + (E[N²] − E[N]²) × (E[X])².
 - **Example 2.1.** Same portfolio: Var(N) = 9, Var(X) = 0; Var(S) = 9 × 5,000² = 225,000,000; σ_S = **€15,000**.
 
 ## 3. The compound Poisson model
 
-- **Property.** N Poisson with parameter λ: E[N] = Var(N) = λ, so **E[S] = λ E[X]** and **Var(S) = λ E[X²]** (second moment). Exponential amounts with mean θ: E[X²] = 2θ². If X > 0: P(S = 0) = P(N = 0) = e^(−λ).
+- **Property.** N Poisson with parameter λ: E[N] = Var(N) = λ, so **E[S] = λ × E[X]** and **Var(S) = λ × E[X²]** (second moment). Exponential amounts with mean θ (variance θ², video 10): E[X²] = θ² + θ² = 2θ². If X > 0: P(S = 0) = P(N = 0) = e^(−λ).
 - **Example 3.1.** λ = 50, θ = €2,000: E[S] = €100,000; E[X²] = 8,000,000; Var(S) = 400,000,000; σ_S = **€20,000**.
 
 ## 4. Very expensive years
@@ -29,9 +29,9 @@ Prerequisites: law of total probability and independence (video 8), mean, varian
 
 ## Common mistakes
 
-- Writing E[S] = N E[X]: that is E[S | N], still random.
-- Forgetting the frequency term Var(N)(E[X])²: with a fixed amount, the variance would come out as zero.
-- Computing λ Var(X) instead of λ E[X²]: €14,142 instead of €20,000.
+- Writing E[S] = N × E[X]: that is E[S | N], still random.
+- Forgetting the frequency term Var(N) × (E[X])²: with a fixed amount, the variance would come out as zero.
+- Computing λ × Var(X) instead of λ × E[X²]: €14,142 instead of €20,000.
 
 ## Exercises (answers)
 
