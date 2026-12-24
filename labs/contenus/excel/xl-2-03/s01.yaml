@@ -1,0 +1,120 @@
+# Séance 1 du module E2.03 (NB et NBVAL), Parcours Excel (JG, 24/12/2026).
+# Suit la leçon 3 du Niveau 2 du dépôt Actu-Basics-Excel (video-production/level-2/N2-formules-essentielles/lecon-3-fr.yaml), avec des chiffres neufs.
+# Exemple fictif : Actu-Basics Assurance, une entreprise fictive. Les chiffres sont recalculés par tests/test_parcours_seances.py.
+# Pas d'exercice de code : la pratique se fait dans le classeur du site Excel. La vidéo du niveau 2 sera ajoutée dès sa sortie.
+id: xl-2-03/s01
+module: xl-2-03
+titre: "Compter des cellules : NB et NBVAL"
+en: "Counting cells: COUNT and COUNTA"
+duree: 15
+
+etapes:
+  - type: rappel
+    titre: "Le rappel"
+    minutes: 6
+    blocs:
+      - p: >-
+          <b>Définitions.</b> <code>=NB(plage)</code> compte les cellules de la plage qui contiennent un <b>nombre</b> ; les
+          dates en font partie, car Excel les enregistre comme des nombres. <code>=NBVAL(plage)</code> compte les cellules
+          <b>non vides</b>, quel que soit leur contenu : nombre, date ou texte. Ni l'une ni l'autre n'additionne quoi que ce soit.
+      - formule: |
+          \text{cellules vides} = \text{nombre de cellules de la plage} - \text{NBVAL}
+      - p: >-
+          En clair : NB répond à « combien de nombres ? », NBVAL à « combien de cases remplies ? ». La différence
+          NBVAL − NB donne le nombre de cellules qui contiennent du texte. Sur B2:B7 (6 cellules) avec 12, 8, « en congé »,
+          une cellule vide, 6 et 9 : <code>=NB(B2:B7)</code> donne 4, <code>=NBVAL(B2:B7)</code> donne 5, et il reste $6 - 5 = 1$ cellule vide.
+      - p: >-
+          <b>Un zéro est un nombre.</b> Une cellule qui contient 0 est comptée par NB et par NBVAL ; une cellule vide n'est
+          comptée par aucune des deux.
+      - note: >-
+          Erreur fréquente : un nombre stocké comme du texte. Saisi avec une apostrophe (<code>'18</code>) ou importé d'un
+          autre logiciel, il s'aligne à gauche, NB l'ignore et SOMME aussi. Quand NB compte moins de valeurs que prévu,
+          cherche les nombres alignés à gauche.
+      - sources:
+          - {titre: "Parcours Excel, Niveau 2, leçon 3", url: "https://johngab7.github.io/Actu-Basics-Excel/formules.html", detail: "NB, NBVAL et le nombre stocké comme texte"}
+          - {titre: "Microsoft, aide de la fonction NBVAL", url: "https://support.microsoft.com/fr-fr/office/nbval-nbval-fonction-7dc98875-d5c1-46f1-9a82-53f3219e2509", detail: "NBVAL compte les cellules qui ne sont pas vides"}
+
+  - type: quiz
+    titre: "Vérifie"
+    minutes: 3
+    intro: "Quatre questions. Réponds sans relire le rappel."
+    questions:
+      - q: "B2:B6 contient 4, « congé », une cellule vide, 7 et 3. Que renvoie <code>=NB(B2:B6)</code> ?"
+        options: ["3", "4", "5"]
+        reponse: 0
+        pourquoi:
+          rappel: >-
+            NB ne compte que les cellules qui contiennent un nombre.
+          formule: |-
+            \text{nombres :}\ 4,\ 7,\ 3
+          exemple: >-
+            Trois nombres, donc 3 ; le texte et la cellule vide ne comptent pas.
+          piege: >-
+            4 compte aussi le texte : c'est NBVAL.
+      - q: "Même plage. Que renvoie <code>=NBVAL(B2:B6)</code> ?"
+        options: ["3", "5", "4"]
+        reponse: 2
+        pourquoi:
+          rappel: >-
+            NBVAL compte toutes les cellules non vides.
+          formule: |-
+            5 - 1
+          exemple: >-
+            5 cellules, dont une vide : $5 - 1 = 4$.
+          piege: >-
+            5 compte la cellule vide ; 3 oublie le texte.
+      - q: "Une cellule contient la date 15/12/2026. NB la compte-t-il ?"
+        options: ["Non, c'est du texte", "Oui, une date est un nombre pour Excel", "Seulement si on la met en gras"]
+        reponse: 1
+        pourquoi:
+          rappel: >-
+            Excel enregistre une date comme un nombre de jours ; seul le format l'affiche comme une date.
+          formule: |-
+            \text{date} = \text{nombre}
+          exemple: >-
+            Passe la cellule au format Standard : un grand nombre entier apparaît.
+          piege: >-
+            Une date bien saisie s'aligne à droite, comme un nombre ; une « date » alignée à gauche est du texte.
+      - q: "Les 6 ventes de la colonne sont saisies, mais <code>=NB(C2:C7)</code> renvoie 5. Pourquoi ?"
+        options: ["Une cellule est vide", "Un nombre est stocké comme du texte", "NB ignore les zéros"]
+        reponse: 1
+        pourquoi:
+          rappel: >-
+            Un nombre saisi avec une apostrophe ou importé peut être du texte : NB l'ignore.
+          formule: |-
+            \text{NBVAL} - \text{NB} = 6 - 5 = 1
+          exemple: >-
+            <code>=NBVAL(C2:C7)</code> renvoie 6 : une cellule est remplie par du texte. Elle est alignée à gauche.
+          piege: >-
+            Les 6 ventes sont saisies, donc aucune cellule n'est vide ; et NB compte bien les zéros.
+
+  - type: calcul
+    titre: "À la main"
+    minutes: 5
+    intro: >-
+      Actu-Basics Assurance, une entreprise fictive, note les contrats signés par huit conseillers en B2:B9. Donne le
+      résultat de <code>=NB(B2:B9)</code> et de <code>=NBVAL(B2:B9)</code>, le nombre de cellules vides et le nombre de
+      cellules qui contiennent du texte.
+    donnees:
+      entetes: ['Cellule', 'B2', 'B3', 'B4', 'B5', 'B6', 'B7', 'B8', 'B9']
+      lignes: [['Contenu', '15', 'absent', '(vide)', '22', '0', "'18 (texte)", '10/12/2026', '31']]
+    champs:
+      - {cle: nb, libelle: '=NB', valeur: 5.0, tolerance: 0.005}
+      - {cle: nbval, libelle: '=NBVAL', valeur: 7.0, tolerance: 0.005}
+      - {cle: vides, libelle: 'Cellules vides', valeur: 1.0, tolerance: 0.005}
+      - {cle: textes, libelle: 'Cellules de texte', valeur: 2.0, tolerance: 0.005}
+    solution: |
+      NB : 15, 22, 0, la date et 31 sont des nombres, soit 5. $\quad$ NBVAL : toutes les cellules sauf B4, soit $8 - 1 = 7$.
+      Vides : $8 - 7 = 1$ (B4). $\quad$ Texte : $7 - 5 = 2$, « absent » et <code>'18</code>.
+      Piège : <code>'18</code> ressemble à un nombre mais c'est du texte ; il faut le convertir pour que NB et SOMME le prennent en compte.
+
+  - type: vocabulaire
+    titre: "Vocabulary"
+    minutes: 1
+    intro: "Clique sur une carte : le nom anglais de la fonction et une phrase d'entretien d'embauche."
+    cartes:
+      - ["NB", "COUNT", "COUNT only counts cells that hold a number."]
+      - ["NBVAL", "COUNTA", "COUNTA counts every cell that is not empty, text included."]
+      - ["Cellule non vide", "non-empty cell", "COUNTA minus COUNT gives the number of text cells."]
+      - ["Nombre stocké comme texte", "number stored as text", "The import left numbers stored as text, so COUNT missed one."]
+      - ["Date", "date", "A date is a number for Excel, so COUNT includes it."]

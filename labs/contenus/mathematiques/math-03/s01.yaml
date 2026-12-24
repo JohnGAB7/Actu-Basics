@@ -1,0 +1,154 @@
+# Séance 1 du module M03 (Dérivées et intégrales), troisième séance du Parcours mathématiques (JG, 24/12/2026).
+# Exemple fictif : Actu-Basics Assurance, une entreprise fictive. Les chiffres sont recalculés par tests/test_parcours_seances.py.
+# La vidéo « Outils de calcul » correspondante sera ajoutée ici (étape « video » et bloc actu_basics) dès sa sortie sur YouTube.
+id: math-03/s01
+module: math-03
+titre: "Dérivée, tangente, primitive et intégrale"
+en: "Derivative, tangent line, antiderivative and integral"
+duree: 25
+
+etapes:
+  - type: rappel
+    titre: "Le rappel"
+    minutes: 10
+    blocs:
+      - p: >-
+          <b>Dérivée.</b> La <b>dérivée</b> <i>(derivative)</i> de $f$ en $a$ est la limite du taux d'accroissement, quand
+          elle existe :
+      - formule: |
+          f'(a) = \lim_{h \to 0} \frac{f(a + h) - f(a)}{h}
+      - p: >-
+          En clair : c'est la pente de la droite qui touche la courbe en $a$, la <b>tangente</b> <i>(tangent line)</i>,
+          d'équation $y = f'(a)(x - a) + f(a)$. Le taux d'accroissement entre deux points, vu au module M02, est la pente
+          d'une corde ; la dérivée est ce qu'il devient quand les deux points se rapprochent.
+      - p: >-
+          <b>Règles.</b> $(x^n)' = n x^{n-1}$ ; $(e^{x})' = e^{x}$ ; $(\ln x)' = \frac{1}{x}$ pour $x > 0$ ; une constante
+          a une dérivée nulle ; $(u + v)' = u' + v'$ et $(k\,u)' = k\,u'$. Exemple : pour $f(x) = 3x^2 - 4x + 1$,
+          $f'(x) = 6x - 4$.
+      - p: >-
+          <b>Intégrale.</b> Pour $f$ positive sur $[a, b]$, l'<b>intégrale</b> <i>(integral)</i> $\int_a^b f(x)\,dx$ est l'aire
+          sous la courbe. Une <b>primitive</b> <i>(antiderivative)</i> de $f$ est une fonction $F$ telle que $F' = f$.
+          Le théorème fondamental de l'analyse relie les deux :
+      - formule: |
+          \int_a^b f(x)\,dx = F(b) - F(a) \qquad \text{valeur moyenne} = \frac{1}{b - a}\int_a^b f(x)\,dx
+      - p: >-
+          Une primitive de $x^n$ est $\frac{x^{n+1}}{n+1}$ pour $n \neq -1$. Exemple : $\int_0^3 2x\,dx = \left[x^2\right]_0^3 = 9 - 0 = 9$,
+          l'aire du triangle de base 3 et de hauteur 6 : $\frac{3 \times 6}{2} = 9$.
+      - note: >-
+          Erreurs fréquentes : dériver $x^n$ en $n x^n$ ; oublier de retirer $F(a)$ ; confondre la pente moyenne entre
+          deux points et la dérivée en un point. Quand on ne trouve pas de primitive, on approche l'intégrale par des
+          trapèzes : c'est ce que tu coderas plus bas.
+      - sources:
+          - {titre: "Parcours mathématiques, plan du module M03", detail: "Dérivées et intégrales"}
+          - {titre: "OpenStax, Calculus Volume 1, chapitres 3 et 5 (manuel libre)", url: "https://openstax.org/details/books/calculus-volume-1", detail: "Dérivées, théorème fondamental de l'analyse"}
+
+  - type: quiz
+    titre: "Vérifie"
+    minutes: 3
+    intro: "Quatre questions. Réponds sans relire le rappel."
+    questions:
+      - q: "Quelle est la dérivée de x⁴ ?"
+        options: ["4x³", "x³", "4x⁴"]
+        reponse: 0
+        pourquoi:
+          rappel: >-
+            On descend l'exposant devant et on le diminue de 1.
+          formule: |-
+            (x^n)' = n x^{n-1}
+          exemple: >-
+            $(x^4)' = 4 x^3$.
+          piege: >-
+            $4x^4$ oublie de diminuer l'exposant ; $x^3$ oublie le facteur 4.
+      - q: "f(x) = 5 ln x. Que vaut f'(2) ?"
+        options: ["5 ln 2", "2,5", "10"]
+        reponse: 1
+        pourquoi:
+          rappel: >-
+            La dérivée de $\ln x$ est $\frac{1}{x}$, et une constante multiplicative reste devant.
+          formule: |-
+            f'(x) = \frac{5}{x}
+          exemple: >-
+            $f'(2) = \frac{5}{2} = 2{,}5$.
+          piege: >-
+            5 ln 2 est la valeur de $f(2)$, pas de $f'(2)$.
+      - q: "Que vaut l'intégrale de 2x entre 0 et 3 ?"
+        options: ["6", "3", "9"]
+        reponse: 2
+        pourquoi:
+          rappel: >-
+            Une primitive de $2x$ est $x^2$ ; on calcule $F(3) - F(0)$.
+          formule: |-
+            \int_0^3 2x\,dx = 3^2 - 0^2
+          exemple: >-
+            $9 - 0 = 9$, l'aire du triangle de base 3 et de hauteur 6.
+          piege: >-
+            6 est la valeur de $2x$ en 3, pas l'aire.
+      - q: "f(x) = x² − 5x. Que vaut f'(3) ?"
+        options: ["1", "−6", "4"]
+        reponse: 0
+        pourquoi:
+          rappel: >-
+            On dérive terme à terme.
+          formule: |-
+            f'(x) = 2x - 5
+          exemple: >-
+            $f'(3) = 6 - 5 = 1$.
+          piege: >-
+            −6 est $f(3) = 9 - 15$ ; 4 dérive $-5x$ en $-5$ mais oublie de doubler $x$.
+
+  - type: calcul
+    titre: "À la main"
+    minutes: 5
+    intro: >-
+      Chez Actu-Basics Assurance, une entreprise fictive, le coût d'un modèle (en milliers) suit $f(x) = 3x^2 - 4x + 1$.
+      Calcule $f'(2)$, l'ordonnée à l'origine de la tangente en $x = 2$, l'intégrale $\int_0^2 f(x)\,dx$ et la valeur
+      moyenne de $f$ sur $[0, 2]$.
+    donnees:
+      entetes: ['$x$', '0', '1', '2']
+      lignes: [['$f(x)$', '1', '0', '5']]
+    champs:
+      - {cle: derivee, libelle: "$f'(2)$", valeur: 8.0, tolerance: 0.005}
+      - {cle: ordonnee, libelle: 'Ordonnée à l’origine de la tangente', valeur: -11.0, tolerance: 0.005}
+      - {cle: integrale, libelle: '$\int_0^2 f$', valeur: 2.0, tolerance: 0.005}
+      - {cle: moyenne, libelle: 'Valeur moyenne', valeur: 1.0, tolerance: 0.005}
+    solution: |
+      $f'(x) = 6x - 4$, donc $f'(2) = 12 - 4 = 8$. $\quad$ $f(2) = 12 - 8 + 1 = 5$ ; tangente : $y = 8(x - 2) + 5 = 8x - 11$, d'ordonnée à l'origine $-11$.
+      Primitive : $F(x) = x^3 - 2x^2 + x$. $\int_0^2 f(x)\,dx = F(2) - F(0) = (8 - 8 + 2) - 0 = 2$.
+      Valeur moyenne : $\frac{2}{2 - 0} = 1$. Piège : la moyenne de $f(0)$ et $f(2)$, $\frac{1 + 5}{2} = 3$, n'est pas la valeur moyenne d'une courbe.
+
+  - type: code
+    titre: "À toi de coder"
+    minutes: 6
+    intro: >-
+      Écris le corps des trois fonctions, sans IA. <code>f</code> est une fonction Python : appelle-la avec
+      <code>f(x)</code>. Les tests doivent tous passer.
+    fichier: exercices/math_03/s01_calcul.py
+    depart: |
+      def poly_derivative(coeffs):
+          """[a0, a1, a2, ...] of a0 + a1 x + a2 x^2 + ... -> coefficients of the derivative."""
+          raise NotImplementedError
+
+      def derivative_numeric(f, x, h=1e-5):
+          """Central difference (f(x + h) - f(x - h)) / (2h)."""
+          raise NotImplementedError
+
+      def integral_trapezoid(f, a, b, n):
+          """Trapezoid rule with n equal steps between a and b."""
+          raise NotImplementedError
+    tests:
+      - {nom: 'La dérivée de 1 − 4x + 3x² est −4 + 6x', expr: "poly_derivative([1, -4, 3]) == [-4, 6]"}
+      - {nom: 'La dérivée approchée de f en 2 vaut 8', expr: "abs(derivative_numeric(lambda x: 3 * x ** 2 - 4 * x + 1, 2) - 8) < 1e-6"}
+      - {nom: 'L’intégrale de f entre 0 et 2 vaut 2', expr: "abs(integral_trapezoid(lambda x: 3 * x ** 2 - 4 * x + 1, 0, 2, 1000) - 2) < 1e-5"}
+      - {nom: 'Un seul trapèze suffit pour une droite : l’intégrale de x entre 0 et 3 vaut 4,5', expr: "abs(integral_trapezoid(lambda x: x, 0, 3, 1) - 4.5) < 1e-12"}
+
+  - type: vocabulaire
+    titre: "Vocabulary"
+    minutes: 1
+    intro: "Clique sur une carte : le terme anglais et une phrase d'entretien d'embauche."
+    cartes:
+      - ["Dérivée", "derivative", "The derivative gives the instantaneous rate of change."]
+      - ["Tangente", "tangent line", "The tangent line at x equals two has slope eight."]
+      - ["Primitive", "antiderivative", "An antiderivative of 2x is x squared."]
+      - ["Intégrale", "integral", "The integral is the area under the curve."]
+      - ["Théorème fondamental de l'analyse", "fundamental theorem of calculus", "By the fundamental theorem of calculus, the integral is F of b minus F of a."]
+      - ["Méthode des trapèzes", "trapezoid rule", "I used the trapezoid rule because there was no closed-form antiderivative."]
