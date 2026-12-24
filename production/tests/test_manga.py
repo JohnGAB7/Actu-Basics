@@ -521,3 +521,49 @@ def test_echantillons_calcule_la_moyenne_et_le_biais():
     with pytest.raises(pages.PageInvalide):
         pages.construire({"type": "echantillons", "unites": [{"nom": "A"}], "taille": 1,
                           "voix": {"fr": ["Une phrase de test ici."], "en": ["One test sentence here."]}}, "fr")
+
+
+def test_demonstration_au_tableau_ecrite_a_la_main():
+    """Règle de JG du 24/12/2026 : démonstration à la craie, ligne après ligne, et calcul écrit au crayon."""
+    from lmec.manga import effets
+    page = {"type": "demonstration", "enonce": {"fr": "On cherche q.", "en": "We look for q."},
+            "lignes": [{"tex": "1-e^{-q}=p"}, {"texte": {"fr": "Donc :", "en": "So:"}}, {"tex": "q=-\\ln(1-p)", "encadre": True}],
+            "croquis": [{"forme": "axes"}, {"forme": "courbe", "points": [[0, 0], [40, 70], [100, 95]], "couleur": "jaune"},
+                        {"forme": "fleche", "de": [40, 70], "vers": [40, 0]}, {"forme": "texte", "texte": "q", "position": [40, 8]}],
+            "voix": {"fr": ["Voici la question posée.", "On écrit la fonction de répartition.", "On isole la variable cherchée.",
+                            "Et voici le résultat final."],
+                     "en": ["Here is the question asked.", "We write the distribution function.", "We isolate the unknown variable.",
+                            "And here is the final result."]}}
+    for lg in ("fr", "en"):
+        p = pages.construire(page, lg)
+        p.caler([3.0] * 4)
+        ecrits = [e for e in p.elements if e.anim == "aucun" and callable(e.sprite)]
+        assert len(ecrits) >= 3 + 1 + 4                    # trois lignes, le cadre, quatre éléments du croquis
+        assert [e.t[0] for e in ecrits[:3]] == [1, 2, 3]   # une ligne par réplique, après l'énoncé
+    with pytest.raises(pages.PageInvalide):
+        pages.construire({**page, "croquis": [{"forme": "triangle"}]}, "fr")
+    calc = {"type": "calcul", "ecriture": "main", "lignes": [{"tex": "1+1=2"}], "resultat": {"tex": "2"},
+            "voix": {"fr": ["On additionne les deux nombres.", "Le résultat est bien deux."],
+                     "en": ["We add the two numbers.", "The result is indeed two."]}}
+    p = pages.construire(calc, "fr")
+    assert any(e.son == "crayon" and e.anim == "aucun" for e in p.elements)
+    from PIL import Image, ImageDraw
+    im = Image.new("RGBA", (200, 40), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.rectangle([10, 10, 30, 30], fill=(0, 0, 0, 255))
+    d.rectangle([150, 10, 170, 30], fill=(0, 0, 0, 255))
+    r = effets.ordre_ecriture(im)
+    assert r[20, 20] < r[20, 160]                        # écrit de gauche à droite
+
+
+def test_signe_fois_entre_expressions():
+    """DEC-120 : « E[N] E[X] » est signalé, « E[N] × E[X] », « 2x », « 5\\,000 » et « \\,dt » ne le sont pas."""
+    from lmec.manga.production import controler_produits
+    page = lambda tex: {"pages": [{"type": "calcul", "lignes": [{"tex": tex}]}]}
+    assert controler_produits(page(r"E[S]=E[N]\,E[X]"))
+    assert controler_produits(page(r"\mathrm{Var}(S)=\left(E[N^{2}]-E[N]^{2}\right)(E[X])^{2}"))
+    assert controler_produits(page({"fr": r"P(A)\,P(B)", "en": r"P(A)\,P(B)"}))
+    for propre in (r"E[S]=E[N]\times E[X]", r"2\theta^{2}", r"5\,000\times 2", r"\int_{0}^{x}f(t)\,dt",
+                   r"0{,}3\,e^{-0{,}3}", r"50\,000\ \text{€}", r"\mathcal{N}\left(n\mu,\,n\sigma^{2}\right)",
+                   r"E[X]=2\,000\qquad E[N]=5"):
+        assert not controler_produits(page(propre)), propre

@@ -2,8 +2,10 @@
 
 « Quantiles, quartiles, écart interquartile et boîte à moustaches » (EN « Quartiles, interquartile range and box plots »)
 
-- Durée : 21 min 34 s (FR) et 22 min 9 s (EN).
-- Fichiers : artefacts du rendu final, à compléter (run 51513473357 en cours)
+- Durée : 21 min 47 s (FR) et 22 min 15 s (EN).
+- Vidéos (vidéo, sous-titres, miniature) : [FR](https://github.com/JohnGAB7/Actu-Basics/actions/runs/51513473357/artifacts/17753579108) et [EN](https://github.com/JohnGAB7/Actu-Basics/actions/runs/51513473357/artifacts/17754757034), run 51513473357, artefacts gardés 14 jours, jusqu'au 07/01/2027.
+- Shorts et légendes, FR et EN : [artefact](https://github.com/JohnGAB7/Actu-Basics/actions/runs/51557930135/artifacts/17755709071), run 51557930135, gardé 30 jours.
+- Le premier rendu (run 51470948693) ne doit pas être utilisé.
 - Fiches-résumé PDF : `docs/fiches/2026-12-manga-stat-08-quantiles-boite-moustaches-fr.pdf` et `-en.pdf`.
 - Date : fixée par le fil Diffusion, après la vidéo 7 « Moyenne et médiane ». Un Short ne sort jamais avant sa vidéo longue (DEC-111).
 
@@ -33,20 +35,20 @@ Ta question : préfères-tu un bus régulier, ou un bus parfois très rapide et 
 Chapitres
 0:00 Introduction
 0:54 Au programme
-1:12 Chapitre 1 : quantiles et quartiles
-1:32 Définition et méthode
-2:38 Exemples résolus sur une liste de valeurs
-6:05 Quartiles dans un tableau en classes
+1:13 Chapitre 1 : quantiles et quartiles
+1:31 Définition et méthode
+2:39 Exemples résolus sur une liste de valeurs
+6:04 Quartiles dans un tableau en classes
 7:22 Exercices corrigés 1.1 et 1.2
-9:22 Chapitre 2 : étendue et écart interquartile
-10:58 Un jour de panne : quelle mesure résiste ?
-12:32 Exercices corrigés 2.1 et 2.2
-14:22 Chapitre 3 : la boîte à moustaches
-15:58 Comparer deux groupes
-16:55 Exercices corrigés 3.1 et 3.2
-18:32 Exercice de synthèse, type examen
-20:19 Résumé
-20:52 À retenir et suite du parcours
+9:25 Chapitre 2 : étendue et écart interquartile
+11:02 Un jour de panne : quelle mesure résiste ?
+12:37 Exercices corrigés 2.1 et 2.2
+14:28 Chapitre 3 : la boîte à moustaches
+16:04 Comparer deux groupes
+17:02 Exercices corrigés 3.1 et 3.2
+18:42 Exercice de synthèse, type examen
+20:28 Résumé
+21:01 À retenir et suite du parcours
 
 Fiche-résumé gratuite en PDF : (lien à ajouter quand la fiche sera publiée sur le site)
 
@@ -66,12 +68,12 @@ ACTU-BASICS · Éveiller par les chiffres.
 
 **Commentaire épinglé**
 ```
-Exercice type examen : 15 sinistres, en milliers de F CFA : 20, 25, 30, 40, 45, 50, 55, 60, 70, 75, 80, 100, 110, 120, 210. (a) Les trois quartiles ? (b) L'écart interquartile ? (c) 210 est-il atypique ? Réponds en commentaire, la correction est à 19:06.
+Exercice type examen : 15 sinistres, en milliers de F CFA : 20, 25, 30, 40, 45, 50, 55, 60, 70, 75, 80, 100, 110, 120, 210. (a) Les trois quartiles ? (b) L'écart interquartile ? (c) 210 est-il atypique ? Réponds en commentaire, la correction est à 19:17.
 ```
 
 **Shorts** (« vidéo associée » réglée sur cette vidéo ; légendes dans `LEGENDES-TIKTOK-fr.md`)
-1. « Même moyenne, même médiane… quel bus choisir ? » (137 s)
-2. « La boîte à moustaches, trait par trait » (135 s)
+1. « Même moyenne, même médiane… quel bus choisir ? » (138 s)
+2. « La boîte à moustaches, trait par trait » (136 s)
 
 **Facebook**
 ```
@@ -98,21 +100,21 @@ Your question: would you rather have a regular bus, or a bus that is sometimes v
 
 Chapters
 0:00 Intro
-0:52 What you will learn
-1:11 Chapter 1: quantiles and quartiles
-1:29 Definition and method
-2:44 Worked examples on a list of values
+0:51 What you will learn
+1:09 Chapter 1: quantiles and quartiles
+1:27 Definition and method
+2:41 Worked examples on a list of values
 6:10 Quartiles in a grouped table
 7:29 Solved exercises 1.1 and 1.2
-9:29 Chapter 2: range and interquartile range
-11:04 A breakdown day: which measure holds?
-12:46 Solved exercises 2.1 and 2.2
-14:41 Chapter 3: the box plot
-16:21 Comparing two groups
-17:20 Solved exercises 3.1 and 3.2
-19:01 Final exercise, exam style
-20:55 Summary
-21:27 Key takeaways and what comes next
+9:32 Chapter 2: range and interquartile range
+11:07 A breakdown day: which measure holds?
+12:49 Solved exercises 2.1 and 2.2
+14:44 Chapter 3: the box plot
+16:23 Comparing two groups
+17:22 Solved exercises 3.1 and 3.2
+19:06 Final exercise, exam style
+20:58 Summary
+21:31 Key takeaways and what comes next
 
 Free PDF summary sheet: (link to add once published on the website)
 
@@ -128,11 +130,11 @@ ACTU-BASICS · Enlightening through numbers.
 
 **End screen**: the "Statistics path" playlist (video 9 once released) and "Subscribe".
 
-**Card** at 0:43: video 7, on the mean and the median.
+**Card** at 0:42: video 7, on the mean and the median.
 
 **Pinned comment**
 ```
-Exam-style exercise: 15 claims, in thousands of CFA francs: 20, 25, 30, 40, 45, 50, 55, 60, 70, 75, 80, 100, 110, 120, 210. (a) The three quartiles? (b) The interquartile range? (c) Is 210 an outlier? Answer in the comments, the solution is at 19:37.
+Exam-style exercise: 15 claims, in thousands of CFA francs: 20, 25, 30, 40, 45, 50, 55, 60, 70, 75, 80, 100, 110, 120, 210. (a) The three quartiles? (b) The interquartile range? (c) Is 210 an outlier? Answer in the comments, the solution is at 19:42.
 ```
 
 **Shorts** (captions in `LEGENDES-TIKTOK-en.md`)
