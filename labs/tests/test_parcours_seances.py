@@ -427,6 +427,31 @@ def test_math_01_s01_fiche_chiffres():
     assert sum(3 * i + 2 for i in range(1, 11)) == 185 and isclose(4.5e4 * 2e-3, 90)
 
 
+def test_math_02_s01_positionnement():
+    with lab("mathematiques"):
+        q = c.charger_seance("math-02/s01")["etapes"][0]["questions"]
+    assert q[0]["options"][q[0]["reponse"]] == str(2 * 3 + 1)
+    assert q[1]["options"][q[1]["reponse"]] == "10⁵"
+    assert q[2]["options"][q[2]["reponse"]] == str(round(200 * 1.10))
+
+
+def test_math_02_s01_fiche_chiffres():
+    """Les chiffres de la fiche M02, recalculés."""
+    from math import log, exp
+    assert (600 - 400) / (45 - 25) == 10 and 400 - 10 * 25 == 150 and 10 * 35 + 150 == 500
+    assert isclose(1.04 ** 10, 1.480244, abs_tol=1e-6) and round(2000 * 1.04 ** 10, 2) == 2960.49
+    assert round(log(2) / log(1.07), 2) == 10.24 and round(72 / 7, 2) == 10.29
+    assert 1.07 ** 10 < 2 < 1.07 ** 11
+    assert (-4 - 4) / (3 + 1) == -2 and 4 - (-2) * (-1) == 2
+    assert round(log(10), 4) == 2.3026 and round(log(9), 4) == 2.1972
+    assert round(log(50) / 2, 4) == 1.956 and round(log(1.5) / log(1.03), 2) == 13.72
+    assert round(2500 * 1.06 ** 5, 2) == 3345.56 and round(log(2) / log(1.06), 2) == 11.9
+    assert round(1.2 ** 0.25 - 1, 4) == 0.0466
+    assert round(1000 * 1.05 ** 10, 2) == 1628.89 and round(log(2) / log(1.05), 2) == 14.21
+    assert isclose((log(1157.625) - log(1000)) / 3, log(1.05)) and isclose(exp(log(1.05)) - 1, 0.05)
+    assert round(log(1.5) / log(1.05), 2) == 8.31 and 1000 * 1.05 ** 8 < 1500
+
+
 # --- Chiffres recalculés ---------------------------------------------------------------------------------------
 
 def test_stat_01_s01_calcul():

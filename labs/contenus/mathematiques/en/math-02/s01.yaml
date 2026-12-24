@@ -1,7 +1,251 @@
 # English texts for session M02.01. Numbers, answers and tests live in contenus/mathematiques/math-02/s01.yaml.
 titre: "Slope of a line, powers, exponentials and logarithms"
 
+fiche:
+  vue_ensemble:
+    question: "How do you describe a quantity that rises steadily, and how do you find how long a quantity growing at a constant rate takes to double?"
+    pourquoi: "A premium that rises by €10 per year of age follows a line; invested capital, claims inflation or a portfolio gaining 5% a year follow an exponential. To find the unknown exponent (the number of years), you need the logarithm. These three tools come up everywhere in actuarial work: discounting, compound interest (SOA exam FM), exponential distributions (exam P), log-linear models."
+    objectifs:
+      - "Compute the slope and the intercept of a line through two points."
+      - "Apply the rules of powers for any base, roots included."
+      - "Model growth at a constant rate by $N_0 \\times (1 + r)^n$."
+      - "Use the natural logarithm and its properties, and be able to prove them."
+      - "Solve an equation whose unknown is in the exponent, for example a doubling time."
+    prerequis:
+      - "Fractions, the rule of three and powers of 10 (module M01)."
+      - "A calculator or Excel for the values of $e^x$ and $\\ln$."
+      - "No programming knowledge: the coding exercise starts with a user guide."
+    carte:
+      - "Line: slope = change in $y$ / change in $x$."
+      - "Powers: same base, add the exponents."
+      - "Constant rate: multiply by $(1 + r)$ each period."
+      - "$\\ln$: the inverse of the exponential, it turns products into sums."
+      - "Unknown exponent: take the $\\ln$ of both sides."
+  cours_complet:
+    sections:
+      - titre: "1. Line: slope and intercept"
+        contenu: "Definition. An affine function is written $y = a \\times x + b$; its graph is a line. The number $a$ is the slope, $b$ the intercept (the value of $y$ when $x = 0$). Property: through two points $(x_1, y_1)$ and $(x_2, y_2)$ with $x_1 \\neq x_2$, $a = \\frac{y_2 - y_1}{x_2 - x_1}$. Reason: $y_2 - y_1 = (a \\times x_2 + b) - (a \\times x_1 + b) = a \\times (x_2 - x_1)$; divide by $x_2 - x_1$. Then $b = y_1 - a \\times x_1$, because the point $(x_1, y_1)$ is on the line. A positive slope makes the line go up, a negative slope makes it go down. In plain words: the slope is what $y$ gains when $x$ moves up by 1; it is the constant of proportionality of module M01, applied to changes."
+        formules:
+          - explication: "Through $(1, 3)$ and $(4, 12)$: $a = \\frac{9}{3} = 3$ and $b = 3 - 3 \\times 1 = 0$, so $y = 3 \\times x$."
+      - titre: "2. Powers of any base and roots"
+        contenu: "Definitions. For $a > 0$ and a whole number $n \\geq 1$, $a^n$ is the product of $n$ factors $a$; $a^0 = 1$ and $a^{-n} = \\frac{1}{a^n}$. The $n$-th root $a^{1/n}$ is the positive number which, raised to the power $n$, gives $a$: $a^{1/2} = \\sqrt{a}$. Rules (the same as for the powers of 10 of module M01, for the same reason: count the factors): $a^m \\times a^n = a^{m+n}$, $\\frac{a^m}{a^n} = a^{m-n}$, $(a^m)^n = a^{m \\times n}$. They still hold for fractional exponents: for example $(a^{1/n})^n = a^{1/n \\times n} = a^1 = a$, which is exactly the definition of the root. Trap: add the exponents only when the base is the same; $2^3 \\times 3^2$ does not simplify into a single power."
+        formules:
+          - explication: "$2^3 \\times 2^4 = 2^7 = 128$; $8^{1/3} = 2$ because $2^3 = 8$; $1.05^2 = 1.1025$."
+      - titre: "3. Growth at a constant rate and the exponential"
+        contenu: "Definition. A quantity grows at rate $r$ per period if, each period, it is multiplied by $1 + r$ (increasing by 5% means multiplying by $1.05$). Starting from $N_0$, it is worth $N_0 \\times (1 + r)$ after one period, $N_0 \\times (1 + r) \\times (1 + r) = N_0 \\times (1 + r)^2$ after two, and $N_0 \\times (1 + r)^n$ after $n$ periods. This is not a line: the rise of each period is $r$ times a value that keeps growing. The number $e \\approx 2.71828$ is the “natural” base: the exponential function $x \\mapsto e^x$ is defined for every real $x$, always strictly positive and increasing, with $e^0 = 1$ and the rules of powers, $e^{x+y} = e^x \\times e^y$. In plain words: growth at a constant rate multiplies, a line adds."
+        formules:
+          - explication: "1,000 policies at 5% a year: $1,000 \\times 1.05^{10} \\approx 1,628.89$ after 10 years, not $1,000 + 10 \\times 50 = 1,500$."
+      - titre: "4. The natural logarithm and its properties"
+        contenu: "Definition. For $y > 0$, $\\ln y$ is the unique number $x$ such that $e^x = y$: the natural logarithm is the inverse of the exponential. So $\\ln 1 = 0$ (because $e^0 = 1$), $\\ln e = 1$, $\\ln(e^x) = x$ and $e^{\\ln y} = y$. It only exists for $y > 0$, since $e^x$ is always positive. Property: $\\ln(a \\times b) = \\ln a + \\ln b$. Proof: let $x = \\ln a$ and $y = \\ln b$, so $e^x = a$ and $e^y = b$. Then $e^{x+y} = e^x \\times e^y = a \\times b$, which means, by definition, $\\ln(a \\times b) = x + y = \\ln a + \\ln b$. It follows that $\\ln \\frac{a}{b} = \\ln a - \\ln b$ (because $\\frac{a}{b} \\times b = a$) and $\\ln(a^n) = n \\times \\ln a$ (a product of $n$ factors $a$ gives $n$ terms $\\ln a$). In plain words: $\\ln$ turns products into sums and brings exponents down."
+        formules:
+          - explication: "$\\ln 2 + \\ln 5 = \\ln 10 \\approx 2.3026$; $\\ln(e^5) = 5$. But $\\ln(a + b) \\neq \\ln a + \\ln b$."
+      - titre: "5. Solving an equation whose unknown is in the exponent"
+        contenu: "Method. To solve $(1 + r)^n = k$ with $k > 0$, take the logarithm of both sides: $\\ln((1 + r)^n) = \\ln k$, that is $n \\times \\ln(1 + r) = \\ln k$, so $n = \\frac{\\ln k}{\\ln(1 + r)}$. Doubling ($k = 2$): $n = \\frac{\\ln 2}{\\ln(1 + r)}$. At 5%: $\\frac{0.693147}{0.048790} \\approx 14.21$ periods. The approximate “rule of 72”: the doubling time is close to $72$ divided by the rate in percent ($72/5 = 14.4$); it comes from $\\ln(1 + r) \\approx r$ for a small $r$. The other way round, the rate that takes $N_0$ to $N_n$ in $n$ periods is $r = (N_n / N_0)^{1/n} - 1$, using the $n$-th root of section 2. In plain words: the logarithm brings the exponent down."
+        formules:
+          - explication: "At 7%: $n = \\frac{\\ln 2}{\\ln 1.07} \\approx 10.24$ years; the rule of 72 gives $72/7 \\approx 10.29$."
+  methodes:
+    methodes:
+      - titre: "Find the equation of a line through two points"
+        quand_utiliser: "A premium, a cost or a trend that changes by the same amount at each step."
+        etapes:
+          - "Compute the slope $a = \\frac{y_2 - y_1}{x_2 - x_1}$."
+          - "Compute $b = y_1 - a \\times x_1$."
+          - "Check with the second point: $a \\times x_2 + b = y_2$."
+        controles:
+          - "The sign of the slope matches the direction of change."
+        erreurs:
+          - "Inverting the ratio ($\\frac{x_2 - x_1}{y_2 - y_1}$) or mixing up the order of the points on top and bottom."
+      - titre: "Compute a value after $n$ periods at a constant rate"
+        quand_utiliser: "Compound interest, inflation, growth of a portfolio."
+        etapes:
+          - "Write the growth factor $1 + r$ (5% gives $1.05$)."
+          - "Compute $N_0 \\times (1 + r)^n$."
+          - "Check the order of magnitude with the simple rise $N_0 \\times (1 + n \\times r)$, which is always smaller."
+        controles:
+          - "For $n = 1$ you get $N_0 \\times (1 + r)$ back."
+        erreurs:
+          - "Writing $N_0 \\times r^n$ or $N_0 \\times (1 + n \\times r)$."
+      - titre: "Solve $(1 + r)^n = k$"
+        quand_utiliser: "Looking for a number of periods: doubling, threshold, target."
+        etapes:
+          - "Isolate the power: divide by $N_0$ to get $(1 + r)^n = k$."
+          - "Take the $\\ln$ of both sides: $n \\times \\ln(1 + r) = \\ln k$."
+          - "Divide: $n = \\frac{\\ln k}{\\ln(1 + r)}$, then round up to the next whole number if you want a whole number of periods."
+        controles:
+          - "Putting $n$ back into $(1 + r)^n$ gives $k$."
+        erreurs:
+          - "Taking the logarithm in base 10 on a calculator (the log key) on one side and $\\ln$ on the other."
+  exemples_guides:
+    exemples:
+      - titre: "Example 1 · A premium that follows a line"
+        enonce: "At Actu-Basics Insurance, a fictitious company, the annual premium of a policy is €400 at age 25 and €600 at age 45, and it follows a line. Find its equation and the premium at age 35."
+        raisonnement:
+          - "Slope: $a = \\frac{600 - 400}{45 - 25} = \\frac{200}{20} = 10$ € per year of age."
+          - "Intercept: $b = 400 - 10 \\times 25 = 150$."
+          - "At age 35: $10 \\times 35 + 150 = 500$ €."
+        resultat: "Premium $= 10 \\times \\text{age} + 150$; €500 at age 35."
+        interpretation: "Each year of age adds €10; the 150 means nothing at age 0, it is just where the line crosses the axis."
+        controles:
+          - "$10 \\times 45 + 150 = 600$."
+      - titre: "Example 2 · Capital invested at compound interest"
+        enonce: "€2,000 is invested at 4% a year, interest reinvested. What is the capital worth after 10 years?"
+        raisonnement:
+          - "Annual factor: $1.04$."
+          - "$1.04^{10} \\approx 1.480244$."
+          - "$2,000 \\times 1.480244 \\approx 2,960.49$ €."
+        resultat: "About €2,960.49."
+        interpretation: "With simple interest, you would get $2,000 + 10 \\times 80 = 2,800$ €: interest on interest earns €160.49 more."
+        controles:
+          - "The result exceeds €2,800, as expected."
+      - titre: "Example 3 · A doubling time"
+        enonce: "How many years does it take to double capital invested at 7% a year?"
+        raisonnement:
+          - "We look for $n$ such that $1.07^n = 2$."
+          - "$\\ln$ of both sides: $n \\times \\ln 1.07 = \\ln 2$."
+          - "$n = \\frac{0.693147}{0.067659} \\approx 10.24$ years."
+        resultat: "About 10.24 years, so 11 full years."
+        interpretation: "The rule of 72 gives $72/7 \\approx 10.29$: a good mental approximation."
+        controles:
+          - "$1.07^{10} \\approx 1.967 < 2$ and $1.07^{11} \\approx 2.105 > 2$."
+  exercices_corriges:
+    exercices:
+      - titre: "Exercise 1 · A line through two points"
+        enonce: "Find the equation of the line through $(-1, 4)$ and $(3, -4)$."
+        corrige:
+          - "$a = \\frac{-4 - 4}{3 - (-1)} = \\frac{-8}{4} = -2$."
+          - "$b = 4 - (-2) \\times (-1) = 4 - 2 = 2$."
+          - "$y = -2 \\times x + 2$; check: $-2 \\times 3 + 2 = -4$."
+        feedback: "A negative slope: the line goes down."
+      - titre: "Exercise 2 · Powers and roots"
+        enonce: "Compute $3^4 \\times 3^{-2}$, $(2^3)^2$, $16^{1/2}$ and $27^{1/3}$."
+        corrige:
+          - "$3^{4 - 2} = 3^2 = 9$."
+          - "$2^{3 \\times 2} = 2^6 = 64$."
+          - "$16^{1/2} = 4$ (because $4^2 = 16$); $27^{1/3} = 3$ (because $3^3 = 27$)."
+        feedback: "Adding a negative exponent amounts to subtracting."
+      - titre: "Exercise 3 · Logarithms"
+        enonce: "Compute $\\ln(e^5)$, $\\ln(1/e)$, then write $\\ln 2 + \\ln 5$ and $2 \\times \\ln 3$ as a single logarithm and give their value."
+        corrige:
+          - "$\\ln(e^5) = 5$; $\\ln(1/e) = \\ln 1 - \\ln e = 0 - 1 = -1$."
+          - "$\\ln 2 + \\ln 5 = \\ln 10 \\approx 2.3026$."
+          - "$2 \\times \\ln 3 = \\ln(3^2) = \\ln 9 \\approx 2.1972$."
+        feedback: "The $\\ln$ of a number between 0 and 1 is negative."
+      - titre: "Exercise 4 · Exponential equations"
+        enonce: "Solve $e^{2x} = 50$, then find in how many full years an amount growing by 3% a year is multiplied by 1.5."
+        corrige:
+          - "$2x = \\ln 50 \\approx 3.9120$, so $x \\approx 1.9560$."
+          - "$1.03^n = 1.5$: $n = \\frac{\\ln 1.5}{\\ln 1.03} \\approx \\frac{0.405465}{0.029559} \\approx 13.72$."
+          - "So it takes 14 full years."
+        feedback: "Round up: after 13 years, the threshold is not reached yet."
+      - titre: "Exercise 5 · Exam style: claims inflation"
+        enonce: "At Actu-Basics Insurance, a fictitious company, the average cost of a claim is €2,500 and rises by 6% a year. a) Average cost in 5 years? b) In how many full years will it have doubled? c) If the cost had gone from €2,500 to €3,000 in 4 years, what would the average annual rate have been?"
+        corrige:
+          - "a) $2,500 \\times 1.06^5 \\approx 2,500 \\times 1.338226 \\approx 3,345.56$ €."
+          - "b) $n = \\frac{\\ln 2}{\\ln 1.06} \\approx 11.90$, so 12 full years."
+          - "c) $(1 + r)^4 = \\frac{3,000}{2,500} = 1.2$, so $r = 1.2^{1/4} - 1 \\approx 1.046635 - 1$, that is about $4.66$%."
+        feedback: "The average rate is not $\\frac{20\\%}{4} = 5$%: growth compounds from one year to the next."
+  applications_labs:
+    applications:
+      - titre: "Project claims inflation"
+        contexte: "Actu-Basics Insurance, a fictitious company, projects the average cost of its claims to set its premiums."
+        objectif: "Compute a future value and a doubling time, by hand, in Excel and in Python."
+        entrees:
+          - "Average cost €2,500, inflation 6% a year."
+        hypotheses:
+          - "The rate stays constant every year."
+        procedure:
+          - "By hand: redo exercise 5."
+          - "In Excel: =2500*1.06^5 for the cost in 5 years; =LN(2)/LN(1.06) for the doubling time."
+          - |
+            ```python
+            from math import log
+            print(2500 * 1.06 ** 5, log(2) / log(1.06))
+            ```
+        sorties:
+          - "€3,345.56 in 5 years; doubling in 11.90 years."
+        validation:
+          - "The three methods give the same values."
+        limites:
+          - "Real inflation varies from year to year; it is studied later with scenarios."
+      - titre: "See an exponential as a line"
+        contexte: "A portfolio goes from 1,000 policies to 1,157.625 policies in 3 years (“By hand” step)."
+        objectif: "Show that $\\ln N(n)$ follows a line whose slope is $\\ln(1 + r)$."
+        entrees:
+          - "$N(0) = 1,000$; $N(3) = 1,157.625$."
+        hypotheses:
+          - "Growth at a constant rate: $N(n) = N_0 \\times (1 + r)^n$."
+        procedure:
+          - "By section 4: $\\ln N(n) = \\ln N_0 + n \\times \\ln(1 + r)$, a line in $n$."
+          - "$\\ln 1,000 \\approx 6.907755$ and $\\ln 1,157.625 \\approx 7.054126$."
+          - "Slope: $\\frac{7.054126 - 6.907755}{3} \\approx 0.048790 = \\ln 1.05$."
+        sorties:
+          - "The slope gives back the rate: $e^{0.048790} - 1 \\approx 5$%."
+        validation:
+          - "We find the 5% rate of the statement again."
+        limites:
+          - "On real data, the points are not exactly aligned; fitting a line comes later (regression)."
+  synthese_references:
+    memo:
+      - "Slope $a = \\frac{y_2 - y_1}{x_2 - x_1}$; $b = y_1 - a \\times x_1$."
+      - "$a^m \\times a^n = a^{m+n}$; $(a^m)^n = a^{m \\times n}$; $a^{1/n} = \\sqrt[n]{a}$."
+      - "Constant rate: $N(n) = N_0 \\times (1 + r)^n$."
+      - "$\\ln(a \\times b) = \\ln a + \\ln b$; $\\ln(a^n) = n \\times \\ln a$; $\\ln$ only for a number $> 0$."
+      - "$(1 + r)^n = k \\iff n = \\frac{\\ln k}{\\ln(1 + r)}$."
+    glossaire:
+      - {definition: "Change in y when x goes up by 1."}
+      - {definition: "Value of y when x is 0."}
+      - {definition: "Positive number whose n-th power gives a."}
+      - {definition: "Relative rise per period: multiply by 1 + r."}
+      - {definition: "The function x ↦ e^x, always positive and increasing."}
+      - {definition: "Inverse of the exponential: ln y = x if e^x = y."}
+      - {definition: "Number of periods for the quantity to double: ln 2 / ln(1 + r)."}
+    maitrise:
+      - "I can find the equation of a line through two points."
+      - "I can compute with powers and roots."
+      - "I can compute a value after n periods at a constant rate."
+      - "I can prove and use $\\ln(a \\times b) = \\ln a + \\ln b$."
+      - "I can solve an equation whose unknown is in the exponent."
+    references:
+      - {titre: "OpenStax, Precalculus 2e, chapters 2 and 6 (free textbook)", detail: "Linear, exponential and logarithmic functions."}
+      - {titre: "SOA, Exam FM (Financial Mathematics)", detail: "Compound interest and doubling time."}
+      - {titre: "SOA, Exam P (Probability)", detail: "Exponentials and logarithms in probability distributions."}
+
 etapes:
+  - titre: "Placement test"
+    intro: "Three questions to check the basics this session needs. A mistake? Read the explanation: it is enough to carry on."
+    questions:
+      - q: "If y = 2x + 1, what is y for x = 3?"
+        options: ["7", "9", "6"]
+        pourquoi:
+          rappel: >-
+            Replace $x$ by its value, then multiply before adding.
+          formule: |-
+            y = 2 \times 3 + 1 = 6 + 1 = 7
+          exemple: >-
+            For $x = 0$, $y = 1$: it is the starting value.
+          piege: >-
+            9 adds before multiplying ($2 \times (3 + 1) - 1$ is not the formula).
+      - q: "What is 10³ × 10²?"
+        options: ["10⁵", "10⁶", "100⁵"]
+        pourquoi:
+          rappel: >-
+            To multiply powers of 10, add the exponents (module M01).
+          formule: |-
+            10^3 \times 10^2 = 10^{3+2} = 10^5
+          exemple: >-
+            $1,000 \times 100 = 100,000$.
+          piege: >-
+            $10^6$ multiplies the exponents; $100^5$ multiplies the bases.
+      - q: "Increasing 200 by 10% gives?"
+        options: ["220", "210", "2,000"]
+        pourquoi:
+          rappel: >-
+            Increasing by 10% means adding $\frac{10}{100}$ of the amount, so multiplying by $1 + 0.10$.
+          exemple: >-
+            $10$% of 200 is 20; $200 + 20 = 220$.
+          piege: >-
+            210 adds 10 instead of 10%; 2,000 multiplies by 10.
+
   - titre: "The session video"
     texte: >-
       The whole session in one Actu-Basics video (Statistics path 12): reading a graph, the slope of a line, powers and roots, then exponentials and logarithms, with solved exercises. Watch it all before the recap.
@@ -95,12 +339,97 @@ etapes:
       Trap: the line with slope 52.54 is only an average; the real rise is 50, then 52.5, then 55.125 policies.
 
   - titre: "Your turn to code"
-    intro: "Write the body of the three functions, without AI. <code>log</code> is the natural logarithm. All the tests must pass."
+    intro: >-
+      You will have Python compute a slope, growth at a constant rate and a doubling time. If you have never coded, read
+      the user guide below first: everything you need is there. Write without AI; the hints are there if you get stuck.
+    enonce:
+      - p: >-
+          The portfolio of Actu-Basics Insurance, a fictitious company, has 1,000 policies and grows by 5% a year
+          (“By hand” step):
+      - donnees:
+          entetes: ['Year $n$', '0', '1', '2', '3']
+          lignes: [['Policies $N(n)$', '1,000', '1,050', '1,102.5', '1,157.625']]
+      - p: >-
+          In Python, a rate of 5% is written <code>0.05</code> (decimal point), the power is written <code>**</code> and the
+          natural logarithm is written <code>log</code>, imported at the top of the file with <code>from math import log</code>.
+    fonctions:
+      - role: "Computes the slope of the line through two points."
+        recoit: "The coordinates of the two points, with <code>x1</code> different from <code>x2</code>."
+        renvoie: "The number $\\frac{y_2 - y_1}{x_2 - x_1}$."
+        exemple: "<code>slope(2, 5, 6, 17)</code> returns <code>3.0</code>."
+      - role: "Computes the value after <code>n</code> periods of growth at rate <code>rate</code>."
+        recoit: "<code>start</code>, the starting value $N_0$, <code>rate</code>, the rate $r$, and <code>n</code>, the number of periods."
+        renvoie: "The number $N_0 \\times (1 + r)^n$."
+        exemple: "<code>grow(1000, 0.05, 3)</code> returns about <code>1157.625</code>."
+      - role: "Computes the number of periods to double at rate <code>rate</code>."
+        recoit: "<code>rate</code>, the rate $r$ per period."
+        renvoie: "The number $\\frac{\\ln 2}{\\ln(1 + r)}$, not necessarily whole."
+        exemple: "<code>doubling_time(0.05)</code> returns about <code>14.2067</code>."
+    exemple:
+      texte: >-
+        Two close functions, fully solved: the intercept of a line, and the number of periods to go from a value to a
+        target at a constant rate, $n = \frac{\ln(\text{target} / N_0)}{\ln(1 + r)}$.
+      python: |
+        from math import log
+
+        def intercept(x1, y1, a):
+            """Intercept b of the line with slope a through (x1, y1)."""
+            return y1 - a * x1
+
+        def periods_to_reach(start, target, rate):
+            """Number of periods to go from start to target at rate rate."""
+            return log(target / start) / log(1 + rate)
+
+        print(intercept(25, 400, 10))              # 150: the premium of example 1
+        print(periods_to_reach(1000, 1500, 0.05))  # 8.31... periods
+        print(1000 * 1.05 ** 8)                    # 1477.45...: not yet 1,500
+      explication:
+        - "<code>intercept</code> applies $b = y_1 - a \\times x_1$: with slope 10 and the point (25, 400), we get 150 back."
+        - "<code>log</code> is the $\\ln$ of the summary sheet; <code>log(1 + rate)</code> computes $\\ln(1 + r)$, here $\\ln 1.05$."
+        - "<code>periods_to_reach</code> applies the “$\\ln$ of both sides” method: 8.31 periods, so 9 full years to reach 1,500."
+        - "<code>**</code> is the power: <code>1.05 ** 8</code> is $1.05^8$. The last line checks that after 8 years we are still below 1,500."
+    depart: |
+      from math import log
+
+      def slope(x1, y1, x2, y2):
+          """Slope of the line through (x1, y1) and (x2, y2), with x1 != x2."""
+          raise NotImplementedError   # delete this line and write your calculation
+
+      def grow(start, rate, n):
+          """Value after n periods of growth at a constant rate: start x (1 + rate) ** n."""
+          raise NotImplementedError   # delete this line and write your calculation
+
+      def doubling_time(rate):
+          """Number of periods n such that (1 + rate) ** n = 2. Use log, the natural logarithm."""
+          raise NotImplementedError   # delete this line and write your calculation
     tests:
       - {nom: 'The line through (2, 5) and (6, 17) has slope 3'}
       - {nom: '1,000 policies at 5% a year become 1,157.625 after 3 years'}
-      - {nom: 'At 5% a year, it doubles in about 14.21 years'}
+      - {nom: 'At 5% a year, you double in about 14.21 years'}
       - {nom: 'After the doubling time, 1 becomes 2'}
+    indices:
+      - "<code>slope</code> fits on one line: the difference of the <code>y</code> divided by the difference of the <code>x</code>, in brackets."
+      - "<code>grow</code>: multiply <code>start</code> by <code>(1 + rate) ** n</code>. Without the brackets, Python would compute <code>1 + rate ** n</code>."
+      - "<code>doubling_time</code> is the special case of <code>periods_to_reach</code> where the target is twice the start: <code>target / start</code> is 2."
+    solution:
+      python: |
+        from math import log
+
+        def slope(x1, y1, x2, y2):
+            """Slope of the line through (x1, y1) and (x2, y2), with x1 != x2."""
+            return (y2 - y1) / (x2 - x1)
+
+        def grow(start, rate, n):
+            """Value after n periods of growth at a constant rate: start x (1 + rate) ** n."""
+            return start * (1 + rate) ** n
+
+        def doubling_time(rate):
+            """Number of periods n such that (1 + rate) ** n = 2. Use log, the natural logarithm."""
+            return log(2) / log(1 + rate)
+      explication:
+        - "<code>slope(2, 5, 6, 17)</code>: $\\frac{17 - 5}{6 - 2} = \\frac{12}{4} = 3$."
+        - "<code>grow(1000, 0.05, 3)</code>: $1,000 \\times 1.05^3 = 1,157.625$, the value of the “By hand” step."
+        - "<code>doubling_time(0.05)</code>: $\\frac{0.693147}{0.048790} \\approx 14.21$. The last test checks that <code>grow</code> and <code>doubling_time</code> agree: after that time, 1 does become 2."
 
   - titre: "Vocabulary"
     intro: "Tap a card: the French term and a job-interview sentence."
