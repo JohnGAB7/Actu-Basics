@@ -40,6 +40,7 @@ EXEMPLES = {
     "correction_valeur": ({"valeurs": [6, 7, 8, 9], "fausse": 40, "juste": 8, "axe": {"min": 0, "max": 50, "pas": 10}}, 4),
     "boites_groupes": ({"series": [{"nom": "A", "valeurs": [6, 7, 8, 9, 18]}, {"nom": "B", "valeurs": [4, 7, 9, 12]}],
                         "moyennes": True, "axe": {"min": 0, "max": 20, "pas": 5}}, 4),
+    "mediane_moyenne": ({"valeurs": [8, 12, 15, 10, 15], "aberrante": 60}, 4),
 }
 
 
@@ -68,6 +69,8 @@ def test_chaque_animation_a_un_exemple_et_un_nombre_d_etapes(nom):
     ("masquage", {"valeurs": [6, 7, 8], "depart": 9, "arrivee": 40, "axe": {"min": 0, "max": 50, "pas": 10}}),
     ("correction_valeur", {"valeurs": [6, 7, 8, 9], "fausse": 40, "juste": 8, "axe": {"min": 5, "max": 45, "pas": 10}}),
     ("boites_groupes", {"series": [{"nom": "A", "valeurs": [6, 7, 8, 9]}], "axe": {"min": 0, "max": 20, "pas": 5}}),
+    ("mediane_moyenne", {"valeurs": [8, 12, 15], "aberrante": 10}),
+    ("mediane_moyenne", {"valeurs": [1, 2, 2]}),
 ])
 def test_donnees_incoherentes_refusees(animation, donnees):
     with pytest.raises(PageInvalide):
