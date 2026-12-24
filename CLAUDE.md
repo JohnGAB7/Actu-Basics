@@ -33,6 +33,8 @@ Animations vectorielles en mode manga (DEC-059, JG, 13/12/2026) : pour les vidé
 
 Écrire à la main ou animer en vectoriel (DEC-119, JG, 24/12/2026) : chacun à sa place, l'un ne remplace pas l'autre. Démonstrations écrites à la main à la craie, ligne par ligne au rythme de la voix (page `demonstration`, croquis à main levée), calculs écrits au crayon (`ecriture: main`), graphiques chiffrés et transformations en vectoriel ; jamais une démonstration dite sans être écrite à l'écran. Règle et exemples : `00_STRATEGY/FORMAT_ETUDIANT.md`.
 
+Signe × et démonstrations complètes (DEC-120, JG, 24/12/2026) : toujours le signe × entre deux expressions (E[N] × E[X]), un coefficient numérique comme 2θ restant usuel ; dans une démonstration, aucune étape supposée connue : chaque passage est justifié sur place ou rattaché à la séance précédente qui l'a montré, cité à la voix. Le vérificateur signale les produits implicites. Détail dans `00_STRATEGY/FORMAT_ETUDIANT.md`.
+
 Mise en ligne (décision de JG, 2026-11-30) : chaque vidéo livrée s'accompagne d'une fiche de mise en ligne prête à copier (titre, description avec chapitres, playlist, miniature, sous-titres, réglages dont « contenu synthétique », tableau des liens), rangée dans la bibliothèque du projet. La publication reste manuelle, par JG.
 
 Appel à l'action (décision de JG, 2026-12-01) : chaque vidéo invite à liker, commenter, partager et s'abonner, et pose une question au public pour susciter des commentaires.
