@@ -1512,7 +1512,153 @@ def binomiale_arbre(o, d):
     return [e_arbre, e_chemins, e_un, e_formule]
 
 
+
+# ---------------------------------------------------------------- lois de comptage : géométrique, Poisson, binomiale
+def _loi_pk(d, k):
+    loi = d["loi"]
+    if loi == "poisson":
+        lam = float(d["lambda"])
+        return math.exp(-lam) * lam ** k / math.factorial(k)
+    p = _proba_val(d["p"])
+    if loi == "geometrique":
+        return (1 - p) ** (k - 1) * p
+    return math.comb(d["n"], k) * p ** k * (1 - p) ** (d["n"] - k)
+
+
+def _loi_nom(d, lg):
+    if d["loi"] == "poisson":
+        return rf"\mathcal{{P}}({_nb(float(d['lambda']), lg, 'x')})"
+    p = str(d["p"]) if isinstance(d["p"], str) else _nb(float(d["p"]), lg, "P")
+    if d["loi"] == "geometrique":
+        return rf"\mathcal{{G}}({p})"
+    sep = r"\,;\," if lg == "fr" else ","
+    return rf"\mathcal{{B}}({d['n']}{sep}{p})"
+
+
+def _loi_esperance(d, lg):
+    if d["loi"] == "poisson":
+        v = float(d["lambda"])
+        return v, rf"E(X)=\lambda={_nb(v, lg, 'x')}"
+    p = _proba_val(d["p"])
+    if d["loi"] == "geometrique":
+        v = 1 / p
+        egal = "=" if abs(round(v, 3) - v) < 1e-9 else r"\approx "
+        return v, rf"E(X)=\dfrac{{1}}{{p}}{egal}{_nb(round(v, 3), lg, 'x')}"
+    v = d["n"] * p
+    return v, rf"E(X)=np={_nb(round(v, 4), lg, 'x')}"
+
+
+def loi_comptage(o, d):
+    mn, lg = o.mn, o.lg
+    x0, y0, x1, y1 = o.zone
+    debut = 1 if d["loi"] == "geometrique" else 0
+    ks = list(range(debut, d["jusqu_a"] + 1))
+    q = [_loi_pk(d, k) for k in ks]
+    comp = d.get("comparer")
+    qc = [_loi_pk(comp, k) for k in ks] if comp else []
+    ev_type, m = next(iter(d["evenement"].items()))
+    dedans = [(k <= m) if ev_type == "max" else (k >= m) if ev_type == "min" else (k == m) for k in ks]
+
+    def arr(v):
+        return _nb(round(v, 3), lg, "P")
+    # repère
+    gx0, gx1 = x0 + 120, x1 - 90
+    gy0, gy1 = y0 + 150, y1 - 290
+    pas = (gx1 - gx0) / (len(ks) + 0.6)
+
+    def X(k):
+        return gx0 + pas * (k - debut + 0.8)
+    pmax = max(q + qc)
+    haut = pas_joli(pmax, 4) * math.ceil(pmax / pas_joli(pmax, 4) + 0.15)
+
+    def Y(v):
+        return gy1 - v / haut * (gy1 - gy0)
+    axes = mn.VGroup(mn.Line(o.px(gx0, gy1), o.px(gx1 + 30, gy1), color=ENCRE, stroke_width=TRAIT),
+                     mn.Line(o.px(gx0, gy1), o.px(gx0, gy0 - 40), color=ENCRE, stroke_width=TRAIT))
+    titre = o.formule(rf"X\sim {_loi_nom(d, lg)}", taille=44).move_to(o.px((x0 + x1) / 2, y0 + 32))
+    dec = -pas * 0.16 if comp else 0
+    larg = 16 if comp else 22
+    batons, etiq, abs_ = mn.VGroup(), mn.VGroup(), mn.VGroup()
+    for k, v in zip(ks, q):
+        batons.add(mn.Line(o.px(X(k) + dec, gy1), o.px(X(k) + dec, Y(v)), color=BLEU, stroke_width=larg))
+        abs_.add(o.formule(str(k), taille=32).move_to(o.px(X(k), gy1 + 40)))
+        if not comp:
+            lab = o.formule(arr(v), taille=24 if len(ks) > 8 else 28).next_to(o.px(X(k), Y(v)), mn.UP, buff=o.lg_px(8))
+            fond = mn.BackgroundRectangle(lab, color=BLANC, fill_opacity=1, buff=o.lg_px(4))
+            etiq.add(mn.VGroup(fond, lab).set_z_index(4))
+    suite = None
+    if d["loi"] != "binomiale":
+        suite = o.formule(r"\ldots", taille=40).move_to(o.px(X(ks[-1]) + pas * 0.6, gy1 - 25))
+        abs_.add(suite)
+    nom_x = o.formule("k", taille=34).move_to(o.px(gx1 + 50, gy1 + 40))
+    # événement
+    sel = [i for i, x in enumerate(dedans) if x]
+    if ev_type == "max":
+        nom_ev = rf"P(X\leq {m})"
+    elif ev_type == "min":
+        nom_ev = rf"P(X\geq {m})"
+    else:
+        nom_ev = rf"P(X={m})"
+    if ev_type == "min" and m > debut:
+        bas = [i for i, x in enumerate(dedans) if not x]
+        tot = 1 - sum(q[i] for i in bas)
+        txt = nom_ev + r"=1-\left(" + "+".join(arr(q[i]) for i in bas) + r"\right)\approx " + arr(tot)
+        surl = [batons[i] for i in bas]
+    elif ev_type == "min":
+        tot, txt, surl = 1.0, nom_ev + "=1", [batons[i] for i in sel]
+    else:
+        tot = sum(q[i] for i in sel)
+        txt = nom_ev + "=" + "+".join(arr(q[i]) for i in sel) + (r"\approx " + arr(tot) if len(sel) > 1 else "")
+        surl = [batons[i] for i in sel]
+    carte_ev = o.carte(o.formule(txt, taille=40), fond=OR, marge=14)
+    if carte_ev.width > o.lg_px(x1 - x0 - 40):
+        carte_ev.scale_to_fit_width(o.lg_px(x1 - x0 - 40))
+    carte_ev.move_to(o.px((x0 + x1) / 2, y1 - 172))
+    o.dans_zone(carte_ev)
+    couleur_surl = ALERTE if ev_type == "min" and m > debut else OR
+    # espérance
+    e, e_tex = _loi_esperance(d, lg)
+    carte_e = o.carte(o.formule(e_tex, taille=40), fond=BLANC, marge=14)
+    carte_e.move_to(o.px((x0 + x1) / 2, y1 - 50))
+    o.dans_zone(carte_e)
+    xe = gx0 + pas * (e - debut + 0.8)
+    repere = mn.DashedLine(o.px(xe, gy1), o.px(xe, gy0 - 30), color=ALERTE, stroke_width=5)
+    lib = o.formule("E(X)", taille=32, couleur=ALERTE).move_to(o.px(xe, gy0 - 58))
+
+    def e_batons():
+        t = [[mn.Write(titre), mn.Create(axes)], [mn.FadeIn(abs_), mn.FadeIn(nom_x)],
+             [mn.LaggedStart(*[mn.Create(b) for b in batons], lag_ratio=0.2)]]
+        if len(etiq):
+            t.append([mn.LaggedStart(*[mn.FadeIn(x) for x in etiq], lag_ratio=0.1)])
+        return o.Suite(t)
+
+    def e_evenement():
+        return o.Suite([[*(b.animate.set_color(couleur_surl) for b in surl)], [mn.FadeIn(carte_ev, scale=1.1)]])
+
+    def e_esperance():
+        return o.Suite([[mn.Create(repere), mn.FadeIn(lib)], [mn.FadeIn(carte_e, scale=1.1)]])
+    etapes = [e_batons, e_evenement, e_esperance]
+    if comp:
+        bc = mn.VGroup(*[mn.Line(o.px(X(k) - dec, gy1), o.px(X(k) - dec, Y(v)), color="#E66000", stroke_width=larg)
+                         for k, v in zip(ks, qc)])
+        leg = mn.VGroup(
+            mn.VGroup(mn.Line(mn.ORIGIN, mn.RIGHT * o.lg_px(50), color=BLEU, stroke_width=16),
+                      o.formule(_loi_nom(d, lg), taille=34)).arrange(mn.RIGHT, buff=o.lg_px(14)),
+            mn.VGroup(mn.Line(mn.ORIGIN, mn.RIGHT * o.lg_px(50), color="#E66000", stroke_width=16),
+                      o.formule(_loi_nom(comp, lg), taille=34)).arrange(mn.RIGHT, buff=o.lg_px(14)),
+        ).arrange(mn.DOWN, aligned_edge=mn.LEFT, buff=o.lg_px(14))
+        leg = o.carte(leg, marge=14).move_to(o.px(gx1 - 230, gy0 + 40))
+        o.dans_zone(leg)
+
+        def e_comparer():
+            return o.Suite([[mn.FadeOut(carte_ev), mn.FadeOut(carte_e), mn.FadeOut(repere), mn.FadeOut(lib),
+                             *(b.animate.set_color(BLEU) for b in surl)],
+                            [mn.LaggedStart(*[mn.Create(b) for b in bc], lag_ratio=0.2), mn.FadeIn(leg)]])
+        etapes.append(e_comparer)
+    return etapes
+
+
 ANIMATIONS = {f.__name__: f for f in (axe_tronque, double_echelle, surface, puissances_10, somme, ecarts_moyenne,
                                       fraction_grille, histogramme, evenements, deux_des, frequence,
                                       arbre_choix, cases_choix, venn, anniversaires,
-                                      tableau_croise, arbre_proba, loi_discrete, binomiale_arbre)}
+                                      tableau_croise, arbre_proba, loi_discrete, binomiale_arbre, loi_comptage)}

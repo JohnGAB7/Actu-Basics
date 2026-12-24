@@ -337,6 +337,60 @@ def binomiale_arbre(d: dict) -> int:
     return 4
 
 
+LOIS_COMPTAGE = ("geometrique", "poisson", "binomiale")
+
+
+def _loi_comptage_ok(d: dict, quoi: str) -> None:
+    loi = d.get("loi")
+    if loi not in LOIS_COMPTAGE:
+        raise PageInvalide(f"vecto loi_comptage : {quoi} « loi » parmi {', '.join(LOIS_COMPTAGE)}")
+    if loi == "poisson":
+        lam = d.get("lambda")
+        if not isinstance(lam, (int, float)) or not 0 < lam <= 20:
+            raise PageInvalide("vecto loi_comptage : lambda entre 0 (exclu) et 20")
+    else:
+        try:
+            p = _proba_valeur(d.get("p"))
+        except (TypeError, ValueError, ZeroDivisionError):
+            raise PageInvalide("vecto loi_comptage : p illisible (nombre ou « a/b »)") from None
+        if not 0 < p < 1:
+            raise PageInvalide("vecto loi_comptage : p strictement entre 0 et 1")
+        if loi == "binomiale" and (not isinstance(d.get("n"), int) or not 1 <= d["n"] <= 1000):
+            raise PageInvalide("vecto loi_comptage : n entier de 1 à 1000 pour la binomiale")
+
+
+def loi_comptage(d: dict) -> int:
+    """Loi de comptage (géométrique sur 1, 2, 3…, Poisson ou binomiale sur 0, 1, 2…) en diagramme en bâtons
+    calculé par la machine, jusqu'à la valeur « jusqu_a » (au plus 12 bâtons) ; « evenement » {max: m} (X ≤ m),
+    {min: m} (X ≥ m, par le contraire) ou {egal: m} surligne les bâtons et additionne ; puis l'espérance ; et,
+    avec « comparer » (une autre loi de comptage), les bâtons de la seconde loi à côté, pour les comparer.
+    Étapes : bâtons ; événement ; espérance ; [comparaison]."""
+    _exiger(d, "loi", "jusqu_a", "evenement")
+    _loi_comptage_ok(d, "")
+    debut = 1 if d["loi"] == "geometrique" else 0
+    k = d["jusqu_a"]
+    if not isinstance(k, int) or not debut + 2 <= k <= debut + 11:
+        raise PageInvalide("vecto loi_comptage : « jusqu_a » donne 3 à 12 bâtons")
+    if d["loi"] == "binomiale" and k > d["n"]:
+        raise PageInvalide("vecto loi_comptage : « jusqu_a » au plus n pour la binomiale")
+    ev = d["evenement"]
+    if not isinstance(ev, dict) or len(ev) != 1 or next(iter(ev)) not in ("max", "min", "egal"):
+        raise PageInvalide("vecto loi_comptage : « evenement » {max: m}, {min: m} ou {egal: m}")
+    m = next(iter(ev.values()))
+    if not isinstance(m, int) or not debut <= m <= k:
+        raise PageInvalide("vecto loi_comptage : la valeur de l'événement doit être un bâton affiché")
+    if "comparer" in d:
+        c = d["comparer"]
+        if not isinstance(c, dict) or c.get("loi") == "geometrique" or d["loi"] == "geometrique":
+            raise PageInvalide("vecto loi_comptage : « comparer » se fait entre Poisson et binomiale")
+        _loi_comptage_ok(c, "comparer :")
+        if c["loi"] == "binomiale" and k > c["n"]:
+            raise PageInvalide("vecto loi_comptage : « jusqu_a » au plus n pour la binomiale comparée")
+        return 4
+    return 3
+
+
 ANIMATIONS = {f.__name__: f for f in (axe_tronque, double_echelle, surface, puissances_10, somme, ecarts_moyenne,
                                       fraction_grille, histogramme, evenements, deux_des, frequence,
-                                      arbre_choix, cases_choix, venn, anniversaires, tableau_croise, arbre_proba, loi_discrete, binomiale_arbre)}
+                                      arbre_choix, cases_choix, venn, anniversaires, tableau_croise, arbre_proba, loi_discrete,
+                                      binomiale_arbre, loi_comptage)}

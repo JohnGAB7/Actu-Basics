@@ -1,0 +1,554 @@
+# Parcours probabilités, vidéo 8 (DEC-082, DEC-084) : « Lois géométrique et de Poisson ».
+# Écrite le 24/12/2026 par le fil « Produire la suite du Parcours probabilités », réservée sur l'issue #88. Validée
+# d'office une fois bien produite (DEC-101).
+# Compétences : S5.05 (loi géométrique : rang du premier succès, P(X = k), P(X > k), espérance, variance, absence de
+# mémoire, convention « nombre d'échecs » de l'examen P) et S5.06 (loi de Poisson : P(X = k), espérance et variance
+# égales à lambda, adaptation de lambda à la durée, approximation de la loi binomiale).
+# Prérequis : vidéo 7 (schéma de Bernoulli, loi binomiale, variance) ; vidéo 3 (règle du complément) ; vidéo 4
+# (probabilité conditionnelle) ; vidéo 2 (factorielle). Le nombre e est présenté (touche de la calculatrice).
+# Format étudiant : 2 chapitres, définitions formelles puis explication simple, démonstrations, exemples résolus,
+# erreurs fréquentes, exercices gradués jusqu'au type examen P, synthèse = accroche (DEC-067), résumé, question au
+# public, appel à l'action au tutoiement, salutations et « À suivre » (DEC-057).
+# Montants fictifs. Actu-Basics Assurance / Insurance : entreprise fictive, annoncée comme telle.
+# Images : toutes déjà dans la banque (DEC-055) : plan animé bureau-matin ; décors salle-de-classe, terrain-foot,
+# bureau-assurance, bibliotheque ; objets dossiers-sinistres, gobelet-des, ballon, smartphone. Sons : bureau, stade,
+# salle-de-classe, des.
+# Animation vectorielle : loi_comptage (nouvelle).
+id: 2026-12-manga-proba-08-lois-geometrique-poisson
+type_fiche: manga
+langues: [fr, en]
+competence:
+  fr: "Reconnaître et utiliser la loi géométrique (rang du premier succès, absence de mémoire) et la loi de Poisson (événements rares, paramètre adapté à la durée), et calculer leurs probabilités, espérances et variances"
+  en: "Recognise and use the geometric distribution (trial of the first success, memorylessness) and the Poisson distribution (rare events, rate scaled to the period), and compute their probabilities, means and variances"
+validation:
+  statut: brouillon
+
+editions:
+  fr:
+    titre: "Loi géométrique et loi de Poisson | Parcours probabilités 8"
+    miniature: "0,2 SINISTRE PAR AN ?"
+    description: >-
+      Huitième épisode du Parcours probabilités, du niveau bac jusqu'aux examens d'actuariat. Un client déclare en
+      moyenne 0,2 sinistre par an : quelle chance d'en avoir au moins un cette année, et combien d'années attendre,
+      en moyenne, avant la première année avec sinistre ? Tu apprends la loi géométrique, celle du premier succès,
+      avec son espérance, sa variance et son absence de mémoire, démontrée ; puis la loi de Poisson, celle des
+      événements rares, qui apparaît en direct comme limite de la loi binomiale. Exemples chez Actu-Basics
+      Assurance, une entreprise fictive. Définitions formelles, diagrammes animés, erreurs fréquentes et exercices
+      corrigés jusqu'au type examen P. J'ai construit ce cours pour qu'un élève de terminale puisse aller, marche
+      après marche, jusqu'à l'examen P des actuaires.
+    hashtags: ["#probabilites", "#loidepoisson", "#loigeometrique", "#bac", "#actuariat"]
+  en:
+    titre: "The geometric and Poisson distributions | Probability path 8"
+    miniature: "0.2 CLAIMS A YEAR?"
+    description: >-
+      Eighth episode of the Probability path, from high school to actuarial exams. A client files 0.2 claims a year
+      on average: what is the chance of at least one claim this year, and how many years, on average, until the
+      first year with a claim? You learn the geometric distribution, the distribution of the first success, with its
+      mean, its variance and its memoryless property, proven; then the Poisson distribution, the distribution of
+      rare events, which appears live as a limit of the binomial distribution. Examples at Actu-Basics Insurance, a
+      fictional company. Formal definitions, animated charts, common mistakes and solved exercises up to Exam P
+      level. I built this course so that a high school student can climb, step by step, all the way to the actuarial
+      Exam P.
+    hashtags: ["#probability", "#poissondistribution", "#geometricdistribution", "#SOAExamP", "#actuarial"]
+
+pages:
+  # ------------------------------------------------------------------ ouverture
+  - type: scene
+    decor_video: bureau-matin
+    ambiance: bureau
+    bruitages: [{nom: jingle, a: [-1, 0.0], volume: 2.5}]
+    pause_debut: 3.0
+    opacite_decor: 0.65
+    profondeur: 30
+    objets: [{nom: dossiers-sinistres, x: 980, y: 640, hauteur: 230, anim: trace, a: [1, 0.2]}]
+    persos: [{nom: john-presente, x: 330, hauteur: 560}, {nom: marvette-reflechie, x: 1600, hauteur: 560, a: [1, 0.0]}]
+    bulles:
+      - {texte: {fr: "0,2 sinistre par an… et alors ?", en: "0.2 claims a year… so what?"}, x: 1280, y: 230, largeur: 440, a: [2, 0.2], queue: [0.8, 1.2]}
+    cartouche: {texte: {fr: "En moyenne 0,2 sinistre par an. P(au moins un sinistre cette année) ? Combien d'années, en moyenne, avant la première année avec sinistre ?", en: "0.2 claims a year on average. P(at least one claim this year)? How many years, on average, until the first year with a claim?"}, a: [3, 0.3]}
+    voix:
+      fr: ["Bonjour et bienvenue dans le Parcours probabilités d'Actu-Basics ! Voici la huitième vidéo du parcours, sur la loi géométrique et la loi de Poisson.",
+           "Chez Actu-Basics Assurance, une entreprise fictive, John ouvre les dossiers de sinistres. Un client déclare en moyenne zéro virgule deux sinistre par an.",
+           "Marvette se demande ce que ce chiffre dit vraiment. Quelle chance ce client a-t-il d'avoir un sinistre cette année ? Et combien de temps faut-il attendre son premier sinistre ?",
+           "À la fin de cette vidéo, tu sauras résoudre cette question d'examen. Le nombre de sinistres d'un client suit une loi de Poisson de moyenne zéro virgule deux par an. Quelle est la probabilité d'au moins un sinistre dans l'année ? Et combien d'années faut-il attendre, en moyenne, avant la première année avec sinistre ?"]
+      en: ["Hello and welcome to the Actu-Basics Probability path! This is the eighth video of the path, about the geometric distribution and the Poisson distribution.",
+           "At Actu-Basics Insurance, a fictional company, John opens the claim files. A client files zero point two claims a year on average.",
+           "Marvette wonders what this number really says. What chance does this client have of a claim this year? And how long must we wait for the first claim?",
+           "By the end of this video, you will solve this exam question. The number of claims of a client follows a Poisson distribution with mean zero point two per year. What is the probability of at least one claim in the year? And how many years must we wait, on average, until the first year with a claim?"]
+
+  - type: scene
+    decor: bibliotheque
+    opacite_decor: 0.35
+    persos: [{nom: cubo-face, x: 960, hauteur: 520}]
+    bulles: [{texte: {fr: "Prérequis : la vidéo 7, loi binomiale !", en: "Prerequisite: video 7, binomial!"}, x: 960, y: 230, largeur: 680, a: [0, 0.2]}]
+    voix:
+      fr: ["Pour suivre cet épisode, tu as besoin de la vidéo sept, le schéma de Bernoulli, la loi binomiale et la variance. On utilisera aussi la règle du complément de la vidéo trois et la probabilité conditionnelle de la vidéo quatre."]
+      en: ["To follow this episode, you need video seven, the Bernoulli scheme, the binomial distribution and the variance. We will also use the complement rule of video three and the conditional probability of video four."]
+
+  - type: scene
+    titre: {fr: "AU PROGRAMME", en: "WHAT YOU WILL LEARN"}
+    x_liste: 880
+    liste:
+      - {texte: {fr: "Loi géométrique : le premier succès", en: "Geometric: the first success"}, a: [1, 0.0]}
+      - {texte: {fr: "Loi de Poisson : les événements rares", en: "Poisson: rare events"}, a: [2, 0.0]}
+    persos: [{nom: cubo-tableau, x: 370, hauteur: 340}]
+    voix:
+      fr: ["Voici les deux chapitres de cet épisode.",
+           "Un, la loi géométrique, qui donne le rang du premier succès quand on répète une même épreuve.",
+           "Deux, la loi de Poisson, qui compte les événements rares sur une période, comme les sinistres d'une année."]
+      en: ["Here are the two chapters of this episode.",
+           "One, the geometric distribution, which gives the trial of the first success when we repeat the same trial.",
+           "Two, the Poisson distribution, which counts rare events over a period, like the claims of a year."]
+
+  # ------------------------------------------------------------------ chapitre 1 · loi géométrique
+  - type: scene
+    titre: {fr: "CHAPITRE 1", en: "CHAPTER 1"}
+    sous_titre: {fr: "la loi géométrique", en: "the geometric distribution"}
+    decor: salle-de-classe
+    decor_trace: true
+    ambiance: salle-de-classe
+    profondeur: 24
+    bruitages: [{nom: des, a: [1, 0.3], volume: 1.4}]
+    objets: [{nom: gobelet-des, x: 1000, y: 650, hauteur: 200, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: cubo-explique, x: 330, hauteur: 520}, {nom: lina-reflechie, x: 1600, hauteur: 540, a: [1, 0.0]}]
+    bulles: [{texte: {fr: "Combien de lancers pour le premier 6 ?", en: "How many rolls for the first 6?"}, x: 1280, y: 240, largeur: 440, a: [1, 0.2]}]
+    voix:
+      fr: ["Chapitre un. À la fin de ce chapitre, tu sauras utiliser la loi géométrique. En classe, Cubo lance un dé équilibré, encore et encore, jusqu'à obtenir le premier six.",
+           "Lina se demande combien de lancers il lui faudra. Un seul, s'il a de la chance. Mais peut-être dix, ou vingt. Le rang du premier six est une variable aléatoire, et sa loi a un nom, la loi géométrique."]
+      en: ["Chapter one. By the end of this chapter, you will be able to use the geometric distribution. In class, Cubo rolls a fair die, again and again, until he gets the first six.",
+           "Lina wonders how many rolls he will need. Just one, if he is lucky. But maybe ten, or twenty. The trial of the first six is a random variable, and its distribution has a name, the geometric distribution."]
+
+  - type: definition
+    style: tableau
+    perso_parle: false
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "loi géométrique", en: "geometric distribution"}
+    hypotheses:
+      fr: "On répète une épreuve de Bernoulli de paramètre p, de façon identique et indépendante, jusqu'au premier succès.\nX est le rang du premier succès : X prend les valeurs 1, 2, 3, et ainsi de suite.\nX suit la loi géométrique de paramètre p, et pour tout entier k supérieur ou égal à 1 :"
+      en: "A Bernoulli trial with parameter p is repeated, identically and independently, until the first success.\nX is the trial of the first success: X takes the values 1, 2, 3, and so on.\nX follows the geometric distribution with parameter p, and for every integer k greater than or equal to 1:"
+    formule: 'X\sim\mathcal{G}(p),\qquad P(X=k)=(1-p)^{k-1}\,p'
+    lecture: {fr: "k - 1 échecs d'abord, puis un succès", en: "k - 1 failures first, then one success"}
+    voix:
+      fr: ["Définition. On répète une épreuve de Bernoulli de paramètre p, de façon identique et indépendante, jusqu'au premier succès. X est le rang du premier succès, il vaut un, deux, trois, et ainsi de suite, sans limite. On dit que X suit la loi géométrique de paramètre p. Pour tout entier k à partir de un, la probabilité que X vaille k est un moins p puissance k moins un, fois p.",
+           "En clair, avoir le premier succès au rang k, c'est rater les k moins un premières épreuves, puis réussir la k-ième. Par indépendance, on multiplie k moins un fois un moins p, puis une fois p. C'est un seul chemin de l'arbre, pas besoin de coefficient binomial."]
+      en: ["Definition. A Bernoulli trial with parameter p is repeated, identically and independently, until the first success. X is the trial number of the first success, it equals one, two, three, and so on, with no limit. We say that X follows the geometric distribution with parameter p. For every integer k from one onwards, the probability that X equals k is one minus p to the power k minus one, times p.",
+           "Put simply, getting the first success at trial k means failing the first k minus one trials, then succeeding at trial k. By independence, we multiply k minus one times one minus p, then once p. It is a single path of the tree, no binomial coefficient needed."]
+
+  - type: vecto
+    titre: {fr: "EXEMPLE 1.1", en: "EXAMPLE 1.1"}
+    sous_titre: {fr: "le premier six", en: "the first six"}
+    animation: loi_comptage
+    donnees:
+      loi: geometrique
+      p: "1/6"
+      jusqu_a: 12
+      evenement: {egal: 3}
+    etapes: [[0, 0.3], [1, 0.4], [2, 0.3]]
+    perso: cubo-explique
+    bulle: {fr: "Un premier 6 tous les 6 lancers, en moyenne !", en: "A first 6 every 6 rolls, on average!"}
+    a_bulle: [2, 0.9]
+    voix:
+      fr: ["Exemple résolu. Pour le premier six, p vaut un sixième. Voici la loi de X, calculée bâton par bâton. Le premier six au premier lancer, un sixième, environ zéro virgule cent soixante-sept. Au deuxième, cinq sixièmes fois un sixième. Chaque bâton vaut cinq sixièmes du précédent, et les bâtons décroissent sans jamais s'arrêter.",
+           "Quelle est la probabilité que le premier six arrive exactement au troisième lancer ? Deux échecs, puis un succès. Cinq sixièmes au carré, fois un sixième, soit vingt-cinq sur deux cent seize, environ zéro virgule cent seize.",
+           "Le bâton le plus haut est toujours le premier, et pourtant, en moyenne, il faut six lancers pour obtenir le premier six. Nous allons voir pourquoi l'espérance vaut un sur p."]
+      en: ["Worked example. For the first six, p equals one sixth. Here is the distribution of X, computed bar by bar. The first six on the first roll, one sixth, about zero point one six seven. On the second, five sixths times one sixth. Each bar is five sixths of the previous one, and the bars decrease without ever stopping.",
+           "What is the probability that the first six comes exactly on the third roll? Two failures, then one success. Five sixths squared, times one sixth, that is twenty-five over two hundred and sixteen, about zero point one one six.",
+           "The tallest bar is always the first one, and yet, on average, it takes six rolls to get the first six. We will see why the expected value is one over p."]
+
+  - type: calcul
+    titre: {fr: "DÉMONSTRATION", en: "PROOF"}
+    sous_titre: {fr: "P(X > k) et somme égale à 1", en: "P(X > k) and a total of 1"}
+    taille: 52
+    lignes:
+      - {tex: {fr: 'P(X>k)=P(\text{k premiers échecs})=(1-p)^k', en: 'P(X>k)=P(\text{k first failures})=(1-p)^k'}, a: [0, 0.6]}
+      - {largeur: 1100, tex: {fr: 'P(X\leq k)=1-(1-p)^k\ \to\ 1\ \ \text{quand}\ k\to+\infty', en: 'P(X\leq k)=1-(1-p)^k\ \to\ 1\ \ \text{as}\ k\to+\infty'}, a: [1, 0.4]}
+    resultat: {tex: {fr: 'P(X>6)=\left(\dfrac{5}{6}\right)^6\approx 0{,}335', en: 'P(X>6)=\left(\dfrac{5}{6}\right)^6\approx 0.335'}, a: [2, 0.3]}
+    voix:
+      fr: ["Démonstration. X est plus grand que k exactement quand les k premières épreuves sont des échecs. Par indépendance, la probabilité vaut un moins p puissance k. Ce résultat est l'outil le plus utile de la loi géométrique.",
+           "Par le contraire, la probabilité que X soit inférieur ou égal à k vaut un moins un moins p puissance k. Comme un moins p est strictement entre zéro et un, ses puissances deviennent aussi petites que l'on veut, et cette probabilité tend vers un. Le succès finit donc presque sûrement par arriver, et la somme de tous les bâtons vaut bien un.",
+           "Application. La probabilité de ne pas avoir de six en six lancers vaut cinq sixièmes puissance six, environ zéro virgule trois cent trente-cinq. Une fois sur trois, il faut plus de six lancers !"]
+      en: ["Proof. X is greater than k exactly when the first k trials are failures. By independence, the probability is one minus p to the power k. This result is the most useful tool of the geometric distribution.",
+           "By the complement, the probability that X is less than or equal to k is one minus one minus p to the power k. Since one minus p is strictly between zero and one, its powers become as small as we like, and this probability tends to one. So success almost surely comes in the end, and the sum of all the bars does equal one.",
+           "Application. The probability of no six in six rolls is five sixths to the power six, about zero point three three five. One time in three, it takes more than six rolls!"]
+
+  - type: definition
+    style: tableau
+    perso_parle: false
+    titre: {fr: "THÉORÈME", en: "THEOREM"}
+    sous_titre: {fr: "espérance et variance", en: "mean and variance"}
+    hypotheses:
+      fr: "Si X suit la loi géométrique de paramètre p, son espérance et sa variance valent :\nDémonstration complète dans la vidéo sur l'espérance conditionnelle ; ici, l'intuition."
+      en: "If X follows the geometric distribution with parameter p, its mean and variance are:\nFull proof in the video on conditional expectation; here, the intuition."
+    formule: 'E(X)=\dfrac{1}{p}\qquad V(X)=\dfrac{1-p}{p^2}'
+    lecture: {fr: "Succès rare, attente longue et très dispersée", en: "Rare success, long and very spread out wait"}
+    voix:
+      fr: ["Théorème. Si X suit la loi géométrique de paramètre p, son espérance vaut un sur p, et sa variance vaut un moins p, sur p au carré.",
+           "Voici l'intuition de l'espérance. Sur un très grand nombre d'épreuves, les succès représentent la proportion p. Avec p égale un sixième, il y a un six tous les six lancers en moyenne, donc l'attente moyenne vaut six. La démonstration complète viendra avec l'espérance conditionnelle. Retiens surtout que plus le succès est rare, plus l'attente est longue, et plus elle est dispersée."]
+      en: ["Theorem. If X follows the geometric distribution with parameter p, its mean equals one over p, and its variance equals one minus p, over p squared.",
+           "Here is the intuition for the mean. Over a very large number of trials, successes make up the proportion p. With p equal to one sixth, there is one six every six rolls on average, so the average wait is six. The full proof will come with conditional expectation. Above all, remember that the rarer the success, the longer the wait, and the more spread out it is."]
+
+  - type: calcul
+    titre: {fr: "EXEMPLE 1.2", en: "EXAMPLE 1.2"}
+    sous_titre: {fr: "attendre le six", en: "waiting for the six"}
+    taille: 54
+    lignes:
+      - {tex: 'E(X)=\dfrac{1}{1/6}=6', a: [0, 0.6]}
+      - {tex: 'V(X)=\dfrac{5/6}{(1/6)^2}=\dfrac{5}{6}\times 36=30', a: [1, 0.3]}
+    resultat: {tex: {fr: '\sigma(X)=\sqrt{30}\approx 5{,}48', en: '\sigma(X)=\sqrt{30}\approx 5.48'}, a: [2, 0.2]}
+    verification:
+      a: [2, 0.8]
+      bulle: {fr: "6 lancers en moyenne, à 5 près !", en: "6 rolls on average, give or take 5!"}
+    voix:
+      fr: ["Exemple résolu. Pour le premier six, l'espérance vaut un divisé par un sixième, soit six lancers.",
+           "La variance vaut cinq sixièmes, divisé par un sixième au carré, c'est-à-dire cinq sixièmes fois trente-six, soit trente.",
+           "L'écart-type est la racine de trente, environ cinq virgule quarante-huit. En moyenne six lancers, mais avec une dispersion énorme, presque aussi grande que la moyenne elle-même."]
+      en: ["Worked example. For the first six, the mean is one divided by one sixth, that is six rolls.",
+           "The variance is five sixths, divided by one sixth squared, that is five sixths times thirty-six, thirty.",
+           "The standard deviation is the square root of thirty, about five point four eight. Six rolls on average, but with a huge spread, almost as large as the mean itself."]
+
+  - type: calcul
+    titre: {fr: "PROPRIÉTÉ", en: "PROPERTY"}
+    sous_titre: {fr: "absence de mémoire, démontrée", en: "memorylessness, proven"}
+    taille: 52
+    lignes:
+      - {tex: 'P(X>m+n\mid X>m)=\dfrac{P(X>m+n)}{P(X>m)}', a: [0, 0.6]}
+      - {tex: '=\dfrac{(1-p)^{m+n}}{(1-p)^m}=(1-p)^n', a: [1, 0.4]}
+    resultat: {tex: 'P(X>m+n\mid X>m)=P(X>n)', a: [2, 0.2]}
+    verification:
+      a: [2, 0.8]
+      bulle: {fr: "Le dé ne se souvient de rien !", en: "The die remembers nothing!"}
+    voix:
+      fr: ["Propriété, l'absence de mémoire. Supposons que Cubo a déjà raté ses m premiers lancers. Quelle est la probabilité d'attendre encore plus de n lancers ? C'est une probabilité conditionnelle. Comme l'événement X plus grand que m plus n est contenu dans X plus grand que m, l'intersection est X plus grand que m plus n, et on divise par la probabilité de X plus grand que m.",
+           "Avec la formule de P de X plus grand que k, on obtient un moins p puissance m plus n, divisé par un moins p puissance m. Les puissances se simplifient, il reste un moins p puissance n.",
+           "C'est exactement la probabilité de X plus grand que n. Avoir déjà raté ne rapproche pas du succès. Le dé n'a pas de mémoire, et l'attente recommence à zéro à chaque lancer."]
+      en: ["Property, memorylessness. Suppose Cubo has already failed his first m rolls. What is the probability of waiting more than n further rolls? It is a conditional probability. Since the event X greater than m plus n is contained in X greater than m, the intersection is X greater than m plus n, and we divide by the probability of X greater than m.",
+           "With the formula for P of X greater than k, we get one minus p to the power m plus n, divided by one minus p to the power m. The powers simplify, leaving one minus p to the power n.",
+           "This is exactly the probability of X greater than n. Having already failed does not bring success any closer. The die has no memory, and the wait starts again from zero at every roll."]
+
+  - type: erreur
+    titre: {fr: "ERREUR FRÉQUENTE", en: "COMMON MISTAKE"}
+    bulle: {fr: "1/p, comme toujours ?", en: "1/p, as always?"}
+    faux: 'E(Y)=\dfrac{1}{p}'
+    explication: {fr: '\text{Y = échecs avant le succès = X - 1 : valeurs 0, 1, 2, …}', en: '\text{Y = failures before the success = X - 1: values 0, 1, 2, …}'}
+    cartouche: {fr: "Lis bien l'énoncé : rang du premier succès, ou nombre d'échecs avant lui ?", en: "Read carefully: trial of the first success, or number of failures before it?"}
+    correction: 'P(Y=k)=(1-p)^k\,p\qquad E(Y)=\dfrac{1}{p}-1=\dfrac{1-p}{p}'
+    voix:
+      fr: ["Erreur fréquente, confondre les deux conventions. À l'examen P, la loi géométrique compte souvent le nombre d'échecs avant le premier succès, que l'on note Y. Beaucoup écrivent alors que son espérance vaut un sur p.",
+           "C'est faux. Y ne compte pas le succès lui-même, donc Y égale X moins un, et Y prend les valeurs zéro, un, deux, et ainsi de suite. La probabilité que Y vaille k est un moins p puissance k fois p, et l'espérance vaut un sur p moins un, soit un moins p sur p. La variance, elle, ne change pas, car retrancher un ne disperse rien."]
+      en: ["A common mistake is mixing up the two conventions. In Exam P, the geometric distribution often counts the number of failures before the first success, written Y. Many then write that its mean is one over p.",
+           "It is wrong. Y does not count the success itself, so Y equals X minus one, and Y takes the values zero, one, two, and so on. The probability that Y equals k is one minus p to the power k times p, and the mean is one over p minus one, that is one minus p over p. The variance does not change, because subtracting one spreads nothing."]
+
+  - type: exercice
+    sous_titre: {fr: "exercice 1.1 · application", en: "exercise 1.1 · direct application"}
+    pause: 8
+    enonce:
+      fr: "Lina marque chaque penalty avec la probabilité 0,4, indépendamment. X = rang du premier but.\nCalcule (a) P(X = 3), (b) P(X > 3), (c) E(X)."
+      en: "Lina scores each penalty with probability 0.4, independently. X = kick of the first goal.\nCompute (a) P(X = 3), (b) P(X > 3), (c) E(X)."
+    taille: 54
+    lignes:
+      - {tex: {fr: '(a)\ 0{,}6^2\times 0{,}4=0{,}144\qquad (b)\ 0{,}6^3=0{,}216', en: '(a)\ 0.6^2\times 0.4=0.144\qquad (b)\ 0.6^3=0.216'}, a: [1, 0.5]}
+    resultat: {tex: {fr: '(c)\ E(X)=\dfrac{1}{0{,}4}=2{,}5', en: '(c)\ E(X)=\dfrac{1}{0.4}=2.5'}}
+    voix:
+      fr: ["À toi ! Lina marque chaque penalty avec une probabilité de zéro virgule quatre, indépendamment des autres. X est le rang de son premier but. Calcule la probabilité que X vaille trois, celle que X soit plus grand que trois, puis l'espérance de X. Mets la vidéo sur pause.",
+           "X suit la loi géométrique de paramètre zéro virgule quatre. Pour la question a, deux ratés puis un but, zéro virgule six au carré fois zéro virgule quatre, soit zéro virgule cent quarante-quatre. Pour la question b, trois ratés de suite, zéro virgule six au cube, soit zéro virgule deux cent seize.",
+           "Pour la question c, l'espérance vaut un divisé par zéro virgule quatre, soit deux virgule cinq tirs en moyenne."]
+      en: ["Your turn! Lina scores each penalty with probability zero point four, independently of the others. X is the kick of her first goal. Compute the probability that X equals three, the probability that X is greater than three, then the mean of X. Pause the video.",
+           "X follows the geometric distribution with parameter zero point four. For question a, two misses then a goal, zero point six squared times zero point four, that is zero point one four four. For question b, three misses in a row, zero point six cubed, that is zero point two one six.",
+           "For question c, the mean is one divided by zero point four, that is two point five kicks on average."]
+
+  - type: exercice
+    sous_titre: {fr: "exercice 1.2 · type examen", en: "exercise 1.2 · exam style"}
+    pause: 8
+    enonce:
+      fr: "Chaque année, indépendamment, un client a un sinistre avec la probabilité 0,1.\nN = nombre d'années sans sinistre avant le premier. (a) P(N = 2) ? (b) P(N au moins 3) ? (c) E(N), V(N) ?"
+      en: "Each year, independently, a client has a claim with probability 0.1.\nN = number of claim-free years before the first claim. (a) P(N = 2)? (b) P(N at least 3)? (c) E(N), V(N)?"
+    taille: 52
+    lignes:
+      - {tex: {fr: '(a)\ 0{,}9^2\times 0{,}1=0{,}081\qquad (b)\ 0{,}9^3=0{,}729', en: '(a)\ 0.9^2\times 0.1=0.081\qquad (b)\ 0.9^3=0.729'}, a: [1, 0.5]}
+    resultat: {tex: {fr: '(c)\ E(N)=\dfrac{0{,}9}{0{,}1}=9\qquad V(N)=\dfrac{0{,}9}{0{,}1^2}=90', en: '(c)\ E(N)=\dfrac{0.9}{0.1}=9\qquad V(N)=\dfrac{0.9}{0.1^2}=90'}}
+    voix:
+      fr: ["Exercice de type examen. Chaque année, indépendamment, un client a un sinistre avec une probabilité de zéro virgule un. N est le nombre d'années sans sinistre avant le premier sinistre. Calcule la probabilité que N vaille deux, celle que N soit au moins trois, puis l'espérance et la variance de N. Mets la vidéo sur pause.",
+           "Attention, N compte les échecs avant le succès. Pour la question a, deux années sans sinistre puis une année avec, zéro virgule neuf au carré fois zéro virgule un, soit zéro virgule zéro quatre-vingt-un. Pour la question b, N au moins trois signifie trois premières années sans sinistre, zéro virgule neuf au cube, soit zéro virgule sept cent vingt-neuf.",
+           "Pour la question c, l'espérance vaut un moins p sur p, zéro virgule neuf sur zéro virgule un, soit neuf ans. La variance est la même que celle du rang du premier succès, un moins p sur p au carré, zéro virgule neuf sur zéro virgule zéro un, soit quatre-vingt-dix."]
+      en: ["Exam-style exercise. Each year, independently, a client has a claim with probability zero point one. N is the number of claim-free years before the first claim. Compute the probability that N equals two, the probability that N is at least three, then the mean and variance of N. Pause the video.",
+           "Careful, N counts the failures before the success. For question a, two claim-free years then a year with a claim, zero point nine squared times zero point one, that is zero point zero eight one. For question b, N at least three means three first years without a claim, zero point nine cubed, that is zero point seven two nine.",
+           "For question c, the mean is one minus p over p, zero point nine over zero point one, that is nine years. The variance is the same as for the trial of the first success, one minus p over p squared, zero point nine over zero point zero one, that is ninety."]
+
+  # ------------------------------------------------------------------ chapitre 2 · loi de Poisson
+  - type: scene
+    titre: {fr: "CHAPITRE 2", en: "CHAPTER 2"}
+    sous_titre: {fr: "la loi de Poisson", en: "the Poisson distribution"}
+    decor: bureau-assurance
+    decor_trace: true
+    ambiance: bureau
+    profondeur: 24
+    objets: [{nom: smartphone, x: 1000, y: 650, hauteur: 200, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: marvette-presente, x: 330, hauteur: 560}, {nom: john-reflechi, x: 1600, hauteur: 560, a: [1, 0.0]}]
+    bulles: [{texte: {fr: "2 sinistres par jour en moyenne : et demain ?", en: "2 claims a day on average: what about tomorrow?"}, x: 1280, y: 240, largeur: 460, a: [1, 0.2]}]
+    voix:
+      fr: ["Chapitre deux. À la fin de ce chapitre, tu sauras utiliser la loi de Poisson. À l'agence d'Actu-Basics Assurance, Marvette reçoit en moyenne deux déclarations de sinistre par jour. Les clients sont nombreux, et chacun n'a qu'une toute petite chance de déclarer un sinistre ce jour-là.",
+           "Demain, combien de sinistres arriveront ? Zéro, un, deux, peut-être cinq. Pour compter ces événements rares, l'actuaire utilise la loi de Poisson."]
+      en: ["Chapter two. By the end of this chapter, you will be able to use the Poisson distribution. At the Actu-Basics Insurance agency, Marvette receives two claim reports a day on average. Clients are numerous, and each one has only a tiny chance of reporting a claim that day.",
+           "Tomorrow, how many claims will come in? Zero, one, two, maybe five. To count these rare events, actuaries use the Poisson distribution."]
+
+  - type: definition
+    style: tableau
+    perso_parle: false
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "loi de Poisson", en: "Poisson distribution"}
+    hypotheses:
+      fr: "Soit lambda un réel strictement positif. X suit la loi de Poisson de paramètre lambda si X prend les valeurs 0, 1, 2, …\net, pour tout entier k, P(X = k) est donnée ci-dessous. Le nombre e vaut environ 2,718 (touche e^x de la calculatrice)."
+      en: "Let lambda be a real number greater than 0. X follows the Poisson distribution with parameter lambda if X takes the values 0, 1, 2, …\nand, for every integer k, P(X = k) is given below. The number e is about 2.718 (the e^x key of a calculator)."
+    formule: 'X\sim\mathcal{P}(\lambda),\qquad P(X=k)=e^{-\lambda}\,\dfrac{\lambda^k}{k!}'
+    lecture: {fr: "lambda : nombre moyen d'événements sur la période", en: "lambda: average number of events over the period"}
+    voix:
+      fr: ["Définition. Soit lambda un nombre strictement positif. Une variable X suit la loi de Poisson de paramètre lambda si elle prend les valeurs entières zéro, un, deux, et ainsi de suite, et si la probabilité que X vaille k est e puissance moins lambda, fois lambda puissance k, sur k factorielle. Le nombre e vaut environ deux virgule sept cent dix-huit, et e puissance moins lambda se calcule avec la touche e puissance x de la calculatrice.",
+           "En clair, la loi de Poisson compte des événements rares et indépendants qui arrivent au hasard, à un rythme moyen constant. Sinistres d'une journée, appels d'un standard, pannes d'une machine. Et lambda est le nombre moyen d'événements sur la période étudiée."]
+      en: ["Definition. Let lambda be a positive number. A variable X follows the Poisson distribution with parameter lambda if it takes the whole number values zero, one, two, and so on, and if the probability that X equals k is e to the power minus lambda, times lambda to the power k, over k factorial. The number e is about two point seven one eight, and e to the power minus lambda is computed with the e to the x key of a calculator.",
+           "Put simply, the Poisson distribution counts rare and independent events that happen at random, at a constant average rate. Claims in a day, calls to a switchboard, breakdowns of a machine. And lambda is the average number of events over the period studied."]
+
+  - type: calcul
+    titre: {fr: "EXEMPLE 2.1", en: "EXAMPLE 2.1"}
+    sous_titre: {fr: "les sinistres de demain", en: "tomorrow's claims"}
+    taille: 52
+    lignes:
+      - {tex: {fr: 'P(X=0)=e^{-2}\times\dfrac{2^0}{0!}=e^{-2}\approx 0{,}135', en: 'P(X=0)=e^{-2}\times\dfrac{2^0}{0!}=e^{-2}\approx 0.135'}, a: [0, 0.3]}
+      - {tex: {fr: 'P(X=1)=e^{-2}\times\dfrac{2^1}{1!}=2e^{-2}\approx 0{,}271', en: 'P(X=1)=e^{-2}\times\dfrac{2^1}{1!}=2e^{-2}\approx 0.271'}, a: [0, 0.75]}
+      - {tex: {fr: 'P(X=2)=e^{-2}\times\dfrac{2^2}{2!}=2e^{-2}\approx 0{,}271', en: 'P(X=2)=e^{-2}\times\dfrac{2^2}{2!}=2e^{-2}\approx 0.271'}, a: [1, 0.3]}
+      - {tex: {fr: 'P(X\leq 2)=(1+2+2)\,e^{-2}=5e^{-2}\approx 0{,}677', en: 'P(X\leq 2)=(1+2+2)\,e^{-2}=5e^{-2}\approx 0.677'}, a: [1, 0.75]}
+    resultat: {tex: {fr: 'P(X\geq 3)=1-5e^{-2}\approx 0{,}323', en: 'P(X\geq 3)=1-5e^{-2}\approx 0.323'}, a: [2, 0.3]}
+    voix:
+      fr: ["Exemple résolu. Le nombre X de sinistres de demain suit la loi de Poisson de paramètre deux. Aucun sinistre, k égale zéro. Deux puissance zéro vaut un, et zéro factorielle vaut un, donc il reste e puissance moins deux, environ zéro virgule cent trente-cinq. Un sinistre, e puissance moins deux fois deux sur un, soit deux e puissance moins deux, environ zéro virgule deux cent soixante et onze.",
+           "Deux sinistres, e puissance moins deux fois quatre sur deux, soit encore deux e puissance moins deux. Au plus deux sinistres, on additionne, un plus deux plus deux, cinq e puissance moins deux, environ zéro virgule six cent soixante-dix-sept.",
+           "Au moins trois sinistres, c'est le contraire de au plus deux. Un moins cinq e puissance moins deux, environ zéro virgule trois cent vingt-trois. Environ un jour sur trois, Marvette traitera trois sinistres ou plus."]
+      en: ["Worked example. The number X of claims tomorrow follows the Poisson distribution with parameter two. No claim, k equals zero. Two to the power zero is one, and zero factorial is one, so what remains is e to the power minus two, about zero point one three five. One claim, e to the power minus two times two over one, that is two e to the power minus two, about zero point two seven one.",
+           "Two claims, e to the power minus two times four over two, again two e to the power minus two. At most two claims, we add, one plus two plus two, five e to the power minus two, about zero point six seven seven.",
+           "At least three claims is the complement of at most two. One minus five e to the power minus two, about zero point three two three. About one day in three, Marvette will handle three claims or more."]
+
+  - type: vecto
+    titre: {fr: "EXEMPLE 2.2", en: "EXAMPLE 2.2"}
+    sous_titre: {fr: "toute la loi", en: "the whole distribution"}
+    animation: loi_comptage
+    donnees:
+      loi: poisson
+      lambda: 2
+      jusqu_a: 8
+      evenement: {max: 2}
+    etapes: [[0, 0.3], [1, 0.3], [2, 0.2]]
+    perso: marvette-montre
+    bulle: {fr: "Espérance = variance = lambda !", en: "Mean = variance = lambda!"}
+    a_bulle: [2, 0.9]
+    voix:
+      fr: ["Exemple résolu. Voici toute la loi de Poisson de paramètre deux. Zéro, un, deux sinistres, puis les bâtons retombent vite. Six sinistres, à peine zéro virgule zéro douze. Huit, un millième. La loi continue sans fin, mais les grandes valeurs deviennent très rares.",
+           "En or, les trois premiers bâtons. Leur somme donne la probabilité d'au plus deux sinistres, zéro virgule six cent soixante-dix-sept, comme nous l'avons calculé.",
+           "Et le centre de la loi est en deux. Théorème, si X suit la loi de Poisson de paramètre lambda, son espérance et sa variance valent toutes les deux lambda. Ici, deux sinistres par jour en moyenne, avec une variance de deux. Nous le démontrerons avec les fonctions génératrices."]
+      en: ["Worked example. Here is the whole Poisson distribution with parameter two. Zero, one, two claims, then the bars quickly fall. Six claims, barely zero point zero one two. Eight, one thousandth. The distribution goes on forever, but large values become very rare.",
+           "In gold, the first three bars. Their sum gives the probability of at most two claims, zero point six seven seven, as we computed.",
+           "And the centre of the distribution is at two. Theorem, if X follows the Poisson distribution with parameter lambda, its mean and its variance both equal lambda. Here, two claims a day on average, with a variance of two. We will prove it with moment generating functions."]
+
+  - type: vecto
+    titre: {fr: "D'OÙ VIENT POISSON", en: "WHERE POISSON COMES FROM"}
+    sous_titre: {fr: "binomiale, n grand, p petit", en: "binomial, large n, small p"}
+    animation: loi_comptage
+    donnees:
+      loi: binomiale
+      n: 100
+      p: 0.02
+      jusqu_a: 7
+      evenement: {egal: 2}
+      comparer: {loi: poisson, lambda: 2}
+    etapes: [[0, 0.3], [1, 0.2], [2, 0.0], [3, 0.2]]
+    perso: john-explique
+    bulle: {fr: "Presque la même loi !", en: "Almost the same distribution!"}
+    a_bulle: [3, 0.9]
+    voix:
+      fr: ["D'où vient la loi de Poisson ? Imaginons cent clients, chacun avec une chance sur cinquante de déclarer un sinistre demain, indépendamment. Le nombre de sinistres suit alors la loi binomiale de paramètres cent et zéro virgule zéro deux. Voici ses bâtons.",
+           "Deux sinistres exactement, deux parmi cent, fois zéro virgule zéro deux au carré, fois zéro virgule quatre-vingt-dix-huit puissance quatre-vingt-dix-huit, environ zéro virgule deux cent soixante-treize.",
+           "Son espérance vaut n p, cent fois zéro virgule zéro deux, soit deux, comme notre loi de Poisson.",
+           "Superposons maintenant la loi de Poisson de paramètre deux, en orange. Les bâtons sont presque identiques. Pour deux sinistres, zéro virgule deux cent soixante-treize contre zéro virgule deux cent soixante et onze. Quand n est grand et p petit, la loi binomiale de paramètres n et p est très proche de la loi de Poisson de paramètre n p. Voilà pourquoi la loi de Poisson est la loi des événements rares."]
+      en: ["Where does the Poisson distribution come from? Imagine one hundred clients, each with a one in fifty chance of reporting a claim tomorrow, independently. The number of claims then follows the binomial distribution with parameters one hundred and zero point zero two. Here are its bars.",
+           "Exactly two claims, one hundred choose two, times zero point zero two squared, times zero point nine eight to the power ninety-eight, about zero point two seven three.",
+           "Its mean is n p, one hundred times zero point zero two, that is two, like our Poisson distribution.",
+           "Now let us overlay the Poisson distribution with parameter two, in orange. The bars are almost identical. For two claims, zero point two seven three versus zero point two seven one. When n is large and p is small, the binomial distribution with parameters n and p is very close to the Poisson distribution with parameter n p. That is why the Poisson distribution is the distribution of rare events."]
+
+  - type: definition
+    style: tableau
+    perso_parle: false
+    titre: {fr: "MÉTHODE", en: "METHOD"}
+    sous_titre: {fr: "adapter lambda à la période", en: "scale lambda to the period"}
+    hypotheses:
+      fr: "Si les événements arrivent en moyenne au rythme de lambda par unité de temps,\nle nombre d'événements sur une durée t suit la loi de Poisson de paramètre lambda fois t."
+      en: "If events happen on average at a rate of lambda per unit of time,\nthe number of events over a period of length t follows the Poisson distribution with parameter lambda times t."
+    formule: 'X_t\sim\mathcal{P}(\lambda t)'
+    lecture: {fr: "Toujours recalculer lambda pour la durée de la question", en: "Always recompute lambda for the period in the question"}
+    voix:
+      fr: ["Méthode. Si les événements arrivent en moyenne au rythme de lambda par unité de temps, le nombre d'événements sur une durée t suit la loi de Poisson de paramètre lambda fois t.",
+           "Par exemple, deux sinistres par jour en moyenne, cela fait quatorze par semaine, et un par demi-journée. Avant chaque calcul, demande-toi sur quelle durée porte la question, et adapte lambda."]
+      en: ["Method. If events happen on average at a rate of lambda per unit of time, the number of events over a period of length t follows the Poisson distribution with parameter lambda times t.",
+           "For example, two claims a day on average means fourteen a week, and one per half day. Before each calculation, ask yourself which period the question is about, and scale lambda."]
+
+  - type: erreur
+    titre: {fr: "ERREUR FRÉQUENTE", en: "COMMON MISTAKE"}
+    bulle: {fr: "3 par heure, donc lambda = 3 ?", en: "3 an hour, so lambda = 3?"}
+    faux: {fr: 'P(\text{aucun appel en 20 min})=e^{-3}\approx 0{,}050', en: 'P(\text{no call in 20 min})=e^{-3}\approx 0.050'}
+    explication: {fr: '\text{3 appels par heure, c’est 1 appel par 20 minutes}', en: '\text{3 calls an hour means 1 call per 20 minutes}'}
+    cartouche: {fr: "Lambda dépend de la durée : adapte-le avant de calculer.", en: "Lambda depends on the period: scale it before computing."}
+    correction: {fr: '\lambda=3\times\dfrac{20}{60}=1\qquad P(X=0)=e^{-1}\approx 0{,}368', en: '\lambda=3\times\dfrac{20}{60}=1\qquad P(X=0)=e^{-1}\approx 0.368'}
+    voix:
+      fr: ["Erreur fréquente, garder le lambda de l'énoncé. Le standard reçoit en moyenne trois appels par heure. Pour la probabilité de n'avoir aucun appel en vingt minutes, certains calculent e puissance moins trois, environ zéro virgule zéro cinquante.",
+           "C'est faux. Vingt minutes, c'est un tiers d'heure, donc lambda vaut trois fois un tiers, soit un. La bonne réponse est e puissance moins un, environ zéro virgule trois cent soixante-huit, plus de sept fois plus grande."]
+      en: ["A common mistake is keeping the lambda from the question. The switchboard receives three calls an hour on average. For the probability of no call in twenty minutes, some compute e to the power minus three, about zero point zero five zero.",
+           "It is wrong. Twenty minutes is one third of an hour, so lambda equals three times one third, that is one. The right answer is e to the power minus one, about zero point three six eight, more than seven times larger."]
+
+  - type: qcm
+    sous_titre: {fr: "exercice 2.1 · reconnaître", en: "exercise 2.1 · recognise"}
+    pause: 8
+    enonce:
+      fr: "Laquelle de ces variables suit naturellement une loi de Poisson ?"
+      en: "Which of these variables naturally follows a Poisson distribution?"
+    choix:
+      - {fr: "Nombre de piles en 10 lancers d'une pièce", en: "Number of heads in 10 coin tosses"}
+      - {fr: "Nombre de lancers d'un dé jusqu'au premier six", en: "Number of die rolls until the first six"}
+      - {fr: "Nombre de sinistres déclarés en un mois à une grande agence", en: "Number of claims reported in a month to a large agency"}
+      - {fr: "Résultat d'un dé équilibré", en: "Result of a fair die"}
+    bonne: 2
+    barrer: [{choix: 0, a: [1, 0.25]}, {choix: 1, a: [1, 0.55]}, {choix: 3, a: [1, 0.85]}]
+    a_bonne: [2, 0.3]
+    voix:
+      fr: ["À toi ! Laquelle de ces quatre variables suit naturellement une loi de Poisson ? Mets la vidéo sur pause.",
+           "Le nombre de piles en dix lancers suit une loi binomiale. Le nombre de lancers jusqu'au premier six suit une loi géométrique. Et le résultat d'un dé suit une loi uniforme sur un à six.",
+           "La bonne réponse est C. Beaucoup de clients, chacun avec une petite chance de sinistre, à un rythme moyen constant. Le nombre de sinistres d'un mois est l'exemple type de la loi de Poisson."]
+      en: ["Your turn! Which of these four variables naturally follows a Poisson distribution? Pause the video.",
+           "The number of heads in ten tosses follows a binomial distribution. The number of rolls until the first six follows a geometric distribution. And the result of a die follows a uniform distribution on one to six.",
+           "The right answer is C. Many clients, each with a small chance of a claim, at a constant average rate. The number of claims in a month is the textbook example of the Poisson distribution."]
+
+  - type: exercice
+    sous_titre: {fr: "exercice 2.2 · application", en: "exercise 2.2 · direct application"}
+    pause: 8
+    enonce:
+      fr: "Le nombre X de sinistres annuels d'un parc de voitures suit la loi de Poisson de paramètre 3.\nCalcule (a) P(X = 0), (b) P(X = 2), (c) P(X au moins 2)."
+      en: "The number X of yearly claims of a car fleet follows the Poisson distribution with parameter 3.\nCompute (a) P(X = 0), (b) P(X = 2), (c) P(X at least 2)."
+    taille: 52
+    lignes:
+      - {tex: {fr: '(a)\ e^{-3}\approx 0{,}0498\qquad (b)\ e^{-3}\times\dfrac{3^2}{2!}=4{,}5\,e^{-3}\approx 0{,}224', en: '(a)\ e^{-3}\approx 0.0498\qquad (b)\ e^{-3}\times\dfrac{3^2}{2!}=4.5\,e^{-3}\approx 0.224'}, a: [1, 0.5]}
+    resultat: {tex: {fr: '(c)\ 1-\left(e^{-3}+3e^{-3}\right)=1-4e^{-3}\approx 0{,}801', en: '(c)\ 1-\left(e^{-3}+3e^{-3}\right)=1-4e^{-3}\approx 0.801'}}
+    voix:
+      fr: ["À toi ! Le nombre X de sinistres annuels d'un parc de voitures suit la loi de Poisson de paramètre trois. Calcule la probabilité de zéro sinistre, de deux sinistres, puis d'au moins deux sinistres. Mets la vidéo sur pause.",
+           "Pour la question a, e puissance moins trois, environ zéro virgule zéro quatre cent quatre-vingt-dix-huit. Pour la question b, e puissance moins trois fois trois au carré sur deux factorielle, soit quatre virgule cinq e puissance moins trois, environ zéro virgule deux cent vingt-quatre.",
+           "Pour la question c, on passe par le contraire, zéro ou un sinistre. Un sinistre a pour probabilité trois e puissance moins trois. Un moins la somme, un moins quatre e puissance moins trois, environ zéro virgule huit cent un."]
+      en: ["Your turn! The number X of yearly claims of a car fleet follows the Poisson distribution with parameter three. Compute the probability of zero claims, of two claims, then of at least two claims. Pause the video.",
+           "For question a, e to the power minus three, about zero point zero four nine eight. For question b, e to the power minus three times three squared over two factorial, that is four point five e to the power minus three, about zero point two two four.",
+           "For question c, we use the complement, zero or one claim. One claim has probability three e to the power minus three. One minus the sum, one minus four e to the power minus three, about zero point eight zero one."]
+
+  - type: exercice
+    sous_titre: {fr: "exercice 2.3 · type examen", en: "exercise 2.3 · exam style"}
+    pause: 8
+    enonce:
+      fr: "Standard : 6 appels par heure en moyenne (loi de Poisson).\n(a) P(2 appels en 10 min) ? (b) P(au moins 1 appel en 10 min) ? (c) Écart-type sur 1 h ?"
+      en: "Switchboard: 6 calls an hour on average (Poisson).\n(a) P(2 calls in 10 min)? (b) P(at least 1 call in 10 min)? (c) Standard deviation over 1 h?"
+    taille: 52
+    lignes:
+      - {tex: {fr: '\lambda=6\times 10/60=1\qquad (a)\ e^{-1}\times 1^2/2!\approx 0{,}184', en: '\lambda=6\times 10/60=1\qquad (a)\ e^{-1}\times 1^2/2!\approx 0.184'}, a: [1, 0.5]}
+    resultat: {tex: {fr: '(b)\ 1-e^{-1}\approx 0{,}632\qquad (c)\ \sqrt{6}\approx 2{,}449', en: '(b)\ 1-e^{-1}\approx 0.632\qquad (c)\ \sqrt{6}\approx 2.449'}}
+    voix:
+      fr: ["Exercice de type examen. Un standard reçoit en moyenne six appels par heure, selon une loi de Poisson. Calcule la probabilité d'exactement deux appels en dix minutes, puis d'au moins un appel en dix minutes, et enfin l'écart-type du nombre d'appels sur une heure. Mets la vidéo sur pause.",
+           "D'abord, on adapte lambda. Dix minutes, c'est un sixième d'heure, donc lambda vaut six fois un sixième, soit un. Pour la question a, e puissance moins un fois un au carré sur deux factorielle, soit e puissance moins un sur deux, environ zéro virgule cent quatre-vingt-quatre.",
+           "Pour la question b, par le contraire, un moins e puissance moins un, environ zéro virgule six cent trente-deux. Pour la question c, sur une heure, lambda vaut six, donc la variance vaut six et l'écart-type racine de six, environ deux virgule quatre cent quarante-neuf."]
+      en: ["Exam-style exercise. A switchboard receives six calls an hour on average, following a Poisson distribution. Compute the probability of exactly two calls in ten minutes, then of at least one call in ten minutes, and finally the standard deviation of the number of calls over one hour. Pause the video.",
+           "First, we scale lambda. Ten minutes is one sixth of an hour, so lambda equals six times one sixth, that is one. For question a, e to the power minus one times one squared over two factorial, that is e to the power minus one over two, about zero point one eight four.",
+           "For question b, by the complement, one minus e to the power minus one, about zero point six three two. For question c, over one hour, lambda equals six, so the variance is six and the standard deviation is the square root of six, about two point four four nine."]
+
+  # ------------------------------------------------------------------ synthèse (question d'ouverture)
+  - type: exercice
+    sous_titre: {fr: "synthèse · type examen", en: "review · exam style"}
+    pause: 8
+    enonce:
+      fr: "Sinistres par an : Poisson de paramètre 0,2 ; années indépendantes.\n(a) P(au moins 1 sinistre en 1 an) ? (b) Attente moyenne de la 1re année sinistrée ? (c) P(0 sinistre en 5 ans) ?"
+      en: "Yearly claims: Poisson, parameter 0.2; independent years.\n(a) P(at least 1 claim in 1 year)? (b) Mean wait for a year with a claim? (c) P(0 claims in 5 years)?"
+    taille: 50
+    lignes:
+      - {tex: {fr: '(a)\ p=1-e^{-0{,}2}\approx 0{,}181\qquad (b)\ \mathcal{G}(p)\ :\ E=1/p\approx 5{,}52\ \text{ans}', en: '(a)\ p=1-e^{-0.2}\approx 0.181\qquad (b)\ \mathcal{G}(p):\ E=1/p\approx 5.52\ \text{years}'}, a: [1, 0.5]}
+    resultat: {tex: {fr: '(c)\ \left(e^{-0{,}2}\right)^5=e^{-1}\approx 0{,}368', en: '(c)\ \left(e^{-0.2}\right)^5=e^{-1}\approx 0.368'}}
+    voix:
+      fr: ["Exercice de synthèse, c'est la question du début. Le nombre de sinistres annuels d'un client suit la loi de Poisson de paramètre zéro virgule deux, et les années sont indépendantes. Calcule la probabilité d'au moins un sinistre dans l'année, le nombre moyen d'années jusqu'à la première année avec sinistre, puis la probabilité de n'avoir aucun sinistre en cinq ans. Mets la vidéo sur pause.",
+           "Pour la question a, par le contraire, un moins e puissance moins zéro virgule deux, environ zéro virgule cent quatre-vingt-un. Pour la question b, chaque année est une épreuve de Bernoulli, succès avoir au moins un sinistre, de probabilité p égale zéro virgule cent quatre-vingt-un. Le rang de la première année avec sinistre suit la loi géométrique de paramètre p, d'espérance un sur p, environ cinq virgule cinquante-deux ans.",
+           "Pour la question c, cinq années indépendantes sans sinistre, e puissance moins zéro virgule deux, puissance cinq, soit e puissance moins un, environ zéro virgule trois cent soixante-huit. On retrouve la loi de Poisson de paramètre cinq fois zéro virgule deux, égale un, sur cinq ans. Les deux lois de cet épisode se répondent !"]
+      en: ["Review exercise, this is the question from the start. The number of yearly claims of a client follows the Poisson distribution with parameter zero point two, and the years are independent. Compute the probability of at least one claim in the year, the average number of years until the first year with a claim, then the probability of no claim in five years. Pause the video.",
+           "For question a, by the complement, one minus e to the power minus zero point two, about zero point one eight one. For question b, each year is a Bernoulli trial, success means at least one claim, with probability p equal to zero point one eight one. The first year with a claim follows the geometric distribution with parameter p, with mean one over p, about five point five two years.",
+           "For question c, five independent claim-free years, e to the power minus zero point two, to the power five, that is e to the power minus one, about zero point three six eight. We find again the Poisson distribution with parameter five times zero point two, equal to one, over five years. The two distributions of this episode answer each other!"]
+
+  # ------------------------------------------------------------------ clôture
+  - type: scene
+    titre: {fr: "RÉSUMÉ", en: "SUMMARY"}
+    x_liste: 640
+    liste:
+      - {texte: {fr: "Géométrique : rang du premier succès", en: "Geometric: trial of the first success"}, a: [0, 0.3]}
+      - {texte: {fr: "P(X > k) = (1 - p)^k ; E = 1/p ; pas de mémoire", en: "P(X > k) = (1 - p)^k; E = 1/p; memoryless"}, a: [0, 0.9]}
+      - {texte: {fr: "Poisson : événements rares, E(X) = V(X) = lambda", en: "Poisson: rare events, E(X) = V(X) = lambda"}, a: [1, 0.2]}
+      - {texte: {fr: "Lambda proportionnel à la durée ; binomiale n grand, p petit", en: "Lambda proportional to time; binomial, large n, small p"}, a: [2, 0.1]}
+    persos: [{nom: marvette-joie, x: 330, hauteur: 540}]
+    voix:
+      fr: ["Résumons. Quand on répète une épreuve de Bernoulli jusqu'au premier succès, le rang du premier succès suit la loi géométrique. La probabilité de dépasser k vaut un moins p puissance k, l'espérance vaut un sur p, et la loi n'a pas de mémoire. Attention à la convention du nombre d'échecs, d'espérance un moins p sur p.",
+           "Le nombre d'événements rares sur une période suit la loi de Poisson de paramètre lambda. Son espérance et sa variance valent lambda.",
+           "Lambda est proportionnel à la durée, à adapter avant chaque calcul. Et la loi binomiale, avec n grand et p petit, ressemble à la loi de Poisson de paramètre n p."]
+      en: ["Let us sum up. When a Bernoulli trial is repeated until the first success, the trial of the first success follows the geometric distribution. The probability of exceeding k is one minus p to the power k, the mean is one over p, and the distribution has no memory. Watch out for the number-of-failures convention, with mean one minus p over p.",
+           "The number of rare events over a period follows the Poisson distribution with parameter lambda. Its mean and its variance equal lambda.",
+           "Lambda is proportional to the length of the period, to be scaled before each calculation. And the binomial distribution, with large n and small p, looks like the Poisson distribution with parameter n p."]
+
+  - type: retenir
+    bruitages: [{nom: jingle, a: [2, 1.0, 0.4], volume: 2.5}]
+    pause_fin: 3.0
+    formule: 'P(X=k)=(1-p)^{k-1}p\qquad P(X=k)=e^{-\lambda}\dfrac{\lambda^k}{k!}'
+    phrase:
+      fr: "Attendre le premier succès : géométrique. Compter les rares : Poisson."
+      en: "Waiting for the first success: geometric. Counting rare events: Poisson."
+    bulle: {fr: "Ta réponse en commentaire !", en: "Your answer in the comments!"}
+    suite: {fr: "Vidéo 9 : Variables continues, densité et loi exponentielle", en: "Video 9: Continuous variables, densities and the exponential distribution"}
+    voix:
+      fr: ["À retenir, pour attendre le premier succès, on utilise la loi géométrique, et pour compter des événements rares sur une période, la loi de Poisson.",
+           "Et toi, voici ta question. Un client déclare en moyenne zéro virgule cinq sinistre par an. Quelle est la probabilité qu'il n'en déclare aucun en deux ans ? Dis-le en commentaire ! Si cet épisode t'a aidé, clique sur j'aime, partage la vidéo et abonne-toi pour suivre le parcours probabilités.",
+           "Merci d'avoir suivi cet épisode, et bravo d'être allé jusqu'au bout ! Dans la prochaine vidéo, on quitte les valeurs entières pour les variables continues, avec la densité et la loi exponentielle. Merci de m'avoir suivi, et à très bientôt !"]
+      en: ["Key takeaway, to wait for the first success, use the geometric distribution, and to count rare events over a period, the Poisson distribution.",
+           "Now here is your question. A client files zero point five claims a year on average. What is the probability of no claim at all in two years? Tell us in the comments! If this episode helped you, like the video, share it and subscribe to follow the probability path.",
+           "Thanks for watching this episode, and well done for making it to the end! In the next video, we leave whole numbers behind for continuous variables, with densities and the exponential distribution. Thank you for watching, and see you very soon!"]
+
+verifier:
+  - {expression: "(5/6)**2 * (1/6)", attendu: 0.1157, tolerance: 0.0005, libelle: "Ex. 1.1 : P(X = 3)"}
+  - {expression: "25 / 216", attendu: 0.1157, tolerance: 0.0005, libelle: "Ex. 1.1 : 25/216"}
+  - {expression: "1 / 6", attendu: 0.1667, tolerance: 0.0005, libelle: "Ex. 1.1 : P(X = 1)"}
+  - {expression: "(5/6)**5 * (1/6)", attendu: 0.067, tolerance: 0.0005, libelle: "Ex. 1.1 : P(X = 6)"}
+  - {expression: "(5/6)**6", attendu: 0.335, tolerance: 0.0005, libelle: "Démonstration : P(X > 6)"}
+  - {expression: "1 / (1/6)", attendu: 6, tolerance: 0.0000001, libelle: "Ex. 1.2 : E(X)"}
+  - {expression: "(5/6) / (1/6)**2", attendu: 30, tolerance: 0.0000001, libelle: "Ex. 1.2 : V(X)"}
+  - {expression: "sqrt(30)", attendu: 5.48, tolerance: 0.005, libelle: "Ex. 1.2 : écart-type"}
+  - {expression: "0.6**2 * 0.4", attendu: 0.144, tolerance: 0.0000001, libelle: "Exercice 1.1 a"}
+  - {expression: "0.6**3", attendu: 0.216, tolerance: 0.0000001, libelle: "Exercice 1.1 b"}
+  - {expression: "1 / 0.4", attendu: 2.5, tolerance: 0.0000001, libelle: "Exercice 1.1 c"}
+  - {expression: "0.9**2 * 0.1", attendu: 0.081, tolerance: 0.0000001, libelle: "Exercice 1.2 a"}
+  - {expression: "0.9**3", attendu: 0.729, tolerance: 0.0000001, libelle: "Exercice 1.2 b"}
+  - {expression: "0.9 / 0.1", attendu: 9, tolerance: 0.0000001, libelle: "Exercice 1.2 c : E(N)"}
+  - {expression: "0.9 / 0.1**2", attendu: 90, tolerance: 0.0000001, libelle: "Exercice 1.2 c : V(N)"}
+  - {expression: "exp(-2)", attendu: 0.135, tolerance: 0.0005, libelle: "Ex. 2.1 : P(X = 0)"}
+  - {expression: "2 * exp(-2)", attendu: 0.271, tolerance: 0.0005, libelle: "Ex. 2.1 : P(X = 1) = P(X = 2)"}
+  - {expression: "exp(-2) * 2**2 / 2", attendu: 0.271, tolerance: 0.0005, libelle: "Ex. 2.1 : P(X = 2)"}
+  - {expression: "5 * exp(-2)", attendu: 0.677, tolerance: 0.0005, libelle: "Ex. 2.1 : P(X au plus 2)"}
+  - {expression: "1 - 5 * exp(-2)", attendu: 0.323, tolerance: 0.0005, libelle: "Ex. 2.1 : P(X au moins 3)"}
+  - {expression: "exp(-2) * 2**6 / 720", attendu: 0.012, tolerance: 0.0005, libelle: "Ex. 2.2 : P(X = 6)"}
+  - {expression: "exp(-2) * 2**8 / 40320", attendu: 0.001, tolerance: 0.0005, libelle: "Ex. 2.2 : P(X = 8)"}
+  - {expression: "comb(100, 2) * 0.02**2 * 0.98**98", attendu: 0.273, tolerance: 0.0005, libelle: "Binomiale B(100 ; 0,02) : P(X = 2)"}
+  - {expression: "100 * 0.02", attendu: 2, tolerance: 0.0000001, libelle: "Binomiale : np"}
+  - {expression: "14 / 7", attendu: 2, tolerance: 0.0000001, libelle: "Méthode : 14 par semaine"}
+  - {expression: "exp(-3)", attendu: 0.050, tolerance: 0.0005, libelle: "Erreur : e^-3 (faux)"}
+  - {expression: "3 * 20 / 60", attendu: 1, tolerance: 0.0000001, libelle: "Erreur : lambda sur 20 minutes"}
+  - {expression: "exp(-1)", attendu: 0.368, tolerance: 0.0005, libelle: "Erreur : e^-1"}
+  - {expression: "exp(-1) / exp(-3)", attendu: 7.39, tolerance: 0.005, libelle: "Erreur : plus de sept fois plus grande"}
+  - {expression: "exp(-3)", attendu: 0.0498, tolerance: 0.00005, libelle: "Exercice 2.2 a"}
+  - {expression: "exp(-3) * 3**2 / 2", attendu: 0.224, tolerance: 0.0005, libelle: "Exercice 2.2 b"}
+  - {expression: "1 - 4 * exp(-3)", attendu: 0.801, tolerance: 0.0005, libelle: "Exercice 2.2 c"}
+  - {expression: "6 * 10 / 60", attendu: 1, tolerance: 0.0000001, libelle: "Exercice 2.3 : lambda sur 10 minutes"}
+  - {expression: "exp(-1) / 2", attendu: 0.184, tolerance: 0.0005, libelle: "Exercice 2.3 a"}
+  - {expression: "1 - exp(-1)", attendu: 0.632, tolerance: 0.0005, libelle: "Exercice 2.3 b"}
+  - {expression: "sqrt(6)", attendu: 2.449, tolerance: 0.0005, libelle: "Exercice 2.3 c"}
+  - {expression: "1 - exp(-0.2)", attendu: 0.181, tolerance: 0.0005, libelle: "Synthèse a"}
+  - {expression: "1 / (1 - exp(-0.2))", attendu: 5.52, tolerance: 0.005, libelle: "Synthèse b"}
+  - {expression: "exp(-0.2)**5", attendu: 0.368, tolerance: 0.0005, libelle: "Synthèse c"}
+  - {expression: "exp(-0.5 * 2)", attendu: 0.368, tolerance: 0.0005, libelle: "Question au public"}
