@@ -296,6 +296,29 @@ def test_proba_01_s01_fiche_chiffres():
     assert sorted({2, 4, 6} & {5, 6}) == [6] and sorted({2, 4, 6} | {5, 6}) == [2, 4, 5, 6]
 
 
+def test_proba_02_s01_positionnement():
+    with lab("probabilites"):
+        q = c.charger_seance("proba-02/s01")["etapes"][0]["questions"]
+    assert q[0]["options"][q[0]["reponse"]] == str(4 * 3 * 2 * 1)
+    assert q[1]["options"][q[1]["reponse"]] == str(720 // 6)
+    assert q[2]["options"][q[2]["reponse"]] == f"{36 / 120:g}".replace(".", ",")
+
+
+def test_proba_02_s01_fiche_chiffres():
+    """Les chiffres de la fiche P02, recalculés."""
+    from math import perm
+    assert 26 * 26 * 10 ** 3 == 676_000 and 26 * 26 * perm(10, 3) == 486_720
+    assert perm(8, 3) == 336 and comb(8, 3) == 56 and comb(8, 5) == 56
+    assert comb(10, 3) == 120 and comb(4, 2) * comb(6, 1) == 36
+    assert [comb(4, k) * comb(6, 3 - k) for k in range(4)] == [20, 60, 36, 4]
+    assert 4 * 5 * 3 == 60 and perm(6, 6) == 720 and perm(7, 2) == 42
+    assert comb(12, 4) == 495 and perm(12, 4) == 11_880
+    assert comb(52, 5) == 2_598_960 and comb(13, 5) == 1287 and round(1287 / 2_598_960, 6) == 0.000495
+    assert comb(20, 5) == 15_504 and comb(16, 5) == 4368 and comb(4, 2) * comb(16, 3) == 3360
+    assert round(4368 / 15_504, 4) == 0.2817 and round(1 - 4368 / 15_504, 4) == 0.7183 and round(3360 / 15_504, 4) == 0.2167
+    assert 36 ** 6 == 2_176_782_336 and perm(36, 6) == 1_402_410_240
+
+
 # --- Chiffres recalculés ---------------------------------------------------------------------------------------
 
 def test_stat_01_s01_calcul():
