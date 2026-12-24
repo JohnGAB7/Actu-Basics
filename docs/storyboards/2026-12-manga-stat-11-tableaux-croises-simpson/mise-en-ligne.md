@@ -144,3 +144,20 @@ Better with beginners, better with advanced students, and yet worse overall: thi
 
 ---
 
+## Shorts longs (2 par langue, 9:16, sans logo, sous-titres dans l'image)
+
+Run 51557773042, artefact `shorts-2026-12-manga-stat-11-tableaux-croises-simpson` (30 jours). Mêmes fichiers pour YouTube Shorts, TikTok et Instagram ; « vidéo associée » réglée sur la vidéo longue.
+
+| Short | Français | English |
+|---|---|---|
+| 1 | « Un même nombre, trois pourcentages : parmi qui ? » (1 min 44) | "One number, three percentages: among whom?" (1 min 46) |
+| 2 | « Meilleur dans chaque groupe, pire au total ? » (2 min 07) | "Better in every group, worse overall?" (2 min 06) |
+
+Légendes et mots-dièse : `outils/shorts/configs/2026-12-manga-stat-11-tableaux-croises-simpson.yaml` (et `shorts-fr.md`, `shorts-en.md` dans la bibliothèque).
+
+## Liens après publication
+
+| Vidéo | Langue | Lien YouTube | Date |
+|---|---|---|---|
+| 11 | FR | | |
+| 11 | EN | | |
