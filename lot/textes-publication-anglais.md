@@ -5530,6 +5530,2596 @@ Since + present perfect. Full lesson: link in bio.
 #learnenglish #englishgrammar #englishtips #B1English #intermediateenglish
 ```
 
+### B2-151 — file du robot : à programmer par le fil Diffusion (après B1-150)
+
+**Titre YouTube et Facebook** : `The passive voice | English B2 Lesson 151 (12 min)`
+
+**Description**
+```
+The passive voice: a clear B2 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• Form
+• Why choose the passive?
+• With or without “by”?
+• Verbs with two objects
+• Prepositional verbs, “be born” and intransitive verbs
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/b2-151/
+
+Next lesson: The passive with reporting verbs (B2-152).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #B2English #upperintermediateenglish #thepassivevoice
+```
+**Tags** : the passive voice, the passive voice english, english B2 grammar, B2 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Complete in the comments: Sorry, the room isn't ready. It ___ (clean) at the moment.`
+
+**Short, titre (YouTube)** : `I am born in 1995. ❌ I was born in 1995. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"I am born in 1995." ❌ → "I was born in 1995." ✅
+For a date of birth, “be born” is always in the past. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #B2English #upperintermediateenglish
+```
+
+### B2-152 — file du robot : à programmer par le fil Diffusion (après B1-150)
+
+**Titre YouTube et Facebook** : `The passive with reporting verbs | English B2 Lesson 152 (11 min)`
+
+**Description**
+```
+The passive with reporting verbs: a clear B2 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• The verbs and what they do
+• Pattern 1: It is said that + clause
+• Pattern 2: subject + be said + to-infinitive
+• Past reports and “There is said to be”
+• Other ways to report: adverbs and informal phrases
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/b2-152/
+
+Next lesson: The causative: “have / get something done” (B2-153).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #B2English #upperintermediateenglish #thepassivewithreportingverbs
+```
+**Tags** : the passive with reporting verbs, the passive with reporting verbs english, english B2 grammar, B2 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Complete in the comments: The two leaders are reported ___ (discuss) the crisis at this moment.`
+
+**Short, titre (YouTube)** : `He is said to be very rich. / It is said that he is very rich. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"He is said that he is very rich." ❌ → "He is said to be very rich. / It is said that he is very rich." ✅
+Don't mix the two patterns. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #B2English #upperintermediateenglish
+```
+
+### B2-153 — file du robot : à programmer par le fil Diffusion (après B1-150)
+
+**Titre YouTube et Facebook** : `The causative: “have / get something done” | English B2 Lesson 153 (11 min)`
+
+**Description**
+```
+The causative: “have / get something done”: a clear B2 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• Form
+• Doing it yourself or having it done?
+• “Get something done”: more informal
+• A bad experience: “I had my wallet stolen”
+• Don't confuse it with similar structures
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/b2-153/
+
+Next lesson: Reported speech (B2-154).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #B2English #upperintermediateenglish #thecausative
+```
+**Tags** : the causative: “have / get something done”, the causative: “have / get something done” english, english B2 grammar, B2 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Complete in the comments: She ___ (her nails / do) every two weeks.`
+
+**Short, titre (YouTube)** : `I made repair my car. ❌ I had (got) my car repaired. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"I made repair my car." ❌ → "I had (got) my car repaired." ✅
+English does not use “make + verb” for services. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #B2English #upperintermediateenglish
+```
+
+### B2-154 — file du robot : à programmer par le fil Diffusion (après B1-150)
+
+**Titre YouTube et Facebook** : `Reported speech | English B2 Lesson 154 (11 min)`
+
+**Description**
+```
+Reported speech: a clear B2 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• Say or tell?
+• Backshift: moving the tense back
+• When not to change the tense
+• Pronouns, time and place
+• Reporting questions
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/b2-154/
+
+Next lesson: Reporting verbs (B2-155).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #B2English #upperintermediateenglish #reportedspeech
+```
+**Tags** : reported speech, reported speech english, english B2 grammar, B2 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Complete in the comments: “We've finished.” → They said they ___.`
+
+**Short, titre (YouTube)** : `She said me that she was busy. ❌ She told me (that) she was busy. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"She said me that she was busy." ❌ → "She told me (that) she was busy." ✅
+“say” cannot take the person directly; use “tell me” or “said to me”. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #B2English #upperintermediateenglish
+```
+
+### B2-155 — file du robot : à programmer par le fil Diffusion (après B1-150)
+
+**Titre YouTube et Facebook** : `Reporting verbs | English B2 Lesson 155 (12 min)`
+
+**Description**
+```
+Reporting verbs: a clear B2 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• Report the intention, not the words
+• Verb + to-infinitive / verb + object + to-infinitive
+• Verb + -ing / verb + preposition + -ing
+• Verb + that-clause
+• The tricky verbs “suggest” and “recommend”
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/b2-155/
+
+Next lesson: Modals of deduction in the past (B2-156).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #B2English #upperintermediateenglish #reportingverbs
+```
+**Tags** : reporting verbs, reporting verbs english, english B2 grammar, B2 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Complete in the comments: They accused the manager ___ (lie).`
+
+**Short, titre (YouTube)** : `She suggested taking a taxi. / She suggested (that) I (should) take a taxi. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"She suggested me to take a taxi." ❌ → "She suggested taking a taxi. / She suggested (that) I (should) take a taxi." ✅
+suggest never takes object + to-infinitive. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #B2English #upperintermediateenglish
+```
+
+### B2-156 — file du robot : à programmer par le fil Diffusion (après B1-150)
+
+**Titre YouTube et Facebook** : `Modals of deduction in the past | English B2 Lesson 156 (12 min)`
+
+**Description**
+```
+Modals of deduction in the past: a clear B2 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• From present to past
+• Must have: near-certainty
+• Can't have / couldn't have: impossibility
+• Might / may / could have: possibility
+• Continuous and passive forms
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/b2-156/
+
+Next lesson: Inversion after negative expressions (B2-157).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #B2English #upperintermediateenglish #modalsofdeductioninthepast
+```
+**Tags** : modals of deduction in the past, modals of deduction in the past english, english B2 grammar, B2 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Complete in the comments: The plane ___ (might / land) already. Let's check the screen.`
+
+**Short, titre (YouTube)** : `He must forgot the meeting. ❌ He must have forgotten the meeting. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"He must forgot the meeting." ❌ → "He must have forgotten the meeting." ✅
+Past deduction: must + have + past participle. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #B2English #upperintermediateenglish
+```
+
+### B2-157 — file du robot : à programmer par le fil Diffusion (après B1-150)
+
+**Titre YouTube et Facebook** : `Inversion after negative expressions | English B2 Lesson 157 (12 min)`
+
+**Description**
+```
+Inversion after negative expressions: a clear B2 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• The principle
+• Expressions that trigger inversion
+• Choosing the auxiliary
+• Not until, only when, only after, only by
+• Two-part structures
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/b2-157/
+
+Next lesson: Mixed conditionals (B2-158).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #B2English #upperintermediateenglish #inversionafternegativeexpressi
+```
+**Tags** : inversion after negative expressions, inversion after negative expressions english, english B2 grammar, B2 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Complete in the comments: Under no circumstances ___ (you / should / open) this door.`
+
+**Short, titre (YouTube)** : `Never I have seen such a mess. ❌ Never have I seen such a mess. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"Never I have seen such a mess." ❌ → "Never have I seen such a mess." ✅
+After “never” at the start: auxiliary + subject. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #B2English #upperintermediateenglish
+```
+
+### B2-158 — file du robot : à programmer par le fil Diffusion (après B1-150)
+
+**Titre YouTube et Facebook** : `Mixed conditionals | English B2 Lesson 158 (11 min)`
+
+**Description**
+```
+Mixed conditionals: a clear B2 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• Review
+• Mixed A: past → present
+• Mixed B: present (permanent) → past
+• Variations: could, might, continuous forms
+• Method: place each part in time
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/b2-158/
+
+Next lesson: Wish + would / past perfect (B2-159).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #B2English #upperintermediateenglish #mixedconditionals
+```
+**Tags** : mixed conditionals, mixed conditionals english, english B2 grammar, B2 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Complete in the comments: We ___ (not / be) lost now if we had brought a map.`
+
+**Short, titre (YouTube)** : `If I had studied medicine, I would be a doctor now. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"If I would have studied medicine, I would be a doctor now." ❌ → "If I had studied medicine, I would be a doctor now." ✅
+Never “would” in the if-clause. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #B2English #upperintermediateenglish
+```
+
+### B2-159 — file du robot : à programmer par le fil Diffusion (après B1-150)
+
+**Titre YouTube et Facebook** : `Wish + would / past perfect | English B2 Lesson 159 (11 min)`
+
+**Description**
+```
+Wish + would / past perfect: a clear B2 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• Overview
+• Wish + past perfect: regretting the past
+• Wish + would: annoyance and wanting change
+• Wish + past simple and wish + could: the unreal present
+• Wish or hope? And other uses of “wish”
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/b2-159/
+
+Next lesson: Conditional inversion (Should you…, Had I known…) (B2-160).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #B2English #upperintermediateenglish #wishwouldpastperfect
+```
+**Tags** : wish + would / past perfect, wish + would / past perfect english, english B2 grammar, B2 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Complete in the comments: I wish my neighbours ___ (stop) making so much noise.`
+
+**Short, titre (YouTube)** : `I wish I didn't go to the party. ❌ I wish I hadn't gone to the party. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"I wish I didn't go to the party." ❌ → "I wish I hadn't gone to the party." ✅
+Past regret: past perfect. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #B2English #upperintermediateenglish
+```
+
+### B2-160 — file du robot : à programmer par le fil Diffusion (après B1-150)
+
+**Titre YouTube et Facebook** : `Conditional inversion (Should you…, Had I known…) | English B2 Lesson 160 (11 min)`
+
+**Description**
+```
+Conditional inversion (Should you…, Had I known…): a clear B2 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• The principle
+• Should: a possibility (first conditional)
+• Were: a hypothesis (second conditional)
+• Had: the unreal past (third and mixed conditionals)
+• Negative forms
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/b2-160/
+
+Next lesson: Cleft sentences (What I need is…, It was … that) (B2-161).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #B2English #upperintermediateenglish #conditionalinversion
+```
+**Tags** : conditional inversion (should you…, had i known…), conditional inversion (should you…, had i known…) english, english B2 grammar, B2 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Complete in the comments: ___ we left earlier, we wouldn't have missed the start.`
+
+**Short, titre (YouTube)** : `Should you will need help, call us. ❌ Should you need help, call us. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"Should you will need help, call us." ❌ → "Should you need help, call us." ✅
+After should: base form. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #B2English #upperintermediateenglish
+```
+
+### B2-161 — file du robot : à programmer par le fil Diffusion (après B1-150)
+
+**Titre YouTube et Facebook** : `Cleft sentences (What I need is…, It was … that) | English B2 Lesson 161 (11 min)`
+
+**Description**
+```
+Cleft sentences (What I need is…, It was … that): a clear B2 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• What is a cleft sentence for?
+• It-clefts: It is / was + element + that / who
+• What-clefts: What + clause + be + element
+• Common variants
+• Agreement, punctuation and errors to avoid
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/b2-161/
+
+Next lesson: Participle clauses (B2-162).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #B2English #upperintermediateenglish #cleftsentences
+```
+**Tags** : cleft sentences (what i need is…, it was … that), cleft sentences (what i need is…, it was … that) english, english B2 grammar, B2 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Complete in the comments: It was in 2019 ___ she started her company.`
+
+**Short, titre (YouTube)** : `What I need, it's a holiday. ❌ What I need is a holiday. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"What I need, it's a holiday." ❌ → "What I need is a holiday." ✅
+No comma and no extra “it”. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #B2English #upperintermediateenglish
+```
+
+### B2-162 — file du robot : à programmer par le fil Diffusion (après B1-150)
+
+**Titre YouTube et Facebook** : `Participle clauses | English B2 Lesson 162 (12 min)`
+
+**Description**
+```
+Participle clauses: a clear B2 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• The principle
+• The present participle (-ing)
+• The past participle: passive meaning
+• Having + past participle: the earlier action
+• Reduced relative clauses
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/b2-162/
+
+Next lesson: Non-defining relative clauses (B2-163).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #B2English #upperintermediateenglish #participleclauses
+```
+**Tags** : participle clauses, participle clauses english, english B2 grammar, B2 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Complete in the comments: ___ (finish) her degree, she moved to Toronto.`
+
+**Short, titre (YouTube)** : `Walking to work, I was caught in the rain. / While I was walking to work, it started to rain. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"Walking to work, the rain started." ❌ → "Walking to work, I was caught in the rain. / While I was walking to work, it started to rain." ✅
+The subject of the participle clause must be the subject of the main clause. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #B2English #upperintermediateenglish
+```
+
+### B2-163 — file du robot : à programmer par le fil Diffusion (après B1-150)
+
+**Titre YouTube et Facebook** : `Non-defining relative clauses | English B2 Lesson 163 (11 min)`
+
+**Description**
+```
+Non-defining relative clauses: a clear B2 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• Defining or non-defining?
+• The pronouns: who, which, whose, where, when, whom
+• “Which” referring to a whole clause
+• Quantifier + of whom / of which
+• Prepositions: formal and informal
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/b2-163/
+
+Next lesson: The passive with modals and perfect tenses (B2-164).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #B2English #upperintermediateenglish #nondefiningrelativeclauses
+```
+**Tags** : non-defining relative clauses, non-defining relative clauses english, english B2 grammar, B2 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Complete in the comments: Mr Diallo, ___ son is in my class, is a pilot.`
+
+**Short, titre (YouTube)** : `My father, who is a doctor, works in Douala. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"My father, that is a doctor, works in Douala." ❌ → "My father, who is a doctor, works in Douala." ✅
+Never “that” in a non-defining clause. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #B2English #upperintermediateenglish
+```
+
+### B2-164 — file du robot : à programmer par le fil Diffusion (après B1-150)
+
+**Titre YouTube et Facebook** : `The passive with modals and perfect tenses | English B2 Lesson 164 (11 min)`
+
+**Description**
+```
+The passive with modals and perfect tenses: a clear B2 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• Modal + be + past participle
+• Perfect tenses in the passive
+• Modal + have been + past participle: the past
+• Passive infinitives and gerunds
+• “Need doing” and form traps
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/b2-164/
+
+Next lesson: Future in the past (was going to, would) (B2-165).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #B2English #upperintermediateenglish #thepassivewithmodalsandperfect
+```
+**Tags** : the passive with modals and perfect tenses, the passive with modals and perfect tenses english, english B2 grammar, B2 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Complete in the comments: When we arrived, all the food ___ already ___ (eat).`
+
+**Short, titre (YouTube)** : `The report must be finish by Friday. ❌ The report must be finished by Friday. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"The report must be finish by Friday." ❌ → "The report must be finished by Friday." ✅
+After “be”: past participle. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #B2English #upperintermediateenglish
+```
+
+### B2-165 — file du robot : à programmer par le fil Diffusion (après B1-150)
+
+**Titre YouTube et Facebook** : `Future in the past (was going to, would) | English B2 Lesson 165 (11 min)`
+
+**Description**
+```
+Future in the past (was going to, would): a clear B2 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• The principle
+• Was / were going to: past intention or prediction
+• Would: the future seen from the past
+• Was about to, was + -ing, was due to
+• Was to: destiny and formal arrangements
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/b2-165/
+
+Next lesson: Nuances of the present perfect (B2-166).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #B2English #upperintermediateenglish #futureinthepast
+```
+**Tags** : future in the past (was going to, would), future in the past (was going to, would) english, english B2 grammar, B2 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Complete in the comments: We ___ (just / leave) when the phone rang. (immediately)`
+
+**Short, titre (YouTube)** : `I knew she will be late. ❌ I knew she would be late. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"I knew she will be late." ❌ → "I knew she would be late." ✅
+Future seen from the past: would. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #B2English #upperintermediateenglish
+```
+
+### B2-166 — file du robot : à programmer par le fil Diffusion (après B1-150)
+
+**Titre YouTube et Facebook** : `Nuances of the present perfect | English B2 Lesson 166 (11 min)`
+
+**Description**
+```
+Nuances of the present perfect: a clear B2 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• The key idea
+• Experience: ever, never, the first time, the best…
+• Duration: for and since
+• Simple or continuous: result or activity?
+• Been or gone? And British / American differences
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/b2-166/
+
+Next lesson: State and action verbs (B2-167).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #B2English #upperintermediateenglish #nuancesofthepresentperfect
+```
+**Tags** : nuances of the present perfect, nuances of the present perfect english, english B2 grammar, B2 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Complete in the comments: She ___ (work) here for ten years, and she still loves it.`
+
+**Short, titre (YouTube)** : `I live in Brussels since 2015. ❌ I've lived (been living) in Brussels since 2015. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"I live in Brussels since 2015." ❌ → "I've lived (been living) in Brussels since 2015." ✅
+Situation that continues: present perfect. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #B2English #upperintermediateenglish
+```
+
+### B2-167 — file du robot : à programmer par le fil Diffusion (après B1-150)
+
+**Titre YouTube et Facebook** : `State and action verbs | English B2 Lesson 167 (11 min)`
+
+**Description**
+```
+State and action verbs: a clear B2 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• State or action?
+• Verbs with two meanings
+• The senses: “can see”, “It smells good”
+• “Be”, “feel” and physical sensations
+• Modern uses and other tenses
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/b2-167/
+
+Next lesson: Emphatic do / does / did (B2-168).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #B2English #upperintermediateenglish #stateandactionverbs
+```
+**Tags** : state and action verbs, state and action verbs english, english B2 grammar, B2 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Complete in the comments: This box ___ (contain) old photos.`
+
+**Short, titre (YouTube)** : `I'm knowing the answer. ❌ I know the answer. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"I'm knowing the answer." ❌ → "I know the answer." ✅
+know = state verb: simple form. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #B2English #upperintermediateenglish
+```
+
+### B2-168 — file du robot : à programmer par le fil Diffusion (après B1-150)
+
+**Titre YouTube et Facebook** : `Emphatic do / does / did | English B2 Lesson 168 (11 min)`
+
+**Description**
+```
+Emphatic do / does / did: a clear B2 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• Form
+• Contradicting and correcting
+• Insisting and expressing strong feelings
+• Contrast: not… but do
+• The emphatic imperative
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/b2-168/
+
+Next lesson: Comment adverbs (clearly, apparently) (B2-169).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #B2English #upperintermediateenglish #emphaticdodoesdid
+```
+**Tags** : emphatic do / does / did, emphatic do / does / did english, english B2 grammar, B2 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Complete in the comments: “Why didn't you tell me?” – “I ___ (tell) you! You weren't listening.”`
+
+**Short, titre (YouTube)** : `She does likes chocolate. ❌ She does like chocolate. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"She does likes chocolate." ❌ → "She does like chocolate." ✅
+After does: base form, no -s. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #B2English #upperintermediateenglish
+```
+
+### B2-169 — file du robot : à programmer par le fil Diffusion (après B1-150)
+
+**Titre YouTube et Facebook** : `Comment adverbs (clearly, apparently) | English B2 Lesson 169 (11 min)`
+
+**Description**
+```
+Comment adverbs (clearly, apparently): a clear B2 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• What is a comment adverb?
+• Three main groups
+• Position in the sentence
+• Sentence adverb or adverb of manner?
+• False friends and traps
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/b2-169/
+
+Next lesson: Hedging: softening a statement (B2-170).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #B2English #upperintermediateenglish #commentadverbs
+```
+**Tags** : comment adverbs (clearly, apparently), comment adverbs (clearly, apparently) english, english B2 grammar, B2 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Complete in the comments: ___, the fire station burned down. (Ironically / Luckily)`
+
+**Short, titre (YouTube)** : `Unfortunate, the shop was closed. ❌ Unfortunately, the shop was closed. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"Unfortunate, the shop was closed." ❌ → "Unfortunately, the shop was closed." ✅
+Use the adverb (-ly), not the adjective. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #B2English #upperintermediateenglish
+```
+
+### B2-170 — file du robot : à programmer par le fil Diffusion (après B1-150)
+
+**Titre YouTube et Facebook** : `Hedging: softening a statement | English B2 Lesson 170 (11 min)`
+
+**Description**
+```
+Hedging: softening a statement: a clear B2 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• Why hedge?
+• Modals and “would”
+• Seem, appear, tend to
+• Adverbs, quantifiers and softeners
+• Introductory phrases and negatives
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/b2-170/
+
+Next lesson: Linkers in formal writing (B2-171).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #B2English #upperintermediateenglish #hedging
+```
+**Tags** : hedging: softening a statement, hedging: softening a statement english, english B2 grammar, B2 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Complete in the comments: Young people ___ to use social media more than older people.`
+
+**Short, titre (YouTube)** : `It seems to me that the price is too high. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"It seems me that the price is too high." ❌ → "It seems to me that the price is too high." ✅
+seem to + person. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #B2English #upperintermediateenglish
+```
+
+### B2-171 — file du robot : à programmer par le fil Diffusion (après B1-150)
+
+**Titre YouTube et Facebook** : `Linkers in formal writing | English B2 Lesson 171 (11 min)`
+
+**Description**
+```
+Linkers in formal writing: a clear B2 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• Three families, three grammars
+• Choosing by logical link
+• Position and punctuation
+• Meaning traps
+• Less is more
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/b2-171/
+
+Next lesson: Linkers of concession (even though, whereas) (B2-172).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #B2English #upperintermediateenglish #linkersinformalwriting
+```
+**Tags** : linkers in formal writing, linkers in formal writing english, english B2 grammar, B2 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 (In addition / In addition to) teaching, she writes novels. Answer in the comments!`
+
+**Short, titre (YouTube)** : `Prices rose. Therefore, demand fell. / Prices rose; therefore, demand fell. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"Prices rose, therefore demand fell." ❌ → "Prices rose. Therefore, demand fell. / Prices rose; therefore, demand fell." ✅
+An adverb cannot join two clauses with only a comma. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #B2English #upperintermediateenglish
+```
+
+### B2-172 — file du robot : à programmer par le fil Diffusion (après B1-150)
+
+**Titre YouTube et Facebook** : `Linkers of concession (even though, whereas) | English B2 Lesson 172 (10 min)`
+
+**Description**
+```
+Linkers of concession (even though, whereas): a clear B2 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• Although, though, even though
+• Even though or even if?
+• While and whereas: comparing two facts
+• Despite, in spite of, regardless of
+• Advanced patterns
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/b2-172/
+
+Next lesson: Three-part phrasal verbs (B2-173).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #B2English #upperintermediateenglish #linkersofconcession
+```
+**Tags** : linkers of concession (even though, whereas), linkers of concession (even though, whereas) english, english B2 grammar, B2 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Complete in the comments: Even ___ we leave now, we may miss it.`
+
+**Short, titre (YouTube)** : `Even although it was late, we went out. ❌ Even though it was late, we went out. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"Even although it was late, we went out." ❌ → "Even though it was late, we went out." ✅
+“Even although” is not standard. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #B2English #upperintermediateenglish
+```
+
+### B2-173 — file du robot : à programmer par le fil Diffusion (après B1-150)
+
+**Titre YouTube et Facebook** : `Three-part phrasal verbs | English B2 Lesson 173 (9 min)`
+
+**Description**
+```
+Three-part phrasal verbs: a clear B2 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• The structure
+• Relationships and behaviour
+• Work and projects
+• Escaping, lacking, avoiding
+• Same verb, different particles
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/b2-173/
+
+Next lesson: Figurative phrasal verbs (B2-174).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #B2English #upperintermediateenglish #threepartphrasalverbs
+```
+**Tags** : three-part phrasal verbs, three-part phrasal verbs english, english B2 grammar, B2 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Complete in the comments: They're going ___ ___ the plan despite the cost.`
+
+**Short, titre (YouTube)** : `I look forward to see you. ❌ I look forward to seeing you. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"I look forward to see you." ❌ → "I look forward to seeing you." ✅
+To is a preposition: + -ing. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #B2English #upperintermediateenglish
+```
+
+### B2-174 — file du robot : à programmer par le fil Diffusion (après B1-150)
+
+**Titre YouTube et Facebook** : `Figurative phrasal verbs | English B2 Lesson 174 (9 min)`
+
+**Description**
+```
+Figurative phrasal verbs: a clear B2 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• From literal to figurative
+• Up and down
+• Out, off and on
+• Through, over, into, back
+• One verb, several pictures
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/b2-174/
+
+Next lesson: Adjective + noun collocations (B2-175).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #B2English #upperintermediateenglish #figurativephrasalverbs
+```
+**Tags** : figurative phrasal verbs, figurative phrasal verbs english, english B2 grammar, B2 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 The speech dragged (on / over) for two hours. Answer in the comments!`
+
+**Short, titre (YouTube)** : `The meeting was called off. / The meeting was put off until Monday. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"The meeting was put off until Monday because it was cancelled." ❌ → "The meeting was called off. / The meeting was put off until Monday." ✅
+Put off = postpone; call off = cancel. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #B2English #upperintermediateenglish
+```
+
+### B2-175 — file du robot : à programmer par le fil Diffusion (après B1-150)
+
+**Titre YouTube et Facebook** : `Adjective + noun collocations | English B2 Lesson 175 (9 min)`
+
+**Description**
+```
+Adjective + noun collocations: a clear B2 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• Intensity
+• Big, large, great, major, wide
+• People, work and society
+• Facts, chances and opinions
+• How to learn them
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/b2-175/
+
+Next lesson: Verb + noun collocations (B2-176).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #B2English #upperintermediateenglish #adjectivenouncollocations
+```
+**Tags** : adjective + noun collocations, adjective + noun collocations english, english B2 grammar, B2 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Complete in the comments: a ___ temperature`
+
+**Short, titre (YouTube)** : `There was a strong rain last night. ❌ There was heavy rain last night. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"There was a strong rain last night." ❌ → "There was heavy rain last night." ✅
+Heavy rain, usually with no article. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #B2English #upperintermediateenglish
+```
+
+### B2-176 — file du robot : à programmer par le fil Diffusion (après B1-150)
+
+**Titre YouTube et Facebook** : `Verb + noun collocations | English B2 Lesson 176 (9 min)`
+
+**Description**
+```
+Verb + noun collocations: a clear B2 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• “Light” verbs
+• Goals and problems
+• Meetings, money and responsibilities
+• Ideas and influence
+• From vague to exact
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/b2-176/
+
+Next lesson: Common idioms (B2-177).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #B2English #upperintermediateenglish #verbnouncollocations
+```
+**Tags** : verb + noun collocations, verb + noun collocations english, english B2 grammar, B2 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Complete in the comments: ___ responsibility for a mistake`
+
+**Short, titre (YouTube)** : `I made an important decision and made a big effort. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"I took an important decision and did a big effort." ❌ → "I made an important decision and made a big effort." ✅
+Make an effort; make a decision is most common (take exists in formal British English). Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #B2English #upperintermediateenglish
+```
+
+### B2-177 — file du robot : à programmer par le fil Diffusion (après B1-150)
+
+**Titre YouTube et Facebook** : `Common idioms | English B2 Lesson 177 (9 min)`
+
+**Description**
+```
+Common idioms: a clear B2 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• An idiom is fixed
+• Easy, difficult, expensive
+• Time and frequency
+• People, secrets and feelings
+• Using them well
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/b2-177/
+
+Next lesson: Compound nouns (B2-178).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #B2English #upperintermediateenglish #commonidioms
+```
+**Tags** : common idioms, common idioms english, english B2 grammar, B2 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Complete in the comments: A game is a good way to break the ___.`
+
+**Short, titre (YouTube)** : `It's a slice of cake! (= it's easy) ❌ It's a piece of cake! ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"It's a slice of cake! (= it's easy)" ❌ → "It's a piece of cake!" ✅
+The key words are fixed. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #B2English #upperintermediateenglish
+```
+
+### B2-178 — file du robot : à programmer par le fil Diffusion (après B1-150)
+
+**Titre YouTube et Facebook** : `Compound nouns | English B2 Lesson 178 (10 min)`
+
+**Description**
+```
+Compound nouns: a clear B2 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• The main noun comes last
+• The first noun is (nearly) always singular
+• One word, two words or a hyphen?
+• Noun + noun, 's or of?
+• Long chains
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/b2-178/
+
+Next lesson: Nominalisation (B2-179).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #B2English #upperintermediateenglish #compoundnouns
+```
+**Tags** : compound nouns, compound nouns english, english B2 grammar, B2 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Complete in the comments: a girl who is six years old → a ___ girl`
+
+**Short, titre (YouTube)** : `a shoes shop ❌ a shoe shop ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"a shoes shop" ❌ → "a shoe shop" ✅
+The first noun stays singular. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #B2English #upperintermediateenglish
+```
+
+### B2-179 — file du robot : à programmer par le fil Diffusion (après B1-150)
+
+**Titre YouTube et Facebook** : `Nominalisation | English B2 Lesson 179 (9 min)`
+
+**Description**
+```
+Nominalisation: a clear B2 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• What is nominalisation for?
+• Forming the noun
+• From adjectives
+• The grammar around the noun
+• Too much of a good thing
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/b2-179/
+
+Next lesson: Dependent prepositions (depend on, interested in) (B2-180).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #B2English #upperintermediateenglish #nominalisation
+```
+**Tags** : nominalisation, nominalisation english, english B2 grammar, B2 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 access (at / to) clean water Answer in the comments!`
+
+**Short, titre (YouTube)** : `a rise of prices ❌ a rise in prices ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"a rise of prices" ❌ → "a rise in prices" ✅
+Rise, fall, increase + IN for the thing that changes; OF for the amount (a rise of 5%). Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #B2English #upperintermediateenglish
+```
+
+### B2-180 — file du robot : à programmer par le fil Diffusion (après B1-150)
+
+**Titre YouTube et Facebook** : `Dependent prepositions (depend on, interested in) | English B2 Lesson 180 (9 min)`
+
+**Description**
+```
+Dependent prepositions (depend on, interested in): a clear B2 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• The principle
+• Verbs by preposition
+• Verb + person + preposition
+• Same verb, different preposition
+• No preposition!
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/b2-180/
+
+Next lesson: Articles with abstract nouns (B2-181).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #B2English #upperintermediateenglish #dependentprepositions
+```
+**Tags** : dependent prepositions (depend on, interested in), dependent prepositions (depend on, interested in) english, english B2 grammar, B2 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Complete in the comments: She specialises ___ tax law.`
+
+**Short, titre (YouTube)** : `It depends of the price. ❌ It depends on the price. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"It depends of the price." ❌ → "It depends on the price." ✅
+Depend ON. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #B2English #upperintermediateenglish
+```
+
+### B2-181 — file du robot : à programmer par le fil Diffusion (après B1-150)
+
+**Titre YouTube et Facebook** : `Articles with abstract nouns | English B2 Lesson 181 (9 min)`
+
+**Description**
+```
+Articles with abstract nouns: a clear B2 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• General idea
+• A particular case: the
+• A / an with an abstract noun
+• Cases to learn by heart
+• Three questions to ask
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/b2-181/
+
+Next lesson: Few / a few, little / a little (B2-182).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #B2English #upperintermediateenglish #articleswithabstractnouns
+```
+**Tags** : articles with abstract nouns, articles with abstract nouns english, english B2 grammar, B2 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Complete in the comments: ___ history of this castle is fascinating.`
+
+**Short, titre (YouTube)** : `The life is beautiful. ❌ Life is beautiful. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"The life is beautiful." ❌ → "Life is beautiful." ✅
+General idea: no article. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #B2English #upperintermediateenglish
+```
+
+### B2-182 — file du robot : à programmer par le fil Diffusion (après B1-150)
+
+**Titre YouTube et Facebook** : `Few / a few, little / a little | English B2 Lesson 182 (9 min)`
+
+**Description**
+```
+Few / a few, little / a little: a clear B2 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• Two questions are enough
+• Attitude, not quantity
+• Fewer and less
+• Useful shades of meaning
+• With of, alone, or before an adjective
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/b2-182/
+
+Next lesson: Ellipsis and substitution (so, do so, one) (B2-183).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #B2English #upperintermediateenglish #fewafewlittlealittle
+```
+**Tags** : few / a few, little / a little, few / a few, little / a little english, english B2 grammar, B2 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Complete in the comments: The exam was terrible: ___ students passed.`
+
+**Short, titre (YouTube)** : `I have a few friends here, so I'm never bored. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"I have few friends here, so I'm never bored." ❌ → "I have a few friends here, so I'm never bored." ✅
+Positive meaning: a few. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #B2English #upperintermediateenglish
+```
+
+### B2-183 — file du robot : à programmer par le fil Diffusion (après B1-150)
+
+**Titre YouTube et Facebook** : `Ellipsis and substitution (so, do so, one) | English B2 Lesson 183 (9 min)`
+
+**Description**
+```
+Ellipsis and substitution (so, do so, one): a clear B2 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• One and ones
+• So and not instead of a clause
+• Do so, do it, do that
+• The auxiliary on its own
+• Informal ellipsis
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/b2-183/
+
+Next lesson: “It” and “there” as subjects (B2-184).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #B2English #upperintermediateenglish #ellipsisandsubstitution
+```
+**Tags** : ellipsis and substitution (so, do so, one), ellipsis and substitution (so, do so, one) english, english B2 grammar, B2 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Complete in the comments: “Has the last train left?” “I'm afraid ___. You'll have to take a taxi.”`
+
+**Short, titre (YouTube)** : `I think yes. ❌ I think so. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"I think yes." ❌ → "I think so." ✅
+After think: so. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #B2English #upperintermediateenglish
+```
+
+### B2-184 — file du robot : à programmer par le fil Diffusion (après B1-150)
+
+**Titre YouTube et Facebook** : `“It” and “there” as subjects | English B2 Lesson 184 (9 min)`
+
+**Description**
+```
+“It” and “there” as subjects: a clear B2 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• It or there?
+• It as a preparatory subject
+• There beyond there is
+• It as a temporary object
+• Style: too many there is
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/b2-184/
+
+Next lesson: Impersonal structures (It is said, There seems to be) (B2-185).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #B2English #upperintermediateenglish #itandthereassubjects
+```
+**Tags** : “it” and “there” as subjects, “it” and “there” as subjects english, english B2 grammar, B2 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Complete in the comments: ___ used to be a school on this corner.`
+
+**Short, titre (YouTube)** : `Is a problem with the printer. ❌ There is a problem with the printer. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"Is a problem with the printer." ❌ → "There is a problem with the printer." ✅
+A subject is necessary. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #B2English #upperintermediateenglish
+```
+
+### B2-185 — file du robot : à programmer par le fil Diffusion (après B1-150)
+
+**Titre YouTube et Facebook** : `Impersonal structures (It is said, There seems to be) | English B2 Lesson 185 (9 min)`
+
+**Description**
+```
+Impersonal structures (It is said, There seems to be): a clear B2 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• You, they, people, we
+• One: formal and rare
+• The passive
+• It is said that / he is said to
+• Neutral rules and instructions
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/b2-185/
+
+Next lesson: Verb + object + infinitive (B2-186).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #B2English #upperintermediateenglish #impersonalstructures
+```
+**Tags** : impersonal structures (it is said, there seems to be), impersonal structures (it is said, there seems to be) english, english B2 grammar, B2 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 They told me to come back later. Answer in the comments!`
+
+**Short, titre (YouTube)** : `In France, people eat late. / In France, they eat late. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"In France, one eats late. (in conversation)" ❌ → "In France, people eat late. / In France, they eat late." ✅
+One is too formal in conversation. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #B2English #upperintermediateenglish
+```
+
+### B2-186 — file du robot : à programmer par le fil Diffusion (après B1-150)
+
+**Titre YouTube et Facebook** : `Verb + object + infinitive | English B2 Lesson 186 (9 min)`
+
+**Description**
+```
+Verb + object + infinitive: a clear B2 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• Want, would like, need, expect
+• Asking, allowing, persuading
+• Without to: make, let, have, see and hear
+• See do or see doing
+• Verbs that refuse this pattern
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/b2-186/
+
+Next lesson: Adjective + preposition (B2-187).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #B2English #upperintermediateenglish #verbobjectinfinitive
+```
+**Tags** : verb + object + infinitive, verb + object + infinitive english, english B2 grammar, B2 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Complete in the comments: Let me ___ carry that.`
+
+**Short, titre (YouTube)** : `I want that you come. ❌ I want you to come. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"I want that you come." ❌ → "I want you to come." ✅
+Want + person + to. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #B2English #upperintermediateenglish
+```
+
+### B2-187 — file du robot : à programmer par le fil Diffusion (après B1-150)
+
+**Titre YouTube et Facebook** : `Adjective + preposition | English B2 Lesson 187 (9 min)`
+
+**Description**
+```
+Adjective + preposition: a clear B2 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• Skills and interests
+• Feelings and reactions
+• Facts and relationships
+• One adjective, two prepositions
+• Noun, -ing or infinitive?
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/b2-187/
+
+Next lesson: -ever words (whatever, whoever) (B2-188).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #B2English #upperintermediateenglish #adjectivepreposition
+```
+**Tags** : adjective + preposition, adjective + preposition english, english B2 grammar, B2 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Complete in the comments: This word is similar ___ the Dutch one.`
+
+**Short, titre (YouTube)** : `He is good in maths. ❌ He is good at maths. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"He is good in maths." ❌ → "He is good at maths." ✅
+Skill: AT. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #B2English #upperintermediateenglish
+```
+
+### B2-188 — file du robot : à programmer par le fil Diffusion (après B1-150)
+
+**Titre YouTube et Facebook** : `-ever words (whatever, whoever) | English B2 Lesson 188 (9 min)`
+
+**Description**
+```
+-ever words (whatever, whoever): a clear B2 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• The six words
+• Use 1: part of the sentence
+• Use 2: “it doesn't matter”
+• However + adjective or adverb
+• Spoken uses
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/b2-188/
+
+Next lesson: Intensifiers (absolutely, utterly) (B2-189).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #B2English #upperintermediateenglish #everwords
+```
+**Tags** : -ever words (whatever, whoever), -ever words (whatever, whoever) english, english B2 grammar, B2 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Complete in the comments: ___ difficult it is, don't give up.`
+
+**Short, titre (YouTube)** : `However he is tired, he works. ❌ However tired he is, he works. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"However he is tired, he works." ❌ → "However tired he is, he works." ✅
+The adjective comes right after however. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #B2English #upperintermediateenglish
+```
+
+### B2-189 — file du robot : à programmer par le fil Diffusion (après B1-150)
+
+**Titre YouTube et Facebook** : `Intensifiers (absolutely, utterly) | English B2 Lesson 189 (9 min)`
+
+**Description**
+```
+Intensifiers (absolutely, utterly): a clear B2 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• Two types of adjective
+• The scale, from weak to strong
+• Absolutely, completely, utterly
+• Strong collocations
+• The case of quite
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/b2-189/
+
+Next lesson: Advanced comparisons (the more…, the more…) (B2-190).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #B2English #upperintermediateenglish #intensifiers
+```
+**Tags** : intensifiers (absolutely, utterly), intensifiers (absolutely, utterly) english, english B2 grammar, B2 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 very small Answer in the comments!`
+
+**Short, titre (YouTube)** : `The view was very magnificent. ❌ The view was absolutely magnificent. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"The view was very magnificent." ❌ → "The view was absolutely magnificent." ✅
+Extreme adjective. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #B2English #upperintermediateenglish
+```
+
+### B2-190 — file du robot : à programmer par le fil Diffusion (après B1-150)
+
+**Titre YouTube et Facebook** : `Advanced comparisons (the more…, the more…) | English B2 Lesson 190 (9 min)`
+
+**Description**
+```
+Advanced comparisons (the more…, the more…): a clear B2 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• The more…, the more…
+• Continuous change
+• Small or big difference
+• As… as with nuance
+• Multiples and proportions
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/b2-190/
+
+Next lesson: Presenting figures (B2-191).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #B2English #upperintermediateenglish #advancedcomparisons
+```
+**Tags** : advanced comparisons (the more…, the more…), advanced comparisons (the more…, the more…) english, english B2 grammar, B2 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Complete in the comments: ___ young people drive. (few)`
+
+**Short, titre (YouTube)** : `More you work, more you earn. ❌ The more you work, the more you earn. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"More you work, more you earn." ❌ → "The more you work, the more you earn." ✅
+Both the's are necessary. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #B2English #upperintermediateenglish
+```
+
+### B2-191 — file du robot : à programmer par le fil Diffusion (après B1-150)
+
+**Titre YouTube et Facebook** : `Presenting figures | English B2 Lesson 191 (10 min)`
+
+**Description**
+```
+Presenting figures: a clear B2 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• Reading numbers
+• Percentages, fractions and proportions
+• Rounding and approximating
+• Rises, falls and percentage points
+• Making the figure speak
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/b2-191/
+
+Next lesson: Commenting on a chart (B2-192).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #B2English #upperintermediateenglish #presentingfigures
+```
+**Tags** : presenting figures, presenting figures english, english B2 grammar, B2 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Complete in the comments: There was an increase ___ 20% last year.`
+
+**Short, titre (YouTube)** : `three millions people ❌ three million people ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"three millions people" ❌ → "three million people" ✅
+No s after an exact number (but millions of people). Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #B2English #upperintermediateenglish
+```
+
+### B2-192 — file du robot : à programmer par le fil Diffusion (après B1-150)
+
+**Titre YouTube et Facebook** : `Commenting on a chart | English B2 Lesson 192 (9 min)`
+
+**Description**
+```
+Commenting on a chart: a clear B2 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• Introducing the chart
+• Verbs of change
+• Adverbs and adjectives
+• The right tense
+• Interpreting with care
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/b2-192/
+
+Next lesson: Giving a presentation (B2-193).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #B2English #upperintermediateenglish #commentingonachart
+```
+**Tags** : commenting on a chart, commenting on a chart english, english B2 grammar, B2 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Complete in the comments: Costs increased sharply. → There was a ___ in costs.`
+
+**Short, titre (YouTube)** : `The graph shows the sales. / The chart shows sales. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"The graphic shows the sales." ❌ → "The graph shows the sales. / The chart shows sales." ✅
+A graphic is a picture; a diagram of figures is a graph or chart. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #B2English #upperintermediateenglish
+```
+
+### B2-193 — file du robot : à programmer par le fil Diffusion (après B1-150)
+
+**Titre YouTube et Facebook** : `Giving a presentation | English B2 Lesson 193 (9 min)`
+
+**Description**
+```
+Giving a presentation: a clear B2 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• The opening
+• Signposting
+• Talking about a slide
+• The ending and questions
+• When things go wrong
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/b2-193/
+
+Next lesson: Arguing in a debate (B2-194).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #B2English #upperintermediateenglish #givingapresentation
+```
+**Tags** : giving a presentation, giving a presentation english, english B2 grammar, B2 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Complete in the comments: Feel ___ to interrupt me.`
+
+**Short, titre (YouTube)** : `I will do a presentation. ❌ I'm going to give a presentation. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"I will do a presentation." ❌ → "I'm going to give a presentation." ✅
+Give (or make) a presentation. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #B2English #upperintermediateenglish
+```
+
+### B2-194 — file du robot : à programmer par le fil Diffusion (après B1-150)
+
+**Titre YouTube et Facebook** : `Arguing in a debate | English B2 Lesson 194 (9 min)`
+
+**Description**
+```
+Arguing in a debate: a clear B2 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• Taking a position
+• Building an argument
+• Conceding, then disagreeing
+• Managing the discussion
+• Spotting bad arguments
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/b2-194/
+
+Next lesson: Negotiating (B2-195).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #B2English #upperintermediateenglish #arguinginadebate
+```
+**Tags** : arguing in a debate, arguing in a debate english, english B2 grammar, B2 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Complete in the comments: That's a ___ point, but it's expensive.`
+
+**Short, titre (YouTube)** : `I'm not agree. ❌ I don't agree. / I disagree. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"I'm not agree." ❌ → "I don't agree. / I disagree." ✅
+Agree is a verb. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #B2English #upperintermediateenglish
+```
+
+### B2-195 — file du robot : à programmer par le fil Diffusion (après B1-150)
+
+**Titre YouTube et Facebook** : `Negotiating | English B2 Lesson 195 (9 min)`
+
+**Description**
+```
+Negotiating: a clear B2 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• Preparing and opening
+• Offering with conditions
+• Reacting to an offer
+• Closing and confirming
+• Tone: firm on content, soft in form
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/b2-195/
+
+Next lesson: Chairing a meeting (B2-196).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #B2English #upperintermediateenglish #negotiating
+```
+**Tags** : negotiating, negotiating english, english B2 grammar, B2 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Complete in the comments: ___ you gave us two more weeks, we could finish everything.`
+
+**Short, titre (YouTube)** : `If you lowered the price, we would sign. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"If you would lower the price, we would sign." ❌ → "If you lowered the price, we would sign." ✅
+No would after if in an ordinary condition. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #B2English #upperintermediateenglish
+```
+
+### B2-196 — file du robot : à programmer par le fil Diffusion (après B1-150)
+
+**Titre YouTube et Facebook** : `Chairing a meeting | English B2 Lesson 196 (9 min)`
+
+**Description**
+```
+Chairing a meeting: a clear B2 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• Opening the meeting
+• Giving people the floor
+• Keeping on track
+• Deciding
+• Closing
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/b2-196/
+
+Next lesson: Succeeding in a job interview (B2-197).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #B2English #upperintermediateenglish #chairingameeting
+```
+**Tags** : chairing a meeting, chairing a meeting english, english B2 grammar, B2 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Complete in the comments: All those in ___? Raise your hand, please.`
+
+**Short, titre (YouTube)** : `Who will chair the meeting? / Who will run the meeting? ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"Who will animate the meeting?" ❌ → "Who will chair the meeting? / Who will run the meeting?" ✅
+Animate = bring to life, make cartoons. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #B2English #upperintermediateenglish
+```
+
+### B2-197 — file du robot : à programmer par le fil Diffusion (après B1-150)
+
+**Titre YouTube et Facebook** : `Succeeding in a job interview | English B2 Lesson 197 (10 min)`
+
+**Description**
+```
+Succeeding in a job interview: a clear B2 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• “Tell me about yourself”
+• The right tense
+• The STAR method
+• Strengths, weaknesses, motivation
+• Your questions and the ending
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/b2-197/
+
+Next lesson: Writing a cover letter (B2-198).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #B2English #upperintermediateenglish #succeedinginajobinterview
+```
+**Tags** : succeeding in a job interview, succeeding in a job interview english, english B2 grammar, B2 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Complete in the comments: I ___ three languages so far. (learn)`
+
+**Short, titre (YouTube)** : `I've been working here since 2020. / I've worked here since 2020. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"I work here since 2020." ❌ → "I've been working here since 2020. / I've worked here since 2020." ✅
+Still true + since: present perfect. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #B2English #upperintermediateenglish
+```
+
+### B2-198 — file du robot : à programmer par le fil Diffusion (après B1-150)
+
+**Titre YouTube et Facebook** : `Writing a cover letter | English B2 Lesson 198 (9 min)`
+
+**Description**
+```
+Writing a cover letter: a clear B2 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• Layout and set phrases
+• Four paragraphs
+• Action verbs
+• Answering the advert
+• Closing and proofreading
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/b2-198/
+
+Next lesson: Writing a report (B2-199).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #B2English #upperintermediateenglish #writingacoverletter
+```
+**Tags** : writing a cover letter, writing a cover letter english, english B2 grammar, B2 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 I am writing to apply for the post of chef. Answer in the comments!`
+
+**Short, titre (YouTube)** : `I permit myself to write you. ❌ I am writing to apply for… ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"I permit myself to write you." ❌ → "I am writing to apply for…" ✅
+This is a word-for-word translation of a French formula. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #B2English #upperintermediateenglish
+```
+
+### B2-199 — file du robot : à programmer par le fil Diffusion (après B1-150)
+
+**Titre YouTube et Facebook** : `Writing a report | English B2 Lesson 199 (9 min)`
+
+**Description**
+```
+Writing a report: a clear B2 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• The structure
+• The introduction
+• The findings
+• Conclusion and recommendations
+• The tone of a report
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/b2-199/
+
+Next lesson: Writing minutes (B2-200).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #B2English #upperintermediateenglish #writingareport
+```
+**Tags** : writing a report, writing a report english, english B2 grammar, B2 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 (We've got to fix it now! / Repairs are needed urgently.) Answer in the comments!`
+
+**Short, titre (YouTube)** : `The aim of this report is to assess the project. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"The aim of this report is assess the project." ❌ → "The aim of this report is to assess the project." ✅
+The aim is TO + verb. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #B2English #upperintermediateenglish
+```
+
+### B2-200 — file du robot : à programmer par le fil Diffusion (après B1-150)
+
+**Titre YouTube et Facebook** : `Writing minutes | English B2 Lesson 200 (9 min)`
+
+**Description**
+```
+Writing minutes: a clear B2 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• The format
+• Reporting with the right verb
+• Decisions and actions
+• Neutral, short, faithful
+• Taking notes
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/b2-200/
+
+Next lesson: Writing an argumentative essay (B2-201).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #B2English #upperintermediateenglish #writingminutes
+```
+**Tags** : writing minutes, writing minutes english, english B2 grammar, B2 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Complete in the comments: “The trip will cost €90.” → He explained that the trip ___ €90.`
+
+**Short, titre (YouTube)** : `The minutes is on the table. ❌ The minutes are on the table. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"The minutes is on the table." ❌ → "The minutes are on the table." ✅
+Always plural. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #B2English #upperintermediateenglish
+```
+
+### B2-201 — file du robot : à programmer par le fil Diffusion (après B1-150)
+
+**Titre YouTube et Facebook** : `Writing an argumentative essay | English B2 Lesson 201 (9 min)`
+
+**Description**
+```
+Writing an argumentative essay: a clear B2 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• Before you write
+• The introduction
+• Body paragraphs
+• The counter-argument
+• The conclusion and checking
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/b2-201/
+
+Next lesson: Summarising a text (B2-202).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #B2English #upperintermediateenglish #writinganargumentativeessay
+```
+**Tags** : writing an argumentative essay, writing an argumentative essay english, english B2 grammar, B2 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Complete in the comments: I agree to some ___.`
+
+**Short, titre (YouTube)** : `This essay examines the pros and cons. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"In this essay I will talk about pros and contras." ❌ → "This essay examines the pros and cons." ✅
+Pros and cons; avoid talk about in writing. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #B2English #upperintermediateenglish
+```
+
+### B2-202 — file du robot : à programmer par le fil Diffusion (après B1-150)
+
+**Titre YouTube et Facebook** : `Summarising a text | English B2 Lesson 202 (9 min)`
+
+**Description**
+```
+Summarising a text: a clear B2 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• A five-step method
+• What to keep, what to cut
+• Really rephrasing
+• Reporting the author's ideas
+• A complete example
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/b2-202/
+
+Next lesson: Formal correspondence (B2-203).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #B2English #upperintermediateenglish #summarisingatext
+```
+**Tags** : summarising a text, summarising a text english, english B2 grammar, B2 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Complete in the comments: rain, wind and snow → bad ___`
+
+**Short, titre (YouTube)** : `The text is about pollution. / The text deals with pollution. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"The text speaks about pollution." ❌ → "The text is about pollution. / The text deals with pollution." ✅
+In English a text does not “speak”. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #B2English #upperintermediateenglish
+```
+
+### B2-203 — file du robot : à programmer par le fil Diffusion (après B1-150)
+
+**Titre YouTube et Facebook** : `Formal correspondence | English B2 Lesson 203 (9 min)`
+
+**Description**
+```
+Formal correspondence: a clear B2 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• The frame
+• Making enquiries
+• Complaining
+• Apologising and giving bad news
+• From informal to formal
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/b2-203/
+
+Next lesson: Expressing certainty and doubt (B2-204).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #B2English #upperintermediateenglish #formalcorrespondence
+```
+**Tags** : formal correspondence, formal correspondence english, english B2 grammar, B2 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Is parking free? (Could you confirm whether…) Answer in the comments!`
+
+**Short, titre (YouTube)** : `Could you tell me when the office opens? ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"Could you tell me when does the office open?" ❌ → "Could you tell me when the office opens?" ✅
+Indirect question: normal word order. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #B2English #upperintermediateenglish
+```
+
+### B2-204 — file du robot : à programmer par le fil Diffusion (après B1-150)
+
+**Titre YouTube et Facebook** : `Expressing certainty and doubt | English B2 Lesson 204 (9 min)`
+
+**Description**
+```
+Expressing certainty and doubt: a clear B2 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• The scale of certainty
+• Likely: three patterns
+• The position of adverbs
+• Deduction: present and past
+• Expressing doubt
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/b2-204/
+
+Next lesson: Expressing regret and criticism (B2-205).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #B2English #upperintermediateenglish #expressingcertaintyanddoubt
+```
+**Tags** : expressing certainty and doubt, expressing certainty and doubt english, english B2 grammar, B2 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 He is lost. (perhaps) Answer in the comments!`
+
+**Short, titre (YouTube)** : `He won't probably come. ❌ He probably won't come. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"He won't probably come." ❌ → "He probably won't come." ✅
+The adverb goes before won't. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #B2English #upperintermediateenglish
+```
+
+### B2-205 — file du robot : à programmer par le fil Diffusion (après B1-150)
+
+**Titre YouTube et Facebook** : `Expressing regret and criticism | English B2 Lesson 205 (9 min)`
+
+**Description**
+```
+Expressing regret and criticism: a clear B2 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• Should have
+• Wish and if only
+• Could have: the missed chance
+• Regret with other verbs
+• Criticising with tact
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/b2-205/
+
+Next lesson: Cause and effect with nuance (B2-206).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #B2English #upperintermediateenglish #expressingregretandcriticism
+```
+**Tags** : expressing regret and criticism, expressing regret and criticism english, english B2 grammar, B2 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Complete in the comments: If only she ___ the truth yesterday! (tell)`
+
+**Short, titre (YouTube)** : `I should of called. ❌ I should have called. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"I should of called." ❌ → "I should have called." ✅
+Never of: it is a reduced have. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #B2English #upperintermediateenglish
+```
+
+### B2-206 — file du robot : à programmer par le fil Diffusion (après B1-150)
+
+**Titre YouTube et Facebook** : `Cause and effect with nuance | English B2 Lesson 206 (9 min)`
+
+**Description**
+```
+Cause and effect with nuance: a clear B2 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• From cause to effect, and back
+• Grading the strength of the link
+• Giving a reason
+• Purpose and result
+• Reasoning carefully
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/b2-206/
+
+Next lesson: Register: formal, neutral, informal (B2-207).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #B2English #upperintermediateenglish #causeandeffectwithnuance
+```
+**Tags** : cause and effect with nuance, cause and effect with nuance english, english B2 grammar, B2 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Complete in the comments: The flooding was ___ to heavy rain.`
+
+**Short, titre (YouTube)** : `The rain has conducted to floods. ❌ The rain has led to floods. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"The rain has conducted to floods." ❌ → "The rain has led to floods." ✅
+Conduct is not used here. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #B2English #upperintermediateenglish
+```
+
+### B2-207 — file du robot : à programmer par le fil Diffusion (après B1-150)
+
+**Titre YouTube et Facebook** : `Register: formal, neutral, informal | English B2 Lesson 207 (9 min)`
+
+**Description**
+```
+Register: formal, neutral, informal: a clear B2 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• Three levels
+• Vocabulary markers
+• Grammar markers
+• Choosing: who, where, how?
+• Mixtures to avoid
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/b2-207/
+
+Next lesson: Diplomatic language (B2-208).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #B2English #upperintermediateenglish #register
+```
+**Tags** : register: formal, neutral, informal, register: formal, neutral, informal english, english B2 grammar, B2 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 assist Answer in the comments!`
+
+**Short, titre (YouTube)** : `Dear Mr Obi, thanx for ur mail! ❌ Dear Mr Obi, thank you for your email. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"Dear Mr Obi, thanx for ur mail!" ❌ → "Dear Mr Obi, thank you for your email." ✅
+No text-message spelling in a professional email. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #B2English #upperintermediateenglish
+```
+
+### B2-208 — file du robot : à programmer par le fil Diffusion (après B1-150)
+
+**Titre YouTube et Facebook** : `Diplomatic language | English B2 Lesson 208 (9 min)`
+
+**Description**
+```
+Diplomatic language: a clear B2 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• Softening tools
+• Introducing bad news
+• Criticising work
+• Refusing and disagreeing
+• Decoding British English
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/b2-208/
+
+Next lesson: Vocabulary: finance and economics (B2-209).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #B2English #upperintermediateenglish #diplomaticlanguage
+```
+**Tags** : diplomatic language, diplomatic language english, english B2 grammar, B2 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Complete in the comments: It might be worth ___ a lawyer. (ask)`
+
+**Short, titre (YouTube)** : `You are wrong. (in a meeting) ❌ I'm not sure that's quite right. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"You are wrong. (in a meeting)" ❌ → "I'm not sure that's quite right." ✅
+Too direct in a professional setting. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #B2English #upperintermediateenglish
+```
+
+### B2-209 — file du robot : à programmer par le fil Diffusion (après B1-150)
+
+**Titre YouTube et Facebook** : `Vocabulary: finance and economics | English B2 Lesson 209 (9 min)`
+
+**Description**
+```
+Vocabulary: finance and economics: a clear B2 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• Everyday money
+• Banking and credit
+• A country's economy
+• Companies and markets
+• Confusing pairs
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/b2-209/
+
+Next lesson: Vocabulary: science and data (B2-210).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #B2English #upperintermediateenglish #vocabulary
+```
+**Tags** : vocabulary: finance and economics, vocabulary: finance and economics english, english B2 grammar, B2 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Complete in the comments: If you owe money, you are in ___.`
+
+**Short, titre (YouTube)** : `Can you borrow me ten euros? ❌ Can you lend me ten euros? ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"Can you borrow me ten euros?" ❌ → "Can you lend me ten euros?" ✅
+Give for a time = lend. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #B2English #upperintermediateenglish
+```
+
+### B2-210 — file du robot : à programmer par le fil Diffusion (après B1-150)
+
+**Titre YouTube et Facebook** : `Vocabulary: science and data | English B2 Lesson 210 (9 min)`
+
+**Description**
+```
+Vocabulary: science and data: a clear B2 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• The steps of research
+• Talking about data
+• Evidence, correlation, cause
+• Reading critically
+• Learned singulars and plurals
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/b2-210/
+
+Next lesson: Vocabulary: law and administration (B2-211).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #B2English #upperintermediateenglish #vocabulary
+```
+**Tags** : vocabulary: science and data, vocabulary: science and data english, english B2 grammar, B2 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Working abroad was a great (experiment / experience). Answer in the comments!`
+
+**Short, titre (YouTube)** : `The scientists made an experience. ❌ The scientists carried out an experiment. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"The scientists made an experience." ❌ → "The scientists carried out an experiment." ✅
+A scientific test = an experiment. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #B2English #upperintermediateenglish
+```
+
+### B2-211 — file du robot : à programmer par le fil Diffusion (après B1-150)
+
+**Titre YouTube et Facebook** : `Vocabulary: law and administration | English B2 Lesson 211 (9 min)`
+
+**Description**
+```
+Vocabulary: law and administration: a clear B2 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• Forms and procedures
+• Contracts
+• In court
+• Legal language
+• Pairs to tell apart
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/b2-211/
+
+Next lesson: Vocabulary: health (B2-212).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #B2English #upperintermediateenglish #vocabulary
+```
+**Tags** : vocabulary: law and administration, vocabulary: law and administration english, english B2 grammar, B2 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Complete in the comments: They accused her ___ lying.`
+
+**Short, titre (YouTube)** : `He was accused for theft. ❌ He was accused of theft. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"He was accused for theft." ❌ → "He was accused of theft." ✅
+Accused OF, charged WITH, arrested FOR. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #B2English #upperintermediateenglish
+```
+
+### B2-212 — file du robot : à programmer par le fil Diffusion (après B1-150)
+
+**Titre YouTube et Facebook** : `Vocabulary: health | English B2 Lesson 212 (9 min)`
+
+**Description**
+```
+Vocabulary: health: a clear B2 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• Describing a symptom
+• Diagnosis and treatment
+• Treat, cure, heal, recover
+• Prevention and lifestyle
+• Mental health
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/b2-212/
+
+Next lesson: Vocabulary: the environment (B2-213).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #B2English #upperintermediateenglish #vocabulary
+```
+**Tags** : vocabulary: health, vocabulary: health english, english B2 grammar, B2 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Complete in the comments: She was diagnosed ___ diabetes.`
+
+**Short, titre (YouTube)** : `I have pain at my back since Monday. ❌ I've had back pain since Monday. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"I have pain at my back since Monday." ❌ → "I've had back pain since Monday." ✅
+Since + present perfect. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #B2English #upperintermediateenglish
+```
+
+### B2-213 — file du robot : à programmer par le fil Diffusion (après B1-150)
+
+**Titre YouTube et Facebook** : `Vocabulary: the environment | English B2 Lesson 213 (9 min)`
+
+**Description**
+```
+Vocabulary: the environment: a clear B2 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• Climate
+• Nature under threat
+• Energy
+• Waste and consumption
+• Suggesting solutions
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/b2-213/
+
+Next lesson: Understanding different accents (B2-214).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #B2English #upperintermediateenglish #vocabulary
+```
+**Tags** : vocabulary: the environment, vocabulary: the environment english, english B2 grammar, B2 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Complete in the comments: ___ nature is resilient.`
+
+**Short, titre (YouTube)** : `We must protect environment. ❌ We must protect the environment. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"We must protect environment." ❌ → "We must protect the environment." ✅
+The environment. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #B2English #upperintermediateenglish
+```
+
+### B2-214 — file du robot : à programmer par le fil Diffusion (après B1-150)
+
+**Titre YouTube et Facebook** : `Understanding different accents | English B2 Lesson 214 (10 min)`
+
+**Description**
+```
+Understanding different accents: a clear B2 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• An accent is not a mistake
+• The r: the great divide
+• The t and the a
+• World English
+• Strategies
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/b2-214/
+
+Next lesson: Sentence stress and emphasis (B2-215).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #B2English #upperintermediateenglish #understandingdifferentaccents
+```
+**Tags** : understanding different accents, understanding different accents english, english B2 grammar, B2 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 You think you have understood. (Do you mean the road is closed? / OK, OK.) Answer in the comments!`
+
+**Short, titre (YouTube)** : `What? I don't understand nothing. ❌ Sorry, I didn't catch that. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"What? I don't understand nothing." ❌ → "Sorry, I didn't catch that." ✅
+More polite, and no double negative. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #B2English #upperintermediateenglish
+```
+
+### B2-215 — file du robot : à programmer par le fil Diffusion (après B1-150)
+
+**Titre YouTube et Facebook** : `Sentence stress and emphasis | English B2 Lesson 215 (9 min)`
+
+**Description**
+```
+Sentence stress and emphasis: a clear B2 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• Strong words, weak words
+• Main stress at the end
+• New information
+• Correcting and contrasting
+• Stress and grammar
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/b2-215/
+
+Next lesson: Connected speech and fast spoken English (B2-216).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #B2English #upperintermediateenglish #sentencestressandemphasis
+```
+**Tags** : sentence stress and emphasis, sentence stress and emphasis english, english B2 grammar, B2 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 “Who made this soup?” “I made it.” Answer in the comments!`
+
+**Short, titre (YouTube)** : `I CAN come. (neutral statement) ❌ I can COME. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"I CAN come. (neutral statement)" ❌ → "I can COME." ✅
+Strong can suggests a correction or contrast. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #B2English #upperintermediateenglish
+```
+
+### B2-216 — file du robot : à programmer par le fil Diffusion (après B1-150)
+
+**Titre YouTube et Facebook** : `Connected speech and fast spoken English | English B2 Lesson 216 (9 min)`
+
+**Description**
+```
+Connected speech and fast spoken English: a clear B2 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• Linking words
+• Dropping sounds
+• Sounds that change
+• Famous reductions
+• Training: the one-minute dictation
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/b2-216/
+
+Next lesson: Understanding a podcast (B2-217).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #B2English #upperintermediateenglish #connectedspeechandfastspokenen
+```
+**Tags** : connected speech and fast spoken english, connected speech and fast spoken english english, english B2 grammar, B2 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 tur-ni-toff (turn it off) Answer in the comments!`
+
+**Short, titre (YouTube)** : `I'm gonna the shop. ❌ I'm going to the shop. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"I'm gonna the shop." ❌ → "I'm going to the shop." ✅
+Gonna + verb only. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #B2English #upperintermediateenglish
+```
+
+### B2-217 — file du robot : à programmer par le fil Diffusion (après B1-150)
+
+**Titre YouTube et Facebook** : `Understanding a podcast | English B2 Lesson 217 (9 min)`
+
+**Description**
+```
+Understanding a podcast: a clear B2 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• Choosing the right episode
+• Three listenings
+• The host's signals
+• Little words in speech
+• After listening
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/b2-217/
+
+Next lesson: Understanding a lecture (B2-218).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #B2English #upperintermediateenglish #understandingapodcast
+```
+**Tags** : understanding a podcast, understanding a podcast english, english B2 grammar, B2 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 What does “come about” mean in that sentence? Answer in the comments!`
+
+**Short, titre (YouTube)** : `I listened a podcast. ❌ I listened to a podcast. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"I listened a podcast." ❌ → "I listened to a podcast." ✅
+Listen TO. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #B2English #upperintermediateenglish
+```
+
+### B2-218 — file du robot : à programmer par le fil Diffusion (après B1-150)
+
+**Titre YouTube et Facebook** : `Understanding a lecture | English B2 Lesson 218 (9 min)`
+
+**Description**
+```
+Understanding a lecture: a clear B2 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• Before
+• Signals of structure
+• Signals of importance
+• Smart notes
+• When you lose the thread
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/b2-218/
+
+Next lesson: Reading a long text (B2-219).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #B2English #upperintermediateenglish #understandingalecture
+```
+**Tags** : understanding a lecture, understanding a lecture english, english B2 grammar, B2 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 “To give you an example…” (an example / a definition) Answer in the comments!`
+
+**Short, titre (YouTube)** : `I assisted to a conference about bees. ❌ I attended a lecture about bees. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"I assisted to a conference about bees." ❌ → "I attended a lecture about bees." ✅
+Be present at = attend; one talk = a lecture. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #B2English #upperintermediateenglish
+```
+
+### B2-219 — file du robot : à programmer par le fil Diffusion (après B1-150)
+
+**Titre YouTube et Facebook** : `Reading a long text | English B2 Lesson 219 (9 min)`
+
+**Description**
+```
+Reading a long text: a clear B2 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• Three ways of reading
+• The map of the text
+• Words that refer back
+• Guessing a word
+• Keeping going: pleasure and habit
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/b2-219/
+
+Next lesson: B2 review and check (B2-220).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #B2English #upperintermediateenglish #readingalongtext
+```
+**Tags** : reading a long text, reading a long text english, english B2 grammar, B2 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Prices fell, and this pleased customers. (this = ?) Answer in the comments!`
+
+**Short, titre (YouTube)** : `The lecture of this book took me a week. ❌ Reading this book took me a week. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"The lecture of this book took me a week." ❌ → "Reading this book took me a week." ✅
+A lecture is a talk. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #B2English #upperintermediateenglish
+```
+
+### B2-220 — file du robot : à programmer par le fil Diffusion (après B1-150)
+
+**Titre YouTube et Facebook** : `B2 review and check | English B2 Lesson 220 (9 min)`
+
+**Description**
+```
+B2 review and check: a clear B2 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• What can a B2 speaker do?
+• Grammar: the key structures
+• Vocabulary: precision
+• Mistakes that persist
+• Your revision plan
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/b2-220/
+
+Next: the C1 level starts with lesson C1-221.
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #B2English #upperintermediateenglish #breviewandcheck
+```
+**Tags** : b2 review and check, b2 review and check english, english B2 grammar, B2 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Complete in the comments: The sooner, ___ better.`
+
+**Short, titre (YouTube)** : `If I would have known, I would have come. ❌ If I had known, I would have come. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"If I would have known, I would have come." ❌ → "If I had known, I would have come." ✅
+No would after if. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #B2English #upperintermediateenglish
+```
+
 ## 7. Après chaque publication
 
 - M'envoyer le **lien YouTube** de chaque vidéo longue (je l'intègre au site).
