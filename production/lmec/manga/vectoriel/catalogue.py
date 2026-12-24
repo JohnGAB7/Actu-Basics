@@ -213,3 +213,51 @@ def boite_moustaches(d: dict) -> int:
 ANIMATIONS = {f.__name__: f for f in (axe_tronque, double_echelle, surface, puissances_10, somme, ecarts_moyenne,
                                       fraction_grille, histogramme, quantiles_rangs, quantile_cumule,
                                       dispersion, boite_moustaches)}
+
+
+# ---------------------------------------------------------------- valeurs atypiques et comparaison de groupes (vidéo 10)
+def masquage(d: dict) -> int:
+    """Une valeur s'éloigne de `depart` à `arrivee` : la moyenne et le repère « moyenne + 3 écarts-types » (division par
+    n) la suivent, les limites à 1,5 écart interquartile ne bougent pas. `valeurs` : les autres valeurs (3 à 14).
+    Étapes : axe et points ; repère du score z ; la valeur s'éloigne ; plafond du score z (racine de n − 1)."""
+    _exiger(d, "valeurs", "depart", "arrivee", "axe")
+    _axe(d["axe"], "des valeurs")
+    v = list(d["valeurs"])
+    if not 3 <= len(v) <= 14 or not max(v) <= d["depart"] < d["arrivee"]:
+        raise PageInvalide("vecto masquage : 3 à 14 valeurs, toutes au plus égales au départ, et départ avant arrivée")
+    if not all(d["axe"]["min"] <= x <= d["axe"]["max"] for x in v + [d["arrivee"]]):
+        raise PageInvalide("vecto masquage : toutes les valeurs tiennent sur l'axe")
+    q = [[quantile(v + [x], p) for p in (0.25, 0.75)] for x in (d["depart"], d["arrivee"])]
+    if q[0] != q[1]:
+        raise PageInvalide("vecto masquage : les quartiles ne doivent pas changer quand la valeur s'éloigne")
+    return 4
+
+
+def correction_valeur(d: dict) -> int:
+    """Une valeur fausse (`fausse`) est remplacée par la bonne (`juste`) : la barre de la moyenne suit, celle de la
+    médiane à peine ou pas. Étapes : axe et points ; moyenne et médiane ; la valeur est corrigée ; bilan."""
+    _exiger(d, "valeurs", "fausse", "juste", "axe")
+    _axe(d["axe"], "des valeurs")
+    v = list(d["valeurs"]) + [d["fausse"], d["juste"]]
+    if not 3 <= len(d["valeurs"]) <= 14 or d["fausse"] == d["juste"]:
+        raise PageInvalide("vecto correction_valeur : 3 à 14 autres valeurs, et une valeur juste différente de la fausse")
+    if d["axe"]["min"] != 0 or not all(0 <= x <= d["axe"]["max"] for x in v):
+        raise PageInvalide("vecto correction_valeur : axe qui part de zéro et contient toutes les valeurs")
+    return 4
+
+
+def boites_groupes(d: dict) -> int:
+    """Deux à quatre boîtes à moustaches sur le même axe, avec un losange blanc à la moyenne si `moyennes`.
+    Étapes : une par groupe ; [moyennes] ; médianes et écarts interquartiles comparés dans une colonne à droite."""
+    _exiger(d, "series", "axe")
+    _axe(d["axe"], "des valeurs")
+    if not 2 <= len(d["series"]) <= 4:
+        raise PageInvalide("vecto boites_groupes : deux à quatre séries")
+    for s in d["series"]:
+        _exiger(s, "nom", "valeurs")
+        if not 4 <= len(s["valeurs"]) <= 20 or not all(d["axe"]["min"] <= x <= d["axe"]["max"] for x in s["valeurs"]):
+            raise PageInvalide("vecto boites_groupes : 4 à 20 valeurs par série, toutes sur l'axe")
+    return len(d["series"]) + 1 + bool(d.get("moyennes"))
+
+
+ANIMATIONS.update({f.__name__: f for f in (masquage, correction_valeur, boites_groupes)})

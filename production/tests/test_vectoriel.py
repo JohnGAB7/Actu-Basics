@@ -36,6 +36,10 @@ EXEMPLES = {
     "quantile_cumule": ({"bornes": [0, 10, 20, 30], "effectifs": [4, 9, 5], "ordre": 0.25, "nom": "Q_1"}, 4),
     "dispersion": ({"valeurs": [6, 7, 8, 9, 10], "glisse": 20, "axe": {"min": 0, "max": 20, "pas": 5}}, 4),
     "boite_moustaches": ({"series": [{"nom": "A", "valeurs": [6, 7, 8, 9, 10]}], "axe": {"min": 0, "max": 20, "pas": 5}}, 4),
+    "masquage": ({"valeurs": [6, 7, 8, 9, 10], "depart": 11, "arrivee": 40, "axe": {"min": 0, "max": 50, "pas": 10}}, 4),
+    "correction_valeur": ({"valeurs": [6, 7, 8, 9], "fausse": 40, "juste": 8, "axe": {"min": 0, "max": 50, "pas": 10}}, 4),
+    "boites_groupes": ({"series": [{"nom": "A", "valeurs": [6, 7, 8, 9, 18]}, {"nom": "B", "valeurs": [4, 7, 9, 12]}],
+                        "moyennes": True, "axe": {"min": 0, "max": 20, "pas": 5}}, 4),
 }
 
 
@@ -60,6 +64,10 @@ def test_chaque_animation_a_un_exemple_et_un_nombre_d_etapes(nom):
     ("quantile_cumule", {"bornes": [0, 10, 20], "effectifs": [4, 0], "ordre": 0.5, "nom": "Me"}),
     ("dispersion", {"valeurs": [6, 7, 8, 9], "glisse": 8, "axe": {"min": 0, "max": 20, "pas": 5}}),
     ("boite_moustaches", {"series": [{"nom": "A", "valeurs": [6, 7, 8, 30]}], "axe": {"min": 0, "max": 20, "pas": 5}}),
+    ("masquage", {"valeurs": [6, 7, 8, 9, 10], "depart": 8, "arrivee": 40, "axe": {"min": 0, "max": 50, "pas": 10}}),
+    ("masquage", {"valeurs": [6, 7, 8], "depart": 9, "arrivee": 40, "axe": {"min": 0, "max": 50, "pas": 10}}),
+    ("correction_valeur", {"valeurs": [6, 7, 8, 9], "fausse": 40, "juste": 8, "axe": {"min": 5, "max": 45, "pas": 10}}),
+    ("boites_groupes", {"series": [{"nom": "A", "valeurs": [6, 7, 8, 9]}], "axe": {"min": 0, "max": 20, "pas": 5}}),
 ])
 def test_donnees_incoherentes_refusees(animation, donnees):
     with pytest.raises(PageInvalide):
@@ -83,6 +91,16 @@ def test_quantiles_regle_du_cours_et_definition():
         for p in (0.1, 0.25, 0.5, 0.75, 0.9):
             x = quantile(v, p)
             assert sum(y <= x for y in v) >= p * len(v) - 1e-9 and sum(y >= x for y in v) >= (1 - p) * len(v) - 1e-9
+
+
+def test_plafond_du_score_z():
+    """Vidéo 10 : |z| ≤ racine de n − 1 (division par n), atteint quand toutes les autres valeurs sont égales."""
+    from math import sqrt
+    from statistics import fmean, pstdev
+    z = lambda v: max(abs(x - fmean(v)) for x in v) / pstdev(v)            # noqa: E731
+    mangues = [310, 320, 330, 340, 350, 350, 360, 370, 380]
+    assert all(z(mangues + [x]) < 3 for x in (500, 3500, 10 ** 6))
+    assert z([5] * 10 + [9]) == pytest.approx(sqrt(10)) and sqrt(10) > 3
 
 
 def test_animation_inconnue_refusee():

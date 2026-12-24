@@ -189,6 +189,9 @@ mieux qu'une image fixe (DEC-062), jamais pour décorer.
 | `quantile_cumule` | polygone des fréquences cumulées, lecture d'un quantile, interpolation dans la classe | 4 | `bornes`, `effectifs`, `ordre`, `nom`, `unite`, `decimales` |
 | `dispersion` | étendue et écart interquartile d'une série ; avec `glisse`, la plus grande valeur s'éloigne : l'étendue s'étire, l'écart interquartile ne bouge pas | 3 (4 avec `glisse`) | `valeurs`, `glisse`, `axe` {min, max, pas}, `unite` |
 | `boite_moustaches` | une série : points, boîte, limites à 1,5 écart interquartile, moustaches et valeurs atypiques ; deux séries : boîtes comparées sur le même axe | 4 (3 avec deux séries) | `series` [{`nom`, `valeurs`}], `axe`, `unite` |
+| `masquage` | une valeur s'éloigne : la moyenne et le seuil « moyenne + 3 écarts-types » reculent devant elle, les limites à 1,5 écart interquartile restent fixes ; plafond du score z, racine de n − 1 | 4 | `valeurs`, `depart`, `arrivee`, `axe`, `unite` |
+| `correction_valeur` | une valeur fausse revient à sa place : la barre de la moyenne suit, celle de la médiane résiste | 4 | `valeurs` (les autres), `fausse`, `juste`, `axe` (dès 0), `unite` |
+| `boites_groupes` | deux à quatre boîtes à moustaches sur le même axe, moyennes en losanges, médianes et écarts interquartiles en colonne | nombre de séries + 1 (+ 1 avec `moyennes`) | `series` [{`nom`, `valeurs`}], `moyennes`, `axe`, `unite` |
 
 Manim tourne dans son propre environnement (`LMEC_MANIM_PYTHON`, action `.github/actions/manim` sur GitHub
 Actions) ; sans LaTeX, les formules passent par le mathtext de matplotlib. Les images sont gardées dans

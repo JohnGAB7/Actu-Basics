@@ -11,7 +11,7 @@ import math
 from decimal import Decimal
 from fractions import Fraction
 
-from rendu_manim import ALERTE, BLANC, BLEU, ENCRE, GRIS, OR
+from rendu_manim import ALERTE, BLANC, BLEU, CASE, ENCRE, GRIS, OR
 
 TRAIT = 6
 
@@ -996,3 +996,214 @@ def _deux_boites(o, d):
 ANIMATIONS = {f.__name__: f for f in (axe_tronque, double_echelle, surface, puissances_10, somme, ecarts_moyenne,
                                       fraction_grille, histogramme, quantiles_rangs, quantile_cumule,
                                       dispersion, boite_moustaches)}
+
+
+# ---------------------------------------------------------------- valeurs atypiques et comparaison de groupes (vidéo 10)
+def moyenne(v):
+    return sum(v) / len(v)
+
+
+def ecart_type(v):
+    """Écart-type d'une série complète (division par n), notation de la vidéo 9."""
+    m = moyenne(v)
+    return math.sqrt(sum((x - m) ** 2 for x in v) / len(v))
+
+
+def _essaim(o, A, vals, y, r):
+    """Points posés sur l'axe et empilés dès qu'ils se toucheraient (valeurs proches bien visibles)."""
+    poses, dots = [], []
+    for v in sorted(vals):
+        x, k = A.X(v), 0
+        while any(j == k and abs(x - u) < 2.1 * r for u, j in poses):
+            k += 1
+        poses.append((x, k))
+        dots.append(o.mn.Dot(o.px(x, y - k * 2.1 * r), radius=o.lg_px(r), color=BLEU, stroke_color=ENCRE, stroke_width=2))
+    return dots
+
+
+def masquage(o, d):
+    mn, lg = o.mn, o.lg
+    x0, y0, x1, y1 = o.zone
+    vals, n = sorted(d["valeurs"]), len(d["valeurs"]) + 1
+    A = Axe(o, d["axe"], x0 + 90, x1 - 90, y1 - 130, d.get("unite", ""))
+    X, yp = A.X, A.y - 24
+    dots = _essaim(o, A, vals, yp, 9)
+    m = mn.ValueTracker(float(d["depart"]))
+    v = m.get_value
+    serie = lambda: vals + [v()]                                          # noqa: E731
+    mobile = mn.Dot(o.px(X(v()), yp), radius=o.lg_px(17), color=ALERTE, stroke_color=ENCRE, stroke_width=3).set_z_index(4)
+    mobile.add_updater(lambda p: p.move_to(o.px(X(v()), yp)))
+    q1, q3 = quantile(serie(), 0.25), quantile(serie(), 0.75)
+    bas, haut = q1 - 1.5 * (q3 - q1), q3 + 1.5 * (q3 - q1)
+    h_l, h_z = A.y - 185, A.y - 330                                       # hauteurs des deux règles
+    # règle des limites : une bande fixe, étiquetée à droite
+    bande = mn.Rectangle(width=o.lg_px(X(haut) - X(bas)), height=o.lg_px(A.y - h_l + 24), stroke_width=0, fill_color=CLAIR[OR],
+                         fill_opacity=1).move_to(o.px((X(bas) + X(haut)) / 2, (A.y + h_l - 24) / 2)).set_z_index(-2)
+    trait_l = _crochet(o, X(bas), X(haut), h_l, ENCRE)
+    nom_l = o.texte(mots(lg, f"limites fixes : {court(bas, lg)} et {court(haut, lg)}", f"fixed fences: {court(bas, lg)} and {court(haut, lg)}"), 36)
+    nom_l.move_to(o.px(X(haut) + 36, h_l), aligned_edge=mn.LEFT)
+    # fond opaque : les repères bleus passent derrière l'étiquette
+    nom_l = mn.VGroup(mn.Rectangle(width=nom_l.width + o.lg_px(20), height=nom_l.height + o.lg_px(16), stroke_width=0,
+                                   fill_color=CASE, fill_opacity=1).move_to(nom_l), nom_l).set_z_index(3)
+
+    def regle_z():
+        s = serie()
+        a, b = moyenne(s), moyenne(s) + 3 * ecart_type(s)
+        g = _crochet(o, X(a), X(b), h_z, BLEU)
+        g.add(mn.DashedLine(o.px(X(b), h_z), o.px(X(b), A.y), color=BLEU, stroke_width=6))
+        g.add(mn.Line(o.px(X(a), h_z), o.px(X(a), A.y), color=BLEU, stroke_width=5))
+        return g
+
+    def noms_z():
+        s = serie()
+        a, b = moyenne(s), moyenne(s) + 3 * ecart_type(s)
+        t1 = o.texte(mots(lg, "moyenne", "mean"), 32, BLEU).move_to(o.px(X(a), h_z - 42))
+        t2 = o.texte(mots(lg, "moyenne + 3 écarts-types", "mean + 3 standard deviations"), 32, BLEU).move_to(o.px(X(b), h_z - 42))
+        o.dans_zone(t2)
+        if t2.get_left()[0] < t1.get_right()[0] + o.lg_px(24):            # trop proches : la moyenne s'écrit plus haut
+            t1.shift(mn.UP * o.lg_px(44))
+        return mn.VGroup(t1, t2)
+
+    def compteur():
+        s = serie()
+        z = (v() - moyenne(s)) / ecart_type(s)
+        # tronqué, jamais arrondi à 3 : le plafond n'est pas atteint
+        zt = f"{math.floor(z * 1000) / 1000:.3f}".replace(".", "," if lg == "fr" else ".")
+        g = mn.VGroup(o.texte(f"x = {fmt(round(v(), 0), lg)}", 44, ALERTE), o.texte(f"score z = {zt}" if lg == "fr" else f"z-score = {zt}", 44, BLEU))
+        g.arrange(mn.RIGHT, buff=o.lg_px(70))
+        return g.move_to(o.px((x0 + x1) / 2, y0 + 60))
+
+    etat = {}
+
+    def e_points():
+        return o.Suite([[mn.Create(A.mob)], [mn.LaggedStart(*[mn.FadeIn(p, shift=mn.DOWN * 0.5) for p in dots], lag_ratio=0.12)],
+                        [mn.GrowFromCenter(mobile)], [mn.FadeIn(bande), mn.Create(trait_l), mn.FadeIn(nom_l)], 0.4])
+
+    def e_regle():
+        etat["f"] = [regle_z(), noms_z(), compteur()]
+
+        def vivre():
+            o.scene.remove(*etat["f"])
+            etat["v"] = [mn.always_redraw(f) for f in (regle_z, noms_z, compteur)]
+            o.scene.add(*etat["v"])
+            return []
+        return o.Suite([[mn.Create(etat["f"][0])], [mn.FadeIn(etat["f"][1])], [mn.FadeIn(etat["f"][2])], vivre])
+
+    def e_glisse():
+        return o.Suite([[m.animate(rate_func=mn.smooth).set_value(float(d["arrivee"]))], 0.15])
+
+    def e_plafond():
+        k = math.isqrt(n - 1)
+        val = f"={k}" if k * k == n - 1 else rf"\approx {tex(court(math.sqrt(n - 1), lg))}"
+        c = o.carte(o.formule(rf"z\leq\sqrt{{n-1}}=\sqrt{{{n - 1}}}{val}", taille=84), fond=OR)
+        c.move_to(o.px((x0 + x1) / 2, (y0 + 60 + h_z) / 2 + 10))
+        return o.Suite([[mn.FadeIn(c, scale=1.3)], 1.0])
+
+    return [e_points, e_regle, e_glisse, e_plafond]
+
+
+def correction_valeur(o, d):
+    mn, lg = o.mn, o.lg
+    x0, y0, x1, y1 = o.zone
+    autres = sorted(d["valeurs"])
+    A = Axe(o, d["axe"], x0 + 90, x1 - 90, y1 - 130, d.get("unite", ""))
+    X, yp = A.X, A.y - 24
+    dots = _essaim(o, A, autres, yp, 9)
+    m = mn.ValueTracker(float(d["fausse"]))
+    v = m.get_value
+    voisins = [dots[i] for i, w in enumerate(autres) if abs(X(w) - X(d["juste"])) < 27]    # elle se pose sur la pile
+    haut_pile = max([(yp - (o.d["hauteur"] / 2 - p.get_center()[1] / o.u)) + 27 for p in voisins], default=0.0)
+    part = lambda: (v() - d["fausse"]) / (d["juste"] - d["fausse"])       # noqa: E731
+    mobile = mn.Dot(o.px(X(v()), yp), radius=o.lg_px(17), color=ALERTE, stroke_color=ENCRE, stroke_width=3).set_z_index(4)
+    mobile.add_updater(lambda p: p.move_to(o.px(X(v()), yp - max(0.0, part() - 0.9) * 10 * haut_pile)))
+    etiq = o.texte(fmt(d["fausse"], lg), 38, ALERTE).move_to(o.px(X(d["fausse"]), yp - 50))
+    ym, yd, h = y0 + (A.y - y0) * 0.22, y0 + (A.y - y0) * 0.52, 78
+
+    def barre(f, nom, y, couleur):
+        def dessin():
+            r = f(autres + [v()])
+            b = mn.Rectangle(width=o.lg_px(X(r) - X(0)), height=o.lg_px(h), color=ENCRE, stroke_width=TRAIT, fill_color=couleur,
+                             fill_opacity=1).move_to(o.px((X(0) + X(r)) / 2, y))
+            t = o.texte(f"{nom} : {fmt(round(r, 0), lg)}" if lg == "fr" else f"{nom}: {fmt(round(r, 0), lg)}", 42)
+            return mn.VGroup(b, t.move_to(o.px(X(r) + 30, y), aligned_edge=mn.LEFT))
+        return dessin
+
+    b_moy = barre(moyenne, mots(lg, "moyenne", "mean"), ym, BLEU)
+    b_med = barre(lambda s: quantile(s, 0.5), mots(lg, "médiane", "median"), yd, OR)
+    etat = {}
+
+    def e_points():
+        return o.Suite([[mn.Create(A.mob)], [mn.LaggedStart(*[mn.FadeIn(p, shift=mn.DOWN * 0.5) for p in dots], lag_ratio=0.12)],
+                        [mn.GrowFromCenter(mobile), mn.FadeIn(etiq)], 0.4])
+
+    def e_barres():
+        etat["f"] = [b_moy(), b_med()]
+
+        def vivre():
+            o.scene.remove(*etat["f"])
+            o.scene.add(*[mn.always_redraw(f) for f in (b_moy, b_med)])
+            return []
+        return o.Suite([[mn.GrowFromEdge(etat["f"][0], mn.LEFT)], [mn.GrowFromEdge(etat["f"][1], mn.LEFT)], vivre])
+
+    def e_corrige():
+        return o.Suite([[mn.FadeOut(etiq)], [m.animate(rate_func=mn.smooth).set_value(float(d["juste"]))],
+                        [mn.ScaleInPlace(mobile, 1.0)]])
+
+    def e_bilan():
+        av, ap = autres + [d["fausse"]], autres + [d["juste"]]
+        lignes = []
+        for f, y in ((moyenne, ym), (lambda s: quantile(s, 0.5), yd)):
+            a, b = f(av), f(ap)
+            s = rf"{tex(fmt(a, lg))}\ \rightarrow\ {tex(fmt(b, lg))}"
+            c = o.carte(o.formule(s, taille=78), fond=OR if abs(a - b) > 1e-9 else BLANC)
+            lignes.append(c.move_to(o.px(x1 - 330, y)))
+        return o.Suite([[mn.FadeIn(lignes[0], scale=1.3)], [mn.FadeIn(lignes[1], scale=1.3)], 0.6])
+
+    return [e_points, e_barres, e_corrige, e_bilan]
+
+
+def boites_groupes(o, d):
+    mn, lg = o.mn, o.lg
+    x0, y0, x1, y1 = o.zone
+    S, k = d["series"], len(d["series"])
+    droite = x1 - 400                                                     # colonne des nombres comparés
+    A = Axe(o, d["axe"], x0 + 90, droite, y1 - 130, d.get("unite", ""))
+    pas = (A.y - 20 - y0) / k
+    h = min(96, pas * 0.42)
+    ys = [y0 + pas * (i + 0.5) + 22 for i in range(k)]
+    B = [_boite(o, A, s["valeurs"], y, h) for s, y in zip(S, ys)]
+    noms = [o.texte(s["nom"], 36, BLEU).move_to(o.px(x0 + 40, y - h / 2 - 30), aligned_edge=mn.LEFT) for s, y in zip(S, ys)]
+
+    def e_boite(i):
+        b = B[i]
+        temps = [[mn.FadeIn(noms[i])], [mn.GrowFromCenter(b["rect"])], [mn.Create(b["med"])], [mn.Create(t) for t in b["mous"]]]
+        if b["atyp"]:
+            temps.append([mn.GrowFromCenter(a) for a in b["atyp"]])
+        return o.Suite(([[mn.Create(A.mob)]] if i == 0 else []) + temps + [0.4])
+
+    def losange(x, y, r=17):
+        return mn.Polygon(*[o.px(x + a * r, y + b * r) for a, b in ((0, -1), (1, 0), (0, 1), (-1, 0))], color=ENCRE, stroke_width=5,
+                          fill_color=BLANC, fill_opacity=1).set_z_index(6)
+
+    def e_moyennes():
+        ms = [moyenne(s["valeurs"]) for s in S]
+        pieces = [[mn.GrowFromCenter(losange(A.X(m), y))] for m, y in zip(ms, ys)]
+        leg = mn.VGroup(losange(0, 0), o.texte(mots(lg, "moyenne", "mean"), 34)).arrange(mn.RIGHT, buff=o.lg_px(14))
+        leg.move_to(o.px((droite + x1) / 2 + 10, A.y + 42))
+        return o.Suite([[mn.FadeIn(leg)]] + pieces + [0.5])
+
+    def e_compare():
+        temps = []
+        for b, y in zip(B, ys):
+            t1 = o.formule(rf"Me={tex(court(b['q2'], lg))}", taille=62, couleur=ALERTE)
+            t2 = o.formule(rf"{mots(lg, 'EI', 'IQR')}={tex(court(b['q3'] - b['q1'], lg))}", taille=62, couleur=BLEU)
+            g = mn.VGroup(t1, t2).arrange(mn.RIGHT, buff=o.lg_px(34))
+            if g.width > o.lg_px(x1 - droite - 90):
+                g.scale_to_fit_width(o.lg_px(x1 - droite - 90))
+            temps.append([mn.FadeIn(g.move_to(o.px((droite + x1) / 2 + 20, y)), shift=mn.RIGHT * 0.2)])
+        return o.Suite(temps + [0.6])
+
+    return [lambda i=i: e_boite(i) for i in range(k)] + ([e_moyennes] if d.get("moyennes") else []) + [e_compare]
+
+
+ANIMATIONS.update({f.__name__: f for f in (masquage, correction_valeur, boites_groupes)})
