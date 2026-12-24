@@ -1,0 +1,755 @@
+# Parcours statistique, vidéo 9 (DEC-053, DEC-054) : « Variance, écart-type et score z ».
+# Réservée sur l'issue #88 le 24/12/2026 (fil « Produire la vidéo Variance et écart-type »).
+# Compétences : S2.08 (variance et écart-type), S2.10 (le score z : comparer l'incomparable).
+# Prérequis : vidéos 4 (notation Σ), 7 (moyenne, somme des écarts nulle) et 8 (dispersion).
+# Notations (annoncées sur #88) : série complète, σ² divisée par n, écart-type σ ; échantillon, s² divisée par n − 1,
+# écart-type s ; moyenne x̄ ; score z = (x − x̄) / σ. Le seuil des valeurs atypiques est laissé à la vidéo 10.
+# Exemples neufs (DEC-054) : journée sportive de Lina (fil rouge), pots de karité de Marvette.
+# Images : banque existante seulement (décors terrain-foot, marche, salle-de-classe, bibliotheque).
+# Actu-Basics Assurance / Insurance : entreprise fictive, annoncée comme telle.
+id: 2026-12-manga-stat-09-variance-ecart-type-score-z
+type_fiche: manga
+langues: [fr, en]
+competence:
+  fr: "Calculer la variance et l'écart-type d'une série, d'un tableau ou d'un échantillon, prévoir l'effet d'un changement d'unité, calculer et interpréter un score z"
+  en: "Compute the variance and standard deviation of a data set, a table or a sample, predict the effect of a change of units, compute and interpret a z-score"
+validation:
+  statut: brouillon
+
+editions:
+  fr:
+    titre: "Variance, écart-type et score z : cours et exercices corrigés | Parcours statistique 9"
+    miniature: "COMPARER L'INCOMPARABLE"
+    description: >-
+      Neuvième épisode du Parcours statistique, du niveau bac jusqu'aux examens d'actuariat. Lina saute 420 centimètres et
+      court le 60 mètres en 9 secondes : dans quelle épreuve est-elle la plus remarquable ? Pour répondre, tu apprends à
+      calculer la variance et l'écart-type, en comprenant pourquoi on élève les écarts au carré ; à aller plus vite avec la
+      formule de calcul ; à savoir quand diviser par n et quand diviser par n − 1 ; enfin à calculer un score z pour
+      comparer des valeurs qui n'ont pas la même unité. Définitions formelles, démonstrations, exemples résolus pas à pas,
+      graphiques animés, erreurs fréquentes et exercices corrigés jusqu'au type examen. Actu-Basics Assurance est une
+      entreprise fictive.
+    hashtags: ["#statistiques", "#ecarttype", "#variance", "#bac", "#manga"]
+  en:
+    titre: "Variance, standard deviation and z-scores: lesson and solved exercises | Statistics path 9"
+    miniature: "COMPARE THE INCOMPARABLE"
+    description: >-
+      Ninth episode of the Statistics path, from high school to actuarial exams. Lina jumps 420 centimetres and runs the 60
+      metres in 9 seconds: in which event is she the most remarkable? To answer, you learn to compute the variance and the
+      standard deviation, and why deviations are squared; to go faster with the shortcut formula; to know when to divide by n
+      and when to divide by n − 1; and finally to compute a z-score, to compare values that do not share the same unit.
+      Formal definitions, proofs, worked examples step by step, animated charts, common mistakes and solved exercises up to
+      exam level. Actu-Basics Insurance is a fictional company.
+    hashtags: ["#statistics", "#standarddeviation", "#zscore", "#highschool", "#manga"]
+
+pages:
+  # ------------------------------------------------------------------ ouverture
+  - type: scene
+    decor: terrain-foot
+    decor_trace: true
+    bruitages: [{nom: jingle, a: [-1, 0.0], volume: 2.5}]
+    pause_debut: 3.0
+    opacite_decor: 0.65
+    profondeur: 30
+    objets: [{nom: chronometre, x: 1000, y: 580, hauteur: 260, anim: trace, a: [1, 0.5]}]
+    persos: [{nom: lina-determinee, x: 330, hauteur: 540}, {nom: cubo-face, x: 1600, hauteur: 420, a: [1, 0.0]}]
+    bulles:
+      - {texte: {fr: "420 cm ou 9 s : mon meilleur résultat ?", en: "420 cm or 9 s: my best result?"}, x: 700, y: 200, largeur: 460, a: [2, 0.1], queue: [0.2, 1.2]}
+    cartouche: {texte: {fr: "Des centimètres et des secondes : comment comparer ?", en: "Centimetres and seconds: how can we compare?"}, a: [2, 0.6]}
+    voix:
+      fr: ["Bonjour et bienvenue sur Actu-Basics ! Aujourd'hui, c'est la journée sportive au lycée de Lina.",
+           "Au saut en longueur, elle atteint quatre cent vingt centimètres. À la course de soixante mètres, elle met neuf secondes.",
+           "Les deux résultats sont meilleurs que la moyenne de la classe. Mais dans quelle épreuve est-elle la plus remarquable ? On ne peut pas comparer des centimètres et des secondes. Ou plutôt, on ne peut pas encore.",
+           "Dans cet épisode, on fabrique l'outil qui le permet. À la fin, tu sauras aussi résoudre une question d'examen complète. Calculer la moyenne et l'écart-type de huit sinistres, puis dire si le plus gros montant est vraiment inhabituel."]
+      en: ["Hello and welcome to Actu-Basics! Today is sports day at Lina's high school.",
+           "In the long jump, she reaches four hundred and twenty centimetres. In the sixty-metre race, she takes nine seconds.",
+           "Both results are better than the class average. But in which event is she the most remarkable? We cannot compare centimetres and seconds. Or rather, we cannot do it yet.",
+           "In this episode, we build the tool that makes it possible. By the end, you will also solve a full exam question. Compute the mean and the standard deviation of eight claims, then say whether the largest amount is really unusual."]
+
+  - type: scene
+    decor: salle-de-classe
+    opacite_decor: 0.35
+    persos: [{nom: cubo-face, x: 960, hauteur: 520, parle: true}]
+    bulles: [{texte: {fr: "Prérequis : les vidéos 1 à 8 !", en: "Prerequisite: videos 1 to 8!"}, x: 960, y: 230, largeur: 560, a: [0, 0.2]}]
+    voix:
+      fr: ["Ceci est le neuvième épisode du parcours statistique. Tu as besoin des vidéos précédentes, surtout de la moyenne et de la notation somme."]
+      en: ["This is the ninth episode of the statistics path. You need the previous videos, especially the mean and the summation notation."]
+
+  - type: scene
+    titre: {fr: "AU PROGRAMME", en: "WHAT YOU WILL LEARN"}
+    x_liste: 880
+    liste:
+      - {texte: {fr: "Variance et écart-type", en: "Variance and standard deviation"}, a: [1, 0.0]}
+      - {texte: {fr: "Calculer vite, et diviser par n ou n − 1", en: "Shortcut, and dividing by n or n − 1"}, a: [2, 0.0]}
+      - {texte: {fr: "Le score z", en: "The z-score"}, a: [3, 0.0]}
+    persos: [{nom: cubo-tableau, x: 370, hauteur: 340}]
+    voix:
+      fr: ["Voici les trois chapitres de cet épisode.",
+           "Un, mesurer la dispersion autour de la moyenne, avec la variance et l'écart-type.",
+           "Deux, calculer plus vite, changer d'unité, et choisir entre diviser par n et diviser par n moins un.",
+           "Trois, calculer un score z, pour comparer l'incomparable."]
+      en: ["Here are the three chapters of this episode.",
+           "One, measure the spread around the mean, with the variance and the standard deviation.",
+           "Two, compute faster, change units, and choose between dividing by n and dividing by n minus one.",
+           "Three, compute a z-score, to compare the incomparable."]
+
+  # ------------------------------------------------------------------ chapitre 1 · variance et écart-type (S2.08)
+  - type: scene
+    titre: {fr: "CHAPITRE 1", en: "CHAPTER 1"}
+    sous_titre: {fr: "variance et écart-type", en: "variance and standard deviation"}
+    decor: marche
+    decor_trace: true
+    ambiance: marche
+    profondeur: 24
+    objets: [{nom: pot-karite, x: 1000, y: 600, hauteur: 260, anim: trace, a: [0, 0.4]}]
+    persos: [{nom: marvette-reflechie, x: 330, hauteur: 540}]
+    bulles: [{texte: {fr: "200 g en moyenne… mais chaque pot ?", en: "200 g on average… but each jar?"}, x: 1320, y: 340, largeur: 460, a: [1, 0.2]}]
+    voix:
+      fr: ["Chapitre un. Marvette vend du beurre de karité, en pots de deux cents grammes. Deux machines remplissent ses pots, la machine A et la machine B.",
+           "Les deux machines versent deux cents grammes en moyenne. Pourtant, les clients de la machine B se plaignent. Il faut donc mesurer de combien les pots s'écartent de la moyenne."]
+      en: ["Chapter one. Marvette sells shea butter, in jars of two hundred grams. Two machines fill her jars, machine A and machine B.",
+           "Both machines pour two hundred grams on average. Yet the customers of machine B complain. So we need to measure how far the jars are from the mean."]
+
+  - type: definition
+    style: tableau
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "la variance", en: "the variance"}
+    hypotheses:
+      fr: "Soit n valeurs, et leur moyenne.\nÉcart d'une valeur : la valeur moins la moyenne.\nLa variance est la moyenne des carrés des écarts."
+      en: "Let there be n values, and their mean.\nDeviation of a value: the value minus the mean.\nThe variance is the mean of the squared deviations."
+    formule: '\sigma^2=\dfrac{1}{n}\sum_{i=1}^{n}(x_i-\bar{x})^2'
+    lecture: {fr: "On lit « sigma au carré »", en: "Read \"sigma squared\""}
+    voix:
+      fr: ["Définition. On a n valeurs, et leur moyenne x barre. L'écart d'une valeur, c'est cette valeur moins la moyenne. La variance est la moyenne des carrés des écarts.",
+           "On la note sigma au carré. Elle vaut un sur n, fois la somme des carrés de x i moins x barre. Elle est toujours positive, et elle vaut zéro seulement si toutes les valeurs sont égales."]
+      en: ["Definition. We have n values, and their mean x bar. The deviation of a value is that value minus the mean. The variance is the mean of the squared deviations.",
+           "It is written sigma squared. It equals one over n, times the sum of the squares of x i minus x bar. It is never negative, and it is zero only if all the values are equal."]
+
+  - type: definition
+    style: tableau
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "l'écart-type", en: "the standard deviation"}
+    hypotheses:
+      fr: "La variance s'exprime dans l'unité au carré.\nL'écart-type est la racine carrée de la variance : il revient à l'unité des données."
+      en: "The variance is expressed in squared units.\nThe standard deviation is the square root of the variance: it goes back to the unit of the data."
+    formule: '\sigma=\sqrt{\sigma^2}=\sqrt{\dfrac{1}{n}\sum_{i=1}^{n}(x_i-\bar{x})^2}'
+    lecture: {fr: "Une distance typique entre une valeur et la moyenne", en: "A typical distance between a value and the mean"}
+    voix:
+      fr: ["Si les données sont en grammes, la variance est en grammes au carré, ce qui ne parle à personne. On prend donc sa racine carrée. C'est l'écart-type.",
+           "On le note sigma. Il s'exprime dans la même unité que les données. En termes simples, l'écart-type est une distance typique entre une valeur et la moyenne."]
+      en: ["If the data are in grams, the variance is in squared grams, which means little to anyone. So we take its square root. This is the standard deviation.",
+           "It is written sigma. It has the same unit as the data. In simple terms, the standard deviation is a typical distance between a value and the mean."]
+
+  - type: calcul
+    titre: {fr: "POURQUOI LE CARRÉ ?", en: "WHY SQUARE?"}
+    sous_titre: {fr: "les écarts s'annulent", en: "deviations cancel out"}
+    lignes:
+      - {largeur: 820, tex: '\bar{x}=\dfrac{203+199+200+197+201}{5}=\dfrac{1000}{5}=200', a: [0, 0.3]}
+      - {largeur: 820, tex: '(+3)+(-1)+0+(-3)+(+1)=0', a: [1, 0.2]}
+      - {largeur: 820, tex: '3^2+(-1)^2+0^2+(-3)^2+1^2=20', a: [2, 0.4]}
+    resultat: {tex: {fr: '\text{un carré est positif}', en: '\text{a square is never negative}'}, a: [2, 0.8]}
+    voix:
+      fr: ["Pourquoi élever au carré ? Prenons cinq pots de la machine A. Deux cent trois, cent quatre-vingt-dix-neuf, deux cents, cent quatre-vingt-dix-sept et deux cent un grammes. Le total est mille, donc la moyenne est deux cents grammes.",
+           "Additionnons les écarts. Plus trois, moins un, zéro, moins trois, plus un. Le total est zéro. C'est toujours le cas, on l'a démontré dans la vidéo sur la moyenne.",
+           "Les écarts positifs et négatifs s'annulent. Au carré, ils deviennent tous positifs ou nuls, et ils s'additionnent enfin. Neuf, plus un, plus zéro, plus neuf, plus un, égale vingt."]
+      en: ["Why do we square? Let us take five jars from machine A. Two hundred and three, one hundred and ninety-nine, two hundred, one hundred and ninety-seven and two hundred and one grams. The total is one thousand, so the mean is two hundred grams.",
+           "Let us add the deviations. Plus three, minus one, zero, minus three, plus one. The total is zero. It is always the case, we proved it in the video on the mean.",
+           "Positive and negative deviations cancel out. Once squared, they are all positive or zero, and they finally add up. Nine, plus one, plus zero, plus nine, plus one, equals twenty."]
+
+  - type: vecto
+    titre: {fr: "EXEMPLE 1.1", en: "EXAMPLE 1.1"}
+    sous_titre: {fr: "la machine A, avec de vrais carrés", en: "machine A, with real squares"}
+    animation: carres_ecarts
+    pleine: true
+    donnees: {valeurs: [203, 199, 200, 197, 201], unite: g}
+    etapes: [[0, 0.1], [1, 0.0], [2, 0.0], [3, 0.0], [4, 0.0]]
+    voix:
+      fr: ["Voyons ce calcul en image. La ligne horizontale est la moyenne, deux cents grammes. Chaque point est un pot, au-dessus ou au-dessous de la ligne.",
+           "Le trait orange est l'écart de chaque pot. Plus trois, moins un, zéro, moins trois et plus un.",
+           "Élever au carré, c'est construire un vrai carré sur chaque écart. Un écart de trois donne une aire de neuf. Les grands écarts comptent donc beaucoup plus que les petits.",
+           "La variance est l'aire du carré moyen. Vingt divisé par cinq, cela fait quatre grammes au carré.",
+           "Et l'écart-type est le côté de ce carré moyen. La racine de quatre vaut deux. Les pots de la machine A s'écartent typiquement de deux grammes."]
+      en: ["Let us see this computation as a picture. The horizontal line is the mean, two hundred grams. Each point is a jar, above or below the line.",
+           "The orange stroke is the deviation of each jar. Plus three, minus one, zero, minus three and plus one.",
+           "Squaring means building a real square on each deviation. A deviation of three gives an area of nine. So large deviations count much more than small ones.",
+           "The variance is the area of the mean square. Twenty divided by five makes four squared grams.",
+           "And the standard deviation is the side of this mean square. The square root of four is two. The jars of machine A are typically two grams away from the mean."]
+
+  - type: tableau
+    titre: {fr: "EXEMPLE 1.2", en: "EXAMPLE 1.2"}
+    sous_titre: {fr: "la machine B, dans un tableau", en: "machine B, in a table"}
+    colonnes: [{fr: "Masse (g)", en: "Mass (g)"}, {fr: "Écart", en: "Deviation"}, {fr: "Carré", en: "Square"}]
+    lignes:
+      - ["191", "−9", "81"]
+      - ["203", "+3", "9"]
+      - ["200", "0", "0"]
+      - ["197", "−3", "9"]
+      - ["209", "+9", "81"]
+    a_lignes: {0: [1, 0.1], 1: [1, 0.4], 2: [1, 0.6], 3: [2, 0.1], 4: [2, 0.5]}
+    somme: {colonne: 1, tex: {fr: '\sigma^2=\dfrac{180}{5}=36\qquad \sigma=\sqrt{36}=6\ \mathrm{g}', en: '\sigma^2=\dfrac{180}{5}=36\qquad \sigma=\sqrt{36}=6\ \mathrm{g}'}, a: [3, 0.4]}
+    taille: 54
+    perso: cubo-montre
+    voix:
+      fr: ["Passons à la machine B. Pour ne rien oublier, on range le calcul dans un tableau. Le total des cinq pots est encore mille grammes, donc la moyenne est encore deux cents.",
+           "Cent quatre-vingt-onze grammes, l'écart est moins neuf, son carré quatre-vingt-un. Deux cent trois, l'écart est trois, son carré neuf. Deux cents, l'écart est nul.",
+           "Cent quatre-vingt-dix-sept, l'écart est moins trois, son carré neuf. Enfin deux cent neuf, l'écart est neuf, son carré quatre-vingt-un.",
+           "La somme des carrés vaut cent quatre-vingts. On divise par cinq, et la variance vaut trente-six. Sa racine donne un écart-type de six grammes."]
+      en: ["Now machine B. To forget nothing, we set out the computation in a table. The total of the five jars is again one thousand grams, so the mean is again two hundred.",
+           "One hundred and ninety-one grams, the deviation is minus nine, its square eighty-one. Two hundred and three, the deviation is three, its square nine. Two hundred, the deviation is zero.",
+           "One hundred and ninety-seven, the deviation is minus three, its square nine. Finally two hundred and nine, the deviation is nine, its square eighty-one.",
+           "The sum of the squares is one hundred and eighty. We divide by five, and the variance is thirty-six. Its square root gives a standard deviation of six grams."]
+
+  - type: vecto
+    titre: {fr: "INTERPRÉTATION", en: "INTERPRETATION"}
+    sous_titre: {fr: "deux machines, une même moyenne", en: "two machines, one mean"}
+    animation: bandes_ecart_type
+    pleine: true
+    donnees:
+      series: [{nom: "Machine A", valeurs: [203, 199, 200, 197, 201]}, {nom: "Machine B", valeurs: [191, 203, 200, 197, 209]}]
+      axe: {min: 190, max: 210, pas: 2}
+      unite: {fr: "masse du pot (grammes)", en: "mass of the jar (grams)"}
+    etapes: [[0, 0.0], [1, 0.0], [2, 0.0]]
+    voix:
+      fr: ["Plaçons les pots des deux machines sur le même axe. Même moyenne, deux cents grammes, mais la dispersion n'a rien à voir.",
+           "Pour la machine A, la bande qui va d'un écart-type sous la moyenne à un écart-type au-dessus va de cent quatre-vingt-dix-huit à deux cent deux grammes.",
+           "Pour la machine B, elle va de cent quatre-vingt-quatorze à deux cent six grammes, trois fois plus large. Marvette doit faire régler la machine B."]
+      en: ["Let us place the jars of both machines on the same axis. The mean is the same, two hundred grams, but the spread is very different.",
+           "For machine A, the band from one standard deviation below the mean to one standard deviation above goes from one hundred and ninety-eight to two hundred and two grams.",
+           "For machine B, it goes from one hundred and ninety-four to two hundred and six grams, three times wider. Marvette should have machine B adjusted."]
+
+  - type: erreur
+    titre: {fr: "ERREUR FRÉQUENTE", en: "COMMON MISTAKE"}
+    bulle: {fr: "36 grammes d'écart !", en: "36 grams away!"}
+    faux: {fr: '\sigma^2=36\ \Rightarrow\ \text{écart typique de }36\ \mathrm{g}', en: '\sigma^2=36\ \Rightarrow\ \text{typically }36\ \mathrm{g}\text{ away}'}
+    explication: {fr: '\text{36 est en grammes au carré, pas en grammes}', en: '\text{36 is in squared grams, not in grams}'}
+    cartouche: {fr: "La variance se calcule, l'écart-type s'interprète.", en: "Compute the variance, interpret the standard deviation."}
+    correction: '\sigma=\sqrt{36}=6\ \mathrm{g}'
+    voix:
+      fr: ["Erreur fréquente, oublier la racine. Lina lit une variance de trente-six, et annonce que les pots s'écartent de trente-six grammes.",
+           "Impossible, car le pot le plus éloigné n'est qu'à neuf grammes de la moyenne. La variance est en grammes au carré. On prend la racine, et on trouve six grammes."]
+      en: ["A common mistake is forgetting the square root. Lina reads a variance of thirty-six, and says that the jars are thirty-six grams away from the mean.",
+           "That is impossible, because the farthest jar is only nine grams from the mean. The variance is in squared grams. We take the square root, and we find six grams."]
+
+  - type: exercice
+    sous_titre: {fr: "exercice 1.1 · application", en: "exercise 1.1 · direct application"}
+    pause: 7
+    enonce:
+      fr: "Pages lues en quatre jours : 8, 14, 16, 22.\nCalcule la moyenne, la variance et l'écart-type."
+      en: "Pages read over four days: 8, 14, 16, 22.\nCompute the mean, variance and standard deviation."
+    lignes:
+      - {largeur: 820, tex: '\bar{x}=\dfrac{8+14+16+22}{4}=\dfrac{60}{4}=15', a: [1, 0.2]}
+      - {largeur: 820, tex: '(-7)^2+(-1)^2+1^2+7^2=100', a: [2, 0.2]}
+      - {largeur: 820, tex: '\sigma^2=\dfrac{100}{4}=25', a: [3, 0.0]}
+    resultat: {tex: {fr: '\sigma=\sqrt{25}=5\ \text{pages}', en: '\sigma=\sqrt{25}=5\ \text{pages}'}}
+    voix:
+      fr: ["À toi ! En quatre jours, Lina a lu huit, quatorze, seize et vingt-deux pages. Calcule la moyenne, la variance et l'écart-type. Mets la vidéo sur pause.",
+           "Le total est soixante. On divise par quatre, et la moyenne vaut quinze pages.",
+           "Les écarts sont moins sept, moins un, un et sept. Leurs carrés sont quarante-neuf, un, un et quarante-neuf. La somme vaut cent.",
+           "On divise cent par quatre, la variance vaut vingt-cinq. Sa racine vaut cinq, l'écart-type est donc de cinq pages."]
+      en: ["Your turn! Over four days, Lina read eight, fourteen, sixteen and twenty-two pages. Compute the mean, the variance and the standard deviation. Pause the video.",
+           "The total is sixty. We divide by four, and the mean is fifteen pages.",
+           "The deviations are minus seven, minus one, one and seven. Their squares are forty-nine, one, one and forty-nine. The sum is one hundred.",
+           "We divide one hundred by four, and the variance is twenty-five. Its square root is five, so the standard deviation is five pages."]
+
+  - type: exercice
+    sous_titre: {fr: "exercice 1.2 · type examen", en: "exercise 1.2 · exam style"}
+    pause: 8
+    enonce:
+      fr: "Cinq sinistres, en milliers de F CFA : 7, 10, 11, 13\net un montant illisible. Leur moyenne est 12.\nTrouve ce montant, puis l'écart-type."
+      en: "Five claims, in thousands of CFA F: 7, 10, 11, 13\nand one unreadable amount. Their mean is 12.\nFind this amount, then the standard deviation."
+    lignes:
+      - {largeur: 820, tex: '5\times 12-(7+10+11+13)=60-41=19', a: [1, 0.2]}
+      - {largeur: 820, tex: '(-5)^2+(-2)^2+(-1)^2+1^2+7^2=80', a: [2, 0.2]}
+      - {largeur: 820, tex: '\sigma^2=\dfrac{80}{5}=16', a: [3, 0.0]}
+    resultat: {tex: {fr: '\sigma=\sqrt{16}=4\ \text{milliers de F}', en: '\sigma=\sqrt{16}=4\ \text{thousand F}'}}
+    voix:
+      fr: ["Exercice de type examen. L'entreprise fictive Actu-Basics Assurance a payé cinq sinistres, en milliers de francs CFA. Sept, dix, onze, treize, et un montant illisible. La moyenne des cinq vaut douze. Trouve le montant manquant, puis l'écart-type. Mets la vidéo sur pause.",
+           "Le total est cinq fois douze, soit soixante. Les quatre montants connus font quarante et un. Le montant manquant est donc soixante moins quarante et un, soit dix-neuf.",
+           "Les écarts sont moins cinq, moins deux, moins un, un et sept. Leurs carrés sont vingt-cinq, quatre, un, un et quarante-neuf. La somme vaut quatre-vingts.",
+           "Quatre-vingts divisé par cinq égale seize. La racine de seize est quatre. L'écart-type est de quatre mille francs."]
+      en: ["Exam-style exercise. The fictional company Actu-Basics Insurance paid five claims, in thousands of CFA francs. Seven, ten, eleven, thirteen, and one unreadable amount. The mean of the five is twelve. Find the missing amount, then the standard deviation. Pause the video.",
+           "The total is five times twelve, which is sixty. The four known amounts add up to forty-one. So the missing amount is sixty minus forty-one, which is nineteen.",
+           "The deviations are minus five, minus two, minus one, one and seven. Their squares are twenty-five, four, one, one and forty-nine. The sum is eighty.",
+           "Eighty divided by five equals sixteen. The square root of sixteen is four. The standard deviation is four thousand francs."]
+
+  # ------------------------------------------------------------------ chapitre 2 · calculer vite, changer d'unité, échantillon
+  - type: scene
+    titre: {fr: "CHAPITRE 2", en: "CHAPTER 2"}
+    sous_titre: {fr: "calculer vite et bien choisir n", en: "compute fast and choose n well"}
+    decor: bibliotheque
+    decor_trace: true
+    profondeur: 24
+    objets: [{nom: calculatrice, x: 1000, y: 600, hauteur: 260, anim: trace, a: [0, 0.4]}]
+    persos: [{nom: andrea-reflechie, x: 330, hauteur: 540}]
+    bulles: [{texte: {fr: "Un écart par valeur, c'est long…", en: "One deviation per value is slow…"}, x: 1320, y: 340, largeur: 460, a: [0, 0.6]}]
+    voix:
+      fr: ["Chapitre deux. Calculer chaque écart prend du temps, surtout quand la moyenne n'est pas un nombre rond. Andrea cherche un raccourci.",
+           "On va le démontrer, puis répondre à deux questions qui reviennent à chaque examen. Que devient l'écart-type quand on change d'unité ? Et faut-il diviser par n, ou par n moins un ?"]
+      en: ["Chapter two. Computing every deviation takes time, especially when the mean is not a round number. Andrea is looking for a shortcut.",
+           "We will prove it, then answer two questions that come up in every exam. What happens to the standard deviation when we change units? And should we divide by n, or by n minus one?"]
+
+  - type: definition
+    style: tableau
+    titre: {fr: "PROPRIÉTÉ", en: "PROPERTY"}
+    sous_titre: {fr: "la formule de calcul", en: "the shortcut formula"}
+    hypotheses:
+      fr: "Pour toute série de n valeurs :\nvariance = moyenne des carrés moins carré de la moyenne."
+      en: "For any data set of n values:\nvariance = mean of the squares minus square of the mean."
+    formule: '\sigma^2=\dfrac{1}{n}\sum_{i=1}^{n}x_i^2-\bar{x}^2'
+    lecture: {fr: "Plus aucun écart à calculer", en: "No more deviations to compute"}
+    voix:
+      fr: ["Propriété. Pour toute série de n valeurs, la variance est égale à la moyenne des carrés, moins le carré de la moyenne.",
+           "On élève chaque valeur au carré, on prend la moyenne de ces carrés, et on enlève x barre au carré. Il n'y a plus aucun écart à calculer."]
+      en: ["Property. For any data set of n values, the variance equals the mean of the squares, minus the square of the mean.",
+           "We square each value, take the mean of these squares, and subtract x bar squared. There are no more deviations to compute."]
+
+  - type: calcul
+    titre: {fr: "DÉMONSTRATION", en: "PROOF"}
+    sous_titre: {fr: "on développe le carré", en: "expanding the square"}
+    lignes:
+      - {tex: '\sigma^2=\dfrac{1}{n}\sum(x_i^2-2\,\bar{x}\,x_i+\bar{x}^2)', a: [0, 0.4]}
+      - {tex: '=\dfrac{1}{n}\sum x_i^2-2\,\bar{x}\cdot\dfrac{1}{n}\sum x_i+\dfrac{1}{n}\,n\,\bar{x}^2', a: [1, 0.2]}
+      - {tex: '=\dfrac{1}{n}\sum x_i^2-2\,\bar{x}^2+\bar{x}^2', a: [2, 0.3]}
+    resultat: {tex: '\sigma^2=\dfrac{1}{n}\sum x_i^2-\bar{x}^2', a: [3, 0.2]}
+    voix:
+      fr: ["Démontrons-la. On part de la définition, et on développe le carré de x i moins x barre. On obtient x i au carré, moins deux fois x barre fois x i, plus x barre au carré.",
+           "On coupe la somme en trois. Le nombre x barre ne dépend pas de i, il sort de la somme. Et additionner n fois x barre au carré donne n fois x barre au carré.",
+           "Or un sur n fois la somme des x i, c'est la moyenne x barre. Le terme du milieu devient donc moins deux x barre au carré.",
+           "Moins deux, plus un, cela fait moins un. Il reste la moyenne des carrés, moins le carré de la moyenne."]
+      en: ["Let us prove it. We start from the definition, and expand the square of x i minus x bar. We get x i squared, minus two times x bar times x i, plus x bar squared.",
+           "We split the sum into three. The number x bar does not depend on i, so it comes out of the sum. And adding x bar squared n times gives n times x bar squared.",
+           "But one over n times the sum of the x i is the mean x bar. So the middle term becomes minus two x bar squared.",
+           "Minus two, plus one, makes minus one. What remains is the mean of the squares, minus the square of the mean."]
+
+  - type: tableau
+    titre: {fr: "EXEMPLE 2.1", en: "EXAMPLE 2.1"}
+    sous_titre: {fr: "un tableau d'effectifs", en: "a frequency table"}
+    colonnes: [{fr: "Pannes x", en: "Breakdowns x"}, {fr: "Jours n", en: "Days n"}, {fr: "n fois x", en: "n times x"}, {fr: "n fois x²", en: "n times x²"}]
+    lignes:
+      - ["0", "8", "0", "0"]
+      - ["1", "6", "6", "6"]
+      - ["2", "4", "8", "16"]
+      - ["3", "2", "6", "18"]
+      - [{fr: "Total", en: "Total"}, "20", "20", "40"]
+    a_lignes: {0: [0, 0.5], 1: [1, 0.1], 2: [1, 0.35], 3: [1, 0.65], 4: [2, 0.0]}
+    somme: {colonne: 1, tex: '\bar{x}=\dfrac{20}{20}=1\qquad \sigma^2=\dfrac{40}{20}-1^2=1', a: [2, 0.5]}
+    taille: 52
+    perso: cubo-montre
+    voix:
+      fr: ["Exemple résolu. Pendant vingt jours, Marvette note le nombre de pannes de la machine B. Huit jours sans panne, six jours avec une panne, quatre jours avec deux, et deux jours avec trois.",
+           "Dans un tableau d'effectifs, chaque valeur compte autant de fois que son effectif. Une panne, six fois un, six. Deux pannes, quatre fois deux font huit, et quatre fois quatre font seize. Trois pannes, deux fois trois font six, et deux fois neuf font dix-huit.",
+           "Les totaux sont vingt et quarante. La moyenne vaut vingt sur vingt, soit une panne par jour. La moyenne des carrés vaut quarante sur vingt, soit deux. Deux moins un au carré, la variance vaut un, et l'écart-type vaut aussi un."]
+      en: ["Worked example. For twenty days, Marvette records the number of breakdowns of machine B. Eight days without a breakdown, six days with one, four days with two, and two days with three.",
+           "In a frequency table, each value counts as many times as its frequency. One breakdown, six times one, six. Two breakdowns, four times two makes eight, and four times four makes sixteen. Three breakdowns, two times three makes six, and two times nine makes eighteen.",
+           "The totals are twenty and forty. The mean is twenty over twenty, so one breakdown per day. The mean of the squares is forty over twenty, so two. Two minus one squared, the variance is one, and the standard deviation is also one."]
+
+  - type: vecto
+    titre: {fr: "CHANGER D'UNITÉ", en: "CHANGING UNITS"}
+    sous_titre: {fr: "ajouter ou multiplier", en: "adding or multiplying"}
+    animation: changement_unite
+    pleine: true
+    donnees:
+      valeurs: [3, 5, 6, 7, 9]
+      plus: 4
+      fois: 2
+      axe: {min: 0, max: 20, pas: 2}
+      unite: {fr: "distance d'une livraison (km)", en: "delivery distance (km)"}
+    etapes: [[0, 0.1], [1, 0.1], [2, 0.1]]
+    voix:
+      fr: ["Que devient l'écart-type quand on transforme les données ? Voici cinq livraisons, de trois, cinq, six, sept et neuf kilomètres. La moyenne vaut six, et l'écart-type vaut deux.",
+           "Un pont est fermé, et chaque trajet s'allonge de quatre kilomètres. Tous les points glissent ensemble. La moyenne passe à dix, mais l'écart-type ne bouge pas, il vaut toujours deux.",
+           "Si au contraire chaque livraison compte l'aller et le retour, toutes les distances doublent. Les points s'écartent les uns des autres. La moyenne passe à douze, et l'écart-type double aussi, il vaut quatre."]
+      en: ["What happens to the standard deviation when we transform the data? Here are five deliveries, of three, five, six, seven and nine kilometres. The mean is six, and the standard deviation is two.",
+           "A bridge is closed, and every trip gets four kilometres longer. All the points slide together. The mean becomes ten, but the standard deviation does not move, it is still two.",
+           "If instead each delivery counts the way there and back, all distances double. The points spread apart. The mean becomes twelve, and the standard deviation doubles too, it is four."]
+
+  - type: calcul
+    titre: {fr: "DÉMONSTRATION", en: "PROOF"}
+    sous_titre: {fr: "pour y = ax + b", en: "for y = ax + b"}
+    lignes:
+      - {largeur: 820, tex: 'y_i=a\,x_i+b\qquad \bar{y}=a\,\bar{x}+b', a: [0, 0.2]}
+      - {largeur: 820, tex: 'y_i-\bar{y}=a\,(x_i-\bar{x})', a: [1, 0.2]}
+      - {largeur: 820, tex: '\sigma_y^2=\dfrac{1}{n}\sum a^2(x_i-\bar{x})^2=a^2\,\sigma_x^2', a: [2, 0.2]}
+    resultat: {tex: '\sigma_y=|a|\,\sigma_x', a: [2, 0.7]}
+    voix:
+      fr: ["Démontrons-le en général. Chaque valeur y vaut a fois x plus b. Alors la moyenne suit la même règle, y barre vaut a fois x barre plus b.",
+           "Dans l'écart y i moins y barre, les deux b s'annulent. Il reste a fois l'écart de x.",
+           "Au carré, on obtient a au carré, qui sort de la somme. La variance est multipliée par a au carré, et l'écart-type par la valeur absolue de a. Le nombre b n'a aucun effet."]
+      en: ["Let us prove it in general. Each value y equals a times x plus b. Then the mean follows the same rule, y bar equals a times x bar plus b.",
+           "In the deviation y i minus y bar, the two b cancel out. What remains is a times the deviation of x.",
+           "Once squared, we get a squared, which comes out of the sum. The variance is multiplied by a squared, and the standard deviation by the absolute value of a. The number b has no effect."]
+
+  - type: definition
+    style: tableau
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "la variance d'un échantillon", en: "the sample variance"}
+    hypotheses:
+      fr: "Les n valeurs sont un échantillon tiré d'une population plus grande.\nPour estimer la variance de cette population, on divise par n − 1."
+      en: "The n values are a sample drawn from a larger population.\nTo estimate the variance of this population, divide by n − 1."
+    formule: 's^2=\dfrac{1}{n-1}\sum_{i=1}^{n}(x_i-\bar{x})^2\qquad s=\sqrt{s^2}'
+    lecture: {fr: "Toutes les données : n. Un échantillon : n − 1", en: "All the data: n. A sample: n − 1"}
+    voix:
+      fr: ["Définition. Souvent, les n valeurs ne sont qu'un échantillon, tiré d'une population plus grande. Pour estimer la variance de cette population, on ne divise plus par n, mais par n moins un.",
+           "On note alors s au carré, et l'écart-type s'écrit s. Retiens la règle. Si tu as toutes les données, divise par n. Si tu n'as qu'un échantillon, divise par n moins un."]
+      en: ["Definition. Often, the n values are only a sample, drawn from a larger population. To estimate the variance of this population, we no longer divide by n, but by n minus one.",
+           "We then write s squared, and the standard deviation is written s. Remember the rule. If you have all the data, divide by n. If you only have a sample, divide by n minus one."]
+
+  - type: vecto
+    titre: {fr: "POURQUOI n − 1 ?", en: "WHY n − 1?"}
+    sous_titre: {fr: "tous les échantillons possibles", en: "all the possible samples"}
+    animation: echantillons_n1
+    pleine: true
+    donnees: {population: [3, 6, 9]}
+    etapes: [[0, 0.3], [1, 0.0], [2, 0.0], [3, 0.0]]
+    voix:
+      fr: ["Pourquoi n moins un ? Vérifions-le sur une population minuscule, trois valeurs seulement. Trois, six et neuf. Sa moyenne vaut six, et sa variance vaut neuf plus zéro plus neuf, divisé par trois, soit six.",
+           "Tirons au hasard deux valeurs, avec remise. Il y a neuf échantillons possibles, les voici tous.",
+           "Pour chacun, on calcule la variance en divisant par n, donc par deux. La moyenne des neuf résultats vaut trois. C'est deux fois trop petit, car chaque échantillon est mesuré autour de sa propre moyenne, toujours placée au milieu de lui.",
+           "Divisons maintenant par n moins un, donc par un. La moyenne des neuf résultats vaut cinquante-quatre sur neuf, soit six. C'est exactement la variance de la population. La démonstration générale viendra avec les estimateurs."]
+      en: ["Why n minus one? Let us check it on a tiny population, only three values. Three, six and nine. Its mean is six, and its variance is nine plus zero plus nine, divided by three, which is six.",
+           "Let us draw two values at random, with replacement. There are nine possible samples, and here they all are.",
+           "For each one, we compute the variance by dividing by n, so by two. The mean of the nine results is three. That is half of what it should be, because each sample is measured around its own mean, which always sits in its middle.",
+           "Now let us divide by n minus one, so by one. The mean of the nine results is fifty-four over nine, which is six. That is exactly the variance of the population. The general proof will come with estimators."]
+
+  - type: tableau
+    titre: {fr: "BON À SAVOIR", en: "GOOD TO KNOW"}
+    sous_titre: {fr: "les deux touches de ta calculatrice", en: "the two keys of your calculator"}
+    colonnes: [{fr: "Machine A, 5 pots", en: "Machine A, 5 jars"}, {fr: "Variance", en: "Variance"}, {fr: "Écart-type", en: "Std deviation"}]
+    lignes:
+      - [{fr: "Toutes les données", en: "All the data"}, "20 ÷ 5 = 4", "2"]
+      - [{fr: "Un échantillon", en: "A sample"}, "20 ÷ 4 = 5", {fr: "2,24", en: "2.24"}]
+    a_lignes: {0: [0, 0.6], 1: [1, 0.1]}
+    cartouche: {fr: "Lis l'énoncé : le mot « échantillon » décide du diviseur.", en: "Read the question: the word \"sample\" decides the divisor."}
+    a_cartouche: [2, 0.1]
+    taille: 52
+    perso: cubo-montre
+    voix:
+      fr: ["Bon à savoir. Ta calculatrice et ton tableur proposent les deux écarts-types. Pour nos cinq pots de la machine A, la somme des carrés vaut vingt. Si ces cinq pots sont toutes les données, on divise par cinq, et l'écart-type vaut deux.",
+           "Si ces cinq pots sont un échantillon de la production, on divise par quatre. La variance vaut cinq, et l'écart-type environ deux virgule vingt-quatre.",
+           "Avec mille pots, la différence disparaît presque. À l'examen, cherche le mot échantillon dans l'énoncé. C'est lui qui décide."]
+      en: ["Good to know. Your calculator and your spreadsheet offer both standard deviations. For our five jars of machine A, the sum of the squares is twenty. If these five jars are all the data, we divide by five, and the standard deviation is two.",
+           "If these five jars are a sample of the production, we divide by four. The variance is five, and the standard deviation is about two point two four.",
+           "With one thousand jars, the difference almost vanishes. In an exam, look for the word sample in the question. That word decides."]
+
+  - type: erreur
+    titre: {fr: "ERREUR FRÉQUENTE", en: "COMMON MISTAKE"}
+    bulle: {fr: "Les carrés, ça se simplifie !", en: "The squares just simplify!"}
+    faux: {fr: '\dfrac{1}{n}\sum x_i^2=\bar{x}^2\ \Rightarrow\ \sigma^2=0', en: '\dfrac{1}{n}\sum x_i^2=\bar{x}^2\ \Rightarrow\ \sigma^2=0'}
+    explication: {fr: '\text{3, 6, 9 : moyenne des carrés }42,\ \text{carré de la moyenne }36', en: '\text{3, 6, 9: mean of squares }42,\ \text{square of mean }36'}
+    cartouche: {fr: "La moyenne des carrés n'est pas le carré de la moyenne.", en: "The mean of the squares is not the square of the mean."}
+    correction: '\sigma^2=42-36=6'
+    voix:
+      fr: ["Erreur fréquente, confondre la moyenne des carrés et le carré de la moyenne. Si les deux étaient égaux, la variance serait toujours nulle.",
+           "Avec trois, six et neuf, les carrés sont neuf, trente-six et quatre-vingt-un. Leur moyenne est quarante-deux. Le carré de la moyenne est trente-six. La différence, six, c'est justement la variance."]
+      en: ["A common mistake is mixing up the mean of the squares and the square of the mean. If they were equal, the variance would always be zero.",
+           "With three, six and nine, the squares are nine, thirty-six and eighty-one. Their mean is forty-two. The square of the mean is thirty-six. The difference, six, is precisely the variance."]
+
+  - type: exercice
+    sous_titre: {fr: "exercice 2.1 · application", en: "exercise 2.1 · direct application"}
+    pause: 6
+    enonce:
+      fr: "Dix valeurs : leur somme est 50, la somme de leurs carrés est 290. Calcule l'écart-type."
+      en: "Ten values: their sum is 50, the sum of their squares is 290. Compute the standard deviation."
+    lignes:
+      - {largeur: 820, tex: '\bar{x}=\dfrac{50}{10}=5', a: [1, 0.2]}
+      - {largeur: 820, tex: '\sigma^2=\dfrac{290}{10}-5^2=29-25=4', a: [2, 0.2]}
+    resultat: {tex: '\sigma=\sqrt{4}=2'}
+    voix:
+      fr: ["À toi ! On connaît seulement deux totaux. Dix valeurs ont pour somme cinquante, et la somme de leurs carrés vaut deux cent quatre-vingt-dix. Calcule l'écart-type. Mets la vidéo sur pause.",
+           "La moyenne vaut cinquante sur dix, soit cinq.",
+           "La moyenne des carrés vaut deux cent quatre-vingt-dix sur dix, soit vingt-neuf. On enlève cinq au carré, vingt-cinq. La variance vaut quatre.",
+           "La racine de quatre est deux. L'écart-type vaut donc deux, sans connaître une seule des dix valeurs."]
+      en: ["Your turn! We only know two totals. Ten values have a sum of fifty, and the sum of their squares is two hundred and ninety. Compute the standard deviation. Pause the video.",
+           "The mean is fifty over ten, which is five.",
+           "The mean of the squares is two hundred and ninety over ten, which is twenty-nine. We subtract five squared, twenty-five. The variance is four.",
+           "The square root of four is two. So the standard deviation is two, without knowing a single one of the ten values."]
+
+  - type: exercice
+    sous_titre: {fr: "exercice 2.2 · type examen", en: "exercise 2.2 · exam style"}
+    pause: 8
+    enonce:
+      fr: "Sinistres : moyenne 400, écart-type 50 (milliers de F).\nChaque montant augmente de 20 %, puis on retire 30.\nNouvelle moyenne, écart-type et variance ?"
+      en: "Claims: mean 400, standard deviation 50 (thousand F).\nEach amount rises by 20%, then 30 is subtracted.\nNew mean, standard deviation and variance?"
+    lignes:
+      - {largeur: 820, tex: {fr: 'y=1{,}2\,x-30', en: 'y=1.2\,x-30'}, a: [1, 0.2]}
+      - {largeur: 820, tex: {fr: '\bar{y}=1{,}2\times 400-30=450', en: '\bar{y}=1.2\times 400-30=450'}, a: [2, 0.2]}
+      - {largeur: 820, tex: {fr: '\sigma_y=1{,}2\times 50=60', en: '\sigma_y=1.2\times 50=60'}, a: [3, 0.1]}
+    resultat: {tex: '\sigma_y^2=60^2=3600', a: [3, 0.6]}
+    voix:
+      fr: ["Exercice de type examen. Les sinistres d'un portefeuille, en milliers de francs, ont pour moyenne quatre cents et pour écart-type cinquante. L'inflation augmente chaque montant de vingt pour cent. Puis l'assuré garde trente à sa charge sur chaque sinistre, tous supérieurs à trente. Trouve la nouvelle moyenne, le nouvel écart-type et la nouvelle variance. Mets la vidéo sur pause.",
+           "Augmenter de vingt pour cent, c'est multiplier par un virgule deux. Puis on retire trente. Chaque montant devient donc un virgule deux fois x, moins trente.",
+           "La moyenne suit la même règle. Un virgule deux fois quatre cents, soit quatre cent quatre-vingts, moins trente, égale quatre cent cinquante.",
+           "Pour l'écart-type, le moins trente n'a aucun effet. Un virgule deux fois cinquante égale soixante. La variance est soixante au carré, soit trois mille six cents."]
+      en: ["Exam-style exercise. The claims of a portfolio, in thousands of francs, have a mean of four hundred and a standard deviation of fifty. Inflation raises each amount by twenty percent. Then the policyholder keeps thirty of each claim, and all claims exceed thirty. Find the new mean, the new standard deviation and the new variance. Pause the video.",
+           "Raising by twenty percent means multiplying by one point two. Then we subtract thirty. So each amount becomes one point two times x, minus thirty.",
+           "The mean follows the same rule. One point two times four hundred, which is four hundred and eighty, minus thirty, equals four hundred and fifty.",
+           "For the standard deviation, the minus thirty has no effect. One point two times fifty equals sixty. The variance is sixty squared, which is three thousand six hundred."]
+
+  # ------------------------------------------------------------------ chapitre 3 · le score z (S2.10)
+  - type: scene
+    titre: {fr: "CHAPITRE 3", en: "CHAPTER 3"}
+    sous_titre: {fr: "le score z", en: "the z-score"}
+    decor: terrain-foot
+    decor_trace: true
+    profondeur: 24
+    objets: [{nom: toise, x: 1000, y: 580, hauteur: 320, anim: trace, a: [0, 0.4]}]
+    persos: [{nom: lina-reflechie, x: 330, hauteur: 540}]
+    bulles: [{texte: {fr: "À combien d'écarts-types ?", en: "How many standard deviations?"}, x: 1320, y: 340, largeur: 460, a: [1, 0.3]}]
+    voix:
+      fr: ["Chapitre trois. Revenons au terrain de sport. Lina a sauté quatre cent vingt centimètres, et couru en neuf secondes.",
+           "L'idée est simple. Au lieu de mesurer en centimètres ou en secondes, on compte combien d'écarts-types séparent Lina de la moyenne de sa classe."]
+      en: ["Chapter three. Let us go back to the sports field. Lina jumped four hundred and twenty centimetres, and ran in nine seconds.",
+           "The idea is simple. Instead of measuring in centimetres or in seconds, we count how many standard deviations separate Lina from the mean of her class."]
+
+  - type: definition
+    style: tableau
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "le score z", en: "the z-score"}
+    hypotheses:
+      fr: "Soit une valeur x d'une série de moyenne connue et d'écart-type non nul.\nSon score z est son écart à la moyenne, divisé par l'écart-type."
+      en: "Let x be a value of a data set with known mean and nonzero standard deviation.\nIts z-score is its deviation from the mean, divided by the standard deviation."
+    formule: 'z=\dfrac{x-\bar{x}}{\sigma}\qquad x=\bar{x}+z\,\sigma'
+    lecture: {fr: "Le nombre d'écarts-types entre x et la moyenne", en: "The number of standard deviations between x and the mean"}
+    voix:
+      fr: ["Définition. On a une valeur x, dans une série dont on connaît la moyenne et l'écart-type, qui n'est pas nul. Le score z de x est son écart à la moyenne, divisé par l'écart-type. On parle aussi de valeur centrée réduite.",
+           "Un score positif veut dire au-dessus de la moyenne, un score négatif, au-dessous. Il n'a pas d'unité, car les unités se simplifient. Dans l'autre sens, x vaut la moyenne, plus z fois l'écart-type."]
+      en: ["Definition. We have a value x, in a data set whose mean and standard deviation are known, the latter not being zero. The z-score of x is its deviation from the mean, divided by the standard deviation. It is also called a standardized value.",
+           "A positive score means above the mean, a negative score means below. It has no unit, because the units cancel out. The other way round, x equals the mean, plus z times the standard deviation."]
+
+  - type: vecto
+    titre: {fr: "EXEMPLE 3.1", en: "EXAMPLE 3.1"}
+    sous_titre: {fr: "le saut ou la course ?", en: "the jump or the race?"}
+    animation: score_z
+    pleine: true
+    donnees:
+      series:
+        - {nom: {fr: "Saut en longueur (cm)", en: "Long jump (cm)"}, moyenne: 380, ecart: 25, valeur: 420, etiquette: {fr: "Lina : 420 cm", en: "Lina: 420 cm"}}
+        - {nom: {fr: "Course de 60 m (secondes)", en: "60 m race (seconds)"}, moyenne: 10, ecart: 0.5, valeur: 9, etiquette: {fr: "Lina : 9 s", en: "Lina: 9 s"}}
+      gagnant: 1
+    etapes: [[0, 0.0], [1, 0.0], [2, 0.0], [3, 0.0]]
+    voix:
+      fr: ["Au saut, la moyenne de la classe est de trois cent quatre-vingts centimètres, et l'écart-type de vingt-cinq. On gradue l'axe d'écart-type en écart-type, et on place Lina à quatre cent vingt.",
+           "À la course, la moyenne est de dix secondes, et l'écart-type d'une demi-seconde. Lina est à neuf secondes, à gauche, car elle a mis moins de temps.",
+           "Remplaçons les centimètres par des scores z. Quatre cent vingt moins trois cent quatre-vingts égale quarante. Quarante divisé par vingt-cinq égale un virgule six. Lina est un virgule six écart-type au-dessus de la moyenne.",
+           "Pour la course, neuf moins dix égale moins un. Moins un divisé par zéro virgule cinq égale moins deux. En course, un temps plus petit est meilleur. Lina est donc deux écarts-types plus rapide que la moyenne. Deux dépasse un virgule six, son résultat le plus remarquable est la course."]
+      en: ["In the jump, the class mean is three hundred and eighty centimetres, and the standard deviation is twenty-five. We mark the axis one standard deviation at a time, and place Lina at four hundred and twenty.",
+           "In the race, the mean is ten seconds, and the standard deviation is half a second. Lina is at nine seconds, on the left, because she took less time.",
+           "Let us replace the centimetres with z-scores. Four hundred and twenty minus three hundred and eighty equals forty. Forty divided by twenty-five equals one point six. Lina is one point six standard deviations above the mean.",
+           "For the race, nine minus ten equals minus one. Minus one divided by zero point five equals minus two. In a race, a smaller time is better. So Lina is two standard deviations faster than the mean. Two is more than one point six, so her most remarkable result is the race."]
+
+  - type: calcul
+    titre: {fr: "DÉMONSTRATION", en: "PROOF"}
+    sous_titre: {fr: "les scores z : moyenne 0, écart-type 1", en: "z-scores: mean 0, standard deviation 1"}
+    lignes:
+      - {largeur: 820, tex: 'z=\dfrac{1}{\sigma}\,x-\dfrac{\bar{x}}{\sigma}', a: [0, 0.4]}
+      - {largeur: 820, tex: '\bar{z}=\dfrac{1}{\sigma}\,\bar{x}-\dfrac{\bar{x}}{\sigma}=0', a: [1, 0.2]}
+      - {largeur: 820, tex: '\sigma_z=\dfrac{1}{\sigma}\times\sigma=1', a: [2, 0.2]}
+    resultat: {tex: '\bar{z}=0\qquad \sigma_z=1', a: [2, 0.7]}
+    voix:
+      fr: ["Pourquoi peut-on comparer deux scores z ? Parce qu'ils vivent tous sur la même échelle. Le score z est une transformation de la forme a x plus b, avec a égal à un sur sigma, et b égal à moins x barre sur sigma.",
+           "La moyenne suit la même règle. On obtient x barre sur sigma, moins x barre sur sigma, donc zéro.",
+           "L'écart-type est multiplié par un sur sigma. Il devient sigma sur sigma, donc un. Quelle que soit la série, ses scores z ont pour moyenne zéro et pour écart-type un."]
+      en: ["Why can we compare two z-scores? Because they all live on the same scale. The z-score is a transformation of the form a x plus b, with a equal to one over sigma, and b equal to minus x bar over sigma.",
+           "The mean follows the same rule. We get x bar over sigma, minus x bar over sigma, so zero.",
+           "The standard deviation is multiplied by one over sigma. It becomes sigma over sigma, so one. Whatever the data set, its z-scores have mean zero and standard deviation one."]
+
+  - type: tableau
+    titre: {fr: "GRAND OU PETIT ?", en: "LARGE OR SMALL?"}
+    sous_titre: {fr: "part des valeurs autour de la moyenne", en: "share of values around the mean"}
+    colonnes: [{fr: "z compris entre", en: "z between"}, {fr: "Toute série", en: "Any data set"}, {fr: "Forme en cloche", en: "Bell shape"}]
+    lignes:
+      - [{fr: "−1 et 1", en: "−1 and 1"}, {fr: "rien de garanti", en: "no guarantee"}, {fr: "environ 68 %", en: "about 68%"}]
+      - [{fr: "−2 et 2", en: "−2 and 2"}, {fr: "au moins 75 %", en: "at least 75%"}, {fr: "environ 95 %", en: "about 95%"}]
+      - [{fr: "−3 et 3", en: "−3 and 3"}, {fr: "au moins 88,9 %", en: "at least 88.9%"}, {fr: "environ 99,7 %", en: "about 99.7%"}]
+    a_lignes: {0: [0, 0.5], 1: [1, 0.1], 2: [1, 0.6]}
+    cartouche: {fr: "Un score z au-delà de 2 est peu courant, au-delà de 3 il est rare.", en: "A z-score beyond 2 is uncommon, beyond 3 it is rare."}
+    a_cartouche: [2, 0.4]
+    taille: 48
+    perso: cubo-montre
+    voix:
+      fr: ["Un score z de deux, est-ce beaucoup ? Cela dépend de la forme de la série. Si elle dessine une cloche symétrique, environ soixante-huit pour cent des valeurs ont un score entre moins un et un.",
+           "Environ quatre-vingt-quinze pour cent ont un score entre moins deux et deux. Et presque toutes, quatre-vingt-dix-neuf virgule sept pour cent, entre moins trois et trois.",
+           "Pour une forme quelconque, une garantie existe quand même. Au moins trois valeurs sur quatre ont un score entre moins deux et deux. C'est l'inégalité de Bienaymé-Tchebychev, et on va la démontrer."]
+      en: ["Is a z-score of two a lot? It depends on the shape of the data set. If it draws a symmetric bell, about sixty-eight percent of the values have a score between minus one and one.",
+           "About ninety-five percent have a score between minus two and two. And almost all of them, ninety-nine point seven percent, between minus three and three.",
+           "For any other shape, there is still a guarantee. At least three values out of four have a score between minus two and two. This is Chebyshev's inequality, and we are going to prove it."]
+
+  - type: calcul
+    titre: {fr: "DÉMONSTRATION", en: "PROOF"}
+    sous_titre: {fr: "au moins trois valeurs sur quatre", en: "at least three values out of four"}
+    lignes:
+      - {tex: {fr: 'm\ \text{valeurs avec }|z|>2\ :\ (x_i-\bar{x})^2>4\,\sigma^2', en: 'm\ \text{values with }|z|>2:\ (x_i-\bar{x})^2>4\,\sigma^2'}, a: [0, 0.4]}
+      - {tex: 'n\,\sigma^2=\sum_{i=1}^{n}(x_i-\bar{x})^2\geq m\times 4\,\sigma^2', a: [1, 0.2]}
+      - {tex: 'n\geq 4\,m', a: [2, 0.2]}
+    resultat: {tex: '\dfrac{m}{n}\leq\dfrac{1}{4}', a: [2, 0.6]}
+    voix:
+      fr: ["Appelons m le nombre de valeurs dont le score z dépasse deux, ou descend sous moins deux. Chacune est à plus de deux sigma de la moyenne. Son écart au carré dépasse donc quatre sigma au carré.",
+           "Or la somme de tous les écarts au carré vaut n fois sigma au carré, par définition de la variance. Les m valeurs éloignées, à elles seules, apportent au moins m fois quatre sigma au carré.",
+           "On simplifie par sigma au carré, et n est au moins égal à quatre m. Donc un quart des valeurs au plus peut être aussi loin. Avec trois à la place de deux, on trouve un neuvième, et il reste au moins huit neuvièmes."]
+      en: ["Let m be the number of values whose z-score is above two, or below minus two. Each of them is more than two sigma away from the mean. So its squared deviation is more than four sigma squared.",
+           "But the sum of all the squared deviations equals n times sigma squared, by definition of the variance. The m distant values alone contribute at least m times four sigma squared.",
+           "We cancel sigma squared, and n is at least four m. So at most one quarter of the values can be that far away. With three instead of two, we find one ninth, and at least eight ninths remain."]
+
+  - type: erreur
+    titre: {fr: "ERREUR FRÉQUENTE", en: "COMMON MISTAKE"}
+    bulle: {fr: "z négatif : raté !", en: "Negative z: failed!"}
+    faux: {fr: 'z=-2\ \Rightarrow\ \text{Lina court mal}', en: 'z=-2\ \Rightarrow\ \text{Lina runs badly}'}
+    explication: {fr: '\text{le signe dit : au-dessous de la moyenne}', en: '\text{the sign says: below the mean}'}
+    cartouche: {fr: "Bon ou mauvais ? C'est la situation qui le dit, pas le signe.", en: "Good or bad? The situation decides, not the sign."}
+    correction: {fr: 'z=-2\ :\ \text{temps très court, excellente course}', en: 'z=-2:\ \text{very short time, excellent race}'}
+    voix:
+      fr: ["Erreur fréquente, croire qu'un score négatif est toujours mauvais. Lina voit moins deux, et pense qu'elle a raté sa course.",
+           "Le signe dit seulement que la valeur est sous la moyenne. Pour un temps de course, c'est excellent. Pour une note, ce serait le contraire. Il faut toujours revenir à la situation."]
+      en: ["A common mistake is believing that a negative score is always bad. Lina sees minus two, and thinks she failed her race.",
+           "The sign only says that the value is below the mean. For a race time, this is excellent. For a mark, it would be the opposite. Always go back to the situation."]
+
+  - type: qcm
+    sous_titre: {fr: "exercice 3.1 · application", en: "exercise 3.1 · direct application"}
+    pause: 6
+    enonce:
+      fr: "Une série a pour moyenne 60 et pour écart-type 8. Quelle valeur a pour score z le nombre −0,5 ?"
+      en: "A data set has mean 60 and standard deviation 8. Which value has a z-score of −0.5?"
+    choix:
+      - {fr: "59,5", en: "59.5"}
+      - {fr: "56", en: "56"}
+      - {fr: "64", en: "64"}
+    bonne: 1
+    barrer: [{choix: 0, a: [1, 0.2]}, {choix: 2, a: [1, 0.7]}]
+    a_bonne: [2, 0.4]
+    voix:
+      fr: ["À toi ! Une série a pour moyenne soixante, et pour écart-type huit. Quelle valeur a pour score z moins zéro virgule cinq ? Cinquante-neuf virgule cinq, cinquante-six, ou soixante-quatre ? Mets la vidéo sur pause.",
+           "Cinquante-neuf virgule cinq, c'est enlever zéro virgule cinq unité, et non zéro virgule cinq écart-type. Soixante-quatre est au-dessus de la moyenne, son score est positif.",
+           "On utilise la formule dans l'autre sens. Soixante, moins zéro virgule cinq fois huit, soit soixante moins quatre. La bonne réponse est B, cinquante-six."]
+      en: ["Your turn! A data set has a mean of sixty, and a standard deviation of eight. Which value has a z-score of minus zero point five? Fifty-nine point five, fifty-six, or sixty-four? Pause the video.",
+           "Fifty-nine point five means subtracting zero point five units, not zero point five standard deviations. Sixty-four is above the mean, so its score is positive.",
+           "We use the formula the other way round. Sixty, minus zero point five times eight, which is sixty minus four. The right answer is B, fifty-six."]
+
+  - type: exercice
+    sous_titre: {fr: "exercice 3.2 · intermédiaire", en: "exercise 3.2 · intermediate"}
+    pause: 7
+    enonce:
+      fr: "Cubo : 48 points en logique (moyenne 40, écart-type 5)\net 75 points en mémoire (moyenne 60, écart-type 12).\nOù est-il le meilleur, comparé aux autres ?"
+      en: "Cubo: 48 points in logic (mean 40, std deviation 5)\nand 75 points in memory (mean 60, std deviation 12).\nWhere is he the best, compared with the others?"
+    lignes:
+      - {largeur: 820, tex: {fr: '\text{logique : }z=\dfrac{48-40}{5}=\dfrac{8}{5}=1{,}6', en: '\text{logic: }z=\dfrac{48-40}{5}=\dfrac{8}{5}=1.6'}, a: [1, 0.2]}
+      - {largeur: 820, tex: {fr: '\text{mémoire : }z=\dfrac{75-60}{12}=\dfrac{15}{12}=1{,}25', en: '\text{memory: }z=\dfrac{75-60}{12}=\dfrac{15}{12}=1.25'}, a: [2, 0.2]}
+    resultat: {tex: {fr: '1{,}6>1{,}25\ :\ \text{en logique}', en: '1.6>1.25:\ \text{in logic}'}}
+    voix:
+      fr: ["Exercice intermédiaire. Cubo obtient quarante-huit points au test de logique, où la moyenne est quarante et l'écart-type cinq. Il obtient soixante-quinze points au test de mémoire, où la moyenne est soixante et l'écart-type douze. Où est-il le meilleur, comparé aux autres ? Mets la vidéo sur pause.",
+           "En logique, quarante-huit moins quarante égale huit. Huit divisé par cinq égale un virgule six.",
+           "En mémoire, soixante-quinze moins soixante égale quinze. Quinze divisé par douze égale un virgule vingt-cinq.",
+           "Un virgule six dépasse un virgule vingt-cinq. Cubo est meilleur en logique, même si son avance en points est plus petite."]
+      en: ["Intermediate exercise. Cubo scores forty-eight points in the logic test, where the mean is forty and the standard deviation five. He scores seventy-five points in the memory test, where the mean is sixty and the standard deviation twelve. Where is he the best, compared with the others? Pause the video.",
+           "In logic, forty-eight minus forty equals eight. Eight divided by five equals one point six.",
+           "In memory, seventy-five minus sixty equals fifteen. Fifteen divided by twelve equals one point two five.",
+           "One point six is more than one point two five. Cubo is better in logic, even though his lead in points is smaller."]
+
+  # ------------------------------------------------------------------ exercice de synthèse
+  - type: exercice
+    sous_titre: {fr: "exercice de synthèse · type examen", en: "final exercise · exam style"}
+    pause: 10
+    enonce:
+      fr: "8 sinistres : 40, 70, 50, 100, 40, 70, 40, 70 (milliers\nde F CFA). a) Moyenne et écart-type ? b) Score z\nde 100 ? c) Et si tous les montants montent de 10 % ?"
+      en: "8 claims: 40, 70, 50, 100, 40, 70, 40, 70 (thousand\nCFA F). a) Mean and standard deviation? b) z-score\nof 100? c) What if all amounts rise by 10%?"
+    lignes:
+      - {largeur: 820, tex: '\bar{x}=\dfrac{480}{8}=60', a: [1, 0.3]}
+      - {largeur: 820, tex: '\sigma^2=\dfrac{32\,000}{8}-60^2=4000-3600=400', a: [2, 0.4]}
+      - {largeur: 820, tex: '\sigma=\sqrt{400}=20', a: [2, 0.8]}
+    resultat: {tex: 'z=\dfrac{100-60}{20}=2', a: [3, 0.2]}
+    voix:
+      fr: ["Voici la question d'examen annoncée au début. L'entreprise fictive Actu-Basics Assurance a payé huit sinistres, en milliers de francs CFA. Quarante, soixante-dix, cinquante, cent, quarante, soixante-dix, quarante et soixante-dix. Calcule la moyenne et l'écart-type de ces huit montants. Donne ensuite le score z du plus gros sinistre. Enfin, dis ce que devient ce score si tous les montants augmentent de dix pour cent. Mets la vidéo sur pause.",
+           "Question a. La somme des huit montants vaut quatre cent quatre-vingts. On divise par huit, la moyenne vaut soixante.",
+           "On a toutes les données, on divise donc par huit. La somme des carrés vaut trente-deux mille, et leur moyenne quatre mille. On enlève soixante au carré, trois mille six cents. La variance vaut quatre cents, et l'écart-type vaut vingt.",
+           "Question b. Cent moins soixante égale quarante. Quarante divisé par vingt égale deux. Le plus gros sinistre est deux écarts-types au-dessus de la moyenne. C'est peu courant, mais pas impossible."]
+      en: ["Here is the exam question announced at the start. The fictional company Actu-Basics Insurance paid eight claims, in thousands of CFA francs. Forty, seventy, fifty, one hundred, forty, seventy, forty and seventy. Compute the mean and the standard deviation of these eight amounts. Then give the z-score of the largest claim. Finally, say what happens to this score if all amounts rise by ten percent. Pause the video.",
+           "Question a. The sum of the eight amounts is four hundred and eighty. We divide by eight, and the mean is sixty.",
+           "We have all the data, so we divide by eight. The sum of the squares is thirty-two thousand, and their mean is four thousand. We subtract sixty squared, three thousand six hundred. The variance is four hundred, and the standard deviation is twenty.",
+           "Question b. One hundred minus sixty equals forty. Forty divided by twenty equals two. The largest claim is two standard deviations above the mean. That is uncommon, but not impossible."]
+
+  - type: calcul
+    titre: {fr: "CORRECTION", en: "SOLUTION"}
+    sous_titre: {fr: "question c : tout augmente de 10 %", en: "question c: everything rises by 10%"}
+    lignes:
+      - {largeur: 820, tex: {fr: '\bar{y}=1{,}1\times 60=66', en: '\bar{y}=1.1\times 60=66'}, a: [0, 0.4]}
+      - {largeur: 820, tex: {fr: '\sigma_y=1{,}1\times 20=22', en: '\sigma_y=1.1\times 20=22'}, a: [0, 0.7]}
+      - {largeur: 820, tex: {fr: '1{,}1\times 100=110', en: '1.1\times 100=110'}, a: [1, 0.1]}
+    resultat: {tex: 'z=\dfrac{110-66}{22}=\dfrac{44}{22}=2', a: [1, 0.5]}
+    voix:
+      fr: ["Question c. Chaque montant est multiplié par un virgule un. La moyenne devient soixante-six, et l'écart-type devient vingt-deux.",
+           "Le plus gros sinistre devient cent dix. Son écart à la moyenne est quarante-quatre, et quarante-quatre divisé par vingt-deux égale encore deux.",
+           "Le score z ne change pas. Il mesure une position dans le groupe, pas un montant. C'est pour cela que les actuaires l'utilisent pour comparer des années ou des pays."]
+      en: ["Question c. Each amount is multiplied by one point one. The mean becomes sixty-six, and the standard deviation becomes twenty-two.",
+           "The largest claim becomes one hundred and ten. Its deviation from the mean is forty-four, and forty-four divided by twenty-two is still two.",
+           "The z-score does not change. It measures a position in the group, not an amount. That is why actuaries use it to compare years or countries."]
+
+  # ------------------------------------------------------------------ clôture
+  - type: scene
+    titre: {fr: "RÉSUMÉ", en: "SUMMARY"}
+    x_liste: 640
+    liste:
+      - {texte: {fr: "Variance : moyenne des carrés des écarts", en: "Variance: mean of the squared deviations"}, a: [0, 0.1]}
+      - {texte: {fr: "Écart-type : sa racine, dans l'unité des données", en: "Standard deviation: its root, in data units"}, a: [0, 0.6]}
+      - {texte: {fr: "Toutes les données : n. Échantillon : n − 1", en: "All the data: n. Sample: n − 1"}, a: [1, 0.3]}
+      - {texte: {fr: "Score z : nombre d'écarts-types à la moyenne", en: "z-score: standard deviations from the mean"}, a: [2, 0.1]}
+    persos: [{nom: lina-joie, x: 330, hauteur: 520}]
+    voix:
+      fr: ["Résumons. La variance est la moyenne des carrés des écarts à la moyenne. L'écart-type est sa racine carrée, et il s'exprime dans l'unité des données.",
+           "On calcule plus vite avec la moyenne des carrés, moins le carré de la moyenne. On divise par n si on a toutes les données, et par n moins un pour un échantillon. Ajouter un nombre ne change pas l'écart-type, multiplier le multiplie.",
+           "Enfin, le score z compte les écarts-types qui séparent une valeur de la moyenne. Il permet de comparer des valeurs d'unités différentes."]
+      en: ["Let us sum up. The variance is the mean of the squared deviations from the mean. The standard deviation is its square root, and it has the unit of the data.",
+           "We compute faster with the mean of the squares, minus the square of the mean. We divide by n if we have all the data, and by n minus one for a sample. Adding a number does not change the standard deviation, multiplying multiplies it.",
+           "Finally, the z-score counts the standard deviations between a value and the mean. It lets us compare values with different units."]
+
+  - type: retenir
+    bruitages: [{nom: jingle, a: [2, 1.0, 0.4], volume: 2.5}]
+    pause_fin: 3.0
+    formule: '\sigma=\sqrt{\dfrac{1}{n}\sum(x_i-\bar{x})^2}\qquad z=\dfrac{x-\bar{x}}{\sigma}'
+    phrase:
+      fr: "Pour comparer deux valeurs, compte les écarts-types, pas les unités."
+      en: "To compare two values, count standard deviations, not units."
+    bulle: {fr: "Ta réponse en commentaire !", en: "Your answer in the comments!"}
+    suite: {fr: "Vidéo 10 : Valeurs atypiques et comparaison de groupes", en: "Video 10: Outliers and comparing groups"}
+    voix:
+      fr: ["À retenir, un nombre seul ne dit rien. Compare-le à la moyenne, et mesure la distance en écarts-types.",
+           "Et toi, voici ta question. Dans quelle matière ou quel sport ton score z est-il le plus élevé, selon toi ? Dis-le en commentaire ! Si cet épisode t'a aidé, clique sur j'aime, partage la vidéo et abonne-toi pour suivre le parcours statistique.",
+           "Merci d'avoir suivi cet épisode, et bravo d'être allé jusqu'au bout ! Dans la prochaine vidéo, on cherchera les valeurs atypiques, puis on comparera des groupes. À très bientôt !"]
+      en: ["Key takeaway, a number alone says nothing. Compare it with the mean, and measure the distance in standard deviations.",
+           "Now here is your question. In which subject or sport do you think your z-score is the highest? Tell us in the comments! If this episode helped you, like the video, share it and subscribe to follow the statistics path.",
+           "Thanks for watching this episode, and well done for making it to the end! In the next video, we will look for outliers, then compare groups. See you very soon!"]
+
+verifier:
+  - {expression: "(203 + 199 + 200 + 197 + 201) / 5", attendu: 200, libelle: "Ex. 1.1 : moyenne A"}
+  - {expression: "3**2 + (-1)**2 + 0**2 + (-3)**2 + 1**2", attendu: 20, libelle: "Ex. 1.1 : somme des carrés A"}
+  - {expression: "20 / 5", attendu: 4, libelle: "Ex. 1.1 : variance A"}
+  - {expression: "4 ** 0.5", attendu: 2, libelle: "Ex. 1.1 : écart-type A"}
+  - {expression: "(191 + 203 + 200 + 197 + 209) / 5", attendu: 200, libelle: "Ex. 1.2 : moyenne B"}
+  - {expression: "(191-200)**2 + (203-200)**2 + (200-200)**2 + (197-200)**2 + (209-200)**2", attendu: 180, libelle: "Ex. 1.2 : somme des carrés B"}
+  - {expression: "(180 / 5) ** 0.5", attendu: 6, tolerance: 0.000001, libelle: "Ex. 1.2 : écart-type B"}
+  - {expression: "(8 + 14 + 16 + 22) / 4", attendu: 15, libelle: "Exercice 1.1 : moyenne"}
+  - {expression: "((8-15)**2 + (14-15)**2 + (16-15)**2 + (22-15)**2) / 4", attendu: 25, libelle: "Exercice 1.1 : variance"}
+  - {expression: "5 * 12 - (7 + 10 + 11 + 13)", attendu: 19, libelle: "Exercice 1.2 : montant manquant"}
+  - {expression: "((7-12)**2 + (10-12)**2 + (11-12)**2 + (13-12)**2 + (19-12)**2) / 5", attendu: 16, libelle: "Exercice 1.2 : variance"}
+  - {expression: "8 + 6 + 4 + 2", attendu: 20, libelle: "Ex. 2.1 : effectif"}
+  - {expression: "0 * 8 + 1 * 6 + 2 * 4 + 3 * 2", attendu: 20, libelle: "Ex. 2.1 : somme pondérée"}
+  - {expression: "0 * 8 + 1 * 6 + 4 * 4 + 9 * 2", attendu: 40, libelle: "Ex. 2.1 : somme pondérée des carrés"}
+  - {expression: "40 / 20 - 1**2", attendu: 1, libelle: "Ex. 2.1 : variance"}
+  - {expression: "(3 + 5 + 6 + 7 + 9) / 5", attendu: 6, libelle: "Changer d'unité : moyenne"}
+  - {expression: "(((3-6)**2 + (5-6)**2 + (7-6)**2 + (9-6)**2) / 5) ** 0.5", attendu: 2, tolerance: 0.000001, libelle: "Changer d'unité : écart-type"}
+  - {expression: "((3-6)**2 + (6-6)**2 + (9-6)**2) / 3", attendu: 6, libelle: "n − 1 : variance de la population"}
+  - {expression: "(4 * 4.5 + 2 * 18) / 9", attendu: 6, tolerance: 0.000001, libelle: "n − 1 : moyenne des variances divisées par n − 1"}
+  - {expression: "(4 * 2.25 + 2 * 9) / 9", attendu: 3, tolerance: 0.000001, libelle: "n − 1 : moyenne des variances divisées par n"}
+  - {expression: "(20 / 4) ** 0.5", attendu: 2.236068, tolerance: 0.00001, libelle: "Bon à savoir : s"}
+  - {expression: "(9 + 36 + 81) / 3", attendu: 42, libelle: "Erreur 2 : moyenne des carrés"}
+  - {expression: "290 / 10 - 5**2", attendu: 4, libelle: "Exercice 2.1 : variance"}
+  - {expression: "1.2 * 400 - 30", attendu: 450, tolerance: 0.000001, libelle: "Exercice 2.2 : moyenne"}
+  - {expression: "(1.2 * 50) ** 2", attendu: 3600, tolerance: 0.000001, libelle: "Exercice 2.2 : variance"}
+  - {expression: "(420 - 380) / 25", attendu: 1.6, tolerance: 0.000001, libelle: "Ex. 3.1 : z du saut"}
+  - {expression: "(9 - 10) / 0.5", attendu: -2, tolerance: 0.000001, libelle: "Ex. 3.1 : z de la course"}
+  - {expression: "100 * (1 - 1 / 2**2)", attendu: 75, tolerance: 0.000001, libelle: "Tchebychev : k = 2"}
+  - {expression: "100 * (1 - 1 / 3**2)", attendu: 88.9, tolerance: 0.05, libelle: "Tchebychev : k = 3"}
+  - {expression: "60 - 0.5 * 8", attendu: 56, libelle: "Exercice 3.1"}
+  - {expression: "(48 - 40) / 5", attendu: 1.6, tolerance: 0.000001, libelle: "Exercice 3.2 : logique"}
+  - {expression: "(75 - 60) / 12", attendu: 1.25, tolerance: 0.000001, libelle: "Exercice 3.2 : mémoire"}
+  - {expression: "40 + 70 + 50 + 100 + 40 + 70 + 40 + 70", attendu: 480, libelle: "Synthèse : somme"}
+  - {expression: "3 * 40**2 + 3 * 70**2 + 50**2 + 100**2", attendu: 32000, libelle: "Synthèse : somme des carrés"}
+  - {expression: "(32000 / 8 - 60**2) ** 0.5", attendu: 20, tolerance: 0.000001, libelle: "Synthèse : écart-type"}
+  - {expression: "(1.1 * 100 - 1.1 * 60) / (1.1 * 20)", attendu: 2, tolerance: 0.000001, libelle: "Synthèse : score z après hausse"}

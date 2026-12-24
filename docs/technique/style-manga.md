@@ -189,6 +189,11 @@ mieux qu'une image fixe (DEC-062), jamais pour décorer.
 | `quantile_cumule` | polygone des fréquences cumulées, lecture d'un quantile, interpolation dans la classe | 4 | `bornes`, `effectifs`, `ordre`, `nom`, `unite`, `decimales` |
 | `dispersion` | étendue et écart interquartile d'une série ; avec `glisse`, la plus grande valeur s'éloigne : l'étendue s'étire, l'écart interquartile ne bouge pas | 3 (4 avec `glisse`) | `valeurs`, `glisse`, `axe` {min, max, pas}, `unite` |
 | `boite_moustaches` | une série : points, boîte, limites à 1,5 écart interquartile, moustaches et valeurs atypiques ; deux séries : boîtes comparées sur le même axe | 4 (3 avec deux séries) | `series` [{`nom`, `valeurs`}], `axe`, `unite` |
+| `carres_ecarts` | chaque écart à la moyenne devient un vrai carré ; le carré moyen est la variance, son côté l'écart-type (division par n) | 5 | `valeurs` (2 à 6), `unite` |
+| `bandes_ecart_type` | une ou deux séries sur le même axe, avec la bande « moyenne plus ou moins un écart-type » | 1 + nombre de séries | `series` [{`nom`, `valeurs`}], `axe`, `unite` |
+| `changement_unite` | x, x + b et a·x sur le même axe : l'écart-type ne bouge pas, puis est multiplié | 3 | `valeurs`, `plus`, `fois`, `axe`, `unite` |
+| `echantillons_n1` | les neuf échantillons de deux valeurs d'une population de trois : diviser par n donne trop petit, par n − 1 redonne la variance | 4 | `population` (3 valeurs) |
+| `score_z` | une ou deux valeurs placées sur l'axe de leur série, dont les graduations deviennent des scores z | 2 par série | `series` [{`nom`, `moyenne`, `ecart`, `valeur`, `etiquette`}], `gagnant` |
 
 Manim tourne dans son propre environnement (`LMEC_MANIM_PYTHON`, action `.github/actions/manim` sur GitHub
 Actions) ; sans LaTeX, les formules passent par le mathtext de matplotlib. Les images sont gardées dans

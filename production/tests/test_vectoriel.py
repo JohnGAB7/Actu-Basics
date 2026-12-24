@@ -36,6 +36,12 @@ EXEMPLES = {
     "quantile_cumule": ({"bornes": [0, 10, 20, 30], "effectifs": [4, 9, 5], "ordre": 0.25, "nom": "Q_1"}, 4),
     "dispersion": ({"valeurs": [6, 7, 8, 9, 10], "glisse": 20, "axe": {"min": 0, "max": 20, "pas": 5}}, 4),
     "boite_moustaches": ({"series": [{"nom": "A", "valeurs": [6, 7, 8, 9, 10]}], "axe": {"min": 0, "max": 20, "pas": 5}}, 4),
+    "carres_ecarts": ({"valeurs": [203, 199, 200, 197, 201], "unite": "g"}, 5),
+    "bandes_ecart_type": ({"series": [{"nom": "A", "valeurs": [3, 5, 6, 7, 9]}, {"nom": "B", "valeurs": [1, 6, 11]}],
+                           "axe": {"min": 0, "max": 20, "pas": 5}}, 3),
+    "changement_unite": ({"valeurs": [3, 5, 6, 7, 9], "plus": 4, "fois": 2, "axe": {"min": 0, "max": 20, "pas": 5}}, 3),
+    "echantillons_n1": ({"population": [3, 6, 9]}, 4),
+    "score_z": ({"series": [{"nom": "Saut", "moyenne": 380, "ecart": 25, "valeur": 420, "etiquette": "420 cm"}]}, 2),
 }
 
 
@@ -60,6 +66,11 @@ def test_chaque_animation_a_un_exemple_et_un_nombre_d_etapes(nom):
     ("quantile_cumule", {"bornes": [0, 10, 20], "effectifs": [4, 0], "ordre": 0.5, "nom": "Me"}),
     ("dispersion", {"valeurs": [6, 7, 8, 9], "glisse": 8, "axe": {"min": 0, "max": 20, "pas": 5}}),
     ("boite_moustaches", {"series": [{"nom": "A", "valeurs": [6, 7, 8, 30]}], "axe": {"min": 0, "max": 20, "pas": 5}}),
+    ("carres_ecarts", {"valeurs": [5, 5, 5]}),
+    ("bandes_ecart_type", {"series": [{"nom": "A", "valeurs": [6, 7, 30]}], "axe": {"min": 0, "max": 20, "pas": 5}}),
+    ("changement_unite", {"valeurs": [3, 12], "plus": 4, "fois": 2, "axe": {"min": 0, "max": 20, "pas": 5}}),
+    ("echantillons_n1", {"population": [3, 3, 9]}),
+    ("score_z", {"series": [{"nom": "A", "moyenne": 10, "ecart": 0, "valeur": 9, "etiquette": "9"}]}),
 ])
 def test_donnees_incoherentes_refusees(animation, donnees):
     with pytest.raises(PageInvalide):
@@ -83,6 +94,19 @@ def test_quantiles_regle_du_cours_et_definition():
         for p in (0.1, 0.25, 0.5, 0.75, 0.9):
             x = quantile(v, p)
             assert sum(y <= x for y in v) >= p * len(v) - 1e-9 and sum(y >= x for y in v) >= (1 - p) * len(v) - 1e-9
+
+
+def test_variance_ecart_type_et_division_par_n_moins_1():
+    """Convention de la vidéo 9 : σ² divisée par n ; sur tous les échantillons de taille 2, n − 1 redonne σ²."""
+    from lmec.manga.vectoriel.catalogue import moyenne_ecart
+    assert moyenne_ecart([203, 199, 200, 197, 201]) == (200, 2)
+    assert moyenne_ecart([191, 203, 200, 197, 209]) == (200, 6)
+    assert moyenne_ecart([40, 70, 50, 100, 40, 70, 40, 70]) == (60, 20)
+    pop = [3, 6, 9]
+    carres = [(a - (a + b) / 2) ** 2 + (b - (a + b) / 2) ** 2 for a in pop for b in pop]
+    sigma2 = moyenne_ecart(pop)[1] ** 2
+    assert abs(sum(carres) / 9 - sigma2) < 1e-9                            # division par n − 1 = 1
+    assert abs(sum(c / 2 for c in carres) / 9 - sigma2 / 2) < 1e-9         # division par n = 2 : trop petit
 
 
 def test_animation_inconnue_refusee():

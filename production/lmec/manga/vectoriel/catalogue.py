@@ -210,6 +210,78 @@ def boite_moustaches(d: dict) -> int:
     return 4 if len(d["series"]) == 1 else 3
 
 
+def moyenne_ecart(valeurs) -> tuple[float, float]:
+    """Moyenne et écart-type d'une série complète (division par n), convention de la vidéo 9."""
+    m = sum(valeurs) / len(valeurs)
+    return m, math.sqrt(sum((v - m) ** 2 for v in valeurs) / len(valeurs))
+
+
+def carres_ecarts(d: dict) -> int:
+    """La variance en image : chaque écart à la moyenne devient le côté d'un carré, on prend le carré moyen, et son
+    côté est l'écart-type. Étapes : points et moyenne ; écarts ; carrés ; carré moyen (variance) ; côté (écart-type)."""
+    _exiger(d, "valeurs")
+    v = d["valeurs"]
+    if not 2 <= len(v) <= 6 or len(set(v)) == 1:
+        raise PageInvalide("vecto carres_ecarts : 2 à 6 valeurs, pas toutes égales")
+    m = sum(v) / len(v)
+    if abs(m - round(m, 2)) > 1e-9:
+        raise PageInvalide("vecto carres_ecarts : moyenne à deux décimales au plus")
+    return 5
+
+
+def bandes_ecart_type(d: dict) -> int:
+    """Une ou deux séries sur le même axe, avec la bande « moyenne plus ou moins un écart-type ». Étapes : points de
+    toutes les séries ; puis une par bande."""
+    _exiger(d, "series", "axe")
+    _axe(d["axe"], "des valeurs")
+    if not 1 <= len(d["series"]) <= 2:
+        raise PageInvalide("vecto bandes_ecart_type : une ou deux séries")
+    for s in d["series"]:
+        _exiger(s, "nom", "valeurs")
+        m, e = moyenne_ecart(s["valeurs"])
+        if not all(d["axe"]["min"] <= x <= d["axe"]["max"] for x in [*s["valeurs"], m - e, m + e]):
+            raise PageInvalide("vecto bandes_ecart_type : valeurs et bandes sur l'axe")
+    return 1 + len(d["series"])
+
+
+def changement_unite(d: dict) -> int:
+    """Effet de x + b et de a·x sur la moyenne et l'écart-type. Étapes : série de départ ; série décalée de `plus`
+    (même écart-type) ; série multipliée par `fois` (écart-type multiplié)."""
+    _exiger(d, "valeurs", "plus", "fois", "axe")
+    _axe(d["axe"], "des valeurs")
+    if d["plus"] <= 0 or d["fois"] <= 0 or not 2 <= len(d["valeurs"]) <= 10:
+        raise PageInvalide("vecto changement_unite : 2 à 10 valeurs, `plus` et `fois` positifs")
+    for x in d["valeurs"]:
+        if not all(d["axe"]["min"] <= y <= d["axe"]["max"] for y in (x, x + d["plus"], d["fois"] * x)):
+            raise PageInvalide("vecto changement_unite : valeurs transformées hors de l'axe")
+    return 3
+
+
+def echantillons_n1(d: dict) -> int:
+    """Pourquoi n − 1 : tous les échantillons de deux valeurs (avec remise) d'une petite population ; la moyenne des
+    variances divisées par n est trop petite, celle divisée par n − 1 redonne la variance de la population.
+    Étapes : population ; échantillons ; division par n ; division par n − 1."""
+    _exiger(d, "population")
+    if len(d["population"]) != 3 or len(set(d["population"])) != 3:
+        raise PageInvalide("vecto echantillons_n1 : population de 3 valeurs différentes")
+    return 4
+
+
+def score_z(d: dict) -> int:
+    """Une ou deux valeurs lues sur l'axe de leur série (gradué en moyenne + k écarts-types), puis sur l'échelle des
+    scores z. `series` : [{nom, moyenne, ecart, valeur, etiquette}] ; `gagnant` : indice mis en avant.
+    Étapes : une par axe, puis une par score z."""
+    _exiger(d, "series")
+    if not 1 <= len(d["series"]) <= 2:
+        raise PageInvalide("vecto score_z : une ou deux séries")
+    for s in d["series"]:
+        _exiger(s, "nom", "moyenne", "ecart", "valeur", "etiquette")
+        if s["ecart"] <= 0 or abs(s["valeur"] - s["moyenne"]) > 3 * s["ecart"]:
+            raise PageInvalide("vecto score_z : écart-type positif, valeur à moins de 3 écarts-types de la moyenne")
+    return 2 * len(d["series"])
+
+
 ANIMATIONS = {f.__name__: f for f in (axe_tronque, double_echelle, surface, puissances_10, somme, ecarts_moyenne,
                                       fraction_grille, histogramme, quantiles_rangs, quantile_cumule,
-                                      dispersion, boite_moustaches)}
+                                      dispersion, boite_moustaches, carres_ecarts, bandes_ecart_type,
+                                      changement_unite, echantillons_n1, score_z)}
