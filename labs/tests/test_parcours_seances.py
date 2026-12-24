@@ -434,3 +434,81 @@ def test_excel_2_04_s01_quiz():
     assert q[1]["options"][q[1]["reponse"]] == ("VRAI" if (5 > 3 and 2 > 4) else "FAUX")
     assert q[2]["options"][q[2]["reponse"]] == ("VRAI" if (5 > 3 or 2 > 4) else "FAUX")
     assert "ET(C2&gt;=25;D2=0)" in q[3]["options"][q[3]["reponse"]]
+
+
+# --- Séances 5 (24/12/2026) ------------------------------------------------------------------------------------
+
+def test_stat_06_s01_calcul():
+    calc = _etape("statistique", "stat-06/s01", "calcul")
+    bornes = [(0, 10), (10, 20), (20, 40), (40, 80)]
+    assert calc["donnees"]["entetes"][1:] == [f"[{a} ; {b}[" for a, b in bornes]
+    n = [int(_nombre(x)) for x in calc["donnees"]["lignes"][0][1:]]
+    f = [x / sum(n) for x in n]
+    attendu = {"freq2": f[1], "cumul2": f[0] + f[1], "dens3": f[2] / (40 - 20), "dens4": f[3] / (80 - 40),
+               "part20": f[2] + f[3]}
+    for champ in calc["champs"]:
+        assert isclose(champ["valeur"], attendu[champ["cle"]], abs_tol=1e-9), champ["cle"]
+
+
+def test_stat_06_s01_quiz():
+    q = _etape("statistique", "stat-06/s01", "quiz")["questions"]
+    assert q[0]["options"][q[0]["reponse"]] == f"{12 / 50:.2f}".replace(".", ",")
+    assert 30 / 10 > 40 / 20 and q[2]["options"][q[2]["reponse"]].startswith("[0 ; 10[")
+
+
+def test_proba_05_s01_calcul():
+    calc = _etape("probabilites", "proba-05/s01", "calcul")
+    parts, sachant = ([_nombre(x) for x in l[1:]] for l in calc["donnees"]["lignes"])
+    assert isclose(sum(parts), 1)
+    chemins = [p * s for p, s in zip(parts, sachant)]
+    ps = sum(chemins)
+    attendu = {"p_s": ps, "risque": chemins[2] / ps, "prudent": chemins[0] / ps, "pas_s": 1 - ps}
+    for champ in calc["champs"]:
+        assert isclose(champ["valeur"], attendu[champ["cle"]], abs_tol=1e-6), champ["cle"]
+
+
+def test_proba_05_s01_quiz():
+    q = _etape("probabilites", "proba-05/s01", "quiz")["questions"]
+    pa = 0.4 * 0.5 + 0.6 * 0.2
+    assert q[0]["options"][q[0]["reponse"]] == f"{pa:.2f}".replace(".", ",")
+    assert q[1]["options"][q[1]["reponse"]] == f"{0.2 / pa:.3f}".replace(".", ",")
+    ppv = 0.01 * 0.9 / (0.01 * 0.9 + 0.99 * 0.05)
+    assert q[2]["options"][q[2]["reponse"]] == f"environ {ppv:.2f}".replace(".", ",")
+
+
+def test_math_05_s01_calcul():
+    calc = _etape("mathematiques", "math-05/s01", "calcul")
+    (_, a, b, e), (_, c, d, f) = ([int(_nombre(x)) for x in l] for l in calc["donnees"]["lignes"])
+    det = a * d - b * c
+    x, y = (d * e - b * f) / det, (a * f - c * e) / det
+    assert isclose(a * x + b * y, e) and isclose(c * x + d * y, f)
+    attendu = {"det": det, "x": x, "y": y, "a2_21": c * a + d * c}
+    for champ in calc["champs"]:
+        assert isclose(champ["valeur"], attendu[champ["cle"]], abs_tol=1e-9), champ["cle"]
+
+
+def test_math_05_s01_quiz():
+    q = _etape("mathematiques", "math-05/s01", "quiz")["questions"]
+    assert q[0]["options"][q[0]["reponse"]] == str(2 * 3 - 5 * 1)
+    assert q[1]["options"][q[1]["reponse"]] == "2 × 4"
+    A, B = [[1, 1], [0, 1]], [[1, 0], [1, 1]]
+    mul = lambda X, Y: [[sum(X[i][k] * Y[k][j] for k in range(2)) for j in range(2)] for i in range(2)]
+    assert mul(A, B) == [[2, 1], [1, 1]] and mul(B, A) == [[1, 1], [1, 2]]
+
+
+def test_excel_2_05_s01_calcul():
+    calc = _etape("excel", "xl-2-05/s01", "calcul")
+    valeurs = [_nombre(x) for x in calc["donnees"]["lignes"][0][1:]]
+    primes, total, taux = valeurs[:5], valeurs[5], valeurs[6]
+    assert sum(primes) == total
+    attendu = {"d2": primes[0] / total, "d5": primes[3] / total, "e6": primes[4] * (1 + taux),
+               "somme_e": sum(p * (1 + taux) for p in primes)}
+    for champ in calc["champs"]:
+        assert isclose(champ["valeur"], attendu[champ["cle"]], abs_tol=1e-9), champ["cle"]
+
+
+def test_excel_2_05_s01_quiz():
+    q = _etape("excel", "xl-2-05/s01", "quiz")["questions"]
+    assert q[0]["options"][q[0]["reponse"]] == "<code>=C4/$C$7</code>"
+    assert q[1]["options"][q[1]["reponse"]] == "<code>=$A3*C$1</code>"
+    assert q[2]["options"][q[2]["reponse"]] == "4"

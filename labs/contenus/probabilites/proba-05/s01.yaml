@@ -1,0 +1,149 @@
+# Séance 1 du module P05 (Arbres, probabilités totales et formule de Bayes), Parcours probabilités (JG, 24/12/2026).
+# Exemple fictif : Actu-Basics Assurance, une entreprise fictive. Les chiffres sont recalculés par tests/test_parcours_seances.py.
+# La vidéo manga 5 du parcours sera ajoutée ici (étape « video » et bloc actu_basics) dès sa sortie sur YouTube.
+id: proba-05/s01
+module: proba-05
+titre: "Arbres, formule des probabilités totales et formule de Bayes"
+en: "Trees, the law of total probability and Bayes' theorem"
+duree: 24
+
+etapes:
+  - type: rappel
+    titre: "Le rappel"
+    minutes: 8
+    blocs:
+      - p: >-
+          <b>Partition.</b> Des événements $B_1, \ldots, B_k$ forment une <b>partition</b> <i>(partition)</i> de l'univers
+          s'ils sont deux à deux incompatibles et si leur union est l'univers : chaque issue tombe dans exactement un $B_i$.
+          Dans un <b>arbre</b> <i>(tree diagram)</i>, ce sont les branches qui partent d'un même nœud ; leurs probabilités
+          somment à 1.
+      - p: >-
+          <b>Formule des probabilités totales</b> <i>(law of total probability)</i>. Avec la règle du produit (module P04),
+          chaque chemin vaut $P(B_i)\,P(A \mid B_i)$, et on additionne les chemins qui mènent à $A$ :
+      - formule: |
+          P(A) = \sum_{i=1}^{k} P(B_i)\,P(A \mid B_i)
+      - p: >-
+          <b>Formule de Bayes</b> <i>(Bayes' theorem)</i>. Elle retourne le conditionnement : connaissant $A$, quelle est la
+          probabilité de chaque $B_j$ ?
+      - formule: |
+          P(B_j \mid A) = \frac{P(B_j)\,P(A \mid B_j)}{\sum_{i} P(B_i)\,P(A \mid B_i)}
+      - p: >-
+          En clair : parmi tous les chemins qui mènent à $A$, quelle part passe par $B_j$ ? Le numérateur est ce chemin, le
+          dénominateur est $P(A)$. On appelle $P(B_j)$ la probabilité <b>a priori</b> et $P(B_j \mid A)$ la probabilité
+          <b>a posteriori</b>.
+      - note: >-
+          Erreur fréquente : confondre $P(A \mid B)$ et $P(B \mid A)$. Un test qui détecte 90 % des malades peut donner
+          surtout des faux positifs si la maladie est rare : seule la formule de Bayes répond à « suis-je malade, sachant
+          que mon test est positif ? ».
+      - sources:
+          - {titre: "Parcours probabilités, plan de la vidéo 5", detail: "Arbres, probabilités totales, formule de Bayes"}
+          - {titre: "SOA, examen P (Probability)", url: "https://www.soa.org/education/exam-req/edu-exam-p-detail/", detail: "Probabilités totales et formule de Bayes, très présentes à l'examen"}
+
+  - type: quiz
+    titre: "Vérifie"
+    minutes: 3
+    intro: "Quatre questions. Dessine l'arbre avant de calculer."
+    questions:
+      - q: "P(B) = 0,4, P(A | B) = 0,5 et P(A | B̄) = 0,2. Que vaut P(A) ?"
+        options: ["0,7", "0,32", "0,35"]
+        reponse: 1
+        pourquoi:
+          rappel: >-
+            On additionne les deux chemins qui mènent à $A$.
+          formule: |-
+            P(B)\,P(A \mid B) + P(\bar{B})\,P(A \mid \bar{B})
+          exemple: >-
+            $0{,}4 \times 0{,}5 + 0{,}6 \times 0{,}2 = 0{,}2 + 0{,}12 = 0{,}32$.
+          piege: >-
+            0,7 additionne les deux probabilités conditionnelles ; 0,35 en fait la moyenne sans les pondérer.
+      - q: "Même situation. Que vaut P(B | A) ?"
+        options: ["0,625", "0,5", "0,2"]
+        reponse: 0
+        pourquoi:
+          rappel: >-
+            Formule de Bayes : le chemin par $B$, divisé par $P(A)$.
+          formule: |-
+            \frac{P(B)\,P(A \mid B)}{P(A)}
+          exemple: >-
+            $0{,}2 / 0{,}32 = 0{,}625$.
+          piege: >-
+            0,5 est $P(A \mid B)$, la probabilité dans l'autre sens.
+      - q: "Une maladie touche 1 % des gens. Le test est positif chez 90 % des malades et chez 5 % des non-malades. Si ton test est positif, quelle est environ la probabilité que tu sois malade ?"
+        options: ["environ 0,90", "environ 0,15", "environ 0,05"]
+        reponse: 1
+        pourquoi:
+          rappel: >-
+            On applique Bayes avec la partition malade, non malade.
+          formule: |-
+            \frac{0{,}01 \times 0{,}9}{0{,}01 \times 0{,}9 + 0{,}99 \times 0{,}05}
+          exemple: >-
+            $\frac{0{,}009}{0{,}009 + 0{,}0495} = \frac{0{,}009}{0{,}0585} \approx 0{,}154$.
+          piege: >-
+            0,90 est la probabilité d'un test positif sachant qu'on est malade, pas l'inverse.
+      - q: "Dans un arbre, que vaut la somme des probabilités des branches qui partent d'un même nœud ?"
+        options: ["1", "0", "le nombre de branches"]
+        reponse: 0
+        pourquoi:
+          rappel: >-
+            Les branches d'un nœud forment une partition : l'une d'elles se produit forcément.
+          formule: |-
+            \sum_i P(B_i) = 1
+          exemple: >-
+            Prudent 0,5, moyen 0,3, risqué 0,2 : $0{,}5 + 0{,}3 + 0{,}2 = 1$.
+          piege: >-
+            Si la somme ne vaut pas 1, une branche manque ou une probabilité est fausse.
+
+  - type: calcul
+    titre: "À la main"
+    minutes: 5
+    intro: >-
+      Actu-Basics Assurance, une entreprise fictive, classe ses conducteurs en trois profils. On tire un conducteur au
+      hasard ; $S$ : il a un sinistre dans l'année. Calcule $P(S)$, puis, sachant qu'il a eu un sinistre, la probabilité
+      qu'il soit risqué et celle qu'il soit prudent, et enfin $P(\bar{S})$.
+    donnees:
+      entetes: ['Profil', 'Prudent', 'Moyen', 'Risqué']
+      lignes: [['Part des conducteurs', '0,50', '0,30', '0,20'], ['P(S | profil)', '0,05', '0,10', '0,25']]
+    champs:
+      - {cle: p_s, libelle: '$P(S)$', valeur: 0.105, tolerance: 0.0005}
+      - {cle: risque, libelle: '$P(\text{risqué} \mid S)$', valeur: 0.476190, tolerance: 0.005}
+      - {cle: prudent, libelle: '$P(\text{prudent} \mid S)$', valeur: 0.238095, tolerance: 0.005}
+      - {cle: pas_s, libelle: '$P(\bar{S})$', valeur: 0.895, tolerance: 0.0005}
+    solution: |
+      Chemins : prudent $0{,}50 \times 0{,}05 = 0{,}025$ ; moyen $0{,}30 \times 0{,}10 = 0{,}03$ ; risqué $0{,}20 \times 0{,}25 = 0{,}05$.
+      $P(S) = 0{,}025 + 0{,}03 + 0{,}05 = 0{,}105$. $\quad$ $P(\text{risqué} \mid S) = \frac{0{,}05}{0{,}105} \approx 0{,}476$ ; $P(\text{prudent} \mid S) = \frac{0{,}025}{0{,}105} \approx 0{,}238$.
+      $P(\bar{S}) = 1 - 0{,}105 = 0{,}895$. Les risqués ne sont que 20 % des conducteurs, mais près de la moitié des sinistrés.
+
+  - type: code
+    titre: "À toi de coder"
+    minutes: 6
+    intro: "Écris le corps des trois fonctions, sans IA. Les tests doivent tous passer."
+    fichier: exercices/proba_05/s01_bayes.py
+    depart: |
+      def total_probability(priors, likelihoods):
+          """P(A) = sum of P(B_i) x P(A | B_i) over a partition."""
+          raise NotImplementedError
+
+      def posteriors(priors, likelihoods):
+          """List of P(B_i | A) for every i, by Bayes' theorem."""
+          raise NotImplementedError
+
+      def positive_predictive_value(prevalence, sensitivity, false_positive_rate):
+          """P(ill | positive test) for a screening test."""
+          raise NotImplementedError
+    tests:
+      - {nom: 'Probabilité d’un sinistre : 0,105', expr: "abs(total_probability([0.5, 0.3, 0.2], [0.05, 0.10, 0.25]) - 0.105) < 1e-12"}
+      - {nom: 'Profils sachant un sinistre : 0,238 ; 0,286 ; 0,476', expr: "all(abs(a - b) < 1e-12 for a, b in zip(posteriors([0.5, 0.3, 0.2], [0.05, 0.10, 0.25]), [0.025 / 0.105, 0.03 / 0.105, 0.05 / 0.105]))"}
+      - {nom: 'Les probabilités a posteriori somment à 1', expr: "abs(sum(posteriors([0.1, 0.6, 0.3], [0.9, 0.2, 0.4])) - 1) < 1e-12"}
+      - {nom: 'Test positif, maladie à 1 % : environ 0,154', expr: "abs(positive_predictive_value(0.01, 0.9, 0.05) - 0.009 / 0.0585) < 1e-12"}
+
+  - type: vocabulaire
+    titre: "Vocabulary"
+    minutes: 1
+    intro: "Clique sur une carte : le terme anglais et une phrase d'entretien d'embauche."
+    cartes:
+      - ["Arbre de probabilités", "tree diagram", "I always draw a tree diagram before applying Bayes."]
+      - ["Partition", "partition", "The three driver profiles form a partition of the portfolio."]
+      - ["Probabilités totales", "law of total probability", "By the law of total probability, the claim rate is 10.5%."]
+      - ["Formule de Bayes", "Bayes' theorem", "Bayes' theorem turns P of claim given risky into P of risky given claim."]
+      - ["A priori, a posteriori", "prior, posterior", "The prior share of risky drivers is 20%, the posterior is 48%."]
+      - ["Faux positif", "false positive", "With a rare disease, most positive tests are false positives."]
