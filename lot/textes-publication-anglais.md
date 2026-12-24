@@ -100,7 +100,7 @@ In this lesson:
 • a real conversation, then your turn to practise
 
 Full lesson with audio, exercises and review cards:
-https://johngab7.github.io/JG-s-Learning-English/en/lessons/a1-001/
+https://jg-s-learning-english.pages.dev/en/lessons/a1-001/
 
 Next lesson: Introducing yourself (A1-002).
 
@@ -135,7 +135,7 @@ In this lesson:
 • a real conversation, then your turn to practise
 
 Full lesson with audio, exercises and review cards:
-https://johngab7.github.io/JG-s-Learning-English/en/lessons/a2-041/
+https://jg-s-learning-english.pages.dev/en/lessons/a2-041/
 
 Next lesson: The past simple: irregular verbs (A2-042).
 
@@ -170,7 +170,7 @@ In this lesson:
 • a real conversation, then your turn to practise
 
 Full lesson with audio, exercises and review cards:
-https://johngab7.github.io/JG-s-Learning-English/en/lessons/a1-002/
+https://jg-s-learning-english.pages.dev/en/lessons/a1-002/
 
 Next lesson: Numbers from 0 to 20 (A1-003).
 
@@ -205,7 +205,7 @@ In this lesson:
 • a real conversation, then your turn to practise
 
 Full lesson with audio, exercises and review cards:
-https://johngab7.github.io/JG-s-Learning-English/en/lessons/a1-003/
+https://jg-s-learning-english.pages.dev/en/lessons/a1-003/
 
 Next lesson: "To be": negatives and questions (A1-004).
 
@@ -240,7 +240,7 @@ In this lesson:
 • a real conversation, then your turn to practise
 
 Full lesson with audio, exercises and review cards:
-https://johngab7.github.io/JG-s-Learning-English/en/lessons/a1-004/
+https://jg-s-learning-english.pages.dev/en/lessons/a1-004/
 
 Next lesson: "Have got" (A1-005).
 
@@ -275,7 +275,7 @@ In this lesson:
 • a real conversation, then your turn to practise
 
 Full lesson with audio, exercises and review cards:
-https://johngab7.github.io/JG-s-Learning-English/en/lessons/a1-005/
+https://jg-s-learning-english.pages.dev/en/lessons/a1-005/
 
 Next lesson: The past simple: regular verbs (A2-041).
 
@@ -310,7 +310,7 @@ In this lesson:
 • a real conversation, then your turn to practise
 
 Full lesson with audio, exercises and review cards:
-https://johngab7.github.io/JG-s-Learning-English/en/lessons/a2-042/
+https://jg-s-learning-english.pages.dev/en/lessons/a2-042/
 
 Next lesson: The past continuous (A2-043).
 
@@ -345,7 +345,7 @@ In this lesson:
 • a real conversation, then your turn to practise
 
 Full lesson with audio, exercises and review cards:
-https://johngab7.github.io/JG-s-Learning-English/en/lessons/a2-043/
+https://jg-s-learning-english.pages.dev/en/lessons/a2-043/
 
 Next lesson: "Used to" (A2-044).
 
@@ -380,7 +380,7 @@ In this lesson:
 • a real conversation, then your turn to practise
 
 Full lesson with audio, exercises and review cards:
-https://johngab7.github.io/JG-s-Learning-English/en/lessons/a2-044/
+https://jg-s-learning-english.pages.dev/en/lessons/a2-044/
 
 Next lesson: "Be going to" (A2-045).
 
@@ -415,7 +415,7 @@ In this lesson:
 • a real conversation, then your turn to practise
 
 Full lesson with audio, exercises and review cards:
-https://johngab7.github.io/JG-s-Learning-English/en/lessons/a2-045/
+https://jg-s-learning-english.pages.dev/en/lessons/a2-045/
 
 Next lesson: Comparatives (A2-046).
 
@@ -450,7 +450,7 @@ In this lesson:
 • a real conversation in a bakery, then your turn to practise
 
 Full lesson with audio, exercises and review cards:
-https://johngab7.github.io/JG-s-Learning-English/en/lessons/a1-006/
+https://jg-s-learning-english.pages.dev/en/lessons/a1-006/
 
 Next lesson: Adverbs of frequency (A1-007).
 
@@ -485,7 +485,7 @@ In this lesson:
 • a real conversation with a fitness coach, then your turn to practise
 
 Full lesson with audio, exercises and review cards:
-https://johngab7.github.io/JG-s-Learning-English/en/lessons/a1-007/
+https://jg-s-learning-english.pages.dev/en/lessons/a1-007/
 
 Next lesson: The present continuous (A1-008).
 
@@ -520,7 +520,7 @@ In this lesson:
 • a real phone conversation, then your turn to practise
 
 Full lesson with audio, exercises and review cards:
-https://johngab7.github.io/JG-s-Learning-English/en/lessons/a1-008/
+https://jg-s-learning-english.pages.dev/en/lessons/a1-008/
 
 Next lesson: Present simple or present continuous? (A1-009).
 
@@ -555,7 +555,7 @@ In this lesson:
 • a real conversation on a train, then your turn to practise
 
 Full lesson with audio, exercises and review cards:
-https://johngab7.github.io/JG-s-Learning-English/en/lessons/a1-009/
+https://jg-s-learning-english.pages.dev/en/lessons/a1-009/
 
 Next lesson: Subject and object pronouns (A1-010).
 
@@ -590,7 +590,7 @@ In this lesson:
 • a real conversation about a birthday party, then your turn to practise
 
 Full lesson with audio, exercises and review cards:
-https://johngab7.github.io/JG-s-Learning-English/en/lessons/a1-010/
+https://jg-s-learning-english.pages.dev/en/lessons/a1-010/
 
 Next lesson: Articles: a, an, the (A1-011).
 
@@ -625,7 +625,7 @@ In this lesson:
 • a real conversation in Brussels, then your turn to practise
 
 Full lesson with audio, exercises and review cards:
-https://johngab7.github.io/JG-s-Learning-English/en/lessons/a1-011/
+https://jg-s-learning-english.pages.dev/en/lessons/a1-011/
 
 Next lesson: Plural nouns (A1-012).
 
@@ -660,7 +660,7 @@ In this lesson:
 • irregular plurals: men, women, children, feet, teeth, people
 
 Full lesson with audio, exercises and review cards:
-https://johngab7.github.io/JG-s-Learning-English/en/lessons/a1-012/
+https://jg-s-learning-english.pages.dev/en/lessons/a1-012/
 
 Next lesson: This, that, these, those (A1-013).
 
@@ -695,7 +695,7 @@ In this lesson:
 • a real conversation at a market in Yaoundé, then your turn to practise
 
 Full lesson with audio, exercises and review cards:
-https://johngab7.github.io/JG-s-Learning-English/en/lessons/a1-013/
+https://jg-s-learning-english.pages.dev/en/lessons/a1-013/
 
 Next lesson: Possessive adjectives (A1-014).
 
@@ -730,7 +730,7 @@ In this lesson:
 • a real conversation, then your turn to practise
 
 Full lesson with audio, exercises and review cards:
-https://johngab7.github.io/JG-s-Learning-English/en/lessons/a1-014/
+https://jg-s-learning-english.pages.dev/en/lessons/a1-014/
 
 Next lesson: The possessive 's (A1-015).
 
@@ -765,7 +765,7 @@ In this lesson:
 • a real conversation after a party, then your turn to practise
 
 Full lesson with audio, exercises and review cards:
-https://johngab7.github.io/JG-s-Learning-English/en/lessons/a1-015/
+https://jg-s-learning-english.pages.dev/en/lessons/a1-015/
 
 Next lesson: There is / there are (A1-016).
 
@@ -800,7 +800,7 @@ In this lesson:
 • there, their or they're?
 
 Full lesson with audio, exercises and review cards:
-https://johngab7.github.io/JG-s-Learning-English/en/lessons/a1-016/
+https://jg-s-learning-english.pages.dev/en/lessons/a1-016/
 
 Next lesson: Prepositions of place (A1-017).
 
@@ -835,7 +835,7 @@ In this lesson:
 • on the bus, in the car
 
 Full lesson with audio, exercises and review cards:
-https://johngab7.github.io/JG-s-Learning-English/en/lessons/a1-017/
+https://jg-s-learning-english.pages.dev/en/lessons/a1-017/
 
 Next lesson: Prepositions of time (A1-018).
 
@@ -870,7 +870,7 @@ In this lesson:
 • no preposition before next, last, this, every
 
 Full lesson with audio, exercises and review cards:
-https://johngab7.github.io/JG-s-Learning-English/en/lessons/a1-018/
+https://jg-s-learning-english.pages.dev/en/lessons/a1-018/
 
 Next lesson: The alphabet and spelling your name (A1-019).
 
@@ -905,7 +905,7 @@ In this lesson:
 • the phone alphabet: Alpha, Bravo, Charlie…
 
 Full lesson with audio, exercises and review cards:
-https://johngab7.github.io/JG-s-Learning-English/en/lessons/a1-019/
+https://jg-s-learning-english.pages.dev/en/lessons/a1-019/
 
 Next lesson: Numbers from 20 to 1,000 (A1-020).
 
@@ -940,7 +940,7 @@ In this lesson:
 • prices: £4.50 = four pounds fifty
 
 Full lesson with audio, exercises and review cards:
-https://johngab7.github.io/JG-s-Learning-English/en/lessons/a1-020/
+https://jg-s-learning-english.pages.dev/en/lessons/a1-020/
 
 Next lesson: Telling the time (A1-021).
 
@@ -975,7 +975,7 @@ In this lesson:
 • a real conversation, then your turn to practise
 
 Full lesson with audio, exercises and review cards:
-https://johngab7.github.io/JG-s-Learning-English/en/lessons/a1-021/
+https://jg-s-learning-english.pages.dev/en/lessons/a1-021/
 
 Next lesson: Days, months and dates (A1-022).
 
@@ -1010,7 +1010,7 @@ In this lesson:
 • yesterday, today, tomorrow
 
 Full lesson with audio, exercises and review cards:
-https://johngab7.github.io/JG-s-Learning-English/en/lessons/a1-022/
+https://jg-s-learning-english.pages.dev/en/lessons/a1-022/
 
 Next lesson: Family (A1-023).
 
@@ -1045,7 +1045,7 @@ In this lesson:
 • a real conversation in Brussels, then your turn to practise
 
 Full lesson with audio, exercises and review cards:
-https://johngab7.github.io/JG-s-Learning-English/en/lessons/a1-023/
+https://jg-s-learning-english.pages.dev/en/lessons/a1-023/
 
 Next lesson: Describing a person (A1-024).
 
@@ -1080,7 +1080,7 @@ In this lesson:
 • the order of adjectives, then your turn to practise
 
 Full lesson with audio, exercises and review cards:
-https://johngab7.github.io/JG-s-Learning-English/en/lessons/a1-024/
+https://jg-s-learning-english.pages.dev/en/lessons/a1-024/
 
 Next lesson: Colours and clothes (A1-025).
 
@@ -1115,7 +1115,7 @@ In this lesson:
 • British and American words: trousers / pants, trainers / sneakers
 
 Full lesson with audio, exercises and review cards:
-https://johngab7.github.io/JG-s-Learning-English/en/lessons/a1-025/
+https://jg-s-learning-english.pages.dev/en/lessons/a1-025/
 
 Next lesson: Food and meals (A1-026).
 
@@ -1150,7 +1150,7 @@ In this lesson:
 • a real conversation in a restaurant, then your turn to practise
 
 Full lesson with audio, exercises and review cards:
-https://johngab7.github.io/JG-s-Learning-English/en/lessons/a1-026/
+https://jg-s-learning-english.pages.dev/en/lessons/a1-026/
 
 Next lesson: The home and its rooms (A1-027).
 
@@ -1185,7 +1185,7 @@ In this lesson:
 • go home, at home (no "to", no article)
 
 Full lesson with audio, exercises and review cards:
-https://johngab7.github.io/JG-s-Learning-English/en/lessons/a1-027/
+https://jg-s-learning-english.pages.dev/en/lessons/a1-027/
 
 Next lesson: Can / can't (A1-028).
 
@@ -1220,7 +1220,7 @@ In this lesson:
 • pronunciation: weak "can" in sentences, strong "can't"
 
 Full lesson with audio, exercises and review cards:
-https://johngab7.github.io/JG-s-Learning-English/en/lessons/a1-028/
+https://jg-s-learning-english.pages.dev/en/lessons/a1-028/
 
 Next lesson: Wh- questions (A1-029).
 
@@ -1255,7 +1255,7 @@ In this lesson:
 • a real conversation, then your turn to practise
 
 Full lesson with audio, exercises and review cards:
-https://johngab7.github.io/JG-s-Learning-English/en/lessons/a1-029/
+https://jg-s-learning-english.pages.dev/en/lessons/a1-029/
 
 Next lesson: How much / how many (A1-030).
 
@@ -1290,7 +1290,7 @@ In this lesson:
 • a real conversation at a market, then your turn to practise
 
 Full lesson with audio, exercises and review cards:
-https://johngab7.github.io/JG-s-Learning-English/en/lessons/a1-030/
+https://jg-s-learning-english.pages.dev/en/lessons/a1-030/
 
 Next lesson: Some and any (A1-031).
 
@@ -1325,7 +1325,7 @@ In this lesson:
 • weak and strong pronunciation of some
 
 Full lesson with audio, exercises and review cards:
-https://johngab7.github.io/JG-s-Learning-English/en/lessons/a1-031/
+https://jg-s-learning-english.pages.dev/en/lessons/a1-031/
 
 Next lesson: The imperative (A1-032).
 
@@ -1360,7 +1360,7 @@ In this lesson:
 • directions: Go straight on, turn left
 
 Full lesson with audio, exercises and review cards:
-https://johngab7.github.io/JG-s-Learning-English/en/lessons/a1-032/
+https://jg-s-learning-english.pages.dev/en/lessons/a1-032/
 
 Next lesson: Like / love / hate + -ing (A1-033).
 
@@ -1395,7 +1395,7 @@ In this lesson:
 • the -ing sound /ɪŋ/
 
 Full lesson with audio, exercises and review cards:
-https://johngab7.github.io/JG-s-Learning-English/en/lessons/a1-033/
+https://jg-s-learning-english.pages.dev/en/lessons/a1-033/
 
 Next lesson: Would like (A1-034).
 
@@ -1430,7 +1430,7 @@ In this lesson:
 • the short form I'd: hard to hear, important to say
 
 Full lesson with audio, exercises and review cards:
-https://johngab7.github.io/JG-s-Learning-English/en/lessons/a1-034/
+https://jg-s-learning-english.pages.dev/en/lessons/a1-034/
 
 Next lesson: Adjectives: position and order (A1-035).
 
@@ -1465,7 +1465,7 @@ In this lesson:
 • a noun used as an adjective: a shoe shop, a bus stop
 
 Full lesson with audio, exercises and review cards:
-https://johngab7.github.io/JG-s-Learning-English/en/lessons/a1-035/
+https://jg-s-learning-english.pages.dev/en/lessons/a1-035/
 
 Next lesson: Linking words: and, but, because (A1-036).
 
@@ -1500,7 +1500,7 @@ In this lesson:
 • making longer, more natural sentences
 
 Full lesson with audio, exercises and review cards:
-https://johngab7.github.io/JG-s-Learning-English/en/lessons/a1-036/
+https://jg-s-learning-english.pages.dev/en/lessons/a1-036/
 
 Next lesson: Asking for directions (A1-037).
 
@@ -1535,7 +1535,7 @@ In this lesson:
 • checking you understand
 
 Full lesson with audio, exercises and review cards:
-https://johngab7.github.io/JG-s-Learning-English/en/lessons/a1-037/
+https://jg-s-learning-english.pages.dev/en/lessons/a1-037/
 
 Next lesson: Shopping (A1-038).
 
@@ -1570,7 +1570,7 @@ In this lesson:
 • returning things: Can I have a refund?
 
 Full lesson with audio, exercises and review cards:
-https://johngab7.github.io/JG-s-Learning-English/en/lessons/a1-038/
+https://jg-s-learning-english.pages.dev/en/lessons/a1-038/
 
 Next lesson: Past of "to be" (was / were) (A1-039).
 
@@ -1605,7 +1605,7 @@ In this lesson:
 • past time expressions: yesterday, last night, two days ago
 
 Full lesson with audio, exercises and review cards:
-https://johngab7.github.io/JG-s-Learning-English/en/lessons/a1-039/
+https://jg-s-learning-english.pages.dev/en/lessons/a1-039/
 
 Next lesson: A1 review and check (A1-040).
 
@@ -1641,7 +1641,7 @@ In this lesson:
 • checking your level
 
 Full lesson with audio, exercises and review cards:
-https://johngab7.github.io/JG-s-Learning-English/en/lessons/a1-040/
+https://jg-s-learning-english.pages.dev/en/lessons/a1-040/
 
 Next lesson: The past simple: regular verbs (A2-041).
 
