@@ -2558,8 +2558,91 @@ def ordre(o, d):
     return [e_F, e_max, e_min]
 
 
+# ---------------------------------------------------------------- paiement de l'assureur
+def paiement(o, d):
+    mn, lg = o.mn, o.lg
+    x0, y0, x1, y1 = o.zone
+    f, F, (lo, hi), esp = _densite(d)
+    S = lambda x: 1 - F(x)
+    fr_, u = float(d["franchise"]), d.get("plafond")
+    u = float(u) if u is not None else None
+    c = float(d.get("coassurance", 1))
+    if math.isinf(hi):
+        xmax = float(d.get("x_max", max((u or 0) * 1.25, fr_ * 3, 4 * esp if esp else 0)))
+    else:
+        xmax = float(d.get("x_max", hi * 1.1))
+    xmin = 0.0
+    gx0, gx1 = x0 + 150, x1 - 90
+    X = lambda x: gx0 + (x - xmin) / (xmax - xmin) * (gx1 - gx0)
+    hy0, hy1 = y0 + 40, y0 + (y1 - y0) * 0.36
+    by0, by1 = y0 + (y1 - y0) * 0.47, y1 - 160
+    pay = lambda x: c * max(0.0, min(x, u if u is not None else x) - fr_)
+    pmax = pay(xmax)
+    Yh = lambda v: hy1 - v / (pmax * 1.15 if pmax > 0 else 1) * (hy1 - hy0)
+    Yb = lambda v: by1 - v * (by1 - by0)
+    axe = lambda yb, yt: mn.VGroup(mn.Line(o.px(gx0, yb), o.px(gx1 + 20, yb), color=ENCRE, stroke_width=TRAIT),
+                                   mn.Line(o.px(gx0, yb), o.px(gx0, yt - 10), color=ENCRE, stroke_width=TRAIT))
+    axe_h, axe_b = axe(hy1, hy0), axe(by1, by0)
+    grad = mn.VGroup()
+    pas = pas_joli(xmax - xmin, 6)
+    t = pas
+    while t <= xmax + 1e-9:
+        grad.add(o.formule(_nbm(round(t, 6), lg, "card" if t >= 1000 else "x"), taille=26).move_to(o.px(X(t), by1 + 30)))
+        t += pas
+    grad.add(o.formule("1", taille=28).move_to(o.px(gx0 - 28, Yb(1))), o.formule("0", taille=28).move_to(o.px(gx0 - 28, by1)))
+    lab_S = o.formule(r"S(x)=P(X>x)", taille=34, couleur=BLEU).next_to(o.px(gx1, by0 - 20), mn.LEFT, buff=0)
+    lab_P = o.formule((rf"{_nbm(c, lg)}\times" if c != 1 else "") + (r"\text{paiement}" if lg == "fr" else r"\text{payment}"), taille=34, couleur=ALERTE)
+    lab_P.next_to(o.px(gx0 + 20, hy0), mn.RIGHT, buff=0)
+    xs = [xmin + (xmax - xmin) * i / 300 for i in range(301)]
+    courbe_S = mn.VMobject(color=BLEU, stroke_width=TRAIT).set_points_smoothly([o.px(X(x), Yb(S(x))) for x in xs])
+    pts_p = [o.px(X(0), Yh(0)), o.px(X(fr_), Yh(0))]
+    if u is not None and u < xmax:
+        pts_p += [o.px(X(u), Yh(pay(u))), o.px(X(xmax), Yh(pay(u)))]
+    else:
+        pts_p += [o.px(X(xmax), Yh(pay(xmax)))]
+    courbe_p = mn.VMobject(color=ALERTE, stroke_width=TRAIT).set_points_as_corners(pts_p)
+    reperes = mn.VGroup()
+    for v, nom in ((fr_, "d"), (u, "u")):
+        if v is not None and v < xmax:
+            reperes.add(mn.DashedLine(o.px(X(v), hy1), o.px(X(v), by1), color=GRIS, stroke_width=3),
+                        o.formule(nom, taille=34, couleur=ALERTE).move_to(o.px(X(v), by1 + 62)))
+    b = min(u, xmax) if u is not None else xmax
+    zs = [fr_ + (b - fr_) * i / 200 for i in range(201)]
+    aire = mn.Polygon(*([o.px(X(fr_), Yb(0))] + [o.px(X(z), Yb(S(z))) for z in zs] + [o.px(X(b), Yb(0))]),
+                      stroke_width=0, fill_color=OR, fill_opacity=0.85)
+    haut = u if u is not None else (hi if not math.isinf(hi) else None)
+    if haut is None:
+        n = 4000
+        top = fr_ + 60 * (esp if esp else xmax)
+    else:
+        n, top = 2000, haut
+    h = (top - fr_) / n
+    E = c * (S(fr_) + S(top) + sum((4 if i % 2 else 2) * S(fr_ + i * h) for i in range(1, n))) * h / 3
+    if d["loi"] == "exponentielle" and u is None:
+        E = c * math.exp(-float(d["lambda"]) * fr_) / float(d["lambda"])
+    pay_mot = "paiement" if lg == "fr" else "payment"
+    borne = r"\infty" if u is None else _nbm(u, lg, "card" if u >= 1000 else "x")
+    tex = (rf"E(\text{{{pay_mot}}})={_nbm(c, lg)}\int_{{{_nbm(fr_, lg, 'card' if fr_ >= 1000 else 'x')}}}^{{{borne}}}S(x)\,dx"
+           if c != 1 else
+           rf"E(\text{{{pay_mot}}})=\int_{{{_nbm(fr_, lg, 'card' if fr_ >= 1000 else 'x')}}}^{{{borne}}}S(x)\,dx")
+    tex += (r"\approx " if abs(round(E, 2) - E) > 1e-6 else "=") + _nbm(round(E, 2), lg, "x")
+    carte = o.carte(o.formule(tex, taille=40), fond=OR, marge=14).move_to(o.px((x0 + x1) / 2, y1 - 55))
+    o.dans_zone(carte)
+
+    def e_survie():
+        return o.Suite([[mn.Create(axe_b), mn.FadeIn(grad)], [mn.Create(courbe_S), mn.FadeIn(lab_S)]])
+
+    def e_paiement():
+        return o.Suite([[mn.Create(axe_h), mn.FadeIn(lab_P)], [mn.FadeIn(reperes)], [mn.Create(courbe_p)]])
+
+    def e_aire():
+        return o.Suite([[mn.FadeIn(aire)], [mn.FadeIn(carte, scale=1.15)]])
+
+    return [e_survie, e_paiement, e_aire]
+
+
 ANIMATIONS = {f.__name__: f for f in (axe_tronque, double_echelle, surface, puissances_10, somme, ecarts_moyenne,
                                       fraction_grille, histogramme, evenements, deux_des, frequence,
                                       arbre_choix, cases_choix, venn, anniversaires,
                                       tableau_croise, arbre_proba, loi_discrete, binomiale_arbre, loi_comptage, densite_aire,
-                                      loi_jointe, somme_iid, esperance_totale, repartition, fgm, integrale_double, ordre)}
+                                      loi_jointe, somme_iid, esperance_totale, repartition, fgm, integrale_double, ordre, paiement)}

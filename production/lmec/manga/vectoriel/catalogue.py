@@ -644,8 +644,29 @@ def ordre(d: dict) -> int:
     densite_aire(d2)
     return 3
 
+
+def paiement(d: dict) -> int:
+    """Paiement de l'assureur pour une perte X (lois de densite_aire : « exponentielle », « uniforme », « pareto »…),
+    avec une « franchise » d ≥ 0, un « plafond » u > d facultatif (montant de perte couvert au plus) et une
+    « coassurance » c dans ]0, 1] facultative : en haut, la fonction de paiement c (min(X, u) − d)+ ; en bas, la
+    fonction de survie S(x) = P(X > x) et l'aire entre d et u, qui vaut le paiement moyen par sinistre (fois c).
+    Étapes : survie ; fonction de paiement ; aire et paiement moyen."""
+    _exiger(d, "loi", "franchise")
+    nombre = lambda v: isinstance(v, (int, float)) and not isinstance(v, bool)
+    if not nombre(d["franchise"]) or d["franchise"] < 0:
+        raise PageInvalide("vecto paiement : franchise positive ou nulle")
+    if "plafond" in d and (not nombre(d["plafond"]) or d["plafond"] <= d["franchise"]):
+        raise PageInvalide("vecto paiement : plafond strictement supérieur à la franchise")
+    if "coassurance" in d and (not nombre(d["coassurance"]) or not 0 < d["coassurance"] <= 1):
+        raise PageInvalide("vecto paiement : coassurance dans ]0 ; 1]")
+    d2 = {k: v for k, v in d.items() if k not in ("franchise", "plafond", "coassurance", "x_max")}
+    d2["intervalle"] = [d["franchise"], d.get("plafond", "inf")]
+    d2["esperance"] = False
+    densite_aire(d2)
+    return 3
+
 ANIMATIONS = {f.__name__: f for f in (axe_tronque, double_echelle, surface, puissances_10, somme, ecarts_moyenne,
                                       fraction_grille, histogramme, evenements, deux_des, frequence,
                                       arbre_choix, cases_choix, venn, anniversaires, tableau_croise, arbre_proba, loi_discrete,
                                       binomiale_arbre, loi_comptage, densite_aire, loi_jointe,
-                                      somme_iid, esperance_totale, repartition, fgm, integrale_double, ordre)}
+                                      somme_iid, esperance_totale, repartition, fgm, integrale_double, ordre, paiement)}

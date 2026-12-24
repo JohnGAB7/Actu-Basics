@@ -1,0 +1,469 @@
+# Parcours probabilités, vidéo 19 (DEC-082, DEC-084) : « Probabilités et assurance : franchise, plafond et coassurance ».
+# Écrite le 24/12/2026 par le fil « Produire la suite du Parcours probabilités », réservée sur l'issue #88. Validée
+# d'office une fois bien produite (DEC-101). Niveau 3, vers l'examen P.
+# Compétences : espérance par la fonction de survie E(X) = intégrale de S (démontrée), paiement par sinistre et par
+# paiement avec une franchise, perte limitée min(X, u) et plafond, coassurance, ordre des opérations
+# Y = c (min(X, u) − d)+.
+# Prérequis : vidéo 6 (espérance), vidéo 9 (loi exponentielle, absence de mémoire), vidéo 10 (loi uniforme),
+# vidéo 14 (fonction de répartition, fonction de survie), vidéo 18 (mélanges, pour la synthèse orale seulement).
+# Format étudiant : 3 chapitres, définitions formelles puis explication simple, démonstration, exemples résolus,
+# erreurs fréquentes, exercices gradués jusqu'au type examen P, synthèse = accroche (DEC-067), résumé, question au
+# public, appel à l'action au tutoiement, salutations et « À suivre » (DEC-057).
+# Montants fictifs. Actu-Basics Assurance / Insurance : entreprise fictive, annoncée comme telle.
+# Images : toutes déjà dans la banque (DEC-055) : plan animé rue-ecole-matin ; décors bureau-assurance, rue-ecole,
+# salle-de-classe, bibliotheque ; objets voiture, moto-taxi, dossiers-sinistres, calculatrice. Sons : rue-matin,
+# bureau, salle-de-classe.
+# Animation vectorielle nouvelle : paiement (fonction de paiement et aire sous la fonction de survie).
+id: 2026-12-manga-proba-19-franchise-plafond-coassurance
+type_fiche: manga
+langues: [fr, en]
+competence:
+  fr: "Calculer le paiement moyen d'un assureur avec une franchise, un plafond et une coassurance, par sinistre et par paiement"
+  en: "Compute an insurer's expected payment with a deductible, a policy limit and coinsurance, per loss and per payment"
+validation:
+  statut: brouillon
+
+editions:
+  fr:
+    titre: "Franchise, plafond et coassurance : le paiement de l'assureur | Parcours probabilités 19"
+    miniature: "QUI PAIE QUOI ?"
+    description: >-
+      Dix-neuvième épisode du Parcours probabilités, du niveau bac jusqu'aux examens d'actuariat. Chez Actu-Basics
+      Assurance, une perte suit la loi exponentielle de moyenne 1 000 €, avec une franchise de 500 €, une perte
+      couverte jusqu'à 3 000 € et une coassurance de 80 % : combien l'assureur paie-t-il en moyenne par sinistre ?
+      Tu apprends à calculer une espérance par la fonction de survie (démontré et animé), puis la franchise, le
+      plafond et la coassurance, par sinistre et par paiement, comme à l'examen P. Actu-Basics Assurance est une
+      entreprise fictive. Définitions formelles, démonstration, erreurs fréquentes et exercices corrigés jusqu'au
+      type examen P. J'ai construit ce cours pour qu'un élève de terminale puisse aller, marche après marche,
+      jusqu'à l'examen P des actuaires.
+    hashtags: ["#probabilites", "#franchise", "#assurance", "#actuariat", "#examenP"]
+  en:
+    titre: "Deductibles, policy limits and coinsurance: the insurer's payment | Probability path 19"
+    miniature: "WHO PAYS WHAT?"
+    description: >-
+      Nineteenth episode of the Probability path, from high school to actuarial exams. At Actu-Basics Insurance, a
+      loss follows the exponential distribution with mean 1,000, with a deductible of 500, losses covered up to
+      3,000 and 80% coinsurance: how much does the insurer pay on average per loss? You learn to compute a mean
+      from the survival function (proven and animated), then deductibles, policy limits and coinsurance, per loss
+      and per payment, as in Exam P. Actu-Basics Insurance is a fictional company. Formal definitions, proof,
+      common mistakes and solved exercises up to Exam P level. I built this course so that a high school student
+      can climb, step by step, all the way to the actuarial Exam P.
+    hashtags: ["#probability", "#deductible", "#insurance", "#actuarial", "#SOAExamP"]
+
+pages:
+  # ------------------------------------------------------------------ ouverture
+  - type: scene
+    decor_video: rue-ecole-matin
+    ambiance: rue-matin
+    bruitages: [{nom: jingle, a: [-1, 0.0], volume: 2.5}]
+    pause_debut: 3.0
+    opacite_decor: 0.65
+    profondeur: 30
+    objets: [{nom: voiture, x: 880, y: 680, hauteur: 170, anim: trace, a: [1, 0.2]}, {nom: dossiers-sinistres, x: 1130, y: 690, hauteur: 160, anim: trace, a: [1, 0.5]}]
+    persos: [{nom: marvette-presente, x: 330, hauteur: 560}, {nom: john-reflechi, x: 1600, hauteur: 560, a: [1, 0.0]}]
+    bulles:
+      - {texte: {fr: "Et l'assureur, il paie combien ?", en: "And how much does the insurer pay?"}, x: 1280, y: 230, largeur: 420, a: [2, 0.2], queue: [0.8, 1.2]}
+    cartouche: {texte: {fr: "Perte exponentielle de moyenne 1 000 €. Franchise 500 €, perte couverte jusqu'à 3 000 €, coassurance 80 %. Paiement moyen de l'assureur par sinistre ?", en: "Exponential loss with mean 1,000. Deductible 500, losses covered up to 3,000, 80% coinsurance. Insurer's expected payment per loss?"}, a: [3, 0.3]}
+    voix:
+      fr: ["Bonjour et bienvenue dans le Parcours probabilités d'Actu-Basics ! Voici la dix-neuvième vidéo du parcours, sur la franchise, le plafond et la coassurance.",
+           "Retour dans la rue avec Marvette. Sa voiture est assurée chez Actu-Basics Assurance, une entreprise fictive. Le montant d'un sinistre suit la loi exponentielle de moyenne mille euros. Mais le contrat prévoit une franchise de cinq cents euros, une perte couverte jusqu'à trois mille euros, et l'assureur ne rembourse que quatre-vingts pour cent.",
+           "Marvette se demande ce que l'assureur paie vraiment. Et John doit fixer le prix du contrat, qui dépend du paiement moyen.",
+           "À la fin de cette vidéo, tu sauras résoudre cette question d'examen. Quel est le paiement moyen de l'assureur par sinistre ?"]
+      en: ["Hello and welcome to the Actu-Basics Probability path! This is the nineteenth video of the path, about deductibles, policy limits and coinsurance.",
+           "Back in the street with Marvette. Her car is insured with Actu-Basics Insurance, a fictional company. The amount of a loss follows the exponential distribution with mean one thousand. But the policy has a deductible of five hundred, losses are covered up to three thousand, and the insurer only reimburses eighty percent.",
+           "Marvette wonders what the insurer really pays. And John must set the price of the policy, which depends on the expected payment.",
+           "By the end of this video, you will solve this exam question. What is the insurer's expected payment per loss?"]
+
+  - type: scene
+    decor: bibliotheque
+    opacite_decor: 0.35
+    persos: [{nom: cubo-face, x: 960, hauteur: 520}]
+    bulles: [{texte: {fr: "Prérequis : vidéos 6, 9, 10 et 14 !", en: "Prerequisite: videos 6, 9, 10 and 14!"}, x: 960, y: 230, largeur: 680, a: [0, 0.2]}]
+    voix:
+      fr: ["Pour suivre cet épisode, tu as besoin de l'espérance de la vidéo six, des lois exponentielle et uniforme des vidéos neuf et dix, et de la fonction de survie de la vidéo quatorze. Nous les rappellerons à chaque calcul."]
+      en: ["To follow this episode, you need the mean of video six, the exponential and uniform distributions of videos nine and ten, and the survival function of video fourteen. We will recall them at each calculation."]
+
+  - type: scene
+    titre: {fr: "AU PROGRAMME", en: "WHAT YOU WILL LEARN"}
+    x_liste: 880
+    liste:
+      - {texte: {fr: "La franchise", en: "The deductible"}, a: [1, 0.0]}
+      - {texte: {fr: "Le plafond", en: "The policy limit"}, a: [2, 0.0]}
+      - {texte: {fr: "La coassurance", en: "Coinsurance"}, a: [3, 0.0]}
+    persos: [{nom: cubo-tableau, x: 370, hauteur: 340}]
+    voix:
+      fr: ["Voici les trois chapitres de cet épisode.",
+           "Un, la franchise, la part de chaque sinistre que l'assuré garde à sa charge.",
+           "Deux, le plafond, le montant au-delà duquel l'assureur ne paie plus.",
+           "Trois, la coassurance, le pourcentage remboursé, et l'ordre dans lequel on applique les trois."]
+      en: ["Here are the three chapters of this episode.",
+           "One, the deductible, the part of each loss that the policyholder keeps.",
+           "Two, the policy limit, the amount above which the insurer stops paying.",
+           "Three, coinsurance, the percentage reimbursed, and the order in which the three are applied."]
+
+  # ------------------------------------------------------------------ chapitre 1 · franchise
+  - type: scene
+    titre: {fr: "CHAPITRE 1", en: "CHAPTER 1"}
+    sous_titre: {fr: "la franchise", en: "the deductible"}
+    decor: bureau-assurance
+    decor_trace: true
+    ambiance: bureau
+    profondeur: 24
+    objets: [{nom: dossiers-sinistres, x: 1000, y: 690, hauteur: 160, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: andrea-presente, x: 330, hauteur: 560}, {nom: lina-reflechie, x: 1600, hauteur: 540, a: [1, 0.0]}]
+    bulles: [{texte: {fr: "Les petits sinistres, rien du tout ?", en: "Small losses, nothing at all?"}, x: 1280, y: 240, largeur: 440, a: [1, 0.2]}]
+    voix:
+      fr: ["Chapitre un. À la fin de ce chapitre, tu sauras calculer le paiement moyen avec une franchise. Au bureau, Andrea explique la franchise. Sur chaque sinistre, l'assuré paie lui-même les cinq cents premiers euros.",
+           "Lina comprend. Pour un sinistre de trois cents euros, l'assureur ne paie rien. Pour un sinistre de deux mille euros, il paie mille cinq cents euros."]
+      en: ["Chapter one. By the end of this chapter, you will be able to compute the expected payment with a deductible. At the office, Andrea explains the deductible. On each loss, the policyholder pays the first five hundred out of pocket.",
+           "Lina understands. For a loss of three hundred, the insurer pays nothing. For a loss of two thousand, it pays one thousand five hundred."]
+
+  - type: definition
+    style: tableau
+    perso_parle: false
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "franchise", en: "deductible"}
+    hypotheses:
+      fr: "Avec une franchise d, pour une perte X positive, l'assureur paie la partie de la perte qui dépasse d, et rien si la perte est sous d. Le paiement par sinistre est :"
+      en: "With a deductible d, for a positive loss X, the insurer pays the part of the loss above d, and nothing if the loss is below d. The payment per loss is:"
+    formule: 'Y_L=(X-d)_+=\max(X-d,\ 0)'
+    lecture: {fr: "Le paiement par sinistre vaut 0 pour les petites pertes", en: "The payment per loss is 0 for small losses"}
+    voix:
+      fr: ["Définition. Avec une franchise d, pour une perte X positive, l'assureur paie la partie de la perte qui dépasse d, et rien quand la perte est inférieure à d. Ce paiement par sinistre, noté Y L, est le maximum de X moins d et de zéro, qu'on écrit X moins d, partie positive.",
+           "En clair, on retire la franchise de la perte, et si le résultat est négatif, on le remplace par zéro. Pour une perte de trois cents euros, trois cents moins cinq cents donne moins deux cents, donc zéro. Pour deux mille euros, mille cinq cents."]
+      en: ["Definition. With a deductible d, for a positive loss X, the insurer pays the part of the loss above d, and nothing when the loss is below d. This payment per loss, written Y L, is the maximum of X minus d and zero, which we write X minus d, positive part.",
+           "Put simply, we subtract the deductible from the loss, and if the result is negative, we replace it with zero. For a loss of three hundred, three hundred minus five hundred gives minus two hundred, so zero. For two thousand, one thousand five hundred."]
+
+  - type: definition
+    style: tableau
+    perso_parle: false
+    titre: {fr: "THÉORÈME", en: "THEOREM"}
+    sous_titre: {fr: "l'espérance par la fonction de survie", en: "the mean from the survival function"}
+    hypotheses:
+      fr: "Pour une variable X positive, de fonction de survie S(x) = P(X > x), l'espérance est l'aire sous la fonction de survie. Avec une franchise d, on garde l'aire à droite de d :"
+      en: "For a positive variable X, with survival function S(x) = P(X > x), the mean is the area under the survival function. With a deductible d, we keep the area to the right of d:"
+    formule: 'E(X)=\int_0^{\infty}S(x)\,dx\qquad E\left((X-d)_+\right)=\int_d^{\infty}S(x)\,dx'
+    lecture: {fr: "Le paiement moyen est une aire sous la survie", en: "The expected payment is an area under the survival curve"}
+    voix:
+      fr: ["Théorème. Pour une variable X positive, de fonction de survie S de x égale probabilité que X dépasse x, l'espérance de X est l'intégrale de zéro à l'infini de S de x. Et avec une franchise d, l'espérance du paiement est l'intégrale de d à l'infini de S de x.",
+           "Démontrons-le. Une perte X est la longueur du segment de zéro à X. On la découpe en petits morceaux de longueur d x. Le morceau situé en x est compté seulement si la perte dépasse x, ce qui arrive avec la probabilité S de x. En moyenne, ce morceau apporte donc S de x fois d x. En additionnant tous les morceaux, l'espérance de X est l'aire sous S.",
+           "Avec la franchise, l'assureur ne paie que les morceaux situés au-delà de d. Son paiement moyen est l'aire sous S à droite de d."]
+      en: ["Theorem. For a positive variable X, with survival function S of x equal to the probability that X exceeds x, the mean of X is the integral from zero to infinity of S of x. And with a deductible d, the expected payment is the integral from d to infinity of S of x.",
+           "Let us prove it. A loss X is the length of the segment from zero to X. We cut it into small pieces of length d x. The piece located at x only counts if the loss exceeds x, which happens with probability S of x. On average, this piece therefore brings S of x times d x. Adding up all the pieces, the mean of X is the area under S.",
+           "With the deductible, the insurer only pays the pieces located beyond d. Its expected payment is the area under S to the right of d."]
+
+  - type: vecto
+    titre: {fr: "ANIMATION", en: "ANIMATION"}
+    sous_titre: {fr: "franchise de 500 €", en: "deductible of 500"}
+    animation: paiement
+    donnees: {loi: exponentielle, lambda: 0.001, franchise: 500, x_max: 4000}
+    etapes: [[0, 0.3], [1, 0.2], [2, 0.2]]
+    perso: andrea-presente
+    bulle: {fr: "L'aire dorée, c'est le paiement moyen !", en: "The golden area is the expected payment!"}
+    a_bulle: [2, 0.5]
+    voix:
+      fr: ["En bas, la fonction de survie de la perte, exponentielle de moyenne mille euros. Elle part de un et descend, S de x égale e puissance moins x sur mille.",
+           "En haut, le paiement de l'assureur en fonction de la perte. Il vaut zéro jusqu'à la franchise de cinq cents euros, puis il monte d'un euro par euro de perte.",
+           "Le paiement moyen par sinistre est l'aire dorée sous la survie, à droite de cinq cents. Elle vaut mille fois e puissance moins zéro virgule cinq, environ six cent six euros et cinquante-trois centimes."]
+      en: ["At the bottom, the survival function of the loss, exponential with mean one thousand. It starts at one and goes down, S of x equals e to the minus x over one thousand.",
+           "At the top, the insurer's payment as a function of the loss. It is zero up to the deductible of five hundred, then it rises by one for each unit of loss.",
+           "The expected payment per loss is the golden area under the survival curve, to the right of five hundred. It equals one thousand times e to the minus zero point five, about six hundred and six point five three."]
+
+  - type: calcul
+    titre: {fr: "EXEMPLE 1.1", en: "EXAMPLE 1.1"}
+    sous_titre: {fr: "par sinistre et par paiement", en: "per loss and per payment"}
+    taille: 46
+    lignes:
+      - {tex: {fr: 'E(Y_L)=\int_{500}^{\infty}e^{-x/1\,000}\,dx=\left[-1\,000\,e^{-x/1\,000}\right]_{500}^{\infty}', en: 'E(Y_L)=\int_{500}^{\infty}e^{-x/1{,}000}\,dx=\left[-1{,}000\,e^{-x/1{,}000}\right]_{500}^{\infty}'}, a: [0, 0.4]}
+      - {tex: {fr: 'E(Y_L)=1\,000\,e^{-0{,}5}\approx 606{,}53\qquad P(X>500)=e^{-0{,}5}\approx 0{,}6065', en: 'E(Y_L)=1{,}000\,e^{-0.5}\approx 606.53\qquad P(X>500)=e^{-0.5}\approx 0.6065'}, a: [1, 0.4]}
+    resultat: {tex: {fr: 'E(Y_P)=E(X-500\mid X>500)=\dfrac{E(Y_L)}{P(X>500)}=\dfrac{606{,}53}{0{,}6065}=1\,000', en: 'E(Y_P)=E(X-500\mid X>500)=\dfrac{E(Y_L)}{P(X>500)}=\dfrac{606.53}{0.6065}=1{,}000'}, a: [2, 0.3]}
+    voix:
+      fr: ["Exemple résolu. La survie de la loi exponentielle de moyenne mille vaut e puissance moins x sur mille. Une primitive est moins mille e puissance moins x sur mille. Entre cinq cents et l'infini, on obtient zéro moins moins mille e puissance moins zéro virgule cinq, soit environ six cent six euros et cinquante-trois centimes par sinistre.",
+           "Mais quand la perte est sous la franchise, l'assureur ne fait aucun paiement. Il ne paie que dans les cas où la perte dépasse cinq cents euros, avec la probabilité e puissance moins zéro virgule cinq, environ zéro virgule six zéro six cinq.",
+           "Le paiement moyen par paiement, noté Y P, est l'espérance de X moins cinq cents sachant que X dépasse cinq cents. Il vaut le paiement moyen par sinistre divisé par cette probabilité, soit exactement mille euros. C'est l'absence de mémoire de la loi exponentielle, vue dans la vidéo neuf. Au-delà de la franchise, la perte restante a la même loi que la perte."]
+      en: ["Worked example. The survival function of the exponential distribution with mean one thousand is e to the minus x over one thousand. An antiderivative is minus one thousand e to the minus x over one thousand. Between five hundred and infinity, we get zero minus minus one thousand e to the minus zero point five, about six hundred and six point five three per loss.",
+           "But when the loss is below the deductible, the insurer makes no payment. It only pays when the loss exceeds five hundred, with probability e to the minus zero point five, about zero point six zero six five.",
+           "The expected payment per payment, written Y P, is the mean of X minus five hundred given that X exceeds five hundred. It equals the expected payment per loss divided by this probability, that is exactly one thousand. This is the memoryless property of the exponential distribution, seen in video nine. Beyond the deductible, the remaining loss has the same distribution as the loss."]
+
+  - type: exercice
+    sous_titre: {fr: "exercice 1.1 · application", en: "exercise 1.1 · direct application"}
+    pause: 8
+    enonce:
+      fr: "Perte uniforme sur [0 ; 2 000], franchise 500.\nPaiement moyen par sinistre ? Par paiement ?"
+      en: "Loss uniform on [0, 2,000], deductible 500.\nExpected payment per loss? Per payment?"
+    taille: 46
+    lignes:
+      - {tex: {fr: 'E(Y_L)=\int_{500}^{2\,000}\left(1-\dfrac{x}{2\,000}\right)dx=\left[x-\dfrac{x^2}{4\,000}\right]_{500}^{2\,000}=1\,000-437{,}5=562{,}5', en: 'E(Y_L)=\int_{500}^{2{,}000}\left(1-\dfrac{x}{2{,}000}\right)dx=\left[x-\dfrac{x^2}{4{,}000}\right]_{500}^{2{,}000}=1{,}000-437.5=562.5'}, a: [1, 0.5]}
+    resultat: {tex: {fr: 'P(X>500)=0{,}75\qquad E(Y_P)=\dfrac{562{,}5}{0{,}75}=750', en: 'P(X>500)=0.75\qquad E(Y_P)=\dfrac{562.5}{0.75}=750'}}
+    voix:
+      fr: ["À toi ! La perte suit la loi uniforme sur zéro deux mille, et la franchise vaut cinq cents euros. Calcule le paiement moyen par sinistre, puis par paiement. Mets la vidéo sur pause.",
+           "La survie de la loi uniforme vaut un moins x sur deux mille, jusqu'à deux mille. Une primitive est x moins x au carré sur quatre mille. En deux mille, elle vaut mille. En cinq cents, elle vaut cinq cents moins soixante-deux virgule cinq, quatre cent trente-sept virgule cinq. Le paiement moyen par sinistre vaut donc cinq cent soixante-deux euros et cinquante centimes.",
+           "La perte dépasse cinq cents avec la probabilité trois quarts. Le paiement moyen par paiement vaut cinq cent soixante-deux virgule cinq divisé par zéro virgule soixante-quinze, sept cent cinquante euros. Ici, pas d'absence de mémoire, il est plus petit que la moyenne de la perte."]
+      en: ["Your turn! The loss follows the uniform distribution on zero two thousand, and the deductible is five hundred. Compute the expected payment per loss, then per payment. Pause the video.",
+           "The survival function of the uniform distribution is one minus x over two thousand, up to two thousand. An antiderivative is x minus x squared over four thousand. At two thousand, it equals one thousand. At five hundred, it equals five hundred minus sixty-two point five, four hundred and thirty-seven point five. The expected payment per loss is therefore five hundred and sixty-two point five.",
+           "The loss exceeds five hundred with probability three quarters. The expected payment per payment is five hundred and sixty-two point five divided by zero point seven five, seven hundred and fifty. Here there is no memoryless property, and it is smaller than the mean loss."]
+
+  - type: erreur
+    titre: {fr: "ERREUR FRÉQUENTE", en: "COMMON MISTAKE"}
+    bulle: {fr: "E(X) moins la franchise ?", en: "E(X) minus the deductible?"}
+    faux: {fr: 'E(Y_L)=E(X)-500=500', en: 'E(Y_L)=E(X)-500=500'}
+    explication: {fr: '\text{Les petites pertes donnent 0, pas un paiement négatif}', en: '\text{Small losses give 0, not a negative payment}'}
+    cartouche: {fr: "Le paiement est (X − d)+, jamais négatif.", en: "The payment is (X − d)+, never negative."}
+    correction: {fr: 'E(Y_L)=\int_{500}^{\infty}S(x)\,dx\approx 606{,}53', en: 'E(Y_L)=\int_{500}^{\infty}S(x)\,dx\approx 606.53'}
+    voix:
+      fr: ["Erreur fréquente, retirer la franchise de la perte moyenne. Mille moins cinq cents donnerait cinq cents euros.",
+           "C'est faux. Cela revient à compter un paiement négatif pour chaque petite perte, comme si l'assuré remboursait l'assureur. Or le paiement est X moins d, partie positive, jamais négatif. Le bon calcul est l'aire sous la survie à droite de cinq cents, environ six cent six euros et cinquante-trois centimes, plus que cinq cents."]
+      en: ["A common mistake is subtracting the deductible from the mean loss. One thousand minus five hundred would give five hundred.",
+           "It is wrong. It amounts to counting a negative payment for each small loss, as if the policyholder paid the insurer back. But the payment is X minus d, positive part, never negative. The right calculation is the area under the survival curve to the right of five hundred, about six hundred and six point five three, more than five hundred."]
+
+  # ------------------------------------------------------------------ chapitre 2 · plafond
+  - type: scene
+    titre: {fr: "CHAPITRE 2", en: "CHAPTER 2"}
+    sous_titre: {fr: "le plafond", en: "the policy limit"}
+    decor: rue-ecole
+    decor_trace: true
+    ambiance: rue-matin
+    profondeur: 24
+    objets: [{nom: moto-taxi, x: 1000, y: 660, hauteur: 200, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: john-explique, x: 330, hauteur: 560}, {nom: marvette-reflechie, x: 1600, hauteur: 560, a: [1, 0.0]}]
+    bulles: [{texte: {fr: "Au-delà de 3 000 €, plus rien ?", en: "Above 3,000, nothing more?"}, x: 1280, y: 240, largeur: 440, a: [1, 0.2]}]
+    voix:
+      fr: ["Chapitre deux. À la fin de ce chapitre, tu sauras calculer le paiement moyen avec un plafond. Dans la rue, John explique que le contrat de Marvette ne couvre la perte que jusqu'à trois mille euros.",
+           "Marvette résume. Pour une perte de cinq mille euros, tout se passe comme si la perte valait trois mille euros. Avec la franchise, l'assureur paie alors deux mille cinq cents euros, et pas un euro de plus."]
+      en: ["Chapter two. By the end of this chapter, you will be able to compute the expected payment with a policy limit. In the street, John explains that Marvette's policy only covers the loss up to three thousand.",
+           "Marvette sums it up. For a loss of five thousand, everything happens as if the loss were three thousand. With the deductible, the insurer then pays two thousand five hundred, and not one more."]
+
+  - type: definition
+    style: tableau
+    perso_parle: false
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "perte limitée et plafond", en: "limited loss and policy limit"}
+    hypotheses:
+      fr: "Si la perte n'est couverte que jusqu'au montant u (perte maximale couverte), on remplace X par la perte limitée min(X, u). Avec une franchise d plus petite que u, le paiement par sinistre et son espérance sont :"
+      en: "If the loss is only covered up to the amount u (maximum covered loss), we replace X with the limited loss min(X, u). With a deductible d smaller than u, the payment per loss and its mean are:"
+    formule: 'Y_L=\left(\min(X,u)-d\right)_+\qquad E(Y_L)=\int_d^{u}S(x)\,dx'
+    lecture: {fr: "Le paiement maximal (le plafond) vaut u − d", en: "The maximum payment (the policy limit) is u − d"}
+    voix:
+      fr: ["Définition. Si la perte n'est couverte que jusqu'au montant u, appelé perte maximale couverte, on remplace X par la perte limitée, le minimum de X et de u. Avec une franchise d plus petite que u, le paiement par sinistre est le minimum de X et de u, moins d, partie positive.",
+           "Son espérance est l'aire sous la survie entre d et u, car l'assureur ne paie que les morceaux de perte situés entre la franchise et la perte maximale couverte. Le paiement ne dépasse jamais u moins d, c'est le plafond du contrat. Et sans franchise, l'espérance de la perte limitée est l'aire sous la survie de zéro à u."]
+      en: ["Definition. If the loss is only covered up to the amount u, called the maximum covered loss, we replace X with the limited loss, the minimum of X and u. With a deductible d smaller than u, the payment per loss is the minimum of X and u, minus d, positive part.",
+           "Its mean is the area under the survival curve between d and u, because the insurer only pays the pieces of loss located between the deductible and the maximum covered loss. The payment never exceeds u minus d, the policy limit. And without a deductible, the mean of the limited loss is the area under the survival curve from zero to u."]
+
+  - type: vecto
+    titre: {fr: "ANIMATION", en: "ANIMATION"}
+    sous_titre: {fr: "franchise 500 €, perte couverte jusqu'à 3 000 €", en: "deductible 500, losses covered up to 3,000"}
+    animation: paiement
+    donnees: {loi: exponentielle, lambda: 0.001, franchise: 500, plafond: 3000}
+    etapes: [[0, 0.2], [0, 0.6], [1, 0.3]]
+    perso: john-explique
+    bulle: {fr: "On coupe l'aire en u !", en: "We cut the area at u!"}
+    a_bulle: [1, 0.5]
+    voix:
+      fr: ["Reprenons l'animation, avec la perte maximale couverte de trois mille euros. En haut, le paiement monte à partir de cinq cents, puis il reste bloqué à deux mille cinq cents au-delà de trois mille.",
+           "En bas, l'aire dorée s'arrête en u égale trois mille. L'assureur ne paie plus rien pour la partie des pertes au-delà de trois mille euros. Le paiement moyen par sinistre vaut mille fois e puissance moins zéro virgule cinq moins e puissance moins trois, environ cinq cent cinquante-six euros et soixante-quatorze centimes."]
+      en: ["Let us take the animation again, with a maximum covered loss of three thousand. At the top, the payment rises from five hundred, then stays stuck at two thousand five hundred beyond three thousand.",
+           "At the bottom, the golden area stops at u equals three thousand. The insurer pays nothing for the part of the losses above three thousand. The expected payment per loss is one thousand times e to the minus zero point five minus e to the minus three, about five hundred and fifty-six point seven four."]
+
+  - type: calcul
+    titre: {fr: "EXEMPLE 2.1", en: "EXAMPLE 2.1"}
+    sous_titre: {fr: "perte limitée, puis franchise et plafond", en: "limited loss, then deductible and limit"}
+    taille: 46
+    lignes:
+      - {tex: {fr: 'E(\min(X,3\,000))=\int_0^{3\,000}e^{-x/1\,000}\,dx=1\,000\,(1-e^{-3})\approx 950{,}21', en: 'E(\min(X,3{,}000))=\int_0^{3{,}000}e^{-x/1{,}000}\,dx=1{,}000\,(1-e^{-3})\approx 950.21'}, a: [0, 0.4]}
+      - {tex: {fr: 'E(Y_L)=\int_{500}^{3\,000}e^{-x/1\,000}\,dx=1\,000\,(e^{-0{,}5}-e^{-3})', en: 'E(Y_L)=\int_{500}^{3{,}000}e^{-x/1{,}000}\,dx=1{,}000\,(e^{-0.5}-e^{-3})'}, a: [1, 0.3]}
+    resultat: {tex: {fr: 'E(Y_L)\approx 606{,}53-49{,}79=556{,}74', en: 'E(Y_L)\approx 606.53-49.79=556.74'}, a: [2, 0.2]}
+    voix:
+      fr: ["Exemple résolu. Sans franchise, l'espérance de la perte limitée à trois mille euros est l'aire sous la survie de zéro à trois mille. Elle vaut mille fois un moins e puissance moins trois, environ neuf cent cinquante euros et vingt et un centimes, un peu moins que mille, car on perd les morceaux au-delà de trois mille.",
+           "Avec la franchise de cinq cents euros, on intègre la survie de cinq cents à trois mille. Avec la même primitive, on obtient mille fois e puissance moins zéro virgule cinq moins e puissance moins trois.",
+           "Cela fait environ six cent six virgule cinquante-trois moins quarante-neuf virgule soixante-dix-neuf, soit cinq cent cinquante-six euros et soixante-quatorze centimes par sinistre. Le plafond retire environ cinquante euros au paiement moyen."]
+      en: ["Worked example. Without a deductible, the mean of the loss limited to three thousand is the area under the survival curve from zero to three thousand. It equals one thousand times one minus e to the minus three, about nine hundred and fifty point two one, a little less than one thousand, because we lose the pieces beyond three thousand.",
+           "With the deductible of five hundred, we integrate the survival function from five hundred to three thousand. With the same antiderivative, we get one thousand times e to the minus zero point five minus e to the minus three.",
+           "That is about six hundred and six point five three minus forty-nine point seven nine, that is five hundred and fifty-six point seven four per loss. The limit removes about fifty from the expected payment."]
+
+  - type: exercice
+    sous_titre: {fr: "exercice 2.1 · application", en: "exercise 2.1 · direct application"}
+    pause: 8
+    enonce:
+      fr: "Perte uniforme sur [0 ; 2 000], franchise 500, perte couverte jusqu'à 1 500.\nPaiement moyen par sinistre ?"
+      en: "Loss uniform on [0, 2,000], deductible 500, losses covered up to 1,500.\nExpected payment per loss?"
+    taille: 46
+    lignes:
+      - {tex: {fr: 'E(Y_L)=\int_{500}^{1\,500}\left(1-\dfrac{x}{2\,000}\right)dx=\left[x-\dfrac{x^2}{4\,000}\right]_{500}^{1\,500}', en: 'E(Y_L)=\int_{500}^{1{,}500}\left(1-\dfrac{x}{2{,}000}\right)dx=\left[x-\dfrac{x^2}{4{,}000}\right]_{500}^{1{,}500}'}, a: [1, 0.4]}
+    resultat: {tex: {fr: 'E(Y_L)=(1\,500-562{,}5)-(500-62{,}5)=937{,}5-437{,}5=500', en: 'E(Y_L)=(1{,}500-562.5)-(500-62.5)=937.5-437.5=500'}}
+    voix:
+      fr: ["À toi ! Même perte uniforme sur zéro deux mille, franchise de cinq cents euros, perte couverte jusqu'à mille cinq cents euros. Calcule le paiement moyen par sinistre. Mets la vidéo sur pause.",
+           "On intègre la survie, un moins x sur deux mille, de cinq cents à mille cinq cents, avec la primitive x moins x au carré sur quatre mille.",
+           "En mille cinq cents, elle vaut mille cinq cents moins cinq cent soixante-deux virgule cinq, neuf cent trente-sept virgule cinq. En cinq cents, quatre cent trente-sept virgule cinq. Le paiement moyen par sinistre vaut cinq cents euros."]
+      en: ["Your turn! Same loss, uniform on zero two thousand, deductible of five hundred, losses covered up to one thousand five hundred. Compute the expected payment per loss. Pause the video.",
+           "We integrate the survival function, one minus x over two thousand, from five hundred to one thousand five hundred, with the antiderivative x minus x squared over four thousand.",
+           "At one thousand five hundred, it equals one thousand five hundred minus five hundred and sixty-two point five, nine hundred and thirty-seven point five. At five hundred, four hundred and thirty-seven point five. The expected payment per loss is five hundred."]
+
+  - type: erreur
+    titre: {fr: "ERREUR FRÉQUENTE", en: "COMMON MISTAKE"}
+    bulle: {fr: "Plafond = perte maximale ?", en: "Limit = maximum loss?"}
+    faux: {fr: 'E(Y_L)=\int_{500}^{2\,500}S(x)\,dx', en: 'E(Y_L)=\int_{500}^{2{,}500}S(x)\,dx'}
+    explication: {fr: '\text{Paiement plafonné à 2 500 : il est atteint pour une perte de 3 000}', en: '\text{Payment capped at 2,500: reached for a loss of 3,000}'}
+    cartouche: {fr: "Plafond de paiement L : perte maximale couverte u = d + L.", en: "Payment limit L: maximum covered loss u = d + L."}
+    correction: {fr: 'u=500+2\,500=3\,000\qquad E(Y_L)=\int_{500}^{3\,000}S(x)\,dx', en: 'u=500+2{,}500=3{,}000\qquad E(Y_L)=\int_{500}^{3{,}000}S(x)\,dx'}
+    voix:
+      fr: ["Erreur fréquente, confondre le plafond de paiement et la perte maximale couverte. Si l'énoncé dit que le paiement est plafonné à deux mille cinq cents euros, certains intègrent la survie jusqu'à deux mille cinq cents.",
+           "C'est faux. Avec la franchise de cinq cents euros, le paiement atteint deux mille cinq cents quand la perte vaut trois mille. La borne de l'intégrale est la perte maximale couverte, u égale d plus le plafond, ici trois mille. Lis toujours l'énoncé avec soin, l'examen joue souvent sur ce piège."]
+      en: ["A common mistake is confusing the payment limit with the maximum covered loss. If the problem says that the payment is capped at two thousand five hundred, some integrate the survival function up to two thousand five hundred.",
+           "It is wrong. With the deductible of five hundred, the payment reaches two thousand five hundred when the loss is three thousand. The upper bound of the integral is the maximum covered loss, u equals d plus the limit, here three thousand. Always read the problem carefully, the exam often plays on this trap."]
+
+  # ------------------------------------------------------------------ chapitre 3 · coassurance
+  - type: scene
+    titre: {fr: "CHAPITRE 3", en: "CHAPTER 3"}
+    sous_titre: {fr: "la coassurance", en: "coinsurance"}
+    decor: salle-de-classe
+    decor_trace: true
+    ambiance: salle-de-classe
+    profondeur: 24
+    objets: [{nom: calculatrice, x: 1000, y: 700, hauteur: 140, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: john-prof-presente, x: 330, hauteur: 560}, {nom: lina-reflechie, x: 1600, hauteur: 540, a: [1, 0.0]}]
+    bulles: [{texte: {fr: "Seulement 80 % ?", en: "Only 80%?"}, x: 1280, y: 240, largeur: 380, a: [1, 0.2]}]
+    voix:
+      fr: ["Chapitre trois. À la fin de ce chapitre, tu sauras ajouter une coassurance et appliquer les trois règles dans le bon ordre. En classe, John explique que l'assureur ne rembourse qu'un pourcentage de ce qui reste après la franchise et le plafond.",
+           "Lina note que l'assuré garde ainsi une part de chaque sinistre, ce qui l'encourage à la prudence."]
+      en: ["Chapter three. By the end of this chapter, you will be able to add coinsurance and apply the three rules in the right order. In class, John explains that the insurer only reimburses a percentage of what remains after the deductible and the limit.",
+           "Lina notes that the policyholder thus keeps a share of each loss, which encourages caution."]
+
+  - type: definition
+    style: tableau
+    perso_parle: false
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "coassurance", en: "coinsurance"}
+    hypotheses:
+      fr: "Avec une coassurance c (entre 0 et 1), l'assureur paie la fraction c du montant obtenu après la perte maximale couverte u et la franchise d. Dans l'ordre : limiter la perte, retirer la franchise, puis multiplier par c :"
+      en: "With coinsurance c (between 0 and 1), the insurer pays the fraction c of the amount obtained after the maximum covered loss u and the deductible d. In order: limit the loss, subtract the deductible, then multiply by c:"
+    formule: 'Y_L=c\left(\min(X,u)-d\right)_+\qquad E(Y_L)=c\int_d^{u}S(x)\,dx'
+    lecture: {fr: "Ordre : plafond, franchise, puis coassurance", en: "Order: limit, deductible, then coinsurance"}
+    voix:
+      fr: ["Définition. Avec une coassurance c, un nombre entre zéro et un, l'assureur paie la fraction c du montant obtenu après la perte maximale couverte et la franchise. On limite d'abord la perte à u, on retire ensuite la franchise d, et on multiplie enfin par c.",
+           "Comme c est une constante, l'espérance se multiplie aussi par c. Le paiement moyen par sinistre vaut c fois l'aire sous la survie entre d et u. Et le paiement maximal vaut c fois u moins d."]
+      en: ["Definition. With coinsurance c, a number between zero and one, the insurer pays the fraction c of the amount obtained after the maximum covered loss and the deductible. We first limit the loss to u, then subtract the deductible d, and finally multiply by c.",
+           "Since c is a constant, the mean is also multiplied by c. The expected payment per loss is c times the area under the survival curve between d and u. And the maximum payment is c times u minus d."]
+
+  - type: qcm
+    sous_titre: {fr: "exercice 3.1 · piège", en: "exercise 3.1 · trap"}
+    pause: 8
+    enonce:
+      fr: "Perte exponentielle de moyenne 1 000, franchise 500, pas de plafond, coassurance 80 %. Paiement moyen par sinistre ?"
+      en: "Exponential loss with mean 1,000, deductible 500, no limit, 80% coinsurance. Expected payment per loss?"
+    choix:
+      - {fr: "400", en: "400"}
+      - {fr: "485,22", en: "485.22"}
+      - {fr: "606,53", en: "606.53"}
+      - {fr: "800", en: "800"}
+    bonne: 1
+    barrer: [{choix: 0, a: [1, 0.2]}, {choix: 2, a: [1, 0.5]}, {choix: 3, a: [1, 0.8]}]
+    a_bonne: [2, 0.3]
+    voix:
+      fr: ["À toi ! La perte suit la loi exponentielle de moyenne mille euros, la franchise vaut cinq cents euros, sans plafond, et la coassurance vaut quatre-vingts pour cent. Quel est le paiement moyen par sinistre ? Mets la vidéo sur pause.",
+           "Quatre cents vient de zéro virgule huit fois mille moins cinq cents, l'erreur de la franchise retirée à la moyenne. Six cent six virgule cinquante-trois oublie la coassurance. Huit cents oublie la franchise.",
+           "La bonne réponse est B. Zéro virgule huit fois l'aire sous la survie à droite de cinq cents, zéro virgule huit fois six cent six virgule cinquante-trois, soit environ quatre cent quatre-vingt-cinq euros et vingt-deux centimes."]
+      en: ["Your turn! The loss follows the exponential distribution with mean one thousand, the deductible is five hundred, with no limit, and coinsurance is eighty percent. What is the expected payment per loss? Pause the video.",
+           "Four hundred comes from zero point eight times one thousand minus five hundred, the mistake of subtracting the deductible from the mean. Six hundred and six point five three forgets the coinsurance. Eight hundred forgets the deductible.",
+           "The right answer is B. Zero point eight times the area under the survival curve to the right of five hundred, zero point eight times six hundred and six point five three, about four hundred and eighty-five point two two."]
+
+  - type: exercice
+    sous_titre: {fr: "exercice 3.2 · type examen", en: "exercise 3.2 · exam style"}
+    pause: 8
+    enonce:
+      fr: "Perte uniforme sur [0 ; 2 000], franchise 500, perte couverte jusqu'à 1 500, coassurance 90 %.\nPaiement moyen par sinistre ? Par paiement ?"
+      en: "Loss uniform on [0, 2,000], deductible 500, losses covered up to 1,500, 90% coinsurance.\nExpected payment per loss? Per payment?"
+    taille: 48
+    lignes:
+      - {tex: {fr: 'E(Y_L)=0{,}9\int_{500}^{1\,500}\left(1-\dfrac{x}{2\,000}\right)dx=0{,}9\times 500=450', en: 'E(Y_L)=0.9\int_{500}^{1{,}500}\left(1-\dfrac{x}{2{,}000}\right)dx=0.9\times 500=450'}, a: [1, 0.4]}
+    resultat: {tex: {fr: 'E(Y_P)=\dfrac{E(Y_L)}{P(X>500)}=\dfrac{450}{0{,}75}=600', en: 'E(Y_P)=\dfrac{E(Y_L)}{P(X>500)}=\dfrac{450}{0.75}=600'}}
+    voix:
+      fr: ["Exercice de type examen. La perte suit la loi uniforme sur zéro deux mille, la franchise vaut cinq cents euros, la perte est couverte jusqu'à mille cinq cents euros, et la coassurance vaut quatre-vingt-dix pour cent. Calcule le paiement moyen par sinistre, puis par paiement. Mets la vidéo sur pause.",
+           "Par sinistre, on reprend l'aire de l'exercice deux point un, cinq cents, et on la multiplie par zéro virgule neuf. Cela donne quatre cent cinquante euros.",
+           "Un paiement a lieu dès que la perte dépasse la franchise, avec la probabilité trois quarts. Le paiement moyen par paiement vaut quatre cent cinquante divisé par zéro virgule soixante-quinze, soit six cents euros."]
+      en: ["Exam-style exercise. The loss follows the uniform distribution on zero two thousand, the deductible is five hundred, losses are covered up to one thousand five hundred, and coinsurance is ninety percent. Compute the expected payment per loss, then per payment. Pause the video.",
+           "Per loss, we take the area of exercise two point one, five hundred, and multiply it by zero point nine. This gives four hundred and fifty.",
+           "A payment occurs as soon as the loss exceeds the deductible, with probability three quarters. The expected payment per payment is four hundred and fifty divided by zero point seven five, that is six hundred."]
+
+  # ------------------------------------------------------------------ synthèse (question d'ouverture)
+  - type: vecto
+    titre: {fr: "SYNTHÈSE", en: "REVIEW"}
+    sous_titre: {fr: "le contrat de Marvette", en: "Marvette's policy"}
+    animation: paiement
+    donnees: {loi: exponentielle, lambda: 0.001, franchise: 500, plafond: 3000, coassurance: 0.8}
+    etapes: [[0, 0.3], [1, 0.2], [2, 0.2]]
+    perso: john-presente
+    bulle: {fr: "445,39 € par sinistre !", en: "445.39 per loss!"}
+    a_bulle: [2, 0.6]
+    voix:
+      fr: ["Exercice de synthèse, c'est la question du début. La perte de Marvette suit la loi exponentielle de moyenne mille euros, de survie e puissance moins x sur mille.",
+           "Son contrat limite d'abord la perte à trois mille euros, retire ensuite la franchise de cinq cents euros, puis rembourse quatre-vingts pour cent. Le paiement monte de zéro virgule huit euro par euro de perte, entre cinq cents et trois mille, et il est bloqué à deux mille euros au-delà.",
+           "Le paiement moyen par sinistre vaut zéro virgule huit fois l'aire dorée, zéro virgule huit fois cinq cent cinquante-six virgule soixante-quatorze, environ quatre cent quarante-cinq euros et trente-neuf centimes. John a son prix de base."]
+      en: ["Review exercise, this is the question from the start. Marvette's loss follows the exponential distribution with mean one thousand, with survival function e to the minus x over one thousand.",
+           "Her policy first limits the loss to three thousand, then subtracts the deductible of five hundred, then reimburses eighty percent. The payment rises by zero point eight for each unit of loss, between five hundred and three thousand, and it is stuck at two thousand beyond.",
+           "The expected payment per loss is zero point eight times the golden area, zero point eight times five hundred and fifty-six point seven four, about four hundred and forty-five point three nine. John has his base price."]
+
+  - type: exercice
+    sous_titre: {fr: "synthèse · le calcul complet", en: "review · the full calculation"}
+    pause: 6
+    enonce:
+      fr: "Perte exponentielle de moyenne 1 000. Franchise 500, perte couverte jusqu'à 3 000, coassurance 80 %.\n(a) Par sinistre ? (b) Par paiement ?"
+      en: "Exponential loss with mean 1,000. Deductible 500, covered up to 3,000, 80% coinsurance.\n(a) Per loss? (b) Per payment?"
+    taille: 46
+    lignes:
+      - {tex: {fr: 'E(Y_L)=0{,}8\int_{500}^{3\,000}e^{-x/1\,000}\,dx=800\,(e^{-0{,}5}-e^{-3})\approx 445{,}39', en: 'E(Y_L)=0.8\int_{500}^{3{,}000}e^{-x/1{,}000}\,dx=800\,(e^{-0.5}-e^{-3})\approx 445.39'}, a: [1, 0.5]}
+    resultat: {tex: {fr: '(a)\ 445{,}39\qquad (b)\ \dfrac{445{,}39}{e^{-0{,}5}}=800\,(1-e^{-2{,}5})\approx 734{,}33', en: '(a)\ 445.39\qquad (b)\ \dfrac{445.39}{e^{-0.5}}=800\,(1-e^{-2.5})\approx 734.33'}}
+    voix:
+      fr: ["Voici le calcul complet à recopier, avec une question de plus, le paiement moyen par paiement. Mets la vidéo sur pause si tu veux le refaire seul.",
+           "Par sinistre, zéro virgule huit fois mille, huit cents, fois e puissance moins zéro virgule cinq moins e puissance moins trois, environ quatre cent quarante-cinq euros et trente-neuf centimes.",
+           "Par paiement, on divise par la probabilité de dépasser la franchise, e puissance moins zéro virgule cinq. On obtient huit cents fois un moins e puissance moins deux virgule cinq, environ sept cent trente-quatre euros et trente-trois centimes."]
+      en: ["Here is the full calculation to copy, with one more question, the expected payment per payment. Pause the video if you want to redo it on your own.",
+           "Per loss, zero point eight times one thousand, eight hundred, times e to the minus zero point five minus e to the minus three, about four hundred and forty-five point three nine.",
+           "Per payment, we divide by the probability of exceeding the deductible, e to the minus zero point five. We get eight hundred times one minus e to the minus two point five, about seven hundred and thirty-four point three three."]
+
+  # ------------------------------------------------------------------ clôture
+  - type: scene
+    titre: {fr: "RÉSUMÉ", en: "SUMMARY"}
+    x_liste: 640
+    liste:
+      - {texte: {fr: "E(X) = aire sous la survie S", en: "E(X) = area under the survival curve S"}, a: [0, 0.3]}
+      - {texte: {fr: "Franchise : (X − d)+, aire à droite de d", en: "Deductible: (X − d)+, area right of d"}, a: [1, 0.2]}
+      - {texte: {fr: "Plafond : aire entre d et u", en: "Limit: area between d and u"}, a: [1, 0.7]}
+      - {texte: {fr: "Coassurance : fois c ; par paiement : / S(d)", en: "Coinsurance: times c; per payment: / S(d)"}, a: [2, 0.2]}
+    persos: [{nom: marvette-joie, x: 330, hauteur: 540}]
+    voix:
+      fr: ["Résumons. Pour une perte positive, l'espérance est l'aire sous la fonction de survie.",
+           "Avec une franchise d, le paiement moyen par sinistre est l'aire à droite de d. Avec une perte maximale couverte u, on s'arrête en u.",
+           "La coassurance multiplie le tout par c. Et pour passer du paiement par sinistre au paiement par paiement, on divise par la probabilité que la perte dépasse la franchise."]
+      en: ["Let us sum up. For a positive loss, the mean is the area under the survival function.",
+           "With a deductible d, the expected payment per loss is the area to the right of d. With a maximum covered loss u, we stop at u.",
+           "Coinsurance multiplies everything by c. And to go from the payment per loss to the payment per payment, we divide by the probability that the loss exceeds the deductible."]
+
+  - type: retenir
+    bruitages: [{nom: jingle, a: [2, 1.0, 0.4], volume: 2.5}]
+    pause_fin: 3.0
+    formule: 'E\left(c\,(\min(X,u)-d)_+\right)=c\int_d^{u}S(x)\,dx'
+    phrase:
+      fr: "Le paiement moyen de l'assureur est une aire sous la fonction de survie."
+      en: "The insurer's expected payment is an area under the survival function."
+    bulle: {fr: "Ta réponse en commentaire !", en: "Your answer in the comments!"}
+    suite: {fr: "Vidéo 20 : Problèmes de synthèse type examen P", en: "Video 20: Exam P style mixed problems"}
+    voix:
+      fr: ["À retenir, le paiement moyen de l'assureur est c fois l'aire sous la fonction de survie, entre la franchise et la perte maximale couverte.",
+           "Et toi, voici ta question. Avec une perte exponentielle de moyenne mille euros et une franchise de mille euros, sans plafond ni coassurance, quel est le paiement moyen par paiement ? Dis-le en commentaire ! Si cet épisode t'a aidé, clique sur j'aime, partage la vidéo et abonne-toi pour suivre le parcours probabilités.",
+           "Merci d'avoir suivi cet épisode, et bravo d'être allé jusqu'au bout ! Dans la prochaine vidéo, on réunira tout le parcours dans des problèmes de synthèse de type examen P. Merci de m'avoir suivi, et à très bientôt !"]
+      en: ["Key takeaway, the insurer's expected payment is c times the area under the survival function, between the deductible and the maximum covered loss.",
+           "Now here is your question. With an exponential loss with mean one thousand and a deductible of one thousand, with no limit and no coinsurance, what is the expected payment per payment? Tell us in the comments! If this episode helped you, like the video, share it and subscribe to follow the probability path.",
+           "Thanks for watching this episode, and well done for making it to the end! In the next video, we will bring the whole path together in mixed problems in the style of Exam P. Thank you for watching, and see you very soon!"]
+
+verifier:
+  - {expression: "1000 * exp(-0.5)", attendu: 606.53, tolerance: 0.005, libelle: "Ex. 1.1 : E(Y_L)"}
+  - {expression: "1000 * exp(-0.5) / exp(-0.5)", attendu: 1000, tolerance: 0.000001, libelle: "Ex. 1.1 : E(Y_P)"}
+  - {expression: "(2000 - 2000**2 / 4000) - (500 - 500**2 / 4000)", attendu: 562.5, tolerance: 0.000001, libelle: "Exercice 1.1 : E(Y_L)"}
+  - {expression: "562.5 / 0.75", attendu: 750, tolerance: 0.000001, libelle: "Exercice 1.1 : E(Y_P)"}
+  - {expression: "1000 * (1 - exp(-3))", attendu: 950.21, tolerance: 0.005, libelle: "Ex. 2.1 : perte limitée"}
+  - {expression: "1000 * (exp(-0.5) - exp(-3))", attendu: 556.74, tolerance: 0.005, libelle: "Ex. 2.1 : E(Y_L)"}
+  - {expression: "(1500 - 1500**2 / 4000) - (500 - 500**2 / 4000)", attendu: 500, tolerance: 0.000001, libelle: "Exercice 2.1"}
+  - {expression: "0.8 * 1000 * exp(-0.5)", attendu: 485.22, tolerance: 0.005, libelle: "Exercice 3.1 (QCM)"}
+  - {expression: "0.9 * 500 / 0.75", attendu: 600, tolerance: 0.000001, libelle: "Exercice 3.2 : par paiement"}
+  - {expression: "800 * (exp(-0.5) - exp(-3))", attendu: 445.39, tolerance: 0.005, libelle: "Synthèse : par sinistre"}
+  - {expression: "800 * (1 - exp(-2.5))", attendu: 734.33, tolerance: 0.005, libelle: "Synthèse : par paiement"}
