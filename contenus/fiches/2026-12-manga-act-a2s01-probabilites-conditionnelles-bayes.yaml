@@ -1,0 +1,619 @@
+# Parcours actuariel (DEC-086), vidéo 8 : séance A2 s01 « Probabilités conditionnelles et formule de Bayes ».
+# BROUILLON. Écrite le 24/12/2026 par le fil « Concevoir les leçons » (reprise de la production, tâche 1.3 de
+# docs/pilotage/taches-reprise-2026-12-24.md, demande de JG du 23/12).
+# Source de la matière : labs/contenus/actuariat/a2/s01.yaml (cours, exemples guidés, exercices corrigés) et l'ancienne
+# fiche act-a2-s01 ; chiffres repris tels quels : portefeuille fictif 20 % de jeunes (15 % de sinistres) et 80 %
+# d'autres (5 %), taux global 7 %, part des jeunes parmi les sinistres 42,86 % ; trois classes 50/30/20 % à 4/10/20 %
+# (posteriori 22,22 %, 33,33 %, 44,44 %) ; dix contrats à 5 % (40,13 %) ; exercices 0,12/0,30, classe X 10 % à 12 %
+# contre 4 % (25 %), 25 contrats à 2 % (39,65 %).
+# Compétences : probabilité conditionnelle et règle du produit ; lecture d'un tableau croisé ; indépendance et
+# incompatibilité ; probabilité d'au moins un sinistre ; partition et probabilités totales ; formule de Bayes ;
+# erreur du procureur ; hypothèses et limites.
+# Le Parcours probabilités (vidéos 4 et 5) traite la théorie générale ; ici tout part d'un problème d'assurance et
+# la vidéo reste complète par elle-même (aucune notion utilisée sans être définie).
+# Voix narratrice (DEC-088) : elle parle de John, Lina, Marvette et Cubo, jamais en leur nom ; bouches immobiles.
+# Actu-Basics Assurance / Insurance : entreprise fictive, annoncée. Images : objets déjà dans assets/.
+# Vidéo suivante du parcours : « Nombre de sinistres : binomiale et Poisson » (A2 s02).
+id: 2026-12-manga-act-a2s01-probabilites-conditionnelles-bayes
+type_fiche: manga
+langues: [fr, en]
+competence:
+  fr: "Calculer une probabilité conditionnelle, distinguer indépendance et incompatibilité, calculer la probabilité d'au moins un sinistre, recomposer un taux global par les probabilités totales et remonter d'un sinistre vers sa classe de risque par la formule de Bayes"
+  en: "Compute a conditional probability, tell independence from mutual exclusivity, compute the probability of at least one claim, rebuild an overall rate with the law of total probability and go back from a claim to its risk class with Bayes' theorem"
+validation:
+  statut: brouillon
+
+editions:
+  fr:
+    titre: "Probabilités conditionnelles et formule de Bayes : un sinistre arrive, qui l'a causé ? | Parcours actuariel 8"
+    miniature: "15 % OU 43 % ?"
+    description: >-
+      Séance A2 s01 du Parcours actuariel, du niveau bac jusqu'aux examens professionnels d'actuariat (examen P de la
+      Society of Actuaries). Un sinistre vient d'arriver chez un assureur fictif : quelle est la probabilité qu'il
+      vienne d'un jeune conducteur ? Tu apprends à calculer une probabilité conditionnelle, à lire un tableau croisé,
+      à distinguer indépendance et incompatibilité, à calculer la probabilité d'au moins un sinistre dans un
+      portefeuille, à recomposer un taux global par les probabilités totales, puis à inverser le conditionnement avec
+      la formule de Bayes, sans tomber dans l'erreur du procureur. Exemples fictifs. Définitions formelles, arbre de
+      probabilités animé, exemples résolus pas à pas, erreurs fréquentes et exercices corrigés jusqu'au type examen.
+    hashtags: ["#actuariat", "#probabilites", "#bayes", "#examenP", "#manga"]
+  en:
+    titre: "Conditional probability and Bayes' theorem: a claim comes in, who caused it? | Actuarial path 8"
+    miniature: "15% OR 43%?"
+    description: >-
+      Session A2 s01 of the Actuarial path, from high school to professional actuarial exams (Society of Actuaries
+      Exam P). A claim has just come in at a fictional insurer: what is the probability that it comes from a young
+      driver? You learn to compute a conditional probability, to read a two-way table, to tell independence from
+      mutual exclusivity, to compute the probability of at least one claim in a portfolio, to rebuild an overall rate
+      with the law of total probability, then to reverse the conditioning with Bayes' theorem, without falling into
+      the prosecutor's fallacy. Fictional examples. Formal definitions, an animated probability tree, worked examples
+      step by step, common mistakes and solved exercises up to exam level.
+    hashtags: ["#actuarial", "#probability", "#bayes", "#examP", "#manga"]
+
+pages:
+  # ------------------------------------------------------------------ ouverture
+  - type: scene
+    decor: bureau-assurance
+    decor_trace: true
+    ambiance: bureau
+    bruitages: [{nom: jingle, a: [-1, 0.0], volume: 2.5}]
+    pause_debut: 3.0
+    opacite_decor: 0.65
+    profondeur: 30
+    objets: [{nom: dossiers-sinistres, x: 1000, y: 600, hauteur: 260, anim: trace, a: [1, 0.2]}]
+    persos: [{nom: john-salue, x: 330, hauteur: 600}, {nom: marvette-surprise, x: 1620, hauteur: 540, a: [1, 0.0]}]
+    bulles:
+      - {texte: {fr: "Un sinistre vient d'arriver… c'est un jeune ?", en: "A claim just came in… is it a young driver?"}, x: 1000, y: 210, largeur: 600, a: [2, 0.2], queue: [0.8, 1.2]}
+    cartouche: {texte: {fr: "Une information nouvelle change les probabilités", en: "New information changes the probabilities"}, a: [3, 0.0]}
+    voix:
+      fr: ["Bonjour et bienvenue dans le parcours actuariel d'Actu-Basics ! Avec John, notre actuaire, on ouvre aujourd'hui un nouveau module, les probabilités pour l'assurance.",
+           "Actu-Basics Assurance, une entreprise fictive, assure des voitures. Ce matin, un nouveau dossier de sinistre arrive sur le bureau de Marvette.",
+           "Marvette se demande aussitôt si le conducteur est un jeune. Les jeunes ont plus d'accidents, mais ils sont aussi bien moins nombreux. Alors, quelle est la bonne probabilité ?",
+           "Dans cette séance, tu apprends à mettre à jour une probabilité quand une information nouvelle arrive. C'est le cœur de la tarification et de l'analyse d'un portefeuille."]
+      en: ["Hello and welcome to the Actu-Basics actuarial path! With John, our actuary, today we open a new module, probability for insurance.",
+           "Actu-Basics Insurance, a fictional company, insures cars. This morning, a new claim file lands on Marvette's desk.",
+           "Marvette immediately wonders whether the driver is a young driver. Young drivers have more accidents, but they are also far fewer. So what is the right probability?",
+           "In this session, you learn to update a probability when new information comes in. It is at the heart of pricing and of analysing a portfolio."]
+
+  - type: scene
+    titre: {fr: "LA QUESTION D'EXAMEN", en: "THE EXAM QUESTION"}
+    decor: bureau-assurance
+    opacite_decor: 0.3
+    x_liste: 640
+    liste:
+      - {texte: {fr: "Trois classes : 50 %, 30 % et 20 % des contrats", en: "Three classes: 50%, 30% and 20% of the policies"}, a: [0, 0.4]}
+      - {texte: {fr: "Taux de sinistre : 4 %, 10 % et 20 %", en: "Claim rates: 4%, 10% and 20%"}, a: [0, 0.8]}
+      - {texte: {fr: "Un sinistre arrive : classe la plus risquée ?", en: "A claim comes in: riskiest class?"}, a: [1, 0.2]}
+    persos: [{nom: cubo-montre, x: 1700, hauteur: 380}]
+    voix:
+      fr: ["À la fin de cette vidéo, tu sauras résoudre ce problème de type examen. Le portefeuille fictif de l'assureur compte trois classes de risque, qui pèsent cinquante, trente et vingt pour cent des contrats. Leurs taux de sinistre valent quatre, dix et vingt pour cent.",
+           "Un sinistre arrive. Quelle est la probabilité qu'il vienne de la classe la plus risquée ? On le résoudra ensemble à la fin."]
+      en: ["By the end of this video, you will solve this exam-style problem. The insurer's fictional portfolio has three risk classes, which make up fifty, thirty and twenty percent of the policies. Their claim rates are four, ten and twenty percent.",
+           "A claim comes in. What is the probability that it comes from the riskiest class? We will solve it together at the end."]
+
+  - type: scene
+    decor: bureau-assurance
+    opacite_decor: 0.35
+    persos: [{nom: cubo-face, x: 960, hauteur: 520}]
+    bulles: [{texte: {fr: "Prérequis : événements et pourcentages !", en: "Prerequisite: events and percentages!"}, x: 960, y: 230, largeur: 600, a: [0, 0.2]}]
+    voix:
+      fr: ["Pour cette séance, il te faut la notion d'événement, de contraire et d'intersection, ainsi que les pourcentages. Tout cela est dans la première vidéo du parcours probabilités."]
+      en: ["For this session, you need the idea of an event, of its complement and of an intersection, as well as percentages. All of this is in the first video of the probability path."]
+
+  - type: scene
+    titre: {fr: "AU PROGRAMME", en: "WHAT YOU WILL LEARN"}
+    x_liste: 880
+    liste:
+      - {texte: {fr: "La probabilité conditionnelle", en: "Conditional probability"}, a: [1, 0.0]}
+      - {texte: {fr: "Indépendance et au moins un sinistre", en: "Independence and at least one claim"}, a: [2, 0.0]}
+      - {texte: {fr: "Les probabilités totales", en: "The law of total probability"}, a: [3, 0.0]}
+      - {texte: {fr: "La formule de Bayes", en: "Bayes' theorem"}, a: [4, 0.0]}
+    persos: [{nom: john-presente, x: 370, hauteur: 520}]
+    voix:
+      fr: ["Voici les quatre chapitres de cette séance.",
+           "Un, la probabilité conditionnelle, calculée dans un tableau de contrats.",
+           "Deux, l'indépendance, et la probabilité d'au moins un sinistre dans un portefeuille.",
+           "Trois, les probabilités totales, pour recomposer le taux de sinistre de tout le portefeuille.",
+           "Quatre, la formule de Bayes, qui remonte d'un sinistre vers la classe qui l'a probablement causé."]
+      en: ["Here are the four chapters of this session.",
+           "One, conditional probability, computed in a table of policies.",
+           "Two, independence, and the probability of at least one claim in a portfolio.",
+           "Three, the law of total probability, to rebuild the claim rate of the whole portfolio.",
+           "Four, Bayes' theorem, which goes back from a claim to the class that most likely caused it."]
+
+  # ------------------------------------------------------------------ chapitre 1 · probabilité conditionnelle
+  - type: scene
+    titre: {fr: "CHAPITRE 1", en: "CHAPTER 1"}
+    sous_titre: {fr: "la probabilité conditionnelle", en: "conditional probability"}
+    decor: salle-de-classe
+    decor_trace: true
+    ambiance: salle-de-classe
+    profondeur: 24
+    objets: [{nom: voiture, x: 1000, y: 600, hauteur: 250, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: lina-reflechie, x: 330, hauteur: 520}]
+    bulles: [{texte: {fr: "15 % des jeunes ont un sinistre… donc 15 % des sinistres sont des jeunes ?", en: "15% of young drivers have a claim… so 15% of claims are young drivers?"}, x: 1320, y: 320, largeur: 520, a: [1, 0.3]}]
+    voix:
+      fr: ["Passons au chapitre un, la probabilité conditionnelle. Dans le portefeuille de l'assureur, quinze pour cent des jeunes conducteurs ont un sinistre dans l'année.",
+           "Lina en conclut que quinze pour cent des sinistres viennent des jeunes. Est-ce la même chose ? Pour le savoir, il faut préciser dans quel groupe on compte."]
+      en: ["Let us move on to chapter one, conditional probability. In the insurer's portfolio, fifteen percent of young drivers have a claim during the year.",
+           "Lina concludes that fifteen percent of the claims come from young drivers. Is it the same thing? To find out, we must say in which group we count."]
+
+  - type: definition
+    style: tableau
+    perso_parle: false
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "probabilité conditionnelle", en: "conditional probability"}
+    hypotheses:
+      fr: "Soit A et B deux événements, avec P(B) > 0. La probabilité de A sachant B est la part des cas B\noù A est aussi réalisé ; on en tire la règle du produit :"
+      en: "Let A and B be two events, with P(B) > 0. The probability of A given B is the share of the cases B\nwhere A also happens; this gives the product rule:"
+    formule: 'P(A\mid B)=\dfrac{P(A\cap B)}{P(B)}\qquad P(A\cap B)=P(A\mid B)\,P(B)'
+    lecture: {fr: "On se place parmi les cas B, puis on compte A", en: "We stand among the cases B, then count A"}
+    voix:
+      fr: ["Définition. Soit A et B deux événements, avec une probabilité de B strictement positive. La probabilité de A sachant B est la probabilité de A et B ensemble, divisée par la probabilité de B. On en tire la règle du produit. La probabilité de A et B vaut la probabilité de A sachant B, fois la probabilité de B.",
+           "Dit simplement, savoir que B est arrivé réduit l'univers aux seuls cas B. On compte alors la part de ces cas où A arrive aussi. Le dénominateur, c'est toujours la condition."]
+      en: ["Definition. Let A and B be two events, with a probability of B strictly greater than zero. The probability of A given B is the probability of A and B together, divided by the probability of B. This gives the product rule. The probability of A and B equals the probability of A given B, times the probability of B.",
+           "Put simply, knowing that B happened shrinks the universe to the cases B only. We then count the share of these cases where A also happens. The denominator is always the condition."]
+
+  - type: tableau
+    titre: {fr: "EXEMPLE 1.1", en: "EXAMPLE 1.1"}
+    sous_titre: {fr: "1 000 contrats de l'assureur", en: "1,000 policies of the insurer"}
+    colonnes: [{fr: "Conducteurs", en: "Drivers"}, {fr: "Sinistre", en: "Claim"}, {fr: "Sans sinistre", en: "No claim"}, {fr: "Total", en: "Total"}]
+    lignes:
+      - [{fr: "Jeunes", en: "Young"}, {fr: "30", en: "30"}, {fr: "170", en: "170"}, {fr: "200", en: "200"}]
+      - [{fr: "Autres", en: "Others"}, {fr: "40", en: "40"}, {fr: "760", en: "760"}, {fr: "800", en: "800"}]
+      - [{fr: "Total", en: "Total"}, {fr: "70", en: "70"}, {fr: "930", en: "930"}, {fr: "1 000", en: "1,000"}]
+    a_lignes: {0: [0, 0.4], 1: [0, 0.6], 2: [0, 0.8]}
+    taille: 38
+    surligne:
+      - {ligne: 0, a: [1, 0.3], etiquette: {fr: "30 sur 200 = 15 %", en: "30 out of 200 = 15%"}}
+      - {colonne: 1, a: [2, 0.3], etiquette: {fr: "30 sur 70 = 42,86 %", en: "30 out of 70 = 42.86%"}}
+    voix:
+      fr: ["Exemple résolu, tiré de la séance du site. L'assureur a mille contrats. Deux cents sont des jeunes conducteurs, dont trente ont eu un sinistre. Huit cents sont les autres conducteurs, dont quarante ont eu un sinistre. Au total, soixante-dix sinistres.",
+           "Parmi les jeunes, on regarde la ligne des jeunes. Trente sinistres sur deux cents jeunes, soit quinze pour cent. C'est la probabilité d'un sinistre sachant que le conducteur est jeune.",
+           "Parmi les sinistres, on regarde la colonne des sinistres. Trente jeunes sur soixante-dix sinistres, soit quarante-deux virgule huit six pour cent. C'est la probabilité que le conducteur soit jeune, sachant qu'il y a un sinistre. Même cellule, trente, mais pas le même dénominateur."]
+      en: ["Worked example, taken from the site's session. The insurer has one thousand policies. Two hundred are young drivers, thirty of whom had a claim. Eight hundred are the other drivers, forty of whom had a claim. In total, seventy claims.",
+           "Among young drivers, we look at the row of young drivers. Thirty claims out of two hundred young drivers, which is fifteen percent. It is the probability of a claim given that the driver is young.",
+           "Among claims, we look at the column of claims. Thirty young drivers out of seventy claims, which is forty-two point eight six percent. It is the probability that the driver is young, given that there is a claim. Same cell, thirty, but not the same denominator."]
+
+  - type: calcul
+    titre: {fr: "EXEMPLE 1.2", en: "EXAMPLE 1.2"}
+    sous_titre: {fr: "les deux sens de la condition", en: "the two directions of the condition"}
+    cartouche: {fr: "J : le conducteur est jeune · S : il a un sinistre", en: "J: the driver is young · S: there is a claim"}
+    lignes:
+      - {largeur: 900, tex: {fr: 'P(S\mid J)=\dfrac{P(S\cap J)}{P(J)}=\dfrac{0{,}03}{0{,}20}=0{,}15', en: 'P(S\mid J)=\dfrac{P(S\cap J)}{P(J)}=\dfrac{0.03}{0.20}=0.15'}, a: [0, 0.6]}
+      - {largeur: 900, tex: {fr: 'P(J\mid S)=\dfrac{P(S\cap J)}{P(S)}=\dfrac{0{,}03}{0{,}07}', en: 'P(J\mid S)=\dfrac{P(S\cap J)}{P(S)}=\dfrac{0.03}{0.07}'}, a: [1, 0.4]}
+    resultat: {tex: {fr: 'P(J\mid S)=0{,}4286', en: 'P(J\mid S)=0.4286'}, a: [2, 0.2]}
+    verification:
+      a: [2, 0.8]
+      bulle: {fr: "15 % d'un côté, 43 % de l'autre !", en: "15% one way, 43% the other!"}
+    voix:
+      fr: ["Écrivons-le avec la définition. J est l'événement le conducteur est jeune, S l'événement il a un sinistre. La probabilité de S et J vaut trente sur mille, soit zéro virgule zéro trois. La probabilité de J vaut deux cents sur mille, soit zéro virgule deux. La probabilité de S sachant J vaut donc zéro virgule zéro trois sur zéro virgule deux, soit zéro virgule quinze.",
+           "Dans l'autre sens, on divise la même intersection par la probabilité de S, soixante-dix sur mille, soit zéro virgule zéro sept.",
+           "La probabilité que le conducteur soit jeune sachant qu'il y a un sinistre vaut zéro virgule quatre deux huit six.",
+           "Les jeunes ne sont que vingt pour cent des assurés, mais ils causent près de quarante-trois pour cent des sinistres. Inverser la condition change tout."]
+      en: ["Let us write it with the definition. J is the event the driver is young, S the event there is a claim. The probability of S and J is thirty out of one thousand, which is zero point zero three. The probability of J is two hundred out of one thousand, which is zero point two. So the probability of S given J is zero point zero three over zero point two, which is zero point one five.",
+           "The other way round, we divide the same intersection by the probability of S, seventy out of one thousand, which is zero point zero seven.",
+           "The probability that the driver is young given that there is a claim is zero point four two eight six.",
+           "Young drivers are only twenty percent of the policyholders, but they cause nearly forty-three percent of the claims. Reversing the condition changes everything."]
+
+  - type: erreur
+    titre: {fr: "ERREUR FRÉQUENTE", en: "COMMON MISTAKE"}
+    bulle: {fr: "Diviser par P(J) ?", en: "Divide by P(J)?"}
+    faux: {fr: 'P(J\mid S)=\dfrac{0{,}03}{0{,}20}=0{,}15', en: 'P(J\mid S)=\dfrac{0.03}{0.20}=0.15'}
+    explication: {fr: '\text{le dénominateur est la condition}', en: '\text{the denominator is the condition}'}
+    cartouche: {fr: "Sachant S : on divise par P(S), la probabilité de la condition.", en: "Given S: we divide by P(S), the probability of the condition."}
+    correction: {fr: 'P(J\mid S)=\dfrac{0{,}03}{0{,}07}=0{,}4286', en: 'P(J\mid S)=\dfrac{0.03}{0.07}=0.4286'}
+    voix:
+      fr: ["Erreur fréquente, diviser par la probabilité de J alors que la condition est S. On retrouve quinze pour cent, qui répond à une autre question.",
+           "Sachant S, on se place parmi les sinistres. On divise donc par la probabilité de S, zéro virgule zéro sept, et l'on trouve zéro virgule quatre deux huit six."]
+      en: ["A common mistake is dividing by the probability of J when the condition is S. We get fifteen percent again, which answers another question.",
+           "Given S, we stand among the claims. So we divide by the probability of S, zero point zero seven, and we find zero point four two eight six."]
+
+  - type: exercice
+    sous_titre: {fr: "exercice 1.1 · fondamental", en: "exercise 1.1 · fundamental"}
+    pause: 6
+    enonce:
+      fr: "P(A et B) = 0,12 et P(B) = 0,30.\nQue vaut P(A sachant B) ?"
+      en: "P(A and B) = 0.12 and P(B) = 0.30.\nWhat is P(A given B)?"
+    lignes:
+      - {largeur: 820, tex: {fr: 'P(A\mid B)=\dfrac{P(A\cap B)}{P(B)}', en: 'P(A\mid B)=\dfrac{P(A\cap B)}{P(B)}'}, a: [1, 0.4]}
+      - {largeur: 820, tex: {fr: 'P(A\mid B)=\dfrac{0{,}12}{0{,}30}', en: 'P(A\mid B)=\dfrac{0.12}{0.30}'}, a: [2, 0.3]}
+    resultat: {tex: {fr: '0{,}40', en: '0.40'}}
+    voix:
+      fr: ["À toi de jouer maintenant ! La probabilité de A et B vaut zéro virgule douze, et la probabilité de B vaut zéro virgule trente. Que vaut la probabilité de A sachant B ? Mets la vidéo sur pause.",
+           "La condition est B. On divise donc la probabilité de l'intersection par la probabilité de B.",
+           "Cela fait zéro virgule douze divisé par zéro virgule trente.",
+           "La probabilité de A sachant B vaut zéro virgule quarante. Parmi les cas B, quarante pour cent réalisent aussi A."]
+      en: ["Your turn now! The probability of A and B is zero point one two, and the probability of B is zero point three zero. What is the probability of A given B? Pause the video.",
+           "The condition is B. So we divide the probability of the intersection by the probability of B.",
+           "That is zero point one two divided by zero point three zero.",
+           "The probability of A given B is zero point four zero. Among the cases B, forty percent also have A."]
+
+  # ------------------------------------------------------------------ chapitre 2 · indépendance, au moins un
+  - type: scene
+    titre: {fr: "CHAPITRE 2", en: "CHAPTER 2"}
+    sous_titre: {fr: "indépendance et au moins un sinistre", en: "independence and at least one claim"}
+    decor: bureau-executif
+    decor_trace: true
+    ambiance: bureau
+    profondeur: 24
+    objets: [{nom: carnet-comptes, x: 1000, y: 590, hauteur: 260, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: marvette-reflechie, x: 330, hauteur: 540}]
+    bulles: [{texte: {fr: "10 contrats à 5 %… donc 50 % de chances d'un sinistre ?", en: "10 policies at 5%… so a 50% chance of a claim?"}, x: 1320, y: 330, largeur: 500, a: [1, 0.3]}]
+    voix:
+      fr: ["Passons au chapitre deux, l'indépendance et la probabilité d'au moins un sinistre. Marvette gère dix contrats d'entreprise. Chacun a cinq pour cent de risque d'avoir un sinistre dans l'année.",
+           "Elle additionne, dix fois cinq pour cent, et annonce cinquante pour cent de chances d'avoir au moins un sinistre. Pour vérifier, il faut d'abord savoir si les contrats s'influencent entre eux."]
+      en: ["Let us move on to chapter two, independence and the probability of at least one claim. Marvette manages ten business policies. Each has a five percent risk of a claim during the year.",
+           "She adds up, ten times five percent, and announces a fifty percent chance of at least one claim. To check, we must first know whether the policies influence one another."]
+
+  - type: definition
+    style: tableau
+    perso_parle: false
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "indépendance et incompatibilité", en: "independence and mutual exclusivity"}
+    hypotheses:
+      fr: "A et B sont indépendants si P(A et B) = P(A) P(B), soit P(A sachant B) = P(A) quand P(B) > 0.\nIls sont incompatibles si A et B ne peuvent pas arriver ensemble : P(A et B) = 0."
+      en: "A and B are independent if P(A and B) = P(A) P(B), that is P(A given B) = P(A) when P(B) > 0.\nThey are mutually exclusive if A and B cannot happen together: P(A and B) = 0."
+    formule: 'A,B\ \text{indépendants}\Leftrightarrow P(A\cap B)=P(A)\,P(B)'
+    formule_en: 'A,B\ \text{independent}\Leftrightarrow P(A\cap B)=P(A)\,P(B)'
+    lecture: {fr: "Incompatibles et de probabilités non nulles : jamais indépendants", en: "Mutually exclusive with nonzero probabilities: never independent"}
+    voix:
+      fr: ["Définition. Deux événements A et B sont indépendants si la probabilité de A et B vaut le produit des probabilités de A et de B. Quand la probabilité de B n'est pas nulle, cela revient à dire que la probabilité de A sachant B égale la probabilité de A. Ils sont incompatibles s'ils ne peuvent pas arriver ensemble, leur intersection a alors une probabilité nulle.",
+           "Dit simplement, indépendants veut dire que savoir B ne change rien à la probabilité de A. Incompatibles veut dire que B exclut A. Ce sont donc deux idées opposées. Deux événements incompatibles, de probabilités non nulles, ne sont jamais indépendants."]
+      en: ["Definition. Two events A and B are independent if the probability of A and B equals the product of the probabilities of A and of B. When the probability of B is not zero, this means that the probability of A given B equals the probability of A. They are mutually exclusive if they cannot happen together, so their intersection has probability zero.",
+           "Put simply, independent means that knowing B changes nothing about the probability of A. Mutually exclusive means that B rules out A. So these are two opposite ideas. Two mutually exclusive events with nonzero probabilities are never independent."]
+
+  - type: calcul
+    titre: {fr: "EXEMPLE 2.1", en: "EXAMPLE 2.1"}
+    sous_titre: {fr: "au moins un sinistre sur 10 contrats", en: "at least one claim among 10 policies"}
+    cartouche: {fr: "10 contrats indépendants · chacun : 5 % de sinistre, donc 95 % sans", en: "10 independent policies · each: 5% claim, so 95% none"}
+    lignes:
+      - {largeur: 900, tex: {fr: 'P(\text{aucun})=0{,}95^{10}=0{,}598737', en: 'P(\text{none})=0.95^{10}=0.598737'}, a: [0, 0.6]}
+      - {largeur: 900, tex: {fr: 'P(\text{au moins un})=1-0{,}598737', en: 'P(\text{at least one})=1-0.598737'}, a: [1, 0.4]}
+    resultat: {tex: {fr: '0{,}4013', en: '0.4013'}, a: [2, 0.2]}
+    verification:
+      a: [2, 0.8]
+      bulle: {fr: "40,13 %, pas 50 % !", en: "40.13%, not 50%!"}
+    voix:
+      fr: ["Exemple résolu, tiré de la séance du site. Les dix contrats sont supposés indépendants. Chacun reste sans sinistre avec une probabilité de quatre-vingt-quinze pour cent. Grâce à l'indépendance, on multiplie. La probabilité qu'aucun n'ait de sinistre vaut zéro virgule neuf cinq puissance dix, soit zéro virgule cinq neuf huit sept trois sept.",
+           "Au moins un sinistre, c'est le contraire de aucun sinistre. On calcule donc un moins zéro virgule cinq neuf huit sept trois sept.",
+           "La probabilité d'au moins un sinistre vaut zéro virgule quatre zéro un trois, soit quarante virgule un trois pour cent.",
+           "C'est moins que les cinquante pour cent de Marvette. Son addition comptait plusieurs fois les années où deux contrats ont un sinistre."]
+      en: ["Worked example, taken from the site's session. The ten policies are assumed independent. Each stays claim-free with a probability of ninety-five percent. Thanks to independence, we multiply. The probability that none has a claim is zero point nine five to the power ten, which is zero point five nine eight seven three seven.",
+           "At least one claim is the complement of no claim. So we compute one minus zero point five nine eight seven three seven.",
+           "The probability of at least one claim is zero point four zero one three, which is forty point one three percent.",
+           "That is less than Marvette's fifty percent. Her sum counted several times the years when two policies have a claim."]
+
+  - type: erreur
+    titre: {fr: "ERREUR FRÉQUENTE", en: "COMMON MISTAKE"}
+    bulle: {fr: "Additionner les probabilités ?", en: "Add up the probabilities?"}
+    faux: {fr: '10\times 0{,}05=0{,}50', en: '10\times 0.05=0.50'}
+    explication: {fr: '\text{avec 30 contrats : 1,50 !}', en: '\text{with 30 policies: 1.50!}'}
+    cartouche: {fr: "On passe par le contraire : aucun sinistre.", en: "We go through the complement: no claim."}
+    correction: {fr: '1-0{,}95^{10}=0{,}4013', en: '1-0.95^{10}=0.4013'}
+    voix:
+      fr: ["Erreur fréquente, additionner les probabilités, dix fois zéro virgule zéro cinq. Cette méthode est fausse dès que les événements peuvent arriver ensemble. Avec trente contrats, elle donnerait un virgule cinq, soit plus de cent pour cent, ce qui est impossible.",
+           "La bonne méthode passe par le contraire. On calcule la probabilité de aucun sinistre, puis on la retire de un. On trouve zéro virgule quatre zéro un trois."]
+      en: ["A common mistake is adding up the probabilities, ten times zero point zero five. This method is wrong as soon as the events can happen together. With thirty policies, it would give one point five, which is more than one hundred percent, and that is impossible.",
+           "The right method goes through the complement. We compute the probability of no claim, then take it away from one. We find zero point four zero one three."]
+
+  - type: exercice
+    sous_titre: {fr: "exercice 2.1 · avancé", en: "exercise 2.1 · advanced"}
+    pause: 7
+    enonce:
+      fr: "25 contrats indépendants, chacun 2 % de sinistre.\nProbabilité d'au moins un sinistre ? Compare à 25 fois 2 %."
+      en: "25 independent policies, each with a 2% claim chance.\nProbability of at least one claim? Compare with 25 times 2%."
+    lignes:
+      - {largeur: 820, tex: {fr: 'P(\text{aucun})=0{,}98^{25}=0{,}603465', en: 'P(\text{none})=0.98^{25}=0.603465'}, a: [1, 0.4]}
+      - {largeur: 820, tex: {fr: '1-0{,}603465=0{,}396535', en: '1-0.603465=0.396535'}, a: [2, 0.3]}
+    resultat: {tex: {fr: '0{,}3965', en: '0.3965'}}
+    voix:
+      fr: ["À toi de jouer ! Un portefeuille compte vingt-cinq contrats indépendants, et chacun a deux pour cent de risque de sinistre. Quelle est la probabilité d'au moins un sinistre ? Compare-la à vingt-cinq fois deux pour cent. Mets la vidéo sur pause.",
+           "Chaque contrat reste sans sinistre avec une probabilité de zéro virgule neuf huit. Par indépendance, aucun sinistre a une probabilité de zéro virgule neuf huit puissance vingt-cinq, soit zéro virgule six zéro trois quatre six cinq.",
+           "On retire ce nombre de un, et l'on trouve zéro virgule trois neuf six cinq trois cinq.",
+           "La probabilité d'au moins un sinistre vaut environ trente-neuf virgule six cinq pour cent. Vingt-cinq fois deux pour cent donnerait cinquante pour cent. Ce produit n'est qu'une borne supérieure, pas la probabilité exacte."]
+      en: ["Your turn! A portfolio has twenty-five independent policies, and each has a two percent risk of a claim. What is the probability of at least one claim? Compare it with twenty-five times two percent. Pause the video.",
+           "Each policy stays claim-free with a probability of zero point nine eight. By independence, no claim has a probability of zero point nine eight to the power twenty-five, which is zero point six zero three four six five.",
+           "We take this number away from one, and we find zero point three nine six five three five.",
+           "The probability of at least one claim is about thirty-nine point six five percent. Twenty-five times two percent would give fifty percent. This product is only an upper bound, not the exact probability."]
+
+  # ------------------------------------------------------------------ chapitre 3 · probabilités totales
+  - type: scene
+    titre: {fr: "CHAPITRE 3", en: "CHAPTER 3"}
+    sous_titre: {fr: "les probabilités totales", en: "the law of total probability"}
+    decor: bureau-assurance
+    decor_trace: true
+    ambiance: bureau
+    profondeur: 24
+    objets: [{nom: calculatrice, x: 1000, y: 590, hauteur: 260, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: john-determine, x: 330, hauteur: 560}, {nom: cubo-face, x: 1680, hauteur: 380, a: [1, 0.0]}]
+    bulles: [{texte: {fr: "15 % et 5 %… le taux global est 10 % ?", en: "15% and 5%… the overall rate is 10%?"}, x: 1250, y: 300, largeur: 460, a: [1, 0.3], queue: [1.3, 1.2]}]
+    voix:
+      fr: ["Passons au chapitre trois, les probabilités totales. La direction demande à John le taux de sinistre de tout le portefeuille.",
+           "Cubo propose de faire la moyenne des deux taux, quinze et cinq pour cent, soit dix pour cent. Mais les deux classes n'ont pas la même taille. Il faut tenir compte de leur poids."]
+      en: ["Let us move on to chapter three, the law of total probability. Management asks John for the claim rate of the whole portfolio.",
+           "Cubo suggests averaging the two rates, fifteen and five percent, which gives ten percent. But the two classes do not have the same size. We must take their weights into account."]
+
+  - type: definition
+    style: tableau
+    perso_parle: false
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "partition et probabilités totales", en: "partition and total probability"}
+    hypotheses:
+      fr: "Des classes B 1, …, B k forment une partition si elles sont incompatibles deux à deux et couvrent tout\nl'univers. Alors, pour tout événement A :"
+      en: "Classes B 1, …, B k form a partition if they are pairwise mutually exclusive and cover the whole\nuniverse. Then, for any event A:"
+    formule: 'P(A)=\sum_{j=1}^{k}P(A\mid B_{j})\,P(B_{j})'
+    lecture: {fr: "Taux global = moyenne des taux de classe, pondérée par les poids", en: "Overall rate = average of class rates, weighted by class sizes"}
+    voix:
+      fr: ["Définition. Des classes B un à B k forment une partition si elles ne se chevauchent pas et si, ensemble, elles couvrent tout l'univers. Chaque assuré est alors dans une classe, et une seule. Pour tout événement A, la probabilité de A est la somme, sur toutes les classes, de la probabilité de A sachant la classe, fois la probabilité de la classe.",
+           "Dit simplement, on découpe le portefeuille en classes, on calcule la part de A dans chaque classe, puis on recolle les morceaux en pondérant par la taille de chaque classe. Le taux global est une moyenne pondérée des taux de classe."]
+      en: ["Definition. Classes B one to B k form a partition if they do not overlap and if, together, they cover the whole universe. Each policyholder is then in one class, and only one. For any event A, the probability of A is the sum, over all classes, of the probability of A given the class, times the probability of the class.",
+           "Put simply, we cut the portfolio into classes, compute the share of A in each class, then glue the pieces back together, weighting by the size of each class. The overall rate is a weighted average of the class rates."]
+
+  - type: calcul
+    titre: {fr: "EXEMPLE 3.1", en: "EXAMPLE 3.1"}
+    sous_titre: {fr: "le taux de sinistre du portefeuille", en: "the portfolio's claim rate"}
+    cartouche: {fr: "Jeunes : 20 %, taux 15 % · Autres : 80 %, taux 5 %", en: "Young: 20%, rate 15% · Others: 80%, rate 5%"}
+    lignes:
+      - {largeur: 900, tex: {fr: 'P(S)=P(S\mid J)\,P(J)+P(S\mid A)\,P(A)', en: 'P(S)=P(S\mid J)\,P(J)+P(S\mid A)\,P(A)'}, a: [0, 0.6]}
+      - {largeur: 900, tex: {fr: 'P(S)=0{,}15\times 0{,}20+0{,}05\times 0{,}80', en: 'P(S)=0.15\times 0.20+0.05\times 0.80'}, a: [1, 0.3]}
+      - {largeur: 820, tex: {fr: 'P(S)=0{,}03+0{,}04', en: 'P(S)=0.03+0.04'}, a: [1, 0.9]}
+    resultat: {tex: {fr: 'P(S)=0{,}07', en: 'P(S)=0.07'}, a: [2, 0.2]}
+    verification:
+      a: [2, 0.8]
+      bulle: {fr: "Entre 5 % et 15 %, plus près de 5 %", en: "Between 5% and 15%, closer to 5%"}
+    voix:
+      fr: ["Exemple résolu. Les jeunes et les autres forment une partition, chaque conducteur est dans l'une des deux classes. La probabilité d'un sinistre vaut le taux des jeunes fois leur poids, plus le taux des autres fois leur poids.",
+           "Soit zéro virgule quinze fois zéro virgule vingt, plus zéro virgule zéro cinq fois zéro virgule quatre-vingts.",
+           "Cela fait zéro virgule zéro trois, plus zéro virgule zéro quatre.",
+           "Le taux global vaut zéro virgule zéro sept, soit sept pour cent. On retrouve les soixante-dix sinistres sur mille du tableau.",
+           "Il est bien entre cinq et quinze pour cent, et plus près de cinq pour cent, car les autres conducteurs sont quatre fois plus nombreux."]
+      en: ["Worked example. Young drivers and the others form a partition, each driver is in one of the two classes. The probability of a claim equals the rate of young drivers times their weight, plus the rate of the others times their weight.",
+           "That is zero point one five times zero point two zero, plus zero point zero five times zero point eight zero.",
+           "That makes zero point zero three, plus zero point zero four.",
+           "The overall rate is zero point zero seven, which is seven percent. We get back the seventy claims out of one thousand in the table.",
+           "It is indeed between five and fifteen percent, and closer to five percent, because the other drivers are four times more numerous."]
+
+  - type: erreur
+    titre: {fr: "ERREUR FRÉQUENTE", en: "COMMON MISTAKE"}
+    bulle: {fr: "La moyenne simple ?", en: "The simple average?"}
+    faux: {fr: '\dfrac{15\ \%+5\ \%}{2}=10\ \%', en: '\dfrac{15\%+5\%}{2}=10\%'}
+    explication: {fr: '\text{les classes n''ont pas la même taille}', en: '\text{the classes do not have the same size}'}
+    cartouche: {fr: "Chaque taux pèse selon la taille de sa classe.", en: "Each rate weighs according to the size of its class."}
+    correction: {fr: '0{,}20\times 15\ \%+0{,}80\times 5\ \%=7\ \%', en: '0.20\times 15\%+0.80\times 5\%=7\%'}
+    voix:
+      fr: ["Erreur fréquente, faire la moyenne simple des taux de classe. On trouverait dix pour cent, comme si les jeunes étaient aussi nombreux que les autres.",
+           "Chaque taux doit peser selon la taille de sa classe. Avec les poids vingt et quatre-vingts pour cent, on retrouve sept pour cent."]
+      en: ["A common mistake is taking the simple average of the class rates. We would find ten percent, as if young drivers were as numerous as the others.",
+           "Each rate must weigh according to the size of its class. With the weights twenty and eighty percent, we get back seven percent."]
+
+  - type: exercice
+    sous_titre: {fr: "exercice 3.1 · application", en: "exercise 3.1 · direct application"}
+    pause: 6
+    enonce:
+      fr: "Classe X : 10 % des contrats, taux 12 %.\nAutres : 90 %, taux 4 %. Taux global P(S) ?"
+      en: "Class X: 10% of policies, rate 12%.\nOthers: 90%, rate 4%. Overall rate P(S)?"
+    lignes:
+      - {largeur: 820, tex: {fr: 'P(S)=0{,}12\times 0{,}10+0{,}04\times 0{,}90', en: 'P(S)=0.12\times 0.10+0.04\times 0.90'}, a: [1, 0.4]}
+      - {largeur: 820, tex: {fr: 'P(S)=0{,}012+0{,}036', en: 'P(S)=0.012+0.036'}, a: [2, 0.3]}
+    resultat: {tex: {fr: '0{,}048', en: '0.048'}}
+    voix:
+      fr: ["À toi de jouer ! Dans un autre portefeuille fictif, la classe X représente dix pour cent des contrats, avec un taux de sinistre de douze pour cent. Les autres contrats, quatre-vingt-dix pour cent, ont un taux de quatre pour cent. Quel est le taux global ? Mets la vidéo sur pause.",
+           "On applique les probabilités totales. Zéro virgule douze fois zéro virgule dix, plus zéro virgule zéro quatre fois zéro virgule quatre-vingt-dix.",
+           "Cela fait zéro virgule zéro un deux, plus zéro virgule zéro trois six.",
+           "Le taux global vaut zéro virgule zéro quatre huit, soit quatre virgule huit pour cent. Garde ce nombre, il servira au chapitre quatre."]
+      en: ["Your turn! In another fictional portfolio, class X makes up ten percent of the policies, with a claim rate of twelve percent. The other policies, ninety percent, have a rate of four percent. What is the overall rate? Pause the video.",
+           "We apply the law of total probability. Zero point one two times zero point one zero, plus zero point zero four times zero point nine zero.",
+           "That makes zero point zero one two, plus zero point zero three six.",
+           "The overall rate is zero point zero four eight, which is four point eight percent. Keep this number, it will be useful in chapter four."]
+
+  # ------------------------------------------------------------------ chapitre 4 · Bayes
+  - type: scene
+    titre: {fr: "CHAPITRE 4", en: "CHAPTER 4"}
+    sous_titre: {fr: "la formule de Bayes", en: "Bayes' theorem"}
+    decor: salle-de-classe
+    decor_trace: true
+    ambiance: salle-de-classe
+    profondeur: 24
+    objets: [{nom: loupe, x: 1000, y: 590, hauteur: 250, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: marvette-surprise, x: 330, hauteur: 540}]
+    bulles: [{texte: {fr: "On connaît le taux par classe… mais pas la classe du sinistre !", en: "We know the rate per class… but not the claim's class!"}, x: 1320, y: 330, largeur: 520, a: [1, 0.3]}]
+    voix:
+      fr: ["Passons au chapitre quatre, la formule de Bayes. Revenons au dossier de Marvette. L'assureur connaît le taux de sinistre de chaque classe, c'est la probabilité d'un sinistre sachant la classe.",
+           "Mais Marvette veut l'inverse, la probabilité de la classe sachant le sinistre. La formule de Bayes fait exactement ce retournement."]
+      en: ["Let us move on to chapter four, Bayes' theorem. Back to Marvette's file. The insurer knows the claim rate of each class, which is the probability of a claim given the class.",
+           "But Marvette wants the opposite, the probability of the class given the claim. Bayes' theorem does exactly this reversal."]
+
+  - type: definition
+    style: tableau
+    perso_parle: false
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "formule de Bayes", en: "Bayes' theorem"}
+    hypotheses:
+      fr: "Pour une partition B 1, …, B k et un événement A avec P(A) > 0, la probabilité a posteriori\nde la classe B j, une fois A observé, vaut :"
+      en: "For a partition B 1, …, B k and an event A with P(A) > 0, the posterior probability of the\nclass B j, once A is observed, is:"
+    formule: 'P(B_{j}\mid A)=\dfrac{P(A\mid B_{j})\,P(B_{j})}{\sum_{l=1}^{k}P(A\mid B_{l})\,P(B_{l})}'
+    lecture: {fr: "Avant : P(B j), a priori · Après le sinistre : P(B j sachant A), a posteriori", en: "Before: P(B j), prior · After the claim: P(B j given A), posterior"}
+    voix:
+      fr: ["Définition. Pour une partition en classes B un à B k, et un événement A de probabilité non nulle, la probabilité de la classe B j sachant A vaut la probabilité de A sachant B j, fois la probabilité de B j, divisée par la probabilité de A. Au dénominateur, on reconnaît les probabilités totales. La probabilité de B j avant l'observation s'appelle la probabilité a priori. Celle d'après s'appelle la probabilité a posteriori.",
+           "Dit simplement, Bayes se démontre en deux lignes. Par la règle du produit, la probabilité de A et B j s'écrit de deux façons. Elle vaut la probabilité de B j sachant A fois celle de A, et aussi la probabilité de A sachant B j fois celle de B j. On divise par la probabilité de A, et c'est la formule. Le numérateur est la part des sinistres qui viennent de la classe, et le dénominateur, tous les sinistres."]
+      en: ["Definition. For a partition into classes B one to B k, and an event A with a nonzero probability, the probability of the class B j given A equals the probability of A given B j, times the probability of B j, divided by the probability of A. In the denominator, we recognise the law of total probability. The probability of B j before the observation is called the prior probability. The one after is called the posterior probability.",
+           "Put simply, Bayes is proved in two lines. By the product rule, the probability of A and B j can be written in two ways. It equals the probability of B j given A times that of A, and also the probability of A given B j times that of B j. We divide by the probability of A, and that is the formula. The numerator is the share of claims that come from the class, and the denominator, all the claims."]
+
+  - type: vecto
+    titre: {fr: "EXEMPLE 4.1", en: "EXAMPLE 4.1"}
+    sous_titre: {fr: "l'arbre du dossier de Marvette", en: "the tree of Marvette's file"}
+    animation: arbre_bayes
+    donnees:
+      classes:
+        - {nom: {fr: "Jeunes", en: "Young"}, court: J, poids: 20, taux: 15}
+        - {nom: {fr: "Autres", en: "Others"}, court: A, poids: 80, taux: 5}
+      evenement: {fr: "sinistre", en: "claim"}
+      cible: 0
+    perso: cubo-montre
+    bulle: {fr: "Les jeunes : 20 % des contrats, 43 % des sinistres !", en: "Young drivers: 20% of policies, 43% of claims!"}
+    a_bulle: [3, 0.8]
+    voix:
+      fr: ["Dessinons l'arbre de probabilités du portefeuille. Depuis la racine, deux branches, les jeunes avec un poids de zéro virgule vingt, et les autres avec un poids de zéro virgule quatre-vingts. Les poids des branches qui partent d'un même point font toujours un.",
+           "Au bout de chaque classe, deux nouvelles branches, sinistre ou pas de sinistre. Pour les jeunes, zéro virgule quinze et zéro virgule huit cinq. Pour les autres, zéro virgule zéro cinq et zéro virgule neuf cinq. Ce sont des probabilités sachant la classe.",
+           "Pour obtenir une feuille, on multiplie le long du chemin, c'est la règle du produit. Jeune et sinistre, zéro virgule vingt fois zéro virgule quinze, soit zéro virgule zéro trois. Autre et sinistre, zéro virgule zéro quatre. On additionne les feuilles sinistre, et l'on retrouve la probabilité totale, zéro virgule zéro sept.",
+           "Bayes, enfin. Parmi les sinistres, la part des jeunes vaut leur feuille, zéro virgule zéro trois, divisée par toutes les feuilles sinistre, zéro virgule zéro sept. Soit zéro virgule quatre deux huit six. Marvette a sa réponse, il y a près de quarante-trois pour cent de chances que le conducteur soit un jeune."]
+      en: ["Let us draw the portfolio's probability tree. From the root, two branches, young drivers with a weight of zero point two zero, and the others with a weight of zero point eight zero. The weights of the branches leaving the same point always add up to one.",
+           "At the end of each class, two new branches, claim or no claim. For young drivers, zero point one five and zero point eight five. For the others, zero point zero five and zero point nine five. These are probabilities given the class.",
+           "To get a leaf, we multiply along the path, which is the product rule. Young and claim, zero point two zero times zero point one five, which is zero point zero three. Other and claim, zero point zero four. We add up the claim leaves, and we get back the total probability, zero point zero seven.",
+           "Finally, Bayes. Among the claims, the share of young drivers is their leaf, zero point zero three, divided by all the claim leaves, zero point zero seven. That is zero point four two eight six. Marvette has her answer, there is a nearly forty-three percent chance that the driver is young."]
+
+  - type: erreur
+    titre: {fr: "ERREUR FRÉQUENTE", en: "COMMON MISTAKE"}
+    bulle: {fr: "15 %, c'est la même chose ?", en: "15%, is it the same thing?"}
+    faux: {fr: 'P(J\mid S)=P(S\mid J)=15\ \%', en: 'P(J\mid S)=P(S\mid J)=15\%'}
+    explication: {fr: '\text{l''erreur du procureur}', en: '\text{the prosecutor''s fallacy}'}
+    cartouche: {fr: "Ne jamais retourner une condition sans appliquer Bayes.", en: "Never reverse a condition without applying Bayes."}
+    correction: {fr: 'P(J\mid S)=\dfrac{0{,}15\times 0{,}20}{0{,}07}=42{,}86\ \%', en: 'P(J\mid S)=\dfrac{0.15\times 0.20}{0.07}=42.86\%'}
+    voix:
+      fr: ["Erreur fréquente, confondre la probabilité d'un sinistre sachant jeune avec la probabilité de jeune sachant un sinistre. On l'appelle l'erreur du procureur, car elle a déjà trompé des tribunaux.",
+           "Les deux nombres répondent à des questions différentes. Pour retourner la condition, il faut Bayes, et il faut le poids a priori des jeunes. On trouve quarante-deux virgule huit six pour cent, pas quinze."]
+      en: ["A common mistake is mixing up the probability of a claim given young with the probability of young given a claim. It is called the prosecutor's fallacy, because it has already misled courts.",
+           "The two numbers answer different questions. To reverse the condition, we need Bayes, and we need the prior weight of young drivers. We find forty-two point eight six percent, not fifteen."]
+
+  - type: exercice
+    sous_titre: {fr: "exercice 4.1 · intermédiaire", en: "exercise 4.1 · intermediate"}
+    pause: 7
+    enonce:
+      fr: "Classe X : 10 % des contrats, taux 12 % ; autres : 4 %.\nUn sinistre arrive : probabilité qu'il vienne de X ?"
+      en: "Class X: 10% of policies, rate 12%; others: 4%.\nA claim comes in: probability that it comes from X?"
+    lignes:
+      - {largeur: 820, tex: {fr: 'P(S)=0{,}048\quad(\text{exercice 3.1})', en: 'P(S)=0.048\quad(\text{exercise 3.1})'}, a: [1, 0.4]}
+      - {largeur: 820, tex: {fr: 'P(X\mid S)=\dfrac{0{,}12\times 0{,}10}{0{,}048}=\dfrac{0{,}012}{0{,}048}', en: 'P(X\mid S)=\dfrac{0.12\times 0.10}{0.048}=\dfrac{0.012}{0.048}'}, a: [2, 0.3]}
+    resultat: {tex: {fr: '0{,}25', en: '0.25'}}
+    voix:
+      fr: ["À toi de jouer ! Reprends le portefeuille de l'exercice trois point un. La classe X représente dix pour cent des contrats, avec un taux de douze pour cent, contre quatre pour cent ailleurs. Un sinistre arrive. Quelle est la probabilité qu'il vienne de la classe X ? Mets la vidéo sur pause.",
+           "Le dénominateur, tu l'as déjà calculé. C'est la probabilité totale d'un sinistre, zéro virgule zéro quatre huit.",
+           "Le numérateur vaut le taux de X fois son poids, zéro virgule douze fois zéro virgule dix, soit zéro virgule zéro un deux. On divise par zéro virgule zéro quatre huit.",
+           "La probabilité vaut zéro virgule vingt-cinq. La classe X a un taux trois fois plus élevé, mais elle ne cause qu'un sinistre sur quatre, car elle est petite."]
+      en: ["Your turn! Take the portfolio of exercise three point one. Class X makes up ten percent of the policies, with a rate of twelve percent, against four percent elsewhere. A claim comes in. What is the probability that it comes from class X? Pause the video.",
+           "You have already computed the denominator. It is the total probability of a claim, zero point zero four eight.",
+           "The numerator is the rate of X times its weight, zero point one two times zero point one zero, which is zero point zero one two. We divide by zero point zero four eight.",
+           "The probability is zero point two five. Class X has a rate three times higher, but it causes only one claim in four, because it is small."]
+
+  - type: scene
+    titre: {fr: "HYPOTHÈSES ET LIMITES", en: "ASSUMPTIONS AND LIMITS"}
+    decor: bureau-assurance
+    opacite_decor: 0.3
+    x_liste: 640
+    liste:
+      - {texte: {fr: "Classes bien définies, taux supposés connus", en: "Well-defined classes, rates assumed known"}, a: [0, 0.3]}
+      - {texte: {fr: "Indépendance : fausse pour une tempête ou une inondation", en: "Independence: false for a storm or a flood"}, a: [0, 0.8]}
+      - {texte: {fr: "Bayes ne prouve aucune cause", en: "Bayes proves no cause"}, a: [1, 0.3]}
+    persos: [{nom: lina-reflechie, x: 330, hauteur: 520}]
+    voix:
+      fr: ["Ces calculs supposent des classes bien définies et des taux de sinistre connus. En pratique, ces taux sont estimés à partir de données, avec une incertitude. Et l'indépendance entre contrats est une hypothèse. Une tempête ou une inondation touche beaucoup de maisons à la fois, et la probabilité d'au moins un sinistre change alors complètement.",
+           "Enfin, Bayes dit d'où vient probablement un sinistre, mais il ne prouve aucune cause. Être jeune n'est pas la cause d'un accident, c'est une information qui change la probabilité."]
+      en: ["These calculations assume well-defined classes and known claim rates. In practice, these rates are estimated from data, with some uncertainty. And independence between policies is an assumption. A storm or a flood hits many houses at once, and the probability of at least one claim then changes completely.",
+           "Finally, Bayes tells where a claim probably comes from, but it proves no cause. Being young is not the cause of an accident, it is information that changes the probability."]
+
+  - type: exercice
+    sous_titre: {fr: "exercice 4.2 · type examen", en: "exercise 4.2 · exam style"}
+    pause: 10
+    enonce:
+      fr: "Classes : 50 %, 30 %, 20 % ; taux 4 %, 10 %, 20 %.\nUn sinistre arrive : probabilité qu'il vienne de la 3e classe ?"
+      en: "Classes: 50%, 30%, 20%; rates 4%, 10%, 20%.\nA claim comes in: probability it comes from the 3rd class?"
+    taille: 60
+    lignes:
+      - {largeur: 900, tex: {fr: '0{,}50\times 0{,}04=0{,}02\qquad 0{,}30\times 0{,}10=0{,}03', en: '0.50\times 0.04=0.02\qquad 0.30\times 0.10=0.03'}, a: [1, 0.4]}
+      - {largeur: 820, tex: {fr: '0{,}20\times 0{,}20=0{,}04', en: '0.20\times 0.20=0.04'}, a: [1, 0.8]}
+      - {largeur: 820, tex: {fr: 'P(S)=0{,}02+0{,}03+0{,}04=0{,}09', en: 'P(S)=0.02+0.03+0.04=0.09'}, a: [2, 0.3]}
+      - {largeur: 820, tex: {fr: 'P(B_{3}\mid S)=\dfrac{0{,}04}{0{,}09}', en: 'P(B_{3}\mid S)=\dfrac{0.04}{0.09}'}, a: [3, 0.3]}
+    resultat: {tex: {fr: '0{,}4444', en: '0.4444'}}
+    voix:
+      fr: ["Voici le problème de type examen du début. Les trois classes pèsent cinquante, trente et vingt pour cent des contrats, avec des taux de sinistre de quatre, dix et vingt pour cent. Un sinistre arrive. Quelle est la probabilité qu'il vienne de la troisième classe, la plus risquée ? Mets la vidéo sur pause.",
+           "Première étape, les feuilles sinistre de l'arbre. Zéro virgule cinquante fois zéro virgule zéro quatre, soit zéro virgule zéro deux. Zéro virgule trente fois zéro virgule dix, soit zéro virgule zéro trois. Zéro virgule vingt fois zéro virgule vingt, soit zéro virgule zéro quatre.",
+           "Deuxième étape, les probabilités totales. On additionne les trois feuilles, et la probabilité d'un sinistre vaut zéro virgule zéro neuf.",
+           "Troisième étape, Bayes. On divise la feuille de la troisième classe, zéro virgule zéro quatre, par zéro virgule zéro neuf.",
+           "La probabilité vaut zéro virgule quatre quatre quatre quatre. La classe la plus risquée ne pèse que vingt pour cent des contrats, mais elle devient la plus représentée parmi les sinistres. Les deux autres valent vingt-deux virgule deux deux et trente-trois virgule trois trois pour cent, et les trois font bien cent pour cent."]
+      en: ["Here is the exam-style problem from the start. The three classes make up fifty, thirty and twenty percent of the policies, with claim rates of four, ten and twenty percent. A claim comes in. What is the probability that it comes from the third class, the riskiest one? Pause the video.",
+           "First step, the claim leaves of the tree. Zero point five zero times zero point zero four, which is zero point zero two. Zero point three zero times zero point one zero, which is zero point zero three. Zero point two zero times zero point two zero, which is zero point zero four.",
+           "Second step, the law of total probability. We add up the three leaves, and the probability of a claim is zero point zero nine.",
+           "Third step, Bayes. We divide the leaf of the third class, zero point zero four, by zero point zero nine.",
+           "The probability is zero point four four four four. The riskiest class makes up only twenty percent of the policies, but it becomes the most represented among the claims. The other two are twenty-two point two two and thirty-three point three three percent, and the three add up to one hundred percent."]
+
+  # ------------------------------------------------------------------ résumé et fin
+  - type: scene
+    titre: {fr: "RÉSUMÉ", en: "SUMMARY"}
+    decor: bureau-assurance
+    opacite_decor: 0.3
+    x_liste: 700
+    liste:
+      - {texte: {fr: "P(A sachant B) = P(A et B) / P(B)", en: "P(A given B) = P(A and B) / P(B)"}, a: [0, 0.3]}
+      - {texte: {fr: "Indépendants : P(A et B) = P(A) P(B)", en: "Independent: P(A and B) = P(A) P(B)"}, a: [1, 0.2]}
+      - {texte: {fr: "Au moins un : 1 moins (1 moins p) puissance n", en: "At least one: 1 minus (1 minus p) to the power n"}, a: [1, 0.7]}
+      - {texte: {fr: "Total : somme des taux fois les poids", en: "Total: sum of rates times weights"}, a: [2, 0.2]}
+      - {texte: {fr: "Bayes : une feuille / toutes les feuilles", en: "Bayes: one leaf / all the leaves"}, a: [3, 0.2]}
+    persos: [{nom: john-presente, x: 330, hauteur: 520}]
+    voix:
+      fr: ["Résumons. La probabilité de A sachant B vaut la probabilité de A et B, divisée par la probabilité de la condition B.",
+           "Deux événements sont indépendants si la probabilité de leur intersection est le produit de leurs probabilités. Pour n contrats indépendants de probabilité p, la probabilité d'au moins un sinistre vaut un moins, un moins p, puissance n.",
+           "Pour une partition en classes, la probabilité totale est la somme des taux de classe, pondérés par les poids des classes.",
+           "Enfin, la formule de Bayes retourne la condition. Dans l'arbre, c'est la feuille de la classe divisée par toutes les feuilles de l'événement."]
+      en: ["Let us sum up. The probability of A given B equals the probability of A and B, divided by the probability of the condition B.",
+           "Two events are independent if the probability of their intersection is the product of their probabilities. For n independent policies with probability p, the probability of at least one claim is one minus, one minus p, to the power n.",
+           "For a partition into classes, the total probability is the sum of the class rates, weighted by the class sizes.",
+           "Finally, Bayes' theorem reverses the condition. In the tree, it is the leaf of the class divided by all the leaves of the event."]
+
+  - type: retenir
+    bruitages: [{nom: jingle, a: [2, 1.0, 0.4], volume: 2.5}]
+    pause_fin: 3.0
+    formule: 'P(B_{j}\mid A)=\dfrac{P(A\mid B_{j})\,P(B_{j})}{P(A)}'
+    phrase:
+      fr: "Retourner une condition demande Bayes : le taux d'une classe et sa taille comptent tous les deux."
+      en: "Reversing a condition takes Bayes: a class's rate and its size both count."
+    bulle: {fr: "Ta réponse en commentaire !", en: "Your answer in the comments!"}
+    suite: {fr: "Vidéo suivante : Nombre de sinistres, binomiale et Poisson", en: "Next video: Number of claims, binomial and Poisson"}
+    voix:
+      fr: ["À retenir, pour retourner une condition, il faut la formule de Bayes. Le taux de sinistre d'une classe et la taille de cette classe comptent tous les deux.",
+           "Et toi, voici ta question. Dans un portefeuille fictif, la moitié des contrats sont des motos, avec un taux de sinistre de dix pour cent, et l'autre moitié des voitures, avec un taux de cinq pour cent. Un sinistre arrive. Quelle est la probabilité qu'il vienne d'une moto ? Donne ta réponse en commentaire, avec ton calcul ! Si cette séance t'a aidé, clique sur j'aime, partage la vidéo et abonne-toi pour suivre le parcours actuariel.",
+           "Merci d'avoir suivi cette séance, et bravo d'être allé jusqu'au bout ! Dans la prochaine vidéo, nombre de sinistres, binomiale et Poisson, tu apprendras à compter les sinistres d'un portefeuille. À très bientôt !"]
+      en: ["Key takeaway, to reverse a condition, you need Bayes' theorem. The claim rate of a class and the size of that class both count.",
+           "Now here is your question. In a fictional portfolio, half of the policies are motorbikes, with a claim rate of ten percent, and the other half are cars, with a rate of five percent. A claim comes in. What is the probability that it comes from a motorbike? Give your answer in the comments, with your calculation! If this session helped you, like the video, share it and subscribe to follow the actuarial path.",
+           "Thanks for watching this session, and well done for making it to the end! In the next video, number of claims, binomial and Poisson, you will learn to count the claims of a portfolio. See you very soon!"]
+
+verifier:
+  - {expression: "30 / 200", attendu: 0.15, tolerance: 0.000001, libelle: "Ex. 1.1 : P(S sachant J) dans le tableau"}
+  - {expression: "30 / 70", attendu: 0.4286, tolerance: 0.00005, libelle: "Ex. 1.1, 1.2, 4.1 : P(J sachant S)"}
+  - {expression: "30 + 170", attendu: 200, tolerance: 0.000001, libelle: "Ex. 1.1 : ligne des jeunes"}
+  - {expression: "40 + 760", attendu: 800, tolerance: 0.000001, libelle: "Ex. 1.1 : ligne des autres"}
+  - {expression: "30 + 40", attendu: 70, tolerance: 0.000001, libelle: "Ex. 1.1 : colonne des sinistres"}
+  - {expression: "170 + 760", attendu: 930, tolerance: 0.000001, libelle: "Ex. 1.1 : colonne sans sinistre"}
+  - {expression: "200 + 800", attendu: 1000, tolerance: 0.000001, libelle: "Ex. 1.1 : total"}
+  - {expression: "30 / 1000", attendu: 0.03, tolerance: 0.000001, libelle: "Ex. 1.2 : P(S et J)"}
+  - {expression: "0.03 / 0.20", attendu: 0.15, tolerance: 0.000001, libelle: "Ex. 1.2 et erreur : P(S sachant J)"}
+  - {expression: "0.03 / 0.07", attendu: 0.4286, tolerance: 0.00005, libelle: "Ex. 1.2 : P(J sachant S)"}
+  - {expression: "100 * 0.03 / 0.07", attendu: 42.86, tolerance: 0.005, libelle: "42,86 %"}
+  - {expression: "0.12 / 0.30", attendu: 0.40, tolerance: 0.000001, libelle: "Exercice 1.1"}
+  - {expression: "0.95 ** 10", attendu: 0.598737, tolerance: 0.000001, libelle: "Ex. 2.1 : aucun sinistre"}
+  - {expression: "1 - 0.95 ** 10", attendu: 0.4013, tolerance: 0.00005, libelle: "Ex. 2.1 : au moins un"}
+  - {expression: "10 * 0.05", attendu: 0.50, tolerance: 0.000001, libelle: "Erreur : somme des probabilités"}
+  - {expression: "30 * 0.05", attendu: 1.50, tolerance: 0.000001, libelle: "Erreur : 30 contrats"}
+  - {expression: "0.98 ** 25", attendu: 0.603465, tolerance: 0.000001, libelle: "Exercice 2.1 : aucun"}
+  - {expression: "1 - 0.98 ** 25", attendu: 0.396535, tolerance: 0.000001, libelle: "Exercice 2.1 : au moins un"}
+  - {expression: "25 * 0.02", attendu: 0.50, tolerance: 0.000001, libelle: "Exercice 2.1 : borne np"}
+  - {expression: "0.15 * 0.20", attendu: 0.03, tolerance: 0.000001, libelle: "Ex. 3.1 : jeunes"}
+  - {expression: "0.05 * 0.80", attendu: 0.04, tolerance: 0.000001, libelle: "Ex. 3.1 : autres"}
+  - {expression: "0.15 * 0.20 + 0.05 * 0.80", attendu: 0.07, tolerance: 0.000001, libelle: "Ex. 3.1 : taux global"}
+  - {expression: "(0.15 + 0.05) / 2", attendu: 0.10, tolerance: 0.000001, libelle: "Erreur : moyenne simple"}
+  - {expression: "0.80 / 0.20", attendu: 4, tolerance: 0.000001, libelle: "Ex. 3.1 : quatre fois plus nombreux"}
+  - {expression: "0.12 * 0.10", attendu: 0.012, tolerance: 0.000001, libelle: "Exercice 3.1 : classe X"}
+  - {expression: "0.04 * 0.90", attendu: 0.036, tolerance: 0.000001, libelle: "Exercice 3.1 : autres"}
+  - {expression: "0.12 * 0.10 + 0.04 * 0.90", attendu: 0.048, tolerance: 0.000001, libelle: "Exercices 3.1 et 4.1 : taux global"}
+  - {expression: "0.012 / 0.048", attendu: 0.25, tolerance: 0.000001, libelle: "Exercice 4.1 : P(X sachant S)"}
+  - {expression: "0.12 / 0.04", attendu: 3, tolerance: 0.000001, libelle: "Exercice 4.1 : taux trois fois plus élevé"}
+  - {expression: "1 - 0.15", attendu: 0.85, tolerance: 0.000001, libelle: "Ex. 4.1 : branche pas de sinistre (jeunes)"}
+  - {expression: "1 - 0.05", attendu: 0.95, tolerance: 0.000001, libelle: "Ex. 4.1 : branche pas de sinistre (autres)"}
+  - {expression: "0.50 * 0.04", attendu: 0.02, tolerance: 0.000001, libelle: "Exercice 4.2 : feuille 1"}
+  - {expression: "0.30 * 0.10", attendu: 0.03, tolerance: 0.000001, libelle: "Exercice 4.2 : feuille 2"}
+  - {expression: "0.20 * 0.20", attendu: 0.04, tolerance: 0.000001, libelle: "Exercice 4.2 : feuille 3"}
+  - {expression: "0.50 * 0.04 + 0.30 * 0.10 + 0.20 * 0.20", attendu: 0.09, tolerance: 0.000001, libelle: "Exercice 4.2 : P(S)"}
+  - {expression: "0.04 / 0.09", attendu: 0.4444, tolerance: 0.00005, libelle: "Exercice 4.2 : classe 3"}
+  - {expression: "100 * 0.02 / 0.09", attendu: 22.22, tolerance: 0.005, libelle: "Exercice 4.2 : classe 1 (22,22 %)"}
+  - {expression: "100 * 0.03 / 0.09", attendu: 33.33, tolerance: 0.005, libelle: "Exercice 4.2 : classe 2 (33,33 %)"}
+  - {expression: "(0.02 + 0.03 + 0.04) / 0.09", attendu: 1, tolerance: 0.000001, libelle: "Exercice 4.2 : les posteriori somment à 1"}
+  - {expression: "0.5 * 0.10 / (0.5 * 0.10 + 0.5 * 0.05)", attendu: 0.6667, tolerance: 0.00005, libelle: "Question du public : moto (2/3)"}
