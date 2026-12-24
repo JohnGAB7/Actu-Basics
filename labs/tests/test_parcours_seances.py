@@ -273,6 +273,29 @@ def test_stat_06_s01_fiche_chiffres():
     assert round(quantile(0.5, 1000, 2000, 0.45, 0.30), 2) == 1166.67 and isclose(quantile(0.9, 2000, 5000, 0.75, 0.20), 4250)
     assert [round(b - a, 2) for a, b in zip([0] + cum[:-1], cum)] == [0.45, 0.30, 0.20, 0.05]
 
+def test_proba_01_s01_positionnement():
+    with lab("probabilites"):
+        q = c.charger_seance("proba-01/s01")["etapes"][0]["questions"]
+    assert q[0]["options"][q[0]["reponse"]] == f"{1 - 0.55 - 0.30 - 0.04:.2f}".replace(".", ",")
+    assert q[1]["options"][q[1]["reponse"]] == "1/6" and Fraction(6, 36) == Fraction(1, 6)
+    assert q[2]["options"][q[2]["reponse"]] == str(len({2, 4, 6} | {5, 6}))
+
+
+def test_proba_01_s01_fiche_chiffres():
+    """Les chiffres de la fiche P01, recalculés."""
+    des = [(i, j) for i in range(1, 7) for j in range(1, 7)]
+    proba = lambda cond: Fraction(sum(1 for d in des if cond(d)), 36)
+    assert proba(lambda d: sum(d) == 7) == Fraction(1, 6) and proba(lambda d: sum(d) == 12) == Fraction(1, 36)
+    assert 1 - proba(lambda d: sum(d) == 2) == Fraction(35, 36)
+    assert proba(lambda d: sum(d) == 8) == Fraction(5, 36) and proba(lambda d: sum(d) <= 10) == Fraction(11, 12)
+    assert isclose((1 - 0.4) / 5, 0.12) and isclose(2 * 0.12 + 0.4, 0.64)
+    assert isclose(1 - 0.7 - 0.2 - 0.02, 0.08)
+    c_ = 1 / sum(Fraction(1, 2) ** k for k in range(4))
+    assert c_ == Fraction(8, 15) and 1 - c_ == Fraction(7, 15)
+    assert c_ * Fraction(1, 2) + c_ * Fraction(1, 4) == Fraction(2, 5)
+    assert sorted({2, 4, 6} & {5, 6}) == [6] and sorted({2, 4, 6} | {5, 6}) == [2, 4, 5, 6]
+
+
 # --- Chiffres recalculés ---------------------------------------------------------------------------------------
 
 def test_stat_01_s01_calcul():
