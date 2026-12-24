@@ -15,3 +15,9 @@ Déposés le 19/12/2026 par le second compte Claude (fil « Reprendre la créati
 - A1-026 à A1-030 (déposés le 20/12, run 50552317099, vérifiés : 9 min 19 à 10 min 04, Shorts de 1 min 22 à 1 min 35) : mêmes noms de fichiers ; textes section 6. File proposée : A1-026 le 10/01 puis une par jour jusqu'à A1-030 le 14/01, à 18 h, Short le lendemain.
 - A1-031 à A1-035 (déposés le 20/12, run 50568596061, vérifiés : 9 min 22 à 9 min 55, Shorts de 1 min 25 à 1 min 36) : mêmes noms de fichiers ; textes section 6. File proposée : A1-031 le 15/01 puis une par jour jusqu'à A1-035 le 19/01, à 18 h, Short le lendemain.
 - A1-036 à A1-040 (déposés le 20/12, run 50580669600, vérifiés : 9 min 34 à 11 min 19, Shorts de 1 min 26 à 1 min 43) : mêmes noms de fichiers ; textes section 6. File proposée : A1-036 le 20/01 puis une par jour jusqu'à A1-040 le 24/01, à 18 h, Short le lendemain. Fin du niveau A1 ; l'A2 (A2-041) attend une revue de la file.
+
+## A2-046 à A2-090 (second compte Claude, 24/12/2026)
+
+- 45 vidéos longues (8 min 30 à 11 min 15) et leurs Shorts (1 min 19 à 2 min), rendues le 24/12 (runs 51475736726, 51475739911, 51475743213, 51475746330, 51475748917, 51475751876 du dépôt JG-s-Learning-English), vérifiées : durée, volume moyen −17,4 à −18,3 dB, planches d'images (visages, aucun logo, aucun lien).
+- Fichiers : `en-<id>.mp4.partNNN` (recoller avec `cat`), `en-<id>.srt`, `en-<id>-short.mp4`, `en-<id>-short.srt` ; empreintes dans `SHA256SUMS-anglais.txt`.
+- Textes de publication : `textes-publication-anglais.md`, section 6, après A2-045 (liens pages.dev). Dates à fixer par le fil Diffusion, après A2-045.

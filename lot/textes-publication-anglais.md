@@ -1660,6 +1660,1658 @@ For age, use be. Full lesson: link in bio.
 #learnenglish #englishgrammar #englishtips #englishforbeginners #A1English
 ```
 
+### A2-046 — file du robot : à programmer par le fil Diffusion (après A2-045)
+
+**Titre YouTube et Facebook** : `Comparatives | English A2 Lesson 46 (10 min)`
+
+**Description**
+```
+Comparatives: a clear A2 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• Short adjectives
+• Long adjectives: more + adjective + than
+• Irregular comparatives
+• Than, less and pronouns
+• Making a comparison stronger or weaker
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/a2-046/
+
+Next lesson: Superlatives (A2-047).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #A2English #intermediateenglish #comparatives
+```
+**Tags** : comparatives, comparatives english, english A2 grammar, A2 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Complete in the comments: My new job is ___ (good) my old one.`
+
+**Short, titre (YouTube)** : `She is more tall than me. ❌ She is taller than me. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"She is more tall than me." ❌ → "She is taller than me." ✅
+One-syllable adjective: -er, not more. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #A2English #intermediateenglish
+```
+
+### A2-047 — file du robot : à programmer par le fil Diffusion (après A2-045)
+
+**Titre YouTube et Facebook** : `Superlatives | English A2 Lesson 47 (9 min)`
+
+**Description**
+```
+Superlatives: a clear A2 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• Short adjectives
+• Long adjectives: the most + adjective
+• Irregular superlatives
+• In or of after a superlative?
+• Useful patterns
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/a2-047/
+
+Next lesson: “Too” and “enough” (A2-048).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #A2English #intermediateenglish #superlatives
+```
+**Tags** : superlatives, superlatives english, english A2 grammar, A2 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Complete in the comments: She's the oldest ___ my four cousins.`
+
+**Short, titre (YouTube)** : `She is the most tall in the family. ❌ She is the tallest in the family. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"She is the most tall in the family." ❌ → "She is the tallest in the family." ✅
+Short adjective: -est, not most. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #A2English #intermediateenglish
+```
+
+### A2-048 — file du robot : à programmer par le fil Diffusion (après A2-045)
+
+**Titre YouTube et Facebook** : `“Too” and “enough” | English A2 Lesson 48 (9 min)`
+
+**Description**
+```
+“Too” and “enough”: a clear A2 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• Too + adjective / adverb
+• Too much / too many + noun
+• Enough: the right position
+• Too … to / enough … to: the result
+• Too = also: another meaning
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/a2-048/
+
+Next lesson: The future with “will” (A2-049).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #A2English #intermediateenglish #tooandenough
+```
+**Tags** : “too” and “enough”, “too” and “enough” english, english A2 grammar, A2 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Complete in the comments: She drinks ___ coffee.`
+
+**Short, titre (YouTube)** : `This shirt is enough big. ❌ This shirt is big enough. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"This shirt is enough big." ❌ → "This shirt is big enough." ✅
+enough goes after the adjective. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #A2English #intermediateenglish
+```
+
+### A2-049 — file du robot : à programmer par le fil Diffusion (après A2-045)
+
+**Titre YouTube et Facebook** : `The future with “will” | English A2 Lesson 49 (10 min)`
+
+**Description**
+```
+The future with “will”: a clear A2 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• The form
+• Use 1: instant decisions, offers, promises
+• Use 2: predictions and future facts
+• Adverbs and “I don't think”
+• Shall I / Shall we? and will or going to
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/a2-049/
+
+Next lesson: Present continuous for future arrangements (A2-050).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #A2English #intermediateenglish #thefuturewithwill
+```
+**Tags** : the future with “will”, the future with “will” english, english A2 grammar, A2 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Complete in the comments: She's very ill, so she ___ come to work today.`
+
+**Short, titre (YouTube)** : `I will to call you. ❌ I'll call you. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"I will to call you." ❌ → "I'll call you." ✅
+No to after will. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #A2English #intermediateenglish
+```
+
+### A2-050 — file du robot : à programmer par le fil Diffusion (après A2-045)
+
+**Titre YouTube et Facebook** : `Present continuous for future arrangements | English A2 Lesson 50 (10 min)`
+
+**Description**
+```
+Present continuous for future arrangements: a clear A2 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• The form
+• When to use it: the diary test
+• Present continuous, going to or will?
+• Present simple for timetables
+• Useful expressions and special cases
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/a2-050/
+
+Next lesson: The present perfect: a first look (A2-051).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #A2English #intermediateenglish #presentcontinuousforfuturearra
+```
+**Tags** : present continuous for future arrangements, present continuous for future arrangements english, english A2 grammar, A2 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Complete in the comments: ___ you ___ (come) to the concert on Friday?`
+
+**Short, titre (YouTube)** : `I meet my friend tonight. ❌ I'm meeting my friend tonight. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"I meet my friend tonight." ❌ → "I'm meeting my friend tonight." ✅
+For a personal arrangement, use the present continuous. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #A2English #intermediateenglish
+```
+
+### A2-051 — file du robot : à programmer par le fil Diffusion (après A2-045)
+
+**Titre YouTube et Facebook** : `The present perfect: a first look | English A2 Lesson 51 (10 min)`
+
+**Description**
+```
+The present perfect: a first look: a clear A2 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• The form
+• The past participle
+• Use 1: life experience
+• Use 2: a past action with a result now
+• Present perfect or past simple?
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/a2-051/
+
+Next lesson: Ever / never (A2-052).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #A2English #intermediateenglish #thepresentperfect
+```
+**Tags** : the present perfect: a first look, the present perfect: a first look english, english A2 grammar, A2 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Complete in the comments: We ___ seen that film. (negative)`
+
+**Short, titre (YouTube)** : `I have seen him yesterday. ❌ I saw him yesterday. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"I have seen him yesterday." ❌ → "I saw him yesterday." ✅
+Finished past time (yesterday): past simple. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #A2English #intermediateenglish
+```
+
+### A2-052 — file du robot : à programmer par le fil Diffusion (après A2-045)
+
+**Titre YouTube et Facebook** : `Ever / never | English A2 Lesson 52 (10 min)`
+
+**Description**
+```
+Ever / never: a clear A2 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• Have you ever…?
+• Answers
+• Never: position and meaning
+• Ever with a superlative and “the first time”
+• Ever and never with other tenses
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/a2-052/
+
+Next lesson: Just, already, yet (A2-053).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #A2English #intermediateenglish #evernever
+```
+**Tags** : ever / never, ever / never english, english A2 grammar, A2 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Complete in the comments: Has your brother ___ worked in a restaurant?`
+
+**Short, titre (YouTube)** : `Did you ever go to Paris? ❌ Have you ever been to Paris? ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"Did you ever go to Paris?" ❌ → "Have you ever been to Paris?" ✅
+For life experience (standard British English): present perfect. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #A2English #intermediateenglish
+```
+
+### A2-053 — file du robot : à programmer par le fil Diffusion (après A2-045)
+
+**Titre YouTube et Facebook** : `Just, already, yet | English A2 Lesson 53 (10 min)`
+
+**Description**
+```
+Just, already, yet: a clear A2 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• Just
+• Already: sooner than expected
+• Yet: in questions and negatives
+• Positions: a summary
+• American English: the past simple
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/a2-053/
+
+Next lesson: Must and have to (A2-054).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #A2English #intermediateenglish #justalreadyyet
+```
+**Tags** : just, already, yet, just, already, yet english, english A2 grammar, A2 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Complete in the comments: She's ___ gone out. You missed her by one minute.`
+
+**Short, titre (YouTube)** : `I come from finishing my work. ❌ I've just finished my work. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"I come from finishing my work." ❌ → "I've just finished my work." ✅
+For a very recent action: have just + past participle. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #A2English #intermediateenglish
+```
+
+### A2-054 — file du robot : à programmer par le fil Diffusion (après A2-045)
+
+**Titre YouTube et Facebook** : `Must and have to | English A2 Lesson 54 (10 min)`
+
+**Description**
+```
+Must and have to: a clear A2 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• The form of must
+• The form of have to
+• The difference: who makes the obligation?
+• Past and future: only have to
+• Must for a strong recommendation
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/a2-054/
+
+Next lesson: Mustn’t or don’t have to? (A2-055).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #A2English #intermediateenglish #mustandhaveto
+```
+**Tags** : must and have to, must and have to english, english A2 grammar, A2 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Complete in the comments: Students ___ arrive before 8:30.`
+
+**Short, titre (YouTube)** : `I must to go. ❌ I must go. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"I must to go." ❌ → "I must go." ✅
+No to after must. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #A2English #intermediateenglish
+```
+
+### A2-055 — file du robot : à programmer par le fil Diffusion (après A2-045)
+
+**Titre YouTube et Facebook** : `Mustn’t or don’t have to? | English A2 Lesson 55 (9 min)`
+
+**Description**
+```
+Mustn’t or don’t have to?: a clear A2 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• Two opposite meanings
+• The big trap
+• Other ways to say “not allowed”
+• Needn't and the past
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/a2-055/
+
+Next lesson: Should (giving advice) (A2-056).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #A2English #intermediateenglish #mustntordonthaveto
+```
+**Tags** : mustn’t or don’t have to?, mustn’t or don’t have to? english, english A2 grammar, A2 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Complete in the comments: The museum is free. You ___ buy a ticket.`
+
+**Short, titre (YouTube)** : `You mustn't pay. It's free. ❌ You don't have to pay. It's free. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"You mustn't pay. It's free." ❌ → "You don't have to pay. It's free." ✅
+Free = no need to pay, not a prohibition. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #A2English #intermediateenglish
+```
+
+### A2-056 — file du robot : à programmer par le fil Diffusion (après A2-045)
+
+**Titre YouTube et Facebook** : `Should (giving advice) | English A2 Lesson 56 (10 min)`
+
+**Description**
+```
+Should (giving advice): a clear A2 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• The form
+• Giving advice
+• Asking for advice
+• Should, must or have to?
+• Should for what is right or expected
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/a2-056/
+
+Next lesson: Could / would you…? (polite requests) (A2-057).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #A2English #intermediateenglish #should
+```
+**Tags** : should (giving advice), should (giving advice) english, english A2 grammar, A2 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Complete in the comments: You ___ eat so much sugar. It's bad for your teeth.`
+
+**Short, titre (YouTube)** : `You should to rest. ❌ You should rest. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"You should to rest." ❌ → "You should rest." ✅
+No to after should. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #A2English #intermediateenglish
+```
+
+### A2-057 — file du robot : à programmer par le fil Diffusion (après A2-045)
+
+**Titre YouTube et Facebook** : `Could / would you…? (polite requests) | English A2 Lesson 57 (10 min)`
+
+**Description**
+```
+Could / would you…? (polite requests): a clear A2 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• Asking someone to do something
+• Asking for permission: Can / Could / May I…?
+• Would you mind…?: be careful with the answers
+• Accepting and refusing politely
+• Don't confuse
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/a2-057/
+
+Next lesson: Much, many, a lot of, a few, a little (A2-058).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #A2English #intermediateenglish #couldwouldyou
+```
+**Tags** : could / would you…? (polite requests), could / would you…? (polite requests) english, english A2 grammar, A2 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Could you send me the file? Answer in the comments!`
+
+**Short, titre (YouTube)** : `Could you to help me? ❌ Could you help me? ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"Could you to help me?" ❌ → "Could you help me?" ✅
+No to after could / would. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #A2English #intermediateenglish
+```
+
+### A2-058 — file du robot : à programmer par le fil Diffusion (après A2-045)
+
+**Titre YouTube et Facebook** : `Much, many, a lot of, a few, a little | English A2 Lesson 58 (10 min)`
+
+**Description**
+```
+Much, many, a lot of, a few, a little: a clear A2 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• Countable or uncountable
+• Much / many or a lot of?
+• A few / a little: some, a small amount
+• Few / little without “a”: a negative meaning
+• Other useful expressions
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/a2-058/
+
+Next lesson: Uncountable nouns (A2-059).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #A2English #intermediateenglish #muchmanyalotofafewalittle
+```
+**Tags** : much, many, a lot of, a few, a little, much, many, a lot of, a few, a little english, english A2 grammar, A2 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Complete in the comments: We're staying in Kribi for ___ days.`
+
+**Short, titre (YouTube)** : `I have much friends. ❌ I have a lot of friends. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"I have much friends." ❌ → "I have a lot of friends." ✅
+Many for countable nouns; in positive sentences a lot of is more natural. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #A2English #intermediateenglish
+```
+
+### A2-059 — file du robot : à programmer par le fil Diffusion (après A2-045)
+
+**Titre YouTube et Facebook** : `Uncountable nouns | English A2 Lesson 59 (10 min)`
+
+**Description**
+```
+Uncountable nouns: a clear A2 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• The grammar rules
+• The trap nouns
+• Counting an uncountable noun
+• Nouns with two uses
+• Countable alternatives
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/a2-059/
+
+Next lesson: Something, anything, nothing, someone… (A2-060).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #A2English #intermediateenglish #uncountablenouns
+```
+**Tags** : uncountable nouns, uncountable nouns english, english A2 grammar, A2 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 How (much / many) furniture is there? Answer in the comments!`
+
+**Short, titre (YouTube)** : `Thanks for the informations. ❌ Thanks for the information. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"Thanks for the informations." ❌ → "Thanks for the information." ✅
+Information is uncountable: no -s. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #A2English #intermediateenglish
+```
+
+### A2-060 — file du robot : à programmer par le fil Diffusion (après A2-045)
+
+**Titre YouTube et Facebook** : `Something, anything, nothing, someone… | English A2 Lesson 60 (10 min)`
+
+**Description**
+```
+Something, anything, nothing, someone…: a clear A2 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• The table of words
+• Some- or any-?
+• No- and double negatives
+• Any- in positive sentences: “it doesn't matter which”
+• Adjectives, else, and the pronouns after
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/a2-060/
+
+Next lesson: Adverbs of manner (-ly) (A2-061).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #A2English #intermediateenglish #somethinganythingnothingsomeon
+```
+**Tags** : something, anything, nothing, someone…, something, anything, nothing, someone… english, english A2 grammar, A2 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Complete in the comments: Would you like ___ to drink?`
+
+**Short, titre (YouTube)** : `I don't know nothing. ❌ I don't know anything. / I know nothing. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"I don't know nothing." ❌ → "I don't know anything. / I know nothing." ✅
+No double negatives. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #A2English #intermediateenglish
+```
+
+### A2-061 — file du robot : à programmer par le fil Diffusion (après A2-045)
+
+**Titre YouTube et Facebook** : `Adverbs of manner (-ly) | English A2 Lesson 61 (11 min)`
+
+**Description**
+```
+Adverbs of manner (-ly): a clear A2 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• Adjective or adverb?
+• Forming the adverb: spelling rules
+• Irregular adverbs and false friends
+• Position of adverbs of manner
+• Look, feel, sound… + adjective
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/a2-061/
+
+Next lesson: Verbs + -ing or + to (A2-062).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #A2English #intermediateenglish #adverbsofmanner
+```
+**Tags** : adverbs of manner (-ly), adverbs of manner (-ly) english, english A2 grammar, A2 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 This cake tastes (delicious / deliciously). Answer in the comments!`
+
+**Short, titre (YouTube)** : `He speaks well English. ❌ He speaks English well. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"He speaks well English." ❌ → "He speaks English well." ✅
+Don't separate the verb and its object. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #A2English #intermediateenglish
+```
+
+### A2-062 — file du robot : à programmer par le fil Diffusion (après A2-045)
+
+**Titre YouTube et Facebook** : `Verbs + -ing or + to | English A2 Lesson 62 (11 min)`
+
+**Description**
+```
+Verbs + -ing or + to: a clear A2 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• Verb + -ing
+• Verb + to + base verb
+• Verbs with both forms
+• After a preposition: always -ing
+• Want, ask, tell + someone + to
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/a2-062/
+
+Next lesson: Possessive pronouns (mine, yours…) (A2-063).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #A2English #intermediateenglish #verbsingorto
+```
+**Tags** : verbs + -ing or + to, verbs + -ing or + to english, english A2 grammar, A2 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Complete in the comments: She's good at ___ (sing).`
+
+**Short, titre (YouTube)** : `I enjoy to dance. ❌ I enjoy dancing. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"I enjoy to dance." ❌ → "I enjoy dancing." ✅
+Enjoy + -ing. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #A2English #intermediateenglish
+```
+
+### A2-063 — file du robot : à programmer par le fil Diffusion (après A2-045)
+
+**Titre YouTube et Facebook** : `Possessive pronouns (mine, yours…) | English A2 Lesson 63 (10 min)`
+
+**Description**
+```
+Possessive pronouns (mine, yours…): a clear A2 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• Possessive adjective or possessive pronoun?
+• No article, no apostrophe
+• Whose…? — It's mine / It's Anna's
+• A friend of mine
+• Comparing and contrasting
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/a2-063/
+
+Next lesson: Reflexive pronouns (myself…) (A2-064).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #A2English #intermediateenglish #possessivepronouns
+```
+**Tags** : possessive pronouns (mine, yours…), possessive pronouns (mine, yours…) english, english A2 grammar, A2 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 The blue house is [their house]. Answer in the comments!`
+
+**Short, titre (YouTube)** : `This is the mine. ❌ This is mine. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"This is the mine." ❌ → "This is mine." ✅
+No article before a possessive pronoun. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #A2English #intermediateenglish
+```
+
+### A2-064 — file du robot : à programmer par le fil Diffusion (après A2-045)
+
+**Titre YouTube et Facebook** : `Reflexive pronouns (myself…) | English A2 Lesson 64 (10 min)`
+
+**Description**
+```
+Reflexive pronouns (myself…): a clear A2 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• The forms
+• Use 1: the subject does the action to itself
+• Use 2: emphasis and by myself (alone)
+• The big trap: no reflexive
+• Themselves or each other?
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/a2-064/
+
+Next lesson: Both, either, neither (A2-065).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #A2English #intermediateenglish #reflexivepronouns
+```
+**Tags** : reflexive pronouns (myself…), reflexive pronouns (myself…) english, english A2 grammar, A2 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Complete in the comments: Sit down ___ and relax ___.`
+
+**Short, titre (YouTube)** : `I get up myself at seven. ❌ I get up at seven. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"I get up myself at seven." ❌ → "I get up at seven." ✅
+“Get up” is not reflexive. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #A2English #intermediateenglish
+```
+
+### A2-065 — file du robot : à programmer par le fil Diffusion (après A2-045)
+
+**Titre YouTube et Facebook** : `Both, either, neither | English A2 Lesson 65 (10 min)`
+
+**Description**
+```
+Both, either, neither: a clear A2 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• Three words for two things
+• With of: both of, either of, neither of
+• Where to put both
+• Both … and, either … or, neither … nor
+• Negative sentences and short answers
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/a2-065/
+
+Next lesson: As … as: comparing equal things (A2-066).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #A2English #intermediateenglish #botheitherneither
+```
+**Tags** : both, either, neither, both, either, neither english, english A2 grammar, A2 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Complete in the comments: Either ___ my friends can help you.`
+
+**Short, titre (YouTube)** : `The both hotels are full. ❌ Both hotels are full. / Both of the hotels are full. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"The both hotels are full." ❌ → "Both hotels are full. / Both of the hotels are full." ✅
+No article before both. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #A2English #intermediateenglish
+```
+
+### A2-066 — file du robot : à programmer par le fil Diffusion (après A2-045)
+
+**Titre YouTube et Facebook** : `As … as: comparing equal things | English A2 Lesson 66 (10 min)`
+
+**Description**
+```
+As … as: comparing equal things: a clear A2 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• The form
+• The negative: not as … as
+• After as: me or I am?
+• As much / as many … as
+• The same as, similar to, different from
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/a2-066/
+
+Next lesson: Past questions (Did…?) (A2-067).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #A2English #intermediateenglish #asas
+```
+**Tags** : as … as: comparing equal things, as … as: comparing equal things english, english A2 grammar, A2 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Complete in the comments: He drives ___ a racing driver! (fast)`
+
+**Short, titre (YouTube)** : `She is as tall than her mother. ❌ She is as tall as her mother. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"She is as tall than her mother." ❌ → "She is as tall as her mother." ✅
+as … as, never as … than. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #A2English #intermediateenglish
+```
+
+### A2-067 — file du robot : à programmer par le fil Diffusion (après A2-045)
+
+**Titre YouTube et Facebook** : `Past questions (Did…?) | English A2 Lesson 67 (9 min)`
+
+**Description**
+```
+Past questions (Did…?): a clear A2 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• Yes/no questions
+• Wh- questions: question word + did
+• Negatives: didn't + base form
+• The exception: be in the past (was / were)
+• Short answers with did and didn't
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/a2-067/
+
+Next lesson: Subject questions (Who called?) (A2-068).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #A2English #intermediateenglish #pastquestions
+```
+**Tags** : past questions (did…?), past questions (did…?) english, english A2 grammar, A2 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 They ate FISH AND RICE. Answer in the comments!`
+
+**Short, titre (YouTube)** : `Did you went to the party? ❌ Did you go to the party? ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"Did you went to the party?" ❌ → "Did you go to the party?" ✅
+After did: base form. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #A2English #intermediateenglish
+```
+
+### A2-068 — file du robot : à programmer par le fil Diffusion (après A2-045)
+
+**Titre YouTube et Facebook** : `Subject questions (Who called?) | English A2 Lesson 68 (10 min)`
+
+**Description**
+```
+Subject questions (Who called?): a clear A2 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• Subject or object?
+• The form: Who / What + verb
+• Which, whose, how many as subjects
+• Answering a subject question
+• The most common traps
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/a2-068/
+
+Next lesson: Question tags (isn’t it?, don’t you?) (A2-069).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #A2English #intermediateenglish #subjectquestions
+```
+**Tags** : subject questions (who called?), subject questions (who called?) english, english A2 grammar, A2 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 CAMEROON won the match. Answer in the comments!`
+
+**Short, titre (YouTube)** : `Who did call you? (neutral question) ❌ Who called you? ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"Who did call you? (neutral question)" ❌ → "Who called you?" ✅
+In a neutral question where who is the subject: no did. (A stressed DID is only for emphasis.) Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #A2English #intermediateenglish
+```
+
+### A2-069 — file du robot : à programmer par le fil Diffusion (après A2-045)
+
+**Titre YouTube et Facebook** : `Question tags (isn’t it?, don’t you?) | English A2 Lesson 69 (10 min)`
+
+**Description**
+```
+Question tags (isn’t it?, don’t you?): a clear A2 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• The idea
+• No auxiliary: do, does, did
+• Special cases
+• Intonation changes the meaning
+• Answering a tag question
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/a2-069/
+
+Next lesson: So / neither do I (A2-070).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #A2English #intermediateenglish #questiontags
+```
+**Tags** : question tags (isn’t it?, don’t you?), question tags (isn’t it?, don’t you?) english, english A2 grammar, A2 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Complete in the comments: They didn't come, ___?`
+
+**Short, titre (YouTube)** : `You live in Douala, isn't it? ❌ You live in Douala, don't you? ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"You live in Douala, isn't it?" ❌ → "You live in Douala, don't you?" ✅
+The tag repeats the auxiliary (here do) and the subject (you). Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #A2English #intermediateenglish
+```
+
+### A2-070 — file du robot : à programmer par le fil Diffusion (après A2-045)
+
+**Titre YouTube et Facebook** : `So / neither do I | English A2 Lesson 70 (10 min)`
+
+**Description**
+```
+So / neither do I: a clear A2 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• So + auxiliary + subject
+• Neither + auxiliary + subject: “me neither”
+• Me too, me neither: the short version
+• Saying you are different
+• Choosing the auxiliary
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/a2-070/
+
+Next lesson: Prepositions of movement (A2-071).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #A2English #intermediateenglish #soneitherdoi
+```
+**Tags** : so / neither do i, so / neither do i english, english A2 grammar, A2 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 I can't drive. Answer in the comments!`
+
+**Short, titre (YouTube)** : `I like pizza. — So I do. ❌ So do I. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"I like pizza. — So I do." ❌ → "So do I." ✅
+To say “me too”: So + auxiliary + subject. (“So I do” = “yes, that's true”, an emphatic confirmation.) Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #A2English #intermediateenglish
+```
+
+### A2-071 — file du robot : à programmer par le fil Diffusion (après A2-045)
+
+**Titre YouTube et Facebook** : `Prepositions of movement | English A2 Lesson 71 (10 min)`
+
+**Description**
+```
+Prepositions of movement: a clear A2 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• Going to, coming from
+• In and out: into, out of, onto, off
+• Describing a route
+• Up and down
+• Verb of manner + preposition: an English habit
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/a2-071/
+
+Next lesson: Common phrasal verbs (get up, turn on…) (A2-072).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #A2English #intermediateenglish #prepositionsofmovement
+```
+**Tags** : prepositions of movement, prepositions of movement english, english A2 grammar, A2 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Complete in the comments: Don't run ___ the road! Use the bridge.`
+
+**Short, titre (YouTube)** : `I go to home at six. ❌ I go home at six. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"I go to home at six." ❌ → "I go home at six." ✅
+No to before home. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #A2English #intermediateenglish
+```
+
+### A2-072 — file du robot : à programmer par le fil Diffusion (après A2-045)
+
+**Titre YouTube et Facebook** : `Common phrasal verbs (get up, turn on…) | English A2 Lesson 72 (9 min)`
+
+**Description**
+```
+Common phrasal verbs (get up, turn on…): a clear A2 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• What is a phrasal verb?
+• Your day and your home
+• Going out and people
+• Where to put the object
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/a2-072/
+
+Next lesson: Make or do? (A2-073).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #A2English #intermediateenglish #commonphrasalverbs
+```
+**Tags** : common phrasal verbs (get up, turn on…), common phrasal verbs (get up, turn on…) english, english A2 grammar, A2 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Complete in the comments: Take ___ your coat and sit down.`
+
+**Short, titre (YouTube)** : `Turn on it, please. ❌ Turn it on, please. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"Turn on it, please." ❌ → "Turn it on, please." ✅
+A pronoun goes between the verb and the particle. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #A2English #intermediateenglish
+```
+
+### A2-073 — file du robot : à programmer par le fil Diffusion (après A2-045)
+
+**Titre YouTube et Facebook** : `Make or do? | English A2 Lesson 73 (9 min)`
+
+**Description**
+```
+Make or do?: a clear A2 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• The general idea
+• Common expressions with make
+• Common expressions with do
+• When you don't know
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/a2-073/
+
+Next lesson: Say or tell? (A2-074).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #A2English #intermediateenglish #makeordo
+```
+**Tags** : make or do?, make or do? english, english A2 grammar, A2 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Complete in the comments: ___ money`
+
+**Short, titre (YouTube)** : `I did a mistake. ❌ I made a mistake. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"I did a mistake." ❌ → "I made a mistake." ✅
+A mistake: always make. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #A2English #intermediateenglish
+```
+
+### A2-074 — file du robot : à programmer par le fil Diffusion (après A2-045)
+
+**Titre YouTube et Facebook** : `Say or tell? | English A2 Lesson 74 (9 min)`
+
+**Description**
+```
+Say or tell?: a clear A2 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• The main rule
+• Past forms and direct speech
+• Fixed expressions
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/a2-074/
+
+Next lesson: Sequencing words: so, then, after that (A2-075).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #A2English #intermediateenglish #sayortell
+```
+**Tags** : say or tell?, say or tell? english, english A2 grammar, A2 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Complete in the comments: He ___ something to his friend.`
+
+**Short, titre (YouTube)** : `She said me her name. ❌ She told me her name. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"She said me her name." ❌ → "She told me her name." ✅
+With a person after the verb: tell. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #A2English #intermediateenglish
+```
+
+### A2-075 — file du robot : à programmer par le fil Diffusion (après A2-045)
+
+**Titre YouTube et Facebook** : `Sequencing words: so, then, after that | English A2 Lesson 75 (10 min)`
+
+**Description**
+```
+Sequencing words: so, then, after that: a clear A2 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• Putting steps in order
+• So: the result
+• Before and after: a trap
+• Finally, in the end, at the end, eventually
+• A complete story
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/a2-075/
+
+Next lesson: Talking about your weekend (A2-076).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #A2English #intermediateenglish #sequencingwords
+```
+**Tags** : sequencing words: so, then, after that, sequencing words: so, then, after that english, english A2 grammar, A2 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Complete in the comments: The restaurant was full, ___ we ate at home.`
+
+**Short, titre (YouTube)** : `After that, we went to the cinema. / Afterwards, we went to the cinema. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"After, we went to the cinema." ❌ → "After that, we went to the cinema. / Afterwards, we went to the cinema." ✅
+Don't use “after” alone like this at the start. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #A2English #intermediateenglish
+```
+
+### A2-076 — file du robot : à programmer par le fil Diffusion (après A2-045)
+
+**Titre YouTube et Facebook** : `Talking about your weekend | English A2 Lesson 76 (10 min)`
+
+**Description**
+```
+Talking about your weekend: a clear A2 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• Monday questions
+• Weekend verbs in the past simple
+• Organising your story
+• Reacting to a story
+• And next weekend?
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/a2-076/
+
+Next lesson: Writing a simple email (A2-077).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #A2English #intermediateenglish #talkingaboutyourweekend
+```
+**Tags** : talking about your weekend, talking about your weekend english, english A2 grammar, A2 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 you / go out / on Friday night? Answer in the comments!`
+
+**Short, titre (YouTube)** : `What did you do at the weekend? / What did you do last weekend? ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"What did you do the weekend?" ❌ → "What did you do at the weekend? / What did you do last weekend?" ✅
+You need a preposition (at, US on) or “last”. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #A2English #intermediateenglish
+```
+
+### A2-077 — file du robot : à programmer par le fil Diffusion (après A2-045)
+
+**Titre YouTube et Facebook** : `Writing a simple email | English A2 Lesson 77 (10 min)`
+
+**Description**
+```
+Writing a simple email: a clear A2 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• The plan of an email
+• Greetings and sign-offs
+• Opening phrases
+• Asking, informing, attaching a file
+• Closing
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/a2-077/
+
+Next lesson: Phoning and leaving a message (A2-078).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #A2English #intermediateenglish #writingasimpleemail
+```
+**Tags** : writing a simple email, writing a simple email english, english A2 grammar, A2 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Complete in the comments: I look forward to ___ from you.`
+
+**Short, titre (YouTube)** : `I write you to ask a question. ❌ I'm writing to ask a question. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"I write you to ask a question." ❌ → "I'm writing to ask a question." ✅
+Fixed phrase in the present continuous, with no “you”. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #A2English #intermediateenglish
+```
+
+### A2-078 — file du robot : à programmer par le fil Diffusion (après A2-045)
+
+**Titre YouTube et Facebook** : `Phoning and leaving a message | English A2 Lesson 78 (10 min)`
+
+**Description**
+```
+Phoning and leaving a message: a clear A2 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• Calling and saying who you are
+• Answering and asking the caller to wait
+• Leaving a message
+• When communication is difficult
+• Phone phrasal verbs
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/a2-078/
+
+Next lesson: At the restaurant (A2-079).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #A2English #intermediateenglish #phoningandleavingamessage
+```
+**Tags** : phoning and leaving a message, phoning and leaving a message english, english A2 grammar, A2 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Complete in the comments: I'm calling ___ my order.`
+
+**Short, titre (YouTube)** : `Hello, I am Karim. ❌ Hello, this is Karim. / Hello, it's Karim. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"Hello, I am Karim." ❌ → "Hello, this is Karim. / Hello, it's Karim." ✅
+On the phone: this is / it's. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #A2English #intermediateenglish
+```
+
+### A2-079 — file du robot : à programmer par le fil Diffusion (après A2-045)
+
+**Titre YouTube et Facebook** : `At the restaurant | English A2 Lesson 79 (10 min)`
+
+**Description**
+```
+At the restaurant: a clear A2 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• Booking and arriving
+• Ordering
+• During the meal
+• Paying and tipping
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/a2-079/
+
+Next lesson: At the hotel and travelling (A2-080).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #A2English #intermediateenglish #attherestaurant
+```
+**Tags** : at the restaurant, at the restaurant english, english A2 grammar, A2 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Complete in the comments: I'm allergic ___ peanuts.`
+
+**Short, titre (YouTube)** : `I take the chicken. ❌ I'll have the chicken. / Could I have the chicken? ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"I take the chicken." ❌ → "I'll have the chicken. / Could I have the chicken?" ✅
+To order: I'll have / Could I have. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #A2English #intermediateenglish
+```
+
+### A2-080 — file du robot : à programmer par le fil Diffusion (après A2-045)
+
+**Titre YouTube et Facebook** : `At the hotel and travelling | English A2 Lesson 80 (11 min)`
+
+**Description**
+```
+At the hotel and travelling: a clear A2 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• Booking a room
+• Arriving and leaving: check in, check out
+• Reporting a problem
+• At the airport
+• At the station and on public transport
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/a2-080/
+
+Next lesson: At the doctor’s (A2-081).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #A2English #intermediateenglish #atthehotelandtravelling
+```
+**Tags** : at the hotel and travelling, at the hotel and travelling english, english A2 grammar, A2 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Complete in the comments: How much is it ___ night?`
+
+**Short, titre (YouTube)** : `I'd like to reserve a chamber. ❌ I'd like to book a room. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"I'd like to reserve a chamber." ❌ → "I'd like to book a room." ✅
+A hotel room is “a room”; “book” is more common than “reserve”. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #A2English #intermediateenglish
+```
+
+### A2-081 — file du robot : à programmer par le fil Diffusion (après A2-045)
+
+**Titre YouTube et Facebook** : `At the doctor’s | English A2 Lesson 81 (10 min)`
+
+**Description**
+```
+At the doctor’s: a clear A2 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• Making an appointment
+• Saying where it hurts
+• Describing symptoms
+• The doctor’s questions and advice
+• At the pharmacy
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/a2-081/
+
+Next lesson: The weather (A2-082).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #A2English #intermediateenglish #atthedoctors
+```
+**Tags** : at the doctor’s, at the doctor’s english, english A2 grammar, A2 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Complete in the comments: I’ve had a headache ___ two days.`
+
+**Short, titre (YouTube)** : `I have mal at the head. ❌ I’ve got a headache. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"I have mal at the head." ❌ → "I’ve got a headache." ✅
+Pain in your head = a headache. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #A2English #intermediateenglish
+```
+
+### A2-082 — file du robot : à programmer par le fil Diffusion (après A2-045)
+
+**Titre YouTube et Facebook** : `The weather | English A2 Lesson 82 (10 min)`
+
+**Description**
+```
+The weather: a clear A2 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• The subject “it”
+• Noun, adjective, verb
+• Temperatures and feelings
+• Seasons and forecasts
+• The weather for small talk
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/a2-082/
+
+Next lesson: Work and jobs (A2-083).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #A2English #intermediateenglish #theweather
+```
+**Tags** : the weather, the weather english, english A2 grammar, A2 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Look outside! It’s (snowing / snowy)! Answer in the comments!`
+
+**Short, titre (YouTube)** : `It makes cold. ❌ It’s cold. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"It makes cold." ❌ → "It’s cold." ✅
+Weather: It’s + adjective. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #A2English #intermediateenglish
+```
+
+### A2-083 — file du robot : à programmer par le fil Diffusion (après A2-045)
+
+**Titre YouTube et Facebook** : `Work and jobs | English A2 Lesson 83 (11 min)`
+
+**Description**
+```
+Work and jobs: a clear A2 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• Saying your job
+• Common jobs
+• Work for, in, at, on, as
+• Describing your work and hours
+• Looking for a job, changing jobs
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/a2-083/
+
+Next lesson: Studies (A2-084).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #A2English #intermediateenglish #workandjobs
+```
+**Tags** : work and jobs, work and jobs english, english A2 grammar, A2 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Complete in the comments: He works ___ tourism.`
+
+**Short, titre (YouTube)** : `I am teacher. ❌ I am a teacher. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"I am teacher." ❌ → "I am a teacher." ✅
+Use “a / an” before a job. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #A2English #intermediateenglish
+```
+
+### A2-084 — file du robot : à programmer par le fil Diffusion (après A2-045)
+
+**Titre YouTube et Facebook** : `Studies | English A2 Lesson 84 (11 min)`
+
+**Description**
+```
+Studies: a clear A2 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• Stages of education
+• School subjects
+• Exams: the big trap
+• Higher education
+• Confusing words
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/a2-084/
+
+Next lesson: Transport (A2-085).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #A2English #intermediateenglish #studies
+```
+**Tags** : studies, studies english, english A2 grammar, A2 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Complete in the comments: My son goes ___ primary school.`
+
+**Short, titre (YouTube)** : `I took my exam yesterday but I don't know the result yet. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"I passed my exam yesterday but I don't know the result yet." ❌ → "I took my exam yesterday but I don't know the result yet." ✅
+take = do; pass = succeed. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #A2English #intermediateenglish
+```
+
+### A2-085 — file du robot : à programmer par le fil Diffusion (après A2-045)
+
+**Titre YouTube et Facebook** : `Transport | English A2 Lesson 85 (11 min)`
+
+**Description**
+```
+Transport: a clear A2 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• By bus, by car, on foot
+• Getting on, getting off, taking, missing
+• Time and distance
+• Public transport
+• On the road: British and American English
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/a2-085/
+
+Next lesson: Agreeing and disagreeing (A2-086).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #A2English #intermediateenglish #transport
+```
+**Tags** : transport, transport english, english A2 grammar, A2 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Complete in the comments: He opened the door and ___ the taxi. (entered, past)`
+
+**Short, titre (YouTube)** : `I go to work with the bus. ❌ I go to work by bus. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"I go to work with the bus." ❌ → "I go to work by bus." ✅
+In general: by + transport, no article. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #A2English #intermediateenglish
+```
+
+### A2-086 — file du robot : à programmer par le fil Diffusion (après A2-045)
+
+**Titre YouTube et Facebook** : `Agreeing and disagreeing | English A2 Lesson 86 (9 min)`
+
+**Description**
+```
+Agreeing and disagreeing: a clear A2 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• Agreeing
+• So do I, neither do I
+• Disagreeing politely
+• Giving a reason
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/a2-086/
+
+Next lesson: Suggesting, accepting, refusing (A2-087).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #A2English #intermediateenglish #agreeinganddisagreeing
+```
+**Tags** : agreeing and disagreeing, agreeing and disagreeing english, english A2 grammar, A2 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 I can speak French. Answer in the comments!`
+
+**Short, titre (YouTube)** : `I am agree. ❌ I agree. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"I am agree." ❌ → "I agree." ✅
+Agree is a verb: no am. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #A2English #intermediateenglish
+```
+
+### A2-087 — file du robot : à programmer par le fil Diffusion (après A2-045)
+
+**Titre YouTube et Facebook** : `Suggesting, accepting, refusing | English A2 Lesson 87 (9 min)`
+
+**Description**
+```
+Suggesting, accepting, refusing: a clear A2 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• Making suggestions
+• Accepting
+• Refusing politely
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/a2-087/
+
+Next lesson: Adjectives ending in -ed and -ing (A2-088).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #A2English #intermediateenglish #suggestingacceptingrefusing
+```
+**Tags** : suggesting, accepting, refusing, suggesting, accepting, refusing english, english A2 grammar, A2 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Complete in the comments: Why don't we ___ later? (meet)`
+
+**Short, titre (YouTube)** : `Let's to go out. ❌ Let's go out. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"Let's to go out." ❌ → "Let's go out." ✅
+Let's + base verb, no to. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #A2English #intermediateenglish
+```
+
+### A2-088 — file du robot : à programmer par le fil Diffusion (après A2-045)
+
+**Titre YouTube et Facebook** : `Adjectives ending in -ed and -ing | English A2 Lesson 88 (10 min)`
+
+**Description**
+```
+Adjectives ending in -ed and -ing: a clear A2 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• The rule
+• Twelve common pairs
+• Prepositions after -ed adjectives
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/a2-088/
+
+Next lesson: Ordinal numbers and dates (A2-089).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #A2English #intermediateenglish #adjectivesendinginedanding
+```
+**Tags** : adjectives ending in -ed and -ing, adjectives ending in -ed and -ing english, english A2 grammar, A2 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Complete in the comments: After the long walk, we were ___. (tire)`
+
+**Short, titre (YouTube)** : `I'm boring in this class. ❌ I'm bored in this class. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"I'm boring in this class." ❌ → "I'm bored in this class." ✅
+Your feeling: -ed. “I'm boring” means you make others bored. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #A2English #intermediateenglish
+```
+
+### A2-089 — file du robot : à programmer par le fil Diffusion (après A2-045)
+
+**Titre YouTube et Facebook** : `Ordinal numbers and dates | English A2 Lesson 89 (10 min)`
+
+**Description**
+```
+Ordinal numbers and dates: a clear A2 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• Forming ordinal numbers
+• Saying years
+• Dates: British and American
+• Other uses: floors, centuries, decades, rankings
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/a2-089/
+
+Next lesson: A2 review and check (A2-090).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #A2English #intermediateenglish #ordinalnumbersanddates
+```
+**Tags** : ordinal numbers and dates, ordinal numbers and dates english, english A2 grammar, A2 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 2003 Answer in the comments!`
+
+**Short, titre (YouTube)** : `the twenty-oneth of May ❌ the twenty-first of May ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"the twenty-oneth of May" ❌ → "the twenty-first of May" ✅
+21 → twenty-first. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #A2English #intermediateenglish
+```
+
+### A2-090 — file du robot : à programmer par le fil Diffusion (après A2-045)
+
+**Titre YouTube et Facebook** : `A2 review and check | English A2 Lesson 90 (10 min)`
+
+**Description**
+```
+A2 review and check: a clear A2 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• Talking about the past
+• Talking about the future
+• Comparing and quantities
+• Everyday functions
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/a2-090/
+
+Next: the B1 level starts with lesson B1-091.
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #A2English #intermediateenglish #areviewandcheck
+```
+**Tags** : a2 review and check, a2 review and check english, english A2 grammar, A2 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Complete in the comments: She ___ (live) in Paris, but now she lives in Lyon.`
+
+**Short, titre (YouTube)** : `I have seen him yesterday. ❌ I saw him yesterday. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"I have seen him yesterday." ❌ → "I saw him yesterday." ✅
+Finished time: past simple (lesson 51). Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #A2English #intermediateenglish
+```
+
 ## 7. Après chaque publication
 
 - M'envoyer le **lien YouTube** de chaque vidéo longue (je l'intègre au site).
