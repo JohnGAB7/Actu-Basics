@@ -1,7 +1,267 @@
 # English texts for session S05.01. Numbers, answers and tests live in contenus/statistique/stat-05/s01.yaml.
 titre: "Points or percent, chained changes, rates and misleading charts"
 
+fiche:
+  vue_ensemble:
+    question: "How do you read and compute a change, a rate or a chart without being off by a factor?"
+    pourquoi: "Percentages are the first place where a correct figure becomes a wrong message. Adding two increases, saying “+1%” for a point, comparing raw counts between groups of different sizes or reading a truncated axis are mistakes found in the press, in reports and in exam papers. In insurance, premiums change through successive increases, claim experience is compared in rates per 1,000 and committees read charts: each of these readings must be exact."
+    objectifs:
+      - "Compute a percent change and its growth factor."
+      - "Chain changes by multiplying growth factors, and compute a reverse change and an average rate."
+      - "Tell a gap in percentage points from a change in percent."
+      - "Compare groups of different sizes with a rate per 1,000."
+      - "Spot a truncated axis or a misleading area and compute the ratio the eye perceives."
+    prerequis:
+      - "Sessions S01 to S03: rates, frequency, shares."
+      - "Multiplying and dividing decimal numbers; square root (end of high school level)."
+      - "No programming knowledge: the code exercise starts with a user guide."
+    carte:
+      - "How much did it change? Percent change and growth factor."
+      - "And after several changes? Product of growth factors, reverse change, average rate."
+      - "Points or percent? Two correct ways to describe a change in a rate."
+      - "Who is most exposed? Rate per 1,000."
+      - "What does the chart really show? Truncated axis and areas."
+  cours_complet:
+    sections:
+      - titre: "1. Percent change and growth factor"
+        contenu: "Definitions. When a quantity goes from $V_0$ (starting value) to $V_1$ (end value), its absolute change is $V_1 - V_0$ and its percent change is $t = \\frac{V_1 - V_0}{V_0}$, often expressed as a percentage. The growth factor is $1 + t = \\frac{V_1}{V_0}$: the number by which $V_0$ is multiplied to obtain $V_1$. A 20% increase corresponds to the factor $1.2$; a 10% decrease, to the factor $0.9$. In plain words: always divide by the starting value; the growth factor is handier than the percentage as soon as there are several steps."
+        formules:
+          - explication: "A 500 € premium that goes to 600 €: $t = \\frac{100}{500} = 0.2$, that is +20%, and $600 = 500 \\times 1.2$."
+      - titre: "2. Chained changes, reverse change and average rate"
+        contenu: "Property. After several successive changes $t_1, t_2, \\dots, t_k$, the final value is $V_0 \\times (1 + t_1) \\times (1 + t_2) \\times \\dots \\times (1 + t_k)$: growth factors multiply, percentages do not add up. Reason: the second change applies to the value already modified, not to $V_0$. The reverse change, which brings back the starting value, has factor $\\frac{1}{1 + t}$: after −20% (factor $0.8$), you need $\\frac{1}{0.8} = 1.25$, that is +25%. The average rate over $n$ periods is the constant rate $t_m$ that gives the same overall change: $(1 + t_m)^n = 1 + t_{\\text{overall}}$, so $1 + t_m = (1 + t_{\\text{overall}})^{1/n}$, the $n$-th root, that is the number which, multiplied $n$ times by itself, gives back $1 + t_{\\text{overall}}$. For $n = 2$, it is the square root. In plain words: multiply the growth factors, never add the percentages."
+        formules:
+          - explication: "+20% then −10%: $1.2 \\times 0.9 = 1.08$, that is +8%, not +10%. +10% then −10%: $1.1 \\times 0.9 = 0.99$, that is −1%."
+          - explication: "+21% in two years: $\\sqrt{1.21} = 1.1$, that is 10% a year, not $21/2 = 10.5$%."
+      - titre: "3. Percentage points or percent"
+        contenu: "Definition. When the quantity studied is itself a rate (claim rate, unemployment rate, interest rate), the difference between two rates is expressed in percentage points. A rate that goes from 4% to 5% gains 1 point; its percent change is $\\frac{5 - 4}{4} = 25$%. Both sentences “+1 point” and “+25%” are correct; the sentence “+1%” is wrong. In plain words: points measure the gap, percent measures the gap relative to the start."
+      - titre: "4. Rate per 1,000"
+        contenu: "Definition. To compare groups of different sizes, the number of events is divided by the number exposed: $\\text{rate} = 1\\,000 \\times \\frac{\\text{events}}{\\text{exposed}}$, read “per 1,000” and written ‰. We use 1,000 (or 100,000) to avoid tiny numbers. In plain words: a group with more events is not necessarily riskier; it may just be bigger. In session S01, the claim frequency already divided claims by an exposure: the rate per 1,000 is the same idea."
+        formules:
+          - explication: "30 thefts out of 10,000 bikes: $1\\,000 \\times 30 / 10\\,000 = 3$ ‰. 9 thefts out of 1,500 bikes: $6$ ‰. The small group has fewer thefts but twice the risk."
+      - titre: "5. Misleading charts"
+        contenu: "Definitions. A truncated vertical axis does not start at 0. On a bar chart, it magnifies gaps: with an axis starting at $a$, two bars of heights $b$ and $c$ look in the ratio $\\frac{c - a}{b - a}$ instead of $\\frac{c}{b}$. An image or icon enlarged by a factor $k$ in height and width has its area multiplied by $k^2$: the eye perceives the area, not the height. In plain words: on a bar chart, the axis must start at 0; a line chart may have a truncated axis if clearly stated, because it shows changes, not ratios of heights."
+        formules:
+          - explication: "Bars of 96 and 98 on an axis starting at 95: $\\frac{3}{1} = 3$ perceived, for $\\frac{98}{96} \\approx 1.02$ true."
+  methodes:
+    methodes:
+      - titre: "Computing a change on the right base"
+        quand_utiliser: "Whenever a value is compared with an earlier value."
+        etapes:
+          - "Identify the starting value $V_0$ and the end value $V_1$."
+          - "Compute $t = (V_1 - V_0)/V_0$; divide by the starting value."
+          - "If the quantity is a rate, also give the gap in points."
+        controles:
+          - "$V_0 \\times (1 + t) = V_1$."
+        erreurs:
+          - "Dividing by the end value."
+          - "Saying “+1%” for +1 point."
+      - titre: "Chaining changes"
+        quand_utiliser: "When a quantity goes through several successive increases or decreases."
+        etapes:
+          - "Write the growth factor of each change: $1 + t_i$ (a decrease gives a factor below 1)."
+          - "Multiply the growth factors."
+          - "Subtract 1 to get back to a percentage."
+          - "For the reverse, compute $1/(1 + t)$; for the average rate over $n$ periods, the $n$-th root."
+        controles:
+          - "An increase followed by the same decrease in percent always gives a decrease."
+        erreurs:
+          - "Adding the percentages."
+          - "Dividing the overall rate by the number of periods to get the average rate."
+      - titre: "Comparing groups of different sizes"
+        quand_utiliser: "When comparing numbers of events between branches, regions or portfolios."
+        etapes:
+          - "For each group, divide the events by the number exposed."
+          - "Multiply by 1,000 (or 100,000) to read easily."
+          - "Compare the rates, not the raw counts."
+        controles:
+          - "The biggest group is not necessarily the one with the highest rate."
+        erreurs:
+          - "Comparing 30 thefts with 9 thefts without looking at group sizes."
+      - titre: "Checking a chart"
+        quand_utiliser: "Before presenting or believing a chart."
+        etapes:
+          - "Look at where the vertical axis starts."
+          - "Compute the perceived ratio $\\frac{c - a}{b - a}$ and compare it with the true ratio $\\frac{c}{b}$."
+          - "For images, check whether height or area encodes the value."
+        controles:
+          - "An honest bar chart starts at 0."
+        erreurs:
+          - "Judging a gap by eye on a truncated axis."
+  exemples_guides:
+    exemples:
+      - titre: "Example 1 · A claim rate going from 4% to 5%"
+        enonce: "The claim rate of a portfolio of Actu-Basics Insurance, a fictitious company, goes from 4% to 5%. Describe this change in points and in percent, and correct the sentence “the rate rose by 1%”."
+        raisonnement:
+          - "Gap: $5 - 4 = 1$ percentage point."
+          - "Percent change: $\\frac{5 - 4}{4} = \\frac{1}{4} = 0.25$, that is +25%."
+          - "“+1%” would mean going from 4% to $4 \\times 1.01 = 4.04$%."
+        resultat: "+1 point, that is +25%."
+        interpretation: "The risk rose by a quarter: saying “+1%” understates it twenty-five times."
+        controles:
+          - "$4 \\times 1.25 = 5$."
+      - titre: "Example 2 · A premium that goes up then down"
+        enonce: "A 500 € premium rises by 20%, then falls by 10%. Compute the final premium, the overall change, then the decrease that would bring the final premium back to 500 €."
+        raisonnement:
+          - "Growth factors: $1.2$ then $0.9$."
+          - "Final premium: $500 \\times 1.2 = 600$, then $600 \\times 0.9 = 540$ €."
+          - "Overall change: $1.2 \\times 0.9 = 1.08$, that is +8%."
+          - "Reverse: $\\frac{1}{1.08} \\approx 0.926$, that is a decrease of about 7.4%."
+        resultat: "540 €; +8%; a decrease of about 7.4% would be needed to get back to 500 €."
+        interpretation: "The 10% decrease applies to 600 €, not to 500 €: it removes 60 €, not 50 €."
+        controles:
+          - "$540 \\times 0.926 \\approx 500$."
+      - titre: "Example 3 · A truncated axis and an enlarged icon"
+        enonce: "A report shows two bars of 96 and 98 (satisfaction index) on an axis starting at 95. Another shows a money bag for the 2025 premium and a bag twice as tall and twice as wide for the 2026 premium, which doubled. What ratios does the eye perceive?"
+        raisonnement:
+          - "Bars: visible parts $98 - 95 = 3$ and $96 - 95 = 1$, perceived ratio $3$."
+          - "True ratio: $98/96 \\approx 1.02$."
+          - "Bag: height and width multiplied by 2, area multiplied by $2^2 = 4$."
+        resultat: "The bar looks 3 times taller for a 2% gap; the bag looks 4 times bigger for a doubled premium."
+        interpretation: "Both charts exaggerate: the first through the axis, the second through the area."
+        controles:
+          - "With an axis starting at 0, the perceived ratio goes back to $98/96$."
+  exercices_corriges:
+    exercices:
+      - titre: "Exercise 1 · Points or percent?"
+        enonce: "A region's unemployment rate goes from 8% to 6%. Give the change in points and in percent, and say which sentences are correct: a) “unemployment fell by 2%”; b) “unemployment fell by 2 points”; c) “unemployment fell by 25%”."
+        corrige:
+          - "Gap: $6 - 8 = -2$ points."
+          - "Percent change: $\\frac{6 - 8}{8} = -0.25$, that is −25%."
+          - "a) Wrong. b) Correct. c) Correct."
+        feedback: "If you divided by 6, you took the end value as the base: always divide by the starting value."
+      - titre: "Exercise 2 · Chained increases"
+        enonce: "Compute the overall change: a) +10% then +10%; b) −20% then +20%; c) +5% three years in a row."
+        corrige:
+          - "a) $1.1 \\times 1.1 = 1.21$: +21%."
+          - "b) $0.8 \\times 1.2 = 0.96$: −4%."
+          - "c) $1.05 \\times 1.05 \\times 1.05 = 1.157625$: about +15.8%."
+        feedback: "In b), the 20% increase applies to a base already reduced: it does not make up for the decrease."
+      - titre: "Exercise 3 · Getting back to the starting price"
+        enonce: "A 400 € premium falls by 20% during a promotion. a) What is the promotional premium? b) By what percentage must it be raised to get back to 400 €? c) Check."
+        corrige:
+          - "a) $400 \\times 0.8 = 320$ €."
+          - "b) Reverse factor: $\\frac{1}{0.8} = 1.25$, that is +25%."
+          - "c) $320 \\times 1.25 = 400$ €."
+        feedback: "A 20% decrease is made up by a 25% increase, because the increase applies to a smaller base."
+      - titre: "Exercise 4 · Which branch has the worst claims?"
+        enonce: "Branch A has 45 claims for 9,000 policies, branch B 18 claims for 2,400 policies. Which has more claims? Which has the higher rate? Give the gap between the rates in points per 1,000 and in percent."
+        corrige:
+          - "A has more claims: 45 against 18."
+          - "Rate of A: $1\\,000 \\times 45/9\\,000 = 5$ ‰. Rate of B: $1\\,000 \\times 18/2\\,400 = 7.5$ ‰."
+          - "Gap: $7.5 - 5 = 2.5$ points per 1,000, that is $\\frac{2.5}{5} = 50$% more for B."
+        feedback: "Comparing 45 with 18 reverses the conclusion: B is the riskier one."
+      - titre: "Exercise 5 · Exam style: average rate and chart"
+        enonce: "The average cost of a claim goes from 2,000 € to 2,420 € in two years. a) What is the overall change? b) What is the average annual rate? c) An analyst announces “10.5% a year”: where does the mistake come from? d) On a bar chart whose axis starts at 1,900 €, how many times taller does the 2,420 € bar look than the 2,000 € bar?"
+        corrige:
+          - "a) $\\frac{2\\,420}{2\\,000} = 1.21$: +21%."
+          - "b) $1 + t_m = \\sqrt{1.21} = 1.1$: 10% a year. Check: $2\\,000 \\times 1.1 = 2\\,200$, then $2\\,200 \\times 1.1 = 2\\,420$."
+          - "c) The analyst divided 21% by 2, as if increases added up. With 10.5% a year: $2\\,000 \\times 1.105^2 \\approx 2\\,442$ €, too high."
+          - "d) Visible parts: $2\\,420 - 1\\,900 = 520$ and $2\\,000 - 1\\,900 = 100$, perceived ratio $5.2$ for a true ratio of $1.21$."
+        feedback: "Average rates and charts follow the same rule: reason with multiplication, and check the base."
+  applications_labs:
+    applications:
+      - titre: "Following a policy premium over several years"
+        contexte: "Actu-Basics Insurance, a fictitious company, revised a 500 € premium three times: +20%, −10%, +5%."
+        objectif: "Compute the final premium, the overall change and the average annual rate, by hand, in Excel, then in Python."
+        entrees:
+          - "Starting premium: 500 €."
+          - "Changes: +20%, −10%, +5%."
+        hypotheses:
+          - "Each change applies to the previous year's premium."
+        procedure:
+          - "By hand: $500 \\times 1.2 \\times 0.9 \\times 1.05 = 567$ €."
+          - "In Excel, changes in B2:B4 (0.2; −0.1; 0.05), then =500*PRODUCT(1+B2:B4) (array formula) or a column of growth factors and =PRODUCT(C2:C4)."
+          - |
+            ```python
+            premium, changes = 500, [0.2, -0.1, 0.05]
+            factor = 1
+            for t in changes:
+                factor = factor * (1 + t)
+            print(round(premium * factor, 2), round(factor - 1, 4))  # 567.0 0.134
+            print(round(factor ** (1 / 3) - 1, 4))  # average annual rate: 0.0428
+            ```
+        sorties:
+          - "Final premium 567 €; overall change +13.4%; average annual rate about 4.28%."
+        validation:
+          - "The three methods give the same values."
+          - "$500 \\times 1.0428^3 \\approx 567$."
+        limites:
+          - "The average rate summarises the change; it does not say the premium rose steadily."
+      - titre: "Redrawing a published chart honestly"
+        contexte: "A presentation compares the satisfaction of two branches (96 and 98) with an axis starting at 95."
+        objectif: "Compute the perceived ratio, redraw the chart with an axis at 0 and write a correct caption."
+        entrees:
+          - "Two values: 96 and 98; axis origin 95."
+        hypotheses:
+          - "Bar chart."
+        procedure:
+          - "Compute the perceived ratio $(98 - 95)/(96 - 95) = 3$ and the true ratio $98/96$."
+          - "In Excel, redraw the chart and set the axis minimum to 0."
+          - "Write the caption: “a 2-point gap, about 2%”."
+        sorties:
+          - "An honest chart and a sentence giving the gap in points and in percent."
+        validation:
+          - "A hurried reader can no longer believe one branch is three times more satisfying."
+        limites:
+          - "An honest chart does not say whether the 2-point gap is due to chance: that is the topic of the tests in the Statistics path."
+  synthese_references:
+    memo:
+      - "Percent change: $t = (V_1 - V_0)/V_0$; growth factor $1 + t$."
+      - "Successive changes: multiply the growth factors, never add the percentages."
+      - "Reverse: $1/(1 + t)$; average rate over $n$ periods: $n$-th root of the overall growth factor."
+      - "Gap between two rates: in points; change of a rate: in percent."
+      - "Comparing groups: rate per 1,000; bar chart: axis at 0."
+    glossaire:
+      - {definition: "The gap divided by the starting value."}
+      - {definition: "The number by which the starting value is multiplied: 1 + t."}
+      - {definition: "The unit of the gap between two rates expressed in percent."}
+      - {definition: "The change that brings back the starting value, with factor 1/(1 + t)."}
+      - {definition: "The constant rate giving the same overall change over n periods."}
+      - {definition: "The number of events per 1,000 exposed units."}
+      - {definition: "A vertical axis that does not start at 0 and magnifies gaps."}
+    maitrise:
+      - "I can compute a percent change by dividing by the starting value."
+      - "I can chain changes and compute a reverse change and an average rate."
+      - "I can describe a change in a rate in points and in percent."
+      - "I can compare groups of different sizes with a rate per 1,000."
+      - "I can spot a truncated axis and compute the perceived ratio."
+    references:
+      - {titre: "OpenIntro Statistics, chapter 2 (free textbook)", detail: "Reading and building honest charts."}
+      - {titre: "D. Huff, How to Lie with Statistics, 1954", detail: "The classic on truncated axes, misleading areas and misused percentages."}
+      - {titre: "E. R. Tufte, The Visual Display of Quantitative Information", detail: "The principles of an honest chart, including the “lie factor”."}
+
 etapes:
+  - titre: "Placement test"
+    intro: "Three questions to check the basics this session needs. A mistake? Read the explanation: it is enough to carry on."
+    questions:
+      - q: "What is 20% of 500?"
+        options: ["100", "25", "400"]
+        pourquoi:
+          rappel: >-
+            Taking 20% of a number means multiplying it by $20/100 = 0.2$.
+          exemple: >-
+            10% of 500 is 50, so 20% is twice as much: 100.
+          piege: >-
+            400 is what is left after removing 20%, not the 20% itself.
+      - q: "What is 1.2 × 0.9?"
+        options: ["1.08", "2.1", "0.18"]
+        pourquoi:
+          rappel: >-
+            Multiply without the decimal points, then place the point: there are two digits after the point in all.
+          exemple: >-
+            Check: multiplying by 0.9 gives a little less than 1.2, so about 1.1.
+          piege: >-
+            2.1 is the sum $1.2 + 0.9$, not the product.
+      - q: "How is 7.5% written as a decimal?"
+        options: ["0.75", "0.075", "7.5"]
+        pourquoi:
+          rappel: >-
+            A percentage is divided by 100 to become a decimal number.
+          exemple: >-
+            Likewise, 20% is written 0.2 and 6% is written 0.06.
+          piege: >-
+            0.75 corresponds to 75%, ten times more.
+
   - titre: "The session video"
     texte: >-
       The whole session in one Actu-Basics video: change in points and in percent, growth factors and rates per 1,000,
@@ -95,12 +355,94 @@ etapes:
       (5) $1{,}000 \times \frac{27}{6{,}000} = 4.5$ thefts per 1,000 bikes.
 
   - titre: "Your turn to code"
-    intro: "Write the body of the three functions, without AI. Percentages are decimals: 0.2 for +20%. All the tests must pass."
+    intro: >-
+      You will have Python compute a change, chained increases and a rate per 1,000. If you have never coded, open the
+      user guide below first: everything you need is there. Write without AI; the hints are there if you get stuck.
+    enonce:
+      - p: >-
+          Actu-Basics Insurance, a fictitious company, publishes the three figures of the “By hand” step:
+      - donnees:
+          entetes: ['Quantity', 'Values']
+          lignes: [['Claim rate', '6% then 7.5%'], ['Premium of 500 €', '+20% then −10%'], ['Thefts', '27 for 6,000 bikes']]
+      - p: >-
+          In Python, a percentage is written as a decimal: 6% becomes <code>0.06</code>, +20% becomes <code>0.2</code> and
+          −10% becomes <code>-0.1</code>. A sequence of changes is written as a list: <code>[0.2, -0.1]</code>.
+    fonctions:
+      - role: "Computes the percent change from a starting value to an end value, as a decimal."
+        recoit: "<code>old</code>, the starting value, and <code>new</code>, the end value."
+        renvoie: "The number <code>(new - old) / old</code>."
+        exemple: "<code>percent_change(0.06, 0.075)</code> returns <code>0.25</code>, that is +25%."
+      - role: "Computes the overall change after several successive changes."
+        recoit: "<code>rates</code>, the list of changes as decimals, in order."
+        renvoie: "The overall change as a decimal: product of the growth factors <code>1 + r</code>, minus 1."
+        exemple: "<code>chain([0.2, -0.1])</code> returns <code>0.08</code>, that is +8%."
+      - role: "Computes a rate per 1,000: the number of events per 1,000 exposed units."
+        recoit: "<code>events</code>, the number of events, and <code>exposed</code>, the number exposed."
+        renvoie: "The number <code>1000 * events / exposed</code>."
+        exemple: "<code>rate_per_1000(27, 6000)</code> returns <code>4.5</code>."
+    exemple:
+      texte: >-
+        Two similar functions, fully solved: applying a single change to a value, and multiplying together all the
+        numbers of a list.
+      python: |
+        def apply_change(value, rate):
+            """Value after one change: value multiplied by (1 + rate)."""
+            return value * (1 + rate)
+
+        def product(values):
+            """Product of all the numbers in the list."""
+            result = 1                       # start from 1, because multiplying by 1 changes nothing
+            for v in values:
+                result = result * v
+            return result
+
+        print(apply_change(500, 0.2))    # 600.0
+        print(product([2, 3, 4]))        # 24
+      explication:
+        - "<code>apply_change(500, 0.2)</code> computes $500 \\times (1 + 0.2) = 500 \\times 1.2 = 600$. The brackets are needed: without them, Python would first compute <code>value * 1</code>."
+        - "<code>product</code> starts from 1 (not 0, otherwise every product would be 0), then multiplies by each element: $1 \\times 2 = 2$, $2 \\times 3 = 6$, $6 \\times 4 = 24$."
+    depart: |
+      def percent_change(old, new):
+          """Relative change from old to new, as a decimal: (new - old) / old."""
+          raise NotImplementedError   # delete this line and write your computation
+
+      def chain(rates):
+          """Overall change after successive changes given as decimals."""
+          raise NotImplementedError   # delete this line and write your computation
+
+      def rate_per_1000(events, exposed):
+          """Number of events per 1,000 exposed units."""
+          raise NotImplementedError   # delete this line and write your computation
     tests:
       - {nom: 'From 6% to 7.5%: +25%'}
       - {nom: '+20% then −10%: +8%'}
       - {nom: '+10% then −10%: a 1% fall'}
       - {nom: '27 thefts for 6,000 bikes: 4.5 per 1,000'}
+    indices:
+      - "<code>percent_change</code> fits on one line: <code>return (new - old) / old</code>. The brackets around <code>new - old</code> are essential."
+      - "<code>chain</code> follows the model of <code>product</code>: start from <code>factor = 1</code>, multiply by <code>(1 + r)</code> for each <code>r</code> of the list, then return <code>factor - 1</code>."
+      - "<code>rate_per_1000</code>: <code>return 1000 * events / exposed</code>."
+      - "If the test “+10% then −10%” fails with 0, you added the changes instead of multiplying the growth factors."
+    solution:
+      python: |
+        def percent_change(old, new):
+            """Relative change from old to new, as a decimal: (new - old) / old."""
+            return (new - old) / old
+
+        def chain(rates):
+            """Overall change after successive changes given as decimals."""
+            factor = 1
+            for r in rates:
+                factor = factor * (1 + r)
+            return factor - 1
+
+        def rate_per_1000(events, exposed):
+            """Number of events per 1,000 exposed units."""
+            return 1000 * events / exposed
+      explication:
+        - "<code>percent_change(0.06, 0.075)</code> computes $(0.075 - 0.06)/0.06 = 0.015/0.06 = 0.25$."
+        - "<code>chain([0.2, -0.1])</code> computes $1 \\times 1.2 \\times 0.9 = 1.08$, then returns $0.08$. With <code>[0.1, -0.1]</code>: $1.1 \\times 0.9 = 0.99$, so $-0.01$."
+        - "<code>rate_per_1000(27, 6000)</code> computes $1\\,000 \\times 27 / 6\\,000 = 4.5$."
 
   - titre: "Vocabulary"
     intro: "Tap a card: the French term and a job-interview sentence."

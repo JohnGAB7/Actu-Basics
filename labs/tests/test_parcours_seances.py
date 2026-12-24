@@ -228,6 +228,27 @@ def test_stat_03_s01_fiche_chiffres():
     assert isclose(max(abs(x - 20) for x in a), 0.4) and isclose(max(abs(x - 21) for x in b), 0.1)
     assert isclose(sum([21.2, 20.9, 21.1, 20.8]) / 4, 21)
 
+def test_stat_05_s01_positionnement():
+    with lab("statistique"):
+        q = c.charger_seance("stat-05/s01")["etapes"][0]["questions"]
+    assert q[0]["options"][q[0]["reponse"]] == f"{500 * 0.2:g}"
+    assert q[1]["options"][q[1]["reponse"]] == f"{1.2 * 0.9:g}".replace(".", ",")
+    assert q[2]["options"][q[2]["reponse"]] == f"{7.5 / 100:g}".replace(".", ",")
+
+
+def test_stat_05_s01_fiche_chiffres():
+    """Les chiffres de la fiche S05, recalculés."""
+    from math import prod, sqrt
+    assert isclose(prod([1.2, 0.9]), 1.08) and isclose(prod([1.1, 0.9]), 0.99) and round(1 / 1.08 - 1, 3) == -0.074
+    assert isclose((6 - 8) / 8, -0.25) and isclose(prod([1.1, 1.1]), 1.21) and isclose(prod([0.8, 1.2]), 0.96)
+    assert isclose(1.05 ** 3, 1.157625) and isclose(400 * 0.8, 320) and isclose(320 / 0.8, 400)
+    assert isclose(1000 * 45 / 9000, 5) and isclose(1000 * 18 / 2400, 7.5) and isclose(2.5 / 5, 0.5)
+    assert isclose(1000 * 30 / 10000, 3) and isclose(1000 * 9 / 1500, 6)
+    assert isclose(2420 / 2000, 1.21) and isclose(sqrt(1.21), 1.1) and round(2000 * 1.105 ** 2) == 2442
+    assert isclose((2420 - 1900) / (2000 - 1900), 5.2) and isclose((98 - 95) / (96 - 95), 3) and round(98 / 96, 2) == 1.02
+    f = prod(1 + t for t in [0.2, -0.1, 0.05])
+    assert isclose(500 * f, 567) and round(f - 1, 4) == 0.134 and round(f ** (1 / 3) - 1, 4) == 0.0428
+
 # --- Chiffres recalculés ---------------------------------------------------------------------------------------
 
 def test_stat_01_s01_calcul():
