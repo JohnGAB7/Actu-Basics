@@ -464,3 +464,7 @@ def parabole_signe(d: dict) -> int:
 
 
 ANIMATIONS.update({f.__name__: f for f in (carre_complete, paraboles_discriminant, parabole_signe)})
+
+from .catalogue_integrales import INTEGRALES  # noqa: E402  (Parcours mathématiques 7 : fichier à part)
+
+ANIMATIONS.update(INTEGRALES)

@@ -2326,3 +2326,7 @@ def parabole_signe(o, d):
 
 
 ANIMATIONS.update({f.__name__: f for f in (carre_complete, paraboles_discriminant, parabole_signe)})
+
+from integrales import INTEGRALES  # noqa: E402  (Parcours mathématiques 7 : fichier à part)
+
+ANIMATIONS.update(INTEGRALES)
