@@ -33,6 +33,8 @@ Animations vectorielles en mode manga (DEC-059, JG, 13/12/2026) : pour les vidé
 
 Écrire à la main ou animer en vectoriel (DEC-119, JG, 24/12/2026) : chacun à sa place, l'un ne remplace pas l'autre. Démonstrations écrites à la main à la craie, ligne par ligne au rythme de la voix (page `demonstration`, croquis à main levée), calculs écrits au crayon (`ecriture: main`), graphiques chiffrés et transformations en vectoriel ; jamais une démonstration dite sans être écrite à l'écran. Règle et exemples : `00_STRATEGY/FORMAT_ETUDIANT.md`.
 
+Progresser et signaler les Shorts (DEC-120, JG, 24/12/2026) : la conception s'améliore de vidéo en vidéo. Chaque vidéo est dans un seul dossier, ses Shorts dans `shorts/`, et chaque livraison indique sur l'issue #88 où sont ses Shorts (dossier, numéro du rendu GitHub, artefact et date d'expiration). Les vidéos déjà livrées aux démonstrations trop statiques sont signalées sur #88, sans être refaites ni décalées.
+
 Mise en ligne (décision de JG, 2026-11-30) : chaque vidéo livrée s'accompagne d'une fiche de mise en ligne prête à copier (titre, description avec chapitres, playlist, miniature, sous-titres, réglages dont « contenu synthétique », tableau des liens), rangée dans la bibliothèque du projet. La publication reste manuelle, par JG.
 
 Appel à l'action (décision de JG, 2026-12-01) : chaque vidéo invite à liker, commenter, partager et s'abonner, et pose une question au public pour susciter des commentaires.
