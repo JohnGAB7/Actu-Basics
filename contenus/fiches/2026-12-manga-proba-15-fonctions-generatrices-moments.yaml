@@ -216,9 +216,30 @@ pages:
     lecture: {fr: "Dériver k fois, puis poser t = 0", en: "Differentiate k times, then set t = 0"}
     voix:
       fr: ["Théorème. Si M existe autour de zéro, sa dérivée d'ordre k en zéro est le moment d'ordre k, l'espérance de X puissance k. En particulier, M prime de zéro égale E de X, et M seconde de zéro égale E de X au carré. La variance s'en déduit par la formule de la vidéo sept, E de X au carré moins le carré de E de X.",
-           "Démontrons-le dans le cas discret. M de t est la somme des e puissance t x fois p de x. On dérive chaque terme, la dérivée de e puissance t x par rapport à t vaut x e puissance t x. Donc M prime de t est la somme des x e puissance t x p de x, et en t égale zéro, il reste la somme des x p de x, c'est-à-dire E de X. En dérivant encore, chaque terme prend un nouveau facteur x, et l'on trouve E de X au carré."]
+           "Démontrons-le au tableau, dans le cas discret."]
       en: ["Theorem. If M exists around zero, its derivative of order k at zero is the moment of order k, the mean of X to the power k. In particular, M prime of zero equals E of X, and M double prime of zero equals E of X squared. The variance follows from the formula of video seven, E of X squared minus the square of E of X.",
-           "Let us prove it in the discrete case. M of t is the sum of e to the t x times p of x. We differentiate each term, the derivative of e to the t x with respect to t is x e to the t x. So M prime of t is the sum of x e to the t x p of x, and at t equals zero, what remains is the sum of x p of x, that is E of X. Differentiating again, each term gets a new factor x, and we find E of X squared."]
+           "Let us prove it on the board, in the discrete case."]
+
+  - type: demonstration
+    titre: {fr: "DÉMONSTRATION", en: "PROOF"}
+    sous_titre: {fr: "les moments par les dérivées en 0", en: "moments from the derivatives at 0"}
+    enonce: {fr: "X discrète, de loi p(x), et M(t) = E(exp(tX)) existe autour de 0.", en: "X discrete, with distribution p(x), and M(t) = E(exp(tX)) exists around 0."}
+    lignes:
+      - {tex: 'M(t)=\sum_x e^{tx}\,p(x)'}
+      - {tex: 'M^{\prime}(t)=\sum_x x\,e^{tx}\,p(x)'}
+      - {tex: 'M^{\prime}(0)=\sum_x x\,p(x)=E(X)', encadre: true}
+      - {tex: 'M^{\prime\prime}(0)=\sum_x x^2\,p(x)=E(X^2)\qquad V(X)=M^{\prime\prime}(0)-M^{\prime}(0)^2', encadre: true}
+    voix:
+      fr: ["Démonstration au tableau, dans le cas discret.",
+           "M de t est une somme pondérée d'exponentielles, e puissance t x fois p de x.",
+           "On dérive chaque terme par rapport à t. La dérivée de e puissance t x est x fois e puissance t x.",
+           "En t égale zéro, l'exponentielle vaut un. Il reste la somme des x fois p de x, l'espérance de X.",
+           "En dérivant une seconde fois, chaque terme prend un second facteur x. On obtient E de X au carré, et la variance s'en déduit. C'est démontré."]
+      en: ["Proof on the board, in the discrete case.",
+           "M of t is a weighted sum of exponentials, e to the t x times p of x.",
+           "We differentiate each term with respect to t. The derivative of e to the t x is x times e to the t x.",
+           "At t equals zero, the exponential is one. What remains is the sum of x times p of x, the mean of X.",
+           "Differentiating a second time, each term gains a second factor x. We get E of X squared, and the variance follows. It is proven."]
 
   - type: vecto
     titre: {fr: "EXEMPLE 2.1", en: "EXAMPLE 2.1"}
@@ -331,11 +352,29 @@ pages:
     lecture: {fr: "Indépendance : la somme devient un produit", en: "Independence: the sum becomes a product"}
     voix:
       fr: ["Théorème. Premier point, l'unicité, que nous admettons. Si deux variables ont la même fonction génératrice autour de zéro, elles ont la même loi. La fonction génératrice est comme une empreinte digitale de la loi.",
-           "Deuxième point, si X et Y sont indépendantes, la fonction génératrice de X plus Y est le produit des deux. Démonstration. E de e puissance t fois X plus Y égale E de e puissance t X fois e puissance t Y. Ces deux variables sont indépendantes, comme X et Y, donc l'espérance du produit est le produit des espérances, la règle de la vidéo onze. On obtient M X de t fois M Y de t.",
-           "Troisième point, pour une transformation affine a X plus b, e puissance t fois a X plus b égale e puissance b t fois e puissance a t X. On sort la constante, et M de a X plus b en t vaut e puissance b t fois M X de a t."]
+           "Deuxième point, si X et Y sont indépendantes, la fonction génératrice de X plus Y est le produit des deux fonctions génératrices.",
+           "Troisième point, pour une transformation affine, la fonction génératrice de a X plus b en t vaut e puissance b t fois M X de a t. Démontrons ces deux points au tableau."]
       en: ["Theorem. First point, uniqueness, which we admit. If two variables have the same generating function around zero, they have the same distribution. The generating function is like a fingerprint of the distribution.",
-           "Second point, if X and Y are independent, the generating function of X plus Y is the product of the two. Proof. E of e to the t times X plus Y equals E of e to the t X times e to the t Y. These two variables are independent, like X and Y, so the mean of the product is the product of the means, the rule of video eleven. We get M X of t times M Y of t.",
-           "Third point, for an affine transformation a X plus b, e to the t times a X plus b equals e to the b t times e to the a t X. We take the constant out, and M of a X plus b at t is e to the b t times M X of a t."]
+           "Second point, if X and Y are independent, the generating function of X plus Y is the product of the two generating functions.",
+           "Third point, for an affine transformation, the generating function of a X plus b at t equals e to the b t times M X of a t. Let us prove these two points on the board."]
+
+  - type: demonstration
+    titre: {fr: "DÉMONSTRATION", en: "PROOF"}
+    sous_titre: {fr: "somme indépendante et transformation affine", en: "independent sum and affine transformation"}
+    enonce: {fr: "X et Y indépendantes, a et b deux réels.", en: "X and Y independent, a and b two real numbers."}
+    lignes:
+      - {tex: 'M_{X+Y}(t)=E\left(e^{t(X+Y)}\right)=E\left(e^{tX}\,e^{tY}\right)'}
+      - {tex: 'M_{X+Y}(t)=E\left(e^{tX}\right)E\left(e^{tY}\right)=M_X(t)\,M_Y(t)', encadre: true}
+      - {tex: 'M_{aX+b}(t)=E\left(e^{t(aX+b)}\right)=e^{bt}\,E\left(e^{(at)X}\right)=e^{bt}\,M_X(at)', encadre: true}
+    voix:
+      fr: ["Démonstration au tableau. X et Y sont indépendantes, et a et b sont deux réels.",
+           "L'exponentielle d'une somme est le produit des exponentielles.",
+           "Comme X et Y sont indépendantes, e puissance t X et e puissance t Y le sont aussi. L'espérance du produit est le produit des espérances, la règle de la vidéo onze.",
+           "Pour a X plus b, on sort la constante e puissance b t de l'espérance, et il reste M X évaluée en a t. C'est démontré."]
+      en: ["Proof on the board. X and Y are independent, and a and b are two real numbers.",
+           "The exponential of a sum is the product of the exponentials.",
+           "Since X and Y are independent, e to the t X and e to the t Y are too. The mean of the product is the product of the means, the rule of video eleven.",
+           "For a X plus b, we take the constant e to the b t out of the mean, and what remains is M X evaluated at a t. It is proven."]
 
   - type: calcul
     titre: {fr: "EXEMPLE 3.1", en: "EXAMPLE 3.1"}

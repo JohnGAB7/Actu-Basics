@@ -76,6 +76,24 @@ pages:
            "John wonders what total premium to collect. Too low, the insurer loses money. Too high, the clients leave.",
            "By the end of this video, you will solve this exam question. What is the probability that the total cost of the one hundred policies exceeds fifty-five thousand? And what total premium must be collected so that the insurer loses only one time in twenty?"]
 
+  - type: demonstration
+    titre: {fr: "DÉMONSTRATION", en: "PROOF"}
+    sous_titre: {fr: "espérance et variance de la moyenne", en: "mean and variance of the sample mean"}
+    enonce: {fr: "X1, ..., Xn indépendantes, de même loi, d'espérance mu, de variance sigma carré.", en: "X1, ..., Xn independent, same distribution, mean mu, variance sigma squared."}
+    lignes:
+      - {tex: 'E(\overline{X}_n)=\dfrac{1}{n}\left(E(X_1)+\cdots+E(X_n)\right)=\dfrac{n\mu}{n}=\mu', encadre: true}
+      - {tex: 'V(\overline{X}_n)=\dfrac{1}{n^2}\,V(X_1+\cdots+X_n)'}
+      - {tex: 'V(\overline{X}_n)=\dfrac{1}{n^2}\left(V(X_1)+\cdots+V(X_n)\right)=\dfrac{n\sigma^2}{n^2}=\dfrac{\sigma^2}{n}', encadre: true}
+    voix:
+      fr: ["Démonstration au tableau. Les variables sont indépendantes, de même loi, d'espérance mu et de variance sigma au carré.",
+           "Par linéarité, l'espérance de la moyenne est la moyenne des espérances, n fois mu divisé par n, soit mu.",
+           "Pour la variance, la constante un sur n sort au carré, comme dans la vidéo sept.",
+           "Les variables sont indépendantes, donc les variances s'additionnent, comme dans la vidéo onze. On obtient n sigma au carré sur n au carré, soit sigma au carré sur n."]
+      en: ["Proof on the board. The variables are independent, identically distributed, with mean mu and variance sigma squared.",
+           "By linearity, the mean of the average is the average of the means, n times mu divided by n, that is mu.",
+           "For the variance, the constant one over n comes out squared, as in video seven.",
+           "The variables are independent, so the variances add up, as in video eleven. We get n sigma squared over n squared, that is sigma squared over n."]
+
   - type: scene
     decor: bibliotheque
     opacite_decor: 0.35
@@ -162,9 +180,30 @@ pages:
     lecture: {fr: "Une petite variance interdit les grands écarts", en: "A small variance rules out large deviations"}
     voix:
       fr: ["Théorème, l'inégalité de Bienaymé-Tchebychev. Pour toute variable X d'espérance mu et de variance sigma au carré, et pour tout réel a strictement positif, la probabilité que X s'écarte de mu d'au moins a est au plus sigma au carré sur a au carré.",
-           "Démontrons-la pour une variable discrète. La variance est la somme des x moins mu au carré, fois p. Gardons seulement les valeurs où l'écart vaut au moins a. Chaque terme gardé vaut au moins a au carré fois p. Donc sigma au carré est au moins a au carré fois la probabilité de ces valeurs. On divise par a au carré, et c'est fini."]
+           "Démontrons-la au tableau, pour une variable discrète."]
       en: ["Theorem, Chebyshev's inequality. For any variable X with mean mu and variance sigma squared, and for any real number a greater than zero, the probability that X deviates from mu by at least a is at most sigma squared over a squared.",
-           "Let us prove it for a discrete variable. The variance is the sum of x minus mu squared, times p. Let us keep only the values where the deviation is at least a. Each term kept is at least a squared times p. So sigma squared is at least a squared times the probability of these values. We divide by a squared, and we are done."]
+           "Let us prove it on the board, for a discrete variable."]
+
+  - type: demonstration
+    titre: {fr: "DÉMONSTRATION", en: "PROOF"}
+    sous_titre: {fr: "inégalité de Bienaymé-Tchebychev", en: "Chebyshev's inequality"}
+    enonce: {fr: "Inégalité de Bienaymé-Tchebychev, variable discrète.", en: "Chebyshev's inequality, discrete variable."}
+    lignes:
+      - {tex: '\sigma^2=\sum_x (x-\mu)^2\,p(x)'}
+      - {tex: '\sigma^2\geq\sum_{|x-\mu|\geq a}(x-\mu)^2\,p(x)'}
+      - {tex: '\sigma^2\geq\sum_{|x-\mu|\geq a}a^2\,p(x)=a^2\,P(|X-\mu|\geq a)'}
+      - {tex: 'P(|X-\mu|\geq a)\leq\sigma^2/a^2', encadre: true}
+    voix:
+      fr: ["Démonstration au tableau. On veut majorer la probabilité de s'écarter de mu d'au moins a.",
+           "La variance est une somme de termes positifs, les écarts au carré fois leurs probabilités.",
+           "On ne garde que les valeurs éloignées de mu d'au moins a. On retire des termes positifs, donc la somme diminue.",
+           "Pour chaque terme gardé, l'écart au carré vaut au moins a au carré. Et la somme des probabilités gardées est la probabilité cherchée.",
+           "On divise par a au carré. C'est démontré."]
+      en: ["Proof on the board. We want an upper bound for the probability of being at least a away from mu.",
+           "The variance is a sum of positive terms, the squared deviations times their probabilities.",
+           "We keep only the values at least a away from mu. We remove positive terms, so the sum gets smaller.",
+           "For each term kept, the squared deviation is at least a squared. And the sum of the probabilities kept is the probability we want.",
+           "We divide by a squared. It is proven."]
 
   - type: definition
     style: tableau
