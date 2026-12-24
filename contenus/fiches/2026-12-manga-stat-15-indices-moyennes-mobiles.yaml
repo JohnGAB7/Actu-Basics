@@ -4,6 +4,7 @@
 # vidéo 7 (moyenne), vidéo 12 (racines, suites géométriques).
 # Notations : y_t valeur à la date t ; I_{t/0} indice base 100 à la date 0 ; L et P indices de Laspeyres et de Paasche ;
 # M_t moyenne mobile centrée ; modèle additif y = T + S + e. Exemples neufs (DEC-054), données inventées, dites comme telles.
+# DEC-119 : démonstrations écrites à la craie (pages demonstration), calculs et corrections au crayon (ecriture: main).
 # Images : banque existante. Actu-Basics Assurance / Insurance : entreprise fictive, annoncée comme telle.
 id: 2026-12-manga-stat-15-indices-moyennes-mobiles
 type_fiche: manga
@@ -172,14 +173,23 @@ pages:
       en: ["Definition. A quantity goes from y zero to y n in n periods. The average rate of change, written m, is the constant rate which, applied n times in a row, gives the same overall change.",
            "So one plus m, to the power n, equals the overall multiplier. To find m, we take the n-th root of this multiplier, then we subtract one. Be careful, n is the number of periods, not the number of dates. From twenty twenty-one to twenty twenty-four, there are four dates, but three periods."]
 
-  - type: calcul
-    titre: {fr: "DÉMONSTRATION", en: "PROOF"}
+  - type: demonstration
     sous_titre: {fr: "pourquoi une racine ?", en: "why a root?"}
     lignes:
-      - {largeur: 1180, tex: '\dfrac{y_1}{y_0}\times\dfrac{y_2}{y_1}\times\dfrac{y_3}{y_2}=\dfrac{y_3}{y_0}', a: [0, 0.3]}
-      - {largeur: 1180, tex: '(1+m)\times(1+m)\times(1+m)=\dfrac{y_3}{y_0}', a: [1, 0.3]}
-      - {largeur: 760, tex: {fr: '1+m=\sqrt[3]{1{,}728}=1{,}2', en: '1+m=\sqrt[3]{1.728}=1.2'}, a: [2, 0.1]}
-    resultat: {tex: 'm=20\,\%', a: [2, 0.6]}
+      - {tex: '\dfrac{y_1}{y_0}\times\dfrac{y_2}{y_1}\times\dfrac{y_3}{y_2}=\dfrac{y_3}{y_0}', a: [0, 0.2]}
+      - {tex: {fr: '(1+m)^3=\dfrac{y_3}{y_0}=1{,}728', en: '(1+m)^3=\dfrac{y_3}{y_0}=1.728'}, a: [1, 0.25]}
+      - {tex: {fr: '1+m=\sqrt[3]{1{,}728}=1{,}2', en: '1+m=\sqrt[3]{1.728}=1.2'}, a: [2, 0.0]}
+      - {tex: {fr: '1{,}2^3=1{,}728\ \Rightarrow\ m=20\,\%', en: '1.2^3=1.728\ \Rightarrow\ m=20\,\%'}, encadre: true, a: [2, 0.4]}
+    croquis:
+      - {forme: axes, a: [0, 0.0]}
+      - {forme: courbe, points: [[5, 25], [35, 38], [65, 56], [95, 82]], couleur: jaune, a: [1, 0.0]}
+      - {forme: cercle, centre: [5, 25], rayon: 1.6, plein: true, a: [1, 0.1]}
+      - {forme: cercle, centre: [35, 38], rayon: 1.6, plein: true, a: [1, 0.2]}
+      - {forme: cercle, centre: [65, 56], rayon: 1.6, plein: true, a: [1, 0.3]}
+      - {forme: cercle, centre: [95, 82], rayon: 1.6, plein: true, a: [1, 0.4]}
+      - {forme: formule, tex: '\times(1+m)', position: [38, 20], hauteur: 44, largeur: 150, couleur: orange, a: [1, 0.5]}
+      - {forme: formule, tex: '\times(1+m)', position: [68, 37], hauteur: 44, largeur: 150, couleur: orange, a: [1, 0.6]}
+      - {forme: formule, tex: '\times(1+m)', position: [86, 55], hauteur: 44, largeur: 150, couleur: orange, a: [1, 0.7]}
     voix:
       fr: ["Pourquoi cette formule ? Écrivons les trois coefficients à la suite. Le y un du premier se simplifie avec celui du deuxième, puis le y deux se simplifie aussi. Il reste y trois sur y zéro.",
            "Si les trois coefficients sont égaux à un plus m, leur produit est la puissance trois de un plus m. Il doit donner le même résultat global.",
@@ -189,6 +199,7 @@ pages:
            "We just take the cube root. Let us check, one point two times one point two gives one point four four. Times one point two again, we do get one point seven two eight."]
 
   - type: exercice
+    ecriture: main
     sous_titre: {fr: "exercice 1.1 · application", en: "exercise 1.1 · direct application"}
     taille: 64
     pause: 7
@@ -210,6 +221,7 @@ pages:
            "The overall change is a rise of three point five percent, and not five percent."]
 
   - type: exercice
+    ecriture: main
     sous_titre: {fr: "exercice 1.2 · intermédiaire", en: "exercise 1.2 · intermediate"}
     taille: 64
     pause: 8
@@ -286,15 +298,14 @@ pages:
            "What happens if we choose another base? Let us take base one hundred in twenty twenty-three. The two curves slide, and now go through one hundred in twenty twenty-three.",
            "The indices have changed, but not the changes in price. For the mangoes, between twenty twenty-three and twenty twenty-four, one hundred and thirty over one hundred and twenty, and one hundred and eight point three over one hundred, give the same multiplier, about one point zero eight three."]
 
-  - type: calcul
+  - type: demonstration
     titre: {fr: "PROPRIÉTÉ", en: "PROPERTY"}
     sous_titre: {fr: "changer de base sans les prix", en: "changing the base without the prices"}
-    cartouche: {fr: "On connaît les indices base 0, on veut la base b.", en: "We know the indices with base 0, we want base b."}
+    enonce: {fr: "On connaît les indices de base 0, on veut la base b.", en: "We know the indices with base 0, we want base b."}
     lignes:
-      - {largeur: 1080, tex: '\dfrac{I_{t/0}}{I_{b/0}}=\dfrac{100\,y_t/y_0}{100\,y_b/y_0}=\dfrac{y_t}{y_b}', a: [0, 0.3]}
-      - {largeur: 700, tex: 'I_{t/b}=100\times\dfrac{I_{t/0}}{I_{b/0}}', a: [1, 0.1]}
-      - {largeur: 700, tex: 'I_{2024/2023}=100\times\dfrac{130}{120}', a: [2, 0.1]}
-    resultat: {tex: {fr: '\approx 108{,}3', en: '\approx 108.3'}, a: [2, 0.6]}
+      - {tex: '\dfrac{I_{t/0}}{I_{b/0}}=\dfrac{100\,y_t/y_0}{100\,y_b/y_0}=\dfrac{y_t}{y_b}', a: [0, 0.35]}
+      - {tex: 'I_{t/b}=100\times\dfrac{I_{t/0}}{I_{b/0}}', encadre: true, a: [1, 0.05]}
+      - {tex: {fr: 'I_{2024/2023}=100\times\dfrac{130}{120}\approx 108{,}3', en: 'I_{2024/2023}=100\times\dfrac{130}{120}\approx 108.3'}, a: [2, 0.35]}
     voix:
       fr: ["On peut changer de base sans connaître les prix. On divise l'indice à la date t par l'indice à la nouvelle base. Les cent se simplifient, et la valeur de départ y zéro aussi. Il reste y t sur y b.",
            "On multiplie par cent, et on obtient l'indice dans la nouvelle base.",
@@ -317,6 +328,7 @@ pages:
            "No, it is a rise of ten index points. The percentage is always computed from the starting value, here one hundred and twenty. Ten divided by one hundred and twenty gives about eight point three percent. Direct reading only works from the base, when we start from one hundred."]
 
   - type: exercice
+    ecriture: main
     sous_titre: {fr: "exercice 2.1 · application", en: "exercise 2.1 · direct application"}
     taille: 64
     pause: 7
@@ -373,15 +385,14 @@ pages:
            "The Laspeyres index is one hundred times nineteen thousand five hundred over fifteen thousand, which is one hundred and thirty. With fixed quantities, prices rose by thirty percent.",
            "But Marvette has changed her habits. She buys six baskets, thirty rides and thirty cans. This new basket would cost twelve thousand francs at the old prices, and fifteen thousand at the new ones. The Paasche index is one hundred and twenty-five. It is lower, because she buys less of what went up the most."]
 
-  - type: calcul
-    titre: {fr: "DÉMONSTRATION", en: "PROOF"}
+  - type: demonstration
     sous_titre: {fr: "L est une moyenne pondérée d'indices", en: "L is a weighted mean of indices"}
-    cartouche: {fr: "Poids w : la part de chaque bien dans la dépense de base.", en: "Weight w: the share of each good in base spending."}
+    enonce: {fr: "Poids w : la part de chaque bien dans la dépense de base.", en: "Weight w: the share of each good in base spending."}
     lignes:
-      - {largeur: 1180, tex: 'L=\dfrac{\sum p_0q_0\times 100\,p_1/p_0}{\sum p_0q_0}=\sum w\,I', a: [0, 0.4]}
-      - {largeur: 1180, tex: 'L=\dfrac{5}{15}\times 130+\dfrac{8}{15}\times 140+\dfrac{2}{15}\times 90', a: [1, 0.2]}
-      - {largeur: 600, tex: 'L=\dfrac{650+1120+180}{15}=\dfrac{1950}{15}', a: [2, 0.1]}
-    resultat: {tex: 'L=130', a: [2, 0.55]}
+      - {tex: 'p_1q_0=p_0q_0\times\dfrac{p_1}{p_0}', a: [0, 0.25]}
+      - {tex: 'L=\dfrac{\sum p_0q_0\times 100\,p_1/p_0}{\sum p_0q_0}=\sum w\,I', a: [0, 0.55]}
+      - {tex: 'L=\dfrac{5}{15}\times 130+\dfrac{8}{15}\times 140+\dfrac{2}{15}\times 90', a: [1, 0.1]}
+      - {tex: 'L=\dfrac{650+1120+180}{15}=\dfrac{1950}{15}=130', encadre: true, a: [2, 0.05]}
     voix:
       fr: ["Voici une autre façon de voir l'indice de Laspeyres. On écrit le prix récent comme le prix de base, fois le rapport des deux prix. L'indice de chaque bien apparaît, multiplié par sa part dans la dépense de base. C'est une moyenne pondérée.",
            "Les mangues pèsent cinq quinzièmes, le taxi huit quinzièmes, et l'eau deux quinzièmes. Leurs indices valent cent trente, cent quarante et quatre-vingt-dix.",
@@ -407,6 +418,7 @@ pages:
            "We multiply the nominal value by one hundred, and we divide by the price index. We also say that we deflate the series. If prices rose by twenty-five percent, you need one hundred and twenty-five francs today to buy what one hundred francs bought at the base date."]
 
   - type: calcul
+    ecriture: main
     titre: {fr: "EXEMPLE 2.3", en: "EXAMPLE 2.3"}
     sous_titre: {fr: "un salaire qui monte… vraiment ?", en: "a wage that goes up… really?"}
     cartouche: {fr: "Salaire : 150 000 puis 180 000 F. Prix : 100 puis 125.", en: "Wage: 150,000 then 180,000 F. Prices: 100 then 125."}
@@ -424,6 +436,7 @@ pages:
            "One hundred and forty-four thousand over one hundred and fifty thousand gives zero point nine six. In reality, purchasing power fell by four percent. Be careful, it is not twenty minus twenty-five. We divide the multipliers, one point two over one point two five."]
 
   - type: exercice
+    ecriture: main
     sous_titre: {fr: "exercice 2.2 · intermédiaire", en: "exercise 2.2 · intermediate"}
     taille: 64
     pause: 9
@@ -563,15 +576,25 @@ pages:
            "The window moves on. Next we get twenty-eight, thirty, thirty-two, thirty-four, thirty-six, thirty-eight and forty. Look closely at the orange points.",
            "They are perfectly aligned! The seasons have disappeared, and the trend is a straight line that gains two claims per quarter. This time, two values are missing on each side."]
 
-  - type: calcul
-    titre: {fr: "DÉMONSTRATION", en: "PROOF"}
+  - type: demonstration
     sous_titre: {fr: "pourquoi la saison disparaît", en: "why the season vanishes"}
-    cartouche: {fr: "y = T + S, avec T une droite et S de cycle 4.", en: "y = T + S, with T a straight line and S of cycle 4."}
+    enonce: {fr: "y = T + S, avec T une droite et S de cycle 4.", en: "y = T + S, with T a straight line and S of cycle 4."}
     lignes:
-      - {largeur: 1080, tex: 'S_{t-2}=S_{t+2}\ \Rightarrow\ \frac{1}{2}S_{t-2}+\frac{1}{2}S_{t+2}=S_{t+2}', a: [0, 0.4]}
-      - {largeur: 1080, tex: 'S_{t-1}+S_t+S_{t+1}+S_{t+2}=0', a: [1, 0.2]}
-      - {largeur: 540, tex: 'T_{t-j}+T_{t+j}=2\,T_t', a: [2, 0.3]}
-    resultat: {largeur: 420, tex: 'M_t=T_t', a: [3, 0.2]}
+      - {tex: '\frac{1}{2}S_{t-2}+\frac{1}{2}S_{t+2}=S_{t+2}', a: [0, 0.65]}
+      - {tex: 'S_{t-1}+S_t+S_{t+1}+S_{t+2}=0', a: [1, 0.05]}
+      - {tex: 'T_{t-1}+T_{t+1}=2\,T_t', a: [2, 0.2]}
+      - {tex: '\frac{1}{2}T_{t-2}+\frac{1}{2}T_{t+2}=T_t', a: [2, 0.5]}
+      - {tex: '4M_t=T_t+2T_t+T_t\ \Rightarrow\ M_t=T_t', encadre: true, a: [3, 0.0]}
+    croquis:
+      - {forme: axes, a: [2, 0.0]}
+      - {forme: segment, de: [5, 20], vers: [95, 84], couleur: jaune, a: [2, 0.05]}
+      - {forme: cercle, centre: [50, 52], rayon: 2, plein: true, couleur: jaune, a: [2, 0.12]}
+      - {forme: segment, de: [22, 52], vers: [50, 52], pointille: true, a: [2, 0.25]}
+      - {forme: segment, de: [50, 52], vers: [78, 52], pointille: true, a: [2, 0.3]}
+      - {forme: fleche, de: [22, 51], vers: [22, 34], couleur: orange, a: [2, 0.4]}
+      - {forme: fleche, de: [78, 53], vers: [78, 70], couleur: orange, a: [2, 0.5]}
+      - {forme: formule, tex: 'T_t', position: [46, 66], hauteur: 50, largeur: 90, couleur: jaune, a: [2, 0.15]}
+      - {forme: formule, tex: 't', position: [50, 6], hauteur: 40, largeur: 60, a: [2, 0.2]}
     voix:
       fr: ["Pourquoi est-ce si parfait ? La moyenne mobile de la somme est la somme des moyennes mobiles, on traite donc la saison, puis la tendance. Pour la saison, les deux valeurs du bord sont le même trimestre, donc elles sont égales. Leurs deux moitiés font une valeur entière.",
            "Il reste les quatre saisons, une fois chacune. Leur somme est nulle, par définition. La saison disparaît.",
@@ -621,6 +644,7 @@ pages:
            "But these two quarters do not have the same season. We always compare a quarter with the same quarter of the year before, or else adjusted values. Between two fourth quarters, thirty-two and forty, the rise is twenty-five percent."]
 
   - type: exercice
+    ecriture: main
     sous_titre: {fr: "exercice 3.1 · application", en: "exercise 3.1 · direct application"}
     taille: 64
     pause: 8
@@ -643,6 +667,7 @@ pages:
            "Last window, fourteen plus five plus eleven gives thirty again, the mean is ten. We place it at day four. With five values and order three, we get three averages."]
 
   - type: exercice
+    ecriture: main
     sous_titre: {fr: "exercice 3.2 · intermédiaire", en: "exercise 3.2 · intermediate"}
     taille: 64
     pause: 9
@@ -686,6 +711,7 @@ pages:
 
   # ------------------------------------------------------------------ exercice de synthèse
   - type: exercice
+    ecriture: main
     sous_titre: {fr: "synthèse type examen · questions 1 et 2", en: "exam-style exercise · questions 1 and 2"}
     taille: 64
     pause: 10
@@ -705,6 +731,7 @@ pages:
            "Second question. We multiply by one hundred and divide by one hundred and ten. The real cost is two hundred and twenty thousand francs of twenty twenty-three. Without inflation, the rise is only ten percent over two years, instead of twenty-one."]
 
   - type: exercice
+    ecriture: main
     sous_titre: {fr: "synthèse type examen · question 3", en: "exam-style exercise · question 3"}
     taille: 64
     pause: 8

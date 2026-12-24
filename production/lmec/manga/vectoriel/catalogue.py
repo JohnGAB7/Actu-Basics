@@ -392,10 +392,25 @@ def densite_survie(d: dict) -> int:
     return 4
 
 
+def grands_nombres(d: dict) -> int:
+    """Coût moyen par contrat observé quand n grandit (abscisse logarithmique), entonnoir p c ± 2 sigma / racine de n,
+    carte des écarts-types de la moyenne. `probabilite` en %, `cout`, `n` (puissance de 10, 100 à 100 000), `graine`.
+    Étapes : axes et p c ; trajectoire ; entonnoir ; carte."""
+    _exiger(d, "probabilite", "cout", "n")
+    p, c, n = d["probabilite"], d["cout"], d["n"]
+    if not (isinstance(p, (int, float)) and 0 < p < 100):
+        raise PageInvalide("vecto grands_nombres : probabilite en %, strictement entre 0 et 100")
+    if not (isinstance(c, (int, float)) and 0 < c <= 10_000_000):
+        raise PageInvalide("vecto grands_nombres : cout positif (au plus 10 000 000)")
+    if n not in (100, 1_000, 10_000, 100_000):
+        raise PageInvalide("vecto grands_nombres : n = 100, 1 000, 10 000 ou 100 000")
+    return 4
+
+
 ANIMATIONS = {f.__name__: f for f in (axe_tronque, double_echelle, surface, puissances_10, somme, ecarts_moyenne,
                                       fraction_grille, histogramme, quantiles_rangs, quantile_cumule, dispersion, boite_moustaches,
                                       portefeuille, croissance, actualisation, fractionnement, perpetuite, amortissement, prix_rendement,
-                                      arbre_bayes, binomiale_poisson, mediane_moyenne, densite_survie)}
+                                      arbre_bayes, binomiale_poisson, mediane_moyenne, densite_survie, grands_nombres)}
 
 from .catalogue_temps import TEMPS  # noqa: E402  (évolutions, indices, moyennes mobiles : fichier à part)
 
