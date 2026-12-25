@@ -1,0 +1,271 @@
+# Séance 1 du module E3.06 (Nettoyer et contrôler les données), Parcours Excel (JG, 25/12/2026 : le site Excel migré dans Actu-Basics).
+# Reprend la leçon 6 du Niveau 3 du dépôt Actu-Basics-Excel (level-3/N3-analyse-donnees) : rappel et fiche autonome tirés de la leçon vidéo.
+# Exemple fictif : Actu-Basics Assurance, une entreprise fictive. Les chiffres sont recalculés par tests/test_parcours_seances.py.
+id: xl-3-06/s01
+module: xl-3-06
+titre: Nettoyer et contrôler les données
+en: Cleaning and checking data
+duree: 15
+fiche:
+  statut: prete
+  vue_ensemble:
+    question: Comment nettoyer des données importées et prouver que rien n'a été perdu ?
+    pourquoi: En clair, on lave les légumes avant de cuisiner. Trier, filtrer ou tracer un graphique sur des données sales donne des résultats faux. Le nettoyage se fait donc d'abord, et il se vérifie toujours.
+    objectifs:
+    - 'Définir : Des données propres, c''est une ligne par vente et une information par colonne, au même format.'
+    - Refaire seul l'exemple 1 · Retirer les espaces invisibles.
+    - Refaire seul l'exemple 2 · Supprimer une vente en double.
+    - 'Éviter l''erreur fréquente : Le nombre stocké en texte.'
+    prerequis:
+    - 'Niveau 2 : les fonctions SOMME, NB, SI et les références absolues.'
+    - 'Leçon 5 du Niveau 3 : Choisir le bon graphique.'
+    carte:
+    - Nettoyer d'abord, puis contrôler
+    - SUPPRESPACE retire les espaces du début, de la fin et doublés
+    - Supprimer les doublons, puis recompter les lignes
+    - 'NB plus petit que le nombre de lignes : un nombre est du texte'
+    duree_minutes: 25
+  cours_complet:
+    sections:
+    - titre: Définition · Des données propres, c'est une ligne par vente et une information par colonne, au même format
+      contenu: 'Des données propres ont une ligne par enregistrement, une seule information par colonne, et le même format dans toute la colonne. Trois outils les nettoient. La fonction SUPPRESPACE retire les espaces en trop. Le bouton Supprimer les doublons, dans l''onglet Données, efface les lignes répétées. Et un nombre stocké comme du texte doit être converti en nombre. Enfin, on fait toujours un contrôle, en comptant et en additionnant avant et après le nettoyage. À l''écran : =SUPPRESPACE(texte) retire les espaces en trop ; Données · Supprimer les doublons ; Un nombre stocké en texte doit être converti ; Contrôle : compter et additionner avant et après.'
+    - titre: En clair · On lave les légumes avant de cuisiner
+      contenu: 'En clair, on lave les légumes avant de cuisiner. Trier, filtrer ou tracer un graphique sur des données sales donne des résultats faux. Le nettoyage se fait donc d''abord, et il se vérifie toujours. À l''écran : Trier, filtrer et tracer des graphiques sur des données sales donne des résultats faux ; Le nettoyage se fait d''abord, et se vérifie.'
+    - titre: Erreur fréquente · Le nombre stocké en texte
+      contenu: 'Cellules (colonnes A à C), ligne par ligne — 1 : Conseiller · Produit · Primes / 2 : Awa · Auto · 3600 / 3 : Bruno · Habitation · 2400 / 4 : Chloé · Santé · 4500 / 5 : Daniel · Auto · 1800 / 6 : Emma · Auto · ''2700 / 7 : Farid · Santé · 3000 / 8 : Total · (vide) · 15300. En C8, on écrit =SOMME(C2:C7). 18 000 − 15 300 = 2 700, la prime d''Emma. On écrit =NB(C2:C7). 5 nombres sur 6 lignes : un nombre est du texte. C6 est aligné à gauche, comme un texte. 3 600 + 2 400 + 4 500 + 1 800 + 2 700 + 3 000 = 18 000. Convertir en nombre. Résultat : NB = 6 lignes, le contrôle est bon. Avec le bouton d''alerte, on choisit Convertir en nombre.'
+    - titre: À retenir · Nettoyer d'abord, puis contrôler
+      contenu: 'On nettoie d''abord, puis on contrôle. SUPPRESPACE retire les espaces du début, de la fin, et ceux qui sont doublés. Après avoir supprimé les doublons, on recompte les lignes et on vérifie le total. Et si NB renvoie moins que le nombre de lignes, un nombre est stocké comme du texte. À l''écran : SUPPRESPACE retire les espaces du début, de la fin et doublés ; Supprimer les doublons, puis recompter les lignes ; NB plus petit que le nombre de lignes : un nombre est du texte.'
+  methodes:
+    methodes:
+    - titre: Méthode · Nettoyer et contrôler les données
+      quand_utiliser: Des données propres, c'est une ligne par vente et une information par colonne, au même format.
+      etapes:
+      - =SUPPRESPACE(texte) retire les espaces en trop
+      - Données · Supprimer les doublons
+      - Un nombre stocké en texte doit être converti
+      - 'Contrôle : compter et additionner avant et après'
+      controles:
+      - SUPPRESPACE retire les espaces du début, de la fin et doublés
+      - Supprimer les doublons, puis recompter les lignes
+      - 'NB plus petit que le nombre de lignes : un nombre est du texte'
+      erreurs:
+      - 'Le nombre stocké en texte : '
+  exemples_guides:
+    exemples:
+    - titre: Exemple 1 · Retirer les espaces invisibles
+      enonce: 'Cellules (colonnes A à B), ligne par ligne — 1 : Saisi · Nettoyé / 2 : ··Awa / 3 : Bruno··· / 4 : Chloé·Martin···.'
+      raisonnement:
+      - On écrit =SUPPRESPACE(A2).
+      - '« ··Awa » : 5 caractères  →  « Awa » : 3.'
+      - L'espace entre deux mots est gardé.
+      resultat: « Awa » et « ··Awa » sont deux textes différents
+      interpretation: Les espaces de la fin disparaissent aussi, mais l'espace entre deux mots est gardé.
+      controles:
+      - Les espaces de la fin disparaissent aussi, mais l'espace entre deux mots est gardé.
+    - titre: Exemple 2 · Supprimer une vente en double
+      enonce: 'La vente de Bruno a été saisie deux fois. Cellules (colonnes A à C), ligne par ligne — 1 : Conseiller · Produit · Primes / 2 : Awa · Auto · 3 600 € / 3 : Bruno · Habitation · 2 400 € / 4 : Bruno · Habitation · 2 400 € / 5 : Chloé · Santé · 4 500 € / 6 : Daniel · Auto · 1 800 € / 7 : Emma · Auto · 2 700 € / 8 : Farid · Santé · 3 000 €.'
+      raisonnement:
+      - La ligne 4 répète exactement la ligne 3.
+      - Données · Supprimer les doublons · toutes les colonnes cochées.
+      - 1 valeur en double supprimée, 6 valeurs uniques conservées.
+      - 20 400 − 18 000 = 2 400 €, la vente de Bruno comptée deux fois.
+      - 'Après : 6 lignes, 18 000 €.'
+      resultat: Le total est enfin juste
+      interpretation: Faisons maintenant le contrôle.
+      controles:
+      - La ligne 4 répète exactement la ligne 3
+      - Données · Supprimer les doublons · toutes les colonnes cochées
+      - 1 valeur en double supprimée, 6 valeurs uniques conservées
+      - 'Après : 6 lignes, 18 000 €'
+  exercices_corriges:
+    exercices:
+    - titre: Exercice 6 · type examen · Compter avant et après le nettoyage
+      niveau: avance
+      enonce: 'Dans ce fichier reçu, la prime de Hana est stockée comme du texte, son nom porte des espaces, et la ligne cinq répète la ligne deux. Que renvoient NB et SOMME sur B2:B6 avant le nettoyage, puis après ? Cellules (colonnes A à E), ligne par ligne — 1 : Conseiller · Primes · Formule · Avant · Après / 2 : Gaël · 3300 · =NB(B2:B6) / 3 : ·Hana· · ''2100 · =SOMME(B2:B6) / 4 : Ibrahim · 4200 / 5 : Gaël · 3300 / 6 : Jade · 3000.'
+      corrige:
+      - 'Avant : 3 300 + 4 200 + 3 300 + 3 000 = 13 800.'
+      - SUPPRESPACE, conversion en nombre, puis suppression du doublon.
+      - 'Après : 3 300 + 2 100 + 4 200 + 3 000 = 12 600.'
+      - 'Résultat : NB = 4 avant et après, pour deux raisons différentes.'
+      feedback: On nettoie ensuite, avec SUPPRESPACE, la conversion en nombre, puis la suppression du doublon.
+    - titre: Trouve l'erreur · Le nombre stocké en texte
+      niveau: intermediaire
+      enonce: 'Cellules (colonnes A à C), ligne par ligne — 1 : Conseiller · Produit · Primes / 2 : Awa · Auto · 3600 / 3 : Bruno · Habitation · 2400 / 4 : Chloé · Santé · 4500 / 5 : Daniel · Auto · 1800 / 6 : Emma · Auto · ''2700 / 7 : Farid · Santé · 3000 / 8 : Total · (vide) · 15300. Que renvoie =SOMME(C2:C7), et pourquoi est-ce faux ? Donne la formule juste.'
+      corrige:
+      - En C8, on écrit =SOMME(C2:C7).
+      - 18 000 − 15 300 = 2 700, la prime d'Emma.
+      - On écrit =NB(C2:C7).
+      - '5 nombres sur 6 lignes : un nombre est du texte.'
+      - C6 est aligné à gauche, comme un texte.
+      - 3 600 + 2 400 + 4 500 + 1 800 + 2 700 + 3 000 = 18 000.
+      - Convertir en nombre.
+      - 'Résultat : NB = 6 lignes, le contrôle est bon.'
+      feedback: Avec le bouton d'alerte, on choisit Convertir en nombre.
+  applications_labs:
+    applications:
+    - titre: Projet du Niveau 3 · Du tableau brut au graphique
+      contexte: À partir de ce tableau brut, il y a quatre étapes. Un, transformer la plage en tableau nommé Ventes. Deux, trier selon les primes, de la plus forte à la plus faible. Trois, colorer en vert les primes supérieures ou égales à trois mille. Quatre, calculer le total de chaque région, et choisir le graphique qui les compare.
+      objectif: Réunir toutes les leçons du Niveau 3 dans un seul tableau, avec des formules que l'on peut recopier.
+      outils:
+      - excel
+      entrees:
+      - 'Cellules (colonnes A à D), ligne par ligne — 1 : Conseiller · Région · Produit · Primes / 2 : Gaël · Nord · Auto · 3 300 € / 3 : Hana · Sud · Santé · 2 100 € / 4 : Ibrahim · Nord · Santé · 4 200 € / 5 : Jade · Est · Auto · 3 000 € / 6 : Kofi · Sud · Habitation · 2 400 € / 7 : Lou · Est · Santé · 1 800 €.'
+      hypotheses:
+      - Données fictives d'Actu-Basics Assurance, une entreprise fictive.
+      procedure:
+      - L'Est fait quatre mille huit cents, et le Sud quatre mille cinq cents.
+      sorties:
+      - L'Est fait quatre mille huit cents, et le Sud quatre mille cinq cents.
+      validation:
+      - 4 200 > 3 300 > 3 000 > 2 400 > 2 100 > 1 800.
+      - Jade est incluse, car 3 000 ≥ 3 000.
+      - Nord 3 300 + 4 200 = 7 500 · Est 3 000 + 1 800 = 4 800 · Sud 2 100 + 2 400 = 4 500.
+      limites:
+      - Le projet suppose les leçons du Niveau 3 faites dans l'ordre.
+  synthese_references:
+    memo:
+    - On nettoie d'abord, puis on contrôle.
+    - SUPPRESPACE retire les espaces du début, de la fin, et ceux qui sont doublés.
+    - Après avoir supprimé les doublons, on recompte les lignes et on vérifie le total.
+    - Et si NB renvoie moins que le nombre de lignes, un nombre est stocké comme du texte.
+    glossaire:
+    - terme_fr: SUPPRESPACE
+      terme_en: TRIM
+      definition: Retire les espaces du début, de la fin, et ceux qui sont doublés.
+    - terme_fr: Doublon
+      terme_en: Duplicate
+      definition: Ligne répétée, retirée par Supprimer les doublons.
+    - terme_fr: Contrôle
+      terme_en: Check
+      definition: Compter et additionner avant et après le nettoyage.
+    maitrise:
+    - Je refais seul les exemples et l'exercice de la leçon « Nettoyer et contrôler les données », et j'explique son erreur fréquente.
+    references:
+    - titre: 'Parcours Excel, Niveau 3 (Analyse de données), leçon 6 : Nettoyer et contrôler les données'
+      detail: Vidéo du cours complet du Niveau 3, avec ses exercices corrigés et son projet
+    - titre: Microsoft, aide d'Excel
+      detail: Documentation officielle de Microsoft sur les fonctions et les commandes d'Excel
+      url: https://support.microsoft.com/excel
+etapes:
+- type: rappel
+  titre: Le rappel
+  minutes: 6
+  blocs:
+  - p: <b>Définition.</b> Des données propres ont une ligne par enregistrement, une seule information par colonne, et le même format dans toute la colonne. Trois outils les nettoient. La fonction SUPPRESPACE retire les espaces en trop. Le bouton Supprimer les doublons, dans l'onglet Données, efface les lignes répétées. Et un nombre stocké comme du texte doit être converti en nombre. Enfin, on fait toujours un contrôle, en comptant et en additionnant avant et après le nettoyage.
+  - p: En clair, on lave les légumes avant de cuisiner. Trier, filtrer ou tracer un graphique sur des données sales donne des résultats faux. Le nettoyage se fait donc d'abord, et il se vérifie toujours.
+  - note: <b>Erreur fréquente · Le nombre stocké en texte.</b> Pour comprendre, on contrôle avec <code>=NB(C2:C7)</code>, qui compte les nombres. La prime d'Emma est un nombre stocké comme du texte. On le repère aussi, car il est aligné à gauche. Avec le bouton d'alerte, on choisit Convertir en nombre.
+  - sources:
+    - titre: Fiche autonome de la leçon 6
+      detail: 'Bouton « Fiche » en haut de la séance : le cours complet, la méthode, les exemples guidés et les exercices corrigés'
+    - titre: Microsoft, aide d'Excel
+      detail: Documentation officielle des fonctions et des commandes
+      url: https://support.microsoft.com/excel
+- type: quiz
+  titre: Vérifie
+  minutes: 4
+  intro: Réponds sans relire le rappel. Chaque réponse est expliquée.
+  questions:
+  - q: Que renvoie <code>=NBCAR(SUPPRESPACE(A2))</code> si A2 contient « ··Awa » (deux espaces puis Awa) ?
+    options:
+    - '5'
+    - '3'
+    - '2'
+    reponse: 1
+    pourquoi:
+      rappel: SUPPRESPACE retire les espaces du début, de la fin, et ceux qui sont doublés.
+      formule: \text{NBCAR}(\text{Awa}) = 3
+      exemple: Avant nettoyage, NBCAR(A2) = 5.
+      piege: 5 compte encore les deux espaces invisibles.
+  - q: Après « Supprimer les doublons », que fais-tu toujours ?
+    options:
+    - Rien
+    - Recompter les lignes et vérifier le total
+    - Trier le tableau
+    reponse: 1
+    pourquoi:
+      rappel: On nettoie d'abord, puis on contrôle en comptant et en additionnant avant et après.
+      formule: \text{avant} - \text{après} = \text{doublons}
+      exemple: '20400 − 17800 = 2600 : la vente de Bruno comptée deux fois.'
+  - q: Sur 6 lignes de primes, <code>=NB(D2:D7)</code> renvoie 5. Que soupçonnes-tu ?
+    options:
+    - Un nombre stocké comme du texte
+    - Une ligne masquée
+    - 'Une erreur #REF!'
+    reponse: 0
+    pourquoi:
+      rappel: NB ne compte que les vrais nombres ; un nombre aligné à gauche est souvent du texte.
+      formule: 6 - 5 = 1
+      exemple: 'Une prime saisie ''1500 est un texte : SOMME l''ignore.'
+  - q: Quel ordre de travail est juste ?
+    options:
+    - Contrôler, puis nettoyer
+    - Nettoyer, puis contrôler
+    - Nettoyer seulement
+    reponse: 1
+    pourquoi:
+      rappel: On nettoie d'abord, puis on fait toujours un contrôle.
+      formule: \text{nettoyer} \to \text{contrôler}
+      exemple: Compter les lignes et additionner les primes avant et après.
+- type: calcul
+  titre: À la main
+  minutes: 4
+  intro: 'Actu-Basics Assurance, une entreprise fictive, importe six lignes de ventes. La ligne de Bruno est en double, et la prime de Daniel a été saisie comme du texte (''1500). Donne : (1) <code>=SOMME(C2:C7)</code> avant nettoyage ; (2) <code>=NB(C2:C7)</code> avant nettoyage ; (3) le nombre de lignes après suppression du doublon ; (4) le total après suppression du doublon et conversion du texte en nombre.'
+  donnees:
+    entetes:
+    - Conseiller (A)
+    - Produit (B)
+    - Primes (C)
+    lignes:
+    - - Awa
+      - Auto
+      - '3200'
+    - - Bruno
+      - Habitation
+      - '2600'
+    - - Bruno
+      - Habitation
+      - '2600'
+    - - Chloé
+      - Santé
+      - '4100'
+    - - Daniel
+      - Auto
+      - '''1500'
+    - - Emma
+      - Auto
+      - '2900'
+  champs:
+  - cle: somme_avant
+    libelle: (1) SOMME avant
+    valeur: 15400.0
+    tolerance: 0.005
+  - cle: nb_avant
+    libelle: (2) NB avant
+    valeur: 5.0
+    tolerance: 0.005
+  - cle: lignes_apres
+    libelle: (3) Lignes après
+    valeur: 5.0
+    tolerance: 0.005
+  - cle: total_apres
+    libelle: (4) Total après
+    valeur: 14300.0
+    tolerance: 0.005
+  solution: '(1) SOMME ignore le texte ''1500 : $3200 + 2600 + 2600 + 4100 + 2900 = 15400$. $\quad$ (2) 5 vrais nombres sur 6 lignes. $\quad$ (3) $6 - 1 = 5$ lignes. $\quad$ (4) $3200 + 2600 + 4100 + 1500 + 2900 = 14300$. Contrôle : $15400 - 2600 + 1500 = 14300$.'
+- type: vocabulaire
+  titre: Vocabulaire anglais
+  minutes: 1
+  intro: 'Clique sur une carte : le terme anglais et une phrase d''entretien d''embauche.'
+  cartes:
+  - - Supprimer les espaces
+    - trim spaces
+    - TRIM removes the invisible spaces before a lookup.
+  - - Doublon
+    - duplicate
+    - I removed one duplicate row and checked the total.
+  - - Nombre stocké comme texte
+    - number stored as text
+    - COUNT returned 5, so one number was stored as text.
+  - - Contrôle
+    - reconciliation check
+    - Every cleaning step ends with a reconciliation check.

@@ -1,0 +1,230 @@
+# English texts for session xl-3-02/s01. Numbers, answers and tests live in contenus/excel/xl-3-02/s01.yaml.
+titre: Structured tables
+fiche:
+  vue_ensemble:
+    question: How do you turn a range into a table that grows by itself, with readable formulas?
+    pourquoi: In plain words, an ordinary range is a pile of loose sheets. A structured table is a ring binder. When you add a page, it files itself in the right place. And each divider has a name, such as Premiums or Region.
+    objectifs:
+    - 'Define: A structured table is a named range that Excel manages as a whole.'
+    - Redo example 1 · Creating the Sales table on your own.
+    - Redo example 2 · A column that calculates itself on your own.
+    - Redo example 3 · A formula that follows the table on your own.
+    - 'Avoid the common mistake: The empty row that cuts the range.'
+    prerequis:
+    - 'Level 2: the SUM, COUNT and IF functions and absolute references.'
+    - 'Level 3, lesson 1: Sorting and filtering.'
+    carte:
+    - Ctrl+T turns a range into a table that manages itself
+    - Give it a name that says what it contains
+    - A formula typed once fills the whole column
+    - Sales[Premiums] follows the table as it grows
+  cours_complet:
+    sections:
+    - titre: Definition · A structured table is a named range that Excel manages as a whole
+      contenu: 'A structured table is a named range of data that Excel manages as a whole. You create it with Ctrl+T, or with the Table button on the Insert tab. It gets headings with filters, banded rows and a name. It grows on its own as soon as you add a row just below it. And its formulas use structured references, which name a column instead of listing its cells. On screen: Ctrl+T, or Insert · Table ; Headers with filters, banded rows, a name ; It grows as soon as you add a row just below ; Structured references: Sales[Premiums], [@Premiums].'
+    - titre: In plain words · A range is a pile of sheets, a table is a ring binder
+      contenu: 'In plain words, an ordinary range is a pile of loose sheets. A structured table is a ring binder. When you add a page, it files itself in the right place. And each divider has a name, such as Premiums or Region. On screen: Add a page, and it files itself ; Each divider has a name: Premiums, Region….'
+    - titre: Common mistake · The empty row that cuts the range
+      contenu: 'Now here is the common mistake. In this range, row four was left empty. Cells (columns A to D), row by row — 1: Advisor · Region · Product · Premiums / 2: Awa · North · Car · €3,600 / 3: Bruno · South · Home · €2,400 / 5: Chloé · North · Health · €4,500 / 6: Daniel · East · Car · €1,800 / 7: Emma · South · Car · €2,700 / 8: Farid · East · Health · €3,000. Four sales are left out. Excel stops at the empty row. Empty row deleted, all six sales are in the table. Result: No empty rows in your data. All six sales are then inside.'
+    - titre: Key points · Ctrl+T turns a range into a table that manages itself
+      contenu: 'Ctrl+T turns a range with no empty rows into a structured table. Give it a name that says what it contains. A formula typed in a column fills the whole column. And a structured reference, such as Sales Premiums, follows the table as it grows. On screen: Give it a name that says what it contains ; A formula typed once fills the whole column ; Sales[Premiums] follows the table as it grows.'
+  methodes:
+    methodes:
+    - titre: Method · Structured tables
+      quand_utiliser: A structured table is a named range that Excel manages as a whole.
+      etapes:
+      - Ctrl+T, or Insert · Table
+      - Headers with filters, banded rows, a name
+      - It grows as soon as you add a row just below
+      - 'Structured references: Sales[Premiums], [@Premiums]'
+      controles:
+      - Give it a name that says what it contains
+      - A formula typed once fills the whole column
+      - Sales[Premiums] follows the table as it grows
+      erreurs:
+      - 'The empty row that cuts the range: Now here is the common mistake. In this range, row four was left empty.'
+  exemples_guides:
+    exemples:
+    - titre: Example 1 · Creating the Sales table
+      enonce: 'We click in the sales range, then press Ctrl+T. Excel suggests the range A1:D7, and we keep the box that says the table has headers. Excel turns the range into a table. Cells (columns A to D), row by row — 1: Advisor · Region · Product · Premiums / 2: Awa · North · Car · €3,600 / 3: Bruno · South · Home · €2,400 / 4: Chloé · North · Health · €4,500 / 5: Daniel · East · Car · €1,800 / 6: Emma · South · Car · €2,700 / 7: Farid · East · Health · €3,000.'
+      raisonnement:
+      - Ctrl+T · My table has headers.
+      - Table Design · Table Name · Sales.
+      resultat: The table is called Sales
+      interpretation: Finally, on the Table Design tab, we replace the name Table1 with Sales, a name that says what the table contains.
+      controles:
+      - Ctrl+T · My table has headers
+      - Table Design · Table Name · Sales
+    - titre: Example 2 · A column that calculates itself
+      enonce: 'We add a Commission heading to the right of the table, which grows at once. In E2, we type =[@Premiums]*5%. Cells (columns A to E), row by row — 1: Advisor · Region · Product · Premiums · Commission / 2: Awa · North · Car · €3,600 / 3: Bruno · South · Home · €2,400 / 4: Chloé · North · Health · €4,500 / 5: Daniel · East · Car · €1,800 / 6: Emma · South · Car · €2,700 / 7: Farid · East · Health · €3,000.'
+      raisonnement:
+      - Enter =[@Premiums]*5%.
+      - 'Awa: 3,600 × 5% = €180.'
+      - 'Chloé: 4,500 × 5% = €225.'
+      - One entry fills the whole column.
+      resultat: Commissions = 180 + 120 + 225 + 90 + 135 + 150 = €900
+      interpretation: As soon as we confirm, Excel fills the whole column, with no copying.
+      controles:
+      - One entry fills the whole column
+    - titre: Example 3 · A formula that follows the table
+      enonce: 'Next to the table, in E2, we type =SUM(Sales[Premiums]). Cells (columns A to E), row by row — 1: Advisor · Region · Product · Premiums · Total / 2: Awa · North · Car · €3,600 / 3: Bruno · South · Home · €2,400 / 4: Chloé · North · Health · €4,500 / 5: Daniel · East · Car · €1,800 / 6: Emma · South · Car · €2,700 / 7: Farid · East · Health · €3,000.'
+      raisonnement:
+      - Enter =SUM(Sales[Premiums]).
+      - 3,600 + 2,400 + 4,500 + 1,800 + 2,700 + 3,000 = €18,000.
+      - The table grows down to row 8.
+      - 18,000 + 2,000 = €20,000.
+      resultat: The formula did not change, the total did
+      interpretation: The table grows on its own down to row eight.
+      controles:
+      - The table grows down to row 8
+  exercices_corriges:
+    exercices:
+    - titre: Exercise 2 · A total under a filter
+      enonce: 'This table of six sales is filtered on the Health product. The three hidden sales are shown below the table. What do =SUM(C2:C7) and then =SUBTOTAL(109,C2:C7) return? Cells (columns A to C), row by row — 1: Advisor · Product · Premiums / 3: Hana · Health · €2,100 / 4: Ibrahim · Health · €4,200 / 7: Lou · Health · €1,800 / 8: =SUM(C2:C7) / 9: =SUBTOTAL(109,C2:C7).'
+      corrige:
+      - 3,300 + 2,100 + 4,200 + 3,000 + 2,400 + 1,800 = €16,800.
+      - 2,100 + 4,200 + 1,800 = €8,100.
+      - 'Result: SUM = €16,800  ·  SUBTOTAL = €8,100.'
+      feedback: That is the true total for health.
+    - titre: Spot the mistake · The empty row that cuts the range
+      enonce: 'Cells (columns A to D), row by row — 1: Advisor · Region · Product · Premiums / 2: Awa · North · Car · €3,600 / 3: Bruno · South · Home · €2,400 / 5: Chloé · North · Health · €4,500 / 6: Daniel · East · Car · €1,800 / 7: Emma · South · Car · €2,700 / 8: Farid · East · Health · €3,000. What does  return, and why is it wrong? Give the right formula.'
+      corrige:
+      - Four sales are left out.
+      - Excel stops at the empty row.
+      - Empty row deleted, all six sales are in the table.
+      - 'Result: No empty rows in your data.'
+      feedback: All six sales are then inside.
+  applications_labs:
+    applications:
+    - titre: Level 3 project · From a raw table to a chart
+      contexte: Starting from this raw table, there are four steps. One, turn the range into a table named Sales. Two, sort by premiums, from highest to lowest. Three, colour in green the premiums greater than or equal to three thousand. Four, work out the total of each region, and choose the chart that compares them.
+      objectif: Bring every lesson of Level 3 together in one table, with formulas that can be copied.
+      entrees:
+      - 'Cells (columns A to D), row by row — 1: Advisor · Region · Product · Premiums / 2: Gaël · North · Car · €3,300 / 3: Hana · South · Health · €2,100 / 4: Ibrahim · North · Health · €4,200 / 5: Jade · East · Car · €3,000 / 6: Kofi · South · Home · €2,400 / 7: Lou · East · Health · €1,800.'
+      hypotheses:
+      - Fictitious data from Actu-Basics Insurance, a fictitious company.
+      procedure:
+      - The East makes four thousand eight hundred, and the South four thousand five hundred.
+      sorties:
+      - The East makes four thousand eight hundred, and the South four thousand five hundred.
+      validation:
+      - 4,200 > 3,300 > 3,000 > 2,400 > 2,100 > 1,800.
+      - Jade is included, because 3,000 ≥ 3,000.
+      - North 3,300 + 4,200 = 7,500 · East 3,000 + 1,800 = 4,800 · South 2,100 + 2,400 = 4,500.
+      limites:
+      - The project assumes the Level 3 lessons were done in order.
+  synthese_references:
+    memo:
+    - Ctrl+T turns a range with no empty rows into a structured table.
+    - Give it a name that says what it contains.
+    - A formula typed in a column fills the whole column.
+    - And a structured reference, such as Sales Premiums, follows the table as it grows.
+    glossaire:
+    - definition: Named range that Excel handles as a whole, created with Ctrl+T.
+    - definition: Refers to a column by its name, such as Sales[Premiums].
+    - definition: Row added under the table, which calculates on its own rows only.
+    maitrise:
+    - I redo the examples and the exercise of the lesson “Structured tables” on my own, and explain its common mistake.
+    references:
+    - titre: 'Excel path, Level 3 (Data analysis), lesson 2: Structured tables'
+      detail: Level 3 full-course video, with its worked exercises and project
+    - titre: Microsoft, Excel help
+      detail: Microsoft's official documentation on Excel functions and commands
+etapes:
+- titre: The recap
+  blocs:
+  - p: <b>Definition.</b> A structured table is a named range of data that Excel manages as a whole. You create it with Ctrl+T, or with the Table button on the Insert tab. It gets headings with filters, banded rows and a name. It grows on its own as soon as you add a row just below it. And its formulas use structured references, which name a column instead of listing its cells.
+  - p: In plain words, an ordinary range is a pile of loose sheets. A structured table is a ring binder. When you add a page, it files itself in the right place. And each divider has a name, such as Premiums or Region.
+  - note: <b>Common mistake · The empty row that cuts the range.</b> Now here is the common mistake. In this range, row four was left empty. We click in <code>A1</code> and press Ctrl+T. Excel only suggests the range <code>A1:D3</code>, because it assumes the data ends at the first empty row. The four sales below are left out, and every total will be wrong. The fix is simple. We first delete the empty row, then create the table. All six sales are then inside.
+  - sources:
+    - titre: Stand-alone sheet of lesson 2
+      detail: '“Sheet” button at the top of the session: the full lesson, the method, guided examples and worked exercises'
+    - titre: Microsoft, Excel help
+      detail: Official documentation of functions and commands
+- titre: Check
+  intro: Answer without rereading the recap. Every answer is explained.
+  questions:
+  - q: Which shortcut turns a range into a structured table?
+    options:
+    - Ctrl+T
+    - Ctrl+Z
+    - Ctrl+S
+    pourquoi:
+      rappel: Ctrl+T, or Insert · Table; tick “My table has headers”.
+      exemple: The range gets filters, banded rows and a name.
+      piege: Ctrl+Z undoes, Ctrl+S saves.
+  - q: In the Sales table, what does <code>Sales[Premiums]</code> refer to?
+    options:
+    - Cell D1
+    - The whole Premiums column of the table, even as it grows
+    - The last premium entered
+    pourquoi:
+      rappel: A structured reference names a column and follows the table as it grows.
+      formule: \text{Table}[\text{Column}]
+      exemple: =SUM(Sales[Premiums]) goes from 17800 to 20000 when a 2200 sale is added.
+  - q: You enter <code>=[@Premiums]*5%</code> in the first row of a new column. What happens?
+    options:
+    - Only the first row is calculated
+    - The whole column fills with the same formula
+    - 'Excel shows #NAME?'
+    pourquoi:
+      rappel: In a structured table, a formula entered in a column fills it entirely; [@Premiums] means the premium on the same row.
+      formule: '[@\text{Premiums}] \times 5\%'
+      exemple: 'Awa: 3200 × 5% = 160.'
+  - q: Your range has a blank row in the middle. What does Ctrl+T do?
+    options:
+    - It takes every row
+    - It stops at the blank row and leaves out the rest
+    - It deletes the blank row
+    pourquoi:
+      rappel: 'Excel detects the range up to the first blank row: delete blank rows first.'
+      formule: \text{blank row} \to \text{range cut}
+      exemple: A blank row after row 3 leaves 4 sales outside the table.
+- titre: By hand
+  intro: 'Actu-Basics Insurance, a fictitious company, tracks the premiums of six advisers (rows 2 to 7). The range becomes the Sales table, with a Commission column <code>=[@Premiums]*5%</code>. Give: (1) Awa''s commission; (2) the total of the commissions; (3) <code>=SUM(Sales[Premiums])</code> after adding row 8 with a 2200 premium; (4) the number of data rows of the table after that addition.'
+  donnees:
+    entetes:
+    - Row
+    - Adviser (A)
+    - Region (B)
+    - Product (C)
+    - Premiums (D)
+    lignes:
+    - - '2'
+      - Awa
+      - North
+      - Auto
+      - '3200'
+    - - '3'
+      - Bruno
+      - South
+      - Home
+      - '2600'
+    - - '4'
+      - Chloé
+      - North
+      - Health
+      - '4100'
+    - - '5'
+      - Daniel
+      - East
+      - Auto
+      - '1500'
+    - - '6'
+      - Emma
+      - South
+      - Auto
+      - '2900'
+    - - '7'
+      - Farid
+      - East
+      - Health
+      - '3500'
+  champs:
+  - libelle: (1) Awa's commission
+  - libelle: (2) Total commissions
+  - libelle: (3) Total after the addition
+  - libelle: (4) Data rows
+  solution: '(1) $3200 \times 0.05 = 160$. $\quad$ (2) $17800 \times 0.05 = 890$ (the commissions add up to 5% of the total). $\quad$ (3) The table grows by itself: $17800 + 2200 = 20000$. $\quad$ (4) $6 + 1 = 7$ rows.'
+- titre: Vocabulary
+  intro: 'Tap a card: the French term and a job-interview sentence.'

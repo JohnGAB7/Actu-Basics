@@ -1,0 +1,247 @@
+# Séance 1 du module E3.04 (La validation des données), Parcours Excel (JG, 25/12/2026 : le site Excel migré dans Actu-Basics).
+# Reprend la leçon 4 du Niveau 3 du dépôt Actu-Basics-Excel (level-3/N3-analyse-donnees) : rappel et fiche autonome tirés de la leçon vidéo.
+# Exemple fictif : Actu-Basics Assurance, une entreprise fictive. Les chiffres sont recalculés par tests/test_parcours_seances.py.
+id: xl-3-04/s01
+module: xl-3-04
+titre: La validation des données
+en: Data validation
+duree: 15
+fiche:
+  statut: prete
+  vue_ensemble:
+    question: Comment empêcher une saisie fausse avant qu'elle n'entre dans le tableau ?
+    pourquoi: En clair, c'est un portier à l'entrée de la cellule. Il vérifie chaque saisie avant de la laisser entrer. Il vaut toujours mieux bloquer une erreur à la saisie que la chercher plus tard dans mille lignes.
+    objectifs:
+    - 'Définir : La validation des données limite ce qu''on peut saisir dans une cellule.'
+    - Refaire seul l'exemple 1 · Une liste déroulante pour le produit.
+    - Refaire seul l'exemple 2 · Un nombre entre 0 et 50.
+    - 'Éviter l''erreur fréquente : Les valeurs déjà présentes.'
+    prerequis:
+    - 'Niveau 2 : les fonctions SOMME, NB, SI et les références absolues.'
+    - 'Leçon 3 du Niveau 3 : La mise en forme conditionnelle.'
+    carte:
+    - La validation bloque les erreurs à la saisie
+    - Une liste impose l'orthographe des catégories
+    - 'Nombre entier, décimal ou date : fixe les bornes'
+    - Les valeurs déjà présentes ne sont pas vérifiées
+    duree_minutes: 25
+  cours_complet:
+    sections:
+    - titre: Définition · La validation des données limite ce qu'on peut saisir dans une cellule
+      contenu: 'La validation des données limite ce qu''on peut saisir dans une cellule. On l''ouvre avec le bouton Validation des données, dans l''onglet Données. Dans la case Autoriser, on choisit le type permis, un nombre entier, un nombre décimal, une liste ou une date. Une saisie qui ne respecte pas la règle est refusée par un message d''erreur. Et une liste se transforme en menu déroulant. À l''écran : Données · Validation des données ; Autoriser : nombre entier, décimal, liste, date… ; Une saisie hors règle est refusée par un message d''erreur ; Une liste devient un menu déroulant.'
+    - titre: En clair · Un portier à l'entrée de la cellule
+      contenu: 'En clair, c''est un portier à l''entrée de la cellule. Il vérifie chaque saisie avant de la laisser entrer. Il vaut toujours mieux bloquer une erreur à la saisie que la chercher plus tard dans mille lignes. À l''écran : Il vérifie chaque saisie avant de la laisser entrer ; Mieux vaut bloquer une erreur que la chercher ensuite.'
+    - titre: Erreur fréquente · Les valeurs déjà présentes
+      contenu: 'Cellules (colonnes A à B), ligne par ligne — 1 : Conseiller · Contrats / 2 : Awa · 12 / 3 : Bruno · 80 / 4 : Chloé · 15 / 5 : Daniel · 6. La règle ne vérifie que les nouvelles saisies. Données · Validation · Entourer les données non valides. Résultat : Toujours contrôler les données déjà présentes.'
+    - titre: À retenir · La validation bloque les erreurs à la saisie
+      contenu: 'La validation des données bloque les erreurs au moment de la saisie. Une liste impose l''orthographe des catégories. Pour un nombre ou une date, fixe les bornes permises. Mais les valeurs déjà présentes ne sont pas vérifiées, alors entoure les données non valides. À l''écran : Une liste impose l''orthographe des catégories ; Nombre entier, décimal ou date : fixe les bornes ; Les valeurs déjà présentes ne sont pas vérifiées.'
+  methodes:
+    methodes:
+    - titre: Méthode · La validation des données
+      quand_utiliser: La validation des données limite ce qu'on peut saisir dans une cellule.
+      etapes:
+      - Données · Validation des données
+      - 'Autoriser : nombre entier, décimal, liste, date…'
+      - Une saisie hors règle est refusée par un message d'erreur
+      - Une liste devient un menu déroulant
+      controles:
+      - Une liste impose l'orthographe des catégories
+      - 'Nombre entier, décimal ou date : fixe les bornes'
+      - Les valeurs déjà présentes ne sont pas vérifiées
+      erreurs:
+      - 'Les valeurs déjà présentes :'
+  exemples_guides:
+    exemples:
+    - titre: Exemple 1 · Une liste déroulante pour le produit
+      enonce: 'Cellules (colonnes A à D), ligne par ligne — 1 : Conseiller · Région · Produit · Primes / 2 : Awa · Nord · Auto · 3 600 € / 3 : Bruno · Sud · Habitation · 2 400 € / 4 : Chloé · Nord · Santé · 4 500 € / 5 : Daniel · Est · Auto · 1 800 € / 6 : Emma · Sud · Auto · 2 700 € / 7 : Farid · Est · Santé · 3 000 € / 8 : Gaël · Nord.'
+      raisonnement:
+      - Autoriser · Liste · Source · Auto;Habitation;Santé.
+      resultat: Trois produits possibles, jamais une faute de frappe
+      interpretation: Personne ne peut plus écrire Habitations ou Santée, car l'orthographe est imposée par la liste.
+      controles:
+      - Autoriser · Liste · Source · Auto;Habitation;Santé
+    - titre: Exemple 2 · Un nombre entre 0 et 50
+      enonce: 'Cellules (colonnes A à B), ligne par ligne — 1 : Conseiller · Contrats / 2 : Awa · 12 / 3 : Bruno · 8 / 4 : Chloé · 15 / 5 : Daniel.'
+      raisonnement:
+      - '0 ≤ 6 ≤ 50 : saisie acceptée.'
+      resultat: La faute de frappe n'est jamais entrée
+      interpretation: On recommence et on tape six.
+      controles:
+      - On recommence et on tape six.
+  exercices_corriges:
+    exercices:
+    - titre: Exercice 4 · le bon graphique
+      niveau: fondamental
+      enonce: Pour chacune des quatre questions à l'écran, quel type de graphique choisis-tu, et pourquoi ? 1.  Les primes des quatre régions ; 2.  Le nombre de contrats sur les douze mois ; 3.  La part de chaque produit dans le total ; 4.  Le chiffre d'affaires de quinze produits.
+      corrige:
+      - 1.  Colonnes · on compare quatre catégories
+      - 2.  Courbe · une évolution dans le temps
+      - 3.  Secteurs · des parts qui font 100 %
+      - 4.  Barres, pas secteurs · quinze parts sont illisibles
+      - Quinze parts rendraient des secteurs illisibles, alors on choisit des barres, rangées de la plus grande à la plus petite.
+      feedback: Quinze parts rendraient des secteurs illisibles, alors on choisit des barres, rangées de la plus grande à la plus petite.
+    - titre: Trouve l'erreur · Les valeurs déjà présentes
+      niveau: intermediaire
+      enonce: 'Cellules (colonnes A à B), ligne par ligne — 1 : Conseiller · Contrats / 2 : Awa · 12 / 3 : Bruno · 80 / 4 : Chloé · 15 / 5 : Daniel · 6. Que renvoie , et pourquoi est-ce faux ? Donne la formule juste.'
+      corrige:
+      - La règle ne vérifie que les nouvelles saisies.
+      - Données · Validation · Entourer les données non valides.
+      - 'Résultat : Toujours contrôler les données déjà présentes.'
+      feedback: Excel signale alors B3, et on corrige la valeur en huit.
+  applications_labs:
+    applications:
+    - titre: Projet du Niveau 3 · Du tableau brut au graphique
+      contexte: À partir de ce tableau brut, il y a quatre étapes. Un, transformer la plage en tableau nommé Ventes. Deux, trier selon les primes, de la plus forte à la plus faible. Trois, colorer en vert les primes supérieures ou égales à trois mille. Quatre, calculer le total de chaque région, et choisir le graphique qui les compare.
+      objectif: Réunir toutes les leçons du Niveau 3 dans un seul tableau, avec des formules que l'on peut recopier.
+      outils:
+      - excel
+      entrees:
+      - 'Cellules (colonnes A à D), ligne par ligne — 1 : Conseiller · Région · Produit · Primes / 2 : Gaël · Nord · Auto · 3 300 € / 3 : Hana · Sud · Santé · 2 100 € / 4 : Ibrahim · Nord · Santé · 4 200 € / 5 : Jade · Est · Auto · 3 000 € / 6 : Kofi · Sud · Habitation · 2 400 € / 7 : Lou · Est · Santé · 1 800 €.'
+      hypotheses:
+      - Données fictives d'Actu-Basics Assurance, une entreprise fictive.
+      procedure:
+      - L'Est fait quatre mille huit cents, et le Sud quatre mille cinq cents.
+      sorties:
+      - L'Est fait quatre mille huit cents, et le Sud quatre mille cinq cents.
+      validation:
+      - 4 200 > 3 300 > 3 000 > 2 400 > 2 100 > 1 800.
+      - Jade est incluse, car 3 000 ≥ 3 000.
+      - Nord 3 300 + 4 200 = 7 500 · Est 3 000 + 1 800 = 4 800 · Sud 2 100 + 2 400 = 4 500.
+      limites:
+      - Le projet suppose les leçons du Niveau 3 faites dans l'ordre.
+  synthese_references:
+    memo:
+    - La validation des données bloque les erreurs au moment de la saisie.
+    - Une liste impose l'orthographe des catégories.
+    - Pour un nombre ou une date, fixe les bornes permises.
+    - Mais les valeurs déjà présentes ne sont pas vérifiées, alors entoure les données non valides.
+    glossaire:
+    - terme_fr: Validation des données
+      terme_en: Data validation
+      definition: Règle qui limite ce qu'on peut saisir dans une cellule.
+    - terme_fr: Liste déroulante
+      terme_en: Drop-down list
+      definition: Validation de type liste, qui impose l'orthographe des catégories.
+    - terme_fr: Entourer les données non valides
+      terme_en: Circle invalid data
+      definition: Repère les valeurs déjà présentes qui violent la règle.
+    maitrise:
+    - Je refais seul les exemples et l'exercice de la leçon « La validation des données », et j'explique son erreur fréquente.
+    references:
+    - titre: 'Parcours Excel, Niveau 3 (Analyse de données), leçon 4 : La validation des données'
+      detail: Vidéo du cours complet du Niveau 3, avec ses exercices corrigés et son projet
+    - titre: Microsoft, aide d'Excel
+      detail: Documentation officielle de Microsoft sur les fonctions et les commandes d'Excel
+      url: https://support.microsoft.com/excel
+etapes:
+- type: rappel
+  titre: Le rappel
+  minutes: 6
+  blocs:
+  - p: <b>Définition.</b> La validation des données limite ce qu'on peut saisir dans une cellule. On l'ouvre avec le bouton Validation des données, dans l'onglet Données. Dans la case Autoriser, on choisit le type permis, un nombre entier, un nombre décimal, une liste ou une date. Une saisie qui ne respecte pas la règle est refusée par un message d'erreur. Et une liste se transforme en menu déroulant.
+  - p: En clair, c'est un portier à l'entrée de la cellule. Il vérifie chaque saisie avant de la laisser entrer. Il vaut toujours mieux bloquer une erreur à la saisie que la chercher plus tard dans mille lignes.
+  - note: <b>Erreur fréquente · Les valeurs déjà présentes.</b> Excel n'affiche aucun message, car la validation ne vérifie que les nouvelles saisies. Pour les retrouver, on choisit Entourer les données non valides, dans le menu de la validation.
+  - sources:
+    - titre: Fiche autonome de la leçon 4
+      detail: 'Bouton « Fiche » en haut de la séance : le cours complet, la méthode, les exemples guidés et les exercices corrigés'
+    - titre: Microsoft, aide d'Excel
+      detail: Documentation officielle des fonctions et des commandes
+      url: https://support.microsoft.com/excel
+- type: quiz
+  titre: Vérifie
+  minutes: 4
+  intro: Réponds sans relire le rappel. Chaque réponse est expliquée.
+  questions:
+  - q: Où trouve-t-on la validation des données ?
+    options:
+    - Onglet Accueil · Mise en forme conditionnelle
+    - Onglet Données · Validation des données
+    - Onglet Insertion · Tableau
+    reponse: 1
+    pourquoi:
+      rappel: La validation se règle dans l'onglet Données ; la case Autoriser choisit le type permis.
+      formule: \text{Données} \to \text{Validation}
+      exemple: 'Autoriser : Liste, Nombre entier, Décimal ou Date.'
+  - q: Une validation « Liste » avec la source Auto;Habitation;Santé produit…
+    options:
+    - un menu déroulant à trois choix
+    - un filtre sur la colonne
+    - une couleur
+    reponse: 0
+    pourquoi:
+      rappel: Une liste se transforme en menu déroulant et impose l'orthographe des catégories.
+      formule: \text{Liste} \to \text{menu}
+      exemple: « auto » ou « Autos » sont refusés.
+  - q: La règle « nombre entier entre 0 et 50 » est posée après la saisie. B3 contient déjà 80. Que se passe-t-il ?
+    options:
+    - Excel corrige 80 en 50
+    - 'Rien : la règle ne vérifie que les nouvelles saisies'
+    - B3 est effacée
+    reponse: 1
+    pourquoi:
+      rappel: 'Les valeurs déjà présentes ne sont pas vérifiées : on utilise « Entourer les données non valides ».'
+      formule: 80 > 50
+      exemple: Données · Validation · Entourer les données non valides entoure B3.
+  - q: Avec la règle « nombre entier entre 0 et 50 », laquelle de ces saisies est acceptée ?
+    options:
+    - '50'
+    - −3
+    - 12,5
+    reponse: 0
+    pourquoi:
+      rappel: Entre 0 et 50 inclut les bornes ; un entier n'a pas de partie décimale.
+      formule: 0 \leq 50 \leq 50
+      exemple: −3 est sous la borne, 12,5 n'est pas entier.
+      piege: Croire que la borne 50 est exclue.
+- type: calcul
+  titre: À la main
+  minutes: 4
+  intro: 'Actu-Basics Assurance, une entreprise fictive, pose la règle « nombre entier entre 0 et 50 » sur la colonne Contrats, après la saisie. Donne : (1) le nombre de valeurs valides ; (2) le nombre de cercles tracés par « Entourer les données non valides » ; (3) la somme des valeurs valides.'
+  donnees:
+    entetes:
+    - Conseiller
+    - Contrats
+    lignes:
+    - - Awa
+      - '12'
+    - - Bruno
+      - '80'
+    - - Chloé
+      - '15'
+    - - Daniel
+      - −3
+    - - Emma
+      - '50'
+    - - Farid
+      - '6'
+  champs:
+  - cle: valides
+    libelle: (1) Valeurs valides
+    valeur: 4.0
+    tolerance: 0.005
+  - cle: cercles
+    libelle: (2) Cercles
+    valeur: 2.0
+    tolerance: 0.005
+  - cle: somme
+    libelle: (3) Somme des valides
+    valeur: 83.0
+    tolerance: 0.005
+  solution: '(1) 12, 15, 50 et 6 sont des entiers entre 0 et 50 (bornes comprises) : 4 valeurs. $\quad$ (2) 80 dépasse 50 et −3 est sous 0 : 2 cercles. $\quad$ (3) $12 + 15 + 50 + 6 = 83$.'
+- type: vocabulaire
+  titre: Vocabulaire anglais
+  minutes: 1
+  intro: 'Clique sur une carte : le terme anglais et une phrase d''entretien d''embauche.'
+  cartes:
+  - - Validation des données
+    - data validation
+    - Data validation stops typing errors at entry.
+  - - Liste déroulante
+    - drop-down list
+    - The product column uses a drop-down list.
+  - - Message d'erreur
+    - error alert
+    - An error alert rejects any value above 50.
+  - - Entourer les données non valides
+    - circle invalid data
+    - I circled the invalid data already in the sheet.
