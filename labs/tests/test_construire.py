@@ -203,3 +203,16 @@ def test_chaque_parcours_a_son_identite_visuelle():
     css = (builder.RACINE / "site" / "assets" / "style.css").read_text(encoding="utf-8")
     for nom in ("excel", "statistique", "probabilites", "mathematiques"):
         assert f':root[data-parcours="{nom}"]' in css
+
+
+def test_parcours_excel_sert_ses_fichiers_sans_renvoi_vers_l_ancien_site():
+    """JG, 25/12/2026 : le Niveau 1 vit dans le parcours (séances, fiches, classeurs), sans lien vers l'ancien site Excel."""
+    import subprocess, sys, yaml
+    subprocess.run([sys.executable, "tools/construire.py", "--lab", "excel"], check=True, cwd=builder.RACINE, capture_output=True)
+    page = (builder.RACINE / "_site" / "excel" / "xl-1-07" / "index.html").read_text(encoding="utf-8")
+    assert "<h1>Enregistrer, partager et imprimer</h1>" in page
+    assert 'href="../fichiers/Actu-Basics-Excel-Niveau1.xlsx" download' in page and 'href="../fichiers/ventes_fictives.csv" download' in page
+    assert (builder.RACINE / "_site" / "excel" / "fichiers" / "ventes_fictives.csv").is_file()
+    plan = yaml.safe_load((builder.RACINE / "contenus" / "excel" / "parcours.yaml").read_text(encoding="utf-8"))
+    niveau1 = plan["domaines"][0]["modules"]
+    assert all(m.get("seances") and not m.get("ressources") for m in niveau1)

@@ -1,90 +1,214 @@
 # English texts for session E2.03.01. Numbers, answers and tests live in contenus/excel/xl-2-03/s01.yaml.
-titre: "Counting cells: COUNT and COUNTA"
-
+titre: 'Counting cells: COUNT and COUNTA'
+fiche:
+  vue_ensemble:
+    question: How many cells hold a number, and how many are filled in?
+    pourquoi: In plain words, these two functions answer two different questions. COUNT answers the question, how many numbers? COUNTA answers the question, how many filled cells? And the number of empty cells is found by subtraction.
+    objectifs:
+    - 'Define: Counting cells, without adding anything.'
+    - Redo example 1 · COUNT and COUNTA on the same range on your own.
+    - Redo example 2 · An entry rate on your own.
+    - 'Avoid the common mistake: A number stored as text.'
+    prerequis:
+    - 'Level 1: enter numbers, write a formula that starts with = and copy it.'
+    - 'Level 2, lesson 2: SUM, AVERAGE, MIN and MAX.'
+    carte:
+    - COUNT counts numbers, COUNTA counts filled cells
+    - Dates count as numbers
+    - Empty cells = total − COUNTA
+    - A number aligned left may be text
+  cours_complet:
+    sections:
+    - titre: Definition · Counting cells, without adding anything
+      contenu: 'The COUNT function counts the cells of a range that contain a number. Dates count too, because Excel stores them as numbers. The COUNTA function counts the non-empty cells, whatever they contain. A number, a date or some text, COUNTA counts them all. On screen: =COUNT(range) counts the cells that contain a number ; =COUNTA(range) counts the non-empty cells ; Numbers, dates, text: COUNTA counts them all.'
+    - titre: In plain words · Two different questions
+      contenu: 'In plain words, these two functions answer two different questions. COUNT answers the question, how many numbers? COUNTA answers the question, how many filled cells? And the number of empty cells is found by subtraction. On screen: COUNT · how many numbers? ; COUNTA · how many filled cells? ; Empty cells = total cells − COUNTA.'
+    - titre: Common mistake · A number stored as text
+      contenu: 'Now here is the common mistake. Cells (columns A to D), row by row — 1: Advisor · Policies · Indicator · Result / 2: Awa · 12 · Numbers / 3: Bruno · 8 / 4: Chloé · 15 / 5: Daniel · ''6 / 6: Emma · 10 / 7: Farid · 9. In D2, enter =COUNT(B2:B7). ''6 is text, aligned to the left. Once converted to a number, it counts. Result: COUNT = 6. Then COUNT finds all six sales.'
+    - titre: Key points · COUNT counts numbers, COUNTA counts filled cells
+      contenu: 'COUNT counts the cells that contain a number, and dates are part of them. COUNTA counts every non-empty cell. The number of empty cells is found by subtraction. And a number aligned to the left may be text, which COUNT does not count. On screen: Dates count as numbers ; Empty cells = total − COUNTA ; A number aligned left may be text.'
+  methodes:
+    methodes:
+    - titre: Method · COUNT and COUNTA
+      quand_utiliser: Counting cells, without adding anything.
+      etapes:
+      - =COUNT(range) counts the cells that contain a number
+      - =COUNTA(range) counts the non-empty cells
+      - 'Numbers, dates, text: COUNTA counts them all'
+      controles:
+      - Dates count as numbers
+      - Empty cells = total − COUNTA
+      - A number aligned left may be text
+      erreurs:
+      - 'A number stored as text: Now here is the common mistake.'
+  exemples_guides:
+    exemples:
+    - titre: Example 1 · COUNT and COUNTA on the same range
+      enonce: 'The range B2:B7 holds the policies of six advisors. In D2, we type =COUNT(B2:B7). Cells (columns A to D), row by row — 1: Advisor · Policies · Indicator · Result / 2: Awa · 12 · Numbers / 3: Bruno · 8 · Non-empty / 4: Chloé · on leave · Empty / 5: Daniel · 6 / 6: Emma / 7: Farid · 9.'
+      raisonnement:
+      - Enter =COUNT(B2:B7).
+      - 'Numbers: 12, 8, 6 and 9, so 4.'
+      - In D3, enter =COUNTA(B2:B7).
+      - 'Non-empty: 4 numbers + 1 text = 5.'
+      - In D4, enter =6-D3.
+      - 'Empty: 6 − 5 = 1 (Emma).'
+      resultat: COUNT = 4 · COUNTA = 5 · 1 empty
+      interpretation: This time, the text counts too, which makes five non-empty cells.
+      controles:
+      - This time, the text counts too, which makes five non-empty cells.
+    - titre: Example 2 · An entry rate
+      enonce: 'How many advisors are on the team? In D2, we type =COUNTA(A2:A7). Cells (columns A to D), row by row — 1: Advisor · Policies · Indicator · Result / 2: Awa · 12 · Advisors / 3: Bruno · 8 · Entered / 4: Chloé · on leave · Entry rate / 5: Daniel · 6 / 6: Emma / 7: Farid · 9.'
+      raisonnement:
+      - Enter =COUNTA(A2:A7).
+      - Six names in column A, so 6 advisors.
+      - In D3, enter =COUNT(B2:B7).
+      - In D4, enter =D3/D2.
+      - 4 ÷ 6 = 0.666… so 66.7%.
+      resultat: 4 entered out of 6 = 66.7%
+      interpretation: In percentage format, Excel displays 66.7 percent.
+      controles:
+      - In percentage format, Excel displays 66.7 percent.
+  exercices_corriges:
+    exercices:
+    - titre: Exercise 3 · COUNT and COUNTA
+      enonce: 'The range B2:B7 contains numbers, a text meaning not available, an empty cell and a twelve typed with an apostrophe. What do =COUNT(B2:B7) and =COUNTA(B2:B7) return? Cells (columns A to C), row by row — 1: Branch · Policies / 2: North · 25 · =COUNT(B2:B7) / 3: South · n/a / 4: East · 18 · =COUNTA(B2:B7) / 5: West / 6: Center · 30 / 7: Harbor · ''12.'
+      corrige:
+      - 'Numbers: 25, 18 and 30, so COUNT = 3.'
+      - '''12 is text, COUNT ignores it.'
+      - 'Filled: 6 − 1 empty = 5, so COUNTA = 5.'
+      - 'Result: COUNT = 3 · COUNTA = 5.'
+      feedback: COUNTA counts every filled cell.
+    - titre: Spot the mistake · A number stored as text
+      enonce: 'Cells (columns A to D), row by row — 1: Advisor · Policies · Indicator · Result / 2: Awa · 12 · Numbers / 3: Bruno · 8 / 4: Chloé · 15 / 5: Daniel · ''6 / 6: Emma · 10 / 7: Farid · 9. What does =COUNT(B2:B7) return, and why is it wrong? Give the right formula.'
+      corrige:
+      - In D2, enter =COUNT(B2:B7).
+      - '''6 is text, aligned to the left.'
+      - Once converted to a number, it counts.
+      - 'Result: COUNT = 6.'
+      feedback: Then COUNT finds all six sales.
+  applications_labs:
+    applications:
+    - titre: Level 2 project · The South team's tracking table
+      contexte: Now it's time for the Level 2 project, a fictional tracking table for the South team of Actu-Basics Insurance. The target, ten policies, is in B8. First, calculate the totals in row 7. Then, in column D, display 1 if the target is reached, and 0 otherwise. In column E, calculate each advisor's share of the total premiums. Finally, how many advisors reach the target? Write formulas that can be copied.
+      objectif: Bring every lesson of Level 2 together in one table, with formulas that can be copied.
+      entrees:
+      - 'Cells (columns A to E), row by row — 1: Advisor · Policies · Premiums · Reached · Share / 2: Gaël · 11 · €3,300 / 3: Hana · 7 · €2,100 / 4: Ilan · 14 · €4,200 / 5: Jade · 10 · €3,000 / 6: Kofi · 8 · €2,400 / 7: Total / 8: Target · 10.'
+      hypotheses:
+      - Fictitious data from Actu-Basics Insurance, a fictitious company.
+      procedure:
+      - Enter =SUM(B2:B6).
+      - In D2, enter =IF(B2>=$B$8,1,0), copied to D2:D6.
+      - In D5, enter =IF(B5>=$B$8,1,0).
+      - In E2, enter =C2/$C$7, copied to E2:E6.
+      - In D7, enter =SUM(D2:D6).
+      sorties:
+      - 50 policies · €15,000 · 3 targets reached
+      validation:
+      - 'Policies: 11 + 7 + 14 + 10 + 8 = 50  ·  premiums: €15,000.'
+      - 'Jade: 10 ≥ 10, so 1 (boundary included).'
+      - 'Gaël: 3,300 ÷ 15,000 = 22%.'
+      limites:
+      - The project assumes the Level 2 lessons were done in order.
+  synthese_references:
+    memo:
+    - COUNT counts the cells that contain a number, and dates are part of them.
+    - COUNTA counts every non-empty cell.
+    - The number of empty cells is found by subtraction.
+    - And a number aligned to the left may be text, which COUNT does not count.
+    glossaire:
+    - definition: Counts the cells that hold a number, dates included.
+    - definition: Counts non-empty cells, whatever they hold.
+    - definition: Value that looks like a number but that COUNT does not count.
+    maitrise:
+    - I redo the examples and the exercise of the lesson “COUNT and COUNTA” on my own, and explain its common mistake.
+    references:
+    - titre: 'Excel path, Level 2 (Essential formulas), lesson 3: COUNT and COUNTA'
+      detail: Level 2 full-course video, with its worked exercises and project
+    - titre: Microsoft, Excel help
+      detail: Microsoft's official documentation on Excel functions and commands
 etapes:
-  - titre: "The recap"
-    blocs:
-      - p: >-
-          <b>Definitions.</b> <code>=COUNT(range)</code> counts the cells of the range that hold a <b>number</b>; dates are
-          included, because Excel stores them as numbers. <code>=COUNTA(range)</code> counts the <b>non-empty</b> cells,
-          whatever they hold: number, date or text. Neither adds anything up.
-      - formule: |
-          \text{empty cells} = \text{number of cells in the range} - \text{COUNTA}
-      - p: >-
-          In plain words: COUNT answers "how many numbers?", COUNTA "how many filled cells?". The difference COUNTA − COUNT
-          gives the number of cells holding text. On B2:B7 (6 cells) with 12, 8, "on leave", an empty cell, 6 and 9:
-          <code>=COUNT(B2:B7)</code> returns 4, <code>=COUNTA(B2:B7)</code> returns 5, and $6 - 5 = 1$ cell is empty.
-      - p: >-
-          <b>A zero is a number.</b> A cell holding 0 is counted by both COUNT and COUNTA; an empty cell is counted by neither.
-      - note: >-
-          Common mistake: a number stored as text. Typed with an apostrophe (<code>'18</code>) or imported from another
-          program, it aligns left, and COUNT ignores it, as does SUM. When COUNT finds fewer values than expected, look for
-          numbers aligned to the left.
-      - sources:
-          - {titre: "Excel path, Level 2, lesson 3", detail: "COUNT, COUNTA and numbers stored as text"}
-          - {titre: "Microsoft, COUNTA function help", detail: "COUNTA counts the cells that are not empty"}
+- titre: The recap
+  blocs:
+  - p: '<b>Definitions.</b> <code>=COUNT(range)</code> counts the cells of the range that hold a <b>number</b>; dates are included, because Excel stores them as numbers. <code>=COUNTA(range)</code> counts the <b>non-empty</b> cells, whatever they hold: number, date or text. Neither adds anything up.'
+  - formule: '\text{empty cells} = \text{number of cells in the range} - \text{COUNTA}
 
-  - titre: "Check"
-    intro: "Four questions. Answer without rereading the recap."
-    questions:
-      - q: "B2:B6 holds 4, \"leave\", an empty cell, 7 and 3. What does <code>=COUNT(B2:B6)</code> return?"
-        pourquoi:
-          rappel: >-
-            COUNT only counts cells that hold a number.
-          formule: |-
-            \text{numbers:}\ 4,\ 7,\ 3
-          exemple: >-
-            Three numbers, so 3; the text and the empty cell do not count.
-          piege: >-
-            4 also counts the text: that is COUNTA.
-      - q: "Same range. What does <code>=COUNTA(B2:B6)</code> return?"
-        pourquoi:
-          rappel: >-
-            COUNTA counts every non-empty cell.
-          exemple: >-
-            5 cells, one of them empty: $5 - 1 = 4$.
-          piege: >-
-            5 counts the empty cell; 3 forgets the text.
-      - q: "A cell holds the date 12/15/2026. Does COUNT count it?"
-        options: ["No, it is text", "Yes, a date is a number for Excel", "Only if it is in bold"]
-        pourquoi:
-          rappel: >-
-            Excel stores a date as a number of days; only the format shows it as a date.
-          formule: |-
-            \text{date} = \text{number}
-          exemple: >-
-            Switch the cell to the General format: a large whole number appears.
-          piege: >-
-            A properly entered date aligns right, like a number; a "date" aligned left is text.
-      - q: "All 6 sales of the column are entered, but <code>=COUNT(C2:C7)</code> returns 5. Why?"
-        options: ["A cell is empty", "A number is stored as text", "COUNT ignores zeros"]
-        pourquoi:
-          rappel: >-
-            A number typed with an apostrophe or imported can be text: COUNT ignores it.
-          formule: |-
-            \text{COUNTA} - \text{COUNT} = 6 - 5 = 1
-          exemple: >-
-            <code>=COUNTA(C2:C7)</code> returns 6: one cell is filled with text. It is aligned left.
-          piege: >-
-            All 6 sales are entered, so no cell is empty; and COUNT does count zeros.
+      '
+  - p: 'In plain words: COUNT answers "how many numbers?", COUNTA "how many filled cells?". The difference COUNTA − COUNT gives the number of cells holding text. On B2:B7 (6 cells) with 12, 8, "on leave", an empty cell, 6 and 9: <code>=COUNT(B2:B7)</code> returns 4, <code>=COUNTA(B2:B7)</code> returns 5, and $6 - 5 = 1$ cell is empty.'
+  - p: <b>A zero is a number.</b> A cell holding 0 is counted by both COUNT and COUNTA; an empty cell is counted by neither.
+  - note: 'Common mistake: a number stored as text. Typed with an apostrophe (<code>''18</code>) or imported from another program, it aligns left, and COUNT ignores it, as does SUM. When COUNT finds fewer values than expected, look for numbers aligned to the left.'
+  - sources:
+    - titre: Stand-alone sheet of lesson 3
+      detail: '“Sheet” button at the top of the session: the full lesson, the method, guided examples and worked exercises'
+    - titre: Microsoft, COUNTA function help
+      detail: COUNTA counts the cells that are not empty
+- titre: Check
+  intro: Four questions. Answer without rereading the recap.
+  questions:
+  - q: B2:B6 holds 4, "leave", an empty cell, 7 and 3. What does <code>=COUNT(B2:B6)</code> return?
+    pourquoi:
+      rappel: COUNT only counts cells that hold a number.
+      formule: \text{numbers:}\ 4,\ 7,\ 3
+      exemple: Three numbers, so 3; the text and the empty cell do not count.
+      piege: '4 also counts the text: that is COUNTA.'
+  - q: Same range. What does <code>=COUNTA(B2:B6)</code> return?
+    pourquoi:
+      rappel: COUNTA counts every non-empty cell.
+      exemple: '5 cells, one of them empty: $5 - 1 = 4$.'
+      piege: 5 counts the empty cell; 3 forgets the text.
+  - q: A cell holds the date 12/15/2026. Does COUNT count it?
+    options:
+    - No, it is text
+    - Yes, a date is a number for Excel
+    - Only if it is in bold
+    pourquoi:
+      rappel: Excel stores a date as a number of days; only the format shows it as a date.
+      formule: \text{date} = \text{number}
+      exemple: 'Switch the cell to the General format: a large whole number appears.'
+      piege: A properly entered date aligns right, like a number; a "date" aligned left is text.
+  - q: All 6 sales of the column are entered, but <code>=COUNT(C2:C7)</code> returns 5. Why?
+    options:
+    - A cell is empty
+    - A number is stored as text
+    - COUNT ignores zeros
+    pourquoi:
+      rappel: 'A number typed with an apostrophe or imported can be text: COUNT ignores it.'
+      formule: \text{COUNTA} - \text{COUNT} = 6 - 5 = 1
+      exemple: '<code>=COUNTA(C2:C7)</code> returns 6: one cell is filled with text. It is aligned left.'
+      piege: All 6 sales are entered, so no cell is empty; and COUNT does count zeros.
+- titre: By hand
+  intro: Actu-Basics Insurance, a fictional company, records the policies signed by eight advisers in B2:B9. Give the result of <code>=COUNT(B2:B9)</code> and <code>=COUNTA(B2:B9)</code>, the number of empty cells and the number of cells holding text.
+  donnees:
+    entetes:
+    - Cell
+    - B2
+    - B3
+    - B4
+    - B5
+    - B6
+    - B7
+    - B8
+    - B9
+    lignes:
+    - - Content
+      - '15'
+      - absent
+      - (empty)
+      - '22'
+      - '0'
+      - '''18 (text)'
+      - 12/10/2026
+      - '31'
+  champs:
+  - libelle: =COUNT
+  - libelle: =COUNTA
+  - libelle: Empty cells
+  - libelle: Text cells
+  solution: 'COUNT: 15, 22, 0, the date and 31 are numbers, so 5. $\quad$ COUNTA: every cell except B4, so $8 - 1 = 7$.
 
-  - titre: "By hand"
-    intro: >-
-      Actu-Basics Insurance, a fictional company, records the policies signed by eight advisers in B2:B9. Give the result
-      of <code>=COUNT(B2:B9)</code> and <code>=COUNTA(B2:B9)</code>, the number of empty cells and the number of cells
-      holding text.
-    donnees:
-      entetes: ['Cell', 'B2', 'B3', 'B4', 'B5', 'B6', 'B7', 'B8', 'B9']
-      lignes: [['Content', '15', 'absent', '(empty)', '22', '0', "'18 (text)", '12/10/2026', '31']]
-    champs:
-      - {libelle: '=COUNT'}
-      - {libelle: '=COUNTA'}
-      - {libelle: 'Empty cells'}
-      - {libelle: 'Text cells'}
-    solution: |
-      COUNT: 15, 22, 0, the date and 31 are numbers, so 5. $\quad$ COUNTA: every cell except B4, so $8 - 1 = 7$.
-      Empty: $8 - 7 = 1$ (B4). $\quad$ Text: $7 - 5 = 2$, "absent" and <code>'18</code>.
-      Trap: <code>'18</code> looks like a number but it is text; convert it so that COUNT and SUM take it into account.
+    Empty: $8 - 7 = 1$ (B4). $\quad$ Text: $7 - 5 = 2$, "absent" and <code>''18</code>.
 
-  - titre: "Vocabulary"
-    intro: "Tap a card: the English name of the function and a job-interview sentence."
+    Trap: <code>''18</code> looks like a number but it is text; convert it so that COUNT and SUM take it into account.
+
+    '
+- titre: Vocabulary
+  intro: 'Tap a card: the English name of the function and a job-interview sentence.'

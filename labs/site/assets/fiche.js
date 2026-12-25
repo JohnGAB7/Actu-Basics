@@ -123,7 +123,34 @@
       .replace(/→/g, "\\to ").replace(/·/g, "\\cdot ").replace(/Σ|∑/g, "\\sum ")
       .replace(/€/g, "\\text{€}").replace(/\bln\b/g, "\\ln ").replace(/\bmin\b/g, "\\min").replace(/\bmax\b/g, "\\max");
   }
+  // Excel path (JG, 25/12/2026): no automatic maths, $ is the absolute-reference sign; formulas and cell
+  // references are shown as code instead (=B2*C2, $F$1, A1:G10).
+  const EXCEL = document.documentElement.dataset.parcours === "excel";
+  const EXCEL_REF = /(=[^\s,;]*[A-Za-z0-9)]|\$?[A-Z]{1,2}\$?\d+(?::\$?[A-Z]{1,2}\$?\d+)?)(?![\p{L}\d])/gu;
+  function excelCode(root) {
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    const nodes = [];
+    while (walker.nextNode()) {
+      const node = walker.currentNode;
+      if (!node.nodeValue || node.parentElement?.closest("code, pre, script, style, button, .reference-tabs")) continue;
+      EXCEL_REF.lastIndex = 0;
+      if (EXCEL_REF.test(node.nodeValue)) nodes.push(node);
+    }
+    nodes.forEach(node => {
+      const frag = document.createDocumentFragment();
+      let last = 0;
+      node.nodeValue.replace(EXCEL_REF, (m, _g, at) => {
+        if (at > 0 && /[\p{L}\d]/u.test(node.nodeValue[at - 1])) return m;
+        frag.append(node.nodeValue.slice(last, at));
+        const c = document.createElement("code"); c.textContent = m; frag.append(c);
+        last = at + m.length; return m;
+      });
+      frag.append(node.nodeValue.slice(last));
+      node.replaceWith(frag);
+    });
+  }
   function inlineNotation(value) {
+    if (EXCEL) return String(value ?? "");
     return String(value ?? "").split(SPLIT).map((part, index) => {
       if (index % 2 === 1) return part;
       return part.replace(RUN, (match) => {
@@ -136,6 +163,7 @@
     }).join("");
   }
   function prepareMathText(root) {
+    if (EXCEL) { excelCode(root); return; }
     const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
     const nodes = [];
     while (walker.nextNode()) {
@@ -165,7 +193,10 @@ const paragraph = (text) => make("p","",inlineNotation(text));
     prepareMathText(root);
     if (window.renderMathInElement) {
       window.renderMathInElement(root,{
-        delimiters:[{left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false},{left:"$$",right:"$$",display:true},{left:"$",right:"$",display:false}],
+        // In the Excel path, $ is the absolute-reference sign ($F$1), never a maths delimiter (JG, 25/12/2026).
+        delimiters:document.documentElement.dataset.parcours==="excel"
+          ?[{left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}]
+          :[{left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false},{left:"$$",right:"$$",display:true},{left:"$",right:"$",display:false}],
         throwOnError:false
       });
     }

@@ -2,10 +2,10 @@
 
 « Variance, écart-type et score z » (EN « Variance, standard deviation and z-scores »)
 
-- Durée : 22 min 36 s (FR) et 24 min 10 s (EN).
-- Fichiers : [rendu final, run 51513774963](https://github.com/JohnGAB7/Actu-Basics/actions/runs/51513774963) (artefacts `apercu-…-fr` et `apercu-…-en`) ; copie rangée en zips dans la bibliothèque, `actu-basics/parcours-statistique/video-09-variance-ecart-type-score-z/`.
+- Durée : 23 min 50 s (FR) et 25 min 35 s (EN).
+- Fichiers : [rendu final, run 51772941418](https://github.com/JohnGAB7/Actu-Basics/actions/runs/51772941418) (artefacts `apercu-…-fr` et `apercu-…-en`) ; copie rangée en zips dans la bibliothèque, `actu-basics/parcours-statistique/video-09-variance-ecart-type-score-z/`.
 - Fiches-résumé PDF : `docs/fiches/2026-12-manga-stat-09-variance-ecart-type-score-z-fr.pdf` et `-en.pdf`.
-- Date : fixée par le fil Diffusion, après la vidéo 8 « Quantiles, quartiles, écart interquartile et boîte à moustaches ». Un Short ne sort jamais avant sa vidéo longue (DEC-111).
+- Date : 29/12/2026, FR 10 h et EN 16 h (Bruxelles). Cette version (25/12, signe ×, démonstrations à la craie, sans son de craie) remplace celle déjà programmée ; échange fait par le fil Diffusion. Un Short ne sort jamais avant sa vidéo longue (DEC-111). Shorts : run 51780690699.
 
 ## Réglages communs
 - Visibilité publique ; « Non, cette vidéo n'est pas conçue pour les enfants » ; catégorie Éducation.
@@ -39,17 +39,17 @@ Chapitres
 3:03 Exemples résolus : deux machines
 5:13 Exercices corrigés 1.1 et 1.2
 6:55 Chapitre 2 : la formule de calcul
-8:13 Exemple avec un tableau d'effectifs
-8:58 Changer d'unité : effet sur l'écart-type
-10:06 Échantillon : diviser par n ou par n − 1 ?
-12:23 Exercices corrigés 2.1 et 2.2
-14:05 Chapitre 3 : le score z
-14:54 Le saut ou la course ? Exemple résolu
-16:25 Un score z est-il grand ou petit ?
-18:00 Exercices corrigés 3.1 et 3.2
-19:36 Exercice de synthèse, type examen
-21:22 Résumé
-21:55 À retenir et suite du parcours
+8:34 Exemple avec un tableau d'effectifs
+9:20 Changer d'unité : effet sur l'écart-type
+10:53 Échantillon : diviser par n ou par n − 1 ?
+13:09 Exercices corrigés 2.1 et 2.2
+14:52 Chapitre 3 : le score z
+15:40 Le saut ou la course ? Exemple résolu
+17:21 Un score z est-il grand ou petit ?
+19:15 Exercices corrigés 3.1 et 3.2
+20:51 Exercice de synthèse, type examen
+22:37 Résumé
+23:10 À retenir et suite du parcours
 
 Fiche-résumé gratuite en PDF : (lien à ajouter quand la fiche sera publiée sur le site)
 
@@ -69,7 +69,7 @@ ACTU-BASICS · Éveiller par les chiffres.
 
 **Commentaire épinglé**
 ```
-Exercice type examen : 8 sinistres, en milliers de F CFA : 40, 70, 50, 100, 40, 70, 40, 70. (a) La moyenne et l'écart-type ? (b) Le score z de 100 ? (c) Que devient ce score si tous les montants augmentent de 10 % ? Réponds en commentaire, la correction est à 20:18.
+Exercice type examen : 8 sinistres, en milliers de F CFA : 40, 70, 50, 100, 40, 70, 40, 70. (a) La moyenne et l'écart-type ? (b) Le score z de 100 ? (c) Que devient ce score si tous les montants augmentent de 10 % ? Réponds en commentaire, la correction est à 21:33.
 ```
 
 **Shorts** (« vidéo associée » réglée sur cette vidéo ; légendes dans `LEGENDES-TIKTOK-fr.md`)
@@ -108,17 +108,17 @@ Chapters
 3:08 Worked examples: two machines
 5:41 Solved exercises 1.1 and 1.2
 7:33 Chapter 2: the shortcut formula
-8:58 Example with a frequency table
-9:48 Changing units: effect on the standard deviation
-11:05 Sample: divide by n or by n − 1?
-13:30 Solved exercises 2.1 and 2.2
-15:16 Chapter 3: the z-score
-16:08 The jump or the race? Worked example
-17:47 Is a z-score large or small?
-19:27 Solved exercises 3.1 and 3.2
-21:05 Final exercise, exam style
-22:55 Summary
-23:32 Key takeaways and what comes next
+9:24 Example with a frequency table
+10:14 Changing units: effect on the standard deviation
+12:01 Sample: divide by n or by n − 1?
+14:26 Solved exercises 2.1 and 2.2
+16:12 Chapter 3: the z-score
+17:04 The jump or the race? Worked example
+18:53 Is a z-score large or small?
+20:52 Solved exercises 3.1 and 3.2
+22:30 Final exercise, exam style
+24:20 Summary
+24:57 Key takeaways and what comes next
 
 Free PDF summary sheet: (link to add once published on the website)
 
@@ -138,7 +138,7 @@ ACTU-BASICS · Enlightening through numbers.
 
 **Pinned comment**
 ```
-Exam-style exercise: 8 claims, in thousands of CFA francs: 40, 70, 50, 100, 40, 70, 40, 70. (a) The mean and the standard deviation? (b) The z-score of 100? (c) What happens to this score if all amounts rise by 10%? Answer in the comments, the solution is at 21:45.
+Exam-style exercise: 8 claims, in thousands of CFA francs: 40, 70, 50, 100, 40, 70, 40, 70. (a) The mean and the standard deviation? (b) The z-score of 100? (c) What happens to this score if all amounts rise by 10%? Answer in the comments, the solution is at 23:10.
 ```
 
 **Shorts** (captions in `LEGENDES-TIKTOK-en.md`)

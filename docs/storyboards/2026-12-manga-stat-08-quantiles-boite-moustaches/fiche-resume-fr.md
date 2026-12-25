@@ -21,7 +21,7 @@ D'autres règles existent (lycée français : x₍ₖ₎ même si n × p est ent
 
 - **Étendue** : plus grande valeur − plus petite. Sensible à une seule valeur extrême.
 - **Écart interquartile** : Q₃ − Q₁, largeur de la moitié centrale. Robuste.
-- Si y = ax + b avec a > 0 : les quartiles deviennent aQ + b, et l'écart interquartile est multiplié par a (b n'a aucun effet).
+- Si y = a × x + b avec a > 0 : les quartiles deviennent a × Q + b, et l'écart interquartile est multiplié par a (b n'a aucun effet).
 
 | Attente du bus (min) | Moyenne | Médiane | Étendue | Q₁ ; Q₃ | Écart interquartile |
 |---|---|---|---|---|---|

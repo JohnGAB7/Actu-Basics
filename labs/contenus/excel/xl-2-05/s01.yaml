@@ -1,121 +1,283 @@
 # Séance 1 du module E2.05 (Références absolues et recopie), Parcours Excel (JG, 24/12/2026).
 # Suit la leçon 5 du Niveau 2 du dépôt Actu-Basics-Excel (video-production/level-2/N2-formules-essentielles/lecon-5-fr.yaml), avec des chiffres neufs.
 # Exemple fictif : Actu-Basics Assurance, une entreprise fictive. Les chiffres sont recalculés par tests/test_parcours_seances.py.
-# Pas d'exercice de code : la pratique se fait dans le classeur du site Excel. La vidéo du niveau 2 sera ajoutée dès sa sortie.
+# Fiche autonome tirée de la leçon vidéo (JG, 25/12/2026 : le site Excel migré dans Actu-Basics). La vidéo du niveau 2 sera ajoutée dès sa sortie.
 id: xl-2-05/s01
 module: xl-2-05
-titre: "Recopier une formule : références relatives, absolues et mixtes"
-en: "Copying a formula: relative, absolute and mixed references"
+titre: 'Recopier une formule : références relatives, absolues et mixtes'
+en: 'Copying a formula: relative, absolute and mixed references'
 duree: 15
-
+fiche:
+  statut: prete
+  vue_ensemble:
+    question: Comment écrire une seule formule qui se recopie sans perdre le taux ou le total visé ?
+    pourquoi: En clair, le dollar est un cadenas. Placé devant la lettre, il bloque la colonne. Placé devant le chiffre, il bloque la ligne. On l'utilise dès qu'une formule recopiée doit toujours viser la même cellule de paramètre, comme un taux ou un total.
+    objectifs:
+    - 'Définir : À la recopie, une référence se décale, sauf la partie fixée par $.'
+    - Refaire seul l'exemple 1 · La part de chacun dans le total.
+    - Refaire seul l'exemple 2 · type examen · Une référence mixte.
+    - 'Éviter l''erreur fréquente : Le total qui se décale.'
+    prerequis:
+    - 'Niveau 1 : saisir des nombres, écrire une formule qui commence par = et la recopier.'
+    - 'Leçon 4 du Niveau 2 : SI, ET et OU.'
+    carte:
+    - Le dollar fixe ce qui ne doit pas bouger
+    - C2 relative · $C$7 absolue · $A2 et B$1 mixtes
+    - 'Total ou taux en paramètre : référence absolue'
+    - 'Tableau à double entrée : références mixtes'
+    duree_minutes: 25
+  cours_complet:
+    sections:
+    - titre: Définition · À la recopie, une référence se décale, sauf la partie fixée par $
+      contenu: 'Quand on recopie une formule, Excel décale ses références du même nombre de lignes et de colonnes. Une référence relative, comme C2, se décale entièrement. Une référence absolue, comme $C$7, ne bouge pas, car le dollar fixe la colonne et la ligne. Une référence mixte ne fixe qu''une partie, la colonne dans $A2, ou la ligne dans B$1. Sous Windows, la touche F4 fait défiler ces quatre formes. À l''écran : C2 · relative, colonne et ligne se décalent ; $C$7 · absolue, rien ne bouge ; $A2 ou B$1 · mixte, une seule partie fixée ; F4 fait défiler les quatre formes (Windows).'
+    - titre: En clair · Le dollar est un cadenas
+      contenu: 'En clair, le dollar est un cadenas. Placé devant la lettre, il bloque la colonne. Placé devant le chiffre, il bloque la ligne. On l''utilise dès qu''une formule recopiée doit toujours viser la même cellule de paramètre, comme un taux ou un total. À l''écran : Devant la lettre, il bloque la colonne ; Devant le chiffre, il bloque la ligne ; Une cellule de paramètre (taux, total) se fixe avec $.'
+    - titre: Erreur fréquente · Le total qui se décale
+      contenu: 'En D2, on a écrit =C2/C7, sans dollar. Cellules (colonnes A à D), ligne par ligne — 1 : Conseiller · Contrats · Primes · Part / 2 : Awa · 12 · 3 600 € · 24 % / 3 : Bruno · 8 · 2 400 € / 4 : Chloé · 15 · 4 500 € / 5 : Daniel · 6 · 1 800 € / 6 : Emma · 9 · 2 700 € / 7 : Total · (vide) · 15 000 €. En D2, on écrit =C2/C7. En D3, on écrit =C3/C8. C8 est vide, Excel divise par zéro. On écrit =C3/$C$7. Avec $C$7, le total reste fixe. Résultat : =C3/$C$7 donne 16 %. Il fallait fixer le total avec $C$7.'
+    - titre: À retenir · Le dollar fixe ce qui ne doit pas bouger
+      contenu: 'Une référence relative se décale à la recopie, une référence absolue reste fixe, et une référence mixte ne fixe que la colonne ou la ligne. Pour viser un total ou un taux, on utilise une référence absolue. Pour un tableau à double entrée, on utilise des références mixtes. À l''écran : C2 relative · $C$7 absolue · $A2 et B$1 mixtes ; Total ou taux en paramètre : référence absolue ; Tableau à double entrée : références mixtes.'
+  methodes:
+    methodes:
+    - titre: Méthode · Références absolues et recopie
+      quand_utiliser: À la recopie, une référence se décale, sauf la partie fixée par $.
+      etapes:
+      - C2 · relative, colonne et ligne se décalent
+      - $C$7 · absolue, rien ne bouge
+      - $A2 ou B$1 · mixte, une seule partie fixée
+      - F4 fait défiler les quatre formes (Windows)
+      controles:
+      - C2 relative · $C$7 absolue · $A2 et B$1 mixtes
+      - 'Total ou taux en paramètre : référence absolue'
+      - 'Tableau à double entrée : références mixtes'
+      erreurs:
+      - 'Le total qui se décale : En D2, on a écrit =C2/C7, sans dollar.'
+  exemples_guides:
+    exemples:
+    - titre: Exemple 1 · La part de chacun dans le total
+      enonce: 'Le total des primes fictives, 15 000 euros, est en C7. On veut la part de chaque conseiller. En D2, on écrit =C2/$C$7. Cellules (colonnes A à D), ligne par ligne — 1 : Conseiller · Contrats · Primes · Part / 2 : Awa · 12 · 3 600 € / 3 : Bruno · 8 · 2 400 € / 4 : Chloé · 15 · 4 500 € / 5 : Daniel · 6 · 1 800 € / 6 : Emma · 9 · 2 700 € / 7 : Total · (vide) · 15 000 €.'
+      raisonnement:
+      - On écrit =C2/$C$7.
+      - 'Awa : 3 600 ÷ 15 000 = 0,24 = 24 %.'
+      - En D3, on écrit =C3/$C$7.
+      - 'Bruno : 2 400 ÷ 15 000 = 16 %.'
+      - 24 + 16 + 30 + 12 + 18 = 100 %.
+      resultat: Les parts font bien 100 %
+      interpretation: La référence C2 est devenue C3, mais le total reste fixé en C7.
+      controles:
+      - La référence C2 est devenue C3, mais le total reste fixé en C7.
+    - titre: Exemple 2 · type examen · Une référence mixte
+      enonce: 'Cellules (colonnes A à C), ligne par ligne — 1 : Prime \ Taux · 5 % · 10 % / 2 : 2 000 € / 3 : 3 000 €.'
+      raisonnement:
+      - On écrit =$A2*B$1.
+      - 'B2 : 2 000 × 5 % = 100 €.'
+      - En C3, on écrit =$A3*C$1, recopiée sur B2:B3.
+      - 'C3 : 3 000 × 10 % = 300 €.'
+      - $A reste en colonne A, $1 reste en ligne 1.
+      resultat: 100 · 200 · 150 · 300 €
+      interpretation: Le dollar devant A garde la colonne des primes, et le dollar devant 1 garde la ligne des taux.
+      controles:
+      - Le dollar devant A garde la colonne des primes, et le dollar devant 1 garde la ligne des taux.
+  exercices_corriges:
+    exercices:
+    - titre: Exercice 5 · type examen · Références mixtes
+      niveau: avance
+      enonce: 'Cinquième exercice, de type examen. On veut remplir le tableau B2:C3 avec une seule formule écrite en B2, puis recopiée à droite et vers le bas. Chaque case vaut la prime de la ligne fois le taux de la colonne. Quelle formule écrire en B2, et quels résultats obtient-on ? Cellules (colonnes A à C), ligne par ligne — 1 : Prime \ Taux · 2 % · 3 % / 2 : 1 000 € / 3 : 2 500 €.'
+      corrige:
+      - On écrit =$A2*B$1.
+      - 1 000 × 2 % = 20 · 1 000 × 3 % = 30.
+      - 2 500 × 2 % = 50 · 2 500 × 3 % = 75.
+      - Avec =A2*B1, C2 deviendrait =B2*C1.
+      - En C3, on écrit =$A3*C$1.
+      - 'En C3 : =$A3*C$1.'
+      - 'Résultat : 20 · 30 · 50 · 75 €.'
+      feedback: Il faut donc les deux références mixtes.
+    - titre: Trouve l'erreur · Le total qui se décale
+      niveau: intermediaire
+      enonce: 'Cellules (colonnes A à D), ligne par ligne — 1 : Conseiller · Contrats · Primes · Part / 2 : Awa · 12 · 3 600 € · 24 % / 3 : Bruno · 8 · 2 400 € / 4 : Chloé · 15 · 4 500 € / 5 : Daniel · 6 · 1 800 € / 6 : Emma · 9 · 2 700 € / 7 : Total · (vide) · 15 000 €. Que renvoie =C2/C7, et pourquoi est-ce faux ? Donne la formule juste.'
+      corrige:
+      - En D2, on écrit =C2/C7.
+      - En D3, on écrit =C3/C8.
+      - C8 est vide, Excel divise par zéro.
+      - On écrit =C3/$C$7.
+      - Avec $C$7, le total reste fixe.
+      - 'Résultat : =C3/$C$7 donne 16 %.'
+      feedback: Il fallait fixer le total avec $C$7.
+  applications_labs:
+    applications:
+    - titre: Projet du Niveau 2 · Le tableau de suivi de l'équipe Sud
+      contexte: Place au projet du Niveau 2, un tableau de suivi fictif pour l'équipe Sud d'Actu-Basics Assurance. L'objectif, dix contrats, est en B8. Calcule d'abord les totaux de la ligne 7. Puis, en colonne D, affiche 1 si l'objectif est atteint, et 0 sinon. En colonne E, calcule la part de chaque conseiller dans le total des primes. Enfin, combien de conseillers atteignent l'objectif ? Écris des formules que l'on peut recopier.
+      objectif: Réunir toutes les leçons du Niveau 2 dans un seul tableau, avec des formules que l'on peut recopier.
+      outils:
+      - excel
+      entrees:
+      - 'Cellules (colonnes A à E), ligne par ligne — 1 : Conseiller · Contrats · Primes · Atteint · Part / 2 : Gaël · 11 · 3 300 € / 3 : Hana · 7 · 2 100 € / 4 : Ilan · 14 · 4 200 € / 5 : Jade · 10 · 3 000 € / 6 : Kofi · 8 · 2 400 € / 7 : Total / 8 : Objectif · 10.'
+      hypotheses:
+      - Données fictives d'Actu-Basics Assurance, une entreprise fictive.
+      procedure:
+      - On écrit =SOMME(B2:B6).
+      - En D2, on écrit =SI(B2>=$B$8;1;0), recopiée sur D2:D6.
+      - En D5, on écrit =SI(B5>=$B$8;1;0).
+      - En E2, on écrit =C2/$C$7, recopiée sur E2:E6.
+      - En D7, on écrit =SOMME(D2:D6).
+      sorties:
+      - 50 contrats · 15 000 € · 3 objectifs atteints
+      validation:
+      - 'Contrats : 11 + 7 + 14 + 10 + 8 = 50  ·  primes : 15 000 €.'
+      - 'Jade : 10 ≥ 10, donc 1 (frontière incluse).'
+      - 'Gaël : 3 300 ÷ 15 000 = 22 %.'
+      limites:
+      - Le projet suppose les leçons du Niveau 2 faites dans l'ordre.
+  synthese_references:
+    memo:
+    - Une référence relative se décale à la recopie, une référence absolue reste fixe, et une référence mixte ne fixe que la colonne ou la ligne.
+    - Pour viser un total ou un taux, on utilise une référence absolue.
+    - Pour un tableau à double entrée, on utilise des références mixtes.
+    glossaire:
+    - terme_fr: Référence relative
+      terme_en: Relative reference
+      definition: Se décale à la recopie, comme C2.
+    - terme_fr: Référence absolue
+      terme_en: Absolute reference
+      definition: Reste fixe à la recopie, comme $C$7.
+    - terme_fr: Référence mixte
+      terme_en: Mixed reference
+      definition: Ne fixe que la colonne ($A2) ou la ligne (B$1).
+    maitrise:
+    - Je refais seul les exemples et l'exercice de la leçon « Références absolues et recopie », et j'explique son erreur fréquente.
+    references:
+    - titre: 'Parcours Excel, Niveau 2 (Formules essentielles), leçon 5 : Références absolues et recopie'
+      detail: Vidéo du cours complet du Niveau 2, avec ses exercices corrigés et son projet
+    - titre: Microsoft, aide d'Excel
+      detail: Documentation officielle de Microsoft sur les fonctions et les commandes d'Excel
+      url: https://support.microsoft.com/excel
 etapes:
-  - type: rappel
-    titre: "Le rappel"
-    minutes: 6
-    blocs:
-      - p: >-
-          <b>Définitions.</b> Quand on recopie une formule, Excel décale ses références du même nombre de lignes et de
-          colonnes que la recopie. <code>C2</code> est une référence <b>relative</b> <i>(relative reference)</i> : colonne et
-          ligne se décalent. <code>$C$7</code> est une référence <b>absolue</b> <i>(absolute reference)</i> : rien ne bouge.
-          <code>$A2</code> et <code>B$1</code> sont des références <b>mixtes</b> <i>(mixed references)</i> : une seule partie
-          est fixée. Sous Windows, la touche F4 fait défiler les quatre formes.
-      - p: >-
-          En clair : le dollar est un cadenas. Devant la lettre, il bloque la colonne ; devant le chiffre, il bloque la ligne.
-          On l'utilise dès qu'une formule recopiée doit toujours viser la même cellule de paramètre : un total, un taux.
-      - p: >-
-          <b>Exemple.</b> Les primes sont en C2:C6 et leur total en C7. En D2, <code>=C2/$C$7</code> donne la part de la
-          première prime. Recopiée jusqu'en D6, elle devient <code>=C3/$C$7</code>, <code>=C4/$C$7</code>, etc. : la prime
-          change, le total reste. Sans dollar, <code>=C2/C7</code> deviendrait <code>=C3/C8</code>, et C8 est vide :
-          <code>#DIV/0!</code>.
-      - note: >-
-          Erreur fréquente : oublier le dollar sur la cellule de paramètre. Vérifie toujours la formule de la dernière ligne
-          recopiée, pas seulement celle de la première.
-      - sources:
-          - {titre: "Parcours Excel, Niveau 2, leçon 5", url: "https://johngab7.github.io/Actu-Basics-Excel/formules.html", detail: "Références relatives, absolues et mixtes, touche F4"}
-          - {titre: "Microsoft, basculer entre références relatives, absolues et mixtes", url: "https://support.microsoft.com/fr-fr/office/basculer-entre-des-r%C3%A9f%C3%A9rences-relatives-absolues-et-mixtes-dfec08cd-ae65-4f56-839e-5f0d8d0baca9", detail: "Le signe $ et la touche F4"}
+- type: rappel
+  titre: Le rappel
+  minutes: 6
+  blocs:
+  - p: '<b>Définitions.</b> Quand on recopie une formule, Excel décale ses références du même nombre de lignes et de colonnes que la recopie. <code>C2</code> est une référence <b>relative</b> <i>(relative reference)</i> : colonne et ligne se décalent. <code>$C$7</code> est une référence <b>absolue</b> <i>(absolute reference)</i> : rien ne bouge. <code>$A2</code> et <code>B$1</code> sont des références <b>mixtes</b> <i>(mixed references)</i> : une seule partie est fixée. Sous Windows, la touche F4 fait défiler les quatre formes.'
+  - p: 'En clair : le dollar est un cadenas. Devant la lettre, il bloque la colonne ; devant le chiffre, il bloque la ligne. On l''utilise dès qu''une formule recopiée doit toujours viser la même cellule de paramètre : un total, un taux.'
+  - p: '<b>Exemple.</b> Les primes sont en C2:C6 et leur total en C7. En D2, <code>=C2/$C$7</code> donne la part de la première prime. Recopiée jusqu''en D6, elle devient <code>=C3/$C$7</code>, <code>=C4/$C$7</code>, etc. : la prime change, le total reste. Sans dollar, <code>=C2/C7</code> deviendrait <code>=C3/C8</code>, et C8 est vide : <code>#DIV/0!</code>.'
+  - note: 'Erreur fréquente : oublier le dollar sur la cellule de paramètre. Vérifie toujours la formule de la dernière ligne recopiée, pas seulement celle de la première.'
+  - sources:
+    - titre: Fiche autonome de la leçon 5
+      detail: 'Bouton « Fiche » en haut de la séance : le cours complet, la méthode, les exemples guidés et les exercices corrigés'
+    - titre: Microsoft, basculer entre références relatives, absolues et mixtes
+      url: https://support.microsoft.com/fr-fr/office/basculer-entre-des-r%C3%A9f%C3%A9rences-relatives-absolues-et-mixtes-dfec08cd-ae65-4f56-839e-5f0d8d0baca9
+      detail: Le signe $ et la touche F4
+- type: quiz
+  titre: Vérifie
+  minutes: 3
+  intro: Quatre questions. Réponds sans relire le rappel.
+  questions:
+  - q: <code>=C2/$C$7</code> est recopiée de D2 vers D4. Que devient-elle ?
+    options:
+    - <code>=C4/$C$7</code>
+    - <code>=C4/$C$9</code>
+    - <code>=C2/$C$7</code>
+    reponse: 0
+    pourquoi:
+      rappel: La partie relative se décale de 2 lignes ; la partie absolue ne bouge pas.
+      formule: \text{C2} \to \text{C4} \qquad \text{\$C\$7} \to \text{\$C\$7}
+      exemple: La part de la troisième prime se calcule toujours par rapport au même total.
+      piege: <code>$C$9</code> décale la référence absolue ; <code>=C2/$C$7</code> oublie de décaler la partie relative.
+  - q: <code>=$A2*B$1</code> est recopiée une colonne à droite et une ligne plus bas. Que devient-elle ?
+    options:
+    - <code>=$B3*C$1</code>
+    - <code>=$A3*C$2</code>
+    - <code>=$A3*C$1</code>
+    reponse: 2
+    pourquoi:
+      rappel: 'Le dollar bloque seulement ce qui le suit : la colonne A dans <code>$A2</code>, la ligne 1 dans <code>B$1</code>.'
+      formule: \text{\$A2} \to \text{\$A3} \qquad \text{B\$1} \to \text{C\$1}
+      exemple: C'est le principe d'une table de multiplication écrite avec une seule formule.
+      piege: <code>$B3</code> décale une colonne bloquée ; <code>C$2</code> décale une ligne bloquée.
+  - q: Combien de formes la touche F4 fait-elle défiler pour une référence comme C7 ?
+    options:
+    - '2'
+    - '4'
+    - '3'
+    reponse: 1
+    pourquoi:
+      rappel: Relative, absolue, et deux mixtes.
+      formule: \text{C7} \to \text{\$C\$7} \to \text{C\$7} \to \text{\$C7}
+      exemple: Un cinquième appui revient à <code>C7</code>.
+      piege: On oublie souvent les deux formes mixtes.
+  - q: <code>=C2/C7</code> en D2 est recopiée en D3, et D3 affiche <code>#DIV/0!</code>. Pourquoi ?
+    options:
+    - C3 contient du texte
+    - Excel ne sait pas diviser deux cellules
+    - Le total s'est décalé en C8, qui est vide
+    reponse: 2
+    pourquoi:
+      rappel: Sans dollar, le total se décale comme le reste.
+      formule: \text{C2/C7} \to \text{C3/C8}
+      exemple: La bonne formule de départ est <code>=C2/$C$7</code>.
+      piege: Du texte donnerait <code>#VALEUR!</code>, pas <code>#DIV/0!</code>.
+- type: calcul
+  titre: À la main
+  minutes: 5
+  intro: 'Actu-Basics Assurance, une entreprise fictive, a cinq primes en C2:C6, leur total en C7 et un taux de hausse de 5 % en F1. En D2, on écrit <code>=C2/$C$7</code> ; en E2, <code>=C2*(1+$F$1)</code> ; puis on recopie les deux formules jusqu''à la ligne 6. Donne : (1) le résultat en D2 ; (2) le résultat en D5 ; (3) le résultat en E6 ; (4) la somme de E2:E6.'
+  donnees:
+    entetes:
+    - Cellule
+    - C2
+    - C3
+    - C4
+    - C5
+    - C6
+    - C7
+    - F1
+    lignes:
+    - - Valeur
+      - '200'
+      - '300'
+      - '500'
+      - '400'
+      - '600'
+      - 2 000
+      - 5 %
+  champs:
+  - cle: d2
+    libelle: (1) D2
+    valeur: 0.1
+    tolerance: 0.0005
+  - cle: d5
+    libelle: (2) D5
+    valeur: 0.2
+    tolerance: 0.0005
+  - cle: e6
+    libelle: (3) E6
+    valeur: 630.0
+    tolerance: 0.05
+  - cle: somme_e
+    libelle: (4) Somme de E2:E6
+    valeur: 2100.0
+    tolerance: 0.05
+  solution: '(1) D2 : <code>=C2/$C$7</code>, soit $200 / 2\,000 = 0{,}1$. $\quad$ (2) D5 : la formule devient <code>=C5/$C$7</code>, soit $400 / 2\,000 = 0{,}2$.
 
-  - type: quiz
-    titre: "Vérifie"
-    minutes: 3
-    intro: "Quatre questions. Réponds sans relire le rappel."
-    questions:
-      - q: "<code>=C2/$C$7</code> est recopiée de D2 vers D4. Que devient-elle ?"
-        options: ["<code>=C4/$C$7</code>", "<code>=C4/$C$9</code>", "<code>=C2/$C$7</code>"]
-        reponse: 0
-        pourquoi:
-          rappel: >-
-            La partie relative se décale de 2 lignes ; la partie absolue ne bouge pas.
-          formule: |-
-            \text{C2} \to \text{C4} \qquad \text{\$C\$7} \to \text{\$C\$7}
-          exemple: >-
-            La part de la troisième prime se calcule toujours par rapport au même total.
-          piege: >-
-            <code>$C$9</code> décale la référence absolue ; <code>=C2/$C$7</code> oublie de décaler la partie relative.
-      - q: "<code>=$A2*B$1</code> est recopiée une colonne à droite et une ligne plus bas. Que devient-elle ?"
-        options: ["<code>=$B3*C$1</code>", "<code>=$A3*C$2</code>", "<code>=$A3*C$1</code>"]
-        reponse: 2
-        pourquoi:
-          rappel: >-
-            Le dollar bloque seulement ce qui le suit : la colonne A dans <code>$A2</code>, la ligne 1 dans <code>B$1</code>.
-          formule: |-
-            \text{\$A2} \to \text{\$A3} \qquad \text{B\$1} \to \text{C\$1}
-          exemple: >-
-            C'est le principe d'une table de multiplication écrite avec une seule formule.
-          piege: >-
-            <code>$B3</code> décale une colonne bloquée ; <code>C$2</code> décale une ligne bloquée.
-      - q: "Combien de formes la touche F4 fait-elle défiler pour une référence comme C7 ?"
-        options: ["2", "4", "3"]
-        reponse: 1
-        pourquoi:
-          rappel: >-
-            Relative, absolue, et deux mixtes.
-          formule: |-
-            \text{C7} \to \text{\$C\$7} \to \text{C\$7} \to \text{\$C7}
-          exemple: >-
-            Un cinquième appui revient à <code>C7</code>.
-          piege: >-
-            On oublie souvent les deux formes mixtes.
-      - q: "<code>=C2/C7</code> en D2 est recopiée en D3, et D3 affiche <code>#DIV/0!</code>. Pourquoi ?"
-        options: ["C3 contient du texte", "Excel ne sait pas diviser deux cellules", "Le total s'est décalé en C8, qui est vide"]
-        reponse: 2
-        pourquoi:
-          rappel: >-
-            Sans dollar, le total se décale comme le reste.
-          formule: |-
-            \text{C2/C7} \to \text{C3/C8}
-          exemple: >-
-            La bonne formule de départ est <code>=C2/$C$7</code>.
-          piege: >-
-            Du texte donnerait <code>#VALEUR!</code>, pas <code>#DIV/0!</code>.
+    (3) E6 : <code>=C6*(1+$F$1)</code>, soit $600 \times 1{,}05 = 630$.
 
-  - type: calcul
-    titre: "À la main"
-    minutes: 5
-    intro: >-
-      Actu-Basics Assurance, une entreprise fictive, a cinq primes en C2:C6, leur total en C7 et un taux de hausse de 5 %
-      en F1. En D2, on écrit <code>=C2/$C$7</code> ; en E2, <code>=C2*(1+$F$1)</code> ; puis on recopie les deux formules
-      jusqu'à la ligne 6. Donne : (1) le résultat en D2 ; (2) le résultat en D5 ; (3) le résultat en E6 ; (4) la somme
-      de E2:E6.
-    donnees:
-      entetes: ['Cellule', 'C2', 'C3', 'C4', 'C5', 'C6', 'C7', 'F1']
-      lignes: [['Valeur', '200', '300', '500', '400', '600', '2 000', '5 %']]
-    champs:
-      - {cle: d2, libelle: '(1) D2', valeur: 0.1, tolerance: 0.0005}
-      - {cle: d5, libelle: '(2) D5', valeur: 0.2, tolerance: 0.0005}
-      - {cle: e6, libelle: '(3) E6', valeur: 630.0, tolerance: 0.05}
-      - {cle: somme_e, libelle: '(4) Somme de E2:E6', valeur: 2100.0, tolerance: 0.05}
-    solution: |
-      (1) D2 : <code>=C2/$C$7</code>, soit $200 / 2\,000 = 0{,}1$. $\quad$ (2) D5 : la formule devient <code>=C5/$C$7</code>, soit $400 / 2\,000 = 0{,}2$.
-      (3) E6 : <code>=C6*(1+$F$1)</code>, soit $600 \times 1{,}05 = 630$.
-      (4) $2\,000 \times 1{,}05 = 2\,100$, car chaque prime est multipliée par le même $1{,}05$ : $210 + 315 + 525 + 420 + 630 = 2\,100$.
+    (4) $2\,000 \times 1{,}05 = 2\,100$, car chaque prime est multipliée par le même $1{,}05$ : $210 + 315 + 525 + 420 + 630 = 2\,100$.
 
-  - type: vocabulaire
-    titre: "Vocabulary"
-    minutes: 1
-    intro: "Clique sur une carte : le terme anglais et une phrase d'entretien d'embauche."
-    cartes:
-      - ["Référence relative", "relative reference", "A relative reference shifts when the formula is copied."]
-      - ["Référence absolue", "absolute reference", "I locked the total with an absolute reference, $C$7."]
-      - ["Référence mixte", "mixed reference", "A mixed reference like $A2 locks only the column."]
-      - ["Recopier", "fill down", "I wrote one formula and filled it down to row 500."]
-      - ["Cellule de paramètre", "input cell", "The rate lives in one input cell, so I change it in one place."]
+    '
+- type: vocabulaire
+  titre: Vocabulary
+  minutes: 1
+  intro: 'Clique sur une carte : le terme anglais et une phrase d''entretien d''embauche.'
+  cartes:
+  - - Référence relative
+    - relative reference
+    - A relative reference shifts when the formula is copied.
+  - - Référence absolue
+    - absolute reference
+    - I locked the total with an absolute reference, $C$7.
+  - - Référence mixte
+    - mixed reference
+    - A mixed reference like $A2 locks only the column.
+  - - Recopier
+    - fill down
+    - I wrote one formula and filled it down to row 500.
+  - - Cellule de paramètre
+    - input cell
+    - The rate lives in one input cell, so I change it in one place.

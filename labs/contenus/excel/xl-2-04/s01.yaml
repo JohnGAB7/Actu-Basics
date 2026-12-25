@@ -1,121 +1,308 @@
 # Séance 1 du module E2.04 (SI, ET et OU), Parcours Excel (JG, 24/12/2026).
 # Suit la leçon 4 du Niveau 2 du dépôt Actu-Basics-Excel (video-production/level-2/N2-formules-essentielles/lecon-4-fr.yaml), avec des chiffres neufs.
 # Exemple fictif : Actu-Basics Assurance, une entreprise fictive. Les chiffres sont recalculés par tests/test_parcours_seances.py.
-# Pas d'exercice de code : la pratique se fait dans le classeur du site Excel. La vidéo du niveau 2 sera ajoutée dès sa sortie.
+# Fiche autonome tirée de la leçon vidéo (JG, 25/12/2026 : le site Excel migré dans Actu-Basics). La vidéo du niveau 2 sera ajoutée dès sa sortie.
 id: xl-2-04/s01
 module: xl-2-04
-titre: "Faire décider Excel : SI, ET et OU"
-en: "Letting Excel decide: IF, AND and OR"
+titre: 'Faire décider Excel : SI, ET et OU'
+en: 'Letting Excel decide: IF, AND and OR'
 duree: 15
-
+fiche:
+  statut: prete
+  vue_ensemble:
+    question: Comment faire choisir Excel entre deux réponses selon une ou plusieurs conditions ?
+    pourquoi: En clair, la fonction SI est un aiguillage. Si la condition est remplie, Excel prend la première voie. Sinon, il prend la seconde. C'est exactement une phrase comme, si tu as vendu au moins dix contrats, alors objectif atteint.
+    objectifs:
+    - 'Définir : =SI(test ; valeur si vrai ; valeur si faux).'
+    - Refaire seul l'exemple 1 · Objectif atteint ?.
+    - Refaire seul l'exemple 2 · Un bonus calculé.
+    - Refaire seul l'exemple 3 · ET et OU.
+    - 'Éviter l''erreur fréquente : La frontière et les guillemets.'
+    prerequis:
+    - 'Niveau 1 : saisir des nombres, écrire une formule qui commence par = et la recopier.'
+    - 'Leçon 3 du Niveau 2 : NB et NBVAL.'
+    carte:
+    - SI teste, puis choisit entre deux réponses
+    - 'ET : toutes les conditions · OU : au moins une'
+    - « Au moins » s'écrit >=, « plus de » s'écrit >
+    - 'Texte entre guillemets, sinon #NOM?'
+    duree_minutes: 25
+  cours_complet:
+    sections:
+    - titre: Définition · =SI(test ; valeur si vrai ; valeur si faux)
+      contenu: 'La fonction SI effectue un test logique, puis renvoie une valeur si le test est vrai, et une autre valeur s''il est faux. Un test logique est une comparaison, qui renvoie VRAI ou FAUX. On compare avec égal, différent, inférieur, supérieur, inférieur ou égal, et supérieur ou égal. Les séparateurs sont des points-virgules dans Excel en français. Et une réponse en texte s''écrit toujours entre guillemets. À l''écran : Un test logique renvoie VRAI ou FAUX ; Comparaisons :   =   <>   <   >   <=   >= ; Le texte d''une réponse s''écrit entre guillemets.'
+    - titre: Définition · et, ou · Combiner plusieurs tests
+      contenu: 'Pour combiner plusieurs conditions, on utilise ET et OU. La fonction ET renvoie VRAI seulement si tous les tests sont vrais. La fonction OU renvoie VRAI dès qu''au moins un test est vrai. On les place ensuite dans le test de la fonction SI. À l''écran : =ET(test1 ; test2) renvoie VRAI si tous les tests sont vrais ; =OU(test1 ; test2) renvoie VRAI si au moins un test est vrai ; On les place dans le test de SI.'
+    - titre: En clair · SI, c'est un aiguillage
+      contenu: 'En clair, la fonction SI est un aiguillage. Si la condition est remplie, Excel prend la première voie. Sinon, il prend la seconde. C''est exactement une phrase comme, si tu as vendu au moins dix contrats, alors objectif atteint. À l''écran : Si la condition est remplie, on prend la première voie ; Sinon, on prend la seconde.'
+    - titre: Erreur fréquente · La frontière et les guillemets
+      contenu: 'Cellules (colonnes A à D), ligne par ligne — 1 : Conseiller · Contrats · Primes · Objectif / 2 : Farid · 10 · 3 000 €. On écrit =SI(B2>10;"Atteint";"Relancer"). 10 > 10 est FAUX. Au moins 10 se traduit par >=. On écrit =SI(B2>=10;"Atteint";"Relancer"). 10 ≥ 10 est VRAI. Et sans guillemets, Excel affiche alors l''erreur #NOM? Résultat : Au moins = >=   ·   texte entre guillemets. Autre piège, si tu oublies les guillemets autour d''un texte, Excel affiche l''erreur #NOM?'
+    - titre: À retenir · SI teste, puis choisit entre deux réponses
+      contenu: 'La fonction SI teste une condition, puis choisit entre deux réponses. ET exige toutes les conditions, et OU en demande au moins une. Traduis bien la frontière, car au moins s''écrit supérieur ou égal. Enfin, un texte s''écrit entre guillemets. À l''écran : ET : toutes les conditions · OU : au moins une ; « Au moins » s''écrit >=, « plus de » s''écrit > ; Texte entre guillemets, sinon #NOM?.'
+  methodes:
+    methodes:
+    - titre: Méthode · SI, ET et OU
+      quand_utiliser: =SI(test ; valeur si vrai ; valeur si faux).
+      etapes:
+      - Un test logique renvoie VRAI ou FAUX
+      - 'Comparaisons :   =   <>   <   >   <=   >='
+      - Le texte d'une réponse s'écrit entre guillemets
+      controles:
+      - 'ET : toutes les conditions · OU : au moins une'
+      - « Au moins » s'écrit >=, « plus de » s'écrit >
+      - 'Texte entre guillemets, sinon #NOM?'
+      erreurs:
+      - 'La frontière et les guillemets : '
+  exemples_guides:
+    exemples:
+    - titre: Exemple 1 · Objectif atteint ?
+      enonce: 'L''objectif fictif est de dix contrats. En D2, on écrit =SI(B2>=10;"Atteint";"Relancer"). Cellules (colonnes A à D), ligne par ligne — 1 : Conseiller · Contrats · Primes · Objectif / 2 : Awa · 12 · 3 600 € / 3 : Bruno · 8 · 2 400 € / 4 : Chloé · 15 · 4 500 € / 5 : Daniel · 6 · 1 800 € / 6 : Emma · 9 · 2 700 €.'
+      raisonnement:
+      - On écrit =SI(B2>=10;"Atteint";"Relancer").
+      - 'Awa : 12 ≥ 10 est VRAI, donc Atteint.'
+      - 'Bruno : 8 ≥ 10 est FAUX, donc Relancer.'
+      resultat: 2 objectifs atteints sur 5
+      interpretation: On recopie la formule vers le bas.
+      controles:
+      - On recopie la formule vers le bas.
+    - titre: Exemple 2 · Un bonus calculé
+      enonce: 'Cellules (colonnes A à D), ligne par ligne — 1 : Conseiller · Contrats · Primes · Bonus / 2 : Awa · 12 · 3 600 € / 3 : Bruno · 8 · 2 400 € / 4 : Chloé · 15 · 4 500 € / 5 : Daniel · 6 · 1 800 € / 6 : Emma · 9 · 2 700 €.'
+      raisonnement:
+      - On écrit =SI(B2>=10;C2*5%;0).
+      - 'Awa : 3 600 × 5 % = 180 €.'
+      - 'Chloé : 4 500 × 5 % = 225 €.'
+      - Les trois autres reçoivent 0 €.
+      resultat: Bonus versés = 180 + 225 = 405 €
+      interpretation: Les bonus versés totalisent 405 euros.
+      controles:
+      - Les bonus versés totalisent 405 euros.
+    - titre: Exemple 3 · ET et OU
+      enonce: 'Cellules (colonnes A à E), ligne par ligne — 1 : Conseiller · Contrats · Primes · ET · OU / 2 : Awa · 12 · 3 600 € / 3 : Bruno · 8 · 2 400 € / 4 : Chloé · 15 · 4 500 €.'
+      raisonnement:
+      - On écrit =ET(B2>=10;C2>=4000).
+      - 'Awa : VRAI et FAUX, donc ET = FAUX.'
+      - En E2, on écrit =OU(B2>=10;C2>=4000).
+      - 'Awa : VRAI ou FAUX, donc OU = VRAI.'
+      resultat: Bruno échoue aux deux tests
+      interpretation: Bruno, lui, échoue aux deux tests.
+      controles:
+      - Bruno, lui, échoue aux deux tests.
+  exercices_corriges:
+    exercices:
+    - titre: Exercice 4 · SI, ET et OU
+      niveau: fondamental
+      enonce: 'En D2, on écrit =SI(ET(B2>=10;C2>=3000);"Bonus";"Non"), puis on recopie jusqu''en D4. Que renvoie la formule pour chaque conseiller ? Et que renvoie-t-elle si l''on remplace ET par OU ? Cellules (colonnes A à E), ligne par ligne — 1 : Conseiller · Contrats · Primes · Avec ET · Avec OU / 2 : Gaël · 12 · 3 600 € / 3 : Hana · 10 · 2 950 € / 4 : Ilan · 7 · 2 100 €.'
+      corrige:
+      - En D2, on écrit =SI(ET(B2>=10;C2>=3000);"Bonus";"Non").
+      - 'Gaël : 12 ≥ 10 et 3 600 ≥ 3 000, donc Bonus.'
+      - 'Hana : 10 ≥ 10, mais 2 950 < 3 000, donc Non.'
+      - En E3, on écrit =SI(OU(B3>=10;C3>=3000);"Bonus";"Non").
+      - Avec OU, Hana obtient Bonus, Ilan reste à Non.
+      - 'Résultat : ET : Bonus, Non, Non  ·  OU : Bonus, Bonus, Non.'
+      feedback: Hana obtient donc Bonus, et Ilan reste à Non.
+    - titre: Trouve l'erreur · La frontière et les guillemets
+      niveau: intermediaire
+      enonce: 'Cellules (colonnes A à D), ligne par ligne — 1 : Conseiller · Contrats · Primes · Objectif / 2 : Farid · 10 · 3 000 €. Que renvoie =SI(B2>10;"Atteint";"Relancer"), et pourquoi est-ce faux ? Donne la formule juste.'
+      corrige:
+      - On écrit =SI(B2>10;"Atteint";"Relancer").
+      - 10 > 10 est FAUX.
+      - Au moins 10 se traduit par >=.
+      - On écrit =SI(B2>=10;"Atteint";"Relancer").
+      - 10 ≥ 10 est VRAI.
+      - 'Et sans guillemets, Excel affiche alors l''erreur #NOM?'
+      - 'Résultat : Au moins = >=   ·   texte entre guillemets.'
+      feedback: 'Autre piège, si tu oublies les guillemets autour d''un texte, Excel affiche l''erreur #NOM?'
+  applications_labs:
+    applications:
+    - titre: Projet du Niveau 2 · Le tableau de suivi de l'équipe Sud
+      contexte: Place au projet du Niveau 2, un tableau de suivi fictif pour l'équipe Sud d'Actu-Basics Assurance. L'objectif, dix contrats, est en B8. Calcule d'abord les totaux de la ligne 7. Puis, en colonne D, affiche 1 si l'objectif est atteint, et 0 sinon. En colonne E, calcule la part de chaque conseiller dans le total des primes. Enfin, combien de conseillers atteignent l'objectif ? Écris des formules que l'on peut recopier.
+      objectif: Réunir toutes les leçons du Niveau 2 dans un seul tableau, avec des formules que l'on peut recopier.
+      outils:
+      - excel
+      entrees:
+      - 'Cellules (colonnes A à E), ligne par ligne — 1 : Conseiller · Contrats · Primes · Atteint · Part / 2 : Gaël · 11 · 3 300 € / 3 : Hana · 7 · 2 100 € / 4 : Ilan · 14 · 4 200 € / 5 : Jade · 10 · 3 000 € / 6 : Kofi · 8 · 2 400 € / 7 : Total / 8 : Objectif · 10.'
+      hypotheses:
+      - Données fictives d'Actu-Basics Assurance, une entreprise fictive.
+      procedure:
+      - On écrit =SOMME(B2:B6).
+      - En D2, on écrit =SI(B2>=$B$8;1;0), recopiée sur D2:D6.
+      - En D5, on écrit =SI(B5>=$B$8;1;0).
+      - En E2, on écrit =C2/$C$7, recopiée sur E2:E6.
+      - En D7, on écrit =SOMME(D2:D6).
+      sorties:
+      - 50 contrats · 15 000 € · 3 objectifs atteints
+      validation:
+      - 'Contrats : 11 + 7 + 14 + 10 + 8 = 50  ·  primes : 15 000 €.'
+      - 'Jade : 10 ≥ 10, donc 1 (frontière incluse).'
+      - 'Gaël : 3 300 ÷ 15 000 = 22 %.'
+      limites:
+      - Le projet suppose les leçons du Niveau 2 faites dans l'ordre.
+  synthese_references:
+    memo:
+    - La fonction SI teste une condition, puis choisit entre deux réponses.
+    - ET exige toutes les conditions, et OU en demande au moins une.
+    - Traduis bien la frontière, car au moins s'écrit supérieur ou égal.
+    - Enfin, un texte s'écrit entre guillemets.
+    glossaire:
+    - terme_fr: Test logique
+      terme_en: Logical test
+      definition: Comparaison qui renvoie VRAI ou FAUX.
+    - terme_fr: SI
+      terme_en: IF
+      definition: Renvoie une valeur si le test est vrai, une autre s'il est faux.
+    - terme_fr: ET, OU
+      terme_en: AND, OR
+      definition: ET exige toutes les conditions ; OU en demande au moins une.
+    maitrise:
+    - Je refais seul les exemples et l'exercice de la leçon « SI, ET et OU », et j'explique son erreur fréquente.
+    references:
+    - titre: 'Parcours Excel, Niveau 2 (Formules essentielles), leçon 4 : SI, ET et OU'
+      detail: Vidéo du cours complet du Niveau 2, avec ses exercices corrigés et son projet
+    - titre: Microsoft, aide d'Excel
+      detail: Documentation officielle de Microsoft sur les fonctions et les commandes d'Excel
+      url: https://support.microsoft.com/excel
 etapes:
-  - type: rappel
-    titre: "Le rappel"
-    minutes: 6
-    blocs:
-      - p: >-
-          <b>Définition.</b> <code>=SI(test;valeur_si_vrai;valeur_si_faux)</code> évalue un <b>test logique</b>
-          <i>(logical test)</i>, qui renvoie VRAI ou FAUX, puis affiche la première valeur si le test est vrai et la seconde
-          sinon. Les comparaisons s'écrivent <code>=</code>, <code>&lt;&gt;</code> (différent), <code>&lt;</code>,
-          <code>&gt;</code>, <code>&lt;=</code> et <code>&gt;=</code>. Une réponse en texte s'écrit entre guillemets.
-      - p: >-
-          <b>Combiner des tests.</b> <code>=ET(test1;test2)</code> renvoie VRAI si <b>tous</b> les tests sont vrais ;
-          <code>=OU(test1;test2)</code> renvoie VRAI si <b>au moins un</b> test est vrai. On les place dans le test de SI :
-          <code>=SI(ET(C2&gt;=25;D2=0);"Remise";"Sans remise")</code>.
-      - p: >-
-          En clair : SI est un aiguillage. Si la condition est remplie, Excel prend la première voie, sinon la seconde. Une
-          valeur peut aussi être un calcul : <code>=SI(D2&gt;0;B2*1,1;B2)</code> majore de 10 % la prime des clients qui ont
-          eu un sinistre et laisse les autres inchangées.
-      - note: >-
-          Erreurs fréquentes : « au moins 25 » s'écrit <code>&gt;=25</code>, « plus de 25 » s'écrit <code>&gt;25</code> ; un
-          texte sans guillemets donne l'erreur <code>#NOM?</code> ; et ET n'est pas OU : avec ET, une seule condition
-          fausse suffit pour que tout soit FAUX.
-      - sources:
-          - {titre: "Parcours Excel, Niveau 2, leçon 4", url: "https://johngab7.github.io/Actu-Basics-Excel/formules.html", detail: "SI, ET, OU et le piège de « au moins »"}
-          - {titre: "Microsoft, aide de la fonction SI", url: "https://support.microsoft.com/fr-fr/office/si-si-fonction-69aed7c9-4e8a-4755-a9bc-aa8bbff73be2", detail: "Syntaxe et exemples, avec ET et OU"}
+- type: rappel
+  titre: Le rappel
+  minutes: 6
+  blocs:
+  - p: <b>Définition.</b> <code>=SI(test;valeur_si_vrai;valeur_si_faux)</code> évalue un <b>test logique</b> <i>(logical test)</i>, qui renvoie VRAI ou FAUX, puis affiche la première valeur si le test est vrai et la seconde sinon. Les comparaisons s'écrivent <code>=</code>, <code>&lt;&gt;</code> (différent), <code>&lt;</code>, <code>&gt;</code>, <code>&lt;=</code> et <code>&gt;=</code>. Une réponse en texte s'écrit entre guillemets.
+  - p: '<b>Combiner des tests.</b> <code>=ET(test1;test2)</code> renvoie VRAI si <b>tous</b> les tests sont vrais ; <code>=OU(test1;test2)</code> renvoie VRAI si <b>au moins un</b> test est vrai. On les place dans le test de SI : <code>=SI(ET(C2&gt;=25;D2=0);"Remise";"Sans remise")</code>.'
+  - p: 'En clair : SI est un aiguillage. Si la condition est remplie, Excel prend la première voie, sinon la seconde. Une valeur peut aussi être un calcul : <code>=SI(D2&gt;0;B2*1,1;B2)</code> majore de 10 % la prime des clients qui ont eu un sinistre et laisse les autres inchangées.'
+  - note: 'Erreurs fréquentes : « au moins 25 » s''écrit <code>&gt;=25</code>, « plus de 25 » s''écrit <code>&gt;25</code> ; un texte sans guillemets donne l''erreur <code>#NOM?</code> ; et ET n''est pas OU : avec ET, une seule condition fausse suffit pour que tout soit FAUX.'
+  - sources:
+    - titre: Fiche autonome de la leçon 4
+      detail: 'Bouton « Fiche » en haut de la séance : le cours complet, la méthode, les exemples guidés et les exercices corrigés'
+    - titre: Microsoft, aide de la fonction SI
+      url: https://support.microsoft.com/fr-fr/office/si-si-fonction-69aed7c9-4e8a-4755-a9bc-aa8bbff73be2
+      detail: Syntaxe et exemples, avec ET et OU
+- type: quiz
+  titre: Vérifie
+  minutes: 3
+  intro: Quatre questions. Réponds sans relire le rappel.
+  questions:
+  - q: B2 contient 10. Que renvoie <code>=SI(B2&gt;=10;"Oui";"Non")</code> ?
+    options:
+    - Non
+    - Oui
+    - '#VALEUR!'
+    reponse: 1
+    pourquoi:
+      rappel: '<code>&gt;=</code> veut dire « supérieur ou égal » : 10 remplit la condition.'
+      formule: 10 \geq 10
+      exemple: Le test est VRAI, donc SI renvoie la première valeur, « Oui ».
+      piege: « Non » serait la réponse de <code>=SI(B2&gt;10;…)</code>, où 10 n'est pas strictement supérieur à 10.
+  - q: Que renvoie <code>=ET(5&gt;3;2&gt;4)</code> ?
+    options:
+    - VRAI
+    - FAUX
+    - '#N/A'
+    reponse: 1
+    pourquoi:
+      rappel: ET n'est VRAI que si tous les tests sont vrais.
+      formule: \text{VRAI et FAUX} = \text{FAUX}
+      exemple: '$5 > 3$ est vrai, mais $2 > 4$ est faux : un seul test faux suffit.'
+      piege: VRAI serait la réponse de OU.
+  - q: Que renvoie <code>=OU(5&gt;3;2&gt;4)</code> ?
+    options:
+    - FAUX
+    - '#N/A'
+    - VRAI
+    reponse: 2
+    pourquoi:
+      rappel: OU est VRAI dès qu'au moins un test est vrai.
+      formule: \text{VRAI ou FAUX} = \text{VRAI}
+      exemple: $5 > 3$ est vrai, cela suffit.
+      piege: FAUX serait la réponse de ET.
+  - q: Quelle formule affiche « Remise » pour un client d'au moins 25 ans (C2) sans sinistre (D2) ?
+    options:
+    - <code>=SI(OU(C2&gt;=25;D2=0);"Remise";"Sans remise")</code>
+    - <code>=SI(ET(C2&gt;=25;D2=0);"Remise";"Sans remise")</code>
+    - <code>=SI(ET(C2&gt;25;D2=0);"Remise";"Sans remise")</code>
+    reponse: 1
+    pourquoi:
+      rappel: 'Les deux conditions doivent être remplies : c''est ET ; « au moins 25 » s''écrit <code>&gt;=25</code>.'
+      formule: \text{âge} \geq 25 \;\text{et}\; \text{sinistres} = 0
+      exemple: Un client de 25 ans sans sinistre obtient la remise.
+      piege: OU donnerait la remise à un jeune sans sinistre ; <code>&gt;25</code> l'enlèverait au client de 25 ans pile.
+- type: calcul
+  titre: À la main
+  minutes: 5
+  intro: 'Actu-Basics Assurance, une entreprise fictive, suit six clients : prime en B, âge en C, nombre de sinistres en D. Calcule : (1) combien de clients obtiennent « Remise » avec <code>=SI(ET(C2&gt;=25;D2=0);"Remise";"Sans remise")</code> ; (2) combien sont « À revoir » avec <code>=SI(OU(D2&gt;=1;C2&lt;21);"À revoir";"OK")</code> ; (3) le résultat de <code>=SI(D2&gt;0;B2*1,1;B2)</code> pour le client de la ligne 3 ; (4) le total des primes après cette majoration.'
+  donnees:
+    entetes:
+    - Ligne
+    - '2'
+    - '3'
+    - '4'
+    - '5'
+    - '6'
+    - '7'
+    lignes:
+    - - Prime B (€)
+      - '400'
+      - '520'
+      - '380'
+      - '610'
+      - '450'
+      - '700'
+    - - Âge C
+      - '32'
+      - '23'
+      - '45'
+      - '19'
+      - '28'
+      - '51'
+    - - Sinistres D
+      - '0'
+      - '1'
+      - '2'
+      - '0'
+      - '0'
+      - '1'
+  champs:
+  - cle: remise
+    libelle: (1) Clients « Remise »
+    valeur: 2.0
+    tolerance: 0.005
+  - cle: revoir
+    libelle: (2) Clients « À revoir »
+    valeur: 4.0
+    tolerance: 0.005
+  - cle: ligne3
+    libelle: (3) Prime majorée, ligne 3
+    valeur: 572.0
+    tolerance: 0.05
+  - cle: total
+    libelle: (4) Total majoré
+    valeur: 3220.0
+    tolerance: 0.05
+  solution: '(1) Au moins 25 ans et 0 sinistre : lignes 2 (32 ans) et 6 (28 ans), soit 2. La ligne 5 n''a pas de sinistre mais a 19 ans.
 
-  - type: quiz
-    titre: "Vérifie"
-    minutes: 3
-    intro: "Quatre questions. Réponds sans relire le rappel."
-    questions:
-      - q: "B2 contient 10. Que renvoie <code>=SI(B2&gt;=10;\"Oui\";\"Non\")</code> ?"
-        options: ["Non", "Oui", "#VALEUR!"]
-        reponse: 1
-        pourquoi:
-          rappel: >-
-            <code>&gt;=</code> veut dire « supérieur ou égal » : 10 remplit la condition.
-          formule: |-
-            10 \geq 10
-          exemple: >-
-            Le test est VRAI, donc SI renvoie la première valeur, « Oui ».
-          piege: >-
-            « Non » serait la réponse de <code>=SI(B2&gt;10;…)</code>, où 10 n'est pas strictement supérieur à 10.
-      - q: "Que renvoie <code>=ET(5&gt;3;2&gt;4)</code> ?"
-        options: ["VRAI", "FAUX", "#N/A"]
-        reponse: 1
-        pourquoi:
-          rappel: >-
-            ET n'est VRAI que si tous les tests sont vrais.
-          formule: |-
-            \text{VRAI et FAUX} = \text{FAUX}
-          exemple: >-
-            $5 > 3$ est vrai, mais $2 > 4$ est faux : un seul test faux suffit.
-          piege: >-
-            VRAI serait la réponse de OU.
-      - q: "Que renvoie <code>=OU(5&gt;3;2&gt;4)</code> ?"
-        options: ["FAUX", "#N/A", "VRAI"]
-        reponse: 2
-        pourquoi:
-          rappel: >-
-            OU est VRAI dès qu'au moins un test est vrai.
-          formule: |-
-            \text{VRAI ou FAUX} = \text{VRAI}
-          exemple: >-
-            $5 > 3$ est vrai, cela suffit.
-          piege: >-
-            FAUX serait la réponse de ET.
-      - q: "Quelle formule affiche « Remise » pour un client d'au moins 25 ans (C2) sans sinistre (D2) ?"
-        options: ["<code>=SI(OU(C2&gt;=25;D2=0);\"Remise\";\"Sans remise\")</code>", "<code>=SI(ET(C2&gt;=25;D2=0);\"Remise\";\"Sans remise\")</code>", "<code>=SI(ET(C2&gt;25;D2=0);\"Remise\";\"Sans remise\")</code>"]
-        reponse: 1
-        pourquoi:
-          rappel: >-
-            Les deux conditions doivent être remplies : c'est ET ; « au moins 25 » s'écrit <code>&gt;=25</code>.
-          formule: |-
-            \text{âge} \geq 25 \;\text{et}\; \text{sinistres} = 0
-          exemple: >-
-            Un client de 25 ans sans sinistre obtient la remise.
-          piege: >-
-            OU donnerait la remise à un jeune sans sinistre ; <code>&gt;25</code> l'enlèverait au client de 25 ans pile.
+    (2) Au moins un sinistre ou moins de 21 ans : lignes 3, 4, 5 et 7, soit 4.
 
-  - type: calcul
-    titre: "À la main"
-    minutes: 5
-    intro: >-
-      Actu-Basics Assurance, une entreprise fictive, suit six clients : prime en B, âge en C, nombre de sinistres en D.
-      Calcule : (1) combien de clients obtiennent « Remise » avec <code>=SI(ET(C2&gt;=25;D2=0);"Remise";"Sans remise")</code> ;
-      (2) combien sont « À revoir » avec <code>=SI(OU(D2&gt;=1;C2&lt;21);"À revoir";"OK")</code> ; (3) le résultat de
-      <code>=SI(D2&gt;0;B2*1,1;B2)</code> pour le client de la ligne 3 ; (4) le total des primes après cette majoration.
-    donnees:
-      entetes: ['Ligne', '2', '3', '4', '5', '6', '7']
-      lignes: [['Prime B (€)', '400', '520', '380', '610', '450', '700'], ['Âge C', '32', '23', '45', '19', '28', '51'], ['Sinistres D', '0', '1', '2', '0', '0', '1']]
-    champs:
-      - {cle: remise, libelle: '(1) Clients « Remise »', valeur: 2.0, tolerance: 0.005}
-      - {cle: revoir, libelle: '(2) Clients « À revoir »', valeur: 4.0, tolerance: 0.005}
-      - {cle: ligne3, libelle: '(3) Prime majorée, ligne 3', valeur: 572.0, tolerance: 0.05}
-      - {cle: total, libelle: '(4) Total majoré', valeur: 3220.0, tolerance: 0.05}
-    solution: |
-      (1) Au moins 25 ans et 0 sinistre : lignes 2 (32 ans) et 6 (28 ans), soit 2. La ligne 5 n'a pas de sinistre mais a 19 ans.
-      (2) Au moins un sinistre ou moins de 21 ans : lignes 3, 4, 5 et 7, soit 4.
-      (3) Ligne 3 : 1 sinistre, donc $520 \times 1{,}1 = 572$ €.
-      (4) $400 + 572 + 418 + 610 + 450 + 770 = 3\,220$ €, car les lignes 3, 4 et 7 sont majorées ($380 \times 1{,}1 = 418$ et $700 \times 1{,}1 = 770$).
-  - type: vocabulaire
-    titre: "Vocabulary"
-    minutes: 1
-    intro: "Clique sur une carte : le nom anglais de la fonction et une phrase d'entretien d'embauche."
-    cartes:
-      - ["SI", "IF", "IF returns one value when the test is true and another when it is false."]
-      - ["ET", "AND", "AND is true only when every condition is true."]
-      - ["OU", "OR", "OR is true as soon as one condition is true."]
-      - ["Test logique", "logical test", "The logical test C2>=25 returns TRUE or FALSE."]
-      - ["VRAI, FAUX", "TRUE, FALSE", "Comparisons in Excel always return TRUE or FALSE."]
+    (3) Ligne 3 : 1 sinistre, donc $520 \times 1{,}1 = 572$ €.
+
+    (4) $400 + 572 + 418 + 610 + 450 + 770 = 3\,220$ €, car les lignes 3, 4 et 7 sont majorées ($380 \times 1{,}1 = 418$ et $700 \times 1{,}1 = 770$).
+
+    '
+- type: vocabulaire
+  titre: Vocabulary
+  minutes: 1
+  intro: 'Clique sur une carte : le nom anglais de la fonction et une phrase d''entretien d''embauche.'
+  cartes:
+  - - SI
+    - IF
+    - IF returns one value when the test is true and another when it is false.
+  - - ET
+    - AND
+    - AND is true only when every condition is true.
+  - - OU
+    - OR
+    - OR is true as soon as one condition is true.
+  - - Test logique
+    - logical test
+    - The logical test C2>=25 returns TRUE or FALSE.
+  - - VRAI, FAUX
+    - TRUE, FALSE
+    - Comparisons in Excel always return TRUE or FALSE.

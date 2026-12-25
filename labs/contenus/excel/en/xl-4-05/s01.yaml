@@ -1,0 +1,207 @@
+# English texts for session xl-4-05/s01. Numbers, answers and tests live in contenus/excel/xl-4-05/s01.yaml.
+titre: Date functions
+fiche:
+  vue_ensemble:
+    question: How do you work out a due date, a duration or an age from dates?
+    pourquoi: In plain words, picture a calendar where each day has a number. Adding thirty to a date gives the date thirty days later. And subtracting two dates gives the number of days between them.
+    objectifs:
+    - 'Define: For Excel, a date is a number of days.'
+    - Redo example 1 · A date is a number on your own.
+    - Redo example 2 · Anniversary date and duration on your own.
+    - Redo example 3 · The end of the month with EOMONTH on your own.
+    - 'Avoid the common mistake: A date typed as text.'
+    prerequis:
+    - 'Level 3: structured tables and clean data.'
+    - 'Level 4, lesson 4: Text functions.'
+    carte:
+    - A date is a number of days, and Excel calculates with it
+    - DATE builds, YEAR, MONTH and DAY split
+    - EOMONTH gives the last day, 28, 30 or 31
+    - Date aligned left = text, to be fixed
+  cours_complet:
+    sections:
+    - titre: Definition · For Excel, a date is a number of days
+      contenu: 'For Excel, a date is a whole number, its serial number. January first, nineteen hundred is one, and each day adds one. The DATE function builds a date from a year, a month and a day. The YEAR, MONTH and DAY functions split a date. EOMONTH returns the last day of a month. Finally, TODAY returns today''s date, updated each time the file opens. On screen: 1 = 01/01/1900 · 46,023 = 01/01/2026 (serial number) ; =DATE(year, month, day) builds a date · YEAR, MONTH, DAY split it ; =EOMONTH(date, n): last day of the month, n months later ; =TODAY(): today''s date, updated each time the file opens.'
+    - titre: In plain words · A calendar where each day has a number
+      contenu: 'In plain words, picture a calendar where each day has a number. Adding thirty to a date gives the date thirty days later. And subtracting two dates gives the number of days between them. On screen: Date + 30 = thirty days later ; Date − date = number of days between them.'
+    - titre: Common mistake · A date typed as text
+      contenu: 'We add thirty days, and Excel shows #VALUE! Look at the date, it is aligned left. It was typed with dots, and Excel reads it as text. Cells (columns A to B), row by row — 1: Start date · Date + 30 / 2: 15.03.2026 · #VALUE!. In B2, enter =A2+30. "15.03.2026" with dots is text, not a date. 15/03/2026 + 30 = 14/04/2026. Result: A real date aligns right. The date then aligns right, and the calculation gives April fourteenth.'
+    - titre: Key points · A date is a number of days, and Excel calculates with it
+      contenu: 'A date is a number of days, so you can add to it and subtract it. DATE builds a date, YEAR, MONTH and DAY split it. EOMONTH gives the last day of the month, without mistakes. And a date aligned left is text, to be typed again correctly. On screen: DATE builds, YEAR, MONTH and DAY split ; EOMONTH gives the last day, 28, 30 or 31 ; Date aligned left = text, to be fixed.'
+  methodes:
+    methodes:
+    - titre: Method · Date functions
+      quand_utiliser: For Excel, a date is a number of days.
+      etapes:
+      - 1 = 01/01/1900 · 46,023 = 01/01/2026 (serial number)
+      - =DATE(year, month, day) builds a date · YEAR, MONTH, DAY split it
+      - '=EOMONTH(date, n): last day of the month, n months later'
+      - '=TODAY(): today''s date, updated each time the file opens'
+      controles:
+      - DATE builds, YEAR, MONTH and DAY split
+      - EOMONTH gives the last day, 28, 30 or 31
+      - Date aligned left = text, to be fixed
+      erreurs:
+      - 'A date typed as text: We add thirty days, and Excel shows #VALUE! Look at the date, it is aligned left. It was typed with dots, and Excel reads it as text.'
+  exemples_guides:
+    exemples:
+    - titre: Example 1 · A date is a number
+      enonce: 'Cells (columns A to C), row by row — 1: Date · General format · Date + 30 / 2: 01/01/2026.'
+      raisonnement:
+      - In A2, enter 01/01/2026.
+      - In B2, enter =A2.
+      - 01/01/2026 is day number 46,023.
+      - In C2, enter =A2+30.
+      - 46,023 + 30 = 46,053, which is 31/01/2026.
+      resultat: A date is calculated like a number
+      interpretation: In C2, we add thirty days with =A2+30.
+      controles:
+      - In C2, we add thirty days with =A2+30.
+    - titre: Example 2 · Anniversary date and duration
+      enonce: 'Cells (columns A to C), row by row — 1: Start date · Anniversary · Days / 2: 15/03/2026.'
+      raisonnement:
+      - Enter =DATE(YEAR(A2)+1,MONTH(A2),DAY(A2)).
+      - YEAR = 2026, MONTH = 3, DAY = 15.
+      - DATE(2026 + 1, 3, 15) = 15/03/2027.
+      - In C2, enter =B2-A2.
+      resultat: One year of cover, 365 days
+      interpretation: In C2, we subtract the two dates.
+      controles:
+      - In C2, we subtract the two dates.
+    - titre: Example 3 · The end of the month with EOMONTH
+      enonce: 'The premium is due on the last day of the month. In B2, we type =EOMONTH(A2,0). Cells (columns A to C), row by row — 1: Start date · End of month · End of next month / 2: 15/03/2026.'
+      raisonnement:
+      - Enter =EOMONTH(A2,0).
+      - '0 months later: end of March, 31/03/2026.'
+      - In C2, enter =EOMONTH(A2,1).
+      - '1 month later: end of April, 30/04/2026.'
+      resultat: The right last day, 31 or 30
+      interpretation: Excel knows the calendar for you.
+      controles:
+      - Excel knows the calendar for you.
+  exercices_corriges:
+    exercices:
+    - titre: Exercise 5 · exam style · The January 31 trap
+      enonce: 'A policy starts on January thirty-first, twenty twenty-six. Leo wants the date one month later, and types =DATE(YEAR(A2),MONTH(A2)+1,DAY(A2)). Which date does he really get? And which formula gives the last day of February? Cells (columns A to C), row by row — 1: Start date · Leo''s result · End of February / 2: 31/01/2026.'
+      corrige:
+      - In B2, enter =DATE(YEAR(A2),MONTH(A2)+1,DAY(A2)).
+      - DATE(2026, 2, 31).
+      - 'February 2026: 28 days · 31 = 28 + 3, so March 3.'
+      - In C2, enter =EOMONTH(A2,1).
+      - 'Result: Leo gets 03/03/2026 · EOMONTH gives 28/02/2026.'
+      feedback: Compare your working with the solution, step by step.
+    - titre: Spot the mistake · A date typed as text
+      enonce: 'Cells (columns A to B), row by row — 1: Start date · Date + 30 / 2: 15.03.2026 · #VALUE!. What does =A2+30 return, and why is it wrong? Give the right formula.'
+      corrige:
+      - In B2, enter =A2+30.
+      - '"15.03.2026" with dots is text, not a date.'
+      - 15/03/2026 + 30 = 14/04/2026.
+      - 'Result: A real date aligns right.'
+      feedback: The date then aligns right, and the calculation gives April fourteenth.
+  applications_labs:
+    applications:
+    - titre: Level 4 project · Two tables, one checked summary
+      contexte: There are four steps. One, fill the Region column of the Policies table, with a single XLOOKUP formula. Two, compute the total premium of the North, the South and the East with SUMIFS. Three, check that the sum of the regions equals the total premium. Four, choose the chart that compares the regions.
+      objectif: Bring every lesson of Level 4 together in one table, with formulas that can be copied.
+      entrees:
+      - 'Cells (columns A to F), row by row — 1: Policy · Code · Premium · Region · Code · Region / 2: P-101 · C02 · €1,200 · (empty) · C01 · North / 3: P-102 · C01 · €2,500 · (empty) · C02 · South / 4: P-103 · C04 · €900 · (empty) · C03 · North / 5: P-104 · C03 · €1,600 · (empty) · C04 · East / 6: P-105 · C01 · €1,500 / 7: P-106 · C02 · €2,000.'
+      hypotheses:
+      - Fictitious data from Actu-Basics Insurance, a fictitious company.
+      procedure:
+      - Enter =XLOOKUP([@Code],Advisors[Code],Advisors[Region]).
+      - In C9, enter =SUMIFS(Policies[Premium],Policies[Region],"North").
+      sorties:
+      - 'North: €5,600 · check correct'
+      validation:
+      - 2,500 + 1,600 + 1,500 = €5,600.
+      - 'South: 1,200 + 2,000 = €3,200 · East: €900.'
+      - 5,600 + 3,200 + 900 = €9,700 = total premium.
+      limites:
+      - The project assumes the Level 4 lessons were done in order.
+  synthese_references:
+    memo:
+    - A date is a number of days, so you can add to it and subtract it.
+    - DATE builds a date, YEAR, MONTH and DAY split it.
+    - EOMONTH gives the last day of the month, without mistakes.
+    - And a date aligned left is text, to be typed again correctly.
+    glossaire:
+    - definition: Whole number that stands for a date; each day adds 1.
+    - definition: Builds a date from a year, a month and a day.
+    - definition: Returns the last day of a month.
+    maitrise:
+    - I redo the examples and the exercise of the lesson “Date functions” on my own, and explain its common mistake.
+    references:
+    - titre: 'Excel path, Level 4 (Advanced functions), lesson 5: Date functions'
+      detail: Level 4 full-course video, with its worked exercises and project
+    - titre: Microsoft, Excel help
+      detail: Microsoft's official documentation on Excel functions and commands
+etapes:
+- titre: The recap
+  blocs:
+  - p: <b>Definition.</b> For Excel, a date is a whole number, its serial number. January first, nineteen hundred is one, and each day adds one. The DATE function builds a date from a year, a month and a day. The YEAR, MONTH and DAY functions split a date. EOMONTH returns the last day of a month. Finally, TODAY returns today's date, updated each time the file opens.
+  - p: In plain words, picture a calendar where each day has a number. Adding thirty to a date gives the date thirty days later. And subtracting two dates gives the number of days between them.
+  - note: '<b>Common mistake · A date typed as text.</b> We add thirty days, and Excel shows #VALUE! Look at the date, it is aligned left. It was typed with dots, and Excel reads it as text. The date then aligns right, and the calculation gives April fourteenth.'
+  - sources:
+    - titre: Stand-alone sheet of lesson 5
+      detail: '“Sheet” button at the top of the session: the full lesson, the method, guided examples and worked exercises'
+    - titre: Microsoft, Excel help
+      detail: Official documentation of functions and commands
+- titre: Check
+  intro: Answer without rereading the recap. Every answer is explained.
+  questions:
+  - q: For Excel, what is a date?
+    options:
+    - A whole number of days, its serial number
+    - A text
+    - A formula
+    pourquoi:
+      rappel: 01/01/1900 is 1, and each day adds 1.
+      formule: \text{date} = \text{serial number}
+      exemple: 01/01/2026 is day number 46023.
+  - q: A2 holds 15/03/2026. What does <code>=DATE(YEAR(A2)+1,MONTH(A2),DAY(A2))</code> give?
+    options:
+    - 15/03/2027
+    - 16/03/2026
+    - 15/04/2026
+    pourquoi:
+      rappel: DATE builds a date from a year, a month and a day; YEAR, MONTH and DAY take it apart.
+      formule: \text{DATE(2026 + 1, 3, 15)}
+      exemple: The anniversary date of a one-year policy.
+  - q: What does <code>=EOMONTH("15/03/2026",1)</code> return?
+    options:
+    - 31/03/2026
+    - 30/04/2026
+    - 15/04/2026
+    pourquoi:
+      rappel: EOMONTH returns the last day of the month, shifted by the number of months given.
+      formule: \text{EOMONTH(date, 1)}
+      exemple: '1 month later: end of April, the 30th.'
+      piege: 31/03/2026 matches a shift of 0 months.
+  - q: A date entered as “15.03.2026” stays left-aligned. What does <code>=A2+30</code> give?
+    options:
+    - '#VALEUR!'
+    - 14/04/2026
+    - 15.03.2056
+    pourquoi:
+      rappel: 'With dots, the entry is text, not a date: it cannot be added to.'
+      formule: \text{text} + 30 \to \text{\#VALUE!}
+      exemple: Re-entered as 15/03/2026, it gives 14/04/2026.
+- titre: By hand
+  intro: 'Actu-Basics Insurance, a fictitious company, enters a one-year policy that starts on 10/02/2026 in A2. Given that 01/01/2026 has serial number 46023, give: (1) the serial number of A2; (2) the number of days covered until the anniversary date; (3) the day of the month returned by <code>=DAY(EOMONTH(A2,0))</code>; (4) the number of days between A2 and the end of its month.'
+  donnees:
+    entetes:
+    - Marker
+    - Value
+    lignes:
+    - - Serial of 01/01/2026
+      - '46023'
+    - - Start date (A2)
+      - 10/02/2026
+  champs:
+  - libelle: (1) Serial number
+  - libelle: (2) Days covered
+  - libelle: (3) Last day of the month
+  - libelle: (4) Days to the end of the month
+  solution: '(1) 31 days in January, then 9 days to 10 February: $46023 + 31 + 9 = 46063$. $\quad$ (2) From 10/02/2026 to 10/02/2027, 2026 is not a leap year: 365 days. $\quad$ (3) February 2026 has 28 days. $\quad$ (4) $28 - 10 = 18$ days.'
+- titre: Vocabulary
+  intro: 'Tap a card: the French term and a job-interview sentence.'

@@ -268,6 +268,7 @@ def test_chaque_animation_a_un_exemple_et_un_nombre_d_etapes(nom):
     ("nettoyer_table", {**EXEMPLES["nettoyer_table"][0], "corriger": {"ligne": 0, "colonne": 1, "valeur": "3"}}),
     ("erreur_standard_n", {**EXEMPLES["erreur_standard_n"][0], "tailles": [144, 36]}),
     ("sondages_repetes", {**EXEMPLES["sondages_repetes"][0], "oui": [0, 188, 224, 205, 201]}),
+    ("sondages_repetes", {**EXEMPLES["sondages_repetes"][0], "unite": ""}),
     ("marge_sondage", {**EXEMPLES["marge_sondage"][0], "seuil": 70}),
     ("variance_proportion", {"lectures": [0.5]}),
     ("groupes_sur_droite", {**EXEMPLES["groupes_sur_droite"][0], "groupes": EXEMPLES["groupes_sur_droite"][0]["groupes"][::-1]}),
