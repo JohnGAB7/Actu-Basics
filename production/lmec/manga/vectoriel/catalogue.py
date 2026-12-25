@@ -605,6 +605,10 @@ from .catalogue_exploration import EXPLORATION  # noqa: E402  (nettoyer un table
 
 ANIMATIONS.update(EXPLORATION)
 
+from .catalogue_lois import LOIS  # noqa: E402  (lois du khi-deux, de Student et de Fisher : fichier à part)
+
+ANIMATIONS.update(LOIS)
+
 
 def moyenne_ecart(valeurs) -> tuple[float, float]:
     """Moyenne et écart-type d'une série complète (division par n), convention de la vidéo 9."""

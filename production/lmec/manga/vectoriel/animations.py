@@ -4100,3 +4100,7 @@ ANIMATIONS.update({f.__name__: f for f in (carre_complete, paraboles_discriminan
 from sondages import SONDAGES  # noqa: E402  (erreur standard et marge d'erreur : fichier à part)
 
 ANIMATIONS.update(SONDAGES)
+
+from lois_echantillon import LOIS  # noqa: E402  (lois du khi-deux, de Student et de Fisher : fichier à part)
+
+ANIMATIONS.update(LOIS)
