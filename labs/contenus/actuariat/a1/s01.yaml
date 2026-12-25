@@ -69,9 +69,9 @@ fiche:
           - formule: "a_{\\overline{n}|}(1-v)=v(1-v^n),\\qquad 1-v=\\frac{i}{1+i}=iv"
             explication: "En multipliant la somme v+v²+…+vⁿ par (1-v), les termes intermédiaires s'annulent : il reste v-v^{n+1}. Comme 1-v=iv, on obtient a_{n|}=(1-vⁿ)/i."
       - titre: "5. Annuité certaine due"
-        contenu: "L'annuité due verse les mêmes n paiements unitaires aux dates 0 ; 1 ; … ; n−1 : chaque paiement est avancé d'une période par rapport à l'annuité immédiate. Sa valeur actuelle est 1+v+…+v^{n-1}. Elle vaut (1-vⁿ)/d pour d non nul, ou (1+i)a_{n|}. La relation multiplicative est un contrôle puissant : si elle échoue, les dates de paiement ou l'indexation de la somme ont probablement été mal posées."
+        contenu: "L'annuité due verse les mêmes n paiements unitaires aux dates 0 ; 1 ; … ; n−1 : chaque paiement est avancé d'une période par rapport à l'annuité immédiate. Sa valeur actuelle est 1+v+…+v^{n-1}. Elle vaut (1-vⁿ)/d pour d non nul, ou (1+i)·a_{n|}. La relation multiplicative est un contrôle puissant : si elle échoue, les dates de paiement ou l'indexation de la somme ont probablement été mal posées."
         formules:
-          - formule: "\\ddot{a}_{\\overline{n}|}=\\sum_{k=0}^{n-1}v^k=\\frac{1-v^n}{d}=(1+i)a_{\\overline{n}|}"
+          - formule: "\\ddot{a}_{\\overline{n}|}=\\sum_{k=0}^{n-1}v^k=\\frac{1-v^n}{d}=(1+i)\\cdot a_{\\overline{n}|}"
             explication: "Le double point indique des paiements en début de période. La valeur est supérieure à l'annuité immédiate pour i>0."
           - formule: "\\ddot{a}_{\\overline{n}|}=n,\\quad i=0"
             explication: "À taux nul, les n paiements effectués aux dates 0 à n−1 valent chacun 1 à la date 0 : la valeur actuelle est n."
@@ -161,7 +161,7 @@ fiche:
         enonce: "Un loyer de 900 unités est payé au début de chaque année pendant 5 ans. Au taux annuel effectif de 3 %, calculer sa valeur actuelle."
         corrige:
           - "Les dates de paiement sont 0 ; 1 ; 2 ; 3 ; 4 : il s'agit d'une annuité due."
-          - "ä_{5|}=(1+i)a_{5|}=(1,03)×(1−1,03⁻⁵)/0,03."
+          - "ä_{5|}=(1+i)·a_{5|}=(1,03)×(1−1,03⁻⁵)/0,03."
           - "La valeur actuelle est 900×ä_{5|}≈4 245,4 unités (arrondi au dixième)."
         feedback: "Un paiement au début de la première année n'est pas actualisé. Si tu utilises a_{5|}, tu décales à tort le premier loyer d'un an."
       - titre: "Niveau avancé — flux irréguliers"
@@ -212,7 +212,7 @@ fiche:
       - "Capitalisation : multiplier par (1+i)^t ; actualisation : multiplier par v^t."
       - "$v=\\frac{1}{1+i}$, d=i/(1+i), δ=ln(1+i)."
       - "Annuité immédiate : paiements aux dates 1,…,n ; annuité due : dates 0,…,n−1."
-      - "ä_{n|}=(1+i)a_{n|} ; pour i=0, les deux annuités valent n."
+      - "ä_{n|}=(1+i)·a_{n|} ; pour i=0, les deux annuités valent n."
       - "Toujours annoncer la date d'évaluation, la périodicité, le taux et la convention de signe."
     glossaire:
       - {terme_fr: "Intérêt composé", terme_en: "Compound interest", definition: "Intérêt calculé sur le capital augmenté des intérêts déjà accumulés."}
@@ -252,13 +252,13 @@ etapes:
           piege: >-
             $i\,(1+i)$ capitalise l'intérêt au lieu de l'actualiser. $1+i$ est un facteur d'accumulation (accumulation factor), pas un taux.
       - q: 'Quelle relation lie l''annuité due $\ddot{a}_{\overline{n}|}$ et l''annuité immédiate $a_{\overline{n}|}$ ?'
-        options: ['$\ddot{a}_{\overline{n}|} = (1+i)\,a_{\overline{n}|}$', '$\ddot{a}_{\overline{n}|} = v\,a_{\overline{n}|}$', '$\ddot{a}_{\overline{n}|} = a_{\overline{n}|} - 1$']
+        options: ['$\ddot{a}_{\overline{n}|} = (1+i) \cdot a_{\overline{n}|}$', '$\ddot{a}_{\overline{n}|} = v \cdot a_{\overline{n}|}$', '$\ddot{a}_{\overline{n}|} = a_{\overline{n}|} - 1$']
         reponse: 0
         pourquoi:
           rappel: >-
             L'annuité due paie les mêmes montants que l'immédiate, mais chacun un an plus tôt. Chaque terme est donc moins actualisé, d'un facteur $1+i$.
           formule: |-
-            \begin{gathered} \ddot{a}_{\overline{n}|} = \sum_{k=0}^{n-1} v^k = (1+i)\sum_{k=1}^{n} v^k \\[4pt] \ddot{a}_{\overline{n}|} = (1+i)\,a_{\overline{n}|} \end{gathered}
+            \begin{gathered} \ddot{a}_{\overline{n}|} = \sum_{k=0}^{n-1} v^k = (1+i)\sum_{k=1}^{n} v^k \\[4pt] \ddot{a}_{\overline{n}|} = (1+i) \cdot a_{\overline{n}|} \end{gathered}
           exemple: >-
             À 2,5 % sur 3 ans : $a_{\overline{3}|} = 2{,}8560$ et $\ddot{a}_{\overline{3}|} = 1{,}025 \times 2{,}8560 = 2{,}9274$.
           piege: >-
@@ -321,7 +321,7 @@ etapes:
       - formule: |
           \begin{gathered}
           a_{\overline{n}|} = \sum_{k=1}^{n} v^k = \frac{1 - v^n}{i} \\[6pt]
-          \ddot{a}_{\overline{n}|} = \sum_{k=0}^{n-1} v^k = \frac{1 - v^n}{d} = (1+i)\,a_{\overline{n}|}
+          \ddot{a}_{\overline{n}|} = \sum_{k=0}^{n-1} v^k = \frac{1 - v^n}{d} = (1+i) \cdot a_{\overline{n}|}
           \end{gathered}
       - p: >-
           Plus généralement, la <b>valeur actuelle</b> <i>(present value)</i> d'une suite de flux $C_t$ est la somme
@@ -430,7 +430,7 @@ etapes:
       - {nom: '$v^{10}$ vaut 0,78120 à 2,5 %', expr: "abs(discount_factor(0.025, 10) - 0.78120) < 0.00001"}
       - {nom: '$a_{\overline{10}|}$ vaut 8,75206 à 2,5 %', expr: "abs(annuity_immediate(10, 0.025) - 8.75206) < 0.00001"}
       - {nom: '$\ddot{a}_{\overline{10}|}$ vaut 8,97087 à 2,5 %', expr: "abs(annuity_due(10, 0.025) - 8.97087) < 0.00001"}
-      - {nom: '$\ddot{a}_{\overline{n}|} = (1+i)\,a_{\overline{n}|}$', expr: "abs(annuity_due(20, 0.04) - 1.04 * annuity_immediate(20, 0.04)) < 1e-9"}
+      - {nom: '$\ddot{a}_{\overline{n}|} = (1+i) \cdot a_{\overline{n}|}$', expr: "abs(annuity_due(20, 0.04) - 1.04 * annuity_immediate(20, 0.04)) < 1e-9"}
       - {nom: 'Avec $i = 0$, $a_{\overline{n}|} = n$', expr: "abs(annuity_immediate(7, 0) - 7) < 1e-12"}
       - {nom: '1 000 € à 5 ans et 500 € à 10 ans valent 1 274,45 €', expr: "abs(present_value({5: 1000, 10: 500}, 0.025) - 1274.45) < 0.01"}
 
