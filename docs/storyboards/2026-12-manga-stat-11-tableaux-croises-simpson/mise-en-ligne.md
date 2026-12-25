@@ -1,10 +1,10 @@
 # Fiche de mise en ligne · Parcours statistique, vidéo 11
 ## « Tableaux croisés, pourcentages conditionnels et paradoxe de Simpson »
 
-- **Rendu** : run GitHub Actions 51513819251 (24/12/2026). FR 21 min 48 s (voix Qwen3), EN 22 min 03 s (voix Chatterbox). Volume −14,4 et −14,8 LUFS. Les 34 calculs sont vérifiés par la machine.
-- **Artefacts** (jusqu'au 07/01/2027) : `apercu-546-2026-12-manga-stat-11-tableaux-croises-simpson-fr` et `-en` (vidéo, miniature, sous-titres). Les mêmes fichiers sont dans la bibliothèque du compte principal.
+- **Rendu à publier** : run GitHub Actions 51772309761 (25/12/2026), rendu 51752520909 sans les sons de craie (DEC-123). FR 23 min 15 s (voix Qwen3), EN 23 min 36 s (voix Chatterbox). Volume −14,4 et −14,8 LUFS. Les 38 calculs sont vérifiés par la machine. Remplace le rendu 51513819251 du 24/12, à ne plus publier : signe × partout et démonstrations écrites au tableau, étape par étape (DEC-119, DEC-120).
+- **Artefacts** (jusqu'au 24/01/2027) : `apercu-723-2026-12-manga-stat-11-tableaux-croises-simpson-fr` et `-en` (vidéo, miniature, sous-titres). Les mêmes fichiers sont dans la bibliothèque du compte principal.
 - **Statut** : validée d'office (DEC-101), pas encore regardée par JG.
-- **Date** : à fixer par le fil Diffusion dans `contenus/calendrier-publication.md`, après la vidéo 10. FR et EN le même jour ; les Shorts jamais avant la vidéo longue (DEC-111).
+- **Date** : 31/12/2026, FR 10 h et EN 16 h (Bruxelles), créneau du fil Diffusion. FR et EN le même jour ; les Shorts jamais avant la vidéo longue (DEC-111).
 
 ## Réglages communs
 - Visibilité publique ; « Non, cette vidéo n'est pas conçue pour les enfants » ; catégorie Éducation.
@@ -39,14 +39,14 @@ Chapitres
 3:15 Ligne, colonne ou total : trois pourcentages
 4:57 Exercices corrigés 1.1 et 1.2
 6:56 Chapitre 2 : lien et taux total
-10:03 Exercices corrigés 2.1 et 2.2
-12:00 Chapitre 3 : le paradoxe de Simpson
-13:33 Pourquoi l'ordre s'inverse
-15:54 Cas réel : les admissions de Berkeley, 1973
-17:44 Exercice corrigé 3.1
-18:32 Exercice de synthèse, type examen
-20:32 Résumé
-21:03 À retenir et suite du parcours
+10:37 Exercices corrigés 2.1 et 2.2
+12:34 Chapitre 3 : le paradoxe de Simpson
+14:07 Pourquoi l'ordre s'inverse
+17:20 Cas réel : les admissions de Berkeley, 1973
+19:10 Exercice corrigé 3.1
+19:58 Exercice de synthèse, type examen
+21:58 Résumé
+22:29 À retenir et suite du parcours
 
 Fiche-résumé gratuite en PDF : (lien à ajouter quand la fiche sera publiée sur le site)
 
@@ -69,7 +69,7 @@ ACTU-BASICS · Éveiller par les chiffres.
 
 **Commentaire épinglé**
 ```
-Exercice type examen (agences fictives). Nord : 45 dossiers simples sur 50 réglés à temps, et 60 complexes sur 150. Sud : 128 simples sur 160, et 12 complexes sur 40. (a) Quelle agence travaille le mieux ? (b) Quel est son taux standardisé, moitié simples et moitié complexes ? Réponds en commentaire, la correction commence à 19:12.
+Exercice type examen (agences fictives). Nord : 45 dossiers simples sur 50 réglés à temps, et 60 complexes sur 150. Sud : 128 simples sur 160, et 12 complexes sur 40. (a) Quelle agence travaille le mieux ? (b) Quel est son taux standardisé, moitié simples et moitié complexes ? Réponds en commentaire, la correction commence à 20:38.
 ```
 
 **Facebook** (légende courte, lien YouTube à ajouter)
@@ -105,14 +105,14 @@ Chapters
 3:14 Row, column or total: three percentages
 4:57 Solved exercises 1.1 and 1.2
 6:59 Chapter 2: links and overall rates
-10:09 Solved exercises 2.1 and 2.2
-12:08 Chapter 3: Simpson's paradox
-13:39 Why the order flips
-16:04 Real case: Berkeley admissions, 1973
-17:56 Solved exercise 3.1
-18:41 Final exam-style exercise
-20:47 Summary
-21:21 Key takeaway and what comes next
+10:44 Solved exercises 2.1 and 2.2
+12:43 Chapter 3: Simpson's paradox
+14:14 Why the order flips
+17:37 Real case: Berkeley admissions, 1973
+19:29 Solved exercise 3.1
+20:14 Final exam-style exercise
+22:20 Summary
+22:54 Key takeaway and what comes next
 
 Free PDF summary sheet: (link to add once published on the website)
 
@@ -133,7 +133,7 @@ ACTU-BASICS · Enlightening through numbers.
 
 **Pinned comment**
 ```
-Exam-style exercise (fictional branches). North: 45 simple files out of 50 settled on time, and 60 complex files out of 150. South: 128 simple files out of 160, and 12 complex files out of 40. (a) Which branch works better? (b) What is its standardised rate, half simple and half complex? Answer in the comments, the solution starts at 19:18.
+Exam-style exercise (fictional branches). North: 45 simple files out of 50 settled on time, and 60 complex files out of 150. South: 128 simple files out of 160, and 12 complex files out of 40. (a) Which branch works better? (b) What is its standardised rate, half simple and half complex? Answer in the comments, the solution starts at 20:51.
 ```
 
 **Facebook** (short caption, add the YouTube link)
@@ -146,7 +146,7 @@ Better with beginners, better with advanced students, and yet worse overall: thi
 
 ## Shorts longs (2 par langue, 9:16, sans logo, sous-titres dans l'image)
 
-Run 51557773042, artefact `shorts-2026-12-manga-stat-11-tableaux-croises-simpson` (30 jours). Mêmes fichiers pour YouTube Shorts, TikTok et Instagram ; « vidéo associée » réglée sur la vidéo longue.
+Run 51772787172 (25/12/2026), artefact `shorts-2026-12-manga-stat-11-tableaux-croises-simpson` (jusqu'au 24/01/2027). Mêmes fichiers pour YouTube Shorts, TikTok et Instagram ; « vidéo associée » réglée sur la vidéo longue.
 
 | Short | Français | English |
 |---|---|---|
