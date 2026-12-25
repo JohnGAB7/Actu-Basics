@@ -45,6 +45,17 @@ def test_calcul_a3_s02_coherent_avec_le_tableau():
         assert abs(c["valeur"] - attendu[c["cle"]]) < 1e-6, c["cle"]
 
 
+def test_calcul_a3_s03_coherent_avec_le_tableau():
+    s = charger_seance("a3/s03")
+    calc = next(e for e in s["etapes"] if e["type"] == "calcul")
+    lx = [int(v.replace(" ", "")) for v in calc["donnees"]["lignes"][0][1:]]
+    v = 1 / (1 + s["taux"])
+    due = sum(v**k * lx[k] for k in range(3)) / lx[0]
+    diff = v**3 * lx[3] / lx[0]
+    attendu = {"due": due, "diff": diff, "imm": due - 1 + diff}
+    for c in calc["champs"]:
+        assert abs(c["valeur"] - attendu[c["cle"]]) < 1e-6, c["cle"]
+
 def test_calcul_a1_s01():
     import math
     s = charger_seance("a1/s01")

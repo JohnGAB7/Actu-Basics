@@ -1421,3 +1421,49 @@ def test_excel_6_01_s06_calcul():
     assert v["gros"] == sum(l["Prime"] for l in t if taille(l["Prime"]) == "Gros")
     assert v["petit"] == sum(l["Prime"] for l in t if taille(l["Prime"]) == "Petit")
     assert isclose(v["commission"], total * 0.08) and isclose(v["commission_10"], total * 0.10)
+
+
+def test_a3_s03_positionnement():
+    with lab("actuariat"):
+        q = c.charger_seance("a3/s03")["etapes"][0]["questions"]
+    assert q[0]["options"][q[0]["reponse"]] == f"{100 * (1 + 1 / 1.05 + 1 / 1.05 ** 2):.2f} €".replace(".", ",")
+    assert q[1]["options"][q[1]["reponse"]] == f"{950 / 1000:.2f}".replace(".", ",")
+    assert q[2]["options"][q[2]["reponse"]] == f"{0.05 / 1.05:.4f}".replace(".", ",")
+
+
+def test_a3_s03_fiche_chiffres():
+    """Les chiffres de la fiche A3 s03, recalculés."""
+    K, S, G, C = 1000450.59, 0.999106875782, 0.999549614043, 1.103798111448
+    l = lambda x: K * S ** x * G ** (C ** x)
+    ad = lambda x, i, n=None: sum((1 + i) ** -k * l(x + k) / l(x) for k in range(116 - x if n is None else n))
+    A = lambda x, i: sum((1 + i) ** -(k + 1) * (l(x + k) - l(x + k + 1)) / l(x) for k in range(116 - x))
+    E = lambda x, n, i: (1 + i) ** -n * l(x + n) / l(x)
+    d = 0.025 / 1.025
+    assert round(ad(65, 0.025), 4) == 11.0306 and round(ad(40, 0.025), 4) == 22.1184 and round(ad(75, 0.025), 4) == 6.9547
+    assert round(ad(65, 0.025, 10), 4) == 7.6504 and round(E(65, 10, 0.025) * ad(75, 0.025), 4) == 3.3802
+    assert isclose(ad(65, 0.025, 10) + E(65, 10, 0.025) * ad(75, 0.025), ad(65, 0.025))
+    assert isclose((1 - A(65, 0.025)) / d, ad(65, 0.025)) and round(d, 6) == 0.024390
+    assert round(ad(65, 0.01), 4) == 12.3102 and round(ad(65, 0), 3) == 13.316
+    assert round(ad(65, 0.025, 3), 4) == 2.8416 and round(ad(65, 0.025, 3) - 1 + E(65, 3, 0.025), 4) == 2.6836
+    assert round(1 + 1 / 1.025 + 1 / 1.025 ** 2, 4) == 2.9274
+    assert round(12000 * ad(65, 0.025)) == 132367 and round(12000 * ad(65, 0.01)) == 147722
+    assert round(12000 * ad(65, 0.01)) - round(12000 * ad(65, 0.025)) == 15355
+    assert round(200000 / ad(65, 0.025)) == 18131 and round(12000 * (ad(65, 0.025) - 1)) == 120367
+    assert round(E(45, 20, 0.025), 4) == 0.4725 and round(E(45, 20, 0.025) * ad(65, 0.025), 4) == 5.2117
+    assert round(12000 * E(45, 20, 0.025) * ad(65, 0.025)) == 62541
+    j = 1.025 ** 2 - 1
+    var_y = (A(65, j) - A(65, 0.025) ** 2) / d ** 2
+    assert round(var_y, 2) == 27.11 and round(var_y ** 0.5, 2) == 5.21
+    v = 1 / 1.05
+    q = [0.1, 0.3, 0.4, 0.2]
+    A0 = sum(v ** (k + 1) * p for k, p in enumerate(q))
+    A20 = sum(v ** (2 * k + 2) * p for k, p in enumerate(q))
+    a0 = 1 + v * 0.9 + v ** 2 * 0.6 + v ** 3 * 0.2
+    assert round(a0, 4) == 2.5741 and isclose((1 - A0) / (0.05 / 1.05), a0) and round(1 + v * 0.9, 4) == 1.8571
+    var = (A20 - A0 ** 2) / (0.05 / 1.05) ** 2
+    assert round(var, 4) == 0.6604 and round(var ** 0.5, 4) == 0.8127
+    ys = [sum(v ** j for j in range(k + 1)) for k in range(4)]
+    assert isclose(sum(y * y * p for y, p in zip(ys, q)) - sum(y * p for y, p in zip(ys, q)) ** 2, var)
+    assert [round(y, 4) for y in ys] == [1, 1.9524, 2.8594, 3.7232]
+    assert round(1 + 0.98 / 1.04 + 0.95 / 1.04 ** 2, 4) == 2.8206 and round(100 * (1 + 0.98 / 1.04 + 0.95 / 1.04 ** 2), 2) == 282.06
+    assert round(1 - 0.04 / 1.04 * 15, 4) == 0.4231
