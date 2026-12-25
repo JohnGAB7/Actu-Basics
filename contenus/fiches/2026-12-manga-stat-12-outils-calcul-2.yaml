@@ -3,7 +3,7 @@
 # Compétences : M0.03 (repère), M1.02 (équations et droites), M1.03 (puissances et racines), M1.04 (exponentielle et
 # logarithme), M1.05 (factorielle et suites géométriques).
 # Prérequis : vidéo 4 (fractions, règle de trois, puissances de 10, symbole somme).
-# Notations reprises par les vidéos 13 et 14 : y = a x + b, a = pente, b = ordonnée à l'origine ; ln = logarithme népérien,
+# Notations reprises par les vidéos 13 et 14 : y = a × x + b (signe × toujours écrit, DEC-120), a = pente, b = ordonnée à l'origine ; ln = logarithme népérien,
 # log₁₀ toujours écrit avec sa base. Exemples neufs (DEC-054) : prix d'une course à moto, message transmis, épargne.
 # Images : banque existante (décors gare-routiere, kiosque-journaux, bureau-executif, salle-de-classe ; objets moto-taxi,
 # smartphone, tirelire). Clip d'ouverture de JG (DEC-070) : moto-taxi-gare.
@@ -126,9 +126,9 @@ pages:
     titre: {fr: "DÉFINITION", en: "DEFINITION"}
     sous_titre: {fr: "équation d'une droite", en: "equation of a line"}
     hypotheses:
-      fr: "Une droite non verticale est l'ensemble des points\nM (x ; y) tels que y = a x + b, avec a et b fixés.\na est la pente : ce que gagne y quand x augmente de 1.\nb est l'ordonnée à l'origine : la valeur de y quand x = 0."
-      en: "A non-vertical line is the set of points M (x, y)\nsuch that y = a x + b, with a and b fixed.\na is the slope: what y gains when x increases by 1.\nb is the intercept: the value of y when x = 0."
-    formule: 'y=a\,x+b\qquad\qquad a=\dfrac{y_2-y_1}{x_2-x_1}'
+      fr: "Une droite non verticale est l'ensemble des points\nM (x ; y) tels que y = a × x + b, avec a et b fixés.\na est la pente : ce que gagne y quand x augmente de 1.\nb est l'ordonnée à l'origine : la valeur de y quand x = 0."
+      en: "A non-vertical line is the set of points M (x, y)\nsuch that y = a × x + b, with a and b fixed.\na is the slope: what y gains when x increases by 1.\nb is the intercept: the value of y when x = 0."
+    formule: 'y=a\times x+b\qquad\qquad a=\dfrac{y_2-y_1}{x_2-x_1}'
     lecture: {fr: "Pente : variation de y divisée par variation de x", en: "Slope: change in y divided by change in x"}
     voix:
       fr: ["Définition. Une droite qui n'est pas verticale est l'ensemble des points qui vérifient une équation de la forme y égale a fois x, plus b. Le nombre a s'appelle la pente. C'est ce que gagne y quand x augmente de un. Le nombre b s'appelle l'ordonnée à l'origine. C'est la valeur de y quand x vaut zéro.",
@@ -136,14 +136,23 @@ pages:
       en: ["Definition. A line that is not vertical is the set of points that satisfy an equation of the form y equals a times x, plus b. The number a is called the slope. It is what y gains when x increases by one. The number b is called the intercept. It is the value of y when x is zero.",
            "With two points of the line, the slope is the change in y divided by the change in x. For the motorcycle, a will be the price of one more kilometre, and b the price to pay before even moving."]
 
-  - type: calcul
-    titre: {fr: "DÉMONSTRATION", en: "PROOF"}
+  - type: demonstration
     sous_titre: {fr: "d'où vient la formule de la pente", en: "where the slope formula comes from"}
+    taille: 72
     lignes:
-      - {largeur: 900, tex: 'y_1=a\,x_1+b\qquad y_2=a\,x_2+b', a: [0, 0.4]}
-      - {largeur: 900, tex: 'y_2-y_1=(a\,x_2+b)-(a\,x_1+b)', a: [1, 0.1]}
-      - {largeur: 900, tex: 'y_2-y_1=a\,x_2-a\,x_1=a\,(x_2-x_1)', a: [2, 0.1]}
-    resultat: {tex: 'a=\dfrac{y_2-y_1}{x_2-x_1}', a: [3, 0.3]}
+      - {tex: 'y_1=a\times x_1+b\qquad y_2=a\times x_2+b', a: [0, 0.35]}
+      - {tex: 'y_2-y_1=(a\times x_2+b)-(a\times x_1+b)', a: [1, 0.1]}
+      - {tex: '=a\times x_2-a\times x_1=a\times(x_2-x_1)', a: [2, 0.1]}
+      - {tex: 'a=\dfrac{y_2-y_1}{x_2-x_1}', encadre: true, a: [3, 0.35]}
+    croquis:
+      - {forme: axes, a: [0, 0.1]}
+      - {forme: segment, de: [2, 18], vers: [96, 88], couleur: jaune, a: [0, 0.2]}
+      - {forme: cercle, centre: [25, 35], rayon: 1.8, plein: true, a: [0, 0.4]}
+      - {forme: cercle, centre: [75, 72], rayon: 1.8, plein: true, a: [0, 0.65]}
+      - {forme: segment, de: [25, 35], vers: [75, 35], pointille: true, couleur: bleu, a: [3, 0.1]}
+      - {forme: segment, de: [75, 35], vers: [75, 72], pointille: true, couleur: orange, a: [3, 0.3]}
+      - {forme: formule, tex: 'x_2-x_1', position: [50, 24], hauteur: 46, largeur: 160, couleur: bleu, a: [3, 0.2]}
+      - {forme: formule, tex: 'y_2-y_1', position: [94, 52], hauteur: 46, largeur: 160, couleur: orange, a: [3, 0.4]}
     voix:
       fr: ["D'où vient cette formule ? Prenons deux points de la même droite. Chacun vérifie l'équation. Pour le premier, y un égale a fois x un, plus b. Pour le second, y deux égale a fois x deux, plus b.",
            "On soustrait la première égalité de la seconde. Le nombre b apparaît deux fois, une fois avec plus, une fois avec moins.",
@@ -177,10 +186,11 @@ pages:
            "The line crosses the vertical axis at two hundred. This is the intercept, the pick-up charge. The equation is y equals one hundred and fifty x, plus two hundred."]
 
   - type: calcul
+    ecriture: main
     titre: {fr: "EXEMPLE 1.2", en: "EXAMPLE 1.2"}
     sous_titre: {fr: "calculer b, puis prévoir", en: "compute b, then predict"}
     lignes:
-      - {largeur: 900, tex: {fr: 'b=y_1-a\,x_1=500-150\times 2', en: 'b=y_1-a\,x_1=500-150\times 2'}, a: [0, 0.4]}
+      - {largeur: 900, tex: {fr: 'b=y_1-a\times x_1=500-150\times 2', en: 'b=y_1-a\times x_1=500-150\times 2'}, a: [0, 0.4]}
       - {largeur: 900, tex: 'b=500-300=200', a: [1, 0.1]}
       - {largeur: 900, tex: {fr: 'x=10\ :\ y=150\times 10+200', en: 'x=10:\ y=150\times 10+200'}, a: [2, 0.2]}
     resultat: {tex: {fr: 'y=1\,700\ \text{F}', en: 'y=1{,}700\ \text{F}'}, a: [3, 0.1]}
@@ -227,6 +237,7 @@ pages:
            "With a slope of minus one, one step to the right goes down by one. The line goes down. Remember this for correlation, where we will speak of a positive or a negative link."]
 
   - type: exercice
+    ecriture: main
     sous_titre: {fr: "exercice 1.1 · application", en: "exercise 1.1 · direct application"}
     pause: 7
     enonce:
@@ -247,6 +258,7 @@ pages:
            "The equation is y equals minus two x, plus nine. Let us check with B. Minus two times four gives minus eight, plus nine, equals one. That is correct."]
 
   - type: exercice
+    ecriture: main
     sous_titre: {fr: "exercice 1.2 · type examen", en: "exercise 1.2 · exam style"}
     pause: 8
     enonce:
@@ -299,24 +311,27 @@ pages:
       en: ["Definition. Let a be a number, and n a whole number, at least one. The number a to the power n is the product of n factors equal to a. The number n is called the exponent. For a different from zero, we add two conventions.",
            "First, a to the power zero is one. And a to the power minus n is one, divided by a to the power n. So a negative exponent does not give a negative number, it gives an inverse. For example, two to the power minus three equals one eighth."]
 
-  - type: calcul
+  - type: demonstration
     titre: {fr: "LES TROIS RÈGLES", en: "THE THREE RULES"}
-    onomatopee: " "
     sous_titre: {fr: "démontrées en comptant les facteurs", en: "proved by counting factors"}
+    taille: 72
     lignes:
-      - {largeur: 1250, tex: '2^3\times 2^4=(2\times 2\times 2)\times(2\times 2\times 2\times 2)=2^7', a: [0, 0.3]}
-      - {largeur: 1250, tex: '\dfrac{2^5}{2^3}=\dfrac{2\times 2\times 2\times 2\times 2}{2\times 2\times 2}=2\times 2=2^2', a: [1, 0.1]}
-      - {largeur: 1250, tex: '(2^3)^2=2^3\times 2^3=2^{3+3}=2^6', a: [2, 0.1]}
-    resultat: {taille: 60, tex: 'a^m a^n=a^{m+n}\qquad\dfrac{a^m}{a^n}=a^{m-n}\qquad(a^m)^n=a^{mn}', a: [3, 0.1]}
+      - {tex: '2^3\times 2^4=(2\times 2\times 2)\times(2\times 2\times 2\times 2)=2^7', a: [0, 0.3]}
+      - {tex: '\dfrac{2^5}{2^3}=\dfrac{2\times 2\times 2\times 2\times 2}{2\times 2\times 2}=2\times 2=2^2', a: [1, 0.1]}
+      - {tex: '(2^3)^2=2^3\times 2^3=2^{3+3}=2^6', a: [2, 0.1]}
+      - {tex: 'a^m\times a^n=a^{m+n}\qquad a^m\div a^n=a^{m-n}\qquad(a^m)^n=a^{m\times n}', encadre: true, a: [3, 0.05]}
+      - {tex: '2^3\times 2^{-2}=\dfrac{2\times 2\times 2}{2\times 2}=2^{3-2}', a: [4, 0.2]}
     voix:
       fr: ["Trois règles suffisent, et on les démontre en comptant les facteurs. Deux puissance trois fois deux puissance quatre, c'est trois facteurs puis quatre facteurs, donc sept. On additionne les exposants.",
            "Deux puissance cinq divisé par deux puissance trois. Trois facteurs du haut se simplifient avec les trois du bas, il en reste deux. On soustrait les exposants.",
            "Deux puissance trois, le tout au carré. C'est deux puissance trois fois deux puissance trois, donc deux puissance six. On multiplie les exposants.",
-           "Ces trois règles restent vraies pour tout nombre a non nul, et pour tous les exposants entiers. Et si m égale n, le quotient vaut un, et la règle donne a puissance zéro. Voilà pourquoi a puissance zéro vaut un."]
+           "Rien ne dépend du nombre deux, ni de trois ou quatre. Le même comptage marche avec un nombre a non nul, et des exposants m et n. Et si m égale n, le quotient vaut un, et la règle donne a puissance zéro. Voilà pourquoi a puissance zéro vaut un.",
+           "Avec un exposant négatif, on compte aussi, mais les facteurs sont au dénominateur. Deux puissance trois fois deux puissance moins deux, c'est trois facteurs en haut et deux en bas. Il en reste un, et trois moins deux donne bien un. Les règles valent donc pour tous les exposants entiers."]
       en: ["Three rules are enough, and we prove them by counting factors. Two to the third times two to the fourth means three factors then four factors, so seven. We add the exponents.",
            "Two to the fifth divided by two to the third. Three factors at the top cancel with the three at the bottom, and two remain. We subtract the exponents.",
            "Two to the third, all squared. It is two to the third times two to the third, so two to the sixth. We multiply the exponents.",
-           "These three rules remain true for any non-zero number a, and for all whole exponents, even negative ones. And if m equals n, the quotient is one, and the rule gives a to the power zero. This is why a to the power zero is one."]
+           "Nothing depends on the number two, or on three and four. The same counting works with a non-zero number a, and exponents m and n. And if m equals n, the quotient is one, and the rule gives a to the power zero. This is why a to the power zero is one.",
+           "With a negative exponent, we count as well, but the factors are in the denominator. Two to the third times two to the power minus two means three factors at the top and two at the bottom. One remains, and three minus two is indeed one. So the rules hold for all whole exponents, positive or negative."]
 
   - type: definition
     style: tableau
@@ -325,15 +340,35 @@ pages:
     hypotheses:
       fr: "Soit a un nombre positif ou nul.\nLa racine carrée de a est l'unique nombre positif ou nul dont le carré vaut a.\nLa racine n-ième de a est celui dont la puissance n vaut a."
       en: "Let a be a number, zero or positive.\nThe square root of a is the only number, zero or positive, whose square is a.\nThe nth root of a is the one whose nth power is a."
-    formule: '\sqrt{a}=a^{1/2}\qquad \sqrt[n]{a}=a^{1/n}\qquad \sqrt{a\,b}=\sqrt{a}\,\sqrt{b}'
+    formule: '\sqrt{a}=a^{1/2}\qquad \sqrt[n]{a}=a^{1/n}\qquad \sqrt{a\times b}=\sqrt{a}\times\sqrt{b}'
     lecture: {fr: "Une racine est une puissance d'exposant fractionnaire", en: "A root is a power with a fractional exponent"}
     voix:
       fr: ["Définition. Soit a un nombre positif ou nul. Sa racine carrée est l'unique nombre positif ou nul dont le carré vaut a. De même, sa racine d'ordre n est celui dont la puissance n vaut a.",
-           "On l'écrit aussi avec un exposant un demi. Pourquoi ? Parce que a puissance un demi, le tout au carré, donne a puissance un demi fois deux, donc a puissance un. C'est bien la définition de la racine. Et la racine d'un produit est le produit des racines."]
+           "On l'écrit aussi avec un exposant un demi. Pourquoi ? Parce que a puissance un demi, le tout au carré, donne a puissance un demi fois deux, donc a puissance un. C'est bien la définition de la racine. Enfin, la racine d'un produit est le produit des racines, et on va le démontrer."]
       en: ["Definition. Let a be a number, zero or positive. Its square root is the only number, zero or positive, whose square is a. In the same way, its root of order n is the one whose power n is a.",
-           "We also write it with an exponent of one half. Why? Because a to the one half, all squared, gives a to the power one half times two, so a to the power one. This is exactly the definition of the root. And the root of a product is the product of the roots."]
+           "We also write it with an exponent of one half. Why? Because a to the one half, all squared, gives a to the power one half times two, so a to the power one. This is exactly the definition of the root. Finally, the root of a product is the product of the roots, and we are going to prove it."]
+
+  - type: demonstration
+    sous_titre: {fr: "la racine d'un produit", en: "the root of a product"}
+    enonce: {fr: "Soit a et b deux nombres positifs ou nuls.", en: "Let a and b be two numbers, zero or positive."}
+    taille: 76
+    lignes:
+      - {tex: '(\sqrt{a}\times\sqrt{b})^2=\sqrt{a}\times\sqrt{b}\times\sqrt{a}\times\sqrt{b}', a: [1, 0.15]}
+      - {tex: '=(\sqrt{a})^2\times(\sqrt{b})^2=a\times b', retrait: 120, a: [2, 0.15]}
+      - {tex: '\sqrt{a}\times\sqrt{b}\geq 0', a: [3, 0.1]}
+      - {tex: '\sqrt{a\times b}=\sqrt{a}\times\sqrt{b}', encadre: true, a: [3, 0.5]}
+    voix:
+      fr: ["Prenons deux nombres a et b, positifs ou nuls. Pour savoir si racine de a fois racine de b est la racine de a fois b, il suffit de revenir à la définition. Son carré doit valoir a fois b.",
+           "Élever au carré, c'est multiplier le nombre par lui-même. On obtient racine de a, fois racine de b, fois racine de a, fois racine de b.",
+           "Dans un produit, on peut changer l'ordre des facteurs. On regroupe les deux racines de a, puis les deux racines de b. Le carré de racine de a vaut a, celui de racine de b vaut b. Il reste a fois b.",
+           "De plus, un produit de deux nombres positifs ou nuls est positif ou nul. Or un seul nombre positif ou nul a pour carré a fois b, c'est sa racine. Les deux écritures désignent donc le même nombre."]
+      en: ["Take two numbers a and b, zero or positive. To know whether the root of a times the root of b is the root of a times b, we just go back to the definition. Its square must be a times b.",
+           "Squaring means multiplying the number by itself. We get the root of a, times the root of b, times the root of a, times the root of b.",
+           "In a product, we can change the order of the factors. We group the two roots of a, then the two roots of b. The square of the root of a is a, and the square of the root of b is b. What remains is a times b.",
+           "Also, a product of two numbers that are zero or positive is zero or positive. But only one such number has a times b as its square, and it is the root. So both expressions are the same number."]
 
   - type: calcul
+    ecriture: main
     titre: {fr: "EXEMPLE 2.1", en: "EXAMPLE 2.1"}
     sous_titre: {fr: "une hausse de 44 % en deux ans", en: "a 44% rise in two years"}
     cartouche: {fr: "Un loyer augmente de 44 % en deux ans : quelle hausse par an ?", en: "A rent rises by 44% in two years: what rise per year?"}
@@ -363,6 +398,7 @@ pages:
            "But seven squared is forty-nine, not twenty-five. Roots respect products, not sums. We add first, twenty-five, then take the root, five. This is why the standard deviation of a sum is not the sum of the standard deviations."]
 
   - type: exercice
+    ecriture: main
     sous_titre: {fr: "exercice 2.1 · application", en: "exercise 2.1 · direct application"}
     pause: 7
     enonce:
@@ -388,7 +424,7 @@ pages:
     hypotheses:
       fr: "Une suite est une liste numérotée de nombres : u0, u1, u2, u3…\nElle est géométrique de raison q si chaque terme est le précédent multiplié par le même nombre q."
       en: "A sequence is a numbered list of numbers: u0, u1, u2, u3…\nIt is geometric with ratio q if each term is the previous one multiplied by the same number q."
-    formule: 'u_{n+1}=q\,u_n\qquad\Rightarrow\qquad u_n=u_0\,q^n'
+    formule: 'u_{n+1}=q\times u_n\qquad\Rightarrow\qquad u_n=u_0\times q^n'
     lecture: {fr: "n multiplications par q, depuis le terme de départ", en: "n multiplications by q, from the starting term"}
     voix:
       fr: ["Définition. Une suite est une liste numérotée de nombres, u zéro, u un, u deux, et ainsi de suite. Elle est géométrique, de raison q, si chaque terme est égal au précédent multiplié par le même nombre q.",
@@ -435,6 +471,24 @@ pages:
            "Now subtract. Three, nine, twenty-seven and eighty-one are in both lines, so they cancel. Only the two ends remain, two hundred and forty-three minus one.",
            "Three S minus S is two S. So S equals two hundred and forty-two divided by two, which is one hundred and twenty-one people. With a ratio q different from one, the same reasoning gives the general formula."]
 
+  - type: demonstration
+    sous_titre: {fr: "la même somme, avec une raison q", en: "the same sum, with a ratio q"}
+    taille: 72
+    lignes:
+      - {tex: 'S=1+q+q^2+\cdots+q^n', a: [0, 0.3]}
+      - {tex: 'q\times S=q+q^2+\cdots+q^n+q^{n+1}', a: [1, 0.1]}
+      - {tex: 'q\times S-S=(q-1)\times S=q^{n+1}-1', a: [2, 0.2]}
+      - {tex: 'S=\dfrac{q^{n+1}-1}{q-1}\qquad (q\neq 1)', encadre: true, a: [3, 0.1]}
+    voix:
+      fr: ["Refaisons ce calcul avec des lettres. La somme S part de un, puis on ajoute q, q au carré, et ainsi de suite, jusqu'à q puissance n.",
+           "On multiplie chaque terme par q. Un devient q, q devient q au carré, et le dernier terme, q puissance n, devient q puissance n plus un.",
+           "On soustrait. Tous les termes de q à q puissance n s'annulent. Il reste q puissance n plus un, moins un. À gauche, q fois S moins une fois S, cela fait q moins un, le tout fois S.",
+           "La raison q est différente de un, donc q moins un n'est pas nul, et on peut diviser. Voilà la formule. Si q vaut un, chaque terme vaut un, et la somme est simplement n plus un."]
+      en: ["Let us redo this computation with letters. The sum S starts with one, then we add q, q squared, and so on, up to q to the power n.",
+           "We multiply each term by q. One becomes q, q becomes q squared, and the last term, q to the power n, becomes q to the power n plus one.",
+           "We subtract. All the terms from q to q to the power n cancel. What remains is q to the power n plus one, minus one. On the left, q times S minus one times S makes q minus one, all times S.",
+           "The ratio q is different from one, so q minus one is not zero, and we can divide. Here is the formula. If q is one, each term is one, and the sum is simply n plus one."]
+
   - type: definition
     style: tableau
     titre: {fr: "DÉFINITION", en: "DEFINITION"}
@@ -468,6 +522,7 @@ pages:
            "Three times two times one equals six. There are six orders, and this is three factorial. With ten books, there would be more than three and a half million orders!"]
 
   - type: exercice
+    ecriture: main
     sous_titre: {fr: "exercice 2.2 · intermédiaire", en: "exercise 2.2 · intermediate"}
     pause: 7
     enonce:
@@ -489,6 +544,7 @@ pages:
            "We multiply by one hundred thousand. The town will have one hundred and thirty-three thousand one hundred people. This is more than a thirty percent rise."]
 
   - type: exercice
+    ecriture: main
     sous_titre: {fr: "exercice 2.3 · type examen", en: "exercise 2.3 · exam style"}
     pause: 8
     enonce:
@@ -549,13 +605,15 @@ pages:
     hypotheses:
       fr: "Le nombre e est la limite de (1 + 1/n) puissance n quand n grandit sans fin.\nLa fonction exponentielle associe à tout nombre x le nombre e puissance x.\nElle est toujours strictement positive et toujours croissante."
       en: "The number e is the limit of (1 + 1/n) to the power n as n grows without end.\nThe exponential function maps every number x to e to the power x.\nIt is always strictly positive and always increasing."
-    formule: 'e^{x+y}=e^x\,e^y\qquad e^0=1\qquad e^{-x}=\dfrac{1}{e^x}'
+    formule: 'e^{x+y}=e^x\times e^y\qquad e^0=1\qquad e^{-x}=\dfrac{1}{e^x}'
     lecture: {fr: "Les règles des puissances, pour tout nombre x", en: "The rules of powers, for any number x"}
     voix:
       fr: ["Définition. Le nombre e est la limite que nous venons de voir. La fonction exponentielle associe à chaque nombre x le nombre e puissance x, même quand x n'est pas entier. Elle est toujours strictement positive, et toujours croissante.",
-           "Bonne nouvelle, tu connais déjà ses règles. Ce sont celles des puissances. Une somme dans l'exposant devient un produit. Et e puissance zéro vaut un. Enfin, un exposant négatif donne un inverse."]
+           "Bonne nouvelle, tu connais déjà ses règles. Ce sont celles des puissances. Une somme dans l'exposant devient un produit. Et e puissance zéro vaut un. Enfin, un exposant négatif donne un inverse.",
+           "Attention, nous avons démontré ces règles pour des exposants entiers seulement. Pour tout nombre x, on les admet ici, comme l'existence de la limite e et la croissance de l'exponentielle. La preuve demande les outils des limites. L'idée, c'est que tout nombre x s'approche d'aussi près qu'on veut par des fractions."]
       en: ["Definition. The number e is the limit we have just seen. The exponential function maps each number x to e to the power x, even when x is not a whole number. It is always strictly positive, and always increasing.",
-           "Good news, you already know its rules. They are the rules of powers. A sum in the exponent becomes a product. And e to the power zero is one. Finally, a negative exponent gives an inverse."]
+           "Good news, you already know its rules. They are the rules of powers. A sum in the exponent becomes a product. And e to the power zero is one. Finally, a negative exponent gives an inverse.",
+           "Careful, we have proved these rules for whole exponents only. For any number x, we accept them here, just like the existence of the limit e and the fact that the exponential increases. The proof needs the tools of limits. The idea is that any number x can be approached as closely as we like by fractions."]
 
   - type: vecto
     titre: {fr: "L'OPÉRATION INVERSE", en: "THE REVERSE OPERATION"}
@@ -581,7 +639,7 @@ pages:
     hypotheses:
       fr: "Soit a un nombre strictement positif.\nSon logarithme népérien, noté ln a, est l'unique nombre x\ntel que e puissance x = a. Il transforme les produits en sommes :"
       en: "Let a be a strictly positive number.\nIts natural logarithm, written ln a, is the only number x\nsuch that e to the power x = a. It turns products into sums:"
-    formule: '\ln(ab)=\ln a+\ln b\qquad \ln\dfrac{a}{b}=\ln a-\ln b\qquad \ln(a^n)=n\,\ln a'
+    formule: '\ln(a\times b)=\ln a+\ln b\qquad \ln\dfrac{a}{b}=\ln a-\ln b\qquad \ln(a^n)=n\times\ln a'
     lecture: {fr: "La dernière règle fait descendre l'exposant", en: "The last rule brings the exponent down"}
     voix:
       fr: ["Définition. Soit a un nombre strictement positif. Son logarithme népérien est l'unique nombre x tel que e puissance x égale a. Il a trois propriétés à connaître par cœur.",
@@ -589,15 +647,14 @@ pages:
       en: ["Definition. Let a be a strictly positive number. Its natural logarithm is the only number x such that e to the power x equals a. It has three properties to know by heart.",
            "The logarithm of a product is the sum of the logarithms. The logarithm of a quotient is their difference. And the logarithm of a to the power n is n times the logarithm of a. The exponent comes down, and becomes a simple factor."]
 
-  - type: calcul
-    titre: {fr: "DÉMONSTRATION", en: "PROOF"}
-    onomatopee: " "
+  - type: demonstration
     sous_titre: {fr: "le logarithme d'un produit", en: "the logarithm of a product"}
+    taille: 74
     lignes:
-      - {largeur: 1000, tex: {fr: 'x=\ln a\ \text{et}\ y=\ln b\ :\ a=e^x,\ \ b=e^y', en: 'x=\ln a\ \text{and}\ y=\ln b:\ a=e^x,\ \ b=e^y'}, a: [0, 0.3]}
-      - {largeur: 1000, tex: 'a\,b=e^x\times e^y=e^{x+y}', a: [1, 0.1]}
-      - {largeur: 1000, tex: '\ln(ab)=x+y=\ln a+\ln b', a: [2, 0.1]}
-    resultat: {tex: '\ln(a^n)=\ln a+\cdots+\ln a=n\,\ln a', a: [3, 0.1]}
+      - {tex: {fr: 'x=\ln a\ \text{et}\ y=\ln b\ :\quad a=e^x,\ \ b=e^y', en: 'x=\ln a\ \text{and}\ y=\ln b:\quad a=e^x,\ \ b=e^y'}, a: [0, 0.3]}
+      - {tex: 'a\times b=e^x\times e^y=e^{x+y}', a: [1, 0.1]}
+      - {tex: '\ln(a\times b)=x+y=\ln a+\ln b', encadre: true, a: [2, 0.1]}
+      - {tex: '\ln(a^n)=\ln a+\cdots+\ln a=n\times\ln a', encadre: true, a: [3, 0.1]}
     voix:
       fr: ["Pourquoi un produit devient-il une somme ? Appelons x le logarithme de a, et y celui de b. Par définition, a égale e puissance x, et b égale e puissance y.",
            "On multiplie. e puissance x fois e puissance y donne e puissance x plus y.",
@@ -608,23 +665,39 @@ pages:
            "So x plus y is the exponent that gives a times b. This is exactly the definition of its logarithm.",
            "And a to the power n is a product of n factors equal to a. So its logarithm is a sum of n equal terms, which is n times the logarithm of a."]
 
+  - type: demonstration
+    sous_titre: {fr: "le logarithme d'un quotient", en: "the logarithm of a quotient"}
+    taille: 104
+    lignes:
+      - {tex: 'a=\dfrac{a}{b}\times b', a: [0, 0.4]}
+      - {tex: '\ln a=\ln\dfrac{a}{b}+\ln b', a: [1, 0.15]}
+      - {tex: '\ln\dfrac{a}{b}=\ln a-\ln b', encadre: true, a: [2, 0.1]}
+    voix:
+      fr: ["Et pour un quotient ? On se ramène au produit. Diviser a par b, puis multiplier par b, redonne a. Donc a égale a sur b, le tout fois b.",
+           "Appliquons la règle du produit. Le logarithme de a est le logarithme de a sur b, plus le logarithme de b.",
+           "On retranche le logarithme de b des deux côtés. Le logarithme du quotient est donc la différence des logarithmes."]
+      en: ["And for a quotient? We go back to a product. Dividing a by b, then multiplying by b, gives a again. So a equals a over b, all times b.",
+           "Let us apply the product rule. The logarithm of a is the logarithm of a over b, plus the logarithm of b.",
+           "We subtract the logarithm of b from both sides. So the logarithm of the quotient is the difference of the logarithms."]
+
   - type: calcul
+    ecriture: main
     titre: {fr: "EXEMPLE 3.1", en: "EXAMPLE 3.1"}
     sous_titre: {fr: "quand l'épargne double-t-elle ?", en: "when do savings double?"}
     cartouche: {fr: "Épargne placée à 8 % par an : combien d'années pour doubler ?", en: "Savings growing by 8% per year: how many years to double?"}
     lignes:
-      - {largeur: 860, tex: {fr: '1{,}08^{\,n}\geq 2', en: '1.08^{\,n}\geq 2'}, a: [0, 0.5]}
-      - {largeur: 860, tex: {fr: 'n\,\ln 1{,}08\geq\ln 2', en: 'n\,\ln 1.08\geq\ln 2'}, a: [1, 0.2]}
+      - {largeur: 860, tex: {fr: '1{,}08^{n}\geq 2', en: '1.08^{n}\geq 2'}, a: [0, 0.5]}
+      - {largeur: 860, tex: {fr: 'n\times\ln 1{,}08\geq\ln 2', en: 'n\times\ln 1.08\geq\ln 2'}, a: [1, 0.2]}
       - {largeur: 860, tex: {fr: 'n\geq\dfrac{\ln 2}{\ln 1{,}08}\approx\dfrac{0{,}6931}{0{,}07696}\approx 9{,}01', en: 'n\geq\dfrac{\ln 2}{\ln 1.08}\approx\dfrac{0.6931}{0.07696}\approx 9.01'}, a: [2, 0.2]}
     resultat: {tex: {fr: '10\ \text{ans}', en: '10\ \text{years}'}, a: [3, 0.2]}
     voix:
       fr: ["Exemple résolu. À huit pour cent par an, l'épargne de John est multipliée par un virgule zéro huit chaque année. Elle aura au moins doublé quand un virgule zéro huit puissance n sera supérieur ou égal à deux.",
-           "On prend le logarithme des deux côtés. Il est croissant, donc le sens de l'inégalité ne change pas. L'exposant n descend devant le logarithme.",
-           "On divise par le logarithme de un virgule zéro huit, qui est positif. La calculatrice donne environ neuf virgule zéro un.",
+           "On prend le logarithme des deux côtés. Il est croissant, comme l'exponentielle dont il est le reflet, donc le sens de l'inégalité ne change pas. L'exposant n descend devant le logarithme.",
+           "On divise par le logarithme de un virgule zéro huit. Il est positif, car un virgule zéro huit dépasse un, et le logarithme de un est zéro. La calculatrice donne environ neuf virgule zéro un.",
            "Neuf ans ne suffisent pas, de très peu. En années entières, il faut donc dix ans. On vérifie. Au bout de neuf ans, le facteur vaut un virgule neuf cent quatre-vingt-dix-neuf, et au bout de dix ans, deux virgule seize."]
       en: ["Worked example. At eight percent per year, John's savings are multiplied by one point zero eight each year. They will have at least doubled when one point zero eight to the power n is greater than or equal to two.",
-           "We take the logarithm of both sides. It is increasing, so the direction of the inequality does not change. The exponent n comes down in front of the logarithm.",
-           "We divide by the logarithm of one point zero eight, which is positive. The calculator gives about nine point zero one.",
+           "We take the logarithm of both sides. It is increasing, like the exponential it mirrors, so the direction of the inequality does not change. The exponent n comes down in front of the logarithm.",
+           "We divide by the logarithm of one point zero eight. It is positive, because one point zero eight is greater than one, and the logarithm of one is zero. The calculator gives about nine point zero one.",
            "Nine years are not enough, by a tiny margin. In whole years, it takes ten years. Let us check. After nine years, the factor is one point nine nine nine, and after ten years, two point one six."]
 
   - type: erreur
@@ -658,23 +731,28 @@ pages:
       fr: ["Une vidéo a cinq vues au départ, le jour zéro, et leur nombre triple chaque jour. Cinq, quinze, quarante-cinq, et déjà trois mille six cent quarante-cinq au sixième jour.",
            "Sur ce graphique, les premiers jours sont écrasés en bas. Impossible de voir qu'ils triplaient déjà.",
            "Changeons l'échelle. Le logarithme en base dix, noté log dix, donne l'exposant de dix. Il vaut un pour dix, deux pour cent. À chaque graduation, on multiplie maintenant par dix. La courbe devient une droite.",
-           "Pourquoi ? En prenant le logarithme, le produit devient une somme, et l'exposant n descend. On retrouve l'équation d'une droite, de pente logarithme de trois. C'est ainsi que les statisticiens repèrent une croissance géométrique."]
+           "Pourquoi ? Le logarithme en base dix suit les mêmes règles, car il joue pour dix le rôle que le logarithme népérien joue pour e. Le produit devient une somme, et l'exposant n descend. On retrouve l'équation d'une droite, de pente logarithme de trois. C'est ainsi que les statisticiens repèrent une croissance géométrique."]
       en: ["A video starts with five views, on day zero, and the number triples every day. Five, fifteen, forty-five, and already three thousand six hundred and forty-five on day six.",
            "On this chart, the first days are squashed at the bottom. It is impossible to see that they were already tripling.",
            "Let us change the scale. The base ten logarithm, written log ten, gives the exponent of ten. It is one for ten, two for one hundred. At each graduation, we now multiply by ten. The curve becomes a line.",
-           "Why? When we take the logarithm, the product becomes a sum, and the exponent n comes down. We find the equation of a line, whose slope is the logarithm of three. This is how statisticians spot geometric growth."]
+           "Why? The base ten logarithm follows the same rules, because it does for ten what the natural logarithm does for e. The product becomes a sum, and the exponent n comes down. We find the equation of a line, whose slope is the logarithm of three. This is how statisticians spot geometric growth."]
 
   - type: qcm
     sous_titre: {fr: "exercice 3.1 · application", en: "exercise 3.1 · direct application"}
     pause: 6
     enonce:
-      fr: "Quelle expression est égale au logarithme népérien de 8 ?"
-      en: "Which expression equals the natural logarithm of 8?"
+      fr: "Quelle expression est égale à ln 8 ?"
+      en: "Which expression equals ln 8?"
     choix:
       - {fr: "ln 2 + ln 6", en: "ln 2 + ln 6"}
-      - {fr: "3 ln 2", en: "3 ln 2"}
+      - {fr: "3 fois ln 2", en: "3 times ln 2"}
       - {fr: "ln 2 fois ln 4", en: "ln 2 times ln 4"}
     bonne: 1
+    taille: 56
+    ecriture: main
+    lignes:
+      - {tex: '\ln 8=\ln(2^3)', a: [2, 0.25]}
+      - {tex: '\ln 8=3\times\ln 2', a: [2, 0.5]}
     barrer: [{choix: 0, a: [1, 0.2]}, {choix: 2, a: [1, 0.65]}]
     a_bonne: [2, 0.2]
     voix:
@@ -686,6 +764,7 @@ pages:
            "The right answer is B. Eight equals two to the third, and the exponent comes down. We find three times the logarithm of two, about two point zero eight."]
 
   - type: exercice
+    ecriture: main
     sous_titre: {fr: "exercice 3.2 · intermédiaire", en: "exercise 3.2 · intermediate"}
     pause: 7
     enonce:
@@ -709,6 +788,7 @@ pages:
 
   # ------------------------------------------------------------------ exercice de synthèse
   - type: exercice
+    ecriture: main
     sous_titre: {fr: "exercice de synthèse · type examen", en: "final exercise · exam style"}
     pause: 10
     enonce:
@@ -716,7 +796,7 @@ pages:
       en: "Actu-Basics: 5,000 customers, + 20% per year.\nCompetitor, line: year 0, 8,000; year 4, 14,000.\nIts equation? When do we reach 20,000? Who leads?"
     lignes:
       - {largeur: 820, tex: {fr: 'a=\dfrac{14\,000-8\,000}{4-0}=1\,500,\quad b=8\,000', en: 'a=\dfrac{14{,}000-8{,}000}{4-0}=1{,}500,\quad b=8{,}000'}, a: [1, 0.2]}
-      - {largeur: 820, tex: {fr: '5\,000\times 1{,}2^{\,n}\geq 20\,000\ \Leftrightarrow\ 1{,}2^{\,n}\geq 4', en: '5{,}000\times 1.2^{\,n}\geq 20{,}000\ \Leftrightarrow\ 1.2^{\,n}\geq 4'}, a: [2, 0.2]}
+      - {largeur: 820, tex: {fr: '5\,000\times 1{,}2^{n}\geq 20\,000\ \Leftrightarrow\ 1{,}2^{n}\geq 4', en: '5{,}000\times 1.2^{n}\geq 20{,}000\ \Leftrightarrow\ 1.2^{n}\geq 4'}, a: [2, 0.2]}
       - {largeur: 820, tex: {fr: 'n\geq\dfrac{\ln 4}{\ln 1{,}2}\approx\dfrac{1{,}3863}{0{,}1823}\approx 7{,}60', en: 'n\geq\dfrac{\ln 4}{\ln 1.2}\approx\dfrac{1.3863}{0.1823}\approx 7.60'}, a: [3, 0.2]}
     resultat: {tex: {fr: 'n=8\ \text{ans}', en: 'n=8\ \text{years}'}}
     voix:
@@ -772,7 +852,7 @@ pages:
   - type: retenir
     bruitages: [{nom: jingle, a: [2, 1.0, 0.4], volume: 2.5}]
     pause_fin: 3.0
-    formule: 'y=a\,x+b\qquad u_n=u_0\,q^n\qquad \ln(a^n)=n\,\ln a'
+    formule: 'y=a\times x+b\qquad u_n=u_0\times q^n\qquad \ln(a^n)=n\times\ln a'
     phrase:
       fr: "On ajoute toujours autant : une droite. On multiplie toujours par autant : une exponentielle."
       en: "Always adding the same: a line. Always multiplying by the same: an exponential."

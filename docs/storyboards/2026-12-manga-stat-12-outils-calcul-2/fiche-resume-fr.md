@@ -4,9 +4,9 @@ Parcours statistique, vidéo 12 · Compétences M0.03 et M1.02 à M1.05 · Prér
 
 ## 1. Repère et droites
 
-**Définition.** Une droite non verticale est l'ensemble des points M (x ; y) tels que **y = a x + b**. La **pente** a est ce que gagne y quand x augmente de 1. L'**ordonnée à l'origine** b est la valeur de y quand x = 0.
+**Définition.** Une droite non verticale est l'ensemble des points M (x ; y) tels que **y = a × x + b**. La **pente** a est ce que gagne y quand x augmente de 1. L'**ordonnée à l'origine** b est la valeur de y quand x = 0.
 
-**Méthode avec deux points.** a = (y₂ − y₁) ÷ (x₂ − x₁), avec x₁ ≠ x₂, puis b = y₁ − a x₁. a > 0 : la droite monte. a = 0 : elle est horizontale. a < 0 : elle descend.
+**Méthode avec deux points.** a = (y₂ − y₁) ÷ (x₂ − x₁), avec x₁ ≠ x₂, puis b = y₁ − a × x₁. a > 0 : la droite monte. a = 0 : elle est horizontale. a < 0 : elle descend.
 
 **Exemple.** 2 km : 500 F ; 6 km : 1 100 F. a = 600 ÷ 4 = 150, b = 500 − 150 × 2 = 200, donc y = 150 x + 200. Pour 10 km : 1 700 F.
 
@@ -15,19 +15,19 @@ Parcours statistique, vidéo 12 · Compétences M0.03 et M1.02 à M1.05 · Prér
 | Notion | Définition ou règle | Exemple |
 |---|---|---|
 | Puissance | aⁿ = a × a × … × a (n facteurs) ; pour a ≠ 0 : a⁰ = 1, a⁻ⁿ = 1 ÷ aⁿ | 2⁻³ = 1/8 |
-| Règles | aᵐ aⁿ = aᵐ⁺ⁿ ; aᵐ ÷ aⁿ = aᵐ⁻ⁿ ; (aᵐ)ⁿ = aᵐⁿ | 2³ × 2⁴ = 2⁷ |
-| Racine (a, b ≥ 0) | √a : le nombre ≥ 0 dont le carré vaut a ; √(ab) = √a √b | √50 = 5√2 |
-| Suite géométrique | chaque terme = le précédent × q ; uₙ = u₀ qⁿ | + 20 % par an : q = 1,2 |
+| Règles | aᵐ × aⁿ = aᵐ⁺ⁿ ; aᵐ ÷ aⁿ = aᵐ⁻ⁿ ; (aᵐ)ⁿ = a puissance (m × n) | 2³ × 2⁴ = 2⁷ |
+| Racine (a, b ≥ 0) | √a : le nombre ≥ 0 dont le carré vaut a ; √(a × b) = √a × √b | √50 = 5√2 |
+| Suite géométrique | chaque terme = le précédent × q ; uₙ = u₀ × qⁿ | + 20 % par an : q = 1,2 |
 | Somme (q ≠ 1) | 1 + q + … + qⁿ = (qⁿ⁺¹ − 1) ÷ (q − 1) | 1 + 3 + 9 + 27 + 81 = 121 |
 | Factorielle | n! = 1 × 2 × … × n ; 0! = 1 ; nombre d'ordres de n objets | 3! = 6 |
 
 ## 3. Exponentielle et logarithme
 
-- **e** ≈ 2,718 est la limite de (1 + 1/n)ⁿ. Règles : eˣ⁺ʸ = eˣ eʸ ; e⁰ = 1 ; e⁻ˣ = 1 ÷ eˣ. Toujours eˣ > 0.
+- **e** ≈ 2,718 est la limite de (1 + 1/n)ⁿ. Règles : eˣ⁺ʸ = eˣ × eʸ ; e⁰ = 1 ; e⁻ˣ = 1 ÷ eˣ. Toujours eˣ > 0.
 - **ln a** (a > 0) est l'unique nombre x tel que eˣ = a. Donc ln 1 = 0 et ln e = 1.
-- **ln(ab) = ln a + ln b** ; ln(a/b) = ln a − ln b ; **ln(aⁿ) = n ln a** : l'exposant descend.
+- **ln(a × b) = ln a + ln b** ; ln(a/b) = ln a − ln b ; **ln(aⁿ) = n × ln a** : l'exposant descend.
 - **Doubler à 8 % par an** : 1,08ⁿ ≥ 2, donc n ≥ ln 2 ÷ ln 1,08 ≈ 9,01, soit 10 ans.
-- **Échelle logarithmique** : si uₙ = u₀ qⁿ, alors log₁₀ uₙ = n log₁₀ q + log₁₀ u₀. C'est une droite de pente log₁₀ q.
+- **Échelle logarithmique** : si uₙ = u₀ × qⁿ, alors log₁₀ uₙ = n × log₁₀ q + log₁₀ u₀. C'est une droite de pente log₁₀ q.
 
 ## Erreurs fréquentes
 

@@ -4,9 +4,9 @@ Statistics path, video 12 · Skills M0.03, M1.02, M1.03, M1.04 and M1.05 · Prer
 
 ## 1. Coordinates and lines
 
-**Definition.** A non-vertical line is the set of points M (x, y) such that **y = a x + b**. The **slope** a is what y gains when x increases by 1. The **intercept** b is the value of y when x = 0.
+**Definition.** A non-vertical line is the set of points M (x, y) such that **y = a × x + b**. The **slope** a is what y gains when x increases by 1. The **intercept** b is the value of y when x = 0.
 
-**Method with two points.** a = (y₂ − y₁) ÷ (x₂ − x₁), with x₁ ≠ x₂, then b = y₁ − a x₁. a > 0: the line goes up. a = 0: it is horizontal. a < 0: it goes down.
+**Method with two points.** a = (y₂ − y₁) ÷ (x₂ − x₁), with x₁ ≠ x₂, then b = y₁ − a × x₁. a > 0: the line goes up. a = 0: it is horizontal. a < 0: it goes down.
 
 **Example.** 2 km: 500 F; 6 km: 1,100 F. a = 600 ÷ 4 = 150, b = 500 − 150 × 2 = 200, so y = 150 x + 200. For 10 km: 1,700 F.
 
@@ -15,19 +15,19 @@ Statistics path, video 12 · Skills M0.03, M1.02, M1.03, M1.04 and M1.05 · Prer
 | Notion | Definition or rule | Example |
 |---|---|---|
 | Power | aⁿ = a × a × … × a (n factors); for a ≠ 0: a⁰ = 1, a⁻ⁿ = 1 ÷ aⁿ | 2⁻³ = 1/8 |
-| Rules | aᵐ aⁿ = aᵐ⁺ⁿ; aᵐ ÷ aⁿ = aᵐ⁻ⁿ; (aᵐ)ⁿ = aᵐⁿ | 2³ × 2⁴ = 2⁷ |
-| Root (a, b ≥ 0) | √a: the number ≥ 0 whose square is a; √(ab) = √a √b | √50 = 5√2 |
-| Geometric sequence | each term = the previous one × q; uₙ = u₀ qⁿ | + 20% per year: q = 1.2 |
+| Rules | aᵐ × aⁿ = aᵐ⁺ⁿ; aᵐ ÷ aⁿ = aᵐ⁻ⁿ; (aᵐ)ⁿ = a to the power (m × n) | 2³ × 2⁴ = 2⁷ |
+| Root (a, b ≥ 0) | √a: the number ≥ 0 whose square is a; √(a × b) = √a × √b | √50 = 5√2 |
+| Geometric sequence | each term = the previous one × q; uₙ = u₀ × qⁿ | + 20% per year: q = 1.2 |
 | Sum (q ≠ 1) | 1 + q + … + qⁿ = (qⁿ⁺¹ − 1) ÷ (q − 1) | 1 + 3 + 9 + 27 + 81 = 121 |
 | Factorial | n! = 1 × 2 × … × n; 0! = 1; number of ways to order n objects | 3! = 6 |
 
 ## 3. Exponentials and logarithms
 
-- **e** ≈ 2.718 is the limit of (1 + 1/n)ⁿ. Rules: eˣ⁺ʸ = eˣ eʸ; e⁰ = 1; e⁻ˣ = 1 ÷ eˣ. Always eˣ > 0.
+- **e** ≈ 2.718 is the limit of (1 + 1/n)ⁿ. Rules: eˣ⁺ʸ = eˣ × eʸ; e⁰ = 1; e⁻ˣ = 1 ÷ eˣ. Always eˣ > 0.
 - **ln a** (a > 0) is the only number x such that eˣ = a. So ln 1 = 0 and ln e = 1.
-- **ln(ab) = ln a + ln b**; ln(a/b) = ln a − ln b; **ln(aⁿ) = n ln a**: the exponent comes down.
+- **ln(a × b) = ln a + ln b**; ln(a/b) = ln a − ln b; **ln(aⁿ) = n × ln a**: the exponent comes down.
 - **Doubling at 8% per year**: 1.08ⁿ ≥ 2, so n ≥ ln 2 ÷ ln 1.08 ≈ 9.01, that is 10 years.
-- **Logarithmic scale**: if uₙ = u₀ qⁿ, then log₁₀ uₙ = n log₁₀ q + log₁₀ u₀. This is a line with slope log₁₀ q.
+- **Logarithmic scale**: if uₙ = u₀ × qⁿ, then log₁₀ uₙ = n × log₁₀ q + log₁₀ u₀. This is a line with slope log₁₀ q.
 
 ## Common mistakes
 
