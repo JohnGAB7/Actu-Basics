@@ -480,10 +480,69 @@ def page_accueil(parcours: dict, titres: dict, langue: str) -> str:
         f'<p>{e(sous_titre)} {lab_texte("hero", langue, t["hero"])}</p>'
         f'<div class="hero-cta"><a class="cta" href="{cible_debut}" data-reprendre>{A["hero_cta"]} →</a>'
         f'<a class="cta-2" href="{url_compte(langue)}">{ICONE_COMPTE}{t["compte"]}</a></div></div>'
-        f'<aside class="hero-visual" aria-label="{A["hero_art_label"]}"><span class="hero-visual-label">{A["hero_art_label"]}</span>'
-        f'<div class="hero-steps">{art}</div><span class="hero-visual-foot">{A["hero_foot"]}</span></aside>'
+        f'{visuel_hero(A, art, langue)}'
         f'</div></section>'
         f'<main class="home home-plan gutter">{plan_parcours(parcours, langue)}{mini_lab}</main>')
+
+
+def visuel_hero(A: dict, art: str, langue: str) -> str:
+    """The hero picture of the path's home page: each path has its own (JG, 25/12/2026: a specific design per path,
+    the same structure). « hero_visuel » in parcours.yaml picks it; without it, the three steps of the actuarial path."""
+    sorte = LAB.get("hero_visuel")
+    pied_v = f'<span class="hero-visual-foot">{A["hero_foot"]}</span>'
+    tete = f'<aside class="hero-visual" data-visuel="{sorte or "etapes"}" aria-label="{A["hero_art_label"]}"><span class="hero-visual-label">{A["hero_art_label"]}</span>'
+    etapes = [(n, b, d) for n, b, d in A["hero_art"]]
+    if sorte == "tableur":
+        # A small spreadsheet: formula bar, column letters, row numbers, a selected total cell and its fill handle.
+        fx = "=SOMME(D2:D4)" if langue == "fr" else "=SUM(D2:D4)"
+        entetes = ["Contrat", "Produit", "Prime", "Total"] if langue == "fr" else ["Policy", "Product", "Premium", "Total"]
+        lignes = [["P-201", "Auto", "1 200", "1 200"], ["P-202", "Santé", "2 400", "2 400"], ["P-203", "Habitation", "800", "800"]]
+        if langue == "en":
+            lignes = [["P-201", "Auto", "1,200", "1,200"], ["P-202", "Health", "2,400", "2,400"], ["P-203", "Home", "800", "800"]]
+        cols = "".join(f'<span class="xl-col">{c}</span>' for c in "ABCD")
+        corps = f'<span class="xl-row">1</span>' + "".join(f'<span class="xl-cell xl-head">{e(h)}</span>' for h in entetes)
+        for k, l in enumerate(lignes, 2):
+            corps += f'<span class="xl-row">{k}</span>' + "".join(
+                f'<span class="xl-cell{" xl-num" if j >= 2 else ""}">{e(v)}</span>' for j, v in enumerate(l))
+        total = "4 400" if langue == "fr" else "4,400"
+        corps += (f'<span class="xl-row">5</span><span class="xl-cell xl-head">{"Total" if langue == "en" else "Total"}</span>'
+                  f'<span class="xl-cell"></span><span class="xl-cell"></span><span class="xl-cell xl-num xl-sel">{total}</span>')
+        statut = "".join(f'<span class="xl-tab{" xl-tab-on" if k == 1 else ""}"><b class="mono">{n}</b> {e(b)}</span>'
+                         for k, (n, b, d) in enumerate(etapes))
+        return (f'{tete}<div class="xl-sheet" aria-hidden="true"><div class="xl-fx"><span class="xl-name mono">D5</span>'
+                f'<span class="xl-fx-ico">fx</span><span class="xl-fx-f mono">{fx}</span></div>'
+                f'<div class="xl-grid"><span class="xl-corner"></span>{cols}{corps}</div>'
+                f'<div class="xl-tabs">{statut}</div></div>{pied_v}</aside>')
+    if sorte == "histogramme":
+        barres = [28, 46, 72, 96, 84, 58, 34, 18]
+        rects = "".join(f'<rect x="{18 + k * 36}" y="{150 - h}" width="28" height="{h}" rx="3"/>' for k, h in enumerate(barres))
+        svg = (f'<svg class="hv-svg" viewBox="0 0 320 180" aria-hidden="true"><g class="hv-grid">'
+               + "".join(f'<line x1="10" x2="310" y1="{y}" y2="{y}"/>' for y in (30, 70, 110, 150)) +
+               f'</g><g class="hv-bars">{rects}</g><path class="hv-curve" d="M14 146 C 70 140, 100 60, 140 46 S 210 70, 250 118 S 300 146, 312 148"/>'
+               f'<line class="hv-mean" x1="140" x2="140" y1="20" y2="160"/><text class="hv-txt" x="146" y="28">x̄</text></svg>')
+        return f'{tete}{svg}<div class="hv-steps">{"".join(f"<span><b class=mono>{n}</b> {e(b)}</span>" for n, b, d in etapes)}</div>{pied_v}</aside>'
+    if sorte == "arbre":
+        svg = ('<svg class="hv-svg" viewBox="0 0 320 180" aria-hidden="true"><g class="hv-edges">'
+               '<path d="M30 90 L130 45"/><path d="M30 90 L130 135"/><path d="M130 45 L250 22"/><path d="M130 45 L250 68"/>'
+               '<path d="M130 135 L250 112"/><path d="M130 135 L250 158"/></g><g class="hv-nodes">'
+               '<circle cx="30" cy="90" r="7"/><circle cx="130" cy="45" r="7"/><circle cx="130" cy="135" r="7"/>'
+               '<circle cx="250" cy="22" r="6"/><circle cx="250" cy="68" r="6"/><circle cx="250" cy="112" r="6"/><circle cx="250" cy="158" r="6"/></g>'
+               '<g class="hv-txt"><text x="66" y="56">0,3</text><text x="66" y="134">0,7</text><text x="182" y="26">0,9</text>'
+               '<text x="182" y="70">0,1</text><text x="182" y="114">0,2</text><text x="182" y="160">0,8</text>'
+               '<text x="262" y="26">A∩B</text><text x="262" y="162">Ā∩B̄</text></g></svg>')
+        if langue == "en":
+            svg = svg.replace(",", ".")
+        return f'{tete}{svg}<div class="hv-steps">{"".join(f"<span><b class=mono>{n}</b> {e(b)}</span>" for n, b, d in etapes)}</div>{pied_v}</aside>'
+    if sorte == "courbe":
+        svg = ('<svg class="hv-svg hv-paper" viewBox="0 0 320 180" aria-hidden="true"><g class="hv-grid">'
+               + "".join(f'<line x1="{x}" x2="{x}" y1="0" y2="180"/>' for x in range(0, 321, 20))
+               + "".join(f'<line x1="0" x2="320" y1="{y}" y2="{y}"/>' for y in range(0, 181, 20)) +
+               '</g><g class="hv-axes"><line x1="20" x2="310" y1="150" y2="150"/><line x1="40" x2="40" y1="170" y2="10"/></g>'
+               '<path class="hv-curve" d="M40 148 C 110 146, 170 120, 210 80 S 270 18, 300 12"/>'
+               '<line class="hv-tangent" x1="150" x2="270" y1="132" y2="44"/><circle class="hv-pt" cx="210" cy="80" r="5"/>'
+               '<text class="hv-txt" x="218" y="98">f′(x₀)</text></svg>')
+        return f'{tete}{svg}<div class="hv-steps">{"".join(f"<span><b class=mono>{n}</b> {e(b)}</span>" for n, b, d in etapes)}</div>{pied_v}</aside>'
+    return f'{tete}<div class="hero-steps">{art}</div>{pied_v}</aside>'
 
 
 def video_module(m: dict, langue: str) -> dict | None:
@@ -677,6 +736,7 @@ def construire() -> None:
             donnees = dict(s, accueil=racine + "index.html", module_url=racine + m["id"] + "/index.html",
                            module_titre=mod_titre(m, langue), domaine_titre=dom_titre(dom, langue))
             page = g_seance.substitute(
+                parcours=CONTENUS.name,
                 titre=e(s["titre"]), site_title=e(titre_site(langue)), retour=retour_site(langue), marque=marque(racine, langue, base), favicon=base + favicon_url(langue), base=base, accueil=donnees["accueil"], lang=langue, autre=autre,
                 bascule=bascule(langue, autre), alt_fr=base + sid + "/index.html", alt_en=base + "en/" + sid + "/index.html", compte=t["compte"], racine=racine, theme=bouton_theme(langue), compte_url=url_compte(langue),
                 progression=t["progression"], etapes=t["etapes"],
@@ -692,6 +752,7 @@ def construire() -> None:
             cible = (sortie / chemin / "index.html") if chemin else sortie / "index.html"
             cible.parent.mkdir(parents=True, exist_ok=True)
             cible.write_text(g_page.substitute(
+                parcours=CONTENUS.name,
                 titre=e(titre), description=e(description), favicon=base + favicon_url(langue), base=base, classe=classe, plan=plan, lang=langue,
                 alt_fr=base + (chemin + "/" if chemin else "") + "index.html",
                 alt_en=base + "en/" + (chemin + "/" if chemin else "") + "index.html",
@@ -758,6 +819,7 @@ def construire_compte_global() -> Path:
         cible = sortie / ("en" if langue == "en" else "") / "index.html"
         cible.parent.mkdir(parents=True, exist_ok=True)
         cible.write_text(g_page.substitute(
+            parcours="compte",
             titre=e(f'{t["compte"]} · ACTU-BASICS'), description=e(t["compte_desc"]), favicon=base + favicon_url(langue), base=base,
             classe="", plan="[]", lang=langue, alt_fr=base + "index.html", alt_en=base + "en/index.html",
             entete=entete_c, contenu=contenu, pied=pied_c), encoding="utf-8")

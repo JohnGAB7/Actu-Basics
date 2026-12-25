@@ -714,7 +714,7 @@ def page_scene(d: dict, lg: str) -> Plan:
         if d.get("decor_trace"):                 # le décor se dessine, puis ses couleurs se posent
             duree = float(d.get("duree_trace", 3.0))
             p.elements.append(Element(effets.trace(dec, duree, reference=brut, deborde=False), loin(centre(A)), (-1, 0.05),
-                                      "aucun", duree, clip=clip(A), son="crayon"))
+                                      "aucun", duree, clip=clip(A)))
         else:
             p.elements.append(Element(dec, loin(centre(A)), (-1, 0.05), "fondu", 0.4, clip=clip(A)))
     if d.get("liste"):
@@ -732,7 +732,7 @@ def page_scene(d: dict, lg: str) -> Plan:
         if o.get("anim") == "trace":             # l'objet se dessine trait par trait (pas d'ombre pendant le tracé)
             duree = float(o.get("duree_trace", 1.8))
             p.elements.append(Element(effets.trace(im, duree), pres((float(o["x"]), float(o["y"]))),
-                                      ref(o.get("a"), (-1, 0.3)), "aucun", duree, clip=clip(A), son="crayon"))
+                                      ref(o.get("a"), (-1, 0.3)), "aucun", duree, clip=clip(A)))
         else:
             p.elements.append(Element(E.ombre_douce(im, 6, 5, 50), pres((float(o["x"]), float(o["y"]))),
                                       ref(o.get("a"), (-1, 0.3)), o.get("anim", "pop"), 0.3, clip=clip(A)))
