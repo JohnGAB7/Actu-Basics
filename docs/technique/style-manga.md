@@ -238,6 +238,9 @@ mieux qu'une image fixe (DEC-062), jamais pour décorer.
 | `tous_les_echantillons` | tous les échantillons de taille 2, leur moyenne ou leur maximum, puis les résultats empilés : distribution d'échantillonnage, probabilités et espérance | 4 | `valeurs` (3 à 5 entiers), `remise`, `statistique` (`moyenne` ou `maximum`) |
 | `trois_distributions` | sur le même axe : la population, un échantillon, la loi exacte de la moyenne | 4 | `probas` (valeurs 0, 1, 2…), `effectifs` de l'échantillon, `nom` de l'axe |
 | `taille_echantillon` | la loi exacte de la moyenne pour des tailles croissantes, et la probabilité d'être à `tolerance` près de la vraie moyenne | nombre de tailles | `probas`, `tailles` (2 à 4), `tolerance`, `nom` |
+| `carre_complete` | x² + p x = k résolu avec des aires : le carré x², le rectangle p x coupé en deux et replié autour, le coin (p/2)² ajouté des deux côtés, puis l'équation (x + p/2)² = k + (p/2)² | 4 | `p` (entier pair positif), `k` (entier, k + (p/2)² carré parfait) |
+| `paraboles_discriminant` | la parabole glisse vers le haut : discriminant positif, nul, négatif, donc deux, une, aucune solution | 3 | `a`, `b`, `c` (trois valeurs), `x` et `y` {min, max, pas} |
+| `parabole_signe` | une inéquation du second degré lue sur la parabole : points d'intersection avec le seuil, partie de la courbe qui convient, projection sur l'axe, ensemble des solutions | 4 | `a`, `b`, `c`, `sens` (« >= » ou « <= »), `seuil` (0 par défaut), `x` et `y` {min, max, pas}, `nom_x`, `nom_y` |
 
 Manim tourne dans son propre environnement (`LMEC_MANIM_PYTHON`, action `.github/actions/manim` sur GitHub
 Actions) ; sans LaTeX, les formules passent par le mathtext de matplotlib. Les images sont gardées dans

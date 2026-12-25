@@ -100,6 +100,11 @@ EXEMPLES = {
     "nombre_e": ({"parts": [1, 2, 4, 12, 365]}, 4),
     "exp_ln": ({}, 4),
     "echelle_log": ({"u0": 5, "q": 3, "n": 6, "y": {"min": 0, "max": 4000, "pas": 1000}, "decades": 4}, 4),
+    "carre_complete": ({"p": 6, "k": 16}, 4),
+    "paraboles_discriminant": ({"a": 1, "b": -4, "c": [3, 4, 5], "x": {"min": -1, "max": 5, "pas": 1},
+                                "y": {"min": -2, "max": 6, "pas": 2}}, 3),
+    "parabole_signe": ({"a": 1, "b": -3, "c": -10, "sens": "<=", "x": {"min": -4, "max": 7, "pas": 1},
+                        "y": {"min": -15, "max": 15, "pas": 5}}, 4),
 }
 BAOBAB = {"nom": "Baobab", "effectifs": [80, 20], "favorables": [40, 18]}
 SOLEIL = {"nom": "Soleil", "effectifs": [20, 80], "favorables": [8, 64]}
@@ -155,6 +160,12 @@ def test_chaque_animation_a_un_exemple_et_un_nombre_d_etapes(nom):
     ("covariance_rectangles", {"points": [[2, 7], [4, 13]], "axe_x": {"min": 0, "max": 12, "pas": 2}, "axe_y": {"min": 4, "max": 18, "pas": 2}, "nom_x": "x", "nom_y": "y"}),
     ("correlation_curseur", {"valeurs": [0, 1.2], "textes": ["a", "b"]}),
     ("point_isole", {"points": [[2, 7], [4, 13], [6, 11], [8, 14], [10, 15]], "vers": [40, 5], "axe_x": {"min": 0, "max": 12, "pas": 2}, "axe_y": {"min": 4, "max": 18, "pas": 2}, "nom_x": "x", "nom_y": "y"}),
+    ("carre_complete", {"p": 5, "k": 6}),
+    ("carre_complete", {"p": 6, "k": 10}),
+    ("paraboles_discriminant", {"a": 1, "b": -4, "c": [5, 4, 3], "x": {"min": -1, "max": 5, "pas": 1},
+                                "y": {"min": -2, "max": 6, "pas": 2}}),
+    ("parabole_signe", {"a": 1, "b": 0, "c": 4, "sens": ">=", "x": {"min": -3, "max": 3, "pas": 1},
+                        "y": {"min": 0, "max": 10, "pas": 2}}),
     ("arbre_bayes", {"classes": [{"nom": "J", "court": "J", "poids": 20, "taux": 15},
                                  {"nom": "A", "court": "A", "poids": 70, "taux": 5}], "evenement": "s"}),
     ("arbre_bayes", {"classes": [{"nom": "J", "court": "J", "poids": 100, "taux": 15}], "evenement": "s"}),
