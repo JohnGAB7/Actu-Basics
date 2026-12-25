@@ -1,0 +1,91 @@
+# Playlist « Parcours mathématiques » (manga) : plan des vidéos
+
+**Statut : plan validé par JG le 24/12/2026 (23 vidéos), DEC-121.** Fil « Construire le Parcours mathématiques ».
+
+**Appellation (JG, 24/12/2026)** : « Les maths de l'actuaire : des bases aux examens professionnels » (EN : « Math for actuaries: from the basics to the professional exams »). Trois étapes : **Fondations**, **Outils de l'actuaire**, **Vers les examens** (EN : Foundations, The actuary's toolkit, Toward the exams). On ne dit plus « du niveau junior au niveau avancé ».
+
+English playlist: « Mathematics path ».
+
+## Objectif
+
+DEC-114 : les mathématiques de l'actuaire, des bases aux examens professionnels. Point de départ : le baccalauréat. Arrivée : les mathématiques supposées connues ou utilisées aux examens de la Society of Actuaries, et les bases nécessaires pour lire un cours de probabilités avancées.
+
+**23 vidéos nouvelles**, en trois étapes : 6 de fondations, 8 sur les outils de l'actuaire, 9 vers les examens. Chacune dure 15 à 25 minutes, sort en français et en anglais, avec ses Shorts, sa fiche-résumé et sa fiche de mise en ligne.
+
+## Ce qui existe déjà et n'est pas refait
+
+Aucune vidéo n'est faite deux fois. La playlist réutilise trois vidéos du Parcours statistique, à leur place dans la progression :
+
+| Vidéo existante | Contenu | Place dans la playlist | Module du site |
+|---|---|---|---|
+| Statistique 4, « Outils de calcul 1 » (en ligne) | fractions, règle de trois, puissances de 10, notation Σ | avant la vidéo 1 | M01 |
+| Statistique 12, « Outils de calcul 2 » (livrée) | repère et droites, puissances et racines, suites géométriques, factorielle, exponentielle et logarithme | avant la vidéo 1 | M02 |
+| Statistique 31, « Outils de calcul 4 » (en cours) | développements de Taylor, intégration par parties, changement de variable, intégrales doubles et jacobien | entre les vidéos 7 et 8 | M04 |
+
+Les autres « Outils de calcul » du plan statistique, pas encore commencés, passent dans ce parcours, où ils ont la place d'être enseignés avec exemples et exercices. Le Parcours statistique y renvoie :
+
+| Prévu au Parcours statistique | Devient ici |
+|---|---|
+| 25, « Outils de calcul 3 » : dérivées, intégrales, dérivées partielles | vidéos 5, 6, 7 et 10 |
+| 50, « Outils de calcul 5 » : matrices, projections, valeurs singulières | vidéos 11 à 14 |
+| 66, « Outils de calcul 6 » : optimisation, Lagrange, calcul numérique | vidéos 15 et 16 |
+| 67, « Outils de calcul 7 » : démonstrations, convergence, espaces probabilisés, Lebesgue | vidéos 19 à 22 |
+
+Frontières avec les autres parcours : les intérêts et annuités restent au Parcours actuariel, les lois de probabilité au Parcours probabilités, les chaînes de Markov au Parcours statistique. Ici, on enseigne l'outil mathématique ; l'exemple d'assurance le motive.
+
+## Les vidéos
+
+Les nombres de la colonne « Prérequis » sont ceux de ce parcours. La colonne « Main et animation » applique DEC-119 : la démonstration s'écrit au tableau, ligne par ligne avec la voix, et l'animation vectorielle montre le phénomène.
+
+| N° | Titre (FR) | Title (EN) | Compétences | Prérequis | Main et animation | Module du site |
+|---:|---|---|---|---|---|---|
+| | **Fondations · Consolider le programme du baccalauréat** | | | | | |
+| 1 | Équations, inéquations et second degré | Equations, inequalities and quadratics | factoriser et résoudre par produit nul ; résoudre une équation du second degré par le discriminant ; dresser un tableau de signes et résoudre une inéquation | Statistique 4, Statistique 12 | main : formule du second degré en complétant le carré ; animé : parabole et ses racines | M02 |
+| 2 | Fonctions : domaine, composée et fonction réciproque | Functions: domain, composition and inverse functions | trouver un domaine et une image ; composer deux fonctions ; vérifier qu'une fonction est bijective et calculer sa réciproque | 1, Statistique 12 | main : réciproque de 1 − exp(−x/θ) ; animé : reflet par rapport à y = x | M02 |
+| 3 | Suites et raisonnement par récurrence | Sequences and proof by induction | écrire une suite explicite ou récurrente ; démontrer une propriété par récurrence ; résoudre une récurrence u(n+1) = a u(n) + b | 1, Statistique 12 | main : sommes des entiers et des carrés ; animé : suite en escalier vers son point fixe | M02 |
+| 4 | Limites et continuité | Limits and continuity | calculer une limite, lever une forme indéterminée ; comparer les croissances ; prouver qu'une équation a une solution par le théorème des valeurs intermédiaires | 2, 3 | main : limite de (exp(x) − 1)/x ; animé : zoom sur la courbe près du point | M03 |
+| 5 | Dérivée : définition, tangente et règles de calcul | Derivatives: definition, tangent line and rules | calculer une dérivée par la définition ; équation d'une tangente ; dériver somme, produit, quotient et composée | 4 | main : dérivées de x², du produit et de la composée ; animé : corde qui devient tangente | M03 |
+| 6 | Étudier une fonction : variations, extremums et convexité | Studying a function: monotonicity, extrema and convexity | dresser un tableau de variations ; trouver un maximum ou un minimum ; lire la convexité avec la dérivée seconde | 1, 5 | main : maximum de x(1 − x) et de x exp(−x) ; animé : tangente qui roule sur la courbe | M03 |
+| | **Outils de l'actuaire · Analyse et algèbre linéaire** | | | | | |
+| 7 | Intégrale, primitive et théorème fondamental de l'analyse | Integrals, antiderivatives and the fundamental theorem of calculus | relier intégrale et aire ; calculer une primitive ; calculer une intégrale et une valeur moyenne | 5, 6 | main : théorème fondamental ; animé : rectangles qui s'affinent sous la courbe | M03 |
+| 8 | Intégrales impropres et fonction gamma | Improper integrals and the gamma function | décider si une intégrale sur un intervalle infini converge ; reconnaître les intégrales des lois exponentielle et de Pareto ; utiliser Γ(n + 1) = n! | 4, 7, Statistique 31 | main : Γ(x + 1) = x Γ(x) par parties ; animé : aire finie sous une courbe infinie | M04 |
+| 9 | Séries numériques et séries entières | Infinite series and power series | étudier la convergence (série géométrique, comparaison, critère du rapport) ; trouver un rayon de convergence ; sommer en dérivant terme à terme | 3, 4, 5, Statistique 31 | main : somme des n qⁿ ; animé : sommes partielles qui se stabilisent | M04 |
+| 10 | Fonctions de plusieurs variables : dérivées partielles, gradient et hessienne | Functions of several variables: partial derivatives, gradient and Hessian | calculer des dérivées partielles ; interpréter le gradient ; classer un point critique avec la hessienne | 6 | main : gradient perpendiculaire aux lignes de niveau ; animé : surface et ses lignes de niveau | M04 |
+| 11 | Vecteurs, matrices et produit matriciel | Vectors, matrices and matrix multiplication | calculer avec des vecteurs et un produit scalaire ; multiplier deux matrices ; lire une matrice comme une transformation du plan | Statistique 4, Statistique 12 | main : ligne par colonne ; animé : quadrillage du plan transformé | M05 |
+| 12 | Systèmes linéaires, déterminant, rang et matrice inverse | Linear systems, determinants, rank and matrix inverses | résoudre un système par le pivot de Gauss ; calculer un déterminant et une inverse ; dire si un système a zéro, une ou une infinité de solutions | 1, 11 | main : pivot de Gauss ligne par ligne ; animé : aire multipliée par le déterminant | M05 |
+| 13 | Valeurs propres, diagonalisation et puissances d'une matrice | Eigenvalues, diagonalization and matrix powers | trouver valeurs et vecteurs propres ; diagonaliser ; calculer A puissance n et l'état limite d'un bonus-malus | 1, 12 | main : polynôme caractéristique d'une matrice 2 × 2 ; animé : directions qui ne tournent pas | M05 |
+| 14 | Projections, moindres carrés, matrices définies positives et décomposition en valeurs singulières | Projections, least squares, positive definite matrices and the singular value decomposition | projeter un vecteur ; établir les équations normales ; reconnaître une matrice définie positive ; lire une décomposition en valeurs singulières | 12, 13 | main : équations normales par l'orthogonalité ; animé : projection sur un plan | M05 |
+| | **Vers les examens · Les outils des examens avancés et du calcul des risques** | | | | | |
+| 15 | Optimisation : convexité et multiplicateurs de Lagrange | Optimization: convexity and Lagrange multipliers | reconnaître un problème convexe ; optimiser sous contrainte ; interpréter le multiplicateur | 10, 14 | main : condition de Lagrange ; animé : ligne de niveau qui touche la contrainte | M06 |
+| 16 | Calcul numérique : virgule flottante, Newton-Raphson, trapèzes et Simpson | Numerical methods: floating point, Newton-Raphson, trapezoids and Simpson | estimer une erreur d'arrondi ; résoudre une équation par dichotomie et Newton-Raphson ; approcher une intégrale | 5, 7, Statistique 31 | main : formule de Newton par la tangente ; animé : tangentes successives vers la racine | M06 |
+| 17 | Équations différentielles du premier ordre et méthode d'Euler | First-order differential equations and Euler's method | résoudre une équation séparable ou linéaire ; relier taux instantané et survie ; approcher une solution pas à pas | 7, 16 | main : survie à partir du taux instantané de mortalité ; animé : champ de pentes et pas d'Euler | nouveau |
+| 18 | Systèmes différentiels et exponentielle de matrice : les équations de Kolmogorov | Differential systems and the matrix exponential: Kolmogorov equations | écrire un modèle à plusieurs états ; établir les équations de Kolmogorov ; les résoudre par Euler et par l'exponentielle de matrice | 9, 13, 17 | main : équation progressive sur un petit intervalle ; animé : probabilités qui circulent entre les états | nouveau |
+| 19 | Lire et écrire une démonstration : logique, ensembles, contraposée et absurde | Reading and writing proofs: logic, sets, contrapositive and contradiction | nier un énoncé avec quantificateurs ; choisir entre preuve directe, contraposée, absurde et récurrence ; trouver un contre-exemple | 3 | main : toute la vidéo, avec racine de 2 irrationnelle ; animé : diagrammes d'ensembles | M07 |
+| 20 | Convergence rigoureuse : epsilon, bornes et convergence uniforme | Rigorous convergence: epsilon, bounds and uniform convergence | écrire une preuve avec epsilon ; utiliser borne supérieure et suites monotones ; distinguer convergence simple et uniforme | 4, 9, 19 | main : suite croissante majorée ; animé : bande d'epsilon autour de la limite | M07 |
+| 21 | Tribus, mesures et espace probabilisé | Sigma-algebras, measures and probability spaces | vérifier qu'une famille est une tribu ; utiliser les propriétés d'une mesure ; définir une variable aléatoire comme fonction mesurable | 19, 20, Probabilités 1 | main : continuité croissante d'une mesure ; animé : tribu engendrée par une partition | M07 |
+| 22 | Intégrale de Lebesgue et espérance | The Lebesgue integral and expected value | construire l'intégrale par fonctions étagées ; écrire l'espérance comme une intégrale ; appliquer convergence monotone et dominée | 7, 20, 21 | main : espérance comme intégrale de la survie ; animé : tranches verticales contre horizontales | M07 |
+| 23 | Problèmes de synthèse : les mathématiques des examens d'actuariat | Mixed problems: the mathematics of the actuarial exams | choisir la bonne méthode ; résoudre des problèmes chronométrés à choix multiples ; repérer les pièges | 1 à 18 | main : corrections complètes ; animé : une figure par problème | tous |
+
+## À quoi servent ces mathématiques aux examens
+
+Programmes officiels consultés le 24/12/2026 :
+
+- **Exam P** ([programme de mars 2027](https://www.soa.org/globalassets/assets/files/edu/2027/spring/syllabi/2027-03-exam-p-syllabus.pdf)) suppose connu le calcul différentiel et intégral, séries comprises : vidéos 4 à 9.
+- **Exam SRM** ([programme de décembre 2026](https://www.soa.org/globalassets/assets/files/edu/2026/fall/syllabi/2026-12-exam-srm-syllabus.pdf)) suppose une connaissance approfondie du calcul et demande de savoir comment se calculent les composantes principales : vidéos 10 à 14.
+- **Exam ASTAM** ([programme de l'automne 2026](https://www.soa.org/globalassets/assets/files/edu/2026/astam/2026-fall-exam-astam-syllabus.pdf)) utilise le maximum de vraisemblance et la méthode delta : vidéos 6, 10, 15 et 16.
+- **Exam ALTAM** ([programme d'octobre 2026](https://www.soa.org/globalassets/assets/files/edu/2026/fall/syllabi/2026-10-altam-syllabus.pdf)) demande d'établir et d'appliquer les équations de Kolmogorov et l'équation différentielle de Thiele : vidéos 17 et 18.
+
+Les vidéos 19 à 22 (démonstrations, convergence, mesure, Lebesgue) ne sont demandées par aucun de ces quatre programmes. Elles préparent aux cours de master et aux métiers quantitatifs.
+
+## Ordre de production
+
+La numérotation est l'ordre d'apprentissage. Pour la production, les vidéos **5 « Dérivée »** et **7 « Intégrale »** sont prioritaires avec la vidéo 1 : la vidéo 9 du Parcours probabilités (« Variables continues, densité et loi exponentielle ») les cite comme prérequis (« Outils de calcul 3 »), et elles n'existent pas encore. Viennent ensuite 2, 3, 4 et 6, puis l'ordre du tableau.
+
+## Principes
+
+Les mêmes que les autres parcours : une vidéo = deux ou trois compétences évaluables, titres qui nomment les compétences, progression stricte (chaque prérequis précède la vidéo, contrôlé par un script), exemples et exercices neufs, format étudiant (`00_STRATEGY/FORMAT_ETUDIANT.md`), démonstrations écrites au tableau (DEC-119), images de la banque puis Pixabay puis ChatGPT via JG, voix Qwen3 (FR) et Chatterbox (EN). Chaque vidéo livrée est rangée dans un seul dossier, avec ses Shorts dans `shorts/`, et annonce sur l'issue #88 où ils se trouvent. Chaque vidéo reprend ce que la précédente a appris.
+
+## Suite à donner
+
+- Site : faire correspondre les modules M02 à M07 aux vidéos ci-dessus et créer un module pour les équations différentielles (vidéos 17 et 18), avec la session qui tient le site.
+- Dates : au calendrier global (`contenus/calendrier-publication.md`), par le fil Diffusion.
