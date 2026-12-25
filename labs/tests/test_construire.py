@@ -216,3 +216,27 @@ def test_parcours_excel_sert_ses_fichiers_sans_renvoi_vers_l_ancien_site():
     plan = yaml.safe_load((builder.RACINE / "contenus" / "excel" / "parcours.yaml").read_text(encoding="utf-8"))
     niveau1 = plan["domaines"][0]["modules"]
     assert all(m.get("seances") and not m.get("ressources") for m in niveau1)
+
+
+def test_parcours_mathematiques_suit_le_plan_valide():
+    """DEC-121 (JG, 24/12/2026) : trois étapes et les 23 leçons du plan, mêmes titres FR et EN, sans leçon annoncée ouverte à tort."""
+    import re, yaml
+    depot = builder.RACINE.parent
+    plan = re.findall(r"^\| (\d+) \| (.+?) \| (.+?) \|", (depot / "docs/parcours/parcours-mathematiques.md").read_text(encoding="utf-8"), re.M)
+    parcours = yaml.safe_load((builder.RACINE / "contenus/mathematiques/parcours.yaml").read_text(encoding="utf-8"))
+    assert [d["titre"] for d in parcours["domaines"]] == ["Fondations", "Outils de l'actuaire", "Vers les examens"]
+    modules = [m for d in parcours["domaines"] for m in d["modules"]]
+    lecons = [m for m in modules if m["titre"].startswith("L")]
+    assert [(m["titre"], m["en"]) for m in lecons] == [(f"L{int(n):02d} · {fr}", en) for n, fr, en in plan] and len(lecons) == 23
+    # The sessions already online keep their identifiers: addresses and learners' progress depend on them.
+    assert {f"math-0{k}/s01" for k in range(1, 6)} <= {s for m in modules for s in m.get("seances", [])}
+    for page in ("docs/index.html", "docs/en/index.html", "docs/parcours/index.html", "docs/en/paths/index.html"):
+        assert "junior" not in (depot / page).read_text(encoding="utf-8").lower()
+    # The home page shows the 23 lessons at their place; planned ones are not links (JG, 25/12/2026).
+    builder.choisir_lab("mathematiques")
+    try:
+        accueil = builder.plan_parcours(parcours, "fr")
+    finally:
+        builder.choisir_lab(builder.LAB_DEFAUT)
+    assert all(builder.e(m["titre"].split(" · ", 1)[1]) in accueil for m in lecons)
+    assert accueil.count('<span class="pl-row a-venir">') == sum(not m.get("seances") for m in modules)

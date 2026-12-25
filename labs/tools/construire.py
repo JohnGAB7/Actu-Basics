@@ -557,14 +557,24 @@ def plan_parcours(parcours: dict, langue: str) -> str:
     """The whole path as one ordered list a learner can follow alone (JG, 24/12/2026: « on s'y perd »).
 
     Available modules first, in the advised order and grouped by domain; planned modules folded at the end.
+    With `lab.plan_complet: true` in parcours.yaml, planned lessons stay at their place in their stage, marked "coming soon".
     """
     t = TXT[langue]
     en = langue == "en"
+    complet = bool(LAB.get("plan_complet"))
     blocs, futurs, n = [], [], 0
     for d in parcours["domaines"]:
         lignes = []
         for m in d["modules"]:
             if not (m.get("seances") or m.get("videos_intro") or m.get("ressources") or m.get("fichiers")):
+                if complet:
+                    code, nom = mod_titre(m, langue).split(" · ", 1)
+                    lignes.append(
+                        f'<li><span class="pl-row a-venir">'
+                        f'<span class="pl-thumb pl-thumb-vide" aria-hidden="true"></span>'
+                        f'<span class="pl-c"><span class="pl-code mono">{e(code)}</span><span class="pl-t">{e(nom)}</span><span class="pl-en">{e(mod_sous(m, langue))}</span></span>'
+                        f'<span class="pl-s"><span class="pl-meta">{t["a_venir"]}</span></span></span></li>')
+                    continue
                 futurs.append((d, m))
                 continue
             n += 1
@@ -584,8 +594,10 @@ def plan_parcours(parcours: dict, langue: str) -> str:
                 attrs = sortie
             vignette = (f'<span class="pl-thumb" aria-hidden="true"><img data-yt-thumb="{e(v["id"])}" data-yt-small alt="" decoding="async"></span>'
                         if v else '<span class="pl-thumb pl-thumb-vide" aria-hidden="true"></span>')
+            # With the complete plan, the lesson code (L01…) is the number: no second count beside it.
+            numero = "" if complet else f'<span class="pl-n mono">{n:02d}</span>'
             lignes.append(
-                f'<li><a class="pl-row" href="{cible}"{attrs}><span class="pl-n mono">{n:02d}</span>{vignette}'
+                f'<li><a class="pl-row" href="{cible}"{attrs}>{numero}{vignette}'
                 f'<span class="pl-c"><span class="pl-code mono">{e(code)}</span><span class="pl-t">{e(nom)}</span>'
                 f'<span class="pl-en">{e(mod_sous(m, langue))}</span></span><span class="pl-s">{etat}</span></a></li>')
         if lignes:
@@ -607,6 +619,9 @@ def plan_parcours(parcours: dict, langue: str) -> str:
     titre = "Your path, step by step" if en else "Ton parcours, pas à pas"
     aide = ("Follow the list from top to bottom: each line is a video and its session. The button at the top always takes you back to where you stopped."
             if en else "Suis la liste de haut en bas : chaque ligne est une vidéo et sa séance. Le bouton du haut te ramène toujours là où tu t'es arrêté.")
+    if complet:
+        accueil = lab_texte("accueil", langue, {})
+        titre, aide = e(accueil["domains_heading"]), e(accueil["domains_text"])
     bascule_tout = (f'<div class="pl-tools"><button type="button" class="pl-all" data-ouvrir="{("Expand all" if en else "Tout déplier")}"'
                     f' data-fermer="{("Collapse all" if en else "Tout replier")}">{("Expand all" if en else "Tout déplier")}</button></div>')
     return (f'<section class="pl"><div class="pl-head"><h2>{titre}</h2><p class="lead">{aide}</p>{bascule_tout}</div>'
