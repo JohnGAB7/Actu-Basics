@@ -1,0 +1,443 @@
+1
+00:00:03,000 --> 00:00:13,327
+Bonjour et bienvenue dans le parcours actuariel d'Actu-Basics ! Avec John, notre actuaire, on ouvre aujourd'hui un nouveau module, l'assurance vie.
+
+2
+00:00:13,627 --> 00:00:24,683
+Chez Actu-Basics Assurance, une entreprise fictive, Marvette prépare sa retraite. À soixante-cinq ans, elle touchera une rente, chaque année, tant qu'elle sera en vie.
+
+3
+00:00:24,983 --> 00:00:37,176
+Pour fixer le prix de cette rente, l'actuaire doit savoir combien d'années Marvette vivra encore, en moyenne. Personne ne le sait pour elle, mais une table de mortalité le dit pour un grand groupe.
+
+4
+00:00:37,476 --> 00:00:47,053
+Dans cette séance, on apprend à lire une table, à décrire le risque de décès à chaque âge par la force de mortalité, et à calculer l'espérance de vie.
+
+5
+00:00:48,053 --> 00:01:05,420
+À la fin de cette vidéo, tu sauras résoudre ce problème de type examen. La mortalité suit une loi de Makeham, avec A égal à zéro virgule zéro zéro zéro cinq, B égal à zéro virgule zéro zéro zéro zéro trois, et c égal à un virgule un.
+
+6
+00:01:05,720 --> 00:01:16,560
+Que vaut la force de mortalité à cinquante ans ? Et quelle est la probabilité qu'une personne de cinquante ans soit encore en vie à soixante ans ? On le résoudra ensemble à la fin.
+
+7
+00:01:17,560 --> 00:01:35,161
+Pour cette séance, il te faut la probabilité conditionnelle de la vidéo huit, l'espérance d'une variable de la vidéo neuf, la fonction de survie, l'exponentielle et les intégrales de la vidéo dix, et la dérivée d'un logarithme de la vidéo quinze. Tout le reste sera défini ici.
+
+8
+00:01:36,161 --> 00:01:38,892
+Voici les quatre chapitres de cette séance.
+
+9
+00:01:39,192 --> 00:01:43,805
+Un, la table de mortalité, et les probabilités de survie qu'on y lit.
+
+10
+00:01:44,105 --> 00:01:48,986
+Deux, la force de mortalité, le risque de décès à un instant donné.
+
+11
+00:01:49,286 --> 00:01:54,505
+Trois, les lois de mortalité, de Gompertz, de Makeham et de De Moivre.
+
+12
+00:01:54,805 --> 00:01:58,427
+Quatre, l'espérance de vie, abrégée puis complète.
+
+13
+00:01:59,427 --> 00:02:08,886
+Passons au chapitre un, la table de mortalité. Pour parler de la durée de vie d'un groupe, l'actuaire imagine une génération.
+
+14
+00:02:09,186 --> 00:02:19,996
+Un million de naissances, suivies année après année. À chaque âge, on compte combien de personnes sont encore en vie. Ce tableau de survivants, c'est la table de mortalité.
+
+15
+00:02:20,996 --> 00:02:50,679
+Définition. On note l de x le nombre de survivants à l'âge exact x, dans une génération de départ, jusqu'à l'âge limite oméga, où il ne reste personne. La probabilité qu'une personne d'âge x soit encore en vie à l'âge x plus t se note t p x. Elle vaut l de x plus t divisé par l de x. Son contraire, t q x, est la probabilité de mourir avant x plus t. Pour une seule année, on écrit simplement p x et q x.
+
+16
+00:02:50,979 --> 00:03:01,056
+Dit simplement, on regarde les personnes vivantes à x ans, et l'on compte quelle part d'entre elles est encore là t années plus tard. Deux lignes de la table suffisent.
+
+17
+00:03:02,056 --> 00:03:14,162
+Démonstration au tableau. La personne a déjà x ans. On cherche donc une probabilité conditionnelle, vidéo huit : sachant qu'elle est vivante à x, quelle chance d'être vivante à x plus t ?
+
+18
+00:03:14,462 --> 00:03:27,728
+La probabilité conditionnelle est la probabilité de l'intersection divisée par celle de la condition. Être vivant à x plus t entraîne être vivant à x, donc l'intersection est simplement vivant à x plus t.
+
+19
+00:03:28,028 --> 00:03:41,198
+Pour un nouveau-né, la probabilité d'être vivant à un âge est la part des survivants, l de cet âge divisé par l zéro. Les l zéro se simplifient, et il reste l de x plus t sur l de x.
+
+20
+00:03:41,498 --> 00:03:56,184
+Autre probabilité utile, celle de mourir entre x plus t et x plus t plus un, notée t barre q x, le décès différé de t années. On compte les décès de cette année-là, rapportés aux vivants à x.
+
+21
+00:03:56,484 --> 00:04:10,434
+On multiplie et l'on divise par l de x plus t. Le premier quotient est la survie pendant t années, le second, la probabilité de mourir dans l'année à l'âge x plus t. Survivre t ans, puis mourir dans l'année.
+
+22
+00:04:11,434 --> 00:04:25,958
+Voici la table du parcours, construite sur une loi de Makeham qu'on verra au chapitre trois. Sur un million de naissances, la courbe des survivants reste haute longtemps, puis plonge après soixante-dix ans, jusqu'à zéro à cent seize ans.
+
+23
+00:04:26,258 --> 00:04:37,933
+À soixante-cinq ans, l'âge de Marvette, il reste sept cent seize mille quarante-six survivants. À soixante-quinze ans, il en reste quatre cent quarante-cinq mille quatre cent nonante-six.
+
+24
+00:04:38,233 --> 00:04:51,733
+La probabilité que Marvette fête ses soixante-quinze ans est le rapport des deux hauteurs : quatre cent quarante-cinq mille quatre cent nonante-six divisé par sept cent seize mille quarante-six, soit zéro virgule six mille deux cent vingt-deux.
+
+25
+00:04:52,033 --> 00:05:09,206
+L'écart des deux hauteurs, ce sont les décès entre soixante-cinq et soixante-quinze ans, deux cent septante mille cinq cent cinquante. La probabilité de mourir dans ces dix ans vaut un moins zéro virgule six mille deux cent vingt-deux, soit zéro virgule trois mille sept cent septante-huit.
+
+26
+00:05:10,206 --> 00:05:26,232
+Exemple résolu, avec quatre lignes de la table. La probabilité de vivre de soixante-cinq à soixante-sept ans vaut six cent septante-deux mille neuf cent cinq divisé par sept cent seize mille quarante-six, soit zéro virgule neuf mille trois cent nonante-huit.
+
+27
+00:05:26,532 --> 00:05:41,975
+La probabilité de mourir avant soixante-huit ans est le contraire de la survie trois ans : un moins six cent quarante-neuf mille deux cent onze sur sept cent seize mille quarante-six, un moins zéro virgule neuf mille soixante-sept, soit zéro virgule zéro neuf cent trente-trois.
+
+28
+00:05:42,275 --> 00:05:55,513
+La probabilité de mourir entre soixante-sept et soixante-huit ans : les décès de cette année, vingt-trois mille six cent nonante-quatre, divisés par sept cent seize mille quarante-six, soit zéro virgule zéro trois cent trente et un.
+
+29
+00:05:55,813 --> 00:06:15,763
+Sur mille personnes de soixante-cinq ans, environ trente-trois meurent entre soixante-sept et soixante-huit ans. Vérification par la formule démontrée : survivre deux ans, zéro virgule neuf mille trois cent nonante-huit, fois la probabilité de mourir à soixante-sept ans, donne bien zéro virgule zéro trois cent trente et un.
+
+30
+00:06:16,763 --> 00:06:31,815
+Erreur fréquente. Pour la survie de soixante-cinq à soixante-sept ans, on divise l de soixante-sept par le million de naissances, et l'on trouve zéro virgule six mille sept cent vingt-neuf. C'est faux : c'est la probabilité qu'un nouveau-né atteigne soixante-sept ans.
+
+31
+00:06:32,115 --> 00:06:43,062
+Marvette a déjà soixante-cinq ans : elle a survécu à toutes les années d'avant. On divise par l de soixante-cinq, et l'on trouve zéro virgule neuf mille trois cent nonante-huit.
+
+32
+00:06:44,062 --> 00:07:04,745
+À toi de jouer ! Dans une table fictive, mille personnes ont soixante ans, neuf cent cinquante atteignent soixante et un ans, huit cent quatre-vingts soixante-deux ans, et sept cent quatre-vingts soixante-trois ans. Calcule p soixante, la survie trois ans depuis soixante ans, et q soixante et un. Mets la vidéo sur pause.
+
+33
+00:07:13,045 --> 00:07:19,607
+La survie d'un an depuis soixante ans vaut neuf cent cinquante divisé par mille, zéro virgule nonante-cinq.
+
+34
+00:07:19,907 --> 00:07:27,171
+La survie trois ans va jusqu'à soixante-trois ans : sept cent quatre-vingts divisé par mille, zéro virgule septante-huit.
+
+35
+00:07:27,471 --> 00:07:41,096
+Pour q soixante et un, la personne a soixante et un ans. Les décès de l'année, neuf cent cinquante moins huit cent quatre-vingts, soit septante, se divisent par neuf cent cinquante : zéro virgule zéro sept cent trente-sept.
+
+36
+00:07:41,396 --> 00:07:49,430
+Le piège était là : q soixante et un se divise par l de soixante et un, pas par mille. Bravo si tu l'as trouvé !
+
+37
+00:07:50,430 --> 00:07:58,809
+Passons au chapitre deux, la force de mortalité. La table ne donne que les âges entiers, une ligne par anniversaire.
+
+38
+00:07:59,109 --> 00:08:09,787
+Mais on peut mourir à tout instant, entre deux anniversaires. Pour décrire le risque à chaque instant, on mesure un taux de décès instantané, comme une vitesse.
+
+39
+00:08:10,787 --> 00:08:30,760
+Définition. La force de mortalité à l'âge x, notée mu x, est la limite, quand la durée h tend vers zéro, de la probabilité de mourir dans les h années, divisée par h. C'est un taux de décès instantané, exprimé par an. On va démontrer qu'il vaut moins la dérivée du logarithme de l de x.
+
+40
+00:08:31,060 --> 00:08:49,872
+Dit simplement, c'est la vitesse à laquelle on meurt à cet âge. Pour une petite durée h, la probabilité de mourir vaut à peu près mu fois h. À soixante-cinq ans, mu vaut environ zéro virgule zéro deux huit : sur un mois, un douzième d'année, le risque est d'environ deux pour mille.
+
+41
+00:08:50,872 --> 00:08:57,967
+Démonstration au tableau. On part de la probabilité de mourir pendant une petite durée h, divisée par h.
+
+42
+00:08:58,267 --> 00:09:12,509
+Elle vaut l de x moins l de x plus h, divisé par l de x fois h. On sort le signe moins et un sur l de x : il reste le taux d'accroissement de l, l de x plus h moins l de x, divisé par h.
+
+43
+00:09:12,809 --> 00:09:30,112
+Quand h tend vers zéro, ce taux d'accroissement devient la dérivée de l. Donc mu x vaut moins l prime sur l. Or la dérivée du logarithme d'une fonction est sa dérivée divisée par elle-même, vidéo quinze : mu x est moins la dérivée de ln l de x.
+
+44
+00:09:30,412 --> 00:09:50,647
+On intègre cette égalité de x à x plus t. L'intégrale d'une dérivée est la différence de la fonction aux deux bornes, vidéo dix : on obtient moins, ln l de x plus t moins ln l de x. Une différence de logarithmes est le logarithme du quotient, et ce quotient est t p x.
+
+45
+00:09:50,947 --> 00:10:02,909
+On passe à l'exponentielle, qui défait le logarithme. La survie est l'exponentielle de moins l'intégrale de la force de mortalité. Plus la force est grande, plus la survie baisse vite.
+
+46
+00:10:03,909 --> 00:10:18,878
+Exemple résolu. Dans une population fictive, la force de mortalité est constante, zéro virgule zéro deux par an, à tout âge. Sur dix ans, son intégrale vaut zéro virgule zéro deux fois dix, soit zéro virgule deux.
+
+47
+00:10:19,178 --> 00:10:25,997
+La survie dix ans vaut donc e puissance moins zéro virgule deux, soit zéro virgule huit mille cent quatre-vingt-sept.
+
+48
+00:10:26,297 --> 00:10:34,637
+La probabilité de mourir dans les dix ans vaut un moins zéro virgule huit mille cent quatre-vingt-sept, soit zéro virgule mille huit cent treize.
+
+49
+00:10:34,937 --> 00:10:46,516
+Avec une force constante mu, la survie vaut e puissance moins mu fois t. C'est la loi exponentielle de la vidéo dix : la durée de vie n'y vieillit pas, le risque reste le même à tout âge.
+
+50
+00:10:47,516 --> 00:11:02,700
+Erreur fréquente. On prend la force de mortalité à soixante-cinq ans, zéro virgule zéro deux huit deux, et on la garde dix ans : e puissance moins zéro virgule deux huit deux, soit zéro virgule sept mille cinq cent quarante-trois. C'est faux.
+
+51
+00:11:02,000 --> 00:11:17,234
+La force de mortalité augmente avec l'âge : à soixante-quinze ans, elle vaut déjà zéro virgule zéro sept quatre. Il faut l'intégrer sur les dix années, et la table donne la vraie survie, zéro virgule six mille deux cent vingt-deux.
+
+52
+00:11:18,234 --> 00:11:32,197
+À toi de jouer ! La force de mortalité est constante, zéro virgule zéro cinq par an. Calcule la probabilité de survivre cinq ans, puis celle de mourir dans les cinq ans. Mets la vidéo sur pause.
+
+53
+00:11:38,497 --> 00:11:45,507
+L'intégrale de la force sur cinq ans vaut zéro virgule zéro cinq fois cinq, soit zéro virgule vingt-cinq.
+
+54
+00:11:45,807 --> 00:11:52,639
+La survie vaut e puissance moins zéro virgule vingt-cinq, soit zéro virgule sept mille sept cent quatre-vingt-huit.
+
+55
+00:11:52,939 --> 00:12:01,530
+La probabilité de mourir dans les cinq ans vaut un moins zéro virgule sept mille sept cent quatre-vingt-huit, soit zéro virgule deux mille deux cent douze.
+
+56
+00:12:01,830 --> 00:12:08,975
+Plus d'une personne sur cinq meurt en cinq ans : c'est une force de mortalité élevée. Bravo si tu l'as trouvé !
+
+57
+00:12:09,975 --> 00:12:16,057
+Passons au chapitre trois, les lois de mortalité. Une table compte plus de cent lignes.
+
+58
+00:12:16,357 --> 00:12:25,412
+Depuis le dix-neuvième siècle, les actuaires cherchent une formule simple de la force de mortalité, qui résume toute la table avec deux ou trois paramètres.
+
+59
+00:12:26,412 --> 00:12:53,058
+Définition. Dans la loi de Gompertz, la force de mortalité vaut B fois c puissance x, avec c plus grand que un : elle est multipliée par c chaque année, c'est le vieillissement. La loi de Makeham ajoute une constante A, une mortalité qui ne dépend pas de l'âge. La loi de De Moivre prend l de x égal à oméga moins x : la dérivée de moins ln de oméga moins x donne mu x égal à un sur oméga moins x.
+
+60
+00:12:53,358 --> 00:13:08,679
+Dit simplement, Makeham sépare deux causes de décès : les accidents, qui frappent à tout âge avec la même force A, et l'usure du corps, qui grandit d'un même facteur chaque année. De Moivre est un modèle d'école, très simple à calculer.
+
+61
+00:13:09,679 --> 00:13:18,419
+Voici la force de mortalité de la table du parcours, de vingt à nonante ans. Presque plate jusqu'à cinquante ans, elle s'envole ensuite.
+
+62
+00:13:18,719 --> 00:13:30,907
+En pointillé, la constante A, zéro virgule zéro zéro zéro huit neuf : le risque d'accident, le même à tout âge. Le paramètre c vaut un virgule un zéro trois huit.
+
+63
+00:13:31,207 --> 00:13:43,765
+La partie de Gompertz, B fois c puissance x, double à intervalles réguliers. Pour doubler, il faut c puissance d égal à deux, donc d égal à ln deux divisé par ln c, environ sept ans.
+
+64
+00:13:44,065 --> 00:13:58,337
+À soixante-cinq ans, la force vaut zéro virgule zéro deux huit deux. À soixante-quinze ans, zéro virgule zéro sept quatre deux, plus de deux fois et demie plus. Dix ans, c'est un peu moins d'un doublement et demi.
+
+65
+00:13:59,337 --> 00:14:09,574
+Démonstration au tableau. On veut la survie sous la loi de Makeham. D'après le chapitre deux, il suffit d'intégrer la force de mortalité de x à x plus t.
+
+66
+00:14:09,874 --> 00:14:19,432
+À l'âge x plus s, c puissance x plus s se sépare en c puissance x fois c puissance s, car les exposants s'ajoutent quand on multiplie.
+
+67
+00:14:19,732 --> 00:14:37,763
+Pour intégrer c puissance s, on l'écrit e puissance s fois ln c. Une primitive de e puissance k fois s est e puissance k fois s divisé par k, vidéo dix. Entre zéro et t, on obtient c puissance t moins un, divisé par ln c.
+
+68
+00:14:38,063 --> 00:14:49,012
+L'intégrale de la constante A sur t années vaut A fois t. La partie de Gompertz donne B fois c puissance x fois c puissance t moins un, sur ln c.
+
+69
+00:14:49,312 --> 00:14:56,685
+On passe à l'exponentielle de moins cette intégrale : voici la survie de Makeham, une formule fermée, sans table.
+
+70
+00:14:57,685 --> 00:15:14,538
+À toi de jouer ! Sous la loi de De Moivre avec oméga égal à cent, l de x vaut cent moins x. Calcule mu soixante, puis la probabilité de vivre de soixante à septante ans, et celle de vivre de soixante à quatre-vingts ans. Mets la vidéo sur pause.
+
+71
+00:15:22,838 --> 00:15:29,945
+La force de mortalité vaut un sur oméga moins x : un sur quarante, zéro virgule zéro vingt-cinq.
+
+72
+00:15:30,245 --> 00:15:40,545
+La survie dix ans est un rapport de deux lignes de la table : cent moins septante, trente, divisé par cent moins soixante, quarante. Zéro virgule septante-cinq.
+
+73
+00:15:40,845 --> 00:15:50,103
+La survie vingt ans vaut vingt divisé par quarante, zéro virgule cinq. Une personne de soixante ans a une chance sur deux d'atteindre quatre-vingts ans.
+
+74
+00:15:50,403 --> 00:15:59,690
+Sous De Moivre, la survie descend en ligne droite jusqu'à oméga, et la force de mortalité explose près de cent ans. Bravo si tu l'as trouvé !
+
+75
+00:16:00,690 --> 00:16:08,089
+Passons au chapitre quatre, l'espérance de vie. C'est la question de Marvette, et celle de toute rente viagère.
+
+76
+00:16:08,389 --> 00:16:18,044
+À soixante-cinq ans, combien d'années lui reste-t-il à vivre, en moyenne ? On va le calculer de deux façons, en années entières, puis en temps exact.
+
+77
+00:16:19,044 --> 00:16:49,283
+Définition. On note K x le nombre d'années entières qu'une personne d'âge x vivra encore, et T x sa durée de vie restante exacte. L'espérance de vie abrégée est l'espérance de K x, et l'espérance de vie complète celle de T x. On va démontrer que l'abrégée est la somme des probabilités de survie, k p x, pour k à partir de un. Sous l'hypothèse de décès répartis uniformément dans chaque année, notée UDD, la complète vaut l'abrégée plus un demi.
+
+78
+00:16:49,583 --> 00:17:00,198
+Dit simplement, l'espérance abrégée compte les anniversaires qu'on fêtera encore. L'espérance complète compte aussi le morceau de la dernière année, en moyenne une demi-année.
+
+79
+00:17:01,198 --> 00:17:08,231
+Démonstration au tableau. K est un nombre entier d'années. L'astuce consiste à l'écrire comme une somme de uns.
+
+80
+00:17:08,531 --> 00:17:21,368
+Pour chaque entier k à partir de un, on compte un si K est au moins k, et zéro sinon. Si K vaut trois, on compte un pour k égal un, deux et trois, puis zéro : la somme redonne bien trois.
+
+81
+00:17:21,668 --> 00:17:33,241
+L'espérance d'une somme est la somme des espérances, vidéo neuf. Et l'espérance d'une variable qui vaut un ou zéro est la probabilité qu'elle vaille un : la probabilité que K soit au moins k.
+
+82
+00:17:33,541 --> 00:17:44,415
+Or vivre au moins k années entières après x, c'est être vivant à x plus k. Cette probabilité est k p x : l'espérance abrégée est la somme des probabilités de survie.
+
+83
+00:17:44,715 --> 00:18:10,217
+On en tire une récurrence. On sépare le premier terme, p x. Survivre k années, c'est survivre la première, puis k moins un années depuis x plus un : en coupant le rapport des deux lignes de la table comme au chapitre un, k p x vaut p x fois k moins un p x plus un. On met p x en facteur, et il reste un plus la somme des survies depuis x plus un, c'est-à-dire un plus e de x plus un.
+
+84
+00:18:11,217 --> 00:18:26,961
+Voici une petite table fictive : cent naissances, puis nonante, soixante, vingt et zéro survivants. Les probabilités de survie valent un, zéro virgule neuf, zéro virgule six, zéro virgule deux, puis zéro.
+
+85
+00:18:27,261 --> 00:18:42,413
+Chaque probabilité de survie devient une barre d'un an de large. Leurs aires s'additionnent : zéro virgule neuf plus zéro virgule six plus zéro virgule deux, soit un virgule sept. C'est l'espérance de vie abrégée, un virgule sept année.
+
+86
+00:18:42,713 --> 00:18:58,433
+Avec des décès uniformes dans chaque année, la survie descend en ligne droite entre deux anniversaires. Au-dessus de chaque barre s'ajoute un triangle, la moitié des décès de l'année. Tous les décès ensemble font un, donc les triangles ajoutent un demi.
+
+87
+00:18:58,733 --> 00:19:07,147
+L'aire sous la ligne brisée, l'espérance de vie complète, vaut un virgule sept plus zéro virgule cinq, soit deux virgule deux années.
+
+88
+00:19:08,147 --> 00:19:22,900
+Exemple résolu, avec la table du parcours. La survie d'un an à soixante-cinq ans vaut six cent nonante-cinq mille cent septante-cinq divisé par sept cent seize mille quarante-six, soit zéro virgule nonante-sept mille quatre-vingt-cinq.
+
+89
+00:19:23,200 --> 00:19:40,541
+La table donne l'espérance abrégée à soixante-six ans, onze virgule six cent quatre-vingt-six. Par la récurrence démontrée, l'espérance à soixante-cinq ans vaut zéro virgule nonante-sept mille quatre-vingt-cinq fois, un plus onze virgule six cent quatre-vingt-six, soit douze virgule trois cent seize années.
+
+90
+00:19:40,841 --> 00:19:47,588
+Sous l'hypothèse de décès uniformes, l'espérance complète ajoute un demi : douze virgule huit cent seize années.
+
+91
+00:19:47,888 --> 00:20:00,275
+Marvette peut donc compter, en moyenne, sur douze ans et dix mois de rente. C'est une moyenne sur un grand groupe : certaines personnes vivront bien plus longtemps, et c'est tout l'intérêt de la mutualisation.
+
+92
+00:20:01,275 --> 00:20:14,544
+Erreur fréquente. On commence la somme à k égal zéro, et l'on trouve treize virgule trois cent seize. C'est faux : le terme k égal zéro, la survie pendant zéro année, vaut un, et ajoute une année de trop.
+
+93
+00:20:14,844 --> 00:20:25,804
+L'espérance abrégée compte les anniversaires encore fêtés, et le premier est à soixante-six ans. La somme commence à k égal un, et donne douze virgule trois cent seize.
+
+94
+00:20:26,804 --> 00:20:41,741
+À toi de jouer ! On reprend la table fictive de l'exercice un point un, avec personne en vie à soixante-quatre ans. Calcule e soixante, puis l'espérance complète sous l'hypothèse de décès uniformes. Mets la vidéo sur pause.
+
+95
+00:20:48,041 --> 00:20:59,721
+Les survies depuis soixante ans valent zéro virgule nonante-cinq, zéro virgule huit cent quatre-vingts et zéro virgule sept cent quatre-vingts. La survie jusqu'à soixante-quatre ans est nulle.
+
+96
+00:21:00,021 --> 00:21:06,042
+Leur somme vaut deux mille six cent dix divisé par mille, soit deux virgule soixante et un années.
+
+97
+00:21:06,342 --> 00:21:11,296
+Sous l'hypothèse de décès uniformes, on ajoute un demi : trois virgule onze années.
+
+98
+00:21:11,596 --> 00:21:18,096
+La somme s'arrête à soixante-trois ans, car l de soixante-quatre est nul. Bravo si tu l'as trouvé !
+
+99
+00:21:19,096 --> 00:21:40,702
+À toi de jouer, c'est la question d'examen du début ! Loi de Makeham, avec A égal à zéro virgule zéro zéro zéro cinq, B égal à zéro virgule zéro zéro zéro zéro trois, et c égal à un virgule un. Calcule mu cinquante, puis la probabilité de vivre de cinquante à soixante ans. Mets la vidéo sur pause.
+
+100
+00:21:51,002 --> 00:22:08,048
+Un virgule un puissance cinquante vaut environ cent dix-sept virgule quatre. Fois zéro virgule zéro zéro zéro zéro trois, cela donne zéro virgule zéro zéro trois cinq deux. On ajoute A : mu cinquante vaut zéro virgule zéro zéro quatre zéro deux.
+
+101
+00:22:08,348 --> 00:22:20,074
+Par la formule démontrée au chapitre trois, l'intégrale de la force sur dix ans vaut A fois dix, plus B fois c puissance cinquante, fois c puissance dix moins un, divisé par ln c.
+
+102
+00:22:20,374 --> 00:22:42,914
+Un virgule un puissance dix moins un vaut un virgule cinq neuf trois sept. Divisé par ln un virgule un, zéro virgule zéro neuf cinq trois, cela fait seize virgule septante-deux. L'intégrale vaut zéro virgule zéro zéro cinq plus zéro virgule zéro zéro trois cinq deux fois seize virgule septante-deux, soit zéro virgule zéro six trois neuf.
+
+103
+00:22:43,214 --> 00:22:57,699
+La survie vaut e puissance moins zéro virgule zéro six trois neuf, soit zéro virgule nonante-trois mille huit cent quatre-vingt-un. La partie de Gompertz pèse ici plus de dix fois plus que la constante d'accident. Bravo si tu l'as trouvé !
+
+104
+00:22:57,999 --> 00:23:03,585
+Retiens la méthode : intégrer la force, puis prendre l'exponentielle de l'opposé.
+
+105
+00:23:04,585 --> 00:23:16,037
+Résumons. Dans une table de mortalité, la survie de x à x plus t est le rapport l de x plus t sur l de x : on divise toujours par les vivants à l'âge de départ.
+
+106
+00:23:16,337 --> 00:23:25,976
+La force de mortalité est le taux de décès instantané, moins la dérivée de ln l. La survie est l'exponentielle de moins son intégrale.
+
+107
+00:23:26,276 --> 00:23:38,326
+La loi de Makeham, A plus B fois c puissance x, sépare les accidents et le vieillissement, qui double tous les ln deux sur ln c ans, environ sept ans dans notre table.
+
+108
+00:23:38,626 --> 00:23:51,630
+L'espérance de vie abrégée est la somme des probabilités de survie, à partir de k égal un, ou se calcule par récurrence. Sous l'hypothèse de décès uniformes, l'espérance complète ajoute un demi.
+
+109
+00:23:52,630 --> 00:24:03,421
+À retenir, la force de mortalité dit le risque de décès à chaque instant. La survie s'en déduit par une exponentielle, et l'espérance de vie est la somme des survies.
+
+110
+00:24:03,721 --> 00:24:26,310
+Et toi, voici ta question. Avec une force de mortalité constante de zéro virgule zéro quatre par an, quelle est l'espérance de vie complète, et la probabilité de survivre vingt ans ? Donne ta réponse en commentaire, avec ton calcul ! Si cette séance t'a aidé, clique sur j'aime, partage la vidéo et abonne-toi pour suivre le parcours actuariel.
+
+111
+00:24:26,610 --> 00:24:40,400
+Merci d'avoir suivi cette séance ! Dans la prochaine vidéo, valeur actuelle d'une assurance, on réunit la survie de cette séance et l'actualisation du premier module pour fixer le prix d'un contrat d'assurance vie. À très bientôt !
