@@ -216,3 +216,17 @@ def test_parcours_excel_sert_ses_fichiers_sans_renvoi_vers_l_ancien_site():
     plan = yaml.safe_load((builder.RACINE / "contenus" / "excel" / "parcours.yaml").read_text(encoding="utf-8"))
     niveau1 = plan["domaines"][0]["modules"]
     assert all(m.get("seances") and not m.get("ressources") for m in niveau1)
+
+
+def test_parcours_mathematiques_plan_dec_121_en_entier_avec_a_venir():
+    """DEC-121 (JG, 24/12/2026) : appellation « des bases aux examens professionnels », trois étapes, les 23 vidéos du plan
+    à leur place ; un module sans séance ni vidéo reste dans la liste, marqué « À venir » (JG, 25/12/2026)."""
+    import yaml
+    p = yaml.safe_load((builder.RACINE / "contenus" / "mathematiques" / "parcours.yaml").read_text(encoding="utf-8"))
+    assert [d["id"] for d in p["domaines"]] == ["fondations", "outils", "examens"]
+    codes = [m["titre"].split(" · ")[0] for d in p["domaines"] for m in d["modules"]]
+    assert [x for x in codes if x.startswith("V")] == [f"V{n:02d}" for n in range(1, 24)]
+    assert {"math-01/s01", "math-02/s01", "math-03/s01", "math-04/s01", "math-05/s01"} <= {
+        s for d in p["domaines"] for m in d["modules"] for s in m.get("seances", [])}
+    assert p["lab"]["plan_complet"] is True and "junior" not in str(p).lower()
+    assert "pl-row-futur" in (builder.RACINE / "tools" / "construire.py").read_text(encoding="utf-8")
