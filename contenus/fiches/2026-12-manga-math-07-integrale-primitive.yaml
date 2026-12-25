@@ -1,0 +1,937 @@
+# Parcours mathématiques, vidéo 7 (DEC-121) : « Intégrale, primitive et théorème fondamental de l'analyse ».
+# Réservée sur l'issue #88 le 24/12/2026 (fil « Produire la vidéo Intégrale et primitive »).
+# Plan : docs/parcours/parcours-mathematiques.md (validé par JG le 24/12/2026). BROUILLON.
+# Prérequis : vidéo 5 (dérivées), vidéo 6 (étude de fonction : dérivée nulle, donc fonction constante). Rappels cités à la
+# voix : vidéo 3 (somme des carrés), vidéo 4 (limites, encadrement).
+# DEC-119 : démonstrations à la craie (demonstration), calculs au crayon (ecriture: main), graphiques en vectoriel
+# (rectangles_integrale, aire_signee, famille_primitives, aire_accumulee, valeur_moyenne, écrits pour cette vidéo).
+# DEC-120 : signe × entre les expressions ; chaque étape justifiée sur place ou rattachée à une vidéo précédente.
+# Frontières : intégration par parties et changement de variable = Statistique 31 ; intervalle infini = vidéo 8.
+# Exemples neufs (DEC-054) : dossiers de sinistres après une tempête, trésorerie d'un fonds, délai avant un sinistre.
+# Images : banque existante (décors bureau-executif, salle-de-classe, bibliotheque, bureau-assurance).
+# Voix narratrice : elle parle des personnages, jamais en leur nom. Actu-Basics Assurance / Insurance : fictive.
+id: 2026-12-manga-math-07-integrale-primitive
+type_fiche: manga
+langues: [fr, en]
+competence:
+  fr: "Relier intégrale et aire, calculer une primitive, puis une intégrale et une valeur moyenne avec le théorème fondamental de l'analyse"
+  en: "Link integrals and areas, find an antiderivative, then compute an integral and an average value with the fundamental theorem of calculus"
+validation:
+  statut: brouillon
+
+editions:
+  fr:
+    titre: "Intégrale et primitive : cours, démonstration et exercices corrigés | Parcours mathématiques 7"
+    miniature: "INTÉGRALE = AIRE"
+    description: >-
+      Septième épisode du Parcours mathématiques, « Les maths de l'actuaire : des bases aux examens professionnels ».
+      Tu apprends à lire une intégrale comme une aire, à trouver une primitive, puis à calculer une intégrale et une valeur
+      moyenne grâce au théorème fondamental de l'analyse, démontré au tableau ligne par ligne. Tous les exemples et
+      exercices sont corrigés en détail, jusqu'au type examen : combien de dossiers de sinistres arrivent après une
+      tempête ? Actu-Basics Assurance est une entreprise fictive.
+    hashtags: ["#maths", "#intégrale", "#primitive", "#bac", "#manga"]
+  en:
+    titre: "Integrals and antiderivatives: lesson, proof and solved exercises | Mathematics path 7"
+    miniature: "INTEGRAL = AREA"
+    description: >-
+      Seventh episode of the Mathematics path, "Math for actuaries: from the basics to the professional exams". You learn to
+      read an integral as an area, to find an antiderivative, then to compute an integral and an average value with the
+      fundamental theorem of calculus, proved on the board line by line. All examples and exercises are solved in detail,
+      up to exam level: how many claim files come in after a storm? Actu-Basics Insurance is a fictional company.
+    hashtags: ["#math", "#integral", "#calculus", "#examp", "#manga"]
+
+pages:
+  # ------------------------------------------------------------------ ouverture
+  - type: scene
+    decor: bureau-executif
+    decor_trace: true
+    ambiance: bureau
+    bruitages: [{nom: jingle, a: [-1, 0.0], volume: 2.5}]
+    pause_debut: 3.0
+    opacite_decor: 0.7
+    profondeur: 30
+    objets: [{nom: dossiers-sinistres, x: 960, y: 640, hauteur: 300, anim: trace, a: [0, 0.75]}]
+    persos: [{nom: marvette-surprise, x: 330, hauteur: 560, a: [0, 0.1]}, {nom: john-surprise, x: 1560, hauteur: 560, a: [1, 0.0]}]
+    bulles:
+      - {texte: {fr: "Et ça continue !", en: "And they keep coming!"}, x: 760, y: 220, largeur: 400, a: [1, 0.2], queue: [0.1, 1.2]}
+    cartouche: {texte: {fr: "Rythme : 60t − 10t² dossiers par jour. Combien en 6 jours ?", en: "Pace: 60t − 10t² files per day. How many in 6 days?"}, a: [2, 0.25]}
+    voix:
+      fr: ["Bonjour et bienvenue dans le parcours mathématiques d'Actu-Basics ! Une tempête vient de passer. Chez Actu-Basics Assurance, une entreprise fictive, Marvette reçoit les dossiers de sinistres.",
+           "Le premier jour, les dossiers arrivent doucement. Puis le rythme s'accélère, et enfin il ralentit.",
+           "Voici la question d'examen que tu sauras résoudre à la fin de cette vidéo. On connaît le rythme d'arrivée à chaque instant, mais il change sans arrêt. Combien de dossiers arrivent en six jours ?"]
+      en: ["Hello and welcome to the Actu-Basics mathematics path! A storm has just passed. At Actu-Basics Insurance, a fictional company, Marvette receives the claim files.",
+           "On the first day, the files come in slowly. Then the pace speeds up, and finally it slows down.",
+           "Here is the exam question you will be able to solve by the end of this video. We know the pace at every instant, but it keeps changing. How many files come in over six days?"]
+
+  - type: scene
+    decor: salle-de-classe
+    opacite_decor: 0.35
+    persos: [{nom: cubo-face, x: 960, hauteur: 520}]
+    bulles: [{texte: {fr: "Prérequis : vidéos 5 et 6, les dérivées !", en: "Prerequisites: videos 5 and 6, derivatives!"}, x: 960, y: 230, largeur: 640, a: [1, 0.2]}]
+    voix:
+      fr: ["Si le rythme était constant, il suffirait de multiplier. Quarante dossiers par jour pendant trois jours, cela fait cent vingt dossiers. Quand le rythme change, on a besoin d'une intégrale.",
+           "Pour suivre cet épisode, il te faut les vidéos cinq et six de ce parcours, sur les dérivées et l'étude des fonctions."]
+      en: ["If the pace were constant, we would simply multiply. Forty files per day for three days makes one hundred and twenty files. When the pace changes, we need an integral.",
+           "To follow this episode, you need videos five and six of this path, on derivatives and the study of functions."]
+
+  - type: scene
+    titre: {fr: "AU PROGRAMME", en: "WHAT YOU WILL LEARN"}
+    x_liste: 760
+    liste:
+      - {texte: {fr: "L'intégrale, une aire", en: "The integral, an area"}, a: [1, 0.0]}
+      - {texte: {fr: "Les primitives", en: "Antiderivatives"}, a: [2, 0.0]}
+      - {texte: {fr: "Le théorème fondamental", en: "The fundamental theorem"}, a: [3, 0.0]}
+    persos: [{nom: cubo-tableau, x: 400, hauteur: 340}]
+    voix:
+      fr: ["Voici les trois chapitres de cet épisode.",
+           "Un, comprendre une intégrale comme une aire, et la calculer par la géométrie.",
+           "Deux, trouver une primitive, c'est-à-dire dériver à l'envers.",
+           "Trois, relier les deux par le théorème fondamental, pour calculer une intégrale et une valeur moyenne en quelques lignes."]
+      en: ["Here are the three chapters of this episode.",
+           "One, understand an integral as an area, and compute it with geometry.",
+           "Two, find an antiderivative, which means differentiating backwards.",
+           "Three, connect the two with the fundamental theorem, to compute an integral and an average value in a few lines."]
+
+  # ------------------------------------------------------------------ chapitre 1 · l'intégrale, une aire
+  - type: scene
+    titre: {fr: "CHAPITRE 1", en: "CHAPTER 1"}
+    sous_titre: {fr: "l'intégrale, une aire", en: "the integral, an area"}
+    decor: salle-de-classe
+    decor_trace: true
+    ambiance: salle-de-classe
+    profondeur: 24
+    persos: [{nom: lina-neutre, x: 330, hauteur: 520}]
+    bulles: [{texte: {fr: "L'aire sous une courbe ?", en: "The area under a curve?"}, x: 760, y: 370, largeur: 420, a: [1, 0.2], queue: [0.12, 1.15]}]
+    voix:
+      fr: ["Chapitre un. À la fin de ce chapitre, tu sauras ce que mesure une intégrale, et tu sauras la calculer avec des rectangles et des triangles.",
+           "Rythme fois durée, c'est la hauteur d'un rectangle multipliée par sa largeur. Un total est donc une aire. Reste à mesurer une aire dont le bord est courbe."]
+      en: ["Chapter one. By the end of this chapter, you will know what an integral measures, and how to compute it with rectangles and triangles.",
+           "Pace times duration is the height of a rectangle multiplied by its width. So a total is an area. What remains is to measure an area with a curved edge."]
+
+  - type: definition
+    style: tableau
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "intégrale d'une fonction continue", en: "integral of a continuous function"}
+    taille_texte: 42
+    hypotheses:
+      fr: "Soit f une fonction continue sur l'intervalle [a ; b].\nOn le coupe en n tranches de même largeur (b − a) ÷ n.\nSur chaque tranche, un rectangle de hauteur f(x), x à droite.\nL'intégrale de f de a à b est la limite de la somme des aires :"
+      en: "Let f be a continuous function on the interval [a, b].\nWe cut it into n slices of equal width (b − a) ÷ n.\nOn each slice, a rectangle of height f(x), x on the right.\nThe integral of f from a to b is the limit of the sum of areas:"
+    formule: '\int_a^b f(x)\,dx=\lim_{n\to\infty}\ \sum_{k=1}^{n}f(x_k)\times\Delta x'
+    lecture: {fr: "Delta x = (b − a) ÷ n   et   x k = a + k fois delta x", en: "Delta x = (b − a) ÷ n   and   x k = a + k times delta x"}
+    voix:
+      fr: ["Définition. On prend une fonction f, continue entre a et b. On découpe l'intervalle en n tranches de même largeur. Sur chaque tranche, on pose un rectangle, dont la hauteur est la valeur de f au bord droit de la tranche.",
+           "On additionne les aires des rectangles, hauteur fois largeur, et on fait tendre n vers l'infini. Pour une fonction continue, cette limite existe toujours, ce résultat est admis ici. On l'appelle l'intégrale de f, de a à b. Le grand signe est un S étiré, comme somme, et d x rappelle la largeur minuscule des tranches."]
+      en: ["Definition. We take a function f, continuous between a and b. We cut the interval into n slices of equal width. On each slice, we place a rectangle, whose height is the value of f at the right edge of the slice.",
+           "We add up the areas of the rectangles, height times width, and we let n go to infinity. For a continuous function, this limit always exists, a result we accept here without proof. We call it the integral of f, from a to b. The tall sign is a stretched S, for sum, and d x recalls the tiny width of the slices."]
+
+  - type: vecto
+    titre: {fr: "DES RECTANGLES QUI S'AFFINENT", en: "THINNER AND THINNER RECTANGLES"}
+    animation: rectangles_integrale
+    pleine: true
+    donnees:
+      coefs: [0, 0, 1]
+      a: 0
+      b: 1
+      n: [4, 8, 16, 50]
+      tex: 'f(x)=x^2'
+      nom: 'x^2'
+      x: {min: 0, max: 1, pas: 0.25}
+      y: {min: 0, max: 1, pas: 0.25}
+    etapes: [[0, 0.0], [1, 0.0], [2, 0.0], [2, 0.5], [3, 0.0], [4, 0.0]]
+    voix:
+      fr: ["Voyons cela sur la courbe de x au carré, entre zéro et un. On cherche l'aire colorée, entre la courbe et l'axe.",
+           "Avec quatre tranches, les rectangles bleus restent sous la courbe. Leur aire totale vaut environ zéro virgule deux cent dix-neuf, c'est trop peu. En ajoutant les morceaux jaunes, on dépasse la courbe, et on trouve environ zéro virgule quatre cent soixante-neuf. L'aire cherchée est entre les deux.",
+           "Avec huit tranches, l'écart est divisé par deux. Avec seize tranches, encore par deux.",
+           "Avec cinquante tranches, les deux sommes encadrent l'aire entre zéro virgule trois cent vingt-trois et zéro virgule trois cent quarante-trois.",
+           "Les deux sommes se rejoignent. Leur limite commune est un tiers. C'est l'intégrale de x au carré entre zéro et un, et on va le démontrer."]
+      en: ["Let us see this on the curve of x squared, between zero and one. We are looking for the coloured area, between the curve and the axis.",
+           "With four slices, the blue rectangles stay under the curve. Their total area is about zero point two one nine, which is too small. If we add the yellow pieces, we go over the curve, and we get about zero point four six nine. The area we want is between the two.",
+           "With eight slices, the gap is divided by two. With sixteen slices, by two again.",
+           "With fifty slices, the two sums trap the area between zero point three two three and zero point three four three.",
+           "The two sums meet. Their common limit is one third. This is the integral of x squared between zero and one, and we are going to prove it."]
+
+  - type: demonstration
+    sous_titre: {fr: "l'aire sous x², 1 sur 2", en: "the area under x², 1 of 2"}
+    taille: 84
+    largeur_croquis: 430
+    lignes:
+      - {tex: '\Delta x=\dfrac{1}{n}\qquad x_k=\dfrac{k}{n}', a: [0, 0.3]}
+      - {tex: 'f(x_k)\times\Delta x=\left(\dfrac{k}{n}\right)^2\times\dfrac{1}{n}=\dfrac{k^2}{n^3}', a: [1, 0.1]}
+      - {tex: 'S_n=\dfrac{1^2+2^2+\dots+n^2}{n^3}', a: [2, 0.15], couleur: jaune}
+    croquis:
+      - {forme: axes, a: [0, 0.0]}
+      - {forme: courbe, points: [[0, 0], [25, 6], [50, 25], [75, 56], [100, 100]], couleur: jaune, a: [0, 0.1]}
+      - {forme: segment, de: [55, 0], vers: [55, 56], a: [1, 0.15]}
+      - {forme: segment, de: [55, 56], vers: [75, 56], a: [1, 0.25]}
+      - {forme: segment, de: [75, 56], vers: [75, 0], a: [1, 0.35]}
+      - {forme: formule, tex: 'x_k', position: [82, 8], hauteur: 60, largeur: 90, a: [0, 0.75]}
+    voix:
+      fr: ["Démontrons que cette aire vaut un tiers. On coupe l'intervalle de zéro à un en n tranches. Chacune a pour largeur un sur n. Le bord droit de la tranche numéro k est donc k sur n.",
+           "L'aire du rectangle numéro k est sa hauteur, k sur n au carré, fois sa largeur, un sur n. Au numérateur, on obtient k au carré, et au dénominateur, n fois n fois n, soit n au cube.",
+           "On additionne tous les rectangles, de k égale un jusqu'à n. Ils ont le même dénominateur, donc on ajoute les numérateurs. C'est la somme des carrés, de un à n."]
+      en: ["Let us prove that this area is one third. We cut the interval from zero to one into n slices. Each one has width one over n. So the right edge of slice number k is k over n.",
+           "The area of rectangle number k is its height, k over n squared, times its width, one over n. In the numerator, we get k squared, and in the denominator, n times n times n, which is n cubed.",
+           "We add up all the rectangles, from k equals one to n. They have the same denominator, so we add the numerators. This is the sum of the squares, from one to n."]
+
+  - type: demonstration
+    sous_titre: {fr: "l'aire sous x², 2 sur 2", en: "the area under x², 2 of 2"}
+    taille: 80
+    lignes:
+      - {tex: {fr: '1^2+2^2+\dots+n^2=\dfrac{n\times(n+1)\times(2n+1)}{6}\quad\text{(vidéo 3)}', en: '1^2+2^2+\dots+n^2=\dfrac{n\times(n+1)\times(2n+1)}{6}\quad\text{(video 3)}'}}
+      - {tex: 'S_n=\dfrac{1}{6}\times\dfrac{n}{n}\times\dfrac{n+1}{n}\times\dfrac{2n+1}{n}=\dfrac{1}{6}\times\left(1+\dfrac{1}{n}\right)\times\left(2+\dfrac{1}{n}\right)'}
+      - {tex: '\int_0^1 x^2\,dx=\lim_{n\to\infty}S_n=\dfrac{1}{6}\times 1\times 2=\dfrac{1}{3}', encadre: true}
+    voix:
+      fr: ["Cette somme des carrés a une formule, démontrée par récurrence dans la vidéo trois. Elle vaut n, fois n plus un, fois deux n plus un, le tout sur six.",
+           "On divise par n au cube, c'est-à-dire trois fois par n. On donne un n à chaque facteur. N sur n vaut un. N plus un, sur n, c'est un plus un sur n. Et deux n plus un, sur n, c'est deux plus un sur n.",
+           "Quand n tend vers l'infini, un sur n tend vers zéro. Les parenthèses tendent vers un et vers deux. La limite est donc deux sixièmes, soit un tiers."]
+      en: ["This sum of squares has a formula, proved by induction in video three. It equals n, times n plus one, times two n plus one, all over six.",
+           "We divide by n cubed, which means three times by n. We give one n to each factor. N over n is one. N plus one, over n, is one plus one over n. And two n plus one, over n, is two plus one over n.",
+           "When n goes to infinity, one over n goes to zero. The brackets go to one and to two. So the limit is two sixths, which is one third."]
+
+  - type: demonstration
+    titre: {fr: "PROPRIÉTÉS", en: "PROPERTIES"}
+    sous_titre: {fr: "découper, multiplier, ajouter", en: "cutting, scaling, adding"}
+    taille: 74
+    lignes:
+      - {tex: '\int_a^c f(x)\,dx+\int_c^b f(x)\,dx=\int_a^b f(x)\,dx', a: [0, 0.3]}
+      - {tex: '\int_a^b k\times f(x)\,dx=k\times\int_a^b f(x)\,dx', a: [1, 0.1]}
+      - {tex: '\int_a^b\left(f(x)+g(x)\right)\,dx=\int_a^b f(x)\,dx+\int_a^b g(x)\,dx', a: [1, 0.55]}
+      - {tex: '\int_a^a f(x)\,dx=0\qquad\int_b^a f(x)\,dx=-\int_a^b f(x)\,dx', a: [2, 0.1]}
+    voix:
+      fr: ["Quatre propriétés servent tout le temps. D'abord, on peut couper une aire en deux. L'aire de a à c, plus l'aire de c à b, donne l'aire de a à b.",
+           "Ensuite, si on multiplie toutes les hauteurs par k, l'aire de chaque rectangle est multipliée par k, donc le total aussi. De même, si on empile deux fonctions, les hauteurs s'ajoutent, et les aires s'ajoutent.",
+           "Enfin, de a à a, la largeur est nulle, donc l'intégrale est nulle. Et par convention, si on échange les bornes, l'intégrale change de signe. Ainsi, la première propriété reste vraie dans tous les ordres."]
+      en: ["Four properties are used all the time. First, we can cut an area in two. The area from a to c, plus the area from c to b, gives the area from a to b.",
+           "Next, if we multiply all the heights by k, the area of each rectangle is multiplied by k, and so is the total. In the same way, if we stack two functions, the heights add up, and the areas add up.",
+           "Finally, from a to a, the width is zero, so the integral is zero. And by convention, if we swap the bounds, the integral changes sign. This way, the first property stays true in every order."]
+
+  - type: demonstration
+    titre: {fr: "EXEMPLE 1.1", en: "EXAMPLE 1.1"}
+    sous_titre: {fr: "une intégrale par la géométrie", en: "an integral with geometry"}
+    enonce: {fr: "Calculer l'intégrale de 2x + 1 entre 0 et 4.", en: "Compute the integral of 2x + 1 between 0 and 4."}
+    taille: 72
+    largeur_croquis: 420
+    lignes:
+      - {tex: {fr: '\text{rectangle : }4\times 1=4', en: '\text{rectangle: }4\times 1=4'}, a: [1, 0.3]}
+      - {tex: {fr: '\text{triangle : }\dfrac{4\times 8}{2}=16', en: '\text{triangle: }\dfrac{4\times 8}{2}=16'}, a: [2, 0.4]}
+      - {tex: '\int_0^4(2x+1)\,dx=4+16=20', encadre: true, a: [3, 0.1]}
+    croquis:
+      - {forme: axes, a: [0, 0.3]}
+      - {forme: segment, de: [0, 14], vers: [90, 100], couleur: jaune, a: [0, 0.5]}
+      - {forme: segment, de: [90, 100], vers: [90, 0], a: [0, 0.7]}
+      - {forme: segment, de: [0, 14], vers: [90, 14], pointille: true, a: [1, 0.1]}
+      - {forme: formule, tex: '1', position: [97, 7], hauteur: 50, largeur: 60, a: [1, 0.5]}
+      - {forme: formule, tex: '4', position: [48, 6], hauteur: 50, largeur: 60, a: [1, 0.6]}
+      - {forme: formule, tex: '8', position: [98, 55], hauteur: 60, largeur: 60, couleur: orange, a: [2, 0.3]}
+    voix:
+      fr: ["Exemple résolu. On veut l'intégrale de deux x plus un, entre zéro et quatre. La courbe est une droite. En zéro, sa hauteur est un, et en quatre, sa hauteur est neuf.",
+           "On coupe la figure à la hauteur un. En bas, il y a un rectangle de largeur quatre et de hauteur un. Son aire est quatre.",
+           "Au-dessus, il reste un triangle de base quatre. Sa hauteur est neuf moins un, donc huit. Son aire est quatre fois huit, divisé par deux, soit seize.",
+           "On additionne. L'intégrale vaut quatre plus seize, soit vingt."]
+      en: ["Worked example. We want the integral of two x plus one, between zero and four. The curve is a straight line. At zero, its height is one, and at four, its height is nine.",
+           "We cut the figure at height one. At the bottom, there is a rectangle of width four and height one. Its area is four.",
+           "Above it, there is a triangle with base four. Its height is nine minus one, so eight. Its area is four times eight, divided by two, which is sixteen.",
+           "We add them up. The integral is four plus sixteen, which is twenty."]
+
+  - type: vecto
+    titre: {fr: "EXEMPLE 1.2", en: "EXAMPLE 1.2"}
+    sous_titre: {fr: "quand la courbe passe sous l'axe", en: "when the curve goes below the axis"}
+    animation: aire_signee
+    pleine: true
+    donnees:
+      coefs: [4, -2]
+      a: 0
+      b: 5
+      zero: 2
+      tex: 'f(x)=4-2x'
+      x: {min: 0, max: 5, pas: 1}
+      y: {min: -6, max: 4, pas: 2}
+      nom_x: {fr: "mois", en: "months"}
+      nom_y: {fr: "milliers d'euros par mois", en: "thousands of euros per month"}
+    etapes: [[0, 0.0], [1, 0.0], [2, 0.0], [3, 0.0]]
+    voix:
+      fr: ["Et si la fonction devient négative ? Voici l'argent qui entre dans un fonds, moins l'argent qui en sort, en milliers d'euros par mois. Le rythme part de quatre, s'annule au bout de deux mois, puis devient négatif.",
+           "Pendant les deux premiers mois, l'argent entre. L'aire du triangle vaut deux fois quatre, divisé par deux, soit quatre. On la compte en plus.",
+           "Ensuite, l'argent sort. Dans les rectangles de la définition, les hauteurs sont négatives, donc cette aire compte en moins. Le triangle a pour base trois et pour hauteur six. Son aire est neuf, et on compte moins neuf.",
+           "L'intégrale vaut quatre moins neuf, soit moins cinq. En cinq mois, le fonds a perdu cinq mille euros."]
+      en: ["What if the function becomes negative? Here is the money that enters a fund, minus the money that leaves it, in thousands of euros per month. The pace starts at four, reaches zero after two months, then becomes negative.",
+           "During the first two months, money comes in. The area of the triangle is two times four, divided by two, which is four. We count it as plus.",
+           "Then money goes out. In the rectangles of the definition, the heights are negative, so this area counts as minus. The triangle has base three and height six. Its area is nine, and we count minus nine.",
+           "The integral is four minus nine, which is minus five. In five months, the fund has lost five thousand euros."]
+
+  - type: erreur
+    titre: {fr: "ERREUR FRÉQUENTE", en: "COMMON MISTAKE"}
+    bulle: {fr: "Toujours positive !", en: "Always positive!"}
+    faux: '\int_{-1}^{1}x\,dx=\dfrac{1}{2}+\dfrac{1}{2}=1'
+    explication: '\int_{-1}^{0}x\,dx=-\dfrac{1}{2}\qquad\int_{0}^{1}x\,dx=\dfrac{1}{2}'
+    cartouche: {fr: "Sous l'axe, l'aire compte en moins.", en: "Below the axis, the area counts as minus."}
+    correction: '\int_{-1}^{1}x\,dx=-\dfrac{1}{2}+\dfrac{1}{2}=0'
+    voix:
+      fr: ["Erreur fréquente, croire qu'une intégrale est toujours positive. Pour l'intégrale de x, entre moins un et un, Lina ajoute les deux triangles, et trouve un.",
+           "Entre moins un et zéro, la droite est sous l'axe. Ce triangle compte pour moins un demi. L'autre compte pour plus un demi. L'intégrale vaut donc zéro. Une aire est positive, mais une intégrale est une aire avec un signe."]
+      en: ["A common mistake is to think that an integral is always positive. For the integral of x, between minus one and one, Lina adds the two triangles, and finds one.",
+           "Between minus one and zero, the line is below the axis. This triangle counts as minus one half. The other one counts as plus one half. So the integral is zero. An area is positive, but an integral is an area with a sign."]
+
+  - type: exercice
+    ecriture: main
+    sous_titre: {fr: "exercice 1.1 · application", en: "exercise 1.1 · direct application"}
+    pause: 7
+    enonce:
+      fr: "Calcule avec un rectangle et un triangle :"
+      en: "Compute with a rectangle and a triangle:"
+    donnees: '\int_0^6(x/2+1)\,dx'
+    lignes:
+      - {largeur: 820, tex: {fr: '\text{rectangle : }6\times 1=6', en: '\text{rectangle: }6\times 1=6'}, a: [1, 0.4]}
+      - {largeur: 820, tex: {fr: '\text{triangle : }\dfrac{6\times 3}{2}=9', en: '\text{triangle: }\dfrac{6\times 3}{2}=9'}, a: [2, 0.4]}
+    resultat: {tex: '6+9=15', a: [2, 0.85]}
+    voix:
+      fr: ["À ton tour de jouer ! Calcule l'intégrale de x sur deux, plus un, entre zéro et six. Aide-toi d'un dessin. Mets la vidéo sur pause.",
+           "En zéro, la hauteur est un. En six, la hauteur est quatre. Le rectangle du bas mesure six sur un, son aire est six.",
+           "Le triangle a pour base six, et pour hauteur quatre moins un, donc trois. Son aire est dix-huit sur deux, soit neuf. L'intégrale vaut six plus neuf, soit quinze."]
+      en: ["Now it is your turn! Compute the integral of x over two, plus one, between zero and six. Make a drawing. Pause the video.",
+           "At zero, the height is one. At six, the height is four. The bottom rectangle measures six by one, and its area is six.",
+           "The triangle has base six, and height four minus one, so three. Its area is eighteen over two, which is nine. The integral is six plus nine, which is fifteen."]
+
+  - type: exercice
+    ecriture: main
+    sous_titre: {fr: "exercice 1.2 · intermédiaire", en: "exercise 1.2 · intermediate"}
+    pause: 9
+    enonce:
+      fr: "Intégrale de 2 × f(x) + 1 entre 2 et 6, sachant que :"
+      en: "Integral of 2 × f(x) + 1 between 2 and 6, given that:"
+    donnees: {fr: '\int_0^2 f(x)\,dx=5\qquad\text{et}\qquad\int_0^6 f(x)\,dx=9', en: '\int_0^2 f(x)\,dx=5\qquad\text{and}\qquad\int_0^6 f(x)\,dx=9'}
+    lignes:
+      - {largeur: 820, tex: '\int_2^6 f(x)\,dx=9-5=4', a: [1, 0.5]}
+      - {largeur: 820, tex: '\int_2^6 1\,dx=(6-2)\times 1=4', a: [2, 0.4]}
+    resultat: {tex: '2\times 4+4=12', a: [3, 0.6]}
+    voix:
+      fr: ["Exercice intermédiaire. L'intégrale de f entre zéro et deux vaut cinq. Entre zéro et six, elle vaut neuf. Calcule l'intégrale de deux fois f de x, plus un, entre deux et six. Mets la vidéo sur pause.",
+           "On coupe en deux. L'aire de zéro à six est l'aire de zéro à deux, plus l'aire de deux à six. L'intégrale de f entre deux et six vaut donc neuf moins cinq, soit quatre.",
+           "L'intégrale de la constante un, entre deux et six, est l'aire d'un rectangle de largeur quatre et de hauteur un. Elle vaut quatre.",
+           "On utilise les deux autres propriétés. Le facteur deux sort de l'intégrale, et les deux morceaux s'ajoutent. On trouve deux fois quatre, plus quatre, soit douze."]
+      en: ["Intermediate exercise. The integral of f between zero and two is five. Between zero and six, it is nine. Compute the integral of two times f of x, plus one, between two and six. Pause the video.",
+           "We cut in two. The area from zero to six is the area from zero to two, plus the area from two to six. So the integral of f between two and six is nine minus five, which is four.",
+           "The integral of the constant one, between two and six, is the area of a rectangle of width four and height one. It equals four.",
+           "We use the two other properties. The factor two comes out of the integral, and the two pieces add up. We get two times four, plus four, which is twelve."]
+
+  - type: exercice
+    ecriture: main
+    sous_titre: {fr: "exercice 1.3 · type examen", en: "exercise 1.3 · exam style"}
+    pause: 8
+    enonce:
+      fr: "Choisis : (A) 2,5   (B) 6,5   (C) 13"
+      en: "Choose: (A) 2.5   (B) 6.5   (C) 13"
+    donnees: '\int_{-2}^{3}|x|\,dx'
+    lignes:
+      - {largeur: 820, tex: '\int_{-2}^{0}|x|\,dx=\dfrac{2\times 2}{2}=2', a: [1, 0.5]}
+      - {largeur: 820, tex: {fr: '\int_{0}^{3}|x|\,dx=\dfrac{3\times 3}{2}=4{,}5', en: '\int_{0}^{3}|x|\,dx=\dfrac{3\times 3}{2}=4.5'}, a: [2, 0.1]}
+    resultat: {tex: {fr: '\text{(B) : }2+4{,}5=6{,}5', en: '\text{(B): }2+4.5=6.5'}, a: [2, 0.7]}
+    voix:
+      fr: ["Question de type examen. Que vaut l'intégrale de la valeur absolue de x, entre moins deux et trois ? Choisis entre deux virgule cinq, six virgule cinq, et treize. Mets la vidéo sur pause.",
+           "La valeur absolue de x est la distance de x à zéro. Elle n'est jamais négative, la courbe forme un V au-dessus de l'axe. À gauche, le triangle a pour base deux et pour hauteur deux. Son aire est deux.",
+           "À droite, le triangle a pour base trois et pour hauteur trois. Son aire est neuf demis, soit quatre virgule cinq. Le total est six virgule cinq, la réponse B.",
+           "La réponse A soustrait le premier triangle, comme si la valeur absolue était absente. La réponse C oublie de diviser par deux."]
+      en: ["Exam-style question. What is the integral of the absolute value of x, between minus two and three? Choose between two point five, six point five, and thirteen. Pause the video.",
+           "The absolute value of x is the distance from x to zero. It is never negative, and the curve makes a V above the axis. On the left, the triangle has base two and height two. Its area is two.",
+           "On the right, the triangle has base three and height three. Its area is nine halves, which is four point five. The total is six point five, answer B.",
+           "Answer A subtracts the first triangle, as if the absolute value were not there. Answer C forgets to divide by two."]
+
+  # ------------------------------------------------------------------ chapitre 2 · primitives
+  - type: scene
+    titre: {fr: "CHAPITRE 2", en: "CHAPTER 2"}
+    sous_titre: {fr: "les primitives", en: "antiderivatives"}
+    decor: bibliotheque
+    decor_trace: true
+    ambiance: salle-de-classe
+    profondeur: 24
+    persos: [{nom: andrea-reflechie, x: 330, hauteur: 540}]
+    bulles: [{texte: {fr: "Quelle fonction a pour dérivée 2x ?", en: "Which function has derivative 2x?"}, x: 800, y: 370, largeur: 460, a: [1, 0.2], queue: [0.1, 1.15]}]
+    voix:
+      fr: ["Chapitre deux. À la fin de ce chapitre, tu sauras dériver à l'envers, c'est-à-dire retrouver une fonction à partir de sa dérivée.",
+           "Andrea connaît la dérivée, deux x. Elle cherche la fonction de départ. X au carré convient. Mais x au carré plus sept convient aussi."]
+      en: ["Chapter two. By the end of this chapter, you will know how to differentiate backwards, which means finding a function from its derivative.",
+           "Andrea knows the derivative, two x. She is looking for the original function. X squared works. But x squared plus seven works too."]
+
+  - type: definition
+    style: tableau
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "primitive d'une fonction", en: "antiderivative of a function"}
+    hypotheses:
+      fr: "Soit f une fonction définie sur un intervalle I.\nUne primitive de f sur I est une fonction F,\ndérivable sur I, dont la dérivée est f.\nSi F est une primitive de f, toutes les autres\ns'écrivent F(x) + C, avec C une constante."
+      en: "Let f be a function defined on an interval I.\nAn antiderivative of f on I is a function F,\ndifferentiable on I, whose derivative is f.\nIf F is an antiderivative of f, all the others\ncan be written F(x) + C, with C a constant."
+    formule: {fr: 'F\/′(x)=f(x)\quad\text{pour tout }x\text{ de }I', en: 'F\/′(x)=f(x)\quad\text{for every }x\text{ in }I'}
+    lecture: {fr: "Une primitive se vérifie toujours en dérivant", en: "Always check an antiderivative by differentiating"}
+    voix:
+      fr: ["Définition. Une primitive de f, sur un intervalle, est une fonction, notée grand F, dont la dérivée est f. Si on en connaît une, on les connaît toutes. Les autres s'obtiennent en ajoutant une constante C.",
+           "En une formule, F prime de x égale f de x. Pour savoir si une primitive est juste, il suffit donc de la dériver."]
+      en: ["Definition. An antiderivative of f, on an interval, is a function, called capital F, whose derivative is f. If we know one of them, we know them all. The others are obtained by adding a constant C.",
+           "In one formula, F prime of x equals f of x. So to know whether an antiderivative is right, we simply differentiate it."]
+
+  - type: demonstration
+    sous_titre: {fr: "deux primitives diffèrent d'une constante", en: "two antiderivatives differ by a constant"}
+    enonce: {fr: "Soient F et G deux primitives de f sur un intervalle.", en: "Let F and G be two antiderivatives of f on an interval."}
+    taille: 80
+    lignes:
+      - {tex: '\left(G-F\right)′(x)=G\/′(x)-F\/′(x)', a: [1, 0.05]}
+      - {tex: '=f(x)-f(x)=0', a: [1, 0.6]}
+      - {tex: {fr: 'G(x)-F(x)=C\quad\text{(vidéo 6)}', en: 'G(x)-F(x)=C\quad\text{(video 6)}'}, a: [2, 0.5]}
+      - {tex: 'G(x)=F(x)+C', encadre: true, a: [3, 0.1]}
+    voix:
+      fr: ["Pourquoi une simple constante ? Prenons deux primitives de la même fonction, F et G, et étudions leur différence.",
+           "La dérivée d'une différence est la différence des dérivées, vidéo cinq. Or G prime et F prime sont toutes les deux égales à f. La dérivée de la différence est donc nulle partout.",
+           "Dans la vidéo six, on a vu qu'une fonction de dérivée nulle sur un intervalle ne monte pas et ne descend pas. Elle est constante. Notons C cette constante.",
+           "Donc G de x égale F de x, plus C. Et réciproquement, ajouter une constante ne change pas la dérivée."]
+      en: ["Why just a constant? Let us take two antiderivatives of the same function, F and G, and study their difference.",
+           "The derivative of a difference is the difference of the derivatives, video five. And both G prime and F prime are equal to f. So the derivative of the difference is zero everywhere.",
+           "In video six, we saw that a function with zero derivative on an interval neither goes up nor goes down. It is constant. Let us call this constant C.",
+           "So G of x equals F of x, plus C. And conversely, adding a constant does not change the derivative."]
+
+  - type: vecto
+    titre: {fr: "LA FAMILLE DES PRIMITIVES", en: "THE FAMILY OF ANTIDERIVATIVES"}
+    animation: famille_primitives
+    pleine: true
+    donnees:
+      coefs: [0, 1]
+      constantes: [0, 2, -2]
+      condition: 2
+      x_tangente: 1
+      tex: 'f(x)=x'
+      tex_primitives: 'F(x)=\dfrac{x^2}{2}+C'
+      x: {min: -3, max: 3, pas: 1}
+      y: {min: -3, max: 6, pas: 1}
+    etapes: [[0, 0.0], [1, 0.0], [2, 0.0], [3, 0.0]]
+    voix:
+      fr: ["Voyons cela en image. La fonction f de x égale x a pour primitive x au carré sur deux. Sa courbe est une parabole.",
+           "Ajouter une constante fait glisser toute la courbe, vers le haut ou vers le bas. On obtient toute une famille de primitives.",
+           "Au-dessus d'une même abscisse, par exemple un, les tangentes sont parallèles. Toutes ces courbes ont la même pente, donc la même dérivée.",
+           "Pour en choisir une seule, il faut une information de plus. Si on impose que F de zéro soit égal à deux, alors C vaut deux, et il ne reste qu'une courbe."]
+      en: ["Let us see this in a picture. The function f of x equals x has x squared over two as an antiderivative. Its curve is a parabola.",
+           "Adding a constant slides the whole curve, up or down. We get a whole family of antiderivatives.",
+           "Above the same value of x, for example one, the tangents are parallel. All these curves have the same slope, so the same derivative.",
+           "To choose only one, we need one more piece of information. If we require F of zero to be equal to two, then C is two, and only one curve remains."]
+
+  - type: demonstration
+    sous_titre: {fr: "lire les dérivées à l'envers", en: "reading derivatives backwards"}
+    taille: 84
+    lignes:
+      - {tex: '\left(\dfrac{x^{n+1}}{n+1}\right)′=\dfrac{(n+1)\times x^{n}}{n+1}=x^{n}\qquad(n\neq -1)', a: [0, 0.35]}
+      - {tex: '\left(\ln x\right)′=\dfrac{1}{x}\qquad(x>0)', a: [1, 0.2]}
+      - {tex: '\left(\dfrac{e^{k\times x}}{k}\right)′=\dfrac{k\times e^{k\times x}}{k}=e^{k\times x}\qquad(k\neq 0)', a: [2, 0.1]}
+    voix:
+      fr: ["Pour trouver les primitives usuelles, on relit les dérivées de la vidéo cinq. La dérivée de x puissance n plus un fait descendre l'exposant, n plus un, devant x puissance n. Si on divise par n plus un, il ne reste que x puissance n.",
+           "Cela ne marche pas pour n égale moins un, car on diviserait par zéro. C'est le logarithme qui prend le relais. Sa dérivée est un sur x, quand x est positif.",
+           "Enfin, la dérivée de e puissance k x fait apparaître k devant, c'est la dérivée d'une fonction composée. On divise par k pour compenser."]
+      en: ["To find the usual antiderivatives, we read the derivatives of video five again. Differentiating x to the power n plus one brings down the exponent, n plus one, in front of x to the power n. If we divide by n plus one, only x to the power n remains.",
+           "This does not work for n equals minus one, because we would divide by zero. The logarithm takes over. Its derivative is one over x, when x is positive.",
+           "Finally, differentiating e to the power k x brings k in front, by the chain rule. We divide by k to compensate."]
+
+  - type: demonstration
+    titre: {fr: "LA MÉTHODE", en: "THE METHOD"}
+    sous_titre: {fr: "primitives à connaître", en: "antiderivatives to know"}
+    taille: 74
+    pause_fin: 1.0
+    lignes:
+      - {tex: {fr: 'f(x)=x^{n}\quad\text{donne}\quad F(x)=\dfrac{x^{n+1}}{n+1}+C', en: 'f(x)=x^{n}\quad\text{gives}\quad F(x)=\dfrac{x^{n+1}}{n+1}+C'}, couleur: jaune, a: [0, 0.2]}
+      - {tex: {fr: 'f(x)=\dfrac{1}{x}\quad\text{donne}\quad F(x)=\ln x+C', en: 'f(x)=\dfrac{1}{x}\quad\text{gives}\quad F(x)=\ln x+C'}, couleur: jaune, a: [0, 0.5]}
+      - {tex: {fr: 'f(x)=e^{k\times x}\quad\text{donne}\quad F(x)=\dfrac{e^{k\times x}}{k}+C', en: 'f(x)=e^{k\times x}\quad\text{gives}\quad F(x)=\dfrac{e^{k\times x}}{k}+C'}, couleur: jaune, a: [0, 0.75]}
+      - {tex: {fr: 'f(x)=u\/′(x)\times e^{u(x)}\quad\text{donne}\quad F(x)=e^{u(x)}+C', en: 'f(x)=u\/′(x)\times e^{u(x)}\quad\text{gives}\quad F(x)=e^{u(x)}+C'}, couleur: jaune, a: [1, 0.05]}
+    voix:
+      fr: ["Voici donc les primitives à connaître. Pour une puissance, on ajoute un à l'exposant, puis on divise par le nouvel exposant. Pour un sur x, c'est le logarithme. Pour une exponentielle, on divise par le coefficient de x.",
+           "Et quand la dérivée de l'exposant est déjà en facteur, l'exponentielle est sa propre primitive. C'est encore la dérivée d'une composée, lue à l'envers. Pour une somme, on prend la primitive de chaque terme, et un coefficient reste devant."]
+      en: ["So here are the antiderivatives to know. For a power, we add one to the exponent, then we divide by the new exponent. For one over x, it is the logarithm. For an exponential, we divide by the coefficient of x.",
+           "And when the derivative of the exponent is already there as a factor, the exponential is its own antiderivative. It is the chain rule again, read backwards. For a sum, we take the antiderivative of each term, and a coefficient stays in front."]
+
+  - type: calcul
+    ecriture: main
+    titre: {fr: "EXEMPLE 2.1", en: "EXAMPLE 2.1"}
+    onomatopee: " "
+    sous_titre: {fr: "primitive d'un polynôme", en: "antiderivative of a polynomial"}
+    cartouche: {fr: "Primitives de f(x) = 6x² − 4x + 5", en: "Antiderivatives of f(x) = 6x² − 4x + 5"}
+    lignes:
+      - {largeur: 1100, tex: 'F(x)=6\times\dfrac{x^3}{3}-4\times\dfrac{x^2}{2}+5\times x+C', a: [1, 0.1]}
+      - {largeur: 860, tex: 'F(x)=2x^3-2x^2+5x+C', a: [2, 0.1]}
+      - {largeur: 860, tex: 'F\/′(x)=2\times 3x^2-2\times 2x+5', a: [3, 0.15]}
+    resultat: {tex: 'F\/′(x)=f(x)', a: [3, 0.8]}
+    voix:
+      fr: ["Exemple résolu. On cherche toutes les primitives de six x au carré, moins quatre x, plus cinq.",
+           "X au carré donne x au cube sur trois. X, c'est x puissance un, il donne x au carré sur deux. Et cinq donne cinq x. Les coefficients restent devant.",
+           "On simplifie. Six tiers font deux, et quatre demis font deux. On n'oublie pas la constante C.",
+           "On vérifie en dérivant. Deux fois trois x au carré donne six x au carré, deux fois deux x donne quatre x, et cinq x donne cinq. On retrouve bien f."]
+      en: ["Worked example. We look for all the antiderivatives of six x squared, minus four x, plus five.",
+           "X squared gives x cubed over three. X is x to the power one, and it gives x squared over two. And five gives five x. The coefficients stay in front.",
+           "We simplify. Six thirds make two, and four halves make two. We do not forget the constant C.",
+           "We check by differentiating. Two times three x squared gives six x squared, two times two x gives four x, and five x gives five. We do get f back."]
+
+  - type: calcul
+    ecriture: main
+    titre: {fr: "EXEMPLE 2.2", en: "EXAMPLE 2.2"}
+    onomatopee: " "
+    sous_titre: {fr: "la primitive qui vérifie une condition", en: "the antiderivative that meets a condition"}
+    cartouche: {fr: "f(x) = e puissance (−x/2), et F(0) = 0", en: "f(x) = e to the power (−x/2), and F(0) = 0"}
+    lignes:
+      - {largeur: 1100, tex: 'F(x)=\dfrac{e^{-x/2}}{-1/2}+C=-2\times e^{-x/2}+C', a: [1, 0.2]}
+      - {largeur: 860, tex: 'F(0)=-2\times e^{0}+C=-2+C', a: [2, 0.2]}
+      - {largeur: 760, tex: '-2+C=0\ \Rightarrow\ C=2', a: [3, 0.05]}
+      - {largeur: 860, tex: 'F(x)=2-2\times e^{-x/2}', a: [3, 0.3]}
+    resultat: {tex: 'F(0)=2-2=0', a: [3, 0.85]}
+    voix:
+      fr: ["Deuxième exemple. On cherche la primitive de e puissance moins x sur deux, qui vaut zéro en zéro.",
+           "Le coefficient de x est moins un demi. On divise par moins un demi, ce qui revient à multiplier par moins deux.",
+           "On calcule F de zéro. E puissance zéro vaut un, donc on obtient moins deux, plus C.",
+           "On veut que ce soit égal à zéro. Donc C vaut deux, et la primitive cherchée est deux, moins deux fois e puissance moins x sur deux. En zéro, on retrouve bien deux moins deux, soit zéro."]
+      en: ["Second example. We look for the antiderivative of e to the power minus x over two, which equals zero at zero.",
+           "The coefficient of x is minus one half. We divide by minus one half, which is the same as multiplying by minus two.",
+           "We compute F of zero. E to the power zero is one, so we get minus two, plus C.",
+           "We want this to be equal to zero. So C is two, and the antiderivative we want is two, minus two times e to the power minus x over two. At zero, we do get two minus two, which is zero."]
+
+  - type: erreur
+    titre: {fr: "ERREUR FRÉQUENTE", en: "COMMON MISTAKE"}
+    bulle: {fr: "Je multiplie par 3 !", en: "I multiply by 3!"}
+    faux: 'f(x)=e^{3x}\ \Rightarrow\ F(x)=3\times e^{3x}'
+    explication: '\left(3\times e^{3x}\right)′=9\times e^{3x}\neq e^{3x}'
+    cartouche: {fr: "À l'envers, on divise par 3.", en: "Backwards, divide by 3."}
+    correction: 'F(x)=\dfrac{e^{3x}}{3}+C'
+    voix:
+      fr: ["Erreur fréquente, multiplier au lieu de diviser. Pour la primitive de e puissance trois x, Lina écrit trois fois e puissance trois x. Elle a dérivé, au lieu de revenir en arrière.",
+           "Le contrôle le montre tout de suite. La dérivée de sa réponse vaut neuf fois e puissance trois x. Il faut diviser par trois. Prends toujours dix secondes pour dériver ta primitive."]
+      en: ["A common mistake is multiplying instead of dividing. For the antiderivative of e to the power three x, Lina writes three times e to the power three x. She differentiated, instead of going backwards.",
+           "The check shows it at once. The derivative of her answer is nine times e to the power three x. We must divide by three. Always take ten seconds to differentiate your antiderivative."]
+
+  - type: exercice
+    ecriture: main
+    sous_titre: {fr: "exercice 2.1 · application", en: "exercise 2.1 · direct application"}
+    pause: 7
+    enonce:
+      fr: "Trouve toutes les primitives de :"
+      en: "Find all the antiderivatives of:"
+    donnees: 'f(x)=8x^3-6x+1'
+    lignes:
+      - {largeur: 1000, tex: 'F(x)=8\times\dfrac{x^4}{4}-6\times\dfrac{x^2}{2}+1\times x+C', a: [1, 0.1]}
+      - {largeur: 860, tex: 'F(x)=2x^4-3x^2+x+C', a: [2, 0.1]}
+    resultat: {tex: 'F\/′(x)=f(x)', a: [2, 0.8]}
+    voix:
+      fr: ["À ton tour de jouer ! Trouve toutes les primitives de huit x au cube, moins six x, plus un. Mets la vidéo sur pause.",
+           "X au cube donne x puissance quatre, sur quatre. X donne x au carré, sur deux. Et un donne x.",
+           "On simplifie. On obtient deux x puissance quatre, moins trois x au carré, plus x, plus C. En dérivant, on retrouve huit x au cube, moins six x, plus un."]
+      en: ["Now it is your turn! Find all the antiderivatives of eight x cubed, minus six x, plus one. Pause the video.",
+           "X cubed gives x to the power four, over four. X gives x squared, over two. And one gives x.",
+           "We simplify. We get two x to the power four, minus three x squared, plus x, plus C. Differentiating gives back eight x cubed, minus six x, plus one."]
+
+  - type: exercice
+    ecriture: main
+    sous_titre: {fr: "exercice 2.2 · intermédiaire", en: "exercise 2.2 · intermediate"}
+    pause: 9
+    enonce:
+      fr: "Pour x > 0, trouve la primitive F telle que F(1) = 2 :"
+      en: "For x > 0, find the antiderivative F with F(1) = 2:"
+    donnees: 'f(x)=1/x^2+4/x=x^{-2}+4\times(1/x)'
+    lignes:
+      - {largeur: 1000, tex: 'F(x)=\dfrac{x^{-1}}{-1}+4\times\ln x+C=-\dfrac{1}{x}+4\times\ln x+C', a: [1, 0.3]}
+      - {largeur: 820, tex: 'F(1)=-1+4\times 0+C=2\ \Rightarrow\ C=3', a: [2, 0.2]}
+      - {largeur: 860, tex: 'F(x)=-\dfrac{1}{x}+4\times\ln x+3', a: [3, 0.1]}
+    resultat: {tex: 'F(1)=-1+3=2', a: [3, 0.8]}
+    voix:
+      fr: ["Exercice intermédiaire. Pour x positif, trouve la primitive de un sur x au carré, plus quatre sur x, qui vaut deux quand x vaut un. Un sur x au carré, c'est x puissance moins deux. Mets la vidéo sur pause.",
+           "On ajoute un à l'exposant moins deux. On obtient moins un, et on divise par moins un. Cela donne moins un sur x. Et un sur x donne le logarithme, avec le facteur quatre devant.",
+           "On remplace x par un. Moins un sur un vaut moins un. Le logarithme de un vaut zéro. On veut que moins un plus C soit égal à deux, donc C vaut trois.",
+           "La primitive cherchée est donc moins un sur x, plus quatre fois le logarithme de x, plus trois. En un, on retrouve bien deux."]
+      en: ["Intermediate exercise. For positive x, find the antiderivative of one over x squared, plus four over x, which equals two when x is one. One over x squared is x to the power minus two. Pause the video.",
+           "We add one to the exponent minus two. We get minus one, and we divide by minus one. This gives minus one over x. And one over x gives the logarithm, with the factor four in front.",
+           "We replace x with one. Minus one over one is minus one. The logarithm of one is zero. We want minus one plus C to be equal to two, so C is three.",
+           "So the antiderivative we want is minus one over x, plus four times the logarithm of x, plus three. At one, we do get two."]
+
+  - type: exercice
+    ecriture: main
+    sous_titre: {fr: "exercice 2.3 · type examen", en: "exercise 2.3 · exam style"}
+    pause: 9
+    enonce:
+      fr: "Quelle fonction est une primitive de x × e^(x²) ?"
+      en: "Which function is an antiderivative of x × e^(x²)?"
+    donnees: '\text{(A) }e^{x^2}\qquad\text{(B) }e^{x^2}/2\qquad\text{(C) }(x^2/2)\times e^{x^2}'
+    lignes:
+      - {largeur: 820, tex: '\left(e^{x^2}\right)′=2x\times e^{x^2}', a: [1, 0.2]}
+      - {largeur: 820, tex: '\left(\dfrac{1}{2}\times e^{x^2}\right)′=\dfrac{1}{2}\times 2x\times e^{x^2}', a: [2, 0.15]}
+    resultat: {tex: {fr: '=x\times e^{x^2}\ \text{: (B)}', en: '=x\times e^{x^2}\text{: (B)}'}, a: [2, 0.7]}
+    voix:
+      fr: ["Question de type examen. Quelle fonction est une primitive de x, fois e puissance x au carré ? E puissance x au carré, la moitié de e puissance x au carré, ou x au carré sur deux, fois e puissance x au carré ? Mets la vidéo sur pause.",
+           "Le bon réflexe est de dériver les réponses. La dérivée de l'exposant, x au carré, est deux x. La dérivée de la réponse A vaut donc deux x, fois e puissance x au carré. C'est deux fois trop.",
+           "On prend la moitié. Un demi fois deux x donne x, et on retrouve exactement la fonction demandée. C'est la réponse B.",
+           "La réponse C prend la primitive de x, puis recopie l'exponentielle. Mais la primitive d'un produit n'est pas le produit des primitives."]
+      en: ["Exam-style question. Which function is an antiderivative of x, times e to the power x squared? E to the power x squared, half of e to the power x squared, or x squared over two, times e to the power x squared? Pause the video.",
+           "The right reflex is to differentiate the answers. The derivative of the exponent, x squared, is two x. So the derivative of answer A is two x, times e to the power x squared. This is twice too much.",
+           "We take half of it. One half times two x gives x, and we get exactly the function we want. This is answer B.",
+           "Answer C takes the antiderivative of x, then copies the exponential. But the antiderivative of a product is not the product of the antiderivatives."]
+
+  # ------------------------------------------------------------------ chapitre 3 · théorème fondamental
+  - type: scene
+    titre: {fr: "CHAPITRE 3", en: "CHAPTER 3"}
+    sous_titre: {fr: "le théorème fondamental", en: "the fundamental theorem"}
+    decor: bureau-assurance
+    decor_trace: true
+    ambiance: bureau
+    profondeur: 24
+    objets: [{nom: calculatrice, x: 1400, y: 620, hauteur: 300, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: john-reflechi, x: 330, hauteur: 560}]
+    bulles: [{texte: {fr: "Une aire et une pente : quel rapport ?", en: "An area and a slope: what is the link?"}, x: 790, y: 370, largeur: 460, a: [1, 0.2], queue: [0.12, 1.15]}]
+    voix:
+      fr: ["Chapitre trois. À la fin de ce chapitre, tu sauras calculer une intégrale sans aucun rectangle, et trouver la valeur moyenne d'une fonction.",
+           "Jusqu'ici, l'intégrale parlait d'aires, et la primitive parlait de pentes. Le théorème fondamental de l'analyse dit que ce sont les deux faces de la même idée."]
+      en: ["Chapter three. By the end of this chapter, you will know how to compute an integral without any rectangle, and how to find the average value of a function.",
+           "So far, the integral was about areas, and the antiderivative was about slopes. The fundamental theorem of calculus says that they are two sides of the same idea."]
+
+  - type: definition
+    style: tableau
+    titre: {fr: "THÉORÈME", en: "THEOREM"}
+    sous_titre: {fr: "théorème fondamental de l'analyse", en: "fundamental theorem of calculus"}
+    taille_texte: 44
+    hypotheses:
+      fr: "Soit f une fonction continue sur [a ; b].\n1. L'aire accumulée A(x), de a jusqu'à x, est dérivable,\net sa dérivée est f : A est une primitive de f.\n2. Si F est une primitive quelconque de f :"
+      en: "Let f be a continuous function on [a, b].\n1. The accumulated area A(x), from a to x, is differentiable,\nand its derivative is f: A is an antiderivative of f.\n2. If F is any antiderivative of f:"
+    formule: '\int_a^b f(x)\,dx=\left[F(x)\right]_a^b=F(b)-F(a)'
+    lecture: {fr: "Primitive en haut, moins primitive en bas", en: "Antiderivative at the top, minus at the bottom"}
+    voix:
+      fr: ["Voici le théorème, pour une fonction f continue entre a et b. Premier point, on regarde l'aire accumulée depuis a jusqu'à x. Quand x avance, cette aire est une fonction de x. Sa dérivée est exactement f.",
+           "Deuxième point, le plus utile en pratique. L'intégrale de f, de a à b, est égale à F de b, moins F de a, pour n'importe quelle primitive F. Le crochet est une notation pour cette différence."]
+      en: ["Here is the theorem, for a function f that is continuous between a and b. First point, we look at the area accumulated from a to x. As x moves, this area is a function of x. Its derivative is exactly f.",
+           "Second point, the most useful in practice. The integral of f, from a to b, equals F of b, minus F of a, for any antiderivative F. The square bracket is a notation for this difference."]
+
+  - type: vecto
+    titre: {fr: "L'AIRE QUI S'ACCUMULE", en: "THE AREA THAT BUILDS UP"}
+    animation: aire_accumulee
+    pleine: true
+    donnees:
+      coefs: [0, 4, -1]
+      a: 0
+      b: 5
+      zero: 4
+      x_tangente: 2
+      tex: 'f(x)=4x-x^2'
+      x: {min: 0, max: 5, pas: 1}
+      y: {min: -6, max: 4, pas: 2}
+      y_aire: {min: 0, max: 12, pas: 4}
+    etapes: [[0, 0.0], [1, 0.0], [2, 0.0], [3, 0.0], [4, 0.0]]
+    voix:
+      fr: ["Voyons pourquoi. En haut, la fonction f. En bas, on va tracer l'aire accumulée, A de x, depuis zéro jusqu'à x.",
+           "Quand x avance, la surface se remplit, et la courbe du bas monte. Plus f est haute, plus la surface grandit vite.",
+           "Arrêtons-nous en x égale deux. La hauteur de f vaut quatre. En bas, la pente de la tangente vaut aussi quatre. La vitesse à laquelle l'aire grandit, c'est la hauteur de f.",
+           "Continuons. Tant que f est positive, A monte. En x égale quatre, f s'annule, et A est au sommet, avec une tangente horizontale. Ensuite f est négative, l'aire compte en moins, et A descend.",
+           "Partout, la pente de A est la hauteur de f. Autrement dit, A prime égale f."]
+      en: ["Let us see why. At the top, the function f. At the bottom, we are going to draw the accumulated area, A of x, from zero to x.",
+           "As x moves forward, the surface fills up, and the bottom curve rises. The higher f is, the faster the surface grows.",
+           "Let us stop at x equals two. The height of f is four. At the bottom, the slope of the tangent is also four. The speed at which the area grows is the height of f.",
+           "Let us go on. As long as f is positive, A goes up. At x equals four, f is zero, and A is at its top, with a horizontal tangent. Then f is negative, the area counts as minus, and A goes down.",
+           "Everywhere, the slope of A is the height of f. In other words, A prime equals f."]
+
+  - type: demonstration
+    sous_titre: {fr: "théorème fondamental, A' = f (1 sur 2)", en: "fundamental theorem, A' = f (1 of 2)"}
+    taille: 72
+    largeur_croquis: 430
+    lignes:
+      - {tex: 'A(x+h)-A(x)=\int_x^{x+h}f(t)\,dt', a: [0, 0.55]}
+      - {tex: 'm_h\times h\leq A(x+h)-A(x)\leq M_h\times h', a: [1, 0.45]}
+      - {tex: 'm_h\leq\dfrac{A(x+h)-A(x)}{h}\leq M_h', a: [2, 0.05]}
+      - {tex: 'A\/′(x)=\lim_{h\to 0}\dfrac{A(x+h)-A(x)}{h}=f(x)', encadre: true, a: [3, 0.45]}
+    croquis:
+      - {forme: axes, a: [0, 0.0]}
+      - {forme: courbe, points: [[5, 30], [30, 48], [55, 66], [75, 80], [100, 90]], couleur: jaune, a: [0, 0.1]}
+      - {forme: segment, de: [50, 0], vers: [50, 62], a: [0, 0.6]}
+      - {forme: segment, de: [74, 0], vers: [74, 80], a: [0, 0.7]}
+      - {forme: formule, tex: 'h', position: [62, 8], hauteur: 60, largeur: 60, a: [0, 0.8]}
+      - {forme: segment, de: [50, 62], vers: [74, 62], couleur: bleu, a: [1, 0.2]}
+      - {forme: segment, de: [50, 80], vers: [74, 80], couleur: orange, a: [1, 0.3]}
+      - {forme: formule, tex: 'm_h', position: [88, 58], hauteur: 55, largeur: 90, couleur: bleu, a: [1, 0.25]}
+      - {forme: formule, tex: 'M_h', position: [38, 84], hauteur: 55, largeur: 90, couleur: orange, a: [1, 0.35]}
+    voix:
+      fr: ["Démontrons-le. On avance de h, un petit nombre positif. L'aire jusqu'à x plus h, moins l'aire jusqu'à x, c'est la tranche entre x et x plus h. C'est la propriété de découpage du chapitre un.",
+           "Sur cette tranche, f est continue. Elle a une plus petite valeur, petit m, et une plus grande, grand M. La tranche contient le rectangle de hauteur petit m, et tient dans celui de hauteur grand M. Les deux ont pour largeur h.",
+           "On divise les trois membres par h, qui est positif, donc les inégalités gardent leur sens. Au milieu apparaît le taux d'accroissement de A.",
+           "Quand h tend vers zéro, la tranche se resserre sur x. Comme f est continue, petit m et grand M tendent tous les deux vers f de x. Le taux est coincé entre les deux, donc il tend aussi vers f de x, c'est l'encadrement des limites de la vidéo quatre. Pour h négatif, le raisonnement est le même. Donc A prime égale f."]
+      en: ["Let us prove it. We move forward by h, a small positive number. The area up to x plus h, minus the area up to x, is the slice between x and x plus h. This is the cutting property of chapter one.",
+           "On this slice, f is continuous. It has a smallest value, small m, and a largest value, capital M. The slice contains the rectangle of height small m, and fits inside the one of height capital M. Both have width h.",
+           "We divide the three sides by h, which is positive, so the inequalities keep their direction. In the middle, the rate of change of A appears.",
+           "When h goes to zero, the slice shrinks to x. Since f is continuous, small m and capital M both go to f of x. The rate is trapped between the two, so it also goes to f of x, by the squeeze theorem of video four. For negative h, the reasoning is the same. So A prime equals f."]
+
+  - type: demonstration
+    sous_titre: {fr: "théorème fondamental, le calcul (2 sur 2)", en: "fundamental theorem, the computation (2 of 2)"}
+    taille: 84
+    lignes:
+      - {tex: 'A(x)=F(x)+C'}
+      - {tex: 'A(a)=\int_a^a f(t)\,dt=0\ \Rightarrow\ C=-F(a)'}
+      - {tex: '\int_a^b f(t)\,dt=A(b)=F(b)+C=F(b)-F(a)', encadre: true}
+    voix:
+      fr: ["Passons au second point. Soit F une primitive quelconque de f. On vient de montrer que A est aussi une primitive de f. Au chapitre deux, on a démontré que deux primitives diffèrent d'une constante. Donc A de x égale F de x, plus C.",
+           "Trouvons cette constante. De a à a, l'aire est nulle. Donc F de a plus C égale zéro, et C vaut moins F de a.",
+           "Prenons enfin x égale b. L'intégrale de a à b est A de b, soit F de b, moins F de a. La constante a disparu, voilà pourquoi n'importe quelle primitive convient."]
+      en: ["Let us move to the second point. Let F be any antiderivative of f. We have just shown that A is also an antiderivative of f. In chapter two, we proved that two antiderivatives differ by a constant. So A of x equals F of x, plus C.",
+           "Let us find this constant. From a to a, the area is zero. So F of a plus C equals zero, and C is minus F of a.",
+           "Finally, let us take x equal to b. The integral from a to b is A of b, which is F of b, minus F of a. The constant has disappeared, and this is why any antiderivative works."]
+
+  - type: calcul
+    ecriture: main
+    titre: {fr: "EXEMPLE 3.1", en: "EXAMPLE 3.1"}
+    onomatopee: " "
+    sous_titre: {fr: "primitive, puis différence", en: "antiderivative, then difference"}
+    cartouche: {fr: "Intégrale de 3x² − 4x + 2 entre 1 et 3", en: "Integral of 3x² − 4x + 2 between 1 and 3"}
+    lignes:
+      - {largeur: 1200, tex: '\int_1^3(3x^2-4x+2)\,dx=\left[x^3-2x^2+2x\right]_1^3', a: [1, 0.3]}
+      - {largeur: 860, tex: 'F(3)=27-18+6=15', a: [2, 0.2]}
+      - {largeur: 760, tex: 'F(1)=1-2+2=1', a: [3, 0.1]}
+    resultat: {tex: '15-1=14', a: [3, 0.7]}
+    voix:
+      fr: ["Exemple résolu. Souviens-toi, l'aire sous x au carré, entre zéro et un, nous a demandé deux pages de rectangles. Maintenant, x au cube sur trois, entre zéro et un, donne un tiers en une ligne. Passons à trois x au carré, moins quatre x, plus deux, entre un et trois.",
+           "On cherche une primitive. Trois x au carré donne x au cube, quatre x donne deux x au carré, et deux donne deux x. On l'écrit entre crochets, avec les bornes un et trois.",
+           "On remplace x par trois. Vingt-sept, moins deux fois neuf, plus deux fois trois. On trouve quinze.",
+           "On remplace x par un. Un, moins deux, plus deux, cela fait un. L'intégrale vaut quinze moins un, soit quatorze."]
+      en: ["Worked example. Remember, the area under x squared, between zero and one, took us two pages of rectangles. Now, x cubed over three, between zero and one, gives one third in one line. Let us move to three x squared, minus four x, plus two, between one and three.",
+           "We look for an antiderivative. Three x squared gives x cubed, four x gives two x squared, and two gives two x. We write it between square brackets, with the bounds one and three.",
+           "We replace x with three. Twenty-seven, minus two times nine, plus two times three. We find fifteen.",
+           "We replace x with one. One, minus two, plus two, makes one. The integral is fifteen minus one, which is fourteen."]
+
+  - type: calcul
+    ecriture: main
+    titre: {fr: "EXEMPLE 3.2", en: "EXAMPLE 3.2"}
+    onomatopee: " "
+    sous_titre: {fr: "une exponentielle, comme en probabilités", en: "an exponential, as in probability"}
+    cartouche: {fr: "Intégrale de 0,2 × e^(−0,2x) entre 0 et 10", en: "Integral of 0.2 × e^(−0.2x) between 0 and 10"}
+    lignes:
+      - {largeur: 1250, tex: {fr: 'F(x)=0{,}2\times\dfrac{e^{-0{,}2x}}{-0{,}2}=-e^{-0{,}2x}', en: 'F(x)=0.2\times\dfrac{e^{-0.2x}}{-0.2}=-e^{-0.2x}'}, a: [1, 0.2]}
+      - {largeur: 1250, tex: {fr: '\int_0^{10}0{,}2\times e^{-0{,}2x}\,dx=\left[-e^{-0{,}2x}\right]_0^{10}', en: '\int_0^{10}0.2\times e^{-0.2x}\,dx=\left[-e^{-0.2x}\right]_0^{10}'}, a: [2, 0.1]}
+      - {largeur: 760, tex: '=-e^{-2}-\left(-e^{0}\right)=1-e^{-2}', a: [2, 0.6]}
+    resultat: {tex: {fr: '\approx 0{,}865', en: '\approx 0.865'}, a: [3, 0.1]}
+    voix:
+      fr: ["Deuxième exemple, une exponentielle. Tu retrouveras ce calcul dans le parcours probabilités, pour le temps d'attente avant un sinistre.",
+           "Le coefficient de x est moins zéro virgule deux. On divise par ce nombre, et il se simplifie avec le facteur zéro virgule deux. Il reste moins e puissance moins zéro virgule deux x.",
+           "On met cette primitive entre crochets. En dix, elle vaut moins e puissance moins deux. En zéro, elle vaut moins un. On soustrait moins un, donc on ajoute un.",
+           "Un moins e puissance moins deux vaut environ zéro virgule huit cent soixante-cinq. Si le délai moyen avant un sinistre est de cinq jours, c'est la probabilité qu'il arrive dans les dix jours."]
+      en: ["Second example, an exponential. You will meet this computation again in the probability path, for the waiting time before a claim.",
+           "The coefficient of x is minus zero point two. We divide by this number, and it cancels with the factor zero point two. What remains is minus e to the power minus zero point two x.",
+           "We put this antiderivative between square brackets. At ten, it is minus e to the power minus two. At zero, it is minus one. We subtract minus one, so we add one.",
+           "One minus e to the power minus two is about zero point eight six five. If the average time before a claim is five days, this is the probability that it happens within ten days."]
+
+  - type: definition
+    style: tableau
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "valeur moyenne d'une fonction", en: "average value of a function"}
+    hypotheses:
+      fr: "Soit f une fonction continue sur [a ; b], avec a < b.\nSa valeur moyenne m est l'intégrale de f\ndivisée par la longueur de l'intervalle :"
+      en: "Let f be a continuous function on [a, b], with a < b.\nIts average value m is the integral of f\ndivided by the length of the interval:"
+    formule: 'm=\dfrac{1}{b-a}\times\int_a^b f(x)\,dx'
+    lecture: {fr: "Le rectangle de hauteur m a la même aire que f", en: "The rectangle of height m has the same area as f"}
+    voix:
+      fr: ["Dernière définition. La valeur moyenne d'une fonction, entre a et b, est son intégrale, divisée par la longueur de l'intervalle, b moins a.",
+           "C'est l'idée d'une moyenne ordinaire, le total divisé par la durée. Si la fonction était constante et égale à m, elle donnerait exactement la même aire."]
+      en: ["One last definition. The average value of a function, between a and b, is its integral, divided by the length of the interval, b minus a.",
+           "It is the idea of an ordinary average, the total divided by the duration. If the function were constant and equal to m, it would give exactly the same area."]
+
+  - type: vecto
+    titre: {fr: "EXEMPLE 3.3", en: "EXAMPLE 3.3"}
+    sous_titre: {fr: "niveler l'aire", en: "levelling the area"}
+    animation: valeur_moyenne
+    pleine: true
+    donnees:
+      coefs: [0, 0, 1]
+      a: 0
+      b: 3
+      tex: 'f(x)=x^2'
+      x: {min: 0, max: 3, pas: 1}
+      y: {min: 0, max: 10, pas: 2}
+    etapes: [[0, 0.0], [1, 0.0], [2, 0.0], [3, 0.0]]
+    voix:
+      fr: ["Quelle est la valeur moyenne de x au carré, entre zéro et trois ? Traçons la courbe.",
+           "On calcule d'abord l'aire. Une primitive est x au cube sur trois. En trois, elle vaut vingt-sept tiers, soit neuf. En zéro, elle vaut zéro. L'intégrale vaut neuf.",
+           "Imagine que cette surface soit de l'eau, et qu'on la laisse se niveler. La bosse remplit le creux, et on obtient un rectangle de même aire.",
+           "Sa largeur est trois et son aire est neuf. Sa hauteur est donc neuf divisé par trois, soit trois. C'est la valeur moyenne."]
+      en: ["What is the average value of x squared, between zero and three? Let us draw the curve.",
+           "First, we compute the area. An antiderivative is x cubed over three. At three, it is twenty-seven thirds, which is nine. At zero, it is zero. The integral is nine.",
+           "Imagine that this surface is water, and that we let it settle. The bump fills the hollow, and we get a rectangle with the same area.",
+           "Its width is three and its area is nine. So its height is nine divided by three, which is three. This is the average value."]
+
+  - type: erreur
+    titre: {fr: "ERREUR FRÉQUENTE", en: "COMMON MISTAKE"}
+    bulle: {fr: "En 0, ça fait toujours 0 !", en: "At 0, it is always 0!"}
+    faux: '\int_0^2 e^{x}\,dx=e^{2}'
+    explication: '\left[e^{x}\right]_0^2=e^{2}-e^{0}\qquad e^{0}=1'
+    cartouche: {fr: "Calcule F(b) et F(a), même si a = 0.", en: "Compute F(b) and F(a), even if a = 0."}
+    correction: {fr: '\int_0^2 e^{x}\,dx=e^{2}-1\approx 6{,}39', en: '\int_0^2 e^{x}\,dx=e^{2}-1\approx 6.39'}
+    voix:
+      fr: ["Erreur fréquente, oublier la borne du bas quand elle vaut zéro. Pour l'intégrale de e puissance x, entre zéro et deux, Lina répond e puissance deux.",
+           "Mais e puissance zéro vaut un, et non zéro. La bonne réponse est e puissance deux, moins un, environ six virgule trente-neuf. On calcule toujours la primitive aux deux bornes."]
+      en: ["A common mistake is forgetting the lower bound when it is zero. For the integral of e to the power x, between zero and two, Lina answers e to the power two.",
+           "But e to the power zero is one, not zero. The right answer is e to the power two, minus one, about six point three nine. Always compute the antiderivative at both bounds."]
+
+  - type: exercice
+    ecriture: main
+    sous_titre: {fr: "exercice 3.1 · application", en: "exercise 3.1 · direct application"}
+    pause: 7
+    enonce:
+      fr: "Calcule l'intégrale :"
+      en: "Compute the integral:"
+    donnees: '\int_0^2(x^3+2x)\,dx'
+    lignes:
+      - {largeur: 820, tex: '=\left[\dfrac{x^4}{4}+x^2\right]_0^2', a: [1, 0.2]}
+      - {largeur: 820, tex: '=\left(\dfrac{16}{4}+4\right)-(0+0)', a: [2, 0.1]}
+    resultat: {tex: '4+4=8', a: [2, 0.75]}
+    voix:
+      fr: ["À ton tour de jouer ! Calcule l'intégrale de x au cube, plus deux x, entre zéro et deux. Mets la vidéo sur pause.",
+           "Une primitive de x au cube est x puissance quatre, sur quatre. Une primitive de deux x est x au carré.",
+           "En deux, on trouve seize quarts, plus quatre. En zéro, les deux termes sont nuls. L'intégrale vaut quatre plus quatre, soit huit."]
+      en: ["Now it is your turn! Compute the integral of x cubed, plus two x, between zero and two. Pause the video.",
+           "An antiderivative of x cubed is x to the power four, over four. An antiderivative of two x is x squared.",
+           "At two, we get sixteen quarters, plus four. At zero, both terms are zero. The integral is four plus four, which is eight."]
+
+  - type: exercice
+    ecriture: main
+    sous_titre: {fr: "exercice 3.2 · intermédiaire", en: "exercise 3.2 · intermediate"}
+    pause: 8
+    enonce:
+      fr: "Valeur moyenne sur [1 ; 4] de la fonction :"
+      en: "Average value on [1, 4] of the function:"
+    donnees: 'f(x)=6/x'
+    lignes:
+      - {largeur: 1000, tex: 'm=\dfrac{1}{4-1}\times\int_1^4\ \dfrac{6}{x}\,dx=\dfrac{1}{3}\times\left[6\times\ln x\right]_1^4', a: [1, 0.2]}
+      - {largeur: 820, tex: '=\dfrac{1}{3}\times(6\times\ln 4-6\times 0)', a: [2, 0.1]}
+    resultat: {tex: {fr: '2\times\ln 4\approx 2{,}77', en: '2\times\ln 4\approx 2.77'}, a: [2, 0.7]}
+    voix:
+      fr: ["Exercice intermédiaire. Calcule la valeur moyenne de six sur x, entre un et quatre. Mets la vidéo sur pause.",
+           "La longueur de l'intervalle est quatre moins un, soit trois. On divise donc l'intégrale par trois. Une primitive de six sur x est six fois le logarithme de x.",
+           "Le logarithme de un vaut zéro. Il reste un tiers de six fois le logarithme de quatre, donc deux fois le logarithme de quatre, environ deux virgule soixante-dix-sept."]
+      en: ["Intermediate exercise. Compute the average value of six over x, between one and four. Pause the video.",
+           "The length of the interval is four minus one, which is three. So we divide the integral by three. An antiderivative of six over x is six times the logarithm of x.",
+           "The logarithm of one is zero. What remains is one third of six times the logarithm of four, so two times the logarithm of four, about two point seven seven."]
+
+  - type: exercice
+    ecriture: main
+    sous_titre: {fr: "exercice 3.3 · type examen", en: "exercise 3.3 · exam style"}
+    pause: 9
+    enonce:
+      fr: "Trouve c : (A) 1/2   (B) 3/4   (C) 4/3"
+      en: "Find c: (A) 1/2   (B) 3/4   (C) 4/3"
+    donnees: '\int_0^2 c\times(2x-x^2)\,dx=1'
+    lignes:
+      - {largeur: 820, tex: 'c\times\left[x^2-\dfrac{x^3}{3}\right]_0^2=1', a: [1, 0.3]}
+      - {largeur: 820, tex: 'c\times\left(4-\dfrac{8}{3}\right)=c\times\dfrac{4}{3}=1', a: [2, 0.1]}
+    resultat: {tex: {fr: '\text{(B) : }c=\dfrac{3}{4}', en: '\text{(B): }c=\dfrac{3}{4}'}, a: [2, 0.75]}
+    voix:
+      fr: ["Question de type examen. Pour quelle valeur de c l'intégrale de c, fois deux x moins x au carré, entre zéro et deux, est-elle égale à un ? Un demi, trois quarts, ou quatre tiers ? Mets la vidéo sur pause.",
+           "Le nombre c est un coefficient, il sort de l'intégrale. Une primitive de deux x est x au carré, et une primitive de x au carré est x au cube sur trois.",
+           "En deux, on trouve quatre moins huit tiers, soit quatre tiers. En zéro, on trouve zéro. On veut que c fois quatre tiers soit égal à un, donc c vaut trois quarts. C'est la réponse B.",
+           "La réponse C oublie de prendre l'inverse. Aux examens d'actuariat, cette question revient sans cesse, car l'aire totale sous une densité de probabilité vaut toujours un."]
+      en: ["Exam-style question. For which value of c is the integral of c, times two x minus x squared, between zero and two, equal to one? One half, three quarters, or four thirds? Pause the video.",
+           "The number c is a coefficient, so it comes out of the integral. An antiderivative of two x is x squared, and an antiderivative of x squared is x cubed over three.",
+           "At two, we get four minus eight thirds, which is four thirds. At zero, we get zero. We want c times four thirds to be equal to one, so c is three quarters. This is answer B.",
+           "Answer C forgets to take the inverse. On actuarial exams, this question comes back all the time, because the total area under a probability density is always one."]
+
+  # ------------------------------------------------------------------ exercice de synthèse
+  - type: exercice
+    ecriture: main
+    sous_titre: {fr: "exercice de synthèse · type examen", en: "final exercise · exam style"}
+    pause: 12
+    enonce:
+      fr: "Dossiers par jour : r(t) = 60t − 10t², de t = 0 à 6.\nCombien de dossiers en tout ? Et en moyenne par jour ?"
+      en: "Files per day: r(t) = 60t − 10t², from t = 0 to 6.\nHow many files in total? And per day on average?"
+    lignes:
+      - {largeur: 1100, tex: '\int_0^6(60t-10t^2)\,dt=\left[30t^2-\dfrac{10}{3}\times t^3\right]_0^6', a: [1, 0.4]}
+      - {largeur: 1000, tex: {fr: '=30\times 36-\dfrac{10}{3}\times 216=1\,080-720=360', en: '=30\times 36-\dfrac{10}{3}\times 216=1{,}080-720=360'}, a: [2, 0.2]}
+    resultat: {tex: 'm=\dfrac{360}{6}=60', a: [3, 0.4], x: 900, y: 920}
+    voix:
+      fr: ["Voici la question d'examen annoncée au début. Après la tempête, l'entreprise fictive Actu-Basics Assurance reçoit des dossiers au rythme de soixante t, moins dix t au carré, par jour. Le temps t va de zéro à six jours. Combien de dossiers arrivent en tout, et combien en moyenne par jour ? Mets la vidéo sur pause.",
+           "Le total est l'intégrale du rythme, de zéro à six. Soixante t donne trente t au carré. Dix t au carré donne dix tiers de t au cube.",
+           "En six, trente fois trente-six donne mille quatre-vingts. Six au cube vaut deux cent seize, et dix tiers de deux cent seize donnent sept cent vingt. En zéro, tout est nul. Il arrive donc trois cent soixante dossiers.",
+           "Pour la moyenne, on divise par la durée, six jours. Trois cent soixante divisé par six, cela fait soixante dossiers par jour."]
+      en: ["Here is the exam question announced at the start. After the storm, the fictional company Actu-Basics Insurance receives files at a pace of sixty t, minus ten t squared, per day. The time t goes from zero to six days. How many files come in altogether, and how many per day on average? Pause the video.",
+           "The total is the integral of the pace, from zero to six. Sixty t gives thirty t squared. Ten t squared gives ten thirds of t cubed.",
+           "At six, thirty times thirty-six gives one thousand and eighty. Six cubed is two hundred and sixteen, and ten thirds of two hundred and sixteen make seven hundred and twenty. At zero, everything is zero. So three hundred and sixty files come in.",
+           "For the average, we divide by the duration, six days. Three hundred and sixty divided by six makes sixty files per day."]
+
+  - type: vecto
+    titre: {fr: "CORRECTION", en: "SOLUTION"}
+    sous_titre: {fr: "360 dossiers, 60 par jour", en: "360 files, 60 per day"}
+    animation: valeur_moyenne
+    pleine: true
+    donnees:
+      coefs: [0, 60, -10]
+      a: 0
+      b: 6
+      variable: t
+      tex: 'r(t)=60t-10t^2'
+      nom: r
+      x: {min: 0, max: 7, pas: 1}
+      y: {min: 0, max: 100, pas: 20}
+      nom_x: {fr: "jours", en: "days"}
+      nom_y: {fr: "dossiers par jour", en: "files per day"}
+      unite: {fr: "dossiers par jour", en: "files per day"}
+    etapes: [[0, 0.0], [1, 0.0], [2, 0.0], [3, 0.0]]
+    voix:
+      fr: ["Vérifions sur le graphique. Le rythme part de zéro, atteint quatre-vingt-dix dossiers par jour au troisième jour, puis retombe à zéro.",
+           "L'aire sous la courbe représente tous les dossiers reçus, trois cent soixante.",
+           "On nivelle cette aire sur les six jours. Le sommet remplit les deux creux, au début et à la fin.",
+           "La hauteur du rectangle est soixante. C'est comme si soixante dossiers arrivaient chaque jour. Mais attention, au troisième jour, le rythme réel monte à quatre-vingt-dix, et Marvette doit prévoir du renfort."]
+      en: ["Let us check on the graph. The pace starts at zero, reaches ninety files per day on day three, then falls back to zero.",
+           "The area under the curve represents all the files received, three hundred and sixty.",
+           "We level this area over the six days. The top fills the two hollows, at the beginning and at the end.",
+           "The height of the rectangle is sixty. It is as if sixty files came in every day. But be careful, on day three, the real pace goes up to ninety, and Marvette must plan for extra help."]
+
+  # ------------------------------------------------------------------ clôture
+  - type: scene
+    titre: {fr: "RÉSUMÉ", en: "SUMMARY"}
+    x_liste: 640
+    liste:
+      - {texte: {fr: "Intégrale : aire comptée avec son signe", en: "Integral: area counted with its sign"}, a: [0, 0.2]}
+      - {texte: {fr: "Primitive : F' = f, à une constante près", en: "Antiderivative: F' = f, up to a constant"}, a: [1, 0.1]}
+      - {texte: {fr: "Calcul : F(b) − F(a)", en: "Computation: F(b) − F(a)"}, a: [2, 0.1]}
+      - {texte: {fr: "Valeur moyenne : intégrale ÷ longueur", en: "Average value: integral ÷ length"}, a: [2, 0.6]}
+    persos: [{nom: lina-joie, x: 330, hauteur: 520}]
+    voix:
+      fr: ["Résumons cet épisode ensemble. Une intégrale est une limite de sommes de rectangles. C'est une aire, comptée en plus au-dessus de l'axe, et en moins au-dessous.",
+           "Une primitive de f est une fonction dont la dérivée est f. Toutes les primitives d'une même fonction diffèrent d'une constante. On la contrôle en dérivant.",
+           "Le théorème fondamental relie les deux. L'intégrale de a à b vaut F de b, moins F de a. Et la valeur moyenne est l'intégrale, divisée par la longueur de l'intervalle."]
+      en: ["Let us sum up this episode. An integral is a limit of sums of rectangles. It is an area, counted as plus above the axis, and as minus below it.",
+           "An antiderivative of f is a function whose derivative is f. All the antiderivatives of a function differ by a constant. We check them by differentiating.",
+           "The fundamental theorem connects the two. The integral from a to b is F of b, minus F of a. And the average value is the integral, divided by the length of the interval."]
+
+  - type: retenir
+    bruitages: [{nom: jingle, a: [2, 1.0, 0.4], volume: 2.5}]
+    pause_fin: 3.0
+    formule: '\int_a^b f(x)\,dx=F(b)-F(a)\qquad F\/′=f'
+    phrase:
+      fr: "Additionner des tranches, c'est dériver à l'envers."
+      en: "Adding up slices is differentiating backwards."
+    bulle: {fr: "Ta réponse en commentaire !", en: "Your answer in the comments!"}
+    suite: {fr: "Vidéo 8 : Intégrales impropres et fonction gamma", en: "Video 8: Improper integrals and the gamma function"}
+    voix:
+      fr: ["À retenir, mesurer une aire et retrouver une fonction à partir de sa pente, c'est le même travail. C'est tout le sens du théorème fondamental.",
+           "Et toi, voici ta question. À quels moments le rythme des dossiers est-il exactement égal à sa moyenne, soixante par jour ? Pense à l'équation du second degré, et écris ton calcul en commentaire ! Si cet épisode t'a aidé, clique sur j'aime, partage la vidéo et abonne-toi pour suivre le parcours mathématiques.",
+           "Merci d'avoir suivi cet épisode, et bravo d'être allé jusqu'au bout ! Dans la prochaine vidéo, on calculera des aires qui s'étendent jusqu'à l'infini, avec les intégrales impropres et la fonction gamma. À très bientôt pour la suite !"]
+      en: ["Key takeaway, measuring an area and finding a function from its slope are the same job. This is the whole meaning of the fundamental theorem.",
+           "Now here is your question. At which moments is the pace of the files exactly equal to its average, sixty per day? Think of the quadratic equation, and write your computation in the comments! If this episode helped you, like the video, share it and subscribe to follow the mathematics path.",
+           "Thanks for watching this episode, and well done for making it to the end! In the next video, we will compute areas that stretch to infinity, with improper integrals and the gamma function. See you very soon for the next one!"]
+
+verifier:
+  - {expression: "40 * 3", attendu: 120, libelle: "Rythme constant : 40 par jour pendant 3 jours"}
+  - {expression: "(0 + 1 + 4 + 9) / 64", attendu: 0.21875, tolerance: 0.000001, libelle: "Rectangles : somme par-dessous, n = 4"}
+  - {expression: "(1 + 4 + 9 + 16) / 64", attendu: 0.46875, tolerance: 0.000001, libelle: "Rectangles : somme par-dessus, n = 4"}
+  - {expression: "49 * 50 * 99 / 6 / 50 ** 3", attendu: 0.3234, tolerance: 0.000001, libelle: "Rectangles : somme par-dessous, n = 50"}
+  - {expression: "50 * 51 * 101 / 6 / 50 ** 3", attendu: 0.3434, tolerance: 0.000001, libelle: "Rectangles : somme par-dessus, n = 50"}
+  - {expression: "1 / 6 * 1 * 2", attendu: 0.333333333, tolerance: 0.000001, libelle: "Aire sous x² : 1/3"}
+  - {expression: "4 * 1 + 4 * 8 / 2", attendu: 20, libelle: "Ex. 1.1 : rectangle et triangle"}
+  - {expression: "(4 ** 2 + 4) - 0", attendu: 20, libelle: "Ex. 1.1 : contrôle par la primitive x² + x"}
+  - {expression: "2 * 4 / 2 - 3 * 6 / 2", attendu: -5, libelle: "Ex. 1.2 : aire signée"}
+  - {expression: "6 * 1 + 6 * 3 / 2", attendu: 15, libelle: "Exercice 1.1"}
+  - {expression: "2 * (9 - 5) + (6 - 2) * 1", attendu: 12, libelle: "Exercice 1.2"}
+  - {expression: "2 * 2 / 2 + 3 * 3 / 2", attendu: 6.5, tolerance: 0.000001, libelle: "Exercice 1.3"}
+  - {expression: "-(2 * 2 / 2) + 3 * 3 / 2", attendu: 2.5, tolerance: 0.000001, libelle: "Exercice 1.3 : piège A"}
+  - {expression: "2 * 2 + 3 * 3", attendu: 13, libelle: "Exercice 1.3 : piège C"}
+  - {expression: "-2 * 1 + 2", attendu: 0, libelle: "Ex. 2.2 : F(0) = 0"}
+  - {expression: "-1 / 1 + 4 * 0 + 3", attendu: 2, libelle: "Exercice 2.2 : F(1) = 2"}
+  - {expression: "4 * 2 - 2 ** 2", attendu: 4, libelle: "Aire accumulée : f(2) = 4"}
+  - {expression: "4 * 4 - 4 ** 2", attendu: 0, libelle: "Aire accumulée : f(4) = 0"}
+  - {expression: "(27 - 18 + 6) - (1 - 2 + 2)", attendu: 14, libelle: "Ex. 3.1"}
+  - {expression: "1 - 2.718281828 ** (-2)", attendu: 0.865, tolerance: 0.0005, libelle: "Ex. 3.2 : 1 - e^(-2)"}
+  - {expression: "(27 / 3 - 0) / 3", attendu: 3, libelle: "Ex. 3.3 : valeur moyenne de x² sur [0 ; 3]"}
+  - {expression: "2.718281828 ** 2 - 1", attendu: 6.39, tolerance: 0.005, libelle: "Erreur fréquente : e² - 1"}
+  - {expression: "16 / 4 + 4", attendu: 8, libelle: "Exercice 3.1"}
+  - {expression: "2 * 1.386294361", attendu: 2.77, tolerance: 0.005, libelle: "Exercice 3.2 : 2 ln 4"}
+  - {expression: "3 / 4 * (4 - 8 / 3)", attendu: 1, tolerance: 0.000001, libelle: "Exercice 3.3 : c = 3/4"}
+  - {expression: "30 * 36 - 10 * 216 / 3", attendu: 360, libelle: "Synthèse : total des dossiers"}
+  - {expression: "360 / 6", attendu: 60, libelle: "Synthèse : moyenne par jour"}
+  - {expression: "60 * 3 - 10 * 3 ** 2", attendu: 90, libelle: "Synthèse : maximum au jour 3"}

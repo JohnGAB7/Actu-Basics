@@ -4112,3 +4112,7 @@ ANIMATIONS.update(DERIVEES)
 from sondage import SONDAGE  # noqa: E402  (plans de sondage : fichier à part)
 
 ANIMATIONS.update(SONDAGE)
+
+from integrales import INTEGRALES  # noqa: E402  (Parcours mathématiques 7 : fichier à part)
+
+ANIMATIONS.update(INTEGRALES)
