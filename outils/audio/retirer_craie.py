@@ -33,7 +33,7 @@ NOEUD = SR // 5         # volume estimé tous les 0,2 s (la normalisation peut v
 
 
 def lire(chemin: Path) -> np.ndarray:
-    brut = subprocess.run(["ffmpeg", "-v", "error", "-i", str(chemin), "-vn", "-ac", "1", "-ar", str(SR), "-f", "f32le",
+    brut = subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-i", str(chemin), "-vn", "-ac", "1", "-ar", str(SR), "-f", "f32le",
                            "-"], capture_output=True, check=True).stdout
     return np.frombuffer(brut, np.float32).astype(np.float64)
 
@@ -56,17 +56,22 @@ def _egaliser(x: np.ndarray) -> np.ndarray:
 
 
 def reperer(x: np.ndarray, seuil: float = SEUIL) -> list[tuple[int, str, float]]:
-    """(échantillon, nom, ressemblance) de chaque son, dans l'ordre."""
+    """(échantillon, nom, ressemblance) de chaque son, dans l'ordre. Par tranches d'une minute (mémoire bornée)."""
     trouves = []
     if len(x) < SR // 10:
         return trouves
-    marge = 2 * SR                              # un son coupé par le début ou la fin d'un Short est aussi repéré
-    ex = np.concatenate([np.zeros(marge), _egaliser(x), np.zeros(marge)])
-    for nom in NOMS:
-        h = _egaliser(empreinte(nom))
-        c = oaconvolve(ex, h[::-1], "valid") / len(h)
-        pics, _ = find_peaks(c, height=seuil, distance=2000)
-        trouves += [(int(p) - marge, nom, float(c[p])) for p in pics]
+    modeles = {nom: _egaliser(empreinte(nom)) for nom in NOMS}
+    marge, bord, tranche = 2 * SR, SR // 5, 60 * SR     # marge : un son coupé au début ou à la fin est aussi repéré
+    portee = max(len(h) for h in modeles.values())
+    for debut in range(-marge, len(x), tranche):
+        a, b = max(0, debut - bord), min(len(x), debut + tranche + portee + bord)
+        seg = _egaliser(x[a:b]) if b - a > SR // 10 else np.zeros(max(0, b - a))
+        plein = np.zeros(tranche + portee + 2 * bord)       # plein[0] correspond à l'échantillon debut - bord
+        plein[a - (debut - bord):b - (debut - bord)] = seg
+        for nom, h in modeles.items():
+            c = oaconvolve(plein, h[::-1], "valid") / len(h)
+            pics, _ = find_peaks(c, height=seuil, distance=2000)
+            trouves += [(int(p) + debut - bord, nom, float(c[p])) for p in pics if bord <= p < bord + tranche]
     return sorted(trouves)
 
 
@@ -144,7 +149,7 @@ def nettoyer(video: Path, sortie: Path, narration: Path | None = None) -> dict:
         return bilan
     wav = narration or sortie.with_suffix(".nettoye.wav")
     ecrire(propre, wav)
-    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(video), "-i", str(wav), "-map", "0:v", "-map", "1:a",
+    subprocess.run(["ffmpeg", "-nostdin", "-y", "-v", "error", "-i", str(video), "-i", str(wav), "-map", "0:v", "-map", "1:a",
                     "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", str(sortie)], check=True)
     if narration is None:
         wav.unlink()
