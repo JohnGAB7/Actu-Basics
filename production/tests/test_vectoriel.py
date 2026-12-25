@@ -158,6 +158,9 @@ def test_chaque_animation_a_un_exemple_et_un_nombre_d_etapes(nom):
     ("loi_jointe", {"x": [0, 1], "y": [0, 1], "p": [[0.5, 0.5]]}),
     ("densite_aire", {"loi": "normale", "mu": 0, "sigma": 1, "intervalle": ["-inf", "inf"]}),
     ("densite_aire", {"loi": "pareto", "alpha": 1, "theta": 10, "intervalle": [5, "inf"]}),
+    ("densite_aire", {"loi": "gamma", "alpha": 0.5, "theta": 2, "intervalle": [0, 4]}),
+    ("densite_aire", {"loi": "beta", "a": 2.5, "b": 3, "intervalle": [0, 0.5]}),
+    ("densite_aire", {"loi": "beta", "a": 2, "b": 3, "intervalle": [0.5, "inf"]}),
     ("densite_aire", {"loi": "lognormale", "mu": 1, "sigma": 1, "intervalle": ["-inf", 2]}),
     ("densite_aire", {"loi": "uniforme", "a": 2, "b": 6, "intervalle": [3, "inf"]}),
     ("densite_aire", {"loi": "puissance", "k": 1, "m": 2, "intervalle": [1.5, 0.5]}),
@@ -257,3 +260,18 @@ def test_loi_comptage_binomiale_negative_et_hypergeometrique():
     assert ca.loi_comptage(hg) == 4
     assert math.isclose(an._loi_pk(hg, 1), 4 * 1820 / 15504)
     assert math.isclose(sum(an._loi_pk(hg, k) for k in range(0, 5)), 1.0)
+
+
+def test_densites_gamma_et_beta():
+    """Lois de la vidéo 22 du Parcours probabilités : aire totale 1, aires et espérances exactes."""
+    import math
+    from lmec.manga.vectoriel import catalogue as ca
+    g = {"loi": "gamma", "alpha": 3, "theta": 2, "intervalle": [0, 4]}
+    b = {"loi": "beta", "a": 2, "b": 3, "intervalle": [0.5, 1]}
+    assert ca.densite_aire(g) == 4 and ca.densite_aire(b) == 4
+    an = pytest.importorskip("lmec.manga.vectoriel.animations")
+    f, F, _, e = an._densite(g)
+    assert math.isclose(F(4), 1 - 5 * math.exp(-2), rel_tol=1e-6) and e == 6
+    assert math.isclose(F(1e9), 1.0, rel_tol=1e-6)
+    f, F, _, e = an._densite(b)
+    assert math.isclose(F(1) - F(0.5), 0.3125, rel_tol=1e-6) and math.isclose(e, 0.4)

@@ -1721,6 +1721,27 @@ def _densite(d):
         return (lambda x: al * th ** al / (x + th) ** (al + 1) if x >= 0 else 0.0,
                 lambda x: 1.0 if x == math.inf else 1 - (th / (x + th)) ** al if x > 0 else 0.0,
                 (0.0, math.inf), th / (al - 1) if al > 1 else math.inf)
+    if loi in ("gamma", "beta"):
+        if loi == "gamma":
+            al, th = float(d["alpha"]), float(d["theta"])
+            c = 1 / (math.gamma(al) * th ** al)
+            f = lambda x: c * x ** (al - 1) * math.exp(-x / th) if x > 0 else 0.0
+            sup, esp, haut = (0.0, math.inf), al * th, al * th + 12 * math.sqrt(al) * th
+        else:
+            a, b = float(d["a"]), float(d["b"])
+            c = math.gamma(a + b) / (math.gamma(a) * math.gamma(b))
+            f = lambda x: c * x ** (a - 1) * (1 - x) ** (b - 1) if 0 <= x <= 1 else 0.0
+            sup, esp, haut = (0.0, 1.0), a / (a + b), 1.0
+
+        def F(x):                              # Simpson sur [0, min(x, haut)]
+            if x <= 0:
+                return 0.0
+            x = min(x, haut)
+            n = 2000
+            h = x / n
+            s_ = f(0.0) + f(x) + sum((4 if i % 2 else 2) * f(i * h) for i in range(1, n))
+            return min(s_ * h / 3, 1.0)
+        return f, F, sup, esp
     k, m = d["k"], float(d["m"])
     return (lambda x: (k + 1) * x ** k / m ** (k + 1) if 0 <= x <= m else 0.0,
             lambda x: min(max(x / m, 0.0), 1.0) ** (k + 1), (0.0, m), (k + 1) / (k + 2) * m)
@@ -1743,6 +1764,17 @@ def _densite_tex(d, lg):
         al, th = _nb(float(d["alpha"]), lg, "x"), _nbm(float(d["theta"]), lg, "card")
         al1 = _nb(float(d["alpha"]) + 1, lg, "x")
         return rf"f(x)=\dfrac{{{al}\times {th}^{{{al}}}}}{{(x+{th})^{{{al1}}}}}"
+    if loi == "gamma":
+        al, th = d["alpha"], _nb(float(d["theta"]), lg, "x")
+        a1 = al - 1
+        xa = "" if a1 == 0 else "x" if a1 == 1 else f"x^{{{_nb(float(a1), lg, 'x')}}}"
+        return (rf"f(x)=\dfrac{{{xa}\,e^{{-x/{th}}}}}{{\Gamma({_nb(float(al), lg, 'x')})\times {th}^{{{_nb(float(al), lg, 'x')}}}}}")
+    if loi == "beta":
+        a, b = d["a"], d["b"]
+        pw = lambda base, e: "" if e == 0 else base if e == 1 else f"{base}^{{{_nb(float(e), lg, 'x')}}}"
+        num = (pw("x", a - 1) + (r"\," if a - 1 and b - 1 else "") + pw("(1-x)", b - 1)) or "1"
+        N = lambda v: _nb(float(v), lg, "x")
+        return (rf"f(x)=\dfrac{{\Gamma({N(a + b)})}}{{\Gamma({N(a)})\times\Gamma({N(b)})}}\,{num}")
     k, m = d["k"], d["m"]
     c = Fraction(k + 1) / Fraction(m).limit_denominator(1000) ** (k + 1)
     xk = "" if k == 0 else "x" if k == 1 else f"x^{{{k}}}"
@@ -1775,6 +1807,8 @@ def densite_aire(o, d):
             defaut = max(math.exp(float(d["mu"]) + 2 * float(d["sigma"])), bout * 1.3)
         elif loi == "pareto":
             defaut = max(float(d["theta"]) * 4, bout * 1.3)
+        elif loi == "gamma":
+            defaut = max(esp + 4 * math.sqrt(float(d["alpha"])) * float(d["theta"]), bout * 1.3)
         else:
             defaut = max(4 * esp, bout * 1.3)
         xmax = float(d.get("x_max", defaut))
@@ -1814,7 +1848,9 @@ def densite_aire(o, d):
     courbe = mn.VGroup(*[mn.VMobject(color=ALERTE, stroke_width=TRAIT).set_points_as_corners(p) for p in morceaux])
     if xmin < lo:
         courbe.add(mn.Line(o.px(X(xmin), Y(0)), o.px(X(lo), Y(0)), color=ALERTE, stroke_width=TRAIT))
-    if d["loi"] == "uniforme" or (d["loi"] == "puissance" and f(hi) > 0):
+    if d["loi"] == "beta" and f(hi) == 0 and hi < xmax:
+        courbe.add(mn.Line(o.px(X(hi), Y(0)), o.px(X(xmax), Y(0)), color=ALERTE, stroke_width=TRAIT))
+    if d["loi"] == "uniforme" or (d["loi"] in ("puissance", "beta") and f(hi) > 0):
         courbe.add(mn.DashedLine(o.px(X(hi), Y(f(hi))), o.px(X(hi), Y(0)), color=ALERTE, stroke_width=4))
         if hi < xmax:
             courbe.add(mn.Line(o.px(X(hi), Y(0)), o.px(X(xmax), Y(0)), color=ALERTE, stroke_width=TRAIT))
@@ -1845,8 +1881,9 @@ def densite_aire(o, d):
     else:
         vs = _nbm(float(v), lg)
         txt = rf"P({us}\leq X\leq {vs})=\int_{{{us}}}^{{{vs}}}f(x)\,dx"
-    exact = abs(round(val, 3) - val) < 1e-9
-    txt += ("=" if exact else r"\approx ") + _nb(round(val, 3), lg, "P")
+    nd_p = 4 if loi in ("gamma", "beta") and abs(round(val, 4) - val) < 1e-9 else 3
+    exact = abs(round(val, nd_p) - val) < 1e-9
+    txt += ("=" if exact else r"\approx ") + _nb(round(val, nd_p), lg, "P")
     carte_p = o.carte(o.formule(txt, taille=42), fond=OR, marge=14)
     if carte_p.width > o.lg_px(x1 - x0 - 40):
         carte_p.scale_to_fit_width(o.lg_px(x1 - x0 - 40))

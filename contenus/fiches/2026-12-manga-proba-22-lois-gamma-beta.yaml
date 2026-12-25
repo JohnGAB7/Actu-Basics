@@ -1,0 +1,616 @@
+# Parcours probabilités, vidéo 22 (suite proposée le 24/12/2026 après la vidéo 20, réservée sur l'issue #88) :
+# « Lois gamma et bêta ».
+# Écrite le 25/12/2026 par le fil « Produire la suite du Parcours probabilités ». Validée d'office une fois bien
+# produite (DEC-101).
+# Compétences (examen P, lois continues) : fonction gamma (définition, Γ(α + 1) = α × Γ(α) démontrée par
+# intégration par parties, expliquée depuis la dérivée d'un produit ; Γ(n) = (n − 1)! ; Γ(1/2) = √π admise) ; loi
+# gamma de forme α et d'échelle θ (aire totale 1 démontrée, espérance et variance démontrées, somme de α
+# exponentielles par les fonctions génératrices, survie pour α entier démontrée par dérivation) ; loi bêta
+# (intégrale bêta admise et vérifiée, espérance et variance démontrées, lecture des paramètres sur la densité).
+# Prérequis : vidéo 6 (espérance, linéarité) ; vidéo 7 (Kœnig-Huygens) ; vidéo 9 (densité, loi exponentielle,
+# intégrales et primitives) ; vidéo 10 (loi uniforme) ; vidéo 11 (somme de variables indépendantes) ; vidéo 14
+# (fonction de répartition, F' = f) ; vidéo 15 (fonctions génératrices des moments, unicité, sommes).
+# Format étudiant : 2 chapitres, définitions formelles puis explication simple, démonstrations au tableau,
+# exemples résolus, erreurs fréquentes, exercices gradués jusqu'au type examen P, synthèse = accroche (DEC-067),
+# résumé, question au public, appel à l'action au tutoiement, salutations et « À suivre » (DEC-057).
+# Signe de multiplication : × ou point selon ce qui convient le mieux (JG, 24/12/2026).
+# Montants fictifs. Actu-Basics Assurance / Insurance : entreprise fictive, annoncée comme telle.
+# Images : toutes déjà dans la banque (DEC-055) : plan animé bureau-matin ; décors bureau-assurance,
+# salle-de-classe, bibliotheque ; objets sablier, dossiers-sinistres, calculatrice. Sons : bureau, salle-de-classe.
+# Animation vectorielle : densite_aire, étendue aux lois gamma et bêta.
+id: 2026-12-manga-proba-22-lois-gamma-beta
+type_fiche: manga
+langues: [fr, en]
+competence:
+  fr: "Utiliser la fonction gamma, la loi gamma (attente du n-ième événement, montants de sinistres) et la loi bêta (proportions), calculer leurs probabilités, espérances et variances, et reconnaître leurs paramètres sur une densité"
+  en: "Use the gamma function, the gamma distribution (wait for the n-th event, claim amounts) and the beta distribution (proportions), compute their probabilities, means and variances, and read their parameters from a density"
+validation:
+  statut: brouillon
+
+editions:
+  fr:
+    titre: "Loi gamma et loi bêta | Parcours probabilités 22"
+    miniature: "3e SINISTRE AVANT 4 JOURS ?"
+    description: >-
+      Vingt-deuxième épisode du Parcours probabilités, du niveau bac jusqu'aux examens d'actuariat. Les sinistres
+      arrivent en moyenne tous les deux jours : quelle chance que le troisième arrive avant quatre jours ? La part
+      des dossiers clos dans la semaine a pour densité 12x(1 - x)² : quelle chance qu'elle dépasse la moitié ? Tu
+      découvres la fonction gamma, qui prolonge la factorielle, démontrée au tableau avec l'intégration par
+      parties expliquée depuis zéro, puis la loi gamma, somme d'attentes exponentielles, et la loi bêta, la loi
+      des proportions, avec leurs espérances et variances démontrées. Exemples chez Actu-Basics Assurance, une
+      entreprise fictive. Définitions formelles, démonstrations écrites à la main, courbes animées, erreurs
+      fréquentes et exercices corrigés jusqu'au type examen P. J'ai construit ce cours pour qu'un élève de
+      terminale puisse aller, marche après marche, jusqu'à l'examen P des actuaires.
+    hashtags: ["#probabilites", "#loigamma", "#loibeta", "#examenP", "#actuariat"]
+  en:
+    titre: "The gamma and beta distributions | Probability path 22"
+    miniature: "3rd CLAIM WITHIN 4 DAYS?"
+    description: >-
+      Twenty-second episode of the Probability path, from high school to actuarial exams. Claims arrive every two
+      days on average: what is the chance that the third one comes within four days? The share of files closed
+      within the week has density 12x(1 - x)²: what is the chance that it exceeds one half? You discover the gamma
+      function, which extends the factorial, proven on the board with integration by parts explained from
+      scratch, then the gamma distribution, a sum of exponential waits, and the beta distribution, the
+      distribution of proportions, with their means and variances proven. Examples at Actu-Basics Insurance, a
+      fictional company. Formal definitions, handwritten proofs, animated curves, common mistakes and solved
+      exercises up to Exam P level. I built this course so that a high school student can climb, step by step,
+      all the way to the actuarial Exam P.
+    hashtags: ["#probability", "#gammadistribution", "#betadistribution", "#SOAExamP", "#actuarial"]
+
+pages:
+  # ------------------------------------------------------------------ ouverture
+  - type: scene
+    decor_video: bureau-matin
+    ambiance: bureau
+    bruitages: [{nom: jingle, a: [-1, 0.0], volume: 2.5}]
+    pause_debut: 3.0
+    opacite_decor: 0.65
+    profondeur: 30
+    objets: [{nom: sablier, x: 980, y: 640, hauteur: 230, anim: trace, a: [1, 0.2]}]
+    persos: [{nom: john-presente, x: 330, hauteur: 560}, {nom: andrea-reflechie, x: 1600, hauteur: 560, a: [1, 0.0]}]
+    bulles:
+      - {texte: {fr: "Le 3e sinistre avant 4 jours ?", en: "The 3rd claim within 4 days?"}, x: 1280, y: 230, largeur: 440, a: [2, 0.2], queue: [0.8, 1.2]}
+    cartouche: {texte: {fr: "Sinistres espacés de 2 jours en moyenne (exponentielles indépendantes) : P(3e sinistre avant 4 jours) ? Part X des dossiers clos, densité 12x(1 - x)² : P(X > 0,5) ?", en: "Claims 2 days apart on average (independent exponentials): P(3rd claim within 4 days)? Share X of files closed, density 12x(1 - x)²: P(X > 0.5)?"}, a: [3, 0.3]}
+    voix:
+      fr: ["Bonjour et bienvenue dans le Parcours probabilités d'Actu-Basics ! Voici la vingt-deuxième vidéo du parcours, sur la loi gamma et la loi bêta.",
+           "Chez Actu-Basics Assurance, une entreprise fictive, les déclarations de sinistres arrivent en moyenne tous les deux jours. Les attentes entre deux sinistres sont des lois exponentielles indépendantes.",
+           "Andrea se demande quand arrivera le troisième sinistre. Et John suit une autre grandeur, la part des dossiers clos dans la semaine, un nombre entre zéro et un.",
+           "À la fin de cette vidéo, tu sauras résoudre cette question d'examen. Quelle est la probabilité que le troisième sinistre arrive avant quatre jours ? Et si la part des dossiers clos a pour densité douze x fois un moins x au carré, quelle est la probabilité qu'elle dépasse la moitié ?"]
+      en: ["Hello and welcome to the Actu-Basics Probability path! This is the twenty-second video of the path, about the gamma distribution and the beta distribution.",
+           "At Actu-Basics Insurance, a fictional company, claims are reported every two days on average. The waits between two claims are independent exponential distributions.",
+           "Andrea wonders when the third claim will come. And John follows another quantity, the share of files closed within the week, a number between zero and one.",
+           "By the end of this video, you will solve this exam question. What is the probability that the third claim comes within four days? And if the share of closed files has density twelve x times one minus x squared, what is the probability that it exceeds one half?"]
+
+  - type: scene
+    decor: bibliotheque
+    opacite_decor: 0.35
+    persos: [{nom: cubo-face, x: 960, hauteur: 520}]
+    bulles: [{texte: {fr: "Prérequis : vidéos 9, 14 et 15 !", en: "Prerequisites: videos 9, 14 and 15!"}, x: 960, y: 230, largeur: 680, a: [0, 0.2]}]
+    voix:
+      fr: ["Pour suivre cet épisode, tu as besoin des densités et de la loi exponentielle de la vidéo neuf, de la fonction de répartition de la vidéo quatorze, et des fonctions génératrices des moments de la vidéo quinze. Nous les rappellerons à chaque fois, et nous expliquerons chaque outil nouveau."]
+      en: ["To follow this episode, you need the densities and the exponential distribution of video nine, the distribution function of video fourteen, and the moment generating functions of video fifteen. We will recall them each time, and we will explain every new tool."]
+
+  - type: scene
+    titre: {fr: "AU PROGRAMME", en: "WHAT YOU WILL LEARN"}
+    x_liste: 880
+    liste:
+      - {texte: {fr: "La fonction gamma et la loi gamma", en: "The gamma function and distribution"}, a: [1, 0.0]}
+      - {texte: {fr: "La loi bêta : modéliser une proportion", en: "The beta distribution: modelling a proportion"}, a: [2, 0.0]}
+    persos: [{nom: cubo-tableau, x: 370, hauteur: 340}]
+    voix:
+      fr: ["Voici les deux chapitres de cet épisode.",
+           "Un, la fonction gamma, qui prolonge la factorielle, puis la loi gamma, qui additionne des attentes exponentielles.",
+           "Deux, la loi bêta, la loi d'un nombre compris entre zéro et un, comme une proportion."]
+      en: ["Here are the two chapters of this episode.",
+           "One, the gamma function, which extends the factorial, then the gamma distribution, which adds up exponential waits.",
+           "Two, the beta distribution, the distribution of a number between zero and one, like a proportion."]
+
+  # ------------------------------------------------------------------ chapitre 1 · gamma
+  - type: scene
+    titre: {fr: "CHAPITRE 1", en: "CHAPTER 1"}
+    sous_titre: {fr: "la fonction gamma et la loi gamma", en: "the gamma function and the gamma distribution"}
+    decor: salle-de-classe
+    decor_trace: true
+    ambiance: salle-de-classe
+    profondeur: 24
+    objets: [{nom: sablier, x: 1000, y: 650, hauteur: 200, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: john-prof-presente, x: 330, hauteur: 560}, {nom: lina-reflechie, x: 1600, hauteur: 540, a: [1, 0.0]}]
+    bulles: [{texte: {fr: "Une factorielle de 2,5 ?", en: "The factorial of 2.5?"}, x: 1280, y: 240, largeur: 440, a: [1, 0.2]}]
+    voix:
+      fr: ["Chapitre un. À la fin de ce chapitre, tu sauras utiliser la fonction gamma et la loi gamma. John commence par un outil de calcul. Les densités que nous allons voir contiennent des intégrales de x puissance quelque chose, fois e puissance moins x.",
+           "Leur valeur s'exprime avec une fonction qui prolonge la factorielle à tous les nombres positifs. Lina se demande ce que pourrait bien valoir la factorielle de deux virgule cinq. La réponse s'appelle la fonction gamma."]
+      en: ["Chapter one. By the end of this chapter, you will be able to use the gamma function and the gamma distribution. John starts with a calculation tool. The densities we are about to see contain integrals of x to some power, times e to the power minus x.",
+           "Their value is expressed with a function that extends the factorial to all positive numbers. Lina wonders what the factorial of two point five could possibly be. The answer is called the gamma function."]
+
+  - type: definition
+    style: tableau
+    perso_parle: false
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "la fonction gamma", en: "the gamma function"}
+    hypotheses:
+      fr: "Pour tout nombre réel alpha strictement positif, on appelle fonction gamma le nombre :"
+      en: "For every real number alpha greater than zero, the gamma function is the number:"
+    formule: '\Gamma(\alpha)=\int_0^{+\infty}x^{\alpha-1}\times e^{-x}\,dx'
+    lecture: {fr: "une aire sous une courbe ; gamma(1) = 1", en: "an area under a curve; gamma(1) = 1"}
+    voix:
+      fr: ["Définition. Pour tout nombre réel alpha strictement positif, gamma de alpha est l'intégrale de zéro à plus l'infini de x puissance alpha moins un, fois e puissance moins x. Cette intégrale est bien finie, car l'exponentielle décroît beaucoup plus vite que toute puissance de x ne grandit.",
+           "En clair, gamma de alpha est une aire. Pour alpha égale un, on intègre simplement e puissance moins x, la densité exponentielle de paramètre un de la vidéo neuf, dont l'aire totale vaut un. Donc gamma de un vaut un."]
+      en: ["Definition. For every real number alpha greater than zero, gamma of alpha is the integral from zero to plus infinity of x to the power alpha minus one, times e to the power minus x. This integral is finite, because the exponential decreases much faster than any power of x grows.",
+           "Put simply, gamma of alpha is an area. For alpha equal to one, we simply integrate e to the power minus x, the exponential density with parameter one of video nine, whose total area is one. So gamma of one equals one."]
+
+  - type: demonstration
+    titre: {fr: "DÉMONSTRATION", en: "PROOF"}
+    sous_titre: {fr: "l'intégration par parties", en: "integration by parts"}
+    enonce: {fr: "Outil : la dérivée d'un produit, (u × v)' = u' × v + u × v', intégrée entre a et b.", en: "Tool: the derivative of a product, (u × v)' = u' × v + u × v', integrated from a to b."}
+    lignes:
+      - {tex: '\left[u\times v\right]_a^b=\int_a^b u^{\prime}\times v\,dx+\int_a^b u\times v^{\prime}\,dx'}
+      - {tex: '\int_a^b u\times v^{\prime}\,dx=\left[u\times v\right]_a^b-\int_a^b u^{\prime}\times v\,dx', encadre: true}
+      - {tex: 'u=x^{\alpha}\quad v^{\prime}=e^{-x}\qquad u^{\prime}=\alpha\times x^{\alpha-1}\quad v=-e^{-x}'}
+      - {tex: '\Gamma(\alpha+1)=\left[-x^{\alpha}\,e^{-x}\right]_0^{+\infty}+\alpha\times\int_0^{+\infty}x^{\alpha-1}\,e^{-x}\,dx'}
+      - {tex: '\Gamma(\alpha+1)=\alpha\times\Gamma(\alpha)', encadre: true}
+    voix:
+      fr: ["Démonstration au tableau. Nous avons besoin d'un outil nouveau, l'intégration par parties. Il vient de la règle de dérivation d'un produit, vue au lycée. La dérivée de u fois v vaut u prime fois v, plus u fois v prime.",
+           "On intègre les deux membres entre a et b. Une primitive de la dérivée de u fois v, c'est u fois v lui-même. Donc u fois v, pris entre a et b, égale l'intégrale de u prime fois v, plus l'intégrale de u fois v prime.",
+           "On isole la deuxième intégrale. C'est la formule d'intégration par parties. Elle sert quand on sait intégrer v prime, et que dériver u simplifie le calcul.",
+           "Appliquons-la à gamma de alpha plus un, l'intégrale de x puissance alpha fois e puissance moins x. On pose u égale x puissance alpha, que l'on dérive en alpha fois x puissance alpha moins un. Et v prime égale e puissance moins x, de primitive moins e puissance moins x.",
+           "Le crochet vaut zéro aux deux bornes. En zéro, x puissance alpha est nul. À l'infini, l'exponentielle l'emporte sur la puissance, c'est la croissance comparée du lycée. Il reste moins l'intégrale de moins alpha x puissance alpha moins un e puissance moins x, soit alpha fois gamma de alpha.",
+           "Conclusion, gamma de alpha plus un égale alpha fois gamma de alpha. C'est démontré."]
+      en: ["Proof on the board. We need a new tool, integration by parts. It comes from the product rule for derivatives, seen in high school. The derivative of u times v is u prime times v, plus u times v prime.",
+           "We integrate both sides from a to b. An antiderivative of the derivative of u times v is u times v itself. So u times v, taken from a to b, equals the integral of u prime times v, plus the integral of u times v prime.",
+           "We isolate the second integral. This is the integration by parts formula. It helps when we can integrate v prime, and when differentiating u makes the calculation simpler.",
+           "Let us apply it to gamma of alpha plus one, the integral of x to the power alpha times e to the power minus x. We set u equal to x to the power alpha, whose derivative is alpha times x to the power alpha minus one. And v prime equals e to the power minus x, with antiderivative minus e to the power minus x.",
+           "The bracket is zero at both ends. At zero, x to the power alpha is zero. At infinity, the exponential beats the power, this is the comparison of growth rates from high school. What remains is minus the integral of minus alpha x to the power alpha minus one e to the power minus x, that is alpha times gamma of alpha.",
+           "Conclusion, gamma of alpha plus one equals alpha times gamma of alpha. It is proven."]
+
+  - type: calcul
+    titre: {fr: "EXEMPLE 1.1", en: "EXAMPLE 1.1"}
+    sous_titre: {fr: "gamma prolonge la factorielle", en: "gamma extends the factorial"}
+    taille: 50
+    ecriture: main
+    lignes:
+      - {tex: '\Gamma(1)=1\qquad\Gamma(2)=1\times\Gamma(1)=1\qquad\Gamma(3)=2\times\Gamma(2)=2', a: [0, 0.5]}
+      - {tex: '\Gamma(4)=3\times\Gamma(3)=6\qquad\Gamma(n)=(n-1)!', a: [1, 0.3]}
+      - {tex: {fr: '\Gamma\left(\frac{1}{2}\right)=\sqrt{\pi}\quad\text{(admis)}', en: '\Gamma\left(\frac{1}{2}\right)=\sqrt{\pi}\quad\text{(admitted)}'}, a: [2, 0.3]}
+    resultat: {tex: {fr: '\Gamma\left(\frac{5}{2}\right)=\frac{3}{2}\times\frac{1}{2}\times\sqrt{\pi}\approx 1{,}329', en: '\Gamma\left(\frac{5}{2}\right)=\frac{3}{2}\times\frac{1}{2}\times\sqrt{\pi}\approx 1.329'}, a: [3, 0.3]}
+    verification:
+      a: [3, 0.9]
+      bulle: {fr: "La factorielle de 1,5 existe !", en: "The factorial of 1.5 exists!"}
+    voix:
+      fr: ["Exemple résolu, à la main. On part de gamma de un, qui vaut un, puis on applique la formule. Gamma de deux égale un fois gamma de un, soit un. Gamma de trois égale deux fois gamma de deux, soit deux.",
+           "Gamma de quatre égale trois fois gamma de trois, soit six. On reconnaît les factorielles, décalées d'un cran. Pour tout entier n au moins égal à un, gamma de n égale n moins un factorielle.",
+           "Une valeur à connaître, admise ici, gamma de un demi égale racine de pi. Elle vient de l'aire sous la courbe de la loi normale de la vidéo dix.",
+           "On en déduit gamma de cinq demis. Cinq demis, c'est trois demis plus un, donc gamma de cinq demis égale trois demis fois gamma de trois demis, puis trois demis fois un demi fois gamma de un demi. On obtient trois quarts de racine de pi, environ un virgule trois cent vingt-neuf."]
+      en: ["Worked example, by hand. We start from gamma of one, which equals one, then we apply the formula. Gamma of two equals one times gamma of one, that is one. Gamma of three equals two times gamma of two, that is two.",
+           "Gamma of four equals three times gamma of three, that is six. We recognise the factorials, shifted by one step. For every whole number n at least one, gamma of n equals n minus one factorial.",
+           "A value to know, admitted here, gamma of one half equals the square root of pi. It comes from the area under the curve of the normal distribution of video ten.",
+           "We deduce gamma of five halves. Five halves is three halves plus one, so gamma of five halves equals three halves times gamma of three halves, then three halves times one half times gamma of one half. We get three quarters of the square root of pi, about one point three two nine."]
+
+  - type: definition
+    style: tableau
+    perso_parle: false
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "la loi gamma", en: "the gamma distribution"}
+    hypotheses:
+      fr: "Soient alpha et thêta deux réels strictement positifs. X suit la loi gamma de forme alpha et d'échelle thêta\nsi X a pour densité, pour tout x strictement positif (et 0 sinon) :"
+      en: "Let alpha and theta be two real numbers greater than zero. X follows the gamma distribution with shape alpha\nand scale theta if X has density, for every x greater than zero (and 0 otherwise):"
+    formule: 'f(x)=\dfrac{x^{\alpha-1}\times e^{-x/\theta}}{\Gamma(\alpha)\times\theta^{\alpha}}'
+    lecture: {fr: "alpha = 1 : loi exponentielle de moyenne thêta", en: "alpha = 1: exponential distribution with mean theta"}
+    voix:
+      fr: ["Définition. Soient alpha et thêta deux réels strictement positifs. X suit la loi gamma de paramètre de forme alpha et de paramètre d'échelle thêta si sa densité vaut x puissance alpha moins un, fois e puissance moins x sur thêta, divisé par gamma de alpha fois thêta puissance alpha, pour x positif, et zéro sinon.",
+           "En clair, alpha règle la forme de la courbe, et thêta l'unité de temps ou de montant. Avec alpha égale un, gamma de un vaut un, et l'on retrouve e puissance moins x sur thêta, divisé par thêta. C'est la loi exponentielle de moyenne thêta, la loi de paramètre lambda égale un sur thêta de la vidéo neuf."]
+      en: ["Definition. Let alpha and theta be two real numbers greater than zero. X follows the gamma distribution with shape parameter alpha and scale parameter theta if its density is x to the power alpha minus one, times e to the power minus x over theta, divided by gamma of alpha times theta to the power alpha, for positive x, and zero otherwise.",
+           "Put simply, alpha sets the shape of the curve, and theta the unit of time or amount. With alpha equal to one, gamma of one is one, and we get back e to the power minus x over theta, divided by theta. It is the exponential distribution with mean theta, the distribution with parameter lambda equal to one over theta of video nine."]
+
+  - type: demonstration
+    titre: {fr: "DÉMONSTRATION", en: "PROOF"}
+    sous_titre: {fr: "l'aire totale vaut 1", en: "the total area is 1"}
+    enonce: {fr: "On pose x = thêta × u : quand u va de 0 à l'infini, x aussi, et dx = thêta × du.", en: "We set x = theta × u: as u goes from 0 to infinity, so does x, and dx = theta × du."}
+    lignes:
+      - {tex: '\int_0^{+\infty}x^{\alpha-1}\,e^{-x/\theta}\,dx=\theta^{\alpha}\times\int_0^{+\infty}u^{\alpha-1}\,e^{-u}\,du=\theta^{\alpha}\times\Gamma(\alpha)'}
+      - {tex: '\int_0^{+\infty}f(x)\,dx=\dfrac{\theta^{\alpha}\times\Gamma(\alpha)}{\Gamma(\alpha)\times\theta^{\alpha}}=1', encadre: true}
+    voix:
+      fr: ["Démonstration au tableau. Pour calculer ces intégrales, on change d'unité. On pose x égale thêta fois u. Quand u va de zéro à l'infini, x aussi. Et une petite largeur d u devient une largeur thêta fois plus grande, donc d x égale thêta d u.",
+           "L'intégrale de x puissance alpha moins un, e puissance moins x sur thêta, devient thêta puissance alpha moins un, fois thêta, fois l'intégrale de u puissance alpha moins un, e puissance moins u. C'est thêta puissance alpha fois gamma de alpha, par la définition de gamma.",
+           "On divise par la constante de la densité, gamma de alpha fois thêta puissance alpha. L'aire totale vaut un, c'est bien une densité."]
+      en: ["Proof on the board. To compute these integrals, we change the unit. We set x equal to theta times u. As u goes from zero to infinity, so does x. And a small width d u becomes a width theta times larger, so d x equals theta d u.",
+           "The integral of x to the power alpha minus one, e to the power minus x over theta, becomes theta to the power alpha minus one, times theta, times the integral of u to the power alpha minus one, e to the power minus u. That is theta to the power alpha times gamma of alpha, by the definition of gamma.",
+           "We divide by the constant of the density, gamma of alpha times theta to the power alpha. The total area is one, so it is indeed a density."]
+
+  - type: demonstration
+    titre: {fr: "DÉMONSTRATION", en: "PROOF"}
+    sous_titre: {fr: "espérance et variance", en: "mean and variance"}
+    enonce: {fr: "Même calcul, avec la puissance de x augmentée de 1, puis de 2.", en: "Same calculation, with the power of x raised by 1, then by 2."}
+    lignes:
+      - {tex: 'E(X)=\dfrac{1}{\Gamma(\alpha)\times\theta^{\alpha}}\int_0^{+\infty}x^{\alpha}\,e^{-x/\theta}\,dx=\dfrac{\theta^{\alpha+1}\times\Gamma(\alpha+1)}{\Gamma(\alpha)\times\theta^{\alpha}}=\alpha\times\theta', encadre: true}
+      - {tex: 'E(X^2)=\dfrac{\theta^{\alpha+2}\times\Gamma(\alpha+2)}{\Gamma(\alpha)\times\theta^{\alpha}}=\alpha\times(\alpha+1)\times\theta^2'}
+      - {tex: 'V(X)=\alpha\times(\alpha+1)\times\theta^2-\alpha^2\times\theta^2=\alpha\times\theta^2', encadre: true}
+    voix:
+      fr: ["Démonstration au tableau. Avec cette même intégrale, calculons maintenant l'espérance et la variance de la loi gamma.",
+           "Pour l'espérance, on intègre x fois f de x, ce qui ajoute un à la puissance de x. Le même calcul, avec alpha plus un, donne thêta puissance alpha plus un fois gamma de alpha plus un. Avec gamma de alpha plus un égale alpha fois gamma de alpha, tout se simplifie, et l'espérance vaut alpha fois thêta.",
+           "Pour E de X au carré, on ajoute deux à la puissance. Gamma de alpha plus deux vaut alpha plus un, fois alpha, fois gamma de alpha. Il reste alpha fois alpha plus un, fois thêta au carré.",
+           "Par Kœnig-Huygens, vidéo sept, la variance vaut E de X au carré moins le carré de l'espérance. Alpha fois alpha plus un fois thêta carré, moins alpha carré thêta carré, il reste alpha fois thêta au carré. C'est démontré."]
+      en: ["Proof on the board. With this same integral, let us now compute the mean and the variance of the gamma distribution.",
+           "For the mean, we integrate x times f of x, which adds one to the power of x. The same calculation, with alpha plus one, gives theta to the power alpha plus one times gamma of alpha plus one. With gamma of alpha plus one equal to alpha times gamma of alpha, everything simplifies, and the mean is alpha times theta.",
+           "For E of X squared, we add two to the power. Gamma of alpha plus two equals alpha plus one, times alpha, times gamma of alpha. What remains is alpha times alpha plus one, times theta squared.",
+           "By the shortcut formula of video seven, the variance is E of X squared minus the square of the mean. Alpha times alpha plus one times theta squared, minus alpha squared theta squared, leaves alpha times theta squared. It is proven."]
+
+  - type: demonstration
+    titre: {fr: "DÉMONSTRATION", en: "PROOF"}
+    sous_titre: {fr: "une somme d'attentes exponentielles", en: "a sum of exponential waits"}
+    enonce: {fr: "X1, …, Xn indépendantes, de loi exponentielle de moyenne thêta. S = X1 + … + Xn.", en: "X1, …, Xn independent, exponential with mean theta. S = X1 + … + Xn."}
+    lignes:
+      - {tex: 'M_{X_i}(t)=\dfrac{1/\theta}{1/\theta-t}=\dfrac{1}{1-\theta\,t}\qquad(t<1/\theta)'}
+      - {tex: 'M_S(t)=M_{X_1}(t)\times\cdots\times M_{X_n}(t)=(1-\theta\,t)^{-n}'}
+      - {tex: 'M_{\Gamma(\alpha,\theta)}(t)=\dfrac{\int_0^{+\infty}x^{\alpha-1}\,e^{-x\,(1/\theta-t)}\,dx}{\Gamma(\alpha)\times\theta^{\alpha}}=(1-\theta\,t)^{-\alpha}'}
+      - {tex: {fr: 'S\ \text{suit la loi gamma de forme}\ n\ \text{et d’échelle}\ \theta', en: 'S\ \text{follows the gamma distribution, shape}\ n,\ \text{scale}\ \theta'}, encadre: true}
+    voix:
+      fr: ["Démonstration au tableau. Voici pourquoi la loi gamma décrit l'attente du n-ième sinistre. Prenons n attentes exponentielles indépendantes, de moyenne thêta, et leur somme S.",
+           "Dans la vidéo quinze, nous avons calculé la fonction génératrice de la loi exponentielle de paramètre lambda, lambda sur lambda moins t. Avec lambda égale un sur thêta, elle vaut un sur un moins thêta t.",
+           "Toujours dans la vidéo quinze, la fonction génératrice d'une somme de variables indépendantes est le produit des fonctions génératrices. On obtient un moins thêta t, puissance moins n.",
+           "Calculons la fonction génératrice de la loi gamma. On intègre e puissance t x fois la densité. Les exponentielles se regroupent en e puissance moins x fois un sur thêta moins t. C'est l'intégrale de tout à l'heure, avec l'échelle un sur un sur thêta moins t. Elle vaut gamma de alpha fois cette échelle puissance alpha. Après simplification, il reste un moins thêta t, puissance moins alpha.",
+           "Avec alpha égale n, les deux fonctions génératrices sont égales. Par l'unicité de la vidéo quinze, S suit la loi gamma de forme n et d'échelle thêta. Le temps jusqu'au n-ième sinistre suit donc une loi gamma. C'est démontré."]
+      en: ["Proof on the board. Here is why the gamma distribution describes the wait for the n-th claim. Take n independent exponential waits, with mean theta, and their sum S.",
+           "In video fifteen, we computed the moment generating function of the exponential distribution with parameter lambda, lambda over lambda minus t. With lambda equal to one over theta, it is one over one minus theta t.",
+           "Also in video fifteen, the generating function of a sum of independent variables is the product of the generating functions. We get one minus theta t, to the power minus n.",
+           "Let us compute the generating function of the gamma distribution. We integrate e to the power t x times the density. The exponentials combine into e to the power minus x times one over theta minus t. It is the integral from before, with scale one over one over theta minus t. It equals gamma of alpha times this scale to the power alpha. After simplifying, what remains is one minus theta t, to the power minus alpha.",
+           "With alpha equal to n, the two generating functions are equal. By the uniqueness result of video fifteen, S follows the gamma distribution with shape n and scale theta. So the time until the n-th claim follows a gamma distribution. It is proven."]
+
+  - type: vecto
+    titre: {fr: "EXEMPLE 1.2", en: "EXAMPLE 1.2"}
+    sous_titre: {fr: "le troisième sinistre", en: "the third claim"}
+    animation: densite_aire
+    donnees:
+      loi: gamma
+      alpha: 3
+      theta: 2
+      intervalle: [0, 4]
+    etapes: [[0, 0.3], [1, 0.3], [2, 0.3], [3, 0.3]]
+    perso: andrea-presente
+    bulle: {fr: "6 jours en moyenne !", en: "6 days on average!"}
+    a_bulle: [3, 0.9]
+    voix:
+      fr: ["Exemple résolu. Le temps T jusqu'au troisième sinistre est la somme de trois attentes exponentielles de moyenne deux jours. T suit donc la loi gamma de forme trois et d'échelle deux. Voici sa densité, x au carré fois e puissance moins x sur deux, divisé par gamma de trois fois deux au cube, soit seize.",
+           "La courbe part de zéro, car trois sinistres en un instant, c'est impossible. L'aire totale sous la courbe vaut un, comme nous l'avons démontré.",
+           "La probabilité que le troisième sinistre arrive avant quatre jours est l'aire dorée, entre zéro et quatre. Elle vaut environ zéro virgule trois cent vingt-trois. Nous allons la retrouver par le calcul.",
+           "L'espérance vaut alpha fois thêta, trois fois deux, soit six jours. C'est logique, trois attentes de deux jours en moyenne."]
+      en: ["Worked example. The time T until the third claim is the sum of three exponential waits with mean two days. So T follows the gamma distribution with shape three and scale two. Here is its density, x squared times e to the power minus x over two, divided by gamma of three times two cubed, that is sixteen.",
+           "The curve starts at zero, because three claims in an instant is impossible. The total area under the curve is one, as we proved.",
+           "The probability that the third claim comes within four days is the gold area, between zero and four. It is about zero point three two three. We will find it again by calculation.",
+           "The mean is alpha times theta, three times two, that is six days. It makes sense, three waits of two days on average."]
+
+  - type: demonstration
+    titre: {fr: "DÉMONSTRATION", en: "PROOF"}
+    sous_titre: {fr: "la survie quand alpha est entier", en: "the survival when alpha is a whole number"}
+    enonce: {fr: "Forme 3, échelle thêta ; on note u = x/thêta. Proposition : S(x) = P(X > x) ci-dessous.", en: "Shape 3, scale theta; we write u = x/theta. Claim: S(x) = P(X > x) below."}
+    lignes:
+      - {tex: 'S(x)=e^{-u}\times\left(1+u+\dfrac{u^2}{2}\right)\qquad u=\dfrac{x}{\theta}'}
+      - {tex: 'S^{\prime}(x)=\dfrac{1}{\theta}\times\left[-e^{-u}\left(1+u+\dfrac{u^2}{2}\right)+e^{-u}\,(1+u)\right]=-\dfrac{1}{\theta}\times e^{-u}\times\dfrac{u^2}{2}'}
+      - {tex: '-\dfrac{1}{\theta}\times e^{-x/\theta}\times\dfrac{x^2}{2\,\theta^2}=-\dfrac{x^2\,e^{-x/\theta}}{\Gamma(3)\times\theta^3}=-f(x)'}
+      - {tex: 'S(0)=1\qquad S(x)\to 0\ \ (x\to+\infty)\qquad\Rightarrow\qquad S(x)=P(X>x)', encadre: true}
+    voix:
+      fr: ["Démonstration au tableau. Quand alpha est un entier, la survie de la loi gamma s'écrit sans intégrale.",
+           "Pour alpha égale trois, on note u égale x sur thêta, et l'on propose S de x égale e puissance moins u, fois un plus u plus u carré sur deux.",
+           "Vérifions-le en dérivant. La dérivée de u par rapport à x vaut un sur thêta. Par la règle du produit, on dérive e puissance moins u, ce qui donne moins e puissance moins u, puis la parenthèse, dont la dérivée est un plus u. Les termes un et u s'annulent, il reste moins un sur thêta, fois e puissance moins u, fois u carré sur deux.",
+           "On remplace u par x sur thêta. On obtient exactement moins la densité de la loi gamma de forme trois, car gamma de trois vaut deux.",
+           "Or, d'après la vidéo quatorze, la fonction de répartition F a pour dérivée la densité, donc la survie un moins F a pour dérivée moins la densité. Notre S a la même dérivée, vaut un en zéro comme la survie, et tend vers zéro à l'infini. Les deux fonctions sont donc égales. C'est démontré, et le même calcul marche pour tout alpha entier, avec les termes u puissance k sur k factorielle, pour k de zéro à alpha moins un."]
+      en: ["Proof on the board. When alpha is a whole number, the survival of the gamma distribution can be written without an integral.",
+           "For alpha equal to three, we write u equal to x over theta, and we propose S of x equals e to the power minus u, times one plus u plus u squared over two.",
+           "Let us check it by differentiating. The derivative of u with respect to x is one over theta. By the product rule, we differentiate e to the power minus u, which gives minus e to the power minus u, then the bracket, whose derivative is one plus u. The terms one and u cancel, leaving minus one over theta, times e to the power minus u, times u squared over two.",
+           "We replace u by x over theta. We get exactly minus the density of the gamma distribution with shape three, because gamma of three is two.",
+           "Now, from video fourteen, the distribution function F has the density as its derivative, so the survival one minus F has minus the density as its derivative. Our S has the same derivative, equals one at zero like the survival, and tends to zero at infinity. So the two functions are equal. It is proven, and the same calculation works for every whole number alpha, with the terms u to the power k over k factorial, for k from zero to alpha minus one."]
+
+  - type: calcul
+    titre: {fr: "EXEMPLE 1.3", en: "EXAMPLE 1.3"}
+    sous_titre: {fr: "le calcul exact", en: "the exact calculation"}
+    taille: 52
+    lignes:
+      - {tex: {fr: 'u=\dfrac{4}{2}=2\qquad P(T>4)=e^{-2}\times\left(1+2+\dfrac{2^2}{2}\right)=5\times e^{-2}\approx 0{,}6767', en: 'u=\dfrac{4}{2}=2\qquad P(T>4)=e^{-2}\times\left(1+2+\dfrac{2^2}{2}\right)=5\times e^{-2}\approx 0.6767'}, a: [0, 0.4]}
+      - {tex: {fr: 'P(T\leq 4)=1-5\times e^{-2}\approx 0{,}3233', en: 'P(T\leq 4)=1-5\times e^{-2}\approx 0.3233'}, a: [1, 0.3]}
+    resultat: {tex: {fr: 'E(T)=3\times 2=6\qquad V(T)=3\times 2^2=12\qquad\sigma(T)=\sqrt{12}\approx 3{,}46', en: 'E(T)=3\times 2=6\qquad V(T)=3\times 2^2=12\qquad\sigma(T)=\sqrt{12}\approx 3.46'}, a: [2, 0.3]}
+    verification:
+      a: [2, 0.9]
+      bulle: {fr: "C'est l'aire dorée !", en: "It is the gold area!"}
+    voix:
+      fr: ["Exemple résolu. Pour quatre jours, u vaut quatre sur deux, soit deux. La survie vaut e puissance moins deux, fois un plus deux plus deux au carré sur deux, soit un plus deux plus deux, cinq. Cinq fois e puissance moins deux, environ zéro virgule six cent soixante-sept.",
+           "La probabilité que le troisième sinistre arrive avant quatre jours est le complément, un moins cinq e puissance moins deux, environ zéro virgule trois cent vingt-trois. C'est bien l'aire dorée de la courbe.",
+           "L'espérance vaut trois fois deux, six jours. La variance vaut trois fois deux au carré, douze, et l'écart-type racine de douze, environ trois virgule quarante-six jours."]
+      en: ["Worked example. For four days, u is four over two, that is two. The survival is e to the power minus two, times one plus two plus two squared over two, that is one plus two plus two, five. Five times e to the power minus two, about zero point six seven seven.",
+           "The probability that the third claim comes within four days is the complement, one minus five e to the power minus two, about zero point three two three. It is indeed the gold area of the curve.",
+           "The mean is three times two, six days. The variance is three times two squared, twelve, and the standard deviation is the square root of twelve, about three point four six days."]
+
+  - type: erreur
+    titre: {fr: "ERREUR FRÉQUENTE", en: "COMMON MISTAKE"}
+    bulle: {fr: "Thêta, c'est un taux ?", en: "Theta is a rate?"}
+    faux: 'E(X)=\dfrac{\alpha}{\theta}'
+    explication: {fr: '\text{Ici}\ \theta\ \text{est une échelle (une durée, un montant), pas un taux}', en: '\text{Here}\ \theta\ \text{is a scale (a duration, an amount), not a rate}'}
+    cartouche: {fr: "Certains livres utilisent le taux lambda = 1/thêta : alors E = alpha/lambda. Regarde toujours la densité.", en: "Some books use the rate lambda = 1/theta: then E = alpha/lambda. Always look at the density."}
+    correction: 'E(X)=\alpha\times\theta=\dfrac{\alpha}{\lambda}\qquad V(X)=\alpha\times\theta^2=\dfrac{\alpha}{\lambda^2}'
+    voix:
+      fr: ["Erreur fréquente, confondre l'échelle et le taux. Beaucoup écrivent que l'espérance de la loi gamma vaut alpha sur thêta.",
+           "C'est faux avec la densité de cette vidéo, celle des tables de l'examen P. Thêta est une échelle, une durée ou un montant, et l'espérance vaut alpha fois thêta. Certains livres écrivent plutôt la densité avec le taux lambda égale un sur thêta, comme pour la loi exponentielle. L'espérance s'écrit alors alpha sur lambda. Regarde toujours comment la densité est écrite avant de calculer."]
+      en: ["A common mistake is mixing up the scale and the rate. Many write that the mean of the gamma distribution is alpha over theta.",
+           "It is wrong with the density of this video, the one in the Exam P tables. Theta is a scale, a duration or an amount, and the mean is alpha times theta. Some books instead write the density with the rate lambda equal to one over theta, as for the exponential distribution. The mean is then written alpha over lambda. Always check how the density is written before calculating."]
+
+  - type: exercice
+    sous_titre: {fr: "exercice 1.1 · application", en: "exercise 1.1 · direct application"}
+    pause: 8
+    enonce:
+      fr: "Calcule (a) gamma(5), (b) gamma(7/2), sachant que gamma(1/2) = racine de pi."
+      en: "Compute (a) gamma(5), (b) gamma(7/2), given that gamma(1/2) = square root of pi."
+    taille: 52
+    lignes:
+      - {tex: '(a)\ \Gamma(5)=4!=24', a: [1, 0.5]}
+    resultat: {tex: {fr: '(b)\ \Gamma\left(\frac{7}{2}\right)=\frac{5}{2}\times\frac{3}{2}\times\frac{1}{2}\times\sqrt{\pi}=\frac{15}{8}\times\sqrt{\pi}\approx 3{,}323', en: '(b)\ \Gamma\left(\frac{7}{2}\right)=\frac{5}{2}\times\frac{3}{2}\times\frac{1}{2}\times\sqrt{\pi}=\frac{15}{8}\times\sqrt{\pi}\approx 3.323'}}
+    voix:
+      fr: ["À toi ! Calcule gamma de cinq, puis gamma de sept demis, sachant que gamma de un demi vaut racine de pi. Mets la vidéo sur pause.",
+           "Pour la question a, gamma de cinq vaut quatre factorielle, quatre fois trois fois deux fois un, soit vingt-quatre.",
+           "Pour la question b, on descend d'un cran à chaque fois. Gamma de sept demis égale cinq demis fois gamma de cinq demis, puis cinq demis fois trois demis fois un demi fois gamma de un demi. Le produit vaut quinze huitièmes de racine de pi, environ trois virgule trois cent vingt-trois."]
+      en: ["Your turn! Compute gamma of five, then gamma of seven halves, given that gamma of one half equals the square root of pi. Pause the video.",
+           "For question a, gamma of five is four factorial, four times three times two times one, that is twenty-four.",
+           "For question b, we go down one step each time. Gamma of seven halves equals five halves times gamma of five halves, then five halves times three halves times one half times gamma of one half. The product is fifteen eighths of the square root of pi, about three point three two three."]
+
+  - type: exercice
+    sous_titre: {fr: "exercice 1.2 · type examen", en: "exercise 1.2 · exam style"}
+    pause: 8
+    enonce:
+      fr: "Le montant X d'un sinistre suit la loi gamma de forme 2 et d'échelle 500 euros.\n(a) E(X) et l'écart-type de X ? (b) P(X > 1 000) ?"
+      en: "The amount X of a claim follows the gamma distribution with shape 2 and scale 500 dollars.\n(a) E(X) and the standard deviation of X? (b) P(X > 1,000)?"
+    taille: 52
+    lignes:
+      - {tex: {fr: '(a)\ E(X)=2\times 500=1\,000\qquad V(X)=2\times 500^2=500\,000\qquad\sigma\approx 707{,}1', en: '(a)\ E(X)=2\times 500=1{,}000\qquad V(X)=2\times 500^2=500{,}000\qquad\sigma\approx 707.1'}, a: [1, 0.5]}
+    resultat: {tex: {fr: '(b)\ u=\dfrac{1\,000}{500}=2\qquad P(X>1\,000)=e^{-2}\times(1+2)=3\times e^{-2}\approx 0{,}4060', en: '(b)\ u=\dfrac{1{,}000}{500}=2\qquad P(X>1{,}000)=e^{-2}\times(1+2)=3\times e^{-2}\approx 0.4060'}}
+    voix:
+      fr: ["Exercice de type examen. Le montant d'un sinistre suit la loi gamma de forme deux et d'échelle cinq cents euros. Calcule son espérance et son écart-type, puis la probabilité qu'il dépasse mille euros. Mets la vidéo sur pause.",
+           "Pour la question a, l'espérance vaut deux fois cinq cents, mille euros. La variance vaut deux fois cinq cents au carré, cinq cent mille. L'écart-type est la racine de cinq cent mille, environ sept cent sept euros.",
+           "Pour la question b, la forme vaut deux, donc la survie garde deux termes, un plus u. Ici u vaut mille sur cinq cents, soit deux. La probabilité vaut e puissance moins deux fois trois, environ zéro virgule quatre cent six."]
+      en: ["Exam-style exercise. The amount of a claim follows the gamma distribution with shape two and scale five hundred dollars. Compute its mean and standard deviation, then the probability that it exceeds one thousand dollars. Pause the video.",
+           "For question a, the mean is two times five hundred, one thousand dollars. The variance is two times five hundred squared, five hundred thousand. The standard deviation is the square root of five hundred thousand, about seven hundred and seven dollars.",
+           "For question b, the shape is two, so the survival keeps two terms, one plus u. Here u is one thousand over five hundred, that is two. The probability is e to the power minus two times three, about zero point four zero six."]
+
+  # ------------------------------------------------------------------ chapitre 2 · bêta
+  - type: scene
+    titre: {fr: "CHAPITRE 2", en: "CHAPTER 2"}
+    sous_titre: {fr: "la loi bêta", en: "the beta distribution"}
+    decor: bureau-assurance
+    decor_trace: true
+    ambiance: bureau
+    profondeur: 24
+    objets: [{nom: dossiers-sinistres, x: 1000, y: 650, hauteur: 200, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: marvette-presente, x: 330, hauteur: 560}, {nom: john-reflechi, x: 1600, hauteur: 560, a: [1, 0.0]}]
+    bulles: [{texte: {fr: "Une part, toujours entre 0 et 1 !", en: "A share, always between 0 and 1!"}, x: 1280, y: 240, largeur: 460, a: [1, 0.2]}]
+    voix:
+      fr: ["Chapitre deux. À la fin de ce chapitre, tu sauras utiliser la loi bêta. Chaque semaine, Marvette mesure la part des dossiers clos. Cette part change d'une semaine à l'autre, mais elle reste toujours entre zéro et un.",
+           "John remarque qu'aucune loi vue jusqu'ici ne convient vraiment. La loi uniforme de la vidéo dix est trop plate, et les lois gamma ou normale débordent de l'intervalle. Il faut une loi faite pour les proportions, la loi bêta."]
+      en: ["Chapter two. By the end of this chapter, you will be able to use the beta distribution. Every week, Marvette measures the share of closed files. This share changes from week to week, but it always stays between zero and one.",
+           "John points out that no distribution seen so far really fits. The uniform distribution of video ten is too flat, and the gamma or normal distributions spill outside the interval. We need a distribution made for proportions, the beta distribution."]
+
+  - type: definition
+    style: tableau
+    perso_parle: false
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "la loi bêta", en: "the beta distribution"}
+    hypotheses:
+      fr: "Soient a et b deux réels strictement positifs. X suit la loi bêta de paramètres a et b si X a pour densité,\npour tout x entre 0 et 1 (et 0 ailleurs) :"
+      en: "Let a and b be two real numbers greater than zero. X follows the beta distribution with parameters a and b\nif X has density, for every x between 0 and 1 (and 0 elsewhere):"
+    formule: 'f(x)=\dfrac{\Gamma(a+b)}{\Gamma(a)\times\Gamma(b)}\times x^{a-1}\times(1-x)^{b-1}'
+    lecture: {fr: "a = b = 1 : loi uniforme sur [0, 1]", en: "a = b = 1: uniform distribution on [0, 1]"}
+    voix:
+      fr: ["Définition. Soient a et b deux réels strictement positifs. X suit la loi bêta de paramètres a et b si sa densité vaut gamma de a plus b, sur gamma de a fois gamma de b, fois x puissance a moins un, fois un moins x puissance b moins un, pour x entre zéro et un, et zéro ailleurs.",
+           "En clair, a tire la courbe vers un, et b la tire vers zéro. Avec a et b égaux à un, les puissances valent un, la constante vaut gamma de deux sur gamma de un au carré, soit un, et l'on retrouve la loi uniforme sur zéro un de la vidéo dix."]
+      en: ["Definition. Let a and b be two real numbers greater than zero. X follows the beta distribution with parameters a and b if its density is gamma of a plus b, over gamma of a times gamma of b, times x to the power a minus one, times one minus x to the power b minus one, for x between zero and one, and zero elsewhere.",
+           "Put simply, a pulls the curve towards one, and b pulls it towards zero. With a and b both equal to one, the powers equal one, the constant is gamma of two over gamma of one squared, that is one, and we get back the uniform distribution on zero one of video ten."]
+
+  - type: demonstration
+    titre: {fr: "DÉMONSTRATION", en: "PROOF"}
+    sous_titre: {fr: "l'intégrale bêta", en: "the beta integral"}
+    enonce: {fr: "Admis : l'intégrale bêta ci-dessous (c'est elle qui rend l'aire totale égale à 1).", en: "Admitted: the beta integral below (it is what makes the total area equal to 1)."}
+    lignes:
+      - {tex: '\int_0^1 x^{a-1}\,(1-x)^{b-1}\,dx=\dfrac{\Gamma(a)\times\Gamma(b)}{\Gamma(a+b)}'}
+      - {tex: {fr: '\text{Vérification}\ a=2,\ b=3:\ \int_0^1(x-2x^2+x^3)\,dx=\dfrac{1}{2}-\dfrac{2}{3}+\dfrac{1}{4}=\dfrac{1}{12}=\dfrac{1\times 2}{24}', en: '\text{Check}\ a=2,\ b=3:\ \int_0^1(x-2x^2+x^3)\,dx=\dfrac{1}{2}-\dfrac{2}{3}+\dfrac{1}{4}=\dfrac{1}{12}=\dfrac{1\times 2}{24}'}}
+    voix:
+      fr: ["Démonstration au tableau. Nous admettons une formule, l'intégrale bêta, et nous allons la vérifier sur un exemple.",
+           "L'intégrale de zéro à un de x puissance a moins un, fois un moins x puissance b moins un, vaut gamma de a fois gamma de b, sur gamma de a plus b. C'est exactement ce qui rend l'aire totale de la densité égale à un.",
+           "Vérifions-la sur un cas simple, a égale deux et b égale trois. On développe x fois un moins x au carré, en x moins deux x carré plus x cube. Une primitive est x carré sur deux, moins deux x cube sur trois, plus x puissance quatre sur quatre. Entre zéro et un, un demi moins deux tiers plus un quart, soit un douzième. Et gamma de deux fois gamma de trois sur gamma de cinq, un fois deux sur vingt-quatre, vaut aussi un douzième."]
+      en: ["Proof on the board. We admit one formula, the beta integral, and we will check it on an example.",
+           "The integral from zero to one of x to the power a minus one, times one minus x to the power b minus one, equals gamma of a times gamma of b, over gamma of a plus b. This is exactly what makes the total area of the density equal to one.",
+           "Let us check it on a simple case, a equal to two and b equal to three. We expand x times one minus x squared, into x minus two x squared plus x cubed. An antiderivative is x squared over two, minus two x cubed over three, plus x to the power four over four. From zero to one, one half minus two thirds plus one quarter, that is one twelfth. And gamma of two times gamma of three over gamma of five, one times two over twenty-four, is also one twelfth."]
+
+  - type: demonstration
+    titre: {fr: "DÉMONSTRATION", en: "PROOF"}
+    sous_titre: {fr: "l'espérance et la variance", en: "the mean and the variance"}
+    enonce: {fr: "On applique l'intégrale bêta avec a + 1 à la place de a, puis avec a + 2.", en: "We apply the beta integral with a + 1 instead of a, then with a + 2."}
+    lignes:
+      - {tex: 'E(X)=\dfrac{\Gamma(a+b)}{\Gamma(a)\times\Gamma(b)}\times\dfrac{\Gamma(a+1)\times\Gamma(b)}{\Gamma(a+b+1)}=\dfrac{a}{a+b}', encadre: true}
+      - {tex: 'E(X^2)=\dfrac{a\times(a+1)}{(a+b)\times(a+b+1)}'}
+      - {tex: 'V(X)=E(X^2)-E(X)^2=\dfrac{a\times b}{(a+b)^2\times(a+b+1)}', encadre: true}
+    voix:
+      fr: ["Démonstration au tableau. Calculons maintenant l'espérance et la variance de la loi bêta.",
+           "Pour l'espérance, on intègre x fois la densité, ce qui ajoute un à la puissance de x. L'intégrale bêta, avec a plus un à la place de a, donne gamma de a plus un fois gamma de b, sur gamma de a plus b plus un. On utilise deux fois la formule du chapitre un. Gamma de a plus un égale a fois gamma de a, et gamma de a plus b plus un égale a plus b, fois gamma de a plus b. Tout se simplifie, l'espérance vaut a sur a plus b.",
+           "Pour E de X au carré, on ajoute deux à la puissance, et le même calcul donne a fois a plus un, sur a plus b fois a plus b plus un.",
+           "Par Kœnig-Huygens, vidéo sept, on retranche le carré de l'espérance, et l'on réduit au même dénominateur. Il reste a fois b, sur a plus b au carré, fois a plus b plus un. C'est démontré."]
+      en: ["Proof on the board. Let us now compute the mean and the variance of the beta distribution.",
+           "For the mean, we integrate x times the density, which adds one to the power of x. The beta integral, with a plus one instead of a, gives gamma of a plus one times gamma of b, over gamma of a plus b plus one. We use the formula of chapter one twice. Gamma of a plus one equals a times gamma of a, and gamma of a plus b plus one equals a plus b, times gamma of a plus b. Everything simplifies, the mean is a over a plus b.",
+           "For E of X squared, we add two to the power, and the same calculation gives a times a plus one, over a plus b times a plus b plus one.",
+           "By the shortcut formula of video seven, we subtract the square of the mean, and put everything over a common denominator. What remains is a times b, over a plus b squared, times a plus b plus one. It is proven."]
+
+  - type: vecto
+    titre: {fr: "EXEMPLE 2.1", en: "EXAMPLE 2.1"}
+    sous_titre: {fr: "la part des dossiers clos", en: "the share of closed files"}
+    animation: densite_aire
+    donnees:
+      loi: beta
+      a: 2
+      b: 3
+      intervalle: [0.5, 1]
+    etapes: [[0, 0.3], [1, 0.3], [2, 0.3], [3, 0.3]]
+    perso: marvette-montre
+    bulle: {fr: "40 % en moyenne !", en: "40% on average!"}
+    a_bulle: [3, 0.9]
+    voix:
+      fr: ["Exemple résolu. La part X des dossiers clos a pour densité douze x fois un moins x au carré. On reconnaît x puissance un, donc a moins un égale un et a vaut deux, et un moins x puissance deux, donc b vaut trois. La constante gamma de cinq sur gamma de deux fois gamma de trois vaut vingt-quatre sur deux, soit douze. Tout concorde.",
+           "La courbe est nulle en zéro et en un, et l'aire totale vaut un.",
+           "La probabilité que plus de la moitié des dossiers soient clos est l'aire dorée, entre zéro virgule cinq et un. Elle vaut zéro virgule trois mille cent vingt-cinq. Nous allons la calculer à la main.",
+           "L'espérance vaut a sur a plus b, deux cinquièmes, soit quarante pour cent des dossiers en moyenne."]
+      en: ["Worked example. The share X of closed files has density twelve x times one minus x squared. We recognise x to the power one, so a minus one equals one and a is two, and one minus x to the power two, so b is three. The constant gamma of five over gamma of two times gamma of three is twenty-four over two, that is twelve. Everything matches.",
+           "The curve is zero at zero and at one, and the total area is one.",
+           "The probability that more than half of the files are closed is the gold area, between zero point five and one. It is zero point three one two five. We will compute it by hand.",
+           "The mean is a over a plus b, two fifths, that is forty percent of the files on average."]
+
+  - type: calcul
+    titre: {fr: "EXEMPLE 2.2", en: "EXAMPLE 2.2"}
+    sous_titre: {fr: "le calcul à la main", en: "the calculation by hand"}
+    taille: 48
+    ecriture: main
+    lignes:
+      - {tex: 'P(X>0{,}5)=\int_{0{,}5}^{1}12\times(x-2x^2+x^3)\,dx=12\times\left[\dfrac{x^2}{2}-\dfrac{2x^3}{3}+\dfrac{x^4}{4}\right]_{0{,}5}^{1}', a: [0, 0.4]}
+      - {tex: {fr: '=12\times\left(\dfrac{1}{12}-\dfrac{11}{192}\right)=12\times\dfrac{5}{192}=\dfrac{5}{16}=0{,}3125', en: '=12\times\left(\dfrac{1}{12}-\dfrac{11}{192}\right)=12\times\dfrac{5}{192}=\dfrac{5}{16}=0.3125'}, a: [1, 0.4]}
+    resultat: {tex: {fr: 'E(X)=\dfrac{2}{5}=0{,}4\qquad V(X)=\dfrac{2\times 3}{5^2\times 6}=0{,}04\qquad\sigma(X)=0{,}2', en: 'E(X)=\dfrac{2}{5}=0.4\qquad V(X)=\dfrac{2\times 3}{5^2\times 6}=0.04\qquad\sigma(X)=0.2'}, a: [2, 0.3]}
+    voix:
+      fr: ["Exemple résolu, à la main. On développe la densité, douze fois x moins deux x carré plus x cube, et l'on prend la primitive vue plus haut, x carré sur deux, moins deux x cube sur trois, plus x puissance quatre sur quatre.",
+           "En un, elle vaut un douzième. En zéro virgule cinq, un huitième moins un douzième plus un soixante-quatrième, soit onze sur cent quatre-vingt-douze. La différence vaut cinq sur cent quatre-vingt-douze. Fois douze, on obtient cinq seizièmes, soit zéro virgule trois mille cent vingt-cinq.",
+           "L'espérance vaut deux cinquièmes, zéro virgule quatre. La variance vaut deux fois trois, sur cinq au carré fois six, soit six sur cent cinquante, zéro virgule zéro quatre. L'écart-type vaut zéro virgule deux."]
+      en: ["Worked example, by hand. We expand the density, twelve times x minus two x squared plus x cubed, and take the antiderivative seen above, x squared over two, minus two x cubed over three, plus x to the power four over four.",
+           "At one, it equals one twelfth. At zero point five, one eighth minus one twelfth plus one sixty-fourth, that is eleven over one hundred and ninety-two. The difference is five over one hundred and ninety-two. Times twelve, we get five sixteenths, that is zero point three one two five.",
+           "The mean is two fifths, zero point four. The variance is two times three, over five squared times six, that is six over one hundred and fifty, zero point zero four. The standard deviation is zero point two."]
+
+  - type: erreur
+    titre: {fr: "ERREUR FRÉQUENTE", en: "COMMON MISTAKE"}
+    bulle: {fr: "a sur b, non ?", en: "a over b, right?"}
+    faux: 'E(X)=\dfrac{a}{b}=\dfrac{2}{3}'
+    explication: {fr: '\text{Une espérance entre 0 et 1 : on divise par}\ a+b', en: '\text{A mean between 0 and 1: divide by}\ a+b'}
+    cartouche: {fr: "Lis les paramètres sur les puissances : a - 1 sur x, b - 1 sur (1 - x). Pas sur les puissances elles-mêmes.", en: "Read the parameters from the powers: a - 1 on x, b - 1 on (1 - x). Not from the powers themselves."}
+    correction: 'E(X)=\dfrac{a}{a+b}=\dfrac{2}{5}=0{,}4'
+    voix:
+      fr: ["Erreur fréquente, écrire que l'espérance de la loi bêta vaut a sur b. Pour nos dossiers, cela donnerait deux tiers.",
+           "C'est faux. L'espérance vaut a sur a plus b, ce qui garantit une valeur entre zéro et un, ici deux cinquièmes. Autre piège, lire les paramètres directement sur les puissances. La densité douze x fois un moins x au carré n'est pas la loi bêta un, deux. Les puissances valent a moins un et b moins un, donc a vaut deux et b vaut trois."]
+      en: ["A common mistake is writing that the mean of the beta distribution is a over b. For our files, that would give two thirds.",
+           "It is wrong. The mean is a over a plus b, which guarantees a value between zero and one, here two fifths. Another trap is reading the parameters straight from the powers. The density twelve x times one minus x squared is not the beta distribution one, two. The powers are a minus one and b minus one, so a is two and b is three."]
+
+  - type: qcm
+    sous_titre: {fr: "exercice 2.1 · reconnaître", en: "exercise 2.1 · recognise"}
+    pause: 8
+    enonce:
+      fr: "La densité f(x) = 30x(1 - x)⁴ sur [0, 1] est celle de quelle loi ?"
+      en: "The density f(x) = 30x(1 - x)⁴ on [0, 1] belongs to which distribution?"
+    choix:
+      - {fr: "Bêta de paramètres 1 et 4", en: "Beta with parameters 1 and 4"}
+      - {fr: "Bêta de paramètres 2 et 5", en: "Beta with parameters 2 and 5"}
+      - {fr: "Gamma de forme 2 et d'échelle 5", en: "Gamma with shape 2 and scale 5"}
+      - {fr: "Bêta de paramètres 2 et 4", en: "Beta with parameters 2 and 4"}
+    bonne: 1
+    barrer: [{choix: 0, a: [1, 0.25]}, {choix: 2, a: [1, 0.55]}, {choix: 3, a: [1, 0.85]}]
+    a_bonne: [2, 0.3]
+    voix:
+      fr: ["À toi ! La densité trente x fois un moins x puissance quatre, sur l'intervalle de zéro à un, est celle de quelle loi ? Mets la vidéo sur pause.",
+           "La loi gamma vit sur tous les nombres positifs, pas seulement entre zéro et un, on l'écarte. Pour la loi bêta, la puissance de x vaut a moins un, soit un, donc a vaut deux. La puissance de un moins x vaut b moins un, soit quatre, donc b vaut cinq. Les réponses a et d lisent les puissances telles quelles.",
+           "La bonne réponse est la b, la loi bêta de paramètres deux et cinq. Vérifions la constante, gamma de sept sur gamma de deux fois gamma de cinq, sept cent vingt sur vingt-quatre, soit trente. Tout concorde."]
+      en: ["Your turn! The density thirty x times one minus x to the power four, on the interval from zero to one, belongs to which distribution? Pause the video.",
+           "The gamma distribution lives on all positive numbers, not only between zero and one, so we rule it out. For the beta distribution, the power of x is a minus one, that is one, so a is two. The power of one minus x is b minus one, that is four, so b is five. Answers a and d read the powers as they are.",
+           "The correct answer is b, the beta distribution with parameters two and five. Let us check the constant, gamma of seven over gamma of two times gamma of five, seven hundred and twenty over twenty-four, that is thirty. Everything matches."]
+
+  - type: exercice
+    sous_titre: {fr: "exercice 2.2 · type examen", en: "exercise 2.2 · exam style"}
+    pause: 8
+    enonce:
+      fr: "La part X des clients qui renouvellent leur contrat a pour densité f(x) = 6x(1 - x) sur [0, 1].\n(a) Paramètres a et b ? (b) P(X < 0,25) ? (c) E(X) et V(X) ?"
+      en: "The share X of clients who renew their policy has density f(x) = 6x(1 - x) on [0, 1].\n(a) Parameters a and b? (b) P(X < 0.25)? (c) E(X) and V(X)?"
+    taille: 50
+    lignes:
+      - {tex: '(a)\ a=2,\ b=2\qquad\dfrac{\Gamma(4)}{\Gamma(2)\times\Gamma(2)}=6', a: [1, 0.2]}
+      - {tex: {fr: '(b)\ \int_0^{0{,}25}(6x-6x^2)\,dx=\left[3x^2-2x^3\right]_0^{0{,}25}=0{,}1875-0{,}03125=0{,}15625', en: '(b)\ \int_0^{0.25}(6x-6x^2)\,dx=\left[3x^2-2x^3\right]_0^{0.25}=0.1875-0.03125=0.15625'}, a: [1, 0.7]}
+    resultat: {tex: {fr: '(c)\ E(X)=\dfrac{2}{4}=0{,}5\qquad V(X)=\dfrac{2\times 2}{4^2\times 5}=0{,}05', en: '(c)\ E(X)=\dfrac{2}{4}=0.5\qquad V(X)=\dfrac{2\times 2}{4^2\times 5}=0.05'}}
+    voix:
+      fr: ["Exercice de type examen. La part des clients qui renouvellent leur contrat a pour densité six x fois un moins x, entre zéro et un. Trouve les paramètres, la probabilité que la part soit inférieure à un quart, puis l'espérance et la variance. Mets la vidéo sur pause.",
+           "Pour la question a, les deux puissances valent un, donc a égale deux et b égale deux. La constante gamma de quatre sur gamma de deux au carré vaut six, c'est bien la loi bêta de paramètres deux et deux. Pour la question b, une primitive de six x moins six x carré est trois x carré moins deux x cube. En zéro virgule vingt-cinq, zéro virgule mille huit cent soixante-quinze moins zéro virgule zéro trois mille cent vingt-cinq, soit zéro virgule quinze mille six cent vingt-cinq.",
+           "Pour la question c, l'espérance vaut deux sur quatre, un demi, ce qui est logique car la courbe est symétrique. La variance vaut deux fois deux, sur quatre au carré fois cinq, soit quatre sur quatre-vingts, zéro virgule zéro cinq."]
+      en: ["Exam-style exercise. The share of clients who renew their policy has density six x times one minus x, between zero and one. Find the parameters, the probability that the share is below one quarter, then the mean and the variance. Pause the video.",
+           "For question a, both powers are one, so a equals two and b equals two. The constant gamma of four over gamma of two squared is six, so it is indeed the beta distribution with parameters two and two. For question b, an antiderivative of six x minus six x squared is three x squared minus two x cubed. At zero point two five, zero point one eight seven five minus zero point zero three one two five, that is zero point one five six two five.",
+           "For question c, the mean is two over four, one half, which makes sense because the curve is symmetric. The variance is two times two, over four squared times five, that is four over eighty, zero point zero five."]
+
+  # ------------------------------------------------------------------ synthèse (question d'ouverture)
+  - type: exercice
+    sous_titre: {fr: "synthèse · type examen", en: "review · exam style"}
+    pause: 8
+    enonce:
+      fr: "(a) Sinistres espacés d'attentes exponentielles indépendantes de moyenne 2 jours : P(3e sinistre avant 4 jours) ?\n(b) Part X des dossiers clos, densité 12x(1 - x)² : P(X > 0,5) ? (c) E(X) ?"
+      en: "(a) Claims separated by independent exponential waits with mean 2 days: P(3rd claim within 4 days)?\n(b) Share X of closed files, density 12x(1 - x)²: P(X > 0.5)? (c) E(X)?"
+    taille: 50
+    lignes:
+      - {tex: {fr: '(a)\ T\ \text{gamma}\ (3\,;\,2):\ P(T\leq 4)=1-5\times e^{-2}\approx 0{,}3233', en: '(a)\ T\ \text{gamma}\ (3,\,2):\ P(T\leq 4)=1-5\times e^{-2}\approx 0.3233'}, a: [1, 0.5]}
+    resultat: {tex: {fr: '(b)\ X\ \text{bêta}\ (2\,;\,3):\ P(X>0{,}5)=\dfrac{5}{16}=0{,}3125\qquad (c)\ E(X)=\dfrac{2}{5}=0{,}4', en: '(b)\ X\ \text{beta}\ (2,\,3):\ P(X>0.5)=\dfrac{5}{16}=0.3125\qquad (c)\ E(X)=\dfrac{2}{5}=0.4'}}
+    voix:
+      fr: ["Exercice de synthèse, c'est la question du début. Les sinistres sont séparés par des attentes exponentielles indépendantes de moyenne deux jours. Quelle est la probabilité que le troisième arrive avant quatre jours ? Ensuite, la part des dossiers clos a pour densité douze x fois un moins x au carré. Quelle est la probabilité qu'elle dépasse la moitié, et quelle est sa moyenne ? Mets la vidéo sur pause.",
+           "Pour la question a, le temps jusqu'au troisième sinistre suit la loi gamma de forme trois et d'échelle deux. Par la survie démontrée au chapitre un, la probabilité vaut un moins cinq e puissance moins deux, environ zéro virgule trois cent vingt-trois.",
+           "Pour la question b, c'est la loi bêta de paramètres deux et trois, et nous avons trouvé cinq seizièmes, zéro virgule trois mille cent vingt-cinq. Pour la question c, l'espérance vaut deux cinquièmes, zéro virgule quatre."]
+      en: ["Review exercise, this is the question from the start. Claims are separated by independent exponential waits with mean two days. What is the probability that the third one comes within four days? Then, the share of closed files has density twelve x times one minus x squared. What is the probability that it exceeds one half, and what is its mean? Pause the video.",
+           "For question a, the time until the third claim follows the gamma distribution with shape three and scale two. By the survival proven in chapter one, the probability is one minus five e to the power minus two, about zero point three two three.",
+           "For question b, it is the beta distribution with parameters two and three, and we found five sixteenths, zero point three one two five. For question c, the mean is two fifths, zero point four."]
+
+  # ------------------------------------------------------------------ clôture
+  - type: scene
+    titre: {fr: "RÉSUMÉ", en: "SUMMARY"}
+    x_liste: 640
+    liste:
+      - {texte: {fr: "gamma(alpha + 1) = alpha × gamma(alpha) ; gamma(n) = (n - 1)!", en: "gamma(alpha + 1) = alpha × gamma(alpha); gamma(n) = (n - 1)!"}, a: [0, 0.3]}
+      - {texte: {fr: "Loi gamma : E = alpha × thêta ; V = alpha × thêta²", en: "Gamma distribution: E = alpha × theta; V = alpha × theta²"}, a: [0, 0.9]}
+      - {texte: {fr: "Somme de n exponentielles de moyenne thêta : gamma (n ; thêta)", en: "Sum of n exponentials with mean theta: gamma (n, theta)"}, a: [1, 0.2]}
+      - {texte: {fr: "Loi bêta : E = a/(a + b) ; V = ab/((a + b)²(a + b + 1))", en: "Beta distribution: E = a/(a + b); V = ab/((a + b)²(a + b + 1))"}, a: [2, 0.2]}
+    persos: [{nom: marvette-joie, x: 330, hauteur: 540}]
+    voix:
+      fr: ["Résumons. La fonction gamma prolonge la factorielle. Gamma de alpha plus un égale alpha fois gamma de alpha, démontré par intégration par parties, et gamma de n égale n moins un factorielle. La loi gamma de forme alpha et d'échelle thêta a pour espérance alpha fois thêta et pour variance alpha fois thêta au carré.",
+           "Une somme de n attentes exponentielles indépendantes de moyenne thêta suit la loi gamma de forme n et d'échelle thêta, c'est l'attente du n-ième événement. Quand la forme est entière, la survie s'écrit avec e puissance moins u et les premiers termes u puissance k sur k factorielle.",
+           "La loi bêta décrit une proportion entre zéro et un. Son espérance vaut a sur a plus b, et sa variance a fois b, sur a plus b au carré fois a plus b plus un. On lit a et b sur les puissances, en ajoutant un."]
+      en: ["Let us sum up. The gamma function extends the factorial. Gamma of alpha plus one equals alpha times gamma of alpha, proven by integration by parts, and gamma of n equals n minus one factorial. The gamma distribution with shape alpha and scale theta has mean alpha times theta and variance alpha times theta squared.",
+           "A sum of n independent exponential waits with mean theta follows the gamma distribution with shape n and scale theta, it is the wait for the n-th event. When the shape is a whole number, the survival is written with e to the power minus u and the first terms u to the power k over k factorial.",
+           "The beta distribution describes a proportion between zero and one. Its mean is a over a plus b, and its variance a times b, over a plus b squared times a plus b plus one. We read a and b from the powers, adding one."]
+
+  - type: retenir
+    bruitages: [{nom: jingle, a: [2, 1.0, 0.4], volume: 2.5}]
+    pause_fin: 3.0
+    formule: 'f(x)=\dfrac{x^{\alpha-1}\,e^{-x/\theta}}{\Gamma(\alpha)\times\theta^{\alpha}}\qquad f(x)=\dfrac{\Gamma(a+b)}{\Gamma(a)\times\Gamma(b)}\,x^{a-1}\,(1-x)^{b-1}'
+    phrase:
+      fr: "Attendre le n-ième événement : loi gamma. Modéliser une proportion : loi bêta."
+      en: "Waiting for the n-th event: gamma distribution. Modelling a proportion: beta distribution."
+    bulle: {fr: "Ta réponse en commentaire !", en: "Your answer in the comments!"}
+    suite: {fr: "Vidéo 23 : Sommes de variables continues, la convolution", en: "Video 23: Sums of continuous variables, convolution"}
+    voix:
+      fr: ["À retenir, pour attendre le n-ième événement quand les attentes sont exponentielles, on utilise la loi gamma, et pour modéliser une proportion entre zéro et un, la loi bêta.",
+           "Et toi, voici ta question. Le montant d'un sinistre suit la loi gamma de forme quatre et d'échelle deux cent cinquante euros. Quelle est son espérance, et quel est son écart-type ? Dis-le en commentaire ! Si cet épisode t'a aidé, clique sur j'aime, partage la vidéo et abonne-toi pour suivre le parcours probabilités.",
+           "Merci d'avoir suivi cet épisode, et bravo d'être allé jusqu'au bout ! Dans la prochaine vidéo, on additionne des variables continues avec la convolution, et l'on retrouvera la loi gamma. Merci de m'avoir suivi, et à très bientôt !"]
+      en: ["Key takeaway, to wait for the n-th event when the waits are exponential, use the gamma distribution, and to model a proportion between zero and one, the beta distribution.",
+           "Now here is your question. The amount of a claim follows the gamma distribution with shape four and scale two hundred and fifty dollars. What is its mean, and what is its standard deviation? Tell us in the comments! If this episode helped you, like the video, share it and subscribe to follow the probability path.",
+           "Thanks for watching this episode, and well done for making it to the end! In the next video, we add up continuous variables with convolution, and we will meet the gamma distribution again. Thank you for watching, and see you very soon!"]
+
+verifier:
+  - {expression: "factorial(2)", attendu: 2, tolerance: 0.0000001, libelle: "Ex. 1.1 : gamma(3)"}
+  - {expression: "factorial(3)", attendu: 6, tolerance: 0.0000001, libelle: "Ex. 1.1 : gamma(4)"}
+  - {expression: "3 / 2 * 1 / 2 * sqrt(pi)", attendu: 1.329, tolerance: 0.0005, libelle: "Ex. 1.1 : gamma(5/2)"}
+  - {expression: "factorial(2) * 2**3", attendu: 16, tolerance: 0.0000001, libelle: "Ex. 1.2 : constante de la densité gamma(3 ; 2)"}
+  - {expression: "1 - exp(-2) * (1 + 2 + 2**2 / 2)", attendu: 0.3233, tolerance: 0.00005, libelle: "Ex. 1.2 et 1.3 : P(T au plus 4)"}
+  - {expression: "sum(x**2 * exp(-x / 2) / 16 * 0.0001 for x in [0.00005 + 0.0001 * i for i in range(40000)])", attendu: 0.3233, tolerance: 0.0001, libelle: "Ex. 1.2 : aire dorée par intégration numérique"}
+  - {expression: "5 * exp(-2)", attendu: 0.6767, tolerance: 0.00005, libelle: "Ex. 1.3 : P(T > 4)"}
+  - {expression: "3 * 2", attendu: 6, tolerance: 0.0000001, libelle: "Ex. 1.3 : E(T)"}
+  - {expression: "3 * 2**2", attendu: 12, tolerance: 0.0000001, libelle: "Ex. 1.3 : V(T)"}
+  - {expression: "sqrt(12)", attendu: 3.46, tolerance: 0.005, libelle: "Ex. 1.3 : écart-type"}
+  - {expression: "factorial(4)", attendu: 24, tolerance: 0.0000001, libelle: "Exercice 1.1 a"}
+  - {expression: "15 / 8 * sqrt(pi)", attendu: 3.323, tolerance: 0.0005, libelle: "Exercice 1.1 b"}
+  - {expression: "2 * 500", attendu: 1000, tolerance: 0.0000001, libelle: "Exercice 1.2 a : E(X)"}
+  - {expression: "2 * 500**2", attendu: 500000, tolerance: 0.0000001, libelle: "Exercice 1.2 a : V(X)"}
+  - {expression: "sqrt(500000)", attendu: 707.1, tolerance: 0.05, libelle: "Exercice 1.2 a : écart-type"}
+  - {expression: "3 * exp(-2)", attendu: 0.4060, tolerance: 0.00005, libelle: "Exercice 1.2 b"}
+  - {expression: "1 / 2 - 2 / 3 + 1 / 4", attendu: 0.083333, tolerance: 0.000001, libelle: "Intégrale bêta (2 ; 3)"}
+  - {expression: "factorial(1) * factorial(2) / factorial(4)", attendu: 0.083333, tolerance: 0.000001, libelle: "Intégrale bêta par gamma"}
+  - {expression: "factorial(4) / (factorial(1) * factorial(2))", attendu: 12, tolerance: 0.0000001, libelle: "Ex. 2.1 : constante bêta (2 ; 3)"}
+  - {expression: "0.5**2 / 2 - 2 * 0.5**3 / 3 + 0.5**4 / 4", attendu: 0.057292, tolerance: 0.000001, libelle: "Ex. 2.2 : primitive en 0,5 (11/192)"}
+  - {expression: "11 / 192", attendu: 0.057292, tolerance: 0.000001, libelle: "Ex. 2.2 : 11/192"}
+  - {expression: "12 * (1 / 12 - 11 / 192)", attendu: 0.3125, tolerance: 0.0000001, libelle: "Ex. 2.2 : P(X > 0,5)"}
+  - {expression: "2 / 5", attendu: 0.4, tolerance: 0.0000001, libelle: "Ex. 2.2 : E(X)"}
+  - {expression: "2 * 3 / (5**2 * 6)", attendu: 0.04, tolerance: 0.0000001, libelle: "Ex. 2.2 : V(X)"}
+  - {expression: "2 * 3 / (5 * 6) - (2 / 5)**2", attendu: 0.04, tolerance: 0.0000001, libelle: "Ex. 2.2 : V par Kœnig"}
+  - {expression: "factorial(6) / (factorial(1) * factorial(4))", attendu: 30, tolerance: 0.0000001, libelle: "Exercice 2.1 : constante bêta (2 ; 5)"}
+  - {expression: "factorial(3) / (factorial(1) * factorial(1))", attendu: 6, tolerance: 0.0000001, libelle: "Exercice 2.2 a : constante bêta (2 ; 2)"}
+  - {expression: "3 * 0.25**2 - 2 * 0.25**3", attendu: 0.15625, tolerance: 0.0000001, libelle: "Exercice 2.2 b"}
+  - {expression: "2 / 4", attendu: 0.5, tolerance: 0.0000001, libelle: "Exercice 2.2 c : E(X)"}
+  - {expression: "2 * 2 / (4**2 * 5)", attendu: 0.05, tolerance: 0.0000001, libelle: "Exercice 2.2 c : V(X)"}
+  - {expression: "4 * 250", attendu: 1000, tolerance: 0.0000001, libelle: "Question au public : espérance"}
+  - {expression: "sqrt(4 * 250**2)", attendu: 500, tolerance: 0.0000001, libelle: "Question au public : écart-type"}

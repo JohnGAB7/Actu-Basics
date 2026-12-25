@@ -416,8 +416,9 @@ def loi_comptage(d: dict) -> int:
 def densite_aire(d: dict) -> int:
     """Densité d'une variable continue : courbe de f (« exponentielle » de paramètre lambda, « uniforme » sur [a, b],
     « puissance » f(x) = (k + 1) x^k / m^(k + 1) sur [0, m], « normale » de paramètres mu et sigma, « lognormale »
-    (ln X normale de paramètres mu et sigma) ou « pareto » de paramètres alpha et theta, f(x) = alpha theta^alpha /
-    (x + theta)^(alpha + 1)), aire totale égale à 1, aire sur l'« intervalle » [u, v] calculée par la machine (u peut
+    (ln X normale de paramètres mu et sigma) « pareto » de paramètres alpha et theta, f(x) = alpha theta^alpha /
+    (x + theta)^(alpha + 1), « gamma » de paramètres alpha (1 à 10) et theta (échelle), ou « beta » de paramètres
+    entiers a et b sur [0, 1]), aire totale égale à 1, aire sur l'« intervalle » [u, v] calculée par la machine (u peut
     valoir « -inf » pour la normale, v « inf » pour un support non borné), puis l'espérance (sauf « esperance:
     false »). Étapes : courbe ; aire totale ; intervalle ; [espérance]."""
     _exiger(d, "loi", "intervalle")
@@ -457,9 +458,21 @@ def densite_aire(d: dict) -> int:
         lo, hi = 0, inf
         if d.get("esperance", True) and d["alpha"] <= 1:
             raise PageInvalide("vecto densite_aire : espérance infinie si alpha au plus 1 (esperance: false)")
+    elif loi == "gamma":
+        al = d.get("alpha")
+        if not isinstance(al, (int, float)) or isinstance(al, bool) or not 1 <= al <= 10:
+            raise PageInvalide("vecto densite_aire : gamma avec « alpha » de 1 à 10")
+        positif("theta")
+        lo, hi = 0, inf
+    elif loi == "beta":
+        for c in ("a", "b"):
+            v = d.get(c)
+            if not isinstance(v, int) or isinstance(v, bool) or not 1 <= v <= 10:
+                raise PageInvalide(f"vecto densite_aire : bêta avec « {c} » entier de 1 à 10")
+        lo, hi = 0, 1
     else:
         raise PageInvalide("vecto densite_aire : « loi » parmi exponentielle, uniforme, puissance, normale, "
-                           "lognormale, pareto")
+                           "lognormale, pareto, gamma, beta")
     iv = d["intervalle"]
     if not isinstance(iv, list) or len(iv) != 2:
         raise PageInvalide("vecto densite_aire : « intervalle » [u, v]")
