@@ -1052,3 +1052,80 @@ def test_excel_2_05_s01_quiz():
     assert q[0]["options"][q[0]["reponse"]] == "<code>=C4/$C$7</code>"
     assert q[1]["options"][q[1]["reponse"]] == "<code>=$A3*C$1</code>"
     assert q[2]["options"][q[2]["reponse"]] == "4"
+
+
+# --- E5.01 Tableaux croisés dynamiques : chiffres recalculés depuis la table de contrats de chaque séance.
+def _xl5_table(sid):
+    calc = _etape("excel", f"xl-5-01/{sid}", "calcul")
+    lignes = [(l[1], l[2], l[3], _nombre(l[4]), _nombre(l[5])) for l in calc["donnees"]["lignes"]]
+    return calc, lignes
+
+
+def _xl5_verifie(calc, attendu, tol=1e-3):
+    assert {c["cle"] for c in calc["champs"]} == set(attendu)
+    for champ in calc["champs"]:
+        assert isclose(champ["valeur"], attendu[champ["cle"]], abs_tol=tol), champ["cle"]
+
+
+def _xl5_somme(lignes, col, **filtres):
+    idx = {"date": 0, "region": 1, "produit": 2}
+    return sum(l[col] for l in lignes if all(f(l[idx[k]]) if callable(f) else l[idx[k]] == f for k, f in filtres.items()))
+
+
+def test_excel_5_01_s01_calcul():
+    calc, t = _xl5_table("s01")
+    _xl5_verifie(calc, {"nord": _xl5_somme(t, 3, region="Nord"), "sud": _xl5_somme(t, 3, region="Sud"),
+                        "est": _xl5_somme(t, 3, region="Est"), "total": _xl5_somme(t, 3),
+                        "nb_nord": sum(1 for l in t if l[1] == "Nord")})
+    q = _etape("excel", "xl-5-01/s01", "quiz")["questions"]
+    assert q[1]["options"][q[1]["reponse"]] == f"{_xl5_somme(t, 4):,.0f} €".replace(",", " ")
+    nord_auto = _xl5_somme(t, 3, region="Nord", produit="Auto")
+    assert q[3]["options"][q[3]["reponse"]] == f"{nord_auto:,.0f} €".replace(",", " ")
+
+
+def test_excel_5_01_s02_calcul():
+    calc, t = _xl5_table("s02")
+    mois = {m: _xl5_somme(t, 4, date=lambda d, m=m: d[5:7] == m) for m in ("01", "02", "03")}
+    _xl5_verifie(calc, {"jan": mois["01"], "fev": mois["02"], "mar": mois["03"],
+                        "part_fev": 100 * mois["02"] / _xl5_somme(t, 4)})
+
+
+def test_excel_5_01_s03_calcul():
+    calc, t = _xl5_table("s03")
+    ratio = {m: 100 * _xl5_somme(t, 4, date=lambda d, m=m: d[5:7] == m) / _xl5_somme(t, 3, date=lambda d, m=m: d[5:7] == m)
+             for m in ("01", "02", "03")}
+    _xl5_verifie(calc, {"jan": ratio["01"], "fev": ratio["02"], "mar": ratio["03"],
+                        "total": 100 * _xl5_somme(t, 4) / _xl5_somme(t, 3)})
+    nord = _xl5_somme(t, 4, region="Nord") / _xl5_somme(t, 3, region="Nord")
+    assert round(100 * nord, 1) == 32.1
+    q = _etape("excel", "xl-5-01/s03", "quiz")["questions"]
+    assert q[1]["options"][q[1]["reponse"]] == "32,1 %"
+    lignes_nord = [l[4] / l[3] for l in t if l[1] == "Nord"]
+    assert round(100 * sum(lignes_nord) / len(lignes_nord), 1) == 27.1  # piège : moyenne des ratios
+
+
+def test_excel_5_01_s04_calcul():
+    calc, t = _xl5_table("s04")
+    f = dict(produit="Auto", date=lambda d: d[5:7] in ("02", "03"))
+    _xl5_verifie(calc, {"nord": _xl5_somme(t, 3, region="Nord", **f), "sud": _xl5_somme(t, 3, region="Sud", **f),
+                        "est": _xl5_somme(t, 3, region="Est", **f), "total": _xl5_somme(t, 3, **f),
+                        "sin": _xl5_somme(t, 4, **f)})
+    assert sum(1 for l in t if l[2] in ("Auto", "Santé")) == 6
+
+
+def test_excel_5_01_s05_calcul():
+    calc, t = _xl5_table("s05")
+    regions = {l[1] for l in t}
+    sante = {l[1] for l in t if l[2] == "Santé"}
+    _xl5_verifie(calc, {"barres": len(regions), "haute": max(_xl5_somme(t, 4, region=r) for r in regions),
+                        "barres_sante": len(sante), "sud_sante": _xl5_somme(t, 4, region="Sud", produit="Santé")})
+
+
+def test_excel_5_01_s06_calcul():
+    calc, t = _xl5_table("s06")
+    assert len(t) == 9 and calc["donnees"]["lignes"][-1][0] == "P-209"
+    avant = t[:8]
+    _xl5_verifie(calc, {"avant": _xl5_somme(avant, 3), "est": _xl5_somme(t, 3, region="Est"),
+                        "total": _xl5_somme(t, 3), "plage": _xl5_somme(avant, 3)})
+    q = _etape("excel", "xl-5-01/s06", "quiz")["questions"]
+    assert q[2]["options"][q[2]["reponse"]] == f"{_xl5_somme(t, 3, region='Est'):,.0f} €".replace(",", " ")

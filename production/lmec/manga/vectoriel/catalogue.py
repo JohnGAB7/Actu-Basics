@@ -898,6 +898,10 @@ from .catalogue_sondage import SONDAGE  # noqa: E402  (plans de sondage : fichie
 
 ANIMATIONS.update(SONDAGE)
 
+from .catalogue_integrales import INTEGRALES  # noqa: E402  (Parcours mathématiques 7 : fichier à part)
+
+ANIMATIONS.update(INTEGRALES)
+
 from .catalogue_non_reponse import NON_REPONSE  # noqa: E402  (non-réponse, calage, grappes, poids de réplication : fichier à part)
 
 ANIMATIONS.update(NON_REPONSE)
