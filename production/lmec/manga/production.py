@@ -80,7 +80,7 @@ def charger(chemin: Path) -> dict:
         err.append("aucune page")
     elif (brut["pages"][-1] or {}).get("type") != "retenir":
         err.append("la dernière page doit être « retenir » (résumé, question au public, appel à l'action, logo)")
-    err += _glyphes(brut["pages"] or [], langues)
+    err += _glyphes(brut["pages"] or [], langues, brut.get("editions"))
     err += controler_voix(brut, langues)
     # Nombres recalculés par la machine (comme le bloc « verifier » des fiches pédagogiques).
     verifs = brut.get("verifier") or []
@@ -104,7 +104,7 @@ TEXTES_TITRE = ("titre", "onomatopee", "tampon")
 TEXTES_CORPS = ("bulle_cubo", "cartouche", "hypotheses", "lecture", "bulle", "enonce", "phrase", "sous_titre")
 
 
-def _glyphes(pages: list, langues) -> list[str]:
+def _glyphes(pages: list, langues, editions: dict | None = None) -> list[str]:
     """Chaque caractère affiché doit exister dans la police BD, sinon il sort en case vide (ex. « ∩ » :
     écrire la formule dans un champ de formule, rendu en mathtext)."""
     from ..qc import _glyphe_absent
@@ -122,6 +122,13 @@ def _glyphes(pages: list, langues) -> list[str]:
                 if absents:
                     err.append(f"pages[{i}].{nom} ({l}) : caractère(s) absent(s) de la police, affiché(s) en case vide : "
                                + " ".join(f"« {c} » (U+{ord(c):04X})" for c in absents))
+    # Le bandeau de la miniature est écrit en Bangers (encre.bandeau) : même contrôle (ex. « → », « θ »).
+    for l in langues:
+        texte = ((editions or {}).get(l) or {}).get("miniature") or ""
+        absents = sorted({c for c in str(texte) if ord(c) > 127 and _glyphe_absent(polices["titre"], c)})
+        if absents:
+            err.append(f"editions.{l}.miniature : caractère(s) absent(s) de la police, affiché(s) en case vide : "
+                       + " ".join(f"« {c} » (U+{ord(c):04X})" for c in absents))
     return err
 
 

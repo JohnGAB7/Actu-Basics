@@ -81,6 +81,13 @@ def test_glyphe_absent_de_la_police_bd_refuse(tmp_path):
         charger(ecrire(tmp_path, b))
 
 
+def test_glyphe_absent_de_la_miniature_refuse(tmp_path):
+    b = brut()
+    b["editions"]["fr"]["miniature"] = "200 € → 297 € ?"                    # → : absent de Bangers
+    with pytest.raises(FicheMangaInvalide, match="miniature.*U\\+2192"):
+        charger(ecrire(tmp_path, b))
+
+
 def test_texte_sans_traduction_refuse(tmp_path):
     b = brut()
     del b["pages"][1]["bulle"]["en"]
