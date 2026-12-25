@@ -1,0 +1,487 @@
+1
+00:00:03,000 --> 00:00:09,587
+Hello and welcome to Actu-Basics! Today, we follow quantities that change over time.
+
+2
+00:00:09,887 --> 00:00:26,735
+John opens his files. In two years, the average cost of a claim went from two hundred thousand to two hundred and forty-two thousand francs. It costs more, but by how much per year? And what is left of this rise if all prices went up?
+
+3
+00:00:27,035 --> 00:00:36,814
+To answer, we need three tools. The average growth rate, the base one hundred index, and the moving average, which brings out the trend.
+
+4
+00:00:37,114 --> 00:00:48,063
+By the end, you will solve a full exam question. Find the average rise per year, remove the effect of inflation, and smooth the number of claims over five quarters.
+
+5
+00:00:49,063 --> 00:01:00,275
+This is the fifteenth episode of the statistics path. You mostly need percentages, seen in video five, the mean, in video seven, and roots, in video twelve.
+
+6
+00:01:01,275 --> 00:01:03,882
+Here are the three chapters of this episode.
+
+7
+00:01:04,182 --> 00:01:09,534
+One, measure several changes in a row, and find the average rate per period.
+
+8
+00:01:09,834 --> 00:01:16,031
+Two, build a base one hundred index, for a single price, then for a whole basket of goods.
+
+9
+00:01:16,331 --> 00:01:21,551
+Three, smooth a series with a moving average, to separate the trend from the seasons.
+
+10
+00:01:22,551 --> 00:01:29,843
+Chapter one. Lina helps a local library. The number of members is written down every year in a notebook.
+
+11
+00:01:30,143 --> 00:01:37,685
+It went up two years in a row, then it went down a little. How can we sum up these three changes with one single number?
+
+12
+00:01:38,685 --> 00:01:53,442
+Definition. A time series is the list of the values of one quantity, recorded at regular dates, for example every month or every year. The rate of change, written t, is the change divided by the starting value.
+
+13
+00:01:53,742 --> 00:02:10,294
+We compute y one minus y zero, divided by y zero. If we add one, we get the multiplier, the number by which we multiply the old value to find the new one. Above one, the value goes up. Below one, it goes down.
+
+14
+00:02:11,295 --> 00:02:22,825
+Worked example. The library has one thousand members in twenty twenty-one, then one thousand two hundred and fifty, then one thousand eight hundred, and finally one thousand seven hundred and twenty-eight.
+
+15
+00:02:23,125 --> 00:02:41,100
+First year, one thousand two hundred and fifty divided by one thousand gives one point two five, a rise of twenty-five percent. Second year, the multiplier is one point four four, so plus forty-four percent. Third year, it is zero point nine six, so a fall of four percent.
+
+16
+00:02:41,400 --> 00:02:56,892
+To chain changes, we multiply the multipliers. One point two five, times one point four four, times zero point nine six, equals one point seven two eight. Over three years, the overall rise is seventy-two point eight percent.
+
+17
+00:02:57,192 --> 00:03:18,918
+Which rate, the same every year, would lead to the same result? We look for the number which, multiplied by itself three times, gives one point seven two eight. It is the cube root, one point two. The average rate is twenty percent per year. The dashed curve starts at the same point and ends at the same point.
+
+18
+00:03:19,918 --> 00:03:30,074
+A common mistake is adding the percentages. Twenty-five plus forty-four minus four gives sixty-five percent, while the true rise is seventy-two point eight.
+
+19
+00:03:30,374 --> 00:03:46,245
+The forty-four percent applies to one thousand two hundred and fifty members, not to one thousand. The bases are different, so we do not add. We multiply the multipliers. For the same reason, the average rate is not the mean of the three rates.
+
+20
+00:03:47,245 --> 00:03:59,964
+Definition. A quantity goes from y zero to y n in n periods. The average rate of change, written m, is the constant rate which, applied n times in a row, gives the same overall change.
+
+21
+00:04:00,264 --> 00:04:22,444
+So one plus m, to the power n, equals the overall multiplier. To find m, we take the n-th root of this multiplier, then we subtract one. Be careful, n is the number of periods, not the number of dates. From twenty twenty-one to twenty twenty-four, there are four dates, but three periods.
+
+22
+00:04:23,444 --> 00:04:36,751
+Why this formula? Let us write the three multipliers in a row. The y one of the first cancels with that of the second, then y two cancels too. What is left is y three over y zero.
+
+23
+00:04:37,051 --> 00:04:46,991
+If the three multipliers are all equal to one plus m, their product is one plus m to the power three. It must give the same overall result.
+
+24
+00:04:47,291 --> 00:05:04,475
+So we look for the number whose third power is one point seven two eight. It is the cube root, defined in video twelve. Let us check, one point two times one point two gives one point four four. Times one point two again, we do get one point seven two eight.
+
+25
+00:05:05,475 --> 00:05:18,938
+Your turn! A book costs eight hundred francs. Its price rises by fifteen percent, then it falls by ten percent. What is the final price, and what is the overall change? Pause the video.
+
+26
+00:05:26,238 --> 00:05:38,618
+A rise of fifteen percent means multiplying by one point one five. A fall of ten percent means multiplying by zero point nine. The product is one point zero three five.
+
+27
+00:05:38,918 --> 00:05:44,626
+Eight hundred times one point zero three five gives eight hundred and twenty-eight francs.
+
+28
+00:05:44,926 --> 00:05:49,801
+The overall change is a rise of three point five percent, and not five percent.
+
+29
+00:05:50,801 --> 00:06:07,394
+Intermediate exercise. The fictional company Actu-Basics Insurance goes from four thousand policies in twenty twenty-one to five thousand three hundred and twenty-four in twenty twenty-four. What is the average annual growth rate? Pause the video.
+
+30
+00:06:15,694 --> 00:06:28,297
+From twenty twenty-one to twenty twenty-four, there are three periods. The overall multiplier is five thousand three hundred and twenty-four divided by four thousand, which is one point three three one.
+
+31
+00:06:28,597 --> 00:06:36,750
+We take the cube root. One point one, multiplied by itself three times, gives one point three three one.
+
+32
+00:06:37,050 --> 00:06:45,859
+So the average rate is ten percent per year. Dividing thirty-three point one by three would give eleven percent, and that would be wrong.
+
+33
+00:06:46,859 --> 00:06:57,589
+Chapter two. Marvette has been following two prices since twenty twenty. The basket of mangoes cost five hundred francs, and a shared taxi ride two hundred francs.
+
+34
+00:06:57,889 --> 00:07:11,869
+In twenty twenty-four, she pays six hundred and fifty francs for the mangoes, and two hundred and eighty for the taxi. The basket gained one hundred and fifty francs, the taxi only eighty. But which one went up the most?
+
+35
+00:07:12,869 --> 00:07:25,152
+Definition. We choose a reference date, written zero. This is the base. The index at date t is the ratio of the value at date t to the base value, multiplied by one hundred.
+
+36
+00:07:25,452 --> 00:07:46,172
+At the base date, the index is always one hundred. And it is very quick to read. An index of one hundred and thirty means a rise of thirty percent since the base. An index of ninety means a fall of ten percent. The index has no unit, so we can compare mangoes and taxis.
+
+37
+00:07:47,172 --> 00:07:58,825
+Worked example. We take base one hundred in twenty twenty. Each price is divided by its twenty twenty price, then multiplied by one hundred. So the two curves start at the same point.
+
+38
+00:07:59,125 --> 00:08:16,854
+In twenty twenty-four, six hundred and fifty over five hundred, times one hundred, gives one hundred and thirty for the mangoes. Two hundred and eighty over two hundred, times one hundred, gives one hundred and forty for the taxi. The taxi went up the most, by forty percent.
+
+39
+00:08:17,154 --> 00:08:29,098
+What happens if we choose another base? Let us take base one hundred in twenty twenty-three. The two curves slide, and now go through one hundred in twenty twenty-three.
+
+40
+00:08:29,398 --> 00:08:49,021
+The indices have changed, but not the changes in price. For the mangoes, between twenty twenty-three and twenty twenty-four, one hundred and thirty over one hundred and twenty, and one hundred and eight point three over one hundred, give the same multiplier, about one point zero eight three.
+
+41
+00:08:50,021 --> 00:09:08,042
+We can change the base without knowing the prices. We divide the index at date t by the index at the new base date. The hundreds cancel, and so does the starting value y zero. What is left is y t over y b.
+
+42
+00:09:08,342 --> 00:09:12,762
+We multiply by one hundred, and we get the index with the new base.
+
+43
+00:09:13,062 --> 00:09:29,640
+For the mangoes, the index is one hundred and thirty in twenty twenty-four and one hundred and twenty in twenty twenty-three. One hundred times one hundred and thirty over one hundred and twenty gives about one hundred and eight point three. It is indeed the point on the curve.
+
+44
+00:09:30,640 --> 00:09:38,972
+A common mistake. The index goes from one hundred and twenty to one hundred and thirty, and we announce a rise of ten percent.
+
+45
+00:09:39,272 --> 00:09:56,555
+No, it is a rise of ten index points. The percentage is always computed from the starting value, here one hundred and twenty. Ten divided by one hundred and twenty gives about eight point three percent. Direct reading only works from the base, when we start from one hundred.
+
+46
+00:09:57,555 --> 00:10:13,388
+Your turn! The rent index, with base one hundred in twenty twenty, is one hundred and twelve in twenty twenty-two and one hundred and forty in twenty twenty-five. How did the rent change between twenty twenty-two and twenty twenty-five? Pause the video.
+
+47
+00:10:20,688 --> 00:10:29,831
+We divide the final index by the starting index. One hundred and forty over one hundred and twelve gives one point two five.
+
+48
+00:10:30,131 --> 00:10:41,623
+With base one hundred in twenty twenty-two, the index for twenty twenty-five is therefore one hundred and twenty-five. The rent rose by twenty-five percent, and not twenty-eight.
+
+49
+00:10:42,623 --> 00:11:05,167
+Definition. A family buys several goods. For each one, we write p for its price and q for the quantity bought. A price index compares the cost of the same basket at both dates. The Laspeyres index, written L, keeps the quantities of the base date. The Paasche index, written P, takes the quantities of the recent date.
+
+50
+00:11:05,467 --> 00:11:25,786
+In the numerator, the recent prices. In the denominator, the base prices. In each index, the quantities are the same above and below. So only the rise in prices is measured, not the change in purchases. Many official consumer price indices follow the Laspeyres principle.
+
+51
+00:11:26,786 --> 00:11:45,921
+Worked example. In twenty twenty, Marvette buys ten baskets of mangoes at five hundred francs every month, forty rides at two hundred francs, and twenty cans of water at one hundred francs. Five thousand, plus eight thousand, plus two thousand, her basket costs fifteen thousand francs.
+
+52
+00:11:46,221 --> 00:12:04,711
+In twenty twenty-four, the prices are six hundred and fifty, two hundred and eighty, and ninety francs. With the same quantities, we get six thousand five hundred, eleven thousand two hundred, and one thousand eight hundred. The same basket costs nineteen thousand five hundred francs.
+
+53
+00:12:05,011 --> 00:12:17,200
+The Laspeyres index is one hundred times nineteen thousand five hundred over fifteen thousand, which is one hundred and thirty. With fixed quantities, prices rose by thirty percent.
+
+54
+00:12:17,500 --> 00:12:37,883
+But Marvette has changed her habits. She buys six baskets, thirty rides and thirty cans. This new basket would cost twelve thousand francs at the old prices, and fifteen thousand at the new ones. The Paasche index is one hundred and twenty-five. It is lower, because she buys less of what went up the most.
+
+55
+00:12:38,883 --> 00:12:51,361
+Here is another way to see the Laspeyres index. We write the recent price as the base price times the ratio of the two prices. This is allowed, because the base price cancels out.
+
+56
+00:12:51,661 --> 00:12:59,753
+We call w the weight of a good, which means its share in base spending. It is its spending, divided by the total spending.
+
+57
+00:13:00,053 --> 00:13:19,798
+We substitute in the numerator of Laspeyres. One hundred times the ratio of the prices is the index of the good. We divide each term by the total spending, and the weight appears. The Laspeyres index is the sum of the weights times the indices. It is a weighted mean, as in video seven.
+
+58
+00:13:20,798 --> 00:13:33,980
+Let us check with Marvette's basket. She spent five thousand francs on mangoes, eight thousand on the taxi and two thousand on water, out of fifteen thousand in total. We divide each spending by the total.
+
+59
+00:13:34,280 --> 00:13:44,026
+The mangoes weigh five fifteenths, the taxi eight fifteenths, and the water two fifteenths. Their indices are one hundred and thirty, one hundred and forty, and ninety.
+
+60
+00:13:44,326 --> 00:14:00,721
+Six hundred and fifty, plus one thousand one hundred and twenty, plus one hundred and eighty, gives one thousand nine hundred and fifty. We divide by fifteen, and we find one hundred and thirty again. The taxi weighs the most, so it pulls the index up.
+
+61
+00:14:01,721 --> 00:14:16,729
+Definition. The nominal value is the amount in francs of the day, the one you read on the bill. The real value is this same amount, expressed in francs of the base date. In this way, we remove the general rise in prices.
+
+62
+00:14:17,029 --> 00:14:33,747
+We multiply the nominal value by one hundred, and we divide by the price index. We also say that we deflate the series. If prices rose by twenty-five percent, you need one hundred and twenty-five francs today to buy what one hundred francs bought at the base date.
+
+63
+00:14:34,747 --> 00:14:53,058
+Worked example. A wage goes from one hundred and fifty thousand to one hundred and eighty thousand francs. Meanwhile, the price index goes from one hundred to one hundred and twenty-five. In nominal terms, the wage is multiplied by one point two. It is a rise of twenty percent.
+
+64
+00:14:53,358 --> 00:15:04,444
+Let us compute the real wage. One hundred and eighty thousand, times one hundred, divided by one hundred and twenty-five, gives one hundred and forty-four thousand francs of the base date.
+
+65
+00:15:04,744 --> 00:15:23,674
+One hundred and forty-four thousand over one hundred and fifty thousand gives zero point nine six. In reality, purchasing power fell by four percent. Be careful, it is not twenty minus twenty-five. We divide the multipliers, one point two over one point two five.
+
+66
+00:15:24,674 --> 00:15:46,366
+Intermediate exercise. At the start of the school year twenty twenty-three, a student buys five notebooks at four hundred francs and twenty pens at one hundred francs. In twenty twenty-five, a notebook costs five hundred francs and a pen one hundred and ten francs. Compute the Laspeyres index, with base one hundred in twenty twenty-three. Pause the video.
+
+67
+00:15:55,666 --> 00:16:03,997
+The base basket costs two thousand francs of notebooks, plus two thousand francs of pens, which is four thousand francs.
+
+68
+00:16:04,297 --> 00:16:13,628
+With the same quantities, at the new prices, we pay two thousand five hundred plus two thousand two hundred, which is four thousand seven hundred francs.
+
+69
+00:16:13,928 --> 00:16:25,404
+We divide, and we multiply by one hundred. The Laspeyres index is one hundred and seventeen point five. The prices of this basket rose by seventeen point five percent.
+
+70
+00:16:26,404 --> 00:16:38,777
+Chapter three. John looks at the number of claims reported to Actu-Basics Insurance, a fictional company. From one period to the next, the curve goes up, goes down, and goes up again.
+
+71
+00:16:39,077 --> 00:16:45,432
+Behind these zigzags, is there a trend? To see it, we have to smooth the curve.
+
+72
+00:16:46,432 --> 00:16:50,462
+Definition. We often split a time series into three parts.
+
+73
+00:16:50,762 --> 00:16:56,532
+The trend, written T, is the long-term movement, the one we are looking for.
+
+74
+00:16:56,832 --> 00:17:10,700
+The seasonal component, written S, is what returns at each cycle. For example, more accidents in every rainy season. Over a full cycle, its effects cancel out, their sum is zero.
+
+75
+00:17:11,000 --> 00:17:15,465
+The noise, written e, is the rest, small and unpredictable.
+
+76
+00:17:15,765 --> 00:17:19,829
+In the additive model, the observed value is the sum of the three.
+
+77
+00:17:20,829 --> 00:17:39,073
+Definition. Let k be an odd number, equal to two a plus one. We call it the order. The centred moving average at date t is the mean of the k values around t. We take a values before, the value at date t, and a values after.
+
+78
+00:17:39,373 --> 00:17:53,428
+We add these k values and we divide by k. In other words, we slide a window along the series, and we compute the mean of what we see inside. The highs and the lows cancel out, and the trend remains.
+
+79
+00:17:54,428 --> 00:18:07,468
+Worked example. Here is the number of claims over nine weeks. Twelve, eighteen, fifteen, twenty-one, twenty-four, eighteen, twenty-seven, thirty and twenty-four. The curve zigzags.
+
+80
+00:18:07,768 --> 00:18:24,746
+We choose order three. The first window contains weeks one, two and three. Twelve plus eighteen plus fifteen equals forty-five. We divide by three, and we find fifteen. We place this point in the middle of the window, at week two.
+
+81
+00:18:25,046 --> 00:18:38,335
+We shift the window by one week, and we start again. Eighteen, fifteen and twenty-one, the mean is eighteen. Then twenty, twenty-one, twenty-three, twenty-five, and finally twenty-seven.
+
+82
+00:18:38,635 --> 00:18:50,967
+The orange curve goes up every week. The trend is upward. Notice the two question marks. The first and the last week have no average, because one neighbour is missing.
+
+83
+00:18:51,967 --> 00:19:09,171
+With quarterly data, the cycle has four seasons. Four is even, so there is no date in the middle of four values. The trick is to take five values. The two at the edges are the same quarter, one year apart, so each one counts for one half.
+
+84
+00:19:09,471 --> 00:19:24,905
+One half, plus one, plus one, plus one, plus one half, makes exactly four. So we divide by four. Remember the rule. We choose an order equal to the length of the cycle, four for quarters, twelve for months, seven for days.
+
+85
+00:19:25,905 --> 00:19:32,986
+Here are the claims of twelve quarters. Every year, we see a dip in the third quarter, and a bump in the fourth and the first.
+
+86
+00:19:33,286 --> 00:19:49,485
+Let us take the third quarter. Half of twenty-eight is fourteen. Fourteen, plus twenty-two, plus eighteen, plus thirty-two, plus half of thirty-six, which is eighteen, gives one hundred and four. We divide by four, and we find twenty-six.
+
+87
+00:19:49,785 --> 00:20:01,219
+The window moves on. Next we get twenty-eight, thirty, thirty-two, thirty-four, thirty-six, thirty-eight and forty. Look closely at the orange points.
+
+88
+00:20:01,519 --> 00:20:13,039
+They are perfectly aligned! The seasons have disappeared, and the trend is a straight line that gains two claims per quarter. This time, two values are missing on each side.
+
+89
+00:20:14,039 --> 00:20:36,323
+Why is it so perfect? In the moving average, we add trends and seasons. The order of an addition changes nothing, so we can group the seasons on one side, and the trends on the other. For the season, the two values at the edges are the same quarter, so they are equal. Their two halves make one full value.
+
+90
+00:20:36,623 --> 00:20:44,383
+What is left is the four seasons, once each. Their sum is zero, by definition. The season vanishes.
+
+91
+00:20:44,683 --> 00:20:57,395
+As for the trend, it is a straight line. What we lose on the left of t, we gain on the right. So symmetric values have T at date t as their mean, and so does the moving average.
+
+92
+00:20:57,695 --> 00:21:18,692
+Let us count. The two edges give T once, the two neighbours give T twice, and date t gives T once. That makes four times T, and we divide by four. The moving average gives back exactly the trend. It is proven! With real data, the noise remains, but it is strongly reduced.
+
+93
+00:21:19,692 --> 00:21:28,788
+What is the trend for? To measure the effect of each season. We compare the observed value with the moving average of the same quarter.
+
+94
+00:21:29,088 --> 00:21:41,739
+For the second quarter, thirty minus thirty-two equals minus two. The next year, thirty-eight minus forty equals minus two again. A second quarter has two claims fewer than the trend.
+
+95
+00:21:42,039 --> 00:21:54,374
+For the third quarter, eighteen minus twenty-six equals minus eight, and twenty-six minus thirty-four equals minus eight. With real data, the gaps vary a little, and we take their mean.
+
+96
+00:21:54,674 --> 00:22:16,147
+To adjust a value, we subtract the effect of its season. In the last year, we go from thirty-eight to thirty-four claims between the second and the third quarter. In adjusted values, thirty-eight plus two makes forty, and thirty-four plus eight makes forty-two. The fall was only a seasonal effect. In fact, it is going up!
+
+97
+00:22:17,147 --> 00:22:26,783
+A common mistake. Between the third and the fourth quarter, we go from eighteen to thirty-two claims, and we announce an explosion of seventy-eight percent.
+
+98
+00:22:27,083 --> 00:22:42,321
+But these two quarters do not have the same season. We always compare a quarter with the same quarter of the year before, or else adjusted values. Between two fourth quarters, thirty-two and forty, the rise is twenty-five percent.
+
+99
+00:22:43,321 --> 00:22:56,055
+Your turn! A small museum counts its visitors five days in a row. Eight, eleven, fourteen, five and eleven. Compute the moving averages of order three. Pause the video.
+
+100
+00:23:04,355 --> 00:23:13,353
+First window, days one, two and three. The sum is thirty-three, the mean is eleven. We place it at day two.
+
+101
+00:23:13,653 --> 00:23:22,675
+Second window, days two, three and four. The sum is thirty, the mean is ten. We place it at day three.
+
+102
+00:23:22,975 --> 00:23:35,443
+Last window, fourteen plus five plus eleven gives thirty again, the mean is ten. We place it at day four. With five values and order three, we get three averages.
+
+103
+00:23:36,443 --> 00:23:52,766
+Intermediate exercise. A shop sells ten, fourteen, twenty-two, twelve, then fourteen umbrellas, over five quarters in a row. Compute the centred moving average of order four for the third quarter, then the gap between this quarter and the trend. Pause the video.
+
+104
+00:24:02,066 --> 00:24:18,046
+The two values at the edges count for one half. Half of ten is five, and half of fourteen is seven. Five, plus fourteen, plus twenty-two, plus twelve, plus seven, gives sixty. We divide by four, and the trend is fifteen.
+
+105
+00:24:18,346 --> 00:24:26,095
+The gap is twenty-two minus fifteen, which is plus seven. This quarter is above the trend, it is the high season.
+
+106
+00:24:27,095 --> 00:24:44,946
+A question about choosing. A website counts its visits every day, and they drop every Sunday. Which order should we choose to see the trend? A, order three. B, order four. Or C, order seven. Pause the video.
+
+107
+00:24:52,246 --> 00:25:02,078
+Answer A does not work. Some windows of three days contain a Sunday, others do not. The curve would keep a dip every week.
+
+108
+00:25:02,378 --> 00:25:09,074
+Answer B does not work either. Order four is made for a cycle of four quarters, not for a week.
+
+109
+00:25:09,374 --> 00:25:21,882
+The right answer is C. A window of seven days always contains exactly one Sunday. The Sunday effect is the same everywhere, so it no longer creates any dip.
+
+110
+00:25:22,882 --> 00:25:51,671
+Here is the exam question announced at the start. The fictional company Actu-Basics Insurance sees the average cost of a claim go from two hundred thousand francs in twenty twenty-three to two hundred and forty-two thousand in twenty twenty-five. The price index, with base one hundred in twenty twenty-three, is one hundred and ten in twenty twenty-five. Find the average annual rate, then the real cost in twenty twenty-five. Pause the video.
+
+111
+00:26:01,971 --> 00:26:15,003
+First question. In two years, the cost is multiplied by one point two one. There are two periods, so we take the square root, one point one. The average rise is ten percent per year.
+
+112
+00:26:15,303 --> 00:26:31,691
+Second question. We multiply by one hundred and divide by one hundred and ten. The real cost is two hundred and twenty thousand francs of twenty twenty-three. Without inflation, the rise is only ten percent over two years, instead of twenty-one.
+
+113
+00:26:32,691 --> 00:26:47,877
+Third question. Over five quarters, the company counts twenty-eight, forty-two, fifty, thirty-six and thirty-six claims. Compute the centred moving average of order four for the third quarter. Is it above the trend? Pause the video.
+
+114
+00:26:56,177 --> 00:27:09,963
+We take half of the two edges, fourteen and eighteen. Fourteen, plus forty-two, plus fifty, plus thirty-six, plus eighteen, gives one hundred and sixty. We divide by four, and the trend is forty claims.
+
+115
+00:27:10,263 --> 00:27:19,448
+Fifty minus forty equals ten. The third quarter is ten claims above the trend. Well done, you have just solved the full exercise!
+
+116
+00:27:20,448 --> 00:27:30,340
+Let us sum up. To chain changes, we multiply the multipliers. The average rate comes from a root, never from a mean of percentages.
+
+117
+00:27:30,640 --> 00:27:40,965
+A base one hundred index compares a value with its base value. It reads directly from the base, and between two other dates, we divide the indices.
+
+118
+00:27:41,265 --> 00:27:51,592
+The Laspeyres index compares the cost of a fixed basket at two dates. A price index also takes us from a nominal value to a real value.
+
+119
+00:27:51,892 --> 00:28:02,273
+Finally, the moving average smooths the series. With an order equal to the length of the cycle, the seasons disappear, and the trend appears.
+
+120
+00:28:03,273 --> 00:28:10,372
+Key takeaway, in front of every percentage and every index, always ask which base it is compared with.
+
+121
+00:28:10,672 --> 00:28:28,537
+Now here is your question. Which price has gone up the most around you over the last five years? Give the old price and the new one in the comments, with the index you computed! If this episode helped you, like the video, share it and subscribe to follow the statistics path.
+
+122
+00:28:28,837 --> 00:28:41,601
+Thanks for watching this episode, and well done for making it to the end! In the next video, we will use all our tools together, to explore a dataset from A to Z. See you very soon!
