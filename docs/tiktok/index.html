@@ -1,0 +1,18 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Connexion TikTok · Actu-Basics Publication</title><link rel="stylesheet" href="../assets/css/main.css"></head><body><main id="contenu"><section class="section"><div class="narrow">
+<h1>Connexion TikTok · Actu-Basics Publication</h1>
+<p>Page de retour de l'outil interne de publication d'ACTU-BASICS (<a href="../confidentialite/">confidentialité</a>, <a href="../conditions/">conditions</a>). Elle n'enregistre rien et n'envoie rien : elle affiche seulement le code donné par TikTok.</p>
+<p lang="en">Redirect page of ACTU-BASICS' internal publishing tool. It stores and sends nothing; it only displays the code returned by TikTok.</p>
+<div id="resultat"></div>
+</div></section></main>
+<script>
+(function(){
+  var q=new URLSearchParams(location.search), r=document.getElementById('resultat');
+  function p(t){var e=document.createElement('p');e.textContent=t;r.appendChild(e);return e;}
+  if(q.get('error')){p('TikTok a refusé la connexion : '+q.get('error')+' '+(q.get('error_description')||''));return;}
+  var c=q.get('code'); if(!c){p('Aucun code reçu. / No code received.');return;}
+  p('Code reçu. Copie-le dans le formulaire du robot (il ne sert qu’une fois et expire en quelques minutes) :');
+  var t=document.createElement('textarea');t.value=c;t.readOnly=true;t.rows=3;t.style.width='100%';r.appendChild(t);
+  var b=document.createElement('button');b.textContent='Copier le code';b.onclick=function(){t.select();navigator.clipboard&&navigator.clipboard.writeText(c);b.textContent='Copié';};r.appendChild(b);
+  history.replaceState(null,'',location.pathname);
+})();
+</script></body></html>
