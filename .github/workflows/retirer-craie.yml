@@ -8,9 +8,18 @@ on:
     inputs:
       run_id:
         description: "Numéros des runs « Aperçu des contenus » ou « Shorts » à nettoyer, séparés par des espaces"
-        required: true
+        required: false
+        default: ""
       filtre:
         description: "Ne traiter que les artefacts dont le nom contient ce texte (vide : toutes les vidéos des runs)"
+        required: false
+        default: ""
+      branche:
+        description: "Ou : branche qui contient des vidéos (lots du robot) ; le résultat est un artefact, la branche ne change pas"
+        required: false
+        default: ""
+      dossier:
+        description: "Dossier de cette branche (ex. lot/stat-shorts)"
         required: false
         default: ""
 
@@ -20,6 +29,7 @@ permissions:
 
 jobs:
   liste:
+    if: inputs.run_id != ''
     runs-on: ubuntu-latest
     outputs:
       artefacts: ${{ steps.liste.outputs.artefacts }}
@@ -71,23 +81,43 @@ jobs:
         run: |
           set -euo pipefail
           echo "### ${{ matrix.artefact.nom }}" >> "$GITHUB_STEP_SUMMARY"
-          mapfile -d '' videos < <(find "$RUNNER_TEMP/rendu" -name '*.mp4' -print0 | sort -z)
-          (( ${#videos[@]} )) || { echo "::error::Aucune vidéo dans l'artefact"; exit 1; }
-          for v in "${videos[@]}"; do
-            options=()
-            [ -f "$(dirname "$v")/narration.wav" ] && options=(--narration "$(dirname "$v")/narration.wav")
-            rm -f "$RUNNER_TEMP/propre.mp4"
-            python outils/audio/retirer_craie.py "$v" "$RUNNER_TEMP/propre.mp4" "${options[@]}" | tee bilan.json
-            echo "- \`$(cat bilan.json)\`" >> "$GITHUB_STEP_SUMMARY"
-            [ -f "$RUNNER_TEMP/propre.mp4" ] || { echo "Aucun son de craie : vidéo inchangée."; continue; }
-            a=$(ffprobe -v error -select_streams v -show_entries stream=duration -of csv=p=0 "$v")
-            b=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$RUNNER_TEMP/propre.mp4")
-            python -c "import sys; a, b = map(float, sys.argv[1:]); sys.exit(abs(a - b) > 0.1)" "$a" "$b" \
-              || { echo "::error::Durée changée : $a s puis $b s"; exit 1; }
-            mv "$RUNNER_TEMP/propre.mp4" "$v"
-          done
+          bash outils/audio/nettoyer_dossier.sh "$RUNNER_TEMP/rendu"
       - uses: actions/upload-artifact@v4
         with:
           name: ${{ matrix.artefact.nom }}
+          path: ${{ runner.temp }}/rendu/
+          retention-days: 30
+
+  dossier-de-branche:
+    if: inputs.branche != '' && inputs.dossier != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    env:
+      BRANCHE: ${{ inputs.branche }}
+      DOSSIER: ${{ inputs.dossier }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: |
+          sudo apt-get update -q && sudo apt-get install -y -q ffmpeg > /dev/null
+          pip install -q numpy scipy
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.branche }}
+          path: source
+          sparse-checkout: ${{ inputs.dossier }}
+      - name: Nettoyer
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/rendu/$DOSSIER"
+          cp -r "source/$DOSSIER/." "$RUNNER_TEMP/rendu/$DOSSIER/"
+          echo "### $BRANCHE : $DOSSIER" >> "$GITHUB_STEP_SUMMARY"
+          bash outils/audio/nettoyer_dossier.sh "$RUNNER_TEMP/rendu"
+          echo "nom=sans-craie-$(echo "$DOSSIER" | tr -c 'A-Za-z0-9\n' '-')" >> "$GITHUB_ENV"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ env.nom }}
           path: ${{ runner.temp }}/rendu/
           retention-days: 30
