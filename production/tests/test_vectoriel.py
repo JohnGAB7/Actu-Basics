@@ -55,6 +55,11 @@ EXEMPLES = {
                         "moyennes": True, "axe": {"min": 0, "max": 20, "pas": 5}}, 4),
     "nuage_points": ({"points": [[2, 7], [4, 13], [6, 11], [8, 14], [10, 15]], "axe_x": {"min": 0, "max": 12, "pas": 2}, "axe_y": {"min": 4, "max": 18, "pas": 2}, "nom_x": "x", "nom_y": "y", "moyen": True,
                       "sens": {"forme": "allonge", "texte": "croissant"}, "r": True}, 5),
+    "erreur_standard_n": ({"mu": 20, "sigma": 12, "tailles": [36, 144, 576], "axe_x": {"min": 12, "max": 28, "pas": 2},
+                           "axe_n": {"min": 0, "max": 600, "pas": 100}, "axe_es": {"min": 0, "max": 3, "pas": 0.5}}, 3),
+    "sondages_repetes": ({"p": 0.5, "n": 400, "oui": [194, 188, 224, 205, 201], "axe": {"min": 38, "max": 62, "pas": 4}}, 4),
+    "marge_sondage": ({"p": 0.54, "tailles": [400, 1600], "seuil": 50, "axe": {"min": 46, "max": 62, "pas": 2}}, 3),
+    "variance_proportion": ({"lectures": [0.1, 0.3]}, 3),
     "covariance_rectangles": ({"points": [[2, 7], [4, 13], [6, 11], [8, 14], [10, 15]], "axe_x": {"min": 0, "max": 12, "pas": 2}, "axe_y": {"min": 4, "max": 18, "pas": 2}, "nom_x": "x", "nom_y": "y"}, 4),
     "correlation_curseur": ({"valeurs": [1, 0, -0.9], "textes": ["a", "b", "c"]}, 3),
     "point_isole": ({"points": [[2, 7], [4, 13], [6, 11], [8, 14], [10, 15]], "vers": [12, 5], "axe_x": {"min": 0, "max": 12, "pas": 2}, "axe_y": {"min": 4, "max": 18, "pas": 2}, "nom_x": "x", "nom_y": "y"}, 3),
@@ -190,6 +195,10 @@ def test_chaque_animation_a_un_exemple_et_un_nombre_d_etapes(nom):
     ("nettoyer_table", {**EXEMPLES["nettoyer_table"][0], "doublon": [0, 2]}),
     ("nettoyer_table", {**EXEMPLES["nettoyer_table"][0], "manquante": 5}),
     ("nettoyer_table", {**EXEMPLES["nettoyer_table"][0], "corriger": {"ligne": 0, "colonne": 1, "valeur": "3"}}),
+    ("erreur_standard_n", {**EXEMPLES["erreur_standard_n"][0], "tailles": [144, 36]}),
+    ("sondages_repetes", {**EXEMPLES["sondages_repetes"][0], "oui": [0, 188, 224, 205, 201]}),
+    ("marge_sondage", {**EXEMPLES["marge_sondage"][0], "seuil": 70}),
+    ("variance_proportion", {"lectures": [0.5]}),
     ("groupes_sur_droite", {**EXEMPLES["groupes_sur_droite"][0], "groupes": EXEMPLES["groupes_sur_droite"][0]["groupes"][::-1]}),
     ("groupes_sur_droite", {**EXEMPLES["groupes_sur_droite"][0], "groupes": EXEMPLES["groupes_sur_droite"][0]["groupes"][:1]}),
     ("droite_prediction", {**EXEMPLES["droite_prediction"][0], "predire": 11}),
@@ -356,7 +365,7 @@ def test_correlation_curseur_a_exactement_le_r_annonce():
     faux = types.ModuleType("rendu_manim")
     for c in ("ALERTE", "BLANC", "BLEU", "CASE", "ENCRE", "GRIS", "OR"):
         setattr(faux, c, "#" + c)
-    noms = ("rendu_manim", "animations", "liaisons", "exploration")      # animations.py charge les autres modules
+    noms = ("rendu_manim", "animations", "liaisons", "exploration", "sondages")      # animations.py charge les autres modules
     avant = {n: sys.modules.pop(n, None) for n in noms}
     sys.modules["rendu_manim"] = faux
     sys.path.insert(0, str(dossier))
@@ -372,6 +381,16 @@ def test_correlation_curseur_a_exactement_le_r_annonce():
     for r in (1, 0.85, 0.4, 0, -0.9):
         pts = [[a, r * a + (1 - r * r) ** 0.5 * b] for a, b in zip(x, e)]
         assert module.correlation(pts) == pytest.approx(r, abs=1e-9)
+
+
+def test_marge_d_erreur_valeurs_du_cours():
+    """Vidéo 33 : marges annoncées dans la fiche, jamais au-dessus de 1/racine de n."""
+    from lmec.manga.vectoriel.catalogue_sondages import marge
+    assert 100 * marge(0.54, 400) == pytest.approx(4.9, abs=0.05)
+    assert 100 * marge(0.54, 1600) == pytest.approx(2.4, abs=0.05)
+    assert 100 * marge(0.2, 400) == pytest.approx(3.92)
+    assert 100 * marge(0.64, 1000) == pytest.approx(3.0, abs=0.05)
+    assert all(marge(k / 20, n) <= n ** -0.5 for k in range(21) for n in (100, 400, 1000))
 
 
 def test_variance_ecart_type_et_division_par_n_moins_1():
