@@ -411,8 +411,8 @@ def page_calcul(d: dict, lg: str) -> Plan:
         pos_sfx = (cx + cw / 2 + 20 + sfx.width / 2, yr)
     elif yr + ch / 2 + 20 + sfx.height < A[3] - 10:       # sinon dessous
         pos_sfx = (cx, yr + ch / 2 + 10 + sfx.height / 2)
-    else:                                                 # sinon au-dessus, calé sur le bord droit de la case
-        pos_sfx = (A[2] - 20 - sfx.width / 2, yr - ch / 2 - sfx.height / 2 + 10)
+    else:                                                 # sinon à cheval sur la gouttière de droite, à la hauteur de la
+        pos_sfx = (A[2] + 10, yr - ch / 2 + 15)           # carte : ne masque plus la fin de l'avant-dernière ligne
     p.elements += [
         carte,
         Element(sfx, pos_sfx,
@@ -561,6 +561,10 @@ def construire(page: dict, langue: str) -> Plan:
         raise PageInvalide(f"page « {t} » : champ obligatoire manquant {exc}") from exc
     if page.get("pause_debut"):               # silence avant la première réplique (jingle d'ouverture)
         p.avant = float(page["pause_debut"])
+    for k, s in (page.get("pauses") or {}).items():   # {réplique: secondes} : pause de réflexion sur toute page
+        if not 0 <= int(k) < len(p.repliques):
+            raise PageInvalide(f"pauses : réplique {k} inexistante")
+        p.pauses[int(k)] = p.pauses.get(int(k), 0.0) + float(s)
     if page.get("pause_fin"):                 # silence après la dernière réplique (jingle de fin)
         k = len(p.repliques) - 1
         p.pauses[k] = p.pauses.get(k, 0.0) + float(page["pause_fin"])

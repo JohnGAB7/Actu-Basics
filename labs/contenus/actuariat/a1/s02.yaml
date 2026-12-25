@@ -457,21 +457,76 @@ etapes:
 
   - type: code
     titre: "À toi de coder"
-    minutes: 8
-    intro: "Écris le corps des trois fonctions, sans IA. Les tests doivent tous passer."
+    minutes: 15
+    intro: >-
+      Tu vas faire calculer par Python un taux nominal, un taux effectif et une annuité payable $m$ fois par an. Si tu
+      n'as jamais codé, lis d'abord le mode d'emploi ci-dessous : tout ce dont tu as besoin y est. Écris sans IA ; les
+      indices sont là si tu bloques.
     fichier: exercices/a1/s02_taux.py
+    enonce:
+      - p: >-
+          Actu-Basics Assurance, une entreprise fictive, verse une rente de 1 € par an pendant 10 ans, en 12 mensualités de
+          $\frac{1}{12}$, au taux annuel effectif de 4 % (étape « À la main ») :
+      - donnees:
+          entetes: ['$i$', '$m$', '$n$']
+          lignes: [['0,04', '12', '10']]
+      - p: >-
+          En Python, une racine $m$-ième s'écrit comme une puissance fractionnaire : $(1 + i)^{1/m}$ devient
+          <code>(1 + i) ** (1 / m)</code>. Un argument comme <code>due=False</code> a une valeur par défaut : on peut
+          l'omettre, ou écrire <code>due=True</code> pour des paiements en début de période.
+    fonctions:
+      - signature: "nominal_rate(i, m)"
+        role: "Calcule le taux nominal $i^{(m)}$ convertible $m$ fois par an, équivalent au taux effectif $i$."
+        recoit: "Le taux annuel effectif <code>i</code> et le nombre de périodes par an <code>m</code>."
+        renvoie: "Le nombre $i^{(m)} = m \\times ((1 + i)^{1/m} - 1)$."
+        exemple: "<code>nominal_rate(0.04, 12)</code> renvoie environ <code>0.0392849</code>."
+      - signature: "effective_rate(i_m, m)"
+        role: "Fait le chemin inverse : du taux nominal au taux effectif."
+        recoit: "Le taux nominal <code>i_m</code> et <code>m</code>."
+        renvoie: "Le nombre $(1 + \\frac{i^{(m)}}{m})^m - 1$."
+        exemple: "<code>effective_rate(0.06, 12)</code> renvoie environ <code>0.0616778</code>."
+      - signature: "annuity_mthly(n, i, m, due=False)"
+        role: "Calcule la valeur actuelle de 1 par an pendant <code>n</code> ans, versé en <code>m</code> paiements de $\\frac{1}{m}$."
+        recoit: "<code>n</code>, <code>i</code>, <code>m</code>, et <code>due</code> : <code>False</code> pour des paiements en fin de période, <code>True</code> en début."
+        renvoie: "$a^{(m)}_{\\overline{n}|}$ ou, si <code>due</code>, $\\ddot{a}^{(m)}_{\\overline{n}|}$."
+        exemple: "<code>annuity_mthly(10, 0.04, 12)</code> renvoie environ <code>8.25854</code>."
+    exemple:
+      texte: >-
+        Deux fonctions proches, entièrement résolues : le taux par période $j = (1 + i)^{1/m} - 1$, et la valeur actuelle
+        de <code>count</code> paiements égaux au taux par période $j$, en fin de période.
+      python: |
+        def period_rate(i, m):
+            """Taux par période j, équivalent au taux annuel effectif i : (1 + i) ** (1 / m) - 1."""
+            return (1 + i) ** (1 / m) - 1
+
+        def pv_level(payment, j, count):
+            """Valeur actuelle de count paiements égaux, en fin de période, au taux par période j."""
+            total = 0
+            for k in range(1, count + 1):
+                total = total + payment * (1 + j) ** (-k)
+            return total
+
+        j = period_rate(0.04, 12)
+        print(j)                       # 0.0032737... par mois
+        print((1 + j) ** 12)           # 1.04 : douze mois font bien un an à 4 %
+        print(pv_level(100, 0.01, 12)) # 1125.50... : 12 mensualités de 100 à 1 % par mois
+      explication:
+        - "<code>1 / m</code> vaut <code>0.0833...</code> pour $m = 12$ : <code>** (1 / m)</code> calcule la racine douzième."
+        - "Le contrôle <code>(1 + j) ** 12</code> redonne 1,04 : le taux par période est bien équivalent au taux annuel."
+        - "<code>pv_level</code> actualise chaque paiement au taux par période : c'est une annuité certaine du module A1 s01, comptée en mois au lieu d'années."
+        - "Une condition s'écrit <code>if due:</code> ; le bloc décalé en dessous ne s'exécute que si <code>due</code> vaut <code>True</code>."
     depart: |
       def nominal_rate(i, m):
           """i^(m): the nominal rate convertible m times a year, equivalent to the effective rate i."""
-          raise NotImplementedError
+          raise NotImplementedError   # efface cette ligne et écris ton calcul
 
       def effective_rate(i_m, m):
           """The annual effective rate equivalent to the nominal rate i_m convertible m times a year."""
-          raise NotImplementedError
+          raise NotImplementedError   # efface cette ligne et écris ton calcul
 
       def annuity_mthly(n, i, m, due=False):
           """Present value of 1 a year for n years, paid in m instalments of 1/m (in arrears, or in advance if due)."""
-          raise NotImplementedError
+          raise NotImplementedError   # efface cette ligne et écris ton calcul
     tests:
       - {nom: '$i^{(12)}$ vaut 0,0392849 à 4 %', expr: "abs(nominal_rate(0.04, 12) - 0.0392849) < 1e-7"}
       - {nom: '6 % mensuel vaut 6,1678 % effectif', expr: "abs(effective_rate(0.06, 12) - 0.0616778) < 1e-7"}
@@ -479,6 +534,33 @@ etapes:
       - {nom: '$a^{(12)}_{\overline{10}|}$ vaut 8,25854 à 4 %', expr: "abs(annuity_mthly(10, 0.04, 12) - 8.25854) < 0.00001"}
       - {nom: '$\ddot{a}^{(12)}_{\overline{10}|}$ vaut 8,28558 à 4 %', expr: "abs(annuity_mthly(10, 0.04, 12, due=True) - 8.28558) < 0.00001"}
       - {nom: 'Avec $m = 1$, on retrouve $a_{\overline{10}|} = 8{,}11090$', expr: "abs(annuity_mthly(10, 0.04, 1) - 8.11090) < 0.00001"}
+    indices:
+      - "<code>nominal_rate</code> : $m$ fois le taux par période, soit <code>m * period_rate(i, m)</code>, en recopiant <code>period_rate</code>."
+      - "<code>effective_rate</code> : le taux par période vaut <code>i_m / m</code> ; on le compose sur $m$ périodes et on retire 1."
+      - "<code>annuity_mthly</code> : <code>pv_level(1 / m, period_rate(i, m), n * m)</code> ; si <code>due</code>, chaque paiement arrive une période plus tôt : multiplie par <code>1 + j</code>."
+    solution:
+      python: |
+        def nominal_rate(i, m):
+            """i^(m): the nominal rate convertible m times a year, equivalent to the effective rate i."""
+            return m * ((1 + i) ** (1 / m) - 1)
+
+        def effective_rate(i_m, m):
+            """The annual effective rate equivalent to the nominal rate i_m convertible m times a year."""
+            return (1 + i_m / m) ** m - 1
+
+        def annuity_mthly(n, i, m, due=False):
+            """Present value of 1 a year for n years, paid in m instalments of 1/m (in arrears, or in advance if due)."""
+            j = (1 + i) ** (1 / m) - 1
+            total = 0
+            for k in range(1, n * m + 1):
+                total = total + (1 / m) * (1 + j) ** (-k)
+            if due:
+                total = total * (1 + j)
+            return total
+      explication:
+        - "<code>nominal_rate(0.04, 12)</code> : $12 \\times 0{,}0032737 \\approx 0{,}0392849$, un peu moins que 4 %, car les intérêts mensuels se capitalisent."
+        - "<code>effective_rate(0.06, 12)</code> : $(1 + 0{,}005)^{12} - 1 \\approx 0{,}0616778$ ; l'aller-retour avec <code>nominal_rate</code> redonne le taux de départ."
+        - "<code>annuity_mthly(10, 0.04, 12)</code> : 120 paiements de $\\frac{1}{12}$, soit $8{,}25854$ ; avec $m = 1$, on retrouve $a_{\\overline{10}|} = 8{,}11090$."
 
   - type: vocabulaire
     titre: "Vocabulary"

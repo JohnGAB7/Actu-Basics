@@ -188,21 +188,76 @@ etapes:
 
   - type: code
     titre: "À toi de coder"
-    minutes: 8
-    intro: "Écris le corps des trois fonctions, sans IA. Les tests doivent tous passer."
+    minutes: 15
+    intro: >-
+      Tu vas faire calculer par Python le prix d'une obligation, à un taux de rendement puis avec une courbe de taux
+      spot, et les taux à terme que cette courbe implique. Si tu n'as jamais codé, lis d'abord le mode d'emploi
+      ci-dessous : tout ce dont tu as besoin y est. Écris sans IA ; les indices sont là si tu bloques.
     fichier: exercices/a1/s05_obligations.py
+    enonce:
+      - p: >-
+          Actu-Basics Assurance, une entreprise fictive, place ses réserves en obligations de nominal 1 000 € à coupon
+          annuel de 5 % (étape « À la main »). La courbe des taux spot à 1, 2 et 3 ans et le rendement de l'obligation
+          à 5 ans :
+      - donnees:
+          entetes: ['$s_1$', '$s_2$', '$s_3$', '$y$']
+          lignes: [['0,03', '0,035', '0,04', '0,04']]
+      - p: >-
+          En Python, la liste <code>spot = [0.03, 0.035, 0.04]</code> se lit par position à partir de 0 :
+          <code>spot[0]</code> est le taux à 1 an, donc le taux de la date <code>t</code> est <code>spot[t - 1]</code>.
+          <code>len(spot)</code> donne le nombre de taux.
+    fonctions:
+      - signature: "bond_price(face, coupon_rate, n, y)"
+        role: "Calcule le prix d'une obligation qui verse <code>coupon_rate × face</code> en fin d'années 1 à $n$, puis le nominal à la date $n$."
+        recoit: "Le nominal <code>face</code>, le taux de coupon, la durée <code>n</code> et le rendement <code>y</code>."
+        renvoie: "Le nombre $C \\times a_{\\overline{n}|y} + F \\times (1 + y)^{-n}$."
+        exemple: "<code>bond_price(1000, 0.05, 5, 0.04)</code> renvoie environ <code>1044.52</code>."
+      - signature: "price_from_spot(cash_flows, spot)"
+        role: "Calcule le prix de flux <code>{date: montant}</code> en actualisant chacun à son propre taux spot."
+        recoit: "Le dictionnaire des flux et la liste des taux spot."
+        renvoie: "Le nombre $\\sum_t \\text{montant}_t \\times (1 + s_t)^{-t}$."
+        exemple: "<code>price_from_spot({1: 50, 2: 50, 3: 1050}, [0.03, 0.035, 0.04])</code> renvoie environ <code>1028.67</code>."
+      - signature: "forward_rates(spot)"
+        role: "Calcule les taux à terme à un an $f_{t-1,\\,t}$ impliqués par la courbe spot."
+        recoit: "La liste des taux spot."
+        renvoie: "La liste $[f_{0,\\,1},\\, f_{1,\\,2},\\, \\dots]$, de même longueur que <code>spot</code>."
+        exemple: "<code>forward_rates([0.03, 0.035, 0.04])</code> renvoie environ <code>[0.03, 0.0400243, 0.0500726]</code>."
+    exemple:
+      texte: >-
+        Deux fonctions proches, entièrement résolues : le prix d'une obligation zéro-coupon (un seul flux, le nominal) au
+        taux spot de sa date, et le facteur d'accumulation d'un placement à la date $t$ avec la courbe spot.
+      python: |
+        def zero_coupon_price(face, t, spot):
+            """Prix d'un nominal versé à la date t, actualisé au taux spot de cette date."""
+            s = spot[t - 1]                    # la position t - 1 contient le taux de la date t
+            return face * (1 + s) ** (-t)
+
+        def accumulation(t, spot):
+            """Ce que devient 1 € placé de la date 0 à la date t, au taux spot s_t."""
+            return (1 + spot[t - 1]) ** t
+
+        spot = [0.03, 0.035, 0.04]
+        print(zero_coupon_price(100, 2, spot))  # 94.2595... = 100 / 1,035²
+        print(accumulation(2, spot))            # 1.071225 = 1,035²
+        print(accumulation(1, spot))            # 1.03
+        print(len(spot))                        # 3
+      explication:
+        - "Une obligation à coupons est une somme de zéro-coupons : un par flux, chacun actualisé à son propre taux."
+        - "Le taux à terme $f_{1,\\,2}$ est le taux qui relie les placements à 1 et à 2 ans : $(1 + s_1) \\times (1 + f_{1,\\,2}) = (1 + s_2)^2$, sinon l'un des deux placements gagnerait toujours."
+        - "D'où $1 + f_{t-1,\\,t} = \\frac{(1 + s_t)^t}{(1 + s_{t-1})^{t-1}}$, c'est-à-dire <code>accumulation(t, spot) / accumulation(t - 1, spot)</code>."
+        - "Pour $t = 1$, il n'y a rien avant : $(1 + s_0)^0 = 1$, donc $f_{0,\\,1} = s_1$."
     depart: |
       def bond_price(face, coupon_rate, n, y):
           """Price of a bond paying coupon_rate * face at the end of years 1 .. n, then face, at yield y."""
-          raise NotImplementedError
+          raise NotImplementedError   # efface cette ligne et écris ton calcul
 
       def price_from_spot(cash_flows, spot):
           """Price of {time: amount} using spot rates: spot[t - 1] is the rate for time t."""
-          raise NotImplementedError
+          raise NotImplementedError   # efface cette ligne et écris ton calcul
 
       def forward_rates(spot):
-          """One-year forward rates [f(0,1), f(1,2), ...] implied by the spot rates."""
-          raise NotImplementedError
+          """One-year forward rates [f(0, 1), f(1, 2), ...] implied by the spot rates."""
+          raise NotImplementedError   # efface cette ligne et écris ton calcul
     tests:
       - {nom: 'Prix de 1 044,52 € à 4 %', expr: "abs(bond_price(1000, 0.05, 5, 0.04) - 1044.52) < 0.005"}
       - {nom: 'Au pair quand coupon = rendement', expr: "abs(bond_price(1000, 0.05, 5, 0.05) - 1000) < 1e-9"}
@@ -210,6 +265,39 @@ etapes:
       - {nom: 'Prix de 1 028,67 € avec la courbe spot', expr: "abs(price_from_spot({1: 50, 2: 50, 3: 1050}, [0.03, 0.035, 0.04]) - 1028.67) < 0.005"}
       - {nom: 'Taux à terme 3 %, 4,0024 %, 5,0073 %', expr: "all(abs(a - b) < 1e-6 for a, b in zip(forward_rates([0.03, 0.035, 0.04]), [0.03, 0.0400243, 0.0500726]))"}
       - {nom: 'Courbe plate : taux à terme constants', expr: "all(abs(f - 0.04) < 1e-12 for f in forward_rates([0.04] * 5))"}
+    indices:
+      - "<code>bond_price</code> : boucle sur <code>k</code> de 1 à $n$ en ajoutant <code>coupon_rate * face * (1 + y) ** (-k)</code>, puis ajoute <code>face * (1 + y) ** (-n)</code>."
+      - "<code>price_from_spot</code> : <code>for t, amount in cash_flows.items():</code> et ajoute <code>amount * (1 + spot[t - 1]) ** (-t)</code>."
+      - "<code>forward_rates</code> : pour <code>t</code> de 1 à <code>len(spot)</code>, calcule <code>accumulation(t, spot) / accumulation(t - 1, spot) - 1</code> ; pour <code>t = 1</code>, le dénominateur vaut 1."
+    solution:
+      python: |
+        def bond_price(face, coupon_rate, n, y):
+            """Price of a bond paying coupon_rate * face at the end of years 1 .. n, then face, at yield y."""
+            price = 0
+            for k in range(1, n + 1):
+                price = price + coupon_rate * face * (1 + y) ** (-k)
+            return price + face * (1 + y) ** (-n)
+
+        def price_from_spot(cash_flows, spot):
+            """Price of {time: amount} using spot rates: spot[t - 1] is the rate for time t."""
+            price = 0
+            for t, amount in cash_flows.items():
+                price = price + amount * (1 + spot[t - 1]) ** (-t)
+            return price
+
+        def forward_rates(spot):
+            """One-year forward rates [f(0, 1), f(1, 2), ...] implied by the spot rates."""
+            rates = []
+            previous = 1                       # (1 + s_0)^0 = 1
+            for t in range(1, len(spot) + 1):
+                current = (1 + spot[t - 1]) ** t
+                rates.append(current / previous - 1)
+                previous = current
+            return rates
+      explication:
+        - "<code>bond_price(1000, 0.05, 5, 0.04)</code> : coupons $50 \\times a_{\\overline{5}|} \\approx 222{,}59$ € et nominal $1\\,000 \\times 1{,}04^{-5} \\approx 821{,}93$ €, total $1\\,044{,}52$ € ; au-dessus du pair car le coupon (5 %) dépasse le rendement (4 %)."
+        - "<code>price_from_spot</code> : $\\frac{50}{1{,}03} + \\frac{50}{1{,}035^2} + \\frac{1\\,050}{1{,}04^3} \\approx 1\\,028{,}67$ €."
+        - "<code>forward_rates</code> : $f_{1,\\,2} = \\frac{1{,}035^2}{1{,}03} - 1 \\approx 4{,}0024$ % ; quand la courbe monte, les taux à terme sont au-dessus des taux spot."
 
   - type: vocabulaire
     titre: "Vocabulary"
@@ -274,7 +362,7 @@ fiche:
       - titre: "4. Courbe spot et taux à terme"
         contenu: "Une courbe spot est un ensemble de taux zéro-coupon par échéance. Sous capitalisation annuelle effective et absence d'arbitrage, investir jusqu'à deux ans doit avoir la même valeur qu'investir un an puis réinvestir un an au taux à terme implicite. Le forward est un taux mathématiquement implicite dans la courbe, pas nécessairement une prévision du taux futur. Les taux peuvent être interpolés pour des échéances absentes, mais la méthode d'interpolation doit être annoncée."
         formules:
-          - formule: '(1+s_2)^2=(1+s_1)(1+f_{1,2})'
+          - formule: '(1+s_2)^2=(1+s_1)(1+f_{1,\\,2})'
             explication: "Équivalence de placements sur deux ans et d'un placement suivi d'un taux à terme."
           - formule: '1+f_{t-1,t}=\frac{(1+s_t)^t}{(1+s_{t-1})^{t-1}}'
             explication: "Taux à terme annuel entre les dates t−1 et t, avec s_0=0."

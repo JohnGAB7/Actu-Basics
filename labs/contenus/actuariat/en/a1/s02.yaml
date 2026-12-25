@@ -376,7 +376,71 @@ etapes:
       $1 - v^{10} = 0.324436$, so $a^{(12)}_{\overline{10}|} = 0.324436 / 0.039285 = 8.2585$ and $\ddot{a}^{(12)}_{\overline{10}|} = 0.324436 / 0.039157 = 8.2856$.
 
   - titre: "Your turn to code"
-    intro: "Write the body of the three functions, without AI. All the tests must pass."
+    intro: >-
+      You will have Python compute a nominal rate, an effective rate and an annuity payable $m$ times a year. If you have
+      never coded, read the user guide below first: everything you need is there. Write without AI; the hints are there if
+      you get stuck.
+    enonce:
+      - p: >-
+          Actu-Basics Insurance, a fictitious company, pays an annuity of €1 a year for 10 years, in 12 monthly payments of
+          $\frac{1}{12}$, at an annual effective rate of 4% (“By hand” step):
+      - donnees:
+          entetes: ['$i$', '$m$', '$n$']
+          lignes: [['0.04', '12', '10']]
+      - p: >-
+          In Python, an $m$-th root is written as a fractional power: $(1 + i)^{1/m}$ becomes <code>(1 + i) ** (1 / m)</code>.
+          An argument such as <code>due=False</code> has a default value: you can leave it out, or write <code>due=True</code>
+          for payments at the start of each period.
+    fonctions:
+      - role: "Computes the nominal rate $i^{(m)}$ convertible $m$ times a year, equivalent to the effective rate $i$."
+        recoit: "The annual effective rate <code>i</code> and the number of periods a year <code>m</code>."
+        renvoie: "The number $i^{(m)} = m \\times ((1 + i)^{1/m} - 1)$."
+        exemple: "<code>nominal_rate(0.04, 12)</code> returns about <code>0.0392849</code>."
+      - role: "Goes the other way: from the nominal rate to the effective rate."
+        recoit: "The nominal rate <code>i_m</code> and <code>m</code>."
+        renvoie: "The number $(1 + \\frac{i^{(m)}}{m})^m - 1$."
+        exemple: "<code>effective_rate(0.06, 12)</code> returns about <code>0.0616778</code>."
+      - role: "Computes the present value of 1 a year for <code>n</code> years, paid in <code>m</code> payments of $\\frac{1}{m}$."
+        recoit: "<code>n</code>, <code>i</code>, <code>m</code>, and <code>due</code>: <code>False</code> for payments at the end of each period, <code>True</code> at the start."
+        renvoie: "$a^{(m)}_{\\overline{n}|}$ or, if <code>due</code>, $\\ddot{a}^{(m)}_{\\overline{n}|}$."
+        exemple: "<code>annuity_mthly(10, 0.04, 12)</code> returns about <code>8.25854</code>."
+    exemple:
+      texte: >-
+        Two close functions, fully solved: the rate per period $j = (1 + i)^{1/m} - 1$, and the present value of
+        <code>count</code> equal payments at the rate per period $j$, at the end of each period.
+      python: |
+        def period_rate(i, m):
+            """Rate per period j, equivalent to the annual effective rate i: (1 + i) ** (1 / m) - 1."""
+            return (1 + i) ** (1 / m) - 1
+
+        def pv_level(payment, j, count):
+            """Present value of count equal payments, at the end of each period, at the rate per period j."""
+            total = 0
+            for k in range(1, count + 1):
+                total = total + payment * (1 + j) ** (-k)
+            return total
+
+        j = period_rate(0.04, 12)
+        print(j)                       # 0.0032737... a month
+        print((1 + j) ** 12)           # 1.04: twelve months do make one year at 4%
+        print(pv_level(100, 0.01, 12)) # 1125.50...: 12 monthly payments of 100 at 1% a month
+      explication:
+        - "<code>1 / m</code> is <code>0.0833...</code> for $m = 12$: <code>** (1 / m)</code> computes the twelfth root."
+        - "The check <code>(1 + j) ** 12</code> gives 1.04 back: the rate per period is indeed equivalent to the annual rate."
+        - "<code>pv_level</code> discounts each payment at the rate per period: it is an annuity-certain from module A1 s01, counted in months instead of years."
+        - "A condition is written <code>if due:</code>; the indented block below it only runs if <code>due</code> is <code>True</code>."
+    depart: |
+      def nominal_rate(i, m):
+          """i^(m): the nominal rate convertible m times a year, equivalent to the effective rate i."""
+          raise NotImplementedError   # delete this line and write your calculation
+
+      def effective_rate(i_m, m):
+          """The annual effective rate equivalent to the nominal rate i_m convertible m times a year."""
+          raise NotImplementedError   # delete this line and write your calculation
+
+      def annuity_mthly(n, i, m, due=False):
+          """Present value of 1 a year for n years, paid in m instalments of 1/m (in arrears, or in advance if due)."""
+          raise NotImplementedError   # delete this line and write your calculation
     tests:
       - {nom: '$i^{(12)}$ is 0.0392849 at 4%'}
       - {nom: '6% monthly is 6.1678% effective'}
@@ -384,6 +448,33 @@ etapes:
       - {nom: '$a^{(12)}_{\overline{10}|}$ is 8.25854 at 4%'}
       - {nom: '$\ddot{a}^{(12)}_{\overline{10}|}$ is 8.28558 at 4%'}
       - {nom: 'With $m = 1$, we get back $a_{\overline{10}|} = 8.11090$'}
+    indices:
+      - "<code>nominal_rate</code>: $m$ times the rate per period, that is <code>m * period_rate(i, m)</code>, copying <code>period_rate</code> into your file."
+      - "<code>effective_rate</code>: the rate per period is <code>i_m / m</code>; compound it over $m$ periods and take 1 away."
+      - "<code>annuity_mthly</code>: <code>pv_level(1 / m, period_rate(i, m), n * m)</code>; if <code>due</code>, each payment comes one period earlier: multiply by <code>1 + j</code>."
+    solution:
+      python: |
+        def nominal_rate(i, m):
+            """i^(m): the nominal rate convertible m times a year, equivalent to the effective rate i."""
+            return m * ((1 + i) ** (1 / m) - 1)
+
+        def effective_rate(i_m, m):
+            """The annual effective rate equivalent to the nominal rate i_m convertible m times a year."""
+            return (1 + i_m / m) ** m - 1
+
+        def annuity_mthly(n, i, m, due=False):
+            """Present value of 1 a year for n years, paid in m instalments of 1/m (in arrears, or in advance if due)."""
+            j = (1 + i) ** (1 / m) - 1
+            total = 0
+            for k in range(1, n * m + 1):
+                total = total + (1 / m) * (1 + j) ** (-k)
+            if due:
+                total = total * (1 + j)
+            return total
+      explication:
+        - "<code>nominal_rate(0.04, 12)</code>: $12 \\times 0.0032737 \\approx 0.0392849$, a little less than 4%, because monthly interest compounds."
+        - "<code>effective_rate(0.06, 12)</code>: $(1 + 0.005)^{12} - 1 \\approx 0.0616778$; the round trip with <code>nominal_rate</code> gives the starting rate back."
+        - "<code>annuity_mthly(10, 0.04, 12)</code>: 120 payments of $\\frac{1}{12}$, that is $8.25854$; with $m = 1$, we get $a_{\\overline{10}|} = 8.11090$ back."
 
   - titre: "Vocabulary"
     intro: "Tap a card: the French term and a job-interview sentence."
