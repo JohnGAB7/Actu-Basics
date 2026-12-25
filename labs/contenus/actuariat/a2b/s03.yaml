@@ -382,21 +382,77 @@ etapes:
 
   - type: code
     titre: "À toi de coder"
-    minutes: 8
-    intro: "Écris le corps des trois fonctions, sans IA. Les tests doivent tous passer."
+    minutes: 15
+    intro: >-
+      Tu vas faire calculer par Python des intervalles de confiance, pour une moyenne et pour une proportion, puis le
+      nombre de contrats nécessaire pour une marge donnée. Si tu n'as jamais codé, lis d'abord le mode d'emploi
+      ci-dessous : tout ce dont tu as besoin y est. Écris sans IA ; les indices sont là si tu bloques.
     fichier: exercices/a2b/s03_intervalles.py
+    enonce:
+      - p: >-
+          Actu-Basics Assurance, une entreprise fictive, a observé 120 sinistres sur 2 000 contrats ; elle veut un
+          intervalle à 95 % ($z = 1{,}96$) pour la fréquence (étape « À la main ») :
+      - donnees:
+          entetes: ['Contrats', 'Sinistres']
+          lignes: [['2 000', '120']]
+      - p: >-
+          Pour la moyenne de ses 8 montants de sinistres, on prendra le quantile de Student $q = 2{,}364624$ (7 degrés de
+          liberté, 95 %). En Python, <code>math.ceil(x)</code> arrondit au-dessus : <code>math.ceil(2166.66)</code> donne
+          <code>2167</code>.
+    fonctions:
+      - signature: "mean_ci(xs, q)"
+        role: "Calcule l'intervalle de confiance de la moyenne."
+        recoit: "La liste des observations et le quantile <code>q</code>."
+        renvoie: "Le couple $\\left(\\bar{x} - q \\times \\frac{s}{\\sqrt{n}},\\; \\bar{x} + q \\times \\frac{s}{\\sqrt{n}}\\right)$, avec $s$ l'écart type sans biais."
+        exemple: "Sur les 8 sinistres avec $q = 2{,}364624$, renvoie environ <code>(776.67, 2985.83)</code>."
+      - signature: "proportion_ci(k, n, z=1.96)"
+        role: "Calcule l'intervalle de confiance d'une proportion par l'approximation normale."
+        recoit: "Le nombre d'événements <code>k</code>, le nombre d'observations <code>n</code> et <code>z</code>."
+        renvoie: "Le couple $\\hat{p} \\mp z \\times \\sqrt{\\frac{\\hat{p} \\times (1 - \\hat{p})}{n}}$, avec $\\hat{p} = k / n$."
+        exemple: "<code>proportion_ci(120, 2000)</code> renvoie environ <code>(0.04959, 0.07041)</code>."
+      - signature: "sample_size(p, margin, z=1.96)"
+        role: "Calcule le plus petit nombre entier de contrats pour lequel la marge ne dépasse pas <code>margin</code>."
+        recoit: "La proportion <code>p</code>, la marge voulue et <code>z</code>."
+        renvoie: "L'entier $\\left\\lceil \\frac{z^2 \\times p \\times (1 - p)}{\\text{marge}^2} \\right\\rceil$."
+        exemple: "<code>sample_size(0.06, 0.01)</code> renvoie <code>2167</code>."
+    exemple:
+      texte: >-
+        Deux fonctions proches, entièrement résolues : l'écart type sans biais d'un échantillon (vu à la séance 1), et la
+        marge d'erreur d'une proportion.
+      python: |
+        import math
+
+        def sample_sd(xs):
+            """Écart type sans biais s."""
+            m = sum(xs) / len(xs)
+            total = 0
+            for x in xs:
+                total = total + (x - m) ** 2
+            return math.sqrt(total / (len(xs) - 1))
+
+        def margin_proportion(p_hat, n, z=1.96):
+            """Demi-largeur de l'intervalle d'une proportion."""
+            return z * math.sqrt(p_hat * (1 - p_hat) / n)
+
+        print(sample_sd([3, 7, 1, 9, 4]))          # 3.1937... = racine de 10,2
+        print(margin_proportion(0.5, 100))         # 0.098 : ±9,8 points sur 100 observations
+        print(margin_proportion(120 / 2000, 2000)) # 0.0104... : ±1,04 point
+      explication:
+        - "Un intervalle de confiance est l'estimation, plus ou moins une marge : quantile fois erreur type."
+        - "Pour une proportion, l'erreur type est $\\sqrt{\\frac{\\hat{p} \\times (1 - \\hat{p})}{n}}$, car le nombre d'événements suit une binomiale de variance $n \\times p \\times (1 - p)$, et $\\hat{p}$ divise par $n$, ce qui divise la variance par $n^2$."
+        - "Pour trouver $n$, on résout $z \\times \\sqrt{\\frac{p \\times (1 - p)}{n}} \\le \\text{marge}$ : en élevant au carré, $n \\ge \\frac{z^2 \\times p \\times (1 - p)}{\\text{marge}^2}$, puis on arrondit au-dessus."
     depart: |
       def mean_ci(xs, q):
           """(low, high) interval for the mean: mean -/+ q * s / sqrt(n), with s the unbiased standard deviation."""
-          raise NotImplementedError
+          raise NotImplementedError   # efface cette ligne et écris ton calcul
 
       def proportion_ci(k, n, z=1.96):
           """(low, high) normal-approximation interval for a proportion with k events out of n."""
-          raise NotImplementedError
+          raise NotImplementedError   # efface cette ligne et écris ton calcul
 
       def sample_size(p, margin, z=1.96):
           """Smallest whole number of policies for which z * sqrt(p * (1 - p) / n) <= margin."""
-          raise NotImplementedError
+          raise NotImplementedError   # efface cette ligne et écris ton calcul
     tests:
       - {nom: 'Fréquence : [4,96 % ; 7,04 %]', expr: "all(abs(a - b) < 1e-6 for a, b in zip(proportion_ci(120, 2000), (0.0495917, 0.0704083)))"}
       - {nom: 'À 99 %, l''intervalle est plus large', expr: "proportion_ci(120, 2000, 2.576)[0] < proportion_ci(120, 2000)[0] and proportion_ci(120, 2000, 2.576)[1] > proportion_ci(120, 2000)[1]"}
@@ -404,6 +460,40 @@ etapes:
       - {nom: 'Diviser la marge par 2 demande environ 4 fois plus de contrats', expr: "abs(sample_size(0.06, 0.005) / sample_size(0.06, 0.01) - 4) < 0.01"}
       - {nom: 'Moyenne des sinistres : [776,67 € ; 2 985,83 €]', expr: "all(abs(a - b) < 0.01 for a, b in zip(mean_ci([1200, 800, 3500, 600, 2100, 950, 1700, 4200], 2.364624), (776.67, 2985.83)))"}
       - {nom: 'L''intervalle est centré sur la moyenne', expr: "abs(sum(mean_ci([3, 7, 1, 9, 4], 1.96)) / 2 - 4.8) < 1e-12"}
+    indices:
+      - "<code>mean_ci</code> : <code>half = q * sample_sd(xs) / math.sqrt(len(xs))</code>, puis renvoie <code>(m - half, m + half)</code>."
+      - "<code>proportion_ci</code> : <code>p_hat = k / n</code>, <code>half = margin_proportion(p_hat, n, z)</code>, puis le couple."
+      - "<code>sample_size</code> : <code>math.ceil(z ** 2 * p * (1 - p) / margin ** 2)</code>."
+    solution:
+      python: |
+        import math
+
+        def sample_sd(xs):
+            m = sum(xs) / len(xs)
+            total = 0
+            for x in xs:
+                total = total + (x - m) ** 2
+            return math.sqrt(total / (len(xs) - 1))
+
+        def mean_ci(xs, q):
+            """(low, high) interval for the mean: mean -/+ q * s / sqrt(n), with s the unbiased standard deviation."""
+            m = sum(xs) / len(xs)
+            half = q * sample_sd(xs) / math.sqrt(len(xs))
+            return (m - half, m + half)
+
+        def proportion_ci(k, n, z=1.96):
+            """(low, high) normal-approximation interval for a proportion with k events out of n."""
+            p_hat = k / n
+            half = z * math.sqrt(p_hat * (1 - p_hat) / n)
+            return (p_hat - half, p_hat + half)
+
+        def sample_size(p, margin, z=1.96):
+            """Smallest whole number of policies for which z * sqrt(p * (1 - p) / n) <= margin."""
+            return math.ceil(z ** 2 * p * (1 - p) / margin ** 2)
+      explication:
+        - "Fréquence : $\\hat{p} = 0{,}06$, erreur type $\\approx 0{,}00531$, marge $1{,}96 \\times 0{,}00531 \\approx 0{,}0104$, d'où $[4{,}96\\,\\% ;\\ 7{,}04\\,\\%]$."
+        - "Moyenne des sinistres : $1\\,881{,}25 \\pm 2{,}364624 \\times 467{,}13 \\approx 1\\,881{,}25 \\pm 1\\,104{,}58$ €."
+        - "Taille : $\\frac{1{,}96^2 \\times 0{,}06 \\times 0{,}94}{0{,}01^2} \\approx 2\\,166{,}66$, arrondi à 2 167 ; diviser la marge par deux multiplie $n$ par 4 environ."
 
   - type: vocabulaire
     titre: "Vocabulary"

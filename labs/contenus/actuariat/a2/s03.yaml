@@ -459,27 +459,84 @@ etapes:
 
   - type: code
     titre: "À toi de coder"
-    minutes: 8
-    intro: 'Écris le corps des quatre fonctions, sans IA. Les tests doivent tous passer. Indice : $\Phi(z) = \tfrac12\left[1 + \operatorname{erf}(z/\sqrt{2})\right]$.'
+    minutes: 15
+    intro: >-
+      Tu vas faire calculer par Python la fonction de répartition de la loi normale, un quantile de la loi exponentielle
+      et les queues des lois lognormale et de Pareto. Si tu n'as jamais codé, lis d'abord le mode d'emploi ci-dessous :
+      tout ce dont tu as besoin y est. Écris sans IA ; les indices sont là si tu bloques.
     fichier: exercices/a2/s03_continues.py
-    depart: |
-      import math
+    enonce:
+      - p: >-
+          Chez Actu-Basics Assurance, une entreprise fictive, un premier type de sinistre suit une loi exponentielle de
+          moyenne 2 000 €, un second une loi lognormale avec $\mu = 7$ et $\sigma = 1$ (étape « À la main ») :
+      - donnees:
+          entetes: ['$\theta$', '$\mu$', '$\sigma$', '$x$']
+          lignes: [['2 000', '7', '1', '5 000']]
+      - p: >-
+          En Python, <code>import math</code> donne <code>math.exp</code>, <code>math.log</code> (le logarithme népérien
+          $\ln$), <code>math.sqrt</code> et <code>math.erf</code>, la « fonction d'erreur ». La table de la loi normale
+          n'existe pas dans <code>math</code>, mais elle s'en déduit : $\Phi(z) = \frac{1}{2} \times \left(1 +
+          \mathrm{erf}\left(\frac{z}{\sqrt{2}}\right)\right)$.
+    fonctions:
+      - signature: "normal_cdf(z)"
+        role: "Calcule $\\Phi(z) = P(Z \\le z)$ pour $Z$ de loi normale centrée réduite."
+        recoit: "Le nombre <code>z</code>."
+        renvoie: "Le nombre $\\frac{1}{2} \\times \\left(1 + \\mathrm{erf}\\left(\\frac{z}{\\sqrt{2}}\\right)\\right)$."
+        exemple: "<code>normal_cdf(1.644854)</code> renvoie environ <code>0.95</code>."
+      - signature: "exp_quantile(p, theta)"
+        role: "Calcule le quantile d'ordre $p$ de la loi exponentielle de moyenne $\\theta$."
+        recoit: "L'ordre <code>p</code> et la moyenne <code>theta</code>."
+        renvoie: "Le nombre $q_p = -\\theta \\times \\ln(1 - p)$."
+        exemple: "<code>exp_quantile(0.99, 2000)</code> renvoie environ <code>9210.34</code>."
+      - signature: "lognormal_survival(x, mu, sigma)"
+        role: "Calcule $P(X > x)$ quand $\\ln X$ suit une loi normale de paramètres $\\mu$ et $\\sigma^2$."
+        recoit: "<code>x</code>, <code>mu</code> et <code>sigma</code>."
+        renvoie: "Le nombre $1 - \\Phi\\left(\\frac{\\ln x - \\mu}{\\sigma}\\right)$."
+        exemple: "<code>lognormal_survival(5000, 7, 1)</code> renvoie environ <code>0.06461</code>."
+      - signature: "pareto_survival(x, alpha, theta)"
+        role: "Calcule $P(X > x)$ pour une loi de Pareto (Lomax) de paramètres $\\alpha$ et $\\theta$."
+        recoit: "<code>x</code>, <code>alpha</code> et <code>theta</code>."
+        renvoie: "Le nombre $\\left(\\frac{\\theta}{\\theta + x}\\right)^{\\alpha}$."
+        exemple: "<code>pareto_survival(5000, 3, 4000)</code> renvoie $64/729 \\approx$ <code>0.08779</code>."
+    exemple:
+      texte: >-
+        Deux fonctions proches, entièrement résolues : la probabilité de dépasser $x$ pour la loi exponentielle, et
+        l'espérance de la loi lognormale.
+      python: |
+        import math
 
+        def exp_survival(x, theta):
+            """P(X > x) pour une loi exponentielle de moyenne theta."""
+            return math.exp(-x / theta)
+
+        def lognormal_mean(mu, sigma):
+            """E[X] quand ln X suit une loi normale (mu, sigma²)."""
+            return math.exp(mu + sigma ** 2 / 2)
+
+        print(exp_survival(5000, 2000))      # 0.0820... = e^(-2,5)
+        print(lognormal_mean(7, 1))          # 1808.04... = e^(7,5)
+        print(math.log(5000) - 7)            # 1.5172... : l'écart réduit de ln 5 000
+        print(math.erf(1), math.sqrt(2))     # 0.8427...  1.4142...
+      explication:
+        - "La survie exponentielle $P(X > x) = e^{-x/\\theta}$ sert à trouver le quantile : on résout $e^{-q/\\theta} = 1 - p$, d'où $q = -\\theta \\times \\ln(1 - p)$ en prenant le logarithme des deux côtés."
+        - "Pour la lognormale, $X > x$ équivaut à $\\ln X > \\ln x$, car $\\ln$ est croissant ; on centre et on réduit, puis on lit $1 - \\Phi$."
+        - "<code>math.log</code> est le logarithme népérien $\\ln$, pas le logarithme en base 10."
+    depart: |
       def normal_cdf(z):
           """Phi(z), the standard normal distribution function (use math.erf)."""
-          raise NotImplementedError
+          raise NotImplementedError   # efface cette ligne et écris ton calcul
 
       def exp_quantile(p, theta):
           """Quantile of order p of an exponential distribution with mean theta."""
-          raise NotImplementedError
+          raise NotImplementedError   # efface cette ligne et écris ton calcul
 
       def lognormal_survival(x, mu, sigma):
           """P(X > x) when ln X ~ Normal(mu, sigma**2)."""
-          raise NotImplementedError
+          raise NotImplementedError   # efface cette ligne et écris ton calcul
 
       def pareto_survival(x, alpha, theta):
           """P(X > x) for a Pareto (Lomax) distribution: (theta / (theta + x)) ** alpha."""
-          raise NotImplementedError
+          raise NotImplementedError   # efface cette ligne et écris ton calcul
     tests:
       - {nom: '$\Phi(1{,}644854) = 0{,}95$', expr: "abs(normal_cdf(1.644854) - 0.95) < 1e-6"}
       - {nom: 'Symétrie : $\Phi(-z) = 1 - \Phi(z)$', expr: "abs(normal_cdf(-0.7) + normal_cdf(0.7) - 1) < 1e-12"}
@@ -487,6 +544,35 @@ etapes:
       - {nom: 'Médiane exponentielle : $\theta \ln 2$', expr: "abs(exp_quantile(0.5, 2000) - 2000 * math.log(2)) < 1e-9"}
       - {nom: 'Lognormale : $P(X > 5\,000) = 0{,}06461$', expr: "abs(lognormal_survival(5000, 7, 1) - 0.06461) < 0.00001"}
       - {nom: 'Pareto : $P(X > 5\,000) = 64/729$', expr: "abs(pareto_survival(5000, 3, 4000) - 64 / 729) < 1e-12"}
+    indices:
+      - "<code>normal_cdf</code> : <code>0.5 * (1 + math.erf(z / math.sqrt(2)))</code>."
+      - "<code>exp_quantile</code> : <code>-theta * math.log(1 - p)</code>."
+      - "<code>lognormal_survival</code> : calcule <code>z = (math.log(x) - mu) / sigma</code>, puis renvoie <code>1 - normal_cdf(z)</code>."
+      - "<code>pareto_survival</code> : la formule de la docstring, telle quelle."
+    solution:
+      python: |
+        import math
+
+        def normal_cdf(z):
+            """Phi(z), the standard normal distribution function (use math.erf)."""
+            return 0.5 * (1 + math.erf(z / math.sqrt(2)))
+
+        def exp_quantile(p, theta):
+            """Quantile of order p of an exponential distribution with mean theta."""
+            return -theta * math.log(1 - p)
+
+        def lognormal_survival(x, mu, sigma):
+            """P(X > x) when ln X ~ Normal(mu, sigma**2)."""
+            z = (math.log(x) - mu) / sigma
+            return 1 - normal_cdf(z)
+
+        def pareto_survival(x, alpha, theta):
+            """P(X > x) for a Pareto (Lomax) distribution: (theta / (theta + x)) ** alpha."""
+            return (theta / (theta + x)) ** alpha
+      explication:
+        - "<code>exp_quantile(0.99, 2000)</code> : $-2\\,000 \\times \\ln 0{,}01 \\approx 9\\,210{,}34$ € ; la médiane vaut $2\\,000 \\times \\ln 2$, un test le vérifie."
+        - "<code>lognormal_survival(5000, 7, 1)</code> : $z = \\ln 5\\,000 - 7 \\approx 1{,}5172$ et $1 - \\Phi(1{,}5172) \\approx 0{,}06461$."
+        - "<code>pareto_survival(5000, 3, 4000)</code> : $\\left(\\frac{4\\,000}{9\\,000}\\right)^3 = \\left(\\frac{4}{9}\\right)^3 = \\frac{64}{729}$ ; la queue de Pareto, en puissance, est bien plus épaisse que l'exponentielle."
 
   - type: vocabulaire
     titre: "Vocabulary"

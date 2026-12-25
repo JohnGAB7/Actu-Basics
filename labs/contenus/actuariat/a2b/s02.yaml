@@ -381,21 +381,73 @@ etapes:
 
   - type: code
     titre: "À toi de coder"
-    minutes: 8
-    intro: "Écris le corps des trois fonctions, sans IA. Les tests doivent tous passer."
+    minutes: 15
+    intro: >-
+      Tu vas faire calculer par Python des estimateurs du maximum de vraisemblance : la moyenne d'une loi de Poisson, la
+      log-vraisemblance d'une loi exponentielle et le paramètre $\alpha$ d'une loi de Pareto. Si tu n'as jamais codé, lis
+      d'abord le mode d'emploi ci-dessous : tout ce dont tu as besoin y est. Écris sans IA ; les indices sont là si tu
+      bloques.
     fichier: exercices/a2b/s02_vraisemblance.py
+    enonce:
+      - p: >-
+          Actu-Basics Assurance, une entreprise fictive, reprend ses 8 montants de sinistres de la séance 1, en euros, et
+          les nombres de sinistres de 10 contrats : 3, 1, 4, 2, 0, 5, 2, 3, 1, 4 (étape « À la main ») :
+      - donnees:
+          entetes: ['$x_1$', '$x_2$', '$x_3$', '$x_4$', '$x_5$', '$x_6$', '$x_7$', '$x_8$']
+          lignes: [['1 200', '800', '3 500', '600', '2 100', '950', '1 700', '4 200']]
+      - p: >-
+          En Python, <code>math.log</code> est le logarithme népérien $\ln$. Une log-vraisemblance est une somme de
+          logarithmes : on la construit avec une boucle, comme une somme ordinaire.
+    fonctions:
+      - signature: "poisson_mle(counts)"
+        role: "Estime la moyenne $\\lambda$ d'une loi de Poisson par le maximum de vraisemblance."
+        recoit: "La liste des nombres de sinistres."
+        renvoie: "Le nombre $\\hat{\\lambda} = \\bar{n}$, la moyenne des nombres observés."
+        exemple: "<code>poisson_mle([3, 1, 4, 2, 0, 5, 2, 3, 1, 4])</code> renvoie <code>2.5</code>."
+      - signature: "exponential_loglik(xs, theta)"
+        role: "Calcule la log-vraisemblance d'une loi exponentielle de moyenne $\\theta$."
+        recoit: "La liste des montants et <code>theta</code>."
+        renvoie: "Le nombre $\\ell(\\theta) = -n \\times \\ln \\theta - \\frac{\\sum_i x_i}{\\theta}$."
+        exemple: "Sur les 8 sinistres, <code>exponential_loglik(xs, 1881.25)</code> renvoie environ <code>-68.3175</code>."
+      - signature: "pareto_alpha_mle(xs, theta)"
+        role: "Estime $\\alpha$ d'une loi de Pareto (Lomax) quand $\\theta$ est connu."
+        recoit: "La liste des montants et <code>theta</code>."
+        renvoie: "Le nombre $\\hat{\\alpha} = \\frac{n}{\\sum_i \\ln\\left(\\frac{x_i + \\theta}{\\theta}\\right)}$."
+        exemple: "Sur les 8 sinistres avec $\\theta = 2\\,000$, renvoie environ <code>1.62156</code>."
+    exemple:
+      texte: >-
+        Une fonction proche, entièrement résolue : la log-vraisemblance d'une loi de Poisson, puis sa valeur pour
+        plusieurs $\lambda$, pour voir où elle est la plus grande.
+      python: |
+        import math
+
+        def poisson_loglik(counts, lam):
+            """Somme des ln P(N = k) pour une loi de Poisson de moyenne lam."""
+            total = 0
+            for k in counts:
+                total = total + (-lam + k * math.log(lam) - math.log(math.factorial(k)))
+            return total
+
+        counts = [3, 1, 4, 2, 0, 5, 2, 3, 1, 4]
+        for lam in (2.0, 2.5, 3.0):
+            print(lam, poisson_loglik(counts, lam))   # la plus grande valeur est en 2.5
+      explication:
+        - "$\\ln P(N = k) = \\ln\\left(e^{-\\lambda} \\times \\frac{\\lambda^k}{k!}\\right) = -\\lambda + k \\times \\ln \\lambda - \\ln(k!)$, car le logarithme d'un produit est la somme des logarithmes."
+        - "En dérivant la somme par rapport à $\\lambda$ : $-n + \\frac{\\sum k_i}{\\lambda} = 0$, d'où $\\hat{\\lambda} = \\frac{\\sum k_i}{n}$, la moyenne."
+        - "Pour l'exponentielle, $\\ln f(x) = -\\ln \\theta - \\frac{x}{\\theta}$ ; la somme sur les $n$ montants donne $\\ell(\\theta)$, maximale en $\\theta = \\bar{x}$."
+        - "Pour la Pareto, $\\ln f(x) = \\ln \\alpha + \\alpha \\times \\ln \\theta - (\\alpha + 1) \\times \\ln(x + \\theta)$ ; la dérivée en $\\alpha$ vaut $\\frac{n}{\\alpha} - \\sum_i \\ln\\left(\\frac{x_i + \\theta}{\\theta}\\right)$, nulle pour la formule de $\\hat{\\alpha}$."
     depart: |
       def poisson_mle(counts):
           """Maximum likelihood estimate of the Poisson mean from a list of claim counts."""
-          raise NotImplementedError
+          raise NotImplementedError   # efface cette ligne et écris ton calcul
 
       def exponential_loglik(xs, theta):
           """Log-likelihood of an exponential distribution with mean theta."""
-          raise NotImplementedError
+          raise NotImplementedError   # efface cette ligne et écris ton calcul
 
       def pareto_alpha_mle(xs, theta):
           """Maximum likelihood estimate of alpha for a Pareto distribution with known theta."""
-          raise NotImplementedError
+          raise NotImplementedError   # efface cette ligne et écris ton calcul
     tests:
       - {nom: 'Poisson : $\hat{\lambda} = 2{,}5$', expr: "poisson_mle([3, 1, 4, 2, 0, 5, 2, 3, 1, 4]) == 2.5"}
       - {nom: 'Aucun sinistre : $\hat{\lambda} = 0$', expr: "poisson_mle([0, 0, 0]) == 0"}
@@ -403,6 +455,32 @@ etapes:
       - {nom: 'La log-vraisemblance est maximale en $\bar{x}$', expr: "all(exponential_loglik([1200, 800, 3500, 600, 2100, 950, 1700, 4200], t) < exponential_loglik([1200, 800, 3500, 600, 2100, 950, 1700, 4200], 1881.25) for t in (1500, 1800, 1950, 2500))"}
       - {nom: 'Pareto : $\hat{\alpha} = 1{,}62156$', expr: "abs(pareto_alpha_mle([1200, 800, 3500, 600, 2100, 950, 1700, 4200], 2000) - 1.621558) < 1e-6"}
       - {nom: 'Un seul sinistre égal à $\theta$ : $\hat{\alpha} = 1 / \ln 2$', expr: "abs(pareto_alpha_mle([2000], 2000) - 1.4426950408889634) < 1e-12"}
+    indices:
+      - "<code>poisson_mle</code> : <code>sum(counts) / len(counts)</code>."
+      - "<code>exponential_loglik</code> : <code>-len(xs) * math.log(theta) - sum(xs) / theta</code>."
+      - "<code>pareto_alpha_mle</code> : additionne <code>math.log((x + theta) / theta)</code> sur les montants, puis renvoie <code>len(xs) / total</code>."
+    solution:
+      python: |
+        import math
+
+        def poisson_mle(counts):
+            """Maximum likelihood estimate of the Poisson mean from a list of claim counts."""
+            return sum(counts) / len(counts)
+
+        def exponential_loglik(xs, theta):
+            """Log-likelihood of an exponential distribution with mean theta."""
+            return -len(xs) * math.log(theta) - sum(xs) / theta
+
+        def pareto_alpha_mle(xs, theta):
+            """Maximum likelihood estimate of alpha for a Pareto distribution with known theta."""
+            total = 0
+            for x in xs:
+                total = total + math.log((x + theta) / theta)
+            return len(xs) / total
+      explication:
+        - "Poisson : $25 / 10 = 2{,}5$ sinistres par contrat."
+        - "Exponentielle : $\\ell(1\\,881{,}25) = -8 \\times \\ln 1\\,881{,}25 - 15\\,050 / 1\\,881{,}25 \\approx -68{,}3175$ ; un test vérifie que d'autres valeurs de $\\theta$ donnent moins."
+        - "Pareto : la somme des $\\ln\\left(\\frac{x_i + 2\\,000}{2\\,000}\\right)$ vaut environ $4{,}9335$, donc $\\hat{\\alpha} = 8 / 4{,}9335 \\approx 1{,}6216$."
 
   - type: vocabulaire
     titre: "Vocabulary"

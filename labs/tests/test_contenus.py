@@ -538,7 +538,7 @@ def test_calcul_a0_s01_recalcule_depuis_le_tableau():
 def test_quiz_a0_s01_chiffres():
     """A0.01 quiz: bike theft, deductible and gross premium answers."""
     s = charger_seance("a0/s01")
-    q = next(e for e in s["etapes"] if e["type"] == "quiz")["questions"]
+    q = next(e for e in s["etapes"] if e["type"] == "quiz" and e["titre"] == "Vérifie")["questions"]
     assert q[1]["options"][q[1]["reponse"]] == f"{0.05 * 400:.0f} €"
     assert q[2]["options"][q[2]["reponse"]] == f"{max(80 - 100, 0)} €"
     assert abs(30 / (1 - 0.25) - 40) < 1e-12 and q[3]["options"][q[3]["reponse"]] == "40 €"
