@@ -12,19 +12,23 @@ Statistics path, video 14 · Skills S3.06 and S3.07 · Prerequisites: videos 1 t
 
 ## 2. Least squares line
 
-It is the line y = ax + b that makes the sum of squared residuals S(a, b) = Σ (yᵢ − (axᵢ + b))² as small as possible.
+It is the line y = a × x + b that makes the sum of squared residuals S(a, b) = Σ (yᵢ − (a × xᵢ + b))² as small as possible.
 
 | | Formula | Example (temperature, juices) |
 |---|---|---|
 | Slope | a = cov(x, y) ÷ σₓ² = r × σᵧ ÷ σₓ | 40 ÷ 8 = 5 |
-| Intercept | b = ȳ − a x̄ | 50 − 5 × 30 = −100 |
+| Intercept | b = ȳ − a × x̄ | 50 − 5 × 30 = −100 |
 
-**Proof.** (1) For a fixed a, let zᵢ = yᵢ − axᵢ: S = Σ(zᵢ − z̄)² + n(z̄ − b)², smallest when b = z̄ = ȳ − a x̄: the line passes through the mean point. (2) Then S ÷ n = σₓ² (a − cov ÷ σₓ²)² + σᵧ² − cov² ÷ σₓ², smallest when a = cov(x, y) ÷ σₓ².
+**Proof 1, the best b.** For a fixed a, let zᵢ = yᵢ − a × xᵢ. Residual: zᵢ − b = (zᵢ − z̄) + (z̄ − b). Square and add: S = Σ(zᵢ − z̄)² + 2 × (z̄ − b) × Σ(zᵢ − z̄) + n × (z̄ − b)². The middle term is zero, because Σ(zᵢ − z̄) = n × z̄ − n × z̄ = 0 (video 7). S is smallest when b = z̄ = ȳ − a × x̄: the line passes through the mean point.
+
+**Proof 2, the best slope.** With this b, the residual is vᵢ − a × uᵢ, where uᵢ = xᵢ − x̄ and vᵢ = yᵢ − ȳ. Square, add and divide by n: S ÷ n = σᵧ² − 2 × a × cov(x, y) + a² × σₓ² (videos 9 and 13). Let k = cov(x, y) ÷ σₓ²; since a² − 2 × a × k = (a − k)² − k², we get S ÷ n = σₓ² × (a − k)² + σᵧ² − k² × σₓ², smallest when a = k.
+
+**Proof 3, the slope from r.** r = cov(x, y) ÷ (σₓ × σᵧ), so cov(x, y) = r × σₓ × σᵧ, and a = r × σₓ × σᵧ ÷ (σₓ × σₓ) = r × σᵧ ÷ σₓ.
 
 ## 3. Interpreting and predicting
 
 - **Slope**: average gap in y, along the line, when x increases by one unit. It is an association, not an effect.
-- **Prediction**: ŷ = ax + b. **Residual**: e = y − ŷ (positive if the point is above the line). The residuals add up to zero.
+- **Prediction**: ŷ = a × x + b. **Residual**: e = y − ŷ (positive if the point is above the line). The residuals add up to zero.
 - **Extrapolating** means predicting outside the range of the data: avoid it. At 15 degrees, the line predicts −25 juices!
 
 ## Common mistakes
