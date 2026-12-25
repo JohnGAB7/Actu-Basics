@@ -8,6 +8,7 @@ from fractions import Fraction
 from math import comb, isclose
 
 import pytest
+from itertools import combinations
 
 from tools import construire as c
 from tools import validation_contenus as v
@@ -38,8 +39,10 @@ SEANCES = _seances()
 
 
 def _etape(nom, sid, type_):
+    # The placement test, when there is one, is not the session's own quiz.
     with lab(nom):
-        return next(e for e in c.charger_seance(sid)["etapes"] if e["type"] == type_)
+        return next(e for e in c.charger_seance(sid)["etapes"]
+                    if e["type"] == type_ and not e["titre"].startswith("Test de positionnement"))
 
 
 def _nombre(texte):
@@ -106,6 +109,450 @@ def test_depart_identique_au_fichier(fichier):
                     for ligne in e["depart"].splitlines():
                         if ligne.startswith("def "):
                             assert ligne in texte
+
+
+def _guides():
+    out = []
+    for nom, sid in SEANCES:
+        for langue in ("fr", "en"):
+            with lab(nom):
+                for e in c.charger_seance(sid, langue)["etapes"]:
+                    if e["type"] == "code" and ("solution" in e or "exemple" in e):
+                        out.append((f"{sid}-{langue}", e))
+    return out
+
+
+GUIDES = _guides()
+
+
+@pytest.mark.parametrize("sid,e", GUIDES, ids=[s for s, _ in GUIDES])
+def test_solution_expliquee_passe_les_tests(sid, e):
+    """La solution montrée dans la séance passe tous les tests ; l'exemple résolu s'exécute sans erreur."""
+    import contextlib, io
+    if "solution" in e:
+        espace = {}
+        exec(e["solution"]["python"], espace)
+        for t in e["tests"]:
+            assert eval(t["expr"], dict(espace)), t["nom"]
+    if "exemple" in e:
+        with contextlib.redirect_stdout(io.StringIO()) as sortie:
+            exec(e["exemple"]["python"], {})
+        # The worked example teaches other functions than the ones to write.
+        noms = {l.split("(")[0][4:] for l in e["depart"].splitlines() if l.startswith("def ")}
+        assert not any(f"def {n}(" in e["exemple"]["python"] for n in noms)
+
+
+def test_stat_01_s01_positionnement():
+    with lab("statistique"):
+        q = c.charger_seance("stat-01/s01")["etapes"][0]["questions"]
+    assert q[0]["options"][q[0]["reponse"]] == f"{150 / 3000:.0%}".replace("%", " %")
+    assert q[1]["options"][q[1]["reponse"]] == f"{9 / 12:.2f}".replace(".", ",")
+    assert q[2]["options"][q[2]["reponse"]] == str(1 + 0 + 2 + 0)
+
+
+def test_stat_01_s01_fiche_chiffres():
+    """Les chiffres des exemples et exercices de la fiche, recalculés."""
+    assert isclose(sum([12, 12, 6, 6, 3, 9]) / 12, 4) and isclose(3 / 4, 0.75)
+    assert sorted([1, 2, 2, 4, 5])[2] == 2 and isclose(sum([1, 2, 2, 4, 5]) / 5, 2.8) and isclose(sum([1, 2, 2, 4, 10]) / 5, 3.8)
+    assert isclose(250 / 10000, 0.025) and isclose(300 / 12000, 0.025)
+    assert round(30 * 9 / 5 + 32) == 86 and round(15 * 9 / 5 + 32) == 59 and round(86 / 59, 2) == 1.46
+    e = sum([12, 6, 3, 9, 12]) / 12
+    assert isclose(e, 3.5) and round(4 / e, 2) == 1.14 and isclose(4 / 5, 0.8) and isclose(3 / 5, 0.6)
+    assert 500 + 500 + 400 + 600 + 300 == 2300 and 500 + 400 + 600 + 300 == 1800
+    # Calendar-year 2026 earned exposure of annual policies written on these dates (months covered in 2026).
+    mois = {(2025, 7): 6, (2025, 10): 9, (2026, 1): 12, (2026, 4): 9, (2026, 7): 6}
+    for (an, m), attendu in mois.items():
+        debut = (an - 2026) * 12 + (m - 1)          # months from 1 Jan 2026 to the start of cover
+        couvert = min(debut + 12, 12) - max(debut, 0)
+        assert couvert == attendu
+    expo = sum(mois.values()) / 12
+    assert isclose(expo, 3.5) and round(3 / expo, 3) == 0.857 and isclose(3 / 5, 0.6)
+
+
+def test_stat_02_s01_positionnement():
+    with lab("statistique"):
+        q = c.charger_seance("stat-02/s01")["etapes"][0]["questions"]
+    assert q[0]["options"][q[0]["reponse"]] == f"{150 / 300:.0%}".replace("%", " %")
+    assert q[1]["options"][q[1]["reponse"]] == f"{(0.5 + 1 + 1.5) / 3:g}"
+    assert q[2]["options"][q[2]["reponse"]] == str(len(list(combinations("ABC", 2))))
+
+
+def test_stat_02_s01_fiche_chiffres():
+    """Les chiffres de la fiche S02, recalculés par énumération."""
+    from math import comb, factorial
+    moy = lambda v: sum(v) / len(v)
+    assert factorial(4) == 24 and comb(4, 2) == 6 and comb(10, 3) == 120 and comb(4, 3) == 4
+    # Section 5 and example 3: groups of 3 among the 4 clients.
+    trios = [moy(g) for g in combinations([0, 1, 2, 5], 3)]
+    assert isclose(moy(trios), 2) and isclose(max(trios) - min(trios), 5 / 3)
+    paires = [moy(g) for g in combinations([0, 1, 2, 5], 2)]
+    assert isclose(max(paires) - min(paires), 3) and moy([0, 1, 2]) == 1
+    # Example 2: e-mail file without the client with 3 claims.
+    v = [0, 0, 1, 1, 3]
+    assert comb(5, 2) == 10 and isclose(moy([moy(g) for g in combinations(v, 2)]), moy(v))
+    assert isclose(moy([moy(g) for g in combinations(v[:4], 2)]) - moy(v), -0.5)
+    # Exercises 3 and 4.
+    assert comb(6, 2) == 15 and comb(5, 3) == 10 == comb(5, 2)
+    w = [1, 2, 3, 6]
+    assert isclose(moy([moy(g) for g in combinations(w, 2)]), 3) and isclose(moy([moy(g) for g in combinations(w[:3], 2)]) - 3, -1)
+    # Exercise 5: online form and inverse response-rate weighting.
+    mec, cont = 400 / 2, 1600 / 10
+    assert mec + cont == 360 and round(mec / (mec + cont) * 100, 1) == 55.6 and round(mec / (mec + cont) * 100 - 20, 1) == 35.6
+    assert isclose(800 / 2 / (800 / 2 + 3200 / 10), mec / (mec + cont))
+    assert isclose(mec * 2 / (mec * 2 + cont * 10), 0.2)
+
+def test_stat_03_s01_positionnement():
+    with lab("statistique"):
+        q = c.charger_seance("stat-03/s01")["etapes"][0]["questions"]
+    assert q[0]["options"][q[0]["reponse"]] == f"{(360 + 80) / 1000:g}".replace(".", ",")
+    assert q[1]["options"][q[1]["reponse"]] == f"{(3 * 4 + 2) / 4:g}".replace(".", ",")
+    assert q[2]["options"][q[2]["reponse"]] == f"{(21 + 19 + 20 + 20) / 4:g}"
+
+
+def test_stat_03_s01_fiche_chiffres():
+    """Les chiffres de la fiche S03, recalculés."""
+    pond = lambda m, w: sum(a * b for a, b in zip(m, w)) / sum(w)
+    # Confounder: app and night driving; prevention option and age.
+    assert isclose(80 * 0.05 + 20 * 0.20, 8) and isclose(20 * 0.05 + 80 * 0.20, 17)
+    assert isclose(160 * 0.05 + 40 * 0.15, 14) and isclose(40 * 0.05 + 160 * 0.15, 26)
+    assert isclose(14 / 200, 0.07) and isclose(26 / 200, 0.13)
+    # Non-response: example 2 and exercise 4.
+    assert isclose(pond([4.5, 2.5], [600, 400]), 3.7) and round(pond([4.5, 2.5], [360, 80]), 2) == 4.14
+    assert isclose(80 / 400, 0.2) and isclose(360 / 600, 0.6)
+    assert isclose(pond([3.8, 2.6], [420, 60]), 3.65) and isclose(pond([3.8, 2.6], [700, 300]), 3.44) and isclose(480 / 1000, 0.48)
+    # Break in series.
+    assert round(220 / 210 - 1, 3) == 0.048 and round(500 / 480 - 1, 3) == 0.042 and round(480 / 220 - 1, 2) == 1.18
+    # Scales.
+    a, b = [20.4, 19.7, 20.2, 19.7], [21.0, 21.1, 20.9, 21.0]
+    assert isclose(sum(a) / 4, 20) and isclose(sum(b) / 4, 21)
+    assert isclose(max(abs(x - 20) for x in a), 0.4) and isclose(max(abs(x - 21) for x in b), 0.1)
+    assert isclose(sum([21.2, 20.9, 21.1, 20.8]) / 4, 21)
+
+def test_stat_05_s01_positionnement():
+    with lab("statistique"):
+        q = c.charger_seance("stat-05/s01")["etapes"][0]["questions"]
+    assert q[0]["options"][q[0]["reponse"]] == f"{500 * 0.2:g}"
+    assert q[1]["options"][q[1]["reponse"]] == f"{1.2 * 0.9:g}".replace(".", ",")
+    assert q[2]["options"][q[2]["reponse"]] == f"{7.5 / 100:g}".replace(".", ",")
+
+
+def test_stat_05_s01_fiche_chiffres():
+    """Les chiffres de la fiche S05, recalculés."""
+    from math import prod, sqrt
+    assert isclose(prod([1.2, 0.9]), 1.08) and isclose(prod([1.1, 0.9]), 0.99) and round(1 / 1.08 - 1, 3) == -0.074
+    assert isclose((6 - 8) / 8, -0.25) and isclose(prod([1.1, 1.1]), 1.21) and isclose(prod([0.8, 1.2]), 0.96)
+    assert isclose(1.05 ** 3, 1.157625) and isclose(400 * 0.8, 320) and isclose(320 / 0.8, 400)
+    assert isclose(1000 * 45 / 9000, 5) and isclose(1000 * 18 / 2400, 7.5) and isclose(2.5 / 5, 0.5)
+    assert isclose(1000 * 30 / 10000, 3) and isclose(1000 * 9 / 1500, 6)
+    assert isclose(2420 / 2000, 1.21) and isclose(sqrt(1.21), 1.1) and round(2000 * 1.105 ** 2) == 2442
+    assert isclose((2420 - 1900) / (2000 - 1900), 5.2) and isclose((98 - 95) / (96 - 95), 3) and round(98 / 96, 2) == 1.02
+    f = prod(1 + t for t in [0.2, -0.1, 0.05])
+    assert isclose(500 * f, 567) and round(f - 1, 4) == 0.134 and round(f ** (1 / 3) - 1, 4) == 0.0428
+
+def test_stat_06_s01_positionnement():
+    with lab("statistique"):
+        q = c.charger_seance("stat-06/s01")["etapes"][0]["questions"]
+    assert q[0]["options"][q[0]["reponse"]] == f"{6 / 20:g}".replace(".", ",")
+    assert q[1]["options"][q[1]["reponse"]] == f"{0.1 / 40:g}".replace(".", ",")
+    assert q[2]["options"][q[2]["reponse"]] == "Non"
+
+
+def test_stat_06_s01_fiche_chiffres():
+    """Les chiffres de la fiche S06, recalculés."""
+    quantile = lambda q, a, b, fa, f: a + (q - fa) / f * (b - a)
+    assert [x / 50 for x in (30, 12, 6, 2)] == [0.6, 0.24, 0.12, 0.04]
+    f = [x / 20 for x in (6, 8, 4, 2)]
+    assert isclose(sum(fi * w for fi, w in zip([0.03, 0.04, 0.01, 0.0025], [10, 10, 20, 40])), 1)
+    assert isclose(quantile(0.5, 10, 20, f[0], f[1]), 15)
+    assert [x / 40 for x in (22, 10, 6, 2)] == [0.55, 0.25, 0.15, 0.05]
+    v, bornes = [1, 3, 4, 4.9, 5, 6, 7, 9.9, 10, 12, 15, 19], [0, 5, 10, 20]
+    assert [sum(bornes[i] <= x < bornes[i + 1] for x in v) for i in range(3)] == [4, 4, 4]
+    assert round((1 / 3) / 5, 3) == 0.067 and round((1 / 3) / 10, 3) == 0.033
+    assert isclose(70 / 400 / 7, 0.025) and isclose(200 / 400 / 20, 0.025) and round(130 / 400 / 30, 4) == 0.0108
+    cum = [0.45, 0.75, 0.95, 1]
+    assert round(quantile(0.5, 1000, 2000, 0.45, 0.30), 2) == 1166.67 and isclose(quantile(0.9, 2000, 5000, 0.75, 0.20), 4250)
+    assert [round(b - a, 2) for a, b in zip([0] + cum[:-1], cum)] == [0.45, 0.30, 0.20, 0.05]
+
+def test_proba_01_s01_positionnement():
+    with lab("probabilites"):
+        q = c.charger_seance("proba-01/s01")["etapes"][0]["questions"]
+    assert q[0]["options"][q[0]["reponse"]] == f"{1 - 0.55 - 0.30 - 0.04:.2f}".replace(".", ",")
+    assert q[1]["options"][q[1]["reponse"]] == "1/6" and Fraction(6, 36) == Fraction(1, 6)
+    assert q[2]["options"][q[2]["reponse"]] == str(len({2, 4, 6} | {5, 6}))
+
+
+def test_proba_01_s01_fiche_chiffres():
+    """Les chiffres de la fiche P01, recalculés."""
+    des = [(i, j) for i in range(1, 7) for j in range(1, 7)]
+    proba = lambda cond: Fraction(sum(1 for d in des if cond(d)), 36)
+    assert proba(lambda d: sum(d) == 7) == Fraction(1, 6) and proba(lambda d: sum(d) == 12) == Fraction(1, 36)
+    assert 1 - proba(lambda d: sum(d) == 2) == Fraction(35, 36)
+    assert proba(lambda d: sum(d) == 8) == Fraction(5, 36) and proba(lambda d: sum(d) <= 10) == Fraction(11, 12)
+    assert isclose((1 - 0.4) / 5, 0.12) and isclose(2 * 0.12 + 0.4, 0.64)
+    assert isclose(1 - 0.7 - 0.2 - 0.02, 0.08)
+    c_ = 1 / sum(Fraction(1, 2) ** k for k in range(4))
+    assert c_ == Fraction(8, 15) and 1 - c_ == Fraction(7, 15)
+    assert c_ * Fraction(1, 2) + c_ * Fraction(1, 4) == Fraction(2, 5)
+    assert sorted({2, 4, 6} & {5, 6}) == [6] and sorted({2, 4, 6} | {5, 6}) == [2, 4, 5, 6]
+
+
+def test_proba_02_s01_positionnement():
+    with lab("probabilites"):
+        q = c.charger_seance("proba-02/s01")["etapes"][0]["questions"]
+    assert q[0]["options"][q[0]["reponse"]] == str(4 * 3 * 2 * 1)
+    assert q[1]["options"][q[1]["reponse"]] == str(720 // 6)
+    assert q[2]["options"][q[2]["reponse"]] == f"{36 / 120:g}".replace(".", ",")
+
+
+def test_proba_02_s01_fiche_chiffres():
+    """Les chiffres de la fiche P02, recalculés."""
+    from math import perm
+    assert 26 * 26 * 10 ** 3 == 676_000 and 26 * 26 * perm(10, 3) == 486_720
+    assert perm(8, 3) == 336 and comb(8, 3) == 56 and comb(8, 5) == 56
+    assert comb(10, 3) == 120 and comb(4, 2) * comb(6, 1) == 36
+    assert [comb(4, k) * comb(6, 3 - k) for k in range(4)] == [20, 60, 36, 4]
+    assert 4 * 5 * 3 == 60 and perm(6, 6) == 720 and perm(7, 2) == 42
+    assert comb(12, 4) == 495 and perm(12, 4) == 11_880
+    assert comb(52, 5) == 2_598_960 and comb(13, 5) == 1287 and round(1287 / 2_598_960, 6) == 0.000495
+    assert comb(20, 5) == 15_504 and comb(16, 5) == 4368 and comb(4, 2) * comb(16, 3) == 3360
+    assert round(4368 / 15_504, 4) == 0.2817 and round(1 - 4368 / 15_504, 4) == 0.7183 and round(3360 / 15_504, 4) == 0.2167
+    assert 36 ** 6 == 2_176_782_336 and perm(36, 6) == 1_402_410_240
+
+
+def test_proba_03_s01_positionnement():
+    with lab("probabilites"):
+        q = c.charger_seance("proba-03/s01")["etapes"][0]["questions"]
+    assert q[0]["options"][q[0]["reponse"]] == f"{0.60 + 0.45 - 0.30:.2f}".replace(".", ",")
+    assert q[1]["options"][q[1]["reponse"]] == f"{1 - 0.42:.2f}".replace(".", ",")
+    assert q[2]["options"][q[2]["reponse"]] == str(5 ** 3)
+
+
+def test_proba_03_s01_fiche_chiffres():
+    """Les chiffres de la fiche P03, recalculés."""
+    def tous_differents(n, jours=365):
+        p = Fraction(1)
+        for i in range(n):
+            p *= Fraction(jours - i, jours)
+        return p
+    assert 1 - Fraction(5 ** 3, 6 ** 3) == Fraction(91, 216) and 1 - Fraction(5 ** 4, 6 ** 4) == Fraction(671, 1296)
+    assert round(float(1 - Fraction(671, 1296)), 3) == 0.482
+    assert round(float(tous_differents(23)), 4) == 0.4927 and round(float(1 - tous_differents(23)), 4) == 0.5073
+    assert round(float(1 - tous_differents(22)), 3) == 0.476 and comb(23, 2) == 253
+    assert round(float(tous_differents(30)), 4) == 0.2937 and 365 - 29 == 336
+    assert 1 - tous_differents(3, 12) == Fraction(17, 72) == Fraction(408, 1728)
+    triple = [0.6, 0.45, 0.2, 0.3, 0.1, 0.08, 0.05]
+    a, b, c_, ab, ac, bc, abc = triple
+    assert isclose(a + b + c_ - ab - ac - bc + abc, 0.82) and isclose(a - ab - ac + abc, 0.25)
+    assert isclose(0.35 + 0.5 - 0.15, 0.7) and isclose(0.4 + 0.3 - 0.55, 0.15)
+    union = 0.28 + 0.07 + 0.05 - 0.06 - 0.04 - 0.02 + 0.01
+    assert isclose(union, 0.29) and isclose(0.28 - 0.06 - 0.04 + 0.01, 0.19)
+    assert isclose(0.07 - 0.06 - 0.02 + 0.01, 0, abs_tol=1e-12) and isclose(0.05 - 0.04 - 0.02 + 0.01, 0, abs_tol=1e-12)
+
+
+def test_proba_04_s01_positionnement():
+    with lab("probabilites"):
+        q = c.charger_seance("proba-04/s01")["etapes"][0]["questions"]
+    assert q[0]["options"][q[0]["reponse"]] == f"{0.03 / 0.2:.2f}".replace(".", ",")
+    assert Fraction(4, 52) * Fraction(3, 51) == Fraction(12, 2652) == Fraction(1, 221)
+    assert q[1]["options"][q[1]["reponse"]].startswith("12/2652")
+    assert q[2]["options"][q[2]["reponse"]] == f"{0.5 + 0.4 - 0.2:.1f}".replace(".", ",")
+
+
+def test_proba_04_s01_fiche_chiffres():
+    """Les chiffres de la fiche P04, recalculés."""
+    F = Fraction
+    assert F(13, 52) * F(12, 51) * F(11, 50) == F(11, 850) == F(1716, 132600)
+    assert F(comb(4, 2), comb(52, 2)) == F(1, 221) and comb(52, 2) == 1326
+    assert isclose(60 / 800, 0.075) and isclose(0.2 * 0.15 + 0.8 * 0.075, 0.09)
+    assert F(16, 20) * F(15, 19) == F(12, 19) == F(comb(16, 2), comb(20, 2))
+    assert 2 * F(4, 20) * F(16, 19) == F(32, 95) and round(32 / 95, 3) == 0.337
+    assert isclose(0.9 * 0.8 * 0.95, 0.684) and round(1 - 0.95 ** 10, 4) == 0.4013 and round(0.95 ** 10, 4) == 0.5987
+    assert isclose(0.1 / 0.25, 0.4) and isclose(0.1 / 0.5, 0.2) and isclose(0.4 * 0.5, 0.2)
+    assert 48 * 47 * 46 == 103_776 and 52 * 51 * 50 == 132_600 and round(103_776 / 132_600, 4) == 0.7826
+    assert isclose(18 / 120, 0.15) and isclose(19 / 380, 0.05) and isclose(37 / 500, 0.074)
+    assert isclose(0.9 ** 3, 0.729) and isclose(3 * 0.1 * 0.9 * 0.9, 0.243) and isclose(0.05 / 0.1 ** 3, 50)
+    assert 16 * 15 * 14 == 3360 and 20 * 19 * 18 == 6840 and round(3360 / 6840, 3) == 0.491 and isclose(0.8 ** 3, 0.512)
+
+
+def test_proba_05_s01_positionnement():
+    with lab("probabilites"):
+        q = c.charger_seance("proba-05/s01")["etapes"][0]["questions"]
+    assert q[0]["options"][q[0]["reponse"]] == f"{0.4 * 0.5 + 0.6 * 0.2:.2f}".replace(".", ",")
+    assert q[1]["options"][q[1]["reponse"]] == f"environ {0.05 / 0.105:.3f}".replace(".", ",")
+    assert Fraction(50, 105) == Fraction(10, 21) and q[2]["reponse"] == 0
+
+
+def test_proba_05_s01_fiche_chiffres():
+    """Les chiffres de la fiche P05, recalculés."""
+    def bayes(priors, vraisemblances):
+        chemins = [p * v for p, v in zip(priors, vraisemblances)]
+        return sum(chemins), [x / sum(chemins) for x in chemins]
+    p_s, post = bayes([0.5, 0.3, 0.2], [0.05, 0.10, 0.25])
+    assert isclose(p_s, 0.105) and [round(x, 3) for x in post] == [0.238, 0.286, 0.476]
+    p_plus, (malade, _) = bayes([0.01, 0.99], [0.9, 0.05])
+    assert isclose(p_plus, 0.0585) and round(malade, 3) == 0.154 and isclose(malade, 90 / 585)
+    assert round(malade, 4) == 0.1538 and round(bayes([malade, 1 - malade], [0.9, 0.05])[1][0], 3) == 0.766
+    assert round(0.01 * 0.81 / (0.01 * 0.81 + 0.99 * 0.0025), 3) == 0.766
+    assert isclose(bayes([0.4, 0.6], [0.5, 0.2])[0], 0.32) and isclose(bayes([0.4, 0.6], [0.5, 0.2])[1][0], 0.625)
+    p_r, (u1, _) = bayes([0.5, 0.5], [3 / 5, 1 / 4])
+    assert isclose(p_r, 0.425) and isclose(u1, 12 / 17)
+    assert 200 * 0.95 == 190 and isclose(9800 * 0.04, 392) and round(190 / 582, 3) == 0.326
+    assert round(bayes([190 / 582, 392 / 582], [0.95, 0.04])[1][0], 2) == 0.92
+    p_s1, (_, mauvais) = bayes([0.7, 0.3], [0.1, 0.3])
+    assert isclose(p_s1, 0.16) and isclose(mauvais, 0.5625) and isclose((1 - mauvais) * 0.1 + mauvais * 0.3, 0.2125)
+    p_acc, post4 = bayes([0.1, 0.3, 0.4, 0.2], [0.08, 0.04, 0.02, 0.05])
+    assert isclose(p_acc, 0.038) and [round(x, 3) for x in post4] == [0.211, 0.316, 0.211, 0.263]
+
+
+def test_math_01_s01_positionnement():
+    with lab("mathematiques"):
+        q = c.charger_seance("math-01/s01")["etapes"][0]["questions"]
+    assert q[0]["options"][q[0]["reponse"]] == str(240 // 5)
+    assert q[1]["options"][q[1]["reponse"]] == str(3 + 5 + 7 + 9)
+    assert q[2]["options"][q[2]["reponse"]] == str(6 ** 2)
+
+
+def test_math_01_s01_fiche_chiffres():
+    """Les chiffres de la fiche M01, recalculés."""
+    F = Fraction
+    assert F(12, 18) == F(2, 3) and F(1, 4) + F(1, 6) == F(5, 12) and F(2, 3) * F(9, 4) == F(3, 2)
+    assert F(18, 240) == F(3, 40) and isclose(3 / 40, 0.075)
+    assert isclose(2.4 * 6.5, 15.6) and 240_000 * 650 == 156_000_000
+    assert isclose(1.1 * 40 + 5 * 3, 59) and isclose(59 / 5, 11.8) and isclose(1.1 * 8 + 3, 11.8)
+    assert F(45, 60) == F(3, 4) and F(1, 3) + F(1, 4) == F(7, 12) and F(3, 5) / F(9, 10) == F(2, 3)
+    assert isclose(7.50 / 3 * 5, 12.50) and 20 + 2 * 20 == 60
+    assert isclose(5.2 * 3.8, 19.76) and isclose(0.00052 * 3_800_000, 1976)
+    assert sum(range(1, 21)) == 210 and sum(4 * i - 3 for i in range(1, 21)) == 780 and sum(range(11, 21)) == 155
+    assert sum(200 + 4 * i for i in range(1, 51)) == 15_100 and sum(range(1, 51)) == 1275 and 200 + 4 * 25.5 == 302
+    assert sum(3 * i + 2 for i in range(1, 11)) == 185 and isclose(4.5e4 * 2e-3, 90)
+
+
+def test_math_02_s01_positionnement():
+    with lab("mathematiques"):
+        q = c.charger_seance("math-02/s01")["etapes"][0]["questions"]
+    assert q[0]["options"][q[0]["reponse"]] == str(2 * 3 + 1)
+    assert q[1]["options"][q[1]["reponse"]] == "10⁵"
+    assert q[2]["options"][q[2]["reponse"]] == str(round(200 * 1.10))
+
+
+def test_math_02_s01_fiche_chiffres():
+    """Les chiffres de la fiche M02, recalculés."""
+    from math import log, exp
+    assert (600 - 400) / (45 - 25) == 10 and 400 - 10 * 25 == 150 and 10 * 35 + 150 == 500
+    assert isclose(1.04 ** 10, 1.480244, abs_tol=1e-6) and round(2000 * 1.04 ** 10, 2) == 2960.49
+    assert round(log(2) / log(1.07), 2) == 10.24 and round(72 / 7, 2) == 10.29
+    assert 1.07 ** 10 < 2 < 1.07 ** 11
+    assert (-4 - 4) / (3 + 1) == -2 and 4 - (-2) * (-1) == 2
+    assert round(log(10), 4) == 2.3026 and round(log(9), 4) == 2.1972
+    assert round(log(50) / 2, 4) == 1.956 and round(log(1.5) / log(1.03), 2) == 13.72
+    assert round(2500 * 1.06 ** 5, 2) == 3345.56 and round(log(2) / log(1.06), 2) == 11.9
+    assert round(1.2 ** 0.25 - 1, 4) == 0.0466
+    assert round(1000 * 1.05 ** 10, 2) == 1628.89 and round(log(2) / log(1.05), 2) == 14.21
+    assert isclose((log(1157.625) - log(1000)) / 3, log(1.05)) and isclose(exp(log(1.05)) - 1, 0.05)
+    assert round(log(1.5) / log(1.05), 2) == 8.31 and 1000 * 1.05 ** 8 < 1500
+
+
+def test_math_03_s01_positionnement():
+    with lab("mathematiques"):
+        q = c.charger_seance("math-03/s01")["etapes"][0]["questions"]
+    assert q[0]["options"][q[0]["reponse"]] == str((8 - 2) // (3 - 1))
+    assert q[1]["options"][q[1]["reponse"]] == "x⁵"
+    assert q[2]["options"][q[2]["reponse"]] == str(4 * 6 // 2)
+
+
+def test_math_03_s01_fiche_chiffres():
+    """Les chiffres de la fiche M03, recalculés."""
+    from math import exp, log, sqrt
+
+    def trap(f, a, b, n):
+        h = (b - a) / n
+        return h * ((f(a) + f(b)) / 2 + sum(f(a + i * h) for i in range(1, n)))
+
+    sq = lambda x: x ** 2
+    assert isclose(((3 + 0.1) ** 2 - 9) / 0.1, 6.1) and isclose(((3 + 0.01) ** 2 - 9) / 0.01, 6.01)
+    assert 3 ** 2 - 6 * 3 + 10 == 1 and 3 * 2 ** 2 - 3 == 9 and 2 ** 3 - 3 * 2 == 2 and 9 * 2 - 16 == 2
+    C = lambda q: 2 * q ** 2 - 40 * q + 500
+    assert C(10) == 300 and C(9) == C(11) == 302
+    assert (2 ** 3 + 2) - 0 == 10 and 12 * 1 - 2 == 10 and 3 ** 2 - 4 * 3 + 1 == -2 and 2 * 3 - 8 == -2
+    assert (9 + 3) - (1 + 1) == 10 and round(exp(1) - 1, 4) == 1.7183 and round(log(4), 4) == 1.3863
+    assert trap(sq, 0, 2, 2) == 3 and trap(sq, 0, 2, 4) == 2.75 and round(8 / 3 - 2.75, 4) == -0.0833
+    assert isclose(0.01 * 10 ** 2, 1) and isclose(0.01 * 5 ** 2, 0.25) and round(sqrt(50), 3) == 7.071
+    g = lambda x: exp(-x * x)
+    assert round(trap(g, 0, 1, 4), 5) == 0.74298 and round(trap(g, 0, 1, 1000), 5) == 0.74682
+    assert abs((log(2.001) - log(1.999)) / 0.002 - 0.5) < 1e-7
+    assert isclose(0.5 * sum(sq(i * 0.5) for i in range(4)), 1.75)
+
+
+def test_math_04_s01_positionnement():
+    with lab("mathematiques"):
+        q = c.charger_seance("math-04/s01")["etapes"][0]["questions"]
+    assert q[0]["options"][q[0]["reponse"]] == "3x²"
+    assert q[1]["options"][q[1]["reponse"]] == "x²"
+    assert q[2]["options"][q[2]["reponse"]] == "1"
+
+
+def test_math_04_s01_fiche_chiffres():
+    """Les chiffres de la fiche M04, recalculés."""
+    from math import exp, log, factorial
+
+    t3 = 1 + 0.2 + 0.02 + 0.2 ** 3 / 6
+    assert round(t3, 6) == 1.221333 and round(exp(0.2), 6) == 1.221403
+    assert round((exp(0.2) - t3) / exp(0.2) * 100, 4) == 0.0057 and round(0.2 ** 4 / 24, 6) == 0.000067
+    assert 6 * 3 ** 2 == 54 and 24 + 24 + 6 == 54 and factorial(5) == 120 and factorial(4) == 24
+    assert round(log(5) / 2, 4) == 0.8047 and 8 / 6 == 4 / 3
+    t = 0.1 - 0.005 + 0.001 / 3
+    assert round(t, 6) == 0.095333 and round(log(1.1), 6) == 0.09531 and round(t - log(1.1), 6) == 0.000023
+    assert isclose(1 + 5 * 0.02 + 10 * 0.02 ** 2, 1.104) and round(1.02 ** 5, 6) == 1.104081
+    assert round(log(1.04), 6) == 0.039221 and round((log(1.04) - 0.0392) / log(1.04) * 100, 3) == 0.053
+    assert round(1 - exp(-1), 4) == 0.6321 and round(log(1.03), 6) == 0.029559
+    assert round((log(1.03) - 0.02955) / log(1.03) * 100, 2) == 0.03
+    assert round(sum(1 / factorial(k) for k in range(6)), 6) == 2.716667
+    assert round(sum(1 / factorial(k) for k in range(11)), 7) == 2.7182818
+    assert round((exp(0.1) - 1.105) / exp(0.1) * 100, 4) == 0.0155
+    assert isclose(sum(0.5 ** k for k in range(4)), 1.875) and isclose(sum(0.1 ** k for k in range(4)), 1.111)
+
+
+def test_math_05_s01_positionnement():
+    with lab("mathematiques"):
+        q = c.charger_seance("math-05/s01")["etapes"][0]["questions"]
+    assert q[0]["options"][q[0]["reponse"]] == f"x = {(11 - 2) // 3}"
+    assert q[1]["options"][q[1]["reponse"]] == str(1 * 4 + 2 * 5 + 3 * 6)
+    assert q[2]["options"][q[2]["reponse"]] == "x = 3 et y = 2" and 3 + 2 == 5 and 3 - 2 == 1
+
+
+def test_math_05_s01_fiche_chiffres():
+    """Les chiffres de la fiche M05, recalculés."""
+    def mul(A, B):
+        return [[sum(A[i][k] * B[k][j] for k in range(len(B))) for j in range(len(B[0]))] for i in range(len(A))]
+
+    def det(A):
+        return A[0][0] * A[1][1] - A[0][1] * A[1][0]
+
+    def cramer(A, w):
+        d = det(A)
+        return [(A[1][1] * w[0] - A[0][1] * w[1]) / d, (A[0][0] * w[1] - A[1][0] * w[0]) / d]
+
+    A = [[3, 1], [2, 4]]
+    assert mul(A, A) == [[11, 7], [14, 18]] and det(A) == 10 and cramer(A, [7, 18]) == [1, 4]
+    assert det([[2, 5], [1, 3]]) == 1 and det([[2, 4], [1, 2]]) == 0
+    a, b = [[1, 2], [0, 1]], [[2, 0], [1, 3]]
+    assert mul(a, b) == [[4, 6], [1, 3]] and mul(b, a) == [[2, 4], [1, 5]] and det(mul(a, b)) == 6
+    assert mul([[2, 1], [5, 3]], [[3, -1], [-5, 2]]) == [[1, 0], [0, 1]]
+    assert cramer([[2, 1], [1, 3]], [900, 950]) == [350, 200]
+    assert mul([[1, 2, 3], [4, 5, 6]], [[1], [0], [2]]) == [[7], [16]]
+    assert det([[4, 2], [6, 3]]) == 0 and det([[5, -2], [3, 1]]) == 11 and det([[0.5, 0], [0, 4]]) == 2
+    inv = [[0.6, -0.7], [-0.2, 0.4]]
+    assert all(isclose(x, y, abs_tol=1e-12) for r, s_ in zip(mul([[4, 7], [2, 6]], inv), [[1, 0], [0, 1]]) for x, y in zip(r, s_))
+    assert cramer([[1, 2], [3, -1]], [8, 3]) == [2, 3] and det([[1, 2], [3, -1]]) == -7
+    P = [[0.9, 0.1], [0.3, 0.7]]
+    y1 = mul([[800, 200]], P)[0]
+    assert all(isclose(x, y) for x, y in zip(y1, [780, 220]))
+    P2 = mul(P, P)
+    assert all(isclose(x, y) for r, s_ in zip(P2, [[0.84, 0.16], [0.48, 0.52]]) for x, y in zip(r, s_))
+    assert all(isclose(x, y) for x, y in zip(mul([[800, 200]], P2)[0], [768, 232]))
+    assert all(isclose(x, y) for x, y in zip(cramer([[-0.1, 0.3], [1, 1]], [0, 1000]), [750, 250]))
+    assert all(isclose(x, y) for x, y in zip(mul([[750, 250]], P)[0], [750, 250]))
+    assert mul(A, [[1, 0], [0, 1]]) == A and [3 * 1 + 1 * 4, 2 * 1 + 4 * 4] == [7, 18]
 
 
 # --- Chiffres recalculés ---------------------------------------------------------------------------------------

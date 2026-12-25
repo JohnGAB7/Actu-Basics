@@ -60,12 +60,10 @@ def test_homepage_is_bilingual_and_keeps_resume_progression_hook():
 
     assert 'data-reprendre' in french and 'data-reprendre' in english
     assert 'class="hero-visual"' in french and 'class="hero-visual"' in english
-    assert "Construis tes fondamentaux actuariels." in french
-    assert "Build your actuarial foundations." in english
-    assert "EXPLORER LE PARCOURS" in french
-    assert "EXPLORE THE CURRICULUM" in english
-    assert f'>{sum(1 for _ in builder.seances(parcours)):02d}<' in french
-    assert "FR · EN" in french and "FR · EN" in english
+    # One ordered list of the path, for a learner on their own (JG, 24/12/2026).
+    assert "Ton parcours, pas à pas" in french and "Your path, step by step" in english
+    assert f'href="{first}/index.html"' in french or 'class="pl-row" href="a0/index.html"' in french
+    assert french.count('class="pl-row"') == english.count('class="pl-row"') > 0
     template = (builder.SITE / "gabarits" / "page.html").read_text(encoding="utf-8")
     assert "assets/vendor/katex/katex.min.css" in template
     assert "assets/math-render.js" in template
@@ -108,7 +106,8 @@ def test_short_domain_labels_keep_full_titles_off_navigation_surfaces():
     homepage = builder.page_accueil(parcours, {first: (len(session["etapes"]), session["titre"])}, "fr")
     assert "Pensions and employee benefits" not in homepage
     assert "Asset-liability management" not in homepage
-    assert 'class="dom-t">Retraite</span>' in homepage
+    assert '<h3 class="pl-dom-t">Fondamentaux</h3>' in homepage
+    assert '<a class="pl-dom-lien" href="fondamentaux/index.html">' in homepage
 
 
 def test_lab_brand_names_are_bilingual_and_parent_brand_is_explicit():
