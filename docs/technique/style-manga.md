@@ -226,6 +226,14 @@ mieux qu'une image fixe (DEC-062), jamais pour décorer.
 | `moyenne_mobile` | une fenêtre glisse sur la série et laisse un point à chaque arrêt ; ordre pair : moyenne centrée, bords pour moitié ; dates sans moyenne marquées « ? » | 4 | `dates`, `valeurs` (16 au plus), `ordre` (2 à 7), `axe`, `nom`, `fin` (carte finale) |
 | `mosaique` | taux de deux groupes en mosaïque (largeur = part du groupe, hauteur = taux), puis mise à niveau de l'aire : le total est la moyenne pondérée ; deux panneaux pour montrer un paradoxe de Simpson | 3 | `groupes` (2), `panneaux` [{`nom`, `effectifs`, `favorables`}] (1 ou 2) |
 | `simpson_droites` | taux total selon la part du second groupe : deux segments, un point par série à sa vraie répartition, puis les points glissent à la même répartition | 3 | `groupes` (2), `series` [{`nom`, `effectifs`, `favorables`}] (2), `part_commune`, `axe` {min, max, pas} |
+| `droite_repere` | deux points placés, la droite, la pente en triangle, l'ordonnée à l'origine, l'équation | 4 | `points` [[x, y], [x, y]], `x`, `y` {min, max, pas}, `nom_x`, `nom_y` |
+| `droites_pentes` | une droite pivote autour de b : pente positive, nulle, négative | nombre de pentes | `b`, `pentes` (2 ou 3), `x`, `y` |
+| `croissances_comparees` | ajouter toujours autant (droite) contre multiplier toujours par autant (suite géométrique), points et tableau, premier rang de dépassement | 3 | `lineaire` {u0, r, nom}, `geometrique` {u0, q, nom}, `n`, `y`, `nom_x`, `nom_y`, `indice` |
+| `somme_geometrique` | S, q fois S, termes qui s'annulent, résultat et formule générale | 4 | `q`, `n` |
+| `factorielle` | arbre des ordres de trois objets, 3! = 6 | 4 | `objets` (3 lettres) |
+| `nombre_e` | (1 + 1/n) puissance n en barres, et sa limite e | 4 | `parts` [1, 2, …] |
+| `exp_ln` | courbe de l'exponentielle et son reflet, le logarithme népérien | 4 | aucune |
+| `echelle_log` | suite géométrique sur échelle ordinaire, puis logarithmique où elle devient une droite | 4 | `u0`, `q`, `n`, `y`, `decades`, `nom_x`, `nom_y` |
 
 Manim tourne dans son propre environnement (`LMEC_MANIM_PYTHON`, action `.github/actions/manim` sur GitHub
 Actions) ; sans LaTeX, les formules passent par le mathtext de matplotlib. Les images sont gardées dans
