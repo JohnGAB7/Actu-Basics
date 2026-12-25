@@ -79,7 +79,18 @@ EXEMPLES = {
                             "axe_x": {"min": 0, "max": 10, "pas": 2}, "axe_y": {"min": 0, "max": 60, "pas": 10}}, 4),
     "droite_prediction": ({"x": [2, 4, 6, 8, 10], "y": [15, 20, 30, 40, 45], "predire": 7,
                            "axe_x": {"min": 0, "max": 12, "pas": 2}, "axe_y": {"min": 0, "max": 60, "pas": 10}}, 2),
+    "carres_ecarts": ({"valeurs": [203, 199, 200, 197, 201], "unite": "g"}, 5),
+    "bandes_ecart_type": ({"series": [{"nom": "A", "valeurs": [3, 5, 6, 7, 9]}, {"nom": "B", "valeurs": [1, 6, 11]}],
+                           "axe": {"min": 0, "max": 20, "pas": 5}}, 3),
+    "changement_unite": ({"valeurs": [3, 5, 6, 7, 9], "plus": 4, "fois": 2, "axe": {"min": 0, "max": 20, "pas": 5}}, 3),
+    "echantillons_n1": ({"population": [3, 6, 9]}, 4),
+    "score_z": ({"series": [{"nom": "Saut", "moyenne": 380, "ecart": 25, "valeur": 420, "etiquette": "420 cm"}]}, 2),
 }
+BAOBAB = {"nom": "Baobab", "effectifs": [80, 20], "favorables": [40, 18]}
+SOLEIL = {"nom": "Soleil", "effectifs": [20, 80], "favorables": [8, 64]}
+EXEMPLES["mosaique"] = ({"groupes": ["a", "b"], "panneaux": [BAOBAB, SOLEIL]}, 3)
+EXEMPLES["simpson_droites"] = ({"groupes": ["a", "b"], "series": [BAOBAB, SOLEIL], "part_commune": 0.5,
+                                "axe": {"min": 30, "max": 100, "pas": 10}}, 3)
 
 
 def page(animation, donnees, **extra):
@@ -150,6 +161,14 @@ def test_chaque_animation_a_un_exemple_et_un_nombre_d_etapes(nom):
     ("jacobien_grille", {**EXEMPLES["jacobien_grille"][0], "matrice": [[2, 1], [4, 2]]}),
     ("jacobien_grille", {**EXEMPLES["jacobien_grille"][0], "matrice": [[9, 1], [0, 1]]}),
     ("droite_prediction", {**EXEMPLES["droite_prediction"][0], "extrapoler": 5}),
+    ("carres_ecarts", {"valeurs": [5, 5, 5]}),
+    ("bandes_ecart_type", {"series": [{"nom": "A", "valeurs": [6, 7, 30]}], "axe": {"min": 0, "max": 20, "pas": 5}}),
+    ("changement_unite", {"valeurs": [3, 12], "plus": 4, "fois": 2, "axe": {"min": 0, "max": 20, "pas": 5}}),
+    ("echantillons_n1", {"population": [3, 3, 9]}),
+    ("score_z", {"series": [{"nom": "A", "moyenne": 10, "ecart": 0, "valeur": 9, "etiquette": "9"}]}),
+    ("mosaique", {"groupes": ["a", "b"], "panneaux": [{"nom": "x", "effectifs": [10, 20], "favorables": [11, 3]}]}),
+    ("simpson_droites", {"groupes": ["a", "b"], "series": [BAOBAB, SOLEIL], "part_commune": 1,
+                         "axe": {"min": 30, "max": 100, "pas": 10}}),
 ])
 def test_donnees_incoherentes_refusees(animation, donnees):
     with pytest.raises(PageInvalide):
@@ -276,3 +295,16 @@ def test_correlation_curseur_a_exactement_le_r_annonce():
     for r in (1, 0.85, 0.4, 0, -0.9):
         pts = [[a, r * a + (1 - r * r) ** 0.5 * b] for a, b in zip(x, e)]
         assert module.correlation(pts) == pytest.approx(r, abs=1e-9)
+
+
+def test_variance_ecart_type_et_division_par_n_moins_1():
+    """Convention de la vidéo 9 : σ² divisée par n ; sur tous les échantillons de taille 2, n − 1 redonne σ²."""
+    from lmec.manga.vectoriel.catalogue import moyenne_ecart
+    assert moyenne_ecart([203, 199, 200, 197, 201]) == (200, 2)
+    assert moyenne_ecart([191, 203, 200, 197, 209]) == (200, 6)
+    assert moyenne_ecart([40, 70, 50, 100, 40, 70, 40, 70]) == (60, 20)
+    pop = [3, 6, 9]
+    carres = [(a - (a + b) / 2) ** 2 + (b - (a + b) / 2) ** 2 for a in pop for b in pop]
+    sigma2 = moyenne_ecart(pop)[1] ** 2
+    assert abs(sum(carres) / 9 - sigma2) < 1e-9                            # division par n − 1 = 1
+    assert abs(sum(c / 2 for c in carres) / 9 - sigma2 / 2) < 1e-9         # division par n = 2 : trop petit

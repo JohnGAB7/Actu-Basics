@@ -4,7 +4,7 @@ id: stat-01/s01
 module: stat-01
 titre: "Population, variables, échelles et fréquence de sinistres"
 en: "Population, variables, scales and claim frequency"
-duree: 30
+duree: 50
 
 actu_basics:
   # Vidéo manga 1 du Parcours statistique (DEC-086 : une vidéo par séance).
@@ -16,7 +16,314 @@ actu_basics:
     - {id: "blZ5TAIsz1s", langue: fr, titre: "Population, échantillon, variables : cours et exercices corrigés"}
     - {id: "1oM5-IltPPo", langue: en, titre: "Population, sample, variables explained with solved exercises"}
 
+fiche:
+  statut: prete
+  vue_ensemble:
+    question: "Avant tout calcul, que décrit exactement une ligne de mon tableau, et quels calculs ont un sens sur chaque colonne ?"
+    pourquoi: "Une erreur de description ne se rattrape jamais par un calcul plus fin. Si l'on se trompe de population, d'unité ou d'échelle, une moyenne exacte devient une réponse fausse à la bonne question. En assurance, diviser des sinistres par un nombre de contrats au lieu d'une exposition fausse la fréquence, donc la prime. Cette séance pose le vocabulaire que les examens SOA et CAS supposent acquis dès la première question."
+    objectifs:
+      - "Identifier, dans un énoncé, la population, l'unité statistique, l'échantillon et calculer le taux de sondage $f = n/N$."
+      - "Classer une variable (qualitative nominale ou ordinale, quantitative discrète ou continue) et justifier le classement."
+      - "Déterminer l'échelle de mesure d'une variable par ses transformations admissibles, et en déduire les résumés qui ont un sens."
+      - "Lire la granularité d'une table et repérer un double comptage avant une jointure."
+      - "Calculer une exposition en contrats-années, une fréquence de sinistres et la part de contrats sinistrés, sans les confondre."
+    prerequis:
+      - "Fractions, pourcentages et sommes de quelques nombres (niveau fin de lycée)."
+      - "Lire un tableau à double entrée."
+      - "Aucune connaissance en programmation : l'exercice de code commence par un mode d'emploi."
+    carte:
+      - "Qui observe-t-on ? Population, unité statistique, échantillon, taux de sondage."
+      - "Que note-t-on ? Variables qualitatives et quantitatives."
+      - "Que peut-on calculer ? Les quatre échelles de mesure et leurs transformations admissibles."
+      - "Comment est rangée l'information ? Table, ligne, colonne, granularité."
+      - "Première mesure actuarielle : exposition, fréquence de sinistres, part de contrats sinistrés."
+    duree_minutes: 60
+  cours_complet:
+    sections:
+      - titre: "1. Population, unité statistique, échantillon"
+        contenu: "Définition. La population est l'ensemble $\\Omega$ de toutes les unités sur lesquelles porte la question ; son effectif est noté $N$. Une unité statistique est un élément $\\omega$ de $\\Omega$. L'échantillon est la partie de la population effectivement observée, d'effectif $n \\le N$. Quand $n = N$, on parle de recensement. Le taux de sondage est la part de la population observée. En clair : la population est la réponse à « sur qui porte ma question ? », l'échantillon à « sur qui ai-je vraiment des données ? ». Une même étude peut changer d'unité : le contrat, l'assuré, le véhicule ou le sinistre. Il faut le dire avant de compter."
+        formules:
+          - formule: "f = \\frac{n}{N}, \\qquad 0 < f \\le 1"
+            explication: "Avec 200 clients interrogés sur 5 000, $f = 200/5\\,000 = 0{,}04$, soit 4 %. Inverser $n$ et $N$ donne 25, qui n'est pas une part."
+      - titre: "2. Variables qualitatives et quantitatives"
+        contenu: "Définition. Une variable est une application $X$ qui associe à chaque unité $\\omega$ une modalité $X(\\omega)$ prise dans un ensemble $E$. Elle est qualitative si $E$ est un ensemble de catégories, quantitative si $X(\\omega)$ est un nombre qui mesure ou compte quelque chose. Une variable qualitative est nominale si ses catégories n'ont pas d'ordre naturel (ville, couleur, type de véhicule), ordinale si elles en ont un (satisfaction de 1 à 5, niveau de risque faible, moyen, élevé). Une variable quantitative est discrète si elle prend des valeurs isolées, typiquement un comptage (nombre de sinistres), continue si elle peut prendre toutes les valeurs d'un intervalle (montant, durée, âge exact). En clair : un code numérique ne rend pas une variable quantitative. Coder Dakar par 1 et Lomé par 3 ne fait pas de Lomé « trois fois Dakar »."
+      - titre: "3. Échelles de mesure et transformations admissibles"
+        contenu: "Définition (Stevens, 1946). L'échelle d'une variable est caractérisée par les transformations qu'on peut appliquer aux valeurs sans changer l'information. Nominale : toute bijection, on peut renommer les catégories. Ordinale : toute fonction strictement croissante, seul l'ordre compte. D'intervalle : les fonctions affines $y = ax + b$ avec $a > 0$, l'origine est conventionnelle (température en °C). De rapport : les fonctions $y = ax$ avec $a > 0$, le zéro est un vrai zéro (montant, durée, nombre de sinistres). Règle d'or : un résumé a un sens sur une échelle s'il conserve sa conclusion après toute transformation admissible. La médiane survit à une fonction croissante, donc elle convient à une échelle ordinale ; la moyenne survit à une fonction affine, donc elle convient à partir de l'échelle d'intervalle ; un rapport « deux fois plus » ne survit qu'à $y = ax$, donc il exige une échelle de rapport. En clair : chaque échelle ajoute une opération permise à la précédente."
+        formules:
+          - formule: "\\text{nominale} \\subset \\text{ordinale} \\subset \\text{intervalle} \\subset \\text{rapport}"
+            explication: "Lu en opérations permises : $=$ et $\\neq$ ; puis $<$ ; puis les écarts ; puis les rapports. Une échelle plus riche autorise tout ce qu'autorisent les précédentes."
+          - formule: "y = \\tfrac{9}{5}x + 32 : \\quad \\frac{68}{50} = 1{,}36 \\neq \\frac{20}{10} = 2"
+            explication: "Passer de °C en °F est une transformation affine admissible. Le rapport « 20 °C est deux fois 10 °C » ne survit pas : ce n'était pas une information, mais un artefact du zéro choisi."
+      - titre: "4. Table de données et granularité"
+        contenu: "Définition. Une table de données range les observations : une ligne par unité statistique, une colonne par variable, une valeur par case. La granularité est ce que représente une ligne : un contrat, un contrat et une année, un sinistre. Deux tables ne se joignent sans risque que si l'on sait comment leurs granularités se correspondent. Joindre une table des contrats (une ligne par contrat) à une table des sinistres (une ligne par sinistre) duplique chaque contrat autant de fois qu'il a de sinistres. Compter les lignes ou sommer les primes après la jointure compte alors deux fois les contrats à deux sinistres. En clair : avant de compter, demande-toi ce qu'est une ligne."
+      - titre: "5. Exposition, fréquence de sinistres et part de contrats sinistrés"
+        contenu: "Définition. L'exposition $e_j$ du contrat $j$ est sa durée de couverture sur la période étudiée, mesurée en années : 6 mois valent $0{,}5$ contrat-année. L'exposition totale d'un portefeuille de $m$ contrats est $E = \\sum_{j=1}^{m} e_j$. Si $s_j$ est le nombre de sinistres du contrat $j$ et $S = \\sum_{j=1}^{m} s_j$, la fréquence de sinistres est $S/E$, en sinistres par contrat-année. La part de contrats sinistrés est le nombre de contrats avec au moins un sinistre divisé par $m$. En clair : la fréquence répond à « combien de sinistres pour une année de couverture ? », la part répond à « quelle proportion des contrats a eu au moins un sinistre ? ». Ce sont deux questions différentes, et diviser $S$ par $m$ ne répond à aucune des deux dès que les durées de couverture diffèrent."
+        formules:
+          - formule: "E = \\sum_{j=1}^{m} e_j, \\qquad \\text{fréquence} = \\frac{S}{E}, \\qquad \\text{part} = \\frac{\\#\\{j : s_j \\ge 1\\}}{m}"
+            explication: "Avec les 8 moto-taxis de la séance : $E = 6$, $S = 5$, fréquence $5/6 \\approx 0{,}83$ ; 4 contrats sur 8 ont au moins un sinistre, part $0{,}5$. Le calcul naïf $5/8 = 0{,}625$ sous-estime la fréquence."
+  methodes:
+    methodes:
+      - titre: "Décrire une étude en cinq questions"
+        quand_utiliser: "Au début de tout exercice, de tout jeu de données et de toute question d'examen qui présente une étude."
+        etapes:
+          - "Sur qui porte la question ? Écrire la population et son effectif $N$."
+          - "Qu'est-ce qu'une unité ? Choisir une seule unité statistique et l'écrire."
+          - "Sur qui a-t-on des données ? Écrire l'échantillon, $n$ et le taux de sondage $f = n/N$."
+          - "Que note-t-on ? Lister les variables et leur type."
+          - "Que peut-on calculer ? Donner l'échelle de chaque variable et les résumés permis."
+        controles:
+          - "$f$ est entre 0 et 1 ; sinon $n$ et $N$ sont inversés."
+          - "Chaque variable est définie sur la même unité que la population."
+        erreurs:
+          - "Prendre l'échantillon pour la population."
+          - "Changer d'unité en cours de route (contrat puis assuré)."
+      - titre: "Classer une variable et choisir ses résumés"
+        quand_utiliser: "Avant de calculer une moyenne, une médiane ou un rapport."
+        etapes:
+          - "Les valeurs sont-elles des catégories ou des quantités ? Ignorer les codes numériques."
+          - "Catégories : ont-elles un ordre naturel ? Oui : ordinale ; non : nominale."
+          - "Quantités : comptage ou mesure ? Discrète ou continue."
+          - "Chercher les transformations admissibles : bijection, croissante, affine ou linéaire."
+          - "En déduire les résumés permis : mode ; médiane ; moyenne ; rapports."
+        controles:
+          - "Le résumé garde-t-il sa conclusion si l'on change l'unité ou le codage ?"
+        erreurs:
+          - "Calculer la moyenne de codes de villes."
+          - "Dire « deux fois plus chaud » sur une échelle d'intervalle."
+      - titre: "Calculer une fréquence de sinistres"
+        quand_utiliser: "Dès que des contrats ne couvrent pas tous la même durée."
+        etapes:
+          - "Convertir chaque durée de couverture en années : mois divisés par 12, jours par 365."
+          - "Sommer les expositions : $E$."
+          - "Sommer les sinistres : $S$."
+          - "Diviser : $S/E$, et donner l'unité (sinistres par contrat-année)."
+        controles:
+          - "$E$ est au plus égal au nombre de contrats pour une période d'un an."
+          - "Si tous les contrats couvrent une année entière, $S/E = S/m$."
+        erreurs:
+          - "Diviser par le nombre de contrats au lieu de l'exposition."
+          - "Confondre fréquence et part de contrats sinistrés."
+      - titre: "Contrôler la granularité avant une jointure"
+        quand_utiliser: "Avant de joindre deux tables ou de sommer une colonne après une jointure."
+        etapes:
+          - "Écrire la granularité de chaque table : une ligne par quoi ?"
+          - "Repérer la clé commune et vérifier si elle est unique dans chaque table."
+          - "Compter les lignes avant et après la jointure."
+        controles:
+          - "Une jointure d'une table sur une autre dont la clé est unique ne change pas le nombre de lignes."
+        erreurs:
+          - "Sommer des primes après une jointure sur les sinistres : les contrats à plusieurs sinistres comptent plusieurs fois."
+  exemples_guides:
+    exemples:
+      - titre: "Exemple 1 · Décrire une étude de télématique"
+        enonce: "Actu-Basics Assurance, une entreprise fictive, équipe 300 de ses 12 000 véhicules assurés d'un boîtier qui enregistre, pendant un an, le nombre de freinages brusques, la distance parcourue en km, le type de véhicule (moto, voiture, utilitaire) et une note de conduite de A (meilleure) à E. Décris l'étude."
+        raisonnement:
+          - "La question porte sur les véhicules assurés : population de $N = 12\\,000$ véhicules ; unité statistique : le véhicule."
+          - "Données réelles sur 300 véhicules : $n = 300$, taux de sondage $f = 300/12\\,000 = 0{,}025$, soit 2,5 %."
+          - "Freinages brusques : quantitative discrète, échelle de rapport (zéro freinage est un vrai zéro)."
+          - "Distance : quantitative continue, échelle de rapport."
+          - "Type de véhicule : qualitative nominale (aucun ordre naturel)."
+          - "Note de A à E : qualitative ordinale (ordre, mais écarts non définis)."
+        resultat: "Population : 12 000 véhicules ; échantillon : 300 véhicules ; $f = 2{,}5$ % ; deux variables quantitatives de rapport, une nominale, une ordinale."
+        interpretation: "On pourra calculer une moyenne de distance et dire « deux fois plus de freinages », mais pour la note on se limitera aux effectifs, à la médiane et aux quantiles."
+        controles:
+          - "$f$ est bien compris entre 0 et 1."
+          - "Toutes les variables sont mesurées sur le véhicule, la même unité que la population."
+      - titre: "Exemple 2 · Fréquence avec des couvertures partielles"
+        enonce: "Six contrats, couverts respectivement 12, 12, 6, 6, 3 et 9 mois dans l'année, ont eu 0, 1, 1, 0, 1 et 0 sinistre. Calcule l'exposition, la fréquence de sinistres et la part de contrats sinistrés."
+        raisonnement:
+          - "Exposition de chaque contrat en années : $12/12 = 1$, $1$, $6/12 = 0{,}5$, $0{,}5$, $3/12 = 0{,}25$, $9/12 = 0{,}75$."
+          - "Exposition totale : $E = 1 + 1 + 0{,}5 + 0{,}5 + 0{,}25 + 0{,}75 = 4$ contrats-années."
+          - "Sinistres : $S = 0 + 1 + 1 + 0 + 1 + 0 = 3$."
+          - "Fréquence : $S/E = 3/4 = 0{,}75$ sinistre par contrat-année."
+          - "Contrats sinistrés : les contrats 2, 3 et 5, soit $3/6 = 0{,}5$."
+        resultat: "$E = 4$ ; fréquence $= 0{,}75$ ; part de contrats sinistrés $= 0{,}5$."
+        interpretation: "Le calcul naïf $3/6 = 0{,}5$ ferait croire à une fréquence de 0,5 : il sous-estime le risque d'un tiers, car deux contrats n'ont couvert que 6 mois, un 3 mois et un 9 mois."
+        controles:
+          - "$E = 4 \\le 6$ contrats : cohérent sur une période d'un an."
+          - "Ici fréquence et part diffèrent : ce sont deux mesures distinctes."
+      - titre: "Exemple 3 · Quel résumé pour une note de satisfaction ?"
+        enonce: "Cinq clients notent leur satisfaction de 1 (très insatisfait) à 5 (très satisfait) : 1, 2, 2, 4, 5. Un analyste annonce une moyenne de 2,8. Que faut-il en penser ?"
+        raisonnement:
+          - "La note est qualitative ordinale : l'ordre a un sens, pas les écarts (de 1 à 2 n'est pas forcément « autant » que de 4 à 5)."
+          - "Transformation admissible : toute fonction croissante, par exemple recoder 1, 2, 3, 4, 5 en 1, 2, 3, 4, 10."
+          - "Moyenne avant : $(1 + 2 + 2 + 4 + 5)/5 = 14/5 = 2{,}8$. Après : $(1 + 2 + 2 + 4 + 10)/5 = 19/5 = 3{,}8$."
+          - "Médiane avant : la 3e valeur triée, 2. Après : la 3e valeur triée, encore 2."
+        resultat: "La médiane (2) est le résumé pertinent ; la moyenne 2,8 dépend du codage choisi."
+        interpretation: "Une conclusion qui change quand on change le codage n'est pas une information sur les clients. La médiane, elle, résiste."
+        controles:
+          - "Le recodage conserve l'ordre : il est bien admissible pour une échelle ordinale."
+  exercices_corriges:
+    exercices:
+      - titre: "Exercice 1 · Décrire une enquête"
+        niveau: fondamental
+        enonce: "Actu-Basics Assurance, une entreprise fictive, interroge 250 de ses 10 000 assurés automobiles. Pour chacun, elle note l'âge, la ville, la satisfaction de 1 à 5, le nombre de sinistres de l'an passé et la prime annuelle en euros. Donne la population, l'unité, l'échantillon, le taux de sondage, puis le type et l'échelle de chaque variable."
+        corrige:
+          - "Population : les 10 000 assurés automobiles ; unité statistique : l'assuré."
+          - "Échantillon : les 250 assurés interrogés ; $f = 250/10\\,000 = 0{,}025$, soit 2,5 %."
+          - "Âge : quantitative continue, échelle de rapport (on l'arrondit souvent à l'année, mais il mesure une durée)."
+          - "Ville : qualitative nominale. Satisfaction : qualitative ordinale."
+          - "Nombre de sinistres : quantitative discrète, échelle de rapport. Prime : quantitative continue, échelle de rapport."
+        feedback: "Si tu as écrit « quantitative » pour la satisfaction, relis la section 3 : des notes ordonnées ne sont pas des mesures."
+      - titre: "Exercice 2 · Résumés permis"
+        niveau: fondamental
+        enonce: "Pour chaque affirmation, dis si elle a un sens et pourquoi. a) « La ville moyenne de nos clients est 2,4. » b) « La satisfaction médiane est 4. » c) « Le contrat A a deux fois plus de sinistres que le contrat B. » d) « Il fait deux fois plus chaud à 30 °C qu'à 15 °C. »"
+        corrige:
+          - "a) Non : la ville est nominale, la moyenne de ses codes dépend du codage. On donne le mode."
+          - "b) Oui : la médiane est conservée par toute fonction croissante, elle convient à une échelle ordinale."
+          - "c) Oui : le nombre de sinistres est sur une échelle de rapport, son zéro est un vrai zéro."
+          - "d) Non : en °F, 30 °C et 15 °C deviennent 86 °F et 59 °F, et $86/59 \\approx 1{,}46 \\ne 2$."
+        feedback: "Le test à appliquer est toujours le même : la conclusion survit-elle à un changement de codage ou d'unité admissible ?"
+      - titre: "Exercice 3 · Exposition et fréquence"
+        niveau: intermediaire
+        enonce: "Cinq contrats sont couverts 12, 6, 3, 9 et 12 mois sur l'année et ont eu 1, 0, 1, 2 et 0 sinistre. Calcule l'exposition totale, la fréquence de sinistres, la part de contrats sinistrés, puis le résultat du calcul naïf $S/m$."
+        corrige:
+          - "Expositions : $1$ ; $0{,}5$ ; $0{,}25$ ; $0{,}75$ ; $1$. Total $E = 42/12 = 3{,}5$ contrats-années."
+          - "Sinistres : $S = 1 + 0 + 1 + 2 + 0 = 4$."
+          - "Fréquence : $4/3{,}5 = 8/7 \\approx 1{,}14$ sinistre par contrat-année."
+          - "Contrats sinistrés : 3 sur 5, part $0{,}6$."
+          - "Calcul naïf : $4/5 = 0{,}8$, qui sous-estime la fréquence d'environ 30 %."
+        feedback: "Une fréquence peut dépasser 1 : un contrat peut avoir plusieurs sinistres par an. Une part, jamais."
+      - titre: "Exercice 4 · Le piège de la jointure"
+        niveau: intermediaire
+        enonce: "La table des contrats compte 4 lignes : P1 (prime 500), P2 (400), P3 (600), P4 (300). La table des sinistres compte 3 lignes : deux sinistres pour P1, un pour P3. On joint les contrats aux sinistres en gardant tous les contrats. Combien de lignes obtient-on ? Que vaut la somme des primes calculée sur la table jointe, et que devrait-elle valoir ?"
+        corrige:
+          - "Granularités : un contrat par ligne d'un côté, un sinistre par ligne de l'autre."
+          - "Après la jointure : P1 apparaît 2 fois, P2, P3 et P4 une fois chacun, soit 5 lignes."
+          - "Somme sur la table jointe : $500 + 500 + 400 + 600 + 300 = 2\\,300$."
+          - "Vraie somme des primes : $500 + 400 + 600 + 300 = 1\\,800$ : la jointure a compté deux fois la prime de P1."
+        feedback: "Avant de sommer une colonne, vérifie que la table a toujours la granularité de cette colonne."
+      - titre: "Exercice 5 · Type examen : exposition acquise sur l'année civile"
+        niveau: avance
+        enonce: "Des contrats annuels (12 mois) ont été souscrits le 1er juillet 2025, le 1er octobre 2025, le 1er janvier 2026, le 1er avril 2026 et le 1er juillet 2026. Pendant l'année civile 2026, 3 sinistres sont survenus sur ces contrats. Calcule l'exposition acquise en 2026 et la fréquence de sinistres 2026. Quelle fréquence obtiendrait un analyste qui divise par le nombre de contrats en vigueur à un moment de l'année ?"
+        corrige:
+          - "Pour chaque contrat, on ne compte que la partie de sa couverture qui tombe entre le 1er janvier et le 31 décembre 2026."
+          - "Souscrit le 1er juillet 2025 : couvert jusqu'au 30 juin 2026, soit 6 mois en 2026 : $0{,}5$."
+          - "Souscrit le 1er octobre 2025 : couvert jusqu'au 30 septembre 2026, soit 9 mois : $0{,}75$."
+          - "Souscrit le 1er janvier 2026 : toute l'année : $1$. Souscrit le 1er avril 2026 : 9 mois : $0{,}75$. Souscrit le 1er juillet 2026 : 6 mois : $0{,}5$."
+          - "Exposition acquise 2026 : $E = 0{,}5 + 0{,}75 + 1 + 0{,}75 + 0{,}5 = 3{,}5$ contrats-années."
+          - "Fréquence 2026 : $3/3{,}5 = 6/7 \\approx 0{,}857$. Le calcul par contrat en vigueur donne $3/5 = 0{,}6$, soit 30 % de moins."
+        feedback: "C'est la logique de l'exposition acquise (earned exposure) des examens de tarification : on découpe chaque contrat selon la période étudiée avant de sommer."
+  applications_labs:
+    applications:
+      - titre: "Mesurer la sinistralité d'un petit portefeuille"
+        contexte: "Actu-Basics Assurance, une entreprise fictive, assure 8 moto-taxis. La direction veut une fréquence de sinistres fiable, alors que plusieurs contrats n'ont couvert qu'une partie de l'année."
+        objectif: "Calculer l'exposition, la fréquence et la part de contrats sinistrés à la main, dans Excel puis en Python, et vérifier que les trois méthodes donnent le même résultat."
+        outils: [sans-code, excel, python]
+        entrees:
+          - "Expositions en années : 1 ; 0,5 ; 1 ; 0,25 ; 0,75 ; 1 ; 0,5 ; 1."
+          - "Sinistres : 1 ; 0 ; 2 ; 0 ; 1 ; 0 ; 1 ; 0."
+        hypotheses:
+          - "Une ligne par contrat ; l'exposition est déjà exprimée en années."
+          - "Les sinistres sont comptés sur la même période que l'exposition."
+        procedure:
+          - "À la main : faire les deux sommes, puis le quotient, comme à l'étape « À la main »."
+          - "Dans Excel, saisir les expositions en B2:B9 et les sinistres en C2:C9, puis =SOMME(C2:C9)/SOMME(B2:B9) pour la fréquence et =NB.SI(C2:C9;\">0\")/NBVAL(C2:C9) pour la part."
+          - |
+            ```python
+            expositions = [1, 0.5, 1, 0.25, 0.75, 1, 0.5, 1]
+            sinistres = [1, 0, 2, 0, 1, 0, 1, 0]
+            frequence = sum(sinistres) / sum(expositions)
+            part = sum(1 for s in sinistres if s >= 1) / len(sinistres)
+            print(round(frequence, 4), part)  # 0.8333 0.5
+            ```
+        sorties:
+          - "Exposition totale 6 ; sinistres 5 ; fréquence 0,8333 ; part de contrats sinistrés 0,5."
+        validation:
+          - "Les trois méthodes donnent les mêmes valeurs."
+          - "Si toutes les expositions valaient 1, la fréquence serait 5/8 : le calcul se ramène bien au cas simple."
+        limites:
+          - "Huit contrats ne suffisent pas pour une tarification : la fréquence observée varie beaucoup d'un échantillon à l'autre, ce que le Parcours probabilités mesurera."
+      - titre: "Rédiger le dictionnaire de données d'une étude"
+        contexte: "Avant d'analyser un fichier, une équipe documente chaque colonne pour éviter les erreurs d'unité et d'échelle."
+        objectif: "Produire, pour une table, un tableau qui donne pour chaque variable son nom, sa définition, son type, son échelle, son unité et les résumés permis."
+        outils: [sans-code]
+        entrees:
+          - "La table des 250 assurés de l'exercice 1 : âge, ville, satisfaction, nombre de sinistres, prime."
+        hypotheses:
+          - "Une ligne par assuré."
+        procedure:
+          - "Écrire la granularité de la table en une phrase."
+          - "Pour chaque colonne, remplir : définition, type, échelle, unité, résumés permis."
+          - "Signaler les colonnes codées par des nombres qui ne sont pas des quantités."
+        sorties:
+          - "Un dictionnaire de données de 5 lignes, réutilisable par toute l'équipe."
+        validation:
+          - "Un collègue qui ne connaît pas l'étude peut dire, en lisant le dictionnaire, si une moyenne a un sens sur chaque colonne."
+        limites:
+          - "Le dictionnaire décrit les données ; il ne dit pas si l'échantillon représente bien la population, sujet de la séance S02."
+  synthese_references:
+    memo:
+      - "D'abord décrire, ensuite calculer : population, unité, échantillon, variables, échelles."
+      - "Taux de sondage : $f = n/N$, toujours entre 0 et 1."
+      - "Nominale : $=$ ; ordinale : $<$ ; intervalle : écarts ; rapport : rapports. Un résumé a un sens s'il survit aux transformations admissibles."
+      - "Une ligne, une unité : vérifier la granularité avant toute jointure."
+      - "Fréquence $= S/E$ en sinistres par contrat-année ; part $=$ contrats avec au moins un sinistre divisés par $m$."
+    glossaire:
+      - {terme_fr: "Population", terme_en: "Population", definition: "Ensemble de toutes les unités visées par l'étude."}
+      - {terme_fr: "Unité statistique", terme_en: "Statistical unit", definition: "Élément de la population sur lequel on observe les variables."}
+      - {terme_fr: "Échantillon", terme_en: "Sample", definition: "Partie de la population réellement observée."}
+      - {terme_fr: "Taux de sondage", terme_en: "Sampling fraction", definition: "Part de la population observée, n divisé par N."}
+      - {terme_fr: "Variable nominale", terme_en: "Nominal variable", definition: "Variable à catégories sans ordre naturel."}
+      - {terme_fr: "Variable ordinale", terme_en: "Ordinal variable", definition: "Variable à catégories ordonnées dont les écarts ne sont pas définis."}
+      - {terme_fr: "Échelle de rapport", terme_en: "Ratio scale", definition: "Échelle quantitative avec un vrai zéro, où les rapports ont un sens."}
+      - {terme_fr: "Granularité", terme_en: "Grain", definition: "Ce que représente une ligne d'une table."}
+      - {terme_fr: "Exposition", terme_en: "Exposure", definition: "Durée de couverture d'un contrat, en contrats-années."}
+      - {terme_fr: "Fréquence de sinistres", terme_en: "Claim frequency", definition: "Nombre de sinistres divisé par l'exposition totale."}
+    maitrise:
+      - "Je sais nommer la population, l'unité et l'échantillon d'une étude et calculer le taux de sondage."
+      - "Je sais classer une variable sans me laisser tromper par un codage numérique."
+      - "Je sais dire, par les transformations admissibles, si une moyenne, une médiane ou un rapport a un sens."
+      - "Je sais repérer un double comptage dû à une jointure."
+      - "Je sais calculer une exposition acquise, une fréquence et une part de contrats sinistrés sans les confondre."
+    references:
+      - {titre: "S. S. Stevens, On the Theory of Scales of Measurement, Science, 1946", detail: "L'article fondateur des quatre échelles de mesure et de leurs transformations admissibles.", annee: 1946}
+      - {titre: "Casualty Actuarial Society, Werner et Modlin, Basic Ratemaking, chapitre sur l'exposition", detail: "Référence de l'examen de tarification de la CAS pour l'exposition acquise et la fréquence de sinistres.", url: "https://www.casact.org/sites/default/files/old/studynotes_werner_modlin_ratemaking.pdf"}
+      - {titre: "Society of Actuaries, examen P (Probability)", detail: "Le vocabulaire des sinistres et de la fréquence, repris dans tout le parcours.", url: "https://www.soa.org/education/exam-req/edu-exam-p-detail/"}
+
 etapes:
+  - type: quiz
+    titre: "Test de positionnement"
+    minutes: 3
+    intro: "Trois questions pour vérifier les bases utiles à la séance. Une erreur ? Lis l'explication, elle suffit pour continuer."
+    questions:
+      - q: "Que vaut 150 divisé par 3 000, en pourcentage ?"
+        options: ["0,5 %", "5 %", "50 %"]
+        reponse: 1
+        pourquoi:
+          rappel: >-
+            Un pourcentage est une fraction de 100 : on divise, puis on multiplie par 100.
+          formule: |-
+            \frac{150}{3\,000} = 0{,}05 = \frac{5}{100}
+          exemple: >-
+            $0{,}05 \times 100 = 5$, donc 5 %.
+          piege: >-
+            0,5 % vient d'une virgule mal placée : $150 / 3\,000$ est plus petit que $1/10$, mais plus grand que $1/100$.
+      - q: "Combien d'années représentent 9 mois ?"
+        options: ["0,9", "0,75", "0,09"]
+        reponse: 1
+        pourquoi:
+          rappel: >-
+            Une année compte 12 mois : on convertit des mois en années en divisant par 12.
+          formule: |-
+            \frac{9}{12} = \frac{3}{4} = 0{,}75
+          exemple: >-
+            6 mois valent $6/12 = 0{,}5$ année, 3 mois valent $0{,}25$ année.
+          piege: >-
+            0,9 confond 9 mois avec 9 dixièmes d'année : une année n'a pas 10 mois.
+      - q: "Dans un tableau, la colonne « Sinistres » vaut 1, 0, 2 et 0 pour quatre contrats. Quelle est leur somme ?"
+        options: ["2", "3", "4"]
+        reponse: 1
+        pourquoi:
+          rappel: >-
+            On additionne toutes les valeurs de la colonne, zéros compris.
+          formule: |-
+            1 + 0 + 2 + 0 = 3
+          exemple: >-
+            Il y a 3 sinistres en tout, mais seulement 2 contrats sinistrés : ne pas confondre les deux.
+          piege: >-
+            2 compte les contrats qui ont un sinistre, pas les sinistres.
+
   - type: video
     titre: "La vidéo de la séance"
     minutes: 15
@@ -117,7 +424,7 @@ etapes:
     titre: "À la main"
     minutes: 4
     intro: >-
-      Actu-Basics Assurance, une entreprise fictive, assure 8 moto-taxis. Une ligne = un contrat. L'exposition est en années.
+      Actu-Basics Assurance, une entreprise fictive, assure 8 moto-taxis. Chaque ligne du tableau correspond à un contrat. L'exposition est en années.
       Calcule l'exposition totale $E$, le nombre de sinistres $S$, la fréquence $S/E$ et la part de contrats avec au moins un sinistre.
     donnees:
       entetes: ['Contrat', 'C1', 'C2', 'C3', 'C4', 'C5', 'C6', 'C7', 'C8']
@@ -134,29 +441,110 @@ etapes:
 
   - type: code
     titre: "À toi de coder"
-    minutes: 6
-    intro: "Écris le corps des trois fonctions, sans IA. Les tests doivent tous passer."
+    minutes: 15
+    intro: >-
+      Tu vas écrire en Python les trois calculs de la séance. Si tu n'as jamais codé, ouvre d'abord le mode d'emploi
+      ci-dessous : tout ce dont tu as besoin y est. Écris sans IA ; les indices sont là si tu bloques.
     fichier: exercices/stat_01/s01_etude.py
+    enonce:
+      - p: >-
+          Actu-Basics Assurance, une entreprise fictive, assure les 8 moto-taxis de l'étape « À la main ». Chaque ligne du tableau correspond à un contrat.
+          Pour donner ces données à Python, on les écrit sous forme de deux listes, dans l'ordre des contrats C1 à C8 :
+      - donnees:
+          entetes: ['Contrat', 'C1', 'C2', 'C3', 'C4', 'C5', 'C6', 'C7', 'C8']
+          lignes: [['Exposition (années)', '1', '0,5', '1', '0,25', '0,75', '1', '0,5', '1'], ['Sinistres', '1', '0', '2', '0', '1', '0', '1', '0']]
+      - p: >-
+          En Python : <code>exposures = [1, 0.5, 1, 0.25, 0.75, 1, 0.5, 1]</code> et <code>claims = [1, 0, 2, 0, 1, 0, 1, 0]</code>.
+          Les tests appellent tes fonctions avec ces listes, et avec d'autres valeurs connues, puis comparent tes résultats aux bonnes réponses.
+    fonctions:
+      - signature: "sampling_rate(n, N)"
+        role: "Calcule le taux de sondage : la part de la population qui entre dans l'échantillon."
+        recoit: "<code>n</code>, la taille de l'échantillon, et <code>N</code>, la taille de la population (deux nombres)."
+        renvoie: "Le nombre <code>n / N</code>."
+        exemple: "<code>sampling_rate(200, 5000)</code> renvoie <code>0.04</code>, soit 4 %."
+      - signature: "claim_frequency(claims, exposures)"
+        role: "Calcule la fréquence de sinistres : le nombre total de sinistres divisé par l'exposition totale."
+        recoit: "<code>claims</code>, la liste des sinistres de chaque contrat, et <code>exposures</code>, la liste de leurs expositions en années."
+        renvoie: "Le nombre de sinistres par contrat-année."
+        exemple: "Avec les deux listes des moto-taxis : <code>5 / 6</code>, environ <code>0.833</code>."
+      - signature: "share_with_claim(claims)"
+        role: "Calcule la part des contrats qui ont eu au moins un sinistre."
+        recoit: "<code>claims</code>, la liste des sinistres de chaque contrat."
+        renvoie: "Un nombre entre 0 et 1."
+        exemple: "Avec la liste des moto-taxis : 4 contrats sur 8, donc <code>0.5</code>."
+    exemple:
+      texte: >-
+        Une fonction proche, entièrement résolue, pour voir les gestes avant de les faire toi-même :
+        la prime moyenne d'une liste de primes, et le nombre de primes supérieures à un seuil.
+      python: |
+        def mean_premium(premiums):
+            """Prime moyenne : somme des primes divisée par leur nombre."""
+            total = sum(premiums)        # somme des éléments de la liste
+            count = len(premiums)        # nombre d'éléments de la liste
+            return total / count         # le résultat renvoyé
+
+        def count_above(premiums, threshold):
+            """Nombre de primes strictement supérieures au seuil."""
+            count = 0                    # compteur, au départ à zéro
+            for p in premiums:           # p prend chaque prime, l'une après l'autre
+                if p > threshold:        # seulement si la condition est vraie…
+                    count = count + 1    # …on ajoute 1 au compteur
+            return count
+
+        print(mean_premium([400, 500, 600]))       # 500.0
+        print(count_above([400, 500, 600], 450))   # 2
+      explication:
+        - "<code>def mean_premium(premiums):</code> crée la fonction ; <code>premiums</code> est la liste qu'elle recevra."
+        - "<code>sum(premiums)</code> vaut $400 + 500 + 600 = 1\\,500$ et <code>len(premiums)</code> vaut 3."
+        - "<code>return total / count</code> renvoie $1\\,500 / 3 = 500$ : Python l'affiche <code>500.0</code>, car une division donne un nombre décimal."
+        - "Dans <code>count_above</code>, la boucle <code>for</code> regarde 400, puis 500, puis 600. Seules 500 et 600 dépassent 450 : le compteur finit à 2."
+        - "Remarque : les lignes décalées sous <code>for</code> et sous <code>if</code> sont exécutées pour chaque élément, puis seulement si la condition est vraie."
     depart: |
       def sampling_rate(n, N):
-          """Share of the population in the sample: n / N."""
-          raise NotImplementedError
+          """Taux de sondage : n divisé par N."""
+          raise NotImplementedError   # efface cette ligne et écris ton calcul
 
       def claim_frequency(claims, exposures):
-          """Number of claims divided by the total exposure, in policy-years."""
-          raise NotImplementedError
+          """Nombre total de sinistres divisé par l'exposition totale."""
+          raise NotImplementedError   # efface cette ligne et écris ton calcul
 
       def share_with_claim(claims):
-          """Share of policies with at least one claim."""
-          raise NotImplementedError
+          """Part des contrats qui ont au moins un sinistre."""
+          raise NotImplementedError   # efface cette ligne et écris ton calcul
     tests:
       - {nom: 'Le taux de sondage de 200 clients sur 5 000 vaut 4 %', expr: "abs(sampling_rate(200, 5000) - 0.04) < 1e-12"}
       - {nom: 'La fréquence des 8 moto-taxis vaut 5/6', expr: "abs(claim_frequency([1, 0, 2, 0, 1, 0, 1, 0], [1, 0.5, 1, 0.25, 0.75, 1, 0.5, 1]) - 5 / 6) < 1e-12"}
       - {nom: 'La fréquence divise par l’exposition, pas par le nombre de contrats', expr: "abs(claim_frequency([2], [0.5]) - 4) < 1e-12"}
       - {nom: 'La moitié des 8 contrats a au moins un sinistre', expr: "abs(share_with_claim([1, 0, 2, 0, 1, 0, 1, 0]) - 0.5) < 1e-12"}
+    indices:
+      - "<code>sampling_rate</code> tient en une ligne : remplace <code>raise NotImplementedError</code> par <code>return n / N</code>. Garde les 4 espaces au début de la ligne."
+      - "<code>claim_frequency</code> : le nombre total de sinistres est <code>sum(claims)</code>, l'exposition totale est <code>sum(exposures)</code>. Il ne reste qu'à diviser l'un par l'autre."
+      - "<code>share_with_claim</code> : compte les contrats avec au moins un sinistre comme <code>count_above</code> compte les primes au-dessus du seuil, avec la condition <code>c >= 1</code>, puis divise par <code>len(claims)</code>."
+      - "Si un test reste rouge, lis son message : « valeur inattendue » veut dire que le calcul tourne mais donne un autre nombre. Vérifie par quoi tu divises."
+    solution:
+      python: |
+        def sampling_rate(n, N):
+            """Taux de sondage : n divisé par N."""
+            return n / N
+
+        def claim_frequency(claims, exposures):
+            """Nombre total de sinistres divisé par l'exposition totale."""
+            return sum(claims) / sum(exposures)
+
+        def share_with_claim(claims):
+            """Part des contrats qui ont au moins un sinistre."""
+            count = 0
+            for c in claims:
+                if c >= 1:
+                    count = count + 1
+            return count / len(claims)
+      explication:
+        - "<code>sampling_rate</code> traduit directement la formule $f = n/N$ : $200 / 5\\,000 = 0{,}04$."
+        - "<code>claim_frequency</code> divise $S = 5$ par $E = 6$, pas par le nombre de contrats : c'est ce que vérifie le test avec un seul contrat couvert 6 mois et 2 sinistres, dont la fréquence vaut $2 / 0{,}5 = 4$."
+        - "<code>share_with_claim</code> compte C1, C3, C5 et C7, soit 4 contrats, puis divise par 8 : $0{,}5$. On teste <code>c >= 1</code> et non <code>c == 1</code>, car C3 a 2 sinistres et compte quand même."
 
   - type: vocabulaire
-    titre: "Vocabulary"
+    titre: "Vocabulaire anglais"
     minutes: 1
     intro: "Clique sur une carte : le terme anglais et une phrase d'entretien d'embauche."
     cartes:

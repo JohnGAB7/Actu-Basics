@@ -1,13 +1,292 @@
 # Séance 1 du module M02 (Droites, puissances, exponentielle et logarithme), deuxième séance du Parcours mathématiques (JG, 23/12/2026).
 # Exemple fictif : Actu-Basics Assurance, une entreprise fictive. Les chiffres sont recalculés par tests/test_parcours_seances.py.
-# La vidéo « Outils de calcul 2 » sera ajoutée ici (étape « video » et bloc actu_basics) dès sa sortie sur YouTube.
 id: math-02/s01
 module: math-02
 titre: "Pente d'une droite, puissances, exponentielle et logarithme"
 en: "Slope of a line, powers, exponentials and logarithms"
-duree: 24
+duree: 56
+
+actu_basics:
+  episode: "S12 · Calculation tools 2"
+  statut: "vidéo manga programmée sur YouTube le 01/01/2027 (FR 10 h, EN 16 h, heure de Bruxelles)"
+  accroche_fr: "En combien de temps une somme placée à 5 % double-t-elle ?"
+  accroche_en: "How long does a sum invested at 5% take to double?"
+  videos:
+    - {id: "baiSvlZp-jE", langue: fr, titre: "Outils de calcul 2 : droites, puissances, exponentielle et logarithme", sortie: "2027-01-01T10:00:00+01:00"}
+    - {id: "2l7yjk9Hy8I", langue: en, titre: "Math tools 2: lines, powers, exponentials and logarithms", sortie: "2027-01-01T16:00:00+01:00"}
+
+fiche:
+  statut: prete
+  vue_ensemble:
+    question: "Comment décrire une grandeur qui monte régulièrement, et comment trouver en combien de temps une grandeur qui grandit à taux constant aura doublé ?"
+    pourquoi: "Un tarif qui augmente de 10 € par année d'âge suit une droite ; un capital placé, une inflation des sinistres ou un portefeuille qui gagne 5 % par an suivent une exponentielle. Pour trouver l'exposant inconnu (le nombre d'années), il faut le logarithme. Ces trois outils reviennent partout en actuariat : actualisation, intérêts composés (examen FM de la SOA), lois exponentielles (examen P), modèles log-linéaires."
+    objectifs:
+      - "Calculer la pente et l'ordonnée à l'origine d'une droite passant par deux points."
+      - "Appliquer les règles des puissances pour une base quelconque, racines comprises."
+      - "Modéliser une croissance à taux constant par $N_0 \\times (1 + r)^n$."
+      - "Utiliser le logarithme népérien et ses propriétés, et savoir les démontrer."
+      - "Résoudre une équation où l'inconnue est en exposant, par exemple un temps de doublement."
+    prerequis:
+      - "Fractions, règle de trois et puissances de 10 (module M01)."
+      - "Une calculatrice ou Excel pour les valeurs de $e^x$ et de $\\ln$."
+      - "Aucune connaissance en programmation : l'exercice de code commence par un mode d'emploi."
+    carte:
+      - "Droite : pente = variation de $y$ / variation de $x$."
+      - "Puissances : même base, on additionne les exposants."
+      - "Taux constant : on multiplie par $(1 + r)$ à chaque période."
+      - "$\\ln$ : réciproque de l'exponentielle, il transforme produits en sommes."
+      - "Exposant inconnu : on prend le $\\ln$ des deux côtés."
+    duree_minutes: 56
+  cours_complet:
+    sections:
+      - titre: "1. Droite : pente et ordonnée à l'origine"
+        contenu: "Définition. Une fonction affine s'écrit $y = a \\times x + b$ ; sa courbe est une droite. Le nombre $a$ est la pente, $b$ l'ordonnée à l'origine (la valeur de $y$ quand $x = 0$). Propriété : par deux points $(x_1, y_1)$ et $(x_2, y_2)$ avec $x_1 \\neq x_2$, $a = \\frac{y_2 - y_1}{x_2 - x_1}$. Raison : $y_2 - y_1 = (a \\times x_2 + b) - (a \\times x_1 + b) = a \\times (x_2 - x_1)$ ; on divise par $x_2 - x_1$. Puis $b = y_1 - a \\times x_1$, car le point $(x_1, y_1)$ est sur la droite. Une pente positive fait monter la droite, une pente négative la fait descendre. En clair : la pente est ce que $y$ gagne quand $x$ avance de 1 ; c'est le coefficient de proportionnalité du module M01, appliqué aux variations."
+        formules:
+          - formule: "a = \\frac{y_2 - y_1}{x_2 - x_1} \\qquad b = y_1 - a \\times x_1"
+            explication: "Par $(1, 3)$ et $(4, 12)$ : $a = \\frac{9}{3} = 3$ et $b = 3 - 3 \\times 1 = 0$, donc $y = 3 \\times x$."
+      - titre: "2. Puissances d'une base quelconque et racines"
+        contenu: "Définitions. Pour $a > 0$ et un entier $n \\geq 1$, $a^n$ est le produit de $n$ facteurs $a$ ; $a^0 = 1$ et $a^{-n} = \\frac{1}{a^n}$. La racine $n$-ième $a^{1/n}$ est le nombre positif qui, élevé à la puissance $n$, donne $a$ : $a^{1/2} = \\sqrt{a}$. Règles (les mêmes que pour les puissances de 10 du module M01, pour la même raison : on compte les facteurs) : $a^m \\times a^n = a^{m+n}$, $\\frac{a^m}{a^n} = a^{m-n}$, $(a^m)^n = a^{m \\times n}$. Elles restent vraies pour des exposants fractionnaires : par exemple $(a^{1/n})^n = a^{1/n \\times n} = a^1 = a$, ce qui est bien la définition de la racine. Piège : on additionne les exposants seulement si la base est la même ; $2^3 \\times 3^2$ ne se simplifie pas en une seule puissance."
+        formules:
+          - formule: "a^m \\times a^n = a^{m+n} \\qquad (a^m)^n = a^{m \\times n} \\qquad a^{1/n} = \\sqrt[n]{a}"
+            explication: "$2^3 \\times 2^4 = 2^7 = 128$ ; $8^{1/3} = 2$ car $2^3 = 8$ ; $1{,}05^2 = 1{,}1025$."
+      - titre: "3. Croissance à taux constant et exponentielle"
+        contenu: "Définition. Une grandeur croît au taux $r$ par période si, à chaque période, elle est multipliée par $1 + r$ (augmenter de 5 %, c'est multiplier par $1{,}05$). Partant de $N_0$, elle vaut $N_0 \\times (1 + r)$ après une période, $N_0 \\times (1 + r) \\times (1 + r) = N_0 \\times (1 + r)^2$ après deux, et $N_0 \\times (1 + r)^n$ après $n$ périodes. Ce n'est pas une droite : la hausse de chaque période est $r$ fois une valeur qui grandit. Le nombre $e \\approx 2{,}71828$ sert de base « naturelle » : la fonction exponentielle $x \\mapsto e^x$ est définie pour tout réel $x$, toujours strictement positive et croissante, avec $e^0 = 1$ et les règles des puissances, $e^{x+y} = e^x \\times e^y$. En clair : une croissance à taux constant multiplie, une droite additionne."
+        formules:
+          - formule: "N(n) = N_0 \\times (1 + r)^n"
+            explication: "1 000 contrats à 5 % par an : $1\\,000 \\times 1{,}05^{10} \\approx 1\\,628{,}89$ après 10 ans, et non $1\\,000 + 10 \\times 50 = 1\\,500$."
+      - titre: "4. Le logarithme népérien et ses propriétés"
+        contenu: "Définition. Pour $y > 0$, $\\ln y$ est l'unique nombre $x$ tel que $e^x = y$ : le logarithme népérien est la réciproque de l'exponentielle. Donc $\\ln 1 = 0$ (car $e^0 = 1$), $\\ln e = 1$, $\\ln(e^x) = x$ et $e^{\\ln y} = y$. Il n'existe que pour $y > 0$, puisque $e^x$ est toujours positif. Propriété : $\\ln(a \\times b) = \\ln a + \\ln b$. Démonstration : posons $x = \\ln a$ et $y = \\ln b$, donc $e^x = a$ et $e^y = b$. Alors $e^{x+y} = e^x \\times e^y = a \\times b$, ce qui veut dire, par définition, $\\ln(a \\times b) = x + y = \\ln a + \\ln b$. On en déduit $\\ln \\frac{a}{b} = \\ln a - \\ln b$ (car $\\frac{a}{b} \\times b = a$) et $\\ln(a^n) = n \\times \\ln a$ (un produit de $n$ facteurs $a$ donne $n$ termes $\\ln a$). En clair : le $\\ln$ transforme les produits en sommes et fait descendre les exposants."
+        formules:
+          - formule: "\\ln(a \\times b) = \\ln a + \\ln b \\qquad \\ln \\frac{a}{b} = \\ln a - \\ln b \\qquad \\ln(a^n) = n \\times \\ln a"
+            explication: "$\\ln 2 + \\ln 5 = \\ln 10 \\approx 2{,}3026$ ; $\\ln(e^5) = 5$. Mais $\\ln(a + b) \\neq \\ln a + \\ln b$."
+      - titre: "5. Résoudre une équation dont l'inconnue est en exposant"
+        contenu: "Méthode. Pour résoudre $(1 + r)^n = k$ avec $k > 0$, on prend le logarithme des deux côtés : $\\ln((1 + r)^n) = \\ln k$, soit $n \\times \\ln(1 + r) = \\ln k$, donc $n = \\frac{\\ln k}{\\ln(1 + r)}$. Cas du doublement ($k = 2$) : $n = \\frac{\\ln 2}{\\ln(1 + r)}$. À 5 % : $\\frac{0{,}693147}{0{,}048790} \\approx 14{,}21$ périodes. Règle approchée « de 72 » : le temps de doublement est voisin de $72$ divisé par le taux en pourcentage ($72/5 = 14{,}4$) ; elle vient de $\\ln(1 + r) \\approx r$ pour un petit $r$. Dans l'autre sens, le taux qui fait passer de $N_0$ à $N_n$ en $n$ périodes est $r = (N_n / N_0)^{1/n} - 1$, par la racine $n$-ième de la section 2. En clair : le logarithme sert à faire descendre l'exposant."
+        formules:
+          - formule: "(1 + r)^n = k \\iff n = \\frac{\\ln k}{\\ln(1 + r)}"
+            explication: "À 7 % : $n = \\frac{\\ln 2}{\\ln 1{,}07} \\approx 10{,}24$ ans ; la règle de 72 donne $72/7 \\approx 10{,}29$."
+  methodes:
+    methodes:
+      - titre: "Trouver l'équation d'une droite par deux points"
+        quand_utiliser: "Un tarif, un coût ou une tendance qui varie d'une même quantité à chaque pas."
+        etapes:
+          - "Calculer la pente $a = \\frac{y_2 - y_1}{x_2 - x_1}$."
+          - "Calculer $b = y_1 - a \\times x_1$."
+          - "Vérifier avec le second point : $a \\times x_2 + b = y_2$."
+        controles:
+          - "Le signe de la pente correspond au sens de variation."
+        erreurs:
+          - "Inverser le rapport ($\\frac{x_2 - x_1}{y_2 - y_1}$) ou mélanger l'ordre des points en haut et en bas."
+      - titre: "Calculer une valeur après $n$ périodes à taux constant"
+        quand_utiliser: "Intérêts composés, inflation, croissance d'un portefeuille."
+        etapes:
+          - "Écrire le facteur de croissance $1 + r$ (5 % donne $1{,}05$)."
+          - "Calculer $N_0 \\times (1 + r)^n$."
+          - "Contrôler l'ordre de grandeur avec la hausse simple $N_0 \\times (1 + n \\times r)$, qui est toujours plus petite."
+        controles:
+          - "Pour $n = 1$ on retrouve $N_0 \\times (1 + r)$."
+        erreurs:
+          - "Écrire $N_0 \\times r^n$ ou $N_0 \\times (1 + n \\times r)$."
+      - titre: "Résoudre $(1 + r)^n = k$"
+        quand_utiliser: "Chercher un nombre de périodes : doublement, seuil, objectif."
+        etapes:
+          - "Isoler la puissance : diviser par $N_0$ pour avoir $(1 + r)^n = k$."
+          - "Prendre le $\\ln$ des deux côtés : $n \\times \\ln(1 + r) = \\ln k$."
+          - "Diviser : $n = \\frac{\\ln k}{\\ln(1 + r)}$, puis arrondir à l'entier supérieur si on veut un nombre entier de périodes."
+        controles:
+          - "Remplacer $n$ dans $(1 + r)^n$ redonne $k$."
+        erreurs:
+          - "Prendre le logarithme en base 10 sur une calculatrice (touche log) d'un côté et $\\ln$ de l'autre."
+  exemples_guides:
+    exemples:
+      - titre: "Exemple 1 · Un tarif qui suit une droite"
+        enonce: "Chez Actu-Basics Assurance, une entreprise fictive, la prime annuelle d'un contrat vaut 400 € à 25 ans et 600 € à 45 ans, et elle suit une droite. Trouve son équation et la prime à 35 ans."
+        raisonnement:
+          - "Pente : $a = \\frac{600 - 400}{45 - 25} = \\frac{200}{20} = 10$ € par année d'âge."
+          - "Ordonnée à l'origine : $b = 400 - 10 \\times 25 = 150$."
+          - "À 35 ans : $10 \\times 35 + 150 = 500$ €."
+        resultat: "Prime $= 10 \\times \\text{âge} + 150$ ; 500 € à 35 ans."
+        interpretation: "Chaque année d'âge ajoute 10 € ; le 150 n'a pas de sens à 0 an, c'est seulement le point où la droite coupe l'axe."
+        controles:
+          - "$10 \\times 45 + 150 = 600$."
+      - titre: "Exemple 2 · Un capital placé à intérêts composés"
+        enonce: "On place 2 000 € à 4 % par an, intérêts réinvestis. Que vaut le capital après 10 ans ?"
+        raisonnement:
+          - "Facteur annuel : $1{,}04$."
+          - "$1{,}04^{10} \\approx 1{,}480244$."
+          - "$2\\,000 \\times 1{,}480244 \\approx 2\\,960{,}49$ €."
+        resultat: "Environ 2 960,49 €."
+        interpretation: "Avec des intérêts simples, on aurait $2\\,000 + 10 \\times 80 = 2\\,800$ € : les intérêts sur les intérêts rapportent 160,49 € de plus."
+        controles:
+          - "Le résultat dépasse 2 800 €, comme attendu."
+      - titre: "Exemple 3 · Un temps de doublement"
+        enonce: "Combien d'années faut-il pour doubler un capital placé à 7 % par an ?"
+        raisonnement:
+          - "On cherche $n$ tel que $1{,}07^n = 2$."
+          - "$\\ln$ des deux côtés : $n \\times \\ln 1{,}07 = \\ln 2$."
+          - "$n = \\frac{0{,}693147}{0{,}067659} \\approx 10{,}24$ ans."
+        resultat: "Environ 10,24 ans, donc 11 années pleines."
+        interpretation: "La règle de 72 donne $72/7 \\approx 10{,}29$ : une bonne approximation mentale."
+        controles:
+          - "$1{,}07^{10} \\approx 1{,}967 < 2$ et $1{,}07^{11} \\approx 2{,}105 > 2$."
+  exercices_corriges:
+    exercices:
+      - titre: "Exercice 1 · Une droite par deux points"
+        niveau: fondamental
+        enonce: "Trouve l'équation de la droite qui passe par $(-1, 4)$ et $(3, -4)$."
+        corrige:
+          - "$a = \\frac{-4 - 4}{3 - (-1)} = \\frac{-8}{4} = -2$."
+          - "$b = 4 - (-2) \\times (-1) = 4 - 2 = 2$."
+          - "$y = -2 \\times x + 2$ ; contrôle : $-2 \\times 3 + 2 = -4$."
+        feedback: "Une pente négative : la droite descend."
+      - titre: "Exercice 2 · Puissances et racines"
+        niveau: fondamental
+        enonce: "Calcule $3^4 \\times 3^{-2}$, $(2^3)^2$, $16^{1/2}$ et $27^{1/3}$."
+        corrige:
+          - "$3^{4 - 2} = 3^2 = 9$."
+          - "$2^{3 \\times 2} = 2^6 = 64$."
+          - "$16^{1/2} = 4$ (car $4^2 = 16$) ; $27^{1/3} = 3$ (car $3^3 = 27$)."
+        feedback: "Un exposant négatif ajouté revient à soustraire."
+      - titre: "Exercice 3 · Logarithmes"
+        niveau: intermediaire
+        enonce: "Calcule $\\ln(e^5)$, $\\ln(1/e)$, puis écris $\\ln 2 + \\ln 5$ et $2 \\times \\ln 3$ comme un seul logarithme et donne leur valeur."
+        corrige:
+          - "$\\ln(e^5) = 5$ ; $\\ln(1/e) = \\ln 1 - \\ln e = 0 - 1 = -1$."
+          - "$\\ln 2 + \\ln 5 = \\ln 10 \\approx 2{,}3026$."
+          - "$2 \\times \\ln 3 = \\ln(3^2) = \\ln 9 \\approx 2{,}1972$."
+        feedback: "Le $\\ln$ d'un nombre entre 0 et 1 est négatif."
+      - titre: "Exercice 4 · Équations exponentielles"
+        niveau: intermediaire
+        enonce: "Résous $e^{2x} = 50$, puis trouve en combien d'années pleines un montant qui croît de 3 % par an est multiplié par 1,5."
+        corrige:
+          - "$2x = \\ln 50 \\approx 3{,}9120$, donc $x \\approx 1{,}9560$."
+          - "$1{,}03^n = 1{,}5$ : $n = \\frac{\\ln 1{,}5}{\\ln 1{,}03} \\approx \\frac{0{,}405465}{0{,}029559} \\approx 13{,}72$."
+          - "Il faut donc 14 années pleines."
+        feedback: "On arrondit à l'entier supérieur : après 13 ans, le seuil n'est pas encore atteint."
+      - titre: "Exercice 5 · Type examen : inflation des sinistres"
+        niveau: avance
+        enonce: "Chez Actu-Basics Assurance, une entreprise fictive, le coût moyen d'un sinistre est de 2 500 € et augmente de 6 % par an. a) Coût moyen dans 5 ans ? b) Dans combien d'années pleines aura-t-il doublé ? c) Si le coût était passé de 2 500 € à 3 000 € en 4 ans, quel aurait été le taux annuel moyen ?"
+        corrige:
+          - "a) $2\\,500 \\times 1{,}06^5 \\approx 2\\,500 \\times 1{,}338226 \\approx 3\\,345{,}56$ €."
+          - "b) $n = \\frac{\\ln 2}{\\ln 1{,}06} \\approx 11{,}90$, donc 12 années pleines."
+          - "c) $(1 + r)^4 = \\frac{3\\,000}{2\\,500} = 1{,}2$, donc $r = 1{,}2^{1/4} - 1 \\approx 1{,}046635 - 1$, soit environ $4{,}66$ %."
+        feedback: "Le taux moyen n'est pas $\\frac{20\\,\\%}{4} = 5$ % : la croissance se compose d'une année sur l'autre."
+  applications_labs:
+    applications:
+      - titre: "Projeter l'inflation des sinistres"
+        contexte: "Actu-Basics Assurance, une entreprise fictive, projette le coût moyen de ses sinistres pour fixer ses primes."
+        objectif: "Calculer une valeur future et un temps de doublement, à la main, dans Excel et en Python."
+        outils: [sans-code, excel, python]
+        entrees:
+          - "Coût moyen 2 500 €, inflation 6 % par an."
+        hypotheses:
+          - "Le taux reste constant chaque année."
+        procedure:
+          - "À la main : refaire l'exercice 5."
+          - "Dans Excel : =2500*1,06^5 pour le coût dans 5 ans ; =LN(2)/LN(1,06) pour le temps de doublement."
+          - |
+            ```python
+            from math import log
+            print(2500 * 1.06 ** 5, log(2) / log(1.06))
+            ```
+        sorties:
+          - "3 345,56 € dans 5 ans ; doublement en 11,90 ans."
+        validation:
+          - "Les trois méthodes donnent les mêmes valeurs."
+        limites:
+          - "L'inflation réelle varie d'une année à l'autre ; on l'étudie plus loin avec des scénarios."
+      - titre: "Voir une exponentielle comme une droite"
+        contexte: "Un portefeuille passe de 1 000 contrats à 1 157,625 contrats en 3 ans (étape « À la main »)."
+        objectif: "Montrer que $\\ln N(n)$ suit une droite dont la pente est $\\ln(1 + r)$."
+        outils: [sans-code]
+        entrees:
+          - "$N(0) = 1\\,000$ ; $N(3) = 1\\,157{,}625$."
+        hypotheses:
+          - "Croissance à taux constant : $N(n) = N_0 \\times (1 + r)^n$."
+        procedure:
+          - "Par la section 4 : $\\ln N(n) = \\ln N_0 + n \\times \\ln(1 + r)$, une droite en $n$."
+          - "$\\ln 1\\,000 \\approx 6{,}907755$ et $\\ln 1\\,157{,}625 \\approx 7{,}054126$."
+          - "Pente : $\\frac{7{,}054126 - 6{,}907755}{3} \\approx 0{,}048790 = \\ln 1{,}05$."
+        sorties:
+          - "La pente redonne le taux : $e^{0{,}048790} - 1 \\approx 5$ %."
+        validation:
+          - "On retrouve le taux de 5 % de l'énoncé."
+        limites:
+          - "Sur des données réelles, les points ne sont pas exactement alignés ; on ajustera une droite plus tard (régression)."
+  synthese_references:
+    memo:
+      - "Pente $a = \\frac{y_2 - y_1}{x_2 - x_1}$ ; $b = y_1 - a \\times x_1$."
+      - "$a^m \\times a^n = a^{m+n}$ ; $(a^m)^n = a^{m \\times n}$ ; $a^{1/n} = \\sqrt[n]{a}$."
+      - "Taux constant : $N(n) = N_0 \\times (1 + r)^n$."
+      - "$\\ln(a \\times b) = \\ln a + \\ln b$ ; $\\ln(a^n) = n \\times \\ln a$ ; $\\ln$ seulement pour un nombre $> 0$."
+      - "$(1 + r)^n = k \\iff n = \\frac{\\ln k}{\\ln(1 + r)}$."
+    glossaire:
+      - {terme_fr: "Pente", terme_en: "Slope", definition: "Variation de y quand x augmente de 1."}
+      - {terme_fr: "Ordonnée à l'origine", terme_en: "Intercept", definition: "Valeur de y quand x vaut 0."}
+      - {terme_fr: "Racine n-ième", terme_en: "n-th root", definition: "Nombre positif dont la puissance n donne a."}
+      - {terme_fr: "Taux de croissance", terme_en: "Growth rate", definition: "Hausse relative par période : on multiplie par 1 + r."}
+      - {terme_fr: "Exponentielle", terme_en: "Exponential function", definition: "La fonction x ↦ e^x, toujours positive et croissante."}
+      - {terme_fr: "Logarithme népérien", terme_en: "Natural logarithm", definition: "Réciproque de l'exponentielle : ln y = x si e^x = y."}
+      - {terme_fr: "Temps de doublement", terme_en: "Doubling time", definition: "Nombre de périodes pour que la grandeur double : ln 2 / ln(1 + r)."}
+    maitrise:
+      - "Je sais trouver l'équation d'une droite par deux points."
+      - "Je sais calculer avec des puissances et des racines."
+      - "Je sais calculer une valeur après n périodes à taux constant."
+      - "Je sais démontrer et utiliser $\\ln(a \\times b) = \\ln a + \\ln b$."
+      - "Je sais résoudre une équation dont l'inconnue est en exposant."
+    references:
+      - {titre: "OpenStax, Precalculus 2e, chapitres 2 et 6 (manuel libre)", detail: "Fonctions affines, exponentielles et logarithmes.", url: "https://openstax.org/details/books/precalculus-2e"}
+      - {titre: "SOA, examen FM (Financial Mathematics)", detail: "Intérêts composés et temps de doublement.", url: "https://www.soa.org/education/exam-req/edu-exam-fm-detail/"}
+      - {titre: "SOA, examen P (Probability)", detail: "Exponentielles et logarithmes dans les lois de probabilité.", url: "https://www.soa.org/education/exam-req/edu-exam-p-detail/"}
 
 etapes:
+  - type: quiz
+    titre: "Test de positionnement"
+    minutes: 3
+    intro: "Trois questions pour vérifier les bases utiles à la séance. Une erreur ? Lis l'explication, elle suffit pour continuer."
+    questions:
+      - q: "Si y = 2x + 1, que vaut y pour x = 3 ?"
+        options: ["7", "9", "6"]
+        reponse: 0
+        pourquoi:
+          rappel: >-
+            On remplace $x$ par sa valeur, puis on fait la multiplication avant l'addition.
+          formule: |-
+            y = 2 \times 3 + 1 = 6 + 1 = 7
+          exemple: >-
+            Pour $x = 0$, $y = 1$ : c'est la valeur de départ.
+          piege: >-
+            9 ajoute avant de multiplier ($2 \times (3 + 1) - 1$ n'est pas la formule).
+      - q: "Que vaut 10³ × 10² ?"
+        options: ["10⁵", "10⁶", "100⁵"]
+        reponse: 0
+        pourquoi:
+          rappel: >-
+            Pour multiplier des puissances de 10, on additionne les exposants (module M01).
+          formule: |-
+            10^3 \times 10^2 = 10^{3+2} = 10^5
+          exemple: >-
+            $1\,000 \times 100 = 100\,000$.
+          piege: >-
+            $10^6$ multiplie les exposants ; $100^5$ multiplie les bases.
+      - q: "Augmenter 200 de 10 %, cela donne ?"
+        options: ["220", "210", "2 000"]
+        reponse: 0
+        pourquoi:
+          rappel: >-
+            Augmenter de 10 %, c'est ajouter $\frac{10}{100}$ du montant, donc multiplier par $1 + 0{,}10$.
+          formule: |-
+            200 \times 1{,}10 = 220
+          exemple: >-
+            $10$ % de 200, c'est 20 ; $200 + 20 = 220$.
+          piege: >-
+            210 ajoute 10 au lieu de 10 % ; 2 000 multiplie par 10.
+
+  - type: video
+    titre: "La vidéo de la séance"
+    minutes: 20
+    texte: >-
+      Toute la séance en une vidéo Actu-Basics (Parcours statistique 12) : lire un graphique, la pente d'une droite, les puissances et les racines, puis l'exponentielle et le logarithme, avec des exercices corrigés. Regarde-la en entier avant le rappel.
+
   - type: rappel
     titre: "Le rappel"
     minutes: 9
@@ -120,31 +399,106 @@ etapes:
 
   - type: code
     titre: "À toi de coder"
-    minutes: 6
-    intro: "Écris le corps des trois fonctions, sans IA. <code>log</code> est le logarithme népérien. Les tests doivent tous passer."
+    minutes: 15
+    intro: >-
+      Tu vas faire calculer par Python une pente, une croissance à taux constant et un temps de doublement. Si tu n'as
+      jamais codé, lis d'abord le mode d'emploi ci-dessous : tout ce dont tu as besoin y est. Écris sans IA ; les indices
+      sont là si tu bloques.
     fichier: exercices/math_02/s01_fonctions.py
+    enonce:
+      - p: >-
+          Le portefeuille d'Actu-Basics Assurance, une entreprise fictive, compte 1 000 contrats et grandit de 5 % par an
+          (étape « À la main ») :
+      - donnees:
+          entetes: ['Année $n$', '0', '1', '2', '3']
+          lignes: [['Contrats $N(n)$', '1 000', '1 050', '1 102,5', '1 157,625']]
+      - p: >-
+          En Python, un taux de 5 % s'écrit <code>0.05</code> (point décimal), la puissance s'écrit <code>**</code> et le
+          logarithme népérien s'écrit <code>log</code>, importé en haut du fichier par <code>from math import log</code>.
+    fonctions:
+      - signature: "slope(x1, y1, x2, y2)"
+        role: "Calcule la pente de la droite qui passe par deux points."
+        recoit: "Les coordonnées des deux points, avec <code>x1</code> différent de <code>x2</code>."
+        renvoie: "Le nombre $\\frac{y_2 - y_1}{x_2 - x_1}$."
+        exemple: "<code>slope(2, 5, 6, 17)</code> renvoie <code>3.0</code>."
+      - signature: "grow(start, rate, n)"
+        role: "Calcule la valeur après <code>n</code> périodes de croissance au taux <code>rate</code>."
+        recoit: "<code>start</code>, la valeur de départ $N_0$, <code>rate</code>, le taux $r$, et <code>n</code>, le nombre de périodes."
+        renvoie: "Le nombre $N_0 \\times (1 + r)^n$."
+        exemple: "<code>grow(1000, 0.05, 3)</code> renvoie environ <code>1157.625</code>."
+      - signature: "doubling_time(rate)"
+        role: "Calcule le nombre de périodes pour doubler au taux <code>rate</code>."
+        recoit: "<code>rate</code>, le taux $r$ par période."
+        renvoie: "Le nombre $\\frac{\\ln 2}{\\ln(1 + r)}$, pas forcément entier."
+        exemple: "<code>doubling_time(0.05)</code> renvoie environ <code>14.2067</code>."
+    exemple:
+      texte: >-
+        Deux fonctions proches, entièrement résolues : l'ordonnée à l'origine d'une droite, et le nombre de périodes pour
+        passer d'une valeur à une cible à taux constant, $n = \frac{\ln(\text{cible} / N_0)}{\ln(1 + r)}$.
+      python: |
+        from math import log
+
+        def intercept(x1, y1, a):
+            """Ordonnée à l'origine b de la droite de pente a qui passe par (x1, y1)."""
+            return y1 - a * x1
+
+        def periods_to_reach(start, target, rate):
+            """Nombre de périodes pour passer de start à target au taux rate."""
+            return log(target / start) / log(1 + rate)
+
+        print(intercept(25, 400, 10))              # 150 : la prime de l'exemple 1
+        print(periods_to_reach(1000, 1500, 0.05))  # 8.31... périodes
+        print(1000 * 1.05 ** 8)                    # 1477.45... : pas encore 1 500
+      explication:
+        - "<code>intercept</code> applique $b = y_1 - a \\times x_1$ : avec la pente 10 et le point (25 ; 400), on retrouve 150."
+        - "<code>log</code> est le $\\ln$ de la fiche ; <code>log(1 + rate)</code> calcule $\\ln(1 + r)$, ici $\\ln 1{,}05$."
+        - "<code>periods_to_reach</code> applique la méthode « $\\ln$ des deux côtés » : 8,31 périodes, donc 9 années pleines pour atteindre 1 500."
+        - "<code>**</code> est la puissance : <code>1.05 ** 8</code> est $1{,}05^8$. La dernière ligne vérifie qu'après 8 ans on reste sous 1 500."
     depart: |
       from math import log
 
       def slope(x1, y1, x2, y2):
           """Slope of the line through (x1, y1) and (x2, y2), with x1 != x2."""
-          raise NotImplementedError
+          raise NotImplementedError   # efface cette ligne et écris ton calcul
 
       def grow(start, rate, n):
-          """Value after n periods of growth at a constant rate."""
-          raise NotImplementedError
+          """Value after n periods of growth at a constant rate: start x (1 + rate) ** n."""
+          raise NotImplementedError   # efface cette ligne et écris ton calcul
 
       def doubling_time(rate):
-          """Number of periods n such that (1 + rate) ** n = 2."""
-          raise NotImplementedError
+          """Number of periods n such that (1 + rate) ** n = 2. Use log, the natural logarithm."""
+          raise NotImplementedError   # efface cette ligne et écris ton calcul
     tests:
       - {nom: 'La droite par (2 ; 5) et (6 ; 17) a une pente de 3', expr: "abs(slope(2, 5, 6, 17) - 3) < 1e-12"}
       - {nom: '1 000 contrats à 5 % par an en valent 1 157,625 après 3 ans', expr: "abs(grow(1000, 0.05, 3) - 1157.625) < 1e-9"}
       - {nom: 'À 5 % par an, on double en 14,21 ans environ', expr: "abs(doubling_time(0.05) - 14.2067) < 1e-3"}
       - {nom: 'Après le temps de doublement, 1 devient 2', expr: "abs(grow(1, 0.07, doubling_time(0.07)) - 2) < 1e-9"}
+    indices:
+      - "<code>slope</code> tient en une ligne : la différence des <code>y</code> divisée par la différence des <code>x</code>, entre parenthèses."
+      - "<code>grow</code> : multiplie <code>start</code> par <code>(1 + rate) ** n</code>. Sans les parenthèses, Python calculerait <code>1 + rate ** n</code>."
+      - "<code>doubling_time</code> est le cas particulier de <code>periods_to_reach</code> où la cible vaut le double du départ : <code>target / start</code> vaut 2."
+    solution:
+      python: |
+        from math import log
+
+        def slope(x1, y1, x2, y2):
+            """Slope of the line through (x1, y1) and (x2, y2), with x1 != x2."""
+            return (y2 - y1) / (x2 - x1)
+
+        def grow(start, rate, n):
+            """Value after n periods of growth at a constant rate: start x (1 + rate) ** n."""
+            return start * (1 + rate) ** n
+
+        def doubling_time(rate):
+            """Number of periods n such that (1 + rate) ** n = 2. Use log, the natural logarithm."""
+            return log(2) / log(1 + rate)
+      explication:
+        - "<code>slope(2, 5, 6, 17)</code> : $\\frac{17 - 5}{6 - 2} = \\frac{12}{4} = 3$."
+        - "<code>grow(1000, 0.05, 3)</code> : $1\\,000 \\times 1{,}05^3 = 1\\,157{,}625$, la valeur de l'étape « À la main »."
+        - "<code>doubling_time(0.05)</code> : $\\frac{0{,}693147}{0{,}048790} \\approx 14{,}21$. Le dernier test vérifie que <code>grow</code> et <code>doubling_time</code> s'accordent : après ce temps, 1 devient bien 2."
 
   - type: vocabulaire
-    titre: "Vocabulary"
+    titre: "Vocabulaire anglais"
     minutes: 1
     intro: "Clique sur une carte : le terme anglais et une phrase d'entretien d'embauche."
     cartes:
