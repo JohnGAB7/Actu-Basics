@@ -31,3 +31,8 @@ Déposés le 19/12/2026 par le second compte Claude (fil « Reprendre la créati
 
 - 70 vidéos longues (8 min 30 à 11 min 55) et leurs Shorts, rendues le 24/12 (runs 51568748397 à 51568848341 du dépôt JG-s-Learning-English), vérifiées : durée, volume moyen autour de −17,5 dB (le plus bas −18,4 dB), planches d'images (visages, aucun logo, aucun lien).
 - Même nommage ; textes en section 6 après B1-150. Dates à fixer par le fil Diffusion.
+
+## C1-221 à C1-290 (second compte Claude, 24-25/12/2026)
+
+- 70 vidéos longues (7 min 56 à 13 min 46) et leurs Shorts, rendues le 24/12 (runs 51581907816 à 51581990040 du dépôt JG-s-Learning-English), vérifiées : durée, volume moyen −17,1 à −18,4 dB, planches d'images (visages, aucun logo, aucun lien).
+- Même nommage ; textes en section 6 après B2-220. Dates à fixer par le fil Diffusion. Avec ce lot, les 290 leçons du programme ont leur vidéo.

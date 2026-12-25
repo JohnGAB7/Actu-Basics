@@ -8120,6 +8120,2596 @@ No would after if. Full lesson: link in bio.
 #learnenglish #englishgrammar #englishtips #B2English #upperintermediateenglish
 ```
 
+### C1-221 — file du robot : à programmer par le fil Diffusion (après B2-220)
+
+**Titre YouTube et Facebook** : `Idioms at work | English C1 Lesson 221 (12 min)`
+
+**Description**
+```
+Idioms at work: a clear C1 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• How a workplace idiom works
+• Meetings and communication
+• Projects, deadlines and workload
+• Results, money and decisions
+• Register: when to use (or avoid) an idiom
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/c1-221/
+
+Next lesson: Hedging: the language of caution (C1-222).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #C1English #advancedenglish #idiomsatwork
+```
+**Tags** : idioms at work, idioms at work english, english C1 grammar, C1 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Complete in the comments: Please keep me in the ___.`
+
+**Short, titre (YouTube)** : `We are in the same page. ❌ We're on the same page. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"We are in the same page." ❌ → "We're on the same page." ✅
+The preposition is part of the idiom: “on” the same page. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #C1English #advancedenglish
+```
+
+### C1-222 — file du robot : à programmer par le fil Diffusion (après B2-220)
+
+**Titre YouTube et Facebook** : `Hedging: the language of caution | English C1 Lesson 222 (13 min)`
+
+**Description**
+```
+Hedging: the language of caution: a clear C1 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• Why hedge
+• The six families of hedges
+• The scale of certainty
+• Distancing and limiting the scope
+• Too much or too little: finding the balance
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/c1-222/
+
+Next lesson: Idioms for negotiation (C1-223).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #C1English #advancedenglish #hedging
+```
+**Tags** : hedging: the language of caution, hedging: the language of caution english, english C1 grammar, C1 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Demand will fall. (likely) Answer in the comments!`
+
+**Short, titre (YouTube)** : `We could eventually meet on Monday. ❌ We could possibly meet on Monday. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"We could eventually meet on Monday." ❌ → "We could possibly meet on Monday." ✅
+“Eventually” = in the end; for “possibly, if needed” use possibly / potentially. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #C1English #advancedenglish
+```
+
+### C1-223 — file du robot : à programmer par le fil Diffusion (après B2-220)
+
+**Titre YouTube et Facebook** : `Idioms for negotiation | English C1 Lesson 223 (11 min)`
+
+**Description**
+```
+Idioms for negotiation: a clear C1 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• Opening
+• Applying pressure: hard tactics
+• Reaching a compromise
+• Closing
+• Tone, register and response
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/c1-223/
+
+Next lesson: Everyday idioms (C1-224).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #C1English #advancedenglish #idiomsfornegotiation
+```
+**Tags** : idioms for negotiation, idioms for negotiation english, english C1 grammar, C1 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Complete in the comments: Free installation might ___ the deal.`
+
+**Short, titre (YouTube)** : `Let's cut the pear in two. ❌ Let's split the difference. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"Let's cut the pear in two." ❌ → "Let's split the difference." ✅
+A word-for-word translation from French; the English idiom is “split the difference”. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #C1English #advancedenglish
+```
+
+### C1-224 — file du robot : à programmer par le fil Diffusion (après B2-220)
+
+**Titre YouTube et Facebook** : `Everyday idioms | English C1 Lesson 224 (10 min)`
+
+**Description**
+```
+Everyday idioms: a clear C1 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• Moods and emotions
+• Relationships
+• Money, time and the unexpected
+• Talking, revealing, keeping quiet
+• The grammar of idioms and shortened proverbs
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/c1-224/
+
+Next lesson: Formal register in writing (C1-225).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #C1English #advancedenglish #everydayidioms
+```
+**Tags** : everyday idioms, everyday idioms english, english C1 grammar, C1 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Complete in the comments: I wanted to answer back, but I bit my ___.`
+
+**Short, titre (YouTube)** : `It costs the eyes of the head. ❌ It costs an arm and a leg. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"It costs the eyes of the head." ❌ → "It costs an arm and a leg." ✅
+A translation from French; in English it is an arm and a leg. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #C1English #advancedenglish
+```
+
+### C1-225 — file du robot : à programmer par le fil Diffusion (après B2-220)
+
+**Titre YouTube et Facebook** : `Formal register in writing | English C1 Lesson 225 (12 min)`
+
+**Description**
+```
+Formal register in writing: a clear C1 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• What makes a text formal?
+• Choosing words
+• The grammar of formality
+• Linkers and sentence construction
+• Tone: objective and impersonal
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/c1-225/
+
+Next lesson: Academic collocations (C1-226).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #C1English #advancedenglish #formalregisterinwriting
+```
+**Tags** : formal register in writing, formal register in writing english, english C1 grammar, C1 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 The study aims to [find out] the causes. Answer in the comments!`
+
+**Short, titre (YouTube)** : `Currently / At present, unemployment is at 7 %. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"Actually, unemployment is at 7 %." ❌ → "Currently / At present, unemployment is at 7 %." ✅
+“Actually” = in fact; for “now”, use currently. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #C1English #advancedenglish
+```
+
+### C1-226 — file du robot : à programmer par le fil Diffusion (après B2-220)
+
+**Titre YouTube et Facebook** : `Academic collocations | English C1 Lesson 226 (11 min)`
+
+**Description**
+```
+Academic collocations: a clear C1 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• Why collocations matter
+• Verb + noun: doing research and arguing
+• Adjective + noun: describing precisely
+• Adverb + adjective or verb
+• Noun + preposition and fixed phrases
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/c1-226/
+
+Next lesson: The language of research papers (C1-227).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #C1English #advancedenglish #academiccollocations
+```
+**Tags** : academic collocations, academic collocations english, english C1 grammar, C1 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Complete in the comments: This method is ___ used in medicine.`
+
+**Short, titre (YouTube)** : `We made a research on migration. ❌ We conducted research into / on migration. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"We made a research on migration." ❌ → "We conducted research into / on migration." ✅
+“Research” is uncountable and goes with conduct / carry out. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #C1English #advancedenglish
+```
+
+### C1-227 — file du robot : à programmer par le fil Diffusion (après B2-220)
+
+**Titre YouTube et Facebook** : `The language of research papers | English C1 Lesson 227 (14 min)`
+
+**Description**
+```
+The language of research papers: a clear C1 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• The IMRaD structure and its phrases
+• Tenses by section
+• Passive voice or “we”?
+• Presenting and discussing results
+• Citing other work
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/c1-227/
+
+Next lesson: Discourse markers in speech (C1-228).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #C1English #advancedenglish #thelanguageofresearchpapers
+```
+**Tags** : the language of research papers, the language of research papers english, english C1 grammar, C1 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Complete in the comments: Table 1 ___ (show) the characteristics of the sample.`
+
+**Short, titre (YouTube)** : `Section 2 reviews the literature. / First, we review the literature. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"In a first time, we will present the literature." ❌ → "Section 2 reviews the literature. / First, we review the literature." ✅
+“In a first time” is a translation, not English. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #C1English #advancedenglish
+```
+
+### C1-228 — file du robot : à programmer par le fil Diffusion (après B2-220)
+
+**Titre YouTube et Facebook** : `Discourse markers in speech | English C1 Lesson 228 (11 min)`
+
+**Description**
+```
+Discourse markers in speech: a clear C1 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• What do markers do?
+• Organising: opening, moving on, changing topic
+• Rephrasing, clarifying, correcting
+• Showing attitude, qualifying, contrasting
+• Responding as a listener
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/c1-228/
+
+Next lesson: Stylistic inversion (C1-229).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #C1English #advancedenglish #discoursemarkersinspeech
+```
+**Tags** : discourse markers in speech, discourse markers in speech english, english C1 grammar, C1 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Complete in the comments: Don't be too hard on him. ___, it's his first week.`
+
+**Short, titre (YouTube)** : `Then again / That said, it depends on the price. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"After, it depends on the price." ❌ → "Then again / That said, it depends on the price." ✅
+“After” is not a discourse marker for “that said”. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #C1English #advancedenglish
+```
+
+### C1-229 — file du robot : à programmer par le fil Diffusion (après B2-220)
+
+**Titre YouTube et Facebook** : `Stylistic inversion | English C1 Lesson 229 (12 min)`
+
+**Description**
+```
+Stylistic inversion: a clear C1 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• Two types of inversion
+• Inversion after place or direction
+• So / such + inversion: emphasising intensity
+• After as, than, nor, neither and so
+• Review: negative and conditional inversion
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/c1-229/
+
+Next lesson: Advanced cleft sentences (C1-230).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #C1English #advancedenglish #stylisticinversion
+```
+**Tags** : stylistic inversion, stylistic inversion english, english C1 grammar, C1 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 An old mill stood [at the top of the hill]. Answer in the comments!`
+
+**Short, titre (YouTube)** : `Here comes he! ❌ Here he comes! ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"Here comes he!" ❌ → "Here he comes!" ✅
+No inversion with a pronoun subject after here / there / off / down… Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #C1English #advancedenglish
+```
+
+### C1-230 — file du robot : à programmer par le fil Diffusion (après B2-220)
+
+**Titre YouTube et Facebook** : `Advanced cleft sentences | English C1 Lesson 230 (13 min)`
+
+**Description**
+```
+Advanced cleft sentences: a clear C1 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• Review
+• Advanced it-clefts: adverbials, clauses, negation
+• Extended wh-clefts
+• Reversed clefts and cleft questions
+• Register, pronouns and agreement
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/c1-230/
+
+Next lesson: Fronting (C1-231).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #C1English #advancedenglish #advancedcleftsentences
+```
+**Tags** : advanced cleft sentences, advanced cleft sentences english, english C1 grammar, C1 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 We understood the risk [only when we read the report]. Answer in the comments!`
+
+**Short, titre (YouTube)** : `What I need, it's a holiday. ❌ What I need is a holiday. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"What I need, it's a holiday." ❌ → "What I need is a holiday." ✅
+No extra “it”: the verb be follows the wh-clause directly. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #C1English #advancedenglish
+```
+
+### C1-231 — file du robot : à programmer par le fil Diffusion (après B2-220)
+
+**Titre YouTube et Facebook** : `Fronting | English C1 Lesson 231 (12 min)`
+
+**Description**
+```
+Fronting: a clear C1 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• The principle
+• Fronting an object or an adjective
+• Concessive clauses: Tired as I was…
+• Fronting adverbials and participles
+• Fronting or inversion? Summary
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/c1-231/
+
+Next lesson: Advanced ellipsis (C1-232).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #C1English #advancedenglish #fronting
+```
+**Tags** : fronting, fronting english, english C1 grammar, C1 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Although he tried hard, he couldn't convince them. Answer in the comments!`
+
+**Short, titre (YouTube)** : `This can't I accept. ❌ This I can't accept. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"This can't I accept." ❌ → "This I can't accept." ✅
+A fronted object does not cause inversion. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #C1English #advancedenglish
+```
+
+### C1-232 — file du robot : à programmer par le fil Diffusion (après B2-220)
+
+**Titre YouTube et Facebook** : `Advanced ellipsis | English C1 Lesson 232 (12 min)`
+
+**Description**
+```
+Advanced ellipsis: a clear C1 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• Ellipsis after an auxiliary
+• Be, been and perfect modals: what to keep
+• Ellipsis with “to” and in comparisons
+• Gapping and ellipsis in coordinated clauses
+• Ellipsis in noun phrases and subordinate clauses
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/c1-232/
+
+Next lesson: The subjunctive (I suggest he be…) (C1-233).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #C1English #advancedenglish #advancedellipsis
+```
+**Tags** : advanced ellipsis, advanced ellipsis english, english C1 grammar, C1 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 “Did Paul lock the door?” (maybe, with might) Answer in the comments!`
+
+**Short, titre (YouTube)** : `“Are you French?” “Yes, I'm.” ❌ “Yes, I am.” ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"“Are you French?” “Yes, I'm.”" ❌ → "“Yes, I am.”" ✅
+No contraction at the end of an utterance. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #C1English #advancedenglish
+```
+
+### C1-233 — file du robot : à programmer par le fil Diffusion (après B2-220)
+
+**Titre YouTube et Facebook** : `The subjunctive (I suggest he be…) | English C1 Lesson 233 (13 min)`
+
+**Description**
+```
+The subjunctive (I suggest he be…): a clear C1 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• The form
+• After which words?
+• The alternatives: should and the indicative
+• Watch the double meaning: insist, suggest
+• Fixed subjunctives and “were”
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/c1-233/
+
+Next lesson: Tense and aspect: fine nuances (C1-234).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #C1English #advancedenglish #thesubjunctive
+```
+**Tags** : the subjunctive (i suggest he be…), the subjunctive (i suggest he be…) english, english C1 grammar, C1 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Complete in the comments: We request that the payment ___ (not / be) delayed.`
+
+**Short, titre (YouTube)** : `I suggest (that) he call / should call the bank. / I suggest calling the bank. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"I suggest him to call the bank." ❌ → "I suggest (that) he call / should call the bank. / I suggest calling the bank." ✅
+“Suggest” is not followed by object + to. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #C1English #advancedenglish
+```
+
+### C1-234 — file du robot : à programmer par le fil Diffusion (après B2-220)
+
+**Titre YouTube et Facebook** : `Tense and aspect: fine nuances | English C1 Lesson 234 (12 min)`
+
+**Description**
+```
+Tense and aspect: fine nuances: a clear C1 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• Tense and aspect
+• Continuous forms: irritation, temporary situations, change
+• The past for politeness and distance
+• Present perfect: simple, continuous or past simple?
+• Stories and the future: narrative present, will be + -ing, future perfect
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/c1-234/
+
+Next lesson: Modality: fine nuances (C1-235).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #C1English #advancedenglish #tenseandaspect
+```
+**Tags** : tense and aspect: fine nuances, tense and aspect: fine nuances english, english C1 grammar, C1 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 The president (has arrived / arrived) in Ottawa. He (has landed / landed) at 9 a.m. Answer in the comments!`
+
+**Short, titre (YouTube)** : `I've lived / I've been living in Toronto since 2018. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"I live in Toronto since 2018." ❌ → "I've lived / I've been living in Toronto since 2018." ✅
+An action continuing up to now with since: present perfect. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #C1English #advancedenglish
+```
+
+### C1-235 — file du robot : à programmer par le fil Diffusion (après B2-220)
+
+**Titre YouTube et Facebook** : `Modality: fine nuances | English C1 Lesson 235 (13 min)`
+
+**Description**
+```
+Modality: fine nuances: a clear C1 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• Obligation
+• No obligation: needn't have or didn't need to?
+• Past ability: could, was able to, managed to
+• Past deduction and criticism
+• Will and would: typical behaviour, refusal, irritation
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/c1-235/
+
+Next lesson: Reporting verbs and their nuance (claim, argue, concede) (C1-236).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #C1English #advancedenglish #modality
+```
+**Tags** : modality: fine nuances, modality: fine nuances english, english C1 grammar, C1 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Complete in the comments: You ___ (cook) so much food! There are only four of us.`
+
+**Short, titre (YouTube)** : `After many attempts, I managed to / was able to open the door. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"After many attempts, I could open the door." ❌ → "After many attempts, I managed to / was able to open the door." ✅
+A single success: managed to / was able to. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #C1English #advancedenglish
+```
+
+### C1-236 — file du robot : à programmer par le fil Diffusion (après B2-220)
+
+**Titre YouTube et Facebook** : `Reporting verbs and their nuance (claim, argue, concede) | English C1 Lesson 236 (13 min)`
+
+**Description**
+```
+Reporting verbs and their nuance (claim, argue, concede): a clear C1 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• Reporting is evaluating
+• Families of verbs by nuance
+• Argue, claim, maintain, contend: the nuances
+• Conceding and disputing
+• Tense, voice and integration
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/c1-236/
+
+Next lesson: Participles and absolute clauses (Weather permitting…) (C1-237).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #C1English #advancedenglish #reportingverbsandtheirnuance
+```
+**Tags** : reporting verbs and their nuance (claim, argue, concede), reporting verbs and their nuance (claim, argue, concede) english, english C1 grammar, C1 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Complete in the comments: Okafor ___ that smaller classes improve results, and she gives three reasons.`
+
+**Short, titre (YouTube)** : `He claims that the figures are wrong. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"He pretends that the figures are wrong. (meaning: he states it)" ❌ → "He claims that the figures are wrong." ✅
+To say “he states it, without proof”: claim. (Pretend = act as if something is true.) Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #C1English #advancedenglish
+```
+
+### C1-237 — file du robot : à programmer par le fil Diffusion (après B2-220)
+
+**Titre YouTube et Facebook** : `Participles and absolute clauses (Weather permitting…) | English C1 Lesson 237 (12 min)`
+
+**Description**
+```
+Participles and absolute clauses (Weather permitting…): a clear C1 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• Review
+• Absolute clauses: a subject of their own
+• With + noun + participle: the circumstance
+• The dangling participle trap
+• Accepted exceptions and reduced relative clauses
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/c1-237/
+
+Next lesson: Nominalisation in academic writing (C1-238).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #C1English #advancedenglish #participlesandabsoluteclauses
+```
+**Tags** : participles and absolute clauses (weather permitting…), participles and absolute clauses (weather permitting…) english, english C1 grammar, C1 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Because prices are rising, people are buying less. Answer in the comments!`
+
+**Short, titre (YouTube)** : `When I arrived / Having arrived at the airport, I called my wife. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"Arrived at the airport, I called my wife." ❌ → "When I arrived / Having arrived at the airport, I called my wife." ✅
+A past participle alone cannot express “after arriving”. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #C1English #advancedenglish
+```
+
+### C1-238 — file du robot : à programmer par le fil Diffusion (après B2-220)
+
+**Titre YouTube et Facebook** : `Nominalisation in academic writing | English C1 Lesson 238 (13 min)`
+
+**Description**
+```
+Nominalisation in academic writing: a clear C1 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• Why nominalise?
+• Forming nouns: suffixes and conversion
+• Transforming a sentence: the method
+• Summary nouns and cohesion
+• Excesses to avoid
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/c1-238/
+
+Next lesson: Connotation and word choice (C1-239).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #C1English #advancedenglish #nominalisationinacademicwritin
+```
+**Tags** : nominalisation in academic writing, nominalisation in academic writing english, english C1 grammar, C1 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Complete in the comments: the impact of the reform ___ small firms`
+
+**Short, titre (YouTube)** : `The augmentation of salaries was small. ❌ The increase in salaries was small. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"The augmentation of salaries was small." ❌ → "The increase in salaries was small." ✅
+“Augmentation” is not the usual noun; use increase / rise + in. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #C1English #advancedenglish
+```
+
+### C1-239 — file du robot : à programmer par le fil Diffusion (après B2-220)
+
+**Titre YouTube et Facebook** : `Connotation and word choice | English C1 Lesson 239 (9 min)`
+
+**Description**
+```
+Connotation and word choice: a clear C1 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• Denotation and connotation
+• The company words keep
+• Loaded and neutral words
+• Strength and period
+• How to check
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/c1-239/
+
+Next lesson: Common metaphors (C1-240).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #C1English #advancedenglish #connotationandwordchoice
+```
+**Tags** : connotation and word choice, connotation and word choice english, english C1 grammar, C1 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Neutral: The minister (said / claimed) that taxes would rise. Answer in the comments!`
+
+**Short, titre (YouTube)** : `He is a renowned scientist who won the Nobel Prize. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"He is a notorious scientist who won the Nobel Prize." ❌ → "He is a renowned scientist who won the Nobel Prize." ✅
+Notorious = known for something bad. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #C1English #advancedenglish
+```
+
+### C1-240 — file du robot : à programmer par le fil Diffusion (après B2-220)
+
+**Titre YouTube et Facebook** : `Common metaphors | English C1 Lesson 240 (8 min)`
+
+**Description**
+```
+Common metaphors: a clear C1 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• Time is money
+• Argument as war… or as a journey
+• Up and down, hot and cold
+• The economy as a body and as weather
+• Worn-out and mixed images
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/c1-240/
+
+Next lesson: Euphemism and litotes (C1-241).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #C1English #advancedenglish #commonmetaphors
+```
+**Tags** : common metaphors, common metaphors english, english C1 grammar, C1 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Shares (soared / flew) after the announcement. Answer in the comments!`
+
+**Short, titre (YouTube)** : `This app wins a lot of time. ❌ This app saves a lot of time. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"This app wins a lot of time." ❌ → "This app saves a lot of time." ✅
+You save time. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #C1English #advancedenglish
+```
+
+### C1-241 — file du robot : à programmer par le fil Diffusion (après B2-220)
+
+**Titre YouTube et Facebook** : `Euphemism and litotes | English C1 Lesson 241 (8 min)`
+
+**Description**
+```
+Euphemism and litotes: a clear C1 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• Euphemism
+• Litotes: saying less to mean more
+• One negative too many
+• Evasive language
+• Tact or clarity?
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/c1-241/
+
+Next lesson: Irony and British understatement (C1-242).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #C1English #advancedenglish #euphemismandlitotes
+```
+**Tags** : euphemism and litotes, euphemism and litotes english, english C1 grammar, C1 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Her style is similar to mine. (unlike) Answer in the comments!`
+
+**Short, titre (YouTube)** : `My grandfather passed away last year. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"My grandfather passed out last year. (meaning he died)" ❌ → "My grandfather passed away last year." ✅
+Pass out = faint. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #C1English #advancedenglish
+```
+
+### C1-242 — file du robot : à programmer par le fil Diffusion (après B2-220)
+
+**Titre YouTube et Facebook** : `Irony and British understatement | English C1 Lesson 242 (9 min)`
+
+**Description**
+```
+Irony and British understatement: a clear C1 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• Understatement
+• Polite phrases to decode
+• Irony: saying the opposite
+• Replying
+• Self-mockery and its limits
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/c1-242/
+
+Next lesson: Formal phrasal verbs and their Latin equivalents (C1-243).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #C1English #advancedenglish #ironyandbritishunderstatement
+```
+**Tags** : irony and british understatement, irony and british understatement english, english C1 grammar, C1 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 “You must come round some time.” (no date) (a friendly formula / a fixed appointment) Answer in the comments!`
+
+**Short, titre (YouTube)** : `Are you joking? / Are you being serious? ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"Is it ironic? (asking a person who may be joking)" ❌ → "Are you joking? / Are you being serious?" ✅
+Asking whether someone is joking. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #C1English #advancedenglish
+```
+
+### C1-243 — file du robot : à programmer par le fil Diffusion (après B2-220)
+
+**Titre YouTube et Facebook** : `Formal phrasal verbs and their Latin equivalents | English C1 Lesson 243 (9 min)`
+
+**Description**
+```
+Formal phrasal verbs and their Latin equivalents: a clear C1 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• Two layers of vocabulary
+• Formal all the same
+• The trap of the over-learned word
+• Imperfect equivalents
+• Adjusting a text's register
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/c1-243/
+
+Next lesson: Commonly confused words (C1-244).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #C1English #advancedenglish #formalphrasalverbsandtheirlati
+```
+**Tags** : formal phrasal verbs and their latin equivalents, formal phrasal verbs and their latin equivalents english, english C1 grammar, C1 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 At home: (Take off / Remove) your shoes, please. Answer in the comments!`
+
+**Short, titre (YouTube)** : `We must postpone the meeting. / We must put off the meeting. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"We must postpone off the meeting." ❌ → "We must postpone the meeting. / We must put off the meeting." ✅
+No particle with the Latinate verb. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #C1English #advancedenglish
+```
+
+### C1-244 — file du robot : à programmer par le fil Diffusion (après B2-220)
+
+**Titre YouTube et Facebook** : `Commonly confused words | English C1 Lesson 244 (8 min)`
+
+**Description**
+```
+Commonly confused words: a clear C1 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• Almost the same sound
+• -ic or -ical?
+• Subtle but important
+• Lie, lay, rise, raise
+• Advanced false friends
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/c1-244/
+
+Next lesson: Academic prefixes and suffixes (C1-245).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #C1English #advancedenglish #commonlyconfusedwords
+```
+**Tags** : commonly confused words, commonly confused words english, english C1 grammar, C1 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Complete in the comments: a histor___ agreement that changed Europe`
+
+**Short, titre (YouTube)** : `This will effect our results. ❌ This will affect our results. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"This will effect our results." ❌ → "This will affect our results." ✅
+Verb = affect. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #C1English #advancedenglish
+```
+
+### C1-245 — file du robot : à programmer par le fil Diffusion (après B2-220)
+
+**Titre YouTube et Facebook** : `Academic prefixes and suffixes | English C1 Lesson 245 (9 min)`
+
+**Description**
+```
+Academic prefixes and suffixes: a clear C1 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• Learned prefixes
+• Noun suffixes
+• Verbs and adjectives
+• Learned plurals
+• Taking a word apart, and hyphens
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/c1-245/
+
+Next lesson: English punctuation (C1-246).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #C1English #advancedenglish #academicprefixesandsuffixes
+```
+**Tags** : academic prefixes and suffixes, academic prefixes and suffixes english, english C1 grammar, C1 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Complete in the comments: We need ___ evidence. [empiric]`
+
+**Short, titre (YouTube)** : `This criterion is important. / These criteria are important. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"This criteria is important." ❌ → "This criterion is important. / These criteria are important." ✅
+Criteria is plural. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #C1English #advancedenglish
+```
+
+### C1-246 — file du robot : à programmer par le fil Diffusion (après B2-220)
+
+**Titre YouTube et Facebook** : `English punctuation | English C1 Lesson 246 (9 min)`
+
+**Description**
+```
+English punctuation: a clear C1 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• The semicolon
+• The colon
+• The comma
+• Dashes and hyphens
+• Apostrophe and quotation marks
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/c1-246/
+
+Next lesson: Cohesion in a text (C1-247).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #C1English #advancedenglish #englishpunctuation
+```
+**Tags** : english punctuation, english punctuation english, english C1 grammar, C1 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 my two (brothers' / brother's) bedroom Answer in the comments!`
+
+**Short, titre (YouTube)** : `Are you ready ? ❌ Are you ready? ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"Are you ready ?" ❌ → "Are you ready?" ✅
+No space before ? ! : ; Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #C1English #advancedenglish
+```
+
+### C1-247 — file du robot : à programmer par le fil Diffusion (après B2-220)
+
+**Titre YouTube et Facebook** : `Cohesion in a text | English C1 Lesson 247 (9 min)`
+
+**Description**
+```
+Cohesion in a text: a clear C1 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• From known to new
+• This + summary noun
+• Repeat or vary?
+• Linkers in moderation
+• Parallel structure
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/c1-247/
+
+Next lesson: Paragraph structure (C1-248).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #C1English #advancedenglish #cohesioninatext
+```
+**Tags** : cohesion in a text, cohesion in a text english, english C1 grammar, C1 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 The road was icy. We (therefore / however) drove slowly. Answer in the comments!`
+
+**Short, titre (YouTube)** : `One linker where it is needed ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"Firstly… Moreover… Furthermore… Besides… (in every sentence)" ❌ → "One linker where it is needed" ✅
+Too many linkers make a text heavy. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #C1English #advancedenglish
+```
+
+### C1-248 — file du robot : à programmer par le fil Diffusion (après B2-220)
+
+**Titre YouTube et Facebook** : `Paragraph structure | English C1 Lesson 248 (9 min)`
+
+**Description**
+```
+Paragraph structure: a clear C1 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• The PEEL model
+• The topic sentence
+• Prove, then comment
+• Unity
+• From one paragraph to the next
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/c1-248/
+
+Next lesson: Writing a synthesis (C1-249).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #C1English #advancedenglish #paragraphstructure
+```
+**Tags** : paragraph structure, paragraph structure english, english C1 grammar, C1 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 (Learning music strengthens attention. / Music is nice.) Answer in the comments!`
+
+**Short, titre (YouTube)** : `Air pollution harms children more than adults. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"In this paragraph, I will talk about pollution." ❌ → "Air pollution harms children more than adults." ✅
+State the idea, not your programme. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #C1English #advancedenglish
+```
+
+### C1-249 — file du robot : à programmer par le fil Diffusion (après B2-220)
+
+**Titre YouTube et Facebook** : `Writing a synthesis | English C1 Lesson 249 (8 min)`
+
+**Description**
+```
+Writing a synthesis: a clear C1 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• Summary or synthesis?
+• The grid
+• Expressing agreement and disagreement
+• Attributing precisely
+• Building the text
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/c1-249/
+
+Next lesson: Writing a critical analysis (C1-250).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #C1English #advancedenglish #writingasynthesis
+```
+**Tags** : writing a synthesis, writing a synthesis english, english C1 grammar, C1 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 He (suggests / proves), with caution, that noise may be a factor. Answer in the comments!`
+
+**Short, titre (YouTube)** : `The author A tells that… ❌ Author A says that… / Author A argues that… ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"The author A tells that…" ❌ → "Author A says that… / Author A argues that…" ✅
+Tell needs a person; no the. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #C1English #advancedenglish
+```
+
+### C1-250 — file du robot : à programmer par le fil Diffusion (après B2-220)
+
+**Titre YouTube et Facebook** : `Writing a critical analysis | English C1 Lesson 250 (9 min)`
+
+**Description**
+```
+Writing a critical analysis: a clear C1 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• The five questions
+• Fact, opinion, assumption
+• Common fallacies
+• Means of persuasion
+• Judging fairly
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/c1-250/
+
+Next lesson: Writing a proposal (C1-251).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #C1English #advancedenglish #writingacriticalanalysis
+```
+**Tags** : writing a critical analysis, writing a critical analysis english, english C1 grammar, C1 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 “Ice cream sales and drownings both rise in July, so ice cream is dangerous.” (false cause / straw man) Answer in the comments!`
+
+**Short, titre (YouTube)** : `The author critics the government. ❌ The author criticises the government. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"The author critics the government." ❌ → "The author criticises the government." ✅
+Critic is a person; the verb is criticise. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #C1English #advancedenglish
+```
+
+### C1-251 — file du robot : à programmer par le fil Diffusion (après B2-220)
+
+**Titre YouTube et Facebook** : `Writing a proposal | English C1 Lesson 251 (9 min)`
+
+**Description**
+```
+Writing a proposal: a clear C1 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• The structure
+• Starting from the need
+• Describing the solution
+• Costs, timing, risks
+• The summary and the ending
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/c1-251/
+
+Next lesson: Writing a sensitive email (C1-252).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #C1English #advancedenglish #writingaproposal
+```
+**Tags** : writing a proposal, writing a proposal english, english C1 grammar, C1 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 The offer is (subject / object) to your approval. Answer in the comments!`
+
+**Short, titre (YouTube)** : `This will enable you to save time. / This will allow you to save time. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"This will permit you to save time." ❌ → "This will enable you to save time. / This will allow you to save time." ✅
+Permit = officially authorise. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #C1English #advancedenglish
+```
+
+### C1-252 — file du robot : à programmer par le fil Diffusion (après B2-220)
+
+**Titre YouTube et Facebook** : `Writing a sensitive email | English C1 Lesson 252 (9 min)`
+
+**Description**
+```
+Writing a sensitive email: a clear C1 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• Before writing
+• Bad news
+• Refusing
+• Apologising
+• Responding to anger
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/c1-252/
+
+Next lesson: Writing an English-style CV (C1-253).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #C1English #advancedenglish #writingasensitiveemail
+```
+**Tags** : writing a sensitive email, writing a sensitive email english, english C1 grammar, C1 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Complete in the comments: We should ___ informed you earlier.`
+
+**Short, titre (YouTube)** : `I am desolated for the delay. ❌ I am very sorry about the delay. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"I am desolated for the delay." ❌ → "I am very sorry about the delay." ✅
+Desolated is not used for apologies. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #C1English #advancedenglish
+```
+
+### C1-253 — file du robot : à programmer par le fil Diffusion (après B2-220)
+
+**Titre YouTube et Facebook** : `Writing an English-style CV | English C1 Lesson 253 (8 min)`
+
+**Description**
+```
+Writing an English-style CV: a clear C1 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• CV or résumé?
+• The profile
+• Action verb + result
+• Precise verbs
+• Education, languages and keywords
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/c1-253/
+
+Next lesson: Writing a research abstract (C1-254).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #C1English #advancedenglish #writinganenglishstylecv
+```
+**Tags** : writing an english-style cv, writing an english-style cv english, english C1 grammar, C1 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 (Streamlined / Straightened) the ordering process Answer in the comments!`
+
+**Short, titre (YouTube)** : `I have lead a team of six. ❌ Led a team of six. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"I have lead a team of six." ❌ → "Led a team of six." ✅
+Led, without I. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #C1English #advancedenglish
+```
+
+### C1-254 — file du robot : à programmer par le fil Diffusion (après B2-220)
+
+**Titre YouTube et Facebook** : `Writing a research abstract | English C1 Lesson 254 (9 min)`
+
+**Description**
+```
+Writing a research abstract: a clear C1 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• The five moves
+• Tenses
+• Scientific caution
+• Being precise
+• Cutting
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/c1-254/
+
+Next lesson: Giving a persuasive presentation (C1-255).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #C1English #advancedenglish #writingaresearchabstract
+```
+**Tags** : writing a research abstract, writing a research abstract english, english C1 grammar, C1 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 The results (suggest / suggested) that the method is reliable in general. Answer in the comments!`
+
+**Short, titre (YouTube)** : `This study suggests that sport improves well-being. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"This study proves that sport makes happy." ❌ → "This study suggests that sport improves well-being." ✅
+Caution; and make needs an object. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #C1English #advancedenglish
+```
+
+### C1-255 — file du robot : à programmer par le fil Diffusion (après B2-220)
+
+**Titre YouTube et Facebook** : `Giving a persuasive presentation | English C1 Lesson 255 (9 min)`
+
+**Description**
+```
+Giving a persuasive presentation: a clear C1 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• One idea, one sentence
+• Opening
+• Devices that carry
+• Evidence and objections
+• Closing
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/c1-255/
+
+Next lesson: Running a workshop (C1-256).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #C1English #advancedenglish #givingapersuasivepresentation
+```
+**Tags** : giving a persuasive presentation, giving a persuasive presentation english, english C1 grammar, C1 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 (Reading ten minutes a day changes a child's life. / The importance of reading) Answer in the comments!`
+
+**Short, titre (YouTube)** : `I want to convince you that this is good. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"I want to convince you to that this is good." ❌ → "I want to convince you that this is good." ✅
+Convince that + clause. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #C1English #advancedenglish
+```
+
+### C1-256 — file du robot : à programmer par le fil Diffusion (après B2-220)
+
+**Titre YouTube et Facebook** : `Running a workshop | English C1 Lesson 256 (9 min)`
+
+**Description**
+```
+Running a workshop: a clear C1 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• Opening
+• Giving instructions
+• Getting the group talking
+• Handling tricky moments
+• Closing
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/c1-256/
+
+Next lesson: Handling difficult questions (C1-257).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #C1English #advancedenglish #runningaworkshop
+```
+**Tags** : running a workshop, running a workshop english, english C1 grammar, C1 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Silence after your question (wait five seconds / answer it yourself) Answer in the comments!`
+
+**Short, titre (YouTube)** : `I animate workshops. ❌ I run workshops. / I facilitate workshops. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"I animate workshops." ❌ → "I run workshops. / I facilitate workshops." ✅
+You run or facilitate a workshop. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #C1English #advancedenglish
+```
+
+### C1-257 — file du robot : à programmer par le fil Diffusion (après B2-220)
+
+**Titre YouTube et Facebook** : `Handling difficult questions | English C1 Lesson 257 (9 min)`
+
+**Description**
+```
+Handling difficult questions: a clear C1 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• Buying time
+• Not knowing
+• Loaded questions
+• Staying calm under attack
+• Structuring an answer
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/c1-257/
+
+Next lesson: Polite disagreement and diplomacy (C1-258).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #C1English #advancedenglish #handlingdifficultquestions
+```
+**Tags** : handling difficult questions, handling difficult questions english, english C1 grammar, C1 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 “What was the 2014 budget?” (About a million, probably. / I'd have to check. I'll get back to you tomorrow.) Answer in the comments!`
+
+**Short, titre (YouTube)** : `Sorry, could you say that again, please? ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"Can you repeat, please? I have not understood." ❌ → "Sorry, could you say that again, please?" ✅
+More natural and polite. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #C1English #advancedenglish
+```
+
+### C1-258 — file du robot : à programmer par le fil Diffusion (après B2-220)
+
+**Titre YouTube et Facebook** : `Polite disagreement and diplomacy | English C1 Lesson 258 (9 min)`
+
+**Description**
+```
+Polite disagreement and diplomacy: a clear C1 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• A scale of disagreement
+• Acknowledge, then qualify
+• Softening through grammar
+• Challenge the idea, not the person
+• Diplomacy and cultures
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/c1-258/
+
+Next lesson: Advanced negotiation (C1-259).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #C1English #advancedenglish #politedisagreementanddiplomacy
+```
+**Tags** : polite disagreement and diplomacy, polite disagreement and diplomacy english, english C1 grammar, C1 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 (That figure seems high to me. / You always exaggerate.) Answer in the comments!`
+
+**Short, titre (YouTube)** : `I am not agree with you. ❌ I don't agree with you. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"I am not agree with you." ❌ → "I don't agree with you." ✅
+Agree is a verb. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #C1English #advancedenglish
+```
+
+### C1-259 — file du robot : à programmer par le fil Diffusion (après B2-220)
+
+**Titre YouTube et Facebook** : `Advanced negotiation | English C1 Lesson 259 (9 min)`
+
+**Description**
+```
+Advanced negotiation: a clear C1 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• Positions and interests
+• Conditional concessions
+• Recognising tactics
+• Breaking a deadlock
+• Closing and confirming
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/c1-259/
+
+Next lesson: Giving feedback (C1-260).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #C1English #advancedenglish #advancednegotiation
+```
+**Tags** : advanced negotiation, advanced negotiation english, english C1 grammar, C1 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Complete in the comments: Supposing we ___ (extend) the contract, what would you offer?`
+
+**Short, titre (YouTube)** : `If you ordered now, we would reduce the price. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"If you will order now, we would reduce the price." ❌ → "If you ordered now, we would reduce the price." ✅
+Second conditional. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #C1English #advancedenglish
+```
+
+### C1-260 — file du robot : à programmer par le fil Diffusion (après B2-220)
+
+**Titre YouTube et Facebook** : `Giving feedback | English C1 Lesson 260 (8 min)`
+
+**Description**
+```
+Giving feedback: a clear C1 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• Situation, behaviour, impact
+• Real praise
+• Criticising without hurting
+• Receiving feedback
+• Asking for feedback
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/c1-260/
+
+Next lesson: Storytelling (C1-261).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #C1English #advancedenglish #givingfeedback
+```
+**Tags** : giving feedback, giving feedback english, english C1 grammar, C1 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 you spoke very quickly. Answer in the comments!`
+
+**Short, titre (YouTube)** : `I'd like to give you a feedback. ❌ I'd like to give you some feedback. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"I'd like to give you a feedback." ❌ → "I'd like to give you some feedback." ✅
+Uncountable. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #C1English #advancedenglish
+```
+
+### C1-261 — file du robot : à programmer par le fil Diffusion (après B2-220)
+
+**Titre YouTube et Facebook** : `Storytelling | English C1 Lesson 261 (8 min)`
+
+**Description**
+```
+Storytelling: a clear C1 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• The skeleton
+• Narrative tenses
+• Show, don't tell
+• Pace and suspense
+• Telling it aloud
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/c1-261/
+
+Next lesson: Humour and wordplay (C1-262).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #C1English #advancedenglish #storytelling
+```
+**Tags** : storytelling, storytelling english, english C1 grammar, C1 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Complete in the comments: Suddenly the lights ___ (go) out.`
+
+**Short, titre (YouTube)** : `It was a time a king… ❌ Once upon a time, there was a king… ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"It was a time a king…" ❌ → "Once upon a time, there was a king…" ✅
+The fixed opening of fairy tales. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #C1English #advancedenglish
+```
+
+### C1-262 — file du robot : à programmer par le fil Diffusion (après B2-220)
+
+**Titre YouTube et Facebook** : `Humour and wordplay | English C1 Lesson 262 (8 min)`
+
+**Description**
+```
+Humour and wordplay: a clear C1 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• Double meaning
+• Homophones
+• Classic forms
+• When you don't get it
+• Joking safely
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/c1-262/
+
+Next lesson: Informal expressions and common slang (C1-263).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #C1English #advancedenglish #humourandwordplay
+```
+**Tags** : humour and wordplay, humour and wordplay english, english C1 grammar, C1 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 flat (without energy / very tall) = level and… Answer in the comments!`
+
+**Short, titre (YouTube)** : `I will make you a joke. ❌ I'll tell you a joke. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"I will make you a joke." ❌ → "I'll tell you a joke." ✅
+Tell a joke; play a joke on = trick. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #C1English #advancedenglish
+```
+
+### C1-263 — file du robot : à programmer par le fil Diffusion (après B2-220)
+
+**Titre YouTube et Facebook** : `Informal expressions and common slang | English C1 Lesson 263 (8 min)`
+
+**Description**
+```
+Informal expressions and common slang: a clear C1 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• Three levels
+• Everyday little phrases
+• Relaxed grammar
+• Slang moves
+• Choosing your register
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/c1-263/
+
+Next lesson: Canadian expressions (C1-264).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #C1English #advancedenglish #informalexpressionsandcommonsl
+```
+**Tags** : informal expressions and common slang, informal expressions and common slang english, english C1 grammar, C1 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 A colleague thanks you: “No worries!” Answer in the comments!`
+
+**Short, titre (YouTube)** : `It cost ten quids. ❌ It cost ten quid. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"It cost ten quids." ❌ → "It cost ten quid." ✅
+Quid is invariable. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #C1English #advancedenglish
+```
+
+### C1-264 — file du robot : à programmer par le fil Diffusion (après B2-220)
+
+**Titre YouTube et Facebook** : `Canadian expressions | English C1 Lesson 264 (8 min)`
+
+**Description**
+```
+Canadian expressions: a clear C1 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• Everyday life
+• Winter
+• School, work, paperwork
+• Between two spellings
+• Eh, sorry and politeness
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/c1-264/
+
+Next lesson: British and American expressions (C1-265).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #C1English #advancedenglish #canadianexpressions
+```
+**Tags** : canadian expressions, canadian expressions english, english C1 grammar, C1 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 (centre / center) Answer in the comments!`
+
+**Short, titre (YouTube)** : `Where are the toilets? (very direct in Canada) ❌ Where's the washroom? ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"Where are the toilets? (very direct in Canada)" ❌ → "Where's the washroom?" ✅
+Canadian usage. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #C1English #advancedenglish
+```
+
+### C1-265 — file du robot : à programmer par le fil Diffusion (après B2-220)
+
+**Titre YouTube et Facebook** : `British and American expressions | English C1 Lesson 265 (8 min)`
+
+**Description**
+```
+British and American expressions: a clear C1 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• False twins
+• British expressions
+• American expressions
+• Grammar differences
+• Dates, times and politeness
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/c1-265/
+
+Next lesson: Reading between the lines (C1-266).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #C1English #advancedenglish #britishandamericanexpressions
+```
+**Tags** : british and american expressions, british and american expressions english, english C1 grammar, C1 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 “half nine” in Leeds (9.30 / 8.30) Answer in the comments!`
+
+**Short, titre (YouTube)** : `I've gotten a letter, and I like the color. / I've got a letter, and I like the colour. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"I have gotten a letter, and I like the colour. (mixed)" ❌ → "I've gotten a letter, and I like the color. / I've got a letter, and I like the colour." ✅
+Choose one variety. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #C1English #advancedenglish
+```
+
+### C1-266 — file du robot : à programmer par le fil Diffusion (après B2-220)
+
+**Titre YouTube et Facebook** : `Reading between the lines | English C1 Lesson 266 (8 min)`
+
+**Description**
+```
+Reading between the lines: a clear C1 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• Saying, implying, inferring
+• Small words that say a lot
+• What is missing
+• Tone and attitude
+• Not going too far
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/c1-266/
+
+Next lesson: Following a fast debate (C1-267).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #C1English #advancedenglish #readingbetweenthelines
+```
+**Tags** : reading between the lines, reading between the lines english, english C1 grammar, C1 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 The photograph matters to her. Answer in the comments!`
+
+**Short, titre (YouTube)** : `The author infers that he is guilty. ❌ The author implies that he is guilty. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"The author infers that he is guilty." ❌ → "The author implies that he is guilty." ✅
+Writers imply; readers infer. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #C1English #advancedenglish
+```
+
+### C1-267 — file du robot : à programmer par le fil Diffusion (après B2-220)
+
+**Titre YouTube et Facebook** : `Following a fast debate | English C1 Lesson 267 (9 min)`
+
+**Description**
+```
+Following a fast debate: a clear C1 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• Before
+• Who is for and who is against?
+• Interrupting and holding the floor
+• Dodging the question
+• Broken sentences and training
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/c1-267/
+
+Next lesson: Understanding opinion columns (C1-268).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #C1English #advancedenglish #followingafastdebate
+```
+**Tags** : following a fast debate, following a fast debate english, english C1 grammar, C1 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 “Did you know?” – “We take these matters very seriously.” Answer in the comments!`
+
+**Short, titre (YouTube)** : `I assisted to the debate. ❌ I watched the debate. / I attended the debate. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"I assisted to the debate." ❌ → "I watched the debate. / I attended the debate." ✅
+Assist = help. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #C1English #advancedenglish
+```
+
+### C1-268 — file du robot : à programmer par le fil Diffusion (après B2-220)
+
+**Titre YouTube et Facebook** : `Understanding opinion columns | English C1 Lesson 268 (9 min)`
+
+**Description**
+```
+Understanding opinion columns: a clear C1 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• News or opinion?
+• The architecture
+• The columnist's style
+• Keeping a free mind
+• Writing back
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/c1-268/
+
+Next lesson: Reading contemporary fiction (C1-269).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #C1English #advancedenglish #understandingopinioncolumns
+```
+**Tags** : understanding opinion columns, understanding opinion columns english, english C1 grammar, C1 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Of course, some people love being busy. Answer in the comments!`
+
+**Short, titre (YouTube)** : `I read it in the journal. ❌ I read it in the newspaper. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"I read it in the journal." ❌ → "I read it in the newspaper." ✅
+A journal is academic or private. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #C1English #advancedenglish
+```
+
+### C1-269 — file du robot : à programmer par le fil Diffusion (après B2-220)
+
+**Titre YouTube et Facebook** : `Reading contemporary fiction | English C1 Lesson 269 (8 min)`
+
+**Description**
+```
+Reading contemporary fiction: a clear C1 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• Who is telling the story?
+• Free indirect style
+• Dialogue and silence
+• Rhythm and images
+• Talking about a book
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/c1-269/
+
+Next lesson: Vocabulary: actuarial science and risk (C1-270).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #C1English #advancedenglish #readingcontemporaryfiction
+```
+**Tags** : reading contemporary fiction, reading contemporary fiction english, english C1 grammar, C1 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Late again! What would they say this time? Answer in the comments!`
+
+**Short, titre (YouTube)** : `I read a good roman. ❌ I read a good novel. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"I read a good roman." ❌ → "I read a good novel." ✅
+Roman = from Rome! Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #C1English #advancedenglish
+```
+
+### C1-270 — file du robot : à programmer par le fil Diffusion (après B2-220)
+
+**Titre YouTube et Facebook** : `Vocabulary: actuarial science and risk | English C1 Lesson 270 (9 min)`
+
+**Description**
+```
+Vocabulary: actuarial science and risk: a clear C1 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• Insurance
+• Measuring risk
+• Expressing uncertainty
+• Models and reserves
+• Explaining simply
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/c1-270/
+
+Next lesson: Vocabulary: business and management (C1-271).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #C1English #advancedenglish #vocabulary
+```
+**Tags** : vocabulary: actuarial science and risk, vocabulary: actuarial science and risk english, english C1 grammar, C1 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Complete in the comments: frequency 0.1, severity €800: expected loss = € ___`
+
+**Short, titre (YouTube)** : `The prime of my insurance went up. ❌ My insurance premium went up. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"The prime of my insurance went up." ❌ → "My insurance premium went up." ✅
+The price of insurance = premium. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #C1English #advancedenglish
+```
+
+### C1-271 — file du robot : à programmer par le fil Diffusion (après B2-220)
+
+**Titre YouTube et Facebook** : `Vocabulary: business and management | English C1 Lesson 271 (9 min)`
+
+**Description**
+```
+Vocabulary: business and management: a clear C1 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• Strategy
+• The team
+• Results
+• Deciding and moving forward
+• Jargon and plain English
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/c1-271/
+
+Next lesson: Vocabulary: technology and AI (C1-272).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #C1English #advancedenglish #vocabulary
+```
+**Tags** : vocabulary: business and management, vocabulary: business and management english, english C1 grammar, C1 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 We need to deep-dive into the figures. (We need to look closely at the figures. / We need to forget the figures.) Answer in the comments!`
+
+**Short, titre (YouTube)** : `He is in charge of sales. / He is the sales manager. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"He is the responsible of sales." ❌ → "He is in charge of sales. / He is the sales manager." ✅
+Responsible is an adjective. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #C1English #advancedenglish
+```
+
+### C1-272 — file du robot : à programmer par le fil Diffusion (après B2-220)
+
+**Titre YouTube et Facebook** : `Vocabulary: technology and AI | English C1 Lesson 272 (8 min)`
+
+**Description**
+```
+Vocabulary: technology and AI: a clear C1 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• The basics
+• Digital life
+• Risks and safeguards
+• Misleading words
+• Discussing with nuance
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/c1-272/
+
+Next lesson: Vocabulary: politics and society (C1-273).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #C1English #advancedenglish #vocabulary
+```
+**Tags** : vocabulary: technology and ai, vocabulary: technology and ai english, english C1 grammar, C1 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 The results favour one group unfairly: they are (biased / based). Answer in the comments!`
+
+**Short, titre (YouTube)** : `the numeric world ❌ the digital world ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"the numeric world" ❌ → "the digital world" ✅
+Related to computers = digital. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #C1English #advancedenglish
+```
+
+### C1-273 — file du robot : à programmer par le fil Diffusion (après B2-220)
+
+**Titre YouTube et Facebook** : `Vocabulary: politics and society | English C1 Lesson 273 (8 min)`
+
+**Description**
+```
+Vocabulary: politics and society: a clear C1 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• Institutions
+• Elections
+• How a law is made
+• Society and fair words
+• Discussing without falling out
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/c1-273/
+
+Next lesson: Vocabulary: immigration (C1-274).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #C1English #advancedenglish #vocabulary
+```
+**Tags** : vocabulary: politics and society, vocabulary: politics and society english, english C1 grammar, C1 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Complete in the comments: A ___ must answer to voters.`
+
+**Short, titre (YouTube)** : `the politic of the government ❌ the government's policy ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"the politic of the government" ❌ → "the government's policy" ✅
+A plan of action = policy. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #C1English #advancedenglish
+```
+
+### C1-274 — file du robot : à programmer par le fil Diffusion (après B2-220)
+
+**Titre YouTube et Facebook** : `Vocabulary: immigration | English C1 Lesson 274 (8 min)`
+
+**Description**
+```
+Vocabulary: immigration: a clear C1 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• Statuses
+• Documents
+• The application
+• Writing an enquiry
+• Settling in
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/c1-274/
+
+Next lesson: Pronunciation: discourse intonation (C1-275).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #C1English #advancedenglish #vocabulary
+```
+**Tags** : vocabulary: immigration, vocabulary: immigration english, english C1 grammar, C1 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Receive the decision. Answer in the comments!`
+
+**Short, titre (YouTube)** : `I want to demand a visa. ❌ I want to apply for a visa. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"I want to demand a visa." ❌ → "I want to apply for a visa." ✅
+Demand = insist on. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #C1English #advancedenglish
+```
+
+### C1-275 — file du robot : à programmer par le fil Diffusion (après B2-220)
+
+**Titre YouTube et Facebook** : `Pronunciation: discourse intonation | English C1 Lesson 275 (8 min)`
+
+**Description**
+```
+Pronunciation: discourse intonation: a clear C1 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• Three tunes
+• Known and new
+• Organising a talk
+• Tags and responses
+• Two traps
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/c1-275/
+
+Next lesson: Pronunciation: rhythm and fluency (C1-276).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #C1English #advancedenglish #pronunciation
+```
+**Tags** : pronunciation: discourse intonation, pronunciation: discourse intonation english, english C1 grammar, C1 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 “Did Ana call on Monday?” – “No, she wrote on Monday.” Answer in the comments!`
+
+**Short, titre (YouTube)** : `Where are you FROM ↗? (sounds like checking) ❌ Where are you FROM ↘? ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"Where are you FROM ↗? (sounds like checking)" ❌ → "Where are you FROM ↘?" ✅
+Wh- questions usually fall. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #C1English #advancedenglish
+```
+
+### C1-276 — file du robot : à programmer par le fil Diffusion (après B2-220)
+
+**Titre YouTube et Facebook** : `Pronunciation: rhythm and fluency | English C1 Lesson 276 (8 min)`
+
+**Description**
+```
+Pronunciation: rhythm and fluency: a clear C1 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• Rhythm
+• Thought groups
+• Pauses and fillers
+• Ready-made chunks
+• Repairing without panic
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/c1-276/
+
+Next lesson: Advanced shadowing (C1-277).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #C1English #advancedenglish #pronunciation
+```
+**Tags** : pronunciation: rhythm and fluency, pronunciation: rhythm and fluency english, english C1 grammar, C1 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 “She can swim.” – can Answer in the comments!`
+
+**Short, titre (YouTube)** : `I speak English currently. ❌ I speak English fluently. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"I speak English currently." ❌ → "I speak English fluently." ✅
+Currently = now. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #C1English #advancedenglish
+```
+
+### C1-277 — file du robot : à programmer par le fil Diffusion (après B2-220)
+
+**Titre YouTube et Facebook** : `Advanced shadowing | English C1 Lesson 277 (8 min)`
+
+**Description**
+```
+Advanced shadowing: a clear C1 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• Choosing the model
+• The five steps
+• Marking up
+• Emotion and body
+• From model to your own voice
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/c1-277/
+
+Next lesson: Speaking without preparation (C1-278).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #C1English #advancedenglish #advancedshadowing
+```
+**Tags** : advanced shadowing, advanced shadowing english, english C1 grammar, C1 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 An hour without a break is better than ten minutes a day. Answer in the comments!`
+
+**Short, titre (YouTube)** : `I repeat after the speaker for ten minutes. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"I repeat after the speaker during ten minutes." ❌ → "I repeat after the speaker for ten minutes." ✅
+For + duration. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #C1English #advancedenglish
+```
+
+### C1-278 — file du robot : à programmer par le fil Diffusion (après B2-220)
+
+**Titre YouTube et Facebook** : `Speaking without preparation | English C1 Lesson 278 (8 min)`
+
+**Description**
+```
+Speaking without preparation: a clear C1 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• The first three seconds
+• Four structures
+• One idea, one detail
+• Keeping going
+• Finishing and practising
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/c1-278/
+
+Next lesson: Rephrasing with precision (C1-279).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #C1English #advancedenglish #speakingwithoutpreparation
+```
+**Tags** : speaking without preparation, speaking without preparation english, english C1 grammar, C1 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 People like music. Answer in the comments!`
+
+**Short, titre (YouTube)** : `I have no idea of what to speak. ❌ I have no idea what to talk about. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"I have no idea of what to speak." ❌ → "I have no idea what to talk about." ✅
+Talk about at the end. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #C1English #advancedenglish
+```
+
+### C1-279 — file du robot : à programmer par le fil Diffusion (après B2-220)
+
+**Titre YouTube et Facebook** : `Rephrasing with precision | English C1 Lesson 279 (9 min)`
+
+**Description**
+```
+Rephrasing with precision: a clear C1 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• Rephrasing yourself
+• Rephrasing someone else
+• Paraphrasing tools
+• Staying faithful
+• Choosing the grain
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/c1-279/
+
+Next lesson: Summarising out loud (C1-280).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #C1English #advancedenglish #rephrasingwithprecision
+```
+**Tags** : rephrasing with precision, rephrasing with precision english, english C1 grammar, C1 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 “Few people came.” → “Not many people came.” Answer in the comments!`
+
+**Short, titre (YouTube)** : `I want to clarify something. / I'd like to be more precise about something. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"I want to precise something." ❌ → "I want to clarify something. / I'd like to be more precise about something." ✅
+Precise is an adjective. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #C1English #advancedenglish
+```
+
+### C1-280 — file du robot : à programmer par le fil Diffusion (après B2-220)
+
+**Titre YouTube et Facebook** : `Summarising out loud | English C1 Lesson 280 (8 min)`
+
+**Description**
+```
+Summarising out loud: a clear C1 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• The essentials first
+• The 1-3-1 structure
+• Reporting positions
+• Three lengths
+• Checking and stopping
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/c1-280/
+
+Next lesson: Panel interviews (C1-281).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #C1English #advancedenglish #summarisingoutloud
+```
+**Tags** : summarising out loud, summarising out loud english, english C1 grammar, C1 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Complete in the comments: That's the ___ of it.`
+
+**Short, titre (YouTube)** : `In resume, we lost. ❌ In short, we lost. / To sum up, we lost. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"In resume, we lost." ❌ → "In short, we lost. / To sum up, we lost." ✅
+Resume = start again. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #C1English #advancedenglish
+```
+
+### C1-281 — file du robot : à programmer par le fil Diffusion (après B2-220)
+
+**Titre YouTube et Facebook** : `Panel interviews | English C1 Lesson 281 (9 min)`
+
+**Description**
+```
+Panel interviews: a clear C1 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• Who is in front of you?
+• Eye contact
+• Competency questions: STAR
+• Difficult questions
+• Your questions, and the end
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/c1-281/
+
+Next lesson: Calls and video meetings (C1-282).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #C1English #advancedenglish #panelinterviews
+```
+**Tags** : panel interviews, panel interviews english, english C1 grammar, C1 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 (There was a problem and it was solved. / I called the supplier and found a replacement within an hour.) Answer in the comments!`
+
+**Short, titre (YouTube)** : `I had three interviews this week. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"I passed three interviews this week. (results unknown)" ❌ → "I had three interviews this week." ✅
+Pass = succeed. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #C1English #advancedenglish
+```
+
+### C1-282 — file du robot : à programmer par le fil Diffusion (après B2-220)
+
+**Titre YouTube et Facebook** : `Calls and video meetings | English C1 Lesson 282 (8 min)`
+
+**Description**
+```
+Calls and video meetings: a clear C1 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• Getting started
+• Technical trouble
+• Taking the floor
+• Presenting on screen
+• Wrapping up
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/c1-282/
+
+Next lesson: Networking (C1-283).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #C1English #advancedenglish #callsandvideomeetings
+```
+**Tags** : calls and video meetings, calls and video meetings english, english C1 grammar, C1 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Complete in the comments: Let's give Omar another minute to ___.`
+
+**Short, titre (YouTube)** : `Do you hear me? ❌ Can you hear me? ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"Do you hear me?" ❌ → "Can you hear me?" ✅
+Can + verbs of perception. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #C1English #advancedenglish
+```
+
+### C1-283 — file du robot : à programmer par le fil Diffusion (après B2-220)
+
+**Titre YouTube et Facebook** : `Networking | English C1 Lesson 283 (8 min)`
+
+**Description**
+```
+Networking: a clear C1 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• Approaching people
+• Introducing yourself
+• Listening and connecting
+• Leaving gracefully
+• Keeping in touch
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/c1-283/
+
+Next lesson: Preparing for an exam (IELTS, CELPIP) (C1-284).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #C1English #advancedenglish #networking
+```
+**Tags** : networking, networking english, english C1 grammar, C1 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Complete in the comments: Let's keep in ___.`
+
+**Short, titre (YouTube)** : `Nice to meet you again. ❌ Nice to see you again. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"Nice to meet you again." ❌ → "Nice to see you again." ✅
+Meet = the first time. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #C1English #advancedenglish
+```
+
+### C1-284 — file du robot : à programmer par le fil Diffusion (après B2-220)
+
+**Titre YouTube et Facebook** : `Preparing for an exam (IELTS, CELPIP) | English C1 Lesson 284 (9 min)`
+
+**Description**
+```
+Preparing for an exam (IELTS, CELPIP): a clear C1 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• IELTS in brief
+• CELPIP-General in brief
+• Which one should you choose?
+• An eight-week plan
+• On the day
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/c1-284/
+
+Next lesson: The IELTS writing tasks (C1-285).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #C1English #advancedenglish #preparingforanexam
+```
+**Tags** : preparing for an exam (ielts, celpip), preparing for an exam (ielts, celpip) english, english C1 grammar, C1 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 A foreign accent automatically lowers your score. Answer in the comments!`
+
+**Short, titre (YouTube)** : `I took the IELTS last week; I'm waiting for the result. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"I passed the IELTS last week; I'm waiting for the result." ❌ → "I took the IELTS last week; I'm waiting for the result." ✅
+Pass = succeed. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #C1English #advancedenglish
+```
+
+### C1-285 — file du robot : à programmer par le fil Diffusion (après B2-220)
+
+**Titre YouTube et Facebook** : `The IELTS writing tasks | English C1 Lesson 285 (9 min)`
+
+**Description**
+```
+The IELTS writing tasks: a clear C1 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• The two tasks
+• The four criteria
+• Task 1
+• Task 2
+• Managing the hour
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/c1-285/
+
+Next lesson: The IELTS speaking test (C1-286).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #C1English #advancedenglish #theieltswritingtasks
+```
+**Tags** : the ielts writing tasks, the ielts writing tasks english, english C1 grammar, C1 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 An overview in Academic Task 1 (the main trends, no details / your personal opinion) Answer in the comments!`
+
+**Short, titre (YouTube)** : `City centres are choked with traffic. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"Nowadays, in our modern society, since the dawn of time…" ❌ → "City centres are choked with traffic." ✅
+Stock phrases waste time. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #C1English #advancedenglish
+```
+
+### C1-286 — file du robot : à programmer par le fil Diffusion (après B2-220)
+
+**Titre YouTube et Facebook** : `The IELTS speaking test | English C1 Lesson 286 (9 min)`
+
+**Description**
+```
+The IELTS speaking test: a clear C1 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• The three parts
+• Part 1: opening up
+• Part 2: talking for two minutes
+• Part 3: thinking aloud
+• Rescue phrases
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/c1-286/
+
+Next lesson: Exam vocabulary (C1-287).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #C1English #advancedenglish #theieltsspeakingtest
+```
+**Tags** : the ielts speaking test, the ielts speaking test english, english C1 grammar, C1 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 “Do you play an instrument?” (No. / I don't, but my sister plays the drums, so our house is never silent.) Answer in the comments!`
+
+**Short, titre (YouTube)** : `Yes. (silence) ❌ I do, especially in winter. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"Yes. (silence)" ❌ → "I do, especially in winter." ✅
+Develop a little. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #C1English #advancedenglish
+```
+
+### C1-287 — file du robot : à programmer par le fil Diffusion (après B2-220)
+
+**Titre YouTube et Facebook** : `Exam vocabulary | English C1 Lesson 287 (8 min)`
+
+**Description**
+```
+Exam vocabulary: a clear C1 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• Describing trends
+• Prepositions that count
+• Causes, effects, solutions
+• By topic
+• Making it stick
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/c1-287/
+
+Next lesson: Persistent mistakes of French speakers (C1-288).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #C1English #advancedenglish #examvocabulary
+```
+**Tags** : exam vocabulary, exam vocabulary english, english C1 grammar, C1 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Complete in the comments: Demand increased slightly. → There was a ___ in demand.`
+
+**Short, titre (YouTube)** : `Prices increased of 5%. ❌ Prices increased by 5%. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"Prices increased of 5%." ❌ → "Prices increased by 5%." ✅
+Verb + by. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #C1English #advancedenglish
+```
+
+### C1-288 — file du robot : à programmer par le fil Diffusion (après B2-220)
+
+**Titre YouTube et Facebook** : `Persistent mistakes of French speakers | English C1 Lesson 288 (8 min)`
+
+**Description**
+```
+Persistent mistakes of French speakers: a clear C1 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• Tenses
+• Nouns and articles
+• Patterns
+• Word order
+• Changing a reflex
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/c1-288/
+
+Next lesson: Building your English independently (C1-289).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #C1English #advancedenglish #persistentmistakesoffrenchspea
+```
+**Tags** : persistent mistakes of french speakers, persistent mistakes of french speakers english, english C1 grammar, C1 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Complete in the comments: I'll tell you when I ___ (know).`
+
+**Short, titre (YouTube)** : `I am here since Monday. ❌ I've been here since Monday. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"I am here since Monday." ❌ → "I've been here since Monday." ✅
+Since + present perfect. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #C1English #advancedenglish
+```
+
+### C1-289 — file du robot : à programmer par le fil Diffusion (après B2-220)
+
+**Titre YouTube et Facebook** : `Building your English independently | English C1 Lesson 289 (8 min)`
+
+**Description**
+```
+Building your English independently: a clear C1 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• Taking stock
+• Visible goals
+• A routine that lasts
+• Finding things out yourself
+• Keeping going
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/c1-289/
+
+Next lesson: C1 review and check (C1-290).
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #C1English #advancedenglish #buildingyourenglishindependent
+```
+**Tags** : building your english independently, building your english independently english, english C1 grammar, C1 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 Complete in the comments: Never miss two days in a ___.`
+
+**Short, titre (YouTube)** : `I want to ameliorate my level. ❌ I want to improve my English. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"I want to ameliorate my level." ❌ → "I want to improve my English." ✅
+Improve; ameliorate is very formal. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #C1English #advancedenglish
+```
+
+### C1-290 — file du robot : à programmer par le fil Diffusion (après B2-220)
+
+**Titre YouTube et Facebook** : `C1 review and check | English C1 Lesson 290 (8 min)`
+
+**Description**
+```
+C1 review and check: a clear C1 English lesson with examples, common mistakes and practice.
+
+In this lesson:
+• Station 1
+• Station 2: shades of meaning
+• Station 3: discourse
+• Station 4: the relationship
+• Station 5: the voice
+• common mistakes and how to fix them
+• practice with answers
+
+Full lesson with audio, exercises and review cards:
+https://jg-s-learning-english.pages.dev/en/lessons/c1-290/
+
+This is the last lesson of the programme: review any level on the site.
+
+Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, MIT licence) and Kokoro (Apache 2.0).
+#learnenglish #englishgrammar #C1English #advancedenglish #creviewandcheck
+```
+**Tags** : c1 review and check, c1 review and check english, english C1 grammar, C1 english lesson, learn english, english grammar lesson
+
+**Commentaire épinglé** : `Your turn! 👇 It's a matter of (principle / principal). Answer in the comments!`
+
+**Short, titre (YouTube)** : `Never I have seen that. ❌ Never have I seen that. ✅ #english #shorts`
+**Short, légende (TikTok, Instagram, Facebook)**
+```
+"Never I have seen that." ❌ → "Never have I seen that." ✅
+Inversion after initial never. Full lesson: link in bio.
+#learnenglish #englishgrammar #englishtips #C1English #advancedenglish
+```
+
 ## 7. Après chaque publication
 
 - M'envoyer le **lien YouTube** de chaque vidéo longue (je l'intègre au site).
