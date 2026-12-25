@@ -241,8 +241,8 @@ def poids_echantillon(o, d):
     brute = sum(p * s["moyenne"] for p, s in zip(part_e, S))
     juste = sum(p * s["moyenne"] for p, s in zip(part_p, S))
     gx0, gx1 = x0 + 90, x1 - 90
-    yb, hb = y0 + 190, 130                                                # barre empilée
-    ya = y0 + 520                                                         # axe des moyennes
+    yb, hb = y0 + 198, 130                                                # barre empilée
+    ya = y0 + 492                                                         # axe des moyennes
     t = mn.ValueTracker(0.0)
     X = lambda v: gx0 + (v - axe["min"]) / (axe["max"] - axe["min"]) * (gx1 - gx0)      # noqa: E731
     c_ = lambda v: court(round(v, 3), lg)                                 # noqa: E731
@@ -283,12 +283,12 @@ def poids_echantillon(o, d):
         v += axe["pas"]
     pts = mn.VGroup(*[mn.VGroup(mn.Dot(o.px(X(s["moyenne"]), ya), radius=o.lg_px(17), color=COULEURS[k], stroke_color=ENCRE, stroke_width=4),
                                 o.texte(c_(s["moyenne"]), 38).move_to(o.px(X(s["moyenne"]), ya - 48))) for k, s in enumerate(S)])
-    unite = o.texte(d.get("unite", ""), 32).move_to(o.px(gx1, ya - 110))
+    unite = o.texte(d.get("unite", ""), 32).move_to(o.px(gx1, ya + 48))
     unite.align_to(o.px(gx1, 0), mn.RIGHT)
     etat = {}
 
     def titre(texte):
-        return o.texte(texte, 42).move_to(o.px((gx0 + gx1) / 2, y0 + 40))
+        return o.texte(texte, 42).move_to(o.px((gx0 + gx1) / 2, y0 + 36))
 
     def e_echantillon():
         etat["titre"] = titre(mots(lg, f"dans l'échantillon : {n} réponses", f"in the sample: {n} answers"))
