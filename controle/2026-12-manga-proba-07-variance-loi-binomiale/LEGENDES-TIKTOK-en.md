@@ -6,13 +6,13 @@
 
 #probability #binomialdistribution #math #SOAExamP
 
-## Short 2 · Same mean, 10 times the risk (96 s)
+## Short 2 · Same mean, 10 times the risk (97 s)
 
 Two games with mean 1. Game A: deviations ±1, variance 1. Game B: deviations ±10, variance 100. Standard deviations 1 and 10: same mean, but B is ten times more spread out. That is what insurers call risk. Full lesson: link in bio.
 
 #probability #variance #math #risk
 
-## Short 3 · 3 penalties, 2 goals: 0.441 (52 s)
+## Short 3 · 3 penalties, 2 goals: 0.441 (54 s)
 
 Lina scores with p = 0.7. Exactly 2 goals out of 3: 3 paths (SSF, SFS, FSS), each 0.7² × 0.3 = 0.147. Total: 3 × 0.147 = 0.441. That is the binomial distribution. Full lesson: link in bio.
 
