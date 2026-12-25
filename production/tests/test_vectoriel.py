@@ -21,6 +21,14 @@ VOIX4 = {"fr": ["Première phrase de la page.", "Deuxième phrase de la page.", 
                 "Fourth sentence of the page."]}
 
 EXEMPLES = {
+    "secante_tangente": ({"coefs": [0, 0, 1], "a": 3, "pas": [2, 1, 0.5, 0.1], "variable": "t", "nom": "d",
+                          "x": {"min": 0, "max": 6, "pas": 1}, "y": {"min": 0, "max": 30, "pas": 5}}, 4),
+    "pente_courbe": ({"coefs": [0, 0, 1], "arrets": [-2, 0, 2], "derivee": "f'(x)=2x", "x": {"min": -3, "max": 3, "pas": 1},
+                      "y": {"min": 0, "max": 8, "pas": 2}, "y_pente": {"min": -6, "max": 6, "pas": 2}}, 4),
+    "aire_produit": ({}, 4),
+    "chaine_facteurs": ({"etiquettes": ["x", "u=3x-1", "y=u^2"], "pas": 0.01, "facteurs": [3, 4], "noms": ["u′(1)", "f\\/′(2)"]}, 4),
+    "approximation_tangente": ({"capital": 1000, "annees": 10, "taux": 5, "petit": 0.1, "grand": 3,
+                                "x": {"min": 0, "max": 12, "pas": 2}, "y": {"min": 0, "max": 1000, "pas": 200}}, 4),
     "chaine_evolutions": ({"dates": ["2021", "2022", "2023", "2024"], "valeurs": [1000, 1250, 1800, 1728],
                            "axe": {"min": 800, "max": 2000, "pas": 200}}, 4),
     "indices_base": ({"dates": ["2020", "2021", "2022"], "series": [{"nom": "a", "valeurs": [500, 550, 650]},
@@ -76,6 +84,7 @@ EXEMPLES = {
     "mediane_moyenne": ({"valeurs": [8, 12, 15, 10, 15], "aberrante": 60}, 4),
     "grands_nombres": ({"probabilite": 1, "cout": 10000, "n": 10000}, 4),
     "charge_totale": ({"frequence": 50, "exponentielle": 2000, "seuil": 130000}, 4),
+    "ajustement_moments": ({"valeurs": [900, 1500, 2300, 700, 4800, 1100, 3200, 1900, 600, 2500], "classe": 1000}, 4),
     "franchise_plafond": ({"moyenne": 2500, "franchise": 250, "plafond": 10000, "frequence": 0.08}, 4),
     "densite_survie": ({"moyenne": 2000, "seuil": 5000, "xmax": 12000,
                         "pareto": {"theta": 4000, "alpha": 3}, "seuil_queue": 20000}, 4),
@@ -96,6 +105,13 @@ EXEMPLES = {
     "cloche_aire": ({}, 4),
     "groupes_sur_droite": ({"groupes": [{"nom": "A", "x": [1, 3], "y": [15, 25]}, {"nom": "B", "x": [4, 8], "y": [30, 50]}],
                             "axe_x": {"min": 0, "max": 10, "pas": 2}, "axe_y": {"min": 0, "max": 60, "pas": 10}}, 4),
+    "carres_normales": ({"valeurs": [1.2, -0.5, 2]}, 4),
+    "simulation_loi": ({"loi": "khi2", "ddl": [3], "n": 2000, "graine": 34, "axe": {"min": 0, "max": 12, "pas": 2}}, 4),
+    "famille_lois": ({"loi": "fisher", "ddl": [[2, 5], [5, 10], [10, 30]], "axe": {"min": 0, "max": 5, "pas": 1}, "ymax": 1}, 3),
+    "lecture_quantile": ({"loi": "student", "ddl": [4], "ordre": 0.975, "lignes": [3, 4, 5], "colonnes": [0.95, 0.975],
+                          "axe": {"min": -5, "max": 5, "pas": 1}, "bilateral": True, "observe": {"valeur": 1.633, "nom": "t"}}, 4),
+    "degres_liberte": ({"ecarts": [0, -4, 3, -1, 2]}, 4),
+    "arbre_lois": ({}, 5),
     "droite_prediction": ({"x": [2, 4, 6, 8, 10], "y": [15, 20, 30, 40, 45], "predire": 7,
                            "axe_x": {"min": 0, "max": 12, "pas": 2}, "axe_y": {"min": 0, "max": 60, "pas": 10}}, 2),
     "carres_ecarts": ({"valeurs": [203, 199, 200, 197, 201], "unite": "g"}, 5),
@@ -165,6 +181,11 @@ def test_chaque_animation_a_un_exemple_et_un_nombre_d_etapes(nom):
     ("quantile_cumule", {"bornes": [0, 10, 20], "effectifs": [4, 0], "ordre": 0.5, "nom": "Me"}),
     ("dispersion", {"valeurs": [6, 7, 8, 9], "glisse": 8, "axe": {"min": 0, "max": 20, "pas": 5}}),
     ("boite_moustaches", {"series": [{"nom": "A", "valeurs": [6, 7, 8, 30]}], "axe": {"min": 0, "max": 20, "pas": 5}}),
+    ("secante_tangente", {"coefs": [0, 0, 1], "a": 3, "pas": [1, 2], "x": {"min": 0, "max": 6, "pas": 1},
+                          "y": {"min": 0, "max": 30, "pas": 5}}),
+    ("pente_courbe", {"coefs": [0, 0, 1], "arrets": [-2, 0, 5], "derivee": "", "x": {"min": -3, "max": 3, "pas": 1},
+                      "y": {"min": -1, "max": 7, "pas": 1}, "y_pente": {"min": -6, "max": 6, "pas": 2}}),
+    ("chaine_facteurs", {"etiquettes": ["x", "u", "y"], "pas": 0.01, "facteurs": [5, 4], "noms": ["a", "b"]}),
     ("masquage", {"valeurs": [6, 7, 8, 9, 10], "depart": 8, "arrivee": 40, "axe": {"min": 0, "max": 50, "pas": 10}}),
     ("masquage", {"valeurs": [6, 7, 8], "depart": 9, "arrivee": 40, "axe": {"min": 0, "max": 50, "pas": 10}}),
     ("correction_valeur", {"valeurs": [6, 7, 8, 9], "fausse": 40, "juste": 8, "axe": {"min": 5, "max": 45, "pas": 10}}),
@@ -190,6 +211,9 @@ def test_chaque_animation_a_un_exemple_et_un_nombre_d_etapes(nom):
     ("densite_survie", {"moyenne": 2000, "seuil": 9000, "xmax": 8000}),
     ("grands_nombres", {"probabilite": 1, "cout": 10000, "n": 5000}),
     ("charge_totale", {"frequence": 50, "valeurs": [1, 2], "probabilites": [0.5, 0.4], "seuil": 20}),
+    ("ajustement_moments", {"valeurs": [100, 200, 300]}),
+    ("ajustement_moments", {"valeurs": [5, 5, 5, 5, 5]}),
+    ("ajustement_moments", {"valeurs": [1, 2, 3, 4, 5], "xmax": 4}),
     ("franchise_plafond", {"moyenne": 2500, "franchise": 250, "plafond": 200}),
     ("franchise_plafond", {"moyenne": -1, "franchise": 250}),
     ("densite_survie", {"moyenne": 2000, "seuil": 5000, "pareto": {"theta": 4000, "alpha": 1}}),
@@ -205,6 +229,13 @@ def test_chaque_animation_a_un_exemple_et_un_nombre_d_etapes(nom):
     ("variance_proportion", {"lectures": [0.5]}),
     ("groupes_sur_droite", {**EXEMPLES["groupes_sur_droite"][0], "groupes": EXEMPLES["groupes_sur_droite"][0]["groupes"][::-1]}),
     ("groupes_sur_droite", {**EXEMPLES["groupes_sur_droite"][0], "groupes": EXEMPLES["groupes_sur_droite"][0]["groupes"][:1]}),
+    ("carres_normales", {"valeurs": [1.2, 3]}),
+    ("simulation_loi", {**EXEMPLES["simulation_loi"][0], "ddl": [3, 4]}),
+    ("simulation_loi", {**EXEMPLES["simulation_loi"][0], "loi": "gamma"}),
+    ("famille_lois", {**EXEMPLES["famille_lois"][0], "montrer": 2}),
+    ("lecture_quantile", {**EXEMPLES["lecture_quantile"][0], "ddl": [9]}),
+    ("lecture_quantile", {**EXEMPLES["lecture_quantile"][0], "observe": {"valeur": 12, "nom": "t"}}),
+    ("degres_liberte", {"ecarts": [1, 2, 3]}),
     ("droite_prediction", {**EXEMPLES["droite_prediction"][0], "predire": 11}),
     ("taylor_approche", {**EXEMPLES["taylor_approche"][0], "ordres": [2, 1]}),
     ("taylor_approche", {**EXEMPLES["taylor_approche"][0], "x": 5}),
@@ -374,7 +405,7 @@ def test_correlation_curseur_a_exactement_le_r_annonce():
     faux = types.ModuleType("rendu_manim")
     for c in ("ALERTE", "BLANC", "BLEU", "CASE", "ENCRE", "GRIS", "OR"):
         setattr(faux, c, "#" + c)
-    noms = ("rendu_manim", "animations", "liaisons", "exploration", "sondages", "analyse")      # animations.py charge les autres modules
+    noms = ("rendu_manim", "animations", "liaisons", "exploration", "sondages", "lois_echantillon", "densites", "analyse")      # animations.py charge les autres modules
     avant = {n: sys.modules.pop(n, None) for n in noms}
     sys.modules["rendu_manim"] = faux
     sys.path.insert(0, str(dossier))
@@ -390,6 +421,29 @@ def test_correlation_curseur_a_exactement_le_r_annonce():
     for r in (1, 0.85, 0.4, 0, -0.9):
         pts = [[a, r * a + (1 - r * r) ** 0.5 * b] for a, b in zip(x, e)]
         assert module.correlation(pts) == pytest.approx(r, abs=1e-9)
+
+
+def test_lois_khi2_student_fisher_valeurs_des_tables():
+    """Vidéo 34 : quantiles des tables usuelles, queues annoncées par la voix, et liens entre les trois lois."""
+    from math import exp, log
+    from lmec.manga.vectoriel.densites import densite, moments, quantile_loi as q, repartition as r
+    tables = [("khi2", [1], 0.95, 3.841), ("khi2", [3], 0.95, 7.815), ("khi2", [5], 0.95, 11.070), ("khi2", [10], 0.95, 18.307),
+              ("khi2", [15], 0.95, 24.996), ("student", [1], 0.975, 12.706), ("student", [4], 0.975, 2.776), ("student", [4], 0.95, 2.132),
+              ("student", [8], 0.975, 2.306), ("student", [9], 0.975, 2.262), ("student", [10], 0.975, 2.228), ("student", [15], 0.975, 2.131),
+              ("student", [30], 0.975, 2.042), ("normale", [], 0.975, 1.960), ("fisher", [5, 10], 0.95, 3.326), ("fisher", [10, 5], 0.95, 4.735),
+              ("fisher", [1, 10], 0.95, 4.965), ("fisher", [15, 9], 0.95, 3.006), ("fisher", [10, 5], 0.05, 0.3007)]
+    for loi, ddl, p, attendu in tables:
+        assert q(loi, ddl, p) == pytest.approx(attendu, abs=0.0006), (loi, ddl, p)
+    assert q("student", [10], 0.975) ** 2 == pytest.approx(q("fisher", [1, 10], 0.95))
+    assert q("fisher", [10, 5], 0.05) == pytest.approx(1 / q("fisher", [5, 10], 0.95))
+    assert q("khi2", [2], 0.95) == pytest.approx(-2 * log(0.05)) and 1 - r("khi2", [2], 4) == pytest.approx(exp(-2))
+    assert 2 * (1 - r("student", [4], 1.96)) == pytest.approx(0.1216, abs=0.0001)
+    for loi, ddl, haut in (("khi2", [5], 120), ("fisher", [5, 12], 400)):                  # aire et espérance par trapèzes
+        pas = haut / 80000
+        xs = [pas * i for i in range(80001)]
+        ys = [densite(loi, ddl, x) for x in xs]
+        assert sum(ys) * pas == pytest.approx(1, abs=2e-3)
+        assert sum(x * y for x, y in zip(xs, ys)) * pas == pytest.approx(moments(loi, ddl)[0], abs=5e-3)
 
 
 def test_marge_d_erreur_valeurs_du_cours():

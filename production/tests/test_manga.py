@@ -567,3 +567,15 @@ def test_signe_fois_entre_expressions():
                    r"0{,}3\,e^{-0{,}3}", r"50\,000\ \text{€}", r"\mathcal{N}\left(n\mu,\,n\sigma^{2}\right)",
                    r"E[X]=2\,000\qquad E[N]=5", r"E[S]=E[N]\cdot E[X]", r"n\cdot p\cdot(1-p)"):
         assert not controler_produits(page(propre)), propre
+
+
+def test_qcm_calcul_a_droite_des_choix():
+    """`taille` agrandit les choix ; `lignes` écrit le calcul de la correction, et refuse de déborder."""
+    voix = {l: ["Une phrase de test ici.", "Une autre phrase de test."] for l in ("fr", "en")}
+    base = {"type": "qcm", "voix": voix, "enonce": "Question ?", "choix": ["1", "2"], "bonne": 1}
+    sans = pages.construire(base, "fr")
+    avec = pages.construire({**base, "taille": 56, "lignes": [{"tex": "x=2", "a": [1, 0.1]}]}, "fr")
+    assert len(avec.elements) == len(sans.elements) + 1
+    with pytest.raises(pages.PageInvalide):
+        pages.construire({**base, "choix": ["un choix beaucoup trop long pour laisser une place au calcul à droite", "2"],
+                    "taille": 56, "lignes": [{"tex": "x=2"}]}, "fr")
