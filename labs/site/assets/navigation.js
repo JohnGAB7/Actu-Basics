@@ -124,3 +124,94 @@
     });
   }
 })();
+
+// Smarter header and homepage (JG, 24/12/2026: « la barre de menu peut être plus intelligente »).
+// 1. Domain links that do not fit move into a « Plus ▾ » menu instead of being cut off.
+// 2. On the homepage, a domain link opens and scrolls to that domain of the list, and the link of the
+//    domain being read is lit while scrolling.
+// 3. Domains of the list fold; the learner's current domain opens by itself; one button folds or unfolds all.
+(function () {
+  "use strict";
+  document.querySelectorAll(".nav-links").forEach(function (nav) {
+    var plus = nav.nextElementSibling;
+    if (!plus || !plus.classList.contains("nav-more")) return;
+    var feuille = plus.querySelector(".nav-more-sheet");
+    var liens = Array.prototype.slice.call(nav.querySelectorAll("a"));
+    var repartir = function () {
+      liens.forEach(function (a) { nav.appendChild(a); });
+      plus.hidden = true;
+      plus.open = false;
+      if (getComputedStyle(nav).display === "none") return;
+      if (nav.scrollWidth <= nav.clientWidth + 1) return;
+      plus.hidden = false;
+      // Move links from the end until the rest fits; the current domain stays visible when possible.
+      for (var i = liens.length - 1; i >= 0 && nav.scrollWidth > nav.clientWidth + 1; i--) {
+        if (liens[i].getAttribute("aria-current") === "page" && i > 0) continue;
+        feuille.insertBefore(liens[i], feuille.firstChild);
+      }
+    };
+    var attente;
+    addEventListener("resize", function () { clearTimeout(attente); attente = setTimeout(repartir, 120); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(repartir);
+    repartir();
+    document.addEventListener("click", function (ev) { if (plus.open && !plus.contains(ev.target)) plus.open = false; });
+    document.addEventListener("keydown", function (ev) { if (ev.key === "Escape" && plus.open) { plus.open = false; plus.querySelector("summary").focus(); } });
+  });
+
+  var domaines = Array.prototype.slice.call(document.querySelectorAll("details.pl-dom"));
+  if (!domaines.length) return;
+
+  // Open the domain where the learner stands (first session started and not finished), after progress is drawn.
+  var ouvrirCourant = function () {
+    var ligne = document.querySelector(".pl-row.commence:not(.fini)");
+    if (ligne) { var d = ligne.closest("details.pl-dom"); if (d) d.open = true; }
+  };
+  setTimeout(ouvrirCourant, 0);
+  document.addEventListener("parcours:remote", ouvrirCourant);
+
+  var bouton = document.querySelector(".pl-all");
+  var majBouton = function () {
+    if (!bouton) return;
+    var tous = domaines.every(function (d) { return d.open; });
+    bouton.textContent = tous ? bouton.dataset.fermer : bouton.dataset.ouvrir;
+    bouton.setAttribute("aria-pressed", tous ? "true" : "false");
+  };
+  domaines.forEach(function (d) { d.addEventListener("toggle", majBouton); });
+  if (bouton) bouton.addEventListener("click", function () {
+    var ouvrir = !domaines.every(function (d) { return d.open; });
+    domaines.forEach(function (d) { d.open = ouvrir; });
+    majBouton();
+  });
+  majBouton();
+
+  // Header links lead to the domain inside this page.
+  var parId = {};
+  domaines.forEach(function (d) { parId[d.dataset.dom] = d; });
+  var liensNav = Array.prototype.slice.call(document.querySelectorAll(".nav-links a, .nav-more-sheet a, .nav-sheet a"));
+  liensNav.forEach(function (a) {
+    var m = /(?:^|\/)([^\/]+)\/index\.html$/.exec(a.getAttribute("href") || "");
+    var d = m && parId[m[1]];
+    if (!d) return;
+    a.dataset.dom = m[1];
+    a.addEventListener("click", function (ev) {
+      ev.preventDefault();
+      d.open = true;
+      d.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+      if (history.replaceState) history.replaceState(null, "", "#dom-" + d.dataset.dom);
+      var menu = a.closest("details"); if (menu) menu.open = false;
+    });
+  });
+  if (location.hash && /^#dom-/.test(location.hash)) {
+    var cible = document.getElementById(location.hash.slice(1));
+    if (cible && cible.tagName === "DETAILS") cible.open = true;
+  }
+  if ("IntersectionObserver" in window) {
+    var allumer = function (id) {
+      liensNav.forEach(function (a) { a.classList.toggle("ici", a.dataset.dom === id); });
+    };
+    var obs = new IntersectionObserver(function (entrees) {
+      entrees.forEach(function (x) { if (x.isIntersecting) allumer(x.target.dataset.dom); });
+    }, { rootMargin: "-30% 0px -60% 0px" });
+    domaines.forEach(function (d) { obs.observe(d); });
+  }
+})();
