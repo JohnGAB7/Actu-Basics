@@ -1,0 +1,93 @@
+# Retire les sons de craie et de crayon des vidéos déjà rendues (DEC-123, JG, 25/12/2026), sans refaire ni la voix ni
+# les images : outils/audio/retirer_craie.py. Les artefacts nettoyés gardent leur nom, leurs dossiers et tous leurs
+# autres fichiers (sous-titres, miniature…) : dans un lot ou pour « Shorts », il suffit de remplacer le numéro du run.
+name: Retirer les sons de craie
+
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: "Numéros des runs « Aperçu des contenus » ou « Shorts » à nettoyer, séparés par des espaces"
+        required: true
+      filtre:
+        description: "Ne traiter que les artefacts dont le nom contient ce texte (vide : toutes les vidéos des runs)"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  liste:
+    runs-on: ubuntu-latest
+    outputs:
+      artefacts: ${{ steps.liste.outputs.artefacts }}
+    steps:
+      - id: liste
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUNS: ${{ inputs.run_id }}
+          FILTRE: ${{ inputs.filtre }}
+        run: |
+          set -euo pipefail
+          : > noms.jsonl
+          for run in $RUNS; do
+            [[ "$run" =~ ^[0-9]+$ ]] || { echo "::error::Numéro de run invalide : $run"; exit 1; }
+            gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run/artifacts?per_page=100" \
+              | jq -c --arg run "$run" --arg f "$FILTRE" '.artifacts[] | select(.expired | not)
+                  | select(.name | test("^(apercu|shorts)-")) | select(.size_in_bytes > 1000000)
+                  | select(.name | contains($f)) | {run: $run, nom: .name}' >> noms.jsonl
+          done
+          [ -s noms.jsonl ] || { echo "::error::Aucune vidéo à nettoyer (artefact expiré, mauvais numéro ou filtre)."; exit 1; }
+          cat noms.jsonl
+          echo "artefacts=$(jq -cs . noms.jsonl)" >> "$GITHUB_OUTPUT"
+
+  nettoyer:
+    needs: liste
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        artefact: ${{ fromJSON(needs.liste.outputs.artefacts) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: |
+          sudo apt-get update -q && sudo apt-get install -y -q ffmpeg > /dev/null
+          pip install -q numpy scipy pytest pyyaml
+          python -m pytest production/tests/test_retirer_craie.py -q
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: ${{ matrix.artefact.run }}
+          github-token: ${{ github.token }}
+          name: ${{ matrix.artefact.nom }}
+          path: ${{ runner.temp }}/rendu
+      - name: Nettoyer
+        run: |
+          set -euo pipefail
+          echo "### ${{ matrix.artefact.nom }}" >> "$GITHUB_STEP_SUMMARY"
+          mapfile -d '' videos < <(find "$RUNNER_TEMP/rendu" -name '*.mp4' -print0 | sort -z)
+          (( ${#videos[@]} )) || { echo "::error::Aucune vidéo dans l'artefact"; exit 1; }
+          for v in "${videos[@]}"; do
+            options=()
+            [ -f "$(dirname "$v")/narration.wav" ] && options=(--narration "$(dirname "$v")/narration.wav")
+            rm -f "$RUNNER_TEMP/propre.mp4"
+            python outils/audio/retirer_craie.py "$v" "$RUNNER_TEMP/propre.mp4" "${options[@]}" | tee bilan.json
+            echo "- \`$(cat bilan.json)\`" >> "$GITHUB_STEP_SUMMARY"
+            [ -f "$RUNNER_TEMP/propre.mp4" ] || { echo "Aucun son de craie : vidéo inchangée."; continue; }
+            a=$(ffprobe -v error -select_streams v -show_entries stream=duration -of csv=p=0 "$v")
+            b=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$RUNNER_TEMP/propre.mp4")
+            python -c "import sys; a, b = map(float, sys.argv[1:]); sys.exit(abs(a - b) > 0.1)" "$a" "$b" \
+              || { echo "::error::Durée changée : $a s puis $b s"; exit 1; }
+            mv "$RUNNER_TEMP/propre.mp4" "$v"
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.artefact.nom }}
+          path: ${{ runner.temp }}/rendu/
+          retention-days: 30
