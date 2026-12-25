@@ -31,6 +31,10 @@ on:
         description: "Numéro (id) d'un rendu précédent dont reprendre les voix, gardées 2 jours en artefact (utile pour refaire un montage : le cache GitHub peut avoir été vidé)"
         required: false
         default: ""
+      audio_seul:
+        description: "« oui » : refaire seulement la piste audio (narration.wav), voix reprise du cache sans aucune synthèse, sans image (DEC-123). Récupérer ensuite avec « Piste audio seule »."
+        required: false
+        default: ""
 
 permissions:
   contents: read
@@ -268,6 +272,7 @@ jobs:
           FICHE: ${{ matrix.fiche }}
           LMEC_TTS: ${{ github.event.inputs.voix }}
           LANGUES: ${{ matrix.langue }}
+          AUDIO_SEUL: ${{ github.event.inputs.audio_seul == 'oui' && 'oui' || '' }}
           VOIX: ${{ steps.voix.outputs.nom }}
           CHATTERBOX: ${{ steps.chatterbox.outcome }}
           QWEN3: ${{ steps.qwen3.outcome }}
@@ -275,7 +280,7 @@ jobs:
           if [[ "$VOIX" == "chatterbox" && "$CHATTERBOX" != "success" ]] || [[ "$VOIX" == "qwen3" && "$QWEN3" != "success" ]]; then
             echo "Voix $VOIX indisponible : rendu arrêté (pas de repli)."; exit 1
           fi
-          python production/produire.py "$FICHE" --mode apercu --voix-seule ${LANGUES:+--langues $LANGUES}
+          python production/produire.py "$FICHE" --mode apercu --voix-seule ${LANGUES:+--langues $LANGUES} ${AUDIO_SEUL:+--cache-seul}
 
       - name: Cache des voix déjà synthétisées (sauvegarde)
         if: always()
@@ -394,6 +399,7 @@ jobs:
           FICHE: ${{ matrix.fiche }}
           LMEC_TTS: ${{ github.event.inputs.voix }}   # vide : voix par langue de tts.yaml
           LANGUES: ${{ matrix.langue }}
+          AUDIO_SEUL: ${{ github.event.inputs.audio_seul == 'oui' && 'oui' || '' }}
           VOIX: ${{ steps.voix.outputs.nom }}
           CHATTERBOX: ${{ steps.chatterbox.outcome }}
           QWEN3: ${{ steps.qwen3.outcome }}
@@ -402,7 +408,7 @@ jobs:
           if [[ "$VOIX" == "chatterbox" && "$CHATTERBOX" != "success" ]] || [[ "$VOIX" == "qwen3" && "$QWEN3" != "success" ]]; then
             echo "Voix $VOIX indisponible : rendu arrêté (pas de repli)."; exit 1
           fi
-          python production/produire.py "$FICHE" --mode apercu ${LANGUES:+--langues $LANGUES}   # voix par langue : tts.yaml
+          python production/produire.py "$FICHE" --mode apercu ${LANGUES:+--langues $LANGUES} ${AUDIO_SEUL:+--cache-seul --sans-video}   # voix par langue : tts.yaml
 
       - name: Cache des voix déjà synthétisées (sauvegarde)
         if: always()
@@ -420,7 +426,7 @@ jobs:
       # Inventaire de l'artefact (taille, SHA-256, durée, résolution, audio de chaque fichier).
       # Fait échouer le run si une langue rendue n'a pas sa vidéo avec piste audio ou un fichier attendu.
       - name: Inventaire de l'artefact
-        if: always()
+        if: always() && github.event.inputs.audio_seul != 'oui'
         run: |
           mkdir -p sortie
           set +e; python production/inventaire.py sortie/ --sortie sortie/INVENTAIRE.md > /dev/null; code=$?; set -e

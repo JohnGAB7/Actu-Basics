@@ -554,6 +554,16 @@ def test_cle_du_cache_suit_le_modele_piper(tmp_path, monkeypatch):
     assert Cache.cle(p, "Bonjour.") != avant
 
 
+def test_cache_seul_refuse_toute_synthese(tmp_path):
+    """DEC-123 : refaire la seule piste audio reprend la voix du cache, sans jamais resynthétiser."""
+    v = VoixTest({}, "fr")
+    Cache(tmp_path / "c").obtenir(v, "Une phrase déjà dite.", tmp_path / "a.wav")
+    seul = Cache(tmp_path / "c", seulement=True)
+    assert seul.obtenir(v, "Une phrase déjà dite.", tmp_path / "b.wav")
+    with pytest.raises(ErreurTTS):
+        seul.obtenir(v, "Une phrase jamais dite.", tmp_path / "d.wav")
+
+
 def test_cache_lexique_et_nettoyage(tmp_path):
     fiche = charger_fiche(EXEMPLE)
     ed = fiche.editions["fr"]

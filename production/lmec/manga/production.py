@@ -322,7 +322,7 @@ def produire(chemin: Path, args, config_tts: dict, cache_dir: Path, resume: list
         return False
 
     voix_imposee = args.voix or os.environ.get("LMEC_TTS")
-    cache = Cache(cache_dir)
+    cache = Cache(cache_dir, seulement=getattr(args, "cache_seul", False))
     lexique = config_tts.get("prononciation") or {}
     infos, tableau = {}, []
     for langue in langues:

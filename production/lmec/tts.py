@@ -614,8 +614,11 @@ class Cache:
     réutilisation d'un audio qui ne correspond pas. Le fournisseur « manuel » n'est pas mis en cache.
     """
 
-    def __init__(self, dossier: Path):
+    def __init__(self, dossier: Path, seulement: bool = False):
         self.dossier = dossier
+        # seulement : aucune synthèse, une phrase absente du cache est une erreur. Sert à refaire la seule piste
+        # audio d'une vidéo déjà rendue (DEC-123) : une voix resynthétisée changerait les durées, donc l'image.
+        self.seulement = seulement
         dossier.mkdir(parents=True, exist_ok=True)
 
     @staticmethod
@@ -630,6 +633,8 @@ class Cache:
             os.utime(fichier)  # « dernière utilisation », pour le nettoyage
             ralentir(destination, fournisseur.debit)   # le cache garde la voix brute : changer le débit ne resynthétise rien
             return True
+        if self.seulement:
+            raise ErreurTTS(f"phrase absente du cache (mode cache seul) : « {texte[:60]} »")
         fournisseur.synthetiser(texte, destination)
         temporaire = fichier.with_suffix(".tmp")
         shutil.copyfile(destination, temporaire)

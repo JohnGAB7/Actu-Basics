@@ -431,7 +431,7 @@ def test_definition_au_tableau():
         avant, apres = (np.asarray(r.image(p, t).convert("L")) for t in (p.debuts[0] + 0.05, p.duree - 0.1))
         assert apres.shape == (1080, 1920)
         assert (apres > 200).sum() > (avant > 200).sum()      # la craie s'est posée sur l'ardoise
-        assert any(e.son == "craie" for e in p.elements)
+        assert not any(e.son == "craie" for e in p.elements)   # DEC-123 : écrire à la craie, sans bruitage
 
 
 def test_definition_au_tableau_hypotheses_reparties():
@@ -442,7 +442,7 @@ def test_definition_au_tableau_hypotheses_reparties():
          "voix": {lg: ["Une première phrase assez longue.", "Une deuxième phrase assez longue.",
                        "Une troisième phrase assez longue."] for lg in ("fr", "en")}}
     p = pages.construire(d, "fr")
-    craies = [e.t[0] for e in p.elements if e.son == "craie"]
+    craies = [e.t[0] for e in p.elements if e.anim == "balayage" and e.t[0] >= 0]   # le titre est à -1
     assert craies[:3] == [0, 0, 1] and craies[3] == 2          # hypothèses sur les répliques 0 et 1, formule en 2
     with pytest.raises(pages.PageInvalide):
         pages.construire({**d, "reponse_formule": 3}, "fr")
@@ -540,6 +540,7 @@ def test_demonstration_au_tableau_ecrite_a_la_main():
         ecrits = [e for e in p.elements if e.anim == "aucun" and callable(e.sprite)]
         assert len(ecrits) >= 3 + 1 + 4                    # trois lignes, le cadre, quatre éléments du croquis
         assert [e.t[0] for e in ecrits[:3]] == [1, 2, 3]   # une ligne par réplique, après l'énoncé
+        assert not any(e.son == "craie" for e in p.elements)   # DEC-123 : sans bruitage de craie
     with pytest.raises(pages.PageInvalide):
         pages.construire({**page, "croquis": [{"forme": "triangle"}]}, "fr")
     calc = {"type": "calcul", "ecriture": "main", "lignes": [{"tex": "1+1=2"}], "resultat": {"tex": "2"},

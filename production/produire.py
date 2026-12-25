@@ -305,6 +305,8 @@ def main() -> int:
     parseur.add_argument("--verifier", action="store_true", help="contrôler la fiche sans rien produire")
     parseur.add_argument("--voix-seule", action="store_true",
                          help="manga : synthétiser la voix dans le cache .cache-tts sans monter la vidéo (rendu en deux temps)")
+    parseur.add_argument("--cache-seul", action="store_true",
+                         help="voix reprise du cache uniquement, sans synthèse (refaire la piste audio d'un rendu, DEC-123)")
     parseur.add_argument("--brouillon-autorise", action="store_true", help=argparse.SUPPRESS)  # ancien nom d'« apercu »
     parseur.add_argument("--charte", type=Path, default=RACINE / "charte.yaml")
     args = parseur.parse_args()

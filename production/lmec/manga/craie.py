@@ -2,7 +2,7 @@
 
 Le tableau est dessiné par le moteur (cadre de bois, ardoise verte, traces d'effaçage, auget avec craie et brosse) ;
 les textes et les formules s'y écrivent à la craie, ligne après ligne, de gauche à droite, avec le grain irrégulier
-de la craie et son crissement. Mêmes contenus qu'une page `definition` (hypothèses, formule, lecture) : seule la
+de la craie, sans aucun bruitage (DEC-123, JG, 25/12/2026 : juste écrire). Mêmes contenus qu'une page `definition` (hypothèses, formule, lecture) : seule la
 mise en scène change (`style: tableau`)."""
 from __future__ import annotations
 

@@ -278,14 +278,12 @@ def _definition_tableau(d: dict, lg: str) -> Plan:
         for j, i in enumerate(groupe):
             im = lignes[i]
             p.elements.append(Element(im, (gauche + im.width / 2, haut + i * pas + im.height / 2),
-                                      (k, 0.04 + 0.86 * j / len(groupe)), "balayage", craie.duree_ecriture(im),
-                                      son="craie"))
+                                      (k, 0.04 + 0.86 * j / len(groupe)), "balayage", craie.duree_ecriture(im)))
     yf = haut + n * pas + 40 + f.height / 2
-    p.elements.append(Element(f, ((bx0 + bx1) / 2, yf), (kf, 0.05), "balayage", max(1.2, craie.duree_ecriture(f)),
-                              son="craie"))
+    p.elements.append(Element(f, ((bx0 + bx1) / 2, yf), (kf, 0.05), "balayage", max(1.2, craie.duree_ecriture(f))))
     for im in lect:
         p.elements.append(Element(im, ((bx0 + bx1) / 2, yf + f.height / 2 + 30 + im.height / 2),
-                                  ref(d.get("a_lecture"), (kf, 0.45)), "balayage", craie.duree_ecriture(im), son="craie"))
+                                  ref(d.get("a_lecture"), (kf, 0.45)), "balayage", craie.duree_ecriture(im)))
     nom = d.get("perso", "john-presente")
     h = int(d.get("hauteur_perso", 620))
     miroir = bool(d.get("miroir_perso", not nom.startswith("lina")))   # il montre le tableau ; Lina jamais en miroir

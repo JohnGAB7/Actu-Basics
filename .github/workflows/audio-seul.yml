@@ -1,0 +1,62 @@
+# Piste audio seule (DEC-123, JG, 25/12/2026) : récupère les pistes `narration.wav` d'un run « Aperçu des contenus »
+# lancé avec `audio_seul: oui` (voix reprise du cache, aucune image) et les pousse en FLAC, sans perte, sur une branche
+# de travail, avec les sous-titres du même run. La session qui livre la vidéo remplace alors la piste audio de la
+# vidéo déjà rendue sans réencoder l'image (ffmpeg -c:v copy), et celle de ses Shorts. Les artefacts de GitHub ne sont
+# pas téléchargeables depuis l'environnement cloud de Claude : d'où ce workflow. Les vidéos ne vont jamais dans Git.
+name: Piste audio seule
+
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: "Numéro du run « Aperçu des contenus » lancé avec audio_seul: oui"
+        required: true
+      branche:
+        description: "Branche de travail où pousser les pistes (dossier audio/<fiche>/)"
+        required: true
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  audio:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg > /dev/null
+      - name: Artefacts du run
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN: ${{ github.event.inputs.run_id }}
+        run: |
+          gh run download "$RUN" -R "$GITHUB_REPOSITORY" -p "apercu-*" -D "$RUNNER_TEMP/rendu"
+          find "$RUNNER_TEMP/rendu" -name narration.wav
+      - name: Pousser les pistes
+        env:
+          BRANCHE: ${{ github.event.inputs.branche }}
+          RUN: ${{ github.event.inputs.run_id }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git ls-remote --exit-code --heads origin "$BRANCHE" > /dev/null; then
+            git fetch -q origin "$BRANCHE" && git checkout -q -B "$BRANCHE" "origin/$BRANCHE"
+          else
+            git checkout -q -b "$BRANCHE"
+          fi
+          n=0
+          while IFS= read -r w; do
+            l=$(basename "$(dirname "$w")"); fiche=$(basename "$(dirname "$(dirname "$w")")")
+            dest="audio/$fiche"; mkdir -p "$dest"
+            ffmpeg -v error -y -i "$w" -c:a flac -compression_level 8 "$dest/$l-narration.flac"
+            cp "$(dirname "$w")/sous-titres.srt" "$dest/$l-sous-titres.srt"
+            if [ "$(stat -c %s "$dest/$l-narration.flac")" -gt 94000000 ]; then   # limite de GitHub : 100 Mo par fichier
+              split -b 90m -d -a 3 "$dest/$l-narration.flac" "$dest/$l-narration.flac.part" && rm "$dest/$l-narration.flac"
+            fi
+            n=$((n + 1)); echo "$fiche $l : $(ffprobe -v error -show_entries format=duration -of csv=p=0 "$w") s"
+          done < <(find "$RUNNER_TEMP/rendu" -name narration.wav)
+          [ "$n" -gt 0 ] || { echo "::error::Aucune piste narration.wav dans le run $RUN (voix absente du cache ?)"; exit 1; }
+          git add audio
+          git commit -q -m "Pistes audio seules du run $RUN (DEC-123)" || echo "Rien de nouveau"
+          git push -q origin "$BRANCHE"
