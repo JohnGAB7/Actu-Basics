@@ -1,59 +1,72 @@
-"""Contrôle des animations de sondage.py (non-réponse, calage, taille efficace, poids de réplication), sans Manim.
+"""Contrôle des animations de sondage.py (plans de sondage : tirer, stratifier, grapper, pondérer), sans Manim.
 Même contrat que catalogue.py : PageInvalide si les données sont incohérentes, sinon le nombre d'étapes."""
 from __future__ import annotations
 
 from ..pages import PageInvalide
-from .catalogue import _axe, _exiger
+from .catalogue import _exiger
 
 
-def redressement(d: dict) -> int:
-    """Personnes tirées, réponses et absents, résultat brut, poids (aire des points), résultat redressé, vérité.
-    Un point = `personnes_par_point` personnes ; `oui` : oui parmi les répondants, `oui_absents` : parmi les absents."""
-    _exiger(d, "groupes", "personnes_par_point", "legende_oui")
-    if len(d["groupes"]) != 2:
-        raise PageInvalide("vecto redressement : deux groupes")
-    for g in d["groupes"]:
-        _exiger(g, "nom", "contactes", "repondants", "oui", "oui_absents")
-        if not 10 <= g["contactes"] <= 60 or not 0 < g["repondants"] <= g["contactes"]:
-            raise PageInvalide("vecto redressement : 10 à 60 points par groupe, et au moins un répondant")
-        if not 0 <= g["oui"] <= g["repondants"] or not 0 <= g["oui_absents"] <= g["contactes"] - g["repondants"]:
-            raise PageInvalide("vecto redressement : plus de oui que de personnes")
-    return 6
-
-
-def calage(d: dict) -> int:
-    """Calage itératif d'un tableau 2 × 2 sur ses deux marges : tableau et cibles ; passage en lignes ; passage en
-    colonnes ; passages suivants (`cycles` ≥ 2, un cycle = lignes puis colonnes) ; poids de chaque cellule."""
-    _exiger(d, "table", "cibles_lignes", "cibles_colonnes", "noms_lignes", "noms_colonnes")
-    if len(d["table"]) != 2 or any(len(l) != 2 or min(l) <= 0 for l in d["table"]):
-        raise PageInvalide("vecto calage : tableau 2 × 2 d'effectifs strictement positifs")
-    n = sum(map(sum, d["table"]))
-    for c in ("cibles_lignes", "cibles_colonnes"):
-        if len(d[c]) != 2 or abs(sum(d[c]) - n) > 1e-9 or min(d[c]) <= 0:
-            raise PageInvalide(f"vecto calage : {c} doit compter deux valeurs de somme {n}")
-    if not 2 <= d.get("cycles", 2) <= 3:
-        raise PageInvalide("vecto calage : 2 ou 3 cycles")
-    return 5
-
-
-def taille_efficace(d: dict) -> int:
-    """n / (1 + (m − 1) ρ) selon la taille m des grappes : axes et cas ρ = 0 ; courbe ; lecture au point m ; réponses
-    « perdues » grisées."""
-    _exiger(d, "n", "taille_grappe", "rho", "axe_m")
-    if not 0 < d["rho"] <= 1 or not 1 < d["taille_grappe"] < d["axe_m"]["max"]:
-        raise PageInvalide("vecto taille_efficace : 0 < rho ≤ 1, et taille de grappe entre 1 et la fin de l'axe")
+def plans_tirage(d: dict) -> int:
+    """Une population en blocs de `par_bloc` individus, rangés par zone ; un même nombre n d'individus est tiré de trois
+    façons : au hasard dans toute la population, dans chaque zone (strates, allocation proportionnelle), par blocs entiers.
+    Étapes : population ; tirage aléatoire simple ; tirage stratifié ; tirage par grappes."""
+    _exiger(d, "zones", "par_bloc", "n")
+    if not 2 <= len(d["zones"]) <= 3:
+        raise PageInvalide("vecto plans_tirage : 2 ou 3 zones")
+    for z in d["zones"]:
+        _exiger(z, "nom", "blocs")
+    blocs, b, n = sum(z["blocs"] for z in d["zones"]), d["par_bloc"], d["n"]
+    if blocs != 10 or b not in (8, 10, 12):
+        raise PageInvalide("vecto plans_tirage : 10 blocs en tout, de 8, 10 ou 12 individus")
+    if n % b or not 1 <= n // b <= 4:
+        raise PageInvalide("vecto plans_tirage : n doit remplir 1 à 4 blocs entiers")
+    if any((n * z["blocs"]) % blocs for z in d["zones"]):
+        raise PageInvalide("vecto plans_tirage : l'allocation proportionnelle doit tomber sur des entiers")
     return 4
 
 
-def jackknife(d: dict) -> int:
-    """Une grappe retirée à la fois : grappes et moyenne ; moyennes sans chaque grappe ; écarts et carrés ; variance."""
-    _exiger(d, "valeurs", "noms", "axe")
-    _axe(d["axe"], "des valeurs")
-    if not 3 <= len(d["valeurs"]) <= 6 or len(d["noms"]) != len(d["valeurs"]):
-        raise PageInvalide("vecto jackknife : 3 à 6 grappes de même taille, un nom par grappe")
-    if d["axe"]["min"] != 0 or not all(0 < v <= d["axe"]["max"] for v in d["valeurs"]):
-        raise PageInvalide("vecto jackknife : axe qui part de zéro et contient toutes les valeurs")
+def variance_strates(d: dict) -> int:
+    """La variance de la population coupée en deux (dans les strates, entre les strates) : le tirage stratifié
+    proportionnel enlève la seconde part, l'allocation de Neyman réduit encore la première.
+    Étapes : variance totale ; les deux parts ; plan proportionnel ; plan de Neyman."""
+    _exiger(d, "strates", "n")
+    if not 2 <= len(d["strates"]) <= 4 or d["n"] < 2:
+        raise PageInvalide("vecto variance_strates : 2 à 4 strates et n au moins 2")
+    for s in d["strates"]:
+        _exiger(s, "poids", "moyenne", "ecart")
+        if not 0 < s["poids"] < 1 or s["ecart"] <= 0:
+            raise PageInvalide("vecto variance_strates : 0 < poids < 1 et écart-type positif")
+    if abs(sum(s["poids"] for s in d["strates"]) - 1) > 1e-9:
+        raise PageInvalide("vecto variance_strates : la somme des poids des strates vaut 1")
     return 4
 
 
-SONDAGE = {f.__name__: f for f in (redressement, calage, taille_efficace, jackknife)}
+def effet_grappe(d: dict) -> int:
+    """m grappes de b individus, colorés selon leur réponse : quand la corrélation intra-grappe rho change, les couleurs
+    se mélangent ou se regroupent, et la taille efficace n / (1 + (b − 1) rho) est recalculée.
+    Étapes : les grappes tirées ; puis une par valeur de rho."""
+    _exiger(d, "m", "b", "rhos")
+    if d["m"] not in (6, 8, 10) or not 4 <= d["b"] <= 25:
+        raise PageInvalide("vecto effet_grappe : m vaut 6, 8 ou 10, et b va de 4 à 25")
+    if not 1 <= len(d["rhos"]) <= 4 or any(not 0 <= r <= 1 for r in d["rhos"]):
+        raise PageInvalide("vecto effet_grappe : 1 à 4 valeurs de rho entre 0 et 1")
+    return 1 + len(d["rhos"])
+
+
+def poids_echantillon(d: dict) -> int:
+    """Un échantillon dont les strates n'ont pas les proportions de la population : chaque réponse reçoit son poids
+    N_h / n_h, la barre de l'échantillon reprend la forme de la population et la moyenne glisse vers sa vraie place.
+    Étapes : échantillon et moyenne brute ; poids ; barre repondérée et moyenne qui glisse ; calcul final."""
+    _exiger(d, "strates", "axe")
+    if not 2 <= len(d["strates"]) <= 3:
+        raise PageInvalide("vecto poids_echantillon : 2 ou 3 strates")
+    for s in d["strates"]:
+        _exiger(s, "nom", "N", "n", "moyenne")
+        if not 0 < s["n"] <= s["N"] or s["N"] % s["n"]:
+            raise PageInvalide("vecto poids_echantillon : le poids N / n doit être un entier")
+        if not d["axe"]["min"] <= s["moyenne"] <= d["axe"]["max"]:
+            raise PageInvalide("vecto poids_echantillon : moyenne hors de l'axe")
+    return 4
+
+
+SONDAGE = {f.__name__: f for f in (plans_tirage, variance_strates, effet_grappe, poids_echantillon)}

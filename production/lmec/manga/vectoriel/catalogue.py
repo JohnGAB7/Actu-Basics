@@ -894,6 +894,10 @@ from .catalogue_derivees import DERIVEES  # noqa: E402  (dérivée, Parcours mat
 
 ANIMATIONS.update(DERIVEES)
 
-from .catalogue_sondage import SONDAGE  # noqa: E402  (non-réponse, calage, grappes, poids de réplication : fichier à part)
+from .catalogue_sondage import SONDAGE  # noqa: E402  (plans de sondage : fichier à part)
 
 ANIMATIONS.update(SONDAGE)
+
+from .catalogue_non_reponse import NON_REPONSE  # noqa: E402  (non-réponse, calage, grappes, poids de réplication : fichier à part)
+
+ANIMATIONS.update(NON_REPONSE)

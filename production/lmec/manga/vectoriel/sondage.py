@@ -1,361 +1,335 @@
-"""Animations vectorielles des enquêtes (côté Manim) : non-réponse et redressement, calage sur marges, taille efficace
-d'un sondage par grappes, poids de réplication. Mêmes règles et mêmes outils que animations.py, qui les enregistre."""
+"""Animations vectorielles des plans de sondage (côté Manim) : tirer, stratifier, grapper, pondérer. Mêmes règles et
+mêmes outils que animations.py, qui enregistre ces animations à la fin."""
 from __future__ import annotations
 
-import math
+import random
 
-from animations import CLAIR, TRAIT, Repere, court, fmt, mots, tex
+from animations import TRAIT, court, mots, tex
 from rendu_manim import ALERTE, BLANC, BLEU, ENCRE, GRIS, OR
 
-PALE = "#E4E6E9"                                       # gris clair opaque : absent du calcul
+PALE = "#D9DDE2"                                       # individu non tiré
+COULEURS = (BLEU, OR, ALERTE)
 
 
-class Pile:
-    """Colonne de cartes empilées de haut en bas, ramenées à la largeur disponible et toujours dans la zone."""
-
-    def __init__(self, o, x0, x1, y, taille=34):
-        self.o, self.xc, self.larg, self.y, self.cartes, self.taille = o, (x0 + x1) / 2, x1 - x0, y, [], taille
-
-    def carte(self, *lignes, fond=BLANC, couleur=ENCRE, taille=None):
-        """Chaque ligne est un texte, ou une formule si elle commence par « $ »."""
-        o, mn, taille = self.o, self.o.mn, taille or self.taille
-        g = mn.VGroup(*[o.formule(s[1:], taille=taille * 1.6, couleur=couleur) if s.startswith("$") else o.texte(s, taille, couleur)
-                        for s in lignes]).arrange(mn.DOWN, buff=o.lg_px(14))
-        if g.width > o.lg_px(self.larg - 44):
-            g.scale_to_fit_width(o.lg_px(self.larg - 44))
-        r = o.carte(g, fond=fond, marge=18)
-        sommet = self.cartes[-1].get_bottom()[1] - o.lg_px(16) if self.cartes else o.px(0, self.y)[1]
-        libre = sommet - o.px(0, o.zone[3] - 14)[1]          # la hauteur des polices varie d'une machine à l'autre
-        if 0 < libre < r.height:
-            r.scale_to_fit_height(libre)
-        r.move_to(o.px(self.xc, 0)).shift(mn.UP * (sommet - r.get_top()[1]))
-        self.cartes.append(r)
-        return r
+def _deux_points(lg: str) -> str:
+    return " : " if lg == "fr" else ": "
 
 
-def pc(v, lg, dec=1):
-    return court(v, lg, dec) + (" %" if lg == "fr" else "%")
+def _empiler(o, lignes, larg, taille=38):
+    """Lignes de texte centrées, ramenées à la largeur `larg` (pixels) si besoin."""
+    mn = o.mn
+    g = mn.VGroup(*[o.texte(s, t, c) for s, t, c in lignes]).arrange(mn.DOWN, buff=o.lg_px(16))
+    if g.width > o.lg_px(larg):
+        g.scale_to_fit_width(o.lg_px(larg))
+    return g
 
 
-def _tpc(v, lg, dec=1):
-    return tex(court(v, lg, dec)) + r"\,\%"
-
-
-# ---------------------------------------------------------------- non-réponse et redressement
-def redressement(o, d):
+# ---------------------------------------------------------------- trois façons de tirer n individus
+def plans_tirage(o, d):
     mn, lg = o.mn, o.lg
     x0, y0, x1, y1 = o.zone
-    G, k = d["groupes"], d["personnes_par_point"]
-    sep = x0 + (x1 - x0) * 0.63
-    P = Pile(o, sep + 20, x1 - 25, y0 + 18, taille=28)
-    haut = (y1 - y0) / 2
-    n_c = sum(g["contactes"] for g in G)
-    n_r = sum(g["repondants"] for g in G)
-    poids = [(g["contactes"] / n_c) / (g["repondants"] / n_r) for g in G]
-    pts, noms, legs = [], [], []
-    for b, g in enumerate(G):
-        gy = y0 + 25 + b * haut
-        noms.append(o.texte(g["nom"], 38).move_to(o.px(x0 + 45, gy + 22), aligned_edge=mn.LEFT))
-        rangees = math.ceil(g["contactes"] / 10)
-        pas_x, pas_y = (sep - x0 - 110) / 10, (haut - 90) / rangees
-        r = min(pas_x, pas_y) * 0.36
-        pts.append([mn.Dot(o.px(x0 + 55 + pas_x * (i % 10 + 0.5), gy + 58 + pas_y * (i // 10 + 0.5)), radius=o.lg_px(r),
-                           color=GRIS, stroke_color=ENCRE, stroke_width=3) for i in range(g["contactes"])])
-    tous = [p for q in pts for p in q]
-    couleur = lambda g, i: OR if i < g["oui"] else BLEU                   # noqa: E731
-    brut = sum(g["oui"] for g in G) / n_r * 100
+    b, n, zones = d["par_bloc"], d["n"], d["zones"]
+    hasard = random.Random(d.get("graine", 1))
+    gx, larg = x0 + 30, (x1 - x0) * 0.70                                  # plan de la ville, 5 blocs sur 2 rangées
+    lb, hb = (larg - 4 * 24) / 5, (y1 - y0 - 60 - 30) / 2
+    cols = 3 if b == 12 else 2
+    rangees = -(-b // cols)
+    zone_de = [k for k, z in enumerate(zones) for _ in range(z["blocs"])]
+    cadres, points = [], []                                               # points[bloc][individu]
+    for i, k in enumerate(zone_de):
+        cx, cy = gx + (i % 5) * (lb + 24) + lb / 2, y0 + 30 + (i // 5) * (hb + 30) + hb / 2
+        cadres.append(mn.RoundedRectangle(corner_radius=o.lg_px(18), width=o.lg_px(lb), height=o.lg_px(hb), color=COULEURS[k],
+                                          stroke_width=8, fill_color=BLANC, fill_opacity=1).move_to(o.px(cx, cy)))
+        px, py = lb / (cols + 0.4), hb / (rangees + 0.8)
+        r = min(px, py) * 0.33
+        points.append([mn.Circle(radius=o.lg_px(r), color=ENCRE, stroke_width=4, fill_color=COULEURS[k], fill_opacity=1)
+                       .move_to(o.px(cx + (c - (cols - 1) / 2) * px, cy + (l - (rangees - 1) / 2) * py))
+                       for c, l in ((q % cols, q // cols) for q in range(b))])
+    tous = [(i, j) for i in range(10) for j in range(b)]
+    simple = set(hasard.sample(tous, n))
+    strates = set()
+    for k in range(len(zones)):
+        membres = [t for t in tous if zone_de[t[0]] == k]
+        strates |= set(hasard.sample(membres, n * zones[k]["blocs"] // 10))
+    tires = sorted(hasard.sample(range(10), n // b))
+    grappes = {(i, j) for i in tires for j in range(b)}
+    xc, lc = (gx + larg + x1) / 2 + 6, x1 - gx - larg - 60
+    etat = {}
 
-    def e_tirage():
-        return o.Suite([[mn.FadeIn(n) for n in noms],
-                        [mn.LaggedStart(*[mn.GrowFromCenter(p) for p in tous], lag_ratio=0.02)],
-                        [mn.FadeIn(P.carte(mots(lg, f"1 point = {k} personnes", f"1 dot = {k} people")))]])
+    def carte(titre, choisis):
+        lignes = [(titre, 42, ENCRE)]
+        for k, z in enumerate(zones):
+            lignes.append((f"{z['nom']}{_deux_points(lg)}{sum(zone_de[i] == k for i, _ in choisis)}", 40, ENCRE))
+        g = _empiler(o, lignes, lc - 50)
+        for k in range(len(zones)):
+            g[k + 1].align_to(g[1], mn.LEFT)
+        pastilles = mn.VGroup(*[mn.Circle(radius=o.lg_px(13), color=ENCRE, stroke_width=4, fill_color=COULEURS[k], fill_opacity=1)
+                                .next_to(g[k + 1], mn.LEFT, buff=o.lg_px(12)) for k in range(len(zones))])
+        g = mn.VGroup(*g, *pastilles)
+        if g.width > o.lg_px(lc - 40):
+            g.scale_to_fit_width(o.lg_px(lc - 40))
+        return o.carte(g, fond=BLANC, marge=20).move_to(o.px(xc, (y0 + y1) / 2))
 
-    def e_reponse():
-        absents = [p for g, q in zip(G, pts) for p in q[g["repondants"]:]]
-        taux = [o.texte(mots(lg, f"{fmt(g['repondants'] * k, lg)} réponses sur {fmt(g['contactes'] * k, lg)}",
-                             f"{fmt(g['repondants'] * k, lg)} answers out of {fmt(g['contactes'] * k, lg)}"), 32, ALERTE) for g in G]
-        for t, n in zip(taux, noms):
-            t.next_to(n, mn.RIGHT, buff=o.lg_px(36))
-        legs.extend(taux)
-        return o.Suite([[p.animate.set_fill(PALE).set_stroke(GRIS, width=2) for p in absents], [mn.FadeIn(t) for t in taux]])
+    def montrer(titre, choisis, par_bloc=False):
+        """Rallume tout le monde, éteint ceux qui ne sont pas tirés, puis change la carte."""
+        change = [mn.FadeIn(c := carte(titre, choisis), shift=mn.LEFT * 0.2)]
+        if "carte" in etat:
+            change.append(mn.FadeOut(etat["carte"]))
+        etat["carte"] = c
+        rallume = [points[i][j].animate.set_fill(COULEURS[zone_de[i]]).set_stroke(ENCRE, 4) for i, j in tous]
+        rallume += [cadres[i].animate.set_stroke(COULEURS[zone_de[i]], 8) for i in range(10)]
+        eteint = [points[i][j].animate.set_fill(PALE).set_stroke(PALE, 2) for i, j in tous if (i, j) not in choisis]
+        if par_bloc:
+            eteint += [cadres[i].animate.set_stroke(ENCRE, 13) for i in tires]
+        saut = [mn.Indicate(points[i][j], color=COULEURS[zone_de[i]], scale_factor=1.35) for i, j in sorted(choisis)]
+        return o.Suite([rallume, eteint, [mn.LaggedStart(*saut, lag_ratio=0.08)], change, 1.5])
 
-    def e_brut():
-        return o.Suite([[p.animate.set_fill(couleur(g, i)) for g, q in zip(G, pts) for i, p in enumerate(q[:g["repondants"]])],
-                        [mn.FadeIn(P.carte(d["legende_oui"], couleur=ENCRE, fond=CLAIR[OR]))],
-                        [mn.FadeIn(P.carte(mots(lg, "résultat brut", "raw result"),
-                                           rf"$\dfrac{{{sum(g['oui'] for g in G) * k}}}{{{n_r * k}}}={_tpc(brut, lg)}", couleur=ALERTE))]])
+    def e_population():
+        legende = [(z["nom"], z["blocs"] * b) for z in zones]
+        g = mn.VGroup(*[mn.VGroup(mn.Circle(radius=o.lg_px(15), color=ENCRE, stroke_width=4, fill_color=COULEURS[k], fill_opacity=1),
+                                  o.texte(f"{nom}{_deux_points(lg)}{v}", 40)).arrange(mn.RIGHT, buff=o.lg_px(14))
+                        for k, (nom, v) in enumerate(legende)]).arrange(mn.DOWN, buff=o.lg_px(20), aligned_edge=mn.LEFT)
+        if g.width > o.lg_px(lc - 40):
+            g.scale_to_fit_width(o.lg_px(lc - 40))
+        etat["carte"] = o.carte(g, fond=BLANC, marge=20).move_to(o.px(xc, (y0 + y1) / 2))
+        return o.Suite([[mn.LaggedStart(*[mn.FadeIn(c) for c in cadres], lag_ratio=0.15)],
+                        [mn.LaggedStart(*[mn.FadeIn(mn.VGroup(*p)) for p in points], lag_ratio=0.15)],
+                        [mn.FadeIn(etat["carte"])], 0.5])
+
+    return [e_population,
+            lambda: montrer(mots(lg, "Aléatoire simple", "Simple random"), simple),
+            lambda: montrer(mots(lg, "Stratifié", "Stratified"), strates),
+            lambda: montrer(mots(lg, "Par grappes", "Cluster"), grappes, par_bloc=True)]
+
+
+# ---------------------------------------------------------------- ce que la stratification enlève
+def variance_strates(o, d):
+    mn, lg = o.mn, o.lg
+    x0, y0, x1, y1 = o.zone
+    S, n = d["strates"], d["n"]
+    mu = sum(s["poids"] * s["moyenne"] for s in S)
+    intra = sum(s["poids"] * s["ecart"] ** 2 for s in S)
+    inter = sum(s["poids"] * (s["moyenne"] - mu) ** 2 for s in S)
+    neyman = sum(s["poids"] * s["ecart"] for s in S) ** 2
+    total = intra + inter
+    base, haut = y1 - 215, y0 + 60
+    ech = (base - haut) / total
+    col = [x0 + (x1 - x0) * f for f in (0.17, 0.52, 0.85)]
+    W = 230
+    v = lambda x, dec=3: tex(court(x, lg, dec))                           # noqa: E731
+
+    def barre(cx, bas, h, couleur):
+        return mn.Rectangle(width=o.lg_px(W), height=o.lg_px(h * ech), color=ENCRE, stroke_width=TRAIT, fill_color=couleur,
+                            fill_opacity=1).move_to(o.px(cx, base - (bas + h / 2) * ech))
+
+    def pied(cx, titre, num):
+        t = o.texte(titre, 38).move_to(o.px(cx, base + 40))
+        f = o.formule(rf"\dfrac{{{v(num)}}}{{{n}}}={v(num / n)}", taille=62).move_to(o.px(cx, base + 142))
+        return t, f
+
+    sol = mn.Line(o.px(x0 + 50, base), o.px(x1 - 50, base), color=ENCRE, stroke_width=TRAIT)
+    tout = barre(col[0], 0, total, GRIS)
+    b_intra, b_inter = barre(col[0], 0, intra, BLEU), barre(col[0], intra, inter, OR)
+    n_tout = o.formule(v(total), taille=80, couleur=BLANC).move_to(tout)
+    n_intra = o.formule(v(intra), taille=72, couleur=BLANC).move_to(b_intra)
+    n_inter = o.formule(v(inter), taille=72).move_to(b_inter)
+
+    def e_total():
+        t, f = pied(col[0], mots(lg, "aléatoire simple", "simple random"), total)
+        return o.Suite([[mn.Create(sol)], [mn.GrowFromEdge(tout, mn.DOWN)], [mn.FadeIn(n_tout), mn.FadeIn(t)], [mn.FadeIn(f)]])
+
+    def e_parts():
+        cote = o.lg_px(20)
+        l1 = o.texte(mots(lg, "entre\nles strates", "between\nstrata"), 36).next_to(b_inter, mn.RIGHT, buff=cote)
+        l2 = o.texte(mots(lg, "dans\nles strates", "within\nstrata"), 36, BLEU).next_to(b_intra, mn.RIGHT, buff=cote)
+        return o.Suite([[mn.FadeOut(n_tout), mn.FadeIn(b_intra), mn.FadeIn(b_inter), mn.FadeOut(tout)],
+                        [mn.FadeIn(n_intra), mn.FadeIn(l2)], [mn.FadeIn(n_inter), mn.FadeIn(l1)]])
+
+    def e_prop():
+        t, f = pied(col[1], mots(lg, "stratifié proportionnel", "proportional strata"), intra)
+        c_intra, c_inter = barre(col[1], 0, intra, BLEU), barre(col[1], intra, inter, OR)
+        nb = o.formule(v(intra), taille=72, couleur=BLANC).move_to(c_intra)
+        croix = mn.VGroup(mn.Line(c_inter.get_corner(mn.UL), c_inter.get_corner(mn.DR), color=ALERTE, stroke_width=11),
+                          mn.Line(c_inter.get_corner(mn.UR), c_inter.get_corner(mn.DL), color=ALERTE, stroke_width=11))
+        return o.Suite([[mn.TransformFromCopy(b_intra, c_intra), mn.TransformFromCopy(b_inter, c_inter), mn.FadeIn(t)],
+                        [mn.Create(croix)], [mn.FadeOut(mn.VGroup(c_inter, croix), shift=mn.UP * 0.6), mn.FadeIn(nb)], [mn.FadeIn(f)]])
+
+    def e_neyman():
+        t, f = pied(col[2], mots(lg, "stratifié, Neyman", "Neyman strata"), neyman)
+        c = barre(col[2], 0, neyman, BLEU)
+        nb = o.formule(v(neyman), taille=72, couleur=BLANC).move_to(c)
+        return o.Suite([[mn.GrowFromEdge(c, mn.DOWN), mn.FadeIn(t)], [mn.FadeIn(nb)], [mn.FadeIn(f)], 0.6])
+
+    return [e_total, e_parts, e_prop, e_neyman]
+
+
+# ---------------------------------------------------------------- des voisins qui se ressemblent
+def effet_grappe(o, d):
+    mn, lg = o.mn, o.lg
+    x0, y0, x1, y1 = o.zone
+    m, b, rhos = d["m"], d["b"], d["rhos"]
+    hasard = random.Random(d.get("graine", 3))
+    par = m // 2
+    larg = (x1 - x0) * 0.66
+    lb, hb = (larg - 30 - (par - 1) * 22) / par, (y1 - y0 - 90) / 2
+    cols = 4 if b <= 20 else 5
+    rangees = -(-b // cols)
+    boites, points = [], []
+    for i in range(m):
+        cx, cy = x0 + 30 + (i % par) * (lb + 22) + lb / 2, y0 + 30 + (i // par) * (hb + 30) + hb / 2
+        boites.append(mn.RoundedRectangle(corner_radius=o.lg_px(16), width=o.lg_px(lb), height=o.lg_px(hb), color=ENCRE,
+                                          stroke_width=TRAIT, fill_color=BLANC, fill_opacity=1).move_to(o.px(cx, cy)))
+        px, py = lb / (cols + 0.5), hb / (rangees + 0.6)
+        points.append([mn.Circle(radius=o.lg_px(min(px, py) * 0.36), color=ENCRE, stroke_width=4, fill_color=PALE, fill_opacity=1)
+                       .move_to(o.px(cx + (q % cols - (cols - 1) / 2) * px, cy + (q // cols - (rangees - 1) / 2) * py))
+                       for q in range(b)])
+    xc, lc = (x0 + larg + x1) / 2 + 12, x1 - x0 - larg - 70
+    etat = {}
+
+    def reponses(rho):
+        """Deux réponses possibles, une sur deux en moyenne ; loi bêta par grappe : corrélation rho entre deux voisins."""
+        if rho >= 1:
+            p = [1.0] * (m // 2) + [0.0] * (m - m // 2)
+            hasard.shuffle(p)
+        elif rho <= 0:
+            p = [0.5] * m
+        else:
+            a = 0.5 * (1 - rho) / rho
+            p = [hasard.betavariate(a, a) for _ in range(m)]
+        return [[BLEU if hasard.random() < q else OR for _ in range(b)] for q in p]
+
+    def carte(rho):
+        deff = 1 + (b - 1) * rho
+        neff = m * b / deff
+        egal = "=" if abs(neff - round(neff)) < 1e-9 else r"\approx"
+        blocs = mn.VGroup(o.formule(rf"\rho={tex(court(rho, lg))}", taille=96),
+                          o.formule(rf"1+{b - 1}\times {tex(court(rho, lg))}={tex(court(round(deff, 4), lg))}", taille=66),
+                          o.texte(mots(lg, f"{m * b} réponses valent", f"{m * b} answers are worth"), 38),
+                          o.formule(rf"\dfrac{{{m * b}}}{{{tex(court(round(deff, 4), lg))}}}{egal}{round(neff)}", taille=84, couleur=ALERTE)) \
+            .arrange(mn.DOWN, buff=o.lg_px(34))
+        if blocs.width > o.lg_px(lc - 40):
+            blocs.scale_to_fit_width(o.lg_px(lc - 40))
+        return o.carte(blocs, fond=BLANC, marge=22).move_to(o.px(xc, (y0 + y1) / 2))
+
+    def e_grappes():
+        etat["carte"] = o.carte(_empiler(o, [(mots(lg, f"{m} grappes", f"{m} clusters"), 46, ENCRE),
+                                             (mots(lg, f"de {b} personnes", f"of {b} people"), 46, ENCRE),
+                                             (f"n = {m * b}", 60, BLEU)], lc - 40), fond=BLANC, marge=22).move_to(o.px(xc, (y0 + y1) / 2))
+        return o.Suite([[mn.LaggedStart(*[mn.FadeIn(c) for c in boites], lag_ratio=0.12)],
+                        [mn.LaggedStart(*[mn.FadeIn(mn.VGroup(*p)) for p in points], lag_ratio=0.12)], [mn.FadeIn(etat["carte"])]])
+
+    def e_rho(rho):
+        def jouer():
+            couleurs = reponses(rho)
+            nouvelle, ancienne = carte(rho), etat["carte"]
+            etat["carte"] = nouvelle
+            return o.Suite([[mn.LaggedStart(*[mn.AnimationGroup(*[p.animate.set_fill(c) for p, c in zip(points[i], couleurs[i])])
+                                              for i in range(m)], lag_ratio=0.12)],
+                            [mn.FadeOut(ancienne)], [mn.FadeIn(nouvelle)], 1.5])
+        return jouer
+
+    return [e_grappes] + [e_rho(r) for r in rhos]
+
+
+# ---------------------------------------------------------------- redonner à chacun sa place : les poids
+def poids_echantillon(o, d):
+    mn, lg = o.mn, o.lg
+    x0, y0, x1, y1 = o.zone
+    S, axe = d["strates"], d["axe"]
+    N, n = sum(s["N"] for s in S), sum(s["n"] for s in S)
+    part_e, part_p = [s["n"] / n for s in S], [s["N"] / N for s in S]
+    brute = sum(p * s["moyenne"] for p, s in zip(part_e, S))
+    juste = sum(p * s["moyenne"] for p, s in zip(part_p, S))
+    gx0, gx1 = x0 + 90, x1 - 90
+    yb, hb = y0 + 198, 130                                                # barre empilée
+    ya = y0 + 492                                                         # axe des moyennes
+    t = mn.ValueTracker(0.0)
+    X = lambda v: gx0 + (v - axe["min"]) / (axe["max"] - axe["min"]) * (gx1 - gx0)      # noqa: E731
+    c_ = lambda v: court(round(v, 3), lg)                                 # noqa: E731
+    pc = " %" if lg == "fr" else "%"
+
+    def parts():
+        s = t.get_value()
+        return [(1 - s) * a + s * b for a, b in zip(part_e, part_p)]
+
+    def barre():
+        g, x = mn.VGroup(), gx0
+        for k, p in enumerate(parts()):
+            w = p * (gx1 - gx0)
+            r = mn.Rectangle(width=o.lg_px(w), height=o.lg_px(hb), color=ENCRE, stroke_width=TRAIT, fill_color=COULEURS[k],
+                             fill_opacity=1).move_to(o.px(x + w / 2, yb))
+            g.add(r, o.texte(f"{c_(round(100 * p, 1))}{pc}", 42, BLANC if k == 0 else ENCRE).move_to(r))
+            x += w
+        return g
+
+    def noms():
+        g, x = mn.VGroup(), gx0
+        for s, p in zip(S, parts()):
+            w = p * (gx1 - gx0)
+            g.add(o.texte(s["nom"], 36).move_to(o.px(x + w / 2, yb - hb / 2 - 34)))
+            x += w
+        return g
+
+    def repere():
+        m = sum(p * s["moyenne"] for p, s in zip(parts(), S))
+        tri = mn.Triangle(color=ENCRE, stroke_width=TRAIT, fill_color=ENCRE, fill_opacity=1).scale_to_fit_width(o.lg_px(44)) \
+            .move_to(o.px(X(m), ya + 34))
+        return mn.VGroup(tri, o.texte(c_(round(m, 2)), 52).next_to(tri, mn.DOWN, buff=o.lg_px(12)))
+
+    ligne = mn.VGroup(mn.Line(o.px(gx0, ya), o.px(gx1, ya), color=ENCRE, stroke_width=TRAIT))
+    v = axe["min"]
+    while v <= axe["max"]:
+        ligne.add(mn.Line(o.px(X(v), ya - 9), o.px(X(v), ya + 9), color=ENCRE, stroke_width=4))
+        v += axe["pas"]
+    pts = mn.VGroup(*[mn.VGroup(mn.Dot(o.px(X(s["moyenne"]), ya), radius=o.lg_px(17), color=COULEURS[k], stroke_color=ENCRE, stroke_width=4),
+                                o.texte(c_(s["moyenne"]), 38).move_to(o.px(X(s["moyenne"]), ya - 48))) for k, s in enumerate(S)])
+    unite = o.texte(d.get("unite", ""), 32).move_to(o.px(gx1, ya + 48))
+    unite.align_to(o.px(gx1, 0), mn.RIGHT)
+    etat = {}
+
+    def titre(texte):
+        return o.texte(texte, 42).move_to(o.px((gx0 + gx1) / 2, y0 + 36))
+
+    def e_echantillon():
+        etat["titre"] = titre(mots(lg, f"dans l'échantillon : {n} réponses", f"in the sample: {n} answers"))
+        etat["b"], etat["n"], etat["r"] = barre(), noms(), repere()   # fixes hors du glissement : textes redessinés seulement là
+        return o.Suite([[mn.FadeIn(etat["titre"]), mn.FadeIn(etat["b"]), mn.FadeIn(etat["n"])],
+                        [mn.Create(ligne), mn.FadeIn(unite), mn.FadeIn(pts)], [mn.FadeIn(etat["r"])], 0.5])
 
     def e_poids():
-        neufs = [o.texte(mots(lg, "poids ", "weight ") + court(w, lg), 38, BLEU) for w in poids]
-        for t, n in zip(neufs, noms):
-            t.next_to(n, mn.RIGHT, buff=o.lg_px(36))
-        return o.Suite([[mn.FadeOut(t) for t in legs] + [mn.FadeIn(t) for t in neufs],
-                        [p.animate.scale(math.sqrt(w)) for w, g, q in zip(poids, G, pts) for p in q[:g["repondants"]]], 0.5])
+        g, x = mn.VGroup(), gx0
+        for s, p in zip(S, part_e):
+            w = p * (gx1 - gx0)
+            g.add(o.formule(rf"d=\dfrac{{{tex(court(s['N'], lg))}}}{{{s['n']}}}={s['N'] // s['n']}", taille=62, couleur=ENCRE)
+                  .move_to(o.px(x + w / 2, yb + hb / 2 + 70)))
+            x += w
+        etat["poids"] = g
+        return o.Suite([[mn.FadeIn(f, shift=mn.DOWN * 0.2)] for f in g])
 
-    def e_redresse():
-        num = [g["oui"] * k * w for g, w in zip(G, poids)]
-        s = "+".join(tex(court(v, lg)) for v in num)
-        return o.Suite([[mn.FadeIn(P.carte(mots(lg, "résultat redressé", "weighted result"),
-                                           rf"$\dfrac{{{s}}}{{{n_r * k}}}={_tpc(sum(num) / (n_r * k) * 100, lg)}", fond=OR), scale=1.2)], 0.8])
+    def e_glisse():
+        neuf = titre(mots(lg, "avec les poids : la forme de la population", "with the weights: the shape of the population"))
+        def glisser():
+            for cle, f in (("b", barre), ("n", noms), ("r", repere)):
+                etat[cle].add_updater(lambda m, f=f: m.become(f()))
+            return [t.animate(rate_func=mn.smooth).set_value(1.0)]
 
-    def e_verite():
-        vrai = sum(g["oui"] + g["oui_absents"] for g in G)
-        anims = [p.animate.set_fill(CLAIR[OR] if i < g["oui_absents"] else CLAIR[BLEU])
-                 for g, q in zip(G, pts) for i, p in enumerate(q[g["repondants"]:])]
-        return o.Suite([anims, [mn.FadeIn(P.carte(mots(lg, "si tous avaient répondu", "if all had answered"),
-                                                  rf"$\dfrac{{{vrai * k}}}{{{n_c * k}}}={_tpc(vrai / n_c * 100, lg)}"))], 0.6])
+        def poser():
+            for cle, f in (("b", barre), ("n", noms), ("r", repere)):
+                etat[cle].clear_updaters()
+                etat[cle].become(f())
+            return []
 
-    return [e_tirage, e_reponse, e_brut, e_poids, e_redresse, e_verite]
+        return o.Suite([[mn.FadeOut(etat["poids"]), mn.FadeOut(etat["titre"])], [mn.FadeIn(neuf)], glisser, poser])
 
+    def e_calcul():
+        somme = "+".join(rf"{tex(court(s['N'], lg))}\times {tex(c_(s['moyenne']))}" for s in S)
+        f = o.formule(rf"\dfrac{{{somme}}}{{{tex(court(N, lg))}}}={tex(c_(juste))}", taille=74)
+        if f.width > o.lg_px(gx1 - gx0 - 60):
+            f.scale_to_fit_width(o.lg_px(gx1 - gx0 - 60))
+        return o.Suite([[mn.FadeIn(o.carte(f, fond=OR, marge=20).move_to(o.px((gx0 + gx1) / 2, y1 - 95)))], 1.0])
 
-# ---------------------------------------------------------------- calage sur marges
-def calage(o, d):
-    mn, lg = o.mn, o.lg
-    x0, y0, x1, y1 = o.zone
-    T0, L, C = d["table"], d["cibles_lignes"], d["cibles_colonnes"]
-    n = sum(map(sum, T0))
-    # colonnes : noms, deux cellules, total, cible ; lignes : noms, deux cellules, total, cible
-    bx = [x0 + 25, x0 + 235, x0 + 475, x0 + 715, x0 + 875, x0 + 1025]
-    hy = (y1 - y0 - 40)
-    by = [y0 + 20 + hy * f for f in (0, 0.13, 0.41, 0.69, 0.845, 1.0)]
-    mx = lambda i: (bx[i] + bx[i + 1]) / 2                                # noqa: E731
-    my = lambda i: (by[i] + by[i + 1]) / 2                                # noqa: E731
-    cadre = mn.VGroup()
-    for i in range(1, 5):
-        for j in range(1, 5):
-            if i > 2 and j > 2:
-                continue
-            fond = CLAIR[OR] if 4 in (i, j) else BLANC
-            cadre.add(mn.Rectangle(width=o.lg_px(bx[j + 1] - bx[j]), height=o.lg_px(by[i + 1] - by[i]), color=ENCRE, stroke_width=4,
-                                   fill_color=fond, fill_opacity=1).move_to(o.px(mx(j), my(i))))
-    tot, cib = mots(lg, "total", "total"), mots(lg, "cible", "target")
-    noms = mn.VGroup(*[o.texte(s, 32).move_to(o.px(mx(j), my(0))) for j, s in enumerate(d["noms_colonnes"] + [tot, cib], 1)],
-                     *[o.texte(s, 32).move_to(o.px(mx(0), my(i))) for i, s in enumerate(d["noms_lignes"] + [tot, cib], 1)])
-    cibles = mn.VGroup(*[o.texte(fmt(v, lg), 40).move_to(o.px(mx(4), my(i))) for i, v in enumerate(L, 1)],
-                       *[o.texte(fmt(v, lg), 40).move_to(o.px(mx(j), my(4))) for j, v in enumerate(C, 1)])
-    cote = min(by[2] - by[1], bx[2] - bx[1]) - 22
-    grand = max(max(map(max, T0)), max(L) * 0.75)
-
-    def carre(v, i, j):
-        return mn.Square(side_length=o.lg_px(max(30, cote * math.sqrt(min(1, v / grand)))), color=BLEU, stroke_width=3,
-                         fill_color=CLAIR[BLEU], fill_opacity=1).move_to(o.px(mx(j + 1), my(i + 1)))
-
-    def nombre(v, x, y, couleur=ENCRE, taille=40):
-        return o.texte(court(v, lg, 1), taille, couleur).move_to(o.px(x, y))
-
-    def totaux(T):
-        t = [sum(l) for l in T] + [T[0][j] + T[1][j] for j in (0, 1)]
-        pos = [(mx(3), my(1)), (mx(3), my(2)), (mx(1), my(3)), (mx(2), my(3))]
-        return [nombre(v, x, y, BLEU if abs(v - c) < 0.35 else ALERTE) for v, (x, y), c in zip(t, pos, L + C)]
-
-    def ecart(T):
-        return max([abs(sum(l) - c) for l, c in zip(T, L)] + [abs(T[0][j] + T[1][j] - C[j]) for j in (0, 1)]) / n * 100
-
-    etat = {"T": [list(map(float, l)) for l in T0]}
-    etat["carres"] = [[carre(etat["T"][i][j], i, j) for j in (0, 1)] for i in (0, 1)]
-    etat["nb"] = [[nombre(etat["T"][i][j], mx(j + 1), my(i + 1)) for j in (0, 1)] for i in (0, 1)]
-    etat["tot"] = totaux(etat["T"])
-
-    # à droite : l'écart le plus grand entre un total et sa cible, après chaque passage
-    gx0, gx1, gy0, gy1 = bx[5] + 95, x1 - 40, y0 + 160, y1 - 90
-    passages = 2 * d.get("cycles", 2)
-    ecarts = [ecart(etat["T"])]
-    R = Repere(o, gx0, gy0, gx1, gy1)
-    ymax = math.ceil(ecarts[0] / 5) * 5
-    pas = (gx1 - gx0) / (passages + 1)
-    titre = mn.VGroup(o.texte(mots(lg, "plus grand écart", "largest gap"), 32),
-                      o.texte(mots(lg, "à une cible (points)", "to a target (points)"), 28)).arrange(mn.DOWN, buff=o.lg_px(6)) \
-        .move_to(o.px((gx0 + gx1) / 2, y0 + 62))
-
-    def barre(i, e):
-        x, h = gx0 + pas * (i + 0.5), max(3.0, e / ymax * (gy1 - gy0))
-        r = mn.Rectangle(width=o.lg_px(pas * 0.62), height=o.lg_px(h), color=ENCRE, stroke_width=4, fill_color=ALERTE if e > 0.5 else BLEU,
-                         fill_opacity=1).move_to(o.px(x, gy1 - h / 2))
-        return r, mn.VGroup(o.texte(court(e, lg, 1) if e >= 0.05 else mots(lg, "0", "0"), 28).move_to(o.px(x, gy1 - h - 24)),
-                            o.texte(str(i), 28).move_to(o.px(x, gy1 + 32)))
-
-    def passage(i, rapide=False):
-        """Passage i (1, 3… : lignes ; 2, 4… : colonnes) : facteurs, nouvelles cellules, nouveaux totaux."""
-        T, lignes = etat["T"], i % 2 == 1
-        f = [L[a] / sum(T[a]) for a in (0, 1)] if lignes else [C[b] / (T[0][b] + T[1][b]) for b in (0, 1)]
-        N = [[T[a][b] * (f[a] if lignes else f[b]) for b in (0, 1)] for a in (0, 1)]
-        etat["T"] = N
-        e = ecart(N)
-        ecarts.append(e)
-        # facteur : sur la cellule du total, juste avant le changement
-        fac = []
-        for a in (0, 1):
-            t = o.texte("x " + court(f[a], lg, 3 if rapide else 3), 36, BLANC)
-            c = o.carte(t, fond=ENCRE, marge=10, bord=3)
-            c.move_to(o.px(mx(3), my(a + 1)) if lignes else o.px(mx(a + 1), my(3))).set_z_index(9)
-            fac.append(c)
-        carres = [[carre(N[a][b], a, b) for b in (0, 1)] for a in (0, 1)]
-        nb = [[nombre(N[a][b], mx(b + 1), my(a + 1)) for b in (0, 1)] for a in (0, 1)]
-        tt = totaux(N)
-        change = []
-        for a in (0, 1):
-            for b in (0, 1):
-                change += [mn.Transform(etat["carres"][a][b], carres[a][b]), mn.FadeOut(etat["nb"][a][b]), mn.FadeIn(nb[a][b].set_z_index(4))]
-        change += [mn.FadeOut(t) for t in etat["tot"]] + [mn.FadeIn(t) for t in tt]
-        etat["nb"], etat["tot"] = nb, tt
-        r, t = barre(i, e)
-        return [[mn.FadeIn(c, scale=1.3) for c in fac], 0.3 if rapide else 0.9, change + [mn.FadeOut(c) for c in fac],
-                [mn.GrowFromEdge(r, mn.DOWN), mn.FadeIn(t)]]
-
-    def e_table():
-        r, t = barre(0, ecarts[0])
-        cel = [x for l in etat["carres"] for x in l]
-        nb = [x.set_z_index(4) for l in etat["nb"] for x in l]
-        return o.Suite([[mn.FadeIn(cadre), mn.FadeIn(noms)], [mn.GrowFromCenter(c) for c in cel] + [mn.FadeIn(x) for x in nb],
-                        [mn.FadeIn(x) for x in etat["tot"]], [mn.FadeIn(cibles, scale=1.2)],
-                        [mn.Create(R.axes()), mn.FadeIn(titre)], [mn.GrowFromEdge(r, mn.DOWN), mn.FadeIn(t)]])
-
-    def e_lignes():
-        return o.Suite(passage(1))
-
-    def e_colonnes():
-        return o.Suite(passage(2))
-
-    def e_boucle():
-        return o.Suite([x for i in range(3, passages + 1) for x in passage(i, True)])
-
-    def e_poids():
-        cartes = []
-        for a in (0, 1):
-            for b in (0, 1):
-                w = etat["T"][a][b] / T0[a][b]
-                c = o.carte(o.texte(mots(lg, "poids ", "weight ") + court(w, lg), 32), fond=OR, marge=8, bord=4)
-                if c.width > (largeur := abs(o.px(mx(2), 0)[0] - o.px(mx(1), 0)[0]) * 0.92):
-                    c.scale_to_fit_width(largeur)          # « weight » est plus long que « poids »
-                cartes.append(c.move_to(o.px(mx(b + 1), my(a + 1))).set_z_index(9))
-        return o.Suite([[mn.FadeOut(x) for l in etat["nb"] for x in l] +
-                        [mn.LaggedStart(*[mn.FadeIn(c, scale=1.3) for c in cartes], lag_ratio=0.4)], 0.5])
-
-    return [e_table, e_lignes, e_colonnes, e_boucle, e_poids]
+    assert abs(brute - sum(s["n"] * s["moyenne"] for s in S) / n) < 1e-9
+    return [e_echantillon, e_poids, e_glisse, e_calcul]
 
 
-# ---------------------------------------------------------------- taille efficace d'un sondage par grappes
-def taille_efficace(o, d):
-    mn, lg = o.mn, o.lg
-    x0, y0, x1, y1 = o.zone
-    n, m, rho, mmax = d["n"], d["taille_grappe"], d["rho"], d["axe_m"]["max"]
-    f = lambda t: n / (1 + (t - 1) * rho)                                 # noqa: E731
-    R = Repere(o, x0 + 150, y0 + 95, x0 + (x1 - x0) * 0.6, y1 - 125)
-    X = lambda t: R.x0 + t / mmax * (R.x1 - R.x0)                         # noqa: E731
-    Y = lambda v: R.y(v, 0, n * 1.1)                                      # noqa: E731
-    grad = mn.VGroup()
-    for k in range(round(mmax / d["axe_m"]["pas"]) + 1):
-        t = k * d["axe_m"]["pas"]
-        grad.add(mn.Line(o.px(X(t), R.y1), o.px(X(t), R.y1 + 13), color=ENCRE, stroke_width=4),
-                 o.texte(fmt(t, lg), 30).move_to(o.px(X(t), R.y1 + 40)))
-    for k in range(5):
-        v = n * k / 4
-        grad.add(mn.Line(o.px(R.x0 - 13, Y(v)), o.px(R.x0, Y(v)), color=ENCRE, stroke_width=4))
-        t = o.texte(fmt(v, lg), 30)
-        grad.add(t.move_to(o.px(R.x0 - 24, Y(v))).shift(mn.LEFT * t.width / 2))
-    nx = o.texte(mots(lg, "personnes interrogées par village (m)", "people interviewed per village (m)"), 32).move_to(o.px((R.x0 + R.x1) / 2, R.y1 + 88))
-    ny = o.texte(mots(lg, "taille efficace", "effective sample size"), 32).move_to(o.px(R.x0 - 60, y0 + 28), aligned_edge=mn.LEFT)
-    ve = f(m)
-    # les n réponses en 100 points, rangées à droite
-    gx, gy = R.x1 + 90, y0 + 55
-    larg = x1 - 35 - gx
-    pas = min(larg / 10, (y1 - y0 - 420) / 10)
-    dx = (larg - 10 * pas) / 2
-    pts = [mn.Dot(o.px(gx + dx + pas * (i % 10 + 0.5), gy + pas * (i // 10 + 0.5)), radius=o.lg_px(pas * 0.36), color=BLEU, stroke_color=ENCRE,
-                  stroke_width=3) for i in range(100)]
-    P = Pile(o, gx - 10, x1 - 25, gy + 10 * pas + 25)
-
-    def e_axes():
-        plat = mn.DashedLine(o.px(X(1), Y(n)), o.px(X(mmax), Y(n)), color=BLEU, stroke_width=8)
-        t = o.texte(mots(lg, "ρ = 0 : aucune ressemblance", "ρ = 0: no similarity"), 32, BLEU)
-        t.move_to(o.px(X(mmax), Y(n) + 34), aligned_edge=mn.RIGHT)
-        return o.Suite([[mn.Create(R.axes()), mn.FadeIn(grad), mn.FadeIn(nx), mn.FadeIn(ny)],
-                        [mn.LaggedStart(*[mn.GrowFromCenter(p) for p in pts], lag_ratio=0.02)], [mn.Create(plat), mn.FadeIn(t)]])
-
-    def e_courbe():
-        c = mn.VMobject(color=ALERTE, stroke_width=9).set_points_smoothly(
-            [o.px(X(1 + (mmax - 1) * i / 60), Y(f(1 + (mmax - 1) * i / 60))) for i in range(61)])
-        t = o.texte("ρ = " + court(rho, lg), 38, ALERTE).move_to(o.px(X(mmax) - 60, Y(f(mmax)) - 66))
-        return o.Suite([[mn.Create(c)], [mn.FadeIn(t)]])
-
-    def e_point():
-        g = mn.VGroup(mn.DashedLine(o.px(X(m), R.y1), o.px(X(m), Y(ve)), color=GRIS, stroke_width=6),
-                      mn.DashedLine(o.px(X(m), Y(ve)), o.px(R.x0, Y(ve)), color=GRIS, stroke_width=6))
-        p = mn.Dot(o.px(X(m), Y(ve)), radius=o.lg_px(16), color=OR, stroke_color=ENCRE, stroke_width=4).set_z_index(5)
-        return o.Suite([[mn.Create(g[0])], [mn.GrowFromCenter(p)], [mn.Create(g[1])],
-                        [mn.FadeIn(P.carte(rf"$\mathrm{{deff}}=1+{m - 1}\times {tex(court(rho, lg))}={tex(court(1 + (m - 1) * rho, lg))}"))]])
-
-    def e_grille():
-        garde = round(ve / n * 100)
-        return o.Suite([[mn.LaggedStart(*[p.animate.set_fill(PALE).set_stroke(GRIS, width=2) for p in reversed(pts[garde:])], lag_ratio=0.05)],
-                        [mn.FadeIn(P.carte(rf"$\dfrac{{{tex(fmt(n, lg))}}}{{{tex(court(1 + (m - 1) * rho, lg))}}}\approx {round(ve)}", fond=OR), scale=1.2)], 0.6])
-
-    return [e_axes, e_courbe, e_point, e_grille]
-
-
-# ---------------------------------------------------------------- jackknife : on retire une grappe à la fois
-def jackknife(o, d):
-    mn, lg = o.mn, o.lg
-    x0, y0, x1, y1 = o.zone
-    vals, noms = d["valeurs"], d["noms"]
-    k, th = len(vals), sum(vals) / len(vals)
-    sans = [(sum(vals) - v) / (k - 1) for v in vals]
-    sep = x0 + (x1 - x0) * 0.5
-    R = Repere(o, x0 + 120, y0 + 70, sep - 40, y1 - 85)
-    ymax = d["axe"]["max"]
-    Y = lambda v: R.y(v, 0, ymax)                                         # noqa: E731
-    grad = R.graduation(0, ymax, d["axe"]["pas"], lg)
-    pas = (R.x1 - R.x0) / k
-    bars, etis = [], []
-    for i, v in enumerate(vals):
-        xc = R.x0 + pas * (i + 0.5)
-        bars.append(mn.Rectangle(width=o.lg_px(pas * 0.6), height=o.lg_px(R.y1 - Y(v)), color=ENCRE, stroke_width=TRAIT, fill_color=BLEU,
-                                 fill_opacity=1).move_to(o.px(xc, (R.y1 + Y(v)) / 2)))
-        etis.append(mn.VGroup(o.texte(noms[i], 34).move_to(o.px(xc, R.y1 + 36)), o.texte(court(v, lg), 36, BLANC).move_to(o.px(xc, R.y1 - 40)).set_z_index(5)))
-    ligne = lambda v, c, ep=8: mn.DashedLine(o.px(R.x0, Y(v)), o.px(R.x1 + 20, Y(v)), color=c, stroke_width=ep).set_z_index(6)  # noqa: E731
-    # tableau à droite : groupe retiré, moyenne des autres, écart, carré
-    tx = [sep + 20, sep + 235, sep + 430, sep + 620, x1 - 25]
-    h = min(84, (y1 - y0 - 220) / (k + 1))
-    ty = lambda r: y0 + 35 + h * (r + 0.5)                                # noqa: E731
-    mil = lambda c: (tx[c] + tx[c + 1]) / 2                               # noqa: E731
-    entete = mn.VGroup(mn.Rectangle(width=o.lg_px(tx[-1] - tx[0]), height=o.lg_px(h), color=ENCRE, fill_color=ENCRE, fill_opacity=1)
-                       .move_to(o.px((tx[0] + tx[-1]) / 2, ty(0))),
-                       *[o.texte(s, 32, BLANC).move_to(o.px(mil(c), ty(0))) for c, s in enumerate(
-                           [mots(lg, "retiré", "removed"), mots(lg, "résultat", "result"), mots(lg, "écart", "gap"), mots(lg, "carré", "square")])])
-    fonds = [mn.Rectangle(width=o.lg_px(tx[-1] - tx[0]), height=o.lg_px(h), color=ENCRE, stroke_width=4, fill_color=BLANC, fill_opacity=1)
-             .move_to(o.px((tx[0] + tx[-1]) / 2, ty(i + 1))) for i in range(k)]
-    sg = lambda v: court(abs(v), lg) if abs(v) < 1e-9 or v > 0 else "−" + court(abs(v), lg)   # noqa: E731
-
-    def e_barres():
-        t = o.texte(mots(lg, "moyenne ", "mean ") + court(th, lg), 36, ALERTE).move_to(o.px(R.x0 + 30, Y(ymax) - 20), aligned_edge=mn.LEFT)
-        return o.Suite([[mn.Create(R.axes()), mn.FadeIn(grad)],
-                        [mn.LaggedStart(*[mn.GrowFromEdge(b, mn.DOWN) for b in bars], lag_ratio=0.3)] , [mn.FadeIn(e) for e in etis],
-                        [mn.Create(ligne(th, ALERTE)), mn.FadeIn(t)], [mn.FadeIn(entete)] + [mn.FadeIn(f) for f in fonds]])
-
-    def e_retire():
-        temps = []
-        for i in range(k):
-            l = ligne(sans[i], OR, 10)
-            autres = [j for j in range(k) if j != i]
-            temps += [[bars[i].animate.set_fill(PALE)] + [bars[j].animate.set_fill(CLAIR[OR]) for j in autres] +
-                      [etis[j][1].animate.set_color(ENCRE) for j in range(k)] + [mn.FadeIn(o.texte(noms[i], 38).move_to(o.px(mil(0), ty(i + 1))))],
-                      [mn.Create(l), mn.FadeIn(o.texte(court(sans[i], lg), 38).move_to(o.px(mil(1), ty(i + 1))))], 0.4,
-                      [mn.FadeOut(l)]]
-        temps.append([b.animate.set_fill(BLEU) for b in bars] + [e[1].animate.set_color(BLANC) for e in etis])
-        return o.Suite(temps)
-
-    def e_ecarts():
-        return o.Suite([[mn.LaggedStart(*[mn.FadeIn(o.texte(sg(s - th), 38, ALERTE).move_to(o.px(mil(2), ty(i + 1)))) for i, s in enumerate(sans)], lag_ratio=0.5)],
-                        [mn.LaggedStart(*[mn.FadeIn(o.texte(court((s - th) ** 2, lg), 38).move_to(o.px(mil(3), ty(i + 1)))) for i, s in enumerate(sans)], lag_ratio=0.5)]])
-
-    def e_bilan():
-        S = sum((s - th) ** 2 for s in sans)
-        v = (k - 1) / k * S
-        P = Pile(o, tx[0], tx[-1], ty(k) + h / 2 + 24)
-        return o.Suite([[mn.FadeIn(P.carte(rf"$\hat{{V}}=\dfrac{{{k - 1}}}{{{k}}}\times {tex(court(S, lg))}={tex(court(v, lg))}\qquad\sqrt{{{tex(court(v, lg))}}}\approx {tex(court(math.sqrt(v), lg))}",
-                                           fond=OR), scale=1.2)], 0.8])
-
-    return [e_barres, e_retire, e_ecarts, e_bilan]
-
-
-SONDAGE = {f.__name__: f for f in (redressement, calage, taille_efficace, jackknife)}
+SONDAGE = {f.__name__: f for f in (plans_tirage, variance_strates, effet_grappe, poids_echantillon)}
