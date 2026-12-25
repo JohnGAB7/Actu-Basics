@@ -2967,7 +2967,7 @@ def covariance_rectangles(o, d):
              ((N.x0 + N.X(mx)) / 2, (N.y0 + N.Y(my)) / 2, -1), ((N.X(mx) + N.x1) / 2, (N.Y(my) + N.y1) / 2, -1)]
     signes = [o.formule("+" if s > 0 else "-", taille=190, couleur=BLEU if s > 0 else ALERTE).move_to(o.px(a, b)) for a, b, s in quart]
     xc = (N.x1 + 30 + x1) / 2
-    titre = o.formule(r"(x_i-\bar{x})(y_i-\bar{y})", taille=84).move_to(o.px(xc, y0 + 70))
+    titre = o.formule(r"(x_i-\bar{x})\times(y_i-\bar{y})", taille=84).move_to(o.px(xc, y0 + 70))
     pas = min(80, (y1 - y0 - 420) / n)
     par = lambda z: tex(court(z, lg)) if z >= 0 else rf"(-{tex(court(-z, lg))})"   # noqa: E731
     lignes = []
