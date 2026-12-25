@@ -1,0 +1,597 @@
+# Parcours actuariel (DEC-086), vidéo 15 : séance A2b s02 « Le maximum de vraisemblance ».
+# BROUILLON. Écrite le 25/12/2026 par le fil « Concevoir les leçons » (tout le Parcours actuariel à ce fil, Shorts
+# compris ; suite du parcours sans attendre la validation entre vidéos, JG du 24/12).
+# Règles appliquées : DEC-119 (démonstrations à la craie ligne par ligne, calculs au crayon, graphiques en vectoriel),
+# DEC-120 (signe × entre les expressions, aucune étape supposée connue : chaque ligne justifiée sur place ou
+# rattachée à la vidéo qui l'a montrée).
+# Source de la matière : ancienne fiche contenus/fiches/2026-11-act-a2b-s02-maximum-de-vraisemblance.yaml (séance du
+# site AB-Actuarial-Lab a2b/s02) ; repris : vraisemblance et log-vraisemblance, score, estimateurs de Poisson, de
+# l'exponentielle et de Pareto (échelle connue), dix sinistres (exponentielle ou Pareto d'échelle 3 000 €),
+# information de Fisher et erreur type, invariance, décès du portefeuille, exercice des six sinistres, Fisher (1922).
+# Neuf : démonstrations à la craie (estimateurs de l'exponentielle, de la Poisson et de Pareto, information de Fisher
+# de l'exponentielle rapprochée de la vidéo 11), exemple discret de dix contrats, animation vectorielle
+# `vraisemblance` (courbe, pentes, sommet, échantillon plus grand plus pointu), problème d'examen de Pareto.
+# Compétences : écrire une vraisemblance et une log-vraisemblance ; trouver l'estimateur par le score ; Poisson,
+# exponentielle, Pareto ; comparer deux lois ; erreur type par l'information de Fisher ; invariance.
+# Prérequis enseignés avant : vidéo 2 (logarithme : ln(a × b) = ln a + ln b, ln(a^k) = k × ln a), vidéo 8
+# (indépendance : probabilité d'un produit), vidéo 9 (loi de Poisson), vidéo 10 (exponentielle, Pareto, f = −S'),
+# vidéo 11 (espérance d'une somme, Var(X̄) = σ² / n), vidéo 13 (franchise), vidéo 14 (estimateur, erreur type,
+# méthode des moments) ; Parcours mathématiques, vidéos 5 et 6 (dérivée, maximum quand la dérivée s'annule et
+# que la dérivée seconde est négative).
+# Vidéo suivante : « Intervalles de confiance : quelle précision pour une fréquence ? » (A2b s03).
+# Voix narratrice (DEC-088) : elle parle des personnages, jamais en leur nom ; bouches immobiles.
+id: 2026-12-manga-act-a2b-s02-maximum-de-vraisemblance
+type_fiche: manga
+langues: [fr, en]
+competence:
+  fr: "Écrire la vraisemblance d'un échantillon, trouver l'estimateur du maximum de vraisemblance d'une Poisson, d'une exponentielle et d'une Pareto, comparer deux lois, et mesurer la précision par l'information de Fisher"
+  en: "Write the likelihood of a sample, find the maximum likelihood estimator of a Poisson, an exponential and a Pareto distribution, compare two distributions, and measure precision with the Fisher information"
+validation:
+  statut: brouillon
+
+editions:
+  fr:
+    titre: "Maximum de vraisemblance : log-vraisemblance, score, Pareto, information de Fisher | Parcours actuariel 15"
+    miniature: "Le sommet = θ̂"
+    description: >-
+      Séance A2b s02 du Parcours actuariel, du niveau bac jusqu'aux examens professionnels d'actuariat (examen P et
+      examen FAM de la Society of Actuaries, examen MAS-I de la Casualty Actuarial Society). Quelle valeur du
+      paramètre rend les sinistres observés les plus probables ? Tu écris la vraisemblance, tu démontres au tableau
+      les estimateurs de la Poisson, de l'exponentielle et de Pareto, tu vois sur un graphique animé le sommet de la
+      log-vraisemblance, puis tu mesures la précision par l'information de Fisher et tu estimes une probabilité de
+      dépassement par invariance. Exemples fictifs d'Actu-Basics Assurance, entreprise fictive. Définitions
+      formelles, démonstrations écrites à la main, exemples résolus pas à pas, erreurs fréquentes et exercices
+      corrigés jusqu'au type examen.
+    hashtags: ["#actuariat", "#statistique", "#vraisemblance", "#examenP", "#manga"]
+  en:
+    titre: "Maximum likelihood: log-likelihood, score, Pareto, Fisher information | Actuarial path 15"
+    miniature: "The peak = θ̂"
+    description: >-
+      Session A2b s02 of the Actuarial path, from high school to professional actuarial exams (Society of Actuaries
+      Exam P and Exam FAM, Casualty Actuarial Society Exam MAS-I). Which value of the parameter makes the observed
+      claims most likely? You write the likelihood, prove on the blackboard the estimators of the Poisson, the
+      exponential and the Pareto distributions, see the peak of the log-likelihood on an animated chart, then measure
+      precision with the Fisher information and estimate an exceedance probability by invariance. Fictional examples
+      from Actu-Basics Insurance, a fictional company. Formal definitions, handwritten proofs, worked examples step
+      by step, common mistakes and solved exercises up to exam level.
+    hashtags: ["#actuarial", "#statistics", "#likelihood", "#examP", "#manga"]
+
+pages:
+  # ------------------------------------------------------------------ ouverture
+  - type: scene
+    decor: bureau-assurance
+    decor_trace: true
+    ambiance: bureau
+    bruitages: [{nom: jingle, a: [-1, 0.0], volume: 2.5}]
+    pause_debut: 3.0
+    opacite_decor: 0.65
+    profondeur: 30
+    objets: [{nom: loupe, x: 1000, y: 600, hauteur: 250, anim: trace, a: [1, 0.2]}]
+    persos: [{nom: john-salue, x: 330, hauteur: 600}, {nom: andrea-reflechie, x: 1620, hauteur: 560, a: [1, 0.0]}]
+    bulles:
+      - {texte: {fr: "Quel paramètre explique le mieux nos sinistres ?", en: "Which parameter best explains our claims?"}, x: 1000, y: 210, largeur: 640, a: [2, 0.2], queue: [0.8, 1.2]}
+    cartouche: {texte: {fr: "Comme un détective", en: "Like a detective"}, a: [3, 0.0]}
+    voix:
+      fr: ["Bonjour et bienvenue dans le parcours actuariel d'Actu-Basics ! Avec John, notre actuaire, on continue le module de statistique de l'assurance.",
+           "Chez Actu-Basics Assurance, une entreprise fictive, Andrea a estimé une loi par la méthode des moments. Mais elle a vu que cette méthode devient fragile quand quelques sinistres géants dominent.",
+           "John lui propose la méthode préférée des actuaires. Comme un détective, on cherche le suspect qui rend les indices les plus probables. Ici, les indices sont les sinistres, et le suspect est la valeur du paramètre.",
+           "Dans cette séance, on écrit la vraisemblance, on démontre au tableau les estimateurs de trois lois, puis on mesure leur précision par l'information de Fisher."]
+      en: ["Hello and welcome to the Actu-Basics actuarial path! With John, our actuary, we continue the module on insurance statistics.",
+           "At Actu-Basics Insurance, a fictional company, Andrea estimated a distribution by the method of moments. But she saw that this method becomes fragile when a few giant claims dominate.",
+           "John suggests the method actuaries prefer. Like a detective, we look for the suspect that makes the clues most likely. Here, the clues are the claims, and the suspect is the value of the parameter.",
+           "In this session, we write the likelihood, we prove on the blackboard the estimators of three distributions, then we measure their precision with the Fisher information."]
+
+  - type: scene
+    titre: {fr: "LA QUESTION D'EXAMEN", en: "THE EXAM QUESTION"}
+    decor: bureau-assurance
+    opacite_decor: 0.3
+    x_liste: 640
+    liste:
+      - {texte: {fr: "Sinistres : 200, 500, 1 000 et 3 000 €", en: "Claims: €200, 500, 1,000 and 3,000"}, a: [0, 0.4]}
+      - {texte: {fr: "Loi de Pareto d'échelle thêta = 1 000 € connue", en: "Pareto distribution with known scale theta = €1,000"}, a: [0, 0.9]}
+      - {texte: {fr: "Alpha par maximum de vraisemblance, puis P(X > 2 000) ?", en: "Alpha by maximum likelihood, then P(X > 2,000)?"}, a: [1, 0.2]}
+    persos: [{nom: cubo-montre, x: 1700, hauteur: 380}]
+    voix:
+      fr: ["À la fin de cette vidéo, tu sauras résoudre ce problème de type examen. Un assureur a observé quatre sinistres, de deux cents, cinq cents, mille et trois mille euros. Il les décrit par une loi de Pareto, dont le paramètre d'échelle thêta vaut mille euros.",
+           "Quelle est l'estimation de alpha par le maximum de vraisemblance, et quelle probabilité de dépasser deux mille euros en déduit-il ? On le résoudra ensemble à la fin."]
+      en: ["By the end of this video, you will solve this exam-style problem. An insurer has observed four claims, of two hundred, five hundred, one thousand and three thousand euros. It describes them by a Pareto distribution, whose scale parameter theta is one thousand euros.",
+           "What is the maximum likelihood estimate of alpha, and what probability of exceeding two thousand euros does it deduce? We will solve it together at the end."]
+
+  - type: scene
+    decor: bureau-assurance
+    opacite_decor: 0.35
+    persos: [{nom: cubo-face, x: 960, hauteur: 520}]
+    bulles: [{texte: {fr: "Prérequis : vidéos 2, 8 à 11 et 14 !", en: "Prerequisite: videos 2, 8 to 11 and 14!"}, x: 960, y: 230, largeur: 640, a: [0, 0.2]}]
+    voix:
+      fr: ["Pour cette séance, il te faut le logarithme de la vidéo deux, l'indépendance de la vidéo huit, les lois de Poisson, exponentielle et de Pareto des vidéos neuf et dix, la moyenne de la vidéo onze et l'estimateur de la vidéo quatorze. Côté calcul, la dérivée et la recherche d'un maximum sont dans les vidéos cinq et six du parcours mathématiques."]
+      en: ["For this session, you need the logarithm from video two, independence from video eight, the Poisson, exponential and Pareto distributions from videos nine and ten, the average from video eleven and the estimator from video fourteen. On the calculus side, the derivative and finding a maximum are in videos five and six of the mathematics path."]
+
+  - type: scene
+    titre: {fr: "AU PROGRAMME", en: "WHAT YOU WILL LEARN"}
+    x_liste: 880
+    liste:
+      - {texte: {fr: "La vraisemblance", en: "The likelihood"}, a: [1, 0.0]}
+      - {texte: {fr: "Le score : exponentielle et Poisson", en: "The score: exponential and Poisson"}, a: [2, 0.0]}
+      - {texte: {fr: "Pareto et choix de la loi", en: "Pareto and choosing the distribution"}, a: [3, 0.0]}
+      - {texte: {fr: "Précision et invariance", en: "Precision and invariance"}, a: [4, 0.0]}
+    persos: [{nom: john-presente, x: 370, hauteur: 520}]
+    voix:
+      fr: ["Voici les quatre chapitres de cette séance.",
+           "Un, la vraisemblance.",
+           "Deux, le score, pour l'exponentielle et la Poisson.",
+           "Trois, la loi de Pareto et le choix entre deux lois.",
+           "Quatre, la précision de l'estimation et la propriété d'invariance."]
+      en: ["Here are the four chapters of this session.",
+           "One, the likelihood.",
+           "Two, the score, for the exponential and the Poisson.",
+           "Three, the Pareto distribution and choosing between two distributions.",
+           "Four, the precision of the estimate and the invariance property."]
+
+  # ------------------------------------------------------------------ chapitre 1 · vraisemblance
+  - type: scene
+    titre: {fr: "CHAPITRE 1", en: "CHAPTER 1"}
+    sous_titre: {fr: "la vraisemblance", en: "the likelihood"}
+    decor: salle-de-classe
+    decor_trace: true
+    ambiance: salle-de-classe
+    profondeur: 24
+    objets: [{nom: journal, x: 1000, y: 610, hauteur: 240, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: john-prof-presente, x: 330, hauteur: 560}]
+    bulles: [{texte: {fr: "Fisher, 1922 : on retourne la question !", en: "Fisher, 1922: turn the question around!"}, x: 1320, y: 320, largeur: 540, a: [1, 0.3]}]
+    voix:
+      fr: ["Passons au chapitre un, la vraisemblance. En probabilités, on connaît le paramètre, et on calcule la chance des données.",
+           "En mil neuf cent vingt-deux, le statisticien britannique Ronald Fisher a retourné la question dans un article fondateur. Les données sont fixées, et on regarde leur probabilité comme une fonction du paramètre."]
+      en: ["Let us move on to chapter one, the likelihood. In probability, we know the parameter, and we compute the chance of the data.",
+           "In nineteen twenty-two, the British statistician Ronald Fisher turned the question around in a founding paper. The data are fixed, and we look at their probability as a function of the parameter."]
+
+  - type: definition
+    style: tableau
+    perso_parle: false
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "vraisemblance et estimateur du maximum de vraisemblance", en: "likelihood and maximum likelihood estimator"}
+    hypotheses:
+      fr: "Pour n observations indépendantes x1, …, xn de densité (ou de probabilité) f(x ; thêta), la vraisemblance est le produit L(thêta),\net la log-vraisemblance est son logarithme. L'estimateur du maximum de vraisemblance thêta chapeau est la valeur qui les rend maximales :"
+      en: "For n independent observations x1, …, xn with density (or probability) f(x; theta), the likelihood is the product L(theta),\nand the log-likelihood is its logarithm. The maximum likelihood estimator theta hat is the value that makes them largest:"
+    formule: 'L(\theta)=\prod f(x_{i};\theta)\qquad \ell(\theta)=\ln L(\theta)=\sum \ln f(x_{i};\theta)'
+    lecture: {fr: "Le produit vient de l'indépendance · le logarithme le change en somme", en: "The product comes from independence · the logarithm turns it into a sum"}
+    voix:
+      fr: ["Définition. Pour n observations indépendantes, de densité ou de probabilité f de x et de thêta, la vraisemblance L de thêta est le produit des f de x i. Le produit vient de l'indépendance, comme dans la vidéo huit. La log-vraisemblance, notée l, est son logarithme. L'estimateur du maximum de vraisemblance, thêta chapeau, est la valeur de thêta qui les rend maximales.",
+           "Dit simplement, on essaie toutes les valeurs du paramètre, et on garde celle sous laquelle les données observées étaient les plus probables. Le logarithme change le produit en somme, plus facile à dériver, comme dans la vidéo deux. Et comme il est croissant, L et l ont leur maximum au même endroit."]
+      en: ["Definition. For n independent observations, with density or probability f of x and theta, the likelihood L of theta is the product of the f of x i. The product comes from independence, as in video eight. The log-likelihood, written l, is its logarithm. The maximum likelihood estimator, theta hat, is the value of theta that makes them largest.",
+           "Put simply, we try every value of the parameter, and we keep the one under which the observed data were the most likely. The logarithm turns the product into a sum, easier to differentiate, as in video two. And since it is increasing, L and l reach their maximum at the same place."]
+
+  - type: calcul
+    ecriture: main
+    titre: {fr: "EXEMPLE 1.1", en: "EXAMPLE 1.1"}
+    sous_titre: {fr: "dix contrats, deux sinistres : quelle probabilité p ?", en: "ten policies, two claims: which probability p?"}
+    cartouche: {fr: "Chaque contrat a un sinistre avec la probabilité p, indépendamment (exemple fictif)", en: "Each policy has a claim with probability p, independently (fictional example)"}
+    taille: 62
+    lignes:
+      - {tex: 'L(p)=p^{2}\times(1-p)^{8}', a: [0, 0.6]}
+      - {tex: {fr: 'L(0{,}1)=0{,}00430\qquad L(0{,}2)=0{,}00671', en: 'L(0.1)=0.00430\qquad L(0.2)=0.00671'}, a: [1, 0.2]}
+      - {tex: {fr: 'L(0{,}3)=0{,}00519', en: 'L(0.3)=0.00519'}, a: [2, 0.2]}
+    resultat: {tex: {fr: '\hat{p}=0{,}2', en: '\hat{p}=0.2'}, a: [2, 0.6]}
+    verification:
+      a: [2, 0.9]
+      bulle: {fr: "2 sur 10 : la proportion observée !", en: "2 out of 10: the observed share!"}
+    voix:
+      fr: ["Exemple résolu. Dix contrats, chacun a un sinistre dans l'année avec la même probabilité p, indépendamment des autres. On observe deux sinistres. Par indépendance, la probabilité de ces observations est p au carré, pour les deux contrats sinistrés, fois un moins p, puissance huit, pour les huit autres.",
+           "Essayons des valeurs. Avec p égal à zéro virgule un, elle vaut zéro virgule zéro zéro quatre trois. Avec p égal à zéro virgule deux, zéro virgule zéro zéro six sept un.",
+           "Avec p égal à zéro virgule trois, elle redescend à zéro virgule zéro zéro cinq un neuf. Le maximum est en zéro virgule deux, la proportion observée, deux sur dix. On le démontrera dans l'exercice."]
+      en: ["Worked example. Ten policies, each has a claim in the year with the same probability p, independently of the others. We observe two claims. By independence, the probability of these observations is p squared, for the two policies with a claim, times one minus p, to the power eight, for the other eight.",
+           "Let us try some values. With p equal to zero point one, it is zero point zero zero four three. With p equal to zero point two, zero point zero zero six seven one.",
+           "With p equal to zero point three, it goes back down to zero point zero zero five one nine. The maximum is at zero point two, the observed share, two out of ten. We will prove it in the exercise."]
+
+  - type: vecto
+    titre: {fr: "EXEMPLE 1.2", en: "EXAMPLE 1.2"}
+    sous_titre: {fr: "dix sinistres : la log-vraisemblance d'une exponentielle", en: "ten claims: the log-likelihood of an exponential"}
+    animation: vraisemblance
+    donnees: {valeurs: [900, 1500, 2300, 700, 4800, 1100, 3200, 1900, 600, 2500], theta_min: 600, theta_max: 6000, comparer: 10}
+    perso: cubo-montre
+    bulle: {fr: "Au sommet, la pente est nulle !", en: "At the peak, the slope is zero!"}
+    a_bulle: [2, 0.8]
+    voix:
+      fr: ["Reprenons les dix sinistres d'Andrea, de somme dix-neuf mille cinq cents euros, avec une loi exponentielle. Sa log-vraisemblance vaut moins dix fois logarithme de thêta, moins dix-neuf mille cinq cents sur thêta. On le démontre au chapitre deux. Voici sa courbe.",
+           "À gauche du sommet, la courbe monte, sa pente est positive. À droite, elle descend, sa pente est négative. La dérivée, qu'on appelle le score, change de signe au sommet.",
+           "Au sommet, la tangente est horizontale, le score est nul. On le trouve en thêta chapeau égal à dix-neuf mille cinq cents sur dix, mille neuf cent cinquante euros, la moyenne. La log-vraisemblance y vaut moins quatre-vingt-cinq virgule septante-six.",
+           "Avec cent sinistres de même moyenne, la courbe garde son sommet au même endroit, mais elle devient beaucoup plus pointue. L'estimation est plus précise. Cette courbure, c'est l'information de Fisher du chapitre quatre."]
+      en: ["Let us go back to Andrea's ten claims, with a sum of nineteen thousand five hundred euros, with an exponential distribution. Its log-likelihood is minus ten times the logarithm of theta, minus nineteen thousand five hundred over theta. We prove it in chapter two. Here is its curve.",
+           "To the left of the peak, the curve goes up, its slope is positive. To the right, it goes down, its slope is negative. The derivative, called the score, changes sign at the peak.",
+           "At the peak, the tangent is horizontal, the score is zero. We find it at theta hat equal to nineteen thousand five hundred over ten, one thousand nine hundred and fifty euros, the mean. The log-likelihood there is minus eighty-five point seven six.",
+           "With one hundred claims with the same mean, the curve keeps its peak at the same place, but it becomes much sharper. The estimate is more precise. This curvature is the Fisher information of chapter four."]
+
+  # ------------------------------------------------------------------ chapitre 2 · score
+  - type: scene
+    titre: {fr: "CHAPITRE 2", en: "CHAPTER 2"}
+    sous_titre: {fr: "le score : exponentielle et Poisson", en: "the score: exponential and Poisson"}
+    decor: bureau-executif
+    decor_trace: true
+    ambiance: bureau
+    profondeur: 24
+    objets: [{nom: carnet-comptes, x: 1000, y: 600, hauteur: 240, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: lina-reflechie, x: 330, hauteur: 540}]
+    bulles: [{texte: {fr: "Essayer toutes les valeurs ? Trop long !", en: "Try every value? Too long!"}, x: 1320, y: 330, largeur: 520, a: [1, 0.3]}]
+    voix:
+      fr: ["Passons au chapitre deux, le score. Lina ne veut pas essayer toutes les valeurs une à une.",
+           "Elle a raison. On cherche le sommet comme dans le parcours mathématiques : là où la dérivée s'annule, avec une dérivée seconde négative."]
+      en: ["Let us move on to chapter two, the score. Lina does not want to try every value one by one.",
+           "She is right. We look for the peak as in the mathematics path: where the derivative is zero, with a negative second derivative."]
+
+  - type: definition
+    style: tableau
+    perso_parle: false
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "score et équation de vraisemblance", en: "score and likelihood equation"}
+    hypotheses:
+      fr: "Le score est la dérivée de la log-vraisemblance par rapport au paramètre. L'estimateur thêta chapeau annule le score,\net la dérivée seconde y est négative : c'est bien un maximum (Parcours mathématiques, vidéo 6) :"
+      en: "The score is the derivative of the log-likelihood with respect to the parameter. The estimator theta hat makes the score zero,\nand the second derivative is negative there: it is indeed a maximum (Mathematics path, video 6):"
+    formule: "\\ell'(\\hat{\\theta})=0\\qquad \\ell''(\\hat{\\theta})<0"
+    lecture: {fr: "Pente nulle au sommet, courbe tournée vers le bas", en: "Zero slope at the peak, curve bending down"}
+    voix:
+      fr: ["Définition. Le score est la dérivée de la log-vraisemblance par rapport au paramètre. L'estimateur du maximum de vraisemblance annule le score. Pour être sûr que c'est un maximum, on vérifie que la dérivée seconde y est négative, comme dans la vidéo six du parcours mathématiques.",
+           "Dit simplement, au sommet d'une colline, le sol est plat, et il redescend de chaque côté. C'est ce qu'on a vu sur la courbe des dix sinistres."]
+      en: ["Definition. The score is the derivative of the log-likelihood with respect to the parameter. The maximum likelihood estimator makes the score zero. To be sure it is a maximum, we check that the second derivative is negative there, as in video six of the mathematics path.",
+           "Put simply, at the top of a hill, the ground is flat, and it goes down on each side. This is what we saw on the curve of the ten claims."]
+
+  - type: demonstration
+    sous_titre: {fr: "l'estimateur de l'exponentielle", en: "the estimator of the exponential"}
+    enonce: {fr: "Densité exponentielle de moyenne thêta (vidéo 10) : f(x ; thêta) = (1 / thêta) × e^(−x / thêta).", en: "Exponential density with mean theta (video 10): f(x; theta) = (1 / theta) × e^(−x / theta)."}
+    lignes:
+      - {tex: '\ln f(x_{i};\theta)=-\ln\theta-x_{i}/\theta'}
+      - {tex: '\ell(\theta)=-n\times\ln\theta-\sum x_{i}/\theta'}
+      - {tex: "\\ell'(\\theta)=-n/\\theta+\\sum x_{i}/\\theta^{2}"}
+      - {tex: "\\ell'(\\hat{\\theta})=0\\ \\Rightarrow\\ \\hat{\\theta}=\\sum x_{i}\\div n=\\bar{x}", encadre: true}
+      - {tex: "\\ell''(\\hat{\\theta})=n/\\hat{\\theta}^{2}-2\\times n\\times\\hat{\\theta}/\\hat{\\theta}^{3}=-n/\\hat{\\theta}^{2}<0"}
+    voix:
+      fr: ["Démonstration au tableau. La densité exponentielle de moyenne thêta, vue dans la vidéo dix, vaut un sur thêta fois e puissance moins x sur thêta.",
+           "On prend son logarithme. Le logarithme d'un produit est la somme des logarithmes, vidéo deux. Le logarithme de un sur thêta vaut moins logarithme de thêta, et le logarithme de e puissance moins x sur thêta vaut moins x sur thêta.",
+           "On somme sur les n sinistres. Le premier terme est le même n fois, d'où moins n fois logarithme de thêta. Le second donne moins la somme des x, sur thêta.",
+           "On dérive par rapport à thêta, avec les règles de la vidéo cinq du parcours mathématiques. La dérivée de logarithme de thêta est un sur thêta, et celle de un sur thêta est moins un sur thêta au carré.",
+           "On annule le score, et l'on multiplie par thêta au carré. Il reste moins n fois thêta plus la somme des x égale zéro. Donc thêta chapeau vaut la somme divisée par n, la moyenne.",
+           "On vérifie le signe de la dérivée seconde au point thêta chapeau, où la somme des x vaut n fois thêta chapeau. Elle vaut moins n sur thêta chapeau au carré, négative. C'est bien un maximum, et ici le maximum de vraisemblance rejoint la méthode des moments."]
+      en: ["Proof on the blackboard. The exponential density with mean theta, seen in video ten, is one over theta times e to the minus x over theta.",
+           "We take its logarithm. The logarithm of a product is the sum of the logarithms, video two. The logarithm of one over theta is minus the logarithm of theta, and the logarithm of e to the minus x over theta is minus x over theta.",
+           "We sum over the n claims. The first term is the same n times, hence minus n times the logarithm of theta. The second gives minus the sum of the x, over theta.",
+           "We differentiate with respect to theta, with the rules of video five of the mathematics path. The derivative of the logarithm of theta is one over theta, and that of one over theta is minus one over theta squared.",
+           "We set the score to zero, and multiply by theta squared. What remains is minus n times theta plus the sum of the x equals zero. So theta hat is the sum divided by n, the mean.",
+           "We check the sign of the second derivative at theta hat, where the sum of the x equals n times theta hat. It equals minus n over theta hat squared, negative. It is indeed a maximum, and here maximum likelihood agrees with the method of moments."]
+
+  - type: demonstration
+    sous_titre: {fr: "l'estimateur de la Poisson", en: "the estimator of the Poisson"}
+    enonce: {fr: "Loi de Poisson de paramètre lambda (vidéo 9) : P(X = x) = e^(−lambda) × lambda^x / x!.", en: "Poisson distribution with parameter lambda (video 9): P(X = x) = e^(−lambda) × lambda^x / x!."}
+    lignes:
+      - {tex: '\ln P(X=x_{i})=-\lambda+x_{i}\times\ln\lambda-\ln(x_{i}!)'}
+      - {tex: '\ell(\lambda)=-n\times\lambda+\sum x_{i}\times\ln\lambda-\sum\ln(x_{i}!)'}
+      - {tex: "\\ell'(\\lambda)=-n+\\sum x_{i}/\\lambda=0\\ \\Rightarrow\\ \\hat{\\lambda}=\\bar{x}", encadre: true}
+    voix:
+      fr: ["Démonstration au tableau. Pour une loi de Poisson de paramètre lambda, vue dans la vidéo neuf, la probabilité d'observer x vaut e puissance moins lambda, fois lambda puissance x, divisé par factorielle x.",
+           "On prend le logarithme, toujours avec les règles de la vidéo deux. Il reste moins lambda, plus x fois logarithme de lambda, moins logarithme de factorielle x.",
+           "On somme sur les n observations. Le dernier terme ne dépend pas de lambda : il disparaîtra à la dérivation.",
+           "On dérive par rapport à lambda et on annule. Moins n plus la somme des x sur lambda vaut zéro, donc lambda chapeau est la moyenne. La dérivée seconde, moins la somme des x sur lambda au carré, est négative : c'est un maximum."]
+      en: ["Proof on the blackboard. For a Poisson distribution with parameter lambda, seen in video nine, the probability of observing x is e to the minus lambda, times lambda to the power x, divided by x factorial.",
+           "We take the logarithm, again with the rules of video two. What remains is minus lambda, plus x times the logarithm of lambda, minus the logarithm of x factorial.",
+           "We sum over the n observations. The last term does not depend on lambda: it will vanish when we differentiate.",
+           "We differentiate with respect to lambda and set it to zero. Minus n plus the sum of the x over lambda equals zero, so lambda hat is the mean. The second derivative, minus the sum of the x over lambda squared, is negative: it is a maximum."]
+
+  - type: erreur
+    titre: {fr: "ERREUR FRÉQUENTE", en: "COMMON MISTAKE"}
+    bulle: {fr: "Et le terme en ln thêta ?", en: "What about the ln theta term?"}
+    faux: '\ell(\theta)=-\sum x_{i}/\theta'
+    explication: {fr: '\text{cette fonction croît sans fin : aucun sommet}', en: '\text{this function keeps increasing: no peak}'}
+    cartouche: {fr: "Garder tous les termes qui dépendent du paramètre, même le facteur 1 / thêta.", en: "Keep every term that depends on the parameter, even the factor 1 / theta."}
+    correction: '\ell(\theta)=-n\times\ln\theta-\sum x_{i}/\theta'
+    voix:
+      fr: ["Erreur fréquente, oublier le facteur un sur thêta de la densité, et donc le terme moins n fois logarithme de thêta. Il reste moins la somme des x sur thêta, qui augmente toujours quand thêta grandit.",
+           "Cette fonction n'a pas de sommet, et l'on croirait que thêta doit être infini. On ne supprime que les termes qui ne dépendent pas du paramètre, comme le logarithme de factorielle x pour la Poisson."]
+      en: ["A common mistake is forgetting the factor one over theta of the density, and so the term minus n times the logarithm of theta. What remains is minus the sum of the x over theta, which always increases when theta grows.",
+           "This function has no peak, and one would think theta must be infinite. We only drop the terms that do not depend on the parameter, like the logarithm of x factorial for the Poisson."]
+
+  - type: exercice
+    ecriture: main
+    sous_titre: {fr: "exercice 2.1 · fondamental", en: "exercise 2.1 · fundamental"}
+    pause: 8
+    enonce:
+      fr: "Dix contrats, deux sinistres :\nL(p) = p² × (1 − p) puissance 8. Démontrer que p chapeau = 0,2."
+      en: "Ten policies, two claims:\nL(p) = p² × (1 − p) to the power 8. Prove that p hat = 0.2."
+    lignes:
+      - {tex: '\ell(p)=2\times\ln p+8\times\ln(1-p)', a: [1, 0.4]}
+      - {tex: "\\ell'(p)=2/p-8/(1-p)=0", a: [2, 0.3]}
+      - {tex: '2\times(1-p)=8\times p', a: [3, 0.3]}
+    resultat: {tex: {fr: '\hat{p}=2\div 10=0{,}2', en: '\hat{p}=2\div 10=0.2'}}
+    voix:
+      fr: ["À toi de jouer ! Reprends les dix contrats et les deux sinistres de l'exemple un point un. Démontre par le score que la probabilité estimée vaut zéro virgule deux. Mets la vidéo sur pause.",
+           "Le logarithme change le produit en somme, et les puissances en facteurs, vidéo deux. On obtient deux fois logarithme de p, plus huit fois logarithme de un moins p.",
+           "On dérive. La dérivée de logarithme de un moins p vaut moins un sur un moins p, par la règle de la vidéo cinq du parcours mathématiques. On annule le score.",
+           "On multiplie par p fois un moins p. Il reste deux fois un moins p égale huit p, soit deux égale dix p.",
+           "Donc p chapeau vaut deux sur dix, la proportion observée. La dérivée seconde, moins deux sur p carré moins huit sur un moins p au carré, est négative : c'est un maximum."]
+      en: ["Your turn! Take again the ten policies and the two claims of example one point one. Prove with the score that the estimated probability is zero point two. Pause the video.",
+           "The logarithm turns the product into a sum, and the powers into factors, video two. We get two times the logarithm of p, plus eight times the logarithm of one minus p.",
+           "We differentiate. The derivative of the logarithm of one minus p is minus one over one minus p, by the rule of video five of the mathematics path. We set the score to zero.",
+           "We multiply by p times one minus p. What remains is two times one minus p equals eight p, so two equals ten p.",
+           "So p hat is two over ten, the observed share. The second derivative, minus two over p squared minus eight over one minus p squared, is negative: it is a maximum."]
+
+  # ------------------------------------------------------------------ chapitre 3 · Pareto
+  - type: scene
+    titre: {fr: "CHAPITRE 3", en: "CHAPTER 3"}
+    sous_titre: {fr: "Pareto et choix de la loi", en: "Pareto and choosing the distribution"}
+    decor: bureau-assurance
+    decor_trace: true
+    ambiance: bureau
+    profondeur: 24
+    objets: [{nom: dossiers-sinistres, x: 1000, y: 600, hauteur: 240, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: marvette-reflechie, x: 330, hauteur: 560}]
+    bulles: [{texte: {fr: "Et si la queue était plus lourde ?", en: "What if the tail were heavier?"}, x: 1320, y: 330, largeur: 520, a: [1, 0.3]}]
+    voix:
+      fr: ["Passons au chapitre trois, la loi de Pareto et le choix entre deux lois. Marvette se demande si les dix sinistres ne viendraient pas plutôt d'une loi de Pareto, à queue lourde.",
+           "Pour Pareto, la méthode des moments ne donne pas une bonne estimation quand la queue est très lourde. Le maximum de vraisemblance, lui, fonctionne très bien."]
+      en: ["Let us move on to chapter three, the Pareto distribution and choosing between two distributions. Marvette wonders whether the ten claims might rather come from a heavy-tailed Pareto distribution.",
+           "For Pareto, the method of moments does not give a good estimate when the tail is very heavy. Maximum likelihood, on the other hand, works very well."]
+
+  - type: demonstration
+    sous_titre: {fr: "l'estimateur de Pareto, échelle thêta connue", en: "the Pareto estimator, known scale theta"}
+    enonce: {fr: "Survie de Pareto (vidéo 10) : S(x) = (thêta / (thêta + x))^alpha, et la densité vaut f = −S'.", en: "Pareto survival (video 10): S(x) = (theta / (theta + x))^alpha, and the density is f = −S'."}
+    lignes:
+      - {tex: 'f(x)=\alpha\times\theta^{\alpha}\div(\theta+x)^{\alpha+1}'}
+      - {tex: '\ln f(x_{i})=\ln\alpha+\alpha\times\ln\theta-(\alpha+1)\times\ln(\theta+x_{i})'}
+      - {tex: "\\ell'(\\alpha)=n/\\alpha+n\\times\\ln\\theta-\\sum\\ln(\\theta+x_{i})=n/\\alpha-\\sum\\ln(1+x_{i}/\\theta)"}
+      - {tex: '\hat{\alpha}=n\div\sum\ln(1+x_{i}/\theta)', encadre: true}
+    voix:
+      fr: ["Démonstration au tableau. La survie de Pareto, vue dans la vidéo dix, vaut thêta sur thêta plus x, puissance alpha. La densité est l'opposé de sa dérivée.",
+           "On écrit la survie comme thêta puissance alpha, fois thêta plus x puissance moins alpha. On dérive par rapport à x avec la règle des puissances de la vidéo cinq du parcours mathématiques. On obtient alpha fois thêta puissance alpha, divisé par thêta plus x, puissance alpha plus un.",
+           "On prend le logarithme avec les règles de la vidéo deux. Il reste logarithme de alpha, plus alpha fois logarithme de thêta, moins alpha plus un fois logarithme de thêta plus x.",
+           "On somme sur les n sinistres et l'on dérive par rapport à alpha, thêta étant connu. On regroupe les logarithmes : logarithme de thêta plus x, moins logarithme de thêta, égale logarithme de un plus x sur thêta.",
+           "On annule le score. Alpha chapeau vaut n, divisé par la somme des logarithmes de un plus x i sur thêta. La dérivée seconde, moins n sur alpha au carré, est négative : c'est un maximum."]
+      en: ["Proof on the blackboard. The Pareto survival function, seen in video ten, is theta over theta plus x, to the power alpha. The density is minus its derivative.",
+           "We write the survival function as theta to the alpha, times theta plus x to the minus alpha. We differentiate with respect to x with the power rule of video five of the mathematics path. We get alpha times theta to the alpha, divided by theta plus x, to the power alpha plus one.",
+           "We take the logarithm with the rules of video two. What remains is the logarithm of alpha, plus alpha times the logarithm of theta, minus alpha plus one times the logarithm of theta plus x.",
+           "We sum over the n claims and differentiate with respect to alpha, theta being known. We group the logarithms: the logarithm of theta plus x, minus the logarithm of theta, equals the logarithm of one plus x over theta.",
+           "We set the score to zero. Alpha hat is n, divided by the sum of the logarithms of one plus x i over theta. The second derivative, minus n over alpha squared, is negative: it is a maximum."]
+
+  - type: calcul
+    ecriture: main
+    titre: {fr: "EXEMPLE 3.1", en: "EXAMPLE 3.1"}
+    sous_titre: {fr: "dix sinistres : exponentielle ou Pareto d'échelle 3 000 € ?", en: "ten claims: exponential or Pareto with scale €3,000?"}
+    cartouche: {fr: "Même nombre de paramètres estimés : on garde la plus grande log-vraisemblance", en: "Same number of estimated parameters: keep the larger log-likelihood"}
+    taille: 62
+    lignes:
+      - {tex: {fr: '\hat{\alpha}=10\div 4{,}7195=2{,}1188', en: '\hat{\alpha}=10\div 4.7195=2.1188'}, a: [0, 0.6]}
+      - {tex: {fr: '\ell_{\mathrm{Pareto}}=-87{,}27\qquad \ell_{\mathrm{exp}}=-85{,}76', en: '\ell_{\mathrm{Pareto}}=-87.27\qquad \ell_{\mathrm{exp}}=-85.76'}, a: [1, 0.2]}
+      - {tex: '-85{,}76>-87{,}27', a: [2, 0.2]}
+    resultat: {tex: {fr: '\text{exponentielle}', en: '\text{exponential}'}, a: [2, 0.6]}
+    verification:
+      a: [2, 0.9]
+      bulle: {fr: "Les données préfèrent l'exponentielle !", en: "The data prefer the exponential!"}
+    voix:
+      fr: ["Exemple résolu, tiré de la séance du site. Pour une Pareto d'échelle trois mille euros, la somme des logarithmes de un plus x i sur trois mille vaut quatre virgule sept un neuf cinq. Alpha chapeau vaut dix divisé par cette somme, soit deux virgule un un huit huit.",
+           "En remplaçant alpha par alpha chapeau dans la log-vraisemblance, on trouve moins quatre-vingt-sept virgule vingt-sept pour Pareto. Pour l'exponentielle, on avait moins quatre-vingt-cinq virgule septante-six.",
+           "Les deux modèles ont chacun un paramètre estimé, on peut donc comparer directement. La log-vraisemblance de l'exponentielle est la plus grande : avec si peu de données, rien n'indique une queue plus lourde."]
+      en: ["Worked example, taken from the site's session. For a Pareto with scale three thousand euros, the sum of the logarithms of one plus x i over three thousand is four point seven one nine five. Alpha hat is ten divided by this sum, which is two point one one eight eight.",
+           "Replacing alpha by alpha hat in the log-likelihood, we find minus eighty-seven point two seven for Pareto. For the exponential, we had minus eighty-five point seven six.",
+           "Both models have one estimated parameter each, so we can compare them directly. The log-likelihood of the exponential is the larger one: with so little data, nothing points to a heavier tail."]
+
+  - type: exercice
+    ecriture: main
+    sous_titre: {fr: "exercice 3.1 · intermédiaire", en: "exercise 3.1 · intermediate"}
+    pause: 8
+    enonce:
+      fr: "Six sinistres : 500, 1 300, 2 700, 900, 1 600 et 3 000 €. Loi exponentielle :\nthêta chapeau et log-vraisemblance maximale ?"
+      en: "Six claims: €500, 1,300, 2,700, 900, 1,600 and 3,000. Exponential distribution:\ntheta hat and maximum log-likelihood?"
+    lignes:
+      - {tex: {fr: '\hat{\theta}=10\,000\div 6=1\,666{,}67', en: '\hat{\theta}=10{,}000\div 6=1{,}666.67'}, a: [1, 0.4]}
+      - {tex: {fr: '\ell(\hat{\theta})=-6\times\ln 1\,666{,}67-10\,000\div 1\,666{,}67', en: '\ell(\hat{\theta})=-6\times\ln 1{,}666.67-10{,}000\div 1{,}666.67'}, a: [2, 0.3]}
+      - {tex: {fr: '\ell(\hat{\theta})=-44{,}51-6', en: '\ell(\hat{\theta})=-44.51-6'}, a: [3, 0.3]}
+    resultat: {tex: {fr: '-50{,}51', en: '-50.51'}}
+    voix:
+      fr: ["À toi de jouer ! Six sinistres fictifs, de cinq cents, mille trois cents, deux mille sept cents, neuf cents, mille six cents et trois mille euros. Avec une loi exponentielle, calcule thêta chapeau et la log-vraisemblance maximale. Mets la vidéo sur pause.",
+           "Thêta chapeau est la moyenne, dix mille divisé par six, soit mille six cent soixante-six euros soixante-sept.",
+           "On remplace dans la log-vraisemblance démontrée au chapitre deux. Moins six fois logarithme de thêta chapeau, moins la somme dix mille divisée par thêta chapeau.",
+           "Le premier terme vaut moins quarante-quatre virgule cinquante et un. Le second vaut exactement moins six, car la somme divisée par la moyenne redonne n.",
+           "La log-vraisemblance maximale vaut moins cinquante virgule cinquante et un. Elle servira pour comparer avec une autre loi."]
+      en: ["Your turn! Six fictional claims, of five hundred, one thousand three hundred, two thousand seven hundred, nine hundred, one thousand six hundred and three thousand euros. With an exponential distribution, compute theta hat and the maximum log-likelihood. Pause the video.",
+           "Theta hat is the mean, ten thousand divided by six, which is one thousand six hundred and sixty-six euros sixty-seven.",
+           "We substitute into the log-likelihood proved in chapter two. Minus six times the logarithm of theta hat, minus the sum ten thousand divided by theta hat.",
+           "The first term is minus forty-four point five one. The second is exactly minus six, because the sum divided by the mean gives back n.",
+           "The maximum log-likelihood is minus fifty point five one. It will be used to compare with another distribution."]
+
+  # ------------------------------------------------------------------ chapitre 4 · précision et invariance
+  - type: scene
+    titre: {fr: "CHAPITRE 4", en: "CHAPTER 4"}
+    sous_titre: {fr: "précision et invariance", en: "precision and invariance"}
+    decor: bureau-executif
+    decor_trace: true
+    ambiance: bureau
+    profondeur: 24
+    objets: [{nom: sablier, x: 1000, y: 600, hauteur: 220, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: john-presente, x: 330, hauteur: 560}]
+    bulles: [{texte: {fr: "Une estimation sans précision ne vaut rien !", en: "An estimate without precision is worthless!"}, x: 1320, y: 330, largeur: 540, a: [1, 0.3]}]
+    voix:
+      fr: ["Passons au chapitre quatre, la précision et l'invariance. John insiste, une estimation doit toujours venir avec sa précision.",
+           "On a vu que plus la courbe est pointue, plus l'estimation est précise. Mesurons cette courbure."]
+      en: ["Let us move on to chapter four, precision and invariance. John insists, an estimate must always come with its precision.",
+           "We saw that the sharper the curve, the more precise the estimate. Let us measure this curvature."]
+
+  - type: definition
+    style: tableau
+    perso_parle: false
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "information de Fisher et erreur type", en: "Fisher information and standard error"}
+    hypotheses:
+      fr: "L'information de Fisher est l'opposé de l'espérance de la dérivée seconde de la log-vraisemblance : elle mesure la courbure au sommet.\nPour un grand échantillon, la variance de thêta chapeau vaut environ son inverse (propriété admise ici, vérifiée juste après sur l'exponentielle) :"
+      en: "The Fisher information is minus the expected value of the second derivative of the log-likelihood: it measures the curvature at the peak.\nFor a large sample, the variance of theta hat is about its inverse (property accepted here, checked right after on the exponential):"
+    formule: "I(\\theta)=-E[\\ell''(\\theta)]\\qquad \\mathrm{Var}(\\hat{\\theta})\\approx 1\\div I(\\theta)"
+    lecture: {fr: "Courbe pointue : information grande, erreur type petite", en: "Sharp curve: large information, small standard error"}
+    voix:
+      fr: ["Définition. L'information de Fisher est l'opposé de l'espérance de la dérivée seconde de la log-vraisemblance. Pour un grand échantillon, la variance de l'estimateur vaut environ un divisé par l'information. Cette propriété générale est admise ici, mais on va la vérifier tout de suite sur l'exponentielle.",
+           "Dit simplement, la dérivée seconde mesure à quel point la courbe tourne au sommet. Une courbe très pointue désigne une valeur du paramètre sans hésitation : l'erreur type est petite. Une courbe plate laisse beaucoup de valeurs presque aussi vraisemblables."]
+      en: ["Definition. The Fisher information is minus the expected value of the second derivative of the log-likelihood. For a large sample, the variance of the estimator is about one divided by the information. This general property is accepted here, but we will check it right now on the exponential.",
+           "Put simply, the second derivative measures how sharply the curve turns at the peak. A very sharp curve points to one value of the parameter without hesitation: the standard error is small. A flat curve leaves many values almost as likely."]
+
+  - type: demonstration
+    sous_titre: {fr: "l'information de Fisher de l'exponentielle", en: "the Fisher information of the exponential"}
+    enonce: {fr: "On part de la dérivée seconde du chapitre 2, avant de remplacer thêta par thêta chapeau.", en: "We start from the second derivative of chapter 2, before replacing theta by theta hat."}
+    lignes:
+      - {tex: "\\ell''(\\theta)=n/\\theta^{2}-2\\times\\sum X_{i}/\\theta^{3}"}
+      - {tex: 'E[\sum X_{i}]=n\times\theta'}
+      - {tex: "I(\\theta)=-(n/\\theta^{2}-2\\times n\\times\\theta/\\theta^{3})=n/\\theta^{2}"}
+      - {tex: '1\div I(\theta)=\theta^{2}\div n=\mathrm{Var}(\bar{X})', encadre: true}
+      - {tex: '\mathrm{se}(\hat{\theta})=\hat{\theta}\div\sqrt{n}', encadre: true}
+    voix:
+      fr: ["Démonstration au tableau. On repart de la dérivée seconde du chapitre deux, cette fois pour une valeur quelconque de thêta, avec des sinistres encore aléatoires.",
+           "On dérive le score une seconde fois. La dérivée de moins n sur thêta est n sur thêta au carré, et celle de la somme sur thêta au carré est moins deux fois la somme sur thêta au cube.",
+           "Chaque sinistre a pour espérance thêta, donc la somme a pour espérance n fois thêta, par la linéarité de la vidéo onze.",
+           "On prend l'espérance et l'opposé. L'information vaut n sur thêta au carré.",
+           "Son inverse vaut thêta au carré sur n. Or, dans la vidéo onze, on a démontré que la variance de la moyenne vaut sigma au carré sur n, et sigma au carré vaut thêta au carré pour l'exponentielle, vidéo dix. La propriété est donc exacte ici.",
+           "L'erreur type de thêta chapeau vaut la racine de cette variance, en remplaçant thêta par son estimation. Elle vaut thêta chapeau divisé par racine de n."]
+      en: ["Proof on the blackboard. We start again from the second derivative of chapter two, this time for any value of theta, with claims that are still random.",
+           "We differentiate the score a second time. The derivative of minus n over theta is n over theta squared, and that of the sum over theta squared is minus two times the sum over theta cubed.",
+           "Each claim has expected value theta, so the sum has expected value n times theta, by the linearity of video eleven.",
+           "We take the expected value and the opposite sign. The information is n over theta squared.",
+           "Its inverse is theta squared over n. Now, in video eleven, we proved that the variance of the average is sigma squared over n, and sigma squared is theta squared for the exponential, video ten. So the property is exact here.",
+           "The standard error of theta hat is the square root of this variance, replacing theta by its estimate. It is theta hat divided by the square root of n."]
+
+  - type: calcul
+    ecriture: main
+    titre: {fr: "EXEMPLE 4.1", en: "EXAMPLE 4.1"}
+    sous_titre: {fr: "précision, puis invariance", en: "precision, then invariance"}
+    cartouche: {fr: "Les dix sinistres : thêta chapeau = 1 950 €, alpha chapeau de Pareto = 2,1188", en: "The ten claims: theta hat = €1,950, Pareto alpha hat = 2.1188"}
+    taille: 62
+    lignes:
+      - {tex: {fr: '\mathrm{se}=1\,950\div\sqrt{10}=616{,}64\ \text{€}', en: '\mathrm{se}=1{,}950\div\sqrt{10}=616.64'}, a: [0, 0.6]}
+      - {tex: {fr: '\widehat{P}(X>5\,000)=e^{-5\,000/1\,950}=7{,}70\,\%', en: '\widehat{P}(X>5{,}000)=e^{-5{,}000/1{,}950}=7.70\,\%'}, a: [1, 0.2]}
+      - {tex: {fr: '(3\,000/8\,000)^{2{,}1188}', en: '(3{,}000/8{,}000)^{2.1188}'}, a: [2, 0.2]}
+    resultat: {tex: {fr: '12{,}52\,\%', en: '12.52\,\%'}, a: [2, 0.6]}
+    verification:
+      a: [2, 0.9]
+      bulle: {fr: "Le modèle compte dans la queue !", en: "The model matters in the tail!"}
+    voix:
+      fr: ["Exemple résolu. Pour les dix sinistres, l'erreur type de thêta chapeau vaut mille neuf cent cinquante divisé par racine de dix, soit six cent seize euros soixante-quatre. Avec dix sinistres, l'estimation reste très imprécise.",
+           "Propriété d'invariance : pour estimer une grandeur qui dépend du paramètre, on remplace le paramètre par son estimation. La probabilité de dépasser cinq mille euros vaut e puissance moins cinq mille sur mille neuf cent cinquante, soit sept virgule septante pour cent.",
+           "Avec la Pareto estimée, la même probabilité vaut trois mille sur huit mille, puissance deux virgule un un huit huit, soit douze virgule cinquante-deux pour cent. Loin dans la queue, le choix du modèle change beaucoup le résultat."]
+      en: ["Worked example. For the ten claims, the standard error of theta hat is one thousand nine hundred and fifty divided by the square root of ten, which is six hundred and sixteen euros sixty-four. With ten claims, the estimate remains very imprecise.",
+           "Invariance property: to estimate a quantity that depends on the parameter, we replace the parameter by its estimate. The probability of exceeding five thousand euros is e to the minus five thousand over one thousand nine hundred and fifty, which is seven point seven percent.",
+           "With the estimated Pareto, the same probability is three thousand over eight thousand, to the power two point one one eight eight, which is twelve point five two percent. Far in the tail, the choice of model changes the result a lot."]
+
+  - type: erreur
+    titre: {fr: "ERREUR FRÉQUENTE", en: "COMMON MISTAKE"}
+    bulle: {fr: "Variance = information ?", en: "Variance = information?"}
+    faux: {fr: '\mathrm{se}=\sqrt{I}=\sqrt{10}\div 1\,950=0{,}0016', en: '\mathrm{se}=\sqrt{I}=\sqrt{10}\div 1{,}950=0.0016'}
+    explication: {fr: '\text{plus d''information, erreur plus petite}', en: '\text{more information, smaller error}'}
+    cartouche: {fr: "La variance est l'inverse de l'information.", en: "The variance is the inverse of the information."}
+    correction: {fr: '\mathrm{se}=1\div\sqrt{I}=1\,950\div\sqrt{10}=616{,}64', en: '\mathrm{se}=1\div\sqrt{I}=1{,}950\div\sqrt{10}=616.64'}
+    voix:
+      fr: ["Erreur fréquente, prendre la racine de l'information comme erreur type. On trouverait zéro virgule zéro zéro un six euro, une précision absurde pour dix sinistres.",
+           "Contrôle de bon sens : plus il y a d'information, plus l'erreur doit être petite. La variance est donc l'inverse de l'information, et l'erreur type vaut six cent seize euros soixante-quatre."]
+      en: ["A common mistake is taking the square root of the information as the standard error. We would find zero point zero zero one six euros, an absurd precision for ten claims.",
+           "Sanity check: the more information there is, the smaller the error must be. So the variance is the inverse of the information, and the standard error is six hundred and sixteen euros sixty-four."]
+
+  - type: exercice
+    ecriture: main
+    sous_titre: {fr: "exercice 4.1 · intermédiaire", en: "exercise 4.1 · intermediate"}
+    pause: 8
+    enonce:
+      fr: "Décès sur cinq ans (Poisson) : 11, 14, 9, 13, 16. Information I(lambda) = n / lambda.\nLambda chapeau et son erreur type ?"
+      en: "Deaths over five years (Poisson): 11, 14, 9, 13, 16. Information I(lambda) = n / lambda.\nLambda hat and its standard error?"
+    lignes:
+      - {tex: {fr: '\hat{\lambda}=63\div 5=12{,}6', en: '\hat{\lambda}=63\div 5=12.6'}, a: [1, 0.4]}
+      - {tex: "\\ell''(\\lambda)=-\\sum x_{i}/\\lambda^{2}\\ \\Rightarrow\\ I(\\lambda)=n/\\lambda", a: [2, 0.3]}
+      - {tex: {fr: '\mathrm{se}=\sqrt{12{,}6\div 5}', en: '\mathrm{se}=\sqrt{12.6\div 5}'}, a: [3, 0.3]}
+    resultat: {tex: {fr: '1{,}59', en: '1.59'}}
+    voix:
+      fr: ["À toi de jouer ! Les décès du portefeuille d'Actu-Basics Assurance sur cinq ans, onze, quatorze, neuf, treize et seize, suivent une loi de Poisson. Calcule lambda chapeau et son erreur type par l'information de Fisher. Mets la vidéo sur pause.",
+           "Par la démonstration du chapitre deux, lambda chapeau est la moyenne, soixante-trois divisé par cinq, soit douze virgule six.",
+           "La dérivée seconde de la log-vraisemblance vaut moins la somme des x sur lambda au carré. L'espérance de la somme vaut n fois lambda, donc l'information vaut n sur lambda.",
+           "La variance vaut l'inverse, lambda sur n. On remplace lambda par douze virgule six.",
+           "L'erreur type vaut la racine de douze virgule six sur cinq, soit un virgule cinquante-neuf décès par an. Le taux de décès vaut zéro virgule cent vingt-six pour cent, à environ zéro virgule zéro trois point près."]
+      en: ["Your turn! The deaths in Actu-Basics Insurance's portfolio over five years, eleven, fourteen, nine, thirteen and sixteen, follow a Poisson distribution. Compute lambda hat and its standard error with the Fisher information. Pause the video.",
+           "By the proof of chapter two, lambda hat is the mean, sixty-three divided by five, which is twelve point six.",
+           "The second derivative of the log-likelihood is minus the sum of the x over lambda squared. The expected sum is n times lambda, so the information is n over lambda.",
+           "The variance is its inverse, lambda over n. We replace lambda by twelve point six.",
+           "The standard error is the square root of twelve point six over five, which is one point five nine deaths a year. The death rate is zero point one two six percent, give or take about zero point zero three points."]
+
+  - type: exercice
+    ecriture: main
+    sous_titre: {fr: "exercice 4.2 · type examen", en: "exercise 4.2 · exam style"}
+    pause: 10
+    enonce:
+      fr: "Sinistres 200, 500, 1 000, 3 000 € ; Pareto d'échelle thêta = 1 000 €.\nAlpha chapeau, puis P(X > 2 000) par invariance ?"
+      en: "Claims €200, 500, 1,000, 3,000; Pareto with scale theta = €1,000.\nAlpha hat, then P(X > 2,000) by invariance?"
+    lignes:
+      - {tex: {fr: '\ln 1{,}2+\ln 1{,}5+\ln 2+\ln 4=2{,}6672', en: '\ln 1.2+\ln 1.5+\ln 2+\ln 4=2.6672'}, a: [1, 0.4]}
+      - {tex: {fr: '\hat{\alpha}=4\div 2{,}6672=1{,}4997', en: '\hat{\alpha}=4\div 2.6672=1.4997'}, a: [2, 0.3]}
+      - {tex: {fr: '(1\,000/3\,000)^{1{,}4997}', en: '(1{,}000/3{,}000)^{1.4997}'}, a: [3, 0.3]}
+    resultat: {tex: {fr: '19{,}25\,\%', en: '19.25\,\%'}}
+    voix:
+      fr: ["Voici le problème de type examen du début. Quatre sinistres, de deux cents, cinq cents, mille et trois mille euros, d'une loi de Pareto d'échelle thêta égale à mille euros. Estime alpha par le maximum de vraisemblance, puis la probabilité de dépasser deux mille euros. Mets la vidéo sur pause.",
+           "Avec la formule démontrée au chapitre trois, on calcule un plus x sur mille pour chaque sinistre : un virgule deux, un virgule cinq, deux et quatre. La somme de leurs logarithmes vaut deux virgule six six sept deux.",
+           "Alpha chapeau vaut n, quatre, divisé par cette somme, soit un virgule quatre neuf neuf sept, presque un virgule cinq.",
+           "Par invariance, on remplace alpha par alpha chapeau dans la survie de Pareto. La probabilité de dépasser deux mille vaut mille sur mille plus deux mille, puissance alpha chapeau.",
+           "Elle vaut dix-neuf virgule vingt-cinq pour cent. Bravo si tu l'as trouvée !"]
+      en: ["Here is the exam-style problem from the start. Four claims, of two hundred, five hundred, one thousand and three thousand euros, from a Pareto distribution with scale theta equal to one thousand euros. Estimate alpha by maximum likelihood, then the probability of exceeding two thousand euros. Pause the video.",
+           "With the formula proved in chapter three, we compute one plus x over one thousand for each claim: one point two, one point five, two and four. The sum of their logarithms is two point six six seven two.",
+           "Alpha hat is n, four, divided by this sum, which is one point four nine nine seven, almost one point five.",
+           "By invariance, we replace alpha by alpha hat in the Pareto survival function. The probability of exceeding two thousand is one thousand over one thousand plus two thousand, to the power alpha hat.",
+           "It is nineteen point two five percent. Well done if you found it!"]
+
+  # ------------------------------------------------------------------ résumé et fin
+  - type: scene
+    titre: {fr: "RÉSUMÉ", en: "SUMMARY"}
+    decor: bureau-assurance
+    opacite_decor: 0.3
+    x_liste: 700
+    liste:
+      - {texte: {fr: "Vraisemblance : produit des densités", en: "Likelihood: product of the densities"}, a: [0, 0.3]}
+      - {texte: {fr: "Score nul : exponentielle et Poisson donnent la moyenne", en: "Zero score: exponential and Poisson give the mean"}, a: [1, 0.3]}
+      - {texte: {fr: "Pareto : alpha = n ÷ somme des ln(1 + x ÷ thêta)", en: "Pareto: alpha = n ÷ sum of ln(1 + x ÷ theta)"}, a: [2, 0.3]}
+      - {texte: {fr: "Erreur type : 1 ÷ racine de l'information", en: "Standard error: 1 ÷ root of the information"}, a: [3, 0.3]}
+    persos: [{nom: john-presente, x: 330, hauteur: 520}]
+    voix:
+      fr: ["Résumons. La vraisemblance est la probabilité des données, vue comme une fonction du paramètre. Pour des observations indépendantes, c'est un produit, et son logarithme est une somme.",
+           "On cherche son sommet en annulant le score, la dérivée. Pour l'exponentielle et la Poisson, l'estimateur est la moyenne, comme par les moments.",
+           "Pour une Pareto d'échelle connue, alpha chapeau vaut n divisé par la somme des logarithmes de un plus x sur thêta. Entre deux lois à un paramètre, on garde la plus grande log-vraisemblance.",
+           "Enfin, la variance de l'estimateur vaut environ l'inverse de l'information de Fisher, et toute grandeur dérivée s'estime en remplaçant le paramètre par son estimation."]
+      en: ["Let us sum up. The likelihood is the probability of the data, seen as a function of the parameter. For independent observations, it is a product, and its logarithm is a sum.",
+           "We look for its peak by setting the score, the derivative, to zero. For the exponential and the Poisson, the estimator is the mean, as with the method of moments.",
+           "For a Pareto with known scale, alpha hat is n divided by the sum of the logarithms of one plus x over theta. Between two one-parameter distributions, we keep the larger log-likelihood.",
+           "Finally, the variance of the estimator is about the inverse of the Fisher information, and any derived quantity is estimated by replacing the parameter by its estimate."]
+
+  - type: retenir
+    bruitages: [{nom: jingle, a: [2, 1.0, 0.4], volume: 2.5}]
+    pause_fin: 3.0
+    formule: "\\ell'(\\hat{\\theta})=0\\qquad \\mathrm{Var}(\\hat{\\theta})\\approx 1\\div I(\\theta)"
+    phrase:
+      fr: "On garde la valeur du paramètre qui rend les sinistres observés les plus probables, et sa précision se lit dans la courbure."
+      en: "We keep the value of the parameter that makes the observed claims most likely, and its precision is read in the curvature."
+    bulle: {fr: "Ta réponse en commentaire !", en: "Your answer in the comments!"}
+    suite: {fr: "Vidéo suivante : Intervalles de confiance : quelle précision pour une fréquence ?", en: "Next video: Confidence intervals: how precise is a frequency?"}
+    voix:
+      fr: ["À retenir, le maximum de vraisemblance garde la valeur du paramètre qui rend les sinistres observés les plus probables. Sa précision se lit dans la courbure de la log-vraisemblance.",
+           "Et toi, voici ta question. Un contrat a eu deux, zéro, trois puis un sinistres en quatre ans, selon une loi de Poisson. Par le maximum de vraisemblance et l'invariance, quelle est la probabilité estimée d'une année sans sinistre ? Donne ta réponse en commentaire, avec ton calcul ! Si cette séance t'a aidé, clique sur j'aime, partage la vidéo et abonne-toi pour suivre le parcours actuariel.",
+           "Merci d'avoir suivi cette séance ! Dans la prochaine vidéo, intervalles de confiance, quelle précision pour une fréquence, tu transformeras l'erreur type en une fourchette rigoureuse. À très bientôt !"]
+      en: ["Key takeaway, maximum likelihood keeps the value of the parameter that makes the observed claims most likely. Its precision is read in the curvature of the log-likelihood.",
+           "Now here is your question. A policy had two, zero, three then one claims in four years, following a Poisson distribution. By maximum likelihood and invariance, what is the estimated probability of a year without a claim? Give your answer in the comments, with your calculation! If this session helped you, like the video, share it and subscribe to follow the actuarial path.",
+           "Thanks for watching this session! In the next video, confidence intervals, how precise is a frequency, you will turn the standard error into a rigorous range. See you very soon!"]
+
+verifier:
+  - {expression: "0.1**2 * 0.9**8", attendu: 0.00430, tolerance: 0.000005, libelle: "Ex. 1.1 : L(0,1)"}
+  - {expression: "0.2**2 * 0.8**8", attendu: 0.00671, tolerance: 0.000005, libelle: "Ex. 1.1 : L(0,2)"}
+  - {expression: "0.3**2 * 0.7**8", attendu: 0.00519, tolerance: 0.000005, libelle: "Ex. 1.1 : L(0,3)"}
+  - {expression: "(900 + 1500 + 2300 + 700 + 4800 + 1100 + 3200 + 1900 + 600 + 2500)", attendu: 19500, tolerance: 0.001, libelle: "Ex. 1.2 : somme des sinistres"}
+  - {expression: "-10 * log(1950) - 10", attendu: -85.76, tolerance: 0.005, libelle: "Ex. 1.2 : log-vraisemblance maximale"}
+  - {expression: "2 / 10", attendu: 0.2, tolerance: 0.000001, libelle: "Exercice 2.1 : p chapeau"}
+  - {expression: "sum(log(1 + x / 3000) for x in [900, 1500, 2300, 700, 4800, 1100, 3200, 1900, 600, 2500])", attendu: 4.7195, tolerance: 0.00005, libelle: "Ex. 3.1 : somme des logarithmes"}
+  - {expression: "10 / 4.7195478", attendu: 2.1188, tolerance: 0.00005, libelle: "Ex. 3.1 : alpha chapeau"}
+  - {expression: "sum(log(2.1188470) + 2.1188470 * log(3000) - 3.1188470 * log(3000 + x) for x in [900, 1500, 2300, 700, 4800, 1100, 3200, 1900, 600, 2500])", attendu: -87.27, tolerance: 0.005, libelle: "Ex. 3.1 : log-vraisemblance de Pareto"}
+  - {expression: "10000 / 6", attendu: 1666.67, tolerance: 0.005, libelle: "Exercice 3.1 : thêta chapeau"}
+  - {expression: "-6 * log(10000 / 6)", attendu: -44.51, tolerance: 0.005, libelle: "Exercice 3.1 : premier terme"}
+  - {expression: "-6 * log(10000 / 6) - 6", attendu: -50.51, tolerance: 0.005, libelle: "Exercice 3.1 : log-vraisemblance maximale"}
+  - {expression: "1950 / sqrt(10)", attendu: 616.64, tolerance: 0.005, libelle: "Ex. 4.1 : erreur type"}
+  - {expression: "100 * exp(-5000 / 1950)", attendu: 7.70, tolerance: 0.005, libelle: "Ex. 4.1 : P(X > 5 000) exponentielle"}
+  - {expression: "100 * (3000 / 8000)**2.1188470", attendu: 12.52, tolerance: 0.005, libelle: "Ex. 4.1 : P(X > 5 000) Pareto"}
+  - {expression: "sqrt(10) / 1950", attendu: 0.0016, tolerance: 0.00005, libelle: "Erreur : racine de l'information"}
+  - {expression: "63 / 5", attendu: 12.6, tolerance: 0.0001, libelle: "Exercice 4.1 : lambda chapeau"}
+  - {expression: "sqrt(12.6 / 5)", attendu: 1.59, tolerance: 0.005, libelle: "Exercice 4.1 : erreur type"}
+  - {expression: "100 * 2 * sqrt(12.6 / 5) / 10000", attendu: 0.03, tolerance: 0.002, libelle: "Exercice 4.1 : deux erreurs types en points de taux"}
+  - {expression: "log(1.2) + log(1.5) + log(2) + log(4)", attendu: 2.6672, tolerance: 0.00005, libelle: "Exercice 4.2 : somme des logarithmes"}
+  - {expression: "4 / 2.6672282", attendu: 1.4997, tolerance: 0.00005, libelle: "Exercice 4.2 : alpha chapeau"}
+  - {expression: "100 * (1000 / 3000)**1.4996842", attendu: 19.25, tolerance: 0.005, libelle: "Exercice 4.2 : P(X > 2 000)"}
+  - {expression: "100 * exp(-(2 + 0 + 3 + 1) / 4)", attendu: 22.31, tolerance: 0.005, libelle: "Question du public : P(N = 0) = e^(-1,5)"}
