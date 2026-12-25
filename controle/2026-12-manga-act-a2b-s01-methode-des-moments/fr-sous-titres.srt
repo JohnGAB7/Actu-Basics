@@ -1,0 +1,367 @@
+1
+00:00:03,000 --> 00:00:13,234
+Bonjour et bienvenue dans le parcours actuariel d'Actu-Basics ! Avec John, notre actuaire, on ouvre un nouveau module, la statistique de l'assurance.
+
+2
+00:00:13,534 --> 00:00:22,806
+Chez Actu-Basics Assurance, une entreprise fictive, Lina reprend le dossier d'un nouveau produit. Elle a sous les yeux une pile de sinistres passés.
+
+3
+00:00:23,106 --> 00:00:34,958
+Jusqu'ici, on nous donnait toujours la loi, par exemple une exponentielle de moyenne deux mille cinq cents euros. Dans la réalité, personne ne donne ce nombre. Il faut le tirer des données.
+
+4
+00:00:35,258 --> 00:00:45,474
+Dans cette séance, on apprend à juger un estimateur, on démontre au tableau pourquoi la variance divise par n moins un, puis on estime une loi par la méthode des moments.
+
+5
+00:00:46,474 --> 00:01:03,594
+À la fin de cette vidéo, tu sauras résoudre ce problème de type examen. Un assureur a observé cinq sinistres, de deux cents, huit cents, mille cinq cents, trois cents et mille deux cents euros. Il les décrit par une loi exponentielle, ajustée par la méthode des moments.
+
+6
+00:01:03,894 --> 00:01:14,760
+Avec une franchise de quatre cents euros et zéro virgule un sinistre par an en moyenne, quel taux d'élimination et quelle prime pure obtient-il ? On le résoudra ensemble à la fin.
+
+7
+00:01:15,760 --> 00:01:30,589
+Pour cette séance, il te faut l'espérance, la variance et la loi de Poisson de la vidéo neuf, la loi exponentielle de la vidéo dix, la moyenne de n variables et son écart-type de la vidéo onze, et la franchise de la vidéo treize.
+
+8
+00:01:31,589 --> 00:01:34,149
+Voici les quatre chapitres de cette séance.
+
+9
+00:01:34,449 --> 00:01:37,090
+Un, l'échantillon et l'estimateur.
+
+10
+00:01:37,390 --> 00:01:41,020
+Deux, la moyenne, la variance et l'erreur type.
+
+11
+00:01:41,320 --> 00:01:43,150
+Trois, la méthode des moments.
+
+12
+00:01:43,450 --> 00:01:46,373
+Quatre, ses limites et le problème d'examen.
+
+13
+00:01:47,373 --> 00:01:55,132
+Passons au chapitre un, l'échantillon et l'estimateur. John commence par trois mots qu'il faut bien distinguer.
+
+14
+00:01:55,432 --> 00:02:04,264
+Il insiste sur un point. Avec une autre pile de sinistres, on aurait trouvé un autre résultat. Un estimateur est donc lui-même aléatoire.
+
+15
+00:02:05,264 --> 00:02:32,158
+Définition. La loi des sinistres dépend d'un paramètre inconnu, thêta. L'échantillon, ce sont n sinistres observés, indépendants, tirés de cette loi. Un estimateur, noté thêta chapeau, est une formule qui transforme l'échantillon en une valeur de thêta. Son biais est son espérance moins thêta. Son erreur quadratique moyenne est l'espérance du carré de l'écart entre thêta chapeau et thêta.
+
+16
+00:02:32,458 --> 00:02:45,031
+Dit simplement, c'est comme au tir à l'arc. Le biais dit si les flèches visent le centre en moyenne. L'erreur quadratique moyenne dit si elles tombent près du centre, ce qui demande aussi qu'elles soient groupées.
+
+17
+00:02:46,031 --> 00:02:53,343
+Démonstration au tableau. On note b le biais. C'est un nombre fixe, l'espérance de thêta chapeau moins thêta.
+
+18
+00:02:53,643 --> 00:03:01,673
+On ajoute et on retire l'espérance de thêta chapeau. L'écart à thêta devient l'écart à sa propre moyenne, plus le biais.
+
+19
+00:03:01,973 --> 00:03:13,621
+On élève au carré avec l'identité remarquable a plus b, au carré. On obtient trois termes : le carré de l'écart à la moyenne, deux fois b fois cet écart, et b au carré.
+
+20
+00:03:13,921 --> 00:03:25,320
+On prend l'espérance de chaque terme, par linéarité comme dans la vidéo onze. Le terme du milieu disparaît, car l'écart d'une variable à sa propre moyenne vaut zéro en moyenne.
+
+21
+00:03:25,620 --> 00:03:37,710
+Il reste l'espérance du carré de l'écart à la moyenne, c'est la variance de la vidéo neuf, plus b au carré. L'erreur quadratique moyenne vaut la variance plus le carré du biais.
+
+22
+00:03:38,710 --> 00:04:00,019
+Exemple résolu. Les sinistres sont exponentiels de moyenne thêta égale à deux mille euros, et on en observe dix. Pour estimer thêta, on peut prendre la moyenne des dix, ou seulement le premier sinistre. Les deux sont sans biais, car chaque sinistre a pour espérance thêta, et la moyenne aussi, comme dans la vidéo onze.
+
+23
+00:04:00,319 --> 00:04:16,754
+La moyenne n'a pas de biais, donc son erreur quadratique moyenne est sa variance. Avec la vidéo onze, c'est la variance d'un sinistre divisée par n. Avec la vidéo dix, la variance d'une exponentielle vaut thêta au carré. On trouve quatre cent mille.
+
+24
+00:04:17,054 --> 00:04:29,050
+Le premier sinistre seul a pour erreur quadratique moyenne thêta au carré, soit quatre millions. Elle est dix fois plus grande. À biais égal, l'estimateur qui utilise toutes les données gagne.
+
+25
+00:04:30,050 --> 00:04:39,226
+Passons au chapitre deux, la moyenne, la variance et l'erreur type. Andrea a calculé la variance de dix sinistres avec un tableur.
+
+26
+00:04:39,526 --> 00:04:47,186
+Elle s'étonne, car le tableur divise par n moins un, et non par n. Pourquoi ? On va le démontrer au tableau.
+
+27
+00:04:48,186 --> 00:05:08,541
+Définition. Pour un échantillon de n valeurs, la moyenne x barre estime l'espérance de la loi. La variance empirique, s au carré, estime sa variance. C'est la somme des carrés des écarts à la moyenne, divisée par n moins un. Enfin, l'erreur type de la moyenne vaut s divisé par racine de n.
+
+28
+00:05:08,841 --> 00:05:27,178
+Dit simplement, s mesure à quel point les sinistres s'éparpillent. L'erreur type mesure à quel point la moyenne elle-même est précise. On l'a vu dans la vidéo onze, l'écart-type de la moyenne est sigma divisé par racine de n. On remplace simplement sigma, inconnu, par s.
+
+29
+00:05:28,178 --> 00:05:40,041
+Démonstration au tableau. Les n sinistres sont indépendants, de moyenne mu et de variance sigma au carré. On cherche l'espérance de la somme des carrés des écarts à la moyenne de l'échantillon.
+
+30
+00:05:40,341 --> 00:05:47,311
+On ajoute et on retire mu. L'écart à x barre devient l'écart à mu, moins l'écart de x barre à mu.
+
+31
+00:05:47,611 --> 00:06:05,358
+On élève au carré et on somme. Le double produit fait apparaître la somme des écarts à mu, qui vaut n fois x barre moins mu, par définition de x barre. Après simplification, il reste la somme des carrés des écarts à mu, moins n fois x barre moins mu, au carré.
+
+32
+00:06:05,658 --> 00:06:18,235
+On prend l'espérance du premier terme. Chaque carré d'écart à mu a pour espérance sigma au carré, c'est la définition de la variance, vidéo neuf. Avec n termes, on trouve n fois sigma au carré.
+
+33
+00:06:18,535 --> 00:06:32,374
+Puis celle du second terme. X barre a pour espérance mu, donc l'espérance du carré de son écart à mu est sa variance, sigma au carré sur n, vidéo onze. Multipliée par n, elle vaut sigma au carré.
+
+34
+00:06:32,674 --> 00:06:44,537
+La somme des carrés des écarts à x barre vaut donc en moyenne n moins un fois sigma au carré. Les écarts à x barre sont un peu trop petits, car x barre est au centre de ses propres données.
+
+35
+00:06:44,837 --> 00:06:56,345
+En divisant par n moins un, on retrouve exactement sigma au carré en moyenne. La variance empirique est sans biais. Diviser par n donnerait une variance trop petite en moyenne.
+
+36
+00:06:57,345 --> 00:07:08,425
+Vérifions-le sur un cas où l'on connaît tout. Une population de trois sinistres, de un, deux et six milliers d'euros. Sa vraie variance vaut quatre virgule soixante-sept.
+
+37
+00:07:08,725 --> 00:07:19,811
+On tire deux sinistres au hasard, avec remise. Il y a neuf échantillons possibles, tous aussi probables. Pour chacun, on calcule la variance en divisant par n.
+
+38
+00:07:20,111 --> 00:07:30,899
+La moyenne de ces neuf variances vaut deux virgule trente-trois, la moitié seulement de la vraie variance. Diviser par n vise trop bas, comme prévu par la démonstration.
+
+39
+00:07:31,199 --> 00:07:41,183
+En divisant par n moins un, c'est-à-dire par un, chaque variance double. Leur moyenne vaut quatre virgule soixante-sept, exactement la vraie variance.
+
+40
+00:07:42,183 --> 00:07:55,428
+Exemple résolu, tiré de la séance du site. Dix sinistres fictifs, de neuf cents à quatre mille huit cents euros. Leur somme vaut dix-neuf mille cinq cents euros, et leur moyenne mille neuf cent cinquante euros.
+
+41
+00:07:55,728 --> 00:08:10,256
+La somme des carrés des écarts à la moyenne vaut quinze millions cinq cent vingt-cinq mille. Divisée par neuf, n moins un, elle donne une variance d'un million sept cent vingt-cinq mille, et un écart-type s de mille trois cent treize euros trente-neuf.
+
+42
+00:08:10,556 --> 00:08:16,677
+L'erreur type de la moyenne vaut s divisé par racine de dix, soit quatre cent quinze euros trente-trois.
+
+43
+00:08:16,977 --> 00:08:29,690
+Avec deux erreurs types de chaque côté, comme la règle des deux écarts-types de la vidéo onze, la vraie moyenne est probablement entre mille cent vingt et deux mille sept cent quatre-vingts euros. Dix sinistres, c'est peu !
+
+44
+00:08:30,690 --> 00:08:40,051
+Erreur fréquente, confondre l'écart-type des sinistres et l'erreur type de la moyenne. On annoncerait une moyenne connue à plus ou moins deux mille six cents euros près.
+
+45
+00:08:40,351 --> 00:08:52,815
+Or s décrit l'éparpillement d'un sinistre à l'autre. La moyenne de dix sinistres est bien plus stable : son incertitude est l'erreur type, s divisé par racine de dix, quatre cent quinze euros trente-trois.
+
+46
+00:08:53,815 --> 00:09:12,108
+À toi de jouer ! Actu-Basics Assurance a compté les décès de son portefeuille de dix mille assurés pendant cinq ans, onze, quatorze, neuf, treize et seize. Calcule la moyenne, la variance empirique et l'erreur type de la moyenne. Mets la vidéo sur pause.
+
+47
+00:09:20,408 --> 00:09:29,293
+La somme vaut soixante-trois, donc la moyenne vaut douze virgule six décès par an, soit un taux de décès estimé de zéro virgule cent vingt-six pour cent.
+
+48
+00:09:29,593 --> 00:09:48,334
+Les carrés des écarts à douze virgule six valent deux virgule cinquante-six, un virgule nonante-six, douze virgule nonante-six, zéro virgule seize et onze virgule cinquante-six. Leur somme vaut vingt-neuf virgule deux. Divisée par quatre, n moins un, la variance vaut sept virgule trois.
+
+49
+00:09:48,634 --> 00:09:54,486
+L'écart-type vaut deux virgule septante, et racine de cinq vaut environ deux virgule vingt-quatre.
+
+50
+00:09:54,786 --> 00:10:03,976
+L'erreur type vaut un virgule vingt et un décès, soit près de dix pour cent de la moyenne. Avec cinq ans de données, le taux de décès reste incertain.
+
+51
+00:10:04,976 --> 00:10:13,730
+Passons au chapitre trois, la méthode des moments. Marvette a besoin d'une loi complète pour tarifer, pas seulement d'une moyenne.
+
+52
+00:10:14,030 --> 00:10:20,816
+Elle veut calculer des franchises et des plafonds, comme dans la vidéo treize. Il lui faut donc les paramètres de la loi.
+
+53
+00:10:21,816 --> 00:10:43,219
+Définition. La méthode des moments choisit les paramètres de la loi pour que ses moments égalent ceux de l'échantillon, avec une équation par paramètre. Pour un paramètre, on égale la moyenne de la loi à x barre. Pour deux paramètres, on égale aussi la variance de la loi à celle de l'échantillon, divisée par n par convention.
+
+54
+00:10:43,519 --> 00:11:00,733
+Dit simplement, on règle la loi pour qu'elle ait le même centre et la même dispersion que les données. Pour une exponentielle, dont la moyenne est thêta, on prend thêta chapeau égal à x barre. Pour une Poisson, dont la moyenne est lambda, on prend lambda chapeau égal à x barre.
+
+55
+00:11:01,733 --> 00:11:20,384
+Un fait réel, devenu célèbre. En mil huit cent nonante-huit, le statisticien Bortkiewicz a compté les soldats de cavalerie prussiens tués par un coup de sabot de cheval, sur deux cents corps d'armée-années. On trouve cent vingt-deux décès, soit une moyenne de zéro virgule soixante et un par corps et par an.
+
+56
+00:11:20,684 --> 00:11:37,897
+Calculons la variance avec la formule de la vidéo neuf, moyenne des carrés moins carré de la moyenne. La somme des carrés vaut cent nonante-six. La variance vaut cent nonante-six sur deux cents, moins zéro virgule soixante et un au carré, soit zéro virgule six cent huit.
+
+57
+00:11:38,197 --> 00:11:52,404
+Pour une loi de Poisson, la moyenne et la variance sont égales, vidéo neuf. Ici, elles sont presque égales, ce qui confirme le modèle. La méthode des moments donne lambda chapeau égal à zéro virgule soixante et un.
+
+58
+00:11:53,404 --> 00:12:12,770
+Définition. Pour alpha entier, la loi gamma de paramètres alpha et thêta est la loi d'une somme de alpha montants exponentiels indépendants, tous de moyenne thêta. Elle se prolonge à toute valeur positive de alpha, entière ou non. Avec alpha égal à un, on retrouve l'exponentielle de la vidéo dix.
+
+59
+00:12:13,070 --> 00:12:28,244
+Dit simplement, l'exponentielle a toujours son maximum en zéro, comme si les tout petits sinistres étaient les plus fréquents. La loi gamma, avec alpha plus grand que un, a sa bosse plus loin. Elle décrit mieux beaucoup de montants de sinistres.
+
+60
+00:12:29,244 --> 00:12:38,288
+Démonstration au tableau. Chaque montant exponentiel a pour moyenne thêta et pour variance thêta au carré, comme on l'a démontré dans la vidéo dix.
+
+61
+00:12:38,588 --> 00:12:58,927
+L'espérance d'une somme est la somme des espérances, vidéo onze : la moyenne de la loi gamma vaut alpha fois thêta. Les montants sont indépendants, donc les variances s'additionnent aussi, vidéo onze : sa variance vaut alpha fois thêta au carré. On admet que ces formules restent vraies pour alpha non entier.
+
+62
+00:12:59,227 --> 00:13:07,054
+La méthode des moments égale ces deux moments à ceux de l'échantillon. On obtient deux équations à deux inconnues, alpha et thêta.
+
+63
+00:13:07,354 --> 00:13:17,805
+On divise la seconde équation par la première. Les alpha se simplifient, ainsi qu'un thêta. Il reste thêta chapeau égal à la variance divisée par la moyenne.
+
+64
+00:13:18,105 --> 00:13:26,928
+On reporte dans la première équation. Alpha chapeau vaut la moyenne divisée par thêta chapeau, soit la moyenne au carré divisée par la variance.
+
+65
+00:13:27,928 --> 00:13:43,585
+Reprenons les dix sinistres d'Andrea. On les pose sur l'axe, puis on dessine leur histogramme. Leur moyenne vaut mille neuf cent cinquante euros. Leur variance, divisée par n cette fois, vaut un million cinq cent cinquante-deux mille cinq cents.
+
+66
+00:13:43,885 --> 00:14:03,082
+Essayons d'abord une exponentielle, avec thêta chapeau égal à la moyenne. Mais pour une exponentielle, l'écart-type est égal à la moyenne, mille neuf cent cinquante euros. Celui des données ne vaut que mille deux cent quarante-six euros. Et la courbe est la plus haute en zéro, là où il n'y a presque pas de sinistres.
+
+67
+00:14:03,382 --> 00:14:22,216
+Avec la loi gamma, thêta chapeau vaut la variance divisée par la moyenne, sept cent nonante-six euros quinze. Alpha chapeau vaut la moyenne au carré divisée par la variance, deux virgule quatre mille quatre cent nonante-trois, environ deux virgule quarante-cinq. Sa courbe a une bosse, comme l'histogramme.
+
+68
+00:14:22,516 --> 00:14:33,038
+Contrôle, alpha chapeau fois thêta chapeau redonne bien la moyenne, et alpha chapeau fois thêta chapeau au carré redonne la variance. Les deux moments sont respectés.
+
+69
+00:14:34,038 --> 00:14:45,707
+Erreur fréquente, inverser la fraction et prendre la moyenne divisée par la variance. On trouverait un thêta de zéro virgule zéro zéro un, absurde pour des sinistres de deux mille euros.
+
+70
+00:14:46,007 --> 00:14:59,290
+Le contrôle par les unités l'évite. La variance est en euros au carré, la moyenne en euros. Thêta, qui est une moyenne d'exponentielle, doit être en euros : c'est la variance divisée par la moyenne.
+
+71
+00:15:00,290 --> 00:15:15,213
+À toi de jouer ! Six sinistres fictifs, de cinq cents, mille trois cents, deux mille sept cents, neuf cents, mille six cents et trois mille euros. Ajuste une loi gamma par la méthode des moments. Mets la vidéo sur pause.
+
+72
+00:15:25,513 --> 00:15:31,361
+La somme vaut dix mille euros, donc la moyenne vaut mille six cent soixante-six euros soixante-sept.
+
+73
+00:15:31,661 --> 00:15:42,803
+La somme des carrés des écarts à la moyenne vaut environ quatre millions neuf cent trente-trois mille. Divisée par n, six, la variance vaut huit cent vingt-deux mille deux cent vingt-deux.
+
+74
+00:15:43,103 --> 00:15:49,302
+Thêta chapeau vaut la variance divisée par la moyenne, soit quatre cent nonante-trois euros trente-trois.
+
+75
+00:15:49,602 --> 00:16:01,727
+Alpha chapeau vaut la moyenne divisée par thêta chapeau, soit trois virgule trois sept huit quatre. Contrôle, alpha chapeau fois thêta chapeau redonne mille six cent soixante-six euros soixante-sept.
+
+76
+00:16:02,727 --> 00:16:10,947
+Passons au chapitre quatre, les limites de la méthode et le problème d'examen. La méthode des moments est simple et rapide.
+
+77
+00:16:11,247 --> 00:16:18,751
+Mais John met en garde Lina. Elle repose sur la variance des données, et quelques sinistres géants peuvent la faire bondir.
+
+78
+00:16:19,751 --> 00:16:30,467
+Un fait réel. Selon Assuralia, l'union des assureurs belges, un sinistre de responsabilité civile automobile coûte en moyenne quatre mille huit cent soixante-cinq euros.
+
+79
+00:16:30,767 --> 00:16:36,347
+Pourtant, huit cent quarante-deux sinistres ont dépassé cent vingt-cinq mille euros en deux mille vingt-cinq.
+
+80
+00:16:36,647 --> 00:16:54,575
+C'est plus de vingt-cinq fois le coût moyen. Avec une queue aussi épaisse, la variance de l'échantillon dépend de quelques sinistres énormes et change beaucoup d'une année à l'autre. Les estimations par les moments deviennent instables : c'est un point de départ, que la vidéo suivante améliorera.
+
+81
+00:16:55,575 --> 00:17:17,340
+Voici le problème de type examen du début. Cinq sinistres, de deux cents, huit cents, mille cinq cents, trois cents et mille deux cents euros. On ajuste une exponentielle par la méthode des moments. Avec une franchise de quatre cents euros et zéro virgule un sinistre par an, quels sont le taux d'élimination et la prime pure ? Mets la vidéo sur pause.
+
+82
+00:17:27,640 --> 00:17:37,450
+Pour une exponentielle, la méthode des moments donne thêta chapeau égal à la moyenne. La somme vaut quatre mille euros, donc thêta chapeau vaut huit cents euros.
+
+83
+00:17:37,750 --> 00:17:56,554
+On applique la formule démontrée dans la vidéo treize, avec la loi estimée. Le rapport d sur thêta chapeau vaut quatre cents sur huit cents, soit zéro virgule cinq. Le paiement moyen par sinistre vaut huit cents fois e puissance moins zéro virgule cinq, soit quatre cent quatre-vingt-cinq euros vingt-deux.
+
+84
+00:17:56,854 --> 00:18:04,847
+Le taux d'élimination des sinistres vaut un moins e puissance moins zéro virgule cinq, soit trente-neuf virgule trente-cinq pour cent.
+
+85
+00:18:05,147 --> 00:18:21,799
+La prime pure estimée vaut la fréquence fois le paiement moyen, zéro virgule un fois quatre cent quatre-vingt-cinq virgule vingt-deux. Elle vaut quarante-huit euros cinquante-deux. Bravo si tu l'as trouvée ! Avec cinq sinistres seulement, ce prix reste bien sûr très incertain.
+
+86
+00:18:22,799 --> 00:18:31,638
+Résumons. Un estimateur change avec l'échantillon. On le juge par son erreur quadratique moyenne, qui vaut la variance plus le carré du biais.
+
+87
+00:18:31,938 --> 00:18:40,059
+La variance empirique divise par n moins un, car les écarts à la moyenne de l'échantillon sont un peu trop petits. Elle est alors sans biais.
+
+88
+00:18:40,359 --> 00:18:47,989
+L'erreur type, s divisé par racine de n, mesure la précision de la moyenne, pas la dispersion des sinistres.
+
+89
+00:18:48,289 --> 00:19:02,088
+Enfin, la méthode des moments égale la moyenne et la variance de la loi à celles des données. Pour une loi gamma, thêta chapeau vaut la variance divisée par la moyenne, et alpha chapeau la moyenne au carré divisée par la variance.
+
+90
+00:19:03,088 --> 00:19:15,208
+À retenir, la méthode des moments règle la loi pour qu'elle ait la même moyenne et la même variance que les sinistres observés. C'est simple, mais fragile quand quelques sinistres géants dominent.
+
+91
+00:19:15,508 --> 00:19:39,516
+Et toi, voici ta question. Trois sinistres, de quatre cents, six cents et deux mille euros. On ajuste une exponentielle par la méthode des moments. Quelle est la probabilité qu'un sinistre dépasse trois mille euros ? Donne ta réponse en commentaire, avec ton calcul ! Si cette séance t'a aidé, clique sur j'aime, partage la vidéo et abonne-toi pour suivre le parcours actuariel.
+
+92
+00:19:39,816 --> 00:19:53,939
+Merci d'avoir suivi cette séance ! Dans la prochaine vidéo, le maximum de vraisemblance, tu découvriras une méthode plus puissante, qui cherche les paramètres rendant les données observées les plus probables. À très bientôt !
