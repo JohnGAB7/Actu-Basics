@@ -299,4 +299,114 @@ def sensibilite_taux(o, d):
     return [e_axes, e_courbe, e_points, e_carte]
 
 
-ASSURANCES = {f.__name__: f for f in (capital_differe, flux_deces, sensibilite_taux)}
+def rente_barres(o, d):
+    """Rente viagère due de 1 par an sur une petite table `l` (survivants aux âges `age`, `age` + 1, …) au taux `taux`
+    (%) : à chaque date k, une barre de hauteur k p (probabilité d'être en vie pour toucher le paiement) ; leur somme à
+    taux nul vaut 1 + e ; chaque barre est actualisée par v^k (capital différé kE) ; la somme donne la rente due ä.
+    Avec `differe` (n), les barres des dates n et plus changent de couleur : rente temporaire de n paiements, et rente
+    différée nE × ä(x + n). Étapes : frise ; survies ; actualisation ; somme (; découpage)."""
+    mn, lg = o.mn, o.lg
+    x0, y0, x1, y1 = o.zone
+    l = [float(v) for v in d["l"]]
+    a = int(d.get("age", 0))
+    i = float(d["taux"]) / 100
+    m = next((k for k, v in enumerate(l) if v <= 0), len(l))      # nombre de dates de paiement
+    nd = d.get("differe")
+    v = 1 / (1 + i)
+    p = [l[k] / l[0] for k in range(m)]
+    c = [v ** k * p[k] for k in range(m)]
+    ad = sum(c)
+    W = x1 - x0
+    xg = x0 + 0.55 * W
+    R = Repere(o, x0 + 100, y0 + 150, xg - 40, y1 - 120)
+    larg = (R.x1 - R.x0) / (m + 0.4)
+
+    def X(t):
+        return R.x0 + larg * (t + 0.6)
+
+    def Y(val):
+        return R.y(val, 0, 1.3)
+
+    s_lx = r"\quad ".join(rf"l_{{{a + k}}}={_num(l[k], lg, 0)}" for k in range(len(l)))
+    e_table = _ajuste(o, o.formule(s_lx, taille=44), W - 60)
+    e_table.move_to(o.px((x0 + x1) / 2, y0 + 40))
+    e_v = o.formule(rf"v=\dfrac{{1}}{{{_num(1 + i, lg, 2)}}}", taille=46)
+    e_v.move_to(o.px(R.x1 - 90, R.y0 - 10))
+    axe = mn.Arrow(o.px(R.x0 - 20, R.y1), o.px(R.x1 + 40, R.y1), color=ENCRE, stroke_width=TRAIT, buff=0,
+                   max_tip_length_to_length_ratio=0.04)
+    marques = mn.VGroup()
+    for t in range(m):
+        marques.add(mn.Line(o.px(X(t), R.y1 - 12), o.px(X(t), R.y1 + 12), color=ENCRE, stroke_width=5),
+                    o.texte(str(t), 30).move_to(o.px(X(t), R.y1 + 40)))
+    marques.add(o.texte(mots(lg, "date du paiement (années)", "payment date (years)"), 26, GRIS)
+                .move_to(o.px((R.x0 + R.x1) / 2, R.y1 + 82)))
+    bw = larg * 0.55
+    barres, ep, barres_v, ev = [], [], [], []
+    for k in range(m):
+        h = R.y1 - Y(p[k])
+        barres.append(mn.Rectangle(width=o.lg_px(bw), height=o.lg_px(max(h, 1)), color=BLEU, stroke_width=4,
+                                   fill_color=BLEU, fill_opacity=0.25).move_to(o.px(X(k), R.y1 - h / 2)))
+        ep.append(o.formule(_num(p[k], lg, 2), taille=40, couleur=BLEU).move_to(o.px(X(k), R.y1 - h - 30)))
+        hv = R.y1 - Y(c[k])
+        barres_v.append(mn.Rectangle(width=o.lg_px(bw * 0.7), height=o.lg_px(max(hv, 1)), color=ENCRE,
+                                     stroke_width=3, fill_color=OR, fill_opacity=1)
+                        .move_to(o.px(X(k), R.y1 - hv / 2)))
+        ev.append(o.formule(rf"\times v^{{{k}}}", taille=36, couleur=ALERTE).move_to(o.px(X(k), R.y1 - h - 72)))
+    xc = xg + (x1 - xg) / 2
+    lr = x1 - xg - 30
+    somme0 = _ajuste(o, o.formule(rf"i=0:\ {'+'.join(_num(x, lg, 2) for x in p)}={_num(sum(p), lg, 2)}=1+e_{{{a}}}",
+                                  taille=44, couleur=BLEU), lr)
+    somme0.move_to(o.px(xc, y0 + 120))
+    lignes = [_ajuste(o, o.formule(rf"v^{{{k}}}\times{_num(p[k], lg, 2)}={_num(c[k], lg, 5)}", taille=46), lr)
+              for k in range(m)]
+    pas = min(66, (0.5 * (y1 - y0)) / max(m, 1))
+    for k, li in enumerate(lignes):
+        li.move_to(o.px(xc, y0 + 200 + k * pas))
+    nom = rf"\ddot{{a}}_{{{a}}}"
+    somme = _ajuste(o, o.carte(o.formule(rf"{nom}\approx{_num(ad, lg, 4)}", taille=60), fond=OR), lr)
+    somme.move_to(o.px(xc, y0 + 200 + m * pas + 30))
+    extra = []
+    if nd is not None:
+        temp = sum(c[:nd])
+        En = c[nd]
+        ad_n = sum(v ** k * l[nd + k] / l[nd] for k in range(m - nd))
+        coul = [mn.AnimationGroup(barres_v[k].animate.set_fill(GRIS, 1)) for k in range(nd, m)]
+        crochet = mn.Brace(mn.VGroup(*barres_v[nd:]), direction=mn.UP, color=ALERTE)
+        crochet.next_to(mn.VGroup(*ep[nd:]), mn.UP, buff=o.lg_px(50))
+        e_cro = o.texte(mots(lg, "rente différée", "deferred annuity"), 28, ALERTE)
+        e_cro.next_to(crochet, mn.UP, buff=o.lg_px(6))
+        f1 = _ajuste(o, o.formule(rf"\ddot{{a}}_{{{a}:\overline{{{nd}}}|}}={_num(temp, lg, 4)}", taille=48), lr)
+        f2 = _ajuste(o, o.formule(rf"{{}}_{{{nd}|}}\ddot{{a}}_{{{a}}}={_num(En, lg, 4)}\times{_num(ad_n, lg, 4)}"
+                                  rf"={_num(En * ad_n, lg, 4)}", taille=48, couleur=ALERTE), lr)
+        f1.move_to(somme.get_center() + mn.DOWN * o.lg_px(105))
+        f2.move_to(f1.get_center() + mn.DOWN * o.lg_px(75))
+        extra = [coul, crochet, e_cro, f1, f2]
+    for mob in (e_table, e_v, somme0, somme, *lignes, *ep, *ev, *extra[1:]):
+        o.dans_zone(mob)
+
+    def e_frise():
+        return o.Suite([[mn.Write(e_table)], [mn.Create(axe), mn.FadeIn(marques)], [mn.Write(e_v)]])
+
+    def e_survies():
+        return o.Suite([[mn.LaggedStart(*[mn.AnimationGroup(mn.GrowFromEdge(b, mn.DOWN), mn.FadeIn(t))
+                                          for b, t in zip(barres, ep)], lag_ratio=0.5)], [mn.Write(somme0)]])
+
+    def e_actualisation():
+        return o.Suite([[mn.LaggedStart(*[mn.AnimationGroup(mn.FadeIn(e), mn.GrowFromEdge(b, mn.DOWN))
+                                          for e, b in zip(ev, barres_v)], lag_ratio=0.5)],
+                        [mn.LaggedStart(*[mn.Write(li) for li in lignes], lag_ratio=0.4)]])
+
+    def e_somme():
+        return o.Suite([[mn.FadeIn(somme, scale=1.15)], 0.5])
+
+    etapes = [e_frise, e_survies, e_actualisation, e_somme]
+    if nd is not None:
+        coul, crochet, e_cro, f1, f2 = extra
+
+        def e_decoupage():
+            return o.Suite([[*coul, mn.GrowFromCenter(crochet), mn.FadeIn(e_cro)], [mn.Write(f1), mn.Write(f2)], 1.0])
+        etapes.append(e_decoupage)
+    return etapes
+
+
+ASSURANCES = {f.__name__: f for f in (capital_differe, flux_deces, sensibilite_taux, rente_barres)}
