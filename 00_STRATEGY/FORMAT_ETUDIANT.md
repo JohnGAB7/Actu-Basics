@@ -50,6 +50,8 @@ Consigne de JG : « la vectorisation est appliquée pour embellir, les démonstr
 
 **Sans bruit (DEC-123, JG, 25/12/2026).** L'écriture à la craie ou au crayon est silencieuse : aucun son de craie ni de crayon. « Juste écrire, c'est bon. »
 
+**Facile à suivre (DEC-124, JG, 25/12/2026, prochaines vidéos seulement).** Dans une démonstration au tableau : le but est visible dès le début ; un terme clé garde sa couleur de ligne en ligne (deux ou trois couleurs au plus) ; il est barré quand il s'annule ou se simplifie ; la justification est écrite à côté de la ligne (« vidéo 7 », « carré d'une différence ») ; une formule trop longue est coupée en rangées lisibles sur téléphone (`--verifier` les signale). Options de la page `demonstration` : `docs/technique/style-manga.md`.
+
 **Contrôle avant rendu.** Chaque formule importante d'une vidéo est démontrée à la main au moins une fois, quand la démonstration est à la portée du niveau visé (sinon la formule est « admise » et dite comme telle) ; chaque ligne de calcul s'écrit au moment où la voix la dit ; chaque chapitre a au moins une animation (vectorielle ou écrite à la main). Détails techniques : `docs/technique/style-manga.md`, section « Écrit à la main ».
 
 ### Écrire les produits et ne rien supposer connu dans une démonstration (DEC-120, JG, 24/12/2026)

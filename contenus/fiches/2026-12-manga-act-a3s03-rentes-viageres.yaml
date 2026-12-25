@@ -1,0 +1,700 @@
+# Parcours actuariel (DEC-086), vidéo 20 : séance A3 s03 « Rentes viagères ».
+# BROUILLON. Écrite le 25/12/2026 par le fil « Concevoir les leçons » (tout le Parcours actuariel à ce fil, Shorts
+# compris ; suite du parcours sans attendre la validation entre vidéos, JG du 24/12 ; séance du site écrite d'abord,
+# PR #407, choix du coordinateur du 25/12).
+# Règles appliquées : DEC-119 (démonstrations à la craie ligne par ligne, calculs au crayon, graphiques en vectoriel),
+# DEC-120 (signe × entre les expressions, aucune étape supposée connue), DEC-123 (écriture silencieuse).
+# Source de la matière : séance du site labs/contenus/actuariat/a3/s03.yaml (table MK, taux technique fictif de 2,5 % ;
+# table jouet 100, 90, 60, 20, 0 à 5 % ; exemples et exercices).
+# Neuf dans la vidéo : animation vectorielle `rente_barres` (barres de survie, actualisées une à une, somme, puis
+# découpage en rente temporaire et rente différée) ; démonstrations écrites de la rente comme somme de capitaux
+# différés, de la rente différée, de la rente immédiate, de ä = (1 − A) ÷ d et de la variance d'une rente.
+# Compétences : calculer une rente viagère due, temporaire, différée et immédiate, passer de la rente à la vie entière
+# par ä = (1 − A) ÷ d, calculer le capital d'une retraite et la variance de la valeur actualisée d'une rente.
+# Prérequis enseignés avant : vidéo 3 (annuité certaine due, taux d'escompte d), vidéo 9 (espérance, variance, Var(aX + b)),
+# vidéo 18 (table, survie, K(x), espérance de vie abrégée), vidéo 19 (capital différé, vie entière, ²A).
+# Vidéo précédente : « Valeur actuelle d'une assurance » (A3 s02). Vidéo suivante : à venir (A3 s04).
+# Fil rouge : Marvette prépare sa retraite chez Actu-Basics Assurance, entreprise fictive.
+# Voix narratrice (DEC-088) : elle parle des personnages, jamais en leur nom ; bouches immobiles.
+id: 2026-12-manga-act-a3s03-rentes-viageres
+type_fiche: manga
+langues: [fr, en]
+competence:
+  fr: "Calculer une rente viagère due, temporaire, différée ou immédiate, la relier à la vie entière par ä = (1 − A) ÷ d, et calculer le capital d'une retraite et la variance d'une rente"
+  en: "Compute a life annuity-due, temporary, deferred or immediate, link it to whole life insurance through ä = (1 − A) ÷ d, and compute the capital of a pension and the variance of an annuity"
+validation:
+  statut: brouillon
+
+editions:
+  fr:
+    titre: "Rentes viagères : rente due, différée, immédiate, ä = (1 − A)/d | Parcours actuariel 20"
+    miniature: "Retraite : 132 367 €"
+    description: >-
+      Séance A3 s03 du Parcours actuariel, du niveau bac jusqu'aux examens professionnels d'actuariat (examen FAM de la
+      Society of Actuaries). Combien faut-il réunir aujourd'hui pour verser une retraite à vie ? Tu vois une rente
+      viagère se construire barre par barre, chaque anniversaire étant un capital différé, tu démontres au tableau les
+      formules de la rente temporaire, de la rente différée et de la rente immédiate, puis le lien exact avec la vie
+      entière, ä = (1 − A) ÷ d. Tu chiffres la retraite de Marvette et tu calcules le risque d'une rente comme à
+      l'examen. Exemples fictifs d'Actu-Basics Assurance, entreprise fictive. Définitions formelles, démonstrations
+      écrites à la main, exemples résolus pas à pas, erreurs fréquentes et exercices corrigés jusqu'au type examen.
+    hashtags: ["#actuariat", "#retraite", "#renteviagere", "#examenFAM", "#manga"]
+  en:
+    titre: "Life annuities: annuity-due, deferred, immediate, ä = (1 − A)/d | Actuarial path 20"
+    miniature: "Pension: €132,367"
+    description: >-
+      Session A3 s03 of the Actuarial path, from high school to professional actuarial exams (Society of Actuaries Exam
+      FAM). How much must be gathered today to pay a pension for life? You watch a life annuity being built bar by bar,
+      each birthday being a pure endowment, prove on the blackboard the formulas of the temporary, deferred and
+      immediate annuities, then the exact link with whole life insurance, ä = (1 − A) ÷ d. You price Marvette's pension
+      and compute the risk of an annuity as in the exam. Fictional examples from Actu-Basics Insurance, a fictional
+      company. Formal definitions, handwritten proofs, worked examples step by step, common mistakes and solved
+      exercises up to exam level.
+    hashtags: ["#actuarial", "#retirement", "#lifeannuity", "#examFAM", "#manga"]
+
+pages:
+  # ------------------------------------------------------------------ ouverture
+  - type: scene
+    decor: bureau-assurance
+    decor_trace: true
+    ambiance: bureau
+    bruitages: [{nom: jingle, a: [-1, 0.0], volume: 2.5}]
+    pause_debut: 3.0
+    opacite_decor: 0.65
+    profondeur: 30
+    objets: [{nom: tirelire, x: 1000, y: 620, hauteur: 240, anim: trace, a: [1, 0.2]}]
+    persos: [{nom: john-salue, x: 330, hauteur: 600}, {nom: marvette-reflechie, x: 1620, hauteur: 560, a: [1, 0.0]}]
+    bulles:
+      - {texte: {fr: "12 000 € par an, jusqu'à la fin ?", en: "€12,000 a year, until the end?"}, x: 1000, y: 210, largeur: 620, a: [2, 0.2], queue: [0.8, 1.2]}
+    cartouche: {texte: {fr: "Un paiement chaque année, tant que l'on vit", en: "One payment every year, as long as one lives"}, a: [3, 0.0]}
+    voix:
+      fr: ["Bonjour et bienvenue dans le parcours actuariel d'Actu-Basics ! Avec John, notre actuaire, on continue le module sur l'assurance vie.",
+           "Chez Actu-Basics Assurance, une entreprise fictive, Marvette a soixante-cinq ans. Elle voudrait toucher douze mille euros chaque année, tant qu'elle sera en vie.",
+           "Personne ne sait combien de paiements il y aura : cela dépend de la durée de sa vie. Combien l'assureur doit-il réunir aujourd'hui pour tenir cette promesse ?",
+           "Dans cette séance, on calcule la valeur des rentes viagères, on démontre leur lien exact avec l'assurance vie entière, et on mesure leur risque."]
+      en: ["Hello and welcome to the Actu-Basics actuarial path! With John, our actuary, we continue the module on life insurance.",
+           "At Actu-Basics Insurance, a fictional company, Marvette is sixty-five. She would like to receive twelve thousand euros every year, as long as she is alive.",
+           "Nobody knows how many payments there will be: it depends on how long she lives. How much must the insurer gather today to keep this promise?",
+           "In this session, we compute the value of life annuities, prove their exact link with whole life insurance, and measure their risk."]
+
+  - type: scene
+    titre: {fr: "LA QUESTION D'EXAMEN", en: "THE EXAM QUESTION"}
+    decor: bureau-assurance
+    opacite_decor: 0.3
+    x_liste: 640
+    liste:
+      - {texte: {fr: "Table : l(0) = 100, l(1) = 90, l(2) = 60, l(3) = 20, l(4) = 0", en: "Table: l(0) = 100, l(1) = 90, l(2) = 60, l(3) = 20, l(4) = 0"}, a: [0, 0.4]}
+      - {texte: {fr: "Taux 5 % · rente viagère due de 1 par an à l'âge 0", en: "Rate 5% · life annuity-due of 1 a year at age 0"}, a: [0, 2.0]}
+      - {texte: {fr: "Valeur actuelle ? Écart type de la valeur actualisée ?", en: "Present value? Standard deviation of the present value?"}, a: [1, 0.1]}
+    persos: [{nom: cubo-montre, x: 1700, hauteur: 380}]
+    voix:
+      fr: ["À la fin de cette vidéo, tu sauras résoudre ce problème de type examen. Reprenons la petite table de la vidéo dix-neuf : cent naissances, puis nonante, soixante, vingt et zéro survivants. Le taux est de cinq pour cent, et le contrat est une rente viagère qui verse un chaque année, dès la naissance, tant que l'assuré vit.",
+           "Que vaut cette rente aujourd'hui ? Et quel est l'écart type de sa valeur actualisée ? On le résoudra ensemble à la fin."]
+      en: ["By the end of this video, you will solve this exam-style problem. Let us take the small table of video nineteen again: one hundred births, then ninety, sixty, twenty and zero survivors. The rate is five percent, and the contract is a life annuity that pays one every year, from birth, as long as the policyholder lives.",
+           "What is this annuity worth today? And what is the standard deviation of its present value? We will solve it together at the end."]
+
+  - type: scene
+    decor: bureau-assurance
+    opacite_decor: 0.35
+    persos: [{nom: cubo-face, x: 960, hauteur: 520}]
+    bulles: [{texte: {fr: "Prérequis : vidéos 3, 9, 18 et 19 !", en: "Prerequisite: videos 3, 9, 18 and 19!"}, x: 960, y: 230, largeur: 640, a: [0, 0.2]}]
+    voix:
+      fr: ["Pour cette séance, il te faut l'annuité certaine et le taux d'escompte de la vidéo trois, l'espérance et la variance de la vidéo neuf, la table de mortalité de la vidéo dix-huit, et le capital différé et la vie entière de la vidéo dix-neuf. Tout le reste sera défini ici."]
+      en: ["For this session, you need the annuity certain and the discount rate from video three, expectation and variance from video nine, the life table from video eighteen, and the pure endowment and whole life insurance from video nineteen. Everything else will be defined here."]
+
+  - type: scene
+    titre: {fr: "AU PROGRAMME", en: "WHAT YOU WILL LEARN"}
+    x_liste: 880
+    liste:
+      - {texte: {fr: "La rente viagère due", en: "The life annuity-due"}, a: [1, 0.0]}
+      - {texte: {fr: "Rentes temporaire, différée et immédiate", en: "Temporary, deferred and immediate annuities"}, a: [2, 0.0]}
+      - {texte: {fr: "Le lien avec la vie entière", en: "The link with whole life insurance"}, a: [3, 0.0]}
+      - {texte: {fr: "Le risque d'une rente", en: "The risk of an annuity"}, a: [4, 0.0]}
+    persos: [{nom: john-presente, x: 370, hauteur: 520}]
+    voix:
+      fr: ["Voici les quatre chapitres de cette séance.",
+           "Un, la rente viagère due, qui paie dès aujourd'hui puis à chaque anniversaire.",
+           "Deux, la rente temporaire, la rente différée et la rente immédiate.",
+           "Trois, le lien exact entre une rente et une assurance vie entière, et le capital d'une retraite.",
+           "Quatre, la variance de la valeur actualisée d'une rente, pour mesurer le risque d'un seul rentier."]
+      en: ["Here are the four chapters of this session.",
+           "One, the life annuity-due, which pays from today and then on each birthday.",
+           "Two, the temporary annuity, the deferred annuity and the annuity-immediate.",
+           "Three, the exact link between an annuity and a whole life insurance, and the capital of a pension.",
+           "Four, the variance of the present value of an annuity, to measure the risk of a single annuitant."]
+
+  # ------------------------------------------------------------------ chapitre 1 · rente due
+  - type: scene
+    titre: {fr: "CHAPITRE 1", en: "CHAPTER 1"}
+    sous_titre: {fr: "la rente viagère due", en: "the life annuity-due"}
+    decor: salle-de-classe
+    decor_trace: true
+    ambiance: salle-de-classe
+    profondeur: 24
+    objets: [{nom: pieces, x: 1000, y: 620, hauteur: 220, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: john-prof-presente, x: 330, hauteur: 560}]
+    bulles: [{texte: {fr: "Chaque paiement est un capital différé", en: "Each payment is a pure endowment"}, x: 1320, y: 320, largeur: 560, a: [1, 0.3]}]
+    voix:
+      fr: ["Passons au chapitre un, la rente viagère. Dans la vidéo trois, l'annuité certaine versait un montant chaque année, à coup sûr, pendant une durée fixée.",
+           "Ici, chaque paiement n'a lieu que si l'assuré est encore en vie. Chaque paiement ressemble donc au capital différé de la vidéo dix-neuf."]
+      en: ["Let us move on to chapter one, the life annuity. In video three, the annuity certain paid an amount every year, for sure, over a fixed term.",
+           "Here, each payment only takes place if the policyholder is still alive. So each payment looks like the pure endowment of video nineteen."]
+
+  - type: definition
+    style: tableau
+    perso_parle: false
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "rente viagère due", en: "life annuity-due"}
+    hypotheses:
+      fr: "La rente viagère due verse 1 aujourd'hui, puis 1 à chaque anniversaire, tant que l'assuré d'âge x est en vie.\nLe paiement de la date k a lieu avec la probabilité k p(x), et vaut aujourd'hui v puissance k :"
+      en: "The life annuity-due pays 1 today, then 1 on each birthday, as long as the policyholder aged x is alive.\nThe payment at date k takes place with probability k p(x), and is worth v to the k today:"
+    formule: '\ddot{a}_{x}=\sum_{k=0}^{\omega-x-1}v^{k}\times{}_{k}p_{x}=\sum_{k=0}^{\omega-x-1}{}_{k}E_{x}'
+    lecture: {fr: "Les deux points sur le a : paiements en début d'année", en: "The two dots on the a: payments at the start of the year"}
+    voix:
+      fr: ["Définition. La rente viagère due verse un aujourd'hui, puis un à chaque anniversaire, tant que l'assuré d'âge x est en vie. Le mot due veut dire que les paiements ont lieu en début d'année. Le paiement de la date k n'a lieu que si l'assuré vit encore à x plus k, ce qui a la probabilité k p x. Il vaut aujourd'hui v puissance k. La valeur de la rente, notée a deux points x, est la somme, pour k de zéro jusqu'à la fin de la table, de v puissance k fois k p x.",
+           "Dit simplement, la rente est une pile de capitaux différés, un par anniversaire. Le premier vaut un, car le paiement d'aujourd'hui est sûr ; les suivants sont de plus en plus petits, car il faut survivre et attendre plus longtemps."]
+      en: ["Definition. The life annuity-due pays one today, then one on each birthday, as long as the policyholder aged x is alive. The word due means that payments take place at the start of the year. The payment at date k only takes place if the policyholder is still alive at x plus k, which has probability k p x. It is worth v to the power k today. The value of the annuity, written a double dot x, is the sum, for k from zero to the end of the table, of v to the power k times k p x.",
+           "Put simply, the annuity is a stack of pure endowments, one per birthday. The first is worth one, because today's payment is certain; the next ones get smaller and smaller, because one must survive and wait longer."]
+
+  - type: demonstration
+    sous_titre: {fr: "une rente, c'est une somme de capitaux différés", en: "an annuity is a sum of pure endowments"}
+    enonce: {fr: "Rente due de 1 par an à l'âge x. Y est la valeur actualisée de tous les paiements reçus.", en: "Annuity-due of 1 a year at age x. Y is the discounted value of all the payments received."}
+    lignes:
+      - {tex: {fr: 'Y=\sum_{k\geq 0}v^{k}\times I_{k}\qquad I_{k}=1\ \text{si vivant à }x+k,\ 0\ \text{sinon}', en: 'Y=\sum_{k\geq 0}v^{k}\times I_{k}\qquad I_{k}=1\ \text{if alive at }x+k,\ 0\ \text{otherwise}'}}
+      - {tex: 'E(I_{k})=1\times{}_{k}p_{x}+0\times{}_{k}q_{x}={}_{k}p_{x}'}
+      - {tex: 'E(Y)=\sum_{k\geq 0}v^{k}\times E(I_{k})'}
+      - {tex: '\ddot{a}_{x}=\sum_{k\geq 0}v^{k}\times{}_{k}p_{x}=\sum_{k\geq 0}{}_{k}E_{x}', encadre: true}
+    voix:
+      fr: ["Démonstration au tableau. On note I k un indicateur : il vaut un si l'assuré est en vie à x plus k, et zéro sinon. Le paiement de la date k vaut alors v puissance k fois I k, et la valeur actualisée de toute la rente, Y, est la somme de ces termes.",
+           "L'espérance d'une variable à deux valeurs, vidéo neuf, est la somme de chaque valeur fois sa probabilité : un fois k p x, plus zéro fois k q x. L'espérance de I k est donc la probabilité de survie k p x, de la vidéo dix-huit.",
+           "L'espérance d'une somme est la somme des espérances, vidéo neuf, et une constante comme v puissance k sort de l'espérance. On peut donc prendre l'espérance terme à terme.",
+           "On remplace l'espérance de I k par k p x. La rente due vaut la somme des v puissance k fois k p x : chaque terme est le capital différé k E x de la vidéo dix-neuf."]
+      en: ["Proof on the blackboard. We write I k for an indicator: it equals one if the policyholder is alive at x plus k, and zero otherwise. The payment at date k is then worth v to the power k times I k, and the discounted value of the whole annuity, Y, is the sum of these terms.",
+           "The expectation of a variable with two values, video nine, is the sum of each value times its probability: one times k p x, plus zero times k q x. So the expectation of I k is the survival probability k p x, from video eighteen.",
+           "The expectation of a sum is the sum of the expectations, video nine, and a constant like v to the power k comes out of the expectation. So we can take the expectation term by term.",
+           "We replace the expectation of I k with k p x. The annuity-due is the sum of v to the k times k p x: each term is the pure endowment k E x of video nineteen."]
+
+  - type: vecto
+    titre: {fr: "EXEMPLE 1.1", en: "EXAMPLE 1.1"}
+    sous_titre: {fr: "la table jouet : la rente barre par barre", en: "the toy table: the annuity bar by bar"}
+    animation: rente_barres
+    pleine: true
+    donnees: {l: [100, 90, 60, 20, 0], age: 0, taux: 5}
+    voix:
+      fr: ["Voyons-le sur la table jouet, à cinq pour cent. Une rente due de un par an est souscrite à la naissance. Les paiements peuvent avoir lieu aux dates zéro, un, deux et trois ; à quatre ans, plus personne n'est en vie.",
+           "Chaque barre bleue est la probabilité d'être en vie pour toucher le paiement : un, puis zéro virgule neuf, zéro virgule six et zéro virgule deux. Sans actualisation, leur somme vaut deux virgule sept : un plus l'espérance de vie abrégée de la vidéo dix-huit, qui valait un virgule sept.",
+           "On actualise chaque barre à sa date, avec v puissance k. Le paiement de la date zéro reste un. Celui de la date un devient zéro virgule huit cinq sept un quatre, celui de la date deux zéro virgule cinq quatre quatre deux deux, celui de la date trois zéro virgule un sept deux sept sept.",
+           "La somme des barres dorées donne la rente : environ deux virgule cinq mille sept cent quarante et un. Un euro par an à vie, dès la naissance, vaut aujourd'hui environ deux euros cinquante-sept."]
+      en: ["Let us see it on the toy table, at five percent. An annuity-due of one a year is taken out at birth. Payments can take place at dates zero, one, two and three; at four years, nobody is alive any more.",
+           "Each blue bar is the probability of being alive to receive the payment: one, then zero point nine, zero point six and zero point two. Without discounting, their sum is two point seven: one plus the curtate life expectancy of video eighteen, which was one point seven.",
+           "We discount each bar to its date, with v to the power k. The payment at date zero stays one. The one at date one becomes zero point eight five seven one four, the one at date two zero point five four four two two, the one at date three zero point one seven two seven seven.",
+           "The sum of the gold bars gives the annuity: about two point five seven four one. One euro a year for life, from birth, is worth about two euros fifty-seven today."]
+
+  - type: calcul
+    ecriture: main
+    titre: {fr: "EXEMPLE 1.2", en: "EXAMPLE 1.2"}
+    sous_titre: {fr: "rente due de 3 ans pour Marvette, 2,5 %", en: "3-year annuity-due for Marvette, 2.5%"}
+    cartouche: {fr: "Table : l(65) = 716 046, l(66) = 695 175, l(67) = 672 905", en: "Table: l(65) = 716,046, l(66) = 695,175, l(67) = 672,905"}
+    taille: 46
+    lignes:
+      - {tex: {fr: '\text{date 1 : }0{,}97561\times 695\,175\div 716\,046=0{,}94717', en: '\text{date 1: }0.97561\times 695{,}175\div 716{,}046=0.94717'}, a: [1, 0.2]}
+      - {tex: {fr: '\text{date 2 : }0{,}95181\times 672\,905\div 716\,046=0{,}89447', en: '\text{date 2: }0.95181\times 672{,}905\div 716{,}046=0.89447'}, a: [2, 0.2]}
+      - {tex: {fr: '\ddot{a}_{65:\overline{3}|}=1+0{,}94717+0{,}89447=2{,}84164', en: '\ddot{a}_{65:\overline{3}|}=1+0.94717+0.89447=2.84164'}, a: [3, 0.2]}
+    resultat: {tex: {fr: '2{,}8416', en: '2.8416'}, a: [3, 0.6]}
+    verification:
+      a: [3, 0.55]
+      bulle: {fr: "Sans décès : 2,9274", en: "Without death: 2.9274"}
+    voix:
+      fr: ["Exemple résolu, avec la table du parcours, au taux de deux virgule cinq pour cent. Marvette touche un euro par an pendant trois ans, en début d'année, tant qu'elle vit. Le paiement de la date zéro, aujourd'hui, est sûr : il vaut un.",
+           "Date un : v vaut zéro virgule neuf sept cinq six un, et la survie d'un an vaut six cent nonante-cinq mille cent septante-cinq divisé par sept cent seize mille quarante-six. Le produit vaut zéro virgule neuf quatre sept un sept.",
+           "Date deux : v au carré vaut zéro virgule neuf cinq un huit un, et la survie de deux ans vaut six cent septante-deux mille neuf cent cinq divisé par sept cent seize mille quarante-six. Le produit vaut zéro virgule huit neuf quatre quatre sept.",
+           "La rente temporaire de trois ans vaut un plus zéro virgule neuf quatre sept un sept plus zéro virgule huit neuf quatre quatre sept, soit deux virgule huit quatre un six. Sans risque de décès, l'annuité certaine de la vidéo trois vaudrait deux virgule neuf deux sept quatre : la survie retire un peu de valeur."]
+      en: ["Worked example, with the path's table, at a rate of two point five percent. Marvette receives one euro a year for three years, at the start of the year, as long as she lives. The payment at date zero, today, is certain: it is worth one.",
+           "Date one: v is zero point nine seven five six one, and one-year survival is six hundred and ninety-five thousand one hundred and seventy-five divided by seven hundred and sixteen thousand and forty-six. The product is zero point nine four seven one seven.",
+           "Date two: v squared is zero point nine five one eight one, and two-year survival is six hundred and seventy-two thousand nine hundred and five divided by seven hundred and sixteen thousand and forty-six. The product is zero point eight nine four four seven.",
+           "The three-year temporary annuity is one plus zero point nine four seven one seven plus zero point eight nine four four seven, which is two point eight four one six. Without death risk, the annuity certain of video three would be two point nine two seven four: survival removes a little value."]
+
+  - type: erreur
+    titre: {fr: "ERREUR FRÉQUENTE", en: "COMMON MISTAKE"}
+    bulle: {fr: "Et le paiement d'aujourd'hui ?", en: "And today's payment?"}
+    faux: {fr: '\ddot{a}_{65:\overline{3}|}=0{,}94717+0{,}89447=1{,}8416', en: '\ddot{a}_{65:\overline{3}|}=0.94717+0.89447=1.8416'}
+    explication: {fr: '\text{la rente due paie aussi à la date 0, à coup sûr}', en: '\text{the annuity-due also pays at date 0, for sure}'}
+    cartouche: {fr: "Rente due : le premier terme vaut toujours 1.", en: "Annuity-due: the first term is always 1."}
+    correction: {fr: '\ddot{a}_{65:\overline{3}|}=1+0{,}94717+0{,}89447=2{,}8416', en: '\ddot{a}_{65:\overline{3}|}=1+0.94717+0.89447=2.8416'}
+    voix:
+      fr: ["Erreur fréquente. On commence la somme à la date un, comme si le premier paiement devait attendre un an. On trouve un virgule huit quatre un six, mais une rente due paie aussi aujourd'hui, à la date zéro.",
+           "Ce paiement est sûr et n'est pas actualisé : il vaut un. La bonne valeur est deux virgule huit quatre un six."]
+      en: ["Common mistake. We start the sum at date one, as if the first payment had to wait a year. We get one point eight four one six, but an annuity-due also pays today, at date zero.",
+           "This payment is certain and not discounted: it is worth one. The correct value is two point eight four one six."]
+
+  - type: exercice
+    ecriture: main
+    sous_titre: {fr: "exercice 1.1 · application", en: "exercise 1.1 · application"}
+    pause: 8
+    enonce:
+      fr: "p(x) = 0,98 et 2p(x) = 0,95 ; taux 4 %.\nValeur d'une rente due de 100 € par an pendant 3 ans, tant que l'assuré vit ?"
+      en: "p(x) = 0.98 and 2p(x) = 0.95; rate 4%.\nValue of an annuity-due of €100 a year for 3 years, as long as the policyholder lives?"
+    lignes:
+      - {tex: {fr: '\ddot{a}_{x:\overline{3}|}=1+0{,}98\div 1{,}04+0{,}95\div 1{,}04^{2}', en: '\ddot{a}_{x:\overline{3}|}=1+0.98\div 1.04+0.95\div 1.04^{2}'}, a: [1, 0.3]}
+      - {tex: {fr: '=1+0{,}94231+0{,}87833=2{,}82064', en: '=1+0.94231+0.87833=2.82064'}, a: [2, 0.3]}
+      - {tex: {fr: '100\times 2{,}82064=282{,}06\ \text{€}', en: '100\times 2.82064=\text{€}282.06'}, a: [3, 0.3]}
+    resultat: {tex: {fr: '282{,}06\ \text{€}', en: '\text{€}282.06'}}
+    voix:
+      fr: ["À toi de jouer ! La probabilité de vivre encore un an vaut zéro virgule neuf huit, et celle de vivre encore deux ans zéro virgule neuf cinq. Le taux est de quatre pour cent. Que vaut une rente due de cent euros par an pendant trois ans, tant que l'assuré vit ? Mets la vidéo sur pause.",
+           "Trois paiements, aux dates zéro, un et deux. Le premier vaut un ; le deuxième, zéro virgule neuf huit divisé par un virgule zéro quatre ; le troisième, zéro virgule neuf cinq divisé par un virgule zéro quatre au carré.",
+           "Cela fait un plus zéro virgule neuf quatre deux trois un plus zéro virgule huit sept huit trois trois, soit deux virgule huit deux zéro six quatre.",
+           "Pour cent euros par an, la rente vaut cent fois deux virgule huit deux zéro six quatre, soit deux cent quatre-vingt-deux euros et six centimes.",
+           "Le premier paiement est sûr, les suivants sont des capitaux différés. Bravo si tu as trouvé !"]
+      en: ["Your turn! The probability of living one more year is zero point nine eight, and that of living two more years zero point nine five. The rate is four percent. What is an annuity-due of one hundred euros a year for three years worth, as long as the policyholder lives? Pause the video.",
+           "Three payments, at dates zero, one and two. The first is worth one; the second, zero point nine eight divided by one point zero four; the third, zero point nine five divided by one point zero four squared.",
+           "That makes one plus zero point nine four two three one plus zero point eight seven eight three three, which is two point eight two zero six four.",
+           "For one hundred euros a year, the annuity is worth one hundred times two point eight two zero six four, which is two hundred and eighty-two euros and six cents.",
+           "The first payment is certain, the next ones are pure endowments. Well done if you found it!"]
+
+  # ------------------------------------------------------------------ chapitre 2 · temporaire, différée, immédiate
+  - type: scene
+    titre: {fr: "CHAPITRE 2", en: "CHAPTER 2"}
+    sous_titre: {fr: "rentes temporaire, différée et immédiate", en: "temporary, deferred and immediate annuities"}
+    decor: salle-de-classe
+    decor_trace: true
+    ambiance: salle-de-classe
+    profondeur: 24
+    objets: [{nom: sablier, x: 1000, y: 620, hauteur: 230, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: john-prof-presente, x: 330, hauteur: 560}, {nom: marvette-reflechie, x: 1650, hauteur: 520, a: [1, 0.0]}]
+    bulles: [{texte: {fr: "Et si la rente commence plus tard ?", en: "And if the annuity starts later?"}, x: 1240, y: 300, largeur: 520, a: [1, 0.3]}]
+    voix:
+      fr: ["Chapitre deux. Une rente peut s'arrêter après quelques années, ou ne commencer que plus tard, à la retraite. Elle peut aussi payer en fin d'année au lieu du début.",
+           "Marvette se demande ce que vaut une retraite achetée longtemps à l'avance. On va découper la rente en morceaux, et chaque morceau aura sa formule."]
+      en: ["Chapter two. An annuity can stop after a few years, or only start later, at retirement. It can also pay at the end of the year instead of the start.",
+           "Marvette wonders what a pension bought long in advance is worth. We will cut the annuity into pieces, and each piece will have its formula."]
+
+  - type: definition
+    style: tableau
+    perso_parle: false
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "rentes temporaire, différée et immédiate", en: "temporary, deferred and immediate annuities"}
+    hypotheses:
+      fr: "Temporaire : les n premiers paiements, aux dates 0 à n − 1. Différée de n ans : les paiements des dates n, n + 1, …\nImmédiate : paiements en fin d'année, aux dates 1, 2, … ; elle n'a pas le paiement sûr de la date 0 :"
+      en: "Temporary: the first n payments, at dates 0 to n − 1. Deferred by n years: the payments at dates n, n + 1, …\nImmediate: payments at the end of the year, at dates 1, 2, …; it lacks the certain payment at date 0:"
+    formule: '\ddot{a}_{x:\overline{n}|}=\sum_{k=0}^{n-1}v^{k}\times{}_{k}p_{x}\qquad{}_{n|}\ddot{a}_{x}=\sum_{k\geq n}v^{k}\times{}_{k}p_{x}\qquad a_{x}=\ddot{a}_{x}-1'
+    lecture: {fr: "Sans les deux points, la rente paie en fin d'année", en: "Without the two dots, the annuity pays at the end of the year"}
+    voix:
+      fr: ["Définition. La rente temporaire due de durée n ne garde que les n premiers paiements, aux dates zéro à n moins un ; on la note a deux points x n. La rente différée de n ans, notée n barre a deux points x, ne garde que les paiements des dates n, n plus un, et ainsi de suite. La rente immédiate, notée a x sans les deux points, paie en fin d'année, aux dates un, deux, trois : elle a les mêmes termes que la rente due, sauf le paiement sûr de la date zéro, qui vaut un. Donc a x égale a deux points x moins un.",
+           "Dit simplement, on choisit quelles barres de la pile on garde. Les premières pour la temporaire, les dernières pour la différée, et toutes sauf la première pour la rente immédiate."]
+      en: ["Definition. The temporary annuity-due of term n keeps only the first n payments, at dates zero to n minus one; we write it a double dot x n. The annuity deferred by n years, written n bar a double dot x, keeps only the payments at dates n, n plus one, and so on. The annuity-immediate, written a x without the two dots, pays at the end of the year, at dates one, two, three: it has the same terms as the annuity-due, except the certain payment at date zero, which is worth one. So a x equals a double dot x minus one.",
+           "Put simply, we choose which bars of the stack we keep. The first ones for the temporary annuity, the last ones for the deferred annuity, and all but the first for the annuity-immediate."]
+
+  - type: demonstration
+    sous_titre: {fr: "la rente différée", en: "the deferred annuity"}
+    enonce: {fr: "Rente due différée de n ans à l'âge x : paiements aux dates n, n + 1, … si l'assuré vit. On pose k = n + j.", en: "Annuity-due deferred by n years at age x: payments at dates n, n + 1, … if alive. We set k = n + j."}
+    lignes:
+      - {tex: '{}_{n|}\ddot{a}_{x}=\sum_{j\geq 0}v^{n+j}\times{}_{n+j}p_{x}'}
+      - {tex: 'v^{n+j}=v^{n}\times v^{j}\qquad\dfrac{l_{x+n+j}}{l_{x}}=\dfrac{l_{x+n}}{l_{x}}\times\dfrac{l_{x+n+j}}{l_{x+n}}'}
+      - {tex: '{}_{n|}\ddot{a}_{x}=v^{n}\times{}_{n}p_{x}\times\sum_{j\geq 0}v^{j}\times{}_{j}p_{x+n}'}
+      - {tex: '{}_{n|}\ddot{a}_{x}={}_{n}E_{x}\times\ddot{a}_{x+n}', encadre: true}
+      - {tex: '\ddot{a}_{x}=\ddot{a}_{x:\overline{n}|}+{}_{n|}\ddot{a}_{x}', encadre: true}
+    voix:
+      fr: ["Démonstration au tableau. La rente différée garde les paiements des dates n et plus. On renumérote : la date k s'écrit n plus j, avec j qui part de zéro.",
+           "Deux découpages. D'abord, v puissance n plus j égale v puissance n fois v puissance j, par la règle des puissances. Ensuite, la survie de n plus j années est une fraction de la table, qu'on coupe en deux : on multiplie et on divise par l de x plus n. Survivre n plus j ans, c'est survivre n ans, puis encore j ans depuis l'âge x plus n.",
+           "Les facteurs v puissance n et n p x ne dépendent pas de j : ils sortent de la somme. Ce qui reste dans la somme est une rente due à l'âge x plus n.",
+           "Or v puissance n fois n p x est le capital différé n E x de la vidéo dix-neuf. La rente différée vaut donc n E x fois a deux points x plus n : survivre et attendre n ans, puis toucher une rente à l'âge atteint.",
+           "Enfin, les dates zéro à n moins un et les dates n et plus forment toutes les dates, sans doublon. La rente à vie est la temporaire plus la différée."]
+      en: ["Proof on the blackboard. The deferred annuity keeps the payments at dates n and later. We renumber: date k is written n plus j, with j starting at zero.",
+           "Two splits. First, v to the power n plus j equals v to the n times v to the j, by the power rule. Next, survival for n plus j years is a fraction of the table, which we cut in two: we multiply and divide by l of x plus n. Surviving n plus j years means surviving n years, then j more years from age x plus n.",
+           "The factors v to the n and n p x do not depend on j: they come out of the sum. What remains in the sum is an annuity-due at age x plus n.",
+           "Now v to the n times n p x is the pure endowment n E x of video nineteen. So the deferred annuity equals n E x times a double dot x plus n: survive and wait n years, then receive an annuity at the age reached.",
+           "Finally, dates zero to n minus one and dates n and later make up all the dates, with no overlap. The life annuity is the temporary annuity plus the deferred annuity."]
+
+  - type: vecto
+    titre: {fr: "EXEMPLE 2.1", en: "EXAMPLE 2.1"}
+    sous_titre: {fr: "la table jouet : temporaire de 2 ans et rente différée", en: "the toy table: 2-year temporary and deferred annuity"}
+    animation: rente_barres
+    pleine: true
+    donnees: {l: [100, 90, 60, 20, 0], age: 0, taux: 5, differe: 2}
+    voix:
+      fr: ["Reprenons la table jouet à cinq pour cent, et découpons la rente à deux ans. La frise, la table et le facteur v se mettent en place.",
+           "Les barres bleues sont les probabilités de survie, un, zéro virgule neuf, zéro virgule six et zéro virgule deux.",
+           "On les actualise : un, zéro virgule huit cinq sept un quatre, zéro virgule cinq quatre quatre deux deux, zéro virgule un sept deux sept sept.",
+           "Leur somme redonne la rente à vie, deux virgule cinq sept quatre un.",
+           "Les deux premières barres forment la temporaire de deux ans : un virgule huit cinq sept un. Les deux dernières, en gris, forment la rente différée de deux ans. Par la formule, elle vaut le capital différé de deux ans, zéro virgule cinq quatre quatre deux, fois la rente due à l'âge deux, un virgule trois un sept cinq, soit zéro virgule sept un sept zéro. Et un virgule huit cinq sept un plus zéro virgule sept un sept zéro redonne deux virgule cinq sept quatre un."]
+      en: ["Let us take the toy table at five percent again, and cut the annuity at two years. The timeline, the table and the factor v are set up.",
+           "The blue bars are the survival probabilities, one, zero point nine, zero point six and zero point two.",
+           "We discount them: one, zero point eight five seven one four, zero point five four four two two, zero point one seven two seven seven.",
+           "Their sum gives back the life annuity, two point five seven four one.",
+           "The first two bars make up the two-year temporary annuity: one point eight five seven one. The last two, in grey, make up the annuity deferred by two years. By the formula, it equals the two-year pure endowment, zero point five four four two, times the annuity-due at age two, one point three one seven five, which is zero point seven one seven zero. And one point eight five seven one plus zero point seven one seven zero gives back two point five seven four one."]
+
+  - type: calcul
+    ecriture: main
+    titre: {fr: "EXEMPLE 2.2", en: "EXAMPLE 2.2"}
+    sous_titre: {fr: "la rente de Marvette en deux morceaux, 2,5 %", en: "Marvette's annuity in two pieces, 2.5%"}
+    cartouche: {fr: "Table du parcours, 2,5 % : 10 premières années, puis à partir de 75 ans", en: "Path's table, 2.5%: first 10 years, then from age 75"}
+    taille: 54
+    lignes:
+      - {tex: {fr: '\ddot{a}_{65:\overline{10}|}=7{,}6504', en: '\ddot{a}_{65:\overline{10}|}=7.6504'}, a: [0, 0.6]}
+      - {tex: {fr: '{}_{10}E_{65}=0{,}48603\qquad\ddot{a}_{75}=6{,}9547', en: '{}_{10}E_{65}=0.48603\qquad\ddot{a}_{75}=6.9547'}, a: [1, 0.2]}
+      - {tex: {fr: '{}_{10|}\ddot{a}_{65}=0{,}48603\times 6{,}9547=3{,}3802', en: '{}_{10|}\ddot{a}_{65}=0.48603\times 6.9547=3.3802'}, a: [2, 0.2]}
+      - {tex: {fr: '\ddot{a}_{65}=7{,}6504+3{,}3802=11{,}0306', en: '\ddot{a}_{65}=7.6504+3.3802=11.0306'}, a: [3, 0.2]}
+    resultat: {tex: {fr: '\ddot{a}_{65}\approx 11{,}0306', en: '\ddot{a}_{65}\approx 11.0306'}, a: [3, 0.6]}
+    verification:
+      a: [3, 0.55]
+      bulle: {fr: "1 € par an à vie : 11,03 €", en: "€1 a year for life: €11.03"}
+    voix:
+      fr: ["Exemple résolu, avec la table du parcours. Les dix premiers paiements de Marvette, de soixante-cinq à septante-quatre ans, forment une rente temporaire ; un tableur fait la somme des dix capitaux différés et trouve sept virgule six cinq zéro quatre.",
+           "Pour la suite, on reprend le capital différé de dix ans de la vidéo dix-neuf, zéro virgule quatre huit six zéro trois, et la rente due à septante-cinq ans, six virgule neuf cinq quatre sept.",
+           "La rente différée de dix ans vaut zéro virgule quatre huit six zéro trois fois six virgule neuf cinq quatre sept, soit trois virgule trois huit zéro deux.",
+           "La rente à vie de Marvette vaut sept virgule six cinq zéro quatre plus trois virgule trois huit zéro deux, soit onze virgule zéro trois zéro six. Un euro par an à vie, dès soixante-cinq ans, coûte aujourd'hui environ onze euros et trois centimes."]
+      en: ["Worked example, with the path's table. Marvette's first ten payments, from sixty-five to seventy-four, make up a temporary annuity; a spreadsheet adds the ten pure endowments and finds seven point six five zero four.",
+           "For the rest, we take the ten-year pure endowment of video nineteen, zero point four eight six zero three, and the annuity-due at seventy-five, six point nine five four seven.",
+           "The annuity deferred by ten years is zero point four eight six zero three times six point nine five four seven, which is three point three eight zero two.",
+           "Marvette's life annuity is seven point six five zero four plus three point three eight zero two, which is eleven point zero three zero six. One euro a year for life, from sixty-five, costs about eleven euros and three cents today."]
+
+  - type: erreur
+    titre: {fr: "ERREUR FRÉQUENTE", en: "COMMON MISTAKE"}
+    bulle: {fr: "Attendre suffit ?", en: "Is waiting enough?"}
+    faux: {fr: '{}_{10|}\ddot{a}_{65}=v^{10}\times\ddot{a}_{75}=0{,}7812\times 6{,}9547=5{,}4330', en: '{}_{10|}\ddot{a}_{65}=v^{10}\times\ddot{a}_{75}=0.7812\times 6.9547=5.4330'}
+    explication: {fr: '\text{il faut aussi survivre dix ans pour toucher la rente}', en: '\text{one must also survive ten years to receive the annuity}'}
+    cartouche: {fr: "Rente différée : capital différé, pas simple actualisation.", en: "Deferred annuity: pure endowment, not plain discounting."}
+    correction: {fr: '{}_{10|}\ddot{a}_{65}={}_{10}E_{65}\times\ddot{a}_{75}=3{,}3802', en: '{}_{10|}\ddot{a}_{65}={}_{10}E_{65}\times\ddot{a}_{75}=3.3802'}
+    voix:
+      fr: ["Erreur fréquente. Pour ramener la rente de septante-cinq ans à aujourd'hui, on multiplie seulement par v puissance dix. On trouve cinq virgule quatre trois trois zéro : beaucoup trop, car Marvette peut mourir avant septante-cinq ans et ne rien toucher.",
+           "Il faut le capital différé, v puissance dix fois la survie de dix ans : la rente différée vaut trois virgule trois huit zéro deux."]
+      en: ["Common mistake. To bring the annuity at seventy-five back to today, we multiply only by v to the power ten. We get five point four three three zero: far too much, because Marvette may die before seventy-five and receive nothing.",
+           "We need the pure endowment, v to the ten times ten-year survival: the deferred annuity is worth three point three eight zero two."]
+
+  - type: exercice
+    ecriture: main
+    sous_titre: {fr: "exercice 2.1 · application", en: "exercise 2.1 · application"}
+    pause: 8
+    enonce:
+      fr: "Table du parcours, 2,5 % : rente due à 65 ans = 11,0306.\nCapital pour verser 12 000 € par an à vie, en fin d'année, à 65 ans ?"
+      en: "Path's table, 2.5%: annuity-due at 65 = 11.0306.\nCapital to pay €12,000 a year for life, at the end of the year, at 65?"
+    lignes:
+      - {tex: {fr: 'a_{65}=\ddot{a}_{65}-1=11{,}0306-1=10{,}0306', en: 'a_{65}=\ddot{a}_{65}-1=11.0306-1=10.0306'}, a: [1, 0.3]}
+      - {tex: {fr: '12\,000\times 10{,}0306=120\,367\ \text{€}', en: '12{,}000\times 10.0306=\text{€}120{,}367'}, a: [2, 0.3]}
+    resultat: {tex: {fr: '120\,367\ \text{€}', en: '\text{€}120{,}367'}}
+    voix:
+      fr: ["À toi de jouer ! Avec la table du parcours à deux virgule cinq pour cent, la rente due à soixante-cinq ans vaut onze virgule zéro trois zéro six. Quel capital faut-il pour verser douze mille euros par an à vie, mais en fin d'année ? Mets la vidéo sur pause.",
+           "Payer en fin d'année, c'est la rente immédiate : on retire le paiement sûr de la date zéro. Onze virgule zéro trois zéro six moins un, soit dix virgule zéro trois zéro six.",
+           "Le capital vaut douze mille fois dix virgule zéro trois zéro six, soit cent vingt mille trois cent soixante-sept euros.",
+           "Payer en fin d'année économise exactement un paiement, celui d'aujourd'hui : douze mille euros de moins. Bravo si tu l'as vu !"]
+      en: ["Your turn! With the path's table at two point five percent, the annuity-due at sixty-five is eleven point zero three zero six. What capital is needed to pay twelve thousand euros a year for life, but at the end of the year? Pause the video.",
+           "Paying at the end of the year is the annuity-immediate: we remove the certain payment at date zero. Eleven point zero three zero six minus one, which is ten point zero three zero six.",
+           "The capital is twelve thousand times ten point zero three zero six, which is one hundred and twenty thousand three hundred and sixty-seven euros.",
+           "Paying at the end of the year saves exactly one payment, today's: twelve thousand euros less. Well done if you saw it!"]
+
+  - type: exercice
+    ecriture: main
+    sous_titre: {fr: "exercice 2.2 · intermédiaire", en: "exercise 2.2 · intermediate"}
+    pause: 10
+    enonce:
+      fr: "Table du parcours, 2,5 % : 20E(45) = 0,47248 et rente due à 65 ans = 11,0306.\nPrime unique payée à 45 ans pour 12 000 € par an à vie dès 65 ans, en début d'année ?"
+      en: "Path's table, 2.5%: 20E(45) = 0.47248 and annuity-due at 65 = 11.0306.\nSingle premium paid at 45 for €12,000 a year for life from 65, at the start of the year?"
+    lignes:
+      - {tex: {fr: '{}_{20|}\ddot{a}_{45}={}_{20}E_{45}\times\ddot{a}_{65}', en: '{}_{20|}\ddot{a}_{45}={}_{20}E_{45}\times\ddot{a}_{65}'}, a: [1, 0.3]}
+      - {tex: {fr: '=0{,}47248\times 11{,}0306=5{,}21174', en: '=0.47248\times 11.0306=5.21174'}, a: [2, 0.3]}
+      - {tex: {fr: '12\,000\times 5{,}21174=62\,541\ \text{€}', en: '12{,}000\times 5.21174=\text{€}62{,}541'}, a: [3, 0.3]}
+    resultat: {tex: {fr: '62\,541\ \text{€}', en: '\text{€}62{,}541'}}
+    voix:
+      fr: ["À toi de jouer ! Avec la table du parcours à deux virgule cinq pour cent, le capital différé de vingt ans à quarante-cinq ans vaut zéro virgule quatre sept deux quatre huit, et la rente due à soixante-cinq ans onze virgule zéro trois zéro six. Quelle prime unique, payée à quarante-cinq ans, achète douze mille euros par an à vie dès soixante-cinq ans ? Mets la vidéo sur pause.",
+           "C'est une rente différée de vingt ans : le capital différé de vingt ans fois la rente due à soixante-cinq ans.",
+           "Zéro virgule quatre sept deux quatre huit fois onze virgule zéro trois zéro six, soit cinq virgule deux un un sept quatre.",
+           "La prime vaut douze mille fois cinq virgule deux un un sept quatre, soit soixante-deux mille cinq cent quarante et un euros.",
+           "Acheter vingt ans plus tôt coûte moins de la moitié des cent trente-deux mille euros qu'il faudrait à soixante-cinq ans : l'attente et le risque de décès avant la retraite réduisent la prime.",
+           "Retiens le réflexe : une rente qui commence plus tard, c'est un capital différé fois une rente à l'âge atteint."]
+      en: ["Your turn! With the path's table at two point five percent, the twenty-year pure endowment at forty-five is zero point four seven two four eight, and the annuity-due at sixty-five eleven point zero three zero six. What single premium, paid at forty-five, buys twelve thousand euros a year for life from sixty-five? Pause the video.",
+           "It is an annuity deferred by twenty years: the twenty-year pure endowment times the annuity-due at sixty-five.",
+           "Zero point four seven two four eight times eleven point zero three zero six, which is five point two one one seven four.",
+           "The premium is twelve thousand times five point two one one seven four, which is sixty-two thousand five hundred and forty-one euros.",
+           "Buying twenty years earlier costs less than half of the one hundred and thirty-two thousand euros needed at sixty-five: waiting and the risk of dying before retirement reduce the premium.",
+           "Remember the reflex: an annuity that starts later is a pure endowment times an annuity at the age reached."]
+
+  # ------------------------------------------------------------------ chapitre 3 · lien avec la vie entière
+  - type: scene
+    titre: {fr: "CHAPITRE 3", en: "CHAPTER 3"}
+    sous_titre: {fr: "le lien avec la vie entière", en: "the link with whole life insurance"}
+    decor: salle-de-classe
+    decor_trace: true
+    ambiance: salle-de-classe
+    profondeur: 24
+    objets: [{nom: contrat, x: 1000, y: 620, hauteur: 230, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: john-prof-presente, x: 330, hauteur: 560}]
+    bulles: [{texte: {fr: "Rente et assurance : les deux faces d'une même vie", en: "Annuity and insurance: two sides of one life"}, x: 1320, y: 320, largeur: 600, a: [1, 0.3]}]
+    voix:
+      fr: ["Chapitre trois. Une rente paie tant que l'assuré vit ; une assurance vie entière paie quand il meurt. Les deux dépendent de la même durée de vie.",
+           "On va démontrer qu'elles sont liées par une formule exacte, qui permet de passer de l'une à l'autre en une ligne."]
+      en: ["Chapter three. An annuity pays as long as the policyholder lives; a whole life insurance pays when they die. Both depend on the same lifetime.",
+           "We will prove that they are linked by an exact formula, which takes us from one to the other in one line."]
+
+  - type: demonstration
+    sous_titre: {fr: "ä = (1 − A) ÷ d", en: "ä = (1 − A) ÷ d"}
+    enonce: {fr: "K est la durée de vie future entière (vidéo 18) : l'assuré meurt dans l'année K + 1. Il touche les paiements des dates 0, 1, …, K.", en: "K is the curtate future lifetime (video 18): the policyholder dies in year K + 1. They receive the payments at dates 0, 1, …, K."}
+    lignes:
+      - {tex: 'Y=1+v+v^{2}+\cdots+v^{K}=\ddot{a}_{\overline{K+1}|}'}
+      - {tex: '(1-v)\times Y=1-v^{K+1}\qquad 1-v=d'}
+      - {tex: 'Y=\dfrac{1-v^{K+1}}{d}=\dfrac{1-Z}{d}\qquad Z=v^{K+1}'}
+      - {tex: 'E(Y)=\dfrac{1-E(Z)}{d}'}
+      - {tex: '\ddot{a}_{x}=\dfrac{1-A_{x}}{d}\qquad A_{x}=1-d\times\ddot{a}_{x}', encadre: true}
+    voix:
+      fr: ["Démonstration au tableau. Si l'assuré meurt dans l'année K plus un, il touche K plus un paiements, aux dates zéro à K. Leur valeur actualisée est un plus v plus v au carré, jusqu'à v puissance K : c'est l'annuité certaine due de K plus un ans, de la vidéo trois.",
+           "On multiplie cette somme par un moins v : presque tous les termes se simplifient deux à deux, et il reste un moins v puissance K plus un. Or un moins v est le taux d'escompte d de la vidéo trois.",
+           "On divise par d. Et v puissance K plus un, c'est exactement la valeur actualisée Z de l'assurance vie entière de la vidéo dix-neuf, qui paie un en fin d'année du décès. Donc Y égale un moins Z, divisé par d.",
+           "On prend l'espérance des deux côtés. Comme d est une constante, l'espérance de un moins Z sur d est un moins l'espérance de Z, divisé par d, vidéo neuf.",
+           "L'espérance de Y est la rente due ; celle de Z est la vie entière A x. Donc la rente due vaut un moins A x, divisé par d. Et dans l'autre sens, A x égale un moins d fois la rente."]
+      en: ["Proof on the blackboard. If the policyholder dies in year K plus one, they receive K plus one payments, at dates zero to K. Their discounted value is one plus v plus v squared, up to v to the K: it is the annuity-certain due of K plus one years, from video three.",
+           "We multiply this sum by one minus v: almost all terms cancel in pairs, and one minus v to the K plus one remains. Now one minus v is the discount rate d of video three.",
+           "We divide by d. And v to the K plus one is exactly the present value Z of the whole life insurance of video nineteen, which pays one at the end of the year of death. So Y equals one minus Z, divided by d.",
+           "We take the expectation of both sides. Since d is a constant, the expectation of one minus Z over d is one minus the expectation of Z, divided by d, video nine.",
+           "The expectation of Y is the annuity-due; that of Z is the whole life A x. So the annuity-due equals one minus A x, divided by d. And the other way round, A x equals one minus d times the annuity."]
+
+  - type: calcul
+    ecriture: main
+    titre: {fr: "EXEMPLE 3.1", en: "EXAMPLE 3.1"}
+    sous_titre: {fr: "la table jouet, par la formule", en: "the toy table, by the formula"}
+    cartouche: {fr: "Vidéo 19 : vie entière à l'âge 0, à 5 %, A(0) = 0,8774225", en: "Video 19: whole life at age 0, at 5%, A(0) = 0.8774225"}
+    taille: 56
+    lignes:
+      - {tex: {fr: 'd=0{,}05\div 1{,}05=0{,}047619', en: 'd=0.05\div 1.05=0.047619'}, a: [0, 0.6]}
+      - {tex: {fr: '1-A_{0}=1-0{,}8774225=0{,}1225775', en: '1-A_{0}=1-0.8774225=0.1225775'}, a: [1, 0.2]}
+      - {tex: {fr: '\ddot{a}_{0}=0{,}1225775\div 0{,}047619=2{,}5741', en: '\ddot{a}_{0}=0.1225775\div 0.047619=2.5741'}, a: [2, 0.2]}
+    resultat: {tex: {fr: '\ddot{a}_{0}\approx 2{,}5741', en: '\ddot{a}_{0}\approx 2.5741'}, a: [2, 0.6]}
+    verification:
+      a: [2, 0.55]
+      bulle: {fr: "Comme la somme des barres !", en: "Same as the sum of the bars!"}
+    voix:
+      fr: ["Vérifions la formule sur la table jouet. Le taux d'escompte vaut zéro virgule zéro cinq divisé par un virgule zéro cinq, soit zéro virgule zéro quatre sept six un neuf.",
+           "La vie entière à l'âge zéro, calculée dans la vidéo dix-neuf, vaut zéro virgule huit sept sept quatre deux deux cinq. Un moins cette valeur donne zéro virgule un deux deux cinq sept sept cinq.",
+           "On divise par d : la rente vaut deux virgule cinq sept quatre un. C'est exactement la somme des barres dorées du chapitre un. Les deux chemins mènent au même résultat."]
+      en: ["Let us check the formula on the toy table. The discount rate is zero point zero five divided by one point zero five, which is zero point zero four seven six one nine.",
+           "The whole life at age zero, computed in video nineteen, is zero point eight seven seven four two two five. One minus this value gives zero point one two two five seven seven five.",
+           "We divide by d: the annuity is two point five seven four one. It is exactly the sum of the gold bars of chapter one. Both paths lead to the same result."]
+
+  - type: calcul
+    ecriture: main
+    titre: {fr: "EXEMPLE 3.2", en: "EXAMPLE 3.2"}
+    sous_titre: {fr: "le capital de la retraite de Marvette", en: "the capital of Marvette's pension"}
+    cartouche: {fr: "Vidéo 19 : A(65) = 0,73096 à 2,5 % et 0,8781168 à 1 %", en: "Video 19: A(65) = 0.73096 at 2.5% and 0.8781168 at 1%"}
+    taille: 46
+    lignes:
+      - {tex: {fr: 'd=0{,}025\div 1{,}025=0{,}024390', en: 'd=0.025\div 1.025=0.024390'}, a: [0, 0.6]}
+      - {tex: {fr: '\ddot{a}_{65}=(1-0{,}73096)\div 0{,}024390=11{,}0306', en: '\ddot{a}_{65}=(1-0.73096)\div 0.024390=11.0306'}, a: [1, 0.2]}
+      - {tex: {fr: '12\,000\times 11{,}0306=132\,367\ \text{€}', en: '12{,}000\times 11.0306=\text{€}132{,}367'}, a: [2, 0.2]}
+      - {tex: {fr: '1\ \%\text{ : }(1-0{,}8781168)\div 0{,}0099010=12{,}3102', en: '1\%\text{: }(1-0.8781168)\div 0.0099010=12.3102'}, a: [3, 0.2]}
+      - {tex: {fr: '12\,000\times 12{,}3102=147\,722\ \text{€}', en: '12{,}000\times 12.3102=\text{€}147{,}722'}, a: [3, 0.6]}
+    resultat: {tex: {fr: '132\,367\ \text{€}', en: '\text{€}132{,}367'}, a: [2, 0.6], x: 1140, y: 706}
+    verification:
+      a: [3, 0.55]
+      bulle: {fr: "Taux plus bas : 15 355 € de plus", en: "Lower rate: €15,355 more"}
+    voix:
+      fr: ["Revenons à Marvette, avec la table du parcours. Au taux de deux virgule cinq pour cent, le taux d'escompte vaut zéro virgule zéro deux cinq divisé par un virgule zéro deux cinq, soit zéro virgule zéro deux quatre trois neuf zéro.",
+           "La vie entière à soixante-cinq ans valait zéro virgule sept trois zéro neuf six dans la vidéo dix-neuf. La rente due vaut un moins zéro virgule sept trois zéro neuf six, divisé par d, soit onze virgule zéro trois zéro six. On retrouve la valeur du chapitre deux.",
+           "Pour douze mille euros par an, Actu-Basics Assurance doit réunir douze mille fois onze virgule zéro trois zéro six, soit cent trente-deux mille trois cent soixante-sept euros. C'est la réponse à la question du début.",
+           "Et si le taux technique tombe à un pour cent ? La vie entière valait zéro virgule huit sept huit un un six huit, et d vaut zéro virgule zéro un divisé par un virgule zéro un. La rente monte à douze virgule trois un zéro deux, et le capital à cent quarante-sept mille sept cent vingt-deux euros : quinze mille trois cent cinquante-cinq euros de plus. Quand les taux baissent, les retraites coûtent plus cher."]
+      en: ["Back to Marvette, with the path's table. At a rate of two point five percent, the discount rate is zero point zero two five divided by one point zero two five, which is zero point zero two four three nine zero.",
+           "The whole life at sixty-five was zero point seven three zero nine six in video nineteen. The annuity-due is one minus zero point seven three zero nine six, divided by d, which is eleven point zero three zero six. We find the value of chapter two again.",
+           "For twelve thousand euros a year, Actu-Basics Insurance must gather twelve thousand times eleven point zero three zero six, which is one hundred and thirty-two thousand three hundred and sixty-seven euros. That answers the opening question.",
+           "And if the technical rate falls to one percent? The whole life was zero point eight seven eight one one six eight, and d is zero point zero one divided by one point zero one. The annuity rises to twelve point three one zero two, and the capital to one hundred and forty-seven thousand seven hundred and twenty-two euros: fifteen thousand three hundred and fifty-five euros more. When rates fall, pensions cost more."]
+
+  - type: erreur
+    titre: {fr: "ERREUR FRÉQUENTE", en: "COMMON MISTAKE"}
+    bulle: {fr: "Diviser par i ?", en: "Divide by i?"}
+    faux: {fr: '\ddot{a}_{65}=(1-0{,}73096)\div 0{,}025=10{,}7616', en: '\ddot{a}_{65}=(1-0.73096)\div 0.025=10.7616'}
+    explication: {fr: '\text{la formule vient de }1-v=d\text{, pas de }i', en: '\text{the formula comes from }1-v=d\text{, not from }i'}
+    cartouche: {fr: "Rente due : on divise par le taux d'escompte d = i ÷ (1 + i).", en: "Annuity-due: divide by the discount rate d = i ÷ (1 + i)."}
+    correction: {fr: '\ddot{a}_{65}=(1-0{,}73096)\div 0{,}024390=11{,}0306', en: '\ddot{a}_{65}=(1-0.73096)\div 0.024390=11.0306'}
+    voix:
+      fr: ["Erreur fréquente. On divise par le taux d'intérêt i, zéro virgule zéro deux cinq, au lieu du taux d'escompte. On trouve dix virgule sept six un six : il manque presque trois cents euros par euro de rente sur cent.",
+           "Dans la démonstration, c'est un moins v qui apparaît, et un moins v est le taux d'escompte d. Il faut diviser par zéro virgule zéro deux quatre trois neuf zéro, ce qui donne onze virgule zéro trois zéro six."]
+      en: ["Common mistake. We divide by the interest rate i, zero point zero two five, instead of the discount rate. We get ten point seven six one six: the annuity is understated by about a quarter of a payment.",
+           "In the proof, it is one minus v that appears, and one minus v is the discount rate d. We must divide by zero point zero two four three nine zero, which gives eleven point zero three zero six."]
+
+  - type: exercice
+    ecriture: main
+    sous_titre: {fr: "exercice 3.1 · intermédiaire", en: "exercise 3.1 · intermediate"}
+    pause: 8
+    enonce:
+      fr: "Taux 4 % ; rente due à vie à l'âge x : 15.\nQue vaut la vie entière A(x) ?"
+      en: "Rate 4%; life annuity-due at age x: 15.\nWhat is the whole life A(x) worth?"
+    lignes:
+      - {tex: {fr: 'd=0{,}04\div 1{,}04=0{,}038462', en: 'd=0.04\div 1.04=0.038462'}, a: [1, 0.3]}
+      - {tex: {fr: 'A_{x}=1-d\times\ddot{a}_{x}=1-0{,}038462\times 15', en: 'A_{x}=1-d\times\ddot{a}_{x}=1-0.038462\times 15'}, a: [2, 0.3]}
+      - {tex: {fr: '=1-0{,}57692=0{,}4231', en: '=1-0.57692=0.4231'}, a: [3, 0.3]}
+    resultat: {tex: {fr: 'A_{x}\approx 0{,}4231', en: 'A_{x}\approx 0.4231'}}
+    voix:
+      fr: ["À toi de jouer ! Au taux de quatre pour cent, une rente due à vie vaut quinze à l'âge x. Que vaut l'assurance vie entière à cet âge ? Mets la vidéo sur pause.",
+           "Le taux d'escompte vaut zéro virgule zéro quatre divisé par un virgule zéro quatre, soit zéro virgule zéro trois huit quatre six deux.",
+           "On utilise la formule dans l'autre sens : A x égale un moins d fois la rente, soit un moins zéro virgule zéro trois huit quatre six deux fois quinze.",
+           "Cela fait un moins zéro virgule cinq sept six neuf deux, soit zéro virgule quatre deux trois un.",
+           "Une seule ligne, sans table de mortalité : c'est tout l'intérêt de la formule. Bravo si tu as trouvé !"]
+      en: ["Your turn! At a rate of four percent, a life annuity-due is worth fifteen at age x. What is the whole life insurance worth at that age? Pause the video.",
+           "The discount rate is zero point zero four divided by one point zero four, which is zero point zero three eight four six two.",
+           "We use the formula the other way round: A x equals one minus d times the annuity, which is one minus zero point zero three eight four six two times fifteen.",
+           "That is one minus zero point five seven six nine two, which is zero point four two three one.",
+           "A single line, without a life table: that is the whole point of the formula. Well done if you found it!"]
+
+  # ------------------------------------------------------------------ chapitre 4 · variance
+  - type: scene
+    titre: {fr: "CHAPITRE 4", en: "CHAPTER 4"}
+    sous_titre: {fr: "le risque d'une rente", en: "the risk of an annuity"}
+    decor: bureau-assurance
+    decor_trace: true
+    ambiance: bureau
+    profondeur: 24
+    objets: [{nom: calculatrice, x: 1000, y: 620, hauteur: 230, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: john-reflechi, x: 330, hauteur: 560}, {nom: marvette-ecoute, x: 1650, hauteur: 520, a: [1, 0.0]}]
+    bulles: [{texte: {fr: "Et si Marvette vit jusqu'à cent ans ?", en: "And if Marvette lives to a hundred?"}, x: 1240, y: 300, largeur: 520, a: [1, 0.3]}]
+    voix:
+      fr: ["Chapitre quatre. La rente donne le coût moyen. Mais pour un seul rentier, l'assureur peut payer bien moins, ou bien plus.",
+           "Si Marvette vit jusqu'à cent ans, l'assureur paie trente-six fois. Pour mesurer cet écart, on calcule la variance de la valeur actualisée, comme dans la vidéo dix-neuf."]
+      en: ["Chapter four. The annuity gives the average cost. But for a single annuitant, the insurer may pay much less, or much more.",
+           "If Marvette lives to a hundred, the insurer pays thirty-six times. To measure this spread, we compute the variance of the present value, as in video nineteen."]
+
+  - type: demonstration
+    sous_titre: {fr: "la variance d'une rente", en: "the variance of an annuity"}
+    enonce: {fr: "Chapitre 3 : Y = (1 − Z) ÷ d, avec Z = v puissance (K + 1). Vidéo 9 : Var(a × X + b) = a² × Var(X).", en: "Chapter 3: Y = (1 − Z) ÷ d, with Z = v to the (K + 1). Video 9: Var(a × X + b) = a² × Var(X)."}
+    lignes:
+      - {tex: 'Y=\dfrac{1}{d}-\dfrac{1}{d}\times Z'}
+      - {tex: '\mathrm{Var}(Y)=\left(-\dfrac{1}{d}\right)^{2}\times\mathrm{Var}(Z)'}
+      - {tex: '\mathrm{Var}(Z)={}^{2}A_{x}-A_{x}^{2}\qquad\text{(vidéo 19)}'}
+      - {tex: '\mathrm{Var}(Y)=\dfrac{{}^{2}A_{x}-A_{x}^{2}}{d^{2}}', encadre: true}
+    voix:
+      fr: ["Démonstration au tableau. On part de la formule du chapitre trois, et on l'écrit sous la forme un sur d, moins un sur d fois Z. C'est une fonction affine de Z, de la forme a fois Z plus b.",
+           "Dans la vidéo neuf, on a vu qu'ajouter une constante ne change pas la variance, et que multiplier par a multiplie la variance par a au carré. Ici a vaut moins un sur d : son carré est un sur d au carré.",
+           "La variance de Z a été calculée dans la vidéo dix-neuf : deux A x moins A x au carré, où deux A se calcule avec v au carré.",
+           "Donc la variance de la rente est la variance de la vie entière, divisée par d au carré. Le risque d'une rente se lit sur celui de l'assurance vie entière."]
+      en: ["Proof on the blackboard. We start from the formula of chapter three, and write it as one over d, minus one over d times Z. It is an affine function of Z, of the form a times Z plus b.",
+           "In video nine, we saw that adding a constant does not change the variance, and that multiplying by a multiplies the variance by a squared. Here a is minus one over d: its square is one over d squared.",
+           "The variance of Z was computed in video nineteen: two A x minus A x squared, where two A is computed with v squared.",
+           "So the variance of the annuity is the variance of the whole life, divided by d squared. The risk of an annuity can be read from that of whole life insurance."]
+
+  - type: calcul
+    ecriture: main
+    titre: {fr: "EXEMPLE 4.1", en: "EXAMPLE 4.1"}
+    sous_titre: {fr: "le risque de la rente de Marvette", en: "the risk of Marvette's annuity"}
+    cartouche: {fr: "Vidéo 19, table du parcours, 2,5 % : Var(Z) = 0,55043 − 0,73096² = 0,01613", en: "Video 19, path's table, 2.5%: Var(Z) = 0.55043 − 0.73096² = 0.01613"}
+    taille: 54
+    lignes:
+      - {tex: {fr: 'd^{2}=0{,}024390^{2}=0{,}00059488', en: 'd^{2}=0.024390^{2}=0.00059488'}, a: [0, 0.6]}
+      - {tex: {fr: '\mathrm{Var}(Y)=0{,}01613\div 0{,}00059488=27{,}11', en: '\mathrm{Var}(Y)=0.01613\div 0.00059488=27.11'}, a: [1, 0.2]}
+      - {tex: {fr: '\sigma(Y)=\sqrt{27{,}11}=5{,}21', en: '\sigma(Y)=\sqrt{27.11}=5.21'}, a: [2, 0.2]}
+    resultat: {tex: {fr: '11{,}03\pm 5{,}21', en: '11.03\pm 5.21'}, a: [2, 0.6]}
+    verification:
+      a: [2, 0.55]
+      bulle: {fr: "Un seul rentier : grand risque", en: "A single annuitant: big risk"}
+    voix:
+      fr: ["Exemple résolu. Dans la vidéo dix-neuf, la variance de la vie entière de Marvette valait zéro virgule zéro un six un trois. Le carré de d vaut zéro virgule zéro deux quatre trois neuf zéro au carré, soit zéro virgule zéro zéro zéro cinq neuf quatre huit huit.",
+           "La variance de la rente vaut zéro virgule zéro un six un trois divisé par zéro virgule zéro zéro zéro cinq neuf quatre huit huit, soit vingt-sept virgule un un.",
+           "L'écart type est la racine carrée de vingt-sept virgule un un, soit cinq virgule deux un. Pour une rente moyenne de onze virgule zéro trois, l'écart vaut près de la moitié : avec un seul rentier, l'assureur prend un grand risque. C'est pourquoi il réunit de nombreux rentiers, pour que les écarts se compensent."]
+      en: ["Worked example. In video nineteen, the variance of Marvette's whole life was zero point zero one six one three. The square of d is zero point zero two four three nine zero squared, which is zero point zero zero zero five nine four eight eight.",
+           "The variance of the annuity is zero point zero one six one three divided by zero point zero zero zero five nine four eight eight, which is twenty-seven point one one.",
+           "The standard deviation is the square root of twenty-seven point one one, which is five point two one. For an average annuity of eleven point zero three, the spread is almost half: with a single annuitant, the insurer takes a big risk. That is why it gathers many annuitants, so that the deviations offset each other."]
+
+  - type: exercice
+    ecriture: main
+    sous_titre: {fr: "exercice 4.1 · type examen", en: "exercise 4.1 · exam level"}
+    pause: 10
+    enonce:
+      fr: "Table jouet, 5 %, rente viagère due de 1 à l'âge 0.\nVidéo 19 : A(0) = 0,87742247 et ²A(0) = 0,77136772. Valeur et écart type de Y ?"
+      en: "Toy table, 5%, life annuity-due of 1 at age 0.\nVideo 19: A(0) = 0.87742247 and ²A(0) = 0.77136772. Value and standard deviation of Y?"
+    lignes:
+      - {tex: {fr: '\ddot{a}_{0}=(1-0{,}87742247)\div 0{,}047619=2{,}5741', en: '\ddot{a}_{0}=(1-0.87742247)\div 0.047619=2.5741'}, a: [1, 0.3]}
+      - {tex: {fr: '\mathrm{Var}(Z)=0{,}77136772-0{,}87742247^{2}=0{,}00149753', en: '\mathrm{Var}(Z)=0.77136772-0.87742247^{2}=0.00149753'}, a: [2, 0.3]}
+      - {tex: {fr: '\mathrm{Var}(Y)=0{,}00149753\div 0{,}047619^{2}=0{,}66041', en: '\mathrm{Var}(Y)=0.00149753\div 0.047619^{2}=0.66041'}, a: [3, 0.3]}
+      - {tex: {fr: '\sigma(Y)=\sqrt{0{,}66041}=0{,}8127', en: '\sigma(Y)=\sqrt{0.66041}=0.8127'}, a: [4, 0.3]}
+    resultat: {tex: {fr: '2{,}5741\ \text{et}\ 0{,}8127', en: '2.5741\ \text{and}\ 0.8127'}}
+    voix:
+      fr: ["Voici la question d'examen du début. Table jouet à cinq pour cent, rente viagère due de un par an souscrite à la naissance. Dans la vidéo dix-neuf, la vie entière valait zéro virgule huit sept sept quatre deux deux quatre sept, et deux A, calculé avec v au carré, zéro virgule sept sept un trois six sept sept deux. Que valent la rente et l'écart type de sa valeur actualisée ? Mets la vidéo sur pause.",
+           "La rente vaut un moins zéro virgule huit sept sept quatre deux deux quatre sept, divisé par zéro virgule zéro quatre sept six un neuf, soit deux virgule cinq sept quatre un.",
+           "La variance de la vie entière vaut zéro virgule sept sept un trois six sept sept deux moins zéro virgule huit sept sept quatre deux deux quatre sept au carré. Garde huit décimales : on trouve zéro virgule zéro zéro un quatre neuf sept cinq trois.",
+           "On divise par d au carré, zéro virgule zéro quatre sept six un neuf au carré : la variance de la rente vaut zéro virgule six six zéro quatre un.",
+           "L'écart type est la racine carrée, zéro virgule huit un deux sept.",
+           "Sur une valeur moyenne de deux virgule cinq sept, l'écart type de zéro virgule huit un est important. Attention aux arrondis : avec zéro virgule zéro zéro un cinq au lieu de huit décimales, la variance de la rente deviendrait zéro virgule six six un cinq. Bravo si tu as tout trouvé !"]
+      en: ["Here is the exam question from the start. Toy table at five percent, life annuity-due of one a year taken out at birth. In video nineteen, the whole life was zero point eight seven seven four two two four seven, and two A, computed with v squared, zero point seven seven one three six seven seven two. What are the annuity and the standard deviation of its present value? Pause the video.",
+           "The annuity is one minus zero point eight seven seven four two two four seven, divided by zero point zero four seven six one nine, which is two point five seven four one.",
+           "The variance of the whole life is zero point seven seven one three six seven seven two minus zero point eight seven seven four two two four seven squared. Keep eight decimals: we get zero point zero zero one four nine seven five three.",
+           "We divide by d squared, zero point zero four seven six one nine squared: the variance of the annuity is zero point six six zero four one.",
+           "The standard deviation is the square root, zero point eight one two seven.",
+           "On an average value of two point five seven, a standard deviation of zero point eight one is large. Watch the rounding: with zero point zero zero one five instead of eight decimals, the variance of the annuity would become zero point six six one five. Well done if you found everything!"]
+
+  # ------------------------------------------------------------------ résumé et fin
+  - type: scene
+    titre: {fr: "RÉSUMÉ", en: "SUMMARY"}
+    decor: bureau-assurance
+    opacite_decor: 0.3
+    x_liste: 700
+    liste:
+      - {texte: {fr: "Rente due = somme des capitaux différés kE(x)", en: "Annuity-due = sum of pure endowments kE(x)"}, a: [0, 0.3]}
+      - {texte: {fr: "Rente à vie = temporaire + différée ; différée = nE × ä(x + n)", en: "Life annuity = temporary + deferred; deferred = nE × ä(x + n)"}, a: [1, 0.3]}
+      - {texte: {fr: "Rente immédiate = rente due − 1", en: "Annuity-immediate = annuity-due − 1"}, a: [1, 2.0]}
+      - {texte: {fr: "ä = (1 − A) ÷ d, avec d = i ÷ (1 + i)", en: "ä = (1 − A) ÷ d, with d = i ÷ (1 + i)"}, a: [2, 0.3]}
+      - {texte: {fr: "Var(Y) = (²A − A²) ÷ d²", en: "Var(Y) = (²A − A²) ÷ d²"}, a: [3, 0.3]}
+    persos: [{nom: john-presente, x: 330, hauteur: 520}]
+    voix:
+      fr: ["Résumons. La rente viagère due est la somme des capitaux différés, un par anniversaire, en commençant par un pour le paiement sûr d'aujourd'hui.",
+           "La rente à vie se découpe en une temporaire et une différée, et la différée vaut le capital différé fois la rente à l'âge atteint. La rente immédiate, payée en fin d'année, vaut la rente due moins un.",
+           "La rente due vaut un moins la vie entière, divisé par le taux d'escompte d, et non par le taux d'intérêt.",
+           "La variance de sa valeur actualisée est la variance de la vie entière divisée par d au carré."]
+      en: ["Let us sum up. The life annuity-due is the sum of pure endowments, one per birthday, starting with one for today's certain payment.",
+           "The life annuity splits into a temporary and a deferred annuity, and the deferred one equals the pure endowment times the annuity at the age reached. The annuity-immediate, paid at the end of the year, equals the annuity-due minus one.",
+           "The annuity-due equals one minus the whole life, divided by the discount rate d, not by the interest rate.",
+           "The variance of its present value is the variance of the whole life divided by d squared."]
+
+  - type: retenir
+    bruitages: [{nom: jingle, a: [2, 1.0, 0.4], volume: 2.5}]
+    pause_fin: 3.0
+    formule: '\ddot{a}_{x}=\sum_{k\geq 0}{}_{k}E_{x}=\dfrac{1-A_{x}}{d}'
+    phrase:
+      fr: "Une rente viagère est une pile de capitaux différés, et le revers exact d'une assurance vie entière."
+      en: "A life annuity is a stack of pure endowments, and the exact reverse of a whole life insurance."
+    bulle: {fr: "Ta réponse en commentaire !", en: "Your answer in the comments!"}
+    suite: {fr: "La suite du parcours actuariel arrive bientôt", en: "The next part of the actuarial path is coming soon"}
+    voix:
+      fr: ["À retenir, une rente viagère est une pile de capitaux différés, un par anniversaire, et elle vaut un moins la vie entière, divisé par d. Avec ces deux formules, tu peux passer de l'assurance à la rente dans les deux sens.",
+           "Et toi, voici ta question. Avec la table jouet à cinq pour cent, que vaut la rente immédiate à l'âge zéro, et que vaut la rente due différée de un an ? Donne ta réponse en commentaire, avec ton calcul ! Si cette séance t'a aidé, clique sur j'aime, partage la vidéo et abonne-toi pour suivre le parcours actuariel.",
+           "Merci d'avoir suivi cette séance ! La prochaine vidéo du parcours actuariel arrive bientôt : on y verra comment fixer les primes payées chaque année. À très bientôt !"]
+      en: ["Key takeaway, a life annuity is a stack of pure endowments, one per birthday, and it equals one minus the whole life, divided by d. With these two formulas, you can go from insurance to annuity in both directions.",
+           "Now here is your question. With the toy table at five percent, what is the annuity-immediate at age zero worth, and what is the annuity-due deferred by one year worth? Give your answer in the comments, with your calculation! If this session helped you, like the video, share it and subscribe to follow the actuarial path.",
+           "Thanks for watching this session! The next video of the actuarial path is coming soon: we will see how to set the premiums paid every year. See you very soon!"]
+
+verifier:
+  - {expression: "1 + 0.9 / 1.05 + 0.6 / 1.05**2 + 0.2 / 1.05**3", attendu: 2.5741, tolerance: 0.00005, libelle: "Ex. 1.1 : rente due jouet"}
+  - {expression: "1 + 0.9 + 0.6 + 0.2", attendu: 2.7, tolerance: 0.000001, libelle: "Ex. 1.1 : somme des survies"}
+  - {expression: "0.9 / 1.05", attendu: 0.85714, tolerance: 0.000005, libelle: "Ex. 1.1 : date 1"}
+  - {expression: "0.6 / 1.05**2", attendu: 0.54422, tolerance: 0.000005, libelle: "Ex. 1.1 : date 2"}
+  - {expression: "0.2 / 1.05**3", attendu: 0.17277, tolerance: 0.000005, libelle: "Ex. 1.1 : date 3"}
+  - {expression: "1 / 1.025", attendu: 0.97561, tolerance: 0.000005, libelle: "Ex. 1.2 : v"}
+  - {expression: "1.025**-2", attendu: 0.95181, tolerance: 0.000005, libelle: "Ex. 1.2 : v au carré"}
+  - {expression: "695175 / 716046 / 1.025", attendu: 0.94717, tolerance: 0.000005, libelle: "Ex. 1.2 : date 1"}
+  - {expression: "672905 / 716046 / 1.025**2", attendu: 0.89447, tolerance: 0.000005, libelle: "Ex. 1.2 : date 2"}
+  - {expression: "1 + 695175 / 716046 / 1.025 + 672905 / 716046 / 1.025**2", attendu: 2.8416, tolerance: 0.00005, libelle: "Ex. 1.2 : temporaire 3 ans"}
+  - {expression: "1 + 1 / 1.025 + 1.025**-2", attendu: 2.9274, tolerance: 0.00005, libelle: "Ex. 1.2 : annuité certaine"}
+  - {expression: "695175 / 716046 / 1.025 + 672905 / 716046 / 1.025**2", attendu: 1.8416, tolerance: 0.00005, libelle: "Erreur 1 : sans la date 0"}
+  - {expression: "0.98 / 1.04", attendu: 0.94231, tolerance: 0.000005, libelle: "Exercice 1.1 : date 1"}
+  - {expression: "0.95 / 1.04**2", attendu: 0.87833, tolerance: 0.000005, libelle: "Exercice 1.1 : date 2"}
+  - {expression: "100 * (1 + 0.98 / 1.04 + 0.95 / 1.04**2)", attendu: 282.06, tolerance: 0.005, libelle: "Exercice 1.1 : rente"}
+  - {expression: "1 + 0.9 / 1.05", attendu: 1.8571, tolerance: 0.00005, libelle: "Ex. 2.1 : temporaire 2 ans"}
+  - {expression: "1 + 0.2 / 0.6 / 1.05", attendu: 1.3175, tolerance: 0.00005, libelle: "Ex. 2.1 : rente due à l'âge 2"}
+  - {expression: "0.6 / 1.05**2 * (1 + 0.2 / 0.6 / 1.05)", attendu: 0.7170, tolerance: 0.00005, libelle: "Ex. 2.1 : rente différée"}
+  - {expression: "0.48603 * 6.9547", attendu: 3.3802, tolerance: 0.00005, libelle: "Ex. 2.2 : rente différée"}
+  - {expression: "7.6504 + 3.3802", attendu: 11.0306, tolerance: 0.000001, libelle: "Ex. 2.2 : rente à vie"}
+  - {expression: "1.025**-10 * 6.9547", attendu: 5.4330, tolerance: 0.00005, libelle: "Erreur 2 : simple actualisation"}
+  - {expression: "12000 * (11.0306 - 1)", attendu: 120367, tolerance: 0.5, libelle: "Exercice 2.1 : capital"}
+  - {expression: "0.47248 * 11.0306", attendu: 5.21174, tolerance: 0.00005, libelle: "Exercice 2.2 : rente différée"}
+  - {expression: "12000 * 5.21174", attendu: 62541, tolerance: 0.5, libelle: "Exercice 2.2 : prime"}
+  - {expression: "0.05 / 1.05", attendu: 0.047619, tolerance: 0.0000005, libelle: "Ex. 3.1 : d à 5 %"}
+  - {expression: "(1 - 0.8774225) / (0.05 / 1.05)", attendu: 2.5741, tolerance: 0.00005, libelle: "Ex. 3.1 : rente par la formule"}
+  - {expression: "0.025 / 1.025", attendu: 0.024390, tolerance: 0.0000005, libelle: "Ex. 3.2 : d à 2,5 %"}
+  - {expression: "(1 - 0.73096) / (0.025 / 1.025)", attendu: 11.0306, tolerance: 0.00005, libelle: "Ex. 3.2 : rente à 65 ans"}
+  - {expression: "12000 * 11.0306", attendu: 132367, tolerance: 0.5, libelle: "Ex. 3.2 : capital"}
+  - {expression: "(1 - 0.8781168) / (0.01 / 1.01)", attendu: 12.3102, tolerance: 0.00005, libelle: "Ex. 3.2 : rente à 1 %"}
+  - {expression: "12000 * 12.3102", attendu: 147722, tolerance: 0.5, libelle: "Ex. 3.2 : capital à 1 %"}
+  - {expression: "12000 * 12.3102 - 12000 * 11.0306", attendu: 15355, tolerance: 0.5, libelle: "Ex. 3.2 : écart"}
+  - {expression: "(1 - 0.73096) / 0.025", attendu: 10.7616, tolerance: 0.00005, libelle: "Erreur 3 : division par i"}
+  - {expression: "1 - 0.04 / 1.04 * 15", attendu: 0.4231, tolerance: 0.00005, libelle: "Exercice 3.1 : vie entière"}
+  - {expression: "0.04 / 1.04 * 15", attendu: 0.57692, tolerance: 0.000005, libelle: "Exercice 3.1 : produit"}
+  - {expression: "0.55043 - 0.73096**2", attendu: 0.01613, tolerance: 0.000005, libelle: "Ex. 4.1 : variance de Z"}
+  - {expression: "(0.025 / 1.025)**2", attendu: 0.00059488, tolerance: 0.000000005, libelle: "Ex. 4.1 : d au carré"}
+  - {expression: "0.01613 / 0.00059488", attendu: 27.11, tolerance: 0.005, libelle: "Ex. 4.1 : variance de Y"}
+  - {expression: "sqrt(27.11)", attendu: 5.21, tolerance: 0.005, libelle: "Ex. 4.1 : écart type"}
+  - {expression: "0.77136772 - 0.87742247**2", attendu: 0.00149753, tolerance: 0.000000005, libelle: "Exercice 4.1 : variance de Z"}
+  - {expression: "0.00149753 / 0.047619**2", attendu: 0.66041, tolerance: 0.000005, libelle: "Exercice 4.1 : variance de Y"}
+  - {expression: "sqrt(0.66041)", attendu: 0.8127, tolerance: 0.00005, libelle: "Exercice 4.1 : écart type"}
+  - {expression: "0.0015 / 0.047619**2", attendu: 0.6615, tolerance: 0.00005, libelle: "Exercice 4.1 : arrondi trop court"}
