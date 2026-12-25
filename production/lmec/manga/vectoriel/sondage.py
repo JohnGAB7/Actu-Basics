@@ -11,20 +11,23 @@ PALE = "#E4E6E9"                                       # gris clair opaque : abs
 
 
 class Pile:
-    """Colonne de cartes empilées de haut en bas, ramenées à la largeur disponible."""
+    """Colonne de cartes empilées de haut en bas, ramenées à la largeur disponible et toujours dans la zone."""
 
-    def __init__(self, o, x0, x1, y):
-        self.o, self.xc, self.larg, self.y, self.cartes = o, (x0 + x1) / 2, x1 - x0, y, []
+    def __init__(self, o, x0, x1, y, taille=34):
+        self.o, self.xc, self.larg, self.y, self.cartes, self.taille = o, (x0 + x1) / 2, x1 - x0, y, [], taille
 
-    def carte(self, *lignes, fond=BLANC, couleur=ENCRE, taille=34):
+    def carte(self, *lignes, fond=BLANC, couleur=ENCRE, taille=None):
         """Chaque ligne est un texte, ou une formule si elle commence par « $ »."""
-        o, mn = self.o, self.o.mn
+        o, mn, taille = self.o, self.o.mn, taille or self.taille
         g = mn.VGroup(*[o.formule(s[1:], taille=taille * 1.6, couleur=couleur) if s.startswith("$") else o.texte(s, taille, couleur)
                         for s in lignes]).arrange(mn.DOWN, buff=o.lg_px(14))
         if g.width > o.lg_px(self.larg - 44):
             g.scale_to_fit_width(o.lg_px(self.larg - 44))
         r = o.carte(g, fond=fond, marge=18)
         sommet = self.cartes[-1].get_bottom()[1] - o.lg_px(16) if self.cartes else o.px(0, self.y)[1]
+        libre = sommet - o.px(0, o.zone[3] - 14)[1]          # la hauteur des polices varie d'une machine à l'autre
+        if 0 < libre < r.height:
+            r.scale_to_fit_height(libre)
         r.move_to(o.px(self.xc, 0)).shift(mn.UP * (sommet - r.get_top()[1]))
         self.cartes.append(r)
         return r
@@ -44,7 +47,7 @@ def redressement(o, d):
     x0, y0, x1, y1 = o.zone
     G, k = d["groupes"], d["personnes_par_point"]
     sep = x0 + (x1 - x0) * 0.63
-    P = Pile(o, sep + 20, x1 - 25, y0 + 18)
+    P = Pile(o, sep + 20, x1 - 25, y0 + 18, taille=28)
     haut = (y1 - y0) / 2
     n_c = sum(g["contactes"] for g in G)
     n_r = sum(g["repondants"] for g in G)
