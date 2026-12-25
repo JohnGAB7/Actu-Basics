@@ -931,3 +931,7 @@ ANIMATIONS.update(NON_REPONSE)
 from .catalogue_adequation import ADEQUATION  # noqa: E402  (tests d'adéquation : fichier à part)
 
 ANIMATIONS.update(ADEQUATION)
+
+from .catalogue_mortalite import MORTALITE  # noqa: E402  (mortalité : fichier à part)
+
+ANIMATIONS.update(MORTALITE)

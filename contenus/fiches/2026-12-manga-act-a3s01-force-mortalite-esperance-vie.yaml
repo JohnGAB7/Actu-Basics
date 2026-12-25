@@ -1,0 +1,698 @@
+# Parcours actuariel (DEC-086), vidéo 18 : séance A3 s01 « Force de mortalité et espérance de vie ».
+# BROUILLON. Écrite le 25/12/2026 par le fil « Concevoir les leçons » (tout le Parcours actuariel à ce fil, Shorts
+# compris ; suite du parcours sans attendre la validation entre vidéos, JG du 24/12).
+# Règles appliquées : DEC-119 (démonstrations à la craie ligne par ligne, calculs au crayon, graphiques en vectoriel),
+# DEC-120 (signe × entre les expressions, aucune étape supposée connue), DEC-123 (écriture silencieuse).
+# Source de la matière : séance du site labs/contenus/actuariat/a3/s01.yaml (table MK de Makeham, l(65) = 716 046,
+# e(65) = 12,316, exemples et exercices) et docs/actuariat/A3-01-PROPOSITION.md.
+# Neuf dans la vidéo : trois animations vectorielles (`table_survie`, `force_mortalite`, `esperance_aire`) ;
+# démonstrations écrites de la survie comme probabilité conditionnelle, de la formule exponentielle de la force de
+# mortalité, de l'intégrale de Makeham et de l'espérance comme somme des probabilités de survie.
+# Compétences : lire une table de mortalité (probabilités de survie, de décès, de décès différé), définir la force de
+# mortalité et en tirer la survie, reconnaître les lois de Gompertz, Makeham et De Moivre, calculer l'espérance de vie
+# abrégée (somme, récurrence) et complète sous l'hypothèse de décès uniformes.
+# Prérequis enseignés avant : vidéo 8 (probabilité conditionnelle), vidéo 9 (espérance d'une variable discrète),
+# vidéo 10 (fonction de survie, exponentielle, intégrale et primitive), vidéo 15 (dérivée du logarithme d'une fonction).
+# Vidéo précédente : « Tests d'adéquation » (A2b s04). Vidéo suivante : « Valeur actuelle d'une assurance » (A3 s02).
+# Fil rouge (proposition du plan) : Marvette prépare sa retraite chez Actu-Basics Assurance, entreprise fictive.
+# Voix narratrice (DEC-088) : elle parle des personnages, jamais en leur nom ; bouches immobiles.
+id: 2026-12-manga-act-a3s01-force-mortalite-esperance-vie
+type_fiche: manga
+langues: [fr, en]
+competence:
+  fr: "Lire une table de mortalité, définir la force de mortalité et en tirer la survie, reconnaître les lois de Gompertz, Makeham et De Moivre, calculer l'espérance de vie abrégée et complète"
+  en: "Read a life table, define the force of mortality and derive survival from it, recognise the Gompertz, Makeham and De Moivre laws, compute the curtate and complete life expectancy"
+validation:
+  statut: brouillon
+
+editions:
+  fr:
+    titre: "Force de mortalité et espérance de vie : table, Makeham, UDD | Parcours actuariel 18"
+    miniature: "65 ans : encore 12,3 ans ?"
+    description: >-
+      Séance A3 s01 du Parcours actuariel, du niveau bac jusqu'aux examens professionnels d'actuariat (examen FAM de la
+      Society of Actuaries, examen MAS-I de la Casualty Actuarial Society). On ouvre l'assurance vie : à 65 ans, combien
+      d'années reste-t-il à vivre en moyenne ? Tu apprends à lire une table de mortalité, tu démontres au tableau que la
+      survie se tire de la force de mortalité par une exponentielle, tu vois la courbe de Makeham doubler tous les sept
+      ans sur un graphique animé, puis tu calcules l'espérance de vie comme une somme de barres et comme une aire.
+      Exemples fictifs d'Actu-Basics Assurance, entreprise fictive. Définitions formelles, démonstrations écrites à la
+      main, exemples résolus pas à pas, erreurs fréquentes et exercices corrigés jusqu'au type examen.
+    hashtags: ["#actuariat", "#assurancevie", "#mortalite", "#examenFAM", "#manga"]
+  en:
+    titre: "Force of mortality and life expectancy: life table, Makeham, UDD | Actuarial path 18"
+    miniature: "Age 65: 12.3 years left?"
+    description: >-
+      Session A3 s01 of the Actuarial path, from high school to professional actuarial exams (Society of Actuaries Exam
+      FAM, Casualty Actuarial Society Exam MAS-I). We open life insurance: at 65, how many years are left to live on
+      average? You learn to read a life table, prove on the blackboard that survival comes from the force of mortality
+      through an exponential, watch the Makeham curve double every seven years on an animated chart, then compute life
+      expectancy as a sum of bars and as an area. Fictional examples from Actu-Basics Insurance, a fictional company.
+      Formal definitions, handwritten proofs, worked examples step by step, common mistakes and solved exercises up to
+      exam level.
+    hashtags: ["#actuarial", "#lifeinsurance", "#mortality", "#examFAM", "#manga"]
+
+pages:
+  # ------------------------------------------------------------------ ouverture
+  - type: scene
+    decor: bureau-assurance
+    decor_trace: true
+    ambiance: bureau
+    bruitages: [{nom: jingle, a: [-1, 0.0], volume: 2.5}]
+    pause_debut: 3.0
+    opacite_decor: 0.65
+    profondeur: 30
+    objets: [{nom: sablier, x: 1000, y: 620, hauteur: 250, anim: trace, a: [1, 0.2]}]
+    persos: [{nom: john-salue, x: 330, hauteur: 600}, {nom: marvette-reflechie, x: 1620, hauteur: 560, a: [1, 0.0]}]
+    bulles:
+      - {texte: {fr: "Ma rente, pendant combien d'années ?", en: "My pension, for how many years?"}, x: 1000, y: 210, largeur: 640, a: [2, 0.2], queue: [0.8, 1.2]}
+    cartouche: {texte: {fr: "Toute l'assurance vie repose sur la durée de vie", en: "All of life insurance rests on the length of life"}, a: [3, 0.0]}
+    voix:
+      fr: ["Bonjour et bienvenue dans le parcours actuariel d'Actu-Basics ! Avec John, notre actuaire, on ouvre aujourd'hui un nouveau module, l'assurance vie.",
+           "Chez Actu-Basics Assurance, une entreprise fictive, Marvette prépare sa retraite. À soixante-cinq ans, elle touchera une rente, chaque année, tant qu'elle sera en vie.",
+           "Pour fixer le prix de cette rente, l'actuaire doit savoir combien d'années Marvette vivra encore, en moyenne. Personne ne le sait pour elle, mais une table de mortalité le dit pour un grand groupe.",
+           "Dans cette séance, on apprend à lire une table, à décrire le risque de décès à chaque âge par la force de mortalité, et à calculer l'espérance de vie."]
+      en: ["Hello and welcome to the Actu-Basics actuarial path! With John, our actuary, today we open a new module, life insurance.",
+           "At Actu-Basics Insurance, a fictional company, Marvette is preparing her retirement. At sixty-five, she will receive a pension, every year, as long as she is alive.",
+           "To price this pension, the actuary must know how many more years Marvette will live, on average. Nobody knows it for her, but a life table tells it for a large group.",
+           "In this session, we learn to read a table, to describe the risk of death at each age with the force of mortality, and to compute life expectancy."]
+
+  - type: scene
+    titre: {fr: "LA QUESTION D'EXAMEN", en: "THE EXAM QUESTION"}
+    decor: bureau-assurance
+    opacite_decor: 0.3
+    x_liste: 640
+    liste:
+      - {texte: {fr: "Loi de Makeham : A = 0,0005, B = 0,00003, c = 1,1", en: "Makeham law: A = 0.0005, B = 0.00003, c = 1.1"}, a: [0, 0.4]}
+      - {texte: {fr: "Force de mortalité à 50 ans ?", en: "Force of mortality at 50?"}, a: [1, 0.1]}
+      - {texte: {fr: "Probabilité de vivre de 50 à 60 ans ?", en: "Probability of living from 50 to 60?"}, a: [1, 0.5]}
+    persos: [{nom: cubo-montre, x: 1700, hauteur: 380}]
+    voix:
+      fr: ["À la fin de cette vidéo, tu sauras résoudre ce problème de type examen. La mortalité suit une loi de Makeham, avec A égal à zéro virgule zéro zéro zéro cinq, B égal à zéro virgule zéro zéro zéro zéro trois, et c égal à un virgule un.",
+           "Que vaut la force de mortalité à cinquante ans ? Et quelle est la probabilité qu'une personne de cinquante ans soit encore en vie à soixante ans ? On le résoudra ensemble à la fin."]
+      en: ["By the end of this video, you will solve this exam-style problem. Mortality follows a Makeham law, with A equal to zero point zero zero zero five, B equal to zero point zero zero zero zero three, and c equal to one point one.",
+           "What is the force of mortality at fifty? And what is the probability that a person aged fifty is still alive at sixty? We will solve it together at the end."]
+
+  - type: scene
+    decor: bureau-assurance
+    opacite_decor: 0.35
+    persos: [{nom: cubo-face, x: 960, hauteur: 520}]
+    bulles: [{texte: {fr: "Prérequis : vidéos 8, 9, 10 et 15 !", en: "Prerequisite: videos 8, 9, 10 and 15!"}, x: 960, y: 230, largeur: 640, a: [0, 0.2]}]
+    voix:
+      fr: ["Pour cette séance, il te faut la probabilité conditionnelle de la vidéo huit, l'espérance d'une variable de la vidéo neuf, la fonction de survie, l'exponentielle et les intégrales de la vidéo dix, et la dérivée d'un logarithme de la vidéo quinze. Tout le reste sera défini ici."]
+      en: ["For this session, you need conditional probability from video eight, the expectation of a random variable from video nine, the survival function, the exponential and integrals from video ten, and the derivative of a logarithm from video fifteen. Everything else will be defined here."]
+
+  - type: scene
+    titre: {fr: "AU PROGRAMME", en: "WHAT YOU WILL LEARN"}
+    x_liste: 880
+    liste:
+      - {texte: {fr: "La table de mortalité", en: "The life table"}, a: [1, 0.0]}
+      - {texte: {fr: "La force de mortalité", en: "The force of mortality"}, a: [2, 0.0]}
+      - {texte: {fr: "Les lois de mortalité", en: "Mortality laws"}, a: [3, 0.0]}
+      - {texte: {fr: "L'espérance de vie", en: "Life expectancy"}, a: [4, 0.0]}
+    persos: [{nom: john-presente, x: 370, hauteur: 520}]
+    voix:
+      fr: ["Voici les quatre chapitres de cette séance.",
+           "Un, la table de mortalité, et les probabilités de survie qu'on y lit.",
+           "Deux, la force de mortalité, le risque de décès à un instant donné.",
+           "Trois, les lois de mortalité, de Gompertz, de Makeham et de De Moivre.",
+           "Quatre, l'espérance de vie, abrégée puis complète."]
+      en: ["Here are the four chapters of this session.",
+           "One, the life table, and the survival probabilities we read in it.",
+           "Two, the force of mortality, the risk of death at a given instant.",
+           "Three, mortality laws, from Gompertz, Makeham and De Moivre.",
+           "Four, life expectancy, curtate then complete."]
+
+  # ------------------------------------------------------------------ chapitre 1 · table
+  - type: scene
+    titre: {fr: "CHAPITRE 1", en: "CHAPTER 1"}
+    sous_titre: {fr: "la table de mortalité", en: "the life table"}
+    decor: salle-de-classe
+    decor_trace: true
+    ambiance: salle-de-classe
+    profondeur: 24
+    objets: [{nom: carnet-comptes, x: 1000, y: 620, hauteur: 220, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: john-prof-presente, x: 330, hauteur: 560}]
+    bulles: [{texte: {fr: "Un million de naissances, suivies jusqu'au bout", en: "One million births, followed to the end"}, x: 1320, y: 320, largeur: 560, a: [1, 0.3]}]
+    voix:
+      fr: ["Passons au chapitre un, la table de mortalité. Pour parler de la durée de vie d'un groupe, l'actuaire imagine une génération.",
+           "Un million de naissances, suivies année après année. À chaque âge, on compte combien de personnes sont encore en vie. Ce tableau de survivants, c'est la table de mortalité."]
+      en: ["Let us move on to chapter one, the life table. To talk about the length of life of a group, the actuary imagines a generation.",
+           "One million births, followed year after year. At each age, we count how many people are still alive. This table of survivors is the life table."]
+
+  - type: definition
+    style: tableau
+    perso_parle: false
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "table de mortalité et probabilités de survie", en: "life table and survival probabilities"}
+    hypotheses:
+      fr: "l(x) est le nombre de survivants à l'âge exact x d'une génération de départ, jusqu'à l'âge limite oméga où il n'en reste aucun.\nLa probabilité qu'une personne d'âge x soit en vie à l'âge x + t, et son contraire, mourir avant x + t :"
+      en: "l(x) is the number of survivors at exact age x in a starting generation, up to the limiting age omega where none is left.\nThe probability that a person aged x is alive at age x + t, and its complement, dying before x + t:"
+    formule: '{}_{t}p_{x}=\dfrac{l_{x+t}}{l_{x}}\qquad {}_{t}q_{x}=1-{}_{t}p_{x}'
+    lecture: {fr: "Pour t = 1, on écrit simplement p(x) et q(x)", en: "For t = 1, we simply write p(x) and q(x)"}
+    voix:
+      fr: ["Définition. On note l de x le nombre de survivants à l'âge exact x, dans une génération de départ, jusqu'à l'âge limite oméga, où il ne reste personne. La probabilité qu'une personne d'âge x soit encore en vie à l'âge x plus t se note t p x. Elle vaut l de x plus t divisé par l de x. Son contraire, t q x, est la probabilité de mourir avant x plus t. Pour une seule année, on écrit simplement p x et q x.",
+           "Dit simplement, on regarde les personnes vivantes à x ans, et l'on compte quelle part d'entre elles est encore là t années plus tard. Deux lignes de la table suffisent."]
+      en: ["Definition. We write l of x for the number of survivors at exact age x, in a starting generation, up to the limiting age omega, where nobody is left. The probability that a person aged x is still alive at age x plus t is written t p x. It equals l of x plus t divided by l of x. Its complement, t q x, is the probability of dying before x plus t. For a single year, we simply write p x and q x.",
+           "Put simply, we look at the people alive at age x, and count what share of them is still there t years later. Two rows of the table are enough."]
+
+  - type: demonstration
+    sous_titre: {fr: "pourquoi diviser par l(x), et le décès différé", en: "why divide by l(x), and deferred death"}
+    enonce: {fr: "La personne a déjà x ans : on conditionne par « être en vie à x » (vidéo 8). Être en vie à x + t entraîne être en vie à x.", en: "The person is already x years old: we condition on \"alive at x\" (video 8). Being alive at x + t implies being alive at x."}
+    lignes:
+      - {tex: {fr: 'P(\text{vivant à }x+t\mid\text{vivant à }x)=\dfrac{P(\text{vivant à }x+t)}{P(\text{vivant à }x)}', en: 'P(\text{alive at }x+t\mid\text{alive at }x)=\dfrac{P(\text{alive at }x+t)}{P(\text{alive at }x)}'}}
+      - {tex: '=\dfrac{l_{x+t}\div l_{0}}{l_{x}\div l_{0}}=\dfrac{l_{x+t}}{l_{x}}={}_{t}p_{x}', encadre: true}
+      - {tex: {fr: '{}_{t|}q_{x}=\dfrac{l_{x+t}-l_{x+t+1}}{l_{x}}', en: '{}_{t|}q_{x}=\dfrac{l_{x+t}-l_{x+t+1}}{l_{x}}'}}
+      - {tex: '=\dfrac{l_{x+t}}{l_{x}}\times\dfrac{l_{x+t}-l_{x+t+1}}{l_{x+t}}={}_{t}p_{x}\times q_{x+t}', encadre: true}
+    voix:
+      fr: ["Démonstration au tableau. La personne a déjà x ans. On cherche donc une probabilité conditionnelle, vidéo huit : sachant qu'elle est vivante à x, quelle chance d'être vivante à x plus t ?",
+           "La probabilité conditionnelle est la probabilité de l'intersection divisée par celle de la condition. Être vivant à x plus t entraîne être vivant à x, donc l'intersection est simplement vivant à x plus t.",
+           "Pour un nouveau-né, la probabilité d'être vivant à un âge est la part des survivants, l de cet âge divisé par l zéro. Les l zéro se simplifient, et il reste l de x plus t sur l de x.",
+           "Autre probabilité utile, celle de mourir entre x plus t et x plus t plus un, notée t barre q x, le décès différé de t années. On compte les décès de cette année-là, rapportés aux vivants à x.",
+           "On multiplie et l'on divise par l de x plus t. Le premier quotient est la survie pendant t années, le second, la probabilité de mourir dans l'année à l'âge x plus t. Survivre t ans, puis mourir dans l'année."]
+      en: ["Proof on the blackboard. The person is already x years old. So we want a conditional probability, video eight: given that she is alive at x, what is the chance of being alive at x plus t?",
+           "The conditional probability is the probability of the intersection divided by that of the condition. Being alive at x plus t implies being alive at x, so the intersection is simply alive at x plus t.",
+           "For a newborn, the probability of being alive at an age is the share of survivors, l of that age divided by l zero. The l zeros cancel, and l of x plus t over l of x remains.",
+           "Another useful probability is that of dying between x plus t and x plus t plus one, written t bar q x, death deferred by t years. We count the deaths of that year, relative to those alive at x.",
+           "We multiply and divide by l of x plus t. The first ratio is survival for t years, the second, the probability of dying within the year at age x plus t. Survive t years, then die within the year."]
+
+  - type: vecto
+    titre: {fr: "EXEMPLE 1.1", en: "EXAMPLE 1.1"}
+    sous_titre: {fr: "la table du parcours : Marvette, de 65 à 75 ans", en: "the path's table: Marvette, from 65 to 75"}
+    animation: table_survie
+    pleine: true
+    donnees: {k: 1000450.59, s: 0.999106875782, g: 0.999549614043, c: 1.103798111448, omega: 116, age: 65, duree: 10}
+    voix:
+      fr: ["Voici la table du parcours, construite sur une loi de Makeham qu'on verra au chapitre trois. Sur un million de naissances, la courbe des survivants reste haute longtemps, puis plonge après soixante-dix ans, jusqu'à zéro à cent seize ans.",
+           "À soixante-cinq ans, l'âge de Marvette, il reste sept cent seize mille quarante-six survivants. À soixante-quinze ans, il en reste quatre cent quarante-cinq mille quatre cent nonante-six.",
+           "La probabilité que Marvette fête ses soixante-quinze ans est le rapport des deux hauteurs : quatre cent quarante-cinq mille quatre cent nonante-six divisé par sept cent seize mille quarante-six, soit zéro virgule six mille deux cent vingt-deux.",
+           "L'écart des deux hauteurs, ce sont les décès entre soixante-cinq et soixante-quinze ans, deux cent septante mille cinq cent cinquante. La probabilité de mourir dans ces dix ans vaut un moins zéro virgule six mille deux cent vingt-deux, soit zéro virgule trois mille sept cent septante-huit."]
+      en: ["Here is the path's table, built on a Makeham law we will see in chapter three. Out of one million births, the survivor curve stays high for a long time, then plunges after seventy, down to zero at one hundred and sixteen.",
+           "At sixty-five, Marvette's age, seven hundred and sixteen thousand and forty-six survivors remain. At seventy-five, four hundred and forty-five thousand four hundred and ninety-six remain.",
+           "The probability that Marvette reaches seventy-five is the ratio of the two heights: four hundred and forty-five thousand four hundred and ninety-six divided by seven hundred and sixteen thousand and forty-six, which is zero point six two two two.",
+           "The gap between the two heights is the deaths between sixty-five and seventy-five, two hundred and seventy thousand five hundred and fifty. The probability of dying within these ten years is one minus zero point six two two two, which is zero point three seven seven eight."]
+
+  - type: calcul
+    ecriture: main
+    titre: {fr: "EXEMPLE 1.2", en: "EXAMPLE 1.2"}
+    sous_titre: {fr: "trois probabilités lues dans la table", en: "three probabilities read in the table"}
+    cartouche: {fr: "l(65) à l(68) : 716 046 · 695 175 · 672 905 · 649 211", en: "l(65) to l(68): 716,046 · 695,175 · 672,905 · 649,211"}
+    taille: 56
+    lignes:
+      - {tex: {fr: '{}_{2}p_{65}=672\,905\div 716\,046=0{,}9398', en: '{}_{2}p_{65}=672{,}905\div 716{,}046=0.9398'}, a: [0, 0.6]}
+      - {tex: {fr: '{}_{3}q_{65}=1-649\,211\div 716\,046=1-0{,}9067=0{,}0933', en: '{}_{3}q_{65}=1-649{,}211\div 716{,}046=1-0.9067=0.0933'}, a: [1, 0.2]}
+      - {tex: {fr: '{}_{2|}q_{65}=(672\,905-649\,211)\div 716\,046=0{,}0331', en: '{}_{2|}q_{65}=(672{,}905-649{,}211)\div 716{,}046=0.0331'}, a: [2, 0.2]}
+    resultat: {tex: {fr: '33\ \text{sur}\ 1\,000', en: '33\ \text{in}\ 1{,}000'}, a: [3, 0.2]}
+    verification:
+      a: [3, 0.6]
+      bulle: {fr: "0,9398 × 23 694 ÷ 672 905 = 0,0331", en: "0.9398 × 23,694 ÷ 672,905 = 0.0331"}
+    voix:
+      fr: ["Exemple résolu, avec quatre lignes de la table. La probabilité de vivre de soixante-cinq à soixante-sept ans vaut six cent septante-deux mille neuf cent cinq divisé par sept cent seize mille quarante-six, soit zéro virgule neuf mille trois cent nonante-huit.",
+           "La probabilité de mourir avant soixante-huit ans est le contraire de la survie trois ans : un moins six cent quarante-neuf mille deux cent onze sur sept cent seize mille quarante-six, un moins zéro virgule neuf mille soixante-sept, soit zéro virgule zéro neuf cent trente-trois.",
+           "La probabilité de mourir entre soixante-sept et soixante-huit ans : les décès de cette année, vingt-trois mille six cent nonante-quatre, divisés par sept cent seize mille quarante-six, soit zéro virgule zéro trois cent trente et un.",
+           "Sur mille personnes de soixante-cinq ans, environ trente-trois meurent entre soixante-sept et soixante-huit ans. Vérification par la formule démontrée : survivre deux ans, zéro virgule neuf mille trois cent nonante-huit, fois la probabilité de mourir à soixante-sept ans, donne bien zéro virgule zéro trois cent trente et un."]
+      en: ["Worked example, with four rows of the table. The probability of living from sixty-five to sixty-seven is six hundred and seventy-two thousand nine hundred and five divided by seven hundred and sixteen thousand and forty-six, which is zero point nine three nine eight.",
+           "The probability of dying before sixty-eight is the complement of surviving three years: one minus six hundred and forty-nine thousand two hundred and eleven over seven hundred and sixteen thousand and forty-six, one minus zero point nine zero six seven, which is zero point zero nine three three.",
+           "The probability of dying between sixty-seven and sixty-eight: the deaths of that year, twenty-three thousand six hundred and ninety-four, divided by seven hundred and sixteen thousand and forty-six, which is zero point zero three three one.",
+           "Out of one thousand people aged sixty-five, about thirty-three die between sixty-seven and sixty-eight. Check with the formula we proved: surviving two years, zero point nine three nine eight, times the probability of dying at sixty-seven, gives zero point zero three three one indeed."]
+
+  - type: erreur
+    titre: {fr: "ERREUR FRÉQUENTE", en: "COMMON MISTAKE"}
+    bulle: {fr: "Diviser par le million ?", en: "Divide by the million?"}
+    faux: {fr: '{}_{2}p_{65}=672\,905\div 1\,000\,000=0{,}6729', en: '{}_{2}p_{65}=672{,}905\div 1{,}000{,}000=0.6729'}
+    explication: {fr: '\text{c''est la survie d''un nouveau-né jusqu''à 67 ans}', en: '\text{this is a newborn''s survival to age 67}'}
+    cartouche: {fr: "Marvette a déjà 65 ans : on divise par l(65), pas par l(0).", en: "Marvette is already 65: divide by l(65), not by l(0)."}
+    correction: {fr: '{}_{2}p_{65}=672\,905\div 716\,046=0{,}9398', en: '{}_{2}p_{65}=672{,}905\div 716{,}046=0.9398'}
+    voix:
+      fr: ["Erreur fréquente. Pour la survie de soixante-cinq à soixante-sept ans, on divise l de soixante-sept par le million de naissances, et l'on trouve zéro virgule six mille sept cent vingt-neuf. C'est faux : c'est la probabilité qu'un nouveau-né atteigne soixante-sept ans.",
+           "Marvette a déjà soixante-cinq ans : elle a survécu à toutes les années d'avant. On divise par l de soixante-cinq, et l'on trouve zéro virgule neuf mille trois cent nonante-huit."]
+      en: ["Common mistake. For survival from sixty-five to sixty-seven, we divide l of sixty-seven by the million births, and get zero point six seven two nine. This is wrong: it is the probability that a newborn reaches sixty-seven.",
+           "Marvette is already sixty-five: she has survived all the years before. We divide by l of sixty-five, and get zero point nine three nine eight."]
+
+  - type: exercice
+    ecriture: main
+    sous_titre: {fr: "exercice 1.1 · application", en: "exercise 1.1 · application"}
+    pause: 8
+    enonce:
+      fr: "Table fictive : l(60) = 1 000, l(61) = 950, l(62) = 880, l(63) = 780.\nCalcule p(60), la survie trois ans depuis 60 ans, et q(61)."
+      en: "Fictional table: l(60) = 1,000, l(61) = 950, l(62) = 880, l(63) = 780.\nCompute p(60), the three-year survival from age 60, and q(61)."
+    lignes:
+      - {tex: {fr: 'p_{60}=950\div 1\,000=0{,}95', en: 'p_{60}=950\div 1{,}000=0.95'}, a: [1, 0.3]}
+      - {tex: {fr: '{}_{3}p_{60}=780\div 1\,000=0{,}78', en: '{}_{3}p_{60}=780\div 1{,}000=0.78'}, a: [2, 0.3]}
+      - {tex: {fr: 'q_{61}=(950-880)\div 950=0{,}0737', en: 'q_{61}=(950-880)\div 950=0.0737'}, a: [3, 0.3]}
+    resultat: {tex: {fr: 'q_{61}\ \text{divisé par}\ l_{61}', en: 'q_{61}\ \text{divided by}\ l_{61}'}}
+    voix:
+      fr: ["À toi de jouer ! Dans une table fictive, mille personnes ont soixante ans, neuf cent cinquante atteignent soixante et un ans, huit cent quatre-vingts soixante-deux ans, et sept cent quatre-vingts soixante-trois ans. Calcule p soixante, la survie trois ans depuis soixante ans, et q soixante et un. Mets la vidéo sur pause.",
+           "La survie d'un an depuis soixante ans vaut neuf cent cinquante divisé par mille, zéro virgule nonante-cinq.",
+           "La survie trois ans va jusqu'à soixante-trois ans : sept cent quatre-vingts divisé par mille, zéro virgule septante-huit.",
+           "Pour q soixante et un, la personne a soixante et un ans. Les décès de l'année, neuf cent cinquante moins huit cent quatre-vingts, soit septante, se divisent par neuf cent cinquante : zéro virgule zéro sept cent trente-sept.",
+           "Le piège était là : q soixante et un se divise par l de soixante et un, pas par mille. Bravo si tu l'as trouvé !"]
+      en: ["Your turn! In a fictional table, one thousand people are sixty, nine hundred and fifty reach sixty-one, eight hundred and eighty reach sixty-two, and seven hundred and eighty reach sixty-three. Compute p sixty, the three-year survival from age sixty, and q sixty-one. Pause the video.",
+           "One-year survival from sixty is nine hundred and fifty divided by one thousand, zero point nine five.",
+           "Three-year survival goes up to sixty-three: seven hundred and eighty divided by one thousand, zero point seven eight.",
+           "For q sixty-one, the person is sixty-one. The deaths of the year, nine hundred and fifty minus eight hundred and eighty, which is seventy, are divided by nine hundred and fifty: zero point zero seven three seven.",
+           "That was the trap: q sixty-one is divided by l of sixty-one, not by one thousand. Well done if you found it!"]
+
+  # ------------------------------------------------------------------ chapitre 2 · force de mortalité
+  - type: scene
+    titre: {fr: "CHAPITRE 2", en: "CHAPTER 2"}
+    sous_titre: {fr: "la force de mortalité", en: "the force of mortality"}
+    decor: salle-de-classe
+    decor_trace: true
+    ambiance: salle-de-classe
+    profondeur: 24
+    objets: [{nom: chronometre, x: 1000, y: 620, hauteur: 220, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: john-prof-reflechi, x: 330, hauteur: 560}]
+    bulles: [{texte: {fr: "Et entre deux anniversaires ?", en: "And between two birthdays?"}, x: 1320, y: 320, largeur: 540, a: [1, 0.3]}]
+    voix:
+      fr: ["Passons au chapitre deux, la force de mortalité. La table ne donne que les âges entiers, une ligne par anniversaire.",
+           "Mais on peut mourir à tout instant, entre deux anniversaires. Pour décrire le risque à chaque instant, on mesure un taux de décès instantané, comme une vitesse."]
+      en: ["Let us move on to chapter two, the force of mortality. The table only gives whole ages, one row per birthday.",
+           "But one can die at any instant, between two birthdays. To describe the risk at each instant, we measure an instantaneous death rate, like a speed."]
+
+  - type: definition
+    style: tableau
+    perso_parle: false
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "force de mortalité", en: "force of mortality"}
+    hypotheses:
+      fr: "La force de mortalité à l'âge x est la limite, quand la durée h tend vers 0, de la probabilité de mourir dans les h années divisée par h.\nC'est un taux de décès instantané, par an. On démontre qu'il vaut moins la dérivée du logarithme de l(x) :"
+      en: "The force of mortality at age x is the limit, as the duration h tends to 0, of the probability of dying within h years divided by h.\nIt is an instantaneous death rate, per year. We prove that it equals minus the derivative of the logarithm of l(x):"
+    formule: '\mu_{x}=\lim_{h\to 0}\dfrac{{}_{h}q_{x}}{h}=-\dfrac{d}{dx}\ln l_{x}'
+    lecture: {fr: "Pour une petite durée h, la probabilité de mourir vaut environ la force × h", en: "For a small duration h, the probability of dying is about the force × h"}
+    voix:
+      fr: ["Définition. La force de mortalité à l'âge x, notée mu x, est la limite, quand la durée h tend vers zéro, de la probabilité de mourir dans les h années, divisée par h. C'est un taux de décès instantané, exprimé par an. On va démontrer qu'il vaut moins la dérivée du logarithme de l de x.",
+           "Dit simplement, c'est la vitesse à laquelle on meurt à cet âge. Pour une petite durée h, la probabilité de mourir vaut à peu près mu fois h. À soixante-cinq ans, mu vaut environ zéro virgule zéro deux huit : sur un mois, un douzième d'année, le risque est d'environ deux pour mille."]
+      en: ["Definition. The force of mortality at age x, written mu x, is the limit, as the duration h tends to zero, of the probability of dying within h years, divided by h. It is an instantaneous death rate, expressed per year. We will prove that it equals minus the derivative of the logarithm of l of x.",
+           "Put simply, it is the speed at which people die at that age. For a small duration h, the probability of dying is roughly mu times h. At sixty-five, mu is about zero point zero two eight: over one month, a twelfth of a year, the risk is about two per thousand."]
+
+  - type: demonstration
+    sous_titre: {fr: "de la force de mortalité à la survie", en: "from the force of mortality to survival"}
+    enonce: {fr: "On part de la définition de q(x) sur une durée h, puis on intègre (vidéo 10) et on passe à l'exponentielle.", en: "We start from the definition of q(x) over a duration h, then integrate (video 10) and take the exponential."}
+    lignes:
+      - {tex: '\dfrac{{}_{h}q_{x}}{h}=\dfrac{l_{x}-l_{x+h}}{l_{x}\times h}=-\dfrac{1}{l_{x}}\times\dfrac{l_{x+h}-l_{x}}{h}'}
+      - {tex: '\mu_{x}=-\dfrac{l^{\prime}_{x}}{l_{x}}=-\dfrac{d}{dx}\ln l_{x}', encadre: true}
+      - {tex: '\int_{0}^{t}\mu_{x+s}\,ds=-(\ln l_{x+t}-\ln l_{x})=-\ln({}_{t}p_{x})'}
+      - {tex: '{}_{t}p_{x}=\exp\left(-\int_{0}^{t}\mu_{x+s}\,ds\right)', encadre: true}
+    voix:
+      fr: ["Démonstration au tableau. On part de la probabilité de mourir pendant une petite durée h, divisée par h.",
+           "Elle vaut l de x moins l de x plus h, divisé par l de x fois h. On sort le signe moins et un sur l de x : il reste le taux d'accroissement de l, l de x plus h moins l de x, divisé par h.",
+           "Quand h tend vers zéro, ce taux d'accroissement devient la dérivée de l. Donc mu x vaut moins l prime sur l. Or la dérivée du logarithme d'une fonction est sa dérivée divisée par elle-même, vidéo quinze : mu x est moins la dérivée de ln l de x.",
+           "On intègre cette égalité de x à x plus t. L'intégrale d'une dérivée est la différence de la fonction aux deux bornes, vidéo dix : on obtient moins, ln l de x plus t moins ln l de x. Une différence de logarithmes est le logarithme du quotient, et ce quotient est t p x.",
+           "On passe à l'exponentielle, qui défait le logarithme. La survie est l'exponentielle de moins l'intégrale de la force de mortalité. Plus la force est grande, plus la survie baisse vite."]
+      en: ["Proof on the blackboard. We start from the probability of dying during a small duration h, divided by h.",
+           "It equals l of x minus l of x plus h, divided by l of x times h. We take out the minus sign and one over l of x: what remains is the rate of change of l, l of x plus h minus l of x, divided by h.",
+           "As h tends to zero, this rate of change becomes the derivative of l. So mu x equals minus l prime over l. And the derivative of the logarithm of a function is its derivative divided by the function itself, video fifteen: mu x is minus the derivative of ln l of x.",
+           "We integrate this equality from x to x plus t. The integral of a derivative is the difference of the function at the two bounds, video ten: we get minus, ln l of x plus t minus ln l of x. A difference of logarithms is the logarithm of the ratio, and this ratio is t p x.",
+           "We take the exponential, which undoes the logarithm. Survival is the exponential of minus the integral of the force of mortality. The larger the force, the faster survival drops."]
+
+  - type: calcul
+    ecriture: main
+    titre: {fr: "EXEMPLE 2.1", en: "EXAMPLE 2.1"}
+    sous_titre: {fr: "une force de mortalité constante", en: "a constant force of mortality"}
+    cartouche: {fr: "Population fictive : force de mortalité constante, 0,02 par an", en: "Fictional population: constant force of mortality, 0.02 per year"}
+    taille: 60
+    lignes:
+      - {tex: {fr: '\int_{0}^{10}0{,}02\,ds=0{,}02\times 10=0{,}2', en: '\int_{0}^{10}0.02\,ds=0.02\times 10=0.2'}, a: [0, 0.6]}
+      - {tex: {fr: '{}_{10}p_{x}=e^{-0{,}2}=0{,}8187', en: '{}_{10}p_{x}=e^{-0.2}=0.8187'}, a: [1, 0.2]}
+      - {tex: {fr: '{}_{10}q_{x}=1-0{,}8187=0{,}1813', en: '{}_{10}q_{x}=1-0.8187=0.1813'}, a: [2, 0.2]}
+    resultat: {tex: '{}_{t}p_{x}=e^{-\mu\times t}', a: [3, 0.2], largeur: 560}
+    verification:
+      a: [3, 0.6]
+      bulle: {fr: "La loi exponentielle de la vidéo 10 !", en: "The exponential of video 10!"}
+    voix:
+      fr: ["Exemple résolu. Dans une population fictive, la force de mortalité est constante, zéro virgule zéro deux par an, à tout âge. Sur dix ans, son intégrale vaut zéro virgule zéro deux fois dix, soit zéro virgule deux.",
+           "La survie dix ans vaut donc e puissance moins zéro virgule deux, soit zéro virgule huit mille cent quatre-vingt-sept.",
+           "La probabilité de mourir dans les dix ans vaut un moins zéro virgule huit mille cent quatre-vingt-sept, soit zéro virgule mille huit cent treize.",
+           "Avec une force constante mu, la survie vaut e puissance moins mu fois t. C'est la loi exponentielle de la vidéo dix : la durée de vie n'y vieillit pas, le risque reste le même à tout âge."]
+      en: ["Worked example. In a fictional population, the force of mortality is constant, zero point zero two per year, at every age. Over ten years, its integral is zero point zero two times ten, which is zero point two.",
+           "Ten-year survival is therefore e to the minus zero point two, which is zero point eight one eight seven.",
+           "The probability of dying within ten years is one minus zero point eight one eight seven, which is zero point one eight one three.",
+           "With a constant force mu, survival equals e to the minus mu times t. This is the exponential distribution of video ten: lifetime does not age, the risk stays the same at every age."]
+
+  - type: erreur
+    titre: {fr: "ERREUR FRÉQUENTE", en: "COMMON MISTAKE"}
+    bulle: {fr: "La force de 65 ans, dix ans durant ?", en: "Keep the force at 65?"}
+    faux: {fr: '{}_{10}p_{65}=e^{-0{,}0282\times 10}=0{,}7543', en: '{}_{10}p_{65}=e^{-0.0282\times 10}=0.7543'}
+    explication: {fr: '\text{la force de mortalité augmente avec l''âge}', en: '\text{the force of mortality grows with age}'}
+    cartouche: {fr: "La formule e puissance moins (force × t) suppose une force constante.", en: "The formula e to the minus (force × t) assumes a constant force."}
+    correction: {fr: '{}_{10}p_{65}=e^{-\int\mu}=0{,}6222', en: '{}_{10}p_{65}=e^{-\int\mu}=0.6222'}
+    voix:
+      fr: ["Erreur fréquente. On prend la force de mortalité à soixante-cinq ans, zéro virgule zéro deux huit deux, et on la garde dix ans : e puissance moins zéro virgule deux huit deux, soit zéro virgule sept mille cinq cent quarante-trois. C'est faux.",
+           "La force de mortalité augmente avec l'âge : à soixante-quinze ans, elle vaut déjà zéro virgule zéro sept quatre. Il faut l'intégrer sur les dix années, et la table donne la vraie survie, zéro virgule six mille deux cent vingt-deux."]
+      en: ["Common mistake. We take the force of mortality at sixty-five, zero point zero two eight two, and keep it for ten years: e to the minus zero point two eight two, which is zero point seven five four three. This is wrong.",
+           "The force of mortality grows with age: at seventy-five, it is already zero point zero seven four. We must integrate it over the ten years, and the table gives the true survival, zero point six two two two."]
+
+  - type: exercice
+    ecriture: main
+    sous_titre: {fr: "exercice 2.1 · application", en: "exercise 2.1 · application"}
+    pause: 6
+    enonce:
+      fr: "Force de mortalité constante : 0,05 par an.\nCalcule la probabilité de survivre cinq ans, puis celle de mourir dans les cinq ans."
+      en: "Constant force of mortality: 0.05 per year.\nCompute the probability of surviving five years, then that of dying within five years."
+    lignes:
+      - {tex: {fr: '\int_{0}^{5}0{,}05\,ds=0{,}25', en: '\int_{0}^{5}0.05\,ds=0.25'}, a: [1, 0.3]}
+      - {tex: {fr: '{}_{5}p_{x}=e^{-0{,}25}=0{,}7788', en: '{}_{5}p_{x}=e^{-0.25}=0.7788'}, a: [2, 0.3]}
+      - {tex: {fr: '{}_{5}q_{x}=1-0{,}7788=0{,}2212', en: '{}_{5}q_{x}=1-0.7788=0.2212'}, a: [3, 0.3]}
+    resultat: {tex: {fr: '0{,}7788\ \text{et}\ 0{,}2212', en: '0.7788\ \text{and}\ 0.2212'}}
+    voix:
+      fr: ["À toi de jouer ! La force de mortalité est constante, zéro virgule zéro cinq par an. Calcule la probabilité de survivre cinq ans, puis celle de mourir dans les cinq ans. Mets la vidéo sur pause.",
+           "L'intégrale de la force sur cinq ans vaut zéro virgule zéro cinq fois cinq, soit zéro virgule vingt-cinq.",
+           "La survie vaut e puissance moins zéro virgule vingt-cinq, soit zéro virgule sept mille sept cent quatre-vingt-huit.",
+           "La probabilité de mourir dans les cinq ans vaut un moins zéro virgule sept mille sept cent quatre-vingt-huit, soit zéro virgule deux mille deux cent douze.",
+           "Plus d'une personne sur cinq meurt en cinq ans : c'est une force de mortalité élevée. Bravo si tu l'as trouvé !"]
+      en: ["Your turn! The force of mortality is constant, zero point zero five per year. Compute the probability of surviving five years, then that of dying within five years. Pause the video.",
+           "The integral of the force over five years is zero point zero five times five, which is zero point two five.",
+           "Survival is e to the minus zero point two five, which is zero point seven seven eight eight.",
+           "The probability of dying within five years is one minus zero point seven seven eight eight, which is zero point two two one two.",
+           "More than one person in five dies within five years: this is a high force of mortality. Well done if you found it!"]
+
+  # ------------------------------------------------------------------ chapitre 3 · lois de mortalité
+  - type: scene
+    titre: {fr: "CHAPITRE 3", en: "CHAPTER 3"}
+    sous_titre: {fr: "les lois de mortalité", en: "mortality laws"}
+    decor: bibliotheque
+    decor_trace: true
+    ambiance: bureau
+    profondeur: 24
+    objets: [{nom: tablette-graphique, x: 1000, y: 620, hauteur: 230, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: john-presente, x: 330, hauteur: 560}]
+    bulles: [{texte: {fr: "Une formule pour toute une table ?", en: "One formula for a whole table?"}, x: 1320, y: 320, largeur: 540, a: [1, 0.3]}]
+    voix:
+      fr: ["Passons au chapitre trois, les lois de mortalité. Une table compte plus de cent lignes.",
+           "Depuis le dix-neuvième siècle, les actuaires cherchent une formule simple de la force de mortalité, qui résume toute la table avec deux ou trois paramètres."]
+      en: ["Let us move on to chapter three, mortality laws. A table has more than one hundred rows.",
+           "Since the nineteenth century, actuaries have looked for a simple formula for the force of mortality, which sums up the whole table with two or three parameters."]
+
+  - type: definition
+    style: tableau
+    perso_parle: false
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "lois de Gompertz, de Makeham et de De Moivre", en: "Gompertz, Makeham and De Moivre laws"}
+    hypotheses:
+      fr: "Gompertz : la force de mortalité est B × c puissance x, avec c > 1 ; elle est multipliée par c chaque année.\nMakeham ajoute une constante A, la mortalité qui ne dépend pas de l'âge. De Moivre : l(x) = oméga − x, d'où une force de mortalité 1 ÷ (oméga − x)."
+      en: "Gompertz: the force of mortality is B × c to the power x, with c > 1; it is multiplied by c every year.\nMakeham adds a constant A, the mortality that does not depend on age. De Moivre: l(x) = omega − x, hence a force of mortality 1 ÷ (omega − x)."
+    formule: '\mu_{x}=A+B\times c^{x}\qquad\mu_{x}=\dfrac{1}{\omega-x}'
+    lecture: {fr: "Makeham à gauche (A = 0 : Gompertz), De Moivre à droite", en: "Makeham on the left (A = 0: Gompertz), De Moivre on the right"}
+    voix:
+      fr: ["Définition. Dans la loi de Gompertz, la force de mortalité vaut B fois c puissance x, avec c plus grand que un : elle est multipliée par c chaque année, c'est le vieillissement. La loi de Makeham ajoute une constante A, une mortalité qui ne dépend pas de l'âge. La loi de De Moivre prend l de x égal à oméga moins x : la dérivée de moins ln de oméga moins x donne mu x égal à un sur oméga moins x.",
+           "Dit simplement, Makeham sépare deux causes de décès : les accidents, qui frappent à tout âge avec la même force A, et l'usure du corps, qui grandit d'un même facteur chaque année. De Moivre est un modèle d'école, très simple à calculer."]
+      en: ["Definition. In the Gompertz law, the force of mortality equals B times c to the power x, with c greater than one: it is multiplied by c every year, this is ageing. The Makeham law adds a constant A, a mortality that does not depend on age. The De Moivre law takes l of x equal to omega minus x: the derivative of minus ln of omega minus x gives mu x equal to one over omega minus x.",
+           "Put simply, Makeham separates two causes of death: accidents, which strike at every age with the same force A, and the wearing out of the body, which grows by the same factor every year. De Moivre is a textbook model, very easy to compute."]
+
+  - type: vecto
+    titre: {fr: "EXEMPLE 3.1", en: "EXAMPLE 3.1"}
+    sous_titre: {fr: "la force de Makeham de la table du parcours", en: "the Makeham force of the path's table"}
+    animation: force_mortalite
+    pleine: true
+    donnees: {A: 0.0008935, B: 0.00004449, c: 1.103798, xmin: 20, xmax: 90, ages: [65, 75]}
+    voix:
+      fr: ["Voici la force de mortalité de la table du parcours, de vingt à nonante ans. Presque plate jusqu'à cinquante ans, elle s'envole ensuite.",
+           "En pointillé, la constante A, zéro virgule zéro zéro zéro huit neuf : le risque d'accident, le même à tout âge. Le paramètre c vaut un virgule un zéro trois huit.",
+           "La partie de Gompertz, B fois c puissance x, double à intervalles réguliers. Pour doubler, il faut c puissance d égal à deux, donc d égal à ln deux divisé par ln c, environ sept ans.",
+           "À soixante-cinq ans, la force vaut zéro virgule zéro deux huit deux. À soixante-quinze ans, zéro virgule zéro sept quatre deux, plus de deux fois et demie plus. Dix ans, c'est un peu moins d'un doublement et demi."]
+      en: ["Here is the force of mortality of the path's table, from twenty to ninety. Almost flat up to fifty, it then soars.",
+           "Dashed, the constant A, zero point zero zero zero eight nine: the risk of accident, the same at every age. The parameter c is one point one zero three eight.",
+           "The Gompertz part, B times c to the power x, doubles at regular intervals. To double, we need c to the power d equal to two, so d equals ln two divided by ln c, about seven years.",
+           "At sixty-five, the force is zero point zero two eight two. At seventy-five, zero point zero seven four two, more than two and a half times more. Ten years is a little less than one and a half doublings."]
+
+  - type: demonstration
+    sous_titre: {fr: "la survie sous la loi de Makeham", en: "survival under the Makeham law"}
+    enonce: {fr: "On applique la formule du chapitre 2. Il faut une primitive de c puissance s : on écrit c puissance s = e puissance (s × ln c).", en: "We apply the formula of chapter 2. We need an antiderivative of c to the power s: we write c to the power s = e to the power (s × ln c)."}
+    lignes:
+      - {tex: '\mu_{x+s}=A+B\times c^{x}\times c^{s}'}
+      - {tex: 'c^{s}=e^{s\times\ln c}\ \Rightarrow\ \int_{0}^{t}c^{s}\,ds=\dfrac{c^{t}-1}{\ln c}'}
+      - {tex: '\int_{0}^{t}\mu_{x+s}\,ds=A\times t+B\times c^{x}\times\dfrac{c^{t}-1}{\ln c}'}
+      - {tex: '{}_{t}p_{x}=\exp\left(-A\times t-\dfrac{B\times c^{x}\times(c^{t}-1)}{\ln c}\right)', encadre: true}
+    voix:
+      fr: ["Démonstration au tableau. On veut la survie sous la loi de Makeham. D'après le chapitre deux, il suffit d'intégrer la force de mortalité de x à x plus t.",
+           "À l'âge x plus s, c puissance x plus s se sépare en c puissance x fois c puissance s, car les exposants s'ajoutent quand on multiplie.",
+           "Pour intégrer c puissance s, on l'écrit e puissance s fois ln c. Une primitive de e puissance k fois s est e puissance k fois s divisé par k, vidéo dix. Entre zéro et t, on obtient c puissance t moins un, divisé par ln c.",
+           "L'intégrale de la constante A sur t années vaut A fois t. La partie de Gompertz donne B fois c puissance x fois c puissance t moins un, sur ln c.",
+           "On passe à l'exponentielle de moins cette intégrale : voici la survie de Makeham, une formule fermée, sans table."]
+      en: ["Proof on the blackboard. We want survival under the Makeham law. By chapter two, it is enough to integrate the force of mortality from x to x plus t.",
+           "At age x plus s, c to the power x plus s splits into c to the power x times c to the power s, because exponents add when we multiply.",
+           "To integrate c to the power s, we write it as e to the power s times ln c. An antiderivative of e to the power k times s is e to the power k times s divided by k, video ten. Between zero and t, we get c to the power t minus one, divided by ln c.",
+           "The integral of the constant A over t years is A times t. The Gompertz part gives B times c to the power x times c to the power t minus one, over ln c.",
+           "We take the exponential of minus this integral: here is Makeham survival, a closed formula, with no table."]
+
+  - type: exercice
+    ecriture: main
+    sous_titre: {fr: "exercice 3.1 · intermédiaire", en: "exercise 3.1 · intermediate"}
+    pause: 8
+    enonce:
+      fr: "Loi de De Moivre avec oméga = 100 : l(x) = 100 − x.\nCalcule la force de mortalité à 60 ans, puis la probabilité de vivre de 60 à 70 ans et celle de vivre de 60 à 80 ans."
+      en: "De Moivre law with omega = 100: l(x) = 100 − x.\nCompute the force of mortality at 60, then the probability of living from 60 to 70 and that of living from 60 to 80."
+    lignes:
+      - {tex: {fr: '\mu_{60}=1\div(100-60)=0{,}025', en: '\mu_{60}=1\div(100-60)=0.025'}, a: [1, 0.3]}
+      - {tex: {fr: '{}_{10}p_{60}=(100-70)\div(100-60)=0{,}75', en: '{}_{10}p_{60}=(100-70)\div(100-60)=0.75'}, a: [2, 0.3]}
+      - {tex: {fr: '{}_{20}p_{60}=(100-80)\div(100-60)=0{,}5', en: '{}_{20}p_{60}=(100-80)\div(100-60)=0.5'}, a: [3, 0.3]}
+    resultat: {tex: {fr: '0{,}025\ ;\ 0{,}75\ ;\ 0{,}5', en: '0.025\ ;\ 0.75\ ;\ 0.5'}}
+    voix:
+      fr: ["À toi de jouer ! Sous la loi de De Moivre avec oméga égal à cent, l de x vaut cent moins x. Calcule mu soixante, puis la probabilité de vivre de soixante à septante ans, et celle de vivre de soixante à quatre-vingts ans. Mets la vidéo sur pause.",
+           "La force de mortalité vaut un sur oméga moins x : un sur quarante, zéro virgule zéro vingt-cinq.",
+           "La survie dix ans est un rapport de deux lignes de la table : cent moins septante, trente, divisé par cent moins soixante, quarante. Zéro virgule septante-cinq.",
+           "La survie vingt ans vaut vingt divisé par quarante, zéro virgule cinq. Une personne de soixante ans a une chance sur deux d'atteindre quatre-vingts ans.",
+           "Sous De Moivre, la survie descend en ligne droite jusqu'à oméga, et la force de mortalité explose près de cent ans. Bravo si tu l'as trouvé !"]
+      en: ["Your turn! Under the De Moivre law with omega equal to one hundred, l of x equals one hundred minus x. Compute mu sixty, then the probability of living from sixty to seventy, and that of living from sixty to eighty. Pause the video.",
+           "The force of mortality is one over omega minus x: one over forty, zero point zero two five.",
+           "Ten-year survival is a ratio of two rows of the table: one hundred minus seventy, thirty, divided by one hundred minus sixty, forty. Zero point seven five.",
+           "Twenty-year survival is twenty divided by forty, zero point five. A person aged sixty has one chance in two of reaching eighty.",
+           "Under De Moivre, survival goes down in a straight line to omega, and the force of mortality explodes near one hundred. Well done if you found it!"]
+
+  # ------------------------------------------------------------------ chapitre 4 · espérance de vie
+  - type: scene
+    titre: {fr: "CHAPITRE 4", en: "CHAPTER 4"}
+    sous_titre: {fr: "l'espérance de vie", en: "life expectancy"}
+    decor: bureau-executif
+    decor_trace: true
+    ambiance: bureau
+    profondeur: 24
+    objets: [{nom: calculatrice, x: 1000, y: 610, hauteur: 220, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: john-reflechi, x: 330, hauteur: 560}, {nom: marvette-ecoute, x: 1620, hauteur: 520}]
+    bulles: [{texte: {fr: "À 65 ans, combien d'années en moyenne ?", en: "At 65, how many years on average?"}, x: 1000, y: 260, largeur: 560, a: [1, 0.3]}]
+    voix:
+      fr: ["Passons au chapitre quatre, l'espérance de vie. C'est la question de Marvette, et celle de toute rente viagère.",
+           "À soixante-cinq ans, combien d'années lui reste-t-il à vivre, en moyenne ? On va le calculer de deux façons, en années entières, puis en temps exact."]
+      en: ["Let us move on to chapter four, life expectancy. It is Marvette's question, and that of every life annuity.",
+           "At sixty-five, how many years does she have left to live, on average? We will compute it in two ways, in whole years, then in exact time."]
+
+  - type: definition
+    style: tableau
+    perso_parle: false
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "espérance de vie abrégée et complète", en: "curtate and complete life expectancy"}
+    hypotheses:
+      fr: "K(x) est le nombre d'années entières encore vécues à partir de l'âge x, T(x) la durée exacte. Espérance abrégée e(x) = E[K(x)], complète e̊(x) = E[T(x)].\nAvec l'hypothèse de décès uniformes dans chaque année (UDD), la fraction de la dernière année vaut 1/2 en moyenne :"
+      en: "K(x) is the number of whole years still lived from age x, T(x) the exact duration. Curtate expectancy e(x) = E[K(x)], complete e̊(x) = E[T(x)].\nUnder the assumption of uniform deaths within each year (UDD), the fraction of the last year is 1/2 on average:"
+    formule: 'e_{x}=\sum_{k\geq 1}{}_{k}p_{x}\qquad\mathring{e}_{x}=e_{x}+\frac{1}{2}'
+    lecture: {fr: "e̊(x) est aussi l'aire sous la courbe de survie", en: "e̊(x) is also the area under the survival curve"}
+    voix:
+      fr: ["Définition. On note K x le nombre d'années entières qu'une personne d'âge x vivra encore, et T x sa durée de vie restante exacte. L'espérance de vie abrégée est l'espérance de K x, et l'espérance de vie complète celle de T x. On va démontrer que l'abrégée est la somme des probabilités de survie, k p x, pour k à partir de un. Sous l'hypothèse de décès répartis uniformément dans chaque année, notée UDD, la complète vaut l'abrégée plus un demi.",
+           "Dit simplement, l'espérance abrégée compte les anniversaires qu'on fêtera encore. L'espérance complète compte aussi le morceau de la dernière année, en moyenne une demi-année."]
+      en: ["Definition. We write K x for the number of whole years a person aged x will still live, and T x for the exact remaining lifetime. The curtate life expectancy is the expectation of K x, and the complete life expectancy that of T x. We will prove that the curtate one is the sum of the survival probabilities, k p x, for k from one. Under the assumption of deaths spread uniformly within each year, written UDD, the complete one equals the curtate one plus one half.",
+           "Put simply, the curtate expectancy counts the birthdays we will still celebrate. The complete expectancy also counts the piece of the last year, half a year on average."]
+
+  - type: demonstration
+    sous_titre: {fr: "l'espérance comme somme des survies", en: "expectation as a sum of survivals"}
+    enonce: {fr: "K compte les anniversaires encore fêtés : on écrit K comme une somme de 1, un par anniversaire, puis on prend l'espérance (vidéo 9).", en: "K counts the birthdays still celebrated: we write K as a sum of 1s, one per birthday, then take the expectation (video 9)."}
+    lignes:
+      - {tex: {fr: 'K=\sum_{k\geq 1}\mathbb{1}_{K\geq k}\qquad(\text{1 par anniversaire fêté})', en: 'K=\sum_{k\geq 1}\mathbb{1}_{K\geq k}\qquad(\text{1 per birthday reached})'}}
+      - {tex: 'E(K)=\sum_{k\geq 1}E(\mathbb{1}_{K\geq k})=\sum_{k\geq 1}P(K\geq k)'}
+      - {tex: {fr: 'K_{x}\geq k\ \Leftrightarrow\ \text{vivant à }x+k\ \Rightarrow\ e_{x}=\sum_{k\geq 1}{}_{k}p_{x}', en: 'K_{x}\geq k\ \Leftrightarrow\ \text{alive at }x+k\ \Rightarrow\ e_{x}=\sum_{k\geq 1}{}_{k}p_{x}'}, encadre: true}
+      - {tex: 'e_{x}=p_{x}+\sum_{k\geq 2}p_{x}\times{}_{k-1}p_{x+1}=p_{x}\times(1+e_{x+1})', encadre: true}
+    voix:
+      fr: ["Démonstration au tableau. K est un nombre entier d'années. L'astuce consiste à l'écrire comme une somme de uns.",
+           "Pour chaque entier k à partir de un, on compte un si K est au moins k, et zéro sinon. Si K vaut trois, on compte un pour k égal un, deux et trois, puis zéro : la somme redonne bien trois.",
+           "L'espérance d'une somme est la somme des espérances, vidéo neuf. Et l'espérance d'une variable qui vaut un ou zéro est la probabilité qu'elle vaille un : la probabilité que K soit au moins k.",
+           "Or vivre au moins k années entières après x, c'est être vivant à x plus k. Cette probabilité est k p x : l'espérance abrégée est la somme des probabilités de survie.",
+           "On en tire une récurrence. On sépare le premier terme, p x. Survivre k années, c'est survivre la première, puis k moins un années depuis x plus un : en coupant le rapport des deux lignes de la table comme au chapitre un, k p x vaut p x fois k moins un p x plus un. On met p x en facteur, et il reste un plus la somme des survies depuis x plus un, c'est-à-dire un plus e de x plus un."]
+      en: ["Proof on the blackboard. K is a whole number of years. The trick is to write it as a sum of ones.",
+           "For each integer k from one, we count one if K is at least k, and zero otherwise. If K equals three, we count one for k equal to one, two and three, then zero: the sum gives back three.",
+           "The expectation of a sum is the sum of the expectations, video nine. And the expectation of a variable equal to one or zero is the probability that it equals one: the probability that K is at least k.",
+           "Now living at least k whole years after x means being alive at x plus k. This probability is k p x: the curtate expectancy is the sum of the survival probabilities.",
+           "We derive a recursion. We separate the first term, p x. Surviving k years means surviving the first one, then k minus one years from x plus one: by splitting the ratio of the two table rows as in chapter one, k p x equals p x times k minus one p x plus one. We factor out p x, and what remains is one plus the sum of the survivals from x plus one, that is, one plus e of x plus one."]
+
+  - type: vecto
+    titre: {fr: "EXEMPLE 4.1", en: "EXAMPLE 4.1"}
+    sous_titre: {fr: "une petite table : barres, aire et demi-année", en: "a small table: bars, area and half year"}
+    animation: esperance_aire
+    pleine: true
+    donnees: {l: [100, 90, 60, 20, 0], age: 0}
+    voix:
+      fr: ["Voici une petite table fictive : cent naissances, puis nonante, soixante, vingt et zéro survivants. Les probabilités de survie valent un, zéro virgule neuf, zéro virgule six, zéro virgule deux, puis zéro.",
+           "Chaque probabilité de survie devient une barre d'un an de large. Leurs aires s'additionnent : zéro virgule neuf plus zéro virgule six plus zéro virgule deux, soit un virgule sept. C'est l'espérance de vie abrégée, un virgule sept année.",
+           "Avec des décès uniformes dans chaque année, la survie descend en ligne droite entre deux anniversaires. Au-dessus de chaque barre s'ajoute un triangle, la moitié des décès de l'année. Tous les décès ensemble font un, donc les triangles ajoutent un demi.",
+           "L'aire sous la ligne brisée, l'espérance de vie complète, vaut un virgule sept plus zéro virgule cinq, soit deux virgule deux années."]
+      en: ["Here is a small fictional table: one hundred births, then ninety, sixty, twenty and zero survivors. The survival probabilities are one, zero point nine, zero point six, zero point two, then zero.",
+           "Each survival probability becomes a bar one year wide. Their areas add up: zero point nine plus zero point six plus zero point two, which is one point seven. This is the curtate life expectancy, one point seven years.",
+           "With uniform deaths within each year, survival goes down in a straight line between two birthdays. Above each bar, a triangle is added, half of the year's deaths. All the deaths together make one, so the triangles add one half.",
+           "The area under the broken line, the complete life expectancy, is one point seven plus zero point five, which is two point two years."]
+
+  - type: calcul
+    ecriture: main
+    titre: {fr: "EXEMPLE 4.2", en: "EXAMPLE 4.2"}
+    sous_titre: {fr: "l'espérance de vie de Marvette à 65 ans", en: "Marvette's life expectancy at 65"}
+    cartouche: {fr: "Table du parcours : l(65) = 716 046, l(66) = 695 175, e(66) = 11,686", en: "Path's table: l(65) = 716,046, l(66) = 695,175, e(66) = 11.686"}
+    taille: 60
+    lignes:
+      - {tex: {fr: 'p_{65}=695\,175\div 716\,046=0{,}97085', en: 'p_{65}=695{,}175\div 716{,}046=0.97085'}, a: [0, 0.6]}
+      - {tex: {fr: 'e_{65}=0{,}97085\times(1+11{,}686)=12{,}316', en: 'e_{65}=0.97085\times(1+11.686)=12.316'}, a: [1, 0.2]}
+      - {tex: {fr: '\mathring{e}_{65}=12{,}316+0{,}5=12{,}816', en: '\mathring{e}_{65}=12.316+0.5=12.816'}, a: [2, 0.2]}
+    resultat: {tex: {fr: '\approx 12{,}8\ \text{ans}', en: '\approx 12.8\ \text{years}'}, a: [3, 0.2]}
+    verification:
+      a: [3, 0.6]
+      bulle: {fr: "Douze ans et dix mois de rente, en moyenne", en: "Twelve years and ten months of pension, on average"}
+    voix:
+      fr: ["Exemple résolu, avec la table du parcours. La survie d'un an à soixante-cinq ans vaut six cent nonante-cinq mille cent septante-cinq divisé par sept cent seize mille quarante-six, soit zéro virgule nonante-sept mille quatre-vingt-cinq.",
+           "La table donne l'espérance abrégée à soixante-six ans, onze virgule six cent quatre-vingt-six. Par la récurrence démontrée, l'espérance à soixante-cinq ans vaut zéro virgule nonante-sept mille quatre-vingt-cinq fois, un plus onze virgule six cent quatre-vingt-six, soit douze virgule trois cent seize années.",
+           "Sous l'hypothèse de décès uniformes, l'espérance complète ajoute un demi : douze virgule huit cent seize années.",
+           "Marvette peut donc compter, en moyenne, sur douze ans et dix mois de rente. C'est une moyenne sur un grand groupe : certaines personnes vivront bien plus longtemps, et c'est tout l'intérêt de la mutualisation."]
+      en: ["Worked example, with the path's table. One-year survival at sixty-five is six hundred and ninety-five thousand one hundred and seventy-five divided by seven hundred and sixteen thousand and forty-six, which is zero point nine seven zero eight five.",
+           "The table gives the curtate expectancy at sixty-six, eleven point six eight six. By the recursion we proved, the expectancy at sixty-five equals zero point nine seven zero eight five times, one plus eleven point six eight six, which is twelve point three one six years.",
+           "Under the uniform deaths assumption, the complete expectancy adds one half: twelve point eight one six years.",
+           "So Marvette can count, on average, on twelve years and ten months of pension. It is an average over a large group: some people will live much longer, and that is the whole point of risk pooling."]
+
+  - type: erreur
+    titre: {fr: "ERREUR FRÉQUENTE", en: "COMMON MISTAKE"}
+    bulle: {fr: "La somme commence à k = 0 ?", en: "The sum starts at k = 0?"}
+    faux: {fr: 'e_{65}=\sum_{k\geq 0}{}_{k}p_{65}=13{,}316', en: 'e_{65}=\sum_{k\geq 0}{}_{k}p_{65}=13.316'}
+    explication: {fr: '{}_{0}p_{65}=1\ \text{ajoute une année de trop}', en: '{}_{0}p_{65}=1\ \text{adds one year too many}'}
+    cartouche: {fr: "On compte les anniversaires encore fêtés : le premier est à 66 ans.", en: "We count the birthdays still celebrated: the first is at 66."}
+    correction: {fr: 'e_{65}=\sum_{k\geq 1}{}_{k}p_{65}=12{,}316', en: 'e_{65}=\sum_{k\geq 1}{}_{k}p_{65}=12.316'}
+    voix:
+      fr: ["Erreur fréquente. On commence la somme à k égal zéro, et l'on trouve treize virgule trois cent seize. C'est faux : le terme k égal zéro, la survie pendant zéro année, vaut un, et ajoute une année de trop.",
+           "L'espérance abrégée compte les anniversaires encore fêtés, et le premier est à soixante-six ans. La somme commence à k égal un, et donne douze virgule trois cent seize."]
+      en: ["Common mistake. We start the sum at k equal to zero, and get thirteen point three one six. This is wrong: the term k equal to zero, survival for zero years, equals one, and adds one year too many.",
+           "The curtate expectancy counts the birthdays still celebrated, and the first one is at sixty-six. The sum starts at k equal to one, and gives twelve point three one six."]
+
+  - type: exercice
+    ecriture: main
+    sous_titre: {fr: "exercice 4.1 · intermédiaire", en: "exercise 4.1 · intermediate"}
+    pause: 6
+    enonce:
+      fr: "Table fictive : l(60) = 1 000, l(61) = 950, l(62) = 880, l(63) = 780, l(64) = 0.\nCalcule e(60), puis l'espérance complète sous l'hypothèse de décès uniformes."
+      en: "Fictional table: l(60) = 1,000, l(61) = 950, l(62) = 880, l(63) = 780, l(64) = 0.\nCompute e(60), then the complete expectancy under the uniform deaths assumption."
+    lignes:
+      - {tex: {fr: 'e_{60}=0{,}95+0{,}88+0{,}78', en: 'e_{60}=0.95+0.88+0.78'}, a: [1, 0.3]}
+      - {tex: {fr: 'e_{60}=2\,610\div 1\,000=2{,}61', en: 'e_{60}=2{,}610\div 1{,}000=2.61'}, a: [2, 0.3]}
+      - {tex: {fr: '\mathring{e}_{60}=2{,}61+0{,}5=3{,}11', en: '\mathring{e}_{60}=2.61+0.5=3.11'}, a: [3, 0.3]}
+    resultat: {tex: {fr: '2{,}61\ \text{et}\ 3{,}11\ \text{ans}', en: '2.61\ \text{and}\ 3.11\ \text{years}'}}
+    voix:
+      fr: ["À toi de jouer ! On reprend la table fictive de l'exercice un point un, avec personne en vie à soixante-quatre ans. Calcule e soixante, puis l'espérance complète sous l'hypothèse de décès uniformes. Mets la vidéo sur pause.",
+           "Les survies depuis soixante ans valent zéro virgule nonante-cinq, zéro virgule huit cent quatre-vingts et zéro virgule sept cent quatre-vingts. La survie jusqu'à soixante-quatre ans est nulle.",
+           "Leur somme vaut deux mille six cent dix divisé par mille, soit deux virgule soixante et un années.",
+           "Sous l'hypothèse de décès uniformes, on ajoute un demi : trois virgule onze années.",
+           "La somme s'arrête à soixante-trois ans, car l de soixante-quatre est nul. Bravo si tu l'as trouvé !"]
+      en: ["Your turn! We take the fictional table of exercise one point one again, with nobody alive at sixty-four. Compute e sixty, then the complete expectancy under the uniform deaths assumption. Pause the video.",
+           "The survivals from sixty are zero point nine five, zero point eight eight and zero point seven eight. Survival to sixty-four is zero.",
+           "Their sum is two thousand six hundred and ten divided by one thousand, which is two point six one years.",
+           "Under the uniform deaths assumption, we add one half: three point one one years.",
+           "The sum stops at sixty-three, because l of sixty-four is zero. Well done if you found it!"]
+
+  - type: exercice
+    ecriture: main
+    sous_titre: {fr: "exercice 4.2 · type examen", en: "exercise 4.2 · exam style"}
+    pause: 10
+    enonce:
+      fr: "Loi de Makeham : A = 0,0005, B = 0,00003, c = 1,1.\nCalcule la force de mortalité à 50 ans, puis la probabilité qu'une personne de 50 ans soit en vie à 60 ans."
+      en: "Makeham law: A = 0.0005, B = 0.00003, c = 1.1.\nCompute the force of mortality at 50, then the probability that a person aged 50 is alive at 60."
+    lignes:
+      - {tex: {fr: '\mu_{50}=0{,}0005+0{,}00003\times 1{,}1^{50}=0{,}00402', en: '\mu_{50}=0.0005+0.00003\times 1.1^{50}=0.00402'}, a: [1, 0.3]}
+      - {tex: {fr: '\int=0{,}0005\times 10+0{,}00352\times(1{,}1^{10}-1)\div\ln 1{,}1', en: '\int=0.0005\times 10+0.00352\times(1.1^{10}-1)\div\ln 1.1'}, a: [2, 0.3]}
+      - {tex: {fr: '\int=0{,}005+0{,}00352\times 16{,}72=0{,}0639', en: '\int=0.005+0.00352\times 16.72=0.0639'}, a: [3, 0.3]}
+      - {tex: {fr: '{}_{10}p_{50}=e^{-0{,}0639}=0{,}9381', en: '{}_{10}p_{50}=e^{-0.0639}=0.9381'}, a: [4, 0.3]}
+    resultat: {tex: {fr: '0{,}00402\ \text{et}\ 0{,}9381', en: '0.00402\ \text{and}\ 0.9381'}}
+    voix:
+      fr: ["À toi de jouer, c'est la question d'examen du début ! Loi de Makeham, avec A égal à zéro virgule zéro zéro zéro cinq, B égal à zéro virgule zéro zéro zéro zéro trois, et c égal à un virgule un. Calcule mu cinquante, puis la probabilité de vivre de cinquante à soixante ans. Mets la vidéo sur pause.",
+           "Un virgule un puissance cinquante vaut environ cent dix-sept virgule quatre. Fois zéro virgule zéro zéro zéro zéro trois, cela donne zéro virgule zéro zéro trois cinq deux. On ajoute A : mu cinquante vaut zéro virgule zéro zéro quatre zéro deux.",
+           "Par la formule démontrée au chapitre trois, l'intégrale de la force sur dix ans vaut A fois dix, plus B fois c puissance cinquante, fois c puissance dix moins un, divisé par ln c.",
+           "Un virgule un puissance dix moins un vaut un virgule cinq neuf trois sept. Divisé par ln un virgule un, zéro virgule zéro neuf cinq trois, cela fait seize virgule septante-deux. L'intégrale vaut zéro virgule zéro zéro cinq plus zéro virgule zéro zéro trois cinq deux fois seize virgule septante-deux, soit zéro virgule zéro six trois neuf.",
+           "La survie vaut e puissance moins zéro virgule zéro six trois neuf, soit zéro virgule nonante-trois mille huit cent quatre-vingt-un. La partie de Gompertz pèse ici plus de dix fois plus que la constante d'accident. Bravo si tu l'as trouvé !",
+           "Retiens la méthode : intégrer la force, puis prendre l'exponentielle de l'opposé."]
+      en: ["Your turn, this is the exam question from the start! Makeham law, with A equal to zero point zero zero zero five, B equal to zero point zero zero zero zero three, and c equal to one point one. Compute mu fifty, then the probability of living from fifty to sixty. Pause the video.",
+           "One point one to the power fifty is about one hundred and seventeen point four. Times zero point zero zero zero zero three, this gives zero point zero zero three five two. We add A: mu fifty is zero point zero zero four zero two.",
+           "By the formula proved in chapter three, the integral of the force over ten years equals A times ten, plus B times c to the power fifty, times c to the power ten minus one, divided by ln c.",
+           "One point one to the power ten minus one is one point five nine three seven. Divided by ln one point one, zero point zero nine five three, this makes sixteen point seven two. The integral is zero point zero zero five plus zero point zero zero three five two times sixteen point seven two, which is zero point zero six three nine.",
+           "Survival is e to the minus zero point zero six three nine, which is zero point nine three eight one. The Gompertz part weighs more than ten times more than the accident constant here. Well done if you found it!",
+           "Remember the method: integrate the force, then take the exponential of its opposite."]
+
+  # ------------------------------------------------------------------ résumé et fin
+  - type: scene
+    titre: {fr: "RÉSUMÉ", en: "SUMMARY"}
+    decor: bureau-assurance
+    opacite_decor: 0.3
+    x_liste: 700
+    liste:
+      - {texte: {fr: "Table : survie = l(x + t) ÷ l(x)", en: "Table: survival = l(x + t) ÷ l(x)"}, a: [0, 0.3]}
+      - {texte: {fr: "Survie = exponentielle de moins l'intégrale de la force", en: "Survival = exponential of minus the integral of the force"}, a: [1, 0.3]}
+      - {texte: {fr: "Makeham : A + B × c puissance x, doublement en ln 2 ÷ ln c", en: "Makeham: A + B × c to the x, doubling in ln 2 ÷ ln c"}, a: [2, 0.3]}
+      - {texte: {fr: "e(x) = somme des survies, e̊(x) = e(x) + 1/2", en: "e(x) = sum of survivals, e̊(x) = e(x) + 1/2"}, a: [3, 0.3]}
+    persos: [{nom: john-presente, x: 330, hauteur: 520}]
+    voix:
+      fr: ["Résumons. Dans une table de mortalité, la survie de x à x plus t est le rapport l de x plus t sur l de x : on divise toujours par les vivants à l'âge de départ.",
+           "La force de mortalité est le taux de décès instantané, moins la dérivée de ln l. La survie est l'exponentielle de moins son intégrale.",
+           "La loi de Makeham, A plus B fois c puissance x, sépare les accidents et le vieillissement, qui double tous les ln deux sur ln c ans, environ sept ans dans notre table.",
+           "L'espérance de vie abrégée est la somme des probabilités de survie, à partir de k égal un, ou se calcule par récurrence. Sous l'hypothèse de décès uniformes, l'espérance complète ajoute un demi."]
+      en: ["Let us sum up. In a life table, survival from x to x plus t is the ratio l of x plus t over l of x: we always divide by those alive at the starting age.",
+           "The force of mortality is the instantaneous death rate, minus the derivative of ln l. Survival is the exponential of minus its integral.",
+           "The Makeham law, A plus B times c to the power x, separates accidents and ageing, which doubles every ln two over ln c years, about seven years in our table.",
+           "The curtate life expectancy is the sum of the survival probabilities, from k equal to one, or is computed by recursion. Under the uniform deaths assumption, the complete expectancy adds one half."]
+
+  - type: retenir
+    bruitages: [{nom: jingle, a: [2, 1.0, 0.4], volume: 2.5}]
+    pause_fin: 3.0
+    formule: '{}_{t}p_{x}=\exp\left(-\int_{0}^{t}\mu_{x+s}\,ds\right)\qquad e_{x}=\sum_{k\geq 1}{}_{k}p_{x}'
+    phrase:
+      fr: "La force de mortalité dit le risque à chaque instant ; la survie et l'espérance de vie s'en déduisent."
+      en: "The force of mortality gives the risk at each instant; survival and life expectancy follow from it."
+    bulle: {fr: "Ta réponse en commentaire !", en: "Your answer in the comments!"}
+    suite: {fr: "Vidéo suivante : Valeur actuelle d'une assurance", en: "Next video: Present value of an insurance"}
+    voix:
+      fr: ["À retenir, la force de mortalité dit le risque de décès à chaque instant. La survie s'en déduit par une exponentielle, et l'espérance de vie est la somme des survies.",
+           "Et toi, voici ta question. Avec une force de mortalité constante de zéro virgule zéro quatre par an, quelle est l'espérance de vie complète, et la probabilité de survivre vingt ans ? Donne ta réponse en commentaire, avec ton calcul ! Si cette séance t'a aidé, clique sur j'aime, partage la vidéo et abonne-toi pour suivre le parcours actuariel.",
+           "Merci d'avoir suivi cette séance ! Dans la prochaine vidéo, valeur actuelle d'une assurance, on réunit la survie de cette séance et l'actualisation du premier module pour fixer le prix d'un contrat d'assurance vie. À très bientôt !"]
+      en: ["Key takeaway, the force of mortality gives the risk of death at each instant. Survival follows from it through an exponential, and life expectancy is the sum of the survivals.",
+           "Now here is your question. With a constant force of mortality of zero point zero four per year, what is the complete life expectancy, and the probability of surviving twenty years? Give your answer in the comments, with your calculation! If this session helped you, like the video, share it and subscribe to follow the actuarial path.",
+           "Thanks for watching this session! In the next video, present value of an insurance, we bring together the survival of this session and the discounting of the first module to price a life insurance contract. See you very soon!"]
+
+verifier:
+  - {expression: "445496 / 716046", attendu: 0.6222, tolerance: 0.00005, libelle: "Ex. 1.1 : survie de 65 à 75 ans"}
+  - {expression: "716046 - 445496", attendu: 270550, tolerance: 0.5, libelle: "Ex. 1.1 : décès entre 65 et 75 ans"}
+  - {expression: "1 - 445496 / 716046", attendu: 0.3778, tolerance: 0.00005, libelle: "Ex. 1.1 : décès dans les dix ans"}
+  - {expression: "672905 / 716046", attendu: 0.9398, tolerance: 0.00005, libelle: "Ex. 1.2 : survie deux ans"}
+  - {expression: "649211 / 716046", attendu: 0.9067, tolerance: 0.00005, libelle: "Ex. 1.2 : survie trois ans"}
+  - {expression: "1 - 649211 / 716046", attendu: 0.0933, tolerance: 0.00005, libelle: "Ex. 1.2 : décès avant 68 ans"}
+  - {expression: "(672905 - 649211) / 716046", attendu: 0.0331, tolerance: 0.00005, libelle: "Ex. 1.2 : décès entre 67 et 68 ans"}
+  - {expression: "672905 - 649211", attendu: 23694, tolerance: 0.5, libelle: "Ex. 1.2 : décès de l'année"}
+  - {expression: "0.9398 * 23694 / 672905", attendu: 0.0331, tolerance: 0.00005, libelle: "Ex. 1.2 : vérification"}
+  - {expression: "672905 / 1000000", attendu: 0.6729, tolerance: 0.00005, libelle: "Erreur 1 : division par l(0)"}
+  - {expression: "950 / 1000", attendu: 0.95, tolerance: 0.000001, libelle: "Exercice 1.1 : p(60)"}
+  - {expression: "780 / 1000", attendu: 0.78, tolerance: 0.000001, libelle: "Exercice 1.1 : survie trois ans"}
+  - {expression: "(950 - 880) / 950", attendu: 0.0737, tolerance: 0.00005, libelle: "Exercice 1.1 : q(61)"}
+  - {expression: "0.02 * 10", attendu: 0.2, tolerance: 0.000001, libelle: "Ex. 2.1 : intégrale de la force"}
+  - {expression: "exp(-0.2)", attendu: 0.8187, tolerance: 0.00005, libelle: "Ex. 2.1 : survie dix ans"}
+  - {expression: "1 - exp(-0.2)", attendu: 0.1813, tolerance: 0.00005, libelle: "Ex. 2.1 : décès dans les dix ans"}
+  - {expression: "-log(0.999106875782) - log(0.999549614043) * log(1.103798111448) * 1.103798111448**65", attendu: 0.0282, tolerance: 0.00005, libelle: "Chapitre 2 et erreur 2 : force à 65 ans"}
+  - {expression: "exp(-0.0282 * 10)", attendu: 0.7543, tolerance: 0.00005, libelle: "Erreur 2 : force gardée constante"}
+  - {expression: "0.05 * 5", attendu: 0.25, tolerance: 0.000001, libelle: "Exercice 2.1 : intégrale"}
+  - {expression: "exp(-0.25)", attendu: 0.7788, tolerance: 0.00005, libelle: "Exercice 2.1 : survie cinq ans"}
+  - {expression: "1 - exp(-0.25)", attendu: 0.2212, tolerance: 0.00005, libelle: "Exercice 2.1 : décès dans les cinq ans"}
+  - {expression: "-log(0.999106875782)", attendu: 0.00089, tolerance: 0.000005, libelle: "Ex. 3.1 : constante A de la table"}
+  - {expression: "0.0008935 + 0.00004449 * 1.103798**75", attendu: 0.0742, tolerance: 0.00005, libelle: "Ex. 3.1 : force à 75 ans"}
+  - {expression: "log(2) / log(1.103798)", attendu: 7.0, tolerance: 0.05, libelle: "Ex. 3.1 : temps de doublement"}
+  - {expression: "1 / (100 - 60)", attendu: 0.025, tolerance: 0.000001, libelle: "Exercice 3.1 : force de De Moivre"}
+  - {expression: "(100 - 70) / (100 - 60)", attendu: 0.75, tolerance: 0.000001, libelle: "Exercice 3.1 : survie dix ans"}
+  - {expression: "(100 - 80) / (100 - 60)", attendu: 0.5, tolerance: 0.000001, libelle: "Exercice 3.1 : survie vingt ans"}
+  - {expression: "0.9 + 0.6 + 0.2", attendu: 1.7, tolerance: 0.000001, libelle: "Ex. 4.1 : espérance abrégée"}
+  - {expression: "0.9 + 0.6 + 0.2 + 0.5", attendu: 2.2, tolerance: 0.000001, libelle: "Ex. 4.1 : espérance complète"}
+  - {expression: "695175 / 716046", attendu: 0.97085, tolerance: 0.000005, libelle: "Ex. 4.2 : p(65)"}
+  - {expression: "0.97085 * (1 + 11.686)", attendu: 12.316, tolerance: 0.0005, libelle: "Ex. 4.2 : espérance abrégée à 65 ans"}
+  - {expression: "12.316 + 0.5", attendu: 12.816, tolerance: 0.000001, libelle: "Ex. 4.2 : espérance complète à 65 ans"}
+  - {expression: "1 + 12.316", attendu: 13.316, tolerance: 0.000001, libelle: "Erreur 3 : somme depuis k = 0"}
+  - {expression: "0.95 + 0.88 + 0.78", attendu: 2.61, tolerance: 0.000001, libelle: "Exercice 4.1 : espérance abrégée"}
+  - {expression: "2.61 + 0.5", attendu: 3.11, tolerance: 0.000001, libelle: "Exercice 4.1 : espérance complète"}
+  - {expression: "0.0005 + 0.00003 * 1.1**50", attendu: 0.00402, tolerance: 0.000005, libelle: "Exercice 4.2 : force à 50 ans"}
+  - {expression: "0.00003 * 1.1**50", attendu: 0.00352, tolerance: 0.000005, libelle: "Exercice 4.2 : partie de Gompertz"}
+  - {expression: "(1.1**10 - 1) / log(1.1)", attendu: 16.72, tolerance: 0.005, libelle: "Exercice 4.2 : facteur de l'intégrale"}
+  - {expression: "0.005 + 0.00003 * 1.1**50 * (1.1**10 - 1) / log(1.1)", attendu: 0.0639, tolerance: 0.00005, libelle: "Exercice 4.2 : intégrale"}
+  - {expression: "exp(-0.0639)", attendu: 0.9381, tolerance: 0.00005, libelle: "Exercice 4.2 : survie de 50 à 60 ans"}
