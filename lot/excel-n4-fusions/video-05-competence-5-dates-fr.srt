@@ -1,0 +1,252 @@
+1
+00:00:01,196 --> 00:00:03,181
+Après le texte, les dates.
+
+2
+00:00:03,971 --> 00:00:08,849
+Cinquième chapitre, calculer une échéance, une durée ou une fin de mois sans se
+
+3
+00:00:08,889 --> 00:00:09,347
+tromper.
+
+4
+00:00:10,890 --> 00:00:12,802
+Voici d'abord la définition.
+
+5
+00:00:13,592 --> 00:00:17,896
+Pour Excel, une date est un nombre entier, son numéro de série.
+
+6
+00:00:18,686 --> 00:00:22,699
+Le premier janvier mil neuf cent vaut un, et chaque jour ajoute un.
+
+7
+00:00:23,489 --> 00:00:27,849
+La fonction DATE fabrique une date à partir d'une année, d'un mois et d'un
+
+8
+00:00:27,889 --> 00:00:28,146
+jour.
+
+9
+00:00:28,936 --> 00:00:32,434
+Les fonctions ANNEE, MOIS et JOUR décomposent une date.
+
+10
+00:00:33,224 --> 00:00:35,488
+FIN.MOIS renvoie le dernier jour d'un mois.
+
+11
+00:00:36,278 --> 00:00:41,649
+Enfin, AUJOURDHUI renvoie la date du jour, mise à jour à chaque ouverture du fichier.
+
+12
+00:00:42,989 --> 00:00:47,206
+En clair, imagine un calendrier où chaque jour porte un numéro.
+
+13
+00:00:47,996 --> 00:00:51,231
+Ajouter trente à une date donne la date trente jours plus tard.
+
+14
+00:00:52,021 --> 00:00:55,438
+Et soustraire deux dates donne le nombre de jours qui les séparent.
+
+15
+00:00:56,778 --> 00:00:58,493
+Voici un premier exemple.
+
+16
+00:00:59,283 --> 00:01:03,043
+En A2, on a la date du premier janvier deux mille vingt-six.
+
+17
+00:01:03,833 --> 00:01:07,503
+En B2, on recopie cette date au format Standard.
+
+18
+00:01:08,293 --> 00:01:11,980
+Excel affiche quarante-six mille vingt-trois, son numéro de série.
+
+19
+00:01:12,770 --> 00:01:16,887
+En C2, on ajoute trente jours avec =A2+30.
+
+20
+00:01:17,677 --> 00:01:21,682
+Excel calcule quarante-six mille cinquante-trois, et l'affiche comme une
+
+21
+00:01:21,722 --> 00:01:24,547
+date, le trente et un janvier deux mille vingt-six.
+
+22
+00:01:26,587 --> 00:01:28,301
+Passons au deuxième exemple.
+
+23
+00:01:29,091 --> 00:01:33,686
+Un contrat prend effet le quinze mars deux mille vingt-six, et on veut sa date
+
+24
+00:01:33,726 --> 00:01:34,458
+anniversaire.
+
+25
+00:01:35,248 --> 00:01:54,028
+En B2, on écrit =DATE(ANNEE(A2)+1;MOIS(A2);JOUR(A2)).
+
+26
+00:01:54,818 --> 00:01:59,835
+Excel décompose la date, année deux mille vingt-six, mois trois, jour quinze.
+
+27
+00:02:00,625 --> 00:02:05,063
+Il ajoute un à l'année, puis reconstruit la date, le quinze mars deux mille
+
+28
+00:02:05,103 --> 00:02:05,720
+vingt-sept.
+
+29
+00:02:06,510 --> 00:02:09,202
+En C2, on soustrait les deux dates.
+
+30
+00:02:09,992 --> 00:02:12,869
+Le contrat couvre trois cent soixante-cinq jours.
+
+31
+00:02:14,909 --> 00:02:16,711
+Voici le troisième exemple.
+
+32
+00:02:17,501 --> 00:02:19,914
+La prime est due le dernier jour du mois.
+
+33
+00:02:20,704 --> 00:02:28,373
+En B2, on écrit =FIN.MOIS(A2;0).
+
+34
+00:02:29,163 --> 00:02:35,049
+Le deuxième argument vaut zéro, donc on reste en mars, et Excel renvoie le trente
+
+35
+00:02:35,089 --> 00:02:35,854
+et un mars.
+
+36
+00:02:36,644 --> 00:02:38,638
+Avec un, on avance d'un mois.
+
+37
+00:02:39,428 --> 00:02:43,897
+FIN.MOIS renvoie alors le trente avril, car avril n'a que trente jours.
+
+38
+00:02:44,687 --> 00:02:46,945
+Excel connaît le calendrier pour toi.
+
+39
+00:02:48,985 --> 00:02:51,143
+Voici maintenant l'erreur fréquente.
+
+40
+00:02:51,933 --> 00:02:55,355
+On ajoute trente jours, et Excel affiche #VALEUR!
+
+41
+00:02:55,995 --> 00:02:58,966
+Regarde la date, elle est alignée à gauche.
+
+42
+00:02:59,756 --> 00:03:03,696
+Elle a été saisie avec des points, et Excel la lit comme un texte.
+
+43
+00:03:04,486 --> 00:03:08,824
+La correction est de saisir la date avec des barres obliques, quinze barre zéro
+
+44
+00:03:08,864 --> 00:03:10,653
+trois barre deux mille vingt-six.
+
+45
+00:03:11,443 --> 00:03:15,922
+La date s'aligne alors à droite, et le calcul donne le quatorze avril.
+
+46
+00:03:17,965 --> 00:03:21,011
+Voici le cinquième exercice, de type examen.
+
+47
+00:03:21,801 --> 00:03:25,559
+Un contrat prend effet le trente et un janvier deux mille vingt-six.
+
+48
+00:03:26,349 --> 00:03:37,305
+Léo veut la date un mois plus tard, et écrit
+
+49
+00:03:37,345 --> 00:03:46,552
+=DATE(ANNEE(A2);MOIS(A2)+1;JOUR(A2)).
+
+50
+00:03:47,342 --> 00:03:49,130
+Quelle date obtient-il vraiment ?
+
+51
+00:03:50,070 --> 00:03:52,924
+Et quelle formule donne le dernier jour de février ?
+
+52
+00:03:53,864 --> 00:03:56,113
+Mets la vidéo en pause et cherche.
+
+53
+00:04:06,653 --> 00:04:08,650
+Voici maintenant la correction.
+
+54
+00:04:09,440 --> 00:04:14,364
+La formule de Léo devient DATE de deux mille vingt-six, deux, trente et un.
+
+55
+00:04:15,154 --> 00:04:18,215
+Or février deux mille vingt-six n'a que vingt-huit jours.
+
+56
+00:04:19,005 --> 00:04:22,326
+Excel déborde de trois jours, et renvoie le trois mars.
+
+57
+00:04:23,116 --> 00:04:25,985
+Pour la fin de février, on utilise FIN.MOIS.
+
+58
+00:04:26,775 --> 00:04:34,903
+On écrit =FIN.MOIS(A2;1), qui donne le vingt-huit février.
+
+59
+00:04:37,442 --> 00:04:39,873
+Retenons l'essentiel de cette leçon.
+
+60
+00:04:40,663 --> 00:04:44,969
+Une date est un nombre de jours, donc on peut l'additionner et la soustraire.
+
+61
+00:04:45,759 --> 00:04:50,051
+DATE construit une date, ANNEE, MOIS et JOUR la décomposent.
+
+62
+00:04:50,841 --> 00:04:53,808
+FIN.MOIS donne le dernier jour du mois, sans erreur.
+
+63
+00:04:54,598 --> 00:04:58,906
+Et une date alignée à gauche est un texte, à saisir de nouveau correctement.
+

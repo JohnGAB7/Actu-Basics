@@ -1,0 +1,236 @@
+1
+00:00:01,196 --> 00:00:03,177
+Tu sais retrouver une information.
+
+2
+00:00:03,967 --> 00:00:08,053
+Troisième chapitre, additionner et compter seulement les lignes qui respectent
+
+3
+00:00:08,093 --> 00:00:09,164
+plusieurs conditions.
+
+4
+00:00:10,700 --> 00:00:12,612
+Voici d'abord la définition.
+
+5
+00:00:13,402 --> 00:00:18,189
+La fonction SOMME.SI.ENS additionne une plage, mais seulement sur les lignes qui
+
+6
+00:00:18,229 --> 00:00:19,758
+respectent des conditions.
+
+7
+00:00:20,548 --> 00:00:23,151
+Son premier argument est la plage à additionner.
+
+8
+00:00:23,941 --> 00:00:28,783
+Viennent ensuite des paires, une plage à tester, puis le critère à respecter.
+
+9
+00:00:29,573 --> 00:00:34,130
+La fonction NB.SI.ENS compte les lignes, avec les mêmes paires.
+
+10
+00:00:34,920 --> 00:00:38,428
+Une ligne n'est retenue que si toutes les conditions sont vraies.
+
+11
+00:00:39,218 --> 00:00:41,126
+Chaque critère s'écrit entre guillemets.
+
+12
+00:00:42,466 --> 00:00:45,603
+En clair, chaque condition agit comme un tamis.
+
+13
+00:00:46,393 --> 00:00:48,926
+Seules les lignes qui passent tous les tamis sont gardées.
+
+14
+00:00:49,716 --> 00:00:52,772
+Ensuite, Excel les additionne ou les compte.
+
+15
+00:00:54,112 --> 00:00:55,827
+Voici un premier exemple.
+
+16
+00:00:56,617 --> 00:00:59,202
+On veut le total des primes des contrats Auto.
+
+17
+00:00:59,992 --> 00:01:02,970
+En D2, on écrit
+
+18
+00:01:03,010 --> 00:01:14,238
+=SOMME.SI.ENS(Contrats[Prime];Contrats[Produit];"Auto").
+
+19
+00:01:15,028 --> 00:01:17,820
+Excel repère les lignes dont le produit est Auto.
+
+20
+00:01:18,610 --> 00:01:19,543
+Il y en a trois.
+
+21
+00:01:20,333 --> 00:01:24,239
+Il additionne leurs primes, mille deux cents plus neuf cents plus mille cinq
+
+22
+00:01:24,279 --> 00:01:24,551
+cents.
+
+23
+00:01:25,341 --> 00:01:27,927
+La cellule affiche trois mille six cents euros.
+
+24
+00:01:29,967 --> 00:01:31,681
+Passons au deuxième exemple.
+
+25
+00:01:32,471 --> 00:01:34,557
+Combien y a-t-il de contrats Auto ?
+
+26
+00:01:35,497 --> 00:01:46,292
+En D5, on écrit =NB.SI.ENS(Contrats[Produit];"Auto").
+
+27
+00:01:47,082 --> 00:01:51,300
+Il n'y a pas de plage à additionner, Excel compte seulement les lignes retenues.
+
+28
+00:01:52,090 --> 00:01:53,023
+Il y en a trois.
+
+29
+00:01:53,813 --> 00:01:58,734
+Bonus, on en déduit la prime moyenne Auto, trois mille six cents divisé par trois,
+
+30
+00:01:58,774 --> 00:02:00,428
+soit mille deux cents euros.
+
+31
+00:02:02,468 --> 00:02:05,883
+Voici le troisième exemple, avec deux conditions.
+
+32
+00:02:06,673 --> 00:02:08,831
+On veut les primes Auto d'au moins mille euros.
+
+33
+00:02:09,621 --> 00:02:13,204
+En D8, on écrit
+
+34
+00:02:13,244 --> 00:02:32,765
+=SOMME.SI.ENS(Contrats[Prime];Contrats[Produit];"Auto";Contrats[Prime];">=1000").
+
+35
+00:02:33,555 --> 00:02:36,444
+Le premier tamis garde les trois contrats Auto.
+
+36
+00:02:37,234 --> 00:02:41,614
+Le second tamis écarte le contrat à neuf cents euros, sous le seuil.
+
+37
+00:02:42,404 --> 00:02:46,526
+Il reste mille deux cents plus mille cinq cents, soit deux mille sept cents euros.
+
+38
+00:02:48,566 --> 00:02:50,724
+Voici maintenant l'erreur fréquente.
+
+39
+00:02:51,514 --> 00:02:54,933
+On écrit le critère supérieur ou égal à mille sans guillemets.
+
+40
+00:02:55,723 --> 00:02:59,410
+Excel refuse alors la formule et affiche un message d'erreur.
+
+41
+00:03:00,200 --> 00:03:04,950
+La correction consiste à entourer le critère de guillemets, opérateur compris.
+
+42
+00:03:05,740 --> 00:03:10,399
+Retiens que dans ces fonctions, un critère est toujours un texte entre guillemets.
+
+43
+00:03:12,439 --> 00:03:16,027
+Voici le troisième exercice, sur le tableau Contrats.
+
+44
+00:03:16,817 --> 00:03:19,954
+En D2, calcule le total des primes Santé.
+
+45
+00:03:20,744 --> 00:03:23,347
+En D4, compte les contrats Auto.
+
+46
+00:03:24,137 --> 00:03:28,261
+En D6, calcule le total des primes Auto d'au moins mille euros.
+
+47
+00:03:29,051 --> 00:03:31,300
+Mets la vidéo en pause et cherche.
+
+48
+00:03:39,840 --> 00:03:41,837
+Voici maintenant la correction.
+
+49
+00:03:42,627 --> 00:03:47,145
+En D2, la somme des primes Santé donne mille huit cents plus deux mille quatre
+
+50
+00:03:47,185 --> 00:03:49,600
+cents, soit quatre mille deux cents euros.
+
+51
+00:03:50,390 --> 00:03:53,988
+En D4, NB.SI.ENS compte deux contrats Auto.
+
+52
+00:03:54,778 --> 00:03:58,378
+En D6, on ajoute la deuxième condition sur la prime.
+
+53
+00:03:59,168 --> 00:04:03,473
+Le contrat à sept cents euros est écarté, et il reste mille cent euros.
+
+54
+00:04:06,009 --> 00:04:08,440
+Retenons l'essentiel de cette leçon.
+
+55
+00:04:09,230 --> 00:04:12,916
+SOMME.SI.ENS additionne, NB.SI.ENS compte.
+
+56
+00:04:13,706 --> 00:04:19,137
+Pour SOMME.SI.ENS, la plage à additionner vient en premier, puis les paires de plage
+
+57
+00:04:19,177 --> 00:04:20,049
+et de critère.
+
+58
+00:04:20,839 --> 00:04:24,347
+Une ligne n'est retenue que si toutes les conditions sont vraies.
+
+59
+00:04:25,137 --> 00:04:28,824
+Et chaque critère s'écrit entre guillemets, opérateur compris.
+

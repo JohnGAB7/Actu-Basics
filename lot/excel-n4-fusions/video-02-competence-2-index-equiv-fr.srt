@@ -1,0 +1,244 @@
+1
+00:00:01,204 --> 00:00:03,279
+Tu sais chercher avec RECHERCHEX.
+
+2
+00:00:04,069 --> 00:00:09,245
+Deuxième chapitre, le duo INDEX et EQUIV, qui fait le même travail dans toutes les
+
+3
+00:00:09,285 --> 00:00:10,326
+versions d'Excel.
+
+4
+00:00:11,870 --> 00:00:15,288
+Voici d'abord la définition, en deux fonctions.
+
+5
+00:00:16,078 --> 00:00:20,730
+La fonction INDEX renvoie la valeur placée à une position donnée dans une plage.
+
+6
+00:00:21,520 --> 00:00:24,566
+Par exemple, la troisième valeur de la liste.
+
+7
+00:00:25,356 --> 00:00:27,522
+La fonction EQUIV fait l'inverse.
+
+8
+00:00:28,312 --> 00:00:31,181
+Elle renvoie la position d'une valeur dans une plage.
+
+9
+00:00:31,971 --> 00:00:35,377
+Son troisième argument vaut zéro pour une correspondance exacte.
+
+10
+00:00:36,167 --> 00:00:40,674
+Ensemble, elles cherchent comme RECHERCHEX, et elles existent dans toutes
+
+11
+00:00:40,714 --> 00:00:41,982
+les versions d'Excel.
+
+12
+00:00:43,322 --> 00:00:46,025
+En clair, pense à une salle de cinéma.
+
+13
+00:00:46,815 --> 00:00:49,684
+EQUIV trouve ton numéro de rang à partir de ton nom.
+
+14
+00:00:50,474 --> 00:00:55,130
+Puis INDEX va s'asseoir à ce rang, et lit ce qui s'y trouve dans la colonne choisie.
+
+15
+00:00:56,470 --> 00:00:59,890
+Voici un premier exemple, avec INDEX seule.
+
+16
+00:01:00,680 --> 00:01:09,418
+En B7, on écrit =INDEX(B2:B5;3).
+
+17
+00:01:10,208 --> 00:01:13,001
+Excel compte les positions dans la colonne des noms.
+
+18
+00:01:13,791 --> 00:01:19,074
+Awa est en position un, Bruno en position deux, Chloé en position trois.
+
+19
+00:01:19,864 --> 00:01:21,599
+INDEX renvoie donc Chloé.
+
+20
+00:01:23,639 --> 00:01:27,137
+Passons au deuxième exemple, avec EQUIV seule.
+
+21
+00:01:27,927 --> 00:01:30,357
+On veut savoir où se trouve le code C04.
+
+22
+00:01:31,147 --> 00:01:43,627
+En B7, on écrit =EQUIV("C04";A2:A5;0).
+
+23
+00:01:44,417 --> 00:01:46,501
+Excel descend la liste des codes.
+
+24
+00:01:47,291 --> 00:01:48,754
+C01, ce n'est pas lui.
+
+25
+00:01:49,544 --> 00:01:51,187
+C02 et C03 non plus.
+
+26
+00:01:51,977 --> 00:01:53,253
+C04, c'est le bon.
+
+27
+00:01:54,043 --> 00:01:58,339
+Le code est en quatrième position, donc EQUIV renvoie quatre.
+
+28
+00:01:59,129 --> 00:02:03,561
+Attention, c'est une position dans la plage, pas un numéro de ligne de la
+
+29
+00:02:03,601 --> 00:02:04,051
+feuille.
+
+30
+00:02:06,091 --> 00:02:09,691
+Voici le troisième exemple, les deux fonctions ensemble.
+
+31
+00:02:10,481 --> 00:02:14,519
+En A7, on a le code C04, et on veut sa région.
+
+32
+00:02:15,309 --> 00:02:32,581
+En B7, on écrit =INDEX(C2:C5;EQUIV(A7;A2:A5;0)).
+
+33
+00:02:33,371 --> 00:02:36,338
+Excel calcule d'abord la fonction de l'intérieur.
+
+34
+00:02:37,128 --> 00:02:39,641
+EQUIV trouve C04 en position quatre.
+
+35
+00:02:40,431 --> 00:02:44,557
+Ensuite, INDEX lit la quatrième valeur de la colonne des régions.
+
+36
+00:02:45,347 --> 00:02:47,155
+La cellule affiche Est.
+
+37
+00:02:49,195 --> 00:02:51,451
+Voici maintenant l'erreur fréquente.
+
+38
+00:02:52,241 --> 00:02:54,324
+On oublie le zéro à la fin d'EQUIV.
+
+39
+00:02:55,114 --> 00:03:00,048
+Sans lui, EQUIV fait une recherche approchée, prévue pour une liste triée.
+
+40
+00:03:00,838 --> 00:03:06,119
+Le résultat peut être faux, ou donner #N/A, comme ici.
+
+41
+00:03:06,909 --> 00:03:08,534
+La correction est simple.
+
+42
+00:03:09,324 --> 00:03:13,837
+On ajoute toujours le zéro comme troisième argument, et la recherche redevient
+
+43
+00:03:13,877 --> 00:03:14,246
+exacte.
+
+44
+00:03:16,288 --> 00:03:18,189
+Passons au deuxième exercice.
+
+45
+00:03:18,979 --> 00:03:31,190
+En B6, on calcule =EQUIV("C07";A2:A4;0).
+
+46
+00:03:31,980 --> 00:03:44,093
+En B7, on calcule =INDEX(C2:C4;B6), qui utilise le résultat de B6.
+
+47
+00:03:44,883 --> 00:03:46,525
+Que renvoie chaque formule ?
+
+48
+00:03:47,465 --> 00:03:49,714
+Mets la vidéo en pause et cherche.
+
+49
+00:03:56,254 --> 00:03:58,251
+Voici maintenant la correction.
+
+50
+00:03:59,041 --> 00:04:01,036
+EQUIV descend la liste des codes.
+
+51
+00:04:01,826 --> 00:04:04,001
+C05 et C06 ne conviennent pas.
+
+52
+00:04:04,791 --> 00:04:06,328
+C07, c'est le bon.
+
+53
+00:04:07,118 --> 00:04:10,797
+Le code est en position trois, donc B6 vaut trois.
+
+54
+00:04:11,587 --> 00:04:15,631
+Ensuite, INDEX lit la troisième valeur de la colonne des régions.
+
+55
+00:04:16,421 --> 00:04:18,579
+La cellule B7 affiche Nord.
+
+56
+00:04:21,116 --> 00:04:23,376
+Retenons l'essentiel de cette leçon.
+
+57
+00:04:24,166 --> 00:04:26,946
+INDEX renvoie la n-ième valeur d'une plage.
+
+58
+00:04:27,736 --> 00:04:32,653
+EQUIV renvoie la position d'une valeur, avec le zéro final pour une recherche
+
+59
+00:04:32,693 --> 00:04:33,104
+exacte.
+
+60
+00:04:33,894 --> 00:04:39,039
+Pour chercher dans toutes les versions d'Excel, on place EQUIV à l'intérieur, et
+
+61
+00:04:39,079 --> 00:04:39,881
+INDEX autour.
+

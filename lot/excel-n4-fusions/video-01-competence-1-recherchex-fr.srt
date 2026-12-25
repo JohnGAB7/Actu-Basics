@@ -1,0 +1,244 @@
+1
+00:00:01,200 --> 00:00:04,788
+Commençons par le premier chapitre, RECHERCHEX.
+
+2
+00:00:05,578 --> 00:00:09,704
+Cette fonction va chercher une information dans une autre table, à ta place.
+
+3
+00:00:11,240 --> 00:00:13,152
+Voici d'abord la définition.
+
+4
+00:00:13,942 --> 00:00:18,044
+La fonction RECHERCHEX cherche une valeur dans une colonne, puis renvoie
+
+5
+00:00:18,084 --> 00:00:21,611
+l'information placée sur la même ligne dans une autre colonne.
+
+6
+00:00:22,401 --> 00:00:27,532
+Elle prend trois arguments obligatoires, la valeur cherchée, la colonne où chercher
+
+7
+00:00:27,572 --> 00:00:29,090
+et la colonne à renvoyer.
+
+8
+00:00:29,880 --> 00:00:34,526
+Un quatrième argument, facultatif, dit quoi afficher si la valeur est
+
+9
+00:00:34,566 --> 00:00:35,341
+introuvable.
+
+10
+00:00:36,131 --> 00:00:39,095
+Par défaut, la correspondance est exacte.
+
+11
+00:00:39,885 --> 00:00:46,233
+Cette fonction existe dans les versions récentes, Microsoft 365 et Excel 2021.
+
+12
+00:00:47,573 --> 00:00:51,508
+En clair, RECHERCHEX consulte un annuaire à ta place.
+
+13
+00:00:52,298 --> 00:00:55,975
+Tu lui donnes un code, il trouve la bonne ligne dans la liste.
+
+14
+00:00:56,765 --> 00:01:00,630
+Puis il te lit le nom ou la région écrits sur cette même ligne.
+
+15
+00:01:01,970 --> 00:01:03,685
+Voici un premier exemple.
+
+16
+00:01:04,475 --> 00:01:09,139
+En A7, on a saisi le code C03, et on veut le nom du conseiller.
+
+17
+00:01:09,929 --> 00:01:21,962
+En B7, on écrit =RECHERCHEX(A7;A2:A5;B2:B5).
+
+18
+00:01:22,752 --> 00:01:26,611
+Excel parcourt la colonne des codes, de A2 à A5.
+
+19
+00:01:27,401 --> 00:01:30,368
+Il trouve C03 sur la troisième ligne de la liste.
+
+20
+00:01:31,158 --> 00:01:35,182
+Il renvoie alors le nom écrit sur cette ligne, dans la colonne B.
+
+21
+00:01:35,972 --> 00:01:37,350
+Le résultat est Chloé.
+
+22
+00:01:39,390 --> 00:01:41,104
+Passons au deuxième exemple.
+
+23
+00:01:41,894 --> 00:01:46,407
+Les contrats et les conseillers sont deux tableaux structurés, nommés Contrats et
+
+24
+00:01:46,447 --> 00:01:47,081
+Conseillers.
+
+25
+00:01:47,871 --> 00:01:51,008
+Dans le tableau Contrats, on ajoute une colonne Nom.
+
+26
+00:01:51,798 --> 00:01:54,591
+En C2, on écrit
+
+27
+00:01:54,631 --> 00:02:05,169
+=RECHERCHEX([@Code];Conseillers[Code];Conseillers[Nom]).
+
+28
+00:02:05,959 --> 00:02:09,558
+Ici, arobase Code désigne le code de la même ligne.
+
+29
+00:02:10,348 --> 00:02:14,562
+Pour le premier contrat, le code est C02, donc le nom est Bruno.
+
+30
+00:02:15,352 --> 00:02:20,550
+Comme dans tout tableau structuré, Excel remplit aussitôt la colonne entière, sans
+
+31
+00:02:20,590 --> 00:02:21,700
+recopie ni dollar.
+
+32
+00:02:23,740 --> 00:02:25,542
+Voici le troisième exemple.
+
+33
+00:02:26,332 --> 00:02:29,658
+On cherche maintenant le code C09, qui n'existe pas.
+
+34
+00:02:30,448 --> 00:02:33,850
+Excel affiche alors l'erreur #N/A.
+
+35
+00:02:34,640 --> 00:02:37,672
+Elle signifie que la valeur cherchée n'a pas été trouvée.
+
+36
+00:02:38,462 --> 00:02:42,234
+Pour un message plus clair, on ajoute le quatrième argument.
+
+37
+00:02:43,024 --> 00:02:57,727
+On écrit alors =RECHERCHEX(A7;A2:A5;B2:B5;"Inconnu").
+
+38
+00:02:58,517 --> 00:03:01,402
+Cette fois, la cellule affiche simplement Inconnu.
+
+39
+00:03:03,442 --> 00:03:05,600
+Voici maintenant l'erreur fréquente.
+
+40
+00:03:06,390 --> 00:03:11,848
+La formule renvoie #N/A, alors que le code C03 existe bien dans la liste.
+
+41
+00:03:12,638 --> 00:03:14,278
+La cause est invisible.
+
+42
+00:03:15,068 --> 00:03:20,380
+Le code saisi en A7 se termine par un espace, et pour Excel, ce n'est plus le
+
+43
+00:03:20,420 --> 00:03:21,145
+même texte.
+
+44
+00:03:21,935 --> 00:03:24,016
+La correction vient du Niveau 3.
+
+45
+00:03:24,806 --> 00:03:30,135
+On entoure A7 de la fonction SUPPRESPACE, qui retire l'espace en trop, et Excel
+
+46
+00:03:30,175 --> 00:03:31,155
+retrouve Chloé.
+
+47
+00:03:33,194 --> 00:03:35,444
+Commençons par le premier exercice.
+
+48
+00:03:36,234 --> 00:03:41,863
+En B6, écris la formule RECHERCHEX qui donne le nom du conseiller C06.
+
+49
+00:03:42,653 --> 00:03:46,777
+En B7, écris celle qui donne la région du conseiller C07.
+
+50
+00:03:47,567 --> 00:03:49,816
+Mets la vidéo en pause et cherche.
+
+51
+00:03:56,356 --> 00:03:58,353
+Voici maintenant la correction.
+
+52
+00:03:59,143 --> 00:04:11,079
+En B6, on écrit =RECHERCHEX(A6;A2:A4;B2:B4).
+
+53
+00:04:11,869 --> 00:04:16,619
+Le code C06 est sur la deuxième ligne de la liste, donc le nom est Farid.
+
+54
+00:04:17,409 --> 00:04:20,800
+En B7, seule la colonne à renvoyer change.
+
+55
+00:04:21,590 --> 00:04:35,228
+On écrit =RECHERCHEX(A7;A2:A4;C2:C4), et la région du code C07 est Nord.
+
+56
+00:04:37,775 --> 00:04:40,206
+Retenons l'essentiel de cette leçon.
+
+57
+00:04:40,996 --> 00:04:45,812
+RECHERCHEX trouve la ligne de la valeur cherchée, puis renvoie l'information de la
+
+58
+00:04:45,852 --> 00:04:46,819
+colonne demandée.
+
+59
+00:04:47,609 --> 00:04:52,808
+Ajoute le quatrième argument pour afficher un message si la valeur est introuvable.
+
+60
+00:04:53,598 --> 00:04:57,980
+Avec des tableaux structurés, tu n'as besoin ni de dollar ni de recopie.
+
+61
+00:04:58,770 --> 00:05:02,899
+Et si une valeur présente reste introuvable, cherche un espace caché.
+

@@ -1,0 +1,260 @@
+1
+00:00:01,197 --> 00:00:05,049
+Dernier chapitre avant les exercices, les fonctions dynamiques.
+
+2
+00:00:05,839 --> 00:00:09,960
+Une seule formule renvoie toute une liste, qui se met à jour toute seule.
+
+3
+00:00:11,500 --> 00:00:13,481
+Voici d'abord la définition.
+
+4
+00:00:14,271 --> 00:00:18,287
+Ces trois fonctions renvoient une liste entière, et non une seule valeur.
+
+5
+00:00:19,077 --> 00:00:22,214
+UNIQUE renvoie chaque valeur d'une plage une seule fois.
+
+6
+00:00:23,004 --> 00:00:25,709
+FILTRE renvoie les lignes où une condition est vraie.
+
+7
+00:00:26,499 --> 00:00:31,309
+TRIER range une plage, avec un pour l'ordre croissant et moins un pour l'ordre
+
+8
+00:00:31,349 --> 00:00:32,055
+décroissant.
+
+9
+00:00:32,845 --> 00:00:37,113
+On écrit la formule dans une seule cellule, et le résultat se déverse dans
+
+10
+00:00:37,153 --> 00:00:38,394
+les cellules voisines.
+
+11
+00:00:39,184 --> 00:00:43,921
+Elles existent dans Microsoft 365 et Excel 2021.
+
+12
+00:00:45,261 --> 00:00:48,416
+En clair, c'est un rapport qui se refait tout seul.
+
+13
+00:00:49,206 --> 00:00:52,343
+Une seule formule produit autant de lignes que nécessaire.
+
+14
+00:00:53,133 --> 00:00:57,173
+Ajoute un contrat dans le tableau, et la liste s'allonge d'elle-même.
+
+15
+00:00:58,513 --> 00:01:00,315
+Voici un premier exemple.
+
+16
+00:01:01,105 --> 00:01:03,901
+On veut la liste des produits vendus, sans doublon.
+
+17
+00:01:04,691 --> 00:01:12,015
+En D2, on écrit =UNIQUE(Contrats[Produit]).
+
+18
+00:01:12,805 --> 00:01:16,043
+Excel lit la colonne Produit, avec ses six lignes.
+
+19
+00:01:16,833 --> 00:01:21,760
+Il garde la première apparition de chaque produit, et déverse le résultat sur trois
+
+20
+00:01:21,800 --> 00:01:22,299
+cellules.
+
+21
+00:01:23,089 --> 00:01:25,531
+Auto, Santé et Habitation.
+
+22
+00:01:27,571 --> 00:01:29,643
+Passons au deuxième exemple.
+
+23
+00:01:30,433 --> 00:01:32,420
+On veut la liste des contrats Auto.
+
+24
+00:01:33,210 --> 00:01:36,053
+En D2, on écrit
+
+25
+00:01:36,093 --> 00:01:46,048
+=FILTRE(Contrats[Contrat];Contrats[Produit]="Auto").
+
+26
+00:01:46,838 --> 00:01:50,345
+Pour chaque ligne, Excel teste si le produit vaut Auto.
+
+27
+00:01:51,135 --> 00:01:55,070
+Il obtient vrai, faux, vrai, faux, vrai, faux.
+
+28
+00:01:55,860 --> 00:02:02,377
+FILTRE renvoie les contrats des lignes vraies, P-101, P-103 et P-105.
+
+29
+00:02:04,417 --> 00:02:08,191
+Voici le troisième exemple, deux fonctions emboîtées.
+
+30
+00:02:08,981 --> 00:02:12,307
+On veut les primes Auto, de la plus forte à la plus faible.
+
+31
+00:02:13,097 --> 00:02:16,983
+En D2, on écrit
+
+32
+00:02:17,023 --> 00:02:33,210
+=TRIER(FILTRE(Contrats[Prime];Contrats[Produit]="Auto");1;-1).
+
+33
+00:02:34,000 --> 00:02:36,967
+Excel calcule d'abord la fonction de l'intérieur.
+
+34
+00:02:37,757 --> 00:02:41,524
+FILTRE donne mille deux cents, neuf cents et mille cinq cents.
+
+35
+00:02:42,314 --> 00:02:46,715
+Puis TRIER range cette liste sur sa première colonne, avec moins un pour
+
+36
+00:02:46,755 --> 00:02:47,948
+l'ordre décroissant.
+
+37
+00:02:48,738 --> 00:02:52,760
+Le résultat est mille cinq cents, mille deux cents, neuf cents.
+
+38
+00:02:54,800 --> 00:02:57,056
+Voici maintenant l'erreur fréquente.
+
+39
+00:02:57,846 --> 00:03:02,069
+La formule est juste, et pourtant Excel affiche #PROPAGATION!
+
+40
+00:03:02,709 --> 00:03:09,021
+Le résultat doit se déverser de D2 à D4, mais la cellule D3 est déjà occupée par un
+
+41
+00:03:09,061 --> 00:03:09,480
+texte.
+
+42
+00:03:10,270 --> 00:03:12,523
+Excel refuse d'écraser ton contenu.
+
+43
+00:03:13,313 --> 00:03:14,938
+La correction est simple.
+
+44
+00:03:15,728 --> 00:03:19,589
+On vide la cellule D3, et la liste se déverse aussitôt.
+
+45
+00:03:21,633 --> 00:03:24,780
+Voici le sixième exercice, de type examen.
+
+46
+00:03:25,570 --> 00:03:29,469
+En D2, on écrit
+
+47
+00:03:29,509 --> 00:03:44,173
+=TRIER(FILTRE(Contrats;Contrats[Produit]="Santé");3;-1).
+
+48
+00:03:44,963 --> 00:03:49,091
+Ici, le nom Contrats désigne tout le tableau, sans ses titres.
+
+49
+00:03:49,881 --> 00:03:52,577
+Quelles lignes apparaissent, et dans quel ordre ?
+
+50
+00:03:53,517 --> 00:03:57,292
+Et que se passe-t-il si la cellule E3 contient déjà une valeur ?
+
+51
+00:03:58,232 --> 00:04:00,481
+Mets la vidéo en pause et cherche.
+
+52
+00:04:11,021 --> 00:04:13,018
+Voici maintenant la correction.
+
+53
+00:04:13,808 --> 00:04:19,788
+FILTRE garde les deux lignes Santé, P-201 et P-203, avec leurs trois colonnes.
+
+54
+00:04:20,578 --> 00:04:24,985
+TRIER les range selon la troisième colonne, la prime, avec moins un pour
+
+55
+00:04:25,025 --> 00:04:26,220
+l'ordre décroissant.
+
+56
+00:04:27,010 --> 00:04:32,896
+P-203, à deux mille quatre cents euros, passe donc avant P-201, à mille huit
+
+57
+00:04:32,936 --> 00:04:33,364
+cents.
+
+58
+00:04:34,154 --> 00:04:38,458
+Le résultat occupe deux lignes et trois colonnes, de D2 à F3.
+
+59
+00:04:39,248 --> 00:04:44,448
+Si E3 contient déjà une valeur, Excel affiche une erreur de propagation en D2.
+
+60
+00:04:46,989 --> 00:04:49,249
+Retenons l'essentiel de cette leçon.
+
+61
+00:04:50,039 --> 00:04:55,699
+UNIQUE enlève les doublons, FILTRE garde les lignes qui respectent une condition,
+
+62
+00:04:55,739 --> 00:04:57,810
+et TRIER les met dans l'ordre.
+
+63
+00:04:58,600 --> 00:05:02,632
+Tu peux les emboîter, par exemple trier le résultat d'un filtre.
+
+64
+00:05:03,422 --> 00:05:07,878
+Et si Excel affiche une erreur de propagation, libère les cellules où le
+
+65
+00:05:07,918 --> 00:05:09,501
+résultat doit se déverser.
+

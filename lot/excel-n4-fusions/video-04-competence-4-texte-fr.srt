@@ -1,0 +1,236 @@
+1
+00:00:01,204 --> 00:00:02,741
+Les nombres sont réglés.
+
+2
+00:00:03,531 --> 00:00:08,015
+Quatrième chapitre, les fonctions de texte, pour découper une référence ou
+
+3
+00:00:08,055 --> 00:00:09,176
+assembler des noms.
+
+4
+00:00:10,720 --> 00:00:13,961
+Voici d'abord la définition, en quatre outils.
+
+5
+00:00:14,751 --> 00:00:18,775
+GAUCHE renvoie les premiers caractères d'un texte, et DROITE les derniers.
+
+6
+00:00:19,565 --> 00:00:24,404
+STXT extrait des caractères au milieu, à partir d'une position de départ.
+
+7
+00:00:25,194 --> 00:00:30,416
+NBCAR donne la longueur d'un texte, en comptant chaque caractère, espaces et
+
+8
+00:00:30,456 --> 00:00:31,455
+tirets compris.
+
+9
+00:00:32,245 --> 00:00:36,196
+Enfin, le symbole esperluette colle des textes bout à bout.
+
+10
+00:00:37,536 --> 00:00:40,418
+En clair, ce sont des ciseaux et de la colle.
+
+11
+00:00:41,208 --> 00:00:44,972
+Chaque caractère occupe une case numérotée, de gauche à droite.
+
+12
+00:00:45,762 --> 00:00:48,730
+Tu dis où couper, et Excel découpe pour toi.
+
+13
+00:00:50,070 --> 00:00:56,062
+Voici un premier exemple, sur la référence AUT-2026-0142.
+
+14
+00:00:56,852 --> 00:01:04,076
+En B2, on écrit =GAUCHE(A2;3).
+
+15
+00:01:04,866 --> 00:01:08,641
+Excel garde les trois premiers caractères, A, U, T.
+
+16
+00:01:09,431 --> 00:01:20,586
+En C2, on écrit =DROITE(A2;4), qui garde les quatre derniers, zéro un quatre deux.
+
+17
+00:01:21,376 --> 00:01:28,168
+En D2, =NBCAR(A2) compte les caractères.
+
+18
+00:01:28,958 --> 00:01:33,696
+Trois lettres, un tiret, quatre chiffres, un tiret et quatre chiffres.
+
+19
+00:01:34,486 --> 00:01:36,123
+Cela fait treize caractères.
+
+20
+00:01:38,163 --> 00:01:41,848
+Passons au deuxième exemple, l'année cachée au milieu.
+
+21
+00:01:42,638 --> 00:01:44,278
+On numérote les caractères.
+
+22
+00:01:45,068 --> 00:01:49,946
+A est en un, U en deux, T en trois, le tiret en quatre, et l'année commence en
+
+23
+00:01:49,986 --> 00:01:50,261
+cinq.
+
+24
+00:01:51,051 --> 00:02:00,861
+En B2, on écrit =STXT(A2;5;4).
+
+25
+00:02:01,651 --> 00:02:06,927
+Excel part de la position cinq et prend quatre caractères, deux zéro deux six.
+
+26
+00:02:07,717 --> 00:02:11,103
+On recopie vers le bas, et chaque contrat a son année.
+
+27
+00:02:13,143 --> 00:02:16,108
+Voici le troisième exemple, l'assemblage.
+
+28
+00:02:16,898 --> 00:02:21,011
+On veut une étiquette avec le prénom, un tiret, puis le code.
+
+29
+00:02:21,801 --> 00:02:28,600
+En C2, on écrit =A2&"-"&B2.
+
+30
+00:02:29,390 --> 00:02:31,983
+L'esperluette colle les morceaux dans l'ordre.
+
+31
+00:02:32,773 --> 00:02:38,293
+Le prénom, puis le tiret écrit entre guillemets, car c'est un texte fixe, puis
+
+32
+00:02:38,333 --> 00:02:38,863
+le code.
+
+33
+00:02:39,653 --> 00:02:43,424
+On obtient Awa-C01, et en recopiant, Bruno-C02.
+
+34
+00:02:45,464 --> 00:02:47,622
+Voici maintenant l'erreur fréquente.
+
+35
+00:02:48,412 --> 00:02:51,919
+On additionne les numéros extraits, et la somme vaut zéro.
+
+36
+00:02:52,709 --> 00:02:58,208
+La raison est que GAUCHE, DROITE et STXT renvoient toujours du texte, même quand on
+
+37
+00:02:58,248 --> 00:02:59,409
+voit des chiffres.
+
+38
+00:03:00,199 --> 00:03:02,452
+Et la fonction SOMME ignore le texte.
+
+39
+00:03:03,242 --> 00:03:07,643
+La correction est la fonction CNUM, qui convertit un texte en nombre.
+
+40
+00:03:08,433 --> 00:03:17,806
+On écrit donc =CNUM(DROITE(A2;4)).
+
+41
+00:03:18,596 --> 00:03:22,815
+Cette fois, la somme donne bien cent quarante-deux plus quatre-vingt-sept plus
+
+42
+00:03:22,855 --> 00:03:24,944
+dix-neuf, soit deux cent quarante-huit.
+
+43
+00:03:26,983 --> 00:03:28,977
+Passons au quatrième exercice.
+
+44
+00:03:29,767 --> 00:03:34,238
+La référence est HAB-2027-0058.
+
+45
+00:03:35,028 --> 00:03:37,551
+En B2, extrais le code produit.
+
+46
+00:03:38,341 --> 00:03:40,219
+En C2, extrais l'année.
+
+47
+00:03:41,009 --> 00:03:45,230
+En D2, extrais le numéro, sous la forme d'un vrai nombre.
+
+48
+00:03:46,020 --> 00:03:48,269
+Mets la vidéo en pause et cherche.
+
+49
+00:03:56,809 --> 00:03:58,806
+Voici maintenant la correction.
+
+50
+00:03:59,596 --> 00:04:07,460
+En B2, =GAUCHE(A2;3) donne HAB.
+
+51
+00:04:08,250 --> 00:04:13,450
+En C2, l'année commence à la position cinq, après trois lettres et un tiret.
+
+52
+00:04:14,240 --> 00:04:25,113
+On écrit =STXT(A2;5;4), qui donne deux mille vingt-sept.
+
+53
+00:04:25,903 --> 00:04:31,687
+En D2, DROITE donne le texte zéro zéro cinq huit, et CNUM le convertit en nombre,
+
+54
+00:04:31,727 --> 00:04:32,765
+cinquante-huit.
+
+55
+00:04:35,304 --> 00:04:37,735
+Retenons l'essentiel de cette leçon.
+
+56
+00:04:38,525 --> 00:04:45,050
+GAUCHE, DROITE et STXT découpent, NBCAR mesure, et l'esperluette assemble.
+
+57
+00:04:45,840 --> 00:04:49,617
+Compte les positions caractère par caractère, tirets compris.
+
+58
+00:04:50,407 --> 00:04:53,368
+Le résultat d'un découpage est toujours du texte.
+
+59
+00:04:54,158 --> 00:04:57,394
+Pour le transformer en nombre, utilise CNUM.
+
