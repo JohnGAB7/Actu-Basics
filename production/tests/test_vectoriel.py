@@ -124,6 +124,13 @@ EXEMPLES = {
                           "axe": {"min": -5, "max": 5, "pas": 1}, "bilateral": True, "observe": {"valeur": 1.633, "nom": "t"}}, 4),
     "degres_liberte": ({"ecarts": [0, -4, 3, -1, 2]}, 4),
     "arbre_lois": ({}, 5),
+    "redressement": ({"groupes": [{"nom": "A", "contactes": 50, "repondants": 20, "oui": 16, "oui_absents": 24},
+                                  {"nom": "B", "contactes": 50, "repondants": 40, "oui": 8, "oui_absents": 2}],
+                      "personnes_par_point": 10, "legende_oui": "oui"}, 6),
+    "calage": ({"table": [[25, 25], [50, 100]], "cibles_lignes": [80, 120], "cibles_colonnes": [110, 90],
+                "noms_lignes": ["a", "b"], "noms_colonnes": ["c", "d"]}, 5),
+    "taille_efficace": ({"n": 1000, "taille_grappe": 20, "rho": 0.05, "axe_m": {"max": 60, "pas": 10}}, 4),
+    "jackknife": ({"valeurs": [41, 50, 56, 53], "noms": list("ABCD"), "axe": {"min": 0, "max": 60, "pas": 10}}, 4),
     "droite_prediction": ({"x": [2, 4, 6, 8, 10], "y": [15, 20, 30, 40, 45], "predire": 7,
                            "axe_x": {"min": 0, "max": 12, "pas": 2}, "axe_y": {"min": 0, "max": 60, "pas": 10}}, 2),
     "carres_ecarts": ({"valeurs": [203, 199, 200, 197, 201], "unite": "g"}, 5),
@@ -268,6 +275,11 @@ def test_chaque_animation_a_un_exemple_et_un_nombre_d_etapes(nom):
     ("lecture_quantile", {**EXEMPLES["lecture_quantile"][0], "ddl": [9]}),
     ("lecture_quantile", {**EXEMPLES["lecture_quantile"][0], "observe": {"valeur": 12, "nom": "t"}}),
     ("degres_liberte", {"ecarts": [1, 2, 3]}),
+    ("redressement", {**EXEMPLES["redressement"][0], "groupes": [{"nom": "A", "contactes": 50, "repondants": 20, "oui": 21, "oui_absents": 0}] * 2}),
+    ("calage", {**EXEMPLES["calage"][0], "cibles_lignes": [80, 100]}),
+    ("calage", {**EXEMPLES["calage"][0], "table": [[0, 50], [50, 100]]}),
+    ("taille_efficace", {**EXEMPLES["taille_efficace"][0], "rho": 0}),
+    ("jackknife", {**EXEMPLES["jackknife"][0], "noms": ["A", "B"]}),
     ("droite_prediction", {**EXEMPLES["droite_prediction"][0], "predire": 11}),
     ("taylor_approche", {**EXEMPLES["taylor_approche"][0], "ordres": [2, 1]}),
     ("taylor_approche", {**EXEMPLES["taylor_approche"][0], "x": 5}),
@@ -437,7 +449,7 @@ def test_correlation_curseur_a_exactement_le_r_annonce():
     faux = types.ModuleType("rendu_manim")
     for c in ("ALERTE", "BLANC", "BLEU", "CASE", "ENCRE", "GRIS", "OR"):
         setattr(faux, c, "#" + c)
-    noms = ("rendu_manim", "animations", "liaisons", "exploration", "sondages", "lois_echantillon", "densites", "sondage", "analyse")      # animations.py charge les autres modules
+    noms = ("rendu_manim", "animations", "liaisons", "exploration", "sondages", "lois_echantillon", "densites", "sondage", "analyse", "non_reponse")      # animations.py charge les autres modules
     avant = {n: sys.modules.pop(n, None) for n in noms}
     sys.modules["rendu_manim"] = faux
     sys.path.insert(0, str(dossier))
