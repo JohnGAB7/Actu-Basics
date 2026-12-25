@@ -1,0 +1,128 @@
+# English texts for session E5.01.06. Numbers, answers and tests live in contenus/excel/xl-5-01/s06.yaml.
+titre: Refresh and read the PivotTable
+etapes:
+- titre: The recap
+  blocs:
+  - p: '<b>Definitions.</b> Unlike a formula, a PivotTable does not recalculate by itself when the source changes: you must <b>refresh</b> it <i>(actualiser)</i>, with the Refresh button of the Analyze tab or Alt + F5. <b>Refresh All</b> <i>(Actualiser tout)</i>, Ctrl + Alt + F5, updates every table in the workbook. The <code>GETPIVOTDATA</code> function <i>(LIREDONNEESTABCROISDYNAMIQUE)</i> reads a value of the table by naming the fields, not a cell.'
+  - p: 'In plain words: the source must be a structured table (Ctrl + T), which grows by itself when you add a row. With a fixed range such as A1:F9, a new row 10 stays outside, even after a refresh.'
+  - p: <b>Example.</b> <code>=GETPIVOTDATA("Premium",A3,"Region","South")</code> returns €3,900, wherever the South row sits in the table, even after a sort.
+  - note: 'Common mistake: changing the source and sending the table without refreshing it. The total shown is then the one from before the change.'
+  - sources:
+    - titre: Excel path, Level 5, lesson 6. Refresh and read the table
+      detail: Video and summary sheet of Level 5, PivotTables
+    - titre: Microsoft, create a PivotTable to analyze worksheet data
+      detail: Areas, calculations, refresh
+- titre: Check
+  intro: Four questions. Answer without rereading the recap.
+  questions:
+  - q: You correct a premium in the source table. What does the PivotTable do?
+    options:
+    - It changes only after Refresh
+    - It changes at once
+    - It deletes itself
+    pourquoi:
+      rappel: A PivotTable keeps a copy of the data; it must be refreshed to reread the source.
+      exemple: After Refresh, the new amount appears in the group and in the total.
+      piege: A formula recalculates by itself; a PivotTable does not.
+  - q: Which shortcut refreshes every PivotTable in the workbook?
+    options:
+    - Ctrl + Alt + F5
+    - Alt + F5
+    - F9
+    pourquoi:
+      rappel: Alt + F5 refreshes the selected table; Ctrl + Alt + F5, Refresh All, refreshes them all.
+      exemple: Handy when several tables rest on the same source.
+      piege: F9 recalculates formulas, not PivotTables.
+  - q: You add P-209 (East, Health, premium €1,800) to the structured table, then refresh. What does <code>=GETPIVOTDATA("Premium",A3,"Region","East")</code> return?
+    options:
+    - €3,500
+    - €1,700
+    - €1,800
+    pourquoi:
+      rappel: The function reads the value of the named group, as it stands after the refresh.
+      exemple: 'The East now has three policies: P-204, P-207 and P-209.'
+      piege: €1,700 is the East before the addition or without a refresh; €1,800 is only P-209.
+  - q: Why build the PivotTable on a structured table?
+    options:
+    - It grows by itself when rows are added
+    - It calculates faster
+    - It sorts the data
+    pourquoi:
+      rappel: A structured table extends with each new row; a fixed range does not.
+      exemple: With a structured table, P-209 enters the PivotTable at the next refresh.
+      piege: 'Speed and sorting are not the reason: what matters is the extent of the source.'
+- titre: By hand
+  intro: 'Actu-Basics Insurance, a fictitious company, adds policy P-209 in row 10 of the table below. The PivotTable has Region in rows and Sum of Premium in values. Give: (1) the grand total before refreshing; (2) the East row after Refresh, if the source is a structured table; (3) the grand total in that case; (4) the grand total after Refresh, if the source is the fixed range A1:F9.'
+  donnees:
+    entetes:
+    - Policy
+    - Date
+    - Region
+    - Product
+    - Premium (€)
+    - Claims (€)
+    lignes:
+    - - P-201
+      - '2026-01-15'
+      - North
+      - Auto
+      - 1,200
+      - '300'
+    - - P-202
+      - '2026-01-20'
+      - South
+      - Health
+      - 2,400
+      - 1,000
+    - - P-203
+      - '2026-01-28'
+      - North
+      - Home
+      - '800'
+      - '0'
+    - - P-204
+      - '2026-02-05'
+      - East
+      - Auto
+      - 1,000
+      - '600'
+    - - P-205
+      - '2026-02-12'
+      - South
+      - Auto
+      - 1,500
+      - '0'
+    - - P-206
+      - '2026-02-18'
+      - North
+      - Health
+      - 2,000
+      - '900'
+    - - P-207
+      - '2026-03-03'
+      - East
+      - Home
+      - '700'
+      - '200'
+    - - P-208
+      - '2026-03-10'
+      - North
+      - Auto
+      - 1,300
+      - '500'
+    - - P-209
+      - '2026-03-22'
+      - East
+      - Health
+      - 1,800
+      - '400'
+  champs:
+  - libelle: (1) Before refreshing
+  - libelle: (2) East, structured table
+  - libelle: (3) Total, structured table
+  - libelle: (4) Total, fixed range
+  solution: '(1) Without a refresh, the table keeps the old source: $10{,}900$ €. $\quad$ (2) East: $1{,}000 + 700 + 1{,}800 = 3{,}500$ €.
+
+    (3) $10{,}900 + 1{,}800 = 12{,}700$ €. $\quad$ (4) The range A1:F9 stops at row 9: P-209 stays outside and the total stays $10{,}900$ €.'
+- titre: Vocabulary
+  intro: 'Tap a card: the French term and a job-interview sentence.'
