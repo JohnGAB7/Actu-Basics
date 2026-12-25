@@ -433,21 +433,74 @@ etapes:
 
   - type: code
     titre: "À toi de coder"
-    minutes: 8
-    intro: "Écris le corps des trois fonctions, sans IA. Les tests doivent tous passer."
+    minutes: 18
+    intro: >-
+      Tu vas faire calculer par Python l'espérance et la variance de la charge totale $S$ dans le modèle collectif, puis
+      sa loi exacte par convolution. Si tu n'as jamais codé, lis d'abord le mode d'emploi ci-dessous : tout ce dont tu
+      as besoin y est. Écris sans IA ; les indices sont là si tu bloques.
     fichier: exercices/a2/s05_charge.py
+    enonce:
+      - p: >-
+          Chez Actu-Basics Assurance, une entreprise fictive, le nombre de sinistres d'un portefeuille suit une loi de
+          Poisson de moyenne 50 et chaque sinistre une loi exponentielle de moyenne 2 000 € (étape « À la main ») :
+      - donnees:
+          entetes: ['$\lambda$', '$\theta$', '$s$']
+          lignes: [['50', '2 000', '130 000']]
+      - p: >-
+          Pour la loi exacte, on prend un petit exemple : $N$ vaut 0, 1 ou 2 avec les probabilités 0,7, 0,2 et 0,1, et
+          chaque sinistre vaut 100 € ou 500 € avec la probabilité 0,5. En Python, ces lois sont des dictionnaires
+          <code>{valeur: probabilité}</code>, et <code>d.get(s, 0)</code> lit la probabilité de <code>s</code>, ou 0 si
+          <code>s</code> n'y est pas encore.
+    fonctions:
+      - signature: "aggregate_mean_var(mean_n, var_n, mean_x, var_x)"
+        role: "Calcule $E[S]$ et $\\mathrm{Var}(S)$ pour $S = X_1 + \\dots + X_N$."
+        recoit: "Les espérances et variances de $N$ et de $X$."
+        renvoie: "Le couple $\\left(E[N] \\times E[X],\\; E[N] \\times \\mathrm{Var}(X) + \\mathrm{Var}(N) \\times E[X]^2\\right)$."
+        exemple: "<code>aggregate_mean_var(50, 50, 2000, 2000 ** 2)</code> renvoie <code>(100000, 400000000)</code>."
+      - signature: "compound_poisson_var(lam, second_moment_x)"
+        role: "Calcule $\\mathrm{Var}(S)$ quand $N$ suit une loi de Poisson."
+        recoit: "Le paramètre <code>lam</code> et le moment d'ordre 2 de $X$, $E[X^2]$."
+        renvoie: "Le nombre $\\lambda \\times E[X^2]$."
+        exemple: "<code>compound_poisson_var(50, 2 * 2000 ** 2)</code> renvoie <code>400000000</code>."
+      - signature: "aggregate_pmf(freq, sev)"
+        role: "Calcule la loi exacte de $S$ par convolution."
+        recoit: "La loi de $N$ et la loi de $X$, en dictionnaires."
+        renvoie: "Le dictionnaire <code>{s: P(S = s)}</code>."
+        exemple: "Avec le petit exemple, <code>aggregate_pmf(...)[600]</code> vaut <code>0.05</code>."
+    exemple:
+      texte: >-
+        Une fonction proche, entièrement résolue : la loi de la somme de deux variables indépendantes données en
+        dictionnaires. C'est la brique de la convolution.
+      python: |
+        def convolve(pmf_a, pmf_b):
+            """Loi de A + B pour A et B indépendantes."""
+            result = {}
+            for a, pa in pmf_a.items():
+                for b, pb in pmf_b.items():                  # chaque couple de valeurs
+                    s = a + b
+                    result[s] = result.get(s, 0) + pa * pb   # indépendance : P(A = a) × P(B = b)
+            return result
+
+        sev = {100: 0.5, 500: 0.5}
+        print(convolve(sev, sev))     # {200: 0.25, 600: 0.5, 1000: 0.25}
+        print(convolve({0: 1}, sev))  # {100: 0.5, 500: 0.5} : ajouter 0 ne change rien
+      explication:
+        - "Deux sinistres font 200 € (100 + 100), 600 € (100 + 500 ou 500 + 100) ou 1 000 € : la valeur 600 reçoit deux contributions de 0,25, d'où 0,5."
+        - "La loi de $X_1 + \\dots + X_n$ s'obtient en partant de <code>{0: 1}</code> (aucun sinistre, $S = 0$ à coup sûr) et en convolant $n$ fois avec la loi de $X$."
+        - "Ensuite, par les probabilités totales sur le nombre de sinistres : $P(S = s) = \\sum_n P(N = n) \\times P(X_1 + \\dots + X_n = s)$."
+        - "Pour la variance, $\\mathrm{Var}(S) = E[N] \\times \\mathrm{Var}(X) + \\mathrm{Var}(N) \\times E[X]^2$ vient de la formule de la variance totale, montrée dans la fiche de cette séance ; si $N$ suit une loi de Poisson, $E[N] = \\mathrm{Var}(N) = \\lambda$ et la formule devient $\\lambda \\times (\\mathrm{Var}(X) + E[X]^2) = \\lambda \\times E[X^2]$."
     depart: |
       def aggregate_mean_var(mean_n, var_n, mean_x, var_x):
           """(E[S], Var(S)) for S = X_1 + ... + X_N in the collective risk model."""
-          raise NotImplementedError
+          raise NotImplementedError   # efface cette ligne et écris ton calcul
 
       def compound_poisson_var(lam, second_moment_x):
           """Var(S) when N ~ Poisson(lam): lam * E[X**2]."""
-          raise NotImplementedError
+          raise NotImplementedError   # efface cette ligne et écris ton calcul
 
       def aggregate_pmf(freq, sev):
           """Exact distribution of S by convolution; freq and sev are dicts {value: probability}."""
-          raise NotImplementedError
+          raise NotImplementedError   # efface cette ligne et écris ton calcul
     tests:
       - {nom: '$E[S] = 100\,000$ et $\operatorname{Var}(S) = 4 \times 10^8$', expr: "aggregate_mean_var(50, 50, 2000, 2000 ** 2) == (100000, 400000000)"}
       - {nom: 'Poisson composée : $\lambda E[X^2]$', expr: "compound_poisson_var(50, 2 * 2000 ** 2) == 400000000"}
@@ -455,6 +508,40 @@ etapes:
       - {nom: '$P(S = 600) = 0{,}05$', expr: "abs(aggregate_pmf({0: 0.7, 1: 0.2, 2: 0.1}, {100: 0.5, 500: 0.5})[600] - 0.05) < 1e-12"}
       - {nom: 'La loi de $S$ somme à 1', expr: "abs(sum(aggregate_pmf({0: 0.7, 1: 0.2, 2: 0.1}, {100: 0.5, 500: 0.5}).values()) - 1) < 1e-12"}
       - {nom: 'La convolution retrouve $E[S] = 120$', expr: "abs(sum(s * q for s, q in aggregate_pmf({0: 0.7, 1: 0.2, 2: 0.1}, {100: 0.5, 500: 0.5}).items()) - 120) < 1e-9"}
+    indices:
+      - "<code>aggregate_mean_var</code> : renvoie <code>(mean_n * mean_x, mean_n * var_x + var_n * mean_x ** 2)</code>."
+      - "<code>compound_poisson_var</code> : <code>lam * second_moment_x</code>."
+      - "<code>aggregate_pmf</code> : <code>current = {0: 1}</code> ; pour <code>n</code> de 0 à <code>max(freq)</code>, ajoute <code>freq.get(n, 0) * q</code> à <code>result[s]</code> pour chaque <code>s, q</code> de <code>current</code>, puis <code>current = convolve(current, sev)</code>."
+    solution:
+      python: |
+        def convolve(pmf_a, pmf_b):
+            result = {}
+            for a, pa in pmf_a.items():
+                for b, pb in pmf_b.items():
+                    result[a + b] = result.get(a + b, 0) + pa * pb
+            return result
+
+        def aggregate_mean_var(mean_n, var_n, mean_x, var_x):
+            """(E[S], Var(S)) for S = X_1 + ... + X_N in the collective risk model."""
+            return (mean_n * mean_x, mean_n * var_x + var_n * mean_x ** 2)
+
+        def compound_poisson_var(lam, second_moment_x):
+            """Var(S) when N ~ Poisson(lam): lam * E[X**2]."""
+            return lam * second_moment_x
+
+        def aggregate_pmf(freq, sev):
+            """Exact distribution of S by convolution; freq and sev are dicts {value: probability}."""
+            result = {}
+            current = {0: 1}                      # loi de X_1 + ... + X_n pour n = 0
+            for n in range(max(freq) + 1):
+                for s, q in current.items():
+                    result[s] = result.get(s, 0) + freq.get(n, 0) * q
+                current = convolve(current, sev)  # on passe à n + 1 sinistres
+            return result
+      explication:
+        - "Poisson de moyenne 50, exponentielle de moyenne 2 000 € : $E[S] = 50 \\times 2\\,000 = 100\\,000$ € et $\\mathrm{Var}(S) = 50 \\times 2 \\times 2\\,000^2 = 4 \\times 10^8$, car $E[X^2] = 2 \\times \\theta^2$ pour une exponentielle."
+        - "Si la variance de $N$ passe à 100 (fréquence surdispersée), $\\mathrm{Var}(S) = 50 \\times 2\\,000^2 + 100 \\times 2\\,000^2 = 6 \\times 10^8$."
+        - "Petit exemple : $P(S = 600) = P(N = 2) \\times 0{,}5 = 0{,}1 \\times 0{,}5 = 0{,}05$, et $E[S] = E[N] \\times E[X] = 0{,}4 \\times 300 = 120$, que la convolution retrouve."
 
   - type: vocabulaire
     titre: "Vocabulary"

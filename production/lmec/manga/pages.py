@@ -411,8 +411,8 @@ def page_calcul(d: dict, lg: str) -> Plan:
         pos_sfx = (cx + cw / 2 + 20 + sfx.width / 2, yr)
     elif yr + ch / 2 + 20 + sfx.height < A[3] - 10:       # sinon dessous
         pos_sfx = (cx, yr + ch / 2 + 10 + sfx.height / 2)
-    else:                                                 # sinon au-dessus, calé sur le bord droit de la case
-        pos_sfx = (A[2] - 20 - sfx.width / 2, yr - ch / 2 - sfx.height / 2 + 10)
+    else:                                                 # sinon à cheval sur la gouttière de droite, à la hauteur de la
+        pos_sfx = (A[2] + 10, yr - ch / 2 + 15)           # carte : ne masque plus la fin de l'avant-dernière ligne
     p.elements += [
         carte,
         Element(sfx, pos_sfx,

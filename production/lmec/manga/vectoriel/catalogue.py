@@ -431,11 +431,35 @@ def charge_totale(d: dict) -> int:
     return 4
 
 
+def franchise_plafond(d: dict) -> int:
+    """Franchise et plafond comme aires sous la courbe de survie d'une exponentielle : `moyenne`, `franchise`,
+    `plafond` (facultatif, au-delà de la franchise), `frequence` (facultatif, nombre moyen de sinistres), `xmax`.
+    Étapes : survie et aire E[X] ; franchise (assuré, assureur) ; plafond (si donné) ; carte LER et prime pure."""
+    _exiger(d, "moyenne", "franchise")
+    th, fr = d["moyenne"], d["franchise"]
+    if not (isinstance(th, (int, float)) and 0 < th <= 10_000_000):
+        raise PageInvalide("vecto franchise_plafond : moyenne positive (au plus 10 000 000)")
+    xm = d.get("xmax", None)
+    if not (isinstance(fr, (int, float)) and 0 < fr < (xm or 4 * th)):
+        raise PageInvalide("vecto franchise_plafond : franchise positive, à gauche de xmax")
+    u = d.get("plafond")
+    if u is not None:
+        if not (isinstance(u, (int, float)) and u > fr):
+            raise PageInvalide("vecto franchise_plafond : plafond supérieur à la franchise")
+        if xm is not None and u >= xm:
+            raise PageInvalide("vecto franchise_plafond : plafond à gauche de xmax")
+    q = d.get("frequence")
+    if q is not None and not (isinstance(q, (int, float)) and 0 < q <= 1000):
+        raise PageInvalide("vecto franchise_plafond : frequence (nombre moyen de sinistres) positive")
+    return 4 if u is not None else 3
+
+
 ANIMATIONS = {f.__name__: f for f in (axe_tronque, double_echelle, surface, puissances_10, somme, ecarts_moyenne,
                                       fraction_grille, histogramme, portefeuille, croissance, actualisation,
                                       fractionnement, perpetuite, amortissement, prix_rendement, arbre_bayes,
                                       binomiale_poisson, densite_survie, quantiles_rangs, quantile_cumule,
-                                      dispersion, boite_moustaches, mediane_moyenne, grands_nombres, charge_totale)}
+                                      dispersion, boite_moustaches, mediane_moyenne, grands_nombres, charge_totale,
+                                      franchise_plafond)}
 
 
 # ---------------------------------------------------------------- valeurs atypiques et comparaison de groupes (vidéo 10)

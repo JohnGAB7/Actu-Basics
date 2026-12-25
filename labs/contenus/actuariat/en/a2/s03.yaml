@@ -396,7 +396,78 @@ etapes:
       $E[X_2] = e^{7.5} = 1{,}808.04$ euros; $z = \ln 5{,}000 - 7 = 1.5172$ and $1 - \Phi(1.5172) = 0.0646$.
 
   - titre: "Your turn to code"
-    intro: 'Write the body of the four functions, without AI. All the tests must pass. Hint: $\Phi(z) = \tfrac12\left[1 + \operatorname{erf}(z/\sqrt{2})\right]$.'
+    intro: >-
+      You will have Python compute the normal distribution function, a quantile of the exponential distribution and the
+      tails of the lognormal and Pareto distributions. If you have never coded, read the user guide below first:
+      everything you need is there. Write without AI; the hints are there if you get stuck.
+    enonce:
+      - p: >-
+          At Actu-Basics Insurance, a fictitious company, a first type of claim follows an exponential distribution with
+          mean €2,000, a second a lognormal distribution with $\mu = 7$ and $\sigma = 1$ (“By hand” step):
+      - donnees:
+          entetes: ['$\theta$', '$\mu$', '$\sigma$', '$x$']
+          lignes: [['2,000', '7', '1', '5,000']]
+      - p: >-
+          In Python, <code>import math</code> gives <code>math.exp</code>, <code>math.log</code> (the natural logarithm
+          $\ln$), <code>math.sqrt</code> and <code>math.erf</code>, the “error function”. The normal table does not exist
+          in <code>math</code>, but it follows from it: $\Phi(z) = \frac{1}{2} \times \left(1 +
+          \mathrm{erf}\left(\frac{z}{\sqrt{2}}\right)\right)$.
+    fonctions:
+      - role: "Computes $\\Phi(z) = P(Z \\le z)$ for $Z$ standard normal."
+        recoit: "The number <code>z</code>."
+        renvoie: "The number $\\frac{1}{2} \\times \\left(1 + \\mathrm{erf}\\left(\\frac{z}{\\sqrt{2}}\\right)\\right)$."
+        exemple: "<code>normal_cdf(1.644854)</code> returns about <code>0.95</code>."
+      - role: "Computes the quantile of order $p$ of the exponential distribution with mean $\\theta$."
+        recoit: "The order <code>p</code> and the mean <code>theta</code>."
+        renvoie: "The number $q_p = -\\theta \\times \\ln(1 - p)$."
+        exemple: "<code>exp_quantile(0.99, 2000)</code> returns about <code>9210.34</code>."
+      - role: "Computes $P(X > x)$ when $\\ln X$ is normal with parameters $\\mu$ and $\\sigma^2$."
+        recoit: "<code>x</code>, <code>mu</code> and <code>sigma</code>."
+        renvoie: "The number $1 - \\Phi\\left(\\frac{\\ln x - \\mu}{\\sigma}\\right)$."
+        exemple: "<code>lognormal_survival(5000, 7, 1)</code> returns about <code>0.06461</code>."
+      - role: "Computes $P(X > x)$ for a Pareto (Lomax) distribution with parameters $\\alpha$ and $\\theta$."
+        recoit: "<code>x</code>, <code>alpha</code> and <code>theta</code>."
+        renvoie: "The number $\\left(\\frac{\\theta}{\\theta + x}\\right)^{\\alpha}$."
+        exemple: "<code>pareto_survival(5000, 3, 4000)</code> returns $64/729 \\approx$ <code>0.08779</code>."
+    exemple:
+      texte: >-
+        Two close functions, fully solved: the probability of exceeding $x$ for the exponential distribution, and the mean
+        of the lognormal distribution.
+      python: |
+        import math
+
+        def exp_survival(x, theta):
+            """P(X > x) for an exponential distribution with mean theta."""
+            return math.exp(-x / theta)
+
+        def lognormal_mean(mu, sigma):
+            """E[X] when ln X is normal (mu, sigma²)."""
+            return math.exp(mu + sigma ** 2 / 2)
+
+        print(exp_survival(5000, 2000))      # 0.0820... = e^(-2.5)
+        print(lognormal_mean(7, 1))          # 1808.04... = e^(7.5)
+        print(math.log(5000) - 7)            # 1.5172...: the standardized gap of ln 5,000
+        print(math.erf(1), math.sqrt(2))     # 0.8427...  1.4142...
+      explication:
+        - "The exponential survival $P(X > x) = e^{-x/\\theta}$ gives the quantile: solve $e^{-q/\\theta} = 1 - p$, hence $q = -\\theta \\times \\ln(1 - p)$ by taking the logarithm of both sides."
+        - "For the lognormal, $X > x$ is the same as $\\ln X > \\ln x$, because $\\ln$ is increasing; standardize, then read $1 - \\Phi$."
+        - "<code>math.log</code> is the natural logarithm $\\ln$, not the logarithm in base 10."
+    depart: |
+      def normal_cdf(z):
+          """Phi(z), the standard normal distribution function (use math.erf)."""
+          raise NotImplementedError   # delete this line and write your calculation
+
+      def exp_quantile(p, theta):
+          """Quantile of order p of an exponential distribution with mean theta."""
+          raise NotImplementedError   # delete this line and write your calculation
+
+      def lognormal_survival(x, mu, sigma):
+          """P(X > x) when ln X ~ Normal(mu, sigma**2)."""
+          raise NotImplementedError   # delete this line and write your calculation
+
+      def pareto_survival(x, alpha, theta):
+          """P(X > x) for a Pareto (Lomax) distribution: (theta / (theta + x)) ** alpha."""
+          raise NotImplementedError   # delete this line and write your calculation
     tests:
       - {nom: '$\Phi(1.644854) = 0.95$'}
       - {nom: 'Symmetry: $\Phi(-z) = 1 - \Phi(z)$'}
@@ -404,6 +475,35 @@ etapes:
       - {nom: 'Exponential median: $\theta \ln 2$'}
       - {nom: 'Lognormal: $P(X > 5{,}000) = 0.06461$'}
       - {nom: 'Pareto: $P(X > 5{,}000) = 64/729$'}
+    indices:
+      - "<code>normal_cdf</code>: <code>0.5 * (1 + math.erf(z / math.sqrt(2)))</code>."
+      - "<code>exp_quantile</code>: <code>-theta * math.log(1 - p)</code>."
+      - "<code>lognormal_survival</code>: compute <code>z = (math.log(x) - mu) / sigma</code>, then return <code>1 - normal_cdf(z)</code>."
+      - "<code>pareto_survival</code>: the docstring formula, as it is."
+    solution:
+      python: |
+        import math
+
+        def normal_cdf(z):
+            """Phi(z), the standard normal distribution function (use math.erf)."""
+            return 0.5 * (1 + math.erf(z / math.sqrt(2)))
+
+        def exp_quantile(p, theta):
+            """Quantile of order p of an exponential distribution with mean theta."""
+            return -theta * math.log(1 - p)
+
+        def lognormal_survival(x, mu, sigma):
+            """P(X > x) when ln X ~ Normal(mu, sigma**2)."""
+            z = (math.log(x) - mu) / sigma
+            return 1 - normal_cdf(z)
+
+        def pareto_survival(x, alpha, theta):
+            """P(X > x) for a Pareto (Lomax) distribution: (theta / (theta + x)) ** alpha."""
+            return (theta / (theta + x)) ** alpha
+      explication:
+        - "<code>exp_quantile(0.99, 2000)</code>: $-2{,}000 \\times \\ln 0.01 \\approx 9{,}210.34$ €; the median is $2{,}000 \\times \\ln 2$, which a test checks."
+        - "<code>lognormal_survival(5000, 7, 1)</code>: $z = \\ln 5{,}000 - 7 \\approx 1.5172$ and $1 - \\Phi(1.5172) \\approx 0.06461$."
+        - "<code>pareto_survival(5000, 3, 4000)</code>: $\\left(\\frac{4{,}000}{9{,}000}\\right)^3 = \\left(\\frac{4}{9}\\right)^3 = \\frac{64}{729}$; the Pareto tail, a power, is much heavier than the exponential."
 
   - titre: "Vocabulary"
     intro: "Tap a card: the French term and a job-interview sentence."
