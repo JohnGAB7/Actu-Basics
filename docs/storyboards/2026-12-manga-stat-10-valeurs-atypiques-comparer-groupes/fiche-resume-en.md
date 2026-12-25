@@ -12,7 +12,7 @@ Statistics path, video 10 · Skills S2.09 and S3.01 · Prerequisites: videos 8 a
 | Z-score | \|z\| > 3 (sometimes 2 or 2.5: read the question) | only if n is large enough |
 
 **Masking effect.** With the standard deviation divided by n, \|z\| ≤ √(n − 1). With 10 values, z never exceeds 3.
-**Proof.** Let e be the gap between x and the mean. The n − 1 other gaps add up to −e, so their squares total at least e² ÷ (n − 1). Hence nσ² ≥ e² × n ÷ (n − 1), and z² = e² ÷ σ² ≤ n − 1.
+**Proof.** Let e be the gap between x and the mean. All the gaps add up to zero (video 7): the n − 1 others add up to −e and their mean is −e ÷ (n − 1). A mean of squares is at least the square of the mean, because a variance is never negative (video 9): the other squares total at least (n − 1) × e² ÷ (n − 1)² = e² ÷ (n − 1). So n × σ² ≥ e² + e² ÷ (n − 1) = n × e² ÷ (n − 1). Divide by n: σ² ≥ e² ÷ (n − 1), hence z² = e² ÷ σ² ≤ n − 1.
 
 **Example.** 310, 320, 330, 340, 350, 350, 360, 370, 380, 3,500 g: Q₁ = 330, Q₃ = 370, fences 270 and 430, so 3,500 is an outlier. Yet z = 2,839 ÷ 946.6 ≈ 2.999 < 3.
 
@@ -24,7 +24,7 @@ Statistics path, video 10 · Skills S2.09 and S3.01 · Prerequisites: videos 8 a
 
 Always write down what you did. When in doubt, give the results with and without the value.
 
-**Updating the mean.** x replaced by y: x̄ + (y − x) ÷ n. x removed: (n x̄ − x) ÷ (n − 1).
+**Updating the mean.** The sum is n × x̄. x replaced by y: (n × x̄ − x + y) ÷ n = x̄ + (y − x) ÷ n. x removed: (n × x̄ − x) ÷ (n − 1).
 Example: 661 + (350 − 3,500) ÷ 10 = 346 g; the median stays at 350 g.
 
 ## 3. Comparing groups
