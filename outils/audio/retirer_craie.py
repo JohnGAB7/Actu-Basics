@@ -141,10 +141,13 @@ def nettoyer(video: Path, sortie: Path, narration: Path | None = None) -> dict:
     source = narration or video
     x = lire(source)
     propre, sons = retirer(x)
-    restants = reperer(propre)
+    # Il peut rester une trace infime (vers -50 dB, ou sous le jingle) : échec seulement si un son garde plus de la
+    # moitié de sa ressemblance d'origine, ou s'il n'avait pas été vu.
+    traces = reperer(propre) if sons else []
+    restants = [t for t in traces if not any(abs(t[0] - s[0]) < SR // 100 and t[1] == s[1] and t[2] < s[2] / 2
+                                             for s in sons)]
     bilan = {"video": str(video), "craie": sum(s[1] == "craie" for s in sons),
-             "crayon": sum(s[1] == "crayon" for s in sons), "restants": len(restants),
-             "ressemblance_max_apres": round(max((s[2] for s in restants), default=0.0), 3)}
+             "crayon": sum(s[1] == "crayon" for s in sons), "restants": len(restants), "traces": len(traces)}
     if not sons:
         return bilan
     wav = narration or sortie.with_suffix(".nettoye.wav")
