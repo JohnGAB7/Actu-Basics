@@ -2329,12 +2329,135 @@ def franchise_plafond(o, d):
 
     return [e_axes, e_franchise, e_plafond, e_carte] if u else [e_axes, e_franchise, e_carte]
 
+
+def ajustement_moments(o, d):
+    """Méthode des moments sur un échantillon de montants (`valeurs`) : histogramme en densité et montants posés sur
+    l'axe ; moyenne et variance (division par n) ; exponentielle de même moyenne (theta = moyenne) ; loi gamma dont
+    la moyenne et la variance égalent celles de l'échantillon (theta = variance / moyenne, alpha = moyenne² /
+    variance) ; carte de contrôle alpha × theta = moyenne et alpha × theta² = variance."""
+    mn, lg = o.mn, o.lg
+    x0, y0, x1, y1 = o.zone
+    v = [float(x) for x in d["valeurs"]]
+    n = len(v)
+    xb = sum(v) / n
+    s2 = sum((x - xb) ** 2 for x in v) / n
+    th, al = s2 / xb, xb * xb / s2
+    larg_c = float(d.get("classe", pas_joli(max(v), 5)))
+    xm = float(d.get("xmax", math.ceil(max(v) * 1.15 / larg_c) * larg_c))
+    nb = int(round(xm / larg_c))
+    eff = [sum(1 for x in v if k * larg_c <= x < (k + 1) * larg_c) for k in range(nb)]
+    dens = [e / (n * larg_c) for e in eff]
+
+    def f_exp(x):
+        return math.exp(-x / xb) / xb
+
+    def f_gam(x):
+        if x <= 0:
+            return 0.0 if al > 1 else f_exp(0)
+        return math.exp((al - 1) * math.log(x) - x / th - math.lgamma(al) - al * math.log(th))
+
+    pts_x = [xm * i / 200 for i in range(201)]
+    hi = max(max(dens), max(f_exp(x) for x in pts_x), max(f_gam(x) for x in pts_x[1:])) * 1.15
+
+    def num(val, dec):
+        return fmt(val, lg, dec).replace(",", "{,}").replace(" ", r"\,")
+
+    W = x1 - x0
+    xg = x0 + 0.52 * W
+    R = Repere(o, x0 + 60, y0 + 110, xg - 40, y1 - 130)
+
+    def X(val):
+        return R.x0 + val / xm * (R.x1 - R.x0)
+
+    def Y(val):
+        return R.y(min(val, hi), 0, hi)
+
+    gx = mn.VGroup()
+    pas = pas_joli(xm, 4)
+    k = 0
+    while k * pas <= xm + 1e-9:
+        gx.add(mn.Line(o.px(X(k * pas), R.y1), o.px(X(k * pas), R.y1 + 14), color=ENCRE, stroke_width=4))
+        gx.add(o.texte(fmt(k * pas, lg, 0), 26).move_to(o.px(X(k * pas), R.y1 + 38)))
+        k += 1
+    gx.add(o.texte(mots(lg, "montant d'un sinistre (€)", "claim amount (€)"), 28, GRIS)
+           .move_to(o.px((R.x0 + R.x1) / 2, R.y1 + 84)))
+    gy = o.texte(mots(lg, "densité", "density"), 28, GRIS)
+    gy.move_to(o.px(R.x0, R.y0 - 40)).shift(mn.RIGHT * gy.width / 2)
+    barres = []
+    for k, dv in enumerate(dens):
+        if eff[k] == 0:
+            continue
+        h = R.y1 - Y(dv)
+        barres.append(mn.Rectangle(width=o.lg_px(X(larg_c) - X(0)), height=o.lg_px(h), color=ENCRE, stroke_width=3,
+                                   fill_color=GRIS, fill_opacity=0.35)
+                      .move_to(o.px(X((k + 0.5) * larg_c), R.y1 - h / 2)))
+    points = mn.VGroup(*[mn.Dot(o.px(X(x), R.y1 - 10), radius=o.lg_px(9), color=ENCRE) for x in v])
+    l_moy = mn.DashedLine(o.px(X(xb), R.y1), o.px(X(xb), R.y0 + 20), color=OR, stroke_width=5)
+    c_exp = mn.VMobject(color=ALERTE, stroke_width=TRAIT).set_points_as_corners(
+        [o.px(X(x), Y(f_exp(x))) for x in pts_x])
+    c_gam = mn.VMobject(color=BLEU, stroke_width=TRAIT + 2).set_points_as_corners(
+        [o.px(X(x), Y(f_gam(x))) for x in pts_x])
+
+    xc = xg + (x1 - xg) / 2
+    larg = o.lg_px(x1 - xg - 30)
+
+    def ajuste(m):
+        if m.width > larg:
+            m.scale(larg / m.width)
+        return m
+
+    def place(m, frac):
+        m.move_to(o.px(xc, y0 + frac * (y1 - y0)))
+        return m
+
+    t_xb, t_s2 = num(xb, 2 if xb != round(xb) else 0), num(s2, 2 if s2 != round(s2) else 0)
+    f_n = place(ajuste(o.formule(rf"n={n}\qquad \bar{{x}}={t_xb}", taille=54)), 0.06)
+    f_s = place(ajuste(o.formule(rf"\hat{{\sigma}}^{{2}}=\frac{{1}}{{n}}\sum (x_i-\bar{{x}})^{{2}}={t_s2}",
+                                 taille=52)), 0.17)
+    f_e = place(ajuste(o.formule(rf"\text{{{mots(lg, 'exponentielle', 'exponential')}}}:\ \hat{{\theta}}=\bar{{x}}={t_xb}",
+                                 taille=52, couleur=ALERTE)), 0.28)
+    f_e2 = place(ajuste(o.formule(rf"\text{{{mots(lg, 'écart-type', 'std. dev.')}}}\ {t_xb}\neq\hat{{\sigma}}={num(math.sqrt(s2), 2)}",
+                                  taille=46, couleur=ALERTE)), 0.37)
+    f_t = place(ajuste(o.formule(rf"\hat{{\theta}}=\dfrac{{\hat{{\sigma}}^{{2}}}}{{\bar{{x}}}}={num(th, 2)}", taille=54,
+                                 couleur=BLEU)), 0.505)
+    f_a = place(ajuste(o.formule(rf"\hat{{\alpha}}=\dfrac{{\bar{{x}}^{{2}}}}{{\hat{{\sigma}}^{{2}}}}={num(al, 4)}", taille=54,
+                                 couleur=BLEU)), 0.675)
+    carte = ajuste(o.carte(mn.VGroup(
+        o.formule(rf"\hat{{\alpha}}\times\hat{{\theta}}={num(al * th, 2 if xb != round(xb) else 0)}=\bar{{x}}", taille=48),
+        o.formule(rf"\hat{{\alpha}}\times\hat{{\theta}}^{{2}}={num(al * th * th, 2 if s2 != round(s2) else 0)}=\hat{{\sigma}}^{{2}}",
+                  taille=48)).arrange(mn.DOWN, buff=o.lg_px(12)), fond=OR))
+    place(carte, 0.875)
+    e_l = o.texte(mots(lg, "loi gamma", "gamma distribution"), 30, BLEU)
+    e_x = o.texte(mots(lg, "exponentielle", "exponential"), 30, ALERTE)
+    e_l.move_to(o.px(X(min(xm * 0.62, (al - 1) * th + 1.6 * th * math.sqrt(al))), Y(f_gam((al - 1) * th)) - 10))
+    e_x.move_to(o.px(X(xm * 0.55), Y(f_exp(xm * 0.55)) - 95)).shift(mn.RIGHT * e_x.width / 2)
+    for m in (f_n, f_s, f_e, f_e2, f_t, f_a, carte, e_l, e_x, gy):
+        o.dans_zone(m)
+
+    def e_donnees():
+        return o.Suite([[mn.Create(R.axes()), mn.FadeIn(gx), mn.FadeIn(gy)],
+                        [mn.LaggedStart(*[mn.FadeIn(p, scale=1.6) for p in points], lag_ratio=0.12)],
+                        [mn.LaggedStart(*[mn.GrowFromEdge(b, mn.DOWN) for b in barres], lag_ratio=0.15)],
+                        [mn.Create(l_moy), mn.Write(f_n)], [mn.Write(f_s)]])
+
+    def e_expo():
+        return o.Suite([[mn.Create(c_exp), mn.FadeIn(e_x)], [mn.Write(f_e)], [mn.Write(f_e2)]])
+
+    def e_gamma():
+        return o.Suite([[mn.Write(f_t)], [mn.Write(f_a)], [mn.Create(c_gam), mn.FadeIn(e_l)]])
+
+    def e_carte():
+        return o.Suite([[mn.FadeIn(carte, scale=1.1)]])
+
+    return [e_donnees, e_expo, e_gamma, e_carte]
+
+
 ANIMATIONS = {f.__name__: f for f in (axe_tronque, double_echelle, surface, puissances_10, somme, ecarts_moyenne,
                                       fraction_grille, histogramme, portefeuille, croissance, actualisation,
                                       fractionnement, perpetuite, amortissement, prix_rendement, arbre_bayes,
                                       binomiale_poisson, densite_survie, quantiles_rangs, quantile_cumule,
                                       dispersion, boite_moustaches, mediane_moyenne, grands_nombres, charge_totale,
-                                      franchise_plafond)}
+                                      franchise_plafond, ajustement_moments)}
 
 
 # ---------------------------------------------------------------- valeurs atypiques et comparaison de groupes (vidéo 10)

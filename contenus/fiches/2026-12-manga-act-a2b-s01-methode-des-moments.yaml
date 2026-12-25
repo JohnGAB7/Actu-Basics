@@ -1,0 +1,625 @@
+# Parcours actuariel (DEC-086), vidéo 14 : séance A2b s01 « Estimer une loi de sinistres : la méthode des moments ».
+# BROUILLON. Écrite le 25/12/2026 par le fil « Concevoir les leçons » (tout le Parcours actuariel à ce fil, Shorts
+# compris ; suite du parcours sans attendre la validation entre vidéos, JG du 24/12).
+# Règles appliquées : DEC-119 (démonstrations à la craie ligne par ligne, calculs au crayon, graphiques en vectoriel),
+# DEC-120 (signe × entre les expressions, aucune étape supposée connue : chaque ligne justifiée sur place ou
+# rattachée à la vidéo qui l'a montrée).
+# Source de la matière : ancienne fiche contenus/fiches/2026-11-act-a2b-s01-methode-des-moments.yaml (séance du site
+# AB-Actuarial-Lab a2b/s01) ; repris : échantillon fictif de 10 sinistres, biais, variance et erreur quadratique
+# moyenne, n − 1, erreur type, loi gamma par les moments, Bortkiewicz (1898), queues épaisses (Assuralia 2025),
+# décès du portefeuille, exercice des 6 sinistres. Neuf : démonstrations à la craie (erreur quadratique moyenne,
+# division par n − 1, moments de la loi gamma comme somme d'exponentielles, résolution du système), comparaison de
+# deux estimateurs, animation vectorielle `ajustement_moments`, animation `echantillons_n1` réutilisée, problème
+# d'examen qui enchaîne avec la vidéo 13 (franchise sur une loi estimée).
+# Compétences : estimateur, biais, erreur quadratique moyenne ; moyenne, variance empirique (n − 1), erreur type ;
+# méthode des moments pour l'exponentielle, la Poisson et la loi gamma ; limites (queues épaisses, peu de données).
+# Prérequis enseignés avant : vidéo 9 (espérance, variance, Var(Y) = E[Y²] − (E[Y])², loi de Poisson : moyenne =
+# variance), vidéo 10 (exponentielle : moyenne θ, variance θ²), vidéo 11 (espérance d'une somme, variance d'une
+# somme indépendante, E[X̄] = μ, Var(X̄) = σ² / n), vidéo 13 (franchise sur une exponentielle, taux d'élimination).
+# Vidéo suivante : « Le maximum de vraisemblance » (A2b s02).
+# Voix narratrice (DEC-088) : elle parle des personnages, jamais en leur nom ; bouches immobiles.
+id: 2026-12-manga-act-a2b-s01-methode-des-moments
+type_fiche: manga
+langues: [fr, en]
+competence:
+  fr: "Juger un estimateur par son biais et son erreur quadratique moyenne, calculer moyenne, variance empirique et erreur type, et estimer une exponentielle, une Poisson ou une loi gamma par la méthode des moments"
+  en: "Judge an estimator by its bias and mean squared error, compute the sample mean, sample variance and standard error, and estimate an exponential, a Poisson or a gamma distribution by the method of moments"
+validation:
+  statut: brouillon
+
+editions:
+  fr:
+    titre: "Méthode des moments : estimer une loi de sinistres, biais, n − 1, loi gamma | Parcours actuariel 14"
+    miniature: "α ? θ ? 10 sinistres"
+    description: >-
+      Séance A2b s01 du Parcours actuariel, du niveau bac jusqu'aux examens professionnels d'actuariat (examen P de la
+      Society of Actuaries, examen MAS-I de la Casualty Actuarial Society). Jusqu'ici, on connaissait la loi des
+      sinistres. Dans la réalité, l'actuaire ne voit que des sinistres passés. Tu démontres au tableau pourquoi on juge
+      un estimateur par son biais et sa variance, pourquoi la variance empirique divise par n − 1, et comment la
+      méthode des moments donne les paramètres d'une exponentielle, d'une Poisson et d'une loi gamma ; un graphique
+      animé montre quelle loi colle le mieux aux données. Exemples fictifs d'Actu-Basics Assurance, entreprise
+      fictive ; deux faits réels sourcés. Définitions formelles, démonstrations écrites à la main, exemples résolus pas
+      à pas, erreurs fréquentes et exercices corrigés jusqu'au type examen.
+    hashtags: ["#actuariat", "#statistique", "#estimation", "#examenP", "#manga"]
+  en:
+    titre: "Method of moments: estimating a claim distribution, bias, n − 1, gamma | Actuarial path 14"
+    miniature: "α? θ? 10 claims"
+    description: >-
+      Session A2b s01 of the Actuarial path, from high school to professional actuarial exams (Society of Actuaries
+      Exam P, Casualty Actuarial Society Exam MAS-I). So far, we knew the claim distribution. In reality, the actuary
+      only sees past claims. You prove on the blackboard why we judge an estimator by its bias and variance, why the
+      sample variance divides by n − 1, and how the method of moments gives the parameters of an exponential, a
+      Poisson and a gamma distribution; an animated chart shows which distribution fits the data best. Fictional
+      examples from Actu-Basics Insurance, a fictional company; two sourced real facts. Formal definitions,
+      handwritten proofs, worked examples step by step, common mistakes and solved exercises up to exam level.
+    hashtags: ["#actuarial", "#statistics", "#estimation", "#examP", "#manga"]
+
+pages:
+  # ------------------------------------------------------------------ ouverture
+  - type: scene
+    decor: bureau-assurance
+    decor_trace: true
+    ambiance: bureau
+    bruitages: [{nom: jingle, a: [-1, 0.0], volume: 2.5}]
+    pause_debut: 3.0
+    opacite_decor: 0.65
+    profondeur: 30
+    objets: [{nom: dossiers-sinistres, x: 1000, y: 600, hauteur: 250, anim: trace, a: [1, 0.2]}]
+    persos: [{nom: john-salue, x: 330, hauteur: 600}, {nom: lina-reflechie, x: 1620, hauteur: 560, a: [1, 0.0]}]
+    bulles:
+      - {texte: {fr: "Personne ne nous donne la loi des sinistres…", en: "Nobody gives us the claim distribution…"}, x: 1000, y: 210, largeur: 620, a: [2, 0.2], queue: [0.8, 1.2]}
+    cartouche: {texte: {fr: "Des données à la loi", en: "From data to distribution"}, a: [3, 0.0]}
+    voix:
+      fr: ["Bonjour et bienvenue dans le parcours actuariel d'Actu-Basics ! Avec John, notre actuaire, on ouvre un nouveau module, la statistique de l'assurance.",
+           "Chez Actu-Basics Assurance, une entreprise fictive, Lina reprend le dossier d'un nouveau produit. Elle a sous les yeux une pile de sinistres passés.",
+           "Jusqu'ici, on nous donnait toujours la loi, par exemple une exponentielle de moyenne deux mille cinq cents euros. Dans la réalité, personne ne donne ce nombre. Il faut le tirer des données.",
+           "Dans cette séance, on apprend à juger un estimateur, on démontre au tableau pourquoi la variance divise par n moins un, puis on estime une loi par la méthode des moments."]
+      en: ["Hello and welcome to the Actu-Basics actuarial path! With John, our actuary, we open a new module, insurance statistics.",
+           "At Actu-Basics Insurance, a fictional company, Lina takes over the file of a new product. She has a pile of past claims in front of her.",
+           "Until now, we were always given the distribution, for example an exponential with mean two thousand five hundred euros. In reality, nobody gives that number. We have to get it from the data.",
+           "In this session, we learn to judge an estimator, we prove on the blackboard why the variance divides by n minus one, then we estimate a distribution by the method of moments."]
+
+  - type: scene
+    titre: {fr: "LA QUESTION D'EXAMEN", en: "THE EXAM QUESTION"}
+    decor: bureau-assurance
+    opacite_decor: 0.3
+    x_liste: 640
+    liste:
+      - {texte: {fr: "Sinistres observés : 200, 800, 1 500, 300 et 1 200 €", en: "Observed claims: €200, 800, 1,500, 300 and 1,200"}, a: [0, 0.4]}
+      - {texte: {fr: "Loi exponentielle ajustée par la méthode des moments", en: "Exponential fitted by the method of moments"}, a: [0, 0.9]}
+      - {texte: {fr: "Franchise 400 €, fréquence 0,1 : prime pure ?", en: "Deductible €400, frequency 0.1: pure premium?"}, a: [1, 0.2]}
+    persos: [{nom: cubo-montre, x: 1700, hauteur: 380}]
+    voix:
+      fr: ["À la fin de cette vidéo, tu sauras résoudre ce problème de type examen. Un assureur a observé cinq sinistres, de deux cents, huit cents, mille cinq cents, trois cents et mille deux cents euros. Il les décrit par une loi exponentielle, ajustée par la méthode des moments.",
+           "Avec une franchise de quatre cents euros et zéro virgule un sinistre par an en moyenne, quel taux d'élimination et quelle prime pure obtient-il ? On le résoudra ensemble à la fin."]
+      en: ["By the end of this video, you will solve this exam-style problem. An insurer has observed five claims, of two hundred, eight hundred, one thousand five hundred, three hundred and one thousand two hundred euros. It describes them by an exponential distribution, fitted by the method of moments.",
+           "With a deductible of four hundred euros and zero point one claim a year on average, what loss elimination ratio and what pure premium does it get? We will solve it together at the end."]
+
+  - type: scene
+    decor: bureau-assurance
+    opacite_decor: 0.35
+    persos: [{nom: cubo-face, x: 960, hauteur: 520}]
+    bulles: [{texte: {fr: "Prérequis : vidéos 9, 10, 11 et 13 !", en: "Prerequisite: videos 9, 10, 11 and 13!"}, x: 960, y: 230, largeur: 640, a: [0, 0.2]}]
+    voix:
+      fr: ["Pour cette séance, il te faut l'espérance, la variance et la loi de Poisson de la vidéo neuf, la loi exponentielle de la vidéo dix, la moyenne de n variables et son écart-type de la vidéo onze, et la franchise de la vidéo treize."]
+      en: ["For this session, you need the expected value, the variance and the Poisson distribution from video nine, the exponential distribution from video ten, the average of n variables and its standard deviation from video eleven, and the deductible from video thirteen."]
+
+  - type: scene
+    titre: {fr: "AU PROGRAMME", en: "WHAT YOU WILL LEARN"}
+    x_liste: 880
+    liste:
+      - {texte: {fr: "Échantillon et estimateur", en: "Sample and estimator"}, a: [1, 0.0]}
+      - {texte: {fr: "Moyenne, variance et erreur type", en: "Mean, variance and standard error"}, a: [2, 0.0]}
+      - {texte: {fr: "La méthode des moments", en: "The method of moments"}, a: [3, 0.0]}
+      - {texte: {fr: "Limites et problème d'examen", en: "Limits and exam problem"}, a: [4, 0.0]}
+    persos: [{nom: john-presente, x: 370, hauteur: 520}]
+    voix:
+      fr: ["Voici les quatre chapitres de cette séance.",
+           "Un, l'échantillon et l'estimateur.",
+           "Deux, la moyenne, la variance et l'erreur type.",
+           "Trois, la méthode des moments.",
+           "Quatre, ses limites et le problème d'examen."]
+      en: ["Here are the four chapters of this session.",
+           "One, the sample and the estimator.",
+           "Two, the mean, the variance and the standard error.",
+           "Three, the method of moments.",
+           "Four, its limits and the exam problem."]
+
+  # ------------------------------------------------------------------ chapitre 1 · estimateur
+  - type: scene
+    titre: {fr: "CHAPITRE 1", en: "CHAPTER 1"}
+    sous_titre: {fr: "échantillon et estimateur", en: "sample and estimator"}
+    decor: salle-de-classe
+    decor_trace: true
+    ambiance: salle-de-classe
+    profondeur: 24
+    objets: [{nom: urne, x: 1000, y: 610, hauteur: 240, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: john-prof-presente, x: 330, hauteur: 560}]
+    bulles: [{texte: {fr: "Une autre pile de sinistres, un autre résultat !", en: "Another pile of claims, another result!"}, x: 1320, y: 320, largeur: 540, a: [1, 0.3]}]
+    voix:
+      fr: ["Passons au chapitre un, l'échantillon et l'estimateur. John commence par trois mots qu'il faut bien distinguer.",
+           "Il insiste sur un point. Avec une autre pile de sinistres, on aurait trouvé un autre résultat. Un estimateur est donc lui-même aléatoire."]
+      en: ["Let us move on to chapter one, the sample and the estimator. John starts with three words that must be kept apart.",
+           "He insists on one point. With another pile of claims, we would have found another result. So an estimator is itself random."]
+
+  - type: definition
+    style: tableau
+    perso_parle: false
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "estimateur, biais, erreur quadratique moyenne", en: "estimator, bias, mean squared error"}
+    hypotheses:
+      fr: "La loi des sinistres dépend d'un paramètre inconnu thêta. L'échantillon est formé de n observations indépendantes de cette loi.\nUn estimateur thêta chapeau est une formule appliquée à l'échantillon. On le juge par son biais et son erreur quadratique moyenne (EQM) :"
+      en: "The claim distribution depends on an unknown parameter theta. The sample is made of n independent observations from this distribution.\nAn estimator theta hat is a formula applied to the sample. We judge it by its bias and its mean squared error (MSE):"
+    formule: {fr: '\mathrm{biais}=E[\hat{\theta}]-\theta\qquad \mathrm{EQM}=E[(\hat{\theta}-\theta)^{2}]', en: '\mathrm{bias}=E[\hat{\theta}]-\theta\qquad \mathrm{MSE}=E[(\hat{\theta}-\theta)^{2}]'}
+    lecture: {fr: "Viser juste en moyenne, et viser serré", en: "Aim right on average, and aim tight"}
+    voix:
+      fr: ["Définition. La loi des sinistres dépend d'un paramètre inconnu, thêta. L'échantillon, ce sont n sinistres observés, indépendants, tirés de cette loi. Un estimateur, noté thêta chapeau, est une formule qui transforme l'échantillon en une valeur de thêta. Son biais est son espérance moins thêta. Son erreur quadratique moyenne est l'espérance du carré de l'écart entre thêta chapeau et thêta.",
+           "Dit simplement, c'est comme au tir à l'arc. Le biais dit si les flèches visent le centre en moyenne. L'erreur quadratique moyenne dit si elles tombent près du centre, ce qui demande aussi qu'elles soient groupées."]
+      en: ["Definition. The claim distribution depends on an unknown parameter, theta. The sample is n observed claims, independent, drawn from this distribution. An estimator, written theta hat, is a formula that turns the sample into a value of theta. Its bias is its expected value minus theta. Its mean squared error is the expected value of the squared gap between theta hat and theta.",
+           "Put simply, it is like archery. The bias says whether the arrows aim at the centre on average. The mean squared error says whether they land close to the centre, which also requires them to be grouped."]
+
+  - type: demonstration
+    sous_titre: {fr: "erreur quadratique moyenne = variance + biais²", en: "mean squared error = variance + bias²"}
+    enonce: {fr: "On note b = E[thêta chapeau] − thêta, le biais : c'est un nombre, pas une variable aléatoire.", en: "Write b = E[theta hat] − theta, the bias: it is a number, not a random variable."}
+    lignes:
+      - {tex: '\hat{\theta}-\theta=(\hat{\theta}-E[\hat{\theta}])+b'}
+      - {tex: '(\hat{\theta}-\theta)^{2}=(\hat{\theta}-E[\hat{\theta}])^{2}+2\times b\times(\hat{\theta}-E[\hat{\theta}])+b^{2}'}
+      - {tex: 'E[\hat{\theta}-E[\hat{\theta}]]=E[\hat{\theta}]-E[\hat{\theta}]=0'}
+      - {tex: {fr: '\mathrm{EQM}=\mathrm{Var}(\hat{\theta})+b^{2}', en: '\mathrm{MSE}=\mathrm{Var}(\hat{\theta})+b^{2}'}, encadre: true}
+    voix:
+      fr: ["Démonstration au tableau. On note b le biais. C'est un nombre fixe, l'espérance de thêta chapeau moins thêta.",
+           "On ajoute et on retire l'espérance de thêta chapeau. L'écart à thêta devient l'écart à sa propre moyenne, plus le biais.",
+           "On élève au carré avec l'identité remarquable a plus b, au carré. On obtient trois termes : le carré de l'écart à la moyenne, deux fois b fois cet écart, et b au carré.",
+           "On prend l'espérance de chaque terme, par linéarité comme dans la vidéo onze. Le terme du milieu disparaît, car l'écart d'une variable à sa propre moyenne vaut zéro en moyenne.",
+           "Il reste l'espérance du carré de l'écart à la moyenne, c'est la variance de la vidéo neuf, plus b au carré. L'erreur quadratique moyenne vaut la variance plus le carré du biais."]
+      en: ["Proof on the blackboard. We write b for the bias. It is a fixed number, the expected value of theta hat minus theta.",
+           "We add and subtract the expected value of theta hat. The gap to theta becomes the gap to its own mean, plus the bias.",
+           "We square it with the identity a plus b, squared. We get three terms: the square of the gap to the mean, two times b times this gap, and b squared.",
+           "We take the expected value of each term, by linearity as in video eleven. The middle term vanishes, because the gap of a variable to its own mean is zero on average.",
+           "What remains is the expected square of the gap to the mean, which is the variance of video nine, plus b squared. The mean squared error equals the variance plus the square of the bias."]
+
+  - type: calcul
+    ecriture: main
+    titre: {fr: "EXEMPLE 1.1", en: "EXAMPLE 1.1"}
+    sous_titre: {fr: "deux estimateurs de la moyenne thêta", en: "two estimators of the mean theta"}
+    cartouche: {fr: "Exponentielle de moyenne thêta = 2 000 €, n = 10 sinistres : la moyenne, ou le premier sinistre ?", en: "Exponential with mean theta = €2,000, n = 10 claims: the average, or the first claim?"}
+    lignes:
+      - {tex: 'E[\bar{X}]=\theta\qquad E[X_{1}]=\theta', a: [0, 0.6]}
+      - {tex: {fr: '\mathrm{EQM}(\bar{X})=\theta^{2}\div n=2\,000^{2}\div 10=400\,000', en: '\mathrm{MSE}(\bar{X})=\theta^{2}\div n=2{,}000^{2}\div 10=400{,}000'}, a: [1, 0.2]}
+      - {tex: {fr: '\mathrm{EQM}(X_{1})=\theta^{2}=4\,000\,000', en: '\mathrm{MSE}(X_{1})=\theta^{2}=4{,}000{,}000'}, a: [2, 0.2]}
+    resultat: {tex: {fr: '10\times\text{ moins}', en: '10\times\text{ less}'}, a: [2, 0.6]}
+    verification:
+      a: [2, 0.9]
+      bulle: {fr: "Utiliser toutes les données paie !", en: "Using all the data pays off!"}
+    voix:
+      fr: ["Exemple résolu. Les sinistres sont exponentiels de moyenne thêta égale à deux mille euros, et on en observe dix. Pour estimer thêta, on peut prendre la moyenne des dix, ou seulement le premier sinistre. Les deux sont sans biais, car chaque sinistre a pour espérance thêta, et la moyenne aussi, comme dans la vidéo onze.",
+           "La moyenne n'a pas de biais, donc son erreur quadratique moyenne est sa variance. Avec la vidéo onze, c'est la variance d'un sinistre divisée par n. Avec la vidéo dix, la variance d'une exponentielle vaut thêta au carré. On trouve quatre cent mille.",
+           "Le premier sinistre seul a pour erreur quadratique moyenne thêta au carré, soit quatre millions. Elle est dix fois plus grande. À biais égal, l'estimateur qui utilise toutes les données gagne."]
+      en: ["Worked example. Claims are exponential with mean theta equal to two thousand euros, and we observe ten of them. To estimate theta, we can take the average of the ten, or only the first claim. Both are unbiased, because each claim has expected value theta, and so does the average, as in video eleven.",
+           "The average has no bias, so its mean squared error is its variance. With video eleven, it is the variance of one claim divided by n. With video ten, the variance of an exponential is theta squared. We get four hundred thousand.",
+           "The first claim alone has a mean squared error of theta squared, which is four million. It is ten times larger. With equal bias, the estimator that uses all the data wins."]
+
+  # ------------------------------------------------------------------ chapitre 2 · moyenne, variance, erreur type
+  - type: scene
+    titre: {fr: "CHAPITRE 2", en: "CHAPTER 2"}
+    sous_titre: {fr: "moyenne, variance et erreur type", en: "mean, variance and standard error"}
+    decor: bureau-executif
+    decor_trace: true
+    ambiance: bureau
+    profondeur: 24
+    objets: [{nom: calculatrice, x: 1000, y: 600, hauteur: 240, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: andrea-reflechie, x: 330, hauteur: 540}]
+    bulles: [{texte: {fr: "Pourquoi diviser par n − 1 et pas par n ?", en: "Why divide by n − 1 and not by n?"}, x: 1320, y: 330, largeur: 540, a: [1, 0.3]}]
+    voix:
+      fr: ["Passons au chapitre deux, la moyenne, la variance et l'erreur type. Andrea a calculé la variance de dix sinistres avec un tableur.",
+           "Elle s'étonne, car le tableur divise par n moins un, et non par n. Pourquoi ? On va le démontrer au tableau."]
+      en: ["Let us move on to chapter two, the mean, the variance and the standard error. Andrea computed the variance of ten claims with a spreadsheet.",
+           "She is surprised, because the spreadsheet divides by n minus one, and not by n. Why? We will prove it on the blackboard."]
+
+  - type: definition
+    style: tableau
+    perso_parle: false
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "moyenne, variance empirique, erreur type", en: "sample mean, sample variance, standard error"}
+    hypotheses:
+      fr: "Pour un échantillon x1, …, xn : la moyenne x barre estime l'espérance mu, la variance empirique s² estime la variance sigma²,\net l'erreur type de la moyenne mesure la précision de x barre (vidéo 11 : l'écart-type de la moyenne vaut sigma sur racine de n) :"
+      en: "For a sample x1, …, xn: the mean x bar estimates the expected value mu, the sample variance s² estimates the variance sigma²,\nand the standard error of the mean measures the precision of x bar (video 11: the standard deviation of the average is sigma over root n):"
+    formule: 's^{2}=\frac{1}{n-1}\sum (x_{i}-\bar{x})^{2}\qquad \mathrm{se}=\frac{s}{\sqrt{n}}'
+    lecture: {fr: "s : dispersion des sinistres · erreur type : précision de la moyenne", en: "s: spread of the claims · standard error: precision of the mean"}
+    voix:
+      fr: ["Définition. Pour un échantillon de n valeurs, la moyenne x barre estime l'espérance de la loi. La variance empirique, s au carré, estime sa variance. C'est la somme des carrés des écarts à la moyenne, divisée par n moins un. Enfin, l'erreur type de la moyenne vaut s divisé par racine de n.",
+           "Dit simplement, s mesure à quel point les sinistres s'éparpillent. L'erreur type mesure à quel point la moyenne elle-même est précise. On l'a vu dans la vidéo onze, l'écart-type de la moyenne est sigma divisé par racine de n. On remplace simplement sigma, inconnu, par s."]
+      en: ["Definition. For a sample of n values, the mean x bar estimates the expected value of the distribution. The sample variance, s squared, estimates its variance. It is the sum of the squared deviations from the mean, divided by n minus one. Finally, the standard error of the mean is s divided by the square root of n.",
+           "Put simply, s measures how much the claims are spread out. The standard error measures how precise the mean itself is. We saw in video eleven that the standard deviation of the average is sigma divided by the square root of n. We simply replace sigma, unknown, by s."]
+
+  - type: demonstration
+    sous_titre: {fr: "pourquoi diviser par n − 1", en: "why divide by n − 1"}
+    enonce: {fr: "X1, …, Xn indépendantes, de moyenne mu et de variance sigma². On calcule l'espérance de la somme des carrés des écarts à X barre.", en: "X1, …, Xn independent, with mean mu and variance sigma². We compute the expected sum of squared deviations from X bar."}
+    lignes:
+      - {tex: 'X_{i}-\bar{X}=(X_{i}-\mu)-(\bar{X}-\mu)'}
+      - {tex: '\sum (X_{i}-\bar{X})^{2}=\sum (X_{i}-\mu)^{2}-n\times(\bar{X}-\mu)^{2}'}
+      - {tex: 'E[\sum (X_{i}-\mu)^{2}]=n\times\sigma^{2}'}
+      - {tex: 'E[n\times(\bar{X}-\mu)^{2}]=n\times\mathrm{Var}(\bar{X})=n\times\sigma^{2}\div n=\sigma^{2}'}
+      - {tex: 'E[\sum (X_{i}-\bar{X})^{2}]=(n-1)\times\sigma^{2}', encadre: true}
+      - {tex: 'E[s^{2}]=(n-1)\times\sigma^{2}\div(n-1)=\sigma^{2}', encadre: true}
+    voix:
+      fr: ["Démonstration au tableau. Les n sinistres sont indépendants, de moyenne mu et de variance sigma au carré. On cherche l'espérance de la somme des carrés des écarts à la moyenne de l'échantillon.",
+           "On ajoute et on retire mu. L'écart à x barre devient l'écart à mu, moins l'écart de x barre à mu.",
+           "On élève au carré et on somme. Le double produit fait apparaître la somme des écarts à mu, qui vaut n fois x barre moins mu, par définition de x barre. Après simplification, il reste la somme des carrés des écarts à mu, moins n fois x barre moins mu, au carré.",
+           "On prend l'espérance du premier terme. Chaque carré d'écart à mu a pour espérance sigma au carré, c'est la définition de la variance, vidéo neuf. Avec n termes, on trouve n fois sigma au carré.",
+           "Puis celle du second terme. X barre a pour espérance mu, donc l'espérance du carré de son écart à mu est sa variance, sigma au carré sur n, vidéo onze. Multipliée par n, elle vaut sigma au carré.",
+           "La somme des carrés des écarts à x barre vaut donc en moyenne n moins un fois sigma au carré. Les écarts à x barre sont un peu trop petits, car x barre est au centre de ses propres données.",
+           "En divisant par n moins un, on retrouve exactement sigma au carré en moyenne. La variance empirique est sans biais. Diviser par n donnerait une variance trop petite en moyenne."]
+      en: ["Proof on the blackboard. The n claims are independent, with mean mu and variance sigma squared. We look for the expected sum of squared deviations from the sample mean.",
+           "We add and subtract mu. The deviation from x bar becomes the deviation from mu, minus the deviation of x bar from mu.",
+           "We square and sum. The cross term brings in the sum of the deviations from mu, which equals n times x bar minus mu, by definition of x bar. After simplifying, what remains is the sum of squared deviations from mu, minus n times x bar minus mu, squared.",
+           "We take the expected value of the first term. Each squared deviation from mu has expected value sigma squared, that is the definition of the variance, video nine. With n terms, we get n times sigma squared.",
+           "Then that of the second term. X bar has expected value mu, so the expected square of its deviation from mu is its variance, sigma squared over n, video eleven. Multiplied by n, it equals sigma squared.",
+           "So the sum of squared deviations from x bar equals on average n minus one times sigma squared. The deviations from x bar are a little too small, because x bar sits at the centre of its own data.",
+           "Dividing by n minus one, we get exactly sigma squared on average. The sample variance is unbiased. Dividing by n would give a variance that is too small on average."]
+
+  - type: vecto
+    titre: {fr: "EXEMPLE 2.1", en: "EXAMPLE 2.1"}
+    sous_titre: {fr: "tous les échantillons de deux sinistres (en milliers d'euros)", en: "all samples of two claims (in thousands of euros)"}
+    animation: echantillons_n1
+    donnees: {population: [1, 2, 6]}
+    perso: cubo-montre
+    bulle: {fr: "n − 1 vise juste !", en: "n − 1 hits the target!"}
+    a_bulle: [3, 0.6]
+    voix:
+      fr: ["Vérifions-le sur un cas où l'on connaît tout. Une population de trois sinistres, de un, deux et six milliers d'euros. Sa vraie variance vaut quatre virgule soixante-sept.",
+           "On tire deux sinistres au hasard, avec remise. Il y a neuf échantillons possibles, tous aussi probables. Pour chacun, on calcule la variance en divisant par n.",
+           "La moyenne de ces neuf variances vaut deux virgule trente-trois, la moitié seulement de la vraie variance. Diviser par n vise trop bas, comme prévu par la démonstration.",
+           "En divisant par n moins un, c'est-à-dire par un, chaque variance double. Leur moyenne vaut quatre virgule soixante-sept, exactement la vraie variance."]
+      en: ["Let us check it on a case where we know everything. A population of three claims, of one, two and six thousand euros. Its true variance is four point six seven.",
+           "We draw two claims at random, with replacement. There are nine possible samples, all equally likely. For each, we compute the variance by dividing by n.",
+           "The average of these nine variances is two point three three, only half of the true variance. Dividing by n aims too low, as the proof predicted.",
+           "Dividing by n minus one, that is by one, each variance doubles. Their average is four point six seven, exactly the true variance."]
+
+  - type: calcul
+    ecriture: main
+    titre: {fr: "EXEMPLE 2.2", en: "EXAMPLE 2.2"}
+    sous_titre: {fr: "dix sinistres d'Actu-Basics Assurance", en: "ten claims from Actu-Basics Insurance"}
+    taille: 62
+    cartouche: {fr: "900 · 1 500 · 2 300 · 700 · 4 800 · 1 100 · 3 200 · 1 900 · 600 · 2 500 €", en: "€900 · 1,500 · 2,300 · 700 · 4,800 · 1,100 · 3,200 · 1,900 · 600 · 2,500"}
+    lignes:
+      - {tex: {fr: '\bar{x}=19\,500\div 10=1\,950\ \text{€}', en: '\bar{x}=19{,}500\div 10=1{,}950'}, a: [0, 0.6]}
+      - {tex: {fr: 's^{2}=15\,525\,000\div 9=1\,725\,000\qquad s=1\,313{,}39', en: 's^{2}=15{,}525{,}000\div 9=1{,}725{,}000\qquad s=1{,}313.39'}, a: [1, 0.2]}
+      - {tex: {fr: '\mathrm{se}=1\,313{,}39\div\sqrt{10}', en: '\mathrm{se}=1{,}313.39\div\sqrt{10}'}, a: [2, 0.2]}
+    resultat: {tex: {fr: '415{,}33\ \text{€}', en: '415.33'}, a: [2, 0.6]}
+    verification:
+      a: [3, 0.2]
+      bulle: {fr: "1 950 € à ± 830 € près !", en: "€1,950, give or take €830!"}
+    voix:
+      fr: ["Exemple résolu, tiré de la séance du site. Dix sinistres fictifs, de neuf cents à quatre mille huit cents euros. Leur somme vaut dix-neuf mille cinq cents euros, et leur moyenne mille neuf cent cinquante euros.",
+           "La somme des carrés des écarts à la moyenne vaut quinze millions cinq cent vingt-cinq mille. Divisée par neuf, n moins un, elle donne une variance d'un million sept cent vingt-cinq mille, et un écart-type s de mille trois cent treize euros trente-neuf.",
+           "L'erreur type de la moyenne vaut s divisé par racine de dix, soit quatre cent quinze euros trente-trois.",
+           "Avec deux erreurs types de chaque côté, comme la règle des deux écarts-types de la vidéo onze, la vraie moyenne est probablement entre mille cent vingt et deux mille sept cent quatre-vingts euros. Dix sinistres, c'est peu !"]
+      en: ["Worked example, taken from the site's session. Ten fictional claims, from nine hundred to four thousand eight hundred euros. Their sum is nineteen thousand five hundred euros, and their mean one thousand nine hundred and fifty euros.",
+           "The sum of squared deviations from the mean is fifteen million five hundred and twenty-five thousand. Divided by nine, n minus one, it gives a variance of one million seven hundred and twenty-five thousand, and a standard deviation s of one thousand three hundred and thirteen euros thirty-nine.",
+           "The standard error of the mean is s divided by the square root of ten, which is four hundred and fifteen euros thirty-three.",
+           "With two standard errors on each side, like the two standard deviations rule of video eleven, the true mean is probably between one thousand one hundred and twenty and two thousand seven hundred and eighty euros. Ten claims is not much!"]
+
+  - type: erreur
+    titre: {fr: "ERREUR FRÉQUENTE", en: "COMMON MISTAKE"}
+    bulle: {fr: "Moyenne à ± s près ?", en: "Mean give or take s?"}
+    faux: {fr: '\bar{x}=1\,950\pm 2\times 1\,313{,}39', en: '\bar{x}=1{,}950\pm 2\times 1{,}313.39'}
+    explication: {fr: '\text{s : dispersion des sinistres, pas précision de la moyenne}', en: '\text{s: spread of the claims, not precision of the mean}'}
+    cartouche: {fr: "La précision de la moyenne se mesure par l'erreur type s ÷ racine de n.", en: "The precision of the mean is measured by the standard error s ÷ root n."}
+    correction: {fr: '\bar{x}=1\,950\pm 2\times 415{,}33', en: '\bar{x}=1{,}950\pm 2\times 415.33'}
+    voix:
+      fr: ["Erreur fréquente, confondre l'écart-type des sinistres et l'erreur type de la moyenne. On annoncerait une moyenne connue à plus ou moins deux mille six cents euros près.",
+           "Or s décrit l'éparpillement d'un sinistre à l'autre. La moyenne de dix sinistres est bien plus stable : son incertitude est l'erreur type, s divisé par racine de dix, quatre cent quinze euros trente-trois."]
+      en: ["A common mistake is confusing the standard deviation of the claims with the standard error of the mean. We would announce a mean known give or take two thousand six hundred euros.",
+           "But s describes the spread from one claim to another. The mean of ten claims is much more stable: its uncertainty is the standard error, s divided by the square root of ten, four hundred and fifteen euros thirty-three."]
+
+  - type: exercice
+    ecriture: main
+    sous_titre: {fr: "exercice 2.1 · fondamental", en: "exercise 2.1 · fundamental"}
+    pause: 8
+    enonce:
+      fr: "Décès par an sur 10 000 assurés, cinq années : 11, 14, 9, 13, 16.\nMoyenne, variance empirique, erreur type ?"
+      en: "Deaths per year among 10,000 insureds, five years: 11, 14, 9, 13, 16.\nMean, sample variance, standard error?"
+    lignes:
+      - {tex: {fr: '\bar{x}=63\div 5=12{,}6', en: '\bar{x}=63\div 5=12.6'}, a: [1, 0.4]}
+      - {tex: {fr: 's^{2}=(2{,}56+1{,}96+12{,}96+0{,}16+11{,}56)\div 4=7{,}3', en: 's^{2}=(2.56+1.96+12.96+0.16+11.56)\div 4=7.3'}, a: [2, 0.3]}
+      - {tex: {fr: '\mathrm{se}=\sqrt{7{,}3}\div\sqrt{5}=2{,}70\div 2{,}24', en: '\mathrm{se}=\sqrt{7.3}\div\sqrt{5}=2.70\div 2.24'}, a: [3, 0.3]}
+    resultat: {tex: {fr: '1{,}21', en: '1.21'}}
+    voix:
+      fr: ["À toi de jouer ! Actu-Basics Assurance a compté les décès de son portefeuille de dix mille assurés pendant cinq ans, onze, quatorze, neuf, treize et seize. Calcule la moyenne, la variance empirique et l'erreur type de la moyenne. Mets la vidéo sur pause.",
+           "La somme vaut soixante-trois, donc la moyenne vaut douze virgule six décès par an, soit un taux de décès estimé de zéro virgule cent vingt-six pour cent.",
+           "Les carrés des écarts à douze virgule six valent deux virgule cinquante-six, un virgule nonante-six, douze virgule nonante-six, zéro virgule seize et onze virgule cinquante-six. Leur somme vaut vingt-neuf virgule deux. Divisée par quatre, n moins un, la variance vaut sept virgule trois.",
+           "L'écart-type vaut deux virgule septante, et racine de cinq vaut environ deux virgule vingt-quatre.",
+           "L'erreur type vaut un virgule vingt et un décès, soit près de dix pour cent de la moyenne. Avec cinq ans de données, le taux de décès reste incertain."]
+      en: ["Your turn! Actu-Basics Insurance counted the deaths in its portfolio of ten thousand insureds for five years, eleven, fourteen, nine, thirteen and sixteen. Compute the mean, the sample variance and the standard error of the mean. Pause the video.",
+           "The sum is sixty-three, so the mean is twelve point six deaths a year, which is an estimated death rate of zero point one two six percent.",
+           "The squared deviations from twelve point six are two point five six, one point nine six, twelve point nine six, zero point one six and eleven point five six. Their sum is twenty-nine point two. Divided by four, n minus one, the variance is seven point three.",
+           "The standard deviation is two point seven, and the square root of five is about two point two four.",
+           "The standard error is one point two one deaths, nearly ten percent of the mean. With five years of data, the death rate remains uncertain."]
+
+  # ------------------------------------------------------------------ chapitre 3 · méthode des moments
+  - type: scene
+    titre: {fr: "CHAPITRE 3", en: "CHAPTER 3"}
+    sous_titre: {fr: "la méthode des moments", en: "the method of moments"}
+    decor: bureau-assurance
+    decor_trace: true
+    ambiance: bureau
+    profondeur: 24
+    objets: [{nom: tablette-graphique, x: 1000, y: 600, hauteur: 240, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: marvette-reflechie, x: 330, hauteur: 560}]
+    bulles: [{texte: {fr: "Quelle loi, et avec quels paramètres ?", en: "Which distribution, and with which parameters?"}, x: 1320, y: 330, largeur: 540, a: [1, 0.3]}]
+    voix:
+      fr: ["Passons au chapitre trois, la méthode des moments. Marvette a besoin d'une loi complète pour tarifer, pas seulement d'une moyenne.",
+           "Elle veut calculer des franchises et des plafonds, comme dans la vidéo treize. Il lui faut donc les paramètres de la loi."]
+      en: ["Let us move on to chapter three, the method of moments. Marvette needs a complete distribution to set prices, not just a mean.",
+           "She wants to compute deductibles and limits, as in video thirteen. So she needs the parameters of the distribution."]
+
+  - type: definition
+    style: tableau
+    perso_parle: false
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "méthode des moments", en: "method of moments"}
+    hypotheses:
+      fr: "On choisit les paramètres pour que les moments de la loi égalent ceux de l'échantillon : une équation par paramètre.\nUn paramètre : la moyenne. Deux paramètres : la moyenne et la variance (par convention, la variance de l'échantillon divisée par n) :"
+      en: "We choose the parameters so that the moments of the distribution equal those of the sample: one equation per parameter.\nOne parameter: the mean. Two parameters: the mean and the variance (by convention, the sample variance divided by n):"
+    formule: 'E[X]=\bar{x}\qquad \mathrm{Var}(X)=\hat{\sigma}^{2}=\frac{1}{n}\sum (x_{i}-\bar{x})^{2}'
+    lecture: {fr: "Exponentielle : thêta chapeau = x barre · Poisson : lambda chapeau = x barre", en: "Exponential: theta hat = x bar · Poisson: lambda hat = x bar"}
+    voix:
+      fr: ["Définition. La méthode des moments choisit les paramètres de la loi pour que ses moments égalent ceux de l'échantillon, avec une équation par paramètre. Pour un paramètre, on égale la moyenne de la loi à x barre. Pour deux paramètres, on égale aussi la variance de la loi à celle de l'échantillon, divisée par n par convention.",
+           "Dit simplement, on règle la loi pour qu'elle ait le même centre et la même dispersion que les données. Pour une exponentielle, dont la moyenne est thêta, on prend thêta chapeau égal à x barre. Pour une Poisson, dont la moyenne est lambda, on prend lambda chapeau égal à x barre."]
+      en: ["Definition. The method of moments chooses the parameters of the distribution so that its moments equal those of the sample, with one equation per parameter. For one parameter, we set the mean of the distribution equal to x bar. For two parameters, we also set the variance of the distribution equal to that of the sample, divided by n by convention.",
+           "Put simply, we tune the distribution so that it has the same centre and the same spread as the data. For an exponential, whose mean is theta, we take theta hat equal to x bar. For a Poisson, whose mean is lambda, we take lambda hat equal to x bar."]
+
+  - type: calcul
+    ecriture: main
+    titre: {fr: "UN FAIT RÉEL", en: "A REAL FACT"}
+    sous_titre: {fr: "Bortkiewicz, 1898 : les décès par coup de sabot de cheval", en: "Bortkiewicz, 1898: deaths from horse kicks"}
+    cartouche: {fr: "200 corps-années : 0 décès 109 fois, 1 : 65, 2 : 22, 3 : 3, 4 : 1", en: "200 corps-years: 0 deaths 109 times, 1: 65, 2: 22, 3: 3, 4: 1"}
+    lignes:
+      - {tex: {fr: '\bar{x}=(65+44+9+4)\div 200=0{,}61', en: '\bar{x}=(65+44+9+4)\div 200=0.61'}, a: [0, 0.6]}
+      - {tex: {fr: '\hat{\sigma}^{2}=196\div 200-0{,}61^{2}=0{,}608\approx\bar{x}', en: '\hat{\sigma}^{2}=196\div 200-0.61^{2}=0.608\approx\bar{x}'}, a: [1, 0.2]}
+      - {tex: '\hat{\lambda}=\bar{x}', a: [2, 0.2]}
+    resultat: {tex: {fr: '0{,}61', en: '0.61'}, a: [2, 0.6]}
+    verification:
+      a: [2, 0.9]
+      bulle: {fr: "La Poisson tient !", en: "The Poisson holds!"}
+    voix:
+      fr: ["Un fait réel, devenu célèbre. En mil huit cent nonante-huit, le statisticien Bortkiewicz a compté les soldats de cavalerie prussiens tués par un coup de sabot de cheval, sur deux cents corps d'armée-années. On trouve cent vingt-deux décès, soit une moyenne de zéro virgule soixante et un par corps et par an.",
+           "Calculons la variance avec la formule de la vidéo neuf, moyenne des carrés moins carré de la moyenne. La somme des carrés vaut cent nonante-six. La variance vaut cent nonante-six sur deux cents, moins zéro virgule soixante et un au carré, soit zéro virgule six cent huit.",
+           "Pour une loi de Poisson, la moyenne et la variance sont égales, vidéo neuf. Ici, elles sont presque égales, ce qui confirme le modèle. La méthode des moments donne lambda chapeau égal à zéro virgule soixante et un."]
+      en: ["A real fact that became famous. In eighteen ninety-eight, the statistician Bortkiewicz counted the Prussian cavalry soldiers killed by a horse kick, over two hundred corps-years. There were one hundred and twenty-two deaths, an average of zero point six one per corps per year.",
+           "Let us compute the variance with the formula of video nine, mean of the squares minus square of the mean. The sum of squares is one hundred and ninety-six. The variance is one hundred and ninety-six over two hundred, minus zero point six one squared, which is zero point six zero eight.",
+           "For a Poisson distribution, the mean and the variance are equal, video nine. Here, they are almost equal, which supports the model. The method of moments gives lambda hat equal to zero point six one."]
+
+  - type: definition
+    style: tableau
+    perso_parle: false
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "loi gamma", en: "gamma distribution"}
+    hypotheses:
+      fr: "Pour alpha entier, la loi gamma de paramètres alpha et thêta est la loi de la somme de alpha montants exponentiels indépendants de moyenne thêta.\nElle se prolonge à tout alpha > 0. Avec alpha = 1, c'est l'exponentielle de la vidéo 10. Elle sert souvent pour les montants de sinistres :"
+      en: "For a whole number alpha, the gamma distribution with parameters alpha and theta is the distribution of the sum of alpha independent exponential amounts with mean theta.\nIt extends to any alpha > 0. With alpha = 1, it is the exponential of video 10. It is often used for claim amounts:"
+    formule: 'X=Y_{1}+Y_{2}+\ldots+Y_{\alpha}'
+    lecture: {fr: "Gamma(alpha, thêta) · alpha = 1 : exponentielle", en: "Gamma(alpha, theta) · alpha = 1: exponential"}
+    voix:
+      fr: ["Définition. Pour alpha entier, la loi gamma de paramètres alpha et thêta est la loi d'une somme de alpha montants exponentiels indépendants, tous de moyenne thêta. Elle se prolonge à toute valeur positive de alpha, entière ou non. Avec alpha égal à un, on retrouve l'exponentielle de la vidéo dix.",
+           "Dit simplement, l'exponentielle a toujours son maximum en zéro, comme si les tout petits sinistres étaient les plus fréquents. La loi gamma, avec alpha plus grand que un, a sa bosse plus loin. Elle décrit mieux beaucoup de montants de sinistres."]
+      en: ["Definition. For a whole number alpha, the gamma distribution with parameters alpha and theta is the distribution of a sum of alpha independent exponential amounts, all with mean theta. It extends to any positive value of alpha, whole or not. With alpha equal to one, we get back the exponential of video ten.",
+           "Put simply, the exponential always peaks at zero, as if tiny claims were the most frequent. The gamma distribution, with alpha greater than one, has its hump further out. It describes many claim amounts better."]
+
+  - type: demonstration
+    sous_titre: {fr: "moments de la loi gamma, puis système des moments", en: "moments of the gamma distribution, then the moment equations"}
+    enonce: {fr: "Chaque Yi est exponentielle de moyenne thêta : E[Yi] = thêta et Var(Yi) = thêta² (vidéo 10).", en: "Each Yi is exponential with mean theta: E[Yi] = theta and Var(Yi) = theta² (video 10)."}
+    lignes:
+      - {tex: 'E[X]=\alpha\times\theta\qquad \mathrm{Var}(X)=\alpha\times\theta^{2}', encadre: true}
+      - {tex: '\alpha\times\theta=\bar{x}\qquad \alpha\times\theta^{2}=\hat{\sigma}^{2}'}
+      - {tex: '(\alpha\times\theta^{2})\div(\alpha\times\theta)=\theta\ \Rightarrow\ \hat{\theta}=\hat{\sigma}^{2}\div\bar{x}', encadre: true}
+      - {tex: '\hat{\alpha}=\bar{x}\div\hat{\theta}=\bar{x}^{2}\div\hat{\sigma}^{2}', encadre: true}
+    voix:
+      fr: ["Démonstration au tableau. Chaque montant exponentiel a pour moyenne thêta et pour variance thêta au carré, comme on l'a démontré dans la vidéo dix.",
+           "L'espérance d'une somme est la somme des espérances, vidéo onze : la moyenne de la loi gamma vaut alpha fois thêta. Les montants sont indépendants, donc les variances s'additionnent aussi, vidéo onze : sa variance vaut alpha fois thêta au carré. On admet que ces formules restent vraies pour alpha non entier.",
+           "La méthode des moments égale ces deux moments à ceux de l'échantillon. On obtient deux équations à deux inconnues, alpha et thêta.",
+           "On divise la seconde équation par la première. Les alpha se simplifient, ainsi qu'un thêta. Il reste thêta chapeau égal à la variance divisée par la moyenne.",
+           "On reporte dans la première équation. Alpha chapeau vaut la moyenne divisée par thêta chapeau, soit la moyenne au carré divisée par la variance."]
+      en: ["Proof on the blackboard. Each exponential amount has mean theta and variance theta squared, as we proved in video ten.",
+           "The expected value of a sum is the sum of the expected values, video eleven: the mean of the gamma distribution is alpha times theta. The amounts are independent, so the variances add up too, video eleven: its variance is alpha times theta squared. We accept that these formulas remain true for a non-whole alpha.",
+           "The method of moments sets these two moments equal to those of the sample. We get two equations with two unknowns, alpha and theta.",
+           "We divide the second equation by the first. The alphas cancel, and so does one theta. What remains is theta hat equal to the variance divided by the mean.",
+           "We substitute into the first equation. Alpha hat equals the mean divided by theta hat, which is the mean squared divided by the variance."]
+
+  - type: vecto
+    titre: {fr: "EXEMPLE 3.1", en: "EXAMPLE 3.1"}
+    sous_titre: {fr: "dix sinistres : exponentielle ou loi gamma ?", en: "ten claims: exponential or gamma?"}
+    animation: ajustement_moments
+    donnees: {valeurs: [900, 1500, 2300, 700, 4800, 1100, 3200, 1900, 600, 2500], classe: 1000, xmax: 6000}
+    perso: cubo-montre
+    bulle: {fr: "La loi gamma colle mieux !", en: "The gamma fits better!"}
+    a_bulle: [2, 0.8]
+    voix:
+      fr: ["Reprenons les dix sinistres d'Andrea. On les pose sur l'axe, puis on dessine leur histogramme. Leur moyenne vaut mille neuf cent cinquante euros. Leur variance, divisée par n cette fois, vaut un million cinq cent cinquante-deux mille cinq cents.",
+           "Essayons d'abord une exponentielle, avec thêta chapeau égal à la moyenne. Mais pour une exponentielle, l'écart-type est égal à la moyenne, mille neuf cent cinquante euros. Celui des données ne vaut que mille deux cent quarante-six euros. Et la courbe est la plus haute en zéro, là où il n'y a presque pas de sinistres.",
+           "Avec la loi gamma, thêta chapeau vaut la variance divisée par la moyenne, sept cent nonante-six euros quinze. Alpha chapeau vaut la moyenne au carré divisée par la variance, deux virgule quarante-quatre. Sa courbe a une bosse, comme l'histogramme.",
+           "Contrôle, alpha chapeau fois thêta chapeau redonne bien la moyenne, et alpha chapeau fois thêta chapeau au carré redonne la variance. Les deux moments sont respectés."]
+      en: ["Let us go back to Andrea's ten claims. We place them on the axis, then draw their histogram. Their mean is one thousand nine hundred and fifty euros. Their variance, divided by n this time, is one million five hundred and fifty-two thousand five hundred.",
+           "Let us first try an exponential, with theta hat equal to the mean. But for an exponential, the standard deviation equals the mean, one thousand nine hundred and fifty euros. That of the data is only one thousand two hundred and forty-six euros. And the curve is highest at zero, where there are almost no claims.",
+           "With the gamma distribution, theta hat is the variance divided by the mean, seven hundred and ninety-six euros fifteen. Alpha hat is the mean squared divided by the variance, two point four four. Its curve has a hump, like the histogram.",
+           "Check, alpha hat times theta hat gives back the mean, and alpha hat times theta hat squared gives back the variance. Both moments are matched."]
+
+  - type: erreur
+    titre: {fr: "ERREUR FRÉQUENTE", en: "COMMON MISTAKE"}
+    bulle: {fr: "Thêta = moyenne ÷ variance ?", en: "Theta = mean ÷ variance?"}
+    faux: {fr: '\hat{\theta}=\bar{x}\div\hat{\sigma}^{2}=1\,950\div 1\,552\,500=0{,}00126', en: '\hat{\theta}=\bar{x}\div\hat{\sigma}^{2}=1{,}950\div 1{,}552{,}500=0.00126'}
+    explication: {fr: '\text{unités : euros}\div\text{euros}^{2}\text{, alors que thêta est en euros}', en: '\text{units: euros}\div\text{euros}^{2}\text{, while theta is in euros}'}
+    cartouche: {fr: "Contrôle par les unités : thêta est un montant, alpha n'a pas d'unité.", en: "Check the units: theta is an amount, alpha has no unit."}
+    correction: {fr: '\hat{\theta}=\hat{\sigma}^{2}\div\bar{x}=796{,}15\ \text{€}', en: '\hat{\theta}=\hat{\sigma}^{2}\div\bar{x}=796.15'}
+    voix:
+      fr: ["Erreur fréquente, inverser la fraction et prendre la moyenne divisée par la variance. On trouverait un thêta de zéro virgule zéro zéro un, absurde pour des sinistres de deux mille euros.",
+           "Le contrôle par les unités l'évite. La variance est en euros au carré, la moyenne en euros. Thêta, qui est une moyenne d'exponentielle, doit être en euros : c'est la variance divisée par la moyenne."]
+      en: ["A common mistake is flipping the fraction and taking the mean divided by the variance. We would find a theta of zero point zero zero one, absurd for claims of two thousand euros.",
+           "Checking the units avoids it. The variance is in euros squared, the mean in euros. Theta, which is an exponential mean, must be in euros: it is the variance divided by the mean."]
+
+  - type: exercice
+    ecriture: main
+    sous_titre: {fr: "exercice 3.1 · intermédiaire", en: "exercise 3.1 · intermediate"}
+    pause: 10
+    enonce:
+      fr: "Six sinistres : 500, 1 300, 2 700, 900, 1 600 et 3 000 €.\nLoi gamma par la méthode des moments : alpha et thêta ?"
+      en: "Six claims: €500, 1,300, 2,700, 900, 1,600 and 3,000.\nGamma distribution by the method of moments: alpha and theta?"
+    lignes:
+      - {tex: {fr: '\bar{x}=10\,000\div 6=1\,666{,}67', en: '\bar{x}=10{,}000\div 6=1{,}666.67'}, a: [1, 0.4]}
+      - {tex: {fr: '\hat{\sigma}^{2}=4\,933\,333{,}33\div 6=822\,222{,}22', en: '\hat{\sigma}^{2}=4{,}933{,}333.33\div 6=822{,}222.22'}, a: [2, 0.3]}
+      - {tex: {fr: '\hat{\theta}=822\,222{,}22\div 1\,666{,}67=493{,}33', en: '\hat{\theta}=822{,}222.22\div 1{,}666.67=493.33'}, a: [3, 0.3]}
+    resultat: {tex: {fr: '\hat{\alpha}=3{,}3784', en: '\hat{\alpha}=3.3784'}}
+    voix:
+      fr: ["À toi de jouer ! Six sinistres fictifs, de cinq cents, mille trois cents, deux mille sept cents, neuf cents, mille six cents et trois mille euros. Ajuste une loi gamma par la méthode des moments. Mets la vidéo sur pause.",
+           "La somme vaut dix mille euros, donc la moyenne vaut mille six cent soixante-six euros soixante-sept.",
+           "La somme des carrés des écarts à la moyenne vaut environ quatre millions neuf cent trente-trois mille. Divisée par n, six, la variance vaut huit cent vingt-deux mille deux cent vingt-deux.",
+           "Thêta chapeau vaut la variance divisée par la moyenne, soit quatre cent nonante-trois euros trente-trois.",
+           "Alpha chapeau vaut la moyenne divisée par thêta chapeau, soit trois virgule trois sept huit quatre. Contrôle, alpha chapeau fois thêta chapeau redonne mille six cent soixante-six euros soixante-sept."]
+      en: ["Your turn! Six fictional claims, of five hundred, one thousand three hundred, two thousand seven hundred, nine hundred, one thousand six hundred and three thousand euros. Fit a gamma distribution by the method of moments. Pause the video.",
+           "The sum is ten thousand euros, so the mean is one thousand six hundred and sixty-six euros sixty-seven.",
+           "The sum of squared deviations from the mean is about four million nine hundred and thirty-three thousand. Divided by n, six, the variance is eight hundred and twenty-two thousand two hundred and twenty-two.",
+           "Theta hat is the variance divided by the mean, which is four hundred and ninety-three euros thirty-three.",
+           "Alpha hat is the mean divided by theta hat, which is three point three seven eight four. Check, alpha hat times theta hat gives back one thousand six hundred and sixty-six euros sixty-seven."]
+
+  # ------------------------------------------------------------------ chapitre 4 · limites et examen
+  - type: scene
+    titre: {fr: "CHAPITRE 4", en: "CHAPTER 4"}
+    sous_titre: {fr: "limites et problème d'examen", en: "limits and exam problem"}
+    decor: bureau-executif
+    decor_trace: true
+    ambiance: bureau
+    profondeur: 24
+    objets: [{nom: loupe, x: 1000, y: 600, hauteur: 220, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: john-reflechi, x: 330, hauteur: 560}]
+    bulles: [{texte: {fr: "Attention aux sinistres géants !", en: "Watch out for giant claims!"}, x: 1320, y: 330, largeur: 520, a: [1, 0.3]}]
+    voix:
+      fr: ["Passons au chapitre quatre, les limites de la méthode et le problème d'examen. La méthode des moments est simple et rapide.",
+           "Mais John met en garde Lina. Elle repose sur la variance des données, et quelques sinistres géants peuvent la faire bondir."]
+      en: ["Let us move on to chapter four, the limits of the method and the exam problem. The method of moments is simple and fast.",
+           "But John warns Lina. It relies on the variance of the data, and a few giant claims can make it jump."]
+
+  - type: calcul
+    ecriture: main
+    titre: {fr: "UN FAIT RÉEL", en: "A REAL FACT"}
+    sous_titre: {fr: "responsabilité civile automobile, Belgique, 2025", en: "motor liability, Belgium, 2025"}
+    cartouche: {fr: "Source : Assuralia, chiffres clés 2025 de l'assurance automobile", en: "Source: Assuralia, motor insurance key figures 2025"}
+    lignes:
+      - {tex: {fr: '\text{coût moyen : }4\,865\ \text{€}', en: '\text{average cost: }4{,}865'}, a: [0, 0.6]}
+      - {tex: {fr: '842\text{ sinistres au-delà de }125\,000\ \text{€}', en: '842\text{ claims above }125{,}000'}, a: [1, 0.2]}
+      - {tex: {fr: '125\,000\div 4\,865', en: '125{,}000\div 4{,}865'}, a: [2, 0.2]}
+    resultat: {tex: {fr: '\times 25{,}7', en: '\times 25.7'}, a: [2, 0.6]}
+    verification:
+      a: [2, 0.9]
+      bulle: {fr: "La variance s'affole !", en: "The variance goes wild!"}
+    voix:
+      fr: ["Un fait réel. Selon Assuralia, l'union des assureurs belges, un sinistre de responsabilité civile automobile coûte en moyenne quatre mille huit cent soixante-cinq euros.",
+           "Pourtant, huit cent quarante-deux sinistres ont dépassé cent vingt-cinq mille euros en deux mille vingt-cinq.",
+           "C'est plus de vingt-cinq fois le coût moyen. Avec une queue aussi épaisse, la variance de l'échantillon dépend de quelques sinistres énormes et change beaucoup d'une année à l'autre. Les estimations par les moments deviennent instables : c'est un point de départ, que la vidéo suivante améliorera."]
+      en: ["A real fact. According to Assuralia, the association of Belgian insurers, a motor liability claim costs on average four thousand eight hundred and sixty-five euros.",
+           "Yet eight hundred and forty-two claims exceeded one hundred and twenty-five thousand euros in twenty twenty-five.",
+           "That is more than twenty-five times the average cost. With such a heavy tail, the sample variance depends on a few huge claims and changes a lot from one year to the next. Estimates by the method of moments become unstable: they are a starting point, which the next video will improve."]
+
+  - type: exercice
+    ecriture: main
+    sous_titre: {fr: "exercice 4.1 · type examen", en: "exercise 4.1 · exam style"}
+    pause: 10
+    enonce:
+      fr: "Sinistres 200, 800, 1 500, 300, 1 200 € : exponentielle par les moments.\nFranchise 400 €, fréquence 0,1 : LER et prime pure ?"
+      en: "Claims €200, 800, 1,500, 300, 1,200: exponential by moments.\nDeductible €400, frequency 0.1: LER and pure premium?"
+    lignes:
+      - {tex: {fr: '\hat{\theta}=\bar{x}=4\,000\div 5=800\ \text{€}', en: '\hat{\theta}=\bar{x}=4{,}000\div 5=800'}, a: [1, 0.4]}
+      - {tex: {fr: 'E[(X-400)_{+}]=800\times e^{-0{,}5}=485{,}22', en: 'E[(X-400)_{+}]=800\times e^{-0.5}=485.22'}, a: [2, 0.3]}
+      - {tex: {fr: '\mathrm{LER}=1-e^{-0{,}5}=39{,}35\,\%', en: '\mathrm{LER}=1-e^{-0.5}=39.35\,\%'}, a: [3, 0.3]}
+    resultat: {tex: {fr: '\hat{\pi}=48{,}52\ \text{€}', en: '\hat{\pi}=48.52'}}
+    voix:
+      fr: ["Voici le problème de type examen du début. Cinq sinistres, de deux cents, huit cents, mille cinq cents, trois cents et mille deux cents euros. On ajuste une exponentielle par la méthode des moments. Avec une franchise de quatre cents euros et zéro virgule un sinistre par an, quels sont le taux d'élimination et la prime pure ? Mets la vidéo sur pause.",
+           "Pour une exponentielle, la méthode des moments donne thêta chapeau égal à la moyenne. La somme vaut quatre mille euros, donc thêta chapeau vaut huit cents euros.",
+           "On applique la formule démontrée dans la vidéo treize, avec la loi estimée. Le rapport d sur thêta chapeau vaut quatre cents sur huit cents, soit zéro virgule cinq. Le paiement moyen par sinistre vaut huit cents fois e puissance moins zéro virgule cinq, soit quatre cent quatre-vingt-cinq euros vingt-deux.",
+           "Le taux d'élimination des sinistres vaut un moins e puissance moins zéro virgule cinq, soit trente-neuf virgule trente-cinq pour cent.",
+           "La prime pure estimée vaut la fréquence fois le paiement moyen, zéro virgule un fois quatre cent quatre-vingt-cinq virgule vingt-deux. Elle vaut quarante-huit euros cinquante-deux. Bravo si tu l'as trouvée ! Avec cinq sinistres seulement, ce prix reste bien sûr très incertain."]
+      en: ["Here is the exam-style problem from the start. Five claims, of two hundred, eight hundred, one thousand five hundred, three hundred and one thousand two hundred euros. We fit an exponential by the method of moments. With a deductible of four hundred euros and zero point one claim a year, what are the loss elimination ratio and the pure premium? Pause the video.",
+           "For an exponential, the method of moments gives theta hat equal to the mean. The sum is four thousand euros, so theta hat is eight hundred euros.",
+           "We apply the formula proved in video thirteen, with the estimated distribution. The ratio d over theta hat is four hundred over eight hundred, which is zero point five. The mean payment per claim is eight hundred times e to the minus zero point five, which is four hundred and eighty-five euros twenty-two.",
+           "The loss elimination ratio is one minus e to the minus zero point five, which is thirty-nine point three five percent.",
+           "The estimated pure premium is the frequency times the mean payment, zero point one times four hundred and eighty-five point two two. It is forty-eight euros and fifty-two cents. Well done if you found it! With only five claims, of course, this price remains very uncertain."]
+
+  # ------------------------------------------------------------------ résumé et fin
+  - type: scene
+    titre: {fr: "RÉSUMÉ", en: "SUMMARY"}
+    decor: bureau-assurance
+    opacite_decor: 0.3
+    x_liste: 700
+    liste:
+      - {texte: {fr: "Estimateur : EQM = variance + biais²", en: "Estimator: MSE = variance + bias²"}, a: [0, 0.3]}
+      - {texte: {fr: "Variance empirique : diviser par n − 1", en: "Sample variance: divide by n − 1"}, a: [1, 0.3]}
+      - {texte: {fr: "Précision de la moyenne : s ÷ racine de n", en: "Precision of the mean: s ÷ root n"}, a: [2, 0.3]}
+      - {texte: {fr: "Moments : thêta = variance ÷ moyenne", en: "Moments: theta = variance ÷ mean"}, a: [3, 0.3]}
+    persos: [{nom: john-presente, x: 330, hauteur: 520}]
+    voix:
+      fr: ["Résumons. Un estimateur change avec l'échantillon. On le juge par son erreur quadratique moyenne, qui vaut la variance plus le carré du biais.",
+           "La variance empirique divise par n moins un, car les écarts à la moyenne de l'échantillon sont un peu trop petits. Elle est alors sans biais.",
+           "L'erreur type, s divisé par racine de n, mesure la précision de la moyenne, pas la dispersion des sinistres.",
+           "Enfin, la méthode des moments égale la moyenne et la variance de la loi à celles des données. Pour une loi gamma, thêta chapeau vaut la variance divisée par la moyenne, et alpha chapeau la moyenne au carré divisée par la variance."]
+      en: ["Let us sum up. An estimator changes with the sample. We judge it by its mean squared error, which equals the variance plus the square of the bias.",
+           "The sample variance divides by n minus one, because the deviations from the sample mean are a little too small. It is then unbiased.",
+           "The standard error, s divided by the square root of n, measures the precision of the mean, not the spread of the claims.",
+           "Finally, the method of moments sets the mean and the variance of the distribution equal to those of the data. For a gamma distribution, theta hat is the variance divided by the mean, and alpha hat the mean squared divided by the variance."]
+
+  - type: retenir
+    bruitages: [{nom: jingle, a: [2, 1.0, 0.4], volume: 2.5}]
+    pause_fin: 3.0
+    formule: '\hat{\theta}=\frac{\hat{\sigma}^{2}}{\bar{x}}\qquad \hat{\alpha}=\frac{\bar{x}^{2}}{\hat{\sigma}^{2}}'
+    phrase:
+      fr: "On règle la loi pour qu'elle ait la même moyenne et la même variance que les sinistres observés."
+      en: "We tune the distribution so that it has the same mean and the same variance as the observed claims."
+    bulle: {fr: "Ta réponse en commentaire !", en: "Your answer in the comments!"}
+    suite: {fr: "Vidéo suivante : Le maximum de vraisemblance", en: "Next video: Maximum likelihood"}
+    voix:
+      fr: ["À retenir, la méthode des moments règle la loi pour qu'elle ait la même moyenne et la même variance que les sinistres observés. C'est simple, mais fragile quand quelques sinistres géants dominent.",
+           "Et toi, voici ta question. Trois sinistres, de quatre cents, six cents et deux mille euros. On ajuste une exponentielle par la méthode des moments. Quelle est la probabilité qu'un sinistre dépasse trois mille euros ? Donne ta réponse en commentaire, avec ton calcul ! Si cette séance t'a aidé, clique sur j'aime, partage la vidéo et abonne-toi pour suivre le parcours actuariel.",
+           "Merci d'avoir suivi cette séance ! Dans la prochaine vidéo, le maximum de vraisemblance, tu découvriras une méthode plus puissante, qui cherche les paramètres rendant les données observées les plus probables. À très bientôt !"]
+      en: ["Key takeaway, the method of moments tunes the distribution so that it has the same mean and the same variance as the observed claims. It is simple, but fragile when a few giant claims dominate.",
+           "Now here is your question. Three claims, of four hundred, six hundred and two thousand euros. We fit an exponential by the method of moments. What is the probability that a claim exceeds three thousand euros? Give your answer in the comments, with your calculation! If this session helped you, like the video, share it and subscribe to follow the actuarial path.",
+           "Thanks for watching this session! In the next video, maximum likelihood, you will discover a more powerful method, which looks for the parameters that make the observed data the most likely. See you very soon!"]
+
+verifier:
+  - {expression: "2000**2 / 10", attendu: 400000, tolerance: 0.001, libelle: "Ex. 1.1 : EQM de la moyenne"}
+  - {expression: "2000**2", attendu: 4000000, tolerance: 0.001, libelle: "Ex. 1.1 : EQM du premier sinistre"}
+  - {expression: "((1 - 3)**2 + (2 - 3)**2 + (6 - 3)**2) / 3", attendu: 4.67, tolerance: 0.005, libelle: "Ex. 2.1 : vraie variance"}
+  - {expression: "sum(((a - b) / 2)**2 * 2 / 2 for a in [1, 2, 6] for b in [1, 2, 6]) / 9", attendu: 2.33, tolerance: 0.005, libelle: "Ex. 2.1 : moyenne des variances divisées par n"}
+  - {expression: "(900 + 1500 + 2300 + 700 + 4800 + 1100 + 3200 + 1900 + 600 + 2500) / 10", attendu: 1950, tolerance: 0.001, libelle: "Ex. 2.2 : moyenne"}
+  - {expression: "sum((x - 1950)**2 for x in [900, 1500, 2300, 700, 4800, 1100, 3200, 1900, 600, 2500])", attendu: 15525000, tolerance: 0.001, libelle: "Ex. 2.2 : somme des carrés"}
+  - {expression: "15525000 / 9", attendu: 1725000, tolerance: 0.001, libelle: "Ex. 2.2 : s²"}
+  - {expression: "sqrt(15525000 / 9)", attendu: 1313.39, tolerance: 0.005, libelle: "Ex. 2.2 : s"}
+  - {expression: "sqrt(15525000 / 9) / sqrt(10)", attendu: 415.33, tolerance: 0.005, libelle: "Ex. 2.2 : erreur type"}
+  - {expression: "1950 - 2 * 415.33", attendu: 1119.34, tolerance: 0.005, libelle: "Ex. 2.2 : borne basse (environ 1 120)"}
+  - {expression: "1950 + 2 * 415.33", attendu: 2780.66, tolerance: 0.005, libelle: "Ex. 2.2 : borne haute (environ 2 780)"}
+  - {expression: "2 * 1313.39", attendu: 2626.78, tolerance: 0.005, libelle: "Erreur : deux écarts-types (environ 2 600)"}
+  - {expression: "(11 + 14 + 9 + 13 + 16) / 5", attendu: 12.6, tolerance: 0.001, libelle: "Exercice 2.1 : moyenne"}
+  - {expression: "100 * 12.6 / 10000", attendu: 0.126, tolerance: 0.0001, libelle: "Exercice 2.1 : taux de décès en %"}
+  - {expression: "2.56 + 1.96 + 12.96 + 0.16 + 11.56", attendu: 29.2, tolerance: 0.001, libelle: "Exercice 2.1 : somme des carrés"}
+  - {expression: "29.2 / 4", attendu: 7.3, tolerance: 0.001, libelle: "Exercice 2.1 : s²"}
+  - {expression: "sqrt(7.3)", attendu: 2.70, tolerance: 0.005, libelle: "Exercice 2.1 : s"}
+  - {expression: "sqrt(5)", attendu: 2.24, tolerance: 0.005, libelle: "Exercice 2.1 : racine de 5"}
+  - {expression: "sqrt(7.3) / sqrt(5)", attendu: 1.21, tolerance: 0.005, libelle: "Exercice 2.1 : erreur type"}
+  - {expression: "65 + 2 * 22 + 3 * 3 + 4 * 1", attendu: 122, tolerance: 0.001, libelle: "Bortkiewicz : décès"}
+  - {expression: "122 / 200", attendu: 0.61, tolerance: 0.0001, libelle: "Bortkiewicz : moyenne"}
+  - {expression: "65 + 4 * 22 + 9 * 3 + 16 * 1", attendu: 196, tolerance: 0.001, libelle: "Bortkiewicz : somme des carrés"}
+  - {expression: "196 / 200 - 0.61**2", attendu: 0.608, tolerance: 0.0005, libelle: "Bortkiewicz : variance"}
+  - {expression: "15525000 / 10", attendu: 1552500, tolerance: 0.001, libelle: "Ex. 3.1 : variance divisée par n"}
+  - {expression: "sqrt(1552500)", attendu: 1246, tolerance: 0.5, libelle: "Ex. 3.1 : écart-type divisé par n"}
+  - {expression: "1552500 / 1950", attendu: 796.15, tolerance: 0.005, libelle: "Ex. 3.1 : thêta chapeau"}
+  - {expression: "1950**2 / 1552500", attendu: 2.4493, tolerance: 0.00005, libelle: "Ex. 3.1 : alpha chapeau"}
+  - {expression: "1950 / 1552500", attendu: 0.00126, tolerance: 0.000005, libelle: "Erreur : fraction inversée"}
+  - {expression: "(500 + 1300 + 2700 + 900 + 1600 + 3000) / 6", attendu: 1666.67, tolerance: 0.005, libelle: "Exercice 3.1 : moyenne"}
+  - {expression: "sum((x - 10000 / 6)**2 for x in [500, 1300, 2700, 900, 1600, 3000])", attendu: 4933333.33, tolerance: 0.005, libelle: "Exercice 3.1 : somme des carrés"}
+  - {expression: "4933333.33 / 6", attendu: 822222.22, tolerance: 0.005, libelle: "Exercice 3.1 : variance divisée par n"}
+  - {expression: "822222.22 / 1666.67", attendu: 493.33, tolerance: 0.005, libelle: "Exercice 3.1 : thêta chapeau"}
+  - {expression: "(10000 / 6)**2 / 822222.222", attendu: 3.3784, tolerance: 0.00005, libelle: "Exercice 3.1 : alpha chapeau"}
+  - {expression: "125000 / 4865", attendu: 25.7, tolerance: 0.05, libelle: "Fait réel : seuil en multiples du coût moyen"}
+  - {expression: "(200 + 800 + 1500 + 300 + 1200) / 5", attendu: 800, tolerance: 0.001, libelle: "Exercice 4.1 : thêta chapeau"}
+  - {expression: "800 * exp(-0.5)", attendu: 485.22, tolerance: 0.005, libelle: "Exercice 4.1 : paiement moyen"}
+  - {expression: "100 * (1 - exp(-0.5))", attendu: 39.35, tolerance: 0.005, libelle: "Exercice 4.1 : LER en %"}
+  - {expression: "0.1 * 485.22", attendu: 48.52, tolerance: 0.005, libelle: "Exercice 4.1 : prime pure"}
+  - {expression: "100 * exp(-3000 / ((400 + 600 + 2000) / 3))", attendu: 4.98, tolerance: 0.005, libelle: "Question du public : P(X > 3 000) = e^(-3)"}
