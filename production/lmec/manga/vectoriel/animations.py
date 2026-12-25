@@ -3929,6 +3929,179 @@ def convolution(o, d):
     return etapes
 
 
+# ---------------------------------------------------------------- taux de panne, taux cumulé et survie
+def _tp_h(tx, t):
+    if tx["type"] == "constante":
+        return float(tx["lambda"])
+    if tx["type"] == "lineaire":
+        return tx["a"] + tx["b"] * t
+    if tx["type"] == "weibull":
+        return tx["tau"] * t ** (tx["tau"] - 1) / tx["theta"] ** tx["tau"]
+    for fin, v in zip(tx["bornes"], tx["valeurs"]):
+        if t < fin:
+            return float(v)
+    return float(tx["valeurs"][-1])
+
+
+def _tp_H(tx, t):
+    """Même calcul que catalogue.taux_cumule (forme exacte)."""
+    if tx["type"] == "constante":
+        return tx["lambda"] * t
+    if tx["type"] == "lineaire":
+        return tx["a"] * t + tx["b"] * t * t / 2
+    if tx["type"] == "weibull":
+        return (t / tx["theta"]) ** tx["tau"]
+    tot, deb = 0.0, 0.0
+    for fin, v in zip(list(tx["bornes"]) + [math.inf], tx["valeurs"]):
+        if t <= deb:
+            break
+        tot += v * (min(t, fin) - deb)
+        deb = fin
+    return tot
+
+
+def _tp_val(v, lg, nd=4):
+    r = round(v, nd)
+    return ("=" if abs(r - v) < 1e-9 else r"\approx "), _nbm(r, lg)
+
+
+def taux_panne(o, d):
+    mn, lg = o.mn, o.lg
+    x0, y0, x1, y1 = o.zone
+    tx = d["taux"]
+    ts = [float(v) for v in d["t"]]
+    if "t_max" in d:
+        tmax = float(d["t_max"])
+    else:
+        lo_, hi_ = 0.0, max(ts) * 1.2
+        while _tp_H(tx, hi_) < 3.5 and hi_ < 1e6:
+            hi_ *= 1.5
+        for _ in range(60):
+            mi = (lo_ + hi_) / 2
+            lo_, hi_ = (mi, hi_) if _tp_H(tx, mi) < 3.5 else (lo_, mi)
+        tmax = max(hi_, max(ts) * 1.2)
+    paliers = tx["type"] == "paliers"
+    ns = 300
+    grille = [tmax * i / ns for i in range(ns + 1)]
+    if paliers:
+        for b in tx["bornes"]:
+            if b < tmax:
+                grille += [b - 1e-9, b]
+        grille.sort()
+    hs = [_tp_h(tx, t) for t in grille]
+    hmax = max(hs) * 1.3
+    mid = y0 + (y1 - y0) * 0.50
+    Rt = Repere(o, x0 + 120, y0 + 40, x1 - 130, mid - 50)
+    Rb = Repere(o, x0 + 120, mid + 40, x1 - 130, y1 - 50)
+    X = lambda R, t: R.x0 + t / tmax * (R.x1 - R.x0)          # noqa: E731
+    Yt = lambda v: Rt.y(v, 0, 1.15)                           # noqa: E731
+    Yb = lambda v: Rb.y(v, 0, hmax)                           # noqa: E731
+
+    def grad_x(R):
+        g = mn.VGroup()
+        p = pas_joli(tmax, 6)
+        t = 0.0
+        while t <= tmax + 1e-9:
+            g.add(mn.Line(o.px(X(R, t), R.y1), o.px(X(R, t), R.y1 + 12), color=ENCRE, stroke_width=4))
+            g.add(o.formule(_nbm(round(t, 6), lg), taille=28).move_to(o.px(X(R, t), R.y1 + 36)))
+            t += p
+        g.add(o.formule("t", taille=32).move_to(o.px(R.x1 + 50, R.y1 + 36)))
+        return g
+
+    def grad_y(R, Y, vmax, nom):
+        g = mn.VGroup()
+        p = pas_joli(vmax, 4)
+        v = p
+        while v <= vmax + 1e-9:
+            g.add(mn.Line(o.px(R.x0 - 12, Y(v)), o.px(R.x0, Y(v)), color=ENCRE, stroke_width=4))
+            g.add(o.formule(_nbm(round(v, 6), lg), taille=26).move_to(o.px(R.x0 - 60, Y(v))))
+            v += p
+        g.add(o.formule(nom, taille=36).move_to(o.px(R.x0 + 70, R.y0 + 4)))
+        return g
+
+    axes = mn.VGroup(Rt.axes(), Rb.axes(), grad_x(Rt), grad_x(Rb), grad_y(Rt, Yt, 1.0, "S(t)"),
+                     grad_y(Rb, Yb, max(hs) * 1.1, "h(t)"))
+    ch = mn.VMobject(color=BLEU, stroke_width=TRAIT).set_points_as_corners(
+        [o.px(X(Rb, t), Yb(v)) for t, v in zip(grille, hs)])
+    ut = mn.ValueTracker(0.0)
+
+    def aire(a, b, couleur):
+        pts = [o.px(X(Rb, t), Yb(v)) for t, v in zip(grille, hs) if a <= t <= b]
+        if b > a:
+            pts = [o.px(X(Rb, a), Yb(_tp_h(tx, a)))] + pts + [o.px(X(Rb, b), Yb(_tp_h(tx, min(b, tmax) - 1e-12)))]
+        else:
+            pts = [o.px(X(Rb, a), Yb(0))] * 2
+        return mn.Polygon(o.px(X(Rb, a), Yb(0)), *pts, o.px(X(Rb, b), Yb(0)), stroke_width=0, fill_color=couleur,
+                          fill_opacity=0.85)
+
+    def aire_cumul():
+        return aire(0.0, ut.get_value(), OR)
+
+    def survie():
+        u = ut.get_value()
+        pts = [o.px(X(Rt, t), Yt(math.exp(-_tp_H(tx, t)))) for t in grille if t <= u] + \
+              [o.px(X(Rt, u), Yt(math.exp(-_tp_H(tx, u))))]
+        if len(pts) < 2:
+            pts = pts * 2
+        return mn.VMobject(color=ALERTE, stroke_width=TRAIT).set_points_as_corners(pts)
+
+    def curseur():
+        u = ut.get_value()
+        return mn.VGroup(mn.DashedLine(o.px(X(Rb, u), Rb.y1), o.px(X(Rt, u), Rt.y0 + 20), color=GRIS, stroke_width=3),
+                         mn.Dot(o.px(X(Rt, u), Yt(math.exp(-_tp_H(tx, u)))), radius=o.lg_px(10), color=ALERTE))
+
+    t1 = ts[0]
+    H1 = _tp_H(tx, t1)
+    S1 = math.exp(-H1)
+    st1 = _nbm(t1, lg)
+    eg, vH = _tp_val(H1, lg)
+    cH = o.carte(o.formule(rf"H({st1})=\int_0^{{{st1}}}h(t)\,dt{eg}{vH}", taille=38), fond=OR, marge=12)
+    cH.move_to(o.px((Rb.x0 + Rb.x1) / 2 + 220, Rb.y0 + 30))
+    o.dans_zone(cH)
+    eg2, vS = _tp_val(S1, lg)
+    cS = o.carte(o.formule(rf"S({st1})=e^{{-H({st1})}}{eg2}{vS}", taille=38), fond=BLANC, marge=12)
+    cS.move_to(o.px((Rt.x0 + Rt.x1) / 2 + 240, Rt.y0 + 30))
+    o.dans_zone(cS)
+    etat = {}
+
+    def e_taux():
+        return o.Suite([[mn.Create(axes)], [mn.Create(ch)]])
+
+    def e_cumul():
+        etat["a"] = mn.always_redraw(aire_cumul)
+        etat["c"] = mn.always_redraw(curseur)
+        etat["s"] = mn.always_redraw(survie)
+        return o.Suite([[mn.FadeIn(etat["a"]), mn.FadeIn(etat["c"]), mn.FadeIn(etat["s"])],
+                        [ut.animate(rate_func=mn.linear).set_value(t1)], [mn.FadeIn(cH, scale=1.1)]])
+
+    def e_survie():
+        etat["s"].clear_updaters()
+        reste = mn.VMobject(color=ALERTE, stroke_width=TRAIT).set_points_as_corners(
+            [o.px(X(Rt, t), Yt(math.exp(-_tp_H(tx, t)))) for t in grille if t >= t1])
+        return o.Suite([[mn.FadeIn(cS, scale=1.1)], [mn.Create(reste)]])
+
+    etapes = [e_taux, e_cumul, e_survie]
+    if len(ts) == 2:
+        t2 = ts[1]
+        dH = _tp_H(tx, t2) - H1
+        st2 = _nbm(t2, lg)
+        eg3, vC = _tp_val(math.exp(-dH), lg)
+        cc = o.carte(o.formule(rf"P(T>{st2}\,|\,T>{st1})=e^{{-\int_{{{st1}}}^{{{st2}}}h(t)\,dt}}{eg3}{vC}",
+                               taille=38), fond=OR, marge=12)
+        cc.move_to(o.px((Rb.x0 + Rb.x1) / 2 + 200, Rb.y0 + 30))
+        o.dans_zone(cc)
+        S2 = math.exp(-_tp_H(tx, t2))
+
+        def e_cond():
+            a2 = aire(t1, t2, ALERTE)
+            m = mn.VGroup(*[mn.DashedLine(o.px(X(Rt, t), Rt.y1), o.px(X(Rt, t), Yt(v)), color=ALERTE, stroke_width=3)
+                            for t, v in ((t1, S1), (t2, S2))])
+            return o.Suite([[mn.FadeOut(cH), mn.FadeOut(etat["a"]), mn.FadeOut(etat["c"])],
+                            [mn.FadeIn(a2), mn.Create(m)], [mn.FadeIn(cc, scale=1.1)]])
+        etapes.append(e_cond)
+    return etapes
+
+
 ANIMATIONS = {f.__name__: f for f in (axe_tronque, double_echelle, surface, puissances_10, somme, ecarts_moyenne,
                                        fraction_grille, histogramme, evenements, deux_des, frequence, arbre_choix,
                                        cases_choix, venn, anniversaires, tableau_croise, arbre_proba, loi_discrete,
@@ -3936,4 +4109,5 @@ ANIMATIONS = {f.__name__: f for f in (axe_tronque, double_echelle, surface, puis
                                        esperance_totale, repartition, fgm, integrale_double, ordre, paiement,
                                        portefeuille, croissance, actualisation, fractionnement, perpetuite,
                                        amortissement, prix_rendement, arbre_bayes, binomiale_poisson,
-                                       mediane_moyenne, densite_survie, grands_nombres, convolution)}
+                                       mediane_moyenne, densite_survie, grands_nombres, convolution,
+                                       taux_panne)}

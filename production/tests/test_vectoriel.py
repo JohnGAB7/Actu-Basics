@@ -72,6 +72,7 @@ EXEMPLES = {
                         "pareto": {"theta": 4000, "alpha": 3}, "seuil_queue": 20000}, 4),
     "convolution": ({"x": {"loi": "exponentielle", "lambda": 1}, "y": {"loi": "exponentielle", "lambda": 1},
                      "s": [1.5]}, 3),
+    "taux_panne": ({"taux": {"type": "lineaire", "a": 0.02, "b": 0.001}, "t": [10, 20]}, 4),
 }
 
 
@@ -298,3 +299,26 @@ def test_convolution():
     e = {"loi": "exponentielle", "lambda": 1}
     fx, ax, bx, _ = an._conv_loi(e)
     assert math.isclose(an._conv_fs(fx, fx, ax, bx, 1.5, by=bx), 1.5 * math.exp(-1.5), rel_tol=1e-6)
+
+
+def test_taux_panne():
+    """Vidéo 25 du Parcours probabilités : taux de panne, taux cumulé et survie S = exp(-H)."""
+    import math
+    from lmec.manga.vectoriel import catalogue as ca
+    lin = {"taux": {"type": "lineaire", "a": 0.02, "b": 0.001}, "t": [10, 20]}
+    assert ca.taux_panne(lin) == 4
+    assert ca.taux_panne({**lin, "t": [10]}) == 3
+    assert ca.taux_cumule(lin["taux"], 10) == pytest.approx(0.25)
+    pal = {"type": "paliers", "bornes": [10], "valeurs": [0.01, 0.03]}
+    assert ca.taux_cumule(pal, 15) == pytest.approx(0.25)
+    assert ca.taux_cumule({"type": "weibull", "tau": 2, "theta": 10}, 5) == pytest.approx(0.25)
+    assert math.exp(-ca.taux_cumule({"type": "constante", "lambda": 0.02}, 10)) == pytest.approx(0.8187, abs=1e-4)
+    for mauvais in ({**lin, "t": [20, 10]}, {**lin, "t": []}, {**lin, "taux": {"type": "gompertz"}},
+                    {**lin, "taux": {"type": "paliers", "bornes": [10], "valeurs": [0.01]}},
+                    {**lin, "taux": {"type": "weibull", "tau": 0.5, "theta": 10}}, {**lin, "t": [10, 500]}):
+        with pytest.raises(ca.PageInvalide):
+            ca.taux_panne(mauvais)
+    an = pytest.importorskip("lmec.manga.vectoriel.animations")
+    for tx in (lin["taux"], pal, {"type": "weibull", "tau": 2, "theta": 10}, {"type": "constante", "lambda": 0.05}):
+        for t in (3.0, 12.0, 25.0):
+            assert an._tp_H(tx, t) == pytest.approx(ca.taux_cumule(tx, t))

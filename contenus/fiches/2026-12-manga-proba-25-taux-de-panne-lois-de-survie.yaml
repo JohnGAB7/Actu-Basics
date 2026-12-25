@@ -1,0 +1,513 @@
+# Parcours probabilités, vidéo 25 (suite proposée le 24/12/2026 après la vidéo 20, réservée sur l'issue #88) :
+# « Taux de panne et lois de survie ».
+# Écrite le 25/12/2026 par le fil « Produire la suite du Parcours probabilités ». Validée d'office une fois bien
+# produite (DEC-101).
+# Compétences (examen P, lois continues ; base des examens de mortalité) : taux de panne h = f/S (défini et
+# démontré comme probabilité instantanée), taux cumulé H et survie S = exp(-H) (démontré), taux constant et loi
+# exponentielle, espérance par la survie, survie conditionnelle P(T > t + s | T > t) = exp(-intégrale de h entre t
+# et t + s) (démontrée), taux par paliers, taux linéaire, loi de Weibull.
+# Prérequis : vidéo 4 (probabilité conditionnelle) ; vidéo 9 (densité, loi exponentielle, absence de mémoire) ;
+# vidéo 14 (fonction de répartition, survie, F' = f, logarithme) ; vidéo 19 (E(T) = intégrale de la survie).
+# Règle du lycée rappelée : dérivée de ln(u) = u'/u.
+# Format étudiant : 2 chapitres, définitions formelles puis explication simple, démonstrations au tableau,
+# exemples résolus, erreurs fréquentes, exercices gradués jusqu'au type examen P, synthèse = accroche (DEC-067),
+# résumé, question au public, appel à l'action au tutoiement, salutations et « À suivre » (DEC-057).
+# Signe de multiplication : × ou point selon ce qui convient le mieux (JG, 24/12/2026).
+# Montants fictifs. Actu-Basics Assurance / Insurance : entreprise fictive, annoncée comme telle.
+# Images : toutes déjà dans la banque (DEC-055) : plan animé bureau-agence-matin ; décors salle-de-classe,
+# bureau-assurance, bibliotheque ; objets detecteur-fumee, sablier, contrat. Sons : bureau, salle-de-classe.
+# Animation vectorielle nouvelle : taux_panne (taux, aire cumulée, survie S = exp(-H), survie conditionnelle),
+# trois fois.
+id: 2026-12-manga-proba-25-taux-de-panne-lois-de-survie
+type_fiche: manga
+langues: [fr, en]
+competence:
+  fr: "Passer du taux de panne à la fonction de survie et inversement, et calculer des probabilités de survie, même conditionnelles, pour des taux constants, par paliers, linéaires ou de Weibull"
+  en: "Move from the hazard rate to the survival function and back, and compute survival probabilities, including conditional ones, for constant, piecewise, linear or Weibull hazard rates"
+validation:
+  statut: brouillon
+
+editions:
+  fr:
+    titre: "Taux de panne et fonction de survie : la loi de Weibull et l'âge | Parcours probabilités 25"
+    miniature: "ENCORE 10 ANS ?"
+    description: >-
+      Vingt-cinquième épisode du Parcours probabilités, du niveau bac jusqu'aux examens d'actuariat. Actu-Basics
+      Assurance garantit des détecteurs de fumée qui s'usent : leur taux de panne monte avec l'âge. Quelle chance
+      qu'un détecteur tienne dix ans ? Et s'il a déjà dix ans, qu'il en tienne encore dix ? Tu apprends le taux de
+      panne, démontré comme une probabilité instantanée, puis la formule clé S = exp(-H), démontrée pas à pas, la
+      survie conditionnelle, les taux constants, par paliers, linéaires et la loi de Weibull. C'est la force de
+      mortalité des actuaires. Exemples chez Actu-Basics Assurance, une entreprise fictive. Définitions formelles,
+      démonstrations écrites à la main, courbes animées, erreurs fréquentes et exercices corrigés jusqu'au type
+      examen P. J'ai construit ce cours pour qu'un élève de terminale puisse aller, marche après marche, jusqu'à
+      l'examen P des actuaires.
+    hashtags: ["#probabilites", "#tauxdepanne", "#survie", "#examenP", "#actuariat"]
+  en:
+    titre: "Hazard rate and survival function: the Weibull distribution and ageing | Probability path 25"
+    miniature: "10 MORE YEARS?"
+    description: >-
+      Twenty-fifth episode of the Probability path, from high school to actuarial exams. Actu-Basics Insurance
+      covers smoke detectors that wear out: their hazard rate rises with age. What is the chance that a detector
+      lasts ten years? And if it is already ten years old, that it lasts ten more? You learn the hazard rate, proven
+      to be an instantaneous probability, then the key formula S = exp(-H), proven step by step, conditional
+      survival, constant, piecewise and linear hazard rates, and the Weibull distribution. It is the force of
+      mortality used by actuaries. Examples at Actu-Basics Insurance, a fictional company. Formal definitions,
+      handwritten proofs, animated curves, common mistakes and solved exercises up to Exam P level. I built this
+      course so that a high school student can climb, step by step, all the way to the actuarial Exam P.
+    hashtags: ["#probability", "#hazardrate", "#survivalanalysis", "#SOAExamP", "#actuarial"]
+
+pages:
+  # ------------------------------------------------------------------ ouverture
+  - type: scene
+    decor_video: bureau-agence-matin
+    ambiance: bureau
+    bruitages: [{nom: jingle, a: [-1, 0.0], volume: 2.5}]
+    pause_debut: 3.0
+    opacite_decor: 0.65
+    profondeur: 30
+    objets: [{nom: detecteur-fumee, x: 950, y: 640, hauteur: 190, anim: trace, a: [1, 0.2]}, {nom: sablier, x: 1150, y: 650, hauteur: 190, anim: trace, a: [1, 0.6]}]
+    persos: [{nom: john-presente, x: 330, hauteur: 560}, {nom: andrea-reflechie, x: 1600, hauteur: 560, a: [1, 0.0]}]
+    bulles:
+      - {texte: {fr: "Et s'il a déjà 10 ans ?", en: "And if it is already 10?"}, x: 1280, y: 230, largeur: 420, a: [2, 0.2], queue: [0.8, 1.2]}
+    cartouche: {texte: {fr: "Taux de panne d'un détecteur : h(t) = 0,02 + 0,001 × t par an. P(T > 10) ? P(T > 20 sachant T > 10) ?", en: "Hazard rate of a detector: h(t) = 0.02 + 0.001 × t per year. P(T > 10)? P(T > 20 given T > 10)?"}, a: [3, 0.3]}
+    voix:
+      fr: ["Bonjour et bienvenue dans le Parcours probabilités d'Actu-Basics ! Voici la vingt-cinquième vidéo du parcours, sur le taux de panne et les lois de survie.",
+           "Chez Actu-Basics Assurance, une entreprise fictive, John garantit des détecteurs de fumée. Un détecteur neuf tombe rarement en panne, mais il s'use. Plus il vieillit, plus le risque de panne augmente.",
+           "Andrea, scientifique de l'équipe, a mesuré ce risque. Elle propose un taux de panne de zéro virgule zéro deux, plus zéro virgule zéro zéro un fois l'âge, par an. Mais que veut dire ce taux, et comment en tirer des probabilités ?",
+           "À la fin de cette vidéo, tu sauras résoudre cette question d'examen. Avec ce taux de panne, quelle est la probabilité qu'un détecteur fonctionne encore à dix ans ? Et s'il a déjà dix ans, quelle est la probabilité qu'il tienne jusqu'à vingt ans ?"]
+      en: ["Hello and welcome to the Actu-Basics Probability path! This is the twenty-fifth video of the path, about hazard rates and survival distributions.",
+           "At Actu-Basics Insurance, a fictional company, John covers smoke detectors. A new detector rarely fails, but it wears out. The older it gets, the higher the risk of failure.",
+           "Andrea, the team's scientist, has measured this risk. She suggests a hazard rate of zero point zero two, plus zero point zero zero one times the age, per year. But what does this rate mean, and how do we get probabilities from it?",
+           "By the end of this video, you will solve this exam question. With this hazard rate, what is the probability that a detector still works at ten years? And if it is already ten years old, what is the probability that it lasts until twenty?"]
+
+  - type: scene
+    decor: bibliotheque
+    opacite_decor: 0.35
+    persos: [{nom: cubo-face, x: 960, hauteur: 520}]
+    bulles: [{texte: {fr: "Prérequis : vidéos 4, 9, 14 et 19 !", en: "Prerequisites: videos 4, 9, 14 and 19!"}, x: 960, y: 230, largeur: 680, a: [0, 0.2]}]
+    voix:
+      fr: ["Pour suivre cet épisode, tu as besoin de la probabilité conditionnelle de la vidéo quatre, de la loi exponentielle et de son absence de mémoire de la vidéo neuf, de la fonction de survie et de la relation F prime égale f de la vidéo quatorze, et de l'espérance comme aire sous la survie de la vidéo dix-neuf. Nous les rappellerons à chaque fois."]
+      en: ["To follow this episode, you need the conditional probability of video four, the exponential distribution and its memoryless property from video nine, the survival function and the relation F prime equals f from video fourteen, and the mean as the area under the survival curve from video nineteen. We will recall them each time."]
+
+  - type: scene
+    titre: {fr: "AU PROGRAMME", en: "WHAT YOU WILL LEARN"}
+    x_liste: 880
+    liste:
+      - {texte: {fr: "Le taux de panne et la survie", en: "The hazard rate and survival"}, a: [1, 0.0]}
+      - {texte: {fr: "Survie conditionnelle et loi de Weibull", en: "Conditional survival and Weibull"}, a: [2, 0.0]}
+    persos: [{nom: cubo-tableau, x: 370, hauteur: 340}]
+    voix:
+      fr: ["Voici les deux chapitres de cet épisode.",
+           "Un, le taux de panne, et la formule qui le relie à la fonction de survie.",
+           "Deux, la survie conditionnelle quand le taux varie avec l'âge, et la loi de Weibull."]
+      en: ["Here are the two chapters of this episode.",
+           "One, the hazard rate, and the formula that links it to the survival function.",
+           "Two, conditional survival when the rate changes with age, and the Weibull distribution."]
+
+  # ------------------------------------------------------------------ chapitre 1
+  - type: scene
+    titre: {fr: "CHAPITRE 1", en: "CHAPTER 1"}
+    sous_titre: {fr: "le taux de panne", en: "the hazard rate"}
+    decor: salle-de-classe
+    decor_trace: true
+    ambiance: salle-de-classe
+    profondeur: 24
+    objets: [{nom: detecteur-fumee, x: 1000, y: 650, hauteur: 190, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: john-prof-presente, x: 330, hauteur: 560}, {nom: lina-reflechie, x: 1600, hauteur: 540, a: [1, 0.0]}]
+    bulles: [{texte: {fr: "Le risque, juste maintenant ?", en: "The risk, right now?"}, x: 1280, y: 240, largeur: 460, a: [1, 0.2]}]
+    voix:
+      fr: ["Chapitre un. À la fin de ce chapitre, tu sauras passer du taux de panne à la fonction de survie. Soit T la durée de vie d'un détecteur, en années, une variable continue et positive.",
+           "La densité de T dit où se trouvent les pannes sur toute la vie. Lina se pose une autre question. Pour un détecteur qui marche encore aujourd'hui, quel est le risque qu'il tombe en panne tout de suite ?"]
+      en: ["Chapter one. By the end of this chapter, you will be able to move from the hazard rate to the survival function. Let T be the lifetime of a detector, in years, a continuous positive variable.",
+           "The density of T tells where failures happen over the whole life. Lina asks another question. For a detector that still works today, what is the risk that it fails right now?"]
+
+  - type: definition
+    style: tableau
+    perso_parle: false
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "taux de panne", en: "hazard rate"}
+    hypotheses:
+      fr: "Soit T une durée de vie de densité f et de fonction de survie S(t) = P(T > t).\nLe taux de panne (ou taux de hasard, ou force de mortalité) en t, là où S(t) > 0, est :"
+      en: "Let T be a lifetime with density f and survival function S(t) = P(T > t).\nThe hazard rate (or failure rate, or force of mortality) at t, where S(t) > 0, is:"
+    formule: 'h(t)=\dfrac{f(t)}{S(t)}'
+    lecture: {fr: "Risque de panne dans un petit délai dt, sachant T > t : environ h(t) × dt", en: "Risk of failure within a short time dt, given T > t: about h(t) × dt"}
+    voix:
+      fr: ["Définition. Soit T une durée de vie de densité f, et de fonction de survie S de t, égale à la probabilité que T dépasse t. Le taux de panne en t, là où S de t n'est pas nul, est h de t égale f de t divisé par S de t. On l'appelle aussi taux de hasard, et force de mortalité quand T est une durée de vie humaine.",
+           "En clair, h de t mesure le risque immédiat pour ce qui a survécu jusqu'à t. Pour un petit délai d t, la probabilité de tomber en panne dans ce délai, sachant qu'on fonctionne à l'instant t, vaut environ h de t fois d t. Démontrons-le."]
+      en: ["Definition. Let T be a lifetime with density f, and survival function S of t, equal to the probability that T exceeds t. The hazard rate at t, where S of t is not zero, is h of t equals f of t divided by S of t. It is also called the failure rate, and the force of mortality when T is a human lifetime.",
+           "Put simply, h of t measures the immediate risk for whatever has survived up to t. For a short time d t, the probability of failing within that time, given that it works at time t, is about h of t times d t. Let us prove it."]
+
+  - type: demonstration
+    titre: {fr: "DÉMONSTRATION", en: "PROOF"}
+    sous_titre: {fr: "le risque immédiat", en: "the immediate risk"}
+    enonce: {fr: "Vidéo 4 : P(A sachant B) = P(A et B) / P(B). Vidéo 14 : F' = f. Ici, D est un petit délai.", en: "Video 4: P(A given B) = P(A and B) / P(B). Video 14: F' = f. Here, D is a short time."}
+    lignes:
+      - {tex: {fr: 'P(t<T\leq t+D\,|\,T>t)=\dfrac{P(t<T\leq t+D)}{P(T>t)}=\dfrac{F(t+D)-F(t)}{S(t)}', en: 'P(t<T\leq t+D\,|\,T>t)=\dfrac{P(t<T\leq t+D)}{P(T>t)}=\dfrac{F(t+D)-F(t)}{S(t)}'}}
+      - {tex: '\dfrac{1}{D}\times\dfrac{F(t+D)-F(t)}{S(t)}\ \longrightarrow\ \dfrac{F\,^{\prime}(t)}{S(t)}=\dfrac{f(t)}{S(t)}=h(t)'}
+      - {tex: 'P(t<T\leq t+D\,|\,T>t)\approx h(t)\times D', encadre: true}
+    voix:
+      fr: ["Démonstration au tableau. On part de la probabilité conditionnelle de la vidéo quatre. Ici D désigne un petit délai.",
+           "Tomber en panne entre t et t plus D implique d'avoir survécu jusqu'à t, donc l'intersection est l'événement lui-même. Sa probabilité vaut F de t plus D moins F de t, et on divise par la survie S de t.",
+           "On divise par D. Quand D tend vers zéro, le taux d'accroissement de F tend vers sa dérivée, F prime de t, qui vaut la densité f de t, comme dans la vidéo quatorze. On obtient f sur S, c'est-à-dire h de t.",
+           "Donc, pour un petit délai D, la probabilité conditionnelle de panne vaut environ h de t fois D. Le taux de panne est un risque par unité de temps, pas une probabilité. C'est démontré."]
+      en: ["Proof on the board. We start from the conditional probability of video four. Here D stands for a short time.",
+           "Failing between t and t plus D implies having survived up to t, so the intersection is the event itself. Its probability is F of t plus D minus F of t, and we divide by the survival S of t.",
+           "We divide by D. When D goes to zero, the rate of change of F goes to its derivative, F prime of t, which equals the density f of t, as in video fourteen. We get f over S, that is h of t.",
+           "So, for a short time D, the conditional probability of failure is about h of t times D. The hazard rate is a risk per unit of time, not a probability. It is proven."]
+
+  - type: demonstration
+    titre: {fr: "DÉMONSTRATION", en: "PROOF"}
+    sous_titre: {fr: "la survie à partir du taux", en: "survival from the hazard rate"}
+    enonce: {fr: "Règle du lycée : la dérivée de ln(u) est u'/u. Le taux cumulé est H(t), l'aire sous h de 0 à t.", en: "High school rule: the derivative of ln(u) is u'/u. The cumulative hazard H(t) is the area under h from 0 to t."}
+    lignes:
+      - {tex: 'S(t)=1-F(t)\ \Rightarrow\ S\,^{\prime}(t)=-f(t)'}
+      - {tex: 'h(t)=f(t)/S(t)=-S\,^{\prime}(t)/S(t)=-\left(\ln S\right)^{\prime}(t)'}
+      - {tex: '\ln S(t)-\ln S(0)=-\int_0^t h(u)\,du\qquad S(0)=1,\ \ln 1=0'}
+      - {tex: 'S(t)=e^{-H(t)}\qquad H(t)=\int_0^t h(u)\,du', encadre: true}
+    voix:
+      fr: ["Démonstration au tableau. Nous allons retrouver la fonction de survie à partir du taux de panne. On utilise une règle de dérivation du lycée, la dérivée de logarithme de u vaut u prime sur u.",
+           "La survie vaut un moins F. En dérivant, S prime vaut moins F prime, c'est-à-dire moins f.",
+           "Donc le taux h, f sur S, vaut moins S prime sur S. Par la règle du lycée, c'est l'opposé de la dérivée de logarithme de S.",
+           "On intègre de zéro à t. L'intégrale d'une dérivée est la différence des valeurs aux bornes, logarithme de S de t moins logarithme de S de zéro. Au départ, tout fonctionne, S de zéro vaut un, et logarithme de un vaut zéro.",
+           "On prend l'exponentielle. S de t égale e puissance moins H de t, où H de t, le taux cumulé, est l'aire sous le taux de panne de zéro à t. Le taux de panne suffit pour connaître toute la loi. C'est démontré."]
+      en: ["Proof on the board. We will recover the survival function from the hazard rate. We use a high school differentiation rule, the derivative of the logarithm of u is u prime over u.",
+           "Survival equals one minus F. Differentiating, S prime equals minus F prime, that is minus f.",
+           "So the rate h, f over S, equals minus S prime over S. By the high school rule, it is minus the derivative of the logarithm of S.",
+           "We integrate from zero to t. The integral of a derivative is the difference of the values at the bounds, the logarithm of S of t minus the logarithm of S of zero. At the start, everything works, S of zero is one, and the logarithm of one is zero.",
+           "We take the exponential. S of t equals e to the power minus H of t, where H of t, the cumulative hazard, is the area under the hazard rate from zero to t. The hazard rate alone determines the whole distribution. It is proven."]
+
+  - type: vecto
+    titre: {fr: "EXEMPLE 1.1", en: "EXAMPLE 1.1"}
+    sous_titre: {fr: "un taux constant", en: "a constant rate"}
+    animation: taux_panne
+    donnees:
+      taux: {type: constante, lambda: 0.02}
+      t: [10]
+      t_max: 60
+    etapes: [[0, 0.3], [1, 0.2], [2, 0.3]]
+    perso: lina-joie
+    bulle: {fr: "Environ 82 % à dix ans !", en: "About 82% at ten years!"}
+    a_bulle: [3, 0.9]
+    voix:
+      fr: ["Exemple résolu. Un détecteur électronique ne s'use pas, son taux de panne est constant, zéro virgule zéro deux par an. En bas, la droite horizontale du taux.",
+           "L'aire dorée sous le taux, de zéro à dix ans, est un rectangle. Le taux cumulé vaut zéro virgule zéro deux fois dix, soit zéro virgule deux. En même temps, en haut, la survie se trace.",
+           "La survie à dix ans vaut e puissance moins zéro virgule deux, environ zéro virgule huit un huit sept. La courbe entière est e puissance moins zéro virgule zéro deux t.",
+           "C'est la fonction de survie de la loi exponentielle de paramètre zéro virgule zéro deux. Un taux constant donne une loi exponentielle, et réciproquement."]
+      en: ["Worked example. An electronic detector does not wear out, its hazard rate is constant, zero point zero two per year. At the bottom, the horizontal line of the rate.",
+           "The gold area under the rate, from zero to ten years, is a rectangle. The cumulative hazard is zero point zero two times ten, that is zero point two. At the same time, at the top, the survival curve is drawn.",
+           "Survival at ten years is e to the power minus zero point two, about zero point eight one eight seven. The whole curve is e to the power minus zero point zero two t.",
+           "It is the survival function of the exponential distribution with parameter zero point zero two. A constant rate gives an exponential distribution, and conversely."]
+
+  - type: calcul
+    titre: {fr: "EXEMPLE 1.2", en: "EXAMPLE 1.2"}
+    sous_titre: {fr: "moyenne et médiane", en: "mean and median"}
+    taille: 50
+    ecriture: main
+    lignes:
+      - {tex: {fr: 'S(t)=e^{-0{,}02\,t}\qquad f(t)=h(t)\times S(t)=0{,}02\times e^{-0{,}02\,t}', en: 'S(t)=e^{-0.02\,t}\qquad f(t)=h(t)\times S(t)=0.02\times e^{-0.02\,t}'}, a: [0, 0.4]}
+      - {tex: {fr: 'E(T)=\int_0^{+\infty}e^{-0{,}02\,t}\,dt=\dfrac{1}{0{,}02}=50\ \text{ans}', en: 'E(T)=\int_0^{+\infty}e^{-0.02\,t}\,dt=\dfrac{1}{0.02}=50\ \text{years}'}, a: [1, 0.3]}
+    resultat: {tex: {fr: 'e^{-0{,}02\,m}=\dfrac{1}{2}\ \Rightarrow\ m=\dfrac{\ln 2}{0{,}02}\approx 34{,}66\ \text{ans}', en: 'e^{-0.02\,m}=\dfrac{1}{2}\ \Rightarrow\ m=\dfrac{\ln 2}{0.02}\approx 34.66\ \text{years}'}, a: [2, 0.3]}
+    verification:
+      a: [2, 0.9]
+      bulle: {fr: "Médiane sous la moyenne !", en: "Median below the mean!"}
+    voix:
+      fr: ["Exemple résolu, à la main. Avec ce taux constant, la survie vaut e puissance moins zéro virgule zéro deux t. La densité s'obtient en multipliant le taux par la survie, puisque h égale f sur S. On retrouve la densité exponentielle de la vidéo neuf.",
+           "L'espérance est l'aire sous la survie, comme démontré dans la vidéo dix-neuf. Une primitive de e puissance moins zéro virgule zéro deux t est moins cinquante fois cette exponentielle. L'aire vaut un sur zéro virgule zéro deux, soit cinquante ans.",
+           "La médiane m est la durée où la survie vaut un demi. On prend le logarithme, m égale logarithme de deux sur zéro virgule zéro deux, environ trente-quatre virgule six six ans. La moitié des détecteurs lâchent avant trente-cinq ans, même si la moyenne est de cinquante."]
+      en: ["Worked example, by hand. With this constant rate, survival is e to the power minus zero point zero two t. The density is obtained by multiplying the rate by survival, since h equals f over S. We get back the exponential density of video nine.",
+           "The mean is the area under the survival curve, as proven in video nineteen. An antiderivative of e to the power minus zero point zero two t is minus fifty times this exponential. The area is one over zero point zero two, that is fifty years.",
+           "The median m is the time when survival equals one half. Taking the logarithm, m equals the logarithm of two over zero point zero two, about thirty-four point six six years. Half of the detectors fail before thirty-five years, even though the mean is fifty."]
+
+  - type: erreur
+    titre: {fr: "ERREUR FRÉQUENTE", en: "COMMON MISTAKE"}
+    bulle: {fr: "2 % par an, donc 20 % en dix ans ?", en: "2% a year, so 20% in ten years?"}
+    faux: {fr: 'P(T\leq 10)=0{,}02\times 10=0{,}20', en: 'P(T\leq 10)=0.02\times 10=0.20'}
+    explication: {fr: '\text{Le taux s’applique seulement aux survivants}', en: '\text{The rate only applies to survivors}'}
+    cartouche: {fr: "h(t) × dt n'est une probabilité que pour un petit délai. Sur dix ans, on passe par S = exp(-H). Un taux peut même dépasser 1.", en: "h(t) × dt is a probability only for a short time. Over ten years, use S = exp(-H). A rate can even exceed 1."}
+    correction: {fr: 'P(T\leq 10)=1-e^{-0{,}2}\approx 0{,}1813', en: 'P(T\leq 10)=1-e^{-0.2}\approx 0.1813'}
+    voix:
+      fr: ["Erreur fréquente, multiplier le taux par la durée. Beaucoup écrivent que la probabilité de panne en dix ans vaut zéro virgule zéro deux fois dix, soit vingt pour cent.",
+           "C'est faux. Chaque année, le taux ne s'applique qu'aux détecteurs encore en marche, qui sont de moins en moins nombreux. Le produit h fois d t n'est une probabilité que pour un délai très court. Sur dix ans, on passe par la survie, un moins e puissance moins zéro virgule deux, environ dix-huit virgule un trois pour cent."]
+      en: ["A common mistake is multiplying the rate by the duration. Many write that the probability of failure within ten years is zero point zero two times ten, that is twenty percent.",
+           "It is wrong. Each year, the rate only applies to the detectors still working, which are fewer and fewer. The product h times d t is a probability only for a very short time. Over ten years, we go through survival, one minus e to the power minus zero point two, about eighteen point one three percent."]
+
+  - type: exercice
+    sous_titre: {fr: "exercice 1.1 · application", en: "exercise 1.1 · direct application"}
+    pause: 8
+    enonce:
+      fr: "Taux de panne constant h(t) = 0,05 par an.\n(a) S(4) ? (b) E(T) ? (c) Médiane ?"
+      en: "Constant hazard rate h(t) = 0.05 per year.\n(a) S(4)? (b) E(T)? (c) Median?"
+    taille: 52
+    lignes:
+      - {tex: {fr: '(a)\ S(4)=e^{-0{,}05\times 4}=e^{-0{,}2}\approx 0{,}8187\qquad (b)\ E(T)=\dfrac{1}{0{,}05}=20', en: '(a)\ S(4)=e^{-0.05\times 4}=e^{-0.2}\approx 0.8187\qquad (b)\ E(T)=\dfrac{1}{0.05}=20'}, a: [1, 0.5]}
+    resultat: {tex: {fr: '(c)\ m=\dfrac{\ln 2}{0{,}05}\approx 13{,}86', en: '(c)\ m=\dfrac{\ln 2}{0.05}\approx 13.86'}}
+    voix:
+      fr: ["À toi ! Le taux de panne est constant, zéro virgule zéro cinq par an. Calcule la survie à quatre ans, la durée de vie moyenne, puis la médiane. Mets la vidéo sur pause.",
+           "Pour la question a, le taux cumulé vaut zéro virgule zéro cinq fois quatre, soit zéro virgule deux, et la survie e puissance moins zéro virgule deux, environ zéro virgule huit un huit sept. Pour la question b, l'aire sous la survie vaut un sur zéro virgule zéro cinq, soit vingt ans.",
+           "Pour la question c, logarithme de deux sur zéro virgule zéro cinq, environ treize virgule huit six ans."]
+      en: ["Your turn! The hazard rate is constant, zero point zero five per year. Compute survival at four years, the mean lifetime, then the median. Pause the video.",
+           "For question a, the cumulative hazard is zero point zero five times four, that is zero point two, and survival is e to the power minus zero point two, about zero point eight one eight seven. For question b, the area under the survival curve is one over zero point zero five, that is twenty years.",
+           "For question c, the logarithm of two over zero point zero five, about thirteen point eight six years."]
+
+  - type: exercice
+    sous_titre: {fr: "exercice 1.2 · type examen", en: "exercise 1.2 · exam style"}
+    pause: 8
+    enonce:
+      fr: "S(t) = 1 - t/100 pour t entre 0 et 100.\n(a) Taux de panne h(t) ? (b) h(50) et h(90) ? (c) E(T) ?"
+      en: "S(t) = 1 - t/100 for t between 0 and 100.\n(a) Hazard rate h(t)? (b) h(50) and h(90)? (c) E(T)?"
+    taille: 52
+    lignes:
+      - {tex: '(a)\ f(t)=-S\,^{\prime}(t)=\dfrac{1}{100}\qquad h(t)=\dfrac{1/100}{1-t/100}=\dfrac{1}{100-t}', a: [1, 0.4]}
+    resultat: {tex: {fr: '(b)\ h(50)=0{,}02\quad h(90)=0{,}1\qquad (c)\ E(T)=\int_0^{100}\left(1-\dfrac{t}{100}\right)dt=50', en: '(b)\ h(50)=0.02\quad h(90)=0.1\qquad (c)\ E(T)=\int_0^{100}\left(1-\dfrac{t}{100}\right)dt=50'}}
+    voix:
+      fr: ["Exercice de type examen. La survie vaut un moins t sur cent, pour t entre zéro et cent. Trouve le taux de panne, calcule-le à cinquante et à quatre-vingt-dix ans, puis l'espérance. Mets la vidéo sur pause.",
+           "Pour la question a, la densité vaut moins la dérivée de la survie, soit un centième. Le taux de panne vaut un centième divisé par un moins t sur cent. En multipliant en haut et en bas par cent, on obtient un sur cent moins t.",
+           "Pour la question b, h de cinquante vaut un cinquantième, zéro virgule zéro deux, et h de quatre-vingt-dix vaut un dixième. Le taux monte avec l'âge. Pour la question c, l'aire sous la survie est un triangle de base cent et de hauteur un, soit cinquante."]
+      en: ["Exam-style exercise. Survival equals one minus t over one hundred, for t between zero and one hundred. Find the hazard rate, compute it at fifty and at ninety years, then the mean. Pause the video.",
+           "For question a, the density is minus the derivative of survival, that is one hundredth. The hazard rate is one hundredth divided by one minus t over one hundred. Multiplying top and bottom by one hundred, we get one over one hundred minus t.",
+           "For question b, h of fifty is one fiftieth, zero point zero two, and h of ninety is one tenth. The rate rises with age. For question c, the area under the survival curve is a triangle with base one hundred and height one, that is fifty."]
+
+  # ------------------------------------------------------------------ chapitre 2 · survie conditionnelle
+  - type: scene
+    titre: {fr: "CHAPITRE 2", en: "CHAPTER 2"}
+    sous_titre: {fr: "survie conditionnelle et loi de Weibull", en: "conditional survival and Weibull"}
+    decor: bureau-assurance
+    decor_trace: true
+    ambiance: bureau
+    profondeur: 24
+    objets: [{nom: sablier, x: 1000, y: 650, hauteur: 200, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: andrea-presente, x: 330, hauteur: 560}, {nom: john-reflechi, x: 1600, hauteur: 560, a: [1, 0.0]}]
+    bulles: [{texte: {fr: "Un vieux détecteur, c'est plus risqué ?", en: "Is an old detector riskier?"}, x: 1280, y: 240, largeur: 460, a: [1, 0.2]}]
+    voix:
+      fr: ["Chapitre deux. À la fin de ce chapitre, tu sauras calculer une survie conditionnelle avec un taux qui varie. Pour un détecteur électronique, le taux est constant, et la loi exponentielle n'a pas de mémoire, comme dans la vidéo neuf.",
+           "Mais les vrais détecteurs, comme les humains, vieillissent. John veut savoir combien de temps tiendra un détecteur qui a déjà dix ans. Avec un taux qui monte, la réponse dépend de l'âge."]
+      en: ["Chapter two. By the end of this chapter, you will be able to compute a conditional survival with a changing rate. For an electronic detector, the rate is constant, and the exponential distribution is memoryless, as in video nine.",
+           "But real detectors, like humans, age. John wants to know how long a detector that is already ten years old will last. With a rising rate, the answer depends on the age."]
+
+  - type: definition
+    style: tableau
+    perso_parle: false
+    titre: {fr: "THÉORÈME", en: "THEOREM"}
+    sous_titre: {fr: "survie conditionnelle", en: "conditional survival"}
+    hypotheses:
+      fr: "Pour une durée de vie T de taux de panne h, tout âge t avec S(t) > 0 et toute durée s positive ou nulle :"
+      en: "For a lifetime T with hazard rate h, any age t with S(t) > 0 and any duration s of zero or more:"
+    formule: 'P(T>t+s\,|\,T>t)=\dfrac{S(t+s)}{S(t)}=e^{-\int_t^{t+s}h(u)\,du}'
+    lecture: {fr: "Seule compte l'aire sous le taux entre l'âge actuel et l'âge visé", en: "Only the area under the rate between the current age and the target age matters"}
+    voix:
+      fr: ["Théorème. Pour une durée de vie T de taux de panne h, pour tout âge t où la survie n'est pas nulle, et pour toute durée s positive, la probabilité de dépasser t plus s, sachant qu'on a dépassé t, vaut S de t plus s sur S de t. C'est aussi e puissance moins l'intégrale du taux entre t et t plus s.",
+           "En clair, le passé est acquis. Pour savoir si l'on tiendra encore s années, seule compte l'aire sous le taux de panne entre l'âge actuel et l'âge visé."]
+      en: ["Theorem. For a lifetime T with hazard rate h, for any age t where survival is not zero, and for any positive duration s, the probability of exceeding t plus s, given that t has been exceeded, equals S of t plus s over S of t. It is also e to the power minus the integral of the rate between t and t plus s.",
+           "Put simply, the past is settled. To know whether we will last s more years, only the area under the hazard rate between the current age and the target age matters."]
+
+  - type: demonstration
+    titre: {fr: "DÉMONSTRATION", en: "PROOF"}
+    sous_titre: {fr: "survie conditionnelle", en: "conditional survival"}
+    enonce: {fr: "Vidéo 4 : probabilité conditionnelle ; chapitre 1 : S(t) = exp(-H(t)).", en: "Video 4: conditional probability; chapter 1: S(t) = exp(-H(t))."}
+    lignes:
+      - {tex: {fr: '\{T>t+s\}\subset\{T>t\}\ \Rightarrow\ P(T>t+s\,|\,T>t)=\dfrac{P(T>t+s)}{P(T>t)}=\dfrac{S(t+s)}{S(t)}', en: '\{T>t+s\}\subset\{T>t\}\ \Rightarrow\ P(T>t+s\,|\,T>t)=\dfrac{P(T>t+s)}{P(T>t)}=\dfrac{S(t+s)}{S(t)}'}}
+      - {tex: '=\dfrac{e^{-H(t+s)}}{e^{-H(t)}}=e^{-\left(H(t+s)-H(t)\right)}=e^{-\int_t^{t+s}h(u)\,du}', encadre: true}
+      - {tex: {fr: 'h=\lambda\ \text{constant}\ :\ e^{-\lambda\times s}=S(s)\ \text{(absence de mémoire, vidéo 9)}', en: 'h=\lambda\ \text{constant}:\ e^{-\lambda\times s}=S(s)\ \text{(memoryless, video 9)}'}}
+    voix:
+      fr: ["Démonstration au tableau. On part de la probabilité conditionnelle de la vidéo quatre, et de la formule S égale e puissance moins H du chapitre un.",
+           "Dépasser t plus s implique de dépasser t. L'intersection des deux événements est donc l'événement T supérieur à t plus s, et la probabilité conditionnelle vaut S de t plus s sur S de t.",
+           "On remplace chaque survie par son exponentielle. Le quotient de deux exponentielles est l'exponentielle de la différence, H de t plus s moins H de t. Cette différence d'aires est l'aire sous le taux entre t et t plus s.",
+           "Si le taux est constant, égal à lambda, cette aire vaut lambda fois s, quel que soit l'âge t. On retrouve S de s, l'absence de mémoire de la loi exponentielle. Dès que le taux varie, l'âge compte. C'est démontré."]
+      en: ["Proof on the board. We start from the conditional probability of video four, and the formula S equals e to the power minus H from chapter one.",
+           "Exceeding t plus s implies exceeding t. So the intersection of the two events is the event T greater than t plus s, and the conditional probability is S of t plus s over S of t.",
+           "We replace each survival by its exponential. The ratio of two exponentials is the exponential of the difference, H of t plus s minus H of t. This difference of areas is the area under the rate between t and t plus s.",
+           "If the rate is constant, equal to lambda, this area is lambda times s, whatever the age t. We get back S of s, the memoryless property of the exponential distribution. As soon as the rate changes, age matters. It is proven."]
+
+  - type: vecto
+    titre: {fr: "EXEMPLE 2.1", en: "EXAMPLE 2.1"}
+    sous_titre: {fr: "un taux par paliers", en: "a piecewise rate"}
+    animation: taux_panne
+    donnees:
+      taux: {type: paliers, bornes: [10], valeurs: [0.01, 0.03]}
+      t: [10, 20]
+      t_max: 60
+    etapes: [[0, 0.3], [1, 0.3], [2, 0.3], [3, 0.3]]
+    perso: john-joie
+    bulle: {fr: "74 %, pas 90 % !", en: "74%, not 90%!"}
+    a_bulle: [4, 0.5]
+    voix:
+      fr: ["Exemple résolu. Un modèle de détecteur a un taux de zéro virgule zéro un par an pendant ses dix premières années, puis de zéro virgule zéro trois ensuite. En bas, le taux fait une marche à dix ans.",
+           "L'aire dorée de zéro à dix est un rectangle, zéro virgule zéro un fois dix, soit zéro virgule un. C'est le taux cumulé à dix ans.",
+           "La survie à dix ans vaut e puissance moins zéro virgule un, environ zéro virgule neuf zéro quatre huit. Après dix ans, la courbe de survie descend plus vite.",
+           "Un détecteur a déjà dix ans. L'aire orange, entre dix et vingt, vaut zéro virgule zéro trois fois dix, soit zéro virgule trois. La probabilité qu'il tienne jusqu'à vingt ans vaut e puissance moins zéro virgule trois, environ zéro virgule sept quatre zéro huit.",
+           "Un détecteur neuf, lui, avait quatre-vingt-dix pour cent de chances de tenir dix ans. À dix ans, il ne lui reste que soixante-quatorze pour cent de chances de tenir dix ans de plus."]
+      en: ["Worked example. A detector model has a rate of zero point zero one per year for its first ten years, then zero point zero three afterwards. At the bottom, the rate steps up at ten years.",
+           "The gold area from zero to ten is a rectangle, zero point zero one times ten, that is zero point one. It is the cumulative hazard at ten years.",
+           "Survival at ten years is e to the power minus zero point one, about zero point nine zero four eight. After ten years, the survival curve falls faster.",
+           "A detector is already ten years old. The orange area, between ten and twenty, is zero point zero three times ten, that is zero point three. The probability that it lasts until twenty is e to the power minus zero point three, about zero point seven four zero eight.",
+           "A new detector had a ninety percent chance of lasting ten years. At ten years old, it only has a seventy-four percent chance of lasting ten more."]
+
+  - type: erreur
+    titre: {fr: "ERREUR FRÉQUENTE", en: "COMMON MISTAKE"}
+    bulle: {fr: "Toujours sans mémoire ?", en: "Always memoryless?"}
+    faux: {fr: 'P(T>20\,|\,T>10)=S(10)\approx 0{,}90', en: 'P(T>20\,|\,T>10)=S(10)\approx 0.90'}
+    explication: {fr: '\text{L’absence de mémoire exige un taux constant}', en: '\text{Memorylessness requires a constant rate}'}
+    cartouche: {fr: "Avec un taux qui varie, on intègre le taux entre l'âge atteint et l'âge visé, pas depuis zéro.", en: "With a changing rate, integrate the rate between the age reached and the target age, not from zero."}
+    correction: {fr: 'P(T>20\,|\,T>10)=e^{-\int_{10}^{20}h}=e^{-0{,}3}\approx 0{,}7408', en: 'P(T>20\,|\,T>10)=e^{-\int_{10}^{20}h}=e^{-0.3}\approx 0.7408'}
+    voix:
+      fr: ["Erreur fréquente, appliquer l'absence de mémoire à n'importe quelle loi. Beaucoup écrivent que la probabilité de tenir encore dix ans, à dix ans, est la même que pour un détecteur neuf, zéro virgule neuf zéro quatre huit.",
+           "C'est faux. L'absence de mémoire n'est vraie que pour un taux constant. Ici le taux a triplé après dix ans, il faut intégrer le taux entre dix et vingt, ce qui donne zéro virgule sept quatre zéro huit."]
+      en: ["A common mistake is applying the memoryless property to any distribution. Many write that the probability of lasting ten more years, at age ten, is the same as for a new detector, zero point nine zero four eight.",
+           "It is wrong. Memorylessness is true only for a constant rate. Here the rate tripled after ten years, so we must integrate the rate between ten and twenty, which gives zero point seven four zero eight."]
+
+  - type: definition
+    style: tableau
+    perso_parle: false
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "loi de Weibull", en: "Weibull distribution"}
+    hypotheses:
+      fr: "T suit la loi de Weibull de paramètres tau > 0 (forme) et thêta > 0 (échelle) si, pour t positif ou nul,\nsa survie est S(t) = exp(-(t/thêta)^tau), soit un taux cumulé H(t) = (t/thêta)^tau. Son taux de panne est h = H' :"
+      en: "T follows the Weibull distribution with parameters tau > 0 (shape) and theta > 0 (scale) if, for t of zero or more,\nits survival is S(t) = exp(-(t/theta)^tau), that is a cumulative hazard H(t) = (t/theta)^tau. Its hazard rate is h = H':"
+    formule: 'h(t)=\dfrac{\tau\times t^{\,\tau-1}}{\theta^{\,\tau}}'
+    lecture: {fr: "tau = 1 : exponentielle ; tau > 1 : usure ; tau < 1 : rodage", en: "tau = 1: exponential; tau > 1: wear; tau < 1: burn-in"}
+    voix:
+      fr: ["Définition. T suit la loi de Weibull de paramètres tau, la forme, et thêta, l'échelle, tous deux positifs, si sa survie vaut e puissance moins t sur thêta, le tout puissance tau. Son taux cumulé vaut donc t sur thêta puissance tau. Le taux cumulé est l'aire sous h, donc sa dérivée est h, comme F prime égale f dans la vidéo quatorze. En dérivant t puissance tau sur thêta puissance tau, on obtient tau t puissance tau moins un, sur thêta puissance tau.",
+           "En clair, avec tau égal à un, le taux est constant, c'est la loi exponentielle. Avec tau plus grand que un, le taux monte, c'est l'usure. Avec tau plus petit que un, il baisse, c'est le rodage des pièces neuves."]
+      en: ["Definition. T follows the Weibull distribution with parameters tau, the shape, and theta, the scale, both positive, if its survival is e to the power minus t over theta, all to the power tau. So its cumulative hazard is t over theta to the power tau. The cumulative hazard is the area under h, so its derivative is h, just as F prime equals f in video fourteen. Differentiating t to the power tau over theta to the power tau, we get tau t to the power tau minus one, over theta to the power tau.",
+           "Put simply, with tau equal to one, the rate is constant, it is the exponential distribution. With tau greater than one, the rate rises, it is wear. With tau less than one, it falls, it is the burn-in of new parts."]
+
+  - type: qcm
+    sous_titre: {fr: "exercice 2.1 · reconnaître", en: "exercise 2.1 · recognise"}
+    pause: 8
+    enonce:
+      fr: "Pour quel taux de panne a-t-on P(T > t + 5 sachant T > t) = P(T > 5) pour tout âge t ?"
+      en: "For which hazard rate do we have P(T > t + 5 given T > t) = P(T > 5) for every age t?"
+    choix:
+      - {fr: "h(t) = 0,001 × t", en: "h(t) = 0.001 × t"}
+      - {fr: "Weibull avec tau = 2", en: "Weibull with tau = 2"}
+      - {fr: "h(t) = 0,03 pour tout t", en: "h(t) = 0.03 for all t"}
+      - {fr: "Paliers 0,01 puis 0,03", en: "Steps 0.01 then 0.03"}
+    bonne: 2
+    barrer: [{choix: 0, a: [1, 0.25]}, {choix: 1, a: [1, 0.55]}, {choix: 3, a: [1, 0.85]}]
+    a_bonne: [2, 0.3]
+    voix:
+      fr: ["À toi ! Pour quel taux de panne la probabilité de tenir encore cinq ans est-elle la même à tout âge ? Mets la vidéo sur pause.",
+           "Le taux linéaire, la loi de Weibull avec tau égal à deux et le taux par paliers varient avec l'âge. L'aire sous le taux entre t et t plus cinq dépend alors de t.",
+           "La bonne réponse est la c. Avec un taux constant, l'aire vaut zéro virgule zéro trois fois cinq à tout âge. C'est l'absence de mémoire de la loi exponentielle."]
+      en: ["Your turn! For which hazard rate is the probability of lasting five more years the same at every age? Pause the video.",
+           "The linear rate, the Weibull distribution with tau equal to two and the piecewise rate all change with age. The area under the rate between t and t plus five then depends on t.",
+           "The correct answer is c. With a constant rate, the area is zero point zero three times five at every age. It is the memoryless property of the exponential distribution."]
+
+  - type: exercice
+    sous_titre: {fr: "exercice 2.2 · type examen", en: "exercise 2.2 · exam style"}
+    pause: 8
+    enonce:
+      fr: "T suit la loi de Weibull, tau = 2 et thêta = 10.\n(a) S(5) ? (b) h(5) ? (c) P(T > 10 sachant T > 5) ?"
+      en: "T follows the Weibull distribution, tau = 2 and theta = 10.\n(a) S(5)? (b) h(5)? (c) P(T > 10 given T > 5)?"
+    taille: 52
+    lignes:
+      - {tex: {fr: '(a)\ S(5)=e^{-(5/10)^2}=e^{-0{,}25}\approx 0{,}7788\qquad (b)\ h(5)=\dfrac{2\times 5}{10^2}=0{,}1', en: '(a)\ S(5)=e^{-(5/10)^2}=e^{-0.25}\approx 0.7788\qquad (b)\ h(5)=\dfrac{2\times 5}{10^2}=0.1'}, a: [1, 0.5]}
+    resultat: {tex: {fr: '(c)\ \dfrac{S(10)}{S(5)}=\dfrac{e^{-1}}{e^{-0{,}25}}=e^{-0{,}75}\approx 0{,}4724', en: '(c)\ \dfrac{S(10)}{S(5)}=\dfrac{e^{-1}}{e^{-0.25}}=e^{-0.75}\approx 0.4724'}}
+    voix:
+      fr: ["Exercice de type examen. T suit la loi de Weibull de forme deux et d'échelle dix. Calcule la survie à cinq ans, le taux de panne à cinq ans, puis la probabilité de dépasser dix ans sachant qu'on a dépassé cinq ans. Mets la vidéo sur pause.",
+           "Pour la question a, cinq sur dix au carré vaut zéro virgule vingt-cinq, et la survie vaut e puissance moins zéro virgule vingt-cinq, environ zéro virgule sept sept huit huit. Pour la question b, deux fois cinq sur dix au carré, soit zéro virgule un.",
+           "Pour la question c, la survie à dix ans vaut e puissance moins un. On divise par la survie à cinq ans, et on obtient e puissance moins zéro virgule soixante-quinze, environ zéro virgule quatre sept deux quatre."]
+      en: ["Exam-style exercise. T follows the Weibull distribution with shape two and scale ten. Compute survival at five years, the hazard rate at five years, then the probability of exceeding ten years given that five years have been exceeded. Pause the video.",
+           "For question a, five over ten squared is zero point two five, and survival is e to the power minus zero point two five, about zero point seven seven eight eight. For question b, two times five over ten squared, that is zero point one.",
+           "For question c, survival at ten years is e to the power minus one. We divide by survival at five years, and we get e to the power minus zero point seven five, about zero point four seven two four."]
+
+  - type: vecto
+    titre: {fr: "CORRECTION ANIMÉE", en: "ANIMATED SOLUTION"}
+    sous_titre: {fr: "Weibull, tau = 2 et thêta = 10", en: "Weibull, tau = 2 and theta = 10"}
+    animation: taux_panne
+    donnees:
+      taux: {type: weibull, tau: 2, theta: 10}
+      t: [5, 10]
+      t_max: 25
+    etapes: [[0, 0.3], [1, 0.3], [2, 0.3], [3, 0.3]]
+    perso: andrea-pouce
+    bulle: {fr: "L'usure se voit sur le taux !", en: "Wear shows on the rate!"}
+    a_bulle: [3, 0.9]
+    voix:
+      fr: ["Voyons cette correction. En bas, le taux de la loi de Weibull de forme deux est une droite qui part de zéro, deux t sur cent. Le risque monte avec l'âge.",
+           "L'aire dorée de zéro à cinq est un triangle, de base cinq et de hauteur zéro virgule un. Elle vaut zéro virgule vingt-cinq, le taux cumulé.",
+           "En haut, la survie à cinq ans vaut e puissance moins zéro virgule vingt-cinq, environ zéro virgule sept sept huit huit. La courbe plonge ensuite, car le taux grandit.",
+           "L'aire orange, entre cinq et dix, vaut un moins zéro virgule vingt-cinq, soit zéro virgule soixante-quinze. La survie conditionnelle vaut e puissance moins zéro virgule soixante-quinze, environ zéro virgule quatre sept deux quatre."]
+      en: ["Let us see this solution. At the bottom, the rate of the Weibull distribution with shape two is a straight line starting from zero, two t over one hundred. The risk rises with age.",
+           "The gold area from zero to five is a triangle, with base five and height zero point one. It equals zero point two five, the cumulative hazard.",
+           "At the top, survival at five years is e to the power minus zero point two five, about zero point seven seven eight eight. The curve then plunges, because the rate grows.",
+           "The orange area, between five and ten, is one minus zero point two five, that is zero point seven five. The conditional survival is e to the power minus zero point seven five, about zero point four seven two four."]
+
+  # ------------------------------------------------------------------ synthèse (question d'ouverture)
+  - type: exercice
+    sous_titre: {fr: "synthèse · type examen", en: "review · exam style"}
+    pause: 8
+    enonce:
+      fr: "Taux de panne (par an) : h(t) = 0,02 + 0,001 × t.\n(a) P(T > 10) ? (b) P(T > 20 sachant T > 10) ?"
+      en: "Hazard rate (per year): h(t) = 0.02 + 0.001 × t.\n(a) P(T > 10)? (b) P(T > 20 given T > 10)?"
+    taille: 48
+    lignes:
+      - {tex: {fr: '(a)\ H(10)=0{,}02\times 10+0{,}001\times\dfrac{10^2}{2}=0{,}25\qquad S(10)=e^{-0{,}25}\approx 0{,}7788', en: '(a)\ H(10)=0.02\times 10+0.001\times\dfrac{10^2}{2}=0.25\qquad S(10)=e^{-0.25}\approx 0.7788'}, a: [1, 0.3]}
+      - {tex: {fr: '(b)\ \int_{10}^{20}h=0{,}02\times 10+0{,}001\times\dfrac{20^2-10^2}{2}=0{,}2+0{,}15=0{,}35', en: '(b)\ \int_{10}^{20}h=0.02\times 10+0.001\times\dfrac{20^2-10^2}{2}=0.2+0.15=0.35'}, a: [2, 0.2]}
+    resultat: {tex: {fr: 'P(T>20\,|\,T>10)=e^{-0{,}35}\approx 0{,}7047', en: 'P(T>20\,|\,T>10)=e^{-0.35}\approx 0.7047'}}
+    voix:
+      fr: ["Exercice de synthèse, c'est la question du début. Le taux de panne d'un détecteur vaut zéro virgule zéro deux plus zéro virgule zéro zéro un fois t, par an. Quelle est la probabilité qu'il fonctionne encore à dix ans ? Et s'il a déjà dix ans, qu'il tienne jusqu'à vingt ans ? Mets la vidéo sur pause.",
+           "Pour la question a, une primitive du taux est zéro virgule zéro deux t plus zéro virgule zéro zéro un fois t carré sur deux. À dix ans, cela fait zéro virgule deux plus zéro virgule zéro cinq, soit zéro virgule vingt-cinq. La survie vaut e puissance moins zéro virgule vingt-cinq, environ zéro virgule sept sept huit huit.",
+           "Pour la question b, on intègre le taux entre dix et vingt. La partie constante donne zéro virgule deux. La partie linéaire donne zéro virgule zéro zéro un fois, quatre cents moins cent, sur deux, soit zéro virgule quinze. L'aire vaut zéro virgule trente-cinq.",
+           "La probabilité vaut e puissance moins zéro virgule trente-cinq, environ zéro virgule sept zéro quatre sept. Un détecteur de dix ans a moins de chances de tenir dix ans de plus qu'un détecteur neuf."]
+      en: ["Review exercise, this is the question from the start. The hazard rate of a detector is zero point zero two plus zero point zero zero one times t, per year. What is the probability that it still works at ten years? And if it is already ten years old, that it lasts until twenty? Pause the video.",
+           "For question a, an antiderivative of the rate is zero point zero two t plus zero point zero zero one times t squared over two. At ten years, this gives zero point two plus zero point zero five, that is zero point two five. Survival is e to the power minus zero point two five, about zero point seven seven eight eight.",
+           "For question b, we integrate the rate between ten and twenty. The constant part gives zero point two. The linear part gives zero point zero zero one times, four hundred minus one hundred, over two, that is zero point one five. The area is zero point three five.",
+           "The probability is e to the power minus zero point three five, about zero point seven zero four seven. A ten-year-old detector is less likely to last ten more years than a new one."]
+
+  # ------------------------------------------------------------------ clôture
+  - type: scene
+    titre: {fr: "RÉSUMÉ", en: "SUMMARY"}
+    x_liste: 640
+    liste:
+      - {texte: {fr: "Taux de panne : h = f/S, risque immédiat des survivants", en: "Hazard rate: h = f/S, immediate risk of survivors"}, a: [0, 0.3]}
+      - {texte: {fr: "Survie : S(t) = exp(-H(t)), H = aire sous h", en: "Survival: S(t) = exp(-H(t)), H = area under h"}, a: [0, 0.9]}
+      - {texte: {fr: "Taux constant = loi exponentielle, sans mémoire", en: "Constant rate = exponential, memoryless"}, a: [1, 0.2]}
+      - {texte: {fr: "P(T > t + s sachant T > t) = exp(-aire de h entre t et t + s)", en: "P(T > t + s given T > t) = exp(-area of h from t to t + s)"}, a: [2, 0.2]}
+    persos: [{nom: andrea-rire, x: 330, hauteur: 540}]
+    voix:
+      fr: ["Résumons. Le taux de panne est la densité divisée par la survie. C'est le risque immédiat de panne pour ce qui fonctionne encore. La survie vaut e puissance moins le taux cumulé, l'aire sous le taux.",
+           "Un taux constant correspond à la loi exponentielle, sans mémoire. La loi de Weibull modélise l'usure ou le rodage.",
+           "Sachant qu'on a atteint l'âge t, la probabilité de tenir encore s années est e puissance moins l'aire sous le taux entre t et t plus s."]
+      en: ["Let us sum up. The hazard rate is the density divided by survival. It is the immediate risk of failure for whatever still works. Survival equals e to the power minus the cumulative hazard, the area under the rate.",
+           "A constant rate corresponds to the exponential distribution, which is memoryless. The Weibull distribution models wear or burn-in.",
+           "Given that age t has been reached, the probability of lasting s more years is e to the power minus the area under the rate between t and t plus s."]
+
+  - type: retenir
+    bruitages: [{nom: jingle, a: [2, 1.0, 0.4], volume: 2.5}]
+    pause_fin: 3.0
+    formule: 'h(t)=\dfrac{f(t)}{S(t)}\qquad S(t)=e^{-\int_0^t h(u)\,du}'
+    phrase:
+      fr: "Le taux de panne donne toute la loi : la survie est l'exponentielle de moins l'aire sous le taux."
+      en: "The hazard rate gives the whole distribution: survival is the exponential of minus the area under the rate."
+    bulle: {fr: "Ta réponse en commentaire !", en: "Your answer in the comments!"}
+    suite: {fr: "Vidéo 26 : Problèmes de synthèse pour l'examen P (2)", en: "Video 26: Review problems for Exam P (2)"}
+    voix:
+      fr: ["À retenir, le taux de panne donne toute la loi. La survie est l'exponentielle de moins l'aire sous le taux, et la survie conditionnelle utilise seulement l'aire entre l'âge atteint et l'âge visé.",
+           "Et toi, voici ta question. Avec un taux de panne constant de zéro virgule zéro quatre par an, quelle est la durée de vie moyenne d'un détecteur ? Dis-le en commentaire ! Si cet épisode t'a aidé, clique sur j'aime, partage la vidéo et abonne-toi pour suivre le parcours probabilités.",
+           "Merci d'avoir suivi cet épisode, et bravo d'être allé jusqu'au bout ! Dans la prochaine vidéo, on rassemble tout dans une nouvelle série de problèmes de synthèse pour l'examen P. Merci de m'avoir suivi, et à très bientôt !"]
+      en: ["Key takeaway, the hazard rate gives the whole distribution. Survival is the exponential of minus the area under the rate, and conditional survival uses only the area between the age reached and the target age.",
+           "Now here is your question. With a constant hazard rate of zero point zero four per year, what is the mean lifetime of a detector? Tell us in the comments! If this episode helped you, like the video, share it and subscribe to follow the probability path.",
+           "Thanks for watching this episode, and well done for making it to the end! In the next video, we bring everything together in a new set of review problems for Exam P. Thank you for watching, and see you very soon!"]
+
+verifier:
+  - {expression: "exp(-0.02 * 10)", attendu: 0.8187, tolerance: 0.00005, libelle: "Ex. 1.1 : S(10)"}
+  - {expression: "1 / 0.02", attendu: 50, tolerance: 0.0000001, libelle: "Ex. 1.2 : E(T)"}
+  - {expression: "log(2) / 0.02", attendu: 34.66, tolerance: 0.005, libelle: "Ex. 1.2 : médiane"}
+  - {expression: "1 - exp(-0.2)", attendu: 0.1813, tolerance: 0.00005, libelle: "Erreur : P(T <= 10)"}
+  - {expression: "exp(-0.05 * 4)", attendu: 0.8187, tolerance: 0.00005, libelle: "Exercice 1.1 a"}
+  - {expression: "1 / 0.05", attendu: 20, tolerance: 0.0000001, libelle: "Exercice 1.1 b"}
+  - {expression: "log(2) / 0.05", attendu: 13.86, tolerance: 0.005, libelle: "Exercice 1.1 c"}
+  - {expression: "1 / (100 - 50)", attendu: 0.02, tolerance: 0.0000001, libelle: "Exercice 1.2 : h(50)"}
+  - {expression: "1 / (100 - 90)", attendu: 0.1, tolerance: 0.0000001, libelle: "Exercice 1.2 : h(90)"}
+  - {expression: "100 - 100**2 / 200", attendu: 50, tolerance: 0.0000001, libelle: "Exercice 1.2 : E(T)"}
+  - {expression: "exp(-0.01 * 10)", attendu: 0.9048, tolerance: 0.00005, libelle: "Ex. 2.1 : S(10)"}
+  - {expression: "exp(-0.03 * 10)", attendu: 0.7408, tolerance: 0.00005, libelle: "Ex. 2.1 : P(T > 20 | T > 10)"}
+  - {expression: "exp(-(5 / 10)**2)", attendu: 0.7788, tolerance: 0.00005, libelle: "Exercice 2.2 a"}
+  - {expression: "2 * 5 / 10**2", attendu: 0.1, tolerance: 0.0000001, libelle: "Exercice 2.2 b"}
+  - {expression: "exp(-1) / exp(-0.25)", attendu: 0.4724, tolerance: 0.00005, libelle: "Exercice 2.2 c"}
+  - {expression: "0.02 * 10 + 0.001 * 10**2 / 2", attendu: 0.25, tolerance: 0.0000001, libelle: "Synthèse : H(10)"}
+  - {expression: "exp(-0.25)", attendu: 0.7788, tolerance: 0.00005, libelle: "Synthèse a"}
+  - {expression: "0.02 * 10 + 0.001 * (20**2 - 10**2) / 2", attendu: 0.35, tolerance: 0.0000001, libelle: "Synthèse : aire de 10 à 20"}
+  - {expression: "exp(-0.35)", attendu: 0.7047, tolerance: 0.00005, libelle: "Synthèse b"}
+  - {expression: "1 / 0.04", attendu: 25, tolerance: 0.0000001, libelle: "Question au public"}

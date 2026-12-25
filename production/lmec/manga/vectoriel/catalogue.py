@@ -930,6 +930,67 @@ def convolution(d: dict) -> int:
     return 4 if "formule" in d else 3
 
 
+def _nb(v):
+    return isinstance(v, (int, float)) and not isinstance(v, bool)
+
+
+def taux_cumule(tx: dict, t: float) -> float:
+    """Taux cumulé H(t) = intégrale de 0 à t du taux de panne h (forme exacte, partagée avec l'animation)."""
+    if tx["type"] == "constante":
+        return tx["lambda"] * t
+    if tx["type"] == "lineaire":
+        return tx["a"] * t + tx["b"] * t * t / 2
+    if tx["type"] == "weibull":
+        return (t / tx["theta"]) ** tx["tau"]
+    tot, deb = 0.0, 0.0
+    for fin, v in zip(list(tx["bornes"]) + [math.inf], tx["valeurs"]):
+        if t <= deb:
+            break
+        tot += v * (min(t, fin) - deb)
+        deb = fin
+    return tot
+
+
+def _taux(tx):
+    m = "vecto taux_panne : « taux » = {type: constante, lambda} | {type: lineaire, a, b} | {type: weibull, tau, theta} | {type: paliers, bornes, valeurs}"
+    if not isinstance(tx, dict) or tx.get("type") not in ("constante", "lineaire", "weibull", "paliers"):
+        raise PageInvalide(m)
+    ty = tx["type"]
+    if ty == "constante" and not (_nb(tx.get("lambda")) and 0.001 <= tx["lambda"] <= 10):
+        raise PageInvalide("vecto taux_panne : taux constant, lambda de 0,001 à 10")
+    if ty == "lineaire" and not (_nb(tx.get("a")) and _nb(tx.get("b")) and tx["a"] >= 0 and tx["b"] >= 0
+                                 and tx["a"] + tx["b"] > 0 and tx["a"] <= 10 and tx["b"] <= 10):
+        raise PageInvalide("vecto taux_panne : taux linéaire a + b t, a et b de 0 à 10, non tous deux nuls")
+    if ty == "weibull" and not (_nb(tx.get("tau")) and _nb(tx.get("theta")) and 1 <= tx["tau"] <= 5
+                                and 0 < tx["theta"] <= 10000):
+        raise PageInvalide("vecto taux_panne : Weibull, tau de 1 à 5 et theta positif")
+    if ty == "paliers":
+        b, v = tx.get("bornes"), tx.get("valeurs")
+        if (not isinstance(b, list) or not isinstance(v, list) or not 1 <= len(b) <= 4 or len(v) != len(b) + 1
+                or not all(_nb(x) and x > 0 for x in b) or b != sorted(b) or len(set(b)) != len(b)
+                or not all(_nb(x) and 0 < x <= 10 for x in v)):
+            raise PageInvalide("vecto taux_panne : paliers, 1 à 4 bornes croissantes et une valeur de plus (0 à 10)")
+
+
+def taux_panne(d: dict) -> int:
+    """Taux de panne h(t) (« taux » : constante, lineaire a + b t, weibull tau theta ou paliers) : en bas la
+    courbe de h ; l'aire dorée sous h de 0 à « t » [t1] balayée, qui vaut le taux cumulé H(t1) ; en haut la
+    survie S(t) = exp(-H(t)) tracée en même temps, avec S(t1) ; avec « t » = [t1, t2], l'aire entre t1 et t2 et
+    la survie conditionnelle P(T > t2 | T > t1) = exp(-(H(t2) - H(t1))). Étapes : taux ; aire cumulée ; survie ;
+    [conditionnelle]."""
+    _exiger(d, "taux", "t")
+    _taux(d["taux"])
+    t = d["t"]
+    if not isinstance(t, list) or not 1 <= len(t) <= 2 or not all(_nb(v) and v > 0 for v in t) or t != sorted(t) \
+            or len(set(t)) != len(t):
+        raise PageInvalide("vecto taux_panne : « t » = [t1] ou [t1, t2] croissants et positifs")
+    if taux_cumule(d["taux"], t[-1]) > 6:
+        raise PageInvalide("vecto taux_panne : survie trop faible en t (taux cumulé au plus 6)")
+    if "t_max" in d and not (_nb(d["t_max"]) and d["t_max"] > t[-1]):
+        raise PageInvalide("vecto taux_panne : « t_max » au-delà de t")
+    return 4 if len(t) == 2 else 3
+
+
 ANIMATIONS = {f.__name__: f for f in (axe_tronque, double_echelle, surface, puissances_10, somme, ecarts_moyenne,
                                        fraction_grille, histogramme, evenements, deux_des, frequence, arbre_choix,
                                        cases_choix, venn, anniversaires, tableau_croise, arbre_proba, loi_discrete,
@@ -937,4 +998,5 @@ ANIMATIONS = {f.__name__: f for f in (axe_tronque, double_echelle, surface, puis
                                        esperance_totale, repartition, fgm, integrale_double, ordre, paiement,
                                        portefeuille, croissance, actualisation, fractionnement, perpetuite,
                                        amortissement, prix_rendement, arbre_bayes, binomiale_poisson,
-                                       mediane_moyenne, densite_survie, grands_nombres, convolution)}
+                                       mediane_moyenne, densite_survie, grands_nombres, convolution,
+                                       taux_panne)}
