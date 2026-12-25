@@ -1,0 +1,371 @@
+1
+00:00:03,000 --> 00:00:13,807
+Hello and welcome to the Actu-Basics actuarial path! With John, our actuary, we continue the module on probability for insurance.
+
+2
+00:00:14,107 --> 00:00:22,902
+At Actu-Basics Insurance, a fictional company, Marvette is preparing next year's claims budget for a home insurance portfolio.
+
+3
+00:00:23,202 --> 00:00:31,925
+She knows neither the number of claims nor the amount of each one. Two kinds of chance add up. How can she compute the aggregate loss?
+
+4
+00:00:32,225 --> 00:00:42,724
+John shows her how to combine frequency and severity. In this session, we prove together on the blackboard the mean and the variance of the aggregate loss.
+
+5
+00:00:43,724 --> 00:01:01,376
+By the end of this video, you will solve this exam-style problem. The number of claims follows a Poisson distribution with mean forty. Each claim costs one thousand euros with probability zero point eight, or six thousand euros with probability zero point two.
+
+6
+00:01:01,676 --> 00:01:12,204
+What is, approximately, the probability that the year's aggregate loss exceeds one hundred and ten thousand euros? We will solve it together at the end.
+
+7
+00:01:13,204 --> 00:01:29,807
+For this session, you need the law of total probability from video eight, the expected value, variance, binomial and Poisson distributions from video nine, the exponential distribution from video ten, and the normal distribution from video eleven.
+
+8
+00:01:30,807 --> 00:01:33,463
+Here are the four chapters of this session.
+
+9
+00:01:33,763 --> 00:01:36,867
+One, the aggregate loss and its mean.
+
+10
+00:01:37,167 --> 00:01:40,138
+Two, the variance of the aggregate loss.
+
+11
+00:01:40,438 --> 00:01:43,402
+Three, the compound Poisson model.
+
+12
+00:01:43,702 --> 00:01:47,606
+Four, the probability of a very expensive year.
+
+13
+00:01:48,606 --> 00:01:57,907
+Let us move on to chapter one, the aggregate loss and its mean. John writes the year's aggregate loss as the sum of the amounts of all the claims.
+
+14
+00:01:58,207 --> 00:02:06,978
+The difficulty is that the number of terms in this sum is itself random. We do not know in advance how many claims there will be.
+
+15
+00:02:07,978 --> 00:02:31,991
+Definition. The frequency N is the number of claims in the year. The severity X i is the amount of claim number i. We assume that the amounts are independent, with the same distribution as a variable X, and independent of the number of claims. The aggregate loss S is the sum of the N amounts. It equals zero if there is no claim.
+
+16
+00:02:32,291 --> 00:02:47,712
+Put simply, the aggregate loss combines two kinds of chance. The first decides how many claims happen, the second decides how much each one costs. This model is also called the collective risk model.
+
+17
+00:02:48,712 --> 00:03:01,464
+Proof on the blackboard. We want to show that the mean of the aggregate loss equals the average number of claims multiplied by the average amount of one claim. We reason case by case, according to the number of claims.
+
+18
+00:03:01,764 --> 00:03:26,985
+First case, we assume there are exactly n claims. The amounts are independent of the number of claims, so knowing that N equals n does not change their distribution. The loss is then a sum of n amounts, and, as we saw in video eleven, the expected value of a sum is the sum of the expected values. So the mean of the loss given N equals n is n times E of X.
+
+19
+00:03:27,285 --> 00:03:45,286
+Where does the overall mean come from? By the definition of video nine, E of S is the sum of the values s, each multiplied by its probability. And each probability P of S equals s splits according to the number of claims, with the law of total probability of video eight.
+
+20
+00:03:45,586 --> 00:04:17,648
+We swap the order of the two sums. For each n, what remains is P of N equals n, multiplied by the sum of s times P of S equals s given N equals n. This last sum is the mean of S given N equals n. So the overall mean is the average of the case means, weighted by the probability of each case. For continuous amounts, the sums over s become integrals, as in video ten, and the reasoning stays the same.
+
+21
+00:04:17,948 --> 00:04:22,590
+We replace each case mean by n times E of X, found on the first line.
+
+22
+00:04:22,890 --> 00:04:43,749
+E of X does not depend on n, so we take it out of the sum. What remains is the sum of n times P of N equals n. That is the definition of the expected value of N, seen in video nine. The mean of the aggregate loss is E of N times E of X.
+
+23
+00:04:44,749 --> 00:05:01,175
+Worked example, taken from the site's session. One hundred policies each have a ten percent risk of a claim. The number of claims follows a binomial distribution, with mean one hundred times zero point one, which is ten.
+
+24
+00:05:01,475 --> 00:05:07,148
+Each claim costs exactly five thousand euros, so E of X is five thousand euros.
+
+25
+00:05:07,448 --> 00:05:15,735
+The mean loss is ten times five thousand, which is fifty thousand euros. It is the portfolio's average claims budget.
+
+26
+00:05:16,735 --> 00:05:26,139
+A common mistake is writing that the mean loss is N times E of X. This quantity still depends on the number of claims, so it is random.
+
+27
+00:05:26,439 --> 00:05:37,744
+It is the mean given N, not the mean itself. An expected value is a number. We still average over N, and we get E of N times E of X.
+
+28
+00:05:38,744 --> 00:05:50,600
+Your turn! The number of claims follows a Poisson distribution with mean twenty, and each claim costs three thousand euros. What is the mean loss? Pause the video.
+
+29
+00:05:56,900 --> 00:06:04,957
+The mean of a Poisson distribution is its parameter, so E of N is twenty. E of X is three thousand euros.
+
+30
+00:06:05,257 --> 00:06:07,776
+We multiply twenty by three thousand.
+
+31
+00:06:08,076 --> 00:06:10,994
+The mean loss is sixty thousand euros.
+
+32
+00:06:11,994 --> 00:06:19,257
+Let us move on to chapter two, the variance of the aggregate loss. Andrea now knows the mean loss.
+
+33
+00:06:19,557 --> 00:06:26,643
+But to plan reserves, she must know how far the loss can stray from this mean. She needs the variance.
+
+34
+00:06:27,643 --> 00:06:39,306
+Property. Under the assumptions of the collective risk model, the variance of the aggregate loss equals E of N times the variance of X, plus the variance of N times E of X squared.
+
+35
+00:06:39,606 --> 00:06:55,229
+Put simply, there are two sources of uncertainty. The first term comes from severity, the amount of each claim varies. The second comes from frequency, the number of claims varies. We prove it right away.
+
+36
+00:06:56,229 --> 00:07:18,099
+Proof on the blackboard. In video nine, the variance is the expected value of the square, minus the square of the expected value. Moving that square to the other side, the expected value of the square equals the variance plus the square of the expected value. We compute the expected value of S squared, case by case.
+
+37
+00:07:18,399 --> 00:07:45,659
+Given n claims, S is a sum of n independent amounts. From video eleven, its mean is n times E of X, and its variance is n times the variance of X, because variances of independent variables add up. So the expected value of its square is n times the variance of X, plus the square of n times E of X, that is n squared times the square of E of X.
+
+38
+00:07:45,959 --> 00:08:10,094
+We average over N, exactly as in the previous proof. The overall mean is the average of the case means, weighted by the probability of each case. The sum of n times P of N equals n gives E of N. The sum of n squared times P of N equals n gives the expected value of N squared, with the same definition from video nine.
+
+39
+00:08:10,394 --> 00:08:20,371
+The variance of S is the expected value of S squared, minus the square of its mean. That mean is E of N times E of X, from the previous proof.
+
+40
+00:08:20,671 --> 00:08:44,419
+We replace the expected value of S squared by the second line. The square of a product is the product of the squares, so the square of E of N times E of X is the square of E of N, times the square of E of X. We group the two terms that contain the square of E of X. We get the expected value of N squared, minus the square of E of N.
+
+41
+00:08:44,719 --> 00:08:57,085
+By the definition of video nine, this difference is exactly the variance of N. We obtain the formula, E of N times the variance of X, plus the variance of N times the square of E of X.
+
+42
+00:08:58,085 --> 00:09:08,767
+Worked example, same portfolio. The number of claims is binomial, with variance one hundred times zero point one times zero point nine, which is nine.
+
+43
+00:09:09,067 --> 00:09:21,650
+The amount is fixed, so its variance is zero. The first term is ten times zero. The second is nine times five thousand squared, which is two hundred and twenty-five million.
+
+44
+00:09:21,950 --> 00:09:30,411
+The standard deviation is the square root, fifteen thousand euros. Here, all the risk comes from the number of claims.
+
+45
+00:09:31,410 --> 00:09:40,235
+A common mistake is keeping only the severity term. In the example, we would find a variance of zero, as if the loss were certain.
+
+46
+00:09:40,535 --> 00:09:52,813
+But the number of claims varies, between seven and thirteen in most years. The second term, the variance of N times E of X squared, gives two hundred and twenty-five million.
+
+47
+00:09:53,813 --> 00:10:09,275
+Your turn! The number of claims is binomial, with fifty policies at ten percent. The amounts follow an exponential distribution with mean one thousand euros. Compute the mean and the variance of the loss. Pause the video.
+
+48
+00:10:17,575 --> 00:10:34,689
+E of N is fifty times zero point one, which is five, and the variance of N is five times zero point nine, which is four point five. For the exponential, seen in video ten, the mean is one thousand and the variance one thousand squared.
+
+49
+00:10:34,989 --> 00:10:39,586
+The mean loss is five times one thousand, which is five thousand euros.
+
+50
+00:10:39,886 --> 00:10:46,056
+The variance is five times one million, plus four point five times one thousand squared.
+
+51
+00:10:46,356 --> 00:10:53,753
+It equals nine million five hundred thousand. N is not Poisson, so we do use the general formula.
+
+52
+00:10:54,753 --> 00:11:06,195
+Let us move on to chapter three, the compound Poisson model. Lina remembers video nine, the number of claims in a large portfolio often follows a Poisson distribution.
+
+53
+00:11:06,495 --> 00:11:14,734
+In that case, the mean and the variance of N are equal. The variance formula then becomes much simpler.
+
+54
+00:11:15,734 --> 00:11:30,681
+Proof on the blackboard. In video nine, we saw that if N follows a Poisson distribution with parameter lambda, its mean and its variance are both equal to lambda. We then speak of the compound Poisson model.
+
+55
+00:11:30,981 --> 00:11:38,080
+In the variance formula proved in chapter two, we replace E of N and the variance of N by lambda.
+
+56
+00:11:38,380 --> 00:11:45,736
+We factor out lambda. Inside the brackets, we recognise the variance plus the square of the mean.
+
+57
+00:11:46,036 --> 00:12:02,192
+By the tool of video nine, that is the expected value of X squared, the second moment. For a compound Poisson, the mean is lambda times E of X, and the variance is lambda times the expected value of X squared.
+
+58
+00:12:02,492 --> 00:12:07,905
+A frequent case, exponential amounts with mean theta, as in video ten.
+
+59
+00:12:08,205 --> 00:12:23,599
+Video ten gave their mean, theta, and their variance, theta squared. With the same tool, the second moment is the variance plus the square of the mean, that is theta squared plus theta squared, two theta squared.
+
+60
+00:12:24,599 --> 00:12:42,292
+Worked example, taken from the site's session. The number of claims follows a Poisson distribution with mean fifty, and the amounts an exponential with mean two thousand euros. The mean loss is fifty times two thousand, which is one hundred thousand euros.
+
+61
+00:12:42,592 --> 00:12:47,012
+The second moment is two times two thousand squared, which is eight million.
+
+62
+00:12:47,312 --> 00:12:51,998
+The variance is fifty times eight million, which is four hundred million.
+
+63
+00:12:52,298 --> 00:12:59,756
+The standard deviation is the square root of four hundred million, twenty thousand euros, which is twenty percent of the mean loss.
+
+64
+00:13:00,756 --> 00:13:11,626
+A common mistake is multiplying lambda by the variance of X instead of the second moment. We would find a standard deviation of fourteen thousand one hundred and forty-two euros.
+
+65
+00:13:11,926 --> 00:13:21,737
+This calculation forgets the uncertainty on the number of claims. With the second moment, eight million, we do find twenty thousand euros.
+
+66
+00:13:22,737 --> 00:13:39,815
+Your turn! The number of claims follows a Poisson distribution with mean ten. Each claim is worth one or two thousand euros, with equal probability. Compute the mean loss, its variance and the probability of a zero loss. Pause the video.
+
+67
+00:13:48,115 --> 00:13:59,023
+The mean amount is one plus two, divided by two, which is one point five. The second moment is one plus four, divided by two, which is two point five.
+
+68
+00:13:59,323 --> 00:14:11,327
+The mean loss is ten times one point five, which is fifteen. The variance is ten times two point five, which is twenty-five, and the standard deviation is five.
+
+69
+00:14:11,627 --> 00:14:21,498
+The amounts are strictly positive, so the loss is zero only if there is no claim. Its probability is e to the power minus ten.
+
+70
+00:14:21,798 --> 00:14:31,459
+It is about zero point zero zero zero zero four five four. A year without any claim is almost impossible.
+
+71
+00:14:32,459 --> 00:14:43,653
+Let us move on to chapter four, very expensive years. Marvette has planned a mean loss of one hundred thousand euros, with a standard deviation of twenty thousand euros.
+
+72
+00:14:43,953 --> 00:14:55,299
+She wants to know the probability that the loss exceeds one hundred and thirty thousand euros. For a large number of claims, the normal distribution from video eleven gives a good approximation.
+
+73
+00:14:56,299 --> 00:15:08,936
+Here are four thousand simulated years of the portfolio, with fifty claims on average and exponential amounts with mean two thousand euros. Each bar counts the years whose loss falls in that interval.
+
+74
+00:15:09,236 --> 00:15:18,711
+The years cluster around the mean, one hundred thousand euros. The standard deviation, twenty thousand euros, measures the width of the bell.
+
+75
+00:15:19,011 --> 00:15:29,850
+The orange curve is the normal distribution with the same mean and the same variance. It fits the histogram almost perfectly, as the central limit theorem predicts.
+
+76
+00:15:30,150 --> 00:15:46,846
+Above one hundred and thirty thousand euros, z is thirty thousand divided by twenty thousand, which is one point five. The probability is one minus capital Phi of one point five, which is six point six eight percent, close to the seven point one percent observed in the simulation.
+
+77
+00:15:47,846 --> 00:16:09,135
+Worked example, taken from the site's session. Same mean of fifty claims, but a variance of the number of claims of one hundred instead of fifty. N is no longer Poisson, so we go back to the general formula. The first term is fifty times two thousand squared, the second one hundred times two thousand squared.
+
+78
+00:16:09,435 --> 00:16:14,922
+The variance is two hundred million plus four hundred million, which is six hundred million.
+
+79
+00:16:15,222 --> 00:16:26,698
+The standard deviation is twenty-four thousand four hundred and ninety-five euros. A more dispersed frequency raises the risk by about twenty-two percent, without changing the mean.
+
+80
+00:16:27,698 --> 00:16:58,376
+Here is the exam-style problem from the start. The number of claims follows a Poisson distribution with mean forty. A claim costs one thousand euros with probability zero point eight, or six thousand euros with probability zero point two. What is the probability that the loss exceeds one hundred and ten thousand euros? The table gives capital Phi of one point six eight, equal to zero point nine five three five. Pause the video.
+
+81
+00:17:08,676 --> 00:17:25,798
+The mean amount is zero point eight times one thousand plus zero point two times six thousand, which is two thousand euros. The second moment is zero point eight times one thousand squared, plus zero point two times six thousand squared, which is eight million.
+
+82
+00:17:26,098 --> 00:17:41,891
+This is a compound Poisson. The mean loss is forty times two thousand, which is eighty thousand euros. The variance is forty times eight million, and the standard deviation about seventeen thousand eight hundred and eighty-nine euros.
+
+83
+00:17:42,191 --> 00:17:49,730
+We standardise. Thirty thousand divided by seventeen thousand eight hundred and eighty-nine gives about one point six eight.
+
+84
+00:17:50,030 --> 00:17:57,660
+The probability is one minus capital Phi of one point six eight, which is one minus zero point nine five three five.
+
+85
+00:17:57,960 --> 00:18:06,825
+It is about zero point zero four six five, roughly four point six percent. Such a year happens about once in twenty-two years.
+
+86
+00:18:07,825 --> 00:18:17,480
+Let us sum up. The aggregate loss is the sum of a random number of amounts, assuming the amounts are independent of each other and of the number of claims.
+
+87
+00:18:17,780 --> 00:18:22,778
+Its mean is E of N times E of X, proved by reasoning case by case.
+
+88
+00:18:23,078 --> 00:18:32,741
+Its variance has two terms, E of N times the variance of X for severity, and the variance of N times E of X squared for frequency.
+
+89
+00:18:33,041 --> 00:18:39,504
+For a compound Poisson, the mean is lambda times E of X, and the variance is lambda times the second moment.
+
+90
+00:18:39,804 --> 00:18:46,325
+Finally, for a large portfolio, the normal distribution gives the probability of a very expensive year.
+
+91
+00:18:47,325 --> 00:18:56,875
+Key takeaway, the mean loss is mean frequency multiplied by mean severity, and its variance adds the risk from severity and the risk from frequency.
+
+92
+00:18:57,175 --> 00:19:22,537
+Now here is your question. The number of claims follows a Poisson distribution with mean one hundred, and each claim costs exactly one thousand euros. What is the standard deviation of the aggregate loss? Give your answer in the comments, with your calculation! If this session helped you, like the video, share it and subscribe to follow the actuarial path.
+
+93
+00:19:22,837 --> 00:19:37,904
+Thanks for watching this session, and well done for making it to the end! In the next video, pure premium, deductible and gross premium, you will go from the aggregate loss to the price each policyholder pays. See you very soon!
