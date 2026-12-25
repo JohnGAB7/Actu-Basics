@@ -396,11 +396,17 @@ def page_calcul(d: dict, lg: str) -> Plan:
         y += 130
     lignes = d["lignes"]
     pas = min(190, (A[3] - 60 - y) // max(1, len(lignes)))
-    els, droite = _lignes_calcul(p, lg, lignes, 90, y + 70, pas, 1280, d.get("taille", T_FORMULE))
-    p.elements += els
     r = d["resultat"]
-    yr = y + 70 + (len(lignes) - 1) * pas
-    carte = _carte_resultat(lg, r, droite, yr, A[2] - 30, (len(lignes) - 1, 0.85))
+    for _ in range(2):
+        els, droite = _lignes_calcul(p, lg, lignes, 90, y + 70, pas, 1280, d.get("taille", T_FORMULE))
+        yr = y + 70 + (len(lignes) - 1) * pas
+        carte = _carte_resultat(lg, r, droite, yr, A[2] - 30, (len(lignes) - 1, 0.85))
+        deborde = carte.pos[1] + carte.sprite.height / 2 - (A[3] - 15)
+        if deborde <= 0 or len(lignes) < 2:
+            break
+        # carte passée sous la dernière ligne et coupée par le bas de la case : on resserre les lignes
+        pas -= int(deborde / (len(lignes) - 1)) + 1
+    p.elements += els
     sfx = E.sfx(tr(d.get("onomatopee", LIBELLES[lg]["tadam"]), lg), 90, angle=-8)
     cx, cw, ch = carte.pos[0], carte.sprite.width, carte.sprite.height
     if carte.pos[1] > yr + 10:                            # carte passée sous la dernière ligne : onomatopée à sa gauche
