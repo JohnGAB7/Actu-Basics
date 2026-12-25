@@ -287,15 +287,14 @@ pages:
       en: ["Definition. The two variables have no link in the table if the row percentages are the same on every row. Knowing the row then tells us nothing about the column. If at least one row is different, the variables are linked.",
            "Without a link, each cell equals its row total, multiplied by its column total, and divided by the total count. This number is called the expected count. Let us show where this formula comes from."]
 
-  - type: calcul
-    titre: {fr: "DÉMONSTRATION", en: "PROOF"}
+  - type: demonstration
     sous_titre: {fr: "l'effectif sans lien", en: "the count without a link"}
-    cartouche: {fr: "Hypothèse : la même proportion p sur toutes les lignes.", en: "Assumption: the same proportion p on every row."}
+    enonce: {fr: "Hypothèse : la même proportion p de la colonne j sur toutes les lignes.", en: "Assumption: the same proportion p of column j on every row."}
     lignes:
-      - {largeur: 820, tex: 'n_{ij}=p\times n_{i\bullet}', a: [0, 0.6]}
-      - {largeur: 820, tex: 'n_{\bullet j}=\sum_i p\,n_{i\bullet}=p\sum_i n_{i\bullet}=p\,n', a: [1, 0.2]}
-      - {largeur: 820, tex: 'p=\dfrac{n_{\bullet j}}{n}', a: [2, 0.1]}
-    resultat: {tex: 'n_{ij}=\dfrac{n_{i\bullet}\,n_{\bullet j}}{n}', a: [3, 0.2]}
+      - {tex: 'n_{ij}\div n_{i\bullet}=p\quad\Rightarrow\quad n_{ij}=p\times n_{i\bullet}', a: [0, 0.55]}
+      - {tex: 'n_{\bullet j}=\sum_i n_{ij}=\sum_i p\times n_{i\bullet}=p\times\sum_i n_{i\bullet}=p\times n', a: [1, 0.05]}
+      - {tex: 'p=n_{\bullet j}\div n', a: [2, 0.05]}
+      - {tex: 'n_{ij}=\dfrac{n_{i\bullet}\times n_{\bullet j}}{n}', encadre: true, a: [3, 0.15]}
     voix:
       fr: ["Supposons que la proportion de la colonne j est la même sur toutes les lignes, et appelons-la p. Chaque case de cette colonne vaut donc p fois le total de sa ligne.",
            "On additionne toute la colonne. Le nombre p est en facteur, et la somme des totaux de lignes est l'effectif total. Le total de la colonne vaut donc p fois n.",
@@ -313,13 +312,33 @@ pages:
     hypotheses:
       fr: "Groupe i : part w dans l'ensemble (son effectif divisé par n), et taux t dans ce groupe.\nLe taux total est la somme des parts multipliées par les taux."
       en: "Group i: share w of the whole (its count divided by n), and rate t inside this group.\nThe overall rate is the sum of the shares times the rates."
-    formule: 'T=\sum_i w_i\,t_i\qquad w_i=\dfrac{n_i}{n}\qquad \sum_i w_i=1'
+    formule: 'T=\sum_i w_i\times t_i\qquad w_i=\dfrac{n_i}{n}\qquad \sum_i w_i=1'
     lecture: {fr: "Un taux total dépend des taux ET des parts", en: "An overall rate depends on the rates AND the shares"}
     voix:
       fr: ["Voici la propriété centrale de cet épisode. On partage l'ensemble en groupes. Chaque groupe a un poids, sa part dans l'ensemble, et un taux, mesuré à l'intérieur du groupe. Le taux total est la moyenne des taux, pondérée par les parts.",
-           "Pourquoi ? Dans le groupe i, le nombre de cas favorables est l'effectif du groupe fois son taux. On additionne tous les groupes, on divise par n, et chaque effectif divisé par n devient une part. Retiens bien ceci. Un taux total dépend des taux, mais aussi des parts."]
+           "Retiens bien ceci. Un taux total dépend des taux, mais aussi des parts. Démontrons-le au tableau, ligne par ligne."]
       en: ["Here is the central property of this episode. We split the whole into groups. Each group has a weight, its share of the whole, and a rate, measured inside the group. The overall rate is the mean of the rates, weighted by the shares.",
-           "Why? In group i, the number of favourable cases is the count of the group times its rate. We add up all the groups, we divide by n, and each count divided by n becomes a share. Remember this well. An overall rate depends on the rates, but also on the shares."]
+           "Remember this well. An overall rate depends on the rates, but also on the shares. Let us prove it on the board, line by line."]
+
+  - type: demonstration
+    sous_titre: {fr: "le taux total, moyenne pondérée", en: "the overall rate, a weighted mean"}
+    enonce: {fr: "À montrer : le taux total est la moyenne des taux, pondérée par les parts.", en: "To prove: overall rate = mean of the rates, weighted by the shares."}
+    lignes:
+      - {tex: 't_i=\dfrac{c_i}{n_i}\quad\Rightarrow\quad c_i=n_i\times t_i', a: [0, 0.35]}
+      - {tex: 'T=\dfrac{1}{n}\times\sum_i c_i=\dfrac{1}{n}\times\sum_i n_i\times t_i', a: [1, 0.05]}
+      - {tex: 'T=\sum_i\dfrac{n_i}{n}\times t_i=\sum_i w_i\times t_i', encadre: true, a: [2, 0.1]}
+      - {tex: '\sum_i w_i=\dfrac{1}{n}\times\sum_i n_i=\dfrac{1}{n}\times n=1', a: [3, 0.05]}
+    bulle: {fr: "c : les cas\nfavorables\ndu groupe", en: "c: favourable\ncases in\nthe group"}
+    a_bulle: [0, 0.4]
+    voix:
+      fr: ["Dans le groupe i, le taux est le nombre de cas favorables divisé par l'effectif du groupe. Le nombre de cas favorables est donc l'effectif du groupe fois son taux.",
+           "Le taux total est le nombre de cas favorables de tous les groupes, divisé par n. On remplace chaque nombre de cas favorables par l'effectif fois le taux.",
+           "On divise chaque terme de la somme par n. Chaque effectif divisé par n est une part. Le taux total est donc la somme des parts fois les taux.",
+           "Enfin, les effectifs des groupes s'additionnent pour donner n. La somme des parts vaut donc un. C'est bien une moyenne pondérée, comme celle de la vidéo sept, avec les parts comme poids."]
+      en: ["In group i, the rate is the number of favourable cases divided by the count of the group. So the number of favourable cases is the count of the group times its rate.",
+           "The overall rate is the number of favourable cases in all the groups, divided by n. We replace each number of favourable cases by the count times the rate.",
+           "We divide each term of the sum by n. Each count divided by n is a share. So the overall rate is the sum of the shares times the rates.",
+           "Finally, the counts of the groups add up to n. So the shares add up to one. It is indeed a weighted mean, like the one in video seven, with the shares as weights."]
 
   - type: vecto
     titre: {fr: "EXEMPLE 2.1", en: "EXAMPLE 2.1"}
@@ -355,6 +374,7 @@ pages:
 
   - type: exercice
     sous_titre: {fr: "exercice 2.1 · application", en: "exercise 2.1 · direct application"}
+    ecriture: main
     pause: 7
     enonce:
       fr: "Retards : 30 élèves sur 120 le matin, 20 sur 80 le soir.\nLe retard est-il lié au moment de la journée ?"
@@ -375,13 +395,14 @@ pages:
 
   - type: exercice
     sous_titre: {fr: "exercice 2.2 · type examen", en: "exercise 2.2 · exam style"}
+    ecriture: main
     pause: 8
     enonce:
       fr: "Sinistres : 12 % des jeunes, 7 % des seniors.\nJeunes : 60 %, puis 50 % des clients. Taux totaux ?"
       en: "Claims: 12% of young drivers, 7% of seniors.\nYoung share: 60%, then 50%. Overall rates?"
     lignes:
-      - {largeur: 820, tex: {fr: '\text{avant :}\ 0{,}6\times 12+0{,}4\times 7=10\,\%', en: '\text{before:}\ 0.6\times 12+0.4\times 7=10\%'}, a: [1, 0.2]}
-      - {largeur: 820, tex: {fr: '\text{après :}\ 0{,}5\times 12+0{,}5\times 7=9{,}5\,\%', en: '\text{after:}\ 0.5\times 12+0.5\times 7=9.5\%'}, a: [2, 0.2]}
+      - {largeur: 1200, tex: {fr: '\text{avant :}\ 0{,}6\times 12+0{,}4\times 7=7{,}2+2{,}8=10\,\%', en: '\text{before:}\ 0.6\times 12+0.4\times 7=7.2+2.8=10\%'}, a: [1, 0.2]}
+      - {largeur: 1200, tex: {fr: '\text{après :}\ 0{,}5\times 12+0{,}5\times 7=6+3{,}5=9{,}5\,\%', en: '\text{after:}\ 0.5\times 12+0.5\times 7=6+3.5=9.5\%'}, a: [2, 0.2]}
     resultat: {tex: {fr: '-0{,}5\ \text{point}', en: '-0.5\ \text{point}'}, a: [3, 0.1]}
     voix:
       fr: ["Exercice de type examen. Dans un portefeuille, douze pour cent des jeunes conducteurs ont un sinistre, contre sept pour cent des seniors. La part des jeunes passe de soixante à cinquante pour cent. Les deux taux, eux, ne changent pas. Calcule le taux total avant, puis après. Mets la vidéo sur pause.",
@@ -490,22 +511,54 @@ pages:
            "But the two centres are not at the same place. Baobab has twenty percent advanced students, and we read fifty-eight. Sunrise has eighty percent, and we read seventy-two. So we were comparing two points at different places.",
            "Let us give both centres the same students, half beginners, half advanced. Baobab gets fifty plus ninety, divided by two, which is seventy percent. Sunrise gets forty plus eighty, divided by two, which is sixty percent. These are standardised rates, and Baobab is ahead again."]
 
-  - type: calcul
-    titre: {fr: "DÉMONSTRATION", en: "PROOF"}
-    sous_titre: {fr: "mêmes parts : aucune inversion", en: "same shares: no reversal"}
-    cartouche: {fr: "Les deux centres ont les mêmes parts w et 1 − w.", en: "Both centres have the same shares w and 1 − w."}
+  - type: demonstration
+    sous_titre: {fr: "pourquoi des droites ?", en: "why straight lines?"}
+    enonce: {fr: "x = part des avancés, donc 1 − x = part des débutants. Taux en %.", en: "x = share of advanced students, so 1 − x = share of beginners. Rates in %."}
+    taille: 66
     lignes:
-      - {largeur: 1000, tex: 'T^A=w\,t_1^A+(1-w)\,t_2^A', a: [0, 0.5]}
-      - {largeur: 1000, tex: 'T^B=w\,t_1^B+(1-w)\,t_2^B', a: [0, 0.75]}
-      - {largeur: 1000, tex: 'T^A-T^B=w\,(t_1^A-t_1^B)+(1-w)\,(t_2^A-t_2^B)', a: [1, 0.1]}
-    resultat: {tex: 'T^A-T^B>0', a: [2, 0.6], x: 1240, y: 965}
+      - {tex: {fr: 'T_{\mathrm{Baobab}}=50\times(1-x)+90\times x', en: 'T_{\mathrm{Baobab}}=50\times(1-x)+90\times x'}, a: [1, 0.05]}
+      - {tex: '=50-50\times x+90\times x=50+40\times x', retrait: 60, couleur: jaune, a: [1, 0.45]}
+      - {tex: {fr: 'T_{\mathrm{Soleil}}=40\times(1-x)+80\times x', en: 'T_{\mathrm{Sunrise}}=40\times(1-x)+80\times x'}, a: [2, 0.05]}
+      - {tex: '=40-40\times x+80\times x=40+40\times x', retrait: 60, couleur: bleu, a: [2, 0.4]}
+      - {tex: {fr: 'T_{\mathrm{Baobab}}-T_{\mathrm{Soleil}}=50-40=10', en: 'T_{\mathrm{Baobab}}-T_{\mathrm{Sunrise}}=50-40=10'}, encadre: true, a: [3, 0.1]}
+    largeur_croquis: 330
+    croquis:
+      - {forme: axes, a: [0, 0.4]}
+      - {forme: segment, de: [0, 45], vers: [95, 92], couleur: jaune, a: [1, 0.75]}
+      - {forme: segment, de: [0, 22], vers: [95, 69], couleur: bleu, a: [2, 0.75]}
+      - {forme: fleche, de: [48, 48], vers: [48, 66], a: [3, 0.5]}
+      - {forme: texte, texte: {fr: "10 points", en: "10 points"}, position: [74, 40], a: [3, 0.6]}
+    perso: john-presente
+    voix:
+      fr: ["Pourquoi obtient-on des droites ? Appelons x la part des avancés. La part des débutants est alors un moins x.",
+           "Pour Baobab, le taux total vaut cinquante fois un moins x, plus quatre-vingt-dix fois x. On développe, puis on regroupe les termes en x. Il reste cinquante plus quarante fois x. C'est l'équation d'une droite.",
+           "Pour Soleil, on fait le même calcul. Quarante fois un moins x, plus quatre-vingts fois x, égale quarante plus quarante fois x. C'est une droite de même pente.",
+           "On soustrait, et les termes en x disparaissent. L'écart vaut dix points, quelle que soit la part des avancés. Les deux droites sont donc parallèles."]
+      en: ["Why do we get straight lines? Let us call x the share of advanced students. The share of beginners is then one minus x.",
+           "For Baobab, the overall rate is fifty times one minus x, plus ninety times x. We expand, then we group the terms in x. We are left with fifty plus forty times x. This is the equation of a straight line.",
+           "For Sunrise, we do the same calculation. Forty times one minus x, plus eighty times x, equals forty plus forty times x. It is a straight line with the same slope.",
+           "We subtract, and the terms in x disappear. The gap is ten points, whatever the share of advanced students. So the two lines are parallel."]
+
+  - type: demonstration
+    sous_titre: {fr: "mêmes parts : aucune inversion", en: "same shares: no reversal"}
+    enonce: {fr: "Mêmes parts w et 1 − w partout. A est meilleur dans chaque groupe.", en: "Same shares w and 1 − w in both centres. A is better in every group."}
+    taille: 66
+    lignes:
+      - {tex: 'T^A=w\times t_1^A+(1-w)\times t_2^A', a: [0, 0.55]}
+      - {tex: 'T^B=w\times t_1^B+(1-w)\times t_2^B', a: [0, 0.8]}
+      - {tex: 'T^A-T^B=w\times t_1^A-w\times t_1^B+(1-w)\times t_2^A-(1-w)\times t_2^B', a: [1, 0.05]}
+      - {tex: 'T^A-T^B=w\times(t_1^A-t_1^B)+(1-w)\times(t_2^A-t_2^B)', couleur: jaune, a: [1, 0.55]}
+      - {tex: 't_1^A-t_1^B>0\qquad t_2^A-t_2^B>0\qquad w\geq 0\qquad 1-w\geq 0', a: [2, 0.1]}
+      - {tex: 'T^A-T^B>0', encadre: true, a: [3, 0.45]}
     voix:
       fr: ["Démontrons que l'inversion est impossible si les parts sont les mêmes. Le premier groupe a la part w dans les deux centres, et le second a la part un moins w. On écrit les deux taux totaux.",
-           "On soustrait, et on met chaque part en facteur. La différence des totaux est donc la moyenne pondérée des deux différences.",
-           "Or, A est meilleur dans chaque groupe. Les deux différences sont positives, et les parts ne sont jamais négatives. La différence totale est donc positive. Avec les mêmes parts, celui qui gagne partout gagne aussi au total."]
+           "On soustrait, terme à terme. Puis on met chaque part en facteur. La différence des totaux est donc la moyenne pondérée des deux différences.",
+           "Or, A est meilleur dans chaque groupe. Les deux différences sont strictement positives, et les parts ne sont jamais négatives.",
+           "De plus, les deux parts ont pour somme un, donc l'une au moins n'est pas nulle. La différence totale est donc strictement positive. Avec les mêmes parts, celui qui gagne partout gagne aussi au total."]
       en: ["Let us prove that a reversal is impossible if the shares are the same. The first group has the share w in both centres, and the second has the share one minus w. We write the two overall rates.",
-           "We subtract, and we factor out each share. So the difference of the totals is the weighted mean of the two differences.",
-           "Now, A is better in every group. Both differences are positive, and the shares are never negative. So the overall difference is positive. With the same shares, whoever wins everywhere also wins overall."]
+           "We subtract, term by term. Then we factor out each share. So the difference of the totals is the weighted mean of the two differences.",
+           "Now, A is better in every group. Both differences are strictly positive, and the shares are never negative.",
+           "Moreover, the two shares add up to one, so at least one of them is not zero. So the overall difference is strictly positive. With the same shares, whoever wins everywhere also wins overall."]
 
   - type: tableau
     titre: {fr: "CAS RÉEL", en: "REAL CASE"}
@@ -536,7 +589,7 @@ pages:
     hypotheses:
       fr: "1. La variable est fixée avant le choix, comme le niveau d'entrée : on compare dans chaque groupe.\n2. La variable est une conséquence du choix : on ne découpe pas selon elle.\n3. Pour un seul chiffre par centre : les mêmes parts pour tous."
       en: "1. The variable is set before the choice, like the entry level: compare inside each group.\n2. The variable is a consequence of the choice: do not split by it.\n3. For one single figure per centre: the same shares for all."
-    formule: {fr: 'T^{*}=\sum_i w_i\,t_i\quad\text{(mêmes parts }w_i\text{)}', en: 'T^{*}=\sum_i w_i\,t_i\quad\text{(same shares }w_i\text{)}'}
+    formule: {fr: 'T^{*}=\sum_i w_i\times t_i\quad\text{(mêmes parts }w_i\text{)}', en: 'T^{*}=\sum_i w_i\times t_i\quad\text{(same shares }w_i\text{)}'}
     lecture: {fr: "Taux standardisé : les mêmes poids pour tout le monde", en: "Standardised rate: the same weights for everyone"}
     taille_texte: 42
     voix:
@@ -608,10 +661,11 @@ pages:
   - type: calcul
     titre: {fr: "CORRECTION", en: "SOLUTION"}
     sous_titre: {fr: "le taux standardisé", en: "the standardised rate"}
+    ecriture: main
     cartouche: {fr: "Dossiers complexes : 75 % au nord, 20 % au sud.", en: "Complex files: 75% in the north, 20% in the south."}
     lignes:
-      - {largeur: 820, tex: {fr: '\text{Nord :}\ 0{,}5\times 90+0{,}5\times 40=65\,\%', en: '\text{North:}\ 0.5\times 90+0.5\times 40=65\%'}, a: [1, 0.2]}
-      - {largeur: 820, tex: {fr: '\text{Sud :}\ 0{,}5\times 80+0{,}5\times 30=55\,\%', en: '\text{South:}\ 0.5\times 80+0.5\times 30=55\%'}, a: [2, 0.1]}
+      - {largeur: 1200, tex: {fr: '\text{Nord :}\ 0{,}5\times 90+0{,}5\times 40=45+20=65\,\%', en: '\text{North:}\ 0.5\times 90+0.5\times 40=45+20=65\%'}, a: [1, 0.2]}
+      - {largeur: 1200, tex: {fr: '\text{Sud :}\ 0{,}5\times 80+0{,}5\times 30=40+15=55\,\%', en: '\text{South:}\ 0.5\times 80+0.5\times 30=40+15=55\%'}, a: [2, 0.1]}
     resultat: {tex: {fr: '65\,\%>55\,\%', en: '65\%>55\%'}, a: [2, 0.6]}
     voix:
       fr: ["D'où vient l'inversion ? Au nord, cent cinquante dossiers sur deux cents sont complexes, soit soixante-quinze pour cent. Au sud, quarante sur deux cents, soit vingt pour cent. Le nord reçoit surtout le travail difficile.",
@@ -642,7 +696,7 @@ pages:
   - type: retenir
     bruitages: [{nom: jingle, a: [2, 1.0, 0.4], volume: 2.5}]
     pause_fin: 3.0
-    formule: 'T=w_1\,t_1+w_2\,t_2'
+    formule: 'T=w_1\times t_1+w_2\times t_2'
     phrase:
       fr: "Avant de comparer deux totaux, regarde de quoi ils sont faits."
       en: "Before comparing two totals, look at what they are made of."
@@ -691,3 +745,7 @@ verifier:
   - {expression: "(128 + 12) / 200 * 100", attendu: 70, tolerance: 0.000001, libelle: "Synthèse : Sud, total"}
   - {expression: "0.5 * 90 + 0.5 * 40", attendu: 65, tolerance: 0.000001, libelle: "Synthèse : Nord standardisé"}
   - {expression: "0.5 * 80 + 0.5 * 30", attendu: 55, tolerance: 0.000001, libelle: "Synthèse : Sud standardisé"}
+  - {expression: "50 + 40 * 0.2", attendu: 58, tolerance: 0.000001, libelle: "Droite de Baobab en x = 0,2"}
+  - {expression: "40 + 40 * 0.8", attendu: 72, tolerance: 0.000001, libelle: "Droite de Soleil en x = 0,8"}
+  - {expression: "(50 * (1 - 0.37) + 90 * 0.37) - (40 * (1 - 0.37) + 80 * 0.37)", attendu: 10, tolerance: 0.000001, libelle: "Écart constant des deux droites"}
+  - {expression: "24 / 80 * 80 / 200 + 24 / 120 * 120 / 200", attendu: 0.24, tolerance: 0.000001, libelle: "Taux total, somme des parts fois les taux"}
