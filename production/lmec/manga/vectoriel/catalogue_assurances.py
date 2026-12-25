@@ -81,4 +81,27 @@ def sensibilite_taux(d: dict) -> int:
     return 4
 
 
-ASSURANCES = {f.__name__: f for f in (capital_differe, flux_deces, sensibilite_taux)}
+def rente_barres(d: dict) -> int:
+    """Petite table `l` (3 à 7 survivants décroissants, le premier positif, au moins deux positifs), `taux` en % (0 à
+    15), `age` facultatif, `differe` facultatif (entier de 1 au nombre de dates de paiement moins 1). Étapes : frise ;
+    survies ; actualisation ; somme ; et découpage si `differe`."""
+    _exiger(d, "l", "taux")
+    l = d["l"]
+    if not isinstance(l, list) or not 3 <= len(l) <= 7 or any(isinstance(v, bool) or not isinstance(v, (int, float))
+                                                              for v in l):
+        raise PageInvalide("vecto rente_barres : l, 3 à 7 nombres")
+    if l[0] <= 0 or l[1] <= 0 or any(b > a for a, b in zip(l, l[1:])) or l[-1] < 0:
+        raise PageInvalide("vecto rente_barres : l décroissante, positive, au moins deux survivants")
+    _reel(d, "taux", "rente_barres", -0.001, 15)
+    if "age" in d and (isinstance(d["age"], bool) or not isinstance(d["age"], int) or d["age"] < 0):
+        raise PageInvalide("vecto rente_barres : age entier positif")
+    m = next((k for k, v in enumerate(l) if v <= 0), len(l))
+    if "differe" in d:
+        n = d["differe"]
+        if isinstance(n, bool) or not isinstance(n, int) or not 1 <= n <= m - 1:
+            raise PageInvalide("vecto rente_barres : differe entier de 1 au nombre de paiements moins 1")
+        return 5
+    return 4
+
+
+ASSURANCES = {f.__name__: f for f in (capital_differe, flux_deces, sensibilite_taux, rente_barres)}
