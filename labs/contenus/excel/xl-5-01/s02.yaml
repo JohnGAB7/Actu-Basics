@@ -1,0 +1,170 @@
+# Séance 02 du module E5.01 (Tableaux croisés dynamiques), Parcours Excel (25/12/2026).
+# Suit la leçon 2 du Niveau 5 du dépôt Actu-Basics-Excel (video-production/level-5/N5-tableaux-croises/), avec des questions neuves sur la table de 8 contrats du classeur d'exemple.
+# Exemple fictif : Actu-Basics Assurance, une entreprise fictive. Les chiffres sont recalculés par tests/test_parcours_seances.py.
+id: xl-5-01/s02
+module: xl-5-01
+titre: Regrouper et afficher autrement
+en: Group and show values differently
+duree: 15
+etapes:
+- type: rappel
+  titre: Le rappel
+  minutes: 6
+  blocs:
+  - p: '<b>Définitions.</b> <b>Grouper</b> <i>(group)</i>, dans un tableau croisé dynamique, c''est réunir plusieurs valeurs d''un champ en un seul groupe : des dates par mois, ou des nombres par tranches. On fait un clic droit sur le champ, puis Grouper, et on choisit le pas. <b>Afficher les valeurs</b> <i>(show values as)</i> autrement, c''est montrer par exemple la part de chaque groupe en <b>% du total général</b>.'
+  - p: 'En clair : les données ne changent pas, seule la présentation change. Les parts en % du total général font toujours 100 %.'
+  - p: '<b>Exemple.</b> Date en lignes, groupée par mois, et Somme de Prime en valeurs : janvier 4 400 €, février 4 500 €, mars 2 000 €. Affichées en % du total général : environ 40,4 %, 41,3 % et 18,3 %.'
+  - note: 'Erreur fréquente : des dates saisies comme du texte. Excel refuse alors de grouper ; il faut de vraies dates (et de vrais nombres pour des tranches) dans la table source.'
+  - sources:
+    - titre: Parcours Excel, Niveau 5, leçon 2. Regrouper et afficher autrement
+      detail: Vidéo et fiche-résumé du Niveau 5, Tableaux croisés dynamiques
+    - titre: Microsoft, créer un tableau croisé dynamique pour analyser des données
+      url: https://support.microsoft.com/fr-fr/office/cr%C3%A9er-un-tableau-crois%C3%A9-dynamique-pour-analyser-des-donn%C3%A9es-de-feuille-de-calcul-a9a84538-bfe9-40a9-a8e9-f99134456576
+      detail: Zones, calculs, actualisation
+- type: quiz
+  titre: Vérifie
+  minutes: 3
+  intro: Quatre questions. Réponds sans relire le rappel.
+  questions:
+  - q: Comment réunis-tu les dates des contrats par mois ?
+    options:
+    - Clic droit sur une date, Grouper, Mois
+    - Trier les dates
+    - Filtrer les dates
+    reponse: 0
+    pourquoi:
+      rappel: 'Grouper réunit plusieurs valeurs d''un champ en un groupe ; on choisit le pas : jours, mois, trimestres, années.'
+      formule: 3 + 3 + 2 = 8
+      exemple: 'Avec la table des 8 contrats : 3 contrats en janvier, 3 en février, 2 en mars.'
+      piege: 'Trier change l''ordre, filtrer cache des lignes : aucun des deux ne crée de groupe.'
+  - q: Tu affiches Somme de Prime en % du total général. Que vaut la somme des parts ?
+    options:
+    - 100 %
+    - 10 900 €
+    - Cela dépend des groupes
+    reponse: 0
+    pourquoi:
+      rappel: Chaque groupe est divisé par le même total général ; la somme des groupes est ce total.
+      formule: \frac{4\,400 + 4\,500 + 2\,000}{10\,900} = 1
+      exemple: 'Janvier, février et mars : environ 40,4 % + 41,3 % + 18,3 % = 100 %.'
+      piege: 10 900 € est le total en euros, pas en pourcentage.
+  - q: Excel refuse de grouper la colonne Date. Quelle est la cause la plus probable ?
+    options:
+    - Des dates saisies comme du texte
+    - Trop de lignes dans la table
+    - La table est triée
+    reponse: 0
+    pourquoi:
+      rappel: Pour grouper par mois, Excel a besoin de vraies dates ; pour des tranches, de vrais nombres.
+      formule: \text{texte} \ne \text{date}
+      exemple: '« 15 janv. » tapé avec une apostrophe devant est du texte : il faut le convertir en date.'
+      piege: Le nombre de lignes et l'ordre de la table n'empêchent pas de grouper.
+  - q: Grouper les dates par mois modifie-t-il la table source ?
+    options:
+    - Non, seule la présentation du tableau croisé change
+    - Oui, les dates deviennent des mois
+    - Oui, des lignes sont supprimées
+    reponse: 0
+    pourquoi:
+      rappel: 'Grouper et afficher autrement sont des réglages du tableau croisé : la table source garde ses 8 lignes et ses dates exactes.'
+      formule: 8 \to 8
+      exemple: 'Tu peux dissocier le groupe à tout moment : les dates réapparaissent jour par jour.'
+      piege: Aucune donnée n'est modifiée ni supprimée.
+- type: calcul
+  titre: À la main
+  minutes: 5
+  intro: 'Actu-Basics Assurance, une entreprise fictive, a la table de 8 contrats ci-dessous. Date en lignes, groupée par mois, et Somme de Sinistres en valeurs. Donne : (1) janvier ; (2) février ; (3) mars ; (4) la part de février en % du total général, en pourcentage (par exemple 12,5 pour 12,5 %).'
+  donnees:
+    entetes:
+    - Contrat
+    - Date
+    - Région
+    - Produit
+    - Prime (€)
+    - Sinistres (€)
+    lignes:
+    - - P-201
+      - '2026-01-15'
+      - Nord
+      - Auto
+      - 1 200
+      - '300'
+    - - P-202
+      - '2026-01-20'
+      - Sud
+      - Santé
+      - 2 400
+      - 1 000
+    - - P-203
+      - '2026-01-28'
+      - Nord
+      - Habitation
+      - '800'
+      - '0'
+    - - P-204
+      - '2026-02-05'
+      - Est
+      - Auto
+      - 1 000
+      - '600'
+    - - P-205
+      - '2026-02-12'
+      - Sud
+      - Auto
+      - 1 500
+      - '0'
+    - - P-206
+      - '2026-02-18'
+      - Nord
+      - Santé
+      - 2 000
+      - '900'
+    - - P-207
+      - '2026-03-03'
+      - Est
+      - Habitation
+      - '700'
+      - '200'
+    - - P-208
+      - '2026-03-10'
+      - Nord
+      - Auto
+      - 1 300
+      - '500'
+  champs:
+  - cle: jan
+    libelle: (1) Janvier
+    valeur: 1300
+    tolerance: 0.5
+  - cle: fev
+    libelle: (2) Février
+    valeur: 1500
+    tolerance: 0.5
+  - cle: mar
+    libelle: (3) Mars
+    valeur: 700
+    tolerance: 0.5
+  - cle: part_fev
+    libelle: (4) Février, en %
+    valeur: 42.857
+    tolerance: 0.06
+  solution: '(1) Janvier : $300 + 1\,000 + 0 = 1\,300$ €. $\quad$ (2) Février : $600 + 0 + 900 = 1\,500$ €. $\quad$ (3) Mars : $200 + 500 = 700$ €.
+
+    (4) Total général : $3\,500$ € ; part de février : $1\,500 / 3\,500 \approx 0{,}4286$, soit $42{,}9\,\%$.'
+- type: vocabulaire
+  titre: Vocabulaire anglais
+  minutes: 1
+  intro: 'Clique sur une carte : le terme anglais et une phrase d''entretien d''embauche.'
+  cartes:
+  - - Grouper
+    - group
+    - I grouped the policy dates by month.
+  - - Tranches
+    - bins, bands
+    - I grouped the premiums into bands of 500.
+  - - Afficher les valeurs en % du total général
+    - show values as % of grand total
+    - February brings in 41% of the premiums.
+  - - Dissocier
+    - ungroup
+    - I ungrouped the dates to see each day again.

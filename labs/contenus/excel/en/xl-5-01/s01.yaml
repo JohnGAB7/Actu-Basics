@@ -1,0 +1,125 @@
+# English texts for session E5.01.01. Numbers, answers and tests live in contenus/excel/xl-5-01/s01.yaml.
+titre: Create a PivotTable
+etapes:
+- titre: The recap
+  blocs:
+  - p: '<b>Definition.</b> A <b>PivotTable</b> <i>(tableau croisé dynamique)</i> summarizes a data table: it groups the rows that have the same value in a field (for example the same region), then computes a summary for each group, most often a sum or a count of rows. You build it by placing fields in four areas: <b>rows</b>, <b>columns</b>, <b>values</b> and <b>filters</b>. You create it from the Insert tab, PivotTable button, starting from a structured table.'
+  - p: 'In plain words: what you group goes in rows, what you compute goes in values. A field in columns crosses a second criterion. In Value Field Settings, you choose Sum or Count.'
+  - p: '<b>Example.</b> With the table of 8 policies below, Region in rows and Sum of Premium in values give three rows, North, South and East, and a grand total. The check: this grand total must equal the sum of the Premium column of the table.'
+  - note: 'Common mistake: leaving “Count of Premium” instead of “Sum of Premium”. Excel then counts the rows (8) instead of adding up the amounts.'
+  - sources:
+    - titre: Excel path, Level 5, lesson 1. Create a PivotTable
+      detail: Video and summary sheet of Level 5, PivotTables
+    - titre: Microsoft, create a PivotTable to analyze worksheet data
+      detail: Areas, calculations, refresh
+- titre: Check
+  intro: Four questions. Answer without rereading the recap.
+  questions:
+  - q: To get one row per region, where do you place the Region field?
+    options:
+    - In the Rows area
+    - In the Values area
+    - In the Filters area
+    pourquoi:
+      rappel: What you group goes in rows; what you compute goes in values.
+      exemple: 'You get three rows: North, South and East.'
+      piege: In values, Excel would count the regions; in filters, it would keep only one at a time.
+      formule: '\text{Rows: Region} \qquad \text{Values: Sum of Premium}'
+  - q: 'Sum of Claims by product, on the table of 8 policies: what grand total should you read?'
+    options:
+    - €3,500
+    - €10,900
+    - €1,900
+    pourquoi:
+      rappel: The grand total of a PivotTable equals the total of the summarized column in the table.
+      exemple: 'By product: Auto €1,400, Home €200, Health €1,900, and $1{,}400 + 200 + 1{,}900 = 3{,}500$.'
+      piege: €10,900 is the total of premiums; €1,900 is only the Health group.
+  - q: 'You put Premium in values, and Excel shows “Count of Premium”: 8. What do you do?'
+    options:
+    - I switch to Sum in Value Field Settings
+    - I delete the table and start again
+    - I sort the table
+    pourquoi:
+      rappel: 'In Value Field Settings, you choose the calculation: Sum, Count, Average…'
+      exemple: Excel picks Count when the column contains text or empty cells; just change the calculation.
+      piege: Starting again or sorting does not change the summary calculation.
+      formule: \text{Count} = 8 \qquad \text{Sum} = 10\,900
+  - q: 'Region in rows, Product in columns, Sum of Premium in values: what is the North and Auto cell?'
+    options:
+    - €2,500
+    - €1,200
+    - €5,300
+    pourquoi:
+      rappel: 'A field in columns crosses a second criterion: each cell adds up the policies that meet both.'
+      exemple: The North and Auto policies are P-201 (€1,200) and P-208 (€1,300).
+      piege: €1,200 forgets P-208; €5,300 is all of the North, all products together.
+- titre: By hand
+  intro: 'Actu-Basics Insurance, a fictitious company, has the table of 8 policies below. You create a PivotTable with Region in rows and Sum of Premium in values. Give: (1) the North row; (2) the South row; (3) the East row; (4) the grand total; (5) the number of North policies, with Count of Policy in values.'
+  donnees:
+    entetes:
+    - Policy
+    - Date
+    - Region
+    - Product
+    - Premium (€)
+    - Claims (€)
+    lignes:
+    - - P-201
+      - '2026-01-15'
+      - North
+      - Auto
+      - 1,200
+      - '300'
+    - - P-202
+      - '2026-01-20'
+      - South
+      - Health
+      - 2,400
+      - 1,000
+    - - P-203
+      - '2026-01-28'
+      - North
+      - Home
+      - '800'
+      - '0'
+    - - P-204
+      - '2026-02-05'
+      - East
+      - Auto
+      - 1,000
+      - '600'
+    - - P-205
+      - '2026-02-12'
+      - South
+      - Auto
+      - 1,500
+      - '0'
+    - - P-206
+      - '2026-02-18'
+      - North
+      - Health
+      - 2,000
+      - '900'
+    - - P-207
+      - '2026-03-03'
+      - East
+      - Home
+      - '700'
+      - '200'
+    - - P-208
+      - '2026-03-10'
+      - North
+      - Auto
+      - 1,300
+      - '500'
+  champs:
+  - libelle: (1) North
+  - libelle: (2) South
+  - libelle: (3) East
+  - libelle: (4) Grand total
+  - libelle: (5) North policies
+  solution: '(1) North: $1{,}200 + 800 + 2{,}000 + 1{,}300 = 5{,}300$ €. $\quad$ (2) South: $2{,}400 + 1{,}500 = 3{,}900$ €. $\quad$ (3) East: $1{,}000 + 700 = 1{,}700$ €.
+
+    (4) $5{,}300 + 3{,}900 + 1{,}700 = 10{,}900$ €, the total of the Premium column. $\quad$ (5) The North has 4 policies: P-201, P-203, P-206 and P-208.'
+- titre: Vocabulary
+  intro: 'Tap a card: the French term and a job-interview sentence.'

@@ -269,6 +269,11 @@ mieux qu'une image fixe (DEC-062), jamais pour décorer.
 | `carre_complete` | x² + p x = k résolu avec des aires : le carré x², le rectangle p x coupé en deux et replié autour, le coin (p/2)² ajouté des deux côtés, puis l'équation (x + p/2)² = k + (p/2)² | 4 | `p` (entier pair positif), `k` (entier, k + (p/2)² carré parfait) |
 | `paraboles_discriminant` | la parabole glisse vers le haut : discriminant positif, nul, négatif, donc deux, une, aucune solution | 3 | `a`, `b`, `c` (trois valeurs), `x` et `y` {min, max, pas} |
 | `parabole_signe` | une inéquation du second degré lue sur la parabole : points d'intersection avec le seuil, partie de la courbe qui convient, projection sur l'axe, ensemble des solutions | 4 | `a`, `b`, `c`, `sens` (« >= » ou « <= »), `seuil` (0 par défaut), `x` et `y` {min, max, pas}, `nom_x`, `nom_y` |
+| `rectangles_integrale` | l'aire sous une courbe encadrée par des rectangles de plus en plus fins, tableau des deux sommes, puis valeur exacte (f positive et monotone) | nombre de valeurs de `n` + 2 | `coefs` ([c0, c1, c2…] pour c0 + c1 × x + c2 × x²…), `a`, `b`, `n` (1 à 4 nombres de tranches), `tex`, `nom` (f(x) dans l'intégrale), `x` et `y` {min, max, pas} |
+| `aire_signee` | l'aire au-dessus de l'axe compte en plus, au-dessous en moins, puis la somme | 4 | `coefs`, `a`, `b`, `zero` (racine de f), `tex`, `x`, `y`, `nom_x`, `nom_y` |
+| `famille_primitives` | les primitives F + C décalées verticalement, tangentes parallèles, une condition F(0) fixe C | 4 | `coefs`, `constantes`, `condition` (l'une des constantes), `x_tangente`, `tex`, `tex_primitives`, `x`, `y` |
+| `aire_accumulee` | en haut f, en bas l'aire A(x) tracée pendant que la surface se remplit : la pente de A est la hauteur de f | 5 | `coefs`, `a`, `b`, `zero`, `x_tangente`, `tex`, `x`, `y`, `y_aire` |
+| `valeur_moyenne` | la surface se nivelle en un rectangle de même aire, dont la hauteur est la valeur moyenne (f positive) | 4 | `coefs`, `a`, `b`, `tex`, `variable` et `nom` (x et f par défaut), `unite`, `x`, `y`, `nom_x`, `nom_y` |
 
 Manim tourne dans son propre environnement (`LMEC_MANIM_PYTHON`, action `.github/actions/manim` sur GitHub
 Actions) ; sans LaTeX, les formules passent par le mathtext de matplotlib. Les images sont gardées dans
