@@ -6,7 +6,7 @@ Une affiche informe 10 personnes de plus par heure. Un message part de 2 personn
 
 #maths #suites #bac #statistiques
 
-## Short 2 · À 8 % par an, quand ton épargne double-t-elle ? (71 s)
+## Short 2 · À 8 % par an, quand ton épargne double-t-elle ? (79 s)
 
 L'inconnue est dans l'exposant : 1,08 puissance n doit atteindre 2. Le logarithme fait descendre n, et la réponse tombe : 10 ans, car 9 ans ratent de très peu. Et le piège : le logarithme d'une somme n'est pas la somme des logarithmes. Cours complet et exercices corrigés : lien dans la bio.
 
