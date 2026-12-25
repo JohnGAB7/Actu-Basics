@@ -1,9 +1,14 @@
-# Passation du fil Diffusion — 21/12/2026 (mise à jour du 24/12 au soir)
+# Passation du fil Diffusion — 21/12/2026 (mise à jour du 25/12 au soir)
 
 Fait suite à `passation-diffusion-2026-12-19.md`. Résume tout ce que JG et le fil Diffusion (deuxième compte Claude) ont fait depuis la reprise du 19/12, pour la session qui reprend **jeudi 24/12 à 14 h 01** : elle relance la **production des vidéos** pour refaire du stock (DEC-115, DEC-118). Guide technique : `docs/technique/publication-automatique.md`.
 
 ## 1. Règles de JG en vigueur (dernières d'abord)
 
+- **Informer les autres (JG, 25/12, 22 h 34)** : « informe toujours les autres les évolutions ». Chaque évolution utile est annoncée sur l'issue #88 et aux fils concernés.
+- **Sauvegarde permanente (JG, 25/12, 22 h 28)** : « Oui il faut sauvegarder toutes les videos sur le dépot de facon permanente ». Dans le dépôt JG-s-Learning-English, c'est la seule exception à la règle « aucun workflow sauf render-videos.yml » : le workflow `sauvegarde.yml` (PR #141 de ce dépôt).
+- **Sans craie (DEC-123, JG, 25/12, 9 h 21 et 9 h 23)** : plus aucun son de craie ; « celle déjà publiée reste ainsi ». Une version avec craie pas encore sortie est retirée de son créneau, sans être supprimée : privée sans date sur YouTube, repoussée au 20/01 sur Facebook. La version sans craie reprend le même créneau. Si elle n'est pas prête à temps, on décale d'un jour (consigne relayée par le coordinateur) ; on ne publie jamais avec la craie pour remplacer ensuite.
+- **Statistique 8 à 14 refaites (JG, 25/12, 8 h 58)** : aucune ancienne version ne sort, rien n'est supprimé. Statistique 16 vient après la 15 ; la 15 n'est pas refaite.
+- **HumanKind Rising (JG, 25/12, 8 h 55)** : « Corriger et échanger les deux dates » : « Tu es une possibilité » (épisode 10) le 28/12, « Ta vie n'est pas un calcul » (épisode 11, nouveau fichier) le 29/12.
 - **Excel sur TikTok et Instagram (JG, 24/12 au soir, via le fil Excel)** : dès le Niveau 2, une vidéo fusionnée par compétence (leçon, exercice corrigé, « À retenir », 3 à 6 min), 6 par niveau, deux par jour à partir du lendemain de la vidéo longue YouTube du niveau. Le Niveau 1 finit avec ses Shorts actuels. Fichiers dans `actu-basics-excel/fusions-tiktok/niveau-2/` (le fil Excel prévient quand ils sont prêts). Aucun Short Excel sur YouTube depuis le plan v4.
 - **Excel en anglais sur TikTok et Instagram (JG, 24/12, 23 h 51)** : les versions anglaises des vidéos fusionnées restent en réserve. Elles sortiront sur les mêmes comptes que le français (`tiktok_excel`, `instagram_excel`) une fois toutes les vidéos françaises publiées. Ne pas les programmer avant. Rien ne change pour YouTube.
 - **Site (JG, 24/12)** : le fil « Améliorer le site web Actu-Basics » insère les vidéos sur le site. Lui envoyer les liens YouTube FR/EN de chaque vidéo programmée (parcours, séance, date) et chaque changement.
@@ -122,12 +127,44 @@ JG a choisi « Oui, programme tout » sur la carte du plan v4 (`/mnt/project-fil
 
 **Manqué** : rien. Le quota YouTube du 24/12 est épuisé ; le robot refait les miniatures, sous-titres et playlists après 9 h.
 
-## 4. Stock et production (au 24/12 au soir)
+## 3 ter. Journée du 25/12
 
-- **Actu-Basics FR/EN** : vidéos longues programmées jusqu'au 3/01. Prêtes non programmées : Parcours statistique 16 (signalée pour DEC-120, sans date). En attente de nouvelles versions : actuariel 9 et 10, probabilités 4 à 7. Le contrôle du 24/12 signale aussi des défauts DEC-120 dans statistique 8 à 14 : JG décide, aucune date ne change sans lui. Les probabilités 11, 12, 13, 15, 18 et 19 ne se programment pas avant leurs nouvelles versions.
-- **Anglais** : A1-011 à A1-040 en file (26/12 → 24/01), B2-151 à B2-220 rendus par le second compte. L'A2 (A2-041 à 045 en attente depuis le 21/12) suit l'A1.
-- **Excel** : Niveau 2 le lundi 28/12 sur YouTube et Facebook ; ses 6 vidéos fusionnées TikTok et Instagram dès le 29/12 quand les fichiers seront prêts. Niveau 3 le 4/01, Niveau 4 le 11/01.
-- **HumanKind Rising** : programmé jusqu'au 29/12 ; la suite vient du Studio.
+**Robot (fusionné dans `main`)**
+- PR #356 : `tiktok.py` lit toutes les pages des versions. Le coffre « robot-tiktok » est à la position 112 environ : il était introuvable, d'où le faux « pas encore relié ». Un nouveau lien n'était pas nécessaire.
+- PR #357 : la page de retour TikTok `docs/tiktok/index.html` est rétablie.
+- PR #374 : les compléments (miniature, sous-titres, playlist) ne sont refaits que pour une sortie à moins de 3 jours, et le robot s'arrête au premier `quotaExceeded`.
+- PR #380 et suivante : les validations de lots se lisent sur toutes les pages, sans le filtre `status=success`, dont l'index avait du retard. Plus aucun lot « pas approuvé » à tort.
+- PR #392 : `plateformes_en_pause` accepte aussi un compte. `facebook_anglais` est en pause, car Meta répond « We limit how often you can post ». À reprendre doucement.
+- PR #406 : les listes de suppression portent les titres exacts. Le robot refusait « titre différent ».
+
+**Programmé sans craie, aux mêmes créneaux** (lots sur `claude/project-thread-bo3wq9`, fichiers sur `claude/project-thread-bo3wq9-anglais` ou dans les artefacts)
+- 10 h / 16 h : Statistique 7 (`stat-07-v2`, 26/12), 8 à 14 refaites (`stat-NN-v2`, 28/12 → 3/01), 15 (`stat-15-v2`, 4/01). Ensuite : Statistique 16 (5/01), 31 (6/01) et 32 à 36 (7 → 11/01), lots `2026-12-stat-16` et `-31` à `-36`, validés, envoi YouTube le 26/12.
+- 15 h / 21 h : Probabilités 2 (26/12), Probabilités 3 et Actuariel 8 (27/12), Actuariel 9 (28/12), Probabilités 4 à 7 (29/12 → 1/01), Actuariel 10 (2/01), Actuariel 11 (3/01), Actuariel 12 silencieux (`act-12-v2`, 4/01), Actuariel 13 (5/01) et 14 (6/01).
+- Réservé : Actuariel 15 à 18 du 7 au 10/01, 19 le 11/01, 20 le 12/01 ; Probabilités 8 à 20 du 13 au 25/01 (rendu run 51755518226, artefacts jusqu'au 08/01 : envoyer avant).
+- Facebook : versions sans craie des 26 et 27/12 programmées (`2026-12-26-27-facebook-sans-craie`). Celles du 28/12 au 11/01 restent à écrire le 26/12 (tâches planifiées).
+- HumanKind Rising : épisode 11 le 29/12 (`2026-12-29-humankind-fb11`), TikTok et Instagram de l'épisode 10 le 28/12.
+- Excel : exercice 4 (lot `excel-ex4-bis`) et exercice 5 en brouillon TikTok, publiés sur Instagram.
+- Liens envoyés au fil du site, qui les a mis en ligne (PR 394, 396, 398, 399).
+
+**Retraits** (`publication/suppressions/2026-12-25-sans-craie.yaml`, `-reprise-statistique-08-14.yaml`, `-humankind-echange.yaml`)
+- Facebook : tous les anciens posts sont repoussés au 20/01, et l'épisode 10 d'HumanKind Rising est au 28/12. Fait le 25/12 au soir. **JG doit décider avant le 20/01** s'il faut supprimer ces posts.
+- YouTube : refusé le 25/12 (quota épuisé, 403). À refaire le 26/12 à 9 h 02, avant Statistique 7 à 10 h, puis à 9 h 25 et à 9 h 40 (tâches planifiées). On relance aussi `2026-12-21-anglais-a2-en-attente` : A2-041 à 045 doivent rester privées et sans date avant A2-041 à 18 h.
+
+**Sauvegarde de l'anglais**
+- Les 290 leçons sont rendues (artefacts `video-<code>` du dépôt JG-s-Learning-English). A2-046 à C1-290 expirent le 7 ou le 8/01.
+- Workflow `sauvegarde.yml` (PR #141 de ce dépôt) : il copie chaque artefact dans la version brouillon de son niveau (`sauvegarde-a1` … `sauvegarde-c1`) et contrôle la taille et le SHA-256. Essai réussi sur A2-046 à 048. Copie complète lancée le 25/12 à 22 h 33, bilan le 26/12 vers 9 h 55.
+- PR #408 (autre fil) : sauvegarde d'Actu-Basics et d'Excel. Elle ne couvre ni l'anglais ni HumanKind Rising.
+
+**Manqué** : rien. Les brouillons TikTok d'Excel de 11 h 30 sont arrivés vers 12 h 50, à cause du bogue des validations, aujourd'hui corrigé.
+
+## 4. Stock et production (au 25/12 au soir)
+
+- **Actu-Basics, 10 h / 16 h** : programmé jusqu'au 11/01. Mathématiques 1 est livrée mais attend une playlist « Parcours mathématiques » / « Mathematics path », que le robot ne crée pas. Mathématiques 5 et 7 attendent les vidéos 2 à 4 et 6.
+- **Actu-Basics, 15 h / 21 h** : programmé jusqu'au 6/01, puis réservé jusqu'au 25/01 (Actuariel 15 à 20, Probabilités 8 à 20).
+- **Shorts** des 18 vidéos du compte principal (inventaire du 25/12 sur #88) : rien n'est encore programmé, jamais avant la vidéo longue.
+- **Anglais** : A1 programmé jusqu'au 24/01. A2-041 à 045 sortent en premier dès le 25/01, puis A2-046 et la suite, une leçon par jour, jusqu'à fin septembre 2027.
+- **Excel** : Niveau 3 le 4/01. Niveaux 4, 5 et 6 les 11, 18 et 25/01, lots à écrire vers le 8/01 (tâche planifiée). Le zip FR du Niveau 5 a été refait le 25/12.
+- **HumanKind Rising** : programmé jusqu'au 29/12. Rien n'est livré après.
 
 ## 5. Points de vigilance
 
