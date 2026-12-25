@@ -4249,3 +4249,7 @@ ANIMATIONS.update(NON_REPONSE)
 from adequation import ADEQUATION  # noqa: E402  (tests d'adéquation : fichier à part)
 
 ANIMATIONS.update(ADEQUATION)
+
+from mortalite import MORTALITE  # noqa: E402  (mortalité : fichier à part)
+
+ANIMATIONS.update(MORTALITE)
