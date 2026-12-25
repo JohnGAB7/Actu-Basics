@@ -3821,7 +3821,7 @@ def echelle_log(o, d):
     c = lambda z: tex(court(z, lg, 3))                                    # noqa: E731
     f1 = ok(o.formule(rf"u_n={c(u0)}\times {c(q)}^{{\,n}}", taille=96), y0 + H * 0.16)
     f2 = ok(o.formule(r"\log_{10}(10)=1\qquad \log_{10}(100)=2", taille=70), y0 + H * 0.38)
-    f3 = ok(o.formule(rf"\log_{{10}}u_n=n\,\log_{{10}}{c(q)}+\log_{{10}}{c(u0)}", taille=80), y0 + H * 0.58)
+    f3 = ok(o.formule(rf"\log_{{10}}u_n=n\times\log_{{10}}{c(q)}+\log_{{10}}{c(u0)}", taille=80), y0 + H * 0.58)
     f4 = ok(o.carte(o.formule(rf"a=\log_{{10}}{c(q)}\approx {c(math.log10(q))}", taille=84), fond=OR), y0 + H * 0.79)
     ecrase = mn.Ellipse(width=o.lg_px(P.X(2.6) - P.X(-0.3)), height=o.lg_px(105), color=OR, stroke_width=9) \
         .move_to(o.px(P.X(1.1), P.Y(v[1]) - 12)).set_z_index(5)
