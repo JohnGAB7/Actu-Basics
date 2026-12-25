@@ -39,6 +39,8 @@ Progresser et signaler les Shorts (DEC-122, JG, 24/12/2026) : la conception s'am
 
 Écriture silencieuse (DEC-123, JG, 25/12/2026) : plus aucun son de craie ni de crayon dans les vidéos ; l'écriture à la main reste à l'écran, sans bruit. Avant de monter une vidéo, fusionner `main` dans sa branche (moteur à jour) ; pour une vidéo déjà rendue et non sortie, workflow « Retirer les sons de craie » (`outils/audio/LISEZMOI.md`), sans refaire la voix ni les images.
 
+Suivre une démonstration (DEC-124, JG, 25/12/2026, prochaines vidéos seulement) : dans une page `demonstration`, but visible dès le début (`but`), terme clé d'une même couleur de ligne en ligne (`termes`), terme barré quand il s'annule (`barre`), justification à côté de la ligne (`note`), formule longue coupée en rangées (`tex: [.., ..]`). Exemple : fiche de la vidéo 14 du Parcours statistique ; mode d'emploi : `docs/technique/style-manga.md`. Les vidéos déjà livrées ne sont pas refaites.
+
 Mise en ligne (décision de JG, 2026-11-30) : chaque vidéo livrée s'accompagne d'une fiche de mise en ligne prête à copier (titre, description avec chapitres, playlist, miniature, sous-titres, réglages dont « contenu synthétique », tableau des liens), rangée dans la bibliothèque du projet. La publication reste manuelle, par JG.
 
 Appel à l'action (décision de JG, 2026-12-01) : chaque vidéo invite à liker, commenter, partager et s'abonner, et pose une question au public pour susciter des commentaires.
