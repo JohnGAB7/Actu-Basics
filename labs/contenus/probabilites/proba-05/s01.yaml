@@ -5,9 +5,276 @@ id: proba-05/s01
 module: proba-05
 titre: "Arbres, formule des probabilités totales et formule de Bayes"
 en: "Trees, the law of total probability and Bayes' theorem"
-duree: 24
+duree: 39
+
+fiche:
+  statut: prete
+  vue_ensemble:
+    question: "Comment calculer une probabilité en découpant les cas possibles, puis retourner le conditionnement : sachant qu'un sinistre est arrivé, de quel profil vient-il le plus probablement ?"
+    pourquoi: "Un assureur connaît la sinistralité de chaque profil de conducteur, mais ce qu'il observe, ce sont des sinistres. La formule des probabilités totales donne la sinistralité de tout le portefeuille ; la formule de Bayes dit ce qu'un sinistre révèle du profil d'un assuré, et fonde la tarification d'expérience (bonus-malus, crédibilité). À l'examen P de la SOA, presque chaque session contient un problème de Bayes, souvent avec trois ou quatre classes de risque."
+    objectifs:
+      - "Reconnaître une partition de l'univers et dessiner l'arbre de probabilités correspondant."
+      - "Démontrer et appliquer la formule des probabilités totales."
+      - "Démontrer et appliquer la formule de Bayes, et distinguer probabilité a priori et a posteriori."
+      - "Interpréter un test de dépistage : sensibilité, faux positifs, valeur prédictive positive."
+      - "Mettre à jour une probabilité après une deuxième observation, comme en tarification d'expérience."
+    prerequis:
+      - "Séance P04 : probabilité conditionnelle, règle du produit, indépendance."
+      - "Séance P01 : événements incompatibles, somme des probabilités égale à 1."
+      - "Aucune connaissance en programmation : l'exercice de code commence par un mode d'emploi."
+    carte:
+      - "Découper l'univers en profils qui ne se recoupent pas : une partition."
+      - "Chaque chemin de l'arbre : un produit."
+      - "$P(A)$ : la somme des chemins qui mènent à $A$."
+      - "Bayes : la part du chemin choisi parmi ces chemins."
+      - "Une nouvelle observation : l'a posteriori devient le nouvel a priori."
+    duree_minutes: 39
+  cours_complet:
+    sections:
+      - titre: "1. Partition et arbre de probabilités"
+        contenu: "Définition. Des événements $B_1, \\dots, B_k$ forment une partition de l'univers $\\Omega$ s'ils sont deux à deux incompatibles ($B_i \\cap B_j = \\varnothing$ pour $i \\neq j$), de probabilités non nulles, et si leur réunion est $\\Omega$ : chaque issue tombe dans exactement un $B_i$. Exemples : les profils prudent, moyen, risqué ; malade et non malade ($B$ et $\\bar{B}$). Comme les $B_i$ sont incompatibles et couvrent tout, $P(B_1) + \\dots + P(B_k) = 1$ (séance P01). Un arbre représente la situation : un premier niveau de branches pour les $B_i$, puis, au bout de chacune, les branches $A$ et $\\bar{A}$ avec les probabilités conditionnelles $P(A \\mid B_i)$. En clair : on range chaque individu dans une case et une seule, puis on regarde ce qui lui arrive."
+        formules:
+          - formule: "B_i \\cap B_j = \\varnothing \\ (i \\neq j), \\qquad B_1 \\cup \\dots \\cup B_k = \\Omega, \\qquad \\sum_{i=1}^{k} P(B_i) = 1"
+            explication: "Profils de l'étape « À la main » : $0{,}50 + 0{,}30 + 0{,}20 = 1$."
+      - titre: "2. La formule des probabilités totales"
+        contenu: "Propriété. Si $B_1, \\dots, B_k$ forment une partition, alors pour tout événement $A$, $P(A) = \\sum_{i=1}^{k} P(B_i) \\times P(A \\mid B_i)$. Démonstration. $A$ est la réunion des morceaux $A \\cap B_1, \\dots, A \\cap B_k$, car chaque issue de $A$ est dans exactement un $B_i$. Ces morceaux sont incompatibles (ils sont dans des $B_i$ différents), donc $P(A) = \\sum_i P(A \\cap B_i)$ (séance P01). Enfin, la règle du produit (séance P04) donne $P(A \\cap B_i) = P(B_i) \\times P(A \\mid B_i)$. Dans l'arbre : on multiplie le long de chaque chemin qui finit en $A$, puis on additionne ces chemins. En clair : $P(A)$ est une moyenne des $P(A \\mid B_i)$, pondérée par le poids de chaque profil."
+        formules:
+          - formule: "P(A) = \\sum_{i=1}^{k} P(B_i) \\times P(A \\mid B_i)"
+            explication: "$P(S) = 0{,}50 \\times 0{,}05 + 0{,}30 \\times 0{,}10 + 0{,}20 \\times 0{,}25 = 0{,}025 + 0{,}03 + 0{,}05 = 0{,}105$."
+      - titre: "3. La formule de Bayes"
+        contenu: "Propriété. Avec une partition $B_1, \\dots, B_k$ et $P(A) > 0$, $P(B_j \\mid A) = \\frac{P(B_j) \\times P(A \\mid B_j)}{\\sum_i P(B_i) \\times P(A \\mid B_i)}$. Démonstration. Par la définition (séance P04), $P(B_j \\mid A) = \\frac{P(A \\cap B_j)}{P(A)}$. Le numérateur vaut $P(B_j) \\times P(A \\mid B_j)$ par la règle du produit ; le dénominateur est la formule des probabilités totales (section 2). Vocabulaire : $P(B_j)$ est la probabilité a priori (avant l'observation), $P(B_j \\mid A)$ la probabilité a posteriori (après), et les $P(A \\mid B_i)$ sont les vraisemblances. Les a posteriori ont une somme égale à 1. En clair : parmi tous les chemins qui mènent à $A$, quelle part passe par $B_j$ ?"
+        formules:
+          - formule: "P(B_j \\mid A) = \\frac{P(B_j) \\times P(A \\mid B_j)}{\\sum_{i} P(B_i) \\times P(A \\mid B_i)}"
+            explication: "Sachant un sinistre : risqué $\\frac{0{,}05}{0{,}105} \\approx 0{,}476$, moyen $\\frac{0{,}03}{0{,}105} \\approx 0{,}286$, prudent $\\frac{0{,}025}{0{,}105} \\approx 0{,}238$ ; somme 1. Les risqués passent de 20 % a priori à près de 48 % a posteriori."
+      - titre: "4. Tests de dépistage et faux positifs"
+        contenu: "Vocabulaire. Pour un test qui cherche une maladie $M$ : la prévalence est $P(M)$ ; la sensibilité est $P(+ \\mid M)$, la part des malades détectés ; le taux de faux positifs est $P(+ \\mid \\bar{M})$ ; la valeur prédictive positive est $P(M \\mid +)$, ce qui intéresse le patient. Par Bayes avec la partition $M$, $\\bar{M}$ : $P(M \\mid +) = \\frac{P(M) \\times P(+ \\mid M)}{P(M) \\times P(+ \\mid M) + P(\\bar{M}) \\times P(+ \\mid \\bar{M})}$. Quand la maladie est rare, les non-malades sont si nombreux que leurs faux positifs dépassent les vrais positifs, même avec un bon test. Lecture en effectifs, plus intuitive : sur 10 000 personnes, 100 malades dont 90 testés positifs, et 9 900 non-malades dont 495 positifs ; parmi les 585 positifs, seuls 90 sont malades. En clair : un test positif ne vaut que ce que vaut la rareté de la maladie."
+        formules:
+          - formule: "P(M \\mid +) = \\frac{P(M) \\times P(+ \\mid M)}{P(M) \\times P(+ \\mid M) + P(\\bar{M}) \\times P(+ \\mid \\bar{M})}"
+            explication: "Prévalence $0{,}01$, sensibilité $0{,}9$, faux positifs $0{,}05$ : $\\frac{0{,}009}{0{,}009 + 0{,}0495} = \\frac{0{,}009}{0{,}0585} \\approx 0{,}154$, soit $\\frac{90}{585}$."
+      - titre: "5. Mettre à jour après une nouvelle observation"
+        contenu: "Si une deuxième observation arrive, on applique de nouveau Bayes en prenant comme a priori les a posteriori de la première. Cela suppose que, sachant le profil $B_i$, les deux observations sont indépendantes (séance P04) : par exemple, sachant qu'un conducteur est risqué, son sinistre de l'an prochain ne dépend pas de celui de cette année. Application : la probabilité de sinistre l'an prochain, sachant un sinistre cette année, est la formule des probabilités totales avec les poids a posteriori, $\\sum_i P(B_i \\mid S) \\times P(S \\mid B_i)$. Elle est plus forte que la moyenne du portefeuille : c'est le fondement mathématique du malus et de la tarification d'expérience. En clair : chaque observation déplace le poids vers les profils qui l'expliquent le mieux."
+        formules:
+          - formule: "P(S_2 \\mid S_1) = \\sum_{i} P(B_i \\mid S_1) \\times P(S \\mid B_i)"
+            explication: "Bons conducteurs $0{,}7$ (sinistre $0{,}1$), mauvais $0{,}3$ (sinistre $0{,}3$) : $P(S) = 0{,}16$ ; après un sinistre, $P(\\text{mauvais} \\mid S) = 0{,}09/0{,}16 = 0{,}5625$ ; l'an prochain, $0{,}4375 \\times 0{,}1 + 0{,}5625 \\times 0{,}3 = 0{,}2125$, contre $0{,}16$ en moyenne."
+  methodes:
+    methodes:
+      - titre: "Résoudre un problème de Bayes avec un arbre"
+        quand_utiliser: "Dès qu'on connaît $P(A \\mid B_i)$ et qu'on demande $P(B_j \\mid A)$."
+        etapes:
+          - "Identifier la partition (les profils) et les $P(B_i)$ ; vérifier que leur somme vaut 1."
+          - "Écrire les vraisemblances $P(A \\mid B_i)$ au bout de chaque branche."
+          - "Calculer chaque chemin $P(B_i) \\times P(A \\mid B_i)$, puis leur somme $P(A)$."
+          - "Diviser le chemin demandé par $P(A)$."
+        controles:
+          - "Les probabilités a posteriori ont une somme égale à 1."
+        erreurs:
+          - "Répondre avec $P(A \\mid B_j)$, la probabilité dans le mauvais sens."
+      - titre: "Raisonner en effectifs"
+        quand_utiliser: "Pour vérifier un résultat de Bayes ou l'expliquer à un non-spécialiste."
+        etapes:
+          - "Prendre une population ronde (1 000 ou 10 000 personnes)."
+          - "Répartir selon les profils, puis selon l'événement $A$."
+          - "Lire la part du profil voulu parmi tous les $A$."
+        controles:
+          - "Même résultat qu'avec la formule."
+        erreurs:
+          - "Choisir une population trop petite qui donne des effectifs non entiers."
+      - titre: "Mettre à jour en deux étapes"
+        quand_utiliser: "Deux tests, deux années d'observation."
+        etapes:
+          - "Calculer les a posteriori après la première observation."
+          - "Les prendre comme nouveaux a priori."
+          - "Réappliquer Bayes avec la deuxième observation."
+        controles:
+          - "Vérifier l'hypothèse : observations indépendantes sachant le profil."
+        erreurs:
+          - "Réutiliser les a priori de départ pour la deuxième observation."
+  exemples_guides:
+    exemples:
+      - titre: "Exemple 1 · Trois profils de conducteurs"
+        enonce: "Actu-Basics Assurance, une entreprise fictive, a 50 % de conducteurs prudents, 30 % de moyens et 20 % de risqués, avec des probabilités annuelles de sinistre $0{,}05$ ; $0{,}10$ et $0{,}25$. Calcule $P(S)$ et le profil le plus probable d'un conducteur qui a eu un sinistre."
+        raisonnement:
+          - "Chemins : $0{,}50 \\times 0{,}05 = 0{,}025$ ; $0{,}30 \\times 0{,}10 = 0{,}03$ ; $0{,}20 \\times 0{,}25 = 0{,}05$."
+          - "$P(S) = 0{,}105$."
+          - "A posteriori : prudent $0{,}238$, moyen $0{,}286$, risqué $0{,}476$."
+        resultat: "$P(S) = 0{,}105$ ; le profil le plus probable est « risqué » ($0{,}476$)."
+        interpretation: "Les risqués ne sont que 20 % du portefeuille mais près de la moitié des sinistrés."
+        controles:
+          - "$0{,}238 + 0{,}286 + 0{,}476 = 1$."
+      - titre: "Exemple 2 · Un test de dépistage"
+        enonce: "Une maladie touche 1 % de la population. Le test est positif chez 90 % des malades et chez 5 % des non-malades. Calcule $P(+)$ et $P(M \\mid +)$, puis vérifie avec 10 000 personnes."
+        raisonnement:
+          - "$P(+) = 0{,}01 \\times 0{,}9 + 0{,}99 \\times 0{,}05 = 0{,}009 + 0{,}0495 = 0{,}0585$."
+          - "$P(M \\mid +) = 0{,}009 / 0{,}0585 \\approx 0{,}154$."
+          - "Effectifs : 100 malades, dont 90 positifs ; 9 900 non-malades, dont 495 positifs ; $90/585 \\approx 0{,}154$."
+        resultat: "Environ $0{,}154$ : moins d'une chance sur six d'être malade."
+        interpretation: "Les faux positifs (495) sont plus de cinq fois plus nombreux que les vrais (90)."
+        controles:
+          - "Les deux méthodes donnent le même résultat."
+      - titre: "Exemple 3 · Un deuxième test positif"
+        enonce: "La même personne refait un test indépendant du premier sachant son état, et il est encore positif. Quelle est maintenant la probabilité qu'elle soit malade ?"
+        raisonnement:
+          - "Nouvel a priori : $P(M) \\approx 0{,}1538$, $P(\\bar{M}) \\approx 0{,}8462$."
+          - "Chemins : $0{,}1538 \\times 0{,}9 \\approx 0{,}1385$ ; $0{,}8462 \\times 0{,}05 \\approx 0{,}0423$."
+          - "$P(M \\mid ++) \\approx \\frac{0{,}1385}{0{,}1385 + 0{,}0423} \\approx 0{,}766$."
+        resultat: "Environ $0{,}766$."
+        interpretation: "Un deuxième test fait passer de $0{,}154$ à $0{,}766$ : c'est pourquoi on confirme toujours un premier dépistage."
+        controles:
+          - "Calcul direct : $\\frac{0{,}01 \\times 0{,}81}{0{,}01 \\times 0{,}81 + 0{,}99 \\times 0{,}0025} \\approx 0{,}766$."
+  exercices_corriges:
+    exercices:
+      - titre: "Exercice 1 · Probabilités totales"
+        niveau: fondamental
+        enonce: "$P(B) = 0{,}4$, $P(A \\mid B) = 0{,}5$ et $P(A \\mid \\bar{B}) = 0{,}2$. Calcule $P(A)$ et $P(B \\mid A)$."
+        corrige:
+          - "$P(A) = 0{,}4 \\times 0{,}5 + 0{,}6 \\times 0{,}2 = 0{,}2 + 0{,}12 = 0{,}32$."
+          - "$P(B \\mid A) = 0{,}2/0{,}32 = 0{,}625$."
+        feedback: "$P(\\bar{B}) = 1 - 0{,}4 = 0{,}6$ : ne pas l'oublier dans l'arbre."
+      - titre: "Exercice 2 · Deux urnes"
+        niveau: fondamental
+        enonce: "L'urne 1 contient 3 boules rouges sur 5, l'urne 2 une rouge sur 4. On choisit une urne à pile ou face, puis on tire une boule : elle est rouge. Probabilité qu'elle vienne de l'urne 1 ?"
+        corrige:
+          - "$P(R) = 0{,}5 \\times 0{,}6 + 0{,}5 \\times 0{,}25 = 0{,}3 + 0{,}125 = 0{,}425$."
+          - "$P(U_1 \\mid R) = 0{,}3/0{,}425 = 12/17 \\approx 0{,}706$."
+        feedback: "Une boule rouge rend l'urne 1, la plus riche en rouges, plus probable."
+      - titre: "Exercice 3 · Lire en effectifs"
+        niveau: intermediaire
+        enonce: "Une fraude touche 2 % des dossiers. Un logiciel signale 95 % des fraudes et 4 % des dossiers honnêtes. Sur 10 000 dossiers, combien sont signalés ? Quelle part des dossiers signalés est frauduleuse ?"
+        corrige:
+          - "Fraudes : 200, dont 190 signalés. Honnêtes : 9 800, dont 392 signalés."
+          - "Signalés : $190 + 392 = 582$."
+          - "Part frauduleuse : $190/582 \\approx 0{,}326$."
+        feedback: "Deux dossiers signalés sur trois sont honnêtes : le signalement appelle une vérification, pas une sanction."
+      - titre: "Exercice 4 · Le malus a-t-il un sens ?"
+        niveau: intermediaire
+        enonce: "70 % des assurés sont de bons conducteurs (sinistre annuel $0{,}1$), 30 % de mauvais ($0{,}3$). Les années sont indépendantes sachant le type. Un assuré a un sinistre cette année. Calcule la probabilité qu'il soit mauvais, puis celle d'un sinistre l'an prochain."
+        corrige:
+          - "$P(S) = 0{,}07 + 0{,}09 = 0{,}16$ ; $P(\\text{mauvais} \\mid S) = 0{,}09/0{,}16 = 0{,}5625$."
+          - "$P(S_2 \\mid S_1) = 0{,}4375 \\times 0{,}1 + 0{,}5625 \\times 0{,}3 = 0{,}04375 + 0{,}16875 = 0{,}2125$."
+        feedback: "$0{,}2125 > 0{,}16$ : un sinistre passé annonce un risque plus fort, ce qui justifie un malus."
+      - titre: "Exercice 5 · Type examen : quatre classes d'âge"
+        niveau: avance
+        enonce: "Un portefeuille d'Actu-Basics Assurance, une entreprise fictive, se répartit en 18-25 ans (10 %), 26-40 ans (30 %), 41-65 ans (40 %) et plus de 65 ans (20 %), avec des probabilités annuelles d'accident $0{,}08$ ; $0{,}04$ ; $0{,}02$ et $0{,}05$. Un assuré a un accident. Quelle classe d'âge est la plus probable, et avec quelle probabilité ?"
+        corrige:
+          - "Chemins : $0{,}1 \\times 0{,}08 = 0{,}008$ ; $0{,}3 \\times 0{,}04 = 0{,}012$ ; $0{,}4 \\times 0{,}02 = 0{,}008$ ; $0{,}2 \\times 0{,}05 = 0{,}01$."
+          - "$P(\\text{accident}) = 0{,}038$."
+          - "A posteriori : $0{,}008/0{,}038 \\approx 0{,}211$ ; $0{,}012/0{,}038 \\approx 0{,}316$ ; $0{,}211$ ; $0{,}01/0{,}038 \\approx 0{,}263$."
+          - "La plus probable : 26-40 ans, avec environ $0{,}316$."
+        feedback: "La classe la plus risquée (18-25 ans) n'est pas la plus probable : son poids a priori est faible. Bayes combine les deux."
+  applications_labs:
+    applications:
+      - titre: "Profil probable d'un assuré sinistré"
+        contexte: "Actu-Basics Assurance, une entreprise fictive, veut savoir, pour chaque sinistre déclaré, de quel profil il vient le plus probablement."
+        objectif: "Calculer $P(S)$ et les probabilités a posteriori des trois profils, à la main, dans Excel puis en Python."
+        outils: [sans-code, excel, python]
+        entrees:
+          - "Parts a priori $0{,}50$ ; $0{,}30$ ; $0{,}20$ ; vraisemblances $0{,}05$ ; $0{,}10$ ; $0{,}25$."
+        hypotheses:
+          - "Les trois profils forment une partition du portefeuille."
+        procedure:
+          - "À la main : refaire l'exemple 1."
+          - "Dans Excel : parts en B2:B4, vraisemblances en C2:C4 ; chemins =B2*C2 ; $P(S)$ =SOMMEPROD(B2:B4;C2:C4) ; a posteriori =D2/$D$5."
+          - |
+            ```python
+            priors = [0.50, 0.30, 0.20]
+            likelihoods = [0.05, 0.10, 0.25]
+            paths = [p * l for p, l in zip(priors, likelihoods)]
+            p_s = sum(paths)
+            print(round(p_s, 3), [round(x / p_s, 3) for x in paths])
+            ```
+        sorties:
+          - "$P(S) = 0{,}105$ ; a posteriori $0{,}238$ ; $0{,}286$ ; $0{,}476$."
+        validation:
+          - "Les a posteriori ont une somme égale à 1 dans les trois méthodes."
+        limites:
+          - "Les parts et les vraisemblances sont supposées connues ; en pratique, elles sont estimées et incertaines."
+      - titre: "Faut-il confirmer un signalement de fraude ?"
+        contexte: "Le service antifraude reçoit les dossiers signalés par un logiciel."
+        objectif: "Mesurer la part de vraies fraudes parmi les signalements, puis après un second contrôle indépendant."
+        outils: [sans-code, excel]
+        entrees:
+          - "Fraude 2 % ; signalement de 95 % des fraudes et de 4 % des dossiers honnêtes."
+        hypotheses:
+          - "Le second contrôle a les mêmes taux et est indépendant du premier sachant la nature du dossier."
+        procedure:
+          - "Premier signalement : exercice 3, environ $0{,}326$."
+          - "Second signalement : $\\frac{0{,}326 \\times 0{,}95}{0{,}326 \\times 0{,}95 + 0{,}674 \\times 0{,}04} \\approx 0{,}92$."
+        sorties:
+          - "Environ 33 % de vraies fraudes après un signalement, environ 92 % après deux."
+        validation:
+          - "Le calcul direct avec $0{,}95^2$ et $0{,}04^2$ donne la même valeur."
+        limites:
+          - "Deux contrôles qui utilisent les mêmes indices ne sont pas indépendants : le gain serait alors plus faible."
+  synthese_references:
+    memo:
+      - "Partition : incompatibles deux à deux, réunion égale à l'univers, somme des probabilités égale à 1."
+      - "Probabilités totales : $P(A) = \\sum_i P(B_i) \\times P(A \\mid B_i)$."
+      - "Bayes : $P(B_j \\mid A) = \\frac{P(B_j) \\times P(A \\mid B_j)}{P(A)}$ ; a priori, vraisemblance, a posteriori."
+      - "Dépistage : maladie rare, faux positifs nombreux ; raisonner en effectifs."
+      - "Nouvelle observation : l'a posteriori devient l'a priori."
+    glossaire:
+      - {terme_fr: "Partition", terme_en: "Partition", definition: "Événements incompatibles deux à deux dont la réunion est l'univers."}
+      - {terme_fr: "Arbre de probabilités", terme_en: "Tree diagram", definition: "Dessin en branches où l'on multiplie le long des chemins."}
+      - {terme_fr: "Probabilités totales", terme_en: "Law of total probability", definition: "P(A) est la somme des P(B_i) × P(A | B_i)."}
+      - {terme_fr: "Formule de Bayes", terme_en: "Bayes' theorem", definition: "Donne P(B_j | A) à partir des P(B_i) et des P(A | B_i)."}
+      - {terme_fr: "A priori", terme_en: "Prior", definition: "Probabilité d'un profil avant l'observation."}
+      - {terme_fr: "A posteriori", terme_en: "Posterior", definition: "Probabilité d'un profil après l'observation."}
+      - {terme_fr: "Sensibilité", terme_en: "Sensitivity", definition: "Part des malades que le test détecte : P(+ | M)."}
+      - {terme_fr: "Faux positif", terme_en: "False positive", definition: "Test positif chez une personne non malade."}
+    maitrise:
+      - "Je sais reconnaître une partition et dessiner l'arbre."
+      - "Je sais démontrer et appliquer la formule des probabilités totales."
+      - "Je sais démontrer et appliquer la formule de Bayes."
+      - "Je sais expliquer pourquoi un test positif peut souvent être faux."
+      - "Je sais mettre à jour une probabilité après une deuxième observation."
+    references:
+      - {titre: "OpenIntro Statistics, chapitre 3 (manuel libre)", detail: "Arbres de probabilités et théorème de Bayes.", url: "https://www.openintro.org/book/os/"}
+      - {titre: "SOA, examen P (Probability)", detail: "Programme officiel : probabilités totales et formule de Bayes.", url: "https://www.soa.org/education/exam-req/edu-exam-p-detail/"}
+      - {titre: "Grinstead et Snell, Introduction to Probability, chapitre 4 (manuel libre)", detail: "Formule de Bayes, tests médicaux."}
 
 etapes:
+  - type: quiz
+    titre: "Test de positionnement"
+    minutes: 3
+    intro: "Trois questions pour vérifier les bases utiles à la séance. Une erreur ? Lis l'explication, elle suffit pour continuer."
+    questions:
+      - q: "Que vaut 0,4 × 0,5 + 0,6 × 0,2 ?"
+        options: ["0,32", "0,7", "1,7"]
+        reponse: 0
+        pourquoi:
+          rappel: >-
+            Les multiplications passent avant l'addition.
+          formule: |-
+            0{,}4 \times 0{,}5 = 0{,}2, \quad 0{,}6 \times 0{,}2 = 0{,}12, \quad 0{,}2 + 0{,}12 = 0{,}32
+          exemple: >-
+            Ce calcul est la formule des probabilités totales de la séance.
+          piege: >-
+            0,7 additionne 0,5 et 0,2 sans les pondérer.
+      - q: "P(A ∩ B) = 0,05 et P(A) = 0,105. Que vaut P(B | A) ?"
+        options: ["environ 0,476", "environ 0,005", "environ 2,1"]
+        reponse: 0
+        pourquoi:
+          rappel: >-
+            Séance P04 : $P(B \mid A) = \frac{P(A \cap B)}{P(A)}$.
+          formule: |-
+            \frac{0{,}05}{0{,}105} \approx 0{,}476
+          exemple: >-
+            $0{,}05 / 0{,}105 = 50 / 105 = 10/21$.
+          piege: >-
+            2,1 divise dans le mauvais sens : une probabilité ne dépasse jamais 1.
+      - q: "La règle du produit dit que P(A ∩ B) = …"
+        options: ["P(B) × P(A | B)", "P(A) + P(B)", "P(A | B) / P(B)"]
+        reponse: 0
+        pourquoi:
+          rappel: >-
+            Séance P04 : on multiplie la définition de $P(A \mid B)$ par $P(B)$.
+          formule: |-
+            P(A \cap B) = P(B) \times P(A \mid B)
+          exemple: >-
+            $P(B) = 0{,}2$ et $P(A \mid B) = 0{,}25$ donnent $P(A \cap B) = 0{,}05$.
+          piege: >-
+            P(A) + P(B) est le début de la formule de l'union, pas une intersection.
+
   - type: rappel
     titre: "Le rappel"
     minutes: 8
@@ -19,14 +286,14 @@ etapes:
           somment à 1.
       - p: >-
           <b>Formule des probabilités totales</b> <i>(law of total probability)</i>. Avec la règle du produit (module P04),
-          chaque chemin vaut $P(B_i)\,P(A \mid B_i)$, et on additionne les chemins qui mènent à $A$ :
+          chaque chemin vaut $P(B_i) \times P(A \mid B_i)$, et on additionne les chemins qui mènent à $A$ :
       - formule: |
-          P(A) = \sum_{i=1}^{k} P(B_i)\,P(A \mid B_i)
+          P(A) = \sum_{i=1}^{k} P(B_i) \times P(A \mid B_i)
       - p: >-
           <b>Formule de Bayes</b> <i>(Bayes' theorem)</i>. Elle retourne le conditionnement : connaissant $A$, quelle est la
           probabilité de chaque $B_j$ ?
       - formule: |
-          P(B_j \mid A) = \frac{P(B_j)\,P(A \mid B_j)}{\sum_{i} P(B_i)\,P(A \mid B_i)}
+          P(B_j \mid A) = \frac{P(B_j) \times P(A \mid B_j)}{\sum_{i} P(B_i) \times P(A \mid B_i)}
       - p: >-
           En clair : parmi tous les chemins qui mènent à $A$, quelle part passe par $B_j$ ? Le numérateur est ce chemin, le
           dénominateur est $P(A)$. On appelle $P(B_j)$ la probabilité <b>a priori</b> et $P(B_j \mid A)$ la probabilité
@@ -51,7 +318,7 @@ etapes:
           rappel: >-
             On additionne les deux chemins qui mènent à $A$.
           formule: |-
-            P(B)\,P(A \mid B) + P(\bar{B})\,P(A \mid \bar{B})
+            P(B) \times P(A \mid B) + P(\bar{B}) \times P(A \mid \bar{B})
           exemple: >-
             $0{,}4 \times 0{,}5 + 0{,}6 \times 0{,}2 = 0{,}2 + 0{,}12 = 0{,}32$.
           piege: >-
@@ -63,7 +330,7 @@ etapes:
           rappel: >-
             Formule de Bayes : le chemin par $B$, divisé par $P(A)$.
           formule: |-
-            \frac{P(B)\,P(A \mid B)}{P(A)}
+            \frac{P(B) \times P(A \mid B)}{P(A)}
           exemple: >-
             $0{,}2 / 0{,}32 = 0{,}625$.
           piege: >-
@@ -115,29 +382,107 @@ etapes:
 
   - type: code
     titre: "À toi de coder"
-    minutes: 6
-    intro: "Écris le corps des trois fonctions, sans IA. Les tests doivent tous passer."
+    minutes: 15
+    intro: >-
+      Tu vas faire calculer par Python la formule des probabilités totales, les probabilités a posteriori de Bayes et
+      la valeur d'un test positif. Si tu n'as jamais codé, lis d'abord le mode d'emploi ci-dessous : tout ce dont tu as
+      besoin y est. Écris sans IA ; les indices sont là si tu bloques.
     fichier: exercices/proba_05/s01_bayes.py
+    enonce:
+      - p: >-
+          Actu-Basics Assurance, une entreprise fictive, classe ses conducteurs en trois profils (étape « À la main ») :
+      - donnees:
+          entetes: ['Profil', 'Prudent', 'Moyen', 'Risqué']
+          lignes: [['P(profil), a priori', '0,50', '0,30', '0,20'], ['P(S | profil), vraisemblance', '0,05', '0,10', '0,25']]
+      - p: >-
+          En Python, les deux lignes du tableau deviennent deux listes de même longueur :
+          <code>priors = [0.5, 0.3, 0.2]</code> et <code>likelihoods = [0.05, 0.10, 0.25]</code>. L'élément numéro
+          <code>i</code> de chaque liste concerne le même profil.
+    fonctions:
+      - signature: "total_probability(priors, likelihoods)"
+        role: "Calcule $P(A)$ par la formule des probabilités totales."
+        recoit: "Les listes des $P(B_i)$ et des $P(A \\mid B_i)$."
+        renvoie: "La somme des produits $P(B_i) \\times P(A \\mid B_i)$."
+        exemple: "<code>total_probability([0.5, 0.3, 0.2], [0.05, 0.10, 0.25])</code> renvoie <code>0.105</code> (à l'arrondi près)."
+      - signature: "posteriors(priors, likelihoods)"
+        role: "Calcule toutes les probabilités a posteriori par la formule de Bayes."
+        recoit: "Les mêmes deux listes."
+        renvoie: "La liste des $P(B_i \\mid A)$, dans l'ordre des profils."
+        exemple: "<code>posteriors([0.5, 0.3, 0.2], [0.05, 0.10, 0.25])</code> renvoie environ <code>[0.238, 0.286, 0.476]</code>."
+      - signature: "positive_predictive_value(prevalence, sensitivity, false_positive_rate)"
+        role: "Calcule la probabilité d'être malade sachant un test positif."
+        recoit: "$P(M)$, $P(+ \\mid M)$ et $P(+ \\mid \\bar{M})$."
+        renvoie: "$P(M \\mid +)$."
+        exemple: "<code>positive_predictive_value(0.01, 0.9, 0.05)</code> renvoie environ <code>0.154</code>."
+    exemple:
+      texte: >-
+        Deux fonctions proches, entièrement résolues : vérifier qu'une liste de probabilités forme une partition, et
+        « normaliser » une liste de poids, c'est-à-dire diviser chacun par leur somme.
+      python: |
+        def is_partition(priors, tol=1e-9):
+            """True si les probabilités a priori ont une somme égale à 1."""
+            return abs(sum(priors) - 1) < tol
+
+        def normalize(weights):
+            """Divise chaque poids par la somme des poids : le résultat a une somme égale à 1."""
+            s = sum(weights)
+            return [w / s for w in weights]
+
+        print(is_partition([0.5, 0.3, 0.2]))      # True
+        print(normalize([2, 3, 5]))               # [0.2, 0.3, 0.5]
+        print(list(zip([0.5, 0.3], [0.05, 0.1]))) # [(0.5, 0.05), (0.3, 0.1)]
+      explication:
+        - "<code>sum(priors)</code> additionne la liste ; on compare à 1 avec une tolérance, comme à la séance P04."
+        - "<code>[w / s for w in weights]</code> fabrique une nouvelle liste : pour chaque <code>w</code>, on calcule <code>w / s</code>. Avec <code>[2, 3, 5]</code>, la somme vaut 10 et l'on obtient $0{,}2$ ; $0{,}3$ ; $0{,}5$."
+        - "<code>zip(a, b)</code> parcourt deux listes côte à côte, élément par élément : pratique pour multiplier chaque a priori par sa vraisemblance."
+        - "Bayes, c'est exactement « normaliser les chemins » : chaque chemin divisé par la somme des chemins."
     depart: |
       def total_probability(priors, likelihoods):
-          """P(A) = sum of P(B_i) x P(A | B_i) over a partition."""
-          raise NotImplementedError
+          """P(A) = somme des P(B_i) x P(A | B_i) sur une partition."""
+          raise NotImplementedError   # efface cette ligne et écris ton calcul
 
       def posteriors(priors, likelihoods):
-          """List of P(B_i | A) for every i, by Bayes' theorem."""
-          raise NotImplementedError
+          """Liste des P(B_i | A) pour chaque i, par la formule de Bayes."""
+          raise NotImplementedError   # efface cette ligne et écris ton calcul
 
       def positive_predictive_value(prevalence, sensitivity, false_positive_rate):
-          """P(ill | positive test) for a screening test."""
-          raise NotImplementedError
+          """P(malade | test positif) pour un test de dépistage."""
+          raise NotImplementedError   # efface cette ligne et écris ton calcul
     tests:
       - {nom: 'Probabilité d’un sinistre : 0,105', expr: "abs(total_probability([0.5, 0.3, 0.2], [0.05, 0.10, 0.25]) - 0.105) < 1e-12"}
       - {nom: 'Profils sachant un sinistre : 0,238 ; 0,286 ; 0,476', expr: "all(abs(a - b) < 1e-12 for a, b in zip(posteriors([0.5, 0.3, 0.2], [0.05, 0.10, 0.25]), [0.025 / 0.105, 0.03 / 0.105, 0.05 / 0.105]))"}
       - {nom: 'Les probabilités a posteriori somment à 1', expr: "abs(sum(posteriors([0.1, 0.6, 0.3], [0.9, 0.2, 0.4])) - 1) < 1e-12"}
       - {nom: 'Test positif, maladie à 1 % : environ 0,154', expr: "abs(positive_predictive_value(0.01, 0.9, 0.05) - 0.009 / 0.0585) < 1e-12"}
+    indices:
+      - "<code>total_probability</code> : <code>for p, l in zip(priors, likelihoods)</code>, ajoute <code>p * l</code> à un total qui part de 0."
+      - "<code>posteriors</code> : fabrique la liste des chemins <code>[p * l for p, l in zip(priors, likelihoods)]</code>, puis normalise-la comme dans <code>normalize</code>."
+      - "<code>positive_predictive_value</code> est Bayes avec deux profils : malade (<code>prevalence</code>) et non malade (<code>1 - prevalence</code>). Tu peux appeler <code>posteriors</code> et garder le premier élément, <code>[0]</code>."
+      - "Contrôle à la main : $0{,}01 \\times 0{,}9 = 0{,}009$ et $0{,}99 \\times 0{,}05 = 0{,}0495$."
+    solution:
+      python: |
+        def total_probability(priors, likelihoods):
+            """P(A) = somme des P(B_i) x P(A | B_i) sur une partition."""
+            total = 0
+            for p, l in zip(priors, likelihoods):
+                total = total + p * l
+            return total
+
+        def posteriors(priors, likelihoods):
+            """Liste des P(B_i | A) pour chaque i, par la formule de Bayes."""
+            paths = [p * l for p, l in zip(priors, likelihoods)]
+            p_a = sum(paths)
+            return [x / p_a for x in paths]
+
+        def positive_predictive_value(prevalence, sensitivity, false_positive_rate):
+            """P(malade | test positif) pour un test de dépistage."""
+            return posteriors([prevalence, 1 - prevalence], [sensitivity, false_positive_rate])[0]
+      explication:
+        - "<code>total_probability</code> : chemins $0{,}025$ ; $0{,}03$ ; $0{,}05$, somme $0{,}105$."
+        - "<code>posteriors</code> divise chaque chemin par cette somme : $\\frac{0{,}025}{0{,}105}$, $\\frac{0{,}03}{0{,}105}$, $\\frac{0{,}05}{0{,}105}$. C'est la formule de Bayes démontrée dans la fiche."
+        - "<code>positive_predictive_value(0.01, 0.9, 0.05)</code> : chemins $0{,}009$ et $0{,}0495$, et $\\frac{0{,}009}{0{,}0585} \\approx 0{,}154$. Réutiliser <code>posteriors</code> évite d'écrire deux fois la même formule."
 
   - type: vocabulaire
-    titre: "Vocabulary"
+    titre: "Vocabulaire anglais"
     minutes: 1
     intro: "Clique sur une carte : le terme anglais et une phrase d'entretien d'embauche."
     cartes:

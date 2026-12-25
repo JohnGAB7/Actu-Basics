@@ -81,3 +81,75 @@ jobs:
         # Tant que JG n'a pas choisi la source « GitHub Actions » (Settings > Pages), la publication est refusée :
         # le site reste servi depuis docs/ et le workflow ne doit pas apparaître en échec. À retirer après la bascule.
         continue-on-error: true
+
+  # COPIE SUR CLOUDFLARE PAGES (JG, 24/12/2026) : au Cameroun, l'adresse github.io ne s'ouvrait pas ; le site
+  # JG's Learning English a été mis sur Cloudflare pour cette raison. Même site, même construction, seconde adresse :
+  # https://<projet>.pages.dev (projet « actu-basics » par défaut, variable CLOUDFLARE_PROJET pour en changer).
+  # L'adresse GitHub Pages reste en service : rien ne change pour les liens déjà publiés.
+  # Prérequis, une seule fois (JG) : secrets CLOUDFLARE_API_TOKEN (droit « Cloudflare Pages : Edit ») et
+  # CLOUDFLARE_ACCOUNT_ID. Sans eux, ce travail s'arrête proprement avec une note, sans échec.
+  cloudflare:
+    needs: construire
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Clés Cloudflare présentes ?
+        id: cles
+        env:
+          JETON: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          COMPTE: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if [ -n "$JETON" ] && [ -n "$COMPTE" ]; then
+            echo "ok=1" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice title=Cloudflare::Secrets CLOUDFLARE_API_TOKEN et CLOUDFLARE_ACCOUNT_ID absents : copie Cloudflare non publiée"
+          fi
+      - uses: actions/download-artifact@v4
+        if: steps.cles.outputs.ok == '1'
+        with:
+          name: github-pages
+          path: _artefact
+      - uses: actions/setup-node@v4
+        if: steps.cles.outputs.ok == '1'
+        with:
+          node-version: "22"
+      - name: Préparation pour Cloudflare
+        if: steps.cles.outputs.ok == '1'
+        run: |
+          mkdir -p _publication
+          tar -xf _artefact/artifact.tar -C _publication
+          # Site Excel (JG, 24/12/2026 : le site Excel est un parcours d'Actu-Basics, sans copie Cloudflare à lui) : ses
+          # pages (niveaux, fiches, pratique), liées par le parcours Excel, sont reconstruites comme dans le dépôt
+          # Actu-Basics-Excel (pages.yml) et servies ici sous /excel-site/, pour ne renvoyer vers aucune adresse github.io.
+          git clone -q --depth 1 https://github.com/JohnGAB7/Actu-Basics-Excel.git _excel
+          (cd _excel && npm install --no-audit --no-fund)
+          mkdir -p _publication/excel-site
+          cp _excel/*.html _excel/robots.txt _excel/sitemap.xml _publication/excel-site/
+          cp -R _excel/assets _excel/data _excel/courses _excel/exercises _excel/projects _excel/fiches _excel/videos _publication/excel-site/
+          (cd _excel && node scripts/prerender_english.mjs --root ../_publication/excel-site)
+          grep -rlZ --include='*.html' --include='*.js' --include='*.json' --include='*.xml' --include='*.txt' 'https://johngab7.github.io/Actu-Basics-Excel' _publication \
+            | xargs -0 -r sed -i -e 's#https://johngab7.github.io/Actu-Basics-Excel/#/excel-site/#g' -e 's#https://johngab7.github.io/Actu-Basics-Excel"#/excel-site/"#g'
+          # Cloudflare Pages refuse tout fichier de plus de 25 Mio (les MP4 ne sont liés par aucune page).
+          find _publication -type f -size +24M -print -delete
+          # Les liens absolus vers l'adresse github.io deviennent relatifs à la racine, pour rester sur Cloudflare.
+          grep -rlZ --include='*.html' --include='*.js' --include='*.xml' --include='*.json' --include='*.txt' 'https://johngab7.github.io/Actu-Basics/' _publication \
+            | xargs -0 -r sed -i 's#https://johngab7.github.io/Actu-Basics/#/#g'
+          # Contrôle : plus aucune adresse github.io dans les pages publiées.
+          reste=$(grep -rlE --include='*.html' --include='*.js' --include='*.json' 'https://johngab7\.github\.io/Actu-Basics' _publication | wc -l)
+          echo "Fichiers encore liés à github.io : $reste"
+          [ "$reste" -eq 0 ] || grep -rlE --include='*.html' --include='*.js' --include='*.json' 'https://johngab7\.github\.io/Actu-Basics' _publication | head -20
+          n=$(find _publication -type f | wc -l)
+          echo "Fichiers : $n"
+          # Limite de Cloudflare Pages (gratuit) : 20 000 fichiers.
+          [ "$n" -lt 19500 ] || { echo "::error title=Cloudflare::$n fichiers, au-delà de la limite de 20 000"; exit 1; }
+      - name: Publication sur Cloudflare Pages
+        if: steps.cles.outputs.ok == '1'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          PROJET: ${{ vars.CLOUDFLARE_PROJET || 'actu-basics' }}
+        run: |
+          # Crée le projet au premier passage ; ensuite la commande dit seulement qu'il existe déjà.
+          npx --yes wrangler@4 pages project create "$PROJET" --production-branch=main || true
+          npx --yes wrangler@4 pages deploy _publication --project-name="$PROJET" --branch=main --commit-dirty=true
