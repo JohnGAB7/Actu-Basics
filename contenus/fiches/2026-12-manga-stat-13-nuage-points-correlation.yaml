@@ -276,7 +276,7 @@ pages:
     hypotheses:
       fr: "Pour chaque individu : écart de x à sa moyenne, écart de y à sa moyenne.\nLa covariance est la moyenne des produits de ces deux écarts."
       en: "For each individual: deviation of x from its mean, deviation of y from its mean.\nThe covariance is the mean of the products of these two deviations."
-    formule: '\mathrm{cov}(x,y)=\dfrac{1}{n}\sum (x_i-\bar{x})(y_i-\bar{y})'
+    formule: '\mathrm{cov}(x,y)=\dfrac{1}{n}\sum (x_i-\bar{x})\times(y_i-\bar{y})'
     lecture: {fr: "Positive : x et y varient dans le même sens. Négative : en sens contraire", en: "Positive: x and y move the same way. Negative: opposite ways"}
     voix:
       fr: ["Définition. Pour chaque individu, on calcule l'écart entre x et sa moyenne, puis l'écart entre y et sa moyenne. La covariance de x et y est la moyenne des produits de ces deux écarts.",
@@ -333,27 +333,35 @@ pages:
            "Third car. Zero times minus two equals zero. Fourth car. One times zero equals zero. Fifth car. Two times minus four equals minus eight.",
            "The products add up to minus sixteen. We divide by five, and we find a covariance of minus three point two. It is negative, like the direction of the cloud."]
 
-  - type: calcul
-    titre: {fr: "DÉMONSTRATION", en: "PROOF"}
+  - type: demonstration
     sous_titre: {fr: "une formule plus rapide", en: "a faster formula"}
-    cartouche: {fr: "On développe chaque produit, puis on prend la moyenne.", en: "Expand each product, then take the mean."}
+    enonce: {fr: "Covariance : la moyenne des produits des écarts. On développe.", en: "Covariance: the mean of the products of the deviations. We expand."}
     lignes:
-      - {largeur: 1080, tex: '(x_i-\bar{x})(y_i-\bar{y})=x_iy_i-x_i\bar{y}-\bar{x}y_i+\bar{x}\bar{y}', a: [0, 0.5]}
-      - {largeur: 1080, tex: '\mathrm{cov}(x,y)=\dfrac{1}{n}\sum x_iy_i-\bar{x}\bar{y}-\bar{x}\bar{y}+\bar{x}\bar{y}', a: [1, 0.3]}
-    resultat: {largeur: 760, tex: '\mathrm{cov}(x,y)=\dfrac{1}{n}\sum x_iy_i-\bar{x}\bar{y}', a: [2, 0.2]}
+      - {taille: 70, tex: '(x_i-\bar{x})\times(y_i-\bar{y})=x_i\times y_i-x_i\times\bar{y}-\bar{x}\times y_i+\bar{x}\times\bar{y}'}
+      - {taille: 70, tex: '\frac{1}{n}\sum x_i\times\bar{y}=\bar{y}\times\frac{1}{n}\sum x_i=\bar{y}\times\bar{x}'}
+      - {taille: 70, tex: '\frac{1}{n}\sum \bar{x}\times y_i=\bar{x}\times\bar{y}\qquad \frac{1}{n}\sum \bar{x}\times\bar{y}=\frac{n\times\bar{x}\times\bar{y}}{n}=\bar{x}\times\bar{y}'}
+      - {taille: 70, tex: '\mathrm{cov}(x,y)=\frac{1}{n}\sum x_i\times y_i-\bar{x}\times\bar{y}-\bar{x}\times\bar{y}+\bar{x}\times\bar{y}'}
+      - {taille: 70, tex: '\mathrm{cov}(x,y)=\frac{1}{n}\sum x_i\times y_i-\bar{x}\times\bar{y}', encadre: true, retrait: 30}
     voix:
-      fr: ["Il existe une formule plus rapide. Démontrons-la. On développe le produit des deux écarts, et on obtient quatre termes.",
-           "On prend la moyenne de chaque terme. La moyenne des x i fois y barre donne x barre fois y barre. La moyenne des x barre fois y i donne aussi x barre fois y barre. Et le dernier terme est constant.",
-           "On a donc moins un, moins un, plus un fois x barre y barre. Il en reste moins un. La covariance est la moyenne des produits, moins le produit des moyennes."]
-      en: ["There is a faster formula. Let us prove it. We expand the product of the two deviations, and we get four terms.",
-           "We take the mean of each term. The mean of x i times y bar gives x bar times y bar. The mean of x bar times y i also gives x bar times y bar. And the last term is constant.",
-           "So we have minus one, minus one, plus one times x bar y bar. One minus remains. The covariance is the mean of the products, minus the product of the means."]
+      fr: ["Il existe une formule plus rapide. Démontrons-la, au tableau. La covariance est la moyenne des produits des deux écarts. On va développer ce produit, puis prendre la moyenne.",
+           "On développe le produit des deux écarts, et on obtient quatre termes. Le dernier porte un plus, car moins fois moins donne plus.",
+           "On prend maintenant la moyenne de chaque terme. Dans le deuxième, y barre est le même nombre pour tous les individus. On peut donc le sortir de la somme. Il reste la moyenne des x i, c'est-à-dire x barre.",
+           "De la même façon, dans le troisième terme, x barre sort de la somme, et il reste y barre. Le quatrième terme est un nombre fixe. On l'ajoute n fois, puis on divise par n, donc sa moyenne est lui-même.",
+           "On remet les quatre moyennes à leur place, car la moyenne d'une somme est la somme des moyennes. Le produit x barre fois y barre apparaît trois fois, avec un moins, un moins, et un plus.",
+           "Un moins et un plus s'annulent. Il reste un seul moins. La covariance est la moyenne des produits, moins le produit des moyennes."]
+      en: ["There is a faster formula. Let us prove it, on the board. The covariance is the mean of the products of the two deviations. We will expand this product, then take the mean.",
+           "We expand the product of the two deviations, and we get four terms. The last one has a plus, because minus times minus gives plus.",
+           "Now we take the mean of each term. In the second one, y bar is the same number for every individual. So we can move it out of the sum. What remains is the mean of the x i, that is, x bar.",
+           "In the same way, in the third term, x bar moves out of the sum, and y bar remains. The fourth term is a fixed number. We add it n times, then we divide by n, so its mean is itself.",
+           "We put the four means back in place, because the mean of a sum is the sum of the means. The product x bar times y bar appears three times, with a minus, a minus, and a plus.",
+           "One minus and one plus cancel out. A single minus remains. The covariance is the mean of the products, minus the product of the means."]
 
   - type: calcul
     titre: {fr: "EXEMPLE 2.3", en: "EXAMPLE 2.3"}
     sous_titre: {fr: "la formule rapide sur nos cinq élèves", en: "the faster formula on our five students"}
+    ecriture: main
     lignes:
-      - {largeur: 1200, tex: '\sum x_iy_i=2\times 7+4\times 13+6\times 11+8\times 14+10\times 15', a: [0, 0.4]}
+      - {largeur: 1200, tex: '\sum x_i\times y_i=2\times 7+4\times 13+6\times 11+8\times 14+10\times 15', a: [0, 0.4]}
       - {largeur: 1000, tex: '=14+52+66+112+150=394', a: [1, 0.1]}
       - {largeur: 1000, tex: {fr: '\mathrm{cov}(x,y)=\dfrac{394}{5}-6\times 12=78{,}8-72', en: '\mathrm{cov}(x,y)=\dfrac{394}{5}-6\times 12=78.8-72'}, a: [2, 0.1]}
     resultat: {largeur: 380, tex: {fr: '=6{,}8', en: '=6.8'}, a: [2, 0.8]}
@@ -371,7 +379,7 @@ pages:
     faux: {fr: '408>6{,}8\ \Rightarrow\ \text{lien plus fort}', en: '408>6.8\ \Rightarrow\ \text{stronger link}'}
     explication: {fr: '408=60\times 6{,}8\ :\ \text{minutes, pas heures}', en: '408=60\times 6.8:\ \text{minutes, not hours}'}
     cartouche: {fr: "La covariance dépend des unités : son signe se lit, pas sa taille.", en: "Covariance depends on the units: read its sign, not its size."}
-    correction: '\mathrm{cov}(ax,y)=a\times\mathrm{cov}(x,y)'
+    correction: '\mathrm{cov}(a\times x,\,y)=a\times\mathrm{cov}(x,y)'
     voix:
       fr: ["Erreur fréquente, juger la force du lien à la taille de la covariance. Lina compte les révisions en minutes, elle trouve quatre cent huit, et elle croit le lien bien plus fort.",
            "Mais ce sont les mêmes élèves ! Quand on multiplie x par soixante, chaque écart est multiplié par soixante, et la covariance aussi. Son signe a un sens, mais sa taille dépend des unités. Il nous faut une mesure sans unité."]
@@ -384,8 +392,9 @@ pages:
     enonce:
       fr: "Surfaces x : 20, 30, 40, 50, 60 (moyenne 40).\nLoyers y : 50, 60, 90, 80, 120 (moyenne 80).\nCalcule la covariance de x et y."
       en: "Areas x: 20, 30, 40, 50, 60 (mean 40).\nRents y: 50, 60, 90, 80, 120 (mean 80).\nCompute the covariance of x and y."
+    ecriture: main
     lignes:
-      - {largeur: 1000, tex: '(-20)(-30)=600\qquad (-10)(-20)=200', a: [1, 0.2]}
+      - {largeur: 1000, tex: '(-20)\times(-30)=600\qquad (-10)\times(-20)=200', a: [1, 0.2]}
       - {largeur: 1000, tex: '0\times 10=0\qquad 10\times 0=0\qquad 20\times 40=800', a: [2, 0.1]}
     resultat: {largeur: 640, tex: '\dfrac{600+200+0+0+800}{5}=320'}
     voix:
@@ -443,7 +452,7 @@ pages:
     hypotheses:
       fr: "Soient x et y deux variables d'écarts-types non nuls.\nLe coefficient de corrélation linéaire r est la covariance divisée par le produit des deux écarts-types."
       en: "Let x and y be two variables with non-zero standard deviations.\nThe linear correlation coefficient r is the covariance divided by the product of the two standard deviations."
-    formule: 'r=\dfrac{\mathrm{cov}(x,y)}{\sigma_x\,\sigma_y}\qquad -1\leq r\leq 1'
+    formule: 'r=\dfrac{\mathrm{cov}(x,y)}{\sigma_x\times\sigma_y}\qquad -1\leq r\leq 1'
     lecture: {fr: "Le signe donne le sens, la distance à zéro donne la force", en: "The sign gives the direction, the distance from zero the strength"}
     voix:
       fr: ["Définition. Soient x et y deux variables dont les écarts-types ne sont pas nuls. Le coefficient de corrélation linéaire, noté r, est la covariance divisée par le produit des deux écarts-types.",
@@ -454,10 +463,11 @@ pages:
   - type: calcul
     titre: {fr: "EXEMPLE 3.1", en: "EXAMPLE 3.1"}
     sous_titre: {fr: "révisions et notes, le calcul complet", en: "study time and marks, the full computation"}
+    ecriture: main
     lignes:
       - {largeur: 1000, tex: '\sigma_x^2=\dfrac{16+4+0+4+16}{5}=\dfrac{40}{5}=8', a: [0, 0.4]}
       - {largeur: 1000, tex: '\sigma_y^2=\dfrac{25+1+1+4+9}{5}=\dfrac{40}{5}=8', a: [1, 0.2]}
-      - {largeur: 1000, tex: '\sigma_x\,\sigma_y=\sqrt{8}\times\sqrt{8}=8', a: [2, 0.1]}
+      - {largeur: 1000, tex: '\sigma_x\times\sigma_y=\sqrt{8}\times\sqrt{8}=8', a: [2, 0.1]}
     resultat: {largeur: 520, tex: {fr: 'r=\dfrac{6{,}8}{8}=0{,}85', en: 'r=\dfrac{6.8}{8}=0.85'}, a: [3, 0.1]}
     voix:
       fr: ["Exemple résolu, avec nos cinq élèves. Les écarts des heures sont moins quatre, moins deux, zéro, deux et quatre. On les met au carré, on additionne, on trouve quarante. On divise par cinq, la variance de x vaut huit.",
@@ -495,47 +505,72 @@ pages:
            "With zero, there is no direction left. Knowing x does not help to predict y with a straight line.",
            "And with minus zero point nine, the link is strong again, but it goes down. So minus zero point nine shows a stronger link than zero point four. These words, strong or weak, are only guides. They change from one field to another."]
 
-  - type: calcul
+  - type: demonstration
     titre: {fr: "DÉMONSTRATION 1", en: "PROOF 1"}
     sous_titre: {fr: "r est une moyenne de scores z", en: "r is a mean of z-scores"}
+    enonce: {fr: "But : r entre −1 et 1. On écrit d'abord r avec des scores z.", en: "Goal: show that r stays between −1 and 1. First, we write r with z-scores."}
     lignes:
-      - {largeur: 1080, tex: 'r=\dfrac{1}{\sigma_x\sigma_y}\times\dfrac{1}{n}\sum (x_i-\bar{x})(y_i-\bar{y})', a: [0, 0.3]}
-      - {largeur: 1080, tex: 'r=\dfrac{1}{n}\sum \dfrac{x_i-\bar{x}}{\sigma_x}\times\dfrac{y_i-\bar{y}}{\sigma_y}', a: [1, 0.2]}
-    resultat: {tex: 'r=\dfrac{1}{n}\sum u_i\,v_i', largeur: 520, a: [2, 0.2]}
+      - {taille: 70, tex: 'r=\dfrac{1}{\sigma_x\times\sigma_y}\times\frac{1}{n}\sum (x_i-\bar{x})\times(y_i-\bar{y})'}
+      - {taille: 70, tex: 'r=\frac{1}{n}\sum \dfrac{x_i-\bar{x}}{\sigma_x}\times\dfrac{y_i-\bar{y}}{\sigma_y}'}
+      - {taille: 70, tex: 'u_i=\dfrac{x_i-\bar{x}}{\sigma_x}\qquad v_i=\dfrac{y_i-\bar{y}}{\sigma_y}', couleur: bleu}
+      - {taille: 70, tex: 'r=\frac{1}{n}\sum u_i\times v_i', encadre: true, retrait: 30}
     voix:
-      fr: ["Pourquoi r reste-t-il entre moins un et un ? Première étape. On remplace la covariance par sa définition.",
-           "Les deux écarts-types sont des constantes. On peut donc les faire entrer dans la somme, chacun sous son écart.",
-           "On reconnaît les scores z. On note u i celui de x, et v i celui de y. Le coefficient r est la moyenne des produits des scores z. C'est la covariance des données une fois les unités effacées."]
-      en: ["Why does r stay between minus one and one? First step. We replace the covariance by its definition.",
-           "The two standard deviations are constants. So we can move them inside the sum, each one below its own deviation.",
-           "We recognise the z-scores. We write u i for that of x, and v i for that of y. The coefficient r is the mean of the products of the z-scores. It is the covariance of the data once the units are removed."]
+      fr: ["Pourquoi r reste-t-il entre moins un et un ? Démontrons-le en deux étapes. Dans la première, on écrit r avec les scores z.",
+           "On part de la définition de r. Diviser par le produit des écarts-types, c'est multiplier par un sur ce produit. Puis on remplace la covariance par sa définition.",
+           "Les deux écarts-types sont les mêmes nombres pour tous les individus. On peut donc les faire entrer dans la somme, chacun sous son écart.",
+           "On reconnaît les scores z de la vidéo neuf, l'écart à la moyenne divisé par l'écart-type. On note u i celui de x, et v i celui de y.",
+           "Le coefficient r est donc la moyenne des produits des scores z. C'est la covariance des données une fois les unités effacées."]
+      en: ["Why does r stay between minus one and one? Let us prove it in two steps. In the first one, we write r with z-scores.",
+           "We start from the definition of r. Dividing by the product of the standard deviations is multiplying by one over this product. Then we replace the covariance by its definition.",
+           "The two standard deviations are the same numbers for every individual. So we can move them inside the sum, each one below its own deviation.",
+           "We recognise the z-scores of video nine, the deviation from the mean divided by the standard deviation. We write u i for that of x, and v i for that of y.",
+           "So the coefficient r is the mean of the products of the z-scores. It is the covariance of the data once the units are removed."]
 
-  - type: calcul
+  - type: demonstration
     titre: {fr: "DÉMONSTRATION 2", en: "PROOF 2"}
     sous_titre: {fr: "pourquoi r est entre −1 et 1", en: "why r is between −1 and 1"}
-    cartouche: {fr: "Scores z : u pour x, v pour y. Moyenne 0, variance 1.", en: "Z-scores: u for x, v for y. Mean 0, variance 1."}
+    enonce: {fr: "Scores z : moyenne 0, variance 1 (vidéo 9). Un carré est positif ou nul.", en: "Z-scores: mean 0 and variance 1 (video 9). A square is never negative."}
     lignes:
-      - {largeur: 1180, tex: '0\leq\dfrac{1}{n}\sum (u_i-v_i)^2=\dfrac{1}{n}\sum u_i^2+\dfrac{1}{n}\sum v_i^2-\dfrac{2}{n}\sum u_iv_i', a: [0, 0.4]}
-      - {largeur: 760, tex: '0\leq 1+1-2r\ \Rightarrow\ r\leq 1', a: [1, 0.3]}
-      - {largeur: 760, tex: '0\leq 1+1+2r\ \Rightarrow\ r\geq -1', a: [2, 0.2]}
-    resultat: {tex: '-1\leq r\leq 1', a: [2, 0.8]}
+      - {taille: 70, tex: '\frac{1}{n}\sum u_i^2=1\qquad \frac{1}{n}\sum v_i^2=1\qquad \frac{1}{n}\sum u_i\times v_i=r', couleur: bleu}
+      - {taille: 70, tex: '0\leq (u_i-v_i)^2=u_i^2-2u_i\times v_i+v_i^2'}
+      - {taille: 70, tex: '0\leq 1-2r+1\ \Rightarrow\ 2r\leq 2\ \Rightarrow\ r\leq 1'}
+      - {taille: 70, tex: '0\leq (u_i+v_i)^2=u_i^2+2u_i\times v_i+v_i^2'}
+      - {taille: 70, tex: '0\leq 1+2r+1\ \Rightarrow\ -2\leq 2r\ \Rightarrow\ -1\leq r'}
+      - {taille: 70, tex: '-1\leq r\leq 1', encadre: true, retrait: 30}
+    largeur_croquis: 300
+    croquis:
+      - {forme: axes, a: [7, 0.05]}
+      - {forme: segment, de: [8, 10], vers: [92, 90], couleur: orange, a: [7, 0.3]}
+      - {forme: cercle, centre: [20, 21], rayon: 3, plein: true, couleur: bleu, a: [7, 0.45]}
+      - {forme: cercle, centre: [38, 39], rayon: 3, plein: true, couleur: bleu, a: [7, 0.5]}
+      - {forme: cercle, centre: [58, 58], rayon: 3, plein: true, couleur: bleu, a: [7, 0.55]}
+      - {forme: cercle, centre: [80, 79], rayon: 3, plein: true, couleur: bleu, a: [7, 0.6]}
     voix:
-      fr: ["Deuxième étape. Un carré n'est jamais négatif, donc la moyenne des carrés des différences entre scores z non plus. On développe ce carré, et on obtient trois moyennes.",
-           "La moyenne des carrés des scores z, c'est leur variance, donc un. Et la dernière moyenne contient r. On obtient deux moins deux r, supérieur ou égal à zéro. Donc r est inférieur ou égal à un.",
-           "On recommence avec la somme des scores z au lieu de la différence. Cette fois, deux plus deux r est supérieur ou égal à zéro. Donc r est supérieur ou égal à moins un. C'est démontré !",
-           "Et quand r vaut un, tous les carrés sont nuls. Les deux scores z sont égaux pour chaque individu, donc les points sont parfaitement alignés."]
-      en: ["Second step. A square is never negative, so neither is the mean of the squared differences between z-scores. We expand this square, and we get three means.",
-           "The mean of the squared z-scores is their variance, so it is one. And the last mean contains r. We get two minus two r, greater than or equal to zero. So r is less than or equal to one.",
-           "We start again with the sum of the z-scores instead of the difference. This time, two plus two r is greater than or equal to zero. So r is greater than or equal to minus one. It is proven!",
-           "And when r equals one, all the squares are zero. The two z-scores are equal for every individual, so the points are perfectly aligned."]
+      fr: ["Deuxième étape. On a vu dans la vidéo neuf que les scores z ont pour moyenne zéro et pour variance un. Et on va utiliser une idée très simple, un carré n'est jamais négatif.",
+           "La variance est la moyenne des carrés des écarts à la moyenne. Ici la moyenne est zéro, donc la moyenne des carrés des scores z vaut un, pour u comme pour v. Et la moyenne des produits vaut r, on vient de le montrer.",
+           "Pour chaque individu, on prend la différence entre ses deux scores z, et on la met au carré. On développe. Le carré de u i, moins deux fois u i fois v i, plus le carré de v i.",
+           "On prend la moyenne sur tous les individus. Elle est positive ou nulle, et chaque terme est connu. Un, moins deux r, plus un. Donc deux r est inférieur ou égal à deux, et r est inférieur ou égal à un.",
+           "On recommence avec la somme des deux scores z, au lieu de la différence. Le terme du milieu porte maintenant un plus.",
+           "La moyenne vaut un, plus deux r, plus un, et elle est positive ou nulle. Donc deux r est supérieur ou égal à moins deux, et r est supérieur ou égal à moins un.",
+           "On réunit les deux résultats. Le coefficient r est toujours compris entre moins un et un. C'est démontré !",
+           "Et quand r vaut un, la moyenne des carrés des différences vaut zéro, donc tous ces carrés sont nuls. Les deux scores z sont égaux pour chaque individu, donc les points sont parfaitement alignés sur une droite qui monte."]
+      en: ["Second step. We saw in video nine that z-scores have mean zero and variance one. And we will use a very simple idea, a square is never negative.",
+           "The variance is the mean of the squared deviations from the mean. Here the mean is zero, so the mean of the squared z-scores is one, for u as well as for v. And the mean of the products is r, as we have just shown.",
+           "For each individual, we take the difference between the two z-scores, and we square it. We expand. The square of u i, minus two times u i times v i, plus the square of v i.",
+           "We take the mean over all the individuals. It is greater than or equal to zero, and we know every term. One, minus two r, plus one. So two r is less than or equal to two, and r is less than or equal to one.",
+           "We start again with the sum of the two z-scores, instead of the difference. The middle term now has a plus.",
+           "The mean is one, plus two r, plus one, and it is greater than or equal to zero. So two r is greater than or equal to minus two, and r is greater than or equal to minus one.",
+           "We put the two results together. The coefficient r always lies between minus one and one. It is proven!",
+           "And when r equals one, the mean of the squared differences is zero, so all these squares are zero. The two z-scores are equal for every individual, so the points are perfectly aligned on a line that goes up."]
 
   - type: calcul
     titre: {fr: "EXEMPLE 3.2", en: "EXAMPLE 3.2"}
     sous_titre: {fr: "l'âge et le prix des voitures", en: "the age and price of the cars"}
+    ecriture: main
     lignes:
       - {largeur: 1000, tex: '\sigma_x^2=\dfrac{4+1+0+1+4}{5}=\dfrac{10}{5}=2', a: [0, 0.3]}
       - {largeur: 1000, tex: '\sigma_y^2=\dfrac{4+16+4+0+16}{5}=\dfrac{40}{5}=8', a: [1, 0.2]}
-      - {largeur: 1000, tex: '\sigma_x\,\sigma_y=\sqrt{2}\times\sqrt{8}=\sqrt{16}=4', a: [2, 0.1]}
+      - {largeur: 1000, tex: '\sigma_x\times\sigma_y=\sqrt{2}\times\sqrt{8}=\sqrt{16}=4', a: [2, 0.1]}
     resultat: {largeur: 560, tex: {fr: 'r=\dfrac{-3{,}2}{4}=-0{,}8', en: 'r=\dfrac{-3.2}{4}=-0.8'}, a: [3, 0.1]}
     voix:
       fr: ["Deuxième exemple, les cinq voitures. Les carrés des écarts des âges sont quatre, un, zéro, un et quatre. Leur somme vaut dix, donc la variance vaut deux.",
@@ -547,21 +582,29 @@ pages:
            "Square root of two times square root of eight is square root of sixteen, so four.",
            "The covariance was minus three point two. We divide by four, and r is minus zero point eight. The link is strong and goes down."]
 
-  - type: calcul
+  - type: demonstration
     titre: {fr: "PROPRIÉTÉ", en: "PROPERTY"}
     sous_titre: {fr: "changer d'unité ne change pas r", en: "changing units does not change r"}
-    cartouche: {fr: "Chaque y devient ay + b, avec a positif.", en: "Each y becomes ay + b, with a positive."}
+    enonce: {fr: "Chaque y devient a × y + b, avec a positif. Que devient r ?", en: "Each y becomes a × y + b, with a positive. What happens to r?"}
     lignes:
-      - {largeur: 1000, tex: '\mathrm{cov}(x,\,ay+b)=a\,\mathrm{cov}(x,y)', a: [0, 0.5]}
-      - {largeur: 1000, tex: '\sigma_{ay+b}=a\,\sigma_y', a: [1, 0.1]}
-    resultat: {tex: '\dfrac{a\,\mathrm{cov}(x,y)}{\sigma_x\,a\,\sigma_y}=r', largeur: 560, a: [2, 0.1]}
+      - {taille: 70, tex: '\frac{1}{n}\sum (a\times y_i+b)=a\times\frac{1}{n}\sum y_i+\frac{n\times b}{n}=a\times\bar{y}+b'}
+      - {taille: 70, tex: '(a\times y_i+b)-(a\times\bar{y}+b)=a\times(y_i-\bar{y})'}
+      - {taille: 70, tex: '\mathrm{cov}(x,\,a\times y+b)=\frac{1}{n}\sum (x_i-\bar{x})\times a\times(y_i-\bar{y})=a\times\mathrm{cov}(x,y)'}
+      - {taille: 70, tex: '\sigma_{a\times y+b}=\sqrt{\frac{1}{n}\sum a^2\times(y_i-\bar{y})^2}=\sqrt{a^2\times\sigma_y^2}=a\times\sigma_y'}
+      - {taille: 70, tex: '\dfrac{a\times\mathrm{cov}(x,y)}{\sigma_x\times a\times\sigma_y}=\dfrac{\mathrm{cov}(x,y)}{\sigma_x\times\sigma_y}=r', encadre: true, retrait: 30}
     voix:
-      fr: ["Une propriété très utile. On multiplie y par un nombre positif a, puis on ajoute b. La constante b disparaît dans les écarts à la moyenne, et la covariance est multipliée par a.",
-           "L'écart-type de y est lui aussi multiplié par a, on l'a vu dans la vidéo neuf.",
-           "Le nombre a se simplifie, en haut et en bas. Le coefficient r ne change pas. Heures ou minutes, francs ou euros, le résultat est le même. Et si a était négatif, r changerait seulement de signe."]
-      en: ["A very useful property. We multiply y by a positive number a, then we add b. The constant b disappears in the deviations from the mean, and the covariance is multiplied by a.",
-           "The standard deviation of y is also multiplied by a, as we saw in video nine.",
-           "The number a cancels out, top and bottom. The coefficient r does not change. Hours or minutes, francs or euros, the result is the same. And if a were negative, r would only change its sign."]
+      fr: ["Une propriété très utile. On change l'unité de y. On multiplie chaque y par un nombre positif a, puis on ajoute b. Que devient le coefficient r ?",
+           "Commençons par la nouvelle moyenne. On additionne les valeurs, et a se met en facteur. Le nombre b est ajouté n fois, puis on divise par n. La nouvelle moyenne vaut a fois y barre, plus b.",
+           "Voici le nouvel écart à la moyenne. Le nombre b apparaît avec un plus et avec un moins, il disparaît. Chaque écart est simplement multiplié par a.",
+           "Dans la covariance, le nombre a est donc présent dans chaque produit. On le sort de la somme. La covariance est multipliée par a.",
+           "Pour l'écart-type, on met les écarts au carré, donc la variance est multipliée par a au carré. On prend la racine carrée. Comme a est positif, l'écart-type est multiplié par a.",
+           "Le nombre a se simplifie, en haut et en bas. Le coefficient r ne change pas. Heures ou minutes, francs ou euros, le résultat est le même. Et si a était négatif, la racine de a au carré serait l'opposé de a. Alors r changerait seulement de signe."]
+      en: ["A very useful property. We change the unit of y. We multiply each y by a positive number a, then we add b. What happens to the coefficient r?",
+           "Let us start with the new mean. We add up the values, and a can be factored out. The number b is added n times, then we divide by n. The new mean is a times y bar, plus b.",
+           "Here is the new deviation from the mean. The number b appears with a plus and with a minus, so it disappears. Each deviation is simply multiplied by a.",
+           "In the covariance, the number a is therefore present in every product. We move it out of the sum. The covariance is multiplied by a.",
+           "For the standard deviation, we square the deviations, so the variance is multiplied by a squared. We take the square root. Since a is positive, the standard deviation is multiplied by a.",
+           "The number a cancels out, top and bottom. The coefficient r does not change. Hours or minutes, francs or euros, the result is the same. And if a were negative, the square root of a squared would be the opposite of a. Then r would only change its sign."]
 
   - type: vecto
     titre: {fr: "PIÈGE 1", en: "TRAP 1"}
@@ -634,6 +677,7 @@ pages:
     enonce:
       fr: "Dix clients : moyennes 5 et 8, cov(x, y) = 6,\nsomme des x² = 290, somme des y² = 890.\nCalcule r."
       en: "Ten customers: means 5 and 8, cov(x, y) = 6,\nsum of the x² = 290, sum of the y² = 890.\nCompute r."
+    ecriture: main
     lignes:
       - {largeur: 1000, tex: '\sigma_x^2=\dfrac{290}{10}-5^2=4\qquad \sigma_x=2', a: [1, 0.2]}
       - {largeur: 1000, tex: '\sigma_y^2=\dfrac{890}{10}-8^2=25\qquad \sigma_y=5', a: [2, 0.2]}
@@ -679,6 +723,7 @@ pages:
     enonce:
       fr: "5 contrats. Milliers de km x : 5, 10, 15, 20, 25.\nCoût annuel y (milliers de F) : 40, 70, 50, 60, 80.\nCalcule r. Que devient r si les coûts montent de 10 % ?"
       en: "5 policies. Thousand km x: 5, 10, 15, 20, 25.\nAnnual cost y (thousand F): 40, 70, 50, 60, 80.\nCompute r. What if all the costs rise by 10%?"
+    ecriture: main
     lignes:
       - {largeur: 1080, tex: '\bar{x}=\dfrac{75}{5}=15\qquad \bar{y}=\dfrac{300}{5}=60', a: [1, 0.2]}
       - {largeur: 1080, tex: '\mathrm{cov}(x,y)=\dfrac{4850}{5}-15\times 60=970-900=70', a: [2, 0.2]}
@@ -742,7 +787,7 @@ pages:
   - type: retenir
     bruitages: [{nom: jingle, a: [2, 1.0, 0.4], volume: 2.5}]
     pause_fin: 3.0
-    formule: 'r=\dfrac{\mathrm{cov}(x,y)}{\sigma_x\,\sigma_y}\qquad -1\leq r\leq 1'
+    formule: 'r=\dfrac{\mathrm{cov}(x,y)}{\sigma_x\times\sigma_y}\qquad -1\leq r\leq 1'
     phrase:
       fr: "Trace d'abord le nuage, calcule r ensuite."
       en: "Draw the cloud first, compute r next."
