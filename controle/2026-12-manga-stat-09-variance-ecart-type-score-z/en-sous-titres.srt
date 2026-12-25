@@ -1,0 +1,475 @@
+1
+00:00:03,000 --> 00:00:09,046
+Hello and welcome to Actu-Basics! Today is sports day at Lina's high school.
+
+2
+00:00:09,346 --> 00:00:16,239
+In the long jump, she reaches four hundred and twenty centimetres. In the sixty-metre race, she takes nine seconds.
+
+3
+00:00:16,539 --> 00:00:29,137
+Both results are better than the class average. But in which event is she the most remarkable? We cannot compare centimetres and seconds. Or rather, we cannot do it yet.
+
+4
+00:00:29,437 --> 00:00:44,112
+In this episode, we build the tool that makes it possible. By the end, you will also solve a full exam question. Compute the mean and the standard deviation of eight claims, then say whether the largest amount is really unusual.
+
+5
+00:00:45,112 --> 00:00:53,737
+This is the ninth episode of the statistics path. You need the previous videos, especially the mean and the summation notation.
+
+6
+00:00:54,737 --> 00:00:57,343
+Here are the three chapters of this episode.
+
+7
+00:00:57,643 --> 00:01:02,779
+One, measure the spread around the mean, with the variance and the standard deviation.
+
+8
+00:01:03,079 --> 00:01:09,920
+Two, compute faster, change units, and choose between dividing by n and dividing by n minus one.
+
+9
+00:01:10,220 --> 00:01:13,758
+Three, compute a z-score, to compare the incomparable.
+
+10
+00:01:14,758 --> 00:01:23,882
+Chapter one. Marvette sells shea butter, in jars of two hundred grams. Two machines fill her jars, machine A and machine B.
+
+11
+00:01:24,182 --> 00:01:34,250
+Both machines pour two hundred grams on average. Yet the customers of machine B complain. So we need to measure how far the jars are from the mean.
+
+12
+00:01:35,250 --> 00:01:47,619
+Definition. We have n values, and their mean x bar. The deviation of a value is that value minus the mean. The variance is the mean of the squared deviations.
+
+13
+00:01:47,919 --> 00:02:00,307
+It is written sigma squared. It equals one over n, times the sum of the squares of x i minus x bar. It is never negative, and it is zero only if all the values are equal.
+
+14
+00:02:01,307 --> 00:02:12,656
+If the data are in grams, the variance is in squared grams, which means little to anyone. So we take its square root. This is the standard deviation.
+
+15
+00:02:12,956 --> 00:02:23,195
+It is written sigma. It has the same unit as the data. In simple terms, the standard deviation is a typical distance between a value and the mean.
+
+16
+00:02:24,195 --> 00:02:41,067
+Why do we square? Let us take five jars from machine A. Two hundred and three, one hundred and ninety-nine, two hundred, one hundred and ninety-seven and two hundred and one grams. The total is one thousand, so the mean is two hundred grams.
+
+17
+00:02:41,367 --> 00:02:55,001
+Let us add the deviations. Plus three, minus one, zero, minus three, plus one. The total is zero. It is always the case, we proved it in the video on the mean.
+
+18
+00:02:55,301 --> 00:03:08,374
+Positive and negative deviations cancel out. Once squared, they are all positive or zero, and they finally add up. Nine, plus one, plus zero, plus nine, plus one, equals twenty.
+
+19
+00:03:09,374 --> 00:03:20,320
+Let us see this computation as a picture. The horizontal line is the mean, two hundred grams. Each point is a jar, above or below the line.
+
+20
+00:03:20,620 --> 00:03:29,839
+The orange stroke is the deviation of each jar. Plus three, minus one, zero, minus three and plus one.
+
+21
+00:03:30,139 --> 00:03:41,844
+Squaring means building a real square on each deviation. A deviation of three gives an area of nine. So large deviations count much more than small ones.
+
+22
+00:03:42,144 --> 00:03:49,238
+The variance is the area of the mean square. Twenty divided by five makes four squared grams.
+
+23
+00:03:49,538 --> 00:04:00,012
+And the standard deviation is the side of this mean square. The square root of four is two. The jars of machine A are typically two grams away from the mean.
+
+24
+00:04:01,012 --> 00:04:12,436
+Now machine B. To forget nothing, we set out the computation in a table. The total of the five jars is again one thousand grams, so the mean is again two hundred.
+
+25
+00:04:12,736 --> 00:04:26,355
+One hundred and ninety-one grams, the deviation is minus nine, its square eighty-one. Two hundred and three, the deviation is three, its square nine. Two hundred, the deviation is zero.
+
+26
+00:04:26,655 --> 00:04:36,889
+One hundred and ninety-seven, the deviation is minus three, its square nine. Finally two hundred and nine, the deviation is nine, its square eighty-one.
+
+27
+00:04:37,189 --> 00:04:48,129
+The sum of the squares is one hundred and eighty. We divide by five, and the variance is thirty-six. Its square root gives a standard deviation of six grams.
+
+28
+00:04:49,129 --> 00:04:57,712
+Let us place the jars of both machines on the same axis. The mean is the same, two hundred grams, but the spread is very different.
+
+29
+00:04:58,012 --> 00:05:08,742
+For machine A, the band from one standard deviation below the mean to one standard deviation above goes from one hundred and ninety-eight to two hundred and two grams.
+
+30
+00:05:09,042 --> 00:05:18,356
+For machine B, it goes from one hundred and ninety-four to two hundred and six grams, three times wider. Marvette should have machine B adjusted.
+
+31
+00:05:19,356 --> 00:05:28,758
+A common mistake is forgetting the square root. Lina reads a variance of thirty-six, and says that the jars are thirty-six grams away from the mean.
+
+32
+00:05:29,058 --> 00:05:41,520
+That is impossible, because the farthest jar is only nine grams from the mean. The variance is in squared grams. We take the square root, and we find six grams.
+
+33
+00:05:42,520 --> 00:05:54,595
+Your turn! Over four days, Lina read eight, fourteen, sixteen and twenty-two pages. Compute the mean, the variance and the standard deviation. Pause the video.
+
+34
+00:06:01,895 --> 00:06:08,031
+The total is sixty. We divide by four, and the mean is fifteen pages.
+
+35
+00:06:08,331 --> 00:06:18,931
+The deviations are minus seven, minus one, one and seven. Their squares are forty-nine, one, one and forty-nine. The sum is one hundred.
+
+36
+00:06:19,231 --> 00:06:29,546
+We divide one hundred by four, and the variance is twenty-five. Its square root is five, so the standard deviation is five pages.
+
+37
+00:06:30,546 --> 00:06:51,856
+Exam-style exercise. The fictional company Actu-Basics Insurance paid five claims, in thousands of CFA francs. Seven, ten, eleven, thirteen, and one unreadable amount. The mean of the five is twelve. Find the missing amount, then the standard deviation. Pause the video.
+
+38
+00:07:00,156 --> 00:07:11,277
+The total is five times twelve, which is sixty. The four known amounts add up to forty-one. So the missing amount is sixty minus forty-one, which is nineteen.
+
+39
+00:07:11,577 --> 00:07:22,739
+The deviations are minus five, minus two, minus one, one and seven. Their squares are twenty-five, four, one, one and forty-nine. The sum is eighty.
+
+40
+00:07:23,039 --> 00:07:33,382
+Eighty divided by five equals sixteen. The square root of sixteen is four. The standard deviation is four thousand francs.
+
+41
+00:07:34,382 --> 00:07:44,043
+Chapter two. Computing every deviation takes time, especially when the mean is not a round number. Andrea is looking for a shortcut.
+
+42
+00:07:44,343 --> 00:07:57,298
+We will prove it, then answer two questions that come up in every exam. What happens to the standard deviation when we change units? And should we divide by n, or by n minus one?
+
+43
+00:07:58,298 --> 00:08:05,518
+Property. For any data set of n values, the variance equals the mean of the squares, minus the square of the mean.
+
+44
+00:08:05,818 --> 00:08:14,294
+We square each value, take the mean of these squares, and subtract x bar squared. There are no more deviations to compute.
+
+45
+00:08:15,294 --> 00:08:34,177
+Let us prove it on the board. First, we expand the square of a difference, a minus b. From the big square of side a, we remove two strips of area a times b. The small corner, of area b squared, is then removed twice. So we add it back once.
+
+46
+00:08:34,477 --> 00:08:46,408
+We start from the definition, and replace a with x i, and b with x bar. We get x i squared, minus two times x bar times x i, plus x bar squared.
+
+47
+00:08:46,708 --> 00:09:01,120
+We split the sum into three, because we can add in any order we like. The number x bar does not depend on i, so we factor it out. And adding x bar squared n times gives n times x bar squared.
+
+48
+00:09:01,420 --> 00:09:15,330
+But one over n times the sum of the x i is the mean x bar. So the middle term becomes minus two x bar squared. And in the last term, one over n times n equals one.
+
+49
+00:09:15,630 --> 00:09:23,926
+Minus two, plus one, makes minus one. What remains is the mean of the squares, minus the square of the mean.
+
+50
+00:09:24,926 --> 00:09:36,464
+Worked example. For twenty days, Marvette records the number of breakdowns of machine B. Eight days without a breakdown, six days with one, four days with two, and two days with three.
+
+51
+00:09:36,764 --> 00:09:56,046
+In a frequency table, each value counts as many times as its frequency. One breakdown, six times one, six. Two breakdowns, four times two makes eight, and four times four makes sixteen. Three breakdowns, two times three makes six, and two times nine makes eighteen.
+
+52
+00:09:56,346 --> 00:10:13,798
+The totals are twenty and forty. The mean is twenty over twenty, so one breakdown per day. The mean of the squares is forty over twenty, so two. Two minus one squared, the variance is one, and the standard deviation is also one.
+
+53
+00:10:14,798 --> 00:10:29,274
+What happens to the standard deviation when we transform the data? Here are five deliveries, of three, five, six, seven and nine kilometres. The mean is six, and the standard deviation is two.
+
+54
+00:10:29,574 --> 00:10:43,148
+A bridge is closed, and every trip gets four kilometres longer. All the points slide together. The mean becomes ten, but the standard deviation does not move, it is still two.
+
+55
+00:10:43,448 --> 00:10:56,432
+If instead each delivery counts the way there and back, all distances double. The points spread apart. The mean becomes twelve, and the standard deviation doubles too, it is four.
+
+56
+00:10:57,432 --> 00:11:19,012
+Let us prove it in general. Each value y equals a times x plus b. What is their mean? We split the sum in two, and factor out a. Adding b n times, then dividing by n, gives b again. So y bar equals a times x bar plus b.
+
+57
+00:11:19,312 --> 00:11:27,635
+In the deviation y i minus y bar, the two b cancel out. What remains is a times the deviation of x.
+
+58
+00:11:27,935 --> 00:11:41,174
+Once squared, we get a squared, the same for all values, so we factor it out. What remains is the mean of the squared deviations, which is the variance of x. The variance is multiplied by a squared.
+
+59
+00:11:41,474 --> 00:12:00,812
+The standard deviation is the square root of the variance, and a square root is never negative. If a is minus two, its square is four, and the square root of four is two. So the standard deviation is multiplied by the absolute value of a. The number b has no effect.
+
+60
+00:12:01,812 --> 00:12:14,668
+Definition. Often, the n values are only a sample, drawn from a larger population. To estimate the variance of this population, we no longer divide by n, but by n minus one.
+
+61
+00:12:14,968 --> 00:12:28,587
+We then write s squared, and the standard deviation is written s. Remember the rule. If you have all the data, divide by n. If you only have a sample, divide by n minus one.
+
+62
+00:12:29,587 --> 00:12:45,008
+Why n minus one? Let us check it on a tiny population, only three values. Three, six and nine. Its mean is six, and its variance is nine plus zero plus nine, divided by three, which is six.
+
+63
+00:12:45,308 --> 00:12:53,610
+Let us draw two values at random, with replacement. There are nine possible samples, and here they all are.
+
+64
+00:12:53,910 --> 00:13:08,732
+For each one, we compute the variance by dividing by n, so by two. The mean of the nine results is three. That is half of what it should be, because each sample is measured around its own mean, which always sits in its middle.
+
+65
+00:13:09,032 --> 00:13:24,015
+Now let us divide by n minus one, so by one. The mean of the nine results is fifty-four over nine, which is six. That is exactly the variance of the population. The general proof will come with estimators.
+
+66
+00:13:25,015 --> 00:13:40,720
+Good to know. Your calculator and your spreadsheet offer both standard deviations. For our five jars of machine A, the sum of the squares is twenty. If these five jars are all the data, we divide by five, and the standard deviation is two.
+
+67
+00:13:41,020 --> 00:13:51,437
+If these five jars are a sample of the production, we divide by four. The variance is five, and the standard deviation is about two point two four.
+
+68
+00:13:51,737 --> 00:14:02,107
+With one thousand jars, the difference almost vanishes. In an exam, look for the word sample in the question. That word decides.
+
+69
+00:14:03,107 --> 00:14:11,746
+A common mistake is mixing up the mean of the squares and the square of the mean. If they were equal, the variance would always be zero.
+
+70
+00:14:12,046 --> 00:14:25,764
+With three, six and nine, the squares are nine, thirty-six and eighty-one. Their mean is forty-two. The square of the mean is thirty-six. The difference, six, is precisely the variance.
+
+71
+00:14:26,764 --> 00:14:38,732
+Your turn! We only know two totals. Ten values have a sum of fifty, and the sum of their squares is two hundred and ninety. Compute the standard deviation. Pause the video.
+
+72
+00:14:45,032 --> 00:14:48,162
+The mean is fifty over ten, which is five.
+
+73
+00:14:48,462 --> 00:14:58,311
+The mean of the squares is two hundred and ninety over ten, which is twenty-nine. We subtract five squared, twenty-five. The variance is four.
+
+74
+00:14:58,611 --> 00:15:06,273
+The square root of four is two. So the standard deviation is two, without knowing a single one of the ten values.
+
+75
+00:15:07,273 --> 00:15:31,343
+Exam-style exercise. The claims of a portfolio, in thousands of francs, have a mean of four hundred and a standard deviation of fifty. Inflation raises each amount by twenty percent. Then the policyholder keeps thirty of each claim, and all claims exceed thirty. Find the new mean, the new standard deviation and the new variance. Pause the video.
+
+76
+00:15:39,643 --> 00:15:50,014
+Raising by twenty percent means multiplying by one point two. Then we subtract thirty. So each amount becomes one point two times x, minus thirty.
+
+77
+00:15:50,314 --> 00:15:59,729
+The mean follows the same rule. One point two times four hundred, which is four hundred and eighty, minus thirty, equals four hundred and fifty.
+
+78
+00:16:00,029 --> 00:16:11,601
+For the standard deviation, the minus thirty has no effect. One point two times fifty equals sixty. The variance is sixty squared, which is three thousand six hundred.
+
+79
+00:16:12,601 --> 00:16:20,584
+Chapter three. Let us go back to the sports field. Lina jumped four hundred and twenty centimetres, and ran in nine seconds.
+
+80
+00:16:20,884 --> 00:16:31,377
+The idea is simple. Instead of measuring in centimetres or in seconds, we count how many standard deviations separate Lina from the mean of her class.
+
+81
+00:16:32,377 --> 00:16:49,237
+Definition. We have a value x, in a data set whose mean and standard deviation are known, the latter not being zero. The z-score of x is its deviation from the mean, divided by the standard deviation. It is also called a standardized value.
+
+82
+00:16:49,537 --> 00:17:03,842
+A positive score means above the mean, a negative score means below. It has no unit, because the units cancel out. The other way round, x equals the mean, plus z times the standard deviation.
+
+83
+00:17:04,842 --> 00:17:17,291
+In the jump, the class mean is three hundred and eighty centimetres, and the standard deviation is twenty-five. We mark the axis one standard deviation at a time, and place Lina at four hundred and twenty.
+
+84
+00:17:17,591 --> 00:17:27,608
+In the race, the mean is ten seconds, and the standard deviation is half a second. Lina is at nine seconds, on the left, because she took less time.
+
+85
+00:17:27,908 --> 00:17:42,750
+Let us replace the centimetres with z-scores. Four hundred and twenty minus three hundred and eighty equals forty. Forty divided by twenty-five equals one point six. Lina is one point six standard deviations above the mean.
+
+86
+00:17:43,050 --> 00:18:03,687
+For the race, nine minus ten equals minus one. Minus one divided by zero point five equals minus two. In a race, a smaller time is better. So Lina is two standard deviations faster than the mean. Two is more than one point six, so her most remarkable result is the race.
+
+87
+00:18:04,687 --> 00:18:10,868
+Why can we compare two z-scores? Because they all live on the same scale.
+
+88
+00:18:11,168 --> 00:18:26,680
+Let us split the fraction in two. The z-score is a transformation of the form a times x plus b, with a equal to one over sigma, and b equal to minus x bar over sigma. So we can use the two rules proven in chapter two.
+
+89
+00:18:26,980 --> 00:18:36,701
+First, the mean follows the same rule as the values. We get x bar over sigma, minus x bar over sigma, so zero.
+
+90
+00:18:37,001 --> 00:18:52,620
+Then, the standard deviation is multiplied by the absolute value of one over sigma, which is positive. It becomes sigma over sigma, so one. Whatever the data set, its z-scores have mean zero and standard deviation one.
+
+91
+00:18:53,620 --> 00:19:05,435
+Is a z-score of two a lot? It depends on the shape of the data set. If it draws a symmetric bell, about sixty-eight percent of the values have a score between minus one and one.
+
+92
+00:19:05,735 --> 00:19:15,663
+About ninety-five percent have a score between minus two and two. And almost all of them, ninety-nine point seven percent, between minus three and three.
+
+93
+00:19:15,963 --> 00:19:29,041
+For any other shape, there is still a guarantee. At least three values out of four have a score between minus two and two. This is Chebyshev's inequality, and we are going to prove it.
+
+94
+00:19:30,041 --> 00:19:43,710
+Let m be the number of values whose z-score is above two, or below minus two. Each of them is more than two sigma away from the mean. So its squared deviation is more than four sigma squared.
+
+95
+00:19:44,010 --> 00:20:02,751
+But the variance is the sum of the squared deviations, divided by n. So this sum equals n times sigma squared. No square is negative, so the m far values alone contribute at most the whole sum. And they contribute at least m times four sigma squared.
+
+96
+00:20:03,051 --> 00:20:16,748
+We cancel sigma squared, which is not zero, and n is at least four m. So at most one quarter of the values can be that far away. At least three quarters remain within two sigma of the mean.
+
+97
+00:20:17,048 --> 00:20:30,724
+Let us redo this with three sigma. Three squared is nine, and nine replaces four. At most one ninth of the values is that far away. One minus one ninth leaves at least eight ninths.
+
+98
+00:20:31,724 --> 00:20:39,708
+A common mistake is believing that a negative score is always bad. Lina sees minus two, and thinks she failed her race.
+
+99
+00:20:40,008 --> 00:20:52,061
+The sign only says that the value is below the mean. For a race time, this is excellent. For a mark, it would be the opposite. Always go back to the situation.
+
+100
+00:20:53,061 --> 00:21:07,683
+Your turn! A data set has a mean of sixty, and a standard deviation of eight. Which value has a z-score of minus zero point five? Fifty-nine point five, fifty-six, or sixty-four? Pause the video.
+
+101
+00:21:13,983 --> 00:21:25,432
+Fifty-nine point five means subtracting zero point five units, not zero point five standard deviations. Sixty-four is above the mean, so its score is positive.
+
+102
+00:21:25,732 --> 00:21:37,438
+We use the formula the other way round. Sixty, minus zero point five times eight, which is sixty minus four. The right answer is B, fifty-six.
+
+103
+00:21:38,438 --> 00:21:58,120
+Intermediate exercise. Cubo scores forty-eight points in the logic test, where the mean is forty and the standard deviation five. He scores seventy-five points in the memory test, where the mean is sixty and the standard deviation twelve. Where is he the best, compared with the others? Pause the video.
+
+104
+00:22:05,420 --> 00:22:12,679
+In logic, forty-eight minus forty equals eight. Eight divided by five equals one point six.
+
+105
+00:22:12,979 --> 00:22:21,471
+In memory, seventy-five minus sixty equals fifteen. Fifteen divided by twelve equals one point two five.
+
+106
+00:22:21,771 --> 00:22:29,662
+One point six is more than one point two five. Cubo is better in logic, even though his lead in points is smaller.
+
+107
+00:22:30,662 --> 00:22:59,974
+Here is the exam question announced at the start. The fictional company Actu-Basics Insurance paid eight claims, in thousands of CFA francs. Forty, seventy, fifty, one hundred, forty, seventy, forty and seventy. Compute the mean and the standard deviation of these eight amounts. Then give the z-score of the largest claim. Finally, say what happens to this score if all amounts rise by ten percent. Pause the video.
+
+108
+00:23:10,274 --> 00:23:18,002
+Question a. The sum of the eight amounts is four hundred and eighty. We divide by eight, and the mean is sixty.
+
+109
+00:23:18,302 --> 00:23:35,904
+We have all the data, so we divide by eight. The sum of the squares is thirty-two thousand, and their mean is four thousand. We subtract sixty squared, three thousand six hundred. The variance is four hundred, and the standard deviation is twenty.
+
+110
+00:23:36,204 --> 00:23:50,311
+Question b. One hundred minus sixty equals forty. Forty divided by twenty equals two. The largest claim is two standard deviations above the mean. That is uncommon, but not impossible.
+
+111
+00:23:51,311 --> 00:24:00,460
+Question c. Each amount is multiplied by one point one. The mean becomes sixty-six, and the standard deviation becomes twenty-two.
+
+112
+00:24:00,760 --> 00:24:09,963
+The largest claim becomes one hundred and ten. Its deviation from the mean is forty-four, and forty-four divided by twenty-two is still two.
+
+113
+00:24:10,263 --> 00:24:20,387
+The z-score does not change. It measures a position in the group, not an amount. That is why actuaries use it to compare years or countries.
+
+114
+00:24:21,387 --> 00:24:32,009
+Let us sum up. The variance is the mean of the squared deviations from the mean. The standard deviation is its square root, and it has the unit of the data.
+
+115
+00:24:32,309 --> 00:24:48,325
+We compute faster with the mean of the squares, minus the square of the mean. We divide by n if we have all the data, and by n minus one for a sample. Adding a number does not change the standard deviation, multiplying multiplies it.
+
+116
+00:24:48,625 --> 00:24:57,001
+Finally, the z-score counts the standard deviations between a value and the mean. It lets us compare values with different units.
+
+117
+00:24:58,001 --> 00:25:06,181
+Key takeaway, a number alone says nothing. Compare it with the mean, and measure the distance in standard deviations.
+
+118
+00:25:06,481 --> 00:25:21,113
+Now here is your question. In which subject or sport do you think your z-score is the highest? Tell us in the comments! If this episode helped you, like the video, share it and subscribe to follow the statistics path.
+
+119
+00:25:21,413 --> 00:25:31,621
+Thanks for watching this episode, and well done for making it to the end! In the next video, we will look for outliers, then compare groups. See you very soon!
