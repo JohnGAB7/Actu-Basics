@@ -140,7 +140,7 @@ def page_demonstration(d: dict, lg: str) -> Plan:
     if d.get("enonce"):
         for j, im in enumerate(craie.lignes_texte(tr(d["enonce"], lg), int(d.get("taille_enonce", 40)), bx1 - bx0 - 100)):
             p.elements.append(Element(im, (gauche + im.width / 2, y + im.height / 2), (0, 0.05 + 0.3 * j), "balayage",
-                                      craie.duree_ecriture(im), son="craie"))
+                                      craie.duree_ecriture(im)))
             y += im.height + 4
         y += 18
         decalage = 1
@@ -166,7 +166,7 @@ def page_demonstration(d: dict, lg: str) -> Plan:
         grenu = craie.grain(propre, graine=31 + i)
         sp, duree = _ecrire(propre, grenu)
         x = gauche + int(ligne.get("retrait", 0))
-        p.elements.append(Element(sp, (x + propre.width / 2, yc), instant, "aucun", duree, son="craie"))
+        p.elements.append(Element(sp, (x + propre.width / 2, yc), instant, "aucun", duree))
         if ligne.get("encadre"):                 # cadre à main levée autour du résultat, juste après l'écriture
             w, h = propre.width + 40, propre.height + 26
             cadre = Image.new("RGBA", (w + 12, h + 12), (0, 0, 0, 0))
@@ -186,7 +186,7 @@ def page_demonstration(d: dict, lg: str) -> Plan:
             grenu = craie.grain(im, graine=71 + j)
             sp, duree = _ecrire(propre, grenu)
             p.elements.append(Element(sp, ((zx0 + zx1) / 2, (zy0 + zy1) / 2),
-                                      ref(f.get("a"), (min(j + decalage, nrep - 1), 0.3)), "aucun", duree, son="craie"))
+                                      ref(f.get("a"), (min(j + decalage, nrep - 1), 0.3)), "aucun", duree))
     nom = d.get("perso", "john-presente")
     h = int(d.get("hauteur_perso", 620))
     miroir = bool(d.get("miroir_perso", not nom.startswith("lina")))
