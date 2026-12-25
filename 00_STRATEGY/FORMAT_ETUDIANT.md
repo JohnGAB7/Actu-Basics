@@ -48,6 +48,8 @@ Consigne de JG : « la vectorisation est appliquée pour embellir, les démonstr
 
 **À éviter.** Une démonstration dite par la voix alors que l'écran n'affiche que l'énoncé ; des lignes de calcul qui apparaissent toutes d'un coup ; un graphique chiffré dessiné à main levée (il doit être exact : vectoriel) ; la main levée par décoration.
 
+**Sans bruit (DEC-123, JG, 25/12/2026).** L'écriture à la craie ou au crayon est silencieuse : aucun son de craie ni de crayon. « Juste écrire, c'est bon. »
+
 **Contrôle avant rendu.** Chaque formule importante d'une vidéo est démontrée à la main au moins une fois, quand la démonstration est à la portée du niveau visé (sinon la formule est « admise » et dite comme telle) ; chaque ligne de calcul s'écrit au moment où la voix la dit ; chaque chapitre a au moins une animation (vectorielle ou écrite à la main). Détails techniques : `docs/technique/style-manga.md`, section « Écrit à la main ».
 
 ### Écrire les produits et ne rien supposer connu dans une démonstration (DEC-120, JG, 24/12/2026)

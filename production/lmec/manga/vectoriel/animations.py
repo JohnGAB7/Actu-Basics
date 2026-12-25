@@ -2452,12 +2452,129 @@ def ajustement_moments(o, d):
     return [e_donnees, e_expo, e_gamma, e_carte]
 
 
+
+def vraisemblance(o, d):
+    """Maximum de vraisemblance d'une exponentielle sur un échantillon `valeurs` : courbe de la log-vraisemblance
+    l(theta) = −n × ln theta − (somme des x) / theta ; trois tangentes (pente positive, nulle au sommet, négative) ;
+    sommet en theta = moyenne ; carte theta chapeau et l(theta chapeau). Avec `comparer` (facteur entier), la courbe
+    d'un échantillon `comparer` fois plus grand (même moyenne), ramenée à zéro au sommet, montre un sommet plus pointu."""
+    mn, lg = o.mn, o.lg
+    x0, y0, x1, y1 = o.zone
+    v = [float(x) for x in d["valeurs"]]
+    n, sx = len(v), sum(v)
+    xb = sx / n
+    a, b = float(d.get("theta_min", 0.35 * xb)), float(d.get("theta_max", 3.2 * xb))
+    k = int(d.get("comparer", 0) or 0)
+
+    def ell(t, m=1):
+        return -m * n * math.log(t) - m * sx / t
+
+    def rel(t, m):
+        return ell(t, m) - ell(xb, m)
+
+    ts = [a + (b - a) * i / 200 for i in range(201)]
+    top = ell(xb)
+    bas = min(ell(a), ell(b))
+    pas_y = pas_joli(top - bas, 4)
+    lo = math.floor(bas / pas_y) * pas_y
+    hi = math.ceil((top + 0.08 * (top - bas)) / pas_y) * pas_y
+
+    def num(val, dec):
+        return fmt(val, lg, dec).replace(",", "{,}").replace(" ", r"\,")
+
+    W = x1 - x0
+    xg = x0 + 0.56 * W
+    R = Repere(o, x0 + 120, y0 + 110, xg - 30, y1 - 130)
+
+    def X(t):
+        return R.x0 + (t - a) / (b - a) * (R.x1 - R.x0)
+
+    def Y(val):
+        return R.y(val, lo, hi)
+
+    gx = mn.VGroup()
+    pas = pas_joli(b - a, 4)
+    t = math.ceil(a / pas) * pas
+    while t <= b + 1e-9:
+        gx.add(mn.Line(o.px(X(t), R.y1), o.px(X(t), R.y1 + 14), color=ENCRE, stroke_width=4))
+        gx.add(o.texte(fmt(t, lg, 0), 26).move_to(o.px(X(t), R.y1 + 38)))
+        t += pas
+    gx.add(o.texte(mots(lg, "paramètre θ (€)", "parameter θ (€)"), 28, GRIS)
+           .move_to(o.px((R.x0 + R.x1) / 2, R.y1 + 84)))
+    gy = R.graduation(lo, hi, pas_y, lg, "gauche", taille=26)
+    ey = o.texte(mots(lg, "log-vraisemblance ℓ(θ)", "log-likelihood ℓ(θ)"), 28, GRIS)
+    ey.move_to(o.px(R.x0, R.y0 - 40)).shift(mn.RIGHT * ey.width / 2)
+    courbe = mn.VMobject(color=BLEU, stroke_width=TRAIT + 2).set_points_as_corners([o.px(X(t), Y(ell(t))) for t in ts])
+
+    def tangente(t0, coul):
+        pente = -n / t0 + sx / t0 ** 2
+        dt = 0.28 * (b - a)
+        p0 = (t0 - dt / 2, ell(t0) - pente * dt / 2)
+        p1 = (t0 + dt / 2, ell(t0) + pente * dt / 2)
+        return mn.VGroup(mn.Line(o.px(X(p0[0]), Y(p0[1])), o.px(X(p1[0]), Y(p1[1])), color=coul, stroke_width=6),
+                         mn.Dot(o.px(X(t0), Y(ell(t0))), radius=o.lg_px(11), color=coul))
+
+    t_g, t_d = a + 0.12 * (b - a), xb + 0.55 * (b - xb)
+    tg, tm, td = tangente(t_g, OR), tangente(xb, ALERTE), tangente(t_d, ENCRE)
+    l_m = mn.DashedLine(o.px(X(xb), R.y1), o.px(X(xb), Y(top)), color=ALERTE, stroke_width=4)
+
+    xc = xg + (x1 - xg) / 2
+    larg = o.lg_px(x1 - xg - 30)
+
+    def ajuste(m):
+        if m.width > larg:
+            m.scale(larg / m.width)
+        return m
+
+    def place(m, frac):
+        m.move_to(o.px(xc, y0 + frac * (y1 - y0)))
+        return m
+
+    t_n, t_s, t_xb = str(n), num(sx, 0), num(xb, 2 if xb != round(xb) else 0)
+    f_l = place(ajuste(o.formule(rf"\ell(\theta)=-{t_n}\times\ln\theta-\dfrac{{{t_s}}}{{\theta}}", taille=52)), 0.08)
+    f_d = place(ajuste(o.formule(rf"\ell'(\theta)=-\dfrac{{{t_n}}}{{\theta}}+\dfrac{{{t_s}}}{{\theta^{{2}}}}", taille=52)), 0.25)
+    f_p = place(ajuste(o.formule(mots(lg, r"\text{pente }>0\ \nearrow\qquad \text{pente }<0\ \searrow",
+                                      r"\text{slope }>0\ \nearrow\qquad \text{slope }<0\ \searrow"), taille=44)), 0.41)
+    f_z = place(ajuste(o.formule(rf"\ell'(\hat{{\theta}})=0\ \Rightarrow\ \hat{{\theta}}=\dfrac{{{t_s}}}{{{t_n}}}=\bar{{x}}",
+                                 taille=52, couleur=ALERTE)), 0.56)
+    carte = place(ajuste(o.carte(mn.VGroup(
+        o.formule(rf"\hat{{\theta}}={t_xb}\ \text{{€}}", taille=50),
+        o.formule(rf"\ell(\hat{{\theta}})={num(top, 2)}", taille=46)).arrange(mn.DOWN, buff=o.lg_px(12)), fond=OR)), 0.82)
+    objets = [f_l, f_d, f_p, f_z, carte, ey]
+    if k > 1:
+        ts2 = [t for t in ts]
+        c2 = mn.VMobject(color=ENCRE, stroke_width=TRAIT).set_points_as_corners(
+            [o.px(X(t), Y(top + max(rel(t, k), lo - top))) for t in ts2])
+        e2 = o.texte(mots(lg, f"n = {n * k} : plus pointu", f"n = {n * k}: sharper"), 28, ENCRE)
+        e2.move_to(o.px(X(a + 0.52 * (b - a)), Y(lo + 0.22 * (hi - lo)))).shift(mn.RIGHT * e2.width / 2)
+        objets.append(e2)
+    for m in objets:
+        o.dans_zone(m)
+
+    def e_courbe():
+        return o.Suite([[mn.Create(R.axes()), mn.FadeIn(gx), mn.FadeIn(gy), mn.FadeIn(ey)], [mn.Write(f_l)],
+                        [mn.Create(courbe)]])
+
+    def e_pentes():
+        return o.Suite([[mn.Write(f_d)], [mn.Create(tg)], [mn.Create(td)], [mn.Write(f_p)]])
+
+    def e_sommet():
+        return o.Suite([[mn.Create(tm), mn.Create(l_m)], [mn.Write(f_z)], [mn.FadeIn(carte, scale=1.1)]])
+
+    etapes = [e_courbe, e_pentes, e_sommet]
+    if k > 1:
+        def e_compare():
+            return o.Suite([[mn.Create(c2), mn.FadeIn(e2)]])
+        etapes.append(e_compare)
+    return etapes
+
+
 ANIMATIONS = {f.__name__: f for f in (axe_tronque, double_echelle, surface, puissances_10, somme, ecarts_moyenne,
                                       fraction_grille, histogramme, portefeuille, croissance, actualisation,
                                       fractionnement, perpetuite, amortissement, prix_rendement, arbre_bayes,
                                       binomiale_poisson, densite_survie, quantiles_rangs, quantile_cumule,
                                       dispersion, boite_moustaches, mediane_moyenne, grands_nombres, charge_totale,
-                                      franchise_plafond, ajustement_moments)}
+                                      franchise_plafond, ajustement_moments, vraisemblance)}
 
 
 # ---------------------------------------------------------------- valeurs atypiques et comparaison de groupes (vidéo 10)

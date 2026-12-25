@@ -191,3 +191,15 @@ def test_every_path_is_valid_and_links_its_resources():
             builder.choisir_lab("actuariat")
             v.choisir_lab("actuariat")
     assert "excel" in builder.labs_disponibles() and "excel" in builder.ORDRE_PARCOURS
+
+
+def test_chaque_parcours_a_son_identite_visuelle():
+    """JG, 25/12/2026 : même structure, design propre à chaque parcours (Excel : tableur, barre de formule)."""
+    import subprocess, sys
+    subprocess.run([sys.executable, "tools/construire.py", "--lab", "excel"], check=True, cwd=builder.RACINE, capture_output=True)
+    page = (builder.RACINE / "_site" / "excel" / "index.html").read_text(encoding="utf-8")
+    assert '<html lang="fr" data-parcours="excel">' in page
+    assert 'data-visuel="tableur"' in page and '=SOMME(D2:D4)' in page
+    css = (builder.RACINE / "site" / "assets" / "style.css").read_text(encoding="utf-8")
+    for nom in ("excel", "statistique", "probabilites", "mathematiques"):
+        assert f':root[data-parcours="{nom}"]' in css

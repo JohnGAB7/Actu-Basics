@@ -449,6 +449,24 @@ def ajustement_moments(d: dict) -> int:
     return 4
 
 
+def vraisemblance(d: dict) -> int:
+    """Log-vraisemblance d'une exponentielle : `valeurs` (3 à 200 montants positifs), `theta_min`, `theta_max`
+    (encadrent la moyenne), `comparer` (facultatif, entier 2 à 20). Étapes : courbe ; pentes ; sommet et carte ;
+    courbe d'un échantillon plus grand (avec `comparer`)."""
+    _exiger(d, "valeurs")
+    v = d["valeurs"]
+    if not (isinstance(v, list) and 3 <= len(v) <= 200 and all(isinstance(x, (int, float)) and x > 0 for x in v)):
+        raise PageInvalide("vecto vraisemblance : valeurs, 3 à 200 montants positifs")
+    m = sum(v) / len(v)
+    a, b = d.get("theta_min", 0.35 * m), d.get("theta_max", 3.2 * m)
+    if not (isinstance(a, (int, float)) and isinstance(b, (int, float)) and 0 < a < m < b):
+        raise PageInvalide("vecto vraisemblance : 0 < theta_min < moyenne < theta_max")
+    k = d.get("comparer")
+    if k is not None and not (isinstance(k, int) and 2 <= k <= 20):
+        raise PageInvalide("vecto vraisemblance : comparer, entier de 2 à 20")
+    return 4 if k else 3
+
+
 def franchise_plafond(d: dict) -> int:
     """Franchise et plafond comme aires sous la courbe de survie d'une exponentielle : `moyenne`, `franchise`,
     `plafond` (facultatif, au-delà de la franchise), `frequence` (facultatif, nombre moyen de sinistres), `xmax`.
@@ -477,7 +495,7 @@ ANIMATIONS = {f.__name__: f for f in (axe_tronque, double_echelle, surface, puis
                                       fractionnement, perpetuite, amortissement, prix_rendement, arbre_bayes,
                                       binomiale_poisson, densite_survie, quantiles_rangs, quantile_cumule,
                                       dispersion, boite_moustaches, mediane_moyenne, grands_nombres, charge_totale,
-                                      franchise_plafond, ajustement_moments)}
+                                      franchise_plafond, ajustement_moments, vraisemblance)}
 
 
 # ---------------------------------------------------------------- valeurs atypiques et comparaison de groupes (vidéo 10)
