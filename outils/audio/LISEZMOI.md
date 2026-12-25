@@ -7,6 +7,7 @@ chapitres et les sous-titres restent bons.
 - **Sur GitHub** : workflow « Retirer les sons de craie », avec le numéro du rendu (« Aperçu des contenus » ou
   « Shorts »). Les artefacts nettoyés ont le même nom et les mêmes fichiers que ceux d'origine : il suffit de remplacer
   le numéro du run dans un lot ou dans le champ `run_id` du workflow « Shorts ». Ils sont gardés 30 jours.
+  Pour des vidéos rangées dans une branche (lots du robot), donner `branche` et `dossier` au lieu du numéro.
 - **En local** : `python outils/audio/retirer_craie.py video.mp4 sortie.mp4` ; `--compter` pour seulement compter les
   sons d'une vidéo.
 
