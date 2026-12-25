@@ -18,8 +18,8 @@ Statistics path, video 9 · Skills S2.08 and S2.10 · Prerequisites: videos 1 to
 ## 2. Shortcut and change of units
 
 - **Shortcut formula**: σ² = (mean of the squares) − (square of the mean) = (1/n) × Σxᵢ² − x̄².
-- **Frequency table**: σ² = (1/n) × Σnⱼxⱼ² − x̄².
-- **If y = ax + b**: ȳ = ax̄ + b, σ(y) = |a| × σ(x), and the variance is multiplied by a². The number b has no effect.
+- **Frequency table**: σ² = (1/n) × Σ(nⱼ × xⱼ²) − x̄².
+- **If y = a × x + b**: ȳ = a × x̄ + b, σ(y) = |a| × σ(x), and the variance is multiplied by a². The number b has no effect.
 
 ## 3. z-score
 

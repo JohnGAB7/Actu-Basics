@@ -139,6 +139,7 @@ pages:
            "It is written sigma. It has the same unit as the data. In simple terms, the standard deviation is a typical distance between a value and the mean."]
 
   - type: calcul
+    ecriture: main
     titre: {fr: "POURQUOI LE CARRÉ ?", en: "WHY SQUARE?"}
     sous_titre: {fr: "les écarts s'annulent", en: "deviations cancel out"}
     lignes:
@@ -229,6 +230,7 @@ pages:
            "That is impossible, because the farthest jar is only nine grams from the mean. The variance is in squared grams. We take the square root, and we find six grams."]
 
   - type: exercice
+    ecriture: main
     sous_titre: {fr: "exercice 1.1 · application", en: "exercise 1.1 · direct application"}
     pause: 7
     enonce:
@@ -250,6 +252,7 @@ pages:
            "We divide one hundred by four, and the variance is twenty-five. Its square root is five, so the standard deviation is five pages."]
 
   - type: exercice
+    ecriture: main
     sous_titre: {fr: "exercice 1.2 · type examen", en: "exercise 1.2 · exam style"}
     pause: 8
     enonce:
@@ -301,22 +304,37 @@ pages:
       en: ["Property. For any data set of n values, the variance equals the mean of the squares, minus the square of the mean.",
            "We square each value, take the mean of these squares, and subtract x bar squared. There are no more deviations to compute."]
 
-  - type: calcul
-    titre: {fr: "DÉMONSTRATION", en: "PROOF"}
+  - type: demonstration
     sous_titre: {fr: "on développe le carré", en: "expanding the square"}
+    taille: 72
     lignes:
-      - {tex: '\sigma^2=\dfrac{1}{n}\sum(x_i^2-2\,\bar{x}\,x_i+\bar{x}^2)', a: [0, 0.4]}
-      - {tex: '=\dfrac{1}{n}\sum x_i^2-2\,\bar{x}\cdot\dfrac{1}{n}\sum x_i+\dfrac{1}{n}\,n\,\bar{x}^2', a: [1, 0.2]}
-      - {tex: '=\dfrac{1}{n}\sum x_i^2-2\,\bar{x}^2+\bar{x}^2', a: [2, 0.3]}
-    resultat: {tex: '\sigma^2=\dfrac{1}{n}\sum x_i^2-\bar{x}^2', a: [3, 0.2]}
+      - {tex: '(a-b)^2=a^2-2\times a\times b+b^2', couleur: bleu, a: [0, 0.55]}
+      - {tex: '\sigma^2=\dfrac{1}{n}\sum(x_i^2-2\times\bar{x}\times x_i+\bar{x}^2)', a: [1, 0.2]}
+      - {largeur: 1230, tex: '=\dfrac{1}{n}\sum x_i^2-2\times\bar{x}\times\dfrac{1}{n}\sum x_i+\dfrac{1}{n}\times n\times\bar{x}^2', a: [2, 0.2]}
+      - {tex: '=\dfrac{1}{n}\sum x_i^2-2\times\bar{x}^2+\bar{x}^2', a: [3, 0.3]}
+      - {tex: '\sigma^2=\dfrac{1}{n}\sum x_i^2-\bar{x}^2', encadre: true, a: [4, 0.2]}
+    largeur_croquis: 520
+    croquis:
+      - {forme: segment, de: [18, 43], vers: [18, 98], couleur: blanc, a: [0, 0.22]}
+      - {forme: segment, de: [18, 98], vers: [96, 98], couleur: blanc, a: [0, 0.24]}
+      - {forme: segment, de: [96, 98], vers: [96, 43], couleur: blanc, a: [0, 0.26]}
+      - {forme: segment, de: [96, 43], vers: [18, 43], couleur: blanc, a: [0, 0.28]}
+      - {forme: formule, tex: 'a', position: [57, 36], largeur: 60, hauteur: 54, couleur: blanc, a: [0, 0.3]}
+      - {forme: segment, de: [74, 43], vers: [74, 98], couleur: orange, a: [0, 0.4]}
+      - {forme: segment, de: [18, 59], vers: [96, 59], couleur: orange, a: [0, 0.44]}
+      - {forme: formule, tex: 'a\times b', position: [46, 51], largeur: 200, hauteur: 60, couleur: orange, a: [0, 0.5]}
+      - {forme: formule, tex: 'b^2', position: [85, 51], largeur: 80, hauteur: 60, couleur: jaune, a: [0, 0.62]}
+      - {forme: formule, tex: '(a-b)^2', position: [46, 79], largeur: 220, hauteur: 80, couleur: bleu, a: [0, 0.86]}
     voix:
-      fr: ["Démontrons-la. On part de la définition, et on développe le carré de x i moins x barre. On obtient x i au carré, moins deux fois x barre fois x i, plus x barre au carré.",
-           "On coupe la somme en trois. Le nombre x barre ne dépend pas de i, il sort de la somme. Et additionner n fois x barre au carré donne n fois x barre au carré.",
-           "Or un sur n fois la somme des x i, c'est la moyenne x barre. Le terme du milieu devient donc moins deux x barre au carré.",
+      fr: ["Démontrons-la au tableau. On développe d'abord le carré d'une différence, a moins b. Dans le grand carré de côté a, on retire deux bandes d'aire a fois b. Le petit coin, d'aire b au carré, est alors retiré deux fois. On le rajoute donc une fois.",
+           "Partons de la définition, et remplaçons a par x i, et b par x barre. On obtient x i au carré, moins deux fois x barre fois x i, plus x barre au carré.",
+           "On coupe la somme en trois, car on peut additionner dans l'ordre que l'on veut. Le nombre x barre ne dépend pas de i, on le met en facteur. Et additionner n fois x barre au carré donne n fois x barre au carré.",
+           "Or un sur n fois la somme des x i, c'est la moyenne x barre. Le terme du milieu devient donc moins deux x barre au carré. Et dans le dernier terme, un sur n fois n égale un.",
            "Moins deux, plus un, cela fait moins un. Il reste la moyenne des carrés, moins le carré de la moyenne."]
-      en: ["Let us prove it. We start from the definition, and expand the square of x i minus x bar. We get x i squared, minus two times x bar times x i, plus x bar squared.",
-           "We split the sum into three. The number x bar does not depend on i, so it comes out of the sum. And adding x bar squared n times gives n times x bar squared.",
-           "But one over n times the sum of the x i is the mean x bar. So the middle term becomes minus two x bar squared.",
+      en: ["Let us prove it on the board. First, we expand the square of a difference, a minus b. From the big square of side a, we remove two strips of area a times b. The small corner, of area b squared, is then removed twice. So we add it back once.",
+           "We start from the definition, and replace a with x i, and b with x bar. We get x i squared, minus two times x bar times x i, plus x bar squared.",
+           "We split the sum into three, because we can add in any order we like. The number x bar does not depend on i, so we factor it out. And adding x bar squared n times gives n times x bar squared.",
+           "But one over n times the sum of the x i is the mean x bar. So the middle term becomes minus two x bar squared. And in the last term, one over n times n equals one.",
            "Minus two, plus one, makes minus one. What remains is the mean of the squares, minus the square of the mean."]
 
   - type: tableau
@@ -361,21 +379,28 @@ pages:
            "A bridge is closed, and every trip gets four kilometres longer. All the points slide together. The mean becomes ten, but the standard deviation does not move, it is still two.",
            "If instead each delivery counts the way there and back, all distances double. The points spread apart. The mean becomes twelve, and the standard deviation doubles too, it is four."]
 
-  - type: calcul
-    titre: {fr: "DÉMONSTRATION", en: "PROOF"}
-    sous_titre: {fr: "pour y = ax + b", en: "for y = ax + b"}
+  - type: demonstration
+    sous_titre: {fr: "pour y = a × x + b", en: "for y = a × x + b"}
+    taille: 72
     lignes:
-      - {largeur: 820, tex: 'y_i=a\,x_i+b\qquad \bar{y}=a\,\bar{x}+b', a: [0, 0.2]}
-      - {largeur: 820, tex: 'y_i-\bar{y}=a\,(x_i-\bar{x})', a: [1, 0.2]}
-      - {largeur: 820, tex: '\sigma_y^2=\dfrac{1}{n}\sum a^2(x_i-\bar{x})^2=a^2\,\sigma_x^2', a: [2, 0.2]}
-    resultat: {tex: '\sigma_y=|a|\,\sigma_x', a: [2, 0.7]}
+      - {largeur: 1250, tex: '\bar{y}=\dfrac{1}{n}\sum(a\times x_i+b)=a\times\dfrac{1}{n}\sum x_i+\dfrac{1}{n}\times n\times b=a\times\bar{x}+b', a: [0, 0.3]}
+      - {largeur: 1250, tex: 'y_i-\bar{y}=(a\times x_i+b)-(a\times\bar{x}+b)=a\times(x_i-\bar{x})', a: [1, 0.2]}
+      - {largeur: 1250, tex: '\sigma_y^2=\dfrac{1}{n}\sum a^2\times(x_i-\bar{x})^2=a^2\times\dfrac{1}{n}\sum(x_i-\bar{x})^2=a^2\times\sigma_x^2', a: [2, 0.2]}
+      - {tex: '\sigma_y=\sqrt{a^2\times\sigma_x^2}=|a|\times\sigma_x', encadre: true, a: [3, 0.1]}
+    largeur_croquis: 440
+    croquis:
+      - {forme: formule, tex: 'a=-2', position: [50, 25], largeur: 180, hauteur: 56, couleur: bleu, a: [3, 0.32]}
+      - {forme: formule, tex: 'a^2=4', position: [50, 14], largeur: 180, hauteur: 56, couleur: blanc, a: [3, 0.4]}
+      - {forme: formule, tex: '\sqrt{4}=2=|a|', position: [50, 3], largeur: 280, hauteur: 60, couleur: jaune, a: [3, 0.5]}
     voix:
-      fr: ["Démontrons-le en général. Chaque valeur y vaut a fois x plus b. Alors la moyenne suit la même règle, y barre vaut a fois x barre plus b.",
+      fr: ["Démontrons-le en général. Chaque valeur y vaut a fois x plus b. Quelle est leur moyenne ? On coupe la somme en deux, et on met a en facteur. Additionner n fois b, puis diviser par n, redonne b. Donc y barre vaut a fois x barre plus b.",
            "Dans l'écart y i moins y barre, les deux b s'annulent. Il reste a fois l'écart de x.",
-           "Au carré, on obtient a au carré, qui sort de la somme. La variance est multipliée par a au carré, et l'écart-type par la valeur absolue de a. Le nombre b n'a aucun effet."]
-      en: ["Let us prove it in general. Each value y equals a times x plus b. Then the mean follows the same rule, y bar equals a times x bar plus b.",
+           "Au carré, on obtient a au carré, le même pour toutes les valeurs, donc on le met en facteur. Il reste la moyenne des carrés des écarts, c'est la variance de x. La variance est multipliée par a au carré.",
+           "L'écart-type est la racine de la variance, et une racine n'est jamais négative. Si a vaut moins deux, son carré vaut quatre, et la racine de quatre vaut deux. L'écart-type est donc multiplié par la valeur absolue de a. Le nombre b n'a aucun effet."]
+      en: ["Let us prove it in general. Each value y equals a times x plus b. What is their mean? We split the sum in two, and factor out a. Adding b n times, then dividing by n, gives b again. So y bar equals a times x bar plus b.",
            "In the deviation y i minus y bar, the two b cancel out. What remains is a times the deviation of x.",
-           "Once squared, we get a squared, which comes out of the sum. The variance is multiplied by a squared, and the standard deviation by the absolute value of a. The number b has no effect."]
+           "Once squared, we get a squared, the same for all values, so we factor it out. What remains is the mean of the squared deviations, which is the variance of x. The variance is multiplied by a squared.",
+           "The standard deviation is the square root of the variance, and a square root is never negative. If a is minus two, its square is four, and the square root of four is two. So the standard deviation is multiplied by the absolute value of a. The number b has no effect."]
 
   - type: definition
     style: tableau
@@ -443,6 +468,7 @@ pages:
            "With three, six and nine, the squares are nine, thirty-six and eighty-one. Their mean is forty-two. The square of the mean is thirty-six. The difference, six, is precisely the variance."]
 
   - type: exercice
+    ecriture: main
     sous_titre: {fr: "exercice 2.1 · application", en: "exercise 2.1 · direct application"}
     pause: 6
     enonce:
@@ -463,13 +489,14 @@ pages:
            "The square root of four is two. So the standard deviation is two, without knowing a single one of the ten values."]
 
   - type: exercice
+    ecriture: main
     sous_titre: {fr: "exercice 2.2 · type examen", en: "exercise 2.2 · exam style"}
     pause: 8
     enonce:
       fr: "Sinistres : moyenne 400, écart-type 50 (milliers de F).\nChaque montant augmente de 20 %, puis on retire 30.\nNouvelle moyenne, écart-type et variance ?"
       en: "Claims: mean 400, standard deviation 50 (thousand F).\nEach amount rises by 20%, then 30 is subtracted.\nNew mean, standard deviation and variance?"
     lignes:
-      - {largeur: 820, tex: {fr: 'y=1{,}2\,x-30', en: 'y=1.2\,x-30'}, a: [1, 0.2]}
+      - {largeur: 820, tex: {fr: 'y=1{,}2\times x-30', en: 'y=1.2\times x-30'}, a: [1, 0.2]}
       - {largeur: 820, tex: {fr: '\bar{y}=1{,}2\times 400-30=450', en: '\bar{y}=1.2\times 400-30=450'}, a: [2, 0.2]}
       - {largeur: 820, tex: {fr: '\sigma_y=1{,}2\times 50=60', en: '\sigma_y=1.2\times 50=60'}, a: [3, 0.1]}
     resultat: {tex: '\sigma_y^2=60^2=3600', a: [3, 0.6]}
@@ -506,7 +533,7 @@ pages:
     hypotheses:
       fr: "Soit une valeur x d'une série de moyenne connue et d'écart-type non nul.\nSon score z est son écart à la moyenne, divisé par l'écart-type."
       en: "Let x be a value of a data set with known mean and nonzero standard deviation.\nIts z-score is its deviation from the mean, divided by the standard deviation."
-    formule: 'z=\dfrac{x-\bar{x}}{\sigma}\qquad x=\bar{x}+z\,\sigma'
+    formule: 'z=\dfrac{x-\bar{x}}{\sigma}\qquad x=\bar{x}+z\times\sigma'
     lecture: {fr: "Le nombre d'écarts-types entre x et la moyenne", en: "The number of standard deviations between x and the mean"}
     voix:
       fr: ["Définition. On a une valeur x, dans une série dont on connaît la moyenne et l'écart-type, qui n'est pas nul. Le score z de x est son écart à la moyenne, divisé par l'écart-type. On parle aussi de valeur centrée réduite.",
@@ -535,21 +562,50 @@ pages:
            "Let us replace the centimetres with z-scores. Four hundred and twenty minus three hundred and eighty equals forty. Forty divided by twenty-five equals one point six. Lina is one point six standard deviations above the mean.",
            "For the race, nine minus ten equals minus one. Minus one divided by zero point five equals minus two. In a race, a smaller time is better. So Lina is two standard deviations faster than the mean. Two is more than one point six, so her most remarkable result is the race."]
 
-  - type: calcul
-    titre: {fr: "DÉMONSTRATION", en: "PROOF"}
+  - type: demonstration
     sous_titre: {fr: "les scores z : moyenne 0, écart-type 1", en: "z-scores: mean 0, standard deviation 1"}
+    taille: 72
     lignes:
-      - {largeur: 820, tex: 'z=\dfrac{1}{\sigma}\,x-\dfrac{\bar{x}}{\sigma}', a: [0, 0.4]}
-      - {largeur: 820, tex: '\bar{z}=\dfrac{1}{\sigma}\,\bar{x}-\dfrac{\bar{x}}{\sigma}=0', a: [1, 0.2]}
-      - {largeur: 820, tex: '\sigma_z=\dfrac{1}{\sigma}\times\sigma=1', a: [2, 0.2]}
-    resultat: {tex: '\bar{z}=0\qquad \sigma_z=1', a: [2, 0.7]}
+      - {tex: 'z=\dfrac{x-\bar{x}}{\sigma}=\dfrac{1}{\sigma}\times x-\dfrac{\bar{x}}{\sigma}', a: [1, 0.1]}
+      - {tex: '\bar{z}=\dfrac{1}{\sigma}\times\bar{x}-\dfrac{\bar{x}}{\sigma}=0', a: [2, 0.3]}
+      - {tex: '\sigma_z=|1/\sigma|\times\sigma=\dfrac{\sigma}{\sigma}=1', a: [3, 0.2]}
+      - {tex: '\bar{z}=0\qquad \sigma_z=1', encadre: true, a: [3, 0.6]}
+    largeur_croquis: 440
+    croquis:
+      - {forme: segment, de: [2, 80], vers: [98, 80], couleur: blanc, a: [1, 0.1]}
+      - {forme: segment, de: [20, 77], vers: [20, 83], couleur: blanc, a: [1, 0.13]}
+      - {forme: formule, tex: '\bar{x}-\sigma', position: [20, 71], largeur: 120, hauteur: 44, couleur: blanc, a: [1, 0.14]}
+      - {forme: segment, de: [50, 77], vers: [50, 83], couleur: blanc, a: [1, 0.16]}
+      - {forme: formule, tex: '\bar{x}', position: [50, 71], largeur: 120, hauteur: 44, couleur: blanc, a: [1, 0.18]}
+      - {forme: segment, de: [80, 77], vers: [80, 83], couleur: blanc, a: [1, 0.19]}
+      - {forme: formule, tex: '\bar{x}+\sigma', position: [80, 71], largeur: 120, hauteur: 44, couleur: blanc, a: [1, 0.22]}
+      - {forme: cercle, centre: [12, 88], rayon: 2, plein: true, couleur: blanc, a: [1, 0.4]}
+      - {forme: cercle, centre: [35, 88], rayon: 2, plein: true, couleur: blanc, a: [1, 0.4]}
+      - {forme: cercle, centre: [48, 88], rayon: 2, plein: true, couleur: blanc, a: [1, 0.4]}
+      - {forme: cercle, centre: [60, 88], rayon: 2, plein: true, couleur: blanc, a: [1, 0.4]}
+      - {forme: cercle, centre: [88, 88], rayon: 2, plein: true, couleur: blanc, a: [1, 0.4]}
+      - {forme: fleche, de: [50, 62], vers: [50, 42], couleur: orange, a: [2, 0.2]}
+      - {forme: segment, de: [2, 26], vers: [98, 26], couleur: jaune, a: [2, 0.0]}
+      - {forme: segment, de: [20, 23], vers: [20, 29], couleur: jaune, a: [2, 0.03]}
+      - {forme: formule, tex: '-1', position: [20, 17], largeur: 120, hauteur: 44, couleur: jaune, a: [2, 0.04]}
+      - {forme: segment, de: [50, 23], vers: [50, 29], couleur: jaune, a: [2, 0.06]}
+      - {forme: formule, tex: '0', position: [50, 17], largeur: 120, hauteur: 44, couleur: jaune, a: [2, 0.08]}
+      - {forme: segment, de: [80, 23], vers: [80, 29], couleur: jaune, a: [2, 0.09]}
+      - {forme: formule, tex: '1', position: [80, 17], largeur: 120, hauteur: 44, couleur: jaune, a: [2, 0.12]}
+      - {forme: cercle, centre: [12, 34], rayon: 2, plein: true, couleur: jaune, a: [2, 0.7]}
+      - {forme: cercle, centre: [35, 34], rayon: 2, plein: true, couleur: jaune, a: [2, 0.7]}
+      - {forme: cercle, centre: [48, 34], rayon: 2, plein: true, couleur: jaune, a: [2, 0.7]}
+      - {forme: cercle, centre: [60, 34], rayon: 2, plein: true, couleur: jaune, a: [2, 0.7]}
+      - {forme: cercle, centre: [88, 34], rayon: 2, plein: true, couleur: jaune, a: [2, 0.7]}
     voix:
-      fr: ["Pourquoi peut-on comparer deux scores z ? Parce qu'ils vivent tous sur la même échelle. Le score z est une transformation de la forme a x plus b, avec a égal à un sur sigma, et b égal à moins x barre sur sigma.",
-           "La moyenne suit la même règle. On obtient x barre sur sigma, moins x barre sur sigma, donc zéro.",
-           "L'écart-type est multiplié par un sur sigma. Il devient sigma sur sigma, donc un. Quelle que soit la série, ses scores z ont pour moyenne zéro et pour écart-type un."]
-      en: ["Why can we compare two z-scores? Because they all live on the same scale. The z-score is a transformation of the form a x plus b, with a equal to one over sigma, and b equal to minus x bar over sigma.",
-           "The mean follows the same rule. We get x bar over sigma, minus x bar over sigma, so zero.",
-           "The standard deviation is multiplied by one over sigma. It becomes sigma over sigma, so one. Whatever the data set, its z-scores have mean zero and standard deviation one."]
+      fr: ["Pourquoi peut-on comparer deux scores z ? Parce qu'ils vivent tous sur la même échelle.",
+           "Séparons la fraction en deux. Le score z est une transformation de la forme a fois x plus b, avec a égal à un sur sigma, et b égal à moins x barre sur sigma. On peut donc utiliser les deux règles démontrées au chapitre deux.",
+           "D'abord, la moyenne suit la même règle que les valeurs. On obtient x barre sur sigma, moins x barre sur sigma, donc zéro.",
+           "Ensuite, l'écart-type est multiplié par la valeur absolue de un sur sigma, qui est positif. Il devient sigma sur sigma, donc un. Quelle que soit la série, ses scores z ont pour moyenne zéro et pour écart-type un."]
+      en: ["Why can we compare two z-scores? Because they all live on the same scale.",
+           "Let us split the fraction in two. The z-score is a transformation of the form a times x plus b, with a equal to one over sigma, and b equal to minus x bar over sigma. So we can use the two rules proven in chapter two.",
+           "First, the mean follows the same rule as the values. We get x bar over sigma, minus x bar over sigma, so zero.",
+           "Then, the standard deviation is multiplied by the absolute value of one over sigma, which is positive. It becomes sigma over sigma, so one. Whatever the data set, its z-scores have mean zero and standard deviation one."]
 
   - type: tableau
     titre: {fr: "GRAND OU PETIT ?", en: "LARGE OR SMALL?"}
@@ -572,21 +628,43 @@ pages:
            "About ninety-five percent have a score between minus two and two. And almost all of them, ninety-nine point seven percent, between minus three and three.",
            "For any other shape, there is still a guarantee. At least three values out of four have a score between minus two and two. This is Chebyshev's inequality, and we are going to prove it."]
 
-  - type: calcul
-    titre: {fr: "DÉMONSTRATION", en: "PROOF"}
+  - type: demonstration
     sous_titre: {fr: "au moins trois valeurs sur quatre", en: "at least three values out of four"}
+    taille: 68
     lignes:
-      - {tex: {fr: 'm\ \text{valeurs avec }|z|>2\ :\ (x_i-\bar{x})^2>4\,\sigma^2', en: 'm\ \text{values with }|z|>2:\ (x_i-\bar{x})^2>4\,\sigma^2'}, a: [0, 0.4]}
-      - {tex: 'n\,\sigma^2=\sum_{i=1}^{n}(x_i-\bar{x})^2\geq m\times 4\,\sigma^2', a: [1, 0.2]}
-      - {tex: 'n\geq 4\,m', a: [2, 0.2]}
-    resultat: {tex: '\dfrac{m}{n}\leq\dfrac{1}{4}', a: [2, 0.6]}
+      - {tex: {fr: 'm\ \text{valeurs loin}\ :\ (x_i-\bar{x})^2>4\times\sigma^2', en: 'm\ \text{far values:}\ (x_i-\bar{x})^2>4\times\sigma^2'}, a: [0, 0.5]}
+      - {tex: 'n\times\sigma^2=\sum(x_i-\bar{x})^2\geq m\times 4\times\sigma^2', a: [1, 0.2]}
+      - {tex: {fr: 'n\geq 4\times m\quad\text{donc}\quad\dfrac{m}{n}\leq\dfrac{1}{4}', en: 'n\geq 4\times m\quad\text{so}\quad\dfrac{m}{n}\leq\dfrac{1}{4}'}, encadre: true, a: [2, 0.15]}
+      - {tex: '3\times\sigma\ :\ n\times\sigma^2\geq m\times 9\times\sigma^2', a: [3, 0.1]}
+      - {tex: '\dfrac{m}{n}\leq\dfrac{1}{9}\qquad 1-\dfrac{1}{9}=\dfrac{8}{9}', encadre: true, a: [3, 0.5]}
+    largeur_croquis: 440
+    croquis:
+      - {forme: segment, de: [2, 62], vers: [98, 62], couleur: blanc, a: [0, 0.05]}
+      - {forme: segment, de: [50, 58], vers: [50, 68], couleur: blanc, a: [0, 0.08]}
+      - {forme: formule, tex: '\bar{x}', position: [50, 51], largeur: 60, hauteur: 44, couleur: blanc, a: [0, 0.1]}
+      - {forme: segment, de: [24, 57], vers: [24, 69], couleur: orange, a: [0, 0.4]}
+      - {forme: segment, de: [76, 57], vers: [76, 69], couleur: orange, a: [0, 0.43]}
+      - {forme: formule, tex: '-2\times\sigma', position: [22, 50], largeur: 140, hauteur: 40, couleur: orange, a: [0, 0.46]}
+      - {forme: formule, tex: '+2\times\sigma', position: [78, 50], largeur: 140, hauteur: 40, couleur: orange, a: [0, 0.49]}
+      - {forme: cercle, centre: [34, 72], rayon: 2, plein: true, couleur: blanc, a: [0, 0.2]}
+      - {forme: cercle, centre: [41, 72], rayon: 2, plein: true, couleur: blanc, a: [0, 0.2]}
+      - {forme: cercle, centre: [47, 72], rayon: 2, plein: true, couleur: blanc, a: [0, 0.2]}
+      - {forme: cercle, centre: [53, 72], rayon: 2, plein: true, couleur: blanc, a: [0, 0.2]}
+      - {forme: cercle, centre: [59, 72], rayon: 2, plein: true, couleur: blanc, a: [0, 0.2]}
+      - {forme: cercle, centre: [66, 72], rayon: 2, plein: true, couleur: blanc, a: [0, 0.2]}
+      - {forme: cercle, centre: [10, 72], rayon: 2, plein: true, couleur: orange, a: [0, 0.6]}
+      - {forme: cercle, centre: [90, 72], rayon: 2, plein: true, couleur: orange, a: [0, 0.6]}
+      - {forme: segment, de: [26, 82], vers: [74, 82], couleur: jaune, a: [2, 0.6]}
+      - {forme: formule, tex: '\geq\ \dfrac{3}{4}', position: [50, 92], largeur: 130, hauteur: 84, couleur: jaune, a: [2, 0.65]}
     voix:
       fr: ["Appelons m le nombre de valeurs dont le score z dépasse deux, ou descend sous moins deux. Chacune est à plus de deux sigma de la moyenne. Son écart au carré dépasse donc quatre sigma au carré.",
-           "Or la somme de tous les écarts au carré vaut n fois sigma au carré, par définition de la variance. Les m valeurs éloignées, à elles seules, apportent au moins m fois quatre sigma au carré.",
-           "On simplifie par sigma au carré, et n est au moins égal à quatre m. Donc un quart des valeurs au plus peut être aussi loin. Avec trois à la place de deux, on trouve un neuvième, et il reste au moins huit neuvièmes."]
+           "Or la variance est la somme des écarts au carré, divisée par n. Cette somme vaut donc n fois sigma au carré. Aucun carré n'est négatif, donc les m valeurs éloignées, à elles seules, apportent au plus toute la somme. Et elles apportent au moins m fois quatre sigma au carré.",
+           "On simplifie par sigma au carré, qui n'est pas nul, et n est au moins égal à quatre m. Donc un quart des valeurs au plus peut être aussi loin. Il en reste au moins trois quarts à moins de deux sigma, ou juste à deux.",
+           "Refaisons le calcul avec trois sigma. Trois au carré égale neuf, et neuf remplace quatre. Au plus un neuvième des valeurs est aussi loin. Un moins un neuvième, il reste au moins huit neuvièmes."]
       en: ["Let m be the number of values whose z-score is above two, or below minus two. Each of them is more than two sigma away from the mean. So its squared deviation is more than four sigma squared.",
-           "But the sum of all the squared deviations equals n times sigma squared, by definition of the variance. The m distant values alone contribute at least m times four sigma squared.",
-           "We cancel sigma squared, and n is at least four m. So at most one quarter of the values can be that far away. With three instead of two, we find one ninth, and at least eight ninths remain."]
+           "But the variance is the sum of the squared deviations, divided by n. So this sum equals n times sigma squared. No square is negative, so the m far values alone contribute at most the whole sum. And they contribute at least m times four sigma squared.",
+           "We cancel sigma squared, which is not zero, and n is at least four m. So at most one quarter of the values can be that far away. At least three quarters remain within two sigma of the mean.",
+           "Let us redo this with three sigma. Three squared is nine, and nine replaces four. At most one ninth of the values is that far away. One minus one ninth leaves at least eight ninths."]
 
   - type: erreur
     titre: {fr: "ERREUR FRÉQUENTE", en: "COMMON MISTAKE"}
@@ -623,6 +701,7 @@ pages:
            "We use the formula the other way round. Sixty, minus zero point five times eight, which is sixty minus four. The right answer is B, fifty-six."]
 
   - type: exercice
+    ecriture: main
     sous_titre: {fr: "exercice 3.2 · intermédiaire", en: "exercise 3.2 · intermediate"}
     pause: 7
     enonce:
@@ -644,6 +723,7 @@ pages:
 
   # ------------------------------------------------------------------ exercice de synthèse
   - type: exercice
+    ecriture: main
     sous_titre: {fr: "exercice de synthèse · type examen", en: "final exercise · exam style"}
     pause: 10
     enonce:
@@ -665,6 +745,7 @@ pages:
            "Question b. One hundred minus sixty equals forty. Forty divided by twenty equals two. The largest claim is two standard deviations above the mean. That is uncommon, but not impossible."]
 
   - type: calcul
+    ecriture: main
     titre: {fr: "CORRECTION", en: "SOLUTION"}
     sous_titre: {fr: "question c : tout augmente de 10 %", en: "question c: everything rises by 10%"}
     lignes:
