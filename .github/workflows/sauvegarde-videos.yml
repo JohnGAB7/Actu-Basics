@@ -1,0 +1,38 @@
+# Sauvegarde durable des vidéos : chaque nuit, copie les rendus qui expirent (artefacts) dans des
+# versions brouillon « sauvegarde-<parcours> ». N'efface rien, ne publie rien. Voir outils/sauvegarde/.
+name: Sauvegarder les vidéos
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "37 2 * * *"
+  push:
+    branches: [claude/project-thread-376t3f]
+    paths: ["outils/sauvegarde/**", ".github/workflows/sauvegarde-videos.yml"]
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: sauvegarde-videos
+  cancel-in-progress: false
+
+jobs:
+  copier:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        source: [Actu-Basics, Actu-Basics-Excel]
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q requests
+      - name: Copier les nouveaux rendus
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          DEPOT: ${{ github.repository }}
+          SOURCE: ${{ github.repository_owner }}/${{ matrix.source }}
+        run: python -m outils.sauvegarde.sauvegarder
