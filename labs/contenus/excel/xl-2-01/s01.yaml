@@ -1,124 +1,299 @@
 # Séance 1 du module E2.01 (Opérateurs et priorité des calculs), Parcours Excel (JG, 23/12/2026).
 # Suit la leçon 1 du Niveau 2 du dépôt Actu-Basics-Excel (video-production/level-2/N2-formules-essentielles/lecon-1-fr.yaml), avec des chiffres neufs.
 # Exemple fictif : Actu-Basics Assurance, une entreprise fictive. Les chiffres sont recalculés par tests/test_parcours_seances.py.
-# Pas d'exercice de code : la pratique se fait dans le classeur du site Excel. La vidéo du niveau 2 sera ajoutée dès sa sortie.
+# Fiche autonome tirée de la leçon vidéo (JG, 25/12/2026 : le site Excel migré dans Actu-Basics). La vidéo du niveau 2 sera ajoutée dès sa sortie.
 id: xl-2-01/s01
 module: xl-2-01
-titre: "Opérateurs et priorité des calculs dans une formule"
-en: "Operators and the order of calculation in a formula"
+titre: Opérateurs et priorité des calculs dans une formule
+en: Operators and the order of calculation in a formula
 duree: 15
-
+fiche:
+  statut: prete
+  vue_ensemble:
+    question: Pourquoi =2+3*4 donne-t-il 14 et non 20, et comment écrire une majoration sans se tromper ?
+    pourquoi: En clair, c'est la même règle qu'en mathématiques au lycée. Les parenthèses passent avant tout le reste. Alors, dans le doute, ajoute des parenthèses. Elles ne coûtent rien et rendent la formule plus facile à relire.
+    objectifs:
+    - 'Définir : Un opérateur indique à Excel quel calcul faire entre deux valeurs.'
+    - Refaire seul l'exemple 1 · Avec ou sans parenthèses.
+    - Refaire seul l'exemple 2 · Une prime majorée.
+    - 'Éviter l''erreur fréquente : Les parenthèses oubliées.'
+    prerequis:
+    - 'Niveau 1 : saisir des nombres, écrire une formule qui commence par = et la recopier.'
+    carte:
+    - Parenthèses, puissances, × et /, puis + et −
+    - À priorité égale, de gauche à droite
+    - Le signe moins d'un nombre passe avant ^
+    - Dans le doute, ajoute des parenthèses
+    duree_minutes: 25
+  cours_complet:
+    sections:
+    - titre: Définition · Un opérateur indique à Excel quel calcul faire entre deux valeurs
+      contenu: 'Un opérateur arithmétique est un symbole qui indique à Excel quel calcul effectuer entre deux valeurs. Le signe plus additionne et le signe moins soustrait. L''astérisque multiplie et la barre oblique divise. L''accent circonflexe élève à une puissance, et le signe pour cent divise par cent. À l''écran : + addition  ·  − soustraction ; * multiplication  ·  / division ; ^ puissance  ·  % divise par 100.'
+    - titre: La règle · priorité des opérateurs · Excel calcule toujours dans le même ordre
+      contenu: 'Quand une formule contient plusieurs opérateurs, Excel suit un ordre fixe, appelé la priorité des opérateurs. D''abord, il calcule ce qui est entre parenthèses. Ensuite viennent les puissances. Puis les multiplications et les divisions. Enfin, les additions et les soustractions. Et quand deux opérateurs ont la même priorité, Excel calcule de gauche à droite. À l''écran : 1. Les parenthèses ( ) ; 2. Les puissances ^ ; 3. Les multiplications * et divisions / ; 4. Les additions + et soustractions − ; À priorité égale, de gauche à droite.'
+    - titre: En clair · C'est la règle des mathématiques du lycée
+      contenu: 'En clair, c''est la même règle qu''en mathématiques au lycée. Les parenthèses passent avant tout le reste. Alors, dans le doute, ajoute des parenthèses. Elles ne coûtent rien et rendent la formule plus facile à relire. À l''écran : Les parenthèses commandent ; Dans le doute, ajoute des parenthèses.'
+    - titre: Erreur fréquente · Les parenthèses oubliées
+      contenu: 'Si on oublie les parenthèses et qu''on écrit =B2*1+C2, Excel multiplie d''abord. Cellules (colonnes A à D), ligne par ligne — 1 : Contrat · Prime de base · Majoration · Prime majorée / 2 : Auto · 80 € · 20 %. On écrit =B2*1+C2. 80 × 1 = 80 (multiplication d''abord). 80 + 0,2 = 80,2. Sans parenthèses, × passe avant +. On écrit =B2*(1+C2). Correction avec les parenthèses. Résultat : =B2*(1+C2) donne 96 €. Il faut donc toujours relire l''ordre des calculs.'
+    - titre: Piège d'examen · Le signe moins et la puissance
+      contenu: 'Que donne la formule =-2^2 dans Excel ? On écrit =-2^2. Signe moins d''abord : (−2) × (−2) = 4. =-(2^2) ou =0-2^2 donnent −4. Résultat : Dans Excel, =-2^2 donne 4. Mais Excel applique le signe moins du nombre avant la puissance.'
+    - titre: À retenir · Parenthèses, puissances, × et /, puis + et −
+      contenu: 'Excel calcule d''abord les parenthèses, puis les puissances, puis les multiplications et les divisions, et enfin les additions et les soustractions. À priorité égale, il va de gauche à droite. Le signe moins placé devant un nombre passe même avant la puissance. Et dans le doute, ajoute des parenthèses. À l''écran : À priorité égale, de gauche à droite ; Le signe moins d''un nombre passe avant ^ ; Dans le doute, ajoute des parenthèses.'
+  methodes:
+    methodes:
+    - titre: Méthode · Opérateurs et priorité des calculs
+      quand_utiliser: Un opérateur indique à Excel quel calcul faire entre deux valeurs.
+      etapes:
+      - 1. Les parenthèses ( )
+      - 2. Les puissances ^
+      - 3. Les multiplications * et divisions /
+      - 4. Les additions + et soustractions −
+      - À priorité égale, de gauche à droite
+      controles:
+      - À priorité égale, de gauche à droite
+      - Le signe moins d'un nombre passe avant ^
+      - Dans le doute, ajoute des parenthèses
+      erreurs:
+      - 'Les parenthèses oubliées : Si on oublie les parenthèses et qu''on écrit =B2*1+C2, Excel multiplie d''abord.'
+  exemples_guides:
+    exemples:
+    - titre: Exemple 1 · Avec ou sans parenthèses
+      enonce: Dans la cellule A1, on écrit =2+3*4.
+      raisonnement:
+      - On écrit =2+3*4.
+      - 3 × 4 = 12 (multiplication d'abord).
+      - 2 + 12 = 14.
+      - En A2, on écrit =(2+3)*4.
+      - 2 + 3 = 5 (parenthèses d'abord).
+      - 5 × 4 = 20.
+      resultat: A1 = 14   ·   A2 = 20
+      interpretation: Avec les mêmes nombres, on obtient 14 ou 20, selon les parenthèses.
+      controles:
+      - Avec les mêmes nombres, on obtient 14 ou 20, selon les parenthèses.
+    - titre: Exemple 2 · Une prime majorée
+      enonce: 'Deuxième exemple, chez Actu-Basics Assurance, une entreprise fictive. La prime de base d''un contrat auto vaut 80 euros, en B2. Elle est majorée de 20 pour cent, en C2. Cellules (colonnes A à D), ligne par ligne — 1 : Contrat · Prime de base · Majoration · Prime majorée / 2 : Auto · 80 € · 20 %.'
+      raisonnement:
+      - On écrit =B2*(1+C2).
+      - 1 + 20 % = 1,2.
+      - 80 × 1,2 = 96.
+      resultat: D2 = 96 €
+      interpretation: La prime majorée vaut donc 96 euros.
+      controles:
+      - La prime majorée vaut donc 96 euros.
+  exercices_corriges:
+    exercices:
+    - titre: Exercice 1 · échauffement · Opérateurs et priorité
+      niveau: fondamental
+      enonce: 'Premier exercice, pour t''échauffer. Que renvoie la formule =10-4/2*3 ? Et la formule =(10-4)/2*3 ? Cellules (colonne A), ligne par ligne — 1 : =10-4/2*3 / 2 : =(10-4)/2*3.'
+      corrige:
+      - 4 ÷ 2 = 2 puis 2 × 3 = 6.
+      - 10 − 6 = 4.
+      - (10 − 4) = 6 puis 6 ÷ 2 = 3.
+      - 3 × 3 = 9.
+      - 'Résultat : 4 puis 9.'
+      feedback: Puis Excel va de gauche à droite.
+    - titre: Trouve l'erreur · Les parenthèses oubliées
+      niveau: intermediaire
+      enonce: 'Cellules (colonnes A à D), ligne par ligne — 1 : Contrat · Prime de base · Majoration · Prime majorée / 2 : Auto · 80 € · 20 %. Que renvoie =B2*1+C2, et pourquoi est-ce faux ? Donne la formule juste.'
+      corrige:
+      - On écrit =B2*1+C2.
+      - 80 × 1 = 80 (multiplication d'abord).
+      - 80 + 0,2 = 80,2.
+      - Sans parenthèses, × passe avant +.
+      - On écrit =B2*(1+C2).
+      - Correction avec les parenthèses.
+      - 'Résultat : =B2*(1+C2) donne 96 €.'
+      feedback: Il faut donc toujours relire l'ordre des calculs.
+    - titre: Type examen · Le signe moins et la puissance
+      niveau: avance
+      enonce: Que donne la formule =-2^2 dans Excel ? Que renvoie =-2^2 ?
+      corrige:
+      - On écrit =-2^2.
+      - 'Signe moins d''abord : (−2) × (−2) = 4.'
+      - =-(2^2) ou =0-2^2 donnent −4.
+      - 'Résultat : Dans Excel, =-2^2 donne 4.'
+      feedback: Mais Excel applique le signe moins du nombre avant la puissance.
+  applications_labs:
+    applications:
+    - titre: Projet du Niveau 2 · Le tableau de suivi de l'équipe Sud
+      contexte: Place au projet du Niveau 2, un tableau de suivi fictif pour l'équipe Sud d'Actu-Basics Assurance. L'objectif, dix contrats, est en B8. Calcule d'abord les totaux de la ligne 7. Puis, en colonne D, affiche 1 si l'objectif est atteint, et 0 sinon. En colonne E, calcule la part de chaque conseiller dans le total des primes. Enfin, combien de conseillers atteignent l'objectif ? Écris des formules que l'on peut recopier.
+      objectif: Réunir toutes les leçons du Niveau 2 dans un seul tableau, avec des formules que l'on peut recopier.
+      outils:
+      - excel
+      entrees:
+      - 'Cellules (colonnes A à E), ligne par ligne — 1 : Conseiller · Contrats · Primes · Atteint · Part / 2 : Gaël · 11 · 3 300 € / 3 : Hana · 7 · 2 100 € / 4 : Ilan · 14 · 4 200 € / 5 : Jade · 10 · 3 000 € / 6 : Kofi · 8 · 2 400 € / 7 : Total / 8 : Objectif · 10.'
+      hypotheses:
+      - Données fictives d'Actu-Basics Assurance, une entreprise fictive.
+      procedure:
+      - On écrit =SOMME(B2:B6).
+      - En D2, on écrit =SI(B2>=$B$8;1;0), recopiée sur D2:D6.
+      - En D5, on écrit =SI(B5>=$B$8;1;0).
+      - En E2, on écrit =C2/$C$7, recopiée sur E2:E6.
+      - En D7, on écrit =SOMME(D2:D6).
+      sorties:
+      - 50 contrats · 15 000 € · 3 objectifs atteints
+      validation:
+      - 'Contrats : 11 + 7 + 14 + 10 + 8 = 50  ·  primes : 15 000 €.'
+      - 'Jade : 10 ≥ 10, donc 1 (frontière incluse).'
+      - 'Gaël : 3 300 ÷ 15 000 = 22 %.'
+      limites:
+      - Le projet suppose les leçons du Niveau 2 faites dans l'ordre.
+  synthese_references:
+    memo:
+    - Excel calcule d'abord les parenthèses, puis les puissances, puis les multiplications et les divisions, et enfin les additions et les soustractions.
+    - À priorité égale, il va de gauche à droite.
+    - Le signe moins placé devant un nombre passe même avant la puissance.
+    - Et dans le doute, ajoute des parenthèses.
+    glossaire:
+    - terme_fr: Opérateur
+      terme_en: Operator
+      definition: 'Symbole qui indique le calcul à faire : + − * / ^ %.'
+    - terme_fr: Priorité des opérateurs
+      terme_en: Operator precedence
+      definition: 'Ordre fixe des calculs : parenthèses, puissances, × et /, puis + et −.'
+    - terme_fr: Parenthèses
+      terme_en: Parentheses
+      definition: Elles passent avant tout le reste.
+    maitrise:
+    - Je refais seul les exemples et l'exercice de la leçon « Opérateurs et priorité des calculs », et j'explique son erreur fréquente.
+    references:
+    - titre: 'Parcours Excel, Niveau 2 (Formules essentielles), leçon 1 : Opérateurs et priorité des calculs'
+      detail: Vidéo du cours complet du Niveau 2, avec ses exercices corrigés et son projet
+    - titre: Microsoft, aide d'Excel
+      detail: Documentation officielle de Microsoft sur les fonctions et les commandes d'Excel
+      url: https://support.microsoft.com/excel
 etapes:
-  - type: rappel
-    titre: "Le rappel"
-    minutes: 6
-    blocs:
-      - p: >-
-          <b>Définition.</b> Un <b>opérateur</b> <i>(operator)</i> indique à Excel quel calcul faire entre deux valeurs :
-          <code>+</code> addition, <code>-</code> soustraction, <code>*</code> multiplication, <code>/</code> division,
-          <code>^</code> puissance, et <code>%</code> qui divise par 100. Une formule commence toujours par <code>=</code>.
-      - p: >-
-          <b>Priorité des opérateurs</b> <i>(operator precedence)</i>. Quand une formule en contient plusieurs, Excel
-          calcule toujours dans cet ordre : 1. les parenthèses ; 2. le signe moins d'un nombre (<code>-2</code>) ;
-          3. le pourcentage <code>%</code> ; 4. les puissances <code>^</code> ; 5. les multiplications et divisions ;
-          6. les additions et soustractions. À priorité égale, Excel calcule de gauche à droite.
-      - formule: |
-          \text{( )} \;\to\; \text{signe } - \;\to\; \% \;\to\; \text{puissance} \;\to\; \times\ \div \;\to\; +\ -
-      - p: >-
-          En clair : c'est la règle du lycée, avec une exception. <code>=2+3*4</code> donne 14, car la multiplication
-          passe avant ; <code>=(2+3)*4</code> donne 20. Mais <code>=-2^2</code> donne 4 et non −4 : dans Excel, le signe
-          moins appartient au nombre et passe avant la puissance. Pour obtenir −4, écris <code>=-(2^2)</code>.
-      - note: >-
-          Erreur fréquente : oublier les parenthèses d'une majoration. Pour une prime en B2 majorée du taux en C2,
-          <code>=B2*(1+C2)</code> est juste ; <code>=B2*1+C2</code> ajoute seulement le taux à la prime. Dans le doute,
-          ajoute des parenthèses : elles ne coûtent rien et rendent la formule plus facile à relire.
-      - sources:
-          - {titre: "Parcours Excel, Niveau 2, leçon 1", url: "https://johngab7.github.io/Actu-Basics-Excel/formules.html", detail: "Opérateurs, priorité, parenthèses et piège du signe moins"}
-          - {titre: "Microsoft, ordre des opérations dans les formules Excel", url: "https://support.microsoft.com/fr-fr/office/l-ordre-dans-lequel-excel-effectue-les-op%C3%A9rations-dans-les-formules-28ab6d8b-f4a6-44d6-a1c8-b3451c2e1d47", detail: "Ordre officiel : négation, pourcentage, puissance, multiplication et division, addition et soustraction"}
+- type: rappel
+  titre: Le rappel
+  minutes: 6
+  blocs:
+  - p: '<b>Définition.</b> Un <b>opérateur</b> <i>(operator)</i> indique à Excel quel calcul faire entre deux valeurs : <code>+</code> addition, <code>-</code> soustraction, <code>*</code> multiplication, <code>/</code> division, <code>^</code> puissance, et <code>%</code> qui divise par 100. Une formule commence toujours par <code>=</code>.'
+  - p: '<b>Priorité des opérateurs</b> <i>(operator precedence)</i>. Quand une formule en contient plusieurs, Excel calcule toujours dans cet ordre : 1. les parenthèses ; 2. le signe moins d''un nombre (<code>-2</code>) ; 3. le pourcentage <code>%</code> ; 4. les puissances <code>^</code> ; 5. les multiplications et divisions ; 6. les additions et soustractions. À priorité égale, Excel calcule de gauche à droite.'
+  - formule: '\text{( )} \;\to\; \text{signe } - \;\to\; \% \;\to\; \text{puissance} \;\to\; \times\ \div \;\to\; +\ -
 
-  - type: quiz
-    titre: "Vérifie"
-    minutes: 3
-    intro: "Quatre questions. Réponds sans relire le rappel."
-    questions:
-      - q: "Que renvoie <code>=2+3*4</code> ?"
-        options: ["20", "14", "24"]
-        reponse: 1
-        pourquoi:
-          rappel: >-
-            La multiplication passe avant l'addition.
-          formule: |-
-            2 + (3 \times 4)
-          exemple: >-
-            $3 \times 4 = 12$, puis $2 + 12 = 14$.
-          piege: >-
-            20 calcule de gauche à droite, $(2 + 3) \times 4$, sans respecter la priorité.
-      - q: "Que renvoie <code>=10-4/2</code> ?"
-        options: ["8", "3", "5"]
-        reponse: 0
-        pourquoi:
-          rappel: >-
-            La division passe avant la soustraction.
-          formule: |-
-            10 - (4 \div 2)
-          exemple: >-
-            $4 / 2 = 2$, puis $10 - 2 = 8$.
-          piege: >-
-            3 calcule $(10 - 4) / 2$.
-      - q: "Que renvoie <code>=-3^2</code> dans Excel ?"
-        options: ["−9", "9", "−6"]
-        reponse: 1
-        pourquoi:
-          rappel: >-
-            Dans Excel, le signe moins d'un nombre passe avant la puissance.
-          formule: |-
-            (-3)^2
-          exemple: >-
-            $(-3) \times (-3) = 9$. Pour obtenir −9, il faut écrire <code>=-(3^2)</code>.
-          piege: >-
-            −9 est la réponse des mathématiques écrites, pas celle d'Excel ; −6 confond puissance et multiplication par 2.
-      - q: "B2 contient la prime, 150 €, et C2 la majoration, 10 %. Quelle formule donne 165 € ?"
-        options: ["<code>=B2*1+C2</code>", "<code>=B2*(1+C2)</code>", "<code>=B2+C2</code>"]
-        reponse: 1
-        pourquoi:
-          rappel: >-
-            Une majoration de $t$ multiplie par $1 + t$ ; les parenthèses forcent l'addition avant la multiplication.
-          formule: |-
-            150 \times (1 + 0{,}10)
-          exemple: >-
-            $150 \times 1{,}10 = 165$.
-          piege: >-
-            <code>=B2*1+C2</code> donne $150 + 0{,}10 = 150{,}10$ ; <code>=B2+C2</code> aussi.
+      '
+  - p: 'En clair : c''est la règle du lycée, avec une exception. <code>=2+3*4</code> donne 14, car la multiplication passe avant ; <code>=(2+3)*4</code> donne 20. Mais <code>=-2^2</code> donne 4 et non −4 : dans Excel, le signe moins appartient au nombre et passe avant la puissance. Pour obtenir −4, écris <code>=-(2^2)</code>.'
+  - note: 'Erreur fréquente : oublier les parenthèses d''une majoration. Pour une prime en B2 majorée du taux en C2, <code>=B2*(1+C2)</code> est juste ; <code>=B2*1+C2</code> ajoute seulement le taux à la prime. Dans le doute, ajoute des parenthèses : elles ne coûtent rien et rendent la formule plus facile à relire.'
+  - sources:
+    - titre: Fiche autonome de la leçon 1
+      detail: 'Bouton « Fiche » en haut de la séance : le cours complet, la méthode, les exemples guidés et les exercices corrigés'
+    - titre: Fiche autonome de la leçon 1
+      detail: 'Bouton « Fiche » en haut de la séance : le cours complet, la méthode, les exemples guidés et les exercices corrigés'
+    - titre: Microsoft, ordre des opérations dans les formules Excel
+      url: https://support.microsoft.com/fr-fr/office/l-ordre-dans-lequel-excel-effectue-les-op%C3%A9rations-dans-les-formules-28ab6d8b-f4a6-44d6-a1c8-b3451c2e1d47
+      detail: 'Ordre officiel : négation, pourcentage, puissance, multiplication et division, addition et soustraction'
+- type: quiz
+  titre: Vérifie
+  minutes: 3
+  intro: Quatre questions. Réponds sans relire le rappel.
+  questions:
+  - q: Que renvoie <code>=2+3*4</code> ?
+    options:
+    - '20'
+    - '14'
+    - '24'
+    reponse: 1
+    pourquoi:
+      rappel: La multiplication passe avant l'addition.
+      formule: 2 + (3 \times 4)
+      exemple: $3 \times 4 = 12$, puis $2 + 12 = 14$.
+      piege: 20 calcule de gauche à droite, $(2 + 3) \times 4$, sans respecter la priorité.
+  - q: Que renvoie <code>=10-4/2</code> ?
+    options:
+    - '8'
+    - '3'
+    - '5'
+    reponse: 0
+    pourquoi:
+      rappel: La division passe avant la soustraction.
+      formule: 10 - (4 \div 2)
+      exemple: $4 / 2 = 2$, puis $10 - 2 = 8$.
+      piege: 3 calcule $(10 - 4) / 2$.
+  - q: Que renvoie <code>=-3^2</code> dans Excel ?
+    options:
+    - −9
+    - '9'
+    - −6
+    reponse: 1
+    pourquoi:
+      rappel: Dans Excel, le signe moins d'un nombre passe avant la puissance.
+      formule: (-3)^2
+      exemple: $(-3) \times (-3) = 9$. Pour obtenir −9, il faut écrire <code>=-(3^2)</code>.
+      piege: −9 est la réponse des mathématiques écrites, pas celle d'Excel ; −6 confond puissance et multiplication par 2.
+  - q: B2 contient la prime, 150 €, et C2 la majoration, 10 %. Quelle formule donne 165 € ?
+    options:
+    - <code>=B2*1+C2</code>
+    - <code>=B2*(1+C2)</code>
+    - <code>=B2+C2</code>
+    reponse: 1
+    pourquoi:
+      rappel: Une majoration de $t$ multiplie par $1 + t$ ; les parenthèses forcent l'addition avant la multiplication.
+      formule: 150 \times (1 + 0{,}10)
+      exemple: $150 \times 1{,}10 = 165$.
+      piege: <code>=B2*1+C2</code> donne $150 + 0{,}10 = 150{,}10$ ; <code>=B2+C2</code> aussi.
+- type: calcul
+  titre: À la main
+  minutes: 5
+  intro: 'Actu-Basics Assurance, une entreprise fictive, a saisi une prime de base en B2, une majoration en C2 et une durée en années en D2. Sans Excel, donne le résultat de chaque formule : (1) <code>=B2*(1+C2)</code> ; (2) <code>=B2*1+C2</code> ; (3) <code>=B2/D2*2</code> ; (4) <code>=2^D2/4</code> ; (5) <code>=-D2^2+B2</code>.'
+  donnees:
+    entetes:
+    - Cellule
+    - B2
+    - C2
+    - D2
+    lignes:
+    - - Valeur
+      - '240'
+      - 15 %
+      - '4'
+  champs:
+  - cle: f1
+    libelle: (1)
+    valeur: 276.0
+    tolerance: 0.005
+  - cle: f2
+    libelle: (2)
+    valeur: 240.15
+    tolerance: 0.005
+  - cle: f3
+    libelle: (3)
+    valeur: 120.0
+    tolerance: 0.005
+  - cle: f4
+    libelle: (4)
+    valeur: 4.0
+    tolerance: 0.005
+  - cle: f5
+    libelle: (5)
+    valeur: 256.0
+    tolerance: 0.005
+  solution: '(1) Parenthèses d''abord : $1 + 0{,}15 = 1{,}15$, puis $240 \times 1{,}15 = 276$. $\quad$ (2) $240 \times 1 = 240$, puis $240 + 0{,}15 = 240{,}15$ : la majoration est perdue.
 
-  - type: calcul
-    titre: "À la main"
-    minutes: 5
-    intro: >-
-      Actu-Basics Assurance, une entreprise fictive, a saisi une prime de base en B2, une majoration en C2 et une
-      durée en années en D2. Sans Excel, donne le résultat de chaque formule :
-      (1) <code>=B2*(1+C2)</code> ; (2) <code>=B2*1+C2</code> ; (3) <code>=B2/D2*2</code> ; (4) <code>=2^D2/4</code> ; (5) <code>=-D2^2+B2</code>.
-    donnees:
-      entetes: ['Cellule', 'B2', 'C2', 'D2']
-      lignes: [['Valeur', '240', '15 %', '4']]
-    champs:
-      - {cle: f1, libelle: '(1)', valeur: 276.0, tolerance: 0.005}
-      - {cle: f2, libelle: '(2)', valeur: 240.15, tolerance: 0.005}
-      - {cle: f3, libelle: '(3)', valeur: 120.0, tolerance: 0.005}
-      - {cle: f4, libelle: '(4)', valeur: 4.0, tolerance: 0.005}
-      - {cle: f5, libelle: '(5)', valeur: 256.0, tolerance: 0.005}
-    solution: |
-      (1) Parenthèses d'abord : $1 + 0{,}15 = 1{,}15$, puis $240 \times 1{,}15 = 276$. $\quad$ (2) $240 \times 1 = 240$, puis $240 + 0{,}15 = 240{,}15$ : la majoration est perdue.
-      (3) Même priorité, de gauche à droite : $240 / 4 = 60$, puis $60 \times 2 = 120$. $\quad$ (4) La puissance d'abord : $2^4 = 16$, puis $16 / 4 = 4$.
-      (5) Le signe moins passe avant la puissance : $(-4)^2 = 16$, puis $16 + 240 = 256$. En mathématiques écrites, on aurait $-16 + 240 = 224$.
+    (3) Même priorité, de gauche à droite : $240 / 4 = 60$, puis $60 \times 2 = 120$. $\quad$ (4) La puissance d''abord : $2^4 = 16$, puis $16 / 4 = 4$.
 
-  - type: vocabulaire
-    titre: "Vocabulary"
-    minutes: 1
-    intro: "Clique sur une carte : le terme anglais et une phrase d'entretien d'embauche."
-    cartes:
-      - ["Opérateur", "operator", "The asterisk is the multiplication operator in Excel."]
-      - ["Priorité des opérateurs", "operator precedence", "Operator precedence explains why =2+3*4 returns 14."]
-      - ["Parenthèses", "parentheses", "I add parentheses whenever a formula could be misread."]
-      - ["Puissance", "exponent", "The caret raises a number to a power: =2^4 returns 16."]
-      - ["Signe moins", "negation", "In Excel, negation comes before the exponent, so =-2^2 returns 4."]
-      - ["De gauche à droite", "left to right", "Operators of the same level are evaluated from left to right."]
+    (5) Le signe moins passe avant la puissance : $(-4)^2 = 16$, puis $16 + 240 = 256$. En mathématiques écrites, on aurait $-16 + 240 = 224$.
+
+    '
+- type: vocabulaire
+  titre: Vocabulary
+  minutes: 1
+  intro: 'Clique sur une carte : le terme anglais et une phrase d''entretien d''embauche.'
+  cartes:
+  - - Opérateur
+    - operator
+    - The asterisk is the multiplication operator in Excel.
+  - - Priorité des opérateurs
+    - operator precedence
+    - Operator precedence explains why =2+3*4 returns 14.
+  - - Parenthèses
+    - parentheses
+    - I add parentheses whenever a formula could be misread.
+  - - Puissance
+    - exponent
+    - 'The caret raises a number to a power: =2^4 returns 16.'
+  - - Signe moins
+    - negation
+    - In Excel, negation comes before the exponent, so =-2^2 returns 4.
+  - - De gauche à droite
+    - left to right
+    - Operators of the same level are evaluated from left to right.
