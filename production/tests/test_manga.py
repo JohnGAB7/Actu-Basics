@@ -541,6 +541,18 @@ def test_echantillons_calcule_la_moyenne_et_le_biais():
                           "voix": {"fr": ["Une phrase de test ici."], "en": ["One test sentence here."]}}, "fr")
 
 
+def test_terme_en_couleur_isole_dans_la_formule():
+    from lmec import formules
+    tex = r"a\times\bar{x}+a^2=\dfrac{\sigma_x\times a}{\sigma_x^2}"
+    assert len(formules.rangs_terme(tex, "a")) == 3       # « a » isolé, jamais le a de \\bar
+    assert len(formules.rangs_terme(tex, r"\sigma_x")) == 1              # \\sigma_x^2 se déclare en entier
+    im, boites = formules.formule_en_couleurs(tex, 50, (255, 255, 255), ((r"\bar{x}", (255, 0, 0)),))
+    x0, y0, x1, y1 = boites[r"\bar{x}"][0]
+    rouge = [(x, y) for x in range(im.width) for y in range(im.height)
+             if im.getpixel((x, y))[3] > 200 and im.getpixel((x, y))[1] < 60]
+    assert rouge and all(x0 - 2 <= x <= x1 + 2 and y0 - 2 <= y <= y1 + 2 for x, y in rouge)
+
+
 def test_demonstration_au_tableau_ecrite_a_la_main():
     """Règle de JG du 24/12/2026 : démonstration à la craie, ligne après ligne, et calcul écrit au crayon."""
     from lmec.manga import effets
@@ -560,6 +572,18 @@ def test_demonstration_au_tableau_ecrite_a_la_main():
         assert [e.t[0] for e in ecrits[:3]] == [1, 2, 3]   # une ligne par réplique, après l'énoncé
     with pytest.raises(pages.PageInvalide):
         pages.construire({**page, "croquis": [{"forme": "triangle"}]}, "fr")
+    # Suivi du raisonnement (25/12/2026) : but affiché, acquis, terme en couleur, terme barré, formule en morceaux.
+    suivi = {**page, "but": "q", "croquis": [], "termes": [{"tex": "e^{-q}", "couleur": "bleu"}],
+             "lignes": [{"tex": "p<1", "deja": True}, {"tex": ["1-e^{-q}", "=p"], "note": "vidéo 9"},
+                        {"tex": "e^{-q}=1-p+q-q", "barre": [{"tex": "+q-q", "a": [3, 0.1], "note": "0"}]},
+                        {"tex": "q=-\\ln(1-p)", "encadre": True}]}
+    p = pages.construire(suivi, "fr")
+    p.caler([3.0] * 4)
+    ecrits = [e.t[0] for e in p.elements if e.anim == "aucun" and callable(e.sprite)]
+    assert ecrits == [1, 1, 2, 3, 3, 3]                      # l'acquis ne s'écrit pas et ne prend pas de réplique
+    assert not p.alertes and Rendu([p]).image(p, p.duree - 0.1).size == (1920, 1080)
+    with pytest.raises(pages.PageInvalide):                  # terme à barrer absent de la formule
+        pages.construire({**suivi, "lignes": [{"tex": "a=b", "barre": [{"tex": "c"}]}]}, "fr")
     calc = {"type": "calcul", "ecriture": "main", "lignes": [{"tex": "1+1=2"}], "resultat": {"tex": "2"},
             "voix": {"fr": ["On additionne les deux nombres.", "Le résultat est bien deux."],
                      "en": ["We add the two numbers.", "The result is indeed two."]}}

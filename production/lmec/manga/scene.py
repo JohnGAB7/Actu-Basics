@@ -69,6 +69,7 @@ class Plan:
     avant: float = AVANT          # silence avant la 1re réplique (allongé pour laisser passer un jingle)
     sons: list = field(default_factory=list)   # bruitages posés sur la page : (instant, nom, volume)
     ambiance: str | None = None   # son d'ambiance (assets/sons/manga/<nom>.wav|mp3|ogg), très bas sous la voix
+    alertes: list[str] = field(default_factory=list)          # défauts de lisibilité, signalés par --verifier
     # calculé
     debuts: list[float] = field(default_factory=list)
     durees: list[float] = field(default_factory=list)
