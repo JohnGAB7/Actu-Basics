@@ -559,6 +559,10 @@ def construire(page: dict, langue: str) -> Plan:
         raise PageInvalide(f"page « {t} » : champ obligatoire manquant {exc}") from exc
     if page.get("pause_debut"):               # silence avant la première réplique (jingle d'ouverture)
         p.avant = float(page["pause_debut"])
+    for k, s in (page.get("pauses") or {}).items():   # {réplique: secondes} : pause de réflexion sur toute page
+        if not 0 <= int(k) < len(p.repliques):
+            raise PageInvalide(f"pauses : réplique {k} inexistante")
+        p.pauses[int(k)] = p.pauses.get(int(k), 0.0) + float(s)
     if page.get("pause_fin"):                 # silence après la dernière réplique (jingle de fin)
         k = len(p.repliques) - 1
         p.pauses[k] = p.pauses.get(k, 0.0) + float(page["pause_fin"])

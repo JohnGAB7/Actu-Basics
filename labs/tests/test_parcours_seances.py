@@ -404,6 +404,157 @@ def test_proba_05_s01_fiche_chiffres():
     assert isclose(p_acc, 0.038) and [round(x, 3) for x in post4] == [0.211, 0.316, 0.211, 0.263]
 
 
+def test_math_01_s01_positionnement():
+    with lab("mathematiques"):
+        q = c.charger_seance("math-01/s01")["etapes"][0]["questions"]
+    assert q[0]["options"][q[0]["reponse"]] == str(240 // 5)
+    assert q[1]["options"][q[1]["reponse"]] == str(3 + 5 + 7 + 9)
+    assert q[2]["options"][q[2]["reponse"]] == str(6 ** 2)
+
+
+def test_math_01_s01_fiche_chiffres():
+    """Les chiffres de la fiche M01, recalculés."""
+    F = Fraction
+    assert F(12, 18) == F(2, 3) and F(1, 4) + F(1, 6) == F(5, 12) and F(2, 3) * F(9, 4) == F(3, 2)
+    assert F(18, 240) == F(3, 40) and isclose(3 / 40, 0.075)
+    assert isclose(2.4 * 6.5, 15.6) and 240_000 * 650 == 156_000_000
+    assert isclose(1.1 * 40 + 5 * 3, 59) and isclose(59 / 5, 11.8) and isclose(1.1 * 8 + 3, 11.8)
+    assert F(45, 60) == F(3, 4) and F(1, 3) + F(1, 4) == F(7, 12) and F(3, 5) / F(9, 10) == F(2, 3)
+    assert isclose(7.50 / 3 * 5, 12.50) and 20 + 2 * 20 == 60
+    assert isclose(5.2 * 3.8, 19.76) and isclose(0.00052 * 3_800_000, 1976)
+    assert sum(range(1, 21)) == 210 and sum(4 * i - 3 for i in range(1, 21)) == 780 and sum(range(11, 21)) == 155
+    assert sum(200 + 4 * i for i in range(1, 51)) == 15_100 and sum(range(1, 51)) == 1275 and 200 + 4 * 25.5 == 302
+    assert sum(3 * i + 2 for i in range(1, 11)) == 185 and isclose(4.5e4 * 2e-3, 90)
+
+
+def test_math_02_s01_positionnement():
+    with lab("mathematiques"):
+        q = c.charger_seance("math-02/s01")["etapes"][0]["questions"]
+    assert q[0]["options"][q[0]["reponse"]] == str(2 * 3 + 1)
+    assert q[1]["options"][q[1]["reponse"]] == "10⁵"
+    assert q[2]["options"][q[2]["reponse"]] == str(round(200 * 1.10))
+
+
+def test_math_02_s01_fiche_chiffres():
+    """Les chiffres de la fiche M02, recalculés."""
+    from math import log, exp
+    assert (600 - 400) / (45 - 25) == 10 and 400 - 10 * 25 == 150 and 10 * 35 + 150 == 500
+    assert isclose(1.04 ** 10, 1.480244, abs_tol=1e-6) and round(2000 * 1.04 ** 10, 2) == 2960.49
+    assert round(log(2) / log(1.07), 2) == 10.24 and round(72 / 7, 2) == 10.29
+    assert 1.07 ** 10 < 2 < 1.07 ** 11
+    assert (-4 - 4) / (3 + 1) == -2 and 4 - (-2) * (-1) == 2
+    assert round(log(10), 4) == 2.3026 and round(log(9), 4) == 2.1972
+    assert round(log(50) / 2, 4) == 1.956 and round(log(1.5) / log(1.03), 2) == 13.72
+    assert round(2500 * 1.06 ** 5, 2) == 3345.56 and round(log(2) / log(1.06), 2) == 11.9
+    assert round(1.2 ** 0.25 - 1, 4) == 0.0466
+    assert round(1000 * 1.05 ** 10, 2) == 1628.89 and round(log(2) / log(1.05), 2) == 14.21
+    assert isclose((log(1157.625) - log(1000)) / 3, log(1.05)) and isclose(exp(log(1.05)) - 1, 0.05)
+    assert round(log(1.5) / log(1.05), 2) == 8.31 and 1000 * 1.05 ** 8 < 1500
+
+
+def test_math_03_s01_positionnement():
+    with lab("mathematiques"):
+        q = c.charger_seance("math-03/s01")["etapes"][0]["questions"]
+    assert q[0]["options"][q[0]["reponse"]] == str((8 - 2) // (3 - 1))
+    assert q[1]["options"][q[1]["reponse"]] == "x⁵"
+    assert q[2]["options"][q[2]["reponse"]] == str(4 * 6 // 2)
+
+
+def test_math_03_s01_fiche_chiffres():
+    """Les chiffres de la fiche M03, recalculés."""
+    from math import exp, log, sqrt
+
+    def trap(f, a, b, n):
+        h = (b - a) / n
+        return h * ((f(a) + f(b)) / 2 + sum(f(a + i * h) for i in range(1, n)))
+
+    sq = lambda x: x ** 2
+    assert isclose(((3 + 0.1) ** 2 - 9) / 0.1, 6.1) and isclose(((3 + 0.01) ** 2 - 9) / 0.01, 6.01)
+    assert 3 ** 2 - 6 * 3 + 10 == 1 and 3 * 2 ** 2 - 3 == 9 and 2 ** 3 - 3 * 2 == 2 and 9 * 2 - 16 == 2
+    C = lambda q: 2 * q ** 2 - 40 * q + 500
+    assert C(10) == 300 and C(9) == C(11) == 302
+    assert (2 ** 3 + 2) - 0 == 10 and 12 * 1 - 2 == 10 and 3 ** 2 - 4 * 3 + 1 == -2 and 2 * 3 - 8 == -2
+    assert (9 + 3) - (1 + 1) == 10 and round(exp(1) - 1, 4) == 1.7183 and round(log(4), 4) == 1.3863
+    assert trap(sq, 0, 2, 2) == 3 and trap(sq, 0, 2, 4) == 2.75 and round(8 / 3 - 2.75, 4) == -0.0833
+    assert isclose(0.01 * 10 ** 2, 1) and isclose(0.01 * 5 ** 2, 0.25) and round(sqrt(50), 3) == 7.071
+    g = lambda x: exp(-x * x)
+    assert round(trap(g, 0, 1, 4), 5) == 0.74298 and round(trap(g, 0, 1, 1000), 5) == 0.74682
+    assert abs((log(2.001) - log(1.999)) / 0.002 - 0.5) < 1e-7
+    assert isclose(0.5 * sum(sq(i * 0.5) for i in range(4)), 1.75)
+
+
+def test_math_04_s01_positionnement():
+    with lab("mathematiques"):
+        q = c.charger_seance("math-04/s01")["etapes"][0]["questions"]
+    assert q[0]["options"][q[0]["reponse"]] == "3x²"
+    assert q[1]["options"][q[1]["reponse"]] == "x²"
+    assert q[2]["options"][q[2]["reponse"]] == "1"
+
+
+def test_math_04_s01_fiche_chiffres():
+    """Les chiffres de la fiche M04, recalculés."""
+    from math import exp, log, factorial
+
+    t3 = 1 + 0.2 + 0.02 + 0.2 ** 3 / 6
+    assert round(t3, 6) == 1.221333 and round(exp(0.2), 6) == 1.221403
+    assert round((exp(0.2) - t3) / exp(0.2) * 100, 4) == 0.0057 and round(0.2 ** 4 / 24, 6) == 0.000067
+    assert 6 * 3 ** 2 == 54 and 24 + 24 + 6 == 54 and factorial(5) == 120 and factorial(4) == 24
+    assert round(log(5) / 2, 4) == 0.8047 and 8 / 6 == 4 / 3
+    t = 0.1 - 0.005 + 0.001 / 3
+    assert round(t, 6) == 0.095333 and round(log(1.1), 6) == 0.09531 and round(t - log(1.1), 6) == 0.000023
+    assert isclose(1 + 5 * 0.02 + 10 * 0.02 ** 2, 1.104) and round(1.02 ** 5, 6) == 1.104081
+    assert round(log(1.04), 6) == 0.039221 and round((log(1.04) - 0.0392) / log(1.04) * 100, 3) == 0.053
+    assert round(1 - exp(-1), 4) == 0.6321 and round(log(1.03), 6) == 0.029559
+    assert round((log(1.03) - 0.02955) / log(1.03) * 100, 2) == 0.03
+    assert round(sum(1 / factorial(k) for k in range(6)), 6) == 2.716667
+    assert round(sum(1 / factorial(k) for k in range(11)), 7) == 2.7182818
+    assert round((exp(0.1) - 1.105) / exp(0.1) * 100, 4) == 0.0155
+    assert isclose(sum(0.5 ** k for k in range(4)), 1.875) and isclose(sum(0.1 ** k for k in range(4)), 1.111)
+
+
+def test_math_05_s01_positionnement():
+    with lab("mathematiques"):
+        q = c.charger_seance("math-05/s01")["etapes"][0]["questions"]
+    assert q[0]["options"][q[0]["reponse"]] == f"x = {(11 - 2) // 3}"
+    assert q[1]["options"][q[1]["reponse"]] == str(1 * 4 + 2 * 5 + 3 * 6)
+    assert q[2]["options"][q[2]["reponse"]] == "x = 3 et y = 2" and 3 + 2 == 5 and 3 - 2 == 1
+
+
+def test_math_05_s01_fiche_chiffres():
+    """Les chiffres de la fiche M05, recalculés."""
+    def mul(A, B):
+        return [[sum(A[i][k] * B[k][j] for k in range(len(B))) for j in range(len(B[0]))] for i in range(len(A))]
+
+    def det(A):
+        return A[0][0] * A[1][1] - A[0][1] * A[1][0]
+
+    def cramer(A, w):
+        d = det(A)
+        return [(A[1][1] * w[0] - A[0][1] * w[1]) / d, (A[0][0] * w[1] - A[1][0] * w[0]) / d]
+
+    A = [[3, 1], [2, 4]]
+    assert mul(A, A) == [[11, 7], [14, 18]] and det(A) == 10 and cramer(A, [7, 18]) == [1, 4]
+    assert det([[2, 5], [1, 3]]) == 1 and det([[2, 4], [1, 2]]) == 0
+    a, b = [[1, 2], [0, 1]], [[2, 0], [1, 3]]
+    assert mul(a, b) == [[4, 6], [1, 3]] and mul(b, a) == [[2, 4], [1, 5]] and det(mul(a, b)) == 6
+    assert mul([[2, 1], [5, 3]], [[3, -1], [-5, 2]]) == [[1, 0], [0, 1]]
+    assert cramer([[2, 1], [1, 3]], [900, 950]) == [350, 200]
+    assert mul([[1, 2, 3], [4, 5, 6]], [[1], [0], [2]]) == [[7], [16]]
+    assert det([[4, 2], [6, 3]]) == 0 and det([[5, -2], [3, 1]]) == 11 and det([[0.5, 0], [0, 4]]) == 2
+    inv = [[0.6, -0.7], [-0.2, 0.4]]
+    assert all(isclose(x, y, abs_tol=1e-12) for r, s_ in zip(mul([[4, 7], [2, 6]], inv), [[1, 0], [0, 1]]) for x, y in zip(r, s_))
+    assert cramer([[1, 2], [3, -1]], [8, 3]) == [2, 3] and det([[1, 2], [3, -1]]) == -7
+    P = [[0.9, 0.1], [0.3, 0.7]]
+    y1 = mul([[800, 200]], P)[0]
+    assert all(isclose(x, y) for x, y in zip(y1, [780, 220]))
+    P2 = mul(P, P)
+    assert all(isclose(x, y) for r, s_ in zip(P2, [[0.84, 0.16], [0.48, 0.52]]) for x, y in zip(r, s_))
+    assert all(isclose(x, y) for x, y in zip(mul([[800, 200]], P2)[0], [768, 232]))
+    assert all(isclose(x, y) for x, y in zip(cramer([[-0.1, 0.3], [1, 1]], [0, 1000]), [750, 250]))
+    assert all(isclose(x, y) for x, y in zip(mul([[750, 250]], P)[0], [750, 250]))
+    assert mul(A, [[1, 0], [0, 1]]) == A and [3 * 1 + 1 * 4, 2 * 1 + 4 * 4] == [7, 18]
+
+
 # --- Chiffres recalculés ---------------------------------------------------------------------------------------
 
 def test_stat_01_s01_calcul():
