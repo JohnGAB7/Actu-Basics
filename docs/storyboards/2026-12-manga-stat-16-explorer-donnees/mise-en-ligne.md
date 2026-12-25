@@ -2,10 +2,11 @@
 
 « Explorer un jeu de données de A à Z » (EN « Exploring a data set from A to Z »)
 
-- Durée : 25 min 22 s (FR) et 26 min 42 s (EN).
-- Vidéos (artefacts GitHub, durée de vie limitée) : [français](https://github.com/JohnGAB7/Actu-Basics/actions/runs/51563725406/artifacts/17774171614), [anglais](https://github.com/JohnGAB7/Actu-Basics/actions/runs/51563725406/artifacts/17773944629) ; [les quatre Shorts](https://github.com/JohnGAB7/Actu-Basics/actions/runs/51607300597).
-- Fiches-résumé PDF : `docs/fiches/2026-12-manga-stat-16-explorer-donnees-fr.pdf` et `-en.pdf` (en ligne après la fusion de la PR 314).
+- Durée : 26 min 31 s (FR) et 27 min 54 s (EN).
+- Vidéos (artefacts GitHub, gardés jusqu'au 24/01/2027, sans son de craie) : [français](https://github.com/JohnGAB7/Actu-Basics/actions/runs/51772529493/artifacts/17843341714), [anglais](https://github.com/JohnGAB7/Actu-Basics/actions/runs/51772529493/artifacts/17843935820) ; [les quatre Shorts](https://github.com/JohnGAB7/Actu-Basics/actions/runs/51773116892).
+- Fiches-résumé PDF : `docs/fiches/2026-12-manga-stat-16-explorer-donnees-fr.pdf` et `-en.pdf` (en ligne après la fusion de la PR 362).
 - Date : à fixer par le fil Diffusion dans le calendrier global, après les vidéos 8 à 15. Un Short ne sort jamais avant sa vidéo longue (DEC-111). La fin de la vidéo annonce la première vidéo du Parcours probabilités.
+- Version du 25/12/2026 (démonstration au tableau, signes ×). Ne plus utiliser la première version (runs 51563725406, 51752419539 et Shorts 51607300597, remplacés).
 - Statut : brouillon, non visionnée par JG ; voix non écoutée (contrôle par images, volume et sous-titres).
 
 ## Réglages communs
@@ -52,15 +53,16 @@ Chapitres
 13:52 Comparer deux groupes
 14:30 Nuage de points
 15:04 Corrélation et droite des moindres carrés
-17:03 La route ou l'âge ?
-17:46 Démonstration : couper un écart en deux
-18:34 Erreur fréquente : accuser la zone
-18:59 Prédire, sans sortir des données
-19:37 Rédiger la conclusion
-20:30 Exercices corrigés 3.1 et 3.2
-22:09 Exercice de synthèse, type examen
-24:03 Résumé
-24:32 À retenir et suite
+17:08 La route ou l'âge ?
+17:51 Démonstration au tableau : couper un écart en deux
+19:14 Le découpage vérifié sur nos taxis
+19:43 Erreur fréquente : accuser la zone
+20:08 Prédire, sans sortir des données
+20:46 Rédiger la conclusion
+21:39 Exercices corrigés 3.1 et 3.2
+23:18 Exercice de synthèse, type examen
+25:12 Résumé
+25:41 À retenir et suite
 
 Fiche-résumé gratuite en PDF : (lien à ajouter quand la fiche sera publiée sur le site)
 
@@ -80,7 +82,7 @@ ACTU-BASICS · Éveiller par les chiffres.
 
 **Commentaire épinglé**
 ```
-Exercice type examen. Surfaces en hectares : 1, 2, 3, 3, 4, 5. Sacs récoltés : 14, 14, 20, 20, 22, 30. La parcelle 3 a été saisie deux fois. (1) Nettoie le tableau. (2) Trouve la droite des moindres carrés. (3) Combien de sacs pour 2,5 hectares ? Et pour 20 ? Réponds en commentaire, l'exercice commence à 22:09.
+Exercice type examen. Surfaces en hectares : 1, 2, 3, 3, 4, 5. Sacs récoltés : 14, 14, 20, 20, 22, 30. La parcelle 3 a été saisie deux fois. (1) Nettoie le tableau. (2) Trouve la droite des moindres carrés. (3) Combien de sacs pour 2,5 hectares ? Et pour 20 ? Réponds en commentaire, l'exercice commence à 23:18.
 ```
 
 **Shorts** (YouTube Shorts, TikTok, Instagram ; « vidéo associée » réglée sur cette vidéo ; légendes dans `shorts/shorts-fr.md`)
@@ -131,15 +133,16 @@ Chapters
 14:29 Comparing two groups
 15:08 Scatter plot
 15:46 Correlation and least squares line
-17:55 The highway or the age?
-18:46 Proof: splitting a gap in two
-19:37 Common mistake: blaming the zone
-20:07 Predicting without leaving the data
-20:53 Writing the conclusion
-21:49 Solved exercises 3.1 and 3.2
-23:28 Final exercise, exam style
-25:25 Summary
-25:54 Key takeaway and what comes next
+17:58 The highway or the age?
+18:49 Proof on the board: splitting a gap in two
+20:18 The split checked on our taxis
+20:49 Common mistake: blaming the zone
+21:19 Predicting without leaving the data
+22:05 Writing the conclusion
+23:02 Solved exercises 3.1 and 3.2
+24:40 Final exercise, exam style
+26:37 Summary
+27:07 Key takeaway and what comes next
 
 Free PDF summary sheet: (link to add once published on the website)
 
@@ -159,7 +162,7 @@ ACTU-BASICS · Enlightening through numbers.
 
 **Pinned comment**
 ```
-Exam-style exercise. Areas in hectares: 1, 2, 3, 3, 4, 5. Bags harvested: 14, 14, 20, 20, 22, 30. Plot 3 was typed twice. (1) Clean the table. (2) Find the least squares line. (3) How many bags for 2.5 hectares? And for 20? Answer in the comments, the exercise starts at 23:28.
+Exam-style exercise. Areas in hectares: 1, 2, 3, 3, 4, 5. Bags harvested: 14, 14, 20, 20, 22, 30. Plot 3 was typed twice. (1) Clean the table. (2) Find the least squares line. (3) How many bags for 2.5 hectares? And for 20? Answer in the comments, the exercise starts at 24:40.
 ```
 
 **Shorts** (YouTube Shorts, TikTok, Instagram; captions in `shorts/shorts-en.md`)
