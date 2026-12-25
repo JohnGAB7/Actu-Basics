@@ -420,21 +420,76 @@ etapes:
 
   - type: code
     titre: "À toi de coder"
-    minutes: 8
-    intro: "Écris le corps des trois fonctions, sans IA. Les tests doivent tous passer."
+    minutes: 15
+    intro: >-
+      Tu vas faire calculer par Python une probabilité totale, les probabilités a posteriori du théorème de Bayes et la
+      probabilité d'au moins un sinistre. Si tu n'as jamais codé, lis d'abord le mode d'emploi ci-dessous : tout ce dont
+      tu as besoin y est. Écris sans IA ; les indices sont là si tu bloques.
     fichier: exercices/a2/s01_conditionnelles.py
+    enonce:
+      - p: >-
+          Actu-Basics Assurance, une entreprise fictive, assure 20 % de jeunes conducteurs ($J$), qui ont un sinistre ($S$)
+          dans l'année avec une probabilité de 0,15, contre 0,05 pour les autres. Elle regarde aussi 10 contrats
+          indépendants à 5 % (étape « À la main ») :
+      - donnees:
+          entetes: ['$P(J)$', '$P(S \mid J)$', '$P(S \mid \bar{J})$', '$p$', '$n$']
+          lignes: [['0,2', '0,15', '0,05', '0,05', '10']]
+      - p: >-
+          En Python, les classes sont données par deux listes de même longueur : <code>priors = [0.2, 0.8]</code> pour les
+          $P(B_j)$ et <code>likelihoods = [0.15, 0.05]</code> pour les $P(A \mid B_j)$. <code>zip(priors, likelihoods)</code>
+          les parcourt deux par deux.
+    fonctions:
+      - signature: "total_probability(priors, likelihoods)"
+        role: "Calcule $P(A)$ par la formule des probabilités totales."
+        recoit: "Les listes <code>priors</code> et <code>likelihoods</code>."
+        renvoie: "Le nombre $\\sum_j P(A \\mid B_j) \\times P(B_j)$."
+        exemple: "<code>total_probability([0.2, 0.8], [0.15, 0.05])</code> renvoie <code>0.07</code>."
+      - signature: "posterior(priors, likelihoods)"
+        role: "Calcule les probabilités a posteriori $P(B_j \\mid A)$ par le théorème de Bayes."
+        recoit: "Les mêmes listes."
+        renvoie: "La liste des $\\frac{P(A \\mid B_j) \\times P(B_j)}{P(A)}$, dans l'ordre des classes."
+        exemple: "<code>posterior([0.2, 0.8], [0.15, 0.05])</code> renvoie environ <code>[0.42857, 0.57143]</code>."
+      - signature: "prob_at_least_one(p, n)"
+        role: "Calcule la probabilité d'au moins un événement sur $n$ essais indépendants de probabilité $p$."
+        recoit: "<code>p</code> et <code>n</code>."
+        renvoie: "Le nombre $1 - (1 - p)^n$."
+        exemple: "<code>prob_at_least_one(0.05, 10)</code> renvoie environ <code>0.40126</code>."
+    exemple:
+      texte: >-
+        Deux fonctions proches, entièrement résolues : les probabilités jointes $P(A \cap B_j)$ de chaque classe, et la
+        probabilité qu'aucun des $n$ contrats n'ait de sinistre.
+      python: |
+        def joint_probabilities(priors, likelihoods):
+            """Liste des P(A et B_j) = P(A | B_j) × P(B_j)."""
+            joints = []
+            for prior, likelihood in zip(priors, likelihoods):   # une classe à chaque tour
+                joints.append(likelihood * prior)
+            return joints
+
+        def prob_none(p, n):
+            """Probabilité qu'aucun des n essais indépendants ne réussisse."""
+            return (1 - p) ** n
+
+        print(joint_probabilities([0.2, 0.8], [0.15, 0.05]))  # [0.03, 0.04]
+        print(sum([0.03, 0.04]))                              # 0.07
+        print(prob_none(0.05, 10))                            # 0.5987...
+      explication:
+        - "<code>zip</code> associe le premier élément de chaque liste, puis le deuxième, etc. : <code>prior</code> et <code>likelihood</code> sont ceux de la même classe."
+        - "$P(A)$ est la somme des probabilités jointes, car les classes $B_j$ se partagent tout l'univers sans se chevaucher : c'est la formule des probabilités totales."
+        - "Bayes divise chaque probabilité jointe par cette somme : $P(B_j \\mid A) = \\frac{P(A \\cap B_j)}{P(A)}$, la définition de la probabilité conditionnelle."
+        - "« Au moins un » est le contraire de « aucun » : sa probabilité est $1 -$ <code>prob_none</code>."
     depart: |
       def total_probability(priors, likelihoods):
           """P(A) = sum of P(A | B_j) P(B_j); priors and likelihoods are lists of the same length."""
-          raise NotImplementedError
+          raise NotImplementedError   # efface cette ligne et écris ton calcul
 
       def posterior(priors, likelihoods):
           """List of P(B_j | A) by Bayes' theorem."""
-          raise NotImplementedError
+          raise NotImplementedError   # efface cette ligne et écris ton calcul
 
       def prob_at_least_one(p, n):
           """Probability of at least one event among n independent trials of probability p."""
-          raise NotImplementedError
+          raise NotImplementedError   # efface cette ligne et écris ton calcul
     tests:
       - {nom: 'Probabilités totales : 0,07', expr: "abs(total_probability([0.2, 0.8], [0.15, 0.05]) - 0.07) < 1e-12"}
       - {nom: 'Bayes : 0,4286 pour les jeunes', expr: "abs(posterior([0.2, 0.8], [0.15, 0.05])[0] - 0.4285714) < 1e-7"}
@@ -442,6 +497,34 @@ etapes:
       - {nom: 'Les probabilités a posteriori somment à 1', expr: "abs(sum(posterior([0.1, 0.6, 0.3], [0.3, 0.01, 0.2])) - 1) < 1e-12"}
       - {nom: 'Au moins un sinistre sur 10 : 0,40126', expr: "abs(prob_at_least_one(0.05, 10) - 0.40126) < 0.00001"}
       - {nom: 'Avec $n = 0$, la probabilité est nulle', expr: "prob_at_least_one(0.3, 0) == 0"}
+    indices:
+      - "<code>total_probability</code> : <code>sum(joint_probabilities(priors, likelihoods))</code>, en recopiant <code>joint_probabilities</code>."
+      - "<code>posterior</code> : calcule d'abord <code>total = total_probability(priors, likelihoods)</code>, puis <code>[j / total for j in joint_probabilities(priors, likelihoods)]</code>."
+      - "<code>prob_at_least_one</code> : <code>1 - (1 - p) ** n</code> ; avec $n = 0$, $(1 - p)^0 = 1$ et le résultat vaut bien 0."
+    solution:
+      python: |
+        def joint_probabilities(priors, likelihoods):
+            joints = []
+            for prior, likelihood in zip(priors, likelihoods):
+                joints.append(likelihood * prior)
+            return joints
+
+        def total_probability(priors, likelihoods):
+            """P(A) = sum of P(A | B_j) P(B_j); priors and likelihoods are lists of the same length."""
+            return sum(joint_probabilities(priors, likelihoods))
+
+        def posterior(priors, likelihoods):
+            """List of P(B_j | A) by Bayes' theorem."""
+            total = total_probability(priors, likelihoods)
+            return [joint / total for joint in joint_probabilities(priors, likelihoods)]
+
+        def prob_at_least_one(p, n):
+            """Probability of at least one event among n independent trials of probability p."""
+            return 1 - (1 - p) ** n
+      explication:
+        - "$P(S) = 0{,}2 \\times 0{,}15 + 0{,}8 \\times 0{,}05 = 0{,}03 + 0{,}04 = 0{,}07$."
+        - "$P(J \\mid S) = 0{,}03 / 0{,}07 \\approx 0{,}4286$ : un sinistré sur deux environ est jeune, alors que les jeunes ne font que 20 % du portefeuille."
+        - "Les probabilités a posteriori somment toujours à 1, puisque chaque probabilité jointe est divisée par leur somme : un test le vérifie."
 
   - type: vocabulaire
     titre: "Vocabulary"

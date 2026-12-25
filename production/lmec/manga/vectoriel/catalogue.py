@@ -431,11 +431,53 @@ def charge_totale(d: dict) -> int:
     return 4
 
 
+def ajustement_moments(d: dict) -> int:
+    """Méthode des moments sur un échantillon : `valeurs` (5 à 80 montants positifs), `classe` (largeur des classes
+    de l'histogramme), `xmax`. Étapes : données et moments ; exponentielle de même moyenne ; loi gamma ; carte."""
+    _exiger(d, "valeurs")
+    v = d["valeurs"]
+    if not (isinstance(v, list) and 5 <= len(v) <= 80 and all(isinstance(x, (int, float)) and x > 0 for x in v)):
+        raise PageInvalide("vecto ajustement_moments : valeurs, 5 à 80 montants positifs")
+    if len(set(v)) < 2:
+        raise PageInvalide("vecto ajustement_moments : valeurs pas toutes égales (variance nulle)")
+    c = d.get("classe")
+    if c is not None and not (isinstance(c, (int, float)) and c > 0):
+        raise PageInvalide("vecto ajustement_moments : classe positive")
+    xm = d.get("xmax")
+    if xm is not None and not (isinstance(xm, (int, float)) and xm > max(v)):
+        raise PageInvalide("vecto ajustement_moments : xmax au-delà du plus grand montant")
+    return 4
+
+
+def franchise_plafond(d: dict) -> int:
+    """Franchise et plafond comme aires sous la courbe de survie d'une exponentielle : `moyenne`, `franchise`,
+    `plafond` (facultatif, au-delà de la franchise), `frequence` (facultatif, nombre moyen de sinistres), `xmax`.
+    Étapes : survie et aire E[X] ; franchise (assuré, assureur) ; plafond (si donné) ; carte LER et prime pure."""
+    _exiger(d, "moyenne", "franchise")
+    th, fr = d["moyenne"], d["franchise"]
+    if not (isinstance(th, (int, float)) and 0 < th <= 10_000_000):
+        raise PageInvalide("vecto franchise_plafond : moyenne positive (au plus 10 000 000)")
+    xm = d.get("xmax", None)
+    if not (isinstance(fr, (int, float)) and 0 < fr < (xm or 4 * th)):
+        raise PageInvalide("vecto franchise_plafond : franchise positive, à gauche de xmax")
+    u = d.get("plafond")
+    if u is not None:
+        if not (isinstance(u, (int, float)) and u > fr):
+            raise PageInvalide("vecto franchise_plafond : plafond supérieur à la franchise")
+        if xm is not None and u >= xm:
+            raise PageInvalide("vecto franchise_plafond : plafond à gauche de xmax")
+    q = d.get("frequence")
+    if q is not None and not (isinstance(q, (int, float)) and 0 < q <= 1000):
+        raise PageInvalide("vecto franchise_plafond : frequence (nombre moyen de sinistres) positive")
+    return 4 if u is not None else 3
+
+
 ANIMATIONS = {f.__name__: f for f in (axe_tronque, double_echelle, surface, puissances_10, somme, ecarts_moyenne,
                                       fraction_grille, histogramme, portefeuille, croissance, actualisation,
                                       fractionnement, perpetuite, amortissement, prix_rendement, arbre_bayes,
                                       binomiale_poisson, densite_survie, quantiles_rangs, quantile_cumule,
-                                      dispersion, boite_moustaches, mediane_moyenne, grands_nombres, charge_totale)}
+                                      dispersion, boite_moustaches, mediane_moyenne, grands_nombres, charge_totale,
+                                      franchise_plafond, ajustement_moments)}
 
 
 # ---------------------------------------------------------------- valeurs atypiques et comparaison de groupes (vidéo 10)
@@ -562,6 +604,10 @@ ANIMATIONS.update({f.__name__: f for f in (nuage_points, covariance_rectangles, 
 from .catalogue_exploration import EXPLORATION  # noqa: E402  (nettoyer un tableau, comparer deux groupes : fichier à part)
 
 ANIMATIONS.update(EXPLORATION)
+
+from .catalogue_lois import LOIS  # noqa: E402  (lois du khi-deux, de Student et de Fisher : fichier à part)
+
+ANIMATIONS.update(LOIS)
 
 
 def moyenne_ecart(valeurs) -> tuple[float, float]:
@@ -780,6 +826,69 @@ def echelle_log(d: dict) -> int:
 ANIMATIONS.update({f.__name__: f for f in (droite_repere, droites_pentes, croissances_comparees, somme_geometrique,
                                            factorielle, nombre_e, exp_ln, echelle_log)})
 
+from .catalogue_temps import TEMPS  # noqa: E402  (évolutions, indices, moyennes mobiles : fichier à part)
+
+ANIMATIONS.update(TEMPS)
+
+from .catalogue_echantillonnage import ECHANTILLONNAGE  # noqa: E402  (distribution d'échantillonnage : fichier à part)
+
+ANIMATIONS.update(ECHANTILLONNAGE)
+
+
+# ---------------------------------------------------------------- Parcours mathématiques 1 (second degré)
+def _trinome(d: dict, *cles) -> None:
+    _exiger(d, "x", "y", *cles)
+    _axe(d["x"], "x")
+    _axe(d["y"], "y")
+    if d["a"] == 0:
+        raise PageInvalide("vecto parabole : a différent de 0")
+
+
+def carre_complete(d: dict) -> int:
+    """x² + p x = k, résolu en complétant le carré avec des aires. `p` pair positif, `k` tel que k + (p/2)² est un
+    carré parfait. Étapes : carré x² et rectangle p x ; rectangle coupé en deux ; coin manquant ; équation."""
+    _exiger(d, "p", "k")
+    p, k = d["p"], d["k"]
+    if not (isinstance(p, int) and p > 0 and p % 2 == 0 and isinstance(k, int)):
+        raise PageInvalide("vecto carre_complete : p entier pair positif, k entier")
+    s = k + (p // 2) ** 2
+    if s <= 0 or math.isqrt(s) ** 2 != s:
+        raise PageInvalide("vecto carre_complete : k + (p/2)² doit être un carré parfait non nul")
+    return 4
+
+
+def paraboles_discriminant(d: dict) -> int:
+    """La parabole y = a x² + b x + c glisse verticalement (trois valeurs de `c`) : discriminant positif, nul, puis
+    négatif, donc deux, une, zéro solution. Étapes : une par valeur de c."""
+    _trinome(d, "a", "b", "c")
+    deltas = [d["b"] ** 2 - 4 * d["a"] * c for c in d["c"]]
+    if len(deltas) != 3 or not (deltas[0] > 0 and deltas[1] == 0 and deltas[2] < 0):
+        raise PageInvalide("vecto paraboles_discriminant : trois valeurs de c, discriminants positif, nul, négatif")
+    return 3
+
+
+def parabole_signe(d: dict) -> int:
+    """Lire une inéquation sur la parabole y = a x² + b x + c : `sens` « >= » ou « <= » par rapport à `seuil` (0 par
+    défaut). Étapes : repère et courbe ; droite du seuil et points d'intersection ; partie de la courbe qui convient,
+    projetée sur l'axe ; carte de l'ensemble des solutions."""
+    _trinome(d, "a", "b", "c", "sens")
+    if d["sens"] not in (">=", "<="):
+        raise PageInvalide("vecto parabole_signe : sens « >= » ou « <= »")
+    s = d.get("seuil", 0)
+    delta = d["b"] ** 2 - 4 * d["a"] * (d["c"] - s)
+    if delta <= 0:
+        raise PageInvalide("vecto parabole_signe : la courbe doit couper deux fois la droite du seuil")
+    r = [(-d["b"] + e * math.sqrt(delta)) / (2 * d["a"]) for e in (-1, 1)]
+    if not all(d["x"]["min"] < v < d["x"]["max"] for v in r) or not d["y"]["min"] <= s <= d["y"]["max"]:
+        raise PageInvalide("vecto parabole_signe : points d'intersection hors du repère")
+    return 4
+
+
+ANIMATIONS.update({f.__name__: f for f in (carre_complete, paraboles_discriminant, parabole_signe)})
+
+from .catalogue_sondages import SONDAGES  # noqa: E402  (erreur standard et marge d'erreur : fichier à part)
+
+ANIMATIONS.update(SONDAGES)
 
 from .catalogue_sondage import SONDAGE  # noqa: E402  (plans de sondage : fichier à part)
 

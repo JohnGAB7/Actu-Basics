@@ -366,7 +366,76 @@ etapes:
       $z = 10 / 9.95 = 1.005$, so $P = 1 - \Phi(1.005) = 0.1574$. Premium at 95%: $100 + 1.645 \times 9.95 = 116.37$ euros.
 
   - titre: "Your turn to code"
-    intro: "Write the body of the three functions, without AI. All the tests must pass."
+    intro: >-
+      You will have Python compute the standard deviation of a portfolio's average cost, the probability that this
+      average cost exceeds a threshold, then simulate a portfolio to see the law of large numbers at work. If you have
+      never coded, read the user guide below first: everything you need is there. Write without AI; the hints are there
+      if you get stuck.
+    enonce:
+      - p: >-
+          Actu-Basics Insurance, a fictitious company, insures 10,000 independent contracts; each has a 1% chance of a
+          claim of €10,000. The average cost of a contract is therefore $\mu = 100$ € and its standard deviation $\sigma
+          \approx 994.99$ € (“By hand” step):
+      - donnees:
+          entetes: ['$p$', '$C$', '$n$']
+          lignes: [['0.01', '10,000', '10,000']]
+      - p: >-
+          In Python, <code>import random</code> gives a random generator: <code>rng = random.Random(1)</code> creates it
+          with seed 1, and <code>rng.random()</code> draws a random number between 0 and 1. With the same seed, you always
+          get the same draws, which makes a simulation reproducible.
+    fonctions:
+      - role: "Computes the standard deviation of the average of $n$ independent costs with standard deviation $\\sigma$."
+        recoit: "<code>sigma</code> and <code>n</code>."
+        renvoie: "The number $\\frac{\\sigma}{\\sqrt{n}}$."
+        exemple: "<code>sd_of_mean(994.98744, 10000)</code> returns about <code>9.94987</code>."
+      - role: "Approximates, with the normal distribution, the probability that the average cost exceeds a threshold."
+        recoit: "The threshold, the mean <code>mu</code>, the standard deviation <code>sigma</code> of one contract and <code>n</code>."
+        renvoie: "The number $1 - \\Phi\\left(\\frac{\\text{threshold} - \\mu}{\\sigma / \\sqrt{n}}\\right)$."
+        exemple: "<code>prob_mean_exceeds(110, 100, 994.98744, 10000)</code> returns about <code>0.15744</code>."
+      - role: "Simulates a portfolio of $n$ contracts and returns the observed average cost."
+        recoit: "<code>n</code>, the probability <code>p</code>, the amount <code>claim</code> of a claim and the seed."
+        renvoie: "The simulated total cost divided by $n$."
+        exemple: "<code>simulate_mean_cost(200000, 0.01, 10000)</code> returns a number close to <code>100</code>."
+    exemple:
+      texte: >-
+        Two close functions, fully solved: the normal distribution function (seen in the previous session), and the
+        number of simulated claims in a portfolio.
+      python: |
+        import math
+        import random
+
+        def normal_cdf(z):
+            """Phi(z), as in the previous session."""
+            return 0.5 * (1 + math.erf(z / math.sqrt(2)))
+
+        def simulate_claim_count(n, p, seed=1):
+            """Number of contracts with a claim among n, each with probability p."""
+            rng = random.Random(seed)
+            count = 0
+            for _ in range(n):              # _: the contract number is not used
+                if rng.random() < p:        # true with probability p
+                    count = count + 1
+            return count
+
+        print(normal_cdf(1.005))                   # 0.8425...
+        print(simulate_claim_count(1000, 0.01))    # 10 with seed 1
+        print(math.sqrt(10000))                    # 100.0
+      explication:
+        - "<code>rng.random() < p</code> is true in a proportion $p$ of the draws, because the number drawn is spread uniformly between 0 and 1: that is a claim."
+        - "The variance of the average of $n$ independent costs is $\\frac{n \\times \\sigma^2}{n^2} = \\frac{\\sigma^2}{n}$ (variances add up for independent variables, and dividing by $n$ divides the variance by $n^2$); its standard deviation is therefore $\\frac{\\sigma}{\\sqrt{n}}$."
+        - "The central limit theorem lets us approximate the distribution of the average by a normal distribution: centre, scale by $\\frac{\\sigma}{\\sqrt{n}}$, then read $1 - \\Phi$."
+    depart: |
+      def sd_of_mean(sigma, n):
+          """Standard deviation of the average of n independent costs with standard deviation sigma."""
+          raise NotImplementedError   # delete this line and write your calculation
+
+      def prob_mean_exceeds(threshold, mu, sigma, n):
+          """Normal approximation of P(mean cost > threshold) for n independent policies."""
+          raise NotImplementedError   # delete this line and write your calculation
+
+      def simulate_mean_cost(n, p, claim, seed=1):
+          """Simulate one portfolio of n policies (claim with probability p) and return the average cost."""
+          raise NotImplementedError   # delete this line and write your calculation
     tests:
       - {nom: '$\sigma/\sqrt{n}$ is 9.94987 for 10 000 policies'}
       - {nom: 'Probability of exceeding €110: 0.15744'}
@@ -374,6 +443,39 @@ etapes:
       - {nom: 'More policies, less risk of exceeding'}
       - {nom: 'The simulation is reproducible'}
       - {nom: 'With 200,000 policies, the simulated mean is close to €100'}
+    indices:
+      - "<code>sd_of_mean</code>: <code>sigma / math.sqrt(n)</code>."
+      - "<code>prob_mean_exceeds</code>: <code>z = (threshold - mu) / sd_of_mean(sigma, n)</code>, then <code>1 - normal_cdf(z)</code>, copying <code>normal_cdf</code> into your file."
+      - "<code>simulate_mean_cost</code>: <code>simulate_claim_count(n, p, seed) * claim / n</code>."
+    solution:
+      python: |
+        import math
+        import random
+
+        def normal_cdf(z):
+            return 0.5 * (1 + math.erf(z / math.sqrt(2)))
+
+        def sd_of_mean(sigma, n):
+            """Standard deviation of the average of n independent costs with standard deviation sigma."""
+            return sigma / math.sqrt(n)
+
+        def prob_mean_exceeds(threshold, mu, sigma, n):
+            """Normal approximation of P(mean cost > threshold) for n independent policies."""
+            z = (threshold - mu) / sd_of_mean(sigma, n)
+            return 1 - normal_cdf(z)
+
+        def simulate_mean_cost(n, p, claim, seed=1):
+            """Simulate one portfolio of n policies (claim with probability p) and return the average cost."""
+            rng = random.Random(seed)
+            total = 0
+            for _ in range(n):
+                if rng.random() < p:
+                    total = total + claim
+            return total / n
+      explication:
+        - "<code>sd_of_mean(994.98744, 10000)</code>: $994.99 / 100 \\approx 9.95$ €; with 10,000 contracts, the average cost varies a hundred times less than that of a single contract."
+        - "<code>prob_mean_exceeds(110, ...)</code>: $z = 10 / 9.95 \\approx 1.005$ and $1 - \\Phi(1.005) \\approx 0.1574$. With 40,000 contracts, the standard deviation is divided by 2 and the probability falls: that is pooling."
+        - "The simulation with 200,000 contracts gives an average close to €100: the law of large numbers."
 
   - titre: "Vocabulary"
     intro: "Tap a card: the French term and a job-interview sentence."

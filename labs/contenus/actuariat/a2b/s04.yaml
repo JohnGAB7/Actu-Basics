@@ -383,21 +383,80 @@ etapes:
 
   - type: code
     titre: "À toi de coder"
-    minutes: 8
-    intro: "Écris le corps des trois fonctions, sans IA. Les tests doivent tous passer."
+    minutes: 18
+    intro: >-
+      Tu vas faire calculer par Python les effectifs attendus sous une loi de Poisson, la statistique du khi-deux, puis la
+      distance de Kolmogorov-Smirnov entre des données et une loi. Si tu n'as jamais codé, lis d'abord le mode d'emploi
+      ci-dessous : tout ce dont tu as besoin y est. Écris sans IA ; les indices sont là si tu bloques.
     fichier: exercices/a2b/s04_adequation.py
+    enonce:
+      - p: >-
+          Actu-Basics Assurance, une entreprise fictive, a compté les sinistres de 1 000 contrats et veut savoir si une
+          loi de Poisson de paramètre 0,5 convient, en regroupant les classes à partir de 3 (étape « À la main ») :
+      - donnees:
+          entetes: ['$N = 0$', '$N = 1$', '$N = 2$', '$N \ge 3$']
+          lignes: [['610', '300', '70', '20']]
+      - p: >-
+          Elle compare aussi ses 8 montants de sinistres à une loi exponentielle de moyenne 1 881,25 €. En Python, une
+          fonction peut se passer en argument : <code>lambda x: 1 - math.exp(-x / 1881.25)</code> est une fonction écrite
+          en une ligne, qui reçoit <code>x</code> et renvoie $F(x)$. <code>sorted(xs)</code> range une liste dans l'ordre
+          croissant.
+    fonctions:
+      - signature: "poisson_expected(n, lam, kmax)"
+        role: "Calcule les effectifs attendus pour 0, 1, …, <code>kmax</code> − 1 sinistres, puis un dernier groupe pour <code>kmax</code> ou plus."
+        recoit: "Le nombre de contrats <code>n</code>, le paramètre <code>lam</code> et <code>kmax</code>."
+        renvoie: "Une liste de <code>kmax + 1</code> effectifs, dont la somme vaut $n$."
+        exemple: "<code>poisson_expected(1000, 0.5, 3)</code> renvoie environ <code>[606.53, 303.27, 75.82, 14.39]</code>."
+      - signature: "chi_square(observed, expected)"
+        role: "Calcule la statistique du khi-deux."
+        recoit: "Les listes des effectifs observés et attendus."
+        renvoie: "Le nombre $\\chi^2 = \\sum \\frac{(O - E)^2}{E}$."
+        exemple: "Sur les 1 000 contrats, renvoie environ <code>2.6905</code>."
+      - signature: "ks_statistic(xs, cdf)"
+        role: "Calcule la distance de Kolmogorov-Smirnov entre la répartition empirique des données et la fonction <code>cdf</code>."
+        recoit: "La liste des données et une fonction de répartition."
+        renvoie: "Le plus grand écart $D$ entre les deux répartitions."
+        exemple: "Sur les 8 sinistres face à l'exponentielle, renvoie environ <code>0.2731</code>."
+    exemple:
+      texte: >-
+        Deux fonctions proches, entièrement résolues : la loi de Poisson (vue au module 2) et la fonction de répartition
+        empirique, la part des données inférieures ou égales à $x$.
+      python: |
+        import math
+
+        def poisson_pmf(k, lam):
+            return math.exp(-lam) * lam ** k / math.factorial(k)
+
+        def empirical_cdf(xs, x):
+            """Part des données <= x."""
+            count = 0
+            for value in xs:
+                if value <= x:
+                    count = count + 1
+            return count / len(xs)
+
+        F = lambda x: 1 - math.exp(-x / 1881.25)    # une fonction en une ligne
+        xs = [1200, 800, 3500, 600, 2100, 950, 1700, 4200]
+        print(sorted(xs))                # [600, 800, 950, 1200, 1700, 2100, 3500, 4200]
+        print(empirical_cdf(xs, 600), F(600))   # 0.125 et 0.2731...
+        print(1000 * poisson_pmf(0, 0.5))       # 606.53...
+      explication:
+        - "La répartition empirique monte d'un cran de $\\frac{1}{n}$ à chaque donnée. Juste avant la $i$-ième donnée triée, elle vaut $\\frac{i - 1}{n}$ ; juste après, $\\frac{i}{n}$."
+        - "Le plus grand écart avec $F$ se trouve donc à une donnée : $D = \\max_i \\max\\left(\\frac{i}{n} - F(x_{(i)}),\\; F(x_{(i)}) - \\frac{i - 1}{n}\\right)$."
+        - "Ici, à 600 € : $F(600) \\approx 0{,}2731$ alors que la répartition empirique vaut 0 juste avant, d'où $D \\approx 0{,}2731$."
+        - "Pour le khi-deux, le dernier groupe « 3 ou plus » reçoit ce qui manque pour arriver à $n$ : $n$ moins la somme des autres effectifs attendus."
     depart: |
       def poisson_expected(n, lam, kmax):
           """Expected counts for 0, 1, ..., kmax - 1 claims, then one last group for kmax claims or more."""
-          raise NotImplementedError
+          raise NotImplementedError   # efface cette ligne et écris ton calcul
 
       def chi_square(observed, expected):
           """Chi-square statistic: sum of (O - E)**2 / E."""
-          raise NotImplementedError
+          raise NotImplementedError   # efface cette ligne et écris ton calcul
 
       def ks_statistic(xs, cdf):
           """Kolmogorov-Smirnov distance between the empirical distribution of xs and the function cdf."""
-          raise NotImplementedError
+          raise NotImplementedError   # efface cette ligne et écris ton calcul
     tests:
       - {nom: '606,53 contrats attendus sans sinistre', expr: "abs(poisson_expected(1000, 0.5, 3)[0] - 606.5307) < 1e-4"}
       - {nom: 'Les effectifs attendus somment à 1 000', expr: "len(poisson_expected(1000, 0.5, 3)) == 4 and abs(sum(poisson_expected(1000, 0.5, 3)) - 1000) < 1e-9"}
@@ -405,6 +464,42 @@ etapes:
       - {nom: '$\chi^2 = 0$ si observé = attendu', expr: "chi_square([5, 10, 15], [5, 10, 15]) == 0"}
       - {nom: 'Kolmogorov-Smirnov : $D = 0{,}2731$', expr: "abs(ks_statistic([1200, 800, 3500, 600, 2100, 950, 1700, 4200], lambda x: 1 - 2.718281828459045 ** (-x / 1881.25)) - 0.273079) < 1e-6"}
       - {nom: 'Un seul point au milieu d''une loi uniforme : $D = 0{,}5$', expr: "abs(ks_statistic([0.5], lambda x: x) - 0.5) < 1e-12"}
+    indices:
+      - "<code>poisson_expected</code> : <code>counts = [n * poisson_pmf(k, lam) for k in range(kmax)]</code>, puis <code>counts.append(n - sum(counts))</code>."
+      - "<code>chi_square</code> : <code>for o, e in zip(observed, expected):</code> et ajoute <code>(o - e) ** 2 / e</code>."
+      - "<code>ks_statistic</code> : trie les données ; pour <code>i, x in enumerate(sorted(xs), 1)</code>, calcule <code>cdf(x)</code> et garde le plus grand des écarts avec <code>i / n</code> et <code>(i - 1) / n</code>."
+    solution:
+      python: |
+        import math
+
+        def poisson_pmf(k, lam):
+            return math.exp(-lam) * lam ** k / math.factorial(k)
+
+        def poisson_expected(n, lam, kmax):
+            """Expected counts for 0, 1, ..., kmax - 1 claims, then one last group for kmax claims or more."""
+            counts = [n * poisson_pmf(k, lam) for k in range(kmax)]
+            counts.append(n - sum(counts))
+            return counts
+
+        def chi_square(observed, expected):
+            """Chi-square statistic: sum of (O - E)**2 / E."""
+            total = 0
+            for o, e in zip(observed, expected):
+                total = total + (o - e) ** 2 / e
+            return total
+
+        def ks_statistic(xs, cdf):
+            """Kolmogorov-Smirnov distance between the empirical distribution of xs and the function cdf."""
+            n = len(xs)
+            d = 0
+            for i, x in enumerate(sorted(xs), 1):
+                f = cdf(x)
+                d = max(d, i / n - f, f - (i - 1) / n)
+            return d
+      explication:
+        - "Effectifs attendus : $1\\,000 \\times e^{-0{,}5} \\approx 606{,}53$, puis $303{,}27$ et $75{,}82$ ; le dernier groupe reçoit $1\\,000 - 985{,}61 \\approx 14{,}39$."
+        - "$\\chi^2 \\approx 0{,}020 + 0{,}035 + 0{,}446 + 2{,}189 \\approx 2{,}6905$ : c'est le groupe « 3 ou plus » qui pèse le plus."
+        - "Si l'observé égale l'attendu, chaque terme est nul et $\\chi^2 = 0$ : un test le vérifie."
 
   - type: vocabulaire
     titre: "Vocabulary"
