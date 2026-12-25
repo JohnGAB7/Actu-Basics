@@ -21,7 +21,7 @@ Other rules exist (French high schools: x₍ₖ₎ even when n × p is whole; sp
 
 - **Range**: largest value − smallest. Sensitive to a single extreme value.
 - **Interquartile range**: Q₃ − Q₁, the width of the middle half. Robust.
-- If y = ax + b with a > 0: the quartiles become aQ + b, and the interquartile range is multiplied by a (b has no effect).
+- If y = a × x + b with a > 0: the quartiles become a × Q + b, and the interquartile range is multiplied by a (b has no effect).
 
 | Bus wait (min) | Mean | Median | Range | Q₁; Q₃ | Interquartile range |
 |---|---|---|---|---|---|

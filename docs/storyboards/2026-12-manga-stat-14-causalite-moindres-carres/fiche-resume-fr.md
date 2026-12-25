@@ -12,19 +12,23 @@ Parcours statistique, vidéo 14 · Compétences S3.06 et S3.07 · Prérequis : v
 
 ## 2. Droite des moindres carrés
 
-C'est la droite y = ax + b qui rend minimale la somme des carrés des résidus S(a, b) = Σ (yᵢ − (axᵢ + b))².
+C'est la droite y = a × x + b qui rend minimale la somme des carrés des résidus S(a, b) = Σ (yᵢ − (a × xᵢ + b))².
 
 | | Formule | Exemple (température, jus) |
 |---|---|---|
 | Pente | a = cov(x, y) ÷ σₓ² = r × σᵧ ÷ σₓ | 40 ÷ 8 = 5 |
-| Ordonnée à l'origine | b = ȳ − a x̄ | 50 − 5 × 30 = −100 |
+| Ordonnée à l'origine | b = ȳ − a × x̄ | 50 − 5 × 30 = −100 |
 
-**Démonstration.** (1) Pour a fixé, zᵢ = yᵢ − axᵢ : S = Σ(zᵢ − z̄)² + n(z̄ − b)², minimale pour b = z̄ = ȳ − a x̄ : la droite passe par le point moyen. (2) Alors S ÷ n = σₓ² (a − cov ÷ σₓ²)² + σᵧ² − cov² ÷ σₓ², minimale pour a = cov(x, y) ÷ σₓ².
+**Démonstration 1, le meilleur b.** Pour a fixé, zᵢ = yᵢ − a × xᵢ. Résidu : zᵢ − b = (zᵢ − z̄) + (z̄ − b). On élève au carré et on additionne : S = Σ(zᵢ − z̄)² + 2 × (z̄ − b) × Σ(zᵢ − z̄) + n × (z̄ − b)². Le terme du milieu est nul, car Σ(zᵢ − z̄) = n × z̄ − n × z̄ = 0 (vidéo 7). S est minimale pour b = z̄ = ȳ − a × x̄ : la droite passe par le point moyen.
+
+**Démonstration 2, la meilleure pente.** Avec ce b, le résidu est vᵢ − a × uᵢ, où uᵢ = xᵢ − x̄ et vᵢ = yᵢ − ȳ. On élève au carré, on additionne et on divise par n : S ÷ n = σᵧ² − 2 × a × cov(x, y) + a² × σₓ² (vidéos 9 et 13). On pose k = cov(x, y) ÷ σₓ² ; comme a² − 2 × a × k = (a − k)² − k², on a S ÷ n = σₓ² × (a − k)² + σᵧ² − k² × σₓ², minimale pour a = k.
+
+**Démonstration 3, la pente avec r.** r = cov(x, y) ÷ (σₓ × σᵧ), donc cov(x, y) = r × σₓ × σᵧ, et a = r × σₓ × σᵧ ÷ (σₓ × σₓ) = r × σᵧ ÷ σₓ.
 
 ## 3. Interpréter et prédire
 
 - **Pente** : écart moyen de y, selon la droite, quand x augmente d'une unité. C'est une association, pas un effet.
-- **Prédiction** : ŷ = ax + b. **Résidu** : e = y − ŷ (positif si le point est au-dessus). La somme des résidus est nulle.
+- **Prédiction** : ŷ = a × x + b. **Résidu** : e = y − ŷ (positif si le point est au-dessus). La somme des résidus est nulle.
 - **Extrapoler**, c'est prédire hors de l'intervalle des données : à éviter. À 15 degrés, la droite annonce −25 jus !
 
 ## Erreurs fréquentes

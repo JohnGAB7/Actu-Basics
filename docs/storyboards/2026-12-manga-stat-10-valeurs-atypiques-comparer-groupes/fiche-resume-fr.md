@@ -12,7 +12,7 @@ Parcours statistique, vidéo 10 · Compétences S2.09 et S3.01 · Prérequis : v
 | Score z | \|z\| > 3 (parfois 2 ou 2,5 : lire l'énoncé) | seulement si n est assez grand |
 
 **Effet de masque.** Avec l'écart-type divisé par n, \|z\| ≤ √(n − 1). À 10 valeurs, z ne dépasse jamais 3.
-**Preuve.** Soit e l'écart de x à la moyenne. Les n − 1 autres écarts ont pour somme −e, donc leurs carrés font au moins e² ÷ (n − 1). Ainsi nσ² ≥ e² × n ÷ (n − 1), d'où z² = e² ÷ σ² ≤ n − 1.
+**Preuve.** Soit e l'écart de x à la moyenne. La somme des écarts est nulle (vidéo 7) : les n − 1 autres ont pour somme −e et pour moyenne −e ÷ (n − 1). Une moyenne de carrés est au moins le carré de la moyenne, car la variance est positive (vidéo 9) : la somme des autres carrés est au moins (n − 1) × e² ÷ (n − 1)² = e² ÷ (n − 1). Donc n × σ² ≥ e² + e² ÷ (n − 1) = n × e² ÷ (n − 1). On divise par n : σ² ≥ e² ÷ (n − 1), d'où z² = e² ÷ σ² ≤ n − 1.
 
 **Exemple.** 310, 320, 330, 340, 350, 350, 360, 370, 380, 3 500 g : Q₁ = 330, Q₃ = 370, limites 270 et 430, donc 3 500 est atypique. Pourtant z = 2 839 ÷ 946,6 ≈ 2,999 < 3.
 
@@ -24,7 +24,7 @@ Parcours statistique, vidéo 10 · Compétences S2.09 et S3.01 · Prérequis : v
 
 Toujours écrire ce qu'on a fait. Dans le doute, donner les résultats avec et sans la valeur.
 
-**Mettre la moyenne à jour.** x remplacé par y : x̄ + (y − x) ÷ n. x retiré : (n x̄ − x) ÷ (n − 1).
+**Mettre la moyenne à jour.** La somme vaut n × x̄. x remplacé par y : (n × x̄ − x + y) ÷ n = x̄ + (y − x) ÷ n. x retiré : (n × x̄ − x) ÷ (n − 1).
 Exemple : 661 + (350 − 3 500) ÷ 10 = 346 g ; la médiane reste à 350 g.
 
 ## 3. Comparer des groupes

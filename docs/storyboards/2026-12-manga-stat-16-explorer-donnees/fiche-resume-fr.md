@@ -36,9 +36,15 @@ Coûts en milliers de francs CFA. Une correction se justifie toujours en retourn
 
 **La route ou l'âge ?** La zone Route coûte 160 en moyenne, la zone Ville 80. Mais ses taxis ont 7 ans en moyenne, contre 3 : la part liée à l'âge est 20 × (7 − 3) = 80. À âge égal, il ne reste aucun écart.
 
-**Démonstration.** Avec le résidu e = y − (ax + b), la moyenne d'un groupe est ȳ = a x̄ + b + ē. En soustrayant les deux groupes, b disparaît :
+**Démonstration.**
 
-ȳ(B) − ȳ(A) = a (x̄(B) − x̄(A)) + (ē(B) − ē(A)), soit : écart brut = part liée à x + écart à x égal.
+1. Pour chaque individu, le résidu est e = y − (a × x + b), donc y = a × x + b + e.
+2. On additionne pour les n individus du groupe : Σy = a × Σx + n × b + Σe (a est en facteur, b apparaît n fois).
+3. On divise par n : ȳ = a × x̄ + b + ē.
+4. On écrit cette égalité pour les groupes A et B, puis on soustrait : ȳ(B) − ȳ(A) = a × x̄(B) − a × x̄(A) + (b − b) + (ē(B) − ē(A)).
+5. Comme b − b = 0, avec a en facteur : **ȳ(B) − ȳ(A) = a × (x̄(B) − x̄(A)) + (ē(B) − ē(A))**, soit écart brut = part liée à x + écart à x égal.
+
+Pour les taxis : ē(Ville) = 80 − (20 × 3 + 20) = 0 et ē(Route) = 160 − (20 × 7 + 20) = 0, donc 80 = 20 × 4 + 0.
 
 ## Erreurs fréquentes
 

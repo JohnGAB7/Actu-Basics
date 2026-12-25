@@ -21,7 +21,9 @@ Statistics path, video 11 · Skills S3.02 and S3.03 · Prerequisites: videos 5 a
 ## 2. Links and overall rates
 
 - **No link**: the same row percentages on every row. Each cell then equals row total × column total ÷ n (expected count).
-- **Overall rate** = sum of (group share × group rate). Example: 0.4 × 30 + 0.6 × 20 = 24%.
+  Proof: if the same proportion p holds on every row, cell = p × row total; adding up, column total = p × n, so p = column total ÷ n; replace p.
+- **Overall rate** = sum of (group share × group rate). Example: 0.4 × 30 + 0.6 × 20 = 12 + 12 = 24%.
+  Proof: favourable cases in a group = group count × group rate; add up and divide by n; group count ÷ n = group share. The shares add up to n ÷ n = 1.
 - **Mix effect**: the overall rate can change while no group rate changes, if the shares change.
 
 ## 3. Simpson's paradox
@@ -35,7 +37,9 @@ Statistics path, video 11 · Skills S3.02 and S3.03 · Prerequisites: videos 5 a
 | Total | 58% | 72% |
 | Standardised rate, half and half | 70% | 60% |
 
-**Proof.** With the same shares w and 1 − w, the difference of the totals is w × (difference in group 1) + (1 − w) × (difference in group 2): it is positive. So a reversal always comes from different shares.
+**Why straight lines?** With x = share of advanced students: Baobab = 50 × (1 − x) + 90 × x = 50 + 40 × x; Sunrise = 40 × (1 − x) + 80 × x = 40 + 40 × x. The gap is 10 points for every x.
+
+**Proof.** With the same shares w and 1 − w, the difference of the totals is w × (difference in group 1) + (1 − w) × (difference in group 2). Both differences are strictly positive, the shares are never negative and at least one is not zero (they add up to 1): the difference of the totals is strictly positive. So a reversal always comes from different shares.
 
 **Method.** Variable set before the choice and influencing the outcome: compare inside each group, or use a standardised rate. Variable that is a consequence of the choice: do not split by it.
 

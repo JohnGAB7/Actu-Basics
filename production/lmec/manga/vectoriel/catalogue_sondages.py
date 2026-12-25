@@ -38,8 +38,12 @@ def erreur_standard_n(d: dict) -> int:
 
 def sondages_repetes(d: dict) -> int:
     """Le même sondage recommencé : un point et sa marge à 95 % par sondage, en bleu si l'intervalle contient la vraie
-    proportion, en orange sinon. Étapes : axe et vraie valeur ; premier sondage ; tous les autres ; décompte."""
+    proportion, en orange sinon. `nom` (nom de l'axe) et `unite` (« portefeuille »…, à la place de « sondage ») sont facultatifs.
+    Étapes : axe et vraie valeur ; premier sondage ; tous les autres ; décompte."""
     _exiger(d, "p", "n", "oui", "axe")
+    for cle in ("nom", "unite"):
+        if cle in d and (not isinstance(d[cle], str) or not d[cle].strip()):
+            raise PageInvalide(f"vecto sondages_repetes : `{cle}` doit être un texte non vide")
     _axe(d["axe"], "des pourcentages")
     if not 0 < d["p"] < 1 or not 5 <= len(d["oui"]) <= 24:
         raise PageInvalide("vecto sondages_repetes : p entre 0 et 1, 5 à 24 sondages")

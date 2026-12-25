@@ -3,6 +3,7 @@
 Structure, traduction anglaise, chiffres recalculés indépendamment et exercices de code vérifiés contre un corrigé.
 """
 import importlib
+import re
 from contextlib import contextmanager
 from fractions import Fraction
 from math import comb, isclose
@@ -1129,3 +1130,208 @@ def test_excel_5_01_s06_calcul():
                         "total": _xl5_somme(t, 3), "plage": _xl5_somme(avant, 3)})
     q = _etape("excel", "xl-5-01/s06", "quiz")["questions"]
     assert q[2]["options"][q[2]["reponse"]] == f"{_xl5_somme(t, 3, region='Est'):,.0f} €".replace(",", " ")
+
+
+# --- Niveau 1 d'Excel (JG, 25/12/2026 : le site Excel migré dans le parcours) : chiffres recalculés.
+def _xl1(n):
+    calc = _etape("excel", f"xl-1-0{n}/s01", "calcul")
+    return calc, {c["cle"]: c["valeur"] for c in calc["champs"]}
+
+
+def _colonne(lettres):
+    k = 0
+    for c in lettres:
+        k = 26 * k + ord(c) - 64
+    return k
+
+
+def _plage(adresse):
+    (c1, l1), (c2, l2) = [re.fullmatch(r"([A-Z]+)(\d+)", x).groups() for x in adresse.split(":")]
+    return _colonne(c2) - _colonne(c1) + 1, int(l2) - int(l1) + 1
+
+
+def test_excel_1_01_calcul():
+    calc, v = _xl1(1)
+    assert v == {"col_d5": _colonne("D"), "ligne_d5": 5, "col_b3": _colonne("B"), "somme": 10 + 20 + 30}
+
+
+def test_excel_1_02_calcul():
+    calc, v = _xl1(2)
+    cols, lignes = _plage("A1:G10")
+    assert v == {"cols": cols, "lignes": lignes, "cellules": cols * lignes, "b2d6": _plage("B2:D6")[0] * _plage("B2:D6")[1]}
+    q = _etape("excel", "xl-1-02/s01", "quiz")["questions"]
+    assert q[2]["options"][q[2]["reponse"]] == str(_plage("A1:C4")[0] * _plage("A1:C4")[1])
+
+
+def test_excel_1_03_calcul():
+    calc, v = _xl1(3)
+    assert calc["donnees"]["lignes"][1][2] == "Stylo" and calc["donnees"]["lignes"][1][3] == "45"
+    assert v == {"apres": 46, "annule": 45, "colonnes": len(calc["donnees"]["entetes"]), "lignes": 1 + 9}
+
+
+def test_excel_1_04_calcul():
+    calc, v = _xl1(4)
+    assert isclose(v["a"], 0.05 * 100) and isclose(v["b"], 5 * 100) and isclose(v["c"], 0.15 * 100) and isclose(v["d"], 2.3456 * 100)
+
+
+def test_excel_1_05_calcul():
+    calc, v = _xl1(5)
+    serie = lambda a, b, k: a + (k - 1) * (b - a)
+    assert v == {"a5": serie(1, 2, 5), "b6": serie(5, 10, 6), "visibles": 7 - 1, "donnees": 7}
+
+
+def test_excel_1_06_calcul():
+    calc, v = _xl1(6)
+    assert isclose(v["brut"], 3 * 4.50) and isclose(v["taux"], 3 * 4.50 * 1.10)
+    assert isclose(v["e2"], 12 * 4.90) and isclose(v["f2"], 12 * 4.90 * 1.10, abs_tol=0.005)
+
+
+def test_excel_1_07_calcul():
+    calc, v = _xl1(7)
+    lignes = [(_nombre(l[3]), _nombre(l[4]), _nombre(l[5])) for l in calc["donnees"]["lignes"]]
+    nets = [q * p * (1 - r) for q, p, r in lignes]
+    assert isclose(v["brut2"], lignes[0][0] * lignes[0][1])
+    for cle, net in zip(("net2", "net3", "net4"), nets):
+        assert isclose(v[cle], round(net, 2), abs_tol=1e-9), cle
+
+
+def test_excel_2_06_s01_calcul():
+    """=SI(C=0;0;B/C) ligne par ligne, et la fausse parade =B2/(C2+1)."""
+    calc = _etape("excel", "xl-2-06/s01", "calcul")
+    lignes = [[_nombre(x) for x in l[1:]] for l in calc["donnees"]["lignes"]]
+    si = [0 if c == 0 else b / c for b, c in lignes]
+    attendu = {"l2": si[0], "l3": si[1], "l4": si[2], "faux": lignes[0][0] / (lignes[0][1] + 1)}
+    for champ in calc["champs"]:
+        assert isclose(champ["valeur"], attendu[champ["cle"]], abs_tol=1e-9), champ["cle"]
+
+
+def test_excel_niveaux_2_a_4_fiches_sans_ancien_site():
+    """JG, 25/12/2026 : chaque leçon migrée a sa fiche autonome, et plus aucun renvoi vers l'ancien site Excel."""
+    import yaml
+    racine = c.RACINE / "contenus" / "excel"
+    plan = yaml.safe_load((racine / "parcours.yaml").read_text(encoding="utf-8"))
+    for domaine in plan["domaines"]:
+        for module in domaine["modules"]:
+            if module.get("seances"):
+                assert not module.get("ressources"), module["id"]
+    for fichier in racine.rglob("xl-[234]-*/s01.yaml"):
+        texte = fichier.read_text(encoding="utf-8")
+        assert "Actu-Basics-Excel/" not in texte, fichier
+        if "/en/" not in str(fichier):
+            assert yaml.safe_load(texte)["fiche"]["statut"] == "prete", fichier
+
+
+def _xl3(k):
+    calc = _etape("excel", f"xl-3-0{k}/s01", "calcul")
+    return calc, {ch["cle"]: ch["valeur"] for ch in calc["champs"]}
+
+
+def _xl3_ventes(calc):
+    """Lignes (conseiller, région, produit, prime) de la table commune du Niveau 3."""
+    return [(l[1], l[2], l[3], _nombre(l[4])) for l in calc["donnees"]["lignes"]]
+
+
+def test_excel_3_01_calcul():
+    calc, v = _xl3(1)
+    t = _xl3_ventes(calc)
+    ordre = sorted(t, key=lambda r: -r[3])
+    auto = [r[3] for r in t if r[2] == "Auto"]
+    assert v == {"rang": [r[0] for r in ordre].index("Farid") + 1, "visibles": len(auto), "sous_total": sum(auto), "somme": sum(r[3] for r in t)}
+
+
+def test_excel_3_02_calcul():
+    calc, v = _xl3(2)
+    p = [r[3] for r in _xl3_ventes(calc)]
+    assert isclose(v["awa"], p[0] * 0.05) and isclose(v["commissions"], sum(x * 0.05 for x in p))
+    assert v["total"] == sum(p) + 2200 and v["lignes"] == len(p) + 1
+
+
+def test_excel_3_03_calcul():
+    calc, v = _xl3(3)
+    p = [r[3] for r in _xl3_ventes(calc)]
+    assert v == {"sup3000": sum(x > 3000 for x in p), "sup3500": sum(x > 3500 for x in p), "inf2000": sum(x < 2000 for x in p), "sup2900": sum(x >= 2900 for x in p)}
+
+
+def test_excel_3_04_calcul():
+    calc, v = _xl3(4)
+    vals = [_nombre(l[1].replace("−", "-")) for l in calc["donnees"]["lignes"]]
+    ok = [x for x in vals if x == int(x) and 0 <= x <= 50]
+    assert v == {"valides": len(ok), "cercles": len(vals) - len(ok), "somme": sum(ok)}
+
+
+def test_excel_3_05_calcul():
+    calc, v = _xl3(5)
+    t = _xl3_ventes(calc)
+    total = sum(r[3] for r in t)
+    part = lambda reg: 100 * sum(r[3] for r in t if r[1] == reg) / total
+    assert abs(v["nord"] - part("Nord")) <= 0.01 and abs(v["est"] - part("Est")) <= 0.01 and abs(v["sud"] - part("Sud")) <= 0.01
+    assert v["rapport"] == (4100 - 1400) / (1500 - 1400)
+
+
+def test_excel_3_06_calcul():
+    calc, v = _xl3(6)
+    lignes = [(l[0], l[2]) for l in calc["donnees"]["lignes"]]
+    nombres = [_nombre(p) for _, p in lignes if not p.startswith("'")]
+    uniques = list(dict.fromkeys(lignes))
+    assert v == {"somme_avant": sum(nombres), "nb_avant": len(nombres), "lignes_apres": len(uniques), "total_apres": sum(_nombre(p.lstrip("'")) for _, p in uniques)}
+
+
+def _xl4(k):
+    calc = _etape("excel", f"xl-4-0{k}/s01", "calcul")
+    return calc, {ch["cle"]: ch["valeur"] for ch in calc["champs"]}
+
+
+def _xl4_primes(calc):
+    """Code -> prime de la liste des conseillers (E4.01, E4.02)."""
+    return {l[1]: _nombre(l[3]) for l in calc["donnees"]["lignes"]}
+
+
+def test_excel_4_01_calcul():
+    calc, v = _xl4(1)
+    p = _xl4_primes(calc)
+    recherchex = lambda code, defaut=None: p.get(code, defaut)
+    assert v == {"c03": recherchex("C03"), "c05": recherchex("C05"), "c09": recherchex("C09", 0), "somme": recherchex("C01") + recherchex("C04")}
+
+
+def test_excel_4_02_calcul():
+    calc, v = _xl4(2)
+    codes = [l[1] for l in calc["donnees"]["lignes"]]
+    primes = [_nombre(l[3]) for l in calc["donnees"]["lignes"]]
+    equiv = lambda x, plage: plage.index(x) + 1
+    assert v == {"index2": primes[1], "equiv": equiv("C04", codes), "duo": primes[equiv("C05", codes) - 1], "pos": equiv(4100, primes)}
+
+
+def _xl4_contrats(calc):
+    return [(l[1], _nombre(l[2])) for l in calc["donnees"]["lignes"]]
+
+
+def test_excel_4_03_calcul():
+    calc, v = _xl4(3)
+    t = _xl4_contrats(calc)
+    auto = [p for prod, p in t if prod == "Auto"]
+    assert v == {"auto": sum(auto), "nb_auto": len(auto), "auto1000": sum(p for p in auto if p >= 1000),
+                 "nb1500": sum(p >= 1500 for _, p in t), "moyenne": sum(auto) / len(auto)}
+
+
+def test_excel_4_04_calcul():
+    calc, v = _xl4(4)
+    refs = [l[1] for l in calc["donnees"]["lignes"]]
+    assert v == {"nbcar": len(refs[0]), "annee": int(refs[1][4:8]), "numero": int(refs[0][-4:]), "somme": sum(int(r[-4:]) for r in refs)}
+
+
+def test_excel_4_05_calcul():
+    import calendar
+    from datetime import date
+    calc, v = _xl4(5)
+    serie_2026 = int(calc["donnees"]["lignes"][0][1])
+    j, m, a = map(int, calc["donnees"]["lignes"][1][1].split("/"))
+    effet = date(a, m, j)
+    fin = calendar.monthrange(a, m)[1]
+    assert v == {"serie": serie_2026 + (effet - date(2026, 1, 1)).days, "jours": (date(a + 1, m, j) - effet).days, "fin": fin, "reste": fin - j}
+
+
+def test_excel_4_06_calcul():
+    calc, v = _xl4(6)
+    t = _xl4_contrats(calc)
+    auto = sorted((p for prod, p in t if prod == "Auto"), reverse=True)
+    assert v == {"unique": len({prod for prod, _ in t}), "filtre": len(auto), "premier": auto[0], "dernier": auto[-1]}

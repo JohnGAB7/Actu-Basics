@@ -156,6 +156,7 @@ pages:
     titre: {fr: "EXEMPLE 1.1", en: "EXAMPLE 1.1"}
     sous_titre: {fr: "le coefficient de corrélation", en: "the correlation coefficient"}
     taille: 90
+    ecriture: main
     lignes:
       - {largeur: 1270, tex: '\mathrm{cov}(x,y)=\dfrac{60+20+20+60+20+60+60+20}{8}=40', a: [0, 0.2]}
       - {largeur: 1270, tex: '\sigma_x^2=\dfrac{900+400+100+400+100+400+900+400}{8}=450', a: [1, 0.2]}
@@ -284,6 +285,7 @@ pages:
       fr: "Accidents, avec stage : débutants 20/100, experts 20/400.\nSans stage : débutants 80/400, experts 5/100.\nLe stage réduit-il les accidents ?"
       en: "With training: beginners 20/100, experts 20/400.\nWithout training: beginners 80/400, experts 5/100.\nDoes the training reduce accidents?"
     taille: 70
+    ecriture: main
     lignes:
       - {largeur: 720, tex: {fr: '\text{avec : }\dfrac{20+20}{100+400}=\dfrac{40}{500}=8\ \%', en: '\text{with: }\dfrac{20+20}{100+400}=\dfrac{40}{500}=8\%'}, a: [1, 0.2]}
       - {largeur: 720, tex: {fr: '\text{sans : }\dfrac{80+5}{400+100}=\dfrac{85}{500}=17\ \%', en: '\text{without: }\dfrac{80+5}{400+100}=\dfrac{85}{500}=17\%'}, a: [2, 0.2]}
@@ -340,9 +342,9 @@ pages:
     sous_titre: {fr: "droite des moindres carrés", en: "least squares line"}
     taille_texte: 44
     hypotheses:
-      fr: "Soit n points de coordonnées x et y, et une droite d'équation y = ax + b.\nRésidu d'un point : valeur y observée moins valeur sur la droite.\nLa droite des moindres carrés rend minimale la somme des carrés des résidus."
-      en: "Let there be n points with coordinates x and y, and a line y = ax + b.\nResidual of a point: observed value y minus the value on the line.\nThe least squares line makes the sum of squared residuals as small as possible."
-    formule: 'S(a,b)=\sum_{i=1}^{n}\left(y_i-(a\,x_i+b)\right)^2'
+      fr: "Soit n points de coordonnées x et y, et une droite d'équation y = a × x + b.\nRésidu d'un point : valeur y observée moins valeur sur la droite.\nLa droite des moindres carrés rend minimale la somme des carrés des résidus."
+      en: "Let there be n points with coordinates x and y, and a line y = a × x + b.\nResidual of a point: observed value y minus the value on the line.\nThe least squares line makes the sum of squared residuals as small as possible."
+    formule: 'S(a,b)=\sum_{i=1}^{n}\left(y_i-(a\times x_i+b)\right)^2'
     lecture: {fr: "Les écarts sont verticaux, dans l'unité de y", en: "The gaps are vertical, in the unit of y"}
     voix:
       fr: ["Définition. On a n points, et une droite d'équation y égale a x plus b. Le résidu d'un point est la valeur observée, moins la valeur lue sur la droite. La droite des moindres carrés est celle qui rend minimale la somme des carrés des résidus.",
@@ -384,7 +386,7 @@ pages:
     hypotheses:
       fr: "Si la variance de x n'est pas nulle, il existe une seule droite des moindres carrés.\nSa pente est la covariance divisée par la variance de x.\nElle passe par le point moyen, ce qui donne b."
       en: "If the variance of x is not zero, there is exactly one least squares line.\nIts slope is the covariance divided by the variance of x.\nIt passes through the mean point, which gives b."
-    formule: 'a=\dfrac{\mathrm{cov}(x,y)}{\sigma_x^2}=r\,\dfrac{\sigma_y}{\sigma_x}\qquad b=\bar{y}-a\,\bar{x}'
+    formule: 'a=\dfrac{\mathrm{cov}(x,y)}{\sigma_x^2}=r\times\dfrac{\sigma_y}{\sigma_x}\qquad b=\bar{y}-a\times\bar{x}'
     lecture: {fr: "D'abord la pente a, ensuite b avec le point moyen", en: "First the slope a, then b with the mean point"}
     voix:
       fr: ["Voici la formule. Si la variance de x n'est pas nulle, il existe une seule droite des moindres carrés. Sa pente a est la covariance de x et y, divisée par la variance de x. Et elle passe par le point moyen.",
@@ -392,50 +394,137 @@ pages:
       en: ["Here is the formula. If the variance of x is not zero, there is exactly one least squares line. Its slope a is the covariance of x and y, divided by the variance of x. And it passes through the mean point.",
            "The slope can also be written as r, times the standard deviation of y, divided by the standard deviation of x. Then b is the mean of y, minus a times the mean of x. The covariance and the variance are both divided by n. So the slope is the same if we divide by n minus one everywhere."]
 
-  - type: calcul
+  # Démonstrations à la craie, étape par étape (DEC-119, DEC-120 ; reprise du 25/12/2026)
+  - type: demonstration
+    titre: {fr: "DÉMONSTRATION 1", en: "PROOF 1"}
+    sous_titre: {fr: "couper le résidu en deux", en: "splitting the residual"}
+    enonce: {fr: "La pente a est fixée. On cherche le meilleur b.", en: "The slope a is fixed. We look for the best b."}
+    lignes:
+      - {tex: 'z_i=y_i-a\times x_i'}
+      - {tex: 'y_i-(a\times x_i+b)=(y_i-a\times x_i)-b=z_i-b'}
+      - {tex: 'z_i-b=(z_i-\bar{z})+(\bar{z}-b)'}
+      - {tex: '(z_i-b)^2=(z_i-\bar{z})^2+2\times(z_i-\bar{z})\times(\bar{z}-b)+(\bar{z}-b)^2'}
+    voix:
+      fr: ["Démontrons cette formule en trois temps, sans aucune dérivée. D'abord, on fixe la pente a, et on cherche le meilleur b.",
+           "Pour chaque point, on pose z égale y moins a fois x. C'est un simple nom, pour alléger l'écriture.",
+           "Le résidu est y, moins la valeur lue sur la droite. On enlève la parenthèse, donc b est aussi retranché. Le résidu devient z moins b.",
+           "Ensuite, on retire la moyenne de z, et on l'ajoute aussitôt. Rien ne change, mais le résidu est coupé en deux morceaux.",
+           "On élève au carré, avec l'identité remarquable du carré d'une somme. On obtient le premier carré, plus deux fois le produit, plus le second carré."]
+      en: ["Let us prove this formula in three steps, without any derivative. First, we fix the slope a, and we look for the best b.",
+           "For each point, we set z equals y minus a times x. It is just a name, to keep the writing short.",
+           "The residual is y, minus the value read on the line. We remove the brackets, so b is subtracted too. The residual becomes z minus b.",
+           "Next, we subtract the mean of z, and we add it back at once. Nothing changes, but the residual is now split into two pieces.",
+           "We square, using the expansion of the square of a sum. We get the first square, plus twice the product, plus the second square."]
+
+  - type: demonstration
     titre: {fr: "DÉMONSTRATION 1", en: "PROOF 1"}
     sous_titre: {fr: "la droite passe par le point moyen", en: "the line passes through the mean point"}
-    cartouche: {fr: "On fixe la pente a, et on pose z = y − ax pour chaque point.", en: "Fix the slope a, and set z = y − ax for each point."}
-    taille: 70
+    enonce: {fr: "On additionne ces carrés sur les n points.", en: "We add these squares over the n points."}
     lignes:
-      - {largeur: 1100, tex: 'y_i-a\,x_i-b=z_i-b=(z_i-\bar{z})+(\bar{z}-b)', a: [1, 0.2]}
-      - {largeur: 1260, tex: 'S=\sum(z_i-\bar{z})^2+2\,(\bar{z}-b)\sum(z_i-\bar{z})+n\,(\bar{z}-b)^2', a: [2, 0.2]}
-      - {largeur: 460, tex: '\sum(z_i-\bar{z})=0', a: [3, 0.1]}
-      - {largeur: 700, tex: 'S=\sum(z_i-\bar{z})^2+n\,(\bar{z}-b)^2', a: [3, 0.6]}
-    resultat: {tex: 'b=\bar{z}=\bar{y}-a\,\bar{x}', a: [4, 0.4]}
+      - {tex: 'S=\sum(z_i-\bar{z})^2+2\times(\bar{z}-b)\times\sum(z_i-\bar{z})+n\times(\bar{z}-b)^2'}
+      - {tex: '\sum(z_i-\bar{z})=\sum z_i-n\times\bar{z}=n\times\bar{z}-n\times\bar{z}=0'}
+      - {tex: 'S=\sum(z_i-\bar{z})^2+n\times(\bar{z}-b)^2'}
+      - {tex: '\bar{z}=\left(\sum y_i-a\times\sum x_i\right)\div n=\bar{y}-a\times\bar{x}'}
+      - {tex: 'b=\bar{z}=\bar{y}-a\times\bar{x}', encadre: true}
     voix:
-      fr: ["Démontrons cette formule en deux temps, sans aucune dérivée. D'abord, on fixe la pente a, et on cherche le meilleur b. Pour chaque point, on pose z égale y moins a x.",
-           "Le résidu devient z moins b. On ajoute et on retire la moyenne de z. Cela fait deux morceaux, z moins sa moyenne, et la moyenne moins b.",
-           "On élève au carré avec l'identité remarquable, et on additionne sur les n points. On obtient trois termes, le premier carré, le double produit, et n fois le second carré.",
-           "Or la somme des écarts à la moyenne vaut toujours zéro. Le double produit disparaît, et il reste deux termes.",
-           "Le premier ne dépend pas de b. Le second est un carré, il est positif ou nul, et il s'annule quand b égale la moyenne de z. Donc b égale la moyenne de y, moins a fois la moyenne de x. La droite passe bien par le point moyen."]
-      en: ["Let us prove this formula in two steps, without any derivative. First, we fix the slope a, and we look for the best b. For each point, we set z equals y minus a x.",
-           "The residual becomes z minus b. We add and subtract the mean of z. That makes two pieces, z minus its mean, and the mean minus b.",
-           "We expand the square of this sum, and we add over the n points. We get three terms, the first square, the double product, and n times the second square.",
-           "But the sum of the gaps to the mean is always zero. The double product disappears, and two terms remain.",
-           "The first one does not depend on b. The second is a square, it is positive or zero, and it vanishes when b equals the mean of z. So b equals the mean of y, minus a times the mean of x. The line does pass through the mean point."]
+      fr: ["On additionne maintenant ces carrés sur les n points. La somme s'appelle S.",
+           "La moyenne de z moins b est la même pour tous les points. Elle sort donc de la somme du milieu, et son carré est compté n fois.",
+           "La somme des écarts à la moyenne vaut zéro, on l'a montré dans la vidéo sept. En effet, la somme des z est égale à n fois leur moyenne. On retire n fois la moyenne, et il ne reste rien.",
+           "Le terme du milieu disparaît. Le premier terme ne dépend pas de b. Le second est un carré, positif ou nul. La somme est donc la plus petite quand il s'annule, c'est-à-dire quand b égale la moyenne de z.",
+           "Calculons cette moyenne. On additionne les y moins a fois x, et on divise par n. Comme a est le même partout, on obtient la moyenne de y, moins a fois la moyenne de x.",
+           "Voilà le meilleur b. Si x est à sa moyenne, la droite donne exactement la moyenne de y. Elle passe donc par le point moyen."]
+      en: ["Now we add these squares over the n points. We call this sum S.",
+           "The mean of z minus b is the same for every point. So it comes out of the middle sum, and its square is counted n times.",
+           "The sum of the deviations from the mean is zero, as we showed in video seven. Indeed, the sum of the z values equals n times their mean. We subtract n times the mean, and nothing is left.",
+           "The middle term disappears. The first term does not depend on b. The second one is a square, positive or zero. So the sum is smallest when it vanishes, that is, when b equals the mean of z.",
+           "Let us compute this mean. We add up the values y minus a times x, and we divide by n. Since a is the same everywhere, we get the mean of y, minus a times the mean of x.",
+           "Here is the best b. When x is at its mean, the line gives exactly the mean of y. So it passes through the mean point."]
 
-  - type: calcul
+  - type: demonstration
+    titre: {fr: "DÉMONSTRATION 2", en: "PROOF 2"}
+    sous_titre: {fr: "le résidu selon la pente", en: "the residual as a function of the slope"}
+    enonce: {fr: "On remplace b. Écarts aux moyennes : u pour x, v pour y.", en: "We replace b. Deviations from the means: u for x, v for y."}
+    lignes:
+      - {tex: 'y_i-(a\times x_i+b)=y_i-a\times x_i-\bar{y}+a\times\bar{x}'}
+      - {tex: '=(y_i-\bar{y})-a\times(x_i-\bar{x})=v_i-a\times u_i'}
+      - {tex: '(v_i-a\times u_i)^2=v_i^2-2\times a\times u_i\times v_i+a^2\times u_i^2'}
+    voix:
+      fr: ["Deuxième temps, la pente. On note u l'écart de x à sa moyenne, et v l'écart de y à sa moyenne.",
+           "Dans le résidu, on remplace b par la valeur trouvée, la moyenne de y moins a fois la moyenne de x. Attention aux signes, moins par moins donne plus.",
+           "On regroupe les y ensemble, puis les x, en mettant a en facteur. Le résidu s'écrit v moins a fois u.",
+           "On élève au carré, avec l'identité remarquable du carré d'une différence."]
+      en: ["Second step, the slope. We call u the deviation of x from its mean, and v the deviation of y from its mean.",
+           "In the residual, we replace b by the value we found, the mean of y minus a times the mean of x. Watch the signs, minus times minus gives plus.",
+           "We group the y terms together, then the x terms, with a as a common factor. The residual is v minus a times u.",
+           "We square, using the expansion of the square of a difference."]
+
+  - type: demonstration
+    titre: {fr: "DÉMONSTRATION 2", en: "PROOF 2"}
+    sous_titre: {fr: "la somme selon la pente", en: "the sum as a function of the slope"}
+    enonce: {fr: "On additionne sur les n points, puis on divise par n.", en: "We add over the n points, then we divide by n."}
+    lignes:
+      - {tex: 'S=\sum v_i^2-2\times a\times\sum(u_i\times v_i)+a^2\times\sum u_i^2'}
+      - {tex: '\dfrac{S}{n}=\dfrac{\sum v_i^2}{n}-2\times a\times\dfrac{\sum(u_i\times v_i)}{n}+a^2\times\dfrac{\sum u_i^2}{n}'}
+      - {tex: '\dfrac{S}{n}=\sigma_y^2-2\times a\times\mathrm{cov}(x,y)+a^2\times\sigma_x^2'}
+    voix:
+      fr: ["On additionne maintenant sur les n points, pour retrouver la somme S.",
+           "Le nombre a est le même pour tous les points. Il sort donc des sommes, et il en reste trois.",
+           "On divise tout par n. Cela ne change pas la meilleure pente, car n est fixe et positif. Chaque somme devient une moyenne.",
+           "On reconnaît trois moyennes déjà vues. La moyenne des v au carré est la variance de y, et celle des u au carré, la variance de x, comme dans la vidéo neuf. La moyenne des produits est la covariance de la vidéo treize."]
+      en: ["Now we add over the n points, to get back the sum S.",
+           "The number a is the same for every point. So it comes out of the sums, and three sums remain.",
+           "We divide everything by n. This does not change the best slope, because n is fixed and positive. Each sum becomes a mean.",
+           "We recognise three means we already know. The mean of v squared is the variance of y, and the mean of u squared is the variance of x, as in video nine. The mean of the products is the covariance from video thirteen."]
+
+  - type: demonstration
     titre: {fr: "DÉMONSTRATION 2", en: "PROOF 2"}
     sous_titre: {fr: "la meilleure pente", en: "the best slope"}
-    cartouche: {fr: "On pose u = x − moyenne de x, et v = y − moyenne de y.", en: "Set u = x − mean of x, and v = y − mean of y."}
-    taille: 70
+    enonce: {fr: "On appelle k la covariance divisée par la variance de x.", en: "We call k the covariance divided by the variance of x."}
     lignes:
-      - {largeur: 1240, tex: 'S(a)=\sum(v_i-a\,u_i)^2=\sum v_i^2-2a\sum u_i v_i+a^2\sum u_i^2', a: [1, 0.2]}
-      - {largeur: 900, tex: '\dfrac{S(a)}{n}=\sigma_y^2-2a\,\mathrm{cov}(x,y)+a^2\,\sigma_x^2', a: [2, 0.2]}
-      - {largeur: 930, tex: '\dfrac{S(a)}{n}=\sigma_x^2\left(a-\dfrac{\mathrm{cov}(x,y)}{\sigma_x^2}\right)^2+\sigma_y^2-\dfrac{\mathrm{cov}(x,y)^2}{\sigma_x^2}', a: [3, 0.2]}
-    resultat: {tex: 'a=\dfrac{\mathrm{cov}(x,y)}{\sigma_x^2}', a: [4, 0.4], x: 1240, y: 945}
+      - {tex: '\mathrm{cov}(x,y)=k\times\sigma_x^2'}
+      - {tex: 'S\div n=\sigma_x^2\times(a^2-2\times a\times k)+\sigma_y^2'}
+      - {tex: 'a^2-2\times a\times k=(a-k)^2-k^2'}
+      - {tex: 'S\div n=\sigma_x^2\times(a-k)^2+\sigma_y^2-k^2\times\sigma_x^2'}
+      - {tex: 'a=k=\mathrm{cov}(x,y)\div\sigma_x^2', encadre: true}
+    largeur_croquis: 420
+    croquis:
+      - {forme: axes, a: [4, 0.05]}
+      - {forme: courbe, points: [[8, 92], [20, 60], [32, 38], [44, 26], [52, 24], [60, 26], [72, 38], [84, 60], [96, 92]], couleur: bleu, a: [4, 0.2]}
+      - {forme: segment, de: [52, 0], vers: [52, 24], pointille: true, a: [5, 0.1]}
+      - {forme: cercle, centre: [52, 24], rayon: 3, plein: true, couleur: jaune, a: [5, 0.2]}
+      - {forme: texte, texte: {fr: "k", en: "k"}, position: [58, 9], couleur: jaune, a: [5, 0.25]}
+      - {forme: texte, texte: {fr: "a", en: "a"}, position: [98, 9], a: [4, 0.15]}
     voix:
-      fr: ["Deuxième temps, la pente. Avec ce choix de b, le résidu s'écrit v moins a fois u, où u et v sont les écarts de x et de y à leurs moyennes.",
-           "On développe le carré, et on additionne sur tous les points. La somme des v au carré, moins deux a fois la somme des produits u v, plus a au carré fois la somme des u au carré.",
-           "On divise tout par n. On reconnaît la variance de y, la covariance, et la variance de x. C'est un polynôme du second degré en a, d'où la parabole de tout à l'heure.",
-           "On met ce polynôme sous forme canonique. La variance de x, fois le carré de a moins covariance sur variance de x, plus un reste qui ne dépend pas de a.",
-           "Le carré est positif ou nul. Il s'annule pour une seule valeur, a égale la covariance divisée par la variance de x. C'est la formule annoncée."]
-      en: ["Second step, the slope. With this choice of b, the residual is v minus a times u, where u and v are the gaps of x and y to their means.",
-           "We expand the square, and we add over all the points. The sum of v squared, minus two a times the sum of the products u v, plus a squared times the sum of u squared.",
-           "We divide everything by n. We recognise the variance of y, the covariance, and the variance of x. It is a quadratic in a, hence the parabola we saw earlier.",
-           "We complete the square. The variance of x, times the square of a minus covariance over variance of x, plus a remainder that does not depend on a.",
-           "The square is positive or zero. It vanishes for one value only, a equals the covariance divided by the variance of x. That is the formula we announced."]
+      fr: ["Il reste à trouver la valeur de a qui rend cette expression la plus petite. On appelle k la covariance, divisée par la variance de x.",
+           "La covariance est donc égale à k fois la variance de x. On remplace la covariance par ce produit.",
+           "La variance de x apparaît alors dans deux termes. On la met en facteur, et la variance de y reste à part.",
+           "Regardons la parenthèse. Le carré de a moins k vaut a au carré, moins deux fois a fois k, plus k au carré. Il y a un k au carré en trop, on le retire.",
+           "On remplace la parenthèse, et on distribue la variance de x. Seul le premier terme dépend encore de a. C'est la parabole de tout à l'heure.",
+           "La variance de x est positive, et un carré n'est jamais négatif. Le minimum est donc atteint quand a égale k, et seulement là. La meilleure pente est la covariance, divisée par la variance de x."]
+      en: ["We still need the value of a that makes this expression smallest. We call k the covariance, divided by the variance of x.",
+           "So the covariance equals k times the variance of x. We replace the covariance by this product.",
+           "The variance of x now appears in two terms. We factor it out, and the variance of y stays on its own.",
+           "Look at the brackets. The square of a minus k is a squared, minus two times a times k, plus k squared. There is one k squared too many, so we subtract it.",
+           "We replace the brackets, and we distribute the variance of x. Only the first term still depends on a. This is the parabola we saw earlier.",
+           "The variance of x is positive, and a square is never negative. So the minimum is reached when a equals k, and only there. The best slope is the covariance, divided by the variance of x."]
+
+  - type: demonstration
+    titre: {fr: "DÉMONSTRATION 3", en: "PROOF 3"}
+    sous_titre: {fr: "la pente à partir de r", en: "the slope from r"}
+    enonce: {fr: "On part de la définition de r, vue dans la vidéo 13.", en: "We start from the definition of r, seen in video 13."}
+    lignes:
+      - {tex: 'r=\dfrac{\mathrm{cov}(x,y)}{\sigma_x\times\sigma_y}\qquad\mathrm{cov}(x,y)=r\times\sigma_x\times\sigma_y'}
+      - {tex: 'a=\dfrac{\mathrm{cov}(x,y)}{\sigma_x^2}=\dfrac{r\times\sigma_x\times\sigma_y}{\sigma_x\times\sigma_x}'}
+      - {tex: 'a=r\times\dfrac{\sigma_y}{\sigma_x}', encadre: true}
+    voix:
+      fr: ["Troisième temps, la pente écrite avec la corrélation.",
+           "Dans la vidéo treize, on a défini r. C'est la covariance, divisée par le produit des deux écarts-types. On multiplie les deux côtés par ce produit. La covariance est égale à r, fois l'écart-type de x, fois l'écart-type de y.",
+           "On remplace la covariance dans la formule de la pente. La variance de x, c'est l'écart-type de x multiplié par lui-même.",
+           "On simplifie une fois par l'écart-type de x. La pente est égale à r, fois l'écart-type de y, divisé par l'écart-type de x. Les deux écritures sont démontrées."]
+      en: ["Third step, the slope written with the correlation.",
+           "In video thirteen, we defined r. It is the covariance, divided by the product of the two standard deviations. We multiply both sides by this product. The covariance equals r, times the standard deviation of x, times the standard deviation of y.",
+           "We replace the covariance in the slope formula. The variance of x is the standard deviation of x multiplied by itself.",
+           "We cancel the standard deviation of x once. The slope equals r, times the standard deviation of y, divided by the standard deviation of x. Both forms are now proven."]
 
   - type: tableau
     titre: {fr: "EXEMPLE 2.2", en: "EXAMPLE 2.2"}
@@ -466,10 +555,11 @@ pages:
   - type: calcul
     titre: {fr: "EXEMPLE 2.2", en: "EXAMPLE 2.2"}
     sous_titre: {fr: "la pente, puis b", en: "the slope, then b"}
+    ecriture: main
     lignes:
       - {largeur: 1000, tex: '\mathrm{cov}(x,y)=\dfrac{200}{5}=40\qquad \sigma_x^2=\dfrac{40}{5}=8', a: [0, 0.2]}
       - {largeur: 620, tex: 'a=\dfrac{\mathrm{cov}(x,y)}{\sigma_x^2}=\dfrac{40}{8}=5', a: [1, 0.2]}
-      - {largeur: 800, tex: 'b=\bar{y}-a\,\bar{x}=50-5\times 30=-100', a: [2, 0.2]}
+      - {largeur: 800, tex: 'b=\bar{y}-a\times\bar{x}=50-5\times 30=-100', a: [2, 0.2]}
     resultat: {tex: '\hat{y}=5\,x-100', a: [3, 0.2]}
     voix:
       fr: ["La covariance vaut deux cents divisé par cinq, soit quarante. La variance de x vaut quarante divisé par cinq, soit huit.",
@@ -487,7 +577,7 @@ pages:
     faux: {fr: 'a=r\approx 0{,}98', en: 'a=r\approx 0.98'}
     explication: {fr: '\text{r est sans unité, a est en jus par degré}', en: '\text{r has no unit, a is in juices per degree}'}
     cartouche: {fr: "Les deux ont le même signe, mais pas la même valeur.", en: "Both have the same sign, but not the same value."}
-    correction: {fr: 'a=r\,\dfrac{\sigma_y}{\sigma_x}\approx 0{,}98\times\dfrac{14{,}38}{2{,}83}\approx 5', en: 'a=r\,\dfrac{\sigma_y}{\sigma_x}\approx 0.98\times\dfrac{14.38}{2.83}\approx 5'}
+    correction: {fr: 'a=r\times\dfrac{\sigma_y}{\sigma_x}\approx 0{,}98\times\dfrac{14{,}38}{2{,}83}\approx 5', en: 'a=r\times\dfrac{\sigma_y}{\sigma_x}\approx 0.98\times\dfrac{14.38}{2.83}\approx 5'}
     voix:
       fr: ["Erreur fréquente, confondre la pente et la corrélation. Ici, r vaut environ zéro virgule quatre-vingt-dix-huit, et Lina l'écrit à la place de la pente.",
            "Le coefficient r n'a pas d'unité, et il reste entre moins un et un. La pente, elle, s'exprime en jus par degré. Pour passer de l'un à l'autre, on multiplie r par l'écart-type de y, et on divise par l'écart-type de x. On retrouve cinq."]
@@ -501,6 +591,7 @@ pages:
       fr: "Quatre livraisons à moto. Distance (km) : 2, 4, 6, 8.\nDurée (min) : 11, 15, 21, 29.\nTrouve la droite des moindres carrés."
       en: "Four motorbike deliveries. Distance (km): 2, 4, 6, 8.\nTime (min): 11, 15, 21, 29.\nFind the least squares line."
     taille: 66
+    ecriture: main
     lignes:
       - {largeur: 700, tex: '\bar{x}=\dfrac{20}{4}=5\qquad \bar{y}=\dfrac{76}{4}=19', a: [1, 0.2]}
       - {largeur: 1240, tex: '\mathrm{cov}(x,y)=\dfrac{24+4+2+30}{4}=15\qquad \sigma_x^2=\dfrac{9+1+1+9}{4}=5', a: [2, 0.2]}
@@ -522,8 +613,9 @@ pages:
     enonce:
       fr: "Âge x : moyenne 40, écart-type 10. Corrélation : 0,6.\nFrais y (milliers de F) : moyenne 200, écart-type 50.\nEstime les frais de santé à 50 ans."
       en: "Age x: mean 40, standard deviation 10. Correlation: 0.6.\nCosts y (thousand F): mean 200, standard deviation 50.\nEstimate the health costs at age 50."
+    ecriture: main
     lignes:
-      - {largeur: 700, tex: {fr: 'a=r\,\dfrac{\sigma_y}{\sigma_x}=0{,}6\times\dfrac{50}{10}=3', en: 'a=r\,\dfrac{\sigma_y}{\sigma_x}=0.6\times\dfrac{50}{10}=3'}, a: [1, 0.2]}
+      - {largeur: 700, tex: {fr: 'a=r\times\dfrac{\sigma_y}{\sigma_x}=0{,}6\times\dfrac{50}{10}=3', en: 'a=r\times\dfrac{\sigma_y}{\sigma_x}=0.6\times\dfrac{50}{10}=3'}, a: [1, 0.2]}
       - {largeur: 700, tex: 'b=200-3\times 40=80', a: [2, 0.2]}
       - {largeur: 700, tex: '\hat{y}=3\times 50+80', a: [3, 0.1]}
     resultat: {tex: '\hat{y}=230', a: [3, 0.4]}
@@ -562,7 +654,7 @@ pages:
     hypotheses:
       fr: "Pente a : écart moyen de y, selon la droite, quand x augmente d'une unité.\nPrédiction : la valeur lue sur la droite pour un x donné.\nExtrapoler : prédire pour un x hors de l'intervalle des données."
       en: "Slope a: average gap in y, along the line, when x increases by one unit.\nPrediction: the value read on the line for a given x.\nExtrapolating: predicting for an x outside the range of the data."
-    formule: {fr: '\hat{y}_i=a\,x_i+b\qquad e_i=y_i-\hat{y}_i', en: '\hat{y}_i=a\,x_i+b\qquad e_i=y_i-\hat{y}_i'}
+    formule: {fr: '\hat{y}_i=a\times x_i+b\qquad e_i=y_i-\hat{y}_i', en: '\hat{y}_i=a\times x_i+b\qquad e_i=y_i-\hat{y}_i'}
     lecture: {fr: "Résidu positif : le point est au-dessus de la droite", en: "Positive residual: the point is above the line"}
     voix:
       fr: ["Définition. La pente a donne l'écart moyen de y, selon la droite, quand x augmente d'une unité. Une prédiction est la valeur lue sur la droite pour un x donné. Extrapoler, c'est prédire hors de l'intervalle des données, et c'est dangereux.",
@@ -636,6 +728,7 @@ pages:
     enonce:
       fr: "Durée prédite : 3x + 4 minutes, pour x de 2 à 8 km.\nUne course de 5 km a duré 22 min : quel résidu ?\nPeut-on prédire la durée pour 40 km ?"
       en: "Predicted time: 3x + 4 minutes, for x from 2 to 8 km.\nA 5 km delivery took 22 min: which residual?\nCan we predict the time for 40 km?"
+    ecriture: main
     lignes:
       - {largeur: 700, tex: '\hat{y}=3\times 5+4=19', a: [1, 0.2]}
       - {largeur: 700, tex: 'e=22-19=3', a: [2, 0.2]}
@@ -679,6 +772,7 @@ pages:
       fr: "Pluie x (cm) : 2, 4, 6, 8, 10. Sinistres y : 15, 20, 30, 40, 45.\n1. Droite des moindres carrés ? 2. Prédiction à 7 cm ?\n3. Les parapluies, corrélés aux sinistres : une cause ?"
       en: "Rain x (cm): 2, 4, 6, 8, 10. Claims y: 15, 20, 30, 40, 45.\n1. Least squares line? 2. Prediction at 7 cm?\n3. Umbrella sales, correlated with claims: a cause?"
     taille: 66
+    ecriture: main
     lignes:
       - {largeur: 700, tex: '\bar{x}=\dfrac{30}{5}=6\qquad \bar{y}=\dfrac{150}{5}=30', a: [1, 0.2]}
       - {largeur: 1300, tex: '\mathrm{cov}(x,y)=\dfrac{60+20+0+20+60}{5}=32\qquad \sigma_x^2=\dfrac{16+4+0+4+16}{5}=8', a: [2, 0.2]}
@@ -753,7 +847,7 @@ pages:
   - type: retenir
     bruitages: [{nom: jingle, a: [2, 1.0, 0.4], volume: 2.5}]
     pause_fin: 3.0
-    formule: 'a=\dfrac{\mathrm{cov}(x,y)}{\sigma_x^2}\qquad b=\bar{y}-a\,\bar{x}'
+    formule: 'a=\dfrac{\mathrm{cov}(x,y)}{\sigma_x^2}\qquad b=\bar{y}-a\times\bar{x}'
     phrase:
       fr: "Corrélés ne veut pas dire cause : cherche toujours la variable cachée."
       en: "Correlated does not mean cause: always look for the hidden variable."

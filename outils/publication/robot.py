@@ -226,7 +226,8 @@ def traiter_lot(gh: GitHub, version: dict, maintenant: dt.datetime, essai: bool,
     empreinte = lot.empreinte()
     approbation = gh.approbation(lot.id, empreinte)
     if not approbation:
-        return [f"Lot {lot.id} : pas approuvé par JG pour l'empreinte {empreinte[:12]}…, rien n'est fait."]
+        return [f"Lot {lot.id} : pas approuvé par JG pour l'empreinte {empreinte[:12]}…, rien n'est fait "
+                f"({len(getattr(gh, '_validations', None) or [])} validations lues)."]
     etat = gh.lire_etat(version)
     journal = []
     with tempfile.TemporaryDirectory() as dossier:

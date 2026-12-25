@@ -55,6 +55,11 @@ jobs:
             mkdir -p "_publication/labs/$nom"
             cp -r "$lab". "_publication/labs/$nom/"
           done
+          # Classeurs du parcours Excel (JG, 25/12/2026) : aucun .xlsx dans labs/, ils sont copiés ici depuis le dépôt
+          # public Actu-Basics-Excel, d'après labs/contenus/excel/fichiers/sources.yaml, et servis sous /labs/excel/fichiers/.
+          git clone -q --depth 1 https://github.com/JohnGAB7/Actu-Basics-Excel.git _excel_fichiers
+          python3 -c "import yaml,shutil; s=yaml.safe_load(open('labs/contenus/excel/fichiers/sources.yaml')); [shutil.copy('_excel_fichiers/'+src, '_publication/labs/excel/fichiers/'+nom) for nom, src in s['fichiers'].items()]"
+          ls -la _publication/labs/excel/fichiers
           touch _publication/.nojekyll
           if grep -q '"url"' _publication/labs/actuariat/assets/config.js; then
             echo "::notice title=Comptes::Comptes des Labs activés"
