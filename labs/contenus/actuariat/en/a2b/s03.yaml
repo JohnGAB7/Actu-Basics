@@ -319,7 +319,71 @@ etapes:
       For a margin of 0.01: $n \ge 1.96^2 \times 0.0564 / 0.0001 = 2{,}166.7$, that is 2,167 policies.
 
   - titre: "Your turn to code"
-    intro: "Write the body of the three functions, without AI. All the tests must pass."
+    intro: >-
+      You will have Python compute confidence intervals, for a mean and for a proportion, then the number of contracts
+      needed for a given margin. If you have never coded, read the user guide below first: everything you need is there.
+      Write without AI; the hints are there if you get stuck.
+    enonce:
+      - p: >-
+          Actu-Basics Insurance, a fictitious company, observed 120 claims on 2,000 contracts; it wants a 95% interval
+          ($z = 1.96$) for the frequency (“By hand” step):
+      - donnees:
+          entetes: ['Contracts', 'Claims']
+          lignes: [['2,000', '120']]
+      - p: >-
+          For the mean of its 8 claim amounts, use the Student quantile $q = 2.364624$ (7 degrees of freedom, 95%). In
+          Python, <code>math.ceil(x)</code> rounds up: <code>math.ceil(2166.66)</code> gives <code>2167</code>.
+    fonctions:
+      - role: "Computes the confidence interval for the mean."
+        recoit: "The list of observations and the quantile <code>q</code>."
+        renvoie: "The pair $\\left(\\bar{x} - q \\times \\frac{s}{\\sqrt{n}},\\; \\bar{x} + q \\times \\frac{s}{\\sqrt{n}}\\right)$, with $s$ the unbiased standard deviation."
+        exemple: "On the 8 claims with $q = 2.364624$, returns about <code>(776.67, 2985.83)</code>."
+      - role: "Computes the confidence interval for a proportion with the normal approximation."
+        recoit: "The number of events <code>k</code>, the number of observations <code>n</code> and <code>z</code>."
+        renvoie: "The pair $\\hat{p} \\mp z \\times \\sqrt{\\frac{\\hat{p} \\times (1 - \\hat{p})}{n}}$, with $\\hat{p} = k / n$."
+        exemple: "<code>proportion_ci(120, 2000)</code> returns about <code>(0.04959, 0.07041)</code>."
+      - role: "Computes the smallest whole number of contracts for which the margin does not exceed <code>margin</code>."
+        recoit: "The proportion <code>p</code>, the required margin and <code>z</code>."
+        renvoie: "The integer $\\left\\lceil \\frac{z^2 \\times p \\times (1 - p)}{\\text{margin}^2} \\right\\rceil$."
+        exemple: "<code>sample_size(0.06, 0.01)</code> returns <code>2167</code>."
+    exemple:
+      texte: >-
+        Two close functions, fully solved: the unbiased standard deviation of a sample (seen in session 1), and the margin
+        of error of a proportion.
+      python: |
+        import math
+
+        def sample_sd(xs):
+            """Unbiased standard deviation s."""
+            m = sum(xs) / len(xs)
+            total = 0
+            for x in xs:
+                total = total + (x - m) ** 2
+            return math.sqrt(total / (len(xs) - 1))
+
+        def margin_proportion(p_hat, n, z=1.96):
+            """Half-width of the interval for a proportion."""
+            return z * math.sqrt(p_hat * (1 - p_hat) / n)
+
+        print(sample_sd([3, 7, 1, 9, 4]))          # 3.1937... = square root of 10.2
+        print(margin_proportion(0.5, 100))         # 0.098: ±9.8 points on 100 observations
+        print(margin_proportion(120 / 2000, 2000)) # 0.0104...: ±1.04 points
+      explication:
+        - "A confidence interval is the estimate, plus or minus a margin: quantile times standard error."
+        - "For a proportion, the standard error is $\\sqrt{\\frac{\\hat{p} \\times (1 - \\hat{p})}{n}}$, because the number of events is binomial with variance $n \\times p \\times (1 - p)$, and $\\hat{p}$ divides by $n$, which divides the variance by $n^2$."
+        - "To find $n$, solve $z \\times \\sqrt{\\frac{p \\times (1 - p)}{n}} \\le \\text{margin}$: squaring, $n \\ge \\frac{z^2 \\times p \\times (1 - p)}{\\text{margin}^2}$, then round up."
+    depart: |
+      def mean_ci(xs, q):
+          """(low, high) interval for the mean: mean -/+ q * s / sqrt(n), with s the unbiased standard deviation."""
+          raise NotImplementedError   # delete this line and write your calculation
+
+      def proportion_ci(k, n, z=1.96):
+          """(low, high) normal-approximation interval for a proportion with k events out of n."""
+          raise NotImplementedError   # delete this line and write your calculation
+
+      def sample_size(p, margin, z=1.96):
+          """Smallest whole number of policies for which z * sqrt(p * (1 - p) / n) <= margin."""
+          raise NotImplementedError   # delete this line and write your calculation
     tests:
       - {nom: 'Frequency: [4.96%, 7.04%]'}
       - {nom: 'At 99%, the interval is wider'}
@@ -327,6 +391,40 @@ etapes:
       - {nom: 'Dividing the margin by 2 takes about 4 times as many policies'}
       - {nom: 'Mean claim: [€776.67, €2,985.83]'}
       - {nom: 'The interval is centred on the mean'}
+    indices:
+      - "<code>mean_ci</code>: <code>half = q * sample_sd(xs) / math.sqrt(len(xs))</code>, then return <code>(m - half, m + half)</code>."
+      - "<code>proportion_ci</code>: <code>p_hat = k / n</code>, <code>half = margin_proportion(p_hat, n, z)</code>, then the pair."
+      - "<code>sample_size</code>: <code>math.ceil(z ** 2 * p * (1 - p) / margin ** 2)</code>."
+    solution:
+      python: |
+        import math
+
+        def sample_sd(xs):
+            m = sum(xs) / len(xs)
+            total = 0
+            for x in xs:
+                total = total + (x - m) ** 2
+            return math.sqrt(total / (len(xs) - 1))
+
+        def mean_ci(xs, q):
+            """(low, high) interval for the mean: mean -/+ q * s / sqrt(n), with s the unbiased standard deviation."""
+            m = sum(xs) / len(xs)
+            half = q * sample_sd(xs) / math.sqrt(len(xs))
+            return (m - half, m + half)
+
+        def proportion_ci(k, n, z=1.96):
+            """(low, high) normal-approximation interval for a proportion with k events out of n."""
+            p_hat = k / n
+            half = z * math.sqrt(p_hat * (1 - p_hat) / n)
+            return (p_hat - half, p_hat + half)
+
+        def sample_size(p, margin, z=1.96):
+            """Smallest whole number of policies for which z * sqrt(p * (1 - p) / n) <= margin."""
+            return math.ceil(z ** 2 * p * (1 - p) / margin ** 2)
+      explication:
+        - "Frequency: $\\hat{p} = 0.06$, standard error $\\approx 0.00531$, margin $1.96 \\times 0.00531 \\approx 0.0104$, hence $[4.96\\%;\\ 7.04\\%]$."
+        - "Mean of the claims: $1{,}881.25 \\pm 2.364624 \\times 467.13 \\approx 1{,}881.25 \\pm 1{,}104.58$ €."
+        - "Size: $\\frac{1.96^2 \\times 0.06 \\times 0.94}{0.01^2} \\approx 2{,}166.66$, rounded up to 2,167; halving the margin multiplies $n$ by about 4."
 
   - titre: "Vocabulary"
     intro: "Tap a card: the French term and a job-interview sentence."

@@ -375,7 +375,76 @@ etapes:
       $I_3 = 0.06 \times 6{,}345.63 = 380.74$ euros and $\text{PR}_3 = 2{,}373.96 - 380.74 = 1{,}993.23$ euros.
 
   - titre: "Your turn to code"
-    intro: "Write the body of the three functions, without AI. All the tests must pass."
+    intro: >-
+      You will have Python compute the level payment of a loan, its amortization schedule and an internal rate of return.
+      If you have never coded, read the user guide below first: everything you need is there. Write without AI; the hints
+      are there if you get stuck.
+    enonce:
+      - p: >-
+          Actu-Basics Insurance, a fictitious company, lends €10,000 at 6% over 5 years, repaid by level payments at the end
+          of each year (“By hand” step):
+      - donnees:
+          entetes: ['$L$ (€)', '$i$', '$n$']
+          lignes: [['10,000', '0.06', '5']]
+      - p: >-
+          In Python, a table is built as a list of rows; each row is a tuple <code>(year, interest, principal repaid,
+          balance)</code>, added with <code>.append(...)</code>. A loop <code>while condition:</code> starts again as long
+          as the condition is true.
+    fonctions:
+      - role: "Computes the level payment $P$ that repays the loan in $n$ years."
+        recoit: "The amount lent <code>loan</code>, the term <code>n</code> and the rate <code>i</code>."
+        renvoie: "The number $P = \\frac{L}{a_{\\overline{n}|}}$."
+        exemple: "<code>level_payment(10000, 5, 0.06)</code> returns about <code>2373.96</code>."
+      - role: "Builds the amortization schedule, year by year."
+        recoit: "<code>loan</code>, <code>n</code> and <code>i</code>."
+        renvoie: "A list of $n$ tuples <code>(year, interest, principal repaid, balance after payment)</code>."
+        exemple: "The row for year 3 has interest of about <code>380.74</code> and the final balance is 0."
+      - role: "Finds the rate $j$ that makes the net present value of the cash flows zero, by bisection."
+        recoit: "A dictionary <code>{time: amount}</code> and, optionally, the search interval and the precision."
+        renvoie: "The internal rate of return $j$."
+        exemple: "<code>irr({0: -1000, 1: 600, 2: 600})</code> returns about <code>0.130662</code>."
+    exemple:
+      texte: >-
+        Two close functions, fully solved: the net present value of a dictionary of cash flows at rate $j$, and the square
+        root of a number found by bisection, the method you will apply to the internal rate of return.
+      python: |
+        def npv(cash_flows, j):
+            """Net present value of {time: amount} at rate j."""
+            total = 0
+            for t, amount in cash_flows.items():
+                total = total + amount * (1 + j) ** (-t)
+            return total
+
+        def sqrt_bisection(a, tol=1e-10):
+            """Square root of a >= 1 by bisection: cut the interval in two until the required precision."""
+            low, high = 0, a                 # the root lies between 0 and a
+            while high - low > tol:          # as long as the interval is too wide
+                mid = (low + high) / 2
+                if mid * mid > a:            # mid is too big: the root is on the left
+                    high = mid
+                else:                        # otherwise, it is on the right
+                    low = mid
+            return (low + high) / 2
+
+        print(npv({0: -1000, 1: 600, 2: 600}, 0.10))  # 41.32: positive, the internal rate of return exceeds 10%
+        print(sqrt_bisection(2))                      # 1.41421356...
+      explication:
+        - "Bisection always keeps the root between <code>low</code> and <code>high</code>; each round halves the interval, so about 40 rounds are enough for $10^{-10}$."
+        - "For the internal rate of return, replace <code>mid * mid > a</code> with the sign of the net present value: it falls as the rate rises."
+        - "One row of the amortization schedule: interest $= i \\times$ opening balance; principal repaid $= P -$ interest; new balance $=$ old balance $-$ principal repaid."
+        - "Two variables change at once: <code>low, high = 0, a</code>."
+    depart: |
+      def level_payment(loan, n, i):
+          """Level payment at the end of each year that repays the loan in n years at rate i."""
+          raise NotImplementedError   # delete this line and write your calculation
+
+      def amortization_schedule(loan, n, i):
+          """List of n tuples (year, interest, principal repaid, balance after payment)."""
+          raise NotImplementedError   # delete this line and write your calculation
+
+      def irr(cash_flows, low=-0.99, high=1.0, tol=1e-10):
+          """Rate j that makes the NPV of {time: amount} zero, by bisection on [low, high]."""
+          raise NotImplementedError   # delete this line and write your calculation
     tests:
       - {nom: 'Level payment of €2,373.96'}
       - {nom: 'The schedule has 5 rows and ends at 0'}
@@ -385,5 +454,50 @@ etapes:
       - {nom: 'The internal rate of return of a loan is its rate'}
       - {nom: 'Zero-rate payment: principal divided by n'}
       - {nom: 'Zero-rate amortization: constant principal and zero final balance'}
+    indices:
+      - "<code>level_payment</code>: compute $a_{\\overline{n}|}$ with a loop (it also works at a zero rate), then return <code>loan / a</code>."
+      - "<code>amortization_schedule</code>: start from <code>balance = loan</code>; for each year, compute interest, principal and new balance, then <code>rows.append((year, interest, principal, balance))</code>."
+      - "<code>irr</code>: reuse <code>sqrt_bisection</code>; if <code>npv(cash_flows, mid) > 0</code>, the rate is too low and the solution is on the right: <code>low = mid</code>."
+    solution:
+      python: |
+        def npv(cash_flows, j):
+            total = 0
+            for t, amount in cash_flows.items():
+                total = total + amount * (1 + j) ** (-t)
+            return total
+
+        def level_payment(loan, n, i):
+            """Level payment at the end of each year that repays the loan in n years at rate i."""
+            a = 0
+            for k in range(1, n + 1):
+                a = a + (1 + i) ** (-k)
+            return loan / a
+
+        def amortization_schedule(loan, n, i):
+            """List of n tuples (year, interest, principal repaid, balance after payment)."""
+            payment = level_payment(loan, n, i)
+            balance = loan
+            rows = []
+            for year in range(1, n + 1):
+                interest = i * balance
+                principal = payment - interest
+                balance = balance - principal
+                rows.append((year, interest, principal, balance))
+            return rows
+
+        def irr(cash_flows, low=-0.99, high=1.0, tol=1e-10):
+            """Rate j that makes the NPV of {time: amount} zero, by bisection on [low, high]."""
+            while high - low > tol:
+                mid = (low + high) / 2
+                if npv(cash_flows, mid) > 0:
+                    low = mid
+                else:
+                    high = mid
+            return (low + high) / 2
+      explication:
+        - "<code>level_payment(10000, 5, 0.06)</code>: $a_{\\overline{5}|} \\approx 4.21236$, so $P = 10{,}000 / 4.21236 \\approx 2{,}373.96$ €."
+        - "Year 3: opening balance $6{,}345.63$ €, interest $0.06 \\times 6{,}345.63 \\approx 380.74$ €. The principal parts add up to the amount lent, and the final balance is 0."
+        - "<code>irr({0: -1000, 1: 600, 2: 600})</code>: the net present value hits zero near $13.066$%. For a loan, the internal rate of return gives back its rate, 6%."
+
   - titre: "Vocabulary"
     intro: "Tap a card: the French term and a job-interview sentence."

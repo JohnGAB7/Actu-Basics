@@ -3603,6 +3603,246 @@ from echantillonnage import ECHANTILLONNAGE  # noqa: E402  (distribution d'écha
 
 ANIMATIONS.update(ECHANTILLONNAGE)
 
+
+# ---------------------------------------------------------------- Parcours mathématiques 1 (second degré)
+def _nb(v: float, lg: str) -> str:
+    """Nombre court en mathtext : signe moins, virgule décimale, milliers séparés."""
+    s = f"{v:,.2f}".rstrip("0").rstrip(".")
+    return s.replace(",", r"\,").replace(".", "{,}") if lg == "fr" else s.replace(",", "{,}")
+
+
+class _Trace:
+    """Repère avec axes placés en 0 (ou au bord), graduations et courbe d'un trinôme coupée au cadre."""
+
+    def __init__(self, o, d, x0, y0, x1, y1):
+        self.o, self.ax, self.ay = o, d["x"], d["y"]
+        self.x0, self.y0, self.x1, self.y1 = x0, y0, x1, y1
+        self.oy = self.Y(min(max(0, self.ay["min"]), self.ay["max"]))
+        self.ox = self.X(min(max(0, self.ax["min"]), self.ax["max"]))
+
+    def X(self, v):
+        return self.x0 + (v - self.ax["min"]) / (self.ax["max"] - self.ax["min"]) * (self.x1 - self.x0)
+
+    def Y(self, v):
+        return self.y1 - (v - self.ay["min"]) / (self.ay["max"] - self.ay["min"]) * (self.y1 - self.y0)
+
+    def p(self, x, y):
+        return self.o.px(self.X(x), self.Y(y))
+
+    def _etiquette(self, v):
+        """Nombre d'un axe sur un petit fond de case : il reste lisible quand la courbe passe dessous."""
+        mn, o = self.o.mn, self.o
+        t = o.formule(_nb(v, o.lg), taille=44)
+        fond = mn.Rectangle(width=t.width + o.lg_px(8), height=t.height + o.lg_px(8), stroke_width=0, fill_color=CASE,
+                            fill_opacity=1).move_to(t)
+        return mn.VGroup(fond, t).set_z_index(4)
+
+    def axes(self, nom_x="", nom_y=""):
+        mn, o = self.o.mn, self.o
+        g = mn.VGroup()
+        fl = dict(color=ENCRE, stroke_width=TRAIT, buff=0, tip_length=o.lg_px(20))
+        for k in range(round((self.ax["max"] - self.ax["min"]) / self.ax["pas"]) + 1):
+            v = self.ax["min"] + k * self.ax["pas"]
+            if abs(v) > 1e-9 or self.oy > self.y1 - 2:
+                g.add(mn.Line(o.px(self.X(v), self.oy - 8), o.px(self.X(v), self.oy + 8), color=ENCRE, stroke_width=4))
+                g.add(self._etiquette(v).move_to(o.px(self.X(v), self.oy + 36)))
+        for k in range(round((self.ay["max"] - self.ay["min"]) / self.ay["pas"]) + 1):
+            v = self.ay["min"] + k * self.ay["pas"]
+            if abs(v) > 1e-9:
+                g.add(mn.Line(o.px(self.ox - 8, self.Y(v)), o.px(self.ox + 8, self.Y(v)), color=ENCRE, stroke_width=4))
+                g.add(self._etiquette(v).move_to(o.px(self.ox - 14, self.Y(v)), aligned_edge=mn.RIGHT))
+        if nom_x:
+            g.add(o.texte(nom_x, 32).move_to(o.px(self.x1 + 40, self.oy - 40), aligned_edge=mn.RIGHT))
+        if nom_y:
+            g.add(o.texte(nom_y, 32).move_to(o.px(self.ox + 24, self.y0 - 34), aligned_edge=mn.LEFT))
+        axes = mn.VGroup(mn.Arrow(o.px(self.x0 - 10, self.oy), o.px(self.x1 + 40, self.oy), **fl),
+                         mn.Arrow(o.px(self.ox, self.y1 + 10), o.px(self.ox, self.y0 - 40), **fl))
+        return axes, g
+
+    def courbe(self, a, b, c, u=None, v=None, couleur=BLEU, ep=10):
+        """Trinôme entre u et v (tout le repère par défaut), sans sortir du cadre en hauteur."""
+        mn = self.o.mn
+        u, v = self.ax["min"] if u is None else u, self.ax["max"] if v is None else v
+        f = lambda x: a * x * x + b * x + c                               # noqa: E731
+        eps = 1e-6 * (self.ay["max"] - self.ay["min"])
+        xs = [u + (v - u) * k / 400 for k in range(401)]
+        pts = [self.p(x, f(x)) for x in xs if self.ay["min"] - eps <= f(x) <= self.ay["max"] + eps]
+        return mn.VMobject(color=couleur, stroke_width=ep).set_points_as_corners(pts)
+
+    def point(self, x, y, couleur=ALERTE, r=15):
+        o = self.o
+        return o.mn.Dot(self.p(x, y), radius=o.lg_px(r), color=couleur, stroke_color=ENCRE, stroke_width=3).set_z_index(5)
+
+
+def carre_complete(o, d):
+    mn, lg = o.mn, o.lg
+    x0, y0, x1, y1 = o.zone
+    p, k = d["p"], d["k"]
+    m, somme_ = p // 2, k + (p // 2) ** 2
+    r = math.isqrt(somme_)
+    cx, cm = 400, 180                                   # côtés dessinés de x et de p/2, en pixels
+    gx, gy = x0 + 130, y0 + 130
+
+    def bloc(px, py, w, h, couleur, tex_, taille=64):
+        q = mn.Rectangle(width=o.lg_px(w), height=o.lg_px(h), color=ENCRE, stroke_width=TRAIT, fill_color=couleur,
+                         fill_opacity=0.75).move_to(o.px(px + w / 2, py + h / 2))
+        return mn.VGroup(q, o.formule(tex_, taille=taille).move_to(q))
+
+    def cote(tex_, px, py, couleur=ENCRE):
+        return o.formule(tex_, taille=54, couleur=couleur).move_to(o.px(px, py))
+
+    carre = bloc(gx, gy, cx, cx, BLEU, "x^2", 84)
+    rect = bloc(gx + cx + 70, gy, 2 * cm, cx, OR, rf"{p}\,x", 84)
+    demi1 = bloc(gx + cx + 70, gy, cm, cx, OR, rf"{m}\,x")
+    demi2 = bloc(gx + cx + 70 + cm, gy, cm, cx, OR, rf"{m}\,x")
+    bas = bloc(gx, gy + cx, cx, cm, OR, rf"{m}\,x")
+    coin = mn.DashedVMobject(mn.Rectangle(width=o.lg_px(cm), height=o.lg_px(cm), color=ALERTE, stroke_width=8)
+                             .move_to(o.px(gx + cx + cm / 2, gy + cx + cm / 2)), num_dashes=28)
+    plein = bloc(gx + cx, gy + cx, cm, cm, ALERTE, str(m * m), 72)
+    c1 = mn.VGroup(cote("x", gx + cx / 2, gy - 38), cote("x", gx - 38, gy + cx / 2))
+    c2 = cote(str(p), gx + cx + 70 + cm, gy - 38)
+    c3 = mn.VGroup(cote(str(m), gx + cx + cm / 2, gy - 38), cote(str(m), gx - 38, gy + cx + cm / 2))
+    ex = (gx + cx + 70 + 2 * cm + 70 + x1) / 2
+    larg = o.lg_px(x1 - (gx + cx + 70 + 2 * cm + 70) - 50)
+    eqs = [o.formule(t, taille=76) for t in (
+        rf"x^2+{p}\,x={k}", rf"x^2+{p}\,x+{m * m}={k}+{m * m}", rf"(x+{m})^2={somme_}",
+        rf"x+{m}={r}\quad\mathrm{{{mots(lg, 'ou', 'or')}}}\quad x+{m}=-{r}")]
+    eqs.append(o.formule(rf"x={r - m}\quad\mathrm{{{mots(lg, 'ou', 'or')}}}\quad x={-r - m}", taille=84))
+    k_ = min([1.0] + [larg / e.width for e in eqs])
+    for i, e in enumerate(eqs):
+        e.scale(k_).move_to(o.px(ex, y0 + (y1 - y0) * (0.13 + 0.185 * i)))
+    fin = o.carte(eqs[4], fond=OR)
+
+    def e1():
+        return o.Suite([[mn.FadeIn(carre, scale=0.8), mn.FadeIn(c1)], [mn.FadeIn(rect, shift=mn.LEFT * 0.3), mn.FadeIn(c2)],
+                        [mn.Write(eqs[0])], 0.6])
+
+    def e2():
+        def couper():
+            o.scene.remove(rect)
+            o.scene.add(demi1, demi2)
+            return [mn.FadeOut(c2), demi2.animate.shift(mn.RIGHT * o.lg_px(24))]
+        return o.Suite([couper, [demi1.animate.shift(mn.LEFT * o.lg_px(70))],
+                        [mn.Transform(demi2[0], bas[0]), mn.Transform(demi2[1], bas[1])], [mn.FadeIn(c3)], 0.5])
+
+    def e3():
+        return o.Suite([[mn.Create(coin)], [mn.FadeIn(plein, scale=0.5)], [mn.Write(eqs[1])], 0.5])
+
+    def e4():
+        return o.Suite([[mn.Write(eqs[2])], [mn.Write(eqs[3])], [mn.FadeIn(fin, scale=1.2)], 0.5])
+    return [e1, e2, e3, e4]
+
+
+def paraboles_discriminant(o, d):
+    mn, lg = o.mn, o.lg
+    x0, y0, x1, y1 = o.zone
+    a, b, cs = d["a"], d["b"], d["c"]
+    T = _Trace(o, d, x0 + 110, y0 + 80, x0 + (x1 - x0) * 0.56, y1 - 60)
+    axes, grad = T.axes()
+    c = mn.ValueTracker(float(cs[0]))
+    h = (y1 - y0) / 3
+    cxd = (T.x1 + 70 + x1) / 2
+
+    def racines(v):
+        dl = b * b - 4 * a * v
+        if dl < -1e-9:
+            return []
+        return sorted({round((-b + e * math.sqrt(max(0, dl))) / (2 * a), 6) for e in (-1, 1)})
+
+    def carte(i):
+        v = cs[i]
+        dl, r = b * b - 4 * a * v, racines(v)
+        bs, vs = (rf"({_nb(b, lg)})^2" if b < 0 else rf"{_nb(b, lg)}^2"), _nb(v, lg)
+        coef = _nb(4 * a, lg)
+        l1 = o.formule(rf"\Delta={bs}-{coef}\times {vs}={_nb(dl, lg)}", taille=60)
+        txt = [mots(lg, "Delta positif : deux solutions", "Positive: two solutions"),
+               mots(lg, "Delta nul : une solution", "Zero: one solution"),
+               mots(lg, "Delta négatif : aucune solution réelle", "Negative: no real solution")][i]
+        g = mn.VGroup(l1, o.texte(txt, 36, (BLEU, ENCRE, ALERTE)[i]))
+        if r:
+            g.add(o.formule(r"\quad ".join(rf"x_{j + 1}={_nb(q, lg)}" if len(r) > 1 else rf"x={_nb(q, lg)}"
+                                           for j, q in enumerate(r)), taille=56))
+        g.arrange(mn.DOWN, buff=o.lg_px(16))
+        lim = o.lg_px(x1 - T.x1 - 170)
+        if g.width > lim:
+            g.scale_to_fit_width(lim)
+        return o.carte(g, marge=20).move_to(o.px(cxd, y0 + h * (i + 0.5)))
+
+    etat = {}
+
+    def etape(i):
+        pts = mn.VGroup(*[T.point(q, 0) for q in racines(cs[i])])
+        if i == 0:
+            etat["pts"] = pts
+            c0 = T.courbe(a, b, cs[0])
+
+            def suivre():
+                o.scene.remove(c0)
+                o.scene.add(mn.always_redraw(lambda: T.courbe(a, b, c.get_value())))
+                return [mn.GrowFromCenter(pts)]
+            return o.Suite([[mn.Create(axes), mn.FadeIn(grad)], [mn.Create(c0)], suivre, [mn.FadeIn(carte(0), scale=1.15)], 0.6])
+        avant, etat["pts"] = etat["pts"], pts
+        glisse = [mn.FadeOut(avant), c.animate(rate_func=mn.smooth).set_value(float(cs[i]))]
+        return o.Suite([glisse] + ([[mn.GrowFromCenter(pts)]] if len(pts) else []) + [[mn.FadeIn(carte(i), scale=1.15)], 0.6])
+    return [lambda i=i: etape(i) for i in range(3)]
+
+
+def parabole_signe(o, d):
+    mn, lg = o.mn, o.lg
+    x0, y0, x1, y1 = o.zone
+    a, b, c, s = d["a"], d["b"], d["c"], d.get("seuil", 0)
+    T = _Trace(o, d, x0 + 170, y0 + 100, x0 + (x1 - x0) * 0.62, y1 - 100)
+    axes, grad = T.axes(d.get("nom_x", ""), d.get("nom_y", ""))
+    dl = math.sqrt(b * b - 4 * a * (c - s))
+    u, v = sorted((-b + e * dl) / (2 * a) for e in (-1, 1))
+    dedans = (a > 0) == (d["sens"] == "<=")            # les solutions sont entre les deux racines
+    bouts = [(u, v)] if dedans else [(T.ax["min"], u), (v, T.ax["max"])]
+    courbe = T.courbe(a, b, c)
+    ligne = mn.DashedLine(T.p(T.ax["min"], s), T.p(T.ax["max"], s), color=ENCRE, stroke_width=6)
+    pts = mn.VGroup(T.point(u, s), T.point(v, s))
+    bons = [T.courbe(a, b, c, *q, couleur=OR, ep=17).set_z_index(2) for q in bouts]
+    descentes = [mn.DashedLine(T.p(q, s), o.px(T.X(q), T.oy), color=ALERTE, stroke_width=5) for q in (u, v)] if s else []
+    sur_axe = [mn.Line(o.px(T.X(p_), T.oy), o.px(T.X(q), T.oy), color=ALERTE, stroke_width=16).set_z_index(3) for p_, q in bouts]
+    op = r"\geq" if d["sens"] == ">=" else r"\leq"
+    ou, sep = mots(lg, "ou", "or"), mots(lg, r"\,;\,", r",\,")
+
+    def terme(k, t, premier=False):
+        if not k:
+            return ""
+        n = _nb(abs(k), lg) if abs(k) != 1 or not t else ""
+        return ("-" if k < 0 else "" if premier else "+") + n + (r"\," + t if n and t else t)
+    tri = terme(a, "x^2", True) + terme(b, "x") + terme(c, "")
+    f1 = o.formule(rf"{tri}{op} {_nb(s, lg)}", taille=70)
+    f2 = o.formule(rf"x_1={_nb(u, lg)}\qquad x_2={_nb(v, lg)}", taille=66)
+    f3 = o.formule(rf"{_nb(u, lg)}\leq x\leq {_nb(v, lg)}" if dedans else
+                   rf"x\leq {_nb(u, lg)}\quad\mathrm{{{ou}}}\quad x\geq {_nb(v, lg)}", taille=72)
+    f4 = o.formule(rf"S=[{_nb(u, lg)}{sep}{_nb(v, lg)}]" if dedans else
+                   (rf"S=]-\infty{sep}{_nb(u, lg)}]\cup[{_nb(v, lg)}{sep}+\infty[" if lg == "fr" else
+                    rf"S=(-\infty{sep}{_nb(u, lg)}]\cup[{_nb(v, lg)}{sep}\infty)"), taille=76)
+    cxd, lim = (T.x1 + 70 + x1) / 2, o.lg_px(x1 - T.x1 - 150)
+    for i, f in enumerate((f1, f2, f3, f4)):
+        if f.width > lim:
+            f.scale_to_fit_width(lim)
+        f.move_to(o.px(cxd, y0 + (y1 - y0) * (0.16 + 0.22 * i)))
+    f4 = o.carte(f4, fond=OR)
+
+    def e1():
+        return o.Suite([[mn.Create(axes), mn.FadeIn(grad)], [mn.Create(courbe)], [mn.Write(f1)], 0.4])
+
+    def e2():
+        return o.Suite(([[mn.Create(ligne)]] if s else []) + [[mn.GrowFromCenter(pts)], [mn.Write(f2)], 0.5])
+
+    def e3():
+        return o.Suite([[mn.Create(q) for q in bons]] + ([[mn.Create(q) for q in descentes]] if s else []) +
+                       [[mn.Create(q) for q in sur_axe], [mn.Write(f3)], 0.5])
+
+    def e4():
+        return o.Suite([[mn.FadeIn(f4, scale=1.25)], 0.8])
+    return [e1, e2, e3, e4]
+
+
+ANIMATIONS.update({f.__name__: f for f in (carre_complete, paraboles_discriminant, parabole_signe)})
+
 from sondages import SONDAGES  # noqa: E402  (erreur standard et marge d'erreur : fichier à part)
 
 ANIMATIONS.update(SONDAGES)

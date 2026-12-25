@@ -124,7 +124,70 @@ etapes:
       $f_{1,\,2} = 1.071225/1.03 - 1 = 0.0400$ and $f_{2,\,3} = 1.124864/1.071225 - 1 = 0.0501$.
 
   - titre: "Your turn to code"
-    intro: "Write the body of the three functions, without AI. All the tests must pass."
+    intro: >-
+      You will have Python compute the price of a bond, at a yield and then with a spot-rate curve, and the forward rates
+      that curve implies. If you have never coded, read the user guide below first: everything you need is there. Write
+      without AI; the hints are there if you get stuck.
+    enonce:
+      - p: >-
+          Actu-Basics Insurance, a fictitious company, invests its reserves in bonds with face value €1,000 and an annual
+          coupon of 5% (“By hand” step). The spot-rate curve at 1, 2 and 3 years and the yield of the 5-year bond:
+      - donnees:
+          entetes: ['$s_1$', '$s_2$', '$s_3$', '$y$']
+          lignes: [['0.03', '0.035', '0.04', '0.04']]
+      - p: >-
+          In Python, the list <code>spot = [0.03, 0.035, 0.04]</code> is read by position starting from 0:
+          <code>spot[0]</code> is the 1-year rate, so the rate for time <code>t</code> is <code>spot[t - 1]</code>.
+          <code>len(spot)</code> gives the number of rates.
+    fonctions:
+      - role: "Computes the price of a bond paying <code>coupon_rate × face</code> at the end of years 1 to $n$, then the face value at time $n$."
+        recoit: "The face value <code>face</code>, the coupon rate, the term <code>n</code> and the yield <code>y</code>."
+        renvoie: "The number $C \\times a_{\\overline{n}|y} + F \\times (1 + y)^{-n}$."
+        exemple: "<code>bond_price(1000, 0.05, 5, 0.04)</code> returns about <code>1044.52</code>."
+      - role: "Computes the price of cash flows <code>{time: amount}</code> by discounting each at its own spot rate."
+        recoit: "The dictionary of cash flows and the list of spot rates."
+        renvoie: "The number $\\sum_t \\text{amount}_t \\times (1 + s_t)^{-t}$."
+        exemple: "<code>price_from_spot({1: 50, 2: 50, 3: 1050}, [0.03, 0.035, 0.04])</code> returns about <code>1028.67</code>."
+      - role: "Computes the one-year forward rates $f_{t-1,\\,t}$ implied by the spot curve."
+        recoit: "The list of spot rates."
+        renvoie: "The list $[f_{0,\\,1},\\, f_{1,\\,2},\\, \\dots]$, the same length as <code>spot</code>."
+        exemple: "<code>forward_rates([0.03, 0.035, 0.04])</code> returns about <code>[0.03, 0.0400243, 0.0500726]</code>."
+    exemple:
+      texte: >-
+        Two close functions, fully solved: the price of a zero-coupon bond (a single cash flow, the face value) at the spot
+        rate of its time, and the accumulation factor of an investment to time $t$ with the spot curve.
+      python: |
+        def zero_coupon_price(face, t, spot):
+            """Price of a face value paid at time t, discounted at the spot rate for that time."""
+            s = spot[t - 1]                    # position t - 1 holds the rate for time t
+            return face * (1 + s) ** (-t)
+
+        def accumulation(t, spot):
+            """What €1 invested from time 0 to time t becomes, at the spot rate s_t."""
+            return (1 + spot[t - 1]) ** t
+
+        spot = [0.03, 0.035, 0.04]
+        print(zero_coupon_price(100, 2, spot))  # 94.2595... = 100 / 1.035²
+        print(accumulation(2, spot))            # 1.071225 = 1.035²
+        print(accumulation(1, spot))            # 1.03
+        print(len(spot))                        # 3
+      explication:
+        - "A coupon bond is a sum of zero-coupon bonds: one per cash flow, each discounted at its own rate."
+        - "The forward rate $f_{1,\\,2}$ is the rate that links the 1- and 2-year investments: $(1 + s_1) \\times (1 + f_{1,\\,2}) = (1 + s_2)^2$, otherwise one of the two investments would always win."
+        - "Hence $1 + f_{t-1,\\,t} = \\frac{(1 + s_t)^t}{(1 + s_{t-1})^{t-1}}$, that is <code>accumulation(t, spot) / accumulation(t - 1, spot)</code>."
+        - "For $t = 1$, there is nothing before: $(1 + s_0)^0 = 1$, so $f_{0,\\,1} = s_1$."
+    depart: |
+      def bond_price(face, coupon_rate, n, y):
+          """Price of a bond paying coupon_rate * face at the end of years 1 .. n, then face, at yield y."""
+          raise NotImplementedError   # delete this line and write your calculation
+
+      def price_from_spot(cash_flows, spot):
+          """Price of {time: amount} using spot rates: spot[t - 1] is the rate for time t."""
+          raise NotImplementedError   # delete this line and write your calculation
+
+      def forward_rates(spot):
+          """One-year forward rates [f(0, 1), f(1, 2), ...] implied by the spot rates."""
+          raise NotImplementedError   # delete this line and write your calculation
     tests:
       - {nom: 'Price of €1,044.52 at 4%'}
       - {nom: 'At par when coupon = yield'}
@@ -132,6 +195,39 @@ etapes:
       - {nom: 'Price of €1,028.67 with the spot curve'}
       - {nom: 'Forward rates 3%, 4.0024%, 5.0073%'}
       - {nom: 'Flat curve: constant forward rates'}
+    indices:
+      - "<code>bond_price</code>: loop over <code>k</code> from 1 to $n$ adding <code>coupon_rate * face * (1 + y) ** (-k)</code>, then add <code>face * (1 + y) ** (-n)</code>."
+      - "<code>price_from_spot</code>: <code>for t, amount in cash_flows.items():</code> and add <code>amount * (1 + spot[t - 1]) ** (-t)</code>."
+      - "<code>forward_rates</code>: for <code>t</code> from 1 to <code>len(spot)</code>, compute <code>accumulation(t, spot) / accumulation(t - 1, spot) - 1</code>; for <code>t = 1</code>, the denominator is 1."
+    solution:
+      python: |
+        def bond_price(face, coupon_rate, n, y):
+            """Price of a bond paying coupon_rate * face at the end of years 1 .. n, then face, at yield y."""
+            price = 0
+            for k in range(1, n + 1):
+                price = price + coupon_rate * face * (1 + y) ** (-k)
+            return price + face * (1 + y) ** (-n)
+
+        def price_from_spot(cash_flows, spot):
+            """Price of {time: amount} using spot rates: spot[t - 1] is the rate for time t."""
+            price = 0
+            for t, amount in cash_flows.items():
+                price = price + amount * (1 + spot[t - 1]) ** (-t)
+            return price
+
+        def forward_rates(spot):
+            """One-year forward rates [f(0, 1), f(1, 2), ...] implied by the spot rates."""
+            rates = []
+            previous = 1                       # (1 + s_0)^0 = 1
+            for t in range(1, len(spot) + 1):
+                current = (1 + spot[t - 1]) ** t
+                rates.append(current / previous - 1)
+                previous = current
+            return rates
+      explication:
+        - "<code>bond_price(1000, 0.05, 5, 0.04)</code>: coupons $50 \\times a_{\\overline{5}|} \\approx 222.59$ € and face value $1{,}000 \\times 1.04^{-5} \\approx 821.93$ €, total $1{,}044.52$ €; above par because the coupon (5%) exceeds the yield (4%)."
+        - "<code>price_from_spot</code>: $\\frac{50}{1.03} + \\frac{50}{1.035^2} + \\frac{1{,}050}{1.04^3} \\approx 1{,}028.67$ €."
+        - "<code>forward_rates</code>: $f_{1,\\,2} = \\frac{1.035^2}{1.03} - 1 \\approx 4.0024$%; when the curve rises, the forward rates are above the spot rates."
 
   - titre: "Vocabulary"
     intro: "Tap a card: the French term and a job-interview sentence."

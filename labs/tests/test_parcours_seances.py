@@ -555,6 +555,99 @@ def test_math_05_s01_fiche_chiffres():
     assert mul(A, [[1, 0], [0, 1]]) == A and [3 * 1 + 1 * 4, 2 * 1 + 4 * 4] == [7, 18]
 
 
+def test_a0_s01_positionnement():
+    with lab("actuariat"):
+        q = c.charger_seance("a0/s01")["etapes"][0]["questions"]
+    assert q[0]["options"][q[0]["reponse"]] == str(round(0.05 * 400))
+    assert q[1]["options"][q[1]["reponse"]] == f"{round(0.3 * 10)} €"
+    assert q[2]["options"][q[2]["reponse"]] == str(round(30 / 0.75))
+
+
+def test_a0_s01_fiche_chiffres():
+    """Les chiffres de la fiche A0, recalculés."""
+    pp = lambda p, c: sum(a * b for a, b in zip(p, c))
+    ded = lambda x, d: max(x - d, 0)
+    assert isclose(pp([0.06, 0.02], [150, 600]), 21) and isclose(pp([0.06, 0.02], [100, 550]), 17)
+    assert isclose(17 / 0.8, 21.25) and isclose(30 / 0.75, 40) and 2000 * 17 == 34000
+    assert isclose(pp([0.03, 0.10], [500, 120]), 27) and isclose(pp([0.03, 0.10], [ded(500, 100), ded(120, 100)]), 14)
+    assert isclose(14 / 0.7, 20) and isclose(14 * 1.3, 18.2) and round(4.2 / 18.2 * 100) == 23
+    assert isclose(pp([0.04, 0.01], [300, 900]), 21) and [ded(x, 75) for x in (40, 120, 500)] == [0, 45, 425]
+    assert min(ded(500, 75), 400) == 400 and isclose(45 / 0.75, 60) and isclose(1 - 40 / 50, 0.2)
+    assert isclose(pp([0.08, 0.005], [1500, 40000]), 320) and isclose(pp([0.08, 0.005], [1200, 39700]), 294.5)
+    assert round(294.5 / 0.75, 2) == 392.67 and 5000 * 294.5 == 1472500
+    assert isclose(pp([0.06, 0.02], [50, 500]), 13) and isclose(50 * (0.06 + 0.02), 4)
+    assert isclose(2000 * 0.06, 120) and isclose(2000 * 0.02, 40)
+
+
+def test_a3_s01_positionnement():
+    with lab("actuariat"):
+        q = c.charger_seance("a3/s01")["etapes"][0]["questions"]
+    assert q[0]["options"][q[0]["reponse"]] == f"{950 / 1000:.2f}".replace(".", ",")
+    assert q[1]["options"][q[1]["reponse"]] == "−0,3"
+    assert q[2]["options"][q[2]["reponse"]] == f"{0 * 0.2 + 1 * 0.5 + 2 * 0.3:.1f}".replace(".", ",")
+
+
+def test_a3_s01_fiche_chiffres():
+    """Les chiffres de la fiche A3 s01, recalculés."""
+    import math
+    K, S, G, C = 1000450.59, 0.999106875782, 0.999549614043, 1.103798111448
+    l = lambda x: K * S ** x * G ** (C ** x)
+    e = lambda x: sum(l(x + k) / l(x) for k in range(1, 116 - x + 1))
+    mu = lambda x: -math.log(S) - math.log(G) * math.log(C) * C ** x
+    assert [round(l(x)) for x in (65, 66, 67, 68, 75)] == [716046, 695175, 672905, 649211, 445496]
+    assert round(e(65), 3) == 12.316 and round(e(40), 3) == 32.138 and round(e(66), 3) == 11.686
+    assert isclose(l(66) / l(65) * (1 + e(66)), e(65)) and round(mu(65), 4) == 0.0282 and round(mu(75), 4) == 0.0742
+    assert round(math.log(2) / math.log(C)) == 7 and round((672905 - 649211) / 716046, 4) == 0.0331
+    assert round(672905 / 716046, 4) == 0.9398 and round(1 - 649211 / 716046, 4) == 0.0933
+    assert round(math.exp(-0.2), 4) == 0.8187 and isclose(1 / 0.02, 50) and round(math.exp(-0.25), 4) == 0.7788
+    toy = [100, 90, 60, 20, 0]
+    e0 = sum(toy[1:]) / 100
+    assert isclose(e0, 1.7) and isclose(0.9 * (1 + (60 + 20) / 90), 1.7)
+    assert round(70 / 950, 4) == 0.0737 and isclose((950 + 880 + 780) / 1000, 2.61)
+    integrale = 0.0005 * 10 + 0.00003 * 1.1 ** 50 * (1.1 ** 10 - 1) / math.log(1.1)
+    assert round(0.0005 + 0.00003 * 1.1 ** 50, 5) == 0.00402 and round(integrale, 4) == 0.0639
+    assert round(math.exp(-integrale), 4) == 0.9381
+
+
+def test_a3_s02_positionnement():
+    with lab("actuariat"):
+        q = c.charger_seance("a3/s02")["etapes"][0]["questions"]
+    assert q[0]["options"][q[0]["reponse"]] == f"{100 / 1.05 ** 2:.2f} €".replace(".", ",")
+    assert q[1]["options"][q[1]["reponse"]] == f"{30 / 1000:.2f}".replace(".", ",")
+    assert q[2]["options"][q[2]["reponse"]] == f"{0.5 * 0.9 + 0.5 * 0.81:.3f}".replace(".", ",")
+
+
+def test_a3_s02_fiche_chiffres():
+    """Les chiffres de la fiche A3 s02, recalculés."""
+    K, S, G, C = 1000450.59, 0.999106875782, 0.999549614043, 1.103798111448
+    l = lambda x: K * S ** x * G ** (C ** x)
+
+    def term(x, n, i):
+        v = 1 / (1 + i)
+        return sum(v ** (k + 1) * (l(x + k) - l(x + k + 1)) / l(x) for k in range(n))
+
+    endow = lambda x, n, i: (1 + i) ** -n * l(x + n) / l(x)
+    A = lambda x, i: term(x, 116 - x, i)
+    assert round(endow(65, 10, 0.025), 4) == 0.4860 and round(term(65, 10, 0.025), 4) == 0.3274
+    assert round(A(65, 0.025), 4) == 0.7310 and round(A(40, 0.025), 4) == 0.4605 and round(A(75, 0.025), 4) == 0.8304
+    assert isclose(term(65, 10, 0.025) + endow(65, 10, 0.025) * A(75, 0.025), A(65, 0.025))
+    assert round(A(65, 0.01), 4) == 0.8781 and round(A(65, 1.025 ** 2 - 1), 4) == 0.5504
+    assert round(A(65, 1.025 ** 2 - 1) - A(65, 0.025) ** 2, 4) == 0.0161 and round(term(65, 3, 0.025), 4) == 0.0888
+    assert round(50000 * endow(65, 10, 0.025)) == 24302 and round(50000 * 1.025 ** -10, -1) == 39060
+    assert round(100000 * A(65, 0.025)) == 73096 and round(100000 * A(65, 0.01)) == 87812
+    v = 1 / 1.05
+    q = [0.1, 0.3, 0.4, 0.2]
+    A0 = sum(v ** (k + 1) * p for k, p in enumerate(q))
+    A20 = sum(v ** (2 * k + 2) * p for k, p in enumerate(q))
+    A1 = v * 30 / 90 + v ** 2 * 40 / 90 + v ** 3 * 20 / 90
+    assert round(v * 0.1 + v * v * 0.3, 4) == 0.3673 and round(v * v * 0.6, 4) == 0.5442
+    assert round(A0, 4) == 0.8774 and round(A1, 4) == 0.9125 and isclose(v * (0.1 + 0.9 * A1), A0)
+    assert round(A20, 4) == 0.7714 and round(A20 - A0 ** 2, 4) == 0.0015 and round((A20 - A0 ** 2) ** 0.5, 4) == 0.0387
+    assert round(50000 * 0.8 * 1.03 ** -10) == 29764 and round(100000 * 0.02 / 1.04, 2) == 1923.08
+    t3 = (20 * v + 30 * v * v) / 1000
+    assert round(t3, 4) == 0.0463 and round(v * v * 0.95, 4) == 0.8617 and round(t3 + v * v * 0.95, 4) == 0.9079
+
+
 # --- Chiffres recalculés ---------------------------------------------------------------------------------------
 
 def test_stat_01_s01_calcul():
