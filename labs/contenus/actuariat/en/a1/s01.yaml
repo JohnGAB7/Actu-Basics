@@ -321,7 +321,80 @@ etapes:
       $a_{\overline{3}|} = v + v^2 + v^3 = 2.8560$, $\quad \ddot{a}_{\overline{3}|} = 1 + v + v^2 = 2.9274 = 1.025 \times 2.8560$.
 
   - titre: "Your turn to code"
-    intro: "Write the body of the four functions, without AI. All the tests must pass."
+    intro: >-
+      You will have Python compute a discount factor, two annuities-certain and the present value of a series of cash
+      flows. If you have never coded, read the user guide below first: everything you need is there. Write without AI;
+      the hints are there if you get stuck.
+    enonce:
+      - p: >-
+          A pension fund of Actu-Basics Insurance, a fictitious company, must pay €1,000 at the end of year 5 and €500 at
+          the end of year 10. The annual effective rate is 2.5%:
+      - donnees:
+          entetes: ['Time $t$ (years)', '5', '10']
+          lignes: [['Amount (€)', '1,000', '500']]
+      - p: >-
+          In Python, a rate of 2.5% is written <code>0.025</code> and the power <code>**</code>: $v^t = (1 + i)^{-t}$ becomes
+          <code>(1 + i) ** (-t)</code>. A series of dated cash flows is written as a dictionary <code>{time: amount}</code>:
+          here <code>{5: 1000, 10: 500}</code>.
+    fonctions:
+      - role: "Computes the discount factor $v^t$."
+        recoit: "The annual effective rate <code>i</code> and the term <code>t</code> in years."
+        renvoie: "The number $v^t = (1 + i)^{-t}$."
+        exemple: "<code>discount_factor(0.025, 10)</code> returns about <code>0.78120</code>."
+      - role: "Computes $a_{\\overline{n}|}$: $n$ payments of 1, at the end of years 1 to $n$."
+        recoit: "The number of payments <code>n</code> and the rate <code>i</code>."
+        renvoie: "The number $v + v^2 + \\dots + v^n$."
+        exemple: "<code>annuity_immediate(10, 0.025)</code> returns about <code>8.75206</code>."
+      - role: "Computes $\\ddot{a}_{\\overline{n}|}$: $n$ payments of 1, at the start of years, at times 0 to $n - 1$."
+        recoit: "The number of payments <code>n</code> and the rate <code>i</code>."
+        renvoie: "The number $1 + v + \\dots + v^{n-1}$."
+        exemple: "<code>annuity_due(10, 0.025)</code> returns about <code>8.97087</code>."
+      - role: "Computes the present value, at time 0, of a series of dated cash flows."
+        recoit: "A dictionary <code>{time: amount}</code> and the rate <code>i</code>."
+        renvoie: "The number $\\sum_t \\text{amount}_t \\times v^t$."
+        exemple: "<code>present_value({5: 1000, 10: 500}, 0.025)</code> returns about <code>1274.45</code>."
+    exemple:
+      texte: >-
+        Two close functions, fully solved: the accumulation factor $(1 + i)^t$, and the accumulated value at time $n$ of a
+        series of cash flows, $\sum_t \text{amount}_t \times (1 + i)^{n - t}$: each flow is moved forward in time instead
+        of being brought back to 0.
+      python: |
+        def accumulation_factor(i, t):
+            """Value at time t of 1 invested at time 0: (1 + i) ** t."""
+            return (1 + i) ** t
+
+        def future_value(cash_flows, i, n):
+            """Value at time n of a dictionary {time: amount}."""
+            total = 0
+            for t, amount in cash_flows.items():   # t = the time, amount = the amount
+                total = total + amount * (1 + i) ** (n - t)
+            return total
+
+        print(accumulation_factor(0.025, 3))               # 1.0768906...
+        print(future_value({1: 1, 2: 1, 3: 1}, 0.025, 3))  # 3.075625: three payments of 1, seen at 3
+        for k in range(1, 4):                              # k = 1, 2, 3
+            print(k, (1 + 0.025) ** (-k))                  # v, v**2, v**3
+      explication:
+        - "<code>cash_flows.items()</code> gives each pair (time, amount) of the dictionary: (1, 1), (2, 1), (3, 1)."
+        - "The payment at time 1 moves forward 2 years: $1.025^2 = 1.050625$; the one at time 2, by one year; the one at time 3 does not move. Total: $3.075625$."
+        - "<code>range(1, n + 1)</code> runs through 1, 2, …, $n$: the times of end-of-year payments. <code>range(n)</code> runs through 0, 1, …, $n - 1$: those of start-of-year payments."
+        - "A negative exponent discounts: <code>(1 + i) ** (-k)</code> is $v^k$."
+    depart: |
+      def discount_factor(i, t):
+          """v**t = (1 + i)**(-t)."""
+          raise NotImplementedError   # delete this line and write your calculation
+
+      def annuity_immediate(n, i):
+          """a_n: n payments of 1, at the end of years 1 .. n."""
+          raise NotImplementedError   # delete this line and write your calculation
+
+      def annuity_due(n, i):
+          """a-double-dot_n: n payments of 1, at the start of years 0 .. n-1."""
+          raise NotImplementedError   # delete this line and write your calculation
+
+      def present_value(cash_flows, i):
+          """Present value of a dict {time: amount}."""
+          raise NotImplementedError   # delete this line and write your calculation
     tests:
       - {nom: '$v^{10}$ is 0.78120 at 2.5%'}
       - {nom: '$a_{\overline{10}|}$ is 8.75206 at 2.5%'}
@@ -329,6 +402,41 @@ etapes:
       - {nom: '$\ddot{a}_{\overline{n}|} = (1+i) \cdot a_{\overline{n}|}$'}
       - {nom: 'With $i = 0$, $a_{\overline{n}|} = n$'}
       - {nom: '€1,000 at 5 years and €500 at 10 years are worth €1,274.45'}
+    indices:
+      - "<code>discount_factor</code> fits on one line: <code>(1 + i) ** (-t)</code>."
+      - "<code>annuity_immediate</code>: add up <code>discount_factor(i, k)</code> for <code>k</code> in <code>range(1, n + 1)</code>. A loop also works with $i = 0$, where the closed formula $\\frac{1 - v^n}{i}$ would divide by 0."
+      - "<code>annuity_due</code>: the same sum over <code>range(n)</code>, or else <code>(1 + i) * annuity_immediate(n, i)</code>."
+      - "<code>present_value</code> follows the pattern of <code>future_value</code>, with <code>discount_factor(i, t)</code> instead of <code>(1 + i) ** (n - t)</code>."
+    solution:
+      python: |
+        def discount_factor(i, t):
+            """v**t = (1 + i)**(-t)."""
+            return (1 + i) ** (-t)
+
+        def annuity_immediate(n, i):
+            """a_n: n payments of 1, at the end of years 1 .. n."""
+            total = 0
+            for k in range(1, n + 1):
+                total = total + discount_factor(i, k)
+            return total
+
+        def annuity_due(n, i):
+            """a-double-dot_n: n payments of 1, at the start of years 0 .. n-1."""
+            total = 0
+            for k in range(n):
+                total = total + discount_factor(i, k)
+            return total
+
+        def present_value(cash_flows, i):
+            """Present value of a dict {time: amount}."""
+            total = 0
+            for t, amount in cash_flows.items():
+                total = total + amount * discount_factor(i, t)
+            return total
+      explication:
+        - "<code>discount_factor(0.025, 10)</code>: $1.025^{-10} \\approx 0.78120$."
+        - "<code>annuity_due</code> starts at $k = 0$: each payment comes one year earlier, hence $\\ddot{a}_{\\overline{n}|} = (1 + i) \\times a_{\\overline{n}|}$, which a test checks."
+        - "<code>present_value({5: 1000, 10: 500}, 0.025)</code>: $1{,}000 \\times 1.025^{-5} + 500 \\times 1.025^{-10} \\approx 883.85 + 390.60 = 1{,}274.45$ €."
 
   - titre: "Vocabulary"
     intro: "Tap a card: the French term and a job-interview sentence."
