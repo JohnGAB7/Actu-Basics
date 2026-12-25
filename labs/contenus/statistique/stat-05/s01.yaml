@@ -4,7 +4,7 @@ id: stat-05/s01
 module: stat-05
 titre: "Points ou pourcentage, hausses enchaînées, taux et graphiques trompeurs"
 en: "Points or percent, chained changes, rates and misleading charts"
-duree: 38
+duree: 50
 
 actu_basics:
   # Vidéo manga 5 du Parcours statistique (DEC-086 : une vidéo par séance).
@@ -16,7 +16,292 @@ actu_basics:
     - {id: "rzTuPewXx_E", langue: fr, titre: "Pourcentage, point de pourcentage, graphique trompeur : cours et exercices"}
     - {id: "AtJfSdS2lPE", langue: en, titre: "Percentage points vs percent and misleading charts explained"}
 
+fiche:
+  statut: prete
+  vue_ensemble:
+    question: "Comment lire et calculer une évolution, un taux ou un graphique sans se tromper d'un facteur ?"
+    pourquoi: "Les pourcentages sont le premier endroit où un chiffre juste devient un message faux. Additionner deux hausses, dire « +1 % » pour un point, comparer des effectifs bruts entre groupes de tailles différentes ou lire un axe tronqué sont des erreurs que l'on retrouve dans la presse, dans les rapports et dans les copies d'examen. En assurance, les primes évoluent par hausses successives, les sinistralités se comparent en taux pour 1 000 et les comités lisent des graphiques : chacune de ces lectures doit être exacte."
+    objectifs:
+      - "Calculer une évolution relative et son coefficient multiplicateur."
+      - "Enchaîner des évolutions par produit de coefficients, et calculer une évolution réciproque et un taux moyen."
+      - "Distinguer un écart en points de pourcentage d'une évolution en pourcentage."
+      - "Comparer des groupes de tailles différentes avec un taux pour 1 000."
+      - "Repérer un axe tronqué ou une surface trompeuse et calculer le rapport que l'œil perçoit."
+    prerequis:
+      - "Séances S01 à S03 : taux, fréquence, parts."
+      - "Multiplier et diviser des nombres décimaux ; racine carrée (niveau fin de lycée)."
+      - "Aucune connaissance en programmation : l'exercice de code commence par un mode d'emploi."
+    carte:
+      - "Combien a-t-il changé ? Évolution relative et coefficient multiplicateur."
+      - "Et après plusieurs changements ? Produit des coefficients, évolution réciproque, taux moyen."
+      - "Points ou pourcentage ? Deux façons justes de décrire un changement de taux."
+      - "Qui est le plus exposé ? Taux pour 1 000."
+      - "Que montre vraiment le graphique ? Axe tronqué et surfaces."
+    duree_minutes: 50
+  cours_complet:
+    sections:
+      - titre: "1. Évolution relative et coefficient multiplicateur"
+        contenu: "Définitions. Quand une grandeur passe de $V_0$ (valeur de départ) à $V_1$ (valeur d'arrivée), son évolution absolue est $V_1 - V_0$ et son évolution relative est $t = \\frac{V_1 - V_0}{V_0}$, souvent exprimée en pourcentage. Le coefficient multiplicateur est $1 + t = \\frac{V_1}{V_0}$ : c'est le nombre par lequel on multiplie $V_0$ pour obtenir $V_1$. Une hausse de 20 % correspond au coefficient $1{,}2$ ; une baisse de 10 %, au coefficient $0{,}9$. En clair : on divise toujours par la valeur de départ ; le coefficient est plus pratique que le pourcentage dès qu'il y a plusieurs étapes."
+        formules:
+          - formule: "t = \\frac{V_1 - V_0}{V_0}, \\qquad V_1 = V_0 \\times (1 + t)"
+            explication: "Une prime de 500 € qui passe à 600 € : $t = \\frac{100}{500} = 0{,}2$, soit +20 %, et $600 = 500 \\times 1{,}2$."
+      - titre: "2. Évolutions enchaînées, réciproque et taux moyen"
+        contenu: "Propriété. Après plusieurs évolutions successives $t_1, t_2, \\dots, t_k$, la valeur finale vaut $V_0 \\times (1 + t_1) \\times (1 + t_2) \\times \\dots \\times (1 + t_k)$ : les coefficients se multiplient, les pourcentages ne s'additionnent pas. Raison : la deuxième évolution s'applique à la valeur déjà modifiée, pas à $V_0$. L'évolution réciproque, qui ramène à la valeur de départ, a pour coefficient $\\frac{1}{1 + t}$ : après −20 % (coefficient $0{,}8$), il faut $\\frac{1}{0{,}8} = 1{,}25$, soit +25 %. Le taux moyen sur $n$ périodes est le taux constant $t_m$ qui donne la même évolution globale : $(1 + t_m)^n = 1 + t_{\\text{globale}}$, donc $1 + t_m = (1 + t_{\\text{globale}})^{1/n}$, la racine $n$-ième, c'est-à-dire le nombre qui, multiplié $n$ fois par lui-même, redonne $1 + t_{\\text{globale}}$. Pour $n = 2$, c'est la racine carrée. En clair : multiplier les coefficients, jamais additionner les pourcentages."
+        formules:
+          - formule: "1 + t_{\\text{globale}} = (1 + t_1) \\times (1 + t_2) \\times \\dots \\times (1 + t_k)"
+            explication: "+20 % puis −10 % : $1{,}2 \\times 0{,}9 = 1{,}08$, soit +8 %, et non +10 %. +10 % puis −10 % : $1{,}1 \\times 0{,}9 = 0{,}99$, soit −1 %."
+          - formule: "1 + t_m = \\sqrt{1 + t_{\\text{globale}}} \\quad (n = 2)"
+            explication: "+21 % en deux ans : $\\sqrt{1{,}21} = 1{,}1$, soit 10 % par an, et non $21/2 = 10{,}5$ %."
+      - titre: "3. Points de pourcentage ou pourcentage"
+        contenu: "Définition. Quand la grandeur étudiée est elle-même un taux (taux de sinistres, taux de chômage, taux d'intérêt), la différence de deux taux s'exprime en points de pourcentage. Un taux qui passe de 4 % à 5 % gagne 1 point ; son évolution relative est $\\frac{5 - 4}{4} = 25$ %. Les deux phrases « +1 point » et « +25 % » sont justes ; la phrase « +1 % » est fausse. En clair : les points mesurent l'écart, le pourcentage mesure l'écart rapporté au départ."
+      - titre: "4. Taux pour 1 000"
+        contenu: "Définition. Pour comparer des groupes de tailles différentes, on rapporte le nombre d'événements à l'effectif exposé : $\\text{taux} = 1\\,000 \\times \\frac{\\text{événements}}{\\text{effectif}}$, lu « pour 1 000 » et noté ‰. On choisit 1 000 (ou 100 000) pour éviter des nombres trop petits. En clair : un groupe qui a plus d'événements n'est pas forcément plus risqué ; il est peut-être seulement plus grand. Dans la séance S01, la fréquence de sinistres rapportait déjà les sinistres à une exposition : le taux pour 1 000 est la même idée."
+        formules:
+          - formule: "\\text{taux pour 1 000} = 1\\,000 \\times \\frac{\\text{événements}}{\\text{effectif}}"
+            explication: "30 vols sur 10 000 motos : $1\\,000 \\times 30 / 10\\,000 = 3$ ‰. 9 vols sur 1 500 motos : $6$ ‰. Le petit groupe a moins de vols mais un risque deux fois plus élevé."
+      - titre: "5. Graphiques trompeurs"
+        contenu: "Définitions. Un axe des ordonnées tronqué ne part pas de 0. Sur un diagramme en barres, il grossit les écarts : avec un axe qui part de $a$, deux barres de hauteurs $b$ et $c$ paraissent dans le rapport $\\frac{c - a}{b - a}$ au lieu de $\\frac{c}{b}$. Une image ou une icône agrandie d'un facteur $k$ en hauteur et en largeur voit sa surface multipliée par $k^2$ : l'œil perçoit la surface, pas la hauteur. En clair : sur un diagramme en barres, l'axe doit partir de 0 ; une courbe peut avoir un axe tronqué si on l'indique clairement, car on y lit des variations, pas des rapports de hauteur."
+        formules:
+          - formule: "\\text{rapport perçu} = \\frac{c - a}{b - a}, \\qquad \\text{rapport vrai} = \\frac{c}{b}"
+            explication: "Barres de 96 et 98 sur un axe qui part de 95 : $\\frac{3}{1} = 3$ perçu, pour $\\frac{98}{96} \\approx 1{,}02$ vrai."
+  methodes:
+    methodes:
+      - titre: "Calculer une évolution sans se tromper de base"
+        quand_utiliser: "Dès qu'on compare une valeur à une valeur antérieure."
+        etapes:
+          - "Identifier la valeur de départ $V_0$ et la valeur d'arrivée $V_1$."
+          - "Calculer $t = (V_1 - V_0)/V_0$ ; diviser par la valeur de départ."
+          - "Si la grandeur est un taux, donner aussi l'écart en points."
+        controles:
+          - "$V_0 \\times (1 + t) = V_1$."
+        erreurs:
+          - "Diviser par la valeur d'arrivée."
+          - "Dire « +1 % » pour +1 point."
+      - titre: "Enchaîner des évolutions"
+        quand_utiliser: "Quand une grandeur subit plusieurs hausses ou baisses successives."
+        etapes:
+          - "Écrire le coefficient de chaque évolution : $1 + t_i$ (une baisse donne un coefficient inférieur à 1)."
+          - "Multiplier les coefficients."
+          - "Soustraire 1 pour revenir à un pourcentage."
+          - "Pour la réciproque, calculer $1/(1 + t)$ ; pour le taux moyen sur $n$ périodes, la racine $n$-ième."
+        controles:
+          - "Une hausse suivie de la même baisse en pourcentage donne toujours une baisse."
+        erreurs:
+          - "Additionner les pourcentages."
+          - "Diviser le taux global par le nombre de périodes pour obtenir le taux moyen."
+      - titre: "Comparer des groupes de tailles différentes"
+        quand_utiliser: "Quand on compare des nombres d'événements entre agences, régions ou portefeuilles."
+        etapes:
+          - "Pour chaque groupe, diviser les événements par l'effectif."
+          - "Multiplier par 1 000 (ou 100 000) pour lire facilement."
+          - "Comparer les taux, pas les effectifs bruts."
+        controles:
+          - "Le groupe le plus grand n'est pas forcément celui qui a le taux le plus élevé."
+        erreurs:
+          - "Comparer 30 vols à 9 vols sans regarder les effectifs."
+      - titre: "Vérifier un graphique"
+        quand_utiliser: "Avant de présenter ou de croire un graphique."
+        etapes:
+          - "Regarder où commence l'axe des ordonnées."
+          - "Calculer le rapport perçu $\\frac{c - a}{b - a}$ et le comparer au vrai rapport $\\frac{c}{b}$."
+          - "Pour les images, vérifier si c'est la hauteur ou la surface qui code la valeur."
+        controles:
+          - "Un diagramme en barres honnête part de 0."
+        erreurs:
+          - "Juger un écart à l'œil sur un axe tronqué."
+  exemples_guides:
+    exemples:
+      - titre: "Exemple 1 · Un taux de sinistres qui passe de 4 % à 5 %"
+        enonce: "Le taux de sinistres d'un portefeuille d'Actu-Basics Assurance, une entreprise fictive, passe de 4 % à 5 %. Décris ce changement en points et en pourcentage, et corrige la phrase « le taux a augmenté de 1 % »."
+        raisonnement:
+          - "Écart : $5 - 4 = 1$ point de pourcentage."
+          - "Évolution relative : $\\frac{5 - 4}{4} = \\frac{1}{4} = 0{,}25$, soit +25 %."
+          - "« +1 % » voudrait dire passer de 4 % à $4 \\times 1{,}01 = 4{,}04$ %."
+        resultat: "+1 point, soit +25 %."
+        interpretation: "Le risque a augmenté d'un quart : dire « +1 % » le minimise vingt-cinq fois."
+        controles:
+          - "$4 \\times 1{,}25 = 5$."
+      - titre: "Exemple 2 · Une prime qui monte puis descend"
+        enonce: "Une prime de 500 € augmente de 20 %, puis baisse de 10 %. Calcule la prime finale, l'évolution globale, puis la baisse qui ramènerait la prime finale à 500 €."
+        raisonnement:
+          - "Coefficients : $1{,}2$ puis $0{,}9$."
+          - "Prime finale : $500 \\times 1{,}2 = 600$, puis $600 \\times 0{,}9 = 540$ €."
+          - "Évolution globale : $1{,}2 \\times 0{,}9 = 1{,}08$, soit +8 %."
+          - "Réciproque : $\\frac{1}{1{,}08} \\approx 0{,}926$, soit une baisse d'environ 7,4 %."
+        resultat: "540 € ; +8 % ; il faudrait une baisse d'environ 7,4 % pour revenir à 500 €."
+        interpretation: "La baisse de 10 % porte sur 600 €, pas sur 500 € : elle retire 60 €, pas 50 €."
+        controles:
+          - "$540 \\times 0{,}926 \\approx 500$."
+      - titre: "Exemple 3 · Un axe tronqué et une icône agrandie"
+        enonce: "Un rapport montre deux barres de 96 et 98 (indice de satisfaction) sur un axe qui commence à 95. Un autre montre un sac d'argent pour la prime 2025 et un sac deux fois plus haut et deux fois plus large pour la prime 2026, qui a doublé. Quels rapports l'œil perçoit-il ?"
+        raisonnement:
+          - "Barres : parties visibles $98 - 95 = 3$ et $96 - 95 = 1$, rapport perçu $3$."
+          - "Vrai rapport : $98/96 \\approx 1{,}02$."
+          - "Sac : hauteur et largeur multipliées par 2, surface multipliée par $2^2 = 4$."
+        resultat: "La barre paraît 3 fois plus haute pour 2 % d'écart ; le sac paraît 4 fois plus gros pour une prime doublée."
+        interpretation: "Les deux graphiques exagèrent : le premier par l'axe, le second par la surface."
+        controles:
+          - "Avec un axe qui part de 0, le rapport perçu redevient $98/96$."
+  exercices_corriges:
+    exercices:
+      - titre: "Exercice 1 · Points ou pourcentage ?"
+        niveau: fondamental
+        enonce: "Le taux de chômage d'une région passe de 8 % à 6 %. Donne l'évolution en points et en pourcentage, et dis laquelle des phrases est juste : a) « le chômage a baissé de 2 % » ; b) « le chômage a baissé de 2 points » ; c) « le chômage a baissé de 25 % »."
+        corrige:
+          - "Écart : $6 - 8 = -2$ points."
+          - "Évolution relative : $\\frac{6 - 8}{8} = -0{,}25$, soit −25 %."
+          - "a) Fausse. b) Juste. c) Juste."
+        feedback: "Si tu as divisé par 6, tu as pris la valeur d'arrivée comme base : on divise toujours par la valeur de départ."
+      - titre: "Exercice 2 · Hausses enchaînées"
+        niveau: fondamental
+        enonce: "Calcule l'évolution globale : a) +10 % puis +10 % ; b) −20 % puis +20 % ; c) +5 % trois années de suite."
+        corrige:
+          - "a) $1{,}1 \\times 1{,}1 = 1{,}21$ : +21 %."
+          - "b) $0{,}8 \\times 1{,}2 = 0{,}96$ : −4 %."
+          - "c) $1{,}05 \\times 1{,}05 \\times 1{,}05 = 1{,}157625$ : environ +15,8 %."
+        feedback: "En b), la hausse de 20 % porte sur une base déjà réduite : elle ne compense pas la baisse."
+      - titre: "Exercice 3 · Revenir au prix de départ"
+        niveau: intermediaire
+        enonce: "Une prime de 400 € baisse de 20 % lors d'une promotion. a) Quelle est la prime en promotion ? b) De quel pourcentage faut-il l'augmenter pour revenir à 400 € ? c) Vérifie."
+        corrige:
+          - "a) $400 \\times 0{,}8 = 320$ €."
+          - "b) Coefficient réciproque : $\\frac{1}{0{,}8} = 1{,}25$, soit +25 %."
+          - "c) $320 \\times 1{,}25 = 400$ €."
+        feedback: "Une baisse de 20 % se compense par une hausse de 25 %, car la hausse s'applique à une base plus petite."
+      - titre: "Exercice 4 · Quelle agence est la plus sinistrée ?"
+        niveau: intermediaire
+        enonce: "L'agence A a 45 sinistres pour 9 000 contrats, l'agence B 18 sinistres pour 2 400 contrats. Laquelle a le plus de sinistres ? Laquelle a le taux le plus élevé ? Donne l'écart des taux en points pour 1 000 et en pourcentage."
+        corrige:
+          - "A a plus de sinistres : 45 contre 18."
+          - "Taux de A : $1\\,000 \\times 45/9\\,000 = 5$ ‰. Taux de B : $1\\,000 \\times 18/2\\,400 = 7{,}5$ ‰."
+          - "Écart : $7{,}5 - 5 = 2{,}5$ points pour 1 000, soit $\\frac{2{,}5}{5} = 50$ % de plus pour B."
+        feedback: "Comparer 45 à 18 inverse la conclusion : B est la plus risquée."
+      - titre: "Exercice 5 · Type examen : taux moyen et graphique"
+        niveau: avance
+        enonce: "Le coût moyen d'un sinistre passe de 2 000 € à 2 420 € en deux ans. a) Quelle est l'évolution globale ? b) Quel est le taux annuel moyen ? c) Un analyste annonce « 10,5 % par an » : d'où vient son erreur ? d) Sur un diagramme en barres dont l'axe commence à 1 900 €, combien de fois la barre de 2 420 € paraît-elle plus haute que celle de 2 000 € ?"
+        corrige:
+          - "a) $\\frac{2\\,420}{2\\,000} = 1{,}21$ : +21 %."
+          - "b) $1 + t_m = \\sqrt{1{,}21} = 1{,}1$ : 10 % par an. Vérification : $2\\,000 \\times 1{,}1 = 2\\,200$, puis $2\\,200 \\times 1{,}1 = 2\\,420$."
+          - "c) Il a divisé 21 % par 2, comme si les hausses s'additionnaient. Avec 10,5 % par an : $2\\,000 \\times 1{,}105^2 \\approx 2\\,442$ €, trop haut."
+          - "d) Parties visibles : $2\\,420 - 1\\,900 = 520$ et $2\\,000 - 1\\,900 = 100$, rapport perçu $5{,}2$ pour un vrai rapport de $1{,}21$."
+        feedback: "Taux moyen et graphiques suivent la même règle : raisonner en multiplication, et vérifier la base."
+  applications_labs:
+    applications:
+      - titre: "Suivre la prime d'un contrat sur plusieurs années"
+        contexte: "Actu-Basics Assurance, une entreprise fictive, a révisé une prime de 500 € trois fois : +20 %, −10 %, +5 %."
+        objectif: "Calculer la prime finale, l'évolution globale et le taux annuel moyen, à la main, dans Excel puis en Python."
+        outils: [sans-code, excel, python]
+        entrees:
+          - "Prime de départ : 500 €."
+          - "Évolutions : +20 %, −10 %, +5 %."
+        hypotheses:
+          - "Chaque évolution s'applique à la prime de l'année précédente."
+        procedure:
+          - "À la main : $500 \\times 1{,}2 \\times 0{,}9 \\times 1{,}05 = 567$ €."
+          - "Dans Excel, évolutions en B2:B4 (0,2 ; −0,1 ; 0,05), puis =500*PRODUIT(1+B2:B4) (formule matricielle) ou une colonne de coefficients et =PRODUIT(C2:C4)."
+          - |
+            ```python
+            prime, evolutions = 500, [0.2, -0.1, 0.05]
+            coefficient = 1
+            for t in evolutions:
+                coefficient = coefficient * (1 + t)
+            print(round(prime * coefficient, 2), round(coefficient - 1, 4))  # 567.0 0.134
+            print(round(coefficient ** (1 / 3) - 1, 4))  # taux annuel moyen : 0.0428
+            ```
+        sorties:
+          - "Prime finale 567 € ; évolution globale +13,4 % ; taux annuel moyen environ 4,28 %."
+        validation:
+          - "Les trois méthodes donnent les mêmes valeurs."
+          - "$500 \\times 1{,}0428^3 \\approx 567$."
+        limites:
+          - "Le taux moyen résume l'évolution ; il ne dit pas que la prime a monté régulièrement."
+      - titre: "Refaire honnêtement un graphique publié"
+        contexte: "Une présentation compare la satisfaction de deux agences (96 et 98) avec un axe qui part de 95."
+        objectif: "Calculer le rapport perçu, refaire le graphique avec un axe à 0 et rédiger une légende juste."
+        outils: [sans-code, excel]
+        entrees:
+          - "Deux valeurs : 96 et 98 ; axe d'origine 95."
+        hypotheses:
+          - "Diagramme en barres."
+        procedure:
+          - "Calculer le rapport perçu $(98 - 95)/(96 - 95) = 3$ et le vrai rapport $98/96$."
+          - "Dans Excel, refaire le diagramme et fixer le minimum de l'axe à 0."
+          - "Écrire la légende : « écart de 2 points, soit environ 2 % »."
+        sorties:
+          - "Un graphique honnête et une phrase qui donne l'écart en points et en pourcentage."
+        validation:
+          - "Un lecteur pressé ne peut plus croire qu'une agence est trois fois plus satisfaisante."
+        limites:
+          - "Un graphique honnête ne dit pas si l'écart de 2 points est dû au hasard : c'est l'objet des tests du Parcours statistique."
+  synthese_references:
+    memo:
+      - "Évolution relative : $t = (V_1 - V_0)/V_0$ ; coefficient $1 + t$."
+      - "Évolutions successives : multiplier les coefficients, jamais additionner les pourcentages."
+      - "Réciproque : $1/(1 + t)$ ; taux moyen sur $n$ périodes : racine $n$-ième du coefficient global."
+      - "Écart de deux taux : en points ; évolution d'un taux : en pourcentage."
+      - "Comparer des groupes : taux pour 1 000 ; diagramme en barres : axe à 0."
+    glossaire:
+      - {terme_fr: "Évolution relative", terme_en: "Percent change", definition: "Écart rapporté à la valeur de départ."}
+      - {terme_fr: "Coefficient multiplicateur", terme_en: "Growth factor", definition: "Nombre par lequel on multiplie la valeur de départ : 1 + t."}
+      - {terme_fr: "Point de pourcentage", terme_en: "Percentage point", definition: "Unité de l'écart entre deux taux exprimés en pourcentage."}
+      - {terme_fr: "Évolution réciproque", terme_en: "Reverse change", definition: "Évolution qui ramène à la valeur de départ, de coefficient 1/(1 + t)."}
+      - {terme_fr: "Taux moyen", terme_en: "Average rate", definition: "Taux constant qui donne la même évolution globale sur n périodes."}
+      - {terme_fr: "Taux pour 1 000", terme_en: "Rate per 1,000", definition: "Nombre d'événements pour 1 000 unités exposées."}
+      - {terme_fr: "Axe tronqué", terme_en: "Truncated axis", definition: "Axe des ordonnées qui ne part pas de 0 et grossit les écarts."}
+    maitrise:
+      - "Je sais calculer une évolution relative en divisant par la valeur de départ."
+      - "Je sais enchaîner des évolutions et calculer une réciproque et un taux moyen."
+      - "Je sais décrire un changement de taux en points et en pourcentage."
+      - "Je sais comparer des groupes de tailles différentes avec un taux pour 1 000."
+      - "Je sais repérer un axe tronqué et calculer le rapport perçu."
+    references:
+      - {titre: "OpenIntro Statistics, chapitre 2 (manuel libre)", detail: "Lire et construire des graphiques honnêtes.", url: "https://www.openintro.org/book/os/"}
+      - {titre: "D. Huff, How to Lie with Statistics, 1954", detail: "Le classique sur les axes tronqués, les surfaces trompeuses et les pourcentages mal employés."}
+      - {titre: "E. R. Tufte, The Visual Display of Quantitative Information", detail: "Les principes d'un graphique honnête, dont le « facteur de mensonge »."}
+
 etapes:
+  - type: quiz
+    titre: "Test de positionnement"
+    minutes: 3
+    intro: "Trois questions pour vérifier les bases utiles à la séance. Une erreur ? Lis l'explication, elle suffit pour continuer."
+    questions:
+      - q: "Combien valent 20 % de 500 ?"
+        options: ["100", "25", "400"]
+        reponse: 0
+        pourquoi:
+          rappel: >-
+            Prendre 20 % d'un nombre, c'est le multiplier par $20/100 = 0{,}2$.
+          formule: |-
+            500 \times 0{,}2 = 100
+          exemple: >-
+            10 % de 500 valent 50, donc 20 % valent le double : 100.
+          piege: >-
+            400 est ce qui reste après avoir retiré 20 %, pas les 20 % eux-mêmes.
+      - q: "Que vaut 1,2 × 0,9 ?"
+        options: ["1,08", "2,1", "0,18"]
+        reponse: 0
+        pourquoi:
+          rappel: >-
+            On multiplie sans les virgules, puis on place la virgule : il y a deux chiffres après la virgule en tout.
+          formule: |-
+            12 \times 9 = 108 \;\Rightarrow\; 1{,}2 \times 0{,}9 = 1{,}08
+          exemple: >-
+            Contrôle : multiplier par 0,9 donne un peu moins que 1,2, donc environ 1,1.
+          piege: >-
+            2,1 est la somme $1{,}2 + 0{,}9$, pas le produit.
+      - q: "Comment s'écrit 7,5 % sous forme décimale ?"
+        options: ["0,75", "0,075", "7,5"]
+        reponse: 1
+        pourquoi:
+          rappel: >-
+            Un pourcentage se divise par 100 pour devenir un nombre décimal.
+          formule: |-
+            7{,}5\,\% = \frac{7{,}5}{100} = 0{,}075
+          exemple: >-
+            De même, 20 % s'écrit 0,2 et 6 % s'écrit 0,06.
+          piege: >-
+            0,75 correspond à 75 %, dix fois plus.
+
   - type: video
     titre: "La vidéo de la séance"
     minutes: 17
@@ -131,29 +416,103 @@ etapes:
 
   - type: code
     titre: "À toi de coder"
-    minutes: 6
-    intro: "Écris le corps des trois fonctions, sans IA. Les pourcentages s'écrivent en décimal : 0.2 pour +20 %. Les tests doivent tous passer."
+    minutes: 15
+    intro: >-
+      Tu vas faire calculer par Python une évolution, des hausses enchaînées et un taux pour 1 000. Si tu n'as jamais
+      codé, ouvre d'abord le mode d'emploi ci-dessous : tout ce dont tu as besoin y est. Écris sans IA ; les indices sont
+      là si tu bloques.
     fichier: exercices/stat_05/s01_pourcentages.py
+    enonce:
+      - p: >-
+          Actu-Basics Assurance, une entreprise fictive, publie les trois chiffres de l'étape « À la main » :
+      - donnees:
+          entetes: ['Grandeur', 'Valeurs']
+          lignes: [['Taux de sinistres', '6 % puis 7,5 %'], ['Prime de 500 €', '+20 % puis −10 %'], ['Vols', '27 pour 6 000 motos']]
+      - p: >-
+          En Python, un pourcentage s'écrit en décimal : 6 % devient <code>0.06</code>, +20 % devient <code>0.2</code> et
+          −10 % devient <code>-0.1</code>. Une suite d'évolutions s'écrit en liste : <code>[0.2, -0.1]</code>.
+    fonctions:
+      - signature: "percent_change(old, new)"
+        role: "Calcule l'évolution relative d'une valeur de départ à une valeur d'arrivée, en décimal."
+        recoit: "<code>old</code>, la valeur de départ, et <code>new</code>, la valeur d'arrivée."
+        renvoie: "Le nombre <code>(new - old) / old</code>."
+        exemple: "<code>percent_change(0.06, 0.075)</code> renvoie <code>0.25</code>, soit +25 %."
+      - signature: "chain(rates)"
+        role: "Calcule l'évolution globale après plusieurs évolutions successives."
+        recoit: "<code>rates</code>, la liste des évolutions en décimal, dans l'ordre."
+        renvoie: "L'évolution globale en décimal : produit des coefficients <code>1 + r</code>, moins 1."
+        exemple: "<code>chain([0.2, -0.1])</code> renvoie <code>0.08</code>, soit +8 %."
+      - signature: "rate_per_1000(events, exposed)"
+        role: "Calcule un taux pour 1 000 : le nombre d'événements pour 1 000 unités exposées."
+        recoit: "<code>events</code>, le nombre d'événements, et <code>exposed</code>, l'effectif exposé."
+        renvoie: "Le nombre <code>1000 * events / exposed</code>."
+        exemple: "<code>rate_per_1000(27, 6000)</code> renvoie <code>4.5</code>."
+    exemple:
+      texte: >-
+        Deux fonctions proches, entièrement résolues : appliquer une seule évolution à une valeur, et multiplier entre
+        eux tous les nombres d'une liste.
+      python: |
+        def apply_change(value, rate):
+            """Valeur après une évolution : value multiplié par (1 + rate)."""
+            return value * (1 + rate)
+
+        def product(values):
+            """Produit de tous les nombres de la liste."""
+            result = 1                       # on part de 1, car multiplier par 1 ne change rien
+            for v in values:
+                result = result * v
+            return result
+
+        print(apply_change(500, 0.2))    # 600.0
+        print(product([2, 3, 4]))        # 24
+      explication:
+        - "<code>apply_change(500, 0.2)</code> calcule $500 \\times (1 + 0{,}2) = 500 \\times 1{,}2 = 600$. Les parenthèses sont nécessaires : sans elles, Python calculerait d'abord <code>value * 1</code>."
+        - "<code>product</code> part de 1 (et non de 0, sinon tout produit vaudrait 0), puis multiplie par chaque élément : $1 \\times 2 = 2$, $2 \\times 3 = 6$, $6 \\times 4 = 24$."
     depart: |
       def percent_change(old, new):
-          """Relative change from old to new, as a decimal: (new - old) / old."""
-          raise NotImplementedError
+          """Évolution relative de old à new, en décimal : (new - old) / old."""
+          raise NotImplementedError   # efface cette ligne et écris ton calcul
 
       def chain(rates):
-          """Overall change after successive changes given as decimals."""
-          raise NotImplementedError
+          """Évolution globale après des évolutions successives données en décimal."""
+          raise NotImplementedError   # efface cette ligne et écris ton calcul
 
       def rate_per_1000(events, exposed):
-          """Number of events per 1,000 exposed units."""
-          raise NotImplementedError
+          """Nombre d'événements pour 1 000 unités exposées."""
+          raise NotImplementedError   # efface cette ligne et écris ton calcul
     tests:
       - {nom: 'De 6 % à 7,5 % : +25 %', expr: "abs(percent_change(0.06, 0.075) - 0.25) < 1e-12"}
       - {nom: '+20 % puis −10 % : +8 %', expr: "abs(chain([0.2, -0.1]) - 0.08) < 1e-12"}
       - {nom: '+10 % puis −10 % : une baisse de 1 %', expr: "abs(chain([0.1, -0.1]) + 0.01) < 1e-12"}
       - {nom: '27 vols pour 6 000 motos : 4,5 pour 1 000', expr: "abs(rate_per_1000(27, 6000) - 4.5) < 1e-12"}
+    indices:
+      - "<code>percent_change</code> tient en une ligne : <code>return (new - old) / old</code>. Les parenthèses autour de <code>new - old</code> sont indispensables."
+      - "<code>chain</code> suit le modèle de <code>product</code> : pars de <code>factor = 1</code>, multiplie par <code>(1 + r)</code> pour chaque <code>r</code> de la liste, puis renvoie <code>factor - 1</code>."
+      - "<code>rate_per_1000</code> : <code>return 1000 * events / exposed</code>."
+      - "Si le test « +10 % puis −10 % » échoue avec 0, tu as additionné les évolutions au lieu de multiplier les coefficients."
+    solution:
+      python: |
+        def percent_change(old, new):
+            """Évolution relative de old à new, en décimal : (new - old) / old."""
+            return (new - old) / old
+
+        def chain(rates):
+            """Évolution globale après des évolutions successives données en décimal."""
+            factor = 1
+            for r in rates:
+                factor = factor * (1 + r)
+            return factor - 1
+
+        def rate_per_1000(events, exposed):
+            """Nombre d'événements pour 1 000 unités exposées."""
+            return 1000 * events / exposed
+      explication:
+        - "<code>percent_change(0.06, 0.075)</code> calcule $(0{,}075 - 0{,}06)/0{,}06 = 0{,}015/0{,}06 = 0{,}25$."
+        - "<code>chain([0.2, -0.1])</code> calcule $1 \\times 1{,}2 \\times 0{,}9 = 1{,}08$, puis renvoie $0{,}08$. Avec <code>[0.1, -0.1]</code> : $1{,}1 \\times 0{,}9 = 0{,}99$, donc $-0{,}01$."
+        - "<code>rate_per_1000(27, 6000)</code> calcule $1\\,000 \\times 27 / 6\\,000 = 4{,}5$."
 
   - type: vocabulaire
-    titre: "Vocabulary"
+    titre: "Vocabulaire anglais"
     minutes: 1
     intro: "Clique sur une carte : le terme anglais et une phrase d'entretien d'embauche."
     cartes:

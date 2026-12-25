@@ -392,6 +392,21 @@ def densite_survie(d: dict) -> int:
     return 4
 
 
+def grands_nombres(d: dict) -> int:
+    """Coût moyen par contrat observé quand n grandit (abscisse logarithmique), entonnoir p c ± 2 sigma / racine de n,
+    carte des écarts-types de la moyenne. `probabilite` en %, `cout`, `n` (puissance de 10, 100 à 100 000), `graine`.
+    Étapes : axes et p c ; trajectoire ; entonnoir ; carte."""
+    _exiger(d, "probabilite", "cout", "n")
+    p, c, n = d["probabilite"], d["cout"], d["n"]
+    if not (isinstance(p, (int, float)) and 0 < p < 100):
+        raise PageInvalide("vecto grands_nombres : probabilite en %, strictement entre 0 et 100")
+    if not (isinstance(c, (int, float)) and 0 < c <= 10_000_000):
+        raise PageInvalide("vecto grands_nombres : cout positif (au plus 10 000 000)")
+    if n not in (100, 1_000, 10_000, 100_000):
+        raise PageInvalide("vecto grands_nombres : n = 100, 1 000, 10 000 ou 100 000")
+    return 4
+
+
 def charge_totale(d: dict) -> int:
     """Charge totale d'un Poisson composé : `frequence` (moyenne de Poisson, 1 à 200), sévérité `exponentielle`
     (moyenne) ou `valeurs` et `probabilites` (somme 1), `seuil`, `simulations` (500 à 8 000), `graine`.
@@ -413,21 +428,6 @@ def charge_totale(d: dict) -> int:
         raise PageInvalide("vecto charge_totale : simulations de 500 à 8 000")
     if not (isinstance(d["seuil"], (int, float)) and d["seuil"] > 0):
         raise PageInvalide("vecto charge_totale : seuil positif")
-    return 4
-
-
-def grands_nombres(d: dict) -> int:
-    """Coût moyen par contrat observé quand n grandit (abscisse logarithmique), entonnoir p c ± 2 sigma / racine de n,
-    carte des écarts-types de la moyenne. `probabilite` en %, `cout`, `n` (puissance de 10, 100 à 100 000), `graine`.
-    Étapes : axes et p c ; trajectoire ; entonnoir ; carte."""
-    _exiger(d, "probabilite", "cout", "n")
-    p, c, n = d["probabilite"], d["cout"], d["n"]
-    if not (isinstance(p, (int, float)) and 0 < p < 100):
-        raise PageInvalide("vecto grands_nombres : probabilite en %, strictement entre 0 et 100")
-    if not (isinstance(c, (int, float)) and 0 < c <= 10_000_000):
-        raise PageInvalide("vecto grands_nombres : cout positif (au plus 10 000 000)")
-    if n not in (100, 1_000, 10_000, 100_000):
-        raise PageInvalide("vecto grands_nombres : n = 100, 1 000, 10 000 ou 100 000")
     return 4
 
 
@@ -566,3 +566,121 @@ ANIMATIONS.update(EXPLORATION)
 from .catalogue_lois import LOIS  # noqa: E402  (lois du khi-deux, de Student et de Fisher : fichier à part)
 
 ANIMATIONS.update(LOIS)
+
+
+def moyenne_ecart(valeurs) -> tuple[float, float]:
+    """Moyenne et écart-type d'une série complète (division par n), convention de la vidéo 9."""
+    m = sum(valeurs) / len(valeurs)
+    return m, math.sqrt(sum((v - m) ** 2 for v in valeurs) / len(valeurs))
+
+
+def carres_ecarts(d: dict) -> int:
+    """La variance en image : chaque écart à la moyenne devient le côté d'un carré, on prend le carré moyen, et son
+    côté est l'écart-type. Étapes : points et moyenne ; écarts ; carrés ; carré moyen (variance) ; côté (écart-type)."""
+    _exiger(d, "valeurs")
+    v = d["valeurs"]
+    if not 2 <= len(v) <= 6 or len(set(v)) == 1:
+        raise PageInvalide("vecto carres_ecarts : 2 à 6 valeurs, pas toutes égales")
+    m = sum(v) / len(v)
+    if abs(m - round(m, 2)) > 1e-9:
+        raise PageInvalide("vecto carres_ecarts : moyenne à deux décimales au plus")
+    return 5
+
+
+def bandes_ecart_type(d: dict) -> int:
+    """Une ou deux séries sur le même axe, avec la bande « moyenne plus ou moins un écart-type ». Étapes : points de
+    toutes les séries ; puis une par bande."""
+    _exiger(d, "series", "axe")
+    _axe(d["axe"], "des valeurs")
+    if not 1 <= len(d["series"]) <= 2:
+        raise PageInvalide("vecto bandes_ecart_type : une ou deux séries")
+    for s in d["series"]:
+        _exiger(s, "nom", "valeurs")
+        m, e = moyenne_ecart(s["valeurs"])
+        if not all(d["axe"]["min"] <= x <= d["axe"]["max"] for x in [*s["valeurs"], m - e, m + e]):
+            raise PageInvalide("vecto bandes_ecart_type : valeurs et bandes sur l'axe")
+    return 1 + len(d["series"])
+
+
+def changement_unite(d: dict) -> int:
+    """Effet de x + b et de a·x sur la moyenne et l'écart-type. Étapes : série de départ ; série décalée de `plus`
+    (même écart-type) ; série multipliée par `fois` (écart-type multiplié)."""
+    _exiger(d, "valeurs", "plus", "fois", "axe")
+    _axe(d["axe"], "des valeurs")
+    if d["plus"] <= 0 or d["fois"] <= 0 or not 2 <= len(d["valeurs"]) <= 10:
+        raise PageInvalide("vecto changement_unite : 2 à 10 valeurs, `plus` et `fois` positifs")
+    for x in d["valeurs"]:
+        if not all(d["axe"]["min"] <= y <= d["axe"]["max"] for y in (x, x + d["plus"], d["fois"] * x)):
+            raise PageInvalide("vecto changement_unite : valeurs transformées hors de l'axe")
+    return 3
+
+
+def echantillons_n1(d: dict) -> int:
+    """Pourquoi n − 1 : tous les échantillons de deux valeurs (avec remise) d'une petite population ; la moyenne des
+    variances divisées par n est trop petite, celle divisée par n − 1 redonne la variance de la population.
+    Étapes : population ; échantillons ; division par n ; division par n − 1."""
+    _exiger(d, "population")
+    if len(d["population"]) != 3 or len(set(d["population"])) != 3:
+        raise PageInvalide("vecto echantillons_n1 : population de 3 valeurs différentes")
+    return 4
+
+
+def score_z(d: dict) -> int:
+    """Une ou deux valeurs lues sur l'axe de leur série (gradué en moyenne + k écarts-types), puis sur l'échelle des
+    scores z. `series` : [{nom, moyenne, ecart, valeur, etiquette}] ; `gagnant` : indice mis en avant.
+    Étapes : une par axe, puis une par score z."""
+    _exiger(d, "series")
+    if not 1 <= len(d["series"]) <= 2:
+        raise PageInvalide("vecto score_z : une ou deux séries")
+    for s in d["series"]:
+        _exiger(s, "nom", "moyenne", "ecart", "valeur", "etiquette")
+        if s["ecart"] <= 0 or abs(s["valeur"] - s["moyenne"]) > 3 * s["ecart"]:
+            raise PageInvalide("vecto score_z : écart-type positif, valeur à moins de 3 écarts-types de la moyenne")
+    return 2 * len(d["series"])
+
+
+ANIMATIONS.update({f.__name__: f for f in (carres_ecarts, bandes_ecart_type, changement_unite, echantillons_n1,
+                                           score_z)})
+
+
+def _groupes(panneau: dict, nom: str):
+    """Effectif de chaque groupe (entier positif) et taux entre 0 et 1, calculé sur les effectifs."""
+    _exiger(panneau, "effectifs", "favorables")
+    n, f = panneau["effectifs"], panneau["favorables"]
+    if len(n) != len(f) or len(n) != 2 or not all(isinstance(v, int) for v in [*n, *f]) \
+            or not all(0 <= b <= a and a > 0 for a, b in zip(n, f)):
+        raise PageInvalide(f"vecto {nom} : deux groupes, effectifs entiers, favorables entre 0 et l'effectif")
+
+
+def mosaique(d: dict) -> int:
+    """Taux de deux groupes en mosaïque : largeur = part du groupe, hauteur = taux, donc aire = part × taux ; l'aire
+    totale est ensuite mise à niveau, sa hauteur est le taux total (moyenne pondérée). Un ou deux `panneaux`
+    [{nom, effectifs, favorables}]. Étapes : largeurs ; taux ; mise à niveau."""
+    _exiger(d, "groupes", "panneaux")
+    if len(d["groupes"]) != 2 or len(d["panneaux"]) not in (1, 2):
+        raise PageInvalide("vecto mosaique : deux groupes, un ou deux panneaux")
+    for p in d["panneaux"]:
+        _exiger(p, "nom")
+        _groupes(p, "mosaique")
+    return 3
+
+
+def simpson_droites(d: dict) -> int:
+    """Taux total de deux séries selon la part du second groupe : deux segments (moyennes pondérées), un point par
+    série à sa vraie répartition (inversion), puis les deux points glissent à la même répartition `part_commune`.
+    Étapes : axes et segments ; points réels ; même répartition."""
+    _exiger(d, "groupes", "series", "part_commune", "axe")
+    if len(d["groupes"]) != 2 or len(d["series"]) != 2:
+        raise PageInvalide("vecto simpson_droites : deux groupes et deux séries")
+    for s in d["series"]:
+        _exiger(s, "nom")
+        _groupes(s, "simpson_droites")
+        if not all(d["axe"]["min"] <= 100 * f / n <= d["axe"]["max"] for n, f in zip(s["effectifs"], s["favorables"])):
+            raise PageInvalide("vecto simpson_droites : taux hors de l'axe")
+    _axe(d["axe"], "des taux")
+    if not 0 < d["part_commune"] < 1:
+        raise PageInvalide("vecto simpson_droites : part_commune strictement entre 0 et 1")
+    return 3
+
+
+ANIMATIONS.update({f.__name__: f for f in (mosaique, simpson_droites)})
