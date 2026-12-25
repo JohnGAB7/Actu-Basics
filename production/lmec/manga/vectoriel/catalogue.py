@@ -784,6 +784,10 @@ from .catalogue_temps import TEMPS  # noqa: E402  (évolutions, indices, moyenne
 
 ANIMATIONS.update(TEMPS)
 
+from .catalogue_echantillonnage import ECHANTILLONNAGE  # noqa: E402  (distribution d'échantillonnage : fichier à part)
+
+ANIMATIONS.update(ECHANTILLONNAGE)
+
 
 # ---------------------------------------------------------------- Parcours mathématiques 1 (second degré)
 def _trinome(d: dict, *cles) -> None:

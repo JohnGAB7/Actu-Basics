@@ -3599,6 +3599,10 @@ from temps import TEMPS  # noqa: E402  (évolutions, indices, moyennes mobiles :
 
 ANIMATIONS.update(TEMPS)
 
+from echantillonnage import ECHANTILLONNAGE  # noqa: E402  (distribution d'échantillonnage : fichier à part)
+
+ANIMATIONS.update(ECHANTILLONNAGE)
+
 
 # ---------------------------------------------------------------- Parcours mathématiques 1 (second degré)
 def _nb(v: float, lg: str) -> str:
