@@ -22,3 +22,15 @@ def term_insurance(x, n, i):
 
 def whole_life(x, i):
     return term_insurance(x, OMEGA - x, i)
+
+
+def temporary_annuity_due(x, n, i):
+    return sum((1 + i) ** -k * l(x + k) for k in range(n)) / l(x)
+
+
+def annuity_due(x, i):
+    return temporary_annuity_due(x, OMEGA - x, i)
+
+
+def deferred_annuity_due(x, n, i):
+    return pure_endowment(x, n, i) * annuity_due(x + n, i)
