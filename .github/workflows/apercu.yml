@@ -246,10 +246,22 @@ jobs:
 
       - name: Contrôle des voix reprises
         if: github.event.inputs.voix_run != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VOIX_RUN: ${{ github.event.inputs.voix_run }}
+          NOM: ${{ steps.nom.outputs.nom }}
         run: |
           n=$(find .cache-tts -type f 2>/dev/null | wc -l)
           echo "$n fichier(s) de voix repris"
-          if [[ "$n" -eq 0 ]]; then echo "::error::Aucune voix trouvée dans le rendu demandé (artefact expiré ou mauvais numéro)."; exit 1; fi
+          if [[ "$n" -eq 0 ]]; then
+            # Une seule langue peut manquer (sa voix a échoué dans ce rendu) : elle est alors synthétisée ici.
+            autres=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$VOIX_RUN/artifacts?per_page=100" \
+              --jq "[.artifacts[] | select(.expired | not) | select(.name | startswith(\"voix-\") and contains(\"-$NOM-\"))] | length")
+            if [[ "${autres:-0}" -eq 0 ]]; then
+              echo "::error::Aucune voix trouvée dans le rendu demandé (artefact expiré ou mauvais numéro)."; exit 1
+            fi
+            echo "::warning::Pas de voix pour cette langue dans le rendu demandé : elle est synthétisée (plusieurs heures)."
+          fi
 
       - name: Voix seule (première étape)
         env:

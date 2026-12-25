@@ -21,6 +21,15 @@ VOIX4 = {"fr": ["Première phrase de la page.", "Deuxième phrase de la page.", 
                 "Fourth sentence of the page."]}
 
 EXEMPLES = {
+    "chaine_evolutions": ({"dates": ["2021", "2022", "2023", "2024"], "valeurs": [1000, 1250, 1800, 1728],
+                           "axe": {"min": 800, "max": 2000, "pas": 200}}, 4),
+    "indices_base": ({"dates": ["2020", "2021", "2022"], "series": [{"nom": "a", "valeurs": [500, 550, 650]},
+                                                                   {"nom": "b", "valeurs": [200, 210, 280]}],
+                      "axe": {"min": 70, "max": 150, "pas": 10}, "nouvelle_base": 1}, 4),
+    "panier_prix": ({"dates": ["2020", "2024"], "biens": [{"nom": "a", "p0": 500, "p1": 650, "q0": 10},
+                                                         {"nom": "b", "p0": 200, "p1": 280, "q0": 40}]}, 3),
+    "moyenne_mobile": ({"dates": list("abcdefg"), "valeurs": [12, 18, 15, 21, 24, 18, 27], "ordre": 3,
+                        "axe": {"min": 6, "max": 36, "pas": 6}}, 4),
     "parametre_statistique": ({"nom": "x", "caractere": [0, 1] * 5, "echantillons": [[0, 1, 2], [3, 4, 5]]}, 3),
     "tous_les_echantillons": ({"valeurs": [2, 4, 6, 8]}, 4),
     "trois_distributions": ({"probas": [0.5, 0.3, 0.2], "effectifs": [5, 3, 2], "nom": "x"}, 4),
@@ -128,6 +137,11 @@ def test_chaque_animation_a_un_exemple_et_un_nombre_d_etapes(nom):
     ("prix_rendement", {"nominal": 1000, "coupon": 5, "annees": 5, "rendements": [6, 4]}),
     ("axe_tronque", {"abscisses": ["a", "b"], "valeurs": [100, 160], "tronque": {"min": 140, "max": 150, "pas": 2}}),
     ("somme", {}),
+    ("chaine_evolutions", {"dates": ["a", "b", "c"], "valeurs": [10, 0, 12], "axe": {"min": 0, "max": 20, "pas": 5}}),
+    ("indices_base", {"dates": ["a", "b", "c"], "series": [{"nom": "x", "valeurs": [1, 2, 3]}, {"nom": "y", "valeurs": [1, 1, 1]}],
+                      "axe": {"min": 70, "max": 150, "pas": 10}, "nouvelle_base": 1}),
+    ("panier_prix", {"dates": ["a", "b"], "biens": [{"nom": "x", "p0": 1, "p1": 2, "q0": 3, "q1": 4}, {"nom": "y", "p0": 1, "p1": 2, "q0": 3}]}),
+    ("moyenne_mobile", {"dates": list("abcde"), "valeurs": [1, 2, 3, 4, 5], "ordre": 4, "axe": {"min": 0, "max": 10, "pas": 2}}),
     ("quantiles_rangs", {"valeurs": [1, 2, 3, 4], "quantiles": [{"ordre": 1.2, "nom": "q"}]}),
     ("quantile_cumule", {"bornes": [0, 10, 20], "effectifs": [4, 0], "ordre": 0.5, "nom": "Me"}),
     ("dispersion", {"valeurs": [6, 7, 8, 9], "glisse": 8, "axe": {"min": 0, "max": 20, "pas": 5}}),
@@ -200,6 +214,16 @@ def test_quantiles_regle_du_cours_et_definition():
         for p in (0.1, 0.25, 0.5, 0.75, 0.9):
             x = quantile(v, p)
             assert sum(y <= x for y in v) >= p * len(v) - 1e-9 and sum(y >= x for y in v) >= (1 - p) * len(v) - 1e-9
+
+
+def test_moyenne_mobile_centree_efface_un_cycle_et_garde_la_droite():
+    from lmec.manga.vectoriel.catalogue_temps import moyennes_mobiles, poids_mobile
+    assert poids_mobile(3) == [1, 1, 1] and poids_mobile(4) == [0.5, 1, 1, 1, 0.5]
+    saison = [6, -2, -8, 4]
+    tendance = [20 + 2 * t for t in range(1, 13)]
+    serie = [t + saison[i % 4] for i, t in enumerate(tendance)]
+    assert moyennes_mobiles(serie, 4) == tendance[2:-2]
+    assert moyennes_mobiles([12, 18, 15, 21, 24, 18, 27, 30, 24], 3) == [15, 18, 20, 21, 23, 25, 27]
 
 
 def test_lois_d_echantillonnage_exactes():
