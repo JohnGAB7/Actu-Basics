@@ -1,4 +1,4 @@
-"""Module R2, séance 1 : pente d'une droite, croissance à taux constant et temps de doublement. À toi d'écrire le corps des fonctions.
+"""Module S12, séance 1 : pente d'une droite, croissance à taux constant et temps de doublement. À toi d'écrire le corps des fonctions.
 
 Lance les tests : python -m pytest tests/test_parcours_seances.py -k math
 Un test « skipped » veut dire que la fonction n'est pas encore écrite.

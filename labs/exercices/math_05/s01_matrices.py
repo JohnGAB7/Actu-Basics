@@ -1,4 +1,4 @@
-"""Module L11, séance 1 : produit de matrices, déterminant 2 x 2 et résolution d'un système 2 x 2. À toi d'écrire le corps des fonctions.
+"""Module V11, séance 1 : produit de matrices, déterminant 2 x 2 et résolution d'un système 2 x 2. À toi d'écrire le corps des fonctions.
 
 Les matrices sont des listes de lignes : [[a, b], [c, d]].
 Lance les tests : python -m pytest tests/test_parcours_seances.py -k math

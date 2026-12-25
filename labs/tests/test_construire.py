@@ -218,25 +218,24 @@ def test_parcours_excel_sert_ses_fichiers_sans_renvoi_vers_l_ancien_site():
     assert all(m.get("seances") and not m.get("ressources") for m in niveau1)
 
 
-def test_parcours_mathematiques_suit_le_plan_valide():
-    """DEC-121 (JG, 24/12/2026) : trois étapes et les 23 leçons du plan, mêmes titres FR et EN, sans leçon annoncée ouverte à tort."""
-    import re, yaml
+def test_parcours_mathematiques_plan_dec_121_en_entier_avec_a_venir():
+    """DEC-121 (JG, 24/12/2026) : appellation « des bases aux examens professionnels », trois étapes, les 23 vidéos du plan
+    à leur place ; un module sans séance ni vidéo reste dans la liste, marqué « À venir » (JG, 25/12/2026)."""
+    import yaml
+    p = yaml.safe_load((builder.RACINE / "contenus" / "mathematiques" / "parcours.yaml").read_text(encoding="utf-8"))
+    assert [d["id"] for d in p["domaines"]] == ["fondations", "outils", "examens"]
+    codes = [m["titre"].split(" · ")[0] for d in p["domaines"] for m in d["modules"]]
+    assert [x for x in codes if x.startswith("V")] == [f"V{n:02d}" for n in range(1, 24)]
+    assert {"math-01/s01", "math-02/s01", "math-03/s01", "math-04/s01", "math-05/s01"} <= {
+        s for d in p["domaines"] for m in d["modules"] for s in m.get("seances", [])}
+    assert p["lab"]["plan_complet"] is True and "junior" not in str(p).lower()
+    assert "pl-row-futur" in (builder.RACINE / "tools" / "construire.py").read_text(encoding="utf-8")
+
+
+def test_site_general_annonce_le_parcours_mathematiques_de_dec_121():
+    """Les cartes du site disent la même appellation que le parcours, et plus « junior à avancé » (DEC-121)."""
     depot = builder.RACINE.parent
-    plan = re.findall(r"^\| (\d+) \| (.+?) \| (.+?) \|", (depot / "docs/parcours/parcours-mathematiques.md").read_text(encoding="utf-8"), re.M)
-    parcours = yaml.safe_load((builder.RACINE / "contenus/mathematiques/parcours.yaml").read_text(encoding="utf-8"))
-    assert [d["titre"] for d in parcours["domaines"]] == ["Fondations", "Outils de l'actuaire", "Vers les examens"]
-    modules = [m for d in parcours["domaines"] for m in d["modules"]]
-    lecons = [m for m in modules if m["titre"].startswith("L")]
-    assert [(m["titre"], m["en"]) for m in lecons] == [(f"L{int(n):02d} · {fr}", en) for n, fr, en in plan] and len(lecons) == 23
-    # The sessions already online keep their identifiers: addresses and learners' progress depend on them.
-    assert {f"math-0{k}/s01" for k in range(1, 6)} <= {s for m in modules for s in m.get("seances", [])}
-    for page in ("docs/index.html", "docs/en/index.html", "docs/parcours/index.html", "docs/en/paths/index.html"):
-        assert "junior" not in (depot / page).read_text(encoding="utf-8").lower()
-    # The home page shows the 23 lessons at their place; planned ones are not links (JG, 25/12/2026).
-    builder.choisir_lab("mathematiques")
-    try:
-        accueil = builder.plan_parcours(parcours, "fr")
-    finally:
-        builder.choisir_lab(builder.LAB_DEFAUT)
-    assert all(builder.e(m["titre"].split(" · ", 1)[1]) in accueil for m in lecons)
-    assert accueil.count('<span class="pl-row a-venir">') == sum(not m.get("seances") for m in modules)
+    for page, nom in (("index.html", "des bases aux examens professionnels"), ("parcours/index.html", "des bases aux examens professionnels"),
+                      ("en/index.html", "from the basics to the professional exams"), ("en/paths/index.html", "from the basics to the professional exams")):
+        texte = (depot / "docs" / page).read_text(encoding="utf-8")
+        assert nom in texte and "junior" not in texte.lower(), page

@@ -1,4 +1,4 @@
-"""Module R1, séance 1 : règle de trois, linéarité de la somme et formule de Gauss. À toi d'écrire le corps des fonctions.
+"""Module S04, séance 1 : règle de trois, linéarité de la somme et formule de Gauss. À toi d'écrire le corps des fonctions.
 
 Lance les tests : python -m pytest tests/test_parcours_seances.py -k math
 Un test « skipped » veut dire que la fonction n'est pas encore écrite.

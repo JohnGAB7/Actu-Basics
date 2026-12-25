@@ -1,4 +1,4 @@
-"""Module L05, séance 1 : dérivée d'un polynôme, dérivée approchée et intégrale par la méthode des trapèzes. À toi d'écrire le corps des fonctions.
+"""Module V05, séance 1 : dérivée d'un polynôme, dérivée approchée et intégrale par la méthode des trapèzes. À toi d'écrire le corps des fonctions.
 
 Lance les tests : python -m pytest tests/test_parcours_seances.py -k math
 Un test « skipped » veut dire que la fonction n'est pas encore écrite.
