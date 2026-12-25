@@ -1,0 +1,651 @@
+# Parcours actuariel (DEC-086), vidéo 16 : séance A2b s03 « Intervalles de confiance : quelle précision pour une fréquence ? ».
+# BROUILLON. Écrite le 25/12/2026 par le fil « Concevoir les leçons » (tout le Parcours actuariel à ce fil, Shorts
+# compris ; suite du parcours sans attendre la validation entre vidéos, JG du 24/12).
+# Règles appliquées : DEC-119 (démonstrations à la craie ligne par ligne, calculs au crayon, graphiques en vectoriel),
+# DEC-120 (signe × entre les expressions, aucune étape supposée connue : chaque ligne justifiée sur place ou
+# rattachée à la vidéo qui l'a montrée).
+# Source de la matière : ancienne fiche contenus/fiches/2026-11-act-a2b-s03-intervalles-de-confiance.yaml (séance du
+# site AB-Actuarial-Lab a2b/s03) ; repris : intervalle à 95 %, Kerrich (10 000 lancers), moyenne de Student des dix
+# sinistres, 35 sinistres sur 500 contrats, marché belge (Assuralia 2025), taille d'échantillon, décès du portefeuille et
+# 31 années, exercice des 150 sinistres sur 3 000 contrats.
+# Neuf : démonstration de l'intervalle à partir du théorème central limite (vidéo 11), démonstration de l'erreur type
+# d'une proportion, démonstration de la taille d'échantillon, animations vectorielles réutilisées du Parcours statistique
+# (vidéos 33 et 34 de l'autre session : `sondages_repetes`, avec les nouveaux champs `nom` et `unite`, `marge_sondage`,
+# `lecture_quantile`), erreurs fréquentes, exercice 2.1 (48 sinistres sur 800 contrats).
+# Compétences : construire et interpréter un intervalle de confiance à 95 % ; proportion, Poisson, moyenne (Student) ;
+# taille d'échantillon pour une marge donnée.
+# Prérequis enseignés avant : vidéo 9 (loi binomiale : Var(N) = n × p × (1 − p)), vidéo 11 (loi normale, Φ(1,96) =
+# 0,975, centrage-réduction, théorème central limite, Var(a × X) = a² × Var(X)), vidéo 14 (écart-type s, erreur type
+# s ÷ √n, les dix sinistres), vidéo 15 (erreur type de Poisson √(λ ÷ n), invariance, les décès du portefeuille).
+# La loi de Student est définie ici (construction complète : Parcours statistique, vidéo 34).
+# Vidéo suivante : « La loi colle-t-elle aux données ? Tests d'adéquation » (A2b s04).
+# Faits réels : expérience de John Kerrich (Université d'Oslo, notes de cours MAT4010, consultées le 24/11/2026) ;
+# Assuralia, « L'assurance automobile en Belgique, chiffres clés 2025 » (parc de 6,1 millions de voitures, fréquence
+# responsabilité civile 4,56 %), consulté le 24/11/2026.
+# Voix narratrice (DEC-088) : elle parle des personnages, jamais en leur nom ; bouches immobiles.
+id: 2026-12-manga-act-a2b-s03-intervalles-de-confiance
+type_fiche: manga
+langues: [fr, en]
+competence:
+  fr: "Construire et interpréter un intervalle de confiance à 95 % pour une proportion, un paramètre de Poisson et une moyenne (loi de Student), et calculer la taille d'échantillon nécessaire pour une marge donnée"
+  en: "Build and interpret a 95% confidence interval for a proportion, a Poisson parameter and a mean (Student's t distribution), and compute the sample size needed for a given margin"
+validation:
+  statut: brouillon
+
+editions:
+  fr:
+    titre: "Intervalle de confiance : fréquence de sinistres, Poisson, Student, taille d'échantillon | Parcours actuariel 16"
+    miniature: "7 % ± 2,24"
+    description: >-
+      Séance A2b s03 du Parcours actuariel, du niveau bac jusqu'aux examens professionnels d'actuariat (examen P et
+      examen FAM de la Society of Actuaries, examen MAS-I de la Casualty Actuarial Society). Un assureur observe 7 % de
+      sinistres sur 500 contrats : la vraie fréquence est-elle de 5 %, de 7 % ou de 9 % ? Tu démontres au tableau
+      l'intervalle de confiance à partir du théorème central limite, tu vois sur un graphique animé ce que veut dire
+      « 95 % », puis tu construis l'intervalle d'une proportion, d'un paramètre de Poisson et d'une moyenne avec la loi
+      de Student, et tu calcules le nombre de contrats nécessaire pour une précision donnée. Exemples fictifs
+      d'Actu-Basics Assurance, entreprise fictive. Définitions formelles, démonstrations écrites à la main, exemples
+      résolus pas à pas, erreurs fréquentes et exercices corrigés jusqu'au type examen.
+    hashtags: ["#actuariat", "#statistique", "#intervalledeconfiance", "#examenP", "#manga"]
+  en:
+    titre: "Confidence intervals: claim frequency, Poisson, Student's t, sample size | Actuarial path 16"
+    miniature: "7% ± 2.24"
+    description: >-
+      Session A2b s03 of the Actuarial path, from high school to professional actuarial exams (Society of Actuaries
+      Exam P and Exam FAM, Casualty Actuarial Society Exam MAS-I). An insurer observes 7% claims on 500 policies: is the
+      true frequency 5%, 7% or 9%? You prove on the blackboard the confidence interval from the central limit theorem,
+      see on an animated chart what "95%" means, then build the interval for a proportion, a Poisson parameter and a
+      mean with Student's t distribution, and compute the number of policies needed for a given precision. Fictional
+      examples from Actu-Basics Insurance, a fictional company. Formal definitions, handwritten proofs, worked examples
+      step by step, common mistakes and solved exercises up to exam level.
+    hashtags: ["#actuarial", "#statistics", "#confidenceinterval", "#examP", "#manga"]
+
+pages:
+  # ------------------------------------------------------------------ ouverture
+  - type: scene
+    decor: bureau-assurance
+    decor_trace: true
+    ambiance: bureau
+    bruitages: [{nom: jingle, a: [-1, 0.0], volume: 2.5}]
+    pause_debut: 3.0
+    opacite_decor: 0.65
+    profondeur: 30
+    objets: [{nom: dossiers-sinistres, x: 1000, y: 610, hauteur: 250, anim: trace, a: [1, 0.2]}]
+    persos: [{nom: john-salue, x: 330, hauteur: 600}, {nom: lina-reflechie, x: 1620, hauteur: 540, a: [1, 0.0]}]
+    bulles:
+      - {texte: {fr: "7 % de sinistres... mais la vraie fréquence ?", en: "7% claims... but the true frequency?"}, x: 1000, y: 210, largeur: 640, a: [2, 0.2], queue: [0.8, 1.2]}
+    cartouche: {texte: {fr: "Une estimation ne suffit pas", en: "An estimate is not enough"}, a: [3, 0.0]}
+    voix:
+      fr: ["Bonjour et bienvenue dans le parcours actuariel d'Actu-Basics ! Avec John, notre actuaire, on continue le module de statistique de l'assurance.",
+           "Chez Actu-Basics Assurance, une entreprise fictive, Lina a compté trente-cinq sinistres sur cinq cents contrats, soit sept pour cent.",
+           "Mais avec d'autres contrats, ou une autre année, elle aurait pu voir cinq pour cent, ou neuf. La vraie fréquence reste inconnue.",
+           "Dans cette séance, on transforme l'erreur type en une fourchette rigoureuse, l'intervalle de confiance. Et l'on calcule combien de contrats il faut pour une précision donnée."]
+      en: ["Hello and welcome to the Actu-Basics actuarial path! With John, our actuary, we continue the module on insurance statistics.",
+           "At Actu-Basics Insurance, a fictional company, Lina counted thirty-five claims on five hundred policies, which is seven percent.",
+           "But with other policies, or another year, she might have seen five percent, or nine. The true frequency remains unknown.",
+           "In this session, we turn the standard error into a rigorous range, the confidence interval. And we compute how many policies are needed for a given precision."]
+
+  - type: scene
+    titre: {fr: "LA QUESTION D'EXAMEN", en: "THE EXAM QUESTION"}
+    decor: bureau-assurance
+    opacite_decor: 0.3
+    x_liste: 640
+    liste:
+      - {texte: {fr: "150 sinistres sur 3 000 contrats", en: "150 claims on 3,000 policies"}, a: [0, 0.4]}
+      - {texte: {fr: "Intervalle de confiance à 95 % de la fréquence ?", en: "95% confidence interval for the frequency?"}, a: [0, 0.9]}
+      - {texte: {fr: "Combien de contrats pour une marge de 0,5 point ?", en: "How many policies for a margin of 0.5 points?"}, a: [1, 0.2]}
+    persos: [{nom: cubo-montre, x: 1700, hauteur: 380}]
+    voix:
+      fr: ["À la fin de cette vidéo, tu sauras résoudre ce problème de type examen. Un portefeuille de trois mille contrats a connu cent cinquante sinistres dans l'année. Quel est l'intervalle de confiance à quatre-vingt-quinze pour cent de la fréquence de sinistres ?",
+           "Et combien de contrats faudrait-il pour connaître cette fréquence à zéro virgule cinq point près ? On le résoudra ensemble à la fin."]
+      en: ["By the end of this video, you will solve this exam-style problem. A portfolio of three thousand policies had one hundred and fifty claims in the year. What is the ninety-five percent confidence interval for the claim frequency?",
+           "And how many policies would it take to know this frequency to within zero point five points? We will solve it together at the end."]
+
+  - type: scene
+    decor: bureau-assurance
+    opacite_decor: 0.35
+    persos: [{nom: cubo-face, x: 960, hauteur: 520}]
+    bulles: [{texte: {fr: "Prérequis : vidéos 9, 11, 14 et 15 !", en: "Prerequisite: videos 9, 11, 14 and 15!"}, x: 960, y: 230, largeur: 640, a: [0, 0.2]}]
+    voix:
+      fr: ["Pour cette séance, il te faut la loi binomiale de la vidéo neuf, la loi normale et le théorème central limite de la vidéo onze, l'écart-type et l'erreur type de la vidéo quatorze, et l'erreur type de Poisson de la vidéo quinze. La loi de Student sera définie ici."]
+      en: ["For this session, you need the binomial distribution from video nine, the normal distribution and the central limit theorem from video eleven, the standard deviation and the standard error from video fourteen, and the Poisson standard error from video fifteen. Student's t distribution will be defined here."]
+
+  - type: scene
+    titre: {fr: "AU PROGRAMME", en: "WHAT YOU WILL LEARN"}
+    x_liste: 880
+    liste:
+      - {texte: {fr: "Le niveau de confiance", en: "The confidence level"}, a: [1, 0.0]}
+      - {texte: {fr: "Une proportion, une Poisson", en: "A proportion, a Poisson"}, a: [2, 0.0]}
+      - {texte: {fr: "Une moyenne : la loi de Student", en: "A mean: Student's t distribution"}, a: [3, 0.0]}
+      - {texte: {fr: "La taille d'échantillon", en: "The sample size"}, a: [4, 0.0]}
+    persos: [{nom: john-presente, x: 370, hauteur: 520}]
+    voix:
+      fr: ["Voici les quatre chapitres de cette séance.",
+           "Un, l'intervalle et le niveau de confiance.",
+           "Deux, l'intervalle d'une proportion et celui d'un paramètre de Poisson.",
+           "Trois, l'intervalle d'une moyenne, avec la loi de Student.",
+           "Quatre, le nombre d'observations nécessaire pour une marge donnée."]
+      en: ["Here are the four chapters of this session.",
+           "One, the interval and the confidence level.",
+           "Two, the interval for a proportion and the one for a Poisson parameter.",
+           "Three, the interval for a mean, with Student's t distribution.",
+           "Four, the number of observations needed for a given margin."]
+
+  # ------------------------------------------------------------------ chapitre 1 · niveau de confiance
+  - type: scene
+    titre: {fr: "CHAPITRE 1", en: "CHAPTER 1"}
+    sous_titre: {fr: "le niveau de confiance", en: "the confidence level"}
+    decor: salle-de-classe
+    decor_trace: true
+    ambiance: salle-de-classe
+    profondeur: 24
+    objets: [{nom: pieces, x: 1000, y: 620, hauteur: 220, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: john-prof-presente, x: 330, hauteur: 560}]
+    bulles: [{texte: {fr: "Kerrich : 10 000 lancers, 5 067 fois face", en: "Kerrich: 10,000 tosses, 5,067 heads"}, x: 1320, y: 320, largeur: 560, a: [1, 0.3]}]
+    voix:
+      fr: ["Passons au chapitre un, le niveau de confiance. Pendant la Seconde Guerre mondiale, le mathématicien John Kerrich, prisonnier au Danemark, a lancé une pièce dix mille fois.",
+           "Il a obtenu cinq mille soixante-sept fois face. La pièce était-elle équilibrée ? Pour répondre, il faut dire à quel point la proportion observée est précise."]
+      en: ["Let us move on to chapter one, the confidence level. During the Second World War, the mathematician John Kerrich, a prisoner in Denmark, tossed a coin ten thousand times.",
+           "He got five thousand and sixty-seven heads. Was the coin fair? To answer, we must say how precise the observed share is."]
+
+  - type: definition
+    style: tableau
+    perso_parle: false
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "intervalle de confiance à 95 %", en: "95% confidence interval"}
+    hypotheses:
+      fr: "Estimateur thêta chapeau d'erreur type se, approximativement normal : l'intervalle de confiance à 95 % est ci-dessous.\nSa demi-largeur 1,96 × se est la marge d'erreur. Sur un grand nombre d'échantillons, 95 % de ces intervalles contiennent thêta."
+      en: "Estimator theta hat with standard error se, approximately normal: the 95% confidence interval is below.\nIts half-width 1.96 × se is the margin of error. Over many samples, 95% of these intervals contain theta."
+    formule: {fr: '\hat{\theta}\pm 1{,}96\times\mathrm{se}', en: '\hat{\theta}\pm 1.96\times\mathrm{se}'}
+    lecture: {fr: "Le paramètre est fixe · c'est l'intervalle qui change d'un échantillon à l'autre", en: "The parameter is fixed · the interval changes from sample to sample"}
+    voix:
+      fr: ["Définition. Pour un estimateur thêta chapeau, d'erreur type se, dont la loi est approximativement normale, l'intervalle de confiance à quatre-vingt-quinze pour cent va de thêta chapeau moins un virgule quatre-vingt-seize fois se, à thêta chapeau plus un virgule quatre-vingt-seize fois se. La demi-largeur est la marge d'erreur. Si l'on recommençait l'échantillon un grand nombre de fois, quatre-vingt-quinze pour cent des intervalles ainsi construits contiendraient la vraie valeur.",
+           "Dit simplement, c'est un filet qu'on lance autour de l'estimation. Le poisson, la vraie valeur, ne bouge pas. C'est le filet qui change à chaque lancer, et il attrape le poisson dix-neuf fois sur vingt."]
+      en: ["Definition. For an estimator theta hat, with standard error se, whose distribution is approximately normal, the ninety-five percent confidence interval runs from theta hat minus one point nine six times se, to theta hat plus one point nine six times se. The half-width is the margin of error. If the sample were repeated a large number of times, ninety-five percent of the intervals built this way would contain the true value.",
+           "Put simply, it is a net cast around the estimate. The fish, the true value, does not move. It is the net that changes with each cast, and it catches the fish nineteen times out of twenty."]
+
+  - type: demonstration
+    sous_titre: {fr: "d'où vient 1,96", en: "where 1.96 comes from"}
+    enonce: {fr: "Par le théorème central limite (vidéo 11), thêta chapeau suit à peu près une loi normale de moyenne thêta et d'écart-type se.", en: "By the central limit theorem (video 11), theta hat roughly follows a normal distribution with mean theta and standard deviation se."}
+    lignes:
+      - {tex: 'Z=(\hat{\theta}-\theta)\div\mathrm{se}\ \approx\ N(0\,;1)'}
+      - {tex: {fr: 'P(-1{,}96\leq Z\leq 1{,}96)=\Phi(1{,}96)-\Phi(-1{,}96)', en: 'P(-1.96\leq Z\leq 1.96)=\Phi(1.96)-\Phi(-1.96)'}}
+      - {tex: {fr: '=0{,}975-(1-0{,}975)=0{,}95', en: '=0.975-(1-0.975)=0.95'}}
+      - {tex: {fr: '-1{,}96\times\mathrm{se}\leq\hat{\theta}-\theta\leq 1{,}96\times\mathrm{se}', en: '-1.96\times\mathrm{se}\leq\hat{\theta}-\theta\leq 1.96\times\mathrm{se}'}}
+      - {tex: {fr: '\hat{\theta}-1{,}96\times\mathrm{se}\leq\theta\leq\hat{\theta}+1{,}96\times\mathrm{se}', en: '\hat{\theta}-1.96\times\mathrm{se}\leq\theta\leq\hat{\theta}+1.96\times\mathrm{se}'}, encadre: true}
+    voix:
+      fr: ["Démonstration au tableau. Par le théorème central limite de la vidéo onze, l'estimateur suit à peu près une loi normale, centrée sur la vraie valeur thêta, d'écart-type se.",
+           "On centre et on réduit, comme dans la vidéo onze. Z, l'écart thêta chapeau moins thêta divisé par se, suit la loi normale centrée réduite.",
+           "La probabilité que Z tombe entre moins un virgule quatre-vingt-seize et plus un virgule quatre-vingt-seize est grand Phi de un virgule quatre-vingt-seize, moins grand Phi de moins un virgule quatre-vingt-seize.",
+           "La table de la vidéo onze donne zéro virgule neuf sept cinq. La cloche est symétrique, donc l'aire à gauche de moins un virgule quatre-vingt-seize égale l'aire à droite de plus un virgule quatre-vingt-seize, un moins zéro virgule neuf sept cinq. Il reste zéro virgule quatre-vingt-quinze.",
+           "On multiplie les trois membres de l'encadrement par se, qui est positif : le sens des inégalités ne change pas.",
+           "On isole thêta. On retranche thêta chapeau, puis on change les signes, ce qui retourne l'encadrement. Avec une probabilité de quatre-vingt-quinze pour cent, l'intervalle aléatoire contient la vraie valeur."]
+      en: ["Proof on the blackboard. By the central limit theorem of video eleven, the estimator roughly follows a normal distribution, centred on the true value theta, with standard deviation se.",
+           "We centre and standardise, as in video eleven. Z, the gap theta hat minus theta divided by se, follows the standard normal distribution.",
+           "The probability that Z falls between minus one point nine six and plus one point nine six is capital Phi of one point nine six, minus capital Phi of minus one point nine six.",
+           "The table of video eleven gives zero point nine seven five. The bell is symmetric, so the area to the left of minus one point nine six equals the area to the right of plus one point nine six, one minus zero point nine seven five. What remains is zero point nine five.",
+           "We multiply the three parts of the inequality by se, which is positive: the direction of the inequalities does not change.",
+           "We isolate theta. We subtract theta hat, then change the signs, which flips the inequality. With probability ninety-five percent, the random interval contains the true value."]
+
+  - type: vecto
+    titre: {fr: "EXEMPLE 1.1", en: "EXAMPLE 1.1"}
+    sous_titre: {fr: "vingt portefeuilles simulés, vraie fréquence 7 %", en: "twenty simulated portfolios, true frequency 7%"}
+    animation: sondages_repetes
+    pleine: true
+    donnees:
+      p: 0.07
+      n: 500
+      oui: [32, 25, 41, 32, 31, 40, 41, 45, 34, 37, 26, 35, 45, 36, 31, 29, 32, 36, 42, 39]
+      axe: {min: 2, max: 12, pas: 2}
+      nom: {fr: "fréquence de sinistres (%)", en: "claim frequency (%)"}
+      unite: {fr: "portefeuille", en: "portfolio"}
+    voix:
+      fr: ["Que veut dire quatre-vingt-quinze pour cent ? Faisons une expérience sur ordinateur. On fixe nous-mêmes la vraie fréquence, sept pour cent, puis l'ordinateur tire au hasard un portefeuille de cinq cents contrats.",
+           "Premier portefeuille, trente-deux sinistres, soit six virgule quatre pour cent, avec une marge de deux virgule quinze points. Le segment bleu, l'intervalle, touche bien la vraie valeur.",
+           "Recommençons dix-neuf fois. À chaque portefeuille, une nouvelle estimation et un nouvel intervalle. Le point jaune bouge, la vraie valeur ne bouge pas.",
+           "Ici, dix-neuf intervalles sur vingt touchent la vraie valeur. Un seul la rate, en orange, celui du portefeuille à vingt-cinq sinistres. À la longue, la méthode réussit quatre-vingt-quinze fois sur cent."]
+      en: ["What does ninety-five percent mean? Let us run an experiment on a computer. We set the true frequency ourselves, seven percent, then the computer draws at random a portfolio of five hundred policies.",
+           "First portfolio, thirty-two claims, which is six point four percent, with a margin of two point one five points. The blue segment, the interval, does reach the true value.",
+           "Let us start again nineteen times. Each portfolio gives a new estimate and a new interval. The yellow dot moves, the true value does not.",
+           "Here, nineteen intervals out of twenty reach the true value. Only one misses it, in orange, the portfolio with twenty-five claims. In the long run, the method succeeds ninety-five times out of a hundred."]
+
+  - type: calcul
+    ecriture: main
+    titre: {fr: "EXEMPLE 1.2", en: "EXAMPLE 1.2"}
+    sous_titre: {fr: "la pièce de Kerrich est-elle équilibrée ?", en: "is Kerrich's coin fair?"}
+    cartouche: {fr: "5 067 fois face sur 10 000 lancers (Université d'Oslo, notes de cours)", en: "5,067 heads in 10,000 tosses (University of Oslo, lecture notes)"}
+    taille: 62
+    lignes:
+      - {tex: {fr: '\hat{p}=0{,}5067\qquad \mathrm{se}=0{,}0050', en: '\hat{p}=0.5067\qquad \mathrm{se}=0.0050'}, a: [0, 0.6]}
+      - {tex: {fr: '\text{marge}=1{,}96\times 0{,}0050=0{,}0098', en: '\text{margin}=1.96\times 0.0050=0.0098'}, a: [1, 0.2]}
+      - {tex: {fr: '[\,0{,}4969\ ;\ 0{,}5165\,]', en: '[\,0.4969\ ;\ 0.5165\,]'}, a: [2, 0.2]}
+    resultat: {tex: {fr: '0{,}5\ \text{dedans}', en: '0.5\ \text{inside}'}, a: [2, 0.6]}
+    verification:
+      a: [2, 0.9]
+      bulle: {fr: "Rien ne prouve un déséquilibre !", en: "No proof of an unfair coin!"}
+    voix:
+      fr: ["Exemple résolu. La proportion de face vaut cinq mille soixante-sept sur dix mille, zéro virgule cinq zéro six sept. Son erreur type, calculée comme on le démontrera au chapitre deux, vaut environ zéro virgule zéro zéro cinq.",
+           "La marge d'erreur à quatre-vingt-quinze pour cent vaut un virgule quatre-vingt-seize fois zéro virgule zéro zéro cinq, soit zéro virgule zéro zéro neuf huit, presque un point.",
+           "L'intervalle va de zéro virgule quatre neuf six neuf à zéro virgule cinq un six cinq. Il contient zéro virgule cinq. Ces lancers ne prouvent donc pas que la pièce était déséquilibrée."]
+      en: ["Worked example. The share of heads is five thousand and sixty-seven over ten thousand, zero point five zero six seven. Its standard error, computed as we will prove in chapter two, is about zero point zero zero five.",
+           "The ninety-five percent margin of error is one point nine six times zero point zero zero five, which is zero point zero zero nine eight, almost one point.",
+           "The interval runs from zero point four nine six nine to zero point five one six five. It contains zero point five. So these tosses do not prove that the coin was unfair."]
+
+  - type: erreur
+    titre: {fr: "ERREUR FRÉQUENTE", en: "COMMON MISTAKE"}
+    bulle: {fr: "95 % de chances ?", en: "A 95% chance?"}
+    faux: {fr: 'P(0{,}4969\leq p\leq 0{,}5165)=0{,}95', en: 'P(0.4969\leq p\leq 0.5165)=0.95'}
+    explication: {fr: '\text{une fois calculé, l''intervalle contient p ou non}', en: '\text{once computed, the interval contains p or not}'}
+    cartouche: {fr: "Les 95 % parlent de la méthode, sur tous les échantillons possibles.", en: "The 95% is about the method, over all possible samples."}
+    correction: {fr: '\text{95 \% des intervalles construits contiennent p}', en: '\text{95\% of the intervals built contain p}'}
+    voix:
+      fr: ["Erreur fréquente, dire qu'il y a quatre-vingt-quinze pour cent de chances que la vraie proportion soit dans cet intervalle-là. Une fois les lancers faits, l'intervalle est fixé, et la vraie valeur est fixe aussi. Elle est dedans, ou elle n'y est pas.",
+           "Les quatre-vingt-quinze pour cent parlent de la méthode. Sur tous les échantillons qu'on aurait pu tirer, quatre-vingt-quinze pour cent des intervalles construits contiennent la vraie valeur, comme dans la simulation."]
+      en: ["A common mistake is saying there is a ninety-five percent chance that the true share lies in this particular interval. Once the tosses are made, the interval is fixed, and the true value is fixed too. It is inside, or it is not.",
+           "The ninety-five percent is about the method. Over all the samples we could have drawn, ninety-five percent of the intervals built contain the true value, as in the simulation."]
+
+  # ------------------------------------------------------------------ chapitre 2 · proportion et Poisson
+  - type: scene
+    titre: {fr: "CHAPITRE 2", en: "CHAPTER 2"}
+    sous_titre: {fr: "une proportion, une Poisson", en: "a proportion, a Poisson"}
+    decor: bureau-executif
+    decor_trace: true
+    ambiance: bureau
+    profondeur: 24
+    objets: [{nom: contrat, x: 1000, y: 600, hauteur: 240, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: marvette-reflechie, x: 330, hauteur: 560}]
+    bulles: [{texte: {fr: "Et l'erreur type d'une fréquence ?", en: "And the standard error of a frequency?"}, x: 1320, y: 330, largeur: 520, a: [1, 0.3]}]
+    voix:
+      fr: ["Passons au chapitre deux, l'intervalle d'une proportion et d'un paramètre de Poisson. Marvette veut appliquer la formule à la fréquence de sinistres.",
+           "Il lui manque l'erreur type d'une proportion. On la démontre à partir de la loi binomiale de la vidéo neuf."]
+      en: ["Let us move on to chapter two, the interval for a proportion and for a Poisson parameter. Marvette wants to apply the formula to the claim frequency.",
+           "She is missing the standard error of a proportion. We prove it from the binomial distribution of video nine."]
+
+  - type: demonstration
+    sous_titre: {fr: "l'erreur type d'une proportion", en: "the standard error of a proportion"}
+    enonce: {fr: "N sinistres sur n contrats indépendants, chacun sinistré avec la probabilité p : N suit la loi binomiale (vidéo 9).", en: "N claims on n independent policies, each with a claim with probability p: N follows the binomial distribution (video 9)."}
+    lignes:
+      - {tex: '\mathrm{Var}(N)=n\times p\times(1-p)'}
+      - {tex: '\hat{p}=N\div n\ \Rightarrow\ \mathrm{Var}(\hat{p})=\mathrm{Var}(N)\div n^{2}'}
+      - {tex: '\mathrm{Var}(\hat{p})=p\times(1-p)\div n'}
+      - {tex: '\mathrm{se}(\hat{p})=\sqrt{\hat{p}\times(1-\hat{p})\div n}', encadre: true}
+      - {tex: '\mathrm{Poisson}:\ \mathrm{se}(\hat{\lambda})=\sqrt{\hat{\lambda}\div n}', encadre: true}
+    voix:
+      fr: ["Démonstration au tableau. On compte N sinistres sur n contrats indépendants, chacun sinistré avec la même probabilité p. N suit la loi binomiale de la vidéo neuf.",
+           "La vidéo neuf a montré que sa variance vaut n fois p fois un moins p.",
+           "La fréquence observée p chapeau est N divisé par n. Quand on multiplie une variable par une constante, sa variance est multipliée par le carré de la constante, vidéo onze. D'où la variance de N, divisée par n au carré.",
+           "On simplifie un n. La variance de p chapeau vaut p fois un moins p, divisé par n.",
+           "On ne connaît pas p, alors on le remplace par son estimation, comme par invariance dans la vidéo quinze. L'erreur type est la racine de p chapeau fois un moins p chapeau, sur n.",
+           "Pour un paramètre de Poisson, la vidéo quinze a déjà montré, par l'information de Fisher, que l'erreur type vaut la racine de lambda chapeau sur n."]
+      en: ["Proof on the blackboard. We count N claims on n independent policies, each with a claim with the same probability p. N follows the binomial distribution of video nine.",
+           "Video nine showed that its variance is n times p times one minus p.",
+           "The observed frequency p hat is N divided by n. When a variable is multiplied by a constant, its variance is multiplied by the square of the constant, video eleven. Hence the variance of N, divided by n squared.",
+           "We cancel one n. The variance of p hat is p times one minus p, divided by n.",
+           "We do not know p, so we replace it by its estimate, as by invariance in video fifteen. The standard error is the square root of p hat times one minus p hat, over n.",
+           "For a Poisson parameter, video fifteen already showed, with the Fisher information, that the standard error is the square root of lambda hat over n."]
+
+  - type: calcul
+    ecriture: main
+    titre: {fr: "EXEMPLE 2.1", en: "EXAMPLE 2.1"}
+    sous_titre: {fr: "35 sinistres sur 500 contrats : la fréquence à 95 %", en: "35 claims on 500 policies: the frequency at 95%"}
+    cartouche: {fr: "Portefeuille fictif d'Actu-Basics Assurance", en: "Fictional portfolio of Actu-Basics Insurance"}
+    taille: 62
+    lignes:
+      - {tex: {fr: '\hat{p}=35\div 500=0{,}07', en: '\hat{p}=35\div 500=0.07'}, a: [0, 0.6]}
+      - {tex: {fr: '\mathrm{se}=\sqrt{0{,}07\times 0{,}93\div 500}=0{,}0114', en: '\mathrm{se}=\sqrt{0.07\times 0.93\div 500}=0.0114'}, a: [1, 0.2]}
+      - {tex: {fr: '1{,}96\times 0{,}0114=0{,}0224', en: '1.96\times 0.0114=0.0224'}, a: [2, 0.2]}
+    resultat: {tex: {fr: '[\,4{,}76\,\%\,;\,9{,}24\,\%\,]', en: '[\,4.76\%\,;\,9.24\%\,]'}, a: [3, 0.2]}
+    verification:
+      a: [3, 0.6]
+      bulle: {fr: "Presque du simple au double !", en: "Almost from one to double!"}
+    voix:
+      fr: ["Exemple résolu. Lina a compté trente-cinq sinistres sur cinq cents contrats fictifs. La fréquence estimée vaut trente-cinq divisé par cinq cents, zéro virgule zéro sept.",
+           "L'erreur type vaut la racine de zéro virgule zéro sept, fois zéro virgule neuf trois, divisé par cinq cents. On trouve zéro virgule zéro un un quatre, soit un virgule quatorze point.",
+           "La marge à quatre-vingt-quinze pour cent vaut un virgule quatre-vingt-seize fois cette erreur type, soit deux virgule vingt-quatre points.",
+           "La vraie fréquence se situe donc entre quatre virgule soixante-seize et neuf virgule vingt-quatre pour cent. Sur cinq cents contrats, on ne la connaît qu'à deux points près."]
+      en: ["Worked example. Lina counted thirty-five claims on five hundred fictional policies. The estimated frequency is thirty-five divided by five hundred, zero point zero seven.",
+           "The standard error is the square root of zero point zero seven, times zero point nine three, divided by five hundred. We find zero point zero one one four, which is one point one four points.",
+           "The ninety-five percent margin is one point nine six times this standard error, which is two point two four points.",
+           "So the true frequency lies between four point seven six and nine point two four percent. On five hundred policies, we only know it to within about two points."]
+
+  - type: vecto
+    titre: {fr: "EXEMPLE 2.2", en: "EXAMPLE 2.2"}
+    sous_titre: {fr: "le tarif suppose 5 % : la fréquence est-elle plus haute ?", en: "the rate assumes 5%: is the frequency higher?"}
+    animation: marge_sondage
+    pleine: true
+    donnees:
+      p: 0.07
+      tailles: [500, 5000]
+      seuil: 5
+      axe: {min: 3, max: 11, pas: 1}
+      nom: {fr: "fréquence de sinistres (%)", en: "claim frequency (%)"}
+    voix:
+      fr: ["Le tarif d'Actu-Basics Assurance suppose une fréquence de cinq pour cent, la ligne orange. Lina observe sept pour cent. Sa fréquence est-elle vraiment plus haute que le tarif ?",
+           "Avec cinq cents contrats, l'intervalle va de quatre virgule soixante-seize à neuf virgule vingt-quatre pour cent. Il contient cinq pour cent : on ne peut pas conclure, l'écart peut venir du hasard.",
+           "Avec cinq mille contrats et la même fréquence, l'erreur type est divisée par racine de dix. La marge tombe à zéro virgule soixante et onze point, et l'intervalle ne touche plus cinq pour cent. Là, le tarif est clairement trop bas."]
+      en: ["The rate of Actu-Basics Insurance assumes a frequency of five percent, the orange line. Lina observes seven percent. Is her frequency really higher than the rate?",
+           "With five hundred policies, the interval runs from four point seven six to nine point two four percent. It contains five percent: we cannot conclude, the gap may come from chance.",
+           "With five thousand policies and the same frequency, the standard error is divided by the square root of ten. The margin falls to zero point seven one points, and the interval no longer reaches five percent. Now, the rate is clearly too low."]
+
+  - type: calcul
+    ecriture: main
+    titre: {fr: "EXEMPLE 2.3", en: "EXAMPLE 2.3"}
+    sous_titre: {fr: "les décès du portefeuille : Poisson à 95 %", en: "the portfolio's deaths: Poisson at 95%"}
+    cartouche: {fr: "Décès fictifs sur cinq ans : 11, 14, 9, 13, 16, pour 10 000 assurés (vidéo 15)", en: "Fictional deaths over five years: 11, 14, 9, 13, 16, for 10,000 insured (video 15)"}
+    taille: 62
+    lignes:
+      - {tex: {fr: '\hat{\lambda}=12{,}6\qquad \mathrm{se}=\sqrt{12{,}6\div 5}=1{,}59', en: '\hat{\lambda}=12.6\qquad \mathrm{se}=\sqrt{12.6\div 5}=1.59'}, a: [0, 0.6]}
+      - {tex: {fr: '\text{marge}=1{,}96\times 1{,}59=3{,}11', en: '\text{margin}=1.96\times 1.59=3.11'}, a: [1, 0.2]}
+      - {tex: {fr: '[\,9{,}49\ ;\ 15{,}71\,]', en: '[\,9.49\ ;\ 15.71\,]'}, a: [2, 0.2]}
+    resultat: {tex: {fr: '0{,}095\,\%\ \text{à}\ 0{,}157\,\%', en: '0.095\%\ \mathrm{to}\ 0.157\%'}, a: [2, 0.6]}
+    verification:
+      a: [2, 0.9]
+      bulle: {fr: "Un taux bien flou !", en: "A very blurry rate!"}
+    voix:
+      fr: ["Exemple résolu. Dans la vidéo quinze, on a estimé le nombre annuel de décès du portefeuille, lambda chapeau égal à douze virgule six, avec une erreur type de un virgule cinquante-neuf.",
+           "La marge à quatre-vingt-quinze pour cent vaut un virgule quatre-vingt-seize fois un virgule cinquante-neuf, soit trois virgule onze décès.",
+           "L'intervalle va de neuf virgule quarante-neuf à quinze virgule septante et un décès par an. Rapporté aux dix mille assurés, le taux de décès se situe entre zéro virgule zéro nonante-cinq et zéro virgule cent cinquante-sept pour cent."]
+      en: ["Worked example. In video fifteen, we estimated the yearly number of deaths in the portfolio, lambda hat equal to twelve point six, with a standard error of one point five nine.",
+           "The ninety-five percent margin is one point nine six times one point five nine, which is three point one one deaths.",
+           "The interval runs from nine point four nine to fifteen point seven one deaths a year. Per ten thousand insured, the death rate lies between zero point zero nine five and zero point one five seven percent."]
+
+  - type: exercice
+    ecriture: main
+    sous_titre: {fr: "exercice 2.1 · fondamental", en: "exercise 2.1 · fundamental"}
+    pause: 8
+    enonce:
+      fr: "Un portefeuille fictif : 48 sinistres sur 800 contrats.\nFréquence estimée, erreur type et intervalle de confiance à 95 % ?"
+      en: "A fictional portfolio: 48 claims on 800 policies.\nEstimated frequency, standard error and 95% confidence interval?"
+    lignes:
+      - {tex: {fr: '\hat{p}=48\div 800=0{,}06', en: '\hat{p}=48\div 800=0.06'}, a: [1, 0.4]}
+      - {tex: {fr: '\mathrm{se}=\sqrt{0{,}06\times 0{,}94\div 800}=0{,}0084', en: '\mathrm{se}=\sqrt{0.06\times 0.94\div 800}=0.0084'}, a: [2, 0.3]}
+      - {tex: {fr: '1{,}96\times 0{,}0084=0{,}0165', en: '1.96\times 0.0084=0.0165'}, a: [3, 0.3]}
+    resultat: {tex: {fr: '[\,4{,}35\,\%\,;\,7{,}65\,\%\,]', en: '[\,4.35\%\,;\,7.65\%\,]'}}
+    voix:
+      fr: ["À toi de jouer ! Un portefeuille fictif a connu quarante-huit sinistres sur huit cents contrats. Calcule la fréquence estimée, son erreur type et l'intervalle de confiance à quatre-vingt-quinze pour cent. Mets la vidéo sur pause.",
+           "La fréquence estimée vaut quarante-huit divisé par huit cents, zéro virgule zéro six.",
+           "L'erreur type vaut la racine de zéro virgule zéro six fois zéro virgule neuf quatre, divisé par huit cents, soit zéro virgule zéro zéro huit quatre.",
+           "La marge vaut un virgule quatre-vingt-seize fois zéro virgule zéro zéro huit quatre, soit zéro virgule zéro un six cinq, un virgule soixante-cinq point.",
+           "L'intervalle va de quatre virgule trente-cinq à sept virgule soixante-cinq pour cent. Bravo si tu l'as trouvé !"]
+      en: ["Your turn! A fictional portfolio had forty-eight claims on eight hundred policies. Compute the estimated frequency, its standard error and the ninety-five percent confidence interval. Pause the video.",
+           "The estimated frequency is forty-eight divided by eight hundred, zero point zero six.",
+           "The standard error is the square root of zero point zero six times zero point nine four, divided by eight hundred, which is zero point zero zero eight four.",
+           "The margin is one point nine six times zero point zero zero eight four, which is zero point zero one six five, one point six five points.",
+           "The interval runs from four point three five to seven point six five percent. Well done if you found it!"]
+
+  # ------------------------------------------------------------------ chapitre 3 · moyenne et Student
+  - type: scene
+    titre: {fr: "CHAPITRE 3", en: "CHAPTER 3"}
+    sous_titre: {fr: "une moyenne : la loi de Student", en: "a mean: Student's t distribution"}
+    decor: bureau-assurance
+    decor_trace: true
+    ambiance: bureau
+    profondeur: 24
+    objets: [{nom: calculatrice, x: 1000, y: 610, hauteur: 230, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: andrea-reflechie, x: 330, hauteur: 560}]
+    bulles: [{texte: {fr: "Dix sinistres seulement, et un écart-type estimé...", en: "Only ten claims, and an estimated standard deviation..."}, x: 1320, y: 330, largeur: 560, a: [1, 0.3]}]
+    voix:
+      fr: ["Passons au chapitre trois, l'intervalle d'une moyenne. Andrea veut un intervalle pour le coût moyen de ses dix sinistres, de moyenne mille neuf cent cinquante euros.",
+           "Mais l'écart-type est lui-même estimé, et dix sinistres, c'est peu. Le chiffre un virgule quatre-vingt-seize ne suffit plus."]
+      en: ["Let us move on to chapter three, the interval for a mean. Andrea wants an interval for the average cost of her ten claims, with mean one thousand nine hundred and fifty euros.",
+           "But the standard deviation is itself estimated, and ten claims is not much. The number one point nine six is no longer enough."]
+
+  - type: definition
+    style: tableau
+    perso_parle: false
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "loi de Student et intervalle d'une moyenne", en: "Student's t distribution and interval for a mean"}
+    hypotheses:
+      fr: "Observations normales, s estimé (vidéo 14) : T = (X̄ − mu) ÷ (s ÷ racine de n) suit la loi de Student à n − 1 degrés de liberté,\nune cloche aux queues plus épaisses que la normale (Parcours statistique, vidéo 34). Intervalle à 95 % :"
+      en: "Normal observations, estimated s (video 14): T = (X̄ − mu) ÷ (s ÷ root of n) follows Student's t with n − 1 degrees of freedom,\na bell with heavier tails than the normal (Statistics path, video 34). 95% interval:"
+    formule: '\bar{x}\pm t_{n-1}\times s\div\sqrt{n}'
+    lecture: {fr: "t : table de Student, ordre 0,975 · plus grand que 1,96", en: "t: Student table, order 0.975 · larger than 1.96"}
+    voix:
+      fr: ["Définition. Si les observations suivent une loi normale, l'écart entre la moyenne observée et la vraie moyenne, divisé par s sur racine de n, où s est l'écart-type estimé de la vidéo quatorze, suit la loi de Student à n moins un degrés de liberté. L'intervalle à quatre-vingt-quinze pour cent est x barre, plus ou moins t fois s sur racine de n, avec t lu dans la table de Student.",
+           "Dit simplement, comme s est lui-même incertain, on élargit un peu le filet. La loi de Student est une cloche aux queues plus épaisses que la normale. Sa construction complète est dans la vidéo trente-quatre du parcours statistique. Quand n grandit, s devient précis, et t se rapproche de un virgule quatre-vingt-seize."]
+      en: ["Definition. If the observations follow a normal distribution, the gap between the observed mean and the true mean, divided by s over the square root of n, where s is the estimated standard deviation of video fourteen, follows Student's t distribution with n minus one degrees of freedom. The ninety-five percent interval is x bar, plus or minus t times s over the square root of n, with t read in the Student table.",
+           "Put simply, since s is itself uncertain, we widen the net a little. Student's t distribution is a bell with heavier tails than the normal. Its full construction is in video thirty-four of the statistics path. As n grows, s becomes precise, and t gets closer to one point nine six."]
+
+  - type: vecto
+    titre: {fr: "EXEMPLE 3.1", en: "EXAMPLE 3.1"}
+    sous_titre: {fr: "lire t à 9 degrés de liberté", en: "reading t with 9 degrees of freedom"}
+    animation: lecture_quantile
+    pleine: true
+    donnees:
+      loi: student
+      ddl: [9]
+      ordre: 0.975
+      lignes: [1, 4, 9, 30]
+      colonnes: [0.95, 0.975, 0.99]
+      axe: {min: -5, max: 5, pas: 1}
+      bilateral: true
+    voix:
+      fr: ["Voici la loi de Student à neuf degrés de liberté, dix sinistres moins un. Pour quatre-vingt-quinze pour cent au centre, on laisse deux virgule cinq pour cent de chaque côté.",
+           "Dans la table, on cherche la ligne neuf et la colonne zéro virgule neuf sept cinq. On lit deux virgule deux six deux, nettement plus que un virgule quatre-vingt-seize.",
+           "Entre moins deux virgule deux six deux et plus deux virgule deux six deux, l'aire vaut quatre-vingt-quinze pour cent. Il reste deux virgule cinq pour cent dans chaque queue."]
+      en: ["Here is Student's t distribution with nine degrees of freedom, ten claims minus one. For ninety-five percent in the centre, we leave two point five percent on each side.",
+           "In the table, we look for row nine and column zero point nine seven five. We read two point two six two, clearly more than one point nine six.",
+           "Between minus two point two six two and plus two point two six two, the area is ninety-five percent. Two point five percent remain in each tail."]
+
+  - type: calcul
+    ecriture: main
+    titre: {fr: "EXEMPLE 3.2", en: "EXAMPLE 3.2"}
+    sous_titre: {fr: "le coût moyen des dix sinistres à 95 %", en: "the average cost of the ten claims at 95%"}
+    cartouche: {fr: "Les dix sinistres fictifs de la vidéo 14 : moyenne 1 950 €, écart-type s = 1 313,39 €", en: "The ten fictional claims of video 14: mean €1,950, standard deviation s = €1,313.39"}
+    taille: 62
+    lignes:
+      - {tex: {fr: 's\div\sqrt{10}=1\,313{,}39\div 3{,}1623=415{,}33', en: 's\div\sqrt{10}=1{,}313.39\div 3.1623=415.33'}, a: [0, 0.6]}
+      - {tex: {fr: '\text{marge}=2{,}262\times 415{,}33=939{,}48', en: '\text{margin}=2.262\times 415.33=939.48'}, a: [1, 0.2]}
+      - {tex: {fr: '1\,950\pm 939{,}48', en: '1{,}950\pm 939.48'}, a: [2, 0.2]}
+    resultat: {tex: {fr: '[\,1\,010{,}52\ ;\ 2\,889{,}48\,]', en: '[\,1{,}010.52\ ;\ 2{,}889.48\,]'}, a: [2, 0.6]}
+    verification:
+      a: [2, 0.9]
+      bulle: {fr: "Dix sinistres disent peu de chose !", en: "Ten claims say little!"}
+    voix:
+      fr: ["Exemple résolu. L'erreur type de la moyenne, vue dans la vidéo quatorze, vaut l'écart-type mille trois cent treize euros trente-neuf, divisé par racine de dix, soit quatre cent quinze euros trente-trois.",
+           "La marge vaut deux virgule deux six deux fois quatre cent quinze euros trente-trois, soit neuf cent trente-neuf euros quarante-huit.",
+           "L'intervalle va de mille dix euros cinquante-deux à deux mille huit cent quatre-vingt-neuf euros quarante-huit. Le coût moyen n'est connu qu'à près de trois fois près : dix sinistres disent peu de chose."]
+      en: ["Worked example. The standard error of the mean, seen in video fourteen, is the standard deviation one thousand three hundred and thirteen euros thirty-nine, divided by the square root of ten, which is four hundred and fifteen euros thirty-three.",
+           "The margin is two point two six two times four hundred and fifteen euros thirty-three, which is nine hundred and thirty-nine euros forty-eight.",
+           "The interval runs from one thousand and ten euros fifty-two to two thousand eight hundred and eighty-nine euros forty-eight. The average cost is only known within a factor of almost three: ten claims say little."]
+
+  - type: erreur
+    titre: {fr: "ERREUR FRÉQUENTE", en: "COMMON MISTAKE"}
+    bulle: {fr: "1,96 pour dix sinistres ?", en: "1.96 for ten claims?"}
+    faux: {fr: '1\,950\pm 1{,}96\times 415{,}33', en: '1{,}950\pm 1.96\times 415.33'}
+    explication: {fr: '\text{trop étroit : s est lui-même estimé}', en: '\text{too narrow: s is itself estimated}'}
+    cartouche: {fr: "Moyenne d'un petit échantillon avec s estimé : quantile de Student.", en: "Mean of a small sample with estimated s: Student quantile."}
+    correction: {fr: '1\,950\pm 2{,}262\times 415{,}33', en: '1{,}950\pm 2.262\times 415.33'}
+    voix:
+      fr: ["Erreur fréquente, prendre un virgule quatre-vingt-seize pour un petit échantillon dont l'écart-type est estimé. On trouverait un intervalle de mille cent trente-cinq à deux mille sept cent soixante-quatre euros, trop étroit.",
+           "Il contiendrait la vraie moyenne moins souvent que quatre-vingt-quinze fois sur cent. Avec dix sinistres, on prend le quantile de Student, deux virgule deux six deux."]
+      en: ["A common mistake is using one point nine six for a small sample whose standard deviation is estimated. We would find an interval from one thousand one hundred and thirty-five to two thousand seven hundred and sixty-four euros, too narrow.",
+           "It would contain the true mean less often than ninety-five times out of a hundred. With ten claims, we take the Student quantile, two point two six two."]
+
+  # ------------------------------------------------------------------ chapitre 4 · taille d'échantillon
+  - type: scene
+    titre: {fr: "CHAPITRE 4", en: "CHAPTER 4"}
+    sous_titre: {fr: "la taille d'échantillon", en: "the sample size"}
+    decor: bureau-executif
+    decor_trace: true
+    ambiance: bureau
+    profondeur: 24
+    objets: [{nom: voiture, x: 1000, y: 620, hauteur: 220, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: john-presente, x: 330, hauteur: 560}]
+    bulles: [{texte: {fr: "Belgique : 6,1 millions de voitures", en: "Belgium: 6.1 million cars"}, x: 1320, y: 330, largeur: 540, a: [1, 0.3]}]
+    voix:
+      fr: ["Passons au chapitre quatre, la taille d'échantillon. Selon Assuralia, la Belgique comptait six virgule un millions de voitures particulières en deux mille vingt-cinq, avec une fréquence de sinistres en responsabilité civile de quatre virgule cinquante-six pour cent.",
+           "Si chaque voiture était un contrat, la marge à quatre-vingt-quinze pour cent ne serait que d'environ zéro virgule zéro dix-sept point. Plus il y a de contrats, plus l'intervalle se resserre. Combien en faut-il pour une marge donnée ?"]
+      en: ["Let us move on to chapter four, the sample size. According to Assuralia, Belgium had six point one million private cars in twenty twenty-five, with a liability claim frequency of four point five six percent.",
+           "If each car were one policy, the ninety-five percent margin would only be about zero point zero one seven points. The more policies, the narrower the interval. How many are needed for a given margin?"]
+
+  - type: demonstration
+    sous_titre: {fr: "le nombre de contrats pour une marge e", en: "the number of policies for a margin e"}
+    enonce: {fr: "On veut une marge d'erreur au plus égale à e, pour une fréquence d'environ p.", en: "We want a margin of error at most e, for a frequency of about p."}
+    lignes:
+      - {tex: '1{,}96\times\sqrt{p\times(1-p)\div n}\leq e'}
+      - {tex: '1{,}96^{2}\times p\times(1-p)\div n\leq e^{2}'}
+      - {tex: 'n\geq 1{,}96^{2}\times p\times(1-p)\div e^{2}', encadre: true}
+      - {tex: 'e\div 2\ \Rightarrow\ n\times 4'}
+    voix:
+      fr: ["Démonstration au tableau. On veut connaître une fréquence d'environ p, avec une marge d'erreur au plus égale à e.",
+           "On écrit que la marge, un virgule quatre-vingt-seize fois l'erreur type du chapitre deux, ne dépasse pas e.",
+           "Les deux membres sont positifs : on peut les élever au carré sans changer le sens de l'inégalité. La racine disparaît.",
+           "On multiplie par n, positif, puis on divise par e au carré. Il faut au moins un virgule quatre-vingt-seize au carré, fois p fois un moins p, divisé par e au carré contrats.",
+           "Le e est au carré au dénominateur. Pour diviser la marge par deux, il faut donc quatre fois plus de contrats."]
+      en: ["Proof on the blackboard. We want to know a frequency of about p, with a margin of error at most e.",
+           "We write that the margin, one point nine six times the standard error of chapter two, does not exceed e.",
+           "Both sides are positive: we can square them without changing the direction of the inequality. The square root disappears.",
+           "We multiply by n, which is positive, then divide by e squared. We need at least one point nine six squared, times p times one minus p, divided by e squared policies.",
+           "The e is squared in the denominator. So to halve the margin, we need four times as many policies."]
+
+  - type: calcul
+    ecriture: main
+    titre: {fr: "EXEMPLE 4.1", en: "EXAMPLE 4.1"}
+    sous_titre: {fr: "fréquence de 7 % à 0,5 point près", en: "a 7% frequency to within 0.5 points"}
+    cartouche: {fr: "On arrondit toujours au nombre entier supérieur", en: "Always round up to the next whole number"}
+    taille: 62
+    lignes:
+      - {tex: {fr: 'n\geq 1{,}96^{2}\times 0{,}07\times 0{,}93\div 0{,}005^{2}', en: 'n\geq 1.96^{2}\times 0.07\times 0.93\div 0.005^{2}'}, a: [0, 0.6]}
+      - {tex: {fr: 'n\geq 3{,}8416\times 0{,}0651\div 0{,}000025', en: 'n\geq 3.8416\times 0.0651\div 0.000025'}, a: [1, 0.2]}
+      - {tex: {fr: 'n\geq 10\,003{,}5', en: 'n\geq 10{,}003.5'}, a: [2, 0.2]}
+    resultat: {tex: {fr: '10\,004\ \text{contrats}', en: '10{,}004\ \text{policies}'}, a: [2, 0.6]}
+    verification:
+      a: [2, 0.9]
+      bulle: {fr: "Vingt fois plus que nos 500 !", en: "Twenty times our 500!"}
+    voix:
+      fr: ["Exemple résolu. Pour une fréquence d'environ sept pour cent, connue à zéro virgule cinq point près, la marge e vaut zéro virgule zéro zéro cinq. On remplace dans la formule.",
+           "Un virgule quatre-vingt-seize au carré vaut trois virgule huit quatre un six, et zéro virgule zéro sept fois zéro virgule neuf trois vaut zéro virgule zéro six cinq un. Zéro virgule zéro zéro cinq au carré vaut zéro virgule zéro zéro zéro zéro vingt-cinq.",
+           "On trouve dix mille trois virgule cinq. On arrondit au-dessus : il faut au moins dix mille quatre contrats, vingt fois plus que les cinq cents de Lina."]
+      en: ["Worked example. For a frequency of about seven percent, known to within zero point five points, the margin e is zero point zero zero five. We substitute into the formula.",
+           "One point nine six squared is three point eight four one six, and zero point zero seven times zero point nine three is zero point zero six five one. Zero point zero zero five squared is zero point zero zero zero zero two five.",
+           "We find ten thousand and three point five. We round up: we need at least ten thousand and four policies, twenty times Lina's five hundred."]
+
+  - type: calcul
+    ecriture: main
+    titre: {fr: "EXEMPLE 4.2", en: "EXAMPLE 4.2"}
+    sous_titre: {fr: "combien d'années pour un taux de décès à 10 % près ?", en: "how many years for a death rate within 10%?"}
+    cartouche: {fr: "Poisson : n années, marge 1,96 × racine(lambda ÷ n), lambda = 12,6 décès par an", en: "Poisson: n years, margin 1.96 × root(lambda ÷ n), lambda = 12.6 deaths a year"}
+    taille: 62
+    lignes:
+      - {tex: {fr: 'e=10\,\%\times 12{,}6=1{,}26', en: 'e=10\%\times 12.6=1.26'}, a: [0, 0.6]}
+      - {tex: {fr: 'n\geq 1{,}96^{2}\times 12{,}6\div 1{,}26^{2}', en: 'n\geq 1.96^{2}\times 12.6\div 1.26^{2}'}, a: [1, 0.2]}
+      - {tex: {fr: 'n\geq 48{,}40\div 1{,}5876=30{,}5', en: 'n\geq 48.40\div 1.5876=30.5'}, a: [2, 0.2]}
+    resultat: {tex: {fr: '31\ \text{années}', en: '31\ \text{years}'}, a: [2, 0.6]}
+    verification:
+      a: [2, 0.9]
+      bulle: {fr: "Trop long : on mêle avec une table !", en: "Too long: blend with a table!"}
+    voix:
+      fr: ["Exemple résolu. Actu-Basics Assurance voudrait connaître son taux de décès à dix pour cent près. La marge voulue vaut dix pour cent de douze virgule six, un virgule vingt-six décès.",
+           "Le même raisonnement qu'à la démonstration, avec l'erreur type de Poisson, donne n supérieur ou égal à un virgule quatre-vingt-seize au carré, fois douze virgule six, divisé par un virgule vingt-six au carré.",
+           "Cela fait quarante-huit virgule quarante divisé par un virgule cinq huit sept six, soit trente virgule cinq. Il faudrait trente et une années d'observation ! Aucun assureur n'attend si longtemps : il mêle sa propre expérience à une table de marché, c'est l'idée de la crédibilité."]
+      en: ["Worked example. Actu-Basics Insurance would like to know its death rate to within ten percent. The target margin is ten percent of twelve point six, one point two six deaths.",
+           "The same reasoning as in the proof, with the Poisson standard error, gives n greater than or equal to one point nine six squared, times twelve point six, divided by one point two six squared.",
+           "That is forty-eight point four zero divided by one point five eight seven six, which is thirty point five. It would take thirty-one years of observation! No insurer waits that long: it blends its own experience with a market table, which is the idea of credibility."]
+
+  - type: exercice
+    ecriture: main
+    sous_titre: {fr: "exercice 4.1 · type examen", en: "exercise 4.1 · exam style"}
+    pause: 10
+    enonce:
+      fr: "150 sinistres sur 3 000 contrats. Intervalle de confiance à 95 % de la fréquence,\npuis nombre de contrats pour une marge de 0,5 point ?"
+      en: "150 claims on 3,000 policies. 95% confidence interval for the frequency,\nthen the number of policies for a margin of 0.5 points?"
+    lignes:
+      - {tex: {fr: '\hat{p}=150\div 3\,000=0{,}05\qquad \mathrm{se}=0{,}00398', en: '\hat{p}=150\div 3{,}000=0.05\qquad \mathrm{se}=0.00398'}, a: [1, 0.4]}
+      - {tex: {fr: '0{,}05\pm 1{,}96\times 0{,}00398=[\,4{,}22\,\%\,;\,5{,}78\,\%\,]', en: '0.05\pm 1.96\times 0.00398=[\,4.22\%\,;\,5.78\%\,]'}, a: [2, 0.3]}
+      - {tex: {fr: 'n\geq 0{,}18248\div 0{,}000025', en: 'n\geq 0.18248\div 0.000025'}, a: [3, 0.3]}
+    resultat: {tex: {fr: '7\,299\ \to\ 7\,300', en: '7{,}299\ \to\ 7{,}300'}}
+    voix:
+      fr: ["Voici le problème de type examen du début. Cent cinquante sinistres sur trois mille contrats. Calcule l'intervalle de confiance à quatre-vingt-quinze pour cent de la fréquence, puis le nombre de contrats pour une marge de zéro virgule cinq point. Mets la vidéo sur pause.",
+           "La fréquence estimée vaut cent cinquante divisé par trois mille, zéro virgule zéro cinq. Son erreur type vaut la racine de zéro virgule zéro cinq fois zéro virgule neuf cinq, divisé par trois mille, soit zéro virgule zéro zéro trois neuf huit.",
+           "La marge vaut un virgule quatre-vingt-seize fois zéro virgule zéro zéro trois neuf huit, zéro virgule zéro zéro sept huit. L'intervalle va de quatre virgule vingt-deux à cinq virgule septante-huit pour cent.",
+           "Pour une marge de zéro virgule zéro zéro cinq, on multiplie trois virgule huit quatre un six par zéro virgule zéro quatre sept cinq, soit zéro virgule un huit deux quatre huit. On divise par zéro virgule zéro zéro zéro zéro vingt-cinq, et l'on trouve sept mille deux cent nonante-neuf.",
+           "On arrondit au-dessus : il faut sept mille trois cents contrats. Bravo si tu l'as trouvé !"]
+      en: ["Here is the exam-style problem from the start. One hundred and fifty claims on three thousand policies. Compute the ninety-five percent confidence interval for the frequency, then the number of policies for a margin of zero point five points. Pause the video.",
+           "The estimated frequency is one hundred and fifty divided by three thousand, zero point zero five. Its standard error is the square root of zero point zero five times zero point nine five, divided by three thousand, which is zero point zero zero three nine eight.",
+           "The margin is one point nine six times zero point zero zero three nine eight, zero point zero zero seven eight. The interval runs from four point two two to five point seven eight percent.",
+           "For a margin of zero point zero zero five, we multiply three point eight four one six by zero point zero four seven five, which is zero point one eight two four eight. We divide by zero point zero zero zero zero two five, and we find seven thousand two hundred and ninety-nine.",
+           "We round up: we need seven thousand three hundred policies. Well done if you found it!"]
+
+  # ------------------------------------------------------------------ résumé et fin
+  - type: scene
+    titre: {fr: "RÉSUMÉ", en: "SUMMARY"}
+    decor: bureau-assurance
+    opacite_decor: 0.3
+    x_liste: 700
+    liste:
+      - {texte: {fr: "Intervalle à 95 % : estimation ± 1,96 × se", en: "95% interval: estimate ± 1.96 × se"}, a: [0, 0.3]}
+      - {texte: {fr: "Proportion : se = racine de p(1 − p) ÷ n", en: "Proportion: se = root of p(1 − p) ÷ n"}, a: [1, 0.3]}
+      - {texte: {fr: "Petite moyenne : quantile de Student", en: "Small-sample mean: Student quantile"}, a: [2, 0.3]}
+      - {texte: {fr: "Marge ÷ 2 : quatre fois plus de données", en: "Margin ÷ 2: four times the data"}, a: [3, 0.3]}
+    persos: [{nom: john-presente, x: 330, hauteur: 520}]
+    voix:
+      fr: ["Résumons. Un intervalle de confiance à quatre-vingt-quinze pour cent, c'est l'estimation plus ou moins un virgule quatre-vingt-seize erreurs types. Quatre-vingt-quinze pour cent des intervalles ainsi construits contiennent la vraie valeur.",
+           "Pour une proportion, l'erreur type vaut la racine de p chapeau fois un moins p chapeau, sur n. Pour une Poisson, la racine de lambda chapeau sur n.",
+           "Pour la moyenne d'un petit échantillon, dont l'écart-type est estimé, on remplace un virgule quatre-vingt-seize par le quantile de Student à n moins un degrés de liberté.",
+           "Enfin, le nombre d'observations nécessaire croît comme un sur e au carré : diviser la marge par deux demande quatre fois plus de données."]
+      en: ["Let us sum up. A ninety-five percent confidence interval is the estimate plus or minus one point nine six standard errors. Ninety-five percent of the intervals built this way contain the true value.",
+           "For a proportion, the standard error is the square root of p hat times one minus p hat, over n. For a Poisson, the square root of lambda hat over n.",
+           "For the mean of a small sample, whose standard deviation is estimated, we replace one point nine six by the Student quantile with n minus one degrees of freedom.",
+           "Finally, the number of observations needed grows like one over e squared: halving the margin takes four times the data."]
+
+  - type: retenir
+    bruitages: [{nom: jingle, a: [2, 1.0, 0.4], volume: 2.5}]
+    pause_fin: 3.0
+    formule: '\hat{\theta}\pm 1{,}96\times\mathrm{se}\qquad n\geq 1{,}96^{2}\times p\times(1-p)\div e^{2}'
+    phrase:
+      fr: "Une estimation vient toujours avec sa marge d'erreur, et la marge baisse comme un sur racine de n."
+      en: "An estimate always comes with its margin of error, and the margin falls like one over the square root of n."
+    bulle: {fr: "Ta réponse en commentaire !", en: "Your answer in the comments!"}
+    suite: {fr: "Vidéo suivante : La loi colle-t-elle aux données ? Tests d'adéquation", en: "Next video: Does the distribution fit the data? Goodness-of-fit tests"}
+    voix:
+      fr: ["À retenir, une estimation vient toujours avec sa marge d'erreur. Et cette marge baisse comme un sur racine de n.",
+           "Et toi, voici ta question. Un portefeuille de mille contrats a connu quatre-vingts sinistres. Quelle est la marge d'erreur à quatre-vingt-quinze pour cent de sa fréquence ? Donne ta réponse en commentaire, avec ton calcul ! Si cette séance t'a aidé, clique sur j'aime, partage la vidéo et abonne-toi pour suivre le parcours actuariel.",
+           "Merci d'avoir suivi cette séance ! Dans la prochaine vidéo, la loi colle-t-elle aux données, tu apprendras à vérifier qu'une loi choisie décrit vraiment les sinistres, avec les tests d'adéquation. À très bientôt !"]
+      en: ["Key takeaway, an estimate always comes with its margin of error. And this margin falls like one over the square root of n.",
+           "Now here is your question. A portfolio of one thousand policies had eighty claims. What is the ninety-five percent margin of error of its frequency? Give your answer in the comments, with your calculation! If this session helped you, like the video, share it and subscribe to follow the actuarial path.",
+           "Thanks for watching this session! In the next video, does the distribution fit the data, you will learn to check that a chosen distribution really describes the claims, with goodness-of-fit tests. See you very soon!"]
+
+verifier:
+  - {expression: "0.975 - (1 - 0.975)", attendu: 0.95, tolerance: 0.000001, libelle: "Démonstration : probabilité centrale"}
+  - {expression: "32 / 500", attendu: 0.064, tolerance: 0.000001, libelle: "Ex. 1.1 : premier portefeuille"}
+  - {expression: "100 * 1.96 * sqrt(0.064 * 0.936 / 500)", attendu: 2.15, tolerance: 0.005, libelle: "Ex. 1.1 : marge du premier portefeuille, en points"}
+  - {expression: "sum(abs(k / 500 - 0.07) <= 1.96 * sqrt(k / 500 * (1 - k / 500) / 500) for k in [32, 25, 41, 32, 31, 40, 41, 45, 34, 37, 26, 35, 45, 36, 31, 29, 32, 36, 42, 39])", attendu: 19, tolerance: 0.001, libelle: "Ex. 1.1 : intervalles qui touchent 7 %"}
+  - {expression: "sqrt(0.5067 * 0.4933 / 10000)", attendu: 0.0050, tolerance: 0.00005, libelle: "Ex. 1.2 : erreur type"}
+  - {expression: "1.96 * sqrt(0.5067 * 0.4933 / 10000)", attendu: 0.0098, tolerance: 0.00005, libelle: "Ex. 1.2 : marge"}
+  - {expression: "0.5067 - 1.96 * sqrt(0.5067 * 0.4933 / 10000)", attendu: 0.4969, tolerance: 0.00005, libelle: "Ex. 1.2 : borne basse"}
+  - {expression: "0.5067 + 1.96 * sqrt(0.5067 * 0.4933 / 10000)", attendu: 0.5165, tolerance: 0.00005, libelle: "Ex. 1.2 : borne haute"}
+  - {expression: "sqrt(0.07 * 0.93 / 500)", attendu: 0.0114, tolerance: 0.00005, libelle: "Ex. 2.1 : erreur type"}
+  - {expression: "1.96 * sqrt(0.07 * 0.93 / 500)", attendu: 0.0224, tolerance: 0.00005, libelle: "Ex. 2.1 : marge"}
+  - {expression: "100 * (0.07 - 1.96 * sqrt(0.07 * 0.93 / 500))", attendu: 4.76, tolerance: 0.005, libelle: "Ex. 2.1 : borne basse, en %"}
+  - {expression: "100 * (0.07 + 1.96 * sqrt(0.07 * 0.93 / 500))", attendu: 9.24, tolerance: 0.005, libelle: "Ex. 2.1 : borne haute, en %"}
+  - {expression: "100 * 1.96 * sqrt(0.07 * 0.93 / 5000)", attendu: 0.71, tolerance: 0.005, libelle: "Ex. 2.2 : marge sur 5 000 contrats, en points"}
+  - {expression: "sqrt(12.6 / 5)", attendu: 1.59, tolerance: 0.005, libelle: "Ex. 2.3 : erreur type"}
+  - {expression: "1.96 * sqrt(12.6 / 5)", attendu: 3.11, tolerance: 0.005, libelle: "Ex. 2.3 : marge"}
+  - {expression: "12.6 - 1.96 * sqrt(12.6 / 5)", attendu: 9.49, tolerance: 0.005, libelle: "Ex. 2.3 : borne basse"}
+  - {expression: "12.6 + 1.96 * sqrt(12.6 / 5)", attendu: 15.71, tolerance: 0.005, libelle: "Ex. 2.3 : borne haute"}
+  - {expression: "100 * (12.6 - 1.96 * sqrt(12.6 / 5)) / 10000", attendu: 0.095, tolerance: 0.0005, libelle: "Ex. 2.3 : taux bas, en %"}
+  - {expression: "100 * (12.6 + 1.96 * sqrt(12.6 / 5)) / 10000", attendu: 0.157, tolerance: 0.0005, libelle: "Ex. 2.3 : taux haut, en %"}
+  - {expression: "48 / 800", attendu: 0.06, tolerance: 0.000001, libelle: "Exercice 2.1 : fréquence"}
+  - {expression: "sqrt(0.06 * 0.94 / 800)", attendu: 0.0084, tolerance: 0.00005, libelle: "Exercice 2.1 : erreur type"}
+  - {expression: "1.96 * sqrt(0.06 * 0.94 / 800)", attendu: 0.0165, tolerance: 0.00005, libelle: "Exercice 2.1 : marge"}
+  - {expression: "100 * (0.06 - 1.96 * sqrt(0.06 * 0.94 / 800))", attendu: 4.35, tolerance: 0.005, libelle: "Exercice 2.1 : borne basse, en %"}
+  - {expression: "100 * (0.06 + 1.96 * sqrt(0.06 * 0.94 / 800))", attendu: 7.65, tolerance: 0.005, libelle: "Exercice 2.1 : borne haute, en %"}
+  - {expression: "sqrt(15525000 / 9) / sqrt(10)", attendu: 415.33, tolerance: 0.005, libelle: "Ex. 3.2 : erreur type de la moyenne"}
+  - {expression: "2.262 * sqrt(15525000 / 9) / sqrt(10)", attendu: 939.48, tolerance: 0.005, libelle: "Ex. 3.2 : marge"}
+  - {expression: "1950 - 2.262 * sqrt(15525000 / 9) / sqrt(10)", attendu: 1010.52, tolerance: 0.005, libelle: "Ex. 3.2 : borne basse"}
+  - {expression: "1950 + 2.262 * sqrt(15525000 / 9) / sqrt(10)", attendu: 2889.48, tolerance: 0.005, libelle: "Ex. 3.2 : borne haute"}
+  - {expression: "1950 - 1.96 * 415.33", attendu: 1135.95, tolerance: 0.01, libelle: "Erreur : borne basse avec 1,96"}
+  - {expression: "1950 + 1.96 * 415.33", attendu: 2764.05, tolerance: 0.01, libelle: "Erreur : borne haute avec 1,96"}
+  - {expression: "100 * 1.96 * sqrt(0.0456 * 0.9544 / 6100000)", attendu: 0.017, tolerance: 0.0005, libelle: "Chapitre 4 : marge du marché belge, en points"}
+  - {expression: "1.96**2", attendu: 3.8416, tolerance: 0.000001, libelle: "Ex. 4.1 : 1,96 au carré"}
+  - {expression: "0.07 * 0.93", attendu: 0.0651, tolerance: 0.000001, libelle: "Ex. 4.1 : p(1 − p)"}
+  - {expression: "1.96**2 * 0.07 * 0.93 / 0.005**2", attendu: 10003.5, tolerance: 0.05, libelle: "Ex. 4.1 : n minimal"}
+  - {expression: "1.96**2 * 12.6", attendu: 48.40, tolerance: 0.005, libelle: "Ex. 4.2 : numérateur"}
+  - {expression: "1.26**2", attendu: 1.5876, tolerance: 0.000001, libelle: "Ex. 4.2 : marge au carré"}
+  - {expression: "1.96**2 * 12.6 / 1.26**2", attendu: 30.5, tolerance: 0.05, libelle: "Ex. 4.2 : années nécessaires"}
+  - {expression: "sqrt(0.05 * 0.95 / 3000)", attendu: 0.00398, tolerance: 0.000005, libelle: "Exercice 4.1 : erreur type"}
+  - {expression: "100 * (0.05 - 1.96 * sqrt(0.05 * 0.95 / 3000))", attendu: 4.22, tolerance: 0.005, libelle: "Exercice 4.1 : borne basse, en %"}
+  - {expression: "100 * (0.05 + 1.96 * sqrt(0.05 * 0.95 / 3000))", attendu: 5.78, tolerance: 0.005, libelle: "Exercice 4.1 : borne haute, en %"}
+  - {expression: "1.96**2 * 0.05 * 0.95", attendu: 0.18248, tolerance: 0.000005, libelle: "Exercice 4.1 : numérateur"}
+  - {expression: "1.96**2 * 0.05 * 0.95 / 0.005**2", attendu: 7299.0, tolerance: 0.5, libelle: "Exercice 4.1 : n minimal"}
+  - {expression: "100 * 1.96 * sqrt(0.08 * 0.92 / 1000)", attendu: 1.68, tolerance: 0.005, libelle: "Question du public : marge, en points"}
