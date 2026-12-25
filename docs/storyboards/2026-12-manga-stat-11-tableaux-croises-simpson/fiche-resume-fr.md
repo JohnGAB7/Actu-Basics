@@ -21,7 +21,9 @@ Parcours statistique, vidéo 11 · Compétences S3.02 et S3.03 · Prérequis : v
 ## 2. Lien et taux total
 
 - **Pas de lien** : mêmes pourcentages en ligne sur toutes les lignes. Chaque case vaut alors total de la ligne × total de la colonne ÷ n (effectif théorique).
-- **Taux total** = somme des (part du groupe × taux du groupe). Exemple : 0,4 × 30 + 0,6 × 20 = 24 %.
+  Démonstration : si la même proportion p vaut sur toutes les lignes, case = p × total de la ligne ; en additionnant, total de la colonne = p × n, donc p = total de la colonne ÷ n ; on remplace p.
+- **Taux total** = somme des (part du groupe × taux du groupe). Exemple : 0,4 × 30 + 0,6 × 20 = 12 + 12 = 24 %.
+  Démonstration : cas favorables d'un groupe = effectif du groupe × taux du groupe ; on additionne et on divise par n ; effectif du groupe ÷ n = part du groupe. Les parts ont pour somme n ÷ n = 1.
 - **Effet de structure** : le total peut changer sans qu'aucun taux ne change, si les parts changent.
 
 ## 3. Le paradoxe de Simpson
@@ -35,7 +37,9 @@ Parcours statistique, vidéo 11 · Compétences S3.02 et S3.03 · Prérequis : v
 | Total | 58 % | 72 % |
 | Taux standardisé, moitié-moitié | 70 % | 60 % |
 
-**Démonstration.** Avec les mêmes parts w et 1 − w, la différence des totaux est w × (différence du groupe 1) + (1 − w) × (différence du groupe 2) : elle est positive. L'inversion vient donc toujours de parts différentes.
+**Pourquoi des droites ?** Avec x = part des avancés : Baobab = 50 × (1 − x) + 90 × x = 50 + 40 × x ; Soleil = 40 × (1 − x) + 80 × x = 40 + 40 × x. L'écart vaut 10 points pour tout x.
+
+**Démonstration.** Avec les mêmes parts w et 1 − w, la différence des totaux est w × (différence du groupe 1) + (1 − w) × (différence du groupe 2) . Les deux différences sont strictement positives, les parts sont positives ou nulles et l'une au moins n'est pas nulle (leur somme vaut 1) : la différence des totaux est strictement positive. L'inversion vient donc toujours de parts différentes.
 
 **Méthode.** Variable fixée avant le choix et qui influence le résultat : comparer dans chaque groupe, ou avec un taux standardisé. Variable qui est une conséquence du choix : ne pas découper selon elle.
 
