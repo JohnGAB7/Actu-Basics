@@ -319,7 +319,7 @@ code{font:500 .88em var(--f-mono);background:var(--data-soft);color:var(--ink);p
 .nav-sheet a[aria-current="page"]{background:var(--paper)}
 .nav .acct{margin-left:0}
 @media (max-width:900px){.nav-in{gap:10px}.nav-menu + .langs{margin-left:0}}
-@media (max-width:1360px){.nav-links{display:none}.nav-menu{display:block}}
+@media (max-width:900px){.nav-links{display:none}.nav-menu{display:block}.nav-more{display:none}}
 .accueil .hero{margin-top:0;padding-top:72px}
 
 /* Accueil : cartes de domaines */
@@ -891,3 +891,121 @@ a.brand-copy:hover strong{color:var(--data)}
 .reference-solution{border-top:1px solid var(--line);padding-top:12px;display:grid;gap:10px}
 .reference-solution summary{cursor:pointer;font-weight:600;color:var(--data)}
 .reference-try{font-size:.88rem;color:var(--muted)}
+
+/* Accueil d'un parcours : la liste ordonnée, pour s'y retrouver seul (JG, 24/12/2026) */
+.home-plan{padding-top:clamp(40px,6vw,72px);padding-bottom:clamp(48px,7vw,88px);display:grid;gap:40px}
+.pl{display:grid;gap:30px;max-width:980px;margin:0 auto;width:100%}
+.pl-head{display:grid;gap:10px}
+.pl-head h2{font:400 clamp(1.9rem,3.6vw,2.8rem)/1.1 var(--f-display);color:var(--ink);letter-spacing:-.02em}
+.pl-dom{display:grid;gap:10px}
+.pl-dom-t{font:600 .78rem/1.3 var(--f-body);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.pl-dom-t a{color:inherit;text-decoration:none}
+.pl-dom-t a:hover{color:var(--data)}
+.pl-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.pl-row{display:flex;align-items:center;gap:18px;padding:12px 18px 12px 14px;border-radius:16px;background:var(--surface);border:1px solid var(--line);color:var(--text);text-decoration:none;transition:border-color .2s,transform .15s}
+.pl-row:hover{border-color:var(--data);transform:translateY(-1px)}
+.pl-row.fini{border-color:color-mix(in srgb,var(--ok) 45%,var(--line))}
+.pl-n{font-size:.82rem;color:var(--muted);width:26px;flex:none;text-align:right}
+.pl-thumb{flex:none;width:128px;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:radial-gradient(120% 120% at 100% 0%,var(--night-2),var(--night));position:relative}
+.pl-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.pl-thumb::after{content:"";position:absolute;left:50%;top:50%;transform:translate(-40%,-50%);border-style:solid;border-width:8px 0 8px 13px;border-color:transparent transparent transparent #fff;filter:drop-shadow(0 1px 2px rgba(0,0,0,.6))}
+.pl-c{display:grid;gap:3px;flex:1;min-width:0}
+.pl-code{font-size:.72rem;color:var(--data);letter-spacing:.06em}
+.pl-t{font-weight:600;color:var(--ink);line-height:1.35}
+.pl-en{font-style:italic;color:var(--muted);font-size:.86rem}
+.pl-s{display:grid;gap:7px;justify-items:end;width:150px;flex:none}
+.pl-s .barre{width:100%}
+.pl-meta{font-size:.78rem;color:var(--muted);white-space:nowrap}
+.pl-x{font-size:.85rem;font-weight:600;color:var(--progress)}
+.pl-row.fini .pl-x{color:var(--ok)}
+.pl-row.a-venir{opacity:.75}
+.pl-futur{border:1px dashed var(--line);border-radius:16px;padding:0}
+.pl-futur summary{cursor:pointer;padding:16px 20px;font-weight:600;color:var(--muted)}
+.pl-futur-d{display:grid;gap:4px;padding:10px 20px;border-top:1px solid var(--line);font-size:.9rem;color:var(--muted)}
+.pl-futur-d b{color:var(--ink);font-weight:600}
+@media (max-width:640px){
+ .pl-row{flex-wrap:wrap;gap:10px 12px;padding:12px}
+ .pl-n{display:none}
+ .pl-thumb{width:100%}
+ .pl-s{width:100%;justify-items:start}
+}
+.pl-s{width:190px}
+.pl-s .pill{white-space:nowrap;font-size:.74rem}
+
+
+/* Smarter header (JG, 24/12/2026): links that do not fit go into « Plus ▾ »; the domain being read is lit. */
+.nav-more{position:relative;flex:none}
+.nav-more summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:999px;font-size:.9rem;font-weight:500;color:var(--text);white-space:nowrap}
+.nav-more summary::-webkit-details-marker{display:none}
+.nav-more summary span{font-size:.75rem;transition:transform .2s}
+.nav-more[open] summary{background:var(--surface);box-shadow:inset 0 0 0 1px var(--line)}
+.nav-more[open] summary span{transform:rotate(180deg)}
+.nav-more-sheet{position:absolute;right:0;top:calc(100% + 8px);min-width:220px;display:grid;gap:2px;padding:8px;background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:0 18px 40px rgba(6,21,43,.14);z-index:30}
+.nav-more-sheet a{color:var(--text);text-decoration:none;font-size:.95rem;font-weight:500;padding:10px 12px;border-radius:10px;white-space:nowrap}
+.nav-more-sheet a:hover,.nav-more-sheet a[aria-current="page"]{background:var(--paper);color:var(--ink)}
+.nav-links a.ici,.nav-more-sheet a.ici,.nav-sheet a.ici{color:var(--ink);background:var(--surface);box-shadow:inset 0 0 0 1px var(--data)}
+.nav-links{overflow:hidden}
+
+/* Homepage list: each domain folds. */
+.pl-head{position:relative}
+.pl-tools{display:flex;justify-content:flex-end}
+.pl-all,.reference-foldall{font:500 .86rem var(--f-body);color:var(--data);background:none;border:1px solid var(--line);border-radius:999px;padding:7px 14px;cursor:pointer}
+.pl-all:hover,.reference-foldall:hover{border-color:var(--data)}
+.pl-all:focus-visible,.reference-foldall:focus-visible{outline:3px solid var(--data);outline-offset:2px}
+details.pl-dom{display:block;border-top:1px solid var(--line);padding-top:4px;scroll-margin-top:84px}
+details.pl-dom > summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:12px 4px}
+details.pl-dom > summary::-webkit-details-marker{display:none}
+details.pl-dom > summary .pl-dom-t{margin:0;flex:1}
+details.pl-dom > summary:hover .pl-dom-t{color:var(--ink)}
+.pl-dom-n{font-size:.8rem;color:var(--muted);white-space:nowrap}
+.pl-dom-chev{width:9px;height:9px;border-right:1.6px solid var(--muted);border-bottom:1.6px solid var(--muted);transform:rotate(45deg) translateY(-3px);transition:transform .2s}
+details.pl-dom[open] > summary .pl-dom-chev{transform:rotate(225deg) translate(-2px,-2px)}
+details.pl-dom > summary:focus-visible{outline:3px solid var(--data);outline-offset:2px;border-radius:10px}
+details.pl-dom > .pl-list{margin-bottom:10px}
+.pl-dom-lien{display:inline-block;margin:0 4px 18px;font-size:.88rem;color:var(--data);text-decoration:none}
+.pl-dom-lien:hover{text-decoration:underline}
+
+/* Reference sheet: blocks fold behind their title; tables wrap and scroll sideways instead of being cut. */
+.reference-foldbar{display:flex;justify-content:flex-end}
+details.reference-fold{display:block}
+details.reference-fold > summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px}
+details.reference-fold > summary::-webkit-details-marker{display:none}
+details.reference-fold > summary h3{flex:1;margin:0}
+details.reference-fold > summary::after{content:"";flex:none;width:9px;height:9px;border-right:1.6px solid var(--muted);border-bottom:1.6px solid var(--muted);transform:rotate(45deg) translateY(-3px);transition:transform .2s}
+details.reference-fold[open] > summary::after{transform:rotate(225deg) translate(-2px,-2px)}
+details.reference-fold[open] > summary{margin-bottom:10px}
+details.reference-fold > *:not(summary){margin-top:10px}
+details.reference-fold > summary:focus-visible{outline:3px solid var(--data);outline-offset:4px;border-radius:8px}
+.reference-table-wrap{max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.reference-table-wrap:focus-visible{outline:3px solid var(--data);outline-offset:2px}
+.reference-table{table-layout:auto;min-width:560px}
+.reference-table th,.reference-table td{white-space:normal;font:400 .92rem/1.55 var(--f-body);text-align:left;overflow-wrap:break-word}
+.reference-table th{font:600 .74rem/1.3 var(--f-body);letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.reference-table td:first-child{font-weight:600;color:var(--ink);width:22%}
+.reference-table td:nth-child(2){color:var(--data);width:22%}
+.reference-table tr:last-child td{border-bottom:0}
+@media(max-width:600px){
+ /* On a phone each term becomes a small card: nothing to scroll, nothing cut. */
+ .reference-table{min-width:0;width:100%}
+ .reference-table thead{display:none}
+ .reference-table,.reference-table tbody,.reference-table tr,.reference-table td{display:block;width:auto}
+ .reference-table tr{padding:12px 14px;border-bottom:1px solid var(--line)}
+ .reference-table tr:last-child{border-bottom:0}
+ .reference-table td{padding:0;border:0;font-size:.9rem}
+ .reference-table td:first-child,.reference-table td:nth-child(2){display:inline;width:auto}
+ .reference-table td:nth-child(2)::before{content:" · ";color:var(--muted)}
+ .reference-table td:nth-child(3){margin-top:4px;color:var(--text)}
+}
+/* A long word or address never widens a tab beyond the screen. */
+.reference-panel{grid-template-columns:minmax(0,1fr)}
+.reference-panel > *{min-width:0}
+.reference-reference a,.reference-panel p{overflow-wrap:anywhere}
+/* Phone: small thumbnail beside the title, status underneath, so a row stays short. */
+@media (max-width:640px){
+ .pl-thumb{width:104px}
+ .pl-c{flex:1 1 calc(100% - 120px)}
+ .pl-s{width:100%;grid-template-columns:auto 1fr auto;align-items:center;justify-items:start;gap:10px}
+ .pl-s .pl-x{justify-self:end}
+}
+/* The seven sheet tabs wrap onto a second line instead of hiding the last ones (JG, 24/12/2026). */
+.reference-tabs{flex-wrap:wrap;overflow:visible;row-gap:6px}

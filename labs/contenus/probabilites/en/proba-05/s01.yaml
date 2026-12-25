@@ -1,7 +1,251 @@
 # English texts for session P05.01. Numbers, answers and tests live in contenus/probabilites/proba-05/s01.yaml.
 titre: "Trees, the law of total probability and Bayes' theorem"
 
+fiche:
+  vue_ensemble:
+    question: "How do you compute a probability by splitting the possible cases, then flip the conditioning: given that a claim happened, which profile did it most likely come from?"
+    pourquoi: "An insurer knows the claim rate of each driver profile, but what it observes are claims. The law of total probability gives the claim rate of the whole portfolio; Bayes' theorem says what a claim reveals about a policyholder's profile, and underpins experience rating (bonus-malus, credibility). In SOA Exam P, almost every sitting has a Bayes problem, often with three or four risk classes."
+    objectifs:
+      - "Recognise a partition of the sample space and draw the matching tree diagram."
+      - "Prove and apply the law of total probability."
+      - "Prove and apply Bayes' theorem, and tell prior from posterior probability."
+      - "Interpret a screening test: sensitivity, false positives, positive predictive value."
+      - "Update a probability after a second observation, as in experience rating."
+    prerequis:
+      - "Session P04: conditional probability, multiplication rule, independence."
+      - "Session P01: mutually exclusive events, probabilities summing to 1."
+      - "No programming knowledge: the coding exercise starts with a user guide."
+    carte:
+      - "Split the sample space into non-overlapping profiles: a partition."
+      - "Each path of the tree: a product."
+      - "$P(A)$: the sum of the paths leading to $A$."
+      - "Bayes: the share of the chosen path among those paths."
+      - "A new observation: the posterior becomes the new prior."
+  cours_complet:
+    sections:
+      - titre: "1. Partition and tree diagram"
+        contenu: "Definition. Events $B_1, \\dots, B_k$ form a partition of the sample space $\\Omega$ if they are pairwise mutually exclusive ($B_i \\cap B_j = \\varnothing$ for $i \\neq j$), have non-zero probabilities, and their union is $\\Omega$: each outcome falls in exactly one $B_i$. Examples: the careful, average and risky profiles; ill and not ill ($B$ and $\\bar{B}$). Since the $B_i$ are mutually exclusive and cover everything, $P(B_1) + \\dots + P(B_k) = 1$ (session P01). A tree shows the situation: a first level of branches for the $B_i$, then, at the end of each, the branches $A$ and $\\bar{A}$ with the conditional probabilities $P(A \\mid B_i)$. In plain words: put each individual in one box and only one, then look at what happens to them."
+        formules:
+          - explication: "Profiles of the \"By hand\" step: $0.50 + 0.30 + 0.20 = 1$."
+      - titre: "2. The law of total probability"
+        contenu: "Property. If $B_1, \\dots, B_k$ form a partition, then for every event $A$, $P(A) = \\sum_{i=1}^{k} P(B_i) \\times P(A \\mid B_i)$. Proof. $A$ is the union of the pieces $A \\cap B_1, \\dots, A \\cap B_k$, because each outcome of $A$ is in exactly one $B_i$. These pieces are mutually exclusive (they lie in different $B_i$), so $P(A) = \\sum_i P(A \\cap B_i)$ (session P01). Finally, the multiplication rule (session P04) gives $P(A \\cap B_i) = P(B_i) \\times P(A \\mid B_i)$. In the tree: multiply along each path that ends in $A$, then add these paths. In plain words: $P(A)$ is an average of the $P(A \\mid B_i)$, weighted by the weight of each profile."
+        formules:
+          - explication: "$P(S) = 0.50 \\times 0.05 + 0.30 \\times 0.10 + 0.20 \\times 0.25 = 0.025 + 0.03 + 0.05 = 0.105$."
+      - titre: "3. Bayes' theorem"
+        contenu: "Property. With a partition $B_1, \\dots, B_k$ and $P(A) > 0$, $P(B_j \\mid A) = \\frac{P(B_j) \\times P(A \\mid B_j)}{\\sum_i P(B_i) \\times P(A \\mid B_i)}$. Proof. By the definition (session P04), $P(B_j \\mid A) = \\frac{P(A \\cap B_j)}{P(A)}$. The numerator equals $P(B_j) \\times P(A \\mid B_j)$ by the multiplication rule; the denominator is the law of total probability (section 2). Vocabulary: $P(B_j)$ is the prior probability (before the observation), $P(B_j \\mid A)$ the posterior probability (after), and the $P(A \\mid B_i)$ are the likelihoods. The posteriors add up to 1. In plain words: among all the paths that lead to $A$, what share goes through $B_j$?"
+        formules:
+          - explication: "Given a claim: risky $\\frac{0.05}{0.105} \\approx 0.476$, average $\\frac{0.03}{0.105} \\approx 0.286$, careful $\\frac{0.025}{0.105} \\approx 0.238$; sum 1. Risky drivers go from 20% prior to almost 48% posterior."
+      - titre: "4. Screening tests and false positives"
+        contenu: "Vocabulary. For a test looking for a disease $M$: the prevalence is $P(M)$; the sensitivity is $P(+ \\mid M)$, the share of ill people detected; the false positive rate is $P(+ \\mid \\bar{M})$; the positive predictive value is $P(M \\mid +)$, what matters to the patient. By Bayes with the partition $M$, $\\bar{M}$: $P(M \\mid +) = \\frac{P(M) \\times P(+ \\mid M)}{P(M) \\times P(+ \\mid M) + P(\\bar{M}) \\times P(+ \\mid \\bar{M})}$. When the disease is rare, healthy people are so numerous that their false positives outnumber the true positives, even with a good test. Reading in counts, more intuitive: out of 10,000 people, 100 are ill, 90 of whom test positive, and 9,900 are healthy, 495 of whom test positive; among the 585 positives, only 90 are ill. In plain words: a positive test is only worth what the rarity of the disease allows."
+        formules:
+          - explication: "Prevalence $0.01$, sensitivity $0.9$, false positives $0.05$: $\\frac{0.009}{0.009 + 0.0495} = \\frac{0.009}{0.0585} \\approx 0.154$, that is $\\frac{90}{585}$."
+      - titre: "5. Updating after a new observation"
+        contenu: "If a second observation arrives, apply Bayes again, taking as priors the posteriors of the first. This assumes that, given the profile $B_i$, the two observations are independent (session P04): for example, given that a driver is risky, next year's claim does not depend on this year's. Application: the probability of a claim next year, given a claim this year, is the law of total probability with the posterior weights, $\\sum_i P(B_i \\mid S) \\times P(S \\mid B_i)$. It is higher than the portfolio average: this is the mathematical basis of the malus and of experience rating. In plain words: each observation shifts the weight towards the profiles that explain it best."
+        formules:
+          - explication: "Good drivers $0.7$ (claim $0.1$), bad $0.3$ (claim $0.3$): $P(S) = 0.16$; after a claim, $P(\\text{bad} \\mid S) = 0.09/0.16 = 0.5625$; next year, $0.4375 \\times 0.1 + 0.5625 \\times 0.3 = 0.2125$, against $0.16$ on average."
+  methodes:
+    methodes:
+      - titre: "Solve a Bayes problem with a tree"
+        quand_utiliser: "Whenever you know $P(A \\mid B_i)$ and are asked for $P(B_j \\mid A)$."
+        etapes:
+          - "Identify the partition (the profiles) and the $P(B_i)$; check that they add up to 1."
+          - "Write the likelihoods $P(A \\mid B_i)$ at the end of each branch."
+          - "Compute each path $P(B_i) \\times P(A \\mid B_i)$, then their sum $P(A)$."
+          - "Divide the requested path by $P(A)$."
+        controles:
+          - "The posterior probabilities add up to 1."
+        erreurs:
+          - "Answering with $P(A \\mid B_j)$, the probability the wrong way round."
+      - titre: "Reason in counts"
+        quand_utiliser: "To check a Bayes result or explain it to a non-specialist."
+        etapes:
+          - "Take a round population (1,000 or 10,000 people)."
+          - "Split by profile, then by the event $A$."
+          - "Read the share of the profile you want among all the $A$."
+        controles:
+          - "Same result as with the formula."
+        erreurs:
+          - "Choosing a population too small, which gives non-whole counts."
+      - titre: "Update in two steps"
+        quand_utiliser: "Two tests, two years of observation."
+        etapes:
+          - "Compute the posteriors after the first observation."
+          - "Take them as new priors."
+          - "Apply Bayes again with the second observation."
+        controles:
+          - "Check the assumption: observations independent given the profile."
+        erreurs:
+          - "Reusing the starting priors for the second observation."
+  exemples_guides:
+    exemples:
+      - titre: "Example 1 · Three driver profiles"
+        enonce: "Actu-Basics Insurance, a fictitious company, has 50% careful drivers, 30% average and 20% risky, with annual claim probabilities $0.05$; $0.10$ and $0.25$. Compute $P(S)$ and the most likely profile of a driver who had a claim."
+        raisonnement:
+          - "Paths: $0.50 \\times 0.05 = 0.025$; $0.30 \\times 0.10 = 0.03$; $0.20 \\times 0.25 = 0.05$."
+          - "$P(S) = 0.105$."
+          - "Posteriors: careful $0.238$, average $0.286$, risky $0.476$."
+        resultat: "$P(S) = 0.105$; the most likely profile is \"risky\" ($0.476$)."
+        interpretation: "Risky drivers are only 20% of the portfolio but almost half of those with a claim."
+        controles:
+          - "$0.238 + 0.286 + 0.476 = 1$."
+      - titre: "Example 2 · A screening test"
+        enonce: "A disease affects 1% of the population. The test is positive for 90% of ill people and 5% of healthy people. Compute $P(+)$ and $P(M \\mid +)$, then check with 10,000 people."
+        raisonnement:
+          - "$P(+) = 0.01 \\times 0.9 + 0.99 \\times 0.05 = 0.009 + 0.0495 = 0.0585$."
+          - "$P(M \\mid +) = 0.009 / 0.0585 \\approx 0.154$."
+          - "Counts: 100 ill, 90 of them positive; 9,900 healthy, 495 of them positive; $90/585 \\approx 0.154$."
+        resultat: "About $0.154$: less than one chance in six of being ill."
+        interpretation: "False positives (495) outnumber true ones (90) more than five times."
+        controles:
+          - "Both methods give the same result."
+      - titre: "Example 3 · A second positive test"
+        enonce: "The same person takes a second test, independent of the first given their state, and it is positive again. What is now the probability that they are ill?"
+        raisonnement:
+          - "New prior: $P(M) \\approx 0.1538$, $P(\\bar{M}) \\approx 0.8462$."
+          - "Paths: $0.1538 \\times 0.9 \\approx 0.1385$; $0.8462 \\times 0.05 \\approx 0.0423$."
+          - "$P(M \\mid ++) \\approx \\frac{0.1385}{0.1385 + 0.0423} \\approx 0.766$."
+        resultat: "About $0.766$."
+        interpretation: "A second test moves us from $0.154$ to $0.766$: that is why a first screening is always confirmed."
+        controles:
+          - "Direct calculation: $\\frac{0.01 \\times 0.81}{0.01 \\times 0.81 + 0.99 \\times 0.0025} \\approx 0.766$."
+  exercices_corriges:
+    exercices:
+      - titre: "Exercise 1 · Total probability"
+        enonce: "$P(B) = 0.4$, $P(A \\mid B) = 0.5$ and $P(A \\mid \\bar{B}) = 0.2$. Compute $P(A)$ and $P(B \\mid A)$."
+        corrige:
+          - "$P(A) = 0.4 \\times 0.5 + 0.6 \\times 0.2 = 0.2 + 0.12 = 0.32$."
+          - "$P(B \\mid A) = 0.2/0.32 = 0.625$."
+        feedback: "$P(\\bar{B}) = 1 - 0.4 = 0.6$: do not forget it in the tree."
+      - titre: "Exercise 2 · Two urns"
+        enonce: "Urn 1 holds 3 red balls out of 5, urn 2 one red out of 4. An urn is chosen by tossing a coin, then a ball is drawn: it is red. Probability that it comes from urn 1?"
+        corrige:
+          - "$P(R) = 0.5 \\times 0.6 + 0.5 \\times 0.25 = 0.3 + 0.125 = 0.425$."
+          - "$P(U_1 \\mid R) = 0.3/0.425 = 12/17 \\approx 0.706$."
+        feedback: "A red ball makes urn 1, the richer in red, more likely."
+      - titre: "Exercise 3 · Read in counts"
+        enonce: "Fraud affects 2% of files. Software flags 95% of frauds and 4% of honest files. Out of 10,000 files, how many are flagged? What share of flagged files is fraudulent?"
+        corrige:
+          - "Frauds: 200, 190 of them flagged. Honest: 9,800, 392 of them flagged."
+          - "Flagged: $190 + 392 = 582$."
+          - "Fraudulent share: $190/582 \\approx 0.326$."
+        feedback: "Two flagged files out of three are honest: a flag calls for a check, not a sanction."
+      - titre: "Exercise 4 · Does a malus make sense?"
+        enonce: "70% of policyholders are good drivers (annual claim $0.1$), 30% bad ($0.3$). Years are independent given the type. A policyholder has a claim this year. Compute the probability that they are bad, then that of a claim next year."
+        corrige:
+          - "$P(S) = 0.07 + 0.09 = 0.16$; $P(\\text{bad} \\mid S) = 0.09/0.16 = 0.5625$."
+          - "$P(S_2 \\mid S_1) = 0.4375 \\times 0.1 + 0.5625 \\times 0.3 = 0.04375 + 0.16875 = 0.2125$."
+        feedback: "$0.2125 > 0.16$: a past claim signals a higher risk, which justifies a malus."
+      - titre: "Exercise 5 · Exam style: four age classes"
+        enonce: "A portfolio of Actu-Basics Insurance, a fictitious company, splits into 18-25 (10%), 26-40 (30%), 41-65 (40%) and over 65 (20%), with annual accident probabilities $0.08$; $0.04$; $0.02$ and $0.05$. A policyholder has an accident. Which age class is the most likely, and with what probability?"
+        corrige:
+          - "Paths: $0.1 \\times 0.08 = 0.008$; $0.3 \\times 0.04 = 0.012$; $0.4 \\times 0.02 = 0.008$; $0.2 \\times 0.05 = 0.01$."
+          - "$P(\\text{accident}) = 0.038$."
+          - "Posteriors: $0.008/0.038 \\approx 0.211$; $0.012/0.038 \\approx 0.316$; $0.211$; $0.01/0.038 \\approx 0.263$."
+          - "The most likely: 26-40, with about $0.316$."
+        feedback: "The riskiest class (18-25) is not the most likely: its prior weight is small. Bayes combines both."
+  applications_labs:
+    applications:
+      - titre: "Likely profile of a policyholder with a claim"
+        contexte: "Actu-Basics Insurance, a fictitious company, wants to know, for each reported claim, which profile it most likely comes from."
+        objectif: "Compute $P(S)$ and the posterior probabilities of the three profiles, by hand, in Excel, then in Python."
+        entrees:
+          - "Priors $0.50$; $0.30$; $0.20$; likelihoods $0.05$; $0.10$; $0.25$."
+        hypotheses:
+          - "The three profiles form a partition of the portfolio."
+        procedure:
+          - "By hand: redo example 1."
+          - "In Excel: priors in B2:B4, likelihoods in C2:C4; paths =B2*C2; $P(S)$ =SUMPRODUCT(B2:B4,C2:C4); posteriors =D2/$D$5."
+          - |
+            ```python
+            priors = [0.50, 0.30, 0.20]
+            likelihoods = [0.05, 0.10, 0.25]
+            paths = [p * l for p, l in zip(priors, likelihoods)]
+            p_s = sum(paths)
+            print(round(p_s, 3), [round(x / p_s, 3) for x in paths])
+            ```
+        sorties:
+          - "$P(S) = 0.105$; posteriors $0.238$; $0.286$; $0.476$."
+        validation:
+          - "The posteriors add up to 1 in all three methods."
+        limites:
+          - "Shares and likelihoods are assumed known; in practice they are estimated and uncertain."
+      - titre: "Should a fraud flag be confirmed?"
+        contexte: "The anti-fraud team receives the files flagged by software."
+        objectif: "Measure the share of real frauds among flags, then after a second independent check."
+        entrees:
+          - "Fraud 2%; flags 95% of frauds and 4% of honest files."
+        hypotheses:
+          - "The second check has the same rates and is independent of the first given the nature of the file."
+        procedure:
+          - "First flag: exercise 3, about $0.326$."
+          - "Second flag: $\\frac{0.326 \\times 0.95}{0.326 \\times 0.95 + 0.674 \\times 0.04} \\approx 0.92$."
+        sorties:
+          - "About 33% real frauds after one flag, about 92% after two."
+        validation:
+          - "The direct calculation with $0.95^2$ and $0.04^2$ gives the same value."
+        limites:
+          - "Two checks that use the same clues are not independent: the gain would then be smaller."
+  synthese_references:
+    memo:
+      - "Partition: pairwise mutually exclusive, union equal to the sample space, probabilities summing to 1."
+      - "Total probability: $P(A) = \\sum_i P(B_i) \\times P(A \\mid B_i)$."
+      - "Bayes: $P(B_j \\mid A) = \\frac{P(B_j) \\times P(A \\mid B_j)}{P(A)}$; prior, likelihood, posterior."
+      - "Screening: rare disease, many false positives; reason in counts."
+      - "New observation: the posterior becomes the prior."
+    glossaire:
+      - {definition: "Pairwise mutually exclusive events whose union is the sample space."}
+      - {definition: "A branching drawing where you multiply along the paths."}
+      - {definition: "P(A) is the sum of the P(B_i) × P(A | B_i)."}
+      - {definition: "Gives P(B_j | A) from the P(B_i) and the P(A | B_i)."}
+      - {definition: "The probability of a profile before the observation."}
+      - {definition: "The probability of a profile after the observation."}
+      - {definition: "The share of ill people the test detects: P(+ | M)."}
+      - {definition: "A positive test for a person who is not ill."}
+    maitrise:
+      - "I can recognise a partition and draw the tree."
+      - "I can prove and apply the law of total probability."
+      - "I can prove and apply Bayes' theorem."
+      - "I can explain why a positive test can often be wrong."
+      - "I can update a probability after a second observation."
+    references:
+      - {titre: "OpenIntro Statistics, chapter 3 (free textbook)", detail: "Tree diagrams and Bayes' theorem."}
+      - {titre: "SOA, Exam P (Probability)", detail: "Official syllabus: total probability and Bayes' theorem."}
+      - {titre: "Grinstead and Snell, Introduction to Probability, chapter 4 (free textbook)", detail: "Bayes' theorem, medical tests."}
+
 etapes:
+  - titre: "Placement test"
+    intro: "Three questions to check the basics this session needs. A mistake? Read the explanation: it is enough to carry on."
+    questions:
+      - q: "What is 0.4 × 0.5 + 0.6 × 0.2?"
+        options: ["0.32", "0.7", "1.7"]
+        pourquoi:
+          rappel: >-
+            Multiplications come before addition.
+          exemple: >-
+            This calculation is the law of total probability of this session.
+          piege: >-
+            0.7 adds 0.5 and 0.2 without weighting them.
+      - q: "P(A ∩ B) = 0.05 and P(A) = 0.105. What is P(B | A)?"
+        options: ["about 0.476", "about 0.005", "about 2.1"]
+        pourquoi:
+          rappel: >-
+            Session P04: $P(B \mid A) = \frac{P(A \cap B)}{P(A)}$.
+          exemple: >-
+            $0.05 / 0.105 = 50 / 105 = 10/21$.
+          piege: >-
+            2.1 divides the wrong way round: a probability never exceeds 1.
+      - q: "The multiplication rule says that P(A ∩ B) = …"
+        options: ["P(B) × P(A | B)", "P(A) + P(B)", "P(A | B) / P(B)"]
+        pourquoi:
+          rappel: >-
+            Session P04: multiply the definition of $P(A \mid B)$ by $P(B)$.
+          formule: |-
+            P(A \cap B) = P(B) \times P(A \mid B)
+          exemple: >-
+            $P(B) = 0.2$ and $P(A \mid B) = 0.25$ give $P(A \cap B) = 0.05$.
+          piege: >-
+            P(A) + P(B) is the start of the addition rule, not an intersection.
+
   - titre: "The recap"
     blocs:
       - p: >-
@@ -10,14 +254,14 @@ etapes:
           <b>tree diagram</b> <i>(arbre)</i>, they are the branches leaving the same node; their probabilities add up to 1.
       - p: >-
           <b>Law of total probability</b> <i>(formule des probabilités totales)</i>. With the multiplication rule (module
-          P04), each path is worth $P(B_i)\,P(A \mid B_i)$, and you add up the paths that lead to $A$:
+          P04), each path is worth $P(B_i) \times P(A \mid B_i)$, and you add up the paths that lead to $A$:
       - formule: |
-          P(A) = \sum_{i=1}^{k} P(B_i)\,P(A \mid B_i)
+          P(A) = \sum_{i=1}^{k} P(B_i) \times P(A \mid B_i)
       - p: >-
           <b>Bayes' theorem</b> <i>(formule de Bayes)</i>. It turns the conditioning around: knowing $A$, what is the
           probability of each $B_j$?
       - formule: |
-          P(B_j \mid A) = \frac{P(B_j)\,P(A \mid B_j)}{\sum_{i} P(B_i)\,P(A \mid B_i)}
+          P(B_j \mid A) = \frac{P(B_j) \times P(A \mid B_j)}{\sum_{i} P(B_i) \times P(A \mid B_i)}
       - p: >-
           In plain words: of all the paths that lead to $A$, what share goes through $B_j$? The numerator is that path, the
           denominator is $P(A)$. $P(B_j)$ is called the <b>prior</b> probability and $P(B_j \mid A)$ the <b>posterior</b>
@@ -88,12 +332,99 @@ etapes:
       $P(\bar{S}) = 1 - 0.105 = 0.895$. Risky drivers are only 20% of drivers, but nearly half of those with a claim.
 
   - titre: "Your turn to code"
-    intro: "Write the body of the three functions, without AI. All the tests must pass."
+    intro: >-
+      You will have Python compute the law of total probability, Bayes' posterior probabilities and the value of a
+      positive test. If you have never coded, read the user guide below first: everything you need is there. Write
+      without AI; the hints are there if you get stuck.
+    enonce:
+      - p: >-
+          Actu-Basics Insurance, a fictitious company, sorts its drivers into three profiles (“By hand” step):
+      - donnees:
+          entetes: ['Profile', 'Careful', 'Average', 'Risky']
+          lignes: [['P(profile), prior', '0.50', '0.30', '0.20'], ['P(S | profile), likelihood', '0.05', '0.10', '0.25']]
+      - p: >-
+          In Python, the two rows of the table become two lists of the same length:
+          <code>priors = [0.5, 0.3, 0.2]</code> and <code>likelihoods = [0.05, 0.10, 0.25]</code>. Element number
+          <code>i</code> of each list is about the same profile.
+    fonctions:
+      - role: "Computes $P(A)$ with the law of total probability."
+        recoit: "The lists of the $P(B_i)$ and of the $P(A \\mid B_i)$."
+        renvoie: "The sum of the products $P(B_i) \\times P(A \\mid B_i)$."
+        exemple: "<code>total_probability([0.5, 0.3, 0.2], [0.05, 0.10, 0.25])</code> returns <code>0.105</code> (up to rounding)."
+      - role: "Computes all the posterior probabilities with Bayes' theorem."
+        recoit: "The same two lists."
+        renvoie: "The list of the $P(B_i \\mid A)$, in the order of the profiles."
+        exemple: "<code>posteriors([0.5, 0.3, 0.2], [0.05, 0.10, 0.25])</code> returns about <code>[0.238, 0.286, 0.476]</code>."
+      - role: "Computes the probability of being ill given a positive test."
+        recoit: "$P(M)$, $P(+ \\mid M)$ and $P(+ \\mid \\bar{M})$."
+        renvoie: "$P(M \\mid +)$."
+        exemple: "<code>positive_predictive_value(0.01, 0.9, 0.05)</code> returns about <code>0.154</code>."
+    exemple:
+      texte: >-
+        Two close functions, fully solved: checking that a list of probabilities forms a partition, and "normalising" a
+        list of weights, that is dividing each one by their sum.
+      python: |
+        def is_partition(priors, tol=1e-9):
+            """True if the prior probabilities add up to 1."""
+            return abs(sum(priors) - 1) < tol
+
+        def normalize(weights):
+            """Divide each weight by the sum of the weights: the result adds up to 1."""
+            s = sum(weights)
+            return [w / s for w in weights]
+
+        print(is_partition([0.5, 0.3, 0.2]))      # True
+        print(normalize([2, 3, 5]))               # [0.2, 0.3, 0.5]
+        print(list(zip([0.5, 0.3], [0.05, 0.1]))) # [(0.5, 0.05), (0.3, 0.1)]
+      explication:
+        - "<code>sum(priors)</code> adds up the list; compare it with 1 using a tolerance, as in session P04."
+        - "<code>[w / s for w in weights]</code> builds a new list: for each <code>w</code>, compute <code>w / s</code>. With <code>[2, 3, 5]</code>, the sum is 10 and you get $0.2$; $0.3$; $0.5$."
+        - "<code>zip(a, b)</code> walks through two lists side by side, element by element: handy to multiply each prior by its likelihood."
+        - "Bayes is exactly \"normalising the paths\": each path divided by the sum of the paths."
+    depart: |
+      def total_probability(priors, likelihoods):
+          """P(A) = sum of P(B_i) x P(A | B_i) over a partition."""
+          raise NotImplementedError   # delete this line and write your calculation
+
+      def posteriors(priors, likelihoods):
+          """List of P(B_i | A) for every i, by Bayes' theorem."""
+          raise NotImplementedError   # delete this line and write your calculation
+
+      def positive_predictive_value(prevalence, sensitivity, false_positive_rate):
+          """P(ill | positive test) for a screening test."""
+          raise NotImplementedError   # delete this line and write your calculation
     tests:
       - {nom: 'Probability of a claim: 0.105'}
       - {nom: 'Profiles given a claim: 0.238; 0.286; 0.476'}
       - {nom: 'The posterior probabilities add up to 1'}
-      - {nom: 'Positive test, disease at 1%: about 0.154'}
+      - {nom: 'Positive test, 1% disease: about 0.154'}
+    indices:
+      - "<code>total_probability</code>: <code>for p, l in zip(priors, likelihoods)</code>, add <code>p * l</code> to a total that starts at 0."
+      - "<code>posteriors</code>: build the list of paths <code>[p * l for p, l in zip(priors, likelihoods)]</code>, then normalise it as in <code>normalize</code>."
+      - "<code>positive_predictive_value</code> is Bayes with two profiles: ill (<code>prevalence</code>) and not ill (<code>1 - prevalence</code>). You can call <code>posteriors</code> and keep the first element, <code>[0]</code>."
+      - "Check by hand: $0.01 \\times 0.9 = 0.009$ and $0.99 \\times 0.05 = 0.0495$."
+    solution:
+      python: |
+        def total_probability(priors, likelihoods):
+            """P(A) = sum of P(B_i) x P(A | B_i) over a partition."""
+            total = 0
+            for p, l in zip(priors, likelihoods):
+                total = total + p * l
+            return total
+
+        def posteriors(priors, likelihoods):
+            """List of P(B_i | A) for every i, by Bayes' theorem."""
+            paths = [p * l for p, l in zip(priors, likelihoods)]
+            p_a = sum(paths)
+            return [x / p_a for x in paths]
+
+        def positive_predictive_value(prevalence, sensitivity, false_positive_rate):
+            """P(ill | positive test) for a screening test."""
+            return posteriors([prevalence, 1 - prevalence], [sensitivity, false_positive_rate])[0]
+      explication:
+        - "<code>total_probability</code>: paths $0.025$; $0.03$; $0.05$, sum $0.105$."
+        - "<code>posteriors</code> divides each path by that sum: $\\frac{0.025}{0.105}$, $\\frac{0.03}{0.105}$, $\\frac{0.05}{0.105}$. This is Bayes' theorem as proved in the summary sheet."
+        - "<code>positive_predictive_value(0.01, 0.9, 0.05)</code>: paths $0.009$ and $0.0495$, and $\\frac{0.009}{0.0585} \\approx 0.154$. Reusing <code>posteriors</code> avoids writing the same formula twice."
 
   - titre: "Vocabulary"
     intro: "Tap a card: the French term and a job-interview sentence."

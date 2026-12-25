@@ -1,7 +1,254 @@
 # English texts for session P03.01. Numbers, answers and tests live in contenus/probabilites/proba-03/s01.yaml.
 titre: "The addition rule, the complement rule and the birthday problem"
 
+fiche:
+  vue_ensemble:
+    question: "How do you compute the probability of \"A or B\" without counting the shared part twice, and why are 23 people enough for a shared birthday to be more likely than not?"
+    pourquoi: "An insurer sells several policies to the same client; one claim can hit several covers; a portfolio piles up several risks. Adding probabilities without removing the overlaps overstates the risk, to the point of exceeding 1. In SOA Exam P, the addition rule and the complement rule are the two most used tools of general probability; the birthday problem teaches you to distrust intuition and to go through the complement."
+    objectifs:
+      - "Prove and apply the addition rule $P(A \\cup B) = P(A) + P(B) - P(A \\cap B)$."
+      - "Compute \"only $A$\", \"exactly one\" and \"none\" from $P(A)$, $P(B)$ and $P(A \\cap B)$."
+      - "Use the complement rule for \"at least one\"."
+      - "Extend the rule to three events."
+      - "Compute and explain the birthday problem."
+    prerequis:
+      - "Session P01: events, complement, mutually exclusive events, probability distribution."
+      - "Session P02: multiplication rule, k-permutations $A_n^k$."
+      - "No programming knowledge: the coding exercise starts with a user guide."
+    carte:
+      - "\"A or B\": add, then remove the intersection once."
+      - "Cut into regions: only $A$, only $B$, both, neither."
+      - "\"At least one\": one minus \"none\"."
+      - "Three events: add the singles, remove the pairs, add back the triple."
+      - "Birthdays: the complement, \"all different\"."
+  cours_complet:
+    sections:
+      - titre: "1. The addition rule"
+        contenu: "Property. For any two events $A$ and $B$, $P(A \\cup B) = P(A) + P(B) - P(A \\cap B)$. Proof with the rules of session P01. Cut $A \\cup B$ into three mutually exclusive parts: \"$A$ only\" ($A \\cap \\bar{B}$), \"both\" ($A \\cap B$) and \"$B$ only\" ($\\bar{A} \\cap B$). Likewise, $A$ is the mutually exclusive union of $A \\cap \\bar{B}$ and $A \\cap B$, so $P(A \\cap \\bar{B}) = P(A) - P(A \\cap B)$; and $P(\\bar{A} \\cap B) = P(B) - P(A \\cap B)$. Adding the three parts: $P(A) - P(A \\cap B) + P(A \\cap B) + P(B) - P(A \\cap B)$, which gives the rule. In plain words: $P(A) + P(B)$ counts the shared region twice; remove it once."
+        formules:
+          - explication: "\"By hand\" step: auto $0.60$, home $0.45$, both $0.30$; $P(A \\cup B) = 0.60 + 0.45 - 0.30 = 0.75$."
+      - titre: "2. The regions: only, exactly one, none"
+        contenu: "The cut of section 1 directly gives the regions of a two-circle diagram. Only $A$: $P(A) - P(A \\cap B)$. Exactly one of the two: only $A$ plus only $B$, that is $P(A \\cup B) - P(A \\cap B)$. Neither: the complement of the union, $1 - P(A \\cup B)$. Special case: if $A$ and $B$ are mutually exclusive, $P(A \\cap B) = 0$ and the union is the plain sum. Check: the four regions add up to 1. In plain words: fill the centre first (both), then the sides, then the outside."
+        formules:
+          - formule: "P(\\text{exactly one}) = P(A \\cup B) - P(A \\cap B), \\qquad P(\\text{none}) = 1 - P(A \\cup B)"
+            explication: "Auto only: $0.60 - 0.30 = 0.30$; home only: $0.15$; exactly one: $0.45$; neither: $0.25$. Check: $0.30 + 0.30 + 0.15 + 0.25 = 1$."
+      - titre: "3. The complement rule for \"at least one\""
+        contenu: "Reminder from session P01: $P(\\bar{A}) = 1 - P(A)$. \"At least one\" gathers many overlapping cases; its complement, \"none\", is often one simple case. Example proved by counting (session P02): roll a die 3 times; the sample space of ordered sequences has $6^3 = 216$ equally likely outcomes; those with no six number $5^3 = 125$ (5 choices at each roll). So $P(\\text{at least one six}) = 1 - 125/216 = 91/216 \\approx 0.42$. Adding $\\frac{1}{6}$ three times would give $0.5$: sequences with several sixes would be counted several times. In plain words: when cases overlap, go through the complement."
+        formules:
+          - formule: "P(\\text{at least one}) = 1 - P(\\text{none})"
+            explication: "Three rolls: $1 - \\frac{5^3}{6^3} = 1 - \\frac{125}{216} = \\frac{91}{216}$."
+      - titre: "4. Three events: inclusion-exclusion"
+        contenu: "Property. $P(A \\cup B \\cup C) = P(A) + P(B) + P(C) - P(A \\cap B) - P(A \\cap C) - P(B \\cap C) + P(A \\cap B \\cap C)$. Justification: apply the addition rule to $A \\cup B$ and $C$, then check, region by region, that each outcome is counted exactly once. An outcome in all three events is added 3 times, removed 3 times (by the three pairs), then added back once: $3 - 3 + 1 = 1$. An outcome in exactly two events is added 2 times and removed once: $2 - 1 = 1$. In plain words: add the singles, remove the pairs, add back the triple."
+        formules:
+          - explication: "Auto $0.6$, home $0.45$, life $0.2$; pairs $0.3$, $0.1$, $0.08$; all three $0.05$: $1.25 - 0.48 + 0.05 = 0.82$."
+      - titre: "5. The birthday problem"
+        contenu: "Assume 365 equally likely days (ignore 29 February) and $n$ people born at random. The sample space is the ordered list of the $n$ birthdays: $365^n$ equally likely outcomes (with replacement, session P02). \"All different\": $A_{365}^n = 365 \\times 364 \\times \\dots \\times (365 - n + 1)$ lists (without replacement). So $P(\\text{at least two on the same day}) = 1 - \\frac{A_{365}^n}{365^n}$, computed as a product of fractions $\\frac{365}{365} \\times \\frac{364}{365} \\times \\dots$. For $n = 22$ it is about $0.476$; for $n = 23$, about $0.507$. Why so few? What counts is pairs: with 23 people there are $\\binom{23}{2} = 253$ pairs, each of which may coincide. In plain words: \"two people on the same day\" is far more likely than \"someone on the same day as me\"."
+        formules:
+          - formule: "P(\\text{at least two on the same day}) = 1 - \\frac{365}{365} \\times \\frac{364}{365} \\times \\dots \\times \\frac{365 - n + 1}{365}"
+            explication: "$n = 23$: the product is about $0.4927$, so the probability is about $0.5073$, slightly better than even."
+  methodes:
+    methodes:
+      - titre: "Compute \"A or B\""
+        quand_utiliser: "Whenever a problem says \"or\", \"one or the other\", \"at least one of the two\"."
+        etapes:
+          - "Find $P(A)$, $P(B)$ and $P(A \\cap B)$ (\"both\", \"at the same time\")."
+          - "Apply $P(A) + P(B) - P(A \\cap B)$."
+          - "If $A$ and $B$ are mutually exclusive, the intersection is 0."
+        controles:
+          - "The result is at least $\\max(P(A), P(B))$ and at most 1."
+        erreurs:
+          - "Forgetting to remove the intersection, which can give more than 1."
+      - titre: "Fill in a two-circle diagram"
+        quand_utiliser: "For \"only\", \"exactly one\", \"neither\"."
+        etapes:
+          - "Write $P(A \\cap B)$ in the centre."
+          - "Only $A$: $P(A) - P(A \\cap B)$; only $B$: $P(B) - P(A \\cap B)$."
+          - "Neither: 1 minus the sum of the three regions."
+        controles:
+          - "The four regions are non-negative and add up to 1."
+        erreurs:
+          - "Putting $P(A)$ in the \"only $A$\" region."
+      - titre: "Compute \"at least one\" through the complement"
+        quand_utiliser: "Several trials, several people, several policies."
+        etapes:
+          - "Write the complement: \"none\"."
+          - "Count the \"none\" cases (often a product) and the possible cases."
+          - "Conclude with $1 - P(\\text{none})$."
+        controles:
+          - "The result increases with the number of trials."
+        erreurs:
+          - "Adding the probabilities of each trial."
+  exemples_guides:
+    exemples:
+      - titre: "Example 1 · Auto or home"
+        enonce: "60% of the clients of Actu-Basics Insurance, a fictitious company, have an auto policy, 45% a home policy, 30% both. A client is drawn at random. Compute $P(\\text{auto or home})$, $P(\\text{neither})$ and $P(\\text{exactly one})$."
+        raisonnement:
+          - "Union: $0.60 + 0.45 - 0.30 = 0.75$."
+          - "Neither: $1 - 0.75 = 0.25$."
+          - "Exactly one: $0.75 - 0.30 = 0.45$."
+        resultat: "$0.75$; $0.25$; $0.45$."
+        interpretation: "One client in four has neither auto nor home: a sales target."
+        controles:
+          - "Regions: $0.30 + 0.30 + 0.15 + 0.25 = 1$."
+      - titre: "Example 2 · At least one six in 4 rolls"
+        enonce: "A fair die is rolled 4 times. What is the probability of at least one six?"
+        raisonnement:
+          - "Sample space: $6^4 = 1,296$ equally likely sequences."
+          - "No six: $5^4 = 625$ sequences."
+          - "$P = 1 - 625/1,296 = 671/1,296 \\approx 0.518$."
+        resultat: "About $0.518$."
+        interpretation: "Slightly better than even: 4 rolls are enough for a bet on \"at least one six\" to be favourable."
+        controles:
+          - "With 3 rolls we had $0.42$: the probability does increase."
+      - titre: "Example 3 · Birthdays in a team of 30"
+        enonce: "A team has 30 people. What is the probability that at least two share a birthday?"
+        raisonnement:
+          - "All different: $\\frac{365}{365} \\times \\frac{364}{365} \\times \\dots \\times \\frac{336}{365}$ (30 factors, the last is $365 - 29 = 336$)."
+          - "This product is about $0.2937$."
+          - "$P \\approx 1 - 0.2937 = 0.7063$."
+        resultat: "About $0.706$."
+        interpretation: "In more than 7 teams of 30 out of 10, two colleagues celebrate their birthday on the same day."
+        controles:
+          - "$0.706 > 0.507$: more people, better chances."
+  exercices_corriges:
+    exercices:
+      - titre: "Exercise 1 · Simple union"
+        enonce: "$P(A) = 0.35$, $P(B) = 0.5$ and $P(A \\cap B) = 0.15$. Compute $P(A \\cup B)$ and $P(\\text{neither } A \\text{ nor } B)$."
+        corrige:
+          - "$P(A \\cup B) = 0.35 + 0.5 - 0.15 = 0.7$."
+          - "Neither: $1 - 0.7 = 0.3$."
+        feedback: "\"Neither\" is the complement of \"one or the other\"."
+      - titre: "Exercise 2 · Find the intersection"
+        enonce: "$P(A) = 0.4$, $P(B) = 0.3$ and $P(A \\cup B) = 0.55$. Compute $P(A \\cap B)$. Are $A$ and $B$ mutually exclusive?"
+        corrige:
+          - "$P(A \\cap B) = P(A) + P(B) - P(A \\cup B) = 0.4 + 0.3 - 0.55 = 0.15$."
+          - "The intersection is not zero: they are not mutually exclusive."
+        feedback: "The addition rule reads both ways."
+      - titre: "Exercise 3 · Birth months"
+        enonce: "Three people are born in a random month, the 12 months being equally likely. What is the probability that at least two were born in the same month?"
+        corrige:
+          - "All different: $\\frac{12 \\times 11 \\times 10}{12^3} = \\frac{1,320}{1,728}$."
+          - "$P = 1 - \\frac{1,320}{1,728} = \\frac{408}{1,728} = \\frac{17}{72} \\approx 0.236$."
+        feedback: "Same reasoning as birthdays, with 12 \"days\" instead of 365."
+      - titre: "Exercise 4 · Three covers"
+        enonce: "With the data of section 4 (auto $0.6$, home $0.45$, life $0.2$, pairs $0.3$; $0.1$; $0.08$, all three $0.05$), compute the probability that a client has none of the three policies, then that they have auto only."
+        corrige:
+          - "Union: $0.82$, so none: $1 - 0.82 = 0.18$."
+          - "Auto only: $P(A) - P(A \\cap B) - P(A \\cap C) + P(A \\cap B \\cap C) = 0.6 - 0.3 - 0.1 + 0.05 = 0.25$."
+        feedback: "In \"auto only\", the triple was removed twice with the pairs: add it back once."
+      - titre: "Exercise 5 · Exam style: underwriting"
+        enonce: "In a portfolio of Actu-Basics Insurance, a fictitious company, 28% of policyholders have an auto policy, 7% a home policy, 5% a life policy; 6% have auto and home, 4% auto and life, 2% home and life, 1% all three. What share of policyholders has neither auto, nor home, nor life?"
+        corrige:
+          - "Union: $0.28 + 0.07 + 0.05 - 0.06 - 0.04 - 0.02 + 0.01 = 0.29$."
+          - "None of the three: $1 - 0.29 = 0.71$."
+          - "Region check: home only $0.07 - 0.06 - 0.02 + 0.01 = 0$; life only $0.05 - 0.04 - 0.02 + 0.01 = 0$; auto only $0.28 - 0.06 - 0.04 + 0.01 = 0.19$; no region is negative, so the data are consistent."
+        feedback: "In the exam, checking that each region is non-negative catches badly copied statements."
+  applications_labs:
+    applications:
+      - titre: "Measure clients' multi-policy holding"
+        contexte: "Actu-Basics Insurance, a fictitious company, wants to know the share of clients who hold none of its three main policies."
+        objectif: "Compute the union of three events and the regions of the diagram, by hand, in Excel, then in Python."
+        entrees:
+          - "Shares: auto $0.6$, home $0.45$, life $0.2$; pairs $0.3$, $0.1$, $0.08$; all three $0.05$."
+        hypotheses:
+          - "The shares are measured over all clients."
+        procedure:
+          - "By hand: redo section 4 and exercise 4."
+          - "In Excel: =B1+B2+B3-B4-B5-B6+B7 for the union, then =1-B8 for \"none\"."
+          - |
+            ```python
+            a, b, c = 0.6, 0.45, 0.2
+            ab, ac, bc, abc = 0.3, 0.1, 0.08, 0.05
+            union = a + b + c - ab - ac - bc + abc
+            print(round(union, 2), round(1 - union, 2))
+            ```
+        sorties:
+          - "Union $0.82$; no policy: $0.18$."
+        validation:
+          - "The seven regions of the diagram are non-negative and add up to $0.82$."
+        limites:
+          - "The shares are observed frequencies, taken as probabilities for a randomly drawn client."
+      - titre: "Check the birthday problem by simulation"
+        contexte: "The result for 23 people is surprising: check it by simulating many groups."
+        objectif: "Compare the simulated frequency of a shared birthday with the exact value $0.5073$."
+        entrees:
+          - "10,000 groups of 23 people, birthdays drawn at random among 365 days."
+        hypotheses:
+          - "Equally likely days, no twins."
+        procedure:
+          - "In Python: for each group, draw 23 numbers with <code>random.randint(1, 365)</code> and test <code>len(set(group)) < 23</code> (a duplicate shrinks the set)."
+          - "Count the share of groups with a duplicate."
+        sorties:
+          - "A frequency close to $0.51$."
+        validation:
+          - "The frequency gets closer to $0.5073$ as the number of groups grows."
+        limites:
+          - "Births are not quite equally spread over the days: the true probability is a little higher."
+  synthese_references:
+    memo:
+      - "$P(A \\cup B) = P(A) + P(B) - P(A \\cap B)$; mutually exclusive: zero intersection."
+      - "Only $A$: $P(A) - P(A \\cap B)$; exactly one: $P(A \\cup B) - P(A \\cap B)$; neither: $1 - P(A \\cup B)$."
+      - "At least one: $1 - P(\\text{none})$."
+      - "Three events: singles $-$ pairs $+$ triple."
+      - "Birthdays: $1 - \\frac{A_{365}^n}{365^n}$; from $n = 23$, better than even."
+    glossaire:
+      - {definition: "P(A ∪ B) = P(A) + P(B) − P(A ∩ B)."}
+      - {definition: "The outcomes shared by two events: \"A and B\"."}
+      - {definition: "The outcomes of one or the other: \"A or B\"."}
+      - {definition: "Events whose intersection is empty."}
+      - {definition: "P(not A) = 1 − P(A)."}
+      - {definition: "The addition rule for several events: add, remove, add back."}
+      - {definition: "A drawing in circles that cuts the sample space into regions."}
+      - {definition: "With 23 people, a shared birthday is more likely than not."}
+    maitrise:
+      - "I can prove and apply the addition rule."
+      - "I can compute \"only\", \"exactly one\" and \"neither\"."
+      - "I can compute \"at least one\" through the complement."
+      - "I can apply inclusion-exclusion to three events."
+      - "I can compute and explain the birthday problem."
+    references:
+      - {titre: "OpenIntro Statistics, chapter 3 (free textbook)", detail: "Addition rule, disjoint events, complement."}
+      - {titre: "SOA, Exam P (Probability)", detail: "Official syllabus: general probability."}
+      - {titre: "Grinstead and Snell, Introduction to Probability, chapter 3 (free textbook)", detail: "Birthday problem and inclusion-exclusion."}
+
 etapes:
+  - titre: "Placement test"
+    intro: "Three questions to check the basics this session needs. A mistake? Read the explanation: it is enough to carry on."
+    questions:
+      - q: "What is 0.60 + 0.45 − 0.30?"
+        options: ["0.75", "1.35", "0.45"]
+        pourquoi:
+          rappel: >-
+            Work from left to right: first the sum, then the subtraction.
+          exemple: >-
+            This is exactly the addition rule of the “By hand” step.
+          piege: >-
+            1.35 adds 0.30 instead of removing it.
+      - q: "For an event A of probability 0.42, what is the probability of its complement?"
+        options: ["0.58", "0.42", "1.42"]
+        pourquoi:
+          rappel: >-
+            Session P01: $P(\bar{A}) = 1 - P(A)$.
+          exemple: >-
+            Check: $0.42 + 0.58 = 1$.
+          piege: >-
+            A probability never exceeds 1: 1.42 is impossible.
+      - q: "What is 5³, that is 5 × 5 × 5?"
+        options: ["125", "15", "25"]
+        pourquoi:
+          rappel: >-
+            $5^3$ multiplies 5 by itself 3 times.
+          formule: |-
+            5^3 = 5 \times 5 \times 5 = 125
+          exemple: >-
+            $5 \times 5 = 25$, then $25 \times 5 = 125$: the number of sequences of 3 die rolls with no six.
+          piege: >-
+            15 is $5 \times 3$; 25 stops one factor too early.
+
+  - titre: "The session video"
+    texte: >-
+      The whole session in one Actu-Basics video (Probability path 3): the addition rule without counting the intersection twice, the complement rule for “at least one”, then the birthday problem, with solved exercises. Watch it all before the recap.
+
   - titre: "The recap"
     blocs:
       - p: >-
@@ -89,13 +336,100 @@ etapes:
       Exactly one: $0.30 + 0.15 = 0.45$, or $P(A \cup B) - P(A \cap B) = 0.75 - 0.30 = 0.45$.
 
   - titre: "Your turn to code"
-    intro: "Write the body of the three functions, without AI. For birthdays, multiply the fractions of the recap in a loop. All the tests must pass."
+    intro: >-
+      You will have Python compute the addition rule, the complement and the birthday problem. If you have never coded,
+      read the user guide below first: everything you need is there. Write without AI; the hints are there if you get
+      stuck.
+    enonce:
+      - p: >-
+          Actu-Basics Insurance, a fictitious company, knows these probabilities for a randomly drawn client (“By hand” step):
+      - donnees:
+          entetes: ['Event', 'Auto (A)', 'Home (B)', 'Both']
+          lignes: [['Probability', '0.60', '0.45', '0.30']]
+      - p: >-
+          For birthdays, you will multiply the fractions of the summary sheet in a loop:
+          $\frac{365}{365} \times \frac{364}{365} \times \dots$ In <code>birthday(n, days=365)</code>,
+          <code>days=365</code> means that <code>days</code> is 365 if you do not give it: <code>birthday(23)</code> uses
+          365 days, <code>birthday(2, days=4)</code> uses 4.
+    fonctions:
+      - role: "Computes $P(A \\cup B)$ with the addition rule."
+        recoit: "The three probabilities $P(A)$, $P(B)$ and $P(A \\cap B)$."
+        renvoie: "The number $P(A) + P(B) - P(A \\cap B)$."
+        exemple: "<code>union(0.60, 0.45, 0.30)</code> returns <code>0.75</code> (up to rounding)."
+      - role: "Computes the probability of the complement."
+        recoit: "<code>p</code>, a probability."
+        renvoie: "The number $1 - p$."
+        exemple: "<code>complement(0.75)</code> returns <code>0.25</code>."
+      - role: "Computes the probability that at least two of $n$ people share a birthday."
+        recoit: "<code>n</code>, the number of people, and <code>days</code>, the number of equally likely days."
+        renvoie: "The number $1 - \\frac{days}{days} \\times \\frac{days - 1}{days} \\times \\dots$ ($n$ factors)."
+        exemple: "<code>birthday(23)</code> returns about <code>0.5073</code>; <code>birthday(2, days=4)</code> returns <code>0.25</code>."
+    exemple:
+      texte: >-
+        Two close functions, fully solved: “only A” from the regions of the diagram, and “at least one six” in $k$
+        rolls through the complement and counting.
+      python: |
+        def only_a(p_a, p_a_and_b):
+            """P(A only) = P(A) - P(A and B)."""
+            return p_a - p_a_and_b
+
+        def at_least_one_six(k):
+            """P(at least one six in k rolls) = 1 - 5**k / 6**k."""
+            no_six = 1
+            for i in range(k):            # one factor 5/6 per roll
+                no_six = no_six * 5 / 6
+            return 1 - no_six
+
+        print(only_a(0.60, 0.30))          # 0.3: auto only
+        print(at_least_one_six(3))         # 0.4212... = 91/216
+      explication:
+        - "<code>only_a</code> applies the \"only $A$\" region of the summary sheet: $0.60 - 0.30 = 0.30$."
+        - "In <code>at_least_one_six</code>, <code>no_six</code> starts at 1 and is multiplied $k$ times by $\\frac{5}{6}$: this gives $\\frac{5^k}{6^k}$, the share of sequences with no six."
+        - "<code>5 / 6</code> with a single slash gives a decimal number (0.8333…): what we want for a probability."
+        - "The last line applies the complement: $1 - \\frac{125}{216} = \\frac{91}{216} \\approx 0.4213$."
+    depart: |
+      def union(p_a, p_b, p_a_and_b):
+          """P(A or B) = P(A) + P(B) - P(A and B)."""
+          raise NotImplementedError   # delete this line and write your calculation
+
+      def complement(p):
+          """P(not A) = 1 - P(A)."""
+          raise NotImplementedError   # delete this line and write your calculation
+
+      def birthday(n, days=365):
+          """Probability that at least two of n people share a birthday."""
+          raise NotImplementedError   # delete this line and write your calculation
     tests:
       - {nom: 'Auto or home: 0.75'}
       - {nom: 'The complement of 0.75 is 0.25'}
-      - {nom: 'With 23 people, the chance is above one in two'}
+      - {nom: 'With 23 people, the odds pass one in two'}
       - {nom: '23 people: about 0.5073'}
       - {nom: '2 people and 4 days: 1/4'}
+    indices:
+      - "<code>union</code> and <code>complement</code> each fit on one <code>return ...</code> line."
+      - "<code>birthday</code> follows the pattern of <code>at_least_one_six</code>: a variable <code>all_different = 1</code>, then a loop <code>for i in range(n)</code>."
+      - "At round <code>i</code>, person number <code>i + 1</code> must avoid the <code>i</code> days already taken: multiply by <code>(days - i) / days</code>."
+      - "Finish with <code>return 1 - all_different</code>. Check by hand: with 2 people and 4 days, $1 - \\frac{4}{4} \\times \\frac{3}{4} = \\frac{1}{4}$."
+    solution:
+      python: |
+        def union(p_a, p_b, p_a_and_b):
+            """P(A or B) = P(A) + P(B) - P(A and B)."""
+            return p_a + p_b - p_a_and_b
+
+        def complement(p):
+            """P(not A) = 1 - P(A)."""
+            return 1 - p
+
+        def birthday(n, days=365):
+            """Probability that at least two of n people share a birthday."""
+            all_different = 1
+            for i in range(n):
+                all_different = all_different * (days - i) / days
+            return 1 - all_different
+      explication:
+        - "<code>union(0.60, 0.45, 0.30)</code>: $0.60 + 0.45 - 0.30 = 0.75$, up to a computer rounding."
+        - "<code>birthday</code>: in the first round <code>i = 0</code>, multiply by $\\frac{365}{365} = 1$; in the second by $\\frac{364}{365}$, and so on. After 23 rounds, <code>all_different</code> is about 0.4927."
+        - "The product equals $\\frac{A_{365}^n}{365^n}$ (session P02): computing the fractions one by one avoids gigantic numbers."
 
   - titre: "Vocabulary"
     intro: "Tap a card: the French term and a job-interview sentence."

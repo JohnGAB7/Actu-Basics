@@ -36,6 +36,15 @@ EXEMPLES = {
     "quantile_cumule": ({"bornes": [0, 10, 20, 30], "effectifs": [4, 9, 5], "ordre": 0.25, "nom": "Q_1"}, 4),
     "dispersion": ({"valeurs": [6, 7, 8, 9, 10], "glisse": 20, "axe": {"min": 0, "max": 20, "pas": 5}}, 4),
     "boite_moustaches": ({"series": [{"nom": "A", "valeurs": [6, 7, 8, 9, 10]}], "axe": {"min": 0, "max": 20, "pas": 5}}, 4),
+    "masquage": ({"valeurs": [6, 7, 8, 9, 10], "depart": 11, "arrivee": 40, "axe": {"min": 0, "max": 50, "pas": 10}}, 4),
+    "correction_valeur": ({"valeurs": [6, 7, 8, 9], "fausse": 40, "juste": 8, "axe": {"min": 0, "max": 50, "pas": 10}}, 4),
+    "boites_groupes": ({"series": [{"nom": "A", "valeurs": [6, 7, 8, 9, 18]}, {"nom": "B", "valeurs": [4, 7, 9, 12]}],
+                        "moyennes": True, "axe": {"min": 0, "max": 20, "pas": 5}}, 4),
+    "nuage_points": ({"points": [[2, 7], [4, 13], [6, 11], [8, 14], [10, 15]], "axe_x": {"min": 0, "max": 12, "pas": 2}, "axe_y": {"min": 4, "max": 18, "pas": 2}, "nom_x": "x", "nom_y": "y", "moyen": True,
+                      "sens": {"forme": "allonge", "texte": "croissant"}, "r": True}, 5),
+    "covariance_rectangles": ({"points": [[2, 7], [4, 13], [6, 11], [8, 14], [10, 15]], "axe_x": {"min": 0, "max": 12, "pas": 2}, "axe_y": {"min": 4, "max": 18, "pas": 2}, "nom_x": "x", "nom_y": "y"}, 4),
+    "correlation_curseur": ({"valeurs": [1, 0, -0.9], "textes": ["a", "b", "c"]}, 3),
+    "point_isole": ({"points": [[2, 7], [4, 13], [6, 11], [8, 14], [10, 15]], "vers": [12, 5], "axe_x": {"min": 0, "max": 12, "pas": 2}, "axe_y": {"min": 4, "max": 18, "pas": 2}, "nom_x": "x", "nom_y": "y"}, 3),
     "portefeuille": ({"contrats": 2000, "probabilite": 3, "cout": 400, "franchise": 50}, 4),
     "croissance": ({"capital": 1000, "taux": 10, "annees": 5}, 4),
     "actualisation": ({"taux": 5, "flux": [[2, 2000], [5, 3000]]}, 4),
@@ -68,7 +77,29 @@ EXEMPLES = {
                         "y_aire": {"min": 0, "max": 12, "pas": 4}}, 5),
     "valeur_moyenne": ({"coefs": [0, 0, 1], "a": 0, "b": 3, "tex": "f(x)=x^2", "x": {"min": 0, "max": 3, "pas": 1},
                         "y": {"min": 0, "max": 10, "pas": 2}}, 4),
+    "schema_causal": ({"x": "jus", "y": "coupures", "z": "chaleur"}, 4),
+    "facteur_confusion": ({"groupes": [{"nom": "A", "x": [2, 3, 4, 3], "y": [2, 3, 2, 1]}, {"nom": "B", "x": [6, 7, 8, 7], "y": [6, 7, 6, 5]}],
+                           "axe_x": {"min": 0, "max": 10, "pas": 2}, "axe_y": {"min": 0, "max": 8, "pas": 2}}, 4),
+    "moindres_carres": ({"x": [26, 28, 30, 32, 34], "y": [32, 36, 53, 58, 71], "essai": 2, "axe_pente": {"min": 1, "max": 9, "pas": 1},
+                         "axe_x": {"min": 24, "max": 36, "pas": 2}, "axe_y": {"min": 20, "max": 80, "pas": 10}}, 5),
+    "nettoyer_table": ({"colonnes": ["n", "x"], "lignes": [["1", "2"], ["2", "30"], ["3", "4"], ["1", "2"], ["4", "?"], ["5", "6"]],
+                        "doublon": [0, 3], "corriger": {"ligne": 1, "colonne": 1, "valeur": "3"}, "manquante": 4}, 5),
+    "groupes_sur_droite": ({"groupes": [{"nom": "A", "x": [1, 3], "y": [15, 25]}, {"nom": "B", "x": [4, 8], "y": [30, 50]}],
+                            "axe_x": {"min": 0, "max": 10, "pas": 2}, "axe_y": {"min": 0, "max": 60, "pas": 10}}, 4),
+    "droite_prediction": ({"x": [2, 4, 6, 8, 10], "y": [15, 20, 30, 40, 45], "predire": 7,
+                           "axe_x": {"min": 0, "max": 12, "pas": 2}, "axe_y": {"min": 0, "max": 60, "pas": 10}}, 2),
+    "carres_ecarts": ({"valeurs": [203, 199, 200, 197, 201], "unite": "g"}, 5),
+    "bandes_ecart_type": ({"series": [{"nom": "A", "valeurs": [3, 5, 6, 7, 9]}, {"nom": "B", "valeurs": [1, 6, 11]}],
+                           "axe": {"min": 0, "max": 20, "pas": 5}}, 3),
+    "changement_unite": ({"valeurs": [3, 5, 6, 7, 9], "plus": 4, "fois": 2, "axe": {"min": 0, "max": 20, "pas": 5}}, 3),
+    "echantillons_n1": ({"population": [3, 6, 9]}, 4),
+    "score_z": ({"series": [{"nom": "Saut", "moyenne": 380, "ecart": 25, "valeur": 420, "etiquette": "420 cm"}]}, 2),
 }
+BAOBAB = {"nom": "Baobab", "effectifs": [80, 20], "favorables": [40, 18]}
+SOLEIL = {"nom": "Soleil", "effectifs": [20, 80], "favorables": [8, 64]}
+EXEMPLES["mosaique"] = ({"groupes": ["a", "b"], "panneaux": [BAOBAB, SOLEIL]}, 3)
+EXEMPLES["simpson_droites"] = ({"groupes": ["a", "b"], "series": [BAOBAB, SOLEIL], "part_commune": 0.5,
+                                "axe": {"min": 30, "max": 100, "pas": 10}}, 3)
 
 
 def page(animation, donnees, **extra):
@@ -110,6 +141,15 @@ def test_chaque_animation_a_un_exemple_et_un_nombre_d_etapes(nom):
                                 "y": {"min": -2, "max": 6, "pas": 2}}),
     ("parabole_signe", {"a": 1, "b": 0, "c": 4, "sens": ">=", "x": {"min": -3, "max": 3, "pas": 1},
                         "y": {"min": 0, "max": 10, "pas": 2}}),
+    ("masquage", {"valeurs": [6, 7, 8, 9, 10], "depart": 8, "arrivee": 40, "axe": {"min": 0, "max": 50, "pas": 10}}),
+    ("masquage", {"valeurs": [6, 7, 8], "depart": 9, "arrivee": 40, "axe": {"min": 0, "max": 50, "pas": 10}}),
+    ("correction_valeur", {"valeurs": [6, 7, 8, 9], "fausse": 40, "juste": 8, "axe": {"min": 5, "max": 45, "pas": 10}}),
+    ("boites_groupes", {"series": [{"nom": "A", "valeurs": [6, 7, 8, 9]}], "axe": {"min": 0, "max": 20, "pas": 5}}),
+    ("nuage_points", {"points": [[2, 7], [4, 13], [6, 11], [8, 30]], "axe_x": {"min": 0, "max": 12, "pas": 2}, "axe_y": {"min": 4, "max": 18, "pas": 2}, "nom_x": "x", "nom_y": "y"}),
+    ("nuage_points", {"points": [[2, 7], [4, 7], [6, 7], [8, 7]], "axe_x": {"min": 0, "max": 12, "pas": 2}, "axe_y": {"min": 4, "max": 18, "pas": 2}, "nom_x": "x", "nom_y": "y", "r": True}),
+    ("covariance_rectangles", {"points": [[2, 7], [4, 13]], "axe_x": {"min": 0, "max": 12, "pas": 2}, "axe_y": {"min": 4, "max": 18, "pas": 2}, "nom_x": "x", "nom_y": "y"}),
+    ("correlation_curseur", {"valeurs": [0, 1.2], "textes": ["a", "b"]}),
+    ("point_isole", {"points": [[2, 7], [4, 13], [6, 11], [8, 14], [10, 15]], "vers": [40, 5], "axe_x": {"min": 0, "max": 12, "pas": 2}, "axe_y": {"min": 4, "max": 18, "pas": 2}, "nom_x": "x", "nom_y": "y"}),
     ("arbre_bayes", {"classes": [{"nom": "J", "court": "J", "poids": 20, "taux": 15},
                                  {"nom": "A", "court": "A", "poids": 70, "taux": 5}], "evenement": "s"}),
     ("arbre_bayes", {"classes": [{"nom": "J", "court": "J", "poids": 100, "taux": 15}], "evenement": "s"}),
@@ -129,6 +169,24 @@ def test_chaque_animation_a_un_exemple_et_un_nombre_d_etapes(nom):
     ("aire_accumulee", {"coefs": [0, 4, -1], "a": 0, "b": 5, "zero": 4, "x_tangente": 2, "tex": "f", "x": {"min": 0, "max": 5, "pas": 1}, "y": {"min": -6, "max": 4, "pas": 2},
                         "y_aire": {"min": 0, "max": 10, "pas": 2}}),
     ("valeur_moyenne", {"coefs": [4, -2], "a": 0, "b": 5, "tex": "f", "x": {"min": 0, "max": 5, "pas": 1}, "y": {"min": -6, "max": 4, "pas": 2}}),
+    ("schema_causal", {"x": "jus", "y": "coupures"}),
+    ("moindres_carres", {**EXEMPLES["moindres_carres"][0], "essai": 5}),
+    ("moindres_carres", {**EXEMPLES["moindres_carres"][0], "x": [30, 30, 30, 30, 30]}),
+    ("nettoyer_table", {**EXEMPLES["nettoyer_table"][0], "doublon": [0, 2]}),
+    ("nettoyer_table", {**EXEMPLES["nettoyer_table"][0], "manquante": 5}),
+    ("nettoyer_table", {**EXEMPLES["nettoyer_table"][0], "corriger": {"ligne": 0, "colonne": 1, "valeur": "3"}}),
+    ("groupes_sur_droite", {**EXEMPLES["groupes_sur_droite"][0], "groupes": EXEMPLES["groupes_sur_droite"][0]["groupes"][::-1]}),
+    ("groupes_sur_droite", {**EXEMPLES["groupes_sur_droite"][0], "groupes": EXEMPLES["groupes_sur_droite"][0]["groupes"][:1]}),
+    ("droite_prediction", {**EXEMPLES["droite_prediction"][0], "predire": 11}),
+    ("droite_prediction", {**EXEMPLES["droite_prediction"][0], "extrapoler": 5}),
+    ("carres_ecarts", {"valeurs": [5, 5, 5]}),
+    ("bandes_ecart_type", {"series": [{"nom": "A", "valeurs": [6, 7, 30]}], "axe": {"min": 0, "max": 20, "pas": 5}}),
+    ("changement_unite", {"valeurs": [3, 12], "plus": 4, "fois": 2, "axe": {"min": 0, "max": 20, "pas": 5}}),
+    ("echantillons_n1", {"population": [3, 3, 9]}),
+    ("score_z", {"series": [{"nom": "A", "moyenne": 10, "ecart": 0, "valeur": 9, "etiquette": "9"}]}),
+    ("mosaique", {"groupes": ["a", "b"], "panneaux": [{"nom": "x", "effectifs": [10, 20], "favorables": [11, 3]}]}),
+    ("simpson_droites", {"groupes": ["a", "b"], "series": [BAOBAB, SOLEIL], "part_commune": 1,
+                         "axe": {"min": 30, "max": 100, "pas": 10}}),
 ])
 def test_donnees_incoherentes_refusees(animation, donnees):
     with pytest.raises(PageInvalide):
@@ -152,6 +210,26 @@ def test_quantiles_regle_du_cours_et_definition():
         for p in (0.1, 0.25, 0.5, 0.75, 0.9):
             x = quantile(v, p)
             assert sum(y <= x for y in v) >= p * len(v) - 1e-9 and sum(y >= x for y in v) >= (1 - p) * len(v) - 1e-9
+
+
+def test_plafond_du_score_z():
+    """Vidéo 10 : |z| ≤ racine de n − 1 (division par n), atteint quand toutes les autres valeurs sont égales."""
+    from math import sqrt
+    from statistics import fmean, pstdev
+    z = lambda v: max(abs(x - fmean(v)) for x in v) / pstdev(v)            # noqa: E731
+    mangues = [310, 320, 330, 340, 350, 350, 360, 370, 380]
+    assert all(z(mangues + [x]) < 3 for x in (500, 3500, 10 ** 6))
+    assert z([5] * 10 + [9]) == pytest.approx(sqrt(10)) and sqrt(10) > 3
+
+
+def test_droite_des_moindres_carres():
+    """Droites de la vidéo 14, et minimum de la somme des carrés autour de la solution."""
+    from lmec.manga.vectoriel.catalogue_liaisons import droite
+    for x, y, a, b in (([26, 28, 30, 32, 34], [32, 36, 53, 58, 71], 5, -100), ([2, 4, 6, 8], [11, 15, 21, 29], 3, 4),
+                       ([2, 4, 6, 8, 10], [15, 20, 30, 40, 45], 4, 6)):
+        assert droite(x, y) == pytest.approx((a, b))
+        S = lambda p, q: sum((v - p * u - q) ** 2 for u, v in zip(x, y))   # noqa: E731,B023
+        assert all(S(a, b) < S(a + da, b + db) for da in (-0.1, 0, 0.1) for db in (-1, 0, 1) if da or db)
 
 
 def test_animation_inconnue_refusee():
@@ -193,3 +271,58 @@ def test_rendu_manim_suit_la_voix(tmp_path, monkeypatch):
     assert debut.tobytes() != fin.tobytes()
     clip = next(e.sprite for e in p.elements if isinstance(e.sprite, Clip))
     assert clip.n >= int(p.duree * 24) - 2
+
+
+def test_correlation_valeurs_du_cours():
+    """Vidéo 13 : coefficients annoncés dans la fiche, et r insensible aux unités."""
+    from lmec.manga.vectoriel.catalogue import correlation
+    eleves = [[2, 7], [4, 13], [6, 11], [8, 14], [10, 15]]
+    assert correlation(eleves) == pytest.approx(0.85)
+    assert correlation([[60 * x, 1.1 * y + 5] for x, y in eleves]) == pytest.approx(0.85)
+    assert correlation([[1, 9], [2, 11], [3, 5], [4, 7], [5, 3]]) == pytest.approx(-0.8)
+    assert correlation([[5, 40], [10, 70], [15, 50], [20, 60], [25, 80]]) == pytest.approx(0.7)
+    assert correlation([[1, 2], [2, 8], [3, 10], [4, 8], [5, 2]]) == pytest.approx(0)
+    musique = [[2, 9], [2, 13], [4, 9], [4, 13], [3, 11]]
+    assert correlation(musique + [[3, 12]]) == pytest.approx(0)
+    assert correlation(musique + [[14, 19]]) == pytest.approx(0.86, abs=0.005)
+    with pytest.raises(PageInvalide):
+        correlation([[1, 5], [2, 5], [3, 5]])
+
+
+def test_correlation_curseur_a_exactement_le_r_annonce():
+    """Les deux séries de base sont centrées, réduites et non corrélées (animations.py se lit sans Manim)."""
+    import importlib, sys, types
+    from pathlib import Path
+    dossier = Path(__file__).resolve().parents[1] / "lmec" / "manga" / "vectoriel"
+    faux = types.ModuleType("rendu_manim")
+    for c in ("ALERTE", "BLANC", "BLEU", "CASE", "ENCRE", "GRIS", "OR"):
+        setattr(faux, c, "#" + c)
+    noms = ("rendu_manim", "animations", "liaisons", "exploration")      # animations.py charge les autres modules
+    avant = {n: sys.modules.pop(n, None) for n in noms}
+    sys.modules["rendu_manim"] = faux
+    sys.path.insert(0, str(dossier))
+    try:
+        module = importlib.import_module("animations")
+    finally:
+        sys.path.remove(str(dossier))
+        for n in noms:
+            sys.modules.pop(n, None)
+            if avant[n] is not None:
+                sys.modules[n] = avant[n]
+    x, e = module._paire_orthogonale()
+    for r in (1, 0.85, 0.4, 0, -0.9):
+        pts = [[a, r * a + (1 - r * r) ** 0.5 * b] for a, b in zip(x, e)]
+        assert module.correlation(pts) == pytest.approx(r, abs=1e-9)
+
+
+def test_variance_ecart_type_et_division_par_n_moins_1():
+    """Convention de la vidéo 9 : σ² divisée par n ; sur tous les échantillons de taille 2, n − 1 redonne σ²."""
+    from lmec.manga.vectoriel.catalogue import moyenne_ecart
+    assert moyenne_ecart([203, 199, 200, 197, 201]) == (200, 2)
+    assert moyenne_ecart([191, 203, 200, 197, 209]) == (200, 6)
+    assert moyenne_ecart([40, 70, 50, 100, 40, 70, 40, 70]) == (60, 20)
+    pop = [3, 6, 9]
+    carres = [(a - (a + b) / 2) ** 2 + (b - (a + b) / 2) ** 2 for a in pop for b in pop]
+    sigma2 = moyenne_ecart(pop)[1] ** 2
+    assert abs(sum(carres) / 9 - sigma2) < 1e-9                            # division par n − 1 = 1
+    assert abs(sum(c / 2 for c in carres) / 9 - sigma2 / 2) < 1e-9         # division par n = 2 : trop petit

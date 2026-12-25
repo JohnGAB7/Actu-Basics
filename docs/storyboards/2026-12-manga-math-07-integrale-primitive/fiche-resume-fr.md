@@ -10,7 +10,7 @@ Parcours mathématiques, vidéo 7 · Étape « Fondations » · Prérequis : vid
 
 | Propriété | Écriture |
 |---|---|
-| Découpage | ∫ₐᶜ f(x) dx + ∫ᶜᵇ f(x) dx = ∫ₐᵇ f(x) dx |
+| Découpage | intégrale de a à c + intégrale de c à b = intégrale de a à b |
 | Coefficient | ∫ₐᵇ k × f(x) dx = k × ∫ₐᵇ f(x) dx |
 | Somme | ∫ₐᵇ (f(x) + g(x)) dx = ∫ₐᵇ f(x) dx + ∫ₐᵇ g(x) dx |
 | Bornes | de a à a : 0 ; bornes échangées : changement de signe |

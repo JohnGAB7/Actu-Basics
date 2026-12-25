@@ -222,7 +222,7 @@ def famille_primitives(o, d):
     l1 = o.formule(d["tex"], taille=66)
     l2 = o.formule(d["tex_primitives"], taille=72)
     l3 = mn.VGroup(o.texte(mots(lg, f"En x = {xt} : même pente", f"At x = {xt}: same slope"), 38),
-                   o.formule(rf"F'({_nb(xt, lg)})=f({_nb(xt, lg)})={_nb(pente, lg)}", taille=80)).arrange(mn.DOWN, buff=o.lg_px(16))
+                   o.formule(rf"F\/′({_nb(xt, lg)})=f({_nb(xt, lg)})={_nb(pente, lg)}", taille=80)).arrange(mn.DOWN, buff=o.lg_px(16))
     l4 = o.carte(mn.VGroup(o.texte(mots(lg, "Une condition fixe C", "One condition sets C"), 38),
                            o.formule(rf"F(0)={_nb(k0, lg)}\ \Rightarrow\ C={_nb(k0, lg)}", taille=80)).arrange(mn.DOWN, buff=o.lg_px(16)),
                  fond=OR)
@@ -288,7 +288,7 @@ def aire_accumulee(o, d):
     l3 = mn.VGroup(o.texte(mots(lg, "f positive : A monte", "f positive: A goes up"), 36, BLEU),
                    o.texte(mots(lg, "f nulle : A est au sommet", "f zero: A is at its top"), 36),
                    o.texte(mots(lg, "f négative : A descend", "f negative: A goes down"), 36, ALERTE)).arrange(mn.DOWN, buff=o.lg_px(14))
-    l4 = o.carte(o.formule("A'(x)=f(x)", taille=86), fond=OR)
+    l4 = o.carte(o.formule(r"A\/′(x)=f(x)", taille=86), fond=OR)
     cxd = _colonne(o, H, [l1, l2, l3, l4], x1)
     for i, m in enumerate((l1, l2, l3, l4)):
         m.move_to(o.px(cxd, y0 + (y1 - y0) * (0.15, 0.40, 0.64, 0.87)[i]))

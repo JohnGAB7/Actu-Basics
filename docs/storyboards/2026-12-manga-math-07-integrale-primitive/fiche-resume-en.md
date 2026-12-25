@@ -10,7 +10,7 @@ Mathematics path, video 7 · "Foundations" step · Prerequisites: videos 5 (deri
 
 | Property | Formula |
 |---|---|
-| Cutting | ∫ₐᶜ f(x) dx + ∫ᶜᵇ f(x) dx = ∫ₐᵇ f(x) dx |
+| Cutting | integral from a to c + integral from c to b = integral from a to b |
 | Coefficient | ∫ₐᵇ k × f(x) dx = k × ∫ₐᵇ f(x) dx |
 | Sum | ∫ₐᵇ (f(x) + g(x)) dx = ∫ₐᵇ f(x) dx + ∫ₐᵇ g(x) dx |
 | Bounds | from a to a: 0; swapped bounds: change of sign |
