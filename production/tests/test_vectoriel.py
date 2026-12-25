@@ -130,6 +130,12 @@ def test_chaque_animation_a_un_exemple_et_un_nombre_d_etapes(nom):
     ("loi_comptage", {"loi": "geometrique", "p": 0.3, "jusqu_a": 6, "evenement": {"egal": 2},
                       "comparer": {"loi": "poisson", "lambda": 2}}),
     ("loi_comptage", {"loi": "binomiale", "n": 5, "p": 0.2, "jusqu_a": 7, "evenement": {"egal": 2}}),
+    ("loi_comptage", {"loi": "binomiale_negative", "r": 3, "p": 0.2, "jusqu_a": 2, "evenement": {"egal": 3}}),
+    ("loi_comptage", {"loi": "binomiale_negative", "r": 0, "p": 0.2, "jusqu_a": 8, "evenement": {"egal": 3}}),
+    ("loi_comptage", {"loi": "hypergeometrique", "N": 20, "K": 4, "n": 5, "jusqu_a": 5, "evenement": {"egal": 1}}),
+    ("loi_comptage", {"loi": "hypergeometrique", "N": 20, "K": 25, "n": 5, "jusqu_a": 4, "evenement": {"egal": 1}}),
+    ("loi_comptage", {"loi": "binomiale_negative", "r": 2, "p": 0.3, "jusqu_a": 8, "evenement": {"egal": 3},
+                      "comparer": {"loi": "poisson", "lambda": 2}}),
     ("densite_aire", {"loi": "normale", "intervalle": [0, 1]}),
     ("loi_jointe", {"x": [0, 1], "y": [0, 1], "p": [[0.5, 0.2], [0.2, 0.2]]}),
     ("somme_iid", {"loi": "de", "n": [5, 2]}),
@@ -233,3 +239,21 @@ def test_rendu_manim_suit_la_voix(tmp_path, monkeypatch):
 ])
 def test_densites_normale_lognormale_pareto(donnees, etapes):
     assert ANIMATIONS["densite_aire"](donnees) == etapes
+
+
+def test_loi_comptage_binomiale_negative_et_hypergeometrique():
+    """Lois de la vidéo 21 du Parcours probabilités : probabilités et sommes à 1 calculées par la machine."""
+    import math
+    from lmec.manga.vectoriel import catalogue as ca
+    bn0 = {"loi": "binomiale_negative", "r": 3, "p": 0.2, "jusqu_a": 12, "evenement": {"egal": 10}}
+    assert ca.loi_comptage(bn0) == 3
+    an = pytest.importorskip("lmec.manga.vectoriel.animations")
+    bn = {"loi": "binomiale_negative", "r": 3, "p": 0.2, "jusqu_a": 12, "evenement": {"egal": 10}}
+    assert ca.loi_comptage(bn) == 3
+    assert math.isclose(an._loi_pk(bn, 10), math.comb(9, 2) * 0.2 ** 3 * 0.8 ** 7)
+    assert math.isclose(sum(an._loi_pk(bn, k) for k in range(3, 400)), 1.0, rel_tol=1e-9)
+    hg = {"loi": "hypergeometrique", "N": 20, "K": 4, "n": 5, "jusqu_a": 4, "evenement": {"egal": 1},
+          "comparer": {"loi": "binomiale", "n": 5, "p": 0.2}}
+    assert ca.loi_comptage(hg) == 4
+    assert math.isclose(an._loi_pk(hg, 1), 4 * 1820 / 15504)
+    assert math.isclose(sum(an._loi_pk(hg, k) for k in range(0, 5)), 1.0)

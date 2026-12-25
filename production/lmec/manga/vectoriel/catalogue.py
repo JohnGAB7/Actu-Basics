@@ -337,7 +337,21 @@ def binomiale_arbre(d: dict) -> int:
     return 4
 
 
-LOIS_COMPTAGE = ("geometrique", "poisson", "binomiale")
+LOIS_COMPTAGE = ("geometrique", "poisson", "binomiale", "binomiale_negative", "hypergeometrique")
+
+
+def debut_comptage(d: dict) -> int:
+    """Première valeur de la loi : 1 (géométrique), r (binomiale négative, rang du r-ième succès), sinon 0."""
+    return 1 if d["loi"] == "geometrique" else d["r"] if d["loi"] == "binomiale_negative" else 0
+
+
+def fin_comptage(d: dict):
+    """Dernière valeur possible (lois à support fini), sinon None."""
+    if d["loi"] == "binomiale":
+        return d["n"]
+    if d["loi"] == "hypergeometrique":
+        return min(d["n"], d["K"])
+    return None
 
 
 def _loi_comptage_ok(d: dict, quoi: str) -> None:
@@ -348,6 +362,10 @@ def _loi_comptage_ok(d: dict, quoi: str) -> None:
         lam = d.get("lambda")
         if not isinstance(lam, (int, float)) or not 0 < lam <= 20:
             raise PageInvalide("vecto loi_comptage : lambda entre 0 (exclu) et 20")
+    elif loi == "hypergeometrique":
+        N, K, n = d.get("N"), d.get("K"), d.get("n")
+        if not all(isinstance(v, int) for v in (N, K, n)) or not (1 <= K < N <= 1000 and 1 <= n <= N):
+            raise PageInvalide("vecto loi_comptage : hypergéométrique, entiers N, K, n avec 1 ≤ K < N ≤ 1000, 1 ≤ n ≤ N")
     else:
         try:
             p = _proba_valeur(d.get("p"))
@@ -357,22 +375,25 @@ def _loi_comptage_ok(d: dict, quoi: str) -> None:
             raise PageInvalide("vecto loi_comptage : p strictement entre 0 et 1")
         if loi == "binomiale" and (not isinstance(d.get("n"), int) or not 1 <= d["n"] <= 1000):
             raise PageInvalide("vecto loi_comptage : n entier de 1 à 1000 pour la binomiale")
+        if loi == "binomiale_negative" and (not isinstance(d.get("r"), int) or not 1 <= d["r"] <= 50):
+            raise PageInvalide("vecto loi_comptage : r entier de 1 à 50 pour la binomiale négative")
 
 
 def loi_comptage(d: dict) -> int:
-    """Loi de comptage (géométrique sur 1, 2, 3…, Poisson ou binomiale sur 0, 1, 2…) en diagramme en bâtons
+    """Loi de comptage (géométrique sur 1, 2, 3…, binomiale négative « r », « p » sur r, r + 1… (rang du r-ième succès),
+    Poisson, binomiale ou hypergéométrique « N », « K », « n » sur 0, 1, 2…) en diagramme en bâtons
     calculé par la machine, jusqu'à la valeur « jusqu_a » (au plus 12 bâtons) ; « evenement » {max: m} (X ≤ m),
     {min: m} (X ≥ m, par le contraire) ou {egal: m} surligne les bâtons et additionne ; puis l'espérance ; et,
     avec « comparer » (une autre loi de comptage), les bâtons de la seconde loi à côté, pour les comparer.
     Étapes : bâtons ; événement ; espérance ; [comparaison]."""
     _exiger(d, "loi", "jusqu_a", "evenement")
     _loi_comptage_ok(d, "")
-    debut = 1 if d["loi"] == "geometrique" else 0
+    debut = debut_comptage(d)
     k = d["jusqu_a"]
     if not isinstance(k, int) or not debut + 2 <= k <= debut + 11:
         raise PageInvalide("vecto loi_comptage : « jusqu_a » donne 3 à 12 bâtons")
-    if d["loi"] == "binomiale" and k > d["n"]:
-        raise PageInvalide("vecto loi_comptage : « jusqu_a » au plus n pour la binomiale")
+    if fin_comptage(d) is not None and k > fin_comptage(d):
+        raise PageInvalide("vecto loi_comptage : « jusqu_a » au plus la plus grande valeur possible de la loi")
     ev = d["evenement"]
     if not isinstance(ev, dict) or len(ev) != 1 or next(iter(ev)) not in ("max", "min", "egal"):
         raise PageInvalide("vecto loi_comptage : « evenement » {max: m}, {min: m} ou {egal: m}")
@@ -381,10 +402,12 @@ def loi_comptage(d: dict) -> int:
         raise PageInvalide("vecto loi_comptage : la valeur de l'événement doit être un bâton affiché")
     if "comparer" in d:
         c = d["comparer"]
-        if not isinstance(c, dict) or c.get("loi") == "geometrique" or d["loi"] == "geometrique":
-            raise PageInvalide("vecto loi_comptage : « comparer » se fait entre Poisson et binomiale")
+        if (not isinstance(c, dict) or {c.get("loi"), d["loi"]} & {"geometrique", "binomiale_negative"}
+                or c.get("loi") == d["loi"]):
+            raise PageInvalide("vecto loi_comptage : « comparer » se fait entre deux lois différentes parmi Poisson, "
+                               "binomiale et hypergéométrique")
         _loi_comptage_ok(c, "comparer :")
-        if c["loi"] == "binomiale" and k > c["n"]:
+        if fin_comptage(c) is not None and k > fin_comptage(c):
             raise PageInvalide("vecto loi_comptage : « jusqu_a » au plus n pour la binomiale comparée")
         return 4
     return 3

@@ -1514,24 +1514,48 @@ def binomiale_arbre(o, d):
 
 
 # ---------------------------------------------------------------- lois de comptage : géométrique, Poisson, binomiale
+def debut_comptage(d):
+    """Première valeur : 1 (géométrique), r (binomiale négative), sinon 0 (même règle que le catalogue)."""
+    return 1 if d["loi"] == "geometrique" else d["r"] if d["loi"] == "binomiale_negative" else 0
+
+
+def fin_comptage(d):
+    """Dernière valeur possible des lois à support fini, sinon None."""
+    if d["loi"] == "binomiale":
+        return d["n"]
+    if d["loi"] == "hypergeometrique":
+        return min(d["n"], d["K"])
+    return None
+
+
 def _loi_pk(d, k):
     loi = d["loi"]
     if loi == "poisson":
         lam = float(d["lambda"])
         return math.exp(-lam) * lam ** k / math.factorial(k)
+    if loi == "hypergeometrique":
+        N, K, n = d["N"], d["K"], d["n"]
+        return math.comb(K, k) * math.comb(N - K, n - k) / math.comb(N, n) if 0 <= n - k <= N - K else 0.0
     p = _proba_val(d["p"])
     if loi == "geometrique":
         return (1 - p) ** (k - 1) * p
+    if loi == "binomiale_negative":
+        r = d["r"]
+        return math.comb(k - 1, r - 1) * p ** r * (1 - p) ** (k - r) if k >= r else 0.0
     return math.comb(d["n"], k) * p ** k * (1 - p) ** (d["n"] - k)
 
 
 def _loi_nom(d, lg):
     if d["loi"] == "poisson":
         return rf"\mathcal{{P}}({_nb(float(d['lambda']), lg, 'x')})"
+    sep = r"\,;\," if lg == "fr" else ","
+    if d["loi"] == "hypergeometrique":
+        return rf"\mathcal{{H}}({d['N']}{sep}{d['K']}{sep}{d['n']})"
     p = str(d["p"]) if isinstance(d["p"], str) else _nb(float(d["p"]), lg, "P")
     if d["loi"] == "geometrique":
         return rf"\mathcal{{G}}({p})"
-    sep = r"\,;\," if lg == "fr" else ","
+    if d["loi"] == "binomiale_negative":
+        return rf"\mathcal{{BN}}({d['r']}{sep}{p})"
     return rf"\mathcal{{B}}({d['n']}{sep}{p})"
 
 
@@ -1539,19 +1563,27 @@ def _loi_esperance(d, lg):
     if d["loi"] == "poisson":
         v = float(d["lambda"])
         return v, rf"E(X)=\lambda={_nb(v, lg, 'x')}"
+    if d["loi"] == "hypergeometrique":
+        v = d["n"] * d["K"] / d["N"]
+        egal = "=" if abs(round(v, 3) - v) < 1e-9 else r"\approx "
+        return v, rf"E(X)=n\times\dfrac{{K}}{{N}}{egal}{_nb(round(v, 3), lg, 'x')}"
     p = _proba_val(d["p"])
+    if d["loi"] == "binomiale_negative":
+        v = d["r"] / p
+        egal = "=" if abs(round(v, 3) - v) < 1e-9 else r"\approx "
+        return v, rf"E(X)=\dfrac{{r}}{{p}}{egal}{_nb(round(v, 3), lg, 'x')}"
     if d["loi"] == "geometrique":
         v = 1 / p
         egal = "=" if abs(round(v, 3) - v) < 1e-9 else r"\approx "
         return v, rf"E(X)=\dfrac{{1}}{{p}}{egal}{_nb(round(v, 3), lg, 'x')}"
     v = d["n"] * p
-    return v, rf"E(X)=np={_nb(round(v, 4), lg, 'x')}"
+    return v, rf"E(X)=n\times p={_nb(round(v, 4), lg, 'x')}"
 
 
 def loi_comptage(o, d):
     mn, lg = o.mn, o.lg
     x0, y0, x1, y1 = o.zone
-    debut = 1 if d["loi"] == "geometrique" else 0
+    debut = debut_comptage(d)
     ks = list(range(debut, d["jusqu_a"] + 1))
     q = [_loi_pk(d, k) for k in ks]
     comp = d.get("comparer")
@@ -1587,7 +1619,7 @@ def loi_comptage(o, d):
             fond = mn.BackgroundRectangle(lab, color=BLANC, fill_opacity=1, buff=o.lg_px(4))
             etiq.add(mn.VGroup(fond, lab).set_z_index(4))
     suite = None
-    if d["loi"] != "binomiale":
+    if fin_comptage(d) is None:
         suite = o.formule(r"\ldots", taille=40).move_to(o.px(X(ks[-1]) + pas * 0.6, gy1 - 25))
         abs_.add(suite)
     nom_x = o.formule("k", taille=34).move_to(o.px(gx1 + 50, gy1 + 40))

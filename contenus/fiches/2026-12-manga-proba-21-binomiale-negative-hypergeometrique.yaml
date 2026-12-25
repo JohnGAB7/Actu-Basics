@@ -1,0 +1,593 @@
+# Parcours probabilités, vidéo 21 (suite proposée le 24/12/2026 après la vidéo 20, réservée sur l'issue #88) :
+# « Loi binomiale négative et loi hypergéométrique ».
+# Écrite le 24/12/2026 par le fil « Produire la suite du Parcours probabilités ». Validée d'office une fois bien
+# produite (DEC-101).
+# Compétences (examen P, lois discrètes) : loi binomiale négative (rang du r-ième succès ; convention « nombre
+# d'échecs » de l'examen P ; espérance et variance démontrées comme somme de lois géométriques) ; loi
+# hypergéométrique (tirage sans remise ; espérance démontrée par les indicatrices ; variance avec facteur de
+# correction, admise ; comparaison avec la binomiale).
+# Démontre aussi l'espérance et la variance de la loi géométrique (annoncées dans la vidéo 8), par la loi de
+# l'espérance totale de la vidéo 13.
+# Prérequis : vidéo 2 (combinaisons, principe multiplicatif) ; vidéo 1 (cas équiprobable, règle d'addition) ;
+# vidéo 4 (indépendance) ; vidéos 6 et 7 (espérance, linéarité, Bernoulli, binomiale) ; vidéo 8 (loi géométrique,
+# absence de mémoire) ; vidéo 11 (somme de variables indépendantes) ; vidéo 13 (espérance totale).
+# Format étudiant : 2 chapitres, définitions formelles puis explication simple, démonstrations au tableau,
+# exemples résolus, erreurs fréquentes, exercices gradués jusqu'au type examen P, synthèse = accroche (DEC-067),
+# résumé, question au public, appel à l'action au tutoiement, salutations et « À suivre » (DEC-057).
+# Signe de multiplication : × ou point selon ce qui convient le mieux (JG, 24/12/2026).
+# Montants fictifs. Actu-Basics Assurance / Insurance : entreprise fictive, annoncée comme telle.
+# Images : toutes déjà dans la banque (DEC-055) : plan animé bureau-matin ; décors bureau-assurance,
+# salle-de-classe, terrain-foot, bibliotheque ; objets dossiers-sinistres, smartphone, urne, loupe. Sons : bureau,
+# salle-de-classe.
+# Animation vectorielle : loi_comptage, étendue aux lois binomiale négative et hypergéométrique.
+id: 2026-12-manga-proba-21-binomiale-negative-hypergeometrique
+type_fiche: manga
+langues: [fr, en]
+competence:
+  fr: "Reconnaître et utiliser la loi binomiale négative (rang du r-ième succès) et la loi hypergéométrique (tirage sans remise), calculer leurs probabilités, espérances et variances, et les distinguer de la binomiale"
+  en: "Recognise and use the negative binomial distribution (trial of the r-th success) and the hypergeometric distribution (sampling without replacement), compute their probabilities, means and variances, and tell them apart from the binomial"
+validation:
+  statut: brouillon
+
+editions:
+  fr:
+    titre: "Loi binomiale négative et loi hypergéométrique | Parcours probabilités 21"
+    miniature: "3e VENTE AU 10e APPEL ?"
+    description: >-
+      Vingt et unième épisode du Parcours probabilités, du niveau bac jusqu'aux examens d'actuariat. Un contrôleur
+      tire 5 dossiers parmi 20, dont 4 frauduleux : quelle chance d'en trouver exactement un ? Un conseiller
+      conclut une vente à chaque appel avec la probabilité 0,2 : quelle chance que sa troisième vente arrive au
+      dixième appel ? Tu apprends la loi binomiale négative, celle du r-ième succès, avec son espérance et sa
+      variance démontrées au tableau, et la loi hypergéométrique, celle du tirage sans remise, comparée en direct
+      à la binomiale. On démontre aussi enfin l'espérance de la loi géométrique. Exemples chez Actu-Basics
+      Assurance, une entreprise fictive. Définitions formelles, démonstrations écrites à la main, diagrammes
+      animés, erreurs fréquentes et exercices corrigés jusqu'au type examen P. J'ai construit ce cours pour qu'un
+      élève de terminale puisse aller, marche après marche, jusqu'à l'examen P des actuaires.
+    hashtags: ["#probabilites", "#binomialenegative", "#hypergeometrique", "#examenP", "#actuariat"]
+  en:
+    titre: "The negative binomial and hypergeometric distributions | Probability path 21"
+    miniature: "3rd SALE ON THE 10th CALL?"
+    description: >-
+      Twenty-first episode of the Probability path, from high school to actuarial exams. An auditor draws 5 files
+      out of 20, 4 of which are fraudulent: what is the chance of finding exactly one? An advisor closes a sale on
+      each call with probability 0.2: what is the chance that the third sale comes on the tenth call? You learn the
+      negative binomial distribution, the distribution of the r-th success, with its mean and variance proven on
+      the board, and the hypergeometric distribution, the distribution of sampling without replacement, compared
+      live with the binomial. We also finally prove the mean of the geometric distribution. Examples at Actu-Basics
+      Insurance, a fictional company. Formal definitions, handwritten proofs, animated charts, common mistakes and
+      solved exercises up to Exam P level. I built this course so that a high school student can climb, step by
+      step, all the way to the actuarial Exam P.
+    hashtags: ["#probability", "#negativebinomial", "#hypergeometric", "#SOAExamP", "#actuarial"]
+
+pages:
+  # ------------------------------------------------------------------ ouverture
+  - type: scene
+    decor_video: bureau-matin
+    ambiance: bureau
+    bruitages: [{nom: jingle, a: [-1, 0.0], volume: 2.5}]
+    pause_debut: 3.0
+    opacite_decor: 0.65
+    profondeur: 30
+    objets: [{nom: dossiers-sinistres, x: 980, y: 640, hauteur: 230, anim: trace, a: [1, 0.2]}]
+    persos: [{nom: john-presente, x: 330, hauteur: 560}, {nom: marvette-reflechie, x: 1600, hauteur: 560, a: [1, 0.0]}]
+    bulles:
+      - {texte: {fr: "5 dossiers sur 20, dont 4 fraudes…", en: "5 files out of 20, 4 of them fraud…"}, x: 1280, y: 230, largeur: 440, a: [2, 0.2], queue: [0.8, 1.2]}
+    cartouche: {texte: {fr: "On contrôle 5 dossiers parmi 20, dont 4 frauduleux : P(exactement 1 fraude) ? Vente à chaque appel avec p = 0,2 : P(3e vente au 10e appel) ?", en: "We audit 5 files out of 20, 4 of them fraudulent: P(exactly 1 fraud)? A sale on each call with p = 0.2: P(3rd sale on the 10th call)?"}, a: [3, 0.3]}
+    voix:
+      fr: ["Bonjour et bienvenue dans le Parcours probabilités d'Actu-Basics ! Voici la vingt et unième vidéo du parcours, sur la loi binomiale négative et la loi hypergéométrique.",
+           "Chez Actu-Basics Assurance, une entreprise fictive, John prépare un contrôle. Dans un lot de vingt dossiers, quatre sont frauduleux, mais personne ne sait lesquels.",
+           "Marvette va en tirer cinq au hasard, sans remise. Combien de fraudes va-t-elle trouver ? Et au service commercial, combien d'appels faut-il pour conclure trois ventes ?",
+           "À la fin de cette vidéo, tu sauras résoudre cette question d'examen. On contrôle cinq dossiers parmi vingt, dont quatre frauduleux. Quelle est la probabilité de trouver exactement une fraude ? Et si chaque appel aboutit à une vente avec la probabilité zéro virgule deux, quelle est la probabilité que la troisième vente arrive au dixième appel ?"]
+      en: ["Hello and welcome to the Actu-Basics Probability path! This is the twenty-first video of the path, about the negative binomial distribution and the hypergeometric distribution.",
+           "At Actu-Basics Insurance, a fictional company, John is preparing an audit. In a batch of twenty files, four are fraudulent, but nobody knows which ones.",
+           "Marvette will draw five of them at random, without replacement. How many frauds will she find? And in the sales department, how many calls does it take to close three sales?",
+           "By the end of this video, you will solve this exam question. We audit five files out of twenty, four of which are fraudulent. What is the probability of finding exactly one fraud? And if each call leads to a sale with probability zero point two, what is the probability that the third sale comes on the tenth call?"]
+
+  - type: scene
+    decor: bibliotheque
+    opacite_decor: 0.35
+    persos: [{nom: cubo-face, x: 960, hauteur: 520}]
+    bulles: [{texte: {fr: "Prérequis : vidéos 2, 7, 8 et 13 !", en: "Prerequisites: videos 2, 7, 8 and 13!"}, x: 960, y: 230, largeur: 680, a: [0, 0.2]}]
+    voix:
+      fr: ["Pour suivre cet épisode, tu as besoin des combinaisons de la vidéo deux, de la loi binomiale de la vidéo sept et de la loi géométrique de la vidéo huit. On utilisera aussi la loi de l'espérance totale de la vidéo treize, et les sommes de variables indépendantes de la vidéo onze. Nous les rappellerons à chaque fois."]
+      en: ["To follow this episode, you need the combinations of video two, the binomial distribution of video seven and the geometric distribution of video eight. We will also use the law of total expectation of video thirteen, and the sums of independent variables of video eleven. We will recall them each time."]
+
+  - type: scene
+    titre: {fr: "AU PROGRAMME", en: "WHAT YOU WILL LEARN"}
+    x_liste: 880
+    liste:
+      - {texte: {fr: "Binomiale négative : le r-ième succès", en: "Negative binomial: the r-th success"}, a: [1, 0.0]}
+      - {texte: {fr: "Hypergéométrique : tirer sans remise", en: "Hypergeometric: drawing without replacement"}, a: [2, 0.0]}
+    persos: [{nom: cubo-tableau, x: 370, hauteur: 340}]
+    voix:
+      fr: ["Voici les deux chapitres de cet épisode.",
+           "Un, la loi binomiale négative, qui donne le rang du r-ième succès quand on répète une même épreuve.",
+           "Deux, la loi hypergéométrique, qui compte les objets marqués dans un tirage sans remise, comme les fraudes d'un contrôle."]
+      en: ["Here are the two chapters of this episode.",
+           "One, the negative binomial distribution, which gives the trial of the r-th success when we repeat the same trial.",
+           "Two, the hypergeometric distribution, which counts the marked objects in a draw without replacement, like the frauds in an audit."]
+
+  # ------------------------------------------------------------------ chapitre 1 · binomiale négative
+  - type: scene
+    titre: {fr: "CHAPITRE 1", en: "CHAPTER 1"}
+    sous_titre: {fr: "la loi binomiale négative", en: "the negative binomial distribution"}
+    decor: bureau-assurance
+    decor_trace: true
+    ambiance: bureau
+    profondeur: 24
+    objets: [{nom: smartphone, x: 1000, y: 650, hauteur: 200, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: andrea-presente, x: 330, hauteur: 560}, {nom: lina-reflechie, x: 1600, hauteur: 540, a: [1, 0.0]}]
+    bulles: [{texte: {fr: "Combien d'appels pour 3 ventes ?", en: "How many calls for 3 sales?"}, x: 1280, y: 240, largeur: 440, a: [1, 0.2]}]
+    voix:
+      fr: ["Chapitre un. À la fin de ce chapitre, tu sauras utiliser la loi binomiale négative. Andrea appelle des clients pour leur proposer un contrat. Chaque appel aboutit à une vente avec la probabilité zéro virgule deux, indépendamment des autres.",
+           "Son objectif du jour, trois ventes. Lina se demande combien d'appels il lui faudra. Avec la loi géométrique, nous savions attendre le premier succès. Aujourd'hui, nous attendons le troisième."]
+      en: ["Chapter one. By the end of this chapter, you will be able to use the negative binomial distribution. Andrea calls clients to offer them a policy. Each call leads to a sale with probability zero point two, independently of the others.",
+           "Her goal for the day is three sales. Lina wonders how many calls she will need. With the geometric distribution, we knew how to wait for the first success. Today, we wait for the third one."]
+
+  - type: definition
+    style: tableau
+    perso_parle: false
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "loi binomiale négative", en: "negative binomial distribution"}
+    hypotheses:
+      fr: "On répète une épreuve de Bernoulli de paramètre p, de façon identique et indépendante. Soit r un entier, au moins 1.\nX est le rang du r-ième succès : X prend les valeurs r, r + 1, r + 2, et ainsi de suite.\nX suit la loi binomiale négative de paramètres r et p, et pour tout entier k au moins égal à r :"
+      en: "A Bernoulli trial with parameter p is repeated, identically and independently. Let r be a whole number, at least 1.\nX is the trial of the r-th success: X takes the values r, r + 1, r + 2, and so on.\nX follows the negative binomial distribution with parameters r and p, and for every integer k at least r:"
+    formule: 'P(X=k)=\binom{k-1}{r-1}\,p^{r}\,(1-p)^{k-r}'
+    lecture: {fr: "r - 1 succès parmi les k - 1 premiers essais, puis un succès", en: "r - 1 successes in the first k - 1 trials, then a success"}
+    voix:
+      fr: ["Définition. On répète une épreuve de Bernoulli de paramètre p, de façon identique et indépendante. Soit r un entier au moins égal à un. X est le rang du r-ième succès. Il vaut au moins r, car il faut r essais pour avoir r succès. On dit que X suit la loi binomiale négative de paramètres r et p.",
+           "Pour tout entier k au moins égal à r, la probabilité que X vaille k est k moins un parmi r moins un, fois p puissance r, fois un moins p puissance k moins r. En clair, le k-ième essai est le r-ième succès, et avant lui, il y a eu exactement r moins un succès. Avec r égale un, on retrouve la loi géométrique de la vidéo huit."]
+      en: ["Definition. A Bernoulli trial with parameter p is repeated, identically and independently. Let r be a whole number at least one. X is the trial of the r-th success. It is at least r, because it takes r trials to get r successes. We say that X follows the negative binomial distribution with parameters r and p.",
+           "For every integer k at least r, the probability that X equals k is k minus one choose r minus one, times p to the power r, times one minus p to the power k minus r. Put simply, trial k is the r-th success, and before it there were exactly r minus one successes. With r equal to one, we get back the geometric distribution of video eight."]
+
+  - type: demonstration
+    titre: {fr: "DÉMONSTRATION", en: "PROOF"}
+    sous_titre: {fr: "d'où vient la formule", en: "where the formula comes from"}
+    enonce: {fr: "X = k : le r-ième succès arrive exactement au k-ième essai.", en: "X = k: the r-th success comes exactly on trial k."}
+    lignes:
+      - {texte: {fr: "A : exactement r - 1 succès dans les k - 1 premiers essais", en: "A: exactly r - 1 successes in the first k - 1 trials"}, taille: 36}
+      - {texte: {fr: "B : le k-ième essai est un succès", en: "B: trial k is a success"}, taille: 36}
+      - {tex: 'P(X=k)=P(A)\times P(B)'}
+      - {tex: 'P(X=k)=\binom{k-1}{r-1}p^{r-1}(1-p)^{k-r}\times p', encadre: true}
+    voix:
+      fr: ["Démonstration au tableau. On veut la probabilité que le r-ième succès arrive exactement au k-ième essai.",
+           "Cela arrive quand deux choses se produisent. D'abord, l'événement A, il y a exactement r moins un succès dans les k moins un premiers essais.",
+           "Ensuite, l'événement B, le k-ième essai est un succès, ce qui arrive avec la probabilité p.",
+           "A ne dépend que des k moins un premiers essais, et B que du k-ième. Les essais sont indépendants, donc la probabilité de A et B est le produit, par la définition de l'indépendance de la vidéo quatre.",
+           "Le nombre de succès en k moins un essais suit la loi binomiale de paramètres k moins un et p, vue dans la vidéo sept. Donc P de A vaut k moins un parmi r moins un, fois p puissance r moins un, fois un moins p puissance k moins r. On multiplie par p, et on obtient la formule. C'est démontré."]
+      en: ["Proof on the board. We want the probability that the r-th success comes exactly on trial k.",
+           "This happens when two things occur. First, event A, there are exactly r minus one successes in the first k minus one trials.",
+           "Then, event B, trial k is a success, which happens with probability p.",
+           "A depends only on the first k minus one trials, and B only on trial k. The trials are independent, so the probability of A and B is the product, by the definition of independence of video four.",
+           "The number of successes in k minus one trials follows the binomial distribution with parameters k minus one and p, seen in video seven. So P of A is k minus one choose r minus one, times p to the power r minus one, times one minus p to the power k minus r. We multiply by p, and we get the formula. It is proven."]
+
+  - type: vecto
+    titre: {fr: "EXEMPLE 1.1", en: "EXAMPLE 1.1"}
+    sous_titre: {fr: "la troisième vente", en: "the third sale"}
+    animation: loi_comptage
+    donnees:
+      loi: binomiale_negative
+      r: 3
+      p: 0.2
+      jusqu_a: 14
+      evenement: {egal: 10}
+    etapes: [[0, 0.3], [1, 0.3], [2, 0.3]]
+    perso: andrea-presente
+    bulle: {fr: "15 appels en moyenne pour 3 ventes !", en: "15 calls on average for 3 sales!"}
+    a_bulle: [2, 0.9]
+    voix:
+      fr: ["Exemple résolu. Pour Andrea, r vaut trois et p vaut zéro virgule deux. Voici la loi de X, calculée bâton par bâton, à partir de trois. Trois ventes en trois appels, zéro virgule deux au cube, zéro virgule zéro zéro huit, c'est très rare. Les bâtons montent, puis redescendent lentement.",
+           "Quelle est la probabilité que la troisième vente arrive au dixième appel ? Neuf parmi deux vaut trente-six. Zéro virgule deux au cube vaut zéro virgule zéro zéro huit. Zéro virgule huit puissance sept vaut environ zéro virgule deux cent dix. Le produit fait environ zéro virgule zéro six.",
+           "Le centre de la loi est loin à droite, à quinze appels. Nous allons démontrer que l'espérance vaut r sur p, trois sur zéro virgule deux."]
+      en: ["Worked example. For Andrea, r equals three and p equals zero point two. Here is the distribution of X, computed bar by bar, starting at three. Three sales in three calls, zero point two cubed, zero point zero zero eight, it is very rare. The bars rise, then slowly come down.",
+           "What is the probability that the third sale comes on the tenth call? Nine choose two is thirty-six. Zero point two cubed is zero point zero zero eight. Zero point eight to the power seven is about zero point two one zero. The product is about zero point zero six.",
+           "The centre of the distribution is far to the right, at fifteen calls. We will prove that the mean is r over p, three over zero point two."]
+
+  - type: definition
+    style: tableau
+    perso_parle: false
+    titre: {fr: "THÉORÈME", en: "THEOREM"}
+    sous_titre: {fr: "espérance et variance", en: "mean and variance"}
+    hypotheses:
+      fr: "Si X suit la loi géométrique de paramètre p (cas r = 1), E(X) = 1/p et V(X) = (1 - p)/p².\nSi X suit la loi binomiale négative de paramètres r et p :"
+      en: "If X follows the geometric distribution with parameter p (case r = 1), E(X) = 1/p and V(X) = (1 - p)/p².\nIf X follows the negative binomial distribution with parameters r and p:"
+    formule: 'E(X)=\dfrac{r}{p}\qquad V(X)=\dfrac{r\,(1-p)}{p^2}'
+    lecture: {fr: "r attentes géométriques mises bout à bout", en: "r geometric waits placed end to end"}
+    voix:
+      fr: ["Théorème. Pour la loi géométrique, l'espérance vaut un sur p et la variance un moins p sur p au carré. Dans la vidéo huit, nous avions seulement donné l'intuition. Pour la loi binomiale négative, l'espérance vaut r sur p, et la variance r fois un moins p, sur p au carré.",
+           "Démontrons d'abord le cas géométrique, puis nous en déduirons le cas général, en mettant r attentes géométriques bout à bout."]
+      en: ["Theorem. For the geometric distribution, the mean is one over p and the variance one minus p over p squared. In video eight, we only gave the intuition. For the negative binomial distribution, the mean is r over p, and the variance is r times one minus p, over p squared.",
+           "Let us first prove the geometric case, then we will deduce the general case, by placing r geometric waits end to end."]
+
+  - type: demonstration
+    titre: {fr: "DÉMONSTRATION", en: "PROOF"}
+    sous_titre: {fr: "la loi géométrique, par le premier essai", en: "the geometric case, by the first trial"}
+    enonce: {fr: "G = rang du premier succès. On conditionne par le résultat du premier essai.", en: "G = trial of the first success. We condition on the result of the first trial."}
+    lignes:
+      - {tex: 'E(G)=p\times 1+(1-p)\times\left(1+E(G)\right)'}
+      - {tex: 'p\times E(G)=1\quad\Rightarrow\quad E(G)=\dfrac{1}{p}', encadre: true}
+      - {tex: 'E(G^2)=p\times 1+(1-p)\times E\left((1+G)^2\right)'}
+      - {tex: 'E(G^2)=\dfrac{2-p}{p^2}\qquad V(G)=\dfrac{2-p}{p^2}-\dfrac{1}{p^2}=\dfrac{1-p}{p^2}', encadre: true}
+    voix:
+      fr: ["Démonstration au tableau. G est le rang du premier succès. On applique la loi de l'espérance totale de la vidéo treize, avec la partition du premier essai, succès ou échec.",
+           "Avec la probabilité p, le premier essai est un succès, et G vaut un. Avec la probabilité un moins p, c'est un échec. On a perdu un essai, et, par l'absence de mémoire de la vidéo huit, l'attente recommence à zéro. G vaut alors un plus une copie de G, d'espérance un plus E de G.",
+           "On développe. E de G égale p plus un moins p, plus un moins p fois E de G. On regroupe les E de G à gauche, il reste p fois E de G égale un. Donc E de G vaut un sur p.",
+           "Même idée pour le carré. Après un échec, G au carré vaut un plus G, au carré.",
+           "On développe un plus G au carré, un plus deux G plus G au carré, et on utilise la linéarité de la vidéo six avec E de G égale un sur p. On regroupe, et on trouve E de G au carré égale deux moins p, sur p au carré. Par Kœnig-Huygens, vidéo sept, la variance vaut deux moins p sur p au carré, moins un sur p au carré, soit un moins p sur p au carré. C'est démontré."]
+      en: ["Proof on the board. G is the trial of the first success. We apply the law of total expectation of video thirteen, with the partition given by the first trial, success or failure.",
+           "With probability p, the first trial is a success, and G equals one. With probability one minus p, it is a failure. We have used one trial, and, by the memorylessness of video eight, the wait starts again from zero. G then equals one plus a copy of G, with mean one plus E of G.",
+           "We expand. E of G equals p plus one minus p, plus one minus p times E of G. We gather the E of G terms on the left, leaving p times E of G equals one. So E of G is one over p.",
+           "Same idea for the square. After a failure, G squared equals one plus G, squared.",
+           "We expand one plus G squared, one plus two G plus G squared, and use linearity from video six with E of G equal to one over p. We gather terms, and we find E of G squared equals two minus p, over p squared. By the shortcut formula of video seven, the variance is two minus p over p squared, minus one over p squared, that is one minus p over p squared. It is proven."]
+
+  - type: demonstration
+    titre: {fr: "DÉMONSTRATION", en: "PROOF"}
+    sous_titre: {fr: "r attentes bout à bout", en: "r waits end to end"}
+    enonce: {fr: "X = rang du r-ième succès. G1 = attente du 1er succès, G2 = attente du 2e après le 1er, etc.", en: "X = trial of the r-th success. G1 = wait for the 1st success, G2 = wait for the 2nd after the 1st, etc."}
+    lignes:
+      - {tex: 'X=G_1+G_2+\cdots+G_r'}
+      - {tex: 'E(X)=E(G_1)+\cdots+E(G_r)=r\times\dfrac{1}{p}=\dfrac{r}{p}', encadre: true}
+      - {tex: 'V(X)=V(G_1)+\cdots+V(G_r)=r\times\dfrac{1-p}{p^2}', encadre: true}
+    croquis:
+      - {forme: segment, de: [5, 30], vers: [95, 30], couleur: blanc}
+      - {forme: segment, de: [5, 22], vers: [5, 38], couleur: blanc}
+      - {forme: segment, de: [32, 22], vers: [32, 38], couleur: jaune}
+      - {forme: segment, de: [58, 22], vers: [58, 38], couleur: jaune}
+      - {forme: segment, de: [95, 22], vers: [95, 38], couleur: jaune}
+      - {forme: texte, texte: {fr: "G1", en: "G1"}, position: [18, 50]}
+      - {forme: texte, texte: {fr: "G2", en: "G2"}, position: [45, 50]}
+      - {forme: texte, texte: {fr: "G3", en: "G3"}, position: [76, 50]}
+      - {forme: texte, texte: {fr: "succès", en: "success"}, position: [58, 10]}
+    voix:
+      fr: ["Démonstration au tableau. On découpe l'attente du r-ième succès en r morceaux. G un est l'attente du premier succès, G deux l'attente du deuxième succès à partir du premier, et ainsi de suite.",
+           "Le rang du r-ième succès est la somme de ces r attentes.",
+           "Après chaque succès, les essais suivants sont neufs et indépendants des précédents, donc chaque attente suit la même loi géométrique de paramètre p. Par linéarité de l'espérance, vidéo six, l'espérance de X est la somme des r espérances, r fois un sur p.",
+           "Les attentes portent sur des essais différents, elles sont donc indépendantes. Par la règle de la vidéo onze, la variance d'une somme de variables indépendantes est la somme des variances, r fois un moins p sur p au carré. C'est démontré."]
+      en: ["Proof on the board. We cut the wait for the r-th success into r pieces. G one is the wait for the first success, G two the wait for the second success after the first one, and so on.",
+           "The trial of the r-th success is the sum of these r waits.",
+           "After each success, the following trials are fresh and independent of the previous ones, so each wait follows the same geometric distribution with parameter p. By linearity of the mean, video six, the mean of X is the sum of the r means, r times one over p.",
+           "The waits involve different trials, so they are independent. By the rule of video eleven, the variance of a sum of independent variables is the sum of the variances, r times one minus p over p squared. It is proven."]
+
+  - type: calcul
+    titre: {fr: "EXEMPLE 1.2", en: "EXAMPLE 1.2"}
+    sous_titre: {fr: "les appels d'Andrea", en: "Andrea's calls"}
+    taille: 54
+    lignes:
+      - {tex: {fr: 'E(X)=\dfrac{3}{0{,}2}=15', en: 'E(X)=\dfrac{3}{0.2}=15'}, a: [0, 0.6]}
+      - {tex: {fr: 'V(X)=\dfrac{3\times 0{,}8}{0{,}2^2}=\dfrac{2{,}4}{0{,}04}=60', en: 'V(X)=\dfrac{3\times 0.8}{0.2^2}=\dfrac{2.4}{0.04}=60'}, a: [1, 0.3]}
+    resultat: {tex: {fr: '\sigma(X)=\sqrt{60}\approx 7{,}75', en: '\sigma(X)=\sqrt{60}\approx 7.75'}, a: [2, 0.2]}
+    verification:
+      a: [2, 0.8]
+      bulle: {fr: "15 appels, à 8 près !", en: "15 calls, give or take 8!"}
+    voix:
+      fr: ["Exemple résolu. Pour trois ventes avec p égale zéro virgule deux, l'espérance vaut trois divisé par zéro virgule deux, soit quinze appels.",
+           "La variance vaut trois fois zéro virgule huit, soit deux virgule quatre, divisé par zéro virgule deux au carré, zéro virgule zéro quatre. On obtient soixante.",
+           "L'écart-type est la racine de soixante, environ sept virgule soixante-quinze. Andrea doit prévoir quinze appels en moyenne, mais certains jours bien davantage."]
+      en: ["Worked example. For three sales with p equal to zero point two, the mean is three divided by zero point two, that is fifteen calls.",
+           "The variance is three times zero point eight, that is two point four, divided by zero point two squared, zero point zero four. We get sixty.",
+           "The standard deviation is the square root of sixty, about seven point seven five. Andrea should plan for fifteen calls on average, but on some days many more."]
+
+  - type: erreur
+    titre: {fr: "ERREUR FRÉQUENTE", en: "COMMON MISTAKE"}
+    bulle: {fr: "r/p, comme toujours ?", en: "r/p, as always?"}
+    faux: 'E(Y)=\dfrac{r}{p}'
+    explication: {fr: '\text{Y = échecs avant le r-ième succès = X - r : valeurs 0, 1, 2, …}', en: '\text{Y = failures before the r-th success = X - r: values 0, 1, 2, …}'}
+    cartouche: {fr: "À l'examen P, la binomiale négative compte souvent les échecs : lis bien l'énoncé.", en: "In Exam P, the negative binomial often counts failures: read the question carefully."}
+    correction: 'P(Y=k)=\binom{k+r-1}{r-1}\,p^{r}\,(1-p)^{k}\qquad E(Y)=\dfrac{r\,(1-p)}{p}'
+    voix:
+      fr: ["Erreur fréquente, confondre les deux conventions. Dans les tables de l'examen P, la loi binomiale négative compte souvent le nombre d'échecs avant le r-ième succès, noté Y. Beaucoup écrivent alors que son espérance vaut r sur p.",
+           "C'est faux. Y ne compte pas les r succès, donc Y égale X moins r, et Y prend les valeurs zéro, un, deux, et ainsi de suite. En remplaçant k par k plus r dans la formule, la probabilité que Y vaille k est k plus r moins un parmi r moins un, fois p puissance r, fois un moins p puissance k. L'espérance vaut r sur p moins r, soit r fois un moins p sur p. La variance ne change pas, car retrancher r ne disperse rien."]
+      en: ["A common mistake is mixing up the two conventions. In the Exam P tables, the negative binomial distribution often counts the number of failures before the r-th success, written Y. Many then write that its mean is r over p.",
+           "It is wrong. Y does not count the r successes, so Y equals X minus r, and Y takes the values zero, one, two, and so on. Replacing k by k plus r in the formula, the probability that Y equals k is k plus r minus one choose r minus one, times p to the power r, times one minus p to the power k. The mean is r over p minus r, that is r times one minus p over p. The variance does not change, because subtracting r spreads nothing."]
+
+  - type: exercice
+    sous_titre: {fr: "exercice 1.1 · application", en: "exercise 1.1 · direct application"}
+    pause: 8
+    enonce:
+      fr: "Lina marque chaque penalty avec la probabilité 0,4, indépendamment. X = rang de son 2e but.\nCalcule (a) P(X = 2), (b) P(X = 4), (c) E(X) et V(X)."
+      en: "Lina scores each penalty with probability 0.4, independently. X = kick of her 2nd goal.\nCompute (a) P(X = 2), (b) P(X = 4), (c) E(X) and V(X)."
+    taille: 52
+    lignes:
+      - {tex: {fr: '(a)\ 0{,}4^2=0{,}16\qquad (b)\ \binom{3}{1}\times 0{,}4^2\times 0{,}6^2=3\times 0{,}16\times 0{,}36=0{,}1728', en: '(a)\ 0.4^2=0.16\qquad (b)\ \binom{3}{1}\times 0.4^2\times 0.6^2=3\times 0.16\times 0.36=0.1728'}, a: [1, 0.5]}
+    resultat: {tex: {fr: '(c)\ E(X)=\dfrac{2}{0{,}4}=5\qquad V(X)=\dfrac{2\times 0{,}6}{0{,}4^2}=7{,}5', en: '(c)\ E(X)=\dfrac{2}{0.4}=5\qquad V(X)=\dfrac{2\times 0.6}{0.4^2}=7.5'}}
+    voix:
+      fr: ["À toi ! Lina marque chaque penalty avec une probabilité de zéro virgule quatre, indépendamment des autres. X est le rang de son deuxième but. Calcule la probabilité que X vaille deux, celle que X vaille quatre, puis l'espérance et la variance de X. Mets la vidéo sur pause.",
+           "X suit la loi binomiale négative de paramètres deux et zéro virgule quatre. Pour la question a, deux buts dès les deux premiers tirs, zéro virgule quatre au carré, soit zéro virgule seize. Pour la question b, un seul but parmi les trois premiers tirs, puis un but au quatrième. Trois parmi un vaut trois, fois zéro virgule seize, fois zéro virgule six au carré, zéro virgule trente-six. On obtient zéro virgule mille sept cent vingt-huit.",
+           "Pour la question c, l'espérance vaut deux sur zéro virgule quatre, soit cinq tirs. La variance vaut deux fois zéro virgule six, sur zéro virgule seize, soit sept virgule cinq."]
+      en: ["Your turn! Lina scores each penalty with probability zero point four, independently of the others. X is the kick of her second goal. Compute the probability that X equals two, the probability that X equals four, then the mean and variance of X. Pause the video.",
+           "X follows the negative binomial distribution with parameters two and zero point four. For question a, two goals on the first two kicks, zero point four squared, that is zero point one six. For question b, exactly one goal in the first three kicks, then a goal on the fourth. Three choose one is three, times zero point one six, times zero point six squared, zero point three six. We get zero point one seven two eight.",
+           "For question c, the mean is two over zero point four, that is five kicks. The variance is two times zero point six, over zero point one six, that is seven point five."]
+
+  - type: exercice
+    sous_titre: {fr: "exercice 1.2 · type examen", en: "exercise 1.2 · exam style"}
+    pause: 8
+    enonce:
+      fr: "Un expert valide chaque dossier avec la probabilité 0,25, indépendamment.\nY = nombre de dossiers refusés avant le 2e dossier validé. (a) P(Y = 3) ? (b) E(Y) ? (c) V(Y) ?"
+      en: "An adjuster approves each file with probability 0.25, independently.\nY = number of rejected files before the 2nd approved file. (a) P(Y = 3)? (b) E(Y)? (c) V(Y)?"
+    taille: 52
+    lignes:
+      - {tex: {fr: '(a)\ \binom{4}{1}\times 0{,}25^2\times 0{,}75^3=4\times 0{,}0625\times 0{,}421875\approx 0{,}1055', en: '(a)\ \binom{4}{1}\times 0.25^2\times 0.75^3=4\times 0.0625\times 0.421875\approx 0.1055'}, a: [1, 0.5]}
+    resultat: {tex: {fr: '(b)\ E(Y)=\dfrac{2\times 0{,}75}{0{,}25}=6\qquad (c)\ V(Y)=\dfrac{2\times 0{,}75}{0{,}25^2}=24', en: '(b)\ E(Y)=\dfrac{2\times 0.75}{0.25}=6\qquad (c)\ V(Y)=\dfrac{2\times 0.75}{0.25^2}=24'}}
+    voix:
+      fr: ["Exercice de type examen. Un expert valide chaque dossier avec la probabilité zéro virgule vingt-cinq, indépendamment. Y est le nombre de dossiers refusés avant le deuxième dossier validé. Calcule la probabilité que Y vaille trois, puis l'espérance et la variance de Y. Mets la vidéo sur pause.",
+           "Attention, Y compte les échecs, c'est la convention de l'examen P. Y égale trois signifie que le deuxième succès arrive au cinquième dossier. Parmi les quatre premiers, un seul succès, quatre parmi un vaut quatre. On multiplie par zéro virgule vingt-cinq au carré et par zéro virgule soixante-quinze au cube. On obtient environ zéro virgule mille cinquante-cinq.",
+           "L'espérance vaut r fois un moins p sur p, deux fois zéro virgule soixante-quinze sur zéro virgule vingt-cinq, soit six dossiers refusés en moyenne. La variance est celle du rang, deux fois zéro virgule soixante-quinze sur zéro virgule zéro six cent vingt-cinq, soit vingt-quatre."]
+      en: ["Exam-style exercise. An adjuster approves each file with probability zero point two five, independently. Y is the number of rejected files before the second approved file. Compute the probability that Y equals three, then the mean and variance of Y. Pause the video.",
+           "Careful, Y counts failures, this is the Exam P convention. Y equals three means the second success comes on the fifth file. Among the first four, exactly one success, four choose one is four. We multiply by zero point two five squared and by zero point seven five cubed. We get about zero point one zero five five.",
+           "The mean is r times one minus p over p, two times zero point seven five over zero point two five, that is six rejected files on average. The variance is the same as for the trial number, two times zero point seven five over zero point zero six two five, that is twenty-four."]
+
+  # ------------------------------------------------------------------ chapitre 2 · hypergéométrique
+  - type: scene
+    titre: {fr: "CHAPITRE 2", en: "CHAPTER 2"}
+    sous_titre: {fr: "la loi hypergéométrique", en: "the hypergeometric distribution"}
+    decor: bureau-assurance
+    decor_trace: true
+    ambiance: bureau
+    profondeur: 24
+    objets: [{nom: loupe, x: 1000, y: 650, hauteur: 200, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: marvette-presente, x: 330, hauteur: 560}, {nom: john-reflechi, x: 1600, hauteur: 560, a: [1, 0.0]}]
+    bulles: [{texte: {fr: "Un dossier contrôlé ne revient pas dans le lot !", en: "An audited file does not go back into the batch!"}, x: 1280, y: 240, largeur: 460, a: [1, 0.2]}]
+    voix:
+      fr: ["Chapitre deux. À la fin de ce chapitre, tu sauras utiliser la loi hypergéométrique. Marvette contrôle cinq dossiers parmi vingt, dont quatre sont frauduleux. Elle ne contrôle jamais deux fois le même dossier. C'est un tirage sans remise.",
+           "John remarque que la binomiale ne convient pas. Après chaque tirage, la proportion de fraudes dans le lot change, donc les tirages ne sont plus indépendants. Il faut une autre loi, la loi hypergéométrique."]
+      en: ["Chapter two. By the end of this chapter, you will be able to use the hypergeometric distribution. Marvette audits five files out of twenty, four of which are fraudulent. She never audits the same file twice. It is a draw without replacement.",
+           "John points out that the binomial does not fit. After each draw, the share of frauds in the batch changes, so the draws are no longer independent. We need another distribution, the hypergeometric distribution."]
+
+  - type: definition
+    style: tableau
+    perso_parle: false
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "loi hypergéométrique", en: "hypergeometric distribution"}
+    hypotheses:
+      fr: "Une population de N objets contient K objets marqués. On tire n objets au hasard, sans remise :\ntous les groupes de n objets ont la même probabilité. X = nombre d'objets marqués tirés.\nX suit la loi hypergéométrique de paramètres N, K et n, et pour tout entier k possible :"
+      en: "A population of N objects contains K marked objects. We draw n objects at random, without replacement:\nall groups of n objects are equally likely. X = number of marked objects drawn.\nX follows the hypergeometric distribution with parameters N, K and n, and for every possible integer k:"
+    formule: 'P(X=k)=\dfrac{\binom{K}{k}\times\binom{N-K}{n-k}}{\binom{N}{n}}'
+    lecture: {fr: "k marqués parmi K, et n - k non marqués parmi N - K", en: "k marked out of K, and n - k unmarked out of N - K"}
+    voix:
+      fr: ["Définition. Une population de N objets contient K objets marqués. On tire n objets au hasard, sans remise, de sorte que tous les groupes de n objets ont la même probabilité. X est le nombre d'objets marqués tirés. On dit que X suit la loi hypergéométrique de paramètres N, K et n.",
+           "La probabilité que X vaille k est k parmi K, fois n moins k parmi N moins K, divisé par n parmi N. En clair, on choisit les k objets marqués parmi les K, puis les n moins k autres parmi les N moins K objets non marqués, et on divise par le nombre total de groupes possibles."]
+      en: ["Definition. A population of N objects contains K marked objects. We draw n objects at random, without replacement, so that all groups of n objects are equally likely. X is the number of marked objects drawn. We say that X follows the hypergeometric distribution with parameters N, K and n.",
+           "The probability that X equals k is K choose k, times N minus K choose n minus k, divided by N choose n. Put simply, we choose the k marked objects among the K, then the n minus k others among the N minus K unmarked objects, and we divide by the total number of possible groups."]
+
+  - type: demonstration
+    titre: {fr: "DÉMONSTRATION", en: "PROOF"}
+    sous_titre: {fr: "compter les groupes", en: "counting groups"}
+    enonce: {fr: "Tous les groupes de n objets parmi N sont équiprobables.", en: "All groups of n objects out of N are equally likely."}
+    lignes:
+      - {texte: {fr: "Nombre total de groupes : n parmi N", en: "Total number of groups: N choose n"}, taille: 36}
+      - {texte: {fr: "Groupes favorables : k marqués ET n - k non marqués", en: "Favourable groups: k marked AND n - k unmarked"}, taille: 36}
+      - {tex: {fr: '\text{favorables}=\binom{K}{k}\times\binom{N-K}{n-k}', en: '\text{favourable}=\binom{K}{k}\times\binom{N-K}{n-k}'}}
+      - {tex: 'P(X=k)=\dfrac{\binom{K}{k}\times\binom{N-K}{n-k}}{\binom{N}{n}}', encadre: true}
+    voix:
+      fr: ["Démonstration au tableau. Par hypothèse, tous les groupes de n objets ont la même probabilité.",
+           "Un groupe est un choix de n objets parmi N, sans ordre. Par la vidéo deux, il y en a n parmi N.",
+           "Un groupe est favorable s'il contient exactement k objets marqués, et donc n moins k objets non marqués.",
+           "On choisit les k objets marqués parmi les K, de k parmi K façons. Pour chacun de ces choix, on choisit les autres parmi les N moins K non marqués, de n moins k parmi N moins K façons. Par le principe multiplicatif de la vidéo deux, on multiplie.",
+           "Dans le cas équiprobable, vu dans la vidéo un, la probabilité est le nombre de cas favorables divisé par le nombre de cas possibles. C'est démontré."]
+      en: ["Proof on the board. By assumption, all groups of n objects are equally likely.",
+           "A group is a choice of n objects out of N, without order. By video two, there are N choose n of them.",
+           "A group is favourable if it contains exactly k marked objects, and so n minus k unmarked objects.",
+           "We choose the k marked objects among the K, in K choose k ways. For each of these choices, we choose the others among the N minus K unmarked ones, in N minus K choose n minus k ways. By the multiplication rule of video two, we multiply.",
+           "In the equally likely case, seen in video one, the probability is the number of favourable cases divided by the number of possible cases. It is proven."]
+
+  - type: calcul
+    titre: {fr: "EXEMPLE 2.1", en: "EXAMPLE 2.1"}
+    sous_titre: {fr: "le contrôle de Marvette", en: "Marvette's audit"}
+    taille: 50
+    lignes:
+      - {tex: {fr: '\binom{20}{5}=15\,504\qquad \binom{16}{5}=4\,368\qquad \binom{16}{4}=1\,820', en: '\binom{20}{5}=15{,}504\qquad \binom{16}{5}=4{,}368\qquad \binom{16}{4}=1{,}820'}, a: [0, 0.4]}
+      - {tex: {fr: 'P(X=0)=\dfrac{\binom{4}{0}\times\binom{16}{5}}{\binom{20}{5}}=\dfrac{4\,368}{15\,504}\approx 0{,}2817', en: 'P(X=0)=\dfrac{\binom{4}{0}\times\binom{16}{5}}{\binom{20}{5}}=\dfrac{4{,}368}{15{,}504}\approx 0.2817'}, a: [1, 0.3]}
+      - {tex: {fr: 'P(X=1)=\dfrac{\binom{4}{1}\times\binom{16}{4}}{\binom{20}{5}}=\dfrac{4\times 1\,820}{15\,504}\approx 0{,}4696', en: 'P(X=1)=\dfrac{\binom{4}{1}\times\binom{16}{4}}{\binom{20}{5}}=\dfrac{4\times 1{,}820}{15{,}504}\approx 0.4696'}, a: [2, 0.3]}
+    resultat: {tex: {fr: 'P(X\geq 1)=1-P(X=0)\approx 0{,}7183', en: 'P(X\geq 1)=1-P(X=0)\approx 0.7183'}, a: [3, 0.3]}
+    voix:
+      fr: ["Exemple résolu. Ici, N vaut vingt, K vaut quatre et n vaut cinq. On calcule d'abord les combinaisons utiles. Cinq parmi vingt vaut quinze mille cinq cent quatre. Cinq parmi seize, quatre mille trois cent soixante-huit. Quatre parmi seize, mille huit cent vingt.",
+           "Aucune fraude. On prend zéro fraude parmi quatre, une seule façon, et les cinq dossiers parmi les seize honnêtes. Quatre mille trois cent soixante-huit sur quinze mille cinq cent quatre, environ zéro virgule vingt-huit.",
+           "Exactement une fraude. Quatre façons de choisir la fraude, fois mille huit cent vingt façons de choisir les quatre autres dossiers. Sur quinze mille cinq cent quatre, environ zéro virgule quarante-sept. C'est la réponse à la première question du début.",
+           "Et au moins une fraude, par le contraire, un moins zéro virgule vingt-huit, environ zéro virgule soixante-douze. Le contrôle repère au moins une fraude près de trois fois sur quatre."]
+      en: ["Worked example. Here, N is twenty, K is four and n is five. First we compute the useful combinations. Twenty choose five is fifteen thousand five hundred and four. Sixteen choose five, four thousand three hundred and sixty-eight. Sixteen choose four, one thousand eight hundred and twenty.",
+           "No fraud. We take zero frauds out of four, a single way, and the five files among the sixteen honest ones. Four thousand three hundred and sixty-eight over fifteen thousand five hundred and four, about zero point two eight.",
+           "Exactly one fraud. Four ways to choose the fraud, times one thousand eight hundred and twenty ways to choose the other four files. Over fifteen thousand five hundred and four, about zero point four seven. This answers the first question from the start.",
+           "And at least one fraud, by the complement, one minus zero point two eight, about zero point seven two. The audit finds at least one fraud nearly three times out of four."]
+
+  - type: definition
+    style: tableau
+    perso_parle: false
+    titre: {fr: "THÉORÈME", en: "THEOREM"}
+    sous_titre: {fr: "espérance et variance", en: "mean and variance"}
+    hypotheses:
+      fr: "Si X suit la loi hypergéométrique de paramètres N, K et n, et si l'on note p = K/N la proportion d'objets marqués :\nl'espérance est démontrée ci-dessous ; la variance est admise."
+      en: "If X follows the hypergeometric distribution with parameters N, K and n, and p = K/N is the share of marked objects:\nthe mean is proven below; the variance is admitted."
+    formule: 'E(X)=n\times p\qquad V(X)=n\times p\times(1-p)\times\dfrac{N-n}{N-1}'
+    lecture: {fr: "Même espérance que la binomiale, variance plus petite", en: "Same mean as the binomial, smaller variance"}
+    voix:
+      fr: ["Théorème. Notons p égale K sur N, la proportion d'objets marqués. L'espérance de la loi hypergéométrique vaut n fois p, comme pour la binomiale. Sa variance vaut n fois p fois un moins p, multiplié par N moins n sur N moins un. Ce dernier facteur, appelé facteur de correction, est admis ici.",
+           "En clair, tirer sans remise ne change pas le nombre moyen d'objets marqués, mais réduit la dispersion. Le facteur de correction est plus petit que un, car chaque objet tiré n'est plus disponible, ce qui rend le résultat plus régulier. Quand N est très grand devant n, il est proche de un, et l'on retrouve la binomiale. Démontrons l'espérance."]
+      en: ["Theorem. Let p equal K over N, the share of marked objects. The mean of the hypergeometric distribution is n times p, as for the binomial. Its variance is n times p times one minus p, multiplied by N minus n over N minus one. This last factor, called the finite population correction, is admitted here.",
+           "Put simply, drawing without replacement does not change the average number of marked objects, but it reduces the spread. The correction factor is less than one, because each object drawn is no longer available, which makes the result more regular. When N is very large compared with n, it is close to one, and we get back the binomial. Let us prove the mean."]
+
+  - type: demonstration
+    titre: {fr: "DÉMONSTRATION", en: "PROOF"}
+    sous_titre: {fr: "l'espérance par les indicatrices", en: "the mean through indicators"}
+    enonce: {fr: "Ij = 1 si le j-ième objet tiré est marqué, 0 sinon (j de 1 à n).", en: "Ij = 1 if the j-th object drawn is marked, 0 otherwise (j from 1 to n)."}
+    lignes:
+      - {tex: 'X=I_1+I_2+\cdots+I_n'}
+      - {tex: 'P(I_j=1)=\dfrac{K}{N}\quad\Rightarrow\quad E(I_j)=\dfrac{K}{N}'}
+      - {tex: 'E(X)=E(I_1)+\cdots+E(I_n)=n\times\dfrac{K}{N}', encadre: true}
+    voix:
+      fr: ["Démonstration au tableau. Pour chaque rang j de un à n, on définit une variable I j, qui vaut un si le j-ième objet tiré est marqué, et zéro sinon. C'est une variable de Bernoulli, vue dans la vidéo sept.",
+           "Le nombre d'objets marqués tirés est la somme de ces n indicatrices, car chaque objet marqué tiré ajoute exactement un.",
+           "Le j-ième objet tiré peut être n'importe lequel des N objets, et, par symétrie du tirage au hasard, chacun avec la même probabilité. Il est donc marqué avec la probabilité K sur N. L'espérance d'une variable de Bernoulli est sa probabilité de succès, vidéo sept, donc E de I j vaut K sur N.",
+           "Par linéarité de l'espérance, vidéo six, qui reste vraie même quand les variables sont dépendantes, l'espérance de X est la somme des n espérances, n fois K sur N. C'est démontré."]
+      en: ["Proof on the board. For each position j from one to n, we define a variable I j, which equals one if the j-th object drawn is marked, and zero otherwise. It is a Bernoulli variable, seen in video seven.",
+           "The number of marked objects drawn is the sum of these n indicators, because each marked object drawn adds exactly one.",
+           "The j-th object drawn can be any of the N objects, and, by the symmetry of a random draw, each with the same probability. So it is marked with probability K over N. The mean of a Bernoulli variable is its probability of success, video seven, so E of I j equals K over N.",
+           "By linearity of the mean, video six, which remains true even when the variables are dependent, the mean of X is the sum of the n means, n times K over N. It is proven."]
+
+  - type: vecto
+    titre: {fr: "EXEMPLE 2.2", en: "EXAMPLE 2.2"}
+    sous_titre: {fr: "sans remise contre avec remise", en: "without versus with replacement"}
+    animation: loi_comptage
+    donnees:
+      loi: hypergeometrique
+      N: 20
+      K: 4
+      n: 5
+      jusqu_a: 4
+      evenement: {egal: 1}
+      comparer: {loi: binomiale, n: 5, p: 0.2}
+    etapes: [[0, 0.3], [1, 0.3], [2, 0.3], [3, 0.2]]
+    perso: marvette-montre
+    bulle: {fr: "Même centre, moins de dispersion !", en: "Same centre, less spread!"}
+    a_bulle: [3, 0.9]
+    voix:
+      fr: ["Exemple résolu. Voici la loi du nombre de fraudes trouvées par Marvette. Zéro, un, deux, trois ou quatre fraudes. Quatre fraudes sur cinq dossiers, c'est presque impossible.",
+           "En or, le bâton d'une fraude exactement, environ zéro virgule quarante-sept, comme nous l'avons calculé.",
+           "L'espérance vaut n fois K sur N, cinq fois quatre sur vingt, soit une fraude en moyenne. La variance vaut cinq fois zéro virgule deux fois zéro virgule huit, fois quinze sur dix-neuf, environ zéro virgule soixante-trois.",
+           "Superposons, en orange, la binomiale de paramètres cinq et zéro virgule deux, celle d'un tirage avec remise. Même centre, mais la binomiale est plus étalée. Sa variance vaut zéro virgule huit, contre zéro virgule soixante-trois sans remise."]
+      en: ["Worked example. Here is the distribution of the number of frauds Marvette finds. Zero, one, two, three or four frauds. Four frauds in five files is almost impossible.",
+           "In gold, the bar for exactly one fraud, about zero point four seven, as we computed.",
+           "The mean is n times K over N, five times four over twenty, that is one fraud on average. The variance is five times zero point two times zero point eight, times fifteen over nineteen, about zero point six three.",
+           "Let us overlay, in orange, the binomial with parameters five and zero point two, the one for a draw with replacement. Same centre, but the binomial is more spread out. Its variance is zero point eight, versus zero point six three without replacement."]
+
+  - type: erreur
+    titre: {fr: "ERREUR FRÉQUENTE", en: "COMMON MISTAKE"}
+    bulle: {fr: "Binomiale, comme d'habitude ?", en: "Binomial, as usual?"}
+    faux: {fr: 'P(X=1)=\binom{5}{1}\times 0{,}2\times 0{,}8^4\approx 0{,}4096', en: 'P(X=1)=\binom{5}{1}\times 0.2\times 0.8^4\approx 0.4096'}
+    explication: {fr: '\text{Sans remise, les tirages ne sont pas indépendants}', en: '\text{Without replacement, the draws are not independent}'}
+    cartouche: {fr: "Petit lot, tirage sans remise : hypergéométrique. Binomiale seulement si N est très grand devant n.", en: "Small batch, no replacement: hypergeometric. Binomial only if N is very large compared with n."}
+    correction: {fr: 'P(X=1)=\dfrac{\binom{4}{1}\times\binom{16}{4}}{\binom{20}{5}}\approx 0{,}4696', en: 'P(X=1)=\dfrac{\binom{4}{1}\times\binom{16}{4}}{\binom{20}{5}}\approx 0.4696'}
+    voix:
+      fr: ["Erreur fréquente, utiliser la binomiale pour un tirage sans remise. Pour une fraude exactement, certains calculent cinq parmi un, fois zéro virgule deux, fois zéro virgule huit puissance quatre, environ zéro virgule quarante et un.",
+           "C'est faux, car la binomiale suppose des tirages indépendants. Sans remise, après une fraude tirée, il n'en reste que trois sur dix-neuf. La bonne réponse est hypergéométrique, environ zéro virgule quarante-sept. La binomiale ne devient une bonne approximation que si la population est très grande devant l'échantillon."]
+      en: ["A common mistake is using the binomial for a draw without replacement. For exactly one fraud, some compute five choose one, times zero point two, times zero point eight to the power four, about zero point four one.",
+           "It is wrong, because the binomial assumes independent draws. Without replacement, after one fraud is drawn, only three out of nineteen remain. The right answer is hypergeometric, about zero point four seven. The binomial becomes a good approximation only when the population is very large compared with the sample."]
+
+  - type: qcm
+    sous_titre: {fr: "exercice 2.1 · reconnaître", en: "exercise 2.1 · recognise"}
+    pause: 8
+    enonce:
+      fr: "Laquelle de ces variables suit une loi hypergéométrique ?"
+      en: "Which of these variables follows a hypergeometric distribution?"
+    choix:
+      - {fr: "Nombre de lancers d'un dé jusqu'au troisième six", en: "Number of die rolls until the third six"}
+      - {fr: "Nombre de cœurs parmi 5 cartes tirées d'un jeu de 52", en: "Number of hearts among 5 cards drawn from a 52-card deck"}
+      - {fr: "Nombre de six en 10 lancers d'un dé", en: "Number of sixes in 10 rolls of a die"}
+      - {fr: "Nombre d'appels reçus en une heure", en: "Number of calls received in one hour"}
+    bonne: 1
+    barrer: [{choix: 0, a: [1, 0.25]}, {choix: 2, a: [1, 0.55]}, {choix: 3, a: [1, 0.85]}]
+    a_bonne: [2, 0.3]
+    voix:
+      fr: ["À toi ! Laquelle de ces quatre variables suit une loi hypergéométrique ? Mets la vidéo sur pause.",
+           "Le nombre de lancers jusqu'au troisième six suit la loi binomiale négative de paramètres trois et un sixième. Le nombre de six en dix lancers suit une loi binomiale, car les lancers sont indépendants. Et le nombre d'appels en une heure suit une loi de Poisson.",
+           "La bonne réponse est B. On tire cinq cartes sans remise dans un jeu de cinquante-deux, qui contient treize cœurs. Le nombre de cœurs suit la loi hypergéométrique de paramètres cinquante-deux, treize et cinq."]
+      en: ["Your turn! Which of these four variables follows a hypergeometric distribution? Pause the video.",
+           "The number of rolls until the third six follows the negative binomial distribution with parameters three and one sixth. The number of sixes in ten rolls follows a binomial distribution, because the rolls are independent. And the number of calls in one hour follows a Poisson distribution.",
+           "The right answer is B. We draw five cards without replacement from a deck of fifty-two, which contains thirteen hearts. The number of hearts follows the hypergeometric distribution with parameters fifty-two, thirteen and five."]
+
+  - type: exercice
+    sous_titre: {fr: "exercice 2.2 · type examen", en: "exercise 2.2 · exam style"}
+    pause: 8
+    enonce:
+      fr: "Une boîte contient 10 détecteurs, dont 3 défectueux. On en teste 4, sans remise.\n(a) P(aucun défectueux) ? (b) P(exactement 2 défectueux) ? (c) Nombre moyen de défectueux testés ?"
+      en: "A box holds 10 detectors, 3 of them faulty. We test 4, without replacement.\n(a) P(no faulty one)? (b) P(exactly 2 faulty)? (c) Average number of faulty ones tested?"
+    taille: 50
+    lignes:
+      - {tex: {fr: '\binom{10}{4}=210\qquad (a)\ \dfrac{\binom{7}{4}}{210}=\dfrac{35}{210}=\dfrac{1}{6}\approx 0{,}167', en: '\binom{10}{4}=210\qquad (a)\ \dfrac{\binom{7}{4}}{210}=\dfrac{35}{210}=\dfrac{1}{6}\approx 0.167'}, a: [1, 0.5]}
+    resultat: {tex: {fr: '(b)\ \dfrac{\binom{3}{2}\times\binom{7}{2}}{210}=\dfrac{3\times 21}{210}=0{,}3\qquad (c)\ 4\times\dfrac{3}{10}=1{,}2', en: '(b)\ \dfrac{\binom{3}{2}\times\binom{7}{2}}{210}=\dfrac{3\times 21}{210}=0.3\qquad (c)\ 4\times\dfrac{3}{10}=1.2'}}
+    voix:
+      fr: ["Exercice de type examen. Une boîte contient dix détecteurs de fumée, dont trois défectueux. On en teste quatre, sans remise. Calcule la probabilité de n'en trouver aucun défectueux, puis d'en trouver exactement deux, et enfin le nombre moyen de détecteurs défectueux testés. Mets la vidéo sur pause.",
+           "Le nombre de défectueux suit la loi hypergéométrique de paramètres dix, trois et quatre. Il y a quatre parmi dix, soit deux cent dix groupes possibles. Pour la question a, les quatre détecteurs parmi les sept bons, quatre parmi sept vaut trente-cinq. Trente-cinq sur deux cent dix, soit un sixième, environ zéro virgule seize sept.",
+           "Pour la question b, deux défectueux parmi trois, trois façons, et deux bons parmi sept, vingt et une façons. Soixante-trois sur deux cent dix, soit zéro virgule trois. Pour la question c, l'espérance vaut n fois K sur N, quatre fois trois dixièmes, soit un virgule deux."]
+      en: ["Exam-style exercise. A box holds ten smoke detectors, three of which are faulty. We test four of them, without replacement. Compute the probability of finding no faulty one, then of finding exactly two, and finally the average number of faulty detectors tested. Pause the video.",
+           "The number of faulty ones follows the hypergeometric distribution with parameters ten, three and four. There are ten choose four, that is two hundred and ten possible groups. For question a, the four detectors among the seven good ones, seven choose four is thirty-five. Thirty-five over two hundred and ten, that is one sixth, about zero point one six seven.",
+           "For question b, two faulty ones out of three, three ways, and two good ones out of seven, twenty-one ways. Sixty-three over two hundred and ten, that is zero point three. For question c, the mean is n times K over N, four times three tenths, that is one point two."]
+
+  # ------------------------------------------------------------------ synthèse (question d'ouverture)
+  - type: exercice
+    sous_titre: {fr: "synthèse · type examen", en: "review · exam style"}
+    pause: 8
+    enonce:
+      fr: "(a) 5 dossiers contrôlés parmi 20, dont 4 frauduleux : P(exactement 1 fraude) ?\n(b) Vente à chaque appel avec p = 0,2 : P(3e vente au 10e appel) ? (c) Nombre moyen d'appels pour 3 ventes ?"
+      en: "(a) 5 files audited out of 20, 4 of them fraudulent: P(exactly 1 fraud)?\n(b) A sale on each call with p = 0.2: P(3rd sale on the 10th call)? (c) Average number of calls for 3 sales?"
+    taille: 50
+    lignes:
+      - {tex: {fr: '(a)\ \dfrac{\binom{4}{1}\times\binom{16}{4}}{\binom{20}{5}}=\dfrac{7\,280}{15\,504}\approx 0{,}4696', en: '(a)\ \dfrac{\binom{4}{1}\times\binom{16}{4}}{\binom{20}{5}}=\dfrac{7{,}280}{15{,}504}\approx 0.4696'}, a: [1, 0.5]}
+    resultat: {tex: {fr: '(b)\ \binom{9}{2}\times 0{,}2^3\times 0{,}8^7\approx 0{,}0604\qquad (c)\ \dfrac{3}{0{,}2}=15', en: '(b)\ \binom{9}{2}\times 0.2^3\times 0.8^7\approx 0.0604\qquad (c)\ \dfrac{3}{0.2}=15'}}
+    voix:
+      fr: ["Exercice de synthèse, c'est la question du début. On contrôle cinq dossiers parmi vingt, dont quatre frauduleux. Quelle est la probabilité de trouver exactement une fraude ? Ensuite, chaque appel aboutit à une vente avec la probabilité zéro virgule deux. Quelle est la probabilité que la troisième vente arrive au dixième appel, et combien d'appels faut-il en moyenne pour trois ventes ? Mets la vidéo sur pause.",
+           "Pour la question a, tirage sans remise, donc loi hypergéométrique. Quatre parmi un, fois quatre parmi seize, sur cinq parmi vingt. Sept mille deux cent quatre-vingts sur quinze mille cinq cent quatre, environ zéro virgule quarante-sept.",
+           "Pour la question b, rang du troisième succès, donc loi binomiale négative. Neuf parmi deux, trente-six, fois zéro virgule deux au cube, fois zéro virgule huit puissance sept, environ zéro virgule zéro six. Pour la question c, r sur p, trois sur zéro virgule deux, soit quinze appels en moyenne."]
+      en: ["Review exercise, this is the question from the start. We audit five files out of twenty, four of which are fraudulent. What is the probability of finding exactly one fraud? Then, each call leads to a sale with probability zero point two. What is the probability that the third sale comes on the tenth call, and how many calls are needed on average for three sales? Pause the video.",
+           "For question a, a draw without replacement, so the hypergeometric distribution. Four choose one, times sixteen choose four, over twenty choose five. Seven thousand two hundred and eighty over fifteen thousand five hundred and four, about zero point four seven.",
+           "For question b, the trial of the third success, so the negative binomial distribution. Nine choose two, thirty-six, times zero point two cubed, times zero point eight to the power seven, about zero point zero six. For question c, r over p, three over zero point two, that is fifteen calls on average."]
+
+  # ------------------------------------------------------------------ clôture
+  - type: scene
+    titre: {fr: "RÉSUMÉ", en: "SUMMARY"}
+    x_liste: 640
+    liste:
+      - {texte: {fr: "Binomiale négative : rang du r-ième succès", en: "Negative binomial: trial of the r-th success"}, a: [0, 0.3]}
+      - {texte: {fr: "E = r/p ; V = r(1 - p)/p² ; échecs : E = r(1 - p)/p", en: "E = r/p; V = r(1 - p)/p²; failures: E = r(1 - p)/p"}, a: [0, 0.9]}
+      - {texte: {fr: "Hypergéométrique : tirage sans remise", en: "Hypergeometric: drawing without replacement"}, a: [1, 0.2]}
+      - {texte: {fr: "E = n × K/N ; variance réduite par (N - n)/(N - 1)", en: "E = n × K/N; variance reduced by (N - n)/(N - 1)"}, a: [1, 0.8]}
+    persos: [{nom: marvette-joie, x: 330, hauteur: 540}]
+    voix:
+      fr: ["Résumons. Quand on répète une épreuve de Bernoulli jusqu'au r-ième succès, son rang suit la loi binomiale négative. Son espérance vaut r sur p et sa variance r fois un moins p sur p au carré, car c'est une somme de r attentes géométriques indépendantes. Attention à la convention du nombre d'échecs, d'espérance r fois un moins p sur p.",
+           "Quand on tire n objets sans remise dans une population de N objets dont K marqués, le nombre d'objets marqués suit la loi hypergéométrique. Son espérance vaut n fois K sur N, comme la binomiale, mais sa variance est réduite par le facteur N moins n sur N moins un."]
+      en: ["Let us sum up. When a Bernoulli trial is repeated until the r-th success, its trial number follows the negative binomial distribution. Its mean is r over p and its variance r times one minus p over p squared, because it is a sum of r independent geometric waits. Watch out for the number-of-failures convention, with mean r times one minus p over p.",
+           "When we draw n objects without replacement from a population of N objects with K marked, the number of marked objects follows the hypergeometric distribution. Its mean is n times K over N, like the binomial, but its variance is reduced by the factor N minus n over N minus one."]
+
+  - type: retenir
+    bruitages: [{nom: jingle, a: [2, 1.0, 0.4], volume: 2.5}]
+    pause_fin: 3.0
+    formule: 'P(X=k)=\binom{k-1}{r-1}\,p^{r}\,(1-p)^{k-r}\qquad P(X=k)=\dfrac{\binom{K}{k}\times\binom{N-K}{n-k}}{\binom{N}{n}}'
+    phrase:
+      fr: "Attendre le r-ième succès : binomiale négative. Tirer sans remise : hypergéométrique."
+      en: "Waiting for the r-th success: negative binomial. Drawing without replacement: hypergeometric."
+    bulle: {fr: "Ta réponse en commentaire !", en: "Your answer in the comments!"}
+    suite: {fr: "Vidéo 22 : Lois gamma et bêta", en: "Video 22: The gamma and beta distributions"}
+    voix:
+      fr: ["À retenir, pour attendre le r-ième succès, on utilise la loi binomiale négative, et pour compter des objets marqués dans un tirage sans remise, la loi hypergéométrique.",
+           "Et toi, voici ta question. Un lot de dix dossiers contient deux dossiers frauduleux. On en contrôle trois au hasard. Quelle est la probabilité de ne trouver aucune fraude ? Dis-le en commentaire ! Si cet épisode t'a aidé, clique sur j'aime, partage la vidéo et abonne-toi pour suivre le parcours probabilités.",
+           "Merci d'avoir suivi cet épisode, et bravo d'être allé jusqu'au bout ! Dans la prochaine vidéo, on revient aux variables continues, avec la loi gamma, qui additionne des attentes exponentielles, et la loi bêta. Merci de m'avoir suivi, et à très bientôt !"]
+      en: ["Key takeaway, to wait for the r-th success, use the negative binomial distribution, and to count marked objects in a draw without replacement, the hypergeometric distribution.",
+           "Now here is your question. A batch of ten files contains two fraudulent files. We audit three of them at random. What is the probability of finding no fraud at all? Tell us in the comments! If this episode helped you, like the video, share it and subscribe to follow the probability path.",
+           "Thanks for watching this episode, and well done for making it to the end! In the next video, we go back to continuous variables, with the gamma distribution, which adds up exponential waits, and the beta distribution. Thank you for watching, and see you very soon!"]
+
+verifier:
+  - {expression: "0.2**3", attendu: 0.008, tolerance: 0.0000001, libelle: "Ex. 1.1 : P(X = 3)"}
+  - {expression: "comb(9, 2)", attendu: 36, tolerance: 0.0000001, libelle: "Ex. 1.1 : 9 parmi 2"}
+  - {expression: "0.8**7", attendu: 0.210, tolerance: 0.0005, libelle: "Ex. 1.1 : 0,8 puissance 7"}
+  - {expression: "comb(9, 2) * 0.2**3 * 0.8**7", attendu: 0.0604, tolerance: 0.00005, libelle: "Ex. 1.1 : P(X = 10)"}
+  - {expression: "3 / 0.2", attendu: 15, tolerance: 0.0000001, libelle: "Ex. 1.2 : E(X)"}
+  - {expression: "3 * 0.8 / 0.2**2", attendu: 60, tolerance: 0.0000001, libelle: "Ex. 1.2 : V(X)"}
+  - {expression: "sqrt(60)", attendu: 7.75, tolerance: 0.005, libelle: "Ex. 1.2 : écart-type"}
+  - {expression: "(2 - 0.2) / 0.2**2 - 1 / 0.2**2", attendu: 20, tolerance: 0.0000001, libelle: "Géométrique : V = (1 - p)/p² pour p = 0,2"}
+  - {expression: "sum(comb(k - 1, 2) * 0.2**3 * 0.8**(k - 3) for k in range(3, 600))", attendu: 1, tolerance: 0.0000001, libelle: "Binomiale négative : total des probabilités"}
+  - {expression: "sum(k * comb(k - 1, 2) * 0.2**3 * 0.8**(k - 3) for k in range(3, 600))", attendu: 15, tolerance: 0.000001, libelle: "Binomiale négative : espérance numérique"}
+  - {expression: "0.4**2", attendu: 0.16, tolerance: 0.0000001, libelle: "Exercice 1.1 a"}
+  - {expression: "3 * 0.4**2 * 0.6**2", attendu: 0.1728, tolerance: 0.0000001, libelle: "Exercice 1.1 b"}
+  - {expression: "2 / 0.4", attendu: 5, tolerance: 0.0000001, libelle: "Exercice 1.1 c : E(X)"}
+  - {expression: "2 * 0.6 / 0.4**2", attendu: 7.5, tolerance: 0.0000001, libelle: "Exercice 1.1 c : V(X)"}
+  - {expression: "comb(4, 1) * 0.25**2 * 0.75**3", attendu: 0.1055, tolerance: 0.00005, libelle: "Exercice 1.2 a"}
+  - {expression: "2 * 0.75 / 0.25", attendu: 6, tolerance: 0.0000001, libelle: "Exercice 1.2 b"}
+  - {expression: "2 * 0.75 / 0.25**2", attendu: 24, tolerance: 0.0000001, libelle: "Exercice 1.2 c"}
+  - {expression: "comb(20, 5)", attendu: 15504, tolerance: 0.0000001, libelle: "Ex. 2.1 : 5 parmi 20"}
+  - {expression: "comb(16, 5)", attendu: 4368, tolerance: 0.0000001, libelle: "Ex. 2.1 : 5 parmi 16"}
+  - {expression: "comb(16, 4)", attendu: 1820, tolerance: 0.0000001, libelle: "Ex. 2.1 : 4 parmi 16"}
+  - {expression: "comb(16, 5) / comb(20, 5)", attendu: 0.2817, tolerance: 0.00005, libelle: "Ex. 2.1 : P(X = 0)"}
+  - {expression: "4 * comb(16, 4) / comb(20, 5)", attendu: 0.4696, tolerance: 0.00005, libelle: "Ex. 2.1 : P(X = 1)"}
+  - {expression: "1 - comb(16, 5) / comb(20, 5)", attendu: 0.7183, tolerance: 0.00005, libelle: "Ex. 2.1 : P(X au moins 1)"}
+  - {expression: "5 * 4 / 20", attendu: 1, tolerance: 0.0000001, libelle: "Ex. 2.2 : E(X)"}
+  - {expression: "5 * 0.2 * 0.8 * 15 / 19", attendu: 0.63, tolerance: 0.005, libelle: "Ex. 2.2 : V(X)"}
+  - {expression: "sum(k * comb(4, k) * comb(16, 5 - k) for k in range(0, 5)) / comb(20, 5)", attendu: 1, tolerance: 0.0000001, libelle: "Ex. 2.2 : espérance numérique"}
+  - {expression: "sum(k**2 * comb(4, k) * comb(16, 5 - k) for k in range(0, 5)) / comb(20, 5) - 1", attendu: 0.6316, tolerance: 0.00005, libelle: "Ex. 2.2 : variance numérique (formule admise vérifiée)"}
+  - {expression: "5 * 0.2 * 0.8", attendu: 0.8, tolerance: 0.0000001, libelle: "Ex. 2.2 : variance binomiale"}
+  - {expression: "5 * 0.2 * 0.8**4", attendu: 0.4096, tolerance: 0.0000001, libelle: "Erreur : binomiale (faux)"}
+  - {expression: "3 / 19", attendu: 0.158, tolerance: 0.0005, libelle: "Erreur : 3 fraudes sur 19"}
+  - {expression: "comb(10, 4)", attendu: 210, tolerance: 0.0000001, libelle: "Exercice 2.2 : 4 parmi 10"}
+  - {expression: "comb(7, 4) / comb(10, 4)", attendu: 0.167, tolerance: 0.0005, libelle: "Exercice 2.2 a"}
+  - {expression: "comb(3, 2) * comb(7, 2) / comb(10, 4)", attendu: 0.3, tolerance: 0.0000001, libelle: "Exercice 2.2 b"}
+  - {expression: "4 * 3 / 10", attendu: 1.2, tolerance: 0.0000001, libelle: "Exercice 2.2 c"}
+  - {expression: "4 * comb(16, 4)", attendu: 7280, tolerance: 0.0000001, libelle: "Synthèse a : numérateur"}
+  - {expression: "comb(8, 3) / comb(10, 3)", attendu: 0.4667, tolerance: 0.00005, libelle: "Question au public"}
