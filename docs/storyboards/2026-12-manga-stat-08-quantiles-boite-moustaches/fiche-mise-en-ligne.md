@@ -2,10 +2,10 @@
 
 « Quantiles, quartiles, écart interquartile et boîte à moustaches » (EN « Quartiles, interquartile range and box plots »)
 
-- Durée : 21 min 47 s (FR) et 22 min 15 s (EN).
-- Vidéos (vidéo, sous-titres, miniature) : [FR](https://github.com/JohnGAB7/Actu-Basics/actions/runs/51513473357/artifacts/17753579108) et [EN](https://github.com/JohnGAB7/Actu-Basics/actions/runs/51513473357/artifacts/17754757034), run 51513473357, artefacts gardés 14 jours, jusqu'au 07/01/2027.
-- Shorts et légendes, FR et EN : [artefact](https://github.com/JohnGAB7/Actu-Basics/actions/runs/51557930135/artifacts/17755709071), run 51557930135, gardé 30 jours.
-- Le premier rendu (run 51470948693) ne doit pas être utilisé.
+- Durée : 21 min 58 s (FR) et 22 min 28 s (EN).
+- Vidéos (vidéo, sous-titres, miniature) : [FR](https://github.com/JohnGAB7/Actu-Basics/actions/runs/51761906686/artifacts/17839900431) et [EN](https://github.com/JohnGAB7/Actu-Basics/actions/runs/51761906686/artifacts/17839478327), run 51761906686, artefacts gardés 30 jours, jusqu'au 24/01/2027. Version sans son de craie (DEC-123) du rendu 51752382205.
+- Shorts et légendes, FR et EN : [artefact](https://github.com/JohnGAB7/Actu-Basics/actions/runs/51772358911/artifacts/17842973246), run 51772358911, gardé jusqu'au 24/01/2027.
+- Ne pas utiliser les versions antérieures (runs 51470948693, 51513473357 et 51752382205) : signe × manquant ou sons de craie.
 - Fiches-résumé PDF : `docs/fiches/2026-12-manga-stat-08-quantiles-boite-moustaches-fr.pdf` et `-en.pdf`.
 - Date : fixée par le fil Diffusion, après la vidéo 7 « Moyenne et médiane ». Un Short ne sort jamais avant sa vidéo longue (DEC-111).
 
@@ -42,13 +42,13 @@ Chapitres
 7:22 Exercices corrigés 1.1 et 1.2
 9:25 Chapitre 2 : étendue et écart interquartile
 11:02 Un jour de panne : quelle mesure résiste ?
-12:37 Exercices corrigés 2.1 et 2.2
-14:28 Chapitre 3 : la boîte à moustaches
-16:04 Comparer deux groupes
-17:02 Exercices corrigés 3.1 et 3.2
-18:42 Exercice de synthèse, type examen
-20:28 Résumé
-21:01 À retenir et suite du parcours
+12:47 Exercices corrigés 2.1 et 2.2
+14:38 Chapitre 3 : la boîte à moustaches
+16:15 Comparer deux groupes
+17:12 Exercices corrigés 3.1 et 3.2
+18:52 Exercice de synthèse, type examen
+20:39 Résumé
+21:11 À retenir et suite du parcours
 
 Fiche-résumé gratuite en PDF : (lien à ajouter quand la fiche sera publiée sur le site)
 
@@ -68,7 +68,7 @@ ACTU-BASICS · Éveiller par les chiffres.
 
 **Commentaire épinglé**
 ```
-Exercice type examen : 15 sinistres, en milliers de F CFA : 20, 25, 30, 40, 45, 50, 55, 60, 70, 75, 80, 100, 110, 120, 210. (a) Les trois quartiles ? (b) L'écart interquartile ? (c) 210 est-il atypique ? Réponds en commentaire, la correction est à 19:17.
+Exercice type examen : 15 sinistres, en milliers de F CFA : 20, 25, 30, 40, 45, 50, 55, 60, 70, 75, 80, 100, 110, 120, 210. (a) Les trois quartiles ? (b) L'écart interquartile ? (c) 210 est-il atypique ? Réponds en commentaire, la correction est à 19:27.
 ```
 
 **Shorts** (« vidéo associée » réglée sur cette vidéo ; légendes dans `LEGENDES-TIKTOK-fr.md`)
@@ -104,17 +104,17 @@ Chapters
 1:09 Chapter 1: quantiles and quartiles
 1:27 Definition and method
 2:41 Worked examples on a list of values
-6:10 Quartiles in a grouped table
+6:09 Quartiles in a grouped table
 7:29 Solved exercises 1.1 and 1.2
 9:32 Chapter 2: range and interquartile range
 11:07 A breakdown day: which measure holds?
-12:49 Solved exercises 2.1 and 2.2
-14:44 Chapter 3: the box plot
-16:23 Comparing two groups
-17:22 Solved exercises 3.1 and 3.2
-19:06 Final exercise, exam style
-20:58 Summary
-21:31 Key takeaways and what comes next
+13:02 Solved exercises 2.1 and 2.2
+14:57 Chapter 3: the box plot
+16:36 Comparing two groups
+17:35 Solved exercises 3.1 and 3.2
+19:19 Final exercise, exam style
+21:11 Summary
+21:44 Key takeaways and what comes next
 
 Free PDF summary sheet: (link to add once published on the website)
 
@@ -134,7 +134,7 @@ ACTU-BASICS · Enlightening through numbers.
 
 **Pinned comment**
 ```
-Exam-style exercise: 15 claims, in thousands of CFA francs: 20, 25, 30, 40, 45, 50, 55, 60, 70, 75, 80, 100, 110, 120, 210. (a) The three quartiles? (b) The interquartile range? (c) Is 210 an outlier? Answer in the comments, the solution is at 19:42.
+Exam-style exercise: 15 claims, in thousands of CFA francs: 20, 25, 30, 40, 45, 50, 55, 60, 70, 75, 80, 100, 110, 120, 210. (a) The three quartiles? (b) The interquartile range? (c) Is 210 an outlier? Answer in the comments, the solution is at 19:54.
 ```
 
 **Shorts** (captions in `LEGENDES-TIKTOK-en.md`)
