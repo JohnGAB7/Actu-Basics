@@ -2199,11 +2199,142 @@ def charge_totale(o, d):
     return [e_hist, e_moments, e_cloche, e_queue]
 
 
+
+# ---------------------------------------------------------------- franchise et plafond : aires sous la courbe de survie
+def franchise_plafond(o, d):
+    """Montant exponentiel de moyenne theta : l'aire sous la courbe de survie S vaut E[X] (vidéo 10). Une franchise d
+    la coupe en deux : à gauche E[min(X, d)], gardé par l'assuré ; à droite E[(X − d)+], payé par l'assureur. Avec un
+    `plafond` u, l'aire au-delà de u n'est plus payée. Carte finale : paiement moyen, taux d'élimination et, avec
+    `frequence` (nombre moyen de sinistres), prime pure."""
+    mn, lg = o.mn, o.lg
+    x0, y0, x1, y1 = o.zone
+    th = float(d["moyenne"])
+    fr_ = float(d["franchise"])
+    u = float(d["plafond"]) if d.get("plafond") is not None else None
+    freq = d.get("frequence")
+    xm = float(d.get("xmax", max(4 * th, 1.15 * u) if u else 4 * th))
+
+    def S(x):
+        return math.exp(-x / th)
+
+    def num(v, dec):
+        return fmt(v, lg, dec).replace(",", "{,}").replace(" ", r"\,")
+
+    W = x1 - x0
+    xg = x0 + 0.46 * W
+    R = Repere(o, x0 + 70, y0 + 120, xg - 40, y1 - 130)
+
+    def X(v):
+        return R.x0 + v / xm * (R.x1 - R.x0)
+
+    def Y(v):
+        return R.y(v, 0, 1.12)
+
+    pas = pas_joli(xm, 4)
+    gx = mn.VGroup()
+    k = 0
+    while k * pas <= xm + 1e-9:
+        v = k * pas
+        gx.add(mn.Line(o.px(X(v), R.y1), o.px(X(v), R.y1 + 14), color=ENCRE, stroke_width=4))
+        gx.add(o.texte(fmt(v, lg, 0), 26).move_to(o.px(X(v), R.y1 + 38)))
+        k += 1
+    gx.add(o.texte(mots(lg, "montant x (€)", "amount x (€)"), 28, GRIS).move_to(o.px((R.x0 + R.x1) / 2, R.y1 + 84)))
+    gx.add(mn.Line(o.px(R.x0 - 14, Y(1)), o.px(R.x0, Y(1)), color=ENCRE, stroke_width=4))
+    gx.add(o.texte("1", 26).move_to(o.px(R.x0 - 34, Y(1))))
+    gy = o.texte(mots(lg, "survie S(x) = P(X > x)", "survival S(x) = P(X > x)"), 28, GRIS)
+    gy.move_to(o.px(R.x0, R.y0 - 40)).shift(mn.RIGHT * gy.width / 2)
+
+    courbe = mn.VMobject(color=ENCRE, stroke_width=TRAIT).set_points_as_corners(
+        [o.px(X(xm * i / 160), Y(S(xm * i / 160))) for i in range(161)])
+
+    def aire(a, b, coul, opa=0.6):
+        n = 60
+        pts = [o.px(X(a), R.y1)] + [o.px(X(a + (b - a) * i / n), Y(S(a + (b - a) * i / n))) for i in range(n + 1)]
+        pts.append(o.px(X(b), R.y1))
+        return mn.Polygon(*pts, color=coul, stroke_width=0, fill_color=coul, fill_opacity=opa)
+
+    def ligne(v, coul):
+        return mn.DashedLine(o.px(X(v), R.y1), o.px(X(v), R.y0 + 30), color=coul, stroke_width=4)
+
+    xc = xg + (x1 - xg) / 2
+    larg = o.lg_px(x1 - xg - 30)
+
+    def ajuste(m):
+        if m.width > larg:
+            m.scale(larg / m.width)
+        return m
+
+    t_th = num(th, 0)
+    t_d = num(fr_, 0)
+    a_tot = aire(0, xm, GRIS, 0.35)
+    f_s = ajuste(o.formule(rf"S(x)=e^{{-x/{t_th}}}", taille=46))
+    f_e = ajuste(o.formule(rf"\text{{{mots(lg, 'aire', 'area')}}}=E[X]={t_th}", taille=42))
+    f_s.move_to(o.px(xc, y0 + 0.08 * (y1 - y0)))
+    f_e.next_to(f_s, mn.DOWN, buff=o.lg_px(16))
+
+    a_ass = aire(0, fr_, OR)
+    a_pay = aire(fr_, u if u else xm, BLEU)
+    l_d = ligne(fr_, ENCRE)
+    e_d = o.texte(mots(lg, f"franchise {fmt(fr_, lg, 0)} €", f"deductible €{fmt(fr_, lg, 0)}"), 28, ENCRE)
+    e_d.move_to(o.px(X(fr_), Y(1.04))).shift(mn.RIGHT * (e_d.width / 2 + o.lg_px(12)))
+    m_d = S(fr_)
+    t_r = num(fr_ / th, _dec(fr_ / th) if _dec(fr_ / th) < 2 else 4)
+    g_pay = ajuste(o.formule(rf"E[(X-{t_d})_{{+}}]={t_th}\times e^{{-{t_r}}}={num(th * m_d, 2)}",
+                             taille=44, couleur=BLEU))
+    g_ass = ajuste(o.formule(rf"E[\min(X,{t_d})]={t_th}-{num(th * m_d, 2)}={num(th * (1 - m_d), 2)}",
+                             taille=44, couleur="#B7791F"))
+    g_pay.move_to(o.px(xc, y0 + 0.30 * (y1 - y0)))
+    g_ass.next_to(g_pay, mn.DOWN, buff=o.lg_px(18))
+    objets = [f_s, f_e, g_ass, g_pay, e_d, gy]
+
+    paiement = th * m_d
+    if u:
+        t_u = num(u, 0)
+        a_cou = aire(u, xm, ALERTE, 0.25)
+        l_u = ligne(u, ALERTE)
+        e_u = o.texte(mots(lg, f"plafond {fmt(u, lg, 0)} €", f"limit €{fmt(u, lg, 0)}"), 28, ALERTE)
+        e_u.move_to(o.px(X(u), Y(0.45))).shift(mn.LEFT * (e_u.width / 2 + o.lg_px(12)))
+        paiement = th * (m_d - S(u))
+        t_ru = num(u / th, _dec(u / th) if _dec(u / th) < 2 else 4)
+        g_u = ajuste(o.formule(rf"E[\text{{{mots(lg, 'paiement', 'payment')}}}]={num(th * m_d, 2)}-{t_th}\times e^{{-{t_ru}}}"
+                               rf"={num(paiement, 2)}", taille=44, couleur=BLEU))
+        g_u.next_to(g_ass, mn.DOWN, buff=o.lg_px(18))
+        objets += [g_u, e_u]
+
+    lignes_c = [o.formule(rf"\mathrm{{LER}}=\dfrac{{E[\min(X,{t_d})]}}{{E[X]}}={num(100 * (1 - m_d), 2)}\,\%",
+                          taille=44, couleur=ENCRE)]
+    if freq is not None:
+        fq = float(freq)
+        t_f = num(fq, _dec(fq))
+        lignes_c.append(o.formule(rf"\pi={t_f}\times {num(paiement, 2)}={num(fq * paiement, 2)}\ \text{{€}}",
+                                  taille=44, couleur=ENCRE))
+    carte = ajuste(o.carte(mn.VGroup(*lignes_c).arrange(mn.DOWN, buff=o.lg_px(14)), fond=OR))
+    carte.move_to(o.px(xc, y0 + 0.80 * (y1 - y0)))
+    for m in objets + [carte]:
+        o.dans_zone(m)
+
+    def e_axes():
+        return o.Suite([[mn.Create(R.axes()), mn.FadeIn(gx), mn.FadeIn(gy)], [mn.Write(f_s), mn.Create(courbe)],
+                        [mn.FadeIn(a_tot), mn.Write(f_e)]])
+
+    def e_franchise():
+        return o.Suite([[mn.Create(l_d), mn.FadeIn(e_d)], [mn.FadeOut(a_tot), mn.FadeIn(a_pay)], [mn.Write(g_pay)],
+                        [mn.FadeIn(a_ass)], [mn.Write(g_ass)]])
+
+    def e_plafond():
+        return o.Suite([[mn.Create(l_u), mn.FadeIn(e_u)], [mn.FadeIn(a_cou)], [mn.Write(g_u)]])
+
+    def e_carte():
+        return o.Suite([[mn.FadeIn(carte, scale=1.1)]])
+
+    return [e_axes, e_franchise, e_plafond, e_carte] if u else [e_axes, e_franchise, e_carte]
+
 ANIMATIONS = {f.__name__: f for f in (axe_tronque, double_echelle, surface, puissances_10, somme, ecarts_moyenne,
                                       fraction_grille, histogramme, portefeuille, croissance, actualisation,
                                       fractionnement, perpetuite, amortissement, prix_rendement, arbre_bayes,
                                       binomiale_poisson, densite_survie, quantiles_rangs, quantile_cumule,
-                                      dispersion, boite_moustaches, mediane_moyenne, grands_nombres, charge_totale)}
+                                      dispersion, boite_moustaches, mediane_moyenne, grands_nombres, charge_totale,
+                                      franchise_plafond)}
 
 
 # ---------------------------------------------------------------- valeurs atypiques et comparaison de groupes (vidéo 10)
