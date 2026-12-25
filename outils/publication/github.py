@@ -31,12 +31,12 @@ class GitHub:
 
     # --- lots -------------------------------------------------------------
     def lots(self) -> list[dict]:
-        """Versions brouillon « lot-… » (100 dernières versions, page par page)."""
+        """Versions brouillon « lot-… », toutes les pages (100 par page, 50 pages au plus)."""
         trouves, page = [], 1
         while True:
             lot = self._get("/releases", per_page=100, page=page)
             trouves += [r for r in lot if r.get("draft") and r.get("name", "").startswith(PREFIXE)]
-            if len(lot) < 100 or page >= 5:
+            if len(lot) < 100 or page >= 50:
                 return trouves
             page += 1
 
