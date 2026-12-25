@@ -901,3 +901,7 @@ ANIMATIONS.update(SONDAGE)
 from .catalogue_integrales import INTEGRALES  # noqa: E402  (Parcours mathématiques 7 : fichier à part)
 
 ANIMATIONS.update(INTEGRALES)
+
+from .catalogue_analyse import ANALYSE  # noqa: E402  (Taylor, intégrales, changements de variables : fichier à part)
+
+ANIMATIONS.update(ANALYSE)

@@ -4116,3 +4116,7 @@ ANIMATIONS.update(SONDAGE)
 from integrales import INTEGRALES  # noqa: E402  (Parcours mathématiques 7 : fichier à part)
 
 ANIMATIONS.update(INTEGRALES)
+
+from analyse import ANALYSE  # noqa: E402  (Taylor, intégrales, changements de variables, jacobien : fichier à part)
+
+ANIMATIONS.update(ANALYSE)
