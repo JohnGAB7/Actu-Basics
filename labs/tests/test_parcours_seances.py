@@ -555,6 +555,30 @@ def test_math_05_s01_fiche_chiffres():
     assert mul(A, [[1, 0], [0, 1]]) == A and [3 * 1 + 1 * 4, 2 * 1 + 4 * 4] == [7, 18]
 
 
+def test_a0_s01_positionnement():
+    with lab("actuariat"):
+        q = c.charger_seance("a0/s01")["etapes"][0]["questions"]
+    assert q[0]["options"][q[0]["reponse"]] == str(round(0.05 * 400))
+    assert q[1]["options"][q[1]["reponse"]] == f"{round(0.3 * 10)} €"
+    assert q[2]["options"][q[2]["reponse"]] == str(round(30 / 0.75))
+
+
+def test_a0_s01_fiche_chiffres():
+    """Les chiffres de la fiche A0, recalculés."""
+    pp = lambda p, c: sum(a * b for a, b in zip(p, c))
+    ded = lambda x, d: max(x - d, 0)
+    assert isclose(pp([0.06, 0.02], [150, 600]), 21) and isclose(pp([0.06, 0.02], [100, 550]), 17)
+    assert isclose(17 / 0.8, 21.25) and isclose(30 / 0.75, 40) and 2000 * 17 == 34000
+    assert isclose(pp([0.03, 0.10], [500, 120]), 27) and isclose(pp([0.03, 0.10], [ded(500, 100), ded(120, 100)]), 14)
+    assert isclose(14 / 0.7, 20) and isclose(14 * 1.3, 18.2) and round(4.2 / 18.2 * 100) == 23
+    assert isclose(pp([0.04, 0.01], [300, 900]), 21) and [ded(x, 75) for x in (40, 120, 500)] == [0, 45, 425]
+    assert min(ded(500, 75), 400) == 400 and isclose(45 / 0.75, 60) and isclose(1 - 40 / 50, 0.2)
+    assert isclose(pp([0.08, 0.005], [1500, 40000]), 320) and isclose(pp([0.08, 0.005], [1200, 39700]), 294.5)
+    assert round(294.5 / 0.75, 2) == 392.67 and 5000 * 294.5 == 1472500
+    assert isclose(pp([0.06, 0.02], [50, 500]), 13) and isclose(50 * (0.06 + 0.02), 4)
+    assert isclose(2000 * 0.06, 120) and isclose(2000 * 0.02, 40)
+
+
 # --- Chiffres recalculés ---------------------------------------------------------------------------------------
 
 def test_stat_01_s01_calcul():
