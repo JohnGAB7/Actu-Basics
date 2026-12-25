@@ -115,7 +115,7 @@ def sondages_repetes(o, d):
     p, n, K = d["p"], d["n"], d["oui"]
     R = Repere(o, x0 + 70, y0 + 100, x0 + (x1 - x0) * 0.68, y1 - 125)
     X, g = _abscisses(o, R, d["axe"])
-    g.add(o.texte(mots(lg, "pourcentage de oui", "percentage of yes"), 32).move_to(o.px((R.x0 + R.x1) / 2, R.y1 + 90)))
+    g.add(o.texte(d.get("nom") or mots(lg, "pourcentage de oui", "percentage of yes"), 32).move_to(o.px((R.x0 + R.x1) / 2, R.y1 + 90)))
     base = mn.Line(o.px(R.x0, R.y1), o.px(R.x1 + 20, R.y1), color=ENCRE, stroke_width=6)
     vrai = mn.Line(o.px(X(100 * p), R.y1), o.px(X(100 * p), R.y0 - 10), color=ENCRE, stroke_width=7).set_z_index(3)
     nom = o.texte(mots(lg, "vraie valeur : ", "true value: ") + court(100 * p, lg) + (" %" if lg == "fr" else "%"), 36).move_to(o.px(X(100 * p), R.y0 - 44))
@@ -142,7 +142,7 @@ def sondages_repetes(o, d):
         return c.move_to(o.px(xc, y))
 
     q = K[0] / n
-    un = ajuster(o.carte(mn.VGroup(o.texte(mots(lg, "sondage 1", "poll 1"), 38),
+    un = ajuster(o.carte(mn.VGroup(o.texte((d["unite"] + " 1") if d.get("unite") else mots(lg, "sondage 1", "poll 1"), 38),
                                    o.formule(rf"\hat{{p}}={tex(court(100 * q, lg, 1))}{_pc(lg)}", taille=72),
                                    o.formule(rf"\pm\,{tex(court(100 * marge(q, n), lg, 1))}", taille=72)).arrange(mn.DOWN, buff=o.lg_px(20)), fond=BLANC), y0 + H * 0.24)
     nb = sum(touche)
