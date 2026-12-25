@@ -4109,6 +4109,10 @@ from derivees import DERIVEES  # noqa: E402  (dérivée, Parcours mathématiques
 
 ANIMATIONS.update(DERIVEES)
 
+from sondage import SONDAGE  # noqa: E402  (plans de sondage : fichier à part)
+
+ANIMATIONS.update(SONDAGE)
+
 from analyse import ANALYSE  # noqa: E402  (Taylor, intégrales, changements de variables, jacobien : fichier à part)
 
 ANIMATIONS.update(ANALYSE)
