@@ -37,6 +37,8 @@ Signe × et démonstrations complètes (DEC-120, JG, 24/12/2026) : toujours un s
 
 Progresser et signaler les Shorts (DEC-122, JG, 24/12/2026) : la conception s'améliore de vidéo en vidéo. Chaque vidéo est dans un seul dossier, ses Shorts dans `shorts/`, et chaque livraison indique sur l'issue #88 où sont ses Shorts (dossier, numéro du rendu GitHub, artefact et date d'expiration). Les vidéos déjà livrées aux démonstrations trop statiques sont signalées sur #88, sans être refaites ni décalées sans décision de JG.
 
+Pas de son de craie (DEC-123, JG, 25/12/2026) : l'écriture à la craie reste à l'écran, sans aucun bruitage de craie (le moteur n'en met plus). Les vidéos livrées mais pas encore publiées sont reprises, Shorts compris, en refaisant seulement leur piste audio quand c'est possible (`audio_seul` du workflow « Aperçu des contenus », puis workflow « Piste audio seule ») ; les vidéos déjà publiées restent telles quelles.
+
 Mise en ligne (décision de JG, 2026-11-30) : chaque vidéo livrée s'accompagne d'une fiche de mise en ligne prête à copier (titre, description avec chapitres, playlist, miniature, sous-titres, réglages dont « contenu synthétique », tableau des liens), rangée dans la bibliothèque du projet. La publication reste manuelle, par JG.
 
 Appel à l'action (décision de JG, 2026-12-01) : chaque vidéo invite à liker, commenter, partager et s'abonner, et pose une question au public pour susciter des commentaires.

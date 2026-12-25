@@ -46,6 +46,8 @@ Consigne de JG : « la vectorisation est appliquée pour embellir, les démonstr
 
 **Combiner les deux.** Les deux se complètent dans un même chapitre : l'animation vectorielle montre le phénomène (la moyenne qui se stabilise), la démonstration à la main explique pourquoi (σ/√n), ou l'inverse (la démonstration donne la formule, l'animation la vérifie sur un exemple chiffré).
 
+**Sans bruitage de craie (DEC-123, JG, 25/12/2026).** On écrit à la craie à l'écran, sans aucun son de craie : « juste écrire, c'est bon ». Les vidéos livrées mais pas encore publiées sont reprises en refaisant seulement leur piste audio ; les vidéos publiées restent telles quelles.
+
 **À éviter.** Une démonstration dite par la voix alors que l'écran n'affiche que l'énoncé ; des lignes de calcul qui apparaissent toutes d'un coup ; un graphique chiffré dessiné à main levée (il doit être exact : vectoriel) ; la main levée par décoration.
 
 **Contrôle avant rendu.** Chaque formule importante d'une vidéo est démontrée à la main au moins une fois, quand la démonstration est à la portée du niveau visé (sinon la formule est « admise » et dite comme telle) ; chaque ligne de calcul s'écrit au moment où la voix la dit ; chaque chapitre a au moins une animation (vectorielle ou écrite à la main). Détails techniques : `docs/technique/style-manga.md`, section « Écrit à la main ».
