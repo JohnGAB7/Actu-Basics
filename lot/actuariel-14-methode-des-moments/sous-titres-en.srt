@@ -1,0 +1,367 @@
+1
+00:00:03,000 --> 00:00:12,897
+Hello and welcome to the Actu-Basics actuarial path! With John, our actuary, we open a new module, insurance statistics.
+
+2
+00:00:13,197 --> 00:00:21,874
+At Actu-Basics Insurance, a fictional company, Lina takes over the file of a new product. She has a pile of past claims in front of her.
+
+3
+00:00:22,174 --> 00:00:35,428
+Until now, we were always given the distribution, for example an exponential with mean two thousand five hundred euros. In reality, nobody gives that number. We have to get it from the data.
+
+4
+00:00:35,728 --> 00:00:46,202
+In this session, we learn to judge an estimator, we prove on the blackboard why the variance divides by n minus one, then we estimate a distribution by the method of moments.
+
+5
+00:00:47,202 --> 00:01:05,352
+By the end of this video, you will solve this exam-style problem. An insurer has observed five claims, of two hundred, eight hundred, one thousand five hundred, three hundred and one thousand two hundred euros. It describes them by an exponential distribution, fitted by the method of moments.
+
+6
+00:01:05,652 --> 00:01:17,803
+With a deductible of four hundred euros and zero point one claim a year on average, what loss elimination ratio and what pure premium does it get? We will solve it together at the end.
+
+7
+00:01:18,803 --> 00:01:35,134
+For this session, you need the expected value, the variance and the Poisson distribution from video nine, the exponential distribution from video ten, the average of n variables and its standard deviation from video eleven, and the deductible from video thirteen.
+
+8
+00:01:36,134 --> 00:01:38,791
+Here are the four chapters of this session.
+
+9
+00:01:39,091 --> 00:01:42,183
+One, the sample and the estimator.
+
+10
+00:01:42,483 --> 00:01:46,369
+Two, the mean, the variance and the standard error.
+
+11
+00:01:46,669 --> 00:01:49,057
+Three, the method of moments.
+
+12
+00:01:49,357 --> 00:01:52,453
+Four, its limits and the exam problem.
+
+13
+00:01:53,453 --> 00:02:01,213
+Let us move on to chapter one, the sample and the estimator. John starts with three words that must be kept apart.
+
+14
+00:02:01,513 --> 00:02:10,741
+He insists on one point. With another pile of claims, we would have found another result. So an estimator is itself random.
+
+15
+00:02:11,741 --> 00:02:37,990
+Definition. The claim distribution depends on an unknown parameter, theta. The sample is n observed claims, independent, drawn from this distribution. An estimator, written theta hat, is a formula that turns the sample into a value of theta. Its bias is its expected value minus theta. Its mean squared error is the expected value of the squared gap between theta hat and theta.
+
+16
+00:02:38,290 --> 00:02:51,900
+Put simply, it is like archery. The bias says whether the arrows aim at the centre on average. The mean squared error says whether they land close to the centre, which also requires them to be grouped.
+
+17
+00:02:52,900 --> 00:03:01,582
+Proof on the blackboard. We write b for the bias. It is a fixed number, the expected value of theta hat minus theta.
+
+18
+00:03:01,882 --> 00:03:10,828
+We add and subtract the expected value of theta hat. The gap to theta becomes the gap to its own mean, plus the bias.
+
+19
+00:03:11,128 --> 00:03:22,526
+We square it with the identity a plus b, squared. We get three terms: the square of the gap to the mean, two times b times this gap, and b squared.
+
+20
+00:03:22,826 --> 00:03:34,620
+We take the expected value of each term, by linearity as in video eleven. The middle term vanishes, because the gap of a variable to its own mean is zero on average.
+
+21
+00:03:34,920 --> 00:03:47,515
+What remains is the expected square of the gap to the mean, which is the variance of video nine, plus b squared. The mean squared error equals the variance plus the square of the bias.
+
+22
+00:03:48,515 --> 00:04:06,814
+Worked example. Claims are exponential with mean theta equal to two thousand euros, and we observe ten of them. To estimate theta, we can take the average of the ten, or only the first claim. Both are unbiased, because each claim has expected value theta, and so does the average, as in video eleven.
+
+23
+00:04:07,114 --> 00:04:24,586
+The average has no bias, so its mean squared error is its variance. With video eleven, it is the variance of one claim divided by n. With video ten, the variance of an exponential is theta squared. We get four hundred thousand.
+
+24
+00:04:24,886 --> 00:04:37,330
+The first claim alone has a mean squared error of theta squared, which is four million. It is ten times larger. With equal bias, the estimator that uses all the data wins.
+
+25
+00:04:38,330 --> 00:04:47,741
+Let us move on to chapter two, the mean, the variance and the standard error. Andrea computed the variance of ten claims with a spreadsheet.
+
+26
+00:04:48,041 --> 00:04:56,985
+She is surprised, because the spreadsheet divides by n minus one, and not by n. Why? We will prove it on the blackboard.
+
+27
+00:04:57,985 --> 00:05:20,377
+Definition. For a sample of n values, the mean x bar estimates the expected value of the distribution. The sample variance, s squared, estimates its variance. It is the sum of the squared deviations from the mean, divided by n minus one. Finally, the standard error of the mean is s divided by the square root of n.
+
+28
+00:05:20,677 --> 00:05:40,301
+Put simply, s measures how much the claims are spread out. The standard error measures how precise the mean itself is. We saw in video eleven that the standard deviation of the average is sigma divided by the square root of n. We simply replace sigma, unknown, by s.
+
+29
+00:05:41,301 --> 00:05:52,596
+Proof on the blackboard. The n claims are independent, with mean mu and variance sigma squared. We look for the expected sum of squared deviations from the sample mean.
+
+30
+00:05:52,896 --> 00:06:02,216
+We add and subtract mu. The deviation from x bar becomes the deviation from mu, minus the deviation of x bar from mu.
+
+31
+00:06:02,516 --> 00:06:21,647
+We square and sum. The cross term brings in the sum of the deviations from mu, which equals n times x bar minus mu, by definition of x bar. After simplifying, what remains is the sum of squared deviations from mu, minus n times x bar minus mu, squared.
+
+32
+00:06:21,947 --> 00:06:37,708
+We take the expected value of the first term. Each squared deviation from mu has expected value sigma squared, that is the definition of the variance, video nine. With n terms, we get n times sigma squared.
+
+33
+00:06:38,008 --> 00:06:52,179
+Then that of the second term. X bar has expected value mu, so the expected square of its deviation from mu is its variance, sigma squared over n, video eleven. Multiplied by n, it equals sigma squared.
+
+34
+00:06:52,479 --> 00:07:05,220
+So the sum of squared deviations from x bar equals on average n minus one times sigma squared. The deviations from x bar are a little too small, because x bar sits at the centre of its own data.
+
+35
+00:07:05,520 --> 00:07:17,180
+Dividing by n minus one, we get exactly sigma squared on average. The sample variance is unbiased. Dividing by n would give a variance that is too small on average.
+
+36
+00:07:18,180 --> 00:07:30,611
+Let us check it on a case where we know everything. A population of three claims, of one, two and six thousand euros. Its true variance is four point six seven.
+
+37
+00:07:30,911 --> 00:07:41,977
+We draw two claims at random, with replacement. There are nine possible samples, all equally likely. For each, we compute the variance by dividing by n.
+
+38
+00:07:42,277 --> 00:07:52,041
+The average of these nine variances is two point three three, only half of the true variance. Dividing by n aims too low, as the proof predicted.
+
+39
+00:07:52,341 --> 00:08:02,628
+Dividing by n minus one, that is by one, each variance doubles. Their average is four point six seven, exactly the true variance.
+
+40
+00:08:03,628 --> 00:08:19,598
+Worked example, taken from the site's session. Ten fictional claims, from nine hundred to four thousand eight hundred euros. Their sum is nineteen thousand five hundred euros, and their mean one thousand nine hundred and fifty euros.
+
+41
+00:08:19,898 --> 00:08:38,168
+The sum of squared deviations from the mean is fifteen million five hundred and twenty-five thousand. Divided by nine, n minus one, it gives a variance of one million seven hundred and twenty-five thousand, and a standard deviation s of one thousand three hundred and thirteen euros thirty-nine.
+
+42
+00:08:38,468 --> 00:08:45,519
+The standard error of the mean is s divided by the square root of ten, which is four hundred and fifteen euros thirty-three.
+
+43
+00:08:45,819 --> 00:09:00,988
+With two standard errors on each side, like the two standard deviations rule of video eleven, the true mean is probably between one thousand one hundred and twenty and two thousand seven hundred and eighty euros. Ten claims is not much!
+
+44
+00:09:01,988 --> 00:09:13,103
+A common mistake is confusing the standard deviation of the claims with the standard error of the mean. We would announce a mean known give or take two thousand six hundred euros.
+
+45
+00:09:13,403 --> 00:09:27,957
+But s describes the spread from one claim to another. The mean of ten claims is much more stable: its uncertainty is the standard error, s divided by the square root of ten, four hundred and fifteen euros thirty-three.
+
+46
+00:09:28,957 --> 00:09:45,099
+Your turn! Actu-Basics Insurance counted the deaths in its portfolio of ten thousand insureds for five years, eleven, fourteen, nine, thirteen and sixteen. Compute the mean, the sample variance and the standard error of the mean. Pause the video.
+
+47
+00:09:53,399 --> 00:10:03,062
+The sum is sixty-three, so the mean is twelve point six deaths a year, which is an estimated death rate of zero point one two six percent.
+
+48
+00:10:03,362 --> 00:10:21,641
+The squared deviations from twelve point six are two point five six, one point nine six, twelve point nine six, zero point one six and eleven point five six. Their sum is twenty-nine point two. Divided by four, n minus one, the variance is seven point three.
+
+49
+00:10:21,941 --> 00:10:27,614
+The standard deviation is two point seven, and the square root of five is about two point two four.
+
+50
+00:10:27,914 --> 00:10:37,639
+The standard error is one point two one deaths, nearly ten percent of the mean. With five years of data, the death rate remains uncertain.
+
+51
+00:10:38,639 --> 00:10:47,220
+Let us move on to chapter three, the method of moments. Marvette needs a complete distribution to set prices, not just a mean.
+
+52
+00:10:47,520 --> 00:10:55,582
+She wants to compute deductibles and limits, as in video thirteen. So she needs the parameters of the distribution.
+
+53
+00:10:56,582 --> 00:11:19,472
+Definition. The method of moments chooses the parameters of the distribution so that its moments equal those of the sample, with one equation per parameter. For one parameter, we set the mean of the distribution equal to x bar. For two parameters, we also set the variance of the distribution equal to that of the sample, divided by n by convention.
+
+54
+00:11:19,772 --> 00:11:37,473
+Put simply, we tune the distribution so that it has the same centre and the same spread as the data. For an exponential, whose mean is theta, we take theta hat equal to x bar. For a Poisson, whose mean is lambda, we take lambda hat equal to x bar.
+
+55
+00:11:38,473 --> 00:11:57,349
+A real fact that became famous. In eighteen ninety-eight, the statistician Bortkiewicz counted the Prussian cavalry soldiers killed by a horse kick, over two hundred corps-years. There were one hundred and twenty-two deaths, an average of zero point six one per corps per year.
+
+56
+00:11:57,649 --> 00:12:15,389
+Let us compute the variance with the formula of video nine, mean of the squares minus square of the mean. The sum of squares is one hundred and ninety-six. The variance is one hundred and ninety-six over two hundred, minus zero point six one squared, which is zero point six zero eight.
+
+57
+00:12:15,689 --> 00:12:29,679
+For a Poisson distribution, the mean and the variance are equal, video nine. Here, they are almost equal, which supports the model. The method of moments gives lambda hat equal to zero point six one.
+
+58
+00:12:30,679 --> 00:12:51,956
+Definition. For a whole number alpha, the gamma distribution with parameters alpha and theta is the distribution of a sum of alpha independent exponential amounts, all with mean theta. It extends to any positive value of alpha, whole or not. With alpha equal to one, we get back the exponential of video ten.
+
+59
+00:12:52,256 --> 00:13:07,735
+Put simply, the exponential always peaks at zero, as if tiny claims were the most frequent. The gamma distribution, with alpha greater than one, has its hump further out. It describes many claim amounts better.
+
+60
+00:13:08,735 --> 00:13:16,855
+Proof on the blackboard. Each exponential amount has mean theta and variance theta squared, as we proved in video ten.
+
+61
+00:13:17,155 --> 00:13:38,901
+The expected value of a sum is the sum of the expected values, video eleven: the mean of the gamma distribution is alpha times theta. The amounts are independent, so the variances add up too, video eleven: its variance is alpha times theta squared. We accept that these formulas remain true for a non-whole alpha.
+
+62
+00:13:39,201 --> 00:13:48,138
+The method of moments sets these two moments equal to those of the sample. We get two equations with two unknowns, alpha and theta.
+
+63
+00:13:48,438 --> 00:13:59,834
+We divide the second equation by the first. The alphas cancel, and so does one theta. What remains is theta hat equal to the variance divided by the mean.
+
+64
+00:14:00,134 --> 00:14:09,257
+We substitute into the first equation. Alpha hat equals the mean divided by theta hat, which is the mean squared divided by the variance.
+
+65
+00:14:10,257 --> 00:14:28,155
+Let us go back to Andrea's ten claims. We place them on the axis, then draw their histogram. Their mean is one thousand nine hundred and fifty euros. Their variance, divided by n this time, is one million five hundred and fifty-two thousand five hundred.
+
+66
+00:14:28,455 --> 00:14:49,347
+Let us first try an exponential, with theta hat equal to the mean. But for an exponential, the standard deviation equals the mean, one thousand nine hundred and fifty euros. That of the data is only one thousand two hundred and forty-six euros. And the curve is highest at zero, where there are almost no claims.
+
+67
+00:14:49,647 --> 00:15:07,936
+With the gamma distribution, theta hat is the variance divided by the mean, seven hundred and ninety-six euros fifteen. Alpha hat is the mean squared divided by the variance, two point four four nine three, about two point four five. Its curve has a hump, like the histogram.
+
+68
+00:15:08,236 --> 00:15:16,738
+Check, alpha hat times theta hat gives back the mean, and alpha hat times theta hat squared gives back the variance. Both moments are matched.
+
+69
+00:15:17,738 --> 00:15:29,259
+A common mistake is flipping the fraction and taking the mean divided by the variance. We would find a theta of zero point zero zero one, absurd for claims of two thousand euros.
+
+70
+00:15:29,559 --> 00:15:42,683
+Checking the units avoids it. The variance is in euros squared, the mean in euros. Theta, which is an exponential mean, must be in euros: it is the variance divided by the mean.
+
+71
+00:15:43,683 --> 00:15:58,453
+Your turn! Six fictional claims, of five hundred, one thousand three hundred, two thousand seven hundred, nine hundred, one thousand six hundred and three thousand euros. Fit a gamma distribution by the method of moments. Pause the video.
+
+72
+00:16:08,753 --> 00:16:15,483
+The sum is ten thousand euros, so the mean is one thousand six hundred and sixty-six euros sixty-seven.
+
+73
+00:16:15,783 --> 00:16:28,551
+The sum of squared deviations from the mean is about four million nine hundred and thirty-three thousand. Divided by n, six, the variance is eight hundred and twenty-two thousand two hundred and twenty-two.
+
+74
+00:16:28,851 --> 00:16:34,835
+Theta hat is the variance divided by the mean, which is four hundred and ninety-three euros thirty-three.
+
+75
+00:16:35,135 --> 00:16:46,803
+Alpha hat is the mean divided by theta hat, which is three point three seven eight four. Check, alpha hat times theta hat gives back one thousand six hundred and sixty-six euros sixty-seven.
+
+76
+00:16:47,803 --> 00:16:56,139
+Let us move on to chapter four, the limits of the method and the exam problem. The method of moments is simple and fast.
+
+77
+00:16:56,439 --> 00:17:03,716
+But John warns Lina. It relies on the variance of the data, and a few giant claims can make it jump.
+
+78
+00:17:04,716 --> 00:17:16,603
+A real fact. According to Assuralia, the association of Belgian insurers, a motor liability claim costs on average four thousand eight hundred and sixty-five euros.
+
+79
+00:17:16,903 --> 00:17:23,633
+Yet eight hundred and forty-two claims exceeded one hundred and twenty-five thousand euros in twenty twenty-five.
+
+80
+00:17:23,933 --> 00:17:41,989
+That is more than twenty-five times the average cost. With such a heavy tail, the sample variance depends on a few huge claims and changes a lot from one year to the next. Estimates by the method of moments become unstable: they are a starting point, which the next video will improve.
+
+81
+00:17:42,989 --> 00:18:07,745
+Here is the exam-style problem from the start. Five claims, of two hundred, eight hundred, one thousand five hundred, three hundred and one thousand two hundred euros. We fit an exponential by the method of moments. With a deductible of four hundred euros and zero point one claim a year, what are the loss elimination ratio and the pure premium? Pause the video.
+
+82
+00:18:18,045 --> 00:18:27,675
+For an exponential, the method of moments gives theta hat equal to the mean. The sum is four thousand euros, so theta hat is eight hundred euros.
+
+83
+00:18:27,975 --> 00:18:47,857
+We apply the formula proved in video thirteen, with the estimated distribution. The ratio d over theta hat is four hundred over eight hundred, which is zero point five. The mean payment per claim is eight hundred times e to the minus zero point five, which is four hundred and eighty-five euros twenty-two.
+
+84
+00:18:48,157 --> 00:18:55,792
+The loss elimination ratio is one minus e to the minus zero point five, which is thirty-nine point three five percent.
+
+85
+00:18:56,092 --> 00:19:15,443
+The estimated pure premium is the frequency times the mean payment, zero point one times four hundred and eighty-five point two two. It is forty-eight euros and fifty-two cents. Well done if you found it! With only five claims, of course, this price remains very uncertain.
+
+86
+00:19:16,443 --> 00:19:26,371
+Let us sum up. An estimator changes with the sample. We judge it by its mean squared error, which equals the variance plus the square of the bias.
+
+87
+00:19:26,671 --> 00:19:35,170
+The sample variance divides by n minus one, because the deviations from the sample mean are a little too small. It is then unbiased.
+
+88
+00:19:35,470 --> 00:19:42,740
+The standard error, s divided by the square root of n, measures the precision of the mean, not the spread of the claims.
+
+89
+00:19:43,040 --> 00:19:57,563
+Finally, the method of moments sets the mean and the variance of the distribution equal to those of the data. For a gamma distribution, theta hat is the variance divided by the mean, and alpha hat the mean squared divided by the variance.
+
+90
+00:19:58,563 --> 00:20:11,440
+Key takeaway, the method of moments tunes the distribution so that it has the same mean and the same variance as the observed claims. It is simple, but fragile when a few giant claims dominate.
+
+91
+00:20:11,740 --> 00:20:37,023
+Now here is your question. Three claims, of four hundred, six hundred and two thousand euros. We fit an exponential by the method of moments. What is the probability that a claim exceeds three thousand euros? Give your answer in the comments, with your calculation! If this session helped you, like the video, share it and subscribe to follow the actuarial path.
+
+92
+00:20:37,323 --> 00:20:50,554
+Thanks for watching this session! In the next video, maximum likelihood, you will discover a more powerful method, which looks for the parameters that make the observed data the most likely. See you very soon!
