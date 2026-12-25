@@ -1467,3 +1467,4 @@ def test_a3_s03_fiche_chiffres():
     assert [round(y, 4) for y in ys] == [1, 1.9524, 2.8594, 3.7232]
     assert round(1 + 0.98 / 1.04 + 0.95 / 1.04 ** 2, 4) == 2.8206 and round(100 * (1 + 0.98 / 1.04 + 0.95 / 1.04 ** 2), 2) == 282.06
     assert round(1 - 0.04 / 1.04 * 15, 4) == 0.4231
+    assert round(A0, 7) == 0.8774225 and round(A20, 7) == 0.7713677 and round(A20 - A0 ** 2, 7) == 0.0014975
