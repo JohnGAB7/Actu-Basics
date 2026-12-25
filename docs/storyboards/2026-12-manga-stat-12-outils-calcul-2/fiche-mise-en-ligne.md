@@ -2,10 +2,11 @@
 
 « Outils de calcul 2 : droites, puissances, exponentielle et logarithme » (EN « Math tools 2: lines, powers, exponentials and logarithms »)
 
-- Durée : 25 min 32 s (FR) et 27 min 10 s (EN).
-- Vidéos : artefacts `apercu-542-2026-12-manga-stat-12-outils-calcul-2-fr` et `-en` du [rendu 51513779710](https://github.com/JohnGAB7/Actu-Basics/actions/runs/51513779710), gardés jusqu'au 07/01/2027.
-- Shorts : artefact `shorts-2026-12-manga-stat-12-outils-calcul-2` du [run 51558140056](https://github.com/JohnGAB7/Actu-Basics/actions/runs/51558140056), gardé jusqu'au 23/01/2027.
+- Durée : 28 min 34 s (FR) et 30 min 29 s (EN).
+- Vidéos : artefacts `apercu-738-2026-12-manga-stat-12-outils-calcul-2-fr` et `-en` du [rendu 51772362899](https://github.com/JohnGAB7/Actu-Basics/actions/runs/51772362899), gardés jusqu'au 08/01/2027.
+- Shorts : artefact `shorts-2026-12-manga-stat-12-outils-calcul-2` du [run 51784339707](https://github.com/JohnGAB7/Actu-Basics/actions/runs/51784339707), gardé jusqu'au 24/01/2027.
 - Fiches-résumé PDF : `docs/fiches/2026-12-manga-stat-12-outils-calcul-2-fr.pdf` et `-en.pdf`.
+- Cette version du 25/12 (signe ×, démonstrations complètes, sans son de craie) remplace le rendu 51513779710 et les Shorts 51558140056.
 - Date : fixée par le fil Diffusion, après les vidéos 8 à 11 du parcours. Un Short ne sort jamais avant sa vidéo longue (DEC-111).
 
 ## Réglages communs
@@ -41,19 +42,19 @@ Chapitres
 5:37 Exercices corrigés 1.1 et 1.2
 7:16 Chapitre 2 : puissances, suites et factorielle
 8:12 Les trois règles des puissances
-8:58 Racines carrées et racines n-ièmes
-10:35 Exercice corrigé 2.1
-11:08 Suites géométriques et leur somme
-13:10 Factorielle
-14:08 Exercices corrigés 2.2 et 2.3
-15:38 Chapitre 3 : exponentielle et logarithme
-17:06 Le logarithme népérien et ses propriétés
-18:58 Quand l'épargne double-t-elle ?
-20:06 L'échelle logarithmique
-20:56 Exercices corrigés 3.1 et 3.2
-22:19 Exercice de synthèse, type examen
-24:10 Résumé
-24:45 À retenir et suite du parcours
+9:19 Racines carrées et racines n-ièmes
+11:50 Exercice corrigé 2.1
+12:23 Suites géométriques et leur somme
+15:12 Factorielle
+16:10 Exercices corrigés 2.2 et 2.3
+17:40 Chapitre 3 : exponentielle et logarithme
+19:28 Le logarithme népérien et ses propriétés
+21:47 Quand l'épargne double-t-elle ?
+23:03 L'échelle logarithmique
+23:58 Exercices corrigés 3.1 et 3.2
+25:21 Exercice de synthèse, type examen
+27:12 Résumé
+27:47 À retenir et suite du parcours
 
 Fiche-résumé gratuite en PDF : (lien à ajouter quand la fiche sera publiée sur le site)
 
@@ -73,12 +74,12 @@ ACTU-BASICS · Éveiller par les chiffres.
 
 **Commentaire épinglé**
 ```
-Exercice type examen : l'entreprise fictive Actu-Basics Assurance a 5 000 clients et en gagne 20 % par an. Son concurrent suit une droite : 8 000 clients l'année 0, 14 000 l'année 4. (a) L'équation du concurrent ? (b) En quelle année Actu-Basics atteint-elle 20 000 clients ? (c) Qui est alors devant ? Réponds en commentaire, la correction commence peu après 22:19.
+Exercice type examen : l'entreprise fictive Actu-Basics Assurance a 5 000 clients et en gagne 20 % par an. Son concurrent suit une droite : 8 000 clients l'année 0, 14 000 l'année 4. (a) L'équation du concurrent ? (b) En quelle année Actu-Basics atteint-elle 20 000 clients ? (c) Qui est alors devant ? Réponds en commentaire, la correction commence peu après 25:21.
 ```
 
 **Shorts** (« vidéo associée » réglée sur cette vidéo ; légendes dans `LEGENDES-TIKTOK-fr.md`)
 1. « Affiche ou message : qui gagne ? » (96 s)
-2. « À 8 % par an, quand ton épargne double-t-elle ? » (71 s)
+2. « À 8 % par an, quand ton épargne double-t-elle ? » (79 s)
 
 **Facebook**
 ```
@@ -113,19 +114,19 @@ Chapters
 5:58 Solved exercises 1.1 and 1.2
 7:49 Chapter 2: powers, sequences and factorials
 8:45 The three rules of powers
-9:35 Square roots and nth roots
-11:15 Solved exercise 2.1
-11:52 Geometric sequences and their sum
-13:58 Factorials
-15:02 Solved exercises 2.2 and 2.3
-16:39 Chapter 3: exponentials and logarithms
-18:11 The natural logarithm and its properties
-20:14 When do savings double?
-21:25 The logarithmic scale
-22:21 Solved exercises 3.1 and 3.2
-23:46 Final exercise, exam style
-25:46 Summary
-26:23 Key takeaways and what comes next
+9:58 Square roots and nth roots
+12:34 Solved exercise 2.1
+13:12 Geometric sequences and their sum
+16:12 Factorials
+17:16 Solved exercises 2.2 and 2.3
+18:52 Chapter 3: exponentials and logarithms
+20:45 The natural logarithm and its properties
+23:20 When do savings double?
+24:40 The logarithmic scale
+25:40 Solved exercises 3.1 and 3.2
+27:05 Final exercise, exam style
+29:06 Summary
+29:42 Key takeaways and what comes next
 
 Free PDF summary sheet: (link to add once published on the website)
 
@@ -145,12 +146,12 @@ ACTU-BASICS · Enlightening through numbers.
 
 **Pinned comment**
 ```
-Exam-style exercise: the fictional company Actu-Basics Insurance has 5,000 customers and gains 20% per year. Its competitor follows a line: 8,000 customers in year 0, 14,000 in year 4. (a) The competitor's equation? (b) In which year does Actu-Basics reach 20,000 customers? (c) Who leads then? Answer in the comments, the solution starts shortly after 23:46.
+Exam-style exercise: the fictional company Actu-Basics Insurance has 5,000 customers and gains 20% per year. Its competitor follows a line: 8,000 customers in year 0, 14,000 in year 4. (a) The competitor's equation? (b) In which year does Actu-Basics reach 20,000 customers? (c) Who leads then? Answer in the comments, the solution starts shortly after 27:05.
 ```
 
 **Shorts** (captions in `LEGENDES-TIKTOK-en.md`)
 1. "Poster or message: which one wins?" (98 s)
-2. "At 8% a year, when do savings double?" (74 s)
+2. "At 8% a year, when do savings double?" (83 s)
 
 **Facebook**
 ```
