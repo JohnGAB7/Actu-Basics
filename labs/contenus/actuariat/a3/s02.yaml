@@ -5,7 +5,7 @@ id: a3/s02
 module: a3
 titre: "Valeur actuelle d'une assurance"
 en: "Actuarial present value of life insurance"
-duree: 30
+duree: 50
 table: {nom: MK, k: 1000450.59, s: 0.999106875782, g: 0.999549614043, c: 1.103798111448, omega: 116}
 taux: 0.025
 
@@ -15,7 +15,268 @@ actu_basics:
   accroche_fr: "Combien vaut aujourd'hui une promesse de payer 1 € au décès ?"
   accroche_en: "What is a promise to pay 1 at death worth today?"
 
+fiche:
+  statut: prete
+  vue_ensemble:
+    question: "Combien vaut aujourd'hui la promesse de payer 1 € au décès, ou à une date si l'assuré est en vie ?"
+    pourquoi: "Un contrat d'assurance vie paie un montant connu à une date incertaine : la date dépend de la vie de l'assuré. Sa valeur aujourd'hui réunit les deux outils des modules précédents, l'actualisation (A1) et les probabilités de survie (A3, séance 1). Cette valeur actuelle actuarielle donne la prime unique du contrat ; c'est le cœur de l'examen FAM de la SOA."
+    objectifs:
+      - "Définir la valeur actuelle actuarielle comme l'espérance d'un paiement actualisé."
+      - "Calculer un capital différé ${}_nE_x$."
+      - "Calculer une temporaire décès $A^{1}_{x:\\overline{n}|}$ et une vie entière $A_x$."
+      - "Décomposer une mixte et une vie entière différée."
+      - "Calculer une prime unique nette et la variance de la valeur actualisée."
+    prerequis:
+      - "Actualisation, vue au module A1 : $v = \\frac{1}{1 + i}$, la valeur aujourd'hui de 1 € payé dans un an."
+      - "Table de mortalité, ${}_kp_x$ et ${}_{k|}q_x$, vus à la séance 1."
+      - "Espérance et variance d'une variable discrète, vues au module A2."
+    carte:
+      - "Capital différé : ${}_nE_x = v^n \\times {}_np_x$."
+      - "Temporaire : $A^{1}_{x:\\overline{n}|} = \\sum_{k=0}^{n-1} v^{k+1} \\times {}_{k|}q_x$."
+      - "Vie entière : $A_x$, la temporaire jusqu'à la fin de la table."
+      - "Mixte : $A_{x:\\overline{n}|} = A^{1}_{x:\\overline{n}|} + {}_nE_x$."
+      - "Variance : ${}^{2}A_x - (A_x)^2$, avec ${}^{2}A_x$ calculé avec $v^2$."
+    duree_minutes: 50
+  cours_complet:
+    sections:
+      - titre: "1. La valeur actuelle actuarielle"
+        contenu: "Définition. Un contrat paie un montant à une date qui dépend de la survie ou du décès de l'assuré. Sa valeur actuelle actuarielle (APV) est l'espérance du paiement actualisé au taux technique $i$, avec $v = \\frac{1}{1 + i}$. Pourquoi l'espérance ? Comme pour la prime pure du module A0 : sur un grand nombre d'assurés indépendants, le coût moyen actualisé par contrat se rapproche de cette espérance (loi des grands nombres, module A2). Si le paiement est 1 à la date $t$ avec la probabilité $p$, sa valeur actuelle est $v^t \\times p$. Exemple : 1 € payé dans deux ans si une pièce tombe sur pile, à 5 % : $\\frac{1}{1{,}05^2} \\times 0{,}5 \\approx 0{,}4535$ €. En clair : on actualise chaque paiement possible, puis on le pondère par sa probabilité."
+        formules:
+          - formule: "\\text{APV} = E\\left[\\text{paiement} \\times v^{\\text{date}}\\right] \\qquad v = \\frac{1}{1 + i}"
+            explication: "À 2,5 %, $v = 1 / 1{,}025 \\approx 0{,}97561$ et $v^{10} \\approx 0{,}7812$."
+      - titre: "2. Le capital différé"
+        contenu: "Définition. Le capital différé paie 1 dans $n$ ans si l'assuré d'âge $x$ est encore en vie, rien sinon. Le paiement vaut $v^n$ avec la probabilité ${}_np_x$ et 0 avec la probabilité ${}_nq_x$, donc ${}_nE_x = v^n \\times {}_np_x + 0 \\times {}_nq_x = v^n \\times {}_np_x$. Exemple (table MK, 2,5 %) : ${}_{10}p_{65} = 0{,}6222$ et $v^{10} = 0{,}7812$, donc ${}_{10}E_{65} = 0{,}7812 \\times 0{,}6222 \\approx 0{,}4860$. Lecture : sur 1 000 rentiers de 65 ans, environ 622 recevront le capital ; pour leur verser 1 € chacun dans 10 ans, il suffit de placer aujourd'hui environ 486 €. Erreur fréquente : oublier la survie (on obtient $v^n$) ou l'actualisation (on obtient ${}_np_x$)."
+        formules:
+          - formule: "{}_nE_x = v^n \\times {}_np_x = v^n \\times \\frac{l_{x+n}}{l_x}"
+            explication: "Avec $i = 0$, ${}_nE_x = {}_np_x$ : seule la survie compte."
+      - titre: "3. L'assurance temporaire décès"
+        contenu: "Définition. La temporaire de durée $n$ paie 1 à la fin de l'année du décès, si le décès a lieu avant $x + n$. L'assuré meurt dans l'année $k + 1$ (entre $x + k$ et $x + k + 1$) avec la probabilité ${}_{k|}q_x = \\frac{d_{x+k}}{l_x}$, où $d_x = l_x - l_{x+1}$ est le nombre de décès de l'âge $x$ (séance 1). Le paiement a alors lieu à la date $k + 1$ et vaut $v^{k+1}$. On additionne sur les années possibles : $A^{1}_{x:\\overline{n}|} = \\sum_{k=0}^{n-1} v^{k+1} \\times {}_{k|}q_x$. Exemple (table MK, 2,5 %, 3 ans) : $d_{65} = 20\\,871$, $d_{66} = 22\\,270$, $d_{67} = 23\\,694$, donc $A^{1}_{65:\\overline{3}|} = \\frac{20\\,871 \\times v + 22\\,270 \\times v^2 + 23\\,694 \\times v^3}{716\\,046} \\approx 0{,}0888$. En clair : une somme de capitaux possibles, chacun actualisé à sa date et pondéré par la probabilité de mourir cette année-là."
+        formules:
+          - formule: "A^{1}_{x:\\overline{n}|} = \\sum_{k=0}^{n-1} v^{k+1} \\times {}_{k|}q_x = \\sum_{k=0}^{n-1} v^{k+1} \\times \\frac{d_{x+k}}{l_x}"
+            explication: "Table MK, 2,5 % : $A^{1}_{65:\\overline{10}|} \\approx 0{,}3274$."
+      - titre: "4. Vie entière, mixte et assurance différée"
+        contenu: "La vie entière paie 1 à la fin de l'année du décès, quel qu'il soit : c'est la temporaire jusqu'à la fin de la table, $A_x = \\sum_{k=0}^{\\omega - x - 1} v^{k+1} \\times {}_{k|}q_x$. La mixte paie 1 au décès s'il survient avant le terme, ou au terme si l'assuré vit : les deux cas s'excluent, donc on additionne, $A_{x:\\overline{n}|} = A^{1}_{x:\\overline{n}|} + {}_nE_x$. La vie entière différée de $n$ ans, ${}_{n|}A_x$, ne couvre que les décès après $x + n$ : il faut survivre $n$ ans, puis, à $x + n$, le contrat vaut $A_{x+n}$, ramené à aujourd'hui par ${}_nE_x$. D'où ${}_{n|}A_x = {}_nE_x \\times A_{x+n}$ et $A_x = A^{1}_{x:\\overline{n}|} + {}_nE_x \\times A_{x+n}$. Avec $n = 1$, on obtient la récurrence $A_x = v \\times (q_x + p_x \\times A_{x+1})$. Table MK, 2,5 % : $A_{65} \\approx 0{,}7310$ et $A_{40} \\approx 0{,}4605$ : le paiement est sûr, mais il arrive plus tôt à 65 ans."
+        formules:
+          - formule: "A_{x:\\overline{n}|} = A^{1}_{x:\\overline{n}|} + {}_nE_x \\qquad A_x = A^{1}_{x:\\overline{n}|} + {}_nE_x \\times A_{x+n}"
+            explication: "Table MK, 2,5 % : $0{,}3274 + 0{,}4860 \\times 0{,}8304 \\approx 0{,}7310 = A_{65}$."
+      - titre: "5. Prime unique nette et variance"
+        contenu: "La prime unique nette d'un contrat de capital $C$ est $C$ fois sa valeur actuelle : pour 100 000 € en vie entière à 65 ans (table MK, 2,5 %), $100\\,000 \\times 0{,}7310 = 73\\,096$ €. Le taux technique pèse lourd : à 1 %, $A_{65} \\approx 0{,}8781$. Pour mesurer le risque d'un seul contrat, on calcule la variance de $Z = v^{K_x + 1}$, la valeur actualisée du paiement de la vie entière. $\\mathrm{Var}(Z) = E[Z^2] - E[Z]^2$ (module A2), et $Z^2 = (v^2)^{K_x + 1}$ : $E[Z^2]$ est donc une vie entière calculée avec $v^2$ à la place de $v$, notée ${}^{2}A_x$, c'est-à-dire au taux $j = (1 + i)^2 - 1$. Table MK, 2,5 % : $j = 5{,}0625$ %, ${}^{2}A_{65} \\approx 0{,}5504$ et $\\mathrm{Var}(Z) \\approx 0{,}5504 - 0{,}7310^2 \\approx 0{,}0161$. Erreur fréquente : élever $A_x$ au carré pour obtenir ${}^{2}A_x$."
+        formules:
+          - formule: "\\mathrm{Var}\\left(v^{K_x + 1}\\right) = {}^{2}A_x - (A_x)^2 \\qquad {}^{2}A_x \\text{ au taux } (1 + i)^2 - 1"
+            explication: "Le carré de la moyenne n'est pas la moyenne du carré : ${}^{2}A_{65} \\approx 0{,}5504 \\ne 0{,}7310^2 \\approx 0{,}5343$."
+  methodes:
+    methodes:
+      - titre: "Calculer une valeur actuelle actuarielle"
+        quand_utiliser: "Un contrat paie à une date liée à la vie de l'assuré."
+        etapes:
+          - "Lister les dates de paiement possibles et leur probabilité (${}_np_x$ ou ${}_{k|}q_x$)."
+          - "Actualiser chaque paiement : $v^{\\text{date}}$."
+          - "Multiplier par la probabilité et additionner."
+        controles:
+          - "La valeur d'un paiement de 1 est entre 0 et 1 quand $i > 0$."
+        erreurs:
+          - "Payer en $k$ au lieu de $k + 1$ : le capital décès est versé en fin d'année."
+      - titre: "Décomposer un contrat"
+        quand_utiliser: "Mixte, vie entière différée, ou vie entière découpée en deux périodes."
+        etapes:
+          - "Mixte : temporaire plus capital différé."
+          - "Différée : ${}_nE_x \\times A_{x+n}$."
+          - "Vie entière : temporaire sur $n$ ans plus différée de $n$ ans."
+        controles:
+          - "$A^{1}_{x:\\overline{n}|} < A_x$ et $A_{x:\\overline{n}|} \\ge A_x$ pour un même âge."
+        erreurs:
+          - "Écrire ${}_{n|}A_x = A_x \\times {}_nE_x$ : l'âge doit avancer à $x + n$."
+      - titre: "Calculer la variance de la valeur actualisée"
+        quand_utiliser: "On veut le risque d'un seul contrat."
+        etapes:
+          - "Calculer $A_x$ au taux $i$."
+          - "Calculer ${}^{2}A_x$ en remplaçant $v$ par $v^2$."
+          - "$\\mathrm{Var} = {}^{2}A_x - (A_x)^2$."
+        controles:
+          - "La variance est positive : ${}^{2}A_x \\ge (A_x)^2$."
+        erreurs:
+          - "Prendre $(A_x)^2$ pour ${}^{2}A_x$, ce qui donne une variance nulle."
+  exemples_guides:
+    exemples:
+      - titre: "Exemple 1 · Un capital différé de 10 ans"
+        enonce: "Table MK, taux 2,5 %. Actu-Basics Assurance, une entreprise fictive, promet 50 000 € à un assuré de 65 ans s'il atteint 75 ans. Calcule la prime unique nette."
+        raisonnement:
+          - "${}_{10}p_{65} = \\frac{l_{75}}{l_{65}} = \\frac{445\\,496}{716\\,046} \\approx 0{,}6222$."
+          - "$v^{10} = 1{,}025^{-10} \\approx 0{,}7812$, donc ${}_{10}E_{65} \\approx 0{,}7812 \\times 0{,}6222 \\approx 0{,}4860$."
+          - "Prime : $50\\,000 \\times 0{,}4860 \\approx 24\\,302$ €."
+        resultat: "Environ 24 302 €."
+        interpretation: "La survie divise presque la prime par 1,6 par rapport à un placement sans risque de décès, qui coûterait $50\\,000 \\times 0{,}7812 \\approx 39\\,060$ €."
+        controles:
+          - "${}_{10}E_{65} < v^{10}$ et ${}_{10}E_{65} < {}_{10}p_{65}$."
+      - titre: "Exemple 2 · Temporaire et mixte sur une table jouet"
+        enonce: "Table jouet : $l_0 = 100$, $l_1 = 90$, $l_2 = 60$, $l_3 = 20$, $l_4 = 0$ ; taux 5 %. Calcule $A^{1}_{0:\\overline{2}|}$, ${}_2E_0$ et $A_{0:\\overline{2}|}$."
+        raisonnement:
+          - "${}_{0|}q_0 = \\frac{10}{100} = 0{,}1$ et ${}_{1|}q_0 = \\frac{30}{100} = 0{,}3$."
+          - "$A^{1}_{0:\\overline{2}|} = 0{,}952381 \\times 0{,}1 + 0{,}907029 \\times 0{,}3 \\approx 0{,}0952 + 0{,}2721 = 0{,}3673$."
+          - "${}_2E_0 = 0{,}907029 \\times 0{,}6 \\approx 0{,}5442$, donc $A_{0:\\overline{2}|} \\approx 0{,}3673 + 0{,}5442 = 0{,}9116$."
+        resultat: "$A^{1}_{0:\\overline{2}|} \\approx 0{,}3673$, ${}_2E_0 \\approx 0{,}5442$, $A_{0:\\overline{2}|} \\approx 0{,}9116$."
+        interpretation: "La mixte paie toujours 1, au plus tard dans 2 ans : sa valeur est proche de $v^2 = 0{,}907$ et un peu au-dessus, car certains décès paient dès la date 1."
+        controles:
+          - "$v^2 \\le A_{0:\\overline{2}|} \\le v$ : $0{,}907 \\le 0{,}9116 \\le 0{,}952$."
+      - titre: "Exemple 3 · Vie entière : somme directe et récurrence"
+        enonce: "Même table jouet, 5 %. Calcule $A_0$ directement, puis avec $A_0 = v \\times (q_0 + p_0 \\times A_1)$."
+        raisonnement:
+          - "Directement : $A_0 = 0{,}1 \\times v + 0{,}3 \\times v^2 + 0{,}4 \\times v^3 + 0{,}2 \\times v^4 \\approx 0{,}0952 + 0{,}2721 + 0{,}3455 + 0{,}1645 = 0{,}8774$."
+          - "À l'âge 1 : $A_1 = \\frac{30}{90} \\times v + \\frac{40}{90} \\times v^2 + \\frac{20}{90} \\times v^3 \\approx 0{,}9125$."
+          - "Récurrence : $A_0 = v \\times (0{,}1 + 0{,}9 \\times 0{,}9125) \\approx 0{,}952381 \\times 0{,}9213 \\approx 0{,}8774$."
+        resultat: "$A_0 \\approx 0{,}8774$."
+        interpretation: "La récurrence dit : dans un an, soit le décès a eu lieu et on paie 1, soit l'assuré vit et le contrat vaut $A_1$."
+        controles:
+          - "Les ${}_{k|}q_0$ somment à 1 : $0{,}1 + 0{,}3 + 0{,}4 + 0{,}2 = 1$."
+  exercices_corriges:
+    exercices:
+      - titre: "Exercice 1 · Capital différé"
+        niveau: fondamental
+        enonce: "Un assuré a la probabilité 0,8 de vivre encore 10 ans. Taux 3 %. Quelle est la prime unique nette d'un capital différé de 50 000 € à 10 ans ?"
+        corrige:
+          - "$v^{10} = 1{,}03^{-10} \\approx 0{,}7441$."
+          - "${}_{10}E_x = 0{,}7441 \\times 0{,}8 \\approx 0{,}5953$."
+          - "Prime : $50\\,000 \\times 0{,}5953 \\approx 29\\,764$ €."
+        feedback: "Deux réductions : l'actualisation et le risque de ne pas toucher le capital."
+      - titre: "Exercice 2 · Temporaire d'un an"
+        niveau: fondamental
+        enonce: "$q_x = 0{,}02$, taux 4 %. Calcule $A^{1}_{x:\\overline{1}|}$ et la prime unique nette d'un capital décès de 100 000 € sur un an."
+        corrige:
+          - "$A^{1}_{x:\\overline{1}|} = v \\times q_x = \\frac{0{,}02}{1{,}04} \\approx 0{,}019231$."
+          - "Prime : $100\\,000 \\times 0{,}019231 \\approx 1\\,923{,}08$ €."
+        feedback: "Le capital est versé en fin d'année : on actualise d'un an."
+      - titre: "Exercice 3 · Mixte de 2 ans"
+        niveau: intermediaire
+        enonce: "$l_x = 1\\,000$, $l_{x+1} = 980$, $l_{x+2} = 950$ ; taux 5 %. Calcule $A^{1}_{x:\\overline{2}|}$, ${}_2E_x$ et $A_{x:\\overline{2}|}$."
+        corrige:
+          - "Décès : $d_x = 20$ et $d_{x+1} = 30$ ; $A^{1}_{x:\\overline{2}|} = \\frac{20 \\times v + 30 \\times v^2}{1\\,000} \\approx \\frac{19{,}05 + 27{,}21}{1\\,000} \\approx 0{,}0463$."
+          - "${}_2E_x = v^2 \\times 0{,}95 \\approx 0{,}8617$."
+          - "$A_{x:\\overline{2}|} \\approx 0{,}0463 + 0{,}8617 = 0{,}9079$."
+        feedback: "La mixte est presque un placement sûr sur 2 ans : la mortalité est faible."
+      - titre: "Exercice 4 · Vie entière différée"
+        niveau: intermediaire
+        enonce: "Table MK, 2,5 % : ${}_{10}E_{65} \\approx 0{,}4860$, $A_{75} \\approx 0{,}8304$ et $A^{1}_{65:\\overline{10}|} \\approx 0{,}3274$. Calcule ${}_{10|}A_{65}$, puis retrouve $A_{65}$."
+        corrige:
+          - "${}_{10|}A_{65} = {}_{10}E_{65} \\times A_{75} \\approx 0{,}4860 \\times 0{,}8304 \\approx 0{,}4036$."
+          - "$A_{65} = A^{1}_{65:\\overline{10}|} + {}_{10|}A_{65} \\approx 0{,}3274 + 0{,}4036 = 0{,}7310$."
+        feedback: "Une vie entière, c'est une temporaire puis une vie entière qui commence plus tard."
+      - titre: "Exercice 5 · Type examen : variance de la valeur actualisée"
+        niveau: avance
+        enonce: "Table jouet de l'exemple 2, taux 5 %, vie entière de capital 1 sur l'âge 0, avec $A_0 \\approx 0{,}8774$. Calcule ${}^{2}A_0$, puis l'écart type de $Z = v^{K_0 + 1}$."
+        corrige:
+          - "${}^{2}A_0 = 0{,}1 \\times v^2 + 0{,}3 \\times v^4 + 0{,}4 \\times v^6 + 0{,}2 \\times v^8 \\approx 0{,}7714$."
+          - "$\\mathrm{Var}(Z) = 0{,}7714 - 0{,}8774^2 \\approx 0{,}7714 - 0{,}7699 = 0{,}0015$."
+          - "Écart type : $\\sqrt{0{,}0015} \\approx 0{,}0387$."
+        feedback: "La variance est faible car le décès arrive forcément dans les 4 ans : la date varie peu."
+  applications_labs:
+    applications:
+      - titre: "Tarifer des contrats sur la table MK dans Excel et en Python"
+        contexte: "Actu-Basics Assurance, une entreprise fictive, tarifie un capital différé, une temporaire et une vie entière à 65 ans."
+        objectif: "Calculer ${}_{10}E_{65}$, $A^{1}_{65:\\overline{10}|}$ et $A_{65}$ à 2,5 %."
+        outils: [excel, python]
+        entrees:
+          - "Table MK de la séance 1 ; taux technique 2,5 %."
+        hypotheses:
+          - "Capital payé en fin d'année du décès ; table jusqu'à 116 ans."
+        procedure:
+          - "Dans Excel : âges en A, $l_x$ en B, $d_x$ = Bx moins la ligne suivante en C, $v^{k+1}$ en D, produit C × D divisé par $l_{65}$ en E ; la somme de E sur 10 lignes donne la temporaire, sur toute la table la vie entière."
+          - |
+            ```python
+            K, S, G, C = 1000450.59, 0.999106875782, 0.999549614043, 1.103798111448
+            l = lambda x: K * S ** x * G ** (C ** x)
+            v = 1 / 1.025
+            A65 = sum(v ** (k + 1) * (l(65 + k) - l(66 + k)) / l(65) for k in range(116 - 65))
+            print(round(v ** 10 * l(75) / l(65), 5), round(A65, 5))
+            ```
+        sorties:
+          - "${}_{10}E_{65} \\approx 0{,}48603$ et $A_{65} \\approx 0{,}73096$."
+        validation:
+          - "$A^{1}_{65:\\overline{10}|} + {}_{10}E_{65} \\times A_{75} = A_{65}$."
+        limites:
+          - "Le taux technique est fixé ici ; en pratique, il suit la réglementation et les placements."
+      - titre: "Sensibilité au taux technique"
+        contexte: "Un rentier demande pourquoi sa prime a augmenté quand les taux ont baissé."
+        objectif: "Comparer $A_{65}$ à 2,5 % et à 1 %."
+        outils: [sans-code]
+        entrees:
+          - "$A_{65} \\approx 0{,}7310$ à 2,5 % et $\\approx 0{,}8781$ à 1 %."
+        hypotheses:
+          - "Même table MK."
+        procedure:
+          - "Pour 100 000 € : $73\\,096$ € à 2,5 % contre $87\\,812$ € à 1 %."
+        sorties:
+          - "Environ 20 % de plus quand le taux passe de 2,5 % à 1 %."
+        validation:
+          - "Quand $i$ baisse, chaque $v^{k+1}$ monte, donc $A_x$ monte."
+        limites:
+          - "La table et les frais comptent aussi ; seul le taux change ici."
+  synthese_references:
+    memo:
+      - "APV = espérance du paiement actualisé, $v = \\frac{1}{1 + i}$."
+      - "${}_nE_x = v^n \\times {}_np_x$."
+      - "$A^{1}_{x:\\overline{n}|} = \\sum_{k=0}^{n-1} v^{k+1} \\times {}_{k|}q_x$ ; $A_x$ jusqu'à la fin de la table."
+      - "$A_{x:\\overline{n}|} = A^{1}_{x:\\overline{n}|} + {}_nE_x$ ; ${}_{n|}A_x = {}_nE_x \\times A_{x+n}$."
+      - "$\\mathrm{Var}\\left(v^{K_x + 1}\\right) = {}^{2}A_x - (A_x)^2$."
+    glossaire:
+      - {terme_fr: "Valeur actuelle actuarielle", terme_en: "Actuarial present value (APV)", definition: "Espérance de la valeur actualisée des paiements d'un contrat."}
+      - {terme_fr: "Capital différé", terme_en: "Pure endowment", definition: "Paiement à une date fixée si l'assuré est encore en vie."}
+      - {terme_fr: "Assurance temporaire décès", terme_en: "Term insurance", definition: "Paiement au décès s'il survient avant le terme."}
+      - {terme_fr: "Assurance vie entière", terme_en: "Whole life insurance", definition: "Paiement au décès, quel que soit le moment."}
+      - {terme_fr: "Assurance mixte", terme_en: "Endowment insurance", definition: "Paiement au décès avant le terme, ou au terme en cas de vie."}
+      - {terme_fr: "Prime unique nette", terme_en: "Net single premium", definition: "Capital multiplié par la valeur actuelle actuarielle."}
+    maitrise:
+      - "Je sais expliquer la valeur actuelle actuarielle comme une espérance."
+      - "Je sais calculer ${}_nE_x$."
+      - "Je sais calculer $A^{1}_{x:\\overline{n}|}$ et $A_x$."
+      - "Je sais décomposer une mixte et une vie entière différée."
+      - "Je sais calculer la variance de la valeur actualisée."
+    references:
+      - {titre: "Dickson, Hardy et Waters, Actuarial Mathematics for Life Contingent Risks, chapitre 4", detail: "Valeurs actuelles des assurances, temps discret et continu."}
+      - {titre: "SOA, examen FAM", detail: "Programme officiel de l'examen.", url: "https://www.soa.org/education/exam-req/edu-exam-fam/"}
+
 etapes:
+  - type: quiz
+    titre: "Test de positionnement"
+    minutes: 3
+    intro: "Trois questions pour vérifier les bases utiles à la séance. Une erreur ? Lis l'explication, elle suffit pour continuer."
+    questions:
+      - q: "Au taux de 5 %, combien vaut aujourd'hui 100 € payés dans 2 ans ?"
+        options: ["90,70 €", "90 €", "110,25 €"]
+        reponse: 0
+        pourquoi:
+          rappel: >-
+            Actualiser, c'est diviser par $(1 + i)$ pour chaque année d'attente (module A1).
+          formule: |-
+            \frac{100}{1{,}05^2} = \frac{100}{1{,}1025} \approx 90{,}70
+          exemple: >-
+            Contrôle : $90{,}70 \times 1{,}05^2 \approx 100$.
+          piege: >-
+            90 € retire deux fois 5 € sans composer ; 110,25 € capitalise au lieu d'actualiser.
+      - q: "$l_x = 1\\,000$, $l_{x+1} = 980$, $l_{x+2} = 950$. Quelle est la probabilité qu'une personne d'âge $x$ meure pendant la deuxième année ?"
+        options: ["0,03", "0,05", "0,0306"]
+        reponse: 0
+        pourquoi:
+          rappel: >-
+            Mourir pendant la deuxième année, c'est mourir entre $x + 1$ et $x + 2$ ; on compte ces décès parmi les $l_x$ vivants au départ (séance 1).
+          formule: |-
+            {}_{1|}q_x = \frac{l_{x+1} - l_{x+2}}{l_x} = \frac{30}{1\,000} = 0{,}03
+          exemple: >-
+            Sur 1 000 personnes, 20 meurent la première année et 30 la deuxième.
+          piege: >-
+            0,05 est ${}_2q_x$, le décès sur les deux ans ; 0,0306 est $q_{x+1} = 30 / 980$, qui suppose la personne déjà en vie à $x + 1$.
+      - q: "Un paiement de 1 a lieu à la date 1 avec la probabilité 0,5, sinon à la date 2. Avec $v = 0{,}9$, quelle est sa valeur actuelle moyenne ?"
+        options: ["0,855", "0,9", "0,81"]
+        reponse: 0
+        pourquoi:
+          rappel: >-
+            On actualise chaque issue, puis on fait la moyenne pondérée par les probabilités.
+          formule: |-
+            0{,}5 \times 0{,}9 + 0{,}5 \times 0{,}81 = 0{,}855
+          exemple: >-
+            C'est exactement le calcul d'une assurance décès : date aléatoire, montant connu.
+          piege: >-
+            0,9 et 0,81 ne gardent qu'une seule des deux dates.
+
   - type: video
     titre: "L'intuition en vidéo"
     minutes: 3
@@ -133,27 +394,88 @@ etapes:
 
   - type: code
     titre: "À toi de coder"
-    minutes: 8
-    intro: "Recopie ta fonction l(x) de la séance 1, puis écris les trois autres, sans IA. Les tests doivent tous passer."
+    minutes: 15
+    intro: >-
+      Tu vas faire calculer par Python, sur la table MK, un capital différé, une temporaire décès et une vie entière. Si
+      tu n'as jamais codé, lis d'abord le mode d'emploi ci-dessous : tout ce dont tu as besoin y est. Écris sans IA ; les
+      indices sont là si tu bloques.
     fichier: exercices/a3/s02_assurances.py
+    enonce:
+      - p: >-
+          Actu-Basics Assurance, une entreprise fictive, tarifie ses contrats vie avec la table MK de la séance 1 et un
+          taux technique de 2,5 % :
+      - donnees:
+          entetes: ['$x$', '65', '66', '67', '68']
+          lignes: [['$l_x$', '716 046', '695 175', '672 905', '649 211']]
+      - p: >-
+          Le fichier commence par les constantes de la table et la fonction <code>l(x)</code> : recopie le corps que tu as
+          écrit à la séance 1. Le facteur d'actualisation s'écrit <code>v = 1 / (1 + i)</code>, et le nombre de décès de
+          l'âge $x + k$ est <code>l(x + k) - l(x + k + 1)</code>.
+    fonctions:
+      - signature: "l(x)"
+        role: "Calcule $l_x$ par la loi de Makeham, comme à la séance 1."
+        recoit: "L'âge <code>x</code>."
+        renvoie: "Le nombre $k \\times s^x \\times g^{c^x}$."
+        exemple: "<code>l(65)</code> renvoie environ <code>716046</code>."
+      - signature: "pure_endowment(x, n, i)"
+        role: "Calcule le capital différé ${}_nE_x$."
+        recoit: "L'âge <code>x</code>, la durée <code>n</code> et le taux <code>i</code>."
+        renvoie: "Le nombre $v^n \\times \\frac{l_{x+n}}{l_x}$."
+        exemple: "<code>pure_endowment(65, 10, 0.025)</code> renvoie environ <code>0.48603</code>."
+      - signature: "term_insurance(x, n, i)"
+        role: "Calcule la temporaire décès $A^{1}_{x:\\overline{n}|}$, payée en fin d'année du décès."
+        recoit: "<code>x</code>, <code>n</code> et <code>i</code>."
+        renvoie: "Le nombre $\\sum_{k=0}^{n-1} v^{k+1} \\times \\frac{d_{x+k}}{l_x}$."
+        exemple: "<code>term_insurance(65, 10, 0.025)</code> renvoie environ <code>0.32737</code>."
+      - signature: "whole_life(x, i)"
+        role: "Calcule la vie entière $A_x$, temporaire jusqu'à la fin de la table."
+        recoit: "<code>x</code> et <code>i</code>."
+        renvoie: "Le nombre $A^{1}_{x:\\overline{\\omega - x}|}$."
+        exemple: "<code>whole_life(65, 0.025)</code> renvoie environ <code>0.73096</code>."
+    exemple:
+      texte: >-
+        Les mêmes calculs, entièrement résolus, sur la table jouet de l'exemple guidé 2 ($l_0 = 100$, $l_1 = 90$,
+        $l_2 = 60$, $l_3 = 20$, $l_4 = 0$) au taux de 5 %, rangée dans une liste.
+      python: |
+        toy = [100, 90, 60, 20, 0]     # toy[x] = l_x
+        i = 0.05
+        v = 1 / (1 + i)
+
+        def deaths(x):
+            """d_x = l_x - l_(x+1) dans la table jouet."""
+            return toy[x] - toy[x + 1]
+
+        # temporaire de 2 ans à l'âge 0 : k = 0 et k = 1
+        term = 0
+        for k in range(2):
+            term = term + v ** (k + 1) * deaths(0 + k) / toy[0]
+        print(term)                    # 0.3673...
+
+        endow = v ** 2 * toy[2] / toy[0]
+        print(endow, term + endow)     # 0.5442...  0.9115... : capital différé et mixte
+      explication:
+        - "Un décès dans l'année $k + 1$ est payé à la date $k + 1$ : d'où <code>v ** (k + 1)</code>, et non <code>v ** k</code>."
+        - "<code>range(2)</code> donne $k = 0$ et $k = 1$ : les deux années de la temporaire."
+        - "Pour la table MK, on remplace <code>toy[x]</code> par <code>l(x)</code> ; la vie entière va jusqu'à $k = \\omega - x - 1$, donc <code>range(OMEGA - x)</code>."
+        - "La vie entière est une temporaire de durée $\\omega - x$ : <code>whole_life</code> peut simplement appeler <code>term_insurance</code>."
     depart: |
       K, S, G, C, OMEGA = 1000450.59, 0.999106875782, 0.999549614043, 1.103798111448, 116
 
       def l(x):
           """Number of survivors at integer age x (copy your session 1 code)."""
-          raise NotImplementedError
+          raise NotImplementedError   # efface cette ligne et écris ton calcul
 
       def pure_endowment(x, n, i):
           """nE_x = v**n * l(x + n) / l(x)."""
-          raise NotImplementedError
+          raise NotImplementedError   # efface cette ligne et écris ton calcul
 
       def term_insurance(x, n, i):
           """A1_{x:n} = sum over k = 0 .. n-1 of v**(k+1) * d(x+k) / l(x), paid at the end of the year of death."""
-          raise NotImplementedError
+          raise NotImplementedError   # efface cette ligne et écris ton calcul
 
       def whole_life(x, i):
           """A_x: term insurance up to the end of the table (OMEGA)."""
-          raise NotImplementedError
+          raise NotImplementedError   # efface cette ligne et écris ton calcul
     tests:
       - {nom: '${}_{10}E_{65}$ vaut 0,48603 à 2,5 %', expr: "abs(pure_endowment(65, 10, 0.025) - 0.48603) < 0.00001"}
       - {nom: '$A^{1}_{65:\overline{10}|}$ vaut 0,32737 à 2,5 %', expr: "abs(term_insurance(65, 10, 0.025) - 0.32737) < 0.00001"}
@@ -161,9 +483,42 @@ etapes:
       - {nom: '$A_{65}$ vaut 0,73096 à 2,5 %', expr: "abs(whole_life(65, 0.025) - 0.73096) < 0.00001"}
       - {nom: 'Avec $i = 0$, ${}_{10}E_{65} = {}_{10}p_{65}$', expr: "abs(pure_endowment(65, 10, 0) - l(75) / l(65)) < 1e-12"}
       - {nom: '$A_x$ augmente quand le taux baisse', expr: "whole_life(65, 0.01) > whole_life(65, 0.025)"}
+    indices:
+      - "<code>l</code> : <code>return K * S ** x * G ** (C ** x)</code>, comme à la séance 1."
+      - "<code>pure_endowment</code> : <code>v = 1 / (1 + i)</code>, puis <code>v ** n * l(x + n) / l(x)</code>."
+      - "<code>term_insurance</code> : boucle sur <code>k in range(n)</code> en ajoutant <code>v ** (k + 1) * (l(x + k) - l(x + k + 1)) / l(x)</code>."
+      - "<code>whole_life</code> : <code>return term_insurance(x, OMEGA - x, i)</code>."
+    solution:
+      python: |
+        K, S, G, C, OMEGA = 1000450.59, 0.999106875782, 0.999549614043, 1.103798111448, 116
+
+        def l(x):
+            """Number of survivors at integer age x (copy your session 1 code)."""
+            return K * S ** x * G ** (C ** x)
+
+        def pure_endowment(x, n, i):
+            """nE_x = v**n * l(x + n) / l(x)."""
+            v = 1 / (1 + i)
+            return v ** n * l(x + n) / l(x)
+
+        def term_insurance(x, n, i):
+            """A1_{x:n} = sum over k = 0 .. n-1 of v**(k+1) * d(x+k) / l(x), paid at the end of the year of death."""
+            v = 1 / (1 + i)
+            total = 0
+            for k in range(n):
+                total = total + v ** (k + 1) * (l(x + k) - l(x + k + 1)) / l(x)
+            return total
+
+        def whole_life(x, i):
+            """A_x: term insurance up to the end of the table (OMEGA)."""
+            return term_insurance(x, OMEGA - x, i)
+      explication:
+        - "${}_{10}E_{65} \\approx 0{,}7812 \\times 0{,}6222 \\approx 0{,}48603$ ; avec $i = 0$, on retrouve ${}_{10}p_{65}$, un test le vérifie."
+        - "$A^{1}_{65:\\overline{10}|} \\approx 0{,}32737$ et $A_{65} \\approx 0{,}73096$ ; $A_{40} \\approx 0{,}46053$ est plus petit, car le décès arrive plus tard."
+        - "Contrôle : <code>term_insurance(65, 10, 0.025) + pure_endowment(65, 10, 0.025) * whole_life(75, 0.025)</code> redonne $A_{65}$."
 
   - type: vocabulaire
-    titre: "Vocabulary"
+    titre: "Vocabulaire anglais"
     minutes: 1
     intro: "Clique sur une carte : le terme anglais et une phrase d'entretien d'embauche."
     cartes:
