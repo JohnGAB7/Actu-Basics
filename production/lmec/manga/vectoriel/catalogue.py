@@ -431,6 +431,24 @@ def charge_totale(d: dict) -> int:
     return 4
 
 
+def ajustement_moments(d: dict) -> int:
+    """Méthode des moments sur un échantillon : `valeurs` (5 à 80 montants positifs), `classe` (largeur des classes
+    de l'histogramme), `xmax`. Étapes : données et moments ; exponentielle de même moyenne ; loi gamma ; carte."""
+    _exiger(d, "valeurs")
+    v = d["valeurs"]
+    if not (isinstance(v, list) and 5 <= len(v) <= 80 and all(isinstance(x, (int, float)) and x > 0 for x in v)):
+        raise PageInvalide("vecto ajustement_moments : valeurs, 5 à 80 montants positifs")
+    if len(set(v)) < 2:
+        raise PageInvalide("vecto ajustement_moments : valeurs pas toutes égales (variance nulle)")
+    c = d.get("classe")
+    if c is not None and not (isinstance(c, (int, float)) and c > 0):
+        raise PageInvalide("vecto ajustement_moments : classe positive")
+    xm = d.get("xmax")
+    if xm is not None and not (isinstance(xm, (int, float)) and xm > max(v)):
+        raise PageInvalide("vecto ajustement_moments : xmax au-delà du plus grand montant")
+    return 4
+
+
 def franchise_plafond(d: dict) -> int:
     """Franchise et plafond comme aires sous la courbe de survie d'une exponentielle : `moyenne`, `franchise`,
     `plafond` (facultatif, au-delà de la franchise), `frequence` (facultatif, nombre moyen de sinistres), `xmax`.
@@ -459,7 +477,7 @@ ANIMATIONS = {f.__name__: f for f in (axe_tronque, double_echelle, surface, puis
                                       fractionnement, perpetuite, amortissement, prix_rendement, arbre_bayes,
                                       binomiale_poisson, densite_survie, quantiles_rangs, quantile_cumule,
                                       dispersion, boite_moustaches, mediane_moyenne, grands_nombres, charge_totale,
-                                      franchise_plafond)}
+                                      franchise_plafond, ajustement_moments)}
 
 
 # ---------------------------------------------------------------- valeurs atypiques et comparaison de groupes (vidéo 10)
@@ -586,6 +604,10 @@ ANIMATIONS.update({f.__name__: f for f in (nuage_points, covariance_rectangles, 
 from .catalogue_exploration import EXPLORATION  # noqa: E402  (nettoyer un tableau, comparer deux groupes : fichier à part)
 
 ANIMATIONS.update(EXPLORATION)
+
+from .catalogue_lois import LOIS  # noqa: E402  (lois du khi-deux, de Student et de Fisher : fichier à part)
+
+ANIMATIONS.update(LOIS)
 
 
 def moyenne_ecart(valeurs) -> tuple[float, float]:
@@ -863,6 +885,10 @@ def parabole_signe(d: dict) -> int:
 
 
 ANIMATIONS.update({f.__name__: f for f in (carre_complete, paraboles_discriminant, parabole_signe)})
+
+from .catalogue_sondages import SONDAGES  # noqa: E402  (erreur standard et marge d'erreur : fichier à part)
+
+ANIMATIONS.update(SONDAGES)
 
 from .catalogue_sondage import SONDAGE  # noqa: E402  (non-réponse, calage, grappes, poids de réplication : fichier à part)
 
