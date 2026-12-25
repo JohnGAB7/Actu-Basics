@@ -6410,10 +6410,10 @@ Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, 
 
 **Commentaire épinglé** : `Your turn! 👇 The speech dragged (on / over) for two hours. Answer in the comments!`
 
-**Short, titre (YouTube)** : `The meeting was called off. / The meeting was put off until Monday. ✅ #english #shorts`
+**Short, titre (YouTube)** : `The meeting was put off: it will never take place. ❌ The meeting was called off. ✅ #english #shorts`
 **Short, légende (TikTok, Instagram, Facebook)**
 ```
-"The meeting was put off until Monday because it was cancelled." ❌ → "The meeting was called off. / The meeting was put off until Monday." ✅
+"The meeting was put off: it will never take place." ❌ → "The meeting was called off." ✅
 Put off = postpone; call off = cancel. Full lesson: link in bio.
 #learnenglish #englishgrammar #englishtips #B2English #upperintermediateenglish
 ```
@@ -10675,7 +10675,7 @@ Improve; ameliorate is very formal. Full lesson: link in bio.
 
 ### C1-290 — file du robot : à programmer par le fil Diffusion (après B2-220)
 
-**Titre YouTube et Facebook** : `C1 review and check | English C1 Lesson 290 (8 min)`
+**Titre YouTube et Facebook** : `C1 review and check | English C1 Lesson 290 (9 min)`
 
 **Description**
 ```
