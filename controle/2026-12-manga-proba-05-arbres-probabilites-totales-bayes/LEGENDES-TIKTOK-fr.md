@@ -12,7 +12,7 @@ Bus 0,7 (retard 0,2), taxi 0,3 (retard 0,1). On multiplie le long des chemins : 
 
 #probabilites #arbre #maths #bac
 
-## Short 3 · Risque global : 7,8 %, pas 25 % (59 s)
+## Short 3 · Risque global : 7,8 %, pas 25 % (60 s)
 
 40 % perso (5 %), 35 % livraisons (8 %), 25 % passagers (12 %). Chaque taux pèse le poids de son groupe : 0,02 + 0,028 + 0,03 = 0,078. Additionner les taux donnerait 25 % : faux ! Entreprise fictive. Cours complet : lien dans la bio.
 
