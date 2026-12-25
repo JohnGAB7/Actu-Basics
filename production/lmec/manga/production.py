@@ -317,6 +317,8 @@ def produire(chemin: Path, args, config_tts: dict, cache_dir: Path, resume: list
     if brut["validation"]["statut"] != "valide":
         (bloquants if args.mode == "final" else avert).append("Fiche en brouillon : non validée par JG")
     avert += controler_produits(brut)
+    avert += [f"pages[{i}] ({l}) : {a}" for i, page in enumerate(brut["pages"]) for l in langues
+              for a in construire(page, l).alertes]
     if getattr(args, "verifier", False):
         for a in avert[1:] if avert and avert[0].startswith("Fiche en brouillon") else avert:
             print(f"⚠️ {a}")

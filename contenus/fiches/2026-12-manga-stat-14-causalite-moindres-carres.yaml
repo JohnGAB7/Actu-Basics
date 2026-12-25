@@ -399,11 +399,26 @@ pages:
     titre: {fr: "DÉMONSTRATION 1", en: "PROOF 1"}
     sous_titre: {fr: "couper le résidu en deux", en: "splitting the residual"}
     enonce: {fr: "La pente a est fixée. On cherche le meilleur b.", en: "The slope a is fixed. We look for the best b."}
+    but: 'b=\bar{y}-a\times\bar{x}'
+    termes: [{tex: 'z_i-\bar{z}', couleur: bleu}, {tex: '\bar{z}-b', couleur: orange}]
     lignes:
       - {tex: 'z_i=y_i-a\times x_i'}
-      - {tex: 'y_i-(a\times x_i+b)=(y_i-a\times x_i)-b=z_i-b'}
+      - {tex: ['y_i-(a\times x_i+b)', '=(y_i-a\times x_i)-b=z_i-b']}
       - {tex: 'z_i-b=(z_i-\bar{z})+(\bar{z}-b)'}
-      - {tex: '(z_i-b)^2=(z_i-\bar{z})^2+2\times(z_i-\bar{z})\times(\bar{z}-b)+(\bar{z}-b)^2'}
+      - {tex: ['(z_i-b)^2=(z_i-\bar{z})^2', '+2\times(z_i-\bar{z})\times(\bar{z}-b)+(\bar{z}-b)^2']}
+    largeur_croquis: 400
+    croquis:                                    # même pente a, plusieurs hauteurs b : laquelle passe le mieux ?
+      - {forme: axes, a: [0, 0.3]}
+      - {forme: cercle, centre: [18, 24], rayon: 2.5, plein: true, a: [0, 0.4]}
+      - {forme: cercle, centre: [36, 34], rayon: 2.5, plein: true, a: [0, 0.43]}
+      - {forme: cercle, centre: [54, 70], rayon: 2.5, plein: true, a: [0, 0.46]}
+      - {forme: cercle, centre: [72, 62], rayon: 2.5, plein: true, a: [0, 0.49]}
+      - {forme: cercle, centre: [88, 82], rayon: 2.5, plein: true, a: [0, 0.52]}
+      - {forme: segment, de: [5, 32], vers: [80, 95], pointille: true, a: [0, 0.65]}
+      - {forme: segment, de: [22, 5], vers: [98, 69], pointille: true, a: [0, 0.75]}
+      - {forme: segment, de: [5, 13], vers: [98, 91], couleur: jaune, a: [0, 0.88]}
+      - {forme: segment, de: [54, 54], vers: [54, 70], couleur: orange, a: [2, 0.1]}
+      - {forme: texte, texte: {fr: "résidu", en: "residual"}, position: [26, 84], couleur: orange, a: [2, 0.15]}
     voix:
       fr: ["Démontrons cette formule en trois temps, sans aucune dérivée. D'abord, on fixe la pente a, et on cherche le meilleur b.",
            "Pour chaque point, on pose z égale y moins a fois x. C'est un simple nom, pour alléger l'écriture.",
@@ -420,10 +435,13 @@ pages:
     titre: {fr: "DÉMONSTRATION 1", en: "PROOF 1"}
     sous_titre: {fr: "la droite passe par le point moyen", en: "the line passes through the mean point"}
     enonce: {fr: "On additionne ces carrés sur les n points.", en: "We add these squares over the n points."}
+    but: 'b=\bar{y}-a\times\bar{x}'
+    termes: [{tex: 'z_i-\bar{z}', couleur: bleu}, {tex: '\bar{z}-b', couleur: orange}]
     lignes:
-      - {tex: 'S=\sum(z_i-\bar{z})^2+2\times(\bar{z}-b)\times\sum(z_i-\bar{z})+n\times(\bar{z}-b)^2'}
-      - {tex: '\sum(z_i-\bar{z})=\sum z_i-n\times\bar{z}=n\times\bar{z}-n\times\bar{z}=0'}
-      - {tex: 'S=\sum(z_i-\bar{z})^2+n\times(\bar{z}-b)^2'}
+      - tex: 'S=\sum(z_i-\bar{z})^2+2\times(\bar{z}-b)\times\sum(z_i-\bar{z})+n\times(\bar{z}-b)^2'
+        barre: [{tex: '+2\times(\bar{z}-b)\times\sum(z_i-\bar{z})', a: [3, 0.02]}]
+      - {tex: '\sum(z_i-\bar{z})=\sum z_i-n\times\bar{z}=n\times\bar{z}-n\times\bar{z}=0', note: {fr: "vidéo 7", en: "video 7"}}
+      - {tex: 'S=\sum(z_i-\bar{z})^2+n\times(\bar{z}-b)^2', a: [3, 0.12], note: {fr: "nul si b = moyenne des z", en: "zero if b = mean of the z"}}
       - {tex: '\bar{z}=\left(\sum y_i-a\times\sum x_i\right)\div n=\bar{y}-a\times\bar{x}'}
       - {tex: 'b=\bar{z}=\bar{y}-a\times\bar{x}', encadre: true}
     voix:
@@ -444,10 +462,12 @@ pages:
     titre: {fr: "DÉMONSTRATION 2", en: "PROOF 2"}
     sous_titre: {fr: "le résidu selon la pente", en: "the residual as a function of the slope"}
     enonce: {fr: "On remplace b. Écarts aux moyennes : u pour x, v pour y.", en: "We replace b. Deviations from the means: u for x, v for y."}
+    termes: [{tex: 'y_i-\bar{y}', couleur: orange}, {tex: 'v_i', couleur: orange}, {tex: 'v_i^2', couleur: orange},
+             {tex: 'x_i-\bar{x}', couleur: bleu}, {tex: 'u_i', couleur: bleu}, {tex: 'u_i^2', couleur: bleu}]
     lignes:
       - {tex: 'y_i-(a\times x_i+b)=y_i-a\times x_i-\bar{y}+a\times\bar{x}'}
       - {tex: '=(y_i-\bar{y})-a\times(x_i-\bar{x})=v_i-a\times u_i'}
-      - {tex: '(v_i-a\times u_i)^2=v_i^2-2\times a\times u_i\times v_i+a^2\times u_i^2'}
+      - {tex: '(v_i-a\times u_i)^2=v_i^2-2\times a\times u_i\times v_i+a^2\times u_i^2', note: {fr: "carré d'une différence", en: "square of a difference"}}
     voix:
       fr: ["Deuxième temps, la pente. On note u l'écart de x à sa moyenne, et v l'écart de y à sa moyenne.",
            "Dans le résidu, on remplace b par la valeur trouvée, la moyenne de y moins a fois la moyenne de x. Attention aux signes, moins par moins donne plus.",
@@ -462,10 +482,14 @@ pages:
     titre: {fr: "DÉMONSTRATION 2", en: "PROOF 2"}
     sous_titre: {fr: "la somme selon la pente", en: "the sum as a function of the slope"}
     enonce: {fr: "On additionne sur les n points, puis on divise par n.", en: "We add over the n points, then we divide by n."}
+    termes: [{tex: '\sum v_i^2', couleur: orange}, {tex: '\dfrac{\sum v_i^2}{n}', couleur: orange}, {tex: '\sigma_y^2', couleur: orange},
+             {tex: '\sum(u_i\times v_i)', couleur: jaune}, {tex: '\dfrac{\sum(u_i\times v_i)}{n}', couleur: jaune},
+             {tex: '\mathrm{cov}(x,y)', couleur: jaune},
+             {tex: '\sum u_i^2', couleur: bleu}, {tex: '\dfrac{\sum u_i^2}{n}', couleur: bleu}, {tex: '\sigma_x^2', couleur: bleu}]
     lignes:
       - {tex: 'S=\sum v_i^2-2\times a\times\sum(u_i\times v_i)+a^2\times\sum u_i^2'}
       - {tex: '\dfrac{S}{n}=\dfrac{\sum v_i^2}{n}-2\times a\times\dfrac{\sum(u_i\times v_i)}{n}+a^2\times\dfrac{\sum u_i^2}{n}'}
-      - {tex: '\dfrac{S}{n}=\sigma_y^2-2\times a\times\mathrm{cov}(x,y)+a^2\times\sigma_x^2'}
+      - {tex: '\dfrac{S}{n}=\sigma_y^2-2\times a\times\mathrm{cov}(x,y)+a^2\times\sigma_x^2', note: {fr: "vidéos 9 et 13", en: "videos 9 and 13"}}
     voix:
       fr: ["On additionne maintenant sur les n points, pour retrouver la somme S.",
            "Le nombre a est le même pour tous les points. Il sort donc des sommes, et il en reste trois.",
@@ -480,6 +504,7 @@ pages:
     titre: {fr: "DÉMONSTRATION 2", en: "PROOF 2"}
     sous_titre: {fr: "la meilleure pente", en: "the best slope"}
     enonce: {fr: "On appelle k la covariance divisée par la variance de x.", en: "We call k the covariance divided by the variance of x."}
+    termes: [{tex: 'a^2-2\times a\times k', couleur: orange}, {tex: '(a-k)^2', couleur: orange}]
     lignes:
       - {tex: '\mathrm{cov}(x,y)=k\times\sigma_x^2'}
       - {tex: 'S\div n=\sigma_x^2\times(a^2-2\times a\times k)+\sigma_y^2'}
@@ -512,10 +537,13 @@ pages:
     titre: {fr: "DÉMONSTRATION 3", en: "PROOF 3"}
     sous_titre: {fr: "la pente à partir de r", en: "the slope from r"}
     enonce: {fr: "On part de la définition de r, vue dans la vidéo 13.", en: "We start from the definition of r, seen in video 13."}
+    termes: [{tex: '\mathrm{cov}(x,y)', couleur: orange}, {tex: 'r\times\sigma_x\times\sigma_y', couleur: orange}]
+    pose_finale: john-joie
     lignes:
       - {tex: 'r=\dfrac{\mathrm{cov}(x,y)}{\sigma_x\times\sigma_y}\qquad\mathrm{cov}(x,y)=r\times\sigma_x\times\sigma_y'}
-      - {tex: 'a=\dfrac{\mathrm{cov}(x,y)}{\sigma_x^2}=\dfrac{r\times\sigma_x\times\sigma_y}{\sigma_x\times\sigma_x}'}
-      - {tex: 'a=r\times\dfrac{\sigma_y}{\sigma_x}', encadre: true}
+      - tex: 'a=\dfrac{\mathrm{cov}(x,y)}{\sigma_x^2}=\dfrac{r\times\sigma_x\times\sigma_y}{\sigma_x\times\sigma_x}'
+        barre: [{tex: '\sigma_x', rang: 0, a: [3, 0.03]}, {tex: '\sigma_x', rang: 1, a: [3, 0.08]}]
+      - {tex: 'a=r\times\dfrac{\sigma_y}{\sigma_x}', encadre: true, a: [3, 0.25]}
     voix:
       fr: ["Troisième temps, la pente écrite avec la corrélation.",
            "Dans la vidéo treize, on a défini r. C'est la covariance, divisée par le produit des deux écarts-types. On multiplie les deux côtés par ce produit. La covariance est égale à r, fois l'écart-type de x, fois l'écart-type de y.",
