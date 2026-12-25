@@ -898,6 +898,38 @@ def grands_nombres(d: dict) -> int:
     return 4
 
 
+def _loi_conv(z, cle):
+    if not isinstance(z, dict) or z.get("loi") not in ("uniforme", "exponentielle"):
+        raise PageInvalide(f"vecto convolution : « {cle} » = {{loi: uniforme, a, b}} ou {{loi: exponentielle, lambda}}")
+    if z["loi"] == "uniforme":
+        a, b = z.get("a"), z.get("b")
+        if not all(isinstance(v, (int, float)) and not isinstance(v, bool) for v in (a, b)) or not 0 <= a < b <= 20:
+            raise PageInvalide(f"vecto convolution : « {cle} » uniforme sur [a, b], 0 <= a < b <= 20")
+        return a, b
+    lam = z.get("lambda")
+    if not isinstance(lam, (int, float)) or isinstance(lam, bool) or not 0.05 <= lam <= 10:
+        raise PageInvalide(f"vecto convolution : « {cle} » exponentielle avec lambda de 0,05 à 10")
+    return 0, 4.5 / lam
+
+
+def convolution(d: dict) -> int:
+    """Densité de S = X + Y (X et Y indépendantes, « x » et « y » : {loi: uniforme, a, b} ou {loi: exponentielle,
+    lambda}) par la convolution f_S(s) = intégrale de f_X(x) f_Y(s - x) dx : les deux densités ; la densité de Y
+    retournée et décalée en « s » (1 à 3 valeurs, la première détaillée), l'aire du produit dorée et le point
+    (s, f_S(s)) ; balayage de s qui trace f_S ; [« formule » : écriture LaTeX du résultat]. Étapes : densités ;
+    retournement en s ; balayage ; [formule]."""
+    _exiger(d, "x", "y", "s")
+    ax, bx = _loi_conv(d["x"], "x")
+    ay, by = _loi_conv(d["y"], "y")
+    s = d["s"]
+    if (not isinstance(s, list) or not 1 <= len(s) <= 3
+            or not all(isinstance(v, (int, float)) and not isinstance(v, bool) and ax + ay < v < bx + by for v in s)):
+        raise PageInvalide("vecto convolution : « s » liste de 1 à 3 valeurs dans le support de X + Y")
+    if "formule" in d and (not isinstance(d["formule"], str) or not d["formule"].strip()):
+        raise PageInvalide("vecto convolution : « formule » LaTeX non vide")
+    return 4 if "formule" in d else 3
+
+
 ANIMATIONS = {f.__name__: f for f in (axe_tronque, double_echelle, surface, puissances_10, somme, ecarts_moyenne,
                                        fraction_grille, histogramme, evenements, deux_des, frequence, arbre_choix,
                                        cases_choix, venn, anniversaires, tableau_croise, arbre_proba, loi_discrete,
@@ -905,4 +937,4 @@ ANIMATIONS = {f.__name__: f for f in (axe_tronque, double_echelle, surface, puis
                                        esperance_totale, repartition, fgm, integrale_double, ordre, paiement,
                                        portefeuille, croissance, actualisation, fractionnement, perpetuite,
                                        amortissement, prix_rendement, arbre_bayes, binomiale_poisson,
-                                       mediane_moyenne, densite_survie, grands_nombres)}
+                                       mediane_moyenne, densite_survie, grands_nombres, convolution)}

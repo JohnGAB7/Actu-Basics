@@ -1,0 +1,504 @@
+# Parcours probabilités, vidéo 23 (suite proposée le 24/12/2026 après la vidéo 20, réservée sur l'issue #88) :
+# « Somme de deux variables continues : la convolution ».
+# Écrite le 25/12/2026 par le fil « Produire la suite du Parcours probabilités ». Validée d'office une fois bien
+# produite (DEC-101).
+# Compétences (examen P, lois jointes) : densité d'une somme de deux variables continues indépendantes par la
+# convolution (formule démontrée depuis la fonction de répartition ; bornes d'intégration lues sur les supports ;
+# cas uniformes et exponentiels) ; méthode de la fonction de répartition pour une fonction de deux variables
+# (rapport Y/X), par une intégrale double sur une région.
+# Prérequis : vidéo 9 (densité, primitives) ; vidéo 14 (fonction de répartition, F' = f, dérivée d'une fonction
+# composée) ; vidéo 16 (densité jointe, intégrale double, indépendance : densité jointe = produit) ; vidéo 22
+# (loi gamma, survie pour une forme entière).
+# Format étudiant : 2 chapitres, définitions formelles puis explication simple, démonstration au tableau,
+# exemples résolus, erreurs fréquentes, exercices gradués jusqu'au type examen P, synthèse = accroche (DEC-067),
+# résumé, question au public, appel à l'action au tutoiement, salutations et « À suivre » (DEC-057).
+# Signe de multiplication : × ou point selon ce qui convient le mieux (JG, 24/12/2026).
+# Montants fictifs. Actu-Basics Assurance / Insurance : entreprise fictive, annoncée comme telle.
+# Images : toutes déjà dans la banque (DEC-055) : plan animé bureau-matin ; décors bureau-assurance,
+# salle-de-classe, bibliotheque ; objets chronometre, calculatrice, dossiers-sinistres. Sons : bureau,
+# salle-de-classe.
+# Animations vectorielles : convolution (nouvelle), deux fois ; integrale_double.
+id: 2026-12-manga-proba-23-convolution-fonctions-de-deux-variables
+type_fiche: manga
+langues: [fr, en]
+competence:
+  fr: "Calculer la densité de la somme de deux variables continues indépendantes par la convolution, en posant les bonnes bornes, et la loi d'une fonction de deux variables par la méthode de la fonction de répartition"
+  en: "Compute the density of the sum of two independent continuous variables by convolution, with the right bounds, and the distribution of a function of two variables with the distribution function method"
+validation:
+  statut: brouillon
+
+editions:
+  fr:
+    titre: "Somme de deux variables continues : la convolution | Parcours probabilités 23"
+    miniature: "X + Y : QUELLE DENSITÉ ?"
+    description: >-
+      Vingt-troisième épisode du Parcours probabilités, du niveau bac jusqu'aux examens d'actuariat. Deux
+      réparations indépendantes durent chacune entre 0 et 1 heure, uniformément : quelle chance que les deux
+      tiennent en une heure et demie ? Deux sinistres indépendants, de moyennes 1 000 et 2 000 euros : quelle
+      chance que leur total dépasse 2 000 euros ? Tu apprends la convolution, la densité d'une somme, démontrée au
+      tableau et animée en direct : la densité de Y se retourne, glisse, et la courbe de la somme se dessine. Puis
+      la méthode de la fonction de répartition pour une fonction de deux variables, comme un rapport. Exemples
+      chez Actu-Basics Assurance, une entreprise fictive. Définitions formelles, démonstrations écrites à la main,
+      animations vectorielles, erreurs fréquentes et exercices corrigés jusqu'au type examen P. J'ai construit ce
+      cours pour qu'un élève de terminale puisse aller, marche après marche, jusqu'à l'examen P des actuaires.
+    hashtags: ["#probabilites", "#convolution", "#densite", "#examenP", "#actuariat"]
+  en:
+    titre: "Sum of two continuous variables: convolution | Probability path 23"
+    miniature: "X + Y: WHICH DENSITY?"
+    description: >-
+      Twenty-third episode of the Probability path, from high school to actuarial exams. Two independent repairs
+      each last between 0 and 1 hour, uniformly: what is the chance that both fit within an hour and a half? Two
+      independent claims, with means 1,000 and 2,000 dollars: what is the chance that their total exceeds 2,000
+      dollars? You learn convolution, the density of a sum, proven on the board and animated live: the density of
+      Y flips, slides, and the curve of the sum draws itself. Then the distribution function method for a function
+      of two variables, such as a ratio. Examples at Actu-Basics Insurance, a fictional company. Formal
+      definitions, handwritten proofs, vector animations, common mistakes and solved exercises up to Exam P level.
+      I built this course so that a high school student can climb, step by step, all the way to the actuarial
+      Exam P.
+    hashtags: ["#probability", "#convolution", "#density", "#SOAExamP", "#actuarial"]
+
+pages:
+  # ------------------------------------------------------------------ ouverture
+  - type: scene
+    decor_video: bureau-matin
+    ambiance: bureau
+    bruitages: [{nom: jingle, a: [-1, 0.0], volume: 2.5}]
+    pause_debut: 3.0
+    opacite_decor: 0.65
+    profondeur: 30
+    objets: [{nom: chronometre, x: 980, y: 640, hauteur: 220, anim: trace, a: [1, 0.2]}]
+    persos: [{nom: john-presente, x: 330, hauteur: 560}, {nom: lina-reflechie, x: 1600, hauteur: 540, a: [1, 0.0]}]
+    bulles:
+      - {texte: {fr: "Les deux en 1 h 30 ?", en: "Both within 1.5 hours?"}, x: 1280, y: 230, largeur: 420, a: [2, 0.2], queue: [0.8, 1.2]}
+    cartouche: {texte: {fr: "X et Y indépendantes, uniformes sur [0, 1] : P(X + Y < 1,5) ? Sinistres indépendants exponentiels de moyennes 1 et 2 (milliers d'euros) : P(total > 2) ?", en: "X and Y independent, uniform on [0, 1]: P(X + Y < 1.5)? Independent exponential claims with means 1 and 2 (thousands of dollars): P(total > 2)?"}, a: [3, 0.3]}
+    voix:
+      fr: ["Bonjour et bienvenue dans le Parcours probabilités d'Actu-Basics ! Voici la vingt-troisième vidéo du parcours, sur la densité d'une somme de deux variables continues, la convolution.",
+           "Chez Actu-Basics Assurance, une entreprise fictive, un sinistre automobile demande deux interventions indépendantes, l'expertise puis la réparation. Chacune dure entre zéro et une heure, de façon uniforme.",
+           "Lina se demande quelle est la loi de la durée totale. Additionner deux variables, c'est facile pour l'espérance. Mais pour la densité ?",
+           "À la fin de cette vidéo, tu sauras résoudre cette question d'examen. Quelle est la probabilité que les deux interventions tiennent en moins d'une heure et demie ? Et si deux sinistres indépendants suivent des lois exponentielles de moyennes mille et deux mille euros, quelle est la probabilité que leur total dépasse deux mille euros ?"]
+      en: ["Hello and welcome to the Actu-Basics Probability path! This is the twenty-third video of the path, about the density of a sum of two continuous variables, convolution.",
+           "At Actu-Basics Insurance, a fictional company, a car claim requires two independent steps, the assessment then the repair. Each one lasts between zero and one hour, uniformly.",
+           "Lina wonders what the distribution of the total duration is. Adding two variables is easy for the mean. But what about the density?",
+           "By the end of this video, you will solve this exam question. What is the probability that both steps fit within an hour and a half? And if two independent claims follow exponential distributions with means one thousand and two thousand dollars, what is the probability that their total exceeds two thousand dollars?"]
+
+  - type: scene
+    decor: bibliotheque
+    opacite_decor: 0.35
+    persos: [{nom: cubo-face, x: 960, hauteur: 520}]
+    bulles: [{texte: {fr: "Prérequis : vidéos 14, 16 et 22 !", en: "Prerequisites: videos 14, 16 and 22!"}, x: 960, y: 230, largeur: 680, a: [0, 0.2]}]
+    voix:
+      fr: ["Pour suivre cet épisode, tu as besoin de la fonction de répartition de la vidéo quatorze, des densités jointes et des intégrales doubles de la vidéo seize, et de la loi gamma de la vidéo vingt-deux. Nous les rappellerons à chaque fois."]
+      en: ["To follow this episode, you need the distribution function of video fourteen, the joint densities and double integrals of video sixteen, and the gamma distribution of video twenty-two. We will recall them each time."]
+
+  - type: scene
+    titre: {fr: "AU PROGRAMME", en: "WHAT YOU WILL LEARN"}
+    x_liste: 880
+    liste:
+      - {texte: {fr: "La convolution : densité d'une somme", en: "Convolution: the density of a sum"}, a: [1, 0.0]}
+      - {texte: {fr: "Au-delà des sommes : la répartition", en: "Beyond sums: the distribution function"}, a: [2, 0.0]}
+    persos: [{nom: cubo-tableau, x: 370, hauteur: 340}]
+    voix:
+      fr: ["Voici les deux chapitres de cet épisode.",
+           "Un, la convolution, la formule qui donne la densité de la somme de deux variables indépendantes.",
+           "Deux, la méthode de la fonction de répartition, qui marche pour toute fonction de deux variables, par exemple un rapport."]
+      en: ["Here are the two chapters of this episode.",
+           "One, convolution, the formula that gives the density of the sum of two independent variables.",
+           "Two, the distribution function method, which works for any function of two variables, for example a ratio."]
+
+  # ------------------------------------------------------------------ chapitre 1 · convolution
+  - type: scene
+    titre: {fr: "CHAPITRE 1", en: "CHAPTER 1"}
+    sous_titre: {fr: "la convolution", en: "convolution"}
+    decor: salle-de-classe
+    decor_trace: true
+    ambiance: salle-de-classe
+    profondeur: 24
+    objets: [{nom: calculatrice, x: 1000, y: 650, hauteur: 190, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: john-prof-presente, x: 330, hauteur: 560}, {nom: marvette-reflechie, x: 1600, hauteur: 560, a: [1, 0.0]}]
+    bulles: [{texte: {fr: "On additionne les densités ?", en: "Do we add the densities?"}, x: 1280, y: 240, largeur: 440, a: [1, 0.2]}]
+    voix:
+      fr: ["Chapitre un. À la fin de ce chapitre, tu sauras calculer la densité d'une somme. Marvette propose d'additionner les deux densités. John lui montre que cela ne peut pas marcher.",
+           "Deux densités uniformes sur zéro un ont chacune une aire égale à un. Leur somme aurait une aire égale à deux, ce n'est pas une densité. Il faut une autre opération, la convolution."]
+      en: ["Chapter one. By the end of this chapter, you will be able to compute the density of a sum. Marvette suggests adding the two densities. John shows her that this cannot work.",
+           "Two uniform densities on zero one each have an area equal to one. Their sum would have an area equal to two, so it is not a density. We need another operation, convolution."]
+
+  - type: definition
+    style: tableau
+    perso_parle: false
+    titre: {fr: "THÉORÈME", en: "THEOREM"}
+    sous_titre: {fr: "la convolution", en: "convolution"}
+    hypotheses:
+      fr: "Soient X et Y deux variables aléatoires indépendantes, de densités f_X et f_Y. Alors S = X + Y a une densité,\ndonnée pour tout réel s par :"
+      en: "Let X and Y be two independent random variables, with densities f_X and f_Y. Then S = X + Y has a density,\ngiven for every real s by:"
+    formule: 'f_S(s)=\int_{-\infty}^{+\infty}f_X(x)\times f_Y(s-x)\,dx'
+    lecture: {fr: "X vaut x, et Y doit valoir s - x : on additionne sur toutes les valeurs de x", en: "X equals x, and Y must equal s - x: we add over all values of x"}
+    voix:
+      fr: ["Théorème. Soient X et Y deux variables aléatoires indépendantes, de densités f X et f Y. Alors la somme S égale X plus Y a une densité. Pour tout réel s, f S de s est l'intégrale de f X de x, fois f Y de s moins x, pour x de moins l'infini à plus l'infini. On l'appelle le produit de convolution des deux densités.",
+           "En clair, pour que la somme vaille s, il faut que X vaille un certain x, et que Y vaille exactement le reste, s moins x. On multiplie les deux densités, car les variables sont indépendantes, et l'on additionne sur toutes les façons de partager s."]
+      en: ["Theorem. Let X and Y be two independent random variables, with densities f X and f Y. Then the sum S equal to X plus Y has a density. For every real s, f S of s is the integral of f X of x, times f Y of s minus x, for x from minus infinity to plus infinity. It is called the convolution of the two densities.",
+           "Put simply, for the sum to equal s, X must equal some value x, and Y must equal exactly the rest, s minus x. We multiply the two densities, because the variables are independent, and we add over all the ways of splitting s."]
+
+  - type: demonstration
+    titre: {fr: "DÉMONSTRATION", en: "PROOF"}
+    sous_titre: {fr: "de la répartition à la densité", en: "from the distribution function to the density"}
+    enonce: {fr: "Indépendance : la densité jointe est f_X(x) × f_Y(y) (vidéo 16).", en: "Independence: the joint density is f_X(x) × f_Y(y) (video 16)."}
+    lignes:
+      - {tex: 'F_S(s)=P(X+Y\leq s)=\int_{-\infty}^{+\infty}\left(\int_{-\infty}^{s-x}f_Y(y)\,dy\right)\times f_X(x)\,dx'}
+      - {tex: 'F_S(s)=\int_{-\infty}^{+\infty}f_X(x)\times F_Y(s-x)\,dx'}
+      - {tex: '\dfrac{d}{ds}\,F_Y(s-x)=f_Y(s-x)\times 1'}
+      - {tex: 'f_S(s)=F_S^{\prime}(s)=\int_{-\infty}^{+\infty}f_X(x)\times f_Y(s-x)\,dx', encadre: true}
+    croquis:
+      - {forme: segment, de: [8, 88], vers: [92, 88], couleur: blanc}
+      - {forme: segment, de: [8, 88], vers: [8, 12], couleur: blanc}
+      - {forme: segment, de: [8, 22], vers: [70, 88], couleur: jaune}
+      - {forme: texte, texte: {fr: "x + y = s", en: "x + y = s"}, position: [55, 50]}
+      - {forme: texte, texte: {fr: "X + Y < s", en: "X + Y < s"}, position: [24, 70]}
+    voix:
+      fr: ["Démonstration au tableau. On part de la fonction de répartition de S, comme dans la vidéo quatorze. Les variables sont indépendantes, donc, d'après la vidéo seize, leur densité jointe est le produit f X de x fois f Y de y.",
+           "La probabilité que X plus Y ne dépasse pas s est l'intégrale double de la densité jointe sur la région sous la droite x plus y égale s. Pour chaque x fixé, y va de moins l'infini jusqu'à s moins x.",
+           "L'intégrale intérieure, l'intégrale de f Y de moins l'infini à s moins x, c'est par définition la fonction de répartition de Y, prise en s moins x.",
+           "On dérive par rapport à s. Dans l'intégrale, seul F Y de s moins x dépend de s. D'après la vidéo quatorze, la dérivée de F Y est f Y, et la dérivée d'une fonction composée ajoute un facteur égal à la dérivée de s moins x par rapport à s, c'est-à-dire un.",
+           "La densité de S est la dérivée de sa fonction de répartition. On obtient l'intégrale de f X de x fois f Y de s moins x. C'est démontré."]
+      en: ["Proof on the board. We start from the distribution function of S, as in video fourteen. The variables are independent, so, from video sixteen, their joint density is the product f X of x times f Y of y.",
+           "The probability that X plus Y does not exceed s is the double integral of the joint density over the region below the line x plus y equals s. For each fixed x, y goes from minus infinity up to s minus x.",
+           "The inner integral, the integral of f Y from minus infinity to s minus x, is by definition the distribution function of Y, taken at s minus x.",
+           "We differentiate with respect to s. In the integral, only F Y of s minus x depends on s. From video fourteen, the derivative of F Y is f Y, and the chain rule adds a factor equal to the derivative of s minus x with respect to s, that is one.",
+           "The density of S is the derivative of its distribution function. We get the integral of f X of x times f Y of s minus x. It is proven."]
+
+  - type: vecto
+    titre: {fr: "EXEMPLE 1.1", en: "EXAMPLE 1.1"}
+    sous_titre: {fr: "deux durées uniformes", en: "two uniform durations"}
+    animation: convolution
+    donnees:
+      x: {loi: uniforme, a: 0, b: 1}
+      y: {loi: uniforme, a: 0, b: 1}
+      s: [0.6, 1.4]
+      formule: 'f_S(s)=s\ \ (0\leq s\leq 1)\qquad f_S(s)=2-s\ \ (1\leq s\leq 2)'
+    etapes: [[0, 0.3], [1, 0.3], [3, 0.3], [4, 0.6]]
+    perso: john-prof-montre
+    bulle: {fr: "Un triangle !", en: "A triangle!"}
+    a_bulle: [4, 0.9]
+    voix:
+      fr: ["Exemple résolu. En haut, les deux densités uniformes sur zéro un, celle de X en bleu et celle de Y en vert. Elles se superposent.",
+           "Fixons s égale zéro virgule six. La courbe orange est f Y de s moins x. C'est la densité de Y retournée, puis décalée de s. Le produit des deux densités est l'aire dorée, là où les deux courbes sont non nulles, de zéro à zéro virgule six. Son aire vaut zéro virgule six, c'est la valeur de f S en zéro virgule six, le point orange en bas.",
+           "Pour s égale un virgule quatre, la courbe orange a glissé vers la droite. Les deux supports ne se recouvrent plus que de zéro virgule quatre à un, une longueur de zéro virgule six.",
+           "Faisons glisser s de zéro à deux. L'aire dorée grandit jusqu'à s égale un, où les deux supports se recouvrent entièrement, puis elle diminue. La densité de la somme trace un triangle.",
+           "Le résultat, f S de s vaut s entre zéro et un, et deux moins s entre un et deux. Les durées totales proches d'une heure sont les plus probables, car il y a beaucoup de façons de les obtenir."]
+      en: ["Worked example. At the top, the two uniform densities on zero one, X in blue and Y in green. They lie on top of each other.",
+           "Let us fix s equal to zero point six. The orange curve is f Y of s minus x. It is the density of Y flipped, then shifted by s. The product of the two densities is the gold area, where both curves are non-zero, from zero to zero point six. Its area is zero point six, which is the value of f S at zero point six, the orange point at the bottom.",
+           "For s equal to one point four, the orange curve has slid to the right. The two supports now overlap only from zero point four to one, a length of zero point six.",
+           "Let us slide s from zero to two. The gold area grows until s equals one, where the two supports overlap completely, then it shrinks. The density of the sum draws a triangle.",
+           "The result, f S of s equals s between zero and one, and two minus s between one and two. Total durations close to one hour are the most likely, because there are many ways to get them."]
+
+  - type: calcul
+    titre: {fr: "EXEMPLE 1.1", en: "EXAMPLE 1.1"}
+    sous_titre: {fr: "les bornes, à la main", en: "the bounds, by hand"}
+    taille: 48
+    ecriture: main
+    lignes:
+      - {tex: {fr: 'f_X(x)\times f_Y(s-x)=1\ \Leftrightarrow\ 0\leq x\leq 1\ \text{et}\ s-1\leq x\leq s', en: 'f_X(x)\times f_Y(s-x)=1\ \Leftrightarrow\ 0\leq x\leq 1\ \text{and}\ s-1\leq x\leq s'}, a: [0, 0.2]}
+      - {tex: {fr: '\max(0\,;s-1)\leq x\leq\min(1\,;s)', en: '\max(0,s-1)\leq x\leq\min(1,s)'}, a: [0, 0.7]}
+      - {tex: {fr: '0\leq s\leq 1:\ f_S(s)=\int_0^{s}1\,dx=s\qquad 1\leq s\leq 2:\ f_S(s)=\int_{s-1}^{1}1\,dx=2-s', en: '0\leq s\leq 1:\ f_S(s)=\int_0^{s}1\,dx=s\qquad 1\leq s\leq 2:\ f_S(s)=\int_{s-1}^{1}1\,dx=2-s'}, a: [1, 0.4]}
+    resultat: {tex: {fr: 'P(S\leq 1{,}5)=1-\int_{1{,}5}^{2}(2-s)\,ds=1-\dfrac{0{,}5^2}{2}=0{,}875', en: 'P(S\leq 1.5)=1-\int_{1.5}^{2}(2-s)\,ds=1-\dfrac{0.5^2}{2}=0.875'}, a: [2, 0.3]}
+    verification:
+      a: [2, 0.9]
+      bulle: {fr: "87,5 % de chances !", en: "An 87.5% chance!"}
+    voix:
+      fr: ["Exemple résolu, à la main. Le produit des densités vaut un exactement quand x est entre zéro et un, et quand s moins x est aussi entre zéro et un, c'est-à-dire x entre s moins un et s. Les deux conditions ensemble donnent x entre le plus grand de zéro et s moins un, et le plus petit de un et s.",
+           "Si s est entre zéro et un, x va de zéro à s, et l'intégrale de un vaut s. Si s est entre un et deux, x va de s moins un à un, et l'intégrale vaut deux moins s. C'est le triangle de l'animation.",
+           "La probabilité que la durée totale soit au plus une heure et demie est un moins l'aire du petit triangle à droite, de base zéro virgule cinq et de hauteur zéro virgule cinq. Un moins zéro virgule vingt-cinq sur deux, soit zéro virgule huit cent soixante-quinze."]
+      en: ["Worked example, by hand. The product of the densities equals one exactly when x is between zero and one, and when s minus x is also between zero and one, that is x between s minus one and s. Both conditions together give x between the larger of zero and s minus one, and the smaller of one and s.",
+           "If s is between zero and one, x goes from zero to s, and the integral of one is s. If s is between one and two, x goes from s minus one to one, and the integral is two minus s. This is the triangle of the animation.",
+           "The probability that the total duration is at most an hour and a half is one minus the area of the small triangle on the right, with base zero point five and height zero point five. One minus zero point two five over two, that is zero point eight seven five."]
+
+  - type: vecto
+    titre: {fr: "EXEMPLE 1.2", en: "EXAMPLE 1.2"}
+    sous_titre: {fr: "deux attentes exponentielles", en: "two exponential waits"}
+    animation: convolution
+    donnees:
+      x: {loi: exponentielle, lambda: 1}
+      y: {loi: exponentielle, lambda: 1}
+      s: [1.5]
+      formule: 'f_S(s)=s\times e^{-s}'
+    etapes: [[0, 0.3], [1, 0.3], [2, 0.3], [3, 0.3]]
+    perso: marvette-montre
+    bulle: {fr: "La loi gamma de la vidéo 22 !", en: "The gamma distribution of video 22!"}
+    a_bulle: [3, 0.9]
+    voix:
+      fr: ["Exemple résolu. Cette fois, X et Y sont deux attentes exponentielles indépendantes de moyenne un.",
+           "Pour s égale un virgule cinq, la densité de Y retournée part de s vers la gauche. Le produit n'est non nul qu'entre zéro et s. L'aire dorée vaut environ zéro virgule trois cent trente-cinq.",
+           "En faisant glisser s, la densité de la somme se dessine. Elle part de zéro, monte jusqu'à s égale un, puis redescend lentement.",
+           "On reconnaît s fois e puissance moins s, la loi gamma de forme deux et d'échelle un de la vidéo vingt-deux. Calculons-la à la main."]
+      en: ["Worked example. This time, X and Y are two independent exponential waits with mean one.",
+           "For s equal to one point five, the flipped density of Y starts at s and goes to the left. The product is non-zero only between zero and s. The gold area is about zero point three three five.",
+           "As s slides, the density of the sum draws itself. It starts at zero, rises until s equals one, then slowly comes down.",
+           "We recognise s times e to the power minus s, the gamma distribution with shape two and scale one of video twenty-two. Let us compute it by hand."]
+
+  - type: calcul
+    titre: {fr: "EXEMPLE 1.2", en: "EXAMPLE 1.2"}
+    sous_titre: {fr: "le calcul", en: "the calculation"}
+    taille: 50
+    ecriture: main
+    lignes:
+      - {tex: {fr: 'x\geq 0\ \text{et}\ s-x\geq 0\Leftrightarrow 0\leq x\leq s', en: 'x\geq 0\ \text{and}\ s-x\geq 0\Leftrightarrow 0\leq x\leq s'}, a: [0, 0.4]}
+      - {tex: 'f_S(s)=\int_0^{s}e^{-x}\times e^{-(s-x)}\,dx=\int_0^{s}e^{-s}\,dx=s\times e^{-s}', a: [1, 0.3]}
+    resultat: {tex: {fr: 'f_S(1{,}5)=1{,}5\times e^{-1{,}5}\approx 0{,}3347', en: 'f_S(1.5)=1.5\times e^{-1.5}\approx 0.3347'}, a: [2, 0.3]}
+    voix:
+      fr: ["Exemple résolu, à la main. La densité de X est non nulle pour x positif, celle de Y en s moins x pour s moins x positif. Donc x va de zéro à s.",
+           "Dans l'intégrale, e puissance moins x fois e puissance moins s moins x, les x se simplifient, il reste e puissance moins s, qui ne dépend pas de x. On intègre une constante sur une longueur s, on obtient s fois e puissance moins s.",
+           "En un virgule cinq, un virgule cinq fois e puissance moins un virgule cinq, environ zéro virgule trois cent trente-cinq. C'est l'aire dorée de l'animation. Et c'est bien la loi gamma de forme deux, comme la somme de deux exponentielles de la vidéo vingt-deux."]
+      en: ["Worked example, by hand. The density of X is non-zero for positive x, that of Y at s minus x for positive s minus x. So x goes from zero to s.",
+           "In the integral, e to the power minus x times e to the power minus s minus x, the x terms cancel, leaving e to the power minus s, which does not depend on x. We integrate a constant over a length s, and we get s times e to the power minus s.",
+           "At one point five, one point five times e to the power minus one point five, about zero point three three five. It is the gold area of the animation. And it is indeed the gamma distribution with shape two, like the sum of two exponentials in video twenty-two."]
+
+  - type: erreur
+    titre: {fr: "ERREUR FRÉQUENTE", en: "COMMON MISTAKE"}
+    bulle: {fr: "De zéro à l'infini, toujours ?", en: "Zero to infinity, always?"}
+    faux: 'f_S(s)=\int_0^{+\infty}e^{-x}\times e^{-(s-x)}\,dx'
+    explication: {fr: '\text{Pour}\ x>s,\ f_Y(s-x)=0\ :\ \text{les bornes viennent des deux supports}', en: '\text{For}\ x>s,\ f_Y(s-x)=0:\ \text{the bounds come from both supports}'}
+    cartouche: {fr: "Avant d'intégrer, écris les deux conditions : x dans le support de X ET s - x dans celui de Y.", en: "Before integrating, write both conditions: x in the support of X AND s - x in that of Y."}
+    correction: 'f_S(s)=\int_0^{s}e^{-x}\times e^{-(s-x)}\,dx=s\times e^{-s}'
+    voix:
+      fr: ["Erreur fréquente, oublier le support de Y. Beaucoup intègrent de zéro à l'infini, parce que X est une loi exponentielle. L'intégrale diverge alors, car on intègre e puissance moins s sur une longueur infinie.",
+           "C'est faux. Quand x dépasse s, s moins x est négatif, et la densité de Y y vaut zéro. Les bornes viennent des deux supports à la fois, x dans le support de X, et s moins x dans celui de Y. Ici, x va de zéro à s."]
+      en: ["A common mistake is forgetting the support of Y. Many integrate from zero to infinity, because X is exponential. The integral then diverges, since we integrate e to the power minus s over an infinite length.",
+           "It is wrong. When x exceeds s, s minus x is negative, and the density of Y is zero there. The bounds come from both supports at once, x in the support of X, and s minus x in that of Y. Here, x goes from zero to s."]
+
+  - type: exercice
+    sous_titre: {fr: "exercice 1.1 · application", en: "exercise 1.1 · direct application"}
+    pause: 8
+    enonce:
+      fr: "X et Y indépendantes, exponentielles de moyenne 1, S = X + Y (densité s × e^(-s)).\nCalcule (a) P(S < 2), (b) E(S)."
+      en: "X and Y independent, exponential with mean 1, S = X + Y (density s × e^(-s)).\nCompute (a) P(S < 2), (b) E(S)."
+    taille: 52
+    lignes:
+      - {tex: {fr: '(a)\ P(S>2)=e^{-2}\times(1+2)\quad\Rightarrow\quad P(S\leq 2)=1-3\times e^{-2}\approx 0{,}5940', en: '(a)\ P(S>2)=e^{-2}\times(1+2)\quad\Rightarrow\quad P(S\leq 2)=1-3\times e^{-2}\approx 0.5940'}, a: [1, 0.5]}
+    resultat: {tex: '(b)\ E(S)=E(X)+E(Y)=1+1=2'}
+    voix:
+      fr: ["À toi ! X et Y sont indépendantes, de loi exponentielle de moyenne un, et leur somme S a pour densité s fois e puissance moins s. Calcule la probabilité que S soit inférieure à deux, puis l'espérance de S. Mets la vidéo sur pause.",
+           "S suit la loi gamma de forme deux et d'échelle un. Avec la survie de la vidéo vingt-deux, pour une forme deux, on garde deux termes. P de S supérieure à deux vaut e puissance moins deux fois un plus deux. Le complément vaut un moins trois e puissance moins deux, environ zéro virgule cinq cent quatre-vingt-quatorze.",
+           "Pour l'espérance, la linéarité de la vidéo six suffit, un plus un, soit deux. C'est aussi alpha fois thêta, deux fois un."]
+      en: ["Your turn! X and Y are independent, exponential with mean one, and their sum S has density s times e to the power minus s. Compute the probability that S is below two, then the mean of S. Pause the video.",
+           "S follows the gamma distribution with shape two and scale one. With the survival of video twenty-two, for shape two, we keep two terms. P of S greater than two is e to the power minus two times one plus two. The complement is one minus three e to the power minus two, about zero point five nine four.",
+           "For the mean, linearity from video six is enough, one plus one, that is two. It is also alpha times theta, two times one."]
+
+  - type: exercice
+    sous_titre: {fr: "exercice 1.2 · type examen", en: "exercise 1.2 · exam style"}
+    pause: 8
+    enonce:
+      fr: "Deux sinistres indépendants X et Y, exponentiels de moyennes 1 et 2 (en milliers d'euros). S = X + Y.\n(a) Densité de S ? (b) P(S > 2) ?"
+      en: "Two independent claims X and Y, exponential with means 1 and 2 (in thousands of dollars). S = X + Y.\n(a) Density of S? (b) P(S > 2)?"
+    taille: 46
+    lignes:
+      - {tex: '(a)\ f_S(s)=\int_0^{s}e^{-x}\times\dfrac{1}{2}\,e^{-(s-x)/2}\,dx=\dfrac{1}{2}\,e^{-s/2}\int_0^{s}e^{-x/2}\,dx', a: [1, 0.3]}
+      - {tex: '=\dfrac{1}{2}\,e^{-s/2}\times 2\times\left(1-e^{-s/2}\right)=e^{-s/2}-e^{-s}', a: [1, 0.8]}
+    resultat: {tex: {fr: '(b)\ P(S>2)=\int_2^{+\infty}\left(e^{-s/2}-e^{-s}\right)ds=2\,e^{-1}-e^{-2}\approx 0{,}6004', en: '(b)\ P(S>2)=\int_2^{+\infty}\left(e^{-s/2}-e^{-s}\right)ds=2\,e^{-1}-e^{-2}\approx 0.6004'}}
+    voix:
+      fr: ["Exercice de type examen. Deux sinistres indépendants suivent des lois exponentielles de moyennes un et deux, en milliers d'euros. Trouve la densité de leur total, puis la probabilité que ce total dépasse deux mille euros. Mets la vidéo sur pause.",
+           "Les densités valent e puissance moins x, et un demi e puissance moins y sur deux. Comme les deux variables sont positives, x va de zéro à s. On écrit la convolution. On regroupe les exponentielles, e puissance moins x fois e puissance moins s sur deux plus x sur deux, il reste e puissance moins s sur deux, qui sort de l'intégrale, fois e puissance moins x sur deux.",
+           "Une primitive de e puissance moins x sur deux est moins deux e puissance moins x sur deux. Entre zéro et s, deux fois un moins e puissance moins s sur deux. On développe, la densité vaut e puissance moins s sur deux, moins e puissance moins s.",
+           "Pour la question b, on intègre de deux à l'infini. Une primitive est moins deux e puissance moins s sur deux, plus e puissance moins s. On obtient deux e puissance moins un, moins e puissance moins deux, environ zéro virgule six cents."]
+      en: ["Exam-style exercise. Two independent claims follow exponential distributions with means one and two, in thousands of dollars. Find the density of their total, then the probability that the total exceeds two thousand dollars. Pause the video.",
+           "The densities are e to the power minus x, and one half e to the power minus y over two. Since both variables are positive, x goes from zero to s. We write the convolution. We combine the exponentials, e to the power minus x times e to the power minus s over two plus x over two, leaving e to the power minus s over two, which comes out of the integral, times e to the power minus x over two.",
+           "An antiderivative of e to the power minus x over two is minus two e to the power minus x over two. From zero to s, two times one minus e to the power minus s over two. Expanding, the density is e to the power minus s over two, minus e to the power minus s.",
+           "For question b, we integrate from two to infinity. An antiderivative is minus two e to the power minus s over two, plus e to the power minus s. We get two e to the power minus one, minus e to the power minus two, about zero point six zero zero."]
+
+  # ------------------------------------------------------------------ chapitre 2 · méthode de la répartition
+  - type: scene
+    titre: {fr: "CHAPITRE 2", en: "CHAPTER 2"}
+    sous_titre: {fr: "au-delà des sommes", en: "beyond sums"}
+    decor: bureau-assurance
+    decor_trace: true
+    ambiance: bureau
+    profondeur: 24
+    objets: [{nom: dossiers-sinistres, x: 1000, y: 650, hauteur: 200, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: andrea-presente, x: 330, hauteur: 560}, {nom: john-reflechi, x: 1600, hauteur: 560, a: [1, 0.0]}]
+    bulles: [{texte: {fr: "Et pour un rapport Y/X ?", en: "And for a ratio Y/X?"}, x: 1280, y: 240, largeur: 440, a: [1, 0.2]}]
+    voix:
+      fr: ["Chapitre deux. À la fin de ce chapitre, tu sauras trouver la loi de n'importe quelle fonction de deux variables. Andrea compare la durée de la réparation à celle de l'expertise. Elle s'intéresse au rapport Y sur X.",
+           "John rappelle que la convolution ne sert qu'aux sommes. Pour un rapport, un produit ou un maximum, il existe une méthode générale, celle de la fonction de répartition, déjà vue en une dimension dans la vidéo quatorze."]
+      en: ["Chapter two. By the end of this chapter, you will be able to find the distribution of any function of two variables. Andrea compares the duration of the repair with that of the assessment. She is interested in the ratio Y over X.",
+           "John points out that convolution only works for sums. For a ratio, a product or a maximum, there is a general method, the distribution function method, already seen in one dimension in video fourteen."]
+
+  - type: definition
+    style: tableau
+    perso_parle: false
+    titre: {fr: "MÉTHODE", en: "METHOD"}
+    sous_titre: {fr: "la fonction de répartition", en: "the distribution function"}
+    hypotheses:
+      fr: "Soit (X, Y) un couple de densité jointe f et Z = g(X, Y). Pour trouver la loi de Z :\n1. pour chaque z, dessiner la région où g(x, y) est au plus z ; 2. intégrer f sur cette région ;\n3. dériver F_Z pour obtenir la densité de Z."
+      en: "Let (X, Y) be a pair with joint density f and Z = g(X, Y). To find the distribution of Z:\n1. for each z, draw the region where g(x, y) is at most z; 2. integrate f over this region;\n3. differentiate F_Z to get the density of Z."
+    formule: 'F_Z(z)=P\left(g(X,Y)\leq z\right)=\iint_{\{g(x,y)\leq z\}}f(x,y)\,dx\,dy\qquad f_Z=F_Z^{\prime}'
+    lecture: {fr: "La convolution est le cas g(x, y) = x + y", en: "Convolution is the case g(x, y) = x + y"}
+    voix:
+      fr: ["Méthode. Soit X Y un couple de densité jointe f, et Z égale g de X et Y. Pour chaque valeur z, la fonction de répartition de Z est la probabilité que g de X Y soit au plus z. C'est l'intégrale double de f sur la région où g de x y est au plus z, comme dans la vidéo seize. Puis la densité de Z est la dérivée de F Z.",
+           "En clair, on dessine d'abord la région, on intègre ensuite, et on dérive à la fin si l'on veut la densité. La convolution du chapitre un est exactement ce calcul, pour g de x y égale x plus y."]
+      en: ["Method. Let X Y be a pair with joint density f, and Z equal to g of X and Y. For each value z, the distribution function of Z is the probability that g of X Y is at most z. It is the double integral of f over the region where g of x y is at most z, as in video sixteen. Then the density of Z is the derivative of F Z.",
+           "Put simply, we first draw the region, then we integrate, and we differentiate at the end if we want the density. The convolution of chapter one is exactly this calculation, for g of x y equal to x plus y."]
+
+  - type: vecto
+    titre: {fr: "EXEMPLE 2.1", en: "EXAMPLE 2.1"}
+    sous_titre: {fr: "le rapport de deux durées", en: "the ratio of two durations"}
+    animation: integrale_double
+    donnees:
+      termes: [[1, 0, 0]]
+      support: {x: [0, 1], bas: [0, 0], haut: [0, 1]}
+      region: {bas: [0, 0], haut: [0.5, 0]}
+      evenement: 'Y\leq 0{,}5\times X'
+    etapes: [[0, 0.3], [1, 0.3], [2, 0.3]]
+    perso: andrea-montre
+    bulle: {fr: "Un quart du carré !", en: "A quarter of the square!"}
+    a_bulle: [2, 0.9]
+    voix:
+      fr: ["Exemple résolu. X et Y sont indépendantes et uniformes sur zéro un, donc leur densité jointe vaut un sur le carré unité. On cherche la probabilité que le rapport Y sur X soit au plus zéro virgule cinq.",
+           "Comme X est positive, Y sur X au plus zéro virgule cinq équivaut à Y au plus zéro virgule cinq fois X. C'est la région sous la droite de pente un demi, un triangle.",
+           "L'intégrale de un sur ce triangle est son aire, base un fois hauteur zéro virgule cinq, sur deux, soit zéro virgule vingt-cinq."]
+      en: ["Worked example. X and Y are independent and uniform on zero one, so their joint density is one on the unit square. We want the probability that the ratio Y over X is at most zero point five.",
+           "Since X is positive, Y over X at most zero point five is the same as Y at most zero point five times X. It is the region below the line with slope one half, a triangle.",
+           "The integral of one over this triangle is its area, base one times height zero point five, over two, that is zero point two five."]
+
+  - type: calcul
+    titre: {fr: "EXEMPLE 2.1", en: "EXAMPLE 2.1"}
+    sous_titre: {fr: "la loi du rapport W = Y/X", en: "the distribution of the ratio W = Y/X"}
+    taille: 48
+    ecriture: main
+    lignes:
+      - {tex: {fr: '0<w\leq 1:\ F_W(w)=P(Y\leq w\times X)=\dfrac{1\times w}{2}=\dfrac{w}{2}', en: '0<w\leq 1:\ F_W(w)=P(Y\leq w\times X)=\dfrac{1\times w}{2}=\dfrac{w}{2}'}, a: [0, 0.4]}
+      - {tex: {fr: 'w>1:\ F_W(w)=1-P\left(X<\dfrac{Y}{w}\right)=1-\dfrac{1\times\frac{1}{w}}{2}=1-\dfrac{1}{2\,w}', en: 'w>1:\ F_W(w)=1-P\left(X<\dfrac{Y}{w}\right)=1-\dfrac{1\times\frac{1}{w}}{2}=1-\dfrac{1}{2\,w}'}, a: [1, 0.4]}
+    resultat: {tex: {fr: 'f_W(w)=\dfrac{1}{2}\ (0<w\leq 1)\qquad f_W(w)=\dfrac{1}{2\,w^2}\ (w>1)\qquad P(W\leq 2)=0{,}75', en: 'f_W(w)=\dfrac{1}{2}\ (0<w\leq 1)\qquad f_W(w)=\dfrac{1}{2\,w^2}\ (w>1)\qquad P(W\leq 2)=0.75'}, a: [2, 0.3]}
+    voix:
+      fr: ["Exemple résolu, à la main. Si w est entre zéro et un, la région sous la droite y égale w x est un triangle de base un et de hauteur w. Son aire vaut w sur deux.",
+           "Si w dépasse un, la droite sort du carré par le haut. Il est plus simple de passer au complément. Y sur X supérieur à w, c'est X inférieur à Y sur w, un triangle de hauteur un et de base un sur w, d'aire un sur deux w. Donc F W de w vaut un moins un sur deux w.",
+           "On dérive chaque morceau. La densité vaut un demi entre zéro et un, puis un sur deux w au carré au-delà. Par exemple, la probabilité que la réparation dure au plus deux fois l'expertise vaut un moins un quart, zéro virgule soixante-quinze."]
+      en: ["Worked example, by hand. If w is between zero and one, the region below the line y equals w x is a triangle with base one and height w. Its area is w over two.",
+           "If w exceeds one, the line leaves the square through the top. It is easier to use the complement. Y over X greater than w means X less than Y over w, a triangle with height one and base one over w, with area one over two w. So F W of w is one minus one over two w.",
+           "We differentiate each piece. The density is one half between zero and one, then one over two w squared beyond. For example, the probability that the repair lasts at most twice the assessment is one minus one quarter, zero point seven five."]
+
+  - type: erreur
+    titre: {fr: "ERREUR FRÉQUENTE", en: "COMMON MISTAKE"}
+    bulle: {fr: "w/2, pour tout w ?", en: "w/2, for every w?"}
+    faux: {fr: 'P(W\leq 2)=\dfrac{2}{2}=1', en: 'P(W\leq 2)=\dfrac{2}{2}=1'}
+    explication: {fr: '\text{Pour}\ w>1,\ \text{la région change de forme}', en: '\text{For}\ w>1,\ \text{the region changes shape}'}
+    cartouche: {fr: "Redessine la région pour chaque intervalle de z : sa forme peut changer.", en: "Redraw the region for each range of z: its shape can change."}
+    correction: {fr: 'P(W\leq 2)=1-\dfrac{1}{2\times 2}=0{,}75', en: 'P(W\leq 2)=1-\dfrac{1}{2\times 2}=0.75'}
+    voix:
+      fr: ["Erreur fréquente, garder la même formule pour toutes les valeurs. Avec w sur deux, on trouverait que le rapport est toujours au plus deux, avec une probabilité égale à un.",
+           "C'est faux. Quand w dépasse un, la droite y égale w x sort du carré par le haut, et la région n'est plus un triangle. Il faut redessiner la région pour chaque intervalle de valeurs, et ici passer au complément. On trouve un moins un sur quatre, soit zéro virgule soixante-quinze."]
+      en: ["A common mistake is keeping the same formula for all values. With w over two, we would find that the ratio is always at most two, with probability one.",
+           "It is wrong. When w exceeds one, the line y equals w x leaves the square through the top, and the region is no longer a triangle. We must redraw the region for each range of values, and here use the complement. We find one minus one over four, that is zero point seven five."]
+
+  - type: qcm
+    sous_titre: {fr: "exercice 2.1 · reconnaître", en: "exercise 2.1 · recognise"}
+    pause: 8
+    enonce:
+      fr: "X et Y indépendantes, uniformes sur [0, 1]. Combien vaut P(X + Y < 0,5) ?"
+      en: "X and Y independent, uniform on [0, 1]. What is P(X + Y < 0.5)?"
+    choix:
+      - {fr: "0,25", en: "0.25"}
+      - {fr: "0,125", en: "0.125"}
+      - {fr: "0,5", en: "0.5"}
+      - {fr: "0,0625", en: "0.0625"}
+    bonne: 1
+    barrer: [{choix: 0, a: [1, 0.25]}, {choix: 2, a: [1, 0.55]}, {choix: 3, a: [1, 0.85]}]
+    a_bonne: [2, 0.3]
+    voix:
+      fr: ["À toi ! X et Y sont indépendantes et uniformes sur zéro un. Combien vaut la probabilité que X plus Y soit inférieure à zéro virgule cinq ? Mets la vidéo sur pause.",
+           "La région est le triangle sous la droite x plus y égale zéro virgule cinq, dans le carré. La réponse a oublie de diviser par deux. La réponse c confond la somme avec une seule variable uniforme. La réponse d met au carré au lieu de diviser par deux.",
+           "La bonne réponse est la b. L'aire du triangle vaut zéro virgule cinq fois zéro virgule cinq, sur deux, soit zéro virgule cent vingt-cinq. C'est aussi l'aire sous le triangle de la convolution, s de zéro à zéro virgule cinq."]
+      en: ["Your turn! X and Y are independent and uniform on zero one. What is the probability that X plus Y is less than zero point five? Pause the video.",
+           "The region is the triangle below the line x plus y equals zero point five, inside the square. Answer a forgets to divide by two. Answer c confuses the sum with a single uniform variable. Answer d squares instead of dividing by two.",
+           "The correct answer is b. The area of the triangle is zero point five times zero point five, over two, that is zero point one two five. It is also the area under the convolution triangle, for s from zero to zero point five."]
+
+  - type: exercice
+    sous_titre: {fr: "exercice 2.2 · type examen", en: "exercise 2.2 · exam style"}
+    pause: 8
+    enonce:
+      fr: "X et Y indépendantes, exponentielles de moyenne 1. W = Y/X.\n(a) Montre que P(W au plus w) = w/(1 + w). (b) P(Y au plus 2X) ? (c) Médiane de W ?"
+      en: "X and Y independent, exponential with mean 1. W = Y/X.\n(a) Show that P(W at most w) = w/(1 + w). (b) P(Y at most 2X)? (c) Median of W?"
+    taille: 46
+    lignes:
+      - {tex: '(a)\ P(Y\leq w\times X)=\int_0^{+\infty}e^{-x}\times\left(1-e^{-w\,x}\right)dx', a: [1, 0.3]}
+      - {tex: '=1-\int_0^{+\infty}e^{-(1+w)\,x}\,dx=1-\dfrac{1}{1+w}=\dfrac{w}{1+w}', a: [1, 0.8]}
+    resultat: {tex: {fr: '(b)\ \dfrac{2}{1+2}=\dfrac{2}{3}\approx 0{,}667\qquad (c)\ \dfrac{m}{1+m}=\dfrac{1}{2}\Leftrightarrow m=1', en: '(b)\ \dfrac{2}{1+2}=\dfrac{2}{3}\approx 0.667\qquad (c)\ \dfrac{m}{1+m}=\dfrac{1}{2}\Leftrightarrow m=1'}}
+    voix:
+      fr: ["Exercice de type examen. X et Y sont indépendantes, exponentielles de moyenne un, et W égale Y sur X. Montre que la probabilité que W soit au plus w vaut w sur un plus w. Puis calcule la probabilité que Y soit au plus deux X, et la médiane de W. Mets la vidéo sur pause.",
+           "Pour la question a, on fixe x, et Y doit être au plus w fois x. Sachant X égale x, cette probabilité vaut la fonction de répartition exponentielle, un moins e puissance moins w x. On intègre contre la densité de X. Le premier terme donne un. Le second, l'intégrale de e puissance moins un plus w fois x, vaut un sur un plus w, comme dans la vidéo neuf. Il reste w sur un plus w.",
+           "Pour la question b, w vaut deux, deux tiers, environ zéro virgule six cent soixante-sept. Pour la question c, la médiane m vérifie m sur un plus m égale un demi, donc m vaut un. C'est logique, les deux variables ont la même loi, chacune a une chance sur deux d'être la plus grande."]
+      en: ["Exam-style exercise. X and Y are independent, exponential with mean one, and W equals Y over X. Show that the probability that W is at most w is w over one plus w. Then compute the probability that Y is at most two X, and the median of W. Pause the video.",
+           "For question a, we fix x, and Y must be at most w times x. Given X equals x, this probability is the exponential distribution function, one minus e to the power minus w x. We integrate against the density of X. The first term gives one. The second, the integral of e to the power minus one plus w times x, equals one over one plus w, as in video nine. What remains is w over one plus w.",
+           "For question b, w equals two, two thirds, about zero point six six seven. For question c, the median m satisfies m over one plus m equals one half, so m equals one. It makes sense, both variables have the same distribution, each one has an even chance of being the larger."]
+
+  # ------------------------------------------------------------------ synthèse (question d'ouverture)
+  - type: exercice
+    sous_titre: {fr: "synthèse · type examen", en: "review · exam style"}
+    pause: 8
+    enonce:
+      fr: "(a) X et Y indépendantes, uniformes sur [0, 1] : P(X + Y < 1,5) ?\n(b) Sinistres indépendants exponentiels de moyennes 1 et 2 (milliers d'euros) : P(total > 2) ?"
+      en: "(a) X and Y independent, uniform on [0, 1]: P(X + Y < 1.5)?\n(b) Independent exponential claims with means 1 and 2 (thousands of dollars): P(total > 2)?"
+    taille: 50
+    lignes:
+      - {tex: {fr: '(a)\ 1-\dfrac{0{,}5^2}{2}=0{,}875', en: '(a)\ 1-\dfrac{0.5^2}{2}=0.875'}, a: [1, 0.5]}
+    resultat: {tex: {fr: '(b)\ f_S(s)=e^{-s/2}-e^{-s}\qquad P(S>2)=2\,e^{-1}-e^{-2}\approx 0{,}6004', en: '(b)\ f_S(s)=e^{-s/2}-e^{-s}\qquad P(S>2)=2\,e^{-1}-e^{-2}\approx 0.6004'}}
+    voix:
+      fr: ["Exercice de synthèse, c'est la question du début. Deux durées indépendantes uniformes sur zéro un. Quelle est la probabilité que leur somme soit inférieure à un virgule cinq ? Puis deux sinistres indépendants exponentiels de moyennes un et deux, en milliers d'euros. Quelle est la probabilité que leur total dépasse deux ? Mets la vidéo sur pause.",
+           "Pour la question a, la densité de la somme est le triangle de la convolution. On retire le petit triangle à droite de un virgule cinq, d'aire zéro virgule vingt-cinq sur deux. On obtient zéro virgule huit cent soixante-quinze.",
+           "Pour la question b, la convolution donne la densité e puissance moins s sur deux, moins e puissance moins s. Son intégrale de deux à l'infini vaut deux e puissance moins un moins e puissance moins deux, environ zéro virgule six cents."]
+      en: ["Review exercise, this is the question from the start. Two independent durations uniform on zero one. What is the probability that their sum is less than one point five? Then two independent exponential claims with means one and two, in thousands of dollars. What is the probability that their total exceeds two? Pause the video.",
+           "For question a, the density of the sum is the convolution triangle. We remove the small triangle to the right of one point five, with area zero point two five over two. We get zero point eight seven five.",
+           "For question b, convolution gives the density e to the power minus s over two, minus e to the power minus s. Its integral from two to infinity is two e to the power minus one minus e to the power minus two, about zero point six zero zero."]
+
+  # ------------------------------------------------------------------ clôture
+  - type: scene
+    titre: {fr: "RÉSUMÉ", en: "SUMMARY"}
+    x_liste: 640
+    liste:
+      - {texte: {fr: "X, Y indépendantes : f_S(s) = intégrale de f_X(x) × f_Y(s - x)", en: "X, Y independent: f_S(s) = integral of f_X(x) × f_Y(s - x)"}, a: [0, 0.3]}
+      - {texte: {fr: "Bornes : x dans le support de X ET s - x dans celui de Y", en: "Bounds: x in the support of X AND s - x in that of Y"}, a: [0, 0.9]}
+      - {texte: {fr: "Deux uniformes : un triangle ; deux exponentielles : une gamma", en: "Two uniforms: a triangle; two exponentials: a gamma"}, a: [1, 0.2]}
+      - {texte: {fr: "Z = g(X, Y) : région, intégrale double, puis dérivée", en: "Z = g(X, Y): region, double integral, then derivative"}, a: [2, 0.2]}
+    persos: [{nom: marvette-joie, x: 330, hauteur: 540}]
+    voix:
+      fr: ["Résumons. Si X et Y sont indépendantes, la densité de leur somme est la convolution, l'intégrale de f X de x fois f Y de s moins x. Elle se démontre en dérivant la fonction de répartition de la somme.",
+           "Les bornes viennent des deux supports à la fois. La somme de deux uniformes sur zéro un a une densité en triangle, et la somme de deux exponentielles de même moyenne suit une loi gamma de forme deux.",
+           "Pour toute autre fonction de deux variables, on dessine la région où elle est au plus z, on intègre la densité jointe sur cette région, puis on dérive. Et l'on redessine la région quand sa forme change."]
+      en: ["Let us sum up. If X and Y are independent, the density of their sum is the convolution, the integral of f X of x times f Y of s minus x. It is proven by differentiating the distribution function of the sum.",
+           "The bounds come from both supports at once. The sum of two uniforms on zero one has a triangular density, and the sum of two exponentials with the same mean follows a gamma distribution with shape two.",
+           "For any other function of two variables, we draw the region where it is at most z, integrate the joint density over this region, then differentiate. And we redraw the region whenever its shape changes."]
+
+  - type: retenir
+    bruitages: [{nom: jingle, a: [2, 1.0, 0.4], volume: 2.5}]
+    pause_fin: 3.0
+    formule: 'f_{X+Y}(s)=\int_{-\infty}^{+\infty}f_X(x)\times f_Y(s-x)\,dx\qquad F_Z(z)=\iint_{\{g\leq z\}}f(x,y)\,dx\,dy'
+    phrase:
+      fr: "Somme de variables indépendantes : convolution. Toute autre fonction : région, intégrale, dérivée."
+      en: "Sum of independent variables: convolution. Any other function: region, integral, derivative."
+    bulle: {fr: "Ta réponse en commentaire !", en: "Your answer in the comments!"}
+    suite: {fr: "Vidéo 24 : Combinaisons linéaires et loi normale à deux dimensions", en: "Video 24: Linear combinations and the bivariate normal distribution"}
+    voix:
+      fr: ["À retenir, la densité d'une somme de deux variables indépendantes est la convolution de leurs densités, et pour toute autre fonction de deux variables, on passe par la fonction de répartition.",
+           "Et toi, voici ta question. X et Y sont indépendantes et uniformes sur zéro un. Quelle est la probabilité que X plus Y soit inférieure à un virgule deux ? Dis-le en commentaire ! Si cet épisode t'a aidé, clique sur j'aime, partage la vidéo et abonne-toi pour suivre le parcours probabilités.",
+           "Merci d'avoir suivi cet épisode, et bravo d'être allé jusqu'au bout ! Dans la prochaine vidéo, on étudie les combinaisons linéaires de variables, et la loi normale à deux dimensions. Merci de m'avoir suivi, et à très bientôt !"]
+      en: ["Key takeaway, the density of a sum of two independent variables is the convolution of their densities, and for any other function of two variables, we go through the distribution function.",
+           "Now here is your question. X and Y are independent and uniform on zero one. What is the probability that X plus Y is less than one point two? Tell us in the comments! If this episode helped you, like the video, share it and subscribe to follow the probability path.",
+           "Thanks for watching this episode, and well done for making it to the end! In the next video, we study linear combinations of variables, and the bivariate normal distribution. Thank you for watching, and see you very soon!"]
+
+verifier:
+  - {expression: "0.6", attendu: 0.6, tolerance: 0.0000001, libelle: "Ex. 1.1 : f_S(0,6) = 0,6"}
+  - {expression: "2 - 1.4", attendu: 0.6, tolerance: 0.0000001, libelle: "Ex. 1.1 : f_S(1,4) = 2 - 1,4"}
+  - {expression: "1 - 0.5**2 / 2", attendu: 0.875, tolerance: 0.0000001, libelle: "Ex. 1.1 : P(S au plus 1,5)"}
+  - {expression: "sum(min(s, 2 - s) * 0.0001 for s in [0.00005 + 0.0001 * i for i in range(15000)])", attendu: 0.875, tolerance: 0.0001, libelle: "Ex. 1.1 : aire du triangle jusqu'à 1,5 (numérique)"}
+  - {expression: "1.5 * exp(-1.5)", attendu: 0.3347, tolerance: 0.00005, libelle: "Ex. 1.2 : f_S(1,5)"}
+  - {expression: "sum(exp(-x) * exp(-(1.5 - x)) * 0.0001 for x in [0.00005 + 0.0001 * i for i in range(15000)])", attendu: 0.3347, tolerance: 0.0001, libelle: "Ex. 1.2 : convolution numérique en 1,5"}
+  - {expression: "1 - 3 * exp(-2)", attendu: 0.5940, tolerance: 0.00005, libelle: "Exercice 1.1 a"}
+  - {expression: "1 + 1", attendu: 2, tolerance: 0.0000001, libelle: "Exercice 1.1 b"}
+  - {expression: "sum(exp(-x) * 0.5 * exp(-(3 - x) / 2) * 0.0001 for x in [0.00005 + 0.0001 * i for i in range(30000)])", attendu: 0.1733, tolerance: 0.0001, libelle: "Exercice 1.2 a : convolution numérique en 3"}
+  - {expression: "exp(-1.5) - exp(-3)", attendu: 0.1733, tolerance: 0.00005, libelle: "Exercice 1.2 a : formule en 3"}
+  - {expression: "2 * exp(-1) - exp(-2)", attendu: 0.6004, tolerance: 0.00005, libelle: "Exercice 1.2 b"}
+  - {expression: "1 * 0.5 / 2", attendu: 0.25, tolerance: 0.0000001, libelle: "Ex. 2.1 : P(Y au plus 0,5 X)"}
+  - {expression: "1 - 1 / (2 * 2)", attendu: 0.75, tolerance: 0.0000001, libelle: "Ex. 2.1 : P(W au plus 2)"}
+  - {expression: "sum(min(1, 2 * x) * 0.0001 for x in [0.00005 + 0.0001 * i for i in range(10000)])", attendu: 0.75, tolerance: 0.0001, libelle: "Ex. 2.1 : P(Y au plus 2X) numérique"}
+  - {expression: "0.5 * 0.5 / 2", attendu: 0.125, tolerance: 0.0000001, libelle: "Exercice 2.1"}
+  - {expression: "1 - 1 / (1 + 2)", attendu: 0.667, tolerance: 0.0005, libelle: "Exercice 2.2 b"}
+  - {expression: "sum(exp(-x) * (1 - exp(-2 * x)) * 0.001 for x in [0.0005 + 0.001 * i for i in range(30000)])", attendu: 0.6667, tolerance: 0.0005, libelle: "Exercice 2.2 b numérique"}
+  - {expression: "1 / (1 + 1)", attendu: 0.5, tolerance: 0.0000001, libelle: "Exercice 2.2 c : F_W(1)"}
+  - {expression: "1 - 0.8**2 / 2", attendu: 0.68, tolerance: 0.0000001, libelle: "Question au public"}

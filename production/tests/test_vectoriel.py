@@ -70,6 +70,8 @@ EXEMPLES = {
     "grands_nombres": ({"probabilite": 1, "cout": 10000, "n": 10000}, 4),
     "densite_survie": ({"moyenne": 2000, "seuil": 5000, "xmax": 12000,
                         "pareto": {"theta": 4000, "alpha": 3}, "seuil_queue": 20000}, 4),
+    "convolution": ({"x": {"loi": "exponentielle", "lambda": 1}, "y": {"loi": "exponentielle", "lambda": 1},
+                     "s": [1.5]}, 3),
 }
 
 
@@ -275,3 +277,24 @@ def test_densites_gamma_et_beta():
     assert math.isclose(F(1e9), 1.0, rel_tol=1e-6)
     f, F, _, e = an._densite(b)
     assert math.isclose(F(1) - F(0.5), 0.3125, rel_tol=1e-6) and math.isclose(e, 0.4)
+
+
+def test_convolution():
+    """Vidéo 23 du Parcours probabilités : densité d'une somme par convolution, calculée par la machine."""
+    import math
+    from lmec.manga.vectoriel import catalogue as ca
+    u = {"x": {"loi": "uniforme", "a": 0, "b": 1}, "y": {"loi": "uniforme", "a": 0, "b": 1}, "s": [0.6, 1.4],
+         "formule": "f_S(s)=s"}
+    assert ca.convolution(u) == 4
+    for mauvais in ({**u, "s": [2.5]}, {**u, "x": {"loi": "normale"}}, {**u, "s": []},
+                    {**u, "y": {"loi": "exponentielle", "lambda": 0}}):
+        with pytest.raises(ca.PageInvalide):
+            ca.convolution(mauvais)
+    an = pytest.importorskip("lmec.manga.vectoriel.animations")
+    fx, ax, bx, _ = an._conv_loi(u["x"])
+    fy, ay, by, _ = an._conv_loi(u["y"])
+    assert math.isclose(an._conv_fs(fx, fy, ax, bx, 0.6, ay=ay, by=by), 0.6, rel_tol=1e-9)
+    assert math.isclose(an._conv_fs(fx, fy, ax, bx, 1.4, ay=ay, by=by), 0.6, rel_tol=1e-9)
+    e = {"loi": "exponentielle", "lambda": 1}
+    fx, ax, bx, _ = an._conv_loi(e)
+    assert math.isclose(an._conv_fs(fx, fx, ax, bx, 1.5, by=bx), 1.5 * math.exp(-1.5), rel_tol=1e-6)

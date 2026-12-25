@@ -3796,6 +3796,139 @@ def mediane_moyenne(o, d):
     return [e1, e2, e3, e4]
 
 
+# ---------------------------------------------------------------- convolution : densité d'une somme
+def _conv_loi(z):
+    if z["loi"] == "uniforme":
+        a, b = float(z["a"]), float(z["b"])
+        return (lambda x: 1 / (b - a) if a <= x <= b else 0.0), a, b, b
+    lam = float(z["lambda"])
+    return (lambda x: lam * math.exp(-lam * x) if x >= 0 else 0.0), 0.0, math.inf, 4.5 / lam
+
+
+def _conv_fs(fx, fy, lo, hi, s, n=400, ay=0.0, by=math.inf):
+    """f_S(s) = intégrale de f_X(x) f_Y(s - x) dx, par Simpson sur l'intersection des supports (x dans [lo, hi]
+    et s - x dans [ay, by]), où le produit est régulier."""
+    a, b = max(lo, s - by), min(hi, s - ay)
+    if b <= a:
+        return 0.0
+    h = (b - a) / n
+    t = fx(a) * fy(s - a) + fx(b) * fy(s - b)
+    t += sum((4 if i % 2 else 2) * fx(a + i * h) * fy(s - a - i * h) for i in range(1, n))
+    return t * h / 3
+
+
+def convolution(o, d):
+    mn, lg = o.mn, o.lg
+    x0, y0, x1, y1 = o.zone
+    fx, ax, bx, vx = _conv_loi(d["x"])
+    fy, ay, by, vy = _conv_loi(d["y"])
+    s_lo, s_hi = ax + ay, vx + vy
+    ss = [float(v) for v in d["s"]]
+    xmin, xmax = min(0.0, ax, ay), s_hi * 1.02
+    smin, smax = min(0.0, s_lo), s_hi * 1.02
+    fs = lambda v: _conv_fs(fx, fy, ax, bx, v, ay=ay, by=by)            # noqa: E731
+    gril = [s_lo + (s_hi - s_lo) * i / 160 for i in range(161)]
+    fs_vals = [fs(v) for v in gril]
+    xs_top = [xmin + (xmax - xmin) * i / 300 for i in range(301)]
+    ymax_t = max(max(fx(x) for x in xs_top), max(fy(x) for x in xs_top)) * 1.25
+    ymax_b = max(fs_vals) * 1.3
+    mid = y0 + (y1 - y0) * 0.50
+    Rt = Repere(o, x0 + 110, y0 + 40, x1 - 120, mid - 50)
+    Rb = Repere(o, x0 + 110, mid + 40, x1 - 120, y1 - 50)
+    Xt = lambda x: Rt.x0 + (x - xmin) / (xmax - xmin) * (Rt.x1 - Rt.x0)        # noqa: E731
+    Yt = lambda v: Rt.y(v, 0, ymax_t)                                         # noqa: E731
+    Xb = lambda v: Rb.x0 + (v - smin) / (smax - smin) * (Rb.x1 - Rb.x0)       # noqa: E731
+    Yb = lambda v: Rb.y(v, 0, ymax_b)                                         # noqa: E731
+
+    def grad(R, X, lo, hi, nom):
+        g = mn.VGroup()
+        p = pas_joli(hi - lo, 6)
+        t = math.ceil(lo / p - 1e-9) * p
+        while t <= hi + 1e-9:
+            g.add(mn.Line(o.px(X(t), R.y1), o.px(X(t), R.y1 + 12), color=ENCRE, stroke_width=4))
+            g.add(o.formule(_nbm(round(t, 6), lg), taille=28).move_to(o.px(X(t), R.y1 + 36)))
+            t += p
+        g.add(o.formule(nom, taille=32).move_to(o.px(R.x1 + 50, R.y1 + 36)))
+        return g
+
+    def courbe(f, xs, X, Y, couleur, larg=TRAIT):
+        return mn.VMobject(color=couleur, stroke_width=larg).set_points_as_corners([o.px(X(x), Y(f(x))) for x in xs])
+
+    axes = mn.VGroup(Rt.axes(), Rb.axes(), grad(Rt, Xt, xmin, xmax, "x"), grad(Rb, Xb, smin, smax, "s"))
+    cx = courbe(fx, xs_top, Xt, Yt, BLEU)
+    cy = courbe(fy, xs_top, Xt, Yt, "#2E8B57")
+    lx = o.formule("f_X", taille=38, couleur=BLEU).move_to(o.px(Rt.x1 - 160, Rt.y0 + 10))
+    ly = o.formule("f_Y", taille=38, couleur="#2E8B57").move_to(o.px(Rt.x1 - 60, Rt.y0 + 10))
+    lb = o.formule("f_S", taille=38, couleur=ALERTE).move_to(o.px(Rb.x0 + 60, Rb.y0 + 6))
+    st = mn.ValueTracker(ss[0])
+
+    def miroir():
+        v = st.get_value()
+        return courbe(lambda x: fy(v - x), xs_top, Xt, Yt, ALERTE)
+
+    def produit():
+        v = st.get_value()
+        pts = [o.px(Xt(x), Yt(fx(x) * fy(v - x))) for x in xs_top]
+        return mn.Polygon(o.px(Xt(xmin), Yt(0)), *pts, o.px(Xt(xmax), Yt(0)), stroke_width=0,
+                          fill_color=OR, fill_opacity=0.85)
+
+    def repere_s():
+        v = st.get_value()
+        return mn.VGroup(mn.DashedLine(o.px(Xt(v), Rt.y1), o.px(Xt(v), Rt.y0), color=ALERTE, stroke_width=3),
+                         o.formule("s", taille=30, couleur=ALERTE).move_to(o.px(Xt(v), Rt.y1 + 62)))
+
+    def trace():
+        v = st.get_value()
+        pts = [o.px(Xb(u), Yb(w)) for u, w in zip(gril, fs_vals) if u <= v] + [o.px(Xb(v), Yb(fs(v)))]
+        if len(pts) < 2:
+            pts = pts * 2
+        return mn.VMobject(color=ALERTE, stroke_width=TRAIT).set_points_as_corners(pts)
+
+    def point():
+        v = st.get_value()
+        return mn.Dot(o.px(Xb(v), Yb(fs(v))), radius=o.lg_px(11), color=ALERTE)
+
+    v0 = ss[0]
+    val0 = fs(v0)
+    eg = "=" if abs(round(val0, 3) - val0) < 1e-9 else r"\approx "
+    s0 = _nbm(v0, lg)
+    carte0 = o.carte(o.formule(rf"f_S({s0})=\int f_X(x)\times f_Y({s0}-x)\,dx{eg}{_nbm(round(val0, 3), lg)}",
+                               taille=38), fond=OR, marge=12)
+    carte0.move_to(o.px((Rb.x0 + Rb.x1) / 2 + 200, Rb.y0 + 40))
+    o.dans_zone(carte0)
+    etat = {}
+
+    def e_lois():
+        return o.Suite([[mn.Create(axes)], [mn.Create(cx), mn.FadeIn(lx)], [mn.Create(cy), mn.FadeIn(ly)]])
+
+    def e_miroir():
+        etat["m"] = mn.always_redraw(miroir)
+        etat["p"] = mn.always_redraw(produit)
+        etat["r"] = mn.always_redraw(repere_s)
+        etat["t"] = mn.always_redraw(trace)
+        etat["d"] = mn.always_redraw(point)
+        autres = [[st.animate.set_value(v)] for v in ss[1:]]
+        return o.Suite([[mn.FadeIn(etat["r"]), cy.animate.set_stroke(opacity=0.25), mn.FadeIn(etat["m"])],
+                        [mn.FadeIn(etat["p"])], [mn.FadeIn(lb), mn.FadeIn(etat["d"]), mn.FadeIn(carte0, scale=1.1)]]
+                       + autres)
+
+    def e_balayage():
+        etat["t"] = mn.always_redraw(trace)
+        return o.Suite([[mn.FadeOut(carte0), st.animate.set_value(s_lo)], [mn.FadeIn(etat["t"])],
+                        [st.animate(rate_func=mn.linear).set_value(s_hi)], 0.2])
+
+    etapes = [e_lois, e_miroir, e_balayage]
+    if d.get("formule"):
+        cf = o.carte(o.formule(d["formule"], taille=42), fond=BLANC, marge=14)
+        cf.move_to(o.px((Rb.x0 + Rb.x1) / 2 + 180, Rb.y0 + 40))
+        o.dans_zone(cf)
+
+        def e_formule():
+            return [mn.FadeIn(cf, scale=1.1)]
+        etapes.append(e_formule)
+    return etapes
+
+
 ANIMATIONS = {f.__name__: f for f in (axe_tronque, double_echelle, surface, puissances_10, somme, ecarts_moyenne,
                                        fraction_grille, histogramme, evenements, deux_des, frequence, arbre_choix,
                                        cases_choix, venn, anniversaires, tableau_croise, arbre_proba, loi_discrete,
@@ -3803,4 +3936,4 @@ ANIMATIONS = {f.__name__: f for f in (axe_tronque, double_echelle, surface, puis
                                        esperance_totale, repartition, fgm, integrale_double, ordre, paiement,
                                        portefeuille, croissance, actualisation, fractionnement, perpetuite,
                                        amortissement, prix_rendement, arbre_bayes, binomiale_poisson,
-                                       mediane_moyenne, densite_survie, grands_nombres)}
+                                       mediane_moyenne, densite_survie, grands_nombres, convolution)}
