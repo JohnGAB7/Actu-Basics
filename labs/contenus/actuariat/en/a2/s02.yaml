@@ -367,7 +367,73 @@ etapes:
       $0.95^{20} = 0.3585$, so $P(X \ge 1) = 0.6415$; $P(X = 1) = 20 \times 0.05 \times 0.95^{19} = 0.3774$.
 
   - titre: "Your turn to code"
-    intro: "Write the body of the three functions, without AI. All the tests must pass."
+    intro: >-
+      You will have Python compute the probabilities of a Poisson distribution and a binomial distribution, then the mean
+      and variance of any discrete distribution. If you have never coded, read the user guide below first: everything you
+      need is there. Write without AI; the hints are there if you get stuck.
+    enonce:
+      - p: >-
+          At Actu-Basics Insurance, a fictitious company, the number of claims $N$ of a contract follows a Poisson
+          distribution with parameter 0.3, and the number $X$ of contracts with a claim out of 20 follows a binomial
+          distribution with parameters 20 and 0.05 (“By hand” step):
+      - donnees:
+          entetes: ['$\lambda$', '$n$', '$p$']
+          lignes: [['0.3', '20', '0.05']]
+      - p: >-
+          In Python, <code>import math</code> gives <code>math.exp(x)</code> for $e^x$, <code>math.factorial(k)</code> for
+          $k!$ and <code>math.comb(n, k)</code> for $\binom{n}{k}$. A discrete distribution is written as a dictionary
+          <code>{value: probability}</code>, for example <code>{0: 0.7, 1: 0.2, 2: 0.1}</code>.
+    fonctions:
+      - role: "Computes $P(N = k)$ for $N$ Poisson with parameter $\\lambda$."
+        recoit: "The integer <code>k</code> and the parameter <code>lam</code>."
+        renvoie: "The number $e^{-\\lambda} \\times \\frac{\\lambda^k}{k!}$."
+        exemple: "<code>poisson_pmf(0, 0.3)</code> returns about <code>0.74082</code>."
+      - role: "Computes $P(X = k)$ for $X$ binomial with parameters $n$ and $p$."
+        recoit: "<code>k</code>, <code>n</code> and <code>p</code>."
+        renvoie: "The number $\\binom{n}{k} \\times p^k \\times (1 - p)^{n - k}$."
+        exemple: "<code>binomial_pmf(1, 20, 0.05)</code> returns about <code>0.37735</code>."
+      - role: "Computes the mean and variance of a discrete distribution."
+        recoit: "A dictionary <code>{value: probability}</code>."
+        renvoie: "The pair <code>(E[X], Var(X))</code>, with $\\mathrm{Var}(X) = E[X^2] - E[X]^2$."
+        exemple: "<code>mean_variance({0: 0.7, 1: 0.2, 2: 0.1})</code> returns about <code>(0.4, 0.44)</code>."
+    exemple:
+      texte: >-
+        Two close functions, fully solved: the geometric distribution $P(K = k) = (1 - p)^k \times p$ (the number of
+        claim-free years before the first claim), and the mean alone of a distribution given as a dictionary.
+      python: |
+        import math
+
+        def geometric_pmf(k, p):
+            """P(K = k): k failures, then a first success of probability p."""
+            return (1 - p) ** k * p
+
+        def mean(pmf):
+            """E[X] = sum of value × probability."""
+            total = 0
+            for value, prob in pmf.items():     # each (value, probability) pair
+                total = total + value * prob
+            return total
+
+        print(geometric_pmf(2, 0.5))            # 0.125
+        print(mean({0: 0.7, 1: 0.2, 2: 0.1}))   # 0.4
+        print(math.exp(-0.3), math.factorial(4), math.comb(5, 2))  # 0.7408... 24 10
+        print({k: geometric_pmf(k, 0.5) for k in range(3)})        # {0: 0.5, 1: 0.25, 2: 0.125}
+      explication:
+        - "<code>pmf.items()</code> gives each value with its probability: multiply them, then add up."
+        - "<code>{k: ... for k in range(3)}</code> builds a dictionary in one line: that is how the tests build the full binomial distribution."
+        - "For the variance, also compute $E[X^2]$ (same loop with <code>value ** 2</code>), then $E[X^2] - E[X]^2$; this formula comes from expanding $E[(X - \\mu)^2] = E[X^2] - 2\\mu \\times E[X] + \\mu^2$ with $E[X] = \\mu$."
+    depart: |
+      def poisson_pmf(k, lam):
+          """P(N = k) for N ~ Poisson(lam)."""
+          raise NotImplementedError   # delete this line and write your calculation
+
+      def binomial_pmf(k, n, p):
+          """P(X = k) for X ~ Binomial(n, p)."""
+          raise NotImplementedError   # delete this line and write your calculation
+
+      def mean_variance(pmf):
+          """(E[X], Var(X)) for a dict {value: probability}."""
+          raise NotImplementedError   # delete this line and write your calculation
     tests:
       - {nom: 'Poisson(0.3): $P(N = 0) = 0.74082$'}
       - {nom: 'The Poisson probabilities add up to 1'}
@@ -375,6 +441,34 @@ etapes:
       - {nom: 'Binomial mean: $np$'}
       - {nom: 'Binomial variance: $np(1-p)$'}
       - {nom: 'Distribution 0.7 / 0.2 / 0.1: mean 0.4 and variance 0.44'}
+    indices:
+      - "<code>poisson_pmf</code>: <code>math.exp(-lam) * lam ** k / math.factorial(k)</code>, not forgetting <code>import math</code> at the top of the file."
+      - "<code>binomial_pmf</code>: <code>math.comb(n, k) * p ** k * (1 - p) ** (n - k)</code>."
+      - "<code>mean_variance</code>: reuse <code>mean</code> for $E[X]$, run the same loop with <code>value ** 2</code> for $E[X^2]$, then return <code>(m, m2 - m ** 2)</code>."
+    solution:
+      python: |
+        import math
+
+        def poisson_pmf(k, lam):
+            """P(N = k) for N ~ Poisson(lam)."""
+            return math.exp(-lam) * lam ** k / math.factorial(k)
+
+        def binomial_pmf(k, n, p):
+            """P(X = k) for X ~ Binomial(n, p)."""
+            return math.comb(n, k) * p ** k * (1 - p) ** (n - k)
+
+        def mean_variance(pmf):
+            """(E[X], Var(X)) for a dict {value: probability}."""
+            m = 0
+            m2 = 0
+            for value, prob in pmf.items():
+                m = m + value * prob
+                m2 = m2 + value ** 2 * prob
+            return (m, m2 - m ** 2)
+      explication:
+        - "<code>poisson_pmf(0, 0.3)</code>: $e^{-0.3} \\times \\frac{0.3^0}{0!} = e^{-0.3} \\approx 0.74082$, because $0.3^0 = 1$ and $0! = 1$."
+        - "<code>binomial_pmf(1, 20, 0.05)</code>: $20 \\times 0.05 \\times 0.95^{19} \\approx 0.37735$."
+        - "For the full binomial distribution, <code>mean_variance</code> gives back $n \\times p = 1$ and $n \\times p \\times (1 - p) = 0.95$: the tests check it."
 
   - titre: "Vocabulary"
     intro: "Tap a card: the French term and a job-interview sentence."

@@ -432,24 +432,81 @@ etapes:
 
   - type: code
     titre: "À toi de coder"
-    minutes: 8
-    intro: "Écris le corps des trois fonctions, sans IA. Les tests doivent tous passer."
+    minutes: 15
+    intro: >-
+      Tu vas faire calculer par Python l'écart type du coût moyen d'un portefeuille, la probabilité que ce coût moyen
+      dépasse un seuil, puis simuler un portefeuille pour voir la loi des grands nombres à l'œuvre. Si tu n'as jamais
+      codé, lis d'abord le mode d'emploi ci-dessous : tout ce dont tu as besoin y est. Écris sans IA ; les indices sont
+      là si tu bloques.
     fichier: exercices/a2/s04_mutualisation.py
-    depart: |
-      import math
-      import random
+    enonce:
+      - p: >-
+          Actu-Basics Assurance, une entreprise fictive, assure 10 000 contrats indépendants ; chacun a 1 % de chance d'un
+          sinistre de 10 000 €. Le coût moyen d'un contrat vaut donc $\mu = 100$ € et son écart type $\sigma \approx
+          994{,}99$ € (étape « À la main ») :
+      - donnees:
+          entetes: ['$p$', '$C$', '$n$']
+          lignes: [['0,01', '10 000', '10 000']]
+      - p: >-
+          En Python, <code>import random</code> donne un générateur de hasard : <code>rng = random.Random(1)</code> le
+          crée avec la graine 1, et <code>rng.random()</code> tire un nombre au hasard entre 0 et 1. Avec la même graine,
+          on obtient toujours les mêmes tirages, ce qui rend une simulation reproductible.
+    fonctions:
+      - signature: "sd_of_mean(sigma, n)"
+        role: "Calcule l'écart type de la moyenne de $n$ coûts indépendants d'écart type $\\sigma$."
+        recoit: "<code>sigma</code> et <code>n</code>."
+        renvoie: "Le nombre $\\frac{\\sigma}{\\sqrt{n}}$."
+        exemple: "<code>sd_of_mean(994.98744, 10000)</code> renvoie environ <code>9.94987</code>."
+      - signature: "prob_mean_exceeds(threshold, mu, sigma, n)"
+        role: "Approche par la loi normale la probabilité que le coût moyen dépasse un seuil."
+        recoit: "Le seuil, la moyenne <code>mu</code>, l'écart type <code>sigma</code> d'un contrat et <code>n</code>."
+        renvoie: "Le nombre $1 - \\Phi\\left(\\frac{\\text{seuil} - \\mu}{\\sigma / \\sqrt{n}}\\right)$."
+        exemple: "<code>prob_mean_exceeds(110, 100, 994.98744, 10000)</code> renvoie environ <code>0.15744</code>."
+      - signature: "simulate_mean_cost(n, p, claim, seed=1)"
+        role: "Simule un portefeuille de $n$ contrats et renvoie le coût moyen observé."
+        recoit: "<code>n</code>, la probabilité <code>p</code>, le montant <code>claim</code> d'un sinistre et la graine."
+        renvoie: "Le coût total simulé divisé par $n$."
+        exemple: "<code>simulate_mean_cost(200000, 0.01, 10000)</code> renvoie un nombre proche de <code>100</code>."
+    exemple:
+      texte: >-
+        Deux fonctions proches, entièrement résolues : la fonction de répartition de la loi normale (vue à la séance
+        précédente), et le nombre de sinistres simulés dans un portefeuille.
+      python: |
+        import math
+        import random
 
+        def normal_cdf(z):
+            """Phi(z), comme à la séance précédente."""
+            return 0.5 * (1 + math.erf(z / math.sqrt(2)))
+
+        def simulate_claim_count(n, p, seed=1):
+            """Nombre de contrats sinistrés parmi n, chacun avec la probabilité p."""
+            rng = random.Random(seed)
+            count = 0
+            for _ in range(n):              # _ : le numéro du contrat ne sert pas
+                if rng.random() < p:        # vrai avec la probabilité p
+                    count = count + 1
+            return count
+
+        print(normal_cdf(1.005))                   # 0.8425...
+        print(simulate_claim_count(1000, 0.01))    # 10 avec la graine 1
+        print(math.sqrt(10000))                    # 100.0
+      explication:
+        - "<code>rng.random() < p</code> est vrai dans une proportion $p$ des tirages, car le nombre tiré est réparti uniformément entre 0 et 1 : c'est un sinistre."
+        - "La variance de la moyenne de $n$ coûts indépendants vaut $\\frac{n \\times \\sigma^2}{n^2} = \\frac{\\sigma^2}{n}$ (les variances s'additionnent pour des variables indépendantes, et diviser par $n$ divise la variance par $n^2$) ; son écart type est donc $\\frac{\\sigma}{\\sqrt{n}}$."
+        - "Le théorème central limite permet d'approcher la loi de la moyenne par une loi normale : on centre, on réduit par $\\frac{\\sigma}{\\sqrt{n}}$, puis on lit $1 - \\Phi$."
+    depart: |
       def sd_of_mean(sigma, n):
           """Standard deviation of the average of n independent costs with standard deviation sigma."""
-          raise NotImplementedError
+          raise NotImplementedError   # efface cette ligne et écris ton calcul
 
       def prob_mean_exceeds(threshold, mu, sigma, n):
           """Normal approximation of P(mean cost > threshold) for n independent policies."""
-          raise NotImplementedError
+          raise NotImplementedError   # efface cette ligne et écris ton calcul
 
       def simulate_mean_cost(n, p, claim, seed=1):
           """Simulate one portfolio of n policies (claim with probability p) and return the average cost."""
-          raise NotImplementedError
+          raise NotImplementedError   # efface cette ligne et écris ton calcul
     tests:
       - {nom: '$\sigma/\sqrt{n}$ vaut 9,94987 pour 10 000 contrats', expr: "abs(sd_of_mean(994.98744, 10000) - 9.949874) < 1e-5"}
       - {nom: 'Probabilité de dépasser 110 € : 0,15744', expr: "abs(prob_mean_exceeds(110, 100, 994.98744, 10000) - 0.15744) < 0.00001"}
@@ -457,6 +514,39 @@ etapes:
       - {nom: 'Plus de contrats, moins de risque de dépasser', expr: "prob_mean_exceeds(110, 100, 995, 40000) < prob_mean_exceeds(110, 100, 995, 10000)"}
       - {nom: 'La simulation est reproductible', expr: "simulate_mean_cost(1000, 0.01, 10000, seed=3) == simulate_mean_cost(1000, 0.01, 10000, seed=3)"}
       - {nom: 'Avec 200 000 contrats, la moyenne simulée est proche de 100 €', expr: "abs(simulate_mean_cost(200000, 0.01, 10000) - 100) < 10"}
+    indices:
+      - "<code>sd_of_mean</code> : <code>sigma / math.sqrt(n)</code>."
+      - "<code>prob_mean_exceeds</code> : <code>z = (threshold - mu) / sd_of_mean(sigma, n)</code>, puis <code>1 - normal_cdf(z)</code>, en recopiant <code>normal_cdf</code>."
+      - "<code>simulate_mean_cost</code> : <code>simulate_claim_count(n, p, seed) * claim / n</code>."
+    solution:
+      python: |
+        import math
+        import random
+
+        def normal_cdf(z):
+            return 0.5 * (1 + math.erf(z / math.sqrt(2)))
+
+        def sd_of_mean(sigma, n):
+            """Standard deviation of the average of n independent costs with standard deviation sigma."""
+            return sigma / math.sqrt(n)
+
+        def prob_mean_exceeds(threshold, mu, sigma, n):
+            """Normal approximation of P(mean cost > threshold) for n independent policies."""
+            z = (threshold - mu) / sd_of_mean(sigma, n)
+            return 1 - normal_cdf(z)
+
+        def simulate_mean_cost(n, p, claim, seed=1):
+            """Simulate one portfolio of n policies (claim with probability p) and return the average cost."""
+            rng = random.Random(seed)
+            total = 0
+            for _ in range(n):
+                if rng.random() < p:
+                    total = total + claim
+            return total / n
+      explication:
+        - "<code>sd_of_mean(994.98744, 10000)</code> : $994{,}99 / 100 \\approx 9{,}95$ € ; avec 10 000 contrats, le coût moyen varie cent fois moins que celui d'un seul contrat."
+        - "<code>prob_mean_exceeds(110, ...)</code> : $z = 10 / 9{,}95 \\approx 1{,}005$ et $1 - \\Phi(1{,}005) \\approx 0{,}1574$. Avec 40 000 contrats, l'écart type est divisé par 2 et la probabilité baisse : c'est la mutualisation."
+        - "La simulation avec 200 000 contrats donne une moyenne proche de 100 € : la loi des grands nombres."
 
   - type: vocabulaire
     titre: "Vocabulary"
