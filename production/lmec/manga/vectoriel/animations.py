@@ -3734,7 +3734,7 @@ def somme_geometrique(o, d):
     s = sum(t[:-1])
     gauche, pas = x0 + 300, min(230, (x1 - x0 - 380) / (n + 1.6))
     X = lambda k: gauche + pas * (k + 0.5)                                # noqa: E731
-    ys, yq = y0 + 100, y0 + 255
+    ys, yq = y0 + 90, y0 + 225
     T = 92
     nom = lambda s_, y, c=ENCRE: o.formule(s_, taille=T, couleur=c).move_to(o.px(gauche - 20, y), aligned_edge=mn.RIGHT)   # noqa: E731
     l1 = [o.formule(tex(court(v, lg)), taille=T, couleur=BLEU).move_to(o.px(X(k), ys)) for k, v in enumerate(t[:-1])]
@@ -3742,13 +3742,13 @@ def somme_geometrique(o, d):
     plus = lambda ks, y: mn.VGroup(*[o.formule("+", taille=T * 0.8).move_to(o.px(X(k) + pas / 2, y)) for k in ks])          # noqa: E731
     p1, p2 = plus(range(n), ys), plus(range(1, n + 1), yq)
     n1, n2 = nom("S=", ys), nom(rf"{q}\,S=", yq)
-    trait = mn.Line(o.px(x0 + 60, yq + 80), o.px(x1 - 60, yq + 80), color=ENCRE, stroke_width=TRAIT)
-    yr = yq + 172
+    trait = mn.Line(o.px(x0 + 60, yq + 72), o.px(x1 - 60, yq + 72), color=ENCRE, stroke_width=TRAIT)
+    yr = yq + 200                                                          # la fraction reste loin du trait et de la carte
     diff = o.formule(rf"{q}\,S-S={tex(court(t[-1], lg))}-1", taille=T)
     fin = o.formule(rf"\Rightarrow\ S=\dfrac{{{tex(court(t[-1] - 1, lg))}}}{{{q - 1}}}={tex(court(s, lg))}", taille=T)
     mn.VGroup(diff, fin).arrange(mn.RIGHT, buff=o.lg_px(50)).move_to(o.px((x0 + x1) / 2, yr))
     gen = o.carte(o.formule(r"1+q+q^2+\cdots+q^n=\dfrac{q^{\,n+1}-1}{q-1}\qquad (q\neq 1)", taille=80), fond=OR) \
-        .move_to(o.px((x0 + x1) / 2, (yr + 88 + y1) / 2))
+        .move_to(o.px((x0 + x1) / 2, (yr + 120 + y1) / 2))
     barres = mn.VGroup()
     for k in range(1, n + 1):
         for y in (ys, yq):
