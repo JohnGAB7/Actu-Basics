@@ -893,3 +893,7 @@ ANIMATIONS.update(SONDAGES)
 from .catalogue_derivees import DERIVEES  # noqa: E402  (dérivée, Parcours mathématiques 5 : fichier à part)
 
 ANIMATIONS.update(DERIVEES)
+
+from .catalogue_sondage import SONDAGE  # noqa: E402  (plans de sondage : fichier à part)
+
+ANIMATIONS.update(SONDAGE)

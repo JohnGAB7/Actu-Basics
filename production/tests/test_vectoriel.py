@@ -127,6 +127,13 @@ EXEMPLES = {
                                 "y": {"min": -2, "max": 6, "pas": 2}}, 3),
     "parabole_signe": ({"a": 1, "b": -3, "c": -10, "sens": "<=", "x": {"min": -4, "max": 7, "pas": 1},
                         "y": {"min": -15, "max": 15, "pas": 5}}, 4),
+    "plans_tirage": ({"zones": [{"nom": "A", "blocs": 6}, {"nom": "B", "blocs": 3}, {"nom": "C", "blocs": 1}], "par_bloc": 10,
+                      "n": 20}, 4),
+    "variance_strates": ({"strates": [{"poids": 0.6, "moyenne": 20, "ecart": 5}, {"poids": 0.3, "moyenne": 30, "ecart": 10},
+                                      {"poids": 0.1, "moyenne": 50, "ecart": 20}], "n": 200}, 4),
+    "effet_grappe": ({"m": 10, "b": 20, "rhos": [0, 1, 0.05]}, 4),
+    "poids_echantillon": ({"strates": [{"nom": "A", "N": 6000, "n": 75, "moyenne": 20}, {"nom": "B", "N": 3000, "n": 75, "moyenne": 30}],
+                           "axe": {"min": 0, "max": 60, "pas": 10}}, 4),
 }
 BAOBAB = {"nom": "Baobab", "effectifs": [80, 20], "favorables": [40, 18]}
 SOLEIL = {"nom": "Soleil", "effectifs": [20, 80], "favorables": [8, 64]}
@@ -178,6 +185,11 @@ def test_chaque_animation_a_un_exemple_et_un_nombre_d_etapes(nom):
     ("pente_courbe", {"coefs": [0, 0, 1], "arrets": [-2, 0, 5], "derivee": "", "x": {"min": -3, "max": 3, "pas": 1},
                       "y": {"min": -1, "max": 7, "pas": 1}, "y_pente": {"min": -6, "max": 6, "pas": 2}}),
     ("chaine_facteurs", {"etiquettes": ["x", "u", "y"], "pas": 0.01, "facteurs": [5, 4], "noms": ["a", "b"]}),
+    ("plans_tirage", {**EXEMPLES["plans_tirage"][0], "n": 15}),
+    ("plans_tirage", {**EXEMPLES["plans_tirage"][0], "n": 10, "zones": [{"nom": "A", "blocs": 5}, {"nom": "B", "blocs": 4}]}),
+    ("variance_strates", {"strates": [{"poids": 0.6, "moyenne": 20, "ecart": 5}, {"poids": 0.3, "moyenne": 30, "ecart": 10}], "n": 200}),
+    ("effet_grappe", {"m": 10, "b": 20, "rhos": [1.2]}),
+    ("poids_echantillon", {**EXEMPLES["poids_echantillon"][0], "strates": [{"nom": "A", "N": 100, "n": 30, "moyenne": 20}] * 2}),
     ("masquage", {"valeurs": [6, 7, 8, 9, 10], "depart": 8, "arrivee": 40, "axe": {"min": 0, "max": 50, "pas": 10}}),
     ("masquage", {"valeurs": [6, 7, 8], "depart": 9, "arrivee": 40, "axe": {"min": 0, "max": 50, "pas": 10}}),
     ("correction_valeur", {"valeurs": [6, 7, 8, 9], "fausse": 40, "juste": 8, "axe": {"min": 5, "max": 45, "pas": 10}}),
@@ -392,7 +404,7 @@ def test_correlation_curseur_a_exactement_le_r_annonce():
     faux = types.ModuleType("rendu_manim")
     for c in ("ALERTE", "BLANC", "BLEU", "CASE", "ENCRE", "GRIS", "OR"):
         setattr(faux, c, "#" + c)
-    noms = ("rendu_manim", "animations", "liaisons", "exploration", "sondages", "lois_echantillon", "densites")      # animations.py charge les autres modules
+    noms = ("rendu_manim", "animations", "liaisons", "exploration", "sondages", "lois_echantillon", "densites", "sondage")      # animations.py charge les autres modules
     avant = {n: sys.modules.pop(n, None) for n in noms}
     sys.modules["rendu_manim"] = faux
     sys.path.insert(0, str(dossier))
