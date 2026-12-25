@@ -125,8 +125,19 @@ class GitHub:
         validation d'office (DEC-101), le contrôle du lot (premier travail) ayant réussi.
         """
         marque = f"lot {lot_id} · {empreinte}"
-        runs = self._get(f"/actions/workflows/{FLUX_VALIDATION}/runs",
-                         status="success", per_page=100).get("workflow_runs", [])
+        # Toutes les pages (100 passages par page) : le 25/12/2026, avec plus de 100 validations réussies,
+        # les lots validés les plus anciens n'étaient plus trouvés et le robot les croyait « pas approuvés ».
+        runs = getattr(self, "_validations", None)
+        if runs is None:
+            runs, page = [], 1
+            while True:
+                lot = self._get(f"/actions/workflows/{FLUX_VALIDATION}/runs", status="success",
+                                per_page=100, page=page).get("workflow_runs", [])
+                runs += lot
+                if len(lot) < 100 or page >= 50:
+                    break
+                page += 1
+            self._validations = runs
         for run in runs:
             if marque not in run.get("display_title", ""):
                 continue
