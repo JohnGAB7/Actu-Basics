@@ -2,10 +2,11 @@
 
 « Corrélation ou causalité, et droite des moindres carrés » (EN « Correlation or causation, and the least squares line »)
 
-- Durée : 23 min 52 s (FR) et 24 min 45 s (EN).
-- Vidéos (artefacts GitHub, durée de vie limitée) : [français](https://github.com/JohnGAB7/Actu-Basics/actions/runs/51513948303/artifacts/17749168803), [anglais](https://github.com/JohnGAB7/Actu-Basics/actions/runs/51513948303/artifacts/17748418352) ; [les quatre Shorts](https://github.com/JohnGAB7/Actu-Basics/actions/runs/51558126437).
-- Fiches-résumé PDF : `docs/fiches/2026-12-manga-stat-14-causalite-moindres-carres-fr.pdf` et `-en.pdf` (en ligne après la fusion de la PR 305).
-- Date : fixée par le fil Diffusion, après la vidéo 13 « Nuage de points et coefficient de corrélation ». Un Short ne sort jamais avant sa vidéo longue (DEC-111).
+- Durée : 26 min 30 s (FR) et 27 min 41 s (EN).
+- Vidéos (artefacts GitHub, durée de vie limitée) : [français](https://github.com/JohnGAB7/Actu-Basics/actions/runs/51772225812/artifacts/17844035281), [anglais](https://github.com/JohnGAB7/Actu-Basics/actions/runs/51772225812/artifacts/17842319197) ; [les quatre Shorts](https://github.com/JohnGAB7/Actu-Basics/actions/runs/51772966953).
+- Fiches-résumé PDF : `docs/fiches/2026-12-manga-stat-14-causalite-moindres-carres-fr.pdf` et `-en.pdf` (en ligne après la fusion de la PR 365).
+- **Cette version remplace celle du 24/12** (runs 51513948303 et 51558126437, à ne plus utiliser) : signe × partout, trois démonstrations complètes écrites à la craie, aucun son de craie.
+- Date : sortie prévue le 3 janvier 2027 (YouTube FR 10 h, EN 16 h, heure de Bruxelles) ; l'ancienne version, déjà programmée, est à remplacer par le fil Diffusion. Un Short ne sort jamais avant sa vidéo longue (DEC-111).
 
 ## Réglages communs
 - Visibilité publique ; « Non, cette vidéo n'est pas conçue pour les enfants » ; catégorie Éducation.
@@ -18,7 +19,7 @@
 ## Édition française
 
 **Titre**
-Corrélation ou causalité ? Droite des moindres carrés : cours et exercices corrigés | Parcours statistique 14
+Corrélation ou causalité ? Droite des moindres carrés : cours et exercices | Parcours statistique 14
 
 **Miniature** : celle du rendu (« CORRÉLÉS, MAIS QUI EST LA CAUSE ? »).
 
@@ -44,18 +45,20 @@ Chapitres
 8:21 Chapitre 2 : la droite des moindres carrés
 9:10 Chercher la meilleure pente
 10:07 Formule : pente et ordonnée à l'origine
-10:39 Démonstration sans dérivée
-12:32 Exemple résolu : la droite des ventes
-13:47 Erreur fréquente
-14:15 Exercices corrigés 2.1 et 2.2
-16:19 Chapitre 3 : interpréter et prédire
-17:05 Prédire, sans aller trop loin
-17:50 Les résidus
-18:29 Erreur fréquente
-19:04 Exercices corrigés 3.1 et 3.2
-20:49 Exercice de synthèse, type examen
-22:42 Résumé
-23:12 À retenir et suite du parcours
+10:39 Démonstration 1 : la droite passe par le point moyen
+12:25 Démonstration 2 : la meilleure pente
+14:29 Démonstration 3 : la pente à partir de r
+15:09 Exemple résolu : la droite des ventes
+16:25 Erreur fréquente
+16:53 Exercices corrigés 2.1 et 2.2
+18:56 Chapitre 3 : interpréter et prédire
+19:42 Prédire, sans aller trop loin
+20:27 Les résidus
+21:06 Erreur fréquente
+21:41 Exercices corrigés 3.1 et 3.2
+23:26 Exercice de synthèse, type examen
+25:19 Résumé
+25:49 À retenir et suite du parcours
 
 Fiche-résumé gratuite en PDF : (lien à ajouter quand la fiche sera publiée sur le site)
 
@@ -75,7 +78,7 @@ ACTU-BASICS · Éveiller par les chiffres.
 
 **Commentaire épinglé**
 ```
-Exercice type examen. Pluie du mois en cm : 2, 4, 6, 8, 10. Sinistres dégâts des eaux : 15, 20, 30, 40, 45. (1) Trouve la droite des moindres carrés. (2) Combien de sinistres prévois-tu pour 7 cm ? (3) Les ventes de parapluies sont corrélées aux sinistres : en sont-elles la cause ? Réponds en commentaire, la correction commence à 21:23.
+Exercice type examen. Pluie du mois en cm : 2, 4, 6, 8, 10. Sinistres dégâts des eaux : 15, 20, 30, 40, 45. (1) Trouve la droite des moindres carrés. (2) Combien de sinistres prévois-tu pour 7 cm ? (3) Les ventes de parapluies sont corrélées aux sinistres : en sont-elles la cause ? Réponds en commentaire, la correction commence à 24:01.
 ```
 
 **Shorts** (« vidéo associée » réglée sur cette vidéo ; légendes dans `shorts/shorts-fr.md`)
@@ -93,7 +96,7 @@ Plus on vend de jus glacés, plus il y a de coupures de courant. Faut-il interdi
 ## English edition
 
 **Title**
-Correlation vs causation and the least squares line: lesson and solved exercises | Statistics path 14
+Correlation vs causation and the least squares line: lesson and exercises | Statistics path 14
 
 **Thumbnail**: the one from the render ("CORRELATED, BUT WHO IS THE CAUSE?").
 
@@ -119,18 +122,20 @@ Chapters
 8:26 Chapter 2: the least squares line
 9:15 Finding the best slope
 10:12 Formula: slope and intercept
-10:52 Proof without derivatives
-12:53 Worked example: the sales line
-14:13 Common mistake
-14:43 Solved exercises 2.1 and 2.2
-16:53 Chapter 3: interpreting and predicting
-17:43 Predicting without going too far
-18:33 The residuals
-19:16 Common mistake
-19:50 Solved exercises 3.1 and 3.2
-21:38 Final exercise, exam style
-23:32 Summary
-24:05 Key takeaway and what comes next
+10:52 Proof 1: the line passes through the mean point
+12:47 Proof 2: the best slope
+15:02 Proof 3: the slope from r
+15:48 Worked example: the sales line
+17:09 Common mistake
+17:38 Solved exercises 2.1 and 2.2
+19:49 Chapter 3: interpreting and predicting
+20:39 Predicting without going too far
+21:28 The residuals
+22:11 Common mistake
+22:45 Solved exercises 3.1 and 3.2
+24:34 Final exercise, exam style
+26:27 Summary
+27:00 Key takeaway and what comes next
 
 Free PDF summary sheet: (link to add once published on the website)
 
@@ -150,7 +155,7 @@ ACTU-BASICS · Enlightening through numbers.
 
 **Pinned comment**
 ```
-Exam-style exercise. Monthly rain in cm: 2, 4, 6, 8, 10. Water damage claims: 15, 20, 30, 40, 45. (1) Find the least squares line. (2) How many claims do you predict for 7 cm? (3) Umbrella sales are correlated with claims: are they the cause? Answer in the comments, the solution starts at 22:11.
+Exam-style exercise. Monthly rain in cm: 2, 4, 6, 8, 10. Water damage claims: 15, 20, 30, 40, 45. (1) Find the least squares line. (2) How many claims do you predict for 7 cm? (3) Umbrella sales are correlated with claims: are they the cause? Answer in the comments, the solution starts at 25:07.
 ```
 
 **Shorts** (captions in `shorts/shorts-en.md`)
