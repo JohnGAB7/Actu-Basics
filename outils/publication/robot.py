@@ -208,7 +208,8 @@ def annulations(chemin: str = FICHIER_ANNULATIONS) -> set[str]:
 
 def plateformes_en_pause(chemin: str = FICHIER_ANNULATIONS) -> set[str]:
     """Plateformes que le robot ne touche plus du tout pour l'instant (clé « plateformes_en_pause »),
-    par exemple après un blocage anti-spam de Meta (19/12/2026). Rien n'est marqué : tout reprend quand on la retire."""
+    par exemple après un blocage anti-spam de Meta (19/12/2026). Un nom de compte (« facebook_anglais ») y met
+    seulement ce compte en pause (25/12/2026). Rien n'est marqué : tout reprend quand on la retire."""
     import yaml
     if not os.path.isfile(chemin):
         return set()
@@ -265,7 +266,7 @@ def traiter_lot(gh: GitHub, version: dict, maintenant: dt.datetime, essai: bool,
                 if not essai:
                     gh.ecrire_etat(version, etat)
                 continue
-            if p.plateforme in pauses:
+            if p.plateforme in pauses or p.compte in pauses:
                 continue
             if deja.get("statut") == "erreur" and deja.get("essais", 0) >= ESSAIS_MAX:
                 continue
