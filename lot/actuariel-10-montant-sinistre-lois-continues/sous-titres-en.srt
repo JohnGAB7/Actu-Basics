@@ -1,355 +1,415 @@
 1
-00:00:03,000 --> 00:00:13,194
+00:00:03,000 --> 00:00:13,807
 Hello and welcome to the Actu-Basics actuarial path! With John, our actuary, we continue the module on probability for insurance.
 
 2
-00:00:13,494 --> 00:00:23,787
+00:00:14,107 --> 00:00:24,354
 After the number of claims, here is their amount. At Actu-Basics Insurance, a fictional company, Marvette compares two home insurance products.
 
 3
-00:00:24,087 --> 00:00:31,970
+00:00:24,654 --> 00:00:32,238
 For both products, a claim costs two thousand euros on average. So Marvette thinks the two risks are the same.
 
 4
-00:00:32,270 --> 00:00:42,024
+00:00:32,538 --> 00:00:42,338
 John shows her they are not. In this session, you learn to describe an amount with a continuous distribution, and to measure the risk of very large claims.
 
 5
-00:00:43,024 --> 00:00:53,531
+00:00:43,338 --> 00:00:54,155
 By the end of this video, you will solve this exam-style problem. The amount of a claim follows a Pareto distribution with parameters one thousand euros and two point five.
 
 6
-00:00:53,831 --> 00:01:03,506
+00:00:54,455 --> 00:01:04,215
 What is the average claim amount? And which threshold is exceeded only once in a hundred? We will solve it together at the end.
 
 7
-00:01:04,506 --> 00:01:15,103
+00:01:05,215 --> 00:01:15,812
 For this session, you need the distribution of a variable, the expected value and variance, seen in the previous video, and the conditional probability of video eight.
 
 8
-00:01:15,403 --> 00:01:29,026
+00:01:16,112 --> 00:01:29,582
 You also need the exponential function and the natural logarithm, from high school. Reminder, the natural logarithm undoes the exponential. The logarithm of e to the power a equals a.
 
 9
-00:01:30,026 --> 00:01:32,683
+00:01:30,582 --> 00:01:33,238
 Here are the four chapters of this session.
 
 10
-00:01:32,983 --> 00:01:38,524
+00:01:33,538 --> 00:01:39,083
 One, the density, the cumulative distribution function and the survival function.
 
 11
-00:01:38,824 --> 00:01:42,011
+00:01:39,383 --> 00:01:42,529
 Two, the quantile and the value at risk.
 
 12
-00:01:42,311 --> 00:01:45,763
+00:01:42,829 --> 00:01:46,236
 Three, the properties of the exponential distribution.
 
 13
-00:01:46,063 --> 00:01:51,602
+00:01:46,536 --> 00:01:52,076
 Four, the Pareto distribution, and what actuaries call a heavy tail.
 
 14
-00:01:52,602 --> 00:02:08,800
+00:01:53,076 --> 00:02:09,172
 Let us move on to chapter one, density, distribution and survival. A number of claims takes isolated values, zero, one, two. An amount, however, can take any positive value, to the cent, and even between two cents.
 
 15
-00:02:09,100 --> 00:02:20,849
+00:02:09,472 --> 00:02:21,132
 The probability of an exact amount, for instance exactly two thousand euros, is zero. So we no longer talk about the probability of a value, but about the probability of an interval.
 
 16
-00:02:21,849 --> 00:02:57,344
+00:02:22,132 --> 00:02:54,582
 Definition. A continuous random variable X has a density f, zero or positive, whose total area under the curve equals one. The probability that X falls in an interval is the area under the density between the bounds of the interval. We write it with an integral, which is this area. The distribution function F of x is the probability that X is at most x. The survival function S of x is the probability that X exceeds x. It equals one minus F of x.
 
 17
-00:02:57,644 --> 00:03:15,136
+00:02:54,882 --> 00:03:12,589
 Put simply, the density tells where amounts are concentrated. Where it is high, amounts are frequent. For a probability, we always measure an area. And for exceeding a threshold, the insurer's favourite question, we use the survival function.
 
 18
-00:03:16,136 --> 00:03:43,833
-Definition. A positive amount X follows the exponential distribution with parameter theta, strictly positive, if its density equals one over theta, times e to the power minus x over theta. Its distribution function equals one minus e to the power minus x over theta, and its survival function equals e to the power minus x over theta. We will see in chapter three that theta is the mean.
+00:03:13,589 --> 00:03:42,739
+Definition. A positive amount X follows the exponential distribution with parameter theta, strictly positive, if its density equals one over theta, times e to the power minus x over theta. Its distribution function equals one minus e to the power minus x over theta, and its survival function equals e to the power minus x over theta. We prove these formulas right after, and we will see in chapter three that theta is the mean.
 
 19
-00:03:44,133 --> 00:04:01,305
+00:03:43,039 --> 00:03:58,701
 Put simply, the density is highest at zero, then it decreases. Small claims are the most frequent, and large ones become rarer and rarer. For the survival, we divide the threshold by theta, and take e to the power minus this ratio.
 
 20
-00:04:02,305 --> 00:04:30,168
-Worked example. The amount of a claim follows an exponential distribution with parameter two thousand euros. What is the probability that it lies between one thousand and three thousand euros? We compute F of three thousand. Three thousand divided by two thousand gives one point five. One minus e to the power minus one point five, which is one minus zero point two two three one, equals zero point seven seven six nine.
+00:03:59,701 --> 00:04:10,996
+Proof on the blackboard. The distribution function is the area under the density, from zero up to x. We need an antiderivative of an exponential, as in high school.
 
 21
-00:04:30,468 --> 00:04:46,479
-Then F of one thousand. One thousand divided by two thousand gives zero point five. One minus e to the power minus zero point five, which is one minus zero point six zero six five, equals zero point three nine three five.
+00:04:11,296 --> 00:04:19,374
+We write F of x as the integral, from zero to x, of one over theta times e to the minus t over theta.
 
 22
-00:04:46,779 --> 00:04:52,888
-The probability of the interval is the difference, F of three thousand minus F of one thousand.
+00:04:19,674 --> 00:04:33,957
+The derivative of minus e to the minus t over theta is one over theta times e to the minus t over theta. So it is an antiderivative. We evaluate it at x, then at zero, where it equals minus one.
 
 23
-00:04:53,188 --> 00:04:56,097
-It equals zero point three eight three four.
+00:04:34,257 --> 00:04:43,646
+We get one minus e to the minus x over theta. The survival function, one minus F, is e to the minus x over theta.
 
 24
-00:04:56,397 --> 00:05:01,884
-About thirty-eight percent of claims cost between one thousand and three thousand euros.
+00:04:43,946 --> 00:04:55,488
+When x becomes very large, e to the minus x over theta tends to zero, and F tends to one. The total area is indeed one, so it is a genuine density.
 
 25
-00:05:02,884 --> 00:05:23,971
-A common mistake is reading the density as a probability. Let us count amounts in thousands of euros, with an exponential distribution with parameter zero point five, so five hundred euros. The density at zero is one over zero point five, which is two. A probability of two is impossible.
+00:04:56,488 --> 00:05:25,824
+Worked example. The amount of a claim follows an exponential distribution with parameter two thousand euros. What is the probability that it lies between one thousand and three thousand euros? We compute F of three thousand. Three thousand divided by two thousand gives one point five. One minus e to the power minus one point five, which is one minus zero point two two three one, equals zero point seven seven six nine.
 
 26
-00:05:24,271 --> 00:05:43,869
-The density is not a probability, it can exceed one. The probability of an exact amount is zero. For a probability, we take an area. For instance, a claim of at most one hundred euros has probability one minus e to the power minus zero point two, which is zero point one eight one three.
+00:05:26,124 --> 00:05:41,745
+Then F of one thousand. One thousand divided by two thousand gives zero point five. One minus e to the power minus zero point five, which is one minus zero point six zero six five, equals zero point three nine three five.
 
 27
-00:05:44,869 --> 00:06:00,360
-Your turn! The amount follows an exponential distribution with parameter three thousand euros. Compute the probability of exceeding six thousand euros, then that of an amount between three thousand and six thousand euros. Pause the video.
+00:05:42,045 --> 00:05:47,665
+The probability of the interval is the difference, F of three thousand minus F of one thousand.
 
 28
-00:06:07,660 --> 00:06:20,419
-Exceeding a threshold means survival. Six thousand divided by three thousand gives two. The survival is e to the power minus two, which is zero point one three five three.
+00:05:47,965 --> 00:05:51,061
+It equals zero point three eight three four.
 
 29
-00:06:20,719 --> 00:06:35,976
-For the interval, we can also use the survival. The probability of exceeding three thousand, minus that of exceeding six thousand. That is e to the power minus one, minus e to the power minus two.
+00:05:51,361 --> 00:05:56,848
+About thirty-eight percent of claims cost between one thousand and three thousand euros.
 
 30
-00:06:36,276 --> 00:06:41,329
-That makes zero point three six seven nine, minus zero point one three five three.
+00:05:57,848 --> 00:06:19,053
+A common mistake is reading the density as a probability. Let us count amounts in thousands of euros, with an exponential distribution with parameter zero point five, so five hundred euros. The density at zero is one over zero point five, which is two. A probability of two is impossible.
 
 31
-00:06:41,629 --> 00:06:50,245
-The probability of exceeding six thousand euros is zero point one three five three, and that of the interval is zero point two three two five.
+00:06:19,353 --> 00:06:39,290
+The density is not a probability, it can exceed one. The probability of an exact amount is zero. For a probability, we take an area. For instance, a claim of at most one hundred euros has probability one minus e to the power minus zero point two, which is zero point one eight one three.
 
 32
-00:06:51,245 --> 00:06:59,174
-Let us move on to chapter two, the quantile and the value at risk. Andrea must set a reserve for large claims.
+00:06:40,290 --> 00:06:56,141
+Your turn! The amount follows an exponential distribution with parameter three thousand euros. Compute the probability of exceeding six thousand euros, then that of an amount between three thousand and six thousand euros. Pause the video.
 
 33
-00:06:59,474 --> 00:07:10,130
-She no longer asks for a probability for a given threshold. She asks the reverse, the threshold that matches a given probability. This is a quantile.
+00:07:03,441 --> 00:07:17,145
+Exceeding a threshold means survival. Six thousand divided by three thousand gives two. The survival is e to the power minus two, which is zero point one three five three.
 
 34
-00:07:11,130 --> 00:07:38,287
-Definition. For a continuous distribution and a level p between zero and one, the quantile of order p is the amount q p such that F of q p equals p. It is therefore exceeded with probability one minus p. The value at risk at level p is this quantile. For the exponential distribution, it equals minus theta times the logarithm of one minus p.
+00:07:17,445 --> 00:07:31,983
+For the interval, we can also use the survival. The probability of exceeding three thousand, minus that of exceeding six thousand. That is e to the power minus one, minus e to the power minus two.
 
 35
-00:07:38,587 --> 00:07:51,654
-Put simply, the ninety-nine percent quantile is the amount that ninety-nine percent of claims do not exceed. Only one claim in a hundred goes beyond. The median is the fifty percent quantile.
+00:07:32,283 --> 00:07:37,902
+That makes zero point three six seven nine, minus zero point one three five three.
 
 36
-00:07:52,654 --> 00:08:10,245
-Let us prove the quantile formula. We look for q such that F of q equals p. So one minus e to the power minus q over theta equals p. We isolate the exponential, e to the power minus q over theta equals one minus p.
+00:07:38,202 --> 00:07:46,987
+The probability of exceeding six thousand euros is zero point one three five three, and that of the interval is zero point two three two five.
 
 37
-00:08:10,545 --> 00:08:27,035
-We take the logarithm of both sides, since the logarithm undoes the exponential. Minus q over theta equals the logarithm of one minus p. We multiply by minus theta, and q equals minus theta times the logarithm of one minus p.
+00:07:47,987 --> 00:07:55,911
+Let us move on to chapter two, the quantile and the value at risk. Andrea must set a reserve for large claims.
 
 38
-00:08:27,335 --> 00:08:48,626
-Application at the ninety-nine percent level, with theta equal to two thousand euros. One minus zero point nine nine gives zero point zero one. The logarithm of zero point zero one is minus four point six zero five two. We compute minus two thousand, times minus four point six zero five two.
+00:07:56,211 --> 00:08:06,871
+She no longer asks for a probability for a given threshold. She asks the reverse, the threshold that matches a given probability. This is a quantile.
 
 39
-00:08:48,926 --> 00:08:54,679
-The ninety-nine percent quantile is nine thousand two hundred and ten euros and thirty-four cents.
+00:08:07,871 --> 00:08:33,820
+Definition. For a continuous distribution and a level p between zero and one, the quantile of order p is the amount q p such that F of q p equals p. It is therefore exceeded with probability one minus p. The value at risk at level p is this quantile. For the exponential distribution, it equals minus theta times the logarithm of one minus p.
 
 40
-00:08:54,979 --> 00:09:07,718
-Let us check. The survival at this point is e to the power minus four point six zero five two, which is zero point zero one. One claim in a hundred does exceed this amount.
+00:08:34,120 --> 00:08:47,235
+Put simply, the ninety-nine percent quantile is the amount that ninety-nine percent of claims do not exceed. Only one claim in a hundred goes beyond. The median is the fifty percent quantile.
 
 41
-00:09:08,718 --> 00:09:23,346
-Let us see it on a chart. On the horizontal axis, the claim amount in euros. In blue, the exponential density with parameter two thousand euros. It starts high, then falls towards zero.
+00:08:48,235 --> 00:09:05,510
+Let us prove the quantile formula. We look for q such that F of q equals p. So one minus e to the power minus q over theta equals p. We isolate the exponential, e to the power minus q over theta equals one minus p.
 
 42
-00:09:23,646 --> 00:09:45,989
-Let us place a threshold at five thousand euros. The coloured area, to the right of the threshold, is the probability of exceeding it. It equals e to the power minus five thousand over two thousand, so e to the power minus two point five, that is zero point zero eight two one. About eight claims in a hundred exceed five thousand euros.
+00:09:05,810 --> 00:09:22,604
+We take the logarithm of both sides, since the logarithm undoes the exponential. Minus q over theta equals the logarithm of one minus p. We multiply by minus theta, and q equals minus theta times the logarithm of one minus p.
 
 43
-00:09:46,289 --> 00:09:58,694
-Further on, the orange line marks the ninety-nine percent quantile, nine thousand two hundred and ten euros and thirty-four cents. To its right, only one percent of the area remains.
+00:09:22,904 --> 00:09:44,623
+Application at the ninety-nine percent level, with theta equal to two thousand euros. One minus zero point nine nine gives zero point zero one. The logarithm of zero point zero one is minus four point six zero five two. We compute minus two thousand, times minus four point six zero five two.
 
 44
-00:09:59,694 --> 00:10:07,223
-A common mistake is believing that the ninety-nine percent value at risk is exceeded ninety-nine times in a hundred.
+00:09:44,923 --> 00:09:50,809
+The ninety-nine percent quantile is nine thousand two hundred and ten euros and thirty-four cents.
 
 45
-00:10:07,523 --> 00:10:22,819
-It is the reverse. Ninety-nine percent of claims stay below the quantile. It is exceeded only with probability one percent. The level p is always read with the distribution function, and the excess with the survival function.
+00:09:51,109 --> 00:10:03,451
+Let us check. The survival at this point is e to the power minus four point six zero five two, which is zero point zero one. One claim in a hundred does exceed this amount.
 
 46
-00:10:23,819 --> 00:10:36,607
-Your turn! The amount follows an exponential distribution with parameter three thousand euros, which is also its mean. Compute its median, and compare it with the mean. Pause the video.
+00:10:04,451 --> 00:10:19,180
+Let us see it on a chart. On the horizontal axis, the claim amount in euros. In blue, the exponential density with parameter two thousand euros. It starts high, then falls towards zero.
 
 47
-00:10:43,907 --> 00:10:54,192
-The median is the fifty percent quantile. Minus three thousand, times the logarithm of one minus zero point five, that is the logarithm of zero point five.
+00:10:19,480 --> 00:10:41,977
+Let us place a threshold at five thousand euros. The coloured area, to the right of the threshold, is the probability of exceeding it. It equals e to the power minus five thousand over two thousand, so e to the power minus two point five, that is zero point zero eight two one. About eight claims in a hundred exceed five thousand euros.
 
 48
-00:10:54,492 --> 00:11:03,981
-The logarithm of zero point five equals minus the logarithm of two. We get three thousand times zero point six nine three one.
+00:10:42,277 --> 00:10:54,730
+Further on, the orange line marks the ninety-nine percent quantile, nine thousand two hundred and ten euros and thirty-four cents. To its right, only one percent of the area remains.
 
 49
-00:11:04,281 --> 00:11:19,142
-The median is two thousand and seventy-nine euros and forty-four cents, less than the mean of three thousand euros. A few large claims pull the mean up. Half of the claims cost less than about two thousand and eighty euros.
+00:10:55,730 --> 00:11:03,082
+A common mistake is believing that the ninety-nine percent value at risk is exceeded ninety-nine times in a hundred.
 
 50
-00:11:20,142 --> 00:11:29,124
-Let us move on to chapter three, the exponential distribution. Lina handles a file whose cost has already exceeded five thousand euros.
+00:11:03,382 --> 00:11:18,394
+It is the reverse. Ninety-nine percent of claims stay below the quantile. It is exceeded only with probability one percent. The level p is always read with the distribution function, and the excess with the survival function.
 
 51
-00:11:29,424 --> 00:11:37,307
-She wonders what chance it has of going two thousand euros further. The exponential distribution gives a surprising answer.
+00:11:19,394 --> 00:11:32,628
+Your turn! The amount follows an exponential distribution with parameter three thousand euros, which is also its mean. Compute its median, and compare it with the mean. Pause the video.
 
 52
-00:11:38,307 --> 00:12:14,299
-Properties. If X follows the exponential distribution with parameter theta, its expected value is theta, its variance theta squared, and its standard deviation theta. For the expected value, we proceed as for a discrete distribution, but the sum of values times their probabilities becomes an integral of x times the density. Its computation, accepted here, gives theta. Finally, for all positive amounts s and t, the probability of exceeding s plus t, given that X exceeds s, equals the probability of exceeding t.
+00:11:39,928 --> 00:11:50,127
+The median is the fifty percent quantile. Minus three thousand, times the logarithm of one minus zero point five, that is the logarithm of zero point five.
 
 53
-00:12:14,599 --> 00:12:31,568
-Put simply, the exponential distribution has no memory. A claim that has already exceeded a threshold has exactly the same chance of going further as a brand new claim. For real amounts, this is often too optimistic, and that is what motivates chapter four.
+00:11:50,427 --> 00:12:00,986
+The logarithm of zero point five equals minus the logarithm of two. We get three thousand times zero point six nine three one.
 
 54
-00:12:32,568 --> 00:13:00,166
-Let us prove it on an example. Theta is two thousand euros, and the claim already exceeds five thousand euros. By the conditional probability formula, seen in video eight, we divide the probability of both events by that of the condition. Exceeding seven thousand and five thousand at the same time means exceeding seven thousand. So we divide the survival at seven thousand by the survival at five thousand.
+00:12:01,286 --> 00:12:16,396
+The median is two thousand and seventy-nine euros and forty-four cents, less than the mean of three thousand euros. A few large claims pull the mean up. Half of the claims cost less than about two thousand and eighty euros.
 
 55
-00:13:00,466 --> 00:13:22,350
-Seven thousand over two thousand gives three point five, and five thousand over two thousand gives two point five. We divide e to the power minus three point five by e to the power minus two point five. Dividing two powers of e means subtracting the exponents. What remains is e to the power minus one.
+00:12:17,396 --> 00:12:26,377
+Let us move on to chapter three, the exponential distribution. Lina handles a file whose cost has already exceeded five thousand euros.
 
 56
-00:13:22,650 --> 00:13:32,092
-Now e to the power minus one is also e to the power minus two thousand over two thousand, the probability that a new claim exceeds two thousand euros.
+00:12:26,677 --> 00:12:34,931
+She wonders what chance it has of going two thousand euros further. The exponential distribution gives a surprising answer.
 
 57
-00:13:32,392 --> 00:13:35,798
-The probability is zero point three six seven nine.
+00:12:35,931 --> 00:13:10,253
+Properties. If X follows the exponential distribution with parameter theta, its expected value is theta, its variance theta squared, and its standard deviation theta. For the expected value, we proceed as for a discrete distribution, but the sum of values times their probabilities becomes an integral of x times the density. We prove it right after. Finally, for all positive amounts s and t, the probability of exceeding s plus t, given that X exceeds s, equals the probability of exceeding t.
 
 58
-00:13:36,098 --> 00:13:47,452
-The first five thousand euros are forgotten. Only the extra two thousand euros count. The same computation, with letters, proves the property for all s and t.
+00:13:10,553 --> 00:13:28,039
+Put simply, the exponential distribution has no memory. A claim that has already exceeded a threshold has exactly the same chance of going further as a brand new claim. For real amounts, this is often too optimistic, and that is what motivates chapter four.
 
 59
-00:13:48,452 --> 00:14:04,261
-Your turn! The amount follows an exponential distribution with parameter four thousand euros. Given that the claim exceeds ten thousand euros, what is the probability that it exceeds twelve thousand euros? Pause the video.
+00:13:29,039 --> 00:13:48,686
+Proof on the blackboard. For a continuous distribution, the expected value is the integral of x times the density, like a sum of weighted values. We use high-school integration by parts, and a growth comparison fact: as x becomes very large, x or x squared, times e to the minus x over theta tends to zero.
 
 60
-00:14:10,561 --> 00:14:18,903
-By memorylessness, only the extra two thousand euros count. The probability is that of exceeding two thousand euros.
+00:13:48,986 --> 00:13:55,145
+We write the expected value, the integral from zero to infinity of x times the density.
 
 61
-00:14:19,203 --> 00:14:27,181
-Two thousand divided by four thousand gives zero point five. We take e to the power minus zero point five.
+00:13:55,445 --> 00:14:17,082
+By parts, we differentiate x, which gives one, and we integrate the density, whose antiderivative is minus e to the minus x over theta. The bracket is zero at both ends. What remains is the integral of e to the minus x over theta, which is theta. So the expected value is theta.
 
 62
-00:14:27,481 --> 00:14:32,041
-The probability is zero point six zero six five, about sixty-one percent.
+00:14:17,382 --> 00:14:33,435
+Same method for the expected value of X squared. The bracket is again zero, and the derivative of x squared is two x. The remaining integral is two theta times the expected value of X, which is two theta squared.
 
 63
-00:14:33,041 --> 00:14:43,234
-Let us move on to chapter four, the Pareto distribution and the heavy tail. John recalls that fires and storms sometimes produce huge claims.
+00:14:33,735 --> 00:14:44,735
+With the formula from video nine, the variance is two theta squared minus theta squared, which is theta squared. So the standard deviation is theta.
 
 64
-00:14:43,534 --> 00:14:59,463
-With an exponential distribution, such extreme amounts become almost impossible, because its survival drops very fast. We need a distribution whose survival decreases more slowly. This is the Pareto distribution.
+00:14:45,735 --> 00:15:12,456
+Let us prove it on an example. Theta is two thousand euros, and the claim already exceeds five thousand euros. By the conditional probability formula, seen in video eight, we divide the probability of both events by that of the condition. Exceeding seven thousand and five thousand at the same time means exceeding seven thousand. So we divide the survival at seven thousand by the survival at five thousand.
 
 65
-00:15:00,463 --> 00:15:31,508
-Definition. A positive amount X follows the Pareto distribution of type two, also called the Lomax distribution, with parameters theta and alpha strictly positive, if its survival equals theta over theta plus x, all to the power alpha. Its mean exists if alpha exceeds one, and equals theta over alpha minus one. Its variance exists if alpha exceeds two, and equals alpha theta squared, over alpha minus one squared, times alpha minus two.
+00:15:12,756 --> 00:15:34,543
+Seven thousand over two thousand gives three point five, and five thousand over two thousand gives two point five. We divide e to the power minus three point five by e to the power minus two point five. Dividing two powers of e means subtracting the exponents. What remains is e to the power minus one.
 
 66
-00:15:31,808 --> 00:15:49,973
-Put simply, the Pareto survival decreases like a power of x, much more slowly than an exponential. The smaller alpha is, the heavier the tail, that is, the more likely very large claims remain. If alpha is too small, the mean itself no longer exists.
+00:15:34,843 --> 00:15:43,972
+Now e to the power minus one is also e to the power minus two thousand over two thousand, the probability that a new claim exceeds two thousand euros.
 
 67
-00:15:50,973 --> 00:16:19,383
-Worked example, taken from the site's session. The amount follows a Pareto distribution with parameters four thousand euros and three. For the survival at five thousand, four thousand plus five thousand makes nine thousand. Four thousand over nine thousand, to the power three, so four ninths cubed, sixty-four over seven hundred and twenty-nine. That equals zero point zero eight seven eight.
+00:15:44,272 --> 00:15:47,732
+The probability is zero point three six seven nine.
 
 68
-00:16:19,683 --> 00:16:29,211
-The mean exists, because alpha is three, more than one. It equals four thousand over three minus one, which is two thousand euros.
+00:15:48,032 --> 00:15:59,035
+The first five thousand euros are forgotten. Only the extra two thousand euros count. The same computation, with letters, proves the property for all s and t.
 
 69
-00:16:29,511 --> 00:16:40,842
-The variance exists, because alpha exceeds two. Three times four thousand squared, divided by two squared times one. It equals twelve million squared euros.
+00:16:00,035 --> 00:16:15,846
+Your turn! The amount follows an exponential distribution with parameter four thousand euros. Given that the claim exceeds ten thousand euros, what is the probability that it exceeds twelve thousand euros? Pause the video.
 
 70
-00:16:41,142 --> 00:16:47,299
-The standard deviation is its square root, three thousand four hundred and sixty-four euros and ten cents.
+00:16:22,146 --> 00:16:30,484
+By memorylessness, only the extra two thousand euros count. The probability is that of exceeding two thousand euros.
 
 71
-00:16:47,599 --> 00:16:59,403
-The mean is the same as that of the exponential with parameter two thousand. But the standard deviation is much larger, three thousand four hundred and sixty-four euros against two thousand.
+00:16:30,784 --> 00:16:38,895
+Two thousand divided by four thousand gives zero point five. We take e to the power minus zero point five.
 
 72
-00:17:00,403 --> 00:17:08,906
-Let us compare both distributions on the same chart. In blue, the exponential density with a mean of two thousand euros.
+00:16:39,195 --> 00:16:43,755
+The probability is zero point six zero six five, about sixty-one percent.
 
 73
-00:17:09,206 --> 00:17:15,625
-Beyond five thousand euros, its area equals zero point zero eight two one, as we computed.
+00:16:44,755 --> 00:16:54,936
+Let us move on to chapter four, the Pareto distribution and the heavy tail. John recalls that fires and storms sometimes produce huge claims.
 
 74
-00:17:15,925 --> 00:17:30,749
-In orange, the Pareto density with parameters four thousand and three, with the same mean. It starts higher, then it falls much more slowly. Beyond five thousand euros, its area equals zero point zero eight seven eight, barely more.
+00:16:55,236 --> 00:17:10,586
+With an exponential distribution, such extreme amounts become almost impossible, because its survival drops very fast. We need a distribution whose survival decreases more slowly. This is the Pareto distribution.
 
 75
-00:17:31,049 --> 00:17:58,717
-But let us go far into the tail, beyond twenty thousand euros. For the exponential, e to the power minus ten, which is zero point zero zero four five percent. For the Pareto, four thousand over twenty-four thousand, cubed, which is one over two hundred and sixteen, about zero point four six percent. That is about one hundred and two times more frequent! For a reinsurer, this is not the same risk at all.
+00:17:11,586 --> 00:17:45,189
+Definition. A positive amount X follows the Pareto distribution of type two, also called the Lomax distribution, with parameters theta and alpha strictly positive, if its survival equals theta over theta plus x, all to the power alpha. Its mean exists if alpha exceeds one, and equals theta over alpha minus one. Its variance exists if alpha exceeds two, and equals alpha theta squared, over alpha minus one squared, times alpha minus two. We prove the mean right after.
 
 76
-00:17:59,717 --> 00:18:09,986
-A common mistake is comparing two amount distributions by their mean alone. Both distributions have a mean of two thousand euros, but they do not carry the same risk.
+00:17:45,489 --> 00:18:03,544
+Put simply, the Pareto survival decreases like a power of x, much more slowly than an exponential. The smaller alpha is, the heavier the tail, that is, the more likely very large claims remain. If alpha is too small, the mean itself no longer exists.
 
 77
-00:18:10,286 --> 00:18:39,251
-Let us compare their ninety-nine percent quantiles. For the exponential, nine thousand two hundred and ten euros. For the Pareto, four thousand times zero point zero one to the power minus one third, minus one, so four thousand times three point six four one six. That makes fourteen thousand five hundred and sixty-six euros, more than fifty percent higher. So we always compare the median, the high quantiles and the threshold exceedances.
+00:18:04,544 --> 00:18:16,905
+Proof on the blackboard. Since the survival function S is one minus F, the density f is minus the derivative of S. We compute the Pareto mean by parts, as for the exponential.
 
 78
-00:18:40,251 --> 00:18:55,856
-Here is the exam-style problem from the start. The amount follows a Pareto distribution with parameters one thousand euros and two point five. Compute the average amount, then the ninety-nine percent quantile. Pause the video.
+00:18:17,205 --> 00:18:37,445
+We differentiate x and integrate f, whose antiderivative is minus S. When alpha exceeds one, x times S of x tends to zero at infinity, and the bracket is zero. So the mean of a positive amount is the area under its survival curve. This tool is widely used in actuarial work.
 
 79
-00:19:06,156 --> 00:19:19,937
-Alpha is two point five, more than one, so the mean exists. One thousand over two point five minus one, so one thousand over one point five, six hundred and sixty-six euros and sixty-seven cents.
+00:18:37,745 --> 00:18:53,437
+For Pareto, the survival function is theta to the alpha, times theta plus x to the minus alpha. An antiderivative of theta plus x to the minus alpha is theta plus x to the one minus alpha, divided by one minus alpha.
 
 80
-00:19:20,237 --> 00:19:44,503
-The ninety-nine percent quantile is exceeded with probability zero point zero one. We write that the survival at q equals zero point zero one. We raise both sides to the power minus one over two point five. One thousand plus q, over one thousand, equals zero point zero one to the power minus zero point four, which is six point three zero nine six.
+00:18:53,737 --> 00:19:04,094
+Since one minus alpha is negative, this term tends to zero at infinity. What remains is the value at zero, and the mean is theta over alpha minus one.
 
 81
-00:19:44,803 --> 00:19:55,712
-We multiply by one thousand, then subtract one thousand. The quantile equals one thousand times six point three zero nine six minus one.
+00:19:04,394 --> 00:19:14,970
+The variance is obtained the same way, with the integral of two x times the survival function. The computation is longer, so we accept the formula of the definition here.
 
 82
-00:19:56,012 --> 00:20:19,834
-The mean is six hundred and sixty-six euros and sixty-seven cents, and the ninety-nine percent quantile is five thousand three hundred and nine euros and fifty-seven cents. This is the general Pareto quantile formula, with theta equal to one thousand and alpha equal to two point five. The one percent threshold is nearly eight times the mean. That is the mark of a heavy tail.
+00:19:15,970 --> 00:19:43,174
+Worked example, taken from the site's session. The amount follows a Pareto distribution with parameters four thousand euros and three. For the survival at five thousand, four thousand plus five thousand makes nine thousand. Four thousand over nine thousand, to the power three, so four ninths cubed, sixty-four over seven hundred and twenty-nine. That equals zero point zero eight seven eight.
 
 83
-00:20:20,834 --> 00:20:34,749
-Let us sum up. For a continuous amount, a probability is an area under the density. The distribution function gives the probability of being below a threshold, and the survival function that of exceeding it.
+00:19:43,474 --> 00:19:53,138
+The mean exists, because alpha is three, more than one. It equals four thousand over three minus one, which is two thousand euros.
 
 84
-00:20:35,049 --> 00:20:46,512
-The quantile of order p is the amount at which the distribution function equals p. It is exceeded with probability one minus p. It is the value at risk.
+00:19:53,438 --> 00:20:04,942
+The variance exists, because alpha exceeds two. Three times four thousand squared, divided by two squared times one. It equals twelve million squared euros.
 
 85
-00:20:46,812 --> 00:20:54,076
-The exponential distribution has mean theta, survival e to the power minus x over theta, and no memory.
+00:20:05,242 --> 00:20:11,839
+The standard deviation is its square root, three thousand four hundred and sixty-four euros and ten cents.
 
 86
-00:20:54,376 --> 00:21:13,139
-The Pareto distribution has a heavy tail. With the same mean, it makes very large claims much more likely. So we always compare the high quantiles, not only the means. The normal and lognormal distributions will come later in the path, after the normal distribution itself.
+00:20:12,139 --> 00:20:23,481
+The mean is the same as that of the exponential with parameter two thousand. But the standard deviation is much larger, three thousand four hundred and sixty-four euros against two thousand.
 
 87
-00:21:14,139 --> 00:21:22,425
-Key takeaway, a claim amount is described by its density, and its risk is read in the tail, with the survival function and the high quantiles.
+00:20:24,481 --> 00:20:33,213
+Let us compare both distributions on the same chart. In blue, the exponential density with a mean of two thousand euros.
 
 88
-00:21:22,725 --> 00:21:45,977
-Now here is your question. The amount of a claim follows an exponential distribution with a mean of one thousand euros. What is the probability that a claim exceeds two thousand euros? Give your answer in the comments, with your calculation! If this session helped you, like the video, share it and subscribe to follow the actuarial path.
+00:20:33,513 --> 00:20:39,941
+Beyond five thousand euros, its area equals zero point zero eight two one, as we computed.
 
 89
-00:21:46,277 --> 00:22:00,156
+00:20:40,241 --> 00:20:56,971
+In orange, the Pareto density with parameters four thousand and three, with the same mean. It starts higher, then it falls much more slowly. Beyond five thousand euros, its area equals zero point zero eight seven eight, barely more.
+
+90
+00:20:57,271 --> 00:21:25,278
+But let us go far into the tail, beyond twenty thousand euros. For the exponential, e to the power minus ten, which is zero point zero zero four five percent. For the Pareto, four thousand over twenty-four thousand, cubed, which is one over two hundred and sixteen, about zero point four six percent. That is about one hundred and two times more frequent! For a reinsurer, this is not the same risk at all.
+
+91
+00:21:26,278 --> 00:21:36,427
+A common mistake is comparing two amount distributions by their mean alone. Both distributions have a mean of two thousand euros, but they do not carry the same risk.
+
+92
+00:21:36,727 --> 00:22:06,091
+Let us compare their ninety-nine percent quantiles. For the exponential, nine thousand two hundred and ten euros. For the Pareto, four thousand times zero point zero one to the power minus one third, minus one, so four thousand times three point six four one six. That makes fourteen thousand five hundred and sixty-six euros, more than fifty percent higher. So we always compare the median, the high quantiles and the threshold exceedances.
+
+93
+00:22:07,091 --> 00:22:22,443
+Here is the exam-style problem from the start. The amount follows a Pareto distribution with parameters one thousand euros and two point five. Compute the average amount, then the ninety-nine percent quantile. Pause the video.
+
+94
+00:22:32,743 --> 00:22:46,612
+Alpha is two point five, more than one, so the mean exists. One thousand over two point five minus one, so one thousand over one point five, six hundred and sixty-six euros and sixty-seven cents.
+
+95
+00:22:46,912 --> 00:23:10,972
+The ninety-nine percent quantile is exceeded with probability zero point zero one. We write that the survival at q equals zero point zero one. We raise both sides to the power minus one over two point five. One thousand plus q, over one thousand, equals zero point zero one to the power minus zero point four, which is six point three zero nine six.
+
+96
+00:23:11,272 --> 00:23:21,422
+We multiply by one thousand, then subtract one thousand. The quantile equals one thousand times six point three zero nine six minus one.
+
+97
+00:23:21,722 --> 00:23:45,160
+The mean is six hundred and sixty-six euros and sixty-seven cents, and the ninety-nine percent quantile is five thousand three hundred and nine euros and fifty-seven cents. This is the general Pareto quantile formula, with theta equal to one thousand and alpha equal to two point five. The one percent threshold is nearly eight times the mean. That is the mark of a heavy tail.
+
+98
+00:23:46,160 --> 00:23:59,904
+Let us sum up. For a continuous amount, a probability is an area under the density. The distribution function gives the probability of being below a threshold, and the survival function that of exceeding it.
+
+99
+00:24:00,204 --> 00:24:11,802
+The quantile of order p is the amount at which the distribution function equals p. It is exceeded with probability one minus p. It is the value at risk.
+
+100
+00:24:12,102 --> 00:24:19,098
+The exponential distribution has mean theta, survival e to the power minus x over theta, and no memory.
+
+101
+00:24:19,398 --> 00:24:37,802
+The Pareto distribution has a heavy tail. With the same mean, it makes very large claims much more likely. So we always compare the high quantiles, not only the means. The normal and lognormal distributions will come later in the path, after the normal distribution itself.
+
+102
+00:24:38,802 --> 00:24:47,412
+Key takeaway, a claim amount is described by its density, and its risk is read in the tail, with the survival function and the high quantiles.
+
+103
+00:24:47,712 --> 00:25:11,397
+Now here is your question. The amount of a claim follows an exponential distribution with a mean of one thousand euros. What is the probability that a claim exceeds two thousand euros? Give your answer in the comments, with your calculation! If this session helped you, like the video, share it and subscribe to follow the actuarial path.
+
+104
+00:25:11,697 --> 00:25:26,437
 Thanks for watching this session, and well done for making it to the end! In the next video, risk pooling and the law of large numbers, you will discover why an insurer gains safety by insuring many people. See you very soon!

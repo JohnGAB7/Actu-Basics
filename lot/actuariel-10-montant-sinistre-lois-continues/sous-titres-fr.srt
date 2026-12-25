@@ -1,355 +1,415 @@
 1
-00:00:03,000 --> 00:00:13,222
+00:00:03,000 --> 00:00:13,145
 Bonjour et bienvenue dans le parcours actuariel d'Actu-Basics ! Avec John, notre actuaire, on continue le module sur les probabilités pour l'assurance.
 
 2
-00:00:13,522 --> 00:00:23,250
+00:00:13,445 --> 00:00:23,706
 Après le nombre de sinistres, voici leur montant. Chez Actu-Basics Assurance, une entreprise fictive, Marvette compare deux produits d'habitation.
 
 3
-00:00:23,550 --> 00:00:30,675
+00:00:24,006 --> 00:00:31,323
 Pour les deux produits, un sinistre coûte en moyenne deux mille euros. Marvette pense donc que les deux risques se valent.
 
 4
-00:00:30,975 --> 00:00:40,244
+00:00:31,623 --> 00:00:40,912
 John lui montre que non. Dans cette séance, tu apprends à décrire un montant par une loi continue, et à mesurer le risque des très gros sinistres.
 
 5
-00:00:41,244 --> 00:00:51,929
+00:00:41,912 --> 00:00:52,435
 À la fin de cette vidéo, tu sauras résoudre ce problème de type examen. Le montant d'un sinistre suit une loi de Pareto de paramètres mille euros et deux virgule cinq.
 
 6
-00:00:52,229 --> 00:01:00,572
+00:00:52,735 --> 00:01:00,754
 Quel est le montant moyen d'un sinistre ? Et quel seuil n'est dépassé qu'une fois sur cent ? On le résoudra ensemble à la fin.
 
 7
-00:01:01,572 --> 00:01:12,658
+00:01:01,754 --> 00:01:11,867
 Pour cette séance, il te faut la loi d'une variable, l'espérance et la variance, vues dans la vidéo précédente, et la probabilité conditionnelle de la vidéo huit.
 
 8
-00:01:12,958 --> 00:01:25,393
+00:01:12,167 --> 00:01:24,948
 Il te faut aussi la fonction exponentielle et le logarithme népérien, du niveau bac. Rappel, le logarithme népérien défait l'exponentielle. Le logarithme de e puissance a vaut a.
 
 9
-00:01:26,393 --> 00:01:28,953
+00:01:25,948 --> 00:01:28,680
 Voici les quatre chapitres de cette séance.
 
 10
-00:01:29,253 --> 00:01:33,952
+00:01:28,980 --> 00:01:33,682
 Un, la densité, la fonction de répartition et la fonction de survie.
 
 11
-00:01:34,252 --> 00:01:37,072
+00:01:33,982 --> 00:01:36,636
 Deux, le quantile et la valeur à risque.
 
 12
-00:01:37,372 --> 00:01:40,301
+00:01:36,936 --> 00:01:39,858
 Trois, les propriétés de la loi exponentielle.
 
 13
-00:01:40,601 --> 00:01:45,480
+00:01:40,158 --> 00:01:44,858
 Quatre, la loi de Pareto, et ce que les actuaires appellent une queue lourde.
 
 14
-00:01:46,480 --> 00:02:03,585
+00:01:45,858 --> 00:02:03,162
 Passons au chapitre un, densité, répartition et survie. Un nombre de sinistres prend des valeurs isolées, zéro, un, deux. Un montant, lui, peut prendre n'importe quelle valeur positive, au centime près, et même entre deux centimes.
 
 15
-00:02:03,885 --> 00:02:14,765
+00:02:03,462 --> 00:02:14,434
 La probabilité d'un montant exact, par exemple deux mille euros pile, est nulle. On ne parle donc plus de la probabilité d'une valeur, mais de la probabilité d'un intervalle.
 
 16
-00:02:15,765 --> 00:02:47,596
+00:02:15,434 --> 00:02:47,425
 Définition. Une variable aléatoire continue X a une densité f, positive ou nulle, dont l'aire totale sous la courbe vaut un. La probabilité que X tombe dans un intervalle est l'aire sous la densité entre les bornes de l'intervalle. On l'écrit avec une intégrale, qui est cette aire. La fonction de répartition F de x est la probabilité que X soit au plus égal à x. La fonction de survie S de x est la probabilité que X dépasse x. Elle vaut un moins F de x.
 
 17
-00:02:47,896 --> 00:03:04,878
+00:02:47,725 --> 00:03:04,370
 Dit simplement, la densité dit où les montants se concentrent. Là où elle est haute, les montants sont fréquents. Pour une probabilité, on mesure toujours une aire. Et pour un dépassement de seuil, la question favorite de l'assureur, on utilise la survie.
 
 18
-00:03:05,878 --> 00:03:29,949
-Définition. Un montant positif X suit la loi exponentielle de paramètre thêta, strictement positif, si sa densité vaut un sur thêta, fois e puissance moins x sur thêta. Sa fonction de répartition vaut un moins e puissance moins x sur thêta, et sa survie vaut e puissance moins x sur thêta. On verra au chapitre trois que thêta est la moyenne.
+00:03:05,370 --> 00:03:30,840
+Définition. Un montant positif X suit la loi exponentielle de paramètre thêta, strictement positif, si sa densité vaut un sur thêta, fois e puissance moins x sur thêta. Sa fonction de répartition vaut un moins e puissance moins x sur thêta, et sa survie vaut e puissance moins x sur thêta. On démontre ces formules juste après, et l'on verra au chapitre trois que thêta est la moyenne.
 
 19
-00:03:30,249 --> 00:03:46,020
+00:03:31,140 --> 00:03:46,943
 Dit simplement, la densité est la plus haute en zéro, puis elle décroît. Les petits sinistres sont les plus fréquents, et les gros deviennent de plus en plus rares. Pour la survie, on divise le seuil par thêta, et l'on prend e puissance moins ce rapport.
 
 20
-00:03:47,020 --> 00:04:10,989
-Exemple résolu. Le montant d'un sinistre suit une loi exponentielle de paramètre deux mille euros. Quelle est la probabilité qu'il soit compris entre mille et trois mille euros ? On calcule F de trois mille. Trois mille divisé par deux mille donne un virgule cinq. Un moins e puissance moins un virgule cinq, soit un moins zéro virgule deux deux trois un, égale zéro virgule sept sept six neuf.
+00:03:47,943 --> 00:03:58,904
+Démonstration au tableau. La fonction de répartition est l'aire sous la densité, de zéro jusqu'à x. Il nous faut une primitive d'une exponentielle, comme en terminale.
 
 21
-00:04:11,289 --> 00:04:25,654
-Puis F de mille. Mille divisé par deux mille donne zéro virgule cinq. Un moins e puissance moins zéro virgule cinq, soit un moins zéro virgule six zéro six cinq, égale zéro virgule trois neuf trois cinq.
+00:03:59,204 --> 00:04:06,205
+On écrit F de x comme l'intégrale, de zéro à x, de un sur thêta fois e puissance moins t sur thêta.
 
 22
-00:04:25,954 --> 00:04:31,633
-La probabilité de l'intervalle est la différence, F de trois mille moins F de mille.
+00:04:06,505 --> 00:04:18,393
+La dérivée de moins e puissance moins t sur thêta vaut un sur thêta fois e puissance moins t sur thêta. C'est donc une primitive. On l'évalue en x, puis en zéro, où elle vaut moins un.
 
 23
-00:04:31,933 --> 00:04:34,665
-Elle vaut zéro virgule trois huit trois quatre.
+00:04:18,693 --> 00:04:26,634
+On obtient un moins e puissance moins x sur thêta. La survie, un moins F, vaut e puissance moins x sur thêta.
 
 24
-00:04:34,965 --> 00:04:39,133
-Environ trente-huit pour cent des sinistres coûtent entre mille et trois mille euros.
+00:04:26,934 --> 00:04:36,912
+Quand x devient très grand, e puissance moins x sur thêta tend vers zéro, et F tend vers un. L'aire totale vaut bien un, c'est bien une densité.
 
 25
-00:04:40,133 --> 00:04:59,007
-Erreur fréquente, lire la densité comme une probabilité. Comptons les montants en milliers d'euros, avec une loi exponentielle de paramètre zéro virgule cinq, soit cinq cents euros. La densité en zéro vaut un sur zéro virgule cinq, soit deux. Une probabilité de deux est impossible.
+00:04:37,912 --> 00:05:02,433
+Exemple résolu. Le montant d'un sinistre suit une loi exponentielle de paramètre deux mille euros. Quelle est la probabilité qu'il soit compris entre mille et trois mille euros ? On calcule F de trois mille. Trois mille divisé par deux mille donne un virgule cinq. Un moins e puissance moins un virgule cinq, soit un moins zéro virgule deux deux trois un, égale zéro virgule sept sept six neuf.
 
 26
-00:04:59,307 --> 00:05:18,066
-La densité n'est pas une probabilité, elle peut dépasser un. La probabilité d'un montant exact est nulle. Pour une probabilité, on prend une aire. Par exemple, un sinistre d'au plus cent euros a pour probabilité un moins e puissance moins zéro virgule deux, soit zéro virgule un huit un trois.
+00:05:02,733 --> 00:05:16,124
+Puis F de mille. Mille divisé par deux mille donne zéro virgule cinq. Un moins e puissance moins zéro virgule cinq, soit un moins zéro virgule six zéro six cinq, égale zéro virgule trois neuf trois cinq.
 
 27
-00:05:19,066 --> 00:05:33,652
-À toi de jouer ! Le montant suit une loi exponentielle de paramètre trois mille euros. Calcule la probabilité de dépasser six mille euros, puis celle d'un montant entre trois mille et six mille euros. Mets la vidéo sur pause.
+00:05:16,424 --> 00:05:21,753
+La probabilité de l'intervalle est la différence, F de trois mille moins F de mille.
 
 28
-00:05:40,952 --> 00:05:50,616
-Un dépassement, c'est la survie. Six mille divisé par trois mille donne deux. La survie vaut e puissance moins deux, soit zéro virgule un trois cinq trois.
+00:05:22,053 --> 00:05:24,701
+Elle vaut zéro virgule trois huit trois quatre.
 
 29
-00:05:50,916 --> 00:06:02,981
-Pour l'intervalle, on peut aussi utiliser la survie. La probabilité de dépasser trois mille, moins celle de dépasser six mille. Soit e puissance moins un, moins e puissance moins deux.
+00:05:25,001 --> 00:05:29,343
+Environ trente-huit pour cent des sinistres coûtent entre mille et trois mille euros.
 
 30
-00:06:03,281 --> 00:06:08,158
-Cela fait zéro virgule trois six sept neuf, moins zéro virgule un trois cinq trois.
+00:05:30,343 --> 00:05:49,262
+Erreur fréquente, lire la densité comme une probabilité. Comptons les montants en milliers d'euros, avec une loi exponentielle de paramètre zéro virgule cinq, soit cinq cents euros. La densité en zéro vaut un sur zéro virgule cinq, soit deux. Une probabilité de deux est impossible.
 
 31
-00:06:08,458 --> 00:06:16,700
-La probabilité de dépasser six mille euros vaut zéro virgule un trois cinq trois, et celle de l'intervalle vaut zéro virgule deux trois deux cinq.
+00:05:49,562 --> 00:06:08,701
+La densité n'est pas une probabilité, elle peut dépasser un. La probabilité d'un montant exact est nulle. Pour une probabilité, on prend une aire. Par exemple, un sinistre d'au plus cent euros a pour probabilité un moins e puissance moins zéro virgule deux, soit zéro virgule un huit un trois.
 
 32
-00:06:17,700 --> 00:06:24,826
-Passons au chapitre deux, le quantile et la valeur à risque. Andrea doit fixer une réserve pour les gros sinistres.
+00:06:09,701 --> 00:06:24,280
+À toi de jouer ! Le montant suit une loi exponentielle de paramètre trois mille euros. Calcule la probabilité de dépasser six mille euros, puis celle d'un montant entre trois mille et six mille euros. Mets la vidéo sur pause.
 
 33
-00:06:25,126 --> 00:06:34,141
-Elle ne demande plus une probabilité pour un seuil donné. Elle demande l'inverse, le seuil qui correspond à une probabilité donnée. C'est un quantile.
+00:06:31,580 --> 00:06:41,148
+Un dépassement, c'est la survie. Six mille divisé par trois mille donne deux. La survie vaut e puissance moins deux, soit zéro virgule un trois cinq trois.
 
 34
-00:06:35,141 --> 00:06:56,676
-Définition. Pour une loi continue et un niveau p compris entre zéro et un, le quantile d'ordre p est le montant q p tel que F de q p égale p. Il est donc dépassé avec la probabilité un moins p. La valeur à risque au niveau p est ce quantile. Pour la loi exponentielle, il vaut moins thêta fois le logarithme de un moins p.
+00:06:41,448 --> 00:06:53,220
+Pour l'intervalle, on peut aussi utiliser la survie. La probabilité de dépasser trois mille, moins celle de dépasser six mille. Soit e puissance moins un, moins e puissance moins deux.
 
 35
-00:06:56,976 --> 00:07:09,921
-Dit simplement, le quantile à quatre-vingt-dix-neuf pour cent est le montant que quatre-vingt-dix-neuf pour cent des sinistres ne dépassent pas. Seul un sinistre sur cent va au-delà. La médiane est le quantile à cinquante pour cent.
+00:06:53,520 --> 00:06:58,562
+Cela fait zéro virgule trois six sept neuf, moins zéro virgule un trois cinq trois.
 
 36
-00:07:10,921 --> 00:07:24,655
-Démontrons la formule du quantile. On cherche q tel que F de q égale p. Donc un moins e puissance moins q sur thêta égale p. On isole l'exponentielle, e puissance moins q sur thêta égale un moins p.
+00:06:58,862 --> 00:07:06,943
+La probabilité de dépasser six mille euros vaut zéro virgule un trois cinq trois, et celle de l'intervalle vaut zéro virgule deux trois deux cinq.
 
 37
-00:07:24,955 --> 00:07:39,691
-On prend le logarithme des deux côtés, puisque le logarithme défait l'exponentielle. Moins q sur thêta égale le logarithme de un moins p. On multiplie par moins thêta, et q égale moins thêta fois le logarithme de un moins p.
+00:07:07,943 --> 00:07:15,787
+Passons au chapitre deux, le quantile et la valeur à risque. Andrea doit fixer une réserve pour les gros sinistres.
 
 38
-00:07:39,991 --> 00:08:00,718
-Application au niveau quatre-vingt-dix-neuf pour cent, avec thêta égal deux mille euros. Un moins zéro virgule quatre-vingt-dix-neuf donne zéro virgule zéro un. Le logarithme de zéro virgule zéro un vaut moins quatre virgule six zéro cinq deux. On calcule moins deux mille, fois moins quatre virgule six zéro cinq deux.
+00:07:16,087 --> 00:07:24,995
+Elle ne demande plus une probabilité pour un seuil donné. Elle demande l'inverse, le seuil qui correspond à une probabilité donnée. C'est un quantile.
 
 39
-00:08:01,018 --> 00:08:06,605
-Le quantile à quatre-vingt-dix-neuf pour cent vaut neuf mille deux cent dix euros et trente-quatre centimes.
+00:07:25,995 --> 00:07:47,872
+Définition. Pour une loi continue et un niveau p compris entre zéro et un, le quantile d'ordre p est le montant q p tel que F de q p égale p. Il est donc dépassé avec la probabilité un moins p. La valeur à risque au niveau p est ce quantile. Pour la loi exponentielle, il vaut moins thêta fois le logarithme de un moins p.
 
 40
-00:08:06,905 --> 00:08:17,432
-On vérifie. La survie en ce point vaut e puissance moins quatre virgule six zéro cinq deux, soit zéro virgule zéro un. Un sinistre sur cent dépasse bien ce montant.
+00:07:48,172 --> 00:08:01,292
+Dit simplement, le quantile à quatre-vingt-dix-neuf pour cent est le montant que quatre-vingt-dix-neuf pour cent des sinistres ne dépassent pas. Seul un sinistre sur cent va au-delà. La médiane est le quantile à cinquante pour cent.
 
 41
-00:08:18,432 --> 00:08:31,127
-Voyons-le sur un graphique. En abscisse, le montant du sinistre en euros. En bleu, la densité exponentielle de paramètre deux mille euros. Elle part haut, puis descend vers zéro.
+00:08:02,292 --> 00:08:16,427
+Démontrons la formule du quantile. On cherche q tel que F de q égale p. Donc un moins e puissance moins q sur thêta égale p. On isole l'exponentielle, e puissance moins q sur thêta égale un moins p.
 
 42
-00:08:31,427 --> 00:08:50,301
-Plaçons un seuil à cinq mille euros. L'aire colorée, à droite du seuil, est la probabilité de le dépasser. Elle vaut e puissance moins cinq mille sur deux mille, soit e puissance moins deux virgule cinq, c'est-à-dire zéro virgule zéro huit deux un. Environ huit sinistres sur cent dépassent cinq mille euros.
+00:08:16,727 --> 00:08:31,277
+On prend le logarithme des deux côtés, puisque le logarithme défait l'exponentielle. Moins q sur thêta égale le logarithme de un moins p. On multiplie par moins thêta, et q égale moins thêta fois le logarithme de un moins p.
 
 43
-00:08:50,601 --> 00:09:01,456
-Plus loin, la ligne orange marque le quantile à quatre-vingt-dix-neuf pour cent, neuf mille deux cent dix euros et trente-quatre centimes. À sa droite, il ne reste qu'un pour cent de l'aire.
+00:08:31,577 --> 00:08:52,583
+Application au niveau quatre-vingt-dix-neuf pour cent, avec thêta égal deux mille euros. Un moins zéro virgule quatre-vingt-dix-neuf donne zéro virgule zéro un. Le logarithme de zéro virgule zéro un vaut moins quatre virgule six zéro cinq deux. On calcule moins deux mille, fois moins quatre virgule six zéro cinq deux.
 
 44
-00:09:02,456 --> 00:09:09,558
-Erreur fréquente, croire que la valeur à risque à quatre-vingt-dix-neuf pour cent est dépassée quatre-vingt-dix-neuf fois sur cent.
+00:08:52,883 --> 00:08:58,833
+Le quantile à quatre-vingt-dix-neuf pour cent vaut neuf mille deux cent dix euros et trente-quatre centimes.
 
 45
-00:09:09,858 --> 00:09:24,420
-C'est l'inverse. Quatre-vingt-dix-neuf pour cent des sinistres restent en dessous du quantile. Il n'est dépassé qu'avec la probabilité un pour cent. Le niveau p se lit toujours avec la fonction de répartition, et le dépassement avec la survie.
+00:08:59,133 --> 00:09:10,462
+On vérifie. La survie en ce point vaut e puissance moins quatre virgule six zéro cinq deux, soit zéro virgule zéro un. Un sinistre sur cent dépasse bien ce montant.
 
 46
-00:09:25,420 --> 00:09:38,411
-À toi de jouer ! Le montant suit une loi exponentielle de paramètre trois mille euros, qui est aussi sa moyenne. Calcule sa médiane, et compare-la à la moyenne. Mets la vidéo sur pause.
+00:09:11,462 --> 00:09:23,879
+Voyons-le sur un graphique. En abscisse, le montant du sinistre en euros. En bleu, la densité exponentielle de paramètre deux mille euros. Elle part haut, puis descend vers zéro.
 
 47
-00:09:45,711 --> 00:09:55,786
-La médiane est le quantile à cinquante pour cent. Moins trois mille, fois le logarithme de un moins zéro virgule cinq, c'est-à-dire le logarithme de zéro virgule cinq.
+00:09:24,179 --> 00:09:43,682
+Plaçons un seuil à cinq mille euros. L'aire colorée, à droite du seuil, est la probabilité de le dépasser. Elle vaut e puissance moins cinq mille sur deux mille, soit e puissance moins deux virgule cinq, c'est-à-dire zéro virgule zéro huit deux un. Environ huit sinistres sur cent dépassent cinq mille euros.
 
 48
-00:09:56,086 --> 00:10:04,304
-Le logarithme de zéro virgule cinq vaut moins le logarithme de deux. On obtient trois mille fois zéro virgule six neuf trois un.
+00:09:43,982 --> 00:09:55,033
+Plus loin, la ligne orange marque le quantile à quatre-vingt-dix-neuf pour cent, neuf mille deux cent dix euros et trente-quatre centimes. À sa droite, il ne reste qu'un pour cent de l'aire.
 
 49
-00:10:04,604 --> 00:10:19,349
-La médiane vaut deux mille soixante-dix-neuf euros et quarante-quatre centimes, moins que la moyenne de trois mille euros. Quelques gros sinistres tirent la moyenne vers le haut. La moitié des sinistres coûte moins de deux mille quatre-vingts euros environ.
+00:09:56,033 --> 00:10:02,687
+Erreur fréquente, croire que la valeur à risque à quatre-vingt-dix-neuf pour cent est dépassée quatre-vingt-dix-neuf fois sur cent.
 
 50
-00:10:20,349 --> 00:10:27,768
-Passons au chapitre trois, la loi exponentielle. Lina instruit un dossier dont le coût a déjà dépassé cinq mille euros.
+00:10:02,987 --> 00:10:17,098
+C'est l'inverse. Quatre-vingt-dix-neuf pour cent des sinistres restent en dessous du quantile. Il n'est dépassé qu'avec la probabilité un pour cent. Le niveau p se lit toujours avec la fonction de répartition, et le dépassement avec la survie.
 
 51
-00:10:28,068 --> 00:10:35,365
-Elle se demande quelle chance il a de dépasser encore deux mille euros de plus. La loi exponentielle donne une réponse étonnante.
+00:10:18,098 --> 00:10:31,261
+À toi de jouer ! Le montant suit une loi exponentielle de paramètre trois mille euros, qui est aussi sa moyenne. Calcule sa médiane, et compare-la à la moyenne. Mets la vidéo sur pause.
 
 52
-00:10:36,365 --> 00:11:09,071
-Propriétés. Si X suit la loi exponentielle de paramètre thêta, son espérance vaut thêta, sa variance thêta au carré, et son écart-type thêta. Pour l'espérance, on fait comme pour une loi discrète, mais la somme des valeurs fois leurs probabilités devient une intégrale de x fois la densité. Son calcul, admis ici, donne thêta. Enfin, pour tous montants s et t positifs, la probabilité de dépasser s plus t, sachant que X dépasse s, égale la probabilité de dépasser t.
+00:10:38,561 --> 00:10:49,062
+La médiane est le quantile à cinquante pour cent. Moins trois mille, fois le logarithme de un moins zéro virgule cinq, c'est-à-dire le logarithme de zéro virgule cinq.
 
 53
-00:11:09,371 --> 00:11:25,245
-Dit simplement, la loi exponentielle n'a pas de mémoire. Un sinistre qui a déjà dépassé un seuil a exactement la même chance d'aller plus loin qu'un sinistre neuf. Pour des montants réels, c'est souvent trop optimiste, et c'est ce qui motive le chapitre quatre.
+00:10:49,362 --> 00:10:57,401
+Le logarithme de zéro virgule cinq vaut moins le logarithme de deux. On obtient trois mille fois zéro virgule six neuf trois un.
 
 54
-00:11:26,245 --> 00:11:49,941
-Démontrons-le sur un exemple. Thêta vaut deux mille euros, et le sinistre dépasse déjà cinq mille euros. Par la formule de la probabilité conditionnelle, vue dans la vidéo huit, on divise la probabilité des deux événements par celle de la condition. Dépasser sept mille et cinq mille à la fois, c'est dépasser sept mille. On divise donc la survie en sept mille par la survie en cinq mille.
+00:10:57,701 --> 00:11:11,990
+La médiane vaut deux mille soixante-dix-neuf euros et quarante-quatre centimes, moins que la moyenne de trois mille euros. Quelques gros sinistres tirent la moyenne vers le haut. La moitié des sinistres coûte moins de deux mille quatre-vingts euros environ.
 
 55
-00:11:50,241 --> 00:12:07,956
-Sept mille sur deux mille donne trois virgule cinq, et cinq mille sur deux mille donne deux virgule cinq. On divise e puissance moins trois virgule cinq par e puissance moins deux virgule cinq. Diviser deux puissances de e revient à soustraire les exposants. Il reste e puissance moins un.
+00:11:12,990 --> 00:11:21,473
+Passons au chapitre trois, la loi exponentielle. Lina instruit un dossier dont le coût a déjà dépassé cinq mille euros.
 
 56
-00:12:08,256 --> 00:12:16,511
-Or e puissance moins un, c'est aussi e puissance moins deux mille sur deux mille, la probabilité qu'un sinistre neuf dépasse deux mille euros.
+00:11:21,773 --> 00:11:29,254
+Elle se demande quelle chance il a de dépasser encore deux mille euros de plus. La loi exponentielle donne une réponse étonnante.
 
 57
-00:12:16,811 --> 00:12:20,264
-La probabilité vaut zéro virgule trois six sept neuf.
+00:11:30,254 --> 00:12:01,840
+Propriétés. Si X suit la loi exponentielle de paramètre thêta, son espérance vaut thêta, sa variance thêta au carré, et son écart-type thêta. Pour l'espérance, on fait comme pour une loi discrète, mais la somme des valeurs fois leurs probabilités devient une intégrale de x fois la densité. On le démontre juste après. Enfin, pour tous montants s et t positifs, la probabilité de dépasser s plus t, sachant que X dépasse s, égale la probabilité de dépasser t.
 
 58
-00:12:20,564 --> 00:12:31,119
-Les cinq mille premiers euros sont oubliés. Seuls comptent les deux mille euros de plus. Le même calcul, avec des lettres, démontre la propriété pour tous s et t.
+00:12:02,140 --> 00:12:17,668
+Dit simplement, la loi exponentielle n'a pas de mémoire. Un sinistre qui a déjà dépassé un seuil a exactement la même chance d'aller plus loin qu'un sinistre neuf. Pour des montants réels, c'est souvent trop optimiste, et c'est ce qui motive le chapitre quatre.
 
 59
-00:12:32,119 --> 00:12:46,267
-À toi de jouer ! Le montant suit une loi exponentielle de paramètre quatre mille euros. Sachant que le sinistre dépasse dix mille euros, quelle est la probabilité qu'il dépasse douze mille euros ? Mets la vidéo sur pause.
+00:12:18,668 --> 00:12:39,306
+Démonstration au tableau. Pour une loi continue, l'espérance est l'intégrale de x fois la densité, comme une somme de valeurs pondérées. On utilise l'intégration par parties de terminale, et un fait de croissances comparées : quand x devient très grand, x ou x au carré, fois e puissance moins x sur thêta tend vers zéro.
 
 60
-00:12:52,567 --> 00:12:59,958
-Par l'absence de mémoire, seuls comptent les deux mille euros de plus. La probabilité est celle de dépasser deux mille euros.
+00:12:39,606 --> 00:12:44,483
+On écrit l'espérance, l'intégrale de zéro à l'infini de x fois la densité.
 
 61
-00:13:00,258 --> 00:13:06,760
-Deux mille divisé par quatre mille donne zéro virgule cinq. On prend e puissance moins zéro virgule cinq.
+00:12:44,783 --> 00:13:03,103
+Par parties, on dérive x, ce qui donne un, et on intègre la densité, dont une primitive est moins e puissance moins x sur thêta. Le crochet vaut zéro aux deux bornes. Il reste l'intégrale de e puissance moins x sur thêta, qui vaut thêta. L'espérance vaut donc thêta.
 
 62
-00:13:07,060 --> 00:13:12,739
-La probabilité vaut zéro virgule six zéro six cinq, soit environ soixante et un pour cent.
+00:13:03,403 --> 00:13:17,057
+Même méthode pour l'espérance de X au carré. Le crochet est encore nul, et la dérivée de x au carré est deux x. L'intégrale qui reste vaut deux thêta fois l'espérance de X, soit deux thêta au carré.
 
 63
-00:13:13,739 --> 00:13:23,641
-Passons au chapitre quatre, la loi de Pareto et la queue lourde. John rappelle que les incendies et les tempêtes produisent parfois des sinistres énormes.
+00:13:17,357 --> 00:13:26,798
+Avec la formule de la vidéo neuf, la variance vaut deux thêta au carré moins thêta au carré, soit thêta au carré. L'écart-type vaut donc thêta.
 
 64
-00:13:23,941 --> 00:13:35,463
-Avec une loi exponentielle, ces montants extrêmes deviennent presque impossibles, car sa survie chute très vite. Il faut une loi dont la survie décroît plus lentement. C'est la loi de Pareto.
+00:13:27,798 --> 00:13:52,207
+Démontrons-le sur un exemple. Thêta vaut deux mille euros, et le sinistre dépasse déjà cinq mille euros. Par la formule de la probabilité conditionnelle, vue dans la vidéo huit, on divise la probabilité des deux événements par celle de la condition. Dépasser sept mille et cinq mille à la fois, c'est dépasser sept mille. On divise donc la survie en sept mille par la survie en cinq mille.
 
 65
-00:13:36,463 --> 00:14:03,649
-Définition. Un montant positif X suit la loi de Pareto de type deux, aussi appelée loi de Lomax, de paramètres thêta et alpha strictement positifs, si sa survie vaut thêta sur thêta plus x, le tout puissance alpha. Sa moyenne existe si alpha dépasse un, et vaut thêta sur alpha moins un. Sa variance existe si alpha dépasse deux, et vaut alpha thêta au carré, sur alpha moins un au carré, fois alpha moins deux.
+00:13:52,507 --> 00:14:09,301
+Sept mille sur deux mille donne trois virgule cinq, et cinq mille sur deux mille donne deux virgule cinq. On divise e puissance moins trois virgule cinq par e puissance moins deux virgule cinq. Diviser deux puissances de e revient à soustraire les exposants. Il reste e puissance moins un.
 
 66
-00:14:03,949 --> 00:14:21,779
-Dit simplement, la survie de Pareto décroît comme une puissance de x, beaucoup plus lentement qu'une exponentielle. Plus alpha est petit, plus la queue est lourde, c'est-à-dire plus les très gros sinistres restent probables. Si alpha est trop petit, la moyenne elle-même n'existe plus.
+00:14:09,601 --> 00:14:17,771
+Or e puissance moins un, c'est aussi e puissance moins deux mille sur deux mille, la probabilité qu'un sinistre neuf dépasse deux mille euros.
 
 67
-00:14:22,779 --> 00:14:46,033
-Exemple résolu, tiré de la séance du site. Le montant suit une loi de Pareto de paramètres quatre mille euros et trois. Pour la survie en cinq mille, quatre mille plus cinq mille fait neuf mille. Quatre mille sur neuf mille, puissance trois, soit quatre neuvièmes au cube, soixante-quatre sur sept cent vingt-neuf. Cela vaut zéro virgule zéro huit sept huit.
+00:14:18,071 --> 00:14:21,437
+La probabilité vaut zéro virgule trois six sept neuf.
 
 68
-00:14:46,333 --> 00:14:54,158
-La moyenne existe, car alpha vaut trois, plus que un. Elle vaut quatre mille sur trois moins un, soit deux mille euros.
+00:14:21,737 --> 00:14:32,471
+Les cinq mille premiers euros sont oubliés. Seuls comptent les deux mille euros de plus. Le même calcul, avec des lettres, démontre la propriété pour tous s et t.
 
 69
-00:14:54,458 --> 00:15:04,225
-La variance existe, car alpha dépasse deux. Trois fois quatre mille au carré, divisé par deux au carré fois un. Elle vaut douze millions d'euros au carré.
+00:14:33,471 --> 00:14:47,356
+À toi de jouer ! Le montant suit une loi exponentielle de paramètre quatre mille euros. Sachant que le sinistre dépasse dix mille euros, quelle est la probabilité qu'il dépasse douze mille euros ? Mets la vidéo sur pause.
 
 70
-00:15:04,525 --> 00:15:09,940
-L'écart-type est sa racine carrée, trois mille quatre cent soixante-quatre euros et dix centimes.
+00:14:53,656 --> 00:15:01,214
+Par l'absence de mémoire, seuls comptent les deux mille euros de plus. La probabilité est celle de dépasser deux mille euros.
 
 71
-00:15:10,240 --> 00:15:20,124
-La moyenne est la même que celle de l'exponentielle de paramètre deux mille. Mais l'écart-type est bien plus grand, trois mille quatre cent soixante-quatre euros contre deux mille.
+00:15:01,514 --> 00:15:08,297
+Deux mille divisé par quatre mille donne zéro virgule cinq. On prend e puissance moins zéro virgule cinq.
 
 72
-00:15:21,124 --> 00:15:28,076
-Comparons les deux lois sur le même graphique. En bleu, la densité exponentielle de moyenne deux mille euros.
+00:15:08,597 --> 00:15:14,720
+La probabilité vaut zéro virgule six zéro six cinq, soit environ soixante et un pour cent.
 
 73
-00:15:28,376 --> 00:15:34,386
-Au-delà de cinq mille euros, son aire vaut zéro virgule zéro huit deux un, comme on l'a calculé.
+00:15:15,720 --> 00:15:25,804
+Passons au chapitre quatre, la loi de Pareto et la queue lourde. John rappelle que les incendies et les tempêtes produisent parfois des sinistres énormes.
 
 74
-00:15:34,686 --> 00:15:49,681
-En orange, la densité de Pareto de paramètres quatre mille et trois, de même moyenne. Elle part plus haut, puis elle descend beaucoup plus lentement. Au-delà de cinq mille euros, son aire vaut zéro virgule zéro huit sept huit, à peine plus.
+00:15:26,104 --> 00:15:37,640
+Avec une loi exponentielle, ces montants extrêmes deviennent presque impossibles, car sa survie chute très vite. Il faut une loi dont la survie décroît plus lentement. C'est la loi de Pareto.
 
 75
-00:15:49,981 --> 00:16:15,363
-Mais allons loin dans la queue, au-delà de vingt mille euros. Pour l'exponentielle, e puissance moins dix, soit zéro virgule zéro zéro quatre cinq pour cent. Pour Pareto, quatre mille sur vingt-quatre mille, au cube, soit un sur deux cent seize, environ zéro virgule quarante-six pour cent. C'est environ cent deux fois plus fréquent ! Pour un réassureur, ce n'est pas du tout le même risque.
+00:15:38,640 --> 00:16:08,797
+Définition. Un montant positif X suit la loi de Pareto de type deux, aussi appelée loi de Lomax, de paramètres thêta et alpha strictement positifs, si sa survie vaut thêta sur thêta plus x, le tout puissance alpha. Sa moyenne existe si alpha dépasse un, et vaut thêta sur alpha moins un. Sa variance existe si alpha dépasse deux, et vaut alpha thêta au carré, sur alpha moins un au carré, fois alpha moins deux. On démontre la moyenne juste après.
 
 76
-00:16:16,363 --> 00:16:25,547
-Erreur fréquente, comparer deux lois de montants par leur seule moyenne. Les deux lois ont une moyenne de deux mille euros, mais elles ne présentent pas le même risque.
+00:16:09,097 --> 00:16:26,927
+Dit simplement, la survie de Pareto décroît comme une puissance de x, beaucoup plus lentement qu'une exponentielle. Plus alpha est petit, plus la queue est lourde, c'est-à-dire plus les très gros sinistres restent probables. Si alpha est trop petit, la moyenne elle-même n'existe plus.
 
 77
-00:16:25,847 --> 00:16:52,115
-Comparons leurs quantiles à quatre-vingt-dix-neuf pour cent. Pour l'exponentielle, neuf mille deux cent dix euros. Pour Pareto, quatre mille fois zéro virgule zéro un puissance moins un tiers, moins un, soit quatre mille fois trois virgule six quatre un six. Cela fait quatorze mille cinq cent soixante-six euros, plus de cinquante pour cent de plus. On compare donc toujours la médiane, les quantiles élevés et les dépassements de seuils.
+00:16:27,927 --> 00:16:40,409
+Démonstration au tableau. Comme la survie S vaut un moins F, la densité f est l'opposé de la dérivée de S. On calcule la moyenne de Pareto par parties, comme pour l'exponentielle.
 
 78
-00:16:53,115 --> 00:17:07,891
-Voici le problème de type examen du début. Le montant suit une loi de Pareto de paramètres mille euros et deux virgule cinq. Calcule le montant moyen, puis le quantile à quatre-vingt-dix-neuf pour cent. Mets la vidéo sur pause.
+00:16:40,709 --> 00:16:59,031
+On dérive x et on intègre f, dont une primitive est moins S. Quand alpha dépasse un, x fois S de x tend vers zéro à l'infini, et le crochet est nul. La moyenne d'un montant positif est donc l'aire sous sa courbe de survie. C'est un outil très utilisé en actuariat.
 
 79
-00:17:18,191 --> 00:17:30,747
-Alpha vaut deux virgule cinq, plus que un, donc la moyenne existe. Mille sur deux virgule cinq moins un, soit mille sur un virgule cinq, six cent soixante-six euros et soixante-sept centimes.
+00:16:59,331 --> 00:17:13,673
+Pour Pareto, la survie vaut thêta puissance alpha, fois thêta plus x puissance moins alpha. Une primitive de thêta plus x puissance moins alpha est thêta plus x puissance un moins alpha, divisé par un moins alpha.
 
 80
-00:17:31,047 --> 00:17:54,087
-Le quantile à quatre-vingt-dix-neuf pour cent est dépassé avec la probabilité zéro virgule zéro un. On écrit que la survie en q vaut zéro virgule zéro un. On élève les deux côtés à la puissance moins un sur deux virgule cinq. Mille plus q, sur mille, égale zéro virgule zéro un puissance moins zéro virgule quatre, soit six virgule trois zéro neuf six.
+00:17:13,973 --> 00:17:23,674
+Comme un moins alpha est négatif, ce terme tend vers zéro à l'infini. Il reste la valeur en zéro, et la moyenne vaut thêta sur alpha moins un.
 
 81
-00:17:54,387 --> 00:18:01,891
-On multiplie par mille, puis on retire mille. Le quantile vaut mille fois six virgule trois zéro neuf six moins un.
+00:17:23,974 --> 00:17:33,793
+La variance s'obtient de la même façon, avec l'intégrale de deux x fois la survie. Le calcul est plus long, on admet ici la formule de la définition.
 
 82
-00:18:02,191 --> 00:18:23,383
-La moyenne vaut six cent soixante-six euros et soixante-sept centimes, et le quantile à quatre-vingt-dix-neuf pour cent vaut cinq mille trois cent neuf euros et cinquante-sept centimes. C'est la formule générale du quantile de Pareto, avec thêta égal mille et alpha égal deux virgule cinq. Le seuil des un pour cent est près de huit fois la moyenne. C'est la marque d'une queue lourde.
+00:17:34,793 --> 00:17:58,460
+Exemple résolu, tiré de la séance du site. Le montant suit une loi de Pareto de paramètres quatre mille euros et trois. Pour la survie en cinq mille, quatre mille plus cinq mille fait neuf mille. Quatre mille sur neuf mille, puissance trois, soit quatre neuvièmes au cube, soixante-quatre sur sept cent vingt-neuf. Cela vaut zéro virgule zéro huit sept huit.
 
 83
-00:18:24,383 --> 00:18:36,581
-Résumons. Pour un montant continu, une probabilité est une aire sous la densité. La fonction de répartition donne la probabilité d'être en dessous d'un seuil, et la survie celle de le dépasser.
+00:17:58,760 --> 00:18:06,161
+La moyenne existe, car alpha vaut trois, plus que un. Elle vaut quatre mille sur trois moins un, soit deux mille euros.
 
 84
-00:18:36,881 --> 00:18:46,547
-Le quantile d'ordre p est le montant dont la fonction de répartition vaut p. Il est dépassé avec la probabilité un moins p. C'est la valeur à risque.
+00:18:06,461 --> 00:18:16,207
+La variance existe, car alpha dépasse deux. Trois fois quatre mille au carré, divisé par deux au carré fois un. Elle vaut douze millions d'euros au carré.
 
 85
-00:18:46,847 --> 00:18:53,938
-La loi exponentielle a pour moyenne thêta, pour survie e puissance moins x sur thêta, et elle n'a pas de mémoire.
+00:18:16,507 --> 00:18:22,098
+L'écart-type est sa racine carrée, trois mille quatre cent soixante-quatre euros et dix centimes.
 
 86
-00:18:54,238 --> 00:19:11,161
-La loi de Pareto a une queue lourde. À moyenne égale, elle rend les très gros sinistres bien plus probables. On compare donc toujours les quantiles élevés, pas seulement les moyennes. Les lois normale et lognormale viendront plus loin dans le parcours, après la loi normale.
+00:18:22,398 --> 00:18:32,828
+La moyenne est la même que celle de l'exponentielle de paramètre deux mille. Mais l'écart-type est bien plus grand, trois mille quatre cent soixante-quatre euros contre deux mille.
 
 87
-00:19:12,161 --> 00:19:20,862
-À retenir, un montant de sinistre se décrit par sa densité, et son risque se lit dans la queue, avec la survie et les quantiles élevés.
+00:18:33,828 --> 00:18:40,527
+Comparons les deux lois sur le même graphique. En bleu, la densité exponentielle de moyenne deux mille euros.
 
 88
-00:19:21,162 --> 00:19:42,653
-Et toi, voici ta question. Le montant d'un sinistre suit une loi exponentielle de moyenne mille euros. Quelle est la probabilité qu'un sinistre dépasse deux mille euros ? Donne ta réponse en commentaire, avec ton calcul ! Si cette séance t'a aidé, clique sur j'aime, partage la vidéo et abonne-toi pour suivre le parcours actuariel.
+00:18:40,827 --> 00:18:46,948
+Au-delà de cinq mille euros, son aire vaut zéro virgule zéro huit deux un, comme on l'a calculé.
 
 89
-00:19:42,953 --> 00:19:57,735
+00:18:47,248 --> 00:19:02,776
+En orange, la densité de Pareto de paramètres quatre mille et trois, de même moyenne. Elle part plus haut, puis elle descend beaucoup plus lentement. Au-delà de cinq mille euros, son aire vaut zéro virgule zéro huit sept huit, à peine plus.
+
+90
+00:19:03,076 --> 00:19:29,278
+Mais allons loin dans la queue, au-delà de vingt mille euros. Pour l'exponentielle, e puissance moins dix, soit zéro virgule zéro zéro quatre cinq pour cent. Pour Pareto, quatre mille sur vingt-quatre mille, au cube, soit un sur deux cent seize, environ zéro virgule quarante-six pour cent. C'est environ cent deux fois plus fréquent ! Pour un réassureur, ce n'est pas du tout le même risque.
+
+91
+00:19:30,278 --> 00:19:39,996
+Erreur fréquente, comparer deux lois de montants par leur seule moyenne. Les deux lois ont une moyenne de deux mille euros, mais elles ne présentent pas le même risque.
+
+92
+00:19:40,296 --> 00:20:07,278
+Comparons leurs quantiles à quatre-vingt-dix-neuf pour cent. Pour l'exponentielle, neuf mille deux cent dix euros. Pour Pareto, quatre mille fois zéro virgule zéro un puissance moins un tiers, moins un, soit quatre mille fois trois virgule six quatre un six. Cela fait quatorze mille cinq cent soixante-six euros, plus de cinquante pour cent de plus. On compare donc toujours la médiane, les quantiles élevés et les dépassements de seuils.
+
+93
+00:20:08,278 --> 00:20:23,473
+Voici le problème de type examen du début. Le montant suit une loi de Pareto de paramètres mille euros et deux virgule cinq. Calcule le montant moyen, puis le quantile à quatre-vingt-dix-neuf pour cent. Mets la vidéo sur pause.
+
+94
+00:20:33,773 --> 00:20:46,957
+Alpha vaut deux virgule cinq, plus que un, donc la moyenne existe. Mille sur deux virgule cinq moins un, soit mille sur un virgule cinq, six cent soixante-six euros et soixante-sept centimes.
+
+95
+00:20:47,257 --> 00:21:10,112
+Le quantile à quatre-vingt-dix-neuf pour cent est dépassé avec la probabilité zéro virgule zéro un. On écrit que la survie en q vaut zéro virgule zéro un. On élève les deux côtés à la puissance moins un sur deux virgule cinq. Mille plus q, sur mille, égale zéro virgule zéro un puissance moins zéro virgule quatre, soit six virgule trois zéro neuf six.
+
+96
+00:21:10,412 --> 00:21:17,986
+On multiplie par mille, puis on retire mille. Le quantile vaut mille fois six virgule trois zéro neuf six moins un.
+
+97
+00:21:18,286 --> 00:21:40,439
+La moyenne vaut six cent soixante-six euros et soixante-sept centimes, et le quantile à quatre-vingt-dix-neuf pour cent vaut cinq mille trois cent neuf euros et cinquante-sept centimes. C'est la formule générale du quantile de Pareto, avec thêta égal mille et alpha égal deux virgule cinq. Le seuil des un pour cent est près de huit fois la moyenne. C'est la marque d'une queue lourde.
+
+98
+00:21:41,439 --> 00:21:53,479
+Résumons. Pour un montant continu, une probabilité est une aire sous la densité. La fonction de répartition donne la probabilité d'être en dessous d'un seuil, et la survie celle de le dépasser.
+
+99
+00:21:53,779 --> 00:22:03,363
+Le quantile d'ordre p est le montant dont la fonction de répartition vaut p. Il est dépassé avec la probabilité un moins p. C'est la valeur à risque.
+
+100
+00:22:03,663 --> 00:22:10,485
+La loi exponentielle a pour moyenne thêta, pour survie e puissance moins x sur thêta, et elle n'a pas de mémoire.
+
+101
+00:22:10,785 --> 00:22:28,326
+La loi de Pareto a une queue lourde. À moyenne égale, elle rend les très gros sinistres bien plus probables. On compare donc toujours les quantiles élevés, pas seulement les moyennes. Les lois normale et lognormale viendront plus loin dans le parcours, après la loi normale.
+
+102
+00:22:29,326 --> 00:22:38,561
+À retenir, un montant de sinistre se décrit par sa densité, et son risque se lit dans la queue, avec la survie et les quantiles élevés.
+
+103
+00:22:38,861 --> 00:23:00,768
+Et toi, voici ta question. Le montant d'un sinistre suit une loi exponentielle de moyenne mille euros. Quelle est la probabilité qu'un sinistre dépasse deux mille euros ? Donne ta réponse en commentaire, avec ton calcul ! Si cette séance t'a aidé, clique sur j'aime, partage la vidéo et abonne-toi pour suivre le parcours actuariel.
+
+104
+00:23:01,068 --> 00:23:15,404
 Merci d'avoir suivi cette séance, et bravo d'être allé jusqu'au bout ! Dans la prochaine vidéo, mutualisation et loi des grands nombres, tu découvriras pourquoi un assureur gagne en sécurité en assurant beaucoup de monde. À très bientôt !

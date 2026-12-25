@@ -1,12 +1,12 @@
 # YouTube upload sheet: Actuarial path video 10, "Claim size: density, survival, quantile, exponential and Pareto distributions"
 
-Prepared on 24/12/2026 from the 24/12 render (manga, Chatterbox voice). DEC-067 template. Status: draft, **not validated by JG**. Claude publishes nothing: you upload and publish, on the date of the global calendar (DEC-081), set by the Diffusion thread.
+Prepared on 24/12/2026 (new DEC-120 version: chalk proofs, × sign) from the 24/12 render (manga, Chatterbox voice). DEC-067 template. Status: draft, **not validated by JG**. Claude publishes nothing: you upload and publish, on the date of the global calendar (DEC-081), set by the Diffusion thread.
 
 Common settings: altered or synthetic content "Yes" (synthetic voice), not made for kids, category Education, language English, playlist "Actuarial path".
 
 ## Files
 
-- Video: `video-en.mp4` (split in the repository: `cat video-en.mp4.part* > video-en.mp4`) (22:04)
+- Video: `video-en.mp4` (split in the repository: `cat video-en.mp4.part* > video-en.mp4`) (25:30)
 - Thumbnail: `miniature-en.jpg`
 - Subtitles: `sous-titres-en.srt`, uploaded with timing
 - Free summary sheet: `fiche-resume-en.pdf`
@@ -37,30 +37,33 @@ Chapters:
 0:00 Same average cost, same risk?
 0:43 The exam question
 1:30 What you will learn
-1:52 Chapter 1: density, distribution and survival
-2:21 Definition: density, distribution function, survival
-3:16 Definition: exponential distribution with mean theta
-4:02 Example 1.1: a claim between €1,000 and €3,000
-5:02 Common mistake
-5:44 Exercise 1.1 · fundamental
-6:51 Chapter 2: quantile and value at risk
-7:11 Definition: quantile and value at risk (VaR)
-7:52 Example 2.1: proof: the quantile of the exponential
-9:08 Example 2.2: the area beyond a threshold, then the 99% quantile
-9:59 Common mistake
-10:23 Exercise 2.1 · intermediate
-11:20 Chapter 3: the exponential distribution
-11:38 Properties: mean, variance, memorylessness
-12:32 Example 3.1: proof of memorylessness
-13:48 Exercise 3.1 · direct application
-14:33 Chapter 4: the Pareto distribution and the heavy tail
-15:00 Definition: Pareto distribution (Lomax)
-15:50 Example 4.1: Pareto: theta = €4,000, alpha = 3
-17:00 Example 4.2: same mean, very different tails
-17:59 Common mistake
-18:40 Exercise 4.1 · exam style
-20:20 Summary
-21:14 Key takeaway, question and what's next
+1:53 Chapter 1: density, distribution and survival
+2:22 Definition: density, distribution function, survival
+3:13 Definition: exponential distribution with mean theta
+3:59 Proof: the distribution function of the exponential
+4:56 Example 1.1: a claim between €1,000 and €3,000
+5:57 Common mistake
+6:40 Exercise 1.1 · fundamental
+7:47 Chapter 2: quantile and value at risk
+8:07 Definition: quantile and value at risk (VaR)
+8:48 Example 2.1: proof: the quantile of the exponential
+10:04 Example 2.2: the area beyond a threshold, then the 99% quantile
+10:55 Common mistake
+11:19 Exercise 2.1 · intermediate
+12:17 Chapter 3: the exponential distribution
+12:35 Definition: mean, variance, memorylessness
+13:29 Proof: mean and variance of the exponential
+14:45 Example 3.1: proof of memorylessness
+16:00 Exercise 3.1 · direct application
+16:44 Chapter 4: the Pareto distribution and the heavy tail
+17:11 Definition: Pareto distribution (Lomax)
+18:04 Proof: the Pareto mean
+19:15 Example 4.1: Pareto: theta = €4,000, alpha = 3
+20:24 Example 4.2: same mean, very different tails
+21:26 Common mistake
+22:07 Exercise 4.1 · exam style
+23:46 Summary
+24:38 Key takeaway, question and what's next
 
 Free summary sheet (PDF): [link to add]
 Previous video: Number of claims: binomial and Poisson distributions, mean and variance

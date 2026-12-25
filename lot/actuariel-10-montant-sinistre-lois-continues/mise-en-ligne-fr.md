@@ -1,12 +1,12 @@
 # Mise en ligne YouTube : vidéo 10 du Parcours actuariel, « Montant d'un sinistre : densité, survie, quantile, loi exponentielle et loi de Pareto »
 
-Préparée le 24/12/2026 à partir du rendu du 24/12 (manga, voix Qwen3). Modèle DEC-067 (`docs/technique/mise-en-ligne-youtube.md`). Statut : brouillon, **non validé par JG**. Claude ne publie rien : c'est toi qui importes et publies, à la date du calendrier global (DEC-081), fixée par le fil Diffusion.
+Préparée le 24/12/2026 (nouvelle version DEC-120 : démonstrations à la craie, signe ×) à partir du rendu du 24/12 (manga, voix Qwen3). Modèle DEC-067 (`docs/technique/mise-en-ligne-youtube.md`). Statut : brouillon, **non validé par JG**. Claude ne publie rien : c'est toi qui importes et publies, à la date du calendrier global (DEC-081), fixée par le fil Diffusion.
 
 Réglages communs : contenu modifié ou synthétique « Oui » (voix de synthèse), pas pour les enfants, catégorie Éducation, langue français, playlist « Parcours actuariel ».
 
 ## Fichiers
 
-- Vidéo : `video-fr.mp4` (dans le dépôt en morceaux : `cat video-fr.mp4.part* > video-fr.mp4`) (20:01)
+- Vidéo : `video-fr.mp4` (dans le dépôt en morceaux : `cat video-fr.mp4.part* > video-fr.mp4`) (23:19)
 - Miniature : `miniature-fr.jpg`
 - Sous-titres : `sous-titres-fr.srt`, importés avec minutage
 - Fiche-résumé gratuite : `fiche-resume-fr.pdf`
@@ -36,31 +36,34 @@ Ta question : le montant d'un sinistre suit une loi exponentielle de moyenne 1 0
 Chapitres :
 0:00 Même coût moyen, même risque ?
 0:41 La question d'examen
-1:26 Au programme
-1:46 Chapitre 1 : densité, répartition et survie
+1:25 Au programme
+1:45 Chapitre 1 : densité, répartition et survie
 2:15 Définition : densité, répartition, survie
 3:05 Définition : loi exponentielle de moyenne thêta
-3:47 Exemple 1.1 : un sinistre entre 1 000 € et 3 000 €
-4:40 Erreur fréquente
-5:19 Exercice 1.1 · fondamental
-6:17 Chapitre 2 : quantile et valeur à risque
-6:35 Définition : quantile et valeur à risque (VaR)
-7:10 Exemple 2.1 : démonstration : le quantile de l'exponentielle
-8:18 Exemple 2.2 : l'aire au-delà d'un seuil, puis le quantile 99 %
-9:02 Erreur fréquente
-9:25 Exercice 2.1 · intermédiaire
-10:20 Chapitre 3 : la loi exponentielle
-10:36 Propriétés : moyenne, variance, absence de mémoire
-11:26 Exemple 3.1 : démonstration de l'absence de mémoire
-12:32 Exercice 3.1 · application
-13:13 Chapitre 4 : la loi de Pareto et la queue lourde
-13:36 Définition : loi de Pareto (Lomax)
-14:22 Exemple 4.1 : Pareto : thêta = 4 000 €, alpha = 3
-15:21 Exemple 4.2 : même moyenne, queues très différentes
-16:16 Erreur fréquente
-16:53 Exercice 4.1 · type examen
-18:24 Résumé
-19:12 À retenir, question et à suivre
+3:47 Démonstration : la répartition de l'exponentielle
+4:37 Exemple 1.1 : un sinistre entre 1 000 € et 3 000 €
+5:30 Erreur fréquente
+6:09 Exercice 1.1 · fondamental
+7:07 Chapitre 2 : quantile et valeur à risque
+7:25 Définition : quantile et valeur à risque (VaR)
+8:02 Exemple 2.1 : démonstration : le quantile de l'exponentielle
+9:11 Exemple 2.2 : l'aire au-delà d'un seuil, puis le quantile 99 %
+9:56 Erreur fréquente
+10:18 Exercice 2.1 · intermédiaire
+11:12 Chapitre 3 : la loi exponentielle
+11:30 Définition : moyenne, variance, absence de mémoire
+12:18 Démonstration : espérance et variance de l'exponentielle
+13:27 Exemple 3.1 : démonstration de l'absence de mémoire
+14:33 Exercice 3.1 · application
+15:15 Chapitre 4 : la loi de Pareto et la queue lourde
+15:38 Définition : loi de Pareto (Lomax)
+16:27 Démonstration : la moyenne de Pareto
+17:34 Exemple 4.1 : Pareto : thêta = 4 000 €, alpha = 3
+18:33 Exemple 4.2 : même moyenne, queues très différentes
+19:30 Erreur fréquente
+20:08 Exercice 4.1 · type examen
+21:41 Résumé
+22:29 À retenir, question et à suivre
 
 Fiche-résumé gratuite (PDF) : [lien à ajouter]
 Vidéo précédente : Nombre de sinistres : loi binomiale et loi de Poisson, espérance et variance
