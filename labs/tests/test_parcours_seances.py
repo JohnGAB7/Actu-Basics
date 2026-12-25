@@ -1193,3 +1193,29 @@ def test_excel_1_07_calcul():
     assert isclose(v["brut2"], lignes[0][0] * lignes[0][1])
     for cle, net in zip(("net2", "net3", "net4"), nets):
         assert isclose(v[cle], round(net, 2), abs_tol=1e-9), cle
+
+
+def test_excel_2_06_s01_calcul():
+    """=SI(C=0;0;B/C) ligne par ligne, et la fausse parade =B2/(C2+1)."""
+    calc = _etape("excel", "xl-2-06/s01", "calcul")
+    lignes = [[_nombre(x) for x in l[1:]] for l in calc["donnees"]["lignes"]]
+    si = [0 if c == 0 else b / c for b, c in lignes]
+    attendu = {"l2": si[0], "l3": si[1], "l4": si[2], "faux": lignes[0][0] / (lignes[0][1] + 1)}
+    for champ in calc["champs"]:
+        assert isclose(champ["valeur"], attendu[champ["cle"]], abs_tol=1e-9), champ["cle"]
+
+
+def test_excel_niveaux_2_a_4_fiches_sans_ancien_site():
+    """JG, 25/12/2026 : chaque leçon migrée a sa fiche autonome, et plus aucun renvoi vers l'ancien site Excel."""
+    import yaml
+    racine = c.RACINE / "contenus" / "excel"
+    plan = yaml.safe_load((racine / "parcours.yaml").read_text(encoding="utf-8"))
+    for domaine in plan["domaines"]:
+        for module in domaine["modules"]:
+            if module.get("seances"):
+                assert not module.get("ressources"), module["id"]
+    for fichier in racine.rglob("xl-[234]-*/s01.yaml"):
+        texte = fichier.read_text(encoding="utf-8")
+        assert "Actu-Basics-Excel/" not in texte, fichier
+        if "/en/" not in str(fichier):
+            assert yaml.safe_load(texte)["fiche"]["statut"] == "prete", fichier

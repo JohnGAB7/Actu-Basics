@@ -1,84 +1,208 @@
 # English texts for session E2.05.01. Numbers, answers and tests live in contenus/excel/xl-2-05/s01.yaml.
-titre: "Copying a formula: relative, absolute and mixed references"
-
+titre: 'Copying a formula: relative, absolute and mixed references'
+fiche:
+  vue_ensemble:
+    question: How do you write one formula that copies without losing the rate or the total it points to?
+    pourquoi: In plain words, the dollar sign is a padlock. Placed before the letter, it locks the column. Placed before the number, it locks the row. You use it whenever a copied formula must always point to the same parameter cell, such as a rate or a total.
+    objectifs:
+    - 'Define: When copied, a reference shifts, except the part locked by $.'
+    - Redo example 1 · Each advisor's share of the total on your own.
+    - Redo example 2 · exam level · A mixed reference on your own.
+    - 'Avoid the common mistake: The total that shifts.'
+    prerequis:
+    - 'Level 1: enter numbers, write a formula that starts with = and copy it.'
+    - 'Level 2, lesson 4: IF, AND and OR.'
+    carte:
+    - The dollar sign locks what must not move
+    - C2 relative · $C$7 absolute · $A2 and B$1 mixed
+    - 'Total or rate as a parameter: absolute reference'
+    - 'Two-way table: mixed references'
+  cours_complet:
+    sections:
+    - titre: Definition · When copied, a reference shifts, except the part locked by $
+      contenu: 'When you copy a formula, Excel shifts its references by the same number of rows and columns. A relative reference, like C2, shifts completely. An absolute reference, like $C$7, does not move, because the dollar sign locks both the column and the row. A mixed reference locks only one part, the column in $A2, or the row in B$1. On Windows, the F4 key cycles through these four forms. On screen: C2 · relative, column and row both shift ; $C$7 · absolute, nothing moves ; $A2 or B$1 · mixed, only one part locked ; F4 cycles through the four forms (Windows).'
+    - titre: In plain words · The dollar sign is a padlock
+      contenu: 'In plain words, the dollar sign is a padlock. Placed before the letter, it locks the column. Placed before the number, it locks the row. You use it whenever a copied formula must always point to the same parameter cell, such as a rate or a total. On screen: Before the letter, it locks the column ; Before the number, it locks the row ; A parameter cell (rate, total) is locked with $.'
+    - titre: Common mistake · The total that shifts
+      contenu: 'Now here is the common mistake. In D2, we typed =C2/C7, without a dollar sign. Cells (columns A to D), row by row — 1: Advisor · Policies · Premiums · Share / 2: Awa · 12 · €3,600 · 24% / 3: Bruno · 8 · €2,400 / 4: Chloé · 15 · €4,500 / 5: Daniel · 6 · €1,800 / 6: Emma · 9 · €2,700 / 7: Total · (empty) · €15,000. In D2, enter =C2/C7. In D3, enter =C3/C8. C8 is empty, Excel divides by zero. Enter =C3/$C$7. With $C$7, the total stays fixed. Result: =C3/$C$7 gives 16%. The total should have been locked with $C$7.'
+    - titre: Key points · The dollar sign locks what must not move
+      contenu: 'A relative reference shifts when copied, an absolute reference stays fixed, and a mixed reference locks only the column or the row. To point to a total or a rate, use an absolute reference. For a two-way table, use mixed references. On screen: C2 relative · $C$7 absolute · $A2 and B$1 mixed ; Total or rate as a parameter: absolute reference ; Two-way table: mixed references.'
+  methodes:
+    methodes:
+    - titre: Method · Absolute references and copying
+      quand_utiliser: When copied, a reference shifts, except the part locked by $.
+      etapes:
+      - C2 · relative, column and row both shift
+      - $C$7 · absolute, nothing moves
+      - $A2 or B$1 · mixed, only one part locked
+      - F4 cycles through the four forms (Windows)
+      controles:
+      - C2 relative · $C$7 absolute · $A2 and B$1 mixed
+      - 'Total or rate as a parameter: absolute reference'
+      - 'Two-way table: mixed references'
+      erreurs:
+      - 'The total that shifts: Now here is the common mistake. In D2, we typed =C2/C7, without a dollar sign.'
+  exemples_guides:
+    exemples:
+    - titre: Example 1 · Each advisor's share of the total
+      enonce: 'The total of the fictional premiums, 15,000 euros, is in C7. We want each advisor''s share. In D2, we type =C2/$C$7. Cells (columns A to D), row by row — 1: Advisor · Policies · Premiums · Share / 2: Awa · 12 · €3,600 / 3: Bruno · 8 · €2,400 / 4: Chloé · 15 · €4,500 / 5: Daniel · 6 · €1,800 / 6: Emma · 9 · €2,700 / 7: Total · (empty) · €15,000.'
+      raisonnement:
+      - Enter =C2/$C$7.
+      - 'Awa: 3,600 ÷ 15,000 = 0.24 = 24%.'
+      - In D3, enter =C3/$C$7.
+      - 'Bruno: 2,400 ÷ 15,000 = 16%.'
+      - 24 + 16 + 30 + 12 + 18 = 100%.
+      resultat: The shares add up to 100%
+      interpretation: The reference C2 has become C3, but the total stays locked in C7.
+      controles:
+      - The reference C2 has become C3, but the total stays locked in C7.
+    - titre: Example 2 · exam level · A mixed reference
+      enonce: 'Cells (columns A to C), row by row — 1: Premium \ Rate · 5% · 10% / 2: €2,000 / 3: €3,000.'
+      raisonnement:
+      - Enter =$A2*B$1.
+      - 'B2: 2,000 × 5% = €100.'
+      - In C3, enter =$A3*C$1, copied to B2:B3.
+      - 'C3: 3,000 × 10% = €300.'
+      - $A stays in column A, $1 stays in row 1.
+      resultat: €100 · €200 · €150 · €300
+      interpretation: The dollar before A keeps the column of premiums, and the dollar before 1 keeps the row of rates.
+      controles:
+      - The dollar before A keeps the column of premiums, and the dollar before 1 keeps the row of rates.
+  exercices_corriges:
+    exercices:
+    - titre: Exercise 5 · exam level · Mixed references
+      enonce: 'We want to fill the table B2:C3 with a single formula typed in B2, then copied to the right and down. Each cell equals the premium of its row times the rate of its column. Which formula should you type in B2, and what results do you get? Cells (columns A to C), row by row — 1: Premium \ Rate · 2% · 3% / 2: €1,000 / 3: €2,500.'
+      corrige:
+      - Enter =$A2*B$1.
+      - 1,000 × 2% = 20 · 1,000 × 3% = 30.
+      - 2,500 × 2% = 50 · 2,500 × 3% = 75.
+      - With =A2*B1, C2 would become =B2*C1.
+      - In C3, enter =$A3*C$1.
+      - 'In C3: =$A3*C$1.'
+      - 'Result: €20 · €30 · €50 · €75.'
+      feedback: So you need both mixed references.
+    - titre: Spot the mistake · The total that shifts
+      enonce: 'Cells (columns A to D), row by row — 1: Advisor · Policies · Premiums · Share / 2: Awa · 12 · €3,600 · 24% / 3: Bruno · 8 · €2,400 / 4: Chloé · 15 · €4,500 / 5: Daniel · 6 · €1,800 / 6: Emma · 9 · €2,700 / 7: Total · (empty) · €15,000. What does =C2/C7 return, and why is it wrong? Give the right formula.'
+      corrige:
+      - In D2, enter =C2/C7.
+      - In D3, enter =C3/C8.
+      - C8 is empty, Excel divides by zero.
+      - Enter =C3/$C$7.
+      - With $C$7, the total stays fixed.
+      - 'Result: =C3/$C$7 gives 16%.'
+      feedback: The total should have been locked with $C$7.
+  applications_labs:
+    applications:
+    - titre: Level 2 project · The South team's tracking table
+      contexte: Now it's time for the Level 2 project, a fictional tracking table for the South team of Actu-Basics Insurance. The target, ten policies, is in B8. First, calculate the totals in row 7. Then, in column D, display 1 if the target is reached, and 0 otherwise. In column E, calculate each advisor's share of the total premiums. Finally, how many advisors reach the target? Write formulas that can be copied.
+      objectif: Bring every lesson of Level 2 together in one table, with formulas that can be copied.
+      entrees:
+      - 'Cells (columns A to E), row by row — 1: Advisor · Policies · Premiums · Reached · Share / 2: Gaël · 11 · €3,300 / 3: Hana · 7 · €2,100 / 4: Ilan · 14 · €4,200 / 5: Jade · 10 · €3,000 / 6: Kofi · 8 · €2,400 / 7: Total / 8: Target · 10.'
+      hypotheses:
+      - Fictitious data from Actu-Basics Insurance, a fictitious company.
+      procedure:
+      - Enter =SUM(B2:B6).
+      - In D2, enter =IF(B2>=$B$8,1,0), copied to D2:D6.
+      - In D5, enter =IF(B5>=$B$8,1,0).
+      - In E2, enter =C2/$C$7, copied to E2:E6.
+      - In D7, enter =SUM(D2:D6).
+      sorties:
+      - 50 policies · €15,000 · 3 targets reached
+      validation:
+      - 'Policies: 11 + 7 + 14 + 10 + 8 = 50  ·  premiums: €15,000.'
+      - 'Jade: 10 ≥ 10, so 1 (boundary included).'
+      - 'Gaël: 3,300 ÷ 15,000 = 22%.'
+      limites:
+      - The project assumes the Level 2 lessons were done in order.
+  synthese_references:
+    memo:
+    - A relative reference shifts when copied, an absolute reference stays fixed, and a mixed reference locks only the column or the row.
+    - To point to a total or a rate, use an absolute reference.
+    - For a two-way table, use mixed references.
+    glossaire:
+    - definition: Shifts when copied, such as C2.
+    - definition: Stays fixed when copied, such as $C$7.
+    - definition: Locks only the column ($A2) or the row (B$1).
+    maitrise:
+    - I redo the examples and the exercise of the lesson “Absolute references and copying” on my own, and explain its common mistake.
+    references:
+    - titre: 'Excel path, Level 2 (Essential formulas), lesson 5: Absolute references and copying'
+      detail: Level 2 full-course video, with its worked exercises and project
+    - titre: Microsoft, Excel help
+      detail: Microsoft's official documentation on Excel functions and commands
 etapes:
-  - titre: "The recap"
-    blocs:
-      - p: >-
-          <b>Definitions.</b> When you copy a formula, Excel shifts its references by the same number of rows and columns as
-          the copy. <code>C2</code> is a <b>relative reference</b> <i>(référence relative)</i>: column and row shift.
-          <code>$C$7</code> is an <b>absolute reference</b> <i>(référence absolue)</i>: nothing moves. <code>$A2</code> and
-          <code>B$1</code> are <b>mixed references</b> <i>(références mixtes)</i>: only one part is locked. On Windows, the F4
-          key cycles through the four forms.
-      - p: >-
-          In plain words: the dollar sign is a padlock. In front of the letter, it locks the column; in front of the number,
-          it locks the row. Use it whenever a copied formula must always point to the same input cell: a total, a rate.
-      - p: >-
-          <b>Example.</b> The premiums are in C2:C6 and their total in C7. In D2, <code>=C2/$C$7</code> gives the share of the
-          first premium. Copied down to D6, it becomes <code>=C3/$C$7</code>, <code>=C4/$C$7</code>, and so on: the premium
-          changes, the total stays. Without the dollar signs, <code>=C2/C7</code> would become <code>=C3/C8</code>, and C8 is
-          empty: <code>#DIV/0!</code>.
-      - note: >-
-          Common mistake: forgetting the dollar signs on the input cell. Always check the formula in the last copied row,
-          not just the one in the first.
-      - sources:
-          - {titre: "Excel path, Level 2, lesson 5", detail: "Relative, absolute and mixed references, the F4 key"}
-          - {titre: "Microsoft, switch between relative, absolute and mixed references", detail: "The $ sign and the F4 key"}
+- titre: The recap
+  blocs:
+  - p: '<b>Definitions.</b> When you copy a formula, Excel shifts its references by the same number of rows and columns as the copy. <code>C2</code> is a <b>relative reference</b> <i>(référence relative)</i>: column and row shift. <code>$C$7</code> is an <b>absolute reference</b> <i>(référence absolue)</i>: nothing moves. <code>$A2</code> and <code>B$1</code> are <b>mixed references</b> <i>(références mixtes)</i>: only one part is locked. On Windows, the F4 key cycles through the four forms.'
+  - p: 'In plain words: the dollar sign is a padlock. In front of the letter, it locks the column; in front of the number, it locks the row. Use it whenever a copied formula must always point to the same input cell: a total, a rate.'
+  - p: '<b>Example.</b> The premiums are in C2:C6 and their total in C7. In D2, <code>=C2/$C$7</code> gives the share of the first premium. Copied down to D6, it becomes <code>=C3/$C$7</code>, <code>=C4/$C$7</code>, and so on: the premium changes, the total stays. Without the dollar signs, <code>=C2/C7</code> would become <code>=C3/C8</code>, and C8 is empty: <code>#DIV/0!</code>.'
+  - note: 'Common mistake: forgetting the dollar signs on the input cell. Always check the formula in the last copied row, not just the one in the first.'
+  - sources:
+    - titre: Stand-alone sheet of lesson 5
+      detail: '“Sheet” button at the top of the session: the full lesson, the method, guided examples and worked exercises'
+    - titre: Stand-alone sheet of lesson 5
+      detail: '“Sheet” button at the top of the session: the full lesson, the method, guided examples and worked exercises'
+    - titre: Microsoft, switch between relative, absolute and mixed references
+      detail: The $ sign and the F4 key
+- titre: Check
+  intro: Four questions. Answer without rereading the recap.
+  questions:
+  - q: <code>=C2/$C$7</code> is copied from D2 to D4. What does it become?
+    pourquoi:
+      rappel: The relative part shifts by 2 rows; the absolute part does not move.
+      exemple: The share of the third premium is always computed against the same total.
+      piege: <code>$C$9</code> shifts the absolute reference; <code>=C2/$C$7</code> forgets to shift the relative part.
+  - q: <code>=$A2*B$1</code> is copied one column to the right and one row down. What does it become?
+    pourquoi:
+      rappel: 'The dollar sign only locks what follows it: column A in <code>$A2</code>, row 1 in <code>B$1</code>.'
+      exemple: This is how a multiplication table is written with a single formula.
+      piege: <code>$B3</code> shifts a locked column; <code>C$2</code> shifts a locked row.
+  - q: How many forms does the F4 key cycle through for a reference like C7?
+    pourquoi:
+      rappel: Relative, absolute, and two mixed ones.
+      exemple: A fifth press goes back to <code>C7</code>.
+      piege: The two mixed forms are often forgotten.
+  - q: <code>=C2/C7</code> in D2 is copied to D3, and D3 shows <code>#DIV/0!</code>. Why?
+    options:
+    - C3 contains text
+    - Excel cannot divide two cells
+    - The total shifted to C8, which is empty
+    pourquoi:
+      rappel: Without dollar signs, the total shifts like everything else.
+      exemple: The right starting formula is <code>=C2/$C$7</code>.
+      piege: Text would give <code>#VALUE!</code>, not <code>#DIV/0!</code>.
+- titre: By hand
+  intro: 'Actu-Basics Insurance, a fictional company, has five premiums in C2:C6, their total in C7 and an increase rate of 5% in F1. In D2, you write <code>=C2/$C$7</code>; in E2, <code>=C2*(1+$F$1)</code>; then you copy both formulas down to row 6. Give: (1) the result in D2; (2) the result in D5; (3) the result in E6; (4) the sum of E2:E6.'
+  donnees:
+    entetes:
+    - Cell
+    - C2
+    - C3
+    - C4
+    - C5
+    - C6
+    - C7
+    - F1
+    lignes:
+    - - Value
+      - '200'
+      - '300'
+      - '500'
+      - '400'
+      - '600'
+      - 2,000
+      - 5%
+  champs:
+  - {}
+  - {}
+  - {}
+  - libelle: (4) Sum of E2:E6
+  solution: '(1) D2: <code>=C2/$C$7</code>, so $200 / 2{,}000 = 0.1$. $\quad$ (2) D5: the formula becomes <code>=C5/$C$7</code>, so $400 / 2{,}000 = 0.2$.
 
-  - titre: "Check"
-    intro: "Four questions. Answer without rereading the recap."
-    questions:
-      - q: "<code>=C2/$C$7</code> is copied from D2 to D4. What does it become?"
-        pourquoi:
-          rappel: >-
-            The relative part shifts by 2 rows; the absolute part does not move.
-          exemple: >-
-            The share of the third premium is always computed against the same total.
-          piege: >-
-            <code>$C$9</code> shifts the absolute reference; <code>=C2/$C$7</code> forgets to shift the relative part.
-      - q: "<code>=$A2*B$1</code> is copied one column to the right and one row down. What does it become?"
-        pourquoi:
-          rappel: >-
-            The dollar sign only locks what follows it: column A in <code>$A2</code>, row 1 in <code>B$1</code>.
-          exemple: >-
-            This is how a multiplication table is written with a single formula.
-          piege: >-
-            <code>$B3</code> shifts a locked column; <code>C$2</code> shifts a locked row.
-      - q: "How many forms does the F4 key cycle through for a reference like C7?"
-        pourquoi:
-          rappel: >-
-            Relative, absolute, and two mixed ones.
-          exemple: >-
-            A fifth press goes back to <code>C7</code>.
-          piege: >-
-            The two mixed forms are often forgotten.
-      - q: "<code>=C2/C7</code> in D2 is copied to D3, and D3 shows <code>#DIV/0!</code>. Why?"
-        options: ["C3 contains text", "Excel cannot divide two cells", "The total shifted to C8, which is empty"]
-        pourquoi:
-          rappel: >-
-            Without dollar signs, the total shifts like everything else.
-          exemple: >-
-            The right starting formula is <code>=C2/$C$7</code>.
-          piege: >-
-            Text would give <code>#VALUE!</code>, not <code>#DIV/0!</code>.
+    (3) E6: <code>=C6*(1+$F$1)</code>, so $600 \times 1.05 = 630$.
 
-  - titre: "By hand"
-    intro: >-
-      Actu-Basics Insurance, a fictional company, has five premiums in C2:C6, their total in C7 and an increase rate of 5% in
-      F1. In D2, you write <code>=C2/$C$7</code>; in E2, <code>=C2*(1+$F$1)</code>; then you copy both formulas down to row
-      6. Give: (1) the result in D2; (2) the result in D5; (3) the result in E6; (4) the sum of E2:E6.
-    donnees:
-      entetes: ['Cell', 'C2', 'C3', 'C4', 'C5', 'C6', 'C7', 'F1']
-      lignes: [['Value', '200', '300', '500', '400', '600', '2,000', '5%']]
-    champs:
-      - {}
-      - {}
-      - {}
-      - {libelle: '(4) Sum of E2:E6'}
-    solution: |
-      (1) D2: <code>=C2/$C$7</code>, so $200 / 2{,}000 = 0.1$. $\quad$ (2) D5: the formula becomes <code>=C5/$C$7</code>, so $400 / 2{,}000 = 0.2$.
-      (3) E6: <code>=C6*(1+$F$1)</code>, so $600 \times 1.05 = 630$.
-      (4) $2{,}000 \times 1.05 = 2{,}100$, because every premium is multiplied by the same $1.05$: $210 + 315 + 525 + 420 + 630 = 2{,}100$.
+    (4) $2{,}000 \times 1.05 = 2{,}100$, because every premium is multiplied by the same $1.05$: $210 + 315 + 525 + 420 + 630 = 2{,}100$.
 
-  - titre: "Vocabulary"
-    intro: "Tap a card: the French term and a job-interview sentence."
+    '
+- titre: Vocabulary
+  intro: 'Tap a card: the French term and a job-interview sentence.'
