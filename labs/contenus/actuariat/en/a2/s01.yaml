@@ -349,7 +349,71 @@ etapes:
       $0.95^{10} = 0.5987$, so the probability of at least one claim is $0.4013$.
 
   - titre: "Your turn to code"
-    intro: "Write the body of the three functions, without AI. All the tests must pass."
+    intro: >-
+      You will have Python compute a total probability, the posterior probabilities of Bayes' theorem and the probability
+      of at least one claim. If you have never coded, read the user guide below first: everything you need is there.
+      Write without AI; the hints are there if you get stuck.
+    enonce:
+      - p: >-
+          Actu-Basics Insurance, a fictitious company, insures 20% young drivers ($J$), who have a claim ($S$) in the year
+          with a probability of 0.15, against 0.05 for the others. It also looks at 10 independent contracts at 5% (“By
+          hand” step):
+      - donnees:
+          entetes: ['$P(J)$', '$P(S \mid J)$', '$P(S \mid \bar{J})$', '$p$', '$n$']
+          lignes: [['0.2', '0.15', '0.05', '0.05', '10']]
+      - p: >-
+          In Python, the classes are given by two lists of the same length: <code>priors = [0.2, 0.8]</code> for the
+          $P(B_j)$ and <code>likelihoods = [0.15, 0.05]</code> for the $P(A \mid B_j)$. <code>zip(priors, likelihoods)</code>
+          walks through them two by two.
+    fonctions:
+      - role: "Computes $P(A)$ with the law of total probability."
+        recoit: "The lists <code>priors</code> and <code>likelihoods</code>."
+        renvoie: "The number $\\sum_j P(A \\mid B_j) \\times P(B_j)$."
+        exemple: "<code>total_probability([0.2, 0.8], [0.15, 0.05])</code> returns <code>0.07</code>."
+      - role: "Computes the posterior probabilities $P(B_j \\mid A)$ with Bayes' theorem."
+        recoit: "The same lists."
+        renvoie: "The list of $\\frac{P(A \\mid B_j) \\times P(B_j)}{P(A)}$, in the order of the classes."
+        exemple: "<code>posterior([0.2, 0.8], [0.15, 0.05])</code> returns about <code>[0.42857, 0.57143]</code>."
+      - role: "Computes the probability of at least one event among $n$ independent trials of probability $p$."
+        recoit: "<code>p</code> and <code>n</code>."
+        renvoie: "The number $1 - (1 - p)^n$."
+        exemple: "<code>prob_at_least_one(0.05, 10)</code> returns about <code>0.40126</code>."
+    exemple:
+      texte: >-
+        Two close functions, fully solved: the joint probabilities $P(A \cap B_j)$ of each class, and the probability that
+        none of the $n$ contracts has a claim.
+      python: |
+        def joint_probabilities(priors, likelihoods):
+            """List of P(A and B_j) = P(A | B_j) × P(B_j)."""
+            joints = []
+            for prior, likelihood in zip(priors, likelihoods):   # one class per round
+                joints.append(likelihood * prior)
+            return joints
+
+        def prob_none(p, n):
+            """Probability that none of the n independent trials succeeds."""
+            return (1 - p) ** n
+
+        print(joint_probabilities([0.2, 0.8], [0.15, 0.05]))  # [0.03, 0.04]
+        print(sum([0.03, 0.04]))                              # 0.07
+        print(prob_none(0.05, 10))                            # 0.5987...
+      explication:
+        - "<code>zip</code> pairs the first element of each list, then the second, and so on: <code>prior</code> and <code>likelihood</code> belong to the same class."
+        - "$P(A)$ is the sum of the joint probabilities, because the classes $B_j$ share the whole sample space without overlapping: that is the law of total probability."
+        - "Bayes divides each joint probability by that sum: $P(B_j \\mid A) = \\frac{P(A \\cap B_j)}{P(A)}$, the definition of conditional probability."
+        - "“At least one” is the opposite of “none”: its probability is $1 -$ <code>prob_none</code>."
+    depart: |
+      def total_probability(priors, likelihoods):
+          """P(A) = sum of P(A | B_j) P(B_j); priors and likelihoods are lists of the same length."""
+          raise NotImplementedError   # delete this line and write your calculation
+
+      def posterior(priors, likelihoods):
+          """List of P(B_j | A) by Bayes' theorem."""
+          raise NotImplementedError   # delete this line and write your calculation
+
+      def prob_at_least_one(p, n):
+          """Probability of at least one event among n independent trials of probability p."""
+          raise NotImplementedError   # delete this line and write your calculation
     tests:
       - {nom: 'Total probability: 0.07'}
       - {nom: 'Bayes: 0.4286 for young drivers'}
@@ -357,6 +421,34 @@ etapes:
       - {nom: 'The posterior probabilities add up to 1'}
       - {nom: 'At least one claim out of 10: 0.40126'}
       - {nom: 'With $n = 0$, the probability is zero'}
+    indices:
+      - "<code>total_probability</code>: <code>sum(joint_probabilities(priors, likelihoods))</code>, copying <code>joint_probabilities</code> into your file."
+      - "<code>posterior</code>: first compute <code>total = total_probability(priors, likelihoods)</code>, then <code>[j / total for j in joint_probabilities(priors, likelihoods)]</code>."
+      - "<code>prob_at_least_one</code>: <code>1 - (1 - p) ** n</code>; with $n = 0$, $(1 - p)^0 = 1$ and the result is indeed 0."
+    solution:
+      python: |
+        def joint_probabilities(priors, likelihoods):
+            joints = []
+            for prior, likelihood in zip(priors, likelihoods):
+                joints.append(likelihood * prior)
+            return joints
+
+        def total_probability(priors, likelihoods):
+            """P(A) = sum of P(A | B_j) P(B_j); priors and likelihoods are lists of the same length."""
+            return sum(joint_probabilities(priors, likelihoods))
+
+        def posterior(priors, likelihoods):
+            """List of P(B_j | A) by Bayes' theorem."""
+            total = total_probability(priors, likelihoods)
+            return [joint / total for joint in joint_probabilities(priors, likelihoods)]
+
+        def prob_at_least_one(p, n):
+            """Probability of at least one event among n independent trials of probability p."""
+            return 1 - (1 - p) ** n
+      explication:
+        - "$P(S) = 0.2 \\times 0.15 + 0.8 \\times 0.05 = 0.03 + 0.04 = 0.07$."
+        - "$P(J \\mid S) = 0.03 / 0.07 \\approx 0.4286$: roughly one claimant in two is young, whereas young drivers make up only 20% of the portfolio."
+        - "The posterior probabilities always sum to 1, since each joint probability is divided by their sum: a test checks it."
 
   - titre: "Vocabulary"
     intro: "Tap a card: the French term and a job-interview sentence."
