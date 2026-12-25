@@ -4,7 +4,7 @@
 
 - Durée : 21 min 58 s (FR) et 22 min 28 s (EN).
 - Vidéos (vidéo, sous-titres, miniature) : [FR](https://github.com/JohnGAB7/Actu-Basics/actions/runs/51761906686/artifacts/17839900431) et [EN](https://github.com/JohnGAB7/Actu-Basics/actions/runs/51761906686/artifacts/17839478327), run 51761906686, artefacts gardés 30 jours, jusqu'au 24/01/2027. Version sans son de craie (DEC-123) du rendu 51752382205.
-- Shorts et légendes, FR et EN : [run 51772358911](https://github.com/JohnGAB7/Actu-Basics/actions/runs/51772358911), gardés 30 jours.
+- Shorts et légendes, FR et EN : [artefact](https://github.com/JohnGAB7/Actu-Basics/actions/runs/51772358911/artifacts/17842973246), run 51772358911, gardé jusqu'au 24/01/2027.
 - Ne pas utiliser les versions antérieures (runs 51470948693, 51513473357 et 51752382205) : signe × manquant ou sons de craie.
 - Fiches-résumé PDF : `docs/fiches/2026-12-manga-stat-08-quantiles-boite-moustaches-fr.pdf` et `-en.pdf`.
 - Date : fixée par le fil Diffusion, après la vidéo 7 « Moyenne et médiane ». Un Short ne sort jamais avant sa vidéo longue (DEC-111).
