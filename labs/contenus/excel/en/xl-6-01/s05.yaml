@@ -1,0 +1,121 @@
+# English texts for session E6.01.05. Numbers, answers and tests live in contenus/excel/xl-6-01/s05.yaml.
+titre: Append and combine a folder
+etapes:
+- titre: The recap
+  blocs:
+  - p: '<b>Definition.</b> <b>Append Queries</b> <i>(Ajouter des requêtes)</i> stacks tables that have the same columns: the rows of the second come under those of the first. Power Query matches columns by their <b>name</b>, not by their position. To stack every file of a folder: Get Data, <b>From Folder</b> <i>(À partir d''un dossier)</i>, then <b>Combine &amp; Transform</b>.'
+  - p: 'In plain words: each month, you drop the new file into the folder and click <b>Refresh All</b> <i>(Actualiser tout)</i>. The new file comes in on its own, with every cleaning and merge step.'
+  - p: '<b>Example.</b> The folder holds 2026-01.csv (4 policies), 2026-02.csv (3) and 2026-03.csv (3): the combined query has $4 + 3 + 3 = 10$ rows. You drop 2026-04.csv (2 policies) into it, Refresh All: 12 rows.'
+  - note: 'Common mistake: a file in which a column changes name. If April calls the Premium column Amount, its premiums arrive in a new Amount column, and Premium is null for its rows: the total does not move. Every file must keep the same column names.'
+  - sources:
+    - titre: Excel path, Level 6, lesson 5. Append and combine a folder
+      detail: Video and summary sheet of Level 6, Power Query
+- titre: Check
+  intro: Four questions. Answer without rereading the recap.
+  questions:
+  - q: You have two queries, January and February, with the same columns. To stack them, you use…
+    options:
+    - Append Queries
+    - Merge Queries
+    - Pivot Column
+    pourquoi:
+      rappel: Append stacks rows; Merge adds columns.
+      exemple: 'The stacked table has 7 policies: 4 from January, 3 from February.'
+      piege: Merge would look for a common key and add columns side by side.
+  - q: 'In the February file, the columns come in another order: Premium before Product. What does Append Queries do?'
+    options:
+    - It matches the columns by name, the result is right
+    - It puts the premiums in the Product column
+    - It refuses to stack
+    pourquoi:
+      rappel: Power Query matches columns by their name, not by their position.
+      exemple: The February premiums land in the Premium column.
+      piege: A manual copy and paste is what would mix up the columns.
+      formule: \text{Premium} \to \text{Premium}
+  - q: The folder already has 10 policies. You drop 2026-04.csv into it (P-311 €1,100, P-312 €1,900) and click Refresh All. New total?
+    options:
+    - €16,400
+    - €13,400
+    - €3,000
+    pourquoi:
+      rappel: The new file comes in at refresh.
+      exemple: The query goes from 10 to 12 rows.
+      piege: €13,400 forgets to refresh; €3,000 is April alone.
+  - q: In 2026-04.csv, the column is called Amount instead of Premium. After Refresh All, the total of the Premium column is…
+    options:
+    - €13,400
+    - €16,400
+    - Error
+    pourquoi:
+      rappel: A column with another name arrives separately; Premium is null for the April rows.
+      exemple: A new Amount column appears, with 1,100 and 1,900.
+      piege: €16,400 assumes Power Query guesses the link between Amount and Premium.
+- titre: By hand
+  intro: 'Actu-Basics Insurance, a fictitious company, keeps one file per month in the folder “Policies 2026”. Below, the twelve policies with their file; 2026-04.csv is dropped in only at the end. From Folder query, Combine &amp; Transform. Give: (1) the number of rows before April; (2) the total of premiums before April; (3) the number of rows after dropping April and clicking Refresh All; (4) the total after April; (5) the total of Auto premiums after April.'
+  donnees:
+    entetes:
+    - File
+    - Policy
+    - Product
+    - Premium (€)
+    lignes:
+    - - 2026-01.csv
+      - P-301
+      - Auto
+      - 1,200
+    - - 2026-01.csv
+      - P-302
+      - Health
+      - 2,400
+    - - 2026-01.csv
+      - P-303
+      - Home
+      - '800'
+    - - 2026-01.csv
+      - P-304
+      - Health
+      - 1,600
+    - - 2026-02.csv
+      - P-305
+      - Auto
+      - 1,000
+    - - 2026-02.csv
+      - P-306
+      - Auto
+      - 1,500
+    - - 2026-02.csv
+      - P-307
+      - Health
+      - 2,000
+    - - 2026-03.csv
+      - P-308
+      - Home
+      - '700'
+    - - 2026-03.csv
+      - P-309
+      - Auto
+      - 1,300
+    - - 2026-03.csv
+      - P-310
+      - Home
+      - '900'
+    - - 2026-04.csv
+      - P-311
+      - Auto
+      - 1,100
+    - - 2026-04.csv
+      - P-312
+      - Health
+      - 1,900
+  champs:
+  - libelle: (1) Rows before April
+  - libelle: (2) Total before April
+  - libelle: (3) Rows after April
+  - libelle: (4) Total after April
+  - libelle: (5) Auto premiums
+  solution: |-
+    Before April: $4 + 3 + 3 = 10$ rows; $6{,}000 + 4{,}500 + 2{,}900 = 13{,}400$ €.
+
+    (1) $10$. $\quad$ (2) $13{,}400$ €. $\quad$ (3) $10 + 2 = 12$. $\quad$ (4) $13{,}400 + 1{,}100 + 1{,}900 = 16{,}400$ €. $\quad$ (5) Auto: $1{,}200 + 1{,}000 + 1{,}500 + 1{,}300 + 1{,}100 = 6{,}100$ €.
+- titre: Vocabulary
+  intro: 'Tap a card: the French term and a job-interview sentence.'

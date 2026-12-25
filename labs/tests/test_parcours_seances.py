@@ -1335,3 +1335,89 @@ def test_excel_4_06_calcul():
     t = _xl4_contrats(calc)
     auto = sorted((p for prod, p in t if prod == "Auto"), reverse=True)
     assert v == {"unique": len({prod for prod, _ in t}), "filtre": len(auto), "premier": auto[0], "dernier": auto[-1]}
+
+
+# --- E6.01 Power Query : chiffres recalculés depuis les fichiers d'exercice servis (contenus/excel/fichiers/n6-*.csv).
+def _xl6_csv(nom):
+    import csv
+    chemin = c.RACINE / "contenus" / "excel" / "fichiers" / nom
+    with open(chemin, encoding="utf-8-sig", newline="") as f:
+        return list(csv.reader(f, delimiter=";"))
+
+
+def _xl6_contrats(*mois):
+    lignes = []
+    for m in mois:
+        lignes += [dict(zip(t[0], r)) for t in [_xl6_csv(f"n6-contrats-2026-{m}.csv")] for r in t[1:] if r]
+    for l in lignes:
+        l["Prime"] = int(l["Prime"])
+    return lignes
+
+
+def _xl6_regions():
+    t = _xl6_csv("n6-conseillers.csv")
+    return {r[0]: r[2] for r in t[1:]}
+
+
+def _xl6_valeurs(sid):
+    calc = _etape("excel", f"xl-6-01/{sid}", "calcul")
+    return {ch["cle"]: ch["valeur"] for ch in calc["champs"]}
+
+
+def test_excel_6_01_fichiers_fr_en_concordent():
+    for m in ("01", "02", "03", "04"):
+        a, b = _xl6_csv(f"n6-contrats-2026-{m}.csv"), _xl6_csv(f"n6-policies-2026-{m}.csv")
+        assert [(r[0], r[2], r[-1]) for r in a[1:]] == [(r[0], r[2], r[-1]) for r in b[1:]]
+    assert [r[:2] for r in _xl6_csv("n6-conseillers.csv")[1:]] == [r[:2] for r in _xl6_csv("n6-advisors.csv")[1:]]
+
+
+def test_excel_6_01_s01_calcul():
+    brut = _xl6_csv("n6-brut-2026-01-avec-titre.csv")
+    t = [dict(zip(brut[1], r)) for r in brut[2:]]
+    assert _xl6_valeurs("s01") == {"lignes": len(t), "colonnes": len(brut[1]),
+                                   "total": sum(int(l["Prime"]) for l in t),
+                                   "sante": sum(int(l["Prime"]) for l in t if l["Produit"] == "Santé")}
+
+
+def test_excel_6_01_s02_calcul():
+    brut = _xl6_csv("n6-brut-2026-02.csv")
+    vus, t = set(), []
+    for r in brut[1:]:
+        if any(r) and r[0] not in vus:
+            vus.add(r[0])
+            t.append((r[1].split("-")[1], int(r[2].replace("€", "").replace(" ", "").replace("\u202f", ""))))
+    assert _xl6_valeurs("s02") == {"contrats": len(t), "total": sum(p for _, p in t),
+                                   "auto": sum(p for prod, p in t if prod == "AUTO"),
+                                   "sante": sum(p for prod, p in t if prod == "SANTE")}
+
+
+def test_excel_6_01_s03_calcul():
+    t = _xl6_contrats("01", "02", "03")
+    cases = {(l["Produit"], l["Date"][3:5]) for l in t}
+    mois = {m: sum(l["Prime"] for l in t if l["Date"][3:5] == m) for m in ("01", "02", "03")}
+    assert _xl6_valeurs("s03") == {"lignes": len(cases), "janv": mois["01"], "fevr": mois["02"], "mars": mois["03"],
+                                   "total": sum(mois.values())}
+
+
+def test_excel_6_01_s04_calcul():
+    t, reg = _xl6_contrats("02", "03"), _xl6_regions()
+    par = {r: sum(l["Prime"] for l in t if reg[l["Code"]] == r) for r in ("Nord", "Sud", "Est")}
+    absents = len(set(reg) - {l["Code"] for l in t})
+    assert _xl6_valeurs("s04") == {"nord": par["Nord"], "sud": par["Sud"], "est": par["Est"], "absents": absents}
+
+
+def test_excel_6_01_s05_calcul():
+    t1, t = _xl6_contrats("01", "02", "03"), _xl6_contrats("01", "02", "03", "04")
+    assert _xl6_valeurs("s05") == {"lignes_t1": len(t1), "total_t1": sum(l["Prime"] for l in t1), "lignes": len(t),
+                                   "total": sum(l["Prime"] for l in t), "auto": sum(l["Prime"] for l in t if l["Produit"] == "Auto")}
+
+
+def test_excel_6_01_s06_calcul():
+    t = _xl6_contrats("01", "02", "03", "04")
+    taille = lambda p: "Gros" if p >= 2000 else ("Moyen" if p >= 1000 else "Petit")
+    total = sum(l["Prime"] for l in t)
+    v = _xl6_valeurs("s06")
+    assert v["nb_moyen"] == sum(1 for l in t if taille(l["Prime"]) == "Moyen")
+    assert v["gros"] == sum(l["Prime"] for l in t if taille(l["Prime"]) == "Gros")
+    assert v["petit"] == sum(l["Prime"] for l in t if taille(l["Prime"]) == "Petit")
+    assert isclose(v["commission"], total * 0.08) and isclose(v["commission_10"], total * 0.10)

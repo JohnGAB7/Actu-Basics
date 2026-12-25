@@ -1,0 +1,149 @@
+# Séance 04 du module E6.01 (Power Query), Parcours Excel (25/12/2026).
+# Suit la leçon 4 du Niveau 6 du dépôt Actu-Basics-Excel (video-production/level-6/N6-power-query/), avec des questions neuves sur les fichiers d'exercice du Niveau 6.
+# Exemple fictif : Actu-Basics Assurance, une entreprise fictive. Les chiffres sont recalculés par tests/test_parcours_seances.py.
+id: xl-6-01/s04
+module: xl-6-01
+titre: Fusionner des requêtes
+en: Merge queries
+duree: 15
+etapes:
+- type: rappel
+  titre: Le rappel
+  minutes: 6
+  blocs:
+  - p: '<b>Définition.</b> <b>Fusionner des requêtes</b> <i>(Merge Queries)</i> ajoute à une table des colonnes venues d''une autre table, grâce à une colonne commune, la <b>clé</b>. Dans l''onglet Accueil, on clique sur Fusionner des requêtes et on choisit la clé dans les deux tables. Le <b>type de jointure</b> dit quelles lignes on garde : <b>externe gauche</b> <i>(Left Outer)</i> garde toutes les lignes de la première table ; <b>interne</b> <i>(Inner)</i> seulement celles trouvées des deux côtés ; <b>anti gauche</b> <i>(Left Anti)</i> celles de la première table sans correspondance.'
+  - p: 'En clair : c''est une RECHERCHEX sans formule. Après la fusion, on développe la nouvelle colonne et on coche seulement les colonnes utiles, par exemple Nom et Région.'
+  - p: <b>Exemple.</b> Contrat P-306, code C04 ; dans Conseillers, C04 est Daniel, de l'Est. La fusion externe gauche ajoute Daniel et Est à la ligne de P-306.
+  - note: 'Erreur fréquente : une clé mal écrite. Si P-308 porte le code « c04 » avec une espace, la fusion donne null, alors que C04 existe. On nettoie la clé avant de fusionner : Supprimer les espaces, puis MAJUSCULES.'
+  - sources:
+    - titre: Parcours Excel, Niveau 6, leçon 4. Fusionner des requêtes
+      detail: Vidéo et fiche-résumé du Niveau 6, Power Query
+- type: quiz
+  titre: Vérifie
+  minutes: 3
+  intro: Quatre questions. Réponds sans relire le rappel.
+  questions:
+  - q: Tu veux garder tous les contrats et leur ajouter le nom du conseiller. Quelle jointure ?
+    options:
+    - Externe gauche
+    - Interne
+    - Anti gauche
+    reponse: 0
+    pourquoi:
+      rappel: L'externe gauche garde toutes les lignes de la première table, trouvées ou non.
+      formule: \text{Contrats} \leftarrow \text{Conseillers}
+      exemple: Un contrat sans conseiller connu garde sa ligne, avec null dans Nom.
+      piege: L'interne ferait disparaître ce contrat ; l'anti gauche ne garderait que lui.
+  - q: Conseillers en première table, Contrats du trimestre en seconde, jointure anti gauche. Qui reste ?
+    options:
+    - Emma (C05)
+    - Daniel (C04)
+    - Personne
+    reponse: 0
+    pourquoi:
+      rappel: L'anti gauche garde les lignes de la première table qui n'ont aucune correspondance.
+      formule: 5 - 4 = 1
+      exemple: C01 à C04 ont tous au moins un contrat ; C05, Emma, n'en a aucun.
+      piege: Daniel a P-306 et P-308 ; « personne » oublie C05.
+  - q: La fusion donne null pour P-308, dont le code est écrit « c04 ». Que fais-tu ?
+    options:
+    - Supprimer les espaces et passer la clé en MAJUSCULES, puis refusionner
+    - Changer de type de jointure
+    - Supprimer P-308
+    reponse: 0
+    pourquoi:
+      rappel: La clé doit être écrite exactement pareil des deux côtés.
+      formule: \text{« c04 »} \to \text{C04}
+      exemple: Après le nettoyage, P-308 reçoit Daniel et Est.
+      piege: Un autre type de jointure ne corrige pas une clé mal écrite ; supprimer le contrat fausse le total.
+  - q: Après la fusion, combien de colonnes ajoutes-tu en développant si tu ne veux que le nom et la région ?
+    options:
+    - '2'
+    - '3'
+    - '1'
+    reponse: 0
+    pourquoi:
+      rappel: On développe seulement les colonnes utiles.
+      formule: \text{Nom} + \text{Région}
+      exemple: Tu décoches Code, qui est déjà dans la table des contrats.
+      piege: 3 recopie Code en double ; 1 oublie la région.
+- type: calcul
+  titre: À la main
+  minutes: 5
+  intro: 'Actu-Basics Assurance, une entreprise fictive, fusionne ses contrats de février et mars (ci-dessous) avec la table Conseillers : C01 Awa, Nord ; C02 Bruno, Sud ; C03 Chloé, Nord ; C04 Daniel, Est ; C05 Emma, Sud. Jointure externe gauche sur Code, puis Regrouper par Région. Donne : (1) le total Nord ; (2) le total Sud ; (3) le total Est ; (4) le nombre de conseillers sans aucun contrat sur ces deux mois (jointure anti gauche, Conseillers en premier).'
+  donnees:
+    entetes:
+    - Contrat
+    - Date
+    - Code
+    - Produit
+    - Prime (€)
+    lignes:
+    - - P-305
+      - '2026-02-02'
+      - C02
+      - Auto
+      - 1 000
+    - - P-306
+      - '2026-02-09'
+      - C04
+      - Auto
+      - 1 500
+    - - P-307
+      - '2026-02-16'
+      - C03
+      - Santé
+      - 2 000
+    - - P-308
+      - '2026-03-02'
+      - C04
+      - Habitation
+      - '700'
+    - - P-309
+      - '2026-03-09'
+      - C01
+      - Auto
+      - 1 300
+    - - P-310
+      - '2026-03-16'
+      - C02
+      - Habitation
+      - '900'
+  champs:
+  - cle: nord
+    libelle: (1) Nord
+    valeur: 3300
+    tolerance: 0.5
+  - cle: sud
+    libelle: (2) Sud
+    valeur: 1900
+    tolerance: 0.5
+  - cle: est
+    libelle: (3) Est
+    valeur: 2200
+    tolerance: 0.5
+  - cle: absents
+    libelle: (4) Sans contrat
+    valeur: 1
+    tolerance: 0.5
+  solution: |-
+    La fusion donne : P-305 Bruno, Sud ; P-306 Daniel, Est ; P-307 Chloé, Nord ; P-308 Daniel, Est ; P-309 Awa, Nord ; P-310 Bruno, Sud.
+
+    (1) Nord : $2\,000 + 1\,300 = 3\,300$ €. $\quad$ (2) Sud : $1\,000 + 900 = 1\,900$ €. $\quad$ (3) Est : $1\,500 + 700 = 2\,200$ €. $\quad$ (4) Seule Emma (C05) n'a aucun contrat : $1$.
+- type: vocabulaire
+  titre: Vocabulaire anglais
+  minutes: 1
+  intro: 'Clique sur une carte : le terme anglais et une phrase d''entretien d''embauche.'
+  cartes:
+  - - Fusionner des requêtes
+    - Merge Queries
+    - I merge the policies with the advisors table on the Code key.
+  - - Jointure externe gauche
+    - Left Outer join
+    - A Left Outer join keeps every policy, even without a match.
+  - - Jointure anti gauche
+    - Left Anti join
+    - A Left Anti join shows the advisors who sold nothing.
+  - - Clé
+    - key
+    - Before merging, I trim and uppercase the key.

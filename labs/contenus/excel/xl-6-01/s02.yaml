@@ -1,0 +1,132 @@
+# Séance 02 du module E6.01 (Power Query), Parcours Excel (25/12/2026).
+# Suit la leçon 2 du Niveau 6 du dépôt Actu-Basics-Excel (video-production/level-6/N6-power-query/), avec des questions neuves sur les fichiers d'exercice du Niveau 6.
+# Exemple fictif : Actu-Basics Assurance, une entreprise fictive. Les chiffres sont recalculés par tests/test_parcours_seances.py.
+id: xl-6-01/s02
+module: xl-6-01
+titre: Nettoyer les données
+en: Clean the data
+duree: 15
+etapes:
+- type: rappel
+  titre: Le rappel
+  minutes: 6
+  blocs:
+  - p: '<b>Définition.</b> Nettoyer des données, c''est rendre chaque colonne utilisable pour les calculs. Une colonne ne contient qu''une seule information, sinon on la découpe avec <b>Fractionner la colonne</b> <i>(Split Column)</i>. La table n''a ni ligne vide ni doublon (<b>Supprimer les lignes vides</b>, <b>Supprimer les doublons</b>). Les textes s''écrivent de la même façon (<b>Remplacer les valeurs</b>, mise en forme). Enfin, chaque colonne reçoit un seul <b>type de données</b> : texte, nombre entier, date.'
+  - p: 'En clair : on nettoie toujours le texte avant de changer le type. « 1 000 € » est un texte ; il faut retirer « € » et l''espace avant de passer la colonne en nombre, sinon Power Query affiche Error.'
+  - p: '<b>Exemple.</b> La colonne Code-Produit contient « C02-AUTO » : Fractionner la colonne par le délimiteur « - » donne Code = C02 et Produit = AUTO. Mise en forme, Mettre En Majuscules Pour Chaque Mot, et AUTO devient Auto.'
+  - note: 'Erreur fréquente : supprimer les doublons sur une seule colonne qui n''est pas une clé. Supprimer les doublons sur Code effacerait des contrats différents du même conseiller ; on sélectionne la colonne Contrat, ou toute la table.'
+  - sources:
+    - titre: Parcours Excel, Niveau 6, leçon 2. Nettoyer les données
+      detail: Vidéo et fiche-résumé du Niveau 6, Power Query
+- type: quiz
+  titre: Vérifie
+  minutes: 3
+  intro: Quatre questions. Réponds sans relire le rappel.
+  questions:
+  - q: La colonne Code-Produit contient « C04-AUTO ». Quel outil sépare le code du produit ?
+    options:
+    - Fractionner la colonne, par délimiteur « - »
+    - Supprimer les doublons
+    - Remplacer les valeurs
+    reponse: 0
+    pourquoi:
+      rappel: 'Une colonne ne doit contenir qu''une information : on la découpe au délimiteur.'
+      formule: \text{C04-AUTO} \to \text{C04} \mid \text{AUTO}
+      exemple: Tu obtiens deux colonnes, que tu renommes Code et Produit.
+      piege: Remplacer les valeurs changerait le texte sans créer de seconde colonne.
+  - q: La colonne Prime contient « 1 500 € ». Que fais-tu en premier ?
+    options:
+    - Remplacer « € » et l'espace par rien, puis le type Nombre entier
+    - Le type Nombre entier tout de suite
+    - Supprimer la colonne
+    reponse: 0
+    pourquoi:
+      rappel: On nettoie le texte avant de changer le type.
+      formule: \text{« 1 500 € »} \to 1500
+      exemple: Après le remplacement, la colonne contient 1500, que Power Query accepte en nombre.
+      piege: Changer le type d'abord donne Error sur chaque ligne.
+  - q: 'L''export brut de février a 5 lignes de données : P-305, une ligne vide, P-306, P-307 et une seconde fois P-306. Combien de contrats restent après le nettoyage ?'
+    options:
+    - '3'
+    - '4'
+    - '5'
+    reponse: 0
+    pourquoi:
+      rappel: On supprime les lignes vides, puis les doublons.
+      formule: 5 - 1 - 1 = 3
+      exemple: Restent P-305, P-306 et P-307.
+      piege: 4 oublie le doublon de P-306 ; 5 ne nettoie rien.
+  - q: Après nettoyage, quel est le total des primes de février ?
+    options:
+    - 4 500 €
+    - 6 000 €
+    - 3 000 €
+    reponse: 0
+    pourquoi:
+      rappel: Le doublon retiré ne compte qu'une fois.
+      formule: 1\,000 + 1\,500 + 2\,000 = 4\,500
+      exemple: P-305 1 000 €, P-306 1 500 €, P-307 2 000 €.
+      piege: 6 000 € compte deux fois P-306 ; 3 000 € oublie P-307.
+- type: calcul
+  titre: À la main
+  minutes: 5
+  intro: 'Actu-Basics Assurance, une entreprise fictive, reçoit l''export brut de février <code>n6-brut-2026-02.csv</code> ci-dessous. Tu le nettoies : Fractionner Code-Produit au « - », supprimer la ligne vide et le doublon, retirer « € » et l''espace, Prime en nombre entier. Donne : (1) le nombre de contrats ; (2) le total des primes ; (3) le total des primes Auto ; (4) le total des primes Santé.'
+  donnees:
+    entetes:
+    - Contrat
+    - Code-Produit
+    - Prime
+    lignes:
+    - - P-305
+      - C02-AUTO
+      - 1 000 €
+    - - ''
+      - ''
+      - ''
+    - - P-306
+      - C04-AUTO
+      - 1 500 €
+    - - P-307
+      - C03-SANTE
+      - 2 000 €
+    - - P-306
+      - C04-AUTO
+      - 1 500 €
+  champs:
+  - cle: contrats
+    libelle: (1) Contrats
+    valeur: 3
+    tolerance: 0.5
+  - cle: total
+    libelle: (2) Total des primes
+    valeur: 4500
+    tolerance: 0.5
+  - cle: auto
+    libelle: (3) Primes Auto
+    valeur: 2500
+    tolerance: 0.5
+  - cle: sante
+    libelle: (4) Primes Santé
+    valeur: 2000
+    tolerance: 0.5
+  solution: |-
+    On retire la ligne vide, puis le second P-306 : il reste P-305 (C02, Auto, $1\,000$ €), P-306 (C04, Auto, $1\,500$ €) et P-307 (C03, Santé, $2\,000$ €).
+
+    (1) $5 - 1 - 1 = 3$ contrats. $\quad$ (2) $1\,000 + 1\,500 + 2\,000 = 4\,500$ €. $\quad$ (3) Auto : $1\,000 + 1\,500 = 2\,500$ €. $\quad$ (4) Santé : $2\,000$ €.
+- type: vocabulaire
+  titre: Vocabulaire anglais
+  minutes: 1
+  intro: 'Clique sur une carte : le terme anglais et une phrase d''entretien d''embauche.'
+  cartes:
+  - - Fractionner la colonne
+    - Split Column
+    - I split the Code-Product column by the dash delimiter.
+  - - Supprimer les doublons
+    - Remove Duplicates
+    - I remove duplicates on the Policy column only.
+  - - Remplacer les valeurs
+    - Replace Values
+    - I replace the euro sign with nothing before changing the type.
+  - - Type de données
+    - Data Type
+    - Every column gets one data type before loading.
