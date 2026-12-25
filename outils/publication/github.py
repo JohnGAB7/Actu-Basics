@@ -131,9 +131,11 @@ class GitHub:
         if runs is None:
             runs, page = [], 1
             while True:
-                lot = self._get(f"/actions/workflows/{FLUX_VALIDATION}/runs", status="success",
+                # Sans le filtre « status=success » de l'API : son index a du retard et oubliait des passages
+                # réussis (25/12/2026) ; on garde nous-mêmes ceux qui ont réussi.
+                lot = self._get(f"/actions/workflows/{FLUX_VALIDATION}/runs",
                                 per_page=100, page=page).get("workflow_runs", [])
-                runs += lot
+                runs += [r for r in lot if r.get("conclusion", "success") == "success"]
                 if len(lot) < 100 or page >= 50:
                     break
                 page += 1
