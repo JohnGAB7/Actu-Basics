@@ -104,6 +104,41 @@ def _verifier_ressources(ressources: Any, label: str) -> list[str]:
     return errors
 
 
+def _fichiers_externes(dossier: Path) -> dict:
+    """Workbooks copied at build time from another Actu-Basics repository (fichiers/sources.yaml), never versioned here."""
+    source = dossier / "sources.yaml"
+    if not source.is_file():
+        return {}
+    return (yaml.safe_load(source.read_text(encoding="utf-8")) or {}).get("fichiers") or {}
+
+
+def _verifier_fichiers(fichiers: Any, label: str) -> list[str]:
+    """Files of the path served by the site itself (contenus/<lab>/fichiers/): a title and a file name that exists."""
+    if fichiers is None:
+        return []
+    if not isinstance(fichiers, list) or not fichiers:
+        return [f"{label}: doit être une liste non vide."]
+    errors: list[str] = []
+    dossier = CONTENT_DIR / "fichiers"
+    for k, f in enumerate(fichiers, 1):
+        lab = f"{label} {k}"
+        if not isinstance(f, dict):
+            errors.append(f"{lab}: doit être un objet.")
+            continue
+        errors.extend(_unknown_keys(f, {"titre", "en", "fichier", "fichier_en"}, lab))
+        if not _text(f.get("titre")):
+            errors.append(f"{lab}: « titre » est requis.")
+        for key in ("fichier", "fichier_en"):
+            nom = f.get(key)
+            if key == "fichier_en" and nom is None:
+                continue
+            if not (isinstance(nom, str) and re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]*\.(xlsx|csv|pdf)", nom)):
+                errors.append(f"{lab}: « {key} » doit être un nom de fichier .xlsx, .csv ou .pdf.")
+            elif not ((dossier / nom).is_file() or nom in _fichiers_externes(dossier)):
+                errors.append(f"{lab}: {nom} est absent de fichiers/ et de fichiers/sources.yaml.")
+    return errors
+
+
 def _verifier_videos(videos: Any, label: str) -> list[str]:
     """Actu-Basics videos: an 11-character YouTube id, a language and a title.
 
@@ -578,7 +613,8 @@ def verifier_parcours(plan: Any) -> list[str]:
             if not isinstance(module, dict):
                 errors.append(f"{module_label}: le module doit être un objet YAML.")
                 continue
-            errors.extend(_unknown_keys(module, {"id", "titre", "en", "seances", "videos_intro", "ressources"}, module_label))
+            errors.extend(_unknown_keys(module, {"id", "titre", "en", "seances", "videos_intro", "ressources", "fichiers"}, module_label))
+            errors.extend(_verifier_fichiers(module.get("fichiers"), f"{module_label}, fichiers"))
             errors.extend(_verifier_videos(module.get("videos_intro"), f"{module_label}, videos_intro"))
             errors.extend(_verifier_ressources(module.get("ressources"), f"{module_label}, ressources"))
             module_id = module.get("id")

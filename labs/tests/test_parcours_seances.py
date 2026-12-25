@@ -3,6 +3,7 @@
 Structure, traduction anglaise, chiffres recalculés indépendamment et exercices de code vérifiés contre un corrigé.
 """
 import importlib
+import re
 from contextlib import contextmanager
 from fractions import Fraction
 from math import comb, isclose
@@ -1129,3 +1130,66 @@ def test_excel_5_01_s06_calcul():
                         "total": _xl5_somme(t, 3), "plage": _xl5_somme(avant, 3)})
     q = _etape("excel", "xl-5-01/s06", "quiz")["questions"]
     assert q[2]["options"][q[2]["reponse"]] == f"{_xl5_somme(t, 3, region='Est'):,.0f} €".replace(",", " ")
+
+
+# --- Niveau 1 d'Excel (JG, 25/12/2026 : le site Excel migré dans le parcours) : chiffres recalculés.
+def _xl1(n):
+    calc = _etape("excel", f"xl-1-0{n}/s01", "calcul")
+    return calc, {c["cle"]: c["valeur"] for c in calc["champs"]}
+
+
+def _colonne(lettres):
+    k = 0
+    for c in lettres:
+        k = 26 * k + ord(c) - 64
+    return k
+
+
+def _plage(adresse):
+    (c1, l1), (c2, l2) = [re.fullmatch(r"([A-Z]+)(\d+)", x).groups() for x in adresse.split(":")]
+    return _colonne(c2) - _colonne(c1) + 1, int(l2) - int(l1) + 1
+
+
+def test_excel_1_01_calcul():
+    calc, v = _xl1(1)
+    assert v == {"col_d5": _colonne("D"), "ligne_d5": 5, "col_b3": _colonne("B"), "somme": 10 + 20 + 30}
+
+
+def test_excel_1_02_calcul():
+    calc, v = _xl1(2)
+    cols, lignes = _plage("A1:G10")
+    assert v == {"cols": cols, "lignes": lignes, "cellules": cols * lignes, "b2d6": _plage("B2:D6")[0] * _plage("B2:D6")[1]}
+    q = _etape("excel", "xl-1-02/s01", "quiz")["questions"]
+    assert q[2]["options"][q[2]["reponse"]] == str(_plage("A1:C4")[0] * _plage("A1:C4")[1])
+
+
+def test_excel_1_03_calcul():
+    calc, v = _xl1(3)
+    assert calc["donnees"]["lignes"][1][2] == "Stylo" and calc["donnees"]["lignes"][1][3] == "45"
+    assert v == {"apres": 46, "annule": 45, "colonnes": len(calc["donnees"]["entetes"]), "lignes": 1 + 9}
+
+
+def test_excel_1_04_calcul():
+    calc, v = _xl1(4)
+    assert isclose(v["a"], 0.05 * 100) and isclose(v["b"], 5 * 100) and isclose(v["c"], 0.15 * 100) and isclose(v["d"], 2.3456 * 100)
+
+
+def test_excel_1_05_calcul():
+    calc, v = _xl1(5)
+    serie = lambda a, b, k: a + (k - 1) * (b - a)
+    assert v == {"a5": serie(1, 2, 5), "b6": serie(5, 10, 6), "visibles": 7 - 1, "donnees": 7}
+
+
+def test_excel_1_06_calcul():
+    calc, v = _xl1(6)
+    assert isclose(v["brut"], 3 * 4.50) and isclose(v["taux"], 3 * 4.50 * 1.10)
+    assert isclose(v["e2"], 12 * 4.90) and isclose(v["f2"], 12 * 4.90 * 1.10, abs_tol=0.005)
+
+
+def test_excel_1_07_calcul():
+    calc, v = _xl1(7)
+    lignes = [(_nombre(l[3]), _nombre(l[4]), _nombre(l[5])) for l in calc["donnees"]["lignes"]]
+    nets = [q * p * (1 - r) for q, p, r in lignes]
+    assert isclose(v["brut2"], lignes[0][0] * lignes[0][1])
+    for cle, net in zip(("net2", "net3", "net4"), nets):
+        assert isclose(v[cle], round(net, 2), abs_tol=1e-9), cle
