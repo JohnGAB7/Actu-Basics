@@ -1,0 +1,535 @@
+# Parcours probabilités, vidéo 24 (suite proposée le 24/12/2026 après la vidéo 20, réservée sur l'issue #88) :
+# « Combinaisons linéaires et loi normale à deux dimensions ».
+# Écrite le 25/12/2026 par le fil « Produire la suite du Parcours probabilités ». Validée d'office une fois bien
+# produite (DEC-101).
+# Compétences (examen P, lois jointes) : loi d'une combinaison linéaire de variables normales indépendantes
+# (démontrée par les fonctions génératrices) ; covariance de deux combinaisons linéaires (bilinéarité, démontrée) ;
+# loi normale à deux dimensions, construite à partir de deux normales indépendantes (lois marginales,
+# corrélation, loi conditionnelle de Y sachant X = x et droite de régression, toutes démontrées depuis la
+# construction) ; corrélation nulle et indépendance dans ce cas.
+# Prérequis : vidéo 10 (loi normale, centrer-réduire, table de Phi) ; vidéo 11 (covariance, corrélation,
+# variance de aX + bY) ; vidéo 13 (loi et espérance conditionnelles) ; vidéo 15 (fonctions génératrices,
+# unicité, sommes indépendantes, fonction génératrice de la loi normale admise).
+# Format étudiant : 2 chapitres, définitions formelles puis explication simple, démonstrations au tableau,
+# exemples résolus, erreurs fréquentes, exercices gradués jusqu'au type examen P, synthèse = accroche (DEC-067),
+# résumé, question au public, appel à l'action au tutoiement, salutations et « À suivre » (DEC-057).
+# Signe de multiplication : × ou point selon ce qui convient le mieux (JG, 24/12/2026).
+# Montants fictifs. Actu-Basics Assurance / Insurance : entreprise fictive, annoncée comme telle.
+# Images : toutes déjà dans la banque (DEC-055) : plan animé bureau-matin ; décors bureau-assurance,
+# salle-de-classe, bibliotheque ; objets voiture, maison, chronometre. Sons : bureau, salle-de-classe.
+# Animation vectorielle : densite_aire (loi normale), trois fois.
+id: 2026-12-manga-proba-24-combinaisons-lineaires-normale-bivariee
+type_fiche: manga
+langues: [fr, en]
+competence:
+  fr: "Trouver la loi d'une combinaison linéaire de variables normales, calculer la covariance de deux combinaisons linéaires, et utiliser la loi normale à deux dimensions (lois marginales, loi conditionnelle, droite de régression)"
+  en: "Find the distribution of a linear combination of normal variables, compute the covariance of two linear combinations, and use the bivariate normal distribution (marginal and conditional distributions, regression line)"
+validation:
+  statut: brouillon
+
+editions:
+  fr:
+    titre: "Combinaisons linéaires et loi normale à deux dimensions | Parcours probabilités 24"
+    miniature: "SACHANT X = 120 ?"
+    description: >-
+      Vingt-quatrième épisode du Parcours probabilités, du niveau bac jusqu'aux examens d'actuariat. Les sinistres
+      auto et habitation d'Actu-Basics Assurance suivent une loi normale à deux dimensions, corrélées à 0,6 : quelle
+      chance que le total dépasse 180 ? Et si l'auto vaut déjà 120, que devient l'habitation ? Tu apprends la loi
+      d'une combinaison de normales, démontrée par les fonctions génératrices, la covariance de deux combinaisons,
+      puis la loi normale à deux dimensions, construite pas à pas à partir de deux normales indépendantes, avec sa
+      loi conditionnelle et sa droite de régression. Exemples chez Actu-Basics Assurance, une entreprise fictive.
+      Définitions formelles, démonstrations écrites à la main, courbes animées, erreurs fréquentes et exercices
+      corrigés jusqu'au type examen P. J'ai construit ce cours pour qu'un élève de terminale puisse aller, marche
+      après marche, jusqu'à l'examen P des actuaires.
+    hashtags: ["#probabilites", "#loinormale", "#covariance", "#examenP", "#actuariat"]
+  en:
+    titre: "Linear combinations and the bivariate normal distribution | Probability path 24"
+    miniature: "GIVEN X = 120?"
+    description: >-
+      Twenty-fourth episode of the Probability path, from high school to actuarial exams. Car and home claims at
+      Actu-Basics Insurance follow a bivariate normal distribution, with correlation 0.6: what is the chance that
+      the total exceeds 180? And if car claims are already 120, what happens to home claims? You learn the
+      distribution of a combination of normals, proven with generating functions, the covariance of two
+      combinations, then the bivariate normal distribution, built step by step from two independent normals, with
+      its conditional distribution and regression line. Examples at Actu-Basics Insurance, a fictional company.
+      Formal definitions, handwritten proofs, animated curves, common mistakes and solved exercises up to Exam P
+      level. I built this course so that a high school student can climb, step by step, all the way to the
+      actuarial Exam P.
+    hashtags: ["#probability", "#normaldistribution", "#covariance", "#SOAExamP", "#actuarial"]
+
+pages:
+  # ------------------------------------------------------------------ ouverture
+  - type: scene
+    decor_video: bureau-matin
+    ambiance: bureau
+    bruitages: [{nom: jingle, a: [-1, 0.0], volume: 2.5}]
+    pause_debut: 3.0
+    opacite_decor: 0.65
+    profondeur: 30
+    objets: [{nom: voiture, x: 900, y: 650, hauteur: 190, anim: trace, a: [1, 0.2]}, {nom: maison, x: 1120, y: 640, hauteur: 200, anim: trace, a: [1, 0.6]}]
+    persos: [{nom: john-presente, x: 330, hauteur: 560}, {nom: marvette-reflechie, x: 1600, hauteur: 560, a: [1, 0.0]}]
+    bulles:
+      - {texte: {fr: "Si l'auto vaut 120 ?", en: "If car claims are 120?"}, x: 1280, y: 230, largeur: 420, a: [2, 0.2], queue: [0.8, 1.2]}
+    cartouche: {texte: {fr: "Auto X : moyenne 100, écart-type 20 ; habitation Y : moyenne 50, écart-type 10 ; normale à deux dimensions, corrélation 0,6. P(X + Y > 180) ? P(Y > 60 sachant X = 120) ?", en: "Car X: mean 100, standard deviation 20; home Y: mean 50, standard deviation 10; bivariate normal, correlation 0.6. P(X + Y > 180)? P(Y > 60 given X = 120)?"}, a: [3, 0.3]}
+    voix:
+      fr: ["Bonjour et bienvenue dans le Parcours probabilités d'Actu-Basics ! Voici la vingt-quatrième vidéo du parcours, sur les combinaisons linéaires de variables et la loi normale à deux dimensions.",
+           "Chez Actu-Basics Assurance, une entreprise fictive, John suit deux montants annuels, en milliers d'euros. Les sinistres auto ont une moyenne de cent et un écart-type de vingt. Les sinistres habitation, une moyenne de cinquante et un écart-type de dix.",
+           "Les deux montants montent souvent ensemble, les mauvaises années de grêle touchent les voitures et les maisons. Leur coefficient de corrélation vaut zéro virgule six. Marvette se demande ce que l'on peut dire de leur total, et de l'habitation quand on connaît déjà l'auto.",
+           "À la fin de cette vidéo, tu sauras résoudre cette question d'examen. Si les deux montants suivent une loi normale à deux dimensions, quelle est la probabilité que leur total dépasse cent quatre-vingts ? Et sachant que l'auto vaut cent vingt, quelle est la probabilité que l'habitation dépasse soixante ?"]
+      en: ["Hello and welcome to the Actu-Basics Probability path! This is the twenty-fourth video of the path, about linear combinations of variables and the bivariate normal distribution.",
+           "At Actu-Basics Insurance, a fictional company, John tracks two yearly amounts, in thousands of dollars. Car claims have a mean of one hundred and a standard deviation of twenty. Home claims, a mean of fifty and a standard deviation of ten.",
+           "The two amounts often rise together, since bad hail years hit both cars and houses. Their correlation coefficient is zero point six. Marvette wonders what we can say about their total, and about home claims once we already know the car claims.",
+           "By the end of this video, you will solve this exam question. If the two amounts follow a bivariate normal distribution, what is the probability that their total exceeds one hundred and eighty? And given that car claims equal one hundred and twenty, what is the probability that home claims exceed sixty?"]
+
+  - type: scene
+    decor: bibliotheque
+    opacite_decor: 0.35
+    persos: [{nom: cubo-face, x: 960, hauteur: 520}]
+    bulles: [{texte: {fr: "Prérequis : vidéos 10, 11, 13 et 15 !", en: "Prerequisites: videos 10, 11, 13 and 15!"}, x: 960, y: 230, largeur: 680, a: [0, 0.2]}]
+    voix:
+      fr: ["Pour suivre cet épisode, tu as besoin de la loi normale et de sa table de la vidéo dix, de la covariance et de la variance de a X plus b Y de la vidéo onze, des lois conditionnelles de la vidéo treize, et des fonctions génératrices de la vidéo quinze. Nous les rappellerons à chaque fois."]
+      en: ["To follow this episode, you need the normal distribution and its table from video ten, the covariance and the variance of a X plus b Y from video eleven, the conditional distributions of video thirteen, and the generating functions of video fifteen. We will recall them each time."]
+
+  - type: scene
+    titre: {fr: "AU PROGRAMME", en: "WHAT YOU WILL LEARN"}
+    x_liste: 880
+    liste:
+      - {texte: {fr: "Combinaisons de normales et covariance", en: "Combining normals, and covariance"}, a: [1, 0.0]}
+      - {texte: {fr: "La loi normale à deux dimensions", en: "The bivariate normal distribution"}, a: [2, 0.0]}
+    persos: [{nom: cubo-tableau, x: 370, hauteur: 340}]
+    voix:
+      fr: ["Voici les deux chapitres de cet épisode.",
+           "Un, la loi d'une combinaison de variables normales indépendantes, et la covariance de deux combinaisons linéaires.",
+           "Deux, la loi normale à deux dimensions, que nous allons construire nous-mêmes, avec sa loi conditionnelle."]
+      en: ["Here are the two chapters of this episode.",
+           "One, the distribution of a combination of independent normal variables, and the covariance of two linear combinations.",
+           "Two, the bivariate normal distribution, which we will build ourselves, with its conditional distribution."]
+
+  # ------------------------------------------------------------------ chapitre 1
+  - type: scene
+    titre: {fr: "CHAPITRE 1", en: "CHAPTER 1"}
+    sous_titre: {fr: "combinaisons de normales", en: "combining normals"}
+    decor: salle-de-classe
+    decor_trace: true
+    ambiance: salle-de-classe
+    profondeur: 24
+    objets: [{nom: chronometre, x: 1000, y: 650, hauteur: 190, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: john-prof-presente, x: 330, hauteur: 560}, {nom: lina-reflechie, x: 1600, hauteur: 540, a: [1, 0.0]}]
+    bulles: [{texte: {fr: "Normale plus normale, ça donne quoi ?", en: "Normal plus normal gives what?"}, x: 1280, y: 240, largeur: 460, a: [1, 0.2]}]
+    voix:
+      fr: ["Chapitre un. À la fin de ce chapitre, tu sauras trouver la loi d'une combinaison de variables normales. L'expertise d'un sinistre dure en moyenne quarante minutes, avec un écart-type de trois minutes. La réparation, soixante minutes en moyenne, avec un écart-type de quatre minutes.",
+           "Les deux durées suivent des lois normales indépendantes. Grâce à la vidéo onze, Lina sait calculer l'espérance et la variance du total. Mais elle a besoin de sa loi, pour calculer une probabilité."]
+      en: ["Chapter one. By the end of this chapter, you will be able to find the distribution of a combination of normal variables. A claim assessment lasts forty minutes on average, with a standard deviation of three minutes. The repair, sixty minutes on average, with a standard deviation of four minutes.",
+           "The two durations follow independent normal distributions. Thanks to video eleven, Lina knows how to compute the mean and the variance of the total. But she needs its distribution, to compute a probability."]
+
+  - type: definition
+    style: tableau
+    perso_parle: false
+    titre: {fr: "THÉORÈME", en: "THEOREM"}
+    sous_titre: {fr: "combinaison de normales indépendantes", en: "combination of independent normals"}
+    hypotheses:
+      fr: "Soient X et Y indépendantes, X normale d'espérance mu1 et de variance sigma1², Y normale d'espérance mu2 et de\nvariance sigma2², et a, b, c des réels (a et b non tous deux nuls). Alors aX + bY + c suit une loi normale :"
+      en: "Let X and Y be independent, X normal with mean mu1 and variance sigma1², Y normal with mean mu2 and\nvariance sigma2², and a, b, c real numbers (a and b not both zero). Then aX + bY + c follows a normal distribution:"
+    formule: 'aX+bY+c\ \sim\ \mathcal{N}\left(a\,\mu_1+b\,\mu_2+c\ ;\ a^2\,\sigma_1^2+b^2\,\sigma_2^2\right)'
+    lecture: {fr: "Les espérances se combinent, les variances s'additionnent avec les carrés", en: "Means combine, variances add up with the squares"}
+    voix:
+      fr: ["Théorème. Soient X et Y deux variables indépendantes, X de loi normale d'espérance mu un et de variance sigma un au carré, Y de loi normale d'espérance mu deux et de variance sigma deux au carré. Pour tous réels a, b et c, avec a et b non tous deux nuls, a X plus b Y plus c suit encore une loi normale.",
+           "Son espérance vaut a mu un plus b mu deux plus c, et sa variance a carré sigma un carré, plus b carré sigma deux carré. En clair, la famille des lois normales est stable. Les paramètres sont ceux de la vidéo onze, et le théorème ajoute la forme de la loi."]
+      en: ["Theorem. Let X and Y be two independent variables, X normal with mean mu one and variance sigma one squared, Y normal with mean mu two and variance sigma two squared. For all real numbers a, b and c, with a and b not both zero, a X plus b Y plus c still follows a normal distribution.",
+           "Its mean is a mu one plus b mu two plus c, and its variance a squared sigma one squared, plus b squared sigma two squared. Put simply, the normal family is stable. The parameters are those of video eleven, and the theorem adds the shape of the distribution."]
+
+  - type: demonstration
+    titre: {fr: "DÉMONSTRATION", en: "PROOF"}
+    sous_titre: {fr: "par les fonctions génératrices", en: "with generating functions"}
+    enonce: {fr: "Vidéo 15 : M(t) = exp(mu × t + sigma² × t²/2) pour la loi normale d'espérance mu et de variance sigma².", en: "Video 15: M(t) = exp(mu × t + sigma² × t²/2) for the normal distribution with mean mu and variance sigma²."}
+    lignes:
+      - {tex: 'M_{aX+bY+c}(t)=E\left(e^{t\,(aX+bY+c)}\right)=e^{c\,t}\times M_X(a\,t)\times M_Y(b\,t)'}
+      - {tex: '=e^{c\,t}\times e^{\mu_1 a t+\sigma_1^2 a^2t^2/2}\times e^{\mu_2 b t+\sigma_2^2 b^2t^2/2}'}
+      - {tex: '=\exp\left((a\mu_1+b\mu_2+c)\,t+(a^2\sigma_1^2+b^2\sigma_2^2)\,\dfrac{t^2}{2}\right)', encadre: true}
+    voix:
+      fr: ["Démonstration au tableau. Dans la vidéo quinze, nous avons admis la fonction génératrice de la loi normale, e puissance mu t plus sigma carré t carré sur deux.",
+           "La fonction génératrice de a X plus b Y plus c est l'espérance de e puissance t fois a X plus b Y plus c. On sépare l'exponentielle en trois facteurs. Le facteur e puissance c t est une constante, il sort de l'espérance. Les deux autres sont indépendants, donc l'espérance du produit est le produit des espérances, la règle de la vidéo onze. Il reste M de X en a t, fois M de Y en b t.",
+           "On remplace chaque fonction génératrice par sa formule, avec a t à la place de t pour X, et b t pour Y.",
+           "On regroupe les exposants. Devant t, a mu un plus b mu deux plus c. Devant t carré sur deux, a carré sigma un carré plus b carré sigma deux carré. C'est la fonction génératrice d'une loi normale avec ces paramètres. Par l'unicité de la vidéo quinze, c'est démontré."]
+      en: ["Proof on the board. In video fifteen, we admitted the generating function of the normal distribution, e to the power mu t plus sigma squared t squared over two.",
+           "The generating function of a X plus b Y plus c is the mean of e to the power t times a X plus b Y plus c. We split the exponential into three factors. The factor e to the power c t is a constant, it comes out of the mean. The other two are independent, so the mean of the product is the product of the means, the rule of video eleven. What remains is M of X at a t, times M of Y at b t.",
+           "We replace each generating function by its formula, with a t instead of t for X, and b t for Y.",
+           "We gather the exponents. In front of t, a mu one plus b mu two plus c. In front of t squared over two, a squared sigma one squared plus b squared sigma two squared. It is the generating function of a normal distribution with these parameters. By the uniqueness result of video fifteen, it is proven."]
+
+  - type: vecto
+    titre: {fr: "EXEMPLE 1.1", en: "EXAMPLE 1.1"}
+    sous_titre: {fr: "la durée totale", en: "the total duration"}
+    animation: densite_aire
+    donnees:
+      loi: normale
+      mu: 100
+      sigma: 5
+      intervalle: [110, "inf"]
+    etapes: [[0, 0.3], [1, 0.3], [2, 0.3], [3, 0.3]]
+    perso: lina-joie
+    bulle: {fr: "Seulement 2,3 % !", en: "Only 2.3%!"}
+    a_bulle: [3, 0.9]
+    voix:
+      fr: ["Exemple résolu. La durée totale S est la somme des deux durées normales indépendantes. Par le théorème, S suit une loi normale. Son espérance vaut quarante plus soixante, cent minutes. Sa variance vaut trois au carré plus quatre au carré, neuf plus seize, vingt-cinq. Son écart-type vaut cinq.",
+           "Voici sa densité, la courbe en cloche centrée sur cent. L'aire totale vaut un.",
+           "Quelle est la probabilité que le total dépasse cent dix minutes ? On centre et on réduit, comme dans la vidéo dix. Cent dix moins cent, sur cinq, donne deux. La probabilité vaut un moins phi de deux, un moins zéro virgule neuf sept sept deux, soit zéro virgule zéro deux deux huit. C'est l'aire dorée.",
+           "Le centre de la cloche est bien l'espérance, cent minutes."]
+      en: ["Worked example. The total duration S is the sum of the two independent normal durations. By the theorem, S follows a normal distribution. Its mean is forty plus sixty, one hundred minutes. Its variance is three squared plus four squared, nine plus sixteen, twenty-five. Its standard deviation is five.",
+           "Here is its density, the bell curve centred on one hundred. The total area is one.",
+           "What is the probability that the total exceeds one hundred and ten minutes? We standardise, as in video ten. One hundred and ten minus one hundred, over five, gives two. The probability is one minus phi of two, one minus zero point nine seven seven two, that is zero point zero two two eight. It is the gold area.",
+           "The centre of the bell is indeed the mean, one hundred minutes."]
+
+  - type: calcul
+    titre: {fr: "EXEMPLE 1.2", en: "EXAMPLE 1.2"}
+    sous_titre: {fr: "une différence", en: "a difference"}
+    taille: 50
+    ecriture: main
+    lignes:
+      - {tex: 'D=Y-X=1\times Y+(-1)\times X\qquad E(D)=60-40=20', a: [0, 0.4]}
+      - {tex: 'V(D)=1^2\times 16+(-1)^2\times 9=25\qquad\sigma(D)=5', a: [1, 0.3]}
+    resultat: {tex: {fr: 'P(D>25)=P\left(Z>\dfrac{25-20}{5}\right)=1-\Phi(1)=1-0{,}8413=0{,}1587', en: 'P(D>25)=P\left(Z>\dfrac{25-20}{5}\right)=1-\Phi(1)=1-0.8413=0.1587'}, a: [2, 0.3]}
+    verification:
+      a: [2, 0.9]
+      bulle: {fr: "Les variances s'ajoutent !", en: "Variances add up!"}
+    voix:
+      fr: ["Exemple résolu, à la main. Quelle est la probabilité que la réparation dure plus de vingt-cinq minutes de plus que l'expertise ? On étudie la différence D, Y moins X, c'est-à-dire un fois Y plus moins un fois X. Son espérance vaut soixante moins quarante, vingt.",
+           "Pour la variance, on élève les coefficients au carré. Moins un au carré vaut un, donc la variance vaut seize plus neuf, vingt-cinq. Une différence ajoute les variances, elle ne les retranche pas. L'écart-type vaut cinq.",
+           "D suit une loi normale. On centre et on réduit, vingt-cinq moins vingt sur cinq, soit un. La probabilité vaut un moins phi de un, un moins zéro virgule huit quatre un trois, soit zéro virgule un cinq huit sept."]
+      en: ["Worked example, by hand. What is the probability that the repair lasts more than twenty-five minutes longer than the assessment? We study the difference D, Y minus X, that is one times Y plus minus one times X. Its mean is sixty minus forty, twenty.",
+           "For the variance, we square the coefficients. Minus one squared is one, so the variance is sixteen plus nine, twenty-five. A difference adds the variances, it does not subtract them. The standard deviation is five.",
+           "D follows a normal distribution. We standardise, twenty-five minus twenty over five, that is one. The probability is one minus phi of one, one minus zero point eight four one three, that is zero point one five eight seven."]
+
+  - type: definition
+    style: tableau
+    perso_parle: false
+    titre: {fr: "PROPRIÉTÉ", en: "PROPERTY"}
+    sous_titre: {fr: "covariance de deux combinaisons", en: "covariance of two combinations"}
+    hypotheses:
+      fr: "Pour toutes variables X et Y (indépendantes ou non) et tous réels a, b, c, d :"
+      en: "For any variables X and Y (independent or not) and all real numbers a, b, c, d:"
+    formule: 'Cov(aX+bY,\ cX+dY)=a\,c\,V(X)+(a\,d+b\,c)\,Cov(X,Y)+b\,d\,V(Y)'
+    lecture: {fr: "On développe comme un produit : la covariance est bilinéaire", en: "Expand it like a product: covariance is bilinear"}
+    voix:
+      fr: ["Propriété. Pour toutes variables X et Y, indépendantes ou non, et tous réels a, b, c et d, la covariance de a X plus b Y et de c X plus d Y vaut a c fois la variance de X, plus a d plus b c fois la covariance de X et Y, plus b d fois la variance de Y.",
+           "En clair, on développe comme le produit de a X plus b Y par c X plus d Y. Le terme en X fois X donne la variance de X, le terme en Y fois Y la variance de Y, et les termes croisés la covariance. On dit que la covariance est bilinéaire."]
+      en: ["Property. For any variables X and Y, independent or not, and all real numbers a, b, c and d, the covariance of a X plus b Y and c X plus d Y equals a c times the variance of X, plus a d plus b c times the covariance of X and Y, plus b d times the variance of Y.",
+           "Put simply, we expand it like the product of a X plus b Y by c X plus d Y. The X times X term gives the variance of X, the Y times Y term the variance of Y, and the cross terms the covariance. We say that covariance is bilinear."]
+
+  - type: demonstration
+    titre: {fr: "DÉMONSTRATION", en: "PROOF"}
+    sous_titre: {fr: "la bilinéarité", en: "bilinearity"}
+    enonce: {fr: "Vidéo 11 : Cov(U, V) = E(U × V) - E(U) × E(V) ; vidéo 6 : l'espérance est linéaire.", en: "Video 11: Cov(U, V) = E(U × V) - E(U) × E(V); video 6: the mean is linear."}
+    lignes:
+      - {tex: 'E\left((aX+bY)(cX+dY)\right)=ac\,E(X^2)+(ad+bc)\,E(XY)+bd\,E(Y^2)'}
+      - {tex: 'E(aX+bY)\times E(cX+dY)=ac\,E(X)^2+(ad+bc)\,E(X)E(Y)+bd\,E(Y)^2'}
+      - {tex: 'Cov=ac\left(E(X^2)-E(X)^2\right)+(ad+bc)\left(E(XY)-E(X)E(Y)\right)+bd\left(E(Y^2)-E(Y)^2\right)'}
+      - {tex: 'Cov(aX+bY,\ cX+dY)=ac\,V(X)+(ad+bc)\,Cov(X,Y)+bd\,V(Y)', encadre: true}
+    voix:
+      fr: ["Démonstration au tableau. On part de la formule de la vidéo onze, la covariance de U et V vaut E de U V moins E de U fois E de V.",
+           "On développe le produit a X plus b Y, fois c X plus d Y, et on prend l'espérance terme à terme, grâce à la linéarité de la vidéo six.",
+           "On développe aussi le produit des deux espérances, E de a X plus b Y, qui vaut a E de X plus b E de Y, fois E de c X plus d Y.",
+           "On soustrait, en regroupant les termes de même coefficient. Devant a c, E de X carré moins E de X au carré. Devant a d plus b c, E de X Y moins E de X fois E de Y. Devant b d, E de Y carré moins E de Y au carré.",
+           "Par Kœnig-Huygens, vidéo sept, les deux extrêmes sont les variances de X et de Y, et le terme du milieu est la covariance. C'est démontré. Avec c égale a et d égale b, on retrouve la variance de a X plus b Y de la vidéo onze."]
+      en: ["Proof on the board. We start from the formula of video eleven, the covariance of U and V equals E of U V minus E of U times E of V.",
+           "We expand the product a X plus b Y, times c X plus d Y, and take the mean term by term, thanks to the linearity of video six.",
+           "We also expand the product of the two means, E of a X plus b Y, which is a E of X plus b E of Y, times E of c X plus d Y.",
+           "We subtract, gathering the terms with the same coefficient. In front of a c, E of X squared minus E of X squared. In front of a d plus b c, E of X Y minus E of X times E of Y. In front of b d, E of Y squared minus E of Y squared.",
+           "By the shortcut formula of video seven, the outer terms are the variances of X and Y, and the middle term is the covariance. It is proven. With c equal to a and d equal to b, we get back the variance of a X plus b Y from video eleven."]
+
+  - type: erreur
+    titre: {fr: "ERREUR FRÉQUENTE", en: "COMMON MISTAKE"}
+    bulle: {fr: "Différence, donc on soustrait ?", en: "Difference, so subtract?"}
+    faux: 'V(Y-X)=V(Y)-V(X)=16-9=7'
+    explication: {fr: '\text{Le coefficient}\ -1\ \text{est élevé au carré}', en: '\text{The coefficient}\ -1\ \text{is squared}'}
+    cartouche: {fr: "Et ce sont les variances qui s'additionnent, jamais les écarts-types : 5, pas 3 + 4 = 7.", en: "And it is the variances that add up, never the standard deviations: 5, not 3 + 4 = 7."}
+    correction: 'V(Y-X)=1^2\times 16+(-1)^2\times 9=25\qquad\sigma=5'
+    voix:
+      fr: ["Erreur fréquente, soustraire les variances pour une différence. Beaucoup écrivent que la variance de Y moins X vaut seize moins neuf, soit sept.",
+           "C'est faux. Le coefficient moins un est élevé au carré, et donne un. Une différence de deux variables indépendantes ajoute leurs incertitudes, la variance vaut vingt-cinq. Autre piège, additionner les écarts-types, trois plus quatre égale sept. Ce sont les variances qui s'additionnent, et l'écart-type vaut cinq."]
+      en: ["A common mistake is subtracting the variances for a difference. Many write that the variance of Y minus X is sixteen minus nine, that is seven.",
+           "It is wrong. The coefficient minus one is squared, and gives one. A difference of two independent variables adds their uncertainties, the variance is twenty-five. Another trap is adding the standard deviations, three plus four equals seven. It is the variances that add up, and the standard deviation is five."]
+
+  - type: exercice
+    sous_titre: {fr: "exercice 1.1 · application", en: "exercise 1.1 · direct application"}
+    pause: 8
+    enonce:
+      fr: "X de loi N(10 ; 4) et Y de loi N(5 ; 1), indépendantes. W = 2X - 3Y.\n(a) Loi de W ? (b) P(W < 0) ?"
+      en: "X normal N(10, 4) and Y normal N(5, 1), independent. W = 2X - 3Y.\n(a) Distribution of W? (b) P(W < 0)?"
+    taille: 52
+    lignes:
+      - {tex: '(a)\ E(W)=2\times 10-3\times 5=5\qquad V(W)=2^2\times 4+(-3)^2\times 1=25', a: [1, 0.5]}
+    resultat: {tex: {fr: 'W\sim\mathcal{N}(5\,;25)\qquad (b)\ P(W<0)=\Phi\left(\dfrac{0-5}{5}\right)=\Phi(-1)=0{,}1587', en: 'W\sim\mathcal{N}(5,25)\qquad (b)\ P(W<0)=\Phi\left(\dfrac{0-5}{5}\right)=\Phi(-1)=0.1587'}}
+    voix:
+      fr: ["À toi ! X suit la loi normale d'espérance dix et de variance quatre, Y la loi normale d'espérance cinq et de variance un, et elles sont indépendantes. W vaut deux X moins trois Y. Trouve la loi de W, puis la probabilité que W soit négative. Mets la vidéo sur pause.",
+           "Pour la question a, l'espérance vaut deux fois dix moins trois fois cinq, soit cinq. La variance vaut deux au carré fois quatre, seize, plus moins trois au carré fois un, neuf. Le total fait vingt-cinq. W suit la loi normale d'espérance cinq et de variance vingt-cinq.",
+           "Pour la question b, zéro moins cinq sur cinq donne moins un. Phi de moins un vaut un moins phi de un, soit zéro virgule un cinq huit sept."]
+      en: ["Your turn! X is normal with mean ten and variance four, Y is normal with mean five and variance one, and they are independent. W equals two X minus three Y. Find the distribution of W, then the probability that W is negative. Pause the video.",
+           "For question a, the mean is two times ten minus three times five, that is five. The variance is two squared times four, sixteen, plus minus three squared times one, nine. The total is twenty-five. W is normal with mean five and variance twenty-five.",
+           "For question b, zero minus five over five gives minus one. Phi of minus one is one minus phi of one, that is zero point one five eight seven."]
+
+  - type: exercice
+    sous_titre: {fr: "exercice 1.2 · type examen", en: "exercise 1.2 · exam style"}
+    pause: 8
+    enonce:
+      fr: "V(X) = 4, V(Y) = 9, Cov(X, Y) = 2.\nCalcule (a) Cov(X + Y, X - 2Y), (b) V(X - 2Y)."
+      en: "V(X) = 4, V(Y) = 9, Cov(X, Y) = 2.\nCompute (a) Cov(X + Y, X - 2Y), (b) V(X - 2Y)."
+    taille: 52
+    lignes:
+      - {tex: '(a)\ 1\times 1\times 4+\left(1\times(-2)+1\times 1\right)\times 2+1\times(-2)\times 9=4-2-18=-16', a: [1, 0.5]}
+    resultat: {tex: '(b)\ V(X-2Y)=4+(-2)^2\times 9+2\times 1\times(-2)\times 2=4+36-8=32'}
+    voix:
+      fr: ["Exercice de type examen. La variance de X vaut quatre, celle de Y vaut neuf, et leur covariance vaut deux. Calcule la covariance de X plus Y et de X moins deux Y, puis la variance de X moins deux Y. Mets la vidéo sur pause.",
+           "Pour la question a, a et b valent un, c vaut un et d vaut moins deux. Le terme en variance de X vaut un fois un fois quatre. Le terme croisé vaut un fois moins deux plus un fois un, soit moins un, fois deux, moins deux. Le terme en variance de Y vaut un fois moins deux fois neuf, moins dix-huit. Le total fait moins seize.",
+           "Pour la question b, la variance de X moins deux Y vaut quatre, plus quatre fois neuf, trente-six, plus deux fois un fois moins deux fois la covariance, moins huit. On obtient trente-deux."]
+      en: ["Exam-style exercise. The variance of X is four, that of Y is nine, and their covariance is two. Compute the covariance of X plus Y and X minus two Y, then the variance of X minus two Y. Pause the video.",
+           "For question a, a and b equal one, c equals one and d equals minus two. The variance of X term is one times one times four. The cross term is one times minus two plus one times one, that is minus one, times two, minus two. The variance of Y term is one times minus two times nine, minus eighteen. The total is minus sixteen.",
+           "For question b, the variance of X minus two Y is four, plus four times nine, thirty-six, plus two times one times minus two times the covariance, minus eight. We get thirty-two."]
+
+  # ------------------------------------------------------------------ chapitre 2 · normale à deux dimensions
+  - type: scene
+    titre: {fr: "CHAPITRE 2", en: "CHAPTER 2"}
+    sous_titre: {fr: "la loi normale à deux dimensions", en: "the bivariate normal distribution"}
+    decor: bureau-assurance
+    decor_trace: true
+    ambiance: bureau
+    profondeur: 24
+    objets: [{nom: maison, x: 1000, y: 650, hauteur: 200, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: marvette-presente, x: 330, hauteur: 560}, {nom: john-reflechi, x: 1600, hauteur: 560, a: [1, 0.0]}]
+    bulles: [{texte: {fr: "Corrélées, mais toutes deux normales !", en: "Correlated, but both normal!"}, x: 1280, y: 240, largeur: 460, a: [1, 0.2]}]
+    voix:
+      fr: ["Chapitre deux. À la fin de ce chapitre, tu sauras utiliser la loi normale à deux dimensions. Revenons aux sinistres auto et habitation. Chacun suit une loi normale, mais ils ne sont pas indépendants, leur corrélation vaut zéro virgule six.",
+           "Le théorème du chapitre un ne s'applique donc pas tel quel. Il nous faut un modèle de deux normales corrélées. Plutôt que de l'admettre, nous allons le construire à partir de deux normales indépendantes."]
+      en: ["Chapter two. By the end of this chapter, you will be able to use the bivariate normal distribution. Let us go back to car and home claims. Each one is normal, but they are not independent, their correlation is zero point six.",
+           "So the theorem of chapter one does not apply as it is. We need a model of two correlated normals. Rather than admitting it, we will build it from two independent normals."]
+
+  - type: definition
+    style: tableau
+    perso_parle: false
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "loi normale à deux dimensions", en: "bivariate normal distribution"}
+    hypotheses:
+      fr: "Soient X normale d'espérance muX et d'écart-type sigmaX, Z normale centrée réduite, indépendantes, et rho un réel\nstrictement entre -1 et 1. On pose Y comme ci-dessous. Le couple (X, Y) suit la loi normale à deux dimensions\nde paramètres muX, muY, sigmaX, sigmaY et rho."
+      en: "Let X be normal with mean muX and standard deviation sigmaX, Z standard normal, independent, and rho a real\nnumber strictly between -1 and 1. Define Y as below. The pair (X, Y) follows the bivariate normal distribution\nwith parameters muX, muY, sigmaX, sigmaY and rho."
+    formule: 'Y=\mu_Y+\sigma_Y\times\left(\rho\times\dfrac{X-\mu_X}{\sigma_X}+\sqrt{1-\rho^2}\times Z\right)'
+    lecture: {fr: "Une part de Y suit X (poids rho), le reste est un bruit indépendant", en: "Part of Y follows X (weight rho), the rest is independent noise"}
+    voix:
+      fr: ["Définition. Soient X de loi normale d'espérance mu X et d'écart-type sigma X, et Z de loi normale centrée réduite, indépendantes, et rho un réel strictement compris entre moins un et un. On pose Y égale mu Y plus sigma Y fois, rho fois X moins mu X sur sigma X, plus racine de un moins rho carré fois Z. Le couple X Y suit alors la loi normale à deux dimensions, de paramètres mu X, mu Y, sigma X, sigma Y et rho.",
+           "En clair, X moins mu X sur sigma X est la version centrée réduite de X. Y en reprend une part, de poids rho, et ajoute un bruit Z indépendant pour le reste. C'est une façon équivalente de définir cette loi, dont on trouve aussi la densité dans les livres. Nous allons en déduire toutes ses propriétés."]
+      en: ["Definition. Let X be normal with mean mu X and standard deviation sigma X, and Z standard normal, independent, and rho a real number strictly between minus one and one. We set Y equal to mu Y plus sigma Y times, rho times X minus mu X over sigma X, plus the square root of one minus rho squared times Z. The pair X Y then follows the bivariate normal distribution, with parameters mu X, mu Y, sigma X, sigma Y and rho.",
+           "Put simply, X minus mu X over sigma X is the standardised version of X. Y takes a share of it, with weight rho, and adds independent noise Z for the rest. It is an equivalent way to define this distribution, whose density can also be found in textbooks. We will deduce all its properties from it."]
+
+  - type: demonstration
+    titre: {fr: "DÉMONSTRATION", en: "PROOF"}
+    sous_titre: {fr: "marges et corrélation", en: "marginals and correlation"}
+    enonce: {fr: "Y est une combinaison linéaire de X et Z, normales indépendantes : chapitre 1.", en: "Y is a linear combination of X and Z, independent normals: chapter 1."}
+    lignes:
+      - {tex: 'E(Y)=\mu_Y+\sigma_Y\times(\rho\times 0+\sqrt{1-\rho^2}\times 0)=\mu_Y'}
+      - {tex: 'V(Y)=\sigma_Y^2\times\left(\rho^2\times 1+(1-\rho^2)\times 1\right)=\sigma_Y^2\qquad Y\sim\mathcal{N}(\mu_Y\,;\sigma_Y^2)', encadre: true}
+      - {tex: 'Cov(X,Y)=\dfrac{\sigma_Y\,\rho}{\sigma_X}\times V(X)+\sigma_Y\sqrt{1-\rho^2}\times Cov(X,Z)=\rho\,\sigma_X\,\sigma_Y'}
+      - {tex: '\mathrm{Corr}(X,Y)=\dfrac{\rho\,\sigma_X\,\sigma_Y}{\sigma_X\,\sigma_Y}=\rho', encadre: true}
+    voix:
+      fr: ["Démonstration au tableau. Y est une combinaison linéaire de X et de Z, deux normales indépendantes. Par le théorème du chapitre un, Y suit une loi normale. Il reste à trouver ses paramètres.",
+           "L'espérance de X moins mu X sur sigma X vaut zéro, comme celle de Z. Il reste mu Y.",
+           "Pour la variance, la version centrée réduite de X a une variance égale à un, comme Z. Les coefficients sont élevés au carré, rho carré plus un moins rho carré, ce qui fait un. La variance vaut sigma Y au carré. Donc Y suit la loi normale d'espérance mu Y et de variance sigma Y au carré.",
+           "Pour la covariance, on utilise la bilinéarité. Le terme en X donne sigma Y rho sur sigma X, fois la variance de X, sigma X au carré. Le terme en Z donne zéro, car X et Z sont indépendantes. On obtient rho sigma X sigma Y.",
+           "Le coefficient de corrélation de la vidéo onze est la covariance divisée par le produit des écarts-types. Il vaut exactement rho. Le paramètre rho est donc bien la corrélation. C'est démontré."]
+      en: ["Proof on the board. Y is a linear combination of X and Z, two independent normals. By the theorem of chapter one, Y follows a normal distribution. We still need its parameters.",
+           "The mean of X minus mu X over sigma X is zero, like that of Z. What remains is mu Y.",
+           "For the variance, the standardised version of X has variance one, like Z. The coefficients are squared, rho squared plus one minus rho squared, which is one. The variance is sigma Y squared. So Y is normal with mean mu Y and variance sigma Y squared.",
+           "For the covariance, we use bilinearity. The X term gives sigma Y rho over sigma X, times the variance of X, sigma X squared. The Z term gives zero, because X and Z are independent. We get rho sigma X sigma Y.",
+           "The correlation coefficient of video eleven is the covariance divided by the product of the standard deviations. It is exactly rho. So the parameter rho is indeed the correlation. It is proven."]
+
+  - type: demonstration
+    titre: {fr: "DÉMONSTRATION", en: "PROOF"}
+    sous_titre: {fr: "la loi de Y sachant X = x", en: "the distribution of Y given X = x"}
+    enonce: {fr: "Si X = x, seul Z reste aléatoire ; Z est indépendante de X, sa loi ne change pas.", en: "If X = x, only Z remains random; Z is independent of X, so its distribution does not change."}
+    lignes:
+      - {tex: 'Y=\mu_Y+\rho\,\dfrac{\sigma_Y}{\sigma_X}\,(x-\mu_X)+\sigma_Y\sqrt{1-\rho^2}\times Z'}
+      - {tex: 'E(Y\,|\,X=x)=\mu_Y+\rho\,\dfrac{\sigma_Y}{\sigma_X}\,(x-\mu_X)', encadre: true}
+      - {tex: 'V(Y\,|\,X=x)=\sigma_Y^2\times(1-\rho^2)', encadre: true}
+      - {tex: {fr: '\rho=0\ \Rightarrow\ Y=\mu_Y+\sigma_Y\times Z\ \text{ne dépend pas de X : indépendance}', en: '\rho=0\ \Rightarrow\ Y=\mu_Y+\sigma_Y\times Z\ \text{does not depend on X: independence}'}}
+    voix:
+      fr: ["Démonstration au tableau. Sachant X égale x, la valeur de X est connue. Dans la formule de Y, seul Z reste aléatoire, et comme Z est indépendante de X, sa loi ne change pas, c'est toujours la normale centrée réduite.",
+           "On remplace X par x. Y est alors une constante plus sigma Y racine de un moins rho carré fois Z.",
+           "La loi conditionnelle de Y sachant X égale x est donc normale. Son espérance, la constante, vaut mu Y plus rho sigma Y sur sigma X, fois x moins mu X. C'est une droite en x, appelée droite de régression.",
+           "Sa variance vaut sigma Y au carré fois un moins rho carré. Elle ne dépend pas de x, et elle est plus petite que la variance de Y, car connaître X renseigne sur Y.",
+           "Enfin, si rho vaut zéro, Y égale mu Y plus sigma Y fois Z ne dépend plus de X du tout. Pour une loi normale à deux dimensions, une corrélation nulle entraîne l'indépendance. Attention, c'est faux en général, comme nous l'avons vu dans la vidéo onze. C'est démontré."]
+      en: ["Proof on the board. Given X equals x, the value of X is known. In the formula for Y, only Z remains random, and since Z is independent of X, its distribution does not change, it is still the standard normal.",
+           "We replace X by x. Y is then a constant plus sigma Y times the square root of one minus rho squared times Z.",
+           "So the conditional distribution of Y given X equals x is normal. Its mean, the constant, is mu Y plus rho sigma Y over sigma X, times x minus mu X. It is a straight line in x, called the regression line.",
+           "Its variance is sigma Y squared times one minus rho squared. It does not depend on x, and it is smaller than the variance of Y, because knowing X tells us something about Y.",
+           "Finally, if rho is zero, Y equal to mu Y plus sigma Y times Z no longer depends on X at all. For a bivariate normal distribution, zero correlation implies independence. Careful, this is false in general, as we saw in video eleven. It is proven."]
+
+  - type: calcul
+    titre: {fr: "EXEMPLE 2.1", en: "EXAMPLE 2.1"}
+    sous_titre: {fr: "l'habitation sachant l'auto", en: "home claims given car claims"}
+    taille: 50
+    ecriture: main
+    lignes:
+      - {tex: {fr: 'E(Y\,|\,X=120)=50+0{,}6\times\dfrac{10}{20}\times(120-100)=50+6=56', en: 'E(Y\,|\,X=120)=50+0.6\times\dfrac{10}{20}\times(120-100)=50+6=56'}, a: [0, 0.4]}
+      - {tex: {fr: 'V(Y\,|\,X=120)=10^2\times(1-0{,}6^2)=64\qquad\sigma=8', en: 'V(Y\,|\,X=120)=10^2\times(1-0.6^2)=64\qquad\sigma=8'}, a: [1, 0.3]}
+    resultat: {tex: {fr: 'P(Y>60\,|\,X=120)=1-\Phi\left(\dfrac{60-56}{8}\right)=1-\Phi(0{,}5)=0{,}3085', en: 'P(Y>60\,|\,X=120)=1-\Phi\left(\dfrac{60-56}{8}\right)=1-\Phi(0.5)=0.3085'}, a: [2, 0.3]}
+    voix:
+      fr: ["Exemple résolu, à la main. Sachant que l'auto vaut cent vingt, l'espérance de l'habitation vaut cinquante, plus zéro virgule six fois dix sur vingt, fois cent vingt moins cent. Zéro virgule six fois un demi fois vingt donne six. On obtient cinquante-six.",
+           "La variance conditionnelle vaut dix au carré fois un moins zéro virgule six au carré, cent fois zéro virgule soixante-quatre, soit soixante-quatre. L'écart-type vaut huit.",
+           "La probabilité que l'habitation dépasse soixante vaut un moins phi de soixante moins cinquante-six sur huit, soit un moins phi de zéro virgule cinq. Un moins zéro virgule six neuf un cinq, soit zéro virgule trois zéro huit cinq."]
+      en: ["Worked example, by hand. Given that car claims equal one hundred and twenty, the mean of home claims is fifty, plus zero point six times ten over twenty, times one hundred and twenty minus one hundred. Zero point six times one half times twenty gives six. We get fifty-six.",
+           "The conditional variance is ten squared times one minus zero point six squared, one hundred times zero point six four, that is sixty-four. The standard deviation is eight.",
+           "The probability that home claims exceed sixty is one minus phi of sixty minus fifty-six over eight, that is one minus phi of zero point five. One minus zero point six nine one five, that is zero point three zero eight five."]
+
+  - type: vecto
+    titre: {fr: "EXEMPLE 2.2", en: "EXAMPLE 2.2"}
+    sous_titre: {fr: "sans information sur l'auto", en: "with no information on car claims"}
+    animation: densite_aire
+    donnees:
+      loi: normale
+      mu: 50
+      sigma: 10
+      intervalle: [60, "inf"]
+      x_max: 90
+    etapes: [[0, 0.3], [1, 0.3], [2, 0.3], [3, 0.3]]
+    perso: marvette-montre
+    bulle: {fr: "16 %, contre 31 % sachant X = 120 !", en: "16%, versus 31% given X = 120!"}
+    a_bulle: [3, 0.9]
+    voix:
+      fr: ["Comparons avec la loi de Y seule, sans rien savoir de l'auto. C'est la loi marginale démontrée plus haut, normale d'espérance cinquante et d'écart-type dix.",
+           "La cloche est plus large que la loi conditionnelle, dont l'écart-type ne valait que huit.",
+           "La probabilité que l'habitation dépasse soixante vaut un moins phi de un, environ zéro virgule un cinq neuf. C'est l'aire dorée.",
+           "Savoir que l'auto est élevée fait presque doubler cette probabilité, de seize à trente et un pour cent. C'est l'effet de la corrélation positive."]
+      en: ["Let us compare with the distribution of Y alone, knowing nothing about car claims. It is the marginal distribution proven above, normal with mean fifty and standard deviation ten.",
+           "The bell is wider than the conditional distribution, whose standard deviation was only eight.",
+           "The probability that home claims exceed sixty is one minus phi of one, about zero point one five nine. It is the gold area.",
+           "Knowing that car claims are high almost doubles this probability, from sixteen to thirty-one percent. This is the effect of the positive correlation."]
+
+  - type: erreur
+    titre: {fr: "ERREUR FRÉQUENTE", en: "COMMON MISTAKE"}
+    bulle: {fr: "La variance ne change pas ?", en: "The variance stays the same?"}
+    faux: 'V(Y\,|\,X=x)=\sigma_Y^2=100'
+    explication: {fr: '\text{Connaître X réduit l’incertitude sur Y}', en: '\text{Knowing X reduces the uncertainty about Y}'}
+    cartouche: {fr: "Sachant X : la moyenne se déplace sur la droite de régression ET la variance est multipliée par (1 - rho²).", en: "Given X: the mean moves along the regression line AND the variance is multiplied by (1 - rho²)."}
+    correction: {fr: 'V(Y\,|\,X=x)=\sigma_Y^2\times(1-\rho^2)=100\times 0{,}64=64', en: 'V(Y\,|\,X=x)=\sigma_Y^2\times(1-\rho^2)=100\times 0.64=64'}
+    voix:
+      fr: ["Erreur fréquente, déplacer la moyenne mais garder la variance de Y. Beaucoup calculent la bonne espérance conditionnelle, cinquante-six, puis utilisent l'écart-type dix.",
+           "C'est faux. Sachant X, il ne reste que le bruit Z, et la variance est multipliée par un moins rho carré. Ici soixante-quatre, et l'écart-type vaut huit. Avec dix, on trouverait un moins phi de zéro virgule quatre, environ zéro virgule trois quatre cinq, au lieu de zéro virgule trois zéro huit cinq."]
+      en: ["A common mistake is moving the mean but keeping the variance of Y. Many compute the correct conditional mean, fifty-six, then use the standard deviation ten.",
+           "It is wrong. Given X, only the noise Z remains, and the variance is multiplied by one minus rho squared. Here sixty-four, and the standard deviation is eight. With ten, we would find one minus phi of zero point four, about zero point three four five, instead of zero point three zero eight five."]
+
+  - type: qcm
+    sous_titre: {fr: "exercice 2.1 · reconnaître", en: "exercise 2.1 · recognise"}
+    pause: 8
+    enonce:
+      fr: "(X, Y) suit une loi normale à deux dimensions avec une corrélation nulle. Que peut-on conclure ?"
+      en: "(X, Y) follows a bivariate normal distribution with zero correlation. What can we conclude?"
+    choix:
+      - {fr: "Rien de plus : corrélation nulle n'implique jamais l'indépendance", en: "Nothing more: zero correlation never implies independence"}
+      - {fr: "X et Y sont indépendantes", en: "X and Y are independent"}
+      - {fr: "X + Y n'est pas une loi normale", en: "X + Y is not normal"}
+      - {fr: "V(X + Y) = V(X) + V(Y) + 2", en: "V(X + Y) = V(X) + V(Y) + 2"}
+    bonne: 1
+    barrer: [{choix: 0, a: [1, 0.25]}, {choix: 2, a: [1, 0.55]}, {choix: 3, a: [1, 0.85]}]
+    a_bonne: [2, 0.3]
+    voix:
+      fr: ["À toi ! Le couple X Y suit une loi normale à deux dimensions, avec une corrélation nulle. Que peut-on conclure ? Mets la vidéo sur pause.",
+           "La réponse a est vraie en général, mais pas pour la loi normale à deux dimensions. La réponse c est fausse, X plus Y est une combinaison de X et Z, donc normale. La réponse d est fausse, avec une covariance nulle, la variance de la somme est la somme des variances.",
+           "La bonne réponse est la b. Avec rho égale zéro, Y vaut mu Y plus sigma Y fois Z, qui ne dépend pas de X. Les deux variables sont indépendantes."]
+      en: ["Your turn! The pair X Y follows a bivariate normal distribution, with zero correlation. What can we conclude? Pause the video.",
+           "Answer a is true in general, but not for the bivariate normal distribution. Answer c is false, X plus Y is a combination of X and Z, so it is normal. Answer d is false, with zero covariance, the variance of the sum is the sum of the variances.",
+           "The correct answer is b. With rho equal to zero, Y equals mu Y plus sigma Y times Z, which does not depend on X. The two variables are independent."]
+
+  - type: exercice
+    sous_titre: {fr: "exercice 2.2 · type examen", en: "exercise 2.2 · exam style"}
+    pause: 8
+    enonce:
+      fr: "Notes (X, Y) : loi normale à deux dimensions.\nMoyennes 70 et 60, écarts-types 10 et 15, corrélation 0,8.\nSachant X = 80 : (a) E(Y) ? (b) sigma ? (c) P(Y > 81) ?"
+      en: "Scores (X, Y): bivariate normal distribution.\nMeans 70, 60; standard deviations 10, 15; correlation 0.8.\nGiven X = 80: (a) E(Y)? (b) sigma? (c) P(Y > 81)?"
+    taille: 50
+    lignes:
+      - {tex: {fr: '(a)\ 60+0{,}8\times\dfrac{15}{10}\times(80-70)=60+12=72', en: '(a)\ 60+0.8\times\dfrac{15}{10}\times(80-70)=60+12=72'}, a: [1, 0.2]}
+      - {tex: {fr: '(b)\ 15\times\sqrt{1-0{,}64}=15\times 0{,}6=9', en: '(b)\ 15\times\sqrt{1-0.64}=15\times 0.6=9'}, a: [1, 0.7]}
+    resultat: {tex: {fr: '(c)\ 1-\Phi\left(\dfrac{81-72}{9}\right)=1-\Phi(1)=0{,}1587', en: '(c)\ 1-\Phi\left(\dfrac{81-72}{9}\right)=1-\Phi(1)=0.1587'}}
+    voix:
+      fr: ["Exercice de type examen. La note à l'examen blanc et la note à l'examen suivent une loi normale à deux dimensions, de moyennes soixante-dix et soixante, d'écarts-types dix et quinze, et de corrélation zéro virgule huit. Un élève a obtenu quatre-vingts à l'examen blanc. Calcule l'espérance de sa note, l'écart-type conditionnel, puis la probabilité qu'il dépasse quatre-vingt-un. Mets la vidéo sur pause.",
+           "Pour la question a, soixante plus zéro virgule huit fois quinze sur dix, fois quatre-vingts moins soixante-dix. Zéro virgule huit fois un virgule cinq fois dix donne douze. On obtient soixante-douze. Pour la question b, quinze fois racine de un moins zéro virgule soixante-quatre, quinze fois zéro virgule six, soit neuf.",
+           "Pour la question c, quatre-vingt-un moins soixante-douze, sur neuf, vaut un. La probabilité vaut un moins phi de un, soit zéro virgule un cinq huit sept."]
+      en: ["Exam-style exercise. The mock exam score and the exam score follow a bivariate normal distribution, with means seventy and sixty, standard deviations ten and fifteen, and correlation zero point eight. A student scored eighty on the mock exam. Compute the mean of their exam score, the conditional standard deviation, then the probability of scoring above eighty-one. Pause the video.",
+           "For question a, sixty plus zero point eight times fifteen over ten, times eighty minus seventy. Zero point eight times one point five times ten gives twelve. We get seventy-two. For question b, fifteen times the square root of one minus zero point six four, fifteen times zero point six, that is nine.",
+           "For question c, eighty-one minus seventy-two, over nine, is one. The probability is one minus phi of one, that is zero point one five eight seven."]
+
+  # ------------------------------------------------------------------ synthèse (question d'ouverture)
+  - type: exercice
+    sous_titre: {fr: "synthèse · type examen", en: "review · exam style"}
+    pause: 8
+    enonce:
+      fr: "Auto X : moyenne 100, écart-type 20 ; habitation Y : moyenne 50, écart-type 10 ; normale à deux dimensions,\ncorrélation 0,6. (a) P(X + Y > 180) ? (b) P(Y > 60 sachant X = 120) ?"
+      en: "Car X: mean 100, standard deviation 20; home Y: mean 50, standard deviation 10; bivariate normal,\ncorrelation 0.6. (a) P(X + Y > 180)? (b) P(Y > 60 given X = 120)?"
+    taille: 48
+    lignes:
+      - {tex: {fr: '(a)\ V(X+Y)=400+100+2\times 0{,}6\times 20\times 10=740\qquad\sigma\approx 27{,}20', en: '(a)\ V(X+Y)=400+100+2\times 0.6\times 20\times 10=740\qquad\sigma\approx 27.20'}, a: [1, 0.3]}
+      - {tex: {fr: 'P(X+Y>180)=1-\Phi\left(\dfrac{180-150}{27{,}20}\right)=1-\Phi(1{,}10)\approx 0{,}135', en: 'P(X+Y>180)=1-\Phi\left(\dfrac{180-150}{27.20}\right)=1-\Phi(1.10)\approx 0.135'}, a: [1, 0.8]}
+    resultat: {tex: {fr: '(b)\ \mathcal{N}(56\,;\,8^2)\ :\ P(Y>60\,|\,X=120)=1-\Phi(0{,}5)=0{,}3085', en: '(b)\ \mathcal{N}(56,\,8^2):\ P(Y>60\,|\,X=120)=1-\Phi(0.5)=0.3085'}}
+    voix:
+      fr: ["Exercice de synthèse, c'est la question du début. Les sinistres auto et habitation suivent une loi normale à deux dimensions, de moyennes cent et cinquante, d'écarts-types vingt et dix, et de corrélation zéro virgule six. Quelle est la probabilité que le total dépasse cent quatre-vingts ? Et sachant que l'auto vaut cent vingt, que l'habitation dépasse soixante ? Mets la vidéo sur pause.",
+           "Pour la question a, X plus Y s'écrit avec X et Z, deux normales indépendantes, donc le total est normal. Son espérance vaut cent cinquante. Sa variance vaut quatre cents plus cent, plus deux fois la covariance, zéro virgule six fois vingt fois dix, soit cent vingt. Le total fait sept cent quarante, et l'écart-type environ vingt-sept virgule deux. Trente sur vingt-sept virgule deux donne environ un virgule un, et la probabilité vaut environ zéro virgule cent trente-cinq.",
+           "Pour la question b, c'est l'exemple du chapitre deux. La loi conditionnelle est normale d'espérance cinquante-six et d'écart-type huit, et la probabilité vaut zéro virgule trois zéro huit cinq."]
+      en: ["Review exercise, this is the question from the start. Car and home claims follow a bivariate normal distribution, with means one hundred and fifty, standard deviations twenty and ten, and correlation zero point six. What is the probability that the total exceeds one hundred and eighty? And given that car claims equal one hundred and twenty, that home claims exceed sixty? Pause the video.",
+           "For question a, X plus Y can be written with X and Z, two independent normals, so the total is normal. Its mean is one hundred and fifty. Its variance is four hundred plus one hundred, plus two times the covariance, zero point six times twenty times ten, that is one hundred and twenty. The total is seven hundred and forty, and the standard deviation is about twenty-seven point two. Thirty over twenty-seven point two gives about one point one, and the probability is about zero point one three five.",
+           "For question b, it is the example of chapter two. The conditional distribution is normal with mean fifty-six and standard deviation eight, and the probability is zero point three zero eight five."]
+
+  # ------------------------------------------------------------------ clôture
+  - type: scene
+    titre: {fr: "RÉSUMÉ", en: "SUMMARY"}
+    x_liste: 640
+    liste:
+      - {texte: {fr: "Normales indépendantes : aX + bY + c est normale", en: "Independent normals: aX + bY + c is normal"}, a: [0, 0.3]}
+      - {texte: {fr: "Cov(aX + bY, cX + dY) : on développe comme un produit", en: "Cov(aX + bY, cX + dY): expand like a product"}, a: [0, 0.9]}
+      - {texte: {fr: "Normale à 2 dimensions : marges normales, corrélation rho", en: "Bivariate normal: normal marginals, correlation rho"}, a: [1, 0.2]}
+      - {texte: {fr: "Sachant X = x : moyenne sur la droite de régression, variance sigmaY² × (1 - rho²)", en: "Given X = x: mean on the regression line, variance sigmaY² × (1 - rho²)"}, a: [2, 0.2]}
+    persos: [{nom: marvette-joie, x: 330, hauteur: 540}]
+    voix:
+      fr: ["Résumons. Une combinaison linéaire de variables normales indépendantes est encore normale, avec les espérances combinées et les variances multipliées par les carrés des coefficients. La covariance de deux combinaisons se développe comme un produit.",
+           "La loi normale à deux dimensions se construit avec deux normales indépendantes. Ses lois marginales sont normales, et son paramètre rho est la corrélation. Pour elle seule, une corrélation nulle entraîne l'indépendance.",
+           "Sachant X égale x, Y suit une loi normale, dont l'espérance se lit sur la droite de régression, et dont la variance est sigma Y au carré fois un moins rho carré."]
+      en: ["Let us sum up. A linear combination of independent normal variables is still normal, with the means combined and the variances multiplied by the squared coefficients. The covariance of two combinations expands like a product.",
+           "The bivariate normal distribution is built from two independent normals. Its marginal distributions are normal, and its parameter rho is the correlation. For this distribution only, zero correlation implies independence.",
+           "Given X equals x, Y follows a normal distribution, whose mean is read on the regression line, and whose variance is sigma Y squared times one minus rho squared."]
+
+  - type: retenir
+    bruitages: [{nom: jingle, a: [2, 1.0, 0.4], volume: 2.5}]
+    pause_fin: 3.0
+    formule: 'E(Y\,|\,X=x)=\mu_Y+\rho\,\dfrac{\sigma_Y}{\sigma_X}\,(x-\mu_X)\qquad V(Y\,|\,X=x)=\sigma_Y^2\times(1-\rho^2)'
+    phrase:
+      fr: "Les normales se combinent en normales. Sachant X, la moyenne suit la droite de régression et la variance baisse."
+      en: "Normals combine into normals. Given X, the mean follows the regression line and the variance drops."
+    bulle: {fr: "Ta réponse en commentaire !", en: "Your answer in the comments!"}
+    suite: {fr: "Vidéo 25 : Taux de panne et lois de survie", en: "Video 25: Hazard rates and survival distributions"}
+    voix:
+      fr: ["À retenir, des normales indépendantes se combinent en une normale, et pour la loi normale à deux dimensions, sachant X, la moyenne de Y suit la droite de régression et sa variance est multipliée par un moins rho carré.",
+           "Et toi, voici ta question. Avec les sinistres de la vidéo, quelle est l'espérance de l'habitation sachant que l'auto vaut quatre-vingts ? Dis-le en commentaire ! Si cet épisode t'a aidé, clique sur j'aime, partage la vidéo et abonne-toi pour suivre le parcours probabilités.",
+           "Merci d'avoir suivi cet épisode, et bravo d'être allé jusqu'au bout ! Dans la prochaine vidéo, on étudie le taux de panne et les lois de survie, au cœur de l'actuariat. Merci de m'avoir suivi, et à très bientôt !"]
+      en: ["Key takeaway, independent normals combine into a normal, and for the bivariate normal distribution, given X, the mean of Y follows the regression line and its variance is multiplied by one minus rho squared.",
+           "Now here is your question. With the claims of this video, what is the mean of home claims given that car claims equal eighty? Tell us in the comments! If this episode helped you, like the video, share it and subscribe to follow the probability path.",
+           "Thanks for watching this episode, and well done for making it to the end! In the next video, we study hazard rates and survival distributions, at the heart of actuarial science. Thank you for watching, and see you very soon!"]
+
+verifier:
+  - {expression: "40 + 60", attendu: 100, tolerance: 0.0000001, libelle: "Ex. 1.1 : E(S)"}
+  - {expression: "3**2 + 4**2", attendu: 25, tolerance: 0.0000001, libelle: "Ex. 1.1 : V(S)"}
+  - {expression: "1 - 0.5 * (1 + erf(2 / sqrt(2)))", attendu: 0.0228, tolerance: 0.00005, libelle: "Ex. 1.1 : P(S > 110)"}
+  - {expression: "60 - 40", attendu: 20, tolerance: 0.0000001, libelle: "Ex. 1.2 : E(D)"}
+  - {expression: "1 - 0.5 * (1 + erf(1 / sqrt(2)))", attendu: 0.1587, tolerance: 0.00005, libelle: "Ex. 1.2 : P(D > 25)"}
+  - {expression: "2 * 10 - 3 * 5", attendu: 5, tolerance: 0.0000001, libelle: "Exercice 1.1 : E(W)"}
+  - {expression: "4 * 4 + 9 * 1", attendu: 25, tolerance: 0.0000001, libelle: "Exercice 1.1 : V(W)"}
+  - {expression: "0.5 * (1 + erf(-1 / sqrt(2)))", attendu: 0.1587, tolerance: 0.00005, libelle: "Exercice 1.1 : P(W < 0)"}
+  - {expression: "1 * 1 * 4 + (1 * (-2) + 1 * 1) * 2 + 1 * (-2) * 9", attendu: -16, tolerance: 0.0000001, libelle: "Exercice 1.2 a"}
+  - {expression: "4 + 4 * 9 + 2 * 1 * (-2) * 2", attendu: 32, tolerance: 0.0000001, libelle: "Exercice 1.2 b"}
+  - {expression: "50 + 0.6 * 10 / 20 * (120 - 100)", attendu: 56, tolerance: 0.0000001, libelle: "Ex. 2.1 : E(Y | X = 120)"}
+  - {expression: "100 * (1 - 0.6**2)", attendu: 64, tolerance: 0.0000001, libelle: "Ex. 2.1 : V(Y | X = 120)"}
+  - {expression: "1 - 0.5 * (1 + erf(0.5 / sqrt(2)))", attendu: 0.3085, tolerance: 0.00005, libelle: "Ex. 2.1 : P(Y > 60 | X = 120)"}
+  - {expression: "1 - 0.5 * (1 + erf(1 / sqrt(2)))", attendu: 0.159, tolerance: 0.0005, libelle: "Ex. 2.2 : P(Y > 60)"}
+  - {expression: "1 - 0.5 * (1 + erf(0.4 / sqrt(2)))", attendu: 0.345, tolerance: 0.0005, libelle: "Erreur : écart-type 10 (faux)"}
+  - {expression: "60 + 0.8 * 15 / 10 * (80 - 70)", attendu: 72, tolerance: 0.0000001, libelle: "Exercice 2.2 a"}
+  - {expression: "15 * sqrt(1 - 0.64)", attendu: 9, tolerance: 0.0000001, libelle: "Exercice 2.2 b"}
+  - {expression: "1 - 0.5 * (1 + erf(1 / sqrt(2)))", attendu: 0.1587, tolerance: 0.00005, libelle: "Exercice 2.2 c"}
+  - {expression: "400 + 100 + 2 * 0.6 * 20 * 10", attendu: 740, tolerance: 0.0000001, libelle: "Synthèse a : V(X + Y)"}
+  - {expression: "sqrt(740)", attendu: 27.20, tolerance: 0.005, libelle: "Synthèse a : écart-type"}
+  - {expression: "1 - 0.5 * (1 + erf(30 / sqrt(740) / sqrt(2)))", attendu: 0.135, tolerance: 0.0005, libelle: "Synthèse a : P(X + Y > 180)"}
+  - {expression: "50 + 0.6 * 10 / 20 * (80 - 100)", attendu: 44, tolerance: 0.0000001, libelle: "Question au public"}
