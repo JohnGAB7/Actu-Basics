@@ -319,8 +319,9 @@ def domaine_tranches(o, d):
         v = 0.38 * c
         l = mn.VGroup(borne("x=y", v, v, -84, 0), borne(f"x={c}", c, v, -30, 0))
         carte = C.poser(o.formule(rf"\int_0^{c}\left(\int_y^{{{c}}} f\,dx\right)dy", taille=86), fond=CLAIR[ALERTE])
-        return o.Suite([vivre, [mn.FadeIn(l)], 1.0, [mn.FadeOut(l), t.animate(rate_func=mn.linear).set_value(0.0)],
-                        [t.animate(rate_func=mn.smooth).set_value(float(c))], [mn.FadeIn(carte, shift=mn.LEFT * 0.3)]])
+        return o.Suite([vivre, [mn.FadeIn(l)], 1.0, [mn.FadeIn(carte, shift=mn.LEFT * 0.3)],
+                        [mn.FadeOut(l), t.animate(rate_func=mn.linear).set_value(0.0)],
+                        [t.animate(rate_func=mn.smooth).set_value(float(c))]])
 
     return [e_domaine, e_verticale, e_balaye, e_horizontale]
 
