@@ -412,25 +412,81 @@ etapes:
 
   - type: code
     titre: "À toi de coder"
-    minutes: 8
-    intro: "Écris le corps des quatre fonctions, sans IA. Les tests doivent tous passer."
+    minutes: 15
+    intro: >-
+      Tu vas faire calculer par Python une valeur accumulée et trois annuités variables : croissante, décroissante et
+      géométrique. Si tu n'as jamais codé, lis d'abord le mode d'emploi ci-dessous : tout ce dont tu as besoin y est.
+      Écris sans IA ; les indices sont là si tu bloques.
     fichier: exercices/a1/s03_annuites.py
+    enonce:
+      - p: >-
+          Actu-Basics Assurance, une entreprise fictive, compare plusieurs échéanciers de rente sur 10 ans, au taux de 5 %,
+          dont un qui croît de 2 % par an (étape « À la main ») :
+      - donnees:
+          entetes: ['$i$', '$n$', '$g$']
+          lignes: [['0,05', '10', '0,02']]
+      - p: >-
+          En Python, une liste de paiements s'écrit <code>[1, 2, 3]</code>. <code>range(1, n + 1)</code> donne 1, 2, …, $n$ et
+          <code>range(n, 0, -1)</code> compte à rebours : $n$, $n - 1$, …, 1.
+    fonctions:
+      - signature: "accumulated_value(n, i)"
+        role: "Calcule $s_{\\overline{n}|}$ : la valeur, à la date $n$, de $n$ paiements de 1 en fin d'années 1 à $n$."
+        recoit: "<code>n</code> et le taux <code>i</code>."
+        renvoie: "Le nombre $\\sum_{k=1}^{n} (1 + i)^{n - k}$."
+        exemple: "<code>accumulated_value(10, 0.05)</code> renvoie environ <code>12.57789</code>."
+      - signature: "increasing_annuity(n, i)"
+        role: "Calcule $(Ia)_{\\overline{n}|}$ : paiements 1, 2, …, $n$ en fin d'années 1 à $n$."
+        recoit: "<code>n</code> et <code>i</code>."
+        renvoie: "Le nombre $\\sum_{k=1}^{n} k \\times v^k$."
+        exemple: "<code>increasing_annuity(10, 0.05)</code> renvoie environ <code>39.37378</code>."
+      - signature: "decreasing_annuity(n, i)"
+        role: "Calcule $(Da)_{\\overline{n}|}$ : paiements $n$, $n - 1$, …, 1."
+        recoit: "<code>n</code> et <code>i</code>."
+        renvoie: "Le nombre $\\sum_{k=1}^{n} (n + 1 - k) \\times v^k$."
+        exemple: "<code>decreasing_annuity(10, 0.05)</code> renvoie environ <code>45.56530</code>."
+      - signature: "geometric_annuity(n, i, g)"
+        role: "Calcule une annuité dont le premier paiement vaut 1 à la date 1, puis croît de $g$ par an."
+        recoit: "<code>n</code>, <code>i</code> et le taux de croissance <code>g</code>."
+        renvoie: "Le nombre $\\sum_{k=1}^{n} (1 + g)^{k - 1} \\times v^k$."
+        exemple: "<code>geometric_annuity(10, 0.05, 0.02)</code> renvoie environ <code>8.38811</code>."
+    exemple:
+      texte: >-
+        Une fonction générale, entièrement résolue : la valeur actuelle d'une liste de paiements, le premier à la date 1,
+        le deuxième à la date 2, etc. Les quatre fonctions de l'exercice ne diffèrent que par la liste qu'on lui donne.
+      python: |
+        def pv_payments(payments, i):
+            """Valeur actuelle d'une liste de paiements aux dates 1, 2, 3, ..."""
+            total = 0
+            for k, amount in enumerate(payments, 1):   # k = 1, 2, 3... et amount = le paiement
+                total = total + amount * (1 + i) ** (-k)
+            return total
+
+        print(pv_payments([1, 2, 3], 0.05))                  # 5.3579... : croissante sur 3 ans
+        print(pv_payments([3, 2, 1], 0.05))                  # 5.5350... : décroissante, plus chère
+        print(list(range(3, 0, -1)))                         # [3, 2, 1]
+        print([1.02 ** (k - 1) for k in range(1, 4)])        # [1.0, 1.02, 1.0404] : croissance de 2 %
+        print(pv_payments([1.02 ** (k - 1) for k in range(1, 4)], 0.05))  # 2.7762...
+      explication:
+        - "<code>enumerate(payments, 1)</code> numérote les paiements à partir de 1 : c'est leur date."
+        - "La décroissante vaut plus que la croissante : les gros paiements arrivent tôt et sont moins actualisés."
+        - "<code>[1.02 ** (k - 1) for k in range(1, 4)]</code> construit une liste en une ligne : une valeur par <code>k</code>."
+        - "<code>list(range(...))</code> transforme une suite de nombres en vraie liste, qu'on peut donner à <code>pv_payments</code>."
     depart: |
       def accumulated_value(n, i):
           """s_n: value at time n of n payments of 1, at the end of years 1 .. n."""
-          raise NotImplementedError
+          raise NotImplementedError   # efface cette ligne et écris ton calcul
 
       def increasing_annuity(n, i):
           """(Ia)_n: payments 1, 2, ..., n at the end of years 1 .. n."""
-          raise NotImplementedError
+          raise NotImplementedError   # efface cette ligne et écris ton calcul
 
       def decreasing_annuity(n, i):
           """(Da)_n: payments n, n-1, ..., 1 at the end of years 1 .. n."""
-          raise NotImplementedError
+          raise NotImplementedError   # efface cette ligne et écris ton calcul
 
       def geometric_annuity(n, i, g):
           """First payment 1 at time 1, then growing by g a year; n payments in all."""
-          raise NotImplementedError
+          raise NotImplementedError   # efface cette ligne et écris ton calcul
     tests:
       - {nom: '$s_{\\overline{10}|}$ vaut 12,57789 à 5 %', expr: "abs(accumulated_value(10, 0.05) - 12.57789) < 0.00001"}
       - {nom: '$(Ia)_{\\overline{10}|}$ vaut 39,37378 à 5 %', expr: "abs(increasing_annuity(10, 0.05) - 39.37378) < 0.00001"}
@@ -441,6 +497,42 @@ etapes:
       - {nom: 'Valeur accumulée à taux nul', expr: "accumulated_value(10, 0.0) == 10"}
       - {nom: 'Annuités arithmétiques à taux nul', expr: "increasing_annuity(10, 0.0) == 55 and decreasing_annuity(10, 0.0) == 55"}
       - {nom: 'Annuité géométrique à taux et croissance nuls', expr: "geometric_annuity(10, 0.0, 0.0) == 10"}
+    indices:
+      - "<code>accumulated_value</code> : boucle sur <code>k</code> de 1 à $n$ et ajoute <code>(1 + i) ** (n - k)</code> ; à taux nul, chaque terme vaut 1 et le total vaut $n$."
+      - "<code>increasing_annuity</code> : <code>pv_payments(list(range(1, n + 1)), i)</code>, en recopiant <code>pv_payments</code>."
+      - "<code>decreasing_annuity</code> : la même chose avec <code>range(n, 0, -1)</code>."
+      - "<code>geometric_annuity</code> : la liste <code>[(1 + g) ** (k - 1) for k in range(1, n + 1)]</code>."
+    solution:
+      python: |
+        def pv_payments(payments, i):
+            total = 0
+            for k, amount in enumerate(payments, 1):
+                total = total + amount * (1 + i) ** (-k)
+            return total
+
+        def accumulated_value(n, i):
+            """s_n: value at time n of n payments of 1, at the end of years 1 .. n."""
+            total = 0
+            for k in range(1, n + 1):
+                total = total + (1 + i) ** (n - k)
+            return total
+
+        def increasing_annuity(n, i):
+            """(Ia)_n: payments 1, 2, ..., n at the end of years 1 .. n."""
+            return pv_payments(list(range(1, n + 1)), i)
+
+        def decreasing_annuity(n, i):
+            """(Da)_n: payments n, n-1, ..., 1 at the end of years 1 .. n."""
+            return pv_payments(list(range(n, 0, -1)), i)
+
+        def geometric_annuity(n, i, g):
+            """First payment 1 at time 1, then growing by g a year; n payments in all."""
+            return pv_payments([(1 + g) ** (k - 1) for k in range(1, n + 1)], i)
+      explication:
+        - "<code>accumulated_value(10, 0.05)</code> : le premier paiement est capitalisé 9 ans, le dernier 0 an ; total $12{,}57789$."
+        - "Croissante et décroissante additionnées donnent chaque année $n + 1$ : d'où $(Ia) + (Da) = (n + 1) \\times a_{\\overline{n}|}$, que vérifie un test."
+        - "Si $g = i$, chaque terme vaut $(1 + i)^{k-1} \\times (1 + i)^{-k} = v$, et la somme vaut $n \\times v$ : un autre test."
+
   - type: vocabulaire
     titre: "Vocabulary"
     minutes: 1

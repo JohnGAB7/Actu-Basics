@@ -385,21 +385,76 @@ etapes:
 
   - type: code
     titre: "À toi de coder"
-    minutes: 8
-    intro: "Écris le corps des trois fonctions, sans IA. Les tests doivent tous passer."
+    minutes: 15
+    intro: >-
+      Tu vas faire calculer par Python la moyenne et la variance d'un échantillon de sinistres, l'erreur type de la
+      moyenne, puis les paramètres d'une loi gamma par la méthode des moments. Si tu n'as jamais codé, lis d'abord le
+      mode d'emploi ci-dessous : tout ce dont tu as besoin y est. Écris sans IA ; les indices sont là si tu bloques.
     fichier: exercices/a2b/s01_estimation.py
+    enonce:
+      - p: >-
+          Actu-Basics Assurance, une entreprise fictive, a observé 8 montants de sinistres, en euros (étape « À la
+          main ») :
+      - donnees:
+          entetes: ['$x_1$', '$x_2$', '$x_3$', '$x_4$', '$x_5$', '$x_6$', '$x_7$', '$x_8$']
+          lignes: [['1 200', '800', '3 500', '600', '2 100', '950', '1 700', '4 200']]
+      - p: >-
+          En Python, l'échantillon est une liste <code>xs</code> ; <code>len(xs)</code> donne sa taille $n$ et
+          <code>sum(xs)</code> la somme de ses valeurs.
+    fonctions:
+      - signature: "sample_mean_var(xs)"
+        role: "Calcule la moyenne empirique et la variance sans biais."
+        recoit: "La liste des observations."
+        renvoie: "Le couple $\\left(\\bar{x},\\; s^2 = \\frac{1}{n - 1} \\times \\sum_i (x_i - \\bar{x})^2\\right)$."
+        exemple: "Sur les 8 sinistres, renvoie <code>(1881.25, 1745669.64...)</code>."
+      - signature: "standard_error(xs)"
+        role: "Calcule l'erreur type de la moyenne."
+        recoit: "La liste des observations."
+        renvoie: "Le nombre $\\frac{s}{\\sqrt{n}}$."
+        exemple: "Sur les 8 sinistres, renvoie environ <code>467.13</code>."
+      - signature: "gamma_moments(xs)"
+        role: "Estime les paramètres $(\\alpha, \\theta)$ d'une loi gamma par la méthode des moments."
+        recoit: "La liste des observations."
+        renvoie: "Le couple $\\left(\\hat{\\alpha} = \\frac{\\bar{x}^2}{\\hat{\\sigma}^2},\\; \\hat{\\theta} = \\frac{\\hat{\\sigma}^2}{\\bar{x}}\\right)$, avec $\\hat{\\sigma}^2$ la variance divisée par $n$."
+        exemple: "Sur les 8 sinistres, $\\hat{\\alpha}$ vaut environ <code>2.31698</code>."
+    exemple:
+      texte: >-
+        Deux fonctions proches, entièrement résolues : la moyenne d'une liste, et la somme des carrés des écarts à la
+        moyenne, sur le petit échantillon 3, 7, 1, 9, 4.
+      python: |
+        def mean(xs):
+            """Moyenne empirique."""
+            return sum(xs) / len(xs)
+
+        def sum_sq_dev(xs):
+            """Somme des (x - moyenne)²."""
+            m = mean(xs)
+            total = 0
+            for x in xs:
+                total = total + (x - m) ** 2
+            return total
+
+        xs = [3, 7, 1, 9, 4]
+        print(mean(xs))                     # 4.8
+        print(sum_sq_dev(xs))               # 40.8
+        print(sum_sq_dev(xs) / (len(xs) - 1))  # 10.2 : variance sans biais s²
+        print(sum_sq_dev(xs) / len(xs))        # 8.16 : variance divisée par n
+      explication:
+        - "On divise par $n - 1$ pour obtenir $s^2$ : les écarts sont mesurés à $\\bar{x}$, estimé sur le même échantillon, ce qui les rend en moyenne un peu trop petits ; diviser par $n - 1$ corrige ce biais."
+        - "La méthode des moments égale les moments de la loi à ceux de l'échantillon. Pour une gamma, $E[X] = \\alpha \\times \\theta$ et $\\mathrm{Var}(X) = \\alpha \\times \\theta^2$ ; en divisant la variance par la moyenne, $\\theta = \\frac{\\mathrm{Var}}{E}$, puis $\\alpha = \\frac{E}{\\theta} = \\frac{E^2}{\\mathrm{Var}}$."
+        - "Sur le petit échantillon : $\\hat{\\theta} = 8{,}16 / 4{,}8 = 1{,}7$ et $\\hat{\\alpha} = 4{,}8^2 / 8{,}16 \\approx 2{,}8235$ ; leur produit redonne $4{,}8$, la moyenne."
     depart: |
       def sample_mean_var(xs):
           """(mean, unbiased variance s**2) of a list of observations."""
-          raise NotImplementedError
+          raise NotImplementedError   # efface cette ligne et écris ton calcul
 
       def standard_error(xs):
           """Standard error of the sample mean: s / sqrt(n)."""
-          raise NotImplementedError
+          raise NotImplementedError   # efface cette ligne et écris ton calcul
 
       def gamma_moments(xs):
           """(alpha, theta) of a gamma distribution by the method of moments (variance divided by n)."""
-          raise NotImplementedError
+          raise NotImplementedError   # efface cette ligne et écris ton calcul
     tests:
       - {nom: 'Moyenne 1 881,25 € et $s^2 = 1\,745\,669{,}64$', expr: "abs(sample_mean_var([1200, 800, 3500, 600, 2100, 950, 1700, 4200])[0] - 1881.25) < 1e-9 and abs(sample_mean_var([1200, 800, 3500, 600, 2100, 950, 1700, 4200])[1] - 1745669.64) < 0.005"}
       - {nom: 'Erreur type de 467,13 €', expr: "abs(standard_error([1200, 800, 3500, 600, 2100, 950, 1700, 4200]) - 467.13) < 0.005"}
@@ -407,6 +462,42 @@ etapes:
       - {nom: 'Gamma : $\hat{\alpha}\hat{\theta} = \bar{x}$', expr: "abs(gamma_moments([3, 7, 1, 9, 4])[0] * gamma_moments([3, 7, 1, 9, 4])[1] - 4.8) < 1e-9"}
       - {nom: 'Variance nulle pour des valeurs égales', expr: "sample_mean_var([5, 5, 5])[1] == 0"}
       - {nom: 'Moyenne et variance de 0, 1, 0, 0, 2, 0, 1, 0, 0, 1 : 0,5 et 0,5', expr: "all(abs(a - 0.5) < 1e-12 for a in sample_mean_var([0, 1, 0, 0, 2, 0, 1, 0, 0, 1]))"}
+    indices:
+      - "<code>sample_mean_var</code> : renvoie <code>(mean(xs), sum_sq_dev(xs) / (len(xs) - 1))</code>, en recopiant les deux fonctions de l'exemple."
+      - "<code>standard_error</code> : <code>math.sqrt(s2 / len(xs))</code>, où <code>s2</code> est la variance sans biais ; c'est bien $s / \\sqrt{n}$."
+      - "<code>gamma_moments</code> : <code>v = sum_sq_dev(xs) / len(xs)</code>, puis renvoie <code>(m ** 2 / v, v / m)</code>."
+    solution:
+      python: |
+        import math
+
+        def mean(xs):
+            return sum(xs) / len(xs)
+
+        def sum_sq_dev(xs):
+            m = mean(xs)
+            total = 0
+            for x in xs:
+                total = total + (x - m) ** 2
+            return total
+
+        def sample_mean_var(xs):
+            """(mean, unbiased variance s**2) of a list of observations."""
+            return (mean(xs), sum_sq_dev(xs) / (len(xs) - 1))
+
+        def standard_error(xs):
+            """Standard error of the sample mean: s / sqrt(n)."""
+            s2 = sample_mean_var(xs)[1]
+            return math.sqrt(s2 / len(xs))
+
+        def gamma_moments(xs):
+            """(alpha, theta) of a gamma distribution by the method of moments (variance divided by n)."""
+            m = mean(xs)
+            v = sum_sq_dev(xs) / len(xs)
+            return (m ** 2 / v, v / m)
+      explication:
+        - "Sur les 8 sinistres : $\\bar{x} = 15\\,050 / 8 = 1\\,881{,}25$ € et $s^2 \\approx 1\\,745\\,669{,}64$, donc $s \\approx 1\\,321{,}24$ € et l'erreur type $1\\,321{,}24 / \\sqrt{8} \\approx 467{,}13$ €."
+        - "Gamma : $\\hat{\\sigma}^2 = 1\\,527\\,460{,}94$, $\\hat{\\alpha} = 1\\,881{,}25^2 / 1\\,527\\,460{,}94 \\approx 2{,}31698$ et $\\hat{\\theta} \\approx 811{,}94$ €."
+        - "Si toutes les valeurs sont égales, chaque écart est nul et la variance vaut 0 : un test le vérifie."
 
   - type: vocabulaire
     titre: "Vocabulary"

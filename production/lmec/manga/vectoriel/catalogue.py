@@ -431,11 +431,35 @@ def charge_totale(d: dict) -> int:
     return 4
 
 
+def franchise_plafond(d: dict) -> int:
+    """Franchise et plafond comme aires sous la courbe de survie d'une exponentielle : `moyenne`, `franchise`,
+    `plafond` (facultatif, au-delà de la franchise), `frequence` (facultatif, nombre moyen de sinistres), `xmax`.
+    Étapes : survie et aire E[X] ; franchise (assuré, assureur) ; plafond (si donné) ; carte LER et prime pure."""
+    _exiger(d, "moyenne", "franchise")
+    th, fr = d["moyenne"], d["franchise"]
+    if not (isinstance(th, (int, float)) and 0 < th <= 10_000_000):
+        raise PageInvalide("vecto franchise_plafond : moyenne positive (au plus 10 000 000)")
+    xm = d.get("xmax", None)
+    if not (isinstance(fr, (int, float)) and 0 < fr < (xm or 4 * th)):
+        raise PageInvalide("vecto franchise_plafond : franchise positive, à gauche de xmax")
+    u = d.get("plafond")
+    if u is not None:
+        if not (isinstance(u, (int, float)) and u > fr):
+            raise PageInvalide("vecto franchise_plafond : plafond supérieur à la franchise")
+        if xm is not None and u >= xm:
+            raise PageInvalide("vecto franchise_plafond : plafond à gauche de xmax")
+    q = d.get("frequence")
+    if q is not None and not (isinstance(q, (int, float)) and 0 < q <= 1000):
+        raise PageInvalide("vecto franchise_plafond : frequence (nombre moyen de sinistres) positive")
+    return 4 if u is not None else 3
+
+
 ANIMATIONS = {f.__name__: f for f in (axe_tronque, double_echelle, surface, puissances_10, somme, ecarts_moyenne,
                                       fraction_grille, histogramme, portefeuille, croissance, actualisation,
                                       fractionnement, perpetuite, amortissement, prix_rendement, arbre_bayes,
                                       binomiale_poisson, densite_survie, quantiles_rangs, quantile_cumule,
-                                      dispersion, boite_moustaches, mediane_moyenne, grands_nombres, charge_totale)}
+                                      dispersion, boite_moustaches, mediane_moyenne, grands_nombres, charge_totale,
+                                      franchise_plafond)}
 
 
 # ---------------------------------------------------------------- valeurs atypiques et comparaison de groupes (vidéo 10)
@@ -684,3 +708,162 @@ def simpson_droites(d: dict) -> int:
 
 
 ANIMATIONS.update({f.__name__: f for f in (mosaique, simpson_droites)})
+
+
+# ---------------------------------------------------------------- outils de calcul 2 (vidéo 12 du Parcours statistique)
+def _dans(ax: dict, *valeurs) -> bool:
+    return all(ax["min"] - 1e-9 <= v <= ax["max"] + 1e-9 for v in valeurs)
+
+
+def droite_repere(d: dict) -> int:
+    """Deux points placés par leurs coordonnées, la droite qui les joint, sa pente en triangle, son ordonnée à
+    l'origine et son équation. Étapes : repère et point A ; point B et droite ; pente ; ordonnée à l'origine."""
+    _exiger(d, "x", "y", "points")
+    _axe(d["x"], "x")
+    _axe(d["y"], "y")
+    if len(d["points"]) != 2 or any(len(p) != 2 for p in d["points"]):
+        raise PageInvalide("vecto droite_repere : deux points [x, y]")
+    (xa, ya), (xb, yb) = d["points"]
+    if xa >= xb or ya == yb:
+        raise PageInvalide("vecto droite_repere : A à gauche de B, à deux hauteurs différentes")
+    b = ya - (yb - ya) / (xb - xa) * xa
+    if not _dans(d["x"], 0, xa, xb) or not _dans(d["y"], ya, yb, b):
+        raise PageInvalide("vecto droite_repere : points ou ordonnée à l'origine hors du repère")
+    return 4
+
+
+def droites_pentes(d: dict) -> int:
+    """Une droite pivote autour de son ordonnée à l'origine : pente positive, nulle, négative. Une étape par pente."""
+    _exiger(d, "x", "y", "b", "pentes")
+    _axe(d["x"], "x")
+    _axe(d["y"], "y")
+    if not 2 <= len(d["pentes"]) <= 3 or not _dans(d["x"], 0, 1) or not _dans(d["y"], d["b"], *[d["b"] + a for a in d["pentes"]]):
+        raise PageInvalide("vecto droites_pentes : 2 ou 3 pentes, le pas de 1 visible dans le repère")
+    return len(d["pentes"])
+
+
+def croissances_comparees(d: dict) -> int:
+    """Ajouter toujours autant (droite) ou multiplier toujours par autant (suite géométrique) : points et tableau.
+    Étapes : suite « + r » ; suite « × q » ; premier rang où la seconde dépasse la première."""
+    _exiger(d, "lineaire", "geometrique", "n", "y")
+    _exiger(d["lineaire"], "u0", "r", "nom")
+    _exiger(d["geometrique"], "u0", "q", "nom")
+    _axe(d["y"], "y")
+    n = d["n"]
+    if not isinstance(n, int) or not 2 <= n <= 10:
+        raise PageInvalide("vecto croissances_comparees : n entier de 2 à 10")
+    vl = [d["lineaire"]["u0"] + d["lineaire"]["r"] * k for k in range(n + 1)]
+    vg = [d["geometrique"]["u0"] * d["geometrique"]["q"] ** k for k in range(n + 1)]
+    if not _dans(d["y"], *vl, *vg):
+        raise PageInvalide("vecto croissances_comparees : valeurs hors de l'axe")
+    if vg[0] >= vl[0] or not any(g > a for a, g in zip(vl, vg)):
+        raise PageInvalide("vecto croissances_comparees : la suite géométrique part en dessous et dépasse l'autre avant n")
+    return 3
+
+
+def somme_geometrique(d: dict) -> int:
+    """Démonstration de 1 + q + … + qⁿ : on multiplie par q, on soustrait, tout s'annule sauf les deux bouts.
+    Étapes : S ; q fois S ; soustraction ; résultat et formule générale."""
+    _exiger(d, "q", "n")
+    if not (isinstance(d["q"], int) and isinstance(d["n"], int) and 2 <= d["q"] <= 5 and 2 <= d["n"] <= 6):
+        raise PageInvalide("vecto somme_geometrique : q entier de 2 à 5, n entier de 2 à 6")
+    return 4
+
+
+def factorielle(d: dict) -> int:
+    """Arbre de tous les ordres de trois objets. Étapes : premier, deuxième, troisième choix ; 3! = 6."""
+    _exiger(d, "objets")
+    if len(d["objets"]) != 3 or len(set(d["objets"])) != 3 or any(len(str(x)) != 1 for x in d["objets"]):
+        raise PageInvalide("vecto factorielle : trois lettres différentes")
+    return 4
+
+
+def nombre_e(d: dict) -> int:
+    """(1 + 1/n)ⁿ en barres, de n = 1 à n grand, et la limite e. `parts` commence par 1, 2.
+    Étapes : n = 1 ; n = 2 ; les autres ; e."""
+    _exiger(d, "parts")
+    p = d["parts"]
+    if p[:2] != [1, 2] or not 3 <= len(p) <= 6 or any(b <= a for a, b in zip(p, p[1:])):
+        raise PageInvalide("vecto nombre_e : 3 à 6 entiers croissants, commençant par 1 et 2")
+    return 4
+
+
+def exp_ln(d: dict) -> int:
+    """Courbe de l'exponentielle et son reflet, le logarithme népérien. Étapes : exponentielle ; reflet ; points
+    qui se correspondent ; équivalence."""
+    return 4
+
+
+def echelle_log(d: dict) -> int:
+    """Une suite géométrique sur une échelle ordinaire, puis sur une échelle logarithmique où elle devient une droite.
+    Étapes : échelle ordinaire ; petites valeurs écrasées ; passage à l'échelle logarithmique ; pente."""
+    _exiger(d, "u0", "q", "n", "y", "decades")
+    _axe(d["y"], "y")
+    dernier = d["u0"] * d["q"] ** d["n"]
+    if d["u0"] < 1 or d["q"] <= 1 or not 4 <= d["n"] <= 8 or not _dans(d["y"], 0, dernier) or dernier > 10 ** d["decades"]:
+        raise PageInvalide("vecto echelle_log : u0 ≥ 1, q > 1, n de 4 à 8, valeurs dans les deux échelles")
+    return 4
+
+
+ANIMATIONS.update({f.__name__: f for f in (droite_repere, droites_pentes, croissances_comparees, somme_geometrique,
+                                           factorielle, nombre_e, exp_ln, echelle_log)})
+
+from .catalogue_temps import TEMPS  # noqa: E402  (évolutions, indices, moyennes mobiles : fichier à part)
+
+ANIMATIONS.update(TEMPS)
+
+from .catalogue_echantillonnage import ECHANTILLONNAGE  # noqa: E402  (distribution d'échantillonnage : fichier à part)
+
+ANIMATIONS.update(ECHANTILLONNAGE)
+
+
+# ---------------------------------------------------------------- Parcours mathématiques 1 (second degré)
+def _trinome(d: dict, *cles) -> None:
+    _exiger(d, "x", "y", *cles)
+    _axe(d["x"], "x")
+    _axe(d["y"], "y")
+    if d["a"] == 0:
+        raise PageInvalide("vecto parabole : a différent de 0")
+
+
+def carre_complete(d: dict) -> int:
+    """x² + p x = k, résolu en complétant le carré avec des aires. `p` pair positif, `k` tel que k + (p/2)² est un
+    carré parfait. Étapes : carré x² et rectangle p x ; rectangle coupé en deux ; coin manquant ; équation."""
+    _exiger(d, "p", "k")
+    p, k = d["p"], d["k"]
+    if not (isinstance(p, int) and p > 0 and p % 2 == 0 and isinstance(k, int)):
+        raise PageInvalide("vecto carre_complete : p entier pair positif, k entier")
+    s = k + (p // 2) ** 2
+    if s <= 0 or math.isqrt(s) ** 2 != s:
+        raise PageInvalide("vecto carre_complete : k + (p/2)² doit être un carré parfait non nul")
+    return 4
+
+
+def paraboles_discriminant(d: dict) -> int:
+    """La parabole y = a x² + b x + c glisse verticalement (trois valeurs de `c`) : discriminant positif, nul, puis
+    négatif, donc deux, une, zéro solution. Étapes : une par valeur de c."""
+    _trinome(d, "a", "b", "c")
+    deltas = [d["b"] ** 2 - 4 * d["a"] * c for c in d["c"]]
+    if len(deltas) != 3 or not (deltas[0] > 0 and deltas[1] == 0 and deltas[2] < 0):
+        raise PageInvalide("vecto paraboles_discriminant : trois valeurs de c, discriminants positif, nul, négatif")
+    return 3
+
+
+def parabole_signe(d: dict) -> int:
+    """Lire une inéquation sur la parabole y = a x² + b x + c : `sens` « >= » ou « <= » par rapport à `seuil` (0 par
+    défaut). Étapes : repère et courbe ; droite du seuil et points d'intersection ; partie de la courbe qui convient,
+    projetée sur l'axe ; carte de l'ensemble des solutions."""
+    _trinome(d, "a", "b", "c", "sens")
+    if d["sens"] not in (">=", "<="):
+        raise PageInvalide("vecto parabole_signe : sens « >= » ou « <= »")
+    s = d.get("seuil", 0)
+    delta = d["b"] ** 2 - 4 * d["a"] * (d["c"] - s)
+    if delta <= 0:
+        raise PageInvalide("vecto parabole_signe : la courbe doit couper deux fois la droite du seuil")
+    r = [(-d["b"] + e * math.sqrt(delta)) / (2 * d["a"]) for e in (-1, 1)]
+    if not all(d["x"]["min"] < v < d["x"]["max"] for v in r) or not d["y"]["min"] <= s <= d["y"]["max"]:
+        raise PageInvalide("vecto parabole_signe : points d'intersection hors du repère")
+    return 4
+
+
+ANIMATIONS.update({f.__name__: f for f in (carre_complete, paraboles_discriminant, parabole_signe)})

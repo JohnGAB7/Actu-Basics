@@ -370,7 +370,69 @@ etapes:
       $z = 30{,}000 / 20{,}000 = 1.5$, so $P(S > 130{,}000) \approx 1 - \Phi(1.5) = 0.0668$.
 
   - titre: "Your turn to code"
-    intro: "Write the body of the three functions, without AI. All the tests must pass."
+    intro: >-
+      You will have Python compute the mean and variance of the aggregate loss $S$ in the collective risk model, then its
+      exact distribution by convolution. If you have never coded, read the user guide below first: everything you need
+      is there. Write without AI; the hints are there if you get stuck.
+    enonce:
+      - p: >-
+          At Actu-Basics Insurance, a fictitious company, the number of claims in a portfolio follows a Poisson
+          distribution with mean 50 and each claim an exponential distribution with mean €2,000 (“By hand” step):
+      - donnees:
+          entetes: ['$\lambda$', '$\theta$', '$s$']
+          lignes: [['50', '2,000', '130,000']]
+      - p: >-
+          For the exact distribution, take a small example: $N$ is 0, 1 or 2 with probabilities 0.7, 0.2 and 0.1, and each
+          claim is €100 or €500 with probability 0.5. In Python, these distributions are dictionaries <code>{value:
+          probability}</code>, and <code>d.get(s, 0)</code> reads the probability of <code>s</code>, or 0 if <code>s</code>
+          is not in it yet.
+    fonctions:
+      - role: "Computes $E[S]$ and $\\mathrm{Var}(S)$ for $S = X_1 + \\dots + X_N$."
+        recoit: "The means and variances of $N$ and $X$."
+        renvoie: "The pair $\\left(E[N] \\times E[X],\\; E[N] \\times \\mathrm{Var}(X) + \\mathrm{Var}(N) \\times E[X]^2\\right)$."
+        exemple: "<code>aggregate_mean_var(50, 50, 2000, 2000 ** 2)</code> returns <code>(100000, 400000000)</code>."
+      - role: "Computes $\\mathrm{Var}(S)$ when $N$ is Poisson."
+        recoit: "The parameter <code>lam</code> and the moment of order 2 of $X$, $E[X^2]$."
+        renvoie: "The number $\\lambda \\times E[X^2]$."
+        exemple: "<code>compound_poisson_var(50, 2 * 2000 ** 2)</code> returns <code>400000000</code>."
+      - role: "Computes the exact distribution of $S$ by convolution."
+        recoit: "The distribution of $N$ and the distribution of $X$, as dictionaries."
+        renvoie: "The dictionary <code>{s: P(S = s)}</code>."
+        exemple: "With the small example, <code>aggregate_pmf(...)[600]</code> is <code>0.05</code>."
+    exemple:
+      texte: >-
+        A close function, fully solved: the distribution of the sum of two independent variables given as dictionaries.
+        It is the building block of convolution.
+      python: |
+        def convolve(pmf_a, pmf_b):
+            """Distribution of A + B for independent A and B."""
+            result = {}
+            for a, pa in pmf_a.items():
+                for b, pb in pmf_b.items():                  # each pair of values
+                    s = a + b
+                    result[s] = result.get(s, 0) + pa * pb   # independence: P(A = a) × P(B = b)
+            return result
+
+        sev = {100: 0.5, 500: 0.5}
+        print(convolve(sev, sev))     # {200: 0.25, 600: 0.5, 1000: 0.25}
+        print(convolve({0: 1}, sev))  # {100: 0.5, 500: 0.5}: adding 0 changes nothing
+      explication:
+        - "Two claims make €200 (100 + 100), €600 (100 + 500 or 500 + 100) or €1,000: the value 600 gets two contributions of 0.25, hence 0.5."
+        - "The distribution of $X_1 + \\dots + X_n$ is obtained by starting from <code>{0: 1}</code> (no claim, $S = 0$ for sure) and convolving $n$ times with the distribution of $X$."
+        - "Then, by total probability over the number of claims: $P(S = s) = \\sum_n P(N = n) \\times P(X_1 + \\dots + X_n = s)$."
+        - "For the variance, $\\mathrm{Var}(S) = E[N] \\times \\mathrm{Var}(X) + \\mathrm{Var}(N) \\times E[X]^2$ comes from the total variance formula, shown in this session's summary; if $N$ is Poisson, $E[N] = \\mathrm{Var}(N) = \\lambda$ and the formula becomes $\\lambda \\times (\\mathrm{Var}(X) + E[X]^2) = \\lambda \\times E[X^2]$."
+    depart: |
+      def aggregate_mean_var(mean_n, var_n, mean_x, var_x):
+          """(E[S], Var(S)) for S = X_1 + ... + X_N in the collective risk model."""
+          raise NotImplementedError   # delete this line and write your calculation
+
+      def compound_poisson_var(lam, second_moment_x):
+          """Var(S) when N ~ Poisson(lam): lam * E[X**2]."""
+          raise NotImplementedError   # delete this line and write your calculation
+
+      def aggregate_pmf(freq, sev):
+          """Exact distribution of S by convolution; freq and sev are dicts {value: probability}."""
+          raise NotImplementedError   # delete this line and write your calculation
     tests:
       - {nom: '$E[S] = 100{,}000$ and $\operatorname{Var}(S) = 4 \times 10^8$'}
       - {nom: 'Compound Poisson: $\lambda E[X^2]$'}
@@ -378,6 +440,40 @@ etapes:
       - {nom: '$P(S = 600) = 0.05$'}
       - {nom: 'The distribution of $S$ adds up to 1'}
       - {nom: 'The convolution gives back $E[S] = 120$'}
+    indices:
+      - "<code>aggregate_mean_var</code>: return <code>(mean_n * mean_x, mean_n * var_x + var_n * mean_x ** 2)</code>."
+      - "<code>compound_poisson_var</code>: <code>lam * second_moment_x</code>."
+      - "<code>aggregate_pmf</code>: <code>current = {0: 1}</code>; for <code>n</code> from 0 to <code>max(freq)</code>, add <code>freq.get(n, 0) * q</code> to <code>result[s]</code> for each <code>s, q</code> of <code>current</code>, then <code>current = convolve(current, sev)</code>."
+    solution:
+      python: |
+        def convolve(pmf_a, pmf_b):
+            result = {}
+            for a, pa in pmf_a.items():
+                for b, pb in pmf_b.items():
+                    result[a + b] = result.get(a + b, 0) + pa * pb
+            return result
+
+        def aggregate_mean_var(mean_n, var_n, mean_x, var_x):
+            """(E[S], Var(S)) for S = X_1 + ... + X_N in the collective risk model."""
+            return (mean_n * mean_x, mean_n * var_x + var_n * mean_x ** 2)
+
+        def compound_poisson_var(lam, second_moment_x):
+            """Var(S) when N ~ Poisson(lam): lam * E[X**2]."""
+            return lam * second_moment_x
+
+        def aggregate_pmf(freq, sev):
+            """Exact distribution of S by convolution; freq and sev are dicts {value: probability}."""
+            result = {}
+            current = {0: 1}                      # distribution of X_1 + ... + X_n for n = 0
+            for n in range(max(freq) + 1):
+                for s, q in current.items():
+                    result[s] = result.get(s, 0) + freq.get(n, 0) * q
+                current = convolve(current, sev)  # move on to n + 1 claims
+            return result
+      explication:
+        - "Poisson with mean 50, exponential with mean €2,000: $E[S] = 50 \\times 2{,}000 = 100{,}000$ € and $\\mathrm{Var}(S) = 50 \\times 2 \\times 2{,}000^2 = 4 \\times 10^8$, because $E[X^2] = 2 \\times \\theta^2$ for an exponential."
+        - "If the variance of $N$ rises to 100 (overdispersed frequency), $\\mathrm{Var}(S) = 50 \\times 2{,}000^2 + 100 \\times 2{,}000^2 = 6 \\times 10^8$."
+        - "Small example: $P(S = 600) = P(N = 2) \\times 0.5 = 0.1 \\times 0.5 = 0.05$, and $E[S] = E[N] \\times E[X] = 0.4 \\times 300 = 120$, which the convolution recovers."
 
   - titre: "Vocabulary"
     intro: "Tap a card: the French term and a job-interview sentence."

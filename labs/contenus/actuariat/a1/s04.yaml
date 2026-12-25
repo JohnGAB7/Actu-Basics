@@ -469,21 +469,81 @@ etapes:
 
   - type: code
     titre: "À toi de coder"
-    minutes: 8
-    intro: "Écris le corps des trois fonctions, sans IA. Les tests doivent tous passer."
+    minutes: 18
+    intro: >-
+      Tu vas faire calculer par Python l'annuité constante d'un prêt, son tableau d'amortissement et un taux de rendement
+      interne. Si tu n'as jamais codé, lis d'abord le mode d'emploi ci-dessous : tout ce dont tu as besoin y est. Écris
+      sans IA ; les indices sont là si tu bloques.
     fichier: exercices/a1/s04_prets.py
+    enonce:
+      - p: >-
+          Actu-Basics Assurance, une entreprise fictive, prête 10 000 € à 6 % sur 5 ans, remboursés par annuités constantes
+          en fin d'année (étape « À la main ») :
+      - donnees:
+          entetes: ['$L$ (€)', '$i$', '$n$']
+          lignes: [['10 000', '0,06', '5']]
+      - p: >-
+          En Python, un tableau se construit comme une liste de lignes ; chaque ligne est un tuple
+          <code>(année, intérêts, capital remboursé, solde)</code>, ajouté avec <code>.append(...)</code>. Une boucle
+          <code>while condition:</code> recommence tant que la condition est vraie.
+    fonctions:
+      - signature: "level_payment(loan, n, i)"
+        role: "Calcule l'annuité constante $P$ qui rembourse le prêt en $n$ ans."
+        recoit: "Le montant prêté <code>loan</code>, la durée <code>n</code> et le taux <code>i</code>."
+        renvoie: "Le nombre $P = \\frac{L}{a_{\\overline{n}|}}$."
+        exemple: "<code>level_payment(10000, 5, 0.06)</code> renvoie environ <code>2373.96</code>."
+      - signature: "amortization_schedule(loan, n, i)"
+        role: "Construit le tableau d'amortissement, année par année."
+        recoit: "<code>loan</code>, <code>n</code> et <code>i</code>."
+        renvoie: "Une liste de $n$ tuples <code>(année, intérêts, capital remboursé, solde après paiement)</code>."
+        exemple: "La ligne de l'année 3 a des intérêts d'environ <code>380.74</code> et le solde final vaut 0."
+      - signature: "irr(cash_flows, low=-0.99, high=1.0, tol=1e-10)"
+        role: "Trouve le taux $j$ qui annule la valeur actuelle nette des flux, par dichotomie."
+        recoit: "Un dictionnaire <code>{date: montant}</code> et, en option, l'intervalle de recherche et la précision."
+        renvoie: "Le taux de rendement interne $j$."
+        exemple: "<code>irr({0: -1000, 1: 600, 2: 600})</code> renvoie environ <code>0.130662</code>."
+    exemple:
+      texte: >-
+        Deux fonctions proches, entièrement résolues : la valeur actuelle nette d'un dictionnaire de flux au taux $j$, et
+        la racine carrée d'un nombre trouvée par dichotomie, la méthode qu'il faudra appliquer au taux de rendement interne.
+      python: |
+        def npv(cash_flows, j):
+            """Valeur actuelle nette de {date: montant} au taux j."""
+            total = 0
+            for t, amount in cash_flows.items():
+                total = total + amount * (1 + j) ** (-t)
+            return total
+
+        def sqrt_bisection(a, tol=1e-10):
+            """Racine carrée de a >= 1 par dichotomie : on coupe l'intervalle en deux jusqu'à la précision voulue."""
+            low, high = 0, a                 # la racine est entre 0 et a
+            while high - low > tol:          # tant que l'intervalle est trop large
+                mid = (low + high) / 2
+                if mid * mid > a:            # mid est trop grand : la racine est à gauche
+                    high = mid
+                else:                        # sinon, elle est à droite
+                    low = mid
+            return (low + high) / 2
+
+        print(npv({0: -1000, 1: 600, 2: 600}, 0.10))  # 41.32 : positif, le taux de rendement interne dépasse 10 %
+        print(sqrt_bisection(2))                      # 1.41421356...
+      explication:
+        - "La dichotomie garde toujours la racine entre <code>low</code> et <code>high</code> ; chaque tour divise l'intervalle par deux, donc 40 tours environ suffisent pour $10^{-10}$."
+        - "Pour le taux de rendement interne, on remplace <code>mid * mid > a</code> par le signe de la valeur actuelle nette : elle baisse quand le taux monte."
+        - "Une ligne du tableau d'amortissement : intérêts $= i \\times$ solde du début ; capital remboursé $= P -$ intérêts ; nouveau solde $=$ ancien solde $-$ capital remboursé."
+        - "Deux variables se modifient d'un coup : <code>low, high = 0, a</code>."
     depart: |
       def level_payment(loan, n, i):
           """Level payment at the end of each year that repays the loan in n years at rate i."""
-          raise NotImplementedError
+          raise NotImplementedError   # efface cette ligne et écris ton calcul
 
       def amortization_schedule(loan, n, i):
           """List of n tuples (year, interest, principal repaid, balance after payment)."""
-          raise NotImplementedError
+          raise NotImplementedError   # efface cette ligne et écris ton calcul
 
       def irr(cash_flows, low=-0.99, high=1.0, tol=1e-10):
           """Rate j that makes the NPV of {time: amount} zero, by bisection on [low, high]."""
-          raise NotImplementedError
+          raise NotImplementedError   # efface cette ligne et écris ton calcul
     tests:
       - {nom: 'Annuité de 2 373,96 €', expr: "abs(level_payment(10000, 5, 0.06) - 2373.96) < 0.005"}
       - {nom: 'Le tableau a 5 lignes et finit à 0', expr: "len(amortization_schedule(10000, 5, 0.06)) == 5 and abs(amortization_schedule(10000, 5, 0.06)[-1][3]) < 1e-6"}
@@ -493,6 +553,51 @@ etapes:
       - {nom: 'Le taux de rendement interne d''un prêt est son taux', expr: "abs(irr({0: -10000, **{k: level_payment(10000, 5, 0.06) for k in range(1, 6)}}) - 0.06) < 1e-8"}
       - {nom: 'Annuité à taux nul : capital divisé par n', expr: "level_payment(12000, 6, 0.0) == 2000"}
       - {nom: 'Amortissement à taux nul : principal constant et solde final nul', expr: "all(abs(row[1]) < 1e-12 and abs(row[2] - 2000) < 1e-12 for row in amortization_schedule(12000, 6, 0.0)) and abs(amortization_schedule(12000, 6, 0.0)[-1][3]) < 1e-12"}
+    indices:
+      - "<code>level_payment</code> : calcule $a_{\\overline{n}|}$ par une boucle (elle marche aussi à taux nul), puis renvoie <code>loan / a</code>."
+      - "<code>amortization_schedule</code> : pars de <code>balance = loan</code> ; pour chaque année, calcule intérêts, capital et nouveau solde, puis <code>rows.append((year, interest, principal, balance))</code>."
+      - "<code>irr</code> : reprends <code>sqrt_bisection</code> ; si <code>npv(cash_flows, mid) > 0</code>, le taux est trop bas et la solution est à droite : <code>low = mid</code>."
+    solution:
+      python: |
+        def npv(cash_flows, j):
+            total = 0
+            for t, amount in cash_flows.items():
+                total = total + amount * (1 + j) ** (-t)
+            return total
+
+        def level_payment(loan, n, i):
+            """Level payment at the end of each year that repays the loan in n years at rate i."""
+            a = 0
+            for k in range(1, n + 1):
+                a = a + (1 + i) ** (-k)
+            return loan / a
+
+        def amortization_schedule(loan, n, i):
+            """List of n tuples (year, interest, principal repaid, balance after payment)."""
+            payment = level_payment(loan, n, i)
+            balance = loan
+            rows = []
+            for year in range(1, n + 1):
+                interest = i * balance
+                principal = payment - interest
+                balance = balance - principal
+                rows.append((year, interest, principal, balance))
+            return rows
+
+        def irr(cash_flows, low=-0.99, high=1.0, tol=1e-10):
+            """Rate j that makes the NPV of {time: amount} zero, by bisection on [low, high]."""
+            while high - low > tol:
+                mid = (low + high) / 2
+                if npv(cash_flows, mid) > 0:
+                    low = mid
+                else:
+                    high = mid
+            return (low + high) / 2
+      explication:
+        - "<code>level_payment(10000, 5, 0.06)</code> : $a_{\\overline{5}|} \\approx 4{,}21236$, donc $P = 10\\,000 / 4{,}21236 \\approx 2\\,373{,}96$ €."
+        - "Année 3 : solde de début $6\\,345{,}63$ €, intérêts $0{,}06 \\times 6\\,345{,}63 \\approx 380{,}74$ €. Les parts de capital s'additionnent au montant prêté, et le solde final vaut 0."
+        - "<code>irr({0: -1000, 1: 600, 2: 600})</code> : la valeur actuelle nette s'annule vers $13{,}066$ %. Pour un prêt, le taux de rendement interne redonne son taux, 6 %."
+
   - type: vocabulaire
     titre: "Vocabulary"
     minutes: 1

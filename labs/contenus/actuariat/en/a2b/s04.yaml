@@ -326,7 +326,74 @@ etapes:
       $D = F(600) - 0 = 1 - e^{-600/1{,}881.25} = 0.2731$.
 
   - titre: "Your turn to code"
-    intro: "Write the body of the three functions, without AI. All the tests must pass."
+    intro: >-
+      You will have Python compute the expected counts under a Poisson distribution, the chi-square statistic, then the
+      Kolmogorov-Smirnov distance between data and a distribution. If you have never coded, read the user guide below
+      first: everything you need is there. Write without AI; the hints are there if you get stuck.
+    enonce:
+      - p: >-
+          Actu-Basics Insurance, a fictitious company, counted the claims of 1,000 contracts and wants to know whether a
+          Poisson distribution with parameter 0.5 fits, grouping the classes from 3 upwards (“By hand” step):
+      - donnees:
+          entetes: ['$N = 0$', '$N = 1$', '$N = 2$', '$N \ge 3$']
+          lignes: [['610', '300', '70', '20']]
+      - p: >-
+          It also compares its 8 claim amounts with an exponential distribution with mean €1,881.25. In Python, a function
+          can be passed as an argument: <code>lambda x: 1 - math.exp(-x / 1881.25)</code> is a function written in one
+          line, which receives <code>x</code> and returns $F(x)$. <code>sorted(xs)</code> puts a list in increasing order.
+    fonctions:
+      - role: "Computes the expected counts for 0, 1, …, <code>kmax</code> − 1 claims, then one last group for <code>kmax</code> or more."
+        recoit: "The number of contracts <code>n</code>, the parameter <code>lam</code> and <code>kmax</code>."
+        renvoie: "A list of <code>kmax + 1</code> counts, whose sum is $n$."
+        exemple: "<code>poisson_expected(1000, 0.5, 3)</code> returns about <code>[606.53, 303.27, 75.82, 14.39]</code>."
+      - role: "Computes the chi-square statistic."
+        recoit: "The lists of observed and expected counts."
+        renvoie: "The number $\\chi^2 = \\sum \\frac{(O - E)^2}{E}$."
+        exemple: "On the 1,000 contracts, returns about <code>2.6905</code>."
+      - role: "Computes the Kolmogorov-Smirnov distance between the empirical distribution of the data and the function <code>cdf</code>."
+        recoit: "The list of data and a distribution function."
+        renvoie: "The largest gap $D$ between the two distribution functions."
+        exemple: "On the 8 claims against the exponential, returns about <code>0.2731</code>."
+    exemple:
+      texte: >-
+        Two close functions, fully solved: the Poisson distribution (seen in module 2) and the empirical distribution
+        function, the share of the data less than or equal to $x$.
+      python: |
+        import math
+
+        def poisson_pmf(k, lam):
+            return math.exp(-lam) * lam ** k / math.factorial(k)
+
+        def empirical_cdf(xs, x):
+            """Share of the data <= x."""
+            count = 0
+            for value in xs:
+                if value <= x:
+                    count = count + 1
+            return count / len(xs)
+
+        F = lambda x: 1 - math.exp(-x / 1881.25)    # a function in one line
+        xs = [1200, 800, 3500, 600, 2100, 950, 1700, 4200]
+        print(sorted(xs))                # [600, 800, 950, 1200, 1700, 2100, 3500, 4200]
+        print(empirical_cdf(xs, 600), F(600))   # 0.125 and 0.2731...
+        print(1000 * poisson_pmf(0, 0.5))       # 606.53...
+      explication:
+        - "The empirical distribution function steps up by $\\frac{1}{n}$ at each data point. Just before the $i$-th sorted point, it is $\\frac{i - 1}{n}$; just after, $\\frac{i}{n}$."
+        - "The largest gap with $F$ is therefore at a data point: $D = \\max_i \\max\\left(\\frac{i}{n} - F(x_{(i)}),\\; F(x_{(i)}) - \\frac{i - 1}{n}\\right)$."
+        - "Here, at €600: $F(600) \\approx 0.2731$ while the empirical function is 0 just before, hence $D \\approx 0.2731$."
+        - "For the chi-square, the last group “3 or more” receives what is missing to reach $n$: $n$ minus the sum of the other expected counts."
+    depart: |
+      def poisson_expected(n, lam, kmax):
+          """Expected counts for 0, 1, ..., kmax - 1 claims, then one last group for kmax claims or more."""
+          raise NotImplementedError   # delete this line and write your calculation
+
+      def chi_square(observed, expected):
+          """Chi-square statistic: sum of (O - E)**2 / E."""
+          raise NotImplementedError   # delete this line and write your calculation
+
+      def ks_statistic(xs, cdf):
+          """Kolmogorov-Smirnov distance between the empirical distribution of xs and the function cdf."""
+          raise NotImplementedError   # delete this line and write your calculation
     tests:
       - {nom: '606.53 policies expected with no claim'}
       - {nom: 'The expected counts add up to 1,000'}
@@ -334,6 +401,42 @@ etapes:
       - {nom: '$\chi^2 = 0$ if observed = expected'}
       - {nom: 'Kolmogorov-Smirnov: $D = 0.2731$'}
       - {nom: 'A single point in the middle of a uniform distribution: $D = 0.5$'}
+    indices:
+      - "<code>poisson_expected</code>: <code>counts = [n * poisson_pmf(k, lam) for k in range(kmax)]</code>, then <code>counts.append(n - sum(counts))</code>."
+      - "<code>chi_square</code>: <code>for o, e in zip(observed, expected):</code> and add <code>(o - e) ** 2 / e</code>."
+      - "<code>ks_statistic</code>: sort the data; for <code>i, x in enumerate(sorted(xs), 1)</code>, compute <code>cdf(x)</code> and keep the largest of the gaps with <code>i / n</code> and <code>(i - 1) / n</code>."
+    solution:
+      python: |
+        import math
+
+        def poisson_pmf(k, lam):
+            return math.exp(-lam) * lam ** k / math.factorial(k)
+
+        def poisson_expected(n, lam, kmax):
+            """Expected counts for 0, 1, ..., kmax - 1 claims, then one last group for kmax claims or more."""
+            counts = [n * poisson_pmf(k, lam) for k in range(kmax)]
+            counts.append(n - sum(counts))
+            return counts
+
+        def chi_square(observed, expected):
+            """Chi-square statistic: sum of (O - E)**2 / E."""
+            total = 0
+            for o, e in zip(observed, expected):
+                total = total + (o - e) ** 2 / e
+            return total
+
+        def ks_statistic(xs, cdf):
+            """Kolmogorov-Smirnov distance between the empirical distribution of xs and the function cdf."""
+            n = len(xs)
+            d = 0
+            for i, x in enumerate(sorted(xs), 1):
+                f = cdf(x)
+                d = max(d, i / n - f, f - (i - 1) / n)
+            return d
+      explication:
+        - "Expected counts: $1{,}000 \\times e^{-0.5} \\approx 606.53$, then $303.27$ and $75.82$; the last group receives $1{,}000 - 985.61 \\approx 14.39$."
+        - "$\\chi^2 \\approx 0.020 + 0.035 + 0.446 + 2.189 \\approx 2.6905$: the “3 or more” group weighs the most."
+        - "If observed equals expected, each term is zero and $\\chi^2 = 0$: a test checks it."
 
   - titre: "Vocabulary"
     intro: "Tap a card: the French term and a job-interview sentence."
