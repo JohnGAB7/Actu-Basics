@@ -3,7 +3,7 @@
 « Lois du khi-deux, de Student et de Fisher » (EN « Chi-square, Student and Fisher distributions »)
 
 - Durée : 27 min 37 s (FR) et 29 min 13 s (EN).
-- Vidéos (artefacts GitHub, durée de vie limitée) : [français](https://github.com/JohnGAB7/Actu-Basics/actions/runs/51697076914/artifacts/0), [anglais](https://github.com/JohnGAB7/Actu-Basics/actions/runs/51697076914/artifacts/0) ; [les quatre Shorts](https://github.com/JohnGAB7/Actu-Basics/actions/runs/51696256289/artifacts/17812822806) (jusqu'au 24/01/2027).
+- Vidéos (artefacts GitHub, durée de vie limitée) : [français](https://github.com/JohnGAB7/Actu-Basics/actions/runs/51697076914/artifacts/17818522243), [anglais](https://github.com/JohnGAB7/Actu-Basics/actions/runs/51697076914/artifacts/17818535995) ; [les quatre Shorts](https://github.com/JohnGAB7/Actu-Basics/actions/runs/51696256289/artifacts/17812822806) (jusqu'au 24/01/2027).
 - Fiches-résumé PDF : `docs/fiches/2026-12-manga-stat-34-khi-deux-student-fisher-fr.pdf` et `-en.pdf` (en ligne après la fusion de la PR 323).
 - Date : fixée par le fil Diffusion, après la vidéo 33 « Erreur standard et marge d'erreur d'un sondage ». Un Short ne sort jamais avant sa vidéo longue (DEC-111).
 

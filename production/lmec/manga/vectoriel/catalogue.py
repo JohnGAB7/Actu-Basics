@@ -867,3 +867,7 @@ def parabole_signe(d: dict) -> int:
 
 
 ANIMATIONS.update({f.__name__: f for f in (carre_complete, paraboles_discriminant, parabole_signe)})
+
+from .catalogue_sondages import SONDAGES  # noqa: E402  (erreur standard et marge d'erreur : fichier à part)
+
+ANIMATIONS.update(SONDAGES)
