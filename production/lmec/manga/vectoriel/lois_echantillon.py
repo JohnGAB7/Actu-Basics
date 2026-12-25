@@ -87,6 +87,12 @@ def carres_normales(o, d):
         cibles.append(o.px(cx + cote / 2, bas - cote / 2))
         legendes.append((cx + cote / 2, bas - cote / 2, cote, z * z))
         cx += cote + 60
+    ordre = sorted(range(len(zs)), key=lambda i: zs[i])                  # deux valeurs proches : on écarte leurs étiquettes
+    for i, j in zip(ordre, ordre[1:]):
+        manque = etiq[i].get_right()[0] + o.lg_px(34) - etiq[j].get_left()[0]
+        if manque > 0:
+            etiq[i].shift(mn.LEFT * manque / 2)
+            etiq[j].shift(mn.RIGHT * manque / 2)
     fonds = [mn.RoundedRectangle(corner_radius=o.lg_px(8), width=e.width + o.lg_px(14), height=e.height + o.lg_px(12), color=BLANC,
                                  stroke_width=0, fill_color=BLANC, fill_opacity=1).move_to(e).set_z_index(6) for e in etiq]
     xd = (xc + 3 * u + 60 + x1) / 2
