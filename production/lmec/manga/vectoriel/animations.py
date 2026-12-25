@@ -3184,7 +3184,11 @@ def carres_ecarts(o, d):
     cote = mn.Line(moyen.get_corner(mn.DL), moyen.get_corner(mn.DR), color=ALERTE, stroke_width=16).set_z_index(5)
     unite = d.get("unite", "")
     fin = rf"\sigma=\sqrt{{{tex(court(s * s, lg))}}}{egal(s)}{tex(court(s, lg))}" + (rf"\ \mathrm{{{unite}}}" if unite else "")
-    l3 = o.carte(o.formule(fin, taille=88), fond=OR, marge=18).move_to(o.px(cx, y0 + 345 + c + 100))
+    l3 = o.carte(o.formule(fin, taille=88), fond=OR, marge=18)
+    libre = 2 * (x1 - 24 - cx)                                            # la carte reste entière dans la case
+    if l3.width > o.lg_px(libre):
+        l3.scale_to_fit_width(o.lg_px(libre))
+    l3.move_to(o.px(cx, y0 + 345 + c + 100))
 
     def e_points():
         return o.Suite([[mn.Create(ligne), mn.FadeIn(lm)], [mn.LaggedStart(*[mn.FadeIn(mn.VGroup(p, t), shift=mn.DOWN * 0.3) for p, t in zip(dots, noms)], lag_ratio=0.2)], 0.5])

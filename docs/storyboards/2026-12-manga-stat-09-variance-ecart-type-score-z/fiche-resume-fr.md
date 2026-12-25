@@ -18,8 +18,8 @@ Parcours statistique, vidéo 9 · Compétences S2.08 et S2.10 · Prérequis : vi
 ## 2. Calculer vite et changer d'unité
 
 - **Formule de calcul** : σ² = (moyenne des carrés) − (carré de la moyenne) = (1/n) × Σxᵢ² − x̄².
-- **Tableau d'effectifs** : σ² = (1/n) × Σnⱼxⱼ² − x̄².
-- **Si y = ax + b** : ȳ = ax̄ + b, σ(y) = |a| × σ(x), variance multipliée par a². Le nombre b n'a aucun effet.
+- **Tableau d'effectifs** : σ² = (1/n) × Σ(nⱼ × xⱼ²) − x̄².
+- **Si y = a × x + b** : ȳ = a × x̄ + b, σ(y) = |a| × σ(x), variance multipliée par a². Le nombre b n'a aucun effet.
 
 ## 3. Score z
 
