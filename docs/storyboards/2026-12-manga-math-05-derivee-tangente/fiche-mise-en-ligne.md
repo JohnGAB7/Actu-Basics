@@ -4,7 +4,7 @@
 
 - État : brouillon, non validé par JG ; aucun lot de publication créé.
 - Durée : 24 min 14 s (FR) et 26 min 02 s (EN).
-- Vidéos (vidéo, sous-titres, miniature) : artefacts `apercu-664-2026-12-manga-math-05-derivee-tangente-fr` et `-en` du [rendu 51701640265](https://github.com/JohnGAB7/Actu-Basics/actions/runs/51701640265), gardés jusqu'au 08/01/2027. **Ne pas utiliser le rendu 51658347129** (formule en partie cachée dans l'exercice de synthèse).
+- Vidéos (vidéo, sous-titres, miniature) : artefacts [FR](https://github.com/JohnGAB7/Actu-Basics/actions/runs/51701640265/artifacts/17820229472) et [EN](https://github.com/JohnGAB7/Actu-Basics/actions/runs/51701640265/artifacts/17820704458) du [rendu 51701640265](https://github.com/JohnGAB7/Actu-Basics/actions/runs/51701640265), gardés jusqu'au 08/01/2027. **Ne pas utiliser le rendu 51658347129** (formule en partie cachée dans l'exercice de synthèse).
 - Shorts : artefact [`shorts-2026-12-manga-math-05-derivee-tangente`](https://github.com/JohnGAB7/Actu-Basics/actions/runs/51700307338/artifacts/17815800602) du run 51700307338, gardé jusqu'au 24/01/2027.
 - Fiches-résumé PDF : `docs/fiches/2026-12-manga-math-05-derivee-tangente-fr.pdf` et `-en.pdf`.
 - Date : fixée par le fil Diffusion, après les vidéos 1 à 4 du parcours : la leçon s'appuie sur les limites de la vidéo 4. Un Short ne sort jamais avant sa vidéo longue (DEC-111).

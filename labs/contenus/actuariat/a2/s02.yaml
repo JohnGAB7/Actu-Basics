@@ -4,13 +4,16 @@ id: a2/s02
 module: a2
 titre: "Nombre de sinistres : binomiale et Poisson"
 en: "Claim counts: binomial and Poisson"
-duree: 30
+duree: 48
 
 actu_basics:
   episode: "A2 · Probability for insurance"
-  statut: "à proposer"
+  statut: "vidéo manga programmée sur YouTube le 28/12/2026 (FR 15 h, EN 21 h, heure de Bruxelles)"
   accroche_fr: "Combien de sinistres l'an prochain ? Une loi, pas un chiffre."
   accroche_en: "How many claims next year? A distribution, not a number."
+  videos:
+    - {id: "XDc6TgT9BxQ", langue: fr, titre: "Nombre de sinistres : loi binomiale et loi de Poisson, espérance et variance", duree: "21:12", sortie: "2026-12-28T15:00:00+01:00"}
+    - {id: "-UVXtVJlNgc", langue: en, titre: "Number of claims: binomial and Poisson distributions, mean and variance", duree: "22:50", sortie: "2026-12-28T21:00:00+01:00"}
 
 fiche:
   statut: prete
@@ -325,11 +328,12 @@ etapes:
             L'ordre inverse donnerait une variance négative, ce qui est impossible.
 
   - type: video
-    titre: "L'intuition en vidéo"
-    minutes: 3
+    titre: "La vidéo de la séance"
+    minutes: 21
     texte: >-
-      Ce thème n'a pas encore sa leçon Actu-Basics. Elle montrera pourquoi l'assureur ne prévoit pas « 3 sinistres »,
-      mais une loi : 0, 1, 2… chacun avec sa probabilité.
+      Toute la séance en une vidéo Actu-Basics (Parcours actuariel 9) : pourquoi l'assureur ne prévoit pas « 3 sinistres »
+      mais une loi, puis la loi binomiale et la loi de Poisson, leur espérance et leur variance, avec les démonstrations
+      écrites pas à pas et des exercices corrigés. Regarde-la en entier avant le rappel.
 
   - type: rappel
     titre: "Le rappel"
@@ -435,23 +439,78 @@ etapes:
 
   - type: code
     titre: "À toi de coder"
-    minutes: 8
-    intro: "Écris le corps des trois fonctions, sans IA. Les tests doivent tous passer."
+    minutes: 15
+    intro: >-
+      Tu vas faire calculer par Python les probabilités d'une loi de Poisson et d'une loi binomiale, puis l'espérance et
+      la variance de n'importe quelle loi discrète. Si tu n'as jamais codé, lis d'abord le mode d'emploi ci-dessous : tout
+      ce dont tu as besoin y est. Écris sans IA ; les indices sont là si tu bloques.
     fichier: exercices/a2/s02_discretes.py
-    depart: |
-      import math
+    enonce:
+      - p: >-
+          Chez Actu-Basics Assurance, une entreprise fictive, le nombre de sinistres $N$ d'un contrat suit une loi de
+          Poisson de paramètre 0,3, et le nombre $X$ de contrats sinistrés sur 20 suit une binomiale de paramètres 20 et
+          0,05 (étape « À la main ») :
+      - donnees:
+          entetes: ['$\lambda$', '$n$', '$p$']
+          lignes: [['0,3', '20', '0,05']]
+      - p: >-
+          En Python, <code>import math</code> donne <code>math.exp(x)</code> pour $e^x$, <code>math.factorial(k)</code>
+          pour $k!$ et <code>math.comb(n, k)</code> pour $\binom{n}{k}$. Une loi discrète s'écrit comme un dictionnaire
+          <code>{valeur: probabilité}</code>, par exemple <code>{0: 0.7, 1: 0.2, 2: 0.1}</code>.
+    fonctions:
+      - signature: "poisson_pmf(k, lam)"
+        role: "Calcule $P(N = k)$ pour $N$ de loi de Poisson de paramètre $\\lambda$."
+        recoit: "L'entier <code>k</code> et le paramètre <code>lam</code>."
+        renvoie: "Le nombre $e^{-\\lambda} \\times \\frac{\\lambda^k}{k!}$."
+        exemple: "<code>poisson_pmf(0, 0.3)</code> renvoie environ <code>0.74082</code>."
+      - signature: "binomial_pmf(k, n, p)"
+        role: "Calcule $P(X = k)$ pour $X$ de loi binomiale de paramètres $n$ et $p$."
+        recoit: "<code>k</code>, <code>n</code> et <code>p</code>."
+        renvoie: "Le nombre $\\binom{n}{k} \\times p^k \\times (1 - p)^{n - k}$."
+        exemple: "<code>binomial_pmf(1, 20, 0.05)</code> renvoie environ <code>0.37735</code>."
+      - signature: "mean_variance(pmf)"
+        role: "Calcule l'espérance et la variance d'une loi discrète."
+        recoit: "Un dictionnaire <code>{valeur: probabilité}</code>."
+        renvoie: "Le couple <code>(E[X], Var(X))</code>, avec $\\mathrm{Var}(X) = E[X^2] - E[X]^2$."
+        exemple: "<code>mean_variance({0: 0.7, 1: 0.2, 2: 0.1})</code> renvoie environ <code>(0.4, 0.44)</code>."
+    exemple:
+      texte: >-
+        Deux fonctions proches, entièrement résolues : la loi géométrique $P(K = k) = (1 - p)^k \times p$ (le nombre
+        d'années sans sinistre avant le premier), et l'espérance seule d'une loi donnée en dictionnaire.
+      python: |
+        import math
 
+        def geometric_pmf(k, p):
+            """P(K = k) : k échecs, puis un premier succès de probabilité p."""
+            return (1 - p) ** k * p
+
+        def mean(pmf):
+            """E[X] = somme des valeur × probabilité."""
+            total = 0
+            for value, prob in pmf.items():     # chaque couple (valeur, probabilité)
+                total = total + value * prob
+            return total
+
+        print(geometric_pmf(2, 0.5))            # 0.125
+        print(mean({0: 0.7, 1: 0.2, 2: 0.1}))   # 0.4
+        print(math.exp(-0.3), math.factorial(4), math.comb(5, 2))  # 0.7408... 24 10
+        print({k: geometric_pmf(k, 0.5) for k in range(3)})        # {0: 0.5, 1: 0.25, 2: 0.125}
+      explication:
+        - "<code>pmf.items()</code> donne chaque valeur avec sa probabilité : on les multiplie, puis on additionne."
+        - "<code>{k: ... for k in range(3)}</code> construit un dictionnaire en une ligne : c'est ainsi que les tests fabriquent la loi binomiale complète."
+        - "Pour la variance, on calcule aussi $E[X^2]$ (même boucle avec <code>value ** 2</code>), puis $E[X^2] - E[X]^2$ ; cette formule vient du développement de $E[(X - \\mu)^2] = E[X^2] - 2\\mu \\times E[X] + \\mu^2$ avec $E[X] = \\mu$."
+    depart: |
       def poisson_pmf(k, lam):
           """P(N = k) for N ~ Poisson(lam)."""
-          raise NotImplementedError
+          raise NotImplementedError   # efface cette ligne et écris ton calcul
 
       def binomial_pmf(k, n, p):
           """P(X = k) for X ~ Binomial(n, p)."""
-          raise NotImplementedError
+          raise NotImplementedError   # efface cette ligne et écris ton calcul
 
       def mean_variance(pmf):
           """(E[X], Var(X)) for a dict {value: probability}."""
-          raise NotImplementedError
+          raise NotImplementedError   # efface cette ligne et écris ton calcul
     tests:
       - {nom: 'Poisson(0,3) : $P(N = 0) = 0{,}74082$', expr: "abs(poisson_pmf(0, 0.3) - 0.74082) < 0.00001"}
       - {nom: 'Les probabilités de Poisson somment à 1', expr: "abs(sum(poisson_pmf(k, 4) for k in range(60)) - 1) < 1e-12"}
@@ -459,6 +518,34 @@ etapes:
       - {nom: 'Moyenne binomiale : $np$', expr: "abs(mean_variance({k: binomial_pmf(k, 20, 0.05) for k in range(21)})[0] - 1) < 1e-12"}
       - {nom: 'Variance binomiale : $np(1-p)$', expr: "abs(mean_variance({k: binomial_pmf(k, 20, 0.05) for k in range(21)})[1] - 0.95) < 1e-12"}
       - {nom: 'Loi 0,7 / 0,2 / 0,1 : moyenne 0,4 et variance 0,44', expr: "all(abs(a - b) < 1e-12 for a, b in zip(mean_variance({0: 0.7, 1: 0.2, 2: 0.1}), (0.4, 0.44)))"}
+    indices:
+      - "<code>poisson_pmf</code> : <code>math.exp(-lam) * lam ** k / math.factorial(k)</code>, sans oublier <code>import math</code> en haut du fichier."
+      - "<code>binomial_pmf</code> : <code>math.comb(n, k) * p ** k * (1 - p) ** (n - k)</code>."
+      - "<code>mean_variance</code> : reprends <code>mean</code> pour $E[X]$, fais la même boucle avec <code>value ** 2</code> pour $E[X^2]$, puis renvoie <code>(m, m2 - m ** 2)</code>."
+    solution:
+      python: |
+        import math
+
+        def poisson_pmf(k, lam):
+            """P(N = k) for N ~ Poisson(lam)."""
+            return math.exp(-lam) * lam ** k / math.factorial(k)
+
+        def binomial_pmf(k, n, p):
+            """P(X = k) for X ~ Binomial(n, p)."""
+            return math.comb(n, k) * p ** k * (1 - p) ** (n - k)
+
+        def mean_variance(pmf):
+            """(E[X], Var(X)) for a dict {value: probability}."""
+            m = 0
+            m2 = 0
+            for value, prob in pmf.items():
+                m = m + value * prob
+                m2 = m2 + value ** 2 * prob
+            return (m, m2 - m ** 2)
+      explication:
+        - "<code>poisson_pmf(0, 0.3)</code> : $e^{-0{,}3} \\times \\frac{0{,}3^0}{0!} = e^{-0{,}3} \\approx 0{,}74082$, car $0{,}3^0 = 1$ et $0! = 1$."
+        - "<code>binomial_pmf(1, 20, 0.05)</code> : $20 \\times 0{,}05 \\times 0{,}95^{19} \\approx 0{,}37735$."
+        - "Pour la binomiale complète, <code>mean_variance</code> redonne $n \\times p = 1$ et $n \\times p \\times (1 - p) = 0{,}95$ : les tests le vérifient."
 
   - type: vocabulaire
     titre: "Vocabulary"
