@@ -1,0 +1,561 @@
+# Parcours probabilités, vidéo 26 (suite proposée le 24/12/2026 après la vidéo 20, réservée sur l'issue #88) :
+# « Problèmes de synthèse type examen P (2) ».
+# Écrite le 25/12/2026 par le fil « Produire la suite du Parcours probabilités ». Validée d'office une fois bien
+# produite (DEC-101).
+# Compétences : résoudre en temps limité des problèmes à choix multiples de type examen P sur les vidéos 21 à 25
+# (binomiale négative, hypergéométrique, lois gamma et bêta, taux de panne, convolution, loi normale à deux
+# dimensions), avec la méthode en quatre étapes de la vidéo 20. Rien de nouveau n'est enseigné : chaque outil
+# renvoie à sa vidéo.
+# Format étudiant : méthode rappelée d'abord, puis 7 problèmes corrigés pas à pas en 3 manches, erreur fréquente,
+# synthèse = accroche (DEC-067), résumé, question au public, appel à l'action au tutoiement, salutations et suite
+# (DEC-057).
+# Signe de multiplication : × ou point selon ce qui convient le mieux (JG, 24/12/2026).
+# Montants fictifs. Actu-Basics Assurance / Insurance : entreprise fictive, annoncée comme telle.
+# Images : toutes déjà dans la banque (DEC-055) : plan animé kiosque-matin ; décors salle-de-classe, bibliotheque,
+# bureau-assurance ; objets chronometre, dossiers-sinistres, detecteur-fumee, calculatrice. Sons : rue-matin,
+# bureau, salle-de-classe.
+# Animations vectorielles : taux_panne (vidéo 25) et densite_aire, loi bêta (vidéo 22).
+id: 2026-12-manga-proba-26-problemes-synthese-examen-p-2
+type_fiche: manga
+langues: [fr, en]
+competence:
+  fr: "Résoudre en temps limité des problèmes de type examen P sur les lois discrètes et continues avancées, la survie et les lois à deux variables"
+  en: "Solve timed Exam P style problems on advanced discrete and continuous distributions, survival and two-variable distributions"
+validation:
+  statut: brouillon
+
+editions:
+  fr:
+    titre: "Problèmes de synthèse type examen P (2) : 7 questions corrigées | Parcours probabilités 26"
+    miniature: "EXAMEN P : ROUND 2"
+    description: >-
+      Vingt-sixième épisode du Parcours probabilités, du niveau bac jusqu'aux examens d'actuariat. Deux réparations
+      successives durent chacune en moyenne deux heures : quelle chance que l'ensemble dépasse six heures ? Sept
+      problèmes à choix multiples de type examen P, chronométrés, sur tout ce que tu as appris depuis la vidéo 21 :
+      binomiale négative, loi hypergéométrique, lois gamma et bêta, taux de panne, convolution et loi normale à deux
+      dimensions. Chaque correction suit la méthode en quatre étapes et renvoie à la vidéo à revoir. Exemples chez
+      Actu-Basics Assurance, une entreprise fictive. Calculs écrits à la main, courbes animées, piège fréquent
+      démonté. J'ai construit ce cours pour qu'un élève de terminale puisse aller, marche après marche, jusqu'à
+      l'examen P des actuaires.
+    hashtags: ["#probabilites", "#examenP", "#revision", "#actuariat", "#QCM"]
+  en:
+    titre: "Exam P style mixed problems (2): 7 solved questions | Probability path 26"
+    miniature: "EXAM P: ROUND 2"
+    description: >-
+      Twenty-sixth episode of the Probability path, from high school to actuarial exams. Two successive repairs
+      each last two hours on average: what is the chance that the whole job exceeds six hours? Seven timed Exam P
+      style multiple-choice problems on everything you have learned since video 21: negative binomial,
+      hypergeometric distribution, gamma and beta distributions, hazard rates, convolution and the bivariate normal
+      distribution. Each solution follows the four-step method and points to the video to review. Examples at
+      Actu-Basics Insurance, a fictional company. Handwritten computations, animated curves, a common trap taken
+      apart. I built this course so that a high school student can climb, step by step, all the way to the
+      actuarial Exam P.
+    hashtags: ["#probability", "#SOAExamP", "#review", "#actuarial", "#MCQ"]
+
+pages:
+  # ------------------------------------------------------------------ ouverture
+  - type: scene
+    decor_video: kiosque-matin
+    ambiance: rue-matin
+    bruitages: [{nom: jingle, a: [-1, 0.0], volume: 2.5}]
+    pause_debut: 3.0
+    opacite_decor: 0.65
+    profondeur: 30
+    objets: [{nom: chronometre, x: 960, y: 650, hauteur: 180, anim: trace, a: [1, 0.2]}, {nom: calculatrice, x: 1150, y: 660, hauteur: 160, anim: trace, a: [1, 0.6]}]
+    persos: [{nom: john-presente, x: 330, hauteur: 560}, {nom: marvette-reflechie, x: 1600, hauteur: 560, a: [1, 0.0]}]
+    bulles:
+      - {texte: {fr: "Plus de six heures ?", en: "More than six hours?"}, x: 1280, y: 230, largeur: 400, a: [2, 0.2], queue: [0.8, 1.2]}
+    cartouche: {texte: {fr: "Deux réparations successives, indépendantes, de durées exponentielles de moyenne 2 heures. Loi de la durée totale ? Probabilité qu'elle dépasse 6 heures ?", en: "Two successive independent repairs, with exponential durations of mean 2 hours. Distribution of the total time? Probability that it exceeds 6 hours?"}, a: [3, 0.3]}
+    voix:
+      fr: ["Bonjour et bienvenue dans le Parcours probabilités d'Actu-Basics ! Voici la vingt-sixième vidéo du parcours, une deuxième série de problèmes de synthèse de type examen P.",
+           "Chez Actu-Basics Assurance, une entreprise fictive, un sinistre demande deux réparations successives. Chacune dure en moyenne deux heures, selon une loi exponentielle, et les deux durées sont indépendantes.",
+           "Marvette doit promettre un délai au client. Six heures, est-ce prudent ? Il lui faut la loi de la durée totale, et pas seulement sa moyenne.",
+           "À la fin de cette vidéo, tu sauras résoudre cette question d'examen. Quelle est la loi de la durée totale des deux réparations ? Et quelle est la probabilité qu'elle dépasse six heures ?"]
+      en: ["Hello and welcome to the Actu-Basics Probability path! This is the twenty-sixth video of the path, a second set of Exam P style review problems.",
+           "At Actu-Basics Insurance, a fictional company, a claim requires two successive repairs. Each lasts two hours on average, following an exponential distribution, and the two durations are independent.",
+           "Marvette must promise a deadline to the client. Is six hours safe? She needs the distribution of the total time, not only its mean.",
+           "By the end of this video, you will solve this exam question. What is the distribution of the total time of the two repairs? And what is the probability that it exceeds six hours?"]
+
+  - type: scene
+    decor: bibliotheque
+    opacite_decor: 0.35
+    persos: [{nom: cubo-face, x: 960, hauteur: 520}]
+    bulles: [{texte: {fr: "Prérequis : vidéos 20 à 25 !", en: "Prerequisites: videos 20 to 25!"}, x: 960, y: 230, largeur: 680, a: [0, 0.2]}]
+    voix:
+      fr: ["Cet épisode n'enseigne rien de nouveau. Il reprend la méthode de la vidéo vingt et les outils des vidéos vingt et un à vingt-cinq. À chaque problème, nous dirons quelle vidéo revoir si tu bloques."]
+      en: ["This episode teaches nothing new. It uses the method of video twenty and the tools of videos twenty-one to twenty-five. For each problem, we will say which video to review if you get stuck."]
+
+  - type: scene
+    titre: {fr: "AU PROGRAMME", en: "WHAT YOU WILL LEARN"}
+    x_liste: 880
+    liste:
+      - {texte: {fr: "Manche 1 : lois discrètes", en: "Round 1: discrete distributions"}, a: [1, 0.0]}
+      - {texte: {fr: "Manche 2 : lois continues et survie", en: "Round 2: continuous distributions and survival"}, a: [2, 0.0]}
+      - {texte: {fr: "Manche 3 : deux variables", en: "Round 3: two variables"}, a: [3, 0.0]}
+    persos: [{nom: cubo-tableau, x: 370, hauteur: 340}]
+    voix:
+      fr: ["Voici le programme de cet entraînement, en trois manches.",
+           "Manche un, deux problèmes sur les lois discrètes de la vidéo vingt et un.",
+           "Manche deux, trois problèmes sur les lois continues et la survie, vidéos vingt-deux et vingt-cinq.",
+           "Manche trois, deux problèmes à deux variables, vidéos vingt-trois et vingt-quatre."]
+      en: ["Here is the plan for this training, in three rounds.",
+           "Round one, two problems on the discrete distributions of video twenty-one.",
+           "Round two, three problems on continuous distributions and survival, videos twenty-two and twenty-five.",
+           "Round three, two problems with two variables, videos twenty-three and twenty-four."]
+
+  - type: scene
+    titre: {fr: "LA MÉTHODE", en: "THE METHOD"}
+    x_liste: 880
+    liste:
+      - {texte: {fr: "Nommer les variables et leurs lois", en: "Name the variables and their distributions"}, a: [1, 0.0]}
+      - {texte: {fr: "Écrire ce qu'on cherche en symboles", en: "Write what is asked in symbols"}, a: [2, 0.0]}
+      - {texte: {fr: "Choisir l'outil et calculer", en: "Choose the tool and compute"}, a: [3, 0.0]}
+      - {texte: {fr: "Vérifier l'ordre de grandeur", en: "Check the order of magnitude"}, a: [4, 0.0]}
+    persos: [{nom: john-prof-presente, x: 370, hauteur: 520}]
+    voix:
+      fr: ["Rappelons la méthode de la vidéo vingt, à suivre à chaque question.",
+           "Un, nommer les variables et reconnaître leurs lois.",
+           "Deux, écrire en symboles ce que l'on cherche.",
+           "Trois, choisir l'outil et calculer, sans sauter d'étape.",
+           "Quatre, vérifier que le résultat a un ordre de grandeur raisonnable, puis comparer aux choix proposés."]
+      en: ["Let us recall the method of video twenty, to follow for every question.",
+           "One, name the variables and recognise their distributions.",
+           "Two, write in symbols what is asked.",
+           "Three, choose the tool and compute, without skipping a step.",
+           "Four, check that the result has a reasonable order of magnitude, then compare with the choices."]
+
+  # ------------------------------------------------------------------ manche 1
+  - type: scene
+    titre: {fr: "MANCHE 1", en: "ROUND 1"}
+    sous_titre: {fr: "lois discrètes", en: "discrete distributions"}
+    decor: salle-de-classe
+    decor_trace: true
+    ambiance: salle-de-classe
+    profondeur: 24
+    objets: [{nom: dossiers-sinistres, x: 1000, y: 690, hauteur: 160, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: john-prof-presente, x: 330, hauteur: 560}, {nom: lina-reflechie, x: 1600, hauteur: 540, a: [1, 0.0]}]
+    bulles: [{texte: {fr: "Avec ou sans remise ?", en: "With or without replacement?"}, x: 1280, y: 240, largeur: 400, a: [1, 0.2]}]
+    voix:
+      fr: ["Manche un, les lois discrètes. En classe, John lance le chronomètre.",
+           "Lina connaît déjà le piège principal de cette manche. Il faut savoir quand on s'arrête, et si l'on tire avec ou sans remise."]
+      en: ["Round one, discrete distributions. In class, John starts the stopwatch.",
+           "Lina already knows the main trap of this round. You must know when you stop, and whether you draw with or without replacement."]
+
+  - type: qcm
+    sous_titre: {fr: "problème 1 · binomiale négative (vidéo 21)", en: "problem 1 · negative binomial (video 21)"}
+    pause: 10
+    enonce:
+      fr: "Un expert accepte chaque dossier avec la probabilité 0,4, indépendamment. Probabilité que le 3e dossier accepté soit le 5e examiné ?"
+      en: "An adjuster accepts each file with probability 0.4, independently. Probability that the 3rd accepted file is the 5th one examined?"
+    choix:
+      - {fr: "0,035", en: "0.035"}
+      - {fr: "0,092", en: "0.092"}
+      - {fr: "0,138", en: "0.138"}
+      - {fr: "0,230", en: "0.230"}
+      - {fr: "0,346", en: "0.346"}
+    bonne: 2
+    barrer: [{choix: 0, a: [1, 0.2]}, {choix: 1, a: [1, 0.4]}, {choix: 3, a: [1, 0.6]}, {choix: 4, a: [1, 0.8]}]
+    a_bonne: [2, 0.3]
+    voix:
+      fr: ["Problème un. Un expert accepte chaque dossier avec la probabilité zéro virgule quatre, indépendamment des autres. Quelle est la probabilité que le troisième dossier accepté soit le cinquième examiné ? Mets la vidéo sur pause.",
+           "Méfie-toi du choix zéro virgule deux trois zéro. C'est la probabilité d'exactement trois acceptations en cinq dossiers, sans imposer que le cinquième soit accepté, ce n'est pas la question.",
+           "La bonne réponse est zéro virgule un trois huit. Voyons pourquoi."]
+      en: ["Problem one. An adjuster accepts each file with probability zero point four, independently of the others. What is the probability that the third accepted file is the fifth one examined? Pause the video.",
+           "Beware of the choice zero point two three zero. It is the probability of exactly three acceptances in five files, without forcing the fifth to be accepted, which is not the question.",
+           "The correct answer is zero point one three eight. Let us see why."]
+
+  - type: calcul
+    titre: {fr: "CORRECTION 1", en: "SOLUTION 1"}
+    sous_titre: {fr: "le dernier essai est imposé", en: "the last trial is forced"}
+    taille: 50
+    ecriture: main
+    lignes:
+      - {tex: {fr: '\text{5e accepté : 2 acceptations parmi les 4 premiers}\ \Rightarrow\ \binom{4}{2}=6', en: '\text{5th accepted: 2 acceptances among the first 4}\ \Rightarrow\ \binom{4}{2}=6'}, a: [0, 0.4]}
+      - {tex: {fr: 'P(X=5)=\binom{4}{2}\times 0{,}4^2\times 0{,}6^2\times 0{,}4', en: 'P(X=5)=\binom{4}{2}\times 0.4^2\times 0.6^2\times 0.4'}, a: [1, 0.3]}
+    resultat: {tex: {fr: 'P(X=5)=6\times 0{,}064\times 0{,}36\approx 0{,}138', en: 'P(X=5)=6\times 0.064\times 0.36\approx 0.138'}, a: [2, 0.3]}
+    voix:
+      fr: ["Étape un, on nomme X le rang du troisième dossier accepté. C'est la loi binomiale négative de la vidéo vingt et un, avec r égal à trois et p égal à zéro virgule quatre. Étape deux, on cherche la probabilité que X vaille cinq. Le cinquième dossier doit être accepté, et parmi les quatre premiers, il faut exactement deux acceptations. Il y a quatre parmi deux, soit six, façons de les placer.",
+           "Étape trois, chaque placement a la probabilité zéro virgule quatre au carré, pour les deux acceptations, fois zéro virgule six au carré, pour les deux refus, fois zéro virgule quatre, pour le cinquième dossier accepté.",
+           "Six fois zéro virgule quatre au cube, zéro virgule zéro six quatre, fois zéro virgule trois six, donne environ zéro virgule un trois huit. Étape quatre, c'est une probabilité raisonnable, proche de la réponse c."]
+      en: ["Step one, let X be the rank of the third accepted file. It is the negative binomial distribution of video twenty-one, with r equal to three and p equal to zero point four. Step two, we want the probability that X equals five. The fifth file must be accepted, and among the first four, there must be exactly two acceptances. There are four choose two, that is six, ways to place them.",
+           "Step three, each arrangement has probability zero point four squared, for the two acceptances, times zero point six squared, for the two refusals, times zero point four, for the accepted fifth file.",
+           "Six times zero point four cubed, zero point zero six four, times zero point three six, gives about zero point one three eight. Step four, it is a reasonable probability, matching answer c."]
+
+  - type: erreur
+    titre: {fr: "ERREUR FRÉQUENTE", en: "COMMON MISTAKE"}
+    bulle: {fr: "Cinq parmi trois ?", en: "Five choose three?"}
+    faux: {fr: '\binom{5}{3}\times 0{,}4^3\times 0{,}6^2=0{,}2304', en: '\binom{5}{3}\times 0.4^3\times 0.6^2=0.2304'}
+    explication: {fr: '\text{Le 5e dossier doit être le 3e accepté}', en: '\text{The 5th file must be the 3rd accepted}'}
+    cartouche: {fr: "Avec cinq parmi trois, on compte aussi les cas où le 3e accepté arrive avant le 5e dossier. Le dernier essai est imposé : quatre parmi deux.", en: "With five choose three, we also count cases where the 3rd acceptance comes before the 5th file. The last trial is forced: four choose two."}
+    correction: {fr: '\binom{4}{2}\times 0{,}4^3\times 0{,}6^2\approx 0{,}138', en: '\binom{4}{2}\times 0.4^3\times 0.6^2\approx 0.138'}
+    voix:
+      fr: ["Erreur fréquente, utiliser la loi binomiale au lieu de la binomiale négative. Beaucoup calculent cinq parmi trois, fois zéro virgule quatre au cube, fois zéro virgule six au carré, soit zéro virgule deux trois zéro quatre, l'un des pièges proposés.",
+           "C'est faux. Ce calcul compte aussi les cas où le troisième dossier accepté arrive avant le cinquième, par exemple trois acceptations dès le début. Le dernier essai est imposé, il faut placer seulement deux acceptations parmi les quatre premiers."]
+      en: ["A common mistake is using the binomial distribution instead of the negative binomial. Many compute five choose three, times zero point four cubed, times zero point six squared, that is zero point two three zero four, one of the traps offered.",
+           "It is wrong. This computation also counts the cases where the third accepted file comes before the fifth, for example three acceptances right at the start. The last trial is forced, so we only place two acceptances among the first four."]
+
+  - type: qcm
+    sous_titre: {fr: "problème 2 · hypergéométrique (vidéo 21)", en: "problem 2 · hypergeometric (video 21)"}
+    pause: 10
+    enonce:
+      fr: "Un lot de 20 dossiers contient 5 fraudes. Un contrôleur en tire 4 au hasard, sans remise. Probabilité d'avoir exactement 1 fraude ?"
+      en: "A batch of 20 files contains 5 frauds. An auditor draws 4 at random, without replacement. Probability of exactly 1 fraud?"
+    choix:
+      - {fr: "0,25", en: "0.25"}
+      - {fr: "0,32", en: "0.32"}
+      - {fr: "0,42", en: "0.42"}
+      - {fr: "0,47", en: "0.47"}
+      - {fr: "0,53", en: "0.53"}
+    bonne: 3
+    barrer: [{choix: 0, a: [1, 0.2]}, {choix: 1, a: [1, 0.4]}, {choix: 2, a: [1, 0.6]}, {choix: 4, a: [1, 0.8]}]
+    a_bonne: [2, 0.3]
+    voix:
+      fr: ["Problème deux. Un lot de vingt dossiers contient cinq fraudes. Un contrôleur en tire quatre au hasard, sans remise. Quelle est la probabilité d'avoir exactement une fraude ? Mets la vidéo sur pause.",
+           "Attention au choix zéro virgule quarante-deux. C'est la réponse de la loi binomiale, avec remise, quatre fois zéro virgule vingt-cinq fois zéro virgule soixante-quinze au cube. Ici, il n'y a pas de remise.",
+           "La bonne réponse est zéro virgule quarante-sept. Voyons pourquoi."]
+      en: ["Problem two. A batch of twenty files contains five frauds. An auditor draws four at random, without replacement. What is the probability of exactly one fraud? Pause the video.",
+           "Watch out for the choice zero point four two. It is the binomial answer, with replacement, four times zero point two five times zero point seven five cubed. Here, there is no replacement.",
+           "The correct answer is zero point four seven. Let us see why."]
+
+  - type: calcul
+    titre: {fr: "CORRECTION 2", en: "SOLUTION 2"}
+    sous_titre: {fr: "favorables sur possibles", en: "favourable over possible"}
+    taille: 50
+    ecriture: main
+    lignes:
+      - {tex: {fr: '\text{Possibles : }\binom{20}{4}=4\,845\qquad\text{favorables : }\binom{5}{1}\times\binom{15}{3}=5\times 455=2\,275', en: '\text{Possible: }\binom{20}{4}=4{,}845\qquad\text{favourable: }\binom{5}{1}\times\binom{15}{3}=5\times 455=2{,}275'}, a: [0, 0.4]}
+    resultat: {tex: {fr: 'P(X=1)=\dfrac{2\,275}{4\,845}\approx 0{,}470', en: 'P(X=1)=\dfrac{2{,}275}{4{,}845}\approx 0.470'}, a: [1, 0.3]}
+    voix:
+      fr: ["On nomme X le nombre de fraudes parmi les quatre dossiers tirés. Sans remise, c'est la loi hypergéométrique de la vidéo vingt et un. Les tirages possibles sont les groupes de quatre parmi vingt, soit quatre mille huit cent quarante-cinq. Les tirages favorables prennent une fraude parmi cinq, et trois dossiers honnêtes parmi quinze, soit cinq fois quatre cent cinquante-cinq, deux mille deux cent soixante-quinze.",
+           "La probabilité vaut deux mille deux cent soixante-quinze sur quatre mille huit cent quarante-cinq, environ zéro virgule quatre sept. C'est la réponse d."]
+      en: ["Let X be the number of frauds among the four files drawn. Without replacement, it is the hypergeometric distribution of video twenty-one. The possible draws are the groups of four among twenty, that is four thousand eight hundred and forty-five. The favourable draws take one fraud among five, and three honest files among fifteen, that is five times four hundred and fifty-five, two thousand two hundred and seventy-five.",
+           "The probability is two thousand two hundred and seventy-five over four thousand eight hundred and forty-five, about zero point four seven. It is answer d."]
+
+  # ------------------------------------------------------------------ manche 2
+  - type: scene
+    titre: {fr: "MANCHE 2", en: "ROUND 2"}
+    sous_titre: {fr: "lois continues et survie", en: "continuous distributions and survival"}
+    decor: bureau-assurance
+    decor_trace: true
+    ambiance: bureau
+    profondeur: 24
+    objets: [{nom: detecteur-fumee, x: 1000, y: 690, hauteur: 160, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: andrea-presente, x: 330, hauteur: 560}, {nom: marvette-reflechie, x: 1600, hauteur: 560, a: [1, 0.0]}]
+    bulles: [{texte: {fr: "Reconnaître la loi d'abord !", en: "Recognise the distribution first!"}, x: 1280, y: 240, largeur: 420, a: [1, 0.2]}]
+    voix:
+      fr: ["Manche deux, les lois continues et la survie. Au bureau, Andrea a préparé trois problèmes.",
+           "Son conseil pour cette manche, reconnaître la loi à partir de sa formule avant tout calcul."]
+      en: ["Round two, continuous distributions and survival. At the office, Andrea has prepared three problems.",
+           "Her advice for this round is to recognise the distribution from its formula before any computation."]
+
+  - type: qcm
+    sous_titre: {fr: "problème 3 · loi gamma (vidéo 22)", en: "problem 3 · gamma distribution (video 22)"}
+    pause: 10
+    enonce:
+      fr: "La durée X de traitement d'un dossier, en jours, suit la loi gamma de forme 2 et d'échelle 3. Probabilité que X dépasse 6 jours ?"
+      en: "The processing time X of a file, in days, follows the gamma distribution with shape 2 and scale 3. Probability that X exceeds 6 days?"
+    choix:
+      - {fr: "0,135", en: "0.135"}
+      - {fr: "0,271", en: "0.271"}
+      - {fr: "0,406", en: "0.406"}
+      - {fr: "0,594", en: "0.594"}
+      - {fr: "0,677", en: "0.677"}
+    bonne: 2
+    barrer: [{choix: 0, a: [1, 0.2]}, {choix: 1, a: [1, 0.4]}, {choix: 3, a: [1, 0.6]}, {choix: 4, a: [1, 0.8]}]
+    a_bonne: [2, 0.3]
+    voix:
+      fr: ["Problème trois. La durée de traitement d'un dossier, en jours, suit la loi gamma de forme deux et d'échelle trois. Quelle est la probabilité qu'elle dépasse six jours ? Mets la vidéo sur pause.",
+           "Six jours, c'est exactement la moyenne, forme fois échelle, deux fois trois. Pour une loi étalée vers la droite, dépasser la moyenne a une probabilité inférieure à un demi. Zéro virgule cinq neuf quatre et zéro virgule six sept sept sont trop grands.",
+           "La bonne réponse est zéro virgule quatre zéro six. Voyons pourquoi."]
+      en: ["Problem three. The processing time of a file, in days, follows the gamma distribution with shape two and scale three. What is the probability that it exceeds six days? Pause the video.",
+           "Six days is exactly the mean, shape times scale, two times three. For a distribution skewed to the right, exceeding the mean has a probability below one half. Zero point five nine four and zero point six seven seven are too large.",
+           "The correct answer is zero point four zero six. Let us see why."]
+
+  - type: calcul
+    titre: {fr: "CORRECTION 3", en: "SOLUTION 3"}
+    sous_titre: {fr: "la survie d'une loi gamma à forme entière", en: "survival of a gamma with integer shape"}
+    taille: 50
+    ecriture: main
+    lignes:
+      - {tex: {fr: '\text{Vidéo 22, forme entière 2 : }P(X>x)=e^{-x/\theta}\times\left(1+\dfrac{x}{\theta}\right)', en: '\text{Video 22, integer shape 2: }P(X>x)=e^{-x/\theta}\times\left(1+\dfrac{x}{\theta}\right)'}, a: [0, 0.4]}
+    resultat: {tex: {fr: 'P(X>6)=e^{-2}\times(1+2)=3\times e^{-2}\approx 0{,}406', en: 'P(X>6)=e^{-2}\times(1+2)=3\times e^{-2}\approx 0.406'}, a: [1, 0.3]}
+    voix:
+      fr: ["On nomme X la durée, de loi gamma de forme deux et d'échelle trois. Dans la vidéo vingt-deux, nous avons démontré la survie d'une loi gamma de forme entière. Pour la forme deux, elle vaut e puissance moins x sur thêta, fois un plus x sur thêta.",
+           "Ici, x sur thêta vaut six sur trois, soit deux. La survie vaut e puissance moins deux fois trois, environ zéro virgule quatre zéro six. C'est la réponse c."]
+      en: ["Let X be the time, gamma with shape two and scale three. In video twenty-two, we proved the survival function of a gamma distribution with integer shape. For shape two, it is e to the power minus x over theta, times one plus x over theta.",
+           "Here, x over theta is six over three, that is two. Survival is e to the power minus two times three, about zero point four zero six. It is answer c."]
+
+  - type: qcm
+    sous_titre: {fr: "problème 4 · taux de panne (vidéo 25)", en: "problem 4 · hazard rate (video 25)"}
+    pause: 10
+    enonce:
+      fr: "Le taux de panne d'une pompe est h(t) = 0,04 × t, avec t en années. Probabilité qu'elle fonctionne encore à 5 ans ?"
+      en: "The hazard rate of a pump is h(t) = 0.04 × t, with t in years. Probability that it still works at 5 years?"
+    choix:
+      - {fr: "0,37", en: "0.37"}
+      - {fr: "0,50", en: "0.50"}
+      - {fr: "0,61", en: "0.61"}
+      - {fr: "0,80", en: "0.80"}
+      - {fr: "0,82", en: "0.82"}
+    bonne: 2
+    barrer: [{choix: 0, a: [1, 0.2]}, {choix: 1, a: [1, 0.4]}, {choix: 3, a: [1, 0.6]}, {choix: 4, a: [1, 0.8]}]
+    a_bonne: [2, 0.3]
+    voix:
+      fr: ["Problème quatre. Le taux de panne d'une pompe vaut zéro virgule zéro quatre fois t, avec t en années. Quelle est la probabilité qu'elle fonctionne encore à cinq ans ? Mets la vidéo sur pause.",
+           "Le choix zéro virgule huit vient de l'erreur un moins h de cinq, qui traite le taux comme une probabilité. Le choix zéro virgule huit deux oublie que le taux grandit, il prend h de zéro virgule zéro quatre sur toute la durée.",
+           "La bonne réponse est zéro virgule six un. La correction est animée."]
+      en: ["Problem four. The hazard rate of a pump is zero point zero four times t, with t in years. What is the probability that it still works at five years? Pause the video.",
+           "The choice zero point eight comes from the mistake one minus h of five, which treats the rate as a probability. The choice zero point eight two forgets that the rate grows, it uses zero point zero four over the whole time.",
+           "The correct answer is zero point six one. The solution is animated."]
+
+  - type: vecto
+    titre: {fr: "CORRECTION 4", en: "SOLUTION 4"}
+    sous_titre: {fr: "survie = exp(- aire sous le taux)", en: "survival = exp(- area under the rate)"}
+    animation: taux_panne
+    donnees:
+      taux: {type: lineaire, a: 0, b: 0.04}
+      t: [5]
+      t_max: 15
+    etapes: [[0, 0.3], [1, 0.3], [2, 0.3]]
+    perso: andrea-pouce
+    bulle: {fr: "e puissance -0,5 !", en: "e to the -0.5!"}
+    a_bulle: [2, 0.9]
+    voix:
+      fr: ["On nomme T la durée de vie de la pompe. En bas, son taux de panne, une droite qui part de zéro.",
+           "D'après la vidéo vingt-cinq, la survie vaut e puissance moins l'aire sous le taux. L'aire dorée, de zéro à cinq, est un triangle de base cinq et de hauteur zéro virgule deux. Elle vaut cinq fois zéro virgule deux sur deux, soit zéro virgule cinq.",
+           "La survie à cinq ans vaut e puissance moins zéro virgule cinq, environ zéro virgule six zéro six cinq. C'est la réponse c."]
+      en: ["Let T be the lifetime of the pump. At the bottom, its hazard rate, a straight line starting from zero.",
+           "From video twenty-five, survival is e to the power minus the area under the rate. The gold area, from zero to five, is a triangle with base five and height zero point two. It equals five times zero point two over two, that is zero point five.",
+           "Survival at five years is e to the power minus zero point five, about zero point six zero six five. It is answer c."]
+
+  - type: qcm
+    sous_titre: {fr: "problème 5 · loi bêta (vidéo 22)", en: "problem 5 · beta distribution (video 22)"}
+    pause: 10
+    enonce:
+      fr: "La part X de sinistres réglés en un mois a pour densité f(x) = 12 × x² × (1 - x) sur [0, 1]. Probabilité que X dépasse 0,5 ?"
+      en: "The share X of claims settled within a month has density f(x) = 12 × x² × (1 - x) on [0, 1]. Probability that X exceeds 0.5?"
+    choix:
+      - {fr: "0,3125", en: "0.3125"}
+      - {fr: "0,5000", en: "0.5000"}
+      - {fr: "0,6000", en: "0.6000"}
+      - {fr: "0,6875", en: "0.6875"}
+      - {fr: "0,7500", en: "0.7500"}
+    bonne: 3
+    barrer: [{choix: 0, a: [1, 0.2]}, {choix: 1, a: [1, 0.4]}, {choix: 2, a: [1, 0.6]}, {choix: 4, a: [1, 0.8]}]
+    a_bonne: [2, 0.3]
+    voix:
+      fr: ["Problème cinq. La part de sinistres réglés en un mois a pour densité douze x carré fois un moins x, sur l'intervalle de zéro à un. Quelle est la probabilité qu'elle dépasse un demi ? Mets la vidéo sur pause.",
+           "Zéro virgule six est l'espérance, pas une probabilité. Zéro virgule trois un deux cinq est la probabilité inverse, celle d'être sous un demi.",
+           "La bonne réponse est zéro virgule six huit sept cinq. La correction est animée."]
+      en: ["Problem five. The share of claims settled within a month has density twelve x squared times one minus x, on the interval from zero to one. What is the probability that it exceeds one half? Pause the video.",
+           "Zero point six is the mean, not a probability. Zero point three one two five is the opposite probability, that of being below one half.",
+           "The correct answer is zero point six eight seven five. The solution is animated."]
+
+  - type: vecto
+    titre: {fr: "CORRECTION 5", en: "SOLUTION 5"}
+    sous_titre: {fr: "une loi bêta de paramètres 3 et 2", en: "a beta distribution with parameters 3 and 2"}
+    animation: densite_aire
+    donnees:
+      loi: beta
+      a: 3
+      b: 2
+      intervalle: [0.5, 1]
+    etapes: [[0, 0.3], [1, 0.3], [2, 0.3], [3, 0.3]]
+    perso: marvette-montre
+    bulle: {fr: "Plus de deux chances sur trois !", en: "Over two chances in three!"}
+    a_bulle: [3, 0.9]
+    voix:
+      fr: ["On reconnaît la loi bêta de la vidéo vingt-deux, car le facteur x puissance deux donne a moins un égale deux, donc a vaut trois, et un moins x puissance un donne b égale deux. La constante gamma de cinq sur gamma de trois fois gamma de deux vaut vingt-quatre sur deux, douze. Tout concorde.",
+           "Voici la densité, penchée vers la droite. L'aire totale vaut un.",
+           "La probabilité cherchée est l'aire dorée, de zéro virgule cinq à un. Elle vaut zéro virgule six huit sept cinq. Calculons-la à la main.",
+           "L'espérance vaut a sur a plus b, trois cinquièmes, zéro virgule six. C'était l'un des pièges."]
+      en: ["We recognise the beta distribution of video twenty-two, since the factor x to the power two gives a minus one equals two, so a is three, and one minus x to the power one gives b equals two. The constant gamma of five over gamma of three times gamma of two is twenty-four over two, twelve. Everything matches.",
+           "Here is the density, leaning to the right. The total area is one.",
+           "The probability we want is the gold area, from zero point five to one. It equals zero point six eight seven five. Let us compute it by hand.",
+           "The mean is a over a plus b, three fifths, zero point six. It was one of the traps."]
+
+  - type: calcul
+    titre: {fr: "CORRECTION 5", en: "SOLUTION 5"}
+    sous_titre: {fr: "le calcul à la main", en: "the computation by hand"}
+    taille: 50
+    ecriture: main
+    lignes:
+      - {tex: {fr: '\int_{0{,}5}^{1}(12x^2-12x^3)\,dx=\left[4x^3-3x^4\right]_{0{,}5}^{1}', en: '\int_{0.5}^{1}(12x^2-12x^3)\,dx=\left[4x^3-3x^4\right]_{0.5}^{1}'}, a: [0, 0.4]}
+    resultat: {tex: {fr: '=(4-3)-(0{,}5-0{,}1875)=1-0{,}3125=0{,}6875', en: '=(4-3)-(0.5-0.1875)=1-0.3125=0.6875'}, a: [1, 0.3]}
+    voix:
+      fr: ["On développe la densité, douze x carré moins douze x cube. Une primitive est quatre x cube moins trois x puissance quatre, comme dans la vidéo neuf.",
+           "En un, elle vaut quatre moins trois, soit un. En zéro virgule cinq, elle vaut zéro virgule cinq moins zéro virgule un huit sept cinq, soit zéro virgule trois un deux cinq. La différence vaut zéro virgule six huit sept cinq."]
+      en: ["We expand the density, twelve x squared minus twelve x cubed. An antiderivative is four x cubed minus three x to the power four, as in video nine.",
+           "At one, it equals four minus three, that is one. At zero point five, it equals zero point five minus zero point one eight seven five, that is zero point three one two five. The difference is zero point six eight seven five."]
+
+  # ------------------------------------------------------------------ manche 3
+  - type: scene
+    titre: {fr: "MANCHE 3", en: "ROUND 3"}
+    sous_titre: {fr: "deux variables", en: "two variables"}
+    decor: salle-de-classe
+    decor_trace: true
+    ambiance: salle-de-classe
+    profondeur: 24
+    objets: [{nom: chronometre, x: 1000, y: 700, hauteur: 150, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: john-prof-presente, x: 330, hauteur: 560}, {nom: marvette-reflechie, x: 1600, hauteur: 560, a: [1, 0.0]}]
+    bulles: [{texte: {fr: "Dernière ligne droite !", en: "Final stretch!"}, x: 1280, y: 240, largeur: 380, a: [1, 0.2]}]
+    voix:
+      fr: ["Manche trois, deux variables à la fois. C'est la dernière ligne droite.",
+           "Ici, un dessin ou une formule bien choisie évite souvent une longue intégrale."]
+      en: ["Round three, two variables at once. This is the final stretch.",
+           "Here, a drawing or a well-chosen formula often avoids a long integral."]
+
+  - type: qcm
+    sous_titre: {fr: "problème 6 · somme de deux uniformes (vidéo 23)", en: "problem 6 · sum of two uniforms (video 23)"}
+    pause: 10
+    enonce:
+      fr: "X et Y sont indépendantes, de loi uniforme sur [0, 1]. Probabilité que X + Y dépasse 1,5 ?"
+      en: "X and Y are independent, uniform on [0, 1]. Probability that X + Y exceeds 1.5?"
+    choix:
+      - {fr: "0,125", en: "0.125"}
+      - {fr: "0,250", en: "0.250"}
+      - {fr: "0,375", en: "0.375"}
+      - {fr: "0,500", en: "0.500"}
+      - {fr: "0,750", en: "0.750"}
+    bonne: 0
+    barrer: [{choix: 1, a: [1, 0.2]}, {choix: 2, a: [1, 0.4]}, {choix: 3, a: [1, 0.6]}, {choix: 4, a: [1, 0.8]}]
+    a_bonne: [2, 0.3]
+    voix:
+      fr: ["Problème six. X et Y sont indépendantes, de loi uniforme sur l'intervalle de zéro à un. Quelle est la probabilité que leur somme dépasse un virgule cinq ? Mets la vidéo sur pause.",
+           "Zéro virgule vingt-cinq serait juste si la somme était uniforme sur zéro deux. Mais la densité de la somme est un triangle, vidéo vingt-trois, donc les valeurs extrêmes sont rares.",
+           "La bonne réponse est zéro virgule cent vingt-cinq. Voyons pourquoi."]
+      en: ["Problem six. X and Y are independent, uniform on the interval from zero to one. What is the probability that their sum exceeds one point five? Pause the video.",
+           "Zero point two five would be right if the sum were uniform on zero two. But the density of the sum is a triangle, video twenty-three, so extreme values are rare.",
+           "The correct answer is zero point one two five. Let us see why."]
+
+  - type: calcul
+    titre: {fr: "CORRECTION 6", en: "SOLUTION 6"}
+    sous_titre: {fr: "l'aire du coin du triangle", en: "the area of the corner of the triangle"}
+    taille: 50
+    ecriture: main
+    lignes:
+      - {tex: {fr: '\text{Vidéo 23 : }f_S(s)=2-s\ \text{sur}\ [1\,;2]', en: '\text{Video 23: }f_S(s)=2-s\ \text{on}\ [1,2]'}, a: [0, 0.4]}
+    resultat: {tex: {fr: 'P(S>1{,}5)=\int_{1{,}5}^{2}(2-s)\,ds=\dfrac{0{,}5\times 0{,}5}{2}=0{,}125', en: 'P(S>1.5)=\int_{1.5}^{2}(2-s)\,ds=\dfrac{0.5\times 0.5}{2}=0.125'}, a: [1, 0.3]}
+    voix:
+      fr: ["On nomme S la somme X plus Y. Dans la vidéo vingt-trois, la convolution a donné sa densité en triangle, s sur zéro un, et deux moins s sur un deux.",
+           "La probabilité cherchée est l'aire sous deux moins s, de un virgule cinq à deux. C'est un petit triangle de base zéro virgule cinq et de hauteur zéro virgule cinq. Son aire vaut zéro virgule cinq fois zéro virgule cinq sur deux, soit zéro virgule cent vingt-cinq. C'est la réponse a."]
+      en: ["Let S be the sum X plus Y. In video twenty-three, the convolution gave its triangular density, s on zero one, and two minus s on one two.",
+           "The probability we want is the area under two minus s, from one point five to two. It is a small triangle with base zero point five and height zero point five. Its area is zero point five times zero point five over two, that is zero point one two five. It is answer a."]
+
+  - type: qcm
+    sous_titre: {fr: "problème 7 · normale à deux dimensions (vidéo 24)", en: "problem 7 · bivariate normal (video 24)"}
+    pause: 10
+    enonce:
+      fr: "(X, Y) suit une loi normale à deux dimensions : moyennes 10 et 20, écarts-types 2 et 5, corrélation 0,4.\nProbabilité que Y dépasse 25 sachant X = 13 ?"
+      en: "(X, Y) follows a bivariate normal distribution: means 10 and 20, standard deviations 2 and 5, correlation 0.4.\nProbability that Y exceeds 25 given X = 13?"
+    choix:
+      - {fr: "0,16", en: "0.16"}
+      - {fr: "0,26", en: "0.26"}
+      - {fr: "0,33", en: "0.33"}
+      - {fr: "0,42", en: "0.42"}
+      - {fr: "0,50", en: "0.50"}
+    bonne: 2
+    barrer: [{choix: 0, a: [1, 0.2]}, {choix: 1, a: [1, 0.4]}, {choix: 3, a: [1, 0.6]}, {choix: 4, a: [1, 0.8]}]
+    a_bonne: [2, 0.3]
+    voix:
+      fr: ["Problème sept. Le couple X Y suit une loi normale à deux dimensions, de moyennes dix et vingt, d'écarts-types deux et cinq, et de corrélation zéro virgule quatre. Quelle est la probabilité que Y dépasse vingt-cinq, sachant que X vaut treize ? Mets la vidéo sur pause.",
+           "Zéro virgule seize oublie la condition, c'est la probabilité que Y dépasse vingt-cinq sans rien savoir. Zéro virgule trente-cinq environ, absent ici, viendrait de l'oubli de la baisse de variance.",
+           "La bonne réponse est zéro virgule trente-trois. Voyons pourquoi."]
+      en: ["Problem seven. The pair X Y follows a bivariate normal distribution, with means ten and twenty, standard deviations two and five, and correlation zero point four. What is the probability that Y exceeds twenty-five, given that X equals thirteen? Pause the video.",
+           "Zero point one six ignores the condition, it is the probability that Y exceeds twenty-five knowing nothing. About zero point three five, not offered here, would come from forgetting that the variance drops.",
+           "The correct answer is zero point three three. Let us see why."]
+
+  - type: calcul
+    titre: {fr: "CORRECTION 7", en: "SOLUTION 7"}
+    sous_titre: {fr: "droite de régression et variance réduite", en: "regression line and reduced variance"}
+    taille: 48
+    ecriture: main
+    lignes:
+      - {tex: {fr: 'E(Y\,|\,X=13)=20+0{,}4\times\dfrac{5}{2}\times(13-10)=20+3=23', en: 'E(Y\,|\,X=13)=20+0.4\times\dfrac{5}{2}\times(13-10)=20+3=23'}, a: [0, 0.4]}
+      - {tex: {fr: '\sigma=5\times\sqrt{1-0{,}4^2}=5\times\sqrt{0{,}84}\approx 4{,}58', en: '\sigma=5\times\sqrt{1-0.4^2}=5\times\sqrt{0.84}\approx 4.58'}, a: [1, 0.3]}
+    resultat: {tex: {fr: 'P(Y>25\,|\,X=13)=1-\Phi\left(\dfrac{25-23}{4{,}58}\right)=1-\Phi(0{,}44)\approx 0{,}33', en: 'P(Y>25\,|\,X=13)=1-\Phi\left(\dfrac{25-23}{4.58}\right)=1-\Phi(0.44)\approx 0.33'}, a: [2, 0.3]}
+    voix:
+      fr: ["On utilise la loi conditionnelle démontrée dans la vidéo vingt-quatre. Sachant X égale treize, Y suit une loi normale. Son espérance se lit sur la droite de régression, vingt plus zéro virgule quatre fois cinq sur deux, fois treize moins dix. Zéro virgule quatre fois deux virgule cinq fois trois donne trois, donc vingt-trois.",
+           "Son écart-type vaut cinq fois racine de un moins zéro virgule quatre au carré, cinq fois racine de zéro virgule huit quatre, environ quatre virgule cinq huit.",
+           "On centre et on réduit, vingt-cinq moins vingt-trois sur quatre virgule cinq huit, environ zéro virgule quarante-quatre. La table donne phi de zéro virgule quarante-quatre environ zéro virgule six sept, et la probabilité vaut environ zéro virgule trente-trois. C'est la réponse c."]
+      en: ["We use the conditional distribution proven in video twenty-four. Given X equals thirteen, Y follows a normal distribution. Its mean is read on the regression line, twenty plus zero point four times five over two, times thirteen minus ten. Zero point four times two point five times three gives three, so twenty-three.",
+           "Its standard deviation is five times the square root of one minus zero point four squared, five times the square root of zero point eight four, about four point five eight.",
+           "We standardise, twenty-five minus twenty-three over four point five eight, about zero point four four. The table gives phi of zero point four four about zero point six seven, and the probability is about zero point three three. It is answer c."]
+
+  # ------------------------------------------------------------------ synthèse (question d'ouverture)
+  - type: exercice
+    sous_titre: {fr: "synthèse · type examen", en: "review · exam style"}
+    pause: 8
+    enonce:
+      fr: "Deux réparations indépendantes, exponentielles de moyenne 2 h.\n(a) Loi du total S ? (b) E(S), V(S) ? (c) P(S > 6) ?"
+      en: "Two independent repairs, exponential with mean 2 h.\n(a) Distribution of S? (b) E(S), V(S)? (c) P(S > 6)?"
+    taille: 48
+    lignes:
+      - {tex: {fr: '(a)\ S\sim\text{gamma}(2\,;\,2)\ \ \text{(vidéo 22)}', en: '(a)\ S\sim\text{gamma}(2,\,2)\ \ \text{(video 22)}'}, a: [1, 0.3]}
+      - {tex: '(b)\ E(S)=2\times 2=4\qquad V(S)=2\times 2^2=8', a: [2, 0.2]}
+    resultat: {tex: {fr: '(c)\ P(S>6)=e^{-6/2}\times\left(1+\dfrac{6}{2}\right)=4\times e^{-3}\approx 0{,}199', en: '(c)\ P(S>6)=e^{-6/2}\times\left(1+\dfrac{6}{2}\right)=4\times e^{-3}\approx 0.199'}}
+    voix:
+      fr: ["Exercice de synthèse, c'est la question du début. Deux réparations successives et indépendantes ont des durées exponentielles de moyenne deux heures. Trouve la loi de la durée totale, son espérance et sa variance, puis la probabilité qu'elle dépasse six heures. Mets la vidéo sur pause.",
+           "Pour la question a, dans la vidéo vingt-deux, nous avons démontré qu'une somme de n exponentielles indépendantes de même moyenne thêta suit la loi gamma de forme n et d'échelle thêta. La vidéo vingt-trois l'a confirmé par la convolution. Ici, la durée totale suit la loi gamma de forme deux et d'échelle deux.",
+           "Pour la question b, l'espérance vaut forme fois échelle, deux fois deux, quatre heures. La variance vaut forme fois échelle au carré, deux fois quatre, huit.",
+           "Pour la question c, la survie d'une loi gamma de forme deux vaut e puissance moins x sur thêta, fois un plus x sur thêta. Six sur deux vaut trois, donc la probabilité vaut quatre e puissance moins trois, environ zéro virgule un neuf neuf. Promettre six heures laisse environ une chance sur cinq de retard."]
+      en: ["Review exercise, this is the question from the start. Two successive independent repairs have exponential durations with mean two hours. Find the distribution of the total time, its mean and its variance, then the probability that it exceeds six hours. Pause the video.",
+           "For question a, in video twenty-two, we proved that a sum of n independent exponentials with the same mean theta follows the gamma distribution with shape n and scale theta. Video twenty-three confirmed it with the convolution. Here, the total time follows the gamma distribution with shape two and scale two.",
+           "For question b, the mean is shape times scale, two times two, four hours. The variance is shape times scale squared, two times four, eight.",
+           "For question c, the survival function of a gamma distribution with shape two is e to the power minus x over theta, times one plus x over theta. Six over two is three, so the probability is four e to the power minus three, about zero point one nine nine. Promising six hours leaves about a one in five chance of delay."]
+
+  # ------------------------------------------------------------------ clôture
+  - type: scene
+    titre: {fr: "RÉSUMÉ", en: "SUMMARY"}
+    x_liste: 640
+    liste:
+      - {texte: {fr: "Binomiale négative : le dernier essai est imposé", en: "Negative binomial: the last trial is forced"}, a: [0, 0.3]}
+      - {texte: {fr: "Sans remise : loi hypergéométrique", en: "Without replacement: hypergeometric"}, a: [0, 0.9]}
+      - {texte: {fr: "Reconnaître gamma et bêta à leur formule ; survie = exp(-aire du taux)", en: "Recognise gamma and beta from their formula; survival = exp(-area of the rate)"}, a: [1, 0.2]}
+      - {texte: {fr: "Somme : convolution ; normale à 2 dimensions : droite de régression", en: "Sum: convolution; bivariate normal: regression line"}, a: [2, 0.2]}
+    persos: [{nom: marvette-joie, x: 330, hauteur: 540}]
+    voix:
+      fr: ["Résumons. Pour la binomiale négative, le dernier essai est imposé. Pour un tirage sans remise, c'est la loi hypergéométrique, pas la binomiale.",
+           "Pour les lois continues, on reconnaît d'abord la loi gamma ou bêta à sa formule, et la survie vaut e puissance moins l'aire sous le taux de panne.",
+           "Pour deux variables, la somme passe par la convolution, et la loi normale à deux dimensions par sa droite de régression et sa variance réduite."]
+      en: ["Let us sum up. For the negative binomial, the last trial is forced. For a draw without replacement, it is the hypergeometric distribution, not the binomial.",
+           "For continuous distributions, first recognise the gamma or beta distribution from its formula, and survival is e to the power minus the area under the hazard rate.",
+           "For two variables, the sum goes through the convolution, and the bivariate normal distribution through its regression line and its reduced variance."]
+
+  - type: retenir
+    bruitages: [{nom: jingle, a: [2, 1.0, 0.4], volume: 2.5}]
+    pause_fin: 3.0
+    formule: 'S\sim\text{gamma}(2\,;\,2)\ :\quad P(S>6)=4\times e^{-3}\approx 0{,}199'
+    phrase:
+      fr: "Nommer, écrire, choisir l'outil, vérifier : la même méthode pour tous les problèmes de l'examen P."
+      en: "Name, write, choose the tool, check: the same method for every Exam P problem."
+    bulle: {fr: "Ton score en commentaire !", en: "Your score in the comments!"}
+    suite: {fr: "Suite : le Parcours actuariel, cap sur les examens", en: "Next: the Actuarial path, heading for the exams"}
+    voix:
+      fr: ["À retenir, nommer, écrire, choisir l'outil, vérifier. La même méthode résout tous les problèmes de l'examen P, même ceux qui mêlent plusieurs vidéos.",
+           "Et toi, voici ta question. Combien de problèmes as-tu réussis sur sept, et lequel t'a le plus piégé ? Dis-le en commentaire ! Si cet épisode t'a aidé, clique sur j'aime, partage la vidéo et abonne-toi pour suivre le parcours probabilités.",
+           "Merci d'avoir suivi cet épisode, et bravo d'être allé jusqu'au bout ! La suite naturelle, c'est le Parcours actuariel, cap sur les examens. Merci de m'avoir suivi, et à très bientôt !"]
+      en: ["Key takeaway, name, write, choose the tool, check. The same method solves every Exam P problem, even those that mix several videos.",
+           "Now here is your question. How many problems out of seven did you solve, and which one trapped you the most? Tell us in the comments! If this episode helped you, like the video, share it and subscribe to follow the probability path.",
+           "Thanks for watching this episode, and well done for making it to the end! The natural next step is the Actuarial path, heading for the exams. Thank you for watching, and see you very soon!"]
+
+verifier:
+  - {expression: "comb(4, 2) * 0.4**3 * 0.6**2", attendu: 0.138, tolerance: 0.0005, libelle: "Problème 1"}
+  - {expression: "comb(5, 3) * 0.4**3 * 0.6**2", attendu: 0.2304, tolerance: 0.00005, libelle: "Erreur : binomiale (faux)"}
+  - {expression: "comb(20, 4)", attendu: 4845, tolerance: 0.0000001, libelle: "Problème 2 : possibles"}
+  - {expression: "comb(5, 1) * comb(15, 3)", attendu: 2275, tolerance: 0.0000001, libelle: "Problème 2 : favorables"}
+  - {expression: "comb(5, 1) * comb(15, 3) / comb(20, 4)", attendu: 0.470, tolerance: 0.0005, libelle: "Problème 2"}
+  - {expression: "4 * 0.25 * 0.75**3", attendu: 0.42, tolerance: 0.005, libelle: "Piège : binomiale avec remise"}
+  - {expression: "3 * exp(-2)", attendu: 0.406, tolerance: 0.0005, libelle: "Problème 3"}
+  - {expression: "exp(-0.04 * 5**2 / 2)", attendu: 0.6065, tolerance: 0.00005, libelle: "Problème 4"}
+  - {expression: "exp(-0.04 * 5)", attendu: 0.82, tolerance: 0.005, libelle: "Piège : taux constant 0,04"}
+  - {expression: "1 - 0.04 * 5", attendu: 0.8, tolerance: 0.0000001, libelle: "Piège : 1 - h(5)"}
+  - {expression: "(4 - 3) - (4 * 0.5**3 - 3 * 0.5**4)", attendu: 0.6875, tolerance: 0.0000001, libelle: "Problème 5"}
+  - {expression: "3 / 5", attendu: 0.6, tolerance: 0.0000001, libelle: "Problème 5 : espérance"}
+  - {expression: "0.5 * 0.5 / 2", attendu: 0.125, tolerance: 0.0000001, libelle: "Problème 6"}
+  - {expression: "20 + 0.4 * 5 / 2 * (13 - 10)", attendu: 23, tolerance: 0.0000001, libelle: "Problème 7 : espérance conditionnelle"}
+  - {expression: "5 * sqrt(1 - 0.16)", attendu: 4.58, tolerance: 0.005, libelle: "Problème 7 : écart-type conditionnel"}
+  - {expression: "1 - 0.5 * (1 + erf(2 / (5 * sqrt(0.84)) / sqrt(2)))", attendu: 0.33, tolerance: 0.005, libelle: "Problème 7"}
+  - {expression: "1 - 0.5 * (1 + erf(1 / sqrt(2)))", attendu: 0.16, tolerance: 0.005, libelle: "Piège 7 : sans condition"}
+  - {expression: "1 - 0.5 * (1 + erf(0.4 / sqrt(2)))", attendu: 0.345, tolerance: 0.005, libelle: "Piège 7 : variance non réduite"}
+  - {expression: "4 * exp(-3)", attendu: 0.199, tolerance: 0.0005, libelle: "Synthèse c"}
