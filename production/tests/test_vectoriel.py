@@ -30,6 +30,10 @@ EXEMPLES = {
                                                          {"nom": "b", "p0": 200, "p1": 280, "q0": 40}]}, 3),
     "moyenne_mobile": ({"dates": list("abcdefg"), "valeurs": [12, 18, 15, 21, 24, 18, 27], "ordre": 3,
                         "axe": {"min": 6, "max": 36, "pas": 6}}, 4),
+    "parametre_statistique": ({"nom": "x", "caractere": [0, 1] * 5, "echantillons": [[0, 1, 2], [3, 4, 5]]}, 3),
+    "tous_les_echantillons": ({"valeurs": [2, 4, 6, 8]}, 4),
+    "trois_distributions": ({"probas": [0.5, 0.3, 0.2], "effectifs": [5, 3, 2], "nom": "x"}, 4),
+    "taille_echantillon": ({"probas": [0.5, 0.3, 0.2], "tailles": [1, 4, 25], "tolerance": 0.5, "nom": "x"}, 3),
     "axe_tronque": ({"abscisses": ["2024", "2025"], "valeurs": [142, 148], "tronque": {"min": 140, "max": 150, "pas": 2},
                      "vers_zero": {"min": 0, "max": 150, "pas": 25}}, 5),
     "double_echelle": ({"abscisses": ["2021", "2022", "2023"], "gauche": {"valeurs": [10, 12, 14], "min": 10, "max": 15, "pas": 1},
@@ -229,6 +233,33 @@ def test_moyenne_mobile_centree_efface_un_cycle_et_garde_la_droite():
     serie = [t + saison[i % 4] for i, t in enumerate(tendance)]
     assert moyennes_mobiles(serie, 4) == tendance[2:-2]
     assert moyennes_mobiles([12, 18, 15, 21, 24, 18, 27, 30, 24], 3) == [15, 18, 20, 21, 23, 25, 27]
+
+
+def test_lois_d_echantillonnage_exactes():
+    from lmec.manga.vectoriel.catalogue_echantillonnage import echantillons, loi_moyenne
+    v = [2, 4, 6, 8]
+    assert len(echantillons(v, 2, False)) == 6 and len(echantillons(v, 2, True)) == 16
+    for remise in (False, True):
+        e = echantillons(v, 2, remise)
+        assert sum(sum(x) / 2 for x in e) / len(e) == 5
+    p = [0.20, 0.26, 0.20, 0.15, 0.10, 0.05, 0.04]          # vidéo 32 : chances annoncées par la voix
+    for n, attendu in ((1, 20), (4, 54), (25, 87), (100, 99.8)):
+        loi = loi_moyenne(p, n)
+        assert abs(sum(loi) - 1) < 1e-9 and abs(sum(s * q for s, q in enumerate(loi)) / n - 2) < 1e-9
+        pr = 100 * sum(q for s, q in enumerate(loi) if abs(s / n - 2) <= 0.5 + 1e-9)
+        assert round(pr, 1 if n == 100 else 0) == attendu
+
+
+@pytest.mark.parametrize("nom,donnees", [
+    ("parametre_statistique", {"nom": "x", "caractere": [0, 1] * 5, "echantillons": [[0, 0, 2], [3, 4, 5]]}),
+    ("tous_les_echantillons", {"valeurs": [2, 2, 6]}),
+    ("tous_les_echantillons", {"valeurs": [1, 2, 3, 4, 5], "remise": True}),
+    ("trois_distributions", {"probas": [0.5, 0.3, 0.1], "effectifs": [5, 3, 2], "nom": "x"}),
+    ("taille_echantillon", {"probas": [0.5, 0.3, 0.2], "tailles": [4, 1], "tolerance": 0.5, "nom": "x"}),
+])
+def test_echantillonnage_donnees_refusees(nom, donnees):
+    with pytest.raises(PageInvalide):
+        pages.construire(page(nom, donnees), "fr")
 
 
 def test_plafond_du_score_z():

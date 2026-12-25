@@ -3599,6 +3599,10 @@ from temps import TEMPS  # noqa: E402  (évolutions, indices, moyennes mobiles :
 
 ANIMATIONS.update(TEMPS)
 
+from echantillonnage import ECHANTILLONNAGE  # noqa: E402  (distribution d'échantillonnage : fichier à part)
+
+ANIMATIONS.update(ECHANTILLONNAGE)
+
 from sondages import SONDAGES  # noqa: E402  (erreur standard et marge d'erreur : fichier à part)
 
 ANIMATIONS.update(SONDAGES)
