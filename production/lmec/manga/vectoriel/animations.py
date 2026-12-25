@@ -4105,6 +4105,10 @@ from lois_echantillon import LOIS  # noqa: E402  (lois du khi-deux, de Student e
 
 ANIMATIONS.update(LOIS)
 
+from derivees import DERIVEES  # noqa: E402  (dérivée, Parcours mathématiques 5 : fichier à part)
+
+ANIMATIONS.update(DERIVEES)
+
 from sondage import SONDAGE  # noqa: E402  (non-réponse, calage, grappes, poids de réplication : fichier à part)
 
 ANIMATIONS.update(SONDAGE)

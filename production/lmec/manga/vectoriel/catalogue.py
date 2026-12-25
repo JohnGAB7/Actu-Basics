@@ -890,6 +890,10 @@ from .catalogue_sondages import SONDAGES  # noqa: E402  (erreur standard et marg
 
 ANIMATIONS.update(SONDAGES)
 
+from .catalogue_derivees import DERIVEES  # noqa: E402  (dérivée, Parcours mathématiques 5 : fichier à part)
+
+ANIMATIONS.update(DERIVEES)
+
 from .catalogue_sondage import SONDAGE  # noqa: E402  (non-réponse, calage, grappes, poids de réplication : fichier à part)
 
 ANIMATIONS.update(SONDAGE)
