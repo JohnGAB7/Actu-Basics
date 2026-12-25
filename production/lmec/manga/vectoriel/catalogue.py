@@ -682,6 +682,113 @@ def simpson_droites(d: dict) -> int:
 ANIMATIONS.update({f.__name__: f for f in (mosaique, simpson_droites)})
 
 
+# ---------------------------------------------------------------- outils de calcul 2 (vidéo 12 du Parcours statistique)
+def _dans(ax: dict, *valeurs) -> bool:
+    return all(ax["min"] - 1e-9 <= v <= ax["max"] + 1e-9 for v in valeurs)
+
+
+def droite_repere(d: dict) -> int:
+    """Deux points placés par leurs coordonnées, la droite qui les joint, sa pente en triangle, son ordonnée à
+    l'origine et son équation. Étapes : repère et point A ; point B et droite ; pente ; ordonnée à l'origine."""
+    _exiger(d, "x", "y", "points")
+    _axe(d["x"], "x")
+    _axe(d["y"], "y")
+    if len(d["points"]) != 2 or any(len(p) != 2 for p in d["points"]):
+        raise PageInvalide("vecto droite_repere : deux points [x, y]")
+    (xa, ya), (xb, yb) = d["points"]
+    if xa >= xb or ya == yb:
+        raise PageInvalide("vecto droite_repere : A à gauche de B, à deux hauteurs différentes")
+    b = ya - (yb - ya) / (xb - xa) * xa
+    if not _dans(d["x"], 0, xa, xb) or not _dans(d["y"], ya, yb, b):
+        raise PageInvalide("vecto droite_repere : points ou ordonnée à l'origine hors du repère")
+    return 4
+
+
+def droites_pentes(d: dict) -> int:
+    """Une droite pivote autour de son ordonnée à l'origine : pente positive, nulle, négative. Une étape par pente."""
+    _exiger(d, "x", "y", "b", "pentes")
+    _axe(d["x"], "x")
+    _axe(d["y"], "y")
+    if not 2 <= len(d["pentes"]) <= 3 or not _dans(d["x"], 0, 1) or not _dans(d["y"], d["b"], *[d["b"] + a for a in d["pentes"]]):
+        raise PageInvalide("vecto droites_pentes : 2 ou 3 pentes, le pas de 1 visible dans le repère")
+    return len(d["pentes"])
+
+
+def croissances_comparees(d: dict) -> int:
+    """Ajouter toujours autant (droite) ou multiplier toujours par autant (suite géométrique) : points et tableau.
+    Étapes : suite « + r » ; suite « × q » ; premier rang où la seconde dépasse la première."""
+    _exiger(d, "lineaire", "geometrique", "n", "y")
+    _exiger(d["lineaire"], "u0", "r", "nom")
+    _exiger(d["geometrique"], "u0", "q", "nom")
+    _axe(d["y"], "y")
+    n = d["n"]
+    if not isinstance(n, int) or not 2 <= n <= 10:
+        raise PageInvalide("vecto croissances_comparees : n entier de 2 à 10")
+    vl = [d["lineaire"]["u0"] + d["lineaire"]["r"] * k for k in range(n + 1)]
+    vg = [d["geometrique"]["u0"] * d["geometrique"]["q"] ** k for k in range(n + 1)]
+    if not _dans(d["y"], *vl, *vg):
+        raise PageInvalide("vecto croissances_comparees : valeurs hors de l'axe")
+    if vg[0] >= vl[0] or not any(g > a for a, g in zip(vl, vg)):
+        raise PageInvalide("vecto croissances_comparees : la suite géométrique part en dessous et dépasse l'autre avant n")
+    return 3
+
+
+def somme_geometrique(d: dict) -> int:
+    """Démonstration de 1 + q + … + qⁿ : on multiplie par q, on soustrait, tout s'annule sauf les deux bouts.
+    Étapes : S ; q fois S ; soustraction ; résultat et formule générale."""
+    _exiger(d, "q", "n")
+    if not (isinstance(d["q"], int) and isinstance(d["n"], int) and 2 <= d["q"] <= 5 and 2 <= d["n"] <= 6):
+        raise PageInvalide("vecto somme_geometrique : q entier de 2 à 5, n entier de 2 à 6")
+    return 4
+
+
+def factorielle(d: dict) -> int:
+    """Arbre de tous les ordres de trois objets. Étapes : premier, deuxième, troisième choix ; 3! = 6."""
+    _exiger(d, "objets")
+    if len(d["objets"]) != 3 or len(set(d["objets"])) != 3 or any(len(str(x)) != 1 for x in d["objets"]):
+        raise PageInvalide("vecto factorielle : trois lettres différentes")
+    return 4
+
+
+def nombre_e(d: dict) -> int:
+    """(1 + 1/n)ⁿ en barres, de n = 1 à n grand, et la limite e. `parts` commence par 1, 2.
+    Étapes : n = 1 ; n = 2 ; les autres ; e."""
+    _exiger(d, "parts")
+    p = d["parts"]
+    if p[:2] != [1, 2] or not 3 <= len(p) <= 6 or any(b <= a for a, b in zip(p, p[1:])):
+        raise PageInvalide("vecto nombre_e : 3 à 6 entiers croissants, commençant par 1 et 2")
+    return 4
+
+
+def exp_ln(d: dict) -> int:
+    """Courbe de l'exponentielle et son reflet, le logarithme népérien. Étapes : exponentielle ; reflet ; points
+    qui se correspondent ; équivalence."""
+    return 4
+
+
+def echelle_log(d: dict) -> int:
+    """Une suite géométrique sur une échelle ordinaire, puis sur une échelle logarithmique où elle devient une droite.
+    Étapes : échelle ordinaire ; petites valeurs écrasées ; passage à l'échelle logarithmique ; pente."""
+    _exiger(d, "u0", "q", "n", "y", "decades")
+    _axe(d["y"], "y")
+    dernier = d["u0"] * d["q"] ** d["n"]
+    if d["u0"] < 1 or d["q"] <= 1 or not 4 <= d["n"] <= 8 or not _dans(d["y"], 0, dernier) or dernier > 10 ** d["decades"]:
+        raise PageInvalide("vecto echelle_log : u0 ≥ 1, q > 1, n de 4 à 8, valeurs dans les deux échelles")
+    return 4
+
+
+ANIMATIONS.update({f.__name__: f for f in (droite_repere, droites_pentes, croissances_comparees, somme_geometrique,
+                                           factorielle, nombre_e, exp_ln, echelle_log)})
+
+from .catalogue_temps import TEMPS  # noqa: E402  (évolutions, indices, moyennes mobiles : fichier à part)
+
+ANIMATIONS.update(TEMPS)
+
+from .catalogue_echantillonnage import ECHANTILLONNAGE  # noqa: E402  (distribution d'échantillonnage : fichier à part)
+
+ANIMATIONS.update(ECHANTILLONNAGE)
+
+
 # ---------------------------------------------------------------- Parcours mathématiques 1 (second degré)
 def _trinome(d: dict, *cles) -> None:
     _exiger(d, "x", "y", *cles)
