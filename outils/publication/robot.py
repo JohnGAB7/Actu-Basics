@@ -117,6 +117,10 @@ def message_legende(p: L.Publication) -> str:
 
 ECART_COMPLEMENTS = dt.timedelta(minutes=90)  # le quota YouTube revient à 9 h (Bruxelles)
 ETAPES_YOUTUBE = ("miniature", "sous-titres", "playlist")
+# Compléments ratés refaits seulement pour les sorties proches : le 25/12, les sous-titres des leçons
+# programmées jusqu'à fin janvier ont épuisé le quota du jour en une heure (400 unités chacun).
+HORIZON_COMPLEMENTS = dt.timedelta(days=3)
+QUOTA_YOUTUBE = {"epuise": False}  # mis à vrai au premier « quotaExceeded » d'un passage
 
 
 def completer_youtube(client, d: dict, vid: str, chemins: dict, etapes) -> list[str]:
@@ -231,7 +235,10 @@ def traiter_lot(gh: GitHub, version: dict, maintenant: dt.datetime, essai: bool,
             ratees = etapes_ratees(deja.get("notes")) if p.plateforme == "youtube" else []
             dernier = deja.get("dernier_complement")
             espace = not dernier or maintenant - dt.datetime.fromisoformat(dernier) >= ECART_COMPLEMENTS
+            proche = p.quand - maintenant <= HORIZON_COMPLEMENTS
+            retiree = f"{lot.id}:{p.id}" in annulees
             if deja.get("statut") in ("programmee", "publiee") and ratees and not essai and espace \
+                    and proche and not retiree and not QUOTA_YOUTUBE["epuise"] \
                     and deja.get("essais_complements", 0) < 20:
                 try:  # refaire miniature, sous-titres ou playlist ratés (quota du jour épuisé, etc.)
                     chemins = {n: verifier_fichier(gh, version, lot, n, dossier)
@@ -239,6 +246,8 @@ def traiter_lot(gh: GitHub, version: dict, maintenant: dt.datetime, essai: bool,
                     notes = completer_youtube(fab["youtube"](p.compte), p.donnees, deja["id"], chemins, ratees)
                 except Exception as e:
                     notes = deja.get("notes", []) + [f"complements : {e}"]
+                if any("quotaExceeded" in n for n in notes):
+                    QUOTA_YOUTUBE["epuise"] = True
                 deja.update(notes=notes, essais_complements=deja.get("essais_complements", 0) + 1,
                             dernier_complement=maintenant.isoformat())
                 etat[p.id] = deja
@@ -299,6 +308,7 @@ def traiter_lot(gh: GitHub, version: dict, maintenant: dt.datetime, essai: bool,
 def cmd_publier(gh: GitHub, essai: bool, lot_id: str | None, maintenant=None) -> int:
     maintenant = maintenant or dt.datetime.now(dt.timezone.utc)
     erreurs = 0
+    QUOTA_YOUTUBE["epuise"] = False
     for version in gh.lots():
         if lot_id and version["name"] != f"lot-{lot_id}":
             continue
