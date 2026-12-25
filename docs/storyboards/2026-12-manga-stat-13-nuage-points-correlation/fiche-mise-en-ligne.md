@@ -2,8 +2,8 @@
 
 « Nuage de points et coefficient de corrélation » (EN « Scatter plots and the correlation coefficient »)
 
-- Durée : 24 min 56 s (FR) et 26 min 14 s (EN).
-- Fichiers : bibliothèque, `actu-basics/parcours-statistique/video-13-nuage-points-correlation/` (un zip par langue : vidéo, sous-titres, miniature, fiche-résumé PDF ; `shorts/` : un zip par langue). Artefacts GitHub : [rendu 51524187388](https://github.com/JohnGAB7/Actu-Basics/actions/runs/51524187388), [Shorts 51558141331](https://github.com/JohnGAB7/Actu-Basics/actions/runs/51558141331).
+- Durée : 27 min 19 s (FR) et 28 min 48 s (EN).
+- Fichiers : bibliothèque, `actu-basics/parcours-statistique/video-13-nuage-points-correlation/` (un zip par langue : vidéo, sous-titres, miniature, fiche-résumé PDF ; `shorts/` : un zip par langue). Artefacts GitHub : [rendu 51772365248](https://github.com/JohnGAB7/Actu-Basics/actions/runs/51772365248), [Shorts 51784713202](https://github.com/JohnGAB7/Actu-Basics/actions/runs/51784713202).
 - Fiches-résumé PDF : `docs/fiches/2026-12-manga-stat-13-nuage-points-correlation-fr.pdf` et `-en.pdf`.
 - Date : fixée par le fil Diffusion, après la vidéo 12 « Outils de calcul 2 ». Un Short ne sort jamais avant sa vidéo longue (DEC-111).
 
@@ -39,15 +39,15 @@ Chapitres
 6:29 Chapitre 2 : la covariance
 7:18 Exemples résolus : rectangles et tableau
 9:11 Une formule plus rapide
-10:41 Exercices corrigés 2.1 et 2.2
-12:21 Chapitre 3 : le coefficient de corrélation
-14:00 Lire r en image
-14:45 Démonstration : r est compris entre −1 et 1
-17:11 Deux pièges : la courbe et le point isolé
-18:24 Exercices corrigés 3.1 à 3.3
-21:12 Exercice de synthèse, type examen
-23:25 Résumé
-24:05 À retenir et suite du parcours
+11:19 Exercices corrigés 2.1 et 2.2
+12:59 Chapitre 3 : le coefficient de corrélation
+14:38 Lire r en image
+15:23 Démonstrations : r est compris entre −1 et 1
+19:34 Deux pièges : la courbe et le point isolé
+20:47 Exercices corrigés 3.1 à 3.3
+23:36 Exercice de synthèse, type examen
+25:48 Résumé
+26:28 À retenir et suite du parcours
 
 Fiche-résumé gratuite en PDF : (lien à ajouter quand la fiche sera publiée sur le site)
 
@@ -63,11 +63,11 @@ ACTU-BASICS · Éveiller par les chiffres.
 
 **Écran de fin** (20 dernières secondes) : la playlist « Parcours statistique » (la vidéo 14 dès sa sortie) et « S'abonner ».
 
-**Fiche (carte)** à 14:45 : la vidéo 9 « Variance, écart-type et score z ».
+**Fiche (carte)** à 15:23 : la vidéo 9 « Variance, écart-type et score z ».
 
 **Commentaire épinglé**
 ```
-Exercice type examen : cinq voitures ont parcouru 5, 10, 15, 20 et 25 milliers de km ; leurs sinistres ont coûté 40, 70, 50, 60 et 80 milliers de F CFA. (a) La covariance ? (b) Le coefficient r ? (c) Que devient r si tous les coûts augmentent de 10 % ? Réponds en commentaire, la correction est à 21:54.
+Exercice type examen : cinq voitures ont parcouru 5, 10, 15, 20 et 25 milliers de km ; leurs sinistres ont coûté 40, 70, 50, 60 et 80 milliers de F CFA. (a) La covariance ? (b) Le coefficient r ? (c) Que devient r si tous les coûts augmentent de 10 % ? Réponds en commentaire, la correction est à 24:18.
 ```
 
 **Shorts** (« vidéo associée » réglée sur cette vidéo ; légendes dans `shorts/shorts-fr.md`)
@@ -106,15 +106,15 @@ Chapters
 6:38 Chapter 2: the covariance
 7:29 Worked examples: rectangles and table
 9:26 A faster formula
-11:01 Solved exercises 2.1 and 2.2
-12:46 Chapter 3: the correlation coefficient
-14:34 Reading r in pictures
-15:23 Proof: r lies between −1 and 1
-18:00 Two traps: the curve and the isolated point
-19:17 Solved exercises 3.1 to 3.3
-22:17 Final exercise, exam style
-24:38 Summary
-25:22 Key takeaways and what comes next
+11:39 Solved exercises 2.1 and 2.2
+13:23 Chapter 3: the correlation coefficient
+15:12 Reading r in pictures
+16:01 Proofs: r lies between −1 and 1
+20:34 Two traps: the curve and the isolated point
+21:51 Solved exercises 3.1 to 3.3
+24:52 Final exercise, exam style
+27:12 Summary
+27:56 Key takeaways and what comes next
 
 Free PDF summary sheet: (link to add once published on the website)
 
@@ -130,11 +130,11 @@ ACTU-BASICS · Enlightening through numbers.
 
 **End screen**: the "Statistics path" playlist (video 14 once released) and "Subscribe".
 
-**Card** at 15:23: video 9, on the variance, the standard deviation and the z-score.
+**Card** at 16:01: video 9, on the variance, the standard deviation and the z-score.
 
 **Pinned comment**
 ```
-Exam-style exercise: five cars were driven 5, 10, 15, 20 and 25 thousand km; their claims cost 40, 70, 50, 60 and 80 thousand CFA francs. (a) The covariance? (b) The coefficient r? (c) What does r become if all the costs rise by 10%? Answer in the comments, the solution is at 22:58.
+Exam-style exercise: five cars were driven 5, 10, 15, 20 and 25 thousand km; their claims cost 40, 70, 50, 60 and 80 thousand CFA francs. (a) The covariance? (b) The coefficient r? (c) What does r become if all the costs rise by 10%? Answer in the comments, the solution is at 25:32.
 ```
 
 **Shorts** (captions in `shorts/shorts-en.md`)
