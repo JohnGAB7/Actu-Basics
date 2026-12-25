@@ -4104,3 +4104,7 @@ ANIMATIONS.update(SONDAGES)
 from lois_echantillon import LOIS  # noqa: E402  (lois du khi-deux, de Student et de Fisher : fichier à part)
 
 ANIMATIONS.update(LOIS)
+
+from derivees import DERIVEES  # noqa: E402  (dérivée, Parcours mathématiques 5 : fichier à part)
+
+ANIMATIONS.update(DERIVEES)

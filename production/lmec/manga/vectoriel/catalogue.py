@@ -889,3 +889,7 @@ ANIMATIONS.update({f.__name__: f for f in (carre_complete, paraboles_discriminan
 from .catalogue_sondages import SONDAGES  # noqa: E402  (erreur standard et marge d'erreur : fichier à part)
 
 ANIMATIONS.update(SONDAGES)
+
+from .catalogue_derivees import DERIVEES  # noqa: E402  (dérivée, Parcours mathématiques 5 : fichier à part)
+
+ANIMATIONS.update(DERIVEES)

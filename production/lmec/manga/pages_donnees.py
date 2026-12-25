@@ -22,8 +22,8 @@ from PIL import Image, ImageDraw
 
 from . import effets
 from . import encre as E
-from .pages import (DEPOT, G, LIBELLES, M, T_BAS, PageInvalide, bandeau_element, bulle, carte_formule, centre, clip,
-                    ease, formule, perso, ref, tr, vivant)
+from .pages import (DEPOT, G, LIBELLES, M, T_BAS, PageInvalide, _lignes_calcul, bandeau_element, bulle, carte_formule,
+                    centre, clip, ease, formule, perso, ref, tr, vivant)
 from .scene import Case, Element, Plan, L, H
 
 BLANC = (255, 255, 255)
@@ -563,13 +563,15 @@ def resume_codage(d: dict) -> list[list[tuple[str, float, float]]]:
 def page_qcm(d: dict, lg: str) -> Plan:
     """Question à choix multiples. Réplique 0 : énoncé, suivi d'une pause avec compte à rebours. Puis les mauvaises
     réponses sont barrées dans l'ordre de `barrer` [{choix, a}], et la bonne (`bonne`, index) est entourée.
-    Champs : enonce, choix [{fr,en}] (2 à 5), bonne ; facultatifs : titre, sous_titre, pause, barrer."""
+    Champs : enonce, choix [{fr,en}] (2 à 5), bonne ; facultatifs : titre, sous_titre, pause, barrer, taille (corps des
+    choix, 36 par défaut), lignes (calcul de la correction, écrit à droite des choix comme sur une page `exercice`)."""
     p = Plan(tr(d["voix"], lg), pauses={0: float(d.get("pause", 4))})
     haut = _titre(p, d, lg, LIBELLES[lg]["exercice"], fond=E.OR, encre=E.ENCRE)
     A = (M, haut, 1500, H - M)
     B = (1500 + G, haut, L - M, H - M)
     p.cases = [Case(A, (-1, 0.1)), Case(B, (-1, 0.2), trame=True)]
-    enonce = E.cartouche(tr(d["enonce"], lg), 40, A[2] - A[0] - 100)
+    taille = int(d.get("taille", 36))
+    enonce = E.cartouche(tr(d["enonce"], lg), min(taille + 4, 54), A[2] - A[0] - 100)
     p.elements.append(Element(enonce, (centre(A)[0], A[1] + 30 + enonce.height / 2), (0, 0.05), "glisse"))
     choix = d["choix"]
     if not 2 <= len(choix) <= 5:
@@ -578,11 +580,11 @@ def page_qcm(d: dict, lg: str) -> Plan:
     if not 0 <= bonne < len(choix):
         raise PageInvalide("qcm : index de la bonne réponse hors des choix")
     y = A[1] + 60 + enonce.height
-    pas = min(120, (A[3] - 30 - y) / len(choix))
+    pas = min(120 + 3 * max(0, taille - 36), (A[3] - 30 - y) / len(choix))
     lettres = "ABCDE"
     pos = []
     for i, c in enumerate(choix):
-        ligne = E.cartouche(f"({lettres[i]})  {tr(c, lg)}", 36, A[2] - A[0] - 140, fond=BLANC)
+        ligne = E.cartouche(f"({lettres[i]})  {tr(c, lg)}", taille, A[2] - A[0] - 140, fond=BLANC)
         cy = y + i * pas + pas / 2
         pos.append((A[0] + 50 + ligne.width / 2, cy, ligne.width, ligne.height))
         p.elements.append(Element(ligne, pos[-1][:2], (0, 0.3 + 0.12 * i), "glisse", 0.25))
@@ -591,6 +593,13 @@ def page_qcm(d: dict, lg: str) -> Plan:
     for i in range(n):
         p.elements.append(Element(E.sfx(str(n - i), 200, couleur=E.OR, angle=0), (centre(B)[0], B[1] + 200),
                                   (0, 1.0, 0.1 + i), "pop", 0.2, fin=(0, 1.0, 0.95 + i), son="tic"))
+    if d.get("lignes"):              # calcul de la correction, à droite du choix le plus large
+        x0 = int(max(cx + w / 2 for cx, _, w, _ in pos)) + 70
+        libre = A[2] - 30 - x0
+        if libre < 300:
+            raise PageInvalide("qcm : pas la place pour `lignes` à droite des choix (choix trop longs)")
+        pl = int(min(170, (A[3] - 30 - y) / len(d["lignes"])))
+        p.elements += _lignes_calcul(p, lg, d["lignes"], x0, int(y + pl / 2), pl, libre, d.get("taille_lignes", 70))[0]
     nr = len(p.repliques)
     barrer = d.get("barrer") or [{"choix": i} for i in range(len(choix)) if i != bonne]
     for k, b in enumerate(barrer):
