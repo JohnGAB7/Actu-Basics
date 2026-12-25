@@ -36,9 +36,15 @@ Costs in thousands of CFA francs. A correction is always justified by going back
 
 **The highway or the age?** The Highway zone costs 160 on average, the City zone 80. But its taxis are 7 years old on average, against 3: the part linked to age is 20 × (7 − 3) = 80. At equal age, no gap remains.
 
-**Proof.** With the residual e = y − (ax + b), the mean of a group is ȳ = a x̄ + b + ē. Subtracting the two groups, b disappears:
+**Proof.**
 
-ȳ(B) − ȳ(A) = a (x̄(B) − x̄(A)) + (ē(B) − ē(A)), that is: raw gap = part linked to x + gap at equal x.
+1. For each individual, the residual is e = y − (a × x + b), so y = a × x + b + e.
+2. Add up over the n individuals of the group: Σy = a × Σx + n × b + Σe (a is factored out, b appears n times).
+3. Divide by n: ȳ = a × x̄ + b + ē.
+4. Write this for groups A and B, then subtract: ȳ(B) − ȳ(A) = a × x̄(B) − a × x̄(A) + (b − b) + (ē(B) − ē(A)).
+5. Since b − b = 0, factoring out a: **ȳ(B) − ȳ(A) = a × (x̄(B) − x̄(A)) + (ē(B) − ē(A))**, that is raw gap = part linked to x + gap at equal x.
+
+For the taxis: ē(City) = 80 − (20 × 3 + 20) = 0 and ē(Highway) = 160 − (20 × 7 + 20) = 0, so 80 = 20 × 4 + 0.
 
 ## Common mistakes
 
