@@ -1,0 +1,863 @@
+# Parcours statistique, vidéo 16 (DEC-053, DEC-054) : « Explorer un jeu de données de A à Z ».
+# Réservée sur l'issue #88 le 24/12/2026 (fil « Produire la vidéo Explorer un jeu de données »).
+# Compétence : S3.09 (explorer un jeu de données de A à Z), étude de cas qui clôt le niveau 1 « Décrire des données ».
+# Prérequis : vidéos 6 à 14. Conventions reprises sans changement : quantiles de la vidéo 8 (np arrondi au-dessus, ou moyenne de
+# deux voisines si np est entier) ; σ divisé par n (vidéo 9) ; limites à 1,5 écart interquartile (vidéo 10) ; cov divisée par n et
+# r = cov / (σx σy) (vidéo 13) ; droite des moindres carrés, a = cov / σx² et b = ȳ − a x̄ (vidéo 14).
+# Fil rouge neuf : treize taxis d'une coopérative imaginaire (zone, âge, coût annuel des réparations). Quatorze lignes brutes :
+# une copie, un âge de 40 au lieu de 4, un coût manquant. Données inventées, annoncées comme telles.
+# Clé de l'étude : la zone Route coûte 80 de plus que la zone Ville, mais ses taxis ont 4 ans de plus, et 4 × 20 = 80.
+# Images : banque existante (décors gare-routiere, bureau-executif, salle-de-classe ; objets loupe, carnet-comptes, taxi-collectif…).
+id: 2026-12-manga-stat-16-explorer-donnees
+type_fiche: manga
+langues: [fr, en]
+competence:
+  fr: "Mener une exploration complète d'un jeu de données : poser la question, nettoyer le tableau, décrire chaque variable, relier les variables, puis rédiger une conclusion honnête avec ses limites"
+  en: "Carry out a full exploration of a data set: ask the question, clean the table, describe each variable, relate the variables, then write an honest conclusion with its limits"
+validation:
+  statut: brouillon
+
+editions:
+  fr:
+    titre: "Explorer un jeu de données de A à Z : méthode et exercices corrigés | Parcours statistique 16"
+    miniature: "DE A À Z"
+    description: >-
+      Seizième épisode du Parcours statistique, du niveau bac jusqu'aux examens d'actuariat. Un tableau brut de quatorze
+      lignes, treize taxis, une question : combien prévoir pour les réparations ? Tu mènes l'enquête en cinq étapes. Poser
+      la question, nettoyer le tableau (copie, valeur impossible, valeur manquante), décrire chaque variable (histogramme,
+      quartiles, moyenne, écart-type), relier les variables (boîtes à moustaches, nuage de points, corrélation, droite des
+      moindres carrés), puis conclure sans se tromper de coupable. Définitions, démonstration, calculs complets, graphiques
+      animés, erreurs fréquentes et exercices corrigés jusqu'au type examen. Les données sont inventées pour le cours.
+    hashtags: ["#statistiques", "#analysededonnees", "#exercicecorrige", "#bac", "#manga"]
+  en:
+    titre: "Exploring a dataset from A to Z: method and solved exercises | Statistics path 16"
+    miniature: "FROM A TO Z"
+    description: >-
+      Sixteenth episode of the Statistics path, from high school to actuarial exams. A raw table of fourteen rows, thirteen
+      taxis, one question: how much should be set aside for repairs? You lead the investigation in five steps. Ask the
+      question, clean the table (copy, impossible value, missing value), describe each variable (histogram, quartiles, mean,
+      standard deviation), relate the variables (box plots, scatter plot, correlation, least squares line), then conclude
+      without blaming the wrong culprit. Definitions, a proof, full computations, animated charts, common mistakes and
+      solved exercises up to exam level. The data are made up for the lesson.
+    hashtags: ["#statistics", "#dataanalysis", "#eda", "#highschool", "#manga"]
+
+pages:
+  # ------------------------------------------------------------------ ouverture
+  - type: scene
+    decor: gare-routiere
+    decor_trace: true
+    ambiance: rue-matin
+    bruitages: [{nom: jingle, a: [-1, 0.0], volume: 2.5}]
+    pause_debut: 3.0
+    opacite_decor: 0.9
+    profondeur: 24
+    persos: [{nom: andrea-tablette, x: 380, hauteur: 640}]
+    bulles:
+      - {texte: {fr: "Combien prévoir pour les réparations ?", en: "How much for repairs?"}, x: 860, y: 250, largeur: 440, a: [0, 0.6], queue: [0.05, 1.2]}
+    cartouche: {texte: {fr: "14 lignes, 13 taxis… et 3 pièges.", en: "14 rows, 13 taxis… and 3 traps."}, a: [1, 0.3]}
+    voix:
+      fr: ["Bonjour et bienvenue sur Actu-Basics ! Une coopérative de taxis demande de l'aide à Andrea. Combien d'argent faut-il prévoir, chaque année, pour réparer ses véhicules ?",
+           "Elle lui envoie un tableau de quatorze lignes. Il y a seulement treize taxis, et trois pièges se cachent dans les données.",
+           "Dans cet épisode, on explore un jeu de données de A à Z, avec tous les outils vus depuis le début du parcours. À la fin, tu sauras résoudre une question d'examen complète. Nettoyer un tableau, trouver la droite des moindres carrés, prédire, et dire jusqu'où ta conclusion est valable."]
+      en: ["Hello and welcome to Actu-Basics! A taxi cooperative asks Andrea for help. How much money should it set aside, every year, to repair its vehicles?",
+           "It sends her a table with fourteen rows. There are only thirteen taxis, and three traps are hidden in the data.",
+           "In this episode, we explore a data set from A to Z, with all the tools seen since the start of the path. By the end, you will solve a full exam question. Clean a table, find the least squares line, make a prediction, and say how far your conclusion holds."]
+
+  - type: scene
+    decor: salle-de-classe
+    opacite_decor: 0.35
+    persos: [{nom: cubo-face, x: 960, hauteur: 520, parle: true}]
+    bulles: [{texte: {fr: "Prérequis : les vidéos 6 à 14 !", en: "Prerequisite: videos 6 to 14!"}, x: 960, y: 230, largeur: 680, a: [0, 0.2]}]
+    voix:
+      fr: ["Ceci est le seizième épisode du parcours statistique, et le dernier du premier niveau. Il réunit les histogrammes, la moyenne et la médiane, les quartiles, l'écart-type, les valeurs atypiques, la corrélation et la droite des moindres carrés. Si un outil te manque, reviens à sa vidéo, elles vont de la six à la quatorze."]
+      en: ["This is the sixteenth episode of the statistics path, and the last one of the first level. It brings together histograms, the mean and the median, quartiles, the standard deviation, outliers, correlation and the least squares line. If you are missing a tool, go back to its video, from six to fourteen."]
+
+  - type: scene
+    titre: {fr: "AU PROGRAMME", en: "WHAT YOU WILL LEARN"}
+    x_liste: 760
+    liste:
+      - {texte: {fr: "Poser la question et nettoyer le tableau", en: "Asking the question, cleaning the table"}, a: [1, 0.0]}
+      - {texte: {fr: "Décrire chaque variable", en: "Describing each variable"}, a: [2, 0.0]}
+      - {texte: {fr: "Relier les variables et conclure", en: "Relating the variables and concluding"}, a: [3, 0.0]}
+    persos: [{nom: cubo-tableau, x: 370, hauteur: 340}]
+    voix:
+      fr: ["Voici les trois chapitres de cet épisode.",
+           "Un, poser la bonne question, puis nettoyer le tableau.",
+           "Deux, décrire chaque variable, avec un graphique et quelques nombres.",
+           "Trois, relier les variables entre elles, et rédiger une conclusion honnête."]
+      en: ["Here are the three chapters of this episode.",
+           "One, ask the right question, then clean the table.",
+           "Two, describe each variable, with a chart and a few numbers.",
+           "Three, relate the variables to each other, and write an honest conclusion."]
+
+  # ------------------------------------------------------------------ chapitre 1 · question et nettoyage
+  - type: scene
+    titre: {fr: "CHAPITRE 1", en: "CHAPTER 1"}
+    sous_titre: {fr: "la question et le nettoyage", en: "the question and the cleaning"}
+    decor: bureau-executif
+    decor_trace: true
+    ambiance: bureau
+    profondeur: 24
+    objets: [{nom: carnet-comptes, x: 1000, y: 610, hauteur: 260, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: andrea-reflechie, x: 330, hauteur: 540}]
+    bulles: [{texte: {fr: "Je calcule tout de suite la moyenne ?", en: "Shall I compute the mean right away?"}, x: 1340, y: 330, largeur: 460, a: [0, 0.5]}]
+    voix:
+      fr: ["Chapitre un. Andrea ouvre le tableau de la coopérative. Sa première envie est de calculer une moyenne.",
+           "Mauvaise idée. Avant tout calcul, il faut savoir ce que l'on cherche, et vérifier que le tableau dit la vérité. Explorer des données, cela suit une méthode."]
+      en: ["Chapter one. Andrea opens the table sent by the cooperative. Her first urge is to compute a mean.",
+           "That is a bad idea. Before any computation, we must know what we are looking for, and check that the table tells the truth. Exploring data follows a method."]
+
+  - type: definition
+    style: tableau
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "explorer un jeu de données", en: "exploring a data set"}
+    taille_texte: 44
+    hypotheses:
+      fr: "Jeu de données : un tableau. Une ligne par individu, une colonne par variable.\nExplorer : résumer et représenter ces données pour répondre à une question, sans dépasser ce qu'elles permettent de dire."
+      en: "Data set: a table. One row per individual, one column per variable.\nExploring: summarizing and picturing these data to answer a question, without going beyond what they can tell us."
+    formule: {fr: 'n\ \text{lignes (individus)}\times p\ \text{colonnes (variables)}', en: 'n\ \text{rows (individuals)}\times p\ \text{columns (variables)}'}
+    lecture: {fr: "En anglais : exploratory data analysis", en: "Also called exploratory data analysis"}
+    voix:
+      fr: ["Définition. Un jeu de données est un tableau, avec une ligne par individu et une colonne par variable. L'explorer, c'est résumer et représenter ces données pour répondre à une question, sans dépasser ce qu'elles permettent de dire.",
+           "On note n le nombre de lignes, et p le nombre de colonnes. Ici, un individu est un taxi. Si un taxi occupe deux lignes, la définition n'est plus respectée, et tous les calculs seront faux."]
+      en: ["Definition. A data set is a table, with one row per individual and one column per variable. Exploring it means summarizing and picturing these data to answer a question, without going beyond what they can tell us.",
+           "We write n for the number of rows, and p for the number of columns. Here, an individual is a taxi. If one taxi takes up two rows, the definition is broken, and every computation will be wrong."]
+
+  - type: escalier
+    titre: {fr: "MÉTHODE", en: "METHOD"}
+    sous_titre: {fr: "les cinq étapes", en: "the five steps"}
+    marches:
+      - {nom: {fr: "QUESTION", en: "QUESTION"}, operation: '?', resume: {fr: "quel but ?", en: "what goal?"}, a: [1, 0.0]}
+      - {nom: {fr: "NETTOYER", en: "CLEAN"}, operation: 'n', resume: {fr: "copies, erreurs, vides", en: "copies, errors, blanks"}, a: [1, 0.5]}
+      - {nom: {fr: "DÉCRIRE", en: "DESCRIBE"}, operation: '\bar{x}\ \ \sigma', resume: {fr: "une variable à la fois", en: "one variable at a time"}, a: [2, 0.0]}
+      - {nom: {fr: "RELIER", en: "RELATE"}, operation: 'r\ \ a', resume: {fr: "deux variables ensemble", en: "two variables together"}, a: [2, 0.5]}
+      - {nom: {fr: "CONCLURE", en: "CONCLUDE"}, operation: '\hat{y}', resume: {fr: "répondre, avec les limites", en: "answer, with the limits"}, a: [3, 0.0]}
+    voix:
+      fr: ["Voici la méthode. Elle compte cinq étapes, toujours dans le même ordre.",
+           "Première étape, écrire la question. Deuxième étape, nettoyer le tableau, c'est-à-dire chercher les copies, les erreurs et les cases vides.",
+           "Troisième étape, décrire chaque variable, seule. Quatrième étape, relier les variables, deux par deux.",
+           "Cinquième étape, conclure. On répond à la question du départ, et on dit les limites de la réponse. Retiens ces cinq mots, question, nettoyer, décrire, relier, conclure."]
+      en: ["Here is the method. It has five steps, always in the same order.",
+           "First step, write down the question. Second step, clean the table, which means looking for copies, errors and empty cells.",
+           "Third step, describe each variable, on its own. Fourth step, relate the variables, two at a time.",
+           "Fifth step, conclude. We answer the initial question, and we state the limits of the answer. Remember these five words, question, clean, describe, relate, conclude."]
+
+  - type: tableau
+    titre: {fr: "EXEMPLE 1.1", en: "EXAMPLE 1.1"}
+    sous_titre: {fr: "la question et les variables", en: "the question and the variables"}
+    colonnes: [{fr: "Variable", en: "Variable"}, {fr: "Type", en: "Type"}, {fr: "Unité", en: "Unit"}]
+    lignes:
+      - [{fr: "Taxi", en: "Taxi"}, {fr: "identifiant", en: "identifier"}, {fr: "aucune", en: "none"}]
+      - [{fr: "Zone", en: "Zone"}, {fr: "qualitative", en: "categorical"}, {fr: "Ville ou Route", en: "City or Highway"}]
+      - [{fr: "Âge", en: "Age"}, {fr: "quantitative", en: "quantitative"}, {fr: "années", en: "years"}]
+      - [{fr: "Coût", en: "Cost"}, {fr: "quantitative", en: "quantitative"}, {fr: "milliers de F CFA", en: "thousand CFA F"}]
+    a_lignes: {0: [1, 0.05], 1: [1, 0.45], 2: [2, 0.05], 3: [2, 0.4]}
+    cartouche: {fr: "Question : combien coûte un taxi par an, et de quoi cela dépend-il ?", en: "Question: how much does a taxi cost per year, and what does it depend on?"}
+    a_cartouche: [0, 0.35]
+    perso: cubo-montre
+    voix:
+      fr: ["Étape un, la question. Combien coûtent les réparations d'un taxi par an, et de quoi ce coût dépend-il ? On fait ensuite la liste des variables.",
+           "Le numéro du taxi est un identifiant, il sert seulement à le reconnaître. La zone est une variable qualitative. Le taxi roule soit en ville, soit sur la route entre deux villes.",
+           "L'âge est quantitatif, en années. Le coût des réparations est quantitatif aussi, en milliers de francs CFA. Écris toujours l'unité, sinon cent vingt ne veut rien dire. Ces données sont inventées pour le cours."]
+      en: ["Step one, the question. How much do the repairs of a taxi cost per year, and what does this cost depend on? We then list the variables.",
+           "The taxi number is an identifier, it is only used to recognize it. The zone is a categorical variable. The taxi drives either in the city, or on the highway between two cities.",
+           "The age is quantitative, in years. The repair cost is quantitative too, in thousands of CFA francs. Always write the unit, otherwise one hundred and twenty means nothing. These data are made up for the lesson."]
+
+  - type: vecto
+    titre: {fr: "EXEMPLE 1.2", en: "EXAMPLE 1.2"}
+    sous_titre: {fr: "nettoyer le tableau", en: "cleaning the table"}
+    animation: nettoyer_table
+    pleine: true
+    donnees:
+      colonnes: [{fr: "Taxi", en: "Taxi"}, {fr: "Zone", en: "Zone"}, {fr: "Âge", en: "Age"}, {fr: "Coût", en: "Cost"}]
+      lignes:
+        - ["1", {fr: "Ville", en: "City"}, "2", "30"]
+        - ["2", {fr: "Route", en: "Highway"}, "8", "180"]
+        - ["3", {fr: "Ville", en: "City"}, "4", "110"]
+        - ["4", {fr: "Route", en: "Highway"}, "6", "160"]
+        - ["5", {fr: "Ville", en: "City"}, "1", "40"]
+        - ["6", {fr: "Route", en: "Highway"}, "9", "195"]
+        - ["7", {fr: "Ville", en: "City"}, "6", "170"]
+        - ["8", {fr: "Route", en: "Highway"}, "40", "120"]
+        - ["9", {fr: "Ville", en: "City"}, "2", "75"]
+        - ["10", {fr: "Route", en: "Highway"}, "7", "150"]
+        - ["7", {fr: "Ville", en: "City"}, "6", "170"]
+        - ["11", {fr: "Route", en: "Highway"}, "5", "?"]
+        - ["12", {fr: "Ville", en: "City"}, "3", "55"]
+        - ["13", {fr: "Route", en: "Highway"}, "8", "155"]
+      doublon: [6, 10]
+      corriger: {ligne: 7, colonne: 2, valeur: "4"}
+      manquante: 11
+    etapes: [[0, 0.0], [1, 0.0], [2, 0.0], [3, 0.0], [4, 0.0]]
+    voix:
+      fr: ["Étape deux, le nettoyage. Voici le tableau brut, avec ses quatorze lignes. Mets la vidéo sur pause si tu veux chercher les trois pièges toi-même.",
+           "Premier piège, le taxi sept apparaît deux fois, avec exactement les mêmes valeurs. C'est une copie. On garde une seule ligne, sinon ce taxi compterait double.",
+           "Deuxième piège, le taxi huit aurait quarante ans. La coopérative vérifie sa carte grise, et le vrai âge est de quatre ans. Quelqu'un a tapé un zéro de trop. On corrige, car l'erreur est prouvée.",
+           "Troisième piège, le coût du taxi onze manque. On n'invente pas de nombre. On met la ligne de côté pour les calculs qui utilisent le coût, et on le note.",
+           "Il reste douze taxis complets. Quatorze lignes, moins une copie, moins une ligne incomplète. Garde ce compte, il ira dans la conclusion."]
+      en: ["Step two, the cleaning. Here is the raw table, with its fourteen rows. Pause the video if you want to look for the three traps yourself.",
+           "First trap, taxi seven appears twice, with exactly the same values. It is a copy. We keep a single row, otherwise this taxi would count double.",
+           "Second trap, taxi eight would be forty years old. The cooperative checks its registration card, and the true age is four years. Someone typed one zero too many. We correct it, because the mistake is proven.",
+           "Third trap, the cost of taxi eleven is missing. We do not make up a number. We set the row aside for the computations that use the cost, and we write it down.",
+           "Twelve complete taxis remain. Fourteen rows, minus one copy, minus one incomplete row. Keep this count, it will go into the conclusion."]
+
+  - type: calcul
+    titre: {fr: "EXEMPLE 1.3", en: "EXAMPLE 1.3"}
+    sous_titre: {fr: "repérer 40 ans par le calcul", en: "detecting 40 years by computation"}
+    cartouche: {fr: "13 âges rangés : 1, 2, 2, 3, 4, 5, 6, 6, 7, 8, 8, 9, 40", en: "13 sorted ages: 1, 2, 2, 3, 4, 5, 6, 6, 7, 8, 8, 9, 40"}
+    lignes:
+      - {largeur: 860, tex: {fr: '13\times 0{,}25=3{,}25\ \rightarrow\ Q_1=x_{(4)}=3', en: '13\times 0.25=3.25\ \rightarrow\ Q_1=x_{(4)}=3'}, a: [1, 0.05]}
+      - {largeur: 860, tex: {fr: '13\times 0{,}75=9{,}75\ \rightarrow\ Q_3=x_{(10)}=8', en: '13\times 0.75=9.75\ \rightarrow\ Q_3=x_{(10)}=8'}, a: [1, 0.5]}
+      - {largeur: 860, tex: {fr: 'EI=8-3=5\qquad 8+1{,}5\times 5=15{,}5<40', en: 'IQR=8-3=5\qquad 8+1.5\times 5=15.5<40'}, a: [2, 0.1]}
+      - {largeur: 860, tex: {fr: '\bar{x}=\dfrac{101}{13}\approx 7{,}8\ \rightarrow\ \dfrac{101-40+4}{13}', en: '\bar{x}=\dfrac{101}{13}\approx 7.8\ \rightarrow\ \dfrac{101-40+4}{13}'}, a: [3, 0.1]}
+    resultat: {tex: '=\dfrac{65}{13}=5', a: [3, 0.75]}
+    voix:
+      fr: ["Avec treize taxis, on voit l'erreur à l'œil. Avec dix mille, il faut une règle. Rangeons les treize âges, sans la copie.",
+           "Treize fois zéro virgule vingt-cinq égale trois virgule vingt-cinq. On arrondit au-dessus, rang quatre, et le premier quartile vaut trois ans. Treize fois zéro virgule soixante-quinze égale neuf virgule soixante-quinze, rang dix, et le troisième quartile vaut huit ans.",
+           "L'écart interquartile vaut cinq ans. La limite haute est huit plus un virgule cinq fois cinq, soit quinze virgule cinq. Quarante la dépasse largement. La règle nous dit où vérifier.",
+           "L'effet sur la moyenne est grand. Avec l'erreur, on trouvait cent un divisé par treize, environ sept virgule huit ans. On enlève quarante, on ajoute quatre, et la vraie moyenne est soixante-cinq divisé par treize, donc cinq ans."]
+      en: ["With thirteen taxis, we can see the mistake by eye. With ten thousand, we need a rule. Let us sort the thirteen ages, without the copy.",
+           "Thirteen times zero point two five equals three point two five. We round up, rank four, and the first quartile is three years. Thirteen times zero point seven five equals nine point seven five, rank ten, and the third quartile is eight years.",
+           "The interquartile range is five years. The upper fence is eight plus one point five times five, which is fifteen point five. Forty is far beyond it. The rule tells us where to check.",
+           "The effect on the mean is large. With the mistake, we found one hundred and one divided by thirteen, about seven point eight years. We take out forty, we add four, and the true mean is sixty-five divided by thirteen, so five years."]
+
+  - type: erreur
+    titre: {fr: "ERREUR FRÉQUENTE", en: "COMMON MISTAKE"}
+    bulle: {fr: "Vide ? Zéro !", en: "Empty? Zero!"}
+    faux: {fr: '\dfrac{1\,440+0}{13}\approx 110{,}8', en: '\dfrac{1{,}440+0}{13}\approx 110.8'}
+    explication: {fr: '\text{manquant}\neq 0', en: '\text{missing}\neq 0'}
+    cartouche: {fr: "Un coût inconnu n'est pas un coût nul : on divise par 12, pas par 13.", en: "An unknown cost is not a zero cost: divide by 12, not by 13."}
+    correction: {fr: '\dfrac{1\,440}{12}=120', en: '\dfrac{1{,}440}{12}=120'}
+    voix:
+      fr: ["Erreur fréquente, remplacer une case vide par zéro. Les douze coûts connus font mille quatre cent quarante au total. Lina ajoute zéro, divise par treize, et trouve environ cent dix virgule huit.",
+           "Mais zéro voudrait dire que ce taxi n'a rien coûté. En réalité, on ne sait pas. On calcule donc avec les douze coûts connus. Mille quatre cent quarante divisé par douze égale cent vingt, donc cent vingt mille francs."]
+      en: ["A common mistake is replacing an empty cell with zero. The twelve known costs add up to one thousand four hundred and forty. Lina adds zero, divides by thirteen, and finds about one hundred and ten point eight.",
+           "But zero would mean that this taxi cost nothing. In fact, we do not know. So we compute with the twelve known costs. One thousand four hundred and forty divided by twelve equals one hundred and twenty, so one hundred and twenty thousand francs."]
+
+  - type: tri
+    titre: {fr: "À TOI !", en: "YOUR TURN!"}
+    sous_titre: {fr: "exercice 1.1 · application", en: "exercise 1.1 · direct application"}
+    enonce: true
+    hauteur_case: 430
+    cases: [{fr: "RETIRER LA COPIE", en: "REMOVE THE COPY"}, {fr: "VÉRIFIER, CORRIGER", en: "CHECK, CORRECT"}, {fr: "GARDER", en: "KEEP"}]
+    cartes:
+      - {texte: {fr: "Client 12, saisi deux fois", en: "Customer 12, typed twice"}, case: 0, a: [1, 0.1]}
+      - {texte: {fr: "Poids d'une voiture : 12 kg", en: "Weight of a car: 12 kg"}, case: 1, a: [2, 0.1]}
+      - {texte: {fr: "Deux clients de 30 ans", en: "Two customers aged 30"}, case: 2, a: [3, 0.1]}
+      - {texte: {fr: "Date : 31 février", en: "Date: February 31"}, case: 1, a: [2, 0.6]}
+      - {texte: {fr: "Gros sinistre, bien réel", en: "Large claim, really paid"}, case: 2, a: [3, 0.6]}
+    bulle: {fr: "Pause !", en: "Pause!"}
+    a_bulle: [0, 0.7]
+    perso: lina-reflechie
+    voix:
+      fr: ["À toi ! Voici cinq situations à classer. Le client douze, saisi deux fois. Une voiture de douze kilos. Deux clients différents, qui ont tous les deux trente ans. Une date au trente et un février. Un gros sinistre, bien réel. Mets la vidéo sur pause.",
+           "Le même client, saisi deux fois, est une copie. On retire une des deux lignes.",
+           "Une voiture de douze kilos est impossible, il manque sans doute des chiffres. Le trente et un février n'existe pas. Dans les deux cas, on retourne à la source.",
+           "Deux clients du même âge ne sont pas une copie, ce sont deux personnes. On garde les deux. Le gros sinistre est vrai, on le garde aussi. C'est l'identifiant qui révèle une copie, jamais une valeur égale."]
+      en: ["Your turn! Here are five situations to sort. Customer twelve, typed twice. A car that weighs twelve kilos. Two different customers, who are both thirty years old. A date on February thirty-first. A large claim, really paid. Pause the video.",
+           "The same customer, typed twice, is a copy. We remove one of the two rows.",
+           "A car of twelve kilos is impossible, some digits are probably missing. February thirty-first does not exist. In both cases, we go back to the source.",
+           "Two customers of the same age are not a copy, they are two people. We keep both. The large claim is true, we keep it too. The identifier reveals a copy, never an equal value."]
+
+  - type: exercice
+    sous_titre: {fr: "exercice 1.2 · type examen", en: "exercise 1.2 · exam style"}
+    pause: 8
+    enonce:
+      fr: "22 lignes, moyenne affichée : 45. Un 50 est une copie,\nun 0 remplace une case vide. Vraie moyenne ?"
+      en: "22 rows, displayed mean: 45. One 50 is a copy,\nand a 0 stands for an empty cell. True mean?"
+    lignes:
+      - {largeur: 820, tex: '22\times 45=990', a: [1, 0.2]}
+      - {largeur: 820, tex: '990-50-0=940', a: [2, 0.2]}
+      - {largeur: 820, tex: '22-1-1=20', a: [3, 0.1]}
+    resultat: {tex: '\dfrac{940}{20}=47'}
+    voix:
+      fr: ["Exercice de type examen. Un tableau de vingt-deux lignes a pour moyenne quarante-cinq. On découvre qu'une valeur, cinquante, est une copie. On découvre aussi qu'un zéro a été mis à la place d'une case vide. Quelle est la vraie moyenne ? Mets la vidéo sur pause.",
+           "On retrouve d'abord la somme. Vingt-deux fois quarante-cinq égale neuf cent quatre-vingt-dix.",
+           "On retire la copie, cinquante. Le faux zéro ne change pas la somme. Il reste neuf cent quarante.",
+           "On compte les vraies valeurs. Vingt-deux, moins la copie, moins la case vide, cela fait vingt. Neuf cent quarante divisé par vingt égale quarante-sept."]
+      en: ["Exam-style exercise. A table of twenty-two rows has a mean of forty-five. It turns out that one value, fifty, is a copy. It also turns out that a zero was typed in place of an empty cell. What is the true mean? Pause the video.",
+           "First, we recover the sum. Twenty-two times forty-five equals nine hundred and ninety.",
+           "We take out the copy, fifty. The false zero does not change the sum. Nine hundred and forty remains.",
+           "We count the true values. Twenty-two, minus the copy, minus the empty cell, gives twenty. Nine hundred and forty divided by twenty equals forty-seven."]
+
+  # ------------------------------------------------------------------ chapitre 2 · décrire chaque variable
+  - type: scene
+    titre: {fr: "CHAPITRE 2", en: "CHAPTER 2"}
+    sous_titre: {fr: "décrire chaque variable", en: "describing each variable"}
+    decor: salle-de-classe
+    decor_trace: true
+    ambiance: salle-de-classe
+    profondeur: 24
+    objets: [{nom: loupe, x: 1000, y: 600, hauteur: 260, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: lina-determinee, x: 330, hauteur: 520}]
+    bulles: [{texte: {fr: "120 en moyenne. Et c'est tout ?", en: "120 on average. Is that all?"}, x: 1320, y: 340, largeur: 460, a: [0, 0.4]}]
+    voix:
+      fr: ["Chapitre deux. Le tableau est propre, et le coût moyen est de cent vingt mille francs. Lina se demande si cela suffit.",
+           "Non, car une moyenne seule cache presque tout. On décrit chaque variable avec un graphique, un centre et une dispersion. Et l'outil dépend du type de la variable."]
+      en: ["Chapter two. The table is clean, and the mean cost is one hundred and twenty thousand francs. Lina wonders whether that is enough.",
+           "It is not, because a mean alone hides almost everything. We describe each variable with a chart, a centre and a spread. And the tool depends on the type of the variable."]
+
+  - type: definition
+    style: tableau
+    titre: {fr: "MÉTHODE", en: "METHOD"}
+    sous_titre: {fr: "décrire une variable", en: "describing one variable"}
+    taille_texte: 44
+    reponse_formule: 2
+    hypotheses:
+      fr: "Variable qualitative : effectifs, pourcentages, diagramme en barres.\nVariable quantitative : histogramme ou boîte à moustaches, puis centre, dispersion, forme et valeurs atypiques."
+      en: "Categorical variable: counts, percentages, bar chart.\nQuantitative variable: histogram or box plot, then centre, spread, shape and outliers."
+    formule: {fr: '\bar{x}\ \text{et}\ \sigma\qquad\text{ou}\qquad Me\ \text{et}\ EI', en: '\bar{x}\ \text{and}\ \sigma\qquad\text{or}\qquad Me\ \text{and}\ IQR'}
+    lecture: {fr: "Forme étirée ou valeur atypique : préfère Me et EI", en: "Skewed shape or outlier: prefer Me and IQR"}
+    voix:
+      fr: ["Voici la méthode. Pour une variable qualitative, comme la zone, on compte les effectifs, on calcule des pourcentages, et on dessine des barres. Ici, six taxis en ville et six sur la route, donc cinquante pour cent dans chaque zone.",
+           "Pour une variable quantitative, comme le coût, on trace un histogramme ou une boîte à moustaches. Puis on donne le centre, la dispersion, la forme et les valeurs atypiques.",
+           "Les résumés vont par deux. La moyenne va avec l'écart-type, et la médiane avec l'écart interquartile. Si la forme est très étirée, ou s'il y a des valeurs atypiques, on préfère la médiane et l'écart interquartile."]
+      en: ["Here is the method. For a categorical variable, like the zone, we count, we compute percentages, and we draw bars. Here, six taxis in the city and six on the highway, so fifty percent in each zone.",
+           "For a quantitative variable, like the cost, we draw a histogram or a box plot. Then we give the centre, the spread, the shape and the outliers.",
+           "The summaries come in pairs. The mean goes with the standard deviation, and the median with the interquartile range. If the shape is strongly skewed, or if there are outliers, we prefer the median and the interquartile range."]
+
+  - type: vecto
+    titre: {fr: "EXEMPLE 2.1", en: "EXAMPLE 2.1"}
+    sous_titre: {fr: "l'histogramme des coûts", en: "the histogram of the costs"}
+    animation: histogramme
+    pleine: true
+    donnees:
+      bornes: [0, 50, 100, 150, 200]
+      effectifs: [2, 2, 2, 6]
+      unite: {fr: "coût (milliers de F CFA)", en: "cost (thousand CFA F)"}
+      forme: {fr: "étirée vers la gauche", en: "skewed to the left"}
+    etapes: [[0, 0.1], [1, 0.0], [1, 0.4], [2, 0.0]]
+    voix:
+      fr: ["Étape trois, décrire. On range les douze coûts dans quatre classes de largeur cinquante. Deux coûts entre zéro et cinquante, deux entre cinquante et cent, deux entre cent et cent cinquante, et six entre cent cinquante et deux cents.",
+           "On trace les axes, puis une barre par classe. Les classes ont toutes la même largeur, donc la hauteur suffit pour comparer.",
+           "Regarde la forme. La moitié des taxis est regroupée tout à droite, et une longue traîne part vers la gauche. La distribution est étirée vers la gauche. Pourquoi certains taxis coûtent-ils si peu ? Le graphique vient de nous donner une nouvelle question."]
+      en: ["Step three, describe. We sort the twelve costs into four classes of width fifty. Two costs between zero and fifty, two between fifty and one hundred, two between one hundred and one hundred and fifty, and six between one hundred and fifty and two hundred.",
+           "We draw the axes, then one bar per class. All the classes have the same width, so the height is enough to compare.",
+           "Look at the shape. Half of the taxis are packed on the far right, and a long tail goes to the left. The distribution is skewed to the left. Why do some taxis cost so little? The chart has just given us a new question."]
+
+  - type: calcul
+    titre: {fr: "EXEMPLE 2.2", en: "EXAMPLE 2.2"}
+    sous_titre: {fr: "les quartiles des coûts", en: "the quartiles of the costs"}
+    cartouche: {fr: "30, 40, 55, 75, 110, 120, 150, 155, 160, 170, 180, 195", en: "30, 40, 55, 75, 110, 120, 150, 155, 160, 170, 180, 195"}
+    lignes:
+      - {largeur: 860, tex: {fr: '12\times 0{,}25=3\ \rightarrow\ Q_1=\dfrac{55+75}{2}=65', en: '12\times 0.25=3\ \rightarrow\ Q_1=\dfrac{55+75}{2}=65'}, a: [1, 0.1]}
+      - {largeur: 860, tex: {fr: '12\times 0{,}5=6\ \rightarrow\ Me=\dfrac{120+150}{2}=135', en: '12\times 0.5=6\ \rightarrow\ Me=\dfrac{120+150}{2}=135'}, a: [2, 0.1]}
+      - {largeur: 860, tex: {fr: '12\times 0{,}75=9\ \rightarrow\ Q_3=\dfrac{160+170}{2}=165', en: '12\times 0.75=9\ \rightarrow\ Q_3=\dfrac{160+170}{2}=165'}, a: [3, 0.1]}
+      - {largeur: 660, tex: {fr: 'EI=165-65=100', en: 'IQR=165-65=100'}, a: [4, 0.1]}
+    resultat: {tex: '120<135', a: [4, 0.7]}
+    voix:
+      fr: ["Calculons maintenant les quartiles. Voici les douze coûts, rangés dans l'ordre croissant.",
+           "Douze fois zéro virgule vingt-cinq égale trois, un nombre entier. On prend donc la moyenne des rangs trois et quatre. Cinquante-cinq plus soixante-quinze, divisé par deux, cela fait soixante-cinq.",
+           "Pour la médiane, douze fois zéro virgule cinq égale six. Moyenne des rangs six et sept, cent vingt et cent cinquante, donc cent trente-cinq.",
+           "Pour le troisième quartile, rangs neuf et dix. Cent soixante et cent soixante-dix donnent cent soixante-cinq.",
+           "L'écart interquartile vaut cent. La moyenne, cent vingt, est plus petite que la médiane, cent trente-cinq. C'est bien le signe d'une traîne vers la gauche."]
+      en: ["Now let us compute the quartiles. Here are the twelve costs, sorted in increasing order.",
+           "Twelve times zero point two five equals three, a whole number. So we take the average of ranks three and four. Fifty-five plus seventy-five, divided by two, gives sixty-five.",
+           "For the median, twelve times zero point five equals six. The average of ranks six and seven, one hundred and twenty and one hundred and fifty, is one hundred and thirty-five.",
+           "For the third quartile, we use ranks nine and ten. One hundred and sixty and one hundred and seventy give one hundred and sixty-five.",
+           "The interquartile range is one hundred. The mean, one hundred and twenty, is smaller than the median, one hundred and thirty-five. This is indeed the sign of a tail to the left."]
+
+  - type: calcul
+    titre: {fr: "EXEMPLE 2.3", en: "EXAMPLE 2.3"}
+    sous_titre: {fr: "l'écart-type des coûts", en: "the standard deviation of the costs"}
+    cartouche: {fr: "Écarts à 120 : −90, −80, −65, −45, −10, 0, 30, 35, 40, 50, 60, 75", en: "Gaps to 120: −90, −80, −65, −45, −10, 0, 30, 35, 40, 50, 60, 75"}
+    lignes:
+      - {largeur: 960, tex: {fr: '8\,100+6\,400+4\,225+2\,025+100+0=20\,850', en: '8{,}100+6{,}400+4{,}225+2{,}025+100+0=20{,}850'}, a: [1, 0.1]}
+      - {largeur: 980, tex: {fr: '900+1\,225+1\,600+2\,500+3\,600+5\,625=15\,450', en: '900+1{,}225+1{,}600+2{,}500+3{,}600+5{,}625=15{,}450'}, a: [2, 0.1]}
+      - {largeur: 840, tex: {fr: '\sigma^2=\dfrac{20\,850+15\,450}{12}=\dfrac{36\,300}{12}=3\,025', en: '\sigma^2=\dfrac{20{,}850+15{,}450}{12}=\dfrac{36{,}300}{12}=3{,}025'}, a: [3, 0.1]}
+    resultat: {tex: {fr: '\sigma=\sqrt{3\,025}=55', en: '\sigma=\sqrt{3{,}025}=55'}, a: [4, 0.1], largeur: 400}
+    voix:
+      fr: ["Passons à l'écart-type. On soustrait la moyenne, cent vingt, à chaque coût. Voici les douze écarts, dont la somme est nulle.",
+           "On les élève au carré. Les six premiers donnent vingt mille huit cent cinquante.",
+           "Les six suivants donnent quinze mille quatre cent cinquante.",
+           "On additionne tout, trente-six mille trois cents, et on divise par douze, le nombre de taxis. La variance vaut trois mille vingt-cinq.",
+           "L'écart-type est sa racine carrée, cinquante-cinq. Les coûts s'écartent donc typiquement de cinquante-cinq mille francs autour de cent vingt mille. C'est énorme. La moyenne seule serait une très mauvaise prévision pour un taxi donné."]
+      en: ["Now for the standard deviation. We subtract the mean, one hundred and twenty, from each cost. Here are the twelve gaps, whose sum is zero.",
+           "We square them. The first six give twenty thousand eight hundred and fifty.",
+           "The next six give fifteen thousand four hundred and fifty.",
+           "We add everything, thirty-six thousand three hundred, and we divide by twelve, the number of taxis. The variance is three thousand and twenty-five.",
+           "The standard deviation is its square root, fifty-five. So the costs typically lie fifty-five thousand francs away from one hundred and twenty thousand. That is huge. The mean alone would be a very poor forecast for a given taxi."]
+
+  - type: vecto
+    titre: {fr: "EXEMPLE 2.4", en: "EXAMPLE 2.4"}
+    sous_titre: {fr: "la boîte à moustaches des coûts", en: "the box plot of the costs"}
+    animation: boite_moustaches
+    pleine: true
+    donnees:
+      series: [{nom: {fr: "12 taxis", en: "12 taxis"}, valeurs: [30, 40, 55, 75, 110, 120, 150, 155, 160, 170, 180, 195]}]
+      axe: {min: -100, max: 350, pas: 50}
+      unite: {fr: "coût (milliers de F CFA)", en: "cost (thousand CFA F)"}
+    etapes: [[0, 0.0], [0, 0.45], [1, 0.0], [2, 0.0]]
+    voix:
+      fr: ["Résumons tout cela dans un seul dessin. Voici les douze coûts sur un axe. La boîte va du premier quartile, soixante-cinq, au troisième, cent soixante-cinq, avec la médiane à cent trente-cinq.",
+           "Un virgule cinq fois cent égale cent cinquante. Les limites sont donc soixante-cinq moins cent cinquante, soit moins quatre-vingt-cinq, et cent soixante-cinq plus cent cinquante, soit trois cent quinze.",
+           "Tous les coûts sont entre ces limites, donc aucun n'est atypique. Les moustaches vont de trente à cent quatre-vingt-quinze. Une telle dispersion doit avoir une explication, et nous allons la chercher."]
+      en: ["Let us sum all this up in a single picture. Here are the twelve costs on an axis. The box goes from the first quartile, sixty-five, to the third, one hundred and sixty-five, with the median at one hundred and thirty-five.",
+           "One point five times one hundred equals one hundred and fifty. So the fences are sixty-five minus one hundred and fifty, which is minus eighty-five, and one hundred and sixty-five plus one hundred and fifty, which is three hundred and fifteen.",
+           "All the costs lie between these fences, so none is an outlier. The whiskers go from thirty to one hundred and ninety-five. Such a spread must have an explanation, and we are going to look for it."]
+
+  - type: exercice
+    sous_titre: {fr: "exercice 2.1 · application", en: "exercise 2.1 · direct application"}
+    pause: 9
+    enonce:
+      fr: "Bidons vendus : 12, 14, 16, 17, 19, 20, 22, 50.\nMoyenne, médiane, atypique ? Quel centre ?"
+      en: "Water cans sold: 12, 14, 16, 17, 19, 20, 22, 50.\nMean, median, outlier? Which centre?"
+    lignes:
+      - {largeur: 860, tex: {fr: '\bar{x}=\dfrac{170}{8}=21{,}25\qquad Me=\dfrac{17+19}{2}=18', en: '\bar{x}=\dfrac{170}{8}=21.25\qquad Me=\dfrac{17+19}{2}=18'}, a: [1, 0.1]}
+      - {largeur: 860, tex: 'Q_1=\dfrac{14+16}{2}=15\qquad Q_3=\dfrac{20+22}{2}=21', a: [2, 0.1]}
+      - {largeur: 700, tex: {fr: '21+1{,}5\times 6=30<50', en: '21+1.5\times 6=30<50'}, a: [3, 0.1]}
+    resultat: {tex: 'Me=18', a: [3, 0.7]}
+    voix:
+      fr: ["À toi ! Une vendeuse note le nombre de bidons d'eau vendus pendant huit jours. Douze, quatorze, seize, dix-sept, dix-neuf, vingt, vingt-deux et cinquante. Calcule la moyenne et la médiane, cherche une valeur atypique, puis choisis le meilleur centre. Mets la vidéo sur pause.",
+           "La somme vaut cent soixante-dix. Divisée par huit, elle donne vingt et un virgule vingt-cinq. La médiane est la moyenne de dix-sept et dix-neuf, soit dix-huit.",
+           "Huit fois zéro virgule vingt-cinq égale deux, donc on prend les rangs deux et trois, et le premier quartile vaut quinze. Le troisième, aux rangs six et sept, vaut vingt et un.",
+           "L'écart interquartile vaut six, et la limite haute est trente. Cinquante est atypique. Six jours sur huit sont sous la moyenne. On choisit la médiane, dix-huit bidons, et on signale le jour à cinquante."]
+      en: ["Your turn! A seller records the number of water cans sold over eight days. Twelve, fourteen, sixteen, seventeen, nineteen, twenty, twenty-two and fifty. Compute the mean and the median, look for an outlier, then choose the best centre. Pause the video.",
+           "The sum is one hundred and seventy. Divided by eight, it gives twenty-one point two five. The median is the average of seventeen and nineteen, which is eighteen.",
+           "Eight times zero point two five equals two, so we take ranks two and three, and the first quartile is fifteen. The third one, at ranks six and seven, is twenty-one.",
+           "The interquartile range is six, and the upper fence is thirty. Fifty is an outlier. Six days out of eight are below the mean. We choose the median, eighteen cans, and we report the day at fifty."]
+
+  - type: qcm
+    sous_titre: {fr: "exercice 2.2 · type examen", en: "exercise 2.2 · exam style"}
+    pause: 8
+    enonce:
+      fr: "Carburant codé 1 (essence), 2 (diesel), 3 (électrique). Le logiciel affiche une moyenne de 1,8. Que faut-il en dire ?"
+      en: "Fuel is coded 1 (petrol), 2 (diesel), 3 (electric). The software displays a mean of 1.8. What should you say?"
+    choix:
+      - {fr: "Le véhicule moyen est presque diesel.", en: "The average vehicle is almost diesel."}
+      - {fr: "La médiane serait meilleure.", en: "The median would be better."}
+      - {fr: "Cette moyenne n'a aucun sens : donner des pourcentages.", en: "This mean is meaningless: give percentages."}
+      - {fr: "80 % des véhicules sont diesel.", en: "80% of the vehicles are diesel."}
+    bonne: 2
+    barrer: [{choix: 0, a: [1, 0.1]}, {choix: 1, a: [1, 0.45]}, {choix: 3, a: [1, 0.8]}]
+    a_bonne: [2, 0.1]
+    voix:
+      fr: ["Exercice de type examen. Dans un tableau, le carburant est codé un pour l'essence, deux pour le diesel, et trois pour l'électrique. Le logiciel affiche une moyenne de un virgule huit. Que faut-il en dire ? Mets la vidéo sur pause.",
+           "Un, deux et trois ne sont que des étiquettes. La réponse A calcule sur des étiquettes. La réponse B aussi, car il n'y a aucun ordre naturel entre les carburants. La réponse D invente un pourcentage que la moyenne ne donne pas.",
+           "La bonne réponse est C. Le carburant est une variable qualitative, même codée par des nombres. On donne les effectifs et les pourcentages de chaque carburant."]
+      en: ["Exam-style exercise. In a table, the fuel is coded one for petrol, two for diesel, and three for electric. The software displays a mean of one point eight. What should you say? Pause the video.",
+           "One, two and three are only labels. Answer A computes with labels. So does answer B, because there is no natural order between fuels. Answer D makes up a percentage that the mean does not give.",
+           "The right answer is C. Fuel is a categorical variable, even when it is coded with numbers. We give the count and the percentage of each fuel."]
+
+  # ------------------------------------------------------------------ chapitre 3 · relier et conclure
+  - type: scene
+    titre: {fr: "CHAPITRE 3", en: "CHAPTER 3"}
+    sous_titre: {fr: "relier les variables et conclure", en: "relating the variables and concluding"}
+    decor: gare-routiere
+    decor_trace: true
+    ambiance: rue-matin
+    profondeur: 24
+    objets: [{nom: taxi-collectif, x: 1010, y: 620, hauteur: 250, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: john-reflechi, x: 330, hauteur: 560}]
+    bulles: [{texte: {fr: "Et si la route abîmait les taxis ?", en: "What if the highway wears out the taxis?"}, x: 1340, y: 330, largeur: 460, a: [0, 0.4]}]
+    voix:
+      fr: ["Chapitre trois. John, l'actuaire, a une idée. Les taxis qui roulent sur la route s'abîment peut-être plus vite que ceux de la ville.",
+           "Pour le savoir, il faut étudier deux variables ensemble. Encore une fois, l'outil dépend du type des variables."]
+      en: ["Chapter three. John, the actuary, has an idea. Maybe the taxis that drive on the highway wear out faster than those in the city.",
+           "To find out, we must study two variables together. Once again, the tool depends on the type of the variables."]
+
+  - type: tableau
+    titre: {fr: "MÉTHODE", en: "METHOD"}
+    sous_titre: {fr: "relier deux variables", en: "relating two variables"}
+    colonnes: [{fr: "Les deux variables", en: "The two variables"}, {fr: "Graphique", en: "Chart"}, {fr: "Nombres", en: "Numbers"}]
+    lignes:
+      - [{fr: "deux qualitatives", en: "two categorical"}, {fr: "tableau croisé", en: "contingency table"}, {fr: "pourcentages", en: "percentages"}]
+      - [{fr: "une de chaque", en: "one of each"}, {fr: "boîtes côte à côte", en: "side-by-side boxes"}, {fr: "Me et EI", en: "Me and IQR"}]
+      - [{fr: "deux quantitatives", en: "two quantitative"}, {fr: "nuage de points", en: "scatter plot"}, {fr: "r et la droite", en: "r and the line"}]
+    a_lignes: {0: [0, 0.35], 1: [1, 0.0], 2: [2, 0.0]}
+    taille: 42
+    cartouche: {fr: "Ensuite : chercher la troisième variable, celle qui peut tromper.", en: "Then: look for the third variable, the one that may mislead."}
+    a_cartouche: [2, 0.6]
+    perso: cubo-montre
+    voix:
+      fr: ["Voici la méthode, en trois cas. Pour deux variables qualitatives, on fait un tableau croisé, avec des pourcentages conditionnels.",
+           "Pour une qualitative et une quantitative, on dessine des boîtes à moustaches côte à côte. On compare les médianes, et les écarts interquartiles.",
+           "Pour deux quantitatives, on trace un nuage de points. On calcule le coefficient de corrélation, puis la droite des moindres carrés. Dans tous les cas, on cherche ensuite une troisième variable, celle qui pourrait nous tromper."]
+      en: ["Here is the method, in three cases. For two categorical variables, we build a contingency table, with conditional percentages.",
+           "For one categorical and one quantitative variable, we draw side-by-side box plots. We compare the medians, and the interquartile ranges.",
+           "For two quantitative variables, we draw a scatter plot. We compute the correlation coefficient, then the least squares line. In every case, we then look for a third variable, the one that may mislead us."]
+
+  - type: vecto
+    titre: {fr: "EXEMPLE 3.1", en: "EXAMPLE 3.1"}
+    sous_titre: {fr: "le coût selon la zone", en: "the cost in each zone"}
+    animation: boites_groupes
+    pleine: true
+    donnees:
+      series:
+        - {nom: {fr: "zone Ville", en: "City zone"}, valeurs: [30, 40, 55, 75, 110, 170]}
+        - {nom: {fr: "zone Route", en: "Highway zone"}, valeurs: [120, 150, 155, 160, 180, 195]}
+      moyennes: true
+      axe: {min: 0, max: 220, pas: 20}
+      unite: {fr: "coût (milliers de F CFA)", en: "cost (thousand CFA F)"}
+    etapes: [[0, 0.1], [0, 0.6], [1, 0.0], [2, 0.0]]
+    voix:
+      fr: ["Étape quatre, relier. On commence par la zone et le coût. Voici la boîte des six taxis de la ville, avec une médiane de soixante-cinq. Puis celle des six taxis de la route, avec une médiane de cent cinquante-sept virgule cinq.",
+           "Les moyennes sont quatre cent quatre-vingts divisé par six, soit quatre-vingts en ville, et neuf cent soixante divisé par six, soit cent soixante sur la route.",
+           "Un taxi de la route coûte donc deux fois plus cher en moyenne. L'écart est de quatre-vingt mille francs. Faut-il accuser la route ? Attends un peu, nous n'avons pas encore regardé l'âge."]
+      en: ["Step four, relate. We start with the zone and the cost. Here is the box of the six city taxis, with a median of sixty-five. Then the box of the six highway taxis, with a median of one hundred and fifty-seven point five.",
+           "The means are four hundred and eighty divided by six, which is eighty in the city, and nine hundred and sixty divided by six, which is one hundred and sixty on the highway.",
+           "So a highway taxi costs twice as much on average. The gap is eighty thousand francs. Should we blame the highway? Wait a moment, we have not looked at the age yet."]
+
+  - type: vecto
+    titre: {fr: "EXEMPLE 3.2", en: "EXAMPLE 3.2"}
+    sous_titre: {fr: "le coût selon l'âge", en: "the cost against the age"}
+    animation: nuage_points
+    pleine: true
+    donnees:
+      points: [[2, 30], [8, 180], [4, 110], [6, 160], [1, 40], [9, 195], [6, 170], [4, 120], [2, 75], [7, 150], [3, 55], [8, 155]]
+      repere: 0
+      moyen: true
+      sens: {forme: allonge, texte: {fr: "croissant,\npresque une droite", en: "increasing,\nalmost a line"}}
+      axe_x: {min: 0, max: 10, pas: 1}
+      axe_y: {min: 0, max: 240, pas: 40}
+      nom_x: {fr: "âge (années)", en: "age (years)"}
+      nom_y: {fr: "coût (milliers de F CFA)", en: "cost (thousand CFA F)"}
+    etapes: [[0, 0.0], [0, 0.4], [1, 0.0], [2, 0.0]]
+    voix:
+      fr: ["Regardons l'âge et le coût, deux variables quantitatives. On trace donc un nuage de points. Le taxi un a deux ans, et a coûté trente. On place les onze autres de la même façon.",
+           "L'âge moyen est soixante divisé par douze, soit cinq ans. Le coût moyen est cent vingt. Le point moyen est au croisement des deux lignes.",
+           "Le nuage monte, et il est très allongé. Plus un taxi est vieux, plus ses réparations coûtent cher. L'association paraît forte, et presque droite. Mesurons-la."]
+      en: ["Let us look at the age and the cost, two quantitative variables. So we draw a scatter plot. Taxi one is two years old, and cost thirty. We place the eleven others in the same way.",
+           "The mean age is sixty divided by twelve, which is five years. The mean cost is one hundred and twenty. The mean point is where the two lines cross.",
+           "The cloud goes up, and it is very elongated. The older a taxi is, the more its repairs cost. The association looks strong, and almost straight. Let us measure it."]
+
+  - type: tableau
+    titre: {fr: "EXEMPLE 3.3", en: "EXAMPLE 3.3"}
+    sous_titre: {fr: "le calcul, zone Ville", en: "the computation, City zone"}
+    colonnes: ["Taxi", {fr: "Âge x", en: "Age x"}, {fr: "Coût y", en: "Cost y"}, "x − 5", "y − 120", {fr: "Carré (x − 5)", en: "Square (x − 5)"}, {fr: "Produit", en: "Product"}]
+    lignes:
+      - ["5", "1", "40", "−4", "−80", "16", "320"]
+      - ["1", "2", "30", "−3", "−90", "9", "270"]
+      - ["9", "2", "75", "−3", "−45", "9", "135"]
+      - ["12", "3", "55", "−2", "−65", "4", "130"]
+      - ["3", "4", "110", "−1", "−10", "1", "10"]
+      - ["7", "6", "170", "1", "50", "1", "50"]
+      - ["Total", "18", "480", "−12", "−240", "40", "915"]
+    a_lignes: {0: [0, 0.3], 1: [0, 0.37], 2: [0, 0.44], 3: [0, 0.51], 4: [0, 0.58], 5: [0, 0.65], 6: [0, 0.75]}
+    reponses: [3, 4, 5, 6]
+    a_reponses: {0: [1, 0.2], 1: [1, 0.6], 2: [1, 0.72], 3: [1, 0.79], 4: [1, 0.86], 5: [1, 0.93], 6: [2, 0.1]}
+    surligne: [{ligne: 6, a: [2, 0.2]}]
+    perso: lina-reflechie
+    voix:
+      fr: ["Il faut les écarts aux moyennes, cinq ans et cent vingt. Commençons par les six taxis de la ville, rangés par âge. La dernière ligne servira aux totaux.",
+           "Pour le taxi cinq, un moins cinq égale moins quatre, et quarante moins cent vingt égale moins quatre-vingts. Le carré vaut seize, et le produit vaut trois cent vingt. On fait de même pour les cinq autres.",
+           "En ville, les carrés font quarante au total, et les produits neuf cent quinze. Presque tous ces taxis sont plus jeunes que la moyenne, et moins chers que la moyenne."]
+      en: ["We need the gaps to the means, five years and one hundred and twenty. Let us start with the six city taxis, sorted by age. The last row is for the totals.",
+           "For taxi five, one minus five equals minus four, and forty minus one hundred and twenty equals minus eighty. The square is sixteen, and the product is three hundred and twenty. We do the same for the five others.",
+           "In the city, the squares add up to forty, and the products to nine hundred and fifteen. Almost all these taxis are younger than average, and cheaper than average."]
+
+  - type: tableau
+    titre: {fr: "EXEMPLE 3.3, SUITE", en: "EXAMPLE 3.3, CONTINUED"}
+    sous_titre: {fr: "zone Route", en: "Highway zone"}
+    colonnes: ["Taxi", {fr: "Âge x", en: "Age x"}, {fr: "Coût y", en: "Cost y"}, "x − 5", "y − 120", {fr: "Carré (x − 5)", en: "Square (x − 5)"}, {fr: "Produit", en: "Product"}]
+    lignes:
+      - ["8", "4", "120", "−1", "0", "1", "0"]
+      - ["4", "6", "160", "1", "40", "1", "40"]
+      - ["10", "7", "150", "2", "30", "4", "60"]
+      - ["13", "8", "155", "3", "35", "9", "105"]
+      - ["2", "8", "180", "3", "60", "9", "180"]
+      - ["6", "9", "195", "4", "75", "16", "300"]
+      - ["Total", "42", "960", "12", "240", "40", "685"]
+    a_lignes: {0: [0, 0.1], 1: [0, 0.18], 2: [0, 0.26], 3: [0, 0.34], 4: [0, 0.42], 5: [0, 0.5], 6: [0, 0.65]}
+    reponses: [3, 4, 5, 6]
+    a_reponses: {0: [1, 0.05], 1: [1, 0.2], 2: [1, 0.32], 3: [1, 0.44], 4: [1, 0.56], 5: [1, 0.68], 6: [1, 0.85]}
+    surligne: [{ligne: 6, a: [1, 0.9]}]
+    cartouche: {fr: "Carrés : 40 + 40 = 80 · Produits : 915 + 685 = 1 600", en: "Squares: 40 + 40 = 80 · Products: 915 + 685 = 1,600"}
+    a_cartouche: [2, 0.1]
+    perso: lina-joie
+    voix:
+      fr: ["On fait le même calcul pour les six taxis de la route, avec les mêmes moyennes, cinq et cent vingt.",
+           "Les écarts d'âge vont de moins un à quatre, et ceux du coût de zéro à soixante-quinze. Les carrés font encore quarante, et les produits six cent quatre-vingt-cinq.",
+           "On réunit les deux tableaux. La somme des carrés est quatre-vingts, et celle des produits est neuf cent quinze plus six cent quatre-vingt-cinq, soit mille six cents. Vérification, les écarts d'âge, moins douze et douze, font bien zéro au total."]
+      en: ["We do the same computation for the six highway taxis, with the same means, five and one hundred and twenty.",
+           "The age gaps go from minus one to four, and the cost gaps from zero to seventy-five. The squares add up to forty again, and the products to six hundred and eighty-five.",
+           "We put the two tables together. The sum of the squares is eighty, and the sum of the products is nine hundred and fifteen plus six hundred and eighty-five, which is one thousand six hundred. As a check, the age gaps, minus twelve and twelve, do add up to zero."]
+
+  - type: calcul
+    titre: {fr: "EXEMPLE 3.4", en: "EXAMPLE 3.4"}
+    sous_titre: {fr: "la corrélation et la droite", en: "the correlation and the line"}
+    lignes:
+      - {largeur: 1290, tex: {fr: '\mathrm{cov}(x,y)=\dfrac{1\,600}{12}\approx 133{,}3\qquad \sigma_x=\sqrt{\dfrac{80}{12}}\approx 2{,}58', en: '\mathrm{cov}(x,y)=\dfrac{1{,}600}{12}\approx 133.3\qquad \sigma_x=\sqrt{\dfrac{80}{12}}\approx 2.58'}, a: [0, 0.2]}
+      - {largeur: 1290, tex: {fr: 'r=\dfrac{\mathrm{cov}(x,y)}{\sigma_x\,\sigma_y}\approx\dfrac{133{,}3}{2{,}58\times 55}\approx 0{,}94', en: 'r=\dfrac{\mathrm{cov}(x,y)}{\sigma_x\,\sigma_y}\approx\dfrac{133.3}{2.58\times 55}\approx 0.94'}, a: [1, 0.1]}
+      - {largeur: 1290, tex: {fr: 'a=\dfrac{\mathrm{cov}(x,y)}{\sigma_x^2}=\dfrac{1\,600/12}{80/12}=\dfrac{1\,600}{80}=20', en: 'a=\dfrac{\mathrm{cov}(x,y)}{\sigma_x^2}=\dfrac{1{,}600/12}{80/12}=\dfrac{1{,}600}{80}=20'}, a: [2, 0.1]}
+      - {largeur: 800, tex: 'b=\bar{y}-a\,\bar{x}=120-20\times 5=20', a: [3, 0.1]}
+    resultat: {tex: '\hat{y}=20\,x+20', a: [3, 0.6], largeur: 420}
+    voix:
+      fr: ["La covariance est mille six cents divisé par douze, environ cent trente-trois virgule trois. L'écart-type des âges est la racine de quatre-vingts divisé par douze, environ deux virgule cinquante-huit.",
+           "Le coefficient de corrélation divise la covariance par les deux écarts-types. Celui des coûts vaut cinquante-cinq, on l'a calculé au chapitre deux. On trouve environ zéro virgule quatre-vingt-quatorze. L'association est positive et très forte.",
+           "La pente est la covariance divisée par la variance des âges. Les deux divisions par douze se simplifient, et il reste mille six cents divisé par quatre-vingts, soit vingt.",
+           "Enfin, b égale cent vingt moins vingt fois cinq, soit vingt. La droite est y chapeau égale vingt x plus vingt. Une année d'âge en plus va avec vingt mille francs de plus, en moyenne."]
+      en: ["The covariance is one thousand six hundred divided by twelve, about one hundred and thirty-three point three. The standard deviation of the ages is the square root of eighty divided by twelve, about two point five eight.",
+           "The correlation coefficient divides the covariance by the two standard deviations. The one for the costs is fifty-five, as computed in chapter two. We find about zero point nine four. The association is positive and very strong.",
+           "The slope is the covariance divided by the variance of the ages. The two divisions by twelve cancel out, and one thousand six hundred divided by eighty remains, which is twenty.",
+           "Finally, b equals one hundred and twenty minus twenty times five, which is twenty. The line is y hat equals twenty x plus twenty. One more year of age goes with twenty thousand francs more, on average."]
+
+  - type: vecto
+    titre: {fr: "EXEMPLE 3.5", en: "EXAMPLE 3.5"}
+    sous_titre: {fr: "la route ou l'âge ?", en: "the highway or the age?"}
+    animation: groupes_sur_droite
+    pleine: true
+    donnees:
+      groupes:
+        - {nom: {fr: "zone Ville", en: "City zone"}, x: [1, 2, 2, 3, 4, 6], y: [40, 30, 75, 55, 110, 170]}
+        - {nom: {fr: "zone Route", en: "Highway zone"}, x: [4, 6, 7, 8, 8, 9], y: [120, 160, 150, 155, 180, 195]}
+      titre_part: {fr: "part liée à l'âge", en: "part linked to age"}
+      axe_x: {min: 0, max: 10, pas: 1}
+      axe_y: {min: 0, max: 240, pas: 40}
+      nom_x: {fr: "âge (années)", en: "age (years)"}
+      nom_y: {fr: "coût (milliers de F CFA)", en: "cost (thousand CFA F)"}
+    etapes: [[0, 0.0], [1, 0.0], [2, 0.0], [3, 0.0]]
+    voix:
+      fr: ["Voici le moment clé de l'enquête. On reprend le nuage, et on colorie les taxis selon leur zone. En bleu, la ville. En jaune, la route. Les taxis jaunes sont tous à droite. Ils sont plus vieux !",
+           "Le point moyen de la ville est à trois ans et quatre-vingts. Celui de la route est à sept ans et cent soixante. L'écart brut entre les coûts est quatre-vingts.",
+           "Traçons la droite commune. Les deux points moyens sont exactement dessus.",
+           "Montons l'escalier. De la ville à la route, il y a quatre ans d'âge en plus. Quatre fois vingt égale quatre-vingts. L'âge explique tout l'écart, il ne reste rien pour la route. L'âge est un facteur de confusion."]
+      en: ["Here is the key moment of the investigation. We take the scatter plot again, and we colour the taxis by zone. In blue, the city. In yellow, the highway. The yellow taxis are all on the right. They are older!",
+           "The mean point of the city is at three years and eighty. The one of the highway is at seven years and one hundred and sixty. The raw gap between the costs is eighty.",
+           "Let us draw the shared line. The two mean points are exactly on it.",
+           "Now let us climb the stairs. From the city to the highway, there are four more years of age. Four times twenty equals eighty. Age explains the whole gap, nothing is left for the highway. Age is a confounder."]
+
+  - type: calcul
+    titre: {fr: "DÉMONSTRATION", en: "PROOF"}
+    sous_titre: {fr: "couper un écart en deux", en: "splitting a gap in two"}
+    cartouche: {fr: "Groupes A et B, même droite. Résidu : e = y − (a x + b).", en: "Groups A and B, same line. Residual: e = y − (a x + b)."}
+    lignes:
+      - {largeur: 1290, tex: '\bar{y}_A=a\,\bar{x}_A+b+\bar{e}_A\qquad \bar{y}_B=a\,\bar{x}_B+b+\bar{e}_B', a: [1, 0.2]}
+      - {largeur: 980, tex: '\bar{y}_B-\bar{y}_A=a\,(\bar{x}_B-\bar{x}_A)+(\bar{e}_B-\bar{e}_A)', a: [2, 0.1]}
+      - {largeur: 860, tex: '160-80=20\times(7-3)+(0-0)', a: [3, 0.1]}
+    resultat: {tex: '80=80+0', a: [3, 0.7]}
+    voix:
+      fr: ["Démontrons ce découpage, il vaut pour n'importe quels groupes. Pour chaque individu, on écrit y comme la valeur sur la droite, a x plus b, plus son résidu e.",
+           "On prend la moyenne dans chaque groupe. La moyenne de y est a fois la moyenne de x, plus b, plus la moyenne des résidus.",
+           "On soustrait les deux lignes, et b disparaît. L'écart brut est la somme de deux parts. La première, a fois l'écart des x moyens, est la part liée à l'âge. La seconde, l'écart des résidus moyens, est ce qui reste entre les groupes à âge égal.",
+           "Pour nos taxis, vingt fois quatre donne quatre-vingts, et les résidus moyens sont nuls dans les deux zones. À âge égal, la route ne coûte pas plus cher que la ville."]
+      en: ["Let us prove this split, it holds for any two groups. For each individual, we write y as the value on the line, a x plus b, plus its residual e.",
+           "We take the mean within each group. The mean of y is a times the mean of x, plus b, plus the mean of the residuals.",
+           "We subtract the two equations, and b disappears. The raw gap is the sum of two parts. The first one, a times the gap between the mean x values, is the part linked to age. The second one, the gap between the mean residuals, is what remains between the groups at equal age.",
+           "For our taxis, twenty times four gives eighty, and the mean residuals are zero in both zones. At equal age, the highway does not cost more than the city."]
+
+  - type: erreur
+    titre: {fr: "ERREUR FRÉQUENTE", en: "COMMON MISTAKE"}
+    bulle: {fr: "C'est la route !", en: "Blame the road!"}
+    faux: {fr: '160>80\Rightarrow\text{la route coûte cher}', en: '160>80\Rightarrow\text{blame the highway}'}
+    explication: {fr: '\text{4 et 6 ans : Ville }140,\ \text{Route }140', en: '\text{ages 4 and 6: City }140,\ \text{Highway }140'}
+    cartouche: {fr: "On compare des taxis du même âge avant d'accuser la zone.", en: "Compare taxis of the same age before blaming the zone."}
+    correction: {fr: '\text{à âge égal : aucun écart}', en: '\text{at equal age: no gap}'}
+    voix:
+      fr: ["Erreur fréquente, s'arrêter au premier graphique. Lina voit cent soixante contre quatre-vingts, et elle accuse la route.",
+           "Comparons seulement les taxis de quatre et six ans, présents dans les deux zones. En ville, cent dix et cent soixante-dix, donc cent quarante en moyenne. Sur la route, cent vingt et cent soixante, donc cent quarante aussi. À âge égal, l'écart disparaît."]
+      en: ["A common mistake is stopping at the first chart. Lina sees one hundred and sixty against eighty, and she blames the highway.",
+           "Let us compare only the taxis aged four and six, found in both zones. In the city, one hundred and ten and one hundred and seventy, so one hundred and forty on average. On the highway, one hundred and twenty and one hundred and sixty, so one hundred and forty too. At equal age, the gap disappears."]
+
+  - type: vecto
+    titre: {fr: "EXEMPLE 3.6", en: "EXAMPLE 3.6"}
+    sous_titre: {fr: "le coût qui manquait", en: "the missing cost"}
+    animation: droite_prediction
+    pleine: true
+    donnees:
+      x: [2, 8, 4, 6, 1, 9, 6, 4, 2, 7, 3, 8]
+      y: [30, 180, 110, 160, 40, 195, 170, 120, 75, 150, 55, 155]
+      predire: 5
+      extrapoler: 20
+      axe_x: {min: 0, max: 22, pas: 2}
+      axe_y: {min: 0, max: 450, pas: 50}
+      nom_x: {fr: "âge (années)", en: "age (years)"}
+      nom_y: {fr: "coût (milliers de F CFA)", en: "cost (thousand CFA F)"}
+    etapes: [[0, 0.1], [1, 0.0], [2, 0.0]]
+    voix:
+      fr: ["La droite répond enfin à la question. Tu te souviens du taxi onze, dont le coût manquait ? Il a cinq ans.",
+           "Vingt fois cinq plus vingt égale cent vingt. On peut donc prévoir environ cent vingt mille francs pour lui. Cinq ans est bien entre un et neuf ans, la prédiction est raisonnable. Pour les treize taxis, cela fait mille quatre cent quarante plus cent vingt, soit mille cinq cent soixante, donc un million cinq cent soixante mille francs par an.",
+           "Pour un taxi de vingt ans, le calcul donnerait quatre cent vingt. Mais aucun taxi de l'étude n'a plus de neuf ans. On n'extrapole pas."]
+      en: ["The line finally answers the question. Do you remember taxi eleven, whose cost was missing? It is five years old.",
+           "Twenty times five plus twenty equals one hundred and twenty. So we can expect about one hundred and twenty thousand francs for it. Five years is between one and nine years, so the prediction is reasonable. For the thirteen taxis, that makes one thousand four hundred and forty plus one hundred and twenty, which is one thousand five hundred and sixty, so one million five hundred and sixty thousand francs per year.",
+           "For a twenty-year-old taxi, the computation would give four hundred and twenty. But no taxi in the study is older than nine years. We do not extrapolate."]
+
+  - type: scene
+    titre: {fr: "LA CONCLUSION", en: "THE CONCLUSION"}
+    sous_titre: {fr: "cinq phrases suffisent", en: "five sentences are enough"}
+    x_liste: 640
+    liste:
+      - {texte: {fr: "Question : combien prévoir par taxi ?", en: "Question: how much per taxi?"}, a: [0, 0.2]}
+      - {texte: {fr: "Données : 14 lignes, 12 taxis complets", en: "Data: 14 rows, 12 complete taxis"}, a: [0, 0.6]}
+      - {texte: {fr: "Résultat : 20 par année d'âge, plus 20", en: "Result: 20 per year of age, plus 20"}, a: [1, 0.05]}
+      - {texte: {fr: "Limites : petit groupe, de 1 à 9 ans", en: "Limits: small group, ages 1 to 9"}, a: [2, 0.05]}
+      - {texte: {fr: "Suite : noter les kilomètres", en: "Next: record the kilometres"}, a: [3, 0.05]}
+    persos: [{nom: andrea-presente, x: 330, hauteur: 560}]
+    voix:
+      fr: ["Étape cinq, conclure. Andrea écrit cinq phrases. D'abord, elle rappelle la question. Ensuite, elle décrit les données et le nettoyage, quatorze lignes au départ, une copie retirée, un âge corrigé, un coût manquant, et douze taxis complets.",
+           "Troisième phrase, le résultat. Le coût augmente d'environ vingt mille francs par année d'âge. À âge égal, on ne voit aucun écart entre les deux zones. La coopérative doit prévoir environ un million cinq cent soixante mille francs par an.",
+           "Quatrième phrase, les limites. Douze taxis, c'est peu. Ils ont entre un et neuf ans, et on a seulement observé, sans expérience.",
+           "Cinquième phrase, la suite. Noter les kilomètres parcourus permettrait de vérifier l'explication. Une bonne exploration se termine souvent par une meilleure question."]
+      en: ["Step five, conclude. Andrea writes five sentences. First, she recalls the question. Then she describes the data and the cleaning, fourteen rows at the start, one copy removed, one age corrected, one missing cost, and twelve complete taxis.",
+           "Third sentence, the result. The cost rises by about twenty thousand francs per year of age. At equal age, we see no gap between the two zones. The cooperative should set aside about one million five hundred and sixty thousand francs per year.",
+           "Fourth sentence, the limits. Twelve taxis is a small number. They are between one and nine years old, and we only observed them, without an experiment.",
+           "Fifth sentence, what comes next. Recording the kilometres driven would help check the explanation. A good exploration often ends with a better question."]
+
+  - type: exercice
+    sous_titre: {fr: "exercice 3.1 · intermédiaire", en: "exercise 3.1 · intermediate"}
+    pause: 8
+    enonce:
+      fr: "Loyer moyen : 90 pour 40 m² (A), 195 pour 70 m² (B).\nPente commune : 3. Écart à surface égale ?"
+      en: "Mean rent: 90 for 40 m² (A), 195 for 70 m² (B).\nShared slope: 3. Gap at equal area?"
+    lignes:
+      - {largeur: 820, tex: '195-90=105', a: [1, 0.2]}
+      - {largeur: 820, tex: '3\times(70-40)=3\times 30=90', a: [2, 0.2]}
+    resultat: {tex: '105-90=15'}
+    voix:
+      fr: ["Exercice intermédiaire. Dans le quartier A, le loyer moyen est de quatre-vingt-dix mille francs, pour quarante mètres carrés en moyenne. Dans le quartier B, il est de cent quatre-vingt-quinze mille francs, pour soixante-dix mètres carrés. La droite commune a une pente de trois. Que reste-t-il de l'écart, à surface égale ? Mets la vidéo sur pause.",
+           "L'écart brut est cent quatre-vingt-quinze moins quatre-vingt-dix, soit cent cinq.",
+           "La part liée à la surface est la pente, trois, multipliée par l'écart des surfaces, trente. Cela fait quatre-vingt-dix.",
+           "Il reste cent cinq moins quatre-vingt-dix, soit quinze mille francs. Le quartier B est donc un peu plus cher, même à surface égale. Cette fois, la surface n'explique pas tout."]
+      en: ["Intermediate exercise. In district A, the mean rent is ninety thousand francs, for forty square metres on average. In district B, it is one hundred and ninety-five thousand francs, for seventy square metres. The shared line has a slope of three. How much of the gap is left, at equal area? Pause the video.",
+           "The raw gap is one hundred and ninety-five minus ninety, which is one hundred and five.",
+           "The part linked to the area is the slope, three, multiplied by the gap between the areas, thirty. That makes ninety.",
+           "One hundred and five minus ninety leaves fifteen thousand francs. So district B is a little more expensive, even at equal area. This time, the area does not explain everything."]
+
+  - type: qcm
+    sous_titre: {fr: "exercice 3.2 · type examen", en: "exercise 3.2 · exam style"}
+    pause: 8
+    enonce:
+      fr: "Quelle phrase peut figurer dans la conclusion de l'étude des taxis ?"
+      en: "Which sentence may appear in the conclusion of the taxi study?"
+    choix:
+      - {fr: "La route provoque des pannes.", en: "The highway causes breakdowns."}
+      - {fr: "Entre 1 et 9 ans, un an de plus va avec environ 20 000 F de plus.", en: "From age 1 to 9, one more year goes with about 20,000 F more."}
+      - {fr: "Un taxi de 5 ans coûtera exactement 120 000 F.", en: "A 5-year-old taxi will cost exactly 120,000 F."}
+      - {fr: "Un taxi de 20 ans coûtera 420 000 F.", en: "A 20-year-old taxi will cost 420,000 F."}
+    bonne: 1
+    barrer: [{choix: 0, a: [1, 0.05]}, {choix: 2, a: [1, 0.4]}, {choix: 3, a: [1, 0.75]}]
+    a_bonne: [2, 0.1]
+    voix:
+      fr: ["Exercice de type examen. Quelle phrase peut figurer dans la conclusion de l'étude des taxis ? Lis bien les quatre propositions, et mets la vidéo sur pause.",
+           "La phrase A affirme une cause, alors que l'écart entre les zones disparaît à âge égal. La phrase C oublie la dispersion, car une prédiction n'est jamais exacte. La phrase D extrapole, loin des neuf ans observés.",
+           "La bonne réponse est B. Elle donne le résultat, le domaine où il est valable, et elle parle d'association, sans affirmer de cause."]
+      en: ["Exam-style exercise. Which sentence may appear in the conclusion of the taxi study? Read the four statements carefully, and pause the video.",
+           "Sentence A claims a cause, although the gap between the zones vanishes at equal age. Sentence C forgets the spread, because a prediction is never exact. Sentence D extrapolates, far beyond the nine years observed.",
+           "The right answer is B. It gives the result, the range where it holds, and it speaks of an association, without claiming a cause."]
+
+  # ------------------------------------------------------------------ exercice de synthèse
+  - type: tableau
+    titre: {fr: "À TOI !", en: "YOUR TURN!"}
+    sous_titre: {fr: "exercice de synthèse · type examen", en: "final exercise · exam style"}
+    pause: 12
+    colonnes: [{fr: "Parcelle", en: "Plot"}, {fr: "Surface x", en: "Area x"}, {fr: "Sacs y", en: "Bags y"}, "x − 3", "y − 20", {fr: "Carré (x − 3)", en: "Square (x − 3)"}, {fr: "Produit", en: "Product"}]
+    lignes:
+      - ["1", "1", "14", "−2", "−6", "4", "12"]
+      - ["2", "2", "14", "−1", "−6", "1", "6"]
+      - ["3", "3", "20", "0", "0", "0", "0"]
+      - ["3", "3", "20", {fr: "copie", en: "copy"}, {fr: "copie", en: "copy"}, "", ""]
+      - ["4", "4", "22", "1", "2", "1", "2"]
+      - ["5", "5", "30", "2", "10", "4", "20"]
+      - ["Total", "", "", "0", "0", "10", "40"]
+    a_lignes: {0: [0, 0.2], 1: [0, 0.23], 2: [0, 0.26], 3: [0, 0.29], 4: [0, 0.32], 5: [0, 0.35], 6: [0, 0.38]}
+    reponses: [3, 4, 5, 6]
+    a_reponses: {3: [1, 0.15], 0: [2, 0.1], 1: [2, 0.3], 2: [2, 0.45], 4: [2, 0.55], 5: [2, 0.7], 6: [3, 0.1]}
+    surligne: [{ligne: 3, couleur: alerte, a: [1, 0.1]}]
+    cartouche: {fr: "Nettoyer. Droite ? Prédiction pour 2,5 ha ? Pour 20 ha ?", en: "Clean. Line? Prediction for 2.5 ha? For 20 ha?"}
+    a_cartouche: [0, 0.5]
+    perso: cubo-montre
+    voix:
+      fr: ["Voici la question d'examen annoncée au début. Une coopérative imaginaire note, pour chaque parcelle de cacao, la surface en hectares et le nombre de sacs récoltés. Nettoie le tableau, trouve la droite des moindres carrés, puis prédis la récolte pour deux hectares et demi, et pour vingt hectares. Les colonnes vides t'aideront pour les calculs. Mets la vidéo sur pause.",
+           "Un, le nettoyage. La parcelle trois est saisie deux fois. On retire la copie, et il reste cinq parcelles. La surface moyenne est quinze divisé par cinq, soit trois hectares. La récolte moyenne est cent divisé par cinq, soit vingt sacs.",
+           "Deux, les écarts. Pour la parcelle un, moins deux et moins six. Le carré vaut quatre, et le produit vaut douze. On continue pour les quatre autres parcelles.",
+           "Les carrés font dix au total, et les produits quarante."]
+      en: ["Here is the exam question announced at the start. An imaginary cooperative records, for each cocoa plot, the area in hectares and the number of bags harvested. Clean the table, find the least squares line, then predict the harvest for two and a half hectares, and for twenty hectares. The empty columns will help you with the computations. Pause the video.",
+           "One, the cleaning. Plot three is typed twice. We remove the copy, and five plots remain. The mean area is fifteen divided by five, which is three hectares. The mean harvest is one hundred divided by five, which is twenty bags.",
+           "Two, the gaps. For plot one, minus two and minus six. The square is four, and the product is twelve. We go on with the four other plots.",
+           "The squares add up to ten, and the products to forty."]
+
+  - type: calcul
+    titre: {fr: "CORRECTION", en: "SOLUTION"}
+    sous_titre: {fr: "la droite, puis les prédictions", en: "the line, then the predictions"}
+    lignes:
+      - {largeur: 1000, tex: 'a=\dfrac{40/5}{10/5}=\dfrac{40}{10}=4', a: [0, 0.1]}
+      - {largeur: 1000, tex: 'b=20-4\times 3=8\qquad \hat{y}=4\,x+8', a: [1, 0.1]}
+      - {largeur: 1000, tex: {fr: '4\times 2{,}5+8=18\ \text{sacs}', en: '4\times 2.5+8=18\ \text{bags}'}, a: [2, 0.1]}
+    resultat: {tex: {fr: '20>5\ \text{: hors zone}', en: '20>5\text{: out of range}'}, a: [3, 0.3], largeur: 600}
+    voix:
+      fr: ["La covariance est quarante divisé par cinq, et la variance dix divisé par cinq. Les cinq se simplifient. La pente vaut quarante divisé par dix, soit quatre.",
+           "Puis b égale vingt moins quatre fois trois, soit huit. La droite est y chapeau égale quatre x plus huit. Un hectare de plus va avec quatre sacs de plus, en moyenne.",
+           "Trois, les prédictions. Pour deux hectares et demi, quatre fois deux virgule cinq plus huit égale dix-huit sacs. Deux et demi est entre un et cinq, c'est raisonnable.",
+           "Pour vingt hectares, on s'abstient. La plus grande parcelle observée fait cinq hectares. Le dire dans la conclusion rapporte des points à l'examen."]
+      en: ["The covariance is forty divided by five, and the variance is ten divided by five. The fives cancel out. The slope is forty divided by ten, which is four.",
+           "Then b equals twenty minus four times three, which is eight. The line is y hat equals four x plus eight. One more hectare goes with four more bags, on average.",
+           "Three, the predictions. For two and a half hectares, four times two point five plus eight equals eighteen bags. Two and a half is between one and five, so it is reasonable.",
+           "For twenty hectares, we make no prediction. The largest plot observed is five hectares. Saying so in the conclusion earns marks in an exam."]
+
+  # ------------------------------------------------------------------ résumé et clôture
+  - type: scene
+    titre: {fr: "RÉSUMÉ", en: "SUMMARY"}
+    x_liste: 640
+    liste:
+      - {texte: {fr: "Question : écrite avant tout calcul", en: "Question: written before any computation"}, a: [0, 0.1]}
+      - {texte: {fr: "Nettoyer : copies, erreurs, vides", en: "Clean: copies, errors, blanks"}, a: [0, 0.5]}
+      - {texte: {fr: "Décrire : graphique, centre, dispersion", en: "Describe: chart, centre, spread"}, a: [1, 0.05]}
+      - {texte: {fr: "Relier : puis chercher la 3e variable", en: "Relate: then look for the 3rd variable"}, a: [1, 0.5]}
+      - {texte: {fr: "Conclure : résultat et limites", en: "Conclude: result and limits"}, a: [2, 0.05]}
+    persos: [{nom: lina-joie, x: 330, hauteur: 520}]
+    voix:
+      fr: ["Résumons. On écrit la question avant tout calcul. On nettoie ensuite le tableau, en cherchant les copies, les erreurs et les cases vides, et on note chaque changement.",
+           "On décrit chaque variable, avec un graphique, un centre et une dispersion adaptés à son type. On relie les variables deux par deux, puis on cherche la troisième, celle qui peut tromper.",
+           "Enfin, on conclut, avec le résultat, ses limites, et la prochaine question."]
+      en: ["Let us sum up. We write the question before any computation. We then clean the table, looking for copies, errors and empty cells, and we write down every change.",
+           "We describe each variable, with a chart, a centre and a spread that suit its type. We relate the variables two at a time, then we look for the third one, the one that may mislead.",
+           "Finally, we conclude, with the result, its limits, and the next question."]
+
+  - type: retenir
+    bruitages: [{nom: jingle, a: [2, 1.0, 0.4], volume: 2.5}]
+    pause_fin: 3.0
+    formule: '\bar{y}_B-\bar{y}_A=a\,(\bar{x}_B-\bar{x}_A)+(\bar{e}_B-\bar{e}_A)'
+    phrase:
+      fr: "Question, nettoyer, décrire, relier, conclure : toujours dans cet ordre."
+      en: "Question, clean, describe, relate, conclude: always in this order."
+    bulle: {fr: "Ta réponse en commentaire !", en: "Your answer in the comments!"}
+    suite: {fr: "Parcours probabilités, vidéo 1 : Expérience aléatoire, univers et événements", en: "Probability path, video 1: Random experiments, sample spaces and events"}
+    voix:
+      fr: ["À retenir, une exploration suit toujours le même ordre, question, nettoyer, décrire, relier, conclure. Et avant d'accuser un groupe, compare à âge égal.",
+           "Et toi, voici ta question. Quel jeu de données aimerais-tu explorer dans ta vie de tous les jours, et quelle serait ta première question ? Dis-le en commentaire ! Si cet épisode t'a aidé, clique sur j'aime, partage la vidéo et abonne-toi pour suivre le parcours statistique.",
+           "Bravo, tu as terminé le premier niveau du parcours, tu sais maintenant décrire des données ! La suite se passe dans le parcours probabilités, avec sa première vidéo, sur les expériences aléatoires et les événements. Merci de m'avoir suivi, et à très bientôt !"]
+      en: ["Key takeaway, an exploration always follows the same order, question, clean, describe, relate, conclude. And before blaming a group, compare at equal age.",
+           "Now here is your question. Which data set would you like to explore in your everyday life, and what would your first question be? Tell us in the comments! If this episode helped you, like the video, share it and subscribe to follow the statistics path.",
+           "Well done, you have finished the first level of the path, and you now know how to describe data! The next step is the probability path, with its first video, on random experiments and events. Thank you for watching, and see you very soon!"]
+
+verifier:
+  - {expression: "13 * 0.25", attendu: 3.25, tolerance: 0.000001, libelle: "Ex. 1.3 : np pour Q1, rang 4"}
+  - {expression: "13 * 0.75", attendu: 9.75, tolerance: 0.000001, libelle: "Ex. 1.3 : np pour Q3, rang 10"}
+  - {expression: "8 + 1.5 * (8 - 3)", attendu: 15.5, tolerance: 0.000001, libelle: "Ex. 1.3 : limite haute"}
+  - {expression: "(1 + 2 + 2 + 3 + 4 + 5 + 6 + 6 + 7 + 8 + 8 + 9 + 40) / 13", attendu: 7.77, tolerance: 0.01, libelle: "Ex. 1.3 : moyenne fausse des âges"}
+  - {expression: "(101 - 40 + 4) / 13", attendu: 5, tolerance: 0.000001, libelle: "Ex. 1.3 : moyenne corrigée des âges"}
+  - {expression: "30 + 180 + 110 + 160 + 40 + 195 + 170 + 120 + 75 + 150 + 55 + 155", attendu: 1440, libelle: "Somme des 12 coûts"}
+  - {expression: "1440 / 13", attendu: 110.8, tolerance: 0.05, libelle: "Erreur : zéro à la place du vide"}
+  - {expression: "1440 / 12", attendu: 120, tolerance: 0.000001, libelle: "Coût moyen"}
+  - {expression: "(22 * 45 - 50) / (22 - 2)", attendu: 47, tolerance: 0.000001, libelle: "Exercice 1.2"}
+  - {expression: "(55 + 75) / 2", attendu: 65, tolerance: 0.000001, libelle: "Ex. 2.2 : Q1"}
+  - {expression: "(120 + 150) / 2", attendu: 135, tolerance: 0.000001, libelle: "Ex. 2.2 : médiane"}
+  - {expression: "(160 + 170) / 2", attendu: 165, tolerance: 0.000001, libelle: "Ex. 2.2 : Q3"}
+  - {expression: "90*90 + 80*80 + 65*65 + 45*45 + 10*10 + 0", attendu: 20850, libelle: "Ex. 2.3 : six premiers carrés"}
+  - {expression: "30*30 + 35*35 + 40*40 + 50*50 + 60*60 + 75*75", attendu: 15450, libelle: "Ex. 2.3 : six derniers carrés"}
+  - {expression: "((20850 + 15450) / 12) ** 0.5", attendu: 55, tolerance: 0.000001, libelle: "Ex. 2.3 : écart-type"}
+  - {expression: "65 - 1.5 * 100", attendu: -85, tolerance: 0.000001, libelle: "Ex. 2.4 : limite basse"}
+  - {expression: "165 + 1.5 * 100", attendu: 315, tolerance: 0.000001, libelle: "Ex. 2.4 : limite haute"}
+  - {expression: "(12 + 14 + 16 + 17 + 19 + 20 + 22 + 50) / 8", attendu: 21.25, tolerance: 0.000001, libelle: "Exercice 2.1 : moyenne"}
+  - {expression: "21 + 1.5 * (21 - 15)", attendu: 30, tolerance: 0.000001, libelle: "Exercice 2.1 : limite haute"}
+  - {expression: "(30 + 40 + 55 + 75 + 110 + 170) / 6", attendu: 80, tolerance: 0.000001, libelle: "Ex. 3.1 : moyenne Ville"}
+  - {expression: "(120 + 150 + 155 + 160 + 180 + 195) / 6", attendu: 160, tolerance: 0.000001, libelle: "Ex. 3.1 : moyenne Route"}
+  - {expression: "(155 + 160) / 2", attendu: 157.5, tolerance: 0.000001, libelle: "Ex. 3.1 : médiane Route"}
+  - {expression: "(1 + 2 + 2 + 3 + 4 + 6 + 4 + 6 + 7 + 8 + 8 + 9) / 12", attendu: 5, tolerance: 0.000001, libelle: "Ex. 3.2 : âge moyen"}
+  - {expression: "(-4)*(-80) + (-3)*(-90) + (-3)*(-45) + (-2)*(-65) + (-1)*(-10) + 1*50", attendu: 915, libelle: "Ex. 3.3 : produits, Ville"}
+  - {expression: "(-1)*0 + 1*40 + 2*30 + 3*35 + 3*60 + 4*75", attendu: 685, libelle: "Ex. 3.3 : produits, Route"}
+  - {expression: "16 + 9 + 9 + 4 + 1 + 1 + 1 + 1 + 4 + 9 + 9 + 16", attendu: 80, libelle: "Ex. 3.3 : carrés des écarts d'âge"}
+  - {expression: "1600 / 12", attendu: 133.3, tolerance: 0.05, libelle: "Ex. 3.4 : covariance"}
+  - {expression: "(80 / 12) ** 0.5", attendu: 2.58, tolerance: 0.005, libelle: "Ex. 3.4 : écart-type des âges"}
+  - {expression: "(1600 / 12) / ((80 / 12) ** 0.5 * 55)", attendu: 0.94, tolerance: 0.005, libelle: "Ex. 3.4 : corrélation"}
+  - {expression: "1600 / 80", attendu: 20, tolerance: 0.000001, libelle: "Ex. 3.4 : pente"}
+  - {expression: "120 - 20 * 5", attendu: 20, libelle: "Ex. 3.4 : ordonnée à l'origine"}
+  - {expression: "20 * (42 / 6 - 18 / 6)", attendu: 80, tolerance: 0.000001, libelle: "Ex. 3.5 : part due à l'âge"}
+  - {expression: "(110 + 170) / 2 - (120 + 160) / 2", attendu: 0, tolerance: 0.000001, libelle: "À 4 et 6 ans : aucun écart"}
+  - {expression: "20 * 5 + 20", attendu: 120, libelle: "Ex. 3.6 : taxi onze"}
+  - {expression: "1440 + 120", attendu: 1560, libelle: "Ex. 3.6 : budget des 13 taxis"}
+  - {expression: "20 * 20 + 20", attendu: 420, libelle: "Ex. 3.6 : extrapolation"}
+  - {expression: "(195 - 90) - 3 * (70 - 40)", attendu: 15, libelle: "Exercice 3.1"}
+  - {expression: "(-2)*(-6) + (-1)*(-6) + 0 + 1*2 + 2*10", attendu: 40, libelle: "Synthèse : produits"}
+  - {expression: "20 - 4 * (15 / 5)", attendu: 8, tolerance: 0.000001, libelle: "Synthèse : ordonnée à l'origine"}
+  - {expression: "4 * 2.5 + 8", attendu: 18, tolerance: 0.000001, libelle: "Synthèse : prédiction"}

@@ -1,0 +1,804 @@
+# Parcours statistique, vidéo 14 (DEC-053, DEC-054) : « Corrélation ou causalité, et droite des moindres carrés ».
+# Réservée sur l'issue #88 le 24/12/2026 (fil « Produire la vidéo Corrélation ou causalité »).
+# Compétences : S3.06 (corrélation n'est pas causalité), S3.07 (tracer une droite dans un nuage). La causalité vient avant
+# la droite, pour que la pente ne soit jamais lue comme un effet (programme/sections/03-statistiques.md).
+# Prérequis : vidéos 1 à 13 du parcours, surtout 3 (observer ou expérimenter), 9 (variance), 12 (droites), 13 (corrélation).
+# Notations des vidéos 9 et 13 : division par n ; cov(x, y) = (1/n) Σ (xi − x̄)(yi − ȳ) ; r = cov(x, y) / (σx σy) ; point moyen.
+# Fil rouge : jus glacés vendus et coupures de courant, cause commune la chaleur. Exemples neufs, données fictives (DEC-054).
+# Aucune dérivée (elles arrivent plus tard) : les moindres carrés sont démontrés en complétant un carré.
+# Images : banque existante (décors rue-ecole, salle-de-classe, marche ; objets thermometre, parapluie, loupe, moto-taxi).
+# Actu-Basics Assurance / Insurance : entreprise fictive, annoncée comme telle.
+id: 2026-12-manga-stat-14-causalite-moindres-carres
+type_fiche: manga
+langues: [fr, en]
+competence:
+  fr: "Distinguer corrélation et causalité, repérer une cause commune, calculer et démontrer la droite des moindres carrés, l'interpréter et l'utiliser pour prédire sans sortir des données"
+  en: "Tell correlation from causation, spot a common cause, compute and prove the least squares line, interpret it and use it to predict without leaving the data"
+validation:
+  statut: brouillon
+
+editions:
+  fr:
+    titre: "Corrélation ou causalité ? Droite des moindres carrés : cours et exercices corrigés | Parcours statistique 14"
+    miniature: "CORRÉLÉS, MAIS QUI EST LA CAUSE ?"
+    description: >-
+      Quatorzième épisode du Parcours statistique, du niveau bac jusqu'aux examens d'actuariat. Plus on vend de jus glacés,
+      plus il y a de coupures de courant : faut-il interdire les jus ? Tu apprends à distinguer corrélation et causalité, à
+      repérer une cause commune et à comparer à facteur égal ; puis à calculer la droite des moindres carrés, démontrée sans
+      dérivée ; enfin à lire la pente, à calculer un résidu et à prédire sans sortir des données. Définitions formelles,
+      démonstrations, exemples résolus pas à pas, graphiques animés, erreurs fréquentes et exercices corrigés jusqu'au type
+      examen. Les données sont fictives, et Actu-Basics Assurance est une entreprise fictive.
+    hashtags: ["#statistiques", "#correlation", "#moindrescarres", "#bac", "#manga"]
+  en:
+    titre: "Correlation vs causation and the least squares line: lesson and solved exercises | Statistics path 14"
+    miniature: "CORRELATED, BUT WHO IS THE CAUSE?"
+    description: >-
+      Fourteenth episode of the Statistics path, from high school to actuarial exams. The more iced juices are sold, the more
+      power cuts there are: should we ban the juices? You learn to tell correlation from causation, to spot a common cause and
+      to compare like with like; then to compute the least squares line, proved without derivatives; and finally to read the
+      slope, compute a residual and predict without leaving the data. Formal definitions, proofs, worked examples step by
+      step, animated charts, common mistakes and solved exercises up to exam level. The data are made up, and Actu-Basics
+      Insurance is a fictional company.
+    hashtags: ["#statistics", "#correlation", "#leastsquares", "#highschool", "#manga"]
+
+pages:
+  # ------------------------------------------------------------------ ouverture
+  - type: scene
+    decor: rue-ecole
+    decor_video: rue-ecole-chaleur
+    ambiance: rue-matin
+    bruitages: [{nom: jingle, a: [-1, 0.0], volume: 2.5}]
+    pause_debut: 3.0
+    opacite_decor: 0.65
+    profondeur: 30
+    persos: [{nom: marvette-reflechie, x: 1060, hauteur: 540}, {nom: cubo-face, x: 1600, hauteur: 420, a: [1, 0.0]}]
+    bulles:
+      - {texte: {fr: "Interdire les jus ?", en: "Ban the juices?"}, x: 1010, y: 175, largeur: 420, a: [2, 0.1], queue: [0.5, 1.3]}
+    cartouche: {texte: {fr: "Plus de jus glacés vendus, plus de coupures de courant !", en: "More iced juices sold, more power cuts!"}, a: [1, 0.2]}
+    voix:
+      fr: ["Bonjour et bienvenue sur Actu-Basics ! Aujourd'hui, Marvette enquête dans la rue de l'école.",
+           "Elle a remarqué une chose étrange. Les semaines où l'on vend beaucoup de jus glacés sont aussi celles où il y a beaucoup de coupures de courant.",
+           "Faut-il interdire les jus glacés pour garder la lumière ? Dans cet épisode, on apprend à ne plus tomber dans ce piège, puis à tracer la meilleure droite dans un nuage de points.",
+           "À la fin, tu sauras résoudre une question d'examen complète. À partir de cinq mois de pluie et de sinistres, trouver la droite des moindres carrés, prédire le nombre de sinistres, et dire si les parapluies en sont la cause."]
+      en: ["Hello and welcome to Actu-Basics! Today, Marvette is investigating on the school street.",
+           "She has noticed something strange. The weeks when many iced juices are sold are also the weeks with many power cuts.",
+           "Should we ban iced juices to keep the lights on? In this episode, we learn to avoid this trap, and then to draw the best line through a scatter plot.",
+           "By the end, you will solve a full exam question. From five months of rain and claims, find the least squares line, predict the number of claims, and say whether umbrellas are the cause."]
+
+  - type: scene
+    decor: salle-de-classe
+    opacite_decor: 0.35
+    persos: [{nom: cubo-face, x: 960, hauteur: 520, parle: true}]
+    bulles: [{texte: {fr: "Prérequis : les vidéos 1 à 13 !", en: "Prerequisite: videos 1 to 13!"}, x: 960, y: 230, largeur: 560, a: [0, 0.2]}]
+    voix:
+      fr: ["Ceci est le quatorzième épisode du parcours statistique. Tu as besoin des vidéos précédentes, surtout de la variance, de l'équation d'une droite et du coefficient de corrélation."]
+      en: ["This is the fourteenth episode of the statistics path. You need the previous videos, especially the variance, the equation of a line and the correlation coefficient."]
+
+  - type: scene
+    titre: {fr: "AU PROGRAMME", en: "WHAT YOU WILL LEARN"}
+    x_liste: 880
+    liste:
+      - {texte: {fr: "Corrélation ou causalité ?", en: "Correlation or causation?"}, a: [1, 0.0]}
+      - {texte: {fr: "La droite des moindres carrés", en: "The least squares line"}, a: [2, 0.0]}
+      - {texte: {fr: "Interpréter et prédire", en: "Interpreting and predicting"}, a: [3, 0.0]}
+    persos: [{nom: cubo-tableau, x: 370, hauteur: 340}]
+    voix:
+      fr: ["Voici les trois chapitres de cet épisode.",
+           "Un, distinguer la corrélation et la causalité, et démasquer une cause cachée.",
+           "Deux, calculer la droite des moindres carrés, et démontrer sa formule.",
+           "Trois, lire la pente, mesurer l'erreur, et prédire sans aller trop loin."]
+      en: ["Here are the three chapters of this episode.",
+           "One, tell correlation from causation, and unmask a hidden cause.",
+           "Two, compute the least squares line, and prove its formula.",
+           "Three, read the slope, measure the error, and predict without going too far."]
+
+  # ------------------------------------------------------------------ chapitre 1 · corrélation ou causalité (S3.06)
+  - type: scene
+    titre: {fr: "CHAPITRE 1", en: "CHAPTER 1"}
+    sous_titre: {fr: "corrélation ou causalité ?", en: "correlation or causation?"}
+    decor: salle-de-classe
+    decor_trace: true
+    ambiance: salle-de-classe
+    profondeur: 24
+    objets: [{nom: loupe, x: 1000, y: 580, hauteur: 260, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: marvette-montre, x: 330, hauteur: 520}]
+    bulles: [{texte: {fr: "Qui est la vraie cause ?", en: "What is the real cause?"}, x: 1320, y: 340, largeur: 460, a: [1, 0.2]}]
+    voix:
+      fr: ["Chapitre un. Deux variables peuvent monter ensemble sans que l'une agisse sur l'autre.",
+           "La corrélation se calcule avec une formule. La causalité, elle, demande une enquête. Commençons par définir les mots."]
+      en: ["Chapter one. Two variables can rise together without one acting on the other.",
+           "Correlation is computed with a formula. Causation needs an investigation. Let us start by defining the words."]
+
+  - type: definition
+    style: tableau
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "cause et facteur de confusion", en: "cause and confounder"}
+    taille_texte: 44
+    hypotheses:
+      fr: "X est une cause de Y si modifier X, toutes choses égales par ailleurs, change Y.\nZ est un facteur de confusion si Z agit à la fois sur X et sur Y.\nX et Y peuvent alors être corrélés sans que X agisse sur Y."
+      en: "X is a cause of Y if changing X, all other things being equal, changes Y.\nZ is a confounder if Z acts on both X and Y.\nX and Y can then be correlated even if X does not act on Y."
+    formule: 'X\leftarrow Z\rightarrow Y'
+    lecture: {fr: "La corrélation constate, la causalité explique", en: "Correlation observes, causation explains"}
+    voix:
+      fr: ["Définition. X est une cause de Y si modifier X, toutes choses égales par ailleurs, change Y. Un facteur de confusion Z est une troisième variable, qui agit à la fois sur X et sur Y. On dit aussi une cause commune.",
+           "Dans ce cas, X et Y bougent ensemble parce que Z les pousse tous les deux. Ils sont corrélés, mais aucun n'est la cause de l'autre."]
+      en: ["Definition. X is a cause of Y if changing X, all other things being equal, changes Y. A confounder Z is a third variable, which acts on both X and Y. We also call it a common cause.",
+           "In that case, X and Y move together because Z pushes both of them. They are correlated, but neither one is the cause of the other."]
+
+  - type: tableau
+    titre: {fr: "EXEMPLE 1.1", en: "EXAMPLE 1.1"}
+    sous_titre: {fr: "huit semaines d'enquête", en: "eight weeks of investigation"}
+    colonnes: [{fr: "Jus par jour x", en: "Juices a day x"}, {fr: "Coupures y", en: "Power cuts y"}, {fr: "x − 50", en: "x − 50"}, {fr: "y − 4", en: "y − 4"}, {fr: "Produit", en: "Product"}]
+    lignes:
+      - ["20", "2", "−30", "−2", "60"]
+      - ["30", "3", "−20", "−1", "20"]
+      - ["40", "2", "−10", "−2", "20"]
+      - ["30", "1", "−20", "−3", "60"]
+      - ["60", "6", "10", "2", "20"]
+      - ["70", "7", "20", "3", "60"]
+      - ["80", "6", "30", "2", "60"]
+      - ["70", "5", "20", "1", "20"]
+    a_lignes: {0: [0, 0.3], 1: [0, 0.38], 2: [0, 0.46], 3: [0, 0.54], 4: [0, 0.62], 5: [0, 0.7], 6: [0, 0.78], 7: [0, 0.86]}
+    reponses: [2, 3, 4]
+    a_reponses: {0: [1, 0.3], 1: [1, 0.4], 2: [1, 0.5], 3: [1, 0.6], 4: [1, 0.68], 5: [1, 0.76], 6: [1, 0.84], 7: [1, 0.92]}
+    cartouche: {fr: "Moyennes : 400 ÷ 8 = 50 jus et 32 ÷ 8 = 4 coupures", en: "Means: 400 ÷ 8 = 50 juices and 32 ÷ 8 = 4 power cuts"}
+    a_cartouche: [1, 0.05]
+    perso: cubo-montre
+    voix:
+      fr: ["Exemple résolu. Voici huit semaines d'enquête, avec des données inventées pour le cours. Pour chaque semaine, on lit le nombre moyen de jus vendus par jour, x, et le nombre de coupures de courant, y.",
+           "Les huit valeurs de x font quatre cents au total, donc une moyenne de cinquante jus. Celles de y font trente-deux, donc une moyenne de quatre coupures. On écrit l'écart de chaque valeur à sa moyenne, puis le produit des deux écarts. Première semaine, moins trente fois moins deux égale soixante.",
+           "Tous les produits sont positifs. Quand les ventes sont au-dessus de leur moyenne, les coupures le sont aussi. La corrélation est donc positive."]
+      en: ["Worked example. Here are eight weeks of investigation, with data made up for this lesson. For each week, we read the average number of juices sold per day, x, and the number of power cuts, y.",
+           "The eight values of x add up to four hundred, so the mean is fifty juices. Those of y add up to thirty-two, so the mean is four power cuts. We write the gap between each value and its mean, then the product of the two gaps. First week, minus thirty times minus two equals sixty.",
+           "All the products are positive. When sales are above their mean, power cuts are above theirs too. So the correlation is positive."]
+
+  - type: calcul
+    titre: {fr: "EXEMPLE 1.1", en: "EXAMPLE 1.1"}
+    sous_titre: {fr: "le coefficient de corrélation", en: "the correlation coefficient"}
+    taille: 90
+    lignes:
+      - {largeur: 1270, tex: '\mathrm{cov}(x,y)=\dfrac{60+20+20+60+20+60+60+20}{8}=40', a: [0, 0.2]}
+      - {largeur: 1270, tex: '\sigma_x^2=\dfrac{900+400+100+400+100+400+900+400}{8}=450', a: [1, 0.2]}
+      - {largeur: 960, tex: {fr: '\sigma_y^2=\dfrac{4+1+4+9+4+9+4+1}{8}=4{,}5', en: '\sigma_y^2=\dfrac{4+1+4+9+4+9+4+1}{8}=4.5'}, a: [2, 0.2]}
+      - {largeur: 800, tex: {fr: 'r=\dfrac{40}{\sqrt{450\times 4{,}5}}=\dfrac{40}{\sqrt{2025}}=\dfrac{40}{45}', en: 'r=\dfrac{40}{\sqrt{450\times 4.5}}=\dfrac{40}{\sqrt{2025}}=\dfrac{40}{45}'}, a: [3, 0.1]}
+    resultat: {tex: {fr: 'r\approx 0{,}89', en: 'r\approx 0.89'}, a: [3, 0.6]}
+    voix:
+      fr: ["On additionne les huit produits, et on obtient trois cent vingt. On divise par huit. La covariance vaut quarante.",
+           "Pour la variance de x, on élève les écarts au carré. Neuf cents, quatre cents, cent, quatre cents, et ainsi de suite. Le total vaut trois mille six cents. Divisé par huit, cela donne quatre cent cinquante.",
+           "Même méthode pour y. Les carrés des écarts font trente-six au total. Divisé par huit, cela donne quatre virgule cinq.",
+           "Le produit des deux variances vaut deux mille vingt-cinq, et sa racine carrée vaut quarante-cinq. On divise quarante par quarante-cinq, et on trouve environ zéro virgule quatre-vingt-neuf. La corrélation est très forte."]
+      en: ["We add the eight products, and we get three hundred and twenty. We divide by eight. The covariance is forty.",
+           "For the variance of x, we square the gaps. Nine hundred, four hundred, one hundred, four hundred, and so on. The total is three thousand six hundred. Divided by eight, that gives four hundred and fifty.",
+           "Same method for y. The squared gaps add up to thirty-six. Divided by eight, that gives four point five.",
+           "The product of the two variances is two thousand and twenty-five, and its square root is forty-five. We divide forty by forty-five, and we find about zero point eight nine. The correlation is very strong."]
+
+  - type: erreur
+    titre: {fr: "ERREUR FRÉQUENTE", en: "COMMON MISTAKE"}
+    bulle: {fr: "Interdisons les jus !", en: "Let's ban the juices!"}
+    faux: {fr: 'r\approx 0{,}89\Rightarrow\text{jus}\rightarrow\text{coupures}', en: 'r\approx 0.89\Rightarrow\text{juices}\rightarrow\text{cuts}'}
+    explication: {fr: '\text{r mesure un lien, pas un effet}', en: '\text{r measures a link, not an effect}'}
+    cartouche: {fr: "Échange x et y : r ne change pas. Il ne dit pas qui agit sur qui.", en: "Swap x and y: r does not change. It cannot say which acts on which."}
+    correction: 'r(x,y)=r(y,x)'
+    voix:
+      fr: ["Erreur fréquente, passer directement de la corrélation à la cause. Lina voit un coefficient de zéro virgule quatre-vingt-neuf, et conclut que les jus provoquent les coupures.",
+           "Mais le coefficient de corrélation est symétrique. Si on échange x et y, il garde la même valeur. Il ne peut donc pas indiquer un sens. Même un coefficient presque égal à un ne prouve pas une cause."]
+      en: ["A common mistake is jumping straight from correlation to cause. Lina sees a coefficient of zero point eight nine, and concludes that juices trigger the power cuts.",
+           "But the correlation coefficient is symmetric. If we swap x and y, it keeps the same value. So it cannot show a direction. Even a coefficient almost equal to one does not prove a cause."]
+
+  - type: vecto
+    titre: {fr: "EXEMPLE 1.2", en: "EXAMPLE 1.2"}
+    sous_titre: {fr: "la cause cachée", en: "the hidden cause"}
+    animation: schema_causal
+    donnees:
+      x: {fr: "jus glacés", en: "iced juices"}
+      y: {fr: "coupures", en: "power cuts"}
+      z: {fr: "chaleur", en: "heat"}
+      lien: {fr: "corrélation 0,89", en: "correlation 0.89"}
+    etapes: [[0, 0.1], [1, 0.0], [2, 0.0], [3, 0.0]]
+    perso: marvette-surprise
+    bulle: {fr: "C'est la chaleur !", en: "It's the heat!"}
+    a_bulle: [2, 0.5]
+    voix:
+      fr: ["Cherchons la vraie explication. D'un côté, les jus glacés. De l'autre, les coupures. Entre les deux, une corrélation de zéro virgule quatre-vingt-neuf.",
+           "Les jus peuvent-ils provoquer les coupures ? On ne voit aucun mécanisme qui irait dans ce sens.",
+           "Marvette pense à une troisième variable, la chaleur. Quand il fait très chaud, on achète plus de jus glacés. Et quand il fait très chaud, les ventilateurs et les climatiseurs tournent à fond, le réseau électrique est surchargé, et le courant saute.",
+           "On peut donc barrer la flèche directe. La chaleur est une cause commune. Interdire les jus glacés n'empêcherait aucune coupure."]
+      en: ["Let us look for the real explanation. On one side, the iced juices. On the other, the power cuts. Between the two, a correlation of zero point eight nine.",
+           "Can juices trigger power cuts? We see no mechanism that would work in this direction.",
+           "Marvette thinks of a third variable, the heat. When it is very hot, people buy more iced juices. And when it is very hot, fans and air conditioners run at full power, the electrical grid is overloaded, and the power goes out.",
+           "So we can cross out the direct arrow. Heat is a common cause. Banning iced juices would not prevent a single power cut."]
+
+  - type: vecto
+    titre: {fr: "EXEMPLE 1.3", en: "EXAMPLE 1.3"}
+    sous_titre: {fr: "comparer à chaleur égale", en: "comparing at equal heat"}
+    animation: facteur_confusion
+    pleine: true
+    donnees:
+      groupes:
+        - {nom: {fr: "semaines fraîches", en: "cool weeks"}, x: [20, 30, 40, 30], y: [2, 3, 2, 1]}
+        - {nom: {fr: "semaines très chaudes", en: "very hot weeks"}, x: [60, 70, 80, 70], y: [6, 7, 6, 5]}
+      tous: {fr: "les huit semaines", en: "all eight weeks"}
+      axe_x: {min: 0, max: 100, pas: 20}
+      axe_y: {min: 0, max: 8, pas: 2}
+      nom_x: {fr: "jus vendus par jour", en: "juices sold per day"}
+      nom_y: {fr: "coupures par semaine", en: "power cuts per week"}
+    etapes: [[0, 0.1], [1, 0.0], [2, 0.0], [3, 0.0]]
+    voix:
+      fr: ["Vérifions cette idée sur le nuage de points. Chaque point est une semaine.",
+           "Sur les huit semaines ensemble, le nuage monte, et la corrélation vaut environ zéro virgule quatre-vingt-neuf.",
+           "Colorons maintenant les points selon la chaleur. En bleu, les quatre semaines fraîches. En orange, les quatre semaines très chaudes.",
+           "Dans chaque groupe, la covariance est nulle. Semaines fraîches, les produits des écarts valent zéro, zéro, zéro et zéro. Semaines très chaudes, même chose. À chaleur égale, il ne reste aucune corrélation linéaire entre les jus et les coupures. Le lien venait de la chaleur."]
+      en: ["Let us check this idea on the scatter plot. Each point is a week.",
+           "Over the eight weeks together, the cloud goes up, and the correlation is about zero point eight nine.",
+           "Now let us colour the points by heat. In blue, the four cool weeks. In orange, the four very hot weeks.",
+           "Within each group, the covariance is zero. In cool weeks, the products of the gaps are zero, zero, zero and zero. In very hot weeks, the same. At equal heat, no linear correlation remains between juices and power cuts. The link came from the heat."]
+
+  - type: tableau
+    titre: {fr: "MÉTHODE", en: "METHOD"}
+    sous_titre: {fr: "quatre explications à tester", en: "four explanations to test"}
+    colonnes: [{fr: "Explication", en: "Explanation"}, {fr: "Exemple", en: "Example"}]
+    lignes:
+      - [{fr: "X agit sur Y", en: "X acts on Y"}, {fr: "la pluie remplit le barrage", en: "rain fills the dam"}]
+      - [{fr: "Y agit sur X", en: "Y acts on X"}, {fr: "plus de malades, plus de médecins envoyés", en: "more patients, more doctors sent"}]
+      - [{fr: "Z agit sur les deux", en: "Z acts on both"}, {fr: "chaleur : jus et coupures", en: "heat: juices and power cuts"}]
+      - [{fr: "Le hasard", en: "Chance"}, {fr: "peu de données, ou mille paires testées", en: "few data, or a thousand pairs tested"}]
+    a_lignes: {0: [0, 0.4], 1: [1, 0.05], 2: [1, 0.6], 3: [2, 0.05]}
+    cartouche: {fr: "La meilleure preuve : une expérience avec tirage au sort", en: "The best evidence: a randomized experiment"}
+    a_cartouche: [3, 0.1]
+    perso: marvette-presente
+    voix:
+      fr: ["Devant une corrélation, teste toujours quatre explications. La première, X agit sur Y. La pluie remplit le barrage.",
+           "La deuxième, c'est l'inverse, Y agit sur X. Là où il y a plus de malades, on envoie plus de médecins, et non le contraire. La troisième, un facteur Z agit sur les deux, comme la chaleur.",
+           "La quatrième, c'est le hasard. Avec très peu de données, ou en comparant des milliers de paires de variables, on trouve toujours des corrélations sans aucune signification.",
+           "Pour trancher, la meilleure preuve est l'expérience de la vidéo trois. On tire au sort qui reçoit X, et les autres facteurs s'équilibrent en moyenne. Quand c'est impossible, on compare à facteur égal, on vérifie que la cause précède l'effet, et on cherche un mécanisme."]
+      en: ["Faced with a correlation, always test four explanations. The first, X acts on Y. Rain fills the dam.",
+           "The second is the reverse, Y acts on X. Where there are more patients, more doctors are sent, not the other way around. The third, a factor Z acts on both, like the heat.",
+           "The fourth is chance. With very few data, or when comparing thousands of pairs of variables, we always find correlations with no meaning at all.",
+           "To decide, the best evidence is the experiment from video three. We draw at random who receives X, and the other factors balance out on average. When that is impossible, we compare like with like, we check that the cause comes before the effect, and we look for a mechanism."]
+
+  - type: qcm
+    sous_titre: {fr: "exercice 1.1 · application", en: "exercise 1.1 · direct application"}
+    pause: 7
+    enonce:
+      fr: "Dans 60 villages, plus l'État a distribué de moustiquaires, plus il y a de paludisme. Quelle est l'explication la plus plausible ?"
+      en: "In 60 villages, the more mosquito nets the State has handed out, the more malaria there is. What is the most plausible explanation?"
+    choix:
+      - {fr: "Les moustiquaires donnent le paludisme", en: "Mosquito nets cause malaria"}
+      - {fr: "On en distribue plus là où le paludisme est déjà fort", en: "More nets go where malaria is already high"}
+      - {fr: "La corrélation est forcément mal calculée", en: "The correlation must be miscalculated"}
+    bonne: 1
+    barrer: [{choix: 0, a: [1, 0.1]}, {choix: 2, a: [1, 0.6]}]
+    a_bonne: [2, 0.1]
+    voix:
+      fr: ["À toi ! Dans soixante villages, plus l'État a distribué de moustiquaires, plus on compte de cas de paludisme. Quelle est l'explication la plus plausible ? Mets la vidéo sur pause.",
+           "Aucun mécanisme ne permet à une moustiquaire de donner le paludisme, elle protège des piqûres. Et la corrélation peut être parfaitement calculée. C'est sa lecture qui pose problème.",
+           "La bonne réponse est B. On envoie davantage de moustiquaires là où le paludisme est déjà fort. C'est la deuxième explication, celle où Y agit sur X. On parle de causalité inverse."]
+      en: ["Your turn! In sixty villages, the more mosquito nets the State has handed out, the more cases of malaria there are. What is the most plausible explanation? Pause the video.",
+           "No mechanism allows a mosquito net to cause malaria, since it protects from bites. And the correlation may be perfectly computed. The problem is how we read it.",
+           "The correct answer is B. More nets are sent where malaria is already high. This is the second explanation, where Y acts on X. We call it reverse causation."]
+
+  - type: exercice
+    sous_titre: {fr: "exercice 1.2 · type examen", en: "exercise 1.2 · exam style"}
+    pause: 9
+    enonce:
+      fr: "Accidents, avec stage : débutants 20/100, experts 20/400.\nSans stage : débutants 80/400, experts 5/100.\nLe stage réduit-il les accidents ?"
+      en: "With training: beginners 20/100, experts 20/400.\nWithout training: beginners 80/400, experts 5/100.\nDoes the training reduce accidents?"
+    taille: 70
+    lignes:
+      - {largeur: 720, tex: {fr: '\text{avec : }\dfrac{20+20}{100+400}=\dfrac{40}{500}=8\ \%', en: '\text{with: }\dfrac{20+20}{100+400}=\dfrac{40}{500}=8\%'}, a: [1, 0.2]}
+      - {largeur: 720, tex: {fr: '\text{sans : }\dfrac{80+5}{400+100}=\dfrac{85}{500}=17\ \%', en: '\text{without: }\dfrac{80+5}{400+100}=\dfrac{85}{500}=17\%'}, a: [2, 0.2]}
+    resultat: {tex: {fr: '8\ \%<17\ \%', en: '8\%<17\%'}, a: [2, 0.8]}
+    voix:
+      fr: ["Exercice de type examen. L'entreprise fictive Actu-Basics Assurance propose un stage de conduite, et chacun est libre de s'inscrire. Avec le stage, on compte vingt accidents pour cent débutants, et vingt pour quatre cents conducteurs expérimentés. Sans le stage, quatre-vingts pour quatre cents débutants, et cinq pour cent expérimentés. Le stage réduit-il les accidents ? Mets la vidéo sur pause.",
+           "Regardons d'abord le total. Avec le stage, quarante accidents pour cinq cents conducteurs, soit huit pour cent.",
+           "Sans le stage, quatre-vingt-cinq accidents pour cinq cents conducteurs, soit dix-sept pour cent. Le stage semble diviser le risque par deux. Mais attention, qui s'est inscrit ?"]
+      en: ["Exam-style exercise. The fictional company Actu-Basics Insurance offers a driving course, and everyone is free to sign up. With the training, there are twenty accidents among one hundred beginners, and twenty among four hundred experienced drivers. Without it, eighty among four hundred beginners, and five among one hundred experienced drivers. Does the training reduce accidents? Pause the video.",
+           "Let us look at the total first. With the training, forty accidents for five hundred drivers, which is eight percent.",
+           "Without the training, eighty-five accidents for five hundred drivers, which is seventeen percent. The training seems to halve the risk. But wait, who signed up?"]
+
+  - type: tableau
+    titre: {fr: "CORRECTION", en: "SOLUTION"}
+    sous_titre: {fr: "à expérience égale", en: "at equal experience"}
+    colonnes: [{fr: "Conducteurs", en: "Drivers"}, {fr: "Avec stage", en: "With training"}, {fr: "Sans stage", en: "Without"}]
+    lignes:
+      - [{fr: "Débutants", en: "Beginners"}, {fr: "20 ÷ 100 = 20 %", en: "20 ÷ 100 = 20%"}, {fr: "80 ÷ 400 = 20 %", en: "80 ÷ 400 = 20%"}]
+      - [{fr: "Expérimentés", en: "Experienced"}, {fr: "20 ÷ 400 = 5 %", en: "20 ÷ 400 = 5%"}, {fr: "5 ÷ 100 = 5 %", en: "5 ÷ 100 = 5%"}]
+      - [{fr: "Part de débutants", en: "Share of beginners"}, {fr: "100 ÷ 500 = 20 %", en: "100 ÷ 500 = 20%"}, {fr: "400 ÷ 500 = 80 %", en: "400 ÷ 500 = 80%"}]
+    a_lignes: {0: [0, 0.3], 1: [0, 0.7], 2: [1, 0.2]}
+    surligne: [{ligne: 2, a: [1, 0.6], couleur: alerte}]
+    cartouche: {fr: "L'écart vient de l'expérience, facteur de confusion, pas du stage.", en: "The gap comes from experience, the confounder, not from the training."}
+    a_cartouche: [2, 0.05]
+    taille: 48
+    perso: cubo-explique
+    voix:
+      fr: ["Comparons à expérience égale. Chez les débutants, vingt pour cent d'accidents avec le stage, et vingt pour cent sans. Chez les expérimentés, cinq pour cent dans les deux cas.",
+           "Où est passé l'avantage du stage ? Regarde qui s'est inscrit. Seulement vingt pour cent de débutants avec le stage, contre quatre-vingts pour cent sans.",
+           "L'expérience agit à la fois sur l'inscription et sur les accidents. C'est elle, le facteur de confusion. Ces données ne montrent aucun effet du stage. Pour le savoir vraiment, il faudrait tirer au sort les participants."]
+      en: ["Let us compare at equal experience. Among beginners, twenty percent have an accident with the training, and twenty percent without it. Among experienced drivers, five percent in both cases.",
+           "Where did the advantage of the training go? Look at who signed up. Only twenty percent beginners with the training, against eighty percent without it.",
+           "Experience acts both on signing up and on accidents. It is the confounder. These data show no effect of the training. To really know, participants would have to be drawn at random."]
+
+  # ------------------------------------------------------------------ chapitre 2 · droite des moindres carrés (S3.07)
+  - type: scene
+    titre: {fr: "CHAPITRE 2", en: "CHAPTER 2"}
+    sous_titre: {fr: "la droite des moindres carrés", en: "the least squares line"}
+    decor: marche
+    decor_trace: true
+    profondeur: 24
+    objets: [{nom: thermometre, x: 1000, y: 580, hauteur: 280, anim: trace, a: [0, 0.4]}]
+    persos: [{nom: lina-reflechie, x: 330, hauteur: 520}]
+    bulles: [{texte: {fr: "Combien de jus préparer demain ?", en: "How many juices for tomorrow?"}, x: 1320, y: 340, largeur: 460, a: [0, 0.7]}]
+    voix:
+      fr: ["Chapitre deux. La vendeuse de jus connaît maintenant la bonne variable, la température. Elle voudrait savoir combien de jus préparer selon la météo du lendemain.",
+           "Il lui faut une droite qui résume le nuage de points. Mais on peut en tracer une infinité. Laquelle est la meilleure ?"]
+      en: ["Chapter two. The juice seller now knows the right variable, the temperature. She would like to know how many juices to prepare from tomorrow's forecast.",
+           "She needs a line that sums up the scatter plot. But we can draw infinitely many. Which one is the best?"]
+
+  - type: definition
+    style: tableau
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "droite des moindres carrés", en: "least squares line"}
+    taille_texte: 44
+    hypotheses:
+      fr: "Soit n points de coordonnées x et y, et une droite d'équation y = ax + b.\nRésidu d'un point : valeur y observée moins valeur sur la droite.\nLa droite des moindres carrés rend minimale la somme des carrés des résidus."
+      en: "Let there be n points with coordinates x and y, and a line y = ax + b.\nResidual of a point: observed value y minus the value on the line.\nThe least squares line makes the sum of squared residuals as small as possible."
+    formule: 'S(a,b)=\sum_{i=1}^{n}\left(y_i-(a\,x_i+b)\right)^2'
+    lecture: {fr: "Les écarts sont verticaux, dans l'unité de y", en: "The gaps are vertical, in the unit of y"}
+    voix:
+      fr: ["Définition. On a n points, et une droite d'équation y égale a x plus b. Le résidu d'un point est la valeur observée, moins la valeur lue sur la droite. La droite des moindres carrés est celle qui rend minimale la somme des carrés des résidus.",
+           "On élève au carré pour que les écarts positifs et négatifs ne s'annulent pas, et pour punir davantage les grosses erreurs. Cette méthode a été publiée par le mathématicien français Legendre, en mille huit cent cinq."]
+      en: ["Definition. We have n points, and a line with equation y equals a x plus b. The residual of a point is the observed value, minus the value read on the line. The least squares line is the one that makes the sum of squared residuals as small as possible.",
+           "We square so that positive and negative gaps do not cancel out, and to punish large errors more. This method was published by the French mathematician Legendre, in eighteen hundred and five."]
+
+  - type: vecto
+    titre: {fr: "EXEMPLE 2.1", en: "EXAMPLE 2.1"}
+    sous_titre: {fr: "chercher la meilleure pente", en: "searching for the best slope"}
+    animation: moindres_carres
+    pleine: true
+    donnees:
+      x: [26, 28, 30, 32, 34]
+      y: [32, 36, 53, 58, 71]
+      essai: 2
+      axe_x: {min: 24, max: 36, pas: 2}
+      axe_y: {min: 20, max: 80, pas: 10}
+      axe_pente: {min: 1, max: 9, pas: 1}
+      nom_x: {fr: "température (degrés)", en: "temperature (degrees)"}
+      nom_y: {fr: "jus vendus", en: "juices sold"}
+    etapes: [[0, 0.1], [1, 0.0], [2, 0.0], [3, 0.0], [4, 0.0]]
+    voix:
+      fr: ["Exemple résolu. Cinq jours de ventes, selon la température. Le point moyen a pour coordonnées trente degrés et cinquante jus. On démontrera que la meilleure droite passe forcément par ce point.",
+           "Essayons une première droite, de pente deux. Les traits verticaux sont les résidus. Plusieurs sont grands, cette droite n'est pas assez raide.",
+           "Dessinons le carré de chaque résidu. Leur somme vaut trois cent quatre-vingt-quatorze. À droite, on place ce résultat au-dessus de la pente deux.",
+           "Faisons maintenant pivoter la droite autour du point moyen. Les carrés rétrécissent, puis ils grossissent à nouveau quand la droite devient trop raide. La somme des carrés dessine une parabole. On revient vers le point le plus bas.",
+           "Le minimum est atteint pour une pente de cinq. La somme des carrés tombe à trente-quatre. Voici la droite des moindres carrés, y égale cinq x moins cent."]
+      en: ["Worked example. Five days of sales, depending on the temperature. The mean point has coordinates thirty degrees and fifty juices. We will prove that the best line must pass through this point.",
+           "Let us try a first line, with slope two. The vertical strokes are the residuals. Several are large, so this line is not steep enough.",
+           "Let us draw the square of each residual. Their sum is three hundred and ninety-four. On the right, we place this result above slope two.",
+           "Now let us rotate the line around the mean point. The squares shrink, then they grow again when the line becomes too steep. The sum of squares draws a parabola. We go back to its lowest point.",
+           "The minimum is reached for a slope of five. The sum of squares drops to thirty-four. Here is the least squares line, y equals five x minus one hundred."]
+
+  - type: definition
+    style: tableau
+    titre: {fr: "FORMULE", en: "FORMULA"}
+    sous_titre: {fr: "pente et ordonnée à l'origine", en: "slope and intercept"}
+    hypotheses:
+      fr: "Si la variance de x n'est pas nulle, il existe une seule droite des moindres carrés.\nSa pente est la covariance divisée par la variance de x.\nElle passe par le point moyen, ce qui donne b."
+      en: "If the variance of x is not zero, there is exactly one least squares line.\nIts slope is the covariance divided by the variance of x.\nIt passes through the mean point, which gives b."
+    formule: 'a=\dfrac{\mathrm{cov}(x,y)}{\sigma_x^2}=r\,\dfrac{\sigma_y}{\sigma_x}\qquad b=\bar{y}-a\,\bar{x}'
+    lecture: {fr: "D'abord la pente a, ensuite b avec le point moyen", en: "First the slope a, then b with the mean point"}
+    voix:
+      fr: ["Voici la formule. Si la variance de x n'est pas nulle, il existe une seule droite des moindres carrés. Sa pente a est la covariance de x et y, divisée par la variance de x. Et elle passe par le point moyen.",
+           "La pente s'écrit aussi r, fois l'écart-type de y, divisé par l'écart-type de x. Puis b est la moyenne de y, moins a fois la moyenne de x. La covariance et la variance sont toutes les deux divisées par n. La pente est donc la même si on divise partout par n moins un."]
+      en: ["Here is the formula. If the variance of x is not zero, there is exactly one least squares line. Its slope a is the covariance of x and y, divided by the variance of x. And it passes through the mean point.",
+           "The slope can also be written as r, times the standard deviation of y, divided by the standard deviation of x. Then b is the mean of y, minus a times the mean of x. The covariance and the variance are both divided by n. So the slope is the same if we divide by n minus one everywhere."]
+
+  - type: calcul
+    titre: {fr: "DÉMONSTRATION 1", en: "PROOF 1"}
+    sous_titre: {fr: "la droite passe par le point moyen", en: "the line passes through the mean point"}
+    cartouche: {fr: "On fixe la pente a, et on pose z = y − ax pour chaque point.", en: "Fix the slope a, and set z = y − ax for each point."}
+    taille: 70
+    lignes:
+      - {largeur: 1100, tex: 'y_i-a\,x_i-b=z_i-b=(z_i-\bar{z})+(\bar{z}-b)', a: [1, 0.2]}
+      - {largeur: 1260, tex: 'S=\sum(z_i-\bar{z})^2+2\,(\bar{z}-b)\sum(z_i-\bar{z})+n\,(\bar{z}-b)^2', a: [2, 0.2]}
+      - {largeur: 460, tex: '\sum(z_i-\bar{z})=0', a: [3, 0.1]}
+      - {largeur: 700, tex: 'S=\sum(z_i-\bar{z})^2+n\,(\bar{z}-b)^2', a: [3, 0.6]}
+    resultat: {tex: 'b=\bar{z}=\bar{y}-a\,\bar{x}', a: [4, 0.4]}
+    voix:
+      fr: ["Démontrons cette formule en deux temps, sans aucune dérivée. D'abord, on fixe la pente a, et on cherche le meilleur b. Pour chaque point, on pose z égale y moins a x.",
+           "Le résidu devient z moins b. On ajoute et on retire la moyenne de z. Cela fait deux morceaux, z moins sa moyenne, et la moyenne moins b.",
+           "On élève au carré avec l'identité remarquable, et on additionne sur les n points. On obtient trois termes, le premier carré, le double produit, et n fois le second carré.",
+           "Or la somme des écarts à la moyenne vaut toujours zéro. Le double produit disparaît, et il reste deux termes.",
+           "Le premier ne dépend pas de b. Le second est un carré, il est positif ou nul, et il s'annule quand b égale la moyenne de z. Donc b égale la moyenne de y, moins a fois la moyenne de x. La droite passe bien par le point moyen."]
+      en: ["Let us prove this formula in two steps, without any derivative. First, we fix the slope a, and we look for the best b. For each point, we set z equals y minus a x.",
+           "The residual becomes z minus b. We add and subtract the mean of z. That makes two pieces, z minus its mean, and the mean minus b.",
+           "We expand the square of this sum, and we add over the n points. We get three terms, the first square, the double product, and n times the second square.",
+           "But the sum of the gaps to the mean is always zero. The double product disappears, and two terms remain.",
+           "The first one does not depend on b. The second is a square, it is positive or zero, and it vanishes when b equals the mean of z. So b equals the mean of y, minus a times the mean of x. The line does pass through the mean point."]
+
+  - type: calcul
+    titre: {fr: "DÉMONSTRATION 2", en: "PROOF 2"}
+    sous_titre: {fr: "la meilleure pente", en: "the best slope"}
+    cartouche: {fr: "On pose u = x − moyenne de x, et v = y − moyenne de y.", en: "Set u = x − mean of x, and v = y − mean of y."}
+    taille: 70
+    lignes:
+      - {largeur: 1240, tex: 'S(a)=\sum(v_i-a\,u_i)^2=\sum v_i^2-2a\sum u_i v_i+a^2\sum u_i^2', a: [1, 0.2]}
+      - {largeur: 900, tex: '\dfrac{S(a)}{n}=\sigma_y^2-2a\,\mathrm{cov}(x,y)+a^2\,\sigma_x^2', a: [2, 0.2]}
+      - {largeur: 930, tex: '\dfrac{S(a)}{n}=\sigma_x^2\left(a-\dfrac{\mathrm{cov}(x,y)}{\sigma_x^2}\right)^2+\sigma_y^2-\dfrac{\mathrm{cov}(x,y)^2}{\sigma_x^2}', a: [3, 0.2]}
+    resultat: {tex: 'a=\dfrac{\mathrm{cov}(x,y)}{\sigma_x^2}', a: [4, 0.4], x: 1240, y: 945}
+    voix:
+      fr: ["Deuxième temps, la pente. Avec ce choix de b, le résidu s'écrit v moins a fois u, où u et v sont les écarts de x et de y à leurs moyennes.",
+           "On développe le carré, et on additionne sur tous les points. La somme des v au carré, moins deux a fois la somme des produits u v, plus a au carré fois la somme des u au carré.",
+           "On divise tout par n. On reconnaît la variance de y, la covariance, et la variance de x. C'est un polynôme du second degré en a, d'où la parabole de tout à l'heure.",
+           "On met ce polynôme sous forme canonique. La variance de x, fois le carré de a moins covariance sur variance de x, plus un reste qui ne dépend pas de a.",
+           "Le carré est positif ou nul. Il s'annule pour une seule valeur, a égale la covariance divisée par la variance de x. C'est la formule annoncée."]
+      en: ["Second step, the slope. With this choice of b, the residual is v minus a times u, where u and v are the gaps of x and y to their means.",
+           "We expand the square, and we add over all the points. The sum of v squared, minus two a times the sum of the products u v, plus a squared times the sum of u squared.",
+           "We divide everything by n. We recognise the variance of y, the covariance, and the variance of x. It is a quadratic in a, hence the parabola we saw earlier.",
+           "We complete the square. The variance of x, times the square of a minus covariance over variance of x, plus a remainder that does not depend on a.",
+           "The square is positive or zero. It vanishes for one value only, a equals the covariance divided by the variance of x. That is the formula we announced."]
+
+  - type: tableau
+    titre: {fr: "EXEMPLE 2.2", en: "EXAMPLE 2.2"}
+    sous_titre: {fr: "le tableau de calcul", en: "the computation table"}
+    colonnes: [{fr: "Degrés x", en: "Degrees x"}, {fr: "Jus y", en: "Juices y"}, "x − 30", "y − 50", {fr: "Carré (x − 30)", en: "Square (x − 30)"}, {fr: "Produit", en: "Product"}]
+    lignes:
+      - ["26", "32", "−4", "−18", "16", "72"]
+      - ["28", "36", "−2", "−14", "4", "28"]
+      - ["30", "53", "0", "3", "0", "0"]
+      - ["32", "58", "2", "8", "4", "16"]
+      - ["34", "71", "4", "21", "16", "84"]
+      - [{fr: "150", en: "150"}, "250", "0", "0", "40", "200"]
+    a_lignes: {0: [0, 0.3], 1: [0, 0.4], 2: [0, 0.5], 3: [0, 0.6], 4: [0, 0.7], 5: [0, 0.9]}
+    reponses: [2, 3, 4, 5]
+    a_reponses: {0: [1, 0.3], 1: [1, 0.45], 2: [1, 0.6], 3: [1, 0.7], 4: [1, 0.8], 5: [2, 0.1]}
+    surligne: [{ligne: 5, a: [2, 0.2]}]
+    cartouche: {fr: "Moyennes : 150 ÷ 5 = 30 degrés et 250 ÷ 5 = 50 jus", en: "Means: 150 ÷ 5 = 30 degrees and 250 ÷ 5 = 50 juices"}
+    a_cartouche: [0, 0.92]
+    perso: cubo-montre
+    voix:
+      fr: ["Retrouvons maintenant la droite par le calcul. On range les cinq jours dans un tableau. La dernière ligne donne les totaux. La moyenne des températures est trente degrés, et celle des ventes est cinquante jus.",
+           "On calcule les écarts aux moyennes, le carré du premier écart, puis le produit des deux écarts. Premier jour, moins quatre et moins dix-huit. Le carré vaut seize, le produit vaut soixante-douze. On fait de même pour les autres jours.",
+           "Les totaux sont quarante pour les carrés, et deux cents pour les produits. Les écarts, eux, font bien zéro au total."]
+      en: ["Now let us find the line by computation. We put the five days in a table. The last row gives the totals. The mean temperature is thirty degrees, and the mean of the sales is fifty juices.",
+           "We compute the gaps to the means, the square of the first gap, then the product of the two gaps. First day, minus four and minus eighteen. The square is sixteen, the product is seventy-two. We do the same for the other days.",
+           "The totals are forty for the squares, and two hundred for the products. The gaps do add up to zero."]
+
+  - type: calcul
+    titre: {fr: "EXEMPLE 2.2", en: "EXAMPLE 2.2"}
+    sous_titre: {fr: "la pente, puis b", en: "the slope, then b"}
+    lignes:
+      - {largeur: 1000, tex: '\mathrm{cov}(x,y)=\dfrac{200}{5}=40\qquad \sigma_x^2=\dfrac{40}{5}=8', a: [0, 0.2]}
+      - {largeur: 620, tex: 'a=\dfrac{\mathrm{cov}(x,y)}{\sigma_x^2}=\dfrac{40}{8}=5', a: [1, 0.2]}
+      - {largeur: 800, tex: 'b=\bar{y}-a\,\bar{x}=50-5\times 30=-100', a: [2, 0.2]}
+    resultat: {tex: '\hat{y}=5\,x-100', a: [3, 0.2]}
+    voix:
+      fr: ["La covariance vaut deux cents divisé par cinq, soit quarante. La variance de x vaut quarante divisé par cinq, soit huit.",
+           "La pente est la covariance divisée par la variance de x. Quarante divisé par huit égale cinq.",
+           "Puis b est la moyenne de y, moins a fois la moyenne de x. Cinquante moins cinq fois trente, soit cinquante moins cent cinquante, donne moins cent.",
+           "La droite des moindres carrés est y chapeau égale cinq x moins cent. Le chapeau indique une valeur estimée par la droite, et non une valeur observée. C'est bien la droite trouvée par l'animation."]
+      en: ["The covariance is two hundred divided by five, which is forty. The variance of x is forty divided by five, which is eight.",
+           "The slope is the covariance divided by the variance of x. Forty divided by eight equals five.",
+           "Then b is the mean of y, minus a times the mean of x. Fifty minus five times thirty, which is fifty minus one hundred and fifty, gives minus one hundred.",
+           "The least squares line is y hat equals five x minus one hundred. The hat marks a value estimated by the line, not an observed value. It is indeed the line found by the animation."]
+
+  - type: erreur
+    titre: {fr: "ERREUR FRÉQUENTE", en: "COMMON MISTAKE"}
+    bulle: {fr: "La pente, c'est r !", en: "The slope is r!"}
+    faux: {fr: 'a=r\approx 0{,}98', en: 'a=r\approx 0.98'}
+    explication: {fr: '\text{r est sans unité, a est en jus par degré}', en: '\text{r has no unit, a is in juices per degree}'}
+    cartouche: {fr: "Les deux ont le même signe, mais pas la même valeur.", en: "Both have the same sign, but not the same value."}
+    correction: {fr: 'a=r\,\dfrac{\sigma_y}{\sigma_x}\approx 0{,}98\times\dfrac{14{,}38}{2{,}83}\approx 5', en: 'a=r\,\dfrac{\sigma_y}{\sigma_x}\approx 0.98\times\dfrac{14.38}{2.83}\approx 5'}
+    voix:
+      fr: ["Erreur fréquente, confondre la pente et la corrélation. Ici, r vaut environ zéro virgule quatre-vingt-dix-huit, et Lina l'écrit à la place de la pente.",
+           "Le coefficient r n'a pas d'unité, et il reste entre moins un et un. La pente, elle, s'exprime en jus par degré. Pour passer de l'un à l'autre, on multiplie r par l'écart-type de y, et on divise par l'écart-type de x. On retrouve cinq."]
+      en: ["A common mistake is mixing up the slope and the correlation. Here, r is about zero point nine eight, and Lina writes it instead of the slope.",
+           "The coefficient r has no unit, and it stays between minus one and one. The slope is expressed in juices per degree. To go from one to the other, we multiply r by the standard deviation of y, and we divide by the standard deviation of x. We find five again."]
+
+  - type: exercice
+    sous_titre: {fr: "exercice 2.1 · application", en: "exercise 2.1 · direct application"}
+    pause: 9
+    enonce:
+      fr: "Quatre livraisons à moto. Distance (km) : 2, 4, 6, 8.\nDurée (min) : 11, 15, 21, 29.\nTrouve la droite des moindres carrés."
+      en: "Four motorbike deliveries. Distance (km): 2, 4, 6, 8.\nTime (min): 11, 15, 21, 29.\nFind the least squares line."
+    taille: 66
+    lignes:
+      - {largeur: 700, tex: '\bar{x}=\dfrac{20}{4}=5\qquad \bar{y}=\dfrac{76}{4}=19', a: [1, 0.2]}
+      - {largeur: 1240, tex: '\mathrm{cov}(x,y)=\dfrac{24+4+2+30}{4}=15\qquad \sigma_x^2=\dfrac{9+1+1+9}{4}=5', a: [2, 0.2]}
+      - {largeur: 820, tex: 'a=\dfrac{15}{5}=3\qquad b=19-3\times 5=4', a: [3, 0.1]}
+    resultat: {tex: '\hat{y}=3\,x+4', a: [3, 0.7]}
+    voix:
+      fr: ["À toi ! Voici quatre livraisons à moto. Les distances sont deux, quatre, six et huit kilomètres. Les durées sont onze, quinze, vingt et une et vingt-neuf minutes. Trouve la droite des moindres carrés. Mets la vidéo sur pause.",
+           "Les moyennes d'abord. Vingt divisé par quatre égale cinq kilomètres. Soixante-seize divisé par quatre égale dix-neuf minutes.",
+           "Les écarts de x sont moins trois, moins un, un et trois. Ceux de y sont moins huit, moins quatre, deux et dix. Les produits valent vingt-quatre, quatre, deux et trente. Leur moyenne donne une covariance de quinze. Les carrés des écarts de x donnent une variance de cinq.",
+           "La pente vaut quinze divisé par cinq, soit trois. Puis b égale dix-neuf moins quinze, soit quatre. La droite est y chapeau égale trois x plus quatre. Environ trois minutes par kilomètre, plus quatre minutes fixes."]
+      en: ["Your turn! Here are four motorbike deliveries. The distances are two, four, six and eight kilometres. The times are eleven, fifteen, twenty-one and twenty-nine minutes. Find the least squares line. Pause the video.",
+           "The means first. Twenty divided by four equals five kilometres. Seventy-six divided by four equals nineteen minutes.",
+           "The gaps of x are minus three, minus one, one and three. Those of y are minus eight, minus four, two and ten. The products are twenty-four, four, two and thirty. Their mean gives a covariance of fifteen. The squared gaps of x give a variance of five.",
+           "The slope is fifteen divided by five, which is three. Then b equals nineteen minus fifteen, which is four. The line is y hat equals three x plus four. About three minutes per kilometre, plus four fixed minutes."]
+
+  - type: exercice
+    sous_titre: {fr: "exercice 2.2 · type examen", en: "exercise 2.2 · exam style"}
+    pause: 9
+    enonce:
+      fr: "Âge x : moyenne 40, écart-type 10. Corrélation : 0,6.\nFrais y (milliers de F) : moyenne 200, écart-type 50.\nEstime les frais de santé à 50 ans."
+      en: "Age x: mean 40, standard deviation 10. Correlation: 0.6.\nCosts y (thousand F): mean 200, standard deviation 50.\nEstimate the health costs at age 50."
+    lignes:
+      - {largeur: 700, tex: {fr: 'a=r\,\dfrac{\sigma_y}{\sigma_x}=0{,}6\times\dfrac{50}{10}=3', en: 'a=r\,\dfrac{\sigma_y}{\sigma_x}=0.6\times\dfrac{50}{10}=3'}, a: [1, 0.2]}
+      - {largeur: 700, tex: 'b=200-3\times 40=80', a: [2, 0.2]}
+      - {largeur: 700, tex: '\hat{y}=3\times 50+80', a: [3, 0.1]}
+    resultat: {tex: '\hat{y}=230', a: [3, 0.4]}
+    voix:
+      fr: ["Exercice de type examen. Chez les clients de l'entreprise fictive Actu-Basics Assurance, l'âge moyen est quarante ans, avec un écart-type de dix ans. Les frais de santé annuels valent en moyenne deux cents milliers de francs CFA, avec un écart-type de cinquante. La corrélation est zéro virgule six. Estime les frais à cinquante ans. Mets la vidéo sur pause.",
+           "On n'a pas les données, mais la formule avec r suffit. Zéro virgule six fois cinquante, divisé par dix, donne une pente de trois.",
+           "Puis b égale deux cents moins trois fois quarante, soit deux cents moins cent vingt, donc quatre-vingts.",
+           "À cinquante ans, trois fois cinquante plus quatre-vingts donne deux cent trente, soit deux cent trente mille francs."]
+      en: ["Exam-style exercise. Among the customers of the fictional company Actu-Basics Insurance, the mean age is forty years, with a standard deviation of ten years. Yearly health costs are two hundred thousand CFA francs on average, with a standard deviation of fifty thousand. The correlation is zero point six. Estimate the costs at age fifty. Pause the video.",
+           "We do not have the data, but the formula with r is enough. Zero point six times fifty, divided by ten, gives a slope of three.",
+           "Then b equals two hundred minus three times forty, which is two hundred minus one hundred and twenty, so eighty.",
+           "At age fifty, three times fifty plus eighty gives two hundred and thirty, which means two hundred and thirty thousand francs."]
+
+  # ------------------------------------------------------------------ chapitre 3 · interpréter et prédire (S3.07)
+  - type: scene
+    titre: {fr: "CHAPITRE 3", en: "CHAPTER 3"}
+    sous_titre: {fr: "interpréter et prédire", en: "interpreting and predicting"}
+    decor: salle-de-classe
+    decor_trace: true
+    ambiance: salle-de-classe
+    profondeur: 24
+    objets: [{nom: tablette-graphique, x: 1000, y: 590, hauteur: 260, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: lina-determinee, x: 330, hauteur: 520}]
+    bulles: [{texte: {fr: "33 degrés demain. Combien de jus ?", en: "33 degrees tomorrow. How many juices?"}, x: 1320, y: 340, largeur: 460, a: [0, 0.3]}]
+    voix:
+      fr: ["Chapitre trois. La météo annonce trente-trois degrés pour demain. Avec sa droite, la vendeuse peut enfin estimer ses ventes.",
+           "Encore faut-il savoir lire cette droite, connaître son erreur, et savoir où elle cesse d'être fiable."]
+      en: ["Chapter three. The forecast says thirty-three degrees for tomorrow. With her line, the seller can finally estimate her sales.",
+           "But she must know how to read this line, how large its error is, and where it stops being reliable."]
+
+  - type: definition
+    style: tableau
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "prédiction, résidu, extrapolation", en: "prediction, residual, extrapolation"}
+    taille_texte: 44
+    hypotheses:
+      fr: "Pente a : écart moyen de y, selon la droite, quand x augmente d'une unité.\nPrédiction : la valeur lue sur la droite pour un x donné.\nExtrapoler : prédire pour un x hors de l'intervalle des données."
+      en: "Slope a: average gap in y, along the line, when x increases by one unit.\nPrediction: the value read on the line for a given x.\nExtrapolating: predicting for an x outside the range of the data."
+    formule: {fr: '\hat{y}_i=a\,x_i+b\qquad e_i=y_i-\hat{y}_i', en: '\hat{y}_i=a\,x_i+b\qquad e_i=y_i-\hat{y}_i'}
+    lecture: {fr: "Résidu positif : le point est au-dessus de la droite", en: "Positive residual: the point is above the line"}
+    voix:
+      fr: ["Définition. La pente a donne l'écart moyen de y, selon la droite, quand x augmente d'une unité. Une prédiction est la valeur lue sur la droite pour un x donné. Extrapoler, c'est prédire hors de l'intervalle des données, et c'est dangereux.",
+           "La prédiction s'écrit y chapeau, égale a x plus b. Le résidu est la valeur observée moins la valeur prédite. S'il est positif, le point est au-dessus de la droite. S'il est négatif, il est en dessous."]
+      en: ["Definition. The slope a gives the average gap in y, along the line, when x increases by one unit. A prediction is the value read on the line for a given x. Extrapolating means predicting outside the range of the data, and it is dangerous.",
+           "The prediction is written y hat, equals a x plus b. The residual is the observed value minus the predicted value. If it is positive, the point is above the line. If it is negative, it is below."]
+
+  - type: vecto
+    titre: {fr: "EXEMPLE 3.1", en: "EXAMPLE 3.1"}
+    sous_titre: {fr: "prédire, sans aller trop loin", en: "predicting, without going too far"}
+    animation: droite_prediction
+    pleine: true
+    donnees:
+      x: [26, 28, 30, 32, 34]
+      y: [32, 36, 53, 58, 71]
+      predire: 33
+      extrapoler: 15
+      axe_x: {min: 10, max: 40, pas: 5}
+      axe_y: {min: -40, max: 80, pas: 20}
+      nom_x: {fr: "température (degrés)", en: "temperature (degrees)"}
+      nom_y: {fr: "jus vendus", en: "juices sold"}
+    etapes: [[0, 0.1], [1, 0.0], [2, 0.0]]
+    voix:
+      fr: ["Exemple résolu. Voici les cinq jours et la droite des moindres carrés. La pente vaut cinq. Selon la droite, un degré de plus va avec cinq jus de plus en moyenne.",
+           "Pour trente-trois degrés, on monte jusqu'à la droite, puis on va lire sur l'axe des ventes. Cinq fois trente-trois égale cent soixante-cinq. Moins cent, cela donne soixante-cinq jus. Trente-trois est entre vingt-six et trente-quatre degrés, la prédiction est raisonnable.",
+           "Et pour quinze degrés ? Le calcul donne cinq fois quinze moins cent, soit moins vingt-cinq jus. C'est absurde. On est très loin de la zone des données, et rien ne dit que la relation y reste une droite. La règle est simple, on n'extrapole pas."]
+      en: ["Worked example. Here are the five days and the least squares line. The slope is five. Along the line, one more degree goes with five more juices on average.",
+           "For thirty-three degrees, we go up to the line, then across to the sales axis. Five times thirty-three equals one hundred and sixty-five. Minus one hundred, that gives sixty-five juices. Thirty-three is between twenty-six and thirty-four degrees, so the prediction is reasonable.",
+           "What about fifteen degrees? The computation gives five times fifteen minus one hundred, which is minus twenty-five juices. That is absurd. We are far from the range of the data, and nothing says that the relationship is still a line there. The rule is simple, do not extrapolate."]
+
+  - type: tableau
+    titre: {fr: "EXEMPLE 3.2", en: "EXAMPLE 3.2"}
+    sous_titre: {fr: "les résidus des cinq jours", en: "the residuals of the five days"}
+    colonnes: [{fr: "Degrés x", en: "Degrees x"}, {fr: "Observé y", en: "Observed y"}, {fr: "Prédit : 5x − 100", en: "Predicted: 5x − 100"}, {fr: "Résidu", en: "Residual"}, {fr: "Carré", en: "Square"}]
+    lignes:
+      - ["26", "32", "130 − 100 = 30", "2", "4"]
+      - ["28", "36", "140 − 100 = 40", "−4", "16"]
+      - ["30", "53", "150 − 100 = 50", "3", "9"]
+      - ["32", "58", "160 − 100 = 60", "−2", "4"]
+      - ["34", "71", "170 − 100 = 70", "1", "1"]
+    a_lignes: {0: [0, 0.2], 1: [0, 0.3], 2: [0, 0.4], 3: [0, 0.5], 4: [0, 0.6]}
+    reponses: [2, 3, 4]
+    a_reponses: {0: [1, 0.2], 1: [1, 0.55], 2: [2, 0.05], 3: [2, 0.2], 4: [2, 0.35]}
+    cartouche: {fr: "Somme des résidus : 0 · Somme des carrés : 34", en: "Sum of residuals: 0 · Sum of squares: 34"}
+    a_cartouche: [2, 0.6]
+    perso: lina-joie
+    voix:
+      fr: ["Calculons les résidus. Pour chaque jour, on compare les ventes observées et les ventes prédites par la droite.",
+           "À vingt-six degrés, la droite prédit cinq fois vingt-six moins cent, soit trente. On a vendu trente-deux jus, le résidu vaut plus deux. À vingt-huit degrés, elle prédit quarante, on a vendu trente-six, le résidu vaut moins quatre.",
+           "Les autres résidus sont plus trois, moins deux et plus un. Leur somme vaut zéro. C'est toujours vrai pour la droite des moindres carrés, puisqu'elle passe par le point moyen. La somme des carrés vaut trente-quatre, exactement le minimum de la parabole."]
+      en: ["Let us compute the residuals. For each day, we compare the observed sales with the sales predicted by the line.",
+           "At twenty-six degrees, the line predicts five times twenty-six minus one hundred, which is thirty. Thirty-two juices were sold, so the residual is plus two. At twenty-eight degrees, it predicts forty, thirty-six were sold, so the residual is minus four.",
+           "The other residuals are plus three, minus two and plus one. Their sum is zero. This is always true for the least squares line, since it passes through the mean point. The sum of squares is thirty-four, exactly the minimum of the parabola."]
+
+  - type: erreur
+    titre: {fr: "ERREUR FRÉQUENTE", en: "COMMON MISTAKE"}
+    bulle: {fr: "J'inverse la droite !", en: "I just invert the line!"}
+    faux: {fr: '\hat{x}=\dfrac{y+100}{5}=0{,}2\,y+20', en: '\hat{x}=\dfrac{y+100}{5}=0.2\,y+20'}
+    explication: {fr: '\text{prédire x : écarts horizontaux}', en: '\text{predicting x: horizontal gaps}'}
+    cartouche: {fr: "Pour prédire x à partir de y, on recommence, avec la variance de y.", en: "To predict x from y, start again, with the variance of y."}
+    correction: {fr: '\dfrac{\mathrm{cov}(x,y)}{\sigma_y^2}=\dfrac{40}{206{,}8}\approx 0{,}19', en: '\dfrac{\mathrm{cov}(x,y)}{\sigma_y^2}=\dfrac{40}{206.8}\approx 0.19'}
+    voix:
+      fr: ["Erreur fréquente, inverser la droite. Pour deviner la température à partir des ventes, Lina isole x dans l'équation, et trouve une pente de zéro virgule deux.",
+           "Mais la droite de y selon x réduit les écarts verticaux. Pour prédire x, il faut réduire les écarts horizontaux. C'est une autre droite, avec la variance de y au dénominateur. Sa pente vaut quarante divisé par deux cent six virgule huit, soit environ zéro virgule dix-neuf. Les deux droites se confondent seulement si tous les points sont alignés."]
+      en: ["A common mistake is inverting the line. To guess the temperature from the sales, Lina isolates x in the equation, and finds a slope of zero point two.",
+           "But the line of y on x reduces the vertical gaps. To predict x, we must reduce the horizontal gaps. It is another line, with the variance of y in the denominator. Its slope is forty divided by two hundred and six point eight, which is about zero point one nine. The two lines coincide only if all the points are perfectly aligned."]
+
+  - type: exercice
+    sous_titre: {fr: "exercice 3.1 · intermédiaire", en: "exercise 3.1 · intermediate"}
+    pause: 8
+    enonce:
+      fr: "Durée prédite : 3x + 4 minutes, pour x de 2 à 8 km.\nUne course de 5 km a duré 22 min : quel résidu ?\nPeut-on prédire la durée pour 40 km ?"
+      en: "Predicted time: 3x + 4 minutes, for x from 2 to 8 km.\nA 5 km delivery took 22 min: which residual?\nCan we predict the time for 40 km?"
+    lignes:
+      - {largeur: 700, tex: '\hat{y}=3\times 5+4=19', a: [1, 0.2]}
+      - {largeur: 700, tex: 'e=22-19=3', a: [2, 0.2]}
+    resultat: {tex: {fr: '40>8\ \text{: extrapolation}', en: '40>8\text{: extrapolation}'}, a: [3, 0.2]}
+    voix:
+      fr: ["Exercice intermédiaire. Reprenons les livraisons à moto. La durée prédite est trois x plus quatre, pour des distances entre deux et huit kilomètres. Une livraison de cinq kilomètres a duré vingt-deux minutes. Quel est son résidu ? Et peut-on prédire la durée pour quarante kilomètres ? Mets la vidéo sur pause.",
+           "Pour cinq kilomètres, la droite prédit trois fois cinq plus quatre, soit dix-neuf minutes.",
+           "Le résidu est la valeur observée moins la valeur prédite. Vingt-deux moins dix-neuf égale plus trois. La livraison a duré trois minutes de plus que prévu.",
+           "Pour quarante kilomètres, le calcul est possible, mais on sort largement de l'intervalle des données. Hors de la ville, la moto roule autrement. On ne fait donc pas confiance à cette prédiction."]
+      en: ["Intermediate exercise. Back to the motorbike deliveries. The predicted time is three x plus four, for distances between two and eight kilometres. A five-kilometre delivery took twenty-two minutes. What is its residual? And can we predict the time for forty kilometres? Pause the video.",
+           "For five kilometres, the line predicts three times five plus four, which is nineteen minutes.",
+           "The residual is the observed value minus the predicted value. Twenty-two minus nineteen equals plus three. The delivery took three minutes longer than expected.",
+           "For forty kilometres, the computation is possible, but we are far outside the range of the data. Out of town, the motorbike rides differently. So we do not trust this prediction."]
+
+  - type: qcm
+    sous_titre: {fr: "exercice 3.2 · type examen", en: "exercise 3.2 · exam style"}
+    pause: 7
+    enonce:
+      fr: "Frais de santé prédits : 3x + 80 (milliers de F CFA), où x est l'âge. Que signifie la pente 3 ?"
+      en: "Predicted health costs: 3x + 80 (thousand CFA F), where x is the age. What does the slope 3 mean?"
+    choix:
+      - {fr: "Chaque client paiera 3 de plus l'an prochain", en: "Each customer will pay 3 more next year"}
+      - {fr: "Un an de plus va avec 3 de plus en moyenne", en: "One more year goes with 3 more on average"}
+      - {fr: "La corrélation vaut 3", en: "The correlation is 3"}
+    bonne: 1
+    barrer: [{choix: 0, a: [1, 0.1]}, {choix: 2, a: [1, 0.65]}]
+    a_bonne: [2, 0.1]
+    voix:
+      fr: ["Exercice de type examen. Les frais de santé prédits valent trois x plus quatre-vingts, en milliers de francs CFA, où x est l'âge. Que signifie la pente trois ? Mets la vidéo sur pause.",
+           "La réponse A parle de l'avenir de chaque client. Or la droite compare des clients d'âges différents, à un moment donné, et en moyenne seulement. La réponse C est impossible, une corrélation ne dépasse jamais un.",
+           "La bonne réponse est B. D'un client à un autre, un an de plus va avec trois mille francs de plus en moyenne. C'est une association, pas la preuve d'un effet."]
+      en: ["Exam-style exercise. Predicted health costs are three x plus eighty, in thousands of CFA francs, where x is the age. What does the slope three mean? Pause the video.",
+           "Answer A talks about the future of each customer. But the line compares customers of different ages, at a given time, and only on average. Answer C is impossible, a correlation never exceeds one.",
+           "The correct answer is B. From one customer to another, one more year goes with three thousand francs more on average. It is an association, not the proof of an effect."]
+
+  # ------------------------------------------------------------------ exercice de synthèse
+  - type: exercice
+    sous_titre: {fr: "exercice de synthèse · type examen", en: "final exercise · exam style"}
+    pause: 10
+    enonce:
+      fr: "Pluie x (cm) : 2, 4, 6, 8, 10. Sinistres y : 15, 20, 30, 40, 45.\n1. Droite des moindres carrés ? 2. Prédiction à 7 cm ?\n3. Les parapluies, corrélés aux sinistres : une cause ?"
+      en: "Rain x (cm): 2, 4, 6, 8, 10. Claims y: 15, 20, 30, 40, 45.\n1. Least squares line? 2. Prediction at 7 cm?\n3. Umbrella sales, correlated with claims: a cause?"
+    taille: 66
+    lignes:
+      - {largeur: 700, tex: '\bar{x}=\dfrac{30}{5}=6\qquad \bar{y}=\dfrac{150}{5}=30', a: [1, 0.2]}
+      - {largeur: 1300, tex: '\mathrm{cov}(x,y)=\dfrac{60+20+0+20+60}{5}=32\qquad \sigma_x^2=\dfrac{16+4+0+4+16}{5}=8', a: [2, 0.2]}
+      - {largeur: 820, tex: 'a=\dfrac{32}{8}=4\qquad b=30-4\times 6=6', a: [3, 0.1]}
+    resultat: {tex: '\hat{y}=4\,x+6', a: [3, 0.7]}
+    voix:
+      fr: ["Voici la question d'examen annoncée au début. L'entreprise fictive Actu-Basics Assurance note, pendant cinq mois, la pluie en centimètres et le nombre de sinistres dégâts des eaux. Trouve la droite des moindres carrés, puis la prédiction pour sept centimètres. Enfin, les ventes de parapluies sont corrélées aux sinistres. En sont-elles la cause ? Mets la vidéo sur pause.",
+           "Les moyennes sont trente divisé par cinq, soit six centimètres, et cent cinquante divisé par cinq, soit trente sinistres.",
+           "Les écarts de x sont moins quatre, moins deux, zéro, deux et quatre. Ceux de y sont moins quinze, moins dix, zéro, dix et quinze. Les produits font cent soixante au total, donc une covariance de trente-deux. Les carrés des écarts de x font quarante, donc une variance de huit.",
+           "La pente vaut trente-deux divisé par huit, soit quatre. Puis b égale trente moins vingt-quatre, soit six. La droite est y chapeau égale quatre x plus six."]
+      en: ["Here is the exam question announced at the start. For five months, the fictional company Actu-Basics Insurance records the rain in centimetres and the number of water damage claims. Find the least squares line, then the prediction for seven centimetres. Finally, umbrella sales are correlated with claims. Are they the cause? Pause the video.",
+           "The means are thirty divided by five, which is six centimetres, and one hundred and fifty divided by five, which is thirty claims.",
+           "The gaps of x are minus four, minus two, zero, two and four. Those of y are minus fifteen, minus ten, zero, ten and fifteen. The products add up to one hundred and sixty, so the covariance is thirty-two. The squared gaps of x add up to forty, so the variance is eight.",
+           "The slope is thirty-two divided by eight, which is four. Then b equals thirty minus twenty-four, which is six. The line is y hat equals four x plus six."]
+
+  - type: vecto
+    titre: {fr: "CORRECTION", en: "SOLUTION"}
+    sous_titre: {fr: "la prédiction pour 7 centimètres", en: "the prediction for 7 centimetres"}
+    animation: droite_prediction
+    pleine: true
+    donnees:
+      x: [2, 4, 6, 8, 10]
+      y: [15, 20, 30, 40, 45]
+      predire: 7
+      axe_x: {min: 0, max: 12, pas: 2}
+      axe_y: {min: 0, max: 60, pas: 10}
+      nom_x: {fr: "pluie du mois (cm)", en: "rain in the month (cm)"}
+      nom_y: {fr: "sinistres", en: "claims"}
+    etapes: [[0, 0.0], [1, 0.0]]
+    voix:
+      fr: ["Traçons cette droite dans le nuage. Selon la droite, un centimètre de pluie en plus va avec quatre sinistres de plus en moyenne.",
+           "Sept centimètres, c'est bien entre deux et dix, on peut donc prédire. Quatre fois sept plus six égale trente-quatre sinistres. L'assureur prévoit ses équipes en conséquence."]
+      en: ["Let us draw this line in the scatter plot. Along the line, one more centimetre of rain goes with four more claims on average.",
+           "Seven centimetres is between two and ten, so we can predict. Four times seven plus six equals thirty-four claims. The insurer plans its teams accordingly."]
+
+  - type: vecto
+    titre: {fr: "CORRECTION", en: "SOLUTION"}
+    sous_titre: {fr: "les parapluies sont-ils coupables ?", en: "are umbrellas to blame?"}
+    animation: schema_causal
+    donnees:
+      x: {fr: "parapluies", en: "umbrellas"}
+      y: {fr: "sinistres", en: "claims"}
+      z: {fr: "pluie", en: "rain"}
+    etapes: [[0, 0.05], [0, 0.6], [1, 0.0], [1, 0.6]]
+    perso: cubo-clin
+    bulle: {fr: "Innocents !", en: "Not guilty!"}
+    a_bulle: [1, 0.7]
+    voix:
+      fr: ["Dernière question. Les ventes de parapluies montent avec les sinistres. Les parapluies provoquent-ils les dégâts des eaux ?",
+           "Non, la pluie est une cause commune. Elle fait vendre des parapluies, et elle provoque des infiltrations. Interdire les parapluies ne ferait baisser aucun sinistre."]
+      en: ["Last question. Umbrella sales go up with claims. Do umbrellas cause water damage?",
+           "No, rain is a common cause. It makes people buy umbrellas, and it causes leaks. Banning umbrellas would not remove a single claim."]
+
+  # ------------------------------------------------------------------ clôture
+  - type: scene
+    titre: {fr: "RÉSUMÉ", en: "SUMMARY"}
+    x_liste: 640
+    liste:
+      - {texte: {fr: "Corrélation : un lien, pas une preuve de cause", en: "Correlation: a link, not proof of a cause"}, a: [0, 0.1]}
+      - {texte: {fr: "Tester : inverse, cause commune, hasard", en: "Test: reverse, common cause, chance"}, a: [0, 0.6]}
+      - {texte: {fr: "Pente : covariance sur variance de x", en: "Slope: covariance over variance of x"}, a: [1, 0.1]}
+      - {texte: {fr: "Prédire, oui. Extrapoler, non !", en: "Predict, yes. Extrapolate, no!"}, a: [2, 0.1]}
+    persos: [{nom: lina-joie, x: 330, hauteur: 520}]
+    voix:
+      fr: ["Résumons. Une corrélation constate un lien, elle ne prouve pas une cause. Avant de conclure, on teste la causalité inverse, la cause commune et le hasard.",
+           "La droite des moindres carrés rend minimale la somme des carrés des résidus. Sa pente est la covariance divisée par la variance de x, et elle passe par le point moyen.",
+           "On l'utilise pour prédire à l'intérieur des données, jamais loin en dehors. Et la pente décrit une association, pas un effet."]
+      en: ["Let us sum up. A correlation observes a link, it does not prove a cause. Before concluding, we test reverse causation, a common cause and chance.",
+           "The least squares line makes the sum of squared residuals as small as possible. Its slope is the covariance divided by the variance of x, and it passes through the mean point.",
+           "We use it to predict inside the data, never far outside. And the slope describes an association, not an effect."]
+
+  - type: retenir
+    bruitages: [{nom: jingle, a: [2, 1.0, 0.4], volume: 2.5}]
+    pause_fin: 3.0
+    formule: 'a=\dfrac{\mathrm{cov}(x,y)}{\sigma_x^2}\qquad b=\bar{y}-a\,\bar{x}'
+    phrase:
+      fr: "Corrélés ne veut pas dire cause : cherche toujours la variable cachée."
+      en: "Correlated does not mean cause: always look for the hidden variable."
+    bulle: {fr: "Ta réponse en commentaire !", en: "Your answer in the comments!"}
+    suite: {fr: "Vidéo 15 : Évolutions dans le temps, indices et moyennes mobiles", en: "Video 15: Change over time, index numbers and moving averages"}
+    voix:
+      fr: ["À retenir, deux variables peuvent être corrélées sans que l'une soit la cause de l'autre. Cherche toujours la variable cachée.",
+           "Et toi, voici ta question. Quelle corrélation trompeuse as-tu déjà vue dans la vie de tous les jours ? Raconte-la en commentaire, avec sa cause commune ! Si cet épisode t'a aidé, clique sur j'aime, partage la vidéo et abonne-toi pour suivre le parcours statistique.",
+           "Merci d'avoir suivi cet épisode, et bravo d'être allé jusqu'au bout ! Dans la prochaine vidéo, on suivra des données dans le temps, avec les indices et les moyennes mobiles. À très bientôt !"]
+      en: ["Key takeaway, two variables can be correlated without one being the cause of the other. Always look for the hidden variable.",
+           "Now here is your question. Which misleading correlation have you already seen in everyday life? Tell us in the comments, with its common cause! If this episode helped you, like the video, share it and subscribe to follow the statistics path.",
+           "Thanks for watching this episode, and well done for making it to the end! In the next video, we will follow data over time, with index numbers and moving averages. See you very soon!"]
+
+verifier:
+  - {expression: "(20 + 30 + 40 + 30 + 60 + 70 + 80 + 70) / 8", attendu: 50, libelle: "Ex. 1.1 : moyenne des jus"}
+  - {expression: "(2 + 3 + 2 + 1 + 6 + 7 + 6 + 5) / 8", attendu: 4, libelle: "Ex. 1.1 : moyenne des coupures"}
+  - {expression: "((-30)*(-2) + (-20)*(-1) + (-10)*(-2) + (-20)*(-3) + 10*2 + 20*3 + 30*2 + 20*1) / 8", attendu: 40, libelle: "Ex. 1.1 : covariance"}
+  - {expression: "(900 + 400 + 100 + 400 + 100 + 400 + 900 + 400) / 8", attendu: 450, libelle: "Ex. 1.1 : variance de x"}
+  - {expression: "(4 + 1 + 4 + 9 + 4 + 9 + 4 + 1) / 8", attendu: 4.5, tolerance: 0.000001, libelle: "Ex. 1.1 : variance de y"}
+  - {expression: "40 / (450 * 4.5) ** 0.5", attendu: 0.888889, tolerance: 0.00001, libelle: "Ex. 1.1 : r"}
+  - {expression: "(20-30)*(2-2) + (30-30)*(3-2) + (40-30)*(2-2) + (30-30)*(1-2)", attendu: 0, libelle: "Ex. 1.3 : covariance, semaines fraîches"}
+  - {expression: "(60-70)*(6-6) + (70-70)*(7-6) + (80-70)*(6-6) + (70-70)*(5-6)", attendu: 0, libelle: "Ex. 1.3 : covariance, semaines très chaudes"}
+  - {expression: "(20 + 20) / (100 + 400) * 100", attendu: 8, tolerance: 0.000001, libelle: "Exercice 1.2 : taux avec stage"}
+  - {expression: "(80 + 5) / (400 + 100) * 100", attendu: 17, tolerance: 0.000001, libelle: "Exercice 1.2 : taux sans stage"}
+  - {expression: "(26 + 28 + 30 + 32 + 34) / 5", attendu: 30, libelle: "Ex. 2.2 : moyenne des températures"}
+  - {expression: "(32 + 36 + 53 + 58 + 71) / 5", attendu: 50, libelle: "Ex. 2.2 : moyenne des ventes"}
+  - {expression: "((-4)*(-18) + (-2)*(-14) + 0*3 + 2*8 + 4*21) / 5", attendu: 40, libelle: "Ex. 2.2 : covariance"}
+  - {expression: "(16 + 4 + 0 + 4 + 16) / 5", attendu: 8, libelle: "Ex. 2.2 : variance de x"}
+  - {expression: "50 - 5 * 30", attendu: -100, libelle: "Ex. 2.2 : b"}
+  - {expression: "(-18+8)**2 + (-14+4)**2 + 3**2 + (8-4)**2 + (21-8)**2", attendu: 394, libelle: "Ex. 2.1 : somme des carrés, pente 2"}
+  - {expression: "2**2 + (-4)**2 + 3**2 + (-2)**2 + 1**2", attendu: 34, libelle: "Ex. 2.1 et 3.2 : somme des carrés minimale"}
+  - {expression: "2 - 4 + 3 - 2 + 1", attendu: 0, libelle: "Ex. 3.2 : somme des résidus"}
+  - {expression: "((-18)**2 + (-14)**2 + 3**2 + 8**2 + 21**2) / 5", attendu: 206.8, tolerance: 0.000001, libelle: "Erreurs : variance des ventes"}
+  - {expression: "40 / (8 * 206.8) ** 0.5", attendu: 0.98342, tolerance: 0.0001, libelle: "Erreur : r"}
+  - {expression: "206.8 ** 0.5", attendu: 14.3805, tolerance: 0.001, libelle: "Erreur : écart-type des ventes"}
+  - {expression: "8 ** 0.5", attendu: 2.8284, tolerance: 0.001, libelle: "Erreur : écart-type des températures"}
+  - {expression: "40 / 206.8", attendu: 0.19342, tolerance: 0.0001, libelle: "Erreur : pente de x selon y"}
+  - {expression: "((-3)*(-8) + (-1)*(-4) + 1*2 + 3*10) / 4", attendu: 15, libelle: "Exercice 2.1 : covariance"}
+  - {expression: "(9 + 1 + 1 + 9) / 4", attendu: 5, libelle: "Exercice 2.1 : variance"}
+  - {expression: "(11 + 15 + 21 + 29) / 4 - 3 * 5", attendu: 4, libelle: "Exercice 2.1 : b"}
+  - {expression: "0.6 * 50 / 10", attendu: 3, tolerance: 0.000001, libelle: "Exercice 2.2 : pente"}
+  - {expression: "3 * 50 + (200 - 3 * 40)", attendu: 230, libelle: "Exercice 2.2 : prédiction"}
+  - {expression: "5 * 33 - 100", attendu: 65, libelle: "Ex. 3.1 : prédiction à 33 degrés"}
+  - {expression: "5 * 15 - 100", attendu: -25, libelle: "Ex. 3.1 : extrapolation à 15 degrés"}
+  - {expression: "22 - (3 * 5 + 4)", attendu: 3, libelle: "Exercice 3.1 : résidu"}
+  - {expression: "((-4)*(-15) + (-2)*(-10) + 0*0 + 2*10 + 4*15) / 5", attendu: 32, libelle: "Synthèse : covariance"}
+  - {expression: "30 - 4 * 6", attendu: 6, libelle: "Synthèse : b"}
+  - {expression: "4 * 7 + 6", attendu: 34, libelle: "Synthèse : prédiction à 7 cm"}

@@ -5,9 +5,273 @@ id: math-03/s01
 module: math-03
 titre: "Dérivée, tangente, primitive et intégrale"
 en: "Derivative, tangent line, antiderivative and integral"
-duree: 25
+duree: 40
+
+fiche:
+  statut: prete
+  vue_ensemble:
+    question: "Comment mesurer la vitesse à laquelle une grandeur varie en un point précis, et comment additionner une grandeur qui varie continûment ?"
+    pourquoi: "La dérivée répond à « à quelle vitesse ? » et « où est le minimum ? » : coût marginal, prime qui minimise une perte, sensibilité d'un prix à un taux. L'intégrale répond à « combien en tout ? » : aire sous une courbe, part des sinistres entre deux montants, valeur moyenne. À l'examen P de la SOA, chaque loi continue se manipule par des intégrales ; à l'examen FM, les sensibilités (durée) sont des dérivées."
+    objectifs:
+      - "Définir la dérivée comme limite du taux d'accroissement et la calculer sur un exemple."
+      - "Appliquer les règles de dérivation : puissances, exponentielle, logarithme, somme et constante."
+      - "Écrire l'équation de la tangente et trouver un minimum ou un maximum."
+      - "Trouver une primitive et calculer une intégrale par le théorème fondamental."
+      - "Approcher une intégrale par la méthode des trapèzes quand aucune primitive n'est connue."
+    prerequis:
+      - "Pente d'une droite, puissances, exponentielle et logarithme (module M02)."
+      - "Développer un produit : $(x + h)^2 = x^2 + 2 \\times x \\times h + h^2$, rappelé dans la section 1."
+      - "Aucune connaissance en programmation : l'exercice de code commence par un mode d'emploi."
+    carte:
+      - "Taux d'accroissement : pente d'une corde."
+      - "Dérivée : pente de la tangente, limite quand $h \\to 0$."
+      - "$f' = 0$ : candidat au minimum ou au maximum."
+      - "Primitive : on remonte la dérivée."
+      - "Intégrale : $F(b) - F(a)$, ou des trapèzes."
+    duree_minutes: 40
+  cours_complet:
+    sections:
+      - titre: "1. Du taux d'accroissement à la dérivée"
+        contenu: "Définition. Le taux d'accroissement de $f$ entre $a$ et $a + h$ est $\\frac{f(a + h) - f(a)}{h}$ : c'est la pente de la corde qui joint les deux points de la courbe (module M02). La dérivée de $f$ en $a$ est la limite de ce taux quand $h$ tend vers 0, si elle existe : $f'(a) = \\lim_{h \\to 0} \\frac{f(a + h) - f(a)}{h}$. « Tendre vers 0 » veut dire que $h$ devient aussi petit qu'on veut, sans jamais valoir 0. Exemple détaillé, $f(x) = x^2$ en $a = 3$ : $(3 + h)^2 = (3 + h) \\times (3 + h) = 9 + 3 \\times h + 3 \\times h + h^2 = 9 + 6 \\times h + h^2$, donc le taux vaut $\\frac{9 + 6 \\times h + h^2 - 9}{h} = 6 + h$, qui tend vers 6. En clair : la dérivée est la pente de la courbe en un point, la vitesse de variation à cet instant."
+        formules:
+          - formule: "f'(a) = \\lim_{h \\to 0} \\frac{f(a + h) - f(a)}{h}"
+            explication: "Pour $f(x) = x^2$ en 3 : avec $h = 0{,}1$ le taux vaut $6{,}1$ ; avec $h = 0{,}01$, $6{,}01$ ; la limite est 6."
+      - titre: "2. Les règles de dérivation"
+        contenu: "Propriétés. (1) Une constante a une dérivée nulle : son taux d'accroissement vaut toujours 0. (2) $(x^n)' = n \\times x^{n-1}$. Raison pour $n = 2$ : le calcul de la section 1 avec $a$ quelconque donne $\\frac{(a + h)^2 - a^2}{h} = 2 \\times a + h \\to 2 \\times a$. Pour $n = 3$ : $(a + h)^3 = (a^2 + 2 \\times a \\times h + h^2) \\times (a + h) = a^3 + 3 \\times a^2 \\times h + 3 \\times a \\times h^2 + h^3$, donc le taux vaut $3 \\times a^2 + 3 \\times a \\times h + h^2 \\to 3 \\times a^2$. Pour tout $n$, le développement donne de même $a^n + n \\times a^{n-1} \\times h$ plus des termes en $h^2$, $h^3$…, qui disparaissent. La règle vaut aussi pour les exposants négatifs : $(\\frac{1}{x})' = (x^{-1})' = -\\frac{1}{x^2}$. (3) Somme et constante multiplicative : $(u + v)' = u' + v'$ et $(k \\times u)' = k \\times u'$, car le taux d'accroissement d'une somme est la somme des taux. (4) $(e^x)' = e^x$ : on l'admet ici ; c'est précisément ce qui caractérise le nombre $e$ (la pente de $e^x$ en 0 vaut 1). (5) $(\\ln x)' = \\frac{1}{x}$ pour $x > 0$ : on l'admet aussi ; le module M04 le démontrera par la dérivée d'une composée."
+        formules:
+          - formule: "(x^n)' = n \\times x^{n-1} \\qquad (e^x)' = e^x \\qquad (\\ln x)' = \\frac{1}{x}"
+            explication: "$f(x) = 3 \\times x^2 - 4 \\times x + 1$ donne $f'(x) = 3 \\times 2 \\times x - 4 = 6 \\times x - 4$."
+      - titre: "3. Tangente, sens de variation et extremum"
+        contenu: "Définition. La tangente à la courbe en $a$ est la droite qui passe par $(a, f(a))$ avec la pente $f'(a)$ : $y = f'(a) \\times (x - a) + f(a)$ (une droite par un point et une pente, module M02). Propriétés : si $f' > 0$ sur un intervalle, $f$ y est croissante ; si $f' < 0$, décroissante. En un minimum ou un maximum à l'intérieur d'un intervalle, la tangente est horizontale : $f'(a) = 0$. Méthode : on résout $f'(x) = 0$, puis on regarde le signe de $f'$ de part et d'autre (négatif puis positif : minimum). Exemple : $f(x) = x^2 - 6 \\times x + 10$, $f'(x) = 2 \\times x - 6 = 0$ en $x = 3$ ; $f'$ est négative avant 3 et positive après, donc minimum $f(3) = 9 - 18 + 10 = 1$. En clair : là où la courbe s'arrête de descendre pour remonter, sa pente vaut 0."
+        formules:
+          - formule: "y = f'(a) \\times (x - a) + f(a)"
+            explication: "Pour $f(x) = x^2$ en 3 : $y = 6 \\times (x - 3) + 9 = 6 \\times x - 9$."
+      - titre: "4. Primitives"
+        contenu: "Définition. Une primitive de $f$ sur un intervalle est une fonction $F$ telle que $F' = f$. Si $F$ en est une, $F + C$ aussi pour toute constante $C$ (la dérivée d'une constante est nulle). On les trouve en lisant les règles de dérivation à l'envers : une primitive de $x^n$ est $\\frac{x^{n+1}}{n+1}$ pour $n \\neq -1$ (vérification : la dérivée de $\\frac{x^{n+1}}{n+1}$ est $\\frac{(n+1) \\times x^n}{n+1} = x^n$) ; une primitive de $\\frac{1}{x}$ est $\\ln x$ pour $x > 0$ ; une primitive de $e^x$ est $e^x$. Somme et constante se traitent terme à terme. En clair : chercher une primitive, c'est se demander « quelle fonction a pour dérivée celle-ci ? », et on vérifie toujours en dérivant."
+        formules:
+          - formule: "F' = f \\qquad \\int x^n \\, dx = \\frac{x^{n+1}}{n+1} + C \\quad (n \\neq -1)"
+            explication: "Une primitive de $3 \\times x^2 - 4 \\times x + 1$ est $x^3 - 2 \\times x^2 + x$ ; contrôle : sa dérivée est $3 \\times x^2 - 4 \\times x + 1$."
+      - titre: "5. Intégrale, théorème fondamental et trapèzes"
+        contenu: "Définition. Pour $f$ positive sur $[a, b]$, l'intégrale $\\int_a^b f(x) \\, dx$ est l'aire entre la courbe et l'axe des $x$, de $a$ à $b$ ; on l'obtient comme limite de sommes d'aires de bandes de plus en plus fines. Théorème fondamental de l'analyse : si $F$ est une primitive de $f$, $\\int_a^b f(x) \\, dx = F(b) - F(a)$, noté $[F(x)]_a^b$. Intuition : la dérivée de l'aire accumulée jusqu'à $x$ est la hauteur $f(x)$, car élargir la bande de $h$ ajoute une aire voisine de $f(x) \\times h$ ; l'aire accumulée est donc une primitive. Valeur moyenne de $f$ sur $[a, b]$ : $\\frac{1}{b - a} \\times \\int_a^b f(x) \\, dx$. Méthode des trapèzes : on coupe $[a, b]$ en $n$ pas de largeur $h = \\frac{b - a}{n}$ et on remplace chaque bande par un trapèze d'aire $h \\times \\frac{f(x_i) + f(x_{i+1})}{2}$ ; doubler $n$ divise l'erreur par 4 environ. En clair : intégrer, c'est additionner une grandeur qui varie continûment."
+        formules:
+          - formule: "\\int_a^b f(x) \\, dx = F(b) - F(a) \\qquad T_n = h \\times \\left( \\frac{f(x_0)}{2} + f(x_1) + \\dots + f(x_{n-1}) + \\frac{f(x_n)}{2} \\right)"
+            explication: "$\\int_1^e \\frac{1}{x} \\, dx = \\ln e - \\ln 1 = 1$. Trapèzes pour $\\int_0^2 x^2 \\, dx$ avec $n = 2$ : $h = 1$, $T_2 = 1 \\times (0 + 1 + 2) = 3$, contre $\\frac{8}{3} \\approx 2{,}667$ exactement."
+  methodes:
+    methodes:
+      - titre: "Dériver une fonction usuelle"
+        quand_utiliser: "Polynômes, exponentielles, logarithmes et leurs sommes."
+        etapes:
+          - "Écrire chaque terme comme $k \\times x^n$, $k \\times e^x$ ou $k \\times \\ln x$ ($\\frac{1}{x}$ devient $x^{-1}$)."
+          - "Dériver terme à terme avec les règles de la section 2."
+          - "Simplifier, puis évaluer au point voulu."
+        controles:
+          - "La dérivée approchée $\\frac{f(a + h) - f(a - h)}{2 \\times h}$ avec un petit $h$ donne presque la même valeur."
+        erreurs:
+          - "Dériver $x^n$ en $n \\times x^n$ ; dériver une constante en elle-même."
+      - titre: "Trouver un minimum ou un maximum"
+        quand_utiliser: "Coût minimal, gain maximal, meilleur paramètre."
+        etapes:
+          - "Calculer $f'(x)$ et résoudre $f'(x) = 0$."
+          - "Étudier le signe de $f'$ de part et d'autre de la solution."
+          - "Calculer la valeur de $f$ au point trouvé."
+        controles:
+          - "Comparer avec $f$ juste avant et juste après."
+        erreurs:
+          - "Donner la valeur de $x$ quand on demande la valeur minimale de $f$, ou l'inverse."
+      - titre: "Calculer une intégrale"
+        quand_utiliser: "Aire, total accumulé, valeur moyenne."
+        etapes:
+          - "Trouver une primitive $F$ et la vérifier en la dérivant."
+          - "Calculer $F(b) - F(a)$, sans oublier $F(a)$."
+          - "Sans primitive connue : méthode des trapèzes avec $n$ de plus en plus grand."
+        controles:
+          - "Une fonction positive a une intégrale positive ; un dessin donne l'ordre de grandeur."
+        erreurs:
+          - "Oublier de retirer $F(a)$ quand $a \\neq 0$."
+  exemples_guides:
+    exemples:
+      - titre: "Exemple 1 · Dérivée et tangente"
+        enonce: "Soit $f(x) = x^3 - 3 \\times x$. Calcule $f'(2)$ et l'équation de la tangente en 2."
+        raisonnement:
+          - "$f'(x) = 3 \\times x^2 - 3$, donc $f'(2) = 12 - 3 = 9$."
+          - "$f(2) = 8 - 6 = 2$."
+          - "Tangente : $y = 9 \\times (x - 2) + 2 = 9 \\times x - 16$."
+        resultat: "$f'(2) = 9$ ; tangente $y = 9 \\times x - 16$."
+        interpretation: "Près de 2, la courbe monte d'environ 9 quand $x$ avance de 1."
+        controles:
+          - "La tangente passe bien par $(2, 2)$ : $18 - 16 = 2$."
+      - titre: "Exemple 2 · Un coût minimal"
+        enonce: "Chez Actu-Basics Assurance, une entreprise fictive, le coût de traitement (en milliers d'euros) d'un lot de $q$ dossiers est $C(q) = 2 \\times q^2 - 40 \\times q + 500$. Pour quel $q$ est-il minimal, et que vaut-il ?"
+        raisonnement:
+          - "$C'(q) = 4 \\times q - 40$, nulle pour $q = 10$."
+          - "$C'$ est négative avant 10 et positive après : c'est un minimum."
+          - "$C(10) = 200 - 400 + 500 = 300$."
+        resultat: "Minimum en $q = 10$, coût de 300 milliers d'euros."
+        interpretation: "En dessous de 10, chaque dossier de plus fait baisser le coût ; au-dessus, il le fait monter."
+        controles:
+          - "$C(9) = C(11) = 302 > 300$."
+      - titre: "Exemple 3 · Intégrale et valeur moyenne"
+        enonce: "Calcule $\\int_0^2 (3 \\times x^2 + 1) \\, dx$ et la valeur moyenne de $3 \\times x^2 + 1$ sur $[0, 2]$."
+        raisonnement:
+          - "Primitive : $F(x) = x^3 + x$ ; contrôle : $F'(x) = 3 \\times x^2 + 1$."
+          - "$F(2) - F(0) = (8 + 2) - 0 = 10$."
+          - "Valeur moyenne : $\\frac{10}{2 - 0} = 5$."
+        resultat: "Intégrale 10 ; valeur moyenne 5."
+        interpretation: "Un rectangle de largeur 2 et de hauteur 5 a la même aire que la zone sous la courbe."
+        controles:
+          - "La fonction va de 1 à 13 : une moyenne de 5 est plausible."
+  exercices_corriges:
+    exercices:
+      - titre: "Exercice 1 · Dériver"
+        niveau: fondamental
+        enonce: "Dérive $f(x) = 4 \\times x^3 - 2 \\times x + 7$, $g(x) = 3 \\times e^x + 2 \\times \\ln x$ et $h(x) = \\frac{1}{x}$, puis calcule $f'(1)$."
+        corrige:
+          - "$f'(x) = 12 \\times x^2 - 2$, donc $f'(1) = 10$."
+          - "$g'(x) = 3 \\times e^x + \\frac{2}{x}$."
+          - "$h(x) = x^{-1}$, donc $h'(x) = -1 \\times x^{-2} = -\\frac{1}{x^2}$."
+        feedback: "Le 7 disparaît : une constante a une dérivée nulle."
+      - titre: "Exercice 2 · Une tangente"
+        niveau: fondamental
+        enonce: "Écris l'équation de la tangente à $f(x) = x^2 - 4 \\times x + 1$ en $a = 3$."
+        corrige:
+          - "$f'(x) = 2 \\times x - 4$, donc $f'(3) = 2$."
+          - "$f(3) = 9 - 12 + 1 = -2$."
+          - "$y = 2 \\times (x - 3) - 2 = 2 \\times x - 8$."
+        feedback: "Contrôle : en $x = 3$, $6 - 8 = -2$."
+      - titre: "Exercice 3 · Intégrales"
+        niveau: intermediaire
+        enonce: "Calcule $\\int_1^3 (2 \\times x + 1) \\, dx$, $\\int_0^1 e^x \\, dx$ et $\\int_1^4 \\frac{1}{x} \\, dx$."
+        corrige:
+          - "$[x^2 + x]_1^3 = (9 + 3) - (1 + 1) = 12 - 2 = 10$."
+          - "$[e^x]_0^1 = e - 1 \\approx 1{,}7183$."
+          - "$[\\ln x]_1^4 = \\ln 4 - \\ln 1 = \\ln 4 \\approx 1{,}3863$."
+        feedback: "Le $-2$ de la première ligne vient de $F(1)$ : ne jamais l'oublier."
+      - titre: "Exercice 4 · Trapèzes"
+        niveau: intermediaire
+        enonce: "Approche $\\int_0^2 x^2 \\, dx$ par la méthode des trapèzes avec $n = 2$ puis $n = 4$, et compare à la valeur exacte."
+        corrige:
+          - "Exact : $[\\frac{x^3}{3}]_0^2 = \\frac{8}{3} \\approx 2{,}6667$."
+          - "$n = 2$, $h = 1$ : $1 \\times (\\frac{0}{2} + 1 + \\frac{4}{2}) = 3$ ; erreur $\\approx 0{,}3333$."
+          - "$n = 4$, $h = 0{,}5$ : $0{,}5 \\times (0 + 0{,}25 + 1 + 2{,}25 + 2) = 0{,}5 \\times 5{,}5 = 2{,}75$ ; erreur $\\approx 0{,}0833$."
+        feedback: "En doublant $n$, l'erreur est divisée par 4."
+      - titre: "Exercice 5 · Type examen : part des sinistres sous un seuil"
+        niveau: avance
+        enonce: "Chez Actu-Basics Assurance, une entreprise fictive, la part des sinistres dont le coût (en milliers d'euros) est compris entre $a$ et $b$ est l'aire sous $f(x) = 0{,}02 \\times x$ entre $a$ et $b$, pour $x$ de 0 à 10. a) Vérifie que l'aire totale vaut 1. b) Quelle part des sinistres coûte moins de 5 milliers d'euros ? c) Sous quel coût $m$ se trouve la moitié des sinistres ?"
+        corrige:
+          - "a) Primitive $0{,}01 \\times x^2$ ; $\\int_0^{10} 0{,}02 \\times x \\, dx = 0{,}01 \\times 100 = 1$."
+          - "b) $0{,}01 \\times 5^2 = 0{,}25$, soit 25 % des sinistres."
+          - "c) $0{,}01 \\times m^2 = 0{,}5$, donc $m^2 = 50$ et $m = \\sqrt{50} \\approx 7{,}071$ milliers d'euros."
+        feedback: "La moitié des sinistres n'est pas sous 5 : la courbe monte, les gros sinistres sont plus fréquents ici. Ce calcul est celui d'une médiane, au cœur de l'examen P."
+  applications_labs:
+    applications:
+      - titre: "Une intégrale sans primitive"
+        contexte: "Certaines courbes, comme $e^{-x^2}$, n'ont pas de primitive exprimable avec les fonctions connues ; c'est le cas de la courbe en cloche des statistiques."
+        objectif: "Approcher $\\int_0^1 e^{-x^2} \\, dx$ par la méthode des trapèzes, dans Excel et en Python."
+        outils: [excel, python]
+        entrees:
+          - "$f(x) = e^{-x^2}$ sur $[0, 1]$."
+        hypotheses:
+          - "La méthode des trapèzes converge quand $n$ grandit."
+        procedure:
+          - "Dans Excel : 0 ; 0,25 ; 0,5 ; 0,75 ; 1 en A1:A5, =EXP(-A1^2) en B1 recopié, puis =0,25*(B1/2+B2+B3+B4+B5/2)."
+          - |
+            ```python
+            from math import exp
+            h = 0.25
+            print(h * (exp(0) / 2 + exp(-0.25**2) + exp(-0.5**2) + exp(-0.75**2) + exp(-1) / 2))
+            ```
+        sorties:
+          - "$T_4 \\approx 0{,}74298$ ; avec $n = 1\\,000$, $0{,}74682$."
+        validation:
+          - "Les deux valeurs s'accordent à 0,004 près, comme prévu par la règle « erreur divisée par 4 »."
+        limites:
+          - "La méthode suppose une courbe sans saut brutal sur l'intervalle."
+      - titre: "Vérifier une dérivée par le calcul"
+        contexte: "Avant d'utiliser une formule de dérivée dans un modèle, on la contrôle numériquement."
+        objectif: "Vérifier $(\\ln x)' = \\frac{1}{x}$ en $x = 2$ par la différence centrée."
+        outils: [excel, python]
+        entrees:
+          - "$f(x) = \\ln x$, $x = 2$, $h = 0{,}001$."
+        hypotheses:
+          - "Un petit $h$ approche bien la limite."
+        procedure:
+          - "Calculer $\\frac{\\ln 2{,}001 - \\ln 1{,}999}{0{,}002}$ ; dans Excel : =(LN(2,001)-LN(1,999))/0,002."
+          - "Comparer avec $\\frac{1}{2} = 0{,}5$."
+        sorties:
+          - "$0{,}50000004$ environ."
+        validation:
+          - "L'écart avec $0{,}5$ est de l'ordre de $10^{-8}$."
+        limites:
+          - "Un $h$ trop petit fait apparaître des erreurs d'arrondi de l'ordinateur."
+  synthese_references:
+    memo:
+      - "$f'(a) = \\lim_{h \\to 0} \\frac{f(a + h) - f(a)}{h}$ : pente de la tangente."
+      - "$(x^n)' = n \\times x^{n-1}$ ; $(e^x)' = e^x$ ; $(\\ln x)' = \\frac{1}{x}$ ; $(u + v)' = u' + v'$."
+      - "Tangente : $y = f'(a) \\times (x - a) + f(a)$ ; extremum : $f'(a) = 0$ et changement de signe."
+      - "Primitive de $x^n$ : $\\frac{x^{n+1}}{n+1}$ ($n \\neq -1$) ; de $\\frac{1}{x}$ : $\\ln x$."
+      - "$\\int_a^b f = F(b) - F(a)$ ; valeur moyenne $\\frac{1}{b - a} \\times \\int_a^b f$ ; trapèzes si pas de primitive."
+    glossaire:
+      - {terme_fr: "Taux d'accroissement", terme_en: "Difference quotient", definition: "Pente de la corde entre deux points de la courbe."}
+      - {terme_fr: "Dérivée", terme_en: "Derivative", definition: "Limite du taux d'accroissement : pente de la courbe en un point."}
+      - {terme_fr: "Tangente", terme_en: "Tangent line", definition: "Droite qui touche la courbe en un point avec la même pente."}
+      - {terme_fr: "Primitive", terme_en: "Antiderivative", definition: "Fonction F dont la dérivée est f."}
+      - {terme_fr: "Intégrale", terme_en: "Integral", definition: "Aire sous la courbe entre deux bornes."}
+      - {terme_fr: "Valeur moyenne", terme_en: "Average value", definition: "Intégrale divisée par la longueur de l'intervalle."}
+      - {terme_fr: "Méthode des trapèzes", terme_en: "Trapezoidal rule", definition: "Approximation d'une intégrale par des trapèzes de même largeur."}
+    maitrise:
+      - "Je sais calculer une dérivée par la limite du taux d'accroissement sur un exemple."
+      - "Je sais dériver puissances, exponentielle, logarithme et leurs sommes."
+      - "Je sais écrire une tangente et trouver un minimum."
+      - "Je sais trouver une primitive et calculer une intégrale."
+      - "Je sais approcher une intégrale par la méthode des trapèzes."
+    references:
+      - {titre: "OpenStax, Calculus Volume 1, chapitres 3 à 5 (manuel libre)", detail: "Dérivées, extremums, intégrales, théorème fondamental.", url: "https://openstax.org/details/books/calculus-volume-1"}
+      - {titre: "SOA, examen P (Probability)", detail: "Lois continues : les intégrales à chaque question.", url: "https://www.soa.org/education/exam-req/edu-exam-p-detail/"}
+      - {titre: "SOA, examen FM (Financial Mathematics)", detail: "Sensibilités : des dérivées.", url: "https://www.soa.org/education/exam-req/edu-exam-fm-detail/"}
 
 etapes:
+  - type: quiz
+    titre: "Test de positionnement"
+    minutes: 3
+    intro: "Trois questions pour vérifier les bases utiles à la séance. Une erreur ? Lis l'explication, elle suffit pour continuer."
+    questions:
+      - q: "Quelle est la pente de la droite qui passe par (1 ; 2) et (3 ; 8) ?"
+        options: ["3", "6", "1/3"]
+        reponse: 0
+        pourquoi:
+          rappel: >-
+            La pente est la variation de $y$ divisée par la variation de $x$ (module M02).
+          formule: |-
+            a = \frac{8 - 2}{3 - 1} = \frac{6}{2} = 3
+          exemple: >-
+            Quand $x$ avance de 1, $y$ gagne 3.
+          piege: >-
+            6 oublie de diviser par l'écart des $x$ ; 1/3 inverse le rapport.
+      - q: "Que vaut x³ × x² ?"
+        options: ["x⁵", "x⁶", "2x⁵"]
+        reponse: 0
+        pourquoi:
+          rappel: >-
+            Même base : on additionne les exposants (module M02).
+          formule: |-
+            x^3 \times x^2 = x^{3+2} = x^5
+          exemple: >-
+            Pour $x = 2$ : $8 \times 4 = 32 = 2^5$.
+          piege: >-
+            $x^6$ multiplie les exposants ; le facteur 2 de $2x^5$ n'existe pas.
+      - q: "Quelle est l'aire d'un triangle de base 4 et de hauteur 6 ?"
+        options: ["12", "24", "10"]
+        reponse: 0
+        pourquoi:
+          rappel: >-
+            L'aire d'un triangle est la moitié de celle du rectangle qui l'entoure.
+          formule: |-
+            \frac{4 \times 6}{2} = 12
+          exemple: >-
+            Le rectangle de 4 sur 6 a une aire de 24 ; le triangle en prend la moitié.
+          piege: >-
+            24 oublie de diviser par 2 ; 10 additionne la base et la hauteur.
+
   - type: rappel
     titre: "Le rappel"
     minutes: 10
@@ -118,31 +382,116 @@ etapes:
 
   - type: code
     titre: "À toi de coder"
-    minutes: 6
+    minutes: 15
     intro: >-
-      Écris le corps des trois fonctions, sans IA. <code>f</code> est une fonction Python : appelle-la avec
-      <code>f(x)</code>. Les tests doivent tous passer.
+      Tu vas faire calculer par Python la dérivée d'un polynôme, une dérivée approchée et une intégrale par la méthode
+      des trapèzes. Si tu n'as jamais codé, lis d'abord le mode d'emploi ci-dessous : tout ce dont tu as besoin y est.
+      Écris sans IA ; les indices sont là si tu bloques.
     fichier: exercices/math_03/s01_calcul.py
+    enonce:
+      - p: >-
+          Chez Actu-Basics Assurance, une entreprise fictive, le coût d'un modèle (en milliers) suit
+          $f(x) = 3 \times x^2 - 4 \times x + 1$ (étape « À la main ») :
+      - donnees:
+          entetes: ['$x$', '0', '1', '2']
+          lignes: [['$f(x)$', '1', '0', '5']]
+      - p: >-
+          En Python, un polynôme $a_0 + a_1 \times x + a_2 \times x^2$ s'écrit par la liste de ses coefficients
+          <code>[a0, a1, a2]</code> : ici <code>[1, -4, 3]</code>. Une fonction peut aussi s'écrire en une ligne avec
+          <code>lambda</code> : <code>f = lambda x: 3 * x ** 2 - 4 * x + 1</code>, puis <code>f(2)</code> vaut 5.
+    fonctions:
+      - signature: "poly_derivative(coeffs)"
+        role: "Calcule les coefficients de la dérivée d'un polynôme."
+        recoit: "<code>coeffs</code>, la liste $[a_0, a_1, a_2, \\dots]$."
+        renvoie: "La liste $[a_1, 2 \\times a_2, 3 \\times a_3, \\dots]$ : le terme $a_k \\times x^k$ devient $k \\times a_k \\times x^{k-1}$."
+        exemple: "<code>poly_derivative([1, -4, 3])</code> renvoie <code>[-4, 6]</code>, soit $-4 + 6 \\times x$."
+      - signature: "derivative_numeric(f, x, h=1e-5)"
+        role: "Approche $f'(x)$ par la différence centrée."
+        recoit: "Une fonction <code>f</code>, un point <code>x</code> et un petit pas <code>h</code> (par défaut $10^{-5}$)."
+        renvoie: "Le nombre $\\frac{f(x + h) - f(x - h)}{2 \\times h}$."
+        exemple: "<code>derivative_numeric(f, 2)</code> renvoie presque <code>8</code>."
+      - signature: "integral_trapezoid(f, a, b, n)"
+        role: "Approche $\\int_a^b f(x) \\, dx$ par $n$ trapèzes de même largeur."
+        recoit: "Une fonction <code>f</code>, les bornes <code>a</code> et <code>b</code>, et le nombre de pas <code>n</code>."
+        renvoie: "Le nombre $T_n$ de la fiche."
+        exemple: "<code>integral_trapezoid(f, 0, 2, 1000)</code> renvoie presque <code>2</code>."
+    exemple:
+      texte: >-
+        Deux fonctions proches, entièrement résolues : la valeur d'un polynôme en un point, à partir de ses coefficients,
+        et la somme des rectangles à gauche, une approximation d'intégrale plus grossière que les trapèzes.
+      python: |
+        def poly_value(coeffs, x):
+            """Valeur de a0 + a1 x + a2 x^2 + ... au point x."""
+            total = 0
+            for k, a in enumerate(coeffs):   # k = 0, 1, 2... et a = coefficient de x**k
+                total = total + a * x ** k
+            return total
+
+        def riemann_left(f, a, b, n):
+            """Somme de n rectangles de largeur h, de hauteur f au bord gauche."""
+            h = (b - a) / n
+            total = 0
+            for i in range(n):               # i = 0, 1, ..., n - 1
+                total = total + f(a + i * h)
+            return h * total
+
+        print(poly_value([1, -4, 3], 2))                 # 5 : f(2)
+        print(riemann_left(lambda x: x ** 2, 0, 2, 4))   # 1.75
+        print(riemann_left(lambda x: x ** 2, 0, 2, 1000))  # 2.6626... proche de 8/3
+      explication:
+        - "<code>enumerate(coeffs)</code> donne à la fois la position <code>k</code> et le coefficient <code>a</code> : $1 \\times 2^0 - 4 \\times 2^1 + 3 \\times 2^2 = 1 - 8 + 12 = 5$."
+        - "<code>range(n)</code> parcourt 0, 1, …, $n - 1$ ; <code>range(1, n)</code> parcourt 1, …, $n - 1$, ce qui sert pour les points intérieurs des trapèzes."
+        - "Une fonction se passe en argument comme un nombre : <code>riemann_left</code> appelle <code>f(a + i * h)</code> sans savoir quelle courbe elle reçoit."
+        - "Avec 4 rectangles à gauche on trouve 1,75, loin de $\\frac{8}{3} \\approx 2{,}667$ ; les trapèzes donnent 2,75 avec le même nombre de pas, bien plus près."
     depart: |
       def poly_derivative(coeffs):
-          """[a0, a1, a2, ...] of a0 + a1 x + a2 x^2 + ... -> coefficients of the derivative."""
-          raise NotImplementedError
+          """Coefficients [a0, a1, a2, ...] of a0 + a1 x + a2 x^2 + ... -> coefficients of its derivative."""
+          raise NotImplementedError   # efface cette ligne et écris ton calcul
 
       def derivative_numeric(f, x, h=1e-5):
-          """Central difference (f(x + h) - f(x - h)) / (2h)."""
-          raise NotImplementedError
+          """Central difference (f(x + h) - f(x - h)) / (2h), close to f'(x)."""
+          raise NotImplementedError   # efface cette ligne et écris ton calcul
 
       def integral_trapezoid(f, a, b, n):
-          """Trapezoid rule with n equal steps between a and b."""
-          raise NotImplementedError
+          """Trapezoid rule with n equal steps between a and b, close to the integral of f from a to b."""
+          raise NotImplementedError   # efface cette ligne et écris ton calcul
     tests:
       - {nom: 'La dérivée de 1 − 4x + 3x² est −4 + 6x', expr: "poly_derivative([1, -4, 3]) == [-4, 6]"}
       - {nom: 'La dérivée approchée de f en 2 vaut 8', expr: "abs(derivative_numeric(lambda x: 3 * x ** 2 - 4 * x + 1, 2) - 8) < 1e-6"}
       - {nom: 'L’intégrale de f entre 0 et 2 vaut 2', expr: "abs(integral_trapezoid(lambda x: 3 * x ** 2 - 4 * x + 1, 0, 2, 1000) - 2) < 1e-5"}
       - {nom: 'Un seul trapèze suffit pour une droite : l’intégrale de x entre 0 et 3 vaut 4,5', expr: "abs(integral_trapezoid(lambda x: x, 0, 3, 1) - 4.5) < 1e-12"}
+    indices:
+      - "<code>poly_derivative</code> : parcours <code>enumerate(coeffs)</code> comme dans <code>poly_value</code>, saute <code>k = 0</code> (la constante disparaît) et ajoute <code>k * a</code> à une liste avec <code>resultat.append(k * a)</code>."
+      - "<code>derivative_numeric</code> tient en une ligne : <code>(f(x + h) - f(x - h)) / (2 * h)</code>, avec les parenthèses."
+      - "<code>integral_trapezoid</code> : pars de <code>riemann_left</code> ; commence le total à <code>(f(a) + f(b)) / 2</code>, puis ajoute les points intérieurs avec <code>range(1, n)</code>."
+    solution:
+      python: |
+        def poly_derivative(coeffs):
+            """Coefficients [a0, a1, a2, ...] of a0 + a1 x + a2 x^2 + ... -> coefficients of its derivative."""
+            resultat = []
+            for k, a in enumerate(coeffs):
+                if k > 0:
+                    resultat.append(k * a)
+            return resultat
+
+        def derivative_numeric(f, x, h=1e-5):
+            """Central difference (f(x + h) - f(x - h)) / (2h), close to f'(x)."""
+            return (f(x + h) - f(x - h)) / (2 * h)
+
+        def integral_trapezoid(f, a, b, n):
+            """Trapezoid rule with n equal steps between a and b, close to the integral of f from a to b."""
+            h = (b - a) / n
+            total = (f(a) + f(b)) / 2
+            for i in range(1, n):
+                total = total + f(a + i * h)
+            return h * total
+      explication:
+        - "<code>poly_derivative([1, -4, 3])</code> : la constante 1 disparaît, $-4 \\times x$ donne $1 \\times (-4) = -4$, $3 \\times x^2$ donne $2 \\times 3 = 6$."
+        - "<code>derivative_numeric</code> : pour un polynôme de degré 2, la différence centrée est exacte, à l'arrondi près : on trouve 8."
+        - "<code>integral_trapezoid</code> : les deux bords comptent pour moitié, les points intérieurs entièrement, comme dans $T_n$. Pour une droite, un seul trapèze donne l'aire exacte : $3 \\times \\frac{0 + 3}{2} = 4{,}5$."
 
   - type: vocabulaire
-    titre: "Vocabulary"
+    titre: "Vocabulaire anglais"
     minutes: 1
     intro: "Clique sur une carte : le terme anglais et une phrase d'entretien d'embauche."
     cartes:
