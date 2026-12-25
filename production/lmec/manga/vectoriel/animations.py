@@ -4245,3 +4245,7 @@ ANIMATIONS.update(ANALYSE)
 from non_reponse import NON_REPONSE  # noqa: E402  (non-réponse, calage, grappes, poids de réplication : fichier à part)
 
 ANIMATIONS.update(NON_REPONSE)
+
+from adequation import ADEQUATION  # noqa: E402  (tests d'adéquation : fichier à part)
+
+ANIMATIONS.update(ADEQUATION)
