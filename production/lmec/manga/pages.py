@@ -497,10 +497,16 @@ def page_exercice(d: dict, lg: str) -> Plan:
         y0 = yd + 130
     lignes = d["lignes"]
     pas = min(170, (A[3] - 70 - y0) // max(1, len(lignes)))
-    els, droite = _lignes_calcul(p, lg, lignes, 80, y0, pas, 1300, d.get("taille", 76))
+    for _ in range(2):          # carte du résultat sous la dernière ligne et hors de la case : on resserre les lignes
+        els, droite = _lignes_calcul(p, lg, lignes, 80, y0, pas, 1300, d.get("taille", 76))
+        yr = y0 + (len(lignes) - 1) * pas
+        carte = _carte_resultat(lg, d["resultat"], droite, yr, A[2] - 30, (len(p.repliques) - 1, 0.85), 76)
+        deborde = carte.pos[1] + carte.sprite.height / 2 - (A[3] - 15)
+        if deborde <= 0 or len(lignes) < 2:
+            break
+        pas -= int(deborde / (len(lignes) - 1)) + 1
     p.elements += els
-    yr = y0 + (len(lignes) - 1) * pas
-    p.elements.append(_carte_resultat(lg, d["resultat"], droite, yr, A[2] - 30, (len(p.repliques) - 1, 0.85), 76))
+    p.elements.append(carte)
     return p
 
 

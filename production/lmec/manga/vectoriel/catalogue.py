@@ -935,3 +935,7 @@ ANIMATIONS.update(ADEQUATION)
 from .catalogue_mortalite import MORTALITE  # noqa: E402  (mortalité : fichier à part)
 
 ANIMATIONS.update(MORTALITE)
+
+from .catalogue_assurances import ASSURANCES  # noqa: E402  (assurances vie : fichier à part)
+
+ANIMATIONS.update(ASSURANCES)
