@@ -438,7 +438,7 @@ def test_site_bilingue(tmp_path, monkeypatch):
     for sid in [s for _, _, s in seances(charger_parcours())]:
         fr = (tmp_path / "site" / sid / "index.html").read_text(encoding="utf-8")
         en = (tmp_path / "site" / "en" / sid / "index.html").read_text(encoding="utf-8")
-        assert '<html lang="fr">' in fr and '<html lang="en">' in en
+        assert '<html lang="fr" data-parcours=' in fr and '<html lang="en" data-parcours=' in en
         assert f'href="../../en/{sid}/index.html"' in fr and f'href="../../../{sid}/index.html"' in en
         for page, base in ((fr, "../../"), (en, "../../../")):
             assert f'hreflang="fr" href="{base}{sid}/index.html"' in page

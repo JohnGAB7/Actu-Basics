@@ -1009,3 +1009,71 @@ details.reference-fold > summary:focus-visible{outline:3px solid var(--data);out
 }
 /* The seven sheet tabs wrap onto a second line instead of hiding the last ones (JG, 24/12/2026). */
 .reference-tabs{flex-wrap:wrap;overflow:visible;row-gap:6px}
+
+/* ---------- Identité visuelle de chaque parcours (JG, 25/12/2026) : même structure, design propre ----------
+   html[data-parcours] porte le nom du parcours. Chaque parcours change son accent (liens, puces, boutons), le fond de
+   son bandeau d'accueil et son image d'accueil (hero_visuel). L'actuariat garde la nuit et l'or de référence. */
+:root[data-parcours]{--accent:#D6A94D;--accent-ink:#1A0E00;--accent-soft:#E7C878;--hero-bg:var(--night);--hero-motif:none}
+:root[data-parcours] .hero{background:var(--hero-bg);background-image:var(--hero-motif)}
+:root[data-parcours] .hero h1 em{color:var(--accent)}
+:root[data-parcours] .cta{background:var(--accent);color:var(--accent-ink)}
+:root[data-parcours] .hero-step-n{color:var(--accent-soft)}
+
+/* Excel : vert tableur, quadrillage de cellules, barre de formule. */
+:root[data-parcours="excel"]{--data:#18794A;--data-soft:#E2F2E8;--accent:#3CCB7F;--accent-ink:#03200F;--accent-soft:#8BE3B3;
+  --hero-bg:#082317;--hero-motif:linear-gradient(rgba(140,227,179,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(140,227,179,.07) 1px,transparent 1px);
+  --night:#082317;--night-2:#0F3322}
+:root[data-parcours="excel"] .hero{background-size:96px 30px,96px 30px}
+:root[data-parcours="excel"][data-theme="dark"]{--data:#5DD69B;--data-soft:#0E2A1C;--paper:#06140D;--surface:#0B1F15;--line:#1A3a28}
+@media (prefers-color-scheme:dark){:root[data-parcours="excel"]:not([data-theme="light"]){--data:#5DD69B;--data-soft:#0E2A1C;--paper:#06140D;--surface:#0B1F15;--line:#1A3a28}}
+:root[data-parcours="excel"] .brand-copy small,:root[data-parcours="excel"] .eyebrow{letter-spacing:.14em}
+:root[data-parcours="excel"] .mono,:root[data-parcours="excel"] code{font-variant-numeric:tabular-nums}
+
+/* Statistique : bleu sarcelle, histogramme. */
+:root[data-parcours="statistique"]{--data:#0B7F8C;--data-soft:#DDF1F3;--accent:#4FD1C5;--accent-ink:#022A27;--accent-soft:#9BE7DF;--hero-bg:#05222A;--night:#05222A}
+:root[data-parcours="statistique"][data-theme="dark"]{--data:#5BC8D3;--data-soft:#0C2A30}
+/* Probabilités : violet, arbre de probabilités. */
+:root[data-parcours="probabilites"]{--data:#5B45B0;--data-soft:#ECE8F8;--accent:#B39DFF;--accent-ink:#170B3A;--accent-soft:#D3C7FF;--hero-bg:#140E33;--night:#140E33}
+:root[data-parcours="probabilites"][data-theme="dark"]{--data:#A994F5;--data-soft:#1E1740}
+/* Mathématiques : corail, papier millimétré et tangente. */
+:root[data-parcours="mathematiques"]{--data:#B4522A;--data-soft:#F8E8DF;--accent:#F49B6C;--accent-ink:#2A0E02;--accent-soft:#F8C3A5;--hero-bg:#26130B;--night:#26130B}
+:root[data-parcours="mathematiques"][data-theme="dark"]{--data:#F2A07A;--data-soft:#2E1A10}
+
+/* Image d'accueil « tableur » (Excel). */
+.hero-visual[data-visuel="tableur"]{justify-content:flex-start;gap:16px}
+.xl-sheet{border:1px solid rgba(140,227,179,.28);border-radius:12px;overflow:hidden;background:#0C2B1D;box-shadow:0 18px 50px rgba(0,0,0,.35)}
+.xl-fx{display:flex;align-items:center;gap:10px;padding:9px 12px;border-bottom:1px solid rgba(140,227,179,.2);background:#0F3424;font-size:.8rem}
+.xl-name{padding:3px 8px;border:1px solid rgba(140,227,179,.3);border-radius:5px;color:#BFEFD3;font-size:.72rem}
+.xl-fx-ico{font:italic 600 .85rem var(--f-display);color:#8BE3B3}
+.xl-fx-f{color:#EAFBF1;font-size:.8rem}
+.xl-grid{display:grid;grid-template-columns:30px repeat(4,minmax(0,1fr));font-size:.76rem}
+.xl-grid>span{padding:7px 8px;border-right:1px solid rgba(140,227,179,.12);border-bottom:1px solid rgba(140,227,179,.12);color:#D8F3E3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.xl-corner,.xl-col,.xl-row{background:#123B29;color:#8FBFA4 !important;text-align:center;font:500 .68rem var(--f-mono)}
+.xl-head{color:#FFFFFF !important;font-weight:600}
+.xl-num{text-align:right;font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.xl-sel{position:relative;outline:2px solid #3CCB7F;outline-offset:-2px;background:rgba(60,203,127,.14);color:#FFFFFF !important;font-weight:600}
+.xl-sel::after{content:"";position:absolute;right:-3px;bottom:-3px;width:7px;height:7px;background:#3CCB7F;border:1px solid #082317}
+.xl-tabs{display:flex;gap:2px;padding:6px 8px 0;background:#0F3424;border-top:1px solid rgba(140,227,179,.2);flex-wrap:wrap}
+.xl-tab{padding:6px 10px;font-size:.72rem;color:#9CC8AE;border-radius:6px 6px 0 0}
+.xl-tab b{color:#8BE3B3;font-weight:500;margin-right:4px}
+.xl-tab-on{background:#0C2B1D;color:#FFFFFF;box-shadow:inset 0 -2px 0 #3CCB7F}
+
+/* Images d'accueil en SVG (statistique, probabilités, mathématiques). */
+.hv-svg{width:100%;height:auto;margin:18px 0 10px}
+.hv-grid line{stroke:rgba(255,255,255,.08);stroke-width:1}
+.hv-bars rect{fill:var(--accent);opacity:.78}
+.hv-curve{fill:none;stroke:var(--accent-soft);stroke-width:2.4;stroke-linecap:round}
+.hv-mean{stroke:#FFFFFF;stroke-dasharray:4 4;opacity:.6}
+.hv-edges path{fill:none;stroke:var(--accent);stroke-width:2;opacity:.85}
+.hv-nodes circle{fill:var(--hero-bg);stroke:var(--accent-soft);stroke-width:2}
+.hv-txt{font:500 11px var(--f-mono);fill:var(--on-night-muted)}
+.hv-txt text{font:500 11px var(--f-mono);fill:var(--on-night-muted)}
+.hv-paper .hv-grid line{stroke:rgba(244,155,108,.10)}
+.hv-axes line{stroke:rgba(255,255,255,.45);stroke-width:1.2}
+.hv-tangent{stroke:#FFFFFF;stroke-width:1.2;stroke-dasharray:5 4;opacity:.7}
+.hv-pt{fill:var(--accent);stroke:#fff;stroke-width:1.5}
+.hv-steps{display:flex;flex-wrap:wrap;gap:8px 18px;margin-bottom:14px;font-size:.82rem;color:var(--on-night)}
+.hv-steps b{color:var(--accent-soft);font-weight:500;margin-right:4px}
+/* Excel, pages intérieures : un quadrillage de feuille très léger et des références de cellules en vert. */
+:root[data-parcours="excel"] body{background-image:linear-gradient(rgba(24,121,74,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(24,121,74,.045) 1px,transparent 1px);background-size:96px 30px}
+:root[data-parcours="excel"] :not(pre)>code{background:var(--data-soft);color:var(--data);border:1px solid color-mix(in srgb,var(--data) 22%,transparent)}
