@@ -489,7 +489,7 @@ def page_exercice(d: dict, lg: str) -> Plan:
     for i in range(n):                                   # compte à rebours : n, …, 1, une seconde chacun
         p.elements.append(Element(E.sfx(str(n - i), 240, couleur=E.OR, angle=0), (740, 690), (0, 1.0, 0.1 + i), "pop", 0.2,
                                   fin=(0, 1.0, 0.95 + i), son="tic"))
-    y0 = 520
+    y0 = max(520, 320 + enonce.height // 2 + 70)      # première ligne de la correction jamais sous l'énoncé
     if d.get("donnees"):            # données chiffrées en formule (les symboles ∩, ∣… n'existent pas dans la police BD)
         f = formule(tr(d["donnees"], lg), 1300, 100, 70)
         yd = max(450, 320 + enonce.height // 2 + 15 + f.height // 2)      # jamais sous l'énoncé
