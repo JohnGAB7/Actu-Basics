@@ -4,7 +4,7 @@ id: a0/s01
 module: a0
 titre: "Risque, contrat d'assurance et prime pure"
 en: "Risk, the insurance contract and the pure premium"
-duree: 30
+duree: 45
 
 actu_basics:
   # Vidéo manga « Parcours actuariel 1 » d'Actu-Basics (DEC-086 : une vidéo par séance du site).
@@ -16,7 +16,272 @@ actu_basics:
     - {id: "iHH4TR42QbQ", langue: fr, titre: "Actuaire : le métier et la prime pure, cours et exercices", duree: "15:31", sortie: "2026-12-20T10:00:00+01:00"}
     - {id: "WPfvlFGR11A", langue: en, titre: "What do actuaries do? Pure premium explained, with exercises", duree: "16:45", sortie: "2026-12-20T16:00:00+01:00"}
 
+fiche:
+  statut: prete
+  vue_ensemble:
+    question: "Comment fixer aujourd'hui le prix d'un risque qui ne s'est pas encore produit ?"
+    pourquoi: "L'assureur encaisse la prime avant de connaître le coût des sinistres : c'est l'inversion du cycle de production. Pour que ce prix soit juste, l'actuaire calcule le coût moyen attendu, la prime pure, puis ajoute les frais et la marge. Franchises et plafonds modifient ce coût. Tout le reste du parcours (probabilités, statistique, mathématiques financières, provisions) affine cette idée simple, interrogée dès l'examen P de la SOA."
+    objectifs:
+      - "Décrire le métier d'actuaire et les éléments d'un contrat d'assurance."
+      - "Calculer une prime pure comme espérance du coût annuel des sinistres."
+      - "Calculer le paiement de l'assureur avec une franchise et un plafond."
+      - "Passer de la prime pure à la prime commerciale avec des chargements."
+      - "Expliquer pourquoi la mutualisation rend le coût moyen prévisible."
+    prerequis:
+      - "Pourcentages et multiplication par une probabilité, comme $5 \\% \\times 400$."
+      - "Notion de moyenne."
+      - "Aucune connaissance en programmation : l'exercice de code commence par un mode d'emploi."
+    carte:
+      - "Contrat : prime certaine contre prestation incertaine."
+      - "Prime pure : $\\Pi = \\sum_k p_k \\times c_k$."
+      - "Franchise : $(X - d)_+$ ; plafond : $\\min(X, L)$."
+      - "Prime commerciale : $P = \\frac{\\Pi}{1 - \\theta}$."
+      - "Mutualisation : beaucoup de contrats, coût moyen stable."
+    duree_minutes: 45
+  cours_complet:
+    sections:
+      - titre: "1. Le métier d'actuaire et le contrat d'assurance"
+        contenu: "L'actuaire mesure en argent des événements incertains : décès, accident, longévité, baisse des taux. Avec les probabilités, la statistique et la finance, il fixe les primes, les provisions (l'argent mis de côté pour payer les sinistres futurs) et le capital qu'une assurance, une caisse de retraite ou une banque doit détenir. Au Canada et aux États-Unis, le titre s'obtient par les examens de la SOA (vie, santé, retraite) ou de la CAS (dommages), puis l'adhésion à l'Institut canadien des actuaires. Un contrat d'assurance échange une somme certaine, la prime, payée d'avance, contre une prestation incertaine, versée si un événement couvert se produit. Il précise la garantie (ce qui est couvert), les exclusions, la durée, la franchise (la part que l'assuré garde à sa charge) et souvent un plafond. En clair : l'assuré achète la certitude, l'assureur porte l'incertitude."
+        formules:
+          - formule: "\\text{prime certaine, payée d'avance} \\;\\longleftrightarrow\\; \\text{prestation incertaine, payée plus tard}"
+            explication: "Le prix est fixé avant de connaître le coût : c'est l'inversion du cycle de production."
+      - titre: "2. La prime pure, une espérance"
+        contenu: "Définition. Soit $S$ le coût annuel des sinistres d'un contrat. Si au plus un sinistre peut survenir dans l'année, de coût $c_k$ avec la probabilité $p_k$ (et aucun sinistre avec la probabilité $1 - \\sum_k p_k$, de coût 0), la prime pure est l'espérance de $S$ : $\\Pi = \\mathbb{E}[S] = \\sum_k p_k \\times c_k$. Le terme « aucun sinistre » vaut $0 \\times (1 - \\sum p_k) = 0$ et disparaît. Pourquoi l'espérance ? Sur $n$ contrats semblables, environ $n \\times p_k$ ont le sinistre $k$ ; le coût total est proche de $\\sum_k n \\times p_k \\times c_k$, et le coût par contrat, de $\\sum_k p_k \\times c_k$. Exemple : un vélo a 5 % de risque d'être volé, valeur 400 € : $\\Pi = 0{,}05 \\times 400 = 20$ €. En clair : la prime pure est ce que coûte un contrat en moyenne, sans frais ni marge."
+        formules:
+          - formule: "\\Pi = \\mathbb{E}[S] = \\sum_k p_k \\times c_k"
+            explication: "Smartphone : $0{,}06 \\times 150 + 0{,}02 \\times 600 = 9 + 12 = 21$ €."
+      - titre: "3. Franchise et plafond"
+        contenu: "Définitions. Avec une franchise $d$, l'assureur paie la part du sinistre $X$ qui dépasse $d$, et rien si le sinistre est plus petit : $(X - d)_+ = \\max(X - d, 0)$. Avec un plafond $L$, il paie au plus $L$ : $\\min(X, L)$. Les deux ensemble : $\\min((X - d)_+, L)$. Effet sur la prime pure : on remplace chaque coût $c_k$ par le paiement réel de l'assureur, puis on refait $\\sum_k p_k \\times \\text{paiement}_k$. Une franchise retire les petits sinistres et rabote les autres : la prime baisse, et l'assuré est incité à la prudence. Exemple : franchise de 100 €, sinistres de 80 € et de 250 € : paiements $\\max(-20, 0) = 0$ € et $150$ €. Erreur fréquente : un paiement négatif n'existe pas, l'assuré ne rembourse jamais l'assureur."
+        formules:
+          - formule: "(X - d)_+ = \\max(X - d, 0) \\qquad \\min(X, L)"
+            explication: "Smartphone avec une franchise de 50 € : $0{,}06 \\times 100 + 0{,}02 \\times 550 = 6 + 11 = 17$ €."
+      - titre: "4. De la prime pure à la prime commerciale"
+        contenu: "Définition. La prime commerciale $P$, payée par l'assuré, ajoute à la prime pure des chargements pour les frais (acquisition, gestion) et la marge. Si les chargements représentent une part $\\theta$ de la prime commerciale, $P = \\Pi + \\theta \\times P$. On isole $P$ : $P - \\theta \\times P = \\Pi$, soit $P \\times (1 - \\theta) = \\Pi$, donc $P = \\frac{\\Pi}{1 - \\theta}$. Contrôle : les chargements valent $\\theta \\times P$ et $P - \\theta \\times P$ redonne $\\Pi$. Piège : appliquer $\\theta$ à la prime pure, $\\Pi \\times (1 + \\theta)$, donne un prix trop bas, car les chargements ne feraient plus $\\theta$ de la prime commerciale. Exemple : $\\Pi = 30$ €, $\\theta = 25$ % : $P = 30 / 0{,}75 = 40$ €, chargements $10$ €."
+        formules:
+          - formule: "P = \\Pi + \\theta \\times P \\iff P = \\frac{\\Pi}{1 - \\theta}"
+            explication: "Avec $\\Pi = 17$ € et $\\theta = 20$ % : $P = 17 / 0{,}80 = 21{,}25$ €."
+      - titre: "5. La mutualisation"
+        contenu: "Un seul contrat de smartphone coûte 0 €, 150 € ou 600 € dans l'année : impossible de prévoir. Sur un portefeuille de $n$ contrats indépendants, le coût total attendu est $n \\times \\Pi$, et le coût moyen par contrat se rapproche de $\\Pi$ quand $n$ grandit : c'est la loi des grands nombres, que tu démontreras dans le module A2. Exemple : 2 000 contrats à $\\Pi_{50} = 17$ € donnent $2\\,000 \\times 17 = 34\\,000$ € de sinistres attendus ; environ $2\\,000 \\times 0{,}06 = 120$ écrans et $2\\,000 \\times 0{,}02 = 40$ vols. La mutualisation ne supprime pas le risque d'une mauvaise année : l'assureur garde du capital pour les écarts. En clair : l'assurance transforme beaucoup de petits risques imprévisibles en un coût global prévisible."
+        formules:
+          - formule: "\\text{sinistres attendus du portefeuille} = n \\times \\Pi"
+            explication: "Plus $n$ est grand, plus le coût moyen par contrat est proche de $\\Pi$."
+  methodes:
+    methodes:
+      - titre: "Calculer une prime pure"
+        quand_utiliser: "Un contrat avec au plus un sinistre par an et quelques coûts possibles."
+        etapes:
+          - "Lister les sinistres possibles avec leur probabilité $p_k$ et leur coût $c_k$."
+          - "Multiplier chaque probabilité par son coût."
+          - "Additionner : $\\Pi = \\sum_k p_k \\times c_k$."
+        controles:
+          - "$\\Pi$ est plus petite que le plus gros coût possible."
+        erreurs:
+          - "Prendre le coût d'un sinistre au lieu de son coût moyen ; oublier un type de sinistre."
+      - titre: "Appliquer une franchise et un plafond"
+        quand_utiliser: "Le contrat ne rembourse pas tout le sinistre."
+        etapes:
+          - "Pour chaque coût, calculer $\\max(c_k - d, 0)$."
+          - "Appliquer le plafond : $\\min(\\text{paiement}, L)$."
+          - "Refaire la prime pure avec ces paiements."
+        controles:
+          - "Aucun paiement n'est négatif ni au-dessus du plafond."
+        erreurs:
+          - "Retirer la franchise de la prime au lieu de chaque sinistre : $21 - 50$ n'a aucun sens."
+      - titre: "Calculer une prime commerciale"
+        quand_utiliser: "Les chargements sont donnés en part de la prime commerciale."
+        etapes:
+          - "Écrire $P = \\Pi + \\theta \\times P$."
+          - "Calculer $P = \\frac{\\Pi}{1 - \\theta}$."
+          - "Contrôler : $P - \\theta \\times P = \\Pi$."
+        controles:
+          - "$P$ est plus grand que $\\Pi \\times (1 + \\theta)$."
+        erreurs:
+          - "Calculer $\\Pi \\times (1 + \\theta)$."
+  exemples_guides:
+    exemples:
+      - titre: "Exemple 1 · Prime pure d'une assurance vélo"
+        enonce: "Chez Actu-Basics Assurance, une entreprise fictive, un vélo a chaque année 3 % de risque de vol (coût 500 €) et 10 % de risque de dommage (coût 120 €), au plus un sinistre par an. Calcule la prime pure."
+        raisonnement:
+          - "Vol : $0{,}03 \\times 500 = 15$ €."
+          - "Dommage : $0{,}10 \\times 120 = 12$ €."
+          - "$\\Pi = 15 + 12 = 27$ €."
+        resultat: "$\\Pi = 27$ €."
+        interpretation: "Sur 1 000 vélos, l'assureur s'attend à environ $27\\,000$ € de sinistres."
+        controles:
+          - "27 € est bien plus petit que 500 €, le plus gros sinistre."
+      - titre: "Exemple 2 · Avec une franchise"
+        enonce: "Même vélo, franchise de 100 €. Calcule la nouvelle prime pure."
+        raisonnement:
+          - "Vol : $\\max(500 - 100, 0) = 400$ € ; dommage : $\\max(120 - 100, 0) = 20$ €."
+          - "$\\Pi_{100} = 0{,}03 \\times 400 + 0{,}10 \\times 20 = 12 + 2 = 14$ €."
+          - "La franchise fait baisser la prime de $27 - 14 = 13$ €."
+        resultat: "$\\Pi_{100} = 14$ €."
+        interpretation: "Les dommages, petits et fréquents, sont presque effacés par la franchise."
+        controles:
+          - "Chaque paiement a baissé d'au plus 100 €."
+      - titre: "Exemple 3 · La prime commerciale"
+        enonce: "Avec $\\Pi_{100} = 14$ € et des chargements égaux à 30 % de la prime commerciale, calcule $P$."
+        raisonnement:
+          - "$P = \\frac{14}{1 - 0{,}30} = \\frac{14}{0{,}70} = 20$ €."
+          - "Chargements : $0{,}30 \\times 20 = 6$ €."
+          - "Contrôle : $20 - 6 = 14$ €."
+        resultat: "$P = 20$ €."
+        interpretation: "Le calcul erroné $14 \\times 1{,}30 = 18{,}20$ € laisserait des chargements de 4,20 €, seulement 23 % de la prime."
+        controles:
+          - "$20 > 18{,}20$."
+  exercices_corriges:
+    exercices:
+      - titre: "Exercice 1 · Une prime pure"
+        niveau: fondamental
+        enonce: "Un ordinateur portable a chaque année 4 % de risque de casse (coût 300 €) et 1 % de risque de vol (coût 900 €). Calcule la prime pure."
+        corrige:
+          - "Casse : $0{,}04 \\times 300 = 12$ €."
+          - "Vol : $0{,}01 \\times 900 = 9$ €."
+          - "$\\Pi = 21$ €."
+        feedback: "Le vol, rare mais cher, pèse presque autant que la casse."
+      - titre: "Exercice 2 · Franchise"
+        niveau: fondamental
+        enonce: "Franchise de 75 €. Combien l'assureur paie-t-il pour des sinistres de 40 €, 120 € et 500 € ?"
+        corrige:
+          - "$\\max(40 - 75, 0) = 0$ €."
+          - "$\\max(120 - 75, 0) = 45$ €."
+          - "$\\max(500 - 75, 0) = 425$ €."
+        feedback: "Un sinistre sous la franchise ne coûte rien à l'assureur."
+      - titre: "Exercice 3 · Franchise et plafond"
+        niveau: intermediaire
+        enonce: "Même franchise de 75 € et plafond de 400 €. Combien l'assureur paie-t-il pour le sinistre de 500 € ? Et pour celui de 120 € ?"
+        corrige:
+          - "500 € : après franchise $425$ €, puis $\\min(425, 400) = 400$ €."
+          - "120 € : après franchise $45$ €, et $\\min(45, 400) = 45$ €."
+          - "La franchise s'applique d'abord, le plafond ensuite."
+        feedback: "Le plafond ne touche que les gros sinistres."
+      - titre: "Exercice 4 · Chargements"
+        niveau: intermediaire
+        enonce: "a) $\\Pi = 45$ €, chargements de 25 % de la prime commerciale : que vaut $P$ ? b) Une prime commerciale de 50 € correspond à une prime pure de 40 € : quelle part $\\theta$ représentent les chargements ?"
+        corrige:
+          - "a) $P = 45 / 0{,}75 = 60$ €."
+          - "b) $1 - \\theta = \\frac{40}{50} = 0{,}8$, donc $\\theta = 0{,}2$, soit 20 %."
+          - "Contrôle b) : $0{,}2 \\times 50 = 10$ € et $50 - 10 = 40$ €."
+        feedback: "La part des chargements se lit toujours par rapport à la prime commerciale."
+      - titre: "Exercice 5 · Type examen : assurance habitation"
+        niveau: avance
+        enonce: "Chez Actu-Basics Assurance, une entreprise fictive, un contrat habitation a chaque année 8 % de risque de dégât des eaux (1 500 €) et 0,5 % de risque d'incendie (40 000 €), au plus un sinistre par an. Franchise : 300 €. Chargements : 25 % de la prime commerciale. a) Prime pure sans franchise. b) Prime pure avec franchise. c) Prime commerciale. d) Sinistres attendus pour 5 000 contrats."
+        corrige:
+          - "a) $0{,}08 \\times 1\\,500 + 0{,}005 \\times 40\\,000 = 120 + 200 = 320$ €."
+          - "b) $0{,}08 \\times 1\\,200 + 0{,}005 \\times 39\\,700 = 96 + 198{,}50 = 294{,}50$ €."
+          - "c) $294{,}50 / 0{,}75 \\approx 392{,}67$ € ; d) $5\\,000 \\times 294{,}50 = 1\\,472\\,500$ €."
+        feedback: "L'incendie, très rare, pèse plus que les dégâts des eaux : c'est typique des risques graves, et c'est pour eux que l'assureur garde du capital."
+  applications_labs:
+    applications:
+      - titre: "Tarifer un portefeuille dans Excel et en Python"
+        contexte: "Actu-Basics Assurance, une entreprise fictive, tarife son assurance smartphone."
+        objectif: "Calculer prime pure, prime avec franchise et prime commerciale, puis le coût attendu du portefeuille."
+        outils: [excel, python]
+        entrees:
+          - "Probabilités 6 % et 2 % en B2:C2, coûts 150 € et 600 € en B3:C3, franchise 50 €, chargements 20 %, 2 000 contrats."
+        hypotheses:
+          - "Au plus un sinistre par contrat et par an ; contrats indépendants."
+        procedure:
+          - "Dans Excel : =SOMMEPROD(B2:C2;B3:C3) donne 21 ; en B4:C4, =MAX(B3-50;0) recopié ; =SOMMEPROD(B2:C2;B4:C4) donne 17 ; =17/(1-0,2) donne 21,25."
+          - |
+            ```python
+            p, c = [0.06, 0.02], [150, 600]
+            pure = sum(pk * ck for pk, ck in zip(p, c))
+            pure50 = sum(pk * max(ck - 50, 0) for pk, ck in zip(p, c))
+            print(pure, pure50, pure50 / (1 - 0.2), 2000 * pure50)
+            ```
+        sorties:
+          - "21 € ; 17 € ; 21,25 € ; 34 000 € de sinistres attendus."
+        validation:
+          - "Mêmes valeurs qu'à l'étape « À la main »."
+        limites:
+          - "En réalité, plusieurs sinistres par an sont possibles : on le traite dans le module A2."
+      - titre: "Choisir une franchise"
+        contexte: "Un client hésite entre trois franchises pour son smartphone."
+        objectif: "Voir comment la prime pure baisse quand la franchise monte."
+        outils: [sans-code, excel]
+        entrees:
+          - "Franchises 0 €, 50 € et 100 € ; mêmes probabilités et coûts."
+        hypotheses:
+          - "Les probabilités ne changent pas avec la franchise."
+        procedure:
+          - "0 € : 21 € ; 50 € : 17 €."
+          - "100 € : $0{,}06 \\times 50 + 0{,}02 \\times 500 = 3 + 10 = 13$ €."
+        sorties:
+          - "21 €, 17 € et 13 € de prime pure."
+        validation:
+          - "Chaque palier de 50 € de franchise retire $50 \\times (0{,}06 + 0{,}02) = 4$ €, tant que les sinistres dépassent la franchise."
+        limites:
+          - "Une franchise élevée peut décourager de déclarer les petits sinistres, ce qui change les probabilités observées."
+  synthese_references:
+    memo:
+      - "Contrat : prime certaine payée d'avance contre prestation incertaine."
+      - "$\\Pi = \\mathbb{E}[S] = \\sum_k p_k \\times c_k$."
+      - "Franchise : $(X - d)_+ = \\max(X - d, 0)$ ; plafond : $\\min(X, L)$."
+      - "$P = \\frac{\\Pi}{1 - \\theta}$, jamais $\\Pi \\times (1 + \\theta)$ quand $\\theta$ est une part de $P$."
+      - "Portefeuille : $n \\times \\Pi$ de sinistres attendus ; la mutualisation stabilise le coût moyen."
+    glossaire:
+      - {terme_fr: "Actuaire", terme_en: "Actuary", definition: "Spécialiste qui mesure en argent les risques futurs."}
+      - {terme_fr: "Sinistre", terme_en: "Claim", definition: "Événement couvert qui donne lieu à un paiement."}
+      - {terme_fr: "Prime pure", terme_en: "Pure premium", definition: "Coût moyen attendu des sinistres d'un contrat."}
+      - {terme_fr: "Prime commerciale", terme_en: "Gross premium", definition: "Prime pure plus les chargements, payée par l'assuré."}
+      - {terme_fr: "Franchise", terme_en: "Deductible", definition: "Part de chaque sinistre laissée à la charge de l'assuré."}
+      - {terme_fr: "Plafond", terme_en: "Policy limit", definition: "Montant maximal payé par l'assureur pour un sinistre."}
+      - {terme_fr: "Mutualisation", terme_en: "Risk pooling", definition: "Regrouper beaucoup de risques pour rendre le coût moyen prévisible."}
+    maitrise:
+      - "Je sais décrire le métier d'actuaire et un contrat d'assurance."
+      - "Je sais calculer une prime pure."
+      - "Je sais appliquer une franchise et un plafond."
+      - "Je sais calculer une prime commerciale à partir de chargements."
+      - "Je sais expliquer la mutualisation."
+    references:
+      - {titre: "Klugman, Panjer et Willmot, Loss Models, chapitres 3 et 8", detail: "Prime pure, franchises et plafonds."}
+      - {titre: "SOA, examen P (Probability)", detail: "Espérance d'un sinistre, franchises : questions de type examen.", url: "https://www.soa.org/education/exam-req/edu-exam-p-detail/"}
+      - {titre: "Institut canadien des actuaires", detail: "Le titre d'actuaire au Canada et les normes de pratique.", url: "https://www.cia-ica.ca/"}
+
 etapes:
+  - type: quiz
+    titre: "Test de positionnement"
+    minutes: 3
+    intro: "Trois questions pour vérifier les bases utiles à la séance. Une erreur ? Lis l'explication, elle suffit pour continuer."
+    questions:
+      - q: "Que vaut 5 % de 400 ?"
+        options: ["20", "80", "2"]
+        reponse: 0
+        pourquoi:
+          rappel: >-
+            Prendre 5 %, c'est multiplier par $\frac{5}{100} = 0{,}05$.
+          formule: |-
+            0{,}05 \times 400 = 20
+          exemple: >-
+            10 % de 400, c'est 40 ; 5 %, la moitié : 20.
+          piege: >-
+            80 prend 20 % ; 2 divise par 200.
+      - q: "Un jeu rapporte 10 € avec la probabilité 0,3, et rien sinon. Quel est le gain moyen par partie ?"
+        options: ["3 €", "10 €", "5 €"]
+        reponse: 0
+        pourquoi:
+          rappel: >-
+            Le gain moyen est la somme des gains multipliés par leur probabilité.
+          formule: |-
+            0{,}3 \times 10 + 0{,}7 \times 0 = 3
+          exemple: >-
+            Sur 100 parties, on gagne environ 30 fois 10 €, soit 300 €, donc 3 € par partie.
+          piege: >-
+            10 € est le gain quand on gagne, pas le gain moyen ; 5 € fait comme si les deux issues étaient également probables.
+      - q: "Que vaut 30 divisé par 0,75 ?"
+        options: ["40", "22,5", "37,5"]
+        reponse: 0
+        pourquoi:
+          rappel: >-
+            Diviser par $0{,}75 = \frac{3}{4}$, c'est multiplier par $\frac{4}{3}$.
+          formule: |-
+            \frac{30}{0{,}75} = 30 \times \frac{4}{3} = 40
+          exemple: >-
+            Contrôle : $40 \times 0{,}75 = 30$.
+          piege: >-
+            22,5 multiplie par 0,75 ; 37,5 multiplie par 1,25.
+
   - type: video
     titre: "La vidéo de la séance"
     minutes: 15
@@ -140,29 +405,108 @@ etapes:
 
   - type: code
     titre: "À toi de coder"
-    minutes: 6
-    intro: "Écris le corps des trois fonctions, sans IA. Les tests doivent tous passer."
+    minutes: 15
+    intro: >-
+      Tu vas faire calculer par Python une prime pure, le paiement après franchise et une prime commerciale. Si tu n'as
+      jamais codé, lis d'abord le mode d'emploi ci-dessous : tout ce dont tu as besoin y est. Écris sans IA ; les indices
+      sont là si tu bloques.
     fichier: exercices/a0/s01_prime.py
+    enonce:
+      - p: >-
+          Actu-Basics Assurance, une entreprise fictive, couvre des smartphones pour un an, au plus un sinistre par an
+          (étape « À la main ») :
+      - donnees:
+          entetes: ['Sinistre', 'Écran cassé', 'Vol ou perte totale']
+          lignes: [['$p_k$', '0,06', '0,02'], ['$c_k$ (€)', '150', '600']]
+      - p: >-
+          En Python, les probabilités et les coûts s'écrivent comme deux listes : <code>[0.06, 0.02]</code> et
+          <code>[150, 600]</code>, avec un point décimal. <code>max(a, b)</code> renvoie le plus grand des deux nombres.
+    fonctions:
+      - signature: "pure_premium(probabilities, amounts)"
+        role: "Calcule la prime pure $\\sum_k p_k \\times c_k$."
+        recoit: "Deux listes de même longueur : les probabilités $p_k$ et les coûts $c_k$."
+        renvoie: "Le nombre $\\sum_k p_k \\times c_k$."
+        exemple: "<code>pure_premium([0.06, 0.02], [150, 600])</code> renvoie <code>21.0</code>."
+      - signature: "pay_after_deductible(amount, deductible)"
+        role: "Calcule ce que l'assureur paie pour un sinistre avec une franchise."
+        recoit: "Le montant du sinistre <code>amount</code> et la franchise <code>deductible</code>."
+        renvoie: "Le nombre $\\max(X - d, 0)$."
+        exemple: "<code>pay_after_deductible(150, 50)</code> renvoie <code>100</code> ; <code>pay_after_deductible(30, 50)</code> renvoie <code>0</code>."
+      - signature: "gross_premium(pure, loading)"
+        role: "Calcule la prime commerciale quand les chargements sont une part de celle-ci."
+        recoit: "La prime pure <code>pure</code> et la part des chargements <code>loading</code> (0.20 pour 20 %)."
+        renvoie: "Le nombre $\\frac{\\Pi}{1 - \\theta}$."
+        exemple: "<code>gross_premium(17, 0.20)</code> renvoie <code>21.25</code>."
+    exemple:
+      texte: >-
+        Deux fonctions proches, entièrement résolues : le nombre moyen de sinistres d'un portefeuille, $\sum_k n \times p_k$,
+        et le paiement avec un plafond, $\min(X, L)$.
+      python: |
+        def expected_claims(n, probabilities):
+            """Nombre moyen de sinistres sur n contrats : n * (p1 + p2 + ...)."""
+            total = 0
+            for p in probabilities:     # p prend tour à tour chaque probabilité
+                total = total + n * p
+            return total
+
+        def pay_with_limit(amount, limit):
+            """Paiement de l'assureur avec un plafond : min(amount, limit)."""
+            return min(amount, limit)
+
+        print(expected_claims(2000, [0.06, 0.02]))  # 160.0 : 120 écrans et 40 vols
+        print(pay_with_limit(500, 400))             # 400
+        print(pay_with_limit(120, 400))             # 120
+        for p, c in zip([0.06, 0.02], [150, 600]):  # zip parcourt les deux listes ensemble
+            print(p, c)
+      explication:
+        - "La boucle <code>for p in probabilities</code> ajoute un terme par type de sinistre : $2\\,000 \\times 0{,}06 + 2\\,000 \\times 0{,}02 = 120 + 40 = 160$."
+        - "<code>min(a, b)</code> renvoie le plus petit des deux nombres : c'est le plafond. <code>max</code> fait l'inverse : c'est la franchise."
+        - "<code>zip(liste1, liste2)</code> fournit les paires (0.06, 150) puis (0.02, 600) : exactement les paires $(p_k, c_k)$ de la prime pure."
+        - "Chaque fonction se termine par <code>return</code>, qui renvoie le résultat à qui l'a appelée."
     depart: |
       def pure_premium(probabilities, amounts):
           """Expected annual claim cost: sum of p_k * c_k (at most one claim a year)."""
-          raise NotImplementedError
+          raise NotImplementedError   # efface cette ligne et écris ton calcul
 
       def pay_after_deductible(amount, deductible):
           """Amount paid by the insurer for one claim: max(amount - deductible, 0)."""
-          raise NotImplementedError
+          raise NotImplementedError   # efface cette ligne et écris ton calcul
 
       def gross_premium(pure, loading):
           """Gross premium P when loadings are a share `loading` of P: pure / (1 - loading)."""
-          raise NotImplementedError
+          raise NotImplementedError   # efface cette ligne et écris ton calcul
     tests:
       - {nom: 'La prime pure du smartphone vaut 21 €', expr: "abs(pure_premium([0.06, 0.02], [150, 600]) - 21) < 1e-9"}
       - {nom: 'La franchise ne donne jamais un paiement négatif', expr: "pay_after_deductible(150, 50) == 100 and pay_after_deductible(30, 50) == 0"}
       - {nom: 'Avec une franchise de 50 €, la prime pure vaut 17 €', expr: "abs(pure_premium([0.06, 0.02], [pay_after_deductible(150, 50), pay_after_deductible(600, 50)]) - 17) < 1e-9"}
       - {nom: 'Avec 20 % de chargements, la prime commerciale vaut 21,25 €', expr: "abs(gross_premium(17, 0.20) - 21.25) < 1e-9"}
+    indices:
+      - "<code>pure_premium</code> : pars d'un total à 0 et parcours <code>zip(probabilities, amounts)</code> ; à chaque tour, ajoute <code>p * c</code>."
+      - "<code>pay_after_deductible</code> tient en une ligne avec <code>max</code>, comme <code>pay_with_limit</code> avec <code>min</code>."
+      - "<code>gross_premium</code> : <code>pure / (1 - loading)</code>, avec les parenthèses."
+    solution:
+      python: |
+        def pure_premium(probabilities, amounts):
+            """Expected annual claim cost: sum of p_k * c_k (at most one claim a year)."""
+            total = 0
+            for p, c in zip(probabilities, amounts):
+                total = total + p * c
+            return total
+
+        def pay_after_deductible(amount, deductible):
+            """Amount paid by the insurer for one claim: max(amount - deductible, 0)."""
+            return max(amount - deductible, 0)
+
+        def gross_premium(pure, loading):
+            """Gross premium P when loadings are a share `loading` of P: pure / (1 - loading)."""
+            return pure / (1 - loading)
+      explication:
+        - "<code>pure_premium([0.06, 0.02], [150, 600])</code> : $0{,}06 \\times 150 + 0{,}02 \\times 600 = 9 + 12 = 21$."
+        - "<code>pay_after_deductible(30, 50)</code> : $\\max(-20, 0) = 0$, jamais négatif."
+        - "<code>gross_premium(17, 0.20)</code> : $17 / 0{,}80 = 21{,}25$. Sans parenthèses, <code>pure / 1 - loading</code> donnerait $17 - 0{,}2 = 16{,}8$."
 
   - type: vocabulaire
-    titre: "Vocabulary"
+    titre: "Vocabulaire anglais"
     minutes: 1
     intro: "Clique sur une carte : le terme anglais et une phrase d'entretien d'embauche."
     cartes:

@@ -405,23 +405,77 @@ etapes:
 
   - type: code
     titre: "À toi de coder"
-    minutes: 8
-    intro: "Écris le corps des trois fonctions, sans IA. Les tests doivent tous passer."
+    minutes: 15
+    intro: >-
+      Tu vas faire calculer par Python une prime pure avec franchise, la perte moyenne au-delà de la franchise pour une
+      loi exponentielle, puis la prime commerciale. Si tu n'as jamais codé, lis d'abord le mode d'emploi ci-dessous :
+      tout ce dont tu as besoin y est. Écris sans IA ; les indices sont là si tu bloques.
     fichier: exercices/a2/s06_prime.py
-    depart: |
-      import math
+    enonce:
+      - p: >-
+          Actu-Basics Assurance, une entreprise fictive, tarifie un contrat : fréquence de 5 %, sinistres exponentiels de
+          moyenne 2 000 €, franchise de 500 €, chargement de sécurité de 20 % et frais égaux à 25 % de la prime (étape
+          « À la main ») :
+      - donnees:
+          entetes: ['$E[N]$', '$\theta$', '$d$', '$\eta$', '$c$']
+          lignes: [['0,05', '2 000', '500', '0,2', '0,25']]
+      - p: >-
+          Elle assure aussi des téléphones : 2 % de chance par an d'un sinistre de 500 €. En Python, <code>max(a, b)</code>
+          renvoie le plus grand des deux nombres : <code>max(x - d, 0)</code> est la part d'un sinistre $x$ au-dessus de
+          la franchise $d$, notée $(x - d)_+$.
+    fonctions:
+      - signature: "pure_premium_deductible(freq, sev, d)"
+        role: "Calcule la prime pure avec une franchise $d$."
+        recoit: "La fréquence <code>freq</code>, la loi des montants <code>sev</code> en dictionnaire et la franchise <code>d</code>."
+        renvoie: "Le nombre $E[N] \\times E[(X - d)_+]$."
+        exemple: "<code>pure_premium_deductible(0.02, {500: 1.0}, 100)</code> renvoie <code>8.0</code>."
+      - signature: "exp_excess_mean(theta, d)"
+        role: "Calcule $E[(X - d)_+]$ pour un sinistre exponentiel de moyenne $\\theta$."
+        recoit: "<code>theta</code> et <code>d</code>."
+        renvoie: "Le nombre $\\theta \\times e^{-d/\\theta}$."
+        exemple: "<code>exp_excess_mean(2000, 500)</code> renvoie environ <code>1557.60</code>."
+      - signature: "gross_premium(pure, risk_loading, expense_ratio)"
+        role: "Calcule la prime commerciale à partir de la prime pure."
+        recoit: "La prime pure, le chargement $\\eta$ et la part des frais $c$."
+        renvoie: "Le nombre $P = \\frac{\\pi \\times (1 + \\eta)}{1 - c}$."
+        exemple: "<code>gross_premium(10, 0.2, 0.25)</code> renvoie <code>16.0</code>."
+    exemple:
+      texte: >-
+        Deux fonctions proches, entièrement résolues : ce que l'assureur paie sur un sinistre avec franchise, et la part
+        des sinistres que la franchise élimine (le « loss elimination ratio »).
+      python: |
+        def payment(x, d):
+            """Ce que paie l'assureur sur un sinistre x avec une franchise d."""
+            return max(x - d, 0)
 
+        def loss_elimination_ratio(sev, d):
+            """Part de la charge moyenne qui reste à l'assuré : E[min(X, d)] / E[X]."""
+            total = 0
+            kept = 0
+            for x, prob in sev.items():
+                total = total + x * prob
+                kept = kept + min(x, d) * prob   # min(x, d) : la part sous la franchise
+            return kept / total
+
+        print(payment(500, 100), payment(50, 100))               # 400 0
+        print(loss_elimination_ratio({50: 0.5, 300: 0.5}, 100))  # 0.4285... = 75 / 175
+      explication:
+        - "Un sinistre sous la franchise ne coûte rien à l'assureur : <code>max(50 - 100, 0) = 0</code>."
+        - "Chaque sinistre se partage en deux : $x = \\min(x, d) + (x - d)_+$. La prime pure avec franchise est donc la fréquence fois la moyenne de la deuxième part."
+        - "Pour l'exponentielle, un sinistre qui dépasse $d$ dépasse encore $d$ d'une quantité de même loi exponentielle (l'absence de mémoire, vue à la séance 3 de ce module) : $E[(X - d)_+] = P(X > d) \\times \\theta = e^{-d/\\theta} \\times \\theta$."
+        - "Pour la prime commerciale, les frais sont une part $c$ de la prime elle-même : $P = \\pi \\times (1 + \\eta) + c \\times P$, d'où $P \\times (1 - c) = \\pi \\times (1 + \\eta)$."
+    depart: |
       def pure_premium_deductible(freq, sev, d):
           """Pure premium with a deductible d; sev is a dict {amount: probability}."""
-          raise NotImplementedError
+          raise NotImplementedError   # efface cette ligne et écris ton calcul
 
       def exp_excess_mean(theta, d):
           """E[(X - d)+] for an exponential claim with mean theta."""
-          raise NotImplementedError
+          raise NotImplementedError   # efface cette ligne et écris ton calcul
 
       def gross_premium(pure, risk_loading, expense_ratio):
           """Gross premium: pure * (1 + risk_loading) / (1 - expense_ratio)."""
-          raise NotImplementedError
+          raise NotImplementedError   # efface cette ligne et écris ton calcul
     tests:
       - {nom: 'Téléphones sans franchise : 10 €', expr: "abs(pure_premium_deductible(0.02, {500: 1.0}, 0) - 10) < 1e-12"}
       - {nom: 'Avec une franchise de 100 € : 8 €', expr: "abs(pure_premium_deductible(0.02, {500: 1.0}, 100) - 8) < 1e-12"}
@@ -429,6 +483,35 @@ etapes:
       - {nom: 'Exponentielle : $E[(X - 500)_+] = 1\,557{,}60$', expr: "abs(exp_excess_mean(2000, 500) - 1557.60) < 0.005"}
       - {nom: 'Prime commerciale : 16 € pour les téléphones', expr: "abs(gross_premium(10, 0.2, 0.25) - 16) < 1e-12"}
       - {nom: 'Les frais représentent bien 25 % de la prime', expr: "abs(0.25 * gross_premium(77.88, 0.2, 0.25) - (gross_premium(77.88, 0.2, 0.25) - 77.88 * 1.2)) < 1e-9"}
+    indices:
+      - "<code>pure_premium_deductible</code> : boucle sur <code>sev.items()</code> en ajoutant <code>payment(x, d) * prob</code>, puis multiplie le total par <code>freq</code>."
+      - "<code>exp_excess_mean</code> : <code>theta * math.exp(-d / theta)</code>, avec <code>import math</code>."
+      - "<code>gross_premium</code> : la formule de la docstring, telle quelle."
+    solution:
+      python: |
+        import math
+
+        def payment(x, d):
+            return max(x - d, 0)
+
+        def pure_premium_deductible(freq, sev, d):
+            """Pure premium with a deductible d; sev is a dict {amount: probability}."""
+            mean_paid = 0
+            for x, prob in sev.items():
+                mean_paid = mean_paid + payment(x, d) * prob
+            return freq * mean_paid
+
+        def exp_excess_mean(theta, d):
+            """E[(X - d)+] for an exponential claim with mean theta."""
+            return theta * math.exp(-d / theta)
+
+        def gross_premium(pure, risk_loading, expense_ratio):
+            """Gross premium: pure * (1 + risk_loading) / (1 - expense_ratio)."""
+            return pure * (1 + risk_loading) / (1 - expense_ratio)
+      explication:
+        - "Téléphones : $0{,}02 \\times 500 = 10$ € sans franchise et $0{,}02 \\times 400 = 8$ € avec une franchise de 100 €."
+        - "<code>exp_excess_mean(2000, 500)</code> : $2\\,000 \\times e^{-0{,}25} \\approx 1\\,557{,}60$ €, donc $\\pi_d = 0{,}05 \\times 1\\,557{,}60 \\approx 77{,}88$ €."
+        - "<code>gross_premium(10, 0.2, 0.25)</code> : $10 \\times 1{,}2 / 0{,}75 = 16$ € ; les frais font $16 - 12 = 4$ €, soit bien 25 % de 16 €."
 
   - type: vocabulaire
     titre: "Vocabulary"
