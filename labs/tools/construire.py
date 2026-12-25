@@ -149,6 +149,7 @@ TXT = {
         "labs": "Parcours", "tous_labs": "Tous les parcours", "site_ab": "Site Actu-Basics", "theme": "Mode clair ou sombre",
         "retour_ab": "Retour à l'accueil du site Actu-Basics",
         "ressources_t": "Leçon complète", "ressource": "Ressource Actu-Basics", "ouvrir": "Ouvrir ↗",
+        "telecharger": "Télécharger ↓", "telecharger_d": "fichier Actu-Basics, données fictives",
     },
     "en": {
         "domaines": "Domains", "menu": "Domain menu", "compte": "My account", "confid": "Privacy",
@@ -168,6 +169,7 @@ TXT = {
         "labs": "Paths", "tous_labs": "All paths", "site_ab": "Actu-Basics website", "theme": "Light or dark mode",
         "retour_ab": "Back to the Actu-Basics home page",
         "ressources_t": "Full lesson", "ressource": "Actu-Basics resource", "ouvrir": "Open ↗",
+        "telecharger": "Download ↓", "telecharger_d": "Actu-Basics file, fictitious data",
     },
 }
 
@@ -562,7 +564,7 @@ def plan_parcours(parcours: dict, langue: str) -> str:
     for d in parcours["domaines"]:
         lignes = []
         for m in d["modules"]:
-            if not (m.get("seances") or m.get("videos_intro") or m.get("ressources")):
+            if not (m.get("seances") or m.get("videos_intro") or m.get("ressources") or m.get("fichiers")):
                 futurs.append((d, m))
                 continue
             n += 1
@@ -672,6 +674,18 @@ def page_module(d: dict, m: dict, infos: dict, langue: str) -> str:
             f'<span class="sea-n mono" aria-hidden="true">↗</span>'
             f'<span class="sea-c"><span class="sea-t">{e(titre)}</span><span class="sea-en">{t["ressource"]}</span></span>'
             f'<span class="sea-s"><span class="sea-x">{t["ouvrir"]}</span></span></a></li>')
+    # Files of the module served by Actu-Basics itself (JG, 25/12/2026: the Excel site lives in the path, no link out):
+    # exercise workbooks and data, copied from contenus/<lab>/fichiers/ to <lab>/fichiers/.
+    vers_fichiers = "../fichiers/" if langue == "fr" else "../../fichiers/"
+    for f in m.get("fichiers", []):
+        fic = f.get("fichier_en", f["fichier"]) if langue == "en" else f["fichier"]
+        titre = f.get("en", f["titre"]) if langue == "en" else f["titre"]
+        sorte = fic.rsplit(".", 1)[-1].upper()
+        intro.append(
+            f'<li><a class="sea sea-fichier" href="{vers_fichiers}{e(fic)}" download>'
+            f'<span class="sea-n mono" aria-hidden="true">↓</span>'
+            f'<span class="sea-c"><span class="sea-t">{e(titre)}</span><span class="sea-en">{sorte} · {t["telecharger_d"]}</span></span>'
+            f'<span class="sea-s"><span class="sea-x">{t["telecharger"]}</span></span></a></li>')
     bloc_intro = (f'<h2 class="eyebrow">{t["intro"]}</h2><ol class="seas">{"".join(intro)}</ol>'
                   f'<h2 class="eyebrow">{t["seances_t"]}</h2>') if intro else ""
     return (
@@ -720,6 +734,8 @@ def construire() -> None:
     shutil.copytree(SITE / "assets", SORTIE / "assets")
     shutil.copytree(SITE / "vendor", SORTIE / "assets" / "vendor")
     copier_logos(SORTIE / "assets" / "logos")
+    if (CONTENUS / "fichiers").is_dir():  # downloadable files of the path (workbooks, data)
+        shutil.copytree(CONTENUS / "fichiers", SORTIE / "fichiers", ignore=shutil.ignore_patterns("sources.yaml"))
     (SORTIE / "assets" / "config.js").write_text(
         "window.PA_CONFIG = " + json.dumps(config_supabase()) + ";\n", encoding="utf-8")
     g_seance = Template((SITE / "gabarits" / "seance.html").read_text(encoding="utf-8"))

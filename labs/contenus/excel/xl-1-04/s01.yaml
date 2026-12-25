@@ -1,0 +1,318 @@
+# Séance 1 du module E1.04 (Types de données et formats), Parcours Excel (JG, 25/12/2026 : le site Excel migré dans Actu-Basics).
+# Reprend la leçon F01-04 du dépôt Actu-Basics-Excel (courses/01-foundations), sa fiche mémo, son atelier et son quiz (data/assessments.json).
+# Fiche autonome au modèle du parcours actuariat. Exemple fictif ; les chiffres sont recalculés par tests/test_parcours_seances.py.
+id: xl-1-04/s01
+module: xl-1-04
+titre: Types de données et formats
+en: Data types and formats
+duree: 17
+fiche:
+  statut: prete
+  vue_ensemble:
+    question: Pourquoi 0,05 s'affiche-t-il 5 %, et pourquoi 5 au format Pourcentage donne-t-il 500 % ?
+    pourquoi: 'Le format change ce que tu vois, pas ce qu''Excel calcule. Un taux de remise mal saisi (5 au lieu de 0,05) multiplie un prix par cent fois trop : c''est l''une des erreurs les plus coûteuses d''un tableur. Distinguer valeur et affichage, c''est se protéger de ces erreurs.'
+    objectifs:
+    - Distinguer la valeur stockée et son affichage.
+    - Appliquer les formats Nombre, Monétaire, Pourcentage, Date et Texte.
+    - Saisir correctement un pourcentage et tenir compte des paramètres régionaux.
+    prerequis:
+    - 'Leçon 3 : saisir une valeur, un seul type de donnée par colonne.'
+    carte:
+    - Valeur stockée ≠ affichage.
+    - 'Pourcentage : affichage × 100 avec le signe %.'
+    - 0,05 → 5 % ; 5 → 500 %.
+    - 'Paramètres régionaux : virgule ou point, noms de fonctions.'
+    duree_minutes: 25
+  cours_complet:
+    sections:
+    - titre: '1. Valeur et affichage : définitions'
+      contenu: 'Une cellule contient une valeur (ou une formule). Son format de nombre détermine seulement la façon dont cette valeur est présentée. La valeur 0,15 peut s''afficher 0,15 ou 15 % : c''est la même valeur. Le format ne transforme pas le contenu en une autre valeur.'
+    - titre: 2. Les formats courants
+      contenu: 'Standard : Excel choisit l''affichage. Nombre : un nombre fixé de décimales. Monétaire : le montant avec un symbole, par exemple €. Pourcentage : la valeur multipliée par 100 à l''affichage, suivie de %. Date : une valeur de date présentée selon un motif, comme 05/01/2026. Texte : le contenu est lu comme du texte, utile pour un code postal qui commence par 0.'
+    - titre: 3. Le pourcentage, pas à pas
+      contenu: 'Une remise de 5 % vaut 5 / 100 = 0,05. Si tu saisis 0,05 puis appliques le format Pourcentage, Excel affiche 0,05 × 100 = 5 %. Si tu saisis 5 puis appliques le format, Excel affiche 5 × 100 = 500 % : la valeur stockée est 5, cent fois trop grande. Pour obtenir 5 %, saisis 5 % directement, ou 0,05 puis le format.'
+    - titre: 4. Les décimales affichées
+      contenu: 'Le format Nombre à deux décimales arrondit l''affichage, pas la valeur : 2,3456 s''affiche 2,35 mais un calcul utilise 2,3456. Ainsi, la cellule multipliée par 100 donne 234,56 et non 235.'
+    - titre: 5. Démonstration
+      contenu: 'Dans la feuille Ventes, sélectionne la colonne A et applique un format de date ; la colonne E, un format monétaire en euros ; la colonne F, le format Pourcentage. Compare l''affichage avant et après : les valeurs n''ont pas bougé, seule leur présentation a changé.'
+    - titre: 6. Paramètres régionaux et erreurs fréquentes
+      contenu: 'Selon la configuration, Excel utilise la virgule ou le point décimal et un séparateur d''arguments différent dans les formules ; les noms de fonctions peuvent aussi être traduits. Erreurs fréquentes : saisir 5 au lieu de 0,05 pour un taux ; croire qu''arrondir l''affichage arrondit la valeur ; perdre le 0 d''un code postal faute de format Texte.'
+  methodes:
+    methodes:
+    - titre: Saisir et formater un taux
+      quand_utiliser: Pour une remise, un taux d'intérêt, une part de marché.
+      etapes:
+      - 'Écrire le taux en fraction de 1 : 5 % = 5 / 100 = 0,05.'
+      - Saisir 0,05, ou 5 % directement.
+      - Appliquer le format Pourcentage.
+      controles:
+      - 'La barre de formule montre 0,05 ou 5 % : jamais 5.'
+      erreurs:
+      - 'Saisir 5 puis le format : 500 %.'
+  exemples_guides:
+    exemples:
+    - titre: Exemple 1 · 0,05 au format Pourcentage
+      enonce: Une cellule contient 0,05. Quel affichage donne le format Pourcentage ?
+      raisonnement:
+      - Le format multiplie l'affichage par 100.
+      - 0,05 × 100 = 5.
+      resultat: 5 %.
+      interpretation: 'La valeur stockée reste 0,05 : un calcul avec cette cellule utilise 0,05.'
+      controles:
+      - La barre de formule affiche 5 % et le calcul reste juste.
+    - titre: Exemple 2 · Le piège du 5
+      enonce: Tu saisis 5, puis tu appliques le format Pourcentage. Que lis-tu, et quel prix obtiens-tu en appliquant cette « remise » à 100 € ?
+      raisonnement:
+      - 'Affichage : 5 × 100 = 500 %.'
+      - 'Prix remisé : 100 × (1 − 5) = −400.'
+      resultat: 500 % et un prix négatif de −400 euros.
+      interpretation: Avec 0,05, le prix serait 100 × (1 − 0,05) = 95 €.
+      controles:
+      - Un taux de remise doit être compris entre 0 et 1.
+  exercices_corriges:
+    exercices:
+    - titre: Exercice 1 · Lire des affichages
+      niveau: fondamental
+      enonce: Quel affichage le format Pourcentage donne-t-il pour 0,15, pour 0,05 et pour 5 ?
+      corrige:
+      - 0,15 × 100 = 15 %.
+      - 0,05 × 100 = 5 %.
+      - 5 × 100 = 500 %.
+      feedback: 'Le format ne divise jamais par 100 : il multiplie l''affichage.'
+    - titre: Exercice 2 · Expliquer
+      niveau: intermediaire
+      enonce: Explique pourquoi une valeur 0,05 affichée 5 % n'est pas égale à une valeur 5 affichée 500 %.
+      corrige:
+      - Les valeurs stockées sont 0,05 et 5.
+      - '5 / 0,05 = 100 : la seconde est cent fois plus grande ; le format ne fait que les montrer.'
+      feedback: Compare toujours la barre de formule, pas l'affichage.
+    - titre: Exercice 3 · Type examen
+      niveau: intermediaire
+      enonce: Une cellule affiche 2,35 au format Nombre à deux décimales, mais contient 2,3456. Que donne cette cellule multipliée par 100 ?
+      corrige:
+      - 'Le calcul utilise la valeur stockée : 2,3456 × 100 = 234,56.'
+      - Pas 2,35 × 100 = 235.
+      feedback: L'arrondi d'affichage n'arrondit pas la valeur.
+  applications_labs:
+    applications:
+    - titre: Formater la feuille Ventes
+      contexte: La feuille Ventes contient des dates, des prix et des remises en valeurs brutes.
+      objectif: Rendre la feuille lisible sans changer une seule valeur.
+      entrees:
+      - 'Colonne A : dates ; colonne E : prix unitaires ; colonne F : remises (0,05, 0, 0,10…).'
+      hypotheses:
+      - Les remises sont stockées en fractions de 1.
+      procedure:
+      - 'Colonne A : format Date courte.'
+      - 'Colonne E : format Monétaire, en euros, deux décimales.'
+      - 'Colonne F : format Pourcentage.'
+      sorties:
+      - Une feuille où 0,05 s'affiche 5 % et 4,9 s'affiche 4,90 €.
+      validation:
+      - La barre de formule montre toujours les mêmes valeurs qu'avant.
+      limites:
+      - L'affichage du symbole et du séparateur dépend des paramètres régionaux.
+      outils:
+      - excel
+  synthese_references:
+    memo:
+    - Le format change l'affichage, jamais la valeur stockée.
+    - 'Pourcentage : 0,05 → 5 % ; 5 → 500 %.'
+    - Format Texte pour les identifiants qui commencent par 0.
+    glossaire:
+    - terme_fr: Format de nombre
+      terme_en: Number format
+      definition: Façon d'afficher une valeur.
+    - terme_fr: Monétaire
+      terme_en: Currency
+      definition: Montant avec symbole monétaire.
+    - terme_fr: Pourcentage
+      terme_en: Percentage
+      definition: Affichage × 100 avec %.
+    - terme_fr: Paramètres régionaux
+      terme_en: Regional settings
+      definition: Séparateurs et langue d'Excel.
+    maitrise:
+    - Je sais prévoir l'affichage d'une valeur au format Pourcentage et saisir un taux sans erreur de facteur 100.
+    references:
+    - titre: 'Parcours Excel, Niveau 1, leçon 4 : Types de données et formats'
+      detail: Vidéo du cours complet du Niveau 1 et classeur d'exercices
+    - titre: 'Microsoft, aide d''Excel : prise en main'
+      detail: Documentation officielle de Microsoft sur l'interface, la saisie et les formules
+      url: https://support.microsoft.com/excel
+etapes:
+- type: quiz
+  titre: Test de positionnement
+  minutes: 2
+  intro: 'Trois questions sur la leçon précédente. Une erreur ? Lis l''explication : elle suffit pour continuer.'
+  questions:
+  - q: Pourquoi faut-il placer l’unité dans l’en-tête plutôt que dans chaque valeur numérique ?
+    options:
+    - Pour conserver des valeurs numériques faciles à calculer
+    - Pour rendre les cellules plus colorées
+    - Pour empêcher les tris
+    reponse: 0
+    pourquoi:
+      rappel: Une colonne numérique reste numérique si l’unité est indiquée dans l’en-tête, par exemple Prix (€).
+      formule: \text{Prix (€)}
+      exemple: 'Prix (€) en en-tête, 4,90 en cellule : la somme fonctionne.'
+  - q: Pourquoi éviter les cellules fusionnées dans la zone d’une base de données ?
+    options:
+    - Elles compliquent le tri, le filtrage et l’analyse
+    - Elles rendent les calculs plus rapides
+    - Elles créent automatiquement des identifiants
+    reponse: 0
+    pourquoi:
+      rappel: Les cellules fusionnées perturbent la structure rectangulaire attendue par les outils de données.
+      formule: \text{fusion} \to \text{tri impossible}
+      exemple: Une cellule fusionnée sur deux lignes empêche Excel de trier ces lignes séparément.
+  - q: Quelle organisation est la plus adaptée à une base de ventes ?
+    options:
+    - Une colonne par caractéristique et une ligne par vente
+    - Une colonne par vente et une ligne par fichier
+    - Plusieurs caractéristiques mélangées dans chaque cellule
+    reponse: 0
+    pourquoi:
+      rappel: Chaque ligne représente une vente et chaque colonne une caractéristique de cette vente.
+      formule: \text{1 vente} = \text{1 ligne}
+      exemple: '9 ventes : 9 lignes de données sous la ligne d''en-têtes.'
+- type: rappel
+  titre: Le rappel
+  minutes: 6
+  blocs:
+  - p: <b>Définitions.</b> Une cellule stocke une <b>valeur</b> ; son <b>format de nombre</b> <i>(number format)</i> ne change que l'<b>affichage</b>. Le format <b>Pourcentage</b> <i>(Percentage)</i> affiche la valeur multipliée par 100, suivie de % ; le format <b>Monétaire</b> <i>(Currency)</i> ajoute un symbole ; le format <b>Texte</b> <i>(Text)</i> garde le contenu tel quel, zéros initiaux compris.
+  - p: 'En clair : 5 % vaut 0,05. Saisis 0,05 (ou 5 %) puis le format : affichage 5 %. Saisis 5 puis le format : affichage 500 %, et une valeur cent fois trop grande.'
+  - p: '<b>Exemple.</b> 0,15 au format Pourcentage : 0,15 × 100 = 15 %. Un prix 4,9 au format Monétaire : 4,90 €. Dans les deux cas, la barre de formule garde 0,15 et 4,9.'
+  - note: 'Erreur fréquente : croire qu''afficher deux décimales arrondit la valeur. 2,3456 affiché 2,35 reste 2,3456 dans les calculs.'
+  - sources:
+    - titre: Fiche autonome de la leçon 4
+      detail: 'Bouton « Fiche » en haut de la séance : le cours complet, les méthodes, les exemples et les exercices corrigés'
+- type: quiz
+  titre: Vérifie
+  minutes: 4
+  intro: Sept questions, issues du quiz de la leçon. Réponds sans relire le rappel.
+  questions:
+  - q: Une cellule contient 0,05 et son format est Pourcentage. Quel affichage obtient-on ?
+    options:
+    - 0,05 %
+    - 5 %
+    - 50 %
+    reponse: 1
+    pourquoi:
+      rappel: Le format pourcentage affiche 0,05 comme 5 %.
+      formule: \frac{5}{100} \to 5\,\%
+      exemple: 'Remise de Bruxelles, Classeur : 0,05 stocké, 5 % affiché.'
+      piege: 0,05 % serait 0,0005.
+  - q: Tu saisis 5 puis appliques le format Pourcentage. Quel affichage obtiens-tu ?
+    options:
+    - 5 %
+    - 50 %
+    - 500 %
+    reponse: 2
+    pourquoi:
+      rappel: La valeur 5 multipliée par 100 pour l’affichage donne 500 %.
+      formule: 5 \times 100 = 500
+      exemple: '5 saisi au lieu de 0,05 : l''affichage devient 500 %.'
+  - q: Le format d’une cellule modifie-t-il nécessairement la valeur stockée ?
+    options:
+    - Oui, toujours
+    - Non, il agit principalement sur l’affichage
+    - Seulement si la cellule est vide
+    reponse: 1
+    pourquoi:
+      rappel: Le format change la présentation, pas la valeur stockée elle-même.
+      formule: \text{format} \ne \text{valeur}
+      exemple: 0,05 au format Pourcentage reste 0,05 dans la barre de formule.
+  - q: Quel format convient généralement à un prix en euros ?
+    options:
+    - Monétaire
+    - Texte
+    - Pourcentage
+    reponse: 0
+    pourquoi:
+      rappel: Le format monétaire affiche le montant avec un symbole monétaire.
+      formule: \text{Monétaire} \to \text{€}
+      exemple: Le prix unitaire 4,9 s'affiche 4,90 € au format Monétaire.
+  - q: Pourquoi vérifier les paramètres régionaux avant de saisir des nombres ou formules ?
+    options:
+    - Les séparateurs et noms de fonctions peuvent varier
+    - Les cellules changent de couleur
+    - Les feuilles sont supprimées
+    reponse: 0
+    pourquoi:
+      rappel: La virgule, le point et certains noms de fonctions dépendent de la configuration.
+      formule: \text{virgule} \;|\; \text{point}
+      exemple: En français, Excel utilise la virgule décimale et le point-virgule entre les arguments ; en anglais, le point décimal et la virgule.
+  - q: Quel format convient le mieux à un montant en euros ?
+    options:
+    - Monétaire
+    - Pourcentage
+    - Texte
+    reponse: 0
+    pourquoi:
+      rappel: Le format monétaire affiche le montant avec le symbole de devise choisi.
+      formule: \text{Monétaire}
+      exemple: Un total de 1 250 s'affiche 1 250,00 € au format Monétaire.
+  - q: Une cellule contient 0,15. Que donne le format Pourcentage ?
+    options:
+    - 15 %
+    - 0,15 %
+    - 150 %
+    reponse: 0
+    pourquoi:
+      rappel: 'Le format Pourcentage multiplie l’affichage par 100 : 0,15 devient 15 %.'
+      formule: \frac{15}{100} \to 15\,\%
+      exemple: '0,15 × 100 = 15 : affichage 15 %.'
+      piege: 150 % viendrait de 1,5.
+- type: calcul
+  titre: À la main
+  minutes: 4
+  intro: 'Prévois l''affichage au format Pourcentage, puis un calcul. Donne, en nombre sans le signe % : (1) l''affichage de 0,05 ; (2) l''affichage de 5 ; (3) l''affichage de 0,15 ; (4) le résultat de la cellule qui contient 2,3456 (affichée 2,35) multipliée par 100.'
+  donnees:
+    entetes:
+    - Valeur stockée
+    - Format
+    lignes:
+    - - 0,05
+      - Pourcentage
+    - - '5'
+      - Pourcentage
+    - - 0,15
+      - Pourcentage
+    - - 2,3456
+      - Nombre, 2 décimales
+  champs:
+  - cle: a
+    libelle: (1) 0,05 au format Pourcentage
+    valeur: 5
+    tolerance: 0.01
+  - cle: b
+    libelle: (2) 5 au format Pourcentage
+    valeur: 500
+    tolerance: 0.01
+  - cle: c
+    libelle: (3) 0,15 au format Pourcentage
+    valeur: 15
+    tolerance: 0.01
+  - cle: d
+    libelle: (4) 2,3456 × 100
+    valeur: 234.56
+    tolerance: 0.005
+  solution: '(1) $0{,}05 \times 100 = 5$ : 5 %. $\quad$ (2) $5 \times 100 = 500$ : 500 %. $\quad$ (3) $0{,}15 \times 100 = 15$ : 15 %. $\quad$ (4) Le calcul utilise la valeur stockée : $2{,}3456 \times 100 = 234{,}56$, et non $2{,}35 \times 100 = 235$.'
+- type: vocabulaire
+  titre: Vocabulaire anglais
+  minutes: 1
+  intro: 'Clique sur une carte : le terme anglais et une phrase d''entretien d''embauche.'
+  cartes:
+  - - Format de nombre
+    - number format
+    - The number format changes the display, not the value.
+  - - Pourcentage
+    - percentage
+    - 'I applied Percentage format: 0.05 shows as 5%.'
+  - - Monétaire
+    - currency
+    - Prices use Currency format in euros.
+  - - Valeur stockée
+    - stored value
+    - The stored value is still 2.3456, even if it shows 2.35.
