@@ -107,6 +107,14 @@ EXEMPLES = {
                          "axe_x": {"min": 24, "max": 36, "pas": 2}, "axe_y": {"min": 20, "max": 80, "pas": 10}}, 5),
     "nettoyer_table": ({"colonnes": ["n", "x"], "lignes": [["1", "2"], ["2", "30"], ["3", "4"], ["1", "2"], ["4", "?"], ["5", "6"]],
                         "doublon": [0, 3], "corriger": {"ligne": 1, "colonne": 1, "valeur": "3"}, "manquante": 4}, 5),
+    "taylor_approche": ({"fonction": "exp", "ordres": [1, 2, 3], "x": 1, "axe_x": {"min": -2, "max": 2, "pas": 1},
+                         "axe_y": {"min": 0, "max": 6, "pas": 2}}, 5),
+    "aire_rectangles": ({"b": 3, "n": [3, 6, 12]}, 5),
+    "aire_substitution": ({"b": 2, "bandes": 8}, 4),
+    "domaine_tranches": ({"c": 2}, 4),
+    "jacobien_grille": ({"matrice": [[2, 1], [0, 1]], "axe_x": {"min": -1, "max": 4, "pas": 1}, "axe_y": {"min": -1, "max": 3, "pas": 1}}, 4),
+    "cases_polaires": ({"rayon": 4}, 4),
+    "cloche_aire": ({}, 4),
     "groupes_sur_droite": ({"groupes": [{"nom": "A", "x": [1, 3], "y": [15, 25]}, {"nom": "B", "x": [4, 8], "y": [30, 50]}],
                             "axe_x": {"min": 0, "max": 10, "pas": 2}, "axe_y": {"min": 0, "max": 60, "pas": 10}}, 4),
     "carres_normales": ({"valeurs": [1.2, -0.5, 2]}, 4),
@@ -273,6 +281,11 @@ def test_chaque_animation_a_un_exemple_et_un_nombre_d_etapes(nom):
     ("taille_efficace", {**EXEMPLES["taille_efficace"][0], "rho": 0}),
     ("jackknife", {**EXEMPLES["jackknife"][0], "noms": ["A", "B"]}),
     ("droite_prediction", {**EXEMPLES["droite_prediction"][0], "predire": 11}),
+    ("taylor_approche", {**EXEMPLES["taylor_approche"][0], "ordres": [2, 1]}),
+    ("taylor_approche", {**EXEMPLES["taylor_approche"][0], "x": 5}),
+    ("aire_rectangles", {"b": 3, "n": [6]}),
+    ("jacobien_grille", {**EXEMPLES["jacobien_grille"][0], "matrice": [[2, 1], [4, 2]]}),
+    ("jacobien_grille", {**EXEMPLES["jacobien_grille"][0], "matrice": [[9, 1], [0, 1]]}),
     ("droite_prediction", {**EXEMPLES["droite_prediction"][0], "extrapoler": 5}),
     ("carres_ecarts", {"valeurs": [5, 5, 5]}),
     ("bandes_ecart_type", {"series": [{"nom": "A", "valeurs": [6, 7, 30]}], "axe": {"min": 0, "max": 20, "pas": 5}}),
@@ -436,7 +449,7 @@ def test_correlation_curseur_a_exactement_le_r_annonce():
     faux = types.ModuleType("rendu_manim")
     for c in ("ALERTE", "BLANC", "BLEU", "CASE", "ENCRE", "GRIS", "OR"):
         setattr(faux, c, "#" + c)
-    noms = ("rendu_manim", "animations", "liaisons", "exploration", "sondages", "lois_echantillon", "densites", "sondage", "non_reponse")      # animations.py charge les autres modules
+    noms = ("rendu_manim", "animations", "liaisons", "exploration", "sondages", "lois_echantillon", "densites", "sondage", "analyse", "non_reponse")      # animations.py charge les autres modules
     avant = {n: sys.modules.pop(n, None) for n in noms}
     sys.modules["rendu_manim"] = faux
     sys.path.insert(0, str(dossier))

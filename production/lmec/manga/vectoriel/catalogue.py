@@ -902,6 +902,10 @@ from .catalogue_integrales import INTEGRALES  # noqa: E402  (Parcours mathémati
 
 ANIMATIONS.update(INTEGRALES)
 
+from .catalogue_analyse import ANALYSE  # noqa: E402  (Taylor, intégrales, changements de variables : fichier à part)
+
+ANIMATIONS.update(ANALYSE)
+
 from .catalogue_non_reponse import NON_REPONSE  # noqa: E402  (non-réponse, calage, grappes, poids de réplication : fichier à part)
 
 ANIMATIONS.update(NON_REPONSE)

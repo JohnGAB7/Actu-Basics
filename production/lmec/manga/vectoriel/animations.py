@@ -4117,6 +4117,10 @@ from integrales import INTEGRALES  # noqa: E402  (Parcours mathématiques 7 : fi
 
 ANIMATIONS.update(INTEGRALES)
 
+from analyse import ANALYSE  # noqa: E402  (Taylor, intégrales, changements de variables, jacobien : fichier à part)
+
+ANIMATIONS.update(ANALYSE)
+
 from non_reponse import NON_REPONSE  # noqa: E402  (non-réponse, calage, grappes, poids de réplication : fichier à part)
 
 ANIMATIONS.update(NON_REPONSE)

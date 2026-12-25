@@ -197,6 +197,13 @@ mieux qu'une image fixe (DEC-062), jamais pour décorer.
 | `masquage` | une valeur s'éloigne : la moyenne et le seuil « moyenne + 3 écarts-types » reculent devant elle, les limites à 1,5 écart interquartile restent fixes ; plafond du score z, racine de n − 1 | 4 | `valeurs`, `depart`, `arrivee`, `axe`, `unite` |
 | `correction_valeur` | une valeur fausse revient à sa place : la barre de la moyenne suit, celle de la médiane résiste | 4 | `valeurs` (les autres), `fausse`, `juste`, `axe` (dès 0), `unite` |
 | `boites_groupes` | deux à quatre boîtes à moustaches sur le même axe, moyennes en losanges, médianes et écarts interquartiles en colonne | nombre de séries + 1 (+ 1 avec `moyennes`) | `series` [{`nom`, `valeurs`}], `moyennes`, `axe`, `unite` |
+| `taylor_approche` | une fonction et ses polynômes de Taylor en 0, qui la suivent de plus en plus loin | nombre d'ordres + 2 | `fonction` (exp ou ln1p), `ordres` croissants, `x`, `loin`, `axe_x`, `axe_y` |
+| `aire_rectangles` | aire sous x², de 0 à `b`, par des rectangles de plus en plus fins | nombre de `n` + 2 | `b`, `n` (2 à 4 valeurs, de 2 à 60) |
+| `aire_substitution` | changement de variable u = x² : chaque bande d'aire se retrouve, égale, en u | 4 | `b`, `bandes` |
+| `domaine_tranches` | triangle 0 ≤ y ≤ x ≤ `c` balayé dans les deux ordres d'intégration | 4 | `c` |
+| `jacobien_grille` | grille déformée par une application linéaire ; le carré unité devient un parallélogramme | 4 | `matrice` [[a, b], [c, d]], `axe_x`, `axe_y` |
+| `cases_polaires` | cases (r, θ) égales qui deviennent des cases d'aire r dr dθ | 4 | `rayon` |
+| `cloche_aire` | aire sous exp(-x²/2), compteur, puis division par √2π | 4 | aucune |
 | `carres_ecarts` | chaque écart à la moyenne devient un vrai carré ; le carré moyen est la variance, son côté l'écart-type (division par n) | 5 | `valeurs` (2 à 6), `unite` |
 | `bandes_ecart_type` | une ou deux séries sur le même axe, avec la bande « moyenne plus ou moins un écart-type » | 1 + nombre de séries | `series` [{`nom`, `valeurs`}], `axe`, `unite` |
 | `changement_unite` | x, x + b et a·x sur le même axe : l'écart-type ne bouge pas, puis est multiplié | 3 | `valeurs`, `plus`, `fois`, `axe`, `unite` |
