@@ -1,0 +1,583 @@
+1
+00:00:03,000 --> 00:00:15,863
+Hello and welcome to Actu-Basics! In an imaginary city of ten thousand households, Andrea wants to know the average spending on transport. She interviews two hundred households.
+
+2
+00:00:16,163 --> 00:00:28,349
+Her first computation gives thirty-one thousand two hundred and fifty francs per month. Her second computation, with the same answers, gives twenty-six thousand francs. Only one of them is right.
+
+3
+00:00:28,649 --> 00:00:43,558
+In this episode, you will learn how to choose who to interview, and how much each answer weighs. By the end, you will solve a full exam question. Find the weights, estimate a mean, and compute its standard error.
+
+4
+00:00:44,558 --> 00:01:04,106
+This is the thirty-fifth episode of the statistics path. You need three ideas. The simple random sample, seen in video two. The variance, seen in video nine. And the standard error of a mean, sigma divided by the square root of n, seen in video thirty-three.
+
+5
+00:01:05,106 --> 00:01:07,711
+Here are the three chapters of this episode.
+
+6
+00:01:08,011 --> 00:01:13,333
+One, stratify. We split the population into groups, and we draw in every group.
+
+7
+00:01:13,633 --> 00:01:17,838
+Two, cluster. We draw a few groups, and we interview them in full.
+
+8
+00:01:18,138 --> 00:01:22,467
+Three, weight. We give each answer the right weight in the computation.
+
+9
+00:01:23,467 --> 00:01:36,620
+Chapter one. The city has three zones, the center, the suburbs and the outskirts. Andrea could draw her two hundred households at random in the whole city. But chance may well miss the small outskirts.
+
+10
+00:01:36,920 --> 00:01:47,437
+And that is where transport costs the most. So we will organize chance, without ever removing it. This organization is called a sampling design.
+
+11
+00:01:48,437 --> 00:02:03,267
+Definition. A sampling design is the rule, written in advance, that gives each possible sample its probability of being drawn. The inclusion probability of an individual is the probability that this individual is in the sample.
+
+12
+00:02:03,567 --> 00:02:19,544
+We write it pi sub i. It is not the number pi of the circle, it is only a letter. It must be strictly positive for every individual. With simple random sampling, everyone has the same chance, n divided by capital N.
+
+13
+00:02:20,544 --> 00:02:31,918
+Let us start with the simplest design. Andrea draws two hundred households out of ten thousand. So each one has two chances out of one hundred of being interviewed.
+
+14
+00:02:32,218 --> 00:02:47,429
+Suppose that the standard deviation of spending in the city is thirteen, in thousands of francs. The variance of the mean is thirteen squared divided by two hundred, which is one hundred and sixty-nine divided by two hundred, so zero point eight four five.
+
+15
+00:02:47,729 --> 00:03:02,211
+The standard error is the square root, about zero point nine two, so nine hundred and twenty francs. This formula holds if n is small compared with the population, which is the case here. Keep this number, we will try to do better.
+
+16
+00:03:03,211 --> 00:03:18,780
+Definition. Strata are groups that split the population. Each individual is in one stratum, and only one. Stratified sampling takes a simple random draw in every stratum, independently of the others.
+
+17
+00:03:19,080 --> 00:03:35,368
+To estimate the population mean, we compute the mean of each stratum, then we combine them with their shares. The share of stratum h is capital N sub h, divided by capital N. No stratum can be missed, that is the whole point.
+
+18
+00:03:36,368 --> 00:03:49,489
+Let us see this on a small city of one hundred households, arranged in ten blocks. Sixty in the center, in blue, thirty in the suburbs, in yellow, and ten in the outskirts, in orange. We will draw twenty of them.
+
+19
+00:03:49,789 --> 00:04:04,636
+First design, simple random sampling. Twenty households are drawn in the whole city. Look at the result, this time, chance took nobody in the outskirts. It is a perfectly honest draw, but an unlucky one.
+
+20
+00:04:04,936 --> 00:04:18,551
+Second design, stratified sampling. We draw twelve households in the center, six in the suburbs and two in the outskirts. The households are still chosen at random, but each zone gets exactly its share.
+
+21
+00:04:18,851 --> 00:04:33,774
+Third design, cluster sampling. We draw two blocks, and we interview everyone who lives there. The interviewer walks much less. In exchange, entire zones may be missing. We come back to it in chapter two.
+
+22
+00:04:34,774 --> 00:04:49,121
+How many households should we draw in each zone? The most natural choice is proportional allocation. The real city has six thousand households in the center, three thousand in the suburbs and one thousand in the outskirts.
+
+23
+00:04:49,421 --> 00:05:08,761
+The share of the center is six thousand divided by ten thousand, which is zero point six. We draw two hundred times zero point six there, which is one hundred and twenty households. In the suburbs, zero point three, so sixty households. In the outskirts, zero point one, so twenty households.
+
+24
+00:05:09,061 --> 00:05:19,919
+The total is indeed two hundred. The inclusion probability is still two percent everywhere, one hundred and twenty out of six thousand, sixty out of three thousand, twenty out of one thousand.
+
+25
+00:05:20,919 --> 00:05:30,617
+The interviewers come back. The mean spending is twenty thousand francs in the center, thirty thousand in the suburbs, and fifty thousand in the outskirts.
+
+26
+00:05:30,917 --> 00:05:42,222
+The stratified mean combines the three, each with its share. Zero point six times twenty, plus zero point three times thirty, plus zero point one times fifty.
+
+27
+00:05:42,522 --> 00:05:50,837
+That makes twelve, plus nine, plus five, which is twenty-six. The mean spending is estimated at twenty-six thousand francs per month.
+
+28
+00:05:51,837 --> 00:06:00,970
+Let us prove that this method is on target. We must show that the expected value of the stratified mean equals the mean of the whole population.
+
+29
+00:06:01,270 --> 00:06:13,117
+In stratum h, the draw is simple random. Video thirty-two showed that the expected value of the sample mean is then the true mean, here mu sub h.
+
+30
+00:06:13,417 --> 00:06:29,279
+The expected value of a sum is the sum of the expected values, and a constant comes out of the expected value. This is linearity, seen in the Probability path. What remains is the sum of the shares times the true means.
+
+31
+00:06:29,579 --> 00:06:41,291
+We multiply both sides by capital N. The share of a stratum is its size divided by capital N. So capital N times the share is the size of the stratum.
+
+32
+00:06:41,591 --> 00:06:52,857
+Look at a single term. The mean of a stratum is the sum of its values divided by its size. So the size times the mean gives back the sum of the values in the stratum.
+
+33
+00:06:53,157 --> 00:07:06,057
+Adding all the strata gives the sum over the whole population, so capital N times mu. We divide both sides by capital N, and mu is left. The estimator is unbiased.
+
+34
+00:07:07,057 --> 00:07:18,840
+Why does stratifying make the estimate more precise? The answer lies in the variance. Take an individual of stratum h, and look at the gap to the overall mean mu.
+
+35
+00:07:19,140 --> 00:07:31,998
+We go through the mean of the stratum. The gap from x to mu is the gap from x to the mean of its stratum, plus the gap from that mean to mu. On the sketch, we put two arrows end to end.
+
+36
+00:07:32,298 --> 00:07:37,266
+We square it. We get the first square, plus the double product, plus the second square.
+
+37
+00:07:37,566 --> 00:07:53,976
+We take the mean of all this within the stratum. Start with the double product. The gap from mu h to mu is the same for the whole stratum. And the mean of x minus mu h is mu h minus mu h, so zero. The double product vanishes.
+
+38
+00:07:54,276 --> 00:08:04,690
+The mean of the first square is, by definition, the variance of the stratum, seen in video nine. The last square is constant, it stays as it is.
+
+39
+00:08:04,990 --> 00:08:19,376
+To combine the strata, we average these results, each one weighted by the share of its stratum. The total variance is the sum of two pieces. The variance within the strata, plus the variance between the strata.
+
+40
+00:08:20,376 --> 00:08:30,135
+Now let us compute the variance of the stratified mean. The draws in the strata are independent, so the variances add up, as in the Probability path.
+
+41
+00:08:30,435 --> 00:08:46,849
+A constant comes out of a variance squared, because a variance is a mean of squares. And video thirty-three showed that the variance of a mean is the variance divided by the number of draws. Here, it is sigma h squared divided by n h.
+
+42
+00:08:47,149 --> 00:08:57,920
+With proportional allocation, we replace n h by n times the share. The share is squared on top, and simple at the bottom. One share cancels out.
+
+43
+00:08:58,220 --> 00:09:19,691
+What remains is one over n, times the sum of the shares multiplied by the variances of the strata. It is only the variance within the strata. The piece between the strata is gone. That piece is a sum of squares, it is never negative. So the proportional design is never less precise than simple random sampling.
+
+44
+00:09:20,691 --> 00:09:31,602
+Let us check with the numbers of the city. The standard deviation is five in the center, ten in the suburbs, and twenty in the outskirts, where spending varies a lot.
+
+45
+00:09:31,902 --> 00:09:54,458
+In the center, zero point six times twenty-five equals fifteen. The gap between twenty and twenty-six is six, its square is thirty-six, and zero point six times thirty-six equals twenty-one point six. In the suburbs, we find thirty and four point eight. In the outskirts, forty and fifty-seven point six.
+
+46
+00:09:54,758 --> 00:10:06,462
+The variance within the strata is eighty-five. The variance between the strata is eighty-four. The total is one hundred and sixty-nine, which is indeed thirteen squared.
+
+47
+00:10:07,462 --> 00:10:22,456
+Can we do even better? Yes, with Neyman allocation. It is the split of the draws that makes the variance as small as possible. We draw more in a stratum if it is large, or if its values are widely spread.
+
+48
+00:10:22,756 --> 00:10:40,990
+The number of draws is proportional to the share times the standard deviation. Tasting a well-stirred soup takes one spoon. Tasting a very mixed dish takes several. The resulting variance is the square of the sum of shares times standard deviations, divided by n.
+
+49
+00:10:41,990 --> 00:11:03,440
+To show that this split is the best one, we need a tool, the Cauchy-Schwarz inequality. Let us prove it first. Take two lists of numbers, a h and b h. We call capital A the sum of the squares of the a h, capital B the sum of the squares of the b h, and capital P the sum of the products.
+
+50
+00:11:03,740 --> 00:11:23,900
+Here is the trick. A sum of squares is never negative, whatever the number t. We expand each square, a h squared, minus two times t times a h times b h, plus t squared times b h squared. Adding them up, we find A, P and B again.
+
+51
+00:11:24,200 --> 00:11:37,804
+This holds for every t, so we choose the one that suits us, P divided by B. Minus two times P squared over B, plus one time P squared over B, leaves minus P squared over B.
+
+52
+00:11:38,104 --> 00:11:55,556
+We multiply by B, which is positive. The square of the sum of the products never exceeds A times B. And equality requires all the squares to be zero, so each a h must equal t times b h. Remember this, we use it right away.
+
+53
+00:11:56,556 --> 00:12:08,888
+Now let us prove that the Neyman split is the best one. We start from the inequality we have just established. The square of a sum of products never exceeds the product of the two sums of squares.
+
+54
+00:12:09,188 --> 00:12:24,197
+We choose a h equal to the share times the standard deviation, divided by the square root of n h. We choose b h equal to the square root of n h. Their product is simply the share times the standard deviation.
+
+55
+00:12:24,497 --> 00:12:37,345
+The inequality then reads like this. On the right, the first sum is exactly the variance of the stratified mean, computed a moment ago. The second sum is the total number of draws, n.
+
+56
+00:12:37,645 --> 00:12:43,713
+We divide by n. Whatever the split, the variance never goes below this value.
+
+57
+00:12:44,013 --> 00:12:58,416
+And this value is reached when the ratio of a h to b h is constant, so when n h is proportional to the share times the standard deviation. Since the n h add up to n, we get exactly the Neyman split.
+
+58
+00:12:59,416 --> 00:13:11,093
+Let us apply Neyman to the city. The share times the standard deviation is three in the center, three in the suburbs, and two in the outskirts. The sum is eight.
+
+59
+00:13:11,393 --> 00:13:29,615
+In the center and in the suburbs, we draw two hundred times three eighths, which is seventy-five households. In the outskirts, two hundred times two eighths, which is fifty households. The small outskirts go from twenty to fifty draws, because spending there is widely spread.
+
+60
+00:13:29,915 --> 00:13:40,564
+The variance is eight squared divided by two hundred, which is zero point three two. The standard error is about zero point five seven, so five hundred and seventy francs.
+
+61
+00:13:41,564 --> 00:13:50,354
+Let us compare the three designs, always with two hundred households. Simple random sampling carries the whole variance, one hundred and sixty-nine.
+
+62
+00:13:50,654 --> 00:13:58,582
+This variance has two pieces. Eighty-five within the strata, in blue, and eighty-four between the strata, in yellow.
+
+63
+00:13:58,882 --> 00:14:07,698
+The proportional stratified design erases the yellow piece. Only eighty-five remains, and the variance of the mean is roughly cut in half.
+
+64
+00:14:07,998 --> 00:14:16,836
+The Neyman design goes further down, to sixty-four. We asked the same number of questions, but we shared them out better.
+
+65
+00:14:17,836 --> 00:14:32,696
+A common mistake is mixing up strata and quotas. Lina interviews the first one hundred and twenty passers-by in the center, sixty in the suburbs and twenty in the outskirts. The counts are right, and she believes she has a stratified sample.
+
+66
+00:14:32,996 --> 00:14:49,405
+But nobody was drawn at random. We do not know the probability of interviewing a household that rarely goes out. Without this probability, the formulas of this episode no longer apply. In every stratum, we need a list, and a true random draw.
+
+67
+00:14:50,405 --> 00:15:07,212
+Your turn! A school has five hundred students in grade ten, three hundred in grade eleven and two hundred in grade twelve. We want a stratified sample of fifty students, with proportional allocation. How many should we draw in each grade? Pause the video.
+
+68
+00:15:15,512 --> 00:15:23,971
+The school has one thousand students in total. So the shares are zero point five, zero point three and zero point two.
+
+69
+00:15:24,271 --> 00:15:38,784
+We draw fifty times zero point five, which is twenty-five students in grade ten. Then fifteen students in grade eleven. And finally ten students in grade twelve. The total is indeed fifty.
+
+70
+00:15:39,784 --> 00:16:01,174
+Exam-style exercise. Two strata make up seventy-five and twenty-five percent of the population. Their standard deviations are four and twelve. We draw sixty individuals in total. Compute the variance of the stratified mean, with the proportional design, then with the Neyman design. Pause the video.
+
+71
+00:16:11,474 --> 00:16:28,225
+For the proportional design, we compute the variance within the strata. Zero point seven five times sixteen equals twelve. Zero point two five times one hundred and forty-four equals thirty-six. Forty-eight divided by sixty equals zero point eight.
+
+72
+00:16:28,525 --> 00:16:36,647
+For Neyman, the share times the standard deviation is three in both strata. So we draw thirty individuals in each one.
+
+73
+00:16:36,947 --> 00:16:47,339
+The variance is three plus three, squared, divided by sixty. Thirty-six divided by sixty equals zero point six. That is one quarter less.
+
+74
+00:16:48,339 --> 00:16:58,697
+Chapter two. Marvette has to make the visits. Two hundred households scattered all over the city means two hundred trips. The budget goes into transport!
+
+75
+00:16:58,997 --> 00:17:10,527
+Another problem is that the city does not always have the list of its households. However, it has the list of its blocks of houses. So the idea is to draw blocks, rather than households.
+
+76
+00:17:11,527 --> 00:17:30,281
+Definition. Clusters are groups of individuals, often neighbours, that split the population. Cluster sampling draws m clusters out of capital M, and interviews everyone in them. We can also draw in two stages. We draw clusters, then a few individuals in each cluster drawn.
+
+77
+00:17:30,581 --> 00:17:46,904
+An individual is interviewed if the cluster is drawn. So the inclusion probability is m over capital M. With two stages, we multiply by the probability of being drawn inside the cluster, small b over capital B.
+
+78
+00:17:47,904 --> 00:17:58,474
+Do not mix up strata and clusters. In both cases, we split the population. But we draw in all the strata, whereas we draw only a few clusters.
+
+79
+00:17:58,774 --> 00:18:07,156
+We stratify to gain precision. We draw clusters to spend less, or because the list of individuals does not exist.
+
+80
+00:18:07,456 --> 00:18:19,566
+A good stratum gathers similar people, so a few answers are enough to know it. A good cluster gathers varied people, like a city in miniature. Unfortunately, neighbours are often alike.
+
+81
+00:18:20,566 --> 00:18:30,717
+Andrea draws ten blocks of twenty households. That makes two hundred answers, as before. But are they really worth two hundred answers?
+
+82
+00:18:31,017 --> 00:18:48,316
+Imagine a question with two answers, blue or yellow. If neighbours have no link with each other, the colours are mixed everywhere. The correlation between neighbours, written rho, is zero. The two hundred answers are indeed worth two hundred answers.
+
+83
+00:18:48,616 --> 00:19:01,749
+At the other extreme, if all neighbours give the same answer, rho is one. Once the first door has opened, the nineteen others teach us nothing more. Two hundred answers are worth only ten, one per cluster.
+
+84
+00:19:02,049 --> 00:19:16,721
+In practice, rho is small, for example zero point zero five. By eye, we can hardly see the difference. And yet, the two hundred answers are worth only about one hundred and three. This is the cluster effect.
+
+85
+00:19:17,721 --> 00:19:38,004
+Definition. The design effect is the variance obtained under the design, divided by the variance of a simple random sample of the same size. The letter rho is the correlation between two individuals of the same cluster. We assume that all clusters have the same size, b, and that everyone in them is interviewed.
+
+86
+00:19:38,304 --> 00:19:57,053
+The design effect is then one, plus b minus one, times rho. The effective size is n divided by the design effect. It tells how many independent answers would give the same precision. Above all, remember this, the larger the clusters, the more a small correlation costs.
+
+87
+00:19:58,053 --> 00:20:09,568
+Where does this formula come from? Recall the variance of a sum, seen in the Probability path. We add all the variances, then the covariances of all the pairs.
+
+88
+00:20:09,868 --> 00:20:24,629
+Start with one pair. The correlation is the covariance divided by the product of the two standard deviations, as seen in video thirteen. Both standard deviations are sigma, so the covariance is rho times sigma squared.
+
+89
+00:20:24,929 --> 00:20:42,063
+In a cluster, there are b individuals, so b times sigma squared. Each of the b individuals forms a pair with the b minus one others. That makes b times b minus one pairs, and each covariance is rho times sigma squared.
+
+90
+00:20:42,363 --> 00:20:50,574
+We factor out b times sigma squared. A bracket is left, one plus b minus one times rho, which we call capital D.
+
+91
+00:20:50,874 --> 00:21:02,054
+For the mean of the cluster, we divide the sum by b. The variance is then divided by b squared, because a constant comes out squared. One b cancels out.
+
+92
+00:21:02,354 --> 00:21:21,837
+We then take the mean of m clusters drawn independently, so the variance is divided by m. And m times b is n, the total number of answers. We find sigma squared over n, the variance of simple random sampling, multiplied by capital D. That is the design effect.
+
+93
+00:21:22,837 --> 00:21:35,944
+Let us compute for the city. Twenty minus one equals nineteen. Nineteen times zero point zero five equals zero point nine five. So the design effect is one point nine five.
+
+94
+00:21:36,244 --> 00:21:52,378
+The variance of the simple draw was zero point eight four five. We multiply it by the design effect, and we find about one point six four eight. The standard error is the square root, about one point two eight, instead of zero point nine two.
+
+95
+00:21:52,678 --> 00:22:02,460
+The effective size is two hundred divided by one point nine five, about one hundred and three. Almost half of the answers bring nothing new.
+
+96
+00:22:03,460 --> 00:22:20,606
+So why draw clusters? Because we must compare with the same budget. An isolated visit costs three thousand francs. A cluster costs ten thousand francs of travel, then one thousand francs per household. The budget is six hundred thousand francs.
+
+97
+00:22:20,906 --> 00:22:36,982
+With isolated visits, we can pay for two hundred households. A full cluster of twenty households costs thirty thousand francs, so we can pay for twenty of them. And if we draw only ten households per cluster, it costs twenty thousand francs, so we can pay for thirty.
+
+98
+00:22:37,282 --> 00:22:53,552
+The simple draw gives a variance of zero point eight four five. With twenty clusters of twenty, we have four hundred answers. One hundred and sixty-nine divided by four hundred, times one point nine five, gives about zero point eight two four.
+
+99
+00:22:53,852 --> 00:23:14,430
+With two stages, we have three hundred answers, and the design effect is one plus nine times zero point zero five, which is one point four five. The variance is about zero point eight one seven. So with the same budget, clusters do just as well, and even a little better. And they require no list of all the households.
+
+100
+00:23:15,430 --> 00:23:29,993
+A common mistake is forgetting the clusters in the computation. Lina has two hundred answers, coming from ten blocks. She divides thirteen by the square root of two hundred, and announces a standard error of zero point nine two.
+
+101
+00:23:30,293 --> 00:23:46,840
+Her answers are not independent. We must multiply the standard error by the square root of the design effect. The square root of one point nine five is about one point four, and we find one point two eight. Otherwise, her margin of error is too good to be true.
+
+102
+00:23:47,840 --> 00:24:08,796
+Your turn! What is the design of these four surveys? We draw eight classes, and we interview all their students. We draw thirty policyholders in every region. We draw five hundred numbers from the complete list. We draw twelve villages, then fifteen homes in each village drawn. Pause the video.
+
+103
+00:24:09,096 --> 00:24:14,372
+We draw whole classes, and we interview everyone. This is cluster sampling.
+
+104
+00:24:14,672 --> 00:24:20,444
+We draw in every region, none is left out. This is stratified sampling.
+
+105
+00:24:20,744 --> 00:24:26,776
+We draw directly from the complete list, without any group. This is simple random sampling.
+
+106
+00:24:27,076 --> 00:24:32,432
+We draw villages, then homes inside them. This is two-stage sampling.
+
+107
+00:24:33,432 --> 00:24:49,580
+Exam-style exercise. We draw thirty classes of twenty-five students, and we interview everyone. The correlation between two students of the same class is zero point one. What is the design effect, and what is the effective size? Pause the video.
+
+108
+00:24:57,880 --> 00:25:03,543
+First, we count the answers. Thirty times twenty-five equals seven hundred and fifty.
+
+109
+00:25:03,843 --> 00:25:11,836
+The design effect is one plus twenty-four times zero point one. One plus two point four equals three point four.
+
+110
+00:25:12,136 --> 00:25:25,531
+The effective size is seven hundred and fifty divided by three point four, about two hundred and twenty-one. These seven hundred and fifty students bring no more information than two hundred and twenty-one students drawn at random in the whole country.
+
+111
+00:25:26,531 --> 00:25:42,221
+Chapter three. Andrea chose the Neyman design, with seventy-five, seventy-five and fifty households. Lina takes the mean of the two hundred answers, and finds thirty-one point two five. And yet, we had found twenty-six.
+
+112
+00:25:42,521 --> 00:25:55,360
+The problem is simple. The outskirts make up one tenth of the city, but one quarter of the sample. Their high spending counts too much. We must give each answer its true weight back.
+
+113
+00:25:56,360 --> 00:26:12,905
+Definition. The sampling weight of an individual is the inverse of the inclusion probability. It tells how many individuals of the population each answer stands for. If you have one chance in one hundred of being interviewed, you speak for one hundred people.
+
+114
+00:26:13,205 --> 00:26:25,536
+To estimate a total, we multiply each answer by its weight, and we add up. This is the Horvitz-Thompson estimator. To estimate a mean, we divide this total by the sum of the weights.
+
+115
+00:26:26,536 --> 00:26:39,853
+Here is the Neyman sample. Thirty-seven point five percent of the answers come from the center, as many from the suburbs, and twenty-five percent from the outskirts. The raw mean is thirty-one point two five.
+
+116
+00:26:40,153 --> 00:26:59,252
+Let us compute the weights. In the center, seventy-five answers for six thousand households, so each one stands for eighty. In the suburbs, three thousand divided by seventy-five equals forty. In the outskirts, one thousand divided by fifty equals twenty.
+
+117
+00:26:59,552 --> 00:27:13,015
+Let us apply these weights. The bar takes the shape of the city again, sixty, thirty and ten percent. Look at the mean, it slides to the left, from thirty-one point two five down to twenty-six.
+
+118
+00:27:13,315 --> 00:27:28,374
+The computation confirms it. In the center, seventy-five answers of weight eighty weigh six thousand. The weighted sum is two hundred and sixty thousand, the sum of the weights is ten thousand, and the quotient is twenty-six.
+
+119
+00:27:29,374 --> 00:27:42,425
+Why the inverse of the probability, and not something else? Let us give each individual of the population a switch. It equals one if the individual is drawn, and zero otherwise.
+
+120
+00:27:42,725 --> 00:27:53,239
+Its expected value is one times pi i, plus zero times one minus pi i. So it equals pi i, the inclusion probability.
+
+121
+00:27:53,539 --> 00:28:04,178
+The estimated total is a sum over the sample. Thanks to the switches, we write it as a sum over the whole population. Those who are absent count for zero.
+
+122
+00:28:04,478 --> 00:28:21,935
+We take the expected value, term by term. The values x i and the probabilities pi i are fixed, only the switches depend on chance. What is fixed comes out of the expected value. We replace each expected value by pi i.
+
+123
+00:28:22,235 --> 00:28:33,617
+The two pi i cancel out, and what remains is the sum of all the values, the true total. It works for any design, provided that every probability is strictly positive.
+
+124
+00:28:34,617 --> 00:28:55,611
+Let us move on to the two-stage design. We draw thirty blocks out of five hundred, then ten households in each one. In a block of twenty households, the probability is thirty over five hundred, times ten over twenty. Zero point zero six times zero point five equals zero point zero three.
+
+125
+00:28:55,911 --> 00:29:03,752
+The weight is the inverse, one divided by zero point zero three, which is about thirty-three point three households represented.
+
+126
+00:29:04,052 --> 00:29:22,766
+And what if a block has forty households? We still draw ten households there, so each one is half as likely to be drawn. The probability falls to zero point zero one five, and the weight doubles, to sixty-six point seven. Different weights appear, even without strata.
+
+127
+00:29:23,766 --> 00:29:37,652
+A common mistake is weighting the top, but not the bottom. Lina multiplies each answer by its weight, finds two hundred and sixty thousand, then divides by two hundred. She announces one thousand three hundred.
+
+128
+00:29:37,952 --> 00:29:56,790
+This is impossible, no zone has a mean above fifty. The answers stand for ten thousand households, not two hundred. We divide by the sum of the weights, ten thousand, and we find twenty-six again. Always check that the sum of the weights gives back the size of the population.
+
+129
+00:29:57,790 --> 00:30:09,596
+Intermediate exercise. Four people were interviewed, with different inclusion probabilities. Compute the weight of each one, the estimated total, then the weighted mean. Pause the video.
+
+130
+00:30:19,896 --> 00:30:38,808
+The weight of A is one divided by zero point zero one, which is one hundred. The weight of B is the same. The weight of C is one divided by zero point zero zero five, which is two hundred. The weight of D is one divided by zero point zero zero two, which is five hundred.
+
+131
+00:30:39,108 --> 00:30:57,093
+The products add up to thirty-four thousand, and the weights to nine hundred. The estimated total is thirty-four thousand. The weighted mean is thirty-four thousand divided by nine hundred, about thirty-seven point eight. The raw mean gave only twenty-seven point five.
+
+132
+00:30:58,093 --> 00:31:07,902
+Exam-style exercise. In a survey, a person has a sampling weight of two hundred and fifty. Which of these four sentences is true? Pause the video.
+
+133
+00:31:16,202 --> 00:31:31,799
+Sentence A confuses weight and importance, the opinion is not worth more, it stands for more people. Sentence B is false, a person is interviewed only once. Sentence D confuses the weight of one answer with the size of the sample.
+
+134
+00:31:32,099 --> 00:31:43,940
+The right answer is C. The inclusion probability is the inverse of the weight. One divided by two hundred and fifty equals zero point zero zero four, so zero point four percent.
+
+135
+00:31:44,940 --> 00:32:10,117
+Here is the exam question announced at the start. Actu-Basics Insurance, a fictional company, has eight thousand personal policies and two thousand business policies. It draws one hundred of each kind, at random. Find the weights, the estimated mean cost per policy, the total cost, the standard error, then the margin of error at ninety-five percent. Pause the video.
+
+136
+00:32:22,417 --> 00:32:39,021
+This is a stratified design. The weight of a personal policy is eight thousand divided by one hundred, which is eighty. The weight of a business policy is two thousand divided by one hundred, which is twenty. The shares are zero point eight and zero point two.
+
+137
+00:32:40,021 --> 00:32:54,222
+The stratified mean is zero point eight times fifty, plus zero point two times two hundred. Forty plus forty equals eighty. The raw mean of the two hundred policies gave one hundred and twenty-five, far too much.
+
+138
+00:32:54,522 --> 00:32:59,173
+The total cost is ten thousand times eighty, which is eight hundred thousand.
+
+139
+00:32:59,473 --> 00:33:21,047
+For the variance, we use the formula for strata again. Zero point eight squared, times nine hundred over one hundred, equals five point seven six. Zero point two squared, times fourteen thousand four hundred over one hundred, also equals five point seven six. The total is eleven point five two.
+
+140
+00:33:21,347 --> 00:33:37,047
+The standard error is the square root, about three point three nine. The margin of error is one point nine six times the standard error, about six point six five. So the mean cost is estimated at eighty, give or take six point six five.
+
+141
+00:33:38,047 --> 00:33:50,098
+Let us sum up. Stratifying means drawing in every stratum. This removes the variance between the strata. With Neyman, we draw more where the values vary the most.
+
+142
+00:33:50,398 --> 00:34:03,303
+Clustering means drawing whole groups. It is cheaper, but neighbours who are alike make us lose precision. The design effect, one plus b minus one times rho, measures this loss.
+
+143
+00:34:03,603 --> 00:34:10,778
+Weighting means multiplying each answer by the inverse of its inclusion probability, then dividing by the sum of the weights.
+
+144
+00:34:11,778 --> 00:34:24,292
+Key takeaway, an answer stands for as many people as the inverse of its probability of being drawn. Before believing a poll, always ask how the people were chosen, and how the answers were weighted.
+
+145
+00:34:24,592 --> 00:34:41,877
+Now here is your question. For a survey in your school or your company, would you choose strata or clusters, and which ones? Tell us in the comments! If this episode helped you, like the video, share it and subscribe to follow the statistics path.
+
+146
+00:34:42,177 --> 00:34:55,376
+In the next video, we will see what to do when people drawn at random refuse to answer. It is called Nonresponse, calibration and variance under complex designs. Thank you for watching, and see you very soon!

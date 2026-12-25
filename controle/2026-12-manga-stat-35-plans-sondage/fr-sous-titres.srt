@@ -1,0 +1,583 @@
+1
+00:00:03,000 --> 00:00:14,331
+Bonjour et bienvenue sur Actu-Basics ! Dans une ville imaginaire de dix mille ménages, Andrea veut connaître la dépense moyenne de transport. Elle interroge deux cents ménages.
+
+2
+00:00:14,631 --> 00:00:25,182
+Son premier calcul donne trente et un mille deux cent cinquante francs par mois. Son deuxième calcul, avec les mêmes réponses, donne vingt-six mille francs. Un seul des deux est juste.
+
+3
+00:00:25,482 --> 00:00:40,897
+Dans cet épisode, tu vas apprendre à choisir qui interroger, et combien pèse chaque réponse. À la fin, tu sauras résoudre une question d'examen complète. Trouver les poids, estimer une moyenne, et calculer son erreur standard.
+
+4
+00:00:41,897 --> 00:01:00,510
+Ceci est le trente-cinquième épisode du parcours statistique. Tu as besoin de trois idées. L'échantillon aléatoire simple, vu dans la vidéo deux. La variance, vue dans la vidéo neuf. Et l'erreur standard d'une moyenne, sigma divisé par racine de n, vue dans la vidéo trente-trois.
+
+5
+00:01:01,510 --> 00:01:04,168
+Voici les trois chapitres de cet épisode.
+
+6
+00:01:04,468 --> 00:01:09,955
+Un, stratifier. On découpe la population en groupes, et on tire dans chaque groupe.
+
+7
+00:01:10,255 --> 00:01:15,308
+Deux, grapper. On tire quelques groupes, et on les interroge en entier.
+
+8
+00:01:15,608 --> 00:01:19,776
+Trois, pondérer. On donne à chaque réponse le bon poids dans le calcul.
+
+9
+00:01:20,776 --> 00:01:34,092
+Chapitre un. La ville a trois zones, le centre, la banlieue et la périphérie. Andrea pourrait tirer ses deux cents ménages au hasard dans toute la ville. Mais le hasard peut très bien oublier la petite périphérie.
+
+10
+00:01:34,392 --> 00:01:44,662
+Or, c'est là que le transport coûte le plus cher. On va donc organiser le hasard, sans jamais le supprimer. Cette organisation s'appelle un plan de sondage.
+
+11
+00:01:45,662 --> 00:01:59,829
+Définition. Un plan de sondage est la règle, écrite à l'avance, qui donne à chaque échantillon possible sa probabilité d'être tiré. La probabilité d'inclusion d'un individu est la probabilité qu'il soit dans l'échantillon.
+
+12
+00:02:00,129 --> 00:02:15,509
+On la note pi indice i. Ce n'est pas le nombre pi du cercle, c'est seulement une lettre. Elle doit être strictement positive pour chaque individu. Avec un tirage aléatoire simple, tout le monde a la même chance, n divisé par grand N.
+
+13
+00:02:16,509 --> 00:02:25,431
+Commençons par le plan le plus simple. Andrea tire deux cents ménages parmi dix mille. Chacun a donc deux chances sur cent d'être interrogé.
+
+14
+00:02:25,731 --> 00:02:39,713
+Supposons que l'écart-type des dépenses dans la ville soit treize, en milliers de francs. La variance de la moyenne est treize au carré divisé par deux cents, soit cent soixante-neuf divisé par deux cents, donc zéro virgule huit cent quarante-cinq.
+
+15
+00:02:40,012 --> 00:02:54,315
+L'erreur standard est la racine carrée, environ zéro virgule quatre-vingt-douze, donc neuf cent vingt francs. Cette formule vaut si n est petit devant la population, ce qui est le cas ici. Garde ce nombre, on va essayer de faire mieux.
+
+16
+00:02:55,315 --> 00:03:09,952
+Définition. Les strates sont des groupes qui partagent la population. Chaque individu est dans une strate, et une seule. Un sondage stratifié fait un tirage aléatoire simple dans chaque strate, indépendamment des autres.
+
+17
+00:03:10,252 --> 00:03:26,857
+Pour estimer la moyenne de la population, on calcule la moyenne de chaque strate, puis on les réunit avec leurs parts. La part de la strate h est grand N indice h, divisé par grand N. Aucune strate ne peut être oubliée, c'est tout l'intérêt.
+
+18
+00:03:27,857 --> 00:03:40,719
+Voyons cela sur une petite ville de cent ménages, rangés en dix quartiers. Soixante au centre, en bleu, trente en banlieue, en jaune, et dix en périphérie, en orange. On va en tirer vingt.
+
+19
+00:03:41,019 --> 00:03:56,149
+Premier plan, le tirage aléatoire simple. Vingt ménages sont tirés dans toute la ville. Regarde le résultat, cette fois, le hasard n'a pris personne en périphérie. C'est un tirage parfaitement honnête, mais il tombe mal.
+
+20
+00:03:56,449 --> 00:04:09,059
+Deuxième plan, le tirage stratifié. On tire douze ménages au centre, six en banlieue et deux en périphérie. Les ménages restent choisis au hasard, mais chaque zone a exactement sa part.
+
+21
+00:04:09,359 --> 00:04:23,457
+Troisième plan, le tirage par grappes. On tire deux quartiers, et on interroge tous leurs habitants. L'enquêteur marche beaucoup moins. En échange, des zones entières peuvent manquer. On y revient au chapitre deux.
+
+22
+00:04:24,457 --> 00:04:36,980
+Combien de ménages tirer dans chaque zone ? Le choix le plus naturel est l'allocation proportionnelle. La vraie ville compte six mille ménages au centre, trois mille en banlieue et mille en périphérie.
+
+23
+00:04:37,280 --> 00:04:54,949
+La part du centre est six mille divisé par dix mille, soit zéro virgule six. On y tire deux cents fois zéro virgule six, soit cent vingt ménages. En banlieue, zéro virgule trois, donc soixante ménages. En périphérie, zéro virgule un, donc vingt ménages.
+
+24
+00:04:55,249 --> 00:05:05,568
+Le total fait bien deux cents. La probabilité d'inclusion est encore de deux pour cent partout, cent vingt sur six mille, soixante sur trois mille, vingt sur mille.
+
+25
+00:05:06,568 --> 00:05:14,736
+Les enquêteurs reviennent. La dépense moyenne est de vingt mille francs au centre, trente mille en banlieue, et cinquante mille en périphérie.
+
+26
+00:05:15,036 --> 00:05:25,805
+La moyenne stratifiée réunit les trois, chacune avec sa part. Zéro virgule six fois vingt, plus zéro virgule trois fois trente, plus zéro virgule un fois cinquante.
+
+27
+00:05:26,105 --> 00:05:34,035
+Cela fait douze, plus neuf, plus cinq, soit vingt-six. La dépense moyenne est estimée à vingt-six mille francs par mois.
+
+28
+00:05:35,035 --> 00:05:43,770
+Démontrons que cette méthode vise juste. Il faut montrer que l'espérance de la moyenne stratifiée est égale à la moyenne de toute la population.
+
+29
+00:05:44,070 --> 00:05:55,206
+Dans la strate h, le tirage est aléatoire simple. La vidéo trente-deux a montré que l'espérance de la moyenne d'échantillon est alors la vraie moyenne, ici mu indice h.
+
+30
+00:05:55,506 --> 00:06:08,119
+L'espérance d'une somme est la somme des espérances, et une constante sort de l'espérance. C'est la linéarité, vue dans le Parcours probabilités. Il reste la somme des parts multipliées par les vraies moyennes.
+
+31
+00:06:08,419 --> 00:06:19,234
+On multiplie les deux côtés par grand N. La part d'une strate est son effectif divisé par grand N. Donc grand N fois la part, c'est l'effectif de la strate.
+
+32
+00:06:19,534 --> 00:06:30,969
+Regardons un seul terme. La moyenne d'une strate est la somme de ses valeurs, divisée par son effectif. Donc l'effectif fois la moyenne redonne la somme des valeurs de la strate.
+
+33
+00:06:31,269 --> 00:06:43,155
+En ajoutant toutes les strates, on obtient la somme de toute la population, donc grand N fois mu. On divise les deux côtés par grand N, et il reste mu. L'estimateur est sans biais.
+
+34
+00:06:44,155 --> 00:06:56,498
+Pourquoi stratifier rend-il l'estimation plus précise ? La réponse est dans la variance. Prenons un individu de la strate h, et regardons son écart à la moyenne générale mu.
+
+35
+00:06:56,798 --> 00:07:08,343
+On passe par la moyenne de sa strate. L'écart de x à mu est l'écart de x à la moyenne de sa strate, plus l'écart de cette moyenne à mu. Sur le croquis, on met deux flèches bout à bout.
+
+36
+00:07:08,643 --> 00:07:14,462
+On élève au carré. On obtient le premier carré, plus le double produit, plus le second carré.
+
+37
+00:07:14,762 --> 00:07:31,176
+On prend la moyenne de tout cela dans la strate. Commençons par le double produit. L'écart de mu h à mu est le même pour toute la strate. Et la moyenne de x moins mu h, c'est mu h moins mu h, donc zéro. Le double produit disparaît.
+
+38
+00:07:31,476 --> 00:07:41,980
+La moyenne du premier carré est, par définition, la variance de la strate, vue dans la vidéo neuf. Le dernier carré est constant, il reste tel quel.
+
+39
+00:07:42,280 --> 00:07:55,927
+Pour réunir les strates, on fait la moyenne de ces résultats, chacun pondéré par la part de sa strate. La variance totale est la somme de deux morceaux. La variance dans les strates, plus la variance entre les strates.
+
+40
+00:07:56,927 --> 00:08:07,514
+Calculons maintenant la variance de la moyenne stratifiée. Les tirages des strates sont indépendants, donc les variances s'ajoutent, comme dans le Parcours probabilités.
+
+41
+00:08:07,814 --> 00:08:23,609
+Une constante sort d'une variance au carré, car la variance est une moyenne de carrés. Et la vidéo trente-trois a montré que la variance d'une moyenne est la variance divisée par le nombre de tirages. Ici, c'est sigma h au carré divisé par n h.
+
+42
+00:08:23,909 --> 00:08:34,262
+Avec l'allocation proportionnelle, on remplace n h par n fois la part. En haut, la part est au carré, en bas elle est simple. Une part se simplifie.
+
+43
+00:08:34,562 --> 00:08:54,517
+Il reste un sur n, fois la somme des parts multipliées par les variances des strates. C'est seulement la variance dans les strates. Le morceau entre les strates a disparu. Or ce morceau est une somme de carrés, il n'est jamais négatif. Le plan proportionnel n'est donc jamais moins précis que le tirage aléatoire simple.
+
+44
+00:08:55,517 --> 00:09:04,842
+Vérifions avec les nombres de la ville. L'écart-type est cinq au centre, dix en banlieue, et vingt en périphérie, où les dépenses varient beaucoup.
+
+45
+00:09:05,142 --> 00:09:25,934
+Au centre, zéro virgule six fois vingt-cinq égale quinze. L'écart entre vingt et vingt-six est six, son carré est trente-six, et zéro virgule six fois trente-six égale vingt et un virgule six. En banlieue, on trouve trente et quatre virgule huit. En périphérie, quarante et cinquante-sept virgule six.
+
+46
+00:09:26,234 --> 00:09:36,682
+La variance dans les strates est quatre-vingt-cinq. La variance entre les strates est quatre-vingt-quatre. Le total est cent soixante-neuf, c'est bien treize au carré.
+
+47
+00:09:37,682 --> 00:09:51,134
+Peut-on faire encore mieux ? Oui, avec l'allocation de Neyman. C'est le partage des tirages qui rend la variance la plus petite possible. On tire plus dans une strate si elle est grande, ou si ses valeurs sont très dispersées.
+
+48
+00:09:51,434 --> 00:10:07,806
+Le nombre de tirages est proportionnel à la part fois l'écart-type. Goûter une soupe bien mélangée demande une cuillère. Goûter un plat très varié en demande plusieurs. La variance obtenue est le carré de la somme des parts fois les écarts-types, divisé par n.
+
+49
+00:10:08,806 --> 00:10:27,786
+Pour montrer que ce partage est le meilleur, il nous faut un outil, l'inégalité de Cauchy-Schwarz. Démontrons-la d'abord. On prend deux listes de nombres, a h et b h. On note grand A la somme des carrés des a h, grand B la somme des carrés des b h, et grand P la somme des produits.
+
+50
+00:10:28,086 --> 00:10:46,026
+Voici l'astuce. Une somme de carrés n'est jamais négative, quel que soit le nombre t. On développe chaque carré, a h au carré, moins deux fois t fois a h fois b h, plus t au carré fois b h au carré. En additionnant, on retrouve A, P et B.
+
+51
+00:10:46,326 --> 00:10:58,002
+Cela vaut pour tout t, donc on choisit celui qui nous arrange, P divisé par B. Moins deux fois P au carré sur B, plus une fois P au carré sur B, il reste moins P au carré sur B.
+
+52
+00:10:58,302 --> 00:11:14,827
+On multiplie par B, qui est positif. Le carré de la somme des produits ne dépasse jamais A fois B. Et l'égalité demande que tous les carrés soient nuls, donc que chaque a h soit égal à t fois b h. Retiens cela, on s'en sert tout de suite.
+
+53
+00:11:15,827 --> 00:11:27,528
+Démontrons maintenant que le partage de Neyman est le meilleur. On part de l'inégalité que l'on vient d'établir. Le carré d'une somme de produits ne dépasse jamais le produit des deux sommes de carrés.
+
+54
+00:11:27,828 --> 00:11:39,431
+On choisit a h égal à la part fois l'écart-type, divisé par racine de n h. On choisit b h égal à racine de n h. Leur produit est simplement la part fois l'écart-type.
+
+55
+00:11:39,731 --> 00:11:52,953
+L'inégalité s'écrit alors ainsi. À droite, la première somme est exactement la variance de la moyenne stratifiée, calculée tout à l'heure. La deuxième somme est le nombre total de tirages, n.
+
+56
+00:11:53,253 --> 00:11:59,840
+On divise par n. Quel que soit le partage, la variance ne descend jamais sous cette valeur.
+
+57
+00:12:00,140 --> 00:12:13,939
+Et la valeur est atteinte quand le rapport de a h à b h est constant, donc quand n h est proportionnel à la part fois l'écart-type. Comme les n h ont pour somme n, on obtient exactement le partage de Neyman.
+
+58
+00:12:14,939 --> 00:12:24,060
+Appliquons Neyman à la ville. La part fois l'écart-type vaut trois au centre, trois en banlieue, et deux en périphérie. La somme est huit.
+
+59
+00:12:24,360 --> 00:12:41,183
+Au centre et en banlieue, on tire deux cents fois trois huitièmes, soit soixante-quinze ménages. En périphérie, deux cents fois deux huitièmes, soit cinquante ménages. La petite périphérie passe de vingt à cinquante tirages, car ses dépenses sont très dispersées.
+
+60
+00:12:41,483 --> 00:12:52,273
+La variance est huit au carré divisé par deux cents, soit zéro virgule trente-deux. L'erreur standard est environ zéro virgule cinquante-sept, donc cinq cent soixante-dix francs.
+
+61
+00:12:53,273 --> 00:13:02,174
+Comparons les trois plans, avec toujours deux cents ménages. Le tirage aléatoire simple supporte toute la variance, cent soixante-neuf.
+
+62
+00:13:02,474 --> 00:13:10,687
+Cette variance a deux morceaux. Quatre-vingt-cinq dans les strates, en bleu, et quatre-vingt-quatre entre les strates, en jaune.
+
+63
+00:13:10,987 --> 00:13:20,545
+Le plan stratifié proportionnel efface le morceau jaune. Il ne reste que quatre-vingt-cinq, et la variance de la moyenne est divisée par deux environ.
+
+64
+00:13:20,845 --> 00:13:28,609
+Le plan de Neyman descend encore, à soixante-quatre. On a posé le même nombre de questions, mais on les a mieux réparties.
+
+65
+00:13:29,609 --> 00:13:44,236
+Erreur fréquente, confondre les strates et les quotas. Lina interroge les cent vingt premiers passants du centre, soixante en banlieue et vingt en périphérie. Les effectifs sont bons, et elle croit avoir un échantillon stratifié.
+
+66
+00:13:44,536 --> 00:13:59,404
+Mais personne n'a été tiré au sort. On ne connaît pas la probabilité d'interroger un ménage qui sort peu. Sans cette probabilité, les formules de l'épisode ne s'appliquent plus. Dans chaque strate, il faut une liste, et un vrai tirage au sort.
+
+67
+00:14:00,404 --> 00:14:17,569
+À toi ! Un lycée compte cinq cents élèves de seconde, trois cents de première et deux cents de terminale. On veut un échantillon stratifié de cinquante élèves, avec une allocation proportionnelle. Combien faut-il en tirer dans chaque niveau ? Mets la vidéo sur pause.
+
+68
+00:14:25,869 --> 00:14:33,980
+Le lycée compte mille élèves au total. Les parts sont donc zéro virgule cinq, zéro virgule trois et zéro virgule deux.
+
+69
+00:14:34,280 --> 00:14:45,841
+On tire cinquante fois zéro virgule cinq, soit vingt-cinq élèves de seconde. Puis quinze élèves de première. Et enfin dix élèves de terminale. Le total fait bien cinquante.
+
+70
+00:14:46,841 --> 00:15:07,640
+Exercice de type examen. Deux strates représentent soixante-quinze et vingt-cinq pour cent de la population. Leurs écarts-types sont quatre et douze. On tire soixante individus en tout. Calcule la variance de la moyenne stratifiée, avec le plan proportionnel, puis avec le plan de Neyman. Mets la vidéo sur pause.
+
+71
+00:15:17,940 --> 00:15:34,209
+Pour le plan proportionnel, on calcule la variance dans les strates. Zéro virgule soixante-quinze fois seize égale douze. Zéro virgule vingt-cinq fois cent quarante-quatre égale trente-six. Quarante-huit divisé par soixante égale zéro virgule huit.
+
+72
+00:15:34,509 --> 00:15:41,367
+Pour Neyman, la part fois l'écart-type vaut trois dans les deux strates. On tire donc trente individus dans chacune.
+
+73
+00:15:41,667 --> 00:15:51,152
+La variance est trois plus trois, au carré, divisé par soixante. Trente-six divisé par soixante égale zéro virgule six. C'est un quart de moins.
+
+74
+00:15:52,152 --> 00:16:02,971
+Chapitre deux. Marvette doit faire les visites. Deux cents ménages dispersés dans toute la ville, cela fait deux cents trajets. Le budget part en transport !
+
+75
+00:16:03,271 --> 00:16:15,420
+Autre problème, la ville n'a pas toujours la liste de ses ménages. En revanche, elle a la liste de ses pâtés de maisons. L'idée est donc de tirer des pâtés de maisons, plutôt que des ménages.
+
+76
+00:16:16,420 --> 00:16:35,541
+Définition. Les grappes sont des groupes d'individus, souvent voisins, qui partagent la population. Un sondage par grappes tire m grappes parmi grand M, et interroge tous leurs individus. On peut aussi tirer en deux degrés. On tire des grappes, puis quelques individus dans chaque grappe tirée.
+
+77
+00:16:35,841 --> 00:16:50,110
+Un individu est interrogé si sa grappe est tirée. Sa probabilité d'inclusion est donc m sur grand M. Avec deux degrés, on multiplie par la probabilité d'être tiré à l'intérieur de sa grappe, petit b sur grand B.
+
+78
+00:16:51,110 --> 00:17:01,479
+Ne confonds pas les strates et les grappes. Dans les deux cas, on découpe la population. Mais on tire dans toutes les strates, alors qu'on tire seulement quelques grappes.
+
+79
+00:17:01,779 --> 00:17:09,533
+On stratifie pour gagner en précision. On tire des grappes pour dépenser moins, ou parce que la liste des individus n'existe pas.
+
+80
+00:17:09,833 --> 00:17:23,692
+Une bonne strate réunit des gens semblables, quelques réponses suffisent alors à la connaître. Une bonne grappe réunit des gens variés, comme une ville en miniature. Le malheur, c'est que des voisins se ressemblent souvent.
+
+81
+00:17:24,691 --> 00:17:33,278
+Andrea tire dix pâtés de maisons de vingt ménages. Cela fait deux cents réponses, comme avant. Mais valent-elles vraiment deux cents réponses ?
+
+82
+00:17:33,578 --> 00:17:49,293
+Imaginons une question à deux réponses, bleu ou jaune. Si les voisins n'ont aucun lien entre eux, les couleurs sont mélangées partout. La corrélation entre voisins, notée rho, vaut zéro. Les deux cents réponses valent bien deux cents réponses.
+
+83
+00:17:49,593 --> 00:18:03,349
+À l'opposé, si tous les voisins répondent la même chose, rho vaut un. Une fois la première porte ouverte, les dix-neuf autres n'apprennent plus rien. Deux cents réponses n'en valent plus que dix, une par grappe.
+
+84
+00:18:03,649 --> 00:18:17,178
+En pratique, rho est petit, par exemple zéro virgule zéro cinq. À l'œil, on voit à peine la différence. Pourtant, les deux cents réponses n'en valent plus que cent trois environ. C'est l'effet de grappe.
+
+85
+00:18:18,178 --> 00:18:36,824
+Définition. L'effet de plan est la variance obtenue avec le plan, divisée par la variance d'un tirage aléatoire simple de même taille. La lettre rho désigne la corrélation entre deux individus de la même grappe. On suppose que toutes les grappes ont la même taille, b, et qu'on y interroge tout le monde.
+
+86
+00:18:37,124 --> 00:18:55,103
+L'effet de plan est alors un, plus b moins un, fois rho. La taille efficace est n divisé par l'effet de plan. Elle dit combien de réponses indépendantes donneraient la même précision. Retiens surtout ceci, plus les grappes sont grosses, plus une petite corrélation coûte cher.
+
+87
+00:18:56,103 --> 00:19:06,859
+D'où vient cette formule ? Rappelle-toi la variance d'une somme, vue dans le Parcours probabilités. On ajoute toutes les variances, puis les covariances de toutes les paires.
+
+88
+00:19:07,159 --> 00:19:20,816
+Commençons par une paire. La corrélation est la covariance divisée par le produit des deux écarts-types, on l'a vu dans la vidéo treize. Les deux écarts-types valent sigma, donc la covariance vaut rho fois sigma au carré.
+
+89
+00:19:21,116 --> 00:19:35,233
+Dans une grappe, il y a b individus, donc b fois sigma au carré. Chacun des b individus forme une paire avec les b moins un autres. Cela fait b fois b moins un paires, et chaque covariance vaut rho fois sigma au carré.
+
+90
+00:19:35,533 --> 00:19:43,006
+On met b fois sigma au carré en facteur. Il reste un crochet, un plus b moins un fois rho, que l'on note grand D.
+
+91
+00:19:43,306 --> 00:19:54,003
+Pour la moyenne de la grappe, on divise la somme par b. La variance est alors divisée par b au carré, car une constante sort au carré. Un b se simplifie.
+
+92
+00:19:54,303 --> 00:20:13,401
+On fait ensuite la moyenne de m grappes tirées indépendamment, donc la variance est divisée par m. Or m fois b, c'est n, le nombre total de réponses. On retrouve sigma au carré sur n, la variance du tirage aléatoire simple, multipliée par grand D. Voilà l'effet de plan.
+
+93
+00:20:14,401 --> 00:20:27,386
+Calculons pour la ville. Vingt moins un égale dix-neuf. Dix-neuf fois zéro virgule zéro cinq égale zéro virgule quatre-vingt-quinze. L'effet de plan est donc un virgule quatre-vingt-quinze.
+
+94
+00:20:27,686 --> 00:20:43,907
+La variance du tirage simple était zéro virgule huit cent quarante-cinq. On la multiplie par l'effet de plan, et on trouve environ un virgule six cent quarante-huit. L'erreur standard est la racine, environ un virgule vingt-huit, au lieu de zéro virgule quatre-vingt-douze.
+
+95
+00:20:44,207 --> 00:20:54,191
+La taille efficace est deux cents divisé par un virgule quatre-vingt-quinze, environ cent trois. La moitié des réponses, ou presque, n'apporte rien de neuf.
+
+96
+00:20:55,191 --> 00:21:10,442
+Alors, pourquoi tirer des grappes ? Parce qu'il faut comparer à budget égal. Une visite isolée coûte trois mille francs. Une grappe coûte dix mille francs de trajet, puis mille francs par ménage. Le budget est de six cent mille francs.
+
+97
+00:21:10,742 --> 00:21:24,750
+Avec des visites isolées, on paie deux cents ménages. Une grappe complète de vingt ménages coûte trente mille francs, on en paie vingt. Et si on tire seulement dix ménages par grappe, elle coûte vingt mille francs, on en paie trente.
+
+98
+00:21:25,050 --> 00:21:41,186
+Le tirage simple donne une variance de zéro virgule huit cent quarante-cinq. Avec vingt grappes de vingt, on a quatre cents réponses. Cent soixante-neuf divisé par quatre cents, fois un virgule quatre-vingt-quinze, donne environ zéro virgule huit cent vingt-quatre.
+
+99
+00:21:41,486 --> 00:22:02,471
+Avec deux degrés, on a trois cents réponses, et l'effet de plan est un plus neuf fois zéro virgule zéro cinq, soit un virgule quarante-cinq. La variance est environ zéro virgule huit cent dix-sept. À budget égal, les grappes font donc jeu égal, et même un peu mieux. Et elles n'exigent aucune liste de tous les ménages.
+
+100
+00:22:03,471 --> 00:22:17,398
+Erreur fréquente, oublier les grappes dans le calcul. Lina a deux cents réponses, venues de dix pâtés de maisons. Elle divise treize par racine de deux cents, et annonce une erreur standard de zéro virgule quatre-vingt-douze.
+
+101
+00:22:17,698 --> 00:22:34,210
+Ses réponses ne sont pas indépendantes. Il faut multiplier l'erreur standard par la racine de l'effet de plan. Racine de un virgule quatre-vingt-quinze vaut environ un virgule quatre, et on trouve un virgule vingt-huit. Sans cela, sa marge d'erreur est trop belle pour être vraie.
+
+102
+00:22:35,210 --> 00:22:53,758
+À toi ! Quel est le plan de ces quatre enquêtes ? On tire huit classes, et on interroge tous leurs élèves. On tire trente assurés dans chaque région. On tire cinq cents numéros dans la liste complète. On tire douze villages, puis quinze foyers dans chaque village tiré. Mets la vidéo sur pause.
+
+103
+00:22:54,058 --> 00:22:59,428
+On tire des classes entières, et on interroge tout le monde. C'est un sondage par grappes.
+
+104
+00:22:59,728 --> 00:23:04,700
+On tire dans chaque région, aucune n'est oubliée. C'est un sondage stratifié.
+
+105
+00:23:04,000 --> 00:23:11,044
+On tire directement dans la liste complète, sans aucun groupe. C'est un tirage aléatoire simple.
+
+106
+00:23:11,344 --> 00:23:16,517
+On tire des villages, puis des foyers à l'intérieur. C'est un sondage à deux degrés.
+
+107
+00:23:17,517 --> 00:23:34,649
+Exercice de type examen. On tire trente classes de vingt-cinq élèves, et on interroge tout le monde. La corrélation entre deux élèves d'une même classe est zéro virgule un. Quel est l'effet de plan, et quelle est la taille efficace ? Mets la vidéo sur pause.
+
+108
+00:23:42,949 --> 00:23:47,497
+On compte d'abord les réponses. Trente fois vingt-cinq égale sept cent cinquante.
+
+109
+00:23:47,797 --> 00:23:55,179
+L'effet de plan est un plus vingt-quatre fois zéro virgule un. Un plus deux virgule quatre égale trois virgule quatre.
+
+110
+00:23:55,479 --> 00:24:08,297
+La taille efficace est sept cent cinquante divisé par trois virgule quatre, environ deux cent vingt et un. Ces sept cent cinquante élèves n'apportent pas plus d'information que deux cent vingt et un élèves tirés au hasard dans tout le pays.
+
+111
+00:24:09,297 --> 00:24:24,294
+Chapitre trois. Andrea a choisi le plan de Neyman, avec soixante-quinze, soixante-quinze et cinquante ménages. Lina fait la moyenne des deux cents réponses, et trouve trente et un virgule vingt-cinq. Pourtant, on avait trouvé vingt-six.
+
+112
+00:24:24,594 --> 00:24:36,164
+Le problème est simple. La périphérie représente un dixième de la ville, mais un quart de l'échantillon. Ses dépenses élevées comptent trop. Il faut redonner à chaque réponse son vrai poids.
+
+113
+00:24:37,164 --> 00:24:52,178
+Définition. Le poids de sondage d'un individu est l'inverse de sa probabilité d'inclusion. Il dit combien d'individus de la population chaque réponse représente. Si tu as une chance sur cent d'être interrogé, tu parles pour cent personnes.
+
+114
+00:24:52,478 --> 00:25:05,499
+Pour estimer un total, on multiplie chaque réponse par son poids, et on additionne. C'est l'estimateur de Horvitz-Thompson. Pour estimer une moyenne, on divise ce total par la somme des poids.
+
+115
+00:25:06,499 --> 00:25:19,267
+Voici l'échantillon de Neyman. Trente-sept virgule cinq pour cent des réponses viennent du centre, autant de la banlieue, et vingt-cinq pour cent de la périphérie. La moyenne brute est trente et un virgule vingt-cinq.
+
+116
+00:25:19,567 --> 00:25:35,550
+Calculons les poids. Au centre, soixante-quinze réponses pour six mille ménages, chacune en représente quatre-vingts. En banlieue, trois mille divisé par soixante-quinze égale quarante. En périphérie, mille divisé par cinquante égale vingt.
+
+117
+00:25:35,850 --> 00:25:48,584
+Appliquons ces poids. La barre reprend la forme de la ville, soixante, trente et dix pour cent. Regarde la moyenne, elle glisse vers la gauche, de trente et un virgule vingt-cinq jusqu'à vingt-six.
+
+118
+00:25:48,884 --> 00:26:01,664
+Le calcul le confirme. Au centre, soixante-quinze réponses de poids quatre-vingts pèsent six mille. La somme pondérée est deux cent soixante mille, la somme des poids est dix mille, et le quotient est vingt-six.
+
+119
+00:26:02,664 --> 00:26:14,274
+Pourquoi l'inverse de la probabilité, et pas autre chose ? Donnons à chaque individu de la population un interrupteur. Il vaut un si l'individu est tiré, et zéro sinon.
+
+120
+00:26:14,574 --> 00:26:22,234
+Son espérance est un fois pi i, plus zéro fois un moins pi i. Elle vaut donc pi i, la probabilité d'inclusion.
+
+121
+00:26:22,534 --> 00:26:32,467
+Le total estimé est une somme sur l'échantillon. Grâce aux interrupteurs, on l'écrit comme une somme sur toute la population. Les absents comptent pour zéro.
+
+122
+00:26:32,767 --> 00:26:46,899
+On prend l'espérance, terme par terme. Les valeurs x i et les probabilités pi i sont fixes, seuls les interrupteurs dépendent du hasard. Ce qui est fixe sort de l'espérance. On remplace chaque espérance par pi i.
+
+123
+00:26:47,199 --> 00:26:58,690
+Les deux pi i se simplifient, et il reste la somme de toutes les valeurs, le vrai total. Cela marche pour n'importe quel plan, à condition que chaque probabilité soit strictement positive.
+
+124
+00:26:59,690 --> 00:27:18,015
+Passons au plan à deux degrés. On tire trente pâtés de maisons sur cinq cents, puis dix ménages dans chacun. Dans un pâté de vingt ménages, la probabilité est trente sur cinq cents, fois dix sur vingt. Zéro virgule zéro six fois zéro virgule cinq égale zéro virgule zéro trois.
+
+125
+00:27:18,315 --> 00:27:25,951
+Le poids est l'inverse, un divisé par zéro virgule zéro trois, soit environ trente-trois virgule trois ménages représentés.
+
+126
+00:27:26,251 --> 00:27:43,603
+Et si un pâté compte quarante ménages ? On y tire encore dix ménages, donc chacun a deux fois moins de chances. La probabilité tombe à zéro virgule zéro quinze, et le poids double, à soixante-six virgule sept. Des poids différents apparaissent, même sans strates.
+
+127
+00:27:44,603 --> 00:27:56,591
+Erreur fréquente, pondérer en haut, mais pas en bas. Lina multiplie chaque réponse par son poids, trouve deux cent soixante mille, puis divise par deux cents. Elle annonce mille trois cents.
+
+128
+00:27:56,891 --> 00:28:13,724
+C'est impossible, aucune zone ne dépasse cinquante en moyenne. Les réponses représentent dix mille ménages, et non deux cents. On divise par la somme des poids, dix mille, et on retrouve vingt-six. Vérifie toujours que la somme des poids redonne la taille de la population.
+
+129
+00:28:14,724 --> 00:28:28,653
+Exercice intermédiaire. Quatre personnes ont été interrogées, avec des probabilités d'inclusion différentes. Calcule le poids de chacune, le total estimé, puis la moyenne pondérée. Mets la vidéo sur pause.
+
+130
+00:28:38,953 --> 00:28:55,679
+Le poids de A est un divisé par zéro virgule zéro un, soit cent. Celui de B est le même. Le poids de C est un divisé par zéro virgule zéro zéro cinq, soit deux cents. Celui de D est un divisé par zéro virgule zéro zéro deux, soit cinq cents.
+
+131
+00:28:55,979 --> 00:29:13,499
+Les produits font trente-quatre mille au total, et les poids font neuf cents. Le total estimé est trente-quatre mille. La moyenne pondérée est trente-quatre mille divisé par neuf cents, environ trente-sept virgule huit. La moyenne brute donnait seulement vingt-sept virgule cinq.
+
+132
+00:29:14,499 --> 00:29:26,049
+Exercice de type examen. Dans une enquête, une personne a un poids de sondage de deux cent cinquante. Laquelle de ces quatre phrases est vraie ? Mets la vidéo sur pause.
+
+133
+00:29:34,349 --> 00:29:49,170
+La phrase A confond le poids et l'importance, son avis ne vaut pas plus, il représente plus de monde. La phrase B est fausse, une personne n'est interrogée qu'une fois. La phrase D confond le poids d'une réponse et la taille de l'échantillon.
+
+134
+00:29:49,470 --> 00:30:01,099
+La bonne réponse est C. La probabilité d'inclusion est l'inverse du poids. Un divisé par deux cent cinquante égale zéro virgule zéro zéro quatre, donc zéro virgule quatre pour cent.
+
+135
+00:30:02,099 --> 00:30:26,752
+Voici la question d'examen annoncée au début. Actu-Basics Assurance, une entreprise fictive, a huit mille contrats de particuliers et deux mille contrats d'entreprises. Elle en tire cent de chaque sorte, au hasard. Trouve les poids, le coût moyen estimé par contrat, le coût total, l'erreur standard, puis la marge d'erreur à quatre-vingt-quinze pour cent. Mets la vidéo sur pause.
+
+136
+00:30:39,052 --> 00:30:54,361
+C'est un plan stratifié. Le poids d'un contrat de particulier est huit mille divisé par cent, soit quatre-vingts. Celui d'un contrat d'entreprise est deux mille divisé par cent, soit vingt. Les parts sont zéro virgule huit et zéro virgule deux.
+
+137
+00:30:55,361 --> 00:31:09,121
+La moyenne stratifiée est zéro virgule huit fois cinquante, plus zéro virgule deux fois deux cents. Quarante plus quarante égale quatre-vingts. La moyenne brute des deux cents contrats donnait cent vingt-cinq, beaucoup trop.
+
+138
+00:31:09,421 --> 00:31:13,232
+Le coût total est dix mille fois quatre-vingts, soit huit cent mille.
+
+139
+00:31:13,532 --> 00:31:33,170
+Pour la variance, on reprend la formule des strates. Zéro virgule huit au carré, fois neuf cents sur cent, égale cinq virgule soixante-seize. Zéro virgule deux au carré, fois quatorze mille quatre cents sur cent, égale aussi cinq virgule soixante-seize. Le total est onze virgule cinquante-deux.
+
+140
+00:31:33,470 --> 00:31:50,327
+L'erreur standard est la racine, environ trois virgule trente-neuf. La marge d'erreur est un virgule quatre-vingt-seize fois l'erreur standard, environ six virgule soixante-cinq. Le coût moyen est donc estimé à quatre-vingts, à six virgule soixante-cinq près.
+
+141
+00:31:51,327 --> 00:32:02,502
+Résumons. Stratifier, c'est tirer dans chaque strate. On enlève ainsi la variance entre les strates. Avec Neyman, on tire davantage là où les valeurs varient le plus.
+
+142
+00:32:02,802 --> 00:32:15,225
+Grapper, c'est tirer des groupes entiers. C'est moins cher, mais des voisins qui se ressemblent font perdre de la précision. L'effet de plan, un plus b moins un fois rho, mesure cette perte.
+
+143
+00:32:15,525 --> 00:32:23,248
+Pondérer, c'est multiplier chaque réponse par l'inverse de sa probabilité d'inclusion, puis diviser par la somme des poids.
+
+144
+00:32:24,248 --> 00:32:39,023
+À retenir, une réponse représente autant de personnes que l'inverse de sa probabilité d'être tirée. Avant de croire un sondage, demande toujours comment les gens ont été choisis, et comment les réponses ont été pondérées.
+
+145
+00:32:39,323 --> 00:32:56,903
+Et toi, voici ta question. Pour une enquête dans ton école ou ton entreprise, choisirais-tu des strates ou des grappes, et lesquelles ? Dis-le en commentaire ! Si cet épisode t'a aidé, clique sur j'aime, partage la vidéo et abonne-toi pour suivre le parcours statistique.
+
+146
+00:32:57,203 --> 00:33:11,056
+Dans la prochaine vidéo, on verra que faire quand des personnes tirées au sort refusent de répondre. Elle s'appelle Non-réponse, calage sur marges et variance sous plan complexe. Merci de m'avoir suivi, et à très bientôt !
