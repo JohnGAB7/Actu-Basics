@@ -1,9 +1,15 @@
-# Passation du fil Diffusion — 21/12/2026 (mise à jour du 23/12 au soir)
+# Passation du fil Diffusion — 21/12/2026 (mise à jour du 24/12 au soir)
 
 Fait suite à `passation-diffusion-2026-12-19.md`. Résume tout ce que JG et le fil Diffusion (deuxième compte Claude) ont fait depuis la reprise du 19/12, pour la session qui reprend **jeudi 24/12 à 14 h 01** : elle relance la **production des vidéos** pour refaire du stock (DEC-115, DEC-118). Guide technique : `docs/technique/publication-automatique.md`.
 
 ## 1. Règles de JG en vigueur (dernières d'abord)
 
+- **Excel sur TikTok et Instagram (JG, 24/12 au soir, via le fil Excel)** : dès le Niveau 2, une vidéo fusionnée par compétence (leçon, exercice corrigé, « À retenir », 3 à 6 min), 6 par niveau, deux par jour à partir du lendemain de la vidéo longue YouTube du niveau. Le Niveau 1 finit avec ses Shorts actuels. Fichiers dans `actu-basics-excel/fusions-tiktok/niveau-2/` (le fil Excel prévient quand ils sont prêts). Aucun Short Excel sur YouTube depuis le plan v4.
+- **Excel en anglais sur TikTok et Instagram (JG, 24/12, 23 h 51)** : les versions anglaises des vidéos fusionnées restent en réserve. Elles sortiront sur les mêmes comptes que le français (`tiktok_excel`, `instagram_excel`) une fois toutes les vidéos françaises publiées. Ne pas les programmer avant. Rien ne change pour YouTube.
+- **Site (JG, 24/12)** : le fil « Améliorer le site web Actu-Basics » insère les vidéos sur le site. Lui envoyer les liens YouTube FR/EN de chaque vidéo programmée (parcours, séance, date) et chaque changement.
+- **Reprise de six vidéos (JG, 24/12, « oui vas y alors »)** : Parcours actuariel 9 et 10, Parcours probabilités 4 à 7 sont refaits (DEC-119/120) avant leur sortie. Les anciennes versions sont retirées sans être supprimées ; chaque nouvelle version reprend le même créneau YouTube et Facebook, avec miniature, sous-titres et playlist.
+- **HumanKind Rising (JG, 24/12)** : le fil Diffusion ne produit aucun épisode ; il programme seulement ceux que livre le projet HumanKind Rising Studio, un par jour.
+- **Anglais (JG, 24/12, 21 h 21)** : lots des leçons A1-012 à A1-040 à partir du 27/12.
 - **Exercices dans l'ordre (JG, 23/12 au soir)** : les Shorts d'exercices sortent toujours dans l'ordre des numéros (1, 2, 3, 4, 5…), après les leçons du niveau, sans jamais sauter un numéro sans le dire. Quand un exercice n'a pas de Short, la légende du Short précédent précise qu'il est à voir dans la vidéo complète sur YouTube (exemple : la légende de l'exercice 5 d'Excel N1 renvoie vers l'exercice 6). L'exercice 2 d'Excel N1 sorti trop tôt le 23/12 est retiré par JG lui-même et republié après le 1.
 - **DEC-118 (20/12 au soir)** : la règle de rythme qui vaut aujourd'hui (détail dans `DECISION_LOG.md`).
   - **YouTube et Facebook Actu-Basics FR/EN** : 2 vidéos longues par jour, plus de Shorts YouTube ni de Reels Facebook.
@@ -98,16 +104,34 @@ JG a choisi « Oui, programme tout » sur la carte du plan v4 (`/mnt/project-fil
 - Un envoi TikTok (Excel) a échoué une fois (404 d'envoi) et est passé au passage suivant ; un Reel Instagram a demandé deux passages (traitement trop long). Rien de manqué.
 - Reste à faire : lot TikTok et Instagram du **Niveau 2 d'Excel** (vidéo longue le 28/12), leçons 1 à 6 puis exercices 1 à 6 dans l'ordre (les exercices 2 et 4 viennent d'être produits, dossier `actu-basics-excel/niveau-2-formules-essentielles/shorts/` de la bibliothèque).
 
-## 4. Stock et production (pour jeudi 24/12, 14 h 01)
+## 3 bis. Journée du 24/12
 
-- **Actu-Basics FR/EN** : à 2 par jour, toutes les vidéos longues prêtes sont sur YouTube et Facebook le **25/12**. Le stock est à zéro, donc la production des Parcours statistique (vidéo 7 et suivantes), actuariel (8 et suivantes) et probabilités (2 et suivantes) doit reprendre en priorité (DEC-115). Les Parcours actuariel 4 à 7 n'ont pas encore de Shorts.
-- **Anglais** : seules les leçons **A1-001 à A1-010** existent en manga (storyboards `tools/videos/manga/storyboards/` du dépôt anglais). Le Short A1-010 sort le 25/12, donc **A1-011 et la suite sont à produire en premier**, puis le reste de l'A1 jusqu'à A1-040, et ensuite l'A2.
-- **Excel** : le Niveau 3 est prêt (le 4/01), le Niveau 4 est à produire pour le lundi 11/01.
-- **HumanKind Rising** : vidéos longues FB02 à FB07 programmées jusqu'au 26/12. La suite revient à son fil (dépôt `JohnGAB7/HumanKind-Rising-Studio`).
+**Programmé**
+- Vidéos longues YouTube et Facebook jusqu'au 3/01, deux par jour (statistique 7 à 14, probabilités 2 et 3, actuariel 8 et 11). Liste avec liens envoyée au fil du site.
+- Facebook d'Actuariel 11 le 3/01 (FR 17 h, EN 21 h 30), lot `2027-01-03-act-11-facebook`.
+- HumanKind Rising : « Ce que tu refuses te gouverne » (version B) le 27/12, « Ta vie n'est pas un calcul » le 28/12, « Tu es une possibilité » le 29/12. Le Studio a refait « Ta vie n'est pas un calcul » (épisode 11) et demande à JG s'il faut remplacer le fichier et échanger les dates 28 et 29/12 : ne rien changer avant sa réponse sur #88.
+- Anglais : A1-012 à A1-016 programmées sur YouTube (27 au 31/12, 18 h ; d214UfXhMvE, Mym-kkm7GBE, gRRzWE9OsSk, PBWSG_Ut3gk, QT1SkS0jQ1c). Leurs lots « suite » (Facebook 19 h, Short 20 h sur YouTube, Reel, Instagram, TikTok) sont en préparation. A1-017 à A1-040 (1/01 au 24/01) sont en préparation ; leurs lots « suite » s'écrivent une fois les liens YouTube connus (`/tmp/gen/en.py suite`, à recréer depuis `outils/publication/generateurs/` si la machine change).
+
+**Reprise des six vidéos**
+- PR #329 et suivante : `publication/suppressions/2026-12-24-reprise-six-videos.yaml` et 24 annulations.
+- Facebook : les 12 anciens posts sont reprogrammés au **20/01/2027** (Meta refuse le 1/06/2027 : « scheduled publish time is invalid »). Avant le 20/01 : les supprimer avec l'accord de JG, ou les repousser encore.
+- YouTube : les 12 anciennes versions repassent en privé sans date le **25/12 à 9 h 25** (quota du 24/12 épuisé) ; tâche planifiée en place.
+- Nouvelles versions : à programmer dans les créneaux 28/12 → 2/01 à 15 h (FR) et 21 h (EN) dès leur livraison, sous un nouveau nom de lot (par exemple `act-09-v2`), puis leur Facebook avec les nouveaux liens, et prévenir le fil du site.
+
+**Excel** : l'exercice 2 du Niveau 1 est ressorti le 24/12 dans l'ordre ; exercices 4 et 5 le 25/12 (TikTok 11 h 30 et 17 h 30, Instagram 13 h et 19 h).
+
+**Manqué** : rien. Le quota YouTube du 24/12 est épuisé ; le robot refait les miniatures, sous-titres et playlists après 9 h.
+
+## 4. Stock et production (au 24/12 au soir)
+
+- **Actu-Basics FR/EN** : vidéos longues programmées jusqu'au 3/01. Prêtes non programmées : Parcours statistique 16 (signalée pour DEC-120, sans date). En attente de nouvelles versions : actuariel 9 et 10, probabilités 4 à 7. Le contrôle du 24/12 signale aussi des défauts DEC-120 dans statistique 8 à 14 : JG décide, aucune date ne change sans lui. Les probabilités 11, 12, 13, 15, 18 et 19 ne se programment pas avant leurs nouvelles versions.
+- **Anglais** : A1-011 à A1-040 en file (26/12 → 24/01), B2-151 à B2-220 rendus par le second compte. L'A2 (A2-041 à 045 en attente depuis le 21/12) suit l'A1.
+- **Excel** : Niveau 2 le lundi 28/12 sur YouTube et Facebook ; ses 6 vidéos fusionnées TikTok et Instagram dès le 29/12 quand les fichiers seront prêts. Niveau 3 le 4/01, Niveau 4 le 11/01.
+- **HumanKind Rising** : programmé jusqu'au 29/12 ; la suite vient du Studio.
 
 ## 5. Points de vigilance
 
 - Une tâche planifiée du fil Diffusion relance le robot chaque heure à h 20 (UTC 5 h à 21 h), car le cron de `publication.yml` saute des passages. Avant cela, le cron ne passait que toutes les 3 à 5 h (rien entre 11 h 13 et 17 h 11 le 20/12). Il faut relancer le robot à la main (ref `main`, `essai=false`) après chaque créneau Instagram et TikTok, sinon le Reel est « manqué » au-delà de 2 h.
-- Le quota YouTube (10 000 unités par jour pour l'application) s'épuise vite : un envoi coûte 1 600 unités et des sous-titres 400. Le 20/12, c'est le robot lui-même qui l'a épuisé : il a refait 32 fois les sous-titres des Shorts Excel (« compléments refaits », jusqu'à 20 essais par vidéo). Ces Shorts sont retirés, mais la règle de reprise peut recommencer sur d'autres vidéos. Il faut envoyer au plus 2 à 3 vidéos par jour, après 9 h.
+- Quota YouTube (vérifié le 24/12 sur la page officielle) : l'envoi d'une vidéo a son propre compteur (100 par jour) ; les 10 000 unités servent au reste (sous-titres 400, miniature 50, playlist 50, mise à jour 50). Remise à zéro à 9 h (Bruxelles). Pas besoin de demander plus de quota à Google. Le 20/12, c'est le robot lui-même qui l'a épuisé : il a refait 32 fois les sous-titres des Shorts Excel (« compléments refaits », jusqu'à 20 essais par vidéo). Ces Shorts sont retirés, mais la règle de reprise peut recommencer sur d'autres vidéos. Il faut envoyer au plus 2 à 3 vidéos par jour, après 9 h.
 - Chaque vidéo longue doit partir sur YouTube avec une miniature captivante, si cela ne coûte pas trop en crédits, en quota et en temps (JG, 21/12).
 - Avant tout nouveau lot, lancer l'inventaire (`verifier=true`) et `/mnt/project-files/actu-basics/outils/jour.py <dates>`, qui liste tout ce qui est prévu à une date en tenant compte des annulations et des suppressions.
