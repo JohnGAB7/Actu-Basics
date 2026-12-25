@@ -431,7 +431,7 @@ def test_definition_au_tableau():
         avant, apres = (np.asarray(r.image(p, t).convert("L")) for t in (p.debuts[0] + 0.05, p.duree - 0.1))
         assert apres.shape == (1080, 1920)
         assert (apres > 200).sum() > (avant > 200).sum()      # la craie s'est posée sur l'ardoise
-        assert any(e.son == "craie" for e in p.elements)
+        assert all(e.son is None for e in p.elements if e.anim in ("balayage", "aucun"))   # écriture silencieuse (DEC-123)
 
 
 def test_definition_au_tableau_hypotheses_reparties():
@@ -442,7 +442,7 @@ def test_definition_au_tableau_hypotheses_reparties():
          "voix": {lg: ["Une première phrase assez longue.", "Une deuxième phrase assez longue.",
                        "Une troisième phrase assez longue."] for lg in ("fr", "en")}}
     p = pages.construire(d, "fr")
-    craies = [e.t[0] for e in p.elements if e.son == "craie"]
+    craies = [e.t[0] for e in p.elements if e.anim == "balayage" and e.t[0] >= 0]
     assert craies[:3] == [0, 0, 1] and craies[3] == 2          # hypothèses sur les répliques 0 et 1, formule en 2
     with pytest.raises(pages.PageInvalide):
         pages.construire({**d, "reponse_formule": 3}, "fr")
@@ -457,6 +457,17 @@ def test_trace_avec_crayon():
     assert s(0.5).size == s(5.0).size and s(5.0).width > im.width     # toile élargie, le crayon peut dépasser
     d = effets.trace(im, 2.0, deborde=False)
     assert d(0.5).size == im.size
+
+
+def test_ni_craie_ni_crayon():
+    """DEC-123 : l'écriture est silencieuse ; ces deux sons ne reviennent ni par le moteur, ni par une fiche."""
+    from lmec.manga import scene
+    for nom in ("craie", "crayon"):
+        assert not scene.bruitage(nom).any()
+        with pytest.raises(pages.PageInvalide, match="bruitage introuvable"):
+            pages.construire({"type": "definition", "style": "tableau", "formule": "a=b", "bruitages": [{"nom": nom}],
+                              "hypotheses": {"fr": "Soit a.", "en": "Let a."},
+                              "voix": {lg: ["Une première phrase assez longue."] * 2 for lg in ("fr", "en")}}, "fr")
 
 
 def test_jingle_pauses_et_bruitages():
@@ -546,7 +557,8 @@ def test_demonstration_au_tableau_ecrite_a_la_main():
             "voix": {"fr": ["On additionne les deux nombres.", "Le résultat est bien deux."],
                      "en": ["We add the two numbers.", "The result is indeed two."]}}
     p = pages.construire(calc, "fr")
-    assert any(e.son == "crayon" and e.anim == "aucun" for e in p.elements)
+    ecrits = [e for e in p.elements if e.anim == "aucun" and callable(e.sprite)]
+    assert ecrits and all(e.son is None for e in ecrits)      # écrit à la main, sans bruit (DEC-123)
     from PIL import Image, ImageDraw
     im = Image.new("RGBA", (200, 40), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
