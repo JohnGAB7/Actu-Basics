@@ -783,3 +783,7 @@ ANIMATIONS.update({f.__name__: f for f in (droite_repere, droites_pentes, croiss
 from .catalogue_temps import TEMPS  # noqa: E402  (évolutions, indices, moyennes mobiles : fichier à part)
 
 ANIMATIONS.update(TEMPS)
+
+from .catalogue_echantillonnage import ECHANTILLONNAGE  # noqa: E402  (distribution d'échantillonnage : fichier à part)
+
+ANIMATIONS.update(ECHANTILLONNAGE)
