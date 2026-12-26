@@ -1,0 +1,3 @@
+# Lot léger : Parcours probabilités 21 à 26 (rendu sans son de craie)
+
+Rendu du 26/12/2026, run apercu.yml 51941622234 (moteur sans son de craie, consigne de JG du 25/12). Un dossier par vidéo : fiches de mise en ligne FR/EN (sortie à 16 h, heure de Bruxelles, FR et EN, DEC-129, de Probabilités 21 le 26/01/2027 à Probabilités 26 le 31/01/2027), légendes des Shorts, sous-titres, miniatures, fiches-résumés PDF. Pas de MP4 ici : les vidéos et les Shorts sont dans les artefacts GitHub listés dans `ARTEFACTS.md` de chaque dossier ; le robot de publication les envoie sur YouTube en privé avant leur expiration, et la sauvegarde de la PR 408 les copie. Vidéos validées d'office si bien produites (DEC-101), non validées par JG. Claude ne publie rien.

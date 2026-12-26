@@ -1,12 +1,12 @@
 # Mise en ligne : vidéo 17 du Parcours probabilités, « Minimum, maximum et statistiques d'ordre »
 
-Préparée le 26/12/2026 à partir du rendu du run 51755518226 (Qwen3 pour la voix française, moteur sans son de craie, consigne de JG du 25/12). Modèle DEC-067 (`docs/technique/mise-en-ligne-youtube.md`). Vidéo validée d'office si bien produite (DEC-101) ; **non validée par JG**. Sortie prévue : **22/01/2027 à 15 h** (heure de Bruxelles), calendrier fixé avec le fil de diffusion (une vidéo par jour, Probabilités 8 le 13/01 jusqu'à Probabilités 20 le 25/01). Claude ne publie rien : le robot envoie la vidéo sur YouTube en privé avec sa date de sortie.
+Préparée le 26/12/2026 à partir du rendu du run 51755518226 (Qwen3 pour la voix française, moteur sans son de craie, consigne de JG du 25/12). Modèle DEC-067 (`docs/technique/mise-en-ligne-youtube.md`). Vidéo validée d'office si bien produite (DEC-101) ; **non validée par JG**. Sortie prévue : **22/01/2027 à 16 h** (heure de Bruxelles, FR et EN, DEC-129 ; lot 2027-01-proba-17-v2), calendrier fixé avec le fil de diffusion (une vidéo par jour, Probabilités 8 le 13/01 jusqu'à Probabilités 20 le 25/01). Claude ne publie rien : le robot envoie la vidéo sur YouTube en privé avec sa date de sortie.
 
 Réglages communs : contenu modifié ou synthétique « Oui » (voix de synthèse), pas pour les enfants, catégorie Éducation, langue français, playlist « Probabilités | Comprendre le hasard ».
 
 ## Fichiers
 
-- Vidéo, miniature et sous-titres : artefact `apercu-732-2026-12-manga-proba-17-minimum-maximum-statistiques-ordre-fr` du run 51755518226 (`2026-12-manga-proba-17-minimum-maximum-statistiques-ordre/fr/video.mp4` (13:59), `miniature.jpg`, `sous-titres.srt`, importés avec minutage). L'artefact expire le 08/01 : le robot l'envoie sur YouTube avant, la sauvegarde de la PR 408 le copie.
+- Vidéo, miniature et sous-titres : artefact `apercu-803-2026-12-manga-proba-17-minimum-maximum-statistiques-ordre-fr` du run 51941622234 (version corrigée) (`2026-12-manga-proba-17-minimum-maximum-statistiques-ordre/fr/video.mp4` (13:59), `miniature.jpg`, `sous-titres.srt`, importés avec minutage). L'artefact expire le 08/01 : le robot l'envoie sur YouTube avant, la sauvegarde de la PR 408 le copie.
 - Fiche-résumé gratuite : `fiche-resume-fr.pdf`, dans ce dossier de la bibliothèque.
 
 ## Titre (à copier)

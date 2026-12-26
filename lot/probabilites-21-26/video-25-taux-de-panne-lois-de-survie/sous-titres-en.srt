@@ -1,0 +1,291 @@
+1
+00:00:03,000 --> 00:00:13,307
+Hello and welcome to the Actu-Basics Probability path! This is the twenty-fifth video of the path, about hazard rates and survival distributions.
+
+2
+00:00:13,607 --> 00:00:26,967
+At Actu-Basics Insurance, a fictional company, John covers smoke detectors. A new detector rarely fails, but it wears out. The older it gets, the higher the risk of failure.
+
+3
+00:00:27,267 --> 00:00:42,796
+Andrea, the team's scientist, has measured this risk. She suggests a hazard rate of zero point zero two, plus zero point zero zero one times the age, per year. But what does this rate mean, and how do we get probabilities from it?
+
+4
+00:00:43,096 --> 00:00:57,757
+By the end of this video, you will solve this exam question. With this hazard rate, what is the probability that a detector still works at ten years? And if it is already ten years old, what is the probability that it lasts until twenty?
+
+5
+00:00:58,757 --> 00:01:19,315
+To follow this episode, you need the conditional probability of video four, the exponential distribution and its memoryless property from video nine, the survival function and the relation F prime equals f from video fourteen, and the mean as the area under the survival curve from video nineteen. We will recall them each time.
+
+6
+00:01:20,315 --> 00:01:22,830
+Here are the two chapters of this episode.
+
+7
+00:01:23,130 --> 00:01:28,326
+One, the hazard rate, and the formula that links it to the survival function.
+
+8
+00:01:28,626 --> 00:01:34,334
+Two, conditional survival when the rate changes with age, and the Weibull distribution.
+
+9
+00:01:35,334 --> 00:01:48,009
+Chapter one. By the end of this chapter, you will be able to move from the hazard rate to the survival function. Let T be the lifetime of a detector, in years, a continuous positive variable.
+
+10
+00:01:48,309 --> 00:02:00,378
+The density of T tells where failures happen over the whole life. Lina asks another question. For a detector that still works today, what is the risk that it fails right now?
+
+11
+00:02:01,378 --> 00:02:24,980
+Definition. Let T be a lifetime with density f, and survival function S of t, equal to the probability that T exceeds t. The hazard rate at t, where S of t is not zero, is h of t equals f of t divided by S of t. It is also called the failure rate, and the force of mortality when T is a human lifetime.
+
+12
+00:02:25,280 --> 00:02:42,395
+Put simply, h of t measures the immediate risk for whatever has survived up to t. For a short time d t, the probability of failing within that time, given that it works at time t, is about h of t times d t. Let us prove it.
+
+13
+00:02:43,395 --> 00:02:51,018
+Proof on the board. We start from the conditional probability of video four. Here D stands for a short time.
+
+14
+00:02:51,318 --> 00:03:06,089
+Failing between t and t plus D implies having survived up to t, so the intersection is the event itself. Its probability is F of t plus D minus F of t, and we divide by the survival S of t.
+
+15
+00:03:06,389 --> 00:03:21,961
+We divide by D. When D goes to zero, the rate of change of F goes to its derivative, F prime of t, which equals the density f of t, as in video fourteen. We get f over S, that is h of t.
+
+16
+00:03:22,261 --> 00:03:34,773
+So, for a short time D, the conditional probability of failure is about h of t times D. The hazard rate is a risk per unit of time, not a probability. It is proven.
+
+17
+00:03:35,773 --> 00:03:47,176
+Proof on the board. We will recover the survival function from the hazard rate. We use a high school differentiation rule, the derivative of the logarithm of u is u prime over u.
+
+18
+00:03:47,476 --> 00:03:56,468
+Survival equals one minus F. Differentiating, S prime equals minus F prime, that is minus f.
+
+19
+00:03:56,768 --> 00:04:06,656
+So the rate h, f over S, equals minus S prime over S. By the high school rule, it is minus the derivative of the logarithm of S.
+
+20
+00:04:06,956 --> 00:04:25,632
+We integrate from zero to t. The integral of a derivative is the difference of the values at the bounds, the logarithm of S of t minus the logarithm of S of zero. At the start, everything works, S of zero is one, and the logarithm of one is zero.
+
+21
+00:04:25,932 --> 00:04:42,107
+We take the exponential. S of t equals e to the power minus H of t, where H of t, the cumulative hazard, is the area under the hazard rate from zero to t. The hazard rate alone determines the whole distribution. It is proven.
+
+22
+00:04:43,107 --> 00:04:54,063
+Worked example. An electronic detector does not wear out, its hazard rate is constant, zero point zero two per year. At the bottom, the horizontal line of the rate.
+
+23
+00:04:54,363 --> 00:05:09,006
+The gold area under the rate, from zero to ten years, is a rectangle. The cumulative hazard is zero point zero two times ten, that is zero point two. At the same time, at the top, the survival curve is drawn.
+
+24
+00:05:09,306 --> 00:05:20,475
+Survival at ten years is e to the power minus zero point two, about zero point eight one eight seven. The whole curve is e to the power minus zero point zero two t.
+
+25
+00:05:20,775 --> 00:05:32,024
+It is the survival function of the exponential distribution with parameter zero point zero two. A constant rate gives an exponential distribution, and conversely.
+
+26
+00:05:33,024 --> 00:05:51,285
+Worked example, by hand. With this constant rate, survival is e to the power minus zero point zero two t. The density is obtained by multiplying the rate by survival, since h equals f over S. We get back the exponential density of video nine.
+
+27
+00:05:51,585 --> 00:06:09,617
+The mean is the area under the survival curve, as proven in video nineteen. An antiderivative of e to the power minus zero point zero two t is minus fifty times this exponential. The area is one over zero point zero two, that is fifty years.
+
+28
+00:06:09,917 --> 00:06:28,215
+The median m is the time when survival equals one half. Taking the logarithm, m equals the logarithm of two over zero point zero two, about thirty-four point six six years. Half of the detectors fail before thirty-five years, even though the mean is fifty.
+
+29
+00:06:29,215 --> 00:06:39,873
+A common mistake is multiplying the rate by the duration. Many write that the probability of failure within ten years is zero point zero two times ten, that is twenty percent.
+
+30
+00:06:40,173 --> 00:07:00,516
+It is wrong. Each year, the rate only applies to the detectors still working, which are fewer and fewer. The product h times d t is a probability only for a very short time. Over ten years, we go through survival, one minus e to the power minus zero point two, about eighteen point one three percent.
+
+31
+00:07:01,516 --> 00:07:12,753
+Your turn! The hazard rate is constant, zero point zero five per year. Compute survival at four years, the mean lifetime, then the median. Pause the video.
+
+32
+00:07:21,053 --> 00:07:41,624
+For question a, the cumulative hazard is zero point zero five times four, that is zero point two, and survival is e to the power minus zero point two, about zero point eight one eight seven. For question b, the area under the survival curve is one over zero point zero five, that is twenty years.
+
+33
+00:07:41,924 --> 00:07:48,809
+For question c, the logarithm of two over zero point zero five, about thirteen point eight six years.
+
+34
+00:07:49,809 --> 00:08:04,710
+Exam-style exercise. Survival equals one minus t over one hundred, for t between zero and one hundred. Find the hazard rate, compute it at fifty and at ninety years, then the mean. Pause the video.
+
+35
+00:08:13,010 --> 00:08:29,728
+For question a, the density is minus the derivative of survival, that is one hundredth. The hazard rate is one hundredth divided by one minus t over one hundred. Multiplying top and bottom by one hundred, we get one over one hundred minus t.
+
+36
+00:08:30,028 --> 00:08:46,131
+For question b, h of fifty is one fiftieth, zero point zero two, and h of ninety is one tenth. The rate rises with age. For question c, the area under the survival curve is a triangle with base one hundred and height one, that is fifty.
+
+37
+00:08:47,131 --> 00:09:01,360
+Chapter two. By the end of this chapter, you will be able to compute a conditional survival with a changing rate. For an electronic detector, the rate is constant, and the exponential distribution is memoryless, as in video nine.
+
+38
+00:09:01,660 --> 00:09:14,144
+But real detectors, like humans, age. John wants to know how long a detector that is already ten years old will last. With a rising rate, the answer depends on the age.
+
+39
+00:09:15,144 --> 00:09:38,045
+Theorem. For a lifetime T with hazard rate h, for any age t where survival is not zero, and for any positive duration s, the probability of exceeding t plus s, given that t has been exceeded, equals S of t plus s over S of t. It is also e to the power minus the integral of the rate between t and t plus s.
+
+40
+00:09:38,345 --> 00:09:49,427
+Put simply, the past is settled. To know whether we will last s more years, only the area under the hazard rate between the current age and the target age matters.
+
+41
+00:09:50,427 --> 00:09:59,739
+Proof on the board. We start from the conditional probability of video four, and the formula S equals e to the power minus H from chapter one.
+
+42
+00:10:00,039 --> 00:10:13,251
+Exceeding t plus s implies exceeding t. So the intersection of the two events is the event T greater than t plus s, and the conditional probability is S of t plus s over S of t.
+
+43
+00:10:13,551 --> 00:10:29,457
+We replace each survival by its exponential. The ratio of two exponentials is the exponential of the difference, H of t plus s minus H of t. This difference of areas is the area under the rate between t and t plus s.
+
+44
+00:10:29,757 --> 00:10:47,774
+If the rate is constant, equal to lambda, this area is lambda times s, whatever the age t. We get back S of s, the memoryless property of the exponential distribution. As soon as the rate changes, age matters. It is proven.
+
+45
+00:10:48,774 --> 00:11:00,888
+Worked example. A detector model has a rate of zero point zero one per year for its first ten years, then zero point zero three afterwards. At the bottom, the rate steps up at ten years.
+
+46
+00:11:01,188 --> 00:11:11,757
+The gold area from zero to ten is a rectangle, zero point zero one times ten, that is zero point one. It is the cumulative hazard at ten years.
+
+47
+00:11:12,057 --> 00:11:22,575
+Survival at ten years is e to the power minus zero point one, about zero point nine zero four eight. After ten years, the survival curve falls faster.
+
+48
+00:11:22,875 --> 00:11:41,365
+A detector is already ten years old. The orange area, between ten and twenty, is zero point zero three times ten, that is zero point three. The probability that it lasts until twenty is e to the power minus zero point three, about zero point seven four zero eight.
+
+49
+00:11:41,665 --> 00:11:51,454
+A new detector had a ninety percent chance of lasting ten years. At ten years old, it only has a seventy-four percent chance of lasting ten more.
+
+50
+00:11:52,454 --> 00:12:05,773
+A common mistake is applying the memoryless property to any distribution. Many write that the probability of lasting ten more years, at age ten, is the same as for a new detector, zero point nine zero four eight.
+
+51
+00:12:06,073 --> 00:12:19,766
+It is wrong. Memorylessness is true only for a constant rate. Here the rate tripled after ten years, so we must integrate the rate between ten and twenty, which gives zero point seven four zero eight.
+
+52
+00:12:20,766 --> 00:12:56,958
+Definition. T follows the Weibull distribution with parameters tau, the shape, and theta, the scale, both positive, if its survival is e to the power minus t over theta, all to the power tau. So its cumulative hazard is t over theta to the power tau. The cumulative hazard is the area under h, so its derivative is h, just as F prime equals f in video fourteen. Differentiating t to the power tau over theta to the power tau, we get tau t to the power tau minus one, over theta to the power tau.
+
+53
+00:12:57,258 --> 00:13:12,964
+Put simply, with tau equal to one, the rate is constant, it is the exponential distribution. With tau greater than one, the rate rises, it is wear. With tau less than one, it falls, it is the burn-in of new parts.
+
+54
+00:13:13,964 --> 00:13:22,351
+Your turn! For which hazard rate is the probability of lasting five more years the same at every age? Pause the video.
+
+55
+00:13:30,651 --> 00:13:42,699
+The linear rate, the Weibull distribution with tau equal to two and the piecewise rate all change with age. The area under the rate between t and t plus five then depends on t.
+
+56
+00:13:42,999 --> 00:13:54,506
+The correct answer is c. With a constant rate, the area is zero point zero three times five at every age. It is the memoryless property of the exponential distribution.
+
+57
+00:13:55,506 --> 00:14:11,960
+Exam-style exercise. T follows the Weibull distribution with shape two and scale ten. Compute survival at five years, the hazard rate at five years, then the probability of exceeding ten years given that five years have been exceeded. Pause the video.
+
+58
+00:14:20,260 --> 00:14:36,188
+For question a, five over ten squared is zero point two five, and survival is e to the power minus zero point two five, about zero point seven seven eight eight. For question b, two times five over ten squared, that is zero point one.
+
+59
+00:14:36,488 --> 00:14:50,968
+For question c, survival at ten years is e to the power minus one. We divide by survival at five years, and we get e to the power minus zero point seven five, about zero point four seven two four.
+
+60
+00:14:51,968 --> 00:15:05,879
+Let us see this solution. At the bottom, the rate of the Weibull distribution with shape two is a straight line starting from zero, two t over one hundred. The risk rises with age.
+
+61
+00:15:06,179 --> 00:15:15,573
+The gold area from zero to five is a triangle, with base five and height zero point one. It equals zero point two five, the cumulative hazard.
+
+62
+00:15:15,873 --> 00:15:27,730
+At the top, survival at five years is e to the power minus zero point two five, about zero point seven seven eight eight. The curve then plunges, because the rate grows.
+
+63
+00:15:28,030 --> 00:15:42,085
+The orange area, between five and ten, is one minus zero point two five, that is zero point seven five. The conditional survival is e to the power minus zero point seven five, about zero point four seven two four.
+
+64
+00:15:43,085 --> 00:16:04,584
+Review exercise, this is the question from the start. The hazard rate of a detector is zero point zero two plus zero point zero zero one times t, per year. What is the probability that it still works at ten years? And if it is already ten years old, that it lasts until twenty? Pause the video.
+
+65
+00:16:12,884 --> 00:16:36,056
+For question a, an antiderivative of the rate is zero point zero two t plus zero point zero zero one times t squared over two. At ten years, this gives zero point two plus zero point zero five, that is zero point two five. Survival is e to the power minus zero point two five, about zero point seven seven eight eight.
+
+66
+00:16:36,356 --> 00:16:55,111
+For question b, we integrate the rate between ten and twenty. The constant part gives zero point two. The linear part gives zero point zero zero one times, four hundred minus one hundred, over two, that is zero point one five. The area is zero point three five.
+
+67
+00:16:55,411 --> 00:17:07,163
+The probability is e to the power minus zero point three five, about zero point seven zero four seven. A ten-year-old detector is less likely to last ten more years than a new one.
+
+68
+00:17:08,163 --> 00:17:23,392
+Let us sum up. The hazard rate is the density divided by survival. It is the immediate risk of failure for whatever still works. Survival equals e to the power minus the cumulative hazard, the area under the rate.
+
+69
+00:17:23,692 --> 00:17:32,461
+A constant rate corresponds to the exponential distribution, which is memoryless. The Weibull distribution models wear or burn-in.
+
+70
+00:17:32,761 --> 00:17:42,515
+Given that age t has been reached, the probability of lasting s more years is e to the power minus the area under the rate between t and t plus s.
+
+71
+00:17:43,515 --> 00:17:56,387
+Key takeaway, the hazard rate gives the whole distribution. Survival is the exponential of minus the area under the rate, and conditional survival uses only the area between the age reached and the target age.
+
+72
+00:17:56,687 --> 00:18:14,571
+Now here is your question. With a constant hazard rate of zero point zero four per year, what is the mean lifetime of a detector? Tell us in the comments! If this episode helped you, like the video, share it and subscribe to follow the probability path.
+
+73
+00:18:14,871 --> 00:18:28,604
+Thanks for watching this episode, and well done for making it to the end! In the next video, we bring everything together in a new set of review problems for Exam P. Thank you for watching, and see you very soon!

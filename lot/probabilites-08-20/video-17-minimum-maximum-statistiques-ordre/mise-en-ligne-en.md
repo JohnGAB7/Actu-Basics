@@ -1,12 +1,12 @@
 # Upload sheet: video 17 of the Probability path, "Minimum, maximum and order statistics"
 
-Prepared on 26/12/2026 from render run 51755518226 (Chatterbox English voice, engine without chalk sound, JG's instruction of 25/12). Model DEC-067. Validated by default if well produced (DEC-101); **not validated by JG**. Planned release: **22/01/2027 at 9 pm** (Brussels time), schedule agreed with the distribution thread (one video a day, Probability 8 on 13/01 to Probability 20 on 25/01). Claude publishes nothing: the robot uploads the video to YouTube as private with its release date.
+Prepared on 26/12/2026 from render run 51755518226 (Chatterbox English voice, engine without chalk sound, JG's instruction of 25/12). Model DEC-067. Validated by default if well produced (DEC-101); **not validated by JG**. Planned release: **22/01/2027 at 4 pm** (Brussels time, FR and EN, DEC-129; batch 2027-01-proba-17-v2), schedule agreed with the distribution thread (one video a day, Probability 8 on 13/01 to Probability 20 on 25/01). Claude publishes nothing: the robot uploads the video to YouTube as private with its release date.
 
 Common settings: altered or synthetic content "Yes" (synthetic voice), not made for kids, category Education, language English, playlist "Probability | Understanding Randomness".
 
 ## Files
 
-- Video, thumbnail and subtitles: artifact `apercu-732-2026-12-manga-proba-17-minimum-maximum-statistiques-ordre-en` of run 51755518226 (`2026-12-manga-proba-17-minimum-maximum-statistiques-ordre/en/video.mp4` (14:25), `miniature.jpg`, `sous-titres.srt`, uploaded with timing). The artifact expires on 08/01: the robot uploads it before, and the PR 408 backup copies it.
+- Video, thumbnail and subtitles: artifact `apercu-803-2026-12-manga-proba-17-minimum-maximum-statistiques-ordre-en` of run 51941622234 (corrected version) (`2026-12-manga-proba-17-minimum-maximum-statistiques-ordre/en/video.mp4` (14:25), `miniature.jpg`, `sous-titres.srt`, uploaded with timing). The artifact expires on 08/01: the robot uploads it before, and the PR 408 backup copies it.
 - Free summary sheet: `fiche-resume-en.pdf`, in this library folder.
 
 ## Title (copy)
