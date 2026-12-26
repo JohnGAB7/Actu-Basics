@@ -561,11 +561,24 @@ def plan_parcours(parcours: dict, langue: str) -> str:
     t = TXT[langue]
     en = langue == "en"
     blocs, futurs, n = [], [], 0
+    # « plan_complet » (Parcours mathématiques, JG 25/12/2026) : the planned modules stay at their place in the list, marked
+    # « À venir », so the whole validated plan reads in order; otherwise they are folded at the end.
+    complet = bool((parcours.get("lab") or {}).get("plan_complet"))
     for d in parcours["domaines"]:
         lignes = []
         for m in d["modules"]:
             if not (m.get("seances") or m.get("videos_intro") or m.get("ressources") or m.get("fichiers")):
-                futurs.append((d, m))
+                if complet:
+                    n += 1
+                    code, nom = mod_titre(m, langue).split(" · ", 1) if " · " in mod_titre(m, langue) else ("", mod_titre(m, langue))
+                    lignes.append(
+                        f'<li><div class="pl-row pl-row-futur"><span class="pl-n mono">{n:02d}</span>'
+                        f'<span class="pl-thumb pl-thumb-vide" aria-hidden="true"></span>'
+                        f'<span class="pl-c"><span class="pl-code mono">{e(code)}</span><span class="pl-t">{e(nom)}</span>'
+                        f'<span class="pl-en">{e(mod_sous(m, langue))}</span></span>'
+                        f'<span class="pl-s"><span class="pl-meta">{t["a_venir"]}</span></span></div></li>')
+                else:
+                    futurs.append((d, m))
                 continue
             n += 1
             v = video_module(m, langue)
