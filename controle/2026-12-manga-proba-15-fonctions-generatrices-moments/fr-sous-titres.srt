@@ -1,0 +1,303 @@
+1
+00:00:03,000 --> 00:00:12,535
+Bonjour et bienvenue dans le Parcours probabilités d'Actu-Basics ! Voici la quinzième vidéo du parcours, sur les fonctions génératrices des moments.
+
+2
+00:00:12,835 --> 00:00:29,797
+Chez Actu-Basics Assurance, une entreprise fictive, Marvette suit deux portefeuilles. Le nombre de sinistres auto d'un mois suit une loi de Poisson de moyenne deux. Le nombre de sinistres habitation, indépendant du premier, suit une loi de Poisson de moyenne trois.
+
+3
+00:00:30,097 --> 00:00:40,217
+John doit prévoir le nombre total de sinistres du mois. Additionner deux variables aléatoires, ce n'est pas additionner deux nombres. Quelle est la loi du total ?
+
+4
+00:00:40,517 --> 00:00:51,381
+À la fin de cette vidéo, tu sauras résoudre cette question d'examen. Quelle est la loi du nombre total de sinistres, et quelle est la probabilité d'en avoir exactement deux dans le mois ?
+
+5
+00:00:52,381 --> 00:01:10,118
+Pour suivre cet épisode, tu as besoin des vidéos sept à onze. La variance et la loi binomiale, les lois de Poisson, exponentielle et normale, et l'indépendance, avec la règle E de X Y égale E de X fois E de Y. Nous les rappellerons à chaque calcul.
+
+6
+00:01:11,118 --> 00:01:13,688
+Voici les trois chapitres de cet épisode.
+
+7
+00:01:13,988 --> 00:01:18,854
+Un, la fonction génératrice des moments, une fonction qui résume toute une loi.
+
+8
+00:01:19,154 --> 00:01:25,636
+Deux, les moments par dérivation, pour obtenir l'espérance et la variance sans calculer de somme.
+
+9
+00:01:25,936 --> 00:01:31,887
+Trois, l'unicité et la règle des sommes de variables indépendantes, qui répond à la question de John.
+
+10
+00:01:32,887 --> 00:01:46,424
+Chapitre un. À la fin de ce chapitre, tu sauras calculer la fonction génératrice des moments d'une loi discrète ou continue. En classe, John présente un outil un peu étrange, l'espérance de e puissance t X.
+
+11
+00:01:46,724 --> 00:01:55,802
+Lina se demande à quoi peut servir une telle fonction. Patience, elle va contenir l'espérance, la variance, et même toute la loi.
+
+12
+00:01:56,802 --> 00:02:20,871
+Définition. La fonction génératrice des moments de X est la fonction M définie par M de t égale l'espérance de e puissance t X, pour les réels t proches de zéro où cette espérance existe. Dans le cas discret, c'est la somme des e puissance t x fois la probabilité que X vaille x. Dans le cas continu, c'est l'intégrale de e puissance t x fois la densité.
+
+13
+00:02:21,171 --> 00:02:36,700
+En clair, pour chaque nombre t, on transforme X en e puissance t X et l'on prend la moyenne. En t égale zéro, e puissance zéro vaut un, donc M de zéro vaut toujours un. C'est une première vérification de tous tes calculs.
+
+14
+00:02:37,700 --> 00:02:53,819
+Exemple résolu. Une variable de Bernoulli vaut zéro avec la probabilité un moins p et un avec la probabilité p. Sa fonction génératrice vaut e puissance zéro fois un moins p, plus e puissance t fois p, soit un moins p plus p e puissance t.
+
+15
+00:02:54,119 --> 00:03:11,651
+Pour la loi de Poisson de paramètre lambda, on somme e puissance t k fois e puissance moins lambda fois lambda puissance k sur k factorielle. On sort e puissance moins lambda, et l'on regroupe lambda puissance k et e puissance t k en lambda e puissance t, le tout puissance k.
+
+16
+00:03:11,951 --> 00:03:31,825
+Il nous faut un résultat nouveau, la série de l'exponentielle, que nous admettons. Pour tout nombre u, la somme de u puissance k sur k factorielle, un plus u plus u carré sur deux factorielle, et ainsi de suite, vaut e puissance u. C'est d'ailleurs pour cela que les probabilités de Poisson ont une somme égale à un.
+
+17
+00:03:32,125 --> 00:03:49,008
+Avec u égale lambda e puissance t, la somme vaut e puissance lambda e puissance t. Donc M de t égale e puissance lambda fois e puissance t moins un. Vérification, en t égale zéro, l'exposant est nul et M de zéro vaut bien un.
+
+18
+00:03:50,008 --> 00:04:09,436
+Exemple résolu, avec une densité. Pour la loi exponentielle de paramètre lambda, on intègre de zéro à plus l'infini e puissance t x fois lambda e puissance moins lambda x. On regroupe les exponentielles, il reste lambda fois l'intégrale de e puissance moins lambda moins t, fois x.
+
+19
+00:04:09,736 --> 00:04:27,667
+Comme dans la vidéo neuf, une primitive de e puissance moins a x est moins e puissance moins a x sur a, avec ici a égale lambda moins t. Si t est inférieur à lambda, a est positif et l'exponentielle tend vers zéro à l'infini. L'intégrale vaut un sur lambda moins t.
+
+20
+00:04:27,967 --> 00:04:39,142
+Donc M de t égale lambda sur lambda moins t, seulement pour t inférieur à lambda. Au-delà, l'intégrale est infinie. C'est pourquoi on se limite aux t proches de zéro.
+
+21
+00:04:40,142 --> 00:04:56,208
+À toi ! Le nombre N de sinistres vaut zéro, un ou deux avec les probabilités zéro virgule cinq, zéro virgule trois et zéro virgule deux. Écris sa fonction génératrice des moments, puis vérifie M de zéro. Mets la vidéo sur pause.
+
+22
+00:05:04,508 --> 00:05:17,601
+Chaque valeur x apporte e puissance t x fois sa probabilité. Zéro virgule cinq fois e puissance zéro, plus zéro virgule trois e puissance t, plus zéro virgule deux e puissance deux t.
+
+23
+00:05:17,901 --> 00:05:31,231
+En t égale zéro, toutes les exponentielles valent un, et M de zéro vaut zéro virgule cinq plus zéro virgule trois plus zéro virgule deux, soit un. Nous garderons cette fonction pour le chapitre deux.
+
+24
+00:05:32,231 --> 00:05:49,431
+Chapitre deux. À la fin de ce chapitre, tu sauras obtenir l'espérance et la variance en dérivant la fonction génératrice. Andrea explique le nom. Les moments de X sont les espérances de X, de X au carré, de X au cube, et ainsi de suite.
+
+25
+00:05:49,731 --> 00:05:56,518
+Marvette veut savoir comment une seule fonction peut les contenir tous. La réponse est dans ses dérivées en zéro.
+
+26
+00:05:57,518 --> 00:06:20,675
+Théorème. Si M existe autour de zéro, sa dérivée d'ordre k en zéro est le moment d'ordre k, l'espérance de X puissance k. En particulier, M prime de zéro égale E de X, et M seconde de zéro égale E de X au carré. La variance s'en déduit par la formule de la vidéo sept, E de X au carré moins le carré de E de X.
+
+27
+00:06:20,975 --> 00:06:24,063
+Démontrons-le au tableau, dans le cas discret.
+
+28
+00:06:25,063 --> 00:06:28,239
+Démonstration au tableau, dans le cas discret.
+
+29
+00:06:28,539 --> 00:06:36,884
+Par la définition donnée plus haut, M de t est une somme pondérée d'exponentielles, e puissance t x fois p de x.
+
+30
+00:06:37,184 --> 00:06:57,268
+La dérivée d'une somme est la somme des dérivées, donc on dérive chaque terme par rapport à t. La dérivée de e puissance u est u prime fois e puissance u. Ici u égale t x, et sa dérivée par rapport à t est x. La dérivée de e puissance t x est donc x fois e puissance t x.
+
+31
+00:06:57,568 --> 00:07:04,868
+En t égale zéro, l'exponentielle vaut un. Il reste la somme des x fois p de x, l'espérance de X.
+
+32
+00:07:05,168 --> 00:07:14,347
+En dérivant une seconde fois, chaque terme prend un second facteur x. On obtient E de X au carré, et la variance s'en déduit. C'est démontré.
+
+33
+00:07:15,347 --> 00:07:28,872
+Exemple résolu. Voici la fonction génératrice de la loi de Poisson de paramètre deux, e puissance deux fois e puissance t moins un. La courbe passe par le point zéro un, comme toutes les fonctions génératrices.
+
+34
+00:07:29,172 --> 00:07:47,069
+On dérive avec la règle de la fonction composée. M prime de t égale deux e puissance t fois M de t. En zéro, deux fois un fois un, soit deux. La tangente en zéro a pour pente deux, c'est l'espérance, la moyenne de la loi de Poisson, comme dans la vidéo huit.
+
+35
+00:07:47,369 --> 00:08:11,251
+On dérive encore, en dérivant un produit. M seconde de t égale deux e puissance t fois M de t, plus deux e puissance t fois M prime de t. En zéro, deux plus deux fois deux, soit six. C'est E de X au carré. La variance vaut six moins deux au carré, soit deux. Pour la loi de Poisson, la variance est égale à l'espérance.
+
+36
+00:08:12,251 --> 00:08:39,549
+Exemple résolu. Écrivons M de t comme lambda fois lambda moins t, puissance moins un. En dérivant, la puissance moins un donne moins un fois la puissance moins deux, et la dérivée de lambda moins t vaut moins un. Les deux signes moins se compensent, M prime de t égale lambda fois lambda moins t puissance moins deux. De même, M seconde de t égale deux lambda fois lambda moins t puissance moins trois.
+
+37
+00:08:39,849 --> 00:08:51,515
+En t égale zéro, M prime de zéro égale lambda sur lambda au carré, un sur lambda. Et M seconde de zéro égale deux lambda sur lambda au cube, deux sur lambda au carré.
+
+38
+00:08:51,815 --> 00:09:03,402
+La variance vaut deux sur lambda au carré moins un sur lambda au carré, soit un sur lambda au carré. On retrouve les résultats de la vidéo neuf, sans aucune intégration par parties.
+
+39
+00:09:04,402 --> 00:09:13,840
+Erreur fréquente, prendre M seconde de zéro pour la variance. Pour la loi de Poisson de paramètre deux, certains annoncent une variance de six.
+
+40
+00:09:14,140 --> 00:09:31,825
+C'est faux. M seconde de zéro est le moment d'ordre deux, l'espérance de X au carré. Pour la variance, il faut retrancher le carré de l'espérance, six moins deux au carré, soit deux. Pense à la formule de la vidéo sept, E de X au carré moins E de X au carré.
+
+41
+00:09:32,825 --> 00:09:49,946
+À toi ! Reprends la fonction génératrice de l'exercice un point un, zéro virgule cinq plus zéro virgule trois e puissance t plus zéro virgule deux e puissance deux t. Calcule l'espérance et la variance de N par dérivation. Mets la vidéo sur pause.
+
+42
+00:09:58,246 --> 00:10:17,883
+La dérivée de e puissance deux t vaut deux e puissance deux t. Donc M prime de t égale zéro virgule trois e puissance t plus zéro virgule quatre e puissance deux t. En dérivant encore, M seconde de t égale zéro virgule trois e puissance t plus zéro virgule huit e puissance deux t.
+
+43
+00:10:18,183 --> 00:10:36,912
+En zéro, l'espérance vaut zéro virgule trois plus zéro virgule quatre, soit zéro virgule sept. E de N au carré vaut zéro virgule trois plus zéro virgule huit, un virgule un. La variance vaut un virgule un moins zéro virgule sept au carré, soit zéro virgule soixante et un.
+
+44
+00:10:37,912 --> 00:10:58,284
+Exercice de type examen. Chez Actu-Basics Assurance, entreprise fictive, le montant X d'un sinistre, en milliers d'euros, a pour fonction génératrice un moins trois t, puissance moins deux, pour t inférieur à un tiers. Calcule l'espérance et la variance de X. Mets la vidéo sur pause.
+
+45
+00:11:06,584 --> 00:11:25,346
+On dérive une puissance d'une fonction. Moins deux fois un moins trois t puissance moins trois, fois la dérivée de un moins trois t, moins trois. Cela donne six fois un moins trois t puissance moins trois. On recommence, six fois moins trois fois moins trois, cinquante-quatre, fois un moins trois t puissance moins quatre.
+
+46
+00:11:25,646 --> 00:11:43,830
+En zéro, l'espérance vaut six, donc six mille euros, et E de X au carré vaut cinquante-quatre. La variance vaut cinquante-quatre moins six au carré, soit dix-huit, en millions d'euros au carré. Pas besoin de connaître la loi, la fonction génératrice suffit.
+
+47
+00:11:44,830 --> 00:11:57,383
+Chapitre trois. À la fin de ce chapitre, tu sauras trouver la loi d'une somme de variables indépendantes avec les fonctions génératrices. John revient à ses deux portefeuilles, auto et habitation.
+
+48
+00:11:57,683 --> 00:12:07,647
+Lina découvre la propriété magique. Pour des variables indépendantes, la fonction génératrice de la somme est le produit des fonctions génératrices.
+
+49
+00:12:08,647 --> 00:12:22,683
+Théorème. Premier point, l'unicité, que nous admettons. Si deux variables ont la même fonction génératrice autour de zéro, elles ont la même loi. La fonction génératrice est comme une empreinte digitale de la loi.
+
+50
+00:12:22,983 --> 00:12:31,581
+Deuxième point, si X et Y sont indépendantes, la fonction génératrice de X plus Y est le produit des deux fonctions génératrices.
+
+51
+00:12:31,881 --> 00:12:43,558
+Troisième point, pour une transformation affine, la fonction génératrice de a X plus b en t vaut e puissance b t fois M X de a t. Démontrons ces deux points au tableau.
+
+52
+00:12:44,558 --> 00:12:50,515
+Démonstration au tableau. X et Y sont indépendantes, et a et b sont deux réels.
+
+53
+00:12:50,815 --> 00:13:02,376
+On part de la définition de la fonction génératrice. Puis, comme e puissance a plus b égale e puissance a fois e puissance b, l'exponentielle d'une somme est le produit des exponentielles.
+
+54
+00:13:02,676 --> 00:13:17,894
+Comme X et Y sont indépendantes, e puissance t X et e puissance t Y le sont aussi, car chacune ne dépend que d'une des deux variables. L'espérance du produit est alors le produit des espérances, la règle de la vidéo onze.
+
+55
+00:13:18,194 --> 00:13:37,419
+Pour a X plus b, on écrit e puissance t fois a X plus b comme e puissance b t fois e puissance a t fois X. La constante e puissance b t sort de l'espérance, par linéarité, vidéo six. Il reste la définition de M X, évaluée en a t. C'est démontré.
+
+56
+00:13:38,419 --> 00:14:02,657
+Exemple résolu. Soit S la somme de n variables de Bernoulli indépendantes de paramètre p, comme le nombre de succès dans n essais de la vidéo sept. Par le théorème, la fonction génératrice de S est le produit des n fonctions génératrices, chacune égale à un moins p plus p e puissance t. Donc M S de t égale un moins p plus p e puissance t, puissance n.
+
+57
+00:14:02,957 --> 00:14:25,288
+En dérivant, n fois un moins p plus p e puissance t, puissance n moins un, fois p e puissance t. En zéro, il reste n p, l'espérance de la loi binomiale. Et par unicité, cette fonction est l'empreinte de la loi binomiale de paramètres n et p. La binomiale est bien une somme de Bernoulli indépendantes.
+
+58
+00:14:26,288 --> 00:14:35,202
+Erreur fréquente, additionner les fonctions génératrices. Comme on additionne X et Y, certains additionnent M X et M Y.
+
+59
+00:14:35,502 --> 00:14:54,001
+C'est faux, et un test rapide le montre. En t égale zéro, on trouverait un plus un, deux, alors que toute fonction génératrice vaut un en zéro. La somme des variables donne un produit d'exponentielles, donc un produit de fonctions génératrices. Et cette règle exige l'indépendance.
+
+60
+00:14:55,001 --> 00:15:15,556
+À toi ! La variable X a pour fonction génératrice e puissance trois t plus deux t au carré. On admet que la loi normale d'espérance mu et de variance sigma au carré a pour fonction génératrice e puissance mu t plus sigma au carré t au carré sur deux. Quelle est la loi de X ? Mets la vidéo sur pause.
+
+61
+00:15:23,856 --> 00:15:37,598
+Ce n'est pas la loi de Poisson, dont la fonction génératrice contient e puissance t dans l'exposant. Ce n'est pas la normale d'espérance deux, car le coefficient de t est trois. Et attention au piège, deux n'est pas la variance.
+
+62
+00:15:37,898 --> 00:16:10,322
+La bonne réponse est C. On identifie mu égale trois, et sigma au carré sur deux égale deux, donc sigma au carré égale quatre. Par unicité, X suit la loi normale d'espérance trois et de variance quatre, notée N de trois, quatre. Au passage, si Y suit la loi normale N de mu, sigma au carré, M de Y en un est l'espérance de e puissance Y, soit e puissance mu plus sigma au carré sur deux. C'est l'espérance de la loi log-normale, admise dans la vidéo dix.
+
+63
+00:16:11,322 --> 00:16:33,384
+Exercice de type examen. X et Y sont indépendantes, X a pour fonction génératrice zéro virgule six plus zéro virgule quatre e puissance t, au cube, et Y la même expression au carré. Trouve la loi de X plus Y, la probabilité que X plus Y soit nul, et son espérance. Mets la vidéo sur pause.
+
+64
+00:16:41,684 --> 00:16:54,710
+Par indépendance, on multiplie. La puissance trois fois la puissance deux donne la puissance cinq. Par unicité, X plus Y suit la loi binomiale de paramètres cinq et zéro virgule quatre.
+
+65
+00:16:55,010 --> 00:17:09,249
+La somme est nulle quand les cinq essais échouent, avec la probabilité zéro virgule six puissance cinq, environ zéro virgule zéro sept sept huit. L'espérance vaut n p, cinq fois zéro virgule quatre, soit deux.
+
+66
+00:17:10,249 --> 00:17:31,653
+Exercice de synthèse, c'est la question du début. Le nombre de sinistres auto N un suit la loi de Poisson de moyenne deux, et le nombre de sinistres habitation N deux, indépendant, la loi de Poisson de moyenne trois. Trouve la loi du total S, puis la probabilité d'exactement deux sinistres. Mets la vidéo sur pause.
+
+67
+00:17:39,953 --> 00:18:02,538
+Par indépendance, on multiplie les fonctions génératrices. E puissance deux fois e puissance t moins un, fois e puissance trois fois e puissance t moins un, donne e puissance cinq fois e puissance t moins un, car les exposants s'additionnent. C'est l'empreinte de la loi de Poisson de paramètre cinq. Par unicité, S suit cette loi.
+
+68
+00:18:02,838 --> 00:18:20,768
+La probabilité de deux sinistres vaut e puissance moins cinq fois cinq au carré sur deux factorielle, soit douze virgule cinq e puissance moins cinq, environ zéro virgule zéro huit quatre deux. Les paramètres de lois de Poisson indépendantes s'additionnent. John a sa réponse.
+
+69
+00:18:21,768 --> 00:18:28,633
+Voici l'empreinte du total, e puissance cinq fois e puissance t moins un. Elle passe par le point zéro un.
+
+70
+00:18:28,933 --> 00:18:41,494
+Sa pente en zéro vaut cinq, l'espérance du total, deux plus trois. Et la dérivée seconde donne une variance de cinq, elle aussi égale à deux plus trois, comme il se doit pour des variables indépendantes.
+
+71
+00:18:42,494 --> 00:18:55,976
+Résumons. La fonction génératrice des moments est M de t égale l'espérance de e puissance t X. Elle vaut toujours un en zéro. Retiens celles des lois de Bernoulli, de Poisson et exponentielle.
+
+72
+00:18:56,276 --> 00:19:07,897
+Ses dérivées en zéro donnent les moments, M prime de zéro égale E de X, M seconde de zéro égale E de X au carré, et la variance est M seconde de zéro moins le carré de M prime de zéro.
+
+73
+00:19:08,197 --> 00:19:20,627
+Deux lois de même fonction génératrice sont égales. Et pour des variables indépendantes, la fonction génératrice de la somme est le produit. C'est ainsi que les lois de Poisson indépendantes s'additionnent.
+
+74
+00:19:21,627 --> 00:19:33,975
+À retenir, M de t égale E de e puissance t X, ses dérivées en zéro donnent les moments, et pour des variables indépendantes, la fonction génératrice de la somme est le produit.
+
+75
+00:19:34,275 --> 00:19:55,518
+Et toi, voici ta question. Si un troisième portefeuille indépendant, de Poisson de moyenne un, s'ajoutait aux deux autres, quelle serait la probabilité de n'avoir aucun sinistre dans le mois ? Dis-le en commentaire ! Si cet épisode t'a aidé, clique sur j'aime, partage la vidéo et abonne-toi pour suivre le parcours probabilités.
+
+76
+00:19:55,818 --> 00:20:11,589
+Merci d'avoir suivi cet épisode, et bravo d'être allé jusqu'au bout ! Dans la prochaine vidéo, on passera aux couples de variables continues, avec les lois jointes, marginales et conditionnelles. Merci de m'avoir suivi, et à très bientôt !
