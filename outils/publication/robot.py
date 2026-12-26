@@ -120,6 +120,16 @@ ETAPES_YOUTUBE = ("miniature", "sous-titres", "playlist")
 # Compléments ratés refaits seulement pour les sorties proches : le 25/12, les sous-titres des leçons
 # programmées jusqu'à fin janvier ont épuisé le quota du jour en une heure (400 unités chacun).
 HORIZON_COMPLEMENTS = dt.timedelta(days=3)
+# Erreurs passagères (quota du jour, limite d'envois, anti-spam Meta) : elles ne comptent pas dans
+# ESSAIS_MAX et sont retentées toutes les heures (le 25/12, trois refus de quota bloquaient un Short pour de bon).
+PASSAGERES = ("quotaExceeded", "uploadLimitExceeded", "rateLimitExceeded", "429 Client Error", "'code': 368")
+ECART_PASSAGERES = dt.timedelta(minutes=60)
+
+
+def passagere(erreur: str | None) -> bool:
+    return any(m in (erreur or "") for m in PASSAGERES)
+
+
 QUOTA_YOUTUBE = {"epuise": False}  # mis à vrai au premier « quotaExceeded » d'un passage
 
 
@@ -268,8 +278,14 @@ def traiter_lot(gh: GitHub, version: dict, maintenant: dt.datetime, essai: bool,
                 continue
             if p.plateforme in pauses or p.compte in pauses:
                 continue
-            if deja.get("statut") == "erreur" and deja.get("essais", 0) >= ESSAIS_MAX:
-                continue
+            if deja.get("statut") == "erreur":
+                if passagere(deja.get("erreur")):
+                    if maintenant - dt.datetime.fromisoformat(deja["le"]) < ECART_PASSAGERES:
+                        continue
+                    if p.plateforme == "youtube" and QUOTA_YOUTUBE["epuise"]:
+                        continue
+                elif deja.get("essais", 0) >= ESSAIS_MAX:
+                    continue
             que_faire = L.action(p, maintenant)
             if que_faire == "attendre":
                 continue
@@ -286,6 +302,9 @@ def traiter_lot(gh: GitHub, version: dict, maintenant: dt.datetime, essai: bool,
                 journal.append(f"[essai] {p.id} : {que_faire} sur {NOMS[p.plateforme]} ({p.compte}) "
                                f"pour {L.heure_locale(p.quand)}")
                 continue
+            if p.plateforme == "youtube" and QUOTA_YOUTUBE["epuise"]:
+                journal.append(f"{p.id} : quota YouTube du jour épuisé, envoi au prochain passage")
+                continue
             try:
                 chemins = {n: verifier_fichier(gh, version, lot, n, dossier) for n in p.fichiers()}
                 res = executer(p, que_faire, chemins, fab)
@@ -298,9 +317,12 @@ def traiter_lot(gh: GitHub, version: dict, maintenant: dt.datetime, essai: bool,
                     except Exception as e:
                         journal.append(f"{p.id} : légende non envoyée ({e})")
             except Exception as e:
-                essais = etat.get(p.id, {}).get("essais", 0) + 1
+                texte = detail(e)
+                essais = etat.get(p.id, {}).get("essais", 0) + (0 if passagere(texte) else 1)
+                if p.plateforme == "youtube" and "quotaExceeded" in texte:
+                    QUOTA_YOUTUBE["epuise"] = True
                 etat[p.id] = {"statut": "erreur", "essais": essais, "le": maintenant.isoformat(),
-                              "erreur": str(e)[:500]}
+                              "erreur": texte[:500]}
                 journal.append(f"{p.id} : ERREUR ({detail(e)})")
                 traceback.print_exc()
             gh.ecrire_etat(version, etat)  # après chaque publication, pour ne jamais publier deux fois
