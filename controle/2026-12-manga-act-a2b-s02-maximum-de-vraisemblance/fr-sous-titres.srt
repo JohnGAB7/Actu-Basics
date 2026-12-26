@@ -1,0 +1,363 @@
+1
+00:00:03,000 --> 00:00:12,598
+Bonjour et bienvenue dans le parcours actuariel d'Actu-Basics ! Avec John, notre actuaire, on continue le module de statistique de l'assurance.
+
+2
+00:00:12,898 --> 00:00:25,285
+Chez Actu-Basics Assurance, une entreprise fictive, Andrea a estimé une loi par la méthode des moments. Mais elle a vu que cette méthode devient fragile quand quelques sinistres géants dominent.
+
+3
+00:00:25,585 --> 00:00:39,092
+John lui propose la méthode préférée des actuaires. Comme un détective, on cherche le suspect qui rend les indices les plus probables. Ici, les indices sont les sinistres, et le suspect est la valeur du paramètre.
+
+4
+00:00:39,392 --> 00:00:49,342
+Dans cette séance, on écrit la vraisemblance, on démontre au tableau les estimateurs de trois lois, puis on mesure leur précision par l'information de Fisher.
+
+5
+00:00:50,342 --> 00:01:06,323
+À la fin de cette vidéo, tu sauras résoudre ce problème de type examen. Un assureur a observé quatre sinistres, de deux cents, cinq cents, mille et trois mille euros. Il les décrit par une loi de Pareto, dont le paramètre d'échelle thêta vaut mille euros.
+
+6
+00:01:06,623 --> 00:01:16,764
+Quelle est l'estimation de alpha par le maximum de vraisemblance, et quelle probabilité de dépasser deux mille euros en déduit-il ? On le résoudra ensemble à la fin.
+
+7
+00:01:17,764 --> 00:01:39,916
+Pour cette séance, il te faut le logarithme de la vidéo deux, l'indépendance de la vidéo huit, les lois de Poisson, exponentielle et de Pareto des vidéos neuf et dix, la moyenne de la vidéo onze et l'estimateur de la vidéo quatorze. Côté calcul, la dérivée et la recherche d'un maximum sont dans les vidéos cinq et six du parcours mathématiques.
+
+8
+00:01:40,916 --> 00:01:43,476
+Voici les quatre chapitres de cette séance.
+
+9
+00:01:43,776 --> 00:01:45,618
+Un, la vraisemblance.
+
+10
+00:01:45,918 --> 00:01:49,733
+Deux, le score, pour l'exponentielle et la Poisson.
+
+11
+00:01:50,033 --> 00:01:53,210
+Trois, la loi de Pareto et le choix entre deux lois.
+
+12
+00:01:53,510 --> 00:01:58,552
+Quatre, la précision de l'estimation et la propriété d'invariance.
+
+13
+00:01:59,552 --> 00:02:07,663
+Passons au chapitre un, la vraisemblance. En probabilités, on connaît le paramètre, et on calcule la chance des données.
+
+14
+00:02:07,963 --> 00:02:20,698
+En mil neuf cent vingt-deux, le statisticien britannique Ronald Fisher a retourné la question dans un article fondateur. Les données sont fixées, et on regarde leur probabilité comme une fonction du paramètre.
+
+15
+00:02:21,698 --> 00:02:48,307
+Définition. Pour n observations indépendantes, de densité ou de probabilité f de x et de thêta, la vraisemblance L de thêta est le produit des f de x i. Le produit vient de l'indépendance, comme dans la vidéo huit. La log-vraisemblance, notée l, est son logarithme. L'estimateur du maximum de vraisemblance, thêta chapeau, est la valeur de thêta qui les rend maximales.
+
+16
+00:02:48,607 --> 00:03:06,718
+Dit simplement, on essaie toutes les valeurs du paramètre, et on garde celle sous laquelle les données observées étaient les plus probables. Le logarithme change le produit en somme, plus facile à dériver, comme dans la vidéo deux. Et comme il est croissant, L et l ont leur maximum au même endroit.
+
+17
+00:03:07,718 --> 00:03:27,416
+Exemple résolu. Dix contrats, chacun a un sinistre dans l'année avec la même probabilité p, indépendamment des autres. On observe deux sinistres. Par indépendance, la probabilité de ces observations est p au carré, pour les deux contrats sinistrés, fois un moins p, puissance huit, pour les huit autres.
+
+18
+00:03:27,716 --> 00:03:39,710
+Essayons des valeurs. Avec p égal à zéro virgule un, elle vaut zéro virgule zéro zéro quatre trois. Avec p égal à zéro virgule deux, zéro virgule zéro zéro six sept un.
+
+19
+00:03:40,010 --> 00:03:53,556
+Avec p égal à zéro virgule trois, elle redescend à zéro virgule zéro zéro cinq un neuf. Le maximum est en zéro virgule deux, la proportion observée, deux sur dix. On le démontrera dans l'exercice.
+
+20
+00:03:54,556 --> 00:04:10,632
+Reprenons les dix sinistres d'Andrea, de somme dix-neuf mille cinq cents euros, avec une loi exponentielle. Sa log-vraisemblance vaut moins dix fois logarithme de thêta, moins dix-neuf mille cinq cents sur thêta. On le démontre au chapitre deux. Voici sa courbe.
+
+21
+00:04:10,932 --> 00:04:23,455
+À gauche du sommet, la courbe monte, sa pente est positive. À droite, elle descend, sa pente est négative. La dérivée, qu'on appelle le score, change de signe au sommet.
+
+22
+00:04:23,755 --> 00:04:39,717
+Au sommet, la tangente est horizontale, le score est nul. On le trouve en thêta chapeau égal à dix-neuf mille cinq cents sur dix, mille neuf cent cinquante euros, la moyenne. La log-vraisemblance y vaut moins quatre-vingt-cinq virgule septante-six.
+
+23
+00:04:40,017 --> 00:04:53,493
+Avec cent sinistres de même moyenne, la courbe garde son sommet au même endroit, mais elle devient beaucoup plus pointue. L'estimation est plus précise. Cette courbure, c'est l'information de Fisher du chapitre quatre.
+
+24
+00:04:54,493 --> 00:05:00,477
+Passons au chapitre deux, le score. Lina ne veut pas essayer toutes les valeurs une à une.
+
+25
+00:05:00,777 --> 00:05:08,854
+Elle a raison. On cherche le sommet comme dans le parcours mathématiques : là où la dérivée s'annule, avec une dérivée seconde négative.
+
+26
+00:05:09,854 --> 00:05:28,857
+Définition. Le score est la dérivée de la log-vraisemblance par rapport au paramètre. L'estimateur du maximum de vraisemblance annule le score. Pour être sûr que c'est un maximum, on vérifie que la dérivée seconde y est négative, comme dans la vidéo six du parcours mathématiques.
+
+27
+00:05:29,157 --> 00:05:37,720
+Dit simplement, au sommet d'une colline, le sol est plat, et il redescend de chaque côté. C'est ce qu'on a vu sur la courbe des dix sinistres.
+
+28
+00:05:38,720 --> 00:05:47,949
+Démonstration au tableau. La densité exponentielle de moyenne thêta, vue dans la vidéo dix, vaut un sur thêta fois e puissance moins x sur thêta.
+
+29
+00:05:48,249 --> 00:06:02,729
+On prend son logarithme. Le logarithme d'un produit est la somme des logarithmes, vidéo deux. Le logarithme de un sur thêta vaut moins logarithme de thêta, et le logarithme de e puissance moins x sur thêta vaut moins x sur thêta.
+
+30
+00:06:03,029 --> 00:06:14,024
+On somme sur les n sinistres. Le premier terme est le même n fois, d'où moins n fois logarithme de thêta. Le second donne moins la somme des x, sur thêta.
+
+31
+00:06:14,324 --> 00:06:26,850
+On dérive par rapport à thêta, avec les règles de la vidéo cinq du parcours mathématiques. La dérivée de logarithme de thêta est un sur thêta, et celle de un sur thêta est moins un sur thêta au carré.
+
+32
+00:06:27,150 --> 00:06:38,701
+On annule le score, et l'on multiplie par thêta au carré. Il reste moins n fois thêta plus la somme des x égale zéro. Donc thêta chapeau vaut la somme divisée par n, la moyenne.
+
+33
+00:06:39,001 --> 00:06:54,893
+On vérifie le signe de la dérivée seconde au point thêta chapeau, où la somme des x vaut n fois thêta chapeau. Elle vaut moins n sur thêta chapeau au carré, négative. C'est bien un maximum, et ici le maximum de vraisemblance rejoint la méthode des moments.
+
+34
+00:06:55,893 --> 00:07:10,276
+Démonstration au tableau. Pour une loi de Poisson de paramètre lambda, vue dans la vidéo neuf, la probabilité d'observer x vaut e puissance moins lambda, fois lambda puissance x, divisé par factorielle x.
+
+35
+00:07:10,576 --> 00:07:20,539
+On prend le logarithme, toujours avec les règles de la vidéo deux. Il reste moins lambda, plus x fois logarithme de lambda, moins logarithme de factorielle x.
+
+36
+00:07:20,839 --> 00:07:27,780
+On somme sur les n observations. Le dernier terme ne dépend pas de lambda : il disparaîtra à la dérivation.
+
+37
+00:07:28,080 --> 00:07:43,169
+On dérive par rapport à lambda et on annule. Moins n plus la somme des x sur lambda vaut zéro, donc lambda chapeau est la moyenne. La dérivée seconde, moins la somme des x sur lambda au carré, est négative : c'est un maximum.
+
+38
+00:07:44,169 --> 00:07:57,347
+Erreur fréquente, oublier le facteur un sur thêta de la densité, et donc le terme moins n fois logarithme de thêta. Il reste moins la somme des x sur thêta, qui augmente toujours quand thêta grandit.
+
+39
+00:07:57,647 --> 00:08:08,624
+Cette fonction n'a pas de sommet, et l'on croirait que thêta doit être infini. On ne supprime que les termes qui ne dépendent pas du paramètre, comme le logarithme de factorielle x pour la Poisson.
+
+40
+00:08:09,624 --> 00:08:22,265
+À toi de jouer ! Reprends les dix contrats et les deux sinistres de l'exemple un point un. Démontre par le score que la probabilité estimée vaut zéro virgule deux. Mets la vidéo sur pause.
+
+41
+00:08:30,565 --> 00:08:41,334
+Le logarithme change le produit en somme, et les puissances en facteurs, vidéo deux. On obtient deux fois logarithme de p, plus huit fois logarithme de un moins p.
+
+42
+00:08:41,634 --> 00:08:51,521
+On dérive. La dérivée de logarithme de un moins p vaut moins un sur un moins p, par la règle de la vidéo cinq du parcours mathématiques. On annule le score.
+
+43
+00:08:51,821 --> 00:08:58,954
+On multiplie par p fois un moins p. Il reste deux fois un moins p égale huit p, soit deux égale dix p.
+
+44
+00:08:59,254 --> 00:09:11,245
+Donc p chapeau vaut deux sur dix, la proportion observée. La dérivée seconde, moins deux sur p carré moins huit sur un moins p au carré, est négative : c'est un maximum.
+
+45
+00:09:12,245 --> 00:09:23,913
+Passons au chapitre trois, la loi de Pareto et le choix entre deux lois. Marvette se demande si les dix sinistres ne viendraient pas plutôt d'une loi de Pareto, à queue lourde.
+
+46
+00:09:24,214 --> 00:09:34,470
+Pour Pareto, la méthode des moments ne donne pas une bonne estimation quand la queue est très lourde. Le maximum de vraisemblance, lui, fonctionne très bien.
+
+47
+00:09:35,470 --> 00:09:46,886
+Démonstration au tableau. La survie de Pareto, vue dans la vidéo dix, vaut thêta sur thêta plus x, puissance alpha. La densité est l'opposé de sa dérivée.
+
+48
+00:09:47,186 --> 00:10:05,660
+On écrit la survie comme thêta puissance alpha, fois thêta plus x puissance moins alpha. On dérive par rapport à x avec la règle des puissances de la vidéo cinq du parcours mathématiques. On obtient alpha fois thêta puissance alpha, divisé par thêta plus x, puissance alpha plus un.
+
+49
+00:10:05,960 --> 00:10:17,890
+On prend le logarithme avec les règles de la vidéo deux. Il reste logarithme de alpha, plus alpha fois logarithme de thêta, moins alpha plus un fois logarithme de thêta plus x.
+
+50
+00:10:18,190 --> 00:10:31,912
+On somme sur les n sinistres et l'on dérive par rapport à alpha, thêta étant connu. On regroupe les logarithmes : logarithme de thêta plus x, moins logarithme de thêta, égale logarithme de un plus x sur thêta.
+
+51
+00:10:32,212 --> 00:10:45,964
+On annule le score. Alpha chapeau vaut n, divisé par la somme des logarithmes de un plus x i sur thêta. La dérivée seconde, moins n sur alpha au carré, est négative : c'est un maximum.
+
+52
+00:10:46,964 --> 00:11:04,010
+Exemple résolu, tiré de la séance du site. Pour une Pareto d'échelle trois mille euros, la somme des logarithmes de un plus x i sur trois mille vaut quatre virgule sept un neuf cinq. Alpha chapeau vaut dix divisé par cette somme, soit deux virgule un un huit huit.
+
+53
+00:11:04,310 --> 00:11:17,313
+En remplaçant alpha par alpha chapeau dans la log-vraisemblance, on trouve moins quatre-vingt-sept virgule vingt-sept pour Pareto. Pour l'exponentielle, on avait moins quatre-vingt-cinq virgule septante-six.
+
+54
+00:11:17,613 --> 00:11:30,180
+Les deux modèles ont chacun un paramètre estimé, on peut donc comparer directement. La log-vraisemblance de l'exponentielle est la plus grande : avec si peu de données, rien n'indique une queue plus lourde.
+
+55
+00:11:31,180 --> 00:11:48,768
+À toi de jouer ! Six sinistres fictifs, de cinq cents, mille trois cents, deux mille sept cents, neuf cents, mille six cents et trois mille euros. Avec une loi exponentielle, calcule thêta chapeau et la log-vraisemblance maximale. Mets la vidéo sur pause.
+
+56
+00:11:57,068 --> 00:12:03,451
+Thêta chapeau est la moyenne, dix mille divisé par six, soit mille six cent soixante-six euros soixante-sept.
+
+57
+00:12:03,751 --> 00:12:13,289
+On remplace dans la log-vraisemblance démontrée au chapitre deux. Moins six fois logarithme de thêta chapeau, moins la somme dix mille divisée par thêta chapeau.
+
+58
+00:12:13,589 --> 00:12:22,856
+Le premier terme vaut moins quarante-quatre virgule cinquante et un. Le second vaut exactement moins six, car la somme divisée par la moyenne redonne n.
+
+59
+00:12:23,156 --> 00:12:30,912
+La log-vraisemblance maximale vaut moins cinquante virgule cinquante et un. Elle servira pour comparer avec une autre loi.
+
+60
+00:12:31,912 --> 00:12:40,734
+Passons au chapitre quatre, la précision et l'invariance. John insiste, une estimation doit toujours venir avec sa précision.
+
+61
+00:12:41,034 --> 00:12:46,626
+On a vu que plus la courbe est pointue, plus l'estimation est précise. Mesurons cette courbure.
+
+62
+00:12:47,626 --> 00:13:06,964
+Définition. L'information de Fisher est l'opposé de l'espérance de la dérivée seconde de la log-vraisemblance. Pour un grand échantillon, la variance de l'estimateur vaut environ un divisé par l'information. Cette propriété générale est admise ici, mais on va la vérifier tout de suite sur l'exponentielle.
+
+63
+00:13:07,264 --> 00:13:23,426
+Dit simplement, la dérivée seconde mesure à quel point la courbe tourne au sommet. Une courbe très pointue désigne une valeur du paramètre sans hésitation : l'erreur type est petite. Une courbe plate laisse beaucoup de valeurs presque aussi vraisemblables.
+
+64
+00:13:24,426 --> 00:13:33,737
+Démonstration au tableau. On repart de la dérivée seconde du chapitre deux, cette fois pour une valeur quelconque de thêta, avec des sinistres encore aléatoires.
+
+65
+00:13:34,037 --> 00:13:44,903
+On dérive le score une seconde fois. La dérivée de moins n sur thêta est n sur thêta au carré, et celle de la somme sur thêta au carré est moins deux fois la somme sur thêta au cube.
+
+66
+00:13:45,203 --> 00:13:52,477
+Chaque sinistre a pour espérance thêta, donc la somme a pour espérance n fois thêta, par la linéarité de la vidéo onze.
+
+67
+00:13:52,777 --> 00:13:57,673
+On prend l'espérance et l'opposé. L'information vaut n sur thêta au carré.
+
+68
+00:13:57,973 --> 00:14:14,376
+Son inverse vaut thêta au carré sur n. Or, dans la vidéo onze, on a démontré que la variance de la moyenne vaut sigma au carré sur n, et sigma au carré vaut thêta au carré pour l'exponentielle, vidéo dix. La propriété est donc exacte ici.
+
+69
+00:14:14,676 --> 00:14:24,323
+L'erreur type de thêta chapeau vaut la racine de cette variance, en remplaçant thêta par son estimation. Elle vaut thêta chapeau divisé par racine de n.
+
+70
+00:14:25,323 --> 00:14:39,302
+Exemple résolu. Pour les dix sinistres, l'erreur type de thêta chapeau vaut mille neuf cent cinquante divisé par racine de dix, soit six cent seize euros soixante-quatre. Avec dix sinistres, l'estimation reste très imprécise.
+
+71
+00:14:39,602 --> 00:14:56,050
+Propriété d'invariance : pour estimer une grandeur qui dépend du paramètre, on remplace le paramètre par son estimation. La probabilité de dépasser cinq mille euros vaut e puissance moins cinq mille sur mille neuf cent cinquante, soit sept virgule septante pour cent.
+
+72
+00:14:56,350 --> 00:15:10,258
+Avec la Pareto estimée, la même probabilité vaut trois mille sur huit mille, puissance deux virgule un un huit huit, soit douze virgule cinquante-deux pour cent. Loin dans la queue, le choix du modèle change beaucoup le résultat.
+
+73
+00:15:11,258 --> 00:15:21,677
+Erreur fréquente, prendre la racine de l'information comme erreur type. On trouverait zéro virgule zéro zéro un six euro, une précision absurde pour dix sinistres.
+
+74
+00:15:21,977 --> 00:15:34,444
+Contrôle de bon sens : plus il y a d'information, plus l'erreur doit être petite. La variance est donc l'inverse de l'information, et l'erreur type vaut six cent seize euros soixante-quatre.
+
+75
+00:15:35,444 --> 00:15:52,867
+À toi de jouer ! Les décès du portefeuille d'Actu-Basics Assurance sur cinq ans, onze, quatorze, neuf, treize et seize, suivent une loi de Poisson. Calcule lambda chapeau et son erreur type par l'information de Fisher. Mets la vidéo sur pause.
+
+76
+00:16:01,167 --> 00:16:09,415
+Par la démonstration du chapitre deux, lambda chapeau est la moyenne, soixante-trois divisé par cinq, soit douze virgule six.
+
+77
+00:16:09,715 --> 00:16:20,577
+La dérivée seconde de la log-vraisemblance vaut moins la somme des x sur lambda au carré. L'espérance de la somme vaut n fois lambda, donc l'information vaut n sur lambda.
+
+78
+00:16:20,877 --> 00:16:27,293
+La variance vaut l'inverse, lambda sur n. On remplace lambda par douze virgule six.
+
+79
+00:16:27,593 --> 00:16:41,144
+L'erreur type vaut la racine de douze virgule six sur cinq, soit un virgule cinquante-neuf décès par an. Le taux de décès vaut zéro virgule cent vingt-six pour cent, à environ zéro virgule zéro trois point près.
+
+80
+00:16:42,144 --> 00:17:01,425
+Voici le problème de type examen du début. Quatre sinistres, de deux cents, cinq cents, mille et trois mille euros, d'une loi de Pareto d'échelle thêta égale à mille euros. Estime alpha par le maximum de vraisemblance, puis la probabilité de dépasser deux mille euros. Mets la vidéo sur pause.
+
+81
+00:17:11,725 --> 00:17:25,270
+Avec la formule démontrée au chapitre trois, on calcule un plus x sur mille pour chaque sinistre : un virgule deux, un virgule cinq, deux et quatre. La somme de leurs logarithmes vaut deux virgule six six sept deux.
+
+82
+00:17:25,570 --> 00:17:33,113
+Alpha chapeau vaut n, quatre, divisé par cette somme, soit un virgule quatre neuf neuf sept, presque un virgule cinq.
+
+83
+00:17:33,413 --> 00:17:44,366
+Par invariance, on remplace alpha par alpha chapeau dans la survie de Pareto. La probabilité de dépasser deux mille vaut mille sur mille plus deux mille, puissance alpha chapeau.
+
+84
+00:17:44,666 --> 00:17:49,142
+Elle vaut dix-neuf virgule vingt-cinq pour cent. Bravo si tu l'as trouvée !
+
+85
+00:17:50,142 --> 00:18:03,060
+Résumons. La vraisemblance est la probabilité des données, vue comme une fonction du paramètre. Pour des observations indépendantes, c'est un produit, et son logarithme est une somme.
+
+86
+00:18:03,360 --> 00:18:12,378
+On cherche son sommet en annulant le score, la dérivée. Pour l'exponentielle et la Poisson, l'estimateur est la moyenne, comme par les moments.
+
+87
+00:18:12,678 --> 00:18:25,235
+Pour une Pareto d'échelle connue, alpha chapeau vaut n divisé par la somme des logarithmes de un plus x sur thêta. Entre deux lois à un paramètre, on garde la plus grande log-vraisemblance.
+
+88
+00:18:25,535 --> 00:18:35,834
+Enfin, la variance de l'estimateur vaut environ l'inverse de l'information de Fisher, et toute grandeur dérivée s'estime en remplaçant le paramètre par son estimation.
+
+89
+00:18:36,834 --> 00:18:48,072
+À retenir, le maximum de vraisemblance garde la valeur du paramètre qui rend les sinistres observés les plus probables. Sa précision se lit dans la courbure de la log-vraisemblance.
+
+90
+00:18:48,372 --> 00:19:14,652
+Et toi, voici ta question. Un contrat a eu deux, zéro, trois puis un sinistres en quatre ans, selon une loi de Poisson. Par le maximum de vraisemblance et l'invariance, quelle est la probabilité estimée d'une année sans sinistre ? Donne ta réponse en commentaire, avec ton calcul ! Si cette séance t'a aidé, clique sur j'aime, partage la vidéo et abonne-toi pour suivre le parcours actuariel.
+
+91
+00:19:14,952 --> 00:19:27,918
+Merci d'avoir suivi cette séance ! Dans la prochaine vidéo, intervalles de confiance, quelle précision pour une fréquence, tu transformeras l'erreur type en une fourchette rigoureuse. À très bientôt !
