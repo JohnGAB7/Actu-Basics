@@ -6,7 +6,7 @@ Un espace d'apprentissage par parcours, dans le site Actu-Basics (décisions de 
 |---|---|---|
 | Statistique | `contenus/statistique/` | https://johngab7.github.io/Actu-Basics/labs/statistique/ |
 | Probabilités | `contenus/probabilites/` | https://johngab7.github.io/Actu-Basics/labs/probabilites/ |
-| Mathématiques (maths de l'actuaire, junior à avancé ; plan proposé) | `contenus/mathematiques/` | https://johngab7.github.io/Actu-Basics/labs/mathematiques/ |
+| Mathématiques (« Les maths de l'actuaire : des bases aux examens professionnels », 23 leçons, DEC-121) | `contenus/mathematiques/` | https://johngab7.github.io/Actu-Basics/labs/mathematiques/ |
 | Actuariat | `contenus/actuariat/` | https://johngab7.github.io/Actu-Basics/labs/actuariat/ |
 
 Liste des parcours : la page « Parcours » du site (`docs/parcours/`, `docs/en/paths/`). Un seul compte pour tout Actu-Basics : `/compte/` (FR) et `/compte/en/` (EN), construit par `construire.py --tous` dans `_site/_compte/`. Le logo ramène toujours au site Actu-Basics ; le nom du parcours, à l'accueil du parcours. Mode clair/sombre partagé avec le site (`site/assets/theme.js`, copie dans `docs/assets/js/`). Parcours Finance : plus tard.

@@ -1,4 +1,4 @@
-"""Module M04, séance 1 : polynômes de Taylor de l'exponentielle et du logarithme, erreur relative. À toi d'écrire le corps des fonctions.
+"""Module S31, séance 1 : polynômes de Taylor de l'exponentielle et du logarithme, erreur relative. À toi d'écrire le corps des fonctions.
 
 Lance les tests : python -m pytest tests/test_parcours_seances.py -k math
 Un test « skipped » veut dire que la fonction n'est pas encore écrite.

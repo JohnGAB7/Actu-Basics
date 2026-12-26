@@ -230,3 +230,12 @@ def test_parcours_mathematiques_plan_dec_121_en_entier_avec_a_venir():
         s for d in p["domaines"] for m in d["modules"] for s in m.get("seances", [])}
     assert p["lab"]["plan_complet"] is True and "junior" not in str(p).lower()
     assert "pl-row-futur" in (builder.RACINE / "tools" / "construire.py").read_text(encoding="utf-8")
+
+
+def test_site_general_annonce_le_parcours_mathematiques_de_dec_121():
+    """Les cartes du site disent la même appellation que le parcours, et plus « junior à avancé » (DEC-121)."""
+    depot = builder.RACINE.parent
+    for page, nom in (("index.html", "des bases aux examens professionnels"), ("parcours/index.html", "des bases aux examens professionnels"),
+                      ("en/index.html", "from the basics to the professional exams"), ("en/paths/index.html", "from the basics to the professional exams")):
+        texte = (depot / "docs" / page).read_text(encoding="utf-8")
+        assert nom in texte and "junior" not in texte.lower(), page
