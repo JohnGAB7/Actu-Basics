@@ -270,3 +270,39 @@ def test_quota_ne_bloque_pas_pour_de_bon(monkeypatch):
     assert len(envois) == 4  # moins d'une heure après le dernier refus : on attend
     robot.traiter_lot(gh, gh.version, t + dt.timedelta(hours=4, minutes=5), False, fab, pauses=set())
     assert gh.etat["yt-fr"]["statut"] == "programmee"
+
+
+def test_short_retenu_sans_sa_video_longue(monkeypatch):
+    """Un Short ne sort jamais avant sa vidéo longue (JG, 26/12/2026) : alerte claire, pas de dépôt."""
+    monkeypatch.setenv("YOUTUBE_AUDITE", "oui")
+    b = manifeste()
+    b["publications"][2]["video_longue"] = "essai-01:yt-fr"
+    b["publications"][1]["video_longue"] = "autre-lot:yt"
+    gh = FauxGitHub(b)
+    gh.etat = {"yt-fr": {"statut": "erreur", "erreur": "quotaExceeded", "le": "2027-01-05T12:00:00+00:00"}}
+    FauxClient.appels = []
+    quand = dt.datetime(2027, 1, 5, 12, 7, tzinfo=UTC)
+    j = robot.traiter_lot(gh, gh.version, quand, False, FAB, pauses=set())
+    assert ("tiktok", "tiktok") not in FauxClient.appels and ("instagram", "instagram_fr") not in FauxClient.appels
+    assert any("ALERTE" in x and "pas encore envoyée" in x for x in j)
+    assert any("ALERTE" in x and "pas encore été préparé" in x for x in j)
+    assert [i for i, _ in gh.commentaires] == [robot.ISSUE_ALERTES] * 2
+    robot.traiter_lot(gh, gh.version, quand + dt.timedelta(minutes=15), False, FAB, pauses=set())
+    assert len(gh.commentaires) == 2  # pas d'alerte répétée à chaque passage
+    # la vidéo longue est programmée : le Short TikTok part
+    gh.etat["yt-fr"] = {"statut": "programmee", "id": "abc"}
+    robot.traiter_lot(gh, gh.version, quand + dt.timedelta(minutes=30), False, FAB, pauses=set())
+    assert ("tiktok", "tiktok") in FauxClient.appels and gh.etat["tt"]["statut"] == "publiee"
+
+
+def test_short_retenu_si_video_longue_plus_tard():
+    b = manifeste()
+    b["publications"][0]["quand"] = "2027-01-06 10:30"
+    b["publications"][2]["video_longue"] = "essai-01:yt-fr"
+    gh = FauxGitHub(b)
+    gh.etat = {"yt-fr": {"statut": "programmee", "id": "abc"}}
+    lot = robot.charger_lot(gh, gh.version)
+    tt = next(p for p in lot.publications if p.id == "tt")
+    assert "après le Short" in robot.probleme_video_longue(gh, tt, {})
+    tt.donnees["video_longue"] = "deja_publiee"
+    assert robot.probleme_video_longue(gh, tt, {}) is None
