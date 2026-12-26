@@ -1,0 +1,41 @@
+# Sauvegarde durable des vidéos : copie les rendus qui expirent (artefacts) dans des
+# versions brouillon « sauvegarde-<parcours> ». N'efface rien, ne publie rien. Voir outils/sauvegarde/.
+# Lancé à la fin de chaque rendu. GitHub saute souvent les horaires programmés : quatre passages par jour
+# rattrapent le reste, dont le dépôt Excel. Un passage sans nouveauté ne copie rien.
+name: Sauvegarder les vidéos
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "37 2,8,14,20 * * *"
+  workflow_run:
+    workflows: ["Aperçu des contenus", "Shorts", "Retirer les sons de craie", "Validation finale"]
+    types: [completed]
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: sauvegarde-videos
+  cancel-in-progress: false
+
+jobs:
+  copier:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        source: [Actu-Basics, Actu-Basics-Excel]
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q requests
+      - name: Copier les nouveaux rendus
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          DEPOT: ${{ github.repository }}
+          SOURCE: ${{ github.repository_owner }}/${{ matrix.source }}
+        run: python -m outils.sauvegarde.sauvegarder
