@@ -222,3 +222,29 @@ def test_lot_story_sans_texte():
     from outils.publication import lot as L
     assert "facebook_story" in L.PLATEFORMES and L.CHAMPS_OBLIGATOIRES["facebook_story"] == ("video",)
     assert "facebook_story" not in L.PROGRAMMABLES  # publiée à l'heure par le robot
+
+
+def test_quota_ne_bloque_pas_pour_de_bon(monkeypatch):
+    monkeypatch.setenv("YOUTUBE_AUDITE", "oui")
+    b = manifeste(); b["publications"] = b["publications"][:1]
+    gh = FauxGitHub(b)
+    envois = []
+
+    class Quota(FauxClient):
+        def envoyer(self, p, video, publier_a):
+            envois.append(1)
+            if len(envois) <= 4:
+                raise RuntimeError("403 Client Error [quotaExceeded : quota]")
+            return {"id": "ok"}
+
+    fab = dict(FAB, youtube=Quota)
+    t = dt.datetime(2026, 12, 30, 9, 0, tzinfo=UTC)
+    for k in range(4):  # quatre refus de quota, une heure d'écart : jamais bloqué
+        robot.QUOTA_YOUTUBE["epuise"] = False
+        robot.traiter_lot(gh, gh.version, t + dt.timedelta(hours=k), False, fab, pauses=set())
+        assert gh.etat["yt-fr"]["statut"] == "erreur" and gh.etat["yt-fr"]["essais"] == 0
+    robot.QUOTA_YOUTUBE["epuise"] = False
+    robot.traiter_lot(gh, gh.version, t + dt.timedelta(hours=3, minutes=15), False, fab, pauses=set())
+    assert len(envois) == 4  # moins d'une heure après le dernier refus : on attend
+    robot.traiter_lot(gh, gh.version, t + dt.timedelta(hours=4, minutes=5), False, fab, pauses=set())
+    assert gh.etat["yt-fr"]["statut"] == "programmee"
