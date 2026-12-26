@@ -311,6 +311,12 @@ def cmd_publier(gh: GitHub, essai: bool, lot_id: str | None, maintenant=None) ->
     maintenant = maintenant or dt.datetime.now(dt.timezone.utc)
     erreurs = 0
     QUOTA_YOUTUBE["epuise"] = False
+    try:  # d'abord les retraits planifiés : ils passent avant les envois, qui consomment le quota YouTube
+        traiter_planifiees(gh, maintenant, essai)  # échecs (quota…) refaits aux passages suivants
+    except Exception as e:
+        erreurs += 1
+        ecrire_resume(f"### Suppressions planifiées\n- ERREUR ({detail(e)})")
+        traceback.print_exc()
     for version in gh.lots():
         if lot_id and version["name"] != f"lot-{lot_id}":
             continue
@@ -417,23 +423,22 @@ def cmd_verifier() -> int:
     return 1 if "ERREUR" in "\n".join(lignes) else 0
 
 
-def cmd_supprimer(fichier: str, essai: bool) -> int:
-    """Supprime (ou, avec la clé « reprogrammer », change la date de sortie YouTube de) les vidéos d'une liste
-    versionnée (publication/suppressions/), décidée par JG.
-    Garde-fous : la vidéo doit exister sur la chaîne du compte indiqué, son titre doit être celui de
-    la liste, et aucun identifiant de « garder » n'est jamais supprimé."""
-    import yaml
-    with open(fichier, encoding="utf-8") as f:
-        doc = yaml.safe_load(f)
+def appliquer_suppression(doc: dict, essai: bool, faits: dict | None = None, cle: str = "") -> tuple[list[str], int]:
+    """Lignes du tableau et nombre d'erreurs pour les vidéos d'une liste de suppression.
+    faits : vidéos déjà traitées (« <cle>:<compte>:<id> » -> résultat), sautées puis complétées ;
+    sert aux suppressions planifiées, refaites à chaque passage jusqu'à réussite."""
     garder = set(doc.get("garder") or [])
-    lignes = [f"## Suppression {doc.get('suppression', '')}{' (essai à blanc)' if essai else ''}",
-              "", f"Décision : {doc.get('decision', '?')}", "",
-              "| Compte | Vidéo | Titre | Résultat |", "|---|---|---|---|"]
-    clients, erreurs = {}, 0
+    lignes, clients, erreurs = [], {}, 0
     for v in doc.get("videos") or []:
         c, vid, titre = v["compte"], v["id"], v["titre"]
+        marque = f"{cle}:{c}:{vid}:{v.get('reprogrammer', 'supprimer')}"
+        if faits is not None and marque in faits:
+            continue
         if vid in garder:
             res = "gardée (liste « garder »)"
+        elif c.startswith("youtube") and QUOTA_YOUTUBE["epuise"]:
+            res = "ERREUR : quota YouTube du jour épuisé, refait au passage suivant"
+            erreurs += 1
         else:
             try:
                 client = clients.setdefault(c, Facebook(c) if c.startswith("facebook") else yt.YouTube(c))
@@ -458,9 +463,73 @@ def cmd_supprimer(fichier: str, essai: bool) -> int:
                     res = "supprimée"
             except Exception as e:
                 res = f"ERREUR : {detail(e)[:300]}"
+                if "quotaExceeded" in res:
+                    QUOTA_YOUTUBE["epuise"] = True
                 erreurs += 1
+        if faits is not None and not essai and not res.startswith(("ERREUR", "NON SUPPRIMÉE")):
+            faits[marque] = res
         lien = f"https://www.facebook.com/{vid}" if c.startswith("facebook") else f"https://youtu.be/{vid}"
         lignes.append(f"| {c} | {lien} | {titre.replace('|', '/')} | {res} |")
+    return lignes, erreurs
+
+
+PLANIFIEES = "publication/suppressions/planifiees.yaml"
+ETAT_PLANIFIEES = "etat-suppressions-planifiees"
+
+
+def traiter_planifiees(gh: GitHub, maintenant: dt.datetime, essai: bool, chemin: str = PLANIFIEES) -> list[str]:
+    """Suppressions et remises en attente planifiées (fichier versionné, décisions de JG) : chaque passage
+    du robot, quel qu'en soit le déclencheur, applique celles dont la fenêtre est ouverte, jusqu'à réussite.
+    Ainsi un retrait prévu à 9 h ne dépend plus d'une session Claude ni d'un horaire précis."""
+    import yaml
+    if not os.path.exists(chemin):
+        return []
+    with open(chemin, encoding="utf-8") as f:
+        prevues = (yaml.safe_load(f) or {}).get("planifiees") or []
+    a_faire = []
+    for p in prevues:
+        debut = dt.datetime.fromisoformat(str(p["a_partir_de"]).replace("Z", "+00:00"))
+        fin = dt.datetime.fromisoformat(str(p["jusqu_a"]).replace("Z", "+00:00"))
+        if debut <= maintenant < fin:
+            a_faire.append(p["fichier"])
+    if not a_faire:
+        return []
+    version = gh.version_etat(ETAT_PLANIFIEES)
+    faits = gh.lire_etat(version)
+    avant = dict(faits)
+    journal = []
+    for fichier in a_faire:
+        try:
+            with open(fichier, encoding="utf-8") as f:
+                doc = yaml.safe_load(f)
+        except OSError as e:
+            ecrire_resume(f"### Suppression planifiée {fichier}\n- ERREUR : {e}")
+            continue
+        lignes, erreurs = appliquer_suppression(doc, essai, faits, cle=os.path.basename(fichier))
+        if lignes:
+            ecrire_resume(f"### Suppression planifiée {os.path.basename(fichier)}\n\n"
+                          "| Compte | Vidéo | Titre | Résultat |\n|---|---|---|---|\n" + "\n".join(lignes))
+            print("\n".join(lignes))
+            journal.append(f"{fichier} : {len(lignes) - erreurs} faite(s), {erreurs} à refaire")
+    if faits != avant and not essai:
+        gh.ecrire_etat(version, faits)
+    return journal
+
+
+def cmd_supprimer(fichier: str, essai: bool) -> int:
+    """Supprime (ou, avec la clé « reprogrammer », change la date de sortie YouTube de) les vidéos d'une liste
+    versionnée (publication/suppressions/), décidée par JG.
+    Garde-fous : la vidéo doit exister sur la chaîne du compte indiqué, son titre doit être celui de
+    la liste, et aucun identifiant de « garder » n'est jamais supprimé."""
+    import yaml
+    with open(fichier, encoding="utf-8") as f:
+        doc = yaml.safe_load(f)
+    lignes = [f"## Suppression {doc.get('suppression', '')}{' (essai à blanc)' if essai else ''}",
+              "", f"Décision : {doc.get('decision', '?')}", "",
+              "| Compte | Vidéo | Titre | Résultat |", "|---|---|---|---|"]
+    tableau, erreurs = appliquer_suppression(doc, essai)
+    lignes += tableau
+    clients = {}
     if doc.get("playlists"):
         lignes += ["", "| Compte | Playlist | Résultat |", "|---|---|---|"]
     for pl in doc.get("playlists") or []:
