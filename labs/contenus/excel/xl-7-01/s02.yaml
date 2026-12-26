@@ -1,0 +1,148 @@
+# Séance 02 du module E7.01 (Macros et VBA), Parcours Excel (25/12/2026).
+# Suit la leçon 2 du Niveau 7 du dépôt Actu-Basics-Excel (video-production/level-7/N7-macros/), avec des questions neuves sur le classeur des contrats du Niveau 7.
+# Exemple fictif : Actu-Basics Assurance, une entreprise fictive. Les chiffres sont recalculés par tests/test_parcours_seances.py.
+id: xl-7-01/s02
+module: xl-7-01
+titre: Les références relatives
+en: Relative references
+duree: 15
+etapes:
+- type: rappel
+  titre: Le rappel
+  minutes: 6
+  blocs:
+  - p: '<b>Définition.</b> Par défaut, l''enregistreur note des <b>adresses fixes</b> : <code>Range("D2").Select</code>. La macro agit alors toujours sur les mêmes cellules. Avec <b>Utiliser les références relatives</b> <i>(Use Relative References)</i>, l''enregistreur note plutôt des <b>déplacements</b> à partir de la cellule active : <code>ActiveCell.Offset(1, 0)</code>, d''abord un nombre de lignes, puis un nombre de colonnes.'
+  - p: 'En clair : en absolu, la macro revient toujours à D2 ; en relatif, elle part de là où est le curseur. Dans <code>Offset(lignes, colonnes)</code>, le bas et la droite sont positifs, le haut et la gauche négatifs.'
+  - p: <b>Exemple.</b> <code>VerifierIci</code> écrit « Vérifié » dans la cellule active, puis descend d'une ligne avec <code>Offset(1, 0)</code>. Lancée depuis D2, elle écrit en D2 et laisse le curseur en D3.
+  - note: 'Erreur fréquente : activer les références relatives après avoir commencé les gestes. Les premiers gestes restent en adresses fixes ; on clique sur le bouton avant d''enregistrer.'
+  - sources:
+    - titre: Parcours Excel, Niveau 7, leçon 2. Les références relatives
+      detail: Vidéo et fiche-résumé du Niveau 7, Les macros
+- type: quiz
+  titre: Vérifie
+  minutes: 3
+  intro: Quatre questions. Réponds sans relire le rappel.
+  questions:
+  - q: Macro absolue <code>Verifier</code> (<code>Range("D2").Select</code>, puis « Vérifié »), lancée depuis D5. Où écrit-elle ?
+    options:
+    - D2
+    - D5
+    - D6
+    reponse: 0
+    pourquoi:
+      rappel: 'En absolu, l''adresse est fixe : la position du curseur ne compte pas.'
+      formule: \text{D2, toujours}
+      exemple: Lancée trois fois, elle réécrit trois fois en D2.
+      piege: D5 serait le comportement relatif ; D6 n'est jamais touchée.
+  - q: Depuis D5, que désigne <code>ActiveCell.Offset(1, -3)</code> ?
+    options:
+    - A6
+    - C6
+    - G4
+    reponse: 0
+    pourquoi:
+      rappel: Offset compte d'abord les lignes (1 vers le bas), puis les colonnes (3 vers la gauche).
+      formule: \text{D5} + (1, -3) = \text{A6}
+      exemple: D moins trois colonnes donne A ; la ligne 5 plus une donne 6.
+      piege: C6 ne recule que d'une colonne ; G4 inverse les deux sens.
+  - q: <code>VerifierIci</code> (relative) est lancée trois fois de suite depuis D3. Où est le curseur à la fin ?
+    options:
+    - D6
+    - D4
+    - D3
+    reponse: 0
+    pourquoi:
+      rappel: Chaque lancement écrit dans la cellule active, puis descend d'une ligne.
+      formule: 3 + 3 = 6
+      exemple: Elle écrit en D3, D4 et D5, puis s'arrête en D6.
+      piege: D4 ne compte qu'un lancement ; D3 oublie le déplacement.
+  - q: Quand cliques-tu sur Utiliser les références relatives ?
+    options:
+    - Avant les gestes à enregistrer en relatif
+    - Après Arrêter l'enregistrement
+    - Jamais, c'est automatique
+    reponse: 0
+    pourquoi:
+      rappel: Le bouton change la façon dont les gestes suivants sont notés.
+      formule: \text{bouton, puis gestes}
+      exemple: Tu cliques sur Enregistrer une macro, puis sur le bouton, puis tu fais les gestes.
+      piege: Après l'arrêt, il est trop tard ; par défaut, l'enregistreur est en absolu.
+- type: calcul
+  titre: À la main
+  minutes: 5
+  intro: 'Actu-Basics Assurance, une entreprise fictive, coche ses contrats dans la colonne D de la feuille ci-dessous. La macro relative <code>VerifierIci</code> écrit « Vérifié » dans la cellule active, puis exécute <code>ActiveCell.Offset(1, 0)</code>. Tu la lances quatre fois de suite depuis D2. Donne : (1) le nombre de cellules remplies ; (2) la ligne de la dernière cellule remplie ; (3) la ligne du curseur à la fin ; (4) depuis cette position, la ligne, puis (5) le numéro de colonne de la cellule atteinte par <code>Offset(1, -3)</code>.'
+  donnees:
+    entetes:
+    - Ligne
+    - A · Contrat
+    - B · Région
+    - C · Prime (€)
+    - D · Commission (€)
+    lignes:
+    - - '2'
+      - P-401
+      - Nord
+      - 1 200
+      - ''
+    - - '3'
+      - P-402
+      - Sud
+      - 2 400
+      - ''
+    - - '4'
+      - P-403
+      - Est
+      - '800'
+      - ''
+    - - '5'
+      - P-404
+      - Nord
+      - 1 600
+      - ''
+    - - '6'
+      - P-405
+      - Sud
+      - 1 000
+      - ''
+  champs:
+  - cle: cellules
+    libelle: (1) Cellules remplies
+    valeur: 4
+    tolerance: 0.5
+  - cle: derniere
+    libelle: (2) Dernière ligne remplie
+    valeur: 5
+    tolerance: 0.5
+  - cle: curseur
+    libelle: (3) Ligne du curseur
+    valeur: 6
+    tolerance: 0.5
+  - cle: ligne_offset
+    libelle: (4) Ligne après Offset
+    valeur: 7
+    tolerance: 0.5
+  - cle: colonne_offset
+    libelle: (5) Colonne après Offset
+    valeur: 1
+    tolerance: 0.5
+  solution: |-
+    Quatre lancements depuis D2 remplissent D2, D3, D4 et D5, puis le curseur s'arrête en D6.
+
+    (1) $4$. $\quad$ (2) $5$. $\quad$ (3) $2 + 4 = 6$. $\quad$ (4) $6 + 1 = 7$. $\quad$ (5) la colonne D est la $4^{e}$ : $4 - 3 = 1$, la colonne A ; la cellule atteinte est A7.
+- type: vocabulaire
+  titre: Vocabulaire anglais
+  minutes: 1
+  intro: 'Clique sur une carte : le terme anglais et une phrase d''entretien d''embauche.'
+  cartes:
+  - - Références relatives
+    - relative references
+    - I recorded the macro with relative references so it works on any row.
+  - - Cellule active
+    - active cell
+    - The macro starts from the active cell.
+  - - Décaler
+    - Offset
+    - Offset moves one row down from the active cell.
+  - - Adresse fixe
+    - absolute address
+    - With absolute addresses, the macro always goes back to D2.

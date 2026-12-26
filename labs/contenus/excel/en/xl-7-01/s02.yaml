@@ -1,0 +1,99 @@
+# English texts for session E7.01.02. Numbers, answers and tests live in contenus/excel/xl-7-01/s02.yaml.
+titre: Relative references
+etapes:
+- titre: The recap
+  blocs:
+  - p: '<b>Definition.</b> By default, the recorder writes <b>fixed addresses</b>: <code>Range("D2").Select</code>. The macro then always acts on the same cells. With <b>Use Relative References</b> <i>(Utiliser les références relatives)</i>, the recorder writes <b>moves</b> from the active cell instead: <code>ActiveCell.Offset(1, 0)</code>, first a number of rows, then a number of columns.'
+  - p: 'In plain words: in absolute mode, the macro always goes back to D2; in relative mode, it starts where the cursor is. In <code>Offset(rows, columns)</code>, down and right are positive, up and left negative.'
+  - p: <b>Example.</b> <code>CheckHere</code> writes “Checked” in the active cell, then moves down one row with <code>Offset(1, 0)</code>. Run from D2, it writes in D2 and leaves the cursor in D3.
+  - note: 'Common mistake: turning on relative references after starting the actions. The first actions stay as fixed addresses; click the button before recording.'
+  - sources:
+    - titre: Excel path, Level 7, lesson 2. Relative references
+      detail: Video and summary sheet of Level 7, Macros
+- titre: Check
+  intro: Four questions. Answer without rereading the recap.
+  questions:
+  - q: Absolute macro <code>Check</code> (<code>Range("D2").Select</code>, then “Checked”), run from D5. Where does it write?
+    options:
+    - D2
+    - D5
+    - D6
+    pourquoi:
+      rappel: 'In absolute mode, the address is fixed: the cursor position does not matter.'
+      exemple: Run three times, it writes three times in D2.
+      piege: D5 would be the relative behaviour; D6 is never touched.
+  - q: From D5, what does <code>ActiveCell.Offset(1, -3)</code> point to?
+    options:
+    - A6
+    - C6
+    - G4
+    pourquoi:
+      rappel: Offset counts rows first (1 down), then columns (3 to the left).
+      exemple: D minus three columns gives A; row 5 plus one gives 6.
+      piege: C6 moves back only one column; G4 swaps both directions.
+  - q: <code>CheckHere</code> (relative) is run three times in a row from D3. Where is the cursor at the end?
+    options:
+    - D6
+    - D4
+    - D3
+    pourquoi:
+      rappel: Each run writes in the active cell, then moves down one row.
+      exemple: It writes in D3, D4 and D5, then stops in D6.
+      piege: D4 counts only one run; D3 forgets the move.
+  - q: When do you click Use Relative References?
+    options:
+    - Before the actions to record in relative mode
+    - After Stop Recording
+    - Never, it is automatic
+    pourquoi:
+      rappel: The button changes how the next actions are written.
+      exemple: You click Record Macro, then the button, then you make the actions.
+      piege: After stopping it is too late; by default, the recorder is absolute.
+      formule: \text{button, then actions}
+- titre: By hand
+  intro: 'Actu-Basics Insurance, a fictitious company, ticks its policies in column D of the sheet below. The relative macro <code>CheckHere</code> writes “Checked” in the active cell, then runs <code>ActiveCell.Offset(1, 0)</code>. You run it four times in a row from D2. Give: (1) the number of cells filled; (2) the row of the last cell filled; (3) the cursor''s row at the end; (4) from that position, the row, then (5) the column number of the cell reached by <code>Offset(1, -3)</code>.'
+  donnees:
+    entetes:
+    - Row
+    - A · Policy
+    - B · Region
+    - C · Premium (€)
+    - D · Commission (€)
+    lignes:
+    - - '2'
+      - P-401
+      - North
+      - 1,200
+      - ''
+    - - '3'
+      - P-402
+      - South
+      - 2,400
+      - ''
+    - - '4'
+      - P-403
+      - East
+      - '800'
+      - ''
+    - - '5'
+      - P-404
+      - North
+      - 1,600
+      - ''
+    - - '6'
+      - P-405
+      - South
+      - 1,000
+      - ''
+  champs:
+  - libelle: (1) Cells filled
+  - libelle: (2) Last row filled
+  - libelle: (3) Cursor row
+  - libelle: (4) Row after Offset
+  - libelle: (5) Column after Offset
+  solution: |-
+    Four runs from D2 fill D2, D3, D4 and D5, then the cursor stops in D6.
+
+    (1) $4$. $\quad$ (2) $5$. $\quad$ (3) $2 + 4 = 6$. $\quad$ (4) $6 + 1 = 7$. $\quad$ (5) column D is the $4^{th}$: $4 - 3 = 1$, column A; the cell reached is A7.
+- titre: Vocabulary
+  intro: 'Tap a card: the French term and a job-interview sentence.'

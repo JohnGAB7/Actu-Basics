@@ -1,0 +1,153 @@
+# Séance 05 du module E7.01 (Macros et VBA), Parcours Excel (25/12/2026).
+# Suit la leçon 5 du Niveau 7 du dépôt Actu-Basics-Excel (video-production/level-7/N7-macros/), avec des questions neuves sur le classeur des contrats du Niveau 7.
+# Exemple fictif : Actu-Basics Assurance, une entreprise fictive. Les chiffres sont recalculés par tests/test_parcours_seances.py.
+id: xl-7-01/s05
+module: xl-7-01
+titre: Boucles et conditions
+en: Loops and conditions
+duree: 15
+etapes:
+- type: rappel
+  titre: Le rappel
+  minutes: 6
+  blocs:
+  - p: '<b>Définition.</b> Une <b>boucle</b> <code>For i = 2 To 6</code> … <code>Next i</code> répète les instructions : la variable <code>i</code> prend les valeurs 2, 3, 4, 5 et 6. Une <b>condition</b> <code>If</code> … <code>Then</code> … <code>Else</code> … <code>End If</code> choisit entre deux chemins : la partie Then si la condition est vraie, sinon la partie Else. Dans une boucle, <code>Cells(i, 3)</code> désigne une cellule différente à chaque tour.'
+  - p: 'En clair : la ligne <code>derniere = Cells(Rows.Count, 1).End(xlUp).Row</code> trouve la dernière ligne remplie de la colonne A ; avec <code>For i = 2 To derniere</code>, la macro s''adapte au nombre de contrats du mois.'
+  - p: '<b>Exemple.</b> Commission de 12 % si la prime atteint 1 500 €, sinon 10 % : pour P-402, 2 400 € ≥ 1 500 €, donc $2\,400 \times 0{,}12 = 288$ € ; pour P-401, $1\,200 \times 0{,}1 = 120$ €.'
+  - note: 'Erreur fréquente : écrire <code>For i = 2 To 6</code> en dur. Le mois suivant, avec un sixième contrat en ligne 7, la boucle s''arrête avant lui ; on calcule la dernière ligne.'
+  - sources:
+    - titre: Parcours Excel, Niveau 7, leçon 5. Boucles et conditions
+      detail: Vidéo et fiche-résumé du Niveau 7, Les macros
+- type: quiz
+  titre: Vérifie
+  minutes: 3
+  intro: Quatre questions. Réponds sans relire le rappel.
+  questions:
+  - q: Combien de tours fait <code>For i = 2 To 7</code> ?
+    options:
+    - '6'
+    - '5'
+    - '7'
+    reponse: 0
+    pourquoi:
+      rappel: On compte les valeurs de 2 à 7 comprises.
+      formule: 7 - 2 + 1 = 6
+      exemple: i vaut 2, 3, 4, 5, 6 puis 7.
+      piege: 5 oublie une borne ; 7 compte à partir de 1.
+  - q: Prime de 1 500 € avec <code>If prime &gt;= 1500 Then</code> 12 % <code>Else</code> 10 %. Commission ?
+    options:
+    - 180 €
+    - 150 €
+    - 1 800 €
+    reponse: 0
+    pourquoi:
+      rappel: '« Supérieur ou égal » inclut 1 500 : la partie Then s''applique.'
+      formule: 1\,500 \times 0{,}12 = 180
+      exemple: P-408, en février, est dans ce cas.
+      piege: 150 € applique 10 % comme si 1 500 n'atteignait pas le seuil ; 1 800 € décale la virgule.
+  - q: Feuille de 6 contrats en lignes 2 à 7. Que vaut <code>derniere = Cells(Rows.Count, 1).End(xlUp).Row</code> ?
+    options:
+    - '7'
+    - '6'
+    - '1'
+    reponse: 0
+    pourquoi:
+      rappel: La ligne remonte du bas de la colonne A jusqu'à la dernière cellule remplie.
+      formule: \text{dernière ligne} = 7
+      exemple: Avec 5 contrats, elle vaudrait 6.
+      piege: 6 est le nombre de contrats, pas la ligne ; 1 est la ligne des en-têtes.
+  - q: La macro <code>Classer</code> écrit « Gros » si la prime atteint 1 500 €, sinon « Petit ». Sur les 6 contrats, combien de « Gros » ?
+    options:
+    - '3'
+    - '2'
+    - '4'
+    reponse: 0
+    pourquoi:
+      rappel: On teste chaque ligne de la boucle.
+      formule: 2\,400,\ 1\,600,\ 2\,000 \ge 1\,500
+      exemple: P-402, P-404 et P-406 sont « Gros ».
+      piege: 2 oublie P-406, ajouté en ligne 7 ; 4 compte 1 200 comme gros.
+- type: calcul
+  titre: À la main
+  minutes: 5
+  intro: 'Actu-Basics Assurance, une entreprise fictive, a la feuille de 6 contrats ci-dessous (lignes 2 à 7). Donne : (1) la valeur de <code>derniere</code> ; (2) le nombre de tours de <code>For i = 2 To derniere</code> ; (3) le total des commissions de <code>Commissions</code>, 10 % sur les lignes 2 à 6 seulement ; (4) le total des commissions de <code>Commissions3</code>, 12 % si la prime atteint 1 500 €, sinon 10 %, sur toutes les lignes ; (5) le nombre de contrats « Gros » écrits par <code>Classer</code> (seuil 1 500 €).'
+  donnees:
+    entetes:
+    - Ligne
+    - A · Contrat
+    - B · Région
+    - C · Prime (€)
+    - D · Commission (€)
+    lignes:
+    - - '2'
+      - P-401
+      - Nord
+      - 1 200
+      - ''
+    - - '3'
+      - P-402
+      - Sud
+      - 2 400
+      - ''
+    - - '4'
+      - P-403
+      - Est
+      - '800'
+      - ''
+    - - '5'
+      - P-404
+      - Nord
+      - 1 600
+      - ''
+    - - '6'
+      - P-405
+      - Sud
+      - 1 000
+      - ''
+    - - '7'
+      - P-406
+      - Est
+      - 2 000
+      - ''
+  champs:
+  - cle: derniere
+    libelle: (1) derniere
+    valeur: 7
+    tolerance: 0.5
+  - cle: tours
+    libelle: (2) Tours
+    valeur: 6
+    tolerance: 0.5
+  - cle: comm10
+    libelle: (3) Commissions à 10 %
+    valeur: 700
+    tolerance: 0.5
+  - cle: comm3
+    libelle: (4) Commissions3
+    valeur: 1020
+    tolerance: 0.5
+  - cle: gros
+    libelle: (5) Contrats Gros
+    valeur: 3
+    tolerance: 0.5
+  solution: |-
+    La dernière ligne remplie de la colonne A est la ligne 7.
+
+    (1) $7$. $\quad$ (2) $7 - 2 + 1 = 6$. $\quad$ (3) $120 + 240 + 80 + 160 + 100 = 700$ €. $\quad$ (4) $120 + 288 + 80 + 192 + 100 + 240 = 1\,020$ €. $\quad$ (5) P-402, P-404 et P-406 : $3$.
+- type: vocabulaire
+  titre: Vocabulaire anglais
+  minutes: 1
+  intro: 'Clique sur une carte : le terme anglais et une phrase d''entretien d''embauche.'
+  cartes:
+  - - Boucle
+    - loop
+    - A For loop goes through every policy row.
+  - - Condition
+    - condition
+    - An If condition applies the higher rate to large premiums.
+  - - Dernière ligne
+    - last row
+    - The macro finds the last row, so it works every month.
+  - - Tour de boucle
+    - iteration
+    - At each iteration, Cells points to the next row.

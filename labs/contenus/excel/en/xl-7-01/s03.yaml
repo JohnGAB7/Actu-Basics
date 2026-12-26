@@ -1,0 +1,94 @@
+# English texts for session E7.01.03. Numbers, answers and tests live in contenus/excel/xl-7-01/s03.yaml.
+titre: Read the code in the editor
+etapes:
+- titre: The recap
+  blocs:
+  - p: '<b>Definition.</b> The shortcut <b>Alt + F11</b> opens the <b>Visual Basic Editor</b>, where the code is kept in <b>modules</b>. A macro is a <b>procedure</b>: it starts with <code>Sub</code> followed by its name and ends with <code>End Sub</code>. In between, each line is a <b>statement</b>, read from top to bottom. A statement often follows the pattern object, dot, property, equals sign, new value: <code>Range("A1").Font.Bold = True</code>.'
+  - p: 'In plain words: you read a statement from left to right, “in cell A1, the font, bold: true”. The apostrophe starts a <b>comment</b>, which Excel does not run. <b>F8</b> steps through the macro, one line at a time. Code is written with English keywords: <code>True</code>, never “Yes”.'
+  - p: '<b>Example.</b> The procedure <code>Title</code> has one comment and three statements: it writes “Policies 2026” in A1, makes it bold and size 14.'
+  - note: 'Common mistake: writing <code>= Yes</code> instead of <code>= True</code>. Visual Basic for Applications only knows its own keywords; “Yes” is read as an empty variable, and nothing happens.'
+  - sources:
+    - titre: Excel path, Level 7, lesson 3. Read the code in the editor
+      detail: Video and summary sheet of Level 7, Macros
+- titre: Check
+  intro: Four questions. Answer without rereading the recap.
+  questions:
+  - q: Which shortcut opens the Visual Basic Editor?
+    options:
+    - Alt + F11
+    - Ctrl + F11
+    - F8
+    pourquoi:
+      rappel: Alt + F11 opens and closes the editor.
+      exemple: The macro's code is in the Modules folder, often Module1.
+      piege: F8 steps through code once in the editor; Ctrl + F11 does not open the editor.
+  - q: In the procedure <code>Title</code> (Sub, one comment, three lines of code, End Sub), how many statements are run?
+    options:
+    - '3'
+    - '6'
+    - '4'
+    pourquoi:
+      rappel: Sub and End Sub frame the procedure; the comment is not run.
+      exemple: 'The three statements: the value of A1, bold, size.'
+      piege: 6 counts every line; 4 counts the comment.
+  - q: What does <code>Range("A1").Font.Size = 14</code> do?
+    options:
+    - Sets the text of A1 to size 14
+    - Writes 14 in A1
+    - Widens column A
+    pourquoi:
+      rappel: Object Range("A1"), property Font.Size, new value 14.
+      exemple: To write 14 in the cell, it would be <code>Range("A1").Value = 14</code>.
+      piege: A column's width is another property, ColumnWidth.
+      formule: \text{object . property} = \text{value}
+  - q: You read <code>Range("A1").Font.Bold = Yes</code>. What happens?
+    options:
+    - 'Nothing: you must write True'
+    - A1 becomes bold
+    - Excel fixes it on its own
+    pourquoi:
+      rappel: Code uses the language's own keywords.
+      exemple: Corrected to <code>= True</code>, the line makes A1 bold.
+      piege: Excel does not fix code; “Yes” is an empty variable.
+      formule: \text{Yes} \ne \text{True}
+- titre: By hand
+  intro: 'Actu-Basics Insurance, a fictitious company, keeps in Module1 the two procedures below, line by line. Give: (1) the number of statements run by <code>Title</code>; (2) the font size given to A1; (3) the number of statements run by <code>FormatHeaders2</code>; (4) the number of comments in both procedures; (5) the number of F8 presses to step through <code>Title</code>, from the Sub line to End Sub included (F8 also stops on Sub and End Sub, and skips comments).'
+  donnees:
+    entetes:
+    - Line
+    - Code
+    lignes:
+    - - '1'
+      - Sub Title()
+    - - '2'
+      - ''' Title of the sheet'
+    - - '3'
+      - Range("A1").Value = "Policies 2026"
+    - - '4'
+      - Range("A1").Font.Bold = True
+    - - '5'
+      - Range("A1").Font.Size = 14
+    - - '6'
+      - End Sub
+    - - '7'
+      - Sub FormatHeaders2()
+    - - '8'
+      - ''' Bold headers, fitted columns'
+    - - '9'
+      - Range("A1:C1").Font.Bold = True
+    - - '10'
+      - Columns("A:C").AutoFit
+    - - '11'
+      - End Sub
+  champs:
+  - libelle: (1) Statements of Title
+  - libelle: (2) Font size
+  - libelle: (3) Statements of FormatHeaders2
+  - libelle: (4) Comments
+  - libelle: (5) F8 presses
+  solution: |-
+    Lines 2 and 8 start with an apostrophe: they are comments.
+
+    (1) lines 3, 4 and 5: $3$. $\quad$ (2) $14$. $\quad$ (3) lines 9 and 10: $2$. $\quad$ (4) $2$. $\quad$ (5) Sub, the three statements, End Sub: $1 + 3 + 1 = 5$.
+- titre: Vocabulary
+  intro: 'Tap a card: the French term and a job-interview sentence.'
