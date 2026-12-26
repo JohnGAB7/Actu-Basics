@@ -1,0 +1,279 @@
+1
+00:00:03,000 --> 00:00:13,440
+Hello and welcome to the Actu-Basics Probability path! This is the eighth video of the path, about the geometric distribution and the Poisson distribution.
+
+2
+00:00:13,740 --> 00:00:22,881
+At Actu-Basics Insurance, a fictional company, John opens the claim files. A client files zero point two claims a year on average.
+
+3
+00:00:23,181 --> 00:00:33,068
+Marvette wonders what this number really says. What chance does this client have of a claim this year? And how long must we wait for the first claim?
+
+4
+00:00:33,368 --> 00:00:52,556
+By the end of this video, you will solve this exam question. The number of claims of a client follows a Poisson distribution with mean zero point two per year. What is the probability of at least one claim in the year? And how many years must we wait, on average, until the first year with a claim?
+
+5
+00:00:53,556 --> 00:01:06,539
+To follow this episode, you need video seven, the Bernoulli scheme, the binomial distribution and the variance. We will also use the complement rule of video three and the conditional probability of video four.
+
+6
+00:01:07,539 --> 00:01:10,054
+Here are the two chapters of this episode.
+
+7
+00:01:10,354 --> 00:01:17,129
+One, the geometric distribution, which gives the trial of the first success when we repeat the same trial.
+
+8
+00:01:17,429 --> 00:01:23,636
+Two, the Poisson distribution, which counts rare events over a period, like the claims of a year.
+
+9
+00:01:24,636 --> 00:01:36,435
+Chapter one. By the end of this chapter, you will be able to use the geometric distribution. In class, Cubo rolls a fair die, again and again, until he gets the first six.
+
+10
+00:01:36,735 --> 00:01:52,415
+Lina wonders how many rolls he will need. Just one, if he is lucky. But maybe ten, or twenty. The trial of the first six is a random variable, and its distribution has a name, the geometric distribution.
+
+11
+00:01:53,415 --> 00:02:23,044
+Definition. A Bernoulli trial with parameter p is repeated, identically and independently, until the first success. X is the trial number of the first success, it equals one, two, three, and so on, with no limit. We say that X follows the geometric distribution with parameter p. For every integer k from one onwards, the probability that X equals k is one minus p to the power k minus one, times p.
+
+12
+00:02:23,344 --> 00:02:43,344
+Put simply, getting the first success at trial k means failing the first k minus one trials, then succeeding at trial k. By independence, we multiply k minus one times one minus p, then once p. It is a single path of the tree, no binomial coefficient needed.
+
+13
+00:02:44,344 --> 00:03:07,261
+Worked example. For the first six, p equals one sixth. Here is the distribution of X, computed bar by bar. The first six on the first roll, one sixth, about zero point one six seven. On the second, five sixths times one sixth. Each bar is five sixths of the previous one, and the bars decrease without ever stopping.
+
+14
+00:03:07,561 --> 00:03:24,061
+What is the probability that the first six comes exactly on the third roll? Two failures, then one success. Five sixths squared, times one sixth, that is twenty-five over two hundred and sixteen, about zero point one one six.
+
+15
+00:03:24,361 --> 00:03:34,466
+The tallest bar is always the first one, and yet, on average, it takes six rolls to get the first six. We will see why the expected value is one over p.
+
+16
+00:03:35,466 --> 00:03:58,833
+Proof. X is greater than k exactly when the first k trials are failures. The trials are independent, and the probability of a sequence of independent events is the product of the probabilities, video four. So the probability is one minus p to the power k. This result is the most useful tool of the geometric distribution.
+
+17
+00:03:59,133 --> 00:04:20,291
+By the complement, the probability that X is less than or equal to k is one minus one minus p to the power k. Since one minus p is strictly between zero and one, its powers become as small as we like, and this probability tends to one. So success almost surely comes in the end, and the sum of all the bars does equal one.
+
+18
+00:04:20,591 --> 00:04:33,096
+Application. The probability of no six in six rolls is five sixths to the power six, about zero point three three five. One time in three, it takes more than six rolls!
+
+19
+00:04:34,096 --> 00:04:44,649
+Theorem. If X follows the geometric distribution with parameter p, its mean equals one over p, and its variance equals one minus p, over p squared.
+
+20
+00:04:44,949 --> 00:05:10,064
+Here is the intuition for the mean. Over a very large number of trials, successes make up the proportion p. With p equal to one sixth, there is one six every six rolls on average, so the average wait is six. The full proof will come with conditional expectation. Above all, remember that the rarer the success, the longer the wait, and the more spread out it is.
+
+21
+00:05:11,064 --> 00:05:16,920
+Worked example. For the first six, the mean is one divided by one sixth, that is six rolls.
+
+22
+00:05:17,220 --> 00:05:24,440
+The variance is five sixths, divided by one sixth squared, that is five sixths times thirty-six, thirty.
+
+23
+00:05:24,740 --> 00:05:35,956
+The standard deviation is the square root of thirty, about five point four eight. Six rolls on average, but with a huge spread, almost as large as the mean itself.
+
+24
+00:05:36,956 --> 00:06:01,154
+Property, memorylessness. Suppose Cubo has already failed his first m rolls. What is the probability of waiting more than n further rolls? It is a conditional probability. Since the event X greater than m plus n is contained in X greater than m, the intersection is X greater than m plus n, and we divide by the probability of X greater than m.
+
+25
+00:06:01,454 --> 00:06:15,725
+With the formula for P of X greater than k, we get one minus p to the power m plus n, divided by one minus p to the power m. The powers simplify, leaving one minus p to the power n.
+
+26
+00:06:16,025 --> 00:06:28,336
+This is exactly the probability of X greater than n. Having already failed does not bring success any closer. The die has no memory, and the wait starts again from zero at every roll.
+
+27
+00:06:29,336 --> 00:06:43,570
+A common mistake is mixing up the two conventions. In Exam P, the geometric distribution often counts the number of failures before the first success, written Y. Many then write that its mean is one over p.
+
+28
+00:06:43,870 --> 00:07:07,857
+It is wrong. Y does not count the success itself, so Y equals X minus one, and Y takes the values zero, one, two, and so on. The probability that Y equals k is one minus p to the power k times p, and the mean is one over p minus one, that is one minus p over p. The variance does not change, because subtracting one spreads nothing.
+
+29
+00:07:08,857 --> 00:07:27,142
+Your turn! Lina scores each penalty with probability zero point four, independently of the others. X is the kick of her first goal. Compute the probability that X equals three, the probability that X is greater than three, then the mean of X. Pause the video.
+
+30
+00:07:35,442 --> 00:07:56,243
+X follows the geometric distribution with parameter zero point four. For question a, two misses then a goal, zero point six squared times zero point four, that is zero point one four four. For question b, three misses in a row, zero point six cubed, that is zero point two one six.
+
+31
+00:07:56,543 --> 00:08:02,961
+For question c, the mean is one divided by zero point four, that is two point five kicks on average.
+
+32
+00:08:03,961 --> 00:08:24,110
+Exam-style exercise. Each year, independently, a client has a claim with probability zero point one. N is the number of claim-free years before the first claim. Compute the probability that N equals two, the probability that N is at least three, then the mean and variance of N. Pause the video.
+
+33
+00:08:32,410 --> 00:08:54,915
+Careful, N counts the failures before the success. For question a, two claim-free years then a year with a claim, zero point nine squared times zero point one, that is zero point zero eight one. For question b, N at least three means three first years without a claim, zero point nine cubed, that is zero point seven two nine.
+
+34
+00:08:55,215 --> 00:09:13,546
+For question c, the mean is one minus p over p, zero point nine over zero point one, that is nine years. The variance is the same as for the trial of the first success, one minus p over p squared, zero point nine over zero point zero one, that is ninety.
+
+35
+00:09:14,546 --> 00:09:31,711
+Chapter two. By the end of this chapter, you will be able to use the Poisson distribution. At the Actu-Basics Insurance agency, Marvette receives two claim reports a day on average. Clients are numerous, and each one has only a tiny chance of reporting a claim that day.
+
+36
+00:09:32,011 --> 00:09:43,300
+Tomorrow, how many claims will come in? Zero, one, two, maybe five. To count these rare events, actuaries use the Poisson distribution.
+
+37
+00:09:44,300 --> 00:10:12,741
+Definition. Let lambda be a positive number. A variable X follows the Poisson distribution with parameter lambda if it takes the whole number values zero, one, two, and so on, and if the probability that X equals k is e to the power minus lambda, times lambda to the power k, over k factorial. The number e is about two point seven one eight, and e to the power minus lambda is computed with the e to the x key of a calculator.
+
+38
+00:10:13,041 --> 00:10:29,481
+Put simply, the Poisson distribution counts rare and independent events that happen at random, at a constant average rate. Claims in a day, calls to a switchboard, breakdowns of a machine. And lambda is the average number of events over the period studied.
+
+39
+00:10:30,481 --> 00:10:59,278
+Worked example. The number X of claims tomorrow follows the Poisson distribution with parameter two. No claim, k equals zero. Two to the power zero is one, and zero factorial is one, so what remains is e to the power minus two, about zero point one three five. One claim, e to the power minus two times two over one, that is two e to the power minus two, about zero point two seven one.
+
+40
+00:10:59,578 --> 00:11:15,493
+Two claims, e to the power minus two times four over two, again two e to the power minus two. At most two claims, we add, one plus two plus two, five e to the power minus two, about zero point six seven seven.
+
+41
+00:11:15,793 --> 00:11:30,258
+At least three claims is the complement of at most two. One minus five e to the power minus two, about zero point three two three. About one day in three, Marvette will handle three claims or more.
+
+42
+00:11:31,258 --> 00:11:51,713
+Worked example. Here is the whole Poisson distribution with parameter two. Zero, one, two claims, then the bars quickly fall. Six claims, barely zero point zero one two. Eight, one thousandth. The distribution goes on forever, but large values become very rare.
+
+43
+00:11:52,013 --> 00:12:02,970
+In gold, the first three bars. Their sum gives the probability of at most two claims, zero point six seven seven, as we computed.
+
+44
+00:12:03,270 --> 00:12:21,677
+And the centre of the distribution is at two. Theorem, if X follows the Poisson distribution with parameter lambda, its mean and its variance both equal lambda. Here, two claims a day on average, with a variance of two. We will prove it with moment generating functions.
+
+45
+00:12:22,677 --> 00:12:41,729
+Where does the Poisson distribution come from? Imagine one hundred clients, each with a one in fifty chance of reporting a claim tomorrow, independently. The number of claims then follows the binomial distribution with parameters one hundred and zero point zero two. Here are its bars.
+
+46
+00:12:42,029 --> 00:12:53,793
+Exactly two claims, one hundred choose two, times zero point zero two squared, times zero point nine eight to the power ninety-eight, about zero point two seven three.
+
+47
+00:12:54,093 --> 00:13:01,188
+Its mean is n p, one hundred times zero point zero two, that is two, like our Poisson distribution.
+
+48
+00:13:01,488 --> 00:13:29,317
+Now let us overlay the Poisson distribution with parameter two, in orange. The bars are almost identical. For two claims, zero point two seven three versus zero point two seven one. When n is large and p is small, the binomial distribution with parameters n and p is very close to the Poisson distribution with parameter n p. That is why the Poisson distribution is the distribution of rare events.
+
+49
+00:13:30,317 --> 00:13:42,558
+Method. If events happen on average at a rate of lambda per unit of time, the number of events over a period of length t follows the Poisson distribution with parameter lambda times t.
+
+50
+00:13:42,858 --> 00:13:55,368
+For example, two claims a day on average means fourteen a week, and one per half day. Before each calculation, ask yourself which period the question is about, and scale lambda.
+
+51
+00:13:56,368 --> 00:14:11,433
+A common mistake is keeping the lambda from the question. The switchboard receives three calls an hour on average. For the probability of no call in twenty minutes, some compute e to the power minus three, about zero point zero five zero.
+
+52
+00:14:11,733 --> 00:14:25,835
+It is wrong. Twenty minutes is one third of an hour, so lambda equals three times one third, that is one. The right answer is e to the power minus one, about zero point three six eight, more than seven times larger.
+
+53
+00:14:26,835 --> 00:14:34,126
+Your turn! Which of these four variables naturally follows a Poisson distribution? Pause the video.
+
+54
+00:14:42,426 --> 00:14:56,973
+The number of heads in ten tosses follows a binomial distribution. The number of rolls until the first six follows a geometric distribution. And the result of a die follows a uniform distribution on one to six.
+
+55
+00:14:57,273 --> 00:15:09,942
+The right answer is C. Many clients, each with a small chance of a claim, at a constant average rate. The number of claims in a month is the textbook example of the Poisson distribution.
+
+56
+00:15:10,942 --> 00:15:25,447
+Your turn! The number X of yearly claims of a car fleet follows the Poisson distribution with parameter three. Compute the probability of zero claims, of two claims, then of at least two claims. Pause the video.
+
+57
+00:15:33,747 --> 00:15:49,847
+For question a, e to the power minus three, about zero point zero four nine eight. For question b, e to the power minus three times three squared over two factorial, that is four point five e to the power minus three, about zero point two two four.
+
+58
+00:15:50,147 --> 00:16:05,890
+For question c, we use the complement, zero or one claim. One claim has probability three e to the power minus three. One minus the sum, one minus four e to the power minus three, about zero point eight zero one.
+
+59
+00:16:06,890 --> 00:16:26,465
+Exam-style exercise. A switchboard receives six calls an hour on average, following a Poisson distribution. Compute the probability of exactly two calls in ten minutes, then of at least one call in ten minutes, and finally the standard deviation of the number of calls over one hour. Pause the video.
+
+60
+00:16:34,765 --> 00:16:53,758
+First, we scale lambda. Ten minutes is one sixth of an hour, so lambda equals six times one sixth, that is one. For question a, e to the power minus one times one squared over two factorial, that is e to the power minus one over two, about zero point one eight four.
+
+61
+00:16:54,058 --> 00:17:11,559
+For question b, by the complement, one minus e to the power minus one, about zero point six three two. For question c, over one hour, lambda equals six, so the variance is six and the standard deviation is the square root of six, about two point four four nine.
+
+62
+00:17:12,559 --> 00:17:35,291
+Review exercise, this is the question from the start. The number of yearly claims of a client follows the Poisson distribution with parameter zero point two, and the years are independent. Compute the probability of at least one claim in the year, the average number of years until the first year with a claim, then the probability of no claim in five years. Pause the video.
+
+63
+00:17:43,591 --> 00:18:09,223
+For question a, by the complement, one minus e to the power minus zero point two, about zero point one eight one. For question b, each year is a Bernoulli trial, success means at least one claim, with probability p equal to zero point one eight one. The first year with a claim follows the geometric distribution with parameter p, with mean one over p, about five point five two years.
+
+64
+00:18:09,523 --> 00:18:33,798
+For question c, five independent claim-free years, e to the power minus zero point two, to the power five, that is e to the power minus one, about zero point three six eight. We find again the Poisson distribution with parameter five times zero point two, equal to one, over five years. The two distributions of this episode answer each other!
+
+65
+00:18:34,798 --> 00:18:59,699
+Let us sum up. When a Bernoulli trial is repeated until the first success, the trial of the first success follows the geometric distribution. The probability of exceeding k is one minus p to the power k, the mean is one over p, and the distribution has no memory. Watch out for the number-of-failures convention, with mean one minus p over p.
+
+66
+00:18:59,999 --> 00:19:09,251
+The number of rare events over a period follows the Poisson distribution with parameter lambda. Its mean and its variance equal lambda.
+
+67
+00:19:09,551 --> 00:19:23,037
+Lambda is proportional to the length of the period, to be scaled before each calculation. And the binomial distribution, with large n and small p, looks like the Poisson distribution with parameter n p.
+
+68
+00:19:24,037 --> 00:19:33,716
+Key takeaway, to wait for the first success, use the geometric distribution, and to count rare events over a period, the Poisson distribution.
+
+69
+00:19:34,016 --> 00:19:53,271
+Now here is your question. A client files zero point five claims a year on average. What is the probability of no claim at all in two years? Tell us in the comments! If this episode helped you, like the video, share it and subscribe to follow the probability path.
+
+70
+00:19:53,571 --> 00:20:08,378
+Thanks for watching this episode, and well done for making it to the end! In the next video, we leave whole numbers behind for continuous variables, with densities and the exponential distribution. Thank you for watching, and see you very soon!

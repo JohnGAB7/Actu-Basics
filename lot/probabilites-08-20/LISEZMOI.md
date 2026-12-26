@@ -1,0 +1,3 @@
+# Lot léger : Parcours probabilités 8 à 20 (rendu sans son de craie)
+
+Rendu du 25/12/2026, run apercu.yml 51755518226 (moteur sans son de craie, consigne de JG du 25/12). Un dossier par vidéo : fiches de mise en ligne FR/EN (sortie FR 15 h et EN 21 h, heure de Bruxelles, de Probabilités 8 le 13/01/2027 à Probabilités 20 le 25/01/2027), légendes des Shorts, sous-titres, miniatures, fiches-résumés PDF. Pas de MP4 ici : les vidéos et les Shorts sont dans les artefacts GitHub listés dans `ARTEFACTS.md` de chaque dossier ; le robot de publication les envoie sur YouTube en privé avant leur expiration, et la sauvegarde de la PR 408 les copie. Vidéos validées d'office si bien produites (DEC-101), non validées par JG. Claude ne publie rien.
