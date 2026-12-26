@@ -136,3 +136,8 @@ serait fait, sans rien publier.
 - Fichiers d'une version GitHub : 2 Gio au plus chacun.
 - Code : `outils/publication/` (tests : `python -m pytest outils/publication/tests`),
   flux `.github/workflows/publication.yml` et `publication-validation.yml`.
+
+## Retraits planifiés et relance (26/12/2026)
+
+- **Retraits planifiés** : `publication/suppressions/planifiees.yaml` liste des fichiers de suppression avec une fenêtre (`a_partir_de`, `jusqu_a`, en UTC). Chaque passage du robot, avant les envois, applique ceux dont la fenêtre est ouverte, jusqu'à réussite, une seule fois par vidéo (état dans la version brouillon `etat-suppressions-planifiees`, à ne jamais publier ni supprimer). Un retrait prévu au retour du quota YouTube (9 h, Bruxelles) ne dépend donc plus d'une session Claude.
+- **Relance** : `publication-relance.yml` passe à d'autres minutes (3, 18, 33, 48) et relance le robot si aucun passage n'a commencé depuis 25 minutes (le 26/12, les horaires de GitHub ont sauté le robot de 4 h 26 à 10 h 54).

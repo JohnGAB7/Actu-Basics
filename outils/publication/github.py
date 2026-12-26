@@ -83,6 +83,23 @@ class GitHub:
         r.raise_for_status()
         return r.json()
 
+    def version_etat(self, nom: str) -> dict:
+        """Version brouillon « nom » (hors lots) qui garde un état du robot ; créée au besoin."""
+        page = 1
+        while True:
+            lot = self._get("/releases", per_page=100, page=page)
+            for r in lot:
+                if r.get("draft") and r.get("name") == nom:
+                    return r
+            if len(lot) < 100 or page >= 50:
+                break
+            page += 1
+        r = self.s.post(f"{API}/repos/{self.depot}/releases", json={
+            "tag_name": nom, "name": nom, "draft": True, "prerelease": True,
+            "body": "État du robot de publication (ne pas supprimer ni publier)."}, timeout=60)
+        r.raise_for_status()
+        return r.json()
+
     def supprimer_lot(self, version: dict) -> None:
         self.s.delete(f"{API}/repos/{self.depot}/releases/{version['id']}", timeout=60).raise_for_status()
 
