@@ -1,0 +1,483 @@
+1
+00:00:03,000 --> 00:00:12,440
+Hello and welcome to the Actu-Basics actuarial path! With John, our actuary, we continue the module on life insurance.
+
+2
+00:00:12,740 --> 00:00:23,869
+At Actu-Basics Insurance, a fictional company, Marvette is sixty-five. She is offered a contract that will pay a sum at her death, or at a set date if she is still alive.
+
+3
+00:00:24,169 --> 00:00:32,101
+The amount is known, but not the payment date: it depends on Marvette's life. What is this contract worth today?
+
+4
+00:00:32,401 --> 00:00:43,579
+In this session, we bring together the two tools already seen, discounting and survival probabilities, to compute the present value of an insurance, its single premium and its risk.
+
+5
+00:00:44,579 --> 00:01:01,469
+By the end of this video, you will solve this exam-style problem. A small table counts one hundred births, then ninety, sixty, twenty and zero survivors. The rate is five percent, and the contract is a whole life insurance of benefit one, taken out at birth.
+
+6
+00:01:01,769 --> 00:01:11,216
+What is this contract worth today? And what is the standard deviation of its present value? We will solve it together at the end.
+
+7
+00:01:12,216 --> 00:01:28,829
+For this session, you need discounting and the factor v from video three, the expectation and variance of a random variable from video nine, the law of large numbers from video eleven, and the life table from video eighteen. Everything else will be defined here.
+
+8
+00:01:29,829 --> 00:01:32,486
+Here are the four chapters of this session.
+
+9
+00:01:32,786 --> 00:01:39,579
+One, the actuarial present value, and the simplest contract, the pure endowment.
+
+10
+00:01:39,879 --> 00:01:44,299
+Two, term insurance, which pays if death occurs before a date.
+
+11
+00:01:44,599 --> 00:01:50,942
+Three, whole life, endowment and deferred whole life insurance, and what the rate changes in the premium.
+
+12
+00:01:51,242 --> 00:01:57,185
+Four, the variance of the present value, to measure the risk of a single contract.
+
+13
+00:01:58,185 --> 00:02:09,773
+Let us move on to chapter one, the actuarial present value. One euro paid in ten years is worth less than one euro today: this is the discounting of video three.
+
+14
+00:02:10,073 --> 00:02:19,385
+But in life insurance, the payment is not even certain, or its date is unknown. So we must discount, then account for the probability of the payment.
+
+15
+00:02:20,385 --> 00:03:03,045
+Definition. A contract pays an amount at a date that depends on the policyholder's life. At the valuation rate i, we write v equal to one divided by one plus i, the discount factor for one year. The actuarial present value of the contract is the expectation of the discounted payment, the payment times v to the power of the date. If the payment is one at date t with probability p, its present value is v to the power t times p. Why the expectation? By the law of large numbers of video eleven: over many independent policyholders, the average discounted cost per contract gets close to this expectation.
+
+16
+00:03:03,345 --> 00:03:22,071
+Put simply, we bring each possible payment back to today, then weight it by its chance of happening. For example, one euro paid in two years if a coin lands on heads, at five percent, is worth one divided by one point zero five squared, times one half, which is about forty-five cents.
+
+17
+00:03:23,071 --> 00:03:36,283
+Proof on the blackboard. The simplest contract is the pure endowment: we pay one in n years if the policyholder aged x is still alive, and nothing otherwise. We write Z for the discounted payment.
+
+18
+00:03:36,583 --> 00:03:50,551
+If the policyholder is alive at x plus n, we pay one at date n, which is worth v to the power n today. If they have died, we pay nothing: Z equals zero. Z has only two possible values.
+
+19
+00:03:50,851 --> 00:04:06,589
+The expectation of a variable with two values, video nine, is the sum of each value times its probability. Being alive at x plus n has probability n p x, from video eighteen, and the complement has probability n q x.
+
+20
+00:04:06,889 --> 00:04:25,555
+The zero term disappears. The pure endowment, written n E x, equals v to the power n times n p x, that is, v to the power n times l of x plus n over l of x. Two reductions: the waiting, and the risk of not receiving the benefit.
+
+21
+00:04:26,555 --> 00:04:41,446
+Let us see it on a group. Actu-Basics Insurance has one thousand policyholders aged sixty-five, like Marvette. Each will receive one euro at seventy-five, if still alive. Each dot stands for ten people.
+
+22
+00:04:41,746 --> 00:04:58,073
+The table of video eighteen gives survival from sixty-five to seventy-five, zero point six two two two. Out of one thousand policyholders, about six hundred and twenty-two will be alive: the insurer will have to pay six hundred and twenty-two euros in ten years.
+
+23
+00:04:58,373 --> 00:05:11,798
+At the valuation rate of two point five percent, v to the power ten is zero point seven eight one two. To have six hundred and twenty-two euros in ten years, it is enough to invest about four hundred and eighty-six euros today.
+
+24
+00:05:12,098 --> 00:05:24,651
+Per policyholder, this makes zero point seven eight one two times zero point six two two two, which is zero point four eight six zero: exactly the pure endowment we proved on the blackboard.
+
+25
+00:05:25,651 --> 00:05:42,824
+Worked example. Actu-Basics Insurance promises fifty thousand euros to Marvette if she reaches seventy-five. First the discounting: v to the power ten is one divided by one point zero two five to the power ten, which is zero point seven eight one two zero.
+
+26
+00:05:43,124 --> 00:05:58,303
+Then survival: we multiply by four hundred and forty-five thousand four hundred and ninety-six divided by seven hundred and sixteen thousand and forty-six. The pure endowment is zero point four eight six zero three.
+
+27
+00:05:58,603 --> 00:06:09,333
+The net single premium is the benefit times the present value: fifty thousand times zero point four eight six zero three, which is twenty-four thousand three hundred and two euros.
+
+28
+00:06:09,633 --> 00:06:21,686
+Marvette pays about twenty-four thousand three hundred euros today. A plain investment without death risk would cost thirty-nine thousand and sixty euros: survival cuts the premium by more than a third.
+
+29
+00:06:22,686 --> 00:06:38,851
+Common mistake. We discount the benefit, and stop there: zero point seven eight one two. That is the value of a sure euro. Conversely, keeping only survival, zero point six two two two, forgets the ten-year wait.
+
+30
+00:06:39,151 --> 00:06:46,948
+The pure endowment combines both reductions: v to the power ten times survival, which is zero point four eight six zero.
+
+31
+00:06:47,948 --> 00:07:03,353
+Your turn! A policyholder has probability zero point eight of still being alive in ten years, and the rate is three percent. Compute the net single premium of a fifty thousand euro pure endowment in ten years. Pause the video.
+
+32
+00:07:11,653 --> 00:07:19,494
+Discounting first: one divided by one point zero three to the power ten, which is zero point seven four four zero nine.
+
+33
+00:07:19,794 --> 00:07:27,470
+Then survival: zero point seven four four zero nine times zero point eight, which is zero point five nine five two seven.
+
+34
+00:07:27,770 --> 00:07:37,389
+The premium is fifty thousand times zero point five nine five two seven, which is twenty-nine thousand seven hundred and sixty-four euros.
+
+35
+00:07:37,689 --> 00:07:42,953
+Two reductions, the waiting and survival. Well done if you had both!
+
+36
+00:07:43,953 --> 00:07:55,172
+Chapter two, term insurance. This time, we pay at death, if it occurs before a set date. The amount is known, but it can fall on several dates.
+
+37
+00:07:55,472 --> 00:08:02,914
+So we must add up all the possible payments, each discounted to its date and weighted by the probability of dying that year.
+
+38
+00:08:03,914 --> 00:08:40,874
+Definition. Term insurance of duration n pays one at the end of the year of death, if death occurs before age x plus n. A death in year k plus one, between x plus k and x plus k plus one, has probability k bar q x, the deaths d of x plus k divided by l of x, where d is the difference of two rows of the table. It is paid at date k plus one. The present value of term insurance, written A one x n, is the sum, for k from zero to n minus one, of v to the power k plus one times k bar q x.
+
+39
+00:08:41,174 --> 00:08:52,720
+Put simply, we list the years in which death can occur. For each one, we discount the benefit to the end of that year, and weight it by the probability of dying during that year.
+
+40
+00:08:53,720 --> 00:09:10,784
+Proof on the blackboard. We take K x again, the number of whole years the policyholder will still live, from video eighteen. If they live exactly k whole years, they die during year k plus one, and the benefit is paid at the end of that year, at date k plus one.
+
+41
+00:09:11,084 --> 00:09:23,949
+So the discounted payment Z equals v to the power K plus one if death occurs in the first n years, that is, if K is at most n minus one. Otherwise, the contract has ended and pays nothing.
+
+42
+00:09:24,249 --> 00:09:40,136
+K equals k when the policyholder is alive at x plus k but no longer at x plus k plus one: the deaths of that year, divided by l of x. This is the deferred death probability k bar q x, proved in video eighteen.
+
+43
+00:09:40,436 --> 00:09:51,015
+The expectation of a discrete variable, video nine, is the sum of each value times its probability. The cases where Z equals zero do not count.
+
+44
+00:09:51,315 --> 00:09:57,262
+We replace the probability with k bar q x, and we get the term insurance formula.
+
+45
+00:09:58,262 --> 00:10:14,592
+Here is a small table: one hundred births, then ninety, sixty, twenty and zero survivors. The rate is five percent, so v is one divided by one point zero five. We look at a two-year term insurance, taken out at birth.
+
+46
+00:10:14,892 --> 00:10:27,224
+Ten people out of one hundred die in the first year: the probability of paying at date one is zero point one. Thirty die in the second year: the probability of paying at date two is zero point three.
+
+47
+00:10:27,524 --> 00:10:41,157
+We discount each bar to its date. Zero point one times v gives zero point zero nine five two four. Zero point three times v squared gives zero point two seven two one one.
+
+48
+00:10:41,457 --> 00:10:46,870
+The sum gives the two-year term insurance: about zero point three six seven three.
+
+49
+00:10:47,170 --> 00:11:07,370
+Let us add the survival case at the end: sixty people out of one hundred are alive at two years. Discounted, this pure endowment is worth zero point five four four two two. The contract that pays at death or at the end, the endowment insurance, is worth the sum of both, about zero point nine one one six.
+
+50
+00:11:08,370 --> 00:11:26,094
+Worked example, with the path's table. Marvette wants a death benefit over three years. The deaths at sixty-five, twenty thousand eight hundred and seventy-one, are paid at date one: times v, zero point nine seven five six one, this gives twenty thousand three hundred and sixty-two.
+
+51
+00:11:26,394 --> 00:11:38,327
+The deaths at sixty-six are paid at date two, times v squared: twenty-one thousand one hundred and ninety-seven. Those at sixty-seven, at date three, times v cubed: twenty-two thousand and two.
+
+52
+00:11:38,627 --> 00:11:50,987
+We add them up, and divide by those alive at sixty-five, seven hundred and sixteen thousand and forty-six. The three-year term insurance is worth zero point zero eight eight eight.
+
+53
+00:11:51,287 --> 00:12:05,920
+For a benefit of one hundred thousand euros, the net single premium is about eight thousand eight hundred and seventy-seven euros. It is small, because the probability of dying within three years is low, about nine percent.
+
+54
+00:12:06,920 --> 00:12:20,345
+Common mistake. In the toy table, we discount each death with v to the power k, as if the benefit were paid at the start of the year. We get zero point three eight five seven, too expensive.
+
+55
+00:12:20,645 --> 00:12:30,604
+The benefit is paid at the end of the year of death: a death in year k plus one is paid at date k plus one. The right value is zero point three six seven three.
+
+56
+00:12:31,604 --> 00:12:47,702
+Your turn! The probability of dying within the year is zero point zero two, and the rate is four percent. Compute the one-year term insurance, then the net single premium of a one hundred thousand euro death benefit over one year. Pause the video.
+
+57
+00:12:54,002 --> 00:13:08,302
+Over one year, the sum has a single term, k equal to zero: death is paid at date one. The term insurance equals v times q x, zero point zero two divided by one point zero four.
+
+58
+00:13:08,602 --> 00:13:13,033
+This makes zero point zero one nine two three one.
+
+59
+00:13:13,333 --> 00:13:22,509
+The premium is one hundred thousand times zero point zero one nine two three one, which is one thousand nine hundred and twenty-three euros and eight cents.
+
+60
+00:13:22,809 --> 00:13:31,679
+Two thousand euros of expected deaths, paid in one year, are worth a little less today. Well done if you remembered to discount!
+
+61
+00:13:32,679 --> 00:13:41,669
+Chapter three. Term insurance stops at a date. But Marvette wonders what a contract worth that pays for sure, whenever death occurs.
+
+62
+00:13:41,969 --> 00:13:50,432
+We will see three contracts, whole life, endowment and deferred whole life insurance, and link them through decompositions proved on the blackboard.
+
+63
+00:13:51,432 --> 00:14:29,182
+Definition. Whole life insurance, written A x, pays one at the end of the year of death, whenever it occurs: it is term insurance extended up to the limiting age omega. Endowment insurance pays one at death if it occurs before x plus n, or at x plus n if the policyholder is still alive; we will prove that it equals the term insurance plus the pure endowment. Whole life deferred by n years covers only deaths after x plus n; we will prove that it equals n E x times A of x plus n. For a benefit C, the net single premium is C times the present value.
+
+64
+00:14:29,482 --> 00:14:43,466
+Put simply, whole life always pays, only the date is uncertain. Endowment insurance always pays too, but at the latest at the end of the term. The deferred contract waits n years before covering death.
+
+65
+00:14:44,466 --> 00:15:01,181
+Proof on the blackboard. Let us start with endowment insurance. It pays in two cases that exclude each other: death before x plus n, or being alive at x plus n. The expectation of a sum is the sum of the expectations, video nine.
+
+66
+00:15:01,481 --> 00:15:13,239
+The death part is exactly the term insurance, and the survival part is exactly the pure endowment. So endowment insurance is the term insurance plus the pure endowment.
+
+67
+00:15:13,539 --> 00:15:34,081
+For the deferred contract, we need a property from video eighteen. Dying in year n plus j plus one means surviving n years, then, at x plus n, dying in year j plus one. By splitting the ratio of the table rows, the probability is the product n p x times j bar q x plus n.
+
+68
+00:15:34,381 --> 00:15:59,418
+The deferred contract pays at dates n plus j plus one, for j from zero. We write v to the n plus j plus one as v to the n times v to the j plus one, and factor out v to the n times n p x. What remains is the whole life insurance at age x plus n. So the deferred contract equals n E x times A of x plus n.
+
+69
+00:15:59,718 --> 00:16:17,509
+A whole life is a term insurance for n years, then a whole life deferred by n years. With n equal to one, we get the recursion: in one year, either the policyholder has died and we pay one, or they are alive and the contract is worth A of x plus one, all discounted by one year.
+
+70
+00:16:18,509 --> 00:16:27,818
+Let us take the toy table again, at five percent, but this time with a whole life insurance: the contract runs to the end of the table, four years.
+
+71
+00:16:28,118 --> 00:16:42,224
+The probabilities of paying at each date are each year's deaths divided by one hundred: zero point one, zero point three, zero point four and zero point two. Their sum is one: whole life insurance pays for sure.
+
+72
+00:16:42,524 --> 00:16:56,539
+We discount each bar to its date, from v to v to the power four. Distant bars shrink more: zero point three four five five four at date three, zero point one six four five four at date four.
+
+73
+00:16:56,839 --> 00:17:09,617
+The sum gives the whole life insurance at birth, about zero point eight seven seven four. The payment is certain, but it comes in two or three years on average: it loses about twelve percent.
+
+74
+00:17:10,617 --> 00:17:32,269
+Worked example: let us find this value again through the recursion. At age one, ninety are still alive, who die by thirty, forty and twenty. The whole life insurance at age one is thirty over ninety times v, plus forty over ninety times v squared, plus twenty over ninety times v cubed, which is zero point nine one two five five.
+
+75
+00:17:32,569 --> 00:17:43,967
+The recursion says: A zero equals v times, q zero plus p zero times A one. Here, q zero is zero point one and p zero is zero point nine.
+
+76
+00:17:44,267 --> 00:17:57,269
+Zero point nine times zero point nine one two five five, plus zero point one, gives zero point nine two one three zero. Times v, we get zero point eight seven seven four.
+
+77
+00:17:57,569 --> 00:18:07,857
+This is exactly the direct sum of the animation. The recursion lets us fill a whole table starting from the end, age by age: this is how we compute in a spreadsheet.
+
+78
+00:18:08,857 --> 00:18:24,758
+Worked example, with the path's table. The ten-year deferred contract at sixty-five equals the pure endowment, zero point four eight six zero, times the whole life at seventy-five, zero point eight three zero four, which is zero point four zero three six.
+
+79
+00:18:25,058 --> 00:18:34,366
+The whole life at sixty-five is the ten-year term, zero point three two seven four, plus this deferred contract: zero point seven three one zero.
+
+80
+00:18:34,666 --> 00:18:46,286
+For a benefit of one hundred thousand euros, the net single premium is one hundred thousand times zero point seven three zero nine six, which is seventy-three thousand and ninety-six euros.
+
+81
+00:18:46,586 --> 00:18:56,828
+At forty, the same whole life is worth only zero point four six zero five: the benefit is just as certain, but it comes much later, so it is discounted more.
+
+82
+00:18:57,828 --> 00:19:07,967
+What happens if the valuation rate changes? At a zero rate, nothing is cut for the waiting: whole life insurance pays one for sure, its value is one.
+
+83
+00:19:08,267 --> 00:19:18,820
+When the rate rises, each v to the k plus one decreases, and the value of whole life at sixty-five goes down: about zero point five at six percent.
+
+84
+00:19:19,120 --> 00:19:28,748
+At two point five percent, it is zero point seven three one zero. At one percent, it is zero point eight seven eight one.
+
+85
+00:19:29,048 --> 00:19:42,316
+Going from two point five to one percent raises the premium by about twenty percent: eighty-seven thousand eight hundred and twelve euros instead of seventy-three thousand and ninety-six. This is why life insurers suffer when rates fall.
+
+86
+00:19:43,316 --> 00:19:59,319
+Common mistake. For the ten-year deferred contract, we multiply the pure endowment by the whole life at sixty-five, and get zero point three five five three. This is wrong: in ten years, the policyholder is no longer sixty-five.
+
+87
+00:19:59,619 --> 00:20:10,315
+After ten years of survival, they are seventy-five: it is the whole life at seventy-five that remains. The right value is zero point four zero three six.
+
+88
+00:20:11,315 --> 00:20:29,299
+Your turn! One thousand people are aged x, nine hundred and eighty are alive one year later, and nine hundred and fifty two years later. The rate is five percent. Compute the two-year term insurance, the two-year pure endowment, then the two-year endowment insurance. Pause the video.
+
+89
+00:20:37,599 --> 00:20:49,618
+The deaths are twenty in the first year and thirty in the second. Twenty times v plus thirty times v squared, divided by one thousand, gives zero point zero four six two six.
+
+90
+00:20:49,918 --> 00:21:01,849
+The pure endowment is v squared, zero point nine zero seven zero two nine, times the survival nine hundred and fifty over one thousand: zero point eight six one six eight.
+
+91
+00:21:02,149 --> 00:21:07,696
+Endowment insurance is the sum of both: zero point nine zero seven nine four.
+
+92
+00:21:07,996 --> 00:21:15,448
+Endowment insurance is almost a safe investment over two years, because mortality is low here. Well done if you found it!
+
+93
+00:21:16,448 --> 00:21:27,792
+Chapter four, the variance. The present value is an average. For a single contract, the actual cost can differ a lot from it, depending on the date of death.
+
+94
+00:21:28,092 --> 00:21:35,629
+To measure this spread, we compute the variance of the present value, with the formula of video nine and a trick on the factor v.
+
+95
+00:21:36,629 --> 00:22:05,251
+Definition. We write Z equal to v to the K plus one for the present value of the payment of a whole life of benefit one. Its mean is A x. We write two A x, with a small two at the top left, for the whole life computed with v squared instead of v, that is, at the rate j equal to one plus i squared minus one. The variance of Z equals two A x minus A x squared, and the standard deviation is its square root.
+
+96
+00:22:05,551 --> 00:22:17,965
+Put simply, we compute a second whole life, with a squared discount factor, and subtract the square of the first. This is not the same as squaring A x: the mean of the square is not the square of the mean.
+
+97
+00:22:18,965 --> 00:22:35,808
+Proof on the blackboard. The formula of video nine says the variance is the expectation of the square minus the square of the expectation. We know the expectation of Z, it is A x. The expectation of Z squared remains.
+
+98
+00:22:36,108 --> 00:22:48,933
+Squaring v to the K plus one amounts to multiplying the exponent by two. We can write it as v squared, to the power K plus one: the same form as Z, with v squared instead of v.
+
+99
+00:22:49,233 --> 00:23:00,124
+So the expectation of Z squared is computed exactly like a whole life insurance, with v squared in each term. This is the definition of two A x.
+
+100
+00:23:00,424 --> 00:23:12,340
+And v squared is indeed a discount factor: that of the rate j, equal to one plus i squared minus one. So we can read two A x in a table at rate j.
+
+101
+00:23:12,640 --> 00:23:17,873
+We substitute into the variance formula: two A x minus A x squared.
+
+102
+00:23:18,873 --> 00:23:36,405
+Worked example. The rate j is one point zero two five squared minus one, which is zero point zero five zero six two five, five point zero six two five percent. The path's table, at this rate, gives two A sixty-five equal to zero point five five zero four three.
+
+103
+00:23:36,705 --> 00:23:50,463
+The variance is zero point five five zero four three minus zero point seven three zero nine six squared. The square is zero point five three four three zero, and the difference, zero point zero one six one three.
+
+104
+00:23:50,763 --> 00:23:56,131
+The standard deviation is the square root: zero point one two seven zero.
+
+105
+00:23:56,431 --> 00:24:14,167
+For a benefit of one hundred thousand euros, the standard deviation of the discounted cost is about twelve thousand seven hundred euros, around a mean of seventy-three thousand and ninety-six euros. On a single contract, the spread can be large; over thousands, pooling reduces it, as in video eleven.
+
+106
+00:24:15,167 --> 00:24:28,866
+Common mistake. We take two A x to be the square of A x. The variance then becomes zero, as if the contract had no risk. This is wrong: the mean of the square is not the square of the mean.
+
+107
+00:24:29,166 --> 00:24:38,295
+Two A x is computed term by term, with v squared in each term: zero point five five zero four, not zero point five three four three.
+
+108
+00:24:39,295 --> 00:24:54,146
+Your turn, this is the exam question from the start! Toy table, five percent rate, whole life of benefit one taken out at birth. Compute its present value, then the standard deviation of its present value. Pause the video.
+
+109
+00:25:04,446 --> 00:25:19,009
+We saw the present value in chapter three: zero point one times v, plus zero point three times v squared, plus zero point four times v cubed, plus zero point two times v to the power four, which is zero point eight seven seven four two.
+
+110
+00:25:19,309 --> 00:25:34,484
+For two A zero, we keep the same probabilities, and double each exponent: v squared, v to the power four, v to the power six and v to the power eight. We get zero point seven seven one three seven.
+
+111
+00:25:34,784 --> 00:25:47,882
+The variance is zero point seven seven one three seven minus zero point eight seven seven four two squared, that is, minus zero point seven six nine eight seven: zero point zero zero one five.
+
+112
+00:25:48,182 --> 00:26:03,785
+The standard deviation is the square root of zero point zero zero one five, which is zero point zero three eight seven. It is small, because death must occur within four years: the date varies little. Well done if you found it!
+
+113
+00:26:04,085 --> 00:26:10,204
+Remember the method: same probabilities, doubled exponents, then subtract the square of the mean.
+
+114
+00:26:11,204 --> 00:26:23,749
+Let us sum up. The actuarial present value of a contract is the expectation of its discounted payment: we discount each possible payment, then weight it by its probability.
+
+115
+00:26:24,049 --> 00:26:31,150
+The pure endowment equals v to the n times survival for n years: two reductions, the waiting and the risk.
+
+116
+00:26:31,450 --> 00:26:40,759
+Term insurance is the sum, year by year, of v to the k plus one times the probability of dying in year k plus one, because the benefit is paid at the end of the year.
+
+117
+00:26:41,059 --> 00:26:52,751
+Endowment insurance is the term plus the pure endowment, and the deferred contract equals the pure endowment times the whole life at the age reached. The lower the rate, the higher the premium.
+
+118
+00:26:53,051 --> 00:26:59,915
+The variance of the present value equals two A minus A squared, where two A is computed with v squared.
+
+119
+00:27:00,915 --> 00:27:13,958
+Key takeaway, a life insurance is worth the sum of its possible payments, each discounted to its date and weighted by its probability. Survival, discounting and expectation are enough for every contract.
+
+120
+00:27:14,258 --> 00:27:35,867
+Now here is your question. With the toy table at five percent, what is a whole life taken out at age one worth, and does it satisfy the recursion with the whole life at age two? Give your answer in the comments, with your calculation! If this session helped you, like the video, share it and subscribe to follow the actuarial path.
+
+121
+00:27:36,167 --> 00:27:48,584
+Thanks for watching this session! In the next video, life annuities, we move to the other side of the contract: the payments Marvette will receive every year as long as she lives. See you very soon!
