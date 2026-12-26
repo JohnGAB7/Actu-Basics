@@ -181,15 +181,9 @@ def depot_tiktok(quand: dt.datetime, fuseau: str = "Europe/Brussels") -> dt.date
 # anglais, jamais après leur premier Short. Les lots écrits avant cette décision gardent leurs anciennes
 # heures dans leur manifeste (et donc leur empreinte) ; le robot les lit ici aux nouvelles heures.
 DEBUT_DEC129 = dt.date(2026, 12, 28)
-CRENEAUX_DEC129 = {
+CRENEAUX_DEC129 = {  # JG, 26/12 18 h : surtout pour les prochaines vidéos ; celles déjà programmées gardent leur heure
     ("youtube_fr", "10:00"): (8, 0), ("youtube_fr", "15:00"): (16, 0),
     ("youtube_en", "16:00"): (8, 0), ("youtube_en", "21:00"): (16, 0),
-    ("facebook_actu_basics", "12:30"): (8, 0), ("facebook_actu_basics", "17:00"): (16, 0),
-    ("facebook_actu_basics_en", "16:30"): (8, 0), ("facebook_actu_basics_en", "21:30"): (16, 0),
-    ("youtube_anglais", "18:00"): (16, 0), ("youtube_anglais", "20:00"): (16, 0),
-    ("facebook_anglais", "19:00"): (16, 0),
-    ("youtube_excel", "13:00"): (16, 0), ("youtube_excel", "18:00"): (16, 0),
-    ("facebook_excel", "15:00"): (16, 0), ("facebook_excel", "19:30"): (16, 0),
 }
 
 
@@ -210,8 +204,8 @@ def publication_tiktok(quand: dt.datetime, fuseau: str = "Europe/Brussels") -> d
     """Heure où JG publie le brouillon (DEC-128) : 8 h pour un brouillon du matin, 16 h pour celui de
     l'après-midi ; une sortie prévue à 18 h ou plus tard (Short après une vidéo longue du soir) garde son heure."""
     local = quand.astimezone(ZoneInfo(fuseau))
-    if (local.hour, local.minute) >= (18, 0) and local.date() < DEBUT_DEC129:
-        return quand  # avant le 28/12 : Short après une vidéo longue du soir (anglais 18 h)
+    if (local.hour, local.minute) >= (18, 0):
+        return quand  # Short après une vidéo longue du soir déjà programmée (anglais 18 h)
     h = 8 if (local.hour, local.minute) < (14, 30) else 16
     return local.replace(hour=h, minute=0, second=0, microsecond=0)
 
