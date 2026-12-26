@@ -110,7 +110,7 @@ ISSUE_LEGENDES = int(os.environ.get("TIKTOK_LEGENDES_ISSUE") or 232)  # « Lége
 
 
 def message_legende(p: L.Publication) -> str:
-    return (f"@JohnGAB7 Brouillon TikTok déposé sur **{p.compte}** ({L.heure_locale(p.quand)}) : "
+    return (f"@JohnGAB7 Brouillon TikTok déposé sur **{p.compte}** (à publier le {L.heure_locale(L.publication_tiktok(p.quand))}) : "
             f"ouvre l'appli TikTok sur ce compte › Boîte de réception › Notifications système, "
             f"colle la légende ci-dessous puis publie.\n\n```\n{p.donnees.get('legende', '')}\n```")
 

@@ -150,8 +150,8 @@ def action(pub: Publication, maintenant: dt.datetime) -> str:
     « attendre » : trop tôt ; « manquee » : trop tard, à voir avec JG.
     """
     if pub.plateforme == "tiktok":
-        # Brouillon TikTok bien avant l'heure (JG, 19/12/2026) : ceux du matin dès 6 h 30,
-        # ceux de l'après-midi et du soir dès 14 h 15 (heure de Bruxelles), jamais 30 min avant.
+        # Brouillon TikTok bien avant l'heure (JG, 19/12/2026 ; heures du 26/12/2026, DEC-128) : ceux du
+        # matin dès 7 h, ceux de l'après-midi et du soir dès 14 h 30 (heure de Bruxelles), jamais 30 min avant.
         if maintenant - pub.quand > RETARD_TOLERE:
             return "manquee"
         return "publier" if maintenant >= depot_tiktok(pub.quand) else "attendre"
@@ -168,11 +168,21 @@ def action(pub: Publication, maintenant: dt.datetime) -> str:
 
 
 def depot_tiktok(quand: dt.datetime, fuseau: str = "Europe/Brussels") -> dt.datetime:
-    """Heure de dépôt du brouillon TikTok : 6 h 30 pour une sortie avant 14 h 15, sinon 14 h 15
-    (heure locale, même jour) ; jamais après l'heure prévue."""
+    """Heure de dépôt du brouillon TikTok (DEC-128, JG, 26/12/2026) : 7 h pour une sortie avant 14 h 30,
+    sinon 14 h 30 (heure locale, même jour) ; jamais après l'heure prévue. JG publie à 8 h et à 16 h."""
     local = quand.astimezone(ZoneInfo(fuseau))
-    h, m = (6, 30) if (local.hour, local.minute) < (14, 15) else (14, 15)
+    h, m = (7, 0) if (local.hour, local.minute) < (14, 30) else (14, 30)
     return min(quand, local.replace(hour=h, minute=m, second=0, microsecond=0))
+
+
+def publication_tiktok(quand: dt.datetime, fuseau: str = "Europe/Brussels") -> dt.datetime:
+    """Heure où JG publie le brouillon (DEC-128) : 8 h pour un brouillon du matin, 16 h pour celui de
+    l'après-midi ; une sortie prévue à 18 h ou plus tard (Short après une vidéo longue du soir) garde son heure."""
+    local = quand.astimezone(ZoneInfo(fuseau))
+    if (local.hour, local.minute) >= (18, 0):
+        return quand
+    h = 8 if (local.hour, local.minute) < (14, 30) else 16
+    return local.replace(hour=h, minute=0, second=0, microsecond=0)
 
 
 def heure_locale(moment: dt.datetime, fuseau: str = "Europe/Brussels") -> str:
