@@ -572,7 +572,7 @@ def plan_parcours(parcours: dict, langue: str) -> str:
                     n += 1
                     code, nom = mod_titre(m, langue).split(" · ", 1) if " · " in mod_titre(m, langue) else ("", mod_titre(m, langue))
                     lignes.append(
-                        f'<li><div class="pl-row pl-row-futur"><span class="pl-n mono">{n:02d}</span>'
+                        f'<li><div class="pl-row pl-row-futur"><span class="pl-n mono"></span>'
                         f'<span class="pl-thumb pl-thumb-vide" aria-hidden="true"></span>'
                         f'<span class="pl-c"><span class="pl-code mono">{e(code)}</span><span class="pl-t">{e(nom)}</span>'
                         f'<span class="pl-en">{e(mod_sous(m, langue))}</span></span>'
@@ -598,7 +598,7 @@ def plan_parcours(parcours: dict, langue: str) -> str:
             vignette = (f'<span class="pl-thumb" aria-hidden="true"><img data-yt-thumb="{e(v["id"])}" data-yt-small alt="" decoding="async"></span>'
                         if v else '<span class="pl-thumb pl-thumb-vide" aria-hidden="true"></span>')
             lignes.append(
-                f'<li><a class="pl-row" href="{cible}"{attrs}><span class="pl-n mono">{n:02d}</span>{vignette}'
+                f'<li><a class="pl-row" href="{cible}"{attrs}><span class="pl-n mono">{"" if complet else f"{n:02d}"}</span>{vignette}'
                 f'<span class="pl-c"><span class="pl-code mono">{e(code)}</span><span class="pl-t">{e(nom)}</span>'
                 f'<span class="pl-en">{e(mod_sous(m, langue))}</span></span><span class="pl-s">{etat}</span></a></li>')
         if lignes:
