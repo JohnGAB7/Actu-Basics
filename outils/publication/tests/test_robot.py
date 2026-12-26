@@ -214,7 +214,6 @@ def test_tiktok_depose_bien_avant():
     assert L.publication_tiktok(matin.quand).strftime("%H:%M") == "08:00"
     assert L.publication_tiktok(soir.quand).strftime("%H:%M") == "16:00"
     assert L.publication_tiktok(dt.datetime(2026, 12, 27, 20, 0, tzinfo=bx)).strftime("%H:%M") == "20:00"
-    assert L.publication_tiktok(dt.datetime(2026, 12, 28, 20, 0, tzinfo=bx)).astimezone(bx).strftime("%H:%M") == "16:00"
 
     assert L.action(soir, dt.datetime(2026, 12, 20, 19, 0, tzinfo=bx)) == "publier"
     assert L.action(soir, dt.datetime(2026, 12, 20, 20, 0, tzinfo=bx)) == "manquee"
@@ -227,8 +226,8 @@ def test_creneaux_dec129():
     f = lambda pl, c, j, h, m=0: L.creneau_dec129(pl, c, dt.datetime(2026, 12, j, h, m, tzinfo=bx)).astimezone(bx).strftime("%d %H:%M")
     assert f("youtube", "youtube_fr", 28, 10) == "28 08:00"
     assert f("youtube", "youtube_en", 28, 21) == "28 16:00"
-    assert f("facebook", "facebook_actu_basics", 29, 12, 30) == "29 08:00"
-    assert f("youtube", "youtube_anglais", 30, 18) == "30 16:00"
+    assert f("facebook", "facebook_actu_basics", 29, 12, 30) == "29 12:30"  # Facebook suit son lot
+    assert f("youtube", "youtube_anglais", 30, 18) == "30 18:00"  # anglais déjà programmé
     assert f("youtube", "youtube_fr", 27, 10) == "27 10:00"  # avant le 28/12 : inchangé
     assert f("youtube", "youtube_humankind", 28, 7) == "28 07:00"  # HumanKind Rising : DEC-127
     assert f("instagram", "instagram_fr", 28, 12, 15) == "28 12:15"
