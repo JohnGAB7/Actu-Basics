@@ -1,0 +1,363 @@
+1
+00:00:03,000 --> 00:00:12,890
+Bonjour et bienvenue dans le Parcours probabilités d'Actu-Basics ! Voici la vingt-deuxième vidéo du parcours, sur la loi gamma et la loi bêta.
+
+2
+00:00:13,190 --> 00:00:25,217
+Chez Actu-Basics Assurance, une entreprise fictive, les déclarations de sinistres arrivent en moyenne tous les deux jours. Les attentes entre deux sinistres sont des lois exponentielles indépendantes.
+
+3
+00:00:25,517 --> 00:00:35,404
+Andrea se demande quand arrivera le troisième sinistre. Et John suit une autre grandeur, la part des dossiers clos dans la semaine, un nombre entre zéro et un.
+
+4
+00:00:35,704 --> 00:00:52,732
+À la fin de cette vidéo, tu sauras résoudre cette question d'examen. Quelle est la probabilité que le troisième sinistre arrive avant quatre jours ? Et si la part des dossiers clos a pour densité douze x fois un moins x au carré, quelle est la probabilité qu'elle dépasse la moitié ?
+
+5
+00:00:53,732 --> 00:01:10,727
+Pour suivre cet épisode, tu as besoin des densités et de la loi exponentielle de la vidéo neuf, de la fonction de répartition de la vidéo quatorze, et des fonctions génératrices des moments de la vidéo quinze. Nous les rappellerons à chaque fois, et nous expliquerons chaque outil nouveau.
+
+6
+00:01:11,727 --> 00:01:14,384
+Voici les deux chapitres de cet épisode.
+
+7
+00:01:14,684 --> 00:01:22,226
+Un, la fonction gamma, qui prolonge la factorielle, puis la loi gamma, qui additionne des attentes exponentielles.
+
+8
+00:01:22,526 --> 00:01:28,745
+Deux, la loi bêta, la loi d'un nombre compris entre zéro et un, comme une proportion.
+
+9
+00:01:29,745 --> 00:01:45,979
+Chapitre un. À la fin de ce chapitre, tu sauras utiliser la fonction gamma et la loi gamma. John commence par un outil de calcul. Les densités que nous allons voir contiennent des intégrales de x puissance quelque chose, fois e puissance moins x.
+
+10
+00:01:46,279 --> 00:01:59,140
+Leur valeur s'exprime avec une fonction qui prolonge la factorielle à tous les nombres positifs. Lina se demande ce que pourrait bien valoir la factorielle de deux virgule cinq. La réponse s'appelle la fonction gamma.
+
+11
+00:02:00,140 --> 00:02:18,472
+Définition. Pour tout nombre réel alpha strictement positif, gamma de alpha est l'intégrale de zéro à plus l'infini de x puissance alpha moins un, fois e puissance moins x. Cette intégrale est bien finie, car l'exponentielle décroît beaucoup plus vite que toute puissance de x ne grandit.
+
+12
+00:02:18,772 --> 00:02:33,519
+En clair, gamma de alpha est une aire. Pour alpha égale un, on intègre simplement e puissance moins x, la densité exponentielle de paramètre un de la vidéo neuf, dont l'aire totale vaut un. Donc gamma de un vaut un.
+
+13
+00:02:34,519 --> 00:02:49,367
+Démonstration au tableau. Nous avons besoin d'un outil nouveau, l'intégration par parties. Il vient de la règle de dérivation d'un produit, vue au lycée. La dérivée de u fois v vaut u prime fois v, plus u fois v prime.
+
+14
+00:02:49,667 --> 00:03:04,757
+On intègre les deux membres entre a et b. Une primitive de la dérivée de u fois v, c'est u fois v lui-même. Donc u fois v, pris entre a et b, égale l'intégrale de u prime fois v, plus l'intégrale de u fois v prime.
+
+15
+00:03:05,057 --> 00:03:14,835
+On isole la deuxième intégrale. C'est la formule d'intégration par parties. Elle sert quand on sait intégrer v prime, et que dériver u simplifie le calcul.
+
+16
+00:03:15,135 --> 00:03:33,874
+Appliquons-la à gamma de alpha plus un, l'intégrale de x puissance alpha fois e puissance moins x. On pose u égale x puissance alpha, que l'on dérive en alpha fois x puissance alpha moins un. Et v prime égale e puissance moins x, de primitive moins e puissance moins x.
+
+17
+00:03:34,174 --> 00:03:53,845
+Le crochet vaut zéro aux deux bornes. En zéro, x puissance alpha est nul. À l'infini, l'exponentielle l'emporte sur la puissance, c'est la croissance comparée du lycée. Il reste moins l'intégrale de moins alpha x puissance alpha moins un e puissance moins x, soit alpha fois gamma de alpha.
+
+18
+00:03:54,145 --> 00:04:00,009
+Conclusion, gamma de alpha plus un égale alpha fois gamma de alpha. C'est démontré.
+
+19
+00:04:01,009 --> 00:04:15,425
+Exemple résolu, à la main. On part de gamma de un, qui vaut un, puis on applique la formule. Gamma de deux égale un fois gamma de un, soit un. Gamma de trois égale deux fois gamma de deux, soit deux.
+
+20
+00:04:15,725 --> 00:04:28,855
+Gamma de quatre égale trois fois gamma de trois, soit six. On reconnaît les factorielles, décalées d'un cran. Pour tout entier n au moins égal à un, gamma de n égale n moins un factorielle.
+
+21
+00:04:29,155 --> 00:04:38,414
+Une valeur à connaître, admise ici, gamma de un demi égale racine de pi. Elle vient de l'aire sous la courbe de la loi normale de la vidéo dix.
+
+22
+00:04:38,714 --> 00:04:55,384
+On en déduit gamma de cinq demis. Cinq demis, c'est trois demis plus un, donc gamma de cinq demis égale trois demis fois gamma de trois demis, puis trois demis fois un demi fois gamma de un demi. On obtient trois quarts de racine de pi, environ un virgule trois cent vingt-neuf.
+
+23
+00:04:56,384 --> 00:05:17,928
+Définition. Soient alpha et thêta deux réels strictement positifs. X suit la loi gamma de paramètre de forme alpha et de paramètre d'échelle thêta si sa densité vaut x puissance alpha moins un, fois e puissance moins x sur thêta, divisé par gamma de alpha fois thêta puissance alpha, pour x positif, et zéro sinon.
+
+24
+00:05:18,228 --> 00:05:38,637
+En clair, alpha règle la forme de la courbe, et thêta l'unité de temps ou de montant. Avec alpha égale un, gamma de un vaut un, et l'on retrouve e puissance moins x sur thêta, divisé par thêta. C'est la loi exponentielle de moyenne thêta, la loi de paramètre lambda égale un sur thêta de la vidéo neuf.
+
+25
+00:05:39,637 --> 00:05:57,246
+Démonstration au tableau. Pour calculer ces intégrales, on change d'unité. On pose x égale thêta fois u. Quand u va de zéro à l'infini, x aussi. Et une petite largeur d u devient une largeur thêta fois plus grande, donc d x égale thêta d u.
+
+26
+00:05:57,546 --> 00:06:15,272
+L'intégrale de x puissance alpha moins un, e puissance moins x sur thêta, devient thêta puissance alpha moins un, fois thêta, fois l'intégrale de u puissance alpha moins un, e puissance moins u. C'est thêta puissance alpha fois gamma de alpha, par la définition de gamma.
+
+27
+00:06:15,572 --> 00:06:24,401
+On divise par la constante de la densité, gamma de alpha fois thêta puissance alpha. L'aire totale vaut un, c'est bien une densité.
+
+28
+00:06:25,401 --> 00:06:32,672
+Démonstration au tableau. Avec cette même intégrale, calculons maintenant l'espérance et la variance de la loi gamma.
+
+29
+00:06:32,972 --> 00:06:53,551
+Pour l'espérance, on intègre x fois f de x, ce qui ajoute un à la puissance de x. Le même calcul, avec alpha plus un, donne thêta puissance alpha plus un fois gamma de alpha plus un. Avec gamma de alpha plus un égale alpha fois gamma de alpha, tout se simplifie, et l'espérance vaut alpha fois thêta.
+
+30
+00:06:53,851 --> 00:07:07,877
+Pour E de X au carré, on ajoute deux à la puissance. Gamma de alpha plus deux vaut alpha plus un, fois alpha, fois gamma de alpha. Il reste alpha fois alpha plus un, fois thêta au carré.
+
+31
+00:07:08,177 --> 00:07:23,758
+Par Kœnig-Huygens, vidéo sept, la variance vaut E de X au carré moins le carré de l'espérance. Alpha fois alpha plus un fois thêta carré, moins alpha carré thêta carré, il reste alpha fois thêta au carré. C'est démontré.
+
+32
+00:07:24,758 --> 00:07:36,069
+Démonstration au tableau. Voici pourquoi la loi gamma décrit l'attente du n-ième sinistre. Prenons n attentes exponentielles indépendantes, de moyenne thêta, et leur somme S.
+
+33
+00:07:36,369 --> 00:07:49,384
+Dans la vidéo quinze, nous avons calculé la fonction génératrice de la loi exponentielle de paramètre lambda, lambda sur lambda moins t. Avec lambda égale un sur thêta, elle vaut un sur un moins thêta t.
+
+34
+00:07:49,684 --> 00:08:00,820
+Toujours dans la vidéo quinze, la fonction génératrice d'une somme de variables indépendantes est le produit des fonctions génératrices. On obtient un moins thêta t, puissance moins n.
+
+35
+00:08:01,120 --> 00:08:26,301
+Calculons la fonction génératrice de la loi gamma. On intègre e puissance t x fois la densité. Les exponentielles se regroupent en e puissance moins x fois un sur thêta moins t. C'est l'intégrale de tout à l'heure, avec l'échelle un sur un sur thêta moins t. Elle vaut gamma de alpha fois cette échelle puissance alpha. Après simplification, il reste un moins thêta t, puissance moins alpha.
+
+36
+00:08:26,601 --> 00:08:42,761
+Avec alpha égale n, les deux fonctions génératrices sont égales. Par l'unicité de la vidéo quinze, S suit la loi gamma de forme n et d'échelle thêta. Le temps jusqu'au n-ième sinistre suit donc une loi gamma. C'est démontré.
+
+37
+00:08:43,761 --> 00:09:03,722
+Exemple résolu. Le temps T jusqu'au troisième sinistre est la somme de trois attentes exponentielles de moyenne deux jours. T suit donc la loi gamma de forme trois et d'échelle deux. Voici sa densité, x au carré fois e puissance moins x sur deux, divisé par gamma de trois fois deux au cube, soit seize.
+
+38
+00:09:04,022 --> 00:09:13,380
+La courbe part de zéro, car trois sinistres en un instant, c'est impossible. L'aire totale sous la courbe vaut un, comme nous l'avons démontré.
+
+39
+00:09:13,680 --> 00:09:26,095
+La probabilité que le troisième sinistre arrive avant quatre jours est l'aire dorée, entre zéro et quatre. Elle vaut environ zéro virgule trois cent vingt-trois. Nous allons la retrouver par le calcul.
+
+40
+00:09:26,395 --> 00:09:34,510
+L'espérance vaut alpha fois thêta, trois fois deux, soit six jours. C'est logique, trois attentes de deux jours en moyenne.
+
+41
+00:09:35,510 --> 00:09:42,420
+Démonstration au tableau. Quand alpha est un entier, la survie de la loi gamma s'écrit sans intégrale.
+
+42
+00:09:42,720 --> 00:09:52,830
+Pour alpha égale trois, on note u égale x sur thêta, et l'on propose S de x égale e puissance moins u, fois un plus u plus u carré sur deux.
+
+43
+00:09:53,130 --> 00:10:16,306
+Vérifions-le en dérivant. La dérivée de u par rapport à x vaut un sur thêta. Par la règle du produit, on dérive e puissance moins u, ce qui donne moins e puissance moins u, puis la parenthèse, dont la dérivée est un plus u. Les termes un et u s'annulent, il reste moins un sur thêta, fois e puissance moins u, fois u carré sur deux.
+
+44
+00:10:16,606 --> 00:10:25,267
+On remplace u par x sur thêta. On obtient exactement moins la densité de la loi gamma de forme trois, car gamma de trois vaut deux.
+
+45
+00:10:25,567 --> 00:10:54,743
+Or, d'après la vidéo quatorze, la fonction de répartition F a pour dérivée la densité, donc la survie un moins F a pour dérivée moins la densité. Notre S a la même dérivée, vaut un en zéro comme la survie, et tend vers zéro à l'infini. Les deux fonctions sont donc égales. C'est démontré, et le même calcul marche pour tout alpha entier, avec les termes u puissance k sur k factorielle, pour k de zéro à alpha moins un.
+
+46
+00:10:55,743 --> 00:11:12,598
+Exemple résolu. Pour quatre jours, u vaut quatre sur deux, soit deux. La survie vaut e puissance moins deux, fois un plus deux plus deux au carré sur deux, soit un plus deux plus deux, cinq. Cinq fois e puissance moins deux, environ zéro virgule six cent soixante-sept.
+
+47
+00:11:12,898 --> 00:11:24,565
+La probabilité que le troisième sinistre arrive avant quatre jours est le complément, un moins cinq e puissance moins deux, environ zéro virgule trois cent vingt-trois. C'est bien l'aire dorée de la courbe.
+
+48
+00:11:24,865 --> 00:11:35,828
+L'espérance vaut trois fois deux, six jours. La variance vaut trois fois deux au carré, douze, et l'écart-type racine de douze, environ trois virgule quarante-six jours.
+
+49
+00:11:36,828 --> 00:11:44,150
+Erreur fréquente, confondre l'échelle et le taux. Beaucoup écrivent que l'espérance de la loi gamma vaut alpha sur thêta.
+
+50
+00:11:44,450 --> 00:12:08,953
+C'est faux avec la densité de cette vidéo, celle des tables de l'examen P. Thêta est une échelle, une durée ou un montant, et l'espérance vaut alpha fois thêta. Certains livres écrivent plutôt la densité avec le taux lambda égale un sur thêta, comme pour la loi exponentielle. L'espérance s'écrit alors alpha sur lambda. Regarde toujours comment la densité est écrite avant de calculer.
+
+51
+00:12:09,953 --> 00:12:19,558
+À toi ! Calcule gamma de cinq, puis gamma de sept demis, sachant que gamma de un demi vaut racine de pi. Mets la vidéo sur pause.
+
+52
+00:12:27,858 --> 00:12:34,956
+Pour la question a, gamma de cinq vaut quatre factorielle, quatre fois trois fois deux fois un, soit vingt-quatre.
+
+53
+00:12:35,256 --> 00:12:52,401
+Pour la question b, on descend d'un cran à chaque fois. Gamma de sept demis égale cinq demis fois gamma de cinq demis, puis cinq demis fois trois demis fois un demi fois gamma de un demi. Le produit vaut quinze huitièmes de racine de pi, environ trois virgule trois cent vingt-trois.
+
+54
+00:12:53,401 --> 00:13:08,433
+Exercice de type examen. Le montant d'un sinistre suit la loi gamma de forme deux et d'échelle cinq cents euros. Calcule son espérance et son écart-type, puis la probabilité qu'il dépasse mille euros. Mets la vidéo sur pause.
+
+55
+00:13:16,733 --> 00:13:30,475
+Pour la question a, l'espérance vaut deux fois cinq cents, mille euros. La variance vaut deux fois cinq cents au carré, cinq cent mille. L'écart-type est la racine de cinq cent mille, environ sept cent sept euros.
+
+56
+00:13:30,775 --> 00:13:46,011
+Pour la question b, la forme vaut deux, donc la survie garde deux termes, un plus u. Ici u vaut mille sur cinq cents, soit deux. La probabilité vaut e puissance moins deux fois trois, environ zéro virgule quatre cent six.
+
+57
+00:13:47,011 --> 00:14:01,080
+Chapitre deux. À la fin de ce chapitre, tu sauras utiliser la loi bêta. Chaque semaine, Marvette mesure la part des dossiers clos. Cette part change d'une semaine à l'autre, mais elle reste toujours entre zéro et un.
+
+58
+00:14:01,380 --> 00:14:15,686
+John remarque qu'aucune loi vue jusqu'ici ne convient vraiment. La loi uniforme de la vidéo dix est trop plate, et les lois gamma ou normale débordent de l'intervalle. Il faut une loi faite pour les proportions, la loi bêta.
+
+59
+00:14:16,686 --> 00:14:35,988
+Définition. Soient a et b deux réels strictement positifs. X suit la loi bêta de paramètres a et b si sa densité vaut gamma de a plus b, sur gamma de a fois gamma de b, fois x puissance a moins un, fois un moins x puissance b moins un, pour x entre zéro et un, et zéro ailleurs.
+
+60
+00:14:36,288 --> 00:14:52,495
+En clair, a tire la courbe vers un, et b la tire vers zéro. Avec a et b égaux à un, les puissances valent un, la constante vaut gamma de deux sur gamma de un au carré, soit un, et l'on retrouve la loi uniforme sur zéro un de la vidéo dix.
+
+61
+00:14:53,495 --> 00:15:01,217
+Démonstration au tableau. Nous admettons une formule, l'intégrale bêta, et nous allons la vérifier sur un exemple.
+
+62
+00:15:01,517 --> 00:15:15,866
+L'intégrale de zéro à un de x puissance a moins un, fois un moins x puissance b moins un, vaut gamma de a fois gamma de b, sur gamma de a plus b. C'est exactement ce qui rend l'aire totale de la densité égale à un.
+
+63
+00:15:16,166 --> 00:15:46,001
+Vérifions-la sur un cas simple, a égale deux et b égale trois. On développe x fois un moins x au carré, en x moins deux x carré plus x cube. Une primitive est x carré sur deux, moins deux x cube sur trois, plus x puissance quatre sur quatre. Entre zéro et un, un demi moins deux tiers plus un quart, soit un douzième. Et gamma de deux fois gamma de trois sur gamma de cinq, un fois deux sur vingt-quatre, vaut aussi un douzième.
+
+64
+00:15:47,001 --> 00:15:52,853
+Démonstration au tableau. Calculons maintenant l'espérance et la variance de la loi bêta.
+
+65
+00:15:53,153 --> 00:16:23,038
+Pour l'espérance, on intègre x fois la densité, ce qui ajoute un à la puissance de x. L'intégrale bêta, avec a plus un à la place de a, donne gamma de a plus un fois gamma de b, sur gamma de a plus b plus un. On utilise deux fois la formule du chapitre un. Gamma de a plus un égale a fois gamma de a, et gamma de a plus b plus un égale a plus b, fois gamma de a plus b. Tout se simplifie, l'espérance vaut a sur a plus b.
+
+66
+00:16:23,338 --> 00:16:32,308
+Pour E de X au carré, on ajoute deux à la puissance, et le même calcul donne a fois a plus un, sur a plus b fois a plus b plus un.
+
+67
+00:16:32,608 --> 00:16:46,055
+Par Kœnig-Huygens, vidéo sept, on retranche le carré de l'espérance, et l'on réduit au même dénominateur. Il reste a fois b, sur a plus b au carré, fois a plus b plus un. C'est démontré.
+
+68
+00:16:47,055 --> 00:17:09,705
+Exemple résolu. La part X des dossiers clos a pour densité douze x fois un moins x au carré. On reconnaît x puissance un, donc a moins un égale un et a vaut deux, et un moins x puissance deux, donc b vaut trois. La constante gamma de cinq sur gamma de deux fois gamma de trois vaut vingt-quatre sur deux, soit douze. Tout concorde.
+
+69
+00:17:10,005 --> 00:17:14,264
+La courbe est nulle en zéro et en un, et l'aire totale vaut un.
+
+70
+00:17:14,564 --> 00:17:26,609
+La probabilité que plus de la moitié des dossiers soient clos est l'aire dorée, entre zéro virgule cinq et un. Elle vaut zéro virgule trois mille cent vingt-cinq. Nous allons la calculer à la main.
+
+71
+00:17:26,909 --> 00:17:33,213
+L'espérance vaut a sur a plus b, deux cinquièmes, soit quarante pour cent des dossiers en moyenne.
+
+72
+00:17:34,213 --> 00:17:49,712
+Exemple résolu, à la main. On développe la densité, douze fois x moins deux x carré plus x cube, et l'on prend la primitive vue plus haut, x carré sur deux, moins deux x cube sur trois, plus x puissance quatre sur quatre.
+
+73
+00:17:50,012 --> 00:18:08,688
+En un, elle vaut un douzième. En zéro virgule cinq, un huitième moins un douzième plus un soixante-quatrième, soit onze sur cent quatre-vingt-douze. La différence vaut cinq sur cent quatre-vingt-douze. Fois douze, on obtient cinq seizièmes, soit zéro virgule trois mille cent vingt-cinq.
+
+74
+00:18:08,988 --> 00:18:23,173
+L'espérance vaut deux cinquièmes, zéro virgule quatre. La variance vaut deux fois trois, sur cinq au carré fois six, soit six sur cent cinquante, zéro virgule zéro quatre. L'écart-type vaut zéro virgule deux.
+
+75
+00:18:24,173 --> 00:18:31,760
+Erreur fréquente, écrire que l'espérance de la loi bêta vaut a sur b. Pour nos dossiers, cela donnerait deux tiers.
+
+76
+00:18:32,060 --> 00:18:54,577
+C'est faux. L'espérance vaut a sur a plus b, ce qui garantit une valeur entre zéro et un, ici deux cinquièmes. Autre piège, lire les paramètres directement sur les puissances. La densité douze x fois un moins x au carré n'est pas la loi bêta un, deux. Les puissances valent a moins un et b moins un, donc a vaut deux et b vaut trois.
+
+77
+00:18:55,577 --> 00:19:05,381
+À toi ! La densité trente x fois un moins x puissance quatre, sur l'intervalle de zéro à un, est celle de quelle loi ? Mets la vidéo sur pause.
+
+78
+00:19:13,681 --> 00:19:34,765
+La loi gamma vit sur tous les nombres positifs, pas seulement entre zéro et un, on l'écarte. Pour la loi bêta, la puissance de x vaut a moins un, soit un, donc a vaut deux. La puissance de un moins x vaut b moins un, soit quatre, donc b vaut cinq. Les réponses a et d lisent les puissances telles quelles.
+
+79
+00:19:35,065 --> 00:19:48,864
+La bonne réponse est la b, la loi bêta de paramètres deux et cinq. Vérifions la constante, gamma de sept sur gamma de deux fois gamma de cinq, sept cent vingt sur vingt-quatre, soit trente. Tout concorde.
+
+80
+00:19:49,864 --> 00:20:08,008
+Exercice de type examen. La part des clients qui renouvellent leur contrat a pour densité six x fois un moins x, entre zéro et un. Trouve les paramètres, la probabilité que la part soit inférieure à un quart, puis l'espérance et la variance. Mets la vidéo sur pause.
+
+81
+00:20:16,308 --> 00:20:46,279
+Pour la question a, les deux puissances valent un, donc a égale deux et b égale deux. La constante gamma de quatre sur gamma de deux au carré vaut six, c'est bien la loi bêta de paramètres deux et deux. Pour la question b, une primitive de six x moins six x carré est trois x carré moins deux x cube. En zéro virgule vingt-cinq, zéro virgule mille huit cent soixante-quinze moins zéro virgule zéro trois mille cent vingt-cinq, soit zéro virgule quinze mille six cent vingt-cinq.
+
+82
+00:20:46,579 --> 00:21:02,147
+Pour la question c, l'espérance vaut deux sur quatre, un demi, ce qui est logique car la courbe est symétrique. La variance vaut deux fois deux, sur quatre au carré fois cinq, soit quatre sur quatre-vingts, zéro virgule zéro cinq.
+
+83
+00:21:03,147 --> 00:21:29,023
+Exercice de synthèse, c'est la question du début. Les sinistres sont séparés par des attentes exponentielles indépendantes de moyenne deux jours. Quelle est la probabilité que le troisième arrive avant quatre jours ? Ensuite, la part des dossiers clos a pour densité douze x fois un moins x au carré. Quelle est la probabilité qu'elle dépasse la moitié, et quelle est sa moyenne ? Mets la vidéo sur pause.
+
+84
+00:21:37,323 --> 00:21:52,293
+Pour la question a, le temps jusqu'au troisième sinistre suit la loi gamma de forme trois et d'échelle deux. Par la survie démontrée au chapitre un, la probabilité vaut un moins cinq e puissance moins deux, environ zéro virgule trois cent vingt-trois.
+
+85
+00:21:52,593 --> 00:22:06,488
+Pour la question b, c'est la loi bêta de paramètres deux et trois, et nous avons trouvé cinq seizièmes, zéro virgule trois mille cent vingt-cinq. Pour la question c, l'espérance vaut deux cinquièmes, zéro virgule quatre.
+
+86
+00:22:07,488 --> 00:22:28,731
+Résumons. La fonction gamma prolonge la factorielle. Gamma de alpha plus un égale alpha fois gamma de alpha, démontré par intégration par parties, et gamma de n égale n moins un factorielle. La loi gamma de forme alpha et d'échelle thêta a pour espérance alpha fois thêta et pour variance alpha fois thêta au carré.
+
+87
+00:22:29,031 --> 00:22:47,371
+Une somme de n attentes exponentielles indépendantes de moyenne thêta suit la loi gamma de forme n et d'échelle thêta, c'est l'attente du n-ième événement. Quand la forme est entière, la survie s'écrit avec e puissance moins u et les premiers termes u puissance k sur k factorielle.
+
+88
+00:22:47,671 --> 00:23:01,519
+La loi bêta décrit une proportion entre zéro et un. Son espérance vaut a sur a plus b, et sa variance a fois b, sur a plus b au carré fois a plus b plus un. On lit a et b sur les puissances, en ajoutant un.
+
+89
+00:23:02,519 --> 00:23:13,973
+À retenir, pour attendre le n-ième événement quand les attentes sont exponentielles, on utilise la loi gamma, et pour modéliser une proportion entre zéro et un, la loi bêta.
+
+90
+00:23:14,273 --> 00:23:35,530
+Et toi, voici ta question. Le montant d'un sinistre suit la loi gamma de forme quatre et d'échelle deux cent cinquante euros. Quelle est son espérance, et quel est son écart-type ? Dis-le en commentaire ! Si cet épisode t'a aidé, clique sur j'aime, partage la vidéo et abonne-toi pour suivre le parcours probabilités.
+
+91
+00:23:35,830 --> 00:23:50,809
+Merci d'avoir suivi cet épisode, et bravo d'être allé jusqu'au bout ! Dans la prochaine vidéo, on additionne des variables continues avec la convolution, et l'on retrouvera la loi gamma. Merci de m'avoir suivi, et à très bientôt !
