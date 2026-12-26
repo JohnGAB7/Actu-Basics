@@ -142,3 +142,21 @@ serait fait, sans rien publier.
 - **Retraits planifiés** : `publication/suppressions/planifiees.yaml` liste des fichiers de suppression avec une fenêtre (`a_partir_de`, `jusqu_a`, en UTC). Chaque passage du robot, avant les envois, applique ceux dont la fenêtre est ouverte, jusqu'à réussite, une seule fois par vidéo (état dans la version brouillon `etat-suppressions-planifiees`, à ne jamais publier ni supprimer). Un retrait prévu au retour du quota YouTube (9 h, Bruxelles) ne dépend donc plus d'une session Claude.
 - **Relance** : `publication-relance.yml` passe à d'autres minutes (3, 18, 33, 48) et relance le robot si aucun passage n'a commencé depuis 25 minutes (le 26/12, les horaires de GitHub ont sauté le robot de 4 h 26 à 10 h 54).
 - **Erreurs passagères** (quota YouTube du jour, limite d'envois, anti-spam Meta 368, 429) : elles ne comptent plus dans les trois essais ; le robot les retente toutes les heures, et n'envoie plus rien sur YouTube pendant un passage dès qu'il a vu le quota épuisé.
+
+## Un Short ne sort jamais avant sa vidéo longue (26/12/2026)
+
+Règle de JG (19/12 et 26/12/2026) : la vidéo longue sort sur YouTube avant ses Shorts, ou en même temps.
+Le 25 et le 26/12, les Shorts des épisodes 6 et 7 de HumanKind Rising sont partis sur TikTok et Facebook alors que
+leurs envois YouTube n'avaient jamais été préparés. Désormais :
+
+- chaque Short (`tiktok`, `instagram`, `facebook_reel`) porte un champ `video_longue` : `"<lot>:<publication>"`
+  (la publication YouTube de sa vidéo longue, dans un lot du robot) ou `"deja_publiee"` (vidéo déjà en ligne) ;
+- à l'heure d'envoyer le Short, le robot vérifie que cette publication est `programmee` ou `publiee` et qu'elle sort
+  au plus tard à l'heure où le Short devient public (pour TikTok, l'heure de publication par JG, pas celle du dépôt) ;
+- sinon le Short est **retenu**, avec une ligne « ALERTE » dans le résumé du passage et **un commentaire sur
+  l'issue #88** (une fois par raison, pas à chaque passage) ; il part tout seul dès que la vidéo longue est programmée,
+  ou passe en « manquee » deux heures après son heure ;
+- un lot dont un Short n'a pas ce champ est accepté, mais la préparation l'écrit en « ATTENTION » : le robot ne peut
+  alors rien vérifier. Les générateurs de lots doivent remplir le champ.
+- Préparer les envois YouTube **plusieurs jours à l'avance** : le robot envoie d'abord les lots les plus proches,
+  et le quota du jour épuisé ne fait que reporter l'envoi au passage suivant.
