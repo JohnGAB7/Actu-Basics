@@ -1,0 +1,246 @@
+# English texts for session E2.04.01. Numbers, answers and tests live in contenus/excel/xl-2-04/s01.yaml.
+titre: 'Letting Excel decide: IF, AND and OR'
+fiche:
+  vue_ensemble:
+    question: How do you make Excel choose between two answers based on one or more conditions?
+    pourquoi: In plain words, the IF function is a railway switch. If the condition is met, Excel takes the first track. Otherwise, it takes the second one. It is exactly a sentence like, if you sold at least ten policies, then the target is reached.
+    objectifs:
+    - 'Define: =IF(test, value if true, value if false).'
+    - Redo example 1 · Target reached? on your own.
+    - Redo example 2 · A calculated bonus on your own.
+    - Redo example 3 · AND and OR on your own.
+    - 'Avoid the common mistake: The boundary and the quotation marks.'
+    prerequis:
+    - 'Level 1: enter numbers, write a formula that starts with = and copy it.'
+    - 'Level 2, lesson 3: COUNT and COUNTA.'
+    carte:
+    - IF tests, then chooses between two answers
+    - 'AND: every condition · OR: at least one'
+    - '"At least" is >=, "more than" is >'
+    - 'Text in quotation marks, otherwise #NAME?'
+  cours_complet:
+    sections:
+    - titre: Definition · =IF(test, value if true, value if false)
+      contenu: 'The IF function performs a logical test, then returns one value if the test is true, and another value if it is false. A logical test is a comparison, which returns TRUE or FALSE. We compare with equal to, not equal to, less than, greater than, less than or equal to, and greater than or equal to. The separators are commas in English versions of Excel. And a text answer always goes between quotation marks. On screen: A logical test returns TRUE or FALSE ; Comparisons:   =   <>   <   >   <=   >= ; A text answer goes between quotation marks.'
+    - titre: Definition · and, or · Combining several tests
+      contenu: 'To combine several conditions, we use AND and OR. The AND function returns TRUE only if all the tests are true. The OR function returns TRUE as soon as at least one test is true. We then place them inside the test of the IF function. On screen: =AND(test1, test2) returns TRUE if all tests are true ; =OR(test1, test2) returns TRUE if at least one test is true ; We place them inside the test of IF.'
+    - titre: In plain words · IF is a railway switch
+      contenu: 'In plain words, the IF function is a railway switch. If the condition is met, Excel takes the first track. Otherwise, it takes the second one. It is exactly a sentence like, if you sold at least ten policies, then the target is reached. On screen: If the condition is met, take the first track ; Otherwise, take the second one.'
+    - titre: Common mistake · The boundary and the quotation marks
+      contenu: 'Now here is the common mistake. Cells (columns A to D), row by row — 1: Advisor · Policies · Premiums · Target / 2: Farid · 10 · €3,000. Enter =IF(B2>10,"Reached","Follow-up"). 10 > 10 is FALSE. At least 10 translates to >=. Enter =IF(B2>=10,"Reached","Follow-up"). 10 ≥ 10 is TRUE. And without quotation marks, Excel shows #NAME? Result: At least = >=   ·   text in quotation marks. Another trap, if you forget the quotation marks around a text, Excel shows the error #NAME?'
+    - titre: Key points · IF tests, then chooses between two answers
+      contenu: 'The IF function tests a condition, then chooses between two answers. AND requires every condition, and OR requires at least one. Translate the boundary carefully, because at least means greater than or equal to. Finally, text always goes between quotation marks. On screen: AND: every condition · OR: at least one ; "At least" is >=, "more than" is > ; Text in quotation marks, otherwise #NAME?.'
+  methodes:
+    methodes:
+    - titre: Method · IF, AND and OR
+      quand_utiliser: =IF(test, value if true, value if false).
+      etapes:
+      - A logical test returns TRUE or FALSE
+      - 'Comparisons:   =   <>   <   >   <=   >='
+      - A text answer goes between quotation marks
+      controles:
+      - 'AND: every condition · OR: at least one'
+      - '"At least" is >=, "more than" is >'
+      - 'Text in quotation marks, otherwise #NAME?'
+      erreurs:
+      - 'The boundary and the quotation marks: Now here is the common mistake.'
+  exemples_guides:
+    exemples:
+    - titre: Example 1 · Target reached?
+      enonce: 'The fictional target is ten policies. In D2, we type =IF(B2>=10,"Reached","Follow-up"). Cells (columns A to D), row by row — 1: Advisor · Policies · Premiums · Target / 2: Awa · 12 · €3,600 / 3: Bruno · 8 · €2,400 / 4: Chloé · 15 · €4,500 / 5: Daniel · 6 · €1,800 / 6: Emma · 9 · €2,700.'
+      raisonnement:
+      - Enter =IF(B2>=10,"Reached","Follow-up").
+      - 'Awa: 12 ≥ 10 is TRUE, so Reached.'
+      - 'Bruno: 8 ≥ 10 is FALSE, so Follow-up.'
+      resultat: 2 targets reached out of 5
+      interpretation: We copy the formula down.
+      controles:
+      - We copy the formula down.
+    - titre: Example 2 · A calculated bonus
+      enonce: 'Cells (columns A to D), row by row — 1: Advisor · Policies · Premiums · Bonus / 2: Awa · 12 · €3,600 / 3: Bruno · 8 · €2,400 / 4: Chloé · 15 · €4,500 / 5: Daniel · 6 · €1,800 / 6: Emma · 9 · €2,700.'
+      raisonnement:
+      - Enter =IF(B2>=10,C2*5%,0).
+      - 'Awa: 3,600 × 5% = €180.'
+      - 'Chloé: 4,500 × 5% = €225.'
+      - The other three get €0.
+      resultat: Bonuses paid = 180 + 225 = €405
+      interpretation: The bonuses paid add up to 405 euros.
+      controles:
+      - The bonuses paid add up to 405 euros.
+    - titre: Example 3 · AND and OR
+      enonce: 'Cells (columns A to E), row by row — 1: Advisor · Policies · Premiums · AND · OR / 2: Awa · 12 · €3,600 / 3: Bruno · 8 · €2,400 / 4: Chloé · 15 · €4,500.'
+      raisonnement:
+      - Enter =AND(B2>=10,C2>=4000).
+      - 'Awa: TRUE and FALSE, so AND = FALSE.'
+      - In E2, enter =OR(B2>=10,C2>=4000).
+      - 'Awa: TRUE or FALSE, so OR = TRUE.'
+      resultat: Bruno fails both tests
+      interpretation: Bruno, however, fails both tests.
+      controles:
+      - Bruno, however, fails both tests.
+  exercices_corriges:
+    exercices:
+    - titre: Exercise 4 · IF, AND and OR
+      enonce: 'In D2, we type =IF(AND(B2>=10,C2>=3000),"Bonus","No"), then copy it down to D4. What does the formula return for each advisor? And what does it return if we replace AND with OR? Cells (columns A to E), row by row — 1: Advisor · Policies · Premiums · With AND · With OR / 2: Gaël · 12 · €3,600 / 3: Hana · 10 · €2,950 / 4: Ilan · 7 · €2,100.'
+      corrige:
+      - In D2, enter =IF(AND(B2>=10,C2>=3000),"Bonus","No").
+      - 'Gaël: 12 ≥ 10 and 3,600 ≥ 3,000, so Bonus.'
+      - 'Hana: 10 ≥ 10, but 2,950 < 3,000, so No.'
+      - In E3, enter =IF(OR(B3>=10,C3>=3000),"Bonus","No").
+      - With OR, Hana gets Bonus, Ilan stays at No.
+      - 'Result: AND: Bonus, No, No  ·  OR: Bonus, Bonus, No.'
+      feedback: So Hana gets Bonus, and Ilan stays at No.
+    - titre: Spot the mistake · The boundary and the quotation marks
+      enonce: 'Cells (columns A to D), row by row — 1: Advisor · Policies · Premiums · Target / 2: Farid · 10 · €3,000. What does =IF(B2>10,"Reached","Follow-up") return, and why is it wrong? Give the right formula.'
+      corrige:
+      - Enter =IF(B2>10,"Reached","Follow-up").
+      - 10 > 10 is FALSE.
+      - At least 10 translates to >=.
+      - Enter =IF(B2>=10,"Reached","Follow-up").
+      - 10 ≥ 10 is TRUE.
+      - 'And without quotation marks, Excel shows #NAME?'
+      - 'Result: At least = >=   ·   text in quotation marks.'
+      feedback: 'Another trap, if you forget the quotation marks around a text, Excel shows the error #NAME?'
+  applications_labs:
+    applications:
+    - titre: Level 2 project · The South team's tracking table
+      contexte: Now it's time for the Level 2 project, a fictional tracking table for the South team of Actu-Basics Insurance. The target, ten policies, is in B8. First, calculate the totals in row 7. Then, in column D, display 1 if the target is reached, and 0 otherwise. In column E, calculate each advisor's share of the total premiums. Finally, how many advisors reach the target? Write formulas that can be copied.
+      objectif: Bring every lesson of Level 2 together in one table, with formulas that can be copied.
+      entrees:
+      - 'Cells (columns A to E), row by row — 1: Advisor · Policies · Premiums · Reached · Share / 2: Gaël · 11 · €3,300 / 3: Hana · 7 · €2,100 / 4: Ilan · 14 · €4,200 / 5: Jade · 10 · €3,000 / 6: Kofi · 8 · €2,400 / 7: Total / 8: Target · 10.'
+      hypotheses:
+      - Fictitious data from Actu-Basics Insurance, a fictitious company.
+      procedure:
+      - Enter =SUM(B2:B6).
+      - In D2, enter =IF(B2>=$B$8,1,0), copied to D2:D6.
+      - In D5, enter =IF(B5>=$B$8,1,0).
+      - In E2, enter =C2/$C$7, copied to E2:E6.
+      - In D7, enter =SUM(D2:D6).
+      sorties:
+      - 50 policies · €15,000 · 3 targets reached
+      validation:
+      - 'Policies: 11 + 7 + 14 + 10 + 8 = 50  ·  premiums: €15,000.'
+      - 'Jade: 10 ≥ 10, so 1 (boundary included).'
+      - 'Gaël: 3,300 ÷ 15,000 = 22%.'
+      limites:
+      - The project assumes the Level 2 lessons were done in order.
+  synthese_references:
+    memo:
+    - The IF function tests a condition, then chooses between two answers.
+    - AND requires every condition, and OR requires at least one.
+    - Translate the boundary carefully, because at least means greater than or equal to.
+    - Finally, text always goes between quotation marks.
+    glossaire:
+    - definition: Comparison that returns TRUE or FALSE.
+    - definition: Returns one value if the test is true, another if it is false.
+    - definition: AND requires every condition; OR needs at least one.
+    maitrise:
+    - I redo the examples and the exercise of the lesson “IF, AND and OR” on my own, and explain its common mistake.
+    references:
+    - titre: 'Excel path, Level 2 (Essential formulas), lesson 4: IF, AND and OR'
+      detail: Level 2 full-course video, with its worked exercises and project
+    - titre: Microsoft, Excel help
+      detail: Microsoft's official documentation on Excel functions and commands
+etapes:
+- titre: The recap
+  blocs:
+  - p: <b>Definition.</b> <code>=IF(test,value_if_true,value_if_false)</code> evaluates a <b>logical test</b> <i>(test logique)</i>, which returns TRUE or FALSE, then shows the first value if the test is true and the second one otherwise. Comparisons are written <code>=</code>, <code>&lt;&gt;</code> (not equal), <code>&lt;</code>, <code>&gt;</code>, <code>&lt;=</code> and <code>&gt;=</code>. A text answer goes between quotation marks.
+  - p: '<b>Combining tests.</b> <code>=AND(test1,test2)</code> returns TRUE if <b>all</b> the tests are true; <code>=OR(test1,test2)</code> returns TRUE if <b>at least one</b> test is true. Put them inside the test of IF: <code>=IF(AND(C2&gt;=25,D2=0),"Discount","No discount")</code>.'
+  - p: 'In plain words: IF is a railway switch. If the condition is met, Excel takes the first track, otherwise the second. A value can also be a calculation: <code>=IF(D2&gt;0,B2*1.1,B2)</code> raises by 10% the premium of clients who had a claim and leaves the others unchanged.'
+  - note: 'Common mistakes: "at least 25" is <code>&gt;=25</code>, "more than 25" is <code>&gt;25</code>; text without quotation marks gives the <code>#NAME?</code> error; and AND is not OR: with AND, a single false condition is enough to make everything FALSE.'
+  - sources:
+    - titre: Stand-alone sheet of lesson 4
+      detail: '“Sheet” button at the top of the session: the full lesson, the method, guided examples and worked exercises'
+    - titre: Microsoft, IF function help
+      detail: Syntax and examples, with AND and OR
+- titre: Check
+  intro: Four questions. Answer without rereading the recap.
+  questions:
+  - q: B2 holds 10. What does <code>=IF(B2&gt;=10,"Yes","No")</code> return?
+    options:
+    - 'No'
+    - 'Yes'
+    - '#VALUE!'
+    pourquoi:
+      rappel: '<code>&gt;=</code> means "greater than or equal to": 10 meets the condition.'
+      exemple: The test is TRUE, so IF returns the first value, "Yes".
+      piege: '"No" would be the answer of <code>=IF(B2&gt;10,…)</code>, where 10 is not strictly greater than 10.'
+  - q: What does <code>=AND(5&gt;3,2&gt;4)</code> return?
+    options:
+    - 'TRUE'
+    - 'FALSE'
+    - '#N/A'
+    pourquoi:
+      rappel: AND is TRUE only if all the tests are true.
+      formule: \text{TRUE and FALSE} = \text{FALSE}
+      exemple: '$5 > 3$ is true, but $2 > 4$ is false: one false test is enough.'
+      piege: TRUE would be the answer of OR.
+  - q: What does <code>=OR(5&gt;3,2&gt;4)</code> return?
+    options:
+    - 'FALSE'
+    - '#N/A'
+    - 'TRUE'
+    pourquoi:
+      rappel: OR is TRUE as soon as at least one test is true.
+      formule: \text{TRUE or FALSE} = \text{TRUE}
+      exemple: $5 > 3$ is true, and that is enough.
+      piege: FALSE would be the answer of AND.
+  - q: Which formula shows "Discount" for a client aged at least 25 (C2) with no claim (D2)?
+    options:
+    - <code>=IF(OR(C2&gt;=25,D2=0),"Discount","No discount")</code>
+    - <code>=IF(AND(C2&gt;=25,D2=0),"Discount","No discount")</code>
+    - <code>=IF(AND(C2&gt;25,D2=0),"Discount","No discount")</code>
+    pourquoi:
+      rappel: 'Both conditions must be met: that is AND; "at least 25" is <code>&gt;=25</code>.'
+      formule: \text{age} \geq 25 \;\text{and}\; \text{claims} = 0
+      exemple: A 25-year-old client with no claim gets the discount.
+      piege: OR would give the discount to a young client with no claim; <code>&gt;25</code> would take it away from a client who is exactly 25.
+- titre: By hand
+  intro: 'Actu-Basics Insurance, a fictional company, follows six clients: premium in B, age in C, number of claims in D. Compute: (1) how many clients get "Discount" with <code>=IF(AND(C2&gt;=25,D2=0),"Discount","No discount")</code>; (2) how many are "To review" with <code>=IF(OR(D2&gt;=1,C2&lt;21),"To review","OK")</code>; (3) the result of <code>=IF(D2&gt;0,B2*1.1,B2)</code> for the client in row 3; (4) the total of the premiums after this increase.'
+  donnees:
+    entetes:
+    - Row
+    - '2'
+    - '3'
+    - '4'
+    - '5'
+    - '6'
+    - '7'
+    lignes:
+    - - Premium B
+      - '400'
+      - '520'
+      - '380'
+      - '610'
+      - '450'
+      - '700'
+    - - Age C
+      - '32'
+      - '23'
+      - '45'
+      - '19'
+      - '28'
+      - '51'
+    - - Claims D
+      - '0'
+      - '1'
+      - '2'
+      - '0'
+      - '0'
+      - '1'
+  champs:
+  - libelle: (1) "Discount" clients
+  - libelle: (2) "To review" clients
+  - libelle: (3) Increased premium, row 3
+  - libelle: (4) Increased total
+  solution: '(1) At least 25 and 0 claims: rows 2 (32 years old) and 6 (28 years old), so 2. Row 5 has no claim but is 19.
+
+    (2) At least one claim or under 21: rows 3, 4, 5 and 7, so 4.
+
+    (3) Row 3: 1 claim, so $520 \times 1.1 = 572$.
+
+    (4) $400 + 572 + 418 + 610 + 450 + 770 = 3\,220$, because rows 3, 4 and 7 are increased ($380 \times 1.1 = 418$ and $700 \times 1.1 = 770$).
+
+    '
+- titre: Vocabulary
+  intro: 'Tap a card: the English name of the function and a job-interview sentence.'

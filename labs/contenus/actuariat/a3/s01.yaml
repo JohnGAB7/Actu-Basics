@@ -1,0 +1,498 @@
+# Séance 1 du module A3 (Vie et mortalité).
+# Chiffres : table MK (loi de Makeham), paramètres repris de Belgian-pension-simulator,
+# config/tables/makeham.toml. Les valeurs sont recalculées par tests/test_contenus.py.
+id: a3/s01
+module: a3
+titre: "Force de mortalité et espérance de vie"
+en: "Force of mortality and life expectancy"
+duree: 50
+table: {nom: MK, k: 1000450.59, s: 0.999106875782, g: 0.999549614043, c: 1.103798111448, omega: 116}
+
+actu_basics:
+  # Module A3 du parcours Actuariat d'Actu-Basics (docs/actuariat/PARCOURS-ACTUARIAT-v3.md). Voir docs/ACTU-BASICS.md.
+  episode: "A3 · Life insurance and mortality"
+  statut: "à proposer"
+  accroche_fr: "À 65 ans, combien d'années vous reste-t-il, en moyenne ?"
+  accroche_en: "At 65, how many years do you have left, on average?"
+
+fiche:
+  statut: prete
+  vue_ensemble:
+    question: "À 65 ans, combien d'années reste-t-il à vivre en moyenne, et comment le calculer à partir d'une table ?"
+    pourquoi: "Toute l'assurance vie repose sur la durée de vie : une rente se paie tant que l'assuré vit, un capital décès quand il meurt. L'actuaire lit une table de mortalité, en tire des probabilités de survie, puis des espérances de vie. La force de mortalité relie ces notions en temps continu : c'est le langage de l'examen FAM de la SOA et de toute la tarification vie."
+    objectifs:
+      - "Lire une table de mortalité et calculer ${}_tp_x$, $q_x$ et ${}_{t|}q_x$."
+      - "Définir la force de mortalité $\\mu_x$ et retrouver ${}_tp_x$ à partir d'elle."
+      - "Reconnaître les lois de Gompertz, de Makeham et de De Moivre."
+      - "Calculer l'espérance de vie abrégée $e_x$, directement ou par récurrence."
+      - "Passer à l'espérance de vie complète $\\mathring{e}_x$ sous l'hypothèse UDD."
+    prerequis:
+      - "Probabilité conditionnelle, vue au module A2 : $P(A \\mid B) = \\frac{P(A \\cap B)}{P(B)}$."
+      - "Fonction de survie et loi exponentielle, vues au module A2."
+      - "Logarithme népérien et exponentielle : $\\ln(e^{a}) = a$ ; dérivée de $\\ln f$ égale à $\\frac{f'}{f}$."
+    carte:
+      - "Table : ${}_tp_x = \\frac{l_{x+t}}{l_x}$, $q_x = 1 - p_x$."
+      - "Force de mortalité : $\\mu_x = -\\frac{\\mathrm{d}}{\\mathrm{d}x} \\ln l_x$."
+      - "Survie : ${}_tp_x = \\exp\\left(-\\int_0^t \\mu_{x+s}\\,\\mathrm{d}s\\right)$."
+      - "Makeham : $\\mu_x = A + B \\times c^x$."
+      - "$e_x = \\sum_{k \\ge 1} {}_kp_x$ et, sous UDD, $\\mathring{e}_x = e_x + \\frac{1}{2}$."
+    duree_minutes: 50
+  cours_complet:
+    sections:
+      - titre: "1. La table de mortalité et les probabilités de survie"
+        contenu: "Définitions. Une table de mortalité donne $l_x$, le nombre de survivants à l'âge exact $x$ sur une génération de départ (par exemple 1 000 000 de naissances), jusqu'à l'âge limite $\\omega$ où $l_\\omega = 0$. La probabilité qu'une personne d'âge $x$ soit en vie à l'âge $x + t$ est ${}_tp_x = \\frac{l_{x+t}}{l_x}$ : c'est une probabilité conditionnelle, la part des $l_x$ vivants à $x$ qui sont encore là à $x + t$. Son contraire est ${}_tq_x = 1 - {}_tp_x$ (décès avant $x + t$) ; pour $t = 1$, on écrit $p_x$ et $q_x$. La probabilité de mourir entre $x + t$ et $x + t + 1$ est ${}_{t|}q_x = \\frac{l_{x+t} - l_{x+t+1}}{l_x} = {}_tp_x \\times q_{x+t}$ : survivre $t$ ans, puis mourir dans l'année. Exemple (table MK) : $l_{65} = 716\\,046$ et $l_{66} = 695\\,175$, donc $p_{65} = 0{,}9709$ et $q_{65} = 0{,}0291$. En clair : diviser deux lignes de la table donne une probabilité de survie."
+        formules:
+          - formule: "{}_tp_x = \\frac{l_{x+t}}{l_x} \\qquad {}_{t|}q_x = {}_tp_x \\times q_{x+t}"
+            explication: "Table MK : ${}_{2|}q_{65} = \\frac{672\\,905 - 649\\,211}{716\\,046} \\approx 0{,}0331$."
+      - titre: "2. La force de mortalité"
+        contenu: "Définition. La force de mortalité à l'âge $x$ est le taux instantané de décès : $\\mu_x = \\lim_{h \\to 0} \\frac{{}_hq_x}{h}$. D'où vient la formule $\\mu_x = -\\frac{\\mathrm{d}}{\\mathrm{d}x} \\ln l_x$ ? On a ${}_hq_x = \\frac{l_x - l_{x+h}}{l_x}$ ; en divisant par $h$ et en faisant tendre $h$ vers 0, le quotient $\\frac{l_{x+h} - l_x}{h}$ devient la dérivée $l'_x$, donc $\\mu_x = -\\frac{l'_x}{l_x}$, et $\\frac{l'_x}{l_x}$ est la dérivée de $\\ln l_x$. Réciproquement, en intégrant $-\\mu$ de $x$ à $x + t$ : $\\ln l_{x+t} - \\ln l_x = -\\int_0^t \\mu_{x+s}\\,\\mathrm{d}s$, puis en passant à l'exponentielle, ${}_tp_x = \\exp\\left(-\\int_0^t \\mu_{x+s}\\,\\mathrm{d}s\\right)$. Cas simple : une force constante $\\mu$ donne ${}_tp_x = e^{-\\mu \\times t}$, la loi exponentielle du module A2, sans vieillissement. En clair : $\\mu_x \\times h$ est, pour une petite durée $h$, la probabilité de mourir dans cet intervalle."
+        formules:
+          - formule: "\\mu_x = -\\frac{\\mathrm{d}}{\\mathrm{d}x}\\ln l_x \\qquad {}_tp_x = \\exp\\left(-\\int_0^t \\mu_{x+s}\\,\\mathrm{d}s\\right)"
+            explication: "Force constante $\\mu = 0{,}02$ : ${}_{10}p_x = e^{-0{,}2} \\approx 0{,}8187$."
+      - titre: "3. Les lois de mortalité"
+        contenu: "Gompertz : $\\mu_x = B \\times c^x$ avec $c > 1$ ; la force croît d'un facteur $c$ chaque année, c'est le vieillissement. Makeham : $\\mu_x = A + B \\times c^x$ ; la constante $A$ ajoute une mortalité indépendante de l'âge (les accidents). Pour Makeham, $\\int_0^t \\mu_{x+s}\\,\\mathrm{d}s = A \\times t + B \\times c^x \\times \\frac{c^t - 1}{\\ln c}$, car une primitive de $c^s$ est $\\frac{c^s}{\\ln c}$. La table MK du parcours suit la loi de Makeham écrite $l_x = k \\times s^x \\times g^{c^x}$ : en dérivant $\\ln l_x = \\ln k + x \\times \\ln s + c^x \\times \\ln g$, on trouve $A = -\\ln s$ et $B = -\\ln g \\times \\ln c$. De Moivre : $l_x = \\omega - x$, décès répartis uniformément jusqu'à $\\omega$ ; alors $\\mu_x = \\frac{1}{\\omega - x}$, qui explose près de $\\omega$. Table MK : $\\mu_{65} \\approx 0{,}0282$ et $\\mu_{75} \\approx 0{,}0742$."
+        formules:
+          - formule: "\\mu_x = A + B \\times c^x \\qquad {}_tp_x = \\exp\\left(-A \\times t - \\frac{B \\times c^x \\times (c^t - 1)}{\\ln c}\\right)"
+            explication: "Avec $c = 1{,}1038$, la partie liée à l'âge double environ tous les 7 ans."
+      - titre: "4. L'espérance de vie abrégée"
+        contenu: "Définition. $K_x$ est le nombre d'années entières encore vécues par une personne d'âge $x$ ; l'espérance de vie abrégée est $e_x = E[K_x]$. Pour une variable à valeurs entières positives, $E[K] = \\sum_{k \\ge 1} P(K \\ge k)$ : en effet, $K = \\sum_{k \\ge 1} \\mathbb{1}_{K \\ge k}$ (on compte 1 pour chaque entier de 1 à $K$), puis on prend l'espérance terme à terme. Or $K_x \\ge k$ signifie être en vie à $x + k$, donc $e_x = \\sum_{k \\ge 1} {}_kp_x$. Récurrence : la première année se vit avec la probabilité $p_x$, et le survivant a encore $e_{x+1}$ en moyenne, d'où $e_x = p_x \\times (1 + e_{x+1})$. Table MK : $e_{65} \\approx 12{,}316$ ans. Erreur fréquente : commencer la somme à $k = 0$, ce qui ajoute ${}_0p_x = 1$."
+        formules:
+          - formule: "e_x = \\sum_{k \\ge 1} {}_kp_x \\qquad e_x = p_x \\times (1 + e_{x+1})"
+            explication: "Table MK : $p_{65} \\times (1 + e_{66}) = 0{,}97085 \\times 12{,}686 \\approx 12{,}316$."
+      - titre: "5. L'espérance de vie complète et l'hypothèse UDD"
+        contenu: "Définition. $T_x$ est la durée de vie restante exacte et $\\mathring{e}_x = E[T_x] = \\int_0^\\infty {}_tp_x\\,\\mathrm{d}t$, par la même idée que la somme précédente en temps continu. Une table ne donne que les âges entiers : il faut une hypothèse entre deux âges. L'hypothèse UDD (uniform distribution of deaths) répartit uniformément les décès de chaque année : ${}_tq_x = t \\times q_x$ pour $0 \\le t \\le 1$. On écrit alors $T_x = K_x + U$, où $U$ est la fraction de l'année du décès, uniforme entre 0 et 1, de moyenne $\\frac{1}{2}$ ; d'où $\\mathring{e}_x = e_x + \\frac{1}{2}$. Table MK : $\\mathring{e}_{65} \\approx 12{,}816$ ans. Pour une force constante $\\mu$ : $\\mathring{e}_x = \\int_0^\\infty e^{-\\mu \\times t}\\,\\mathrm{d}t = \\frac{1}{\\mu}$. En clair : l'espérance complète compte aussi le morceau de la dernière année."
+        formules:
+          - formule: "\\mathring{e}_x = \\int_0^\\infty {}_tp_x\\,\\mathrm{d}t = e_x + \\tfrac{1}{2} \\quad \\text{(UDD)}"
+            explication: "Force constante $\\mu = 0{,}02$ : $\\mathring{e}_x = 1 / 0{,}02 = 50$ ans."
+  methodes:
+    methodes:
+      - titre: "Lire une probabilité dans une table"
+        quand_utiliser: "On dispose des $l_x$ aux âges entiers."
+        etapes:
+          - "Repérer l'âge de départ $x$ et l'horizon $x + t$."
+          - "Survie : ${}_tp_x = l_{x+t} / l_x$ ; décès : $1 - {}_tp_x$."
+          - "Décès dans une année donnée : $(l_{x+t} - l_{x+t+1}) / l_x$."
+        controles:
+          - "Toute probabilité est entre 0 et 1 ; ${}_tp_x$ diminue quand $t$ augmente."
+        erreurs:
+          - "Diviser par $l_0$ au lieu de $l_x$ : on oublie que la personne est déjà en vie à $x$."
+      - titre: "Passer de la force de mortalité à la survie"
+        quand_utiliser: "La loi est donnée par $\\mu_x$ (constante, Gompertz, Makeham)."
+        etapes:
+          - "Intégrer $\\mu_{x+s}$ de $s = 0$ à $s = t$."
+          - "Prendre l'exponentielle de l'opposé : ${}_tp_x = e^{-\\int}$."
+        controles:
+          - "Avec $\\mu$ constante, on retrouve $e^{-\\mu \\times t}$."
+        erreurs:
+          - "Prendre $e^{-\\mu_x \\times t}$ alors que $\\mu$ varie avec l'âge."
+      - titre: "Calculer une espérance de vie"
+        quand_utiliser: "On veut $e_x$ ou $\\mathring{e}_x$."
+        etapes:
+          - "Additionner ${}_kp_x$ pour $k = 1, 2, \\dots$ jusqu'à $\\omega - x$."
+          - "Ou utiliser $e_x = p_x \\times (1 + e_{x+1})$ en partant de l'âge limite."
+          - "Sous UDD, ajouter $\\frac{1}{2}$ pour l'espérance complète."
+        controles:
+          - "$e_x < \\omega - x$, et $e_x$ baisse le plus souvent avec l'âge."
+        erreurs:
+          - "Commencer la somme à $k = 0$."
+  exemples_guides:
+    exemples:
+      - titre: "Exemple 1 · Probabilités tirées de la table MK"
+        enonce: "Avec $l_{65} = 716\\,046$, $l_{66} = 695\\,175$, $l_{67} = 672\\,905$ et $l_{68} = 649\\,211$, calcule ${}_2p_{65}$, ${}_3q_{65}$ et ${}_{2|}q_{65}$."
+        raisonnement:
+          - "${}_2p_{65} = 672\\,905 / 716\\,046 \\approx 0{,}9398$."
+          - "${}_3q_{65} = 1 - 649\\,211 / 716\\,046 \\approx 1 - 0{,}9067 = 0{,}0933$."
+          - "${}_{2|}q_{65} = (672\\,905 - 649\\,211) / 716\\,046 = 23\\,694 / 716\\,046 \\approx 0{,}0331$."
+        resultat: "${}_2p_{65} \\approx 0{,}9398$, ${}_3q_{65} \\approx 0{,}0933$, ${}_{2|}q_{65} \\approx 0{,}0331$."
+        interpretation: "Sur 1 000 personnes de 65 ans, environ 33 meurent entre 67 et 68 ans."
+        controles:
+          - "${}_{2|}q_{65} = {}_2p_{65} \\times q_{67}$ : $0{,}9398 \\times 23\\,694 / 672\\,905 \\approx 0{,}0331$."
+      - titre: "Exemple 2 · Force de mortalité constante"
+        enonce: "Une population a une force de mortalité constante $\\mu = 0{,}02$. Calcule ${}_{10}p_x$ et $\\mathring{e}_x$."
+        raisonnement:
+          - "$\\int_0^{10} 0{,}02\\,\\mathrm{d}s = 0{,}2$, donc ${}_{10}p_x = e^{-0{,}2} \\approx 0{,}8187$."
+          - "$\\mathring{e}_x = \\int_0^\\infty e^{-0{,}02 \\times t}\\,\\mathrm{d}t = \\frac{1}{0{,}02} = 50$ ans."
+        resultat: "${}_{10}p_x \\approx 0{,}8187$ et $\\mathring{e}_x = 50$ ans."
+        interpretation: "La réponse ne dépend pas de $x$ : sans vieillissement, un jeune et un vieux ont la même espérance de vie."
+        controles:
+          - "C'est la loi exponentielle de moyenne $\\frac{1}{\\mu}$, vue au module A2."
+      - titre: "Exemple 3 · Espérance de vie par récurrence"
+        enonce: "Table jouet : $l_0 = 100$, $l_1 = 90$, $l_2 = 60$, $l_3 = 20$, $l_4 = 0$. Calcule $e_0$ directement, puis par récurrence."
+        raisonnement:
+          - "Directement : $e_0 = \\frac{90 + 60 + 20}{100} = 1{,}7$."
+          - "$e_2 = \\frac{20}{60} = \\frac{1}{3}$, $e_1 = \\frac{60 + 20}{90} = \\frac{8}{9}$."
+          - "Récurrence : $e_0 = p_0 \\times (1 + e_1) = 0{,}9 \\times \\frac{17}{9} = 1{,}7$."
+        resultat: "$e_0 = 1{,}7$ an ; sous UDD, $\\mathring{e}_0 = 2{,}2$ ans."
+        interpretation: "La récurrence évite de recalculer toute la somme pour chaque âge : on part de l'âge limite et on remonte."
+        controles:
+          - "$e_0 < \\omega - 0 = 4$."
+  exercices_corriges:
+    exercices:
+      - titre: "Exercice 1 · Lire une table"
+        niveau: fondamental
+        enonce: "$l_{60} = 1\\,000$, $l_{61} = 950$, $l_{62} = 880$, $l_{63} = 780$. Calcule $p_{60}$, ${}_3p_{60}$ et $q_{61}$."
+        corrige:
+          - "$p_{60} = 950 / 1\\,000 = 0{,}95$."
+          - "${}_3p_{60} = 780 / 1\\,000 = 0{,}78$."
+          - "$q_{61} = (950 - 880) / 950 = 70 / 950 \\approx 0{,}0737$."
+        feedback: "$q_{61}$ se divise par $l_{61}$ : la personne a déjà 61 ans."
+      - titre: "Exercice 2 · Force constante"
+        niveau: fondamental
+        enonce: "Force de mortalité constante $\\mu = 0{,}05$. Calcule ${}_5p_x$ et ${}_5q_x$."
+        corrige:
+          - "${}_5p_x = e^{-0{,}05 \\times 5} = e^{-0{,}25} \\approx 0{,}7788$."
+          - "${}_5q_x = 1 - 0{,}7788 = 0{,}2212$."
+        feedback: "Avec une force constante, la survie suit la loi exponentielle."
+      - titre: "Exercice 3 · Loi de De Moivre"
+        niveau: intermediaire
+        enonce: "Loi de De Moivre avec $\\omega = 100$ : $l_x = 100 - x$. Calcule $\\mu_{60}$, ${}_{10}p_{60}$ et $\\mathring{e}_{60}$."
+        corrige:
+          - "$\\mu_x = -\\frac{\\mathrm{d}}{\\mathrm{d}x} \\ln(100 - x) = \\frac{1}{100 - x}$, donc $\\mu_{60} = \\frac{1}{40} = 0{,}025$."
+          - "${}_{10}p_{60} = \\frac{100 - 70}{100 - 60} = \\frac{30}{40} = 0{,}75$."
+          - "$\\mathring{e}_{60} = \\int_0^{40} \\frac{40 - t}{40}\\,\\mathrm{d}t = \\frac{1}{40} \\times \\frac{40^2}{2} = 20$ ans."
+        feedback: "Sous De Moivre, la durée restante est uniforme sur $[0, \\omega - x]$ : sa moyenne est la moitié, 20 ans."
+      - titre: "Exercice 4 · Espérance abrégée et complète"
+        niveau: intermediaire
+        enonce: "Avec la table de l'exercice 1 et $l_{64} = 0$, calcule $e_{60}$, puis $\\mathring{e}_{60}$ sous UDD."
+        corrige:
+          - "$e_{60} = \\frac{950 + 880 + 780}{1\\,000} = \\frac{2\\,610}{1\\,000} = 2{,}61$ ans."
+          - "Sous UDD : $\\mathring{e}_{60} = 2{,}61 + 0{,}5 = 3{,}11$ ans."
+        feedback: "La somme s'arrête à $l_{63}$, car $l_{64} = 0$."
+      - titre: "Exercice 5 · Type examen : loi de Makeham"
+        niveau: avance
+        enonce: "Loi de Makeham avec $A = 0{,}0005$, $B = 0{,}00003$ et $c = 1{,}1$. a) Calcule $\\mu_{50}$. b) Calcule ${}_{10}p_{50}$."
+        corrige:
+          - "a) $\\mu_{50} = 0{,}0005 + 0{,}00003 \\times 1{,}1^{50} \\approx 0{,}0005 + 0{,}00352 = 0{,}00402$."
+          - "b) $\\int_0^{10} \\mu_{50+s}\\,\\mathrm{d}s = 0{,}0005 \\times 10 + 0{,}00003 \\times 1{,}1^{50} \\times \\frac{1{,}1^{10} - 1}{\\ln 1{,}1}$."
+          - "$= 0{,}005 + 0{,}00352 \\times \\frac{1{,}5937}{0{,}09531} \\approx 0{,}005 + 0{,}0589 = 0{,}0639$, donc ${}_{10}p_{50} = e^{-0{,}0639} \\approx 0{,}9381$."
+        feedback: "La partie de Gompertz pèse ici plus de dix fois plus que la constante de Makeham."
+  applications_labs:
+    applications:
+      - titre: "Construire la table MK dans Excel et en Python"
+        contexte: "Actu-Basics Assurance, une entreprise fictive, veut l'espérance de vie de ses rentiers de 65 ans."
+        objectif: "Calculer $l_x$ par la loi de Makeham, puis ${}_kp_{65}$ et $e_{65}$."
+        outils: [excel, python]
+        entrees:
+          - "$k = 1\\,000\\,450{,}59$, $s = 0{,}999106875782$, $g = 0{,}999549614043$, $c = 1{,}103798111448$, $\\omega = 116$."
+        hypotheses:
+          - "Loi de Makeham sur tous les âges ; $e_{65}$ s'arrête à 116 ans."
+        procedure:
+          - "Dans Excel : âges 65 à 116 en colonne A ; en B, $l_x$ = k × s^x × g^(c^x) ; en C, ${}_kp_{65}$ = Bx divisé par la cellule de $l_{65}$ (figée avec F4) ; somme de C à partir de 66."
+          - |
+            ```python
+            K, S, G, C = 1000450.59, 0.999106875782, 0.999549614043, 1.103798111448
+            l = lambda x: K * S ** x * G ** (C ** x)
+            e65 = sum(l(65 + k) / l(65) for k in range(1, 116 - 65 + 1))
+            print(round(l(65)), round(e65, 3))
+            ```
+        sorties:
+          - "$l_{65} \\approx 716\\,046$ et $e_{65} \\approx 12{,}316$ ans."
+        validation:
+          - "Mêmes valeurs qu'à l'étape « À la main » pour ${}_1p_{65}$ à ${}_3p_{65}$."
+        limites:
+          - "Une table paramétrique ne remplace pas une table réglementaire comme CPM2024."
+      - titre: "Mesurer l'effet de l'hypothèse UDD"
+        contexte: "Comparer l'espérance abrégée et l'espérance complète."
+        objectif: "Voir ce que la fraction d'année ajoute."
+        outils: [sans-code]
+        entrees:
+          - "$e_{65} = 12{,}316$ ans (table MK)."
+        hypotheses:
+          - "Décès uniformes dans chaque année d'âge."
+        procedure:
+          - "$\\mathring{e}_{65} = 12{,}316 + 0{,}5 = 12{,}816$ ans."
+        sorties:
+          - "Environ six mois de plus."
+        validation:
+          - "L'écart vaut toujours $\\frac{1}{2}$ sous UDD, quel que soit l'âge."
+        limites:
+          - "Aux grands âges, la mortalité monte vite dans l'année et UDD devient moins précis."
+  synthese_references:
+    memo:
+      - "${}_tp_x = \\frac{l_{x+t}}{l_x}$, ${}_{t|}q_x = {}_tp_x \\times q_{x+t}$."
+      - "$\\mu_x = -\\frac{\\mathrm{d}}{\\mathrm{d}x}\\ln l_x$ et ${}_tp_x = \\exp\\left(-\\int_0^t \\mu_{x+s}\\,\\mathrm{d}s\\right)$."
+      - "Gompertz $B \\times c^x$ ; Makeham $A + B \\times c^x$ ; De Moivre $\\frac{1}{\\omega - x}$."
+      - "$e_x = \\sum_{k \\ge 1} {}_kp_x = p_x \\times (1 + e_{x+1})$."
+      - "UDD : $\\mathring{e}_x = e_x + \\frac{1}{2}$ ; force constante : $\\mathring{e}_x = \\frac{1}{\\mu}$."
+    glossaire:
+      - {terme_fr: "Table de mortalité", terme_en: "Life table", definition: "Nombre de survivants $l_x$ à chaque âge entier."}
+      - {terme_fr: "Probabilité de survie", terme_en: "Survival probability", definition: "${}_tp_x$, probabilité d'être en vie à $x + t$ sachant qu'on vit à $x$."}
+      - {terme_fr: "Force de mortalité", terme_en: "Force of mortality", definition: "Taux instantané de décès $\\mu_x$."}
+      - {terme_fr: "Espérance de vie abrégée", terme_en: "Curtate life expectancy", definition: "Nombre moyen d'années entières encore vécues, $e_x$."}
+      - {terme_fr: "Espérance de vie complète", terme_en: "Complete life expectancy", definition: "Durée de vie restante moyenne exacte, $\\mathring{e}_x$."}
+      - {terme_fr: "Répartition uniforme des décès", terme_en: "Uniform distribution of deaths (UDD)", definition: "Hypothèse ${}_tq_x = t \\times q_x$ entre deux âges entiers."}
+    maitrise:
+      - "Je sais calculer ${}_tp_x$, ${}_tq_x$ et ${}_{t|}q_x$ à partir d'une table."
+      - "Je sais passer de $\\mu_x$ à ${}_tp_x$."
+      - "Je reconnais les lois de Gompertz, Makeham et De Moivre."
+      - "Je sais calculer $e_x$ directement et par récurrence."
+      - "Je sais passer à $\\mathring{e}_x$ sous UDD."
+    references:
+      - {titre: "Dickson, Hardy et Waters, Actuarial Mathematics for Life Contingent Risks, chapitres 2 et 3", detail: "Modèles de survie, force de mortalité, âges fractionnaires."}
+      - {titre: "SOA, examen FAM", detail: "Programme officiel de l'examen.", url: "https://www.soa.org/education/exam-req/edu-exam-fam/"}
+
+etapes:
+  - type: quiz
+    titre: "Test de positionnement"
+    minutes: 3
+    intro: "Trois questions pour vérifier les bases utiles à la séance. Une erreur ? Lis l'explication, elle suffit pour continuer."
+    questions:
+      - q: "Sur 1 000 personnes de 60 ans, 950 atteignent 61 ans. Quelle est la probabilité, pour une personne de 60 ans, d'atteindre 61 ans ?"
+        options: ["0,95", "0,05", "0,95 × 0,05"]
+        reponse: 0
+        pourquoi:
+          rappel: >-
+            Une probabilité conditionnelle se lit comme une part : ceux qui atteignent 61 ans parmi ceux qui ont 60 ans.
+          formule: |-
+            \frac{950}{1\,000} = 0{,}95
+          exemple: >-
+            Les 50 autres meurent dans l'année : probabilité de décès $50 / 1\,000 = 0{,}05$.
+          piege: >-
+            0,05 est la probabilité de mourir ; le produit ne correspond à rien ici.
+      - q: "Que vaut $\\ln\\left(e^{-0{,}3}\\right)$ ?"
+        options: ["−0,3", "0,3", "$e^{-0{,}3}$"]
+        reponse: 0
+        pourquoi:
+          rappel: >-
+            Le logarithme népérien défait l'exponentielle : $\ln(e^{a}) = a$ pour tout nombre $a$.
+          formule: |-
+            \ln\left(e^{-0{,}3}\right) = -0{,}3
+          exemple: >-
+            Inversement, $e^{\ln 2} = 2$.
+          piege: >-
+            Le signe moins reste : $e^{-0{,}3} \approx 0{,}74 < 1$, et le logarithme d'un nombre plus petit que 1 est négatif.
+      - q: "$K$ vaut 0, 1 ou 2 avec les probabilités 0,2, 0,5 et 0,3. Que vaut $E[K]$ ?"
+        options: ["1,1", "1", "0,8"]
+        reponse: 0
+        pourquoi:
+          rappel: >-
+            L'espérance est la somme des valeurs multipliées par leurs probabilités.
+          formule: |-
+            0 \times 0{,}2 + 1 \times 0{,}5 + 2 \times 0{,}3 = 1{,}1
+          exemple: >-
+            Autre écriture, utile pour l'espérance de vie : $P(K \ge 1) + P(K \ge 2) = 0{,}8 + 0{,}3 = 1{,}1$.
+          piege: >-
+            1 est la valeur du milieu, pas la moyenne ; 0,8 ne compte que $P(K \ge 1)$.
+
+  - type: video
+    titre: "L'intuition en vidéo"
+    minutes: 3
+    texte: >-
+      La vidéo Actu-Basics de ce thème donne l'intuition : lire une table, passer de lₓ à une probabilité,
+      puis à une espérance de vie. Elle n'existe pas encore. Quand elle sera publiée, elle s'affichera ici.
+
+  - type: rappel
+    titre: "Le rappel"
+    minutes: 6
+    blocs:
+      - p: >-
+          Ton simulateur travaille à âge entier : il connaît $l_x$, $p_x$ et $q_x$. Le programme FAM de la SOA étudie aussi le modèle de survie en temps continu, au-delà des probabilités
+          aux âges entiers. L'outil central est la
+          <b>force de mortalité</b> <i>(force of mortality)</i> $\mu_x$, le taux instantané de décès à l'âge exact $x$.
+      - formule: |
+          \begin{gathered}
+          \mu_x = -\frac{\mathrm{d}}{\mathrm{d}x}\ln l_x \\[6pt]
+          {}_tp_x = \frac{l_{x+t}}{l_x} = \exp\!\left(-\int_0^t \mu_{x+s}\,\mathrm{d}s\right)
+          \end{gathered}
+      - p: >-
+          Pour la loi de Makeham de ton dépôt, $l_x = k\,s^x\,g^{c^x}$. En dérivant $\ln l_x$, on obtient une force
+          qui croît de façon exponentielle avec l'âge. Avec $A = -\ln s$ et $B = -\ln g\,\ln c$, c'est la forme
+          classique $A + Bc^x$, et la loi de Gompertz quand $A = 0$.
+      - formule: |
+          \mu_x = \underbrace{-\ln s}_{A} + \underbrace{-\,\ln g\,\ln c}_{B}\,c^{x}
+      - interactif: makeham
+      - p: >-
+          L'<b>espérance de vie abrégée</b> <i>(curtate life expectancy)</i> $e_x$ compte les années entières encore
+          vécues. L'<b>espérance complète</b> <i>(complete life expectancy)</i> $\mathring{e}_x$ ajoute la fraction de
+          l'année du décès.
+      - formule: |
+          \begin{gathered}
+          e_x = \sum_{k\ge 1} {}_kp_x \\[6pt]
+          \mathring{e}_x = \int_0^{\infty} {}_tp_x\,\mathrm{d}t = e_x + \tfrac12 \quad \text{(UDD)}
+          \end{gathered}
+      - note: >-
+          En IAS 19, le choix de la table de mortalité modifie directement la DBO d'un plan
+          de rentes. Tu le mesureras toi-même dans l'approfondissement A4+. La table MK utilisée dans les calculs de cette séance est un exemple paramétrique issu du simulateur du dépôt, pas une table CPM. Au Canada, la table applicable dépend
+          du type d'évaluation et de sa date : le rapport CPM2024 a été publié en mars 2026. Pour les valeurs
+          actualisées des régimes de retraite visées par la section 3530, CPM2024 combinée et l'échelle MI-2024
+          sont promulguées avec effet au 1er avril 2027.
+      - sources:
+          - {titre: "Dickson, Hardy et Waters, Actuarial Mathematics for Life Contingent Risks, chap. 2 et 3", detail: "Modèles de survie, force de mortalité, âges fractionnaires"}
+          - {titre: "SOA, Fundamentals of Actuarial Mathematics (FAM) Exam", url: "https://www.soa.org/education/exam-req/edu-exam-fam/", detail: "Syllabus officiel de l'examen"}
+          - {titre: "ICA, 2024 Canadian Pensioner Mortality Research Project", url: "https://www.cia-ica.ca/publications/226032e/", detail: "Rapport publié le 11 mars 2026 : nouvelles tables de mortalité des retraités et de leurs conjoints"}
+          - {titre: "ICA, promulgation de la table de mortalité — section 3530 (2026)", url: "https://www.cia-ica.ca/fr/publications/226094e/", detail: "CPM2024 combinée et échelle MI-2024 applicables à compter du 1er avril 2027 pour les valeurs actualisées visées par cette section"}
+
+  - type: quiz
+    titre: "Vérifie"
+    minutes: 4
+    intro: "Quatre questions. Réponds sans relire le rappel."
+    questions:
+      - q: 'Pour la loi de Makeham, comment évolue $\mu_x$ avec l''âge ?'
+        options: ["Linéairement", "Exponentiellement, à une constante près", "Elle est constante"]
+        reponse: 1
+        pourquoi:
+          rappel: >-
+            La loi de Makeham ajoute une mortalité constante $A$, indépendante de l'âge (les accidents, par exemple), à une mortalité de vieillissement qui croît de façon exponentielle (la loi de Gompertz).
+          formule: |-
+            \begin{gathered} \mu_x = A + B\,c^x \quad (c > 1) \\[4pt] \frac{\mu_{x+1} - A}{\mu_x - A} = c \end{gathered}
+          exemple: >-
+            Table MK : $c = 1{,}1038$. La partie liée à l'âge augmente d'environ 10 % par an et double tous les $\ln 2 / \ln c \approx 7$ ans.
+          piege: >-
+            « Constante » correspond à la loi exponentielle, sans vieillissement. « Linéaire » rappelle la loi de De Moivre, où c'est $l_x$ qui est linéaire, avec $\mu_x = 1/(\omega - x)$.
+      - q: 'Avec ${}_1p_{65} = 0{,}97$, ${}_2p_{65} = 0{,}94$ et une table qui s''arrête là, que vaut $e_{65}$ ?'
+        options: ['$0{,}97$', '$1{,}91$', '$2{,}91$']
+        reponse: 1
+        pourquoi:
+          rappel: >-
+            L'espérance de vie abrégée est l'espérance du nombre d'années entières encore vécues, $K_x$. L'assuré vit la $k$-ième année entière s'il est en vie à l'âge $x + k$.
+          formule: |-
+            \begin{gathered} e_x = \mathbb{E}[K_x] = \sum_{k \ge 1} \Pr(K_x \ge k) \\[4pt] e_x = \sum_{k \ge 1} {}_kp_x \end{gathered}
+          exemple: >-
+            $e_{65} = 0{,}97 + 0{,}94 = 1{,}91$ an.
+          piege: >-
+            0,97 ne garde que la première année. 2,91 ajoute à tort le terme $k = 0$, qui vaut toujours ${}_0p_x = 1$.
+      - q: 'Sous l''hypothèse UDD, quel lien entre $\mathring{e}_x$ et $e_x$ ?'
+        options: ['$\mathring{e}_x = e_x$', '$\mathring{e}_x = e_x + \tfrac12$', '$\mathring{e}_x = e_x - \tfrac12$']
+        reponse: 1
+        pourquoi:
+          rappel: >-
+            Sous UDD (uniform distribution of deaths), les décès d'une année sont répartis uniformément : ${}_tq_x = t\,q_x$ pour $0 \le t \le 1$. La fraction d'année vécue l'année du décès vaut donc $\tfrac12$ en moyenne.
+          formule: |-
+            \begin{gathered} T_x = K_x + U, \quad U \sim \mathcal{U}(0,1) \\[4pt] \Rightarrow\; \mathring{e}_x = e_x + \tfrac12 \end{gathered}
+          exemple: >-
+            Table MK : $e_{65} = 12{,}316$ ans, donc $\mathring{e}_{65} \approx 12{,}816$ ans.
+          piege: >-
+            $\mathring{e}_x$ ajoute la fraction de l'année du décès : elle ne peut pas être plus petite que $e_x$.
+      - q: "Une table plus prudente pour un plan de rentes doit…"
+        options: ['augmenter les $q_x$', 'diminuer les $q_x$', 'ne rien changer']
+        reponse: 1
+        pourquoi:
+          rappel: >-
+            Une rente paie tant que l'assuré vit. Moins de décès, c'est plus de paiements, donc un engagement plus élevé : c'est le risque de longévité (longevity risk).
+          formule: |-
+            \begin{gathered} \ddot{a}_x = \sum_{k \ge 0} v^k\,{}_kp_x \\[4pt] q_x \downarrow \;\Rightarrow\; {}_kp_x \uparrow \;\Rightarrow\; \ddot{a}_x \uparrow \end{gathered}
+          exemple: >-
+            C'est pourquoi on applique aux tables de rentes des améliorations de mortalité (mortality improvement) qui abaissent les $q_x$ futurs.
+          piege: >-
+            Pour un capital décès, c'est l'inverse : la prudence demande des $q_x$ plus élevés. La prudence dépend toujours du risque couvert.
+
+  - type: calcul
+    titre: "À la main"
+    minutes: 5
+    intro: "Table MK, effectifs arrondis à l'unité. Calcule avec une calculatrice, puis saisis tes résultats à 4 décimales."
+    donnees:
+      entetes: ['$x$', '65', '66', '67', '68']
+      lignes: [['$l_x$', '716 046', '695 175', '672 905', '649 211']]
+    champs:
+      - {cle: p1, libelle: '${}_1p_{65}$', valeur: 0.9708524, tolerance: 0.00015}
+      - {cle: p2, libelle: '${}_2p_{65}$', valeur: 0.9397511, tolerance: 0.00015}
+      - {cle: p3, libelle: '${}_3p_{65}$', valeur: 0.9066611, tolerance: 0.00015}
+      - {cle: e3, libelle: '$\sum_{k=1}^{3} {}_kp_{65}$', valeur: 2.8172646, tolerance: 0.00015}
+    solution: |
+      ${}_1p_{65} = \dfrac{695\,175}{716\,046} = 0{,}9709$, $\quad {}_2p_{65} = \dfrac{672\,905}{716\,046} = 0{,}9398$, $\quad {}_3p_{65} = \dfrac{649\,211}{716\,046} = 0{,}9067$.
+      Somme : $2{,}8174$. Sur la table complète, $e_{65} = 12{,}32$ ans.
+
+  - type: code
+    titre: "À toi de coder"
+    minutes: 15
+    intro: >-
+      Tu vas faire calculer par Python la table de mortalité MK par la loi de Makeham, puis l'espérance de vie abrégée à
+      n'importe quel âge. Si tu n'as jamais codé, lis d'abord le mode d'emploi ci-dessous : tout ce dont tu as besoin y
+      est. Écris sans IA ; les indices sont là si tu bloques.
+    fichier: exercices/a3/s01_survie.py
+    enonce:
+      - p: >-
+          Actu-Basics Assurance, une entreprise fictive, calcule l'espérance de vie de ses rentiers avec la table MK, une
+          loi de Makeham $l_x = k \times s^x \times g^{c^x}$ dont l'âge limite est $\omega = 116$ :
+      - donnees:
+          entetes: ['$k$', '$s$', '$g$', '$c$', '$\omega$']
+          lignes: [['1 000 450,59', '0,999106875782', '0,999549614043', '1,103798111448', '116']]
+      - p: >-
+          Ces cinq constantes sont déjà écrites en haut du fichier : <code>K, S, G, C, OMEGA</code>. En Python,
+          <code>a ** b</code> est la puissance $a^b$ ; <code>G ** (C ** x)</code> calcule donc $g^{c^x}$, les parenthèses
+          disant quelle puissance se fait d'abord.
+    fonctions:
+      - signature: "l(x)"
+        role: "Calcule le nombre de survivants à l'âge entier $x$ par la loi de Makeham."
+        recoit: "L'âge <code>x</code>."
+        renvoie: "Le nombre $l_x = k \\times s^x \\times g^{c^x}$."
+        exemple: "<code>l(65)</code> renvoie environ <code>716046</code>."
+      - signature: "curtate_life_expectancy(x)"
+        role: "Calcule l'espérance de vie abrégée $e_x$."
+        recoit: "L'âge <code>x</code>."
+        renvoie: "Le nombre $e_x = \\sum_{k=1}^{\\omega - x} {}_kp_x$, avec ${}_kp_x = \\frac{l_{x+k}}{l_x}$."
+        exemple: "<code>curtate_life_expectancy(65)</code> renvoie environ <code>12.316</code>."
+    exemple:
+      texte: >-
+        Les mêmes calculs, entièrement résolus, avec une table plus simple : la loi de De Moivre, $l_x = 100 - x$ avec
+        $\omega = 100$, et la table jouet de l'exemple guidé 3.
+      python: |
+        def l_moivre(x):
+            """Survivants à l'âge x pour la loi de De Moivre avec omega = 100."""
+            return 100 - x
+
+        def survival(x, t):
+            """t_p_x = l(x + t) / l(x) pour la loi de De Moivre."""
+            return l_moivre(x + t) / l_moivre(x)
+
+        print(survival(60, 10))           # 0.75 = 30 / 40
+
+        toy = [100, 90, 60, 20, 0]        # l_0 à l_4 de la table jouet
+        e0 = 0
+        for k in range(1, 5):             # k = 1, 2, 3, 4
+            e0 = e0 + toy[k] / toy[0]
+        print(e0)                         # 1.7
+      explication:
+        - "<code>survival(60, 10)</code> divise deux lignes de la table : ${}_{10}p_{60} = \\frac{l_{70}}{l_{60}} = \\frac{30}{40}$."
+        - "La boucle additionne ${}_1p_0$, ${}_2p_0$, ${}_3p_0$ et ${}_4p_0 = 0$ : c'est $e_0 = \\sum_{k \\ge 1} {}_kp_0$."
+        - "Elle commence à <code>k = 1</code>, jamais à 0 : le terme ${}_0p_x = 1$ ne compte pas d'année vécue."
+        - "Pour la table MK, la somme va de $k = 1$ à $\\omega - x$, donc <code>range(1, OMEGA - x + 1)</code>."
+    depart: |
+      K, S, G, C, OMEGA = 1000450.59, 0.999106875782, 0.999549614043, 1.103798111448, 116
+
+      def l(x):
+          """Number of survivors at integer age x, Makeham law: k * s**x * g**(c**x)."""
+          raise NotImplementedError   # efface cette ligne et écris ton calcul
+
+      def curtate_life_expectancy(x):
+          """e_x = sum of k_p_x for k = 1 .. OMEGA - x."""
+          raise NotImplementedError   # efface cette ligne et écris ton calcul
+    tests:
+      - {nom: '$l(65)$ vaut 716 046 à l''unité près', expr: "abs(l(65) - 716046) < 1"}
+      - {nom: '$e_{40}$ vaut 32,138', expr: "abs(curtate_life_expectancy(40) - 32.138) < 0.001"}
+      - {nom: '$e_{65}$ vaut 12,316', expr: "abs(curtate_life_expectancy(65) - 12.316) < 0.001"}
+      - {nom: '$e_{65}$ est plus petit que $e_{40}$', expr: "curtate_life_expectancy(65) < curtate_life_expectancy(40)"}
+    indices:
+      - "<code>l</code> : <code>return K * S ** x * G ** (C ** x)</code>."
+      - "<code>curtate_life_expectancy</code> : <code>total = 0</code>, puis pour <code>k in range(1, OMEGA - x + 1)</code>, ajoute <code>l(x + k) / l(x)</code>."
+      - "Contrôle : $e_{65}$ doit être plus petit que $e_{40}$."
+    solution:
+      python: |
+        K, S, G, C, OMEGA = 1000450.59, 0.999106875782, 0.999549614043, 1.103798111448, 116
+
+        def l(x):
+            """Number of survivors at integer age x, Makeham law: k * s**x * g**(c**x)."""
+            return K * S ** x * G ** (C ** x)
+
+        def curtate_life_expectancy(x):
+            """e_x = sum of k_p_x for k = 1 .. OMEGA - x."""
+            total = 0
+            for k in range(1, OMEGA - x + 1):
+                total = total + l(x + k) / l(x)
+            return total
+      explication:
+        - "<code>l(65)</code> $\\approx 716\\,046$ : les mêmes effectifs qu'à l'étape « À la main »."
+        - "$e_{65} \\approx 12{,}316$ ans et $e_{40} \\approx 32{,}138$ ans ; sous UDD, on ajouterait $\\frac{1}{2}$."
+        - "On peut vérifier la récurrence $e_{65} = p_{65} \\times (1 + e_{66})$ avec les deux fonctions."
+
+  - type: vocabulaire
+    titre: "Vocabulaire anglais"
+    minutes: 1
+    intro: "Clique sur une carte : le terme anglais et une phrase d'entretien d'embauche."
+    cartes:
+      - ["Force de mortalité", "force of mortality", "The force of mortality increases exponentially with age under Makeham's law."]
+      - ["Espérance de vie abrégée", "curtate life expectancy", "The curtate expectation only counts complete years lived."]
+      - ["Probabilité de survie", "survival probability", "I computed the ten-year survival probability from the life table."]
+      - ["Table de mortalité", "mortality table, life table", "In Canada, the applicable pension mortality table depends on the valuation date and governing standard."]
+      - ["Répartition uniforme des décès", "uniform distribution of deaths (UDD)", "Under UDD, the complete expectation is about half a year higher."]
+      - ["Risque de longévité", "longevity risk", "Lower mortality rates increase the DBO of an annuity plan."]

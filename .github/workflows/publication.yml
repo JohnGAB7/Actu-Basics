@@ -44,6 +44,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -q pyyaml requests cryptography
+      - run: command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)  # stories Facebook : coupe à 59 s
       - name: Programmer et publier
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -58,6 +59,7 @@ jobs:
           YOUTUBE_EN_REFRESH_TOKEN: ${{ secrets.YOUTUBE_EN_REFRESH_TOKEN }}
           YOUTUBE_EXCEL_REFRESH_TOKEN: ${{ secrets.YOUTUBE_EXCEL_REFRESH_TOKEN }}
           YOUTUBE_ANGLAIS_REFRESH_TOKEN: ${{ secrets.YOUTUBE_ANGLAIS_REFRESH_TOKEN }}
+          YOUTUBE_HUMANKIND_REFRESH_TOKEN: ${{ secrets.YOUTUBE_HUMANKIND_REFRESH_TOKEN }}
           META_FACEBOOK_ACTU_BASICS_ID: ${{ vars.META_FACEBOOK_ACTU_BASICS_ID }}
           META_FACEBOOK_ACTU_BASICS_TOKEN: ${{ secrets.META_FACEBOOK_ACTU_BASICS_TOKEN }}
           META_FACEBOOK_EXCEL_ID: ${{ vars.META_FACEBOOK_EXCEL_ID }}

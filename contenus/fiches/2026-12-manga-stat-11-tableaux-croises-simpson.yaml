@@ -1,0 +1,751 @@
+# Parcours statistique, vidéo 11 (DEC-053, DEC-054) : « Tableaux croisés, pourcentages conditionnels et paradoxe de Simpson ».
+# Réservée sur l'issue #88 le 24/12/2026 (fil « Produire la vidéo Paradoxe de Simpson »).
+# Compétences : S3.02 (tableaux croisés et pourcentages conditionnels), S3.03 (paradoxe de Simpson).
+# Prérequis : vidéo 5 (pourcentages) et vidéo 7 (moyenne pondérée). Rien n'est demandé sur les probabilités : pas de
+# notation P(A | B), pas d'arbre, pas de formule de Bayes (Parcours probabilités).
+# Fil rouge : deux centres de soutien fictifs, Baobab et Soleil. Exemples neufs (DEC-054) : ni les calculs rénaux, ni les
+# deux hôpitaux de l'ancienne vidéo. Cas réel : P. J. Bickel, E. A. Hammel, J. W. O'Connell, « Sex Bias in Graduate
+# Admissions: Data from Berkeley », Science 187 (4175), 1975, p. 398-404 (8 442 candidats, 44 % ; 4 321 candidates, 35 %).
+# Images : banque existante seulement. Actu-Basics Assurance / Insurance : entreprise fictive, annoncée comme telle.
+id: 2026-12-manga-stat-11-tableaux-croises-simpson
+type_fiche: manga
+langues: [fr, en]
+competence:
+  fr: "Construire et lire un tableau croisé, calculer les pourcentages en ligne, en colonne et du total, reconnaître un lien entre deux variables, écrire un taux total comme moyenne pondérée, expliquer et corriger un paradoxe de Simpson"
+  en: "Build and read a contingency table, compute row, column and total percentages, recognise a link between two variables, write an overall rate as a weighted mean, explain and correct a Simpson's paradox"
+validation:
+  statut: brouillon
+
+editions:
+  fr:
+    titre: "Tableau croisé et paradoxe de Simpson : cours et exercices corrigés | Parcours statistique 11"
+    miniature: "MEILLEUR PARTOUT, PIRE AU TOTAL"
+    description: >-
+      Onzième épisode du Parcours statistique, du niveau bac jusqu'aux examens d'actuariat. Un centre de soutien réussit
+      mieux avec les débutants, mieux aussi avec les avancés, et pourtant son taux de réussite total est le plus faible.
+      Tu apprends à construire un tableau croisé, à calculer les pourcentages en ligne, en colonne et du total, à
+      reconnaître un lien entre deux variables, puis à écrire un taux total comme une moyenne pondérée. Tu peux alors
+      expliquer le paradoxe de Simpson, le corriger avec un taux standardisé, et savoir quand regarder le détail.
+      Définitions formelles, démonstrations, exemples résolus pas à pas, graphiques animés, erreurs fréquentes et exercices
+      corrigés jusqu'au type examen. Cas réel : les admissions de Berkeley en 1973 (Bickel, Hammel et O'Connell, Science,
+      1975). Les centres de soutien et Actu-Basics Assurance sont fictifs.
+    hashtags: ["#statistiques", "#paradoxedesimpson", "#tableaucroise", "#bac", "#manga"]
+  en:
+    titre: "Contingency tables and Simpson's paradox: lesson and solved exercises | Statistics path 11"
+    miniature: "BETTER EVERYWHERE, WORSE OVERALL"
+    description: >-
+      Eleventh episode of the Statistics path, from high school to actuarial exams. A tutoring centre does better with
+      beginners, better with advanced students too, and yet its overall pass rate is the lower one. You learn to build a
+      contingency table, to compute row, column and total percentages, to recognise a link between two variables, and to
+      write an overall rate as a weighted mean. You can then explain Simpson's paradox, correct it with a standardised
+      rate, and know when to look at the detail. Formal definitions, proofs, worked examples step by step, animated charts,
+      common mistakes and solved exercises up to exam level. Real case: the 1973 Berkeley admissions (Bickel, Hammel and
+      O'Connell, Science, 1975). The tutoring centres and Actu-Basics Insurance are fictional.
+    hashtags: ["#statistics", "#simpsonsparadox", "#contingencytable", "#highschool", "#manga"]
+
+pages:
+  # ------------------------------------------------------------------ ouverture
+  - type: scene
+    decor: bibliotheque
+    decor_video: bibliotheque-matin   # plan de JG (DEC-064), joué une fois puis figé
+    ambiance: salle-de-classe
+    bruitages: [{nom: jingle, a: [-1, 0.0], volume: 2.5}]
+    pause_debut: 3.0
+    opacite_decor: 0.6
+    profondeur: 30
+    persos: [{nom: lina-reflechie, x: 330, hauteur: 540, a: [-1, 2.6]}, {nom: marvette-presente, x: 1580, hauteur: 540, a: [1, 0.0]}]
+    bulles:
+      - {texte: {fr: "Soleil : 72 %, Baobab : 58 % !", en: "Sunrise: 72%, Baobab: 58%!"}, x: 1130, y: 200, largeur: 420, a: [1, 0.3], queue: [0.9, 1.2]}
+      - {texte: {fr: "Alors, Soleil ?", en: "So, Sunrise?"}, x: 640, y: 430, largeur: 360, a: [1, 0.8], queue: [0.1, 1.2]}
+    cartouche: {texte: {fr: "Baobab gagne chez les débutants ET chez les avancés !", en: "Baobab wins with beginners AND with advanced students!"}, a: [2, 0.3]}
+    voix:
+      fr: ["Bonjour et bienvenue sur Actu-Basics ! Aujourd'hui, Lina cherche un centre de soutien pour préparer son examen de mathématiques.",
+           "Marvette compare deux centres fictifs. Au centre Soleil, soixante-douze pour cent des élèves réussissent. Au centre Baobab, seulement cinquante-huit pour cent. Le choix paraît évident.",
+           "Mais regarde mieux. Baobab réussit mieux que Soleil avec les débutants, et mieux aussi avec les avancés. Meilleur dans chaque groupe, et pourtant moins bon au total. C'est possible, et cela porte un nom, le paradoxe de Simpson.",
+           "À la fin de cet épisode, tu sauras résoudre une question d'examen complète. Comparer deux agences d'assurance à partir d'un tableau, repérer l'inversion, et calculer un taux qui les compare à armes égales."]
+      en: ["Hello and welcome to Actu-Basics! Today, Lina is looking for a tutoring centre to prepare for her mathematics exam.",
+           "Marvette compares two fictional centres. At the Sunrise centre, seventy-two percent of students pass. At the Baobab centre, only fifty-eight percent. The choice seems obvious.",
+           "But look more closely. Baobab does better than Sunrise with beginners, and better with advanced students too. Better in every group, and yet worse overall. It is possible, and it has a name, Simpson's paradox.",
+           "By the end of this episode, you will solve a full exam question. Compare two insurance branches from a table, spot the reversal, and compute a rate that compares them on equal terms."]
+
+  - type: scene
+    decor: salle-de-classe
+    opacite_decor: 0.35
+    persos: [{nom: cubo-face, x: 960, hauteur: 520, parle: true}]
+    bulles: [{texte: {fr: "Prérequis : les vidéos 5 et 7 !", en: "First, videos 5 and 7!"}, x: 960, y: 230, largeur: 560, a: [0, 0.3]}]
+    voix:
+      fr: ["Ceci est le onzième épisode du parcours statistique. Tu as surtout besoin des pourcentages, dans la vidéo cinq, et de la moyenne pondérée, dans la vidéo sept."]
+      en: ["This is the eleventh episode of the statistics path. You mostly need percentages, from video five, and the weighted mean, from video seven."]
+
+  - type: scene
+    titre: {fr: "AU PROGRAMME", en: "WHAT YOU WILL LEARN"}
+    x_liste: 760
+    liste:
+      - {texte: {fr: "Le tableau croisé et ses trois pourcentages", en: "The contingency table and its percentages"}, a: [1, 0.0]}
+      - {texte: {fr: "Le lien, et le total comme moyenne pondérée", en: "Links, and totals as weighted means"}, a: [2, 0.0]}
+      - {texte: {fr: "Le paradoxe de Simpson", en: "Simpson's paradox"}, a: [3, 0.0]}
+    persos: [{nom: cubo-tableau, x: 390, hauteur: 315}]
+    voix:
+      fr: ["Voici les trois chapitres de cet épisode.",
+           "Un, construire un tableau croisé, et lire ses trois sortes de pourcentages.",
+           "Deux, reconnaître un lien entre deux variables, et comprendre d'où vient un taux total.",
+           "Trois, expliquer le paradoxe de Simpson, et comparer deux groupes à armes égales."]
+      en: ["Here are the three chapters of this episode.",
+           "One, build a contingency table, and read its three kinds of percentages.",
+           "Two, recognise a link between two variables, and understand where an overall rate comes from.",
+           "Three, explain Simpson's paradox, and compare two groups on equal terms."]
+
+  # ------------------------------------------------------------------ chapitre 1 · tableau croisé (S3.02)
+  - type: scene
+    titre: {fr: "CHAPITRE 1", en: "CHAPTER 1"}
+    sous_titre: {fr: "le tableau croisé", en: "the contingency table"}
+    decor: bureau-assurance
+    decor_trace: true
+    ambiance: bureau
+    profondeur: 24
+    objets: [{nom: dossiers-sinistres, x: 1000, y: 600, hauteur: 260, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: john-explique, x: 330, hauteur: 540}]
+    bulles: [{texte: {fr: "Deux questions, un seul tableau !", en: "Two questions, one single table!"}, x: 1340, y: 330, largeur: 460, a: [1, 0.3]}]
+    voix:
+      fr: ["Chapitre un. John travaille chez Actu-Basics Assurance, une entreprise fictive. Il étudie deux cents clients, et il se pose deux questions sur chacun.",
+           "Quel véhicule assure-t-il, une moto ou une voiture ? A-t-il déclaré un sinistre cette année, oui ou non ? Pour répondre aux deux questions en même temps, il croise les deux variables dans un seul tableau."]
+      en: ["Chapter one. John works at Actu-Basics Insurance, a fictional company. He studies two hundred customers, and he asks two questions about each one.",
+           "Which vehicle is insured, a motorbike or a car? Was a claim reported this year, yes or no? To answer both questions at once, he crosses the two variables in a single table."]
+
+  - type: definition
+    style: tableau
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "tableau croisé", en: "contingency table"}
+    hypotheses:
+      fr: "Deux variables sont observées sur les mêmes n individus.\nCase (i, j) : nombre d'individus de la ligne i et de la colonne j.\nMarges : totaux de chaque ligne et de chaque colonne."
+      en: "Two variables are observed on the same n individuals.\nCell (i, j): number of individuals in row i and column j.\nMargins: totals of each row and of each column."
+    formule: 'n_{i\bullet}=\sum_j n_{ij}\qquad n_{\bullet j}=\sum_i n_{ij}\qquad n=\sum_i n_{i\bullet}'
+    lecture: {fr: "Le point remplace l'indice sur lequel on additionne", en: "The dot replaces the index we add over"}
+    voix:
+      fr: ["Définition. Un tableau croisé, ou tableau de contingence, range les mêmes individus selon deux variables. Dans la case de la ligne i et de la colonne j, on écrit le nombre d'individus qui ont ces deux caractéristiques à la fois. Au bord du tableau, les marges donnent le total de chaque ligne et de chaque colonne.",
+           "Le total de la ligne i est la somme de ses cases. Le total de la colonne j est la somme de ses cases. Et la somme des totaux de lignes redonne l'effectif total. Le petit point remplace l'indice sur lequel on additionne."]
+      en: ["Definition. A contingency table, or cross table, sorts the same individuals by two variables. In the cell of row i and column j, we write the number of individuals who have both characteristics at once. At the edge of the table, the margins give the total of each row and of each column.",
+           "The total of row i is the sum of its cells. The total of column j is the sum of its cells. And adding up the row totals gives back the total count. The small dot replaces the index we add over."]
+
+  - type: tableau
+    titre: {fr: "EXEMPLE 1.1", en: "EXAMPLE 1.1"}
+    sous_titre: {fr: "les deux cents clients de John", en: "John's two hundred customers"}
+    taille: 52
+    colonnes: [{fr: "Véhicule", en: "Vehicle"}, {fr: "Sinistre", en: "Claim"}, {fr: "Pas de sinistre", en: "No claim"}, "Total"]
+    lignes:
+      - [{fr: "Moto", en: "Motorbike"}, "24", "56", "80"]
+      - [{fr: "Voiture", en: "Car"}, "24", "96", "120"]
+      - ["Total", "48", "152", "200"]
+    a_lignes: {0: [0, 0.2], 1: [0, 0.6], 2: [2, 0.0]}
+    reponses: [3]
+    a_reponses: {0: [1, 0.2], 1: [1, 0.7], 2: [3, 0.3]}
+    surligne: [{colonne: 3, a: [3, 0.0], fin: [3, 0.95]}]
+    somme: {colonne: 2, tex: '80+120=48+152=200', a: [3, 0.6]}
+    perso: marvette-montre
+    voix:
+      fr: ["Exemple résolu. Parmi les motos, vingt-quatre clients ont déclaré un sinistre, et cinquante-six n'en ont pas déclaré. Parmi les voitures, vingt-quatre ont déclaré un sinistre, et quatre-vingt-seize n'en ont pas déclaré.",
+           "On additionne chaque ligne. Vingt-quatre plus cinquante-six égale quatre-vingts motos. Vingt-quatre plus quatre-vingt-seize égale cent vingt voitures.",
+           "On additionne chaque colonne. Vingt-quatre plus vingt-quatre égale quarante-huit clients avec un sinistre. Cinquante-six plus quatre-vingt-seize égale cent cinquante-deux clients sans sinistre.",
+           "Dernier contrôle, le total général. Par les lignes, quatre-vingts plus cent vingt égale deux cents. Par les colonnes, quarante-huit plus cent cinquante-deux égale deux cents aussi. Si les deux chemins ne donnent pas le même nombre, il y a une erreur."]
+      en: ["Worked example. Among the motorbikes, twenty-four customers reported a claim, and fifty-six did not. Among the cars, twenty-four reported a claim, and ninety-six did not.",
+           "We add up each row. Twenty-four plus fifty-six equals eighty motorbikes. Twenty-four plus ninety-six equals one hundred and twenty cars.",
+           "We add up each column. Twenty-four plus twenty-four equals forty-eight customers with a claim. Fifty-six plus ninety-six equals one hundred and fifty-two customers without a claim.",
+           "Last check, the grand total. By rows, eighty plus one hundred and twenty equals two hundred. By columns, forty-eight plus one hundred and fifty-two equals two hundred too. If the two paths do not give the same number, there is a mistake."]
+
+  - type: definition
+    style: tableau
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "les trois pourcentages d'une case", en: "the three percentages of a cell"}
+    hypotheses:
+      fr: "Pourcentage en ligne : la case divisée par le total de sa ligne.\nPourcentage en colonne : la case divisée par le total de sa colonne.\nPourcentage du total : la case divisée par l'effectif total."
+      en: "Row percentage: the cell divided by its row total.\nColumn percentage: the cell divided by its column total.\nTotal percentage: the cell divided by the total count."
+    formule: {fr: '\dfrac{n_{ij}}{n_{i\bullet}}\ \text{(ligne)}\qquad\dfrac{n_{ij}}{n_{\bullet j}}\ \text{(colonne)}\qquad\dfrac{n_{ij}}{n}\ \text{(total)}', en: '\dfrac{n_{ij}}{n_{i\bullet}}\ \text{(row)}\qquad\dfrac{n_{ij}}{n_{\bullet j}}\ \text{(column)}\qquad\dfrac{n_{ij}}{n}\ \text{(total)}'}
+    lecture: {fr: "Pourcentage conditionnel : on se limite à une ligne ou une colonne", en: "Conditional percentage: we stay inside one row or one column"}
+    voix:
+      fr: ["Définition. Une même case donne trois pourcentages différents. En ligne, on la divise par le total de sa ligne. En colonne, on la divise par le total de sa colonne. Et on peut aussi la diviser par l'effectif total.",
+           "Le numérateur ne change jamais, seul le dénominateur change. Les deux premiers s'appellent des pourcentages conditionnels, car on se limite d'abord à une ligne, ou à une colonne. La question à se poser est toujours la même. Parmi qui ?"]
+      en: ["Definition. The same cell gives three different percentages. By row, we divide it by its row total. By column, we divide it by its column total. And we can also divide it by the total count.",
+           "The numerator never changes, only the denominator does. The first two are called conditional percentages, because we first restrict ourselves to one row, or to one column. The question to ask is always the same. Among whom?"]
+
+  - type: tableau
+    titre: {fr: "EXEMPLE 1.2", en: "EXAMPLE 1.2"}
+    sous_titre: {fr: "un même 24, trois lectures", en: "one 24, three readings"}
+    taille: 52
+    colonnes: [{fr: "Véhicule", en: "Vehicle"}, {fr: "Sinistre", en: "Claim"}, {fr: "Pas de sinistre", en: "No claim"}, "Total"]
+    lignes:
+      - [{fr: "Moto", en: "Motorbike"}, "24", "56", "80"]
+      - [{fr: "Voiture", en: "Car"}, "24", "96", "120"]
+      - ["Total", "48", "152", "200"]
+    a_lignes: {0: [-1, 0.2], 1: [-1, 0.25], 2: [-1, 0.3]}
+    surligne:
+      - {cellule: [0, 1], a: [0, 0.4], couleur: alerte}
+      - {cellule: [0, 3], a: [1, 0.1], fin: [2, 0.0]}
+      - {cellule: [2, 1], a: [2, 0.1], fin: [3, 0.0]}
+      - {cellule: [2, 3], a: [3, 0.1]}
+    somme: {colonne: 2, tex: {fr: '\dfrac{24}{80}=30\,\%\qquad\dfrac{24}{48}=50\,\%\qquad\dfrac{24}{200}=12\,\%', en: '\dfrac{24}{80}=30\%\qquad\dfrac{24}{48}=50\%\qquad\dfrac{24}{200}=12\%'}, a: [3, 0.6]}
+    bulle: {fr: "Parmi qui ?", en: "Among\nwhom?"}
+    a_bulle: [0, 0.6]
+    perso: cubo-montre
+    voix:
+      fr: ["Exemple résolu. Prenons la case des motos avec sinistre, vingt-quatre clients. Que vaut-elle en pourcentage ? Cela dépend de la question.",
+           "Parmi les motos, quelle part a eu un sinistre ? On divise par le total de la ligne. Vingt-quatre divisé par quatre-vingts égale trente pour cent.",
+           "Parmi les sinistres, quelle part vient des motos ? On divise par le total de la colonne. Vingt-quatre divisé par quarante-huit égale cinquante pour cent.",
+           "Parmi tous les clients, quelle part a une moto et un sinistre à la fois ? On divise par l'effectif total. Vingt-quatre divisé par deux cents égale douze pour cent. Trente, cinquante et douze pour cent, trois réponses justes à trois questions différentes."]
+      en: ["Worked example. Let us take the cell of motorbikes with a claim, twenty-four customers. What is it worth as a percentage? It depends on the question.",
+           "Among motorbikes, what share had a claim? We divide by the row total. Twenty-four divided by eighty equals thirty percent.",
+           "Among claims, what share comes from motorbikes? We divide by the column total. Twenty-four divided by forty-eight equals fifty percent.",
+           "Among all customers, what share has both a motorbike and a claim? We divide by the total count. Twenty-four divided by two hundred equals twelve percent. Thirty, fifty and twelve percent, three correct answers to three different questions."]
+
+  - type: erreur
+    titre: {fr: "ERREUR FRÉQUENTE", en: "COMMON MISTAKE"}
+    bulle: {fr: "Une moto sur deux !", en: "One bike in two!"}
+    faux: {fr: '\dfrac{24}{48}=50\,\%\ \text{des motos}', en: '\dfrac{24}{48}=50\%\ \text{of motorbikes}'}
+    explication: {fr: '\text{48 compte les sinistres, pas les motos}', en: '\text{48 counts the claims, not the motorbikes}'}
+    cartouche: {fr: "La moitié des sinistres viennent des motos : ce n'est pas la même phrase.", en: "Half of the claims come from motorbikes: that is not the same sentence."}
+    correction: {fr: '\dfrac{24}{80}=30\,\%\ \text{des motos}', en: '\dfrac{24}{80}=30\%\ \text{of motorbikes}'}
+    voix:
+      fr: ["Erreur fréquente, confondre la ligne et la colonne. Lina lit cinquante pour cent, et elle annonce qu'une moto sur deux a eu un sinistre.",
+           "Mais quarante-huit compte les sinistres, pas les motos. La moitié des sinistres viennent des motos, voilà la phrase juste. Pour parler des motos, on divise par quatre-vingts, et on trouve trente pour cent."]
+      en: ["A common mistake is mixing up the row and the column. Lina reads fifty percent, and she announces that one motorbike in two had a claim.",
+           "But forty-eight counts the claims, not the motorbikes. Half of the claims come from motorbikes, that is the correct sentence. To talk about motorbikes, we divide by eighty, and we find thirty percent."]
+
+  - type: tableau
+    titre: {fr: "EXERCICE 1.1", en: "EXERCISE 1.1"}
+    sous_titre: {fr: "application · compléter le tableau", en: "direct application · complete the table"}
+    pause: 7
+    taille: 50
+    colonnes: [{fr: "Cantine ?", en: "Canteen?"}, {fr: "Oui", en: "Yes"}, {fr: "Non", en: "No"}, "Total", {fr: "% de oui", en: "% yes"}]
+    lignes:
+      - [{fr: "Seconde", en: "Grade 10"}, "45", "30", "75", {fr: "60 %", en: "60%"}]
+      - [{fr: "Terminale", en: "Grade 12"}, "45", "80", "125", {fr: "36 %", en: "36%"}]
+      - ["Total", "90", "110", "200", {fr: "45 %", en: "45%"}]
+    a_lignes: {0: [0, 0.2], 1: [0, 0.4], 2: [0, 0.6]}
+    reponses: [3, 4]
+    a_reponses: {0: [1, 0.4], 1: [2, 0.4], 2: [3, 0.3]}
+    perso: marvette-ecrit
+    voix:
+      fr: ["À toi ! On demande à des élèves s'ils mangent à la cantine. En seconde, quarante-cinq oui et trente non. En terminale, quarante-cinq oui et quatre-vingts non. Au total, quatre-vingt-dix oui et cent dix non. Complète les totaux, puis le pourcentage de oui dans chaque ligne. Mets la vidéo sur pause.",
+           "En seconde, quarante-cinq plus trente égale soixante-quinze élèves. Quarante-cinq divisé par soixante-quinze égale zéro virgule six, soit soixante pour cent.",
+           "En terminale, quarante-cinq plus quatre-vingts égale cent vingt-cinq élèves. Quarante-cinq divisé par cent vingt-cinq égale zéro virgule trente-six, soit trente-six pour cent.",
+           "Au total, deux cents élèves. Quatre-vingt-dix divisé par deux cents égale quarante-cinq pour cent. Remarque bien, le même nombre de oui, quarante-cinq, donne deux pourcentages très différents."]
+      en: ["Your turn! Students are asked whether they eat at the canteen. In grade ten, forty-five yes and thirty no. In grade twelve, forty-five yes and eighty no. In total, ninety yes and one hundred and ten no. Complete the totals, then the percentage of yes in each row. Pause the video.",
+           "In grade ten, forty-five plus thirty equals seventy-five students. Forty-five divided by seventy-five equals zero point six, which is sixty percent.",
+           "In grade twelve, forty-five plus eighty equals one hundred and twenty-five students. Forty-five divided by one hundred and twenty-five equals zero point three six, which is thirty-six percent.",
+           "In total, two hundred students. Ninety divided by two hundred equals forty-five percent. Notice that the same number of yes answers, forty-five, gives two very different percentages."]
+
+  - type: qcm
+    sous_titre: {fr: "exercice 1.2 · type examen", en: "exercise 1.2 · exam style"}
+    pause: 8
+    enonce:
+      fr: "300 clients : 180 en ville, dont 45 avec un sinistre, et 120 au village, dont 18 avec un sinistre. Parmi les clients avec un sinistre, quelle part habite en ville ?"
+      en: "300 customers: 180 in town, 45 of them with a claim, and 120 in villages, 18 of them with a claim. Among customers with a claim, what share lives in town?"
+    choix:
+      - {fr: "15 %", en: "15%"}
+      - {fr: "25 %", en: "25%"}
+      - {fr: "60 %", en: "60%"}
+      - {fr: "71,4 %", en: "71.4%"}
+    bonne: 3
+    barrer: [{choix: 0, a: [1, 0.15]}, {choix: 1, a: [1, 0.45]}, {choix: 2, a: [1, 0.75]}]
+    a_bonne: [2, 0.6]
+    voix:
+      fr: ["Exercice de type examen. Une compagnie a trois cents clients. Cent quatre-vingts habitent en ville, et quarante-cinq d'entre eux ont eu un sinistre. Cent vingt habitent au village, et dix-huit d'entre eux ont eu un sinistre. Parmi les clients avec un sinistre, quelle part habite en ville ? Mets la vidéo sur pause.",
+           "Quinze pour cent, c'est quarante-cinq divisé par tous les clients. Vingt-cinq pour cent, c'est quarante-cinq divisé par les clients de la ville. Soixante pour cent, c'est la part de la ville dans toute la clientèle.",
+           "Ici, on se limite aux sinistres. Quarante-cinq plus dix-huit égale soixante-trois. Quarante-cinq divisé par soixante-trois égale environ soixante et onze virgule quatre pour cent. La bonne réponse est D."]
+      en: ["Exam-style exercise. A company has three hundred customers. One hundred and eighty live in town, and forty-five of them had a claim. One hundred and twenty live in villages, and eighteen of them had a claim. Among customers with a claim, what share lives in town? Pause the video.",
+           "Fifteen percent is forty-five divided by all customers. Twenty-five percent is forty-five divided by the customers in town. Sixty percent is the share of the town in the whole customer base.",
+           "Here, we stay inside the claims. Forty-five plus eighteen equals sixty-three. Forty-five divided by sixty-three equals about seventy-one point four percent. The right answer is D."]
+
+  # ------------------------------------------------------------------ chapitre 2 · lien et moyenne pondérée (S3.02)
+  - type: scene
+    titre: {fr: "CHAPITRE 2", en: "CHAPTER 2"}
+    sous_titre: {fr: "lien et taux total", en: "links and overall rates"}
+    decor: gare-routiere
+    decor_trace: true
+    ambiance: rue-matin
+    profondeur: 24
+    objets: [{nom: moto-taxi, x: 1000, y: 610, hauteur: 260, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: lina-determinee, x: 330, hauteur: 520}]
+    bulles: [{texte: {fr: "Moto 30 %, voiture 20 %. Un lien ?", en: "Motorbike 30%, car 20%. Is there a link?"}, x: 1340, y: 330, largeur: 460, a: [0, 0.6]}]
+    voix:
+      fr: ["Chapitre deux. Trente pour cent des motos ont eu un sinistre. Pour les voitures, vingt-quatre divisé par cent vingt égale vingt pour cent. Le véhicule et le sinistre semblent liés.",
+           "Que veut dire exactement ce mot ? Et comment ces deux taux, trente et vingt pour cent, se mélangent-ils pour donner le taux de toute la clientèle ?"]
+      en: ["Chapter two. Thirty percent of motorbikes had a claim. For cars, twenty-four divided by one hundred and twenty equals twenty percent. The vehicle and the claim seem to be linked.",
+           "What does this word mean exactly? And how do these two rates, thirty and twenty percent, blend to give the rate of the whole customer base?"]
+
+  - type: definition
+    style: tableau
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "variables liées dans un tableau", en: "linked variables in a table"}
+    hypotheses:
+      fr: "Pas de lien dans le tableau : les pourcentages en ligne sont les mêmes sur toutes les lignes.\nLien : au moins une ligne a des pourcentages différents."
+      en: "No link in the table: the row percentages are the same on every row.\nLink: at least one row has different percentages."
+    formule: {fr: '\text{pas de lien :}\quad n_{ij}=\dfrac{n_{i\bullet}\times n_{\bullet j}}{n}', en: '\text{no link:}\quad n_{ij}=\dfrac{n_{i\bullet}\times n_{\bullet j}}{n}'}
+    lecture: {fr: "Total de la ligne fois total de la colonne, divisé par n", en: "Row total times column total, divided by n"}
+    voix:
+      fr: ["Définition. Les deux variables n'ont pas de lien dans le tableau si les pourcentages en ligne sont les mêmes sur toutes les lignes. Connaître la ligne ne nous apprend alors rien sur la colonne. Si au moins une ligne est différente, les variables sont liées.",
+           "Sans lien, chaque case est égale au total de sa ligne, multiplié par le total de sa colonne, et divisé par l'effectif total. On appelle ce nombre l'effectif théorique. Montrons d'où vient cette formule."]
+      en: ["Definition. The two variables have no link in the table if the row percentages are the same on every row. Knowing the row then tells us nothing about the column. If at least one row is different, the variables are linked.",
+           "Without a link, each cell equals its row total, multiplied by its column total, and divided by the total count. This number is called the expected count. Let us show where this formula comes from."]
+
+  - type: demonstration
+    sous_titre: {fr: "l'effectif sans lien", en: "the count without a link"}
+    enonce: {fr: "Hypothèse : la même proportion p de la colonne j sur toutes les lignes.", en: "Assumption: the same proportion p of column j on every row."}
+    lignes:
+      - {tex: 'n_{ij}\div n_{i\bullet}=p\quad\Rightarrow\quad n_{ij}=p\times n_{i\bullet}', a: [0, 0.55]}
+      - {tex: 'n_{\bullet j}=\sum_i n_{ij}=\sum_i p\times n_{i\bullet}=p\times\sum_i n_{i\bullet}=p\times n', a: [1, 0.05]}
+      - {tex: 'p=n_{\bullet j}\div n', a: [2, 0.05]}
+      - {tex: 'n_{ij}=\dfrac{n_{i\bullet}\times n_{\bullet j}}{n}', encadre: true, a: [3, 0.15]}
+    voix:
+      fr: ["Supposons que la proportion de la colonne j est la même sur toutes les lignes, et appelons-la p. Chaque case de cette colonne vaut donc p fois le total de sa ligne.",
+           "On additionne toute la colonne. Le nombre p est en facteur, et la somme des totaux de lignes est l'effectif total. Le total de la colonne vaut donc p fois n.",
+           "On divise par n. La proportion p est le total de la colonne divisé par n. C'est exactement le pourcentage de la marge.",
+           "On remplace p dans la première ligne. La case vaut le total de sa ligne fois le total de sa colonne, divisé par n. La formule est démontrée."]
+      en: ["Suppose the proportion of column j is the same on every row, and call it p. Each cell of this column is then p times its row total.",
+           "We add up the whole column. The number p factors out, and the sum of the row totals is the total count. So the column total is p times n.",
+           "We divide by n. The proportion p is the column total divided by n. It is exactly the percentage in the margin.",
+           "We replace p in the first line. The cell equals its row total times its column total, divided by n. The formula is proved."]
+
+  - type: definition
+    style: tableau
+    titre: {fr: "PROPRIÉTÉ", en: "PROPERTY"}
+    sous_titre: {fr: "le taux total est une moyenne pondérée", en: "the overall rate is a weighted mean"}
+    hypotheses:
+      fr: "Groupe i : part w dans l'ensemble (son effectif divisé par n), et taux t dans ce groupe.\nLe taux total est la somme des parts multipliées par les taux."
+      en: "Group i: share w of the whole (its count divided by n), and rate t inside this group.\nThe overall rate is the sum of the shares times the rates."
+    formule: 'T=\sum_i w_i\times t_i\qquad w_i=\dfrac{n_i}{n}\qquad \sum_i w_i=1'
+    lecture: {fr: "Un taux total dépend des taux ET des parts", en: "An overall rate depends on the rates AND the shares"}
+    voix:
+      fr: ["Voici la propriété centrale de cet épisode. On partage l'ensemble en groupes. Chaque groupe a un poids, sa part dans l'ensemble, et un taux, mesuré à l'intérieur du groupe. Le taux total est la moyenne des taux, pondérée par les parts.",
+           "Retiens bien ceci. Un taux total dépend des taux, mais aussi des parts. Démontrons-le au tableau, ligne par ligne."]
+      en: ["Here is the central property of this episode. We split the whole into groups. Each group has a weight, its share of the whole, and a rate, measured inside the group. The overall rate is the mean of the rates, weighted by the shares.",
+           "Remember this well. An overall rate depends on the rates, but also on the shares. Let us prove it on the board, line by line."]
+
+  - type: demonstration
+    sous_titre: {fr: "le taux total, moyenne pondérée", en: "the overall rate, a weighted mean"}
+    enonce: {fr: "À montrer : le taux total est la moyenne des taux, pondérée par les parts.", en: "To prove: overall rate = mean of the rates, weighted by the shares."}
+    lignes:
+      - {tex: 't_i=\dfrac{c_i}{n_i}\quad\Rightarrow\quad c_i=n_i\times t_i', a: [0, 0.35]}
+      - {tex: 'T=\dfrac{1}{n}\times\sum_i c_i=\dfrac{1}{n}\times\sum_i n_i\times t_i', a: [1, 0.05]}
+      - {tex: 'T=\sum_i\dfrac{n_i}{n}\times t_i=\sum_i w_i\times t_i', encadre: true, a: [2, 0.1]}
+      - {tex: '\sum_i w_i=\dfrac{1}{n}\times\sum_i n_i=\dfrac{1}{n}\times n=1', a: [3, 0.05]}
+    bulle: {fr: "c : les cas\nfavorables\ndu groupe", en: "c: favourable\ncases in\nthe group"}
+    a_bulle: [0, 0.4]
+    voix:
+      fr: ["Dans le groupe i, le taux est le nombre de cas favorables divisé par l'effectif du groupe. Le nombre de cas favorables est donc l'effectif du groupe fois son taux.",
+           "Le taux total est le nombre de cas favorables de tous les groupes, divisé par n. On remplace chaque nombre de cas favorables par l'effectif fois le taux.",
+           "On divise chaque terme de la somme par n. Chaque effectif divisé par n est une part. Le taux total est donc la somme des parts fois les taux.",
+           "Enfin, les effectifs des groupes s'additionnent pour donner n. La somme des parts vaut donc un. C'est bien une moyenne pondérée, comme celle de la vidéo sept, avec les parts comme poids."]
+      en: ["In group i, the rate is the number of favourable cases divided by the count of the group. So the number of favourable cases is the count of the group times its rate.",
+           "The overall rate is the number of favourable cases in all the groups, divided by n. We replace each number of favourable cases by the count times the rate.",
+           "We divide each term of the sum by n. Each count divided by n is a share. So the overall rate is the sum of the shares times the rates.",
+           "Finally, the counts of the groups add up to n. So the shares add up to one. It is indeed a weighted mean, like the one in video seven, with the shares as weights."]
+
+  - type: vecto
+    titre: {fr: "EXEMPLE 2.1", en: "EXAMPLE 2.1"}
+    sous_titre: {fr: "le taux total en image", en: "the overall rate in a picture"}
+    animation: mosaique
+    donnees:
+      groupes: [{fr: "motos", en: "motorbikes"}, {fr: "voitures", en: "cars"}]
+      panneaux: [{nom: {fr: "part des clients avec un sinistre", en: "share of customers with a claim"}, effectifs: [80, 120], favorables: [24, 24]}]
+    etapes: [[0, 0.1], [1, 0.0], [2, 0.3]]
+    perso: cubo-explique
+    bulle: {fr: "12 + 12 = 24 %", en: "12 + 12 = 24%"}
+    a_bulle: [2, 0.2]
+    voix:
+      fr: ["Exemple résolu. Dessinons les deux cents clients comme un rectangle. Les motos prennent quarante pour cent de la largeur, et les voitures soixante pour cent.",
+           "La hauteur colorée montre le taux de sinistre. Trente pour cent pour les motos, vingt pour cent pour les voitures. L'aire de chaque morceau est donc sa part multipliée par son taux.",
+           "Zéro virgule quatre fois trente donne douze. Zéro virgule six fois vingt donne douze aussi. Au total, vingt-quatre pour cent. Mets les deux morceaux au même niveau, comme de l'eau, et la hauteur devient vingt-quatre pour cent. C'est bien quarante-huit sinistres divisés par deux cents clients."]
+      en: ["Worked example. Let us draw the two hundred customers as a rectangle. Motorbikes take forty percent of the width, and cars take sixty percent.",
+           "The coloured height shows the claim rate. Thirty percent for motorbikes, twenty percent for cars. So the area of each piece is its share multiplied by its rate.",
+           "Zero point four times thirty gives twelve. Zero point six times twenty gives twelve too. In total, twenty-four percent. Bring the two pieces to the same level, like water, and the height becomes twenty-four percent. It is indeed forty-eight claims divided by two hundred customers."]
+
+  - type: erreur
+    titre: {fr: "ERREUR FRÉQUENTE", en: "COMMON MISTAKE"}
+    bulle: {fr: "En moyenne, 25 !", en: "On average, 25!"}
+    faux: {fr: '\dfrac{30+20}{2}=25\,\%', en: '\dfrac{30+20}{2}=25\%'}
+    explication: {fr: '\text{40 \% de motos, 60 \% de voitures : parts inégales}', en: '\text{40\% motorbikes, 60\% cars: unequal shares}'}
+    cartouche: {fr: "La moyenne simple n'est juste que si les groupes ont la même taille.", en: "The simple mean is only right when the groups have the same size."}
+    correction: {fr: '0{,}4\times 30+0{,}6\times 20=24\,\%', en: '0.4\times 30+0.6\times 20=24\%'}
+    voix:
+      fr: ["Erreur fréquente, faire la moyenne simple des deux taux. Trente plus vingt, divisé par deux, donne vingt-cinq pour cent.",
+           "Mais il y a plus de voitures que de motos, et leur taux compte donc davantage. On pondère par les parts. Zéro virgule quatre fois trente, plus zéro virgule six fois vingt, égale vingt-quatre pour cent."]
+      en: ["A common mistake is taking the simple mean of the two rates. Thirty plus twenty, divided by two, gives twenty-five percent.",
+           "But there are more cars than motorbikes, so their rate counts more. We weight by the shares. Zero point four times thirty, plus zero point six times twenty, equals twenty-four percent."]
+
+  - type: exercice
+    sous_titre: {fr: "exercice 2.1 · application", en: "exercise 2.1 · direct application"}
+    ecriture: main
+    pause: 7
+    enonce:
+      fr: "Retards : 30 élèves sur 120 le matin, 20 sur 80 le soir.\nLe retard est-il lié au moment de la journée ?"
+      en: "Late arrivals: 30 students out of 120 in the morning,\n20 out of 80 in the evening. Is there a link?"
+    lignes:
+      - {largeur: 1200, tex: {fr: '\text{matin :}\ \dfrac{30}{120}=25\,\%\qquad\text{soir :}\ \dfrac{20}{80}=25\,\%', en: '\text{morning:}\ \dfrac{30}{120}=25\%\qquad\text{evening:}\ \dfrac{20}{80}=25\%'}, a: [1, 0.2]}
+      - {largeur: 820, tex: {fr: '\text{effectif sans lien :}\ \dfrac{120\times 50}{200}=30', en: '\text{count without a link:}\ \dfrac{120\times 50}{200}=30'}, a: [2, 0.2]}
+    resultat: {tex: {fr: '\text{pas de lien}', en: '\text{so: no link}'}, a: [3, 0.1]}
+    voix:
+      fr: ["À toi ! Le matin, trente élèves sur cent vingt arrivent en retard. Le soir, vingt élèves sur quatre-vingts. Le retard est-il lié au moment de la journée ? Mets la vidéo sur pause.",
+           "On compare les pourcentages, jamais les effectifs. Le matin, trente divisé par cent vingt égale vingt-cinq pour cent. Le soir, vingt divisé par quatre-vingts égale vingt-cinq pour cent.",
+           "Vérifions avec l'effectif théorique. Cent vingt élèves le matin, fois cinquante retards au total, divisé par deux cents élèves, donne trente. C'est exactement l'effectif observé.",
+           "Il n'y a donc aucun lien dans ce tableau. Il y a plus de retards le matin, mais seulement parce qu'il y a plus d'élèves."]
+      en: ["Your turn! In the morning, thirty students out of one hundred and twenty arrive late. In the evening, twenty students out of eighty. Is being late linked to the time of day? Pause the video.",
+           "We compare the percentages, never the counts. In the morning, thirty divided by one hundred and twenty equals twenty-five percent. In the evening, twenty divided by eighty equals twenty-five percent.",
+           "Let us check with the expected count. One hundred and twenty morning students, times fifty late arrivals in total, divided by two hundred students, gives thirty. It is exactly the observed count.",
+           "So there is no link in this table. There are more late arrivals in the morning, but only because there are more students."]
+
+  - type: exercice
+    sous_titre: {fr: "exercice 2.2 · type examen", en: "exercise 2.2 · exam style"}
+    ecriture: main
+    pause: 8
+    enonce:
+      fr: "Sinistres : 12 % des jeunes, 7 % des seniors.\nJeunes : 60 %, puis 50 % des clients. Taux totaux ?"
+      en: "Claims: 12% of young drivers, 7% of seniors.\nYoung share: 60%, then 50%. Overall rates?"
+    lignes:
+      - {largeur: 1200, tex: {fr: '\text{avant :}\ 0{,}6\times 12+0{,}4\times 7=7{,}2+2{,}8=10\,\%', en: '\text{before:}\ 0.6\times 12+0.4\times 7=7.2+2.8=10\%'}, a: [1, 0.2]}
+      - {largeur: 1200, tex: {fr: '\text{après :}\ 0{,}5\times 12+0{,}5\times 7=6+3{,}5=9{,}5\,\%', en: '\text{after:}\ 0.5\times 12+0.5\times 7=6+3.5=9.5\%'}, a: [2, 0.2]}
+    resultat: {tex: {fr: '-0{,}5\ \text{point}', en: '-0.5\ \text{point}'}, a: [3, 0.1]}
+    voix:
+      fr: ["Exercice de type examen. Dans un portefeuille, douze pour cent des jeunes conducteurs ont un sinistre, contre sept pour cent des seniors. La part des jeunes passe de soixante à cinquante pour cent. Les deux taux, eux, ne changent pas. Calcule le taux total avant, puis après. Mets la vidéo sur pause.",
+           "Avant, zéro virgule six fois douze donne sept virgule deux. Zéro virgule quatre fois sept donne deux virgule huit. La somme vaut dix pour cent.",
+           "Après, zéro virgule cinq fois douze donne six. Zéro virgule cinq fois sept donne trois virgule cinq. La somme vaut neuf virgule cinq pour cent.",
+           "Le taux total baisse d'un demi-point, et pourtant personne ne conduit mieux. Seule la composition du portefeuille a changé. Les actuaires appellent cela un effet de structure, et c'est la clé du paradoxe de Simpson."]
+      en: ["Exam-style exercise. In a portfolio, twelve percent of young drivers have a claim, against seven percent of seniors. The share of young drivers goes from sixty to fifty percent. The two rates do not change. Compute the overall rate before, then after. Pause the video.",
+           "Before, zero point six times twelve gives seven point two. Zero point four times seven gives two point eight. The sum is ten percent.",
+           "After, zero point five times twelve gives six. Zero point five times seven gives three point five. The sum is nine point five percent.",
+           "The overall rate falls by half a point, and yet nobody drives any better. Only the mix of the portfolio has changed. Actuaries call this a mix effect, and it is the key to Simpson's paradox."]
+
+  # ------------------------------------------------------------------ chapitre 3 · paradoxe de Simpson (S3.03)
+  - type: scene
+    titre: {fr: "CHAPITRE 3", en: "CHAPTER 3"}
+    sous_titre: {fr: "le paradoxe de Simpson", en: "Simpson's paradox"}
+    decor: rue-ecole
+    decor_trace: true
+    ambiance: rue-matin
+    profondeur: 24
+    objets: [{nom: loupe, x: 1000, y: 590, hauteur: 260, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: lina-surprise, x: 330, hauteur: 520}]
+    bulles: [{texte: {fr: "Meilleur partout, et pire au total ?", en: "Better everywhere, and worse overall?"}, x: 1340, y: 330, largeur: 460, a: [0, 0.5]}]
+    voix:
+      fr: ["Chapitre trois. Revenons aux deux centres de soutien. Comment Baobab peut-il être meilleur dans chaque groupe, et moins bon au total ?",
+           "Marvette a obtenu le détail des résultats, pour cent élèves dans chaque centre. Certains étaient débutants à l'inscription, et d'autres étaient déjà avancés."]
+      en: ["Chapter three. Back to the two tutoring centres. How can Baobab be better in every group, and worse overall?",
+           "Marvette obtained the detailed results, for one hundred students in each centre. Some were beginners when they enrolled, and others were already advanced."]
+
+  - type: tableau
+    titre: {fr: "EXEMPLE 3.1", en: "EXAMPLE 3.1"}
+    sous_titre: {fr: "Baobab contre Soleil", en: "Baobab against Sunrise"}
+    colonnes: [{fr: "Réussite", en: "Pass rate"}, "Baobab", {fr: "Soleil", en: "Sunrise"}]
+    lignes:
+      - [{fr: "Débutants", en: "Beginners"}, {fr: "40 sur 80 = 50 %", en: "40 of 80 = 50%"}, {fr: "8 sur 20 = 40 %", en: "8 of 20 = 40%"}]
+      - [{fr: "Avancés", en: "Advanced"}, {fr: "18 sur 20 = 90 %", en: "18 of 20 = 90%"}, {fr: "64 sur 80 = 80 %", en: "64 of 80 = 80%"}]
+      - ["Total", {fr: "58 sur 100 = 58 %", en: "58 of 100 = 58%"}, {fr: "72 sur 100 = 72 %", en: "72 of 100 = 72%"}]
+    a_lignes: {0: [0, 0.2], 1: [1, 0.1], 2: [2, 0.1]}
+    surligne:
+      - {cellule: [0, 1], a: [0, 0.9]}
+      - {cellule: [1, 1], a: [1, 0.85]}
+      - {cellule: [2, 2], a: [2, 0.85], couleur: alerte}
+    somme: {colonne: 1, tex: {fr: '58\,\%<72\,\%', en: '58\%<72\%'}, a: [2, 0.88]}
+    bulle: {fr: "L'ordre s'inverse !", en: "The order flips!"}
+    a_bulle: [2, 0.9]
+    perso: marvette-surprise
+    voix:
+      fr: ["Exemple résolu. Chez les débutants, Baobab fait réussir quarante élèves sur quatre-vingts, soit cinquante pour cent. Soleil en fait réussir huit sur vingt, soit quarante pour cent. Avantage Baobab.",
+           "Chez les avancés, Baobab fait réussir dix-huit élèves sur vingt, soit quatre-vingt-dix pour cent. Soleil en fait réussir soixante-quatre sur quatre-vingts, soit quatre-vingts pour cent. Encore un avantage pour Baobab.",
+           "Additionnons maintenant. Quarante plus dix-huit égale cinquante-huit réussites sur cent chez Baobab. Huit plus soixante-quatre égale soixante-douze réussites sur cent chez Soleil. Au total, c'est Soleil qui passe devant."]
+      en: ["Worked example. With beginners, Baobab gets forty students out of eighty to pass, which is fifty percent. Sunrise gets eight out of twenty, which is forty percent. Baobab wins.",
+           "With advanced students, Baobab gets eighteen out of twenty to pass, which is ninety percent. Sunrise gets sixty-four out of eighty, which is eighty percent. Baobab wins again.",
+           "Now let us add up. Forty plus eighteen equals fifty-eight passes out of one hundred at Baobab. Eight plus sixty-four equals seventy-two passes out of one hundred at Sunrise. Overall, Sunrise comes out ahead."]
+
+  - type: definition
+    style: tableau
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "paradoxe de Simpson", en: "Simpson's paradox"}
+    hypotheses:
+      fr: "A a un meilleur taux que B dans chaque groupe, mais un moins bon taux au total.\nVariable de confusion : la variable qui forme les groupes, liée à la fois au choix comparé (A ou B) et au résultat."
+      en: "A has a better rate than B in every group, but a worse overall rate.\nConfounding variable: the variable that forms the groups, linked both to the choice compared (A or B) and to the outcome."
+    formule: {fr: 't_1^A>t_1^B,\quad t_2^A>t_2^B\quad\text{et pourtant}\quad T^A<T^B', en: 't_1^A>t_1^B,\quad t_2^A>t_2^B\quad\text{and yet}\quad T^A<T^B'}
+    lecture: {fr: "L'ordre des taux s'inverse quand on réunit les groupes", en: "The order of the rates flips when the groups are pooled"}
+    voix:
+      fr: ["Définition. Il y a paradoxe de Simpson quand A a un meilleur taux que B dans chaque groupe, mais un moins bon taux au total. La variable qui forme les groupes s'appelle une variable de confusion. Elle est liée à la fois au choix que l'on compare, et au résultat.",
+           "Ici, les groupes sont les niveaux d'entrée. Le niveau est lié au centre, car Baobab accueille surtout des débutants. Et il est lié au résultat, car les avancés réussissent plus souvent. Les deux liens ensemble rendent l'inversion possible."]
+      en: ["Definition. There is a Simpson's paradox when A has a better rate than B in every group, but a worse overall rate. The variable that forms the groups is called a confounding variable. It is linked both to the choice we compare, and to the outcome.",
+           "Here, the groups are the entry levels. The level is linked to the centre, because Baobab mostly takes beginners. And it is linked to the outcome, because advanced students pass more often. Both links together make the reversal possible."]
+
+  - type: vecto
+    titre: {fr: "EXEMPLE 3.2", en: "EXAMPLE 3.2"}
+    sous_titre: {fr: "pourquoi l'ordre s'inverse", en: "why the order flips"}
+    animation: mosaique
+    pleine: true
+    donnees:
+      groupes: [{fr: "débutants", en: "beginners"}, {fr: "avancés", en: "advanced"}]
+      panneaux:
+        - {nom: "Baobab", effectifs: [80, 20], favorables: [40, 18]}
+        - {nom: {fr: "Soleil", en: "Sunrise"}, effectifs: [20, 80], favorables: [8, 64]}
+    etapes: [[0, 0.2], [1, 0.0], [2, 0.1]]
+    voix:
+      fr: ["Voici les deux centres en image. La largeur montre qui s'inscrit. Baobab accueille quatre-vingts pour cent de débutants, et Soleil quatre-vingts pour cent d'avancés.",
+           "La hauteur montre le taux de réussite. Compare les bleus entre eux, cinquante contre quarante. Compare les jaunes entre eux, quatre-vingt-dix contre quatre-vingts. Baobab est plus haut à chaque fois. Mais chez lui, le morceau le plus haut est très étroit.",
+           "On met à niveau. Baobab, zéro virgule huit fois cinquante, plus zéro virgule deux fois quatre-vingt-dix, égale cinquante-huit pour cent. Soleil, zéro virgule deux fois quarante, plus zéro virgule huit fois quatre-vingts, égale soixante-douze pour cent. Soleil ne gagne pas grâce à ses cours. Il gagne grâce à la composition de son public."]
+      en: ["Here are the two centres in a picture. The width shows who enrols. Baobab takes eighty percent beginners, and Sunrise takes eighty percent advanced students.",
+           "The height shows the pass rate. Compare the blue pieces, fifty against forty. Compare the yellow pieces, ninety against eighty. Baobab is higher each time. But at Baobab, the tallest piece is very narrow.",
+           "Now we level. Baobab, zero point eight times fifty, plus zero point two times ninety, equals fifty-eight percent. Sunrise, zero point two times forty, plus zero point eight times eighty, equals seventy-two percent. Sunrise does not win thanks to its lessons. It wins thanks to the mix of its students."]
+
+  - type: vecto
+    titre: {fr: "EXEMPLE 3.3", en: "EXAMPLE 3.3"}
+    sous_titre: {fr: "comparer à armes égales", en: "comparing on equal terms"}
+    animation: simpson_droites
+    pleine: true
+    donnees:
+      groupes: [{fr: "débutants", en: "beginners"}, {fr: "part des avancés parmi les élèves", en: "share of advanced students"}]
+      part_commune: 0.5
+      axe: {min: 30, max: 100, pas: 10}
+      series:
+        - {nom: "Baobab", effectifs: [80, 20], favorables: [40, 18]}
+        - {nom: {fr: "Soleil", en: "Sunrise"}, effectifs: [20, 80], favorables: [8, 64]}
+    etapes: [[0, 0.2], [1, 0.0], [2, 0.1]]
+    voix:
+      fr: ["Traçons le taux total de chaque centre selon la part des avancés. Sans aucun avancé, on lit le taux des débutants. Avec cent pour cent d'avancés, on lit le leur. Entre les deux, la moyenne pondérée avance en ligne droite. La droite de Baobab est toujours dix points au-dessus.",
+           "Mais les deux centres ne sont pas au même endroit. Baobab a vingt pour cent d'avancés, et on lit cinquante-huit. Soleil en a quatre-vingts pour cent, et on lit soixante-douze. On comparait donc deux points placés à des endroits différents.",
+           "Donnons le même public aux deux centres, moitié débutants, moitié avancés. Baobab obtient cinquante plus quatre-vingt-dix, divisé par deux, soit soixante-dix pour cent. Soleil obtient quarante plus quatre-vingts, divisé par deux, soit soixante pour cent. Ce sont des taux standardisés, et Baobab repasse devant."]
+      en: ["Let us plot the overall rate of each centre against the share of advanced students. With no advanced students, we read the rate of beginners. With one hundred percent advanced, we read theirs. In between, the weighted mean moves along a straight line. Baobab's line is always ten points above.",
+           "But the two centres are not at the same place. Baobab has twenty percent advanced students, and we read fifty-eight. Sunrise has eighty percent, and we read seventy-two. So we were comparing two points at different places.",
+           "Let us give both centres the same students, half beginners, half advanced. Baobab gets fifty plus ninety, divided by two, which is seventy percent. Sunrise gets forty plus eighty, divided by two, which is sixty percent. These are standardised rates, and Baobab is ahead again."]
+
+  - type: demonstration
+    sous_titre: {fr: "pourquoi des droites ?", en: "why straight lines?"}
+    enonce: {fr: "x = part des avancés, donc 1 − x = part des débutants. Taux en %.", en: "x = share of advanced students, so 1 − x = share of beginners. Rates in %."}
+    taille: 66
+    lignes:
+      - {tex: {fr: 'T_{\mathrm{Baobab}}=50\times(1-x)+90\times x', en: 'T_{\mathrm{Baobab}}=50\times(1-x)+90\times x'}, a: [1, 0.05]}
+      - {tex: '=50-50\times x+90\times x=50+40\times x', retrait: 60, couleur: jaune, a: [1, 0.45]}
+      - {tex: {fr: 'T_{\mathrm{Soleil}}=40\times(1-x)+80\times x', en: 'T_{\mathrm{Sunrise}}=40\times(1-x)+80\times x'}, a: [2, 0.05]}
+      - {tex: '=40-40\times x+80\times x=40+40\times x', retrait: 60, couleur: bleu, a: [2, 0.4]}
+      - {tex: {fr: 'T_{\mathrm{Baobab}}-T_{\mathrm{Soleil}}=50-40=10', en: 'T_{\mathrm{Baobab}}-T_{\mathrm{Sunrise}}=50-40=10'}, encadre: true, a: [3, 0.1]}
+    largeur_croquis: 330
+    croquis:
+      - {forme: axes, a: [0, 0.4]}
+      - {forme: segment, de: [0, 45], vers: [95, 92], couleur: jaune, a: [1, 0.75]}
+      - {forme: segment, de: [0, 22], vers: [95, 69], couleur: bleu, a: [2, 0.75]}
+      - {forme: fleche, de: [48, 48], vers: [48, 66], a: [3, 0.5]}
+      - {forme: texte, texte: {fr: "10 points", en: "10 points"}, position: [74, 40], a: [3, 0.6]}
+    perso: john-presente
+    voix:
+      fr: ["Pourquoi obtient-on des droites ? Appelons x la part des avancés. La part des débutants est alors un moins x.",
+           "Pour Baobab, le taux total vaut cinquante fois un moins x, plus quatre-vingt-dix fois x. On développe, puis on regroupe les termes en x. Il reste cinquante plus quarante fois x. C'est l'équation d'une droite.",
+           "Pour Soleil, on fait le même calcul. Quarante fois un moins x, plus quatre-vingts fois x, égale quarante plus quarante fois x. C'est une droite de même pente.",
+           "On soustrait, et les termes en x disparaissent. L'écart vaut dix points, quelle que soit la part des avancés. Les deux droites sont donc parallèles."]
+      en: ["Why do we get straight lines? Let us call x the share of advanced students. The share of beginners is then one minus x.",
+           "For Baobab, the overall rate is fifty times one minus x, plus ninety times x. We expand, then we group the terms in x. We are left with fifty plus forty times x. This is the equation of a straight line.",
+           "For Sunrise, we do the same calculation. Forty times one minus x, plus eighty times x, equals forty plus forty times x. It is a straight line with the same slope.",
+           "We subtract, and the terms in x disappear. The gap is ten points, whatever the share of advanced students. So the two lines are parallel."]
+
+  - type: demonstration
+    sous_titre: {fr: "mêmes parts : aucune inversion", en: "same shares: no reversal"}
+    enonce: {fr: "Mêmes parts w et 1 − w partout. A est meilleur dans chaque groupe.", en: "Same shares w and 1 − w in both centres. A is better in every group."}
+    taille: 66
+    lignes:
+      - {tex: 'T^A=w\times t_1^A+(1-w)\times t_2^A', a: [0, 0.55]}
+      - {tex: 'T^B=w\times t_1^B+(1-w)\times t_2^B', a: [0, 0.8]}
+      - {tex: 'T^A-T^B=w\times t_1^A-w\times t_1^B+(1-w)\times t_2^A-(1-w)\times t_2^B', a: [1, 0.05]}
+      - {tex: 'T^A-T^B=w\times(t_1^A-t_1^B)+(1-w)\times(t_2^A-t_2^B)', couleur: jaune, a: [1, 0.55]}
+      - {tex: 't_1^A-t_1^B>0\qquad t_2^A-t_2^B>0\qquad w\geq 0\qquad 1-w\geq 0', a: [2, 0.1]}
+      - {tex: 'T^A-T^B>0', encadre: true, a: [3, 0.45]}
+    voix:
+      fr: ["Démontrons que l'inversion est impossible si les parts sont les mêmes. Le premier groupe a la part w dans les deux centres, et le second a la part un moins w. On écrit les deux taux totaux.",
+           "On soustrait, terme à terme. Puis on met chaque part en facteur. La différence des totaux est donc la moyenne pondérée des deux différences.",
+           "Or, A est meilleur dans chaque groupe. Les deux différences sont strictement positives, et les parts ne sont jamais négatives.",
+           "De plus, les deux parts ont pour somme un, donc l'une au moins n'est pas nulle. La différence totale est donc strictement positive. Avec les mêmes parts, celui qui gagne partout gagne aussi au total."]
+      en: ["Let us prove that a reversal is impossible if the shares are the same. The first group has the share w in both centres, and the second has the share one minus w. We write the two overall rates.",
+           "We subtract, term by term. Then we factor out each share. So the difference of the totals is the weighted mean of the two differences.",
+           "Now, A is better in every group. Both differences are strictly positive, and the shares are never negative.",
+           "Moreover, the two shares add up to one, so at least one of them is not zero. So the overall difference is strictly positive. With the same shares, whoever wins everywhere also wins overall."]
+
+  - type: tableau
+    titre: {fr: "CAS RÉEL", en: "REAL CASE"}
+    sous_titre: {fr: "les admissions de Berkeley, 1973", en: "Berkeley admissions, 1973"}
+    taille: 52
+    colonnes: [{fr: "Candidats", en: "Applicants"}, {fr: "Nombre", en: "Number"}, {fr: "Admis", en: "Admitted"}]
+    lignes:
+      - [{fr: "Hommes", en: "Men"}, {fr: "8 442", en: "8,442"}, {fr: "44 %", en: "44%"}]
+      - [{fr: "Femmes", en: "Women"}, {fr: "4 321", en: "4,321"}, {fr: "35 %", en: "35%"}]
+    a_lignes: {0: [0, 0.4], 1: [0, 0.7]}
+    cartouche: {fr: "Source : Bickel, Hammel et O'Connell, Science, 1975", en: "Source: Bickel, Hammel and O'Connell, Science, 1975"}
+    a_cartouche: [0, 0.9]
+    bulle: {fr: "Et le\ndétail ?", en: "And the\ndetail?"}
+    a_bulle: [1, 0.1]
+    perso: andrea-reflechie
+    voix:
+      fr: ["Voici un cas réel célèbre. En mille neuf cent soixante-treize, l'université de Berkeley, en Californie, admet quarante-quatre pour cent des candidats hommes, et seulement trente-cinq pour cent des candidates femmes.",
+           "Des chercheurs ont repris les données, département par département. Le désavantage des femmes disparaît, et on trouve même un léger avantage en leur faveur. Pourquoi ? Elles demandaient plus souvent des départements très sélectifs, où presque tout le monde est refusé.",
+           "Attention à la conclusion. Cela ne prouve pas que tout était juste. Il reste une autre question, pourquoi les candidatures étaient-elles réparties ainsi ? Un tableau répond seulement à la question qu'on lui pose."]
+      en: ["Here is a famous real case. In nineteen seventy-three, the university of Berkeley, in California, admitted forty-four percent of the men who applied, and only thirty-five percent of the women who applied.",
+           "Researchers went back to the data, department by department. The disadvantage of women disappears, and there is even a small advantage in their favour. Why? They applied more often to very selective departments, where almost everyone is refused.",
+           "Be careful with the conclusion. It does not prove that everything was fair. Another question remains, why were the applications distributed this way? A table only answers the question we ask it."]
+
+  - type: definition
+    style: tableau
+    titre: {fr: "MÉTHODE", en: "METHOD"}
+    sous_titre: {fr: "regarder le total ou le détail ?", en: "look at the total or the detail?"}
+    hypotheses:
+      fr: "1. La variable est fixée avant le choix, comme le niveau d'entrée : on compare dans chaque groupe.\n2. La variable est une conséquence du choix : on ne découpe pas selon elle.\n3. Pour un seul chiffre par centre : les mêmes parts pour tous."
+      en: "1. The variable is set before the choice, like the entry level: compare inside each group.\n2. The variable is a consequence of the choice: do not split by it.\n3. For one single figure per centre: the same shares for all."
+    formule: {fr: 'T^{*}=\sum_i w_i\times t_i\quad\text{(mêmes parts }w_i\text{)}', en: 'T^{*}=\sum_i w_i\times t_i\quad\text{(same shares }w_i\text{)}'}
+    lecture: {fr: "Taux standardisé : les mêmes poids pour tout le monde", en: "Standardised rate: the same weights for everyone"}
+    taille_texte: 42
+    voix:
+      fr: ["Alors, faut-il croire le total ou le détail ? Demande-toi quand la variable est fixée. Si elle est fixée avant le choix, et qu'elle influence le résultat, comme le niveau à l'inscription, on compare dans chaque groupe. Mais si elle est une conséquence du choix, on ne découpe pas selon elle. Par exemple, les heures de travail gagnées grâce au centre font partie de son effet.",
+           "Et si tu veux un seul chiffre par centre, calcule un taux standardisé, avec les mêmes parts pour tout le monde. Reste prudent malgré tout. Sans tirage au sort, une autre variable de confusion peut toujours se cacher derrière les chiffres."]
+      en: ["So, should we trust the total or the detail? Ask yourself when the variable is set. If it is set before the choice, and it influences the outcome, like the level at enrolment, we compare inside each group. But if it is a consequence of the choice, we do not split by it. For example, the extra hours of study gained thanks to the centre are part of its effect.",
+           "And if you want one single figure per centre, compute a standardised rate, with the same shares for everyone. Stay careful all the same. Without random assignment, another confounding variable can always hide behind the figures."]
+
+  - type: erreur
+    titre: {fr: "ERREUR FRÉQUENTE", en: "COMMON MISTAKE"}
+    bulle: {fr: "Soleil est meilleur !", en: "Sunrise is better!"}
+    faux: {fr: '72\,\%>58\,\%\ \Rightarrow\ \text{Soleil}', en: '72\%>58\%\ \Rightarrow\ \text{Sunrise}'}
+    explication: {fr: '\text{publics différents : 80 \% d’avancés contre 20 \%}', en: '\text{different students: 80\% advanced against 20\%}'}
+    cartouche: {fr: "Avant de comparer deux totaux, compare la composition des groupes.", en: "Before comparing two totals, compare the mix of the groups."}
+    correction: {fr: '50>40\ \ \text{et}\ \ 90>80\ \Rightarrow\ \text{Baobab}', en: '50>40\ \ \text{and}\ \ 90>80\ \Rightarrow\ \text{Baobab}'}
+    voix:
+      fr: ["Erreur fréquente, comparer deux totaux sans regarder leur composition. Soixante-douze contre cinquante-huit, et Lina s'inscrit chez Soleil.",
+           "Mais les deux centres n'ont pas les mêmes élèves. Lina connaît son niveau. Si elle est débutante, Baobab affiche cinquante contre quarante. Si elle est avancée, quatre-vingt-dix contre quatre-vingts. Dans les deux cas, les chiffres penchent pour Baobab."]
+      en: ["A common mistake is comparing two totals without looking at their mix. Seventy-two against fifty-eight, and Lina enrols at Sunrise.",
+           "But the two centres do not have the same students. Lina knows her own level. If she is a beginner, Baobab shows fifty against forty. If she is advanced, ninety against eighty. In both cases, the figures favour Baobab."]
+
+  - type: qcm
+    sous_titre: {fr: "exercice 3.1 · intermédiaire", en: "exercise 3.1 · intermediate"}
+    pause: 7
+    enonce:
+      fr: "Le traitement A guérit plus que B chez les jeunes, et plus que B chez les âgés. Les deux traitements ont été donnés à 70 % de jeunes et 30 % d'âgés. Que peut-on dire des taux de guérison totaux ?"
+      en: "Treatment A cures more than B among the young, and more than B among the old. Both treatments were given to 70% young and 30% old patients. What can we say about the overall cure rates?"
+    choix:
+      - {fr: "A a le meilleur taux total, c'est certain", en: "A has the better overall rate, for certain"}
+      - {fr: "B peut avoir le meilleur taux total", en: "B may have the better overall rate"}
+      - {fr: "On ne peut rien dire sans les effectifs", en: "Nothing can be said without the counts"}
+    bonne: 0
+    barrer: [{choix: 1, a: [1, 0.6]}, {choix: 2, a: [2, 0.2]}]
+    a_bonne: [2, 0.7]
+    voix:
+      fr: ["À toi ! Le traitement A guérit plus que le traitement B chez les jeunes, et aussi chez les personnes âgées. Les deux traitements ont été donnés à soixante-dix pour cent de jeunes et trente pour cent de personnes âgées. Que peut-on dire des taux de guérison totaux ? Mets la vidéo sur pause.",
+           "Les parts sont les mêmes pour A et pour B. Notre démonstration s'applique, l'inversion est donc impossible, et la réponse B est fausse.",
+           "La réponse C est fausse aussi. Les parts suffisent, on n'a pas besoin des effectifs. La bonne réponse est A. Avec les mêmes parts, celui qui gagne dans chaque groupe gagne au total."]
+      en: ["Your turn! Treatment A cures more than treatment B among the young, and also among the old. Both treatments were given to seventy percent young patients and thirty percent old patients. What can we say about the overall cure rates? Pause the video.",
+           "The shares are the same for A and for B. Our proof applies, so a reversal is impossible, and answer B is wrong.",
+           "Answer C is wrong too. The shares are enough, we do not need the counts. The right answer is A. With the same shares, whoever wins in every group wins overall."]
+
+  # ------------------------------------------------------------------ exercice de synthèse
+  - type: tableau
+    titre: {fr: "EXERCICE DE SYNTHÈSE", en: "FINAL EXERCISE"}
+    sous_titre: {fr: "type examen", en: "exam style"}
+    pause: 10
+    colonnes: [{fr: "Dossiers à temps", en: "Files on time"}, {fr: "Nord", en: "North"}, {fr: "% Nord", en: "% North"}, {fr: "Sud", en: "South"}, {fr: "% Sud", en: "% South"}]
+    lignes:
+      - [{fr: "Simples", en: "Simple"}, {fr: "45 sur 50", en: "45 of 50"}, {fr: "90 %", en: "90%"}, {fr: "128 sur 160", en: "128 of 160"}, {fr: "80 %", en: "80%"}]
+      - [{fr: "Complexes", en: "Complex"}, {fr: "60 sur 150", en: "60 of 150"}, {fr: "40 %", en: "40%"}, {fr: "12 sur 40", en: "12 of 40"}, {fr: "30 %", en: "30%"}]
+      - ["Total", {fr: "105 sur 200", en: "105 of 200"}, {fr: "52,5 %", en: "52.5%"}, {fr: "140 sur 200", en: "140 of 200"}, {fr: "70 %", en: "70%"}]
+    a_lignes: {0: [0, 0.3], 1: [0, 0.45], 2: [0, 0.6]}
+    reponses: [2, 4]
+    a_reponses: {0: [1, 0.5], 1: [2, 0.5], 2: [3, 0.3]}
+    cartouche: {fr: "Taux ? Quelle agence est la meilleure ? Taux standardisé, moitié-moitié ?", en: "Rates? Which branch is better? Standardised rate, half and half?"}
+    a_cartouche: [0, 0.7]
+    perso: john-tablette
+    voix:
+      fr: ["Voici la question d'examen annoncée au début. L'entreprise fictive Actu-Basics Assurance compare deux agences. On compte les dossiers réglés à temps, sur deux cents dossiers par agence. Les effectifs sont à l'écran. Calcule les six pourcentages. Dis quelle agence travaille le mieux. Puis calcule un taux standardisé, avec une moitié de dossiers simples et une moitié de dossiers complexes. Mets la vidéo sur pause.",
+           "Dossiers simples. Au nord, quarante-cinq divisé par cinquante égale quatre-vingt-dix pour cent. Au sud, cent vingt-huit divisé par cent soixante égale quatre-vingts pour cent.",
+           "Dossiers complexes. Au nord, soixante divisé par cent cinquante égale quarante pour cent. Au sud, douze divisé par quarante égale trente pour cent.",
+           "Au total, cent cinq divisé par deux cents égale cinquante-deux virgule cinq pour cent au nord. Au sud, cent quarante divisé par deux cents égale soixante-dix pour cent. Le nord gagne sur chaque type de dossier, et perd au total. C'est un paradoxe de Simpson."]
+      en: ["Here is the exam question announced at the start. The fictional company Actu-Basics Insurance compares two branches. We count the files settled on time, out of two hundred files per branch. The counts are on screen. Compute the six percentages. Say which branch works better. Then compute a standardised rate, with half simple files and half complex files. Pause the video.",
+           "Simple files. In the north, forty-five divided by fifty equals ninety percent. In the south, one hundred and twenty-eight divided by one hundred and sixty equals eighty percent.",
+           "Complex files. In the north, sixty divided by one hundred and fifty equals forty percent. In the south, twelve divided by forty equals thirty percent.",
+           "Overall, one hundred and five divided by two hundred equals fifty-two point five percent in the north. In the south, one hundred and forty divided by two hundred equals seventy percent. The north wins on each type of file, and loses overall. It is a Simpson's paradox."]
+
+  - type: calcul
+    titre: {fr: "CORRECTION", en: "SOLUTION"}
+    sous_titre: {fr: "le taux standardisé", en: "the standardised rate"}
+    ecriture: main
+    cartouche: {fr: "Dossiers complexes : 75 % au nord, 20 % au sud.", en: "Complex files: 75% in the north, 20% in the south."}
+    lignes:
+      - {largeur: 1200, tex: {fr: '\text{Nord :}\ 0{,}5\times 90+0{,}5\times 40=45+20=65\,\%', en: '\text{North:}\ 0.5\times 90+0.5\times 40=45+20=65\%'}, a: [1, 0.2]}
+      - {largeur: 1200, tex: {fr: '\text{Sud :}\ 0{,}5\times 80+0{,}5\times 30=40+15=55\,\%', en: '\text{South:}\ 0.5\times 80+0.5\times 30=40+15=55\%'}, a: [2, 0.1]}
+    resultat: {tex: {fr: '65\,\%>55\,\%', en: '65\%>55\%'}, a: [2, 0.6]}
+    voix:
+      fr: ["D'où vient l'inversion ? Au nord, cent cinquante dossiers sur deux cents sont complexes, soit soixante-quinze pour cent. Au sud, quarante sur deux cents, soit vingt pour cent. Le nord reçoit surtout le travail difficile.",
+           "Donnons les mêmes parts aux deux agences. Au nord, zéro virgule cinq fois quatre-vingt-dix donne quarante-cinq. Zéro virgule cinq fois quarante donne vingt. La somme vaut soixante-cinq pour cent.",
+           "Au sud, quarante plus quinze égale cinquante-cinq pour cent. À dossiers comparables, l'agence du nord règle plus de dossiers à temps. Récompenser le sud sur son total serait une erreur."]
+      en: ["Where does the reversal come from? In the north, one hundred and fifty files out of two hundred are complex, which is seventy-five percent. In the south, forty out of two hundred, which is twenty percent. The north mostly receives the difficult work.",
+           "Let us give both branches the same shares. In the north, zero point five times ninety gives forty-five. Zero point five times forty gives twenty. The sum is sixty-five percent.",
+           "In the south, forty plus fifteen equals fifty-five percent. With comparable files, the northern branch settles more files on time. Rewarding the south for its overall rate would be a mistake."]
+
+  # ------------------------------------------------------------------ clôture
+  - type: scene
+    titre: {fr: "RÉSUMÉ", en: "SUMMARY"}
+    x_liste: 640
+    liste:
+      - {texte: {fr: "Ligne, colonne, total : parmi qui ?", en: "Row, column, total: among whom?"}, a: [0, 0.2]}
+      - {texte: {fr: "Lien : les pourcentages en ligne diffèrent", en: "Link: the row percentages differ"}, a: [1, 0.05]}
+      - {texte: {fr: "Taux total : moyenne pondérée par les parts", en: "Overall rate: mean weighted by the shares"}, a: [1, 0.5]}
+      - {texte: {fr: "Simpson : comparer avec les mêmes parts", en: "Simpson: compare with the same shares"}, a: [2, 0.1]}
+    persos: [{nom: lina-joie, x: 330, hauteur: 520}]
+    voix:
+      fr: ["Résumons. Dans un tableau croisé, une case donne trois pourcentages, en ligne, en colonne et du total. Demande-toi toujours, parmi qui ?",
+           "Deux variables sont liées si les pourcentages en ligne changent d'une ligne à l'autre. Et un taux total est la moyenne des taux de chaque groupe, pondérée par les parts des groupes.",
+           "Quand les parts sont très différentes, l'ordre peut s'inverser au total. C'est le paradoxe de Simpson. On compare alors dans chaque groupe, ou avec un taux standardisé."]
+      en: ["Let us sum up. In a contingency table, one cell gives three percentages, by row, by column and of the total. Always ask yourself, among whom?",
+           "Two variables are linked if the row percentages change from one row to another. And an overall rate is the mean of the rates of each group, weighted by the shares of the groups.",
+           "When the shares are very different, the order can flip in the total. That is Simpson's paradox. We then compare inside each group, or with a standardised rate."]
+
+  - type: retenir
+    bruitages: [{nom: jingle, a: [2, 1.0, 0.4], volume: 2.5}]
+    pause_fin: 3.0
+    formule: 'T=w_1\times t_1+w_2\times t_2'
+    phrase:
+      fr: "Avant de comparer deux totaux, regarde de quoi ils sont faits."
+      en: "Before comparing two totals, look at what they are made of."
+    bulle: {fr: "Ta réponse en commentaire !", en: "Your answer in the comments!"}
+    suite: {fr: "Vidéo 12 : Outils de calcul 2, droites, puissances, exponentielle et logarithme", en: "Video 12: Math tools 2, lines, powers, exponentials and logarithms"}
+    voix:
+      fr: ["À retenir, un taux total mélange les taux et les parts. Avant de comparer deux totaux, regarde de quoi ils sont faits.",
+           "Et toi, voici ta question. As-tu déjà vu un classement d'écoles ou d'hôpitaux qui oubliait de dire qui ils accueillent ? Raconte-le en commentaire ! Si cet épisode t'a aidé, clique sur j'aime, partage la vidéo et abonne-toi pour suivre le parcours statistique.",
+           "Merci d'avoir suivi cet épisode, et bravo d'être allé jusqu'au bout ! Dans la prochaine vidéo, on prépare de nouveaux outils de calcul, les droites, les puissances, l'exponentielle et le logarithme. À très bientôt !"]
+      en: ["Key takeaway, an overall rate mixes the rates and the shares. Before comparing two totals, look at what they are made of.",
+           "Now here is your question. Have you ever seen a ranking of schools or hospitals that forgot to say who they take in? Tell us in the comments! If this episode helped you, like the video, share it and subscribe to follow the statistics path.",
+           "Thanks for watching this episode, and well done for making it to the end! In the next video, we prepare new math tools, lines, powers, exponentials and logarithms. See you very soon!"]
+
+verifier:
+  - {expression: "24 + 56", attendu: 80, libelle: "Ex. 1.1 : motos"}
+  - {expression: "24 + 96", attendu: 120, libelle: "Ex. 1.1 : voitures"}
+  - {expression: "56 + 96", attendu: 152, libelle: "Ex. 1.1 : sans sinistre"}
+  - {expression: "24 / 80 * 100", attendu: 30, tolerance: 0.000001, libelle: "Ex. 1.2 : ligne"}
+  - {expression: "24 / 48 * 100", attendu: 50, tolerance: 0.000001, libelle: "Ex. 1.2 : colonne"}
+  - {expression: "24 / 200 * 100", attendu: 12, tolerance: 0.000001, libelle: "Ex. 1.2 : total"}
+  - {expression: "45 / (45 + 30) * 100", attendu: 60, tolerance: 0.000001, libelle: "Exercice 1.1 : seconde"}
+  - {expression: "45 / (45 + 80) * 100", attendu: 36, tolerance: 0.000001, libelle: "Exercice 1.1 : terminale"}
+  - {expression: "90 / 200 * 100", attendu: 45, tolerance: 0.000001, libelle: "Exercice 1.1 : total"}
+  - {expression: "45 / (45 + 18) * 100", attendu: 71.43, tolerance: 0.01, libelle: "Exercice 1.2 : bonne réponse"}
+  - {expression: "45 / 300 * 100", attendu: 15, tolerance: 0.000001, libelle: "Exercice 1.2 : réponse A"}
+  - {expression: "45 / 180 * 100", attendu: 25, tolerance: 0.000001, libelle: "Exercice 1.2 : réponse B"}
+  - {expression: "180 / 300 * 100", attendu: 60, tolerance: 0.000001, libelle: "Exercice 1.2 : réponse C"}
+  - {expression: "24 / 120 * 100", attendu: 20, tolerance: 0.000001, libelle: "Ex. 2.1 : taux des voitures"}
+  - {expression: "0.4 * 30 + 0.6 * 20", attendu: 24, tolerance: 0.000001, libelle: "Ex. 2.1 : taux total pondéré"}
+  - {expression: "48 / 200 * 100", attendu: 24, tolerance: 0.000001, libelle: "Ex. 2.1 : taux total direct"}
+  - {expression: "120 * 50 / 200", attendu: 30, tolerance: 0.000001, libelle: "Exercice 2.1 : effectif sans lien"}
+  - {expression: "30 / 120 - 20 / 80", attendu: 0, tolerance: 0.000001, libelle: "Exercice 2.1 : taux égaux"}
+  - {expression: "0.6 * 12 + 0.4 * 7", attendu: 10, tolerance: 0.000001, libelle: "Exercice 2.2 : avant"}
+  - {expression: "0.5 * 12 + 0.5 * 7", attendu: 9.5, tolerance: 0.000001, libelle: "Exercice 2.2 : après"}
+  - {expression: "0.8 * 50 + 0.2 * 90", attendu: 58, tolerance: 0.000001, libelle: "Ex. 3.2 : Baobab"}
+  - {expression: "0.2 * 40 + 0.8 * 80", attendu: 72, tolerance: 0.000001, libelle: "Ex. 3.2 : Soleil"}
+  - {expression: "18 / 20 * 100", attendu: 90, tolerance: 0.000001, libelle: "Ex. 3.1 : Baobab, avancés"}
+  - {expression: "64 / 80 * 100", attendu: 80, tolerance: 0.000001, libelle: "Ex. 3.1 : Soleil, avancés"}
+  - {expression: "(50 + 90) / 2", attendu: 70, tolerance: 0.000001, libelle: "Ex. 3.3 : Baobab standardisé"}
+  - {expression: "(40 + 80) / 2", attendu: 60, tolerance: 0.000001, libelle: "Ex. 3.3 : Soleil standardisé"}
+  - {expression: "45 / 50 * 100", attendu: 90, tolerance: 0.000001, libelle: "Synthèse : Nord, simples"}
+  - {expression: "60 / 150 * 100", attendu: 40, tolerance: 0.000001, libelle: "Synthèse : Nord, complexes"}
+  - {expression: "128 / 160 * 100", attendu: 80, tolerance: 0.000001, libelle: "Synthèse : Sud, simples"}
+  - {expression: "12 / 40 * 100", attendu: 30, tolerance: 0.000001, libelle: "Synthèse : Sud, complexes"}
+  - {expression: "(45 + 60) / 200 * 100", attendu: 52.5, tolerance: 0.000001, libelle: "Synthèse : Nord, total"}
+  - {expression: "(128 + 12) / 200 * 100", attendu: 70, tolerance: 0.000001, libelle: "Synthèse : Sud, total"}
+  - {expression: "0.5 * 90 + 0.5 * 40", attendu: 65, tolerance: 0.000001, libelle: "Synthèse : Nord standardisé"}
+  - {expression: "0.5 * 80 + 0.5 * 30", attendu: 55, tolerance: 0.000001, libelle: "Synthèse : Sud standardisé"}
+  - {expression: "50 + 40 * 0.2", attendu: 58, tolerance: 0.000001, libelle: "Droite de Baobab en x = 0,2"}
+  - {expression: "40 + 40 * 0.8", attendu: 72, tolerance: 0.000001, libelle: "Droite de Soleil en x = 0,8"}
+  - {expression: "(50 * (1 - 0.37) + 90 * 0.37) - (40 * (1 - 0.37) + 80 * 0.37)", attendu: 10, tolerance: 0.000001, libelle: "Écart constant des deux droites"}
+  - {expression: "24 / 80 * 80 / 200 + 24 / 120 * 120 / 200", attendu: 0.24, tolerance: 0.000001, libelle: "Taux total, somme des parts fois les taux"}

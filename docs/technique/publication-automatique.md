@@ -70,7 +70,7 @@ Aucun mot de passe n'est donné à Claude. Les jetons se collent dans GitHub, da
    `https://www.googleapis.com/auth/youtube.upload https://www.googleapis.com/auth/youtube.force-ssl`
    → **Authorize APIs** → choisir la chaîne française **@actu_basics_fr** → **Exchange authorization code for tokens**
    → copier le **Refresh token** → secret `YOUTUBE_FR_REFRESH_TOKEN`.
-   Recommencer pour @actu_basics_en (`YOUTUBE_EN_REFRESH_TOKEN`) et la chaîne Excel @actu_basics_excel (`YOUTUBE_EXCEL_REFRESH_TOKEN`), et la chaîne d'anglais de JG @JGsLearningEnglish (`YOUTUBE_ANGLAIS_REFRESH_TOKEN`, compte `youtube_anglais`), en cliquant une seule fois sur « Exchange » (un code ne sert qu'une fois). Contrôle : « Robot de publication » → Run workflow → « Vérifier les accès » affiche la chaîne derrière chaque jeton (DEC-095).
+   Recommencer pour @actu_basics_en (`YOUTUBE_EN_REFRESH_TOKEN`) et la chaîne Excel @actu_basics_excel (`YOUTUBE_EXCEL_REFRESH_TOKEN`), et la chaîne d'anglais de JG @JGsLearningEnglish (`YOUTUBE_ANGLAIS_REFRESH_TOKEN`, compte `youtube_anglais`), et la chaîne HumanKind Rising (`YOUTUBE_HUMANKIND_REFRESH_TOKEN`, compte `youtube_humankind`, 20/12), en cliquant une seule fois sur « Exchange » (un code ne sert qu'une fois). Contrôle : « Robot de publication » → Run workflow → « Vérifier les accès » affiche la chaîne derrière chaque jeton (DEC-095).
 6. Vérifier chaque chaîne par téléphone (https://www.youtube.com/verify) : vidéos de plus de 15 min et miniatures.
 7. **Audit** : formulaire « YouTube API Services – Audit and Quota Extension »
    (https://support.google.com/youtube/contact/yt_api_form). Réponses types : outil interne qui
@@ -136,3 +136,8 @@ serait fait, sans rien publier.
 - Fichiers d'une version GitHub : 2 Gio au plus chacun.
 - Code : `outils/publication/` (tests : `python -m pytest outils/publication/tests`),
   flux `.github/workflows/publication.yml` et `publication-validation.yml`.
+
+## Retraits planifiés et relance (26/12/2026)
+
+- **Retraits planifiés** : `publication/suppressions/planifiees.yaml` liste des fichiers de suppression avec une fenêtre (`a_partir_de`, `jusqu_a`, en UTC). Chaque passage du robot, avant les envois, applique ceux dont la fenêtre est ouverte, jusqu'à réussite, une seule fois par vidéo (état dans la version brouillon `etat-suppressions-planifiees`, à ne jamais publier ni supprimer). Un retrait prévu au retour du quota YouTube (9 h, Bruxelles) ne dépend donc plus d'une session Claude.
+- **Relance** : `publication-relance.yml` passe à d'autres minutes (3, 18, 33, 48) et relance le robot si aucun passage n'a commencé depuis 25 minutes (le 26/12, les horaires de GitHub ont sauté le robot de 4 h 26 à 10 h 54).

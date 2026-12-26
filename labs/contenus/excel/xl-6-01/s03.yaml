@@ -1,0 +1,134 @@
+# Séance 03 du module E6.01 (Power Query), Parcours Excel (25/12/2026).
+# Suit la leçon 3 du Niveau 6 du dépôt Actu-Basics-Excel (video-production/level-6/N6-power-query/), avec des questions neuves sur les fichiers d'exercice du Niveau 6.
+# Exemple fictif : Actu-Basics Assurance, une entreprise fictive. Les chiffres sont recalculés par tests/test_parcours_seances.py.
+id: xl-6-01/s03
+module: xl-6-01
+titre: Dépivoter et pivoter
+en: Unpivot and pivot
+duree: 15
+etapes:
+- type: rappel
+  titre: Le rappel
+  minutes: 6
+  blocs:
+  - p: '<b>Définition.</b> Une table est au <b>format long</b> quand chaque ligne contient une seule observation et chaque colonne une seule variable. <b>Dépivoter</b> <i>(Unpivot)</i> transforme des colonnes en lignes : les en-têtes Janv, Févr et Mars deviennent les valeurs d''une nouvelle colonne, le mois. <b>Pivoter</b> <i>(Pivot)</i> fait l''inverse : les valeurs d''une colonne deviennent des en-têtes, avec une agrégation, par exemple une somme.'
+  - p: 'En clair : on sélectionne les colonnes fixes (ici Produit), puis <b>Dépivoter les autres colonnes</b>. Power Query crée Attribut et Valeur, qu''on renomme Mois et Prime. Attention : une case vide ne produit aucune ligne. Pour résumer ensuite la table longue, on utilise <b>Regrouper par</b> <i>(Group By)</i>.'
+  - p: <b>Exemple.</b> Une table de 3 produits sur 3 mois, avec 2 cases vides, donne $3 \times 3 - 2 = 7$ lignes après dépivotage.
+  - note: 'Erreur fréquente : sélectionner les colonnes des mois et choisir Dépivoter les colonnes. Le mois d''avril, ajouté plus tard, resterait une colonne ; Dépivoter les autres colonnes, appliqué à Produit, prend tous les mois, présents et à venir.'
+  - sources:
+    - titre: Parcours Excel, Niveau 6, leçon 3. Dépivoter et pivoter
+      detail: Vidéo et fiche-résumé du Niveau 6, Power Query
+- type: quiz
+  titre: Vérifie
+  minutes: 3
+  intro: Quatre questions. Réponds sans relire le rappel.
+  questions:
+  - q: Pour transformer les colonnes Janv, Févr et Mars en une colonne Mois, tu sélectionnes Produit puis…
+    options:
+    - Dépivoter les autres colonnes
+    - Pivoter la colonne
+    - Transposer
+    reponse: 0
+    pourquoi:
+      rappel: Dépivoter fait passer des colonnes en lignes ; on garde fixe la colonne Produit.
+      formule: \text{Janv, Févr, Mars} \to \text{Mois}
+      exemple: Power Query crée Attribut (le mois) et Valeur (la prime).
+      piege: Pivoter fait l'inverse ; Transposer échange lignes et colonnes sans créer de format long.
+  - q: Une table de 4 produits sur 3 mois a 1 case vide. Combien de lignes après dépivotage ?
+    options:
+    - '11'
+    - '12'
+    - '7'
+    reponse: 0
+    pourquoi:
+      rappel: 'Une ligne par case remplie : la case vide ne produit rien.'
+      formule: 4 \times 3 - 1 = 11
+      exemple: Chaque produit donne une ligne par mois où il a une prime.
+      piege: 12 compte la case vide ; 7 additionne 4 et 3 au lieu de les multiplier.
+  - q: Après dépivotage, tu veux le total des primes par mois. Quel outil ?
+    options:
+    - Regrouper par Mois, Somme de Prime
+    - Supprimer les doublons sur Mois
+    - Fractionner la colonne Mois
+    reponse: 0
+    pourquoi:
+      rappel: Regrouper par résume une table longue, comme un tableau croisé.
+      formule: \text{1 ligne par mois}
+      exemple: 'Tu obtiens trois lignes : Janv, Févr et Mars, avec leur somme.'
+      piege: Supprimer les doublons garderait une prime par mois et perdrait les autres.
+  - q: Tu renommes Attribut et Valeur. En quoi ?
+    options:
+    - Mois et Prime
+    - Produit et Mois
+    - Rien, on les garde
+    reponse: 0
+    pourquoi:
+      rappel: Attribut reçoit les anciens en-têtes, Valeur les nombres des cases.
+      formule: \text{Attribut} \to \text{Mois}
+      exemple: La colonne Mois contient alors Janv, Févr ou Mars.
+      piege: Garder Attribut et Valeur rend le rapport illisible pour le lecteur.
+- type: calcul
+  titre: À la main
+  minutes: 5
+  intro: 'Actu-Basics Assurance, une entreprise fictive, a résumé ses primes du premier trimestre dans la table large ci-dessous (cases vides : aucun contrat). Tu sélectionnes Produit, Dépivoter les autres colonnes, puis Regrouper par Mois. Donne : (1) le nombre de lignes après dépivotage ; (2) le total de janvier ; (3) le total de février ; (4) le total de mars ; (5) le total du trimestre.'
+  donnees:
+    entetes:
+    - Produit
+    - Janv (€)
+    - Févr (€)
+    - Mars (€)
+    lignes:
+    - - Auto
+      - 1 200
+      - 2 500
+      - 1 300
+    - - Santé
+      - 4 000
+      - 2 000
+      - ''
+    - - Habitation
+      - '800'
+      - ''
+      - 1 600
+  champs:
+  - cle: lignes
+    libelle: (1) Lignes
+    valeur: 7
+    tolerance: 0.5
+  - cle: janv
+    libelle: (2) Janvier
+    valeur: 6000
+    tolerance: 0.5
+  - cle: fevr
+    libelle: (3) Février
+    valeur: 4500
+    tolerance: 0.5
+  - cle: mars
+    libelle: (4) Mars
+    valeur: 2900
+    tolerance: 0.5
+  - cle: total
+    libelle: (5) Trimestre
+    valeur: 13400
+    tolerance: 0.5
+  solution: |-
+    Neuf cases, dont deux vides (Santé en mars, Habitation en février) : $3 \times 3 - 2 = 7$ lignes.
+
+    (1) $7$. $\quad$ (2) $1\,200 + 4\,000 + 800 = 6\,000$ €. $\quad$ (3) $2\,500 + 2\,000 = 4\,500$ €. $\quad$ (4) $1\,300 + 1\,600 = 2\,900$ €. $\quad$ (5) $6\,000 + 4\,500 + 2\,900 = 13\,400$ €.
+- type: vocabulaire
+  titre: Vocabulaire anglais
+  minutes: 1
+  intro: 'Clique sur une carte : le terme anglais et une phrase d''entretien d''embauche.'
+  cartes:
+  - - Dépivoter les autres colonnes
+    - Unpivot Other Columns
+    - I unpivot the month columns to get a long table.
+  - - Pivoter la colonne
+    - Pivot Column
+    - I pivot the Month column back for the printed report.
+  - - Regrouper par
+    - Group By
+    - I group by month to check the totals.
+  - - Format long
+    - long format
+    - Power BI and PivotTables work best with data in long format.

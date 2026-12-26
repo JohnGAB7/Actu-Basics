@@ -1,0 +1,439 @@
+# English texts for session A0.01. Numbers, answers and tests live in contenus/a0/s01.yaml.
+titre: "Risk, the insurance contract and the pure premium"
+
+fiche:
+  vue_ensemble:
+    question: "How do you price today a risk that has not happened yet?"
+    pourquoi: "The insurer collects the premium before knowing the cost of claims: the production cycle is inverted. For that price to be fair, the actuary computes the expected average cost, the pure premium, then adds expenses and margin. Deductibles and limits change that cost. The rest of the path (probability, statistics, financial mathematics, reserves) refines this simple idea, tested from SOA exam P onwards."
+    objectifs:
+      - "Describe the actuarial profession and the elements of an insurance contract."
+      - "Compute a pure premium as the expected annual claim cost."
+      - "Compute the insurer's payment with a deductible and a limit."
+      - "Go from the pure premium to the gross premium with loadings."
+      - "Explain why risk pooling makes the average cost predictable."
+    prerequis:
+      - "Percentages and multiplying by a probability, such as $5 \\% \\times 400$."
+      - "The idea of an average."
+      - "No programming knowledge: the coding exercise starts with a user guide."
+    carte:
+      - "Contract: a certain premium against an uncertain benefit."
+      - "Pure premium: $\\Pi = \\sum_k p_k \\times c_k$."
+      - "Deductible: $(X - d)_+$; limit: $\\min(X, L)$."
+      - "Gross premium: $P = \\frac{\\Pi}{1 - \\theta}$."
+      - "Risk pooling: many policies, a stable average cost."
+  cours_complet:
+    sections:
+      - titre: "1. The actuarial profession and the insurance contract"
+        contenu: "The actuary measures uncertain events in money: death, accident, longevity, falling interest rates. With probability, statistics and finance, the actuary sets premiums, reserves (the money set aside to pay future claims) and the capital an insurer, a pension fund or a bank must hold. In Canada and the United States, the title is earned through the exams of the SOA (life, health, pensions) or the CAS (property and casualty), then membership of the Canadian Institute of Actuaries. An insurance contract exchanges a certain amount, the premium, paid in advance, for an uncertain benefit, paid if a covered event occurs. It sets out the coverage (what is insured), the exclusions, the term, the deductible (the part the policyholder keeps) and often a limit. In plain words: the policyholder buys certainty, the insurer carries the uncertainty."
+        formules:
+          - formule: "\\text{certain premium, paid in advance} \\;\\longleftrightarrow\\; \\text{uncertain benefit, paid later}"
+            explication: "The price is set before the cost is known: the production cycle is inverted."
+      - titre: "2. The pure premium, an expected value"
+        contenu: "Definition. Let $S$ be the annual claim cost of a policy. If at most one claim can occur in the year, costing $c_k$ with probability $p_k$ (and no claim with probability $1 - \\sum_k p_k$, costing 0), the pure premium is the expected value of $S$: $\\Pi = \\mathbb{E}[S] = \\sum_k p_k \\times c_k$. The “no claim” term is $0 \\times (1 - \\sum p_k) = 0$ and drops out. Why the expected value? Over $n$ similar policies, about $n \\times p_k$ have claim $k$; the total cost is close to $\\sum_k n \\times p_k \\times c_k$, and the cost per policy to $\\sum_k p_k \\times c_k$. Example: a bike has a 5% risk of being stolen, value €400: $\\Pi = 0.05 \\times 400 = 20$ €. In plain words: the pure premium is what a policy costs on average, without expenses or margin."
+        formules:
+          - explication: "Smartphone: $0.06 \\times 150 + 0.02 \\times 600 = 9 + 12 = 21$ €."
+      - titre: "3. Deductible and limit"
+        contenu: "Definitions. With a deductible $d$, the insurer pays the part of the claim $X$ above $d$, and nothing if the claim is smaller: $(X - d)_+ = \\max(X - d, 0)$. With a limit $L$, it pays at most $L$: $\\min(X, L)$. Both together: $\\min((X - d)_+, L)$. Effect on the pure premium: replace each cost $c_k$ by the insurer's actual payment, then compute $\\sum_k p_k \\times \\text{payment}_k$ again. A deductible removes small claims and trims the others: the premium goes down, and the policyholder is encouraged to be careful. Example: deductible of €100, claims of €80 and €250: payments $\\max(-20, 0) = 0$ € and $150$ €. Common mistake: a negative payment does not exist, the policyholder never pays the insurer back."
+        formules:
+          - explication: "Smartphone with a €50 deductible: $0.06 \\times 100 + 0.02 \\times 550 = 6 + 11 = 17$ €."
+      - titre: "4. From the pure premium to the gross premium"
+        contenu: "Definition. The gross premium $P$, paid by the policyholder, adds loadings for expenses (acquisition, administration) and margin to the pure premium. If loadings are a share $\\theta$ of the gross premium, $P = \\Pi + \\theta \\times P$. Isolate $P$: $P - \\theta \\times P = \\Pi$, that is $P \\times (1 - \\theta) = \\Pi$, so $P = \\frac{\\Pi}{1 - \\theta}$. Check: the loadings are $\\theta \\times P$ and $P - \\theta \\times P$ gives $\\Pi$ back. Trap: applying $\\theta$ to the pure premium, $\\Pi \\times (1 + \\theta)$, gives too low a price, because the loadings would no longer be $\\theta$ of the gross premium. Example: $\\Pi = 30$ €, $\\theta = 25$%: $P = 30 / 0.75 = 40$ €, loadings $10$ €."
+        formules:
+          - explication: "With $\\Pi = 17$ € and $\\theta = 20$%: $P = 17 / 0.80 = 21.25$ €."
+      - titre: "5. Risk pooling"
+        contenu: "A single smartphone policy costs €0, €150 or €600 in the year: impossible to predict. Over a portfolio of $n$ independent policies, the expected total cost is $n \\times \\Pi$, and the average cost per policy gets closer to $\\Pi$ as $n$ grows: this is the law of large numbers, which you will prove in module A2. Example: 2,000 policies at $\\Pi_{50} = 17$ € give $2{,}000 \\times 17 = 34{,}000$ € of expected claims; about $2{,}000 \\times 0.06 = 120$ screens and $2{,}000 \\times 0.02 = 40$ thefts. Pooling does not remove the risk of a bad year: the insurer holds capital for the deviations. In plain words: insurance turns many small unpredictable risks into one predictable overall cost."
+        formules:
+          - formule: "\\text{expected claims of the portfolio} = n \\times \\Pi"
+            explication: "The larger $n$, the closer the average cost per policy is to $\\Pi$."
+  methodes:
+    methodes:
+      - titre: "Compute a pure premium"
+        quand_utiliser: "A policy with at most one claim a year and a few possible costs."
+        etapes:
+          - "List the possible claims with their probability $p_k$ and cost $c_k$."
+          - "Multiply each probability by its cost."
+          - "Add up: $\\Pi = \\sum_k p_k \\times c_k$."
+        controles:
+          - "$\\Pi$ is smaller than the largest possible cost."
+        erreurs:
+          - "Taking the cost of a claim instead of its average cost; forgetting a type of claim."
+      - titre: "Apply a deductible and a limit"
+        quand_utiliser: "The policy does not pay the whole claim."
+        etapes:
+          - "For each cost, compute $\\max(c_k - d, 0)$."
+          - "Apply the limit: $\\min(\\text{payment}, L)$."
+          - "Compute the pure premium again with these payments."
+        controles:
+          - "No payment is negative or above the limit."
+        erreurs:
+          - "Taking the deductible off the premium instead of each claim: $21 - 50$ makes no sense."
+      - titre: "Compute a gross premium"
+        quand_utiliser: "Loadings are given as a share of the gross premium."
+        etapes:
+          - "Write $P = \\Pi + \\theta \\times P$."
+          - "Compute $P = \\frac{\\Pi}{1 - \\theta}$."
+          - "Check: $P - \\theta \\times P = \\Pi$."
+        controles:
+          - "$P$ is larger than $\\Pi \\times (1 + \\theta)$."
+        erreurs:
+          - "Computing $\\Pi \\times (1 + \\theta)$."
+  exemples_guides:
+    exemples:
+      - titre: "Example 1 · Pure premium of a bike policy"
+        enonce: "At Actu-Basics Insurance, a fictitious company, a bike has each year a 3% risk of theft (cost €500) and a 10% risk of damage (cost €120), at most one claim a year. Compute the pure premium."
+        raisonnement:
+          - "Theft: $0.03 \\times 500 = 15$ €."
+          - "Damage: $0.10 \\times 120 = 12$ €."
+          - "$\\Pi = 15 + 12 = 27$ €."
+        resultat: "$\\Pi = 27$ €."
+        interpretation: "Over 1,000 bikes, the insurer expects about $27{,}000$ € of claims."
+        controles:
+          - "€27 is much smaller than €500, the largest claim."
+      - titre: "Example 2 · With a deductible"
+        enonce: "Same bike, deductible of €100. Compute the new pure premium."
+        raisonnement:
+          - "Theft: $\\max(500 - 100, 0) = 400$ €; damage: $\\max(120 - 100, 0) = 20$ €."
+          - "$\\Pi_{100} = 0.03 \\times 400 + 0.10 \\times 20 = 12 + 2 = 14$ €."
+          - "The deductible lowers the premium by $27 - 14 = 13$ €."
+        resultat: "$\\Pi_{100} = 14$ €."
+        interpretation: "Damage claims, small and frequent, are almost wiped out by the deductible."
+        controles:
+          - "Each payment fell by at most €100."
+      - titre: "Example 3 · The gross premium"
+        enonce: "With $\\Pi_{100} = 14$ € and loadings equal to 30% of the gross premium, compute $P$."
+        raisonnement:
+          - "$P = \\frac{14}{1 - 0.30} = \\frac{14}{0.70} = 20$ €."
+          - "Loadings: $0.30 \\times 20 = 6$ €."
+          - "Check: $20 - 6 = 14$ €."
+        resultat: "$P = 20$ €."
+        interpretation: "The wrong calculation $14 \\times 1.30 = 18.20$ € would leave loadings of €4.20, only 23% of the premium."
+        controles:
+          - "$20 > 18.20$."
+  exercices_corriges:
+    exercices:
+      - titre: "Exercise 1 · A pure premium"
+        enonce: "A laptop has each year a 4% risk of breakage (cost €300) and a 1% risk of theft (cost €900). Compute the pure premium."
+        corrige:
+          - "Breakage: $0.04 \\times 300 = 12$ €."
+          - "Theft: $0.01 \\times 900 = 9$ €."
+          - "$\\Pi = 21$ €."
+        feedback: "Theft, rare but expensive, weighs almost as much as breakage."
+      - titre: "Exercise 2 · Deductible"
+        enonce: "Deductible of €75. How much does the insurer pay for claims of €40, €120 and €500?"
+        corrige:
+          - "$\\max(40 - 75, 0) = 0$ €."
+          - "$\\max(120 - 75, 0) = 45$ €."
+          - "$\\max(500 - 75, 0) = 425$ €."
+        feedback: "A claim below the deductible costs the insurer nothing."
+      - titre: "Exercise 3 · Deductible and limit"
+        enonce: "Same €75 deductible and a €400 limit. How much does the insurer pay for the €500 claim? And for the €120 one?"
+        corrige:
+          - "€500: after the deductible $425$ €, then $\\min(425, 400) = 400$ €."
+          - "€120: after the deductible $45$ €, and $\\min(45, 400) = 45$ €."
+          - "The deductible applies first, the limit second."
+        feedback: "The limit only affects large claims."
+      - titre: "Exercise 4 · Loadings"
+        enonce: "a) $\\Pi = 45$ €, loadings of 25% of the gross premium: what is $P$? b) A gross premium of €50 corresponds to a pure premium of €40: what share $\\theta$ do the loadings represent?"
+        corrige:
+          - "a) $P = 45 / 0.75 = 60$ €."
+          - "b) $1 - \\theta = \\frac{40}{50} = 0.8$, so $\\theta = 0.2$, that is 20%."
+          - "Check b): $0.2 \\times 50 = 10$ € and $50 - 10 = 40$ €."
+        feedback: "The share of loadings is always read against the gross premium."
+      - titre: "Exercise 5 · Exam style: home insurance"
+        enonce: "At Actu-Basics Insurance, a fictitious company, a home policy has each year an 8% risk of water damage (€1,500) and a 0.5% risk of fire (€40,000), at most one claim a year. Deductible: €300. Loadings: 25% of the gross premium. a) Pure premium without deductible. b) Pure premium with deductible. c) Gross premium. d) Expected claims for 5,000 policies."
+        corrige:
+          - "a) $0.08 \\times 1{,}500 + 0.005 \\times 40{,}000 = 120 + 200 = 320$ €."
+          - "b) $0.08 \\times 1{,}200 + 0.005 \\times 39{,}700 = 96 + 198.50 = 294.50$ €."
+          - "c) $294.50 / 0.75 \\approx 392.67$ €; d) $5{,}000 \\times 294.50 = 1{,}472{,}500$ €."
+        feedback: "Fire, very rare, weighs more than water damage: this is typical of severe risks, and it is for them that the insurer holds capital."
+  applications_labs:
+    applications:
+      - titre: "Price a portfolio in Excel and in Python"
+        contexte: "Actu-Basics Insurance, a fictitious company, prices its smartphone insurance."
+        objectif: "Compute the pure premium, the premium with deductible and the gross premium, then the expected cost of the portfolio."
+        entrees:
+          - "Probabilities 6% and 2% in B2:C2, costs €150 and €600 in B3:C3, deductible €50, loadings 20%, 2,000 policies."
+        hypotheses:
+          - "At most one claim per policy per year; independent policies."
+        procedure:
+          - "In Excel: =SUMPRODUCT(B2:C2, B3:C3) gives 21; in B4:C4, =MAX(B3-50, 0) copied across; =SUMPRODUCT(B2:C2, B4:C4) gives 17; =17/(1-0.2) gives 21.25."
+          - |
+            ```python
+            p, c = [0.06, 0.02], [150, 600]
+            pure = sum(pk * ck for pk, ck in zip(p, c))
+            pure50 = sum(pk * max(ck - 50, 0) for pk, ck in zip(p, c))
+            print(pure, pure50, pure50 / (1 - 0.2), 2000 * pure50)
+            ```
+        sorties:
+          - "€21; €17; €21.25; €34,000 of expected claims."
+        validation:
+          - "Same values as in the “By hand” step."
+        limites:
+          - "In reality, several claims a year are possible: this is handled in module A2."
+      - titre: "Choose a deductible"
+        contexte: "A customer is hesitating between three deductibles for a smartphone."
+        objectif: "See how the pure premium falls as the deductible rises."
+        entrees:
+          - "Deductibles €0, €50 and €100; same probabilities and costs."
+        hypotheses:
+          - "Probabilities do not change with the deductible."
+        procedure:
+          - "€0: €21; €50: €17."
+          - "€100: $0.06 \\times 50 + 0.02 \\times 500 = 3 + 10 = 13$ €."
+        sorties:
+          - "€21, €17 and €13 of pure premium."
+        validation:
+          - "Each €50 step of deductible removes $50 \\times (0.06 + 0.02) = 4$ €, as long as claims exceed the deductible."
+        limites:
+          - "A high deductible may discourage reporting small claims, which changes the observed probabilities."
+  synthese_references:
+    memo:
+      - "Contract: a certain premium paid in advance against an uncertain benefit."
+      - "$\\Pi = \\mathbb{E}[S] = \\sum_k p_k \\times c_k$."
+      - "Deductible: $(X - d)_+ = \\max(X - d, 0)$; limit: $\\min(X, L)$."
+      - "$P = \\frac{\\Pi}{1 - \\theta}$, never $\\Pi \\times (1 + \\theta)$ when $\\theta$ is a share of $P$."
+      - "Portfolio: $n \\times \\Pi$ of expected claims; pooling stabilises the average cost."
+    glossaire:
+      - {definition: "Specialist who measures future risks in money."}
+      - {definition: "Covered event that leads to a payment."}
+      - {definition: "Expected average claim cost of a policy."}
+      - {definition: "Pure premium plus loadings, paid by the policyholder."}
+      - {definition: "Part of each claim left to the policyholder."}
+      - {definition: "Maximum amount paid by the insurer for a claim."}
+      - {definition: "Grouping many risks to make the average cost predictable."}
+    maitrise:
+      - "I can describe the actuarial profession and an insurance contract."
+      - "I can compute a pure premium."
+      - "I can apply a deductible and a limit."
+      - "I can compute a gross premium from loadings."
+      - "I can explain risk pooling."
+    references:
+      - {titre: "Klugman, Panjer and Willmot, Loss Models, chapters 3 and 8", detail: "Pure premium, deductibles and limits."}
+      - {titre: "SOA, Exam P (Probability)", detail: "Expected claim, deductibles: exam-style questions."}
+      - {titre: "Canadian Institute of Actuaries", detail: "The actuarial title in Canada and the standards of practice."}
+
+etapes:
+  - titre: "Placement test"
+    intro: "Three questions to check the basics this session needs. A mistake? Read the explanation: it is enough to carry on."
+    questions:
+      - q: "What is 5% of 400?"
+        options: ["20", "80", "2"]
+        pourquoi:
+          rappel: >-
+            Taking 5% means multiplying by $\frac{5}{100} = 0.05$.
+          exemple: >-
+            10% of 400 is 40; 5% is half of it: 20.
+          piege: >-
+            80 takes 20%; 2 divides by 200.
+      - q: "A game pays €10 with probability 0.3, and nothing otherwise. What is the average gain per game?"
+        options: ["€3", "€10", "€5"]
+        pourquoi:
+          rappel: >-
+            The average gain is the sum of the gains multiplied by their probability.
+          exemple: >-
+            Over 100 games, you win about 30 times €10, that is €300, so €3 per game.
+          piege: >-
+            €10 is the gain when you win, not the average gain; €5 treats both outcomes as equally likely.
+      - q: "What is 30 divided by 0.75?"
+        options: ["40", "22.5", "37.5"]
+        pourquoi:
+          rappel: >-
+            Dividing by $0.75 = \frac{3}{4}$ means multiplying by $\frac{4}{3}$.
+          exemple: >-
+            Check: $40 \times 0.75 = 30$.
+          piege: >-
+            22.5 multiplies by 0.75; 37.5 multiplies by 1.25.
+
+  - titre: "The session video"
+    texte: >-
+      The whole session in a quarter-hour Actu-Basics video: what actuaries do, what an insurance contract contains,
+      then the pure premium and the gross premium, with exam-style solved exercises.
+      Watch it all before the recap.
+
+  - titre: "The recap"
+    blocs:
+      - p: >-
+          An <b>actuary</b> <i>(actuaire)</i> puts a money value on uncertain events: a death, an accident, a life
+          longer than expected, a fall in interest rates. With probability, statistics and finance, the actuary sets
+          the <b>premiums</b>, the <b>reserves</b> <i>(provisions)</i> and the <b>capital</b> that an insurer, a pension
+          plan or a bank must hold. In Canada and the United States, the credential comes from the SOA or CAS exams,
+          then membership of the Canadian Institute of Actuaries.
+      - p: >-
+          An <b>insurance policy</b> <i>(contrat d'assurance)</i> exchanges a certain amount, the <b>premium</b>
+          <i>(prime)</i>, paid in advance, for an uncertain <b>benefit</b> <i>(prestation)</i>, paid if a covered
+          event occurs. The policy sets out the <b>coverage</b> <i>(garantie)</i>, the <b>exclusions</b>, the
+          <b>term</b>, the <b>deductible</b> <i>(franchise)</i> and often a limit.
+          What makes the job special: the price is set <b>before</b> the cost is known. This is the inverted production cycle.
+      - p: >-
+          Let $S$ be the annual claim cost of a policy. The <b>pure premium</b> <i>(prime pure)</i> is its
+          expected value. If at most one claim can occur in the year, of cost $c_k$ with probability $p_k$:
+      - {}
+      - p: >-
+          With a deductible $d$, the insurer only pays the part of the claim above $d$, and nothing if the claim is
+          smaller. The gross premium <i>(prime commerciale)</i> adds <b>loadings</b> <i>(chargements)</i> for
+          expenses and profit. If they are a share $\theta$ of the gross premium $P$:
+      - formule: |
+          \begin{gathered}
+          \text{payment} = (X - d)_+ = \max(X - d,\, 0) \\[6pt]
+          P = \Pi + \theta P \;\Longleftrightarrow\; P = \frac{\Pi}{1 - \theta}
+          \end{gathered}
+      - note: >-
+          The pure premium does not protect the insurer from a bad year; <b>risk pooling</b>
+          <i>(mutualisation)</i> does. Over $n$ independent policies, the average cost per policy gets closer to
+          $\mathbb{E}[S]$ as $n$ grows (law of large numbers). You will check it in A2.
+      - sources:
+          - {titre: "Klugman, Panjer and Willmot, Loss Models, ch. 3 and 8", detail: "Pure premium, deductibles and coverage modifications"}
+          - {titre: "SOA, Exam P (Probability)", detail: "Expected claims and deductibles: exam-style questions"}
+          - {titre: "Canadian Institute of Actuaries", detail: "The actuarial credential in Canada (FCIA) and the standards of practice"}
+
+  - titre: "Check"
+    intro: "Four questions. Answer without rereading the recap."
+    questions:
+      - q: "What is the pure premium of a policy?"
+        options: ["The price the policyholder pays", "The expected claim cost of the policy, with no expenses or margin", "The largest possible claim"]
+        pourquoi:
+          rappel: >-
+            The pure premium is the expected annual claim cost of a policy. It contains neither the insurer's expenses nor its margin.
+          exemple: >-
+            A 2% risk of costing 600 has a pure premium of $0.02 \times 600 = 12$.
+          piege: >-
+            The price the policyholder pays is the gross premium, which is higher. The worst claim matters for limits and capital, not for the pure premium.
+      - q: "A bike has a 5% chance a year of being stolen; it is worth 400. What is the pure premium?"
+        options: ["20", "400", "380"]
+        pourquoi:
+          rappel: >-
+            With a single possible claim, the pure premium is the probability times the cost.
+          exemple: >-
+            $0.05 \times 400 = 20$.
+          piege: >-
+            400 is the cost if the theft happens, not its expected cost. 380 makes no sense: you do not subtract the probability.
+      - q: "With a 100 deductible, how much does the insurer pay on an 80 claim?"
+        options: ["0", "80", "-20"]
+        pourquoi:
+          rappel: >-
+            The insurer pays the part of the claim above the deductible, and never a negative amount.
+          exemple: >-
+            $\max(80 - 100,\, 0) = 0$; for a 250 claim, $\max(250 - 100,\, 0) = 150$.
+          piege: >-
+            -20 would mean the policyholder pays the insurer back. 80 forgets the deductible.
+      - q: "Pure premium 30, loadings equal to 25% of the gross premium. What is the gross premium?"
+        options: ["37.50", "40", "30.75"]
+        pourquoi:
+          rappel: >-
+            When loadings are a share of the gross premium, the pure premium is the remaining share.
+          exemple: >-
+            $P = 30 / 0.75 = 40$: the loadings are $0.25 \times 40 = 10$, and $40 - 10 = 30$.
+          piege: >-
+            37.50 applies 25% to the pure premium, $30 \times 1.25$: the loadings would then be only 20% of the gross premium.
+
+  - titre: "By hand"
+    intro: >-
+      A fictional insurer covers smartphones for one year. At most one claim a year. Calculate, then enter your results in euros.
+      Deductible: 50. Loadings: 20% of the gross premium. Portfolio: 2,000 policies.
+      $\Pi$: pure premium, no deductible; $\Pi_{50}$: pure premium with the deductible; $P$: gross premium with the deductible.
+    donnees:
+      entetes: ['Claim', 'Broken screen', 'Theft or total loss']
+      lignes: [['$p_k$', '6%', '2%'], ['$c_k$ (€)', '150', '600']]
+    solution: |
+      No deductible: $0.06 \times 150 + 0.02 \times 600 = 9 + 12 = 21$.
+      With the deductible: $0.06 \times 100 + 0.02 \times 550 = 6 + 11 = 17$. $\quad$ Gross premium: $17 / 0.80 = 21.25$.
+      Portfolio: $2{,}000 \times 17 = 34{,}000$ of expected claims.
+
+  - titre: "Your turn to code"
+    intro: >-
+      You will have Python compute a pure premium, the payment after a deductible and a gross premium. If you have never
+      coded, read the user guide below first: everything you need is there. Write without AI; the hints are there if you
+      get stuck.
+    enonce:
+      - p: >-
+          Actu-Basics Insurance, a fictitious company, covers smartphones for one year, at most one claim a year
+          (“By hand” step):
+      - donnees:
+          entetes: ['Claim', 'Broken screen', 'Theft or total loss']
+          lignes: [['$p_k$', '0.06', '0.02'], ['$c_k$ (€)', '150', '600']]
+      - p: >-
+          In Python, probabilities and costs are written as two lists: <code>[0.06, 0.02]</code> and <code>[150, 600]</code>,
+          with a decimal point. <code>max(a, b)</code> returns the larger of the two numbers.
+    fonctions:
+      - role: "Computes the pure premium $\\sum_k p_k \\times c_k$."
+        recoit: "Two lists of the same length: the probabilities $p_k$ and the costs $c_k$."
+        renvoie: "The number $\\sum_k p_k \\times c_k$."
+        exemple: "<code>pure_premium([0.06, 0.02], [150, 600])</code> returns <code>21.0</code>."
+      - role: "Computes what the insurer pays for a claim with a deductible."
+        recoit: "The claim amount <code>amount</code> and the deductible <code>deductible</code>."
+        renvoie: "The number $\\max(X - d, 0)$."
+        exemple: "<code>pay_after_deductible(150, 50)</code> returns <code>100</code>; <code>pay_after_deductible(30, 50)</code> returns <code>0</code>."
+      - role: "Computes the gross premium when loadings are a share of it."
+        recoit: "The pure premium <code>pure</code> and the share of loadings <code>loading</code> (0.20 for 20%)."
+        renvoie: "The number $\\frac{\\Pi}{1 - \\theta}$."
+        exemple: "<code>gross_premium(17, 0.20)</code> returns <code>21.25</code>."
+    exemple:
+      texte: >-
+        Two close functions, fully solved: the expected number of claims of a portfolio, $\sum_k n \times p_k$, and the
+        payment with a limit, $\min(X, L)$.
+      python: |
+        def expected_claims(n, probabilities):
+            """Expected number of claims over n policies: n * (p1 + p2 + ...)."""
+            total = 0
+            for p in probabilities:     # p takes each probability in turn
+                total = total + n * p
+            return total
+
+        def pay_with_limit(amount, limit):
+            """Insurer's payment with a limit: min(amount, limit)."""
+            return min(amount, limit)
+
+        print(expected_claims(2000, [0.06, 0.02]))  # 160.0: 120 screens and 40 thefts
+        print(pay_with_limit(500, 400))             # 400
+        print(pay_with_limit(120, 400))             # 120
+        for p, c in zip([0.06, 0.02], [150, 600]):  # zip goes through both lists together
+            print(p, c)
+      explication:
+        - "The loop <code>for p in probabilities</code> adds one term per type of claim: $2{,}000 \\times 0.06 + 2{,}000 \\times 0.02 = 120 + 40 = 160$."
+        - "<code>min(a, b)</code> returns the smaller of the two numbers: that is the limit. <code>max</code> does the opposite: that is the deductible."
+        - "<code>zip(list1, list2)</code> supplies the pairs (0.06, 150) then (0.02, 600): exactly the pairs $(p_k, c_k)$ of the pure premium."
+        - "Each function ends with <code>return</code>, which hands the result back to whoever called it."
+    depart: |
+      def pure_premium(probabilities, amounts):
+          """Expected annual claim cost: sum of p_k * c_k (at most one claim a year)."""
+          raise NotImplementedError   # delete this line and write your calculation
+
+      def pay_after_deductible(amount, deductible):
+          """Amount paid by the insurer for one claim: max(amount - deductible, 0)."""
+          raise NotImplementedError   # delete this line and write your calculation
+
+      def gross_premium(pure, loading):
+          """Gross premium P when loadings are a share `loading` of P: pure / (1 - loading)."""
+          raise NotImplementedError   # delete this line and write your calculation
+    tests:
+      - {nom: 'The smartphone pure premium is 21'}
+      - {nom: 'The deductible never gives a negative payment'}
+      - {nom: 'With a 50 deductible, the pure premium is 17'}
+      - {nom: 'With 20% loadings, the gross premium is 21.25'}
+    indices:
+      - "<code>pure_premium</code>: start a total at 0 and go through <code>zip(probabilities, amounts)</code>; at each round, add <code>p * c</code>."
+      - "<code>pay_after_deductible</code> fits on one line with <code>max</code>, like <code>pay_with_limit</code> with <code>min</code>."
+      - "<code>gross_premium</code>: <code>pure / (1 - loading)</code>, with the brackets."
+    solution:
+      python: |
+        def pure_premium(probabilities, amounts):
+            """Expected annual claim cost: sum of p_k * c_k (at most one claim a year)."""
+            total = 0
+            for p, c in zip(probabilities, amounts):
+                total = total + p * c
+            return total
+
+        def pay_after_deductible(amount, deductible):
+            """Amount paid by the insurer for one claim: max(amount - deductible, 0)."""
+            return max(amount - deductible, 0)
+
+        def gross_premium(pure, loading):
+            """Gross premium P when loadings are a share `loading` of P: pure / (1 - loading)."""
+            return pure / (1 - loading)
+      explication:
+        - "<code>pure_premium([0.06, 0.02], [150, 600])</code>: $0.06 \\times 150 + 0.02 \\times 600 = 9 + 12 = 21$."
+        - "<code>pay_after_deductible(30, 50)</code>: $\\max(-20, 0) = 0$, never negative."
+        - "<code>gross_premium(17, 0.20)</code>: $17 / 0.80 = 21.25$. Without brackets, <code>pure / 1 - loading</code> would give $17 - 0.2 = 16.8$."
+
+  - titre: "Vocabulary"
+    intro: "Tap a card: the French term and a job-interview sentence."

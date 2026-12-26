@@ -1,0 +1,539 @@
+# Séance 1 du module S06 (Tableaux de fréquences, histogrammes et forme d'une distribution), Parcours statistique (JG, 24/12/2026).
+# Exemple fictif : Actu-Basics Assurance, une entreprise fictive. Les chiffres sont recalculés par tests/test_parcours_seances.py.
+id: stat-06/s01
+module: stat-06
+titre: "Tableau de fréquences, fréquences cumulées et histogramme"
+en: "Frequency table, cumulative frequencies and histogram"
+duree: 50
+
+actu_basics:
+  # Vidéo manga 6 du Parcours statistique (DEC-086 : une vidéo par séance).
+  episode: "S06 · Frequency tables and histograms"
+  statut: "vidéo manga publiée sur YouTube le 23/12/2026"
+  accroche_fr: "Quarante durées de règlement toutes différentes : comment voir d'un coup d'œil leur forme ?"
+  accroche_en: "Forty claim settlement times, all different: how do you see their shape at a glance?"
+  videos:
+    - {id: "laBKHXdDTrE", langue: fr, titre: "Histogramme et tableau de fréquences : cours et exercices"}
+    - {id: "FOU9qvTjqDc", langue: en, titre: "Histogram and frequency table explained, with exercises"}
+
+fiche:
+  statut: prete
+  vue_ensemble:
+    question: "Comment résumer des dizaines de valeurs toutes différentes en un tableau et une image qui montrent leur forme sans la déformer ?"
+    pourquoi: "Avant toute moyenne ou tout modèle, l'actuaire regarde la distribution : où se trouvent la plupart des valeurs, y a-t-il une longue queue, des valeurs extrêmes, deux groupes mélangés ? Un histogramme mal construit (classes inégales avec l'effectif en hauteur, trous entre rectangles, bornes ambiguës) fait voir une forme qui n'existe pas. Les examens SOA et CAS demandent de lire des fréquences cumulées et d'interpoler des quantiles dans des données groupées : c'est le travail courant sur les montants et les durées de sinistres."
+    objectifs:
+      - "Construire un tableau d'effectifs, de fréquences et de fréquences cumulées."
+      - "Choisir entre diagramme en barres (variable discrète) et histogramme (variable continue), avec des classes $[a ; b[$ bien définies."
+      - "Calculer la hauteur d'un rectangle d'histogramme par la densité quand les classes ont des largeurs inégales."
+      - "Décrire la forme d'une distribution : pic, symétrie, étalement, valeurs extrêmes."
+      - "Estimer une médiane ou un quantile par interpolation linéaire dans des données groupées."
+    prerequis:
+      - "Séances S01 et S05 : variables discrètes et continues, parts et pourcentages."
+      - "Divisions et sommes de nombres décimaux."
+      - "Aucune connaissance en programmation : l'exercice de code commence par un mode d'emploi."
+    carte:
+      - "Combien dans chaque valeur ou classe ? Effectifs et fréquences."
+      - "Combien jusqu'à un seuil ? Fréquences cumulées."
+      - "Quel graphique ? Barres séparées ou histogramme."
+      - "Classes inégales : la hauteur est une densité, l'aire est la fréquence."
+      - "Quelle forme, et où est le milieu ? Étalement, médiane par interpolation."
+    duree_minutes: 50
+  cours_complet:
+    sections:
+      - titre: "1. Effectifs et fréquences"
+        contenu: "Définitions. Soit $n$ unités et une variable dont les valeurs (ou les classes) sont numérotées $i = 1, \\dots, k$. L'effectif $n_i$ est le nombre d'unités qui prennent la valeur $i$ (ou tombent dans la classe $i$) ; $n_1 + \\dots + n_k = n$. La fréquence est $f_i = \\frac{n_i}{n}$ ; les fréquences sont entre 0 et 1 et leur somme vaut 1. En clair : l'effectif dit « combien », la fréquence dit « quelle part ». Pour comparer deux portefeuilles de tailles différentes, on compare les fréquences."
+        formules:
+          - formule: "f_i = \\frac{n_i}{n}, \\qquad \\sum_{i=1}^{k} f_i = 1"
+            explication: "Sur 50 contrats, 30 sans sinistre, 12 avec un, 6 avec deux, 2 avec trois : fréquences $0{,}6$ ; $0{,}24$ ; $0{,}12$ ; $0{,}04$, de somme 1."
+      - titre: "2. Fréquences cumulées"
+        contenu: "Définition. Les valeurs ou les classes étant rangées dans l'ordre croissant, la fréquence cumulée $F_i$ est la somme des fréquences de la valeur (ou classe) $i$ et de toutes les précédentes : $F_i = f_1 + \\dots + f_i$. Elle répond à « quelle part des unités est au plus à cette valeur ? » (ou en dessous de la borne droite de la classe). La dernière vaut 1. La part au-dessus d'un seuil s'obtient par complément : $1 - F_i$. En clair : on additionne au fur et à mesure, comme un compteur."
+        formules:
+          - formule: "F_i = \\sum_{j=1}^{i} f_j, \\qquad \\text{part au-delà} = 1 - F_i"
+            explication: "Durées de règlement de l'étape « À la main » : $F = 0{,}3$ ; $0{,}7$ ; $0{,}9$ ; $1$. Part réglée en 20 jours ou plus : $1 - 0{,}7 = 0{,}3$."
+      - titre: "3. Diagramme en barres ou histogramme"
+        contenu: "Définitions. Pour une variable discrète qui prend peu de valeurs (un nombre de sinistres), on trace un diagramme en barres : une barre par valeur, séparée des autres, de hauteur égale à l'effectif ou à la fréquence. Pour une variable continue (une durée, un montant), on regroupe les valeurs en classes contiguës $[a ; b[$ : la classe contient $a$ mais pas $b$, de sorte que chaque valeur tombe dans une seule classe. On trace alors un histogramme : un rectangle par classe, collé à ses voisins, car il n'y a pas de trou entre les classes. En clair : barres séparées pour des valeurs isolées, rectangles collés pour un intervalle découpé."
+      - titre: "4. Classes inégales : la densité"
+        contenu: "Définition. Dans un histogramme, c'est l'aire du rectangle qui représente la fréquence de la classe. Sa hauteur est donc la densité $d_i = \\frac{f_i}{b_i - a_i}$, la fréquence par unité de largeur. Raison : aire $=$ hauteur $\\times$ largeur $= \\frac{f_i}{b_i - a_i} \\times (b_i - a_i) = f_i$, et l'aire totale vaut 1. Si toutes les classes ont la même largeur, les hauteurs sont proportionnelles aux fréquences et l'on peut tracer les fréquences directement. Si les largeurs diffèrent, prendre l'effectif comme hauteur gonfle les classes larges. En clair : une classe deux fois plus large qui contient la même part doit être deux fois moins haute."
+        formules:
+          - formule: "d_i = \\frac{f_i}{b_i - a_i}, \\qquad \\text{aire} = d_i \\times (b_i - a_i) = f_i"
+            explication: "Classe $[20 ; 40[$ de fréquence $0{,}2$ : hauteur $0{,}2/20 = 0{,}01$. Classe $[40 ; 80[$ de fréquence $0{,}1$ : hauteur $0{,}1/40 = 0{,}0025$, quatre fois plus basse."
+      - titre: "5. Forme d'une distribution et médiane par interpolation"
+        contenu: "Vocabulaire. Le mode est la classe la plus dense (le pic). Une distribution est symétrique si ses deux côtés se ressemblent autour du pic ; étalée à droite si elle a une longue queue vers les grandes valeurs (fréquent pour les montants et les durées de sinistres) ; étalée à gauche dans le cas inverse ; bimodale si elle a deux pics, signe possible de deux groupes mélangés. La médiane est la valeur qui laisse 50 % des unités en dessous. Avec des données groupées, on la situe dans la classe où la fréquence cumulée franchit 0,5, puis on l'estime en supposant les valeurs réparties régulièrement dans cette classe (interpolation linéaire). La même méthode donne n'importe quel quantile $q$ (par exemple 0,9). En clair : on avance dans la classe en proportion de ce qui manque pour atteindre $q$."
+        formules:
+          - formule: "x_q = a_i + \\frac{q - F_{i-1}}{f_i} \\times (b_i - a_i)"
+            explication: "Étape « À la main », $q = 0{,}5$ : la cumulée passe de $0{,}3$ à $0{,}7$ dans $[10 ; 20[$, donc $x_{0{,}5} = 10 + \\frac{0{,}5 - 0{,}3}{0{,}4} \\times 10 = 10 + 5 = 15$ jours."
+  methodes:
+    methodes:
+      - titre: "Construire un tableau de fréquences"
+        quand_utiliser: "Dès qu'on reçoit une liste de valeurs à résumer."
+        etapes:
+          - "Variable discrète : lister les valeurs. Variable continue : choisir des classes $[a ; b[$ contiguës qui couvrent toutes les valeurs."
+          - "Compter l'effectif de chaque valeur ou classe ; vérifier que la somme vaut $n$."
+          - "Diviser par $n$ pour les fréquences ; vérifier que la somme vaut 1."
+          - "Cumuler les fréquences dans l'ordre croissant."
+        controles:
+          - "Somme des effectifs $= n$ ; dernière fréquence cumulée $= 1$."
+        erreurs:
+          - "Compter deux fois une valeur égale à une borne."
+      - titre: "Tracer un histogramme honnête"
+        quand_utiliser: "Pour représenter une variable continue regroupée en classes."
+        etapes:
+          - "Calculer la largeur $b - a$ de chaque classe."
+          - "Si les largeurs diffèrent, calculer la densité $f_i/(b_i - a_i)$ et la prendre comme hauteur."
+          - "Tracer des rectangles collés, sans trou."
+        controles:
+          - "La somme des aires (hauteur $\\times$ largeur) vaut 1."
+        erreurs:
+          - "Prendre l'effectif comme hauteur avec des classes inégales."
+          - "Laisser des espaces entre les rectangles."
+      - titre: "Estimer une médiane ou un quantile dans des données groupées"
+        quand_utiliser: "Quand on ne dispose que d'un tableau par classes, comme dans beaucoup d'énoncés d'examen."
+        etapes:
+          - "Calculer les fréquences cumulées."
+          - "Trouver la classe $[a_i ; b_i[$ où la cumulée franchit $q$."
+          - "Noter $F_{i-1}$, la cumulée juste avant cette classe, et $f_i$, sa fréquence."
+          - "Calculer $x_q = a_i + \\frac{q - F_{i-1}}{f_i} \\times (b_i - a_i)$."
+        controles:
+          - "$x_q$ est bien entre $a_i$ et $b_i$."
+        erreurs:
+          - "Interpoler dans la mauvaise classe."
+          - "Oublier de multiplier par la largeur de la classe."
+  exemples_guides:
+    exemples:
+      - titre: "Exemple 1 · Le nombre de sinistres de 50 contrats"
+        enonce: "Actu-Basics Assurance, une entreprise fictive, compte les sinistres de 50 contrats : 30 en ont 0, 12 en ont 1, 6 en ont 2 et 2 en ont 3. Construis le tableau de fréquences et de fréquences cumulées, puis donne la part des contrats avec au moins un sinistre."
+        raisonnement:
+          - "Variable discrète : une ligne par valeur, diagramme en barres séparées."
+          - "Fréquences : $30/50 = 0{,}6$ ; $12/50 = 0{,}24$ ; $6/50 = 0{,}12$ ; $2/50 = 0{,}04$."
+          - "Cumulées : $0{,}6$ ; $0{,}84$ ; $0{,}96$ ; $1$."
+          - "Au moins un sinistre : $1 - F_0 = 1 - 0{,}6 = 0{,}4$."
+        resultat: "Fréquences $0{,}6$ ; $0{,}24$ ; $0{,}12$ ; $0{,}04$ ; 40 % des contrats ont au moins un sinistre."
+        interpretation: "La distribution est étalée à droite : beaucoup de zéros, quelques contrats avec plusieurs sinistres."
+        controles:
+          - "Somme des fréquences : $0{,}6 + 0{,}24 + 0{,}12 + 0{,}04 = 1$."
+      - titre: "Exemple 2 · Durées de règlement en classes inégales"
+        enonce: "Les durées de règlement de 20 sinistres sont groupées en $[0 ; 10[$ (6), $[10 ; 20[$ (8), $[20 ; 40[$ (4) et $[40 ; 80[$ (2) jours. Calcule les fréquences, les cumulées et les hauteurs de l'histogramme."
+        raisonnement:
+          - "Fréquences : $6/20 = 0{,}3$ ; $0{,}4$ ; $0{,}2$ ; $0{,}1$."
+          - "Cumulées : $0{,}3$ ; $0{,}7$ ; $0{,}9$ ; $1$."
+          - "Largeurs : 10 ; 10 ; 20 ; 40."
+          - "Hauteurs : $0{,}3/10 = 0{,}03$ ; $0{,}4/10 = 0{,}04$ ; $0{,}2/20 = 0{,}01$ ; $0{,}1/40 = 0{,}0025$."
+        resultat: "Hauteurs $0{,}03$ ; $0{,}04$ ; $0{,}01$ ; $0{,}0025$."
+        interpretation: "Avec l'effectif en hauteur, la classe $[20 ; 40[$ (4 sinistres) paraîtrait presque aussi importante que $[0 ; 10[$ (6) ; avec la densité, elle est trois fois plus basse."
+        controles:
+          - "Aires : $0{,}03 \\times 10 + 0{,}04 \\times 10 + 0{,}01 \\times 20 + 0{,}0025 \\times 40 = 0{,}3 + 0{,}4 + 0{,}2 + 0{,}1 = 1$."
+      - titre: "Exemple 3 · Médiane et forme"
+        enonce: "Avec le tableau de l'exemple 2, estime la durée médiane de règlement et décris la forme de la distribution."
+        raisonnement:
+          - "La cumulée vaut $0{,}3$ à 10 jours et $0{,}7$ à 20 jours : la médiane est dans $[10 ; 20[$."
+          - "$F_{i-1} = 0{,}3$, $f_i = 0{,}4$, largeur 10."
+          - "$x_{0{,}5} = 10 + \\frac{0{,}5 - 0{,}3}{0{,}4} \\times 10 = 10 + 0{,}5 \\times 10 = 15$ jours."
+          - "Pic dans $[10 ; 20[$ (hauteur $0{,}04$), puis des hauteurs qui décroissent sur une longue étendue jusqu'à 80 jours."
+        resultat: "Médiane estimée : 15 jours ; distribution étalée à droite."
+        interpretation: "La moitié des sinistres est réglée en 15 jours ou moins, mais quelques-uns prennent jusqu'à près de 80 jours."
+        controles:
+          - "15 est bien entre 10 et 20."
+  exercices_corriges:
+    exercices:
+      - titre: "Exercice 1 · Tableau d'une variable discrète"
+        niveau: fondamental
+        enonce: "Sur 40 conducteurs, 22 n'ont eu aucun sinistre, 10 en ont eu 1, 6 en ont eu 2 et 2 en ont eu 3. Donne les fréquences, les fréquences cumulées et la part des conducteurs avec au moins un sinistre."
+        corrige:
+          - "Fréquences : $22/40 = 0{,}55$ ; $10/40 = 0{,}25$ ; $6/40 = 0{,}15$ ; $2/40 = 0{,}05$."
+          - "Cumulées : $0{,}55$ ; $0{,}8$ ; $0{,}95$ ; $1$."
+          - "Au moins un sinistre : $1 - 0{,}55 = 0{,}45$."
+        feedback: "« Au moins un » se calcule plus vite par complément que par la somme $0{,}25 + 0{,}15 + 0{,}05$."
+      - titre: "Exercice 2 · Quel graphique ?"
+        niveau: fondamental
+        enonce: "Choisis entre diagramme en barres et histogramme : a) nombre d'enfants par assuré ; b) montant des sinistres en euros ; c) âge exact des assurés ; d) nombre de contrats par client."
+        corrige:
+          - "a) Diagramme en barres : variable discrète à peu de valeurs."
+          - "b) Histogramme : variable continue."
+          - "c) Histogramme : variable continue, regroupée en classes d'âge."
+          - "d) Diagramme en barres : variable discrète."
+        feedback: "Le critère est le type de la variable (séance S01), pas le nombre de lignes du fichier."
+      - titre: "Exercice 3 · Ranger des montants dans des classes"
+        niveau: intermediaire
+        enonce: "Douze montants de sinistres, en centaines d'euros : 1 ; 3 ; 4 ; 4,9 ; 5 ; 6 ; 7 ; 9,9 ; 10 ; 12 ; 15 ; 19. Range-les dans les classes $[0 ; 5[$, $[5 ; 10[$ et $[10 ; 20[$, puis calcule fréquences et hauteurs."
+        corrige:
+          - "$[0 ; 5[$ : 1 ; 3 ; 4 ; 4,9, soit 4. $[5 ; 10[$ : 5 ; 6 ; 7 ; 9,9, soit 4. $[10 ; 20[$ : 10 ; 12 ; 15 ; 19, soit 4."
+          - "Fréquences : $4/12 = 1/3$ chacune."
+          - "Hauteurs : $\\frac{1/3}{5} \\approx 0{,}067$ ; $\\approx 0{,}067$ ; $\\frac{1/3}{10} \\approx 0{,}033$."
+        feedback: "5 et 10 vont dans la classe qui commence par eux : la borne gauche est incluse, la droite exclue."
+      - titre: "Exercice 4 · Classes d'âge inégales"
+        niveau: intermediaire
+        enonce: "400 assurés : 70 dans $[18 ; 25[$, 200 dans $[25 ; 45[$, 130 dans $[45 ; 75[$. Calcule les fréquences et les hauteurs de l'histogramme. Quelle conclusion fausse tirerait-on avec l'effectif en hauteur ?"
+        corrige:
+          - "Fréquences : $70/400 = 0{,}175$ ; $0{,}5$ ; $0{,}325$."
+          - "Largeurs : 7 ; 20 ; 30. Hauteurs : $0{,}175/7 = 0{,}025$ ; $0{,}5/20 = 0{,}025$ ; $0{,}325/30 \\approx 0{,}0108$."
+          - "Avec l'effectif, la classe $[25 ; 45[$ paraîtrait près de trois fois plus dense que $[18 ; 25[$ ($200$ contre $70$), alors que leurs densités sont égales."
+        feedback: "Les 18-25 ans sont aussi nombreux par année d'âge que les 25-45 ans : seule la densité le montre."
+      - titre: "Exercice 5 · Type examen : quantiles de montants groupés"
+        niveau: avance
+        enonce: "Les montants de sinistres d'un portefeuille ont pour fréquences cumulées : $0{,}45$ à 1 000 €, $0{,}75$ à 2 000 €, $0{,}95$ à 5 000 € et $1$ à 10 000 € (classes $[0 ; 1\\,000[$, $[1\\,000 ; 2\\,000[$, $[2\\,000 ; 5\\,000[$, $[5\\,000 ; 10\\,000[$). a) Retrouve les fréquences. b) Estime la médiane. c) Estime le quantile à 90 %. d) Décris la forme."
+        corrige:
+          - "a) Fréquences : $0{,}45$ ; $0{,}75 - 0{,}45 = 0{,}30$ ; $0{,}95 - 0{,}75 = 0{,}20$ ; $1 - 0{,}95 = 0{,}05$."
+          - "b) La cumulée franchit 0,5 dans $[1\\,000 ; 2\\,000[$ : $x_{0{,}5} = 1\\,000 + \\frac{0{,}5 - 0{,}45}{0{,}30} \\times 1\\,000 \\approx 1\\,166{,}67$ €."
+          - "c) La cumulée franchit 0,9 dans $[2\\,000 ; 5\\,000[$ : $x_{0{,}9} = 2\\,000 + \\frac{0{,}9 - 0{,}75}{0{,}20} \\times 3\\,000 = 2\\,000 + 2\\,250 = 4\\,250$ €."
+          - "d) Hauteurs : $0{,}00045$ ; $0{,}0003$ ; $\\approx 0{,}0000667$ ; $0{,}00001$ par euro : décroissantes, longue queue jusqu'à 10 000 €, distribution étalée à droite."
+        feedback: "Le quantile à 90 % sert en assurance à fixer des seuils (franchises, réassurance) : il se lit sur les cumulées, pas sur les effectifs."
+  applications_labs:
+    applications:
+      - titre: "Profiler les durées de règlement d'un service sinistres"
+        contexte: "Actu-Basics Assurance, une entreprise fictive, veut savoir en combien de jours elle règle la moitié de ses sinistres, et quelle part prend plus de 20 jours."
+        objectif: "Construire le tableau de fréquences, les hauteurs de l'histogramme et la médiane estimée, à la main, dans Excel puis en Python."
+        outils: [sans-code, excel, python]
+        entrees:
+          - "Classes en jours : $[0 ; 10[$, $[10 ; 20[$, $[20 ; 40[$, $[40 ; 80[$."
+          - "Effectifs : 6 ; 8 ; 4 ; 2."
+        hypotheses:
+          - "Dans chaque classe, les durées sont réparties régulièrement."
+        procedure:
+          - "À la main : refaire les exemples 2 et 3."
+          - "Dans Excel, effectifs en B2:B5 et bornes en A2:A6 ; fréquences =B2/SOMME($B$2:$B$5), cumulées par somme progressive, hauteurs =C2/(A3-A2)."
+          - |
+            ```python
+            bornes, effectifs = [0, 10, 20, 40, 80], [6, 8, 4, 2]
+            n = sum(effectifs)
+            freq = [e / n for e in effectifs]
+            cumul, total = [], 0
+            for f in freq:
+                total = total + f
+                cumul.append(total)
+            hauteurs = [freq[i] / (bornes[i + 1] - bornes[i]) for i in range(len(freq))]
+            print(freq, [round(c, 2) for c in cumul], hauteurs)
+            ```
+        sorties:
+          - "Fréquences $0{,}3$ ; $0{,}4$ ; $0{,}2$ ; $0{,}1$ ; cumulées $0{,}3$ ; $0{,}7$ ; $0{,}9$ ; $1$ ; médiane 15 jours ; 30 % au-delà de 20 jours."
+        validation:
+          - "Les trois méthodes donnent les mêmes valeurs ; la somme des aires vaut 1."
+        limites:
+          - "La médiane par interpolation suppose des durées régulières dans la classe ; avec les données brutes, on la calcule exactement (séance suivante)."
+      - titre: "Choisir des classes pour un histogramme de montants"
+        contexte: "Un analyste doit présenter 500 montants de sinistres, de 50 € à 40 000 €, très concentrés sous 2 000 €."
+        objectif: "Proposer des classes, justifier leur largeur et tracer un histogramme en densité."
+        outils: [sans-code, excel]
+        entrees:
+          - "500 montants de sinistres."
+        hypotheses:
+          - "Distribution étalée à droite."
+        procedure:
+          - "Prendre des classes fines là où les valeurs sont nombreuses (par exemple 500 € de large sous 2 000 €) et plus larges dans la queue."
+          - "Calculer les densités, jamais les effectifs, comme hauteurs."
+          - "Indiquer dans la légende que la hauteur est une densité."
+        sorties:
+          - "Un histogramme en densité qui montre à la fois le pic et la queue."
+        validation:
+          - "La somme des aires vaut 1 et aucune classe large ne paraît artificiellement importante."
+        limites:
+          - "Le choix des classes change l'image : en présenter deux versions permet de vérifier que la forme ne dépend pas du découpage."
+  synthese_references:
+    memo:
+      - "Fréquence $f_i = n_i/n$ ; somme 1. Cumulée $F_i = f_1 + \\dots + f_i$ ; part au-delà $= 1 - F_i$."
+      - "Variable discrète : barres séparées ; continue : histogramme à classes $[a ; b[$ collées."
+      - "Hauteur d'un histogramme : densité $f_i/(b_i - a_i)$ ; l'aire est la fréquence."
+      - "Forme : pic, symétrie, étalement du côté de la longue queue, deux pics."
+      - "Quantile groupé : $x_q = a_i + \\frac{q - F_{i-1}}{f_i} \\times (b_i - a_i)$."
+    glossaire:
+      - {terme_fr: "Effectif", terme_en: "Count", definition: "Nombre d'unités qui prennent une valeur ou tombent dans une classe."}
+      - {terme_fr: "Fréquence", terme_en: "Relative frequency", definition: "Effectif divisé par l'effectif total."}
+      - {terme_fr: "Fréquence cumulée", terme_en: "Cumulative frequency", definition: "Somme des fréquences jusqu'à une valeur ou une classe incluse."}
+      - {terme_fr: "Classe", terme_en: "Bin", definition: "Intervalle [a ; b[ qui regroupe des valeurs d'une variable continue."}
+      - {terme_fr: "Histogramme", terme_en: "Histogram", definition: "Rectangles collés dont l'aire représente la fréquence de chaque classe."}
+      - {terme_fr: "Densité", terme_en: "Density", definition: "Fréquence d'une classe divisée par sa largeur : la hauteur du rectangle."}
+      - {terme_fr: "Étalée à droite", terme_en: "Right-skewed", definition: "Distribution avec une longue queue vers les grandes valeurs."}
+      - {terme_fr: "Quantile", terme_en: "Quantile", definition: "Valeur qui laisse une part q des unités en dessous."}
+    maitrise:
+      - "Je sais construire un tableau d'effectifs, de fréquences et de fréquences cumulées."
+      - "Je sais choisir entre diagramme en barres et histogramme."
+      - "Je sais calculer les hauteurs d'un histogramme à classes inégales."
+      - "Je sais décrire la forme d'une distribution."
+      - "Je sais estimer une médiane ou un quantile par interpolation."
+    references:
+      - {titre: "OpenIntro Statistics, chapitre 2 (manuel libre)", detail: "Histogrammes, densité et forme des distributions.", url: "https://www.openintro.org/book/os/"}
+      - {titre: "Klugman, Panjer et Willmot, Loss Models, chapitre sur les données groupées", detail: "La référence des examens actuariels pour l'histogramme en densité et l'interpolation dans des données groupées."}
+      - {titre: "D. Freedman, R. Pisani, R. Purves, Statistics, chapitre 3", detail: "L'histogramme expliqué par l'aire, avec des exemples de classes inégales."}
+
+etapes:
+  - type: quiz
+    titre: "Test de positionnement"
+    minutes: 3
+    intro: "Trois questions pour vérifier les bases utiles à la séance. Une erreur ? Lis l'explication, elle suffit pour continuer."
+    questions:
+      - q: "Que vaut 6 divisé par 20 ?"
+        options: ["0,3", "3", "0,03"]
+        reponse: 0
+        pourquoi:
+          rappel: >-
+            Diviser par 20, c'est diviser par 2 puis par 10.
+          formule: |-
+            \frac{6}{20} = \frac{3}{10} = 0{,}3
+          exemple: >-
+            $6 / 2 = 3$, puis $3 / 10 = 0{,}3$.
+          piege: >-
+            3 oublie la division par 10 ; 0,03 divise une fois de trop.
+      - q: "Que vaut 0,1 divisé par 40 ?"
+        options: ["0,0025", "0,025", "4"]
+        reponse: 0
+        pourquoi:
+          rappel: >-
+            Diviser par 40, c'est diviser par 4 puis par 10.
+          formule: |-
+            \frac{0{,}1}{40} = \frac{0{,}025}{10} = 0{,}0025
+          exemple: >-
+            $0{,}1 / 4 = 0{,}025$, puis $/ 10 = 0{,}0025$.
+          piege: >-
+            4 inverse la division : c'est $40 \times 0{,}1$.
+      - q: "La notation [0 ; 10[ désigne les nombres de 0 inclus à 10 exclu. Le nombre 10 en fait-il partie ?"
+        options: ["Oui", "Non", "Ça dépend de l'unité"]
+        reponse: 1
+        pourquoi:
+          rappel: >-
+            Le crochet tourné vers l'extérieur, à droite, veut dire que la borne est exclue.
+          formule: |-
+            [0 ; 10[ = \{x : 0 \le x < 10\}
+          exemple: >-
+            9,99 en fait partie ; 10 appartient à la classe suivante, [10 ; 20[.
+          piege: >-
+            Inclure 10 dans les deux classes le compterait deux fois.
+
+  - type: video
+    titre: "La vidéo de la séance"
+    minutes: 17
+    texte: >-
+      Toute la séance en une vidéo Actu-Basics : tableau d'effectifs et de fréquences, fréquences cumulées, diagramme en
+      barres pour une variable discrète, histogramme pour une variable continue, classes de largeurs inégales et forme
+      d'une distribution. Regarde-la en entier avant le rappel.
+
+  - type: rappel
+    titre: "Le rappel"
+    minutes: 6
+    blocs:
+      - p: >-
+          <b>Définitions.</b> L'<b>effectif</b> <i>(count)</i> $n_i$ d'une valeur ou d'une classe est le nombre d'unités qui
+          y tombent. Sa <b>fréquence</b> <i>(relative frequency)</i> est $f_i = \frac{n_i}{n}$, où $n$ est l'effectif total ;
+          les fréquences somment à 1. La <b>fréquence cumulée</b> <i>(cumulative frequency)</i> d'une classe est la somme
+          des fréquences de cette classe et des précédentes.
+      - p: >-
+          <b>Quel graphique ?</b> Pour une variable discrète (un nombre de sinistres), un <b>diagramme en barres</b>
+          <i>(bar chart)</i> : une barre par valeur, séparée des autres. Pour une variable continue (une durée, un montant),
+          on regroupe en <b>classes</b> $[a ; b[$ et on trace un <b>histogramme</b> <i>(histogram)</i> : des rectangles
+          collés, un par classe.
+      - p: >-
+          <b>Classes de largeurs inégales.</b> Dans un histogramme, c'est l'<b>aire</b> d'un rectangle qui représente la
+          fréquence. Sa hauteur est donc la <b>densité</b> :
+      - formule: |
+          \text{hauteur} = \frac{f_i}{b_i - a_i} \qquad \text{aire} = \text{hauteur} \times \text{largeur} = f_i
+      - p: >-
+          En clair : une classe deux fois plus large qui contient la même fréquence doit être deux fois moins haute, sinon
+          l'œil la croit plus importante. Pour la <b>forme</b>, on regarde le pic, la symétrie et les queues : une longue
+          queue vers les grandes valeurs donne une distribution <b>étalée à droite</b> <i>(right-skewed)</i>, fréquente pour
+          les montants et les durées.
+      - note: >-
+          Erreurs fréquentes : utiliser l'effectif comme hauteur quand les classes n'ont pas la même largeur ; laisser des
+          trous entre les rectangles d'un histogramme ; oublier si les bornes sont incluses ou exclues.
+      - sources:
+          - {titre: "Parcours statistique, vidéo 6 et sa fiche-résumé", detail: "Tableaux de fréquences, histogrammes, forme d'une distribution"}
+          - {titre: "OpenIntro Statistics, chapitre 2 (manuel libre)", url: "https://www.openintro.org/book/os/", detail: "Histogrammes et forme des distributions"}
+
+  - type: quiz
+    titre: "Vérifie"
+    minutes: 3
+    intro: "Quatre questions. Réponds sans relire le rappel."
+    questions:
+      - q: "Sur 50 contrats, 12 ont eu exactement 2 sinistres. Quelle est la fréquence de la valeur 2 ?"
+        options: ["12", "0,24", "24"]
+        reponse: 1
+        pourquoi:
+          rappel: >-
+            La fréquence est l'effectif divisé par l'effectif total.
+          formule: |-
+            f = \frac{n_i}{n}
+          exemple: >-
+            $12 / 50 = 0{,}24$, soit 24 %.
+          piege: >-
+            12 est l'effectif ; 24 est la fréquence en pourcentage sans le signe %.
+      - q: "Pour représenter des durées de règlement (une variable continue), quel graphique choisir ?"
+        options: ["un diagramme en barres séparées", "un histogramme", "un diagramme circulaire"]
+        reponse: 1
+        pourquoi:
+          rappel: >-
+            Une variable continue se regroupe en classes ; l'histogramme a des rectangles collés.
+          formule: |-
+            [a ; b[ \to \text{rectangle}
+          exemple: >-
+            Les durées 0 à 10 jours, 10 à 20 jours, etc., forment des classes contiguës.
+          piege: >-
+            Les barres séparées conviennent aux variables discrètes comme un nombre de sinistres.
+      - q: "Classes [0 ; 10[ avec 30 contrats et [10 ; 30[ avec 40 contrats. Avec hauteur = effectif / largeur, quelle classe a la barre la plus haute ?"
+        options: ["[0 ; 10[, avec 3 contrats par unité", "[10 ; 30[, car elle a 40 contrats", "Les deux ont la même hauteur"]
+        reponse: 0
+        pourquoi:
+          rappel: >-
+            La hauteur tient compte de la largeur de la classe.
+          formule: |-
+            \frac{30}{10} = 3 \quad \frac{40}{20} = 2
+          exemple: >-
+            La première classe est plus haute : ses contrats sont plus serrés.
+          piege: >-
+            Prendre l'effectif comme hauteur donne trop de poids à la classe la plus large.
+      - q: "Une distribution a un pic à gauche et une longue queue vers les grandes valeurs. Elle est…"
+        options: ["symétrique", "étalée à droite", "bimodale"]
+        reponse: 1
+        pourquoi:
+          rappel: >-
+            On nomme l'étalement du côté de la longue queue.
+          formule: |-
+            \text{queue à droite} \Rightarrow \text{étalée à droite}
+          exemple: >-
+            La plupart des sinistres sont réglés vite, quelques-uns prennent des mois.
+          piege: >-
+            Bimodale veut dire deux pics, pas une longue queue.
+
+  - type: calcul
+    titre: "À la main"
+    minutes: 5
+    intro: >-
+      Actu-Basics Assurance, une entreprise fictive, a regroupé les durées de règlement de 20 sinistres, en jours.
+      Calcule la fréquence de la classe $[10 ; 20[$, la fréquence cumulée jusqu'à 20 jours, la hauteur (densité) des
+      classes $[20 ; 40[$ et $[40 ; 80[$, et la part des sinistres réglés en 20 jours ou plus.
+    donnees:
+      entetes: ['Durée (jours)', '[0 ; 10[', '[10 ; 20[', '[20 ; 40[', '[40 ; 80[']
+      lignes: [['Effectif', '6', '8', '4', '2']]
+    champs:
+      - {cle: freq2, libelle: 'Fréquence de [10 ; 20[', valeur: 0.4, tolerance: 0.005}
+      - {cle: cumul2, libelle: 'Fréquence cumulée à 20 jours', valeur: 0.7, tolerance: 0.005}
+      - {cle: dens3, libelle: 'Hauteur de [20 ; 40[', valeur: 0.01, tolerance: 0.0005}
+      - {cle: dens4, libelle: 'Hauteur de [40 ; 80[', valeur: 0.0025, tolerance: 0.0002}
+      - {cle: part20, libelle: 'Part réglée en 20 jours ou plus', valeur: 0.3, tolerance: 0.005}
+    solution: |
+      Total : $6 + 8 + 4 + 2 = 20$. Fréquences : $0{,}3$ ; $0{,}4$ ; $0{,}2$ ; $0{,}1$. $\quad$ Cumulée à 20 jours : $0{,}3 + 0{,}4 = 0{,}7$.
+      Hauteurs : $[20 ; 40[$ : $0{,}2 / 20 = 0{,}01$ ; $[40 ; 80[$ : $0{,}1 / 40 = 0{,}0025$. Les deux premières classes ont pour hauteurs $0{,}3 / 10 = 0{,}03$ et $0{,}4 / 10 = 0{,}04$.
+      20 jours ou plus : $1 - 0{,}7 = 0{,}3$. La forme est étalée à droite : un pic entre 10 et 20 jours, puis une longue queue.
+
+  - type: code
+    titre: "À toi de coder"
+    minutes: 15
+    intro: >-
+      Tu vas faire construire par Python le tableau de fréquences et les hauteurs de l'histogramme. Si tu n'as jamais
+      codé, ouvre d'abord le mode d'emploi ci-dessous : tout ce dont tu as besoin y est. Écris sans IA ; les indices sont
+      là si tu bloques.
+    fichier: exercices/stat_06/s01_frequences.py
+    enonce:
+      - p: >-
+          Actu-Basics Assurance, une entreprise fictive, a groupé les durées de règlement de 20 sinistres (étape « À la main ») :
+      - donnees:
+          entetes: ['Durée (jours)', '[0 ; 10[', '[10 ; 20[', '[20 ; 40[', '[40 ; 80[']
+          lignes: [['Effectif', '6', '8', '4', '2'], ['Fréquence', '0,3', '0,4', '0,2', '0,1']]
+      - p: >-
+          En Python, les classes sont données par la liste de leurs bornes : <code>edges = [0, 10, 20, 40, 80]</code>. La
+          classe numéro <code>i</code> va de <code>edges[i]</code> inclus à <code>edges[i + 1]</code> exclu. Les fréquences
+          s'écrivent <code>[0.3, 0.4, 0.2, 0.1]</code>.
+    fonctions:
+      - signature: "class_counts(values, edges)"
+        role: "Compte combien de valeurs tombent dans chaque classe."
+        recoit: "<code>values</code>, la liste des valeurs, et <code>edges</code>, la liste des bornes."
+        renvoie: "La liste des effectifs, un par classe (il y a une classe de moins que de bornes)."
+        exemple: "<code>class_counts([3, 10, 12, 19.5, 20, 45], [0, 10, 20, 40, 80])</code> renvoie <code>[1, 3, 1, 1]</code>."
+      - signature: "cumulative(freqs)"
+        role: "Calcule les fréquences cumulées."
+        recoit: "<code>freqs</code>, la liste des fréquences dans l'ordre des classes."
+        renvoie: "La liste des sommes progressives."
+        exemple: "<code>cumulative([0.3, 0.4, 0.2, 0.1])</code> renvoie <code>[0.3, 0.7, 0.9, 1.0]</code> (à l'arrondi près)."
+      - signature: "densities(freqs, edges)"
+        role: "Calcule la hauteur de chaque rectangle de l'histogramme : fréquence divisée par la largeur de la classe."
+        recoit: "<code>freqs</code>, les fréquences, et <code>edges</code>, les bornes."
+        renvoie: "La liste des densités."
+        exemple: "<code>densities([0.3, 0.4, 0.2, 0.1], [0, 10, 20, 40, 80])</code> renvoie <code>[0.03, 0.04, 0.01, 0.0025]</code>."
+    exemple:
+      texte: >-
+        Deux fonctions proches, entièrement résolues : compter les valeurs comprises dans un seul intervalle, et calculer
+        la largeur de chaque classe à partir des bornes.
+      python: |
+        def count_between(values, low, high):
+            """Nombre de valeurs v telles que low <= v < high."""
+            n = 0
+            for v in values:
+                if low <= v < high:      # Python accepte cette double comparaison
+                    n = n + 1
+            return n
+
+        def widths(edges):
+            """Largeur de chaque classe : borne droite moins borne gauche."""
+            result = []
+            for i in range(len(edges) - 1):   # i vaut 0, 1, 2, ... jusqu'au nombre de classes moins 1
+                result.append(edges[i + 1] - edges[i])
+            return result
+
+        print(count_between([3, 10, 12, 19.5, 20], 10, 20))   # 3
+        print(widths([0, 10, 20, 40, 80]))                     # [10, 10, 20, 40]
+      explication:
+        - "<code>low <= v < high</code> est vrai seulement si <code>v</code> est au moins <code>low</code> et strictement moins que <code>high</code> : 10, 12 et 19,5 comptent, 20 non."
+        - "<code>len(edges)</code> vaut 5 : il y a 5 bornes, donc 4 classes. <code>range(4)</code> donne 0, 1, 2 et 3."
+        - "<code>edges[i]</code> est l'élément numéro <code>i</code> de la liste, en comptant à partir de 0 : <code>edges[0]</code> vaut 0, <code>edges[1]</code> vaut 10. Pour <code>i = 2</code>, la largeur vaut $40 - 20 = 20$."
+    depart: |
+      def class_counts(values, edges):
+          """Effectif de chaque classe [edges[i] ; edges[i + 1][."""
+          raise NotImplementedError   # efface cette ligne et écris ton calcul
+
+      def cumulative(freqs):
+          """Fréquences cumulées : [f1, f1 + f2, f1 + f2 + f3, ...]."""
+          raise NotImplementedError   # efface cette ligne et écris ton calcul
+
+      def densities(freqs, edges):
+          """Hauteurs de l'histogramme : fréquence de chaque classe divisée par sa largeur."""
+          raise NotImplementedError   # efface cette ligne et écris ton calcul
+    tests:
+      - {nom: 'Les durées se rangent dans les bonnes classes', expr: "class_counts([3, 10, 12, 19.5, 20, 45], [0, 10, 20, 40, 80]) == [1, 3, 1, 1]"}
+      - {nom: 'Une borne droite est exclue : 10 va dans [10 ; 20[', expr: "class_counts([10], [0, 10, 20]) == [0, 1]"}
+      - {nom: 'Fréquences cumulées des 20 sinistres', expr: "all(abs(a - b) < 1e-12 for a, b in zip(cumulative([0.3, 0.4, 0.2, 0.1]), [0.3, 0.7, 0.9, 1.0]))"}
+      - {nom: 'Hauteurs de l’histogramme des 20 sinistres', expr: "all(abs(a - b) < 1e-12 for a, b in zip(densities([0.3, 0.4, 0.2, 0.1], [0, 10, 20, 40, 80]), [0.03, 0.04, 0.01, 0.0025]))"}
+    indices:
+      - "<code>class_counts</code> : pour chaque <code>i</code> de <code>range(len(edges) - 1)</code>, ajoute à une liste le résultat du comptage de <code>count_between</code> avec <code>edges[i]</code> et <code>edges[i + 1]</code>. Tu peux recopier le comptage dans ta fonction."
+      - "<code>cumulative</code> : garde un total qui part de 0 ; pour chaque fréquence, ajoute-la au total, puis ajoute le total à la liste résultat."
+      - "<code>densities</code> suit le modèle de <code>widths</code>, mais ajoute <code>freqs[i] / (edges[i + 1] - edges[i])</code>."
+      - "Si le test « 10 va dans [10 ; 20[ » échoue, vérifie ta condition : <code><=</code> à gauche, <code><</code> à droite."
+    solution:
+      python: |
+        def class_counts(values, edges):
+            """Effectif de chaque classe [edges[i] ; edges[i + 1][."""
+            counts = []
+            for i in range(len(edges) - 1):
+                n = 0
+                for v in values:
+                    if edges[i] <= v < edges[i + 1]:
+                        n = n + 1
+                counts.append(n)
+            return counts
+
+        def cumulative(freqs):
+            """Fréquences cumulées : [f1, f1 + f2, f1 + f2 + f3, ...]."""
+            result = []
+            total = 0
+            for f in freqs:
+                total = total + f
+                result.append(total)
+            return result
+
+        def densities(freqs, edges):
+            """Hauteurs de l'histogramme : fréquence de chaque classe divisée par sa largeur."""
+            heights = []
+            for i in range(len(freqs)):
+                heights.append(freqs[i] / (edges[i + 1] - edges[i]))
+            return heights
+      explication:
+        - "<code>class_counts</code> place deux boucles l'une dans l'autre : pour chaque classe, on parcourt toutes les valeurs. Avec les bornes <code>[0, 10, 20, 40, 80]</code>, 3 va dans la première classe ; 10, 12 et 19,5 dans la deuxième ; 20 dans la troisième ; 45 dans la quatrième."
+        - "<code>cumulative</code> donne $0{,}3$, puis $0{,}3 + 0{,}4 = 0{,}7$, puis $0{,}9$ et $1$. L'ordinateur peut afficher 0.7000000000000001 : les tests tolèrent cet arrondi."
+        - "<code>densities</code> calcule $0{,}3/10$, $0{,}4/10$, $0{,}2/20$ et $0{,}1/40$, soit $0{,}03$ ; $0{,}04$ ; $0{,}01$ ; $0{,}0025$."
+
+  - type: vocabulaire
+    titre: "Vocabulaire anglais"
+    minutes: 1
+    intro: "Clique sur une carte : le terme anglais et une phrase d'entretien d'embauche."
+    cartes:
+      - ["Effectif", "count", "The count in the first class is six claims."]
+      - ["Fréquence", "relative frequency", "The relative frequencies add up to one."]
+      - ["Fréquence cumulée", "cumulative frequency", "The cumulative frequency at 20 days is 70%."]
+      - ["Histogramme", "histogram", "In a histogram, the area of each bar is the frequency."]
+      - ["Classe", "bin", "I used wider bins for the long tail."]
+      - ["Étalée à droite", "right-skewed", "Settlement times are right-skewed: most are quick, a few take months."]

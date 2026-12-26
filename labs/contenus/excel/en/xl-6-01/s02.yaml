@@ -1,0 +1,85 @@
+# English texts for session E6.01.02. Numbers, answers and tests live in contenus/excel/xl-6-01/s02.yaml.
+titre: Clean the data
+etapes:
+- titre: The recap
+  blocs:
+  - p: '<b>Definition.</b> Cleaning data means making each column usable for calculations. A column holds one piece of information only, otherwise you cut it with <b>Split Column</b> <i>(Fractionner la colonne)</i>. The table has no blank row and no duplicate (<b>Remove Blank Rows</b>, <b>Remove Duplicates</b>). Texts are written the same way (<b>Replace Values</b>, formatting). Finally, each column gets a single <b>data type</b>: text, whole number, date.'
+  - p: 'In plain words: always clean the text before changing the type. “€1,000” is a text; you must remove “€” and the comma before turning the column into a number, otherwise Power Query shows Error.'
+  - p: '<b>Example.</b> The Code-Product column holds “C02-AUTO”: Split Column by the delimiter “-” gives Code = C02 and Product = AUTO. Format, Capitalize Each Word, and AUTO becomes Auto.'
+  - note: 'Common mistake: removing duplicates on a single column that is not a key. Removing duplicates on Code would erase different policies of the same advisor; select the Policy column, or the whole table.'
+  - sources:
+    - titre: Excel path, Level 6, lesson 2. Clean the data
+      detail: Video and summary sheet of Level 6, Power Query
+- titre: Check
+  intro: Four questions. Answer without rereading the recap.
+  questions:
+  - q: The Code-Product column holds “C04-AUTO”. Which tool separates the code from the product?
+    options:
+    - Split Column, by delimiter “-”
+    - Remove Duplicates
+    - Replace Values
+    pourquoi:
+      rappel: 'A column must hold one piece of information: cut it at the delimiter.'
+      exemple: You get two columns, which you rename Code and Product.
+      piege: Replace Values would change the text without creating a second column.
+  - q: The Premium column holds “€1,500”. What do you do first?
+    options:
+    - Replace “€” and the comma with nothing, then the Whole Number type
+    - The Whole Number type right away
+    - Delete the column
+    pourquoi:
+      rappel: Clean the text before changing the type.
+      exemple: After the replacement, the column holds 1500, which Power Query accepts as a number.
+      piege: Changing the type first gives Error on every row.
+  - q: 'The raw February export has 5 data rows: P-305, a blank row, P-306, P-307 and P-306 a second time. How many policies remain after cleaning?'
+    options:
+    - '3'
+    - '4'
+    - '5'
+    pourquoi:
+      rappel: Remove the blank rows, then the duplicates.
+      exemple: P-305, P-306 and P-307 remain.
+      piege: 4 forgets the duplicate of P-306; 5 cleans nothing.
+  - q: After cleaning, what is the total of February premiums?
+    options:
+    - €4,500
+    - €6,000
+    - €3,000
+    pourquoi:
+      rappel: The removed duplicate counts only once.
+      exemple: P-305 €1,000, P-306 €1,500, P-307 €2,000.
+      piege: €6,000 counts P-306 twice; €3,000 forgets P-307.
+- titre: By hand
+  intro: 'Actu-Basics Insurance, a fictitious company, receives the raw February export <code>n6-raw-2026-02.csv</code> below. You clean it: Split Code-Product at “-”, remove the blank row and the duplicate, remove “€” and the comma, Premium as whole number. Give: (1) the number of policies; (2) the total of premiums; (3) the total of Auto premiums; (4) the total of Health premiums.'
+  donnees:
+    entetes:
+    - Policy
+    - Code-Product
+    - Premium
+    lignes:
+    - - P-305
+      - C02-AUTO
+      - €1,000
+    - - ''
+      - ''
+      - ''
+    - - P-306
+      - C04-AUTO
+      - €1,500
+    - - P-307
+      - C03-HELTH
+      - €2,000
+    - - P-306
+      - C04-AUTO
+      - €1,500
+  champs:
+  - libelle: (1) Policies
+  - libelle: (2) Total premiums
+  - libelle: (3) Auto premiums
+  - libelle: (4) Health premiums
+  solution: |-
+    Remove the blank row, then the second P-306: P-305 (C02, Auto, $1{,}000$ €), P-306 (C04, Auto, $1{,}500$ €) and P-307 (C03, Health, $2{,}000$ €) remain; the misspelt HELTH becomes Health with Replace Values, otherwise Health would count as two products.
+
+    (1) $5 - 1 - 1 = 3$ policies. $\quad$ (2) $1{,}000 + 1{,}500 + 2{,}000 = 4{,}500$ €. $\quad$ (3) Auto: $1{,}000 + 1{,}500 = 2{,}500$ €. $\quad$ (4) Health: $2{,}000$ €.
+- titre: Vocabulary
+  intro: 'Tap a card: the French term and a job-interview sentence.'

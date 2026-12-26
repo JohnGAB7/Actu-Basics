@@ -31,12 +31,12 @@ class GitHub:
 
     # --- lots -------------------------------------------------------------
     def lots(self) -> list[dict]:
-        """Versions brouillon « lot-… » (100 dernières versions, page par page)."""
+        """Versions brouillon « lot-… », toutes les pages (100 par page, 50 pages au plus)."""
         trouves, page = [], 1
         while True:
             lot = self._get("/releases", per_page=100, page=page)
             trouves += [r for r in lot if r.get("draft") and r.get("name", "").startswith(PREFIXE)]
-            if len(lot) < 100 or page >= 5:
+            if len(lot) < 100 or page >= 50:
                 return trouves
             page += 1
 
@@ -83,6 +83,23 @@ class GitHub:
         r.raise_for_status()
         return r.json()
 
+    def version_etat(self, nom: str) -> dict:
+        """Version brouillon « nom » (hors lots) qui garde un état du robot ; créée au besoin."""
+        page = 1
+        while True:
+            lot = self._get("/releases", per_page=100, page=page)
+            for r in lot:
+                if r.get("draft") and r.get("name") == nom:
+                    return r
+            if len(lot) < 100 or page >= 50:
+                break
+            page += 1
+        r = self.s.post(f"{API}/repos/{self.depot}/releases", json={
+            "tag_name": nom, "name": nom, "draft": True, "prerelease": True,
+            "body": "État du robot de publication (ne pas supprimer ni publier)."}, timeout=60)
+        r.raise_for_status()
+        return r.json()
+
     def supprimer_lot(self, version: dict) -> None:
         self.s.delete(f"{API}/repos/{self.depot}/releases/{version['id']}", timeout=60).raise_for_status()
 
@@ -125,8 +142,21 @@ class GitHub:
         validation d'office (DEC-101), le contrôle du lot (premier travail) ayant réussi.
         """
         marque = f"lot {lot_id} · {empreinte}"
-        runs = self._get(f"/actions/workflows/{FLUX_VALIDATION}/runs",
-                         status="success", per_page=100).get("workflow_runs", [])
+        # Toutes les pages (100 passages par page) : le 25/12/2026, avec plus de 100 validations réussies,
+        # les lots validés les plus anciens n'étaient plus trouvés et le robot les croyait « pas approuvés ».
+        runs = getattr(self, "_validations", None)
+        if runs is None:
+            runs, page = [], 1
+            while True:
+                # Sans le filtre « status=success » de l'API : son index a du retard et oubliait des passages
+                # réussis (25/12/2026) ; on garde nous-mêmes ceux qui ont réussi.
+                lot = self._get(f"/actions/workflows/{FLUX_VALIDATION}/runs",
+                                per_page=100, page=page).get("workflow_runs", [])
+                runs += [r for r in lot if r.get("conclusion", "success") == "success"]
+                if len(lot) < 100 or page >= 50:
+                    break
+                page += 1
+            self._validations = runs
         for run in runs:
             if marque not in run.get("display_title", ""):
                 continue

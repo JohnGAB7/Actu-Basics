@@ -21,6 +21,7 @@ from PIL import Image, ImageDraw
 
 from ..formules import image_formule
 from . import encre as E
+from . import effets
 from .scene import Case, Element, Plan, L, H
 
 M, G = 40, 24                 # marge de page, gouttière entre cases
@@ -277,14 +278,12 @@ def _definition_tableau(d: dict, lg: str) -> Plan:
         for j, i in enumerate(groupe):
             im = lignes[i]
             p.elements.append(Element(im, (gauche + im.width / 2, haut + i * pas + im.height / 2),
-                                      (k, 0.04 + 0.86 * j / len(groupe)), "balayage", craie.duree_ecriture(im),
-                                      son="craie"))
+                                      (k, 0.04 + 0.86 * j / len(groupe)), "balayage", craie.duree_ecriture(im)))
     yf = haut + n * pas + 40 + f.height / 2
-    p.elements.append(Element(f, ((bx0 + bx1) / 2, yf), (kf, 0.05), "balayage", max(1.2, craie.duree_ecriture(f)),
-                              son="craie"))
+    p.elements.append(Element(f, ((bx0 + bx1) / 2, yf), (kf, 0.05), "balayage", max(1.2, craie.duree_ecriture(f))))
     for im in lect:
         p.elements.append(Element(im, ((bx0 + bx1) / 2, yf + f.height / 2 + 30 + im.height / 2),
-                                  ref(d.get("a_lecture"), (kf, 0.45)), "balayage", craie.duree_ecriture(im), son="craie"))
+                                  ref(d.get("a_lecture"), (kf, 0.45)), "balayage", craie.duree_ecriture(im)))
     nom = d.get("perso", "john-presente")
     h = int(d.get("hauteur_perso", 620))
     miroir = bool(d.get("miroir_perso", not nom.startswith("lina")))   # il montre le tableau ; Lina jamais en miroir
@@ -360,14 +359,19 @@ def _lignes_calcul(p: Plan, lg: str, lignes: list, x0: int, y0: int, pas: int, l
     els, droite = [], x0
     for n, ligne in enumerate(lignes):
         f = formule(tr(ligne["tex"], lg), ligne.get("largeur", larg), min(175, pas - 10), ligne.get("taille", taille))
-        els.append(Element(f, (x0 + f.width / 2, y0 + n * pas), ref(ligne.get("a"), (n, 0.2)), "balayage", 0.7))
+        if ligne.get("ecriture") == "main":      # écrite à la main, crayon visible (règle de JG du 24/12/2026)
+            duree = effets.duree_ecriture(f)
+            els.append(Element(effets.ecriture(f, duree), (x0 + f.width / 2, y0 + n * pas), ref(ligne.get("a"), (n, 0.2)),
+                               "aucun", duree))
+        else:
+            els.append(Element(f, (x0 + f.width / 2, y0 + n * pas), ref(ligne.get("a"), (n, 0.2)), "balayage", 0.7))
         droite = x0 + f.width
     return els, droite
 
 
 def _carte_resultat(lg: str, r: dict, droite: int, y: float, limite: int, defaut: tuple, taille: int = 84) -> Element:
     """Carte jaune du résultat, à droite de la dernière ligne (ou à la position donnée par la fiche)."""
-    carte = carte_formule(tr(r["tex"], lg), 380, 200, taille, surligne=True)
+    carte = carte_formule(tr(r["tex"], lg), int(r.get("largeur", 380)), 200, taille, surligne=True)
     x = r.get("x") or min(droite + 40 + carte.width / 2, limite - carte.width / 2)
     if not r.get("x") and not r.get("y") and droite + 20 + carte.width > limite:
         # pas la place à droite de la dernière ligne : la carte passe dessous, sans masquer le calcul
@@ -392,19 +396,27 @@ def page_calcul(d: dict, lg: str) -> Plan:
         y += 130
     lignes = d["lignes"]
     pas = min(190, (A[3] - 60 - y) // max(1, len(lignes)))
-    els, droite = _lignes_calcul(p, lg, lignes, 90, y + 70, pas, 1280, d.get("taille", T_FORMULE))
-    p.elements += els
     r = d["resultat"]
-    yr = y + 70 + (len(lignes) - 1) * pas
-    carte = _carte_resultat(lg, r, droite, yr, A[2] - 30, (len(lignes) - 1, 0.85))
+    for _ in range(2):
+        els, droite = _lignes_calcul(p, lg, lignes, 90, y + 70, pas, 1280, d.get("taille", T_FORMULE))
+        yr = y + 70 + (len(lignes) - 1) * pas
+        carte = _carte_resultat(lg, r, droite, yr, A[2] - 30, (len(lignes) - 1, 0.85))
+        deborde = carte.pos[1] + carte.sprite.height / 2 - (A[3] - 15)
+        if deborde <= 0 or len(lignes) < 2:
+            break
+        # carte passée sous la dernière ligne et coupée par le bas de la case : on resserre les lignes
+        pas -= int(deborde / (len(lignes) - 1)) + 1
+    p.elements += els
     sfx = E.sfx(tr(d.get("onomatopee", LIBELLES[lg]["tadam"]), lg), 90, angle=-8)
     cx, cw, ch = carte.pos[0], carte.sprite.width, carte.sprite.height
-    if cx + cw / 2 + 20 + sfx.width < A[2] - 10:          # à droite de la carte : ne masque aucune ligne
+    if carte.pos[1] > yr + 10:                            # carte passée sous la dernière ligne : onomatopée à sa gauche
+        pos_sfx = (max(A[0] + 20 + sfx.width / 2, cx - cw / 2 - 30 - sfx.width / 2), carte.pos[1])
+    elif cx + cw / 2 + 20 + sfx.width < A[2] - 10:        # à droite de la carte : ne masque aucune ligne
         pos_sfx = (cx + cw / 2 + 20 + sfx.width / 2, yr)
     elif yr + ch / 2 + 20 + sfx.height < A[3] - 10:       # sinon dessous
         pos_sfx = (cx, yr + ch / 2 + 10 + sfx.height / 2)
-    else:                                                 # sinon au-dessus, calé sur le bord droit de la case
-        pos_sfx = (A[2] - 20 - sfx.width / 2, yr - ch / 2 - sfx.height / 2 + 10)
+    else:                                                 # sinon à cheval sur la gouttière de droite, à la hauteur de la
+        pos_sfx = (A[2] + 10, yr - ch / 2 + 15)           # carte : ne masque plus la fin de l'avant-dernière ligne
     p.elements += [
         carte,
         Element(sfx, pos_sfx,
@@ -464,10 +476,11 @@ def page_exercice(d: dict, lg: str) -> Plan:
     A = (M, T_BAS + G, 1440, H - M)
     B = (1440 + G, T_BAS + G, L - M, H - M)
     p.cases = [Case(A, (-1, 0.1)), Case(B, (-1, 0.2), trame=True)]
+    enonce = E.cartouche(tr(d["enonce"], lg), 52, 1300)
     p.elements += [
         bandeau_element(tr(d.get("titre", LIBELLES[lg]["exercice"]), lg), fond=E.OR, encre=E.ENCRE,
                         sous_titre=tr(d.get("sous_titre", ""), lg)),
-        Element(E.cartouche(tr(d["enonce"], lg), 52, 1300), (740, 320), (0, 0.1), "glisse"),
+        Element(enonce, (740, 320), (0, 0.1), "glisse"),
         Element(vivant("cubo-montre", 300), (1670, 850), (-1, 0.3), "glisse", clip=clip(B)),
         Element(bulle(LIBELLES[lg]["pause"], 56, 260), (1670, 420), (0, 0.85), "pop", fin=(1, 0.0), son="pop"),
     ]
@@ -476,16 +489,24 @@ def page_exercice(d: dict, lg: str) -> Plan:
     for i in range(n):                                   # compte à rebours : n, …, 1, une seconde chacun
         p.elements.append(Element(E.sfx(str(n - i), 240, couleur=E.OR, angle=0), (740, 690), (0, 1.0, 0.1 + i), "pop", 0.2,
                                   fin=(0, 1.0, 0.95 + i), son="tic"))
-    y0 = 520
+    y0 = max(520, 320 + enonce.height // 2 + 70)      # première ligne de la correction jamais sous l'énoncé
     if d.get("donnees"):            # données chiffrées en formule (les symboles ∩, ∣… n'existent pas dans la police BD)
-        p.elements.append(Element(formule(tr(d["donnees"], lg), 1300, 100, 70), (740, 450), (0, 0.3), "balayage", 0.6))
-        y0 = 580
+        f = formule(tr(d["donnees"], lg), 1300, 100, 70)
+        yd = max(450, 320 + enonce.height // 2 + 15 + f.height // 2)      # jamais sous l'énoncé
+        p.elements.append(Element(f, (740, yd), (0, 0.3), "balayage", 0.6))
+        y0 = yd + 130
     lignes = d["lignes"]
     pas = min(170, (A[3] - 70 - y0) // max(1, len(lignes)))
-    els, droite = _lignes_calcul(p, lg, lignes, 80, y0, pas, 1300, d.get("taille", 76))
+    for _ in range(2):          # carte du résultat sous la dernière ligne et hors de la case : on resserre les lignes
+        els, droite = _lignes_calcul(p, lg, lignes, 80, y0, pas, 1300, d.get("taille", 76))
+        yr = y0 + (len(lignes) - 1) * pas
+        carte = _carte_resultat(lg, d["resultat"], droite, yr, A[2] - 30, (len(p.repliques) - 1, 0.85), 76)
+        deborde = carte.pos[1] + carte.sprite.height / 2 - (A[3] - 15)
+        if deborde <= 0 or len(lignes) < 2:
+            break
+        pas -= int(deborde / (len(lignes) - 1)) + 1
     p.elements += els
-    yr = y0 + (len(lignes) - 1) * pas
-    p.elements.append(_carte_resultat(lg, d["resultat"], droite, yr, A[2] - 30, (len(p.repliques) - 1, 0.85), 76))
+    p.elements.append(carte)
     return p
 
 
@@ -535,18 +556,26 @@ from .pages_graphiques import TYPES_GRAPHIQUES  # noqa: E402  (graphiques : axe 
 TYPES.update(TYPES_GRAPHIQUES)
 from .vectoriel import TYPES_VECTO  # noqa: E402
 TYPES.update(TYPES_VECTO)
+from .pages_demo import TYPES_DEMO  # noqa: E402  (démonstration au tableau, écrite à la craie)
+TYPES.update(TYPES_DEMO)
 
 
 def construire(page: dict, langue: str) -> Plan:
     t = page.get("type")
     if t not in TYPES:
         raise PageInvalide(f"type de page inconnu « {t} » ({', '.join(TYPES)})")
+    if page.get("ecriture") == "main" and page.get("lignes"):   # toute la page écrite à la main (une ligne peut dire non)
+        page = {**page, "lignes": [{"ecriture": "main", **l} for l in page["lignes"]]}
     try:
         p = TYPES[t](page, langue)
     except KeyError as exc:
         raise PageInvalide(f"page « {t} » : champ obligatoire manquant {exc}") from exc
     if page.get("pause_debut"):               # silence avant la première réplique (jingle d'ouverture)
         p.avant = float(page["pause_debut"])
+    for k, s in (page.get("pauses") or {}).items():   # {réplique: secondes} : pause de réflexion sur toute page
+        if not 0 <= int(k) < len(p.repliques):
+            raise PageInvalide(f"pauses : réplique {k} inexistante")
+        p.pauses[int(k)] = p.pauses.get(int(k), 0.0) + float(s)
     if page.get("pause_fin"):                 # silence après la dernière réplique (jingle de fin)
         k = len(p.repliques) - 1
         p.pauses[k] = p.pauses.get(k, 0.0) + float(page["pause_fin"])

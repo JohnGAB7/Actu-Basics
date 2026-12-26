@@ -1,0 +1,655 @@
+# Parcours actuariel (DEC-086), vidéo 9 : séance A2 s02 « Nombre de sinistres : binomiale et Poisson ».
+# BROUILLON. Écrite le 24/12/2026 par le fil « Concevoir les leçons » (reprise de la production, consigne de JG du 23/12 :
+# tout le Parcours actuariel à ce fil, Shorts compris).
+# Source de la matière : labs/contenus/actuariat/a2/s02.yaml (cours, exemples guidés, exercices corrigés) ; chiffres repris :
+# loi 0, 1, 2 à 0,7 / 0,2 / 0,1 (E = 0,4 ; Var = 0,44 ; coût 500 € : 200 € et 331,66 €) ; 10 contrats à 10 % (0,3487 ;
+# 0,3874 ; 0,6513) ; Poisson(0,3) (3,69 % pour au moins deux) ; 20 contrats à 5 % contre Poisson(1) ; Poisson(2), au
+# moins trois (0,3233). Exemples neufs : 0 à 3 sinistres (exercice 1.1), 5 contrats à 20 % (exercice 2.1), Poisson(0,5)
+# (exercice 3.1), 5 contrats à 30 % (approximation mauvaise).
+# Compétences : variable discrète et fonction de masse ; espérance, variance, écart-type, transformation affine ;
+# Bernoulli et binomiale (coefficient binomial défini) ; loi de Poisson ; approximation binomiale-Poisson et ses limites ;
+# surdispersion.
+# Prérequis enseignés avant : vidéo 8 (indépendance, au moins un sinistre). Vidéo suivante : « Montant d'un sinistre :
+# lois continues » (A2 s03).
+# Voix narratrice (DEC-088) : elle parle des personnages, jamais en leur nom ; bouches immobiles.
+id: 2026-12-manga-act-a2s02-nombre-sinistres-binomiale-poisson
+type_fiche: manga
+langues: [fr, en]
+competence:
+  fr: "Décrire le nombre de sinistres par une loi discrète : fonction de masse, espérance, variance et écart-type ; reconnaître et calculer une loi binomiale et une loi de Poisson ; juger l'approximation de la binomiale par la Poisson et repérer la surdispersion"
+  en: "Describe the number of claims with a discrete distribution: probability mass function, expected value, variance and standard deviation; recognise and compute a binomial and a Poisson distribution; judge the Poisson approximation to the binomial and spot overdispersion"
+validation:
+  statut: brouillon
+
+editions:
+  fr:
+    titre: "Nombre de sinistres : loi binomiale et loi de Poisson, espérance et variance | Parcours actuariel 9"
+    miniature: "1 SINISTRE ? 2 ? 3 ?"
+    description: >-
+      Séance A2 s02 du Parcours actuariel, du niveau bac jusqu'aux examens professionnels d'actuariat (examen P de la
+      Society of Actuaries). Combien de sinistres l'an prochain ? La réponse n'est pas un chiffre, c'est une loi. Tu
+      apprends à décrire un nombre de sinistres par sa fonction de masse, à calculer espérance, variance et écart-type,
+      à reconnaître une loi binomiale et une loi de Poisson, à comparer les deux sur un graphique animé et à repérer la
+      surdispersion. Exemples fictifs. Définitions formelles, exemples résolus pas à pas, erreurs fréquentes et
+      exercices corrigés jusqu'au type examen.
+    hashtags: ["#actuariat", "#probabilites", "#loidepoisson", "#examenP", "#manga"]
+  en:
+    titre: "Number of claims: binomial and Poisson distributions, mean and variance | Actuarial path 9"
+    miniature: "1 CLAIM? 2? 3?"
+    description: >-
+      Session A2 s02 of the Actuarial path, from high school to professional actuarial exams (Society of Actuaries
+      Exam P). How many claims next year? The answer is not a number, it is a distribution. You learn to describe a
+      number of claims with its probability mass function, to compute the expected value, variance and standard
+      deviation, to recognise a binomial and a Poisson distribution, to compare both on an animated chart and to spot
+      overdispersion. Fictional examples. Formal definitions, worked examples step by step, common mistakes and solved
+      exercises up to exam level.
+    hashtags: ["#actuarial", "#probability", "#poisson", "#examP", "#manga"]
+
+pages:
+  # ------------------------------------------------------------------ ouverture
+  - type: scene
+    decor: bureau-assurance
+    decor_trace: true
+    ambiance: bureau
+    bruitages: [{nom: jingle, a: [-1, 0.0], volume: 2.5}]
+    pause_debut: 3.0
+    opacite_decor: 0.65
+    profondeur: 30
+    objets: [{nom: carnet-comptes, x: 1000, y: 600, hauteur: 260, anim: trace, a: [1, 0.2]}]
+    persos: [{nom: john-salue, x: 330, hauteur: 600}, {nom: andrea-perplexe, x: 1620, hauteur: 560, a: [1, 0.0]}]
+    bulles:
+      - {texte: {fr: "Combien de sinistres l'an prochain ?", en: "How many claims next year?"}, x: 1000, y: 210, largeur: 560, a: [2, 0.2], queue: [0.8, 1.2]}
+    cartouche: {texte: {fr: "Une loi, pas un chiffre", en: "A distribution, not a number"}, a: [3, 0.0]}
+    voix:
+      fr: ["Bonjour et bienvenue dans le parcours actuariel d'Actu-Basics ! Avec John, notre actuaire, on continue aujourd'hui le module sur les probabilités pour l'assurance.",
+           "Actu-Basics Assurance, une entreprise fictive, prépare son budget. Andrea, qui rejoint l'équipe, doit prévoir le nombre de sinistres de l'an prochain.",
+           "Elle cherche un chiffre unique. Mais personne ne connaît à l'avance le nombre de sinistres. Il peut y en avoir zéro, un, deux, ou davantage.",
+           "Dans cette séance, tu apprends à décrire ce nombre par une loi de probabilité, puis à utiliser les deux lois reines de l'actuaire, la binomiale et la Poisson."]
+      en: ["Hello and welcome to the Actu-Basics actuarial path! With John, our actuary, today we continue the module on probability for insurance.",
+           "Actu-Basics Insurance, a fictional company, is preparing its budget. Andrea, who is joining the team, must forecast next year's number of claims.",
+           "She is looking for a single number. But nobody knows the number of claims in advance. There may be zero, one, two, or more.",
+           "In this session, you learn to describe this number with a probability distribution, then to use the actuary's two key distributions, the binomial and the Poisson."]
+
+  - type: scene
+    titre: {fr: "LA QUESTION D'EXAMEN", en: "THE EXAM QUESTION"}
+    decor: bureau-assurance
+    opacite_decor: 0.3
+    x_liste: 640
+    liste:
+      - {texte: {fr: "En moyenne, 2 sinistres par an", en: "On average, 2 claims a year"}, a: [0, 0.4]}
+      - {texte: {fr: "Nombre de sinistres : loi de Poisson", en: "Number of claims: Poisson distribution"}, a: [0, 0.8]}
+      - {texte: {fr: "Probabilité d'au moins 3 sinistres ?", en: "Probability of at least 3 claims?"}, a: [1, 0.2]}
+    persos: [{nom: cubo-montre, x: 1700, hauteur: 380}]
+    voix:
+      fr: ["À la fin de cette vidéo, tu sauras résoudre ce problème de type examen. Une flotte de véhicules fictive a en moyenne deux sinistres par an, et l'on modélise leur nombre par une loi de Poisson.",
+           "Quelle est la probabilité d'avoir au moins trois sinistres dans l'année ? On le résoudra ensemble à la fin."]
+      en: ["By the end of this video, you will solve this exam-style problem. A fictional vehicle fleet has two claims a year on average, and their number is modelled by a Poisson distribution.",
+           "What is the probability of at least three claims in the year? We will solve it together at the end."]
+
+  - type: scene
+    decor: bureau-assurance
+    opacite_decor: 0.35
+    persos: [{nom: cubo-face, x: 960, hauteur: 520}]
+    bulles: [{texte: {fr: "Prérequis : indépendance et « au moins un » !", en: "Prerequisite: independence and \"at least one\"!"}, x: 960, y: 230, largeur: 640, a: [0, 0.2]}]
+    voix:
+      fr: ["Pour cette séance, il te faut l'indépendance et la probabilité d'au moins un sinistre, vues dans la vidéo précédente du parcours, ainsi que les puissances et les sommes."]
+      en: ["For this session, you need independence and the probability of at least one claim, seen in the previous video of the path, as well as powers and sums."]
+
+  - type: scene
+    titre: {fr: "AU PROGRAMME", en: "WHAT YOU WILL LEARN"}
+    x_liste: 880
+    liste:
+      - {texte: {fr: "Loi discrète, espérance et variance", en: "Discrete distribution, mean and variance"}, a: [1, 0.0]}
+      - {texte: {fr: "La loi binomiale", en: "The binomial distribution"}, a: [2, 0.0]}
+      - {texte: {fr: "La loi de Poisson", en: "The Poisson distribution"}, a: [3, 0.0]}
+      - {texte: {fr: "Binomiale ou Poisson ? Les limites", en: "Binomial or Poisson? The limits"}, a: [4, 0.0]}
+    persos: [{nom: john-presente, x: 370, hauteur: 520}]
+    voix:
+      fr: ["Voici les quatre chapitres de cette séance.",
+           "Un, la loi d'une variable discrète, avec son espérance et sa variance.",
+           "Deux, la loi binomiale, pour un nombre fixe de contrats.",
+           "Trois, la loi de Poisson, pour un nombre d'événements sur une période.",
+           "Quatre, la comparaison des deux lois, et les limites de ces modèles."]
+      en: ["Here are the four chapters of this session.",
+           "One, the distribution of a discrete variable, with its expected value and variance.",
+           "Two, the binomial distribution, for a fixed number of policies.",
+           "Three, the Poisson distribution, for a number of events over a period.",
+           "Four, the comparison of both distributions, and the limits of these models."]
+
+  # ------------------------------------------------------------------ chapitre 1 · loi discrète, espérance, variance
+  - type: scene
+    titre: {fr: "CHAPITRE 1", en: "CHAPTER 1"}
+    sous_titre: {fr: "loi discrète, espérance et variance", en: "discrete distribution, mean and variance"}
+    decor: salle-de-classe
+    decor_trace: true
+    ambiance: salle-de-classe
+    profondeur: 24
+    objets: [{nom: dossiers-sinistres, x: 1000, y: 600, hauteur: 250, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: john-prof-presente, x: 330, hauteur: 560}]
+    bulles: [{texte: {fr: "0, 1 ou 2 sinistres… avec quelles chances ?", en: "0, 1 or 2 claims… with what chances?"}, x: 1320, y: 320, largeur: 500, a: [1, 0.3]}]
+    voix:
+      fr: ["Passons au chapitre un, la loi discrète, l'espérance et la variance. John étudie un contrat d'habitation du portefeuille fictif.",
+           "Dans l'année, ce contrat peut avoir zéro, un ou deux sinistres. Pour le décrire, il faut la probabilité de chacune de ces valeurs."]
+      en: ["Let us move on to chapter one, the discrete distribution, expected value and variance. John studies a home policy of the fictional portfolio.",
+           "During the year, this policy may have zero, one or two claims. To describe it, we need the probability of each of these values."]
+
+  - type: definition
+    style: tableau
+    perso_parle: false
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "fonction de masse, espérance, variance", en: "mass function, expected value, variance"}
+    hypotheses:
+      fr: "Une variable aléatoire discrète X prend des valeurs isolées k. Sa fonction de masse est p k = P(X = k),\navec p k positif ou nul et une somme égale à 1. Son espérance et sa variance valent :"
+      en: "A discrete random variable X takes isolated values k. Its mass function is p k = P(X = k),\nwith p k zero or positive and a sum equal to 1. Its expected value and variance are:"
+    formule: 'E[X]=\sum_{k}k\times p_{k}\qquad \mathrm{Var}(X)=E[X^{2}]-(E[X])^{2}\qquad \sigma=\sqrt{\mathrm{Var}(X)}'
+    lecture: {fr: "Espérance : moyenne pondérée · Variance : dispersion autour d'elle", en: "Expected value: weighted average · Variance: spread around it"}
+    voix:
+      fr: ["Définition. Une variable aléatoire discrète X prend des valeurs isolées, comme zéro, un, deux sinistres. Sa fonction de masse donne la probabilité de chaque valeur k. Ces probabilités sont positives ou nulles, et leur somme vaut un. L'espérance de X est la somme des valeurs k, pondérées par leurs probabilités. La variance vaut l'espérance de X au carré, moins le carré de l'espérance. L'écart-type est la racine carrée de la variance.",
+           "Dit simplement, l'espérance est la moyenne à long terme, sur un très grand nombre d'années. La variance mesure à quel point les valeurs s'écartent de cette moyenne. L'écart-type dit la même chose, mais dans l'unité de X."]
+      en: ["Definition. A discrete random variable X takes isolated values, such as zero, one, two claims. Its mass function gives the probability of each value k. These probabilities are zero or positive, and they add up to one. The expected value of X is the sum of the values k, weighted by their probabilities. The variance equals the expected value of X squared, minus the square of the expected value. The standard deviation is the square root of the variance.",
+           "Put simply, the expected value is the long-run average, over a very large number of years. The variance measures how far the values stray from this average. The standard deviation says the same thing, but in the unit of X."]
+
+  - type: tableau
+    titre: {fr: "EXEMPLE 1.1", en: "EXAMPLE 1.1"}
+    sous_titre: {fr: "loi du nombre de sinistres d'un contrat", en: "distribution of a policy's number of claims"}
+    colonnes: [{fr: "k", en: "k"}, {fr: "P(X = k)", en: "P(X = k)"}, {fr: "k fois P", en: "k times P"}, {fr: "k² fois P", en: "k² times P"}]
+    lignes:
+      - [{fr: "0", en: "0"}, {fr: "0,7", en: "0.7"}, {fr: "0", en: "0"}, {fr: "0", en: "0"}]
+      - [{fr: "1", en: "1"}, {fr: "0,2", en: "0.2"}, {fr: "0,2", en: "0.2"}, {fr: "0,2", en: "0.2"}]
+      - [{fr: "2", en: "2"}, {fr: "0,1", en: "0.1"}, {fr: "0,2", en: "0.2"}, {fr: "0,4", en: "0.4"}]
+      - [{fr: "Total", en: "Total"}, {fr: "1", en: "1"}, {fr: "0,4", en: "0.4"}, {fr: "0,6", en: "0.6"}]
+    reponses: [2, 3]
+    a_reponses: {0: [1, 0.2], 1: [1, 0.45], 2: [1, 0.7], 3: [2, 0.2]}
+    surligne:
+      - {cellule: [3, 2], a: [2, 0.5]}
+      - {cellule: [3, 3], a: [2, 0.8], etiquette: {fr: "E[X] = 0,4 et E[X²] = 0,6", en: "E[X] = 0.4 and E[X²] = 0.6"}}
+    voix:
+      fr: ["Exemple résolu, tiré de la séance du site. Le contrat n'a aucun sinistre avec une probabilité de zéro virgule sept, un sinistre avec zéro virgule deux, et deux sinistres avec zéro virgule un. La somme fait bien un.",
+           "On remplit la colonne k fois P. Zéro fois zéro virgule sept, zéro. Un fois zéro virgule deux, zéro virgule deux. Deux fois zéro virgule un, zéro virgule deux. Puis la colonne k au carré fois P. Zéro, puis zéro virgule deux, puis quatre fois zéro virgule un, zéro virgule quatre.",
+           "On additionne chaque colonne. L'espérance vaut zéro virgule quatre sinistre par an. L'espérance de X au carré vaut zéro virgule six."]
+      en: ["Worked example, taken from the site's session. The policy has no claim with a probability of zero point seven, one claim with zero point two, and two claims with zero point one. The sum is indeed one.",
+           "We fill in the column k times P. Zero times zero point seven, zero. One times zero point two, zero point two. Two times zero point one, zero point two. Then the column k squared times P. Zero, then zero point two, then four times zero point one, zero point four.",
+           "We add up each column. The expected value is zero point four claim a year. The expected value of X squared is zero point six."]
+
+  - type: calcul
+    ecriture: main
+    titre: {fr: "EXEMPLE 1.2", en: "EXAMPLE 1.2"}
+    sous_titre: {fr: "variance, écart-type et coût", en: "variance, standard deviation and cost"}
+    cartouche: {fr: "Indemnité fictive : 500 € par sinistre", en: "Fictional benefit: €500 per claim"}
+    lignes:
+      - {tex: {fr: '\mathrm{Var}(X)=0{,}6-0{,}4^{2}=0{,}6-0{,}16=0{,}44', en: '\mathrm{Var}(X)=0.6-0.4^{2}=0.6-0.16=0.44'}, a: [0, 0.6]}
+      - {tex: {fr: '\sigma_{X}=\sqrt{0{,}44}=0{,}6633', en: '\sigma_{X}=\sqrt{0.44}=0.6633'}, a: [1, 0.3]}
+      - {largeur: 640, tex: {fr: 'E[500X]=500\times 0{,}4=200\ \text{€}', en: 'E[500X]=500\times 0.4=200'}, a: [2, 0.3]}
+      - {largeur: 1000, tex: {fr: '\mathrm{Var}(500X)=500^{2}\times\left(E[X^{2}]-(E[X])^{2}\right)=500^{2}\times 0{,}44=110\,000', en: '\mathrm{Var}(500X)=500^{2}\times\left(E[X^{2}]-(E[X])^{2}\right)=500^{2}\times 0.44=110{,}000'}, a: [3, 0.5]}
+    resultat: {tex: {fr: '\sigma_{500X}=500\times 0{,}6633=331{,}66\ \text{€}', en: '\sigma_{500X}=500\times 0.6633=331.66'}, a: [4, 0.2]}
+    verification:
+      a: [4, 0.8]
+      bulle: {fr: "Variance fois 500², écart-type fois 500 !", en: "Variance times 500², standard deviation times 500!"}
+    voix:
+      fr: ["Calculons la variance. Zéro virgule six, moins zéro virgule quatre au carré, soit zéro virgule six moins zéro virgule seize. La variance vaut zéro virgule quarante-quatre.",
+           "L'écart-type est sa racine carrée, zéro virgule six six trois trois sinistre.",
+           "L'assureur verse cinq cents euros par sinistre. Le coût vaut cinq cents fois X. Son espérance vaut cinq cents fois zéro virgule quatre, soit deux cents euros.",
+           "Pourquoi multiplier par a au carré ? L'espérance de a fois X vaut a fois E de X, et celle de son carré vaut a au carré fois E de X au carré. Dans la formule de la variance, les deux termes sont multipliés par a au carré. Celle du coût vaut cinq cents au carré, fois zéro virgule quarante-quatre, soit cent dix mille euros au carré.",
+           "L'écart-type, lui, est multiplié par cinq cents. Il vaut trois cent trente et un virgule soixante-six euros, dans la même unité que le coût."]
+      en: ["Let us compute the variance. Zero point six, minus zero point four squared, which is zero point six minus zero point one six. The variance is zero point four four.",
+           "The standard deviation is its square root, zero point six six three three claim.",
+           "The insurer pays five hundred euros per claim. The cost is five hundred times X. Its expected value is five hundred times zero point four, which is two hundred euros.",
+           "Why multiply by a squared? The expected value of a times X is a times E of X, and that of its square is a squared times E of X squared. In the variance formula, both terms are multiplied by a squared. The variance of the cost is five hundred squared, times zero point four four, which is one hundred and ten thousand squared euros.",
+           "The standard deviation, however, is multiplied by five hundred. It is three hundred and thirty-one point six six euros, in the same unit as the cost."]
+
+  - type: erreur
+    titre: {fr: "ERREUR FRÉQUENTE", en: "COMMON MISTAKE"}
+    bulle: {fr: "La variance, c'est E[X²] ?", en: "Is the variance E[X²]?"}
+    faux: {fr: '\mathrm{Var}(X)=E[X^{2}]=0{,}6', en: '\mathrm{Var}(X)=E[X^{2}]=0.6'}
+    explication: {fr: '\text{il manque le carré de la moyenne}', en: '\text{the squared mean is missing}'}
+    cartouche: {fr: "On retire toujours le carré de l'espérance.", en: "Always subtract the square of the expected value."}
+    correction: {fr: '\mathrm{Var}(X)=0{,}6-0{,}4^{2}=0{,}44', en: '\mathrm{Var}(X)=0.6-0.4^{2}=0.44'}
+    voix:
+      fr: ["Erreur fréquente, confondre la variance avec l'espérance de X au carré. On oublie alors de retirer le carré de la moyenne, et l'on trouve zéro virgule six.",
+           "La variance mesure l'écart à la moyenne. Il faut donc retirer zéro virgule quatre au carré, et l'on trouve zéro virgule quarante-quatre. L'ordre inverse donnerait une variance négative, ce qui est impossible."]
+      en: ["A common mistake is mixing up the variance with the expected value of X squared. We then forget to subtract the square of the mean, and we find zero point six.",
+           "The variance measures the gap to the mean. So we must subtract zero point four squared, and we find zero point four four. The reverse order would give a negative variance, which is impossible."]
+
+  - type: tableau
+    titre: {fr: "EXERCICE 1.1", en: "EXERCISE 1.1"}
+    sous_titre: {fr: "fondamental · à toi de jouer", en: "fundamental · your turn"}
+    colonnes: [{fr: "k", en: "k"}, {fr: "P(X = k)", en: "P(X = k)"}, {fr: "k fois P", en: "k times P"}, {fr: "k² fois P", en: "k² times P"}]
+    lignes:
+      - [{fr: "0", en: "0"}, {fr: "0,5", en: "0.5"}, {fr: "0", en: "0"}, {fr: "0", en: "0"}]
+      - [{fr: "1", en: "1"}, {fr: "0,3", en: "0.3"}, {fr: "0,3", en: "0.3"}, {fr: "0,3", en: "0.3"}]
+      - [{fr: "2", en: "2"}, {fr: "0,15", en: "0.15"}, {fr: "0,3", en: "0.3"}, {fr: "0,6", en: "0.6"}]
+      - [{fr: "3", en: "3"}, {fr: "0,05", en: "0.05"}, {fr: "0,15", en: "0.15"}, {fr: "0,45", en: "0.45"}]
+      - [{fr: "Total", en: "Total"}, {fr: "1", en: "1"}, {fr: "0,75", en: "0.75"}, {fr: "1,35", en: "1.35"}]
+    reponses: [2, 3]
+    a_reponses: {0: [1, 0.15], 1: [1, 0.35], 2: [1, 0.55], 3: [1, 0.75], 4: [2, 0.2]}
+    cartouche: {fr: "Var(X) = 1,35 − 0,75² = 1,35 − 0,5625 = 0,7875", en: "Var(X) = 1.35 − 0.75² = 1.35 − 0.5625 = 0.7875"}
+    voix:
+      fr: ["À toi de jouer maintenant ! Un autre contrat fictif peut avoir zéro, un, deux ou trois sinistres, avec les probabilités zéro virgule cinq, zéro virgule trois, zéro virgule quinze et zéro virgule zéro cinq. Calcule son espérance et sa variance. Mets la vidéo sur pause.",
+           "On remplit les deux colonnes. Pour k fois P, zéro, zéro virgule trois, zéro virgule trois, et zéro virgule quinze. Pour k au carré fois P, zéro, zéro virgule trois, zéro virgule six, et neuf fois zéro virgule zéro cinq, soit zéro virgule quarante-cinq.",
+           "L'espérance vaut zéro virgule soixante-quinze. L'espérance de X au carré vaut un virgule trente-cinq. La variance vaut un virgule trente-cinq, moins zéro virgule soixante-quinze au carré, soit un virgule trente-cinq moins zéro virgule cinq six deux cinq. Elle vaut zéro virgule sept huit sept cinq."]
+      en: ["Your turn now! Another fictional policy may have zero, one, two or three claims, with probabilities zero point five, zero point three, zero point one five and zero point zero five. Compute its expected value and its variance. Pause the video.",
+           "We fill in both columns. For k times P, zero, zero point three, zero point three, and zero point one five. For k squared times P, zero, zero point three, zero point six, and nine times zero point zero five, which is zero point four five.",
+           "The expected value is zero point seven five. The expected value of X squared is one point three five. The variance is one point three five, minus zero point seven five squared, which is one point three five minus zero point five six two five. It equals zero point seven eight seven five."]
+
+  # ------------------------------------------------------------------ chapitre 2 · binomiale
+  - type: scene
+    titre: {fr: "CHAPITRE 2", en: "CHAPTER 2"}
+    sous_titre: {fr: "la loi binomiale", en: "the binomial distribution"}
+    decor: bureau-executif
+    decor_trace: true
+    ambiance: bureau
+    profondeur: 24
+    objets: [{nom: contrat, x: 1000, y: 590, hauteur: 260, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: marvette-reflechie, x: 330, hauteur: 540}]
+    bulles: [{texte: {fr: "10 contrats à 10 %… combien de sinistrés ?", en: "10 policies at 10%… how many with a claim?"}, x: 1320, y: 330, largeur: 500, a: [1, 0.3]}]
+    voix:
+      fr: ["Passons au chapitre deux, la loi binomiale. Marvette suit dix contrats d'entreprise indépendants. Chacun a dix pour cent de risque d'être sinistré dans l'année, et au plus une fois.",
+           "Elle veut la loi du nombre de contrats sinistrés. Il y a un nombre fixe de contrats, la même probabilité pour chacun, et l'indépendance. C'est le cadre de la loi binomiale."]
+      en: ["Let us move on to chapter two, the binomial distribution. Marvette follows ten independent business policies. Each has a ten percent risk of a claim during the year, and at most once.",
+           "She wants the distribution of the number of policies with a claim. There is a fixed number of policies, the same probability for each, and independence. This is the setting of the binomial distribution."]
+
+  - type: definition
+    style: tableau
+    perso_parle: false
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "loi binomiale", en: "binomial distribution"}
+    hypotheses:
+      fr: "n essais indépendants, chacun réussi avec la même probabilité p. Le nombre X de succès suit la loi binomiale.\nLe coefficient « k parmi n » compte les façons de choisir les k succès parmi les n essais."
+      en: "n independent trials, each a success with the same probability p. The number X of successes follows the binomial\ndistribution. The coefficient \"n choose k\" counts the ways to pick the k successes among the n trials."
+    formule: 'P(X=k)=\binom{n}{k}p^{k}(1-p)^{n-k}\qquad E[X]=n\times p\qquad \mathrm{Var}(X)=n\times p\times(1-p)'
+    lecture: {fr: "k parmi n = n ! / (k ! (n - k) !) · exemple : 1 parmi 3 = 3", en: "n choose k = n! / (k! (n - k)!) · example: 3 choose 1 = 3"}
+    voix:
+      fr: ["Définition. On répète n essais indépendants, et chacun réussit avec la même probabilité p. Le nombre X de succès suit la loi binomiale de paramètres n et p. La probabilité d'exactement k succès vaut le coefficient k parmi n, fois p puissance k, fois un moins p, puissance n moins k. Son espérance vaut n p, et sa variance n p fois un moins p.",
+           "Dit simplement, une suite précise de k succès et n moins k échecs a pour probabilité p puissance k fois un moins p puissance n moins k, par indépendance. Le coefficient k parmi n compte combien de suites différentes donnent k succès. Par exemple, un sinistre parmi trois contrats peut toucher le premier, le deuxième ou le troisième, soit trois façons. Pour l'espérance n fois p et la variance n fois p fois un moins p, on les démontre juste après."]
+      en: ["Definition. We repeat n independent trials, and each succeeds with the same probability p. The number X of successes follows the binomial distribution with parameters n and p. The probability of exactly k successes equals the coefficient n choose k, times p to the power k, times one minus p, to the power n minus k. Its expected value is n p, and its variance n p times one minus p.",
+           "Put simply, one precise sequence of k successes and n minus k failures has probability p to the power k times one minus p to the power n minus k, by independence. The coefficient n choose k counts how many different sequences give k successes. For example, one claim among three policies can hit the first, the second or the third, so three ways. The expected value n times p and the variance n times p times one minus p are proved right after."]
+
+  - type: demonstration
+    sous_titre: {fr: "somme de variables indépendantes", en: "sum of independent variables"}
+    enonce: {fr: "X et Y indépendantes, comme les événements de la vidéo 8 : P(X = x et Y = y) = P(X = x) × P(Y = y).", en: "X and Y independent, like the events of video 8: P(X = x and Y = y) = P(X = x) × P(Y = y)."}
+    lignes:
+      - {tex: 'E[X+Y]=\sum_{x,y}(x+y)\times P(X=x,Y=y)=E[X]+E[Y]'}
+      - {tex: 'E[X\times Y]=\sum_{x,y}x\times y\times P(X=x)\times P(Y=y)=E[X]\times E[Y]'}
+      - {tex: '\mathrm{Var}(X+Y)=E[(X+Y)^{2}]-(E[X]+E[Y])^{2}'}
+      - {tex: '=\mathrm{Var}(X)+\mathrm{Var}(Y)+2\times\left(E[X\times Y]-E[X]\times E[Y]\right)'}
+      - {tex: '\mathrm{Var}(X+Y)=\mathrm{Var}(X)+\mathrm{Var}(Y)', encadre: true}
+    voix:
+      fr: ["Démonstration au tableau. Deux variables X et Y sont indépendantes quand, comme pour les événements de la vidéo huit, la probabilité d'avoir à la fois X égal x et Y égal y est le produit des deux probabilités. On va montrer que, dans ce cas, les variances s'ajoutent.",
+           "D'abord l'espérance de la somme. On additionne x plus y, chacun multiplié par la probabilité du couple, puis on sépare les deux morceaux. Pour un x fixé, la somme sur y des probabilités des couples redonne P de X égal x, par les probabilités totales de la vidéo huit. On retrouve E de X plus E de Y. L'espérance d'une somme est la somme des espérances, même sans indépendance.",
+           "Ensuite l'espérance du produit. L'indépendance remplace la probabilité du couple par le produit des deux probabilités. La double somme se sépare en deux sommes simples, et l'on obtient E de X fois E de Y.",
+           "La variance de la somme est l'espérance de son carré, moins le carré de son espérance, par la définition du chapitre un.",
+           "On développe les deux carrés avec l'identité remarquable a plus b au carré, et on utilise la première ligne. On regroupe ce qui concerne X, puis ce qui concerne Y. Il reste deux fois la différence entre E de X fois Y et E de X fois E de Y.",
+           "Par la deuxième ligne, cette différence est nulle pour des variables indépendantes. La variance d'une somme de variables indépendantes est donc la somme de leurs variances. Avec plus de deux variables, on applique la même règle de proche en proche."]
+      en: ["Proof on the blackboard. Two variables X and Y are independent when, as for the events of video eight, the probability of having both X equal to x and Y equal to y is the product of the two probabilities. We will show that, in this case, variances add up.",
+           "First the expected value of the sum. We add x plus y, each multiplied by the probability of the pair, then we split the two pieces. For a fixed x, the sum over y of the probabilities of the pairs gives back P of X equals x, by the law of total probability of video eight. We get E of X plus E of Y. The expected value of a sum is the sum of the expected values, even without independence.",
+           "Next the expected value of the product. Independence replaces the probability of the pair by the product of the two probabilities. The double sum splits into two simple sums, and we get E of X times E of Y.",
+           "The variance of the sum is the expected value of its square, minus the square of its expected value, by the definition of chapter one.",
+           "We expand both squares with the identity a plus b squared, and we use the first line. We group what concerns X, then what concerns Y. What remains is twice the difference between E of X times Y and E of X times E of Y.",
+           "By the second line, this difference is zero for independent variables. So the variance of a sum of independent variables is the sum of their variances. With more than two variables, we apply the same rule step by step."]
+
+  - type: demonstration
+    sous_titre: {fr: "espérance et variance de la binomiale", en: "mean and variance of the binomial"}
+    enonce: {fr: "Contrat i : X_i = 1 s'il a un sinistre (probabilité p), 0 sinon. Nombre total de sinistres : X = X_1 + … + X_n, contrats indépendants.", en: "Policy i: X_i = 1 if it has a claim (probability p), 0 otherwise. Total number of claims: X = X_1 + … + X_n, independent policies."}
+    lignes:
+      - {tex: 'E[X_{i}]=0\times(1-p)+1\times p=p'}
+      - {tex: 'E[X_{i}^{2}]=0^{2}\times(1-p)+1^{2}\times p=p'}
+      - {tex: '\mathrm{Var}(X_{i})=p-p^{2}=p\times(1-p)'}
+      - {tex: 'E[X]=n\times p\qquad \mathrm{Var}(X)=n\times p\times(1-p)', encadre: true}
+    voix:
+      fr: ["Démonstration au tableau. Pour chaque contrat, on note X i égal un s'il a un sinistre, ce qui arrive avec la probabilité p, et zéro sinon. Le nombre total de sinistres est la somme de ces n variables, indépendantes.",
+           "Par la définition du chapitre un, l'espérance d'un contrat vaut zéro fois un moins p, plus un fois p, soit p.",
+           "Comme zéro au carré vaut zéro et un au carré vaut un, l'espérance du carré vaut aussi p.",
+           "La variance d'un seul contrat vaut donc p moins p au carré, soit p fois un moins p.",
+           "Les contrats sont indépendants. Par la démonstration précédente, les espérances et les variances s'ajoutent. Avec n contrats, l'espérance vaut n fois p, et la variance n fois p fois un moins p."]
+      en: ["Proof on the blackboard. For each policy, we write X i equals one if it has a claim, which happens with probability p, and zero otherwise. The total number of claims is the sum of these n variables, which are independent.",
+           "By the definition of chapter one, the expected value of one policy is zero times one minus p, plus one times p, which is p.",
+           "Since zero squared is zero and one squared is one, the expected value of the square is also p.",
+           "So the variance of a single policy is p minus p squared, which is p times one minus p.",
+           "The policies are independent. By the previous proof, expected values and variances add up. With n policies, the expected value is n times p, and the variance is n times p times one minus p."]
+
+  - type: calcul
+    ecriture: main
+    titre: {fr: "EXEMPLE 2.1", en: "EXAMPLE 2.1"}
+    sous_titre: {fr: "10 contrats indépendants à 10 %", en: "10 independent policies at 10%"}
+    cartouche: {fr: "X suit la loi binomiale de paramètres n = 10 et p = 0,1", en: "X follows the binomial distribution with n = 10 and p = 0.1"}
+    lignes:
+      - {tex: {fr: 'P(X=0)=0{,}9^{10}=0{,}3487', en: 'P(X=0)=0.9^{10}=0.3487'}, a: [0, 0.6]}
+      - {tex: {fr: 'P(X=1)=\binom{10}{1}\times 0{,}1\times 0{,}9^{9}=0{,}3874', en: 'P(X=1)=\binom{10}{1}\times 0.1\times 0.9^{9}=0.3874'}, a: [1, 0.3]}
+      - {largeur: 900, tex: {fr: 'P(X\geq 1)=1-0{,}3487=0{,}6513', en: 'P(X\geq 1)=1-0.3487=0.6513'}, a: [2, 0.3]}
+    resultat: {tex: {fr: 'E[X]=1\qquad \mathrm{Var}(X)=0{,}9', en: 'E[X]=1\qquad \mathrm{Var}(X)=0.9'}, a: [3, 0.2]}
+    verification:
+      a: [3, 0.8]
+      bulle: {fr: "Exactement 1 : 38,74 % · au moins 1 : 65,13 %", en: "Exactly 1: 38.74% · at least 1: 65.13%"}
+    voix:
+      fr: ["Exemple résolu, tiré de la séance du site. Aucun sinistre, c'est zéro succès. Le coefficient zéro parmi dix vaut un, il reste zéro virgule neuf puissance dix, soit zéro virgule trois quatre huit sept.",
+           "Exactement un sinistre. Le coefficient un parmi dix vaut dix, car le sinistre peut toucher n'importe lequel des dix contrats. On multiplie dix, zéro virgule un, et zéro virgule neuf puissance neuf, qui vaut zéro virgule trois huit sept quatre. On trouve zéro virgule trois huit sept quatre.",
+           "Au moins un sinistre, c'est le contraire de aucun. Un moins zéro virgule trois quatre huit sept, soit zéro virgule six cinq un trois.",
+           "L'espérance vaut dix fois zéro virgule un, soit un contrat sinistré en moyenne. La variance vaut dix fois zéro virgule un fois zéro virgule neuf, soit zéro virgule neuf."]
+      en: ["Worked example, taken from the site's session. No claim means zero successes. The coefficient ten choose zero is one, leaving zero point nine to the power ten, which is zero point three four eight seven.",
+           "Exactly one claim. The coefficient ten choose one is ten, because the claim can hit any of the ten policies. We multiply ten, zero point one, and zero point nine to the power nine, which is zero point three eight seven four. We find zero point three eight seven four.",
+           "At least one claim is the complement of none. One minus zero point three four eight seven, which is zero point six five one three.",
+           "The expected value is ten times zero point one, so one policy with a claim on average. The variance is ten times zero point one times zero point nine, which is zero point nine."]
+
+  - type: erreur
+    titre: {fr: "ERREUR FRÉQUENTE", en: "COMMON MISTAKE"}
+    bulle: {fr: "Exactement 1 ou au moins 1 ?", en: "Exactly 1 or at least 1?"}
+    faux: {fr: 'P(X\geq 1)=P(X=1)=0{,}3874', en: 'P(X\geq 1)=P(X=1)=0.3874'}
+    explication: {fr: '\text{au moins 1 compte aussi 2, 3, … sinistres}', en: '\text{at least 1 also counts 2, 3, … claims}'}
+    cartouche: {fr: "Au moins un : on passe par le contraire, aucun.", en: "At least one: go through the complement, none."}
+    correction: {fr: 'P(X\geq 1)=1-P(X=0)=0{,}6513', en: 'P(X\geq 1)=1-P(X=0)=0.6513'}
+    voix:
+      fr: ["Erreur fréquente, confondre exactement un sinistre et au moins un sinistre. Exactement un vaut zéro virgule trois huit sept quatre.",
+           "Au moins un compte aussi les années à deux, trois sinistres ou plus. Le plus simple est de passer par le contraire. Un moins la probabilité de aucun sinistre, soit zéro virgule six cinq un trois."]
+      en: ["A common mistake is mixing up exactly one claim and at least one claim. Exactly one is zero point three eight seven four.",
+           "At least one also counts the years with two, three claims or more. The simplest way is to go through the complement. One minus the probability of no claim, which is zero point six five one three."]
+
+  - type: exercice
+    ecriture: main
+    sous_titre: {fr: "exercice 2.1 · intermédiaire", en: "exercise 2.1 · intermediate"}
+    pause: 7
+    enonce:
+      fr: "5 contrats indépendants, chacun 20 % de sinistre.\nProbabilité d'exactement 2 contrats sinistrés ?"
+      en: "5 independent policies, each with a 20% claim chance.\nProbability of exactly 2 policies with a claim?"
+    lignes:
+      - {tex: {fr: '\binom{5}{2}=\dfrac{5\times 4}{2\times 1}=10', en: '\binom{5}{2}=\dfrac{5\times 4}{2\times 1}=10'}, a: [1, 0.4]}
+      - {largeur: 820, tex: {fr: 'P(X=2)=10\times 0{,}2^{2}\times 0{,}8^{3}=10\times 0{,}04\times 0{,}512', en: 'P(X=2)=10\times 0.2^{2}\times 0.8^{3}=10\times 0.04\times 0.512'}, a: [2, 0.3]}
+    resultat: {tex: {fr: '0{,}2048', en: '0.2048'}}
+    voix:
+      fr: ["À toi de jouer ! Cinq contrats indépendants ont chacun vingt pour cent de risque de sinistre. Quelle est la probabilité qu'exactement deux soient sinistrés ? Mets la vidéo sur pause.",
+           "D'abord le coefficient deux parmi cinq. Cinq fois quatre, divisé par deux fois un, soit dix façons de choisir les deux contrats sinistrés.",
+           "Ensuite, dix fois zéro virgule deux au carré, fois zéro virgule huit au cube. Soit dix fois zéro virgule zéro quatre fois zéro virgule cinq un deux.",
+           "La probabilité vaut zéro virgule deux zéro quatre huit, soit environ vingt pour cent."]
+      en: ["Your turn! Five independent policies each have a twenty percent risk of a claim. What is the probability that exactly two have a claim? Pause the video.",
+           "First the coefficient five choose two. Five times four, divided by two times one, which is ten ways to pick the two policies with a claim.",
+           "Then, ten times zero point two squared, times zero point eight cubed. That is ten times zero point zero four times zero point five one two.",
+           "The probability is zero point two zero four eight, about twenty percent."]
+
+  # ------------------------------------------------------------------ chapitre 3 · Poisson
+  - type: scene
+    titre: {fr: "CHAPITRE 3", en: "CHAPTER 3"}
+    sous_titre: {fr: "la loi de Poisson", en: "the Poisson distribution"}
+    decor: bureau-assurance
+    decor_trace: true
+    ambiance: bureau
+    profondeur: 24
+    objets: [{nom: voiture, x: 1000, y: 600, hauteur: 250, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: lina-reflechie, x: 330, hauteur: 520}]
+    bulles: [{texte: {fr: "Une voiture peut avoir 2 accidents dans l'année !", en: "A car can have 2 accidents in a year!"}, x: 1320, y: 330, largeur: 500, a: [1, 0.3]}]
+    voix:
+      fr: ["Passons au chapitre trois, la loi de Poisson. Lina remarque qu'une même voiture peut avoir deux ou trois accidents dans l'année.",
+           "Il n'y a donc plus de nombre fixe d'essais à un seul succès. On compte des événements sur une période, avec un nombre moyen connu. C'est le cadre de la loi de Poisson."]
+      en: ["Let us move on to chapter three, the Poisson distribution. Lina notices that the same car can have two or three accidents in a year.",
+           "So there is no longer a fixed number of trials with a single success each. We count events over a period, with a known average number. This is the setting of the Poisson distribution."]
+
+  - type: definition
+    style: tableau
+    perso_parle: false
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "loi de Poisson", en: "Poisson distribution"}
+    hypotheses:
+      fr: "Un nombre N d'événements sur une période suit la loi de Poisson de paramètre lambda > 0 si, pour tout entier k = 0, 1, 2… :\n(k ! = 1 × 2 × … × k, et 0 ! = 1)"
+      en: "A number N of events over a period follows the Poisson distribution with parameter lambda > 0 if, for every integer k = 0, 1, 2…:\n(k! = 1 × 2 × … × k, and 0! = 1)"
+    formule: 'P(N=k)=e^{-\lambda}\dfrac{\lambda^{k}}{k!}\qquad E[N]=\mathrm{Var}(N)=\lambda'
+    lecture: {fr: "lambda est un nombre moyen, pas une probabilité : il peut dépasser 1", en: "lambda is an average number, not a probability: it can exceed 1"}
+    voix:
+      fr: ["Définition. Un nombre N d'événements sur une période suit la loi de Poisson de paramètre lambda, strictement positif, si la probabilité de k événements vaut e puissance moins lambda, fois lambda puissance k, divisé par factorielle k. Factorielle k est le produit des entiers de un à k, et factorielle zéro vaut un. Son espérance et sa variance valent toutes deux lambda, on le démontre juste après.",
+           "Dit simplement, lambda est le nombre moyen d'événements sur la période. Ce n'est pas une probabilité, il peut valoir deux ou dix. Moyenne et variance égales, c'est la signature de la loi de Poisson. On vérifie souvent ce point en premier sur des données."]
+      en: ["Definition. A number N of events over a period follows the Poisson distribution with parameter lambda, strictly positive, if the probability of k events equals e to the power minus lambda, times lambda to the power k, divided by k factorial. The factorial of k is the product of the integers from one to k, and zero factorial is one. Its expected value and variance are both equal to lambda, as we prove right after.",
+           "Put simply, lambda is the average number of events over the period. It is not a probability, it can be two or ten. Equal mean and variance is the signature of the Poisson distribution. We often check this first on data."]
+
+  - type: demonstration
+    sous_titre: {fr: "espérance et variance de la loi de Poisson", en: "mean and variance of the Poisson distribution"}
+    enonce: {fr: "Deux outils : la somme de toutes les probabilités de la loi vaut 1, et k / k! = 1 / (k − 1)! pour k au moins égal à 1.", en: "Two tools: the sum of all the probabilities of the distribution is 1, and k / k! = 1 / (k − 1)! for k at least 1."}
+    lignes:
+      - {tex: 'E[N]=\sum_{k\geq 1}k\times e^{-\lambda}\lambda^{k}/k!'}
+      - {tex: 'E[N]=\lambda\times\sum_{k\geq 1}e^{-\lambda}\lambda^{k-1}/(k-1)!'}
+      - {tex: 'E[N]=\lambda\times\sum_{j\geq 0}e^{-\lambda}\lambda^{j}/j!=\lambda\times 1=\lambda'}
+      - {tex: 'E[N\times(N-1)]=\lambda^{2}\times\sum_{j\geq 0}e^{-\lambda}\lambda^{j}/j!=\lambda^{2}'}
+      - {tex: 'E[N^{2}]=E[N\times(N-1)]+E[N]=\lambda^{2}+\lambda'}
+      - {tex: '\mathrm{Var}(N)=\lambda^{2}+\lambda-\lambda^{2}=\lambda', encadre: true}
+    voix:
+      fr: ["Démonstration au tableau. Deux outils suffisent. D'abord, comme pour toute loi, la somme de toutes les probabilités de la loi de Poisson vaut un. Ensuite, factorielle k vaut k fois factorielle k moins un, donc k sur factorielle k vaut un sur factorielle k moins un.",
+           "L'espérance est la somme des k fois P de N égal k. Le terme où k vaut zéro est nul, la somme commence à un.",
+           "On simplifie k sur factorielle k, et on sort un lambda de la somme.",
+           "On pose j égal k moins un. Il reste la somme de toutes les probabilités de la loi de Poisson, qui vaut un. L'espérance vaut donc lambda.",
+           "Même idée avec k fois k moins un. On simplifie avec factorielle k moins deux, on sort lambda au carré, et la somme qui reste vaut encore un.",
+           "Comme N au carré égale N fois N moins un, plus N, et que les espérances s'ajoutent, comme on vient de le montrer au chapitre deux, l'espérance de N au carré vaut lambda au carré plus lambda.",
+           "Par la définition du chapitre un, la variance vaut lambda au carré plus lambda, moins lambda au carré. Elle vaut lambda, comme l'espérance."]
+      en: ["Proof on the blackboard. Two tools are enough. First, as for any distribution, the sum of all the probabilities of the Poisson distribution is one. Second, k factorial is k times k minus one factorial, so k over k factorial is one over k minus one factorial.",
+           "The expected value is the sum of k times P of N equals k. The term where k is zero vanishes, so the sum starts at one.",
+           "We simplify k over k factorial, and we take one lambda out of the sum.",
+           "We set j equal to k minus one. What remains is the sum of all the probabilities of the Poisson distribution, which is one. So the expected value is lambda.",
+           "Same idea with k times k minus one. We simplify with k minus two factorial, we take lambda squared out, and the remaining sum is again one.",
+           "Since N squared equals N times N minus one, plus N, and expected values add up, as we just showed in chapter two, the expected value of N squared is lambda squared plus lambda.",
+           "By the definition of chapter one, the variance is lambda squared plus lambda, minus lambda squared. It equals lambda, just like the expected value."]
+
+  - type: calcul
+    ecriture: main
+    titre: {fr: "EXEMPLE 3.1", en: "EXAMPLE 3.1"}
+    sous_titre: {fr: "au moins deux sinistres, lambda = 0,3", en: "at least two claims, lambda = 0.3"}
+    cartouche: {fr: "N suit la loi de Poisson de paramètre lambda = 0,3 sinistre par an", en: "N follows the Poisson distribution with lambda = 0.3 claim a year"}
+    lignes:
+      - {tex: {fr: 'P(N\geq 2)=1-P(N=0)-P(N=1)', en: 'P(N\geq 2)=1-P(N=0)-P(N=1)'}, a: [0, 0.6]}
+      - {tex: {fr: 'P(N=0)=e^{-0{,}3}=0{,}7408\qquad P(N=1)=0{,}3\,e^{-0{,}3}=0{,}2222', en: 'P(N=0)=e^{-0.3}=0.7408\qquad P(N=1)=0.3\,e^{-0.3}=0.2222'}, a: [1, 0.3]}
+      - {largeur: 900, tex: {fr: 'P(N\geq 2)=1-0{,}7408-0{,}2222', en: 'P(N\geq 2)=1-0.7408-0.2222'}, a: [2, 0.3]}
+    resultat: {tex: {fr: '0{,}0369', en: '0.0369'}, a: [3, 0.2]}
+    verification:
+      a: [3, 0.8]
+      bulle: {fr: "3,69 % : rare, mais pas impossible", en: "3.69%: rare, but not impossible"}
+    voix:
+      fr: ["Exemple résolu, tiré de la séance du site. Un contrat a en moyenne zéro virgule trois sinistre par an. Au moins deux, c'est le contraire de zéro ou un. On retire donc de un les probabilités de zéro et de un sinistre.",
+           "Pour k égal zéro, lambda puissance zéro et factorielle zéro valent un. Il reste e puissance moins zéro virgule trois, soit zéro virgule sept quatre zéro huit. Pour k égal un, zéro virgule trois fois e puissance moins zéro virgule trois, soit zéro virgule deux deux deux deux.",
+           "On calcule un moins zéro virgule sept quatre zéro huit, moins zéro virgule deux deux deux deux.",
+           "La probabilité d'au moins deux sinistres vaut zéro virgule zéro trois six neuf, soit trois virgule six neuf pour cent.",
+           "Une moyenne de zéro virgule trois ne veut pas dire que le contrat a zéro virgule trois sinistre. Il en a zéro, un, deux, toujours un nombre entier."]
+      en: ["Worked example, taken from the site's session. A policy has zero point three claim a year on average. At least two is the complement of zero or one. So we take away from one the probabilities of zero and of one claim.",
+           "For k equal to zero, lambda to the power zero and zero factorial are both one. What remains is e to the power minus zero point three, which is zero point seven four zero eight. For k equal to one, zero point three times e to the power minus zero point three, which is zero point two two two two.",
+           "We compute one minus zero point seven four zero eight, minus zero point two two two two.",
+           "The probability of at least two claims is zero point zero three six nine, which is three point six nine percent.",
+           "An average of zero point three does not mean the policy has zero point three claim. It has zero, one, two, always a whole number."]
+
+  - type: erreur
+    titre: {fr: "ERREUR FRÉQUENTE", en: "COMMON MISTAKE"}
+    bulle: {fr: "Au moins 2 : 1 − P(N = 0) ?", en: "At least 2: 1 − P(N = 0)?"}
+    faux: {fr: 'P(N\geq 2)=1-0{,}7408=0{,}2592', en: 'P(N\geq 2)=1-0.7408=0.2592'}
+    explication: {fr: '\text{le contraire de au moins 2 est 0 ou 1}', en: '\text{the complement of at least 2 is 0 or 1}'}
+    cartouche: {fr: "Le complément contient tous les cas en dessous du seuil.", en: "The complement contains every case below the threshold."}
+    correction: {fr: 'P(N\geq 2)=1-0{,}7408-0{,}2222=0{,}0369', en: 'P(N\geq 2)=1-0.7408-0.2222=0.0369'}
+    voix:
+      fr: ["Erreur fréquente, oublier un cas dans le contraire. Un moins la probabilité de zéro donne au moins un sinistre, pas au moins deux.",
+           "Le contraire de au moins deux, c'est zéro ou un. Il faut retirer les deux probabilités, et l'on trouve zéro virgule zéro trois six neuf."]
+      en: ["A common mistake is forgetting a case in the complement. One minus the probability of zero gives at least one claim, not at least two.",
+           "The complement of at least two is zero or one. We must take away both probabilities, and we find zero point zero three six nine."]
+
+  - type: exercice
+    ecriture: main
+    sous_titre: {fr: "exercice 3.1 · application", en: "exercise 3.1 · direct application"}
+    pause: 6
+    enonce:
+      fr: "N suit la loi de Poisson de paramètre lambda = 0,5.\nCalcule P(N = 0) et P(N au moins 1)."
+      en: "N follows the Poisson distribution with lambda = 0.5.\nCompute P(N = 0) and P(N at least 1)."
+    lignes:
+      - {tex: {fr: 'P(N=0)=e^{-0{,}5}\dfrac{0{,}5^{0}}{0!}=e^{-0{,}5}=0{,}6065', en: 'P(N=0)=e^{-0.5}\dfrac{0.5^{0}}{0!}=e^{-0.5}=0.6065'}, a: [1, 0.4]}
+      - {largeur: 820, tex: {fr: 'P(N\geq 1)=1-0{,}6065', en: 'P(N\geq 1)=1-0.6065'}, a: [2, 0.3]}
+    resultat: {tex: {fr: '0{,}3935', en: '0.3935'}}
+    voix:
+      fr: ["À toi de jouer ! Un contrat a en moyenne zéro virgule cinq sinistre par an, selon une loi de Poisson. Calcule la probabilité de aucun sinistre, puis d'au moins un sinistre. Mets la vidéo sur pause.",
+           "Pour k égal zéro, il reste e puissance moins zéro virgule cinq, soit zéro virgule six zéro six cinq.",
+           "Au moins un, c'est un moins cette probabilité.",
+           "La probabilité d'au moins un sinistre vaut zéro virgule trois neuf trois cinq, soit environ trente-neuf pour cent."]
+      en: ["Your turn! A policy has zero point five claim a year on average, following a Poisson distribution. Compute the probability of no claim, then of at least one claim. Pause the video.",
+           "For k equal to zero, what remains is e to the power minus zero point five, which is zero point six zero six five.",
+           "At least one is one minus this probability.",
+           "The probability of at least one claim is zero point three nine three five, about thirty-nine percent."]
+
+  # ------------------------------------------------------------------ chapitre 4 · binomiale ou Poisson
+  - type: scene
+    titre: {fr: "CHAPITRE 4", en: "CHAPTER 4"}
+    sous_titre: {fr: "binomiale ou Poisson ?", en: "binomial or Poisson?"}
+    decor: salle-de-classe
+    decor_trace: true
+    ambiance: salle-de-classe
+    profondeur: 24
+    objets: [{nom: tablette-graphique, x: 1000, y: 590, hauteur: 260, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: andrea-reflechie, x: 330, hauteur: 540}]
+    bulles: [{texte: {fr: "Pourquoi pas Poisson partout ? C'est plus simple !", en: "Why not Poisson everywhere? It's simpler!"}, x: 1320, y: 330, largeur: 500, a: [1, 0.3]}]
+    voix:
+      fr: ["Passons au chapitre quatre, binomiale ou Poisson. Andrea trouve la formule de Poisson plus simple, sans coefficient à calculer.",
+           "Peut-on remplacer une binomiale par une Poisson ? Oui, quand les sinistres sont rares, en prenant la même moyenne, lambda égal n p. Mais il faut toujours vérifier."]
+      en: ["Let us move on to chapter four, binomial or Poisson. Andrea finds the Poisson formula simpler, with no coefficient to compute.",
+           "Can we replace a binomial with a Poisson? Yes, when claims are rare, by taking the same mean, lambda equal to n p. But we must always check."]
+
+  - type: vecto
+    titre: {fr: "EXEMPLE 4.1", en: "EXAMPLE 4.1"}
+    sous_titre: {fr: "20 contrats à 5 % contre Poisson de moyenne 1", en: "20 policies at 5% versus Poisson with mean 1"}
+    animation: binomiale_poisson
+    donnees: {n: 20, p: 5, kmax: 5}
+    perso: cubo-montre
+    bulle: {fr: "Moins d'un point d'écart !", en: "Less than one point apart!"}
+    a_bulle: [3, 0.8]
+    voix:
+      fr: ["Traçons les deux lois sur le même graphique. En abscisse, le nombre de sinistres k, de zéro à cinq. En ordonnée, sa probabilité.",
+           "En bleu, la loi binomiale exacte des vingt contrats à cinq pour cent. Aucun sinistre, zéro virgule neuf cinq puissance vingt, soit zéro virgule trois cinq huit cinq. Exactement un, vingt fois zéro virgule zéro cinq fois zéro virgule neuf cinq puissance dix-neuf, soit zéro virgule trois sept sept quatre.",
+           "En orange, la loi de Poisson de même moyenne, lambda égal vingt fois zéro virgule zéro cinq, soit un. Aucun sinistre et exactement un valent tous deux e puissance moins un, soit zéro virgule trois six sept neuf. Les barres se ressemblent beaucoup.",
+           "Comparons la probabilité d'au moins un sinistre. Zéro virgule six quatre un cinq pour la binomiale, zéro virgule six trois deux un pour la Poisson. L'écart est inférieur à un point. Ici, l'approximation est bonne, mais la binomiale reste le modèle exact des vingt contrats."]
+      en: ["Let us draw both distributions on the same chart. On the horizontal axis, the number of claims k, from zero to five. On the vertical axis, its probability.",
+           "In blue, the exact binomial distribution of the twenty policies at five percent. No claim, zero point nine five to the power twenty, which is zero point three five eight five. Exactly one, twenty times zero point zero five times zero point nine five to the power nineteen, which is zero point three seven seven four.",
+           "In orange, the Poisson distribution with the same mean, lambda equal to twenty times zero point zero five, which is one. No claim and exactly one are both e to the power minus one, which is zero point three six seven nine. The bars look very much alike.",
+           "Let us compare the probability of at least one claim. Zero point six four one five for the binomial, zero point six three two one for the Poisson. The gap is less than one point. Here the approximation is good, but the binomial remains the exact model of the twenty policies."]
+
+  - type: erreur
+    titre: {fr: "ERREUR FRÉQUENTE", en: "COMMON MISTAKE"}
+    bulle: {fr: "Poisson pour 5 contrats à 30 % ?", en: "Poisson for 5 policies at 30%?"}
+    faux: {fr: 'P(X=0)\approx e^{-1{,}5}=0{,}2231', en: 'P(X=0)\approx e^{-1.5}=0.2231'}
+    explication: {fr: '\text{p n''est pas faible : 5,5 points d''écart}', en: '\text{p is not small: a 5.5-point gap}'}
+    cartouche: {fr: "Poisson approche la binomiale si n est grand et p faible.", en: "Poisson approximates the binomial when n is large and p small."}
+    correction: {fr: 'P(X=0)=0{,}7^{5}=0{,}1681', en: 'P(X=0)=0.7^{5}=0.1681'}
+    voix:
+      fr: ["Erreur fréquente, utiliser l'approximation de Poisson sans vérifier ses conditions. Pour cinq contrats à trente pour cent, la Poisson de moyenne un virgule cinq donne zéro virgule deux deux trois un pour aucun sinistre.",
+           "La probabilité exacte vaut zéro virgule sept puissance cinq, soit zéro virgule un six huit un. L'écart dépasse cinq points. Avec peu de contrats et une probabilité élevée, on garde la binomiale exacte."]
+      en: ["A common mistake is using the Poisson approximation without checking its conditions. For five policies at thirty percent, the Poisson with mean one point five gives zero point two two three one for no claim.",
+           "The exact probability is zero point seven to the power five, which is zero point one six eight one. The gap is more than five points. With few policies and a high probability, we keep the exact binomial."]
+
+  - type: scene
+    titre: {fr: "HYPOTHÈSES ET SURDISPERSION", en: "ASSUMPTIONS AND OVERDISPERSION"}
+    decor: bureau-assurance
+    opacite_decor: 0.3
+    x_liste: 640
+    liste:
+      - {texte: {fr: "Binomiale : n fixé, même p, indépendance", en: "Binomial: fixed n, same p, independence"}, a: [0, 0.3]}
+      - {texte: {fr: "Poisson : variance = moyenne", en: "Poisson: variance = mean"}, a: [1, 0.3]}
+      - {texte: {fr: "Moyenne 0,3 et variance 0,5 : surdispersion", en: "Mean 0.3 and variance 0.5: overdispersion"}, a: [2, 0.3]}
+    persos: [{nom: john-prof-reflechi, x: 330, hauteur: 540}]
+    voix:
+      fr: ["La binomiale suppose un nombre fixe de contrats, la même probabilité pour chacun, et l'indépendance. Si les risques diffèrent d'un contrat à l'autre, elle devient approximative.",
+           "La loi de Poisson impose une variance égale à la moyenne. Sur de vraies données, on compare donc la moyenne et la variance observées.",
+           "Si l'on observe une moyenne de zéro virgule trois sinistre et une variance de zéro virgule cinq, la variance dépasse nettement la moyenne. On parle de surdispersion. Elle vient souvent de risques différents d'un assuré à l'autre. Il faut alors un modèle plus souple, que l'on verra plus loin dans le parcours."]
+      en: ["The binomial assumes a fixed number of policies, the same probability for each, and independence. If risks differ from one policy to another, it becomes approximate.",
+           "The Poisson distribution forces the variance to equal the mean. On real data, we therefore compare the observed mean and variance.",
+           "If we observe a mean of zero point three claim and a variance of zero point five, the variance clearly exceeds the mean. This is called overdispersion. It often comes from risks that differ from one policyholder to another. We then need a more flexible model, which we will see later in the path."]
+
+  - type: exercice
+    ecriture: main
+    sous_titre: {fr: "exercice 4.1 · type examen", en: "exercise 4.1 · exam style"}
+    pause: 10
+    enonce:
+      fr: "N suit la loi de Poisson de paramètre lambda = 2.\nCalcule P(N au moins 3), puis E[N] et Var(N)."
+      en: "N follows the Poisson distribution with lambda = 2.\nCompute P(N at least 3), then E[N] and Var(N)."
+    lignes:
+      - {tex: {fr: 'P(N=0)=e^{-2}\quad P(N=1)=2e^{-2}\quad P(N=2)=\dfrac{2^{2}}{2!}e^{-2}=2e^{-2}', en: 'P(N=0)=e^{-2}\quad P(N=1)=2e^{-2}\quad P(N=2)=\dfrac{2^{2}}{2!}e^{-2}=2e^{-2}'}, a: [1, 0.4]}
+      - {tex: {fr: 'P(N\geq 3)=1-e^{-2}(1+2+2)=1-5\times 0{,}1353', en: 'P(N\geq 3)=1-e^{-2}(1+2+2)=1-5\times 0.1353'}, a: [2, 0.3]}
+      - {largeur: 820, tex: {fr: 'E[N]=\mathrm{Var}(N)=2', en: 'E[N]=\mathrm{Var}(N)=2'}, a: [3, 0.3]}
+    resultat: {tex: {fr: '0{,}3233', en: '0.3233'}}
+    voix:
+      fr: ["Voici le problème de type examen du début. La flotte fictive a en moyenne deux sinistres par an, selon une loi de Poisson. Calcule la probabilité d'au moins trois sinistres, puis l'espérance et la variance. Mets la vidéo sur pause.",
+           "Le contraire de au moins trois, c'est zéro, un ou deux. Aucun sinistre, e puissance moins deux. Un sinistre, deux fois e puissance moins deux. Deux sinistres, deux au carré sur factorielle deux, soit quatre sur deux, fois e puissance moins deux, donc deux fois e puissance moins deux.",
+           "On met e puissance moins deux en facteur. Un moins e puissance moins deux fois un plus deux plus deux, soit un moins cinq fois zéro virgule un trois cinq trois.",
+           "Pour une loi de Poisson, l'espérance et la variance valent toutes deux lambda, ici deux.",
+           "La probabilité d'au moins trois sinistres vaut zéro virgule trois deux trois trois, soit environ un tiers. Avec une moyenne de deux, trois sinistres ou plus arrivent environ une année sur trois."]
+      en: ["Here is the exam-style problem from the start. The fictional fleet has two claims a year on average, following a Poisson distribution. Compute the probability of at least three claims, then the expected value and the variance. Pause the video.",
+           "The complement of at least three is zero, one or two. No claim, e to the power minus two. One claim, two times e to the power minus two. Two claims, two squared over two factorial, which is four over two, times e to the power minus two, so two times e to the power minus two.",
+           "We factor out e to the power minus two. One minus e to the power minus two times one plus two plus two, which is one minus five times zero point one three five three.",
+           "For a Poisson distribution, the expected value and the variance are both lambda, here two.",
+           "The probability of at least three claims is zero point three two three three, about one third. With an average of two, three claims or more happen about one year in three."]
+
+  # ------------------------------------------------------------------ résumé et fin
+  - type: scene
+    titre: {fr: "RÉSUMÉ", en: "SUMMARY"}
+    decor: bureau-assurance
+    opacite_decor: 0.3
+    x_liste: 700
+    liste:
+      - {texte: {fr: "E[X] = somme de k fois P(X = k)", en: "E[X] = sum of k times P(X = k)"}, a: [0, 0.3]}
+      - {texte: {fr: "Var(X) = E[X²] moins E[X] au carré", en: "Var(X) = E[X²] minus E[X] squared"}, a: [0, 0.8]}
+      - {texte: {fr: "Binomiale : moyenne n × p, variance n × p × (1 - p)", en: "Binomial: mean n × p, variance n × p × (1 - p)"}, a: [1, 0.3]}
+      - {texte: {fr: "Poisson : moyenne = variance = lambda", en: "Poisson: mean = variance = lambda"}, a: [2, 0.3]}
+      - {texte: {fr: "Poisson approche la binomiale si p est faible", en: "Poisson approximates the binomial if p is small"}, a: [3, 0.3]}
+    persos: [{nom: john-presente, x: 330, hauteur: 520}]
+    voix:
+      fr: ["Résumons. Une loi discrète donne la probabilité de chaque valeur. L'espérance est la somme des valeurs pondérées par leurs probabilités, et la variance vaut l'espérance de X au carré, moins le carré de l'espérance.",
+           "La loi binomiale compte les succès parmi n essais indépendants de même probabilité p. Sa moyenne vaut n p, et sa variance n p fois un moins p.",
+           "La loi de Poisson compte des événements sur une période. Sa moyenne et sa variance valent toutes deux lambda.",
+           "Enfin, quand n est grand et p faible, la Poisson de moyenne n p approche bien la binomiale. Et si la variance observée dépasse nettement la moyenne, il y a surdispersion."]
+      en: ["Let us sum up. A discrete distribution gives the probability of each value. The expected value is the sum of the values weighted by their probabilities, and the variance equals the expected value of X squared, minus the square of the expected value.",
+           "The binomial distribution counts the successes among n independent trials with the same probability p. Its mean is n p, and its variance n p times one minus p.",
+           "The Poisson distribution counts events over a period. Its mean and variance are both lambda.",
+           "Finally, when n is large and p small, the Poisson with mean n p is a good approximation of the binomial. And if the observed variance clearly exceeds the mean, there is overdispersion."]
+
+  - type: retenir
+    bruitages: [{nom: jingle, a: [2, 1.0, 0.4], volume: 2.5}]
+    pause_fin: 3.0
+    formule: 'P(N=k)=e^{-\lambda}\dfrac{\lambda^{k}}{k!}'
+    phrase:
+      fr: "Le nombre de sinistres se décrit par une loi : binomiale pour n contrats, Poisson pour un taux moyen lambda."
+      en: "The number of claims is described by a distribution: binomial for n policies, Poisson for an average rate lambda."
+    bulle: {fr: "Ta réponse en commentaire !", en: "Your answer in the comments!"}
+    suite: {fr: "Vidéo suivante : Montant d'un sinistre, lois continues", en: "Next video: Claim size, continuous distributions"}
+    voix:
+      fr: ["À retenir, le nombre de sinistres ne se résume pas à un chiffre. On le décrit par une loi, binomiale pour un nombre fixe de contrats, ou Poisson pour un nombre moyen d'événements.",
+           "Et toi, voici ta question. Un contrat a en moyenne un sinistre par an, selon une loi de Poisson. Quelle est la probabilité d'avoir exactement deux sinistres ? Donne ta réponse en commentaire, avec ton calcul ! Si cette séance t'a aidé, clique sur j'aime, partage la vidéo et abonne-toi pour suivre le parcours actuariel.",
+           "Merci d'avoir suivi cette séance, et bravo d'être allé jusqu'au bout ! Dans la prochaine vidéo, montant d'un sinistre et lois continues, tu apprendras à modéliser le coût d'un sinistre. À très bientôt !"]
+      en: ["Key takeaway, the number of claims cannot be summed up by a single number. We describe it with a distribution, binomial for a fixed number of policies, or Poisson for an average number of events.",
+           "Now here is your question. A policy has one claim a year on average, following a Poisson distribution. What is the probability of exactly two claims? Give your answer in the comments, with your calculation! If this session helped you, like the video, share it and subscribe to follow the actuarial path.",
+           "Thanks for watching this session, and well done for making it to the end! In the next video, claim size and continuous distributions, you will learn to model the cost of a claim. See you very soon!"]
+
+verifier:
+  - {expression: "0.7 + 0.2 + 0.1", attendu: 1, tolerance: 0.000001, libelle: "Ex. 1.1 : somme des probabilités"}
+  - {expression: "0 * 0.7 + 1 * 0.2 + 2 * 0.1", attendu: 0.4, tolerance: 0.000001, libelle: "Ex. 1.1 : E[X]"}
+  - {expression: "0 * 0.7 + 1 * 0.2 + 4 * 0.1", attendu: 0.6, tolerance: 0.000001, libelle: "Ex. 1.1 : E[X²]"}
+  - {expression: "0.6 - 0.4 ** 2", attendu: 0.44, tolerance: 0.000001, libelle: "Ex. 1.2 : Var(X)"}
+  - {expression: "0.44 ** 0.5", attendu: 0.6633, tolerance: 0.00005, libelle: "Ex. 1.2 : écart-type"}
+  - {expression: "500 * 0.4", attendu: 200, tolerance: 0.000001, libelle: "Ex. 1.2 : coût moyen"}
+  - {expression: "500 ** 2 * 0.44", attendu: 110000, tolerance: 0.001, libelle: "Ex. 1.2 : variance du coût"}
+  - {expression: "(500 ** 2 * 0.44) ** 0.5", attendu: 331.66, tolerance: 0.005, libelle: "Ex. 1.2 : écart-type du coût"}
+  - {expression: "0.5 + 0.3 + 0.15 + 0.05", attendu: 1, tolerance: 0.000001, libelle: "Exercice 1.1 : somme"}
+  - {expression: "1 * 0.3 + 2 * 0.15 + 3 * 0.05", attendu: 0.75, tolerance: 0.000001, libelle: "Exercice 1.1 : E[X]"}
+  - {expression: "1 * 0.3 + 4 * 0.15 + 9 * 0.05", attendu: 1.35, tolerance: 0.000001, libelle: "Exercice 1.1 : E[X²]"}
+  - {expression: "0.75 ** 2", attendu: 0.5625, tolerance: 0.000001, libelle: "Exercice 1.1 : carré de la moyenne"}
+  - {expression: "1.35 - 0.75 ** 2", attendu: 0.7875, tolerance: 0.000001, libelle: "Exercice 1.1 : Var(X)"}
+  - {expression: "0.9 ** 10", attendu: 0.3487, tolerance: 0.00005, libelle: "Ex. 2.1 : P(X = 0)"}
+  - {expression: "0.9 ** 9", attendu: 0.3874, tolerance: 0.00005, libelle: "Ex. 2.1 : 0,9 puissance 9"}
+  - {expression: "10 * 0.1 * 0.9 ** 9", attendu: 0.3874, tolerance: 0.00005, libelle: "Ex. 2.1 : P(X = 1)"}
+  - {expression: "1 - 0.9 ** 10", attendu: 0.6513, tolerance: 0.00005, libelle: "Ex. 2.1 : P(X ≥ 1)"}
+  - {expression: "10 * 0.1 * 0.9", attendu: 0.9, tolerance: 0.000001, libelle: "Ex. 2.1 : variance"}
+  - {expression: "5 * 4 / (2 * 1)", attendu: 10, tolerance: 0.000001, libelle: "Exercice 2.1 : 2 parmi 5"}
+  - {expression: "0.8 ** 3", attendu: 0.512, tolerance: 0.000001, libelle: "Exercice 2.1 : 0,8 au cube"}
+  - {expression: "10 * 0.2 ** 2 * 0.8 ** 3", attendu: 0.2048, tolerance: 0.000001, libelle: "Exercice 2.1 : P(X = 2)"}
+  - {expression: "exp(-0.3)", attendu: 0.7408, tolerance: 0.00005, libelle: "Ex. 3.1 : P(N = 0)"}
+  - {expression: "0.3 * exp(-0.3)", attendu: 0.2222, tolerance: 0.00005, libelle: "Ex. 3.1 : P(N = 1)"}
+  - {expression: "1 - exp(-0.3) - 0.3 * exp(-0.3)", attendu: 0.0369, tolerance: 0.00005, libelle: "Ex. 3.1 : P(N ≥ 2)"}
+  - {expression: "1 - 0.7408", attendu: 0.2592, tolerance: 0.000001, libelle: "Erreur : complément incomplet"}
+  - {expression: "exp(-0.5)", attendu: 0.6065, tolerance: 0.00005, libelle: "Exercice 3.1 : P(N = 0)"}
+  - {expression: "1 - exp(-0.5)", attendu: 0.3935, tolerance: 0.00005, libelle: "Exercice 3.1 : P(N ≥ 1)"}
+  - {expression: "0.95 ** 20", attendu: 0.3585, tolerance: 0.00005, libelle: "Ex. 4.1 : binomiale P(0)"}
+  - {expression: "20 * 0.05 * 0.95 ** 19", attendu: 0.3774, tolerance: 0.00005, libelle: "Ex. 4.1 : binomiale P(1)"}
+  - {expression: "exp(-1)", attendu: 0.3679, tolerance: 0.00005, libelle: "Ex. 4.1 : Poisson P(0) = P(1)"}
+  - {expression: "1 - 0.95 ** 20", attendu: 0.6415, tolerance: 0.00005, libelle: "Ex. 4.1 : binomiale au moins 1"}
+  - {expression: "1 - exp(-1)", attendu: 0.6321, tolerance: 0.00005, libelle: "Ex. 4.1 : Poisson au moins 1"}
+  - {expression: "100 * ((1 - 0.95 ** 20) - (1 - exp(-1)))", attendu: 0.94, tolerance: 0.005, libelle: "Ex. 4.1 : écart (moins d'un point)"}
+  - {expression: "exp(-1.5)", attendu: 0.2231, tolerance: 0.00005, libelle: "Erreur : Poisson(1,5) P(0)"}
+  - {expression: "0.7 ** 5", attendu: 0.1681, tolerance: 0.00005, libelle: "Erreur : binomiale exacte P(0)"}
+  - {expression: "100 * (exp(-1.5) - 0.7 ** 5)", attendu: 5.5, tolerance: 0.01, libelle: "Erreur : écart de 5,5 points"}
+  - {expression: "exp(-2)", attendu: 0.1353, tolerance: 0.00005, libelle: "Exercice 4.1 : e puissance -2"}
+  - {expression: "2 ** 2 / 2", attendu: 2, tolerance: 0.000001, libelle: "Exercice 4.1 : 2² / 2 !"}
+  - {expression: "1 - 5 * exp(-2)", attendu: 0.3233, tolerance: 0.00005, libelle: "Exercice 4.1 : P(N ≥ 3)"}
+  - {expression: "exp(-1) / 2", attendu: 0.1839, tolerance: 0.00005, libelle: "Question du public : Poisson(1), P(N = 2)"}

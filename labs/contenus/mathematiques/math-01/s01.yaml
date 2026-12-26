@@ -1,0 +1,511 @@
+# Séance 1 du module S04 (Fractions, règle de trois, puissances de 10 et notation Σ), porte d'entrée du Parcours mathématiques (JG, 23/12/2026).
+# Exemple fictif : Actu-Basics Assurance, une entreprise fictive. Les chiffres sont recalculés par tests/test_parcours_seances.py.
+id: math-01/s01
+module: math-01
+titre: "Fractions, règle de trois, puissances de 10 et notation Σ"
+en: "Fractions, proportions, powers of 10 and Σ notation"
+duree: 50
+
+actu_basics:
+  # Vidéo manga 4 du Parcours statistique, « Outils de calcul 1 », qui sert aussi de vidéo au module S04.
+  episode: "S04 · Calculation tools 1"
+  statut: "vidéo manga publiée sur YouTube le 21/12/2026"
+  accroche_fr: "Combien de pots de karité pour 12 kg, et que veut dire ce grand Σ dans la formule ?"
+  accroche_en: "How many jars of shea butter for 12 kg, and what does that big Σ in the formula mean?"
+  videos:
+    - {id: "hUXuJjClMvA", langue: fr, titre: "Règle de trois, fractions et notation scientifique : cours et exercices"}
+    - {id: "aJD2T5Yk6_4", langue: en, titre: "Fractions, proportions and scientific notation explained"}
+
+fiche:
+  statut: prete
+  vue_ensemble:
+    question: "Quels outils de calcul faut-il maîtriser sans hésiter pour lire et appliquer n'importe quelle formule de statistique ou d'actuariat ?"
+    pourquoi: "Une fréquence de sinistres est une fraction, un coût par contrat une règle de trois, un capital assuré s'écrit en puissances de 10, et toutes les formules de moyenne, de variance ou d'espérance s'écrivent avec le symbole Σ. Une erreur sur ces outils (fraction inversée, exposants multipliés au lieu d'additionnés, constante oubliée dans une somme) fausse tout le reste. Les examens SOA et CAS supposent ces calculs acquis : ils ne les enseignent pas, ils les utilisent à chaque question."
+    objectifs:
+      - "Simplifier une fraction et calculer avec des fractions (somme, produit, quotient)."
+      - "Reconnaître une situation de proportionnalité et appliquer la règle de trois."
+      - "Calculer avec des puissances de 10 et écrire un nombre en notation scientifique."
+      - "Lire et développer une somme écrite avec Σ, et utiliser sa linéarité."
+      - "Démontrer et utiliser la formule $\\sum_{i=1}^{n} i = \\frac{n(n+1)}{2}$."
+    prerequis:
+      - "Les quatre opérations sur les nombres entiers et décimaux."
+      - "Aucune autre connaissance : cette séance ouvre le Parcours mathématiques."
+      - "Aucune connaissance en programmation : l'exercice de code commence par un mode d'emploi."
+    carte:
+      - "Une fraction : simplifier, puis calculer."
+      - "Proportionnel ? Passer par la valeur pour une unité."
+      - "Puissances de 10 : on additionne les exposants."
+      - "Σ : écrire les termes, sortir les constantes."
+      - "Gauss : $1 + 2 + \\dots + n = \\frac{n(n+1)}{2}$."
+    duree_minutes: 50
+  cours_complet:
+    sections:
+      - titre: "1. Fractions"
+        contenu: "Définition. Pour $b \\neq 0$, $\\frac{a}{b}$ est le nombre qui, multiplié par $b$, donne $a$ ; $a$ est le numérateur, $b$ le dénominateur. Propriété : multiplier ou diviser $a$ et $b$ par un même nombre non nul ne change pas la fraction. Simplifier, c'est diviser par le plus grand diviseur commun ; la fraction est alors irréductible. Opérations : pour additionner, on met au même dénominateur, $\\frac{a}{b} + \\frac{c}{d} = \\frac{a \\times d + c \\times b}{b \\times d}$ ; pour multiplier, on multiplie numérateurs et dénominateurs ; pour diviser par $\\frac{c}{d}$ (avec $c \\neq 0$), on multiplie par son inverse $\\frac{d}{c}$. En clair : une fraction est une division qu'on n'a pas encore faite."
+        formules:
+          - formule: "\\frac{a}{b} + \\frac{c}{d} = \\frac{a \\times d + c \\times b}{b \\times d}, \\qquad \\frac{a}{b} \\times \\frac{c}{d} = \\frac{a \\times c}{b \\times d}, \\qquad \\frac{a/b}{c/d} = \\frac{a}{b} \\times \\frac{d}{c}"
+            explication: "$\\frac{12}{18} = \\frac{2}{3}$ ; $\\frac{1}{4} + \\frac{1}{6} = \\frac{6 + 4}{24} = \\frac{10}{24} = \\frac{5}{12}$ ; $\\frac{2}{3} \\times \\frac{9}{4} = \\frac{18}{12} = \\frac{3}{2}$."
+      - titre: "2. Proportionnalité et règle de trois"
+        contenu: "Définition. Deux grandeurs $x$ et $y$ sont proportionnelles s'il existe un nombre $k$, le coefficient de proportionnalité, tel que $y = k \\times x$ pour toutes les valeurs. Alors $\\frac{y}{x} = k$ est constant : c'est la valeur pour une unité. Règle de trois : si $x$ correspond à $y$, alors $x'$ correspond à $y' = y \\times \\frac{x'}{x}$. Raison : $y' = k \\times x'$ avec $k = \\frac{y}{x}$. Avant de l'appliquer, il faut vérifier que la situation est proportionnelle : des frais avec une part fixe ($y = 100 + 30 \\times x$) ne le sont pas. En clair : on passe par la valeur pour un, puis on multiplie."
+        formules:
+          - formule: "y' = y \\times \\frac{x'}{x} = \\frac{y}{x} \\times x'"
+            explication: "5 contrats coûtent 240 € : $240/5 = 48$ € par contrat, donc 8 contrats coûtent $48 \\times 8 = 384$ €."
+      - titre: "3. Puissances de 10 et notation scientifique"
+        contenu: "Définitions. Pour un entier $n \\geq 1$, $10^n$ est le produit de $n$ facteurs 10, $10^0 = 1$ et $10^{-n} = \\frac{1}{10^n}$. Règles, pour des entiers $a$ et $b$ : $10^a \\times 10^b = 10^{a+b}$ (on compte les facteurs 10), $\\frac{10^a}{10^b} = 10^{a-b}$, $(10^a)^b = 10^{a \\times b}$. La notation scientifique d'un nombre positif est $m \\times 10^k$, avec $1 \\le m < 10$ et $k$ entier ; l'exposant $k$ donne l'ordre de grandeur. Pour multiplier deux nombres ainsi écrits, on multiplie les $m$ et on additionne les exposants, puis on remet $m$ entre 1 et 10. En clair : l'exposant compte les rangs dont la virgule se déplace."
+        formules:
+          - formule: "10^a \\times 10^b = 10^{a+b}, \\qquad \\frac{10^a}{10^b} = 10^{a-b}, \\qquad (10^a)^b = 10^{a \\times b}"
+            explication: "$45\\,000 = 4{,}5 \\times 10^4$ ; $0{,}003 = 3 \\times 10^{-3}$ ; $(4{,}5 \\times 10^4) \\times (2 \\times 10^{-3}) = 9 \\times 10^1 = 90$."
+      - titre: "4. La notation Σ et sa linéarité"
+        contenu: "Définition. $\\sum_{i=1}^{n} x_i$ se lit « somme des $x_i$ pour $i$ allant de 1 à $n$ » et vaut $x_1 + x_2 + \\dots + x_n$ ; $i$ est l'indice, une variable muette (on peut l'appeler $j$ sans rien changer). Propriétés (linéarité), qui se vérifient en écrivant les termes : $\\sum (x_i + y_i) = \\sum x_i + \\sum y_i$ ; $\\sum a \\times x_i = a \\times \\sum x_i$ (on met $a$ en facteur) ; $\\sum_{i=1}^{n} b = n \\times b$ (la constante est ajoutée $n$ fois). Pièges : $\\sum x_i^2 \\neq (\\sum x_i)^2$ et $\\sum x_i \\times y_i \\neq \\sum x_i \\times \\sum y_i$. Usage : la moyenne s'écrit $\\bar{x} = \\frac{1}{n} \\times \\sum x_i$. En clair : Σ est une boucle d'additions, et les constantes en sortent."
+        formules:
+          - formule: "\\sum_{i=1}^{n} (a \\times x_i + b) = a \\times \\sum_{i=1}^{n} x_i + n \\times b"
+            explication: "Étape « À la main » : $\\sum x_i = 16$, donc $\\sum (2x_i - 1) = 2 \\times 16 - 4 \\times 1 = 28$ ; mais $\\sum x_i^2 = 74 \\neq 16^2 = 256$."
+      - titre: "5. La somme des premiers entiers"
+        contenu: "Propriété. $\\sum_{i=1}^{n} i = 1 + 2 + \\dots + n = \\frac{n(n+1)}{2}$. Démonstration (attribuée à Gauss) : on écrit $S = 1 + 2 + \\dots + n$, puis la même somme à l'envers, $S = n + (n - 1) + \\dots + 1$. En additionnant terme à terme, chaque colonne vaut $n + 1$, et il y a $n$ colonnes : $2S = n \\times (n+1)$, donc $S = \\frac{n(n+1)}{2}$. Conséquence avec la linéarité : la somme de termes qui augmentent d'une même quantité (une progression arithmétique) se calcule sans tout additionner. En clair : on apparie le premier et le dernier, le deuxième et l'avant-dernier…"
+        formules:
+          - formule: "\\sum_{i=1}^{n} i = \\frac{n(n+1)}{2}"
+            explication: "$n = 100$ : $\\frac{100 \\times 101}{2} = 5\\,050$. Avec la linéarité : $\\sum_{i=1}^{10} (3i + 2) = 3 \\times 55 + 10 \\times 2 = 185$."
+  methodes:
+    methodes:
+      - titre: "Simplifier et calculer avec des fractions"
+        quand_utiliser: "Probabilités, fréquences, rapports."
+        etapes:
+          - "Chercher le plus grand diviseur commun du numérateur et du dénominateur, puis diviser."
+          - "Somme : même dénominateur ; produit : numérateurs et dénominateurs entre eux ; quotient : multiplier par l'inverse."
+          - "Simplifier le résultat."
+        controles:
+          - "Une valeur décimale approchée confirme l'ordre de grandeur."
+        erreurs:
+          - "Additionner numérateurs et dénominateurs : $\\frac{1}{4} + \\frac{1}{6} \\neq \\frac{2}{10}$."
+      - titre: "Appliquer une règle de trois"
+        quand_utiliser: "Coût, durée ou quantité proportionnels à un nombre d'unités."
+        etapes:
+          - "Vérifier la proportionnalité : pas de part fixe, le rapport $y/x$ est constant."
+          - "Calculer la valeur pour une unité, $y/x$."
+          - "Multiplier par la nouvelle quantité $x'$."
+        controles:
+          - "Plus d'unités donne plus, moins d'unités donne moins."
+        erreurs:
+          - "Inverser le rapport ($y \\times x / x'$)."
+      - titre: "Développer une somme Σ"
+        quand_utiliser: "Devant toute formule avec Σ."
+        etapes:
+          - "Écrire les deux ou trois premiers termes et le dernier, pour voir ce qui varie."
+          - "Sortir les constantes multiplicatives ; compter les constantes ajoutées $n$ fois."
+          - "Calculer les sommes simples qui restent (par exemple avec Gauss)."
+        controles:
+          - "Pour de petites valeurs de $n$, comparer avec l'addition directe."
+        erreurs:
+          - "Écrire $\\sum b = b$ au lieu de $n \\times b$."
+  exemples_guides:
+    exemples:
+      - titre: "Exemple 1 · Une fréquence et sa fraction"
+        enonce: "Une agence d'Actu-Basics Assurance, une entreprise fictive, compte 18 sinistres pour 240 contrats. Écris la fréquence sous forme irréductible, puis en décimal et en pourcentage."
+        raisonnement:
+          - "Plus grand diviseur commun de 18 et 240 : 6."
+          - "$\\frac{18}{240} = \\frac{3}{40}$."
+          - "$\\frac{3}{40} = 0{,}075$, soit $7{,}5$ %."
+        resultat: "$\\frac{3}{40} = 0{,}075 = 7{,}5$ %."
+        interpretation: "Environ 7 à 8 sinistres pour 100 contrats."
+        controles:
+          - "$40 \\times 0{,}075 = 3$."
+      - titre: "Exemple 2 · Un ordre de grandeur"
+        enonce: "Un portefeuille compte $2{,}4 \\times 10^5$ contrats, d'une prime moyenne de $6{,}5 \\times 10^2$ €. Quel est l'encaissement total ?"
+        raisonnement:
+          - "On multiplie : $(2{,}4 \\times 6{,}5) \\times 10^{5 + 2}$."
+          - "$2{,}4 \\times 6{,}5 = 15{,}6$, donc $15{,}6 \\times 10^7$."
+          - "On remet $m$ entre 1 et 10 : $1{,}56 \\times 10^8$ €."
+        resultat: "$1{,}56 \\times 10^8$ €, soit 156 millions d'euros."
+        interpretation: "L'exposant 8 dit tout de suite « une centaine de millions »."
+        controles:
+          - "$240\\,000 \\times 650 = 156\\,000\\,000$."
+      - titre: "Exemple 3 · Développer une moyenne"
+        enonce: "On a $n = 5$ montants $x_i$ de somme 40. Chaque montant est augmenté de 10 %, puis de 3 € de frais. Calcule la somme et la moyenne des nouveaux montants $y_i = 1{,}1 \\times x_i + 3$."
+        raisonnement:
+          - "$\\sum y_i = 1{,}1 \\times \\sum x_i + 5 \\times 3 = 1{,}1 \\times 40 + 15 = 59$."
+          - "$\\bar{y} = \\frac{59}{5} = 11{,}8$."
+          - "Contrôle : $\\bar{x} = 8$ et $1{,}1 \\times 8 + 3 = 11{,}8$."
+        resultat: "$\\sum y_i = 59$ ; $\\bar{y} = 11{,}8$."
+        interpretation: "La moyenne subit la même transformation que chaque valeur : c'est la linéarité."
+        controles:
+          - "Les deux calculs de $\\bar{y}$ concordent."
+  exercices_corriges:
+    exercices:
+      - titre: "Exercice 1 · Fractions"
+        niveau: fondamental
+        enonce: "Simplifie $\\frac{45}{60}$, puis calcule $\\frac{1}{3} + \\frac{1}{4}$ et $\\frac{3}{5} \\div \\frac{9}{10}$."
+        corrige:
+          - "$\\frac{45}{60} = \\frac{3}{4}$ (division par 15)."
+          - "$\\frac{1}{3} + \\frac{1}{4} = \\frac{4 + 3}{12} = \\frac{7}{12}$."
+          - "$\\frac{3}{5} \\times \\frac{10}{9} = \\frac{30}{45} = \\frac{2}{3}$."
+        feedback: "Diviser par une fraction, c'est multiplier par son inverse."
+      - titre: "Exercice 2 · Proportionnel ou pas ?"
+        niveau: fondamental
+        enonce: "a) 3 kg de fruits coûtent 7,50 € : prix de 5 kg ? b) Un abonnement coûte 20 € plus 2 € par heure. 10 heures coûtent 40 € ; 20 heures coûtent-elles 80 € ?"
+        corrige:
+          - "a) $7{,}50/3 = 2{,}50$ € le kilo ; $2{,}50 \\times 5 = 12{,}50$ €."
+          - "b) Non : $20 + 2 \\times 20 = 60$ €. La part fixe de 20 € rend la situation non proportionnelle."
+        feedback: "Une part fixe interdit la règle de trois."
+      - titre: "Exercice 3 · Puissances"
+        niveau: intermediaire
+        enonce: "Calcule $\\frac{10^3 \\times 10^{-7}}{10^{-2}}$, puis écris $0{,}00052$ et $3\\,800\\,000$ en notation scientifique, et calcule leur produit."
+        corrige:
+          - "$10^{3 - 7 - (-2)} = 10^{-2}$."
+          - "$0{,}00052 = 5{,}2 \\times 10^{-4}$ ; $3\\,800\\,000 = 3{,}8 \\times 10^6$."
+          - "Produit : $5{,}2 \\times 3{,}8 = 19{,}76$, donc $19{,}76 \\times 10^2 = 1{,}976 \\times 10^3 = 1\\,976$."
+        feedback: "Soustraire un exposant négatif revient à l'ajouter."
+      - titre: "Exercice 4 · Sommes"
+        niveau: intermediaire
+        enonce: "Calcule $\\sum_{i=1}^{20} i$, puis $\\sum_{i=1}^{20} (4i - 3)$ et $\\sum_{i=11}^{20} i$."
+        corrige:
+          - "$\\sum_{i=1}^{20} i = \\frac{20 \\times 21}{2} = 210$."
+          - "$\\sum (4i - 3) = 4 \\times 210 - 20 \\times 3 = 840 - 60 = 780$."
+          - "$\\sum_{i=11}^{20} i = 210 - \\sum_{i=1}^{10} i = 210 - 55 = 155$."
+        feedback: "Une somme qui ne commence pas à 1 est la différence de deux sommes qui commencent à 1."
+      - titre: "Exercice 5 · Type examen : prime totale d'un portefeuille"
+        niveau: avance
+        enonce: "Actu-Basics Assurance, une entreprise fictive, a 50 contrats numérotés de 1 à 50. Le contrat $i$ a une prime de $200 + 4 \\times i$ euros. a) Écris la prime totale avec Σ. b) Calcule-la. c) Calcule la prime moyenne."
+        corrige:
+          - "a) $\\sum_{i=1}^{50} (200 + 4 \\times i)$."
+          - "b) Linéarité : $50 \\times 200 + 4 \\times \\sum_{i=1}^{50} i = 10\\,000 + 4 \\times 1\\,275 = 10\\,000 + 5\\,100 = 15\\,100$ €."
+          - "c) $\\frac{15\\,100}{50} = 302$ €."
+        feedback: "Contrôle : la prime moyenne est la prime du contrat « moyen », $200 + 4 \\times 25{,}5 = 302$ €."
+  applications_labs:
+    applications:
+      - titre: "Totaliser des primes par formule"
+        contexte: "Actu-Basics Assurance, une entreprise fictive, calcule chaque mois la prime totale d'un portefeuille dont les primes suivent une règle simple."
+        objectif: "Calculer une somme Σ par la linéarité et la formule de Gauss, puis la vérifier dans Excel et en Python."
+        outils: [sans-code, excel, python]
+        entrees:
+          - "50 contrats, prime du contrat $i$ : $200 + 4 \\times i$ euros."
+        hypotheses:
+          - "La règle de prime est exacte pour chaque contrat."
+        procedure:
+          - "À la main : refaire l'exercice 5."
+          - "Dans Excel : numéros 1 à 50 en A1:A50, =200+4*A1 en B1 recopié, puis =SOMME(B1:B50)."
+          - |
+            ```python
+            primes = [200 + 4 * i for i in range(1, 51)]
+            print(sum(primes), sum(primes) / len(primes))
+            ```
+        sorties:
+          - "Total $15\\,100$ € ; moyenne $302$ €."
+        validation:
+          - "Les trois méthodes donnent le même total."
+        limites:
+          - "Une vraie grille de primes n'est pas linéaire ; la somme se calcule alors en machine."
+      - titre: "Vérifier un ordre de grandeur"
+        contexte: "Un rapport annonce un encaissement de 15,6 millions d'euros pour 240 000 contrats à 650 € en moyenne."
+        objectif: "Détecter une erreur d'un facteur 10 par la notation scientifique."
+        outils: [sans-code]
+        entrees:
+          - "$2{,}4 \\times 10^5$ contrats ; $6{,}5 \\times 10^2$ € de prime moyenne."
+        hypotheses:
+          - "Les deux nombres sont justes."
+        procedure:
+          - "Calculer $(2{,}4 \\times 6{,}5) \\times 10^7 = 1{,}56 \\times 10^8$."
+          - "Comparer avec $1{,}56 \\times 10^7$, la valeur du rapport."
+        sorties:
+          - "Le rapport se trompe d'un facteur 10 : le bon total est de 156 millions."
+        validation:
+          - "Un calcul exact $240\\,000 \\times 650$ confirme."
+        limites:
+          - "L'ordre de grandeur ne détecte pas les petites erreurs."
+  synthese_references:
+    memo:
+      - "Fractions : somme au même dénominateur, produit terme à terme, quotient par l'inverse."
+      - "Règle de trois : $y' = \\frac{y}{x} \\times x'$, seulement si c'est proportionnel."
+      - "$10^a \\times 10^b = 10^{a+b}$ ; notation scientifique $m \\times 10^k$, $1 \\le m < 10$."
+      - "$\\sum (a \\times x_i + b) = a \\times \\sum x_i + n \\times b$ ; $\\sum x_i^2 \\neq (\\sum x_i)^2$."
+      - "$\\sum_{i=1}^{n} i = \\frac{n(n+1)}{2}$."
+    glossaire:
+      - {terme_fr: "Fraction irréductible", terme_en: "Fraction in lowest terms", definition: "Fraction dont le numérateur et le dénominateur n'ont plus de diviseur commun."}
+      - {terme_fr: "Proportionnalité", terme_en: "Proportionality", definition: "y = k × x avec un même coefficient k."}
+      - {terme_fr: "Règle de trois", terme_en: "Rule of three", definition: "Calcul d'une quatrième valeur proportionnelle à partir de trois."}
+      - {terme_fr: "Notation scientifique", terme_en: "Scientific notation", definition: "Écriture m × 10^k avec 1 ≤ m < 10."}
+      - {terme_fr: "Exposant", terme_en: "Exponent", definition: "Le nombre de facteurs dans une puissance."}
+      - {terme_fr: "Notation Σ", terme_en: "Sigma notation", definition: "Écriture compacte d'une somme indexée."}
+      - {terme_fr: "Linéarité", terme_en: "Linearity", definition: "Les constantes sortent de la somme et la somme d'une somme se sépare."}
+    maitrise:
+      - "Je sais simplifier une fraction et calculer avec des fractions."
+      - "Je sais reconnaître une proportionnalité et appliquer la règle de trois."
+      - "Je sais calculer avec les puissances de 10."
+      - "Je sais développer une somme Σ par linéarité."
+      - "Je sais démontrer la formule de Gauss."
+    references:
+      - {titre: "OpenStax, Prealgebra 2e (manuel libre)", detail: "Fractions, proportions, notation scientifique.", url: "https://openstax.org/details/books/prealgebra-2e"}
+      - {titre: "SOA, examen P (Probability)", detail: "Les calculs de base supposés connus à l'examen.", url: "https://www.soa.org/education/exam-req/edu-exam-p-detail/"}
+      - {titre: "OpenStax, College Algebra 2e, sections sur les suites et la notation Σ (manuel libre)", detail: "Sommes, progressions arithmétiques."}
+
+etapes:
+  - type: quiz
+    titre: "Test de positionnement"
+    minutes: 3
+    intro: "Trois questions pour vérifier les bases utiles à la séance. Une erreur ? Lis l'explication, elle suffit pour continuer."
+    questions:
+      - q: "Que vaut 240 divisé par 5 ?"
+        options: ["48", "1 200", "45"]
+        reponse: 0
+        pourquoi:
+          rappel: >-
+            Diviser par 5, c'est diviser par 10 puis multiplier par 2.
+          formule: |-
+            \frac{240}{5} = \frac{240}{10} \times 2 = 24 \times 2 = 48
+          exemple: >-
+            Contrôle : $48 \times 5 = 240$.
+          piege: >-
+            1 200 multiplie au lieu de diviser.
+      - q: "Que vaut 3 + 5 + 7 + 9 ?"
+        options: ["24", "21", "945"]
+        reponse: 0
+        pourquoi:
+          rappel: >-
+            On additionne de proche en proche.
+          formule: |-
+            3 + 5 = 8, \quad 8 + 7 = 15, \quad 15 + 9 = 24
+          exemple: >-
+            On peut aussi apparier : $(3 + 9) + (5 + 7) = 12 + 12 = 24$.
+          piege: >-
+            945 multiplie les nombres au lieu de les additionner.
+      - q: "Que vaut 6² (6 au carré) ?"
+        options: ["36", "12", "8"]
+        reponse: 0
+        pourquoi:
+          rappel: >-
+            Le carré d'un nombre est ce nombre multiplié par lui-même.
+          formule: |-
+            6^2 = 6 \times 6 = 36
+          exemple: >-
+            De même, $5^2 = 25$ et $2^2 = 4$.
+          piege: >-
+            12 calcule $6 \times 2$, pas $6 \times 6$.
+
+  - type: video
+    titre: "La vidéo de la séance"
+    minutes: 16
+    texte: >-
+      Toute la séance en une vidéo Actu-Basics (Parcours statistique 4) : fractions, ratios et règle de trois,
+      puissances de 10 et notation scientifique, puis lire une formule avec ses indices et le symbole somme Σ.
+      Regarde-la en entier avant le rappel.
+
+  - type: rappel
+    titre: "Le rappel"
+    minutes: 8
+    blocs:
+      - p: >-
+          <b>Fraction.</b> Pour $b \neq 0$, $\frac{a}{b}$ est le nombre qui, multiplié par $b$, donne $a$. Diviser le
+          numérateur et le dénominateur par un même nombre non nul ne change pas sa valeur : on <b>simplifie</b> par
+          leur plus grand diviseur commun. Exemple : $\frac{12}{18} = \frac{2 \times 6}{3 \times 6} = \frac{2}{3}$.
+      - p: >-
+          <b>Proportionnalité et règle de trois.</b> Deux grandeurs sont proportionnelles si $y = kx$ pour un même
+          coefficient $k$. Si $x$ correspond à $y$, alors $x'$ correspond à $y' = y \times \frac{x'}{x}$. En clair :
+          on passe par la valeur pour une unité, $\frac{y}{x}$, puis on multiplie.
+      - p: >-
+          <b>Puissances de 10.</b> Pour des entiers $a$ et $b$ : $10^a \times 10^b = 10^{a+b}$, $\frac{10^a}{10^b} = 10^{a-b}$,
+          $(10^a)^b = 10^{ab}$ et $10^0 = 1$. L'<b>écriture scientifique</b> d'un nombre positif est $m \times 10^k$
+          avec $1 \leq m < 10$ : $45\,000 = 4{,}5 \times 10^4$ et $0{,}003 = 3 \times 10^{-3}$.
+      - p: >-
+          <b>Notation Σ.</b> $\sum_{i=1}^{n} x_i$ se lit « somme des $x_i$ pour $i$ allant de 1 à $n$ » et vaut
+          $x_1 + x_2 + \dots + x_n$. Elle est <b>linéaire</b> : les constantes sortent de la somme, et une constante
+          ajoutée $n$ fois compte $n$ fois.
+      - formule: |
+          \begin{gathered}
+          \sum_{i=1}^{n} (a x_i + b) = a \sum_{i=1}^{n} x_i + n b \\[6pt]
+          \sum_{i=1}^{n} i = \frac{n(n+1)}{2}
+          \end{gathered}
+      - p: >-
+          <b>Démonstration de la deuxième formule.</b> Écris la somme $S = 1 + 2 + \dots + n$ deux fois, la seconde à
+          l'envers. Chaque colonne vaut $n + 1$, et il y a $n$ colonnes : $2S = n(n+1)$, donc $S = \frac{n(n+1)}{2}$.
+          Pour $n = 100$ : $S = 100 \times 101 / 2 = 5\,050$.
+      - note: >-
+          Pièges classiques : $\sum (x_i^2) \neq (\sum x_i)^2$, et $\sum_{i=1}^{n} b = n b$, pas $b$.
+          Ces deux règles reviennent dans toute la statistique : moyenne, variance, espérance.
+      - sources:
+          - {titre: "Parcours statistique, vidéo 4 « Outils de calcul 1 »", detail: "Fractions, règle de trois, puissances de 10 et notation Σ"}
+          - {titre: "SOA, examen P (Probability)", url: "https://www.soa.org/education/exam-req/edu-exam-p-detail/", detail: "Les calculs de base supposés connus à l'examen"}
+
+  - type: quiz
+    titre: "Vérifie"
+    minutes: 3
+    intro: "Quatre questions. Réponds sans relire le rappel."
+    questions:
+      - q: "Quelle est la forme simplifiée de 12/18 ?"
+        options: ["2/3", "6/9", "3/2"]
+        reponse: 0
+        pourquoi:
+          rappel: >-
+            On divise numérateur et dénominateur par leur plus grand diviseur commun.
+          formule: |-
+            \frac{12}{18} = \frac{12 \div 6}{18 \div 6}
+          exemple: >-
+            Le plus grand diviseur commun de 12 et 18 est 6 : $\frac{12}{18} = \frac{2}{3}$.
+          piege: >-
+            6/9 est juste mais pas simplifiée jusqu'au bout ; 3/2 inverse la fraction.
+      - q: "5 contrats coûtent 240 € de frais de gestion. Combien coûtent 8 contrats, à frais proportionnels ?"
+        options: ["384 €", "243 €", "150 €"]
+        reponse: 0
+        pourquoi:
+          rappel: >-
+            On passe par le coût d'un contrat, puis on multiplie.
+          formule: |-
+            y' = y \times \frac{x'}{x}
+          exemple: >-
+            $240 / 5 = 48$ € par contrat, puis $48 \times 8 = 384$ €.
+          piege: >-
+            243 € ajoute 3 € au lieu d'ajouter 3 contrats ; 150 € calcule $240 \times 5 / 8$ en inversant le rapport.
+      - q: "Que vaut 10³ × 10⁻⁵ ?"
+        options: ["10⁻¹⁵", "10⁻²", "10⁸"]
+        reponse: 1
+        pourquoi:
+          rappel: >-
+            Pour multiplier des puissances de 10, on additionne les exposants.
+          formule: |-
+            10^a \times 10^b = 10^{a+b}
+          exemple: >-
+            $3 + (-5) = -2$, donc $10^{-2} = 0{,}01$.
+          piege: >-
+            $10^{-15}$ multiplie les exposants ; c'est la règle de $(10^a)^b$, pas du produit.
+      - q: "Que vaut la somme de (2i + 1) pour i allant de 1 à 4 ?"
+        options: ["9", "21", "24"]
+        reponse: 2
+        pourquoi:
+          rappel: >-
+            La somme est linéaire : on sort le 2, et la constante 1 est ajoutée 4 fois.
+          formule: |-
+            \sum_{i=1}^{4} (2i + 1) = 2 \sum_{i=1}^{4} i + 4
+          exemple: >-
+            $2 \times 10 + 4 = 24$ ; contrôle : $3 + 5 + 7 + 9 = 24$.
+          piege: >-
+            21 compte la constante une seule fois ; 9 ne prend que le dernier terme.
+
+  - type: calcul
+    titre: "À la main"
+    minutes: 5
+    intro: >-
+      Chez Actu-Basics Assurance, une entreprise fictive, quatre agences déclarent $x_i$ sinistres dans la semaine.
+      Calcule $\sum x_i$, $\sum x_i^2$, $\sum (2x_i - 1)$ pour $i$ de 1 à 4, puis $\sum_{i=1}^{100} i$.
+    donnees:
+      entetes: ['$i$', '1', '2', '3', '4']
+      lignes: [['$x_i$', '3', '5', '2', '6']]
+    champs:
+      - {cle: somme, libelle: '$\sum x_i$', valeur: 16.0, tolerance: 0.005}
+      - {cle: carres, libelle: '$\sum x_i^2$', valeur: 74.0, tolerance: 0.005}
+      - {cle: lineaire, libelle: '$\sum (2x_i - 1)$', valeur: 28.0, tolerance: 0.005}
+      - {cle: gauss, libelle: '$\sum_{i=1}^{100} i$', valeur: 5050.0, tolerance: 0.005}
+    solution: |
+      $\sum x_i = 3 + 5 + 2 + 6 = 16$. $\quad$ $\sum x_i^2 = 9 + 25 + 4 + 36 = 74$, différent de $16^2 = 256$.
+      Linéarité : $\sum (2x_i - 1) = 2 \times 16 - 4 \times 1 = 28$.
+      Gauss : $\sum_{i=1}^{100} i = 100 \times 101 / 2 = 5\,050$.
+
+  - type: code
+    titre: "À toi de coder"
+    minutes: 15
+    intro: >-
+      Tu vas faire calculer par Python une règle de trois, une somme avec Σ et la formule de Gauss. Si tu n'as jamais
+      codé, lis d'abord le mode d'emploi ci-dessous : tout ce dont tu as besoin y est. Écris sans IA ; les indices sont
+      là si tu bloques.
+    fichier: exercices/math_01/s01_outils.py
+    enonce:
+      - p: >-
+          Chez Actu-Basics Assurance, une entreprise fictive, quatre agences déclarent $x_i$ sinistres dans la semaine (étape « À la main ») :
+      - donnees:
+          entetes: ['$i$', '1', '2', '3', '4']
+          lignes: [['$x_i$', '3', '5', '2', '6']]
+      - p: >-
+          En Python, les $x_i$ s'écrivent comme une liste : <code>[3, 5, 2, 6]</code>. Une somme $\sum$ devient une
+          boucle qui ajoute les termes un par un à un total qui part de 0.
+    fonctions:
+      - signature: "rule_of_three(x, y, x_new)"
+        role: "Calcule la valeur qui correspond à <code>x_new</code> quand $y$ est proportionnel à $x$."
+        recoit: "<code>x</code> et <code>y</code>, deux valeurs qui se correspondent, et <code>x_new</code>, la nouvelle quantité."
+        renvoie: "Le nombre $y \\times \\frac{x_{new}}{x}$."
+        exemple: "<code>rule_of_three(5, 240, 8)</code> renvoie <code>384.0</code> : le coût de 8 contrats."
+      - signature: "sum_linear(values, a, b)"
+        role: "Calcule $\\sum (a \\times x_i + b)$ sur les valeurs de la liste."
+        recoit: "<code>values</code>, la liste des $x_i$, et les deux nombres <code>a</code> et <code>b</code>."
+        renvoie: "La somme des $a \\times x_i + b$."
+        exemple: "<code>sum_linear([3, 5, 2, 6], 2, -1)</code> renvoie <code>28</code>."
+      - signature: "gauss(n)"
+        role: "Calcule $1 + 2 + \\dots + n$ par la formule fermée, sans boucle."
+        recoit: "<code>n</code>, un entier positif."
+        renvoie: "L'entier $\\frac{n(n+1)}{2}$."
+        exemple: "<code>gauss(100)</code> renvoie <code>5050</code>."
+    exemple:
+      texte: >-
+        Deux fonctions proches, entièrement résolues : la valeur pour une unité, et la somme des carrés $\sum x_i^2$,
+        qui montre au passage le piège $\sum x_i^2 \neq (\sum x_i)^2$.
+      python: |
+        def unit_value(x, y):
+            """Valeur pour une unité quand y correspond à x : y / x."""
+            return y / x
+
+        def sum_of_squares(values):
+            """Somme des carrés : x1**2 + x2**2 + ..."""
+            total = 0
+            for x in values:          # x prend tour à tour chaque valeur de la liste
+                total = total + x ** 2
+            return total
+
+        print(unit_value(5, 240))            # 48.0 € par contrat
+        print(sum_of_squares([3, 5, 2, 6]))  # 74
+        print(sum([3, 5, 2, 6]) ** 2)        # 256 : ce n'est pas la même chose
+      explication:
+        - "<code>**</code> est la puissance en Python : <code>x ** 2</code> est $x^2$."
+        - "Dans <code>sum_of_squares</code>, <code>total</code> vaut 0, puis 9, 34, 38 et 74 : c'est la somme $\\sum x_i^2$ de la fiche."
+        - "<code>sum(...)</code> additionne une liste en un mot ; élever le total au carré donne 256, pas 74."
+        - "<code>//</code> fait une division entière : <code>10 // 2</code> vaut <code>5</code>, un entier, alors que <code>10 / 2</code> vaut <code>5.0</code>."
+    depart: |
+      def rule_of_three(x, y, x_new):
+          """Valeur qui correspond à x_new quand y est proportionnel à x : y * x_new / x."""
+          raise NotImplementedError   # efface cette ligne et écris ton calcul
+
+      def sum_linear(values, a, b):
+          """Somme de a * x + b sur les valeurs."""
+          raise NotImplementedError   # efface cette ligne et écris ton calcul
+
+      def gauss(n):
+          """Somme des entiers de 1 à n, par la formule fermée n(n + 1) / 2."""
+          raise NotImplementedError   # efface cette ligne et écris ton calcul
+    tests:
+      - {nom: '8 contrats à frais proportionnels coûtent 384 €', expr: "abs(rule_of_three(5, 240, 8) - 384) < 1e-9"}
+      - {nom: 'La somme de 2x - 1 sur les quatre agences vaut 28', expr: "abs(sum_linear([3, 5, 2, 6], 2, -1) - 28) < 1e-9"}
+      - {nom: 'La somme des entiers de 1 à 100 vaut 5 050', expr: "gauss(100) == 5050"}
+      - {nom: 'La formule de Gauss donne la somme directe pour n de 1 à 50', expr: "all(gauss(n) == sum(range(1, n + 1)) for n in range(1, 51))"}
+    indices:
+      - "<code>rule_of_three</code> : réutilise l'idée de <code>unit_value</code>, puis multiplie par <code>x_new</code>."
+      - "<code>sum_linear</code> suit le modèle de <code>sum_of_squares</code>, en ajoutant <code>a * x + b</code> à chaque tour."
+      - "Autre voie pour <code>sum_linear</code>, par la linéarité : <code>a * sum(values) + len(values) * b</code>."
+      - "<code>gauss</code> tient en une ligne : <code>return n * (n + 1) // 2</code>. Le produit $n \\times (n+1)$ est toujours pair, donc la division entière tombe juste."
+    solution:
+      python: |
+        def rule_of_three(x, y, x_new):
+            """Valeur qui correspond à x_new quand y est proportionnel à x : y * x_new / x."""
+            return y / x * x_new
+
+        def sum_linear(values, a, b):
+            """Somme de a * x + b sur les valeurs."""
+            total = 0
+            for x in values:
+                total = total + a * x + b
+            return total
+
+        def gauss(n):
+            """Somme des entiers de 1 à n, par la formule fermée n(n + 1) / 2."""
+            return n * (n + 1) // 2
+      explication:
+        - "<code>rule_of_three(5, 240, 8)</code> : $240/5 = 48$, puis $48 \\times 8 = 384$."
+        - "<code>sum_linear([3, 5, 2, 6], 2, -1)</code> ajoute 5, 9, 3 et 11 : total 28, comme $2 \\times 16 - 4 \\times 1$ par la linéarité."
+        - "<code>gauss(100)</code> : $100 \\times 101 = 10\\,100$, puis <code>// 2</code> donne 5 050, un entier. Le dernier test vérifie la formule contre l'addition directe pour 50 valeurs de $n$."
+
+  - type: vocabulaire
+    titre: "Vocabulaire anglais"
+    minutes: 1
+    intro: "Clique sur une carte : le terme anglais et une phrase d'entretien d'embauche."
+    cartes:
+      - ["Fraction irréductible", "fraction in lowest terms", "I always reduce a probability to lowest terms before comparing."]
+      - ["Numérateur, dénominateur", "numerator, denominator", "The denominator is the total exposure, the numerator the number of claims."]
+      - ["Règle de trois", "rule of three, proportion", "Expenses are roughly proportional to the number of policies."]
+      - ["Écriture scientifique", "scientific notation", "The portfolio value is about 4.5 times 10 to the 7 dollars."]
+      - ["Exposant", "exponent", "Adding the exponents is the key rule for powers of ten."]
+      - ["Notation Σ", "sigma notation, summation", "In sigma notation, the sample mean is the sum of x i over n."]
+      - ["Linéarité", "linearity", "By linearity, the constant comes out of the sum."]

@@ -37,9 +37,17 @@ class Coffre:
         self.gh = gh
 
     def _version(self, creer=False):
-        for r in self.gh._get("/releases", per_page=100):
-            if r.get("draft") and r.get("name") == COFFRE:
-                return r
+        # Toutes les pages : avec plus de 100 versions (lots), le coffre n'est plus sur la première
+        # page et le robot croyait les comptes « pas encore reliés » (25/12/2026).
+        page = 1
+        while True:
+            lot = self.gh._get("/releases", per_page=100, page=page)
+            for r in lot:
+                if r.get("draft") and r.get("name") == COFFRE:
+                    return r
+            if len(lot) < 100 or page >= 50:
+                break
+            page += 1
         if not creer:
             return None
         r = self.gh.s.post(f"https://api.github.com/repos/{self.gh.depot}/releases", timeout=60, json={

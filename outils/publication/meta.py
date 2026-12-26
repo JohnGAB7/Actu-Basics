@@ -59,6 +59,48 @@ class Facebook:
             raise RuntimeError("vidéo d'une autre page")
         return d.get("title") or ""
 
+    def statistiques(self, limite: int = 50) -> dict:
+        """Abonnés de la page et vues de ses vidéos et Reels récents (lecture seule, peu d'appels)."""
+        jeton = {"access_token": self.jeton}
+        page = _verifier(self.s.get(f"{GRAPH}/{self.page}", timeout=60,
+                                    params={**jeton, "fields": "name,followers_count,fan_count"}))
+        videos = []
+        for chemin, sorte in (("videos", "vidéo"), ("video_reels", "Reel")):
+            try:
+                d = _verifier(self.s.get(f"{GRAPH}/{self.page}/{chemin}", timeout=60, params={
+                    **jeton, "limit": str(limite), "fields": "id,title,description,created_time,permalink_url"}))
+            except Exception as e:
+                videos.append({"sorte": sorte, "erreur": str(e)[:150]})
+                continue
+            for v in d.get("data", []):
+                videos.append({**v, "sorte": sorte})
+        vus = {}
+        for v in videos:
+            if "id" not in v or v["id"] in vus:
+                continue
+            vus[v["id"]] = v
+            for metrique in ("blue_reels_play_count", "total_video_views", "post_video_views"):
+                try:
+                    d = _verifier(self.s.get(f"{GRAPH}/{v['id']}/video_insights", timeout=60,
+                                             params={**jeton, "metric": metrique}))
+                    vals = (d.get("data") or [{}])[0].get("values") or [{}]
+                    if vals[0].get("value") is not None:
+                        v["vues"] = vals[0]["value"]
+                        break
+                except Exception:
+                    continue
+        return {"page": page, "videos": sorted(vus.values(), key=lambda v: v.get("created_time", ""))}
+
+    def reprogrammer(self, video_id: str, publier_a: str | None) -> dict:
+        """Change la date de sortie d'une vidéo programmée de la page, sans la renvoyer.
+        publier_a : RFC 3339 UTC (« 2026-12-21T16:00:00Z »). Meta n'a pas de mise en attente sans date."""
+        if not publier_a:
+            raise ValueError("Facebook : une date de sortie est obligatoire pour reprogrammer")
+        import datetime as _dt
+        quand = int(_dt.datetime.fromisoformat(publier_a.replace("Z", "+00:00")).timestamp())
+        return _verifier(self.s.post(f"{GRAPH}/{video_id}", timeout=60, data={
+            "access_token": self.jeton, "published": "false", "scheduled_publish_time": str(quand)}))
+
     def supprimer(self, video_id: str) -> None:
         _verifier(self.s.delete(f"{GRAPH}/{video_id}", params={"access_token": self.jeton}, timeout=60))
 
@@ -102,6 +144,23 @@ class Facebook:
             fin.update(video_state="PUBLISHED")
         _verifier(self.s.post(url, data=fin, timeout=300))
         return {"id": video_id, "url": f"https://www.facebook.com/reel/{video_id}"}
+
+    def story(self, p: dict, video: str) -> dict:
+        """Story vidéo de la Page (API Stories), publiée tout de suite : Meta ne sait pas la programmer.
+        Une story ne prend pas de texte et dure 60 s au plus (le robot coupe la vidéo avant)."""
+        url = f"{GRAPH}/{self.page}/video_stories"
+        d = _verifier(self.s.post(url, data={"access_token": self.jeton, "upload_phase": "start"}, timeout=120))
+        video_id = d["video_id"]
+        taille = os.path.getsize(video)
+        with open(video, "rb") as f:
+            _verifier(self.s.post(d.get("upload_url") or f"{RUPLOAD}/video-upload/{VERSION}/{video_id}", data=f,
+                                  timeout=1800, headers={"Authorization": f"OAuth {self.jeton}", "offset": "0",
+                                                         "file_size": str(taille)}))
+        fin = _verifier(self.s.post(url, timeout=300, data={
+            "access_token": self.jeton, "upload_phase": "finish", "video_id": video_id,
+            "is_ai_generated": "true" if p.get("contenu_synthetique", True) else "false"}))
+        post = fin.get("post_id", video_id)
+        return {"id": str(post), "url": f"https://www.facebook.com/stories/{self.page}/{post}"}
 
 
 class Instagram:

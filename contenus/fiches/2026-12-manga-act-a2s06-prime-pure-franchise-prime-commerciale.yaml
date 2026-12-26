@@ -1,0 +1,682 @@
+# Parcours actuariel (DEC-086), vidéo 13 : séance A2 s06 « Prime pure, franchise et prime commerciale ».
+# BROUILLON. Écrite le 25/12/2026 par le fil « Concevoir les leçons » (tout le Parcours actuariel à ce fil, Shorts
+# compris, consigne de JG du 23/12 ; suite du parcours sans attendre la validation entre vidéos, JG du 24/12).
+# Règles appliquées : DEC-119 (démonstrations à la craie ligne par ligne, calculs au crayon, graphiques en vectoriel),
+# DEC-120 (signe × entre les expressions, aucune étape supposée connue : chaque ligne justifiée sur place ou
+# rattachée à la vidéo qui l'a montrée).
+# Source de la matière : ancienne fiche contenus/fiches/2026-11-act-a2-s06-prime.yaml (séance du site
+# AB-Actuarial-Lab a2/s06) ; chiffres repris : fréquence 8 %, exponentielle 2 500 €, franchise 250 € (180,97 €),
+# plafond 10 000 € (2 454,21 €), chargement 15 %, frais 30 % ; fait réel Assuralia (RC automobile 2025 : 4,56 % et
+# 4 865 €, prime moyenne 328 € hors taxes ; consulté le 24/11/2026 par la fiche d'origine). Neuf : animation
+# vectorielle `franchise_plafond` (aires sous la courbe de survie), franchise et plafond ensemble, démonstration de la
+# formule de la prime commerciale, problème d'examen (fréquence 10 %, 1 500 €, franchise 300 €, plafond 6 000 €).
+# Compétences : prime pure ; paiement avec franchise, taux d'élimination des sinistres ; plafond ; franchise et
+# plafond ensemble ; prime commerciale, ratio sinistres sur primes et ratio combiné.
+# Prérequis enseignés avant : vidéo 1 (prime pure et prime commerciale simples), vidéo 8 (probabilité
+# conditionnelle), vidéo 9 (espérance), vidéo 10 (exponentielle, survie, absence de mémoire, moyenne = aire sous la
+# survie), vidéo 11 (espérance d'une somme, marge de sécurité), vidéo 12 (E[S] = E[N] × E[X], moyenne cas par cas).
+# Vidéo suivante : « Estimer une loi de sinistres : la méthode des moments » (A2b s01).
+# Voix narratrice (DEC-088) : elle parle des personnages, jamais en leur nom ; bouches immobiles.
+id: 2026-12-manga-act-a2s06-prime-pure-franchise-prime-commerciale
+type_fiche: manga
+langues: [fr, en]
+competence:
+  fr: "Calculer la prime pure d'un contrat avec franchise et plafond pour des montants exponentiels, le taux d'élimination des sinistres, puis la prime commerciale et les ratios de l'assureur"
+  en: "Compute the pure premium of a policy with a deductible and a limit for exponential amounts, the loss elimination ratio, then the gross premium and the insurer's ratios"
+validation:
+  statut: brouillon
+
+editions:
+  fr:
+    titre: "Prime pure, franchise et prime commerciale : plafond, chargement, ratios | Parcours actuariel 13"
+    miniature: "De 200 € à 297 € ?"
+    description: >-
+      Séance A2 s06 du Parcours actuariel, du niveau bac jusqu'aux examens professionnels d'actuariat (examen P et
+      examen FM de la Society of Actuaries, examen MAS-I de la Casualty Actuarial Society). Combien l'assuré doit-il
+      payer ? Tu pars de la prime pure, tu démontres au tableau l'effet d'une franchise et d'un plafond sur des
+      montants exponentiels, tu vois sur un graphique animé que l'assureur paie une aire sous la courbe de survie, puis
+      tu construis la prime commerciale avec son chargement de sécurité et ses frais, et tu lis les ratios de
+      l'assureur. Exemples fictifs d'Actu-Basics Assurance, entreprise fictive ; un fait réel sourcé (Assuralia).
+      Définitions formelles, démonstrations écrites à la main, exemples résolus pas à pas, erreurs fréquentes et
+      exercices corrigés jusqu'au type examen.
+    hashtags: ["#actuariat", "#assurance", "#franchise", "#examenP", "#manga"]
+  en:
+    titre: "Pure premium, deductible and gross premium: limit, loading, ratios | Actuarial path 13"
+    miniature: "From €200 to €297?"
+    description: >-
+      Session A2 s06 of the Actuarial path, from high school to professional actuarial exams (Society of Actuaries
+      Exam P and Exam FM, Casualty Actuarial Society Exam MAS-I). How much should the policyholder pay? You start from
+      the pure premium, prove on the blackboard the effect of a deductible and a limit on exponential amounts, see on
+      an animated chart that the insurer pays an area under the survival curve, then build the gross premium with its
+      safety loading and its expenses, and read the insurer's ratios. Fictional examples from Actu-Basics Insurance, a
+      fictional company; one sourced real fact (Assuralia). Formal definitions, handwritten proofs, worked examples
+      step by step, common mistakes and solved exercises up to exam level.
+    hashtags: ["#actuarial", "#insurance", "#deductible", "#examP", "#manga"]
+
+pages:
+  # ------------------------------------------------------------------ ouverture
+  - type: scene
+    decor: bureau-assurance
+    decor_trace: true
+    ambiance: bureau
+    bruitages: [{nom: jingle, a: [-1, 0.0], volume: 2.5}]
+    pause_debut: 3.0
+    opacite_decor: 0.65
+    profondeur: 30
+    objets: [{nom: contrat, x: 1000, y: 600, hauteur: 250, anim: trace, a: [1, 0.2]}]
+    persos: [{nom: john-salue, x: 330, hauteur: 600}, {nom: marvette-reflechie, x: 1620, hauteur: 560, a: [1, 0.0]}]
+    bulles:
+      - {texte: {fr: "Quel prix demander pour ce contrat ?", en: "What price should we ask for this policy?"}, x: 1000, y: 210, largeur: 600, a: [2, 0.2], queue: [0.8, 1.2]}
+    cartouche: {texte: {fr: "Du coût moyen au prix", en: "From average cost to price"}, a: [3, 0.0]}
+    voix:
+      fr: ["Bonjour et bienvenue dans le parcours actuariel d'Actu-Basics ! Avec John, notre actuaire, on termine le module sur les probabilités pour l'assurance.",
+           "Chez Actu-Basics Assurance, une entreprise fictive, Marvette doit fixer le prix d'un nouveau contrat habitation, avec une franchise et un plafond.",
+           "Elle sait calculer la charge moyenne d'un contrat. Mais quel prix demander à l'assuré, pour couvrir les sinistres, les mauvaises années et les frais ?",
+           "John l'aide à construire ce prix pièce par pièce. Dans cette séance, on démontre au tableau l'effet d'une franchise et d'un plafond, puis la formule de la prime commerciale."]
+      en: ["Hello and welcome to the Actu-Basics actuarial path! With John, our actuary, we finish the module on probability for insurance.",
+           "At Actu-Basics Insurance, a fictional company, Marvette must set the price of a new home insurance policy, with a deductible and a limit.",
+           "She knows how to compute the mean loss of a policy. But what price should she ask the policyholder, to cover the claims, the bad years and the expenses?",
+           "John helps her build this price piece by piece. In this session, we prove on the blackboard the effect of a deductible and a limit, then the formula of the gross premium."]
+
+  - type: scene
+    titre: {fr: "LA QUESTION D'EXAMEN", en: "THE EXAM QUESTION"}
+    decor: bureau-assurance
+    opacite_decor: 0.3
+    x_liste: 640
+    liste:
+      - {texte: {fr: "Fréquence 10 %, montants exponentiels de moyenne 1 500 €", en: "Frequency 10%, exponential amounts with mean €1,500"}, a: [0, 0.4]}
+      - {texte: {fr: "Franchise 300 €, plafond 6 000 € par sinistre", en: "Deductible €300, limit €6,000 per claim"}, a: [0, 0.9]}
+      - {texte: {fr: "Chargement 10 %, frais 20 % de la prime : prix ?", en: "Loading 10%, expenses 20% of the premium: price?"}, a: [1, 0.2]}
+    persos: [{nom: cubo-montre, x: 1700, hauteur: 380}]
+    voix:
+      fr: ["À la fin de cette vidéo, tu sauras résoudre ce problème de type examen. Un contrat a en moyenne zéro virgule un sinistre par an, et les montants suivent une loi exponentielle de moyenne mille cinq cents euros. Chaque sinistre est payé après une franchise de trois cents euros, et au plus jusqu'à un plafond de six mille euros.",
+           "Avec un chargement de sécurité de dix pour cent et des frais égaux à vingt pour cent de la prime, quel prix l'assureur doit-il demander ? On le résoudra ensemble à la fin."]
+      en: ["By the end of this video, you will solve this exam-style problem. A policy has on average zero point one claim a year, and the amounts follow an exponential distribution with mean one thousand five hundred euros. Each claim is paid after a deductible of three hundred euros, and at most up to a limit of six thousand euros.",
+           "With a safety loading of ten percent and expenses equal to twenty percent of the premium, what price should the insurer ask? We will solve it together at the end."]
+
+  - type: scene
+    decor: bureau-assurance
+    opacite_decor: 0.35
+    persos: [{nom: cubo-face, x: 960, hauteur: 520}]
+    bulles: [{texte: {fr: "Prérequis : vidéos 1, 10, 11 et 12 !", en: "Prerequisite: videos 1, 10, 11 and 12!"}, x: 960, y: 230, largeur: 640, a: [0, 0.2]}]
+    voix:
+      fr: ["Pour cette séance, il te faut la prime pure de la vidéo un, la loi exponentielle, sa courbe de survie et l'absence de mémoire de la vidéo dix, la marge de sécurité de la vidéo onze, et la charge moyenne de la vidéo douze."]
+      en: ["For this session, you need the pure premium from video one, the exponential distribution, its survival curve and memorylessness from video ten, the safety margin from video eleven, and the mean loss from video twelve."]
+
+  - type: scene
+    titre: {fr: "AU PROGRAMME", en: "WHAT YOU WILL LEARN"}
+    x_liste: 880
+    liste:
+      - {texte: {fr: "La prime pure", en: "The pure premium"}, a: [1, 0.0]}
+      - {texte: {fr: "La franchise", en: "The deductible"}, a: [2, 0.0]}
+      - {texte: {fr: "Le plafond", en: "The limit"}, a: [3, 0.0]}
+      - {texte: {fr: "La prime commerciale et les ratios", en: "The gross premium and the ratios"}, a: [4, 0.0]}
+    persos: [{nom: john-presente, x: 370, hauteur: 520}]
+    voix:
+      fr: ["Voici les quatre chapitres de cette séance.",
+           "Un, la prime pure d'un contrat.",
+           "Deux, l'effet d'une franchise.",
+           "Trois, l'effet d'un plafond.",
+           "Quatre, la prime commerciale et les ratios de l'assureur."]
+      en: ["Here are the four chapters of this session.",
+           "One, the pure premium of a policy.",
+           "Two, the effect of a deductible.",
+           "Three, the effect of a limit.",
+           "Four, the gross premium and the insurer's ratios."]
+
+  # ------------------------------------------------------------------ chapitre 1 · prime pure
+  - type: scene
+    titre: {fr: "CHAPITRE 1", en: "CHAPTER 1"}
+    sous_titre: {fr: "la prime pure", en: "the pure premium"}
+    decor: salle-de-classe
+    decor_trace: true
+    ambiance: salle-de-classe
+    profondeur: 24
+    objets: [{nom: calculatrice, x: 1000, y: 610, hauteur: 240, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: john-prof-presente, x: 330, hauteur: 560}]
+    bulles: [{texte: {fr: "Le point de départ de tout tarif !", en: "The starting point of every rate!"}, x: 1320, y: 320, largeur: 520, a: [1, 0.3]}]
+    voix:
+      fr: ["Passons au chapitre un, la prime pure. Dans la vidéo un, John l'avait calculée pour un seul sinistre de coût fixe.",
+           "Avec la vidéo douze, on sait maintenant traiter un nombre aléatoire de sinistres, de montants aléatoires. C'est le point de départ de tout tarif."]
+      en: ["Let us move on to chapter one, the pure premium. In video one, John computed it for a single claim with a fixed cost.",
+           "With video twelve, we can now handle a random number of claims, with random amounts. It is the starting point of every rate."]
+
+  - type: definition
+    style: tableau
+    perso_parle: false
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "prime pure", en: "pure premium"}
+    hypotheses:
+      fr: "La prime pure d'un contrat est la charge moyenne de ses sinistres sur un an.\nAvec N le nombre de sinistres et X le montant d'un sinistre (modèle de la vidéo 12) :"
+      en: "The pure premium of a policy is the mean cost of its claims over one year.\nWith N the number of claims and X the amount of one claim (model of video 12):"
+    formule: '\pi=E[S]=E[N]\times E[X]'
+    lecture: {fr: "Fréquence moyenne × sévérité moyenne", en: "Mean frequency × mean severity"}
+    voix:
+      fr: ["Définition. La prime pure d'un contrat est la charge moyenne de ses sinistres sur un an. C'est l'espérance de la charge totale de la vidéo douze, pour un seul contrat. Elle vaut donc le nombre moyen de sinistres, multiplié par le montant moyen d'un sinistre.",
+           "Dit simplement, si l'assureur demandait exactement la prime pure, il couvrirait ses sinistres en moyenne, et rien d'autre. Ni les frais, ni les mauvaises années."]
+      en: ["Definition. The pure premium of a policy is the mean cost of its claims over one year. It is the expected aggregate loss of video twelve, for a single policy. So it equals the average number of claims, multiplied by the average amount of one claim.",
+           "Put simply, if the insurer asked exactly the pure premium, it would cover its claims on average, and nothing else. Neither the expenses, nor the bad years."]
+
+  - type: calcul
+    ecriture: main
+    titre: {fr: "EXEMPLE 1.1", en: "EXAMPLE 1.1"}
+    sous_titre: {fr: "fréquence 8 %, montant moyen 2 500 €", en: "frequency 8%, mean amount €2,500"}
+    cartouche: {fr: "En moyenne 0,08 sinistre par an, de 2 500 € en moyenne (exemple fictif)", en: "On average 0.08 claim a year, of €2,500 on average (fictional example)"}
+    lignes:
+      - {tex: {fr: 'E[N]=0{,}08\qquad E[X]=2\,500\ \text{€}', en: 'E[N]=0.08\qquad E[X]=2{,}500'}, a: [0, 0.6]}
+      - {tex: {fr: '\pi=0{,}08\times 2\,500', en: '\pi=0.08\times 2{,}500'}, a: [1, 0.2]}
+    resultat: {tex: {fr: '200\ \text{€}', en: '200'}, a: [1, 0.6]}
+    verification:
+      a: [1, 0.9]
+      bulle: {fr: "200 € par an, en moyenne !", en: "€200 a year, on average!"}
+    voix:
+      fr: ["Exemple résolu, tiré de la séance du site. Un contrat a en moyenne zéro virgule zéro huit sinistre par an, et un sinistre coûte en moyenne deux mille cinq cents euros.",
+           "La prime pure vaut zéro virgule zéro huit fois deux mille cinq cents, soit deux cents euros par an."]
+      en: ["Worked example, taken from the site's session. A policy has on average zero point zero eight claim a year, and a claim costs on average two thousand five hundred euros.",
+           "The pure premium is zero point zero eight times two thousand five hundred, which is two hundred euros a year."]
+
+  - type: calcul
+    ecriture: main
+    titre: {fr: "UN FAIT RÉEL", en: "A REAL FACT"}
+    sous_titre: {fr: "responsabilité civile automobile, Belgique, 2025", en: "motor liability, Belgium, 2025"}
+    cartouche: {fr: "Source : Assuralia, chiffres clés 2025 de l'assurance automobile (voitures particulières)", en: "Source: Assuralia, motor insurance key figures 2025 (private cars)"}
+    lignes:
+      - {tex: {fr: '\pi=4{,}56\,\%\times 4\,865\ \text{€}\approx 221{,}84\ \text{€}', en: '\pi=4.56\,\%\times 4{,}865\approx 221.84'}, a: [0, 0.6]}
+      - {tex: {fr: '\text{prime moyenne : }328\ \text{€}', en: '\text{average premium: }328'}, a: [1, 0.2]}
+      - {tex: {fr: '221{,}84\div 328\approx 0{,}68', en: '221.84\div 328\approx 0.68'}, a: [2, 0.2]}
+    resultat: {tex: {fr: '68\,\%', en: '68\,\%'}, a: [2, 0.6]}
+    verification:
+      a: [2, 0.9]
+      bulle: {fr: "Où passe le reste ?", en: "Where does the rest go?"}
+    voix:
+      fr: ["Un fait réel. Selon Assuralia, l'union des assureurs belges, la fréquence des sinistres en responsabilité civile automobile est de quatre virgule cinquante-six pour cent par an, pour un coût moyen de quatre mille huit cent soixante-cinq euros. La prime pure vaut environ deux cent vingt et un euros quatre-vingt-quatre.",
+           "Pourtant, la prime moyenne est de trois cent vingt-huit euros hors taxes.",
+           "Les sinistres ne représentent donc qu'environ soixante-huit pour cent de la prime. Le reste paie les frais, les commissions et la sécurité. On le construit au chapitre quatre."]
+      en: ["A real fact. According to Assuralia, the association of Belgian insurers, the claim frequency in motor liability is four point five six percent a year, at an average cost of four thousand eight hundred and sixty-five euros. The pure premium is about two hundred and twenty-one euros eighty-four.",
+           "Yet the average premium is three hundred and twenty-eight euros before taxes.",
+           "So the claims make up only about sixty-eight percent of the premium. The rest pays the expenses, the commissions and the safety margin. We build it in chapter four."]
+
+  - type: erreur
+    titre: {fr: "ERREUR FRÉQUENTE", en: "COMMON MISTAKE"}
+    bulle: {fr: "Prime pure = E[X] ?", en: "Pure premium = E[X]?"}
+    faux: {fr: '\pi=E[X]=2\,500\ \text{€}', en: '\pi=E[X]=2{,}500'}
+    explication: {fr: '\text{oubli de la fréquence : un sinistre n''arrive pas chaque année}', en: '\text{frequency forgotten: a claim does not happen every year}'}
+    cartouche: {fr: "La prime pure pondère le montant moyen par le nombre moyen de sinistres.", en: "The pure premium weights the mean amount by the mean number of claims."}
+    correction: {fr: '\pi=E[N]\times E[X]=0{,}08\times 2\,500=200\ \text{€}', en: '\pi=E[N]\times E[X]=0.08\times 2{,}500=200'}
+    voix:
+      fr: ["Erreur fréquente, prendre le montant moyen d'un sinistre pour la prime pure. On demanderait deux mille cinq cents euros par an, comme si un sinistre arrivait chaque année.",
+           "Or il n'arrive en moyenne que zéro virgule zéro huit sinistre par an. On multiplie par la fréquence, et la prime pure vaut deux cents euros."]
+      en: ["A common mistake is taking the mean amount of one claim as the pure premium. We would ask two thousand five hundred euros a year, as if a claim happened every year.",
+           "But on average only zero point zero eight claim happens a year. We multiply by the frequency, and the pure premium is two hundred euros."]
+
+  - type: exercice
+    ecriture: main
+    sous_titre: {fr: "exercice 1.1 · fondamental", en: "exercise 1.1 · fundamental"}
+    pause: 6
+    enonce:
+      fr: "En moyenne 0,05 sinistre par an.\nMontant moyen d'un sinistre : 3 000 €. Prime pure ?"
+      en: "On average 0.05 claim a year.\nMean amount of a claim: €3,000. Pure premium?"
+    lignes:
+      - {tex: {fr: 'E[N]=0{,}05\qquad E[X]=3\,000\ \text{€}', en: 'E[N]=0.05\qquad E[X]=3{,}000'}, a: [1, 0.4]}
+      - {tex: {fr: '\pi=0{,}05\times 3\,000', en: '\pi=0.05\times 3{,}000'}, a: [2, 0.3]}
+    resultat: {tex: {fr: '150\ \text{€}', en: '150'}}
+    voix:
+      fr: ["À toi de jouer ! Un contrat a en moyenne zéro virgule zéro cinq sinistre par an, et un sinistre coûte en moyenne trois mille euros. Quelle est la prime pure ? Mets la vidéo sur pause.",
+           "Le nombre moyen de sinistres vaut zéro virgule zéro cinq, et le montant moyen trois mille euros.",
+           "On multiplie zéro virgule zéro cinq par trois mille.",
+           "La prime pure vaut cent cinquante euros par an."]
+      en: ["Your turn! A policy has on average zero point zero five claim a year, and a claim costs on average three thousand euros. What is the pure premium? Pause the video.",
+           "The average number of claims is zero point zero five, and the mean amount is three thousand euros.",
+           "We multiply zero point zero five by three thousand.",
+           "The pure premium is one hundred and fifty euros a year."]
+
+  # ------------------------------------------------------------------ chapitre 2 · franchise
+  - type: scene
+    titre: {fr: "CHAPITRE 2", en: "CHAPTER 2"}
+    sous_titre: {fr: "la franchise", en: "the deductible"}
+    decor: bureau-executif
+    decor_trace: true
+    ambiance: bureau
+    profondeur: 24
+    objets: [{nom: dossiers-sinistres, x: 1000, y: 600, hauteur: 240, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: marvette-reflechie, x: 330, hauteur: 560}]
+    bulles: [{texte: {fr: "Les 250 premiers euros de chaque sinistre restent à l'assuré.", en: "The first €250 of each claim stay with the policyholder."}, x: 1320, y: 330, largeur: 540, a: [1, 0.3]}]
+    voix:
+      fr: ["Passons au chapitre deux, la franchise. Marvette veut proposer une franchise de deux cent cinquante euros.",
+           "L'assuré garde à sa charge les deux cent cinquante premiers euros de chaque sinistre. De combien la prime pure baisse-t-elle ?"]
+      en: ["Let us move on to chapter two, the deductible. Marvette wants to offer a deductible of two hundred and fifty euros.",
+           "The policyholder keeps the first two hundred and fifty euros of each claim. By how much does the pure premium go down?"]
+
+  - type: definition
+    style: tableau
+    perso_parle: false
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "franchise par sinistre", en: "per-claim deductible"}
+    hypotheses:
+      fr: "Avec une franchise d, pour un sinistre de montant X, l'assureur paie la partie qui dépasse d, et rien si X ne dépasse pas d.\nL'assuré garde min(X, d), et les deux parts redonnent le sinistre : X = min(X, d) + (X − d)+."
+      en: "With a deductible d, for a claim of amount X, the insurer pays the part above d, and nothing if X does not exceed d.\nThe policyholder keeps min(X, d), and the two parts add up to the claim: X = min(X, d) + (X − d)+."
+    formule: '(X-d)_{+}=\max(X-d,\,0)'
+    lecture: {fr: "Assureur : (X − d)+ · assuré : min(X, d)", en: "Insurer: (X − d)+ · policyholder: min(X, d)"}
+    voix:
+      fr: ["Définition. Avec une franchise d, pour un sinistre de montant X, l'assureur paie la partie qui dépasse d. Si le sinistre ne dépasse pas d, il ne paie rien. On note ce paiement X moins d, partie positive : c'est le maximum entre X moins d et zéro. L'assuré garde le minimum entre X et d.",
+           "Dit simplement, la franchise coupe chaque sinistre en deux morceaux. Le morceau du bas, jusqu'à d, reste à l'assuré. Le morceau du haut, au-delà de d, est payé par l'assureur. Les deux morceaux redonnent le sinistre entier."]
+      en: ["Definition. With a deductible d, for a claim of amount X, the insurer pays the part above d. If the claim does not exceed d, it pays nothing. We write this payment X minus d, positive part: it is the maximum of X minus d and zero. The policyholder keeps the minimum of X and d.",
+           "Put simply, the deductible cuts each claim into two pieces. The bottom piece, up to d, stays with the policyholder. The top piece, above d, is paid by the insurer. The two pieces add up to the whole claim."]
+
+  - type: demonstration
+    sous_titre: {fr: "le paiement moyen avec franchise", en: "the mean payment with a deductible"}
+    enonce: {fr: "Montant exponentiel de moyenne thêta (vidéo 10). On calcule E[(X − d)+] en deux cas, comme dans la vidéo 12 : X au plus d, ou X plus grand que d.", en: "Exponential amount with mean theta (video 10). We compute E[(X − d)+] in two cases, as in video 12: X at most d, or X greater than d."}
+    lignes:
+      - {tex: 'E[(X-d)_{+}]=P(X\leq d)\times 0+P(X>d)\times E[X-d\mid X>d]'}
+      - {tex: 'P(X>d)=S(d)=e^{-d/\theta}'}
+      - {tex: 'E[X-d\mid X>d]=\theta'}
+      - {tex: 'E[(X-d)_{+}]=\theta\times e^{-d/\theta}', encadre: true}
+      - {tex: 'E[\min(X,d)]=E[X]-E[(X-d)_{+}]=\theta\times(1-e^{-d/\theta})', encadre: true}
+    voix:
+      fr: ["Démonstration au tableau. Les montants suivent une loi exponentielle de moyenne thêta, comme dans la vidéo dix. On calcule le paiement moyen de l'assureur en séparant deux cas, comme on l'a fait dans la vidéo douze pour la charge totale.",
+           "Premier cas, le sinistre ne dépasse pas d, et l'assureur paie zéro. Second cas, le sinistre dépasse d, et l'assureur paie en moyenne X moins d sachant que X dépasse d. La moyenne générale est la moyenne des deux cas, pondérée par leurs probabilités.",
+           "La probabilité de dépasser d est la survie en d, qu'on a vue dans la vidéo dix. Pour l'exponentielle, elle vaut e puissance moins d sur thêta.",
+           "Et sachant que X dépasse d, combien dépasse-t-il en moyenne ? C'est l'absence de mémoire de la vidéo dix. Un sinistre qui a dépassé d se comporte comme un sinistre tout neuf. Ce qui dépasse suit encore une exponentielle de moyenne thêta.",
+           "On assemble. Le paiement moyen par sinistre vaut thêta fois e puissance moins d sur thêta.",
+           "Enfin, chaque sinistre est la somme de la part de l'assuré et de celle de l'assureur. L'espérance d'une somme est la somme des espérances, comme dans la vidéo onze. La part moyenne de l'assuré vaut donc thêta moins thêta fois e puissance moins d sur thêta, soit thêta fois un moins e puissance moins d sur thêta."]
+      en: ["Proof on the blackboard. The amounts follow an exponential distribution with mean theta, as in video ten. We compute the insurer's mean payment by separating two cases, as we did in video twelve for the aggregate loss.",
+           "First case, the claim does not exceed d, and the insurer pays zero. Second case, the claim exceeds d, and the insurer pays on average X minus d given that X exceeds d. The overall mean is the average of the two cases, weighted by their probabilities.",
+           "The probability of exceeding d is the survival function at d, which we saw in video ten. For the exponential, it is e to the minus d over theta.",
+           "And given that X exceeds d, by how much does it exceed it on average? This is the memorylessness of video ten. A claim that has exceeded d behaves like a brand new claim. The excess still follows an exponential distribution with mean theta.",
+           "We put it together. The mean payment per claim is theta times e to the minus d over theta.",
+           "Finally, each claim is the sum of the policyholder's part and the insurer's part. The expected value of a sum is the sum of the expected values, as in video eleven. So the policyholder's mean part is theta minus theta times e to the minus d over theta, which is theta times one minus e to the minus d over theta."]
+
+  - type: definition
+    style: tableau
+    perso_parle: false
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "taux d'élimination des sinistres", en: "loss elimination ratio"}
+    hypotheses:
+      fr: "Le taux d'élimination des sinistres (LER, loss elimination ratio) est la part de la charge moyenne que la franchise retire à l'assureur.\nPour un montant exponentiel de moyenne thêta :"
+      en: "The loss elimination ratio (LER) is the share of the mean loss that the deductible removes from the insurer.\nFor an exponential amount with mean theta:"
+    formule: '\mathrm{LER}=\frac{E[\min(X,d)]}{E[X]}=1-e^{-d/\theta}'
+    lecture: {fr: "Part du coût moyen que garde l'assuré", en: "Share of the mean cost kept by the policyholder"}
+    voix:
+      fr: ["Définition. Le taux d'élimination des sinistres est la part de la charge moyenne que la franchise retire à l'assureur. C'est la part moyenne de l'assuré, divisée par le montant moyen d'un sinistre. Pour une exponentielle, en divisant le résultat de la démonstration par thêta, il vaut un moins e puissance moins d sur thêta.",
+           "Dit simplement, il répond à la question suivante. Sur cent euros de sinistres, combien la franchise en fait-elle disparaître de la facture de l'assureur ? À l'écran, son sigle anglais est utilisé dans les examens."]
+      en: ["Definition. The loss elimination ratio is the share of the mean loss that the deductible removes from the insurer. It is the policyholder's mean part, divided by the mean amount of one claim. For an exponential, dividing the result of the proof by theta, it equals one minus e to the minus d over theta.",
+           "Put simply, it answers the following question. Out of one hundred euros of claims, how many does the deductible remove from the insurer's bill? On screen, its short name is the one used in exams."]
+
+  - type: calcul
+    ecriture: main
+    titre: {fr: "EXEMPLE 2.1", en: "EXAMPLE 2.1"}
+    sous_titre: {fr: "franchise de 250 € : prime pure et taux d'élimination", en: "€250 deductible: pure premium and loss elimination ratio"}
+    cartouche: {fr: "Fréquence 0,08, exponentielle de moyenne 2 500 €, franchise 250 €", en: "Frequency 0.08, exponential with mean €2,500, deductible €250"}
+    lignes:
+      - {tex: {fr: 'E[(X-250)_{+}]=2\,500\times e^{-0{,}1}=2\,262{,}09', en: 'E[(X-250)_{+}]=2{,}500\times e^{-0.1}=2{,}262.09'}, a: [0, 0.6]}
+      - {tex: {fr: '\pi_{d}=0{,}08\times 2\,262{,}09=180{,}97\ \text{€}', en: '\pi_{d}=0.08\times 2{,}262.09=180.97'}, a: [1, 0.2]}
+      - {tex: {fr: '\mathrm{LER}=1-e^{-0{,}1}', en: '\mathrm{LER}=1-e^{-0.1}'}, a: [2, 0.2]}
+    resultat: {tex: {fr: '9{,}52\,\%', en: '9.52\,\%'}, a: [2, 0.6]}
+    verification:
+      a: [2, 0.9]
+      bulle: {fr: "De 200 € à 180,97 € !", en: "From €200 to €180.97!"}
+    voix:
+      fr: ["Exemple résolu, tiré de la séance du site. Avec une franchise de deux cent cinquante euros, d sur thêta vaut deux cent cinquante sur deux mille cinq cents, soit zéro virgule un. Le paiement moyen par sinistre vaut deux mille cinq cents fois e puissance moins zéro virgule un, soit deux mille deux cent soixante-deux euros neuf.",
+           "On multiplie par la fréquence, zéro virgule zéro huit. La prime pure avec franchise vaut cent quatre-vingts euros quatre-vingt-dix-sept.",
+           "Le taux d'élimination vaut un moins e puissance moins zéro virgule un, soit environ neuf virgule cinquante-deux pour cent. La franchise retire presque dix pour cent de la charge, et tous les petits sinistres coûteux à gérer."]
+      en: ["Worked example, taken from the site's session. With a deductible of two hundred and fifty euros, d over theta is two hundred and fifty over two thousand five hundred, which is zero point one. The mean payment per claim is two thousand five hundred times e to the minus zero point one, which is two thousand two hundred and sixty-two euros and nine cents.",
+           "We multiply by the frequency, zero point zero eight. The pure premium with the deductible is one hundred and eighty euros ninety-seven.",
+           "The loss elimination ratio is one minus e to the minus zero point one, about nine point five two percent. The deductible removes almost ten percent of the loss, and all the small claims that are costly to handle."]
+
+  - type: vecto
+    titre: {fr: "EXEMPLE 2.2", en: "EXAMPLE 2.2"}
+    sous_titre: {fr: "franchise de 1 000 € : deux aires sous la survie", en: "€1,000 deductible: two areas under the survival curve"}
+    animation: franchise_plafond
+    donnees: {moyenne: 2500, franchise: 1000, frequence: 0.08}
+    perso: cubo-montre
+    bulle: {fr: "L'assureur paie l'aire bleue !", en: "The insurer pays the blue area!"}
+    a_bulle: [1, 0.8]
+    voix:
+      fr: ["Voici la courbe de survie d'une exponentielle de moyenne deux mille cinq cents euros. Dans la vidéo dix, on a démontré que l'aire sous cette courbe est le montant moyen d'un sinistre, deux mille cinq cents euros.",
+           "Plaçons une franchise de mille euros. L'aire se coupe en deux. À droite, en bleu, c'est ce que paie l'assureur en moyenne, deux mille cinq cents fois e puissance moins zéro virgule quatre, soit mille six cent septante-cinq euros quatre-vingts. À gauche, en jaune, c'est la part de l'assuré, huit cent vingt-quatre euros vingt.",
+           "Le taux d'élimination vaut trente-deux virgule quatre-vingt-dix-sept pour cent. Avec la fréquence zéro virgule zéro huit, la prime pure tombe à cent trente-quatre euros six."]
+      en: ["Here is the survival curve of an exponential distribution with mean two thousand five hundred euros. In video ten, we proved that the area under this curve is the mean amount of one claim, two thousand five hundred euros.",
+           "Let us place a deductible of one thousand euros. The area splits in two. On the right, in blue, is what the insurer pays on average, two thousand five hundred times e to the minus zero point four, which is one thousand six hundred and seventy-five euros eighty. On the left, in yellow, is the policyholder's part, eight hundred and twenty-four euros twenty.",
+           "The loss elimination ratio is thirty-two point nine seven percent. With the frequency zero point zero eight, the pure premium falls to one hundred and thirty-four euros and six cents."]
+
+  - type: erreur
+    titre: {fr: "ERREUR FRÉQUENTE", en: "COMMON MISTAKE"}
+    bulle: {fr: "E[X] − d ?", en: "E[X] − d?"}
+    faux: {fr: 'E[(X-1\,000)_{+}]=2\,500-1\,000=1\,500', en: 'E[(X-1{,}000)_{+}]=2{,}500-1{,}000=1{,}500'}
+    explication: {fr: '\text{un petit sinistre donne }0\text{, jamais un paiement négatif}', en: '\text{a small claim gives }0\text{, never a negative payment}'}
+    cartouche: {fr: "On ne retire pas d à la moyenne : on fait la moyenne de (X − d)+.", en: "Do not subtract d from the mean: average (X − d)+."}
+    correction: {fr: 'E[(X-1\,000)_{+}]=2\,500\times e^{-0{,}4}=1\,675{,}80', en: 'E[(X-1{,}000)_{+}]=2{,}500\times e^{-0.4}=1{,}675.80'}
+    voix:
+      fr: ["Erreur fréquente, retirer la franchise au montant moyen. On trouverait mille cinq cents euros par sinistre, et une prime pure de cent vingt euros.",
+           "Ce calcul compte les petits sinistres comme des paiements négatifs. Or un sinistre de deux cents euros donne zéro, pas moins huit cents. Le bon paiement moyen vaut mille six cent septante-cinq euros quatre-vingts."]
+      en: ["A common mistake is subtracting the deductible from the mean amount. We would find one thousand five hundred euros per claim, and a pure premium of one hundred and twenty euros.",
+           "This calculation counts small claims as negative payments. But a claim of two hundred euros gives zero, not minus eight hundred. The correct mean payment is one thousand six hundred and seventy-five euros eighty."]
+
+  - type: exercice
+    ecriture: main
+    sous_titre: {fr: "exercice 2.1 · intermédiaire", en: "exercise 2.1 · intermediate"}
+    pause: 8
+    enonce:
+      fr: "Fréquence 0,1, exponentielle de moyenne 1 500 €, franchise 300 €.\nPrime pure, LER, et paiement moyen par sinistre payé ?"
+      en: "Frequency 0.1, exponential with mean €1,500, deductible €300.\nPure premium, LER, and mean payment per paid claim?"
+    lignes:
+      - {tex: {fr: '\pi_{d}=0{,}1\times 1\,500\times e^{-0{,}2}=122{,}81\ \text{€}', en: '\pi_{d}=0.1\times 1{,}500\times e^{-0.2}=122.81'}, a: [1, 0.4]}
+      - {tex: {fr: '\mathrm{LER}=1-e^{-0{,}2}=18{,}13\,\%', en: '\mathrm{LER}=1-e^{-0.2}=18.13\,\%'}, a: [2, 0.3]}
+      - {tex: {fr: 'E[X-300\mid X>300]=1\,500', en: 'E[X-300\mid X>300]=1{,}500'}, a: [3, 0.3]}
+    resultat: {tex: {fr: '1\,500\ \text{€}', en: '1{,}500'}}
+    voix:
+      fr: ["À toi de jouer ! Un contrat a en moyenne zéro virgule un sinistre par an, de montants exponentiels de moyenne mille cinq cents euros, avec une franchise de trois cents euros. Calcule la prime pure, le taux d'élimination, puis le paiement moyen pour un sinistre que l'assureur paie vraiment. Mets la vidéo sur pause.",
+           "Le rapport d sur thêta vaut trois cents sur mille cinq cents, soit zéro virgule deux. La prime pure vaut zéro virgule un fois mille cinq cents fois e puissance moins zéro virgule deux, soit cent vingt-deux euros quatre-vingt-un.",
+           "Le taux d'élimination vaut un moins e puissance moins zéro virgule deux, soit dix-huit virgule treize pour cent.",
+           "Pour un sinistre payé, on sait que X dépasse trois cents. Par l'absence de mémoire, la ligne trois de la démonstration, le dépassement moyen vaut thêta.",
+           "Le paiement moyen par sinistre payé vaut donc mille cinq cents euros, comme sans franchise. Les examens distinguent bien ce paiement par sinistre payé du paiement par sinistre."]
+      en: ["Your turn! A policy has on average zero point one claim a year, with exponential amounts with mean one thousand five hundred euros, and a deductible of three hundred euros. Compute the pure premium, the loss elimination ratio, then the mean payment for a claim that the insurer actually pays. Pause the video.",
+           "The ratio d over theta is three hundred over one thousand five hundred, which is zero point two. The pure premium is zero point one times one thousand five hundred times e to the minus zero point two, which is one hundred and twenty-two euros eighty-one.",
+           "The loss elimination ratio is one minus e to the minus zero point two, which is eighteen point one three percent.",
+           "For a paid claim, we know that X exceeds three hundred. By memorylessness, line three of the proof, the mean excess is theta.",
+           "So the mean payment per paid claim is one thousand five hundred euros, as without a deductible. Exams carefully distinguish this payment per paid claim from the payment per claim."]
+
+  # ------------------------------------------------------------------ chapitre 3 · plafond
+  - type: scene
+    titre: {fr: "CHAPITRE 3", en: "CHAPTER 3"}
+    sous_titre: {fr: "le plafond", en: "the limit"}
+    decor: bureau-assurance
+    decor_trace: true
+    ambiance: bureau
+    profondeur: 24
+    objets: [{nom: maison, x: 1000, y: 600, hauteur: 240, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: andrea-reflechie, x: 330, hauteur: 540}]
+    bulles: [{texte: {fr: "Et si un sinistre géant arrive ?", en: "And what if a giant claim happens?"}, x: 1320, y: 330, largeur: 520, a: [1, 0.3]}]
+    voix:
+      fr: ["Passons au chapitre trois, le plafond. Andrea s'inquiète des très gros sinistres, ceux de la queue de la loi.",
+           "Un plafond u limite chaque paiement. Au-delà de u, l'assureur ne paie plus rien. Que devient alors le paiement moyen ?"]
+      en: ["Let us move on to chapter three, the limit. Andrea worries about very large claims, those in the tail of the distribution.",
+           "A limit u caps each payment. Above u, the insurer pays nothing more. What happens to the mean payment then?"]
+
+  - type: definition
+    style: tableau
+    perso_parle: false
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "plafond, et franchise avec plafond", en: "limit, and deductible with a limit"}
+    hypotheses:
+      fr: "Avec un plafond u, l'assureur paie min(X, u).\nAvec une franchise d et un plafond u (d < u), il paie la partie du sinistre comprise entre d et u :"
+      en: "With a limit u, the insurer pays min(X, u).\nWith a deductible d and a limit u (d < u), it pays the part of the claim between d and u:"
+    formule: '\text{paiement}=\min(X,u)-\min(X,d)'
+    lecture: {fr: "0 sous d · X − d entre d et u · u − d au-delà de u", en: "0 below d · X − d between d and u · u − d above u"}
+    voix:
+      fr: ["Définition. Avec un plafond u, l'assureur paie le minimum entre X et u. Avec une franchise d et un plafond u plus grand que d, il paie la partie du sinistre comprise entre d et u. C'est le minimum de X et u, moins le minimum de X et d.",
+           "Dit simplement, il y a trois cas. Sous la franchise, l'assureur ne paie rien. Entre d et u, il paie X moins d. Au-delà du plafond, il paie toujours le même montant, u moins d."]
+      en: ["Definition. With a limit u, the insurer pays the minimum of X and u. With a deductible d and a limit u greater than d, it pays the part of the claim between d and u. It is the minimum of X and u, minus the minimum of X and d.",
+           "Put simply, there are three cases. Below the deductible, the insurer pays nothing. Between d and u, it pays X minus d. Above the limit, it always pays the same amount, u minus d."]
+
+  - type: demonstration
+    sous_titre: {fr: "le paiement moyen avec franchise et plafond", en: "the mean payment with a deductible and a limit"}
+    enonce: {fr: "On réutilise le résultat du chapitre 2, E[(X − d)+] = thêta × e^(−d/thêta), une fois avec d et une fois avec u.", en: "We reuse the result of chapter 2, E[(X − d)+] = theta × e^(−d/theta), once with d and once with u."}
+    lignes:
+      - {tex: '\min(X,u)-\min(X,d)=(X-d)_{+}-(X-u)_{+}'}
+      - {tex: 'E[\text{paiement}]=E[(X-d)_{+}]-E[(X-u)_{+}]'}
+      - {tex: 'E[\text{paiement}]=\theta\times\left(e^{-d/\theta}-e^{-u/\theta}\right)', encadre: true}
+      - {tex: 'd=0:\quad E[\min(X,u)]=\theta\times\left(1-e^{-u/\theta}\right)'}
+    voix:
+      fr: ["Démonstration au tableau. On n'a besoin d'aucun nouvel outil. On réutilise deux fois le résultat du chapitre deux, une fois avec la franchise d, une fois avec le plafond u.",
+           "Vérifions d'abord que le paiement s'écrit X moins d partie positive, moins X moins u partie positive. Sous d, les deux termes sont nuls, et on trouve zéro. Entre d et u, seul le premier compte, et on trouve X moins d. Au-delà de u, on trouve X moins d, moins X moins u, soit u moins d. Les trois cas de la définition sont bien là.",
+           "L'espérance d'une différence est la différence des espérances, comme dans la vidéo onze.",
+           "Avec le chapitre deux, chaque terme vaut thêta fois e puissance moins le seuil sur thêta. Le paiement moyen vaut thêta fois e puissance moins d sur thêta, moins e puissance moins u sur thêta.",
+           "Sans franchise, d vaut zéro, et e puissance zéro vaut un. Un plafond seul donne un paiement moyen de thêta fois un moins e puissance moins u sur thêta."]
+      en: ["Proof on the blackboard. We need no new tool. We reuse the result of chapter two twice, once with the deductible d, once with the limit u.",
+           "Let us first check that the payment equals X minus d positive part, minus X minus u positive part. Below d, both terms are zero, and we get zero. Between d and u, only the first one counts, and we get X minus d. Above u, we get X minus d, minus X minus u, which is u minus d. The three cases of the definition are all there.",
+           "The expected value of a difference is the difference of the expected values, as in video eleven.",
+           "With chapter two, each term is theta times e to the minus the threshold over theta. The mean payment is theta times e to the minus d over theta, minus e to the minus u over theta.",
+           "Without a deductible, d is zero, and e to the power zero is one. A limit alone gives a mean payment of theta times one minus e to the minus u over theta."]
+
+  - type: vecto
+    titre: {fr: "EXEMPLE 3.1", en: "EXAMPLE 3.1"}
+    sous_titre: {fr: "franchise 250 €, plafond 10 000 €", en: "deductible €250, limit €10,000"}
+    animation: franchise_plafond
+    donnees: {moyenne: 2500, franchise: 250, plafond: 10000, frequence: 0.08}
+    perso: cubo-montre
+    bulle: {fr: "La queue géante n'est plus payée !", en: "The giant tail is no longer paid!"}
+    a_bulle: [2, 0.8]
+    voix:
+      fr: ["Reprenons la courbe de survie de moyenne deux mille cinq cents euros. Toute l'aire sous la courbe vaut le montant moyen d'un sinistre.",
+           "Avec la franchise de deux cent cinquante euros, l'assureur paie l'aire bleue, deux mille deux cent soixante-deux euros neuf. L'assuré garde la mince bande jaune, deux cent trente-sept euros quatre-vingt-onze.",
+           "Ajoutons un plafond de dix mille euros. L'aire au-delà de dix mille n'est plus payée. Le paiement moyen vaut deux mille deux cent soixante-deux euros neuf, moins deux mille cinq cents fois e puissance moins quatre, soit deux mille deux cent seize euros trente.",
+           "Avec la fréquence zéro virgule zéro huit, la prime pure vaut cent septante-sept euros trente. Le plafond retire peu à la moyenne, mais il retire toute la queue extrême, la plus coûteuse en capital."]
+      en: ["Let us go back to the survival curve with mean two thousand five hundred euros. The whole area under the curve is the mean amount of one claim.",
+           "With the deductible of two hundred and fifty euros, the insurer pays the blue area, two thousand two hundred and sixty-two euros and nine cents. The policyholder keeps the thin yellow strip, two hundred and thirty-seven euros ninety-one.",
+           "Let us add a limit of ten thousand euros. The area above ten thousand is no longer paid. The mean payment is two thousand two hundred and sixty-two euros and nine cents, minus two thousand five hundred times e to the minus four, which is two thousand two hundred and sixteen euros thirty.",
+           "With the frequency zero point zero eight, the pure premium is one hundred and seventy-seven euros thirty. The limit removes little from the mean, but it removes the whole extreme tail, the most costly in capital."]
+
+  - type: calcul
+    ecriture: main
+    titre: {fr: "EXEMPLE 3.2", en: "EXAMPLE 3.2"}
+    sous_titre: {fr: "un plafond seul de 10 000 €", en: "a €10,000 limit alone"}
+    cartouche: {fr: "Exponentielle de moyenne 2 500 €, plafond 10 000 €, sans franchise", en: "Exponential with mean €2,500, limit €10,000, no deductible"}
+    lignes:
+      - {tex: {fr: 'E[\min(X,10\,000)]=2\,500\times(1-e^{-4})', en: 'E[\min(X,10{,}000)]=2{,}500\times(1-e^{-4})'}, a: [0, 0.6]}
+      - {tex: {fr: '2\,500\times 0{,}981684=2\,454{,}21\ \text{€}', en: '2{,}500\times 0.981684=2{,}454.21'}, a: [1, 0.2]}
+      - {tex: {fr: '\text{part retirée : }e^{-4}', en: '\text{share removed: }e^{-4}'}, a: [2, 0.2]}
+    resultat: {tex: {fr: '1{,}83\,\%', en: '1.83\,\%'}, a: [2, 0.6]}
+    verification:
+      a: [2, 0.9]
+      bulle: {fr: "Peu en moyenne, beaucoup en risque !", en: "Little on average, a lot in risk!"}
+    voix:
+      fr: ["Exemple résolu, tiré de la séance du site. Un plafond seul de dix mille euros, sans franchise. Le rapport u sur thêta vaut dix mille sur deux mille cinq cents, soit quatre. Le paiement moyen vaut deux mille cinq cents fois un moins e puissance moins quatre.",
+           "Il vaut deux mille quatre cent cinquante-quatre euros vingt et un, au lieu de deux mille cinq cents.",
+           "La part de la charge moyenne retirée par le plafond vaut e puissance moins quatre, soit un virgule quatre-vingt-trois pour cent seulement. Mais ce sont les sinistres les plus extrêmes, ceux qui menacent la solidité de l'assureur."]
+      en: ["Worked example, taken from the site's session. A limit of ten thousand euros alone, with no deductible. The ratio u over theta is ten thousand over two thousand five hundred, which is four. The mean payment is two thousand five hundred times one minus e to the minus four.",
+           "It is two thousand four hundred and fifty-four euros twenty-one, instead of two thousand five hundred.",
+           "The share of the mean loss removed by the limit is e to the minus four, only one point eight three percent. But these are the most extreme claims, the ones that threaten the insurer's solidity."]
+
+  - type: exercice
+    ecriture: main
+    sous_titre: {fr: "exercice 3.1 · application", en: "exercise 3.1 · application"}
+    pause: 8
+    enonce:
+      fr: "Fréquence 0,1, exponentielle de moyenne 1 500 €.\nFranchise 300 €, plafond 4 500 €. Prime pure ?"
+      en: "Frequency 0.1, exponential with mean €1,500.\nDeductible €300, limit €4,500. Pure premium?"
+    lignes:
+      - {tex: {fr: 'd/\theta=0{,}2\qquad u/\theta=3', en: 'd/\theta=0.2\qquad u/\theta=3'}, a: [1, 0.4]}
+      - {tex: {fr: 'E[\text{paiement}]=1\,500\times(e^{-0{,}2}-e^{-3})=1\,153{,}42', en: 'E[\text{payment}]=1{,}500\times(e^{-0.2}-e^{-3})=1{,}153.42'}, a: [2, 0.3]}
+      - {tex: {fr: '\pi=0{,}1\times 1\,153{,}42', en: '\pi=0.1\times 1{,}153.42'}, a: [3, 0.3]}
+    resultat: {tex: {fr: '115{,}34\ \text{€}', en: '115.34'}}
+    voix:
+      fr: ["À toi de jouer ! Même contrat, zéro virgule un sinistre par an et une exponentielle de moyenne mille cinq cents euros, avec une franchise de trois cents euros et un plafond de quatre mille cinq cents euros. Quelle est la prime pure ? Mets la vidéo sur pause.",
+           "On calcule les deux rapports. Le rapport d sur thêta vaut zéro virgule deux, et u sur thêta vaut quatre mille cinq cents sur mille cinq cents, soit trois.",
+           "Le paiement moyen vaut mille cinq cents fois e puissance moins zéro virgule deux, moins e puissance moins trois, soit mille cent cinquante-trois euros quarante-deux.",
+           "On multiplie par la fréquence, zéro virgule un.",
+           "La prime pure vaut cent quinze euros trente-quatre."]
+      en: ["Your turn! Same policy, zero point one claim a year and an exponential with mean one thousand five hundred euros, with a deductible of three hundred euros and a limit of four thousand five hundred euros. What is the pure premium? Pause the video.",
+           "We compute the two ratios. The ratio d over theta is zero point two, and u over theta is four thousand five hundred over one thousand five hundred, which is three.",
+           "The mean payment is one thousand five hundred times e to the minus zero point two, minus e to the minus three, which is one thousand one hundred and fifty-three euros forty-two.",
+           "We multiply by the frequency, zero point one.",
+           "The pure premium is one hundred and fifteen euros thirty-four."]
+
+  # ------------------------------------------------------------------ chapitre 4 · prime commerciale
+  - type: scene
+    titre: {fr: "CHAPITRE 4", en: "CHAPTER 4"}
+    sous_titre: {fr: "la prime commerciale et les ratios", en: "the gross premium and the ratios"}
+    decor: bureau-executif
+    decor_trace: true
+    ambiance: bureau
+    profondeur: 24
+    objets: [{nom: liasse-billets, x: 1000, y: 600, hauteur: 220, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: john-presente, x: 330, hauteur: 560}]
+    bulles: [{texte: {fr: "Il reste les mauvaises années… et les frais !", en: "There are still bad years… and expenses!"}, x: 1320, y: 330, largeur: 540, a: [1, 0.3]}]
+    voix:
+      fr: ["Passons au chapitre quatre, la prime commerciale. La prime pure couvre les sinistres en moyenne seulement.",
+           "John doit encore couvrir les mauvaises années, avec un chargement de sécurité, comme dans la vidéo onze. Et il doit payer les frais de gestion et les commissions."]
+      en: ["Let us move on to chapter four, the gross premium. The pure premium only covers the claims on average.",
+           "John still has to cover the bad years, with a safety loading, as in video eleven. And he has to pay the handling expenses and the commissions."]
+
+  - type: definition
+    style: tableau
+    perso_parle: false
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "prime commerciale", en: "gross premium"}
+    hypotheses:
+      fr: "La prime commerciale P est le prix payé par l'assuré. Elle couvre la prime pure pi, un chargement de sécurité au taux êta (pourcentage de pi)\net des frais au taux c, exprimés en pourcentage de la prime commerciale P elle-même :"
+      en: "The gross premium P is the price paid by the policyholder. It covers the pure premium pi, a safety loading at rate eta (percentage of pi)\nand expenses at rate c, expressed as a percentage of the gross premium P itself:"
+    formule: 'P=\frac{\pi\times(1+\eta)}{1-c}'
+    lecture: {fr: "Chargement : on multiplie · frais : on divise", en: "Loading: multiply · expenses: divide"}
+    voix:
+      fr: ["Définition. La prime commerciale P est le prix que paie l'assuré. Elle couvre la prime pure pi, un chargement de sécurité au taux êta, en pourcentage de la prime pure, et des frais au taux c, en pourcentage de la prime commerciale elle-même. Elle vaut pi fois un plus êta, divisé par un moins c.",
+           "Dit simplement, le chargement s'ajoute à la prime pure, d'où la multiplication. Les frais, eux, sont une part du prix final, d'où la division. On démontre cette formule tout de suite."]
+      en: ["Definition. The gross premium P is the price the policyholder pays. It covers the pure premium pi, a safety loading at rate eta, as a percentage of the pure premium, and expenses at rate c, as a percentage of the gross premium itself. It equals pi times one plus eta, divided by one minus c.",
+           "Put simply, the loading is added to the pure premium, hence the multiplication. The expenses are a share of the final price, hence the division. We prove this formula right away."]
+
+  - type: demonstration
+    sous_titre: {fr: "la formule de la prime commerciale", en: "the gross premium formula"}
+    enonce: {fr: "La prime P doit payer trois choses : la prime pure, le chargement êta × pi et les frais c × P.", en: "The premium P must pay for three things: the pure premium, the loading eta × pi and the expenses c × P."}
+    lignes:
+      - {tex: 'P=\pi+\eta\times\pi+c\times P'}
+      - {tex: 'P-c\times P=\pi\times(1+\eta)'}
+      - {tex: 'P\times(1-c)=\pi\times(1+\eta)'}
+      - {tex: 'P=\frac{\pi\times(1+\eta)}{1-c}', encadre: true}
+    voix:
+      fr: ["Démonstration au tableau. La prime encaissée doit payer trois choses. La prime pure, pour les sinistres moyens. Le chargement de sécurité, êta fois la prime pure. Et les frais, c fois la prime commerciale.",
+           "On écrit donc que P vaut pi, plus êta fois pi, plus c fois P. L'inconnue P apparaît des deux côtés, car les frais dépendent du prix lui-même.",
+           "On fait passer c fois P à gauche, et l'on met pi en facteur à droite.",
+           "À gauche, on met P en facteur, et l'on obtient P fois un moins c.",
+           "Comme c est plus petit que un, on peut diviser par un moins c. On obtient la formule de la prime commerciale."]
+      en: ["Proof on the blackboard. The premium collected must pay for three things. The pure premium, for the average claims. The safety loading, eta times the pure premium. And the expenses, c times the gross premium.",
+           "So we write that P equals pi, plus eta times pi, plus c times P. The unknown P appears on both sides, because the expenses depend on the price itself.",
+           "We move c times P to the left, and we factor out pi on the right.",
+           "On the left, we factor out P, and we get P times one minus c.",
+           "Since c is less than one, we can divide by one minus c. We get the gross premium formula."]
+
+  - type: calcul
+    ecriture: main
+    titre: {fr: "EXEMPLE 4.1", en: "EXAMPLE 4.1"}
+    sous_titre: {fr: "prime commerciale et ratios", en: "gross premium and ratios"}
+    cartouche: {fr: "Prime pure avec franchise 180,97 €, chargement 15 %, frais 30 %", en: "Pure premium with deductible €180.97, loading 15%, expenses 30%"}
+    lignes:
+      - {tex: {fr: 'P=180{,}97\times 1{,}15\div 0{,}70=297{,}31\ \text{€}', en: 'P=180.97\times 1.15\div 0.70=297.31'}, a: [0, 0.6]}
+      - {tex: {fr: '\dfrac{\text{sinistres}}{\text{primes}}=\dfrac{180{,}97}{297{,}31}=\dfrac{0{,}70}{1{,}15}=60{,}87\,\%', en: '\dfrac{\text{claims}}{\text{premiums}}=\dfrac{180.97}{297.31}=\dfrac{0.70}{1.15}=60.87\,\%'}, a: [1, 0.2]}
+      - {tex: {fr: '\text{ratio combiné}=60{,}87\,\%+30\,\%', en: '\text{combined ratio}=60.87\,\%+30\,\%'}, a: [2, 0.2]}
+    resultat: {tex: {fr: '90{,}87\,\%', en: '90.87\,\%'}, a: [2, 0.6]}
+    verification:
+      a: [2, 0.9]
+      bulle: {fr: "Sous 100 % : bénéfice technique !", en: "Below 100%: underwriting profit!"}
+    voix:
+      fr: ["Exemple résolu, tiré de la séance du site. La prime pure avec franchise vaut cent quatre-vingts euros quatre-vingt-dix-sept. Avec un chargement de quinze pour cent et des frais de trente pour cent, la prime commerciale vaut cent quatre-vingts virgule quatre-vingt-dix-sept fois un virgule quinze, divisé par zéro virgule septante, soit deux cent nonante-sept euros trente et un.",
+           "Si les sinistres égalent la prime pure, ils représentent cent quatre-vingts virgule quatre-vingt-dix-sept sur deux cent nonante-sept virgule trente et un de la prime. En simplifiant par la formule, c'est zéro virgule septante divisé par un virgule quinze, soit soixante virgule quatre-vingt-sept pour cent. C'est le ratio sinistres sur primes.",
+           "Les frais en représentent trente pour cent. Leur somme, le ratio combiné, vaut nonante virgule quatre-vingt-sept pour cent. En dessous de cent pour cent, l'assureur dégage un bénéfice technique, avant ses revenus financiers."]
+      en: ["Worked example, taken from the site's session. The pure premium with the deductible is one hundred and eighty euros ninety-seven. With a loading of fifteen percent and expenses of thirty percent, the gross premium is one hundred and eighty point nine seven times one point one five, divided by zero point seven, which is two hundred and ninety-seven euros thirty-one.",
+           "If the claims equal the pure premium, they make up one hundred and eighty point nine seven over two hundred and ninety-seven point three one of the premium. Simplifying with the formula, it is zero point seven divided by one point one five, which is sixty point eight seven percent. This is the loss ratio.",
+           "The expenses make up thirty percent. Their sum, the combined ratio, is ninety point eight seven percent. Below one hundred percent, the insurer makes an underwriting profit, before its investment income."]
+
+  - type: erreur
+    titre: {fr: "ERREUR FRÉQUENTE", en: "COMMON MISTAKE"}
+    bulle: {fr: "× (1 + c) ?", en: "× (1 + c)?"}
+    faux: {fr: 'P=180{,}97\times 1{,}15\times 1{,}30=270{,}55', en: 'P=180.97\times 1.15\times 1.30=270.55'}
+    explication: {fr: '\text{frais : }0{,}30\times 270{,}55=81{,}17\text{ ; reste }189{,}39<208{,}12', en: '\text{expenses: }0.30\times 270.55=81.17\text{; left }189.39<208.12'}
+    cartouche: {fr: "Les frais sont une part de P : on divise par 1 − c.", en: "Expenses are a share of P: divide by 1 − c."}
+    correction: {fr: 'P=\dfrac{180{,}97\times 1{,}15}{1-0{,}30}=297{,}31', en: 'P=\dfrac{180.97\times 1.15}{1-0.30}=297.31'}
+    voix:
+      fr: ["Erreur fréquente, multiplier par un plus c au lieu de diviser par un moins c. On trouverait deux cent septante euros cinquante-cinq.",
+           "Mais les frais valent trente pour cent de ce prix, quatre-vingt-un euros dix-sept. Il ne reste que cent quatre-vingt-neuf euros trente-neuf, moins que les deux cent huit euros douze nécessaires pour la prime pure et le chargement. L'assureur perdrait de l'argent à chaque contrat."]
+      en: ["A common mistake is multiplying by one plus c instead of dividing by one minus c. We would find two hundred and seventy euros fifty-five.",
+           "But the expenses are thirty percent of this price, eighty-one euros seventeen. Only one hundred and eighty-nine euros thirty-nine remain, less than the two hundred and eight euros twelve needed for the pure premium and the loading. The insurer would lose money on every policy."]
+
+  - type: exercice
+    ecriture: main
+    sous_titre: {fr: "exercice 4.1 · type examen", en: "exercise 4.1 · exam style"}
+    pause: 10
+    enonce:
+      fr: "Fréquence 0,1, exponentielle de moyenne 1 500 €, franchise 300 €, plafond 6 000 €.\nChargement 10 %, frais 20 % de la prime. Prime commerciale ?"
+      en: "Frequency 0.1, exponential with mean €1,500, deductible €300, limit €6,000.\nLoading 10%, expenses 20% of the premium. Gross premium?"
+    lignes:
+      - {tex: {fr: 'E[\text{paiement}]=1\,500\times(e^{-0{,}2}-e^{-4})=1\,200{,}62', en: 'E[\text{payment}]=1{,}500\times(e^{-0.2}-e^{-4})=1{,}200.62'}, a: [1, 0.4]}
+      - {tex: {fr: '\pi=0{,}1\times 1\,200{,}62=120{,}06\ \text{€}', en: '\pi=0.1\times 1{,}200.62=120.06'}, a: [2, 0.3]}
+      - {tex: {fr: 'P=120{,}06\times 1{,}10\div 0{,}80', en: 'P=120.06\times 1.10\div 0.80'}, a: [3, 0.3]}
+      - {tex: {fr: '\dfrac{\text{sinistres}}{\text{primes}}=\dfrac{0{,}80}{1{,}10}=72{,}73\,\%', en: '\dfrac{\text{claims}}{\text{premiums}}=\dfrac{0.80}{1.10}=72.73\,\%'}, a: [4, 0.3]}
+    resultat: {tex: {fr: 'P=165{,}08\ \text{€}', en: 'P=165.08'}}
+    voix:
+      fr: ["Voici le problème de type examen du début. Un contrat a en moyenne zéro virgule un sinistre par an, de montants exponentiels de moyenne mille cinq cents euros, avec une franchise de trois cents euros et un plafond de six mille euros. Le chargement de sécurité vaut dix pour cent, et les frais vingt pour cent de la prime. Quelle est la prime commerciale ? Mets la vidéo sur pause.",
+           "D'abord le paiement moyen par sinistre, avec la formule du chapitre trois. Le rapport d sur thêta vaut zéro virgule deux, et u sur thêta vaut six mille sur mille cinq cents, soit quatre. Il vaut mille cinq cents fois e puissance moins zéro virgule deux, moins e puissance moins quatre, soit mille deux cents euros soixante-deux.",
+           "La prime pure vaut zéro virgule un fois ce montant, soit cent vingt euros six.",
+           "La prime commerciale vaut cent vingt virgule zéro six fois un virgule dix, divisé par un moins zéro virgule vingt, soit zéro virgule quatre-vingts.",
+           "Si les sinistres égalent la prime pure, le ratio sinistres sur primes vaut zéro virgule quatre-vingts divisé par un virgule dix, soit septante-deux virgule septante-trois pour cent.",
+           "La prime commerciale vaut cent soixante-cinq euros huit. Bravo si tu l'as trouvée !"]
+      en: ["Here is the exam-style problem from the start. A policy has on average zero point one claim a year, with exponential amounts with mean one thousand five hundred euros, a deductible of three hundred euros and a limit of six thousand euros. The safety loading is ten percent, and the expenses are twenty percent of the premium. What is the gross premium? Pause the video.",
+           "First the mean payment per claim, with the formula of chapter three. The ratio d over theta is zero point two, and u over theta is six thousand over one thousand five hundred, which is four. It is one thousand five hundred times e to the minus zero point two, minus e to the minus four, which is one thousand two hundred euros sixty-two.",
+           "The pure premium is zero point one times this amount, which is one hundred and twenty euros and six cents.",
+           "The gross premium is one hundred and twenty point zero six times one point one, divided by one minus zero point two, which is zero point eight.",
+           "If the claims equal the pure premium, the loss ratio is zero point eight divided by one point one, which is seventy-two point seven three percent.",
+           "The gross premium is one hundred and sixty-five euros and eight cents. Well done if you found it!"]
+
+  # ------------------------------------------------------------------ résumé et fin
+  - type: scene
+    titre: {fr: "RÉSUMÉ", en: "SUMMARY"}
+    decor: bureau-assurance
+    opacite_decor: 0.3
+    x_liste: 700
+    liste:
+      - {texte: {fr: "Prime pure : E[N] × E[X]", en: "Pure premium: E[N] × E[X]"}, a: [0, 0.3]}
+      - {texte: {fr: "Franchise : E[(X − d)+] = thêta × e^(−d/thêta)", en: "Deductible: E[(X − d)+] = theta × e^(−d/theta)"}, a: [1, 0.3]}
+      - {texte: {fr: "Plafond : on retire la queue au-delà de u", en: "Limit: the tail above u is removed"}, a: [2, 0.3]}
+      - {texte: {fr: "Prime commerciale : pi × (1 + êta) ÷ (1 − c)", en: "Gross premium: pi × (1 + eta) ÷ (1 − c)"}, a: [3, 0.3]}
+    persos: [{nom: john-presente, x: 330, hauteur: 520}]
+    voix:
+      fr: ["Résumons. La prime pure d'un contrat est sa charge moyenne, la fréquence moyenne fois la sévérité moyenne.",
+           "Avec une franchise d et des montants exponentiels, l'assureur paie en moyenne thêta fois e puissance moins d sur thêta par sinistre, grâce à l'absence de mémoire. Le taux d'élimination mesure la part retirée.",
+           "Un plafond retire l'aire au-delà de u sous la courbe de survie. Avec les deux, le paiement moyen vaut thêta fois e puissance moins d sur thêta, moins e puissance moins u sur thêta.",
+           "Enfin, la prime commerciale vaut la prime pure fois un plus le chargement, divisée par un moins le taux de frais."]
+      en: ["Let us sum up. The pure premium of a policy is its mean loss, mean frequency times mean severity.",
+           "With a deductible d and exponential amounts, the insurer pays on average theta times e to the minus d over theta per claim, thanks to memorylessness. The loss elimination ratio measures the share removed.",
+           "A limit removes the area above u under the survival curve. With both, the mean payment is theta times e to the minus d over theta, minus e to the minus u over theta.",
+           "Finally, the gross premium is the pure premium times one plus the loading, divided by one minus the expense rate."]
+
+  - type: retenir
+    bruitages: [{nom: jingle, a: [2, 1.0, 0.4], volume: 2.5}]
+    pause_fin: 3.0
+    formule: 'P=\frac{E[N]\times E[\text{paiement}]\times(1+\eta)}{1-c}'
+    phrase:
+      fr: "Le prix d'un contrat part de la charge moyenne payée par l'assureur, puis ajoute la sécurité et couvre les frais."
+      en: "The price of a policy starts from the mean loss paid by the insurer, then adds safety and covers the expenses."
+    bulle: {fr: "Ta réponse en commentaire !", en: "Your answer in the comments!"}
+    suite: {fr: "Vidéo suivante : Estimer une loi de sinistres : la méthode des moments", en: "Next video: Estimating a claim distribution: the method of moments"}
+    voix:
+      fr: ["À retenir, le prix d'un contrat part de la charge moyenne que paie vraiment l'assureur, après franchise et plafond. Puis on ajoute le chargement de sécurité, et l'on divise par un moins le taux de frais.",
+           "Et toi, voici ta question. Les sinistres sont exponentiels de moyenne deux mille euros, avec une franchise de cinq cents euros. Quel est le taux d'élimination des sinistres ? Donne ta réponse en commentaire, avec ton calcul ! Si cette séance t'a aidé, clique sur j'aime, partage la vidéo et abonne-toi pour suivre le parcours actuariel.",
+           "Merci d'avoir suivi cette séance, et bravo, tu as terminé le module sur les probabilités ! Jusqu'ici, on supposait connaître les lois. Dans la prochaine vidéo, estimer une loi de sinistres par la méthode des moments, tu apprendras à les tirer des données. À très bientôt !"]
+      en: ["Key takeaway, the price of a policy starts from the mean loss that the insurer really pays, after the deductible and the limit. Then we add the safety loading, and we divide by one minus the expense rate.",
+           "Now here is your question. Claims are exponential with mean two thousand euros, with a deductible of five hundred euros. What is the loss elimination ratio? Give your answer in the comments, with your calculation! If this session helped you, like the video, share it and subscribe to follow the actuarial path.",
+           "Thanks for watching this session, and well done, you have finished the module on probability! Until now, we assumed we knew the distributions. In the next video, estimating a claim distribution with the method of moments, you will learn to get them from data. See you very soon!"]
+
+verifier:
+  - {expression: "0.08 * 2500", attendu: 200, tolerance: 0.001, libelle: "Ex. 1.1 : prime pure"}
+  - {expression: "0.0456 * 4865", attendu: 221.84, tolerance: 0.005, libelle: "Fait réel : prime pure"}
+  - {expression: "100 * 221.84 / 328", attendu: 67.6, tolerance: 0.05, libelle: "Fait réel : part des sinistres (environ 68 %)"}
+  - {expression: "0.05 * 3000", attendu: 150, tolerance: 0.001, libelle: "Exercice 1.1 : prime pure"}
+  - {expression: "250 / 2500", attendu: 0.1, tolerance: 0.000001, libelle: "Ex. 2.1 : d / thêta"}
+  - {expression: "2500 * exp(-0.1)", attendu: 2262.09, tolerance: 0.005, libelle: "Ex. 2.1 : paiement moyen"}
+  - {expression: "0.08 * 2262.09", attendu: 180.97, tolerance: 0.005, libelle: "Ex. 2.1 : prime pure avec franchise"}
+  - {expression: "100 * (1 - exp(-0.1))", attendu: 9.52, tolerance: 0.005, libelle: "Ex. 2.1 : LER en %"}
+  - {expression: "2500 * exp(-0.4)", attendu: 1675.80, tolerance: 0.005, libelle: "Ex. 2.2 : paiement moyen"}
+  - {expression: "2500 - 2500 * exp(-0.4)", attendu: 824.20, tolerance: 0.005, libelle: "Ex. 2.2 : part de l'assuré"}
+  - {expression: "100 * (1 - exp(-0.4))", attendu: 32.97, tolerance: 0.005, libelle: "Ex. 2.2 : LER en %"}
+  - {expression: "0.08 * 2500 * exp(-0.4)", attendu: 134.06, tolerance: 0.005, libelle: "Ex. 2.2 : prime pure"}
+  - {expression: "0.08 * (2500 - 1000)", attendu: 120, tolerance: 0.001, libelle: "Erreur : prime pure fausse"}
+  - {expression: "0.1 * 1500 * exp(-0.2)", attendu: 122.81, tolerance: 0.005, libelle: "Exercice 2.1 : prime pure"}
+  - {expression: "100 * (1 - exp(-0.2))", attendu: 18.13, tolerance: 0.005, libelle: "Exercice 2.1 : LER en %"}
+  - {expression: "2500 - 2262.09", attendu: 237.91, tolerance: 0.005, libelle: "Ex. 3.1 : part de l'assuré"}
+  - {expression: "2500 * (exp(-0.1) - exp(-4))", attendu: 2216.30, tolerance: 0.005, libelle: "Ex. 3.1 : paiement moyen"}
+  - {expression: "0.08 * 2500 * (exp(-0.1) - exp(-4))", attendu: 177.30, tolerance: 0.005, libelle: "Ex. 3.1 : prime pure"}
+  - {expression: "2500 * (1 - exp(-4))", attendu: 2454.21, tolerance: 0.005, libelle: "Ex. 3.2 : paiement moyen plafonné"}
+  - {expression: "100 * exp(-4)", attendu: 1.83, tolerance: 0.005, libelle: "Ex. 3.2 : part retirée en %"}
+  - {expression: "1500 * (exp(-0.2) - exp(-3))", attendu: 1153.42, tolerance: 0.005, libelle: "Exercice 3.1 : paiement moyen"}
+  - {expression: "0.1 * 1153.42", attendu: 115.34, tolerance: 0.005, libelle: "Exercice 3.1 : prime pure"}
+  - {expression: "180.97 * 1.15 / 0.7", attendu: 297.31, tolerance: 0.005, libelle: "Ex. 4.1 : prime commerciale"}
+  - {expression: "100 * 0.7 / 1.15", attendu: 60.87, tolerance: 0.005, libelle: "Ex. 4.1 : ratio sinistres sur primes"}
+  - {expression: "100 * 0.7 / 1.15 + 30", attendu: 90.87, tolerance: 0.005, libelle: "Ex. 4.1 : ratio combiné"}
+  - {expression: "180.97 * 1.15 * 1.3", attendu: 270.55, tolerance: 0.005, libelle: "Erreur : prime fausse"}
+  - {expression: "0.3 * 270.55", attendu: 81.17, tolerance: 0.005, libelle: "Erreur : frais"}
+  - {expression: "270.55 - 81.17", attendu: 189.38, tolerance: 0.015, libelle: "Erreur : reste"}
+  - {expression: "180.97 * 1.15", attendu: 208.12, tolerance: 0.005, libelle: "Erreur : besoin"}
+  - {expression: "1500 * (exp(-0.2) - exp(-4))", attendu: 1200.62, tolerance: 0.005, libelle: "Exercice 4.1 : paiement moyen"}
+  - {expression: "0.1 * 1200.62", attendu: 120.06, tolerance: 0.005, libelle: "Exercice 4.1 : prime pure"}
+  - {expression: "120.06 * 1.1 / 0.8", attendu: 165.08, tolerance: 0.005, libelle: "Exercice 4.1 : prime commerciale"}
+  - {expression: "100 * 0.8 / 1.1", attendu: 72.73, tolerance: 0.005, libelle: "Exercice 4.1 : ratio sinistres sur primes"}
+  - {expression: "100 * (1 - exp(-0.25))", attendu: 22.12, tolerance: 0.005, libelle: "Question du public : LER 22,12 %"}

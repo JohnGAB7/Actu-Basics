@@ -1,0 +1,514 @@
+# Séance 4 du module A2b (Statistique pour l'assurance) : tests d'adéquation, khi-deux, Kolmogorov-Smirnov, QQ-plot, AIC.
+# Chiffres : portefeuille et sinistres fictifs. Les valeurs sont recalculées par tests/test_contenus.py et tests/a2b/test_s04_adequation.py.
+id: a2b/s04
+module: a2b
+titre: "La loi colle-t-elle aux données ? Tests d'adéquation"
+en: "Does the distribution fit the data? Goodness-of-fit tests"
+duree: 30
+
+actu_basics:
+  episode: "A2b · Statistics for insurance"
+  statut: "à proposer"
+  accroche_fr: "Une loi ajustée n'est pas une loi juste : comment le vérifier ?"
+  accroche_en: "A fitted distribution is not a right one: how do we check?"
+
+fiche:
+  statut: prete
+  vue_ensemble:
+    question: "La loi ajustée colle-t-elle vraiment aux sinistres observés ?"
+    pourquoi: "Un paramètre bien estimé dans une mauvaise loi donne un tarif ou un capital faux. Avant d'utiliser un modèle, l'actuaire vérifie qu'il reproduit les données et compare les lois candidates. Les tests d'adéquation et l'AIC donnent ce contrôle, sans remplacer le jugement sur la queue."
+    objectifs:
+      - "Calculer les effectifs attendus d'une loi ajustée."
+      - "Mener un test du khi-deux avec le bon nombre de degrés de liberté."
+      - "Calculer la statistique de Kolmogorov-Smirnov."
+      - "Comparer deux lois avec l'AIC."
+      - "Dire ce qu'un test ne voit pas, notamment dans la queue."
+    prerequis:
+      - "Maximum de vraisemblance (A2b.02)."
+      - "Lois de Poisson et exponentielle (A2)."
+      - "Fonction de répartition."
+    carte:
+      - "χ² = Σ (O − E)² / E."
+      - "ddl = k − 1 − p ; chaque E ≥ 5."
+      - "Avec 2 ddl : seuil 5,99 et p = e^(−χ²/2)."
+      - "D = max |F_n(x) − F(x)|."
+      - "AIC = 2p − 2ℓ : le plus petit gagne."
+      - "Peu de sinistres : aucun test ne voit la queue."
+    duree_minutes: 40
+  cours_complet:
+    sections:
+      - titre: "1. Une loi ajustée reste une hypothèse"
+        contenu: "Le maximum de vraisemblance donne le meilleur paramètre dans une famille choisie, pas la preuve que la famille convient. Un test d'adéquation pose l'hypothèse nulle « les données suivent cette loi » et mesure l'écart. Ne pas rejeter ne prouve pas que la loi est vraie."
+        formules:
+          - formule: "H_0 : X\\sim F_{\\hat{\\theta}}\\qquad\\text{contre}\\qquad H_1 : X\\not\\sim F_{\\hat{\\theta}}"
+            explication: "Hypothèses d'un test d'adéquation."
+      - titre: "2. Le test du khi-deux"
+        contenu: "On répartit les observations en k classes, on compare les effectifs observés O aux effectifs attendus E sous la loi ajustée. On regroupe les classes pour que chaque effectif attendu dépasse 5. Chaque paramètre estimé retire un degré de liberté."
+        formules:
+          - formule: "\\chi^2=\\sum_{j=1}^{k}\\frac{(O_j-E_j)^2}{E_j},\\qquad \\text{ddl}=k-1-p"
+            explication: "Statistique du khi-deux et degrés de liberté."
+      - titre: "3. Lire le résultat"
+        contenu: "On rejette la loi si la statistique dépasse le seuil de la loi du khi-deux. Avec 2 degrés de liberté, le seuil à 5 % vaut 5,99 et la p-valeur a une forme simple. Regarder les contributions par classe montre où la loi décroche."
+        formules:
+          - formule: "\\text{2 ddl : } p\\text{-valeur}=e^{-\\chi^2/2},\\qquad \\chi^2_{2;\\,0{,}95}=5{,}99"
+            explication: "Seuil et p-valeur à 2 degrés de liberté."
+      - titre: "4. Le test de Kolmogorov-Smirnov"
+        contenu: "Pour des montants continus, on compare la fonction de répartition empirique à celle de la loi ajustée. L'écart maximal se cherche juste avant et juste après chaque point trié. Le seuil à 5 % vaut environ 1,36 / √n, mais il est trop indulgent quand les paramètres sont estimés sur les mêmes données. Pour un test formel après estimation, on calibre le seuil autrement : test de Lilliefors quand il existe pour la loi, ou bootstrap paramétrique."
+        formules:
+          - formule: "D=\\max_i\\Big(\\frac{i}{n}-F(x_{(i)}),\\;F(x_{(i)})-\\frac{i-1}{n}\\Big)"
+            explication: "Distance de Kolmogorov-Smirnov sur les points triés."
+      - titre: "5. Comparer deux lois avec l'AIC"
+        contenu: "Le critère d'information d'Akaike récompense la vraisemblance et pénalise le nombre de paramètres. On l'utilise pour classer des lois candidates, même non emboîtées : la plus petite valeur gagne. Un petit écart d'AIC ne départage pas vraiment deux lois."
+        formules:
+          - formule: "\\text{AIC}=2p-2\\,\\ell(\\hat{\\theta})"
+            explication: "p est le nombre de paramètres estimés."
+      - titre: "6. Le QQ-plot"
+        contenu: "Le QQ-plot place les quantiles observés face aux quantiles de la loi ajustée. Les points alignés sur la diagonale signalent un bon ajustement ; des points qui s'écartent en haut à droite montrent une queue observée plus épaisse que le modèle."
+        formules:
+          - formule: "\\Big(F_{\\hat{\\theta}}^{-1}\\big(\\tfrac{i-0{,}5}{n}\\big),\\;x_{(i)}\\Big)"
+            explication: "Coordonnées des points d'un QQ-plot."
+      - titre: "7. Limites"
+        contenu: "Avec quelques sinistres, aucun test n'a la puissance de voir la queue : une exponentielle peut passer tous les tests et sous-estimer gravement les gros sinistres. Le jugement de l'actuaire, les données de marché et la prudence comptent autant que la p-valeur."
+        formules:
+          - formule: "\\text{ne pas rejeter}\\;H_0\\;\\neq\\;\\text{prouver}\\;H_0"
+            explication: "Un test ne valide jamais une loi."
+  methodes:
+    methodes:
+      - titre: "Mener un test du khi-deux"
+        quand_utiliser: "On a des données groupées, comme des nombres de sinistres, et une loi ajustée."
+        etapes:
+          - "Calculer chaque effectif attendu : effectif total × probabilité de la classe."
+          - "Regrouper les classes dont l'effectif attendu est inférieur à 5."
+          - "Calculer Σ (O − E)² / E."
+          - "Prendre ddl = k − 1 − p et comparer au seuil."
+        controles:
+          - "Les effectifs attendus somment à l'effectif total."
+          - "La dernière classe regroupe toute la queue."
+        erreurs:
+          - "Oublier de retirer un degré de liberté par paramètre estimé."
+          - "Diviser par O au lieu de E."
+      - titre: "Choisir entre deux lois"
+        quand_utiliser: "Plusieurs lois candidates ont été ajustées sur les mêmes sinistres."
+        etapes:
+          - "Ajuster chaque loi par maximum de vraisemblance et noter ℓ(θ̂)."
+          - "Calculer AIC = 2p − 2ℓ pour chacune."
+          - "Retenir le plus petit AIC, puis vérifier la queue avec un QQ-plot et le jugement métier."
+        controles:
+          - "Les log-vraisemblances sont calculées sur exactement les mêmes données."
+          - "Un écart d'AIC de quelques unités reste faible."
+        erreurs:
+          - "Retenir le plus grand AIC."
+          - "Choisir la loi la plus légère pour la réassurance sur la seule foi de l'AIC."
+  exemples_guides:
+    exemples:
+      - titre: "Khi-deux pour une loi de Poisson"
+        enonce: "1 000 contrats fictifs : 610 sans sinistre, 300 avec 1, 70 avec 2, 20 avec 3. La moyenne observée est λ̂ = 0,5. Teste la loi de Poisson à 5 %."
+        raisonnement:
+          - "Effectifs attendus : 606,53, 303,27, 75,82 et, pour N ≥ 3, 1 000 − 985,61 = 14,39."
+          - "Contributions : 0,0198 + 0,0352 + 0,4462 + 2,1892 = 2,6905."
+          - "ddl = 4 − 1 − 1 = 2, seuil 5,99."
+          - "p-valeur = e^(−2,6905 / 2) = 0,2605."
+        resultat: "χ² = 2,6905 < 5,99 : on ne rejette pas la loi de Poisson (p = 0,26)."
+        interpretation: "La classe « 3 ou plus » apporte presque toute la statistique : c'est là qu'une surdispersion apparaîtrait."
+        controles:
+          - "Les effectifs attendus somment à 1 000."
+          - "Tous les effectifs attendus dépassent 5."
+      - titre: "Kolmogorov-Smirnov et AIC sur 8 sinistres"
+        enonce: "Les 8 sinistres de la séance A2b.01 face à l'exponentielle de moyenne 1 881,25 €, puis face à une Pareto dont le seuil θ = 2 000 € est fixé a priori, non estimé, avec α̂ = 1,6216."
+        raisonnement:
+          - "Juste avant 600 €, F_n = 0 et F(600) = 1 − e^(−600 / 1 881,25) = 0,2731 : c'est l'écart maximal, D = 0,2731."
+          - "Comparaison indicative, pas une décision formelle : le seuil standard 1,36 / √8 = 0,481 n'est pas calibré ici, car θ est estimé sur les mêmes données."
+          - "AIC exponentielle : 2 × 1 − 2 × (−68,3175) = 138,64."
+          - "AIC Pareto : ℓ = −69,8736, donc 2 × 1 − 2 × (−69,8736) = 141,75."
+        resultat: "D = 0,2731, sous le seuil standard à titre indicatif ; l'AIC préfère l'exponentielle, 138,64 contre 141,75, soit ΔAIC = 3,11."
+        interpretation: "Un ΔAIC de 3,11 est une préférence modérée, pas une preuve : il faut la compléter par les QQ-plots, les quantiles extrêmes et le contexte métier. Ces 8 points ne disent rien de la queue : pour la réassurance, la Pareto reste la prudence."
+        controles:
+          - "Au dernier point, 4 200 €, l'écart vaut 0,1073, plus petit que D."
+          - "Les deux lois ont un seul paramètre estimé : l'AIC revient à comparer les log-vraisemblances."
+  exercices_corriges:
+    exercices:
+      - titre: "Fondamental — AIC"
+        niveau: fondamental
+        enonce: "Loi A : 1 paramètre, ℓ = −120,4. Loi B : 2 paramètres, ℓ = −118,9. Laquelle l'AIC préfère-t-il ?"
+        corrige:
+          - "AIC A = 2 × 1 + 240,8 = 242,8."
+          - "AIC B = 2 × 2 + 237,8 = 241,8."
+          - "B a le plus petit AIC."
+        feedback: "Le gain de vraisemblance de B, 1,5, dépasse la pénalité de son paramètre en plus, 1."
+      - titre: "Intermédiaire — khi-deux sans paramètre estimé"
+        niveau: intermediaire
+        enonce: "Une loi fixée à l'avance prévoit 45, 35 et 20 observations dans trois classes ; on observe 50, 30 et 20. Calcule χ², les degrés de liberté et la p-valeur."
+        corrige:
+          - "χ² = 25 / 45 + 25 / 35 + 0 = 0,5556 + 0,7143 = 1,2698."
+          - "Aucun paramètre estimé : ddl = 3 − 1 = 2."
+          - "p-valeur = e^(−1,2698 / 2) = 0,5300."
+        feedback: "1,27 est loin sous le seuil 5,99 : les écarts sont compatibles avec le hasard."
+      - titre: "Avancé — Kolmogorov-Smirnov à la main"
+        niveau: avance
+        enonce: "Observations 0,1, 0,4, 0,6, 0,9 face à la loi uniforme sur [0 ; 1]. Calcule D et compare au seuil 1,36 / √n."
+        corrige:
+          - "Écarts après chaque point : 0,25 − 0,1, 0,5 − 0,4, 0,75 − 0,6, 1 − 0,9, soit 0,15, 0,1, 0,15, 0,1."
+          - "Écarts avant chaque point : 0,1, 0,15, 0,1, 0,15."
+          - "D = 0,15, et le seuil vaut 1,36 / √4 = 0,68."
+        feedback: "Il faut regarder des deux côtés de chaque saut de F_n : un seul côté peut manquer l'écart maximal."
+  applications_labs:
+    applications:
+      - titre: "Valider une loi de fréquence et une loi de sévérité"
+        contexte: "Un tarif fictif repose sur une fréquence de Poisson et une sévérité exponentielle ; on vérifie les deux avant de l'utiliser."
+        objectif: "Calculer le khi-deux de la Poisson, la statistique de Kolmogorov-Smirnov de l'exponentielle et l'AIC face à la Pareto."
+        outils: [python, excel]
+        entrees:
+          - "Nombres de sinistres : 610, 300, 70, 20 contrats avec 0, 1, 2, 3 sinistres."
+          - "Montants : 1 200, 800, 3 500, 600, 2 100, 950, 1 700, 4 200 €."
+        hypotheses:
+          - "Contrats et sinistres indépendants."
+          - "Paramètres estimés par maximum de vraisemblance."
+        procedure:
+          - "Calculer les effectifs attendus et le khi-deux."
+          - "Calculer D sur les montants triés."
+          - |
+            ```python
+            import math
+
+            observed = [610, 300, 70, 20]
+            lam = 0.5
+            expected = [1000 * math.exp(-lam) * lam**k / math.factorial(k) for k in range(3)]
+            expected.append(1000 - sum(expected))
+            chi2 = sum((o - e) ** 2 / e for o, e in zip(observed, expected))
+            xs = sorted([1200, 800, 3500, 600, 2100, 950, 1700, 4200])
+            n, mean = len(xs), sum(xs) / len(xs)
+            cdf = [1 - math.exp(-x / mean) for x in xs]
+            d = max(max((i + 1) / n - f, f - i / n) for i, f in enumerate(cdf))
+            aic_exp = 2 - 2 * (-n * math.log(mean) - n)
+            print(round(chi2, 4), round(math.exp(-chi2 / 2), 4), round(d, 4), round(aic_exp, 2))
+            assert chi2 < 5.99
+            ```
+          - "Comparer l'AIC de l'exponentielle à celui de la Pareto, 141,75."
+        sorties:
+          - "χ², p-valeur et décision pour la Poisson."
+          - "D et AIC pour la sévérité."
+        validation:
+          - "Les effectifs attendus somment à 1 000."
+          - "χ² = 2,6905, D = 0,2731 et AIC = 138,64."
+        limites:
+          - "Huit sinistres ne permettent pas de juger la queue : le choix pour la réassurance reste prudent."
+          - "D est une statistique calculée ; la décision formelle sur l'exponentielle demande un seuil calibré par bootstrap paramétrique, car θ est estimé."
+  synthese_references:
+    memo:
+      - "Un test d'adéquation peut rejeter une loi, jamais la prouver."
+      - "χ² = Σ (O − E)² / E, avec ddl = k − 1 − p et E ≥ 5."
+      - "À 2 ddl : seuil 5,99 et p = e^(−χ²/2)."
+      - "D = plus grand écart entre F_n et F, de part et d'autre de chaque point."
+      - "AIC = 2p − 2ℓ : le plus petit gagne."
+      - "La queue se juge aussi avec un QQ-plot et le jugement métier."
+    glossaire:
+      - {terme_fr: "Test d'adéquation", terme_en: "Goodness-of-fit test", definition: "Test of whether data are consistent with a given distribution."}
+      - {terme_fr: "Khi-deux", terme_en: "Chi-square test", definition: "Test comparing observed and expected counts by class."}
+      - {terme_fr: "Degrés de liberté", terme_en: "Degrees of freedom", definition: "Number of classes minus one minus the number of estimated parameters."}
+      - {terme_fr: "Kolmogorov-Smirnov", terme_en: "Kolmogorov-Smirnov test", definition: "Test based on the largest gap between empirical and fitted distribution functions."}
+      - {terme_fr: "Critère d'information d'Akaike", terme_en: "Akaike information criterion (AIC)", definition: "Twice the number of parameters minus twice the maximized log-likelihood."}
+      - {terme_fr: "QQ-plot", terme_en: "QQ plot", definition: "Plot of observed quantiles against fitted quantiles."}
+      - {terme_fr: "p-valeur", terme_en: "p-value", definition: "Probability, under the model, of a gap at least as large as the one observed."}
+    maitrise:
+      - "I compute the expected counts of a fitted distribution."
+      - "I run a chi-square test with the right degrees of freedom."
+      - "I compute the Kolmogorov-Smirnov statistic."
+      - "I compare two distributions with the AIC and know its limits in the tail."
+    references:
+      - {titre: "Klugman, Panjer et Willmot, Loss Models, chap. 16", detail: "Sélection de modèle, khi-deux, Kolmogorov-Smirnov, AIC."}
+      - {titre: "CAS, MAS-I (Modern Actuarial Statistics I)", detail: "Tests d'hypothèses et adéquation."}
+    liens:
+      - {titre: "A2b/S02 — Le maximum de vraisemblance", cible: "a2b/s02"}
+      - {titre: "A2b/S03 — Intervalles de confiance", cible: "a2b/s03"}
+
+etapes:
+  - type: quiz
+    titre: "Test de positionnement"
+    minutes: 3
+    intro: "Quatre questions avant le cours. Si tu as tout juste, survole le rappel et va directement au calcul."
+    questions:
+      - q: 'Dans un test d''adéquation (goodness-of-fit test), l''hypothèse nulle $H_0$ est que…'
+        options: ['les données suivent la loi proposée', 'les données ne suivent pas la loi proposée', 'les paramètres sont nuls']
+        reponse: 0
+        pourquoi:
+          rappel: >-
+            On part du modèle et on cherche si les données s'en écartent trop pour que ce soit du hasard. Une grande statistique de test fait rejeter $H_0$.
+          formule: |-
+            H_0 : X \sim F_{\hat{\theta}}
+          exemple: >-
+            $H_0$ : le nombre de sinistres par contrat suit une loi de Poisson.
+          piege: >-
+            Ne pas rejeter $H_0$ ne prouve pas que la loi est la bonne : seulement que les données ne permettent pas de l'écarter.
+      - q: 'Test du khi-deux (chi-square) avec 4 classes et $\lambda$ estimé sur les données. Combien de degrés de liberté ?'
+        options: ['2', '3', '4']
+        reponse: 0
+        pourquoi:
+          rappel: >-
+            On part du nombre de classes, on retire 1 parce que les effectifs somment à $n$, et 1 par paramètre estimé.
+          formule: |-
+            \text{ddl} = k - 1 - p
+          exemple: >-
+            $4 - 1 - 1 = 2$ degrés de liberté.
+          piege: >-
+            3 oublie que $\lambda$ a été estimé sur les mêmes données : le test serait trop indulgent.
+      - q: 'Le test donne une p-valeur (p-value) de 0,26. Au seuil de 5 %…'
+        options: ['on ne rejette pas la loi', 'on rejette la loi', 'la loi est vraie à 74 %']
+        reponse: 0
+        pourquoi:
+          rappel: >-
+            La p-valeur est la probabilité, sous $H_0$, d'observer un écart au moins aussi grand. On rejette quand elle est sous le seuil.
+          formule: |-
+            p = P\big(\chi^2 \ge \chi^2_{\text{obs}} \mid H_0\big)
+          exemple: >-
+            0,26 est bien au-dessus de 0,05 : un écart de cette taille arrive souvent par hasard.
+          piege: >-
+            La p-valeur n'est pas la probabilité que $H_0$ soit vraie.
+      - q: 'Sur un QQ-plot (QQ plot), les plus gros sinistres sont nettement au-dessus de la droite. Cela signifie que…'
+        options: ['la queue réelle est plus épaisse que celle du modèle', 'le modèle surestime les gros sinistres', 'les données sont mal triées']
+        reponse: 0
+        pourquoi:
+          rappel: >-
+            Le QQ-plot place les quantiles observés face aux quantiles du modèle. Sur la droite, le modèle colle ; au-dessus, les observations sont plus grandes que prévu.
+          formule: |-
+            \big(F^{-1}_{\hat{\theta}}\big(\tfrac{i - 0{,}5}{n}\big),\; x_{(i)}\big)
+          exemple: >-
+            Des points qui décollent en haut à droite : le modèle sous-estime les gros sinistres, il faut une loi à queue plus épaisse.
+          piege: >-
+            C'est l'inverse : le modèle sous-estime les gros sinistres, il ne les surestime pas.
+
+  - type: video
+    titre: "L'intuition en vidéo"
+    minutes: 3
+    texte: >-
+      Ce thème n'a pas encore sa leçon Actu-Basics longue. Le rappel et les exercices qui suivent couvrent toute la
+      matière de la séance.
+
+  - type: rappel
+    titre: "Le rappel"
+    minutes: 8
+    blocs:
+      - p: >-
+          Une loi ajustée reste une hypothèse. Un <b>test d'adéquation</b> <i>(goodness-of-fit test)</i> mesure l'écart
+          entre les données et le modèle. Le <b>khi-deux</b> <i>(chi-square test)</i> compare des effectifs par classe ; le
+          test de <b>Kolmogorov-Smirnov</b> <i>(Kolmogorov-Smirnov test)</i> compare des fonctions de répartition.
+      - formule: |
+          \begin{gathered}
+          \chi^2 = \sum_{j=1}^{k} \frac{(O_j - E_j)^2}{E_j} \qquad \text{ddl} = k - 1 - p \\[6pt]
+          D = \max_x \big|F_n(x) - F_{\hat{\theta}}(x)\big| \qquad \text{AIC} = 2p - 2\,\ell(\hat{\theta})
+          \end{gathered}
+      - p: >-
+          Pour le khi-deux, on regroupe les classes pour que chaque effectif attendu dépasse 5. Avec 2 degrés de liberté,
+          le seuil à 5 % vaut 5,99 et la p-valeur se calcule à la main : $p = e^{-\chi^2/2}$.
+      - p: >-
+          Pour choisir entre plusieurs lois, on compare leur <b>critère d'information d'Akaike</b> <i>(Akaike information
+          criterion, AIC)</i> : la plus faible valeur gagne. Il récompense la vraisemblance et pénalise le nombre de
+          paramètres. Le <b>QQ-plot</b> <i>(QQ plot)</i> montre où la loi décroche, souvent dans la queue.
+      - note: >-
+          Quand les paramètres sont estimés sur les mêmes données, les seuils usuels du test de Kolmogorov-Smirnov sont
+          trop indulgents. Et sur quelques sinistres, aucun test ne voit la queue : le jugement de l'actuaire et les
+          données de marché comptent autant que la p-valeur.
+      - sources:
+          - {titre: "Klugman, Panjer et Willmot, Loss Models, chap. 16", detail: "Sélection de modèle, khi-deux, Kolmogorov-Smirnov, AIC"}
+          - {titre: "CAS, MAS-I (Modern Actuarial Statistics I)", detail: "Tests d'hypothèses et adéquation"}
+
+  - type: quiz
+    titre: "Vérifie"
+    minutes: 4
+    intro: "1 000 contrats fictifs : 610 sans sinistre, 300 avec 1, 70 avec 2 et 20 avec exactement 3 (aucun au-delà). La moyenne observée est donc $\\hat{\\lambda} = 0{,}5$. Pour le khi-deux, la dernière classe théorique regroupe $N \\ge 3$."
+    questions:
+      - q: 'Sous la loi de Poisson de paramètre 0,5, combien de contrats sans sinistre attend-on ?'
+        options: ['606,53', '610', '500']
+        reponse: 0
+        pourquoi:
+          rappel: >-
+            Effectif attendu = nombre de contrats × probabilité de la classe.
+          formule: |-
+            E_0 = 1\,000 \times e^{-0{,}5} = 606{,}53
+          exemple: >-
+            Puis $E_1 = 303{,}27$, $E_2 = 75{,}82$ et $E_{\ge 3} = 14{,}39$.
+          piege: >-
+            610 est l'effectif observé. 500 confond $\lambda$ avec une probabilité.
+      - q: 'On trouve $\chi^2 = 2{,}69$ avec 2 degrés de liberté (seuil 5,99). Conclusion ?'
+        options: ['On ne rejette pas la loi de Poisson', 'On rejette la loi de Poisson', 'On ne peut pas conclure sans les montants']
+        reponse: 0
+        pourquoi:
+          rappel: >-
+            La statistique est sous le seuil ; la p-valeur vaut $e^{-2{,}69/2} = 0{,}26$.
+          formule: |-
+            2{,}69 < 5{,}99
+          exemple: >-
+            La classe « 3 ou plus » apporte 2,19 des 2,69 : c'est là qu'un début de surdispersion se cacherait.
+          piege: >-
+            Le test porte sur les nombres de sinistres : les montants n'y jouent aucun rôle.
+      - q: 'Kolmogorov-Smirnov sur les 8 sinistres de la séance 1, face à l''exponentielle de moyenne 1 881,25 €. Le plus grand écart $D$ vaut…'
+        options: ['0,273', '0,107', '0,481']
+        reponse: 0
+        pourquoi:
+          rappel: >-
+            On trie les sinistres et on compare, de part et d'autre de chaque point, la répartition empirique $F_n$ à $F(x) = 1 - e^{-x/\theta}$.
+          formule: |-
+            F(600) = 1 - e^{-600/1\,881{,}25} = 0{,}273, \qquad F_n(600^-) = 0
+          exemple: >-
+            L'écart maximal est juste avant le plus petit sinistre : l'exponentielle prévoit 27 % de sinistres sous 600 €, on n'en observe aucun.
+          piege: >-
+            0,107 est l'écart au dernier point, et 0,481 l'ordre de grandeur du seuil, $1{,}36 / \sqrt{8}$.
+      - q: 'Sur les mêmes 8 sinistres : AIC de 138,64 pour l''exponentielle, 141,75 pour la Pareto ($\theta = 2\,000$ € connu). Que retenir ?'
+        options: ['L''exponentielle ajuste mieux ces 8 points, mais ils ne disent rien de la queue', 'La Pareto, car son AIC est plus élevé', 'Les deux lois sont fausses']
+        reponse: 0
+        pourquoi:
+          rappel: >-
+            Le plus petit AIC gagne. Les deux lois ont ici un seul paramètre estimé.
+          formule: |-
+            \text{AIC} = 2 \times 1 - 2 \times (-68{,}32) = 138{,}64
+          exemple: >-
+            Avec 8 sinistres, l'écart d'AIC est faible et ne voit pas la queue. Pour la réassurance, la Pareto reste la prudence.
+          piege: >-
+            Un AIC plus élevé est moins bon, pas meilleur.
+
+  - type: calcul
+    titre: "À la main"
+    minutes: 5
+    intro: 'Les 1 000 contrats de la vérification, loi de Poisson de paramètre 0,5, classes regroupées à partir de 3. Puis le $D$ de Kolmogorov-Smirnov sur les 8 sinistres face à l''exponentielle. Saisis tes résultats à 4 décimales.'
+    donnees:
+      entetes: ['$N = 0$', '$N = 1$', '$N = 2$', '$N \ge 3$']
+      lignes: [['610', '300', '70', '20']]
+    champs:
+      - {cle: e3, libelle: '$E_{\ge 3}$', valeur: 14.3877, tolerance: 0.00015}
+      - {cle: chi, libelle: '$\chi^2$', valeur: 2.690455, tolerance: 0.00015}
+      - {cle: pval, libelle: '$e^{-\chi^2/2}$', valeur: 0.260480, tolerance: 0.00015}
+      - {cle: d, libelle: '$D$', valeur: 0.273079, tolerance: 0.00015}
+    solution: |
+      Effectifs attendus : $606{,}53$, $303{,}27$, $75{,}82$ et $1\,000 - 985{,}61 = 14{,}39$. Contributions : $0{,}0198 + 0{,}0352 + 0{,}4462 + 2{,}1892 = 2{,}6905$, p-valeur $e^{-1{,}3452} = 0{,}2605$.
+      $D = F(600) - 0 = 1 - e^{-600/1\,881{,}25} = 0{,}2731$.
+
+  - type: code
+    titre: "À toi de coder"
+    minutes: 18
+    intro: >-
+      Tu vas faire calculer par Python les effectifs attendus sous une loi de Poisson, la statistique du khi-deux, puis la
+      distance de Kolmogorov-Smirnov entre des données et une loi. Si tu n'as jamais codé, lis d'abord le mode d'emploi
+      ci-dessous : tout ce dont tu as besoin y est. Écris sans IA ; les indices sont là si tu bloques.
+    fichier: exercices/a2b/s04_adequation.py
+    enonce:
+      - p: >-
+          Actu-Basics Assurance, une entreprise fictive, a compté les sinistres de 1 000 contrats et veut savoir si une
+          loi de Poisson de paramètre 0,5 convient, en regroupant les classes à partir de 3 (étape « À la main ») :
+      - donnees:
+          entetes: ['$N = 0$', '$N = 1$', '$N = 2$', '$N \ge 3$']
+          lignes: [['610', '300', '70', '20']]
+      - p: >-
+          Elle compare aussi ses 8 montants de sinistres à une loi exponentielle de moyenne 1 881,25 €. En Python, une
+          fonction peut se passer en argument : <code>lambda x: 1 - math.exp(-x / 1881.25)</code> est une fonction écrite
+          en une ligne, qui reçoit <code>x</code> et renvoie $F(x)$. <code>sorted(xs)</code> range une liste dans l'ordre
+          croissant.
+    fonctions:
+      - signature: "poisson_expected(n, lam, kmax)"
+        role: "Calcule les effectifs attendus pour 0, 1, …, <code>kmax</code> − 1 sinistres, puis un dernier groupe pour <code>kmax</code> ou plus."
+        recoit: "Le nombre de contrats <code>n</code>, le paramètre <code>lam</code> et <code>kmax</code>."
+        renvoie: "Une liste de <code>kmax + 1</code> effectifs, dont la somme vaut $n$."
+        exemple: "<code>poisson_expected(1000, 0.5, 3)</code> renvoie environ <code>[606.53, 303.27, 75.82, 14.39]</code>."
+      - signature: "chi_square(observed, expected)"
+        role: "Calcule la statistique du khi-deux."
+        recoit: "Les listes des effectifs observés et attendus."
+        renvoie: "Le nombre $\\chi^2 = \\sum \\frac{(O - E)^2}{E}$."
+        exemple: "Sur les 1 000 contrats, renvoie environ <code>2.6905</code>."
+      - signature: "ks_statistic(xs, cdf)"
+        role: "Calcule la distance de Kolmogorov-Smirnov entre la répartition empirique des données et la fonction <code>cdf</code>."
+        recoit: "La liste des données et une fonction de répartition."
+        renvoie: "Le plus grand écart $D$ entre les deux répartitions."
+        exemple: "Sur les 8 sinistres face à l'exponentielle, renvoie environ <code>0.2731</code>."
+    exemple:
+      texte: >-
+        Deux fonctions proches, entièrement résolues : la loi de Poisson (vue au module 2) et la fonction de répartition
+        empirique, la part des données inférieures ou égales à $x$.
+      python: |
+        import math
+
+        def poisson_pmf(k, lam):
+            return math.exp(-lam) * lam ** k / math.factorial(k)
+
+        def empirical_cdf(xs, x):
+            """Part des données <= x."""
+            count = 0
+            for value in xs:
+                if value <= x:
+                    count = count + 1
+            return count / len(xs)
+
+        F = lambda x: 1 - math.exp(-x / 1881.25)    # une fonction en une ligne
+        xs = [1200, 800, 3500, 600, 2100, 950, 1700, 4200]
+        print(sorted(xs))                # [600, 800, 950, 1200, 1700, 2100, 3500, 4200]
+        print(empirical_cdf(xs, 600), F(600))   # 0.125 et 0.2731...
+        print(1000 * poisson_pmf(0, 0.5))       # 606.53...
+      explication:
+        - "La répartition empirique monte d'un cran de $\\frac{1}{n}$ à chaque donnée. Juste avant la $i$-ième donnée triée, elle vaut $\\frac{i - 1}{n}$ ; juste après, $\\frac{i}{n}$."
+        - "Le plus grand écart avec $F$ se trouve donc à une donnée : $D = \\max_i \\max\\left(\\frac{i}{n} - F(x_{(i)}),\\; F(x_{(i)}) - \\frac{i - 1}{n}\\right)$."
+        - "Ici, à 600 € : $F(600) \\approx 0{,}2731$ alors que la répartition empirique vaut 0 juste avant, d'où $D \\approx 0{,}2731$."
+        - "Pour le khi-deux, le dernier groupe « 3 ou plus » reçoit ce qui manque pour arriver à $n$ : $n$ moins la somme des autres effectifs attendus."
+    depart: |
+      def poisson_expected(n, lam, kmax):
+          """Expected counts for 0, 1, ..., kmax - 1 claims, then one last group for kmax claims or more."""
+          raise NotImplementedError   # efface cette ligne et écris ton calcul
+
+      def chi_square(observed, expected):
+          """Chi-square statistic: sum of (O - E)**2 / E."""
+          raise NotImplementedError   # efface cette ligne et écris ton calcul
+
+      def ks_statistic(xs, cdf):
+          """Kolmogorov-Smirnov distance between the empirical distribution of xs and the function cdf."""
+          raise NotImplementedError   # efface cette ligne et écris ton calcul
+    tests:
+      - {nom: '606,53 contrats attendus sans sinistre', expr: "abs(poisson_expected(1000, 0.5, 3)[0] - 606.5307) < 1e-4"}
+      - {nom: 'Les effectifs attendus somment à 1 000', expr: "len(poisson_expected(1000, 0.5, 3)) == 4 and abs(sum(poisson_expected(1000, 0.5, 3)) - 1000) < 1e-9"}
+      - {nom: '$\chi^2 = 2{,}6905$', expr: "abs(chi_square([610, 300, 70, 20], poisson_expected(1000, 0.5, 3)) - 2.690455) < 1e-6"}
+      - {nom: '$\chi^2 = 0$ si observé = attendu', expr: "chi_square([5, 10, 15], [5, 10, 15]) == 0"}
+      - {nom: 'Kolmogorov-Smirnov : $D = 0{,}2731$', expr: "abs(ks_statistic([1200, 800, 3500, 600, 2100, 950, 1700, 4200], lambda x: 1 - 2.718281828459045 ** (-x / 1881.25)) - 0.273079) < 1e-6"}
+      - {nom: 'Un seul point au milieu d''une loi uniforme : $D = 0{,}5$', expr: "abs(ks_statistic([0.5], lambda x: x) - 0.5) < 1e-12"}
+    indices:
+      - "<code>poisson_expected</code> : <code>counts = [n * poisson_pmf(k, lam) for k in range(kmax)]</code>, puis <code>counts.append(n - sum(counts))</code>."
+      - "<code>chi_square</code> : <code>for o, e in zip(observed, expected):</code> et ajoute <code>(o - e) ** 2 / e</code>."
+      - "<code>ks_statistic</code> : trie les données ; pour <code>i, x in enumerate(sorted(xs), 1)</code>, calcule <code>cdf(x)</code> et garde le plus grand des écarts avec <code>i / n</code> et <code>(i - 1) / n</code>."
+    solution:
+      python: |
+        import math
+
+        def poisson_pmf(k, lam):
+            return math.exp(-lam) * lam ** k / math.factorial(k)
+
+        def poisson_expected(n, lam, kmax):
+            """Expected counts for 0, 1, ..., kmax - 1 claims, then one last group for kmax claims or more."""
+            counts = [n * poisson_pmf(k, lam) for k in range(kmax)]
+            counts.append(n - sum(counts))
+            return counts
+
+        def chi_square(observed, expected):
+            """Chi-square statistic: sum of (O - E)**2 / E."""
+            total = 0
+            for o, e in zip(observed, expected):
+                total = total + (o - e) ** 2 / e
+            return total
+
+        def ks_statistic(xs, cdf):
+            """Kolmogorov-Smirnov distance between the empirical distribution of xs and the function cdf."""
+            n = len(xs)
+            d = 0
+            for i, x in enumerate(sorted(xs), 1):
+                f = cdf(x)
+                d = max(d, i / n - f, f - (i - 1) / n)
+            return d
+      explication:
+        - "Effectifs attendus : $1\\,000 \\times e^{-0{,}5} \\approx 606{,}53$, puis $303{,}27$ et $75{,}82$ ; le dernier groupe reçoit $1\\,000 - 985{,}61 \\approx 14{,}39$."
+        - "$\\chi^2 \\approx 0{,}020 + 0{,}035 + 0{,}446 + 2{,}189 \\approx 2{,}6905$ : c'est le groupe « 3 ou plus » qui pèse le plus."
+        - "Si l'observé égale l'attendu, chaque terme est nul et $\\chi^2 = 0$ : un test le vérifie."
+
+  - type: vocabulaire
+    titre: "Vocabulary"
+    minutes: 1
+    intro: "Clique sur une carte : le terme anglais et une phrase d'entretien d'embauche."
+    cartes:
+      - ["Test d'adéquation", "goodness-of-fit test", "The goodness-of-fit test did not reject the Poisson model."]
+      - ["Hypothèse nulle", "null hypothesis", "Not rejecting the null hypothesis does not prove it."]
+      - ["Degrés de liberté", "degrees of freedom", "We lose one degree of freedom for each estimated parameter."]
+      - ["p-valeur", "p-value", "A p-value of 0.26 means such a gap is common by chance."]
+      - ["Diagramme quantile-quantile", "QQ plot", "The QQ plot showed the large claims above the line: a heavier tail."]
+      - ["Critère d'information d'Akaike", "Akaike information criterion (AIC)", "We kept the model with the lowest AIC, then checked the tail."]

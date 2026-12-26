@@ -1,0 +1,468 @@
+# English texts for session S06.01. Numbers, answers and tests live in contenus/statistique/stat-06/s01.yaml.
+titre: "Frequency table, cumulative frequencies and histogram"
+
+fiche:
+  vue_ensemble:
+    question: "How do you sum up dozens of values, all different, in a table and a picture that show their shape without distorting it?"
+    pourquoi: "Before any mean or model, an actuary looks at the distribution: where most values lie, whether there is a long tail, extreme values, two groups mixed together. A badly built histogram (unequal bins with counts as heights, gaps between bars, ambiguous bounds) shows a shape that does not exist. The SOA and CAS exams ask you to read cumulative frequencies and interpolate quantiles in grouped data: everyday work on claim amounts and durations."
+    objectifs:
+      - "Build a table of counts, relative frequencies and cumulative frequencies."
+      - "Choose between a bar chart (discrete variable) and a histogram (continuous variable), with well-defined bins $[a ; b[$."
+      - "Compute the height of a histogram bar as a density when bins have unequal widths."
+      - "Describe the shape of a distribution: peak, symmetry, skewness, extreme values."
+      - "Estimate a median or a quantile by linear interpolation in grouped data."
+    prerequis:
+      - "Sessions S01 and S05: discrete and continuous variables, shares and percentages."
+      - "Divisions and sums of decimal numbers."
+      - "No programming knowledge: the code exercise starts with a user guide."
+    carte:
+      - "How many in each value or bin? Counts and relative frequencies."
+      - "How many up to a threshold? Cumulative frequencies."
+      - "Which chart? Separate bars or histogram."
+      - "Unequal bins: the height is a density, the area is the frequency."
+      - "What shape, and where is the middle? Skewness, median by interpolation."
+  cours_complet:
+    sections:
+      - titre: "1. Counts and relative frequencies"
+        contenu: "Definitions. Take $n$ units and a variable whose values (or bins) are numbered $i = 1, \\dots, k$. The count $n_i$ is the number of units taking value $i$ (or falling in bin $i$); $n_1 + \\dots + n_k = n$. The relative frequency is $f_i = \\frac{n_i}{n}$; frequencies lie between 0 and 1 and add up to 1. In plain words: the count says “how many”, the frequency says “what share”. To compare two portfolios of different sizes, compare frequencies."
+        formules:
+          - explication: "Out of 50 policies, 30 with no claim, 12 with one, 6 with two, 2 with three: frequencies $0.6$; $0.24$; $0.12$; $0.04$, adding up to 1."
+      - titre: "2. Cumulative frequencies"
+        contenu: "Definition. With values or bins sorted in increasing order, the cumulative frequency $F_i$ is the sum of the frequencies of value (or bin) $i$ and of all the previous ones: $F_i = f_1 + \\dots + f_i$. It answers “what share of the units is at most at this value?” (or below the right bound of the bin). The last one is 1. The share above a threshold is obtained by complement: $1 - F_i$. In plain words: add as you go, like a counter."
+        formules:
+          - formule: "F_i = \\sum_{j=1}^{i} f_j, \\qquad \\text{share beyond} = 1 - F_i"
+            explication: "Settlement times of the “By hand” step: $F = 0.3$; $0.7$; $0.9$; $1$. Share settled in 20 days or more: $1 - 0.7 = 0.3$."
+      - titre: "3. Bar chart or histogram"
+        contenu: "Definitions. For a discrete variable with few values (a number of claims), draw a bar chart: one bar per value, separated from the others, with height equal to the count or the frequency. For a continuous variable (a time, an amount), group the values into adjacent bins $[a ; b[$: the bin contains $a$ but not $b$, so that each value falls into exactly one bin. Then draw a histogram: one bar per bin, touching its neighbours, because there is no gap between bins. In plain words: separate bars for isolated values, touching bars for a cut-up interval."
+      - titre: "4. Unequal bins: the density"
+        contenu: "Definition. In a histogram, the area of a bar represents the frequency of the bin. Its height is therefore the density $d_i = \\frac{f_i}{b_i - a_i}$, the frequency per unit of width. Reason: area $=$ height $\\times$ width $= \\frac{f_i}{b_i - a_i} \\times (b_i - a_i) = f_i$, and the total area is 1. If all bins have the same width, heights are proportional to frequencies and frequencies can be plotted directly. If widths differ, using counts as heights inflates the wide bins. In plain words: a bin twice as wide holding the same share must be half as tall."
+        formules:
+          - formule: "d_i = \\frac{f_i}{b_i - a_i}, \\qquad \\text{area} = d_i \\times (b_i - a_i) = f_i"
+            explication: "Bin $[20 ; 40[$ with frequency $0.2$: height $0.2/20 = 0.01$. Bin $[40 ; 80[$ with frequency $0.1$: height $0.1/40 = 0.0025$, four times lower."
+      - titre: "5. Shape of a distribution and median by interpolation"
+        contenu: "Vocabulary. The mode is the densest bin (the peak). A distribution is symmetric if its two sides look alike around the peak; right-skewed if it has a long tail towards large values (common for claim amounts and times); left-skewed in the opposite case; bimodal if it has two peaks, a possible sign of two groups mixed together. The median is the value that leaves 50% of the units below it. With grouped data, locate it in the bin where the cumulative frequency crosses 0.5, then estimate it by assuming the values are spread evenly within that bin (linear interpolation). The same method gives any quantile $q$ (for example 0.9). In plain words: move into the bin in proportion to what is missing to reach $q$."
+        formules:
+          - explication: "“By hand” step, $q = 0.5$: the cumulative frequency goes from $0.3$ to $0.7$ within $[10 ; 20[$, so $x_{0.5} = 10 + \\frac{0.5 - 0.3}{0.4} \\times 10 = 10 + 5 = 15$ days."
+  methodes:
+    methodes:
+      - titre: "Building a frequency table"
+        quand_utiliser: "Whenever a list of values needs summarising."
+        etapes:
+          - "Discrete variable: list the values. Continuous variable: choose adjacent bins $[a ; b[$ that cover all the values."
+          - "Count each value or bin; check that the counts add up to $n$."
+          - "Divide by $n$ for the frequencies; check that they add up to 1."
+          - "Accumulate the frequencies in increasing order."
+        controles:
+          - "Sum of counts $= n$; last cumulative frequency $= 1$."
+        erreurs:
+          - "Counting twice a value equal to a bound."
+      - titre: "Drawing an honest histogram"
+        quand_utiliser: "To represent a continuous variable grouped into bins."
+        etapes:
+          - "Compute the width $b - a$ of each bin."
+          - "If widths differ, compute the density $f_i/(b_i - a_i)$ and use it as the height."
+          - "Draw touching bars, with no gap."
+        controles:
+          - "The sum of the areas (height $\\times$ width) is 1."
+        erreurs:
+          - "Using counts as heights with unequal bins."
+          - "Leaving spaces between the bars."
+      - titre: "Estimating a median or a quantile in grouped data"
+        quand_utiliser: "When only a table by bins is available, as in many exam questions."
+        etapes:
+          - "Compute the cumulative frequencies."
+          - "Find the bin $[a_i ; b_i[$ where the cumulative frequency crosses $q$."
+          - "Note $F_{i-1}$, the cumulative frequency just before that bin, and $f_i$, its frequency."
+          - "Compute $x_q = a_i + \\frac{q - F_{i-1}}{f_i} \\times (b_i - a_i)$."
+        controles:
+          - "$x_q$ lies between $a_i$ and $b_i$."
+        erreurs:
+          - "Interpolating in the wrong bin."
+          - "Forgetting to multiply by the bin width."
+  exemples_guides:
+    exemples:
+      - titre: "Example 1 · The number of claims of 50 policies"
+        enonce: "Actu-Basics Insurance, a fictitious company, counts the claims of 50 policies: 30 have 0, 12 have 1, 6 have 2 and 2 have 3. Build the table of frequencies and cumulative frequencies, then give the share of policies with at least one claim."
+        raisonnement:
+          - "Discrete variable: one row per value, bar chart with separate bars."
+          - "Frequencies: $30/50 = 0.6$; $12/50 = 0.24$; $6/50 = 0.12$; $2/50 = 0.04$."
+          - "Cumulative: $0.6$; $0.84$; $0.96$; $1$."
+          - "At least one claim: $1 - F_0 = 1 - 0.6 = 0.4$."
+        resultat: "Frequencies $0.6$; $0.24$; $0.12$; $0.04$; 40% of the policies have at least one claim."
+        interpretation: "The distribution is right-skewed: many zeros, a few policies with several claims."
+        controles:
+          - "Sum of the frequencies: $0.6 + 0.24 + 0.12 + 0.04 = 1$."
+      - titre: "Example 2 · Settlement times in unequal bins"
+        enonce: "The settlement times of 20 claims are grouped into $[0 ; 10[$ (6), $[10 ; 20[$ (8), $[20 ; 40[$ (4) and $[40 ; 80[$ (2) days. Compute the frequencies, the cumulative frequencies and the histogram heights."
+        raisonnement:
+          - "Frequencies: $6/20 = 0.3$; $0.4$; $0.2$; $0.1$."
+          - "Cumulative: $0.3$; $0.7$; $0.9$; $1$."
+          - "Widths: 10; 10; 20; 40."
+          - "Heights: $0.3/10 = 0.03$; $0.4/10 = 0.04$; $0.2/20 = 0.01$; $0.1/40 = 0.0025$."
+        resultat: "Heights $0.03$; $0.04$; $0.01$; $0.0025$."
+        interpretation: "With counts as heights, the bin $[20 ; 40[$ (4 claims) would look almost as important as $[0 ; 10[$ (6); with the density, it is three times lower."
+        controles:
+          - "Areas: $0.03 \\times 10 + 0.04 \\times 10 + 0.01 \\times 20 + 0.0025 \\times 40 = 0.3 + 0.4 + 0.2 + 0.1 = 1$."
+      - titre: "Example 3 · Median and shape"
+        enonce: "With the table of example 2, estimate the median settlement time and describe the shape of the distribution."
+        raisonnement:
+          - "The cumulative frequency is $0.3$ at 10 days and $0.7$ at 20 days: the median is in $[10 ; 20[$."
+          - "$F_{i-1} = 0.3$, $f_i = 0.4$, width 10."
+          - "$x_{0.5} = 10 + \\frac{0.5 - 0.3}{0.4} \\times 10 = 10 + 0.5 \\times 10 = 15$ days."
+          - "Peak in $[10 ; 20[$ (height $0.04$), then heights that decrease over a long range up to 80 days."
+        resultat: "Estimated median: 15 days; right-skewed distribution."
+        interpretation: "Half the claims are settled in 15 days or less, but a few take up to nearly 80 days."
+        controles:
+          - "15 lies between 10 and 20."
+  exercices_corriges:
+    exercices:
+      - titre: "Exercise 1 · Table of a discrete variable"
+        enonce: "Out of 40 drivers, 22 had no claim, 10 had 1, 6 had 2 and 2 had 3. Give the frequencies, the cumulative frequencies and the share of drivers with at least one claim."
+        corrige:
+          - "Frequencies: $22/40 = 0.55$; $10/40 = 0.25$; $6/40 = 0.15$; $2/40 = 0.05$."
+          - "Cumulative: $0.55$; $0.8$; $0.95$; $1$."
+          - "At least one claim: $1 - 0.55 = 0.45$."
+        feedback: "“At least one” is quicker by complement than by the sum $0.25 + 0.15 + 0.05$."
+      - titre: "Exercise 2 · Which chart?"
+        enonce: "Choose between a bar chart and a histogram: a) number of children per policyholder; b) claim amount in euros; c) exact age of policyholders; d) number of policies per client."
+        corrige:
+          - "a) Bar chart: discrete variable with few values."
+          - "b) Histogram: continuous variable."
+          - "c) Histogram: continuous variable, grouped into age bins."
+          - "d) Bar chart: discrete variable."
+        feedback: "The criterion is the type of the variable (session S01), not the number of rows in the file."
+      - titre: "Exercise 3 · Putting amounts into bins"
+        enonce: "Twelve claim amounts, in hundreds of euros: 1; 3; 4; 4.9; 5; 6; 7; 9.9; 10; 12; 15; 19. Put them into the bins $[0 ; 5[$, $[5 ; 10[$ and $[10 ; 20[$, then compute frequencies and heights."
+        corrige:
+          - "$[0 ; 5[$: 1; 3; 4; 4.9, that is 4. $[5 ; 10[$: 5; 6; 7; 9.9, that is 4. $[10 ; 20[$: 10; 12; 15; 19, that is 4."
+          - "Frequencies: $4/12 = 1/3$ each."
+          - "Heights: $\\frac{1/3}{5} \\approx 0.067$; $\\approx 0.067$; $\\frac{1/3}{10} \\approx 0.033$."
+        feedback: "5 and 10 go into the bin that starts with them: the left bound is included, the right one excluded."
+      - titre: "Exercise 4 · Unequal age bins"
+        enonce: "400 policyholders: 70 in $[18 ; 25[$, 200 in $[25 ; 45[$, 130 in $[45 ; 75[$. Compute the frequencies and the histogram heights. What wrong conclusion would counts as heights suggest?"
+        corrige:
+          - "Frequencies: $70/400 = 0.175$; $0.5$; $0.325$."
+          - "Widths: 7; 20; 30. Heights: $0.175/7 = 0.025$; $0.5/20 = 0.025$; $0.325/30 \\approx 0.0108$."
+          - "With counts, the bin $[25 ; 45[$ would look nearly three times as dense as $[18 ; 25[$ ($200$ against $70$), whereas their densities are equal."
+        feedback: "18-25 year-olds are as numerous per year of age as 25-45 year-olds: only the density shows it."
+      - titre: "Exercise 5 · Exam style: quantiles of grouped amounts"
+        enonce: "The claim amounts of a portfolio have cumulative frequencies: $0.45$ at 1,000 €, $0.75$ at 2,000 €, $0.95$ at 5,000 € and $1$ at 10,000 € (bins $[0 ; 1\\,000[$, $[1\\,000 ; 2\\,000[$, $[2\\,000 ; 5\\,000[$, $[5\\,000 ; 10\\,000[$). a) Recover the frequencies. b) Estimate the median. c) Estimate the 90% quantile. d) Describe the shape."
+        corrige:
+          - "a) Frequencies: $0.45$; $0.75 - 0.45 = 0.30$; $0.95 - 0.75 = 0.20$; $1 - 0.95 = 0.05$."
+          - "b) The cumulative frequency crosses 0.5 in $[1\\,000 ; 2\\,000[$: $x_{0.5} = 1\\,000 + \\frac{0.5 - 0.45}{0.30} \\times 1\\,000 \\approx 1\\,166.67$ €."
+          - "c) The cumulative frequency crosses 0.9 in $[2\\,000 ; 5\\,000[$: $x_{0.9} = 2\\,000 + \\frac{0.9 - 0.75}{0.20} \\times 3\\,000 = 2\\,000 + 2\\,250 = 4\\,250$ €."
+          - "d) Heights: $0.00045$; $0.0003$; $\\approx 0.0000667$; $0.00001$ per euro: decreasing, long tail up to 10,000 €, right-skewed distribution."
+        feedback: "In insurance, the 90% quantile is used to set thresholds (deductibles, reinsurance): it is read from the cumulative frequencies, not from the counts."
+  applications_labs:
+    applications:
+      - titre: "Profiling the settlement times of a claims department"
+        contexte: "Actu-Basics Insurance, a fictitious company, wants to know in how many days it settles half of its claims, and what share takes more than 20 days."
+        objectif: "Build the frequency table, the histogram heights and the estimated median, by hand, in Excel, then in Python."
+        entrees:
+          - "Bins in days: $[0 ; 10[$, $[10 ; 20[$, $[20 ; 40[$, $[40 ; 80[$."
+          - "Counts: 6; 8; 4; 2."
+        hypotheses:
+          - "Within each bin, times are spread evenly."
+        procedure:
+          - "By hand: redo examples 2 and 3."
+          - "In Excel, counts in B2:B5 and bounds in A2:A6; frequencies =B2/SUM($B$2:$B$5), cumulative by running sum, heights =C2/(A3-A2)."
+          - |
+            ```python
+            edges, counts = [0, 10, 20, 40, 80], [6, 8, 4, 2]
+            n = sum(counts)
+            freq = [c / n for c in counts]
+            cumul, total = [], 0
+            for f in freq:
+                total = total + f
+                cumul.append(total)
+            heights = [freq[i] / (edges[i + 1] - edges[i]) for i in range(len(freq))]
+            print(freq, [round(c, 2) for c in cumul], heights)
+            ```
+        sorties:
+          - "Frequencies $0.3$; $0.4$; $0.2$; $0.1$; cumulative $0.3$; $0.7$; $0.9$; $1$; median 15 days; 30% beyond 20 days."
+        validation:
+          - "The three methods give the same values; the sum of the areas is 1."
+        limites:
+          - "The median by interpolation assumes evenly spread times within the bin; with raw data, it is computed exactly (next session)."
+      - titre: "Choosing bins for a histogram of amounts"
+        contexte: "An analyst must present 500 claim amounts, from 50 € to 40,000 €, heavily concentrated below 2,000 €."
+        objectif: "Propose bins, justify their width and draw a density histogram."
+        entrees:
+          - "500 claim amounts."
+        hypotheses:
+          - "Right-skewed distribution."
+        procedure:
+          - "Use narrow bins where values are many (for example 500 € wide below 2,000 €) and wider ones in the tail."
+          - "Use densities, never counts, as heights."
+          - "State in the caption that the height is a density."
+        sorties:
+          - "A density histogram that shows both the peak and the tail."
+        validation:
+          - "The sum of the areas is 1 and no wide bin looks artificially important."
+        limites:
+          - "The choice of bins changes the picture: showing two versions checks that the shape does not depend on the cut."
+  synthese_references:
+    memo:
+      - "Frequency $f_i = n_i/n$; sum 1. Cumulative $F_i = f_1 + \\dots + f_i$; share beyond $= 1 - F_i$."
+      - "Discrete variable: separate bars; continuous: histogram with touching bins $[a ; b[$."
+      - "Histogram height: density $f_i/(b_i - a_i)$; the area is the frequency."
+      - "Shape: peak, symmetry, skew on the side of the long tail, two peaks."
+      - "Grouped quantile: $x_q = a_i + \\frac{q - F_{i-1}}{f_i} \\times (b_i - a_i)$."
+    glossaire:
+      - {definition: "The number of units taking a value or falling into a bin."}
+      - {definition: "The count divided by the total count."}
+      - {definition: "The sum of the frequencies up to and including a value or a bin."}
+      - {definition: "An interval [a ; b[ grouping values of a continuous variable."}
+      - {definition: "Touching bars whose area represents the frequency of each bin."}
+      - {definition: "The frequency of a bin divided by its width: the height of the bar."}
+      - {definition: "A distribution with a long tail towards large values."}
+      - {definition: "The value that leaves a share q of the units below it."}
+    maitrise:
+      - "I can build a table of counts, frequencies and cumulative frequencies."
+      - "I can choose between a bar chart and a histogram."
+      - "I can compute the heights of a histogram with unequal bins."
+      - "I can describe the shape of a distribution."
+      - "I can estimate a median or a quantile by interpolation."
+    references:
+      - {titre: "OpenIntro Statistics, chapter 2 (free textbook)", detail: "Histograms, density and shape of distributions."}
+      - {titre: "Klugman, Panjer and Willmot, Loss Models, chapter on grouped data", detail: "The actuarial exam reference for the density histogram and interpolation in grouped data."}
+      - {titre: "D. Freedman, R. Pisani, R. Purves, Statistics, chapter 3", detail: "The histogram explained through area, with examples of unequal bins."}
+
+etapes:
+  - titre: "Placement test"
+    intro: "Three questions to check the basics this session needs. A mistake? Read the explanation: it is enough to carry on."
+    questions:
+      - q: "What is 6 divided by 20?"
+        options: ["0.3", "3", "0.03"]
+        pourquoi:
+          rappel: >-
+            Dividing by 20 means dividing by 2, then by 10.
+          exemple: >-
+            $6 / 2 = 3$, then $3 / 10 = 0.3$.
+          piege: >-
+            3 forgets the division by 10; 0.03 divides once too often.
+      - q: "What is 0.1 divided by 40?"
+        options: ["0.0025", "0.025", "4"]
+        pourquoi:
+          rappel: >-
+            Dividing by 40 means dividing by 4, then by 10.
+          exemple: >-
+            $0.1 / 4 = 0.025$, then $/ 10 = 0.0025$.
+          piege: >-
+            4 reverses the division: it is $40 \times 0.1$.
+      - q: "The notation [0 ; 10[ means the numbers from 0 included to 10 excluded. Is the number 10 part of it?"
+        options: ["Yes", "No", "It depends on the unit"]
+        pourquoi:
+          rappel: >-
+            The bracket turned outwards, on the right, means the bound is excluded.
+          formule: |-
+            [0 ; 10[ = \{x : 0 \le x < 10\}
+          exemple: >-
+            9.99 is part of it; 10 belongs to the next bin, [10 ; 20[.
+          piege: >-
+            Including 10 in both bins would count it twice.
+
+  - titre: "The session video"
+    texte: >-
+      The whole session in one Actu-Basics video: table of counts and frequencies, cumulative frequencies, bar chart for a
+      discrete variable, histogram for a continuous variable, bins of unequal widths and the shape of a distribution.
+      Watch it all before the recap.
+
+  - titre: "The recap"
+    blocs:
+      - p: >-
+          <b>Definitions.</b> The <b>count</b> <i>(effectif)</i> $n_i$ of a value or a bin is the number of units that fall
+          in it. Its <b>relative frequency</b> <i>(fréquence)</i> is $f_i = \frac{n_i}{n}$, where $n$ is the total count;
+          the frequencies add up to 1. The <b>cumulative frequency</b> <i>(fréquence cumulée)</i> of a bin is the sum of the
+          frequencies of that bin and the ones before it.
+      - p: >-
+          <b>Which chart?</b> For a discrete variable (a number of claims), a <b>bar chart</b> <i>(diagramme en barres)</i>:
+          one bar per value, separate from the others. For a continuous variable (a duration, an amount), group the values
+          into <b>bins</b> $[a ; b[$ and draw a <b>histogram</b> <i>(histogramme)</i>: rectangles that touch, one per bin.
+      - p: >-
+          <b>Bins of unequal widths.</b> In a histogram, the <b>area</b> of a rectangle stands for the frequency. Its height
+          is therefore the <b>density</b>:
+      - formule: |
+          \text{height} = \frac{f_i}{b_i - a_i} \qquad \text{area} = \text{height} \times \text{width} = f_i
+      - p: >-
+          In plain words: a bin twice as wide holding the same frequency must be half as tall, or the eye thinks it matters
+          more. For the <b>shape</b>, look at the peak, the symmetry and the tails: a long tail towards large values gives a
+          <b>right-skewed</b> <i>(étalée à droite)</i> distribution, common for amounts and durations.
+      - note: >-
+          Common mistakes: using the count as the height when the bins do not have the same width; leaving gaps between the
+          rectangles of a histogram; forgetting whether the bounds are included or excluded.
+      - sources:
+          - {titre: "Statistics path, video 6 and its summary sheet", detail: "Frequency tables, histograms, shape of a distribution"}
+          - {titre: "OpenIntro Statistics, chapter 2 (free textbook)", detail: "Histograms and the shape of distributions"}
+
+  - titre: "Check"
+    intro: "Four questions. Answer without rereading the recap."
+    questions:
+      - q: "Of 50 policies, 12 had exactly 2 claims. What is the relative frequency of the value 2?"
+        options: ["12", "0.24", "24"]
+        pourquoi:
+          rappel: >-
+            The relative frequency is the count divided by the total count.
+          exemple: >-
+            $12 / 50 = 0.24$, that is 24%.
+          piege: >-
+            12 is the count; 24 is the frequency in percent without the % sign.
+      - q: "To show claim settlement times (a continuous variable), which chart do you choose?"
+        options: ["a bar chart with separate bars", "a histogram", "a pie chart"]
+        pourquoi:
+          rappel: >-
+            A continuous variable is grouped into bins; a histogram has rectangles that touch.
+          exemple: >-
+            Times from 0 to 10 days, 10 to 20 days, and so on, form adjacent bins.
+          piege: >-
+            Separate bars suit discrete variables such as a number of claims.
+      - q: "Bins [0 ; 10[ with 30 policies and [10 ; 30[ with 40 policies. With height = count / width, which bin has the taller bar?"
+        options: ["[0 ; 10[, with 3 policies per unit", "[10 ; 30[, because it has 40 policies", "Both have the same height"]
+        pourquoi:
+          rappel: >-
+            The height takes the width of the bin into account.
+          exemple: >-
+            The first bin is taller: its policies are more tightly packed.
+          piege: >-
+            Using the count as the height gives too much weight to the widest bin.
+      - q: "A distribution has a peak on the left and a long tail towards large values. It is…"
+        options: ["symmetric", "right-skewed", "bimodal"]
+        pourquoi:
+          rappel: >-
+            The skew is named after the side of the long tail.
+          formule: |-
+            \text{tail on the right} \Rightarrow \text{right-skewed}
+          exemple: >-
+            Most claims are settled quickly, a few take months.
+          piege: >-
+            Bimodal means two peaks, not a long tail.
+
+  - titre: "By hand"
+    intro: >-
+      Actu-Basics Insurance, a fictional company, grouped the settlement times of 20 claims, in days. Compute the relative
+      frequency of the bin $[10 ; 20[$, the cumulative frequency up to 20 days, the height (density) of the bins
+      $[20 ; 40[$ and $[40 ; 80[$, and the share of claims settled in 20 days or more.
+    donnees:
+      entetes: ['Time (days)', '[0 ; 10[', '[10 ; 20[', '[20 ; 40[', '[40 ; 80[']
+      lignes: [['Count', '6', '8', '4', '2']]
+    champs:
+      - {libelle: 'Frequency of [10 ; 20['}
+      - {libelle: 'Cumulative frequency at 20 days'}
+      - {libelle: 'Height of [20 ; 40['}
+      - {libelle: 'Height of [40 ; 80['}
+      - {libelle: 'Share settled in 20 days or more'}
+    solution: |
+      Total: $6 + 8 + 4 + 2 = 20$. Frequencies: $0.3$; $0.4$; $0.2$; $0.1$. $\quad$ Cumulative at 20 days: $0.3 + 0.4 = 0.7$.
+      Heights: $[20 ; 40[$: $0.2 / 20 = 0.01$; $[40 ; 80[$: $0.1 / 40 = 0.0025$. The first two bins have heights $0.3 / 10 = 0.03$ and $0.4 / 10 = 0.04$.
+      20 days or more: $1 - 0.7 = 0.3$. The shape is right-skewed: a peak between 10 and 20 days, then a long tail.
+
+  - titre: "Your turn to code"
+    intro: >-
+      You will have Python build the frequency table and the histogram heights. If you have never coded, open the user
+      guide below first: everything you need is there. Write without AI; the hints are there if you get stuck.
+    enonce:
+      - p: >-
+          Actu-Basics Insurance, a fictitious company, grouped the settlement times of 20 claims (“By hand” step):
+      - donnees:
+          entetes: ['Time (days)', '[0 ; 10[', '[10 ; 20[', '[20 ; 40[', '[40 ; 80[']
+          lignes: [['Count', '6', '8', '4', '2'], ['Frequency', '0.3', '0.4', '0.2', '0.1']]
+      - p: >-
+          In Python, the bins are given by the list of their bounds: <code>edges = [0, 10, 20, 40, 80]</code>. Bin number
+          <code>i</code> goes from <code>edges[i]</code> included to <code>edges[i + 1]</code> excluded. The frequencies
+          are written <code>[0.3, 0.4, 0.2, 0.1]</code>.
+    fonctions:
+      - role: "Counts how many values fall into each bin."
+        recoit: "<code>values</code>, the list of values, and <code>edges</code>, the list of bounds."
+        renvoie: "The list of counts, one per bin (there is one bin fewer than bounds)."
+        exemple: "<code>class_counts([3, 10, 12, 19.5, 20, 45], [0, 10, 20, 40, 80])</code> returns <code>[1, 3, 1, 1]</code>."
+      - role: "Computes the cumulative frequencies."
+        recoit: "<code>freqs</code>, the list of frequencies in bin order."
+        renvoie: "The list of running totals."
+        exemple: "<code>cumulative([0.3, 0.4, 0.2, 0.1])</code> returns <code>[0.3, 0.7, 0.9, 1.0]</code> (up to rounding)."
+      - role: "Computes the height of each histogram bar: frequency divided by the bin width."
+        recoit: "<code>freqs</code>, the frequencies, and <code>edges</code>, the bounds."
+        renvoie: "The list of densities."
+        exemple: "<code>densities([0.3, 0.4, 0.2, 0.1], [0, 10, 20, 40, 80])</code> returns <code>[0.03, 0.04, 0.01, 0.0025]</code>."
+    exemple:
+      texte: >-
+        Two similar functions, fully solved: counting the values within a single interval, and computing the width of
+        each bin from the bounds.
+      python: |
+        def count_between(values, low, high):
+            """Number of values v such that low <= v < high."""
+            n = 0
+            for v in values:
+                if low <= v < high:      # Python accepts this double comparison
+                    n = n + 1
+            return n
+
+        def widths(edges):
+            """Width of each bin: right bound minus left bound."""
+            result = []
+            for i in range(len(edges) - 1):   # i is 0, 1, 2, ... up to the number of bins minus 1
+                result.append(edges[i + 1] - edges[i])
+            return result
+
+        print(count_between([3, 10, 12, 19.5, 20], 10, 20))   # 3
+        print(widths([0, 10, 20, 40, 80]))                     # [10, 10, 20, 40]
+      explication:
+        - "<code>low <= v < high</code> is true only if <code>v</code> is at least <code>low</code> and strictly less than <code>high</code>: 10, 12 and 19.5 count, 20 does not."
+        - "<code>len(edges)</code> is 5: there are 5 bounds, so 4 bins. <code>range(4)</code> gives 0, 1, 2 and 3."
+        - "<code>edges[i]</code> is element number <code>i</code> of the list, counting from 0: <code>edges[0]</code> is 0, <code>edges[1]</code> is 10. For <code>i = 2</code>, the width is $40 - 20 = 20$."
+    depart: |
+      def class_counts(values, edges):
+          """Counts of values in each class [edges[i], edges[i + 1])."""
+          raise NotImplementedError   # delete this line and write your computation
+
+      def cumulative(freqs):
+          """Running totals: [f1, f1 + f2, f1 + f2 + f3, ...]."""
+          raise NotImplementedError   # delete this line and write your computation
+
+      def densities(freqs, edges):
+          """Histogram heights: frequency of each class divided by its width."""
+          raise NotImplementedError   # delete this line and write your computation
+    tests:
+      - {nom: 'The times go into the right bins'}
+      - {nom: 'A right bound is excluded: 10 goes into [10 ; 20['}
+      - {nom: 'Cumulative frequencies of the 20 claims'}
+      - {nom: 'Heights of the histogram of the 20 claims'}
+    indices:
+      - "<code>class_counts</code>: for each <code>i</code> in <code>range(len(edges) - 1)</code>, add to a list the result of the counting of <code>count_between</code> with <code>edges[i]</code> and <code>edges[i + 1]</code>. You can copy the counting into your function."
+      - "<code>cumulative</code>: keep a total starting at 0; for each frequency, add it to the total, then add the total to the result list."
+      - "<code>densities</code> follows the model of <code>widths</code>, but adds <code>freqs[i] / (edges[i + 1] - edges[i])</code>."
+      - "If the test “10 goes into [10 ; 20[” fails, check your condition: <code><=</code> on the left, <code><</code> on the right."
+    solution:
+      python: |
+        def class_counts(values, edges):
+            """Counts of values in each class [edges[i], edges[i + 1])."""
+            counts = []
+            for i in range(len(edges) - 1):
+                n = 0
+                for v in values:
+                    if edges[i] <= v < edges[i + 1]:
+                        n = n + 1
+                counts.append(n)
+            return counts
+
+        def cumulative(freqs):
+            """Running totals: [f1, f1 + f2, f1 + f2 + f3, ...]."""
+            result = []
+            total = 0
+            for f in freqs:
+                total = total + f
+                result.append(total)
+            return result
+
+        def densities(freqs, edges):
+            """Histogram heights: frequency of each class divided by its width."""
+            heights = []
+            for i in range(len(freqs)):
+                heights.append(freqs[i] / (edges[i + 1] - edges[i]))
+            return heights
+      explication:
+        - "<code>class_counts</code> puts one loop inside another: for each bin, it goes through all the values. With the bounds <code>[0, 10, 20, 40, 80]</code>, 3 goes into the first bin; 10, 12 and 19.5 into the second; 20 into the third; 45 into the fourth."
+        - "<code>cumulative</code> gives $0.3$, then $0.3 + 0.4 = 0.7$, then $0.9$ and $1$. The computer may display 0.7000000000000001: the tests tolerate this rounding."
+        - "<code>densities</code> computes $0.3/10$, $0.4/10$, $0.2/20$ and $0.1/40$, that is $0.03$; $0.04$; $0.01$; $0.0025$."
+
+  - titre: "Vocabulary"
+    intro: "Tap a card: the French term and a job-interview sentence."

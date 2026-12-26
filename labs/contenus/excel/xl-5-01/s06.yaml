@@ -1,0 +1,176 @@
+# Séance 06 du module E5.01 (Tableaux croisés dynamiques), Parcours Excel (25/12/2026).
+# Suit la leçon 6 du Niveau 5 du dépôt Actu-Basics-Excel (video-production/level-5/N5-tableaux-croises/), avec des questions neuves sur la table de 8 contrats du classeur d'exemple.
+# Exemple fictif : Actu-Basics Assurance, une entreprise fictive. Les chiffres sont recalculés par tests/test_parcours_seances.py.
+id: xl-5-01/s06
+module: xl-5-01
+titre: Actualiser et lire le tableau croisé
+en: Refresh and read the PivotTable
+duree: 15
+etapes:
+- type: rappel
+  titre: Le rappel
+  minutes: 6
+  blocs:
+  - p: '<b>Définitions.</b> Contrairement à une formule, un tableau croisé dynamique ne se recalcule pas tout seul quand la source change : il faut l''<b>actualiser</b> <i>(refresh)</i>, avec le bouton Actualiser de l''onglet Analyse ou Alt + F5. <b>Actualiser tout</b> <i>(Refresh All)</i>, Ctrl + Alt + F5, met à jour tous les tableaux du classeur. La fonction <code>LIREDONNEESTABCROISDYNAMIQUE</code> <i>(GETPIVOTDATA)</i> lit une valeur du tableau en la désignant par les noms des champs, et non par une cellule.'
+  - p: 'En clair : la source doit être un tableau structuré (Ctrl + T), qui grandit tout seul quand on ajoute une ligne. Avec une plage fixe comme A1:F9, une nouvelle ligne en 10 reste dehors, même après actualisation.'
+  - p: <b>Exemple.</b> <code>=LIREDONNEESTABCROISDYNAMIQUE("Prime";A3;"Région";"Sud")</code> renvoie 3 900 €, où que la ligne Sud se trouve dans le tableau, même après un tri.
+  - note: 'Erreur fréquente : modifier la source et envoyer le tableau sans l''actualiser. Le total affiché est alors celui d''avant la modification.'
+  - sources:
+    - titre: Parcours Excel, Niveau 5, leçon 6. Actualiser et lire le tableau
+      detail: Vidéo et fiche-résumé du Niveau 5, Tableaux croisés dynamiques
+    - titre: Microsoft, créer un tableau croisé dynamique pour analyser des données
+      url: https://support.microsoft.com/fr-fr/office/cr%C3%A9er-un-tableau-crois%C3%A9-dynamique-pour-analyser-des-donn%C3%A9es-de-feuille-de-calcul-a9a84538-bfe9-40a9-a8e9-f99134456576
+      detail: Zones, calculs, actualisation
+- type: quiz
+  titre: Vérifie
+  minutes: 3
+  intro: Quatre questions. Réponds sans relire le rappel.
+  questions:
+  - q: Tu corriges une prime dans la table source. Que fait le tableau croisé ?
+    options:
+    - Il ne change qu'après Actualiser
+    - Il change tout de suite
+    - Il se supprime
+    reponse: 0
+    pourquoi:
+      rappel: Un tableau croisé garde une copie des données ; il faut l'actualiser pour relire la source.
+      formule: \text{Alt} + \text{F5}
+      exemple: Après Actualiser, le nouveau montant apparaît dans le groupe et dans le total.
+      piege: Une formule se recalcule seule ; un tableau croisé, non.
+  - q: Quel raccourci actualise tous les tableaux croisés du classeur ?
+    options:
+    - Ctrl + Alt + F5
+    - Alt + F5
+    - F9
+    reponse: 0
+    pourquoi:
+      rappel: Alt + F5 actualise le tableau sélectionné ; Ctrl + Alt + F5, Actualiser tout, les actualise tous.
+      formule: \text{Ctrl} + \text{Alt} + \text{F5}
+      exemple: Pratique quand plusieurs tableaux reposent sur la même source.
+      piege: F9 recalcule les formules, pas les tableaux croisés.
+  - q: On ajoute P-209 (Est, Santé, prime 1 800 €) à la table structurée, puis on actualise. Que renvoie <code>=LIREDONNEESTABCROISDYNAMIQUE("Prime";A3;"Région";"Est")</code> ?
+    options:
+    - 3 500 €
+    - 1 700 €
+    - 1 800 €
+    reponse: 0
+    pourquoi:
+      rappel: La fonction lit la valeur du groupe nommé, telle qu'elle est après actualisation.
+      formule: 1\,000 + 700 + 1\,800 = 3\,500
+      exemple: 'L''Est a maintenant trois contrats : P-204, P-207 et P-209.'
+      piege: 1 700 € est l'Est avant l'ajout ou sans actualisation ; 1 800 € n'est que P-209.
+  - q: Pourquoi bâtir le tableau croisé sur un tableau structuré ?
+    options:
+    - Il grandit tout seul quand on ajoute des lignes
+    - Il calcule plus vite
+    - Il trie les données
+    reponse: 0
+    pourquoi:
+      rappel: Un tableau structuré s'étend à chaque nouvelle ligne ; une plage fixe, non.
+      formule: \text{A1:F9} \to \text{A1:F10}
+      exemple: Avec un tableau structuré, P-209 entre dans le tableau croisé à la prochaine actualisation.
+      piege: 'La vitesse et le tri ne sont pas la raison : c''est l''étendue de la source qui compte.'
+- type: calcul
+  titre: À la main
+  minutes: 5
+  intro: 'Actu-Basics Assurance, une entreprise fictive, ajoute le contrat P-209 en ligne 10 de la table ci-dessous. Le tableau croisé a Région en lignes et Somme de Prime en valeurs. Donne : (1) le total général avant d''actualiser ; (2) la ligne Est après Actualiser, si la source est un tableau structuré ; (3) le total général dans ce cas ; (4) le total général après Actualiser, si la source est la plage fixe A1:F9.'
+  donnees:
+    entetes:
+    - Contrat
+    - Date
+    - Région
+    - Produit
+    - Prime (€)
+    - Sinistres (€)
+    lignes:
+    - - P-201
+      - '2026-01-15'
+      - Nord
+      - Auto
+      - 1 200
+      - '300'
+    - - P-202
+      - '2026-01-20'
+      - Sud
+      - Santé
+      - 2 400
+      - 1 000
+    - - P-203
+      - '2026-01-28'
+      - Nord
+      - Habitation
+      - '800'
+      - '0'
+    - - P-204
+      - '2026-02-05'
+      - Est
+      - Auto
+      - 1 000
+      - '600'
+    - - P-205
+      - '2026-02-12'
+      - Sud
+      - Auto
+      - 1 500
+      - '0'
+    - - P-206
+      - '2026-02-18'
+      - Nord
+      - Santé
+      - 2 000
+      - '900'
+    - - P-207
+      - '2026-03-03'
+      - Est
+      - Habitation
+      - '700'
+      - '200'
+    - - P-208
+      - '2026-03-10'
+      - Nord
+      - Auto
+      - 1 300
+      - '500'
+    - - P-209
+      - '2026-03-22'
+      - Est
+      - Santé
+      - 1 800
+      - '400'
+  champs:
+  - cle: avant
+    libelle: (1) Avant d'actualiser
+    valeur: 10900
+    tolerance: 0.5
+  - cle: est
+    libelle: (2) Est, tableau structuré
+    valeur: 3500
+    tolerance: 0.5
+  - cle: total
+    libelle: (3) Total, tableau structuré
+    valeur: 12700
+    tolerance: 0.5
+  - cle: plage
+    libelle: (4) Total, plage fixe
+    valeur: 10900
+    tolerance: 0.5
+  solution: '(1) Sans actualisation, le tableau garde l''ancienne source : $10\,900$ €. $\quad$ (2) Est : $1\,000 + 700 + 1\,800 = 3\,500$ €.
+
+    (3) $10\,900 + 1\,800 = 12\,700$ €. $\quad$ (4) La plage A1:F9 s''arrête à la ligne 9 : P-209 reste dehors et le total reste $10\,900$ €.'
+- type: vocabulaire
+  titre: Vocabulaire anglais
+  minutes: 1
+  intro: 'Clique sur une carte : le terme anglais et une phrase d''entretien d''embauche.'
+  cartes:
+  - - Actualiser
+    - refresh
+    - I refreshed the PivotTable after updating the claims.
+  - - Actualiser tout
+    - Refresh All
+    - Refresh All updates every table in the workbook.
+  - - LIREDONNEESTABCROISDYNAMIQUE
+    - GETPIVOTDATA
+    - GETPIVOTDATA reads the East total, wherever it sits.
+  - - Source de données
+    - data source
+    - The data source is a structured table, so new rows are included.

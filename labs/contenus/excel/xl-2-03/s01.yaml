@@ -1,0 +1,284 @@
+# Séance 1 du module E2.03 (NB et NBVAL), Parcours Excel (JG, 24/12/2026).
+# Suit la leçon 3 du Niveau 2 du dépôt Actu-Basics-Excel (video-production/level-2/N2-formules-essentielles/lecon-3-fr.yaml), avec des chiffres neufs.
+# Exemple fictif : Actu-Basics Assurance, une entreprise fictive. Les chiffres sont recalculés par tests/test_parcours_seances.py.
+# Fiche autonome tirée de la leçon vidéo (JG, 25/12/2026 : le site Excel migré dans Actu-Basics). La vidéo du niveau 2 sera ajoutée dès sa sortie.
+id: xl-2-03/s01
+module: xl-2-03
+titre: 'Compter des cellules : NB et NBVAL'
+en: 'Counting cells: COUNT and COUNTA'
+duree: 15
+fiche:
+  statut: prete
+  vue_ensemble:
+    question: Combien de cellules contiennent un nombre, et combien sont remplies ?
+    pourquoi: En clair, ces deux fonctions répondent à deux questions différentes. NB répond à la question, combien de nombres ? NBVAL répond à la question, combien de cases remplies ? Et le nombre de cases vides s'obtient par différence.
+    objectifs:
+    - 'Définir : Compter des cellules, sans rien additionner.'
+    - Refaire seul l'exemple 1 · NB et NBVAL sur la même plage.
+    - Refaire seul l'exemple 2 · Un taux de saisie.
+    - 'Éviter l''erreur fréquente : Un nombre stocké comme du texte.'
+    prerequis:
+    - 'Niveau 1 : saisir des nombres, écrire une formule qui commence par = et la recopier.'
+    - 'Leçon 2 du Niveau 2 : SOMME, MOYENNE, MIN et MAX.'
+    carte:
+    - NB compte les nombres, NBVAL les cases remplies
+    - Les dates comptent comme des nombres
+    - Cases vides = total − NBVAL
+    - Un nombre aligné à gauche est peut-être du texte
+    duree_minutes: 25
+  cours_complet:
+    sections:
+    - titre: Définition · Compter des cellules, sans rien additionner
+      contenu: 'La fonction NB compte les cellules d''une plage qui contiennent un nombre. Les dates comptent aussi, car Excel les enregistre comme des nombres. La fonction NBVAL compte les cellules non vides, quel que soit leur contenu. Un nombre, une date ou un texte, NBVAL les compte tous. À l''écran : =NB(plage) compte les cellules qui contiennent un nombre ; =NBVAL(plage) compte les cellules non vides ; Nombres, dates, textes : NBVAL les compte tous.'
+    - titre: En clair · Deux questions différentes
+      contenu: 'En clair, ces deux fonctions répondent à deux questions différentes. NB répond à la question, combien de nombres ? NBVAL répond à la question, combien de cases remplies ? Et le nombre de cases vides s''obtient par différence. À l''écran : NB · combien de nombres ? ; NBVAL · combien de cases remplies ? ; Cases vides = total des cases − NBVAL.'
+    - titre: Erreur fréquente · Un nombre stocké comme du texte
+      contenu: 'Cellules (colonnes A à D), ligne par ligne — 1 : Conseiller · Contrats · Indicateur · Résultat / 2 : Awa · 12 · Nombres / 3 : Bruno · 8 / 4 : Chloé · 15 / 5 : Daniel · ''6 / 6 : Emma · 10 / 7 : Farid · 9. En D2, on écrit =NB(B2:B7). ''6 est un texte, aligné à gauche. Converti en nombre, il est compté. Résultat : NB = 6. Alors NB compte bien six ventes.'
+    - titre: À retenir · NB compte les nombres, NBVAL les cases remplies
+      contenu: 'NB compte les cellules qui contiennent un nombre, et les dates en font partie. NBVAL compte toutes les cellules non vides. Le nombre de cases vides s''obtient par différence. Et un nombre aligné à gauche est peut-être un texte, que NB ne compte pas. À l''écran : Les dates comptent comme des nombres ; Cases vides = total − NBVAL ; Un nombre aligné à gauche est peut-être du texte.'
+  methodes:
+    methodes:
+    - titre: Méthode · NB et NBVAL
+      quand_utiliser: Compter des cellules, sans rien additionner.
+      etapes:
+      - =NB(plage) compte les cellules qui contiennent un nombre
+      - =NBVAL(plage) compte les cellules non vides
+      - 'Nombres, dates, textes : NBVAL les compte tous'
+      controles:
+      - Les dates comptent comme des nombres
+      - Cases vides = total − NBVAL
+      - Un nombre aligné à gauche est peut-être du texte
+      erreurs:
+      - 'Un nombre stocké comme du texte : '
+  exemples_guides:
+    exemples:
+    - titre: Exemple 1 · NB et NBVAL sur la même plage
+      enonce: 'La plage B2:B7 contient les contrats de six conseillers. En D2, on écrit =NB(B2:B7). Cellules (colonnes A à D), ligne par ligne — 1 : Conseiller · Contrats · Indicateur · Résultat / 2 : Awa · 12 · Nombres / 3 : Bruno · 8 · Non vides / 4 : Chloé · en congé · Vides / 5 : Daniel · 6 / 6 : Emma / 7 : Farid · 9.'
+      raisonnement:
+      - On écrit =NB(B2:B7).
+      - 'Nombres : 12, 8, 6 et 9, soit 4.'
+      - En D3, on écrit =NBVAL(B2:B7).
+      - 'Non vides : 4 nombres + 1 texte = 5.'
+      - En D4, on écrit =6-D3.
+      - 'Vides : 6 − 5 = 1 (Emma).'
+      resultat: NB = 4 · NBVAL = 5 · 1 vide
+      interpretation: Cette fois, le texte compte aussi, ce qui fait cinq cellules non vides.
+      controles:
+      - Cette fois, le texte compte aussi, ce qui fait cinq cellules non vides.
+    - titre: Exemple 2 · Un taux de saisie
+      enonce: 'Combien de conseillers compte l''équipe ? En D2, on écrit =NBVAL(A2:A7). Cellules (colonnes A à D), ligne par ligne — 1 : Conseiller · Contrats · Indicateur · Résultat / 2 : Awa · 12 · Conseillers / 3 : Bruno · 8 · Saisis / 4 : Chloé · en congé · Taux de saisie / 5 : Daniel · 6 / 6 : Emma / 7 : Farid · 9.'
+      raisonnement:
+      - On écrit =NBVAL(A2:A7).
+      - Six noms en colonne A, donc 6 conseillers.
+      - En D3, on écrit =NB(B2:B7).
+      - En D4, on écrit =D3/D2.
+      - 4 ÷ 6 = 0,666… soit 66,7 %.
+      resultat: 4 saisies sur 6 = 66,7 %
+      interpretation: Au format pourcentage, Excel affiche 66,7 pour cent.
+      controles:
+      - Au format pourcentage, Excel affiche 66,7 pour cent.
+  exercices_corriges:
+    exercices:
+    - titre: Exercice 3 · NB et NBVAL
+      niveau: fondamental
+      enonce: 'La plage B2:B7 contient des nombres, un texte qui signifie non communiqué, une case vide et un douze saisi avec une apostrophe. Que renvoient =NB(B2:B7) et =NBVAL(B2:B7) ? Cellules (colonnes A à C), ligne par ligne — 1 : Agence · Contrats / 2 : Nord · 25 · =NB(B2:B7) / 3 : Sud · n.c. / 4 : Est · 18 · =NBVAL(B2:B7) / 5 : Ouest / 6 : Centre · 30 / 7 : Port · ''12.'
+      corrige:
+      - 'Nombres : 25, 18 et 30, soit NB = 3.'
+      - '''12 est un texte, NB l''ignore.'
+      - 'Remplies : 6 − 1 vide = 5, soit NBVAL = 5.'
+      - 'Résultat : NB = 3 · NBVAL = 5.'
+      feedback: NBVAL compte toutes les cases remplies.
+    - titre: Trouve l'erreur · Un nombre stocké comme du texte
+      niveau: intermediaire
+      enonce: 'Cellules (colonnes A à D), ligne par ligne — 1 : Conseiller · Contrats · Indicateur · Résultat / 2 : Awa · 12 · Nombres / 3 : Bruno · 8 / 4 : Chloé · 15 / 5 : Daniel · ''6 / 6 : Emma · 10 / 7 : Farid · 9. Que renvoie =NB(B2:B7), et pourquoi est-ce faux ? Donne la formule juste.'
+      corrige:
+      - En D2, on écrit =NB(B2:B7).
+      - '''6 est un texte, aligné à gauche.'
+      - Converti en nombre, il est compté.
+      - 'Résultat : NB = 6.'
+      feedback: Alors NB compte bien six ventes.
+  applications_labs:
+    applications:
+    - titre: Projet du Niveau 2 · Le tableau de suivi de l'équipe Sud
+      contexte: Place au projet du Niveau 2, un tableau de suivi fictif pour l'équipe Sud d'Actu-Basics Assurance. L'objectif, dix contrats, est en B8. Calcule d'abord les totaux de la ligne 7. Puis, en colonne D, affiche 1 si l'objectif est atteint, et 0 sinon. En colonne E, calcule la part de chaque conseiller dans le total des primes. Enfin, combien de conseillers atteignent l'objectif ? Écris des formules que l'on peut recopier.
+      objectif: Réunir toutes les leçons du Niveau 2 dans un seul tableau, avec des formules que l'on peut recopier.
+      outils:
+      - excel
+      entrees:
+      - 'Cellules (colonnes A à E), ligne par ligne — 1 : Conseiller · Contrats · Primes · Atteint · Part / 2 : Gaël · 11 · 3 300 € / 3 : Hana · 7 · 2 100 € / 4 : Ilan · 14 · 4 200 € / 5 : Jade · 10 · 3 000 € / 6 : Kofi · 8 · 2 400 € / 7 : Total / 8 : Objectif · 10.'
+      hypotheses:
+      - Données fictives d'Actu-Basics Assurance, une entreprise fictive.
+      procedure:
+      - On écrit =SOMME(B2:B6).
+      - En D2, on écrit =SI(B2>=$B$8;1;0), recopiée sur D2:D6.
+      - En D5, on écrit =SI(B5>=$B$8;1;0).
+      - En E2, on écrit =C2/$C$7, recopiée sur E2:E6.
+      - En D7, on écrit =SOMME(D2:D6).
+      sorties:
+      - 50 contrats · 15 000 € · 3 objectifs atteints
+      validation:
+      - 'Contrats : 11 + 7 + 14 + 10 + 8 = 50  ·  primes : 15 000 €.'
+      - 'Jade : 10 ≥ 10, donc 1 (frontière incluse).'
+      - 'Gaël : 3 300 ÷ 15 000 = 22 %.'
+      limites:
+      - Le projet suppose les leçons du Niveau 2 faites dans l'ordre.
+  synthese_references:
+    memo:
+    - NB compte les cellules qui contiennent un nombre, et les dates en font partie.
+    - NBVAL compte toutes les cellules non vides.
+    - Le nombre de cases vides s'obtient par différence.
+    - Et un nombre aligné à gauche est peut-être un texte, que NB ne compte pas.
+    glossaire:
+    - terme_fr: NB
+      terme_en: COUNT
+      definition: Compte les cellules qui contiennent un nombre, dates comprises.
+    - terme_fr: NBVAL
+      terme_en: COUNTA
+      definition: Compte les cellules non vides, quel que soit leur contenu.
+    - terme_fr: Nombre stocké comme texte
+      terme_en: Number stored as text
+      definition: Valeur qui ressemble à un nombre mais que NB ne compte pas.
+    maitrise:
+    - Je refais seul les exemples et l'exercice de la leçon « NB et NBVAL », et j'explique son erreur fréquente.
+    references:
+    - titre: 'Parcours Excel, Niveau 2 (Formules essentielles), leçon 3 : NB et NBVAL'
+      detail: Vidéo du cours complet du Niveau 2, avec ses exercices corrigés et son projet
+    - titre: Microsoft, aide d'Excel
+      detail: Documentation officielle de Microsoft sur les fonctions et les commandes d'Excel
+      url: https://support.microsoft.com/excel
+etapes:
+- type: rappel
+  titre: Le rappel
+  minutes: 6
+  blocs:
+  - p: '<b>Définitions.</b> <code>=NB(plage)</code> compte les cellules de la plage qui contiennent un <b>nombre</b> ; les dates en font partie, car Excel les enregistre comme des nombres. <code>=NBVAL(plage)</code> compte les cellules <b>non vides</b>, quel que soit leur contenu : nombre, date ou texte. Ni l''une ni l''autre n''additionne quoi que ce soit.'
+  - formule: '\text{cellules vides} = \text{nombre de cellules de la plage} - \text{NBVAL}
+
+      '
+  - p: 'En clair : NB répond à « combien de nombres ? », NBVAL à « combien de cases remplies ? ». La différence NBVAL − NB donne le nombre de cellules qui contiennent du texte. Sur B2:B7 (6 cellules) avec 12, 8, « en congé », une cellule vide, 6 et 9 : <code>=NB(B2:B7)</code> donne 4, <code>=NBVAL(B2:B7)</code> donne 5, et il reste $6 - 5 = 1$ cellule vide.'
+  - p: <b>Un zéro est un nombre.</b> Une cellule qui contient 0 est comptée par NB et par NBVAL ; une cellule vide n'est comptée par aucune des deux.
+  - note: 'Erreur fréquente : un nombre stocké comme du texte. Saisi avec une apostrophe (<code>''18</code>) ou importé d''un autre logiciel, il s''aligne à gauche, NB l''ignore et SOMME aussi. Quand NB compte moins de valeurs que prévu, cherche les nombres alignés à gauche.'
+  - sources:
+    - titre: Fiche autonome de la leçon 3
+      detail: 'Bouton « Fiche » en haut de la séance : le cours complet, la méthode, les exemples guidés et les exercices corrigés'
+    - titre: Microsoft, aide de la fonction NBVAL
+      url: https://support.microsoft.com/fr-fr/office/nbval-nbval-fonction-7dc98875-d5c1-46f1-9a82-53f3219e2509
+      detail: NBVAL compte les cellules qui ne sont pas vides
+- type: quiz
+  titre: Vérifie
+  minutes: 3
+  intro: Quatre questions. Réponds sans relire le rappel.
+  questions:
+  - q: B2:B6 contient 4, « congé », une cellule vide, 7 et 3. Que renvoie <code>=NB(B2:B6)</code> ?
+    options:
+    - '3'
+    - '4'
+    - '5'
+    reponse: 0
+    pourquoi:
+      rappel: NB ne compte que les cellules qui contiennent un nombre.
+      formule: \text{nombres :}\ 4,\ 7,\ 3
+      exemple: Trois nombres, donc 3 ; le texte et la cellule vide ne comptent pas.
+      piege: '4 compte aussi le texte : c''est NBVAL.'
+  - q: Même plage. Que renvoie <code>=NBVAL(B2:B6)</code> ?
+    options:
+    - '3'
+    - '5'
+    - '4'
+    reponse: 2
+    pourquoi:
+      rappel: NBVAL compte toutes les cellules non vides.
+      formule: 5 - 1
+      exemple: '5 cellules, dont une vide : $5 - 1 = 4$.'
+      piege: 5 compte la cellule vide ; 3 oublie le texte.
+  - q: Une cellule contient la date 15/12/2026. NB la compte-t-il ?
+    options:
+    - Non, c'est du texte
+    - Oui, une date est un nombre pour Excel
+    - Seulement si on la met en gras
+    reponse: 1
+    pourquoi:
+      rappel: Excel enregistre une date comme un nombre de jours ; seul le format l'affiche comme une date.
+      formule: \text{date} = \text{nombre}
+      exemple: 'Passe la cellule au format Standard : un grand nombre entier apparaît.'
+      piege: Une date bien saisie s'aligne à droite, comme un nombre ; une « date » alignée à gauche est du texte.
+  - q: Les 6 ventes de la colonne sont saisies, mais <code>=NB(C2:C7)</code> renvoie 5. Pourquoi ?
+    options:
+    - Une cellule est vide
+    - Un nombre est stocké comme du texte
+    - NB ignore les zéros
+    reponse: 1
+    pourquoi:
+      rappel: 'Un nombre saisi avec une apostrophe ou importé peut être du texte : NB l''ignore.'
+      formule: \text{NBVAL} - \text{NB} = 6 - 5 = 1
+      exemple: '<code>=NBVAL(C2:C7)</code> renvoie 6 : une cellule est remplie par du texte. Elle est alignée à gauche.'
+      piege: Les 6 ventes sont saisies, donc aucune cellule n'est vide ; et NB compte bien les zéros.
+- type: calcul
+  titre: À la main
+  minutes: 5
+  intro: Actu-Basics Assurance, une entreprise fictive, note les contrats signés par huit conseillers en B2:B9. Donne le résultat de <code>=NB(B2:B9)</code> et de <code>=NBVAL(B2:B9)</code>, le nombre de cellules vides et le nombre de cellules qui contiennent du texte.
+  donnees:
+    entetes:
+    - Cellule
+    - B2
+    - B3
+    - B4
+    - B5
+    - B6
+    - B7
+    - B8
+    - B9
+    lignes:
+    - - Contenu
+      - '15'
+      - absent
+      - (vide)
+      - '22'
+      - '0'
+      - '''18 (texte)'
+      - 10/12/2026
+      - '31'
+  champs:
+  - cle: nb
+    libelle: =NB
+    valeur: 5.0
+    tolerance: 0.005
+  - cle: nbval
+    libelle: =NBVAL
+    valeur: 7.0
+    tolerance: 0.005
+  - cle: vides
+    libelle: Cellules vides
+    valeur: 1.0
+    tolerance: 0.005
+  - cle: textes
+    libelle: Cellules de texte
+    valeur: 2.0
+    tolerance: 0.005
+  solution: 'NB : 15, 22, 0, la date et 31 sont des nombres, soit 5. $\quad$ NBVAL : toutes les cellules sauf B4, soit $8 - 1 = 7$.
+
+    Vides : $8 - 7 = 1$ (B4). $\quad$ Texte : $7 - 5 = 2$, « absent » et <code>''18</code>.
+
+    Piège : <code>''18</code> ressemble à un nombre mais c''est du texte ; il faut le convertir pour que NB et SOMME le prennent en compte.
+
+    '
+- type: vocabulaire
+  titre: Vocabulary
+  minutes: 1
+  intro: 'Clique sur une carte : le nom anglais de la fonction et une phrase d''entretien d''embauche.'
+  cartes:
+  - - NB
+    - COUNT
+    - COUNT only counts cells that hold a number.
+  - - NBVAL
+    - COUNTA
+    - COUNTA counts every cell that is not empty, text included.
+  - - Cellule non vide
+    - non-empty cell
+    - COUNTA minus COUNT gives the number of text cells.
+  - - Nombre stocké comme texte
+    - number stored as text
+    - The import left numbers stored as text, so COUNT missed one.
+  - - Date
+    - date
+    - A date is a number for Excel, so COUNT includes it.

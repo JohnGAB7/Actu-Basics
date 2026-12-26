@@ -1,0 +1,452 @@
+# English texts for session P01.01. Numbers, answers and tests live in contenus/probabilites/proba-01/s01.yaml.
+titre: "Sample spaces, events and the definition of probability"
+
+fiche:
+  vue_ensemble:
+    question: "Before computing a probability, how do you write down exactly what can happen, and what rules must a number follow to be a probability?"
+    pourquoi: "All of insurance rests on uncertain events: a claim within the year, a death before 65, an amount above a threshold. Before putting numbers on them, an actuary writes the sample space and the events without ambiguity; a mistake at this step (forgotten outcomes, outcomes counted twice, cases that are not equally likely) spoils every calculation that follows. SOA Exam P starts with these foundations: sample spaces, events, the complement rule and equally likely outcomes."
+    objectifs:
+      - "Write the sample space $\\Omega$ of a random experiment and identify its outcomes."
+      - "Turn a sentence into an event, and form the complement, the intersection and the union of events."
+      - "Check that a probability distribution on a finite sample space is valid, and find a missing probability."
+      - "Use the complement rule, especially for \"at least one\"."
+      - "Compute a probability with equally likely outcomes, after checking that they are."
+    prerequis:
+      - "Fractions and decimals: add, subtract, simplify."
+      - "The idea of a set and of a list of elements between braces."
+      - "No programming knowledge: the coding exercise starts with a user guide."
+    carte:
+      - "What can happen? The sample space and its outcomes."
+      - "What are we watching for? An event, a subset of the sample space."
+      - "How do we combine? Complement, \"and\", \"or\"."
+      - "Which numbers? A probability distribution: non-negative, summing to 1."
+      - "How do we compute fast? The complement, and counting when outcomes are alike."
+  cours_complet:
+    sections:
+      - titre: "1. Random experiment, outcomes and sample space"
+        contenu: "Definitions. A random experiment is an experiment whose possible results are all known, without knowing which one will occur. Each possible result is an outcome, written $\\omega$. The sample space $\\Omega$ is the set of all outcomes. An outcome must describe the result completely: with two distinct coins, \"heads on the first, tails on the second\" ($HT$) and \"tails then heads\" ($TH$) are two different outcomes. In plain words: the sample space is the full list of what can happen, each case exactly once."
+        formules:
+          - formule: "\\Omega = \\{\\text{HH}, \\text{HT}, \\text{TH}, \\text{TT}\\}, \\qquad \\operatorname{card}(\\Omega) = 2 \\times 2 = 4"
+            explication: "Two coins: 2 results for the first and, for each of them, 2 for the second, so 4 outcomes. $\\operatorname{card}$ means the number of elements of a set."
+      - titre: "2. Events and operations"
+        contenu: "Definitions. An event is a subset of $\\Omega$; it occurs if the outcome obtained belongs to it. $\\Omega$ is the certain event, $\\varnothing$ the impossible event. The complement $\\bar{A}$ contains the outcomes of $\\Omega$ that are not in $A$. The intersection $A \\cap B$ (\"$A$ and $B$\") contains the common outcomes. The union $A \\cup B$ (\"$A$ or $B$\") contains the outcomes of one, the other or both. $A$ and $B$ are mutually exclusive if $A \\cap B = \\varnothing$: they cannot happen together. In plain words: \"and\" keeps what is shared, \"or\" gathers everything, \"not\" takes the rest."
+        formules:
+          - explication: "Die: $A$ = \"at least 4\" $= \\{4, 5, 6\\}$, so $\\bar{A} = \\{1, 2, 3\\}$. $A$ and $\\bar{A}$ do not overlap and, together, cover the whole die."
+      - titre: "3. Probability distribution on a finite sample space"
+        contenu: "Definition. On a finite sample space $\\Omega = \\{\\omega_1, \\dots, \\omega_n\\}$, a probability distribution gives each outcome $\\omega_i$ a number $p_i$ under two conditions: $p_i \\geq 0$ and $p_1 + \\dots + p_n = 1$. The probability of an event $A$ is the sum of the $p_i$ of the outcomes in $A$. Consequences: $P(\\Omega) = 1$, $P(\\varnothing) = 0$, $0 \\le P(A) \\le 1$, and if $A$ and $B$ are mutually exclusive, $P(A \\cup B) = P(A) + P(B)$, because each outcome of the union is counted only once. In plain words: a total of 1 is shared out among the outcomes, and an event receives the share of its outcomes."
+        formules:
+          - explication: "\"By hand\" step: $0.55 + 0.30 + c + 0.04 = 1$ gives $c = 0.11$. $P(\\text{1 or 2 claims}) = 0.30 + 0.11 = 0.41$."
+      - titre: "4. The complement rule"
+        contenu: "Property. For every event $A$, $P(\\bar{A}) = 1 - P(A)$. Proof: $A$ and $\\bar{A}$ are mutually exclusive (section 2), so, by section 3, $P(A \\cup \\bar{A}) = P(A) + P(\\bar{A})$; and $A \\cup \\bar{A} = \\Omega$ with $P(\\Omega) = 1$. Use: whenever a problem says \"at least one\", the complement is \"none\", often much simpler to compute. In plain words: what does not happen is everything else."
+        formules:
+          - explication: "At least one claim: complement of \"no claim\", so $1 - 0.55 = 0.45$, without adding $0.30 + 0.11 + 0.04$."
+      - titre: "5. Equally likely outcomes"
+        contenu: "Definition. The $n$ outcomes of $\\Omega$ are equally likely if they all have the same probability, which is then $1/n$ (the sum is 1). In that case only, $P(A) = \\frac{\\operatorname{card}(A)}{\\operatorname{card}(\\Omega)}$: \"favourable cases over possible cases\". Proof: $P(A)$ is the sum of $\\operatorname{card}(A)$ terms equal to $1/n$. Trap: you must choose a sample space whose outcomes are alike. With two dice, the 36 pairs $(i, j)$ are equally likely, but the 11 sums from 2 to 12 are not. In plain words: only count cases that have the same chance."
+        formules:
+          - formule: "P(A) = \\frac{\\operatorname{card}(A)}{\\operatorname{card}(\\Omega)} \\quad \\text{(equally likely outcomes)}"
+            explication: "Two dice, sum 7: pairs $(1, 6), (2, 5), (3, 4), (4, 3), (5, 2), (6, 1)$, so $6/36 = 1/6$. Sum 12: only $(6, 6)$, so $1/36$, not $1/11$."
+  methodes:
+    methodes:
+      - titre: "Write the sample space of an experiment"
+        quand_utiliser: "At the start of every probability exercise."
+        etapes:
+          - "Describe what an outcome is: which elements, in which order."
+          - "List the outcomes, or count them with a product when the experiment has several stages."
+          - "Check that no outcome is forgotten or counted twice."
+        controles:
+          - "Two coins: 4 outcomes; one die: 6; two dice: 36."
+        erreurs:
+          - "Merging $HT$ and $TH$ into a single outcome."
+      - titre: "Check or complete a probability distribution"
+        quand_utiliser: "When a table gives probabilities, one of which is missing or looks suspicious."
+        etapes:
+          - "Check that each probability is between 0 and 1."
+          - "Add them up: the sum must be 1."
+          - "If a value is missing, set it to 1 minus the sum of the others."
+        controles:
+          - "The value found is non-negative."
+        erreurs:
+          - "Sharing the remainder among all outcomes instead of the remaining ones."
+      - titre: "Compute \"at least one\" through the complement"
+        quand_utiliser: "When the problem says \"at least one\", \"at least once\"."
+        etapes:
+          - "Write the complement: \"none\"."
+          - "Compute $P(\\text{none})$."
+          - "Conclude: $P(\\text{at least one}) = 1 - P(\\text{none})$."
+        controles:
+          - "The result is between 0 and 1."
+        erreurs:
+          - "Taking \"exactly one\" as the complement of \"none\"."
+      - titre: "Count equally likely cases"
+        quand_utiliser: "When the experiment is symmetric: a die, a coin, a random draw."
+        etapes:
+          - "Choose a sample space of equally likely outcomes (the pairs for two dice)."
+          - "Count the outcomes of the event."
+          - "Divide by the total number of outcomes."
+        controles:
+          - "The probabilities of all outcomes sum to 1."
+        erreurs:
+          - "Treating the sums of two dice as equally likely."
+  exemples_guides:
+    exemples:
+      - titre: "Example 1 · The sample space of two coins"
+        enonce: "Two distinct coins are tossed. Write the sample space, then the events $A$ = \"at least one head\" and $B$ = \"both coins the same\", their complements and their intersection."
+        raisonnement:
+          - "$\\Omega = \\{HH, HT, TH, TT\\}$, 4 outcomes."
+          - "$A = \\{HH, HT, TH\\}$; its complement is $\\bar{A} = \\{TT\\}$ (\"no head\")."
+          - "$B = \\{HH, TT\\}$; $\\bar{B} = \\{HT, TH\\}$."
+          - "$A \\cap B = \\{HH\\}$."
+        resultat: "$\\Omega$ has 4 outcomes; $A \\cap B = \\{HH\\}$."
+        interpretation: "Writing the outcomes one by one avoids confusing $HT$ and $TH$."
+        controles:
+          - "$A$ and $\\bar{A}$ together give all 4 outcomes."
+      - titre: "Example 2 · A loaded die"
+        enonce: "A die is loaded: $P(6) = 0.4$ and the other five faces have the same probability $p$. Compute $p$, then the probability of an even number."
+        raisonnement:
+          - "Sum equal to 1: $5p + 0.4 = 1$, so $5p = 0.6$ and $p = 0.12$."
+          - "Even $= \\{2, 4, 6\\}$: $P = 0.12 + 0.12 + 0.4 = 0.64$."
+        resultat: "$p = 0.12$; $P(\\text{even}) = 0.64$."
+        interpretation: "The loaded die is not equally likely: add the probabilities of the outcomes instead of counting."
+        controles:
+          - "$5 \\times 0.12 + 0.4 = 1$."
+      - titre: "Example 3 · The sum of two dice"
+        enonce: "Two fair dice are rolled. Compute the probability that the sum is 7, then that it is at least 3."
+        raisonnement:
+          - "Equally likely sample space: the 36 pairs $(i, j)$, $i$ and $j$ from 1 to 6."
+          - "Sum 7: $(1, 6), (2, 5), (3, 4), (4, 3), (5, 2), (6, 1)$, so 6 pairs: $6/36 = 1/6$."
+          - "At least 3: the complement is \"sum equal to 2\", only $(1, 1)$: $1/36$."
+          - "So $P(\\text{sum} \\geq 3) = 1 - 1/36 = 35/36$."
+        resultat: "$P(\\text{sum} = 7) = 1/6$; $P(\\text{sum} \\geq 3) = 35/36$."
+        interpretation: "The complement saves counting 35 pairs one by one."
+        controles:
+          - "$35/36 \\approx 0.972$ is indeed between 0 and 1."
+  exercices_corriges:
+    exercices:
+      - titre: "Exercise 1 · Sample space and complement"
+        enonce: "A fair die is rolled. Let $A$ = \"even number\" and $B$ = \"at least 5\". Write $A$, $B$, $\\bar{B}$, $A \\cap B$ and $A \\cup B$."
+        corrige:
+          - "$A = \\{2, 4, 6\\}$; $B = \\{5, 6\\}$; $\\bar{B} = \\{1, 2, 3, 4\\}$."
+          - "$A \\cap B = \\{6\\}$; $A \\cup B = \\{2, 4, 5, 6\\}$."
+        feedback: "In the union, 6 appears only once even though it is in both $A$ and $B$."
+      - titre: "Exercise 2 · Complete a distribution"
+        enonce: "The number of claims on a policy is 0, 1, 2 or 3 with probabilities $0.7$; $0.2$; $q$; $0.02$. Compute $q$, then the probability of at least one claim."
+        corrige:
+          - "$q = 1 - 0.7 - 0.2 - 0.02 = 0.08$."
+          - "At least one: $1 - 0.7 = 0.3$."
+        feedback: "Check: $0.2 + 0.08 + 0.02 = 0.3$, the same result by direct addition."
+      - titre: "Exercise 3 · Equally likely or not?"
+        enonce: "Two coins are tossed. A student says: \"there are three cases, two heads, two tails or one of each, so $P(\\text{one of each}) = 1/3$\". Correct them."
+        corrige:
+          - "The three cases are not equally likely. The equally likely sample space is $\\{HH, HT, TH, TT\\}$."
+          - "\"One of each\" $= \\{HT, TH\\}$: $P = 2/4 = 1/2$."
+        feedback: "Before \"favourable over possible\", check that the cases are alike."
+      - titre: "Exercise 4 · Sum of two dice"
+        enonce: "Two fair dice are rolled. Compute $P(\\text{sum} = 8)$ and $P(\\text{sum} \\le 10)$."
+        corrige:
+          - "Sum 8: $(2, 6), (3, 5), (4, 4), (5, 3), (6, 2)$, so $5/36$."
+          - "Complement of \"at most 10\": sum 11 or 12, that is $(5, 6), (6, 5), (6, 6)$, 3 pairs."
+          - "$P(\\text{sum} \\le 10) = 1 - 3/36 = 33/36 = 11/12$."
+        feedback: "3 pairs to count instead of 33: the complement saves time."
+      - titre: "Exercise 5 · Exam style: a claim distribution"
+        enonce: "For a policy of Actu-Basics Insurance, a fictitious company, the annual number of claims $N$ satisfies $P(N = k) = c \\times (0.5)^k$ for $k = 0, 1, 2, 3$, and $P(N = k) = 0$ beyond. a) Compute $c$. b) Compute $P(N \\geq 1)$. c) Compute $P(N = 1 \\text{ or } N = 2)$."
+        corrige:
+          - "a) Sum equal to 1: $c \\times (1 + 0.5 + 0.25 + 0.125) = c \\times 1.875 = 1$, so $c = 1/1.875 = 8/15 \\approx 0.5333$."
+          - "b) $P(N \\geq 1) = 1 - P(N = 0) = 1 - 8/15 = 7/15 \\approx 0.4667$."
+          - "c) Mutually exclusive outcomes: $P = \\frac{8}{15} \\times 0.5 + \\frac{8}{15} \\times 0.25 = \\frac{4}{15} + \\frac{2}{15} = \\frac{6}{15} = 0.4$."
+        feedback: "The \"sum equal to 1\" condition pins down the constant: a constant reflex in Exam P."
+  applications_labs:
+    applications:
+      - titre: "Check a claim distribution supplied by a colleague"
+        contexte: "Actu-Basics Insurance, a fictitious company, receives a table of the number of claims per policy with one probability missing."
+        objectif: "Complete the distribution, check its validity and compute \"at least one\" and \"at most one\", by hand, in Excel, then in Python."
+        entrees:
+          - "Probabilities of 0, 1, 2, 3 claims: $0.55$; $0.30$; $c$; $0.04$."
+        hypotheses:
+          - "A policy has at most 3 claims in the year."
+        procedure:
+          - "By hand: redo the \"By hand\" step."
+          - "In Excel, probabilities in B2:B5 with the missing cell =1-SUM(B2,B3,B5); at least one =1-B2."
+          - |
+            ```python
+            law = [0.55, 0.30, None, 0.04]
+            c = 1 - sum(p for p in law if p is not None)
+            law[2] = c
+            print(round(c, 2), round(1 - law[0], 2), round(law[0] + law[1], 2))
+            ```
+        sorties:
+          - "$c = 0.11$; at least one: $0.45$; at most one: $0.85$."
+        validation:
+          - "All probabilities are non-negative and they sum to 1."
+        limites:
+          - "The distribution is given; estimating it from data is the subject of the Statistics path."
+      - titre: "Simulate 1,000 rolls to see the definition at work"
+        contexte: "The video simulates 1,000 die rolls; we repeat the experiment to watch the frequencies approach $1/6$."
+        objectif: "Compare the observed frequency of each face with its probability."
+        entrees:
+          - "A fair die, 1,000 rolls."
+        hypotheses:
+          - "The rolls are random, with no link between them."
+        procedure:
+          - "In Excel: =RANDBETWEEN(1, 6) on 1,000 rows, then =COUNTIF(A:A,1)/1000 for each face."
+          - "In Python: <code>import random</code>, then <code>[random.randint(1, 6) for _ in range(1000)]</code> and count each face."
+        sorties:
+          - "Six frequencies close to $0.167$, without being exactly equal."
+        validation:
+          - "The six frequencies sum to 1."
+        limites:
+          - "An observed frequency is not a probability: it varies from one simulation to the next."
+  synthese_references:
+    memo:
+      - "Sample space $\\Omega$: all outcomes, each once; an event is a subset of $\\Omega$."
+      - "Complement, intersection (\"and\"), union (\"or\"); mutually exclusive if $A \\cap B = \\varnothing$."
+      - "Finite distribution: $p_i \\geq 0$, sum 1; $P(A)$ = sum of the $p_i$ in $A$."
+      - "$P(\\bar{A}) = 1 - P(A)$: the reflex for \"at least one\"."
+      - "Equally likely outcomes only: $P(A) = \\operatorname{card}(A)/\\operatorname{card}(\\Omega)$."
+    glossaire:
+      - {definition: "An experiment whose possible results are known, without knowing which one will occur."}
+      - {definition: "One possible result of the experiment."}
+      - {definition: "The set of all outcomes."}
+      - {definition: "A subset of the sample space."}
+      - {definition: "The outcomes of the sample space that are not in the event."}
+      - {definition: "Events with no outcome in common."}
+      - {definition: "Non-negative numbers summing to 1, assigned to the outcomes."}
+      - {definition: "Said of outcomes that all have the same probability."}
+    maitrise:
+      - "I can write the sample space of an experiment with no omission and no duplicate."
+      - "I can form the complement, the intersection and the union of events."
+      - "I can check and complete a finite probability distribution."
+      - "I can compute \"at least one\" through the complement."
+      - "I know when \"favourable over possible\" applies, and when it does not."
+    references:
+      - {titre: "OpenIntro Statistics, chapter 3 (free textbook)", detail: "Probability, events, complement rule."}
+      - {titre: "SOA, Exam P (Probability)", detail: "Official syllabus: general probability."}
+      - {titre: "Grinstead and Snell, Introduction to Probability, chapter 1 (free textbook)", detail: "Discrete distributions on a finite sample space, simulations."}
+
+etapes:
+  - titre: "Placement test"
+    intro: "Three questions to check the basics this session needs. A mistake? Read the explanation: it is enough to carry on."
+    questions:
+      - q: "What is 1 − 0.55 − 0.30 − 0.04?"
+        options: ["0.11", "0.21", "0.01"]
+        pourquoi:
+          rappel: >-
+            Subtracting several numbers is the same as subtracting their sum.
+          exemple: >-
+            $0.55 + 0.30 = 0.85$, then $0.85 + 0.04 = 0.89$, and $1 - 0.89 = 0.11$.
+          piege: >-
+            0.21 and 0.01 come from a calculation slip; always check by adding: $0.89 + 0.11 = 1$.
+      - q: "What is the fraction 6/36 in lowest terms?"
+        options: ["1/6", "1/3", "6/30"]
+        pourquoi:
+          rappel: >-
+            You simplify by dividing the numerator and the denominator by the same number.
+          formule: |-
+            \frac{6}{36} = \frac{6 \div 6}{36 \div 6} = \frac{1}{6}
+          exemple: >-
+            $36 = 6 \times 6$, so $6/36$ is one sixth.
+          piege: >-
+            6/30 subtracts instead of dividing: you cannot take 6 off the bottom only.
+      - q: "How many elements does the set {2, 4, 6} ∪ {5, 6} have (everything in one or the other)?"
+        options: ["4", "5", "1"]
+        pourquoi:
+          rappel: >-
+            The union gathers the elements of both sets, each written once.
+          formule: |-
+            \{2, 4, 6\} \cup \{5, 6\} = \{2, 4, 5, 6\}
+          exemple: >-
+            6 is in both sets, but it is written only once.
+          piege: >-
+            5 counts 6 twice; 1 is the number of shared elements (the intersection).
+
+  - titre: "The session video"
+    texte: >-
+      The whole session in one Actu-Basics video: the sample space and events (complement, intersection, union), the
+      definition of a probability with 1,000 simulated rolls, then equally likely outcomes and the 36 outcomes of two
+      dice, up to an exam-style exercise. Watch it all before the recap.
+
+  - titre: "The recap"
+    blocs:
+      - p: >-
+          <b>Definition.</b> A <b>random experiment</b> <i>(expérience aléatoire)</i> is an experiment whose possible
+          results are all known, without knowing which one will occur. Each possible result is an <b>outcome</b>
+          <i>(issue)</i>. The <b>sample space</b> $\Omega$ <i>(univers)</i> is the set of all outcomes.
+          An <b>event</b> <i>(événement)</i> is a subset of $\Omega$; it occurs if the outcome obtained belongs to it.
+          In plain words: the sample space is the full list, the event is what you watch for in that list.
+      - p: >-
+          The <b>complement</b> $\bar{A}$ contains the outcomes that are not in $A$. $A \cap B$: $A$ and $B$ together.
+          $A \cup B$: $A$ or $B$, one, the other or both. $A$ and $B$ are <b>mutually exclusive</b> if $A \cap B = \varnothing$.
+          With two coins, $\Omega = \{HH, HT, TH, TT\}$: $HT$ and $TH$ are two different outcomes.
+      - p: >-
+          <b>Definition.</b> On a finite sample space of $n$ outcomes, a <b>probability distribution</b> gives each outcome
+          $\omega_i$ a number $p_i \geq 0$, with $p_1 + \dots + p_n = 1$. The probability of an event is the sum
+          of the $p_i$ of its outcomes. If the $n$ outcomes are <b>equally likely</b>, each one is worth $1/n$ and:
+      - formule: |
+          \begin{gathered}
+          P(\bar{A}) = 1 - P(A) \\[6pt]
+          P(A) = \frac{\operatorname{card}(A)}{\operatorname{card}(\Omega)} \quad \text{(equally likely outcomes)}
+          \end{gathered}
+      - p: >-
+          <b>Proof of the complement rule.</b> $A$ and $\bar{A}$ are mutually exclusive and their union is $\Omega$, so
+          $P(A) + P(\bar{A}) = P(\Omega) = 1$. Use it whenever you read "at least one": it is often simpler
+          to compute "none" and subtract from 1.
+      - note: >-
+          Before writing "favourable cases over possible cases", check that the cases are equally likely. The 11 sums
+          of two dice are not: $P(\text{sum} = 12) = 1/36$, not $1/11$.
+      - sources:
+          - {titre: "Probability path, video 1 and its summary sheet", detail: "Sample space, events, probability distribution, equally likely outcomes"}
+          - {titre: "SOA, Exam P (Probability)", detail: "General probability: sample spaces, events, complement rule"}
+
+  - titre: "Check"
+    intro: "Four questions. Answer without rereading the recap."
+    questions:
+      - q: "You toss two distinct coins. How many outcomes does the sample space have?"
+        options: ["3", "4", "2"]
+        pourquoi:
+          rappel: >-
+            An outcome records the result of each coin; heads then tails and tails then heads are two different outcomes.
+          exemple: >-
+            $2 \times 2 = 4$ outcomes.
+          piege: >-
+            3 counts "two heads, two tails, one of each": these three cases are not equally likely.
+      - q: "For a die, what is the complement of \"at least 4\"?"
+        options: ["{1, 2, 3}", "{1, 2, 3, 4}", "{5, 6}"]
+        pourquoi:
+          rappel: >-
+            The complement contains exactly the outcomes of the sample space that are not in the event.
+          exemple: >-
+            "At least 4" $= \{4, 5, 6\}$, so its complement is $\{1, 2, 3\}$.
+          piege: >-
+            $\{1, 2, 3, 4\}$ contains 4, which is already in the event.
+      - q: "A loaded die: P(6) = 0.4 and the other five faces have the same probability p. What is p?"
+        options: ["0.1", "0.12", "0.2"]
+        pourquoi:
+          rappel: >-
+            The probabilities of all the outcomes add up to 1.
+          exemple: >-
+            $p = 0.6 / 5 = 0.12$; check: $5 \times 0.12 + 0.4 = 1$.
+          piege: >-
+            0.1 spreads 0.6 over 6 faces instead of 5.
+      - q: "You roll two fair dice. What is the probability that the sum is 12?"
+        options: ["1/11", "1/36", "1/12"]
+        pourquoi:
+          rappel: >-
+            The 36 pairs $(i, j)$ are equally likely; the 11 possible sums are not.
+          exemple: >-
+            Only the pair $(6, 6)$ gives 12: $1/36$.
+          piege: >-
+            1/11 applies "favourable over possible" to sums that do not have the same probability.
+
+  - titre: "By hand"
+    intro: >-
+      At Actu-Basics Insurance, a fictional company, the number of claims of a policy in a year follows the distribution below.
+      Compute the missing probability $c$, then $P(\text{at least one claim})$, $P(\text{at most one claim})$ and $P(\text{1 or 2 claims})$.
+    donnees:
+      entetes: ['Claims', '0', '1', '2', '3']
+      lignes: [['Probability', '0.55', '0.30', '$c$', '0.04']]
+    champs:
+      - {}
+      - {libelle: 'at least 1'}
+      - {libelle: 'at most 1'}
+      - {libelle: '1 or 2'}
+    solution: |
+      Total equal to 1: $c = 1 - 0.55 - 0.30 - 0.04 = 0.11$.
+      At least one claim, by the complement: $1 - 0.55 = 0.45$. $\quad$ At most one: $0.55 + 0.30 = 0.85$.
+      One or two, mutually exclusive outcomes: $0.30 + 0.11 = 0.41$.
+
+  - titre: "Your turn to code"
+    intro: >-
+      You will have Python compute a missing probability, a complement and a probability by counting. If you have never
+      coded, read the user guide below first: everything you need is there. Write without AI; the hints are there if you
+      get stuck.
+    enonce:
+      - p: >-
+          Actu-Basics Insurance, a fictitious company, knows the distribution of the number of claims on a policy (“By hand” step):
+      - donnees:
+          entetes: ['Claims', '0', '1', '2', '3']
+          lignes: [['Probability', '0.55', '0.30', '?', '0.04']]
+      - p: >-
+          In Python, a list of probabilities is written <code>[0.55, 0.30, 0.04]</code> (decimal point). An event or a sample
+          space can be written as a set <code>{2, 4, 6}</code> or as a list; <code>len(...)</code> gives its number of
+          elements, that is, its cardinality.
+    fonctions:
+      - role: "Finds the probability that is missing for the sum to be 1."
+        recoit: "<code>known</code>, the list of known probabilities."
+        renvoie: "The number $1 - $ (sum of the known probabilities)."
+        exemple: "<code>missing_probability([0.55, 0.30, 0.04])</code> returns <code>0.11</code> (up to rounding)."
+      - role: "Computes the probability of the complement of an event."
+        recoit: "<code>p</code>, the probability of the event."
+        renvoie: "The number $1 - p$."
+        exemple: "<code>complement(0.55)</code> returns <code>0.45</code>: at least one claim."
+      - role: "Computes a probability when all outcomes are equally likely."
+        recoit: "<code>event</code>, the outcomes of the event, and <code>omega</code>, all the outcomes of the sample space."
+        renvoie: "The cardinality of the event divided by the cardinality of the sample space."
+        exemple: "<code>equally_likely({2, 4, 6}, {1, 2, 3, 4, 5, 6})</code> returns <code>0.5</code>."
+    exemple:
+      texte: >-
+        Two close functions, fully solved: adding up a list of probabilities, and computing the probability of an event
+        for a distribution given as a dictionary.
+      python: |
+        def total(probs):
+            """Sum of the probabilities in the list."""
+            s = 0
+            for p in probs:          # p takes each value of the list in turn
+                s = s + p
+            return s
+
+        def prob_of(law, event):
+            """P(event) when law maps each outcome to its probability."""
+            s = 0
+            for outcome in event:
+                s = s + law[outcome]  # law[outcome] reads the probability of that outcome
+            return s
+
+        law = {0: 0.55, 1: 0.30, 2: 0.11, 3: 0.04}
+        print(total([0.55, 0.30, 0.11, 0.04]))   # 1.0 (a valid distribution)
+        print(prob_of(law, [1, 2]))              # 0.41: one or two claims
+      explication:
+        - "<code>for p in probs</code> repeats the indented block once per element: <code>s</code> is 0, then 0.55, then 0.85, then 0.96, then 1."
+        - "<code>law</code> is a dictionary: to each outcome (0, 1, 2, 3) it attaches a probability. <code>law[2]</code> is 0.11."
+        - "<code>prob_of(law, [1, 2])</code> adds <code>law[1]</code> and <code>law[2]</code>: $0.30 + 0.11 = 0.41$, as in the summary sheet (mutually exclusive outcomes)."
+        - "Python also offers <code>sum(probs)</code>, which does the same sum in one word, and <code>len(omega)</code>, which counts the elements."
+    depart: |
+      def missing_probability(known):
+          """Probability that completes a finite distribution: 1 minus the sum of the known probabilities."""
+          raise NotImplementedError   # delete this line and write your calculation
+
+      def complement(p):
+          """Probability of the complement of an event of probability p."""
+          raise NotImplementedError   # delete this line and write your calculation
+
+      def equally_likely(event, omega):
+          """P(event) when the outcomes of omega are equally likely: card(event) / card(omega)."""
+          raise NotImplementedError   # delete this line and write your calculation
+    tests:
+      - {nom: 'The missing probability of the claim distribution is 0.11'}
+      - {nom: 'At least one claim: 1 - 0.55 = 0.45'}
+      - {nom: 'One die: P(even) = 1/2'}
+      - {nom: 'Two dice: P(double) = 1/6'}
+    indices:
+      - "<code>missing_probability</code>: compute the sum as in <code>total</code> (or with <code>sum(known)</code>), then return 1 minus that sum."
+      - "<code>complement</code> fits on one line: <code>return 1 - p</code>."
+      - "<code>equally_likely</code>: <code>len(event)</code> counts the favourable outcomes, <code>len(omega)</code> all outcomes; divide one by the other."
+      - "In the last test, <code>[(i, j) for i in range(1, 7) for j in range(1, 7)]</code> builds the 36 pairs of two dice, and <code>[(i, i) ...]</code> the 6 doubles."
+    solution:
+      python: |
+        def missing_probability(known):
+            """Probability that completes a finite distribution: 1 minus the sum of the known probabilities."""
+            return 1 - sum(known)
+
+        def complement(p):
+            """Probability of the complement of an event of probability p."""
+            return 1 - p
+
+        def equally_likely(event, omega):
+            """P(event) when the outcomes of omega are equally likely: card(event) / card(omega)."""
+            return len(event) / len(omega)
+      explication:
+        - "<code>missing_probability</code>: $0.55 + 0.30 + 0.04 = 0.89$, and $1 - 0.89 = 0.11$. The computer may print 0.10999999999999999: the tests allow for this rounding."
+        - "<code>complement</code> applies the complement rule, proved in the summary sheet: $P(\\bar{A}) = 1 - P(A)$."
+        - "<code>equally_likely</code>: for the doubles, <code>len</code> gives 6 and 36, hence $6/36 = 1/6$. It is only right if the outcomes in <code>omega</code> are equally likely."
+
+  - titre: "Vocabulary"
+    intro: "Tap a card: the French term and a job-interview sentence."

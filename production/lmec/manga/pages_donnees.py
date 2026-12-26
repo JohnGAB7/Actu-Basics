@@ -22,8 +22,8 @@ from PIL import Image, ImageDraw
 
 from . import effets
 from . import encre as E
-from .pages import (DEPOT, G, LIBELLES, M, T_BAS, PageInvalide, bandeau_element, bulle, carte_formule, centre, clip,
-                    ease, formule, perso, ref, tr, vivant)
+from .pages import (DEPOT, G, LIBELLES, M, T_BAS, PageInvalide, _lignes_calcul, bandeau_element, bulle, carte_formule,
+                    centre, clip, ease, formule, perso, ref, tr, vivant)
 from .scene import Case, Element, Plan, L, H
 
 BLANC = (255, 255, 255)
@@ -95,8 +95,10 @@ def page_tableau(d: dict, lg: str) -> Plan:
     somme {colonne, tex, a}, bulle, a_bulle, cartouche, perso.
     Exercice (DEC-058) : `reponses` = indices des colonnes à compléter. Tout l'énoncé (toutes les lignes, colonnes
     de réponse vides) s'affiche pendant la réplique 0 ; chaque cellule de réponse se remplit ensuite, ligne par ligne,
-    pendant la correction (`a_reponses` {ligne: [réplique, fraction]}, par défaut réplique 1 répartie sur les lignes)."""
-    p = Plan(tr(d["voix"], lg))
+    pendant la correction (`a_reponses` {ligne: [réplique, fraction]}, par défaut réplique 1 répartie sur les lignes).
+    `pause` (secondes, facultatif) : silence avec compte à rebours après l'énoncé (réplique 0)."""
+    pause = float(d.get("pause", 0))
+    p = Plan(tr(d["voix"], lg), pauses={0: pause} if pause else {})
     haut = _titre(p, d, lg)
     colonnes = [tr(c, lg) for c in d["colonnes"]]
     lignes = [[str(tr(v, lg)) for v in ligne] for ligne in d["lignes"]]
@@ -114,6 +116,12 @@ def page_tableau(d: dict, lg: str) -> Plan:
     largeurs = [int(b * k) for b in besoins]
     grille, xs, cellules = _grille(colonnes, lignes, largeurs, h_ligne, taille)
     x0 = centre(A)[0] - grille.width / 2
+    # étiquettes de ligne ou de cellule : à droite du tableau ; s'il manque la place, le tableau se décale à gauche
+    # plutôt que de laisser l'étiquette masquer la ligne suivante
+    larg_et = [bulle(tr(s["etiquette"], lg), 40, 320, queue=None).width for s in d.get("surligne", [])
+               if s.get("etiquette") and ("ligne" in s or "cellule" in s)]
+    if larg_et and x0 + grille.width + 36 + max(larg_et) >= A[2] - 20:
+        x0 = max(A[0] + 40, A[2] - 24 - max(larg_et) - 36 - grille.width)
     y0 = A[1] + 40
     # en-tête puis lignes, une à une, pendant la réplique 0
     entete = grille.crop((0, 0, grille.width, h_ligne + 8))
@@ -188,6 +196,10 @@ def page_tableau(d: dict, lg: str) -> Plan:
                                   ref(d.get("a_cartouche"), (len(p.repliques) - 1, 0.0)), "glisse"))
     nom = d.get("perso", "cubo-tableau")
     p.elements.append(Element(vivant(nom, 330), (centre(B)[0], B[3] - 175), (-1, 0.3), "glisse", clip=clip(B)))
+    n_pause = int(pause)
+    for i in range(n_pause):                     # compte à rebours : n, …, 1, une seconde chacun
+        p.elements.append(Element(E.sfx(str(n_pause - i), 200, couleur=E.OR, angle=0), (centre(B)[0], B[1] + 180),
+                                  (0, 1.0, 0.1 + i), "pop", 0.2, fin=(0, 1.0, 0.95 + i), son="tic"))
     if d.get("bulle"):
         p.elements.append(Element(bulle(tr(d["bulle"], lg), 46, 300, queue=(0.5, 1.15)), (centre(B)[0], B[1] + 150),
                                   ref(d.get("a_bulle"), (0, 0.7)), "pop", son="pop"))
@@ -281,7 +293,8 @@ def page_tri(d: dict, lg: str) -> Plan:
     [{texte, case, a}] ; facultatifs : titre, bulle, a_bulle, perso. Par défaut, les cartes partent l'une après
     l'autre, réparties sur toutes les répliques.
     Exercice (DEC-058) : `enonce: true` pose d'abord toutes les cartes en attente sous les cases (énoncé complet,
-    dès `a_enonce`, par défaut réplique 0 ; ou `a_enonce` de chaque carte), puis chacune vole vers sa case à son `a`."""
+    dès `a_enonce`, par défaut réplique 0 ; ou `a_enonce` de chaque carte), puis chacune vole vers sa case à son `a`.
+    `hauteur_case` (470 px par défaut) : la réduire laisse la place à une troisième rangée de cartes en attente."""
     p = Plan(tr(d["voix"], lg))
     haut = _titre(p, d, lg)
     cases = [tr(c, lg) for c in d["cases"]]
@@ -291,7 +304,7 @@ def page_tri(d: dict, lg: str) -> Plan:
     p.cases = [Case(A, (-1, 0.0))]
     n = len(cases)
     largeur = (A[2] - A[0] - 80 - (n - 1) * 30) / n
-    haut_case = 470
+    haut_case = int(d.get("hauteur_case", 470))
     boites = []
     for i, nom in enumerate(cases):
         x = A[0] + 40 + i * (largeur + 30)
@@ -550,13 +563,15 @@ def resume_codage(d: dict) -> list[list[tuple[str, float, float]]]:
 def page_qcm(d: dict, lg: str) -> Plan:
     """Question à choix multiples. Réplique 0 : énoncé, suivi d'une pause avec compte à rebours. Puis les mauvaises
     réponses sont barrées dans l'ordre de `barrer` [{choix, a}], et la bonne (`bonne`, index) est entourée.
-    Champs : enonce, choix [{fr,en}] (2 à 5), bonne ; facultatifs : titre, sous_titre, pause, barrer."""
+    Champs : enonce, choix [{fr,en}] (2 à 5), bonne ; facultatifs : titre, sous_titre, pause, barrer, taille (corps des
+    choix, 36 par défaut), lignes (calcul de la correction, écrit à droite des choix comme sur une page `exercice`)."""
     p = Plan(tr(d["voix"], lg), pauses={0: float(d.get("pause", 4))})
     haut = _titre(p, d, lg, LIBELLES[lg]["exercice"], fond=E.OR, encre=E.ENCRE)
     A = (M, haut, 1500, H - M)
     B = (1500 + G, haut, L - M, H - M)
     p.cases = [Case(A, (-1, 0.1)), Case(B, (-1, 0.2), trame=True)]
-    enonce = E.cartouche(tr(d["enonce"], lg), 40, A[2] - A[0] - 100)
+    taille = int(d.get("taille", 36))
+    enonce = E.cartouche(tr(d["enonce"], lg), min(taille + 4, 54), A[2] - A[0] - 100)
     p.elements.append(Element(enonce, (centre(A)[0], A[1] + 30 + enonce.height / 2), (0, 0.05), "glisse"))
     choix = d["choix"]
     if not 2 <= len(choix) <= 5:
@@ -565,11 +580,11 @@ def page_qcm(d: dict, lg: str) -> Plan:
     if not 0 <= bonne < len(choix):
         raise PageInvalide("qcm : index de la bonne réponse hors des choix")
     y = A[1] + 60 + enonce.height
-    pas = min(120, (A[3] - 30 - y) / len(choix))
+    pas = min(120 + 3 * max(0, taille - 36), (A[3] - 30 - y) / len(choix))
     lettres = "ABCDE"
     pos = []
     for i, c in enumerate(choix):
-        ligne = E.cartouche(f"({lettres[i]})  {tr(c, lg)}", 36, A[2] - A[0] - 140, fond=BLANC)
+        ligne = E.cartouche(f"({lettres[i]})  {tr(c, lg)}", taille, A[2] - A[0] - 140, fond=BLANC)
         cy = y + i * pas + pas / 2
         pos.append((A[0] + 50 + ligne.width / 2, cy, ligne.width, ligne.height))
         p.elements.append(Element(ligne, pos[-1][:2], (0, 0.3 + 0.12 * i), "glisse", 0.25))
@@ -578,6 +593,13 @@ def page_qcm(d: dict, lg: str) -> Plan:
     for i in range(n):
         p.elements.append(Element(E.sfx(str(n - i), 200, couleur=E.OR, angle=0), (centre(B)[0], B[1] + 200),
                                   (0, 1.0, 0.1 + i), "pop", 0.2, fin=(0, 1.0, 0.95 + i), son="tic"))
+    if d.get("lignes"):              # calcul de la correction, à droite du choix le plus large
+        x0 = int(max(cx + w / 2 for cx, _, w, _ in pos)) + 70
+        libre = A[2] - 30 - x0
+        if libre < 300:
+            raise PageInvalide("qcm : pas la place pour `lignes` à droite des choix (choix trop longs)")
+        pl = int(min(170, (A[3] - 30 - y) / len(d["lignes"])))
+        p.elements += _lignes_calcul(p, lg, d["lignes"], x0, int(y + pl / 2), pl, libre, d.get("taille_lignes", 70))[0]
     nr = len(p.repliques)
     barrer = d.get("barrer") or [{"choix": i} for i in range(len(choix)) if i != bonne]
     for k, b in enumerate(barrer):
@@ -692,7 +714,7 @@ def page_scene(d: dict, lg: str) -> Plan:
         if d.get("decor_trace"):                 # le décor se dessine, puis ses couleurs se posent
             duree = float(d.get("duree_trace", 3.0))
             p.elements.append(Element(effets.trace(dec, duree, reference=brut, deborde=False), loin(centre(A)), (-1, 0.05),
-                                      "aucun", duree, clip=clip(A), son="crayon"))
+                                      "aucun", duree, clip=clip(A)))
         else:
             p.elements.append(Element(dec, loin(centre(A)), (-1, 0.05), "fondu", 0.4, clip=clip(A)))
     if d.get("liste"):
@@ -710,7 +732,7 @@ def page_scene(d: dict, lg: str) -> Plan:
         if o.get("anim") == "trace":             # l'objet se dessine trait par trait (pas d'ombre pendant le tracé)
             duree = float(o.get("duree_trace", 1.8))
             p.elements.append(Element(effets.trace(im, duree), pres((float(o["x"]), float(o["y"]))),
-                                      ref(o.get("a"), (-1, 0.3)), "aucun", duree, clip=clip(A), son="crayon"))
+                                      ref(o.get("a"), (-1, 0.3)), "aucun", duree, clip=clip(A)))
         else:
             p.elements.append(Element(E.ombre_douce(im, 6, 5, 50), pres((float(o["x"]), float(o["y"]))),
                                       ref(o.get("a"), (-1, 0.3)), o.get("anim", "pop"), 0.3, clip=clip(A)))

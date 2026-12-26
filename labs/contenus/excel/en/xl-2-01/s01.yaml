@@ -1,0 +1,203 @@
+# English texts for session E2.01.01. Numbers, answers and tests live in contenus/excel/xl-2-01/s01.yaml.
+titre: Operators and the order of calculation in a formula
+fiche:
+  vue_ensemble:
+    question: Why does =2+3*4 return 14 and not 20, and how do you write a mark-up without a mistake?
+    pourquoi: In plain words, it's the same rule as in high school math. Parentheses come before everything else. So, when in doubt, add parentheses. They cost nothing and make the formula easier to read.
+    objectifs:
+    - 'Define: An operator tells Excel which calculation to perform between two values.'
+    - Redo example 1 · With or without parentheses on your own.
+    - Redo example 2 · A loaded premium on your own.
+    - 'Avoid the common mistake: Forgotten parentheses.'
+    prerequis:
+    - 'Level 1: enter numbers, write a formula that starts with = and copy it.'
+    carte:
+    - Parentheses, exponents, × and /, then + and −
+    - Same precedence, left to right
+    - A number's minus sign comes before ^
+    - When in doubt, add parentheses
+  cours_complet:
+    sections:
+    - titre: Definition · An operator tells Excel which calculation to perform between two values
+      contenu: 'An arithmetic operator is a symbol that tells Excel which calculation to perform between two values. The plus sign adds and the minus sign subtracts. The asterisk multiplies and the forward slash divides. The caret raises a number to a power, and the percent sign divides by one hundred. On screen: + addition  ·  − subtraction ; * multiplication  ·  / division ; ^ exponent  ·  % divides by 100.'
+    - titre: The rule · operator precedence · Excel always calculates in the same order
+      contenu: 'When a formula contains several operators, Excel follows a fixed order, called operator precedence. First, it calculates what is inside parentheses. Next in line come the exponents. Then multiplication and division. Finally, addition and subtraction. And when two operators have the same precedence, Excel works from left to right. On screen: 1. Parentheses ( ) ; 2. Exponents ^ ; 3. Multiplication * and division / ; 4. Addition + and subtraction − ; Same precedence, left to right.'
+    - titre: In plain words · It's the math rule you learned in school
+      contenu: 'In plain words, it''s the same rule as in high school math. Parentheses come before everything else. So, when in doubt, add parentheses. They cost nothing and make the formula easier to read. On screen: Parentheses are in charge ; When in doubt, add parentheses.'
+    - titre: Common mistake · Forgotten parentheses
+      contenu: 'Now here is the common mistake. If we forget the parentheses and type =B2*1+C2, Excel multiplies first. Cells (columns A to D), row by row — 1: Policy · Base premium · Loading · Final premium / 2: Car · €80 · 20%. Enter =B2*1+C2. 80 × 1 = 80 (multiplication first). 80 + 0.2 = 80.2. Without parentheses, × comes before +. Enter =B2*(1+C2). Fixed with parentheses. Result: =B2*(1+C2) gives €96. So always check the order of the calculations.'
+    - titre: Exam trap · The minus sign and the exponent
+      contenu: 'What does the formula =-2^2 return in Excel? Enter =-2^2. Negation first: (−2) × (−2) = 4. =-(2^2) or =0-2^2 give −4. Result: In Excel, =-2^2 gives 4. But Excel applies the minus sign of the number before the exponent.'
+    - titre: Key points · Parentheses, exponents, × and /, then + and −
+      contenu: 'Excel calculates parentheses first, then exponents, then multiplication and division, and finally addition and subtraction. With the same precedence, it works from left to right. The minus sign in front of a number even comes before the exponent. And when in doubt, add parentheses. On screen: Same precedence, left to right ; A number''s minus sign comes before ^ ; When in doubt, add parentheses.'
+  methodes:
+    methodes:
+    - titre: Method · Operators and order of calculation
+      quand_utiliser: An operator tells Excel which calculation to perform between two values.
+      etapes:
+      - 1. Parentheses ( )
+      - 2. Exponents ^
+      - 3. Multiplication * and division /
+      - 4. Addition + and subtraction −
+      - Same precedence, left to right
+      controles:
+      - Same precedence, left to right
+      - A number's minus sign comes before ^
+      - When in doubt, add parentheses
+      erreurs:
+      - 'Forgotten parentheses: Now here is the common mistake. If we forget the parentheses and type =B2*1+C2, Excel multiplies first.'
+  exemples_guides:
+    exemples:
+    - titre: Example 1 · With or without parentheses
+      enonce: In cell A1, we type =2+3*4.
+      raisonnement:
+      - Enter =2+3*4.
+      - 3 × 4 = 12 (multiplication first).
+      - 2 + 12 = 14.
+      - In A2, enter =(2+3)*4.
+      - 2 + 3 = 5 (parentheses first).
+      - 5 × 4 = 20.
+      resultat: A1 = 14   ·   A2 = 20
+      interpretation: With the same numbers, we get 14 or 20, depending on the parentheses.
+      controles:
+      - With the same numbers, we get 14 or 20, depending on the parentheses.
+    - titre: Example 2 · A loaded premium
+      enonce: 'Let''s move on to a second example, at Actu-Basics Insurance, a fictional company. The base premium of a car policy is 80 euros, in B2. It carries a loading of 20 percent, in C2. Cells (columns A to D), row by row — 1: Policy · Base premium · Loading · Final premium / 2: Car · €80 · 20%.'
+      raisonnement:
+      - Enter =B2*(1+C2).
+      - 1 + 20% = 1.2.
+      - 80 × 1.2 = 96.
+      resultat: D2 = €96
+      interpretation: The final premium is 96 euros.
+      controles:
+      - The final premium is 96 euros.
+  exercices_corriges:
+    exercices:
+    - titre: Exercise 1 · warm-up · Operators and precedence
+      enonce: 'What does the formula =10-4/2*3 return? And the formula =(10-4)/2*3? Cells (column A), row by row — 1: =10-4/2*3 / 2: =(10-4)/2*3.'
+      corrige:
+      - 4 ÷ 2 = 2 then 2 × 3 = 6.
+      - 10 − 6 = 4.
+      - (10 − 4) = 6 then 6 ÷ 2 = 3.
+      - 3 × 3 = 9.
+      - 'Result: 4 then 9.'
+      feedback: Then Excel works from left to right.
+    - titre: Spot the mistake · Forgotten parentheses
+      enonce: 'Cells (columns A to D), row by row — 1: Policy · Base premium · Loading · Final premium / 2: Car · €80 · 20%. What does =B2*1+C2 return, and why is it wrong? Give the right formula.'
+      corrige:
+      - Enter =B2*1+C2.
+      - 80 × 1 = 80 (multiplication first).
+      - 80 + 0.2 = 80.2.
+      - Without parentheses, × comes before +.
+      - Enter =B2*(1+C2).
+      - Fixed with parentheses.
+      - 'Result: =B2*(1+C2) gives €96.'
+      feedback: So always check the order of the calculations.
+    - titre: Exam style · The minus sign and the exponent
+      enonce: What does the formula =-2^2 return in Excel? What does =-2^2 return?
+      corrige:
+      - Enter =-2^2.
+      - 'Negation first: (−2) × (−2) = 4.'
+      - =-(2^2) or =0-2^2 give −4.
+      - 'Result: In Excel, =-2^2 gives 4.'
+      feedback: But Excel applies the minus sign of the number before the exponent.
+  applications_labs:
+    applications:
+    - titre: Level 2 project · The South team's tracking table
+      contexte: Now it's time for the Level 2 project, a fictional tracking table for the South team of Actu-Basics Insurance. The target, ten policies, is in B8. First, calculate the totals in row 7. Then, in column D, display 1 if the target is reached, and 0 otherwise. In column E, calculate each advisor's share of the total premiums. Finally, how many advisors reach the target? Write formulas that can be copied.
+      objectif: Bring every lesson of Level 2 together in one table, with formulas that can be copied.
+      entrees:
+      - 'Cells (columns A to E), row by row — 1: Advisor · Policies · Premiums · Reached · Share / 2: Gaël · 11 · €3,300 / 3: Hana · 7 · €2,100 / 4: Ilan · 14 · €4,200 / 5: Jade · 10 · €3,000 / 6: Kofi · 8 · €2,400 / 7: Total / 8: Target · 10.'
+      hypotheses:
+      - Fictitious data from Actu-Basics Insurance, a fictitious company.
+      procedure:
+      - Enter =SUM(B2:B6).
+      - In D2, enter =IF(B2>=$B$8,1,0), copied to D2:D6.
+      - In D5, enter =IF(B5>=$B$8,1,0).
+      - In E2, enter =C2/$C$7, copied to E2:E6.
+      - In D7, enter =SUM(D2:D6).
+      sorties:
+      - 50 policies · €15,000 · 3 targets reached
+      validation:
+      - 'Policies: 11 + 7 + 14 + 10 + 8 = 50  ·  premiums: €15,000.'
+      - 'Jade: 10 ≥ 10, so 1 (boundary included).'
+      - 'Gaël: 3,300 ÷ 15,000 = 22%.'
+      limites:
+      - The project assumes the Level 2 lessons were done in order.
+  synthese_references:
+    memo:
+    - Excel calculates parentheses first, then exponents, then multiplication and division, and finally addition and subtraction.
+    - With the same precedence, it works from left to right.
+    - The minus sign in front of a number even comes before the exponent.
+    - And when in doubt, add parentheses.
+    glossaire:
+    - definition: 'Symbol that tells Excel which calculation to do: + − * / ^ %.'
+    - definition: 'Fixed order of calculation: brackets, powers, × and /, then + and −.'
+    - definition: They come before everything else.
+    maitrise:
+    - I redo the examples and the exercise of the lesson “Operators and order of calculation” on my own, and explain its common mistake.
+    references:
+    - titre: 'Excel path, Level 2 (Essential formulas), lesson 1: Operators and order of calculation'
+      detail: Level 2 full-course video, with its worked exercises and project
+    - titre: Microsoft, Excel help
+      detail: Microsoft's official documentation on Excel functions and commands
+etapes:
+- titre: The recap
+  blocs:
+  - p: '<b>Definition.</b> An <b>operator</b> <i>(opérateur)</i> tells Excel which calculation to do between two values: <code>+</code> addition, <code>-</code> subtraction, <code>*</code> multiplication, <code>/</code> division, <code>^</code> exponent, and <code>%</code>, which divides by 100. A formula always starts with <code>=</code>.'
+  - p: '<b>Operator precedence</b> <i>(priorité des opérateurs)</i>. When a formula holds several operators, Excel always calculates in this order: 1. parentheses; 2. the minus sign of a number (<code>-2</code>); 3. percent <code>%</code>; 4. exponents <code>^</code>; 5. multiplication and division; 6. addition and subtraction. At the same level, Excel works from left to right.'
+  - formule: '\text{( )} \;\to\; \text{sign } - \;\to\; \% \;\to\; \text{exponent} \;\to\; \times\ \div \;\to\; +\ -
+
+      '
+  - p: 'In plain words: it is the school rule, with one exception. <code>=2+3*4</code> returns 14, because multiplication comes first; <code>=(2+3)*4</code> returns 20. But <code>=-2^2</code> returns 4, not −4: in Excel the minus sign belongs to the number and comes before the exponent. To get −4, write <code>=-(2^2)</code>.'
+  - note: 'Common mistake: forgetting the parentheses of a surcharge. For a premium in B2 increased by the rate in C2, <code>=B2*(1+C2)</code> is right; <code>=B2*1+C2</code> only adds the rate to the premium. When in doubt, add parentheses: they cost nothing and make the formula easier to read.'
+  - sources:
+    - titre: Stand-alone sheet of lesson 1
+      detail: '“Sheet” button at the top of the session: the full lesson, the method, guided examples and worked exercises'
+    - titre: Microsoft, the order in which Excel performs operations in formulas
+      detail: 'Official order: negation, percent, exponent, multiplication and division, addition and subtraction'
+- titre: Check
+  intro: Four questions. Answer without rereading the recap.
+  questions:
+  - q: What does <code>=2+3*4</code> return?
+    pourquoi:
+      rappel: Multiplication comes before addition.
+      exemple: $3 \times 4 = 12$, then $2 + 12 = 14$.
+      piege: 20 works from left to right, $(2 + 3) \times 4$, ignoring precedence.
+  - q: What does <code>=10-4/2</code> return?
+    pourquoi:
+      rappel: Division comes before subtraction.
+      exemple: $4 / 2 = 2$, then $10 - 2 = 8$.
+      piege: 3 computes $(10 - 4) / 2$.
+  - q: What does <code>=-3^2</code> return in Excel?
+    pourquoi:
+      rappel: In Excel, the minus sign of a number comes before the exponent.
+      exemple: $(-3) \times (-3) = 9$. To get −9, write <code>=-(3^2)</code>.
+      piege: −9 is the answer of written maths, not Excel's; −6 mixes up the exponent and multiplying by 2.
+  - q: B2 holds the premium, 150, and C2 the surcharge, 10%. Which formula returns 165?
+    pourquoi:
+      rappel: A surcharge of $t$ multiplies by $1 + t$; the parentheses force the addition before the multiplication.
+      exemple: $150 \times 1.10 = 165$.
+      piege: <code>=B2*1+C2</code> returns $150 + 0.10 = 150.10$; so does <code>=B2+C2</code>.
+- titre: By hand
+  intro: 'Actu-Basics Insurance, a fictional company, entered a base premium in B2, a surcharge in C2 and a duration in years in D2. Without Excel, give the result of each formula: (1) <code>=B2*(1+C2)</code>; (2) <code>=B2*1+C2</code>; (3) <code>=B2/D2*2</code>; (4) <code>=2^D2/4</code>; (5) <code>=-D2^2+B2</code>.'
+  donnees:
+    entetes:
+    - Cell
+    - B2
+    - C2
+    - D2
+    lignes:
+    - - Value
+      - '240'
+      - 15%
+      - '4'
+  solution: '(1) Parentheses first: $1 + 0.15 = 1.15$, then $240 \times 1.15 = 276$. $\quad$ (2) $240 \times 1 = 240$, then $240 + 0.15 = 240.15$: the surcharge is lost.
+
+    (3) Same level, left to right: $240 / 4 = 60$, then $60 \times 2 = 120$. $\quad$ (4) Exponent first: $2^4 = 16$, then $16 / 4 = 4$.
+
+    (5) The minus sign comes before the exponent: $(-4)^2 = 16$, then $16 + 240 = 256$. In written maths you would get $-16 + 240 = 224$.
+
+    '
+- titre: Vocabulary
+  intro: 'Tap a card: the French term and a job-interview sentence.'

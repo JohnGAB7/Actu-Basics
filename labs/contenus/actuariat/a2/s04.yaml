@@ -1,0 +1,561 @@
+# Séance 4 du module A2 (Probabilités pour l'assurance) : sommes de variables, loi des grands nombres, mutualisation.
+# Chiffres : portefeuille fictif (1 % de sinistre, 10 000 € par sinistre). Les valeurs sont recalculées par tests/test_contenus.py et tests/a2/test_s04_mutualisation.py.
+id: a2/s04
+module: a2
+titre: "Mutualisation et loi des grands nombres"
+en: "Pooling and the law of large numbers"
+duree: 30
+
+actu_basics:
+  episode: "A2 · Probability for insurance"
+  statut: "vidéo manga programmée sur YouTube le 03/01/2027 (FR 15 h, EN 21 h, heure de Bruxelles)"
+  accroche_fr: "Pourquoi le coût moyen d'un sinistre est-il plus prévisible avec 10 000 contrats ?"
+  accroche_en: "Why is the average claim cost more predictable with 10,000 policies?"
+  videos:
+    - {id: "flUR75n1NaQ", langue: fr, titre: "Mutualisation et loi des grands nombres : somme de risques, théorème central limite, corrélation", duree: "19:31", sortie: "2027-01-03T15:00:00+01:00"}
+    - {id: "YVQxk3R-IIU", langue: en, titre: "Risk pooling and the law of large numbers: sum of risks, central limit theorem, correlation", duree: "21:30", sortie: "2027-01-03T21:00:00+01:00"}
+
+fiche:
+  statut: prete
+  vue_ensemble:
+    question: "Pourquoi le coût moyen devient-il plus prévisible quand on mutualise davantage de contrats ?"
+    pourquoi: "La mutualisation répartit le risque aléatoire entre de nombreux assurés. La loi des grands nombres stabilise la moyenne, mais la dépendance entre risques crée une composante systématique qui ne se diversifie pas."
+    objectifs:
+      - "Calculer l'espérance et la variance d'une somme et d'une moyenne."
+      - "Interpréter la loi des grands nombres."
+      - "Utiliser le théorème central limite pour approximer une somme."
+      - "Quantifier la mutualisation d'un portefeuille de contrats."
+      - "Comprendre l'effet de la corrélation sur le risque agrégé."
+      - "Distinguer risque diversifiable et risque systématique."
+    prerequis:
+      - "Espérance, variance et écart-type."
+      - "Binomiale et loi normale."
+      - "Probabilité conditionnelle et indépendance."
+    carte:
+      - "Somme : l'espérance s'additionne; sous indépendance, les variances s'additionnent."
+      - "Moyenne : la variance décroît en σ²/n sous indépendance."
+      - "LLN : la moyenne observée se rapproche de l'espérance."
+      - "CLT : la somme standardisée est approximativement normale."
+      - "Mutualisation : le risque individuel se diversifie."
+      - "Corrélation : une composante systématique persiste à grande taille."
+    duree_minutes: 40
+  cours_complet:
+    sections:
+      - titre: "1. Somme et moyenne de risques indépendants"
+        contenu: "Pour n variables indépendantes de même espérance μ et variance σ², la somme a une espérance nμ et une variance nσ². La moyenne garde l'espérance μ, mais sa variance est divisée par n. L'écart-type de la moyenne diminue en 1/√n."
+        formules:
+          - formule: "E[S_n]=n\\mu,\\quad \\operatorname{Var}(S_n)=n\\sigma^2"
+            explication: "Somme de n variables indépendantes de même loi."
+          - formule: "E[\\bar X_n]=\\mu,\\quad \\operatorname{Var}(\\bar X_n)=\\frac{\\sigma^2}{n},\\quad \\sigma_{\\bar X}=\\frac{\\sigma}{\\sqrt n}"
+            explication: "La moyenne réduit la variance et l'écart-type."
+      - titre: "2. Loi des grands nombres"
+        contenu: "Lorsque n augmente, la moyenne empirique converge vers l'espérance sous les conditions de la loi des grands nombres. Cela rend le coût moyen d'un portefeuille plus prévisible. La loi ne garantit ni que chaque contrat coûte la moyenne, ni qu'un portefeuille réalise exactement son espérance."
+        formules:
+          - formule: "\\bar X_n\\xrightarrow{P}\\mu"
+            explication: "Convergence en probabilité de la moyenne empirique."
+      - titre: "3. Théorème central limite"
+        contenu: "Pour des variables indépendantes de même loi, d'espérance μ et de variance finie σ², la somme centrée et réduite est approximativement normale lorsque n est grand. Le CLT permet d'estimer des probabilités de perte agrégée, mais l'approximation peut être mauvaise pour un petit portefeuille ou une queue très lourde."
+        formules:
+          - formule: "\\frac{S_n-n\\mu}{\\sigma\\sqrt n}\\approx\\mathcal N(0,1)"
+            explication: "Approximation normale de la somme standardisée."
+          - formule: "S_n\\approx\\mathcal N(n\\mu,n\\sigma^2)"
+            explication: "Approximation de la somme par une normale."
+      - titre: "4. Mutualisation d'un portefeuille Bernoulli"
+        contenu: "Si chaque contrat génère un sinistre avec probabilité p et un coût fixe c, alors le nombre de sinistres suit une binomiale(n,p) sous indépendance. Le coût total cN a une moyenne npc et une variance c²np(1−p). Le coût moyen par contrat a une moyenne pc et un écart-type qui décroît avec n."
+        formules:
+          - formule: "N\\sim\\operatorname{Binomiale}(n,p),\\quad E[N]=np,\\quad \\operatorname{Var}(N)=np(1-p)"
+            explication: "Nombre de contrats sinistrés."
+          - formule: "E[cN]=npc,\\quad \\operatorname{Var}(cN)=c^2np(1-p)"
+            explication: "Coût total."
+          - formule: "E[cN/n]=pc,\\quad \\sigma_{cN/n}=c\\sqrt{\\frac{p(1-p)}{n}}"
+            explication: "Coût moyen par contrat."
+      - titre: "5. Dépendance et corrélation"
+        contenu: "L'indépendance est centrale à la diversification. Pour n risques de même variance σ² et corrélation commune ρ, la variance de la moyenne comprend un terme individuel qui diminue avec n et un terme systématique qui tend vers ρσ². Une catastrophe peut toucher plusieurs contrats simultanément et empêcher la mutualisation complète."
+        formules:
+          - formule: "\\operatorname{Var}(\\bar X)=\\frac{\\sigma^2}{n}+\\frac{n-1}{n}\\rho\\sigma^2"
+            explication: "Variance de la moyenne pour une corrélation commune."
+          - formule: "\\lim_{n\\to\\infty}\\operatorname{Var}(\\bar X)=\\rho\\sigma^2"
+            explication: "Le risque systématique ne disparaît pas lorsque ρ>0."
+      - titre: "6. Diversification et risque agrégé"
+        contenu: "La mutualisation réduit la volatilité du coût moyen, pas nécessairement celle du coût total. Le coût total attendu croît avec n, tandis que son écart-type croît en √n sous indépendance. La concentration géographique, les événements catastrophiques et les facteurs macroéconomiques peuvent créer une dépendance."
+        formules:
+          - formule: "E[S_n]=n\\mu,\\quad \\sigma_{S_n}=\\sqrt n\\,\\sigma"
+            explication: "Sous indépendance, le coût total attendu et sa volatilité."
+          - formule: "\\operatorname{CV}(S_n)=\\frac{\\sigma}{\\mu\\sqrt n}"
+            explication: "Coefficient de variation du coût total, si μ>0."
+      - titre: "7. Hypothèses et limites"
+        contenu: "La diversification n'élimine pas les sinistres, elle réduit l'incertitude relative de la moyenne. Vérifie l'indépendance, l'homogénéité, la variance finie, la concentration, les catastrophes et l'adéquation de l'approximation normale. Une fréquence ou sévérité hétérogène exige un modèle plus riche."
+        formules:
+          - formule: "\\text{Indépendance}\\Rightarrow\\operatorname{Var}(\\bar X)=\\sigma^2/n;\\quad \\rho>0\\Rightarrow\\text{plancher de variance}"
+            explication: "Le bénéfice de mutualisation dépend de la dépendance."
+  methodes:
+    methodes:
+      - titre: "Calculer le risque d'une somme et d'une moyenne"
+        quand_utiliser: "n risques indépendants de même loi sont agrégés."
+        etapes:
+          - "Identifier $n$, $\\mu$ et $\\sigma^2$."
+          - "Pour la somme, calculer $n\\mu$ et $n\\sigma^2$."
+          - "Pour la moyenne, calculer $\\mu$ et $\\sigma^2/n$."
+          - "Prendre la racine pour obtenir l'écart-type."
+        controles:
+          - "La variance de la somme est $n$ fois celle d'un risque."
+          - "La variance de la moyenne est divisée par $n$."
+          - "L'écart-type de la moyenne est divisé par $\\sqrt n$."
+        erreurs:
+          - "Confondre somme et moyenne."
+          - "Diviser l'écart-type par $n$ au lieu de $\\sqrt n$."
+      - titre: "Quantifier la mutualisation"
+        quand_utiliser: "Un portefeuille de contrats a une probabilité de sinistre et un coût fixe par sinistre."
+        etapes:
+          - "Modéliser le nombre de sinistres par $\\operatorname{Binomiale}(n,p)$."
+          - "Calculer l'espérance et la variance du nombre."
+          - "Multiplier par le coût c pour obtenir le coût total."
+          - "Diviser par n pour le coût moyen et interpréter la volatilité."
+        controles:
+          - "$E[N]=np$."
+          - "$\\operatorname{Var}(N)=np(1-p)$."
+          - "Le coût moyen attendu est $pc$."
+        erreurs:
+          - "Utiliser une variance de Poisson $np$ sans vérifier l'approximation."
+          - "Oublier que le coût total et le coût moyen n'ont pas la même échelle."
+      - titre: "Évaluer l'effet de la corrélation"
+        quand_utiliser: "Des risques ont une corrélation positive ou partagent un événement commun."
+        etapes:
+          - "Identifier $\\sigma^2$, $n$ et la corrélation commune $\\rho$."
+          - "Calculer la variance de la moyenne avec le terme de dépendance."
+          - "Comparer à la variance sous indépendance."
+          - "Interpréter le plancher systématique lorsque n devient grand."
+        controles:
+          - "Pour $\\rho=0$, retrouver $\\sigma^2/n$."
+          - "Pour $\\rho>0$, la variance est supérieure à celle sous indépendance."
+          - "La limite lorsque $n$ tend vers l'infini vaut $\\rho\\sigma^2$."
+        erreurs:
+          - "Supposer que la diversification élimine le risque catastrophe."
+          - "Oublier les covariances."
+  exemples_guides:
+    exemples:
+      - titre: "10 000 contrats : fréquence et coût"
+        enonce: "10 000 contrats indépendants ont chacun 1 % de probabilité de sinistre, avec un coût fixe de 10 000 €. Calcule le nombre attendu, son écart-type, le coût total attendu et le coût moyen par contrat."
+        raisonnement:
+          - "N~Binomiale(n=10 000; p=0,01); E[N]=100; Var(N)=99."
+          - "σ_N=√99≈9,9499."
+          - "Coût total attendu=100×10 000=1 000 000 €; écart-type=10 000×√99≈99 498,74 €."
+          - "Coût moyen attendu=100 €; écart-type par contrat=99 498,74/10 000≈9,95 €."
+        resultat: "100 sinistres attendus; σ_N≈9,95; coût total moyen 1 M€; coût moyen par contrat 100 € avec σ≈9,95 €."
+        interpretation: "Le coût moyen du portefeuille est bien plus stable que le coût d'un contrat individuel."
+        controles:
+          - "Le coût moyen attendu est p×c=100 €."
+          - "La variance du nombre de sinistres vaut 99."
+      - titre: "Corrélation : limite de diversification"
+        enonce: "1 000 risques ont σ=10 000 € et corrélation commune ρ=5 %. Compare l'écart-type de la moyenne avec et sans corrélation."
+        raisonnement:
+          - "Indépendance : σ_moyenne=10 000/√1 000≈316,23 €."
+          - "Corrélation : Var(moyenne)=10 000²(1/1 000+999/1 000×0,05)=5 095 000."
+          - "σ_moyenne≈2 257,21 €; le plancher asymptotique=10 000√0,05≈2 236,07 €."
+        resultat: "316,23 € sous indépendance contre 2 257,21 € avec 5 % de corrélation."
+        interpretation: "Une faible dépendance commune peut réduire fortement le bénéfice de mutualisation."
+        controles:
+          - "La variance corrélée est supérieure à la variance indépendante."
+          - "L'écart-type tend vers σ√ρ, pas vers zéro."
+      - titre: "CLT : probabilité de 120 sinistres ou plus"
+        enonce: "Dans 10 000 contrats avec p=1 %, approxime P(N≥120) par la normale avec correction de continuité."
+        raisonnement:
+          - "μ=np=100; σ=√(np(1−p))=√99≈9,9499."
+          - "P(N≥120)≈P(Z≥(119,5−100)/√99)=P(Z≥1,9598)."
+          - "La probabilité de queue est ≈2,50 %."
+        resultat: "Approximation normale avec correction : 2,50 %."
+        interpretation: "Le CLT permet d'estimer un risque de portefeuille, mais l'approximation doit être contrôlée."
+        controles:
+          - "La correction de continuité utilise 119,5."
+          - "Le résultat est une probabilité de queue."
+  exercices_corriges:
+    exercices:
+      - titre: "Fondamental — 100 contrats"
+        niveau: fondamental
+        enonce: "100 contrats indépendants ont p=2 % et un coût fixe de 5 000 €. Calcule le nombre moyen, son écart-type, le coût total attendu et son écart-type."
+        corrige:
+          - "E[N]=2; Var(N)=1,96; σ_N=1,4."
+          - "Coût total moyen=10 000 €; écart-type=7 000 €."
+        feedback: "Le coût total est 5 000 € multiplié par le nombre de sinistres."
+      - titre: "Intermédiaire — approximation normale"
+        niveau: intermediaire
+        enonce: "10 000 contrats ont p=1 %. Approxime P(N≥120) avec la normale et correction de continuité."
+        corrige:
+          - "μ=100; σ=√99≈9,9499."
+          - "z=(119,5−100)/√99≈1,9598; P(N≥120)≈2,50 %."
+        feedback: "Le seuil de 120 devient 119,5 dans la correction de continuité."
+      - titre: "Avancé — corrélation"
+        niveau: avance
+        enonce: "100 risques ont σ=5 000 € et ρ=10 %. Compare l'écart-type de la moyenne à l'indépendance."
+        corrige:
+          - "Indépendance : 5 000/√100=500 €."
+          - "Corrélation : Var(moyenne)=5 000²(0,01+0,99×0,10)=2 725 000; σ≈1 650,76 €."
+        feedback: "La corrélation positive crée une composante de risque systématique."
+  applications_labs:
+    applications:
+      - titre: "Simuler et comparer la mutualisation"
+        contexte: "Un portefeuille fictif de contrats Bernoulli permet de voir la stabilité du coût moyen et l'effet d'une corrélation commune."
+        objectif: "Comparer la moyenne et l'écart-type pour plusieurs tailles de portefeuille et illustrer le plancher de variance avec corrélation."
+        outils: [python, excel]
+        entrees:
+          - "Probabilité individuelle p=1 %."
+          - "Coût par sinistre c=10 000 €."
+          - "Tailles n=100, 1 000 et 10 000."
+          - "Corrélation commune ρ=5 % pour le scénario dépendant."
+        hypotheses:
+          - "Le scénario indépendant utilise des contrats Bernoulli indépendants."
+          - "Le scénario corrélé est illustratif d'une dépendance commune, pas un modèle catastrophe complet."
+        procedure:
+          - "Calculer E[N]=np et σ_N=√np(1−p) pour chaque taille."
+          - "Calculer le coût total attendu et son écart-type."
+          - "Calculer l'écart-type du coût moyen sous indépendance."
+          - |
+            ```python
+            import math
+
+            p, c = 0.01, 10000
+            for n in (100, 1000, 10000):
+                mean_n = n*p
+                sd_n = math.sqrt(n*p*(1-p))
+                mean_total = mean_n*c
+                sd_total = sd_n*c
+                sd_average = sd_total/n
+                rho = 0.05
+                sd_average_corr = c*math.sqrt(p*(1-p)*(1/n+(n-1)/n*rho))
+                print(n, mean_n, sd_n, mean_total, sd_total, sd_average, sd_average_corr)
+            ```
+          - "Comparer les écarts-types des moyennes et commenter la part systématique."
+        sorties:
+          - "Nombre moyen et écart-type de sinistres."
+          - "Coût total moyen et écart-type."
+          - "Volatilité du coût moyen avec et sans dépendance."
+        validation:
+          - "La volatilité de la moyenne diminue lorsque n augmente sous indépendance."
+          - "Avec ρ>0, elle ne tend pas vers zéro."
+          - "La moyenne du coût par contrat reste pc."
+        limites:
+          - "La corrélation commune est une simplification; les événements catastrophiques exigent des modèles de dépendance plus réalistes."
+  synthese_references:
+    memo:
+      - "Somme indépendante : E[S_n]=nμ; Var(S_n)=nσ²."
+      - "Moyenne : E[ X̄ ]=μ; Var(X̄)=σ²/n; σ_X̄=σ/√n."
+      - "LLN : la moyenne empirique converge vers μ."
+      - "CLT : (S_n−nμ)/(σ√n)≈Z, où Z suit une normale standard."
+      - "Binomiale(n,p) : E[N]=np; Var(N)=np(1−p)."
+      - "Coût total cN : E=npc; Var=c²np(1−p)."
+      - "Corrélation commune : Var(X̄)=σ²/n+(n−1)ρσ²/n; plancher ρσ²."
+      - "La mutualisation réduit le risque relatif, pas le risque systématique."
+    glossaire:
+      - {terme_fr: "Mutualisation", terme_en: "Pooling", definition: "Sharing random losses across a large group of policies."}
+      - {terme_fr: "Loi des grands nombres", terme_en: "Law of large numbers", definition: "The sample average converges toward the expected value under suitable conditions."}
+      - {terme_fr: "Théorème central limite", terme_en: "Central limit theorem", definition: "The standardized sum is approximately normal for a large sample under conditions."}
+      - {terme_fr: "Risque diversifiable", terme_en: "Diversifiable risk", definition: "Risk whose relative impact decreases as independent exposures are pooled."}
+      - {terme_fr: "Risque systématique", terme_en: "Systematic risk", definition: "Risk shared across exposures that does not disappear through pooling."}
+      - {terme_fr: "Corrélation", terme_en: "Correlation", definition: "Measure of linear association between risks."}
+      - {terme_fr: "Correction de continuité", terme_en: "Continuity correction", definition: "Adjustment of a discrete threshold when approximating by a continuous distribution."}
+    maitrise:
+      - "Je calcule la variance d'une somme et d'une moyenne."
+      - "J'interprète la loi des grands nombres."
+      - "J'utilise le CLT avec une correction de continuité."
+      - "Je quantifie la mutualisation d'un portefeuille."
+      - "Je distingue indépendance et corrélation."
+      - "Je reconnais le risque systématique."
+    references:
+      - {titre: "Ross, A First Course in Probability, limit theorems chapter", detail: "Law of large numbers and central limit theorem."}
+      - {titre: "Klugman, Panjer & Willmot, Loss Models, aggregation chapter", detail: "Aggregate loss models and pooling."}
+      - {titre: "Society of Actuaries — Exam P Probability", url: "https://www.soa.org/education/exam-req/edu-exam-p-detail/", detail: "Probability exam syllabus."}
+    liens:
+      - {titre: "A2/S03 — Continuous claim severity", cible: "a2/s03"}
+
+etapes:
+  - type: quiz
+    titre: "Test de positionnement"
+    minutes: 3
+    intro: "Quatre questions avant le cours. Si tu as tout juste, survole le rappel et va directement au calcul."
+    questions:
+      - q: 'Pour $n$ variables indépendantes de même variance $\sigma^2$, que vaut la variance de leur moyenne $\bar{X}$ ?'
+        options: ['$\sigma^2 / n$', '$\sigma^2$', '$n\,\sigma^2$']
+        reponse: 0
+        pourquoi:
+          rappel: >-
+            Les variances de variables indépendantes s'additionnent : la somme a une variance $n\sigma^2$. Diviser par $n$ divise la variance par $n^2$.
+          formule: |-
+            \operatorname{Var}(\bar{X}) = \frac{1}{n^2}\,\operatorname{Var}\Big(\sum_{i=1}^{n} X_i\Big) = \frac{\sigma^2}{n}
+          exemple: >-
+            L'écart-type de la moyenne est $\sigma/\sqrt{n}$ : 100 fois plus de contrats, 10 fois moins de dispersion.
+          piege: >-
+            $n\sigma^2$ est la variance de la somme. Le risque total grandit, mais moins vite que le portefeuille.
+      - q: 'Que dit la loi des grands nombres ?'
+        options: ['La moyenne observée se rapproche de l''espérance quand $n$ grandit', 'Chaque contrat finit par coûter la moyenne', 'Les sinistres se compensent exactement']
+        reponse: 0
+        pourquoi:
+          rappel: >-
+            La loi des grands nombres (law of large numbers) porte sur la moyenne d'un grand nombre de variables indépendantes de même loi, pas sur chaque contrat.
+          formule: |-
+            \bar{X}_n \xrightarrow[n \to \infty]{} E[X]
+          exemple: >-
+            Un contrat coûte 0 € ou 10 000 €, jamais 100 €. Mais le coût moyen de 10 000 contrats reste proche de 100 €.
+          piege: >-
+            Elle ne promet aucune compensation exacte, ni aucun bénéfice : elle rend la moyenne prévisible.
+      - q: 'Le théorème central limite permet d''approcher la loi de la somme de $n$ sinistres par…'
+        options: ['une loi normale', 'une loi de Poisson', 'une loi uniforme']
+        reponse: 0
+        pourquoi:
+          rappel: >-
+            Pour $n$ grand, la somme de variables indépendantes de même loi, de variance finie, est approximativement normale.
+          formule: |-
+            \frac{S_n - n\mu}{\sigma\sqrt{n}} \approx \mathcal{N}(0, 1)
+          exemple: >-
+            C'est ce qui permet de calculer une probabilité de perte du portefeuille avec la seule table de la loi normale.
+          piege: >-
+            Pour des sinistres très asymétriques ou un petit portefeuille, l'approximation normale sous-estime la queue.
+      - q: 'La mutualisation fonctionne bien quand les risques sont…'
+        options: ['nombreux, indépendants et comparables', 'peu nombreux mais très gros', 'fortement corrélés']
+        reponse: 0
+        pourquoi:
+          rappel: >-
+            La réduction en $1/\sqrt{n}$ suppose l'indépendance. Une tempête ou une pandémie touche beaucoup de contrats à la fois : cette part du risque ne se dilue pas.
+          formule: |-
+            \operatorname{Var}(\bar{X}) = \frac{\sigma^2}{n} + \frac{n-1}{n}\,\rho\,\sigma^2 \xrightarrow[n \to \infty]{} \rho\,\sigma^2
+          exemple: >-
+            Avec une corrélation $\rho > 0$, la variance de la moyenne ne descend jamais sous $\rho\sigma^2$.
+          piege: >-
+            La mutualisation rend les pertes prévisibles ; elle ne rend pas l'assureur rentable. Le tarif, les frais et la réassurance comptent aussi.
+
+  - type: video
+    titre: "La vidéo de la séance"
+    minutes: 20
+    texte: >-
+      Toute la séance en une vidéo Actu-Basics (Parcours actuariel 11) : la somme de risques indépendants, la loi des grands nombres, le théorème central limite et l'effet de la corrélation sur la mutualisation. Regarde-la en entier avant le rappel.
+
+  - type: rappel
+    titre: "Le rappel"
+    minutes: 8
+    blocs:
+      - p: >-
+          Pour $n$ contrats indépendants de coûts $X_1, \dots, X_n$, de même espérance $\mu$ et de même variance
+          $\sigma^2$, la <b>charge totale</b> <i>(aggregate loss)</i> $S_n$ et le <b>coût moyen</b> $\bar{X}_n$ ont :
+      - formule: |
+          \begin{gathered}
+          E[S_n] = n\mu \qquad \operatorname{Var}(S_n) = n\sigma^2 \\[6pt]
+          E[\bar{X}_n] = \mu \qquad \sigma_{\bar{X}_n} = \frac{\sigma}{\sqrt{n}}
+          \end{gathered}
+      - p: >-
+          C'est la <b>mutualisation</b> <i>(pooling of risks)</i> : le risque par contrat baisse comme $1/\sqrt{n}$. La
+          <b>loi des grands nombres</b> <i>(law of large numbers)</i> dit que $\bar{X}_n$ tend vers $\mu$ ; le
+          <b>théorème central limite</b> <i>(central limit theorem)</i> dit à quelle vitesse, et avec quelle loi.
+      - formule: |
+          P\big(\bar{X}_n > \mu + c\big) \approx 1 - \Phi\!\left(\frac{c\,\sqrt{n}}{\sigma}\right)
+      - p: >-
+          Exemple fictif : chaque contrat a 1 % de chance d'un sinistre de 10 000 €. Alors $\mu = 100$ € et
+          $\sigma = 994{,}99$ €. Avec 100 contrats, l'écart-type du coût moyen vaut 99,50 € ; avec 10 000 contrats,
+          9,95 €.
+      - p: >-
+          Pour que la prime suffise avec probabilité 95 %, il faut ajouter un <b>chargement de sécurité</b>
+          <i>(safety loading)</i> de $1{,}645\,\sigma/\sqrt{n}$ par contrat : 16,37 € pour 10 000 contrats.
+      - note: >-
+          Ces hypothèses (indépendance, taille, homogénéité) ne tiennent jamais parfaitement. Les catastrophes naturelles
+          créent de la corrélation ; c'est pour elles qu'existent la réassurance et le capital de solvabilité (A8).
+      - sources:
+          - {titre: "Klugman, Panjer et Willmot, Loss Models, chap. 9", detail: "Modèles de charge agrégée et approximation normale"}
+          - {titre: "SOA, Probability (P) Exam", url: "https://www.soa.org/education/exam-req/edu-exam-p-detail/", detail: "Syllabus officiel de l'examen"}
+
+  - type: quiz
+    titre: "Vérifie"
+    minutes: 4
+    intro: "Quatre questions sur le portefeuille fictif : 1 % de chance d'un sinistre de 10 000 € par contrat."
+    questions:
+      - q: 'Quel est l''écart-type du coût d''un seul contrat ?'
+        options: ['994,99 €', '100 €', '9 900 €']
+        reponse: 0
+        pourquoi:
+          rappel: >-
+            Le coût vaut $10\,000 \times B$, avec $B$ une Bernoulli de paramètre 0,01.
+          formule: |-
+            \sigma = 10\,000\,\sqrt{0{,}01 \times 0{,}99}
+          exemple: >-
+            $\sigma^2 = 990\,000$ et $\sigma = 994{,}99$ € : presque dix fois la moyenne de 100 €.
+          piege: >-
+            100 € est l'espérance. 9 900 € oublie la racine carrée de la variance de Bernoulli.
+      - q: 'Avec 10 000 contrats, probabilité que le coût moyen dépasse 110 € ?'
+        options: ['15,7 %', '46,0 %', '5 %']
+        reponse: 0
+        pourquoi:
+          rappel: >-
+            Approximation normale du coût moyen, d'écart-type $\sigma/\sqrt{n}$.
+          formule: |-
+            z = \frac{110 - 100}{994{,}99 / \sqrt{10\,000}}
+          exemple: >-
+            $z = 10 / 9{,}95 = 1{,}005$ et $1 - \Phi(1{,}005) = 0{,}157$.
+          piege: >-
+            46,0 % est le résultat pour 100 contrats seulement : la mutualisation y est encore faible.
+      - q: 'Combien de contrats faut-il pour que l''écart-type du coût moyen tombe à 5 % de la moyenne ?'
+        options: ['39 600', '10 000', '200']
+        reponse: 0
+        pourquoi:
+          rappel: >-
+            On veut $\sigma / (\mu\sqrt{n}) = 0{,}05$, donc $n = (\sigma / (0{,}05\,\mu))^2$.
+          formule: |-
+            n = \left(\frac{994{,}99}{0{,}05 \times 100}\right)^{2}
+          exemple: >-
+            $(198{,}997)^2 = 39\,600$ contrats.
+          piege: >-
+            Avec 10 000 contrats, le rapport vaut 9,95 %, pas 5 %. Diviser le risque par 2 demande 4 fois plus de contrats.
+      - q: 'Si tous les contrats sont exposés à la même tempête, la mutualisation…'
+        options: ['réduit beaucoup moins le risque', 'le réduit encore plus', 'n''est pas affectée']
+        reponse: 0
+        pourquoi:
+          rappel: >-
+            La part commune du risque ne se dilue pas : la variance du coût moyen tend vers $\rho\sigma^2$, pas vers 0.
+          formule: |-
+            \operatorname{Var}(\bar{X}_n) \to \rho\,\sigma^2
+          exemple: >-
+            C'est pourquoi un assureur limite son exposition par zone géographique et achète de la réassurance catastrophe.
+          piege: >-
+            Ajouter des contrats de la même zone n'ajoute pas de diversification face à la tempête.
+
+  - type: calcul
+    titre: "À la main"
+    minutes: 5
+    intro: "Portefeuille fictif : 1 % de chance d'un sinistre de 10 000 € par contrat, contrats indépendants. Saisis tes résultats au centime, et la probabilité à 4 décimales."
+    donnees:
+      entetes: ['$p$', '$C$', '$n$']
+      lignes: [['0,01', '10 000', '10 000']]
+    champs:
+      - {cle: sigma, libelle: '$\sigma$', valeur: 994.9874, tolerance: 0.015}
+      - {cle: sigma_n, libelle: '$\sigma / \sqrt{n}$', valeur: 9.9499, tolerance: 0.015}
+      - {cle: prob, libelle: '$P(\bar{X}_n > 110)$', valeur: 0.157439, tolerance: 0.0015}
+      - {cle: prime, libelle: '$\mu + 1{,}645\,\sigma/\sqrt{n}$', valeur: 116.3675, tolerance: 0.015}
+    solution: |
+      $\mu = 100$, $\sigma^2 = 10\,000^2 \times 0{,}01 \times 0{,}99 = 990\,000$, $\sigma = 994{,}99$ et $\sigma/\sqrt{n} = 9{,}95$.
+      $z = 10 / 9{,}95 = 1{,}005$, donc $P = 1 - \Phi(1{,}005) = 0{,}1574$. Prime à 95 % : $100 + 1{,}645 \times 9{,}95 = 116{,}37$ €.
+
+  - type: code
+    titre: "À toi de coder"
+    minutes: 15
+    intro: >-
+      Tu vas faire calculer par Python l'écart type du coût moyen d'un portefeuille, la probabilité que ce coût moyen
+      dépasse un seuil, puis simuler un portefeuille pour voir la loi des grands nombres à l'œuvre. Si tu n'as jamais
+      codé, lis d'abord le mode d'emploi ci-dessous : tout ce dont tu as besoin y est. Écris sans IA ; les indices sont
+      là si tu bloques.
+    fichier: exercices/a2/s04_mutualisation.py
+    enonce:
+      - p: >-
+          Actu-Basics Assurance, une entreprise fictive, assure 10 000 contrats indépendants ; chacun a 1 % de chance d'un
+          sinistre de 10 000 €. Le coût moyen d'un contrat vaut donc $\mu = 100$ € et son écart type $\sigma \approx
+          994{,}99$ € (étape « À la main ») :
+      - donnees:
+          entetes: ['$p$', '$C$', '$n$']
+          lignes: [['0,01', '10 000', '10 000']]
+      - p: >-
+          En Python, <code>import random</code> donne un générateur de hasard : <code>rng = random.Random(1)</code> le
+          crée avec la graine 1, et <code>rng.random()</code> tire un nombre au hasard entre 0 et 1. Avec la même graine,
+          on obtient toujours les mêmes tirages, ce qui rend une simulation reproductible.
+    fonctions:
+      - signature: "sd_of_mean(sigma, n)"
+        role: "Calcule l'écart type de la moyenne de $n$ coûts indépendants d'écart type $\\sigma$."
+        recoit: "<code>sigma</code> et <code>n</code>."
+        renvoie: "Le nombre $\\frac{\\sigma}{\\sqrt{n}}$."
+        exemple: "<code>sd_of_mean(994.98744, 10000)</code> renvoie environ <code>9.94987</code>."
+      - signature: "prob_mean_exceeds(threshold, mu, sigma, n)"
+        role: "Approche par la loi normale la probabilité que le coût moyen dépasse un seuil."
+        recoit: "Le seuil, la moyenne <code>mu</code>, l'écart type <code>sigma</code> d'un contrat et <code>n</code>."
+        renvoie: "Le nombre $1 - \\Phi\\left(\\frac{\\text{seuil} - \\mu}{\\sigma / \\sqrt{n}}\\right)$."
+        exemple: "<code>prob_mean_exceeds(110, 100, 994.98744, 10000)</code> renvoie environ <code>0.15744</code>."
+      - signature: "simulate_mean_cost(n, p, claim, seed=1)"
+        role: "Simule un portefeuille de $n$ contrats et renvoie le coût moyen observé."
+        recoit: "<code>n</code>, la probabilité <code>p</code>, le montant <code>claim</code> d'un sinistre et la graine."
+        renvoie: "Le coût total simulé divisé par $n$."
+        exemple: "<code>simulate_mean_cost(200000, 0.01, 10000)</code> renvoie un nombre proche de <code>100</code>."
+    exemple:
+      texte: >-
+        Deux fonctions proches, entièrement résolues : la fonction de répartition de la loi normale (vue à la séance
+        précédente), et le nombre de sinistres simulés dans un portefeuille.
+      python: |
+        import math
+        import random
+
+        def normal_cdf(z):
+            """Phi(z), comme à la séance précédente."""
+            return 0.5 * (1 + math.erf(z / math.sqrt(2)))
+
+        def simulate_claim_count(n, p, seed=1):
+            """Nombre de contrats sinistrés parmi n, chacun avec la probabilité p."""
+            rng = random.Random(seed)
+            count = 0
+            for _ in range(n):              # _ : le numéro du contrat ne sert pas
+                if rng.random() < p:        # vrai avec la probabilité p
+                    count = count + 1
+            return count
+
+        print(normal_cdf(1.005))                   # 0.8425...
+        print(simulate_claim_count(1000, 0.01))    # 10 avec la graine 1
+        print(math.sqrt(10000))                    # 100.0
+      explication:
+        - "<code>rng.random() < p</code> est vrai dans une proportion $p$ des tirages, car le nombre tiré est réparti uniformément entre 0 et 1 : c'est un sinistre."
+        - "La variance de la moyenne de $n$ coûts indépendants vaut $\\frac{n \\times \\sigma^2}{n^2} = \\frac{\\sigma^2}{n}$ (les variances s'additionnent pour des variables indépendantes, et diviser par $n$ divise la variance par $n^2$) ; son écart type est donc $\\frac{\\sigma}{\\sqrt{n}}$."
+        - "Le théorème central limite permet d'approcher la loi de la moyenne par une loi normale : on centre, on réduit par $\\frac{\\sigma}{\\sqrt{n}}$, puis on lit $1 - \\Phi$."
+    depart: |
+      def sd_of_mean(sigma, n):
+          """Standard deviation of the average of n independent costs with standard deviation sigma."""
+          raise NotImplementedError   # efface cette ligne et écris ton calcul
+
+      def prob_mean_exceeds(threshold, mu, sigma, n):
+          """Normal approximation of P(mean cost > threshold) for n independent policies."""
+          raise NotImplementedError   # efface cette ligne et écris ton calcul
+
+      def simulate_mean_cost(n, p, claim, seed=1):
+          """Simulate one portfolio of n policies (claim with probability p) and return the average cost."""
+          raise NotImplementedError   # efface cette ligne et écris ton calcul
+    tests:
+      - {nom: '$\sigma/\sqrt{n}$ vaut 9,94987 pour 10 000 contrats', expr: "abs(sd_of_mean(994.98744, 10000) - 9.949874) < 1e-5"}
+      - {nom: 'Probabilité de dépasser 110 € : 0,15744', expr: "abs(prob_mean_exceeds(110, 100, 994.98744, 10000) - 0.15744) < 0.00001"}
+      - {nom: 'Au seuil de la moyenne, la probabilité vaut 1/2', expr: "abs(prob_mean_exceeds(100, 100, 50, 7) - 0.5) < 1e-12"}
+      - {nom: 'Plus de contrats, moins de risque de dépasser', expr: "prob_mean_exceeds(110, 100, 995, 40000) < prob_mean_exceeds(110, 100, 995, 10000)"}
+      - {nom: 'La simulation est reproductible', expr: "simulate_mean_cost(1000, 0.01, 10000, seed=3) == simulate_mean_cost(1000, 0.01, 10000, seed=3)"}
+      - {nom: 'Avec 200 000 contrats, la moyenne simulée est proche de 100 €', expr: "abs(simulate_mean_cost(200000, 0.01, 10000) - 100) < 10"}
+    indices:
+      - "<code>sd_of_mean</code> : <code>sigma / math.sqrt(n)</code>."
+      - "<code>prob_mean_exceeds</code> : <code>z = (threshold - mu) / sd_of_mean(sigma, n)</code>, puis <code>1 - normal_cdf(z)</code>, en recopiant <code>normal_cdf</code>."
+      - "<code>simulate_mean_cost</code> : <code>simulate_claim_count(n, p, seed) * claim / n</code>."
+    solution:
+      python: |
+        import math
+        import random
+
+        def normal_cdf(z):
+            return 0.5 * (1 + math.erf(z / math.sqrt(2)))
+
+        def sd_of_mean(sigma, n):
+            """Standard deviation of the average of n independent costs with standard deviation sigma."""
+            return sigma / math.sqrt(n)
+
+        def prob_mean_exceeds(threshold, mu, sigma, n):
+            """Normal approximation of P(mean cost > threshold) for n independent policies."""
+            z = (threshold - mu) / sd_of_mean(sigma, n)
+            return 1 - normal_cdf(z)
+
+        def simulate_mean_cost(n, p, claim, seed=1):
+            """Simulate one portfolio of n policies (claim with probability p) and return the average cost."""
+            rng = random.Random(seed)
+            total = 0
+            for _ in range(n):
+                if rng.random() < p:
+                    total = total + claim
+            return total / n
+      explication:
+        - "<code>sd_of_mean(994.98744, 10000)</code> : $994{,}99 / 100 \\approx 9{,}95$ € ; avec 10 000 contrats, le coût moyen varie cent fois moins que celui d'un seul contrat."
+        - "<code>prob_mean_exceeds(110, ...)</code> : $z = 10 / 9{,}95 \\approx 1{,}005$ et $1 - \\Phi(1{,}005) \\approx 0{,}1574$. Avec 40 000 contrats, l'écart type est divisé par 2 et la probabilité baisse : c'est la mutualisation."
+        - "La simulation avec 200 000 contrats donne une moyenne proche de 100 € : la loi des grands nombres."
+
+  - type: vocabulaire
+    titre: "Vocabulary"
+    minutes: 1
+    intro: "Clique sur une carte : le terme anglais et une phrase d'entretien d'embauche."
+    cartes:
+      - ["Mutualisation", "pooling of risks", "Pooling makes the average claim cost predictable, not profitable."]
+      - ["Loi des grands nombres", "law of large numbers", "The law of large numbers applies to the average, not to each policy."]
+      - ["Théorème central limite", "central limit theorem", "We used the central limit theorem to approximate the aggregate loss."]
+      - ["Charge totale", "aggregate loss, total claims", "The aggregate loss has a mean of one million euros."]
+      - ["Chargement de sécurité", "safety loading, risk margin", "A safety loading of 16% keeps the probability of loss below 5%."]
+      - ["Risque de cumul", "accumulation risk, correlated risk", "A windstorm creates accumulation risk that pooling cannot remove."]

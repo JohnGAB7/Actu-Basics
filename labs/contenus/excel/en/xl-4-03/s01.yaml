@@ -1,0 +1,223 @@
+# English texts for session xl-4-03/s01. Numbers, answers and tests live in contenus/excel/xl-4-03/s01.yaml.
+titre: SUMIFS and COUNTIFS
+fiche:
+  vue_ensemble:
+    question: How do you add up or count only the rows that meet several conditions?
+    pourquoi: In plain words, each condition works like a sieve. Only the rows that pass every sieve are kept. Then Excel adds them up or counts them.
+    objectifs:
+    - 'Define: Add up or count only the rows that meet conditions.'
+    - Redo example 1 · Add up with one condition on your own.
+    - Redo example 2 · Count with one condition on your own.
+    - Redo example 3 · Two conditions at once on your own.
+    - 'Avoid the common mistake: The criterion without quotes.'
+    prerequis:
+    - 'Level 3: structured tables and clean data.'
+    - 'Level 4, lesson 2: INDEX and MATCH.'
+    carte:
+    - The range to add up first, then the range and criterion pairs
+    - SUMIFS adds up, COUNTIFS counts
+    - All conditions must be true
+    - Criteria in quotes, operator included
+  cours_complet:
+    sections:
+    - titre: Definition · Add up or count only the rows that meet conditions
+      contenu: 'The SUMIFS function adds up a range, but only on the rows that meet conditions. Its first argument is the range to add up. Then come pairs, a range to test, then the criterion to meet. The COUNTIFS function counts the rows, with the same pairs. A row is kept only if all the conditions are true. Each criterion is written in quotes. On screen: =SUMIFS(sum_range, criteria_range1, criteria1, [criteria_range2, criteria2] …) ; =COUNTIFS(criteria_range1, criteria1, [criteria_range2, criteria2] …) ; A row counts only if all conditions are true ; Criteria in quotes: "Auto", ">=1000".'
+    - titre: In plain words · A sieve that keeps the right rows, then a calculator
+      contenu: 'In plain words, each condition works like a sieve. Only the rows that pass every sieve are kept. Then Excel adds them up or counts them. On screen: Each condition is a sieve ; Rows that pass every sieve are added up or counted.'
+    - titre: Common mistake · The criterion without quotes
+      contenu: 'Cells (columns A to D), row by row — 1: Policy · Product · Premium · Auto premiums / 2: P-101 · Auto · €1,200 · €3,600 / 3: P-102 · Health · €2,500 / 4: P-103 · Auto · €900 · Auto count / 5: P-104 · Home · €1,600 · 3 / 6: P-105 · Auto · €1,500 / 7: P-106 · Health · €2,000 · Auto ≥ €1,000. In D8, enter =SUMIFS(Policies[Premium],Policies[Product],"Auto",Policies[Premium],>=1000). Enter =SUMIFS(Policies[Premium],Policies[Product],"Auto",Policies[Premium],">=1000"). Result: With quotes, the criterion is understood. Remember that in these functions, a criterion is always a text in quotes.'
+    - titre: Key points · The range to add up first, then the range and criterion pairs
+      contenu: 'SUMIFS adds up, COUNTIFS counts. For SUMIFS, the range to add up comes first, then the pairs of range and criterion. A row is kept only if all the conditions are true. And each criterion is written in quotes, operator included. On screen: SUMIFS adds up, COUNTIFS counts ; All conditions must be true ; Criteria in quotes, operator included.'
+  methodes:
+    methodes:
+    - titre: Method · SUMIFS and COUNTIFS
+      quand_utiliser: Add up or count only the rows that meet conditions.
+      etapes:
+      - =SUMIFS(sum_range, criteria_range1, criteria1, [criteria_range2, criteria2] …)
+      - =COUNTIFS(criteria_range1, criteria1, [criteria_range2, criteria2] …)
+      - A row counts only if all conditions are true
+      - 'Criteria in quotes: "Auto", ">=1000"'
+      controles:
+      - SUMIFS adds up, COUNTIFS counts
+      - All conditions must be true
+      - Criteria in quotes, operator included
+      erreurs:
+      - 'The criterion without quotes: '
+  exemples_guides:
+    exemples:
+    - titre: Example 1 · Add up with one condition
+      enonce: 'We want the total premium of the Auto policies. In D2, we type =SUMIFS(Policies[Premium],Policies[Product],"Auto"). Cells (columns A to D), row by row — 1: Policy · Product · Premium · Auto premiums / 2: P-101 · Auto · €1,200 / 3: P-102 · Health · €2,500 / 4: P-103 · Auto · €900 / 5: P-104 · Home · €1,600 / 6: P-105 · Auto · €1,500 / 7: P-106 · Health · €2,000.'
+      raisonnement:
+      - Enter =SUMIFS(Policies[Premium],Policies[Product],"Auto").
+      - Three Auto rows.
+      - 1,200 + 900 + 1,500 = €3,600.
+      resultat: Total Auto premium, €3,600
+      interpretation: There are three of them.
+      controles:
+      - Three Auto rows
+    - titre: Example 2 · Count with one condition
+      enonce: 'How many Auto policies are there? In D5, we type =COUNTIFS(Policies[Product],"Auto"). Cells (columns A to D), row by row — 1: Policy · Product · Premium · Auto premiums / 2: P-101 · Auto · €1,200 · €3,600 / 3: P-102 · Health · €2,500 / 4: P-103 · Auto · €900 · Auto count / 5: P-104 · Home · €1,600 / 6: P-105 · Auto · €1,500 / 7: P-106 · Health · €2,000.'
+      raisonnement:
+      - Enter =COUNTIFS(Policies[Product],"Auto").
+      - 1 + 1 + 1 = 3.
+      - Average Auto premium = €3,600 ÷ 3 = €1,200.
+      resultat: Three Auto policies
+      interpretation: There are three of them.
+      controles:
+      - There are three of them.
+    - titre: Example 3 · Two conditions at once
+      enonce: 'Cells (columns A to D), row by row — 1: Policy · Product · Premium · Auto premiums / 2: P-101 · Auto · €1,200 · €3,600 / 3: P-102 · Health · €2,500 / 4: P-103 · Auto · €900 · Auto count / 5: P-104 · Home · €1,600 · 3 / 6: P-105 · Auto · €1,500 / 7: P-106 · Health · €2,000 · Auto ≥ €1,000.'
+      raisonnement:
+      - Enter =SUMIFS(Policies[Premium],Policies[Product],"Auto",Policies[Premium],">=1000").
+      - 'Sieve 1: Auto product.'
+      - 'Sieve 2: €900 is below €1,000, the row is dropped.'
+      - 1,200 + 1,500 = €2,700.
+      resultat: Two conditions, €2,700
+      interpretation: The first sieve keeps the three Auto policies.
+      controles:
+      - 'Sieve 1: Auto product'
+      - 'Sieve 2: €900 is below €1,000, the row is dropped'
+  exercices_corriges:
+    exercices:
+    - titre: Exercise 3 · Add up and count with conditions
+      enonce: 'In D2, compute the total Health premium. In D4, count the Auto policies. In D6, compute the total Auto premium of at least one thousand euros. Cells (columns A to D), row by row — 1: Policy · Product · Premium · Health premiums / 2: P-201 · Health · €1,800 / 3: P-202 · Auto · €1,100 · Auto count / 4: P-203 · Health · €2,400 / 5: P-204 · Home · €1,300 · Auto ≥ €1,000 / 6: P-205 · Auto · €700.'
+      corrige:
+      - Enter =SUMIFS(Policies[Premium],Policies[Product],"Health").
+      - 1,800 + 2,400 = €4,200.
+      - In D4, enter =COUNTIFS(Policies[Product],"Auto").
+      - In D6, enter =SUMIFS(Policies[Premium],Policies[Product],"Auto",Policies[Premium],">=1000").
+      - €1,100 kept · €700 dropped, below the threshold.
+      - 'Result: €4,200 · 2 policies · €1,100.'
+      feedback: In D6, we add the second condition on the premium.
+    - titre: Spot the mistake · The criterion without quotes
+      enonce: 'Cells (columns A to D), row by row — 1: Policy · Product · Premium · Auto premiums / 2: P-101 · Auto · €1,200 · €3,600 / 3: P-102 · Health · €2,500 / 4: P-103 · Auto · €900 · Auto count / 5: P-104 · Home · €1,600 · 3 / 6: P-105 · Auto · €1,500 / 7: P-106 · Health · €2,000 · Auto ≥ €1,000. What does =SUMIFS(Policies[Premium],Policies[Product],"Auto",Policies[Premium],>=1000) return, and why is it wrong? Give the right formula.'
+      corrige:
+      - In D8, enter =SUMIFS(Policies[Premium],Policies[Product],"Auto",Policies[Premium],>=1000).
+      - Enter =SUMIFS(Policies[Premium],Policies[Product],"Auto",Policies[Premium],">=1000").
+      - 'Result: With quotes, the criterion is understood.'
+      feedback: Remember that in these functions, a criterion is always a text in quotes.
+  applications_labs:
+    applications:
+    - titre: Level 4 project · Two tables, one checked summary
+      contexte: There are four steps. One, fill the Region column of the Policies table, with a single XLOOKUP formula. Two, compute the total premium of the North, the South and the East with SUMIFS. Three, check that the sum of the regions equals the total premium. Four, choose the chart that compares the regions.
+      objectif: Bring every lesson of Level 4 together in one table, with formulas that can be copied.
+      entrees:
+      - 'Cells (columns A to F), row by row — 1: Policy · Code · Premium · Region · Code · Region / 2: P-101 · C02 · €1,200 · (empty) · C01 · North / 3: P-102 · C01 · €2,500 · (empty) · C02 · South / 4: P-103 · C04 · €900 · (empty) · C03 · North / 5: P-104 · C03 · €1,600 · (empty) · C04 · East / 6: P-105 · C01 · €1,500 / 7: P-106 · C02 · €2,000.'
+      hypotheses:
+      - Fictitious data from Actu-Basics Insurance, a fictitious company.
+      procedure:
+      - Enter =XLOOKUP([@Code],Advisors[Code],Advisors[Region]).
+      - In C9, enter =SUMIFS(Policies[Premium],Policies[Region],"North").
+      sorties:
+      - 'North: €5,600 · check correct'
+      validation:
+      - 2,500 + 1,600 + 1,500 = €5,600.
+      - 'South: 1,200 + 2,000 = €3,200 · East: €900.'
+      - 5,600 + 3,200 + 900 = €9,700 = total premium.
+      limites:
+      - The project assumes the Level 4 lessons were done in order.
+  synthese_references:
+    memo:
+    - SUMIFS adds up, COUNTIFS counts.
+    - For SUMIFS, the range to add up comes first, then the pairs of range and criterion.
+    - A row is kept only if all the conditions are true.
+    - And each criterion is written in quotes, operator included.
+    glossaire:
+    - definition: Adds up a range on the rows that meet every condition.
+    - definition: Counts the rows that meet every condition.
+    - definition: Condition written in quotation marks, operator included.
+    maitrise:
+    - I redo the examples and the exercise of the lesson “SUMIFS and COUNTIFS” on my own, and explain its common mistake.
+    references:
+    - titre: 'Excel path, Level 4 (Advanced functions), lesson 3: SUMIFS and COUNTIFS'
+      detail: Level 4 full-course video, with its worked exercises and project
+    - titre: Microsoft, Excel help
+      detail: Microsoft's official documentation on Excel functions and commands
+etapes:
+- titre: The recap
+  blocs:
+  - p: <b>Definition.</b> The SUMIFS function adds up a range, but only on the rows that meet conditions. Its first argument is the range to add up. Then come pairs, a range to test, then the criterion to meet. The COUNTIFS function counts the rows, with the same pairs. A row is kept only if all the conditions are true. Each criterion is written in quotes.
+  - p: In plain words, each condition works like a sieve. Only the rows that pass every sieve are kept. Then Excel adds them up or counts them.
+  - note: <b>Common mistake · The criterion without quotes.</b> Excel then rejects the formula and shows an error message. The fix is to wrap the criterion in quotes, operator included. Remember that in these functions, a criterion is always a text in quotes.
+  - sources:
+    - titre: Stand-alone sheet of lesson 3
+      detail: '“Sheet” button at the top of the session: the full lesson, the method, guided examples and worked exercises'
+    - titre: Microsoft, Excel help
+      detail: Official documentation of functions and commands
+- titre: Check
+  intro: Answer without rereading the recap. Every answer is explained.
+  questions:
+  - q: In SUMIFS, which argument comes first?
+    options:
+    - The range to add up
+    - The range to test
+    - The criterion
+    pourquoi:
+      rappel: SUMIFS starts with the range to add up, then the pairs of range to test and criterion.
+      formule: \text{SUMIFS(sum, range1, criterion1, ...)}
+      exemple: =SUMIFS(Policies[Premium],Policies[Product],"Auto").
+  - q: With two conditions, when is a row kept?
+    options:
+    - If every condition is true
+    - If at least one is true
+    - If the first one is true
+    pourquoi:
+      rappel: A row is kept only if every condition is true, like AND.
+      formule: \text{condition 1} \wedge \text{condition 2}
+      exemple: 'Auto and premium ≥ 1000: 800 is left out.'
+  - q: How do you write the criterion “premium of at least 1000”?
+    options:
+    - <code>>=1000</code> without quotation marks
+    - <code>">=1000"</code>
+    - <code>=>1000</code>
+    pourquoi:
+      rappel: Each criterion is written in quotation marks, operator included.
+      exemple: Without quotation marks, Excel cannot read the formula.
+  - q: Which function counts the Auto policies?
+    options:
+    - <code>=COUNTIFS(Policies[Product],"Auto")</code>
+    - <code>=COUNT(Policies[Product])</code>
+    - <code>=SUMIFS(Policies[Product],"Auto")</code>
+    pourquoi:
+      rappel: COUNTIFS counts rows with the same range and criterion pairs, with no range to add up.
+      formule: \text{COUNTIFS(range, criterion)}
+      exemple: Four Auto policies in this session's table.
+      piege: COUNT counts numbers, and Product holds only text.
+- titre: By hand
+  intro: 'Actu-Basics Insurance, a fictitious company, keeps its policies in the structured table Policies (7 rows). Give: (1) the sum of Auto premiums; (2) the number of Auto policies; (3) the sum of Auto premiums of at least 1000; (4) the number of policies with a premium of at least 1500; (5) the average Auto premium.'
+  donnees:
+    entetes:
+    - Policy
+    - Product
+    - Premium
+    lignes:
+    - - P-201
+      - Auto
+      - '1400'
+    - - P-202
+      - Health
+      - '2300'
+    - - P-203
+      - Auto
+      - '800'
+    - - P-204
+      - Home
+      - '1700'
+    - - P-205
+      - Auto
+      - '1600'
+    - - P-206
+      - Health
+      - '1900'
+    - - P-207
+      - Auto
+      - '1100'
+  champs:
+  - libelle: (1) Auto sum
+  - libelle: (2) Auto count
+  - libelle: (3) Auto ≥ 1000
+  - libelle: (4) Premiums ≥ 1500
+  - libelle: (5) Auto average
+  solution: '(1) $1400 + 800 + 1600 + 1100 = 4900$. $\quad$ (2) 4 Auto policies. $\quad$ (3) 800 is left out: $1400 + 1600 + 1100 = 4100$. $\quad$ (4) 2300, 1700, 1600 and 1900: 4 policies. $\quad$ (5) $4900 / 4 = 1225$.'
+- titre: Vocabulary
+  intro: 'Tap a card: the French term and a job-interview sentence.'

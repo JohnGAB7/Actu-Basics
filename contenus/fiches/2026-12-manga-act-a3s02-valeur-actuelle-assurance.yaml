@@ -1,0 +1,761 @@
+# Parcours actuariel (DEC-086), vidéo 19 : séance A3 s02 « Valeur actuelle d'une assurance ».
+# BROUILLON. Écrite le 25/12/2026 par le fil « Concevoir les leçons » (tout le Parcours actuariel à ce fil, Shorts
+# compris ; suite du parcours sans attendre la validation entre vidéos, JG du 24/12).
+# Règles appliquées : DEC-119 (démonstrations à la craie ligne par ligne, calculs au crayon, graphiques en vectoriel),
+# DEC-120 (signe × entre les expressions, aucune étape supposée connue), DEC-123 (écriture silencieuse).
+# Source de la matière : séance du site labs/contenus/actuariat/a3/s02.yaml (table MK de la séance 1, taux technique
+# fictif de 2,5 % ; table jouet 100, 90, 60, 20, 0 à 5 % ; exemples et exercices).
+# Neuf dans la vidéo : trois animations vectorielles (`capital_differe`, `flux_deces`, `sensibilite_taux`) ;
+# démonstrations écrites du capital différé comme espérance, de la temporaire comme somme sur les années de décès, des
+# décompositions (mixte, différée, récurrence) et de la variance par le facteur v au carré.
+# Compétences : définir la valeur actuelle actuarielle, calculer un capital différé, une temporaire décès, une vie
+# entière, une mixte et une vie entière différée, une prime unique nette, et la variance de la valeur actualisée.
+# Prérequis enseignés avant : vidéo 3 (actualisation, facteur v), vidéo 9 (espérance, variance E[X²] − E[X]²),
+# vidéo 11 (loi des grands nombres), vidéo 18 (table de mortalité, survie, décès différé).
+# Vidéo précédente : « Force de mortalité et espérance de vie » (A3 s01). Vidéo suivante : « Rentes viagères » (A3 s03).
+# Fil rouge : Marvette prépare sa retraite chez Actu-Basics Assurance, entreprise fictive.
+# Voix narratrice (DEC-088) : elle parle des personnages, jamais en leur nom ; bouches immobiles.
+id: 2026-12-manga-act-a3s02-valeur-actuelle-assurance
+type_fiche: manga
+langues: [fr, en]
+competence:
+  fr: "Calculer la valeur actuelle actuarielle d'un capital différé, d'une assurance temporaire, vie entière, mixte ou différée, la prime unique nette et la variance de la valeur actualisée"
+  en: "Compute the actuarial present value of a pure endowment, of term, whole life, endowment and deferred insurance, the net single premium and the variance of the present value"
+validation:
+  statut: brouillon
+
+editions:
+  fr:
+    titre: "Valeur actuelle d'une assurance vie : capital différé, temporaire, vie entière | Parcours actuariel 19"
+    miniature: "Prime unique : 73 096 €"
+    description: >-
+      Séance A3 s02 du Parcours actuariel, du niveau bac jusqu'aux examens professionnels d'actuariat (examen FAM de la
+      Society of Actuaries). Combien vaut aujourd'hui la promesse de payer un capital au décès, ou à une date si
+      l'assuré est en vie ? Tu vois mille assurés devenir 622 survivants et le capital se ramener à aujourd'hui, tu
+      démontres au tableau les formules du capital différé, de la temporaire, de la vie entière et de la mixte, tu vois
+      la prime grimper quand le taux baisse, puis tu calcules la variance de la valeur actualisée comme à l'examen.
+      Exemples fictifs d'Actu-Basics Assurance, entreprise fictive. Définitions formelles, démonstrations écrites à la
+      main, exemples résolus pas à pas, erreurs fréquentes et exercices corrigés jusqu'au type examen.
+    hashtags: ["#actuariat", "#assurancevie", "#valeuractuelle", "#examenFAM", "#manga"]
+  en:
+    titre: "Present value of life insurance: pure endowment, term, whole life | Actuarial path 19"
+    miniature: "Single premium: €73,096"
+    description: >-
+      Session A3 s02 of the Actuarial path, from high school to professional actuarial exams (Society of Actuaries Exam
+      FAM). What is a promise to pay a sum at death, or at a date if the policyholder is alive, worth today? You watch one
+      thousand policyholders become 622 survivors and the benefit brought back to today, prove on the blackboard the
+      formulas of the pure endowment, term, whole life and endowment insurance, see the premium climb when the rate
+      falls, then compute the variance of the present value as in the exam. Fictional examples from Actu-Basics
+      Insurance, a fictional company. Formal definitions, handwritten proofs, worked examples step by step, common
+      mistakes and solved exercises up to exam level.
+    hashtags: ["#actuarial", "#lifeinsurance", "#presentvalue", "#examFAM", "#manga"]
+
+pages:
+  # ------------------------------------------------------------------ ouverture
+  - type: scene
+    decor: bureau-assurance
+    decor_trace: true
+    ambiance: bureau
+    bruitages: [{nom: jingle, a: [-1, 0.0], volume: 2.5}]
+    pause_debut: 3.0
+    opacite_decor: 0.65
+    profondeur: 30
+    objets: [{nom: contrat, x: 1000, y: 620, hauteur: 240, anim: trace, a: [1, 0.2]}]
+    persos: [{nom: john-salue, x: 330, hauteur: 600}, {nom: marvette-reflechie, x: 1620, hauteur: 560, a: [1, 0.0]}]
+    bulles:
+      - {texte: {fr: "Combien payer aujourd'hui pour ce contrat ?", en: "How much to pay today for this contract?"}, x: 1000, y: 210, largeur: 660, a: [2, 0.2], queue: [0.8, 1.2]}
+    cartouche: {texte: {fr: "Une date incertaine, un montant connu", en: "An uncertain date, a known amount"}, a: [3, 0.0]}
+    voix:
+      fr: ["Bonjour et bienvenue dans le parcours actuariel d'Actu-Basics ! Avec John, notre actuaire, on continue le module sur l'assurance vie.",
+           "Chez Actu-Basics Assurance, une entreprise fictive, Marvette a soixante-cinq ans. On lui propose un contrat qui versera un capital à son décès, ou bien à une date fixée si elle est encore en vie.",
+           "Le montant est connu, mais pas la date du paiement : elle dépend de la vie de Marvette. Combien ce contrat vaut-il aujourd'hui ?",
+           "Dans cette séance, on réunit les deux outils déjà vus, l'actualisation et les probabilités de survie, pour calculer la valeur actuelle d'une assurance, sa prime unique et son risque."]
+      en: ["Hello and welcome to the Actu-Basics actuarial path! With John, our actuary, we continue the module on life insurance.",
+           "At Actu-Basics Insurance, a fictional company, Marvette is sixty-five. She is offered a contract that will pay a sum at her death, or at a set date if she is still alive.",
+           "The amount is known, but not the payment date: it depends on Marvette's life. What is this contract worth today?",
+           "In this session, we bring together the two tools already seen, discounting and survival probabilities, to compute the present value of an insurance, its single premium and its risk."]
+
+  - type: scene
+    titre: {fr: "LA QUESTION D'EXAMEN", en: "THE EXAM QUESTION"}
+    decor: bureau-assurance
+    opacite_decor: 0.3
+    x_liste: 640
+    liste:
+      - {texte: {fr: "Table : l(0) = 100, l(1) = 90, l(2) = 60, l(3) = 20, l(4) = 0", en: "Table: l(0) = 100, l(1) = 90, l(2) = 60, l(3) = 20, l(4) = 0"}, a: [0, 0.4]}
+      - {texte: {fr: "Taux 5 % · vie entière de capital 1 à l'âge 0", en: "Rate 5% · whole life of benefit 1 at age 0"}, a: [0, 2.0]}
+      - {texte: {fr: "Valeur actuelle ? Écart type de la valeur actualisée ?", en: "Present value? Standard deviation of the present value?"}, a: [1, 0.1]}
+    persos: [{nom: cubo-montre, x: 1700, hauteur: 380}]
+    voix:
+      fr: ["À la fin de cette vidéo, tu sauras résoudre ce problème de type examen. Une petite table compte cent naissances, puis nonante, soixante, vingt et zéro survivants. Le taux est de cinq pour cent, et le contrat est une vie entière de capital un, souscrite à la naissance.",
+           "Que vaut ce contrat aujourd'hui ? Et quel est l'écart type de sa valeur actualisée ? On le résoudra ensemble à la fin."]
+      en: ["By the end of this video, you will solve this exam-style problem. A small table counts one hundred births, then ninety, sixty, twenty and zero survivors. The rate is five percent, and the contract is a whole life insurance of benefit one, taken out at birth.",
+           "What is this contract worth today? And what is the standard deviation of its present value? We will solve it together at the end."]
+
+  - type: scene
+    decor: bureau-assurance
+    opacite_decor: 0.35
+    persos: [{nom: cubo-face, x: 960, hauteur: 520}]
+    bulles: [{texte: {fr: "Prérequis : vidéos 3, 9, 11 et 18 !", en: "Prerequisite: videos 3, 9, 11 and 18!"}, x: 960, y: 230, largeur: 640, a: [0, 0.2]}]
+    voix:
+      fr: ["Pour cette séance, il te faut l'actualisation et le facteur v de la vidéo trois, l'espérance et la variance d'une variable de la vidéo neuf, la loi des grands nombres de la vidéo onze, et la table de mortalité de la vidéo dix-huit. Tout le reste sera défini ici."]
+      en: ["For this session, you need discounting and the factor v from video three, the expectation and variance of a random variable from video nine, the law of large numbers from video eleven, and the life table from video eighteen. Everything else will be defined here."]
+
+  - type: scene
+    titre: {fr: "AU PROGRAMME", en: "WHAT YOU WILL LEARN"}
+    x_liste: 880
+    liste:
+      - {texte: {fr: "Valeur actuelle et capital différé", en: "Present value and pure endowment"}, a: [1, 0.0]}
+      - {texte: {fr: "L'assurance temporaire décès", en: "Term insurance"}, a: [2, 0.0]}
+      - {texte: {fr: "Vie entière, mixte et différée", en: "Whole life, endowment and deferred"}, a: [3, 0.0]}
+      - {texte: {fr: "La variance de la valeur actualisée", en: "The variance of the present value"}, a: [4, 0.0]}
+    persos: [{nom: john-presente, x: 370, hauteur: 520}]
+    voix:
+      fr: ["Voici les quatre chapitres de cette séance.",
+           "Un, la valeur actuelle actuarielle, et le contrat le plus simple, le capital différé.",
+           "Deux, l'assurance temporaire décès, qui paie si le décès arrive avant une date.",
+           "Trois, la vie entière, la mixte et la vie entière différée, et ce que le taux change à la prime.",
+           "Quatre, la variance de la valeur actualisée, pour mesurer le risque d'un seul contrat."]
+      en: ["Here are the four chapters of this session.",
+           "One, the actuarial present value, and the simplest contract, the pure endowment.",
+           "Two, term insurance, which pays if death occurs before a date.",
+           "Three, whole life, endowment and deferred whole life insurance, and what the rate changes in the premium.",
+           "Four, the variance of the present value, to measure the risk of a single contract."]
+
+  # ------------------------------------------------------------------ chapitre 1 · valeur actuelle et capital différé
+  - type: scene
+    titre: {fr: "CHAPITRE 1", en: "CHAPTER 1"}
+    sous_titre: {fr: "valeur actuelle et capital différé", en: "present value and pure endowment"}
+    decor: salle-de-classe
+    decor_trace: true
+    ambiance: salle-de-classe
+    profondeur: 24
+    objets: [{nom: tirelire, x: 1000, y: 620, hauteur: 220, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: john-prof-presente, x: 330, hauteur: 560}]
+    bulles: [{texte: {fr: "Actualiser, puis pondérer par la probabilité", en: "Discount, then weight by the probability"}, x: 1320, y: 320, largeur: 560, a: [1, 0.3]}]
+    voix:
+      fr: ["Passons au chapitre un, la valeur actuelle actuarielle. Un euro payé dans dix ans vaut moins qu'un euro aujourd'hui : c'est l'actualisation de la vidéo trois.",
+           "Mais en assurance vie, le paiement n'est même pas sûr, ou sa date est inconnue. Il faut donc actualiser, puis tenir compte de la probabilité du paiement."]
+      en: ["Let us move on to chapter one, the actuarial present value. One euro paid in ten years is worth less than one euro today: this is the discounting of video three.",
+           "But in life insurance, the payment is not even certain, or its date is unknown. So we must discount, then account for the probability of the payment."]
+
+  - type: definition
+    style: tableau
+    perso_parle: false
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "valeur actuelle actuarielle", en: "actuarial present value"}
+    hypotheses:
+      fr: "Un contrat paie un montant à une date qui dépend de la vie de l'assuré. Au taux technique i, on note v = 1 ÷ (1 + i).\nSa valeur actuelle actuarielle est l'espérance du paiement actualisé :"
+      en: "A contract pays an amount at a date that depends on the policyholder's life. At the valuation rate i, we write v = 1 ÷ (1 + i).\nIts actuarial present value is the expectation of the discounted payment:"
+    formule: '\text{VAA}=E\left[\text{paiement}\times v^{\text{date}}\right]\qquad v=\dfrac{1}{1+i}'
+    lecture: {fr: "Payer 1 à la date t avec la probabilité p vaut v puissance t × p", en: "Paying 1 at date t with probability p is worth v to the t × p"}
+    voix:
+      fr: ["Définition. Un contrat paie un montant à une date qui dépend de la vie de l'assuré. Au taux technique i, on note v égal un divisé par un plus i, le facteur d'actualisation d'une année. La valeur actuelle actuarielle du contrat est l'espérance du paiement actualisé, le paiement fois v puissance la date. Si le paiement vaut un à la date t avec la probabilité p, sa valeur actuelle est v puissance t fois p. Pourquoi l'espérance ? Par la loi des grands nombres de la vidéo onze : sur beaucoup d'assurés indépendants, le coût actualisé moyen par contrat se rapproche de cette espérance.",
+           "Dit simplement, on ramène chaque paiement possible à aujourd'hui, puis on le pondère par sa chance d'arriver. Par exemple, un euro payé dans deux ans si une pièce tombe sur pile, à cinq pour cent, vaut un divisé par un virgule zéro cinq au carré, fois un demi, soit environ quarante-cinq centimes."]
+      en: ["Definition. A contract pays an amount at a date that depends on the policyholder's life. At the valuation rate i, we write v equal to one divided by one plus i, the discount factor for one year. The actuarial present value of the contract is the expectation of the discounted payment, the payment times v to the power of the date. If the payment is one at date t with probability p, its present value is v to the power t times p. Why the expectation? By the law of large numbers of video eleven: over many independent policyholders, the average discounted cost per contract gets close to this expectation.",
+           "Put simply, we bring each possible payment back to today, then weight it by its chance of happening. For example, one euro paid in two years if a coin lands on heads, at five percent, is worth one divided by one point zero five squared, times one half, which is about forty-five cents."]
+
+  - type: demonstration
+    sous_titre: {fr: "le capital différé, une espérance à deux issues", en: "the pure endowment, an expectation with two outcomes"}
+    enonce: {fr: "Capital différé : on paie 1 dans n ans si l'assuré d'âge x est encore en vie, rien sinon. Z est le paiement actualisé.", en: "Pure endowment: we pay 1 in n years if the policyholder aged x is still alive, nothing otherwise. Z is the discounted payment."}
+    lignes:
+      - {tex: {fr: 'Z=v^{n}\ \text{si vivant à }x+n,\qquad Z=0\ \text{sinon}', en: 'Z=v^{n}\ \text{if alive at }x+n,\qquad Z=0\ \text{otherwise}'}}
+      - {tex: 'E(Z)=v^{n}\times{}_{n}p_{x}+0\times{}_{n}q_{x}'}
+      - {tex: '{}_{n}E_{x}=v^{n}\times{}_{n}p_{x}=v^{n}\times\dfrac{l_{x+n}}{l_{x}}', encadre: true}
+    voix:
+      fr: ["Démonstration au tableau. Le contrat le plus simple est le capital différé : on paie un dans n ans si l'assuré d'âge x est encore en vie, et rien sinon. On note Z le paiement actualisé.",
+           "Si l'assuré est vivant à x plus n, on paie un à la date n, qui vaut aujourd'hui v puissance n. S'il est décédé, on ne paie rien : Z vaut zéro. Z n'a que deux valeurs possibles.",
+           "L'espérance d'une variable à deux valeurs, vidéo neuf, est la somme de chaque valeur fois sa probabilité. Être vivant à x plus n a la probabilité n p x, de la vidéo dix-huit, et le contraire a la probabilité n q x.",
+           "Le terme en zéro disparaît. Le capital différé, noté n E x, vaut v puissance n fois n p x, c'est-à-dire v puissance n fois l de x plus n sur l de x. Deux réductions : l'attente, et le risque de ne pas toucher le capital."]
+      en: ["Proof on the blackboard. The simplest contract is the pure endowment: we pay one in n years if the policyholder aged x is still alive, and nothing otherwise. We write Z for the discounted payment.",
+           "If the policyholder is alive at x plus n, we pay one at date n, which is worth v to the power n today. If they have died, we pay nothing: Z equals zero. Z has only two possible values.",
+           "The expectation of a variable with two values, video nine, is the sum of each value times its probability. Being alive at x plus n has probability n p x, from video eighteen, and the complement has probability n q x.",
+           "The zero term disappears. The pure endowment, written n E x, equals v to the power n times n p x, that is, v to the power n times l of x plus n over l of x. Two reductions: the waiting, and the risk of not receiving the benefit."]
+
+  - type: vecto
+    titre: {fr: "EXEMPLE 1.1", en: "EXAMPLE 1.1"}
+    sous_titre: {fr: "mille assurés de 65 ans, un euro chacun à 75 ans", en: "one thousand policyholders aged 65, one euro each at 75"}
+    animation: capital_differe
+    pleine: true
+    donnees: {assures: 1000, survie: 0.62216, taux: 2.5, duree: 10, age: 65}
+    voix:
+      fr: ["Voyons-le sur un groupe. Actu-Basics Assurance a mille assurés de soixante-cinq ans, comme Marvette. Chacun recevra un euro à soixante-quinze ans, s'il est encore en vie. Chaque point représente dix personnes.",
+           "La table de la vidéo dix-huit donne la survie de soixante-cinq à soixante-quinze ans, zéro virgule six mille deux cent vingt-deux. Sur mille assurés, environ six cent vingt-deux seront en vie : l'assureur devra verser six cent vingt-deux euros dans dix ans.",
+           "Au taux technique de deux virgule cinq pour cent, v puissance dix vaut zéro virgule sept mille huit cent douze. Pour disposer de six cent vingt-deux euros dans dix ans, il suffit de placer aujourd'hui environ quatre cent quatre-vingt-six euros.",
+           "Par assuré, cela fait zéro virgule sept mille huit cent douze fois zéro virgule six mille deux cent vingt-deux, soit zéro virgule quatre mille huit cent soixante : c'est exactement le capital différé démontré au tableau."]
+      en: ["Let us see it on a group. Actu-Basics Insurance has one thousand policyholders aged sixty-five, like Marvette. Each will receive one euro at seventy-five, if still alive. Each dot stands for ten people.",
+           "The table of video eighteen gives survival from sixty-five to seventy-five, zero point six two two two. Out of one thousand policyholders, about six hundred and twenty-two will be alive: the insurer will have to pay six hundred and twenty-two euros in ten years.",
+           "At the valuation rate of two point five percent, v to the power ten is zero point seven eight one two. To have six hundred and twenty-two euros in ten years, it is enough to invest about four hundred and eighty-six euros today.",
+           "Per policyholder, this makes zero point seven eight one two times zero point six two two two, which is zero point four eight six zero: exactly the pure endowment we proved on the blackboard."]
+
+  - type: calcul
+    ecriture: main
+    titre: {fr: "EXEMPLE 1.2", en: "EXAMPLE 1.2"}
+    sous_titre: {fr: "la prime unique d'un capital de 50 000 €", en: "the single premium of a €50,000 benefit"}
+    cartouche: {fr: "Table du parcours, 2,5 % : l(65) = 716 046, l(75) = 445 496", en: "Path's table, 2.5%: l(65) = 716,046, l(75) = 445,496"}
+    taille: 58
+    lignes:
+      - {tex: {fr: 'v^{10}=1\div 1{,}025^{10}=0{,}78120', en: 'v^{10}=1\div 1.025^{10}=0.78120'}, a: [0, 0.6]}
+      - {tex: {fr: '{}_{10}E_{65}=0{,}78120\times 445\,496\div 716\,046=0{,}48603', en: '{}_{10}E_{65}=0.78120\times 445{,}496\div 716{,}046=0.48603'}, a: [1, 0.2]}
+      - {tex: {fr: '50\,000\times 0{,}48603=24\,302\ \text{€}', en: '50{,}000\times 0.48603=\text{€}24{,}302'}, a: [2, 0.2]}
+    resultat: {tex: {fr: '24\,302\ \text{€}', en: '\text{€}24{,}302'}, a: [3, 0.2]}
+    verification:
+      a: [3, 0.6]
+      bulle: {fr: "Placement sûr : 39 060 €", en: "Sure payment: €39,060"}
+    voix:
+      fr: ["Exemple résolu. Actu-Basics Assurance promet cinquante mille euros à Marvette si elle atteint soixante-quinze ans. D'abord l'actualisation : v puissance dix vaut un divisé par un virgule zéro deux cinq puissance dix, soit zéro virgule septante-huit mille cent vingt.",
+           "Ensuite la survie : on multiplie par quatre cent quarante-cinq mille quatre cent nonante-six divisé par sept cent seize mille quarante-six. Le capital différé vaut zéro virgule quarante-huit mille six cent trois.",
+           "La prime unique nette est le capital fois la valeur actuelle : cinquante mille fois zéro virgule quarante-huit mille six cent trois, soit vingt-quatre mille trois cent deux euros.",
+           "Marvette paie environ vingt-quatre mille trois cents euros aujourd'hui. Un simple placement sans risque de décès coûterait trente-neuf mille soixante euros : la survie réduit la prime de plus d'un tiers."]
+      en: ["Worked example. Actu-Basics Insurance promises fifty thousand euros to Marvette if she reaches seventy-five. First the discounting: v to the power ten is one divided by one point zero two five to the power ten, which is zero point seven eight one two zero.",
+           "Then survival: we multiply by four hundred and forty-five thousand four hundred and ninety-six divided by seven hundred and sixteen thousand and forty-six. The pure endowment is zero point four eight six zero three.",
+           "The net single premium is the benefit times the present value: fifty thousand times zero point four eight six zero three, which is twenty-four thousand three hundred and two euros.",
+           "Marvette pays about twenty-four thousand three hundred euros today. A plain investment without death risk would cost thirty-nine thousand and sixty euros: survival cuts the premium by more than a third."]
+
+  - type: erreur
+    titre: {fr: "ERREUR FRÉQUENTE", en: "COMMON MISTAKE"}
+    bulle: {fr: "Oublier la survie ?", en: "Forget survival?"}
+    faux: {fr: '{}_{10}E_{65}=v^{10}=0{,}7812', en: '{}_{10}E_{65}=v^{10}=0.7812'}
+    explication: {fr: '\text{c''est la valeur d''un euro sûr, pas d''un euro sous condition de vie}', en: '\text{this is the value of a sure euro, not of a euro if alive}'}
+    cartouche: {fr: "Deux réductions, jamais une seule : l'actualisation ET la survie.", en: "Two reductions, never just one: discounting AND survival."}
+    correction: {fr: '{}_{10}E_{65}=v^{10}\times{}_{10}p_{65}=0{,}4860', en: '{}_{10}E_{65}=v^{10}\times{}_{10}p_{65}=0.4860'}
+    voix:
+      fr: ["Erreur fréquente. On actualise le capital, et l'on s'arrête : zéro virgule sept mille huit cent douze. C'est la valeur d'un euro sûr. À l'inverse, garder seulement la survie, zéro virgule six mille deux cent vingt-deux, oublie l'attente de dix ans.",
+           "Le capital différé cumule les deux réductions : v puissance dix fois la survie, soit zéro virgule quatre mille huit cent soixante."]
+      en: ["Common mistake. We discount the benefit, and stop there: zero point seven eight one two. That is the value of a sure euro. Conversely, keeping only survival, zero point six two two two, forgets the ten-year wait.",
+           "The pure endowment combines both reductions: v to the power ten times survival, which is zero point four eight six zero."]
+
+  - type: exercice
+    ecriture: main
+    sous_titre: {fr: "exercice 1.1 · application", en: "exercise 1.1 · application"}
+    pause: 8
+    enonce:
+      fr: "Probabilité d'être en vie dans 10 ans : 0,8 ; taux 3 %.\nCalcule la prime unique nette d'un capital différé de 50 000 € à 10 ans."
+      en: "Probability of being alive in 10 years: 0.8; rate 3%.\nCompute the net single premium of a €50,000 pure endowment in 10 years."
+    lignes:
+      - {tex: {fr: 'v^{10}=1\div 1{,}03^{10}=0{,}74409', en: 'v^{10}=1\div 1.03^{10}=0.74409'}, a: [1, 0.3]}
+      - {tex: {fr: '{}_{10}E_{x}=0{,}74409\times 0{,}8=0{,}59527', en: '{}_{10}E_{x}=0.74409\times 0.8=0.59527'}, a: [2, 0.3]}
+      - {tex: {fr: '50\,000\times 0{,}59527=29\,764\ \text{€}', en: '50{,}000\times 0.59527=\text{€}29{,}764'}, a: [3, 0.3]}
+    resultat: {tex: {fr: '29\,764\ \text{€}', en: '\text{€}29{,}764'}}
+    voix:
+      fr: ["À toi de jouer ! Un assuré a la probabilité zéro virgule huit d'être encore en vie dans dix ans, et le taux est de trois pour cent. Calcule la prime unique nette d'un capital différé de cinquante mille euros à dix ans. Mets la vidéo sur pause.",
+           "L'actualisation d'abord : un divisé par un virgule zéro trois puissance dix, soit zéro virgule septante-quatre mille quatre cent neuf.",
+           "Puis la survie : zéro virgule septante-quatre mille quatre cent neuf fois zéro virgule huit, soit zéro virgule cinquante-neuf mille cinq cent vingt-sept.",
+           "La prime est cinquante mille fois zéro virgule cinquante-neuf mille cinq cent vingt-sept, soit vingt-neuf mille sept cent soixante-quatre euros.",
+           "Deux réductions, l'attente et la survie. Bravo si tu les as toutes les deux !"]
+      en: ["Your turn! A policyholder has probability zero point eight of still being alive in ten years, and the rate is three percent. Compute the net single premium of a fifty thousand euro pure endowment in ten years. Pause the video.",
+           "Discounting first: one divided by one point zero three to the power ten, which is zero point seven four four zero nine.",
+           "Then survival: zero point seven four four zero nine times zero point eight, which is zero point five nine five two seven.",
+           "The premium is fifty thousand times zero point five nine five two seven, which is twenty-nine thousand seven hundred and sixty-four euros.",
+           "Two reductions, the waiting and survival. Well done if you had both!"]
+
+  # ------------------------------------------------------------------ chapitre 2 · temporaire décès
+  - type: scene
+    titre: {fr: "CHAPITRE 2", en: "CHAPTER 2"}
+    sous_titre: {fr: "l'assurance temporaire décès", en: "term insurance"}
+    decor: salle-de-classe
+    decor_trace: true
+    ambiance: salle-de-classe
+    profondeur: 24
+    objets: [{nom: parapluie, x: 1000, y: 620, hauteur: 230, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: john-prof-presente, x: 330, hauteur: 560}]
+    bulles: [{texte: {fr: "Le montant est sûr, la date ne l'est pas", en: "The amount is sure, the date is not"}, x: 1320, y: 320, largeur: 560, a: [1, 0.3]}]
+    voix:
+      fr: ["Chapitre deux, l'assurance temporaire décès. Cette fois, on paie au décès, s'il arrive avant une date fixée. Le montant est connu, mais il peut tomber à plusieurs dates.",
+           "Il faut donc additionner tous les paiements possibles, chacun actualisé à sa date et pondéré par la probabilité de mourir cette année-là."]
+      en: ["Chapter two, term insurance. This time, we pay at death, if it occurs before a set date. The amount is known, but it can fall on several dates.",
+           "So we must add up all the possible payments, each discounted to its date and weighted by the probability of dying that year."]
+
+  - type: definition
+    style: tableau
+    perso_parle: false
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "assurance temporaire décès", en: "term insurance"}
+    hypotheses:
+      fr: "La temporaire de durée n paie 1 à la fin de l'année du décès, si le décès a lieu avant l'âge x + n.\nUn décès dans l'année k + 1 a la probabilité k|q(x) = d(x + k) ÷ l(x), avec d(x) = l(x) − l(x + 1), et il est payé à la date k + 1 :"
+      en: "Term insurance of duration n pays 1 at the end of the year of death, if death occurs before age x + n.\nA death in year k + 1 has probability k|q(x) = d(x + k) ÷ l(x), with d(x) = l(x) − l(x + 1), and is paid at date k + 1:"
+    formule: 'A^{1}_{x:\overline{n}|}=\sum_{k=0}^{n-1}v^{k+1}\times{}_{k|}q_{x}=\sum_{k=0}^{n-1}v^{k+1}\times\dfrac{d_{x+k}}{l_{x}}'
+    lecture: {fr: "Le petit 1 au-dessus du x : seul le décès est couvert", en: "The small 1 above the x: only death is covered"}
+    voix:
+      fr: ["Définition. L'assurance temporaire décès de durée n paie un à la fin de l'année du décès, si le décès a lieu avant l'âge x plus n. Un décès dans l'année k plus un, entre x plus k et x plus k plus un, a la probabilité k barre q x, les décès d de x plus k divisés par l de x, où d est la différence de deux lignes de la table. Il est payé à la date k plus un. La valeur actuelle de la temporaire, notée A un x n, est la somme, pour k de zéro à n moins un, de v puissance k plus un fois k barre q x.",
+           "Dit simplement, on fait la liste des années où le décès peut arriver. Pour chacune, on actualise le capital à la fin de cette année, et on le pondère par la probabilité de mourir pendant cette année-là."]
+      en: ["Definition. Term insurance of duration n pays one at the end of the year of death, if death occurs before age x plus n. A death in year k plus one, between x plus k and x plus k plus one, has probability k bar q x, the deaths d of x plus k divided by l of x, where d is the difference of two rows of the table. It is paid at date k plus one. The present value of term insurance, written A one x n, is the sum, for k from zero to n minus one, of v to the power k plus one times k bar q x.",
+           "Put simply, we list the years in which death can occur. For each one, we discount the benefit to the end of that year, and weight it by the probability of dying during that year."]
+
+  - type: demonstration
+    sous_titre: {fr: "pourquoi cette somme", en: "why this sum"}
+    enonce: {fr: "K(x) est le nombre d'années entières encore vécues (vidéo 18). Le décès a lieu dans l'année K + 1, payé à la date K + 1.", en: "K(x) is the number of whole years still lived (video 18). Death occurs in year K + 1, paid at date K + 1."}
+    lignes:
+      - {tex: {fr: 'Z=v^{K+1}\ \text{si}\ K\leq n-1,\qquad Z=0\ \text{sinon}', en: 'Z=v^{K+1}\ \text{if}\ K\leq n-1,\qquad Z=0\ \text{otherwise}'}}
+      - {tex: {fr: 'P(K=k)=\dfrac{l_{x+k}-l_{x+k+1}}{l_{x}}={}_{k|}q_{x}\quad(\text{vidéo 18})', en: 'P(K=k)=\dfrac{l_{x+k}-l_{x+k+1}}{l_{x}}={}_{k|}q_{x}\quad(\text{video 18})'}}
+      - {tex: 'E(Z)=\sum_{k=0}^{n-1}v^{k+1}\times P(K=k)'}
+      - {tex: 'A^{1}_{x:\overline{n}|}=\sum_{k=0}^{n-1}v^{k+1}\times{}_{k|}q_{x}', encadre: true}
+    voix:
+      fr: ["Démonstration au tableau. On reprend K x, le nombre d'années entières que l'assuré vivra encore, de la vidéo dix-huit. S'il vit exactement k années entières, il meurt pendant l'année k plus un, et le capital est versé à la fin de cette année, à la date k plus un.",
+           "Le paiement actualisé Z vaut donc v puissance K plus un si le décès arrive dans les n premières années, c'est-à-dire si K vaut au plus n moins un. Sinon, le contrat est fini et ne paie rien.",
+           "K vaut k quand l'assuré est vivant à x plus k mais plus à x plus k plus un : les décès de cette année-là, divisés par l de x. C'est le décès différé k barre q x, démontré à la vidéo dix-huit.",
+           "L'espérance d'une variable discrète, vidéo neuf, est la somme de chaque valeur fois sa probabilité. Les cas où Z vaut zéro ne comptent pas.",
+           "On remplace la probabilité par k barre q x, et l'on obtient la formule de la temporaire."]
+      en: ["Proof on the blackboard. We take K x again, the number of whole years the policyholder will still live, from video eighteen. If they live exactly k whole years, they die during year k plus one, and the benefit is paid at the end of that year, at date k plus one.",
+           "So the discounted payment Z equals v to the power K plus one if death occurs in the first n years, that is, if K is at most n minus one. Otherwise, the contract has ended and pays nothing.",
+           "K equals k when the policyholder is alive at x plus k but no longer at x plus k plus one: the deaths of that year, divided by l of x. This is the deferred death probability k bar q x, proved in video eighteen.",
+           "The expectation of a discrete variable, video nine, is the sum of each value times its probability. The cases where Z equals zero do not count.",
+           "We replace the probability with k bar q x, and we get the term insurance formula."]
+
+  - type: vecto
+    titre: {fr: "EXEMPLE 2.1", en: "EXAMPLE 2.1"}
+    sous_titre: {fr: "une table jouet : temporaire de 2 ans, puis mixte", en: "a toy table: 2-year term, then endowment"}
+    animation: flux_deces
+    pleine: true
+    donnees: {l: [100, 90, 60, 20, 0], age: 0, taux: 5, duree: 2, mixte: true}
+    voix:
+      fr: ["Voici une petite table : cent naissances, puis nonante, soixante, vingt et zéro survivants. Le taux est de cinq pour cent, donc v vaut un divisé par un virgule zéro cinq. On regarde une temporaire de deux ans, souscrite à la naissance.",
+           "Dix personnes sur cent meurent la première année : la probabilité de payer à la date un vaut zéro virgule un. Trente meurent la deuxième année : la probabilité de payer à la date deux vaut zéro virgule trois.",
+           "On actualise chaque barre à sa date. Zéro virgule un fois v donne zéro virgule zéro neuf cinq deux quatre. Zéro virgule trois fois v au carré donne zéro virgule deux sept deux un un.",
+           "La somme donne la temporaire de deux ans : environ zéro virgule trois mille six cent septante-trois.",
+           "Ajoutons le cas de vie au terme : soixante personnes sur cent sont en vie à deux ans. Actualisé, ce capital différé vaut zéro virgule cinq quatre quatre deux deux. Le contrat qui paie au décès ou au terme, la mixte, vaut la somme des deux, environ zéro virgule neuf mille cent seize."]
+      en: ["Here is a small table: one hundred births, then ninety, sixty, twenty and zero survivors. The rate is five percent, so v is one divided by one point zero five. We look at a two-year term insurance, taken out at birth.",
+           "Ten people out of one hundred die in the first year: the probability of paying at date one is zero point one. Thirty die in the second year: the probability of paying at date two is zero point three.",
+           "We discount each bar to its date. Zero point one times v gives zero point zero nine five two four. Zero point three times v squared gives zero point two seven two one one.",
+           "The sum gives the two-year term insurance: about zero point three six seven three.",
+           "Let us add the survival case at the end: sixty people out of one hundred are alive at two years. Discounted, this pure endowment is worth zero point five four four two two. The contract that pays at death or at the end, the endowment insurance, is worth the sum of both, about zero point nine one one six."]
+
+  - type: calcul
+    ecriture: main
+    titre: {fr: "EXEMPLE 2.2", en: "EXAMPLE 2.2"}
+    sous_titre: {fr: "temporaire de 3 ans pour Marvette, 2,5 %", en: "3-year term for Marvette, 2.5%"}
+    cartouche: {fr: "l(65) = 716 046 · décès : d(65) = 20 871, d(66) = 22 270, d(67) = 23 694", en: "l(65) = 716,046 · deaths: d(65) = 20,871, d(66) = 22,270, d(67) = 23,694"}
+    taille: 50
+    lignes:
+      - {tex: {fr: '20\,871\times v=20\,871\times 0{,}97561=20\,362', en: '20{,}871\times v=20{,}871\times 0.97561=20{,}362'}, a: [0, 0.6]}
+      - {tex: {fr: '22\,270\times v^{2}=21\,197\qquad 23\,694\times v^{3}=22\,002', en: '22{,}270\times v^{2}=21{,}197\qquad 23{,}694\times v^{3}=22{,}002'}, a: [1, 0.2]}
+      - {tex: {fr: 'A^{1}_{65:\overline{3}|}=(20\,362+21\,197+22\,002)\div 716\,046=0{,}0888', en: 'A^{1}_{65:\overline{3}|}=(20{,}362+21{,}197+22{,}002)\div 716{,}046=0.0888'}, a: [2, 0.2]}
+    resultat: {tex: {fr: '100\,000\times 0{,}0888=8\,877\ \text{€}', en: '100{,}000\times 0.0888=\text{€}8{,}877'}, a: [3, 0.2]}
+    verification:
+      a: [3, 0.6]
+      bulle: {fr: "Décès en 3 ans : 0,0933, actualisés : 0,0888", en: "Deaths in 3 years: 0.0933, discounted: 0.0888"}
+    voix:
+      fr: ["Exemple résolu, avec la table du parcours. Marvette veut un capital décès sur trois ans. Les décès de soixante-cinq ans, vingt mille huit cent septante et un, sont payés à la date un : fois v, zéro virgule nonante-sept mille cinq cent soixante et un, cela donne vingt mille trois cent soixante-deux.",
+           "Les décès de soixante-six ans sont payés à la date deux, fois v au carré : vingt et un mille cent nonante-sept. Ceux de soixante-sept ans, à la date trois, fois v au cube : vingt-deux mille deux.",
+           "On additionne, et l'on divise par les vivants à soixante-cinq ans, sept cent seize mille quarante-six. La temporaire de trois ans vaut zéro virgule zéro huit cent quatre-vingt-huit.",
+           "Pour un capital de cent mille euros, la prime unique nette est d'environ huit mille huit cent septante-sept euros. C'est peu, car la probabilité de mourir en trois ans est faible, environ neuf pour cent."]
+      en: ["Worked example, with the path's table. Marvette wants a death benefit over three years. The deaths at sixty-five, twenty thousand eight hundred and seventy-one, are paid at date one: times v, zero point nine seven five six one, this gives twenty thousand three hundred and sixty-two.",
+           "The deaths at sixty-six are paid at date two, times v squared: twenty-one thousand one hundred and ninety-seven. Those at sixty-seven, at date three, times v cubed: twenty-two thousand and two.",
+           "We add them up, and divide by those alive at sixty-five, seven hundred and sixteen thousand and forty-six. The three-year term insurance is worth zero point zero eight eight eight.",
+           "For a benefit of one hundred thousand euros, the net single premium is about eight thousand eight hundred and seventy-seven euros. It is small, because the probability of dying within three years is low, about nine percent."]
+
+  - type: erreur
+    titre: {fr: "ERREUR FRÉQUENTE", en: "COMMON MISTAKE"}
+    bulle: {fr: "Payer au début de l'année ?", en: "Pay at the start of the year?"}
+    faux: {fr: 'A^{1}_{0:\overline{2}|}=0{,}1\times v^{0}+0{,}3\times v^{1}=0{,}3857', en: 'A^{1}_{0:\overline{2}|}=0.1\times v^{0}+0.3\times v^{1}=0.3857'}
+    explication: {fr: '\text{un décès dans l''année }k+1\text{ est payé à la date }k+1', en: '\text{a death in year }k+1\text{ is paid at date }k+1'}
+    cartouche: {fr: "Le capital est versé à la fin de l'année du décès : v puissance k + 1.", en: "The benefit is paid at the end of the year of death: v to the k + 1."}
+    correction: {fr: 'A^{1}_{0:\overline{2}|}=0{,}1\times v+0{,}3\times v^{2}=0{,}3673', en: 'A^{1}_{0:\overline{2}|}=0.1\times v+0.3\times v^{2}=0.3673'}
+    voix:
+      fr: ["Erreur fréquente. Dans la table jouet, on actualise chaque décès avec v puissance k, comme si le capital était versé au début de l'année. On trouve zéro virgule trois mille huit cent cinquante-sept, trop cher.",
+           "Le capital est versé à la fin de l'année du décès : un décès dans l'année k plus un se paie à la date k plus un. La bonne valeur est zéro virgule trois mille six cent septante-trois."]
+      en: ["Common mistake. In the toy table, we discount each death with v to the power k, as if the benefit were paid at the start of the year. We get zero point three eight five seven, too expensive.",
+           "The benefit is paid at the end of the year of death: a death in year k plus one is paid at date k plus one. The right value is zero point three six seven three."]
+
+  - type: exercice
+    ecriture: main
+    sous_titre: {fr: "exercice 2.1 · application", en: "exercise 2.1 · application"}
+    pause: 6
+    enonce:
+      fr: "Probabilité de mourir dans l'année q(x) = 0,02, taux 4 %.\nCalcule la temporaire d'un an, puis la prime d'un capital décès de 100 000 €."
+      en: "Probability of dying within the year q(x) = 0.02, rate 4%.\nCompute the one-year term insurance, then the premium of a €100,000 benefit."
+    lignes:
+      - {tex: {fr: 'A^{1}_{x:\overline{1}|}=v\times q_{x}=0{,}02\div 1{,}04', en: 'A^{1}_{x:\overline{1}|}=v\times q_{x}=0.02\div 1.04'}, a: [1, 0.3]}
+      - {tex: {fr: 'A^{1}_{x:\overline{1}|}=0{,}019231', en: 'A^{1}_{x:\overline{1}|}=0.019231'}, a: [2, 0.3]}
+      - {tex: {fr: '100\,000\times 0{,}019231=1\,923{,}08\ \text{€}', en: '100{,}000\times 0.019231=\text{€}1{,}923.08'}, a: [3, 0.3]}
+    resultat: {tex: {fr: '1\,923{,}08\ \text{€}', en: '\text{€}1{,}923.08'}}
+    voix:
+      fr: ["À toi de jouer ! La probabilité de mourir dans l'année est de zéro virgule zéro deux, et le taux de quatre pour cent. Calcule la temporaire d'un an, puis la prime unique nette d'un capital décès de cent mille euros sur un an. Mets la vidéo sur pause.",
+           "Sur un an, la somme n'a qu'un terme, k égal zéro : le décès est payé à la date un. La temporaire vaut v fois q x, zéro virgule zéro deux divisé par un virgule zéro quatre.",
+           "Cela fait zéro virgule zéro un neuf deux trois un.",
+           "La prime vaut cent mille fois zéro virgule zéro un neuf deux trois un, soit mille neuf cent vingt-trois euros et huit centimes.",
+           "Deux mille euros de décès attendus, payés dans un an, valent un peu moins aujourd'hui. Bravo si tu as pensé à actualiser !"]
+      en: ["Your turn! The probability of dying within the year is zero point zero two, and the rate is four percent. Compute the one-year term insurance, then the net single premium of a one hundred thousand euro death benefit over one year. Pause the video.",
+           "Over one year, the sum has a single term, k equal to zero: death is paid at date one. The term insurance equals v times q x, zero point zero two divided by one point zero four.",
+           "This makes zero point zero one nine two three one.",
+           "The premium is one hundred thousand times zero point zero one nine two three one, which is one thousand nine hundred and twenty-three euros and eight cents.",
+           "Two thousand euros of expected deaths, paid in one year, are worth a little less today. Well done if you remembered to discount!"]
+
+  # ------------------------------------------------------------------ chapitre 3 · vie entière, mixte, différée
+  - type: scene
+    titre: {fr: "CHAPITRE 3", en: "CHAPTER 3"}
+    sous_titre: {fr: "vie entière, mixte et différée", en: "whole life, endowment and deferred"}
+    decor: salle-de-classe
+    decor_trace: true
+    ambiance: salle-de-classe
+    profondeur: 24
+    objets: [{nom: sablier, x: 1000, y: 620, hauteur: 230, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: john-prof-presente, x: 330, hauteur: 560}, {nom: marvette-reflechie, x: 1650, hauteur: 520, a: [1, 0.0]}]
+    bulles: [{texte: {fr: "Et si le contrat paie toujours ?", en: "And if the contract always pays?"}, x: 1240, y: 300, largeur: 520, a: [1, 0.3]}]
+    voix:
+      fr: ["Chapitre trois. La temporaire s'arrête à une date. Mais Marvette se demande ce que vaut un contrat qui paie à coup sûr, quel que soit le moment du décès.",
+           "On va voir trois contrats, la vie entière, la mixte et la vie entière différée, et les relier par des décompositions démontrées au tableau."]
+      en: ["Chapter three. Term insurance stops at a date. But Marvette wonders what a contract worth that pays for sure, whenever death occurs.",
+           "We will see three contracts, whole life, endowment and deferred whole life insurance, and link them through decompositions proved on the blackboard."]
+
+  - type: definition
+    style: tableau
+    perso_parle: false
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "vie entière, mixte, vie entière différée", en: "whole life, endowment, deferred whole life"}
+    hypotheses:
+      fr: "Vie entière A(x) : paie 1 à la fin de l'année du décès, quel qu'il soit (temporaire jusqu'à oméga).\nMixte : paie 1 au décès avant x + n, ou à x + n en cas de vie. Différée de n ans : ne couvre que les décès après x + n."
+      en: "Whole life A(x): pays 1 at the end of the year of death, whenever it occurs (term up to omega).\nEndowment: pays 1 at death before x + n, or at x + n if alive. Deferred by n years: covers only deaths after x + n."
+    formule: 'A_{x}=\sum_{k=0}^{\omega-x-1}v^{k+1}\times{}_{k|}q_{x}\qquad A_{x:\overline{n}|}=A^{1}_{x:\overline{n}|}+{}_{n}E_{x}\qquad{}_{n|}A_{x}={}_{n}E_{x}\times A_{x+n}'
+    lecture: {fr: "Prime unique nette = capital × valeur actuelle", en: "Net single premium = benefit × present value"}
+    voix:
+      fr: ["Définition. La vie entière, notée A x, paie un à la fin de l'année du décès, quel que soit le moment : c'est la temporaire prolongée jusqu'à l'âge limite oméga. La mixte paie un au décès s'il survient avant x plus n, ou à x plus n si l'assuré est encore en vie ; on va démontrer qu'elle vaut la temporaire plus le capital différé. La vie entière différée de n ans ne couvre que les décès après x plus n ; on va démontrer qu'elle vaut n E x fois A de x plus n. Pour un capital C, la prime unique nette est C fois la valeur actuelle.",
+           "Dit simplement, la vie entière paie toujours, seule la date est incertaine. La mixte paie toujours aussi, mais au plus tard au terme. La différée attend n années avant de couvrir le décès."]
+      en: ["Definition. Whole life insurance, written A x, pays one at the end of the year of death, whenever it occurs: it is term insurance extended up to the limiting age omega. Endowment insurance pays one at death if it occurs before x plus n, or at x plus n if the policyholder is still alive; we will prove that it equals the term insurance plus the pure endowment. Whole life deferred by n years covers only deaths after x plus n; we will prove that it equals n E x times A of x plus n. For a benefit C, the net single premium is C times the present value.",
+           "Put simply, whole life always pays, only the date is uncertain. Endowment insurance always pays too, but at the latest at the end of the term. The deferred contract waits n years before covering death."]
+
+  - type: demonstration
+    sous_titre: {fr: "les décompositions et la récurrence", en: "the decompositions and the recursion"}
+    enonce: {fr: "Mixte : les deux cas (décès avant x + n, vie à x + n) s'excluent, on additionne. Différée : il faut survivre n ans ; à x + n, le contrat restant est une vie entière.", en: "Endowment: the two cases (death before x + n, alive at x + n) exclude each other, we add. Deferred: one must survive n years; at x + n, the remaining contract is a whole life."}
+    lignes:
+      - {tex: 'A_{x:\overline{n}|}=\sum_{k=0}^{n-1}v^{k+1}\times{}_{k|}q_{x}+v^{n}\times{}_{n}p_{x}=A^{1}_{x:\overline{n}|}+{}_{n}E_{x}', encadre: true}
+      - {tex: {fr: '{}_{n+j|}q_{x}={}_{n}p_{x}\times{}_{j|}q_{x+n}\quad(\text{vidéo 18})', en: '{}_{n+j|}q_{x}={}_{n}p_{x}\times{}_{j|}q_{x+n}\quad(\text{video 18})'}}
+      - {tex: '{}_{n|}A_{x}=\sum_{j\geq 0}v^{n+j+1}\times{}_{n}p_{x}\times{}_{j|}q_{x+n}=v^{n}\times{}_{n}p_{x}\times A_{x+n}', encadre: true}
+      - {tex: {fr: 'A_{x}=A^{1}_{x:\overline{n}|}+{}_{n}E_{x}\times A_{x+n}\quad(n=1)\Rightarrow\quad A_{x}=v\times(q_{x}+p_{x}\times A_{x+1})', en: 'A_{x}=A^{1}_{x:\overline{n}|}+{}_{n}E_{x}\times A_{x+n}\quad(n=1)\Rightarrow\quad A_{x}=v\times(q_{x}+p_{x}\times A_{x+1})'}, encadre: true}
+    voix:
+      fr: ["Démonstration au tableau. Commençons par la mixte. Elle paie dans deux cas qui s'excluent : le décès avant x plus n, ou la vie à x plus n. L'espérance d'une somme est la somme des espérances, vidéo neuf.",
+           "La partie décès est exactement la temporaire, et la partie vie est exactement le capital différé. La mixte est donc la temporaire plus le capital différé.",
+           "Pour la différée, on a besoin d'une propriété de la vidéo dix-huit. Mourir dans l'année n plus j plus un, c'est survivre n années, puis, à x plus n, mourir dans l'année j plus un. En coupant le rapport des lignes de la table, la probabilité est le produit n p x fois j barre q x plus n.",
+           "La différée paie aux dates n plus j plus un, pour j à partir de zéro. On écrit v puissance n plus j plus un comme v puissance n fois v puissance j plus un, et l'on met v puissance n fois n p x en facteur. Ce qui reste est la vie entière à l'âge x plus n. La différée vaut donc n E x fois A de x plus n.",
+           "Une vie entière, c'est une temporaire de n ans, puis une vie entière différée de n ans. Avec n égal à un, on obtient la récurrence : dans un an, soit l'assuré est décédé et l'on paie un, soit il vit et le contrat vaut A de x plus un, le tout actualisé d'un an."]
+      en: ["Proof on the blackboard. Let us start with endowment insurance. It pays in two cases that exclude each other: death before x plus n, or being alive at x plus n. The expectation of a sum is the sum of the expectations, video nine.",
+           "The death part is exactly the term insurance, and the survival part is exactly the pure endowment. So endowment insurance is the term insurance plus the pure endowment.",
+           "For the deferred contract, we need a property from video eighteen. Dying in year n plus j plus one means surviving n years, then, at x plus n, dying in year j plus one. By splitting the ratio of the table rows, the probability is the product n p x times j bar q x plus n.",
+           "The deferred contract pays at dates n plus j plus one, for j from zero. We write v to the n plus j plus one as v to the n times v to the j plus one, and factor out v to the n times n p x. What remains is the whole life insurance at age x plus n. So the deferred contract equals n E x times A of x plus n.",
+           "A whole life is a term insurance for n years, then a whole life deferred by n years. With n equal to one, we get the recursion: in one year, either the policyholder has died and we pay one, or they are alive and the contract is worth A of x plus one, all discounted by one year."]
+
+  - type: vecto
+    titre: {fr: "EXEMPLE 3.1", en: "EXAMPLE 3.1"}
+    sous_titre: {fr: "la vie entière sur la table jouet", en: "whole life on the toy table"}
+    animation: flux_deces
+    pleine: true
+    donnees: {l: [100, 90, 60, 20, 0], age: 0, taux: 5}
+    voix:
+      fr: ["Reprenons la table jouet, à cinq pour cent, mais cette fois avec une vie entière : le contrat court jusqu'à la fin de la table, quatre années.",
+           "Les probabilités de payer à chaque date sont les décès de chaque année divisés par cent : zéro virgule un, zéro virgule trois, zéro virgule quatre et zéro virgule deux. Leur somme fait un : la vie entière paie à coup sûr.",
+           "On actualise chaque barre à sa date, de v à v puissance quatre. Les barres lointaines rétrécissent davantage : zéro virgule trois quatre cinq cinq quatre à la date trois, zéro virgule un six quatre cinq quatre à la date quatre.",
+           "La somme donne la vie entière à la naissance, environ zéro virgule huit mille sept cent septante-quatre. Le paiement est sûr, mais il arrive en moyenne dans deux ou trois ans : il perd environ douze pour cent."]
+      en: ["Let us take the toy table again, at five percent, but this time with a whole life insurance: the contract runs to the end of the table, four years.",
+           "The probabilities of paying at each date are each year's deaths divided by one hundred: zero point one, zero point three, zero point four and zero point two. Their sum is one: whole life insurance pays for sure.",
+           "We discount each bar to its date, from v to v to the power four. Distant bars shrink more: zero point three four five five four at date three, zero point one six four five four at date four.",
+           "The sum gives the whole life insurance at birth, about zero point eight seven seven four. The payment is certain, but it comes in two or three years on average: it loses about twelve percent."]
+
+  - type: calcul
+    ecriture: main
+    titre: {fr: "EXEMPLE 3.2", en: "EXAMPLE 3.2"}
+    sous_titre: {fr: "la même valeur par la récurrence", en: "the same value through the recursion"}
+    cartouche: {fr: "À l'âge 1 : 90 vivants, puis 30, 40 et 20 décès · v = 1 ÷ 1,05", en: "At age 1: 90 alive, then 30, 40 and 20 deaths · v = 1 ÷ 1.05"}
+    taille: 54
+    lignes:
+      - {tex: {fr: 'A_{1}=\frac{30}{90}\times v+\frac{40}{90}\times v^{2}+\frac{20}{90}\times v^{3}=0{,}91255', en: 'A_{1}=\frac{30}{90}\times v+\frac{40}{90}\times v^{2}+\frac{20}{90}\times v^{3}=0.91255'}, a: [0, 0.6]}
+      - {tex: {fr: 'A_{0}=v\times(q_{0}+p_{0}\times A_{1})=v\times(0{,}1+0{,}9\times 0{,}91255)', en: 'A_{0}=v\times(q_{0}+p_{0}\times A_{1})=v\times(0.1+0.9\times 0.91255)'}, a: [1, 0.2]}
+      - {tex: {fr: 'A_{0}=0{,}952381\times 0{,}92130=0{,}8774', en: 'A_{0}=0.952381\times 0.92130=0.8774'}, a: [2, 0.2]}
+    resultat: {tex: {fr: 'A_{0}=0{,}8774', en: 'A_{0}=0.8774'}, a: [3, 0.2]}
+    verification:
+      a: [3, 0.6]
+      bulle: {fr: "Même résultat que la somme directe", en: "Same result as the direct sum"}
+    voix:
+      fr: ["Exemple résolu : retrouvons cette valeur par la récurrence. À l'âge un, il reste nonante vivants, qui meurent par trente, quarante et vingt. La vie entière à l'âge un vaut trente sur nonante fois v, plus quarante sur nonante fois v au carré, plus vingt sur nonante fois v au cube, soit zéro virgule nonante et un mille deux cent cinquante-cinq.",
+           "La récurrence dit : A zéro égale v fois, q zéro plus p zéro fois A un. Ici, q zéro vaut zéro virgule un et p zéro vaut zéro virgule neuf.",
+           "Zéro virgule neuf fois zéro virgule nonante et un mille deux cent cinquante-cinq, plus zéro virgule un, donne zéro virgule nonante-deux mille cent trente. Fois v, on trouve zéro virgule huit mille sept cent septante-quatre.",
+           "C'est exactement la somme directe de l'animation. La récurrence permet de remplir une table entière en partant de la fin, âge par âge : c'est ainsi qu'on calcule dans un tableur."]
+      en: ["Worked example: let us find this value again through the recursion. At age one, ninety are still alive, who die by thirty, forty and twenty. The whole life insurance at age one is thirty over ninety times v, plus forty over ninety times v squared, plus twenty over ninety times v cubed, which is zero point nine one two five five.",
+           "The recursion says: A zero equals v times, q zero plus p zero times A one. Here, q zero is zero point one and p zero is zero point nine.",
+           "Zero point nine times zero point nine one two five five, plus zero point one, gives zero point nine two one three zero. Times v, we get zero point eight seven seven four.",
+           "This is exactly the direct sum of the animation. The recursion lets us fill a whole table starting from the end, age by age: this is how we compute in a spreadsheet."]
+
+  - type: calcul
+    ecriture: main
+    titre: {fr: "EXEMPLE 3.3", en: "EXAMPLE 3.3"}
+    sous_titre: {fr: "la vie entière de Marvette, 2,5 %", en: "Marvette's whole life, 2.5%"}
+    cartouche: {fr: "Table du parcours : temporaire 10 ans 0,3274 · capital différé 0,4860 · A(75) = 0,8304", en: "Path's table: 10-year term 0.3274 · pure endowment 0.4860 · A(75) = 0.8304"}
+    taille: 56
+    lignes:
+      - {tex: {fr: '{}_{10|}A_{65}=0{,}4860\times 0{,}8304=0{,}4036', en: '{}_{10|}A_{65}=0.4860\times 0.8304=0.4036'}, a: [0, 0.6]}
+      - {tex: {fr: 'A_{65}=0{,}3274+0{,}4036=0{,}7310', en: 'A_{65}=0.3274+0.4036=0.7310'}, a: [1, 0.2]}
+      - {tex: {fr: '100\,000\times 0{,}73096=73\,096\ \text{€}', en: '100{,}000\times 0.73096=\text{€}73{,}096'}, a: [2, 0.2]}
+    resultat: {tex: {fr: '73\,096\ \text{€}', en: '\text{€}73{,}096'}, a: [3, 0.2]}
+    verification:
+      a: [3, 0.6]
+      bulle: {fr: "A(40) = 0,4605 : le décès est plus loin, donc plus actualisé", en: "A(40) = 0.4605: death is further away, so more discounted"}
+    voix:
+      fr: ["Exemple résolu, avec la table du parcours. La différée de dix ans à soixante-cinq ans vaut le capital différé, zéro virgule quatre mille huit cent soixante, fois la vie entière à septante-cinq ans, zéro virgule huit mille trois cent quatre, soit zéro virgule quatre mille trente-six.",
+           "La vie entière à soixante-cinq ans est la temporaire de dix ans, zéro virgule trois mille deux cent septante-quatre, plus cette différée : zéro virgule sept mille trois cent dix.",
+           "Pour un capital de cent mille euros, la prime unique nette vaut cent mille fois zéro virgule septante-trois mille nonante-six, soit septante-trois mille nonante-six euros.",
+           "À quarante ans, la même vie entière vaut seulement zéro virgule quatre mille six cent cinq : le capital est aussi sûr, mais il arrive bien plus tard, donc il est plus actualisé."]
+      en: ["Worked example, with the path's table. The ten-year deferred contract at sixty-five equals the pure endowment, zero point four eight six zero, times the whole life at seventy-five, zero point eight three zero four, which is zero point four zero three six.",
+           "The whole life at sixty-five is the ten-year term, zero point three two seven four, plus this deferred contract: zero point seven three one zero.",
+           "For a benefit of one hundred thousand euros, the net single premium is one hundred thousand times zero point seven three zero nine six, which is seventy-three thousand and ninety-six euros.",
+           "At forty, the same whole life is worth only zero point four six zero five: the benefit is just as certain, but it comes much later, so it is discounted more."]
+
+  - type: vecto
+    titre: {fr: "EXEMPLE 3.4", en: "EXAMPLE 3.4"}
+    sous_titre: {fr: "quand le taux technique baisse", en: "when the valuation rate falls"}
+    animation: sensibilite_taux
+    pleine: true
+    donnees: {k: 1000450.59, s: 0.999106875782, g: 0.999549614043, c: 1.103798111448, omega: 116, age: 65, taux: [1, 2.5], tmax: 6}
+    voix:
+      fr: ["Que se passe-t-il si le taux technique change ? À un taux nul, on ne réduit plus rien pour l'attente : la vie entière paie un à coup sûr, sa valeur vaut un.",
+           "Quand le taux monte, chaque v puissance k plus un diminue, et la valeur de la vie entière à soixante-cinq ans descend : environ zéro virgule cinq à six pour cent.",
+           "À deux virgule cinq pour cent, elle vaut zéro virgule sept mille trois cent dix. À un pour cent, elle vaut zéro virgule huit mille sept cent quatre-vingt-un.",
+           "Passer de deux virgule cinq à un pour cent augmente la prime d'environ vingt pour cent : quatre-vingt-sept mille huit cent douze euros au lieu de septante-trois mille nonante-six. C'est pourquoi les assureurs vie souffrent quand les taux baissent."]
+      en: ["What happens if the valuation rate changes? At a zero rate, nothing is cut for the waiting: whole life insurance pays one for sure, its value is one.",
+           "When the rate rises, each v to the k plus one decreases, and the value of whole life at sixty-five goes down: about zero point five at six percent.",
+           "At two point five percent, it is zero point seven three one zero. At one percent, it is zero point eight seven eight one.",
+           "Going from two point five to one percent raises the premium by about twenty percent: eighty-seven thousand eight hundred and twelve euros instead of seventy-three thousand and ninety-six. This is why life insurers suffer when rates fall."]
+
+  - type: erreur
+    titre: {fr: "ERREUR FRÉQUENTE", en: "COMMON MISTAKE"}
+    bulle: {fr: "Garder l'âge de départ ?", en: "Keep the starting age?"}
+    faux: {fr: '{}_{10|}A_{65}=A_{65}\times{}_{10}E_{65}=0{,}3553', en: '{}_{10|}A_{65}=A_{65}\times{}_{10}E_{65}=0.3553'}
+    explication: {fr: '\text{après 10 ans, l''assuré a 75 ans, pas 65}', en: '\text{after 10 years, the policyholder is 75, not 65}'}
+    cartouche: {fr: "L'âge avance avec le temps : la vie entière restante est celle de 75 ans.", en: "Age moves on with time: the remaining whole life is the one at 75."}
+    correction: {fr: '{}_{10|}A_{65}={}_{10}E_{65}\times A_{75}=0{,}4860\times 0{,}8304=0{,}4036', en: '{}_{10|}A_{65}={}_{10}E_{65}\times A_{75}=0.4860\times 0.8304=0.4036'}
+    voix:
+      fr: ["Erreur fréquente. Pour la différée de dix ans, on multiplie le capital différé par la vie entière à soixante-cinq ans, et l'on trouve zéro virgule trois mille cinq cent cinquante-trois. C'est faux : dans dix ans, l'assuré n'a plus soixante-cinq ans.",
+           "Après dix années de survie, il a septante-cinq ans : c'est la vie entière à septante-cinq ans qui reste. La bonne valeur est zéro virgule quatre mille trente-six."]
+      en: ["Common mistake. For the ten-year deferred contract, we multiply the pure endowment by the whole life at sixty-five, and get zero point three five five three. This is wrong: in ten years, the policyholder is no longer sixty-five.",
+           "After ten years of survival, they are seventy-five: it is the whole life at seventy-five that remains. The right value is zero point four zero three six."]
+
+  - type: exercice
+    ecriture: main
+    sous_titre: {fr: "exercice 3.1 · intermédiaire", en: "exercise 3.1 · intermediate"}
+    pause: 8
+    enonce:
+      fr: "l(x) = 1 000, l(x + 1) = 980, l(x + 2) = 950 ; taux 5 %.\nCalcule la temporaire de 2 ans, le capital différé à 2 ans, puis la mixte de 2 ans."
+      en: "l(x) = 1,000, l(x + 1) = 980, l(x + 2) = 950; rate 5%.\nCompute the 2-year term insurance, the 2-year pure endowment, then the 2-year endowment insurance."
+    lignes:
+      - {tex: {fr: 'A^{1}_{x:\overline{2}|}=(20\times v+30\times v^{2})\div 1\,000=0{,}04626', en: 'A^{1}_{x:\overline{2}|}=(20\times v+30\times v^{2})\div 1{,}000=0.04626'}, a: [1, 0.3]}
+      - {tex: {fr: '{}_{2}E_{x}=v^{2}\times 0{,}95=0{,}907029\times 0{,}95=0{,}86168', en: '{}_{2}E_{x}=v^{2}\times 0.95=0.907029\times 0.95=0.86168'}, a: [2, 0.3]}
+      - {tex: {fr: 'A_{x:\overline{2}|}=0{,}04626+0{,}86168=0{,}90794', en: 'A_{x:\overline{2}|}=0.04626+0.86168=0.90794'}, a: [3, 0.3]}
+    resultat: {tex: {fr: '0{,}9079', en: '0.9079'}}
+    voix:
+      fr: ["À toi de jouer ! Mille personnes ont l'âge x, neuf cent quatre-vingts sont en vie un an plus tard, et neuf cent cinquante deux ans plus tard. Le taux est de cinq pour cent. Calcule la temporaire de deux ans, le capital différé à deux ans, puis la mixte de deux ans. Mets la vidéo sur pause.",
+           "Les décès valent vingt la première année et trente la deuxième. Vingt fois v plus trente fois v au carré, divisé par mille, donne zéro virgule zéro quatre six deux six.",
+           "Le capital différé vaut v au carré, zéro virgule neuf cent sept mille vingt-neuf, fois la survie neuf cent cinquante sur mille : zéro virgule huit six un six huit.",
+           "La mixte est la somme des deux : zéro virgule neuf zéro sept neuf quatre.",
+           "La mixte est presque un placement sûr sur deux ans, car la mortalité est faible ici. Bravo si tu l'as trouvée !"]
+      en: ["Your turn! One thousand people are aged x, nine hundred and eighty are alive one year later, and nine hundred and fifty two years later. The rate is five percent. Compute the two-year term insurance, the two-year pure endowment, then the two-year endowment insurance. Pause the video.",
+           "The deaths are twenty in the first year and thirty in the second. Twenty times v plus thirty times v squared, divided by one thousand, gives zero point zero four six two six.",
+           "The pure endowment is v squared, zero point nine zero seven zero two nine, times the survival nine hundred and fifty over one thousand: zero point eight six one six eight.",
+           "Endowment insurance is the sum of both: zero point nine zero seven nine four.",
+           "Endowment insurance is almost a safe investment over two years, because mortality is low here. Well done if you found it!"]
+
+  # ------------------------------------------------------------------ chapitre 4 · variance
+  - type: scene
+    titre: {fr: "CHAPITRE 4", en: "CHAPTER 4"}
+    sous_titre: {fr: "la variance de la valeur actualisée", en: "the variance of the present value"}
+    decor: salle-de-classe
+    decor_trace: true
+    ambiance: salle-de-classe
+    profondeur: 24
+    objets: [{nom: calculatrice, x: 1000, y: 620, hauteur: 220, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: john-prof-presente, x: 330, hauteur: 560}]
+    bulles: [{texte: {fr: "La moyenne ne dit pas le risque", en: "The mean does not tell the risk"}, x: 1320, y: 320, largeur: 540, a: [1, 0.3]}]
+    voix:
+      fr: ["Chapitre quatre, la variance. La valeur actuelle est une moyenne. Pour un seul contrat, le coût réel peut s'en écarter beaucoup, selon la date du décès.",
+           "Pour mesurer cet écart, on calcule la variance de la valeur actualisée, avec la formule de la vidéo neuf et une astuce sur le facteur v."]
+      en: ["Chapter four, the variance. The present value is an average. For a single contract, the actual cost can differ a lot from it, depending on the date of death.",
+           "To measure this spread, we compute the variance of the present value, with the formula of video nine and a trick on the factor v."]
+
+  - type: definition
+    style: tableau
+    perso_parle: false
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "variance de la valeur actualisée d'une vie entière", en: "variance of the present value of a whole life"}
+    hypotheses:
+      fr: "Z = v puissance (K + 1) est la valeur actualisée du paiement d'une vie entière de capital 1, et A(x) = E(Z).\nOn note ²A(x) la vie entière calculée avec v² à la place de v, c'est-à-dire au taux j = (1 + i)² − 1 :"
+      en: "Z = v to the (K + 1) is the present value of the payment of a whole life of benefit 1, and A(x) = E(Z).\nWe write ²A(x) for the whole life computed with v² instead of v, that is, at the rate j = (1 + i)² − 1:"
+    formule: '\mathrm{Var}(Z)={}^{2}A_{x}-(A_{x})^{2}\qquad{}^{2}A_{x}=\sum_{k\geq 0}(v^{2})^{k+1}\times{}_{k|}q_{x}'
+    lecture: {fr: "Écart type = racine carrée de la variance", en: "Standard deviation = square root of the variance"}
+    voix:
+      fr: ["Définition. On note Z égal v puissance K plus un la valeur actualisée du paiement d'une vie entière de capital un. Sa moyenne est A x. On note deux A x, avec un petit deux en haut à gauche, la vie entière calculée avec v au carré à la place de v, c'est-à-dire au taux j égal un plus i au carré moins un. La variance de Z vaut deux A x moins A x au carré, et l'écart type est sa racine carrée.",
+           "Dit simplement, on calcule une deuxième vie entière, avec un facteur d'actualisation au carré, et l'on retire le carré de la première. Ce n'est pas la même chose que mettre A x au carré : la moyenne du carré n'est pas le carré de la moyenne."]
+      en: ["Definition. We write Z equal to v to the K plus one for the present value of the payment of a whole life of benefit one. Its mean is A x. We write two A x, with a small two at the top left, for the whole life computed with v squared instead of v, that is, at the rate j equal to one plus i squared minus one. The variance of Z equals two A x minus A x squared, and the standard deviation is its square root.",
+           "Put simply, we compute a second whole life, with a squared discount factor, and subtract the square of the first. This is not the same as squaring A x: the mean of the square is not the square of the mean."]
+
+  - type: demonstration
+    sous_titre: {fr: "pourquoi v au carré", en: "why v squared"}
+    enonce: {fr: "La variance d'une variable vaut E(Z²) − E(Z)² (vidéo 9). Il reste à calculer E(Z²).", en: "The variance of a variable is E(Z²) − E(Z)² (video 9). We still need E(Z²)."}
+    lignes:
+      - {tex: 'Z^{2}=\left(v^{K+1}\right)^{2}=\left(v^{2}\right)^{K+1}'}
+      - {tex: 'E(Z^{2})=\sum_{k\geq 0}(v^{2})^{k+1}\times{}_{k|}q_{x}={}^{2}A_{x}'}
+      - {tex: 'v^{2}=\dfrac{1}{(1+i)^{2}}=\dfrac{1}{1+j}\quad\text{avec}\quad j=(1+i)^{2}-1'}
+      - {tex: '\mathrm{Var}(Z)=E(Z^{2})-E(Z)^{2}={}^{2}A_{x}-(A_{x})^{2}', encadre: true}
+    voix:
+      fr: ["Démonstration au tableau. La formule de la vidéo neuf dit que la variance est l'espérance du carré moins le carré de l'espérance. L'espérance de Z, on la connaît, c'est A x. Il reste l'espérance de Z au carré.",
+           "Élever v puissance K plus un au carré revient à multiplier l'exposant par deux. On peut l'écrire v au carré, puissance K plus un : la même forme que Z, avec v au carré à la place de v.",
+           "Donc l'espérance de Z au carré se calcule exactement comme une vie entière, avec v au carré dans chaque terme. C'est la définition de deux A x.",
+           "Et v au carré est bien un facteur d'actualisation : celui du taux j, égal à un plus i au carré moins un. On peut donc lire deux A x dans une table au taux j.",
+           "On remplace dans la formule de la variance : deux A x moins A x au carré."]
+      en: ["Proof on the blackboard. The formula of video nine says the variance is the expectation of the square minus the square of the expectation. We know the expectation of Z, it is A x. The expectation of Z squared remains.",
+           "Squaring v to the K plus one amounts to multiplying the exponent by two. We can write it as v squared, to the power K plus one: the same form as Z, with v squared instead of v.",
+           "So the expectation of Z squared is computed exactly like a whole life insurance, with v squared in each term. This is the definition of two A x.",
+           "And v squared is indeed a discount factor: that of the rate j, equal to one plus i squared minus one. So we can read two A x in a table at rate j.",
+           "We substitute into the variance formula: two A x minus A x squared."]
+
+  - type: calcul
+    ecriture: main
+    titre: {fr: "EXEMPLE 4.1", en: "EXAMPLE 4.1"}
+    sous_titre: {fr: "le risque de la vie entière de Marvette", en: "the risk of Marvette's whole life"}
+    cartouche: {fr: "Table du parcours : A(65) = 0,73096 à 2,5 % · ²A(65) = 0,55043 au taux j", en: "Path's table: A(65) = 0.73096 at 2.5% · ²A(65) = 0.55043 at rate j"}
+    taille: 56
+    lignes:
+      - {tex: {fr: 'j=1{,}025^{2}-1=0{,}050625=5{,}0625\ \%', en: 'j=1.025^{2}-1=0.050625=5.0625\%'}, a: [0, 0.6]}
+      - {tex: {fr: '\mathrm{Var}(Z)=0{,}55043-0{,}73096^{2}=0{,}55043-0{,}53430=0{,}01613', en: '\mathrm{Var}(Z)=0.55043-0.73096^{2}=0.55043-0.53430=0.01613'}, a: [1, 0.2]}
+      - {tex: {fr: '\sigma(Z)=\sqrt{0{,}01613}=0{,}1270', en: '\sigma(Z)=\sqrt{0.01613}=0.1270'}, a: [2, 0.2]}
+    resultat: {tex: {fr: '100\,000\times 0{,}1270=12\,700\ \text{€}', en: '100{,}000\times 0.1270=\text{€}12{,}700'}, a: [3, 0.2]}
+    verification:
+      a: [3, 0.6]
+      bulle: {fr: "Un seul contrat : écart de 12 700 € en moyenne", en: "One contract: a typical gap of €12,700"}
+    voix:
+      fr: ["Exemple résolu. Le taux j vaut un virgule zéro deux cinq au carré moins un, soit zéro virgule zéro cinq zéro six deux cinq, cinq virgule zéro six deux cinq pour cent. La table du parcours, à ce taux, donne deux A soixante-cinq égal zéro virgule cinquante-cinq mille quarante-trois.",
+           "La variance vaut zéro virgule cinquante-cinq mille quarante-trois moins zéro virgule septante-trois mille nonante-six au carré. Le carré vaut zéro virgule cinquante-trois mille quatre cent trente, et la différence, zéro virgule zéro un six un trois.",
+           "L'écart type est la racine carrée : zéro virgule un deux sept zéro.",
+           "Pour un capital de cent mille euros, l'écart type du coût actualisé est d'environ douze mille sept cents euros, autour d'une moyenne de septante-trois mille nonante-six euros. Sur un seul contrat, l'écart peut être grand ; sur des milliers, la mutualisation le réduit, comme à la vidéo onze."]
+      en: ["Worked example. The rate j is one point zero two five squared minus one, which is zero point zero five zero six two five, five point zero six two five percent. The path's table, at this rate, gives two A sixty-five equal to zero point five five zero four three.",
+           "The variance is zero point five five zero four three minus zero point seven three zero nine six squared. The square is zero point five three four three zero, and the difference, zero point zero one six one three.",
+           "The standard deviation is the square root: zero point one two seven zero.",
+           "For a benefit of one hundred thousand euros, the standard deviation of the discounted cost is about twelve thousand seven hundred euros, around a mean of seventy-three thousand and ninety-six euros. On a single contract, the spread can be large; over thousands, pooling reduces it, as in video eleven."]
+
+  - type: erreur
+    titre: {fr: "ERREUR FRÉQUENTE", en: "COMMON MISTAKE"}
+    bulle: {fr: "²A, c'est A au carré ?", en: "Is ²A just A squared?"}
+    faux: {fr: '{}^{2}A_{65}=(A_{65})^{2}\ \Rightarrow\ \mathrm{Var}(Z)=0', en: '{}^{2}A_{65}=(A_{65})^{2}\ \Rightarrow\ \mathrm{Var}(Z)=0'}
+    explication: {fr: '\text{la moyenne du carré n''est pas le carré de la moyenne}', en: '\text{the mean of the square is not the square of the mean}'}
+    cartouche: {fr: "²A se calcule avec v² dans chaque terme : 0,5504, pas 0,5343.", en: "²A is computed with v² in each term: 0.5504, not 0.5343."}
+    correction: {fr: '{}^{2}A_{65}=\sum_{k\geq 0}(v^{2})^{k+1}\times{}_{k|}q_{65}=0{,}5504', en: '{}^{2}A_{65}=\sum_{k\geq 0}(v^{2})^{k+1}\times{}_{k|}q_{65}=0.5504'}
+    voix:
+      fr: ["Erreur fréquente. On prend deux A x pour le carré de A x. La variance devient alors zéro, comme si le contrat n'avait aucun risque. C'est faux : la moyenne du carré n'est pas le carré de la moyenne.",
+           "Deux A x se calcule terme à terme, avec v au carré dans chaque terme : zéro virgule cinq mille cinq cent quatre, et non zéro virgule cinq mille trois cent quarante-trois."]
+      en: ["Common mistake. We take two A x to be the square of A x. The variance then becomes zero, as if the contract had no risk. This is wrong: the mean of the square is not the square of the mean.",
+           "Two A x is computed term by term, with v squared in each term: zero point five five zero four, not zero point five three four three."]
+
+  - type: exercice
+    ecriture: main
+    sous_titre: {fr: "exercice 4.1 · type examen", en: "exercise 4.1 · exam style"}
+    pause: 10
+    enonce:
+      fr: "Table : l(0) = 100, l(1) = 90, l(2) = 60, l(3) = 20, l(4) = 0 ; taux 5 %.\nVie entière de capital 1 à l'âge 0 : calcule sa valeur actuelle, puis l'écart type de sa valeur actualisée."
+      en: "Table: l(0) = 100, l(1) = 90, l(2) = 60, l(3) = 20, l(4) = 0; rate 5%.\nWhole life of benefit 1 at age 0: compute its present value, then the standard deviation of its present value."
+    lignes:
+      - {tex: {fr: 'A_{0}=0{,}1\times v+0{,}3\times v^{2}+0{,}4\times v^{3}+0{,}2\times v^{4}=0{,}87742', en: 'A_{0}=0.1\times v+0.3\times v^{2}+0.4\times v^{3}+0.2\times v^{4}=0.87742'}, a: [1, 0.3]}
+      - {tex: {fr: '{}^{2}A_{0}=0{,}1\times v^{2}+0{,}3\times v^{4}+0{,}4\times v^{6}+0{,}2\times v^{8}=0{,}77137', en: '{}^{2}A_{0}=0.1\times v^{2}+0.3\times v^{4}+0.4\times v^{6}+0.2\times v^{8}=0.77137'}, a: [2, 0.3]}
+      - {tex: {fr: '\mathrm{Var}(Z)=0{,}77137-0{,}87742^{2}=0{,}77137-0{,}76987=0{,}00150', en: '\mathrm{Var}(Z)=0.77137-0.87742^{2}=0.77137-0.76987=0.00150'}, a: [3, 0.3]}
+      - {tex: {fr: '\sigma(Z)=\sqrt{0{,}00150}=0{,}0387', en: '\sigma(Z)=\sqrt{0.00150}=0.0387'}, a: [4, 0.3]}
+    resultat: {tex: {fr: '0{,}8774\ \text{et}\ 0{,}0387', en: '0.8774\ \text{and}\ 0.0387'}}
+    voix:
+      fr: ["À toi de jouer, c'est la question d'examen du début ! Table jouet, taux de cinq pour cent, vie entière de capital un souscrite à la naissance. Calcule sa valeur actuelle, puis l'écart type de sa valeur actualisée. Mets la vidéo sur pause.",
+           "La valeur actuelle, on l'a vue au chapitre trois : zéro virgule un fois v, plus zéro virgule trois fois v au carré, plus zéro virgule quatre fois v au cube, plus zéro virgule deux fois v puissance quatre, soit zéro virgule huit sept sept quatre deux.",
+           "Pour deux A zéro, on garde les mêmes probabilités, et l'on double chaque exposant : v au carré, v puissance quatre, v puissance six et v puissance huit. On trouve zéro virgule sept sept un trois sept.",
+           "La variance vaut zéro virgule sept sept un trois sept moins zéro virgule huit sept sept quatre deux au carré, c'est-à-dire moins zéro virgule sept six neuf huit sept : zéro virgule zéro zéro un cinq.",
+           "L'écart type est la racine carrée de zéro virgule zéro zéro un cinq, soit zéro virgule zéro trois huit sept. Il est faible, car le décès arrive forcément dans les quatre ans : la date varie peu. Bravo si tu l'as trouvé !",
+           "Retiens la méthode : mêmes probabilités, exposants doublés, puis on retire le carré de la moyenne."]
+      en: ["Your turn, this is the exam question from the start! Toy table, five percent rate, whole life of benefit one taken out at birth. Compute its present value, then the standard deviation of its present value. Pause the video.",
+           "We saw the present value in chapter three: zero point one times v, plus zero point three times v squared, plus zero point four times v cubed, plus zero point two times v to the power four, which is zero point eight seven seven four two.",
+           "For two A zero, we keep the same probabilities, and double each exponent: v squared, v to the power four, v to the power six and v to the power eight. We get zero point seven seven one three seven.",
+           "The variance is zero point seven seven one three seven minus zero point eight seven seven four two squared, that is, minus zero point seven six nine eight seven: zero point zero zero one five.",
+           "The standard deviation is the square root of zero point zero zero one five, which is zero point zero three eight seven. It is small, because death must occur within four years: the date varies little. Well done if you found it!",
+           "Remember the method: same probabilities, doubled exponents, then subtract the square of the mean."]
+
+  # ------------------------------------------------------------------ résumé et fin
+  - type: scene
+    titre: {fr: "RÉSUMÉ", en: "SUMMARY"}
+    decor: bureau-assurance
+    opacite_decor: 0.3
+    x_liste: 700
+    liste:
+      - {texte: {fr: "Valeur actuelle = espérance du paiement actualisé", en: "Present value = expectation of the discounted payment"}, a: [0, 0.3]}
+      - {texte: {fr: "Capital différé = v puissance n × survie n ans", en: "Pure endowment = v to the n × n-year survival"}, a: [1, 0.3]}
+      - {texte: {fr: "Temporaire = somme de v puissance (k + 1) × k|q", en: "Term = sum of v to the (k + 1) × k|q"}, a: [2, 0.3]}
+      - {texte: {fr: "Mixte = temporaire + capital différé ; différée = nE × A(x + n)", en: "Endowment = term + pure endowment; deferred = nE × A(x + n)"}, a: [3, 0.3]}
+      - {texte: {fr: "Variance = ²A − A², avec v² dans ²A", en: "Variance = ²A − A², with v² in ²A"}, a: [4, 0.3]}
+    persos: [{nom: john-presente, x: 330, hauteur: 520}]
+    voix:
+      fr: ["Résumons. La valeur actuelle actuarielle d'un contrat est l'espérance de son paiement actualisé : on actualise chaque paiement possible, puis on le pondère par sa probabilité.",
+           "Le capital différé vaut v puissance n fois la survie pendant n années : deux réductions, l'attente et le risque.",
+           "La temporaire est la somme, année par année, de v puissance k plus un fois la probabilité de mourir dans l'année k plus un, car le capital est versé en fin d'année.",
+           "La mixte est la temporaire plus le capital différé, et la différée vaut le capital différé fois la vie entière à l'âge atteint. Plus le taux est bas, plus la prime est élevée.",
+           "La variance de la valeur actualisée vaut deux A moins A au carré, où deux A se calcule avec v au carré."]
+      en: ["Let us sum up. The actuarial present value of a contract is the expectation of its discounted payment: we discount each possible payment, then weight it by its probability.",
+           "The pure endowment equals v to the n times survival for n years: two reductions, the waiting and the risk.",
+           "Term insurance is the sum, year by year, of v to the k plus one times the probability of dying in year k plus one, because the benefit is paid at the end of the year.",
+           "Endowment insurance is the term plus the pure endowment, and the deferred contract equals the pure endowment times the whole life at the age reached. The lower the rate, the higher the premium.",
+           "The variance of the present value equals two A minus A squared, where two A is computed with v squared."]
+
+  - type: retenir
+    bruitages: [{nom: jingle, a: [2, 1.0, 0.4], volume: 2.5}]
+    pause_fin: 3.0
+    formule: '{}_{n}E_{x}=v^{n}\times{}_{n}p_{x}\qquad A_{x}=\sum_{k\geq 0}v^{k+1}\times{}_{k|}q_{x}'
+    phrase:
+      fr: "Une assurance vie vaut la somme de ses paiements possibles, actualisés et pondérés par leur probabilité."
+      en: "A life insurance is worth the sum of its possible payments, discounted and weighted by their probability."
+    bulle: {fr: "Ta réponse en commentaire !", en: "Your answer in the comments!"}
+    suite: {fr: "Vidéo suivante : Rentes viagères", en: "Next video: Life annuities"}
+    voix:
+      fr: ["À retenir, une assurance vie vaut la somme de ses paiements possibles, chacun actualisé à sa date et pondéré par sa probabilité. La survie, l'actualisation et l'espérance suffisent pour tous les contrats.",
+           "Et toi, voici ta question. Avec la table jouet à cinq pour cent, que vaut une vie entière souscrite à l'âge un, et vérifie-t-elle la récurrence avec la vie entière à l'âge deux ? Donne ta réponse en commentaire, avec ton calcul ! Si cette séance t'a aidé, clique sur j'aime, partage la vidéo et abonne-toi pour suivre le parcours actuariel.",
+           "Merci d'avoir suivi cette séance ! Dans la prochaine vidéo, rentes viagères, on passe de l'autre côté du contrat : les paiements que Marvette touchera chaque année tant qu'elle vivra. À très bientôt !"]
+      en: ["Key takeaway, a life insurance is worth the sum of its possible payments, each discounted to its date and weighted by its probability. Survival, discounting and expectation are enough for every contract.",
+           "Now here is your question. With the toy table at five percent, what is a whole life taken out at age one worth, and does it satisfy the recursion with the whole life at age two? Give your answer in the comments, with your calculation! If this session helped you, like the video, share it and subscribe to follow the actuarial path.",
+           "Thanks for watching this session! In the next video, life annuities, we move to the other side of the contract: the payments Marvette will receive every year as long as she lives. See you very soon!"]
+
+verifier:
+  - {expression: "1 / 1.05**2 * 0.5", attendu: 0.4535, tolerance: 0.00005, libelle: "Définition : pièce, deux ans à 5 %"}
+  - {expression: "1.025**-10", attendu: 0.7812, tolerance: 0.00005, libelle: "Ex. 1.1 : v puissance 10"}
+  - {expression: "445496 / 716046", attendu: 0.6222, tolerance: 0.00005, libelle: "Ex. 1.1 : survie de 65 à 75 ans"}
+  - {expression: "1000 * 0.62216 * 1.025**-10", attendu: 486, tolerance: 0.5, libelle: "Ex. 1.1 : somme à placer"}
+  - {expression: "1.025**-10 * 445496 / 716046", attendu: 0.48603, tolerance: 0.000005, libelle: "Ex. 1.2 : capital différé"}
+  - {expression: "50000 * 0.48603", attendu: 24302, tolerance: 0.5, libelle: "Ex. 1.2 : prime unique"}
+  - {expression: "50000 * 0.7812", attendu: 39060, tolerance: 0.5, libelle: "Ex. 1.2 : sans risque de décès"}
+  - {expression: "1.03**-10", attendu: 0.74409, tolerance: 0.000005, libelle: "Exercice 1.1 : v puissance 10"}
+  - {expression: "0.74409 * 0.8", attendu: 0.59527, tolerance: 0.00001, libelle: "Exercice 1.1 : capital différé"}
+  - {expression: "50000 * 1.03**-10 * 0.8", attendu: 29764, tolerance: 0.5, libelle: "Exercice 1.1 : prime"}
+  - {expression: "0.1 / 1.05", attendu: 0.09524, tolerance: 0.000005, libelle: "Ex. 2.1 : date 1"}
+  - {expression: "0.3 / 1.05**2", attendu: 0.27211, tolerance: 0.000005, libelle: "Ex. 2.1 : date 2"}
+  - {expression: "0.1 / 1.05 + 0.3 / 1.05**2", attendu: 0.3673, tolerance: 0.00005, libelle: "Ex. 2.1 : temporaire 2 ans"}
+  - {expression: "0.6 / 1.05**2", attendu: 0.54422, tolerance: 0.000005, libelle: "Ex. 2.1 : capital différé 2 ans"}
+  - {expression: "0.1 / 1.05 + 0.3 / 1.05**2 + 0.6 / 1.05**2", attendu: 0.9116, tolerance: 0.00005, libelle: "Ex. 2.1 : mixte"}
+  - {expression: "1 / 1.025", attendu: 0.97561, tolerance: 0.000005, libelle: "Ex. 2.2 : v"}
+  - {expression: "20871 / 1.025", attendu: 20362, tolerance: 0.5, libelle: "Ex. 2.2 : date 1"}
+  - {expression: "22270 / 1.025**2", attendu: 21197, tolerance: 0.5, libelle: "Ex. 2.2 : date 2"}
+  - {expression: "23694 / 1.025**3", attendu: 22002, tolerance: 0.5, libelle: "Ex. 2.2 : date 3"}
+  - {expression: "(20871 / 1.025 + 22270 / 1.025**2 + 23694 / 1.025**3) / 716046", attendu: 0.0888, tolerance: 0.00005, libelle: "Ex. 2.2 : temporaire 3 ans"}
+  - {expression: "100000 * (20871 / 1.025 + 22270 / 1.025**2 + 23694 / 1.025**3) / 716046", attendu: 8877, tolerance: 0.5, libelle: "Ex. 2.2 : prime"}
+  - {expression: "(20871 + 22270 + 23694) / 716046", attendu: 0.0933, tolerance: 0.00005, libelle: "Ex. 2.2 : décès en trois ans"}
+  - {expression: "0.1 + 0.3 / 1.05", attendu: 0.3857, tolerance: 0.00005, libelle: "Erreur 2 : paiement en début d'année"}
+  - {expression: "0.02 / 1.04", attendu: 0.019231, tolerance: 0.0000005, libelle: "Exercice 2.1 : temporaire 1 an"}
+  - {expression: "100000 * 0.02 / 1.04", attendu: 1923.08, tolerance: 0.005, libelle: "Exercice 2.1 : prime"}
+  - {expression: "0.4 / 1.05**3", attendu: 0.34554, tolerance: 0.000005, libelle: "Ex. 3.1 : date 3"}
+  - {expression: "0.2 / 1.05**4", attendu: 0.16454, tolerance: 0.000005, libelle: "Ex. 3.1 : date 4"}
+  - {expression: "0.1 / 1.05 + 0.3 / 1.05**2 + 0.4 / 1.05**3 + 0.2 / 1.05**4", attendu: 0.8774, tolerance: 0.00005, libelle: "Ex. 3.1 : vie entière"}
+  - {expression: "(30 / 1.05 + 40 / 1.05**2 + 20 / 1.05**3) / 90", attendu: 0.91255, tolerance: 0.000005, libelle: "Ex. 3.2 : vie entière à l'âge 1"}
+  - {expression: "0.1 + 0.9 * 0.91255", attendu: 0.92130, tolerance: 0.00002, libelle: "Ex. 3.2 : parenthèse"}
+  - {expression: "0.952381 * 0.92130", attendu: 0.8774, tolerance: 0.00005, libelle: "Ex. 3.2 : récurrence"}
+  - {expression: "0.4860 * 0.8304", attendu: 0.4036, tolerance: 0.00005, libelle: "Ex. 3.3 : différée"}
+  - {expression: "0.3274 + 0.4036", attendu: 0.7310, tolerance: 0.000001, libelle: "Ex. 3.3 : vie entière"}
+  - {expression: "100000 * 0.73096", attendu: 73096, tolerance: 0.5, libelle: "Ex. 3.3 : prime"}
+  - {expression: "100000 * 0.8781168", attendu: 87812, tolerance: 0.5, libelle: "Ex. 3.4 : prime à 1 %"}
+  - {expression: "0.8781168 / 0.7309613 - 1", attendu: 0.20, tolerance: 0.005, libelle: "Ex. 3.4 : hausse de la prime"}
+  - {expression: "0.7310 * 0.4860", attendu: 0.3553, tolerance: 0.00005, libelle: "Erreur 3 : âge non avancé"}
+  - {expression: "(20 / 1.05 + 30 / 1.05**2) / 1000", attendu: 0.04626, tolerance: 0.000005, libelle: "Exercice 3.1 : temporaire"}
+  - {expression: "1 / 1.05**2", attendu: 0.907029, tolerance: 0.0000005, libelle: "Exercice 3.1 : v au carré"}
+  - {expression: "0.95 / 1.05**2", attendu: 0.86168, tolerance: 0.000005, libelle: "Exercice 3.1 : capital différé"}
+  - {expression: "0.04626 + 0.86168", attendu: 0.90794, tolerance: 0.000001, libelle: "Exercice 3.1 : mixte"}
+  - {expression: "1.025**2 - 1", attendu: 0.050625, tolerance: 0.0000001, libelle: "Ex. 4.1 : taux j"}
+  - {expression: "0.73096**2", attendu: 0.53430, tolerance: 0.000005, libelle: "Ex. 4.1 : carré de la moyenne"}
+  - {expression: "0.55043 - 0.73096**2", attendu: 0.01613, tolerance: 0.000005, libelle: "Ex. 4.1 : variance"}
+  - {expression: "sqrt(0.01613)", attendu: 0.1270, tolerance: 0.00005, libelle: "Ex. 4.1 : écart type"}
+  - {expression: "0.1 / 1.05**2 + 0.3 / 1.05**4 + 0.4 / 1.05**6 + 0.2 / 1.05**8", attendu: 0.77137, tolerance: 0.000005, libelle: "Exercice 4.1 : deuxième moment"}
+  - {expression: "0.87742**2", attendu: 0.76987, tolerance: 0.000005, libelle: "Exercice 4.1 : carré de la moyenne"}
+  - {expression: "0.77137 - 0.76987", attendu: 0.0015, tolerance: 0.000001, libelle: "Exercice 4.1 : variance"}
+  - {expression: "sqrt(0.0015)", attendu: 0.0387, tolerance: 0.00005, libelle: "Exercice 4.1 : écart type"}

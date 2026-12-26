@@ -1,0 +1,659 @@
+# Parcours actuariel (DEC-086), vidéo 17 : séance A2b s04 « La loi colle-t-elle aux données ? Tests d'adéquation ».
+# BROUILLON. Écrite le 25/12/2026 par le fil « Concevoir les leçons » (tout le Parcours actuariel à ce fil, Shorts
+# compris ; suite du parcours sans attendre la validation entre vidéos, JG du 24/12).
+# Règles appliquées : DEC-119 (démonstrations à la craie ligne par ligne, calculs au crayon, graphiques en vectoriel),
+# DEC-120 (signe × entre les expressions, aucune étape supposée connue : chaque ligne justifiée sur place ou
+# rattachée à la vidéo qui l'a montrée), DEC-123 (écriture silencieuse).
+# Source de la matière : ancienne fiche contenus/fiches/2026-11-act-a2b-s04-tests-adequation.yaml (séance du site
+# AB-Actuarial-Lab a2b/s04) ; repris : tableau de Bortkiewicz (khi-deux 0,063), les dix sinistres de la vidéo 14
+# (Kolmogorov-Smirnov, critère d'Akaike, QQ-plot), test de dispersion des décès du portefeuille (2,32), exercice des
+# 800 contrats face à une Poisson 0,4 du marché (2,43).
+# Neuf : la logique d'un test (hypothèse, statistique, seuil, p-valeur), qui n'avait pas encore été enseignée dans le
+# parcours ; démonstration de la statistique du khi-deux à partir de la binomiale et du théorème central limite ;
+# Kolmogorov-Smirnov face à une loi du marché donnée (et non estimée : erreur fréquente sinon) ; trois animations
+# vectorielles neuves (`khi2_effectifs`, `ecart_ks`, `qq_plot`) et `lecture_quantile` du Parcours statistique (vidéo 34
+# de l'autre session) ; problème d'examen (500 contrats, Poisson estimée, rejet par surdispersion).
+# Compétences : mener un test d'adéquation du khi-deux (effectifs attendus, regroupement, degrés de liberté), un test de
+# dispersion de Poisson, un test de Kolmogorov-Smirnov ; comparer deux lois par le critère d'Akaike ; lire un QQ-plot.
+# Prérequis enseignés avant : vidéo 9 (binomiale, Poisson, P(N = k), Var(N) = E(N) pour une Poisson), vidéo 10
+# (exponentielle, Pareto, quantiles), vidéo 11 (loi normale, centrer-réduire, théorème central limite), vidéo 14 (les dix
+# sinistres), vidéo 15 (log-vraisemblance, maximum de vraisemblance), vidéo 16 (lire une table de loi). La loi du
+# khi-deux est rappelée ici (construction complète : Parcours statistique, vidéo 34).
+# Vidéo suivante : « Force de mortalité et espérance de vie » (A3 s01).
+# Faits réels : L. von Bortkiewicz, Das Gesetz der kleinen Zahlen (1898), tableau repris par S. M. Carr, Memorial
+# University ; H. Akaike, IEEE Transactions on Automatic Control, 19(6), 1974 (consultés le 24/11/2026 par la fiche
+# d'origine).
+# Voix narratrice (DEC-088) : elle parle des personnages, jamais en leur nom ; bouches immobiles.
+id: 2026-12-manga-act-a2b-s04-tests-adequation
+type_fiche: manga
+langues: [fr, en]
+competence:
+  fr: "Tester si une loi colle aux données : test du khi-deux (effectifs attendus, regroupement, degrés de liberté), test de dispersion de Poisson, test de Kolmogorov-Smirnov, puis comparer des lois par le critère d'Akaike et lire un QQ-plot"
+  en: "Test whether a distribution fits the data: chi-square test (expected counts, grouping, degrees of freedom), Poisson dispersion test, Kolmogorov-Smirnov test, then compare distributions with the Akaike criterion and read a QQ plot"
+validation:
+  statut: brouillon
+
+editions:
+  fr:
+    titre: "Tests d'adéquation : khi-deux, Kolmogorov-Smirnov, AIC, QQ-plot | Parcours actuariel 17"
+    miniature: "Poisson : oui ou non ?"
+    description: >-
+      Séance A2b s04 du Parcours actuariel, du niveau bac jusqu'aux examens professionnels d'actuariat (examen FAM et
+      examen ASTAM de la Society of Actuaries, examen MAS-I de la Casualty Actuarial Society). On a choisi une loi pour
+      les sinistres : colle-t-elle vraiment aux données ? Tu apprends la logique d'un test (hypothèse, seuil, p-valeur),
+      tu démontres au tableau d'où vient la statistique du khi-deux, tu la vois se construire classe par classe sur
+      un graphique animé, puis tu mènes un test de dispersion, un test de Kolmogorov-Smirnov, tu compares deux lois par le
+      critère d'Akaike et tu lis un QQ-plot. Exemples fictifs d'Actu-Basics Assurance, entreprise fictive ; un fait réel
+      sourcé (Bortkiewicz, 1898). Définitions formelles, démonstrations écrites à la main, exemples résolus pas à pas,
+      erreurs fréquentes et exercices corrigés jusqu'au type examen.
+    hashtags: ["#actuariat", "#statistique", "#khideux", "#examenP", "#manga"]
+  en:
+    titre: "Goodness-of-fit tests: chi-square, Kolmogorov-Smirnov, AIC, QQ plot | Actuarial path 17"
+    miniature: "Poisson: yes or no?"
+    description: >-
+      Session A2b s04 of the Actuarial path, from high school to professional actuarial exams (Society of Actuaries Exam
+      FAM and Exam ASTAM, Casualty Actuarial Society Exam MAS-I). We chose a distribution for the claims: does it really
+      fit the data? You learn the logic of a test (hypothesis, level, p-value), prove on the blackboard where the
+      chi-square statistic comes from, watch it being built class by class on an animated chart, then run a dispersion
+      test and a Kolmogorov-Smirnov test, compare two distributions with the Akaike criterion and read a QQ plot.
+      Fictional examples from Actu-Basics Insurance, a fictional company; one sourced real fact (Bortkiewicz, 1898).
+      Formal definitions, handwritten proofs, worked examples step by step, common mistakes and solved exercises up to
+      exam level.
+    hashtags: ["#actuarial", "#statistics", "#chisquare", "#examP", "#manga"]
+
+pages:
+  # ------------------------------------------------------------------ ouverture
+  - type: scene
+    decor: bureau-assurance
+    decor_trace: true
+    ambiance: bureau
+    bruitages: [{nom: jingle, a: [-1, 0.0], volume: 2.5}]
+    pause_debut: 3.0
+    opacite_decor: 0.65
+    profondeur: 30
+    objets: [{nom: dossiers-sinistres, x: 1000, y: 610, hauteur: 250, anim: trace, a: [1, 0.2]}]
+    persos: [{nom: john-salue, x: 330, hauteur: 600}, {nom: andrea-reflechie, x: 1620, hauteur: 540, a: [1, 0.0]}]
+    bulles:
+      - {texte: {fr: "Une loi de Poisson... mais colle-t-elle ?", en: "A Poisson distribution... but does it fit?"}, x: 1000, y: 210, largeur: 640, a: [2, 0.2], queue: [0.8, 1.2]}
+    cartouche: {texte: {fr: "Une loi choisie reste une hypothèse", en: "A chosen distribution is still a hypothesis"}, a: [3, 0.0]}
+    voix:
+      fr: ["Bonjour et bienvenue dans le parcours actuariel d'Actu-Basics ! Avec John, notre actuaire, on termine aujourd'hui le module de statistique de l'assurance.",
+           "Chez Actu-Basics Assurance, une entreprise fictive, Andrea a choisi une loi de Poisson pour le nombre de sinistres, et une exponentielle pour leurs montants.",
+           "Elle sait estimer leurs paramètres, et donner leur précision. Mais une question reste ouverte : la loi elle-même est-elle la bonne ?",
+           "Dans cette séance, on apprend à tester une loi face aux données. C'est le rôle des tests d'adéquation, et du critère d'Akaike pour choisir entre plusieurs lois."]
+      en: ["Hello and welcome to the Actu-Basics actuarial path! With John, our actuary, today we finish the module on insurance statistics.",
+           "At Actu-Basics Insurance, a fictional company, Andrea chose a Poisson distribution for the number of claims, and an exponential for their amounts.",
+           "She can estimate their parameters, and give their precision. But one question remains open: is the distribution itself the right one?",
+           "In this session, we learn to test a distribution against the data. That is the job of goodness-of-fit tests, and of the Akaike criterion to choose between several distributions."]
+
+  - type: scene
+    titre: {fr: "LA QUESTION D'EXAMEN", en: "THE EXAM QUESTION"}
+    decor: bureau-assurance
+    opacite_decor: 0.3
+    x_liste: 640
+    liste:
+      - {texte: {fr: "500 contrats : 295 sans sinistre, 135 avec 1", en: "500 policies: 295 with no claim, 135 with 1"}, a: [0, 0.4]}
+      - {texte: {fr: "50 avec 2 sinistres, 20 avec 3", en: "50 with 2 claims, 20 with 3"}, a: [0, 0.9]}
+      - {texte: {fr: "Loi de Poisson ajustée : on la garde, au seuil de 5 % ?", en: "Fitted Poisson: do we keep it, at the 5% level?"}, a: [1, 0.2]}
+    persos: [{nom: cubo-montre, x: 1700, hauteur: 380}]
+    voix:
+      fr: ["À la fin de cette vidéo, tu sauras résoudre ce problème de type examen. Sur cinq cents contrats, deux cent quatre-vingt-quinze n'ont eu aucun sinistre, cent trente-cinq en ont eu un, cinquante en ont eu deux, et vingt en ont eu trois.",
+           "On ajuste une loi de Poisson sur ces données. Au seuil de cinq pour cent, peut-on la garder, ou faut-il la rejeter ? On le résoudra ensemble à la fin."]
+      en: ["By the end of this video, you will solve this exam-style problem. Out of five hundred policies, two hundred and ninety-five had no claim, one hundred and thirty-five had one, fifty had two, and twenty had three.",
+           "We fit a Poisson distribution to these data. At the five percent level, can we keep it, or must we reject it? We will solve it together at the end."]
+
+  - type: scene
+    decor: bureau-assurance
+    opacite_decor: 0.35
+    persos: [{nom: cubo-face, x: 960, hauteur: 520}]
+    bulles: [{texte: {fr: "Prérequis : vidéos 9, 10, 11, 15 et 16 !", en: "Prerequisite: videos 9, 10, 11, 15 and 16!"}, x: 960, y: 230, largeur: 640, a: [0, 0.2]}]
+    voix:
+      fr: ["Pour cette séance, il te faut les lois binomiale et de Poisson de la vidéo neuf, l'exponentielle, la Pareto et les quantiles de la vidéo dix, le théorème central limite de la vidéo onze, la log-vraisemblance de la vidéo quinze, et la lecture d'une table de loi de la vidéo seize. La logique d'un test sera définie ici."]
+      en: ["For this session, you need the binomial and Poisson distributions from video nine, the exponential, the Pareto and quantiles from video ten, the central limit theorem from video eleven, the log-likelihood from video fifteen, and reading a distribution table from video sixteen. The logic of a test will be defined here."]
+
+  - type: scene
+    titre: {fr: "AU PROGRAMME", en: "WHAT YOU WILL LEARN"}
+    x_liste: 880
+    liste:
+      - {texte: {fr: "La logique d'un test", en: "The logic of a test"}, a: [1, 0.0]}
+      - {texte: {fr: "Le test du khi-deux", en: "The chi-square test"}, a: [2, 0.0]}
+      - {texte: {fr: "Le test de Kolmogorov-Smirnov", en: "The Kolmogorov-Smirnov test"}, a: [3, 0.0]}
+      - {texte: {fr: "Choisir une loi : Akaike et QQ-plot", en: "Choosing a distribution: Akaike and QQ plot"}, a: [4, 0.0]}
+    persos: [{nom: john-presente, x: 370, hauteur: 520}]
+    voix:
+      fr: ["Voici les quatre chapitres de cette séance.",
+           "Un, la logique d'un test, avec le test de dispersion de Poisson.",
+           "Deux, le test du khi-deux, qui compare des effectifs.",
+           "Trois, le test de Kolmogorov-Smirnov, qui compare des fonctions de répartition.",
+           "Quatre, choisir entre plusieurs lois, avec le critère d'Akaike et le QQ-plot."]
+      en: ["Here are the four chapters of this session.",
+           "One, the logic of a test, with the Poisson dispersion test.",
+           "Two, the chi-square test, which compares counts.",
+           "Three, the Kolmogorov-Smirnov test, which compares distribution functions.",
+           "Four, choosing between several distributions, with the Akaike criterion and the QQ plot."]
+
+  # ------------------------------------------------------------------ chapitre 1 · logique d'un test
+  - type: scene
+    titre: {fr: "CHAPITRE 1", en: "CHAPTER 1"}
+    sous_titre: {fr: "la logique d'un test", en: "the logic of a test"}
+    decor: salle-de-classe
+    decor_trace: true
+    ambiance: salle-de-classe
+    profondeur: 24
+    objets: [{nom: loupe, x: 1000, y: 620, hauteur: 220, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: john-prof-presente, x: 330, hauteur: 560}]
+    bulles: [{texte: {fr: "Décès par an : 11, 14, 9, 13, 16", en: "Deaths per year: 11, 14, 9, 13, 16"}, x: 1320, y: 320, largeur: 560, a: [1, 0.3]}]
+    voix:
+      fr: ["Passons au chapitre un, la logique d'un test. Dans les vidéos quinze et seize, on a étudié les décès d'un portefeuille fictif de dix mille assurés, sur cinq années.",
+           "Onze, quatorze, neuf, treize et seize décès. On les a modélisés par une loi de Poisson. Mais les données sont-elles compatibles avec ce choix ?"]
+      en: ["Let us move on to chapter one, the logic of a test. In videos fifteen and sixteen, we studied the deaths of a fictional portfolio of ten thousand insured people, over five years.",
+           "Eleven, fourteen, nine, thirteen and sixteen deaths. We modelled them with a Poisson distribution. But are the data compatible with this choice?"]
+
+  - type: definition
+    style: tableau
+    perso_parle: false
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "test d'hypothèse et p-valeur", en: "hypothesis test and p-value"}
+    hypotheses:
+      fr: "Un test part d'une hypothèse H0 (ici : la loi est la bonne) et d'une statistique T, grande quand les données s'écartent de H0.\nAu seuil de 5 %, on rejette H0 si T dépasse la valeur c telle que P(T > c) = 5 % sous H0. La p-valeur est la probabilité, sous H0, d'un écart au moins aussi grand que celui observé."
+      en: "A test starts from a hypothesis H0 (here: the distribution is right) and a statistic T, large when the data move away from H0.\nAt the 5% level, H0 is rejected if T exceeds the value c such that P(T > c) = 5% under H0. The p-value is the probability, under H0, of a gap at least as large as the one observed."
+    formule: {fr: '\text{rejet de }H_{0}\ \Leftrightarrow\ T>c\ \Leftrightarrow\ p\text{-valeur}<5\,\%', en: 'H_{0}\ \text{rejected}\ \Leftrightarrow\ T>c\ \Leftrightarrow\ p\text{-value}<5\%'}
+    lecture: {fr: "Ne pas rejeter ne prouve pas que la loi est vraie", en: "Not rejecting does not prove the distribution is true"}
+    voix:
+      fr: ["Définition. Un test part d'une hypothèse, notée H zéro, par exemple, la loi de Poisson est la bonne. On calcule une statistique de test T, d'autant plus grande que les données s'écartent de cette hypothèse. Au seuil de cinq pour cent, on rejette H zéro si T dépasse la valeur c que T ne dépasse que cinq fois sur cent quand H zéro est vraie. La p-valeur est la probabilité, si H zéro est vraie, d'observer un écart au moins aussi grand que celui des données. On rejette quand elle est inférieure à cinq pour cent.",
+           "Dit simplement, c'est un procès. La loi est présumée innocente. On ne la condamne que si les données seraient très surprenantes avec elle, moins de cinq chances sur cent. Et un acquittement ne prouve pas l'innocence : il dit seulement que les preuves manquent."]
+      en: ["Definition. A test starts from a hypothesis, written H zero, for example, the Poisson distribution is the right one. We compute a test statistic T, all the larger as the data move away from this hypothesis. At the five percent level, H zero is rejected if T exceeds the value c that T only exceeds five times in a hundred when H zero is true. The p-value is the probability, if H zero is true, of observing a gap at least as large as the one in the data. We reject when it is below five percent.",
+           "Put simply, it is a trial. The distribution is presumed innocent. We only convict it if the data would be very surprising under it, less than five chances in a hundred. And an acquittal does not prove innocence: it only says the evidence is missing."]
+
+  - type: demonstration
+    sous_titre: {fr: "le test de dispersion de Poisson", en: "the Poisson dispersion test"}
+    enonce: {fr: "Pour une loi de Poisson, la variance est égale à la moyenne (vidéo 9). On compare donc les écarts observés à la moyenne.", en: "For a Poisson distribution, the variance equals the mean (video 9). So we compare the observed gaps with the mean."}
+    lignes:
+      - {tex: '\mathrm{Poisson}:\ \mathrm{Var}(N)=E(N)=\lambda'}
+      - {tex: '(x_{i}-\bar{x})\div\sqrt{\bar{x}}\ \approx\ N(0\,;1)'}
+      - {tex: 'T=\sum(x_{i}-\bar{x})^{2}\div\bar{x}\ \approx\ \chi^{2}_{n-1}', encadre: true}
+      - {tex: 'T\ \text{trop grand}\ \Rightarrow\ \mathrm{Var}>E\ \Rightarrow\ \text{rejet}'}
+    voix:
+      fr: ["Démonstration au tableau. Une loi de Poisson a une propriété forte, montrée dans la vidéo neuf : sa variance est égale à sa moyenne.",
+           "Si les décès suivent une loi de Poisson de moyenne lambda, leur variance vaut aussi lambda.",
+           "On estime lambda par la moyenne x barre. Chaque écart à la moyenne, divisé par la racine de x barre, est alors centré et réduit. Quand lambda est assez grand, la loi de Poisson est presque normale, par le théorème central limite de la vidéo onze.",
+           "On additionne les carrés de ces écarts réduits. Une somme de carrés de normales centrées réduites suit une loi du khi-deux, vidéo trente-quatre du parcours statistique. Les n écarts ont une somme nulle, donc un seul est imposé par les autres : il reste n moins un degrés de liberté.",
+           "Si T est trop grand, les données varient plus que leur moyenne, ce qu'une loi de Poisson ne permet pas. On parle de surdispersion, et l'on rejette la loi."]
+      en: ["Proof on the blackboard. A Poisson distribution has a strong property, shown in video nine: its variance equals its mean.",
+           "If the deaths follow a Poisson distribution with mean lambda, their variance is also lambda.",
+           "We estimate lambda by the mean x bar. Each gap from the mean, divided by the square root of x bar, is then centred and standardised. When lambda is large enough, the Poisson distribution is almost normal, by the central limit theorem of video eleven.",
+           "We add up the squares of these standardised gaps. A sum of squares of standard normals follows a chi-square distribution, video thirty-four of the statistics path. The n gaps add up to zero, so one of them is fixed by the others: n minus one degrees of freedom remain.",
+           "If T is too large, the data vary more than their mean, which a Poisson distribution does not allow. This is called overdispersion, and the distribution is rejected."]
+
+  - type: calcul
+    ecriture: main
+    titre: {fr: "EXEMPLE 1.1", en: "EXAMPLE 1.1"}
+    sous_titre: {fr: "les décès du portefeuille sont-ils poissonniens ?", en: "are the portfolio deaths Poisson?"}
+    cartouche: {fr: "Décès fictifs sur cinq ans : 11, 14, 9, 13 et 16", en: "Fictional deaths over five years: 11, 14, 9, 13 and 16"}
+    taille: 62
+    lignes:
+      - {tex: {fr: '\bar{x}=63\div 5=12{,}6', en: '\bar{x}=63\div 5=12.6'}, a: [0, 0.6]}
+      - {tex: {fr: '\sum(x_{i}-\bar{x})^{2}=2{,}56+1{,}96+12{,}96+0{,}16+11{,}56=29{,}2', en: '\sum(x_{i}-\bar{x})^{2}=2.56+1.96+12.96+0.16+11.56=29.2'}, a: [1, 0.2]}
+      - {tex: {fr: 'T=29{,}2\div 12{,}6=2{,}32\qquad 4\ \text{ddl}', en: 'T=29.2\div 12.6=2.32\qquad 4\ \text{df}'}, a: [2, 0.2]}
+    resultat: {tex: {fr: '2{,}32\leq 9{,}488', en: '2.32\leq 9.488'}, a: [3, 0.2]}
+    verification:
+      a: [3, 0.6]
+      bulle: {fr: "La loi de Poisson n'est pas rejetée", en: "The Poisson is not rejected"}
+    voix:
+      fr: ["Exemple résolu. La moyenne des cinq années vaut soixante-trois divisé par cinq, douze virgule six décès.",
+           "Les écarts à la moyenne valent moins un virgule six, un virgule quatre, moins trois virgule six, zéro virgule quatre et trois virgule quatre. Leurs carrés s'additionnent à vingt-neuf virgule deux.",
+           "La statistique vaut vingt-neuf virgule deux divisé par douze virgule six, soit deux virgule trente-deux, avec cinq moins un, quatre degrés de liberté.",
+           "La table du khi-deux à quatre degrés de liberté donne le seuil neuf virgule quatre cent quatre-vingt-huit. Deux virgule trente-deux est bien en dessous : on ne rejette pas la loi de Poisson."]
+      en: ["Worked example. The mean of the five years is sixty-three divided by five, twelve point six deaths.",
+           "The gaps from the mean are minus one point six, one point four, minus three point six, zero point four and three point four. Their squares add up to twenty-nine point two.",
+           "The statistic is twenty-nine point two divided by twelve point six, which is two point three two, with five minus one, four degrees of freedom.",
+           "The chi-square table with four degrees of freedom gives the threshold nine point four eight eight. Two point three two is well below: we do not reject the Poisson distribution."]
+
+  - type: vecto
+    titre: {fr: "EXEMPLE 1.2", en: "EXAMPLE 1.2"}
+    sous_titre: {fr: "seuil et p-valeur sur la loi du khi-deux à 4 degrés de liberté", en: "threshold and p-value on the chi-square with 4 degrees of freedom"}
+    animation: lecture_quantile
+    pleine: true
+    donnees:
+      loi: khi2
+      ddl: [4]
+      ordre: 0.95
+      lignes: [1, 2, 3, 4, 5]
+      colonnes: [0.9, 0.95, 0.99]
+      axe: {min: 0, max: 16, pas: 2}
+      observe: {valeur: 2.32, nom: T}
+    voix:
+      fr: ["Voici la loi du khi-deux à quatre degrés de liberté. C'est la loi de T quand la loi de Poisson est la bonne.",
+           "Dans la table, ligne quatre, colonne zéro virgule quatre-vingt-quinze, on lit neuf virgule quatre cent quatre-vingt-huit. C'est la valeur c du seuil de cinq pour cent.",
+           "À droite de neuf virgule quatre cent quatre-vingt-huit, il reste cinq pour cent de l'aire. C'est la zone de rejet.",
+           "Notre T, deux virgule trente-deux, tombe loin à gauche. Sa p-valeur, l'aire à sa droite, vaut environ soixante-huit pour cent. Un tel écart arrive plus d'une fois sur deux avec une vraie loi de Poisson."]
+      en: ["Here is the chi-square distribution with four degrees of freedom. It is the distribution of T when the Poisson distribution is the right one.",
+           "In the table, row four, column zero point nine five, we read nine point four eight eight. This is the value c of the five percent level.",
+           "To the right of nine point four eight eight, five percent of the area remains. This is the rejection zone.",
+           "Our T, two point three two, falls far to the left. Its p-value, the area to its right, is about sixty-eight percent. Such a gap happens more than one time in two with a true Poisson distribution."]
+
+  - type: erreur
+    titre: {fr: "ERREUR FRÉQUENTE", en: "COMMON MISTAKE"}
+    bulle: {fr: "Poisson prouvée ?", en: "Poisson proven?"}
+    faux: {fr: 'P(\text{Poisson vraie})=0{,}68', en: 'P(\text{Poisson true})=0.68'}
+    explication: {fr: '\text{la p-valeur se calcule en supposant la loi vraie}', en: '\text{the p-value is computed assuming the distribution is true}'}
+    cartouche: {fr: "Avec cinq années seulement, un test voit très peu de chose.", en: "With only five years, a test sees very little."}
+    correction: {fr: '\text{on ne rejette pas}\ \neq\ \text{on prouve}', en: '\text{not rejected}\ \neq\ \text{proven}'}
+    voix:
+      fr: ["Erreur fréquente, lire la p-valeur comme la probabilité que la loi soit vraie. Soixante-huit pour cent de chances que la loi de Poisson soit la bonne ? Non. La p-valeur est calculée en supposant que la loi est vraie : elle ne peut pas mesurer sa probabilité.",
+           "Et ne pas rejeter ne prouve rien. Avec cinq années seulement, bien d'autres lois passeraient aussi le test. On dit que les données sont compatibles avec la loi de Poisson, rien de plus."]
+      en: ["A common mistake is reading the p-value as the probability that the distribution is true. A sixty-eight percent chance that the Poisson is right? No. The p-value is computed assuming the distribution is true: it cannot measure its probability.",
+           "And not rejecting proves nothing. With only five years, many other distributions would pass the test too. We say the data are compatible with the Poisson distribution, nothing more."]
+
+  # ------------------------------------------------------------------ chapitre 2 · khi-deux
+  - type: scene
+    titre: {fr: "CHAPITRE 2", en: "CHAPTER 2"}
+    sous_titre: {fr: "le test du khi-deux", en: "the chi-square test"}
+    decor: bibliotheque
+    decor_trace: true
+    ambiance: bureau
+    profondeur: 24
+    objets: [{nom: journal, x: 1000, y: 600, hauteur: 240, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: marvette-reflechie, x: 330, hauteur: 560}]
+    bulles: [{texte: {fr: "200 années, 122 décès par coup de sabot", en: "200 years, 122 deaths by horse kick"}, x: 1320, y: 330, largeur: 520, a: [1, 0.3]}]
+    voix:
+      fr: ["Passons au chapitre deux, le test du khi-deux. En mil huit cent nonante-huit, le statisticien Bortkiewicz a compté les soldats de cavalerie prussiens tués par un coup de sabot de cheval, vidéo quatorze.",
+           "Sur deux cents corps d'armée-années, il y a eu cent vingt-deux décès. Marvette veut vérifier, classe par classe, que la loi de Poisson colle à son tableau."]
+      en: ["Let us move on to chapter two, the chi-square test. In eighteen ninety-eight, the statistician Bortkiewicz counted the Prussian cavalry soldiers killed by a horse kick, video fourteen.",
+           "Over two hundred army-corps years, there were one hundred and twenty-two deaths. Marvette wants to check, class by class, that the Poisson distribution fits his table."]
+
+  - type: definition
+    style: tableau
+    perso_parle: false
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "test d'adéquation du khi-deux", en: "chi-square goodness-of-fit test"}
+    hypotheses:
+      fr: "n observations en k classes : O observé, E = n × P(classe) attendu si la loi est la bonne, au moins 5 (sinon, regrouper).\nSous H0, loi du khi-deux à k − 1 − m degrés de liberté, m paramètres estimés sur les données."
+      en: "n observations in k classes: O observed, E = n × P(class) expected if the distribution is right, at least 5 (otherwise, group).\nUnder H0, chi-square with k − 1 − m degrees of freedom, m parameters estimated from the data."
+    formule: '\chi^{2}=\sum_{j=1}^{k}\dfrac{(O_{j}-E_{j})^{2}}{E_{j}}\qquad \mathrm{ddl}=k-1-m'
+    lecture: {fr: "Rejet au seuil de 5 % si la somme dépasse le quantile 0,95 de la table", en: "Reject at the 5% level if the sum exceeds the 0.95 quantile of the table"}
+    voix:
+      fr: ["Définition. On répartit les n observations en k classes. Dans chaque classe, on compare l'effectif observé O à l'effectif attendu E, n fois la probabilité de la classe sous la loi testée. Chaque effectif attendu doit valoir au moins cinq, sinon on regroupe des classes voisines. La statistique du khi-deux additionne les écarts O moins E au carré, divisés par E. Si la loi est la bonne, elle suit à peu près une loi du khi-deux à k moins un moins m degrés de liberté, où m est le nombre de paramètres estimés sur les données.",
+           "Dit simplement, on mesure la distance entre le tableau observé et le tableau attendu. Chaque classe apporte sa part, et l'écart compte d'autant plus que l'effectif attendu est petit. Plus la somme est grande, moins la loi colle."]
+      en: ["Definition. We split the n observations into k classes. In each class, we compare the observed count O with the expected count E, n times the probability of the class under the tested distribution. Each expected count must be at least five, otherwise neighbouring classes are grouped. The chi-square statistic adds up the gaps O minus E squared, divided by E. If the distribution is right, it roughly follows a chi-square distribution with k minus one minus m degrees of freedom, where m is the number of parameters estimated from the data.",
+           "Put simply, we measure the distance between the observed table and the expected table. Each class contributes its share, and a gap counts all the more as the expected count is small. The larger the sum, the worse the fit."]
+
+  - type: demonstration
+    sous_titre: {fr: "pourquoi diviser par E", en: "why divide by E"}
+    enonce: {fr: "Chaque observation tombe dans la classe j avec la probabilité p, indépendamment des autres : O compte des succès (vidéo 9).", en: "Each observation falls in class j with probability p, independently of the others: O counts successes (video 9)."}
+    lignes:
+      - {tex: 'O_{j}\sim\mathrm{Binomiale}(n\,;p_{j})\ \Rightarrow\ E(O_{j})=n\times p_{j}=E_{j}'}
+      - {tex: '\mathrm{Var}(O_{j})=n\times p_{j}\times(1-p_{j})\ \approx\ E_{j}'}
+      - {tex: '(O_{j}-E_{j})\div\sqrt{E_{j}}\ \approx\ N(0\,;1)'}
+      - {tex: '\sum(O_{j}-E_{j})^{2}\div E_{j}\ \approx\ \chi^{2}_{k-1-m}', encadre: true}
+    voix:
+      fr: ["Démonstration au tableau. Chaque observation tombe dans la classe j avec une probabilité p j, indépendamment des autres. L'effectif O j compte donc des succès, comme dans la vidéo neuf.",
+           "O j suit une loi binomiale de paramètres n et p j. Sa moyenne vaut n fois p j, c'est exactement l'effectif attendu E j.",
+           "Sa variance vaut n fois p j fois un moins p j, vidéo neuf. Quand p j est petit, un moins p j est proche de un, et la variance est proche de E j.",
+           "On centre et on réduit, comme dans la vidéo onze : on retranche la moyenne E j, on divise par la racine de la variance, environ racine de E j. Par le théorème central limite, l'écart réduit est presque normal. Voilà pourquoi on divise par E.",
+           "La somme des carrés de ces écarts réduits suit donc à peu près une loi du khi-deux. Les effectifs observés ont le même total que les attendus, ce qui impose une classe : on retire un degré de liberté. Et l'on admet que chaque paramètre estimé sur les données en retire un autre."]
+      en: ["Proof on the blackboard. Each observation falls in class j with a probability p j, independently of the others. So the count O j counts successes, as in video nine.",
+           "O j follows a binomial distribution with parameters n and p j. Its mean is n times p j, which is exactly the expected count E j.",
+           "Its variance is n times p j times one minus p j, video nine. When p j is small, one minus p j is close to one, and the variance is close to E j.",
+           "We centre and standardise, as in video eleven: we subtract the mean E j, and divide by the square root of the variance, about the square root of E j. By the central limit theorem, the standardised gap is almost normal. That is why we divide by E.",
+           "So the sum of the squares of these standardised gaps roughly follows a chi-square distribution. The observed counts have the same total as the expected ones, which fixes one class: we remove one degree of freedom. And we accept that each parameter estimated from the data removes another one."]
+
+  - type: calcul
+    ecriture: main
+    titre: {fr: "EXEMPLE 2.1", en: "EXAMPLE 2.1"}
+    sous_titre: {fr: "Bortkiewicz : les effectifs attendus", en: "Bortkiewicz: the expected counts"}
+    cartouche: {fr: "Années avec 0, 1, 2, 3, 4 décès : 109, 65, 22, 3, 1", en: "Years with 0, 1, 2, 3, 4 deaths: 109, 65, 22, 3, 1"}
+    taille: 50
+    lignes:
+      - {tex: {fr: '\hat{\lambda}=122\div 200=0{,}61', en: '\hat{\lambda}=122\div 200=0.61'}, a: [0, 0.6]}
+      - {tex: {fr: 'E_{0}=200\times e^{-0{,}61}=108{,}67', en: 'E_{0}=200\times e^{-0.61}=108.67'}, a: [1, 0.2]}
+      - {tex: {fr: 'E_{1}=200\times 0{,}61\times e^{-0{,}61}=66{,}29', en: 'E_{1}=200\times 0.61\times e^{-0.61}=66.29'}, a: [2, 0.2]}
+      - {tex: {fr: 'E_{2+}=200-108{,}67-66{,}29=25{,}04', en: 'E_{2+}=200-108.67-66.29=25.04'}, a: [3, 0.2]}
+    resultat: {tex: {fr: '3\ \text{classes},\ 1\ \text{ddl}', en: '3\ \text{classes},\ 1\ \text{df}'}, a: [3, 0.7]}
+    verification:
+      a: [3, 0.9]
+      bulle: {fr: "3 décès et plus : 4,82 attendus, moins de 5 !", en: "3 deaths or more: 4.82 expected, under 5!"}
+    voix:
+      fr: ["Exemple résolu. La méthode des moments de la vidéo quatorze estime lambda par la moyenne, cent vingt-deux décès sur deux cents années, zéro virgule soixante et un.",
+           "La probabilité de zéro décès vaut e puissance moins lambda, vidéo neuf. Sur deux cents années, on attend deux cents fois e puissance moins zéro virgule soixante et un, soit cent huit virgule soixante-sept années sans décès.",
+           "La probabilité d'un décès vaut lambda fois e puissance moins lambda. On attend soixante-six virgule vingt-neuf années avec un décès.",
+           "Deux décès, puis trois et plus : la classe trois et plus n'attendrait que quatre virgule quatre-vingt-deux années, moins de cinq. On la regroupe avec deux, et l'on attend vingt-cinq virgule zéro quatre années avec au moins deux décès. Il reste trois classes, un paramètre estimé, donc trois moins un moins un, un seul degré de liberté."]
+      en: ["Worked example. The method of moments of video fourteen estimates lambda by the mean, one hundred and twenty-two deaths over two hundred years, zero point six one.",
+           "The probability of no death is e to the minus lambda, video nine. Over two hundred years, we expect two hundred times e to the minus zero point six one, which is one hundred and eight point six seven years with no death.",
+           "The probability of one death is lambda times e to the minus lambda. We expect sixty-six point two nine years with one death.",
+           "Two deaths, then three or more: the class three or more would only expect four point eight two years, under five. We group it with two, and expect twenty-five point zero four years with at least two deaths. Three classes remain, one estimated parameter, so three minus one minus one, a single degree of freedom."]
+
+  - type: vecto
+    titre: {fr: "EXEMPLE 2.2", en: "EXAMPLE 2.2"}
+    sous_titre: {fr: "le khi-deux de Bortkiewicz, classe par classe", en: "Bortkiewicz's chi-square, class by class"}
+    animation: khi2_effectifs
+    pleine: true
+    donnees:
+      classes: ["0", "1", "2+"]
+      observes: [109, 65, 26]
+      attendus: [108.67, 66.29, 25.04]
+      ddl: 1
+      seuil: 3.841
+      nom: "décès par corps et par an"
+      nom_en: "deaths per corps and per year"
+    voix:
+      fr: ["Voici les effectifs observés par Bortkiewicz, en gris : cent neuf années sans décès, soixante-cinq avec un décès, vingt-six avec deux décès ou plus.",
+           "En bleu, les effectifs attendus avec la loi de Poisson de paramètre zéro virgule soixante et un. Les deux tableaux sont presque identiques.",
+           "Classe par classe, l'écart au carré divisé par l'attendu vaut zéro virgule zéro zéro un, puis zéro virgule zéro deux cinq, puis zéro virgule zéro trois sept. Leur somme, le khi-deux, vaut zéro virgule zéro six.",
+           "À un degré de liberté, le seuil de cinq pour cent vaut trois virgule huit cent quarante et un. On est très loin en dessous, avec une p-valeur d'environ quatre-vingts pour cent. La loi de Poisson colle remarquablement aux coups de sabot."]
+      en: ["Here are the counts observed by Bortkiewicz, in grey: one hundred and nine years with no death, sixty-five with one death, twenty-six with two deaths or more.",
+           "In blue, the counts expected with the Poisson distribution with parameter zero point six one. The two tables are almost identical.",
+           "Class by class, the squared gap divided by the expected count is zero point zero zero one, then zero point zero two five, then zero point zero three seven. Their sum, the chi-square, is zero point zero six.",
+           "With one degree of freedom, the five percent threshold is three point eight four one. We are far below, with a p-value of about eighty percent. The Poisson distribution fits the horse kicks remarkably well."]
+
+  - type: erreur
+    titre: {fr: "ERREUR FRÉQUENTE", en: "COMMON MISTAKE"}
+    bulle: {fr: "Deux degrés de liberté ?", en: "Two degrees of freedom?"}
+    faux: {fr: '\mathrm{ddl}=3-1=2\ \Rightarrow\ c=5{,}991', en: '\mathrm{df}=3-1=2\ \Rightarrow\ c=5.991'}
+    explication: {fr: '\lambda\ \text{a été estimé sur les mêmes données}', en: '\lambda\ \text{was estimated from the same data}'}
+    cartouche: {fr: "Un paramètre estimé rapproche les attendus des observés : on le paie d'un degré de liberté.", en: "An estimated parameter brings the expected counts closer to the observed ones: it costs one degree of freedom."}
+    correction: {fr: '\mathrm{ddl}=3-1-1=1\ \Rightarrow\ c=3{,}841', en: '\mathrm{df}=3-1-1=1\ \Rightarrow\ c=3.841'}
+    voix:
+      fr: ["Erreur fréquente, oublier de retirer les paramètres estimés. Avec trois classes, on prend deux degrés de liberté, et le seuil cinq virgule neuf cent nonante et un. Mais lambda a été estimé sur ces mêmes données.",
+           "Un paramètre estimé rapproche les effectifs attendus des observés, et rend le khi-deux plus petit. On le compense en retirant un degré de liberté : trois moins un moins un, un seul degré de liberté, et le seuil trois virgule huit cent quarante et un. Autre piège, garder une classe dont l'attendu est inférieur à cinq."]
+      en: ["A common mistake is forgetting to remove the estimated parameters. With three classes, we take two degrees of freedom, and the threshold five point nine nine one. But lambda was estimated from these same data.",
+           "An estimated parameter brings the expected counts closer to the observed ones, and makes the chi-square smaller. We compensate by removing one degree of freedom: three minus one minus one, a single degree of freedom, and the threshold three point eight four one. Another trap is keeping a class whose expected count is under five."]
+
+  - type: exercice
+    ecriture: main
+    sous_titre: {fr: "exercice 2.1 · intermédiaire", en: "exercise 2.1 · intermediate"}
+    pause: 8
+    enonce:
+      fr: "800 contrats fictifs : 540 sans sinistre, 210 avec 1, 40 avec 2, 10 avec 3 ou plus.\nLa table du marché donne une loi de Poisson de paramètre 0,4, non estimé. On la garde au seuil de 5 % ?"
+      en: "800 fictional policies: 540 with no claim, 210 with 1, 40 with 2, 10 with 3 or more.\nThe market table gives a Poisson distribution with parameter 0.4, not estimated. Do we keep it at the 5% level?"
+    lignes:
+      - {tex: {fr: 'E:\ 536{,}26\ ;\ 214{,}50\ ;\ 42{,}90\ ;\ 6{,}34', en: 'E:\ 536.26\ ;\ 214.50\ ;\ 42.90\ ;\ 6.34'}, a: [1, 0.4]}
+      - {tex: {fr: '\chi^{2}=0{,}026+0{,}095+0{,}196+2{,}111=2{,}43', en: '\chi^{2}=0.026+0.095+0.196+2.111=2.43'}, a: [2, 0.3]}
+      - {tex: {fr: '\mathrm{ddl}=4-1=3\qquad c=7{,}815', en: '\mathrm{df}=4-1=3\qquad c=7.815'}, a: [3, 0.3]}
+    resultat: {tex: {fr: '2{,}43\leq 7{,}815', en: '2.43\leq 7.815'}}
+    voix:
+      fr: ["À toi de jouer ! Sur huit cents contrats fictifs, cinq cent quarante n'ont eu aucun sinistre, deux cent dix en ont eu un, quarante en ont eu deux, et dix trois ou plus. La table du marché propose une loi de Poisson de paramètre zéro virgule quatre, donné, pas estimé sur ces données. Au seuil de cinq pour cent, la garde-t-on ? Mets la vidéo sur pause.",
+           "Les effectifs attendus valent huit cents fois e puissance moins zéro virgule quatre, soit cinq cent trente-six virgule vingt-six, puis deux cent quatorze virgule cinquante, quarante-deux virgule nonante, et par différence six virgule trente-quatre pour trois sinistres ou plus, au-dessus de cinq.",
+           "Les contributions s'additionnent à deux virgule quarante-trois. La dernière classe pèse le plus, car son attendu est petit.",
+           "Le paramètre est donné, pas estimé : quatre classes moins un, trois degrés de liberté. Le seuil vaut sept virgule huit cent quinze.",
+           "Deux virgule quarante-trois est en dessous du seuil : la loi du marché n'est pas rejetée. Bravo si tu l'as trouvé !"]
+      en: ["Your turn! Out of eight hundred fictional policies, five hundred and forty had no claim, two hundred and ten had one, forty had two, and ten had three or more. The market table offers a Poisson distribution with parameter zero point four, given, not estimated from these data. At the five percent level, do we keep it? Pause the video.",
+           "The expected counts are eight hundred times e to the minus zero point four, which is five hundred and thirty-six point two six, then two hundred and fourteen point five zero, forty-two point nine zero, and by difference six point three four for three claims or more, above five.",
+           "The contributions add up to two point four three. The last class weighs the most, because its expected count is small.",
+           "The parameter is given, not estimated: four classes minus one, three degrees of freedom. The threshold is seven point eight one five.",
+           "Two point four three is below the threshold: the market distribution is not rejected. Well done if you found it!"]
+
+  # ------------------------------------------------------------------ chapitre 3 · Kolmogorov-Smirnov
+  - type: scene
+    titre: {fr: "CHAPITRE 3", en: "CHAPTER 3"}
+    sous_titre: {fr: "le test de Kolmogorov-Smirnov", en: "the Kolmogorov-Smirnov test"}
+    decor: bureau-assurance
+    decor_trace: true
+    ambiance: bureau
+    profondeur: 24
+    objets: [{nom: tablette-graphique, x: 1000, y: 610, hauteur: 240, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: andrea-reflechie, x: 330, hauteur: 560}]
+    bulles: [{texte: {fr: "Et pour des montants, sans classes ?", en: "And for amounts, without classes?"}, x: 1320, y: 330, largeur: 520, a: [1, 0.3]}]
+    voix:
+      fr: ["Passons au chapitre trois, le test de Kolmogorov-Smirnov. Andrea reprend les dix sinistres fictifs de la vidéo quatorze, de six cents à quatre mille huit cents euros.",
+           "Découper des montants en classes ferait perdre de l'information. Ce test compare directement deux fonctions de répartition."]
+      en: ["Let us move on to chapter three, the Kolmogorov-Smirnov test. Andrea takes the ten fictional claims of video fourteen again, from six hundred to four thousand eight hundred euros.",
+           "Cutting amounts into classes would lose information. This test compares two distribution functions directly."]
+
+  - type: definition
+    style: tableau
+    perso_parle: false
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "test de Kolmogorov-Smirnov", en: "Kolmogorov-Smirnov test"}
+    hypotheses:
+      fr: "La fonction de répartition empirique Fn(x) est la part des n observations inférieures ou égales à x. F est la fonction de répartition de la loi testée, entièrement donnée à l'avance.\nOn rejette au seuil de 5 % si D dépasse la valeur de la table : 0,409 pour n = 10, 0,563 pour n = 5, environ 1,36 divisé par la racine de n quand n est grand."
+      en: "The empirical distribution function Fn(x) is the share of the n observations less than or equal to x. F is the distribution function of the tested distribution, fully given in advance.\nWe reject at the 5% level if D exceeds the table value: 0.409 for n = 10, 0.563 for n = 5, about 1.36 divided by the square root of n when n is large."
+    formule: 'D=\max_{x}\,|F_{n}(x)-F(x)|'
+    lecture: {fr: "Le plus grand écart vertical entre l'escalier et la courbe", en: "The largest vertical gap between the staircase and the curve"}
+    voix:
+      fr: ["Définition. La fonction de répartition empirique F n de x est la part des n observations inférieures ou égales à x. F est la fonction de répartition de la loi testée, vidéo dix, entièrement donnée à l'avance. La statistique D est le plus grand écart, en valeur absolue, entre F n et F. On rejette la loi au seuil de cinq pour cent si D dépasse la valeur de la table : zéro virgule quatre cent neuf pour dix observations, environ un virgule trente-six divisé par la racine de n quand n est grand.",
+           "Dit simplement, les données dessinent un escalier qui monte d'un dixième à chaque sinistre. La loi dessine une courbe lisse. Si la loi est la bonne, l'escalier reste collé à la courbe."]
+      en: ["Definition. The empirical distribution function F n of x is the share of the n observations less than or equal to x. F is the distribution function of the tested distribution, video ten, fully given in advance. The statistic D is the largest gap, in absolute value, between F n and F. The distribution is rejected at the five percent level if D exceeds the table value: zero point four zero nine for ten observations, about one point three six divided by the square root of n when n is large.",
+           "Put simply, the data draw a staircase that climbs by one tenth at each claim. The distribution draws a smooth curve. If the distribution is right, the staircase stays close to the curve."]
+
+  - type: vecto
+    titre: {fr: "EXEMPLE 3.1", en: "EXAMPLE 3.1"}
+    sous_titre: {fr: "dix sinistres face à l'exponentielle du marché, de moyenne 2 000 €", en: "ten claims against the market exponential, with mean €2,000"}
+    animation: ecart_ks
+    pleine: true
+    donnees:
+      valeurs: [900, 1500, 2300, 700, 4800, 1100, 3200, 1900, 600, 2500]
+      theta: 2000
+      seuil: 0.409
+      xmax: 6000
+      nom: "montant du sinistre (€)"
+      nom_en: "claim amount (€)"
+    voix:
+      fr: ["Le marché propose une exponentielle de moyenne deux mille euros, donnée à l'avance. Voici sa fonction de répartition, un moins e puissance moins x sur deux mille.",
+           "Voici l'escalier des dix sinistres. Il reste à zéro jusqu'au premier sinistre, six cents euros, puis monte d'un dixième à chaque montant.",
+           "Le plus grand écart est juste avant six cents euros. L'exponentielle y place déjà un moins e puissance moins zéro virgule trois, soit vingt-cinq virgule neuf pour cent des sinistres, et l'échantillon aucun. D vaut zéro virgule deux cinq neuf.",
+           "Le seuil à cinq pour cent pour dix observations vaut zéro virgule quatre cent neuf. D est en dessous : la loi du marché n'est pas rejetée."]
+      en: ["The market offers an exponential with mean two thousand euros, given in advance. Here is its distribution function, one minus e to the minus x over two thousand.",
+           "Here is the staircase of the ten claims. It stays at zero until the first claim, six hundred euros, then climbs by one tenth at each amount.",
+           "The largest gap is just below six hundred euros. The exponential already puts one minus e to the minus zero point three there, which is twenty-five point nine percent of the claims, and the sample none. D is zero point two five nine.",
+           "The five percent threshold for ten observations is zero point four zero nine. D is below: the market distribution is not rejected."]
+
+  - type: erreur
+    titre: {fr: "ERREUR FRÉQUENTE", en: "COMMON MISTAKE"}
+    bulle: {fr: "Paramètre estimé, même seuil ?", en: "Estimated parameter, same threshold?"}
+    faux: {fr: '\hat{\theta}=\bar{x}=1\,950\ \text{puis seuil}\ 0{,}409', en: '\hat{\theta}=\bar{x}=1{,}950\ \text{then threshold}\ 0.409'}
+    explication: {fr: '\text{la courbe a été ajustée sur ces mêmes points}', en: '\text{the curve was fitted to these same points}'}
+    cartouche: {fr: "Avec un paramètre estimé, la table usuelle est trop indulgente : il faut des seuils corrigés.", en: "With an estimated parameter, the usual table is too lenient: corrected thresholds are needed."}
+    correction: {fr: '\text{loi donnée à l''avance, ou seuil corrigé plus petit}', en: '\text{distribution given in advance, or a smaller corrected threshold}'}
+    voix:
+      fr: ["Erreur fréquente, estimer le paramètre sur les données, puis utiliser la table usuelle. Avec thêta chapeau égal à la moyenne, mille neuf cent cinquante euros, la courbe a été ajustée sur ces mêmes points : elle est forcément proche de l'escalier.",
+           "La table usuelle devient alors trop indulgente, et l'on rejette trop rarement. Il faut soit une loi donnée à l'avance, comme celle du marché, soit des seuils corrigés, plus petits, propres à la loi estimée."]
+      en: ["A common mistake is estimating the parameter from the data, then using the usual table. With theta hat equal to the mean, one thousand nine hundred and fifty euros, the curve was fitted to these same points: it is bound to be close to the staircase.",
+           "The usual table then becomes too lenient, and we reject too rarely. We need either a distribution given in advance, like the market one, or corrected thresholds, smaller, specific to the estimated distribution."]
+
+  - type: exercice
+    ecriture: main
+    sous_titre: {fr: "exercice 3.1 · application", en: "exercise 3.1 · application"}
+    pause: 8
+    enonce:
+      fr: "Cinq sinistres fictifs : 200, 300, 800, 1 200 et 1 500 €.\nLoi donnée : exponentielle de moyenne 1 000 €. Statistique D, et décision au seuil de 5 % (table : 0,563) ?"
+      en: "Five fictional claims: 200, 300, 800, 1,200 and 1,500 euros.\nGiven distribution: exponential with mean €1,000. Statistic D, and decision at the 5% level (table: 0.563)?"
+    lignes:
+      - {tex: {fr: 'F:\ 0{,}181\ ;\ 0{,}259\ ;\ 0{,}551\ ;\ 0{,}699\ ;\ 0{,}777', en: 'F:\ 0.181\ ;\ 0.259\ ;\ 0.551\ ;\ 0.699\ ;\ 0.777'}, a: [1, 0.4]}
+      - {tex: {fr: 'F_{n}:\ 0{,}2\ ;\ 0{,}4\ ;\ 0{,}6\ ;\ 0{,}8\ ;\ 1', en: 'F_{n}:\ 0.2\ ;\ 0.4\ ;\ 0.6\ ;\ 0.8\ ;\ 1'}, a: [2, 0.3]}
+      - {tex: {fr: 'D=1-0{,}777=0{,}223', en: 'D=1-0.777=0.223'}, a: [3, 0.3]}
+    resultat: {tex: {fr: '0{,}223\leq 0{,}563', en: '0.223\leq 0.563'}}
+    voix:
+      fr: ["À toi de jouer ! Cinq sinistres fictifs, de deux cents, trois cents, huit cents, mille deux cents et mille cinq cents euros. La loi donnée est une exponentielle de moyenne mille euros. Calcule D, et décide au seuil de cinq pour cent, avec la valeur de la table, zéro virgule cinq cent soixante-trois. Mets la vidéo sur pause.",
+           "La fonction de répartition un moins e puissance moins x sur mille vaut zéro virgule cent quatre-vingt-un en deux cents, puis zéro virgule deux cent cinquante-neuf, zéro virgule cinq cent cinquante et un, zéro virgule six cent nonante-neuf et zéro virgule sept cent septante-sept.",
+           "L'escalier vaut zéro virgule deux, zéro virgule quatre, zéro virgule six, zéro virgule huit et un, juste après chaque sinistre. Il faut aussi regarder juste avant chaque marche, une marche plus bas.",
+           "Le plus grand écart est juste après mille cinq cents euros : un moins zéro virgule sept cent septante-sept, soit zéro virgule deux cent vingt-trois.",
+           "D vaut zéro virgule deux cent vingt-trois, sous le seuil zéro virgule cinq cent soixante-trois : la loi n'est pas rejetée. Avec cinq sinistres, le test est peu puissant. Bravo si tu l'as trouvé !"]
+      en: ["Your turn! Five fictional claims, of two hundred, three hundred, eight hundred, one thousand two hundred and one thousand five hundred euros. The given distribution is an exponential with mean one thousand euros. Compute D, and decide at the five percent level, with the table value, zero point five six three. Pause the video.",
+           "The distribution function one minus e to the minus x over one thousand is zero point one eight one at two hundred, then zero point two five nine, zero point five five one, zero point six nine nine and zero point seven seven seven.",
+           "The staircase is zero point two, zero point four, zero point six, zero point eight and one, just after each claim. We must also look just before each step, one step lower.",
+           "The largest gap is just after one thousand five hundred euros: one minus zero point seven seven seven, which is zero point two two three.",
+           "D is zero point two two three, below the threshold zero point five six three: the distribution is not rejected. With five claims, the test has little power. Well done if you found it!"]
+
+  # ------------------------------------------------------------------ chapitre 4 · choisir une loi
+  - type: scene
+    titre: {fr: "CHAPITRE 4", en: "CHAPTER 4"}
+    sous_titre: {fr: "choisir une loi : Akaike et QQ-plot", en: "choosing a distribution: Akaike and QQ plot"}
+    decor: bureau-executif
+    decor_trace: true
+    ambiance: bureau
+    profondeur: 24
+    objets: [{nom: calculatrice, x: 1000, y: 610, hauteur: 220, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: john-reflechi, x: 330, hauteur: 560}]
+    bulles: [{texte: {fr: "Au-delà de 5 000 € : 7,7 % ou 12,5 % ?", en: "Above €5,000: 7.7% or 12.5%?"}, x: 1320, y: 330, largeur: 540, a: [1, 0.3]}]
+    voix:
+      fr: ["Passons au chapitre quatre, choisir entre plusieurs lois. Sur les dix sinistres, l'exponentielle de moyenne mille neuf cent cinquante euros et une loi de Pareto passent toutes les deux les tests.",
+           "Pourtant, la probabilité qu'un sinistre dépasse cinq mille euros vaut sept virgule sept pour cent avec la première, et douze virgule cinq pour cent avec la seconde. Laquelle garder ?"]
+      en: ["Let us move on to chapter four, choosing between several distributions. On the ten claims, the exponential with mean one thousand nine hundred and fifty euros and a Pareto distribution both pass the tests.",
+           "Yet the probability that a claim exceeds five thousand euros is seven point seven percent with the first, and twelve point five percent with the second. Which one to keep?"]
+
+  - type: definition
+    style: tableau
+    perso_parle: false
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "critère d'information d'Akaike", en: "Akaike information criterion"}
+    hypotheses:
+      fr: "Pour une loi à k paramètres estimés par maximum de vraisemblance, de log-vraisemblance maximale ln L (vidéo 15) : le critère est ci-dessous.\nEntre plusieurs lois ajustées sur les mêmes données, on garde celle dont le critère est le plus petit (Akaike, 1974)."
+      en: "For a distribution with k parameters estimated by maximum likelihood, with maximum log-likelihood ln L (video 15): the criterion is below.\nAmong several distributions fitted to the same data, we keep the one with the smallest criterion (Akaike, 1974)."
+    formule: '\mathrm{AIC}=2\times k-2\times\ln\hat{L}'
+    lecture: {fr: "Bien expliquer les données, mais payer chaque paramètre en plus", en: "Explain the data well, but pay for each extra parameter"}
+    voix:
+      fr: ["Définition. Pour une loi dont les k paramètres sont estimés par maximum de vraisemblance, avec une log-vraisemblance maximale ln L chapeau, vue dans la vidéo quinze, le critère d'information d'Akaike vaut deux fois k, moins deux fois ln L chapeau. Entre plusieurs lois ajustées sur les mêmes données, on garde celle qui a le plus petit critère. Il a été proposé par le statisticien japonais Hirotugu Akaike en mil neuf cent septante-quatre.",
+           "Dit simplement, le second terme récompense une loi qui rend les données probables. Le premier pénalise chaque paramètre ajouté : avec assez de paramètres, n'importe quelle loi finirait par coller aux données, sans rien prédire."]
+      en: ["Definition. For a distribution whose k parameters are estimated by maximum likelihood, with a maximum log-likelihood ln L hat, seen in video fifteen, the Akaike information criterion is two times k, minus two times ln L hat. Among several distributions fitted to the same data, we keep the one with the smallest criterion. It was proposed by the Japanese statistician Hirotugu Akaike in nineteen seventy-four.",
+           "Put simply, the second term rewards a distribution that makes the data likely. The first penalises each added parameter: with enough parameters, any distribution would end up fitting the data, without predicting anything."]
+
+  - type: calcul
+    ecriture: main
+    titre: {fr: "EXEMPLE 4.1", en: "EXAMPLE 4.1"}
+    sous_titre: {fr: "exponentielle ou Pareto pour les dix sinistres ?", en: "exponential or Pareto for the ten claims?"}
+    cartouche: {fr: "Pareto de la vidéo 10, d'échelle fixée à 3 000 € : un seul paramètre estimé", en: "Pareto of video 10, with scale fixed at €3,000: a single estimated parameter"}
+    taille: 58
+    lignes:
+      - {tex: {fr: '\ln\hat{L}=-10\times\ln 1\,950-10=-85{,}76', en: '\ln\hat{L}=-10\times\ln 1{,}950-10=-85.76'}, a: [0, 0.6]}
+      - {tex: {fr: '\mathrm{AIC}=2\times 1+2\times 85{,}76=173{,}51', en: '\mathrm{AIC}=2\times 1+2\times 85.76=173.51'}, a: [1, 0.2]}
+      - {tex: {fr: '\mathrm{Pareto}:\ \hat{\alpha}=2{,}12\qquad \ln\hat{L}=-87{,}27', en: '\mathrm{Pareto}:\ \hat{\alpha}=2.12\qquad \ln\hat{L}=-87.27'}, a: [2, 0.2]}
+      - {tex: {fr: '\mathrm{AIC}=2\times 1+2\times 87{,}27=176{,}55', en: '\mathrm{AIC}=2\times 1+2\times 87.27=176.55'}, a: [3, 0.2]}
+    resultat: {tex: {fr: '173{,}51<176{,}55', en: '173.51<176.55'}, a: [3, 0.7]}
+    verification:
+      a: [3, 0.9]
+      bulle: {fr: "L'exponentielle l'emporte", en: "The exponential wins"}
+    voix:
+      fr: ["Exemple résolu. Dans la vidéo quinze, la log-vraisemblance de l'exponentielle vaut moins n fois ln thêta, moins la somme des montants divisée par thêta. Au maximum, thêta chapeau égale la moyenne, et la somme divisée par la moyenne vaut n. On obtient moins dix fois ln de mille neuf cent cinquante, moins dix, soit moins quatre-vingt-cinq virgule septante-six.",
+           "Un paramètre estimé : le critère vaut deux fois un, plus deux fois quatre-vingt-cinq virgule septante-six, soit cent septante-trois virgule cinquante et un.",
+           "Pour la loi de Pareto de la vidéo dix, avec une échelle fixée à trois mille euros, on annule la dérivée de la log-vraisemblance comme dans la vidéo quinze. Alpha chapeau vaut dix, divisé par la somme des logarithmes de un plus x sur trois mille, soit deux virgule douze. La log-vraisemblance maximale vaut moins quatre-vingt-sept virgule vingt-sept.",
+           "Son critère vaut deux plus deux fois quatre-vingt-sept virgule vingt-sept, soit cent septante-six virgule cinquante-cinq. L'exponentielle a le plus petit critère : on la préfère."]
+      en: ["Worked example. In video fifteen, the log-likelihood of the exponential is minus n times ln theta, minus the sum of the amounts divided by theta. At the maximum, theta hat equals the mean, and the sum divided by the mean is n. We get minus ten times ln of one thousand nine hundred and fifty, minus ten, which is minus eighty-five point seven six.",
+           "One estimated parameter: the criterion is two times one, plus two times eighty-five point seven six, which is one hundred and seventy-three point five one.",
+           "For the Pareto distribution of video ten, with a scale fixed at three thousand euros, we set the derivative of the log-likelihood to zero as in video fifteen. Alpha hat is ten, divided by the sum of the logarithms of one plus x over three thousand, which is two point one two. The maximum log-likelihood is minus eighty-seven point two seven.",
+           "Its criterion is two plus two times eighty-seven point two seven, which is one hundred and seventy-six point five five. The exponential has the smallest criterion: we prefer it."]
+
+  - type: vecto
+    titre: {fr: "EXEMPLE 4.2", en: "EXAMPLE 4.2"}
+    sous_titre: {fr: "le QQ-plot : où la loi décroche-t-elle ?", en: "the QQ plot: where does the distribution break down?"}
+    animation: qq_plot
+    pleine: true
+    donnees:
+      valeurs: [900, 1500, 2300, 700, 4800, 1100, 3200, 1900, 600, 2500]
+      theta: 1950
+      max: 6000
+    voix:
+      fr: ["Un test répond par oui ou par non. Le QQ-plot montre où la loi décroche. En abscisse, les quantiles de l'exponentielle de moyenne mille neuf cent cinquante euros, vidéo dix. En ordonnée, les sinistres triés. Si la loi colle, les points suivent la diagonale.",
+           "Le sinistre numéro i est placé face au quantile d'ordre i moins zéro virgule cinq, sur n. Les points du milieu suivent assez bien la diagonale.",
+           "Mais aux deux bouts, la loi décroche. Le plus petit sinistre devrait valoir environ cent euros : il en vaut six cents. Le plus grand devrait valoir cinq mille huit cent quarante-deux euros : il en vaut quatre mille huit cents. Avec dix sinistres, la queue, celle qui coûte le plus, reste très mal connue."]
+      en: ["A test answers yes or no. The QQ plot shows where the distribution breaks down. Across, the quantiles of the exponential with mean one thousand nine hundred and fifty euros, video ten. Up, the sorted claims. If the distribution fits, the points follow the diagonal.",
+           "Claim number i is placed against the quantile of order i minus zero point five, over n. The points in the middle follow the diagonal fairly well.",
+           "But at both ends, the distribution breaks down. The smallest claim should be about one hundred euros: it is six hundred. The largest should be five thousand eight hundred and forty-two euros: it is four thousand eight hundred. With ten claims, the tail, the most costly part, remains very poorly known."]
+
+  - type: exercice
+    ecriture: main
+    sous_titre: {fr: "exercice 4.1 · type examen", en: "exercise 4.1 · exam style"}
+    pause: 10
+    enonce:
+      fr: "500 contrats : 295 sans sinistre, 135 avec 1, 50 avec 2, 20 avec 3.\nLoi de Poisson ajustée sur ces données : on la garde au seuil de 5 % ?"
+      en: "500 policies: 295 with no claim, 135 with 1, 50 with 2, 20 with 3.\nPoisson distribution fitted to these data: do we keep it at the 5% level?"
+    lignes:
+      - {tex: {fr: '\hat{\lambda}=295\div 500=0{,}59', en: '\hat{\lambda}=295\div 500=0.59'}, a: [1, 0.4]}
+      - {tex: {fr: 'E:\ 277{,}16\ ;\ 163{,}53\ ;\ 48{,}24\ ;\ 11{,}07', en: 'E:\ 277.16\ ;\ 163.53\ ;\ 48.24\ ;\ 11.07'}, a: [2, 0.3]}
+      - {tex: {fr: '\chi^{2}=1{,}15+4{,}98+0{,}06+7{,}20=13{,}39', en: '\chi^{2}=1.15+4.98+0.06+7.20=13.39'}, a: [3, 0.3]}
+      - {tex: {fr: '\mathrm{ddl}=4-1-1=2\qquad c=5{,}991', en: '\mathrm{df}=4-1-1=2\qquad c=5.991'}, a: [4, 0.3]}
+    resultat: {tex: {fr: '13{,}39>5{,}991', en: '13.39>5.991'}}
+    voix:
+      fr: ["Voici le problème de type examen du début. Sur cinq cents contrats, deux cent quatre-vingt-quinze sans sinistre, cent trente-cinq avec un, cinquante avec deux et vingt avec trois. On ajuste une loi de Poisson. La garde-t-on au seuil de cinq pour cent ? Mets la vidéo sur pause.",
+           "D'abord lambda chapeau, la moyenne. Le nombre total de sinistres vaut cent trente-cinq, plus deux fois cinquante, plus trois fois vingt, soit deux cent nonante-cinq. Divisé par cinq cents, lambda chapeau vaut zéro virgule cinquante-neuf.",
+           "Les effectifs attendus valent cinq cents fois e puissance moins zéro virgule cinquante-neuf, soit deux cent septante-sept virgule seize, puis cent soixante-trois virgule cinquante-trois et quarante-huit virgule vingt-quatre. Par différence, onze virgule zéro sept pour trois sinistres ou plus, au-dessus de cinq.",
+           "Les contributions valent un virgule quinze, quatre virgule nonante-huit, zéro virgule zéro six et sept virgule vingt. Le khi-deux vaut treize virgule trente-neuf.",
+           "Quatre classes, moins un, moins un paramètre estimé : deux degrés de liberté. Le seuil vaut cinq virgule neuf cent nonante et un.",
+           "Treize virgule trente-neuf dépasse largement le seuil : on rejette la loi de Poisson. Il y a trop de contrats sans sinistre et trop avec trois sinistres : c'est de la surdispersion. Bravo si tu l'as trouvé !"]
+      en: ["Here is the exam-style problem from the beginning. Out of five hundred policies, two hundred and ninety-five with no claim, one hundred and thirty-five with one, fifty with two and twenty with three. We fit a Poisson distribution. Do we keep it at the five percent level? Pause the video.",
+           "First lambda hat, the mean. The total number of claims is one hundred and thirty-five, plus two times fifty, plus three times twenty, which is two hundred and ninety-five. Divided by five hundred, lambda hat is zero point five nine.",
+           "The expected counts are five hundred times e to the minus zero point five nine, which is two hundred and seventy-seven point one six, then one hundred and sixty-three point five three and forty-eight point two four. By difference, eleven point zero seven for three claims or more, above five.",
+           "The contributions are one point one five, four point nine eight, zero point zero six and seven point two zero. The chi-square is thirteen point three nine.",
+           "Four classes, minus one, minus one estimated parameter: two degrees of freedom. The threshold is five point nine nine one.",
+           "Thirteen point three nine is well above the threshold: we reject the Poisson distribution. There are too many policies with no claim and too many with three claims: this is overdispersion. Well done if you found it!"]
+
+  # ------------------------------------------------------------------ résumé et fin
+  - type: scene
+    titre: {fr: "RÉSUMÉ", en: "SUMMARY"}
+    decor: bureau-assurance
+    opacite_decor: 0.3
+    x_liste: 700
+    liste:
+      - {texte: {fr: "Test : rejet si la statistique dépasse le seuil", en: "Test: reject if the statistic exceeds the threshold"}, a: [0, 0.3]}
+      - {texte: {fr: "Khi-deux : (O − E) au carré sur E, k − 1 − m ddl", en: "Chi-square: (O − E) squared over E, k − 1 − m df"}, a: [1, 0.3]}
+      - {texte: {fr: "Kolmogorov-Smirnov : plus grand écart des répartitions", en: "Kolmogorov-Smirnov: largest gap of distribution functions"}, a: [2, 0.3]}
+      - {texte: {fr: "Akaike : le plus petit gagne · QQ-plot : où ça décroche", en: "Akaike: smallest wins · QQ plot: where it breaks"}, a: [3, 0.3]}
+    persos: [{nom: john-presente, x: 330, hauteur: 520}]
+    voix:
+      fr: ["Résumons. Un test part d'une hypothèse, la loi est la bonne, et la rejette si la statistique dépasse le seuil, c'est-à-dire si la p-valeur est sous cinq pour cent. Ne pas rejeter ne prouve pas que la loi est vraie.",
+           "Le khi-deux additionne les écarts O moins E au carré, divisés par E, avec des attendus d'au moins cinq. Ses degrés de liberté valent k moins un, moins le nombre de paramètres estimés.",
+           "Kolmogorov-Smirnov mesure le plus grand écart entre l'escalier des données et la fonction de répartition d'une loi donnée à l'avance.",
+           "Pour choisir entre des lois, le critère d'Akaike, deux k moins deux ln L, garde la plus petite valeur. Et le QQ-plot montre où la loi décroche, souvent dans la queue."]
+      en: ["Let us sum up. A test starts from a hypothesis, the distribution is right, and rejects it if the statistic exceeds the threshold, that is, if the p-value is under five percent. Not rejecting does not prove the distribution is true.",
+           "The chi-square adds up the gaps O minus E squared, divided by E, with expected counts of at least five. Its degrees of freedom are k minus one, minus the number of estimated parameters.",
+           "Kolmogorov-Smirnov measures the largest gap between the staircase of the data and the distribution function of a distribution given in advance.",
+           "To choose between distributions, the Akaike criterion, two k minus two ln L, keeps the smallest value. And the QQ plot shows where the distribution breaks down, often in the tail."]
+
+  - type: retenir
+    bruitages: [{nom: jingle, a: [2, 1.0, 0.4], volume: 2.5}]
+    pause_fin: 3.0
+    formule: '\chi^{2}=\sum\dfrac{(O-E)^{2}}{E}\qquad \mathrm{ddl}=k-1-m'
+    phrase:
+      fr: "Une loi choisie reste une hypothèse : on la teste, et un test qui ne rejette pas ne prouve rien."
+      en: "A chosen distribution is still a hypothesis: we test it, and a test that does not reject proves nothing."
+    bulle: {fr: "Ta réponse en commentaire !", en: "Your answer in the comments!"}
+    suite: {fr: "Vidéo suivante : Force de mortalité et espérance de vie", en: "Next video: Force of mortality and life expectancy"}
+    voix:
+      fr: ["À retenir, une loi choisie reste une hypothèse. On la teste face aux données, et un test qui ne rejette pas ne prouve rien.",
+           "Et toi, voici ta question. Un test du khi-deux sur cinq classes, avec un paramètre estimé, donne six virgule deux. Au seuil de cinq pour cent, rejettes-tu la loi ? Donne ta réponse en commentaire, avec ton calcul ! Si cette séance t'a aidé, clique sur j'aime, partage la vidéo et abonne-toi pour suivre le parcours actuariel.",
+           "Merci d'avoir suivi cette séance, et bravo, tu as terminé le module de statistique de l'assurance ! Dans la prochaine vidéo, force de mortalité et espérance de vie, on ouvre l'assurance vie. À très bientôt !"]
+      en: ["Key takeaway, a chosen distribution is still a hypothesis. We test it against the data, and a test that does not reject proves nothing.",
+           "Now here is your question. A chi-square test on five classes, with one estimated parameter, gives six point two. At the five percent level, do you reject the distribution? Give your answer in the comments, with your calculation! If this session helped you, like the video, share it and subscribe to follow the actuarial path.",
+           "Thanks for watching this session, and well done, you have finished the module on insurance statistics! In the next video, force of mortality and life expectancy, we open life insurance. See you very soon!"]
+
+verifier:
+  - {expression: "(11 + 14 + 9 + 13 + 16) / 5", attendu: 12.6, tolerance: 0.000001, libelle: "Ex. 1.1 : moyenne des décès"}
+  - {expression: "(11 - 12.6)**2 + (14 - 12.6)**2 + (9 - 12.6)**2 + (13 - 12.6)**2 + (16 - 12.6)**2", attendu: 29.2, tolerance: 0.000001, libelle: "Ex. 1.1 : somme des carrés des écarts"}
+  - {expression: "29.2 / 12.6", attendu: 2.32, tolerance: 0.005, libelle: "Ex. 1.1 : statistique de dispersion"}
+  - {expression: "122 / 200", attendu: 0.61, tolerance: 0.000001, libelle: "Ex. 2.1 : lambda chapeau"}
+  - {expression: "200 * exp(-0.61)", attendu: 108.67, tolerance: 0.005, libelle: "Ex. 2.1 : attendu sans décès"}
+  - {expression: "200 * 0.61 * exp(-0.61)", attendu: 66.29, tolerance: 0.005, libelle: "Ex. 2.1 : attendu un décès"}
+  - {expression: "200 - 200 * exp(-0.61) - 200 * 0.61 * exp(-0.61)", attendu: 25.04, tolerance: 0.005, libelle: "Ex. 2.1 : attendu deux décès ou plus"}
+  - {expression: "200 * (1 - exp(-0.61) * (1 + 0.61 + 0.61**2 / 2))", attendu: 4.82, tolerance: 0.005, libelle: "Ex. 2.1 : attendu trois décès ou plus (moins de 5)"}
+  - {expression: "(109 - 108.67)**2 / 108.67", attendu: 0.001, tolerance: 0.0005, libelle: "Ex. 2.2 : contribution classe 0"}
+  - {expression: "(65 - 66.29)**2 / 66.29", attendu: 0.025, tolerance: 0.0005, libelle: "Ex. 2.2 : contribution classe 1"}
+  - {expression: "(26 - 25.04)**2 / 25.04", attendu: 0.037, tolerance: 0.0005, libelle: "Ex. 2.2 : contribution classe 2+"}
+  - {expression: "(109 - 108.67)**2 / 108.67 + (65 - 66.29)**2 / 66.29 + (26 - 25.04)**2 / 25.04", attendu: 0.06, tolerance: 0.005, libelle: "Ex. 2.2 : khi-deux"}
+  - {expression: "800 * exp(-0.4)", attendu: 536.26, tolerance: 0.005, libelle: "Exercice 2.1 : attendu 0"}
+  - {expression: "800 * 0.4 * exp(-0.4)", attendu: 214.50, tolerance: 0.005, libelle: "Exercice 2.1 : attendu 1"}
+  - {expression: "800 * 0.08 * exp(-0.4)", attendu: 42.90, tolerance: 0.005, libelle: "Exercice 2.1 : attendu 2"}
+  - {expression: "800 - 800 * exp(-0.4) * (1 + 0.4 + 0.08)", attendu: 6.34, tolerance: 0.005, libelle: "Exercice 2.1 : attendu 3 ou plus"}
+  - {expression: "(540 - 536.26)**2 / 536.26 + (210 - 214.50)**2 / 214.50 + (40 - 42.90)**2 / 42.90 + (10 - 6.34)**2 / 6.34", attendu: 2.43, tolerance: 0.005, libelle: "Exercice 2.1 : khi-deux"}
+  - {expression: "(10 - 800 + 800 * exp(-0.4) * 1.48)**2 / (800 - 800 * exp(-0.4) * 1.48)", attendu: 2.111, tolerance: 0.0005, libelle: "Exercice 2.1 : contribution de la dernière classe"}
+  - {expression: "1 - exp(-600 / 2000)", attendu: 0.259, tolerance: 0.0005, libelle: "Ex. 3.1 : F(600) et statistique D"}
+  - {expression: "1 - exp(-200 / 1000)", attendu: 0.181, tolerance: 0.0005, libelle: "Exercice 3.1 : F(200)"}
+  - {expression: "1 - exp(-300 / 1000)", attendu: 0.259, tolerance: 0.0005, libelle: "Exercice 3.1 : F(300)"}
+  - {expression: "1 - exp(-800 / 1000)", attendu: 0.551, tolerance: 0.0005, libelle: "Exercice 3.1 : F(800)"}
+  - {expression: "1 - exp(-1200 / 1000)", attendu: 0.699, tolerance: 0.0005, libelle: "Exercice 3.1 : F(1 200)"}
+  - {expression: "1 - exp(-1500 / 1000)", attendu: 0.777, tolerance: 0.0005, libelle: "Exercice 3.1 : F(1 500)"}
+  - {expression: "exp(-1500 / 1000)", attendu: 0.223, tolerance: 0.0005, libelle: "Exercice 3.1 : statistique D"}
+  - {expression: "100 * exp(-5000 / 1950)", attendu: 7.7, tolerance: 0.05, libelle: "Chapitre 4 : exponentielle au-delà de 5 000 €, en %"}
+  - {expression: "100 * (3000 / 8000)**(10 / (log(1 + 900 / 3000) + log(1 + 1500 / 3000) + log(1 + 2300 / 3000) + log(1 + 700 / 3000) + log(1 + 4800 / 3000) + log(1 + 1100 / 3000) + log(1 + 3200 / 3000) + log(1 + 1900 / 3000) + log(1 + 600 / 3000) + log(1 + 2500 / 3000)))", attendu: 12.5, tolerance: 0.05, libelle: "Chapitre 4 : Pareto au-delà de 5 000 €, en %"}
+  - {expression: "-10 * log(1950) - 10", attendu: -85.76, tolerance: 0.005, libelle: "Ex. 4.1 : log-vraisemblance exponentielle"}
+  - {expression: "2 * 1 + 2 * (10 * log(1950) + 10)", attendu: 173.51, tolerance: 0.005, libelle: "Ex. 4.1 : critère exponentielle"}
+  - {expression: "10 / (log(1 + 900 / 3000) + log(1 + 1500 / 3000) + log(1 + 2300 / 3000) + log(1 + 700 / 3000) + log(1 + 4800 / 3000) + log(1 + 1100 / 3000) + log(1 + 3200 / 3000) + log(1 + 1900 / 3000) + log(1 + 600 / 3000) + log(1 + 2500 / 3000))", attendu: 2.12, tolerance: 0.005, libelle: "Ex. 4.1 : alpha chapeau de la Pareto"}
+  - {expression: "2 + 2 * 87.2745", attendu: 176.55, tolerance: 0.005, libelle: "Ex. 4.1 : critère Pareto"}
+  - {expression: "-1950 * log(1 - 0.5 / 10)", attendu: 100, tolerance: 0.5, libelle: "Ex. 4.2 : plus petit quantile"}
+  - {expression: "-1950 * log(1 - 9.5 / 10)", attendu: 5842, tolerance: 0.5, libelle: "Ex. 4.2 : plus grand quantile"}
+  - {expression: "(135 + 2 * 50 + 3 * 20) / 500", attendu: 0.59, tolerance: 0.000001, libelle: "Exercice 4.1 : lambda chapeau"}
+  - {expression: "500 * exp(-0.59)", attendu: 277.16, tolerance: 0.005, libelle: "Exercice 4.1 : attendu 0"}
+  - {expression: "500 * 0.59 * exp(-0.59)", attendu: 163.53, tolerance: 0.005, libelle: "Exercice 4.1 : attendu 1"}
+  - {expression: "500 * 0.59**2 / 2 * exp(-0.59)", attendu: 48.24, tolerance: 0.005, libelle: "Exercice 4.1 : attendu 2"}
+  - {expression: "500 - 277.16 - 163.53 - 48.24", attendu: 11.07, tolerance: 0.005, libelle: "Exercice 4.1 : attendu 3 ou plus"}
+  - {expression: "(295 - 277.16)**2 / 277.16 + (135 - 163.53)**2 / 163.53 + (50 - 48.24)**2 / 48.24 + (20 - 11.07)**2 / 11.07", attendu: 13.39, tolerance: 0.005, libelle: "Exercice 4.1 : khi-deux"}
+  - {expression: "(20 - 11.07)**2 / 11.07", attendu: 7.20, tolerance: 0.005, libelle: "Exercice 4.1 : contribution de la dernière classe"}

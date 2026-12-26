@@ -26,8 +26,23 @@ from .meta import Facebook, Instagram
 
 ESSAIS_MAX = 3  # au-delà, l'erreur attend JG ou Claude (statut « erreur » visible dans etat.json)
 NOMS = {"youtube": "YouTube", "facebook": "Facebook (vidéo)", "facebook_reel": "Facebook (Reel)",
+        "facebook_story": "Facebook (story)",
         "instagram": "Instagram (Reel)", "tiktok": "TikTok"}
 
+
+
+def detail(e) -> str:
+    """Message d'erreur avec la raison renvoyée par l'API (quota, accès refusé…)."""
+    texte = str(e)
+    rep = getattr(e, "response", None)
+    if rep is not None:
+        try:
+            err = rep.json().get("error", {})
+            raisons = [x.get("reason") for x in err.get("errors", []) if x.get("reason")]
+            texte += f" [{', '.join(raisons) or err.get('status', '')} : {str(err.get('message', ''))[:160]}]"
+        except Exception:
+            texte += f" [{rep.text[:160]}]"
+    return texte
 
 def ecrire_resume(texte: str) -> None:
     print(texte)
@@ -86,7 +101,7 @@ def cmd_resume(gh: GitHub, lot_id: str, attendue: str | None) -> int:
 
 def fabriques():
     return {
-        "youtube": yt.YouTube, "facebook": Facebook, "facebook_reel": Facebook,
+        "youtube": yt.YouTube, "facebook": Facebook, "facebook_reel": Facebook, "facebook_story": Facebook,
         "instagram": Instagram, "tiktok": tk.TikTok,
     }
 
@@ -102,6 +117,10 @@ def message_legende(p: L.Publication) -> str:
 
 ECART_COMPLEMENTS = dt.timedelta(minutes=90)  # le quota YouTube revient à 9 h (Bruxelles)
 ETAPES_YOUTUBE = ("miniature", "sous-titres", "playlist")
+# Compléments ratés refaits seulement pour les sorties proches : le 25/12, les sous-titres des leçons
+# programmées jusqu'à fin janvier ont épuisé le quota du jour en une heure (400 unités chacun).
+HORIZON_COMPLEMENTS = dt.timedelta(days=3)
+QUOTA_YOUTUBE = {"epuise": False}  # mis à vrai au premier « quotaExceeded » d'un passage
 
 
 def completer_youtube(client, d: dict, vid: str, chemins: dict, etapes) -> list[str]:
@@ -127,6 +146,23 @@ def etapes_ratees(notes: list[str]) -> list[str]:
     return [e for e in ETAPES_YOUTUBE if any(n.startswith(f"{e} :") for n in notes or [])]
 
 
+DUREE_STORY = 59  # secondes : une story vidéo de Page ne dépasse pas 60 s (API Stories de Meta)
+
+
+def couper_story(video: str, duree: int = DUREE_STORY) -> str:
+    """Garde les `duree` premières secondes (l'accroche du Short) quand la vidéo est plus longue."""
+    import subprocess
+    r = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", video],
+                       capture_output=True, text=True, check=True)
+    if float(r.stdout.strip() or 0) <= duree:
+        return video
+    sortie = video[:-4] + "-story.mp4"
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", video, "-t", str(duree), "-c:v", "libx264", "-preset",
+                    "veryfast", "-crf", "20", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "128k", "-ar", "48000",
+                    "-ac", "2", "-movflags", "+faststart", sortie], check=True)
+    return sortie
+
+
 def executer(p: L.Publication, que_faire: str, chemins: dict, fab) -> dict:
     d = p.donnees
     video = chemins[d["video"]]
@@ -141,6 +177,8 @@ def executer(p: L.Publication, que_faire: str, chemins: dict, fab) -> dict:
         client = fab[p.plateforme](p.compte)
         quand = int(p.quand.timestamp()) if que_faire == "programmer" else None
         return (client.video if p.plateforme == "facebook" else client.reel)(d, video, quand)
+    if p.plateforme == "facebook_story":
+        return fab["facebook_story"](p.compte).story(d, couper_story(video))
     if p.plateforme == "instagram":
         return fab["instagram"](p.compte).reel(d, video)
     if p.plateforme == "tiktok":
@@ -168,15 +206,29 @@ def annulations(chemin: str = FICHIER_ANNULATIONS) -> set[str]:
     return {str(x) for x in d.get("annulees", [])}
 
 
+def plateformes_en_pause(chemin: str = FICHIER_ANNULATIONS) -> set[str]:
+    """Plateformes que le robot ne touche plus du tout pour l'instant (clé « plateformes_en_pause »),
+    par exemple après un blocage anti-spam de Meta (19/12/2026). Un nom de compte (« facebook_anglais ») y met
+    seulement ce compte en pause (25/12/2026). Rien n'est marqué : tout reprend quand on la retire."""
+    import yaml
+    if not os.path.isfile(chemin):
+        return set()
+    with open(chemin, encoding="utf-8") as f:
+        d = yaml.safe_load(f) or {}
+    return {str(x) for x in d.get("plateformes_en_pause", [])}
+
+
 def traiter_lot(gh: GitHub, version: dict, maintenant: dt.datetime, essai: bool, fab=None,
-                annulees: set[str] | None = None) -> list[str]:
+                annulees: set[str] | None = None, pauses: set[str] | None = None) -> list[str]:
     annulees = annulations() if annulees is None else annulees
+    pauses = plateformes_en_pause() if pauses is None else pauses
     fab = fab or fabriques()
     lot = charger_lot(gh, version)
     empreinte = lot.empreinte()
     approbation = gh.approbation(lot.id, empreinte)
     if not approbation:
-        return [f"Lot {lot.id} : pas approuvé par JG pour l'empreinte {empreinte[:12]}…, rien n'est fait."]
+        return [f"Lot {lot.id} : pas approuvé par JG pour l'empreinte {empreinte[:12]}…, rien n'est fait "
+                f"({len(getattr(gh, '_validations', None) or [])} validations lues)."]
     etat = gh.lire_etat(version)
     journal = []
     with tempfile.TemporaryDirectory() as dossier:
@@ -185,7 +237,10 @@ def traiter_lot(gh: GitHub, version: dict, maintenant: dt.datetime, essai: bool,
             ratees = etapes_ratees(deja.get("notes")) if p.plateforme == "youtube" else []
             dernier = deja.get("dernier_complement")
             espace = not dernier or maintenant - dt.datetime.fromisoformat(dernier) >= ECART_COMPLEMENTS
+            proche = p.quand - maintenant <= HORIZON_COMPLEMENTS
+            retiree = f"{lot.id}:{p.id}" in annulees
             if deja.get("statut") in ("programmee", "publiee") and ratees and not essai and espace \
+                    and proche and not retiree and not QUOTA_YOUTUBE["epuise"] \
                     and deja.get("essais_complements", 0) < 20:
                 try:  # refaire miniature, sous-titres ou playlist ratés (quota du jour épuisé, etc.)
                     chemins = {n: verifier_fichier(gh, version, lot, n, dossier)
@@ -193,6 +248,8 @@ def traiter_lot(gh: GitHub, version: dict, maintenant: dt.datetime, essai: bool,
                     notes = completer_youtube(fab["youtube"](p.compte), p.donnees, deja["id"], chemins, ratees)
                 except Exception as e:
                     notes = deja.get("notes", []) + [f"complements : {e}"]
+                if any("quotaExceeded" in n for n in notes):
+                    QUOTA_YOUTUBE["epuise"] = True
                 deja.update(notes=notes, essais_complements=deja.get("essais_complements", 0) + 1,
                             dernier_complement=maintenant.isoformat())
                 etat[p.id] = deja
@@ -208,6 +265,8 @@ def traiter_lot(gh: GitHub, version: dict, maintenant: dt.datetime, essai: bool,
                 journal.append(f"{p.id} : annulée (publication/annulations.yaml)")
                 if not essai:
                     gh.ecrire_etat(version, etat)
+                continue
+            if p.plateforme in pauses or p.compte in pauses:
                 continue
             if deja.get("statut") == "erreur" and deja.get("essais", 0) >= ESSAIS_MAX:
                 continue
@@ -242,7 +301,7 @@ def traiter_lot(gh: GitHub, version: dict, maintenant: dt.datetime, essai: bool,
                 essais = etat.get(p.id, {}).get("essais", 0) + 1
                 etat[p.id] = {"statut": "erreur", "essais": essais, "le": maintenant.isoformat(),
                               "erreur": str(e)[:500]}
-                journal.append(f"{p.id} : ERREUR ({e})")
+                journal.append(f"{p.id} : ERREUR ({detail(e)})")
                 traceback.print_exc()
             gh.ecrire_etat(version, etat)  # après chaque publication, pour ne jamais publier deux fois
     return journal or [f"Lot {lot.id} : rien à faire maintenant."]
@@ -251,13 +310,20 @@ def traiter_lot(gh: GitHub, version: dict, maintenant: dt.datetime, essai: bool,
 def cmd_publier(gh: GitHub, essai: bool, lot_id: str | None, maintenant=None) -> int:
     maintenant = maintenant or dt.datetime.now(dt.timezone.utc)
     erreurs = 0
+    QUOTA_YOUTUBE["epuise"] = False
+    try:  # d'abord les retraits planifiés : ils passent avant les envois, qui consomment le quota YouTube
+        traiter_planifiees(gh, maintenant, essai)  # échecs (quota…) refaits aux passages suivants
+    except Exception as e:
+        erreurs += 1
+        ecrire_resume(f"### Suppressions planifiées\n- ERREUR ({detail(e)})")
+        traceback.print_exc()
     for version in gh.lots():
         if lot_id and version["name"] != f"lot-{lot_id}":
             continue
         try:
             journal = traiter_lot(gh, version, maintenant, essai)
         except Exception as e:
-            journal = [f"{version['name']} : ERREUR ({e})"]
+            journal = [f"{version['name']} : ERREUR ({detail(e)})"]
             traceback.print_exc()
         erreurs += sum("ERREUR" in j for j in journal)
         ecrire_resume(f"### {version['name']}\n" + "\n".join(f"- {j}" for j in journal))
@@ -265,7 +331,7 @@ def cmd_publier(gh: GitHub, essai: bool, lot_id: str | None, maintenant=None) ->
 
 
 COMPTES = {
-    "youtube": ("youtube_fr", "youtube_en", "youtube_excel", "youtube_anglais"),
+    "youtube": ("youtube_fr", "youtube_en", "youtube_excel", "youtube_anglais", "youtube_humankind"),
     "meta": ("facebook_actu_basics", "facebook_actu_basics_en", "facebook_excel", "facebook_anglais",
              "instagram_fr", "instagram_en", "instagram_excel", "instagram_anglais",
              "facebook_humankind", "instagram_humankind"),
@@ -285,7 +351,7 @@ def cmd_verifier() -> int:
             listes = " ; ".join(f"« {t} »" for t in client.playlists()) or "aucune"
             lignes.append(f"| {c} | {client.chaine()} — playlists : {listes} |")
         except Exception as e:
-            lignes.append(f"| {c} | ERREUR : {str(e)[:200]} |")
+            lignes.append(f"| {c} | ERREUR : {detail(e)[:400]} |")
     for c in COMPTES["meta"]:
         if not os.environ.get(f"META_{c.upper()}_TOKEN"):
             lignes.append(f"| {c} | pas encore de jeton |")
@@ -293,7 +359,7 @@ def cmd_verifier() -> int:
         try:
             lignes.append(f"| {c} | {nom_compte(c)} |")
         except Exception as e:
-            lignes.append(f"| {c} | ERREUR : {str(e)[:200]} |")
+            lignes.append(f"| {c} | ERREUR : {detail(e)[:400]} |")
     inventaire = []
     for c in COMPTES["youtube"]:
         if not os.environ.get(f"{c.upper()}_REFRESH_TOKEN"):
@@ -301,7 +367,7 @@ def cmd_verifier() -> int:
         try:
             vids = yt.YouTube(c).videos()
         except Exception as e:
-            inventaire.append(f"\n### {c}\n\nERREUR : {str(e)[:200]}")
+            inventaire.append(f"\n### {c}\n\nERREUR : {detail(e)[:400]}")
             continue
         t = [f"\n### {c} ({len(vids)} vidéos)\n", "| Date | Visibilité | Durée | Titre | Lien |", "|---|---|---|---|---|"]
         for v in sorted(vids, key=lambda v: v["date"]):
@@ -316,18 +382,33 @@ def cmd_verifier() -> int:
         try:
             pubs = Instagram(c).publications()
         except Exception as e:
-            inventaire.append(f"\n### {c}\n\nERREUR : {str(e)[:200]}")
+            inventaire.append(f"\n### {c}\n\nERREUR : {detail(e)[:400]}")
             continue
         t = [f"\n### {c} ({len(pubs)} publications)\n", "| Date | Type | Légende | Lien |", "|---|---|---|---|"]
         for m in pubs:
             leg = (m.get("caption") or "").replace("|", "/").replace("\n", " ")[:80]
             t.append(f"| {m.get('timestamp', '')[:16]} | {m.get('media_product_type') or m.get('media_type', '')} | {leg} | {m.get('permalink', '')} |")
         inventaire.append("\n".join(t))
+    for c in [c for c in COMPTES["meta"] if c.startswith("facebook_")]:
+        if not os.environ.get(f"META_{c.upper()}_TOKEN"):
+            continue
+        try:
+            st = Facebook(c).statistiques()
+        except Exception as e:
+            inventaire.append(f"\n### {c}\n\nERREUR : {detail(e)[:400]}")
+            continue
+        pg = st["page"]
+        t = [f"\n### {c} : {pg.get('followers_count', '?')} abonnés, {pg.get('fan_count', '?')} mentions J'aime "
+             f"({len(st['videos'])} vidéos)\n", "| Date | Sorte | Vues | Titre | Lien |", "|---|---|---|---|---|"]
+        for v in st["videos"]:
+            titre = (v.get("title") or v.get("description") or v.get("erreur") or "").replace("|", "/").replace("\n", " ")[:70]
+            t.append(f"| {v.get('created_time', '')[:16]} | {v['sorte']} | {v.get('vues', '?')} | {titre} | {v.get('permalink_url', '')} |")
+        inventaire.append("\n".join(t))
     for c in ("tiktok_fr", "tiktok_en", "tiktok_excel", "tiktok_anglais", "tiktok_humankind"):
         try:
             vids = tk.TikTok(c).videos()
         except Exception as e:
-            inventaire.append(f"\n### {c}\n\nERREUR (scope video.list ?) : {str(e)[:200]}")
+            inventaire.append(f"\n### {c}\n\nERREUR (scope video.list ?) : {detail(e)[:400]}")
             continue
         t = [f"\n### {c} ({len(vids)} vidéos)\n", "| Date | Titre | Lien |", "|---|---|---|"]
         for v in sorted(vids, key=lambda v: v.get("create_time", 0)):
@@ -342,22 +423,22 @@ def cmd_verifier() -> int:
     return 1 if "ERREUR" in "\n".join(lignes) else 0
 
 
-def cmd_supprimer(fichier: str, essai: bool) -> int:
-    """Supprime les vidéos d'une liste versionnée (publication/suppressions/), décidée par JG.
-    Garde-fous : la vidéo doit exister sur la chaîne du compte indiqué, son titre doit être celui de
-    la liste, et aucun identifiant de « garder » n'est jamais supprimé."""
-    import yaml
-    with open(fichier, encoding="utf-8") as f:
-        doc = yaml.safe_load(f)
+def appliquer_suppression(doc: dict, essai: bool, faits: dict | None = None, cle: str = "") -> tuple[list[str], int]:
+    """Lignes du tableau et nombre d'erreurs pour les vidéos d'une liste de suppression.
+    faits : vidéos déjà traitées (« <cle>:<compte>:<id> » -> résultat), sautées puis complétées ;
+    sert aux suppressions planifiées, refaites à chaque passage jusqu'à réussite."""
     garder = set(doc.get("garder") or [])
-    lignes = [f"## Suppression {doc.get('suppression', '')}{' (essai à blanc)' if essai else ''}",
-              "", f"Décision : {doc.get('decision', '?')}", "",
-              "| Compte | Vidéo | Titre | Résultat |", "|---|---|---|---|"]
-    clients, erreurs = {}, 0
+    lignes, clients, erreurs = [], {}, 0
     for v in doc.get("videos") or []:
         c, vid, titre = v["compte"], v["id"], v["titre"]
+        marque = f"{cle}:{c}:{vid}:{v.get('reprogrammer', 'supprimer')}"
+        if faits is not None and marque in faits:
+            continue
         if vid in garder:
             res = "gardée (liste « garder »)"
+        elif c.startswith("youtube") and QUOTA_YOUTUBE["epuise"]:
+            res = "ERREUR : quota YouTube du jour épuisé, refait au passage suivant"
+            erreurs += 1
         else:
             try:
                 client = clients.setdefault(c, Facebook(c) if c.startswith("facebook") else yt.YouTube(c))
@@ -367,16 +448,88 @@ def cmd_supprimer(fichier: str, essai: bool) -> int:
                 elif actuel.replace("|", "/").strip() != titre.replace("|", "/").strip():
                     res = f"NON SUPPRIMÉE : titre différent (« {actuel} »)"
                     erreurs += 1
+                elif "reprogrammer" in v:
+                    quand = v["reprogrammer"]  # RFC 3339 UTC, ou vide : en attente (privée, sans date)
+                    cible = f"programmée le {quand}" if quand else "remise en attente (privée, sans date)"
+                    if essai:
+                        res = f"serait {cible}"
+                    else:
+                        client.reprogrammer(vid, quand or None)
+                        res = cible
                 elif essai:
                     res = "serait supprimée"
                 else:
                     client.supprimer(vid)
                     res = "supprimée"
             except Exception as e:
-                res = f"ERREUR : {str(e)[:150]}"
+                res = f"ERREUR : {detail(e)[:300]}"
+                if "quotaExceeded" in res:
+                    QUOTA_YOUTUBE["epuise"] = True
                 erreurs += 1
+        if faits is not None and not essai and not res.startswith(("ERREUR", "NON SUPPRIMÉE")):
+            faits[marque] = res
         lien = f"https://www.facebook.com/{vid}" if c.startswith("facebook") else f"https://youtu.be/{vid}"
         lignes.append(f"| {c} | {lien} | {titre.replace('|', '/')} | {res} |")
+    return lignes, erreurs
+
+
+PLANIFIEES = "publication/suppressions/planifiees.yaml"
+ETAT_PLANIFIEES = "etat-suppressions-planifiees"
+
+
+def traiter_planifiees(gh: GitHub, maintenant: dt.datetime, essai: bool, chemin: str = PLANIFIEES) -> list[str]:
+    """Suppressions et remises en attente planifiées (fichier versionné, décisions de JG) : chaque passage
+    du robot, quel qu'en soit le déclencheur, applique celles dont la fenêtre est ouverte, jusqu'à réussite.
+    Ainsi un retrait prévu à 9 h ne dépend plus d'une session Claude ni d'un horaire précis."""
+    import yaml
+    if not os.path.exists(chemin):
+        return []
+    with open(chemin, encoding="utf-8") as f:
+        prevues = (yaml.safe_load(f) or {}).get("planifiees") or []
+    a_faire = []
+    for p in prevues:
+        debut = dt.datetime.fromisoformat(str(p["a_partir_de"]).replace("Z", "+00:00"))
+        fin = dt.datetime.fromisoformat(str(p["jusqu_a"]).replace("Z", "+00:00"))
+        if debut <= maintenant < fin:
+            a_faire.append(p["fichier"])
+    if not a_faire:
+        return []
+    version = gh.version_etat(ETAT_PLANIFIEES)
+    faits = gh.lire_etat(version)
+    avant = dict(faits)
+    journal = []
+    for fichier in a_faire:
+        try:
+            with open(fichier, encoding="utf-8") as f:
+                doc = yaml.safe_load(f)
+        except OSError as e:
+            ecrire_resume(f"### Suppression planifiée {fichier}\n- ERREUR : {e}")
+            continue
+        lignes, erreurs = appliquer_suppression(doc, essai, faits, cle=os.path.basename(fichier))
+        if lignes:
+            ecrire_resume(f"### Suppression planifiée {os.path.basename(fichier)}\n\n"
+                          "| Compte | Vidéo | Titre | Résultat |\n|---|---|---|---|\n" + "\n".join(lignes))
+            print("\n".join(lignes))
+            journal.append(f"{fichier} : {len(lignes) - erreurs} faite(s), {erreurs} à refaire")
+    if faits != avant and not essai:
+        gh.ecrire_etat(version, faits)
+    return journal
+
+
+def cmd_supprimer(fichier: str, essai: bool) -> int:
+    """Supprime (ou, avec la clé « reprogrammer », change la date de sortie YouTube de) les vidéos d'une liste
+    versionnée (publication/suppressions/), décidée par JG.
+    Garde-fous : la vidéo doit exister sur la chaîne du compte indiqué, son titre doit être celui de
+    la liste, et aucun identifiant de « garder » n'est jamais supprimé."""
+    import yaml
+    with open(fichier, encoding="utf-8") as f:
+        doc = yaml.safe_load(f)
+    lignes = [f"## Suppression {doc.get('suppression', '')}{' (essai à blanc)' if essai else ''}",
+              "", f"Décision : {doc.get('decision', '?')}", "",
+              "| Compte | Vidéo | Titre | Résultat |", "|---|---|---|---|"]
+    tableau, erreurs = appliquer_suppression(doc, essai)
+    lignes += tableau
+    clients = {}
     if doc.get("playlists"):
         lignes += ["", "| Compte | Playlist | Résultat |", "|---|---|---|"]
     for pl in doc.get("playlists") or []:
@@ -392,7 +545,7 @@ def cmd_supprimer(fichier: str, essai: bool) -> int:
                 client.supprimer_playlist(pid)
                 res = "supprimée"
         except Exception as e:
-            res = f"ERREUR : {str(e)[:150]}"
+            res = f"ERREUR : {detail(e)[:300]}"
             erreurs += 1
         lignes.append(f"| {c} | {titre.replace('|', '/')} | {res} |")
     ecrire_resume("\n".join(lignes))

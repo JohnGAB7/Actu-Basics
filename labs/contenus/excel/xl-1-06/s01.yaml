@@ -1,0 +1,323 @@
+# Séance 1 du module E1.06 (Références et premier calcul), Parcours Excel (JG, 25/12/2026 : le site Excel migré dans Actu-Basics).
+# Reprend la leçon F01-06 du dépôt Actu-Basics-Excel (courses/01-foundations), sa fiche mémo, son atelier et son quiz (data/assessments.json).
+# Fiche autonome au modèle du parcours actuariat. Exemple fictif ; les chiffres sont recalculés par tests/test_parcours_seances.py.
+id: xl-1-06/s01
+module: xl-1-06
+titre: Références et premier calcul
+en: References and the first calculation
+duree: 17
+fiche:
+  statut: prete
+  vue_ensemble:
+    question: Comment écrire une formule qui se recopie sur toutes les lignes sans perdre la cellule du taux ?
+    pourquoi: 'Presque tous les calculs d''un tableur se recopient : un montant par ligne, une prime par contrat. Une référence relative suit la ligne ; une référence absolue garde l''hypothèse, comme un taux. Confondre les deux est l''erreur de formule la plus courante.'
+    objectifs:
+    - Écrire une formule qui commence par = avec des références de cellules.
+    - Distinguer références relatives (B2), absolues ($F$1) et mixtes (F$1, $F1).
+    - Recopier une formule qui garde une hypothèse fixe.
+    prerequis:
+    - 'Leçons 2 et 5 : les adresses et la poignée de recopie.'
+    - 'Leçon 4 : un taux de 10 % vaut 10 / 100 = 0,10.'
+    carte:
+    - = commence une formule ; * multiplie.
+    - 'B2 relative : se décale à la recopie.'
+    - '$F$1 absolue : ne bouge pas.'
+    - F4 fait défiler les formes (Windows).
+    duree_minutes: 25
+  cours_complet:
+    sections:
+    - titre: 1. Une formule commence par le signe égal
+      contenu: 'Définition. Une formule est une expression qui commence par = et qu''Excel calcule. Elle peut contenir des nombres, des opérateurs (+, −, * pour multiplier, / pour diviser) et des références à des cellules. Exemple : =B2*C2 multiplie le contenu de B2 par celui de C2.'
+    - titre: 2. Référence relative
+      contenu: 'Définition. Une référence relative, comme B2, se décale du même nombre de lignes et de colonnes que la recopie. En clair : =B2*C2 écrite en D2 et recopiée en D3 devient =B3*C3, parce qu''on a descendu d''une ligne. C''est ce qu''on veut pour un calcul ligne par ligne.'
+    - titre: 3. Référence absolue et mixte
+      contenu: 'Définition. Une référence absolue, comme $F$1, ne bouge pas à la recopie : le signe $ bloque la partie qui le suit. $F$1 bloque la colonne et la ligne ; F$1 bloque seulement la ligne ; $F1 seulement la colonne. Sous Windows, F4 fait défiler ces formes pendant l''édition d''une formule. On l''utilise pour une hypothèse stockée dans une seule cellule : un taux, une TVA.'
+    - titre: 4. Démonstration guidée
+      contenu: 'Feuille vierge : B1 Quantité, C1 Prix unitaire, D1 Total ; B2 = 3, C2 = 4,50. En D2, saisis =B2*C2 : résultat 3 × 4,50 = 13,50. Change B2 en 4 : D2 devient 4 × 4,50 = 18,00, sans réécrire la formule. Puis saisis 10 % en F1 et, en D2, =B2*C2*(1+$F$1) : 3 × 4,50 × 1,10 = 14,85. Recopie vers le bas : B2 et C2 suivent la ligne, $F$1 reste.'
+    - titre: 5. Dans le classeur du Niveau 1
+      contenu: 'Feuille Calculs : C Quantité, D Prix unitaire, E Montant brut, F Montant avec taux ; I2 contient un taux fictif de 10 %. En E2 : =C2*D2, soit 12 × 4,90 = 58,80. En F2 : =E2*(1+$I$2), soit 58,80 × 1,10 = 64,68. Recopie les deux vers le bas. La disposition diffère de la démonstration : lis toujours les en-têtes avant de reprendre une adresse.'
+    - titre: 6. Erreurs fréquentes et en bref
+      contenu: 'Oublier les $ sur la cellule du taux : recopiée, la formule vise F2, F3…, vides, et le taux devient 0. Oublier les parenthèses : =B2*C2*1+$F$1 ajoute le taux au lieu de l''appliquer. En bref : une formule commence par = ; les références relatives suivent la recopie ; les absolues comme $I$2 restent fixes ; une hypothèse dans une cellule se change en un seul endroit.'
+  methodes:
+    methodes:
+    - titre: Recopier un calcul avec une hypothèse fixe
+      quand_utiliser: Un même calcul sur chaque ligne, avec un taux ou un paramètre commun.
+      etapes:
+      - Mettre l'hypothèse dans une cellule, par exemple 10 % en F1.
+      - Écrire la formule de la première ligne avec des références relatives.
+      - 'Bloquer la cellule d''hypothèse avec F4 : $F$1.'
+      - Recopier vers le bas avec la poignée.
+      controles:
+      - 'Lire la formule de la dernière ligne : les relatives ont changé, $F$1 non.'
+      erreurs:
+      - Sans $, la formule recopiée vise une cellule vide.
+  exemples_guides:
+    exemples:
+    - titre: Exemple 1 · Le premier calcul
+      enonce: B2 = 3, C2 = 4,50, F1 = 10 %. Que donne =B2*C2*(1+$F$1) ?
+      raisonnement:
+      - 'Excel calcule d''abord la parenthèse : 1 + 0,10 = 1,10.'
+      - 3 × 4,50 = 13,50.
+      - 13,50 × 1,10 = 14,85.
+      resultat: 14,85.
+      interpretation: Une hausse de 10 % multiplie le montant par 1,10.
+      controles:
+      - Sans le taux, on retrouve 13,50.
+    - titre: Exemple 2 · Ce que devient la formule recopiée
+      enonce: =B2*C2*(1+$F$1) est recopiée de D2 en D4. Que devient-elle ?
+      raisonnement:
+      - 'On descend de 2 lignes : B2 → B4, C2 → C4.'
+      - '$F$1 est absolue : elle ne bouge pas.'
+      resultat: =B4*C4*(1+$F$1).
+      interpretation: Chaque ligne utilise sa quantité et son prix, et le même taux.
+      controles:
+      - 'Sans les $, on aurait F3 : une cellule vide, donc un taux nul.'
+  exercices_corriges:
+    exercices:
+    - titre: Exercice 1 · La feuille Calculs
+      niveau: fondamental
+      enonce: C2 = 12, D2 = 4,90, I2 = 10 %. Calcule E2 = C2*D2 et F2 = E2*(1+$I$2).
+      corrige:
+      - E2 = 12 × 4,90 = 58,80.
+      - F2 = 58,80 × 1,10 = 64,68.
+      feedback: 'Vérifie en recopiant : F3 doit encore viser $I$2.'
+    - titre: Exercice 2 · Références mixtes
+      niveau: intermediaire
+      enonce: Que deviennent F$1 et $F1 quand on recopie la formule une ligne plus bas et une colonne à droite ?
+      corrige:
+      - 'F$1 : la colonne bouge, la ligne reste : G$1.'
+      - '$F1 : la colonne reste, la ligne bouge : $F2.'
+      feedback: Le $ bloque ce qui est juste après lui.
+    - titre: Exercice 3 · Type examen
+      niveau: avance
+      enonce: Quelqu'un écrit =B2*C2*1+$F$1 avec B2 = 3, C2 = 4,50 et F1 = 10 %. Quel résultat obtient-il, et quelle est la formule juste ?
+      corrige:
+      - 'Sans parenthèses, la multiplication passe d''abord : 3 × 4,50 × 1 = 13,50, puis + 0,10 = 13,60.'
+      - La formule juste est =B2*C2*(1+$F$1) = 14,85.
+      feedback: L'ordre des calculs est l'objet de la leçon 1 du Niveau 2.
+  applications_labs:
+    applications:
+    - titre: Calculer les montants de la feuille Calculs
+      contexte: Actu-Basics Assurance, une entreprise fictive, suit ses achats de fournitures dans le classeur du Niveau 1.
+      objectif: Montant brut et montant avec taux sur toutes les lignes, en une formule chacun.
+      entrees:
+      - 'C : quantités ; D : prix unitaires ; I2 : taux fictif de 10 %.'
+      hypotheses:
+      - Le taux est le même pour toutes les lignes.
+      procedure:
+      - 'E2 : =C2*D2, puis recopier.'
+      - 'F2 : =E2*(1+$I$2), puis recopier.'
+      - Changer I2 en 20 % et observer le recalcul.
+      sorties:
+      - Les colonnes E et F remplies ; E2 = 58,80 et F2 = 64,68.
+      validation:
+      - La formule de la dernière ligne vise sa propre ligne et $I$2.
+      limites:
+      - Les fonctions et les conditions viennent au Niveau 2.
+      outils:
+      - excel
+  synthese_references:
+    memo:
+    - Une formule commence par = ; * multiplie.
+    - 'Relative (B2) : se décale ; absolue ($F$1) : fixe ; mixte : F$1 ou $F1.'
+    - 'Hypothèse dans une cellule bloquée : =B2*C2*(1+$F$1).'
+    glossaire:
+    - terme_fr: Formule
+      terme_en: Formula
+      definition: Expression qui commence par = et qu'Excel calcule.
+    - terme_fr: Référence relative
+      terme_en: Relative reference
+      definition: 'Se décale à la recopie : B2.'
+    - terme_fr: Référence absolue
+      terme_en: Absolute reference
+      definition: 'Ne bouge pas : $F$1.'
+    - terme_fr: Référence mixte
+      terme_en: Mixed reference
+      definition: 'Une seule partie bloquée : F$1, $F1.'
+    maitrise:
+    - J'écris une formule recopiable qui garde son hypothèse et je prévois ce qu'elle devient sur une autre ligne.
+    references:
+    - titre: 'Parcours Excel, Niveau 1, leçon 6 : Références et premier calcul'
+      detail: Vidéo du cours complet du Niveau 1 et classeur d'exercices
+    - titre: 'Microsoft, aide d''Excel : prise en main'
+      detail: Documentation officielle de Microsoft sur l'interface, la saisie et les formules
+      url: https://support.microsoft.com/excel
+etapes:
+- type: quiz
+  titre: Test de positionnement
+  minutes: 2
+  intro: 'Trois questions sur la leçon précédente. Une erreur ? Lis l''explication : elle suffit pour continuer.'
+  questions:
+  - q: Pourquoi faut-il contrôler une série après avoir utilisé la poignée de recopie ?
+    options:
+    - Excel peut recopier une valeur ou prolonger une série selon le contexte
+    - La poignée supprime toujours les données
+    - La poignée convertit tout en texte
+    reponse: 0
+    pourquoi:
+      rappel: Le comportement dépend des valeurs sélectionnées et du contexte ; vérifie les cellules obtenues.
+      formule: 1, 2 \to 3, 4, 5
+      exemple: Depuis 1 et 2, la poignée prolonge 3, 4, 5 ; depuis 1 seul, elle recopie 1.
+  - q: Quel geste ajuste automatiquement la largeur d’une colonne au contenu ?
+    options:
+    - Double-cliquer sur la limite droite de l’en-tête
+    - Cliquer sur le numéro de ligne
+    - Appuyer sur Échap
+    reponse: 0
+    pourquoi:
+      rappel: Le double-clic sur la limite droite de l’en-tête ajuste la largeur au contenu.
+      formule: \text{double-clic}
+      exemple: 'Une colonne qui affiche ### s''élargit au contenu par un double-clic sur sa limite droite.'
+  - q: Pourquoi éviter les cellules fusionnées dans un tableau destiné au tri et au filtrage ?
+    options:
+    - Elles peuvent perturber les opérations sur les lignes et colonnes
+    - Elles accélèrent le filtrage
+    - Elles empêchent l’enregistrement
+    reponse: 0
+    pourquoi:
+      rappel: Un tableau structuré doit conserver une organisation régulière, sans fusion dans la zone de données.
+      formule: \text{fusion} \to \text{tri faussé}
+      exemple: Un titre fusionné sur A1:G1 au-dessus des données gêne le tri du tableau.
+- type: rappel
+  titre: Le rappel
+  minutes: 6
+  blocs:
+  - p: '<b>Définitions.</b> Une <b>formule</b> <i>(formula)</i> commence par = ; * multiplie, / divise. Une <b>référence relative</b> <i>(relative reference)</i>, comme <code>B2</code>, se décale à la recopie ; une <b>référence absolue</b> <i>(absolute reference)</i>, comme <code>$F$1</code>, ne bouge pas : le $ bloque ce qui le suit. <code>F$1</code> et <code>$F1</code> sont <b>mixtes</b>.'
+  - p: 'En clair : on met l''hypothèse (un taux) dans une cellule, on la bloque avec F4, et on recopie. Chaque ligne garde sa quantité et son prix, et le même taux.'
+  - p: '<b>Exemple.</b> B2 = 3, C2 = 4,50, F1 = 10 % : <code>=B2*C2*(1+$F$1)</code> donne 3 × 4,50 × 1,10 = 14,85. Recopiée en D3, elle devient <code>=B3*C3*(1+$F$1)</code>.'
+  - note: 'Erreur fréquente : oublier les $ sur la cellule du taux. Recopiée, la formule vise une cellule vide et le taux tombe à 0 sans message d''erreur.'
+  - sources:
+    - titre: Fiche autonome de la leçon 6
+      detail: 'Bouton « Fiche » en haut de la séance : le cours complet, les méthodes, les exemples et les exercices corrigés'
+- type: quiz
+  titre: Vérifie
+  minutes: 4
+  intro: Sept questions, issues du quiz de la leçon. Réponds sans relire le rappel.
+  questions:
+  - q: Par quel caractère une formule Excel commence-t-elle ?
+    options:
+    - '#'
+    - '='
+    - $
+    reponse: 1
+    pourquoi:
+      rappel: Le signe égal indique à Excel qu’il doit interpréter une formule.
+      formule: \text{=B2*C2}
+      exemple: Sans le =, Excel lit B2*C2 comme du texte.
+      piege: '$ sert aux références absolues, # aux erreurs.'
+  - q: Que devient la référence B2 si la formule est recopiée une ligne plus bas ?
+    options:
+    - Elle devient B3
+    - Elle reste B2
+    - Elle devient C2
+    reponse: 0
+    pourquoi:
+      rappel: Une référence relative s’adapte à la nouvelle position.
+      formule: \text{B2} \to \text{B3}
+      exemple: '<code>=B2*C2</code> en D2, recopiée en D3 : <code>=B3*C3</code>.'
+  - q: Que garantit la référence absolue <code>$F$1</code> lors d’une recopie ?
+    options:
+    - La colonne et la ligne restent fixes
+    - Seule la colonne change
+    - La cellule est supprimée
+    reponse: 0
+    pourquoi:
+      rappel: Les deux signes $ bloquent la colonne F et la ligne 1.
+      formule: \$\text{F}\$1
+      exemple: Recopiée de D2 à D9, la formule vise toujours F1.
+  - q: Dans la formule <code>=B2*C2</code>, quel calcul est effectué ?
+    options:
+    - Addition de B2 et C2
+    - Multiplication de B2 par C2
+    - Division de B2 par C2
+    reponse: 1
+    pourquoi:
+      rappel: L’astérisque représente la multiplication dans une formule Excel.
+      formule: \text{B2} \times \text{C2}
+      exemple: 'B2 = 3 et C2 = 4,50 : <code>=B2*C2</code> donne 13,50.'
+  - q: Dans <code>=E2*(1+$I$2)</code>, quelle référence reste fixe lors de la recopie ?
+    options:
+    - E2
+    - I2
+    - Les deux
+    reponse: 1
+    pourquoi:
+      rappel: E2 est relative ; <code>$I$2</code> est absolue.
+      formule: \text{E2 relative} \cdot \$\text{I}\$2\ \text{absolue}
+      exemple: En F3, la formule devient <code>=E3*(1+$I$2)</code>.
+  - q: Dans la référence <code>F$1</code>, quelle partie est verrouillée ?
+    options:
+    - La ligne 1 uniquement
+    - La colonne F uniquement
+    - La ligne et la colonne
+    reponse: 0
+    pourquoi:
+      rappel: Le signe $ placé devant 1 bloque la ligne ; la colonne F reste relative.
+      formule: \text{F}\$1
+      exemple: <code>F$1</code> recopiée une colonne à droite devient <code>G$1</code> ; une ligne plus bas, elle reste <code>F$1</code>.
+  - q: Dans la référence <code>$F1</code>, quelle partie est verrouillée ?
+    options:
+    - La colonne F uniquement
+    - La ligne 1 uniquement
+    - La ligne et la colonne
+    reponse: 0
+    pourquoi:
+      rappel: Le signe $ placé devant F bloque la colonne ; la ligne 1 reste relative.
+      formule: \$\text{F}1
+      exemple: <code>$F1</code> recopiée une ligne plus bas devient <code>$F2</code> ; une colonne à droite, elle reste <code>$F1</code>.
+- type: calcul
+  titre: À la main
+  minutes: 4
+  intro: 'Démonstration du cours : B2 = 3, C2 = 4,50 et F1 = 10 %. Puis la feuille Calculs du classeur : C2 = 12, D2 = 4,90 et I2 = 10 %. Donne : (1) =B2*C2 ; (2) =B2*C2*(1+$F$1) ; (3) E2 = C2*D2 ; (4) F2 = E2*(1+$I$2).'
+  donnees:
+    entetes:
+    - Cellule
+    - Valeur
+    lignes:
+    - - B2
+      - '3'
+    - - C2
+      - 4,50
+    - - F1
+      - 10 %
+    - - C2 (Calculs)
+      - '12'
+    - - D2 (Calculs)
+      - 4,90
+    - - I2 (Calculs)
+      - 10 %
+  champs:
+  - cle: brut
+    libelle: (1) Quantité × prix
+    valeur: 13.5
+    tolerance: 0.005
+  - cle: taux
+    libelle: (2) Avec le taux de F1
+    valeur: 14.85
+    tolerance: 0.005
+  - cle: e2
+    libelle: (3) E2
+    valeur: 58.8
+    tolerance: 0.005
+  - cle: f2
+    libelle: (4) F2
+    valeur: 64.68
+    tolerance: 0.005
+  solution: (1) $3 \times 4{,}50 = 13{,}50$. $\quad$ (2) $13{,}50 \times (1 + 0{,}10) = 13{,}50 \times 1{,}10 = 14{,}85$. $\quad$ (3) $12 \times 4{,}90 = 58{,}80$. $\quad$ (4) $58{,}80 \times 1{,}10 = 64{,}68$.
+- type: vocabulaire
+  titre: Vocabulaire anglais
+  minutes: 1
+  intro: 'Clique sur une carte : le terme anglais et une phrase d''entretien d''embauche.'
+  cartes:
+  - - Formule
+    - formula
+    - Every formula starts with an equals sign.
+  - - Référence relative
+    - relative reference
+    - 'B2 is a relative reference: it shifts when copied.'
+  - - Référence absolue
+    - absolute reference
+    - I locked the rate cell with an absolute reference.
+  - - Recopier vers le bas
+    - fill down
+    - I filled the formula down to the last row.

@@ -1,0 +1,479 @@
+# English texts for session A2.05. Numbers, answers and tests live in contenus/a2/s05.yaml.
+titre: "Frequency, severity and aggregate loss"
+
+fiche:
+  vue_ensemble:
+    question: "How do we combine a random number of claims and their amounts to calculate aggregate loss?"
+    pourquoi: "Total portfolio cost has two sources of risk: claim frequency and severity. The random-sum model aggregates both and estimates the mean, variance and probability of large losses."
+    objectifs:
+      - "Define aggregate loss as a random sum of severities."
+      - "Calculate E[S] by conditioning."
+      - "Calculate Var(S) using the total variance formula."
+      - "Use compound Poisson formulas."
+      - "Calculate moments of exponential severity."
+      - "Interpret zero-loss probability and model assumptions."
+    prerequis:
+      - "Expected value, variance and conditioning."
+      - "Binomial, Poisson and exponential distributions."
+      - "Independence between frequency and severity."
+    carte:
+      - "Aggregate loss: S=X₁+…+X_N."
+      - "Frequency N: random claim count."
+      - "Severity X: cost of one claim."
+      - "Expected loss: E[N]E[X]."
+      - "Variance: E[N]Var(X)+Var(N)(E[X])²."
+      - "Compound Poisson: E[S]=λE[X], Var(S)=λE[X²]."
+    duree_minutes: 45
+  cours_complet:
+    sections:
+      - titre: "1. Random sum of severities"
+        contenu: "Aggregate loss S is the sum of claim amounts X_i for a random claim count N. We assume N is independent of severities and the X_i are independent and identically distributed. Conditional on N=n, S is a sum of n severities."
+        formules:
+          - formule: "S=\\sum_{i=1}^{N}X_i"
+            explication: "Aggregate portfolio loss."
+          - formule: "E[S\\mid N]=N E[X],\\quad \\operatorname{Var}(S\\mid N)=N\\operatorname{Var}(X)"
+            explication: "Conditional moments given claim count."
+      - titre: "2. Expected aggregate loss"
+        contenu: "By the law of total expectation, expected aggregate loss equals expected claim count times mean claim amount. This is often called frequency × severity."
+        formules:
+          - formule: "E[S]=E[N]E[X]"
+            explication: "Expected random sum under independence of N and severities."
+      - titre: "3. Aggregate variance"
+        contenu: "Total variance combines uncertainty in claim amount and uncertainty in claim count. The first term reflects severity; the second reflects frequency. Do not omit Var(N)(E[X])²."
+        formules:
+          - formule: "\\operatorname{Var}(S)=E[N]\\operatorname{Var}(X)+\\operatorname{Var}(N)(E[X])^2"
+            explication: "General random-sum variance under independence."
+          - formule: "E[X^2]=\\operatorname{Var}(X)+(E[X])^2"
+            explication: "Identity linking second moment and variance."
+      - titre: "4. Compound Poisson"
+        contenu: "If N is Poisson with parameter λ, then E[N]=Var(N)=λ. Aggregate variance simplifies to λE[X²]. Severity can be any distribution with finite second moment; it need not be exponential."
+        formules:
+          - formule: "N\\sim\\operatorname{Poisson}(\\lambda):\\quad E[S]=\\lambda E[X]"
+            explication: "Expected aggregate loss."
+          - formule: "\\operatorname{Var}(S)=\\lambda E[X^2]"
+            explication: "Compound Poisson variance."
+          - formule: "P(S=0)=P(N=0)=e^{-\\lambda}"
+            explication: "If severities are strictly positive, zero loss is equivalent to no claims."
+      - titre: "5. Exponential severity"
+        contenu: "If X is exponential with mean θ, then Var(X)=θ² and E[X²]=2θ². These moments give aggregate moments directly for a compound Poisson model. θ is the mean, not the rate 1/θ."
+        formules:
+          - formule: "E[X]=\\theta,\\quad \\operatorname{Var}(X)=\\theta^2"
+            explication: "Mean and variance."
+          - formule: "E[X^2]=2\\theta^2"
+            explication: "Second moment."
+          - formule: "S\\text{ compound Poisson: }E[S]=\\lambda\\theta,\\quad \\operatorname{Var}(S)=2\\lambda\\theta^2"
+            explication: "Aggregate moments for exponential severity."
+      - titre: "6. Separate frequency and severity"
+        contenu: "The model separates two mechanisms. Frequency depends on policy count, exposure and risk characteristics. Severity depends on costs, inflation, deductibles and limits. This separation helps explain portfolio changes and build flexible models."
+        formules:
+          - formule: "E[S]=E[N]E[X]"
+            explication: "Expected cost is the product of the two components."
+      - titre: "7. Assumptions and limitations"
+        contenu: "The formulas assume N is independent of severities and severities are independent and identically distributed. In practice, insured heterogeneity, dependence, catastrophes, deductibles, limits, censoring and inflation can violate assumptions. Moment formulas do not fully describe the distribution of S."
+        formules:
+          - formule: "\\text{Independence of }N\\text{ and }X_i\\text{ : condition for the classical formula}"
+            explication: "If frequency and severity are dependent, adapt the model."
+  methodes:
+    methodes:
+      - titre: "Calculate random-sum moments"
+        quand_utiliser: "Frequency N and severity X are characterized by their moments."
+        etapes:
+          - "Identify E[N], Var(N), E[X] and Var(X)."
+          - "Calculate E[S]=E[N]E[X]."
+          - "Calculate Var(S)=E[N]Var(X)+Var(N)(E[X])²."
+          - "Take the square root for standard deviation."
+        controles:
+          - "First variance term reflects severity."
+          - "Second variance term reflects frequency."
+          - "Variance is non-negative."
+        erreurs:
+          - "Omit Var(N)(E[X])²."
+          - "Confuse E[X²] with Var(X)."
+      - titre: "Use compound Poisson"
+        quand_utiliser: "N~Poisson(λ) and severity has a finite second moment."
+        etapes:
+          - "Identify λ, E[X] and E[X²]."
+          - "Calculate E[S]=λE[X]."
+          - "Calculate Var(S)=λE[X²]."
+          - "If severities are strictly positive, calculate P(S=0)=e^{-λ}."
+        controles:
+          - "Variance uses the second moment of X."
+          - "Zero loss equals N=0 when X>0."
+          - "Standard deviation is the square root of variance."
+        erreurs:
+          - "Use λVar(X) instead of λE[X²]."
+          - "Use P(S=0)=e^{-λ} when a zero payment can occur despite a claim."
+      - titre: "Compare frequency–severity portfolios"
+        quand_utiliser: "Two portfolios have different frequencies and mean claim amounts."
+        etapes:
+          - "Calculate E[N] and E[X] separately."
+          - "Compare expected aggregate loss E[S]."
+          - "Calculate aggregate variance using appropriate moments."
+          - "Interpret frequency, severity and volatility without conflating them."
+        controles:
+          - "E[S] is in monetary units."
+          - "Variance is in squared monetary units."
+          - "Higher frequency does not necessarily imply higher severity."
+        erreurs:
+          - "Compare frequency only."
+          - "Ignore the second severity moment."
+  exemples_guides:
+    exemples:
+      - titre: "Compound Poisson with exponential severity"
+        enonce: "N~Poisson(50) and X is exponential with mean €2,000. Calculate aggregate mean, variance and standard deviation."
+        raisonnement:
+          - "E[X]=2 000; Var(X)=4 000 000; E[X²]=8 000 000."
+          - "E[S]=50×2 000=100 000 €."
+          - "Var(S)=50×8 000 000=400 000 000 €²."
+          - "σ_S=√400 000 000=20 000 €."
+        resultat: "Mean 100 000 €; variance 400 million €²; standard deviation 20 000 €."
+        interpretation: "Expected loss uses frequency and mean severity; variance uses the second severity moment."
+        controles:
+          - "E[S]=λE[X]."
+          - "Var(S)=λE[X²], not λVar(X)."
+      - titre: "Binomial frequency, fixed severity"
+        enonce: "100 policies each have a 10% claim probability; each claim costs €5,000. Calculate E[S] and Var(S)."
+        raisonnement:
+          - "N~Binomial(n=100; p=0.1); E[N]=10; Var(N)=9."
+          - "X=5 000 is constant, so Var(X)=0."
+          - "E[S]=10×5 000=50 000 €."
+          - "Var(S)=9×5 000²=225 000 000 €²; σ=15 000 €."
+        resultat: "Mean 50 000 €; variance 225 million €²; standard deviation 15 000 €."
+        interpretation: "With fixed severity, all aggregate variance comes from frequency."
+        controles:
+          - "Var(X)=0 for a fixed cost."
+          - "Var(S)=Var(N)(E[X])²."
+      - titre: "Compound Poisson with discrete severity"
+        enonce: "N~Poisson(10). Each claim is 1 or 2 units, with 50% probability for each value. Calculate E[S] and Var(S)."
+        raisonnement:
+          - "E[X]=(1+2)/2=1.5; E[X²]=(1+4)/2=2.5."
+          - "E[S]=10×1.5=15."
+          - "Var(S)=10×2.5=25; σ=5."
+        resultat: "Mean 15; variance 25; standard deviation 5."
+        interpretation: "Aggregate variance uses E[X²], which includes severity variability."
+        controles:
+          - "Severity moments are calculated from both possible values."
+          - "Compound Poisson variance is λE[X²]."
+  exercices_corriges:
+    exercices:
+      - titre: "Fundamental — fixed severity"
+        enonce: "N~Poisson(20) and each claim costs €3,000. Calculate E[S], Var(S) and σ_S."
+        corrige:
+          - "E[S]=20×3 000=60 000 €."
+          - "Var(S)=20×3 000²=180 000 000 €²."
+          - "σ_S=√180 000 000≈13 416.41 €."
+        feedback: "For fixed severity, E[X²]=c²."
+      - titre: "Intermediate — binomial frequency and exponential severity"
+        enonce: "N~Binomial(n=50; p=10%). Severities are exponential with mean €1,000. Calculate E[S] and Var(S)."
+        corrige:
+          - "E[N]=5; Var(N)=4.5; E[X]=1 000; Var(X)=1 000 000."
+          - "E[S]=5×1 000=5 000 €."
+          - "Var(S)=5×1 000 000+4.5×1 000²=9 500 000 €²."
+        feedback: "Use the general formula because N is not Poisson."
+      - titre: "Advanced — second moment"
+        enonce: "N~Poisson(10); X is 1 or 2 with equal probabilities. Calculate P(S=0), E[S] and Var(S)."
+        corrige:
+          - "P(S=0)=e^{-10}≈0.0000454."
+          - "E[X]=1.5; E[X²]=2.5."
+          - "E[S]=15; Var(S)=25."
+        feedback: "Zero aggregate loss equals zero claims if severities are positive."
+  applications_labs:
+    applications:
+      - titre: "Calculate compound Poisson moments"
+        contexte: "A fictional portfolio follows a Poisson frequency and exponential severity. Aggregate moments are computed from model parameters."
+        objectif: "Calculate E[S], Var(S), σ_S and P(S=0), then verify the identities."
+        entrees:
+          - "λ=50 expected claims."
+          - "Exponential severity with mean θ=€2,000."
+          - "E[X²]=2θ²."
+        hypotheses:
+          - "N is independent of severities."
+          - "Severities are independent, identically distributed and strictly positive."
+          - "Severity second moment is finite."
+        procedure:
+          - "Calculate E[X], Var(X) and E[X²]."
+          - "Apply E[S]=λE[X] and Var(S)=λE[X²]."
+          - "Calculate standard deviation and P(S=0)."
+          - |
+            ```python
+            import math
+
+            lam, theta = 50, 2000
+            ex = theta
+            var_x = theta**2
+            ex2 = var_x + ex**2
+            mean_s = lam * ex
+            var_s = lam * ex2
+            sd_s = math.sqrt(var_s)
+            p_zero = math.exp(-lam)
+            print(mean_s, var_s, sd_s, p_zero)
+            assert mean_s == 100000
+            assert var_s == 400000000
+            assert sd_s == 20000
+            ```
+          - "Interpret frequency and severity contributions."
+        sorties:
+          - "Aggregate expected loss."
+          - "Aggregate variance and standard deviation."
+          - "Probability of zero aggregate loss."
+        validation:
+          - "Variance is λE[X²]."
+          - "Zero loss is e^{-λ} if severities are positive."
+          - "Variance units are €²."
+        limites:
+          - "The model does not explicitly represent dependence, heterogeneity or policy limits."
+  synthese_references:
+    memo:
+      - "S=Σ_{i=1}^N X_i, frequency N and severity X."
+      - "E[S]=E[N]E[X]."
+      - "Var(S)=E[N]Var(X)+Var(N)(E[X])²."
+      - "Compound Poisson: E[S]=λE[X]; Var(S)=λE[X²]."
+      - "Exponential mean θ: E[X]=θ; Var(X)=θ²; E[X²]=2θ²."
+      - "If X>0, P(S=0)=P(N=0)=e^{-λ} for Poisson N."
+      - "Separate frequency and severity; verify independence."
+    glossaire:
+      - {definition: "Sum of claim amounts over a random number of claims."}
+      - {definition: "Number of claims during a defined period or exposure."}
+      - {definition: "Amount paid for one claim."}
+      - {definition: "Random sum with Poisson claim count and independent severities."}
+      - {definition: "Expected square E[X²], not the variance."}
+      - {definition: "Frequency and severity do not influence each other in the model."}
+      - {definition: "Separate models for claim count and claim amount."}
+    maitrise:
+      - "I define aggregate loss as a random sum."
+      - "I calculate aggregate expectation by conditioning."
+      - "I use the total variance formula."
+      - "I apply compound Poisson moments."
+      - "I calculate severity moments and aggregate them."
+      - "I explain the model assumptions and limitations."
+    references:
+      - {titre: "Klugman, Panjer & Willmot, Loss Models, aggregate loss chapter", detail: "Random sums, frequency–severity models and compound distributions."}
+      - {titre: "Ross, A First Course in Probability, random sums", detail: "Expectation and variance of random sums."}
+      - {titre: "Society of Actuaries — Exam P Probability", detail: "Probability exam syllabus."}
+    liens:
+      - {titre: "A2/S04 — Pooling and aggregate risk"}
+
+etapes:
+  - titre: "Placement check"
+    intro: "Four questions before the lesson. If you get them all right, skim the recap and go straight to the calculation."
+    questions:
+      - q: 'Aggregate loss $S = X_1 + \dots + X_N$, with $N$ independent of the $X_i$, which share the same distribution. What is $E[S]$?'
+        pourquoi:
+          rappel: >-
+            Condition on the number of claims: given $N = n$, the expected loss is $n\,E[X]$. Then average over $N$.
+          exemple: >-
+            50 expected claims of €2,000 on average: $E[S] = 100{,}000$ euros.
+          piege: >-
+            $N\,E[X]$ is still random: it is $E[S \mid N]$, not $E[S]$.
+      - q: 'And the variance of $S$?'
+        pourquoi:
+          rappel: >-
+            Two sources of uncertainty: the amount of each claim, and the number of claims. The law of total variance adds them up.
+          exemple: >-
+            The first term comes from severity, the second from frequency.
+          piege: >-
+            Multiplying the two variances makes no sense: the unit would not even be that of a variance of amounts.
+      - q: 'For a compound Poisson distribution ($N \sim$ Poisson($\lambda$)), the variance simplifies to…'
+        pourquoi:
+          rappel: >-
+            With $E[N] = \operatorname{Var}(N) = \lambda$, the two terms combine: $\operatorname{Var}(X) + (E[X])^2 = E[X^2]$.
+          exemple: >-
+            Exponential claims with mean €2,000: $E[X^2] = 2\theta^2 = 8{,}000{,}000$, so $\operatorname{Var}(S) = 50 \times 8 \times 10^6 = 4 \times 10^8$.
+          piege: >-
+            $\lambda\,\operatorname{Var}(X)$ forgets the uncertainty about the number of claims.
+      - q: 'Why model frequency and severity separately?'
+        options: ['They respond to different factors', 'The law requires it', 'To simplify the accounting']
+        pourquoi:
+          rappel: >-
+            A young driver has more accidents (frequency); an expensive car costs more per accident (severity). Inflation affects severity, not frequency.
+          formule: |-
+            \text{pure premium} = E[N] \times E[X]
+          exemple: >-
+            In pricing (A6), we often fit two models: Poisson for frequency, gamma or lognormal for severity.
+          piege: >-
+            Modelling the total loss directly mixes two effects and makes the results hard to explain.
+
+  - titre: "The session video"
+    texte: >-
+      The whole session in one Actu-Basics video (Actuarial path 12): frequency, severity and the aggregate loss of a
+      portfolio, the compound Poisson model, its mean and variance, with solved exercises. Watch it all before the recap.
+
+  - titre: "The recap"
+    blocs:
+      - p: >-
+          The <b>collective risk model</b> <i>(modèle collectif)</i> writes the <b>aggregate loss</b> <i>(charge totale)</i>
+          of a portfolio as a sum of a random number of claims: the <b>frequency</b> <i>(fréquence)</i> $N$ and the
+          <b>severity</b> <i>(sévérité)</i> $X_i$, independent and identically distributed.
+      - {}
+      - p: >-
+          When $N$ follows a Poisson distribution, $S$ follows a <b>compound Poisson</b> <i>(Poisson composée)</i>
+          distribution and $\operatorname{Var}(S) = \lambda\,E[X^2]$. If $N$ is overdispersed (variance above the mean),
+          the variance of $S$ rises, and so does the tail.
+      - p: >-
+          For a discrete severity distribution, the exact distribution of $S$ comes from <b>convolution</b>
+          <i>(convolution)</i>: for each $n$, add the distribution of the sum of $n$ claims weighted by $P(N = n)$. For a
+          large portfolio, the normal approximation is often enough for an order of magnitude.
+      - {}
+      - note: >-
+          The collective risk model is the starting point of non-life pricing (A5, A6) and of capital calculations: an
+          excess-of-loss reinsurance treaty is priced on the distribution of $S$, not on its mean alone.
+      - sources:
+          - {titre: "Klugman, Panjer and Willmot, Loss Models, chap. 9", detail: "Collective risk model, compound Poisson, convolution, Panjer recursion"}
+          - {titre: "CAS, MAS-I (Modern Actuarial Statistics I)", detail: "Frequency, severity and aggregate loss models"}
+
+  - titre: "Check"
+    intro: "Four questions. Answer without rereading the recap."
+    questions:
+      - q: 'Poisson frequency with mean 50, exponential claims with mean €2,000. Standard deviation of $S$?'
+        options: ['€20,000', '€14,142', '€100,000']
+        pourquoi:
+          rappel: >-
+            Compound Poisson: $\operatorname{Var}(S) = \lambda\,E[X^2]$, with $E[X^2] = 2\theta^2$ for the exponential.
+          exemple: >-
+            $\sqrt{4 \times 10^8} = 20{,}000$ euros, that is 20% of the expected loss.
+          piege: >-
+            €14,142 is $\sqrt{\lambda\,\operatorname{Var}(X)}$: the effect of the number of claims is missing.
+      - q: 'Same portfolio. By the normal approximation, what is the probability that the loss exceeds €130,000?'
+        options: ['6.7%', '1.5%', '30%']
+        pourquoi:
+          rappel: >-
+            Standardize: $z = (130{,}000 - 100{,}000) / 20{,}000$.
+          exemple: >-
+            $1 - \Phi(1.5) = 0.0668$.
+          piege: >-
+            1.5 is the value of $z$, not a probability. 30% divides the gap by the mean instead of the standard deviation.
+      - q: 'If frequency has the same mean but a variance of 100 (instead of 50), the standard deviation of $S$ becomes…'
+        options: ['€24,495', '€20,000', '€28,284']
+        pourquoi:
+          rappel: >-
+            General formula: $E[N]\operatorname{Var}(X) + \operatorname{Var}(N)(E[X])^2$, with $\operatorname{Var}(X) = \theta^2$.
+          exemple: >-
+            $\sigma_S = 24{,}494.90$ euros: overdispersed frequency makes the risk 22% heavier.
+          piege: >-
+            €28,284 doubles the whole variance, whereas only the frequency term changes.
+      - q: '$N$ is 0, 1 or 2 (probabilities 0.7, 0.2, 0.1); each claim is €100 or €500, equally likely. $P(S = 600)$?'
+        options: ['0.05', '0.025', '0.1']
+        pourquoi:
+          rappel: >-
+            €600 is only possible with two claims, one of €100 and one of €500, in either order.
+          exemple: >-
+            $0.1 \times 0.5 = 0.05$.
+          piege: >-
+            0.025 forgets that the order (100 then 500, or 500 then 100) counts twice.
+
+  - titre: "By hand"
+    intro: "Poisson frequency with mean $\\lambda = 50$, exponential claims with mean $\\theta = 2{,}000$ euros. Enter your results to the nearest euro, the probability to 4 decimal places."
+    donnees:
+      lignes: [['50', '2,000', '130,000']]
+    solution: |
+      $E[S] = 50 \times 2{,}000 = 100{,}000$ euros. $E[X^2] = 2 \times 2{,}000^2 = 8 \times 10^6$, so $\operatorname{Var}(S) = 4 \times 10^8$ and $\sigma_S = 20{,}000$ euros.
+      $z = 30{,}000 / 20{,}000 = 1.5$, so $P(S > 130{,}000) \approx 1 - \Phi(1.5) = 0.0668$.
+
+  - titre: "Your turn to code"
+    intro: >-
+      You will have Python compute the mean and variance of the aggregate loss $S$ in the collective risk model, then its
+      exact distribution by convolution. If you have never coded, read the user guide below first: everything you need
+      is there. Write without AI; the hints are there if you get stuck.
+    enonce:
+      - p: >-
+          At Actu-Basics Insurance, a fictitious company, the number of claims in a portfolio follows a Poisson
+          distribution with mean 50 and each claim an exponential distribution with mean €2,000 (“By hand” step):
+      - donnees:
+          entetes: ['$\lambda$', '$\theta$', '$s$']
+          lignes: [['50', '2,000', '130,000']]
+      - p: >-
+          For the exact distribution, take a small example: $N$ is 0, 1 or 2 with probabilities 0.7, 0.2 and 0.1, and each
+          claim is €100 or €500 with probability 0.5. In Python, these distributions are dictionaries <code>{value:
+          probability}</code>, and <code>d.get(s, 0)</code> reads the probability of <code>s</code>, or 0 if <code>s</code>
+          is not in it yet.
+    fonctions:
+      - role: "Computes $E[S]$ and $\\mathrm{Var}(S)$ for $S = X_1 + \\dots + X_N$."
+        recoit: "The means and variances of $N$ and $X$."
+        renvoie: "The pair $\\left(E[N] \\times E[X],\\; E[N] \\times \\mathrm{Var}(X) + \\mathrm{Var}(N) \\times E[X]^2\\right)$."
+        exemple: "<code>aggregate_mean_var(50, 50, 2000, 2000 ** 2)</code> returns <code>(100000, 400000000)</code>."
+      - role: "Computes $\\mathrm{Var}(S)$ when $N$ is Poisson."
+        recoit: "The parameter <code>lam</code> and the moment of order 2 of $X$, $E[X^2]$."
+        renvoie: "The number $\\lambda \\times E[X^2]$."
+        exemple: "<code>compound_poisson_var(50, 2 * 2000 ** 2)</code> returns <code>400000000</code>."
+      - role: "Computes the exact distribution of $S$ by convolution."
+        recoit: "The distribution of $N$ and the distribution of $X$, as dictionaries."
+        renvoie: "The dictionary <code>{s: P(S = s)}</code>."
+        exemple: "With the small example, <code>aggregate_pmf(...)[600]</code> is <code>0.05</code>."
+    exemple:
+      texte: >-
+        A close function, fully solved: the distribution of the sum of two independent variables given as dictionaries.
+        It is the building block of convolution.
+      python: |
+        def convolve(pmf_a, pmf_b):
+            """Distribution of A + B for independent A and B."""
+            result = {}
+            for a, pa in pmf_a.items():
+                for b, pb in pmf_b.items():                  # each pair of values
+                    s = a + b
+                    result[s] = result.get(s, 0) + pa * pb   # independence: P(A = a) × P(B = b)
+            return result
+
+        sev = {100: 0.5, 500: 0.5}
+        print(convolve(sev, sev))     # {200: 0.25, 600: 0.5, 1000: 0.25}
+        print(convolve({0: 1}, sev))  # {100: 0.5, 500: 0.5}: adding 0 changes nothing
+      explication:
+        - "Two claims make €200 (100 + 100), €600 (100 + 500 or 500 + 100) or €1,000: the value 600 gets two contributions of 0.25, hence 0.5."
+        - "The distribution of $X_1 + \\dots + X_n$ is obtained by starting from <code>{0: 1}</code> (no claim, $S = 0$ for sure) and convolving $n$ times with the distribution of $X$."
+        - "Then, by total probability over the number of claims: $P(S = s) = \\sum_n P(N = n) \\times P(X_1 + \\dots + X_n = s)$."
+        - "For the variance, $\\mathrm{Var}(S) = E[N] \\times \\mathrm{Var}(X) + \\mathrm{Var}(N) \\times E[X]^2$ comes from the total variance formula, shown in this session's summary; if $N$ is Poisson, $E[N] = \\mathrm{Var}(N) = \\lambda$ and the formula becomes $\\lambda \\times (\\mathrm{Var}(X) + E[X]^2) = \\lambda \\times E[X^2]$."
+    depart: |
+      def aggregate_mean_var(mean_n, var_n, mean_x, var_x):
+          """(E[S], Var(S)) for S = X_1 + ... + X_N in the collective risk model."""
+          raise NotImplementedError   # delete this line and write your calculation
+
+      def compound_poisson_var(lam, second_moment_x):
+          """Var(S) when N ~ Poisson(lam): lam * E[X**2]."""
+          raise NotImplementedError   # delete this line and write your calculation
+
+      def aggregate_pmf(freq, sev):
+          """Exact distribution of S by convolution; freq and sev are dicts {value: probability}."""
+          raise NotImplementedError   # delete this line and write your calculation
+    tests:
+      - {nom: '$E[S] = 100{,}000$ and $\operatorname{Var}(S) = 4 \times 10^8$'}
+      - {nom: 'Compound Poisson: $\lambda E[X^2]$'}
+      - {nom: 'Overdispersed frequency: $6 \times 10^8$'}
+      - {nom: '$P(S = 600) = 0.05$'}
+      - {nom: 'The distribution of $S$ adds up to 1'}
+      - {nom: 'The convolution gives back $E[S] = 120$'}
+    indices:
+      - "<code>aggregate_mean_var</code>: return <code>(mean_n * mean_x, mean_n * var_x + var_n * mean_x ** 2)</code>."
+      - "<code>compound_poisson_var</code>: <code>lam * second_moment_x</code>."
+      - "<code>aggregate_pmf</code>: <code>current = {0: 1}</code>; for <code>n</code> from 0 to <code>max(freq)</code>, add <code>freq.get(n, 0) * q</code> to <code>result[s]</code> for each <code>s, q</code> of <code>current</code>, then <code>current = convolve(current, sev)</code>."
+    solution:
+      python: |
+        def convolve(pmf_a, pmf_b):
+            result = {}
+            for a, pa in pmf_a.items():
+                for b, pb in pmf_b.items():
+                    result[a + b] = result.get(a + b, 0) + pa * pb
+            return result
+
+        def aggregate_mean_var(mean_n, var_n, mean_x, var_x):
+            """(E[S], Var(S)) for S = X_1 + ... + X_N in the collective risk model."""
+            return (mean_n * mean_x, mean_n * var_x + var_n * mean_x ** 2)
+
+        def compound_poisson_var(lam, second_moment_x):
+            """Var(S) when N ~ Poisson(lam): lam * E[X**2]."""
+            return lam * second_moment_x
+
+        def aggregate_pmf(freq, sev):
+            """Exact distribution of S by convolution; freq and sev are dicts {value: probability}."""
+            result = {}
+            current = {0: 1}                      # distribution of X_1 + ... + X_n for n = 0
+            for n in range(max(freq) + 1):
+                for s, q in current.items():
+                    result[s] = result.get(s, 0) + freq.get(n, 0) * q
+                current = convolve(current, sev)  # move on to n + 1 claims
+            return result
+      explication:
+        - "Poisson with mean 50, exponential with mean €2,000: $E[S] = 50 \\times 2{,}000 = 100{,}000$ € and $\\mathrm{Var}(S) = 50 \\times 2 \\times 2{,}000^2 = 4 \\times 10^8$, because $E[X^2] = 2 \\times \\theta^2$ for an exponential."
+        - "If the variance of $N$ rises to 100 (overdispersed frequency), $\\mathrm{Var}(S) = 50 \\times 2{,}000^2 + 100 \\times 2{,}000^2 = 6 \\times 10^8$."
+        - "Small example: $P(S = 600) = P(N = 2) \\times 0.5 = 0.1 \\times 0.5 = 0.05$, and $E[S] = E[N] \\times E[X] = 0.4 \\times 300 = 120$, which the convolution recovers."
+
+  - titre: "Vocabulary"
+    intro: "Tap a card: the French term and a job-interview sentence."
