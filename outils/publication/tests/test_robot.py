@@ -18,7 +18,7 @@ def manifeste(**autres):
         "lot": "essai-01", "description": "Lot d'essai",
         "fichiers": {"v.mp4": {"sha256": SHA, "octets": len(VIDEO)}},
         "publications": [
-            {"id": "yt-fr", "plateforme": "youtube", "compte": "youtube_fr", "quand": "2027-01-02 10:00",
+            {"id": "yt-fr", "plateforme": "youtube", "compte": "youtube_fr", "quand": "2027-01-02 10:30",
              "titre": "Titre", "description": "Desc", "video": "v.mp4", "langue": "fr"},
             {"id": "ig-fr", "plateforme": "instagram", "compte": "instagram_fr", "quand": "2027-01-05 13:00",
              "legende": "Légende", "video": "v.mp4"},
@@ -32,7 +32,7 @@ def manifeste(**autres):
 
 def test_heure_bruxelles_en_utc():
     lot = L.charger(yaml.safe_dump(manifeste(), allow_unicode=True))
-    assert lot.publications[0].quand == dt.datetime(2027, 1, 2, 9, 0, tzinfo=UTC)  # hiver : UTC+1
+    assert lot.publications[0].quand == dt.datetime(2027, 1, 2, 9, 30, tzinfo=UTC)  # hiver : UTC+1
 
 
 def test_empreinte_change_avec_le_contenu():
@@ -139,7 +139,7 @@ def test_publie_une_seule_fois_et_respecte_les_audits(monkeypatch):
     FauxClient.appels = []
     maintenant = dt.datetime(2026, 12, 30, 9, 0, tzinfo=UTC)
     robot.traiter_lot(gh, gh.version, maintenant, False, FAB, pauses=set())
-    assert FauxClient.appels == [("youtube", "youtube_fr", "2027-01-02T09:00:00Z")]
+    assert FauxClient.appels == [("youtube", "youtube_fr", "2027-01-02T09:30:00Z")]
     assert gh.etat["yt-fr"]["statut"] == "programmee"
     apres = dt.datetime(2027, 1, 5, 12, 7, tzinfo=UTC)
     robot.traiter_lot(gh, gh.version, apres, False, FAB, pauses=set())
@@ -214,8 +214,24 @@ def test_tiktok_depose_bien_avant():
     assert L.publication_tiktok(matin.quand).strftime("%H:%M") == "08:00"
     assert L.publication_tiktok(soir.quand).strftime("%H:%M") == "16:00"
     assert L.publication_tiktok(dt.datetime(2026, 12, 27, 20, 0, tzinfo=bx)).strftime("%H:%M") == "20:00"
+    assert L.publication_tiktok(dt.datetime(2026, 12, 28, 20, 0, tzinfo=bx)).astimezone(bx).strftime("%H:%M") == "16:00"
+
     assert L.action(soir, dt.datetime(2026, 12, 20, 19, 0, tzinfo=bx)) == "publier"
     assert L.action(soir, dt.datetime(2026, 12, 20, 20, 0, tzinfo=bx)) == "manquee"
+
+
+def test_creneaux_dec129():
+    import datetime as dt
+    from zoneinfo import ZoneInfo
+    bx = ZoneInfo("Europe/Brussels")
+    f = lambda pl, c, j, h, m=0: L.creneau_dec129(pl, c, dt.datetime(2026, 12, j, h, m, tzinfo=bx)).astimezone(bx).strftime("%d %H:%M")
+    assert f("youtube", "youtube_fr", 28, 10) == "28 08:00"
+    assert f("youtube", "youtube_en", 28, 21) == "28 16:00"
+    assert f("facebook", "facebook_actu_basics", 29, 12, 30) == "29 08:00"
+    assert f("youtube", "youtube_anglais", 30, 18) == "30 16:00"
+    assert f("youtube", "youtube_fr", 27, 10) == "27 10:00"  # avant le 28/12 : inchangé
+    assert f("youtube", "youtube_humankind", 28, 7) == "28 07:00"  # HumanKind Rising : DEC-127
+    assert f("instagram", "instagram_fr", 28, 12, 15) == "28 12:15"
 
 
 def test_plateformes_en_pause(tmp_path):
