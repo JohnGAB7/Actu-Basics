@@ -339,7 +339,9 @@ def cmd_publier(gh: GitHub, essai: bool, lot_id: str | None, maintenant=None) ->
         erreurs += 1
         ecrire_resume(f"### Suppressions planifiées\n- ERREUR ({detail(e)})")
         traceback.print_exc()
-    for version in gh.lots():
+    # Lots dans l'ordre de leur nom, qui commence par leur date : les sorties proches passent avant les
+    # lointaines quand le quota YouTube du jour ne suffit pas pour tout envoyer.
+    for version in sorted(gh.lots(), key=lambda v: v.get("name", "")):
         if lot_id and version["name"] != f"lot-{lot_id}":
             continue
         try:
