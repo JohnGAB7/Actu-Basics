@@ -1,0 +1,323 @@
+1
+00:00:03,000 --> 00:00:14,426
+Hello and welcome to the Actu-Basics Probability path! This is the twenty-first video of the path, about the negative binomial distribution and the hypergeometric distribution.
+
+2
+00:00:14,726 --> 00:00:25,280
+At Actu-Basics Insurance, a fictional company, John is preparing an audit. In a batch of twenty files, four are fraudulent, but nobody knows which ones.
+
+3
+00:00:25,580 --> 00:00:36,809
+Marvette will draw five of them at random, without replacement. How many frauds will she find? And in the sales department, how many calls does it take to close three sales?
+
+4
+00:00:37,109 --> 00:00:58,175
+By the end of this video, you will solve this exam question. We audit five files out of twenty, four of which are fraudulent. What is the probability of finding exactly one fraud? And if each call leads to a sale with probability zero point two, what is the probability that the third sale comes on the tenth call?
+
+5
+00:00:59,175 --> 00:01:18,503
+To follow this episode, you need the combinations of video two, the binomial distribution of video seven and the geometric distribution of video eight. We will also use the law of total expectation of video thirteen, and the sums of independent variables of video eleven. We will recall them each time.
+
+6
+00:01:19,503 --> 00:01:22,019
+Here are the two chapters of this episode.
+
+7
+00:01:22,319 --> 00:01:29,494
+One, the negative binomial distribution, which gives the trial of the r-th success when we repeat the same trial.
+
+8
+00:01:29,794 --> 00:01:37,147
+Two, the hypergeometric distribution, which counts the marked objects in a draw without replacement, like the frauds in an audit.
+
+9
+00:01:38,147 --> 00:01:53,370
+Chapter one. By the end of this chapter, you will be able to use the negative binomial distribution. Andrea calls clients to offer them a policy. Each call leads to a sale with probability zero point two, independently of the others.
+
+10
+00:01:53,670 --> 00:02:05,978
+Her goal for the day is three sales. Lina wonders how many calls she will need. With the geometric distribution, we knew how to wait for the first success. Today, we wait for the third one.
+
+11
+00:02:06,978 --> 00:02:33,216
+Definition. A Bernoulli trial with parameter p is repeated, identically and independently. Let r be a whole number at least one. X is the trial of the r-th success. It is at least r, because it takes r trials to get r successes. We say that X follows the negative binomial distribution with parameters r and p.
+
+12
+00:02:33,516 --> 00:02:58,933
+For every integer k at least r, the probability that X equals k is k minus one choose r minus one, times p to the power r, times one minus p to the power k minus r. Put simply, trial k is the r-th success, and before it there were exactly r minus one successes. With r equal to one, we get back the geometric distribution of video eight.
+
+13
+00:02:59,933 --> 00:03:06,433
+Proof on the board. We want the probability that the r-th success comes exactly on trial k.
+
+14
+00:03:06,733 --> 00:03:16,724
+This happens when two things occur. First, event A, there are exactly r minus one successes in the first k minus one trials.
+
+15
+00:03:17,024 --> 00:03:22,821
+Then, event B, trial k is a success, which happens with probability p.
+
+16
+00:03:23,121 --> 00:03:37,235
+A depends only on the first k minus one trials, and B only on trial k. The trials are independent, so the probability of A and B is the product, by the definition of independence of video four.
+
+17
+00:03:37,535 --> 00:04:01,296
+The number of successes in k minus one trials follows the binomial distribution with parameters k minus one and p, seen in video seven. So P of A is k minus one choose r minus one, times p to the power r minus one, times one minus p to the power k minus r. We multiply by p, and we get the formula. It is proven.
+
+18
+00:04:02,296 --> 00:04:23,448
+Worked example. For Andrea, r equals three and p equals zero point two. Here is the distribution of X, computed bar by bar, starting at three. Three sales in three calls, zero point two cubed, zero point zero zero eight, it is very rare. The bars rise, then slowly come down.
+
+19
+00:04:23,748 --> 00:04:42,893
+What is the probability that the third sale comes on the tenth call? Nine choose two is thirty-six. Zero point two cubed is zero point zero zero eight. Zero point eight to the power seven is about zero point two one zero. The product is about zero point zero six.
+
+20
+00:04:43,193 --> 00:04:53,882
+The centre of the distribution is far to the right, at fifteen calls. We will prove that the mean is r over p, three over zero point two.
+
+21
+00:04:54,882 --> 00:05:15,772
+Theorem. For the geometric distribution, the mean is one over p and the variance one minus p over p squared. In video eight, we only gave the intuition. For the negative binomial distribution, the mean is r over p, and the variance is r times one minus p, over p squared.
+
+22
+00:05:16,072 --> 00:05:23,602
+Let us first prove the geometric case, then we will deduce the general case, by placing r geometric waits end to end.
+
+23
+00:05:24,602 --> 00:05:36,868
+Proof on the board. G is the trial of the first success. We apply the law of total expectation of video thirteen, with the partition given by the first trial, success or failure.
+
+24
+00:05:37,168 --> 00:05:59,163
+With probability p, the first trial is a success, and G equals one. With probability one minus p, it is a failure. We have used one trial, and, by the memorylessness of video eight, the wait starts again from zero. G then equals one plus a copy of G, with mean one plus E of G.
+
+25
+00:05:59,463 --> 00:06:15,748
+We expand. E of G equals p plus one minus p, plus one minus p times E of G. We gather the E of G terms on the left, leaving p times E of G equals one. So E of G is one over p.
+
+26
+00:06:16,048 --> 00:06:22,956
+Same idea for the square. After a failure, G squared equals one plus G, squared.
+
+27
+00:06:23,256 --> 00:06:49,412
+We expand one plus G squared, one plus two G plus G squared, and use linearity from video six with E of G equal to one over p. We gather terms, and we find E of G squared equals two minus p, over p squared. By the shortcut formula of video seven, the variance is two minus p over p squared, minus one over p squared, that is one minus p over p squared. It is proven.
+
+28
+00:06:50,412 --> 00:07:02,994
+Proof on the board. We cut the wait for the r-th success into r pieces. G one is the wait for the first success, G two the wait for the second success after the first one, and so on.
+
+29
+00:07:03,294 --> 00:07:07,358
+The trial of the r-th success is the sum of these r waits.
+
+30
+00:07:07,658 --> 00:07:25,405
+After each success, the following trials are fresh and independent of the previous ones, so each wait follows the same geometric distribution with parameter p. By linearity of the mean, video six, the mean of X is the sum of the r means, r times one over p.
+
+31
+00:07:25,705 --> 00:07:40,143
+The waits involve different trials, so they are independent. By the rule of video eleven, the variance of a sum of independent variables is the sum of the variances, r times one minus p over p squared. It is proven.
+
+32
+00:07:41,143 --> 00:07:49,584
+Worked example. For three sales with p equal to zero point two, the mean is three divided by zero point two, that is fifteen calls.
+
+33
+00:07:49,884 --> 00:07:59,786
+The variance is three times zero point eight, that is two point four, divided by zero point two squared, zero point zero four. We get sixty.
+
+34
+00:08:00,086 --> 00:08:11,245
+The standard deviation is the square root of sixty, about seven point seven five. Andrea should plan for fifteen calls on average, but on some days many more.
+
+35
+00:08:12,245 --> 00:08:27,947
+A common mistake is mixing up the two conventions. In the Exam P tables, the negative binomial distribution often counts the number of failures before the r-th success, written Y. Many then write that its mean is r over p.
+
+36
+00:08:28,247 --> 00:09:04,041
+It is wrong. Y does not count the r successes, so Y equals X minus r, and Y takes the values zero, one, two, and so on. Replacing k by k plus r in the formula, the probability that Y equals k is k plus r minus one choose r minus one, times p to the power r, times one minus p to the power k. The mean is r over p minus r, that is r times one minus p over p. The variance does not change, because subtracting r spreads nothing.
+
+37
+00:09:05,041 --> 00:09:23,862
+Your turn! Lina scores each penalty with probability zero point four, independently of the others. X is the kick of her second goal. Compute the probability that X equals two, the probability that X equals four, then the mean and variance of X. Pause the video.
+
+38
+00:09:32,162 --> 00:10:01,612
+X follows the negative binomial distribution with parameters two and zero point four. For question a, two goals on the first two kicks, zero point four squared, that is zero point one six. For question b, exactly one goal in the first three kicks, then a goal on the fourth. Three choose one is three, times zero point one six, times zero point six squared, zero point three six. We get zero point one seven two eight.
+
+39
+00:10:01,912 --> 00:10:14,492
+For question c, the mean is two over zero point four, that is five kicks. The variance is two times zero point six, over zero point one six, that is seven point five.
+
+40
+00:10:15,492 --> 00:10:33,943
+Exam-style exercise. An adjuster approves each file with probability zero point two five, independently. Y is the number of rejected files before the second approved file. Compute the probability that Y equals three, then the mean and variance of Y. Pause the video.
+
+41
+00:10:42,243 --> 00:11:07,124
+Careful, Y counts failures, this is the Exam P convention. Y equals three means the second success comes on the fifth file. Among the first four, exactly one success, four choose one is four. We multiply by zero point two five squared and by zero point seven five cubed. We get about zero point one zero five five.
+
+42
+00:11:07,424 --> 00:11:26,191
+The mean is r times one minus p over p, two times zero point seven five over zero point two five, that is six rejected files on average. The variance is the same as for the trial number, two times zero point seven five over zero point zero six two five, that is twenty-four.
+
+43
+00:11:27,191 --> 00:11:43,553
+Chapter two. By the end of this chapter, you will be able to use the hypergeometric distribution. Marvette audits five files out of twenty, four of which are fraudulent. She never audits the same file twice. It is a draw without replacement.
+
+44
+00:11:43,853 --> 00:11:58,730
+John points out that the binomial does not fit. After each draw, the share of frauds in the batch changes, so the draws are no longer independent. We need another distribution, the hypergeometric distribution.
+
+45
+00:11:59,730 --> 00:12:21,488
+Definition. A population of N objects contains K marked objects. We draw n objects at random, without replacement, so that all groups of n objects are equally likely. X is the number of marked objects drawn. We say that X follows the hypergeometric distribution with parameters N, K and n.
+
+46
+00:12:21,788 --> 00:12:43,814
+The probability that X equals k is K choose k, times N minus K choose n minus k, divided by N choose n. Put simply, we choose the k marked objects among the K, then the n minus k others among the N minus K unmarked objects, and we divide by the total number of possible groups.
+
+47
+00:12:44,814 --> 00:12:50,215
+Proof on the board. By assumption, all groups of n objects are equally likely.
+
+48
+00:12:50,515 --> 00:12:59,336
+A group is a choice of n objects out of N, without order. By video two, there are N choose n of them.
+
+49
+00:12:59,636 --> 00:13:07,655
+A group is favourable if it contains exactly k marked objects, and so n minus k unmarked objects.
+
+50
+00:13:07,955 --> 00:13:25,263
+We choose the k marked objects among the K, in K choose k ways. For each of these choices, we choose the others among the N minus K unmarked ones, in N minus K choose n minus k ways. By the multiplication rule of video two, we multiply.
+
+51
+00:13:25,563 --> 00:13:35,138
+In the equally likely case, seen in video one, the probability is the number of favourable cases divided by the number of possible cases. It is proven.
+
+52
+00:13:36,138 --> 00:13:56,564
+Worked example. Here, N is twenty, K is four and n is five. First we compute the useful combinations. Twenty choose five is fifteen thousand five hundred and four. Sixteen choose five, four thousand three hundred and sixty-eight. Sixteen choose four, one thousand eight hundred and twenty.
+
+53
+00:13:56,864 --> 00:14:11,284
+No fraud. We take zero frauds out of four, a single way, and the five files among the sixteen honest ones. Four thousand three hundred and sixty-eight over fifteen thousand five hundred and four, about zero point two eight.
+
+54
+00:14:11,584 --> 00:14:28,275
+Exactly one fraud. Four ways to choose the fraud, times one thousand eight hundred and twenty ways to choose the other four files. Over fifteen thousand five hundred and four, about zero point four seven. This answers the first question from the start.
+
+55
+00:14:28,575 --> 00:14:40,896
+And at least one fraud, by the complement, one minus zero point two eight, about zero point seven two. The audit finds at least one fraud nearly three times out of four.
+
+56
+00:14:41,896 --> 00:15:06,102
+Theorem. Let p equal K over N, the share of marked objects. The mean of the hypergeometric distribution is n times p, as for the binomial. Its variance is n times p times one minus p, multiplied by N minus n over N minus one. This last factor, called the finite population correction, is admitted here.
+
+57
+00:15:06,402 --> 00:15:31,039
+Put simply, drawing without replacement does not change the average number of marked objects, but it reduces the spread. The correction factor is less than one, because each object drawn is no longer available, which makes the result more regular. When N is very large compared with n, it is close to one, and we get back the binomial. Let us prove the mean.
+
+58
+00:15:32,039 --> 00:15:46,072
+Proof on the board. For each position j from one to n, we define a variable I j, which equals one if the j-th object drawn is marked, and zero otherwise. It is a Bernoulli variable, seen in video seven.
+
+59
+00:15:46,372 --> 00:15:53,699
+The number of marked objects drawn is the sum of these n indicators, because each marked object drawn adds exactly one.
+
+60
+00:15:53,999 --> 00:16:13,925
+The j-th object drawn can be any of the N objects, and, by the symmetry of a random draw, each with the same probability. So it is marked with probability K over N. The mean of a Bernoulli variable is its probability of success, video seven, so E of I j equals K over N.
+
+61
+00:16:14,225 --> 00:16:26,389
+By linearity of the mean, video six, which remains true even when the variables are dependent, the mean of X is the sum of the n means, n times K over N. It is proven.
+
+62
+00:16:27,389 --> 00:16:40,224
+Worked example. Here is the distribution of the number of frauds Marvette finds. Zero, one, two, three or four frauds. Four frauds in five files is almost impossible.
+
+63
+00:16:40,524 --> 00:16:46,475
+In gold, the bar for exactly one fraud, about zero point four seven, as we computed.
+
+64
+00:16:46,775 --> 00:17:03,178
+The mean is n times K over N, five times four over twenty, that is one fraud on average. The variance is five times zero point two times zero point eight, times fifteen over nineteen, about zero point six three.
+
+65
+00:17:03,478 --> 00:17:20,511
+Let us overlay, in orange, the binomial with parameters five and zero point two, the one for a draw with replacement. Same centre, but the binomial is more spread out. Its variance is zero point eight, versus zero point six three without replacement.
+
+66
+00:17:21,511 --> 00:17:35,813
+A common mistake is using the binomial for a draw without replacement. For exactly one fraud, some compute five choose one, times zero point two, times zero point eight to the power four, about zero point four one.
+
+67
+00:17:36,113 --> 00:17:57,365
+It is wrong, because the binomial assumes independent draws. Without replacement, after one fraud is drawn, only three out of nineteen remain. The right answer is hypergeometric, about zero point four seven. The binomial becomes a good approximation only when the population is very large compared with the sample.
+
+68
+00:17:58,365 --> 00:18:05,806
+Your turn! Which of these four variables follows a hypergeometric distribution? Pause the video.
+
+69
+00:18:14,106 --> 00:18:33,135
+The number of rolls until the third six follows the negative binomial distribution with parameters three and one sixth. The number of sixes in ten rolls follows a binomial distribution, because the rolls are independent. And the number of calls in one hour follows a Poisson distribution.
+
+70
+00:18:33,435 --> 00:18:48,009
+The right answer is B. We draw five cards without replacement from a deck of fifty-two, which contains thirteen hearts. The number of hearts follows the hypergeometric distribution with parameters fifty-two, thirteen and five.
+
+71
+00:18:49,009 --> 00:19:09,280
+Exam-style exercise. A box holds ten smoke detectors, three of which are faulty. We test four of them, without replacement. Compute the probability of finding no faulty one, then of finding exactly two, and finally the average number of faulty detectors tested. Pause the video.
+
+72
+00:19:17,580 --> 00:19:39,927
+The number of faulty ones follows the hypergeometric distribution with parameters ten, three and four. There are ten choose four, that is two hundred and ten possible groups. For question a, the four detectors among the seven good ones, seven choose four is thirty-five. Thirty-five over two hundred and ten, that is one sixth, about zero point one six seven.
+
+73
+00:19:40,227 --> 00:19:59,513
+For question b, two faulty ones out of three, three ways, and two good ones out of seven, twenty-one ways. Sixty-three over two hundred and ten, that is zero point three. For question c, the mean is n times K over N, four times three tenths, that is one point two.
+
+74
+00:20:00,513 --> 00:20:27,521
+Review exercise, this is the question from the start. We audit five files out of twenty, four of which are fraudulent. What is the probability of finding exactly one fraud? Then, each call leads to a sale with probability zero point two. What is the probability that the third sale comes on the tenth call, and how many calls are needed on average for three sales? Pause the video.
+
+75
+00:20:35,821 --> 00:20:53,707
+For question a, a draw without replacement, so the hypergeometric distribution. Four choose one, times sixteen choose four, over twenty choose five. Seven thousand two hundred and eighty over fifteen thousand five hundred and four, about zero point four seven.
+
+76
+00:20:54,007 --> 00:21:16,132
+For question b, the trial of the third success, so the negative binomial distribution. Nine choose two, thirty-six, times zero point two cubed, times zero point eight to the power seven, about zero point zero six. For question c, r over p, three over zero point two, that is fifteen calls on average.
+
+77
+00:21:17,132 --> 00:21:42,861
+Let us sum up. When a Bernoulli trial is repeated until the r-th success, its trial number follows the negative binomial distribution. Its mean is r over p and its variance r times one minus p over p squared, because it is a sum of r independent geometric waits. Watch out for the number-of-failures convention, with mean r times one minus p over p.
+
+78
+00:21:43,161 --> 00:22:02,962
+When we draw n objects without replacement from a population of N objects with K marked, the number of marked objects follows the hypergeometric distribution. Its mean is n times K over N, like the binomial, but its variance is reduced by the factor N minus n over N minus one.
+
+79
+00:22:03,962 --> 00:22:14,890
+Key takeaway, to wait for the r-th success, use the negative binomial distribution, and to count marked objects in a draw without replacement, the hypergeometric distribution.
+
+80
+00:22:15,190 --> 00:22:36,790
+Now here is your question. A batch of ten files contains two fraudulent files. We audit three of them at random. What is the probability of finding no fraud at all? Tell us in the comments! If this episode helped you, like the video, share it and subscribe to follow the probability path.
+
+81
+00:22:37,090 --> 00:22:52,412
+Thanks for watching this episode, and well done for making it to the end! In the next video, we go back to continuous variables, with the gamma distribution, which adds up exponential waits, and the beta distribution. Thank you for watching, and see you very soon!
