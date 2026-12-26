@@ -1,0 +1,142 @@
+# Séance 03 du module E7.01 (Macros et VBA), Parcours Excel (25/12/2026).
+# Suit la leçon 3 du Niveau 7 du dépôt Actu-Basics-Excel (video-production/level-7/N7-macros/), avec des questions neuves sur le classeur des contrats du Niveau 7.
+# Exemple fictif : Actu-Basics Assurance, une entreprise fictive. Les chiffres sont recalculés par tests/test_parcours_seances.py.
+id: xl-7-01/s03
+module: xl-7-01
+titre: Lire le code dans l'éditeur
+en: Read the code in the editor
+duree: 15
+etapes:
+- type: rappel
+  titre: Le rappel
+  minutes: 6
+  blocs:
+  - p: '<b>Définition.</b> Le raccourci <b>Alt + F11</b> ouvre l''<b>éditeur Visual Basic</b>, où le code est rangé dans des <b>modules</b>. Une macro est une <b>procédure</b> : elle commence par <code>Sub</code> suivi de son nom et se termine par <code>End Sub</code>. Entre les deux, chaque ligne est une <b>instruction</b>, lue de haut en bas. Une instruction suit souvent le modèle objet, point, propriété, signe égal, nouvelle valeur : <code>Range("A1").Font.Bold = True</code>.'
+  - p: 'En clair : on lit une instruction de gauche à droite, « dans la cellule A1, la police, en gras : vrai ». L''apostrophe commence un <b>commentaire</b>, qu''Excel n''exécute pas. <b>F8</b> exécute la macro pas à pas, une ligne à la fois. Le code s''écrit en anglais : <code>True</code>, jamais « Vrai ».'
+  - p: '<b>Exemple.</b> La procédure <code>Titre</code> a un commentaire et trois instructions : elle écrit « Contrats 2026 » en A1, la met en gras et en taille 14.'
+  - note: 'Erreur fréquente : écrire <code>= Vrai</code> au lieu de <code>= True</code>. Visual Basic pour Applications ne connaît que les mots anglais ; « Vrai » est lu comme une variable vide, et rien ne se passe.'
+  - sources:
+    - titre: Parcours Excel, Niveau 7, leçon 3. Lire le code dans l'éditeur
+      detail: Vidéo et fiche-résumé du Niveau 7, Les macros
+- type: quiz
+  titre: Vérifie
+  minutes: 3
+  intro: Quatre questions. Réponds sans relire le rappel.
+  questions:
+  - q: Quel raccourci ouvre l'éditeur Visual Basic ?
+    options:
+    - Alt + F11
+    - Ctrl + F11
+    - F8
+    reponse: 0
+    pourquoi:
+      rappel: Alt + F11 ouvre et ferme l'éditeur.
+      formule: \text{Alt} + \text{F11}
+      exemple: Le code de la macro est dans le dossier Modules, souvent Module1.
+      piege: F8 exécute pas à pas, une fois dans l'éditeur ; Ctrl + F11 n'ouvre pas l'éditeur.
+  - q: Dans la procédure <code>Titre</code> (Sub, un commentaire, trois lignes de code, End Sub), combien d'instructions sont exécutées ?
+    options:
+    - '3'
+    - '6'
+    - '4'
+    reponse: 0
+    pourquoi:
+      rappel: Sub et End Sub encadrent la procédure ; le commentaire n'est pas exécuté.
+      formule: 6 - 2 - 1 = 3
+      exemple: 'Les trois instructions : la valeur de A1, le gras, la taille.'
+      piege: 6 compte toutes les lignes ; 4 compte le commentaire.
+  - q: Que fait <code>Range("A1").Font.Size = 14</code> ?
+    options:
+    - Met le texte de A1 en taille 14
+    - Écrit 14 dans A1
+    - Agrandit la colonne A
+    reponse: 0
+    pourquoi:
+      rappel: Objet Range("A1"), propriété Font.Size, nouvelle valeur 14.
+      formule: \text{objet . propriété} = \text{valeur}
+      exemple: Pour écrire 14 dans la cellule, ce serait <code>Range("A1").Value = 14</code>.
+      piege: La largeur d'une colonne est une autre propriété, ColumnWidth.
+  - q: Tu lis <code>Range("A1").Font.Bold = Vrai</code>. Que se passe-t-il ?
+    options:
+    - 'Rien : il faut écrire True'
+    - A1 passe en gras
+    - Excel traduit tout seul
+    reponse: 0
+    pourquoi:
+      rappel: Le code s'écrit avec les mots anglais du langage.
+      formule: \text{Vrai} \ne \text{True}
+      exemple: Corrigée en <code>= True</code>, la ligne met A1 en gras.
+      piege: Excel ne traduit pas le code ; « Vrai » est une variable vide.
+- type: calcul
+  titre: À la main
+  minutes: 5
+  intro: 'Actu-Basics Assurance, une entreprise fictive, garde dans Module1 les deux procédures ci-dessous, ligne par ligne. Donne : (1) le nombre d''instructions exécutées par <code>Titre</code> ; (2) la taille de police donnée à A1 ; (3) le nombre d''instructions exécutées par <code>MiseEnForme2</code> ; (4) le nombre de commentaires dans les deux procédures ; (5) le nombre d''appuis sur F8 pour exécuter <code>Titre</code> pas à pas, de la ligne Sub à End Sub comprises (F8 s''arrête aussi sur Sub et End Sub, et saute les commentaires).'
+  donnees:
+    entetes:
+    - Ligne
+    - Code
+    lignes:
+    - - '1'
+      - Sub Titre()
+    - - '2'
+      - ''' Titre de la feuille'
+    - - '3'
+      - Range("A1").Value = "Contrats 2026"
+    - - '4'
+      - Range("A1").Font.Bold = True
+    - - '5'
+      - Range("A1").Font.Size = 14
+    - - '6'
+      - End Sub
+    - - '7'
+      - Sub MiseEnForme2()
+    - - '8'
+      - ''' En-têtes en gras, colonnes ajustées'
+    - - '9'
+      - Range("A1:C1").Font.Bold = True
+    - - '10'
+      - Columns("A:C").AutoFit
+    - - '11'
+      - End Sub
+  champs:
+  - cle: titre
+    libelle: (1) Instructions de Titre
+    valeur: 3
+    tolerance: 0.5
+  - cle: taille
+    libelle: (2) Taille de police
+    valeur: 14
+    tolerance: 0.5
+  - cle: mef2
+    libelle: (3) Instructions de MiseEnForme2
+    valeur: 2
+    tolerance: 0.5
+  - cle: commentaires
+    libelle: (4) Commentaires
+    valeur: 2
+    tolerance: 0.5
+  - cle: f8
+    libelle: (5) Appuis sur F8
+    valeur: 5
+    tolerance: 0.5
+  solution: |-
+    Les lignes 2 et 8 commencent par une apostrophe : ce sont des commentaires.
+
+    (1) lignes 3, 4 et 5 : $3$. $\quad$ (2) $14$. $\quad$ (3) lignes 9 et 10 : $2$. $\quad$ (4) $2$. $\quad$ (5) Sub, les trois instructions, End Sub : $1 + 3 + 1 = 5$.
+- type: vocabulaire
+  titre: Vocabulaire anglais
+  minutes: 1
+  intro: 'Clique sur une carte : le terme anglais et une phrase d''entretien d''embauche.'
+  cartes:
+  - - Éditeur Visual Basic
+    - Visual Basic Editor
+    - I open the Visual Basic Editor with Alt plus F11.
+  - - Procédure
+    - procedure
+    - Each macro is a Sub procedure in a module.
+  - - Commentaire
+    - comment
+    - I add a comment above each block of code.
+  - - Pas à pas
+    - Step Into
+    - I press F8 to step into the code line by line.

@@ -1,0 +1,103 @@
+# English texts for session E7.01.05. Numbers, answers and tests live in contenus/excel/xl-7-01/s05.yaml.
+titre: Loops and conditions
+etapes:
+- titre: The recap
+  blocs:
+  - p: '<b>Definition.</b> A <b>loop</b> <code>For i = 2 To 6</code> … <code>Next i</code> repeats the statements: the variable <code>i</code> takes the values 2, 3, 4, 5 and 6. A <b>condition</b> <code>If</code> … <code>Then</code> … <code>Else</code> … <code>End If</code> chooses between two paths: the Then part if the condition is true, otherwise the Else part. Inside a loop, <code>Cells(i, 3)</code> points to a different cell at each pass.'
+  - p: 'In plain words: the line <code>lastRow = Cells(Rows.Count, 1).End(xlUp).Row</code> finds the last filled row of column A; with <code>For i = 2 To lastRow</code>, the macro adapts to the month''s number of policies.'
+  - p: '<b>Example.</b> A 12% commission if the premium reaches €1,500, otherwise 10%: for P-402, €2,400 ≥ €1,500, so $2{,}400 \times 0.12 = 288$ €; for P-401, $1{,}200 \times 0.1 = 120$ €.'
+  - note: 'Common mistake: hard-coding <code>For i = 2 To 6</code>. Next month, with a sixth policy in row 7, the loop stops before it; compute the last row.'
+  - sources:
+    - titre: Excel path, Level 7, lesson 5. Loops and conditions
+      detail: Video and summary sheet of Level 7, Macros
+- titre: Check
+  intro: Four questions. Answer without rereading the recap.
+  questions:
+  - q: How many passes does <code>For i = 2 To 7</code> make?
+    options:
+    - '6'
+    - '5'
+    - '7'
+    pourquoi:
+      rappel: Count the values from 2 to 7 inclusive.
+      exemple: i is 2, 3, 4, 5, 6, then 7.
+      piege: 5 forgets one end; 7 counts from 1.
+  - q: Premium of €1,500 with <code>If premium &gt;= 1500 Then</code> 12% <code>Else</code> 10%. Commission?
+    options:
+    - €180
+    - €150
+    - €1,800
+    pourquoi:
+      rappel: '“Greater than or equal” includes 1,500: the Then part applies.'
+      exemple: P-408, in February, is in this case.
+      piege: €150 applies 10% as if 1,500 missed the threshold; €1,800 moves the decimal point.
+  - q: Sheet of 6 policies in rows 2 to 7. What is <code>lastRow = Cells(Rows.Count, 1).End(xlUp).Row</code>?
+    options:
+    - '7'
+    - '6'
+    - '1'
+    pourquoi:
+      rappel: The line goes up from the bottom of column A to the last filled cell.
+      exemple: With 5 policies, it would be 6.
+      piege: 6 is the number of policies, not the row; 1 is the header row.
+  - q: The macro <code>Classify</code> writes “Large” if the premium reaches €1,500, otherwise “Small”. Out of the 6 policies, how many “Large”?
+    options:
+    - '3'
+    - '2'
+    - '4'
+    pourquoi:
+      rappel: Each row of the loop is tested.
+      exemple: P-402, P-404 and P-406 are “Large”.
+      piege: 2 forgets P-406, added in row 7; 4 counts 1,200 as large.
+- titre: By hand
+  intro: 'Actu-Basics Insurance, a fictitious company, has the sheet of 6 policies below (rows 2 to 7). Give: (1) the value of <code>lastRow</code>; (2) the number of passes of <code>For i = 2 To lastRow</code>; (3) the total of commissions from <code>Commissions</code>, 10% on rows 2 to 6 only; (4) the total of commissions from <code>Commissions3</code>, 12% if the premium reaches €1,500, otherwise 10%, on every row; (5) the number of “Large” policies written by <code>Classify</code> (threshold €1,500).'
+  donnees:
+    entetes:
+    - Row
+    - A · Policy
+    - B · Region
+    - C · Premium (€)
+    - D · Commission (€)
+    lignes:
+    - - '2'
+      - P-401
+      - North
+      - 1,200
+      - ''
+    - - '3'
+      - P-402
+      - South
+      - 2,400
+      - ''
+    - - '4'
+      - P-403
+      - East
+      - '800'
+      - ''
+    - - '5'
+      - P-404
+      - North
+      - 1,600
+      - ''
+    - - '6'
+      - P-405
+      - South
+      - 1,000
+      - ''
+    - - '7'
+      - P-406
+      - East
+      - 2,000
+      - ''
+  champs:
+  - libelle: (1) lastRow
+  - libelle: (2) Passes
+  - libelle: (3) Commissions at 10%
+  - libelle: (4) Commissions3
+  - libelle: (5) Large policies
+  solution: |-
+    The last filled row of column A is row 7.
+
+    (1) $7$. $\quad$ (2) $7 - 2 + 1 = 6$. $\quad$ (3) $120 + 240 + 80 + 160 + 100 = 700$ €. $\quad$ (4) $120 + 288 + 80 + 192 + 100 + 240 = 1{,}020$ €. $\quad$ (5) P-402, P-404 and P-406: $3$.
+- titre: Vocabulary
+  intro: 'Tap a card: the French term and a job-interview sentence.'

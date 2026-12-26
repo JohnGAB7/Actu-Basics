@@ -132,8 +132,8 @@ def _verifier_fichiers(fichiers: Any, label: str) -> list[str]:
             nom = f.get(key)
             if key == "fichier_en" and nom is None:
                 continue
-            if not (isinstance(nom, str) and re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]*\.(xlsx|csv|pdf)", nom)):
-                errors.append(f"{lab}: « {key} » doit être un nom de fichier .xlsx, .csv ou .pdf.")
+            if not (isinstance(nom, str) and re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]*\.(xlsx|csv|pdf|bas)", nom)):
+                errors.append(f"{lab}: « {key} » doit être un nom de fichier .xlsx, .csv, .pdf ou .bas.")
             elif not ((dossier / nom).is_file() or nom in _fichiers_externes(dossier)):
                 errors.append(f"{lab}: {nom} est absent de fichiers/ et de fichiers/sources.yaml.")
     return errors

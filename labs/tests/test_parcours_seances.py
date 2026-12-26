@@ -1468,3 +1468,45 @@ def test_a3_s03_fiche_chiffres():
     assert round(1 + 0.98 / 1.04 + 0.95 / 1.04 ** 2, 4) == 2.8206 and round(100 * (1 + 0.98 / 1.04 + 0.95 / 1.04 ** 2), 2) == 282.06
     assert round(1 - 0.04 / 1.04 * 15, 4) == 0.4231
     assert round(A0, 7) == 0.8774225 and round(A20, 7) == 0.7713677 and round(A20 - A0 ** 2, 7) == 0.0014975
+
+
+# --- E7.01 Les macros : réponses recalculées depuis les feuilles servies (contenus/excel/fichiers/n7-*.csv),
+# avec la règle des macros du module n7-macros.bas (12 % dès 1 500 €, sinon 10 %).
+def _xl7_feuille(nom):
+    import csv
+    with open(c.RACINE / "contenus" / "excel" / "fichiers" / nom, encoding="utf-8-sig", newline="") as f:
+        t = list(csv.reader(f, delimiter=";"))
+    return [(r[0], r[1], int(r[2])) for r in t[1:] if r]
+
+
+def _xl7_comm(p):
+    return round(p * (0.12 if p >= 1500 else 0.1))
+
+
+def _xl7_valeurs(sid):
+    return {ch["cle"]: ch["valeur"] for ch in _etape("excel", f"xl-7-01/{sid}", "calcul")["champs"]}
+
+
+def test_excel_7_01_module_bas_contient_les_macros_citees():
+    code = (c.RACINE / "contenus" / "excel" / "fichiers" / "n7-macros.bas").read_bytes().decode("cp1252")
+    for nom in ("MiseEnForme", "VerifierIci", "Titre", "MiseEnForme2", "Commission1", "TotalNord", "TotalPrimes",
+                "Commissions3", "TotalSud", "Classer", "RapportMensuel", "Effacer"):
+        assert f"Sub {nom}()" in code, nom
+    assert "0.12" in code and ">= 1500" in code
+
+
+def test_excel_7_01_calculs():
+    t5, t6, fev = _xl7_feuille("n7-contrats.csv"), _xl7_feuille("n7-contrats-6.csv"), _xl7_feuille("n7-fevrier.csv")
+    assert _xl7_valeurs("s01")["total"] == sum(p for *_, p in t5) and _xl7_valeurs("s01")["ligne"] == len(t5) + 2
+    v4 = _xl7_valeurs("s04")
+    assert v4["commission1"] == t5[0][2] // 10 and v4["c4"] == t5[2][2] // 10
+    assert v4["nord"] == t5[0][2] + t5[3][2] and v4["sud"] == t5[1][2] + t5[4][2]
+    v5 = _xl7_valeurs("s05")
+    assert v5["derniere"] == len(t6) + 1 and v5["tours"] == len(t6)
+    assert v5["comm10"] == sum(p // 10 for *_, p in t5) and v5["comm3"] == sum(_xl7_comm(p) for *_, p in t6)
+    assert v5["gros"] == sum(1 for *_, p in t6 if p >= 1500)
+    v6 = _xl7_valeurs("s06")
+    assert v6["total"] == sum(_xl7_comm(p) for *_, p in t6) == 1020
+    assert v6["p402"] == _xl7_comm(t6[1][2]) and v6["p406"] == _xl7_comm(t6[5][2]) and v6["effacees"] == len(t6)
+    q = _etape("excel", "xl-7-01/s06", "quiz")["questions"][3]
+    assert q["options"][q["reponse"]] == f"{sum(_xl7_comm(p) for *_, p in fev)} €"

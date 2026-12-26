@@ -1,0 +1,105 @@
+# English texts for session E7.01.06. Numbers, answers and tests live in contenus/excel/xl-7-01/s06.yaml.
+titre: Button and security
+etapes:
+- titre: The recap
+  blocs:
+  - p: <b>Definition.</b> To run a macro in one click, you draw a shape (Insert, Shapes), then right-click the shape, <b>Assign Macro</b> <i>(Affecter une macro)</i>. When you open an .xlsm workbook, a <b>yellow bar</b> says macros are disabled, with the <b>Enable Content</b> button <i>(Activer le contenu)</i>. For a file from the Internet, a <b>red bar</b> says macros are blocked.
+  - p: 'In plain words: enable content only for a trusted source, because a macro can do anything on the computer. And <b>Ctrl + Z does not undo a macro</b>: save the workbook before running it.'
+  - p: <b>Example.</b> The project <code>MonthlyReport</code> makes the headers bold, computes each commission (12% from €1,500, otherwise 10%), then shows the total with MsgBox; it is assigned to a “Report” button.
+  - note: 'Common mistake: enabling the macros of an unknown attachment “to see”. It is the classic way in for viruses; on this site, the macro module is given as text (.bas), and you import it yourself after reading it.'
+  - sources:
+    - titre: Excel path, Level 7, lesson 6. Button and security
+      detail: Video and summary sheet of Level 7, Macros
+- titre: Check
+  intro: Four questions. Answer without rereading the recap.
+  questions:
+  - q: How do you run a macro in one click from the sheet?
+    options:
+    - Shape, right-click, Assign Macro
+    - Ctrl + Z
+    - Data tab, Refresh
+    pourquoi:
+      rappel: A shape assigned to a macro becomes a button.
+      exemple: The “Report” button runs <code>MonthlyReport</code>.
+      piege: Ctrl + Z undoes an action; Refresh is for queries and PivotTables.
+      formule: \text{shape} \to \text{macro}
+  - q: An unknown attachment shows the yellow bar “Enable Content”. What do you do?
+    options:
+    - I do not enable it
+    - I enable it to see
+    - I enable it then close quickly
+    pourquoi:
+      rappel: Enable content only for a trusted source.
+      exemple: For the team's workbook, sent by a known colleague, you may enable it.
+      piege: A macro acts as soon as it runs; closing quickly protects nothing.
+      formule: \text{unknown} \Rightarrow \text{no}
+  - q: You are about to run <code>ClearAll</code>, which empties <code>D2:D7</code>. What do you do first?
+    options:
+    - I save the workbook
+    - Nothing, Ctrl + Z will do
+    - I close Excel
+    pourquoi:
+      rappel: Ctrl + Z does not undo a macro.
+      exemple: If the result is wrong, you reopen the saved version.
+      piege: After a macro, the undo list is empty.
+  - q: '<code>MonthlyReport</code> on the February sheet: P-406 (€2,000), P-407 (€900), P-408 (€1,500). Total of commissions?'
+    options:
+    - €510
+    - €440
+    - €528
+    pourquoi:
+      rappel: 12% from €1,500, otherwise 10%.
+      exemple: 'P-406: €240; P-407: €90; P-408: €180.'
+      piege: €440 applies 10% everywhere; €528 applies 12% everywhere.
+- titre: By hand
+  intro: 'Level project. Actu-Basics Insurance, a fictitious company, runs <code>MonthlyReport</code> on the sheet of 6 policies below: headers <code>A1:D1</code> in bold, then for each row a 12% commission if the premium reaches €1,500, otherwise 10%, then the total with MsgBox. Give: (1) the number of cells made bold; (2) the commission of P-402; (3) the commission of P-406; (4) the total shown; (5) the number of cells then emptied by <code>ClearAll</code> (<code>D2:D7</code>).'
+  donnees:
+    entetes:
+    - Row
+    - A · Policy
+    - B · Region
+    - C · Premium (€)
+    - D · Commission (€)
+    lignes:
+    - - '2'
+      - P-401
+      - North
+      - 1,200
+      - ''
+    - - '3'
+      - P-402
+      - South
+      - 2,400
+      - ''
+    - - '4'
+      - P-403
+      - East
+      - '800'
+      - ''
+    - - '5'
+      - P-404
+      - North
+      - 1,600
+      - ''
+    - - '6'
+      - P-405
+      - South
+      - 1,000
+      - ''
+    - - '7'
+      - P-406
+      - East
+      - 2,000
+      - ''
+  champs:
+  - libelle: (1) Bold cells
+  - libelle: (2) Commission of P-402
+  - libelle: (3) Commission of P-406
+  - libelle: (4) Total shown
+  - libelle: (5) Cells emptied
+  solution: |-
+    Commissions, row by row: $120$, $288$, $80$, $192$, $100$ and $240$ €.
+
+    (1) A, B, C and D: $4$. $\quad$ (2) $2{,}400 \times 0.12 = 288$ €. $\quad$ (3) $2{,}000 \times 0.12 = 240$ €. $\quad$ (4) $120 + 288 + 80 + 192 + 100 + 240 = 1{,}020$ €. $\quad$ (5) rows 2 to 7: $6$.
+- titre: Vocabulary
+  intro: 'Tap a card: the French term and a job-interview sentence.'
