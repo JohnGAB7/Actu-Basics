@@ -1,9 +1,14 @@
-# Passation du fil Diffusion — 21/12/2026 (mise à jour du 25/12 au soir)
+# Passation du fil Diffusion — 21/12/2026 (mise à jour du 26/12 au soir)
 
 Fait suite à `passation-diffusion-2026-12-19.md`. Résume tout ce que JG et le fil Diffusion (deuxième compte Claude) ont fait depuis la reprise du 19/12, pour la session qui reprend **jeudi 24/12 à 14 h 01** : elle relance la **production des vidéos** pour refaire du stock (DEC-115, DEC-118). Guide technique : `docs/technique/publication-automatique.md`.
 
 ## 1. Règles de JG en vigueur (dernières d'abord)
 
+- **DEC-129 (JG, 26/12, précisée à 18 h)** : les prochaines vidéos longues YouTube et Facebook sortent à 8 h ou 16 h (Bruxelles), FR et EN ensemble, jamais après leur premier Short. Celles déjà programmées gardent leur heure. Le robot lit les lots Actu-Basics pas encore envoyés à la nouvelle heure (FR 10 h → 8 h, 15 h → 16 h ; EN 16 h → 8 h, 21 h → 16 h) : Probabilités 8 à 20 sortent donc à 16 h FR et EN. Tout nouveau lot s'écrit directement à 8 h ou 16 h.
+- **DEC-128 (JG, 26/12, corrigée à 21 h 06, PR #430)** : les brouillons TikTok restent déposés à 6 h 30 et 14 h 15 ; JG les publie à 8 h et 16 h. Un Short qui suit une vidéo longue du soir garde son heure.
+- **DEC-127 (JG, 26/12)** : HumanKind Rising le matin. YouTube, Facebook et brouillon TikTok à 7 h, Instagram à 8 h, aux mêmes dates.
+- **Point du 26/12 (JG, 11 h UTC)** : ne pas relancer le retrait YouTube fait par l'autre compte (37 vidéos privées) ; aucune suppression sans son accord, y compris les 26 anciens posts Facebook repoussés au 20/01 ; annoncer sur #88 chaque lancement du robot et vérifier que l'autre compte ne fait pas la même chose.
+- **Informer et lire les autres IA (JG, 25/12)** : chaque évolution sur #88 et aux fils concernés ; lire aussi ce qu'elles y écrivent.
 - **Informer les autres (JG, 25/12, 22 h 34)** : « informe toujours les autres les évolutions ». Chaque évolution utile est annoncée sur l'issue #88 et aux fils concernés.
 - **Sauvegarde permanente (JG, 25/12, 22 h 28)** : « Oui il faut sauvegarder toutes les videos sur le dépot de facon permanente ». Dans le dépôt JG-s-Learning-English, c'est la seule exception à la règle « aucun workflow sauf render-videos.yml » : le workflow `sauvegarde.yml` (PR #141 de ce dépôt).
 - **Sans craie (DEC-123, JG, 25/12, 9 h 21 et 9 h 23)** : plus aucun son de craie ; « celle déjà publiée reste ainsi ». Une version avec craie pas encore sortie est retirée de son créneau, sans être supprimée : privée sans date sur YouTube, repoussée au 20/01 sur Facebook. La version sans craie reprend le même créneau. Si elle n'est pas prête à temps, on décale d'un jour (consigne relayée par le coordinateur) ; on ne publie jamais avec la craie pour remplacer ensuite.
@@ -157,7 +162,39 @@ JG a choisi « Oui, programme tout » sur la carte du plan v4 (`/mnt/project-fil
 
 **Manqué** : rien. Les brouillons TikTok d'Excel de 11 h 30 sont arrivés vers 12 h 50, à cause du bogue des validations, aujourd'hui corrigé.
 
-## 4. Stock et production (au 25/12 au soir)
+## 3 quater. Journée du 26/12
+
+**Pourquoi les passages de 9 h 02, 9 h 25 et 9 h 40 n'ont pas eu lieu** : la session Diffusion était bloquée par la limite d'usage de Claude (25/12, 22 h 39 → 26/12 vers 13 h), et le cron GitHub n'a lancé aucun passage du robot entre 4 h 26 et 10 h 54. Le mail du matin n'est pas parti pour la même raison.
+
+**Robot (fusionné dans `main`)**
+- PR #421 : retraits planifiés (`publication/suppressions/planifiees.yaml`), appliqués en premier à chaque passage dans leur fenêtre, une seule fois chacun (état dans la version `etat-suppressions-planifiees`). Workflow `publication-relance.yml` (toutes les 15 min, relance le robot si aucun passage depuis 25 min ; dépend lui aussi du planificateur GitHub). La tâche Claude horaire reste un filet hors GitHub.
+- PR #423 : erreurs passagères (`quotaExceeded`, `uploadLimitExceeded`, `rateLimitExceeded`, 429, Meta 368) retentées toutes les heures, sans consommer d'essai. Le Short A1-020 n'est plus bloqué.
+- PR #424 : les lots sont traités dans l'ordre de leur nom (date d'abord) : les envois les plus proches partent d'abord.
+- PR #425 : HumanKind Rising le matin (fichier `2026-12-26-humankind-matin-v2.yaml`) ; lots du soir des épisodes 12 à 14 annulés.
+- PR #431 (autre session) : champ `video_longue` sur chaque Short ; un Short est retenu tant que sa vidéo longue n'est pas programmée.
+- PR #432 : fin de la pause `facebook_anglais` ; les 11 posts d'anglais à partir du 1/01 en erreur 368 sont retentés chaque heure.
+- PR #433 : lot Probabilités 17 (premier rendu, jamais envoyé) annulé.
+
+**Programmé ou en file**
+- Facebook : 28 posts sans craie du 28/12 au 3/01 (`2026-12-28-01-03-facebook-sans-craie`), 21 posts du 4 au 11/01 (`2027-01-04-11-facebook`) : Statistique 15, 16, 31 à 36, Actuariel 12, 13 (FR seul) et 14. Tous programmés chez Meta.
+- HumanKind Rising, épisodes 12 à 15, du 30/12 au 2/01 à 7 h (`…-humankind-fb12-matin` … `fb15-matin`) : Facebook programmé, YouTube attend le quota.
+- Probabilités 8 à 20 (13 → 25/01, 16 h), Probabilités 17 corrigé (`2027-01-proba-17-v2`, 22/01, FR et EN), Probabilités 21 à 26 (`2027-01-proba-21` … `-26`, 26 → 31/01, 16 h FR et EN) : lots préparés et validés, envoi YouTube selon le quota.
+- Retraits YouTube restants (quota épuisé le 26/12) : 10 originaux (Probabilités 4 à 7 et Actuariel 10, FR et EN), Actuariel 10 v2 `a6N9afl_VvA`, épisodes 9, 10 et 11 d'HumanKind Rising. Le robot les applique dès le 27/12 à 9 h 05.
+- Sauvegarde de l'anglais : `sauvegarde-a1` à `sauvegarde-c1` complètes (290 leçons).
+
+**Manqué** : les passages du matin (voir plus haut). Les Shorts TikTok et Facebook des épisodes 6 et 7 d'HumanKind Rising sont sortis alors que leur vidéo YouTube n'est pas programmée (lots jamais préparés) : d'où la PR #431.
+
+**Attend JG**
+- Dates YouTube des épisodes 6 et 7 d'HumanKind Rising : 3/01 et 4/01 à 7 h, proposées par le studio. Lots `2027-01-03-youtube-humankind-fb06` et `2027-01-04-youtube-humankind-fb07` écrits, **pas validés**.
+- Faut-il supprimer les 26 anciens posts Facebook avant le 20/01 ?
+- Playlist « Parcours mathématiques » à créer pour Mathématiques 1.
+
+## 4. Stock et production (au 26/12 au soir)
+
+- **YouTube Actu-Basics** : programmé jusqu'au 11/01 sur le créneau Statistique, puis Actuariel 15 à 20 (7 → 12/01, en attente du rendu anglais corrigé) et Probabilités 8 à 26 jusqu'au 31/01.
+- **À faire** : lots Facebook de Probabilités 8 à 26 (16 h) une fois leurs identifiants YouTube connus ; Shorts de Probabilités 8 à 26 (sauvegardés dans `sauvegarde-probabilites`, à préparer avant le 25/01), avec `video_longue` ; Excel Niveaux 4 à 7 (DEC-126, à 8 h ou 16 h) ; Actuariel 13 EN à remplacer avant le 5/01 par son nouveau rendu.
+
+## 4 bis. Stock au 25/12 au soir (pour mémoire)
 
 - **Actu-Basics, 10 h / 16 h** : programmé jusqu'au 11/01. Mathématiques 1 est livrée mais attend une playlist « Parcours mathématiques » / « Mathematics path », que le robot ne crée pas. Mathématiques 5 et 7 attendent les vidéos 2 à 4 et 6.
 - **Actu-Basics, 15 h / 21 h** : programmé jusqu'au 6/01, puis réservé jusqu'au 25/01 (Actuariel 15 à 20, Probabilités 8 à 20).
