@@ -202,11 +202,18 @@ def test_tiktok_depose_bien_avant():
     matin, soir = P(), P()
     matin.quand = dt.datetime(2026, 12, 20, 11, 30, tzinfo=bx)
     soir.quand = dt.datetime(2026, 12, 20, 17, 30, tzinfo=bx)
-    assert L.depot_tiktok(matin.quand).hour == 6 and L.depot_tiktok(soir.quand).hour == 14
-    assert L.action(matin, dt.datetime(2026, 12, 20, 6, 0, tzinfo=bx)) == "attendre"
-    assert L.action(matin, dt.datetime(2026, 12, 20, 6, 40, tzinfo=bx)) == "publier"
-    assert L.action(soir, dt.datetime(2026, 12, 20, 13, 36, tzinfo=bx)) == "attendre"
-    assert L.action(soir, dt.datetime(2026, 12, 20, 14, 20, tzinfo=bx)) == "publier"
+    assert L.depot_tiktok(matin.quand).hour == 7 and L.depot_tiktok(soir.quand).hour == 14
+    assert L.depot_tiktok(soir.quand).minute == 30
+    assert L.action(matin, dt.datetime(2026, 12, 20, 6, 40, tzinfo=bx)) == "attendre"
+    assert L.action(matin, dt.datetime(2026, 12, 20, 7, 5, tzinfo=bx)) == "publier"
+    assert L.action(soir, dt.datetime(2026, 12, 20, 14, 20, tzinfo=bx)) == "attendre"
+    assert L.action(soir, dt.datetime(2026, 12, 20, 14, 35, tzinfo=bx)) == "publier"
+    # Sortie à 8 h (nouveau créneau) : dépôt à 7 h ; sortie à 16 h : dépôt à 14 h 30.
+    assert L.depot_tiktok(dt.datetime(2026, 12, 27, 8, 0, tzinfo=bx)).hour == 7
+    assert L.depot_tiktok(dt.datetime(2026, 12, 27, 16, 0, tzinfo=bx)).strftime("%H:%M") == "14:30"
+    assert L.publication_tiktok(matin.quand).strftime("%H:%M") == "08:00"
+    assert L.publication_tiktok(soir.quand).strftime("%H:%M") == "16:00"
+    assert L.publication_tiktok(dt.datetime(2026, 12, 27, 20, 0, tzinfo=bx)).strftime("%H:%M") == "20:00"
     assert L.action(soir, dt.datetime(2026, 12, 20, 19, 0, tzinfo=bx)) == "publier"
     assert L.action(soir, dt.datetime(2026, 12, 20, 20, 0, tzinfo=bx)) == "manquee"
 

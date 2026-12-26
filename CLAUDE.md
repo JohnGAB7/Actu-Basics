@@ -140,3 +140,5 @@ Vertical le soir et Instagram (DEC-116, JG, 20/12/2026) : la vidéo longue qui s
 Sauvegarde des vidéos (DEC-125, JG, 25/12/2026) : le workflow « Sauvegarder les vidéos » copie à la fin de chaque rendu (et quatre fois par jour en rattrapage) le dernier rendu de chaque vidéo et de ses Shorts dans des versions GitHub en brouillon `sauvegarde-<parcours>` ; ne jamais les publier ni les supprimer. Mode d'emploi : `outils/sauvegarde/LISEZMOI.md`.
 
 Excel en continu (DEC-126, JG, 26/12/2026) : chaque niveau d'Excel sort sur YouTube et Facebook dès la fin des Shorts du niveau précédent, sans attendre le lundi ; son premier Short sort le soir même, après la vidéo longue française, puis deux par jour dans l'ordre.
+
+Heures des Shorts (DEC-128, JG, 26/12/2026) : dès le 27/12, les Shorts sont publiés à 8 h et à 16 h (Bruxelles), avec des brouillons TikTok déposés à 7 h et à 14 h 30 ; un Short qui suit une vidéo longue du soir garde son heure (jamais avant sa vidéo longue).
