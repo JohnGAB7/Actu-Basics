@@ -35,7 +35,7 @@ Chapitres :
 1:27 Chapitre 1 : la loi géométrique
 1:55 Définition : loi géométrique
 2:40 Exemple 1.1 : le premier six
-3:31 Démonstration : P(X > k) et somme égale à 1
+3:31 Démonstration : P(X ＞ k) et somme égale à 1
 4:29 Théorème : espérance et variance
 5:05 Exemple 1.2 : attendre le six
 5:33 Propriété : absence de mémoire, démontrée

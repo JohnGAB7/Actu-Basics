@@ -42,7 +42,7 @@ Chapters:
 6:38 Exercise 1.2 · exam style
 7:40 Chapter 2: the exponential distribution
 8:08 Definition: exponential distribution
-8:43 Proof: the tail P(X > t)
+8:43 Proof: the tail P(X ＞ t)
 9:29 Example 2.1: more than ten minutes
 10:22 Property: memorylessness, proven
 11:16 Link with Poisson: waiting for the first event

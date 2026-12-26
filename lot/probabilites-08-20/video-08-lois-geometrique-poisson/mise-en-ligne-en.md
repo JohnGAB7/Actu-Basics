@@ -35,7 +35,7 @@ Chapters:
 1:24 Chapter 1: the geometric distribution
 1:52 Definition: geometric distribution
 2:43 Example 1.1: the first six
-3:34 Proof: P(X > k) and a total of 1
+3:34 Proof: P(X ＞ k) and a total of 1
 4:33 Theorem: mean and variance
 5:10 Example 1.2: waiting for the six
 5:36 Property: memorylessness, proven

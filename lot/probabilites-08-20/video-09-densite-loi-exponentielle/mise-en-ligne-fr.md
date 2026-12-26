@@ -42,7 +42,7 @@ Chapitres :
 6:26 Exercice 1.2 · type examen
 7:30 Chapitre 2 : la loi exponentielle
 8:00 Définition : loi exponentielle
-8:33 Démonstration : la queue P(X > t)
+8:33 Démonstration : la queue P(X ＞ t)
 9:15 Exemple 2.1 : plus de dix minutes
 10:04 Propriété : absence de mémoire, démontrée
 10:55 Lien avec Poisson : attendre le premier événement
