@@ -1,0 +1,363 @@
+1
+00:00:03,000 --> 00:00:12,851
+Hello and welcome to the Actu-Basics actuarial path! With John, our actuary, we continue the module on insurance statistics.
+
+2
+00:00:13,151 --> 00:00:21,224
+At Actu-Basics Insurance, a fictional company, Lina counted thirty-five claims on five hundred policies, which is seven percent.
+
+3
+00:00:21,524 --> 00:00:29,594
+But with other policies, or another year, she might have seen five percent, or nine. The true frequency remains unknown.
+
+4
+00:00:29,894 --> 00:00:40,132
+In this session, we turn the standard error into a rigorous range, the confidence interval. And we compute how many policies are needed for a given precision.
+
+5
+00:00:41,132 --> 00:00:55,409
+By the end of this video, you will solve this exam-style problem. A portfolio of three thousand policies had one hundred and fifty claims in the year. What is the ninety-five percent confidence interval for the claim frequency?
+
+6
+00:00:55,709 --> 00:01:04,721
+And how many policies would it take to know this frequency to within zero point five points? We will solve it together at the end.
+
+7
+00:01:05,721 --> 00:01:24,641
+For this session, you need the binomial distribution from video nine, the normal distribution and the central limit theorem from video eleven, the standard deviation and the standard error from video fourteen, and the Poisson standard error from video fifteen. Student's t distribution will be defined here.
+
+8
+00:01:25,641 --> 00:01:28,297
+Here are the four chapters of this session.
+
+9
+00:01:28,597 --> 00:01:32,008
+One, the interval and the confidence level.
+
+10
+00:01:32,308 --> 00:01:37,005
+Two, the interval for a proportion and the one for a Poisson parameter.
+
+11
+00:01:37,305 --> 00:01:41,325
+Three, the interval for a mean, with Student's t distribution.
+
+12
+00:01:41,625 --> 00:01:46,057
+Four, the number of observations needed for a given margin.
+
+13
+00:01:47,057 --> 00:01:58,053
+Let us move on to chapter one, the confidence level. During the Second World War, the mathematician John Kerrich, a prisoner in Denmark, tossed a coin ten thousand times.
+
+14
+00:01:58,353 --> 00:02:07,931
+He got five thousand and sixty-seven heads. Was the coin fair? To answer, we must say how precise the observed share is.
+
+15
+00:02:08,931 --> 00:02:38,624
+Definition. For an estimator theta hat, with standard error se, whose distribution is approximately normal, the ninety-five percent confidence interval runs from theta hat minus one point nine six times se, to theta hat plus one point nine six times se. The half-width is the margin of error. If the sample were repeated a large number of times, ninety-five percent of the intervals built this way would contain the true value.
+
+16
+00:02:38,924 --> 00:02:51,990
+Put simply, it is a net cast around the estimate. The fish, the true value, does not move. It is the net that changes with each cast, and it catches the fish nineteen times out of twenty.
+
+17
+00:02:52,990 --> 00:03:04,115
+Proof on the blackboard. By the central limit theorem of video eleven, the estimator roughly follows a normal distribution, centred on the true value theta, with standard deviation se.
+
+18
+00:03:04,415 --> 00:03:14,966
+We centre and standardise, as in video eleven. Z, the gap theta hat minus theta divided by se, follows the standard normal distribution.
+
+19
+00:03:15,266 --> 00:03:26,086
+The probability that Z falls between minus one point nine six and plus one point nine six is capital Phi of one point nine six, minus capital Phi of minus one point nine six.
+
+20
+00:03:26,386 --> 00:03:44,444
+The table of video eleven gives zero point nine seven five. The bell is symmetric, so the area to the left of minus one point nine six equals the area to the right of plus one point nine six, one minus zero point nine seven five. What remains is zero point nine five.
+
+21
+00:03:44,744 --> 00:03:52,586
+We multiply the three parts of the inequality by se, which is positive: the direction of the inequalities does not change.
+
+22
+00:03:52,886 --> 00:04:04,498
+We isolate theta. We subtract theta hat, then change the signs, which flips the inequality. With probability ninety-five percent, the random interval contains the true value.
+
+23
+00:04:05,498 --> 00:04:19,618
+What does ninety-five percent mean? Let us run an experiment on a computer. We set the true frequency ourselves, seven percent, then the computer draws at random a portfolio of five hundred policies.
+
+24
+00:04:19,918 --> 00:04:31,488
+First portfolio, thirty-two claims, which is six point four percent, with a margin of two point one five points. The blue segment, the interval, does reach the true value.
+
+25
+00:04:31,788 --> 00:04:42,145
+Let us start again nineteen times. Each portfolio gives a new estimate and a new interval. The yellow dot moves, the true value does not.
+
+26
+00:04:42,445 --> 00:04:56,908
+Here, nineteen intervals out of twenty reach the true value. Only one misses it, in orange, the portfolio with twenty-five claims. In the long run, the method succeeds ninety-five times out of a hundred.
+
+27
+00:04:57,908 --> 00:05:11,762
+Worked example. The share of heads is five thousand and sixty-seven over ten thousand, zero point five zero six seven. Its standard error, computed as we will prove in chapter two, is about zero point zero zero five.
+
+28
+00:05:12,062 --> 00:05:21,238
+The ninety-five percent margin of error is one point nine six times zero point zero zero five, which is zero point zero zero nine eight, almost one point.
+
+29
+00:05:21,538 --> 00:05:34,413
+The interval runs from zero point four nine six nine to zero point five one six five. It contains zero point five. So these tosses do not prove that the coin was unfair.
+
+30
+00:05:35,413 --> 00:05:49,885
+A common mistake is saying there is a ninety-five percent chance that the true share lies in this particular interval. Once the tosses are made, the interval is fixed, and the true value is fixed too. It is inside, or it is not.
+
+31
+00:05:50,185 --> 00:06:00,034
+The ninety-five percent is about the method. Over all the samples we could have drawn, ninety-five percent of the intervals built contain the true value, as in the simulation.
+
+32
+00:06:01,034 --> 00:06:10,979
+Let us move on to chapter two, the interval for a proportion and for a Poisson parameter. Marvette wants to apply the formula to the claim frequency.
+
+33
+00:06:11,279 --> 00:06:18,273
+She is missing the standard error of a proportion. We prove it from the binomial distribution of video nine.
+
+34
+00:06:19,273 --> 00:06:31,521
+Proof on the blackboard. We count N claims on n independent policies, each with a claim with the same probability p. N follows the binomial distribution of video nine.
+
+35
+00:06:31,821 --> 00:06:37,173
+Video nine showed that its variance is n times p times one minus p.
+
+36
+00:06:37,473 --> 00:06:53,060
+The observed frequency p hat is N divided by n. When a variable is multiplied by a constant, its variance is multiplied by the square of the constant, video eleven. Hence the variance of N, divided by n squared.
+
+37
+00:06:53,360 --> 00:07:00,261
+We cancel one n. The variance of p hat is p times one minus p, divided by n.
+
+38
+00:07:00,561 --> 00:07:11,636
+We do not know p, so we replace it by its estimate, as by invariance in video fifteen. The standard error is the square root of p hat times one minus p hat, over n.
+
+39
+00:07:11,936 --> 00:07:21,823
+For a Poisson parameter, video fifteen already showed, with the Fisher information, that the standard error is the square root of lambda hat over n.
+
+40
+00:07:22,823 --> 00:07:34,455
+Worked example. Lina counted thirty-five claims on five hundred fictional policies. The estimated frequency is thirty-five divided by five hundred, zero point zero seven.
+
+41
+00:07:34,755 --> 00:07:48,112
+The standard error is the square root of zero point zero seven, times zero point nine three, divided by five hundred. We find zero point zero one one four, which is one point one four points.
+
+42
+00:07:48,412 --> 00:07:55,364
+The ninety-five percent margin is one point nine six times this standard error, which is two point two four points.
+
+43
+00:07:55,664 --> 00:08:05,816
+So the true frequency lies between four point seven six and nine point two four percent. On five hundred policies, we only know it to within about two points.
+
+44
+00:08:06,816 --> 00:08:18,360
+The rate of Actu-Basics Insurance assumes a frequency of five percent, the orange line. Lina observes seven percent. Is her frequency really higher than the rate?
+
+45
+00:08:18,660 --> 00:08:30,886
+With five hundred policies, the interval runs from four point seven six to nine point two four percent. It contains five percent: we cannot conclude, the gap may come from chance.
+
+46
+00:08:31,186 --> 00:08:46,980
+With five thousand policies and the same frequency, the standard error is divided by the square root of ten. The margin falls to zero point seven one points, and the interval no longer reaches five percent. Now, the rate is clearly too low.
+
+47
+00:08:47,980 --> 00:08:58,678
+Worked example. In video fifteen, we estimated the yearly number of deaths in the portfolio, lambda hat equal to twelve point six, with a standard error of one point five nine.
+
+48
+00:08:58,978 --> 00:09:05,995
+The ninety-five percent margin is one point nine six times one point five nine, which is three point one one deaths.
+
+49
+00:09:06,295 --> 00:09:19,911
+The interval runs from nine point four nine to fifteen point seven one deaths a year. Per ten thousand insured, the death rate lies between zero point zero nine five and zero point one five seven percent.
+
+50
+00:09:20,911 --> 00:09:34,648
+Your turn! A fictional portfolio had forty-eight claims on eight hundred policies. Compute the estimated frequency, its standard error and the ninety-five percent confidence interval. Pause the video.
+
+51
+00:09:42,948 --> 00:09:49,156
+The estimated frequency is forty-eight divided by eight hundred, zero point zero six.
+
+52
+00:09:49,456 --> 00:10:00,008
+The standard error is the square root of zero point zero six times zero point nine four, divided by eight hundred, which is zero point zero zero eight four.
+
+53
+00:10:00,308 --> 00:10:08,961
+The margin is one point nine six times zero point zero zero eight four, which is zero point zero one six five, one point six five points.
+
+54
+00:10:09,261 --> 00:10:16,073
+The interval runs from four point three five to seven point six five percent. Well done if you found it!
+
+55
+00:10:17,073 --> 00:10:28,053
+Let us move on to chapter three, the interval for a mean. Andrea wants an interval for the average cost of her ten claims, with mean one thousand nine hundred and fifty euros.
+
+56
+00:10:28,353 --> 00:10:36,687
+But the standard deviation is itself estimated, and ten claims is not much. The number one point nine six is no longer enough.
+
+57
+00:10:37,687 --> 00:11:05,123
+Definition. If the observations follow a normal distribution, the gap between the observed mean and the true mean, divided by s over the square root of n, where s is the estimated standard deviation of video fourteen, follows Student's t distribution with n minus one degrees of freedom. The ninety-five percent interval is x bar, plus or minus t times s over the square root of n, with t read in the Student table.
+
+58
+00:11:05,423 --> 00:11:25,378
+Put simply, since s is itself uncertain, we widen the net a little. Student's t distribution is a bell with heavier tails than the normal. Its full construction is in video thirty-four of the statistics path. As n grows, s becomes precise, and t gets closer to one point nine six.
+
+59
+00:11:26,378 --> 00:11:38,881
+Here is Student's t distribution with nine degrees of freedom, ten claims minus one. For ninety-five percent in the centre, we leave two point five percent on each side.
+
+60
+00:11:39,181 --> 00:11:49,092
+In the table, we look for row nine and column zero point nine seven five. We read two point two six two, clearly more than one point nine six.
+
+61
+00:11:49,392 --> 00:12:00,313
+Between minus two point two six two and plus two point two six two, the area is ninety-five percent. Two point five percent remain in each tail.
+
+62
+00:12:01,313 --> 00:12:16,043
+Worked example. The standard error of the mean, seen in video fourteen, is the standard deviation one thousand three hundred and thirteen euros thirty-nine, divided by the square root of ten, which is four hundred and fifteen euros thirty-three.
+
+63
+00:12:16,343 --> 00:12:24,912
+The margin is two point two six two times four hundred and fifteen euros thirty-three, which is nine hundred and thirty-nine euros forty-eight.
+
+64
+00:12:25,212 --> 00:12:38,039
+The interval runs from one thousand and ten euros fifty-two to two thousand eight hundred and eighty-nine euros forty-eight. The average cost is only known within a factor of almost three: ten claims say little.
+
+65
+00:12:39,039 --> 00:12:52,607
+A common mistake is using one point nine six for a small sample whose standard deviation is estimated. We would find an interval from one thousand one hundred and thirty-five to two thousand seven hundred and sixty-four euros, too narrow.
+
+66
+00:12:52,907 --> 00:13:03,400
+It would contain the true mean less often than ninety-five times out of a hundred. With ten claims, we take the Student quantile, two point two six two.
+
+67
+00:13:04,400 --> 00:13:16,935
+Let us move on to chapter four, the sample size. According to Assuralia, Belgium had six point one million private cars in twenty twenty-five, with a liability claim frequency of four point five six percent.
+
+68
+00:13:17,235 --> 00:13:30,814
+If each car were one policy, the ninety-five percent margin would only be about zero point zero one seven points. The more policies, the narrower the interval. How many are needed for a given margin?
+
+69
+00:13:31,814 --> 00:13:38,591
+Proof on the blackboard. We want to know a frequency of about p, with a margin of error at most e.
+
+70
+00:13:38,891 --> 00:13:44,834
+We write that the margin, one point nine six times the standard error of chapter two, does not exceed e.
+
+71
+00:13:45,134 --> 00:13:52,760
+Both sides are positive: we can square them without changing the direction of the inequality. The square root disappears.
+
+72
+00:13:53,060 --> 00:14:06,828
+We multiply by n, which is positive, then divide by e squared. We need at least one point nine six squared, times p times one minus p, divided by e squared policies.
+
+73
+00:14:07,128 --> 00:14:14,038
+The e is squared in the denominator. So to halve the margin, we need four times as many policies.
+
+74
+00:14:15,038 --> 00:14:26,348
+Worked example. For a frequency of about seven percent, known to within zero point five points, the margin e is zero point zero zero five. We substitute into the formula.
+
+75
+00:14:26,648 --> 00:14:42,396
+One point nine six squared is three point eight four one six, and zero point zero seven times zero point nine three is zero point zero six five one. Zero point zero zero five squared is zero point zero zero zero zero two five.
+
+76
+00:14:42,696 --> 00:14:52,660
+We find ten thousand and three point five. We round up: we need at least ten thousand and four policies, twenty times Lina's five hundred.
+
+77
+00:14:53,660 --> 00:15:04,901
+Worked example. Actu-Basics Insurance would like to know its death rate to within ten percent. The target margin is ten percent of twelve point six, one point two six deaths.
+
+78
+00:15:05,201 --> 00:15:16,909
+The same reasoning as in the proof, with the Poisson standard error, gives n greater than or equal to one point nine six squared, times twelve point six, divided by one point two six squared.
+
+79
+00:15:17,209 --> 00:15:34,687
+That is forty-eight point four zero divided by one point five eight seven six, which is thirty point five. It would take thirty-one years of observation! No insurer waits that long: it blends its own experience with a market table, which is the idea of credibility.
+
+80
+00:15:35,687 --> 00:15:52,717
+Here is the exam-style problem from the start. One hundred and fifty claims on three thousand policies. Compute the ninety-five percent confidence interval for the frequency, then the number of policies for a margin of zero point five points. Pause the video.
+
+81
+00:16:03,017 --> 00:16:20,607
+The estimated frequency is one hundred and fifty divided by three thousand, zero point zero five. Its standard error is the square root of zero point zero five times zero point nine five, divided by three thousand, which is zero point zero zero three nine eight.
+
+82
+00:16:20,907 --> 00:16:32,732
+The margin is one point nine six times zero point zero zero three nine eight, zero point zero zero seven eight. The interval runs from four point two two to five point seven eight percent.
+
+83
+00:16:33,032 --> 00:16:51,761
+For a margin of zero point zero zero five, we multiply three point eight four one six by zero point zero four seven five, which is zero point one eight two four eight. We divide by zero point zero zero zero zero two five, and we find seven thousand two hundred and ninety-nine.
+
+84
+00:16:52,061 --> 00:16:58,131
+We round up: we need seven thousand three hundred policies. Well done if you found it!
+
+85
+00:16:59,131 --> 00:17:12,132
+Let us sum up. A ninety-five percent confidence interval is the estimate plus or minus one point nine six standard errors. Ninety-five percent of the intervals built this way contain the true value.
+
+86
+00:17:12,432 --> 00:17:23,394
+For a proportion, the standard error is the square root of p hat times one minus p hat, over n. For a Poisson, the square root of lambda hat over n.
+
+87
+00:17:23,694 --> 00:17:32,602
+For the mean of a small sample, whose standard deviation is estimated, we replace one point nine six by the Student quantile with n minus one degrees of freedom.
+
+88
+00:17:32,902 --> 00:17:39,869
+Finally, the number of observations needed grows like one over e squared: halving the margin takes four times the data.
+
+89
+00:17:40,869 --> 00:17:48,812
+Key takeaway, an estimate always comes with its margin of error. And this margin falls like one over the square root of n.
+
+90
+00:17:49,112 --> 00:18:10,286
+Now here is your question. A portfolio of one thousand policies had eighty claims. What is the ninety-five percent margin of error of its frequency? Give your answer in the comments, with your calculation! If this session helped you, like the video, share it and subscribe to follow the actuarial path.
+
+91
+00:18:10,586 --> 00:18:24,280
+Thanks for watching this session! In the next video, does the distribution fit the data, you will learn to check that a chosen distribution really describes the claims, with goodness-of-fit tests. See you very soon!
