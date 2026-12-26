@@ -1,0 +1,375 @@
+1
+00:00:03,000 --> 00:00:13,124
+Bonjour et bienvenue dans le parcours actuariel d'Actu-Basics ! Avec John, notre actuaire, on termine aujourd'hui le module de statistique de l'assurance.
+
+2
+00:00:13,424 --> 00:00:23,104
+Chez Actu-Basics Assurance, une entreprise fictive, Andrea a choisi une loi de Poisson pour le nombre de sinistres, et une exponentielle pour leurs montants.
+
+3
+00:00:23,404 --> 00:00:30,914
+Elle sait estimer leurs paramètres, et donner leur précision. Mais une question reste ouverte : la loi elle-même est-elle la bonne ?
+
+4
+00:00:31,214 --> 00:00:40,584
+Dans cette séance, on apprend à tester une loi face aux données. C'est le rôle des tests d'adéquation, et du critère d'Akaike pour choisir entre plusieurs lois.
+
+5
+00:00:41,584 --> 00:00:55,741
+À la fin de cette vidéo, tu sauras résoudre ce problème de type examen. Sur cinq cents contrats, deux cent quatre-vingt-quinze n'ont eu aucun sinistre, cent trente-cinq en ont eu un, cinquante en ont eu deux, et vingt en ont eu trois.
+
+6
+00:00:56,041 --> 00:01:06,081
+On ajuste une loi de Poisson sur ces données. Au seuil de cinq pour cent, peut-on la garder, ou faut-il la rejeter ? On le résoudra ensemble à la fin.
+
+7
+00:01:07,081 --> 00:01:27,802
+Pour cette séance, il te faut les lois binomiale et de Poisson de la vidéo neuf, l'exponentielle, la Pareto et les quantiles de la vidéo dix, le théorème central limite de la vidéo onze, la log-vraisemblance de la vidéo quinze, et la lecture d'une table de loi de la vidéo seize. La logique d'un test sera définie ici.
+
+8
+00:01:28,802 --> 00:01:31,361
+Voici les quatre chapitres de cette séance.
+
+9
+00:01:31,661 --> 00:01:36,156
+Un, la logique d'un test, avec le test de dispersion de Poisson.
+
+10
+00:01:36,456 --> 00:01:40,264
+Deux, le test du khi-deux, qui compare des effectifs.
+
+11
+00:01:40,564 --> 00:01:46,158
+Trois, le test de Kolmogorov-Smirnov, qui compare des fonctions de répartition.
+
+12
+00:01:46,458 --> 00:01:51,849
+Quatre, choisir entre plusieurs lois, avec le critère d'Akaike et le QQ-plot.
+
+13
+00:01:52,849 --> 00:02:04,079
+Passons au chapitre un, la logique d'un test. Dans les vidéos quinze et seize, on a étudié les décès d'un portefeuille fictif de dix mille assurés, sur cinq années.
+
+14
+00:02:04,379 --> 00:02:13,583
+Onze, quatorze, neuf, treize et seize décès. On les a modélisés par une loi de Poisson. Mais les données sont-elles compatibles avec ce choix ?
+
+15
+00:02:14,583 --> 00:02:48,995
+Définition. Un test part d'une hypothèse, notée H zéro, par exemple, la loi de Poisson est la bonne. On calcule une statistique de test T, d'autant plus grande que les données s'écartent de cette hypothèse. Au seuil de cinq pour cent, on rejette H zéro si T dépasse la valeur c que T ne dépasse que cinq fois sur cent quand H zéro est vraie. La p-valeur est la probabilité, si H zéro est vraie, d'observer un écart au moins aussi grand que celui des données. On rejette quand elle est inférieure à cinq pour cent.
+
+16
+00:02:49,295 --> 00:03:05,226
+Dit simplement, c'est un procès. La loi est présumée innocente. On ne la condamne que si les données seraient très surprenantes avec elle, moins de cinq chances sur cent. Et un acquittement ne prouve pas l'innocence : il dit seulement que les preuves manquent.
+
+17
+00:03:06,226 --> 00:03:14,928
+Démonstration au tableau. Une loi de Poisson a une propriété forte, montrée dans la vidéo neuf : sa variance est égale à sa moyenne.
+
+18
+00:03:15,228 --> 00:03:20,550
+Si les décès suivent une loi de Poisson de moyenne lambda, leur variance vaut aussi lambda.
+
+19
+00:03:20,850 --> 00:03:37,004
+On estime lambda par la moyenne x barre. Chaque écart à la moyenne, divisé par la racine de x barre, est alors centré et réduit. Quand lambda est assez grand, la loi de Poisson est presque normale, par le théorème central limite de la vidéo onze.
+
+20
+00:03:37,304 --> 00:03:54,158
+On additionne les carrés de ces écarts réduits. Une somme de carrés de normales centrées réduites suit une loi du khi-deux, vidéo trente-quatre du parcours statistique. Les n écarts ont une somme nulle, donc un seul est imposé par les autres : il reste n moins un degrés de liberté.
+
+21
+00:03:54,458 --> 00:04:04,176
+Si T est trop grand, les données varient plus que leur moyenne, ce qu'une loi de Poisson ne permet pas. On parle de surdispersion, et l'on rejette la loi.
+
+22
+00:04:05,176 --> 00:04:11,833
+Exemple résolu. La moyenne des cinq années vaut soixante-trois divisé par cinq, douze virgule six décès.
+
+23
+00:04:12,133 --> 00:04:24,506
+Les écarts à la moyenne valent moins un virgule six, un virgule quatre, moins trois virgule six, zéro virgule quatre et trois virgule quatre. Leurs carrés s'additionnent à vingt-neuf virgule deux.
+
+24
+00:04:24,806 --> 00:04:33,595
+La statistique vaut vingt-neuf virgule deux divisé par douze virgule six, soit deux virgule trente-deux, avec cinq moins un, quatre degrés de liberté.
+
+25
+00:04:33,895 --> 00:04:44,946
+La table du khi-deux à quatre degrés de liberté donne le seuil neuf virgule quatre cent quatre-vingt-huit. Deux virgule trente-deux est bien en dessous : on ne rejette pas la loi de Poisson.
+
+26
+00:04:45,946 --> 00:04:52,371
+Voici la loi du khi-deux à quatre degrés de liberté. C'est la loi de T quand la loi de Poisson est la bonne.
+
+27
+00:04:52,671 --> 00:05:03,269
+Dans la table, ligne quatre, colonne zéro virgule quatre-vingt-quinze, on lit neuf virgule quatre cent quatre-vingt-huit. C'est la valeur c du seuil de cinq pour cent.
+
+28
+00:05:03,569 --> 00:05:10,962
+À droite de neuf virgule quatre cent quatre-vingt-huit, il reste cinq pour cent de l'aire. C'est la zone de rejet.
+
+29
+00:05:11,262 --> 00:05:23,602
+Notre T, deux virgule trente-deux, tombe loin à gauche. Sa p-valeur, l'aire à sa droite, vaut environ soixante-huit pour cent. Un tel écart arrive plus d'une fois sur deux avec une vraie loi de Poisson.
+
+30
+00:05:24,602 --> 00:05:40,576
+Erreur fréquente, lire la p-valeur comme la probabilité que la loi soit vraie. Soixante-huit pour cent de chances que la loi de Poisson soit la bonne ? Non. La p-valeur est calculée en supposant que la loi est vraie : elle ne peut pas mesurer sa probabilité.
+
+31
+00:05:40,876 --> 00:05:51,949
+Et ne pas rejeter ne prouve rien. Avec cinq années seulement, bien d'autres lois passeraient aussi le test. On dit que les données sont compatibles avec la loi de Poisson, rien de plus.
+
+32
+00:05:52,949 --> 00:06:06,207
+Passons au chapitre deux, le test du khi-deux. En mil huit cent nonante-huit, le statisticien Bortkiewicz a compté les soldats de cavalerie prussiens tués par un coup de sabot de cheval, vidéo quatorze.
+
+33
+00:06:06,507 --> 00:06:16,053
+Sur deux cents corps d'armée-années, il y a eu cent vingt-deux décès. Marvette veut vérifier, classe par classe, que la loi de Poisson colle à son tableau.
+
+34
+00:06:17,053 --> 00:06:50,800
+Définition. On répartit les n observations en k classes. Dans chaque classe, on compare l'effectif observé O à l'effectif attendu E, n fois la probabilité de la classe sous la loi testée. Chaque effectif attendu doit valoir au moins cinq, sinon on regroupe des classes voisines. La statistique du khi-deux additionne les écarts O moins E au carré, divisés par E. Si la loi est la bonne, elle suit à peu près une loi du khi-deux à k moins un moins m degrés de liberté, où m est le nombre de paramètres estimés sur les données.
+
+35
+00:06:51,100 --> 00:07:05,292
+Dit simplement, on mesure la distance entre le tableau observé et le tableau attendu. Chaque classe apporte sa part, et l'écart compte d'autant plus que l'effectif attendu est petit. Plus la somme est grande, moins la loi colle.
+
+36
+00:07:06,292 --> 00:07:18,304
+Démonstration au tableau. Chaque observation tombe dans la classe j avec une probabilité p j, indépendamment des autres. L'effectif O j compte donc des succès, comme dans la vidéo neuf.
+
+37
+00:07:18,604 --> 00:07:27,164
+O j suit une loi binomiale de paramètres n et p j. Sa moyenne vaut n fois p j, c'est exactement l'effectif attendu E j.
+
+38
+00:07:27,464 --> 00:07:37,628
+Sa variance vaut n fois p j fois un moins p j, vidéo neuf. Quand p j est petit, un moins p j est proche de un, et la variance est proche de E j.
+
+39
+00:07:37,928 --> 00:07:54,888
+On centre et on réduit, comme dans la vidéo onze : on retranche la moyenne E j, on divise par la racine de la variance, environ racine de E j. Par le théorème central limite, l'écart réduit est presque normal. Voilà pourquoi on divise par E.
+
+40
+00:07:55,188 --> 00:08:12,146
+La somme des carrés de ces écarts réduits suit donc à peu près une loi du khi-deux. Les effectifs observés ont le même total que les attendus, ce qui impose une classe : on retire un degré de liberté. Et l'on admet que chaque paramètre estimé sur les données en retire un autre.
+
+41
+00:08:13,146 --> 00:08:23,541
+Exemple résolu. La méthode des moments de la vidéo quatorze estime lambda par la moyenne, cent vingt-deux décès sur deux cents années, zéro virgule soixante et un.
+
+42
+00:08:23,841 --> 00:08:36,938
+La probabilité de zéro décès vaut e puissance moins lambda, vidéo neuf. Sur deux cents années, on attend deux cents fois e puissance moins zéro virgule soixante et un, soit cent huit virgule soixante-sept années sans décès.
+
+43
+00:08:37,238 --> 00:08:45,272
+La probabilité d'un décès vaut lambda fois e puissance moins lambda. On attend soixante-six virgule vingt-neuf années avec un décès.
+
+44
+00:08:45,572 --> 00:09:06,608
+Deux décès, puis trois et plus : la classe trois et plus n'attendrait que quatre virgule quatre-vingt-deux années, moins de cinq. On la regroupe avec deux, et l'on attend vingt-cinq virgule zéro quatre années avec au moins deux décès. Il reste trois classes, un paramètre estimé, donc trois moins un moins un, un seul degré de liberté.
+
+45
+00:09:07,608 --> 00:09:17,728
+Voici les effectifs observés par Bortkiewicz, en gris : cent neuf années sans décès, soixante-cinq avec un décès, vingt-six avec deux décès ou plus.
+
+46
+00:09:18,028 --> 00:09:26,672
+En bleu, les effectifs attendus avec la loi de Poisson de paramètre zéro virgule soixante et un. Les deux tableaux sont presque identiques.
+
+47
+00:09:26,972 --> 00:09:41,643
+Classe par classe, l'écart au carré divisé par l'attendu vaut zéro virgule zéro zéro un, puis zéro virgule zéro deux cinq, puis zéro virgule zéro trois sept. Leur somme, le khi-deux, vaut zéro virgule zéro six.
+
+48
+00:09:41,943 --> 00:09:55,622
+À un degré de liberté, le seuil de cinq pour cent vaut trois virgule huit cent quarante et un. On est très loin en dessous, avec une p-valeur d'environ quatre-vingts pour cent. La loi de Poisson colle remarquablement aux coups de sabot.
+
+49
+00:09:56,622 --> 00:10:10,209
+Erreur fréquente, oublier de retirer les paramètres estimés. Avec trois classes, on prend deux degrés de liberté, et le seuil cinq virgule neuf cent nonante et un. Mais lambda a été estimé sur ces mêmes données.
+
+50
+00:10:10,509 --> 00:10:30,486
+Un paramètre estimé rapproche les effectifs attendus des observés, et rend le khi-deux plus petit. On le compense en retirant un degré de liberté : trois moins un moins un, un seul degré de liberté, et le seuil trois virgule huit cent quarante et un. Autre piège, garder une classe dont l'attendu est inférieur à cinq.
+
+51
+00:10:31,486 --> 00:10:55,443
+À toi de jouer ! Sur huit cents contrats fictifs, cinq cent quarante n'ont eu aucun sinistre, deux cent dix en ont eu un, quarante en ont eu deux, et dix trois ou plus. La table du marché propose une loi de Poisson de paramètre zéro virgule quatre, donné, pas estimé sur ces données. Au seuil de cinq pour cent, la garde-t-on ? Mets la vidéo sur pause.
+
+52
+00:11:03,743 --> 00:11:20,353
+Les effectifs attendus valent huit cents fois e puissance moins zéro virgule quatre, soit cinq cent trente-six virgule vingt-six, puis deux cent quatorze virgule cinquante, quarante-deux virgule nonante, et par différence six virgule trente-quatre pour trois sinistres ou plus, au-dessus de cinq.
+
+53
+00:11:20,653 --> 00:11:28,240
+Les contributions s'additionnent à deux virgule quarante-trois. La dernière classe pèse le plus, car son attendu est petit.
+
+54
+00:11:28,540 --> 00:11:37,283
+Le paramètre est donné, pas estimé : quatre classes moins un, trois degrés de liberté. Le seuil vaut sept virgule huit cent quinze.
+
+55
+00:11:37,583 --> 00:11:44,878
+Deux virgule quarante-trois est en dessous du seuil : la loi du marché n'est pas rejetée. Bravo si tu l'as trouvé !
+
+56
+00:11:45,878 --> 00:11:56,294
+Passons au chapitre trois, le test de Kolmogorov-Smirnov. Andrea reprend les dix sinistres fictifs de la vidéo quatorze, de six cents à quatre mille huit cents euros.
+
+57
+00:11:56,594 --> 00:12:03,832
+Découper des montants en classes ferait perdre de l'information. Ce test compare directement deux fonctions de répartition.
+
+58
+00:12:04,832 --> 00:12:38,513
+Définition. La fonction de répartition empirique F n de x est la part des n observations inférieures ou égales à x. F est la fonction de répartition de la loi testée, vidéo dix, entièrement donnée à l'avance. La statistique D est le plus grand écart, en valeur absolue, entre F n et F. On rejette la loi au seuil de cinq pour cent si D dépasse la valeur de la table : zéro virgule quatre cent neuf pour dix observations, environ un virgule trente-six divisé par la racine de n quand n est grand.
+
+59
+00:12:38,813 --> 00:12:50,145
+Dit simplement, les données dessinent un escalier qui monte d'un dixième à chaque sinistre. La loi dessine une courbe lisse. Si la loi est la bonne, l'escalier reste collé à la courbe.
+
+60
+00:12:51,145 --> 00:13:01,833
+Le marché propose une exponentielle de moyenne deux mille euros, donnée à l'avance. Voici sa fonction de répartition, un moins e puissance moins x sur deux mille.
+
+61
+00:13:02,133 --> 00:13:10,876
+Voici l'escalier des dix sinistres. Il reste à zéro jusqu'au premier sinistre, six cents euros, puis monte d'un dixième à chaque montant.
+
+62
+00:13:11,176 --> 00:13:26,411
+Le plus grand écart est juste avant six cents euros. L'exponentielle y place déjà un moins e puissance moins zéro virgule trois, soit vingt-cinq virgule neuf pour cent des sinistres, et l'échantillon aucun. D vaut zéro virgule deux cinq neuf.
+
+63
+00:13:26,711 --> 00:13:35,368
+Le seuil à cinq pour cent pour dix observations vaut zéro virgule quatre cent neuf. D est en dessous : la loi du marché n'est pas rejetée.
+
+64
+00:13:36,368 --> 00:13:51,592
+Erreur fréquente, estimer le paramètre sur les données, puis utiliser la table usuelle. Avec thêta chapeau égal à la moyenne, mille neuf cent cinquante euros, la courbe a été ajustée sur ces mêmes points : elle est forcément proche de l'escalier.
+
+65
+00:13:51,892 --> 00:14:05,333
+La table usuelle devient alors trop indulgente, et l'on rejette trop rarement. Il faut soit une loi donnée à l'avance, comme celle du marché, soit des seuils corrigés, plus petits, propres à la loi estimée.
+
+66
+00:14:06,333 --> 00:14:27,954
+À toi de jouer ! Cinq sinistres fictifs, de deux cents, trois cents, huit cents, mille deux cents et mille cinq cents euros. La loi donnée est une exponentielle de moyenne mille euros. Calcule D, et décide au seuil de cinq pour cent, avec la valeur de la table, zéro virgule cinq cent soixante-trois. Mets la vidéo sur pause.
+
+67
+00:14:36,254 --> 00:14:51,786
+La fonction de répartition un moins e puissance moins x sur mille vaut zéro virgule cent quatre-vingt-un en deux cents, puis zéro virgule deux cent cinquante-neuf, zéro virgule cinq cent cinquante et un, zéro virgule six cent nonante-neuf et zéro virgule sept cent septante-sept.
+
+68
+00:14:52,086 --> 00:15:05,262
+L'escalier vaut zéro virgule deux, zéro virgule quatre, zéro virgule six, zéro virgule huit et un, juste après chaque sinistre. Il faut aussi regarder juste avant chaque marche, une marche plus bas.
+
+69
+00:15:05,562 --> 00:15:14,794
+Le plus grand écart est juste après mille cinq cents euros : un moins zéro virgule sept cent septante-sept, soit zéro virgule deux cent vingt-trois.
+
+70
+00:15:15,094 --> 00:15:27,592
+D vaut zéro virgule deux cent vingt-trois, sous le seuil zéro virgule cinq cent soixante-trois : la loi n'est pas rejetée. Avec cinq sinistres, le test est peu puissant. Bravo si tu l'as trouvé !
+
+71
+00:15:28,592 --> 00:15:40,234
+Passons au chapitre quatre, choisir entre plusieurs lois. Sur les dix sinistres, l'exponentielle de moyenne mille neuf cent cinquante euros et une loi de Pareto passent toutes les deux les tests.
+
+72
+00:15:40,534 --> 00:15:51,461
+Pourtant, la probabilité qu'un sinistre dépasse cinq mille euros vaut sept virgule sept pour cent avec la première, et douze virgule cinq pour cent avec la seconde. Laquelle garder ?
+
+73
+00:15:52,461 --> 00:16:20,782
+Définition. Pour une loi dont les k paramètres sont estimés par maximum de vraisemblance, avec une log-vraisemblance maximale ln L chapeau, vue dans la vidéo quinze, le critère d'information d'Akaike vaut deux fois k, moins deux fois ln L chapeau. Entre plusieurs lois ajustées sur les mêmes données, on garde celle qui a le plus petit critère. Il a été proposé par le statisticien japonais Hirotugu Akaike en mil neuf cent septante-quatre.
+
+74
+00:16:21,082 --> 00:16:35,232
+Dit simplement, le second terme récompense une loi qui rend les données probables. Le premier pénalise chaque paramètre ajouté : avec assez de paramètres, n'importe quelle loi finirait par coller aux données, sans rien prédire.
+
+75
+00:16:36,232 --> 00:17:00,214
+Exemple résolu. Dans la vidéo quinze, la log-vraisemblance de l'exponentielle vaut moins n fois ln thêta, moins la somme des montants divisée par thêta. Au maximum, thêta chapeau égale la moyenne, et la somme divisée par la moyenne vaut n. On obtient moins dix fois ln de mille neuf cent cinquante, moins dix, soit moins quatre-vingt-cinq virgule septante-six.
+
+76
+00:17:00,514 --> 00:17:09,748
+Un paramètre estimé : le critère vaut deux fois un, plus deux fois quatre-vingt-cinq virgule septante-six, soit cent septante-trois virgule cinquante et un.
+
+77
+00:17:10,048 --> 00:17:32,228
+Pour la loi de Pareto de la vidéo dix, avec une échelle fixée à trois mille euros, on annule la dérivée de la log-vraisemblance comme dans la vidéo quinze. Alpha chapeau vaut dix, divisé par la somme des logarithmes de un plus x sur trois mille, soit deux virgule douze. La log-vraisemblance maximale vaut moins quatre-vingt-sept virgule vingt-sept.
+
+78
+00:17:32,528 --> 00:17:43,225
+Son critère vaut deux plus deux fois quatre-vingt-sept virgule vingt-sept, soit cent septante-six virgule cinquante-cinq. L'exponentielle a le plus petit critère : on la préfère.
+
+79
+00:17:44,225 --> 00:18:01,976
+Un test répond par oui ou par non. Le QQ-plot montre où la loi décroche. En abscisse, les quantiles de l'exponentielle de moyenne mille neuf cent cinquante euros, vidéo dix. En ordonnée, les sinistres triés. Si la loi colle, les points suivent la diagonale.
+
+80
+00:18:02,276 --> 00:18:11,617
+Le sinistre numéro i est placé face au quantile d'ordre i moins zéro virgule cinq, sur n. Les points du milieu suivent assez bien la diagonale.
+
+81
+00:18:11,917 --> 00:18:30,610
+Mais aux deux bouts, la loi décroche. Le plus petit sinistre devrait valoir environ cent euros : il en vaut six cents. Le plus grand devrait valoir cinq mille huit cent quarante-deux euros : il en vaut quatre mille huit cents. Avec dix sinistres, la queue, celle qui coûte le plus, reste très mal connue.
+
+82
+00:18:31,610 --> 00:18:49,636
+Voici le problème de type examen du début. Sur cinq cents contrats, deux cent quatre-vingt-quinze sans sinistre, cent trente-cinq avec un, cinquante avec deux et vingt avec trois. On ajuste une loi de Poisson. La garde-t-on au seuil de cinq pour cent ? Mets la vidéo sur pause.
+
+83
+00:18:59,936 --> 00:19:15,527
+D'abord lambda chapeau, la moyenne. Le nombre total de sinistres vaut cent trente-cinq, plus deux fois cinquante, plus trois fois vingt, soit deux cent nonante-cinq. Divisé par cinq cents, lambda chapeau vaut zéro virgule cinquante-neuf.
+
+84
+00:19:15,827 --> 00:19:33,721
+Les effectifs attendus valent cinq cents fois e puissance moins zéro virgule cinquante-neuf, soit deux cent septante-sept virgule seize, puis cent soixante-trois virgule cinquante-trois et quarante-huit virgule vingt-quatre. Par différence, onze virgule zéro sept pour trois sinistres ou plus, au-dessus de cinq.
+
+85
+00:19:34,021 --> 00:19:44,703
+Les contributions valent un virgule quinze, quatre virgule nonante-huit, zéro virgule zéro six et sept virgule vingt. Le khi-deux vaut treize virgule trente-neuf.
+
+86
+00:19:45,003 --> 00:19:54,428
+Quatre classes, moins un, moins un paramètre estimé : deux degrés de liberté. Le seuil vaut cinq virgule neuf cent nonante et un.
+
+87
+00:19:54,728 --> 00:20:08,397
+Treize virgule trente-neuf dépasse largement le seuil : on rejette la loi de Poisson. Il y a trop de contrats sans sinistre et trop avec trois sinistres : c'est de la surdispersion. Bravo si tu l'as trouvé !
+
+88
+00:20:09,397 --> 00:20:22,213
+Résumons. Un test part d'une hypothèse, la loi est la bonne, et la rejette si la statistique dépasse le seuil, c'est-à-dire si la p-valeur est sous cinq pour cent. Ne pas rejeter ne prouve pas que la loi est vraie.
+
+89
+00:20:22,513 --> 00:20:34,185
+Le khi-deux additionne les écarts O moins E au carré, divisés par E, avec des attendus d'au moins cinq. Ses degrés de liberté valent k moins un, moins le nombre de paramètres estimés.
+
+90
+00:20:34,485 --> 00:20:42,563
+Kolmogorov-Smirnov mesure le plus grand écart entre l'escalier des données et la fonction de répartition d'une loi donnée à l'avance.
+
+91
+00:20:42,863 --> 00:20:54,081
+Pour choisir entre des lois, le critère d'Akaike, deux k moins deux ln L, garde la plus petite valeur. Et le QQ-plot montre où la loi décroche, souvent dans la queue.
+
+92
+00:20:55,081 --> 00:21:03,011
+À retenir, une loi choisie reste une hypothèse. On la teste face aux données, et un test qui ne rejette pas ne prouve rien.
+
+93
+00:21:03,311 --> 00:21:25,869
+Et toi, voici ta question. Un test du khi-deux sur cinq classes, avec un paramètre estimé, donne six virgule deux. Au seuil de cinq pour cent, rejettes-tu la loi ? Donne ta réponse en commentaire, avec ton calcul ! Si cette séance t'a aidé, clique sur j'aime, partage la vidéo et abonne-toi pour suivre le parcours actuariel.
+
+94
+00:21:26,169 --> 00:21:39,792
+Merci d'avoir suivi cette séance, et bravo, tu as terminé le module de statistique de l'assurance ! Dans la prochaine vidéo, force de mortalité et espérance de vie, on ouvre l'assurance vie. À très bientôt !

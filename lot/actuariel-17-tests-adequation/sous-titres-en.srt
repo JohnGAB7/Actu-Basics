@@ -1,0 +1,375 @@
+1
+00:00:03,000 --> 00:00:13,127
+Hello and welcome to the Actu-Basics actuarial path! With John, our actuary, today we finish the module on insurance statistics.
+
+2
+00:00:13,427 --> 00:00:22,486
+At Actu-Basics Insurance, a fictional company, Andrea chose a Poisson distribution for the number of claims, and an exponential for their amounts.
+
+3
+00:00:22,787 --> 00:00:31,651
+She can estimate their parameters, and give their precision. But one question remains open: is the distribution itself the right one?
+
+4
+00:00:31,951 --> 00:00:43,351
+In this session, we learn to test a distribution against the data. That is the job of goodness-of-fit tests, and of the Akaike criterion to choose between several distributions.
+
+5
+00:00:44,351 --> 00:00:56,165
+By the end of this video, you will solve this exam-style problem. Out of five hundred policies, two hundred and ninety-five had no claim, one hundred and thirty-five had one, fifty had two, and twenty had three.
+
+6
+00:00:56,465 --> 00:01:06,987
+We fit a Poisson distribution to these data. At the five percent level, can we keep it, or must we reject it? We will solve it together at the end.
+
+7
+00:01:07,987 --> 00:01:28,793
+For this session, you need the binomial and Poisson distributions from video nine, the exponential, the Pareto and quantiles from video ten, the central limit theorem from video eleven, the log-likelihood from video fifteen, and reading a distribution table from video sixteen. The logic of a test will be defined here.
+
+8
+00:01:29,793 --> 00:01:32,449
+Here are the four chapters of this session.
+
+9
+00:01:32,749 --> 00:01:37,391
+One, the logic of a test, with the Poisson dispersion test.
+
+10
+00:01:37,691 --> 00:01:41,399
+Two, the chi-square test, which compares counts.
+
+11
+00:01:41,699 --> 00:01:46,918
+Three, the Kolmogorov-Smirnov test, which compares distribution functions.
+
+12
+00:01:47,218 --> 00:01:53,327
+Four, choosing between several distributions, with the Akaike criterion and the QQ plot.
+
+13
+00:01:54,327 --> 00:02:06,574
+Let us move on to chapter one, the logic of a test. In videos fifteen and sixteen, we studied the deaths of a fictional portfolio of ten thousand insured people, over five years.
+
+14
+00:02:06,874 --> 00:02:16,277
+Eleven, fourteen, nine, thirteen and sixteen deaths. We modelled them with a Poisson distribution. But are the data compatible with this choice?
+
+15
+00:02:17,277 --> 00:02:52,824
+Definition. A test starts from a hypothesis, written H zero, for example, the Poisson distribution is the right one. We compute a test statistic T, all the larger as the data move away from this hypothesis. At the five percent level, H zero is rejected if T exceeds the value c that T only exceeds five times in a hundred when H zero is true. The p-value is the probability, if H zero is true, of observing a gap at least as large as the one in the data. We reject when it is below five percent.
+
+16
+00:02:53,124 --> 00:03:10,374
+Put simply, it is a trial. The distribution is presumed innocent. We only convict it if the data would be very surprising under it, less than five chances in a hundred. And an acquittal does not prove innocence: it only says the evidence is missing.
+
+17
+00:03:11,374 --> 00:03:20,232
+Proof on the blackboard. A Poisson distribution has a strong property, shown in video nine: its variance equals its mean.
+
+18
+00:03:20,532 --> 00:03:26,152
+If the deaths follow a Poisson distribution with mean lambda, their variance is also lambda.
+
+19
+00:03:26,452 --> 00:03:42,748
+We estimate lambda by the mean x bar. Each gap from the mean, divided by the square root of x bar, is then centred and standardised. When lambda is large enough, the Poisson distribution is almost normal, by the central limit theorem of video eleven.
+
+20
+00:03:43,048 --> 00:04:00,580
+We add up the squares of these standardised gaps. A sum of squares of standard normals follows a chi-square distribution, video thirty-four of the statistics path. The n gaps add up to zero, so one of them is fixed by the others: n minus one degrees of freedom remain.
+
+21
+00:04:00,880 --> 00:04:12,677
+If T is too large, the data vary more than their mean, which a Poisson distribution does not allow. This is called overdispersion, and the distribution is rejected.
+
+22
+00:04:13,677 --> 00:04:20,284
+Worked example. The mean of the five years is sixty-three divided by five, twelve point six deaths.
+
+23
+00:04:20,584 --> 00:04:31,646
+The gaps from the mean are minus one point six, one point four, minus three point six, zero point four and three point four. Their squares add up to twenty-nine point two.
+
+24
+00:04:31,946 --> 00:04:41,094
+The statistic is twenty-nine point two divided by twelve point six, which is two point three two, with five minus one, four degrees of freedom.
+
+25
+00:04:41,394 --> 00:04:52,709
+The chi-square table with four degrees of freedom gives the threshold nine point four eight eight. Two point three two is well below: we do not reject the Poisson distribution.
+
+26
+00:04:53,709 --> 00:05:03,384
+Here is the chi-square distribution with four degrees of freedom. It is the distribution of T when the Poisson distribution is the right one.
+
+27
+00:05:03,684 --> 00:05:14,297
+In the table, row four, column zero point nine five, we read nine point four eight eight. This is the value c of the five percent level.
+
+28
+00:05:14,597 --> 00:05:21,771
+To the right of nine point four eight eight, five percent of the area remains. This is the rejection zone.
+
+29
+00:05:22,071 --> 00:05:36,638
+Our T, two point three two, falls far to the left. Its p-value, the area to its right, is about sixty-eight percent. Such a gap happens more than one time in two with a true Poisson distribution.
+
+30
+00:05:37,638 --> 00:05:53,914
+A common mistake is reading the p-value as the probability that the distribution is true. A sixty-eight percent chance that the Poisson is right? No. The p-value is computed assuming the distribution is true: it cannot measure its probability.
+
+31
+00:05:54,214 --> 00:06:06,203
+And not rejecting proves nothing. With only five years, many other distributions would pass the test too. We say the data are compatible with the Poisson distribution, nothing more.
+
+32
+00:06:07,203 --> 00:06:19,086
+Let us move on to chapter two, the chi-square test. In eighteen ninety-eight, the statistician Bortkiewicz counted the Prussian cavalry soldiers killed by a horse kick, video fourteen.
+
+33
+00:06:19,386 --> 00:06:29,371
+Over two hundred army-corps years, there were one hundred and twenty-two deaths. Marvette wants to check, class by class, that the Poisson distribution fits his table.
+
+34
+00:06:30,371 --> 00:07:07,949
+Definition. We split the n observations into k classes. In each class, we compare the observed count O with the expected count E, n times the probability of the class under the tested distribution. Each expected count must be at least five, otherwise neighbouring classes are grouped. The chi-square statistic adds up the gaps O minus E squared, divided by E. If the distribution is right, it roughly follows a chi-square distribution with k minus one minus m degrees of freedom, where m is the number of parameters estimated from the data.
+
+35
+00:07:08,249 --> 00:07:22,844
+Put simply, we measure the distance between the observed table and the expected table. Each class contributes its share, and a gap counts all the more as the expected count is small. The larger the sum, the worse the fit.
+
+36
+00:07:23,844 --> 00:07:36,775
+Proof on the blackboard. Each observation falls in class j with a probability p j, independently of the others. So the count O j counts successes, as in video nine.
+
+37
+00:07:37,075 --> 00:07:48,779
+O j follows a binomial distribution with parameters n and p j. Its mean is n times p j, which is exactly the expected count E j.
+
+38
+00:07:49,079 --> 00:08:00,608
+Its variance is n times p j times one minus p j, video nine. When p j is small, one minus p j is close to one, and the variance is close to E j.
+
+39
+00:08:00,908 --> 00:08:17,937
+We centre and standardise, as in video eleven: we subtract the mean E j, and divide by the square root of the variance, about the square root of E j. By the central limit theorem, the standardised gap is almost normal. That is why we divide by E.
+
+40
+00:08:18,237 --> 00:08:37,011
+So the sum of the squares of these standardised gaps roughly follows a chi-square distribution. The observed counts have the same total as the expected ones, which fixes one class: we remove one degree of freedom. And we accept that each parameter estimated from the data removes another one.
+
+41
+00:08:38,011 --> 00:08:47,951
+Worked example. The method of moments of video fourteen estimates lambda by the mean, one hundred and twenty-two deaths over two hundred years, zero point six one.
+
+42
+00:08:48,251 --> 00:09:02,433
+The probability of no death is e to the minus lambda, video nine. Over two hundred years, we expect two hundred times e to the minus zero point six one, which is one hundred and eight point six seven years with no death.
+
+43
+00:09:02,733 --> 00:09:11,465
+The probability of one death is lambda times e to the minus lambda. We expect sixty-six point two nine years with one death.
+
+44
+00:09:11,765 --> 00:09:32,036
+Two deaths, then three or more: the class three or more would only expect four point eight two years, under five. We group it with two, and expect twenty-five point zero four years with at least two deaths. Three classes remain, one estimated parameter, so three minus one minus one, a single degree of freedom.
+
+45
+00:09:33,036 --> 00:09:42,122
+Here are the counts observed by Bortkiewicz, in grey: one hundred and nine years with no death, sixty-five with one death, twenty-six with two deaths or more.
+
+46
+00:09:42,422 --> 00:09:50,984
+In blue, the counts expected with the Poisson distribution with parameter zero point six one. The two tables are almost identical.
+
+47
+00:09:51,284 --> 00:10:06,731
+Class by class, the squared gap divided by the expected count is zero point zero zero one, then zero point zero two five, then zero point zero three seven. Their sum, the chi-square, is zero point zero six.
+
+48
+00:10:07,031 --> 00:10:21,131
+With one degree of freedom, the five percent threshold is three point eight four one. We are far below, with a p-value of about eighty percent. The Poisson distribution fits the horse kicks remarkably well.
+
+49
+00:10:22,131 --> 00:10:35,862
+A common mistake is forgetting to remove the estimated parameters. With three classes, we take two degrees of freedom, and the threshold five point nine nine one. But lambda was estimated from these same data.
+
+50
+00:10:36,162 --> 00:10:57,283
+An estimated parameter brings the expected counts closer to the observed ones, and makes the chi-square smaller. We compensate by removing one degree of freedom: three minus one minus one, a single degree of freedom, and the threshold three point eight four one. Another trap is keeping a class whose expected count is under five.
+
+51
+00:10:58,283 --> 00:11:20,233
+Your turn! Out of eight hundred fictional policies, five hundred and forty had no claim, two hundred and ten had one, forty had two, and ten had three or more. The market table offers a Poisson distribution with parameter zero point four, given, not estimated from these data. At the five percent level, do we keep it? Pause the video.
+
+52
+00:11:28,533 --> 00:11:46,297
+The expected counts are eight hundred times e to the minus zero point four, which is five hundred and thirty-six point two six, then two hundred and fourteen point five zero, forty-two point nine zero, and by difference six point three four for three claims or more, above five.
+
+53
+00:11:46,597 --> 00:11:54,279
+The contributions add up to two point four three. The last class weighs the most, because its expected count is small.
+
+54
+00:11:54,579 --> 00:12:03,926
+The parameter is given, not estimated: four classes minus one, three degrees of freedom. The threshold is seven point eight one five.
+
+55
+00:12:04,226 --> 00:12:11,939
+Two point four three is below the threshold: the market distribution is not rejected. Well done if you found it!
+
+56
+00:12:12,939 --> 00:12:24,701
+Let us move on to chapter three, the Kolmogorov-Smirnov test. Andrea takes the ten fictional claims of video fourteen again, from six hundred to four thousand eight hundred euros.
+
+57
+00:12:25,001 --> 00:12:32,351
+Cutting amounts into classes would lose information. This test compares two distribution functions directly.
+
+58
+00:12:33,351 --> 00:13:08,716
+Definition. The empirical distribution function F n of x is the share of the n observations less than or equal to x. F is the distribution function of the tested distribution, video ten, fully given in advance. The statistic D is the largest gap, in absolute value, between F n and F. The distribution is rejected at the five percent level if D exceeds the table value: zero point four zero nine for ten observations, about one point three six divided by the square root of n when n is large.
+
+59
+00:13:09,016 --> 00:13:21,640
+Put simply, the data draw a staircase that climbs by one tenth at each claim. The distribution draws a smooth curve. If the distribution is right, the staircase stays close to the curve.
+
+60
+00:13:22,640 --> 00:13:33,455
+The market offers an exponential with mean two thousand euros, given in advance. Here is its distribution function, one minus e to the minus x over two thousand.
+
+61
+00:13:33,755 --> 00:13:43,358
+Here is the staircase of the ten claims. It stays at zero until the first claim, six hundred euros, then climbs by one tenth at each amount.
+
+62
+00:13:43,658 --> 00:14:00,027
+The largest gap is just below six hundred euros. The exponential already puts one minus e to the minus zero point three there, which is twenty-five point nine percent of the claims, and the sample none. D is zero point two five nine.
+
+63
+00:14:00,327 --> 00:14:09,860
+The five percent threshold for ten observations is zero point four zero nine. D is below: the market distribution is not rejected.
+
+64
+00:14:10,860 --> 00:14:26,116
+A common mistake is estimating the parameter from the data, then using the usual table. With theta hat equal to the mean, one thousand nine hundred and fifty euros, the curve was fitted to these same points: it is bound to be close to the staircase.
+
+65
+00:14:26,416 --> 00:14:40,330
+The usual table then becomes too lenient, and we reject too rarely. We need either a distribution given in advance, like the market one, or corrected thresholds, smaller, specific to the estimated distribution.
+
+66
+00:14:41,330 --> 00:15:01,996
+Your turn! Five fictional claims, of two hundred, three hundred, eight hundred, one thousand two hundred and one thousand five hundred euros. The given distribution is an exponential with mean one thousand euros. Compute D, and decide at the five percent level, with the table value, zero point five six three. Pause the video.
+
+67
+00:15:10,296 --> 00:15:25,338
+The distribution function one minus e to the minus x over one thousand is zero point one eight one at two hundred, then zero point two five nine, zero point five five one, zero point six nine nine and zero point seven seven seven.
+
+68
+00:15:25,638 --> 00:15:38,499
+The staircase is zero point two, zero point four, zero point six, zero point eight and one, just after each claim. We must also look just before each step, one step lower.
+
+69
+00:15:38,799 --> 00:15:49,152
+The largest gap is just after one thousand five hundred euros: one minus zero point seven seven seven, which is zero point two two three.
+
+70
+00:15:49,452 --> 00:16:03,438
+D is zero point two two three, below the threshold zero point five six three: the distribution is not rejected. With five claims, the test has little power. Well done if you found it!
+
+71
+00:16:04,438 --> 00:16:17,967
+Let us move on to chapter four, choosing between several distributions. On the ten claims, the exponential with mean one thousand nine hundred and fifty euros and a Pareto distribution both pass the tests.
+
+72
+00:16:18,267 --> 00:16:29,448
+Yet the probability that a claim exceeds five thousand euros is seven point seven percent with the first, and twelve point five percent with the second. Which one to keep?
+
+73
+00:16:30,448 --> 00:16:59,620
+Definition. For a distribution whose k parameters are estimated by maximum likelihood, with a maximum log-likelihood ln L hat, seen in video fifteen, the Akaike information criterion is two times k, minus two times ln L hat. Among several distributions fitted to the same data, we keep the one with the smallest criterion. It was proposed by the Japanese statistician Hirotugu Akaike in nineteen seventy-four.
+
+74
+00:16:59,920 --> 00:17:13,267
+Put simply, the second term rewards a distribution that makes the data likely. The first penalises each added parameter: with enough parameters, any distribution would end up fitting the data, without predicting anything.
+
+75
+00:17:14,267 --> 00:17:37,999
+Worked example. In video fifteen, the log-likelihood of the exponential is minus n times ln theta, minus the sum of the amounts divided by theta. At the maximum, theta hat equals the mean, and the sum divided by the mean is n. We get minus ten times ln of one thousand nine hundred and fifty, minus ten, which is minus eighty-five point seven six.
+
+76
+00:17:38,299 --> 00:17:47,652
+One estimated parameter: the criterion is two times one, plus two times eighty-five point seven six, which is one hundred and seventy-three point five one.
+
+77
+00:17:47,952 --> 00:18:10,205
+For the Pareto distribution of video ten, with a scale fixed at three thousand euros, we set the derivative of the log-likelihood to zero as in video fifteen. Alpha hat is ten, divided by the sum of the logarithms of one plus x over three thousand, which is two point one two. The maximum log-likelihood is minus eighty-seven point two seven.
+
+78
+00:18:10,505 --> 00:18:22,907
+Its criterion is two plus two times eighty-seven point two seven, which is one hundred and seventy-six point five five. The exponential has the smallest criterion: we prefer it.
+
+79
+00:18:23,907 --> 00:18:43,751
+A test answers yes or no. The QQ plot shows where the distribution breaks down. Across, the quantiles of the exponential with mean one thousand nine hundred and fifty euros, video ten. Up, the sorted claims. If the distribution fits, the points follow the diagonal.
+
+80
+00:18:44,051 --> 00:18:53,994
+Claim number i is placed against the quantile of order i minus zero point five, over n. The points in the middle follow the diagonal fairly well.
+
+81
+00:18:54,294 --> 00:19:14,779
+But at both ends, the distribution breaks down. The smallest claim should be about one hundred euros: it is six hundred. The largest should be five thousand eight hundred and forty-two euros: it is four thousand eight hundred. With ten claims, the tail, the most costly part, remains very poorly known.
+
+82
+00:19:15,779 --> 00:19:34,274
+Here is the exam-style problem from the beginning. Out of five hundred policies, two hundred and ninety-five with no claim, one hundred and thirty-five with one, fifty with two and twenty with three. We fit a Poisson distribution. Do we keep it at the five percent level? Pause the video.
+
+83
+00:19:44,574 --> 00:19:59,803
+First lambda hat, the mean. The total number of claims is one hundred and thirty-five, plus two times fifty, plus three times twenty, which is two hundred and ninety-five. Divided by five hundred, lambda hat is zero point five nine.
+
+84
+00:20:00,103 --> 00:20:17,731
+The expected counts are five hundred times e to the minus zero point five nine, which is two hundred and seventy-seven point one six, then one hundred and sixty-three point five three and forty-eight point two four. By difference, eleven point zero seven for three claims or more, above five.
+
+85
+00:20:18,031 --> 00:20:29,387
+The contributions are one point one five, four point nine eight, zero point zero six and seven point two zero. The chi-square is thirteen point three nine.
+
+86
+00:20:29,687 --> 00:20:38,741
+Four classes, minus one, minus one estimated parameter: two degrees of freedom. The threshold is five point nine nine one.
+
+87
+00:20:39,041 --> 00:20:52,977
+Thirteen point three nine is well above the threshold: we reject the Poisson distribution. There are too many policies with no claim and too many with three claims: this is overdispersion. Well done if you found it!
+
+88
+00:20:53,977 --> 00:21:09,404
+Let us sum up. A test starts from a hypothesis, the distribution is right, and rejects it if the statistic exceeds the threshold, that is, if the p-value is under five percent. Not rejecting does not prove the distribution is true.
+
+89
+00:21:09,704 --> 00:21:23,221
+The chi-square adds up the gaps O minus E squared, divided by E, with expected counts of at least five. Its degrees of freedom are k minus one, minus the number of estimated parameters.
+
+90
+00:21:23,521 --> 00:21:31,719
+Kolmogorov-Smirnov measures the largest gap between the staircase of the data and the distribution function of a distribution given in advance.
+
+91
+00:21:32,019 --> 00:21:45,691
+To choose between distributions, the Akaike criterion, two k minus two ln L, keeps the smallest value. And the QQ plot shows where the distribution breaks down, often in the tail.
+
+92
+00:21:46,691 --> 00:21:55,994
+Key takeaway, a chosen distribution is still a hypothesis. We test it against the data, and a test that does not reject proves nothing.
+
+93
+00:21:56,294 --> 00:22:20,518
+Now here is your question. A chi-square test on five classes, with one estimated parameter, gives six point two. At the five percent level, do you reject the distribution? Give your answer in the comments, with your calculation! If this session helped you, like the video, share it and subscribe to follow the actuarial path.
+
+94
+00:22:20,818 --> 00:22:34,740
+Thanks for watching this session, and well done, you have finished the module on insurance statistics! In the next video, force of mortality and life expectancy, we open life insurance. See you very soon!
