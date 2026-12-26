@@ -1,6 +1,7 @@
 # Sauvegarde des vidéos sur le dépôt
 
-Les rendus GitHub Actions expirent (14 à 30 jours). Chaque nuit, le workflow « Sauvegarder les vidéos »
+Les rendus GitHub Actions expirent (14 à 30 jours). À la fin de chaque rendu, et quatre fois par jour en rattrapage (GitHub
+saute souvent des horaires programmés), le workflow « Sauvegarder les vidéos »
 (`.github/workflows/sauvegarde-videos.yml`) copie le dernier rendu de chaque vidéo et de ses Shorts, en français et en
 anglais, dans des **versions brouillon** (Releases) de ce dépôt, qui n'expirent pas.
 

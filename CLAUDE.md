@@ -137,4 +137,4 @@ Stock et production (DEC-115, JG, 20/12/2026) : deux publications par jour sur c
 
 Vertical le soir et Instagram (DEC-116, JG, 20/12/2026) : la vidéo longue qui sort sur YouTube et Facebook part le même soir en vertical (9:16) sur TikTok et Instagram ; Instagram suit le rythme de TikTok pour tous les comptes ; un court de cours n'est jamais en ligne en fin de journée sans sa vidéo longue ; les vidéos se construisent sur GitHub Actions.
 
-Sauvegarde des vidéos (DEC-125, JG, 25/12/2026) : le workflow « Sauvegarder les vidéos » copie chaque nuit le dernier rendu de chaque vidéo et de ses Shorts dans des versions GitHub en brouillon `sauvegarde-<parcours>` ; ne jamais les publier ni les supprimer. Mode d'emploi : `outils/sauvegarde/LISEZMOI.md`.
+Sauvegarde des vidéos (DEC-125, JG, 25/12/2026) : le workflow « Sauvegarder les vidéos » copie à la fin de chaque rendu (et quatre fois par jour en rattrapage) le dernier rendu de chaque vidéo et de ses Shorts dans des versions GitHub en brouillon `sauvegarde-<parcours>` ; ne jamais les publier ni les supprimer. Mode d'emploi : `outils/sauvegarde/LISEZMOI.md`.
