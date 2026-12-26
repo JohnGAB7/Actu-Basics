@@ -2,6 +2,8 @@
 
 Prepared on 25/12/2026 from the 25/12/2026 render (manga, Chatterbox voice, silent writing per DEC-123). Template DEC-067. Status: draft, **not validated by JG**. Claude publishes nothing: you upload and publish, on the date of the global calendar (DEC-081), set by the Diffusion thread.
 
+Scheduling (Diffusion thread, DEC-129): 10/01/2027 at 16:00 Brussels time, in French and in English. The Shorts follow the long video.
+
 Common settings: altered or synthetic content "Yes" (synthetic voice), not made for kids, category Education, language English, playlist "Actuarial path".
 
 ## Files
