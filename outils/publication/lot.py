@@ -152,7 +152,7 @@ def action(pub: Publication, maintenant: dt.datetime) -> str:
     """
     if pub.plateforme == "tiktok":
         # Brouillon TikTok bien avant l'heure (JG, 19/12/2026 ; heures du 26/12/2026, DEC-128) : ceux du
-        # matin dès 7 h, ceux de l'après-midi et du soir dès 14 h 30 (heure de Bruxelles), jamais 30 min avant.
+        # matin dès 6 h 30, ceux de l'après-midi et du soir dès 14 h 15 (heure de Bruxelles), jamais 30 min avant.
         if maintenant - pub.quand > RETARD_TOLERE:
             return "manquee"
         return "publier" if maintenant >= depot_tiktok(pub.quand) else "attendre"
@@ -169,10 +169,11 @@ def action(pub: Publication, maintenant: dt.datetime) -> str:
 
 
 def depot_tiktok(quand: dt.datetime, fuseau: str = "Europe/Brussels") -> dt.datetime:
-    """Heure de dépôt du brouillon TikTok (DEC-128, JG, 26/12/2026) : 7 h pour une sortie avant 14 h 30,
-    sinon 14 h 30 (heure locale, même jour) ; jamais après l'heure prévue. JG publie à 8 h et à 16 h."""
+    """Heure de dépôt du brouillon TikTok : 6 h 30 pour une sortie avant 14 h 15, sinon 14 h 15 (heure
+    locale, même jour) ; jamais après l'heure prévue. JG publie à 8 h et à 16 h (DEC-128, JG, 26/12/2026 :
+    seules les heures de publication changent, les heures de dépôt restent)."""
     local = quand.astimezone(ZoneInfo(fuseau))
-    h, m = (7, 0) if (local.hour, local.minute) < (14, 30) else (14, 30)
+    h, m = (6, 30) if (local.hour, local.minute) < (14, 15) else (14, 15)
     return min(quand, local.replace(hour=h, minute=m, second=0, microsecond=0))
 
 
@@ -206,7 +207,7 @@ def publication_tiktok(quand: dt.datetime, fuseau: str = "Europe/Brussels") -> d
     local = quand.astimezone(ZoneInfo(fuseau))
     if (local.hour, local.minute) >= (18, 0):
         return quand  # Short après une vidéo longue du soir déjà programmée (anglais 18 h)
-    h = 8 if (local.hour, local.minute) < (14, 30) else 16
+    h = 8 if (local.hour, local.minute) < (14, 15) else 16
     return local.replace(hour=h, minute=0, second=0, microsecond=0)
 
 
