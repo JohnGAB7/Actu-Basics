@@ -4,6 +4,9 @@ Tenu à jour par toutes les sessions (Claude, ChatGPT) : **DEC-081**. Avant de p
 
 Dernière mise à jour : 17/12/2026, 22 h 20 : JG avance au **vendredi 18/12** la vidéo 2 du Parcours statistique et « Excel, les fondations » (lots préparés par le fil « Automatiser la publication », publiés par le robot après l'approbation de JG) ; inventaire DEC-097 (fil « Organiser la publication de toutes les vidéos validées »).
 
+> **Excel, mise à jour du 26/12/2026 (DEC-126)** : Niveau 2 « Formules essentielles » le **26/12** (YouTube FR 14 h, EN 18 h ; Facebook FR 15 h, EN 19 h 30), ses six Shorts du 26/12 au soir au 29/12 midi (TikTok et Instagram Excel) ; Niveau 3 « Analyse de données » le **30/12** (YouTube FR 13 h, EN 18 h ; Facebook FR 15 h, EN 19 h 30), ses six Shorts du 30/12 au soir au 2/01 ; Niveau 4 le 3/01 si son envoi YouTube est prêt. Les dates Excel plus bas dans ce fichier sont remplacées.
+
+
 ## 0. Plan vivant (DEC-097, DEC-101) : file, lots, rangement
 
 - **Deux par jour et stock (DEC-115, JG, 20/12)** : deux publications par jour sur chaque chaîne, toute la semaine, **anglais compris (matin et soir)** ; production arrêtée, relancée chaîne par chaîne quand le stock de vidéos prêtes descend à 10. La file ci-dessous (section 3 bis) est à resserrer en conséquence par le fil Diffusion.
