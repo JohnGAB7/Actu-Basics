@@ -121,9 +121,9 @@ Ce qui manquait après la vidéo 20 : la fin de l'examen FM (duration, convexit�
 | 21 | Duration de Macaulay et duration modifiée : mesurer la sensibilité aux taux | FM | 7, Mathématiques 5 |
 | 22 | Convexité et approximation de la variation de valeur actuelle | FM | 21, Mathématiques 6 |
 | 23 | Adossement des flux et immunisation : Redington et immunisation complète | FM | 22 |
-| 24 | Swaps de taux d'intérêt : taux de swap et valeur de marché | FM | 7 |
-| 25 | Les déterminants des taux d'intérêt : inflation, risque de défaut, liquidité et politique monétaire | FM | 4 |
-| 26 | Problèmes de synthèse type examen FM | FM | 2 à 7, 21 à 25 |
+| 24 | Swaps de taux d'intérêt : taux de swap et valeur de marché | cours universitaires (Laval ACT-1001, Montréal ACT 2243), FSA INV ; hors FM 2027 (section 10) | 7 |
+| 25 | Les déterminants des taux d'intérêt : inflation, risque de défaut, liquidité et politique monétaire | cours universitaires (Laval ACT-1001, Montréal ACT 2243), FSA INV ; hors FM 2027, sauf taux réel et inflation en définition (section 10) | 4 |
+| 26 | Problèmes de synthèse type examen FM | FM (sujets 1 à 5 ; 24 et 25 hors examen) | 2 à 7, 21 à 25 |
 | | **A3 et A4 · Assurance vie (FAM, partie vie)** | | |
 | 27 | Âges fractionnaires : répartition uniforme des décès et force constante | FAM | 18 |
 | 28 | Tables sélectes et tables ultimes | FAM | 27 |
@@ -133,7 +133,7 @@ Ce qui manquait après la vidéo 20 : la fin de l'examen FM (duration, convexit�
 | 32 | Récurrence des provisions, profit annuel et équation de Thiele | FAM, ALTAM | 31, Mathématiques 17 |
 | 33 | Contrats sur deux têtes : vie conjointe et dernier survivant | FAM, ALTAM | 20 |
 | 34 | Modèles à plusieurs états et décréments multiples | FAM, ALTAM | 32, Mathématiques 18 |
-| 35 | Problèmes de synthèse type FAM, partie vie | FAM | 18 à 20, 27 à 34 |
+| 35 | Problèmes de synthèse type FAM, partie vie | FAM (sujets 6 à 10) | 18 à 20, 27 à 34, 60 à 62, 99 à 103 |
 | | **A5 à A7 · Assurance non-vie (FAM, partie non-vie, et Exam 5)** | | |
 | 36 | Lois de sinistres de l'assureur : familles, queues, mélanges et transformations | FAM, MAS-I | 10, Probabilités 18, 22 |
 | 37 | Par perte ou par paiement : effet d'une franchise sur la fréquence et la sévérité | FAM | 13, 36 |
@@ -141,29 +141,29 @@ Ce qui manquait après la vidéo 20 : la fin de l'examen FM (duration, convexit�
 | 39 | Modèle collectif : loi composée, récurrence de Panjer et approximations | FAM | 12, 38, Probabilités 33 |
 | 40 | Réassurance et prime stop-loss | FAM | 39 |
 | 41 | Crédibilité de fluctuation limitée | FAM, MAS-II | 12, Probabilités 12 |
-| 42 | Crédibilité bayésienne et crédibilité de Bühlmann | FAM, MAS-II, ASTAM | 41, Probabilités 13, 18 |
-| 43 | Crédibilité de Bühlmann-Straub et estimation empirique | FAM, MAS-II, ASTAM | 42 |
+| 42 | Crédibilité bayésienne et crédibilité de Bühlmann | ASTAM, MAS-II, Exam 5 (pas FAM, section 10) | 41, Probabilités 13, 18 |
+| 43 | Crédibilité de Bühlmann-Straub et estimation empirique | ASTAM, MAS-II, Exam 5 (pas FAM, section 10) | 42 |
 | 44 | Tarification non-vie : exposition, tendance, développement et prime indiquée | FAM, Exam 5 | 13, 39 |
 | 45 | Provisionnement : triangle de développement et Chain Ladder | FAM, Exam 5 | 44 |
 | 46 | Bornhuetter-Ferguson et Cape Cod | FAM, Exam 5 | 45 |
 | 47 | Estimer avec des données tronquées et censurées | FAM, ASTAM | 15, 37 |
-| 48 | Problèmes de synthèse type FAM, partie non-vie | FAM | 36 à 47 |
+| 48 | Problèmes de synthèse type FAM, partie non-vie | FAM (sujets 1 à 6) | 36 à 47, 60 à 62, 110 |
 | | **Après FAM · ASTAM et ALTAM** | | |
 | 49 | Mesures de risque : VaR, TVaR et valeurs extrêmes | ASTAM, Exam 9 | 36, Statistique 89 |
 | 50 | Théorie de la ruine : modèle de Cramér-Lundberg et coefficient d'ajustement | ASTAM, MAS-I | 39, Probabilités 39 |
 | 51 | Choisir un modèle de sinistres : vraisemblance, AIC, BIC et validation | ASTAM | 17, 47 |
 | 52 | Tarifer avec des modèles linéaires généralisés | Exam 5, Exam 8, PA | 44, Statistique 58, 59 |
 | 53 | Incertitude des provisions : modèle de Mack et bootstrap | Exam 7, ASTAM | 46, Statistique 61 |
-| 54 | Tables prospectives et amélioration de la mortalité : le modèle de Lee-Carter | ALTAM | 28 |
+| 54 | Tables prospectives et amélioration de la mortalité : le modèle de Lee-Carter | cours universitaires, master (Waterloo ACTSC 454) ; pas ALTAM (section 10) | 28, 118 |
 | 55 | Profit testing : flux, marges et valeur actuelle des profits | ALTAM | 32 |
 | 56 | Mathématiques des régimes de retraite : prestations définies, salaires et coût normal | ALTAM | 34 |
 | 57 | Rentes variables et garanties : les options cachées dans les contrats | ALTAM | 55, 61 |
 | 58 | Problèmes de synthèse type ALTAM | ALTAM | 32 à 34, 54 à 57 |
 | 59 | Problèmes de synthèse type ASTAM | ASTAM | 41 à 43, 47, 49 à 53 |
 | | **Finance actuarielle** | | |
-| 60 | Produits dérivés : contrats à terme, options et parité call-put | finance actuarielle I, métiers quantitatifs | 7 |
-| 61 | Évaluer une option : le modèle binomial | finance actuarielle I | 60 |
-| 62 | Le modèle de Black-Scholes et les grecques | finance actuarielle II | 61, Probabilités 46 |
+| 60 | Produits dérivés : contrats à terme, options et parité call-put | FAM sujet 6, finance actuarielle I, métiers quantitatifs ; à regarder après 34 et avant 35 (section 10) | 7 |
+| 61 | Évaluer une option : le modèle binomial | FAM sujet 6, finance actuarielle I ; avant 35 (section 10) | 60 |
+| 62 | Le modèle de Black-Scholes et les grecques | FAM sujet 6, finance actuarielle II ; avant 35 (section 10) | 61 ; démonstration : Probabilités 46 |
 | 63 | Couvrir un risque de marché : couverture delta et adossement dynamique | finance actuarielle II, ALTAM | 62 |
 | | **Solvabilité, cadre canadien, retraite et assurance collective** | | |
 | 64 | Capital et solvabilité : capital économique et agrégation des risques | mathématiques de la solvabilité, Exam 9 | 49, Statistique 76 |
@@ -234,3 +234,97 @@ Comparaison notion par notion : `docs/parcours/couverture-cours-session-1.md`. P
 | 105 | Assurance habitation et responsabilité civile | risques couverts, définition de la résidence, types de contrats (formules de base, étendue, tous risques) ; exclusions, limitations, franchises, avenants ; indemnisation (valeur à neuf, valeur dépréciée) ; variables de tarification en habitation ; responsabilité civile : définition, Code civil, preuves, intervenants, couverture, indemnités, contrat | après 104 | 104 |
 
 **Exigence de qualité (DEC-133, JG, 27/12/2026)** : chaque notion est expliquée « à la perfection », pas à pas, avec une animation vectorielle de haut niveau. Toute région d'intégration ou de sommation, à deux ou trois variables, se construit à l'écran en vectoriel. Les bandes ou les tranches balaient la région au rythme de la voix, et une région à trois variables tourne en perspective. Chaque intégrale ou somme double est calculée dans les deux ordres (consigne de JG du 06/12/2026). Le domaine d'une fonction de deux ou trois variables est tracé, pas seulement décrit. Sur le site, chaque leçon de ce type a son animation interactive : un curseur déplace la bande et un bouton change l'ordre d'intégration.
+
+## 10. Compléments du contrôle approfondi (vidéos 106 et suivantes, 27/12/2026)
+
+**Demande de JG (27/12/2026)** : un Parcours actuariel « extrêmement complet ». **Statut : compléments proposés par le contrôle du 27/12/2026, à confirmer par JG.** Les vidéos 1 à 20 (produites) et 21 à 26 (en production) gardent leur numéro, leur titre et leur contenu ; seules les étiquettes d'examen fausses sont corrigées. Comme pour la section 9, les nouvelles vidéos gardent un numéro à la suite, et la colonne « Place » dit après quelle vidéo les regarder.
+
+Le plan a été comparé objectif par objectif aux programmes de la Society of Actuaries (FM de février 2027, FAM de février 2027, ALTAM et ASTAM d'octobre 2026, SRM, PA, ATPA, VEE, FSA), de la Casualty Actuarial Society (MAS-I, MAS-II, Exam 5, Exam 6C, Exams 7 à 9, PCPA), de l'Institut canadien des actuaires (agrément universitaire, modules ACIA, examen Capstone) et aux baccalauréats et maîtrises en actuariat de Laval, de l'UQAM (programme 7359), de Montréal, de Concordia et de Waterloo. Sources, liens et constats détaillés : `docs/parcours/controle-programmes-2026-12-27.md`. Programme détaillé de chaque vidéo dans l'ordre de visionnage : `docs/parcours/programme-detaille-actuariat.md`.
+
+### Étiquettes d'examen corrigées
+
+Les programmes 2026-2027 ont bougé : une fiche mal étiquetée trompe un candidat. Les cellules « Examens et cours visés » du tableau de la section 7 sont corrigées en conséquence ; aucun numéro ne change.
+
+| Vidéo | Étiquette d'avant | Constat | Étiquette corrigée | Ordre de visionnage |
+|---|---|---|---|---|
+| 24 (swaps) | FM | Les swaps ne figurent plus dans les objectifs de FM 2027 (cinq sujets seulement) | cours universitaires (Laval ACT-1001, Montréal ACT 2243), FSA INV ; hors FM 2027 | inchangé ; contenu universitaire gardé |
+| 25 (déterminants des taux) | FM | FM 2027 ne garde le taux réel et l'inflation qu'en définition (sujet 1) | cours universitaires, FSA INV ; hors FM 2027 sauf la définition du taux réel | inchangé ; contenu universitaire gardé |
+| 26 (synthèse FM) | FM | Doit suivre les cinq sujets de FM 2027 | FM, sujets 1 à 5 ; si un problème porte sur les swaps ou les déterminants des taux, il est marqué « hors FM 2027 » | inchangé |
+| 42, 43 (Bühlmann, Bühlmann-Straub) | FAM, MAS-II, ASTAM | FAM 2027 ne retient que la crédibilité de fluctuation limitée (sujet 4) | ASTAM (sujet 5), MAS-II (A), Exam 5 (A) ; pas FAM | inchangé |
+| 54 (Lee-Carter) | ALTAM | Absent des objectifs d'ALTAM d'octobre 2026 | cours universitaires, master (Waterloo ACTSC 454) | après 118 (mortalité d'expérience), qui devient un prérequis |
+| 60, 61, 62 (options) | finance actuarielle I et II | Sujet 6 de FAM 2027 « Option Pricing Fundamentals » (2,5 à 7,5 %) : calls, puts, parité call-put, modèle binomial, Black-Scholes, couverture delta | FAM sujet 6, finance actuarielle I et II | **avancées : après 34 (et 108, 109), avant la synthèse FAM 35** ; 63 reste dans le bloc finance. Pour 62, la formule et la couverture delta suffisent à FAM ; la démonstration par Probabilités 46 se regarde plus tard si besoin |
+| 35, 48 (synthèses FAM) | FAM | Il leur manquait les sujets 6 (options) et 7 (produits) | FAM, sujets 6 à 10 pour 35, sujets 1 à 6 pour 48 | prérequis complétés : 60 à 62 et 99 à 103 pour 35 ; 60 à 62 et 110 pour 48 |
+| 95 (en partie) | (aucune) | La méthode de l'année d'investissement est exclue du manuel de FM 2027 | « Université (Laval ACT-1001), hors FM » pour ce chapitre ; le reste de 95 vise FM sujets 1 et 5 | inchangé |
+| 97 (en partie) | (aucune) | Le prix d'une obligation entre deux coupons est exclu de FM 2027 ; l'effet de l'impôt n'y figure pas | « Université (Laval ACT-1001), hors FM » pour ces chapitres ; obligation remboursable par anticipation : FM sujet 4 | inchangé |
+
+### Nouvelles vidéos (106 à 127)
+
+| N° | Vidéo | Notions détaillées | Examens et cours visés | Place | Prérequis |
+|---:|---|---|---|---|---|
+| 106 | Rentes et assurances fractionnées : les approximations de Woolhouse | formule de Woolhouse à deux termes, puis à trois termes avec la force de mortalité ; rentes viagères, temporaires et différées payables m fois par an ; comparaison avec la répartition uniforme des décès (fonctions α(m) et β(m)) ; primes fractionnées ; précision mesurée sur une table | FAM 9, ALTAM 2b | après 29 | 20, 27, 29 |
+| 107 | Risque aggravé et provisions nettes modifiées | surmortalité par majoration d'âge, par ajout constant à la force de mortalité, par multiple constant du taux de décès ; prime d'un risque aggravé ; provisions brutes, nettes et nettes modifiées ; prime nivelée modifiée, méthode de la prime temporaire d'un an (Full Preliminary Term), zillmérisation | FAM 10c, 10e | après 31 | 31, 101 |
+| 108 | Estimer un modèle à plusieurs états : intensités de transition et tables à décréments associées | intensités constantes par morceaux ; vraisemblance à partir des temps d'exposition et des nombres de transitions ; estimateur du maximum de vraisemblance et intervalle de confiance asymptotique ; Chapman-Kolmogorov en temps discret ; construire et déconstruire une table à décréments multiples à partir des tables à décrément simple associées | ALTAM 1g, 1h, 1i | après 34 | 15, 34, Statistique 86, Mathématiques 18 |
+| 109 | Soins de longue durée et résidences de soins continus (CCRC) | modèle de Markov (autonome, soins, décès) ; équations de Kolmogorov progressives résolues pas à pas ; primes et provisions d'états, équation de Thiele multi-états ; contrats de résidence de soins continus de types A, B et C ; hétérogénéité de la mortalité | ALTAM 1b, 2c, 2d | après 108 | 34, 108, Mathématiques 17 |
+| 110 | Limites accrues, facteurs de franchise, ratio d'élimination des pertes et inflation | ratio d'élimination des pertes ; effet de l'inflation sur une franchise et une limite ; facteur de limites accrues ; facteur de franchise ; coassurance et perte maximale couverte, ordre d'application | FAM 1c, ASTAM 3b, 3c, Exam 5 A.4 | après 37 | 37 |
+| 111 | Discrétiser une loi de sévérité avant la récurrence de Panjer | méthode d'arrondi ; appariement local des moments ; choix du pas ; erreur commise ; application à une loi composée | ASTAM 2b | après 39 | 39 |
+| 112 | Simulation stochastique actuarielle : charge totale, réassurance et provisions par Monte-Carlo | simuler le nombre puis les montants ; estimer moyenne, quantiles et prime stop-loss ; erreur de Monte-Carlo et intervalle ; graine et reproductibilité ; réduction de variance ; comparaison avec Panjer et l'approximation normale | Laval ACT-2001, ASTAM 2, PA | après 111 | 39, 111, Statistique 61, 96, 97 |
+| 113 | Préparer les données de tarification : années, mise au niveau des primes et indication de taux | années civile, de police, d'accident et de déclaration ; primes souscrites, acquises et en vigueur ; mise au niveau des taux actuels (méthode du parallélogramme, extension des primes) ; audit de prime ; frais fixes et variables, profit et aléas ; méthodes de la prime pure et du ratio de sinistres ; méthode du ratio de sinistres attendu ; quatre principes de tarification | FAM 5, Exam 5 A.1 à A.3 | après 44 | 44 |
+| 114 | Différentiels de classification, relativités et rééquilibrage | relativités par classe et par territoire ; méthode de la prime pure et méthode du ratio de sinistres pour les relativités ; effet de compensation (off-balance) et rééquilibrage (balancing back) ; franchises et limites dans la grille ; lien avec les modèles linéaires généralisés (52) | ASTAM 6e, Exam 5 A.4 | après 113 | 110, 113 |
+| 115 | Provisionnement : sinistres en suspens, Berquist-Sherman, Benktander et facteur de queue | facteur de queue ; diagnostics d'un triangle ; développement des sinistres en suspens ; ajustements de Berquist-Sherman (provisions dossier par dossier, vitesse de règlement) ; méthode de Benktander ; méthode fréquence-sévérité déterministe | Exam 5 B.1, B.2 | après 46 | 46 |
+| 116 | Frais de règlement, sauvetage et subrogation, réassurance et contrôle réel contre attendu | frais de règlement imputables et non imputables (ALAE, ULAE ; les sigles restent à l'écran) ; méthode classique du ratio payé sur payé ; triangles de sauvetage et de subrogation ; provisions brutes, cédées et nettes ; contrôle réel contre attendu entre deux évaluations | Exam 5 B.3 | après 115 | 115 |
+| 117 | Provisionnement statistique : Poisson, Poisson surdispersé, fréquence-sévérité et méthode bayésienne | modèle de Poisson des incréments et son lien avec Chain Ladder ; Poisson surdispersé et paramètre de dispersion ; erreur de prédiction ; modèle fréquence-sévérité stochastique ; méthode bayésienne et lien avec Bornhuetter-Ferguson | ASTAM 6a, 6b, Exam 7 | après 53 | 52, 53, Statistique 58, 70 |
+| 118 | Mortalité d'expérience : exposition, Nelson-Aalen, graduation et rapport réel sur attendu | expositions initiale et centrale ; estimateurs bruts ; Kaplan-Meier (rappel) et Nelson-Aalen ; graduation (Whittaker-Henderson, ajustement de Gompertz-Makeham) ; tests de lissage ; rapport réel sur attendu ; hétérogénéité de la mortalité | Waterloo ACTSC 454, ALTAM 1a | après 117, avant 54 | 18, 28, 47, Statistique 80 |
+| 119 | Gains par source et délai de récupération actualisé | profit attendu et profit réel ; décomposition du gain par source (intérêt, mortalité, frais, rachats) et effet de l'ordre ; délai de récupération actualisé ; rappel de la signature de profit, de la VAN et du TRI ; provisions fixées par profit testing | ALTAM 4b, 4c | après 55 | 32, 55 |
+| 120 | Assurance vie universelle : valeur de compte, types A et B et garanties de non-déchéance | prime souple, intérêt crédité, coût de l'assurance sur le montant net au risque, frais ; récurrence de la valeur de compte ; type A (capital constant) et type B (capital plus valeur de compte) ; valeur et frais de rachat ; garantie de non-déchéance et sa provision ; profit testing sous meilleure estimation et sous stress | ALTAM 6, Laval ACT-1000 | après 119 | 55, 99, 119 |
+| 121 | Laboratoire 1 en tableur et en R : mathématiques financières | tableau d'amortissement, prix et valeur comptable d'une obligation, taux de rendement interne par valeur cible, duration, convexité et immunisation d'un portefeuille, construits en Excel puis en R ; vérification d'un calcul à la main ; fichiers rendus comme au Capstone | UQAM ACT2035, Montréal ACT 3282, Capstone ICA | après 26 | 26, 95 à 97, Statistique 93, Parcours Excel |
+| 122 | Laboratoire 2 en tableur et en R : vie et non-vie | table de mortalité, primes et provisions récursives, profit test complet ; triangle, Chain Ladder et Bornhuetter-Ferguson ; simulation d'une charge totale ; documentation et contrôle des fichiers | UQAM ACT3035, Montréal ACT 3282, Capstone ICA, PCPA | après 120 | 46, 55, 112, 120, Statistique 93, 94 |
+| 123 | Théorie du portefeuille et investissements : Markowitz, frontière efficiente et couverture | rendement et risque d'un portefeuille ; variance à deux actifs et diversification ; frontière efficiente, portefeuille de variance minimale, droite de marché des capitaux, ratio de Sharpe ; lien avec le modèle d'évaluation des actifs financiers (73) ; efficience des marchés ; couverture par contrats à terme ; risque de change | Laval ACT-1006, ACT-2011, Montréal ACT 2243, ACT 3253, Waterloo ACTSC 372, FSA INV 101 | après 73 | 60, 73 |
+| 124 | Communication actuarielle : note technique, rapport et présentation à un non-spécialiste | public et objectif ; structure d'un rapport (résumé, données, hypothèses, méthodes, résultats, limites, sensibilités) ; note de tarification ; lettre d'opinion ; présenter un chiffre, un graphique et son incertitude ; normes de pratique sur les communications | Module ACIA 1, FSA DMAC, FAP, Exam 5 B.3, SFU ACMA 360W | après 75 | 74, 75 |
+| 125 | Préparer le Capstone de l'ICA et le PCPA de la CAS : projet long terme et méthode de l'examen ouvert | format du Capstone (section commune de 4 h, section spécialisée de 2 h, court terme ou long terme, réponses en texte, en R ou en Excel) ; format du PCPA (examen de 2 h et projet de deux semaines) ; projet long terme sur un contrat d'Actu-Basics Assurance (entreprise fictive) ; gestion du temps, documentation, justification des hypothèses | Capstone ICA, CAS PCPA | après 124 | 74, 122, 124 |
+| 126 | Changement climatique et risques émergents | risques physiques et de transition ; scénarios climatiques ; non-stationnarité des valeurs extrêmes ; tests de résistance climatiques ; risques émergents (cyber, pandémie) ; effets sur la tarification, les provisions et le capital | maîtrise UQAM, ICA, CAS Exam 9 A | volet master, après 86 | 86, Statistique 89 |
+| 127 | Tarification par expérience et tarification individuelle | crédibilité de l'expérience d'un assuré ; facteur d'expérience ; plans rétrospectifs (prime de base, facteurs, minimum et maximum) ; franchises de grands comptes ; tarification en excédent ; classification avancée | CAS Exam 8 | volet master, après 89 | 43, 89, 110 |
+
+### Notions ajoutées à des vidéos prévues
+
+Ces notions n'ont pas besoin d'une vidéo à elles : elles sont nommées, définies et exercées dans une vidéo déjà prévue (titre inchangé). Les vidéos produites (1 à 20) ne sont pas refaites ; ce qui leur manque est repris dans une vidéo suivante.
+
+- **27** : approximations d'accélération des sinistres (FAM 9), par exemple $\bar A_x \approx (1+i)^{1/2} \times A_x$ et $A^{(m)}_x \approx (1+i)^{(m-1)/(2m)} \times A_x$ (les vidéos 19 et 20 sont produites).
+- **30** : covariance de deux variables de valeur actuelle, par exemple entre une temporaire et un capital différé (FAM 9 ; 19 et 20 sont produites).
+- **33** : les deux formulations de la vie conjointe, par variable du statut et par modèle à plusieurs états, et la dépendance des durées de vie (ALTAM 3).
+- **35 et 48** : problèmes sur les options (sujet 6 de FAM) et sur les produits (sujet 7, vidéos 99 à 103).
+- **37** : ratio d'élimination des pertes et inflation, introduits ici puis développés en 110 (FAM 1c).
+- **39** : modèle individuel à côté du modèle collectif, méthode de convolution, approximations normale et log-normale (FAM 2).
+- **40** : commencer par le but de la réassurance et ses types de contrats (ACT-1000), puis réassurance proportionnelle et en excédent de sinistre, partage entre assureur et réassureur (FAM 1).
+- **43** : Bayes empirique semi-paramétrique (ASTAM 5).
+- **44 et 45** : méthode du ratio de sinistres attendu et méthodes de la prime pure et du ratio de sinistres nommées dès 44 (FAM 5), détaillées en 113.
+- **47** : données groupées dans la vraisemblance (FAM 3).
+- **49** : propriétés d'une mesure de risque cohérente (FAM 2, ASTAM 1).
+- **55** : vecteur de profit, marge de profit et provisions par profit testing, puis renvoi à 119 pour les gains par source.
+- **56** : méthodes des unités de crédit projetées et des unités de crédit traditionnelles (PUC, TUC), régimes salaire final, moyenne de carrière et moyenne de carrière revalorisée, taux de remplacement, taux de cotisation d'un régime à cotisations définies pour un taux cible (ALTAM 5).
+- **57 et 63** : coût du rééquilibrage en temps discret d'une couverture delta des garanties de rentes variables (ALTAM 7).
+- **58 et 59** : synthèses ALTAM et ASTAM élargies aux vidéos 106, 108, 109, 118 à 120 (ALTAM) et 110, 111, 114, 117 (ASTAM).
+- **66** : examen de la santé financière (FCT), opinion de l'actuaire désigné, réserves pour tremblement de terre, Facility Association et régimes de répartition des risques, régimes publics d'indemnisation automobile, Loi sur les sociétés d'assurances (Exam 6C A, B, C).
+- **70 à 73** : les deux VEE (Économie, Comptabilité et finance) correspondent chacune à un cours universitaire d'un trimestre ; ces vidéos sont à faire plus longues, ou dédoublées si JG le souhaite (point ouvert).
+- **74** : rendu en R et en Excel avec rapport écrit, comme au Capstone (section court terme) et au projet du PCPA.
+- **99** : renvoi à 120 pour la mécanique de la vie universelle ; **101** : renvoi à 107 pour la tarification du risque aggravé ; **104** : renvoi à 114 pour les relativités.
+
+### Ordre : une remarque sur 103 à 105
+
+La colonne « Place » de la section 9 met 99 à 105 juste après la vidéo 1, mais 103 suppose les vidéos 3 et 5 (rentes) et 104 la vidéo 13 (prime pure, franchise). Le programme détaillé suit la colonne « Place » ; chaque vidéo concernée donne le rappel nécessaire. Proposition à confirmer par JG : regarder 103 après 5, et 104 et 105 après 13.
+
+### Hors programme volontaire (et pourquoi)
+
+Règle : ni examen visé par le parcours, ni cours d'un baccalauréat ou d'une maîtrise en actuariat agréés.
+
+- **Réglementation américaine détaillée** (FSA GH 201-U et ILA 201-U, CAS Exam 6US, certificats de l'association des commissaires aux assurances des États-Unis) : juridiction étrangère au public francophone et canadien, et règles qui changent chaque année.
+- **Réassurance vie avancée** (FSA CP 341) : cours de fellowship très spécialisé ; la réassurance de base (40) et avancée (85) suffit au baccalauréat et à la maîtrise.
+- **Stratégie d'entreprise** (FSA CP 311) : discipline de gestion, pas d'actuariat ; l'ERM (67, 92) couvre la part actuarielle.
+- **Lectures des Exams 7 et 8 de la CAS** (articles de recherche datés, révisés à chaque session) : les techniques elles-mêmes sont enseignées (53, 88, 115 à 117, 127), pas les articles.
+- **SP9 de l'IFoA** (titre CERA par la CAS) : programme britannique propre ; l'ERM est traité en 67 et 92.
+- **Exam 6 Taipei et International de la CAS** : réglementations locales, hors du public visé.
+- **Fiscalité et planification successorale** (options de l'UQAM) : discipline voisine ; seuls les régimes enregistrés (103) et l'effet de l'impôt sur un rendement (97) restent.
+- **Fellowships complets par domaine** (cours FSA, FCAS 7 à 9) : déjà hors parcours (section 7), révisés chaque année ; ils pourront faire l'objet de parcours par spécialité.
+
+Ces choix sont des jugements, aucune source officielle ne fixe ce qui doit rester hors d'un tel parcours : à confirmer par JG.
+
+Total du parcours : **127 vidéos**, dont 107 au volet baccalauréat (1 à 76, 95 à 125) et 20 au volet master (77 à 94, 126, 127).
