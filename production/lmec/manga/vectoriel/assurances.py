@@ -809,5 +809,100 @@ def swap_jambes(o, d):
     return [e_spots, e_terme, e_swap, e_ecarts]
 
 
+COMPOSANTES = (("reel", GRIS, "taux réel", "real rate"), ("inflation", BLEU, "inflation", "inflation"),
+               ("defaut", ALERTE, "risque de défaut", "default risk"), ("liquidite", OR, "liquidité", "liquidity"),
+               ("terme", ENCRE, "prime d'échéance", "term premium"))
+
+
+def composantes_taux(o, d):
+    """Ce qui fait un taux : pour 1 à 4 titres `titres` ({nom: texte ou {fr, en}, reel, inflation, defaut, liquidite,
+    terme}, en points de %), une barre empilée qui se construit composante par composante (taux réel gris, inflation
+    bleue, défaut rouge, liquidité or, prime d'échéance encre) ; chaque tranche est chiffrée et la légende s'écrit à
+    droite ; à la dernière étape, le taux total s'affiche au-dessus de chaque barre. Une étape par composante présente."""
+    mn, lg = o.mn, o.lg
+    x0, y0, x1, y1 = o.zone
+    tit = d["titres"]
+    k = len(tit)
+    comps = [c for c in COMPOSANTES if any(float(t.get(c[0], 0)) > 0 for t in tit)]
+    tot = [sum(float(t.get(c[0], 0)) for c in comps) for t in tit]
+    pas = pas_joli(max(tot), 4)
+    hi = math.ceil(max(tot) * 1.2 / pas) * pas
+    W = x1 - x0
+    xg = x0 + 0.62 * W
+    Rp = Repere(o, x0 + 150, y0 + 70, xg - 30, y1 - 120)
+    larg = (Rp.x1 - Rp.x0) / k
+
+    def p100(val, dec=2):
+        t = _num(val, lg, dec)
+        return t + r"\ \%" if lg == "fr" else t + r"\%"
+
+    def Y(val):
+        return Rp.y(val, 0, hi)
+
+    gy = Rp.graduation(0, hi, pas, lg, "gauche", taille=28)
+    noms = [str(t["nom"][lg]) if isinstance(t["nom"], dict) else str(t["nom"]) for t in tit]
+    gx = mn.VGroup(*[_ajuste(o, o.texte(nm, 30), larg - 20).move_to(o.px(Rp.x0 + larg * (j + 0.5), Rp.y1 + 40))
+                     for j, nm in enumerate(noms)])
+    bw = min(larg * 0.55, 230)
+    tranches, chiffres = [], []
+    bas = [0.0] * k
+    for cle, coul, _, _ in comps:
+        rangee, ch = [], []
+        for j, t in enumerate(tit):
+            val = float(t.get(cle, 0))
+            if val <= 0:
+                continue
+            ya, yb = Y(bas[j] + val), Y(bas[j])
+            xc = Rp.x0 + larg * (j + 0.5)
+            r = mn.Rectangle(width=o.lg_px(bw), height=o.lg_px(max(yb - ya, 2)), color=coul, stroke_width=4,
+                             fill_color=coul, fill_opacity=0.55 if coul != ENCRE else 0.25)
+            r.move_to(o.px(xc, (ya + yb) / 2))
+            rangee.append(r)
+            e = o.formule(p100(val), taille=30 if yb - ya > 44 else 24, couleur=ENCRE)
+            if yb - ya > 44:
+                e.move_to(o.px(xc, (ya + yb) / 2))
+            else:
+                e.move_to(o.px(xc + bw / 2 + 12, (ya + yb) / 2)).shift(mn.RIGHT * e.width / 2)
+            ch.append(e)
+            bas[j] += val
+        tranches.append(rangee)
+        chiffres.append(ch)
+    totaux = [o.carte(o.formule(p100(tt), taille=38), fond=OR).move_to(o.px(Rp.x0 + larg * (j + 0.5), Y(tt) - 46))
+              for j, tt in enumerate(tot)]
+    for c in totaux:
+        o.dans_zone(c)
+    xc = xg + 30
+    legende = []
+    for n_, (cle, coul, fr, en) in enumerate(comps):
+        carre = mn.Square(side_length=o.lg_px(38), color=coul, stroke_width=4, fill_color=coul,
+                          fill_opacity=0.55 if coul != ENCRE else 0.25).move_to(o.px(xc + 19, y0 + 130 + 90 * n_))
+        lib = o.texte(mots(lg, fr, en), 32, ENCRE).next_to(carre, mn.RIGHT, buff=0.2)
+        g = mn.VGroup(carre, lib)
+        _ajuste(o, g, x1 - xc - 10)
+        g.move_to(o.px(xc, y0 + 130 + 90 * n_)).align_to(o.px(xc, 0), mn.LEFT)
+        legende.append(g)
+    e_tot = o.texte(mots(lg, "taux du titre : la somme", "yield of the security: the sum"), 30, OR)
+    _ajuste(o, e_tot, x1 - xc - 10)
+    e_tot.move_to(o.px(xc, y0 + 130 + 90 * len(comps) + 20)).align_to(o.px(xc, 0), mn.LEFT)
+
+    def etape(n_):
+        def f():
+            anim = []
+            if n_ == 0:
+                anim.append([mn.Create(Rp.axes()), mn.FadeIn(gy), mn.FadeIn(gx)])
+            anim.append([mn.FadeIn(legende[n_], shift=mn.RIGHT * 0.3)])
+            anim.append([mn.LaggedStart(*[mn.GrowFromEdge(r, mn.DOWN) for r in tranches[n_]], lag_ratio=0.3)])
+            anim.append([mn.LaggedStart(*[mn.FadeIn(e) for e in chiffres[n_]], lag_ratio=0.3)])
+            if n_ == len(comps) - 1:
+                anim.append([mn.LaggedStart(*[mn.FadeIn(c, scale=1.2) for c in totaux], lag_ratio=0.3),
+                             mn.Write(e_tot)])
+            anim.append(0.8)
+            return o.Suite(anim)
+        return f
+
+    return [etape(n_) for n_ in range(len(comps))]
+
+
 ASSURANCES = {f.__name__: f for f in (capital_differe, flux_deces, sensibilite_taux, rente_barres,
-                                        balance_duration, approx_convexite, surplus_redington, swap_jambes)}
+                                        balance_duration, approx_convexite, surplus_redington, swap_jambes,
+                                        composantes_taux)}

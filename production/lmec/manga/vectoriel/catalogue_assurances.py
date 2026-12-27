@@ -162,5 +162,35 @@ def swap_jambes(d: dict) -> int:
     return 4
 
 
+def composantes_taux(d: dict) -> int:
+    """`titres` : 1 à 4 titres {nom (texte ou {fr, en}), et des composantes en points de % parmi reel, inflation,
+    defaut, liquidite, terme (positives ou nulles, au moins deux présentes en tout, total au plus 25)}. Une étape par
+    composante présente."""
+    _exiger(d, "titres")
+    tit = d["titres"]
+    cles = ("reel", "inflation", "defaut", "liquidite", "terme")
+    if not isinstance(tit, list) or not 1 <= len(tit) <= 4:
+        raise PageInvalide("vecto composantes_taux : titres, liste de 1 à 4 titres")
+    for t in tit:
+        if not isinstance(t, dict) or "nom" not in t or not set(t) <= {"nom", *cles}:
+            raise PageInvalide("vecto composantes_taux : titre {nom, reel, inflation, defaut, liquidite, terme}")
+        nm = t["nom"]
+        if isinstance(nm, dict):
+            if set(nm) != {"fr", "en"}:
+                raise PageInvalide("vecto composantes_taux : nom {fr, en}")
+        elif not isinstance(nm, str):
+            raise PageInvalide("vecto composantes_taux : nom en texte")
+        vals = [t.get(c, 0) for c in cles]
+        if any(isinstance(v, bool) or not isinstance(v, (int, float)) or v < 0 for v in vals):
+            raise PageInvalide("vecto composantes_taux : composantes en % positives ou nulles")
+        if not 0 < sum(vals) <= 25:
+            raise PageInvalide("vecto composantes_taux : taux total entre 0 et 25 %")
+    n = sum(1 for c in cles if any(t.get(c, 0) > 0 for t in tit))
+    if n < 2:
+        raise PageInvalide("vecto composantes_taux : au moins deux composantes")
+    return n
+
+
 ASSURANCES = {f.__name__: f for f in (capital_differe, flux_deces, sensibilite_taux, rente_barres,
-                                        balance_duration, approx_convexite, surplus_redington, swap_jambes)}
+                                        balance_duration, approx_convexite, surplus_redington, swap_jambes,
+                                        composantes_taux)}
