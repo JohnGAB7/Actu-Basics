@@ -739,6 +739,7 @@ def page_animation(d: dict, m: dict, a: dict, langue: str) -> str:
         f'<div class="page-head"><span class="eyebrow">{t["animation"]}</span><h1>{e(titre)}</h1>'
         f'<p class="lead">{e(accroche)}</p></div>'
         f'<section data-figure="{e(a["figure"])}"><noscript><p>{t["animation_js"]}</p></noscript></section>'
+        f'<script defer src="{base}assets/figures/figure-core.js"></script>'
         f'<script defer src="{base}assets/figures/{e(a["figure"])}.js"></script>'
         f'<p class="lead"><a href="../index.html">← {e(mod_titre(m, langue))}</a></p></main>')
 
