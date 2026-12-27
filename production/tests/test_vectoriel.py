@@ -52,6 +52,9 @@ EXEMPLES = {
     "ecarts_moyenne": ({"valeurs": [12, 15, 9, 20, 14]}, 4),
     "fraction_grille": ({"numerateur": 18, "denominateur": 24}, 4),
     "histogramme": ({"bornes": [0, 10, 20, 30], "effectifs": [4, 9, 5]}, 4),
+    "evenements": ({"issues": [1, 2, 3, 4, 5, 6], "A": [2, 4, 6], "B": [4, 5, 6], "operations": ["contraire_A", "inter"]}, 5),
+    "deux_des": ({"condition": {"somme": 7}, "contraire": True}, 4),
+    "frequence": ({"p": 0.5, "n": 1000}, 4),
     "quantiles_rangs": ({"valeurs": [9, 12, 6, 11, 14, 8, 10], "quantiles": [{"ordre": 0.25, "nom": "Q_1"},
                                                                           {"ordre": 0.75, "nom": "Q_3"}]}, 4),
     "quantile_cumule": ({"bornes": [0, 10, 20, 30], "effectifs": [4, 9, 5], "ordre": 0.25, "nom": "Q_1"}, 4),
@@ -212,6 +215,11 @@ def test_chaque_animation_a_un_exemple_et_un_nombre_d_etapes(nom):
     ("prix_rendement", {"nominal": 1000, "coupon": 5, "annees": 5, "rendements": [6, 4]}),
     ("axe_tronque", {"abscisses": ["a", "b"], "valeurs": [100, 160], "tronque": {"min": 140, "max": 150, "pas": 2}}),
     ("somme", {}),
+    ("evenements", {"issues": [1, 2, 3], "A": [4], "B": [1]}),
+    ("evenements", {"issues": [1, 2, 3], "A": [1], "B": [2], "operations": ["difference"]}),
+    ("deux_des", {"condition": {"somme": 13}}),
+    ("deux_des", {"condition": {"somme": 7, "double": True}}),
+    ("frequence", {"p": 1.2, "n": 1000}),
     ("chaine_evolutions", {"dates": ["a", "b", "c"], "valeurs": [10, 0, 12], "axe": {"min": 0, "max": 20, "pas": 5}}),
     ("indices_base", {"dates": ["a", "b", "c"], "series": [{"nom": "x", "valeurs": [1, 2, 3]}, {"nom": "y", "valeurs": [1, 1, 1]}],
                       "axe": {"min": 70, "max": 150, "pas": 10}, "nouvelle_base": 1}),
@@ -341,6 +349,12 @@ def test_donnees_incoherentes_refusees(animation, donnees):
         ANIMATIONS[animation](donnees)
 
 
+def test_issues_deux_des():
+    from lmec.manga.vectoriel.catalogue import issues_deux_des
+    assert len(issues_deux_des({"somme": 7})) == 6
+    assert len(issues_deux_des({"somme_min": 10})) == 6
+    assert len(issues_deux_des({"double": True})) == 6
+    assert len(issues_deux_des({"somme_max": 4})) == 6
 def test_quantiles_regle_du_cours_et_definition():
     """Règle np (vidéo 8) : valeurs de la fiche, et les deux conditions de la définition formelle."""
     from lmec.manga.vectoriel.catalogue import quantile, rang_quantile

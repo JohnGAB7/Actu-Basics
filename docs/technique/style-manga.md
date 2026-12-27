@@ -186,6 +186,9 @@ mieux qu'une image fixe (DEC-062), jamais pour décorer.
 | `ecarts_moyenne` | preuve en image : écarts au-dessus et au-dessous de la moyenne empilés, somme nulle | 4 | `valeurs`, `nom` |
 | `fraction_grille` | b cases dont a colorées, regroupées par le pgcd, fraction simplifiée, décimal et pourcentage | 4 | `numerateur`, `denominateur` |
 | `histogramme` | table de fréquences, axes, barres une à une, polygone, forme de la distribution | 4 | `bornes`, `effectifs`, `forme` |
+| `evenements` | univers en jetons, A colorié, B cerclé, puis contraire, intersection, union (parties calculées par le moteur) | 3 + opérations | `issues`, `A`, `B`, `nom_A`, `nom_B`, `operations` (parmi `contraire_A`, `contraire_B`, `inter`, `union`) |
+| `deux_des` | les 36 couples de deux dés (somme dans chaque case), les cases de l'événement une à une, P = k/36 simplifiée ; avec `contraire`, les autres cases et 1 − P | 3 (4 avec `contraire`) | `condition` (`somme`, `somme_min`, `somme_max` ou `double`), `nom`, `contraire` |
+| `frequence` | fréquence de pile au fil de n lancers simulés (graine fixe, échelle logarithmique) : les 10 premiers lancers, puis la stabilisation près de p | 4 | `p`, `n`, `graine` (164 : 7 piles sur 10, 498 sur 1 000) |
 | `quantiles_rangs` | valeurs en désordre qui se rangent, rangs, puis chaque quantile lu à son rang (n × p arrondi au-dessus, ou moyenne de deux voisines si n × p est entier) | 2 + nombre de quantiles | `valeurs` (4 à 15), `quantiles` [{`ordre`, `nom`}] (1 à 3) |
 | `quantile_cumule` | polygone des fréquences cumulées, lecture d'un quantile, interpolation dans la classe | 4 | `bornes`, `effectifs`, `ordre`, `nom`, `unite`, `decimales` |
 | `dispersion` | étendue et écart interquartile d'une série ; avec `glisse`, la plus grande valeur s'éloigne : l'étendue s'étire, l'écart interquartile ne bouge pas | 3 (4 avec `glisse`) | `valeurs`, `glisse`, `axe` {min, max, pas}, `unite` |
