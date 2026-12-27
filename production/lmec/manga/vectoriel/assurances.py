@@ -3,7 +3,9 @@ d'assurés, les paiements possibles d'une assurance décès (probabilités, actu
 vie entière au taux technique. Mêmes règles et mêmes outils qu'animations.py, qui enregistre ces animations à la fin."""
 from __future__ import annotations
 
-from animations import TRAIT, Repere, fmt, mots
+import math
+
+from animations import TRAIT, Repere, fmt, mots, pas_joli
 from rendu_manim import ALERTE, BLANC, BLEU, ENCRE, GRIS, OR
 
 
@@ -528,5 +530,107 @@ def balance_duration(o, d):
     return etapes
 
 
+def approx_convexite(o, d):
+    """Prix d'une suite de flux `flux` selon le taux, autour de `taux` (%) : la courbe exacte, la tangente (duration
+    seule, ordre 1) et la parabole qui ajoute la convexité (ordre 2) ; aux taux `taux` ± `choc` (points), les trois
+    valeurs côte à côte : la tangente reste sous la courbe, la parabole la serre de près. Étapes : courbe et point ;
+    tangente ; parabole ; écarts au choc."""
+    mn, lg = o.mn, o.lg
+    x0, y0, x1, y1 = o.zone
+    fl = [(int(t), float(c)) for t, c in d["flux"]]
+    i0 = float(d["taux"]) / 100
+    h = float(d["choc"]) / 100
+
+    def prix(y):
+        return sum(c * (1 + y) ** -t for t, c in fl)
+
+    P0 = prix(i0)
+    P1 = -sum(t * c * (1 + i0) ** (-t - 1) for t, c in fl)
+    P2 = sum(t * (t + 1) * c * (1 + i0) ** (-t - 2) for t, c in fl)
+    Dm, Cx = -P1 / P0, P2 / P0
+
+    def tang(y):
+        return P0 + P1 * (y - i0)
+
+    def para(y):
+        return tang(y) + 0.5 * P2 * (y - i0) ** 2
+
+    ya, yb = max(0.001, i0 - 1.6 * h), i0 + 1.6 * h
+    vals = [prix(ya), prix(yb), tang(ya), tang(yb), para(ya), para(yb)]
+    pas = pas_joli(max(vals) - min(vals), 4)
+    lo, hi = math.floor(min(vals) / pas) * pas, math.ceil(max(vals) / pas) * pas
+    R = Repere(o, x0 + 190, y0 + 70, x1 - 680, y1 - 120)
+
+    def X(y):
+        return R.x0 + (R.x1 - R.x0) * (y - ya) / (yb - ya)
+
+    def Y(v):
+        return R.y(v, lo, hi)
+
+    def pct(y):
+        v = 100 * y
+        t = fmt(v, lg, 0 if abs(v - round(v)) < 1e-9 else 1)
+        return f"{t} %" if lg == "fr" else f"{t}%"
+
+    gy = R.graduation(lo, hi, pas, lg, "gauche", taille=28)
+    gx = mn.VGroup(*[o.texte(pct(y), 28).move_to(o.px(X(y), R.y1 + 32)) for y in (i0 - h, i0, i0 + h)])
+    unite = o.texte(mots(lg, "taux i", "rate i"), 30).move_to(o.px((R.x0 + R.x1) / 2, R.y1 + 76))
+
+    def trace(f, coul, larg=TRAIT):
+        return mn.VMobject(color=coul, stroke_width=larg).set_points_smoothly(
+            [o.px(X(ya + (yb - ya) * k / 60), Y(f(ya + (yb - ya) * k / 60))) for k in range(61)])
+
+    courbe = trace(prix, BLEU)
+    tg = mn.Line(o.px(X(ya), Y(tang(ya))), o.px(X(yb), Y(tang(yb))), color=ALERTE, stroke_width=TRAIT - 2)
+    pb = mn.DashedVMobject(trace(para, OR, TRAIT - 1), num_dashes=40)
+    pt0 = mn.Dot(o.px(X(i0), Y(P0)), radius=o.lg_px(11), color=ENCRE)
+    rx0 = R.x1 + 90
+    lw = o.lg_px(x1 - rx0 - 20)
+
+    def place(m, k):
+        if m.width > lw:
+            m.scale(lw / m.width)
+        m.move_to(o.px(rx0, R.y0 + 40 + 120 * k)).align_to(o.px(rx0, 0), mn.LEFT)
+        o.dans_zone(m)
+        return m
+
+    s_i0 = pct(i0).replace("%", "\\%").replace(" ", "\\ ")
+    e_P = place(o.formule(rf"P({s_i0})={_num(P0, lg, 2)}", taille=50), 0)
+    l_tg = place(mn.VGroup(o.texte(mots(lg, "duration seule", "duration only"), 32, ALERTE),
+                           o.formule(rf"{_num(tang(i0 + h) - P0, lg, 2)}", taille=46, couleur=ALERTE))
+                 .arrange(mn.DOWN, aligned_edge=mn.LEFT, buff=0.1), 1)
+    l_pb = place(mn.VGroup(o.texte(mots(lg, "+ convexité", "+ convexity"), 32, OR),
+                           o.formule(rf"{_num(para(i0 + h) - P0, lg, 2)}", taille=46, couleur=ENCRE))
+                 .arrange(mn.DOWN, aligned_edge=mn.LEFT, buff=0.1), 2)
+    l_ex = place(mn.VGroup(o.texte(mots(lg, "exact", "exact"), 32, BLEU),
+                           o.formule(rf"{_num(prix(i0 + h) - P0, lg, 2)}", taille=46, couleur=BLEU))
+                 .arrange(mn.DOWN, aligned_edge=mn.LEFT, buff=0.1), 3)
+    e_ch = place(o.texte(mots(lg, f"variation pour {pct(i0 + h)}", f"change at {pct(i0 + h)}"), 30, GRIS), 0.6)
+    e_cx = place(o.formule(rf"D_{{mod}}={_num(Dm, lg, 4)}\quad C={_num(Cx, lg, 2)}", taille=40, couleur=GRIS), 4)
+    verts, dots = [], []
+    for y in (i0 - h, i0 + h):
+        verts.append(mn.DashedLine(o.px(X(y), R.y1), o.px(X(y), Y(max(prix(y), para(y), tang(y))) - 30), color=GRIS,
+                                   stroke_width=3, dash_length=0.1))
+        dots += [mn.Dot(o.px(X(y), Y(prix(y))), radius=o.lg_px(10), color=BLEU),
+                 mn.Dot(o.px(X(y), Y(tang(y))), radius=o.lg_px(10), color=ALERTE),
+                 mn.Dot(o.px(X(y), Y(para(y))), radius=o.lg_px(8), color=OR)]
+
+    def e_courbe():
+        return o.Suite([[mn.Create(R.axes()), mn.FadeIn(gy), mn.FadeIn(gx), mn.FadeIn(unite)], [mn.Create(courbe)],
+                        [mn.FadeIn(pt0, scale=1.6), mn.Write(e_P)]])
+
+    def e_tangente():
+        return o.Suite([[mn.Create(tg)], [mn.FadeIn(e_ch), mn.Write(l_tg)]])
+
+    def e_parabole():
+        return o.Suite([[mn.Create(pb)], [mn.Write(l_pb), mn.FadeIn(e_cx)]])
+
+    def e_ecarts():
+        return o.Suite([[*[mn.Create(v) for v in verts]], [mn.LaggedStart(*[mn.FadeIn(p, scale=1.5) for p in dots],
+                                                                          lag_ratio=0.2)], [mn.Write(l_ex)], 0.8])
+
+    return [e_courbe, e_tangente, e_parabole, e_ecarts]
+
+
 ASSURANCES = {f.__name__: f for f in (capital_differe, flux_deces, sensibilite_taux, rente_barres,
-                                        balance_duration)}
+                                        balance_duration, approx_convexite)}

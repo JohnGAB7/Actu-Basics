@@ -127,5 +127,16 @@ def balance_duration(d: dict) -> int:
     return 3
 
 
+def approx_convexite(d: dict) -> int:
+    """`flux` : 1 à 8 paires [date entière de 1 à 30, montant positif], dates croissantes et distinctes ; `taux` en %
+    (0,5 à 20) ; `choc` en points (0 à 5, au plus le taux). Étapes : courbe et point ; tangente ; parabole ; écarts."""
+    _exiger(d, "flux", "taux", "choc")
+    balance_duration({"flux": d["flux"], "taux": d["taux"]})
+    _reel(d, "choc", "approx_convexite", 0.001, 5)
+    if d["choc"] * 1.6 >= d["taux"]:
+        raise PageInvalide("vecto approx_convexite : choc trop grand pour le taux (1,6 × choc < taux)")
+    return 4
+
+
 ASSURANCES = {f.__name__: f for f in (capital_differe, flux_deces, sensibilite_taux, rente_barres,
-                                        balance_duration)}
+                                        balance_duration, approx_convexite)}

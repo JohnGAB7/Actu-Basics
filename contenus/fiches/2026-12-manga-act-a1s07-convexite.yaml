@@ -1,0 +1,579 @@
+# Parcours actuariel (DEC-086, suite DEC-131), vidéo 22 : « Convexité et approximation de la variation de valeur ».
+# BROUILLON. Écrite le 27/12/2026 par le fil « Concevoir les leçons » (tout le Parcours actuariel à ce fil, Shorts
+# compris ; vidéos 21 à 26 lancées avec l'accord de JG du 27/12, 2 h 30 ; plan de la PR #442).
+# Règles appliquées : DEC-119 (démonstrations à la craie, calculs au crayon, graphiques en vectoriel), DEC-120 (signe ×,
+# aucune étape supposée connue), DEC-123 (écriture silencieuse), DEC-124 (démonstrations découpées pour rester lisibles).
+# Neuf dans la vidéo : animation vectorielle `approx_convexite` (courbe exacte, tangente de la duration et parabole de
+# la convexité, comparées à un choc de taux) ; démonstrations écrites de la dérivée seconde du prix, de la formule
+# d'ordre 2, de l'approximation de Macaulay, des convexités d'un zéro-coupon (n(n + 1) ÷ (1 + i)²), d'une perpétuité
+# (2 ÷ i²) et d'un portefeuille.
+# Compétences : calculer la convexité d'une suite de flux, estimer une variation de valeur par duration et convexité,
+# utiliser l'approximation de Macaulay, et comparer deux portefeuilles de même duration par leur convexité.
+# Prérequis enseignés avant : vidéo 3 (valeur actuelle, v), vidéo 5 (perpétuités), vidéo 7 (obligations, courbe prix-taux),
+# vidéo 21 (duration de Macaulay, duration modifiée, P'(i)), Mathématiques 5 et 6 (dérivée, dérivée seconde, convexité).
+# Vidéo précédente : « Duration de Macaulay et duration modifiée » (vidéo 21). Vidéo suivante : « Immunisation » (vidéo 23).
+# Fil rouge : Lina gère les placements d'Actu-Basics Assurance, entreprise fictive, avec John.
+# Voix narratrice (DEC-088) : elle parle des personnages, jamais en leur nom ; bouches immobiles.
+id: 2026-12-manga-act-a1s07-convexite
+type_fiche: manga
+langues: [fr, en]
+competence:
+  fr: "Calculer la convexité d'une suite de flux, estimer la variation de valeur par la duration et la convexité ou par l'approximation de Macaulay, et comparer deux portefeuilles de même duration"
+  en: "Compute the convexity of a series of cash flows, estimate the change in value with duration and convexity or with the Macaulay approximation, and compare two portfolios with the same duration"
+validation:
+  statut: brouillon
+
+editions:
+  fr:
+    titre: "Convexité : approximation de la variation de valeur, duration et Macaulay | Parcours actuariel 22"
+    miniature: "Convexité : 9,68"
+    description: >-
+      Séance A1 s07 du Parcours actuariel, du niveau bac jusqu'aux examens professionnels d'actuariat (examen FM de la
+      Society of Actuaries). La duration annonce une perte de 229, le vrai calcul en donne 210 : d'où vient l'écart ? Tu
+      démontres au tableau la convexité, la dérivée seconde du prix, et la formule d'ordre 2. Tu vois sur un graphique
+      animé la tangente et la parabole serrer la courbe du prix, tu utilises l'approximation de Macaulay, puis tu
+      compares deux portefeuilles de même duration, comme à l'examen. Exemples fictifs d'Actu-Basics Assurance,
+      entreprise fictive. Définitions formelles, démonstrations écrites à la main, exemples résolus pas à pas, erreurs
+      fréquentes et exercices corrigés jusqu'au type examen.
+    hashtags: ["#actuariat", "#convexite", "#duration", "#examenFM", "#manga"]
+  en:
+    titre: "Convexity: approximating the change in value, duration and Macaulay | Actuarial path 22"
+    miniature: "Convexity: 9.68"
+    description: >-
+      Session A1 s07 of the Actuarial path, from high school to professional actuarial exams (Society of Actuaries Exam
+      FM). Duration announces a loss of 229, the true calculation gives 210: where does the gap come from? You prove on
+      the blackboard convexity, the second derivative of the price, and the second-order formula. You watch on an
+      animated chart the tangent and the parabola hug the price curve, use the Macaulay approximation, then compare
+      two portfolios with the same duration, as in the exam. Fictional examples from Actu-Basics Insurance, a fictional
+      company. Formal definitions, handwritten proofs, worked examples step by step, common mistakes and solved
+      exercises up to exam level.
+    hashtags: ["#actuarial", "#convexity", "#duration", "#examFM", "#manga"]
+
+pages:
+  # ------------------------------------------------------------------ ouverture
+  - type: scene
+    decor: bureau-executif
+    decor_trace: true
+    ambiance: bureau
+    bruitages: [{nom: jingle, a: [-1, 0.0], volume: 2.5}]
+    pause_debut: 3.0
+    opacite_decor: 0.65
+    profondeur: 30
+    objets: [{nom: tablette-graphique, x: 1000, y: 620, hauteur: 240, anim: trace, a: [1, 0.2]}]
+    persos: [{nom: john-salue, x: 330, hauteur: 600}, {nom: lina-surprise, x: 1620, hauteur: 560, a: [1, 0.0]}]
+    bulles:
+      - {texte: {fr: "On annonçait −229, on perd −210 ?", en: "We announced −229, we lose −210?"}, x: 1000, y: 210, largeur: 620, a: [2, 0.2], queue: [0.8, 1.2]}
+    cartouche: {texte: {fr: "La courbe du prix n'est pas une droite", en: "The price curve is not a straight line"}, a: [3, 0.0]}
+    voix:
+      fr: ["Bonjour et bienvenue dans le parcours actuariel d'Actu-Basics ! Avec John, notre actuaire, on continue les mathématiques financières de l'examen FM.",
+           "Chez Actu-Basics Assurance, une entreprise fictive, Lina a estimé par la duration la perte de son portefeuille si le taux montait d'un demi-point : environ deux cent vingt-neuf.",
+           "Le vrai calcul donne seulement deux cent dix. La duration s'est trompée de dix-neuf. Pourquoi, et comment corriger ?",
+           "Dans cette séance, on ajoute un deuxième nombre à la duration, la convexité. On la démontre, on la calcule, et on s'en sert comme à l'examen."]
+      en: ["Hello and welcome to the Actu-Basics actuarial path! With John, our actuary, we continue the financial mathematics of Exam FM.",
+           "At Actu-Basics Insurance, a fictional company, Lina used duration to estimate the loss of her portfolio if the rate rose by half a point: about two hundred and twenty-nine.",
+           "The true calculation gives only two hundred and ten. Duration was off by nineteen. Why, and how do we correct it?",
+           "In this session, we add a second number to duration, convexity. We prove it, compute it, and use it as in the exam."]
+
+  - type: scene
+    titre: {fr: "LA QUESTION D'EXAMEN", en: "THE EXAM QUESTION"}
+    decor: bureau-executif
+    opacite_decor: 0.3
+    x_liste: 640
+    liste:
+      - {texte: {fr: "Perpétuité immédiate de 100 par an + zéro-coupon de 1 000 à 10 ans, 5 %", en: "Perpetuity-immediate of 100 a year + zero-coupon bond of 1,000 at 10 years, 5%"}, a: [0, 0.4]}
+      - {texte: {fr: "Vidéo 21 : P = 2 613,91 ; D(mod) = 17,5395", en: "Video 21: P = 2,613.91; D(mod) = 17.5395"}, a: [0, 2.0]}
+      - {texte: {fr: "Convexité ? Variation estimée à 5,5 %, avec la convexité ?", en: "Convexity? Estimated change at 5.5%, with convexity?"}, a: [1, 0.1]}
+    persos: [{nom: cubo-montre, x: 1700, hauteur: 380}]
+    voix:
+      fr: ["À la fin de cette vidéo, tu sauras résoudre ce problème de type examen. C'est le portefeuille de la vidéo vingt et un : une perpétuité immédiate de cent par an et un zéro-coupon de mille à dix ans, au taux de cinq pour cent. Son prix vaut deux mille six cent treize virgule neuf un, et sa duration modifiée dix-sept virgule cinq trois neuf cinq.",
+           "Quelle est sa convexité ? Et quelle variation de valeur estime-t-on si le taux passe à cinq virgule cinq pour cent, en ajoutant la convexité ? On le résoudra ensemble à la fin."]
+      en: ["By the end of this video, you will solve this exam-style problem. It is the portfolio of video twenty-one: a perpetuity-immediate of one hundred a year and a zero-coupon bond of one thousand at ten years, at a rate of five percent. Its price is two thousand six hundred and thirteen point nine one, and its modified duration seventeen point five three nine five.",
+           "What is its convexity? And what change in value do we estimate if the rate moves to five point five percent, adding convexity? We will solve it together at the end."]
+
+  - type: scene
+    decor: bureau-executif
+    opacite_decor: 0.35
+    persos: [{nom: cubo-face, x: 960, hauteur: 520}]
+    bulles: [{texte: {fr: "Prérequis : vidéos 5, 7 et 21, et Mathématiques 5 et 6 !", en: "Prerequisite: videos 5, 7 and 21, and Mathematics 5 and 6!"}, x: 960, y: 230, largeur: 720, a: [0, 0.2]}]
+    voix:
+      fr: ["Pour cette séance, il te faut les perpétuités de la vidéo cinq, la courbe du prix de la vidéo sept, et surtout la duration de la vidéo vingt et un, avec la dérivée du prix. On dérivera deux fois, comme dans les vidéos cinq et six du parcours mathématiques. Tout le reste sera défini ici."]
+      en: ["For this session, you need the perpetuities of video five, the price curve of video seven, and above all the duration of video twenty-one, with the derivative of the price. We will differentiate twice, as in videos five and six of the mathematics path. Everything else will be defined here."]
+
+  - type: scene
+    titre: {fr: "AU PROGRAMME", en: "WHAT YOU WILL LEARN"}
+    x_liste: 880
+    liste:
+      - {texte: {fr: "La convexité", en: "Convexity"}, a: [1, 0.0]}
+      - {texte: {fr: "L'approximation d'ordre 2 et celle de Macaulay", en: "The second-order and Macaulay approximations"}, a: [2, 0.0]}
+      - {texte: {fr: "Zéro-coupon, perpétuité, portefeuille", en: "Zero-coupon, perpetuity, portfolio"}, a: [3, 0.0]}
+      - {texte: {fr: "Le problème d'examen", en: "The exam problem"}, a: [4, 0.0]}
+    persos: [{nom: john-presente, x: 370, hauteur: 520}]
+    voix:
+      fr: ["Voici les quatre chapitres de cette séance.",
+           "Un, la convexité, la courbure de la courbe du prix.",
+           "Deux, l'approximation d'ordre deux, qui ajoute la convexité à la duration, et l'approximation de Macaulay.",
+           "Trois, les convexités d'un zéro-coupon, d'une perpétuité et d'un portefeuille, et deux portefeuilles de même duration.",
+           "Quatre, le problème d'examen du début, et les limites de la méthode."]
+      en: ["Here are the four chapters of this session.",
+           "One, convexity, the curvature of the price curve.",
+           "Two, the second-order approximation, which adds convexity to duration, and the Macaulay approximation.",
+           "Three, the convexities of a zero-coupon bond, a perpetuity and a portfolio, and two portfolios with the same duration.",
+           "Four, the exam problem from the start, and the limits of the method."]
+
+  # ------------------------------------------------------------------ chapitre 1 · convexité
+  - type: scene
+    titre: {fr: "CHAPITRE 1", en: "CHAPTER 1"}
+    sous_titre: {fr: "la convexité", en: "convexity"}
+    decor: salle-de-classe
+    decor_trace: true
+    ambiance: salle-de-classe
+    profondeur: 24
+    objets: [{nom: crayon-ecriture, x: 1000, y: 620, hauteur: 220, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: john-prof-presente, x: 330, hauteur: 560}]
+    bulles: [{texte: {fr: "La pente change : mesurons-le", en: "The slope changes: let us measure it"}, x: 1320, y: 320, largeur: 560, a: [1, 0.3]}]
+    voix:
+      fr: ["Passons au chapitre un, la convexité. Dans la vidéo vingt et un, la duration modifiée donnait la pente de la courbe du prix, et la tangente remplaçait la courbe.",
+           "Mais la courbe se courbe : sa pente change quand le taux bouge. Dans la vidéo six du parcours mathématiques, ce changement de pente se mesure par la dérivée seconde."]
+      en: ["Let us move on to chapter one, convexity. In video twenty-one, modified duration gave the slope of the price curve, and the tangent replaced the curve.",
+           "But the curve bends: its slope changes when the rate moves. In video six of the mathematics path, this change in slope is measured by the second derivative."]
+
+  - type: definition
+    style: tableau
+    perso_parle: false
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "convexité", en: "convexity"}
+    hypotheses:
+      fr: "Des flux certains C(t), un taux effectif i, le prix P(i). La convexité est la dérivée seconde du prix,\nrapportée au prix. Elle se calcule par la somme ci-dessous, démontrée page suivante :"
+      en: "Certain cash flows C(t), an effective rate i, the price P(i). Convexity is the second derivative of the price,\nrelative to the price. It is computed by the sum below, proved on the next page:"
+    formule: 'C=\dfrac{P^{\prime\prime}(i)}{P(i)}=\dfrac{\sum_{t}t\times(t+1)\times C_{t}\times v^{t+2}}{P(i)}'
+    lecture: {fr: "Tous les termes sont positifs : la convexité est positive, la courbe est tournée vers le haut", en: "All the terms are positive: convexity is positive, the curve opens upwards"}
+    voix:
+      fr: ["Définition. On a des flux certains C t, un taux effectif i et le prix P de i. La convexité est la dérivée seconde du prix, P seconde de i, divisée par le prix. On va démontrer qu'elle vaut la somme des t fois t plus un, fois C t, fois v puissance t plus deux, divisée par le prix.",
+           "Dit simplement, la duration dit à quelle vitesse le prix descend ; la convexité dit à quelle vitesse cette descente ralentit. Tous les termes de la somme sont positifs : la convexité est positive, et la courbe du prix est tournée vers le haut, comme dans la vidéo sept."]
+      en: ["Definition. We have certain cash flows C t, an effective rate i and the price P of i. Convexity is the second derivative of the price, P double prime of i, divided by the price. We are going to prove that it equals the sum of t times t plus one, times C t, times v to the power t plus two, divided by the price.",
+           "Put simply, duration says how fast the price goes down; convexity says how fast this descent slows down. All the terms of the sum are positive: convexity is positive, and the price curve opens upwards, as in video seven."]
+
+  - type: demonstration
+    sous_titre: {fr: "la dérivée seconde du prix", en: "the second derivative of the price"}
+    enonce: {fr: "Vidéo 21 : P'(i) = − somme des t × C(t) × (1 + i) puissance (−t − 1). On dérive une seconde fois.", en: "Video 21: P'(i) = − sum of t × C(t) × (1 + i) to the (−t − 1). We differentiate a second time."}
+    lignes:
+      - {tex: 'P^{\prime}(i)=-\sum_{t}t\times C_{t}\times(1+i)^{-t-1}'}
+      - {tex: '\dfrac{d}{di}(1+i)^{-t-1}=-(t+1)\times(1+i)^{-t-2}'}
+      - {tex: 'P^{\prime\prime}(i)=\sum_{t}t\times(t+1)\times C_{t}\times v^{t+2}', encadre: true}
+    voix:
+      fr: ["Démonstration au tableau. On part de la dérivée du prix, démontrée dans la vidéo vingt et un : moins la somme des t fois C t fois un plus i puissance moins t moins un.",
+           "On dérive encore la puissance, avec la même règle : l'exposant est maintenant moins t moins un. La dérivée de un plus i puissance moins t moins un vaut donc moins t plus un, fois un plus i puissance moins t moins deux.",
+           "Chaque terme est multiplié par moins t plus un, et les deux signes moins donnent un plus. Un plus i puissance moins t moins deux, c'est v puissance t plus deux. La dérivée seconde vaut la somme des t fois t plus un fois C t fois v puissance t plus deux.",
+           "On divise par le prix, et on obtient la formule de la convexité. Elle est positive, car chaque terme l'est."]
+      en: ["Proof on the blackboard. We start from the derivative of the price, proved in video twenty-one: minus the sum of t times C t times one plus i to the minus t minus one.",
+           "We differentiate the power again, with the same rule: the exponent is now minus t minus one. So the derivative of one plus i to the minus t minus one is minus t plus one, times one plus i to the minus t minus two.",
+           "Each term is multiplied by minus t plus one, and the two minus signs give a plus. One plus i to the minus t minus two is v to the t plus two. The second derivative is the sum of t times t plus one times C t times v to the t plus two.",
+           "We divide by the price, and we get the convexity formula. It is positive, because each term is."]
+
+  - type: calcul
+    ecriture: main
+    titre: {fr: "EXEMPLE 1.1", en: "EXAMPLE 1.1"}
+    sous_titre: {fr: "la convexité de l'obligation de Lina, à 6 %", en: "the convexity of Lina's bond, at 6%"}
+    cartouche: {fr: "Flux 80, 80, 1 080 aux dates 1, 2, 3 · vidéo 21 : P = 1 053,46", en: "Cash flows 80, 80, 1,080 at times 1, 2, 3 · video 21: P = 1,053.46"}
+    taille: 46
+    lignes:
+      - {tex: {fr: '1\times 2\times 80\times 1{,}06^{-3}=134{,}34', en: '1\times 2\times 80\times 1.06^{-3}=134.34'}, a: [1, 0.2]}
+      - {tex: {fr: '2\times 3\times 80\times 1{,}06^{-4}=380{,}20', en: '2\times 3\times 80\times 1.06^{-4}=380.20'}, a: [1, 0.6]}
+      - {tex: {fr: '3\times 4\times 1\,080\times 1{,}06^{-5}=9\,684{,}47', en: '3\times 4\times 1{,}080\times 1.06^{-5}=9{,}684.47'}, a: [2, 0.2]}
+      - {tex: {fr: 'C=10\,199{,}01\div 1\,053{,}46=9{,}6814', en: 'C=10{,}199.01\div 1{,}053.46=9.6814'}, a: [3, 0.2]}
+    resultat: {tex: {fr: 'C=9{,}68', en: 'C=9.68'}, a: [3, 0.6]}
+    verification:
+      a: [3, 0.55]
+      bulle: {fr: "Le dernier flux pèse 95 %", en: "The last cash flow weighs 95%"}
+    voix:
+      fr: ["Exemple résolu, avec l'obligation de Lina de la vidéo vingt et un : quatre-vingts euros aux dates un et deux, mille quatre-vingts euros à la date trois, au taux de six pour cent.",
+           "Date un : un fois deux fois quatre-vingts, fois un virgule zéro six puissance moins trois, donne cent trente-quatre virgule trois quatre. Date deux : deux fois trois fois quatre-vingts, fois un virgule zéro six puissance moins quatre, donne trois cent quatre-vingts virgule deux zéro.",
+           "Date trois : trois fois quatre fois mille quatre-vingts, fois un virgule zéro six puissance moins cinq, donne neuf mille six cent quatre-vingt-quatre virgule quatre sept.",
+           "La somme vaut dix mille cent nonante-neuf virgule zéro un. Divisée par le prix, mille cinquante-trois virgule quatre six, elle donne une convexité de neuf virgule six huit un quatre. Le dernier flux en apporte plus de nonante-cinq pour cent."]
+      en: ["Worked example, with Lina's bond from video twenty-one: eighty euros at times one and two, one thousand and eighty euros at time three, at a rate of six percent.",
+           "Time one: one times two times eighty, times one point zero six to the minus three, gives one hundred and thirty-four point three four. Time two: two times three times eighty, times one point zero six to the minus four, gives three hundred and eighty point two zero.",
+           "Time three: three times four times one thousand and eighty, times one point zero six to the minus five, gives nine thousand six hundred and eighty-four point four seven.",
+           "The sum is ten thousand one hundred and ninety-nine point zero one. Divided by the price, one thousand and fifty-three point four six, it gives a convexity of nine point six eight one four. The last cash flow contributes more than ninety-five percent of it."]
+
+  - type: erreur
+    titre: {fr: "ERREUR FRÉQUENTE", en: "COMMON MISTAKE"}
+    bulle: {fr: "v puissance t, comme pour la duration ?", en: "v to the t, as for duration?"}
+    faux: {fr: 'C=\dfrac{\sum t\times(t+1)\times C_{t}\times v^{t}}{P}=10{,}878', en: 'C=\dfrac{\sum t\times(t+1)\times C_{t}\times v^{t}}{P}=10.878'}
+    explication: {fr: '\text{on a dérivé deux fois : }v^{t+2}', en: '\text{we differentiated twice: }v^{t+2}'}
+    cartouche: {fr: "Chaque dérivée ajoute un facteur v : la convexité prend v puissance (t + 2).", en: "Each derivative adds a factor v: convexity takes v to the (t + 2)."}
+    correction: {fr: 'C=\dfrac{\sum t\times(t+1)\times C_{t}\times v^{t+2}}{P}=9{,}6814', en: 'C=\dfrac{\sum t\times(t+1)\times C_{t}\times v^{t+2}}{P}=9.6814'}
+    voix:
+      fr: ["Erreur fréquente. On garde v puissance t, comme dans la duration. On trouve dix virgule huit sept huit, une convexité trop grande de douze pour cent.",
+           "Chaque dérivation a fait descendre l'exposant d'un cran : il faut v puissance t plus deux, c'est-à-dire diviser encore par un virgule zéro six au carré. La bonne convexité est neuf virgule six huit un quatre."]
+      en: ["Common mistake. We keep v to the t, as in duration. We get ten point eight seven eight, a convexity that is twelve percent too large.",
+           "Each differentiation lowered the exponent by one step: we need v to the t plus two, that is, divide again by one point zero six squared. The correct convexity is nine point six eight one four."]
+
+  - type: exercice
+    ecriture: main
+    sous_titre: {fr: "exercice 1.1 · application", en: "exercise 1.1 · application"}
+    pause: 8
+    enonce:
+      fr: "Zéro-coupon : un seul flux C à la date n.\n(a) Formule de sa convexité ? (b) Valeur pour n = 5 ans à 4 % ?"
+      en: "Zero-coupon bond: a single cash flow C at time n.\n(a) Formula for its convexity? (b) Value for n = 5 years at 4%?"
+    lignes:
+      - {tex: '(a)\ C=\dfrac{n\times(n+1)\times C\times v^{n+2}}{C\times v^{n}}=\dfrac{n\times(n+1)}{(1+i)^{2}}', a: [1, 0.3]}
+      - {tex: {fr: '(b)\ C=\dfrac{5\times 6}{1{,}04^{2}}=\dfrac{30}{1{,}0816}=27{,}7367', en: '(b)\ C=\dfrac{5\times 6}{1.04^{2}}=\dfrac{30}{1.0816}=27.7367'}, a: [2, 0.3]}
+    resultat: {tex: {fr: 'C=27{,}74', en: 'C=27.74'}}
+    voix:
+      fr: ["À toi de jouer ! Un zéro-coupon paie un seul flux C à la date n. Trouve la formule de sa convexité, puis sa valeur pour cinq ans au taux de quatre pour cent. Mets la vidéo sur pause.",
+           "Il n'y a qu'un terme : n fois n plus un fois C fois v puissance n plus deux, divisé par le prix, C fois v puissance n. On simplifie par C fois v puissance n : il reste n fois n plus un fois v au carré, soit n fois n plus un, divisé par un plus i au carré.",
+           "Pour cinq ans à quatre pour cent : cinq fois six, trente, divisé par un virgule zéro quatre au carré, un virgule zéro huit un six. La convexité vaut vingt-sept virgule sept trois six sept.",
+           "Elle grandit comme le carré de l'échéance : un zéro-coupon à dix ans est environ quatre fois plus convexe qu'à cinq ans. Bravo si tu as trouvé !"]
+      en: ["Your turn! A zero-coupon bond pays a single cash flow C at time n. Find the formula for its convexity, then its value for five years at a rate of four percent. Pause the video.",
+           "There is only one term: n times n plus one times C times v to the n plus two, divided by the price, C times v to the n. We simplify by C times v to the n: what remains is n times n plus one times v squared, that is n times n plus one, divided by one plus i squared.",
+           "For five years at four percent: five times six, thirty, divided by one point zero four squared, one point zero eight one six. The convexity is twenty-seven point seven three six seven.",
+           "It grows like the square of the maturity: a ten-year zero-coupon bond is about four times more convex than a five-year one. Well done if you found it!"]
+
+  # ------------------------------------------------------------------ chapitre 2 · approximations
+  - type: scene
+    titre: {fr: "CHAPITRE 2", en: "CHAPTER 2"}
+    sous_titre: {fr: "l'approximation d'ordre 2 et celle de Macaulay", en: "the second-order and Macaulay approximations"}
+    decor: bureau-executif
+    decor_trace: true
+    ambiance: bureau
+    profondeur: 24
+    objets: [{nom: calculatrice, x: 1000, y: 600, hauteur: 250, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: john-determine, x: 330, hauteur: 560}, {nom: lina-reflechie, x: 1640, hauteur: 520, a: [1, 0.0]}]
+    bulles: [{texte: {fr: "La tangente, puis la parabole", en: "The tangent, then the parabola"}, x: 1200, y: 300, largeur: 520, a: [1, 0.3]}]
+    voix:
+      fr: ["Passons au chapitre deux. Lina connaît maintenant la pente et la courbure du prix. Comment s'en servir pour estimer une variation de valeur ?",
+           "On remplace la tangente par une parabole, qui a la même valeur, la même pente et la même courbure que la courbe du prix."]
+      en: ["Let us move on to chapter two. Lina now knows the slope and the curvature of the price. How can she use them to estimate a change in value?",
+           "We replace the tangent with a parabola, which has the same value, the same slope and the same curvature as the price curve."]
+
+  - type: definition
+    style: tableau
+    perso_parle: false
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "approximation d'ordre 2", en: "second-order approximation"}
+    hypotheses:
+      fr: "Pour un petit choc de taux, écrit en décimal, la variation relative du prix est environ celle de la duration,\nplus un demi fois la convexité fois le carré du choc :"
+      en: "For a small rate shock, written as a decimal, the relative change in price is about that of duration,\nplus one half times convexity times the square of the shock:"
+    formule: '\dfrac{\Delta P}{P}\approx -D_{mod}\times\Delta i+\dfrac{1}{2}\times C\times(\Delta i)^{2}'
+    lecture: {fr: "Le terme de convexité est toujours positif : il réduit les pertes et augmente les gains", en: "The convexity term is always positive: it reduces losses and increases gains"}
+    voix:
+      fr: ["Définition. Pour un petit choc de taux delta i, écrit en décimal, la variation relative du prix vaut environ moins la duration modifiée fois delta i, plus un demi fois la convexité fois delta i au carré.",
+           "Dit simplement, la duration donne la droite, et la convexité ajoute la courbure. Un carré est toujours positif : que le taux monte ou descende, ce terme joue en faveur du détenteur. Il réduit la perte quand le taux monte, et il augmente le gain quand le taux baisse."]
+      en: ["Definition. For a small rate shock delta i, written as a decimal, the relative change in price is about minus modified duration times delta i, plus one half times convexity times delta i squared.",
+           "Put simply, duration gives the straight line, and convexity adds the curvature. A square is always positive: whether the rate goes up or down, this term works in the holder's favour. It reduces the loss when the rate rises, and it increases the gain when the rate falls."]
+
+  - type: demonstration
+    sous_titre: {fr: "pourquoi un demi ?", en: "why one half?"}
+    enonce: {fr: "On cherche q(h) = P + a × h + b × h², qui a la même valeur, la même pente et la même dérivée seconde que P en i (h : le choc).", en: "We look for q(h) = P + a × h + b × h², with the same value, slope and second derivative as P at i (h: the shock)."}
+    lignes:
+      - {tex: {fr: 'q(0)=P(i)\qquad q^{\prime}(0)=a=P^{\prime}(i)', en: 'q(0)=P(i)\qquad q^{\prime}(0)=a=P^{\prime}(i)'}}
+      - {tex: 'q^{\prime\prime}(h)=2\times b=P^{\prime\prime}(i)\ \Rightarrow\ b=\dfrac{1}{2}\times P^{\prime\prime}(i)'}
+      - {tex: '\Delta P\approx P^{\prime}(i)\times h+\dfrac{1}{2}\times P^{\prime\prime}(i)\times h^{2}'}
+      - {tex: '\dfrac{\Delta P}{P}\approx -D_{mod}\times h+\dfrac{1}{2}\times C\times h^{2}', encadre: true}
+    voix:
+      fr: ["Démonstration au tableau. On cherche une parabole en h, le choc de taux : q de h égale P plus a fois h plus b fois h au carré. Elle doit coller à la courbe du prix au point i.",
+           "Pour h égal zéro, q vaut P : même valeur. La dérivée de q est a plus deux b h, qui vaut a en zéro : pour avoir la même pente, a doit valoir P prime de i.",
+           "La dérivée seconde de q vaut deux b, partout. Pour avoir la même courbure, deux b doit valoir P seconde de i : b vaut un demi de P seconde. Voilà d'où vient le un demi.",
+           "La variation du prix, q de h moins P, vaut donc environ P prime fois h plus un demi de P seconde fois h au carré.",
+           "On divise par P. Dans la vidéo vingt et un, P prime sur P vaut moins la duration modifiée ; et P seconde sur P est la convexité. On retrouve la formule d'ordre deux."]
+      en: ["Proof on the blackboard. We look for a parabola in h, the rate shock: q of h equals P plus a times h plus b times h squared. It must stick to the price curve at the point i.",
+           "For h equal to zero, q equals P: same value. The derivative of q is a plus two b h, which equals a at zero: to have the same slope, a must equal P prime of i.",
+           "The second derivative of q is two b, everywhere. To have the same curvature, two b must equal P double prime of i: b is one half of P double prime. That is where the one half comes from.",
+           "So the change in price, q of h minus P, is about P prime times h plus one half of P double prime times h squared.",
+           "We divide by P. In video twenty-one, P prime over P is minus modified duration; and P double prime over P is convexity. We get the second-order formula."]
+
+  - type: vecto
+    titre: {fr: "EXEMPLE 2.1", en: "EXAMPLE 2.1"}
+    sous_titre: {fr: "tangente et parabole, choc de 3 points", en: "tangent and parabola, a 3-point shock"}
+    animation: approx_convexite
+    pleine: true
+    donnees: {flux: [[1, 80], [2, 80], [3, 1080]], taux: 6, choc: 3}
+    voix:
+      fr: ["Voyons-le sur l'obligation de Lina. On trace son prix exact en fonction du taux, autour de six pour cent, où il vaut mille cinquante-trois virgule quatre six.",
+           "La tangente, en rouge, est l'approximation par la duration seule. Pour un choc de trois points, à neuf pour cent, elle annonce une perte de quatre-vingt-trois virgule un six.",
+           "La parabole en tirets dorés ajoute la convexité. Elle annonce une perte de septante-huit virgule cinq sept seulement.",
+           "Comparons au prix exact, recalculé avec les trois flux : la perte vaut septante-huit virgule sept sept. La parabole est à vingt centimes près, la tangente à près de cinq euros. Et à trois pour cent, de l'autre côté, la tangente sous-estime le gain : elle est toujours sous la courbe."]
+      en: ["Let us see it on Lina's bond. We draw its exact price as a function of the rate, around six percent, where it is worth one thousand and fifty-three point four six.",
+           "The tangent, in red, is the approximation by duration only. For a three-point shock, at nine percent, it announces a loss of eighty-three point one six.",
+           "The dashed gold parabola adds convexity. It announces a loss of only seventy-eight point five seven.",
+           "Let us compare with the exact price, recomputed with the three cash flows: the loss is seventy-eight point seven seven. The parabola is within twenty cents, the tangent within almost five euros. And at three percent, on the other side, the tangent underestimates the gain: it always lies below the curve."]
+
+  - type: calcul
+    ecriture: main
+    titre: {fr: "EXEMPLE 2.2", en: "EXAMPLE 2.2"}
+    sous_titre: {fr: "le choc d'un point de la vidéo 21, corrigé", en: "the one-point shock of video 21, corrected"}
+    cartouche: {fr: "P = 1 053,46 · D(mod) = 2,6312 · C = 9,6814 · choc 0,01", en: "P = 1,053.46 · D(mod) = 2.6312 · C = 9.6814 · shock 0.01"}
+    taille: 46
+    lignes:
+      - {tex: {fr: '\text{duration : }-2{,}6312\times 1\,053{,}46\times 0{,}01=-27{,}72', en: '\text{duration: }-2.6312\times 1{,}053.46\times 0.01=-27.72'}, a: [0, 0.6]}
+      - {tex: {fr: '\text{convexité : }\dfrac{1}{2}\times 9{,}6814\times 1\,053{,}46\times 0{,}01^{2}=+0{,}51', en: '\text{convexity: }\dfrac{1}{2}\times 9.6814\times 1{,}053.46\times 0.01^{2}=+0.51'}, a: [1, 0.2]}
+      - {tex: {fr: '\Delta P\approx -27{,}72+0{,}51=-27{,}21\ \text{€}', en: '\Delta P\approx -27.72+0.51=-\text{€}27.21'}, a: [2, 0.2]}
+    resultat: {tex: {fr: '-27{,}21\ \text{€}', en: '-\text{€}27.21'}, a: [2, 0.6]}
+    verification:
+      a: [2, 0.55]
+      bulle: {fr: "Exact : −27,22 €", en: "Exact: −€27.22"}
+    voix:
+      fr: ["Exemple résolu. Dans la vidéo vingt et un, la duration seule estimait une perte de vingt-sept euros septante-deux pour une hausse d'un point, contre vingt-sept euros vingt-deux en réalité.",
+           "On ajoute le terme de convexité : un demi fois neuf virgule six huit un quatre, fois le prix, fois zéro virgule zéro un au carré, soit zéro virgule zéro zéro zéro un. Cela fait plus cinquante et un centimes.",
+           "L'estimation devient moins vingt-sept euros septante-deux plus cinquante et un centimes, soit moins vingt-sept euros vingt et un. Le prix exact donnait moins vingt-sept euros vingt-deux : l'erreur tombe d'un demi-euro à un centime."]
+      en: ["Worked example. In video twenty-one, duration alone estimated a loss of twenty-seven euros seventy-two for a one-point rise, against twenty-seven euros twenty-two in reality.",
+           "We add the convexity term: one half times nine point six eight one four, times the price, times zero point zero one squared, which is zero point zero zero zero one. That makes plus fifty-one cents.",
+           "The estimate becomes minus twenty-seven euros seventy-two plus fifty-one cents, which is minus twenty-seven euros twenty-one. The exact price gave minus twenty-seven euros twenty-two: the error drops from half a euro to one cent."]
+
+  - type: demonstration
+    sous_titre: {fr: "l'approximation de Macaulay", en: "the Macaulay approximation"}
+    enonce: {fr: "Idée : faire comme si tout le prix était un zéro-coupon payé à la date D(Mac).", en: "Idea: act as if the whole price were a zero-coupon bond paid at time D(Mac)."}
+    lignes:
+      - {tex: {fr: '\text{zéro-coupon : }\dfrac{P(i_{1})}{P(i_{0})}=\dfrac{C\times(1+i_{1})^{-n}}{C\times(1+i_{0})^{-n}}=\left(\dfrac{1+i_{0}}{1+i_{1}}\right)^{n}', en: '\text{zero-coupon: }\dfrac{P(i_{1})}{P(i_{0})}=\dfrac{C\times(1+i_{1})^{-n}}{C\times(1+i_{0})^{-n}}=\left(\dfrac{1+i_{0}}{1+i_{1}}\right)^{n}'}}
+      - {tex: 'P(i_{1})\approx P(i_{0})\times\left(\dfrac{1+i_{0}}{1+i_{1}}\right)^{D_{Mac}}', encadre: true}
+    voix:
+      fr: ["Démonstration au tableau, pour une autre approximation au programme de l'examen. Pour un zéro-coupon de date n, le rapport des prix aux taux i un et i zéro se simplifie par C : il vaut un plus i zéro sur un plus i un, puissance n. C'est exact.",
+           "Dans la vidéo vingt et un, la duration de Macaulay d'un zéro-coupon vaut n. On applique donc la même formule à n'importe quels flux, en remplaçant n par la duration de Macaulay. C'est l'approximation de Macaulay : exacte pour un zéro-coupon, et très bonne pour un petit choc.",
+           "Pour l'obligation de Lina, à sept pour cent, elle donne mille cinquante-trois virgule quatre six fois un virgule zéro six sur un virgule zéro sept, puissance deux virgule sept huit neuf un : mille vingt-six virgule deux trois. Le prix exact vaut mille vingt-six virgule deux quatre."]
+      en: ["Proof on the blackboard, for another approximation on the exam syllabus. For a zero-coupon bond at time n, the ratio of the prices at rates i one and i zero simplifies by C: it equals one plus i zero over one plus i one, to the power n. It is exact.",
+           "In video twenty-one, the Macaulay duration of a zero-coupon bond is n. So we apply the same formula to any cash flows, replacing n with the Macaulay duration. That is the Macaulay approximation: exact for a zero-coupon bond, and very good for a small shock.",
+           "For Lina's bond, at seven percent, it gives one thousand and fifty-three point four six times one point zero six over one point zero seven, to the power two point seven eight nine one: one thousand and twenty-six point two three. The exact price is one thousand and twenty-six point two four."]
+
+  - type: erreur
+    titre: {fr: "ERREUR FRÉQUENTE", en: "COMMON MISTAKE"}
+    bulle: {fr: "Et le un demi ?", en: "And the one half?"}
+    faux: {fr: '-27{,}72+9{,}6814\times 1\,053{,}46\times 0{,}01^{2}=-26{,}70', en: '-27.72+9.6814\times 1{,}053.46\times 0.01^{2}=-26.70'}
+    explication: {fr: '\text{le terme d''ordre 2 vaut }\dfrac{1}{2}\times C\times P\times(\Delta i)^{2}', en: '\text{the second-order term is }\dfrac{1}{2}\times C\times P\times(\Delta i)^{2}'}
+    cartouche: {fr: "Le un demi vient de la dérivée seconde de h au carré, qui vaut 2.", en: "The one half comes from the second derivative of h squared, which is 2."}
+    correction: {fr: '-27{,}72+\dfrac{1}{2}\times 9{,}6814\times 1\,053{,}46\times 0{,}01^{2}=-27{,}21', en: '-27.72+\dfrac{1}{2}\times 9.6814\times 1{,}053.46\times 0.01^{2}=-27.21'}
+    voix:
+      fr: ["Erreur fréquente. On oublie le un demi devant la convexité. On ajoute un euro deux au lieu de cinquante et un centimes, et on trouve moins vingt-six euros septante, plus loin du prix exact que la duration seule.",
+           "Le un demi vient de la démonstration : la dérivée seconde de h au carré vaut deux. La bonne estimation est moins vingt-sept euros vingt et un."]
+      en: ["Common mistake. We forget the one half in front of convexity. We add one euro two instead of fifty-one cents, and get minus twenty-six euros seventy, further from the exact price than duration alone.",
+           "The one half comes from the proof: the second derivative of h squared is two. The correct estimate is minus twenty-seven euros twenty-one."]
+
+  - type: exercice
+    ecriture: main
+    sous_titre: {fr: "exercice 2.1 · intermédiaire", en: "exercise 2.1 · intermediate"}
+    pause: 8
+    enonce:
+      fr: "Zéro-coupon de 10 000 € à 5 ans, taux 4 % : P = 8 219,27 €, D(mod) = 4,8077, C = 27,7367.\nVariation estimée, avec la convexité, si le taux monte de 0,25 point ?"
+      en: "Zero-coupon bond of €10,000 at 5 years, rate 4%: P = €8,219.27, D(mod) = 4.8077, C = 27.7367.\nEstimated change, with convexity, if the rate rises by 0.25 point?"
+    lignes:
+      - {tex: {fr: '-4{,}8077\times 8\,219{,}27\times 0{,}0025=-98{,}79', en: '-4.8077\times 8{,}219.27\times 0.0025=-98.79'}, a: [1, 0.3]}
+      - {tex: {fr: '\dfrac{1}{2}\times 27{,}7367\times 8\,219{,}27\times 0{,}0025^{2}=+0{,}71', en: '\dfrac{1}{2}\times 27.7367\times 8{,}219.27\times 0.0025^{2}=+0.71'}, a: [2, 0.3]}
+      - {tex: {fr: '\Delta P\approx -98{,}79+0{,}71=-98{,}08\ \text{€}', en: '\Delta P\approx -98.79+0.71=-\text{€}98.08'}, a: [3, 0.3]}
+    resultat: {tex: {fr: '-98{,}08\ \text{€}', en: '-\text{€}98.08'}}
+    voix:
+      fr: ["À toi de jouer ! On reprend le zéro-coupon de la vidéo vingt et un : dix mille euros à cinq ans, au taux de quatre pour cent. Son prix vaut huit mille deux cent dix-neuf euros vingt-sept, sa duration modifiée quatre virgule huit zéro sept sept, et sa convexité, de l'exercice un point un, vingt-sept virgule sept trois six sept. Estime sa variation de prix, avec la convexité, si le taux monte d'un quart de point. Mets la vidéo sur pause.",
+           "Le terme de duration, calculé dans la vidéo vingt et un, vaut moins quatre virgule huit zéro sept sept fois le prix fois zéro virgule zéro zéro deux cinq, soit moins nonante-huit euros septante-neuf.",
+           "Le terme de convexité vaut un demi fois vingt-sept virgule sept trois six sept, fois le prix, fois zéro virgule zéro zéro deux cinq au carré, soit plus septante et un centimes.",
+           "L'estimation vaut moins nonante-huit euros septante-neuf plus septante et un centimes, soit moins nonante-huit euros huit.",
+           "C'est exactement la baisse réelle calculée dans la vidéo vingt et un, au centime près. Bravo si tu as trouvé !"]
+      en: ["Your turn! We take the zero-coupon bond of video twenty-one again: ten thousand euros at five years, at a rate of four percent. Its price is eight thousand two hundred and nineteen euros twenty-seven, its modified duration four point eight zero seven seven, and its convexity, from exercise one point one, twenty-seven point seven three six seven. Estimate its change in price, with convexity, if the rate rises by a quarter of a point. Pause the video.",
+           "The duration term, computed in video twenty-one, is minus four point eight zero seven seven times the price times zero point zero zero two five, which is minus ninety-eight euros seventy-nine.",
+           "The convexity term is one half times twenty-seven point seven three six seven, times the price, times zero point zero zero two five squared, which is plus seventy-one cents.",
+           "The estimate is minus ninety-eight euros seventy-nine plus seventy-one cents, which is minus ninety-eight euros eight.",
+           "That is exactly the real fall computed in video twenty-one, to the cent. Well done if you found it!"]
+
+  # ------------------------------------------------------------------ chapitre 3 · perpétuité, portefeuille, même duration
+  - type: scene
+    titre: {fr: "CHAPITRE 3", en: "CHAPTER 3"}
+    sous_titre: {fr: "perpétuité, portefeuille, même duration", en: "perpetuity, portfolio, same duration"}
+    decor: salle-de-classe
+    decor_trace: true
+    ambiance: salle-de-classe
+    profondeur: 24
+    objets: [{nom: banque, x: 1000, y: 610, hauteur: 240, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: john-prof-invite, x: 330, hauteur: 560}]
+    bulles: [{texte: {fr: "Même duration, même risque ?", en: "Same duration, same risk?"}, x: 1320, y: 320, largeur: 560, a: [1, 0.3]}]
+    voix:
+      fr: ["Passons au chapitre trois. On calcule la convexité d'une perpétuité et d'un portefeuille, avec les mêmes idées que pour la duration.",
+           "Puis une question essentielle pour la vidéo suivante : deux portefeuilles de même duration ont-ils le même risque ?"]
+      en: ["Let us move on to chapter three. We compute the convexity of a perpetuity and of a portfolio, with the same ideas as for duration.",
+           "Then a key question for the next video: do two portfolios with the same duration have the same risk?"]
+
+  - type: demonstration
+    sous_titre: {fr: "convexité d'une perpétuité et d'un portefeuille", en: "convexity of a perpetuity and of a portfolio"}
+    enonce: {fr: "Vidéo 5 : perpétuité immédiate de 1 par an, P(i) = 1 ÷ i. Puis deux titres A et B.", en: "Video 5: perpetuity-immediate of 1 a year, P(i) = 1 ÷ i. Then two securities A and B."}
+    lignes:
+      - {tex: 'P(i)=i^{-1}\qquad P^{\prime}(i)=-i^{-2}\qquad P^{\prime\prime}(i)=2\times i^{-3}'}
+      - {tex: 'C=\dfrac{2\times i^{-3}}{i^{-1}}=\dfrac{2}{i^{2}}', encadre: true}
+      - {tex: 'C=\dfrac{C_{A}\times P_{A}+C_{B}\times P_{B}}{P_{A}+P_{B}}', encadre: true}
+    voix:
+      fr: ["Démonstration au tableau. Le prix de la perpétuité immédiate est un sur i, d'après la vidéo cinq : c'est i puissance moins un. Par la règle des puissances, sa dérivée vaut moins i puissance moins deux, et sa dérivée seconde deux fois i puissance moins trois.",
+           "On divise par le prix : deux i puissance moins trois sur i puissance moins un, soit deux sur i au carré. À cinq pour cent, huit cents.",
+           "Pour un portefeuille, P seconde est la somme des P seconde de A et de B, car la dérivée d'une somme est la somme des dérivées. Comme pour la duration dans la vidéo vingt et un, la convexité du portefeuille est la moyenne des convexités, pondérée par les prix.",
+           "Retiens : on pondère toujours par les valeurs, pour la duration comme pour la convexité."]
+      en: ["Proof on the blackboard. The price of the perpetuity-immediate is one over i, according to video five: it is i to the minus one. By the power rule, its derivative is minus i to the minus two, and its second derivative two times i to the minus three.",
+           "We divide by the price: two i to the minus three over i to the minus one, which is two over i squared. At five percent, eight hundred.",
+           "For a portfolio, P double prime is the sum of the P double primes of A and B, because the derivative of a sum is the sum of the derivatives. As for duration in video twenty-one, the convexity of the portfolio is the average of the convexities, weighted by the prices.",
+           "Remember: we always weight by values, for duration as for convexity."]
+
+  - type: calcul
+    ecriture: main
+    titre: {fr: "EXEMPLE 3.1", en: "EXAMPLE 3.1"}
+    sous_titre: {fr: "même duration, deux convexités, à 5 %", en: "same duration, two convexities, at 5%"}
+    cartouche: {fr: "« Concentré » : zéro-coupon à 5 ans · « Haltère » : moitié à 1 an, moitié à 9 ans (en valeur)", en: "\"Bullet\": zero-coupon at 5 years · \"Barbell\": half at 1 year, half at 9 years (in value)"}
+    taille: 46
+    lignes:
+      - {tex: {fr: 'D=5\qquad D=\dfrac{1}{2}\times 1+\dfrac{1}{2}\times 9=5', en: 'D=5\qquad D=\dfrac{1}{2}\times 1+\dfrac{1}{2}\times 9=5'}, a: [1, 0.2]}
+      - {tex: {fr: '\text{concentré : }C=\dfrac{5\times 6}{1{,}05^{2}}=27{,}21', en: '\text{bullet: }C=\dfrac{5\times 6}{1.05^{2}}=27.21'}, a: [2, 0.2]}
+      - {tex: {fr: '\text{haltère : }C=\dfrac{1}{2}\times\dfrac{1\times 2}{1{,}05^{2}}+\dfrac{1}{2}\times\dfrac{9\times 10}{1{,}05^{2}}=41{,}72', en: '\text{barbell: }C=\dfrac{1}{2}\times\dfrac{1\times 2}{1.05^{2}}+\dfrac{1}{2}\times\dfrac{9\times 10}{1.05^{2}}=41.72'}, a: [3, 0.2]}
+    resultat: {tex: {fr: '41{,}72>27{,}21', en: '41.72>27.21'}, a: [3, 0.6]}
+    verification:
+      a: [3, 0.55]
+      bulle: {fr: "Flux étalés : plus convexe", en: "Spread-out flows: more convex"}
+    voix:
+      fr: ["Exemple résolu. Lina compare deux placements, au taux de cinq pour cent. Le placement concentré est un zéro-coupon à cinq ans. Le placement en haltère met la moitié de la valeur dans un zéro-coupon à un an, et l'autre moitié dans un zéro-coupon à neuf ans.",
+           "Les deux ont la même duration. Le zéro-coupon a pour duration cinq. L'haltère a pour duration la moyenne pondérée, un demi fois un plus un demi fois neuf : cinq aussi.",
+           "Convexité du placement concentré, par l'exercice un point un : cinq fois six divisé par un virgule zéro cinq au carré, soit vingt-sept virgule deux un.",
+           "Convexité de l'haltère, moyenne pondérée des deux zéro-coupons : un demi fois un fois deux sur un virgule zéro cinq au carré, plus un demi fois neuf fois dix sur un virgule zéro cinq au carré, soit quarante et un virgule sept deux. À duration égale, les flux étalés donnent plus de convexité, donc de meilleures surprises quand le taux bouge. La vidéo vingt-trois s'en servira pour protéger un assureur."]
+      en: ["Worked example. Lina compares two investments, at a rate of five percent. The bullet investment is a five-year zero-coupon bond. The barbell investment puts half of the value in a one-year zero-coupon bond, and the other half in a nine-year zero-coupon bond.",
+           "Both have the same duration. The zero-coupon bond has duration five. The barbell has as duration the weighted average, one half times one plus one half times nine: five as well.",
+           "Convexity of the bullet investment, by exercise one point one: five times six divided by one point zero five squared, which is twenty-seven point two one.",
+           "Convexity of the barbell, weighted average of the two zero-coupon bonds: one half times one times two over one point zero five squared, plus one half times nine times ten over one point zero five squared, which is forty-one point seven two. For the same duration, spread-out cash flows give more convexity, hence better surprises when the rate moves. Video twenty-three will use this to protect an insurer."]
+
+  - type: erreur
+    titre: {fr: "ERREUR FRÉQUENTE", en: "COMMON MISTAKE"}
+    bulle: {fr: "Perpétuité à 5 % : C = 40 ?", en: "Perpetuity at 5%: C = 40?"}
+    faux: {fr: 'C=\dfrac{2}{i}=\dfrac{2}{0{,}05}=40', en: 'C=\dfrac{2}{i}=\dfrac{2}{0.05}=40'}
+    explication: {fr: '\text{on divise deux fois par }i\text{ : }2\div i^{2}', en: '\text{we divide by }i\text{ twice: }2\div i^{2}'}
+    cartouche: {fr: "Perpétuité immédiate : D(mod) = 1 ÷ i, C = 2 ÷ i².", en: "Perpetuity-immediate: D(mod) = 1 ÷ i, C = 2 ÷ i²."}
+    correction: {fr: 'C=\dfrac{2}{0{,}05^{2}}=\dfrac{2}{0{,}0025}=800', en: 'C=\dfrac{2}{0.05^{2}}=\dfrac{2}{0.0025}=800'}
+    voix:
+      fr: ["Erreur fréquente. On retient deux sur i, par analogie avec la duration modifiée, un sur i. À cinq pour cent, on trouve quarante.",
+           "La dérivée seconde fait apparaître i puissance moins trois : la convexité vaut deux sur i au carré, soit deux divisé par zéro virgule zéro zéro deux cinq, huit cents. Vingt fois plus !"]
+      en: ["Common mistake. We remember two over i, by analogy with modified duration, one over i. At five percent, we get forty.",
+           "The second derivative brings out i to the minus three: convexity is two over i squared, that is two divided by zero point zero zero two five, eight hundred. Twenty times more!"]
+
+  # ------------------------------------------------------------------ chapitre 4 · problème d'examen et limites
+  - type: scene
+    titre: {fr: "CHAPITRE 4", en: "CHAPTER 4"}
+    sous_titre: {fr: "le problème d'examen", en: "the exam problem"}
+    decor: bureau-assurance
+    decor_trace: true
+    ambiance: bureau
+    profondeur: 24
+    objets: [{nom: calculatrice, x: 1000, y: 600, hauteur: 250, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: lina-determinee, x: 330, hauteur: 560}]
+    bulles: [{texte: {fr: "Les 19 manquants : à toi !", en: "The missing 19: your turn!"}, x: 1320, y: 320, largeur: 560, a: [1, 0.3]}]
+    voix:
+      fr: ["Passons au chapitre quatre. Tu as tous les outils pour expliquer l'écart du début : la convexité d'une perpétuité, celle d'un zéro-coupon, et celle d'un portefeuille.",
+           "Lina reprend son portefeuille. À toi de faire de même."]
+      en: ["Let us move on to chapter four. You have all the tools to explain the gap from the start: the convexity of a perpetuity, that of a zero-coupon bond, and that of a portfolio.",
+           "Lina takes her portfolio again. Now you do the same."]
+
+  - type: exercice
+    ecriture: main
+    sous_titre: {fr: "exercice 4.1 · type examen", en: "exercise 4.1 · exam level"}
+    pause: 10
+    enonce:
+      fr: "Perpétuité de 100 par an (P = 2 000) + zéro-coupon de 1 000 à 10 ans (P = 613,91), 5 %.\n(a) Convexité du portefeuille ? (b) Variation estimée à 5,5 %, avec D(mod) = 17,5395 ?"
+      en: "Perpetuity of 100 a year (P = 2,000) + zero-coupon bond of 1,000 at 10 years (P = 613.91), 5%.\n(a) Convexity of the portfolio? (b) Estimated change at 5.5%, with D(mod) = 17.5395?"
+    taille: 54
+    lignes:
+      - {tex: {fr: 'C_{A}=\dfrac{2}{0{,}05^{2}}=800\qquad C_{B}=\dfrac{10\times 11}{1{,}05^{2}}=99{,}773', en: 'C_{A}=\dfrac{2}{0.05^{2}}=800\qquad C_{B}=\dfrac{10\times 11}{1.05^{2}}=99.773'}, a: [1, 0.3]}
+      - {tex: {fr: '(a)\ C=\dfrac{800\times 2\,000+99{,}773\times 613{,}91}{2\,613{,}91}=635{,}54', en: '(a)\ C=\dfrac{800\times 2{,}000+99.773\times 613.91}{2{,}613.91}=635.54'}, a: [2, 0.3]}
+      - {tex: {fr: '\dfrac{1}{2}\times 635{,}54\times 2\,613{,}91\times 0{,}005^{2}=+20{,}77', en: '\dfrac{1}{2}\times 635.54\times 2{,}613.91\times 0.005^{2}=+20.77'}, a: [3, 0.3]}
+      - {tex: {fr: '(b)\ \Delta P\approx -229{,}23+20{,}77=-208{,}46', en: '(b)\ \Delta P\approx -229.23+20.77=-208.46'}, a: [4, 0.3]}
+    resultat: {tex: {fr: '635{,}54\ ;\ -208{,}46', en: '635.54;\ -208.46'}}
+    voix:
+      fr: ["Voici la question d'examen du début. Le portefeuille de la vidéo vingt et un contient une perpétuité de cent par an, qui vaut deux mille, et un zéro-coupon de mille à dix ans, qui vaut six cent treize virgule neuf un, au taux de cinq pour cent. Calcule la convexité du portefeuille, puis la variation estimée de sa valeur à cinq virgule cinq pour cent, avec la duration modifiée de dix-sept virgule cinq trois neuf cinq. Mets la vidéo sur pause.",
+           "La perpétuité a pour convexité deux sur zéro virgule zéro cinq au carré, huit cents. Le zéro-coupon a pour convexité dix fois onze, divisé par un virgule zéro cinq au carré, soit nonante-neuf virgule sept sept trois.",
+           "La convexité du portefeuille est la moyenne pondérée par les prix : huit cents fois deux mille, plus nonante-neuf virgule sept sept trois fois six cent treize virgule neuf un, divisé par deux mille six cent treize virgule neuf un. On obtient six cent trente-cinq virgule cinq quatre.",
+           "Le terme de convexité vaut un demi fois six cent trente-cinq virgule cinq quatre, fois deux mille six cent treize virgule neuf un, fois zéro virgule zéro zéro cinq au carré, soit plus vingt virgule septante-sept.",
+           "Le terme de duration, calculé dans la vidéo vingt et un, valait moins deux cent vingt-neuf virgule deux trois. L'estimation d'ordre deux vaut moins deux cent huit virgule quatre six.",
+           "La perte exacte est de deux cent dix virgule trois : l'erreur tombe de dix-neuf à moins de deux. Le reste vient des termes d'ordre trois et plus, importants pour une perpétuité très convexe. Bravo si tu as tout trouvé !"]
+      en: ["Here is the exam question from the start. The portfolio of video twenty-one contains a perpetuity of one hundred a year, worth two thousand, and a zero-coupon bond of one thousand at ten years, worth six hundred and thirteen point nine one, at a rate of five percent. Compute the convexity of the portfolio, then the estimated change in its value at five point five percent, with the modified duration of seventeen point five three nine five. Pause the video.",
+           "The perpetuity has convexity two over zero point zero five squared, eight hundred. The zero-coupon bond has convexity ten times eleven, divided by one point zero five squared, which is ninety-nine point seven seven three.",
+           "The convexity of the portfolio is the average weighted by the prices: eight hundred times two thousand, plus ninety-nine point seven seven three times six hundred and thirteen point nine one, divided by two thousand six hundred and thirteen point nine one. We get six hundred and thirty-five point five four.",
+           "The convexity term is one half times six hundred and thirty-five point five four, times two thousand six hundred and thirteen point nine one, times zero point zero zero five squared, which is plus twenty point seven seven.",
+           "The duration term, computed in video twenty-one, was minus two hundred and twenty-nine point two three. The second-order estimate is minus two hundred and eight point four six.",
+           "The exact loss is two hundred and ten point three: the error drops from nineteen to less than two. The rest comes from terms of order three and higher, which matter for a very convex perpetuity. Well done if you found everything!"]
+
+  - type: scene
+    titre: {fr: "HYPOTHÈSES ET LIMITES", en: "ASSUMPTIONS AND LIMITS"}
+    decor: bureau-assurance
+    opacite_decor: 0.3
+    x_liste: 640
+    liste:
+      - {texte: {fr: "Flux certains, un seul taux qui bouge d'un bloc", en: "Certain cash flows, a single rate that moves as a block"}, a: [0, 0.3]}
+      - {texte: {fr: "Ordre 2 : excellent pour un petit choc, moins pour un grand", en: "Second order: excellent for a small shock, less so for a large one"}, a: [0, 2.0]}
+      - {texte: {fr: "Grand choc : on recalcule le prix exact", en: "Large shock: recompute the exact price"}, a: [1, 0.3]}
+    persos: [{nom: john-reflechi, x: 330, hauteur: 520}]
+    voix:
+      fr: ["Comme la duration, la convexité suppose des flux certains, qui ne dépendent pas du taux, et un seul taux pour toutes les dates, qui bouge d'un bloc. L'approximation d'ordre deux est excellente pour un petit choc, mais elle laisse une erreur pour un grand choc ou un titre très convexe.",
+           "Pour un grand choc, la règle est simple : on recalcule le prix exact avec tous les flux."]
+      en: ["Like duration, convexity assumes certain cash flows, which do not depend on the rate, and a single rate for all dates, which moves as a block. The second-order approximation is excellent for a small shock, but it leaves an error for a large shock or a very convex security.",
+           "For a large shock, the rule is simple: recompute the exact price with all the cash flows."]
+
+  # ------------------------------------------------------------------ résumé et fin
+  - type: scene
+    titre: {fr: "RÉSUMÉ", en: "SUMMARY"}
+    decor: bureau-assurance
+    opacite_decor: 0.3
+    x_liste: 700
+    liste:
+      - {texte: {fr: "C = P'' ÷ P = somme de t × (t + 1) × C(t) × v puissance (t + 2), divisée par P", en: "C = P'' ÷ P = sum of t × (t + 1) × C(t) × v to the (t + 2), divided by P"}, a: [0, 0.3]}
+      - {texte: {fr: "Variation ≈ P × (−D(mod) × choc + 1/2 × C × choc²)", en: "Change ≈ P × (−D(mod) × shock + 1/2 × C × shock²)"}, a: [1, 0.3]}
+      - {texte: {fr: "Macaulay : P(i1) ≈ P(i0) × ((1 + i0) ÷ (1 + i1)) puissance D(Mac)", en: "Macaulay: P(i1) ≈ P(i0) × ((1 + i0) ÷ (1 + i1)) to the D(Mac)"}, a: [1, 2.0]}
+      - {texte: {fr: "Zéro-coupon : n(n + 1) ÷ (1 + i)² ; perpétuité : 2 ÷ i²", en: "Zero-coupon: n(n + 1) ÷ (1 + i)²; perpetuity: 2 ÷ i²"}, a: [2, 0.3]}
+      - {texte: {fr: "Même duration : les flux étalés sont plus convexes", en: "Same duration: spread-out cash flows are more convex"}, a: [2, 2.0]}
+    persos: [{nom: john-presente, x: 330, hauteur: 520}]
+    voix:
+      fr: ["Résumons. La convexité est la dérivée seconde du prix divisée par le prix : la somme des t fois t plus un fois C t fois v puissance t plus deux, divisée par le prix.",
+           "La variation du prix vaut environ le prix fois, moins la duration modifiée fois le choc, plus un demi de la convexité fois le choc au carré. L'approximation de Macaulay traite le titre comme un zéro-coupon payé à sa duration.",
+           "Un zéro-coupon a pour convexité n fois n plus un sur un plus i au carré ; une perpétuité, deux sur i au carré ; un portefeuille, la moyenne pondérée par les prix. À duration égale, les flux étalés sont plus convexes."]
+      en: ["Let us sum up. Convexity is the second derivative of the price divided by the price: the sum of t times t plus one times C t times v to the t plus two, divided by the price.",
+           "The change in price is about the price times, minus modified duration times the shock, plus one half of convexity times the shock squared. The Macaulay approximation treats the security as a zero-coupon bond paid at its duration.",
+           "A zero-coupon bond has convexity n times n plus one over one plus i squared; a perpetuity, two over i squared; a portfolio, the average weighted by the prices. For the same duration, spread-out cash flows are more convex."]
+
+  - type: retenir
+    bruitages: [{nom: jingle, a: [2, 1.0, 0.4], volume: 2.5}]
+    pause_fin: 3.0
+    formule: '\dfrac{\Delta P}{P}\approx -D_{mod}\times\Delta i+\dfrac{1}{2}\times C\times(\Delta i)^{2}'
+    phrase:
+      fr: "La duration donne la pente, la convexité donne la courbure : ensemble, elles suivent la courbe du prix."
+      en: "Duration gives the slope, convexity gives the curvature: together, they follow the price curve."
+    bulle: {fr: "Ta réponse en commentaire !", en: "Your answer in the comments!"}
+    suite: {fr: "Vidéo 23 : l'immunisation", en: "Video 23: immunization"}
+    voix:
+      fr: ["À retenir, la duration donne la pente de la courbe du prix, et la convexité sa courbure. Ensemble, avec le un demi devant la convexité, elles estiment très bien la variation de valeur pour un petit choc de taux.",
+           "Et toi, voici ta question. L'obligation de Lina vaut mille cinquante-trois virgule quatre six à six pour cent. Si le taux baisse d'un point, à cinq pour cent, quelle hausse de prix estimes-tu avec la duration et la convexité ? Donne ta réponse en commentaire, avec ton calcul ! Si cette séance t'a aidé, clique sur j'aime, partage la vidéo et abonne-toi pour suivre le parcours actuariel.",
+           "Merci d'avoir suivi cette séance ! Dans la prochaine vidéo du parcours actuariel, « Adossement des flux et immunisation », on protégera un assureur contre les variations de taux, avec la duration et la convexité. À très bientôt !"]
+      en: ["Key takeaway, duration gives the slope of the price curve, and convexity its curvature. Together, with the one half in front of convexity, they estimate the change in value very well for a small rate shock.",
+           "Now here is your question. Lina's bond is worth one thousand and fifty-three point four six at six percent. If the rate falls by one point, to five percent, what price rise do you estimate with duration and convexity? Give your answer in the comments, with your calculation! If this session helped you, like the video, share it and subscribe to follow the actuarial path.",
+           "Thanks for watching this session! In the next video of the actuarial path, \"Cash flow matching and immunization\", we will protect an insurer against rate changes, with duration and convexity. See you very soon!"]
+
+verifier:
+  - {expression: "1 * 2 * 80 * 1.06**-3", attendu: 134.34, tolerance: 0.005, libelle: "Ex. 1.1 : date 1"}
+  - {expression: "2 * 3 * 80 * 1.06**-4", attendu: 380.20, tolerance: 0.005, libelle: "Ex. 1.1 : date 2"}
+  - {expression: "3 * 4 * 1080 * 1.06**-5", attendu: 9684.47, tolerance: 0.005, libelle: "Ex. 1.1 : date 3"}
+  - {expression: "2 * 80 * 1.06**-3 + 6 * 80 * 1.06**-4 + 12 * 1080 * 1.06**-5", attendu: 10199.01, tolerance: 0.005, libelle: "Ex. 1.1 : somme"}
+  - {expression: "10199.01 / 1053.46", attendu: 9.6814, tolerance: 0.00005, libelle: "Ex. 1.1 : convexité"}
+  - {expression: "9684.47 / 10199.01", attendu: 0.95, tolerance: 0.005, libelle: "Ex. 1.1 : part du dernier flux"}
+  - {expression: "(2 * 80 / 1.06 + 6 * 80 / 1.06**2 + 12 * 1080 / 1.06**3) / 1053.4602", attendu: 10.878, tolerance: 0.0005, libelle: "Erreur 1 : v puissance t"}
+  - {expression: "30 / 1.04**2", attendu: 27.7367, tolerance: 0.00005, libelle: "Exercice 1.1 : zéro-coupon 5 ans"}
+  - {expression: "1.04**2", attendu: 1.0816, tolerance: 0.000001, libelle: "Exercice 1.1 : 1,04 au carré"}
+  - {expression: "(110 / 1.05**2) / (30 / 1.05**2)", attendu: 3.67, tolerance: 0.005, libelle: "Exercice 1.1 : 10 ans contre 5 ans"}
+  - {expression: "80 / 1.09 + 80 / 1.09**2 + 1080 / 1.09**3 - 1053.4602", attendu: -78.77, tolerance: 0.005, libelle: "Ex. 2.1 : perte exacte à 9 %"}
+  - {expression: "-2.631255 * 1053.4602 * 0.03", attendu: -83.16, tolerance: 0.005, libelle: "Ex. 2.1 : tangente"}
+  - {expression: "-2.631255 * 1053.4602 * 0.03 + 0.5 * 9.681438 * 1053.4602 * 0.03**2", attendu: -78.57, tolerance: 0.005, libelle: "Ex. 2.1 : parabole"}
+  - {expression: "-2.6312 * 1053.46 * 0.01", attendu: -27.72, tolerance: 0.005, libelle: "Ex. 2.2 : duration"}
+  - {expression: "0.5 * 9.6814 * 1053.46 * 0.01**2", attendu: 0.51, tolerance: 0.005, libelle: "Ex. 2.2 : convexité"}
+  - {expression: "-27.72 + 0.51", attendu: -27.21, tolerance: 0.000001, libelle: "Ex. 2.2 : ordre 2"}
+  - {expression: "1053.46 * (1.06 / 1.07)**2.7891", attendu: 1026.23, tolerance: 0.005, libelle: "Macaulay : obligation à 7 %"}
+  - {expression: "80 / 1.07 + 80 / 1.07**2 + 1080 / 1.07**3", attendu: 1026.24, tolerance: 0.005, libelle: "Macaulay : prix exact"}
+  - {expression: "-27.72 + 9.6814 * 1053.46 * 0.01**2", attendu: -26.70, tolerance: 0.005, libelle: "Erreur 2 : sans le un demi"}
+  - {expression: "9.6814 * 1053.46 * 0.01**2", attendu: 1.02, tolerance: 0.005, libelle: "Erreur 2 : terme doublé"}
+  - {expression: "-4.8077 * 8219.27 * 0.0025", attendu: -98.79, tolerance: 0.005, libelle: "Exercice 2.1 : duration"}
+  - {expression: "0.5 * 27.7367 * 8219.27 * 0.0025**2", attendu: 0.71, tolerance: 0.005, libelle: "Exercice 2.1 : convexité"}
+  - {expression: "-98.79 + 0.71", attendu: -98.08, tolerance: 0.000001, libelle: "Exercice 2.1 : ordre 2"}
+  - {expression: "10000 / 1.0425**5 - 10000 / 1.04**5", attendu: -98.08, tolerance: 0.005, libelle: "Exercice 2.1 : exact"}
+  - {expression: "2 / 0.05**2", attendu: 800, tolerance: 0.000001, libelle: "Démonstration : perpétuité à 5 %"}
+  - {expression: "0.5 * 1 + 0.5 * 9", attendu: 5, tolerance: 0.000001, libelle: "Ex. 3.1 : duration de l'haltère"}
+  - {expression: "5 * 6 / 1.05**2", attendu: 27.21, tolerance: 0.005, libelle: "Ex. 3.1 : concentré"}
+  - {expression: "0.5 * 1 * 2 / 1.05**2 + 0.5 * 9 * 10 / 1.05**2", attendu: 41.72, tolerance: 0.005, libelle: "Ex. 3.1 : haltère"}
+  - {expression: "2 / 0.05", attendu: 40, tolerance: 0.000001, libelle: "Erreur 3 : deux sur i"}
+  - {expression: "2 / 0.0025", attendu: 800, tolerance: 0.000001, libelle: "Erreur 3 : correction"}
+  - {expression: "10 * 11 / 1.05**2", attendu: 99.773, tolerance: 0.0005, libelle: "Exercice 4.1 : convexité du zéro-coupon"}
+  - {expression: "(800 * 2000 + 99.773 * 613.91) / 2613.91", attendu: 635.54, tolerance: 0.005, libelle: "Exercice 4.1 : convexité du portefeuille"}
+  - {expression: "0.5 * 635.54 * 2613.91 * 0.005**2", attendu: 20.77, tolerance: 0.005, libelle: "Exercice 4.1 : terme de convexité"}
+  - {expression: "-229.23 + 20.77", attendu: -208.46, tolerance: 0.000001, libelle: "Exercice 4.1 : ordre 2"}
+  - {expression: "100 / 0.055 + 1000 / 1.055**10 - 2613.91", attendu: -210.30, tolerance: 0.005, libelle: "Exercice 4.1 : exact"}
