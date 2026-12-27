@@ -5,7 +5,10 @@
 // A missing thumbnail (private or scheduled video) comes back as a 120 px placeholder: the plain card stays then.
 (function () {
   "use strict";
+  // Light mode (DEC-136): no thumbnail, the plain card stays; the video still plays on click.
+  var leger = document.documentElement.getAttribute("data-leger") === "1";
   document.querySelectorAll("img[data-yt-thumb]").forEach(function (img) {
+    if (leger) { img.remove(); return; }
     var id = img.getAttribute("data-yt-thumb");
     if (!/^[A-Za-z0-9_-]{11}$/.test(id)) { img.remove(); return; }
     var tailles = img.hasAttribute("data-yt-small") ? ["mqdefault"] : ["maxresdefault", "hqdefault"];
