@@ -151,5 +151,16 @@ def surplus_redington(d: dict) -> int:
     return 3
 
 
+def swap_jambes(d: dict) -> int:
+    """`spots` : 2 à 6 taux spot en % (0 à 15), pour les années 1 à n. Étapes : spots ; taux à terme ; taux du swap ;
+    écarts."""
+    _exiger(d, "spots")
+    sp = d["spots"]
+    if (not isinstance(sp, list) or not 2 <= len(sp) <= 6
+            or any(isinstance(x, bool) or not isinstance(x, (int, float)) or not 0 < x < 15 for x in sp)):
+        raise PageInvalide("vecto swap_jambes : spots, 2 à 6 taux en % entre 0 et 15")
+    return 4
+
+
 ASSURANCES = {f.__name__: f for f in (capital_differe, flux_deces, sensibilite_taux, rente_barres,
-                                        balance_duration, approx_convexite, surplus_redington)}
+                                        balance_duration, approx_convexite, surplus_redington, swap_jambes)}

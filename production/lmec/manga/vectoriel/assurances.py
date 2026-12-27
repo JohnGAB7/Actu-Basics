@@ -722,5 +722,92 @@ def surplus_redington(o, d):
     return [e_actif_passif, e_surplus, e_minimum]
 
 
+def swap_jambes(o, d):
+    """Swap de taux : taux spot `spots` (%, années 1 à n) en points gris ; taux à terme f(t) d'une année sur l'autre en
+    barres bleues ; taux du swap R, moyenne des f(t) pondérée par les facteurs d'actualisation, en ligne dorée ;
+    écarts f(t) − R reçus par le payeur du taux fixe (rouge s'ils sont négatifs). Étapes : spots ; taux à terme ;
+    taux du swap ; écarts."""
+    mn, lg = o.mn, o.lg
+    x0, y0, x1, y1 = o.zone
+    sp = [float(x) / 100 for x in d["spots"]]
+    n = len(sp)
+    v = [(1 + s) ** -(t + 1) for t, s in enumerate(sp)]
+    f = [sp[0]] + [(1 + sp[t]) ** (t + 1) / (1 + sp[t - 1]) ** t - 1 for t in range(1, n)]
+    R = (1 - v[-1]) / sum(v)
+    hi_v = max(f + sp) * 100
+    pas = pas_joli(hi_v, 4)
+    hi = math.ceil(hi_v * 1.15 / pas) * pas
+    W = x1 - x0
+    xg = x0 + 0.6 * W
+    Rp = Repere(o, x0 + 150, y0 + 90, xg - 40, y1 - 130)
+
+    def X(t):
+        return Rp.x0 + (Rp.x1 - Rp.x0) * (t - 0.4) / (n + 0.2)
+
+    def Y(val):
+        return Rp.y(100 * val, 0, hi)
+
+    def p100(val, dec=2):
+        t = _num(100 * val, lg, dec)
+        return t + r"\ \%" if lg == "fr" else t + r"\%"
+
+    gy = Rp.graduation(0, hi, pas, lg, "gauche", taille=28)
+    gx = mn.VGroup(*[o.texte(str(t + 1), 30).move_to(o.px(X(t + 1), Rp.y1 + 34)) for t in range(n)])
+    unite = o.texte(mots(lg, "année", "year"), 28, GRIS).move_to(o.px((Rp.x0 + Rp.x1) / 2, Rp.y1 + 76))
+    pts = [mn.Dot(o.px(X(t + 1), Y(s)), radius=o.lg_px(10), color=GRIS) for t, s in enumerate(sp)]
+    ligne_sp = mn.VMobject(color=GRIS, stroke_width=3).set_points_as_corners([p.get_center() for p in pts])
+    t_sp = o.texte(mots(lg, "taux spot", "spot rates"), 28, GRIS).next_to(pts[-1], mn.RIGHT, buff=0.15)
+    bw = (Rp.x1 - Rp.x0) / (n + 0.2) * 0.5
+    barres, e_f = [], []
+    for t, ft in enumerate(f):
+        h = Rp.y1 - Y(ft)
+        barres.append(mn.Rectangle(width=o.lg_px(bw), height=o.lg_px(max(h, 2)), color=BLEU, stroke_width=4,
+                                   fill_color=BLEU, fill_opacity=0.25).move_to(o.px(X(t + 1), Rp.y1 - h / 2)))
+        e_f.append(o.formule(p100(ft), taille=32, couleur=BLEU).move_to(o.px(X(t + 1), Y(ft) - 30)))
+    lR = mn.DashedLine(o.px(Rp.x0, Y(R)), o.px(Rp.x1 + 20, Y(R)), color=OR, stroke_width=TRAIT, dash_length=0.15)
+    ecarts = []
+    for t, ft in enumerate(f):
+        ya, yb = sorted((Y(ft), Y(R)))
+        coul = ALERTE if ft < R else OR
+        ecarts.append(mn.Rectangle(width=o.lg_px(bw * 0.5), height=o.lg_px(max(yb - ya, 2)), color=coul,
+                                   stroke_width=3, fill_color=coul, fill_opacity=0.8)
+                      .move_to(o.px(X(t + 1) + bw * 0.62, (ya + yb) / 2)))
+    xc = xg + (x1 - xg) / 2
+    lr = x1 - xg - 30
+
+    def bloc(m, yy):
+        m = _ajuste(o, m, lr)
+        m.move_to(o.px(xc, yy))
+        o.dans_zone(m)
+        return m
+
+    e_v = bloc(o.formule(r"\sum v_{t}=" + _num(sum(v), lg, 6), taille=42), y0 + 110)
+    e_fl = bloc(o.formule(r"\sum f_{t}\times v_{t}=1-v_{n}=" + _num(1 - v[-1], lg, 6), taille=42, couleur=BLEU),
+                y0 + 200)
+    carte = bloc(o.carte(o.formule(r"R=\dfrac{1-v_{n}}{\sum v_{t}}=" + p100(R, 4), taille=50), fond=OR), y0 + 330)
+    e_net = bloc(o.texte(mots(lg, "payeur du fixe : reçoit f(t) − R", "fixed payer: receives f(t) − R"), 30, ENCRE),
+                 y0 + 470)
+    e_sig = bloc(o.texte(mots(lg, "valeur actuelle des écarts : 0", "present value of the gaps: 0"), 30, ALERTE),
+                 y0 + 540)
+
+    def e_spots():
+        return o.Suite([[mn.Create(Rp.axes()), mn.FadeIn(gy), mn.FadeIn(gx), mn.FadeIn(unite)],
+                        [mn.LaggedStart(*[mn.FadeIn(p, scale=1.5) for p in pts], lag_ratio=0.3)],
+                        [mn.Create(ligne_sp), mn.FadeIn(t_sp)], [mn.Write(e_v)]])
+
+    def e_terme():
+        return o.Suite([[mn.LaggedStart(*[mn.AnimationGroup(mn.GrowFromEdge(b, mn.DOWN), mn.FadeIn(e))
+                                          for b, e in zip(barres, e_f)], lag_ratio=0.5)], [mn.Write(e_fl)]])
+
+    def e_swap():
+        return o.Suite([[mn.Create(lR)], [mn.FadeIn(carte, scale=1.1)]])
+
+    def e_ecarts():
+        return o.Suite([[mn.LaggedStart(*[mn.GrowFromCenter(e) for e in ecarts], lag_ratio=0.4)],
+                        [mn.FadeIn(e_net)], [mn.FadeIn(e_sig)], 0.8])
+
+    return [e_spots, e_terme, e_swap, e_ecarts]
+
+
 ASSURANCES = {f.__name__: f for f in (capital_differe, flux_deces, sensibilite_taux, rente_barres,
-                                        balance_duration, approx_convexite, surplus_redington)}
+                                        balance_duration, approx_convexite, surplus_redington, swap_jambes)}

@@ -1,0 +1,586 @@
+# Parcours actuariel (DEC-086, suite DEC-131), vidéo 24 : « Swaps de taux d'intérêt : taux de swap et valeur de marché ».
+# BROUILLON. Écrite le 27/12/2026 par le fil « Concevoir les leçons » (tout le Parcours actuariel à ce fil, Shorts
+# compris ; vidéos 21 à 26 lancées avec l'accord de JG du 27/12, 2 h 30 ; plan de la PR #442).
+# Règles appliquées : DEC-119 (démonstrations à la craie, calculs au crayon, graphiques en vectoriel), DEC-120 (signe ×,
+# aucune étape supposée connue), DEC-123 (écriture silencieuse), DEC-124 (démonstrations découpées pour rester lisibles).
+# Neuf dans la vidéo : animation vectorielle `swap_jambes` (taux spot, taux à terme en barres, taux du swap comme
+# moyenne pondérée, écarts reçus par le payeur du fixe) ; démonstrations écrites de la jambe variable 1 − v(n)
+# (somme télescopique), du taux de swap, de la valeur d'un swap après un mouvement des taux, du swap différé et du
+# swap à notionnel variable.
+# Compétences : calculer le taux d'un swap à partir des taux spot, les paiements nets, la valeur de marché d'un swap
+# en cours, et le taux d'un swap différé ou à notionnel variable.
+# Prérequis enseignés avant : vidéo 3 (valeur actuelle, v), vidéo 7 (taux spot, taux à terme, courbe des taux),
+# vidéo 21 (sensibilité aux taux).
+# Vidéo précédente : « Immunisation » (vidéo 23). Vidéo suivante : « Les déterminants des taux d'intérêt » (vidéo 25).
+# Fil rouge : Lina transforme un emprunt à taux variable d'Actu-Basics Assurance, entreprise fictive, avec John.
+# Voix narratrice (DEC-088) : elle parle des personnages, jamais en leur nom ; bouches immobiles.
+id: 2026-12-manga-act-a1s09-swaps
+type_fiche: manga
+langues: [fr, en]
+competence:
+  fr: "Calculer le taux d'un swap de taux à partir des taux spot, ses paiements nets et sa valeur de marché, et le taux d'un swap différé ou à notionnel variable"
+  en: "Compute the rate of an interest rate swap from spot rates, its net payments and its market value, and the rate of a deferred or varying-notional swap"
+validation:
+  statut: brouillon
+
+editions:
+  fr:
+    titre: "Swap de taux d'intérêt : taux de swap, paiements nets, valeur de marché | Parcours actuariel 24"
+    miniature: "Swap : 3,97 %"
+    description: >-
+      Séance A1 s09 du Parcours actuariel, du niveau bac jusqu'aux examens professionnels d'actuariat (examen FM de la
+      Society of Actuaries). Un emprunt à taux variable fait peur : comment le changer en taux fixe ? Tu découvres le
+      swap de taux, tu démontres au tableau que la jambe variable vaut 1 − v(n), d'où le taux de swap, tu vois sur un
+      graphique animé ce taux comme une moyenne des taux à terme, puis tu calcules les paiements nets, la valeur d'un
+      swap en cours, un swap différé et un swap à notionnel variable, comme à l'examen. Exemples fictifs
+      d'Actu-Basics Assurance, entreprise fictive. Définitions formelles, démonstrations écrites à la main, exemples
+      résolus pas à pas, erreurs fréquentes et exercices corrigés jusqu'au type examen.
+    hashtags: ["#actuariat", "#swap", "#tauxdinteret", "#examenFM", "#manga"]
+  en:
+    titre: "Interest rate swaps: swap rate, net payments, market value | Actuarial path 24"
+    miniature: "Swap: 3.97%"
+    description: >-
+      Session A1 s09 of the Actuarial path, from high school to professional actuarial exams (Society of Actuaries Exam
+      FM). A floating-rate loan is scary: how do we turn it into a fixed rate? You discover the interest rate swap,
+      prove on the blackboard that the floating leg is worth 1 − v(n), hence the swap rate, watch on an animated chart
+      this rate as an average of forward rates, then compute net payments, the value of a swap in progress, a
+      deferred swap and a varying-notional swap, as in the exam. Fictional examples from Actu-Basics Insurance, a
+      fictional company. Formal definitions, handwritten proofs, worked examples step by step, common mistakes and
+      solved exercises up to exam level.
+    hashtags: ["#actuarial", "#swap", "#interestrates", "#examFM", "#manga"]
+
+pages:
+  # ------------------------------------------------------------------ ouverture
+  - type: scene
+    decor: bureau-executif
+    decor_trace: true
+    ambiance: bureau
+    bruitages: [{nom: jingle, a: [-1, 0.0], volume: 2.5}]
+    pause_debut: 3.0
+    opacite_decor: 0.65
+    profondeur: 30
+    objets: [{nom: liasse-billets, x: 1000, y: 620, hauteur: 230, anim: trace, a: [1, 0.2]}]
+    persos: [{nom: john-salue, x: 330, hauteur: 600}, {nom: lina-reflechie, x: 1620, hauteur: 560, a: [1, 0.0]}]
+    bulles:
+      - {texte: {fr: "Et si le taux variable s'envole ?", en: "And if the floating rate soars?"}, x: 1000, y: 210, largeur: 620, a: [2, 0.2], queue: [0.8, 1.2]}
+    cartouche: {texte: {fr: "Échanger un taux qui bouge contre un taux fixe", en: "Exchanging a moving rate for a fixed rate"}, a: [3, 0.0]}
+    voix:
+      fr: ["Bonjour et bienvenue dans le parcours actuariel d'Actu-Basics ! Avec John, notre actuaire, on continue les mathématiques financières de l'examen FM.",
+           "Chez Actu-Basics Assurance, une entreprise fictive, Lina a emprunté un million d'euros sur trois ans, à taux variable : chaque année, elle paie le taux à un an du moment.",
+           "Si ce taux s'envole, ses intérêts aussi. Elle préférerait payer un taux fixe, connu dès aujourd'hui, sans rembourser son emprunt.",
+           "Dans cette séance, on découvre l'outil qui le permet, le swap de taux d'intérêt. On calcule son taux, ses paiements et sa valeur, comme à l'examen."]
+      en: ["Hello and welcome to the Actu-Basics actuarial path! With John, our actuary, we continue the financial mathematics of Exam FM.",
+           "At Actu-Basics Insurance, a fictional company, Lina borrowed one million euros over three years, at a floating rate: every year, she pays the one-year rate of the moment.",
+           "If this rate soars, so does her interest. She would rather pay a fixed rate, known from today, without repaying her loan.",
+           "In this session, we discover the tool that makes this possible, the interest rate swap. We compute its rate, its payments and its value, as in the exam."]
+
+  - type: scene
+    titre: {fr: "LA QUESTION D'EXAMEN", en: "THE EXAM QUESTION"}
+    decor: bureau-executif
+    opacite_decor: 0.3
+    x_liste: 640
+    liste:
+      - {texte: {fr: "Taux spot : 2 %, 3 %, 4 %, 5 % pour 1, 2, 3, 4 ans", en: "Spot rates: 2%, 3%, 4%, 5% for 1, 2, 3, 4 years"}, a: [0, 0.4]}
+      - {texte: {fr: "Swap à 4 ans, paiements annuels", en: "4-year swap, annual payments"}, a: [0, 2.0]}
+      - {texte: {fr: "Taux de swap ?", en: "Swap rate?"}, a: [1, 0.1]}
+    persos: [{nom: cubo-montre, x: 1700, hauteur: 380}]
+    voix:
+      fr: ["À la fin de cette vidéo, tu sauras résoudre ce problème de type examen. Les taux spot valent deux, trois, quatre et cinq pour cent, pour un, deux, trois et quatre ans.",
+           "Quel est le taux fixe d'un swap de quatre ans à paiements annuels ? On le résoudra ensemble à la fin."]
+      en: ["By the end of this video, you will solve this exam-style problem. The spot rates are two, three, four and five percent, for one, two, three and four years.",
+           "What is the fixed rate of a four-year swap with annual payments? We will solve it together at the end."]
+
+  - type: scene
+    decor: bureau-executif
+    opacite_decor: 0.35
+    persos: [{nom: cubo-face, x: 960, hauteur: 520}]
+    bulles: [{texte: {fr: "Prérequis : vidéos 3, 7 et 21 !", en: "Prerequisite: videos 3, 7 and 21!"}, x: 960, y: 230, largeur: 640, a: [0, 0.2]}]
+    voix:
+      fr: ["Pour cette séance, il te faut le facteur d'actualisation de la vidéo trois, les taux spot et les taux à terme de la vidéo sept, et la sensibilité aux taux de la vidéo vingt et un. Tout le reste sera défini ici."]
+      en: ["For this session, you need the discount factor of video three, the spot rates and forward rates of video seven, and the rate sensitivity of video twenty-one. Everything else will be defined here."]
+
+  - type: scene
+    titre: {fr: "AU PROGRAMME", en: "WHAT YOU WILL LEARN"}
+    x_liste: 880
+    liste:
+      - {texte: {fr: "Le swap et son taux", en: "The swap and its rate"}, a: [1, 0.0]}
+      - {texte: {fr: "Paiements nets et valeur de marché", en: "Net payments and market value"}, a: [2, 0.0]}
+      - {texte: {fr: "Swap différé, notionnel variable", en: "Deferred swap, varying notional"}, a: [3, 0.0]}
+      - {texte: {fr: "Le problème d'examen", en: "The exam problem"}, a: [4, 0.0]}
+    persos: [{nom: john-presente, x: 370, hauteur: 520}]
+    voix:
+      fr: ["Voici les quatre chapitres de cette séance.",
+           "Un, le swap de taux et le calcul de son taux fixe.",
+           "Deux, les paiements nets échangés chaque année, et la valeur d'un swap quand les taux bougent.",
+           "Trois, le swap qui commence plus tard, et le swap dont le montant change d'une année à l'autre.",
+           "Quatre, le problème d'examen du début, et les limites de la méthode."]
+      en: ["Here are the four chapters of this session.",
+           "One, the interest rate swap and the calculation of its fixed rate.",
+           "Two, the net payments exchanged every year, and the value of a swap when rates move.",
+           "Three, the swap that starts later, and the swap whose amount changes from one year to the next.",
+           "Four, the exam problem from the start, and the limits of the method."]
+
+  # ------------------------------------------------------------------ chapitre 1 · swap et taux de swap
+  - type: scene
+    titre: {fr: "CHAPITRE 1", en: "CHAPTER 1"}
+    sous_titre: {fr: "le swap et son taux", en: "the swap and its rate"}
+    decor: salle-de-classe
+    decor_trace: true
+    ambiance: salle-de-classe
+    profondeur: 24
+    objets: [{nom: contrat, x: 1000, y: 620, hauteur: 230, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: john-prof-presente, x: 330, hauteur: 560}]
+    bulles: [{texte: {fr: "Je paie le fixe, je reçois le variable", en: "I pay fixed, I receive floating"}, x: 1320, y: 320, largeur: 560, a: [1, 0.3]}]
+    voix:
+      fr: ["Passons au chapitre un, le swap. Lina ne change pas son emprunt. Elle signe en plus un contrat avec une banque : chaque année, elle paie à la banque un taux fixe, et la banque lui verse le taux variable.",
+           "Le taux variable reçu de la banque paie les intérêts de l'emprunt. Il ne reste à Lina que le taux fixe : son emprunt est devenu, en pratique, un emprunt à taux fixe."]
+      en: ["Let us move on to chapter one, the swap. Lina does not change her loan. She also signs a contract with a bank: every year, she pays the bank a fixed rate, and the bank pays her the floating rate.",
+           "The floating rate received from the bank pays the interest on the loan. Lina is left with only the fixed rate: in practice, her loan has become a fixed-rate loan."]
+
+  - type: definition
+    style: tableau
+    perso_parle: false
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "swap de taux d'intérêt", en: "interest rate swap"}
+    hypotheses:
+      fr: "Sur un notionnel N, aux dates 1 à n, le payeur du fixe verse N × R et reçoit N × (taux variable de l'année).\nAvec la courbe des taux d'aujourd'hui, le taux variable de l'année t est le taux à terme f(t), et R égalise les deux jambes :"
+      en: "On a notional N, at times 1 to n, the fixed payer pays N × R and receives N × (floating rate of the year).\nWith today's yield curve, the floating rate of year t is the forward rate f(t), and R equalizes the two legs:"
+    formule: 'R\times\sum_{t=1}^{n}v_{t}=\sum_{t=1}^{n}f_{t}\times v_{t}\qquad v_{t}=(1+s_{t})^{-t}'
+    lecture: {fr: "Le notionnel N n'est jamais échangé : il sert seulement à calculer les intérêts", en: "The notional N is never exchanged: it is only used to compute the interest"}
+    voix:
+      fr: ["Définition. Un swap de taux porte sur un montant N, le notionnel, et sur les dates un à n. À chaque date, le payeur du fixe verse N fois R, le taux du swap, et reçoit N fois le taux variable de l'année. Avec la courbe des taux d'aujourd'hui, on évalue le taux variable de l'année t par le taux à terme f t de la vidéo sept. Le taux du swap R est choisi pour que les deux jambes aient la même valeur actuelle : R fois la somme des v t égale la somme des f t fois v t, où v t est le facteur d'actualisation au taux spot s t.",
+           "Dit simplement, le swap ne coûte rien à signer : on échange deux suites de paiements de même valeur aujourd'hui. Le notionnel ne change jamais de main ; seuls les intérêts sont échangés, et en pratique seule leur différence."]
+      en: ["Definition. An interest rate swap is on an amount N, the notional, and on dates one to n. At each date, the fixed payer pays N times R, the swap rate, and receives N times the floating rate of the year. With today's yield curve, we value the floating rate of year t with the forward rate f t of video seven. The swap rate R is chosen so that the two legs have the same present value: R times the sum of v t equals the sum of f t times v t, where v t is the discount factor at the spot rate s t.",
+           "Put simply, the swap costs nothing to sign: we exchange two series of payments with the same value today. The notional never changes hands; only the interest is exchanged, and in practice only the difference."]
+
+  - type: demonstration
+    sous_titre: {fr: "chaque paiement variable actualisé", en: "each discounted floating payment"}
+    enonce: {fr: "Vidéo 7 : 1 + f(t) = (1 + s(t)) puissance t ÷ (1 + s(t − 1)) puissance (t − 1), c'est-à-dire v(t − 1) ÷ v(t), avec v(0) = 1.", en: "Video 7: 1 + f(t) = (1 + s(t)) to the t ÷ (1 + s(t − 1)) to the (t − 1), that is v(t − 1) ÷ v(t), with v(0) = 1."}
+    lignes:
+      - {tex: 'f_{t}=\dfrac{v_{t-1}}{v_{t}}-1'}
+      - {tex: 'f_{t}\times v_{t}=v_{t-1}-v_{t}', encadre: true}
+    voix:
+      fr: ["Démonstration au tableau. Dans la vidéo sept, le taux à terme de l'année t relie deux taux spot : un plus f t vaut un plus s t puissance t, divisé par un plus s t moins un puissance t moins un. En facteurs d'actualisation, c'est v t moins un divisé par v t. Donc f t vaut v t moins un sur v t, moins un.",
+           "On multiplie les deux membres par v t. À droite, v t moins un sur v t, fois v t, donne v t moins un, et moins un fois v t donne moins v t.",
+           "Chaque paiement variable actualisé est donc une simple différence de deux facteurs d'actualisation consécutifs. C'est la clé du calcul."]
+      en: ["Proof on the blackboard. In video seven, the forward rate of year t links two spot rates: one plus f t equals one plus s t to the t, divided by one plus s t minus one to the t minus one. In discount factors, that is v t minus one divided by v t. So f t is v t minus one over v t, minus one.",
+           "We multiply both sides by v t. On the right, v t minus one over v t, times v t, gives v t minus one, and minus one times v t gives minus v t.",
+           "So each discounted floating payment is a simple difference of two consecutive discount factors. This is the key to the calculation."]
+
+  - type: demonstration
+    sous_titre: {fr: "la jambe variable vaut 1 − v(n)", en: "the floating leg is worth 1 − v(n)"}
+    enonce: {fr: "On additionne f(t) × v(t) = v(t − 1) − v(t) pour t = 1 à n.", en: "We add f(t) × v(t) = v(t − 1) − v(t) for t = 1 to n."}
+    lignes:
+      - {tex: '\sum f_{t}\times v_{t}=(v_{0}-v_{1})+\ldots+(v_{n-1}-v_{n})'}
+      - {tex: '\sum_{t=1}^{n}f_{t}\times v_{t}=v_{0}-v_{n}=1-v_{n}'}
+      - {tex: 'R=\dfrac{1-v_{n}}{\sum_{t=1}^{n}v_{t}}', encadre: true}
+    voix:
+      fr: ["Suite de la démonstration. On additionne ces différences de t égale un jusqu'à n. Chaque v intermédiaire apparaît une fois avec un plus et une fois avec un moins : moins v un, puis plus v un, et ainsi de suite. Ils s'annulent deux à deux. C'est une somme télescopique.",
+           "Il ne reste que le premier terme, v zéro, qui vaut un, et le dernier, moins v n. La jambe variable vaut un moins v n.",
+           "Par la définition, R fois la somme des v t égale cette jambe variable. On divise par la somme des v t : le taux du swap vaut un moins v n, divisé par la somme des facteurs d'actualisation.",
+           "Retiens : pour calculer un taux de swap, il suffit des facteurs d'actualisation ; on n'a même pas besoin des taux à terme."]
+      en: ["Continuing the proof. We add these differences from t equals one up to n. Each intermediate v appears once with a plus and once with a minus: minus v one, then plus v one, and so on. They cancel in pairs. It is a telescoping sum.",
+           "Only the first term remains, v zero, which equals one, and the last one, minus v n. The floating leg is worth one minus v n.",
+           "By the definition, R times the sum of the v t equals this floating leg. We divide by the sum of the v t: the swap rate is one minus v n, divided by the sum of the discount factors.",
+           "Remember: to compute a swap rate, the discount factors are enough; we do not even need the forward rates."]
+
+  - type: vecto
+    titre: {fr: "EXEMPLE 1.1", en: "EXAMPLE 1.1"}
+    sous_titre: {fr: "le swap de Lina : 3 %, 3,5 %, 4 %", en: "Lina's swap: 3%, 3.5%, 4%"}
+    animation: swap_jambes
+    pleine: true
+    donnees: {spots: [3, 3.5, 4]}
+    voix:
+      fr: ["Voyons-le sur la courbe de la vidéo sept : taux spot de trois, trois virgule cinq et quatre pour cent, pour un, deux et trois ans. Les facteurs d'actualisation, additionnés, valent deux virgule sept neuf trois trois huit un.",
+           "Les barres bleues sont les taux à terme : trois pour cent la première année, puis quatre virgule zéro zéro deux pour cent, puis cinq virgule zéro zéro sept pour cent. La jambe variable actualisée vaut un moins v trois, zéro virgule un un un zéro zéro quatre.",
+           "Le taux du swap est cette valeur divisée par la somme des facteurs : trois virgule neuf sept trois huit pour cent. C'est une moyenne des taux à terme, pondérée par les facteurs d'actualisation, qui pèsent un peu plus sur les premières années.",
+           "Les écarts entre le taux à terme et le taux du swap sont ce que reçoit le payeur du fixe. La première année, il paie plus qu'il ne reçoit, en rouge ; les années suivantes, il reçoit plus, en or. Actualisés, ces écarts se compensent exactement."]
+      en: ["Let us see it on the curve of video seven: spot rates of three, three point five and four percent, for one, two and three years. The discount factors, added up, are two point seven nine three three eight one.",
+           "The blue bars are the forward rates: three percent in the first year, then four point zero zero two percent, then five point zero zero seven percent. The discounted floating leg is one minus v three, zero point one one one zero zero four.",
+           "The swap rate is this value divided by the sum of the factors: three point nine seven three eight percent. It is an average of the forward rates, weighted by the discount factors, which weigh a little more on the first years.",
+           "The gaps between the forward rate and the swap rate are what the fixed payer receives. In the first year, they pay more than they receive, in red; in the following years, they receive more, in gold. Discounted, these gaps offset each other exactly."]
+
+  - type: calcul
+    ecriture: main
+    titre: {fr: "EXEMPLE 1.2", en: "EXAMPLE 1.2"}
+    sous_titre: {fr: "le taux du swap, pas à pas", en: "the swap rate, step by step"}
+    cartouche: {fr: "Taux spot : 3 %, 3,5 %, 4 % pour 1, 2, 3 ans", en: "Spot rates: 3%, 3.5%, 4% for 1, 2, 3 years"}
+    taille: 48
+    lignes:
+      - {tex: {fr: 'v_{1}=1{,}03^{-1}=0{,}970874\quad v_{2}=1{,}035^{-2}=0{,}933511', en: 'v_{1}=1.03^{-1}=0.970874\quad v_{2}=1.035^{-2}=0.933511'}, a: [1, 0.2]}
+      - {tex: {fr: 'v_{3}=1{,}04^{-3}=0{,}888996\qquad\sum v_{t}=2{,}793381', en: 'v_{3}=1.04^{-3}=0.888996\qquad\sum v_{t}=2.793381'}, a: [2, 0.2]}
+      - {tex: {fr: 'R=\dfrac{1-0{,}888996}{2{,}793381}=\dfrac{0{,}111004}{2{,}793381}=3{,}9738\ \%', en: 'R=\dfrac{1-0.888996}{2.793381}=\dfrac{0.111004}{2.793381}=3.9738\%'}, a: [3, 0.2]}
+    resultat: {tex: {fr: 'R=3{,}97\ \%', en: 'R=3.97\%'}, a: [3, 0.6]}
+    verification:
+      a: [3, 0.55]
+      bulle: {fr: "Entre 3 % et 5 % : une moyenne", en: "Between 3% and 5%: an average"}
+    voix:
+      fr: ["Exemple résolu : refaisons le calcul à la main. On ne garde que la formule démontrée : un moins v trois, divisé par la somme des v t.",
+           "Les deux premiers facteurs : un virgule zéro trois puissance moins un, zéro virgule neuf sept zéro huit sept quatre, et un virgule zéro trois cinq puissance moins deux, zéro virgule neuf trois trois cinq un un.",
+           "Le troisième : un virgule zéro quatre puissance moins trois, zéro virgule huit huit huit neuf neuf six. La somme des trois vaut deux virgule sept neuf trois trois huit un.",
+           "Le taux du swap vaut un moins zéro virgule huit huit huit neuf neuf six, soit zéro virgule un un un zéro zéro quatre, divisé par deux virgule sept neuf trois trois huit un : trois virgule neuf sept trois huit pour cent. Lina paiera ce taux fixe pendant trois ans."]
+      en: ["Worked example: let us redo the calculation by hand. We only keep the proved formula: one minus v three, divided by the sum of the v t.",
+           "The first two factors: one point zero three to the minus one, zero point nine seven zero eight seven four, and one point zero three five to the minus two, zero point nine three three five one one.",
+           "The third: one point zero four to the minus three, zero point eight eight eight nine nine six. The sum of the three is two point seven nine three three eight one.",
+           "The swap rate is one minus zero point eight eight eight nine nine six, that is zero point one one one zero zero four, divided by two point seven nine three three eight one: three point nine seven three eight percent. Lina will pay this fixed rate for three years."]
+
+  - type: erreur
+    titre: {fr: "ERREUR FRÉQUENTE", en: "COMMON MISTAKE"}
+    bulle: {fr: "La moyenne des taux spot ?", en: "The average of the spot rates?"}
+    faux: {fr: 'R=\dfrac{3\ \%+3{,}5\ \%+4\ \%}{3}=3{,}5\ \%', en: 'R=\dfrac{3\%+3.5\%+4\%}{3}=3.5\%'}
+    explication: {fr: '\text{le swap paie des taux à terme, pondérés par les }v_{t}', en: '\text{the swap pays forward rates, weighted by the }v_{t}'}
+    cartouche: {fr: "Le taux de swap n'est ni la moyenne des spots, ni la moyenne simple des taux à terme (4,00 %).", en: "The swap rate is neither the average of the spots, nor the simple average of the forward rates (4.00%)."}
+    correction: {fr: 'R=\dfrac{1-v_{3}}{v_{1}+v_{2}+v_{3}}=3{,}9738\ \%', en: 'R=\dfrac{1-v_{3}}{v_{1}+v_{2}+v_{3}}=3.9738\%'}
+    voix:
+      fr: ["Erreur fréquente. On fait la moyenne des trois taux spot, et on annonce trois virgule cinq pour cent. Mais la jambe variable verse les taux à terme, bien plus élevés les dernières années. Et la moyenne simple des taux à terme, quatre virgule zéro zéro pour cent, n'est pas juste non plus, car elle oublie l'actualisation.",
+           "Le bon taux est un moins v trois, divisé par la somme des facteurs : trois virgule neuf sept trois huit pour cent."]
+      en: ["Common mistake. We average the three spot rates, and announce three point five percent. But the floating leg pays the forward rates, much higher in the last years. And the simple average of the forward rates, four point zero zero percent, is not right either, because it forgets discounting.",
+           "The correct rate is one minus v three, divided by the sum of the factors: three point nine seven three eight percent."]
+
+  - type: exercice
+    ecriture: main
+    sous_titre: {fr: "exercice 1.1 · application", en: "exercise 1.1 · application"}
+    pause: 8
+    enonce:
+      fr: "Même courbe : spot 3 % à 1 an et 3,5 % à 2 ans.\nTaux d'un swap à 2 ans, paiements annuels ?"
+      en: "Same curve: spot 3% at 1 year and 3.5% at 2 years.\nRate of a 2-year swap, annual payments?"
+    lignes:
+      - {tex: {fr: 'v_{1}+v_{2}=0{,}970874+0{,}933511=1{,}904385', en: 'v_{1}+v_{2}=0.970874+0.933511=1.904385'}, a: [1, 0.3]}
+      - {tex: {fr: '1-v_{2}=1-0{,}933511=0{,}066489', en: '1-v_{2}=1-0.933511=0.066489'}, a: [2, 0.3]}
+      - {tex: {fr: 'R=0{,}066489\div 1{,}904385=3{,}4914\ \%', en: 'R=0.066489\div 1.904385=3.4914\%'}, a: [3, 0.3]}
+    resultat: {tex: {fr: 'R=3{,}49\ \%', en: 'R=3.49\%'}}
+    voix:
+      fr: ["À toi de jouer ! Avec la même courbe, trois pour cent à un an et trois virgule cinq pour cent à deux ans, quel est le taux d'un swap à deux ans à paiements annuels ? Mets la vidéo sur pause.",
+           "La somme des deux facteurs d'actualisation vaut zéro virgule neuf sept zéro huit sept quatre plus zéro virgule neuf trois trois cinq un un, soit un virgule neuf zéro quatre trois huit cinq.",
+           "La jambe variable vaut un moins v deux, soit zéro virgule zéro six six quatre huit neuf.",
+           "Le taux du swap vaut zéro virgule zéro six six quatre huit neuf divisé par un virgule neuf zéro quatre trois huit cinq : trois virgule quatre neuf un quatre pour cent.",
+           "Plus court, le swap est moins cher : il ne touche pas le taux à terme élevé de la troisième année. Bravo si tu as trouvé !"]
+      en: ["Your turn! With the same curve, three percent at one year and three point five percent at two years, what is the rate of a two-year swap with annual payments? Pause the video.",
+           "The sum of the two discount factors is zero point nine seven zero eight seven four plus zero point nine three three five one one, which is one point nine zero four three eight five.",
+           "The floating leg is one minus v two, which is zero point zero six six four eight nine.",
+           "The swap rate is zero point zero six six four eight nine divided by one point nine zero four three eight five: three point four nine one four percent.",
+           "Shorter, the swap is cheaper: it does not touch the high forward rate of the third year. Well done if you found it!"]
+
+  # ------------------------------------------------------------------ chapitre 2 · paiements nets et valeur
+  - type: scene
+    titre: {fr: "CHAPITRE 2", en: "CHAPTER 2"}
+    sous_titre: {fr: "paiements nets et valeur de marché", en: "net payments and market value"}
+    decor: bureau-executif
+    decor_trace: true
+    ambiance: bureau
+    profondeur: 24
+    objets: [{nom: tablette-graphique, x: 1000, y: 600, hauteur: 250, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: john-determine, x: 330, hauteur: 560}, {nom: lina-surprise, x: 1640, hauteur: 520, a: [1, 0.0]}]
+    bulles: [{texte: {fr: "Un an plus tard, les taux ont monté !", en: "One year later, rates have gone up!"}, x: 1200, y: 300, largeur: 520, a: [1, 0.3]}]
+    voix:
+      fr: ["Passons au chapitre deux. Chaque année, on n'échange que la différence entre les deux jambes : c'est le paiement net.",
+           "Et quand les taux bougent après la signature, le swap n'a plus une valeur nulle : l'une des deux parties y gagne. Calculons combien."]
+      en: ["Let us move on to chapter two. Every year, only the difference between the two legs is exchanged: this is the net payment.",
+           "And when rates move after signing, the swap no longer has zero value: one of the two parties gains from it. Let us compute how much."]
+
+  - type: calcul
+    ecriture: main
+    titre: {fr: "EXEMPLE 2.1", en: "EXAMPLE 2.1"}
+    sous_titre: {fr: "les paiements nets de Lina, sur 1 million", en: "Lina's net payments, on 1 million"}
+    cartouche: {fr: "N = 1 000 000 · R = 3,9738 % · taux à terme : 3 %, 4,0024 %, 5,0073 %", en: "N = 1,000,000 · R = 3.9738% · forward rates: 3%, 4.0024%, 5.0073%"}
+    taille: 46
+    lignes:
+      - {tex: {fr: '\text{année 1 : }1\,000\,000\times(3\ \%-3{,}9738\ \%)=-9\,738', en: '\text{year 1: }1{,}000{,}000\times(3\%-3.9738\%)=-9{,}738'}, a: [1, 0.2]}
+      - {tex: {fr: '\text{année 2 : }1\,000\,000\times(4{,}0024\ \%-3{,}9738\ \%)=+286', en: '\text{year 2: }1{,}000{,}000\times(4.0024\%-3.9738\%)=+286'}, a: [2, 0.2]}
+      - {tex: {fr: '\text{année 3 : }1\,000\,000\times(5{,}0073\ \%-3{,}9738\ \%)=+10\,334', en: '\text{year 3: }1{,}000{,}000\times(5.0073\%-3.9738\%)=+10{,}334'}, a: [3, 0.2]}
+    resultat: {tex: {fr: '\text{valeur actuelle : }0', en: '\text{present value: }0'}, a: [3, 0.6]}
+    verification:
+      a: [3, 0.55]
+      bulle: {fr: "−9 738 × v1 + 286 × v2 + 10 334 × v3 : environ 0", en: "−9,738 × v1 + 286 × v2 + 10,334 × v3: about 0"}
+    voix:
+      fr: ["Exemple résolu. Lina paie le fixe sur un million d'euros. Chaque année, elle reçoit le taux variable moins le taux du swap. Avec la courbe d'aujourd'hui, on prend les taux à terme.",
+           "Année un : un million fois trois pour cent moins trois virgule neuf sept trois huit pour cent, soit moins neuf mille sept cent trente-huit euros. Lina paie.",
+           "Année deux : un million fois quatre virgule zéro zéro deux quatre moins trois virgule neuf sept trois huit pour cent, soit plus deux cent quatre-vingt-six euros. Lina reçoit un peu.",
+           "Année trois : un million fois cinq virgule zéro zéro sept trois moins trois virgule neuf sept trois huit pour cent, soit plus dix mille trois cent trente-quatre euros. Actualisés, ces trois paiements se compensent : le swap vaut zéro à la signature."]
+      en: ["Worked example. Lina pays fixed on one million euros. Every year, she receives the floating rate minus the swap rate. With today's curve, we use the forward rates.",
+           "Year one: one million times three percent minus three point nine seven three eight percent, which is minus nine thousand seven hundred and thirty-eight euros. Lina pays.",
+           "Year two: one million times four point zero zero two four minus three point nine seven three eight percent, which is plus two hundred and eighty-six euros. Lina receives a little.",
+           "Year three: one million times five point zero zero seven three minus three point nine seven three eight percent, which is plus ten thousand three hundred and thirty-four euros. Discounted, these three payments offset each other: the swap is worth zero at signing."]
+
+  - type: demonstration
+    sous_titre: {fr: "la valeur d'un swap en cours", en: "the value of a swap in progress"}
+    enonce: {fr: "Swap signé au taux R. Plus tard, pour les dates restantes, les nouveaux facteurs sont w(t), et le nouveau taux de swap R'.", en: "Swap signed at rate R. Later, for the remaining dates, the new factors are w(t), and the new swap rate R'."}
+    lignes:
+      - {tex: {fr: '\text{jambe variable : }N\times\sum_{t}f^{\prime}_{t}\times w_{t}=N\times R^{\prime}\times\sum_{t}w_{t}', en: '\text{floating leg: }N\times\sum_{t}f^{\prime}_{t}\times w_{t}=N\times R^{\prime}\times\sum_{t}w_{t}'}}
+      - {tex: {fr: '\text{jambe fixe : }N\times R\times\sum_{t}w_{t}', en: '\text{fixed leg: }N\times R\times\sum_{t}w_{t}'}}
+      - {tex: {fr: 'V_{\text{payeur du fixe}}=N\times(R^{\prime}-R)\times\sum_{t}w_{t}', en: 'V_{\text{fixed payer}}=N\times(R^{\prime}-R)\times\sum_{t}w_{t}'}, encadre: true}
+    voix:
+      fr: ["Démonstration au tableau. Un an a passé et la courbe des taux a changé. Pour les dates qui restent, on note w t les nouveaux facteurs d'actualisation, f prime t les nouveaux taux à terme, et R prime le taux d'un swap neuf sur la même durée. Par la définition, la jambe variable vaut N fois la somme des f prime t fois w t, c'est-à-dire N fois R prime fois la somme des w t.",
+           "La jambe fixe, elle, verse toujours N fois R à chaque date : elle vaut N fois R fois la somme des w t.",
+           "Le payeur du fixe reçoit la jambe variable et paie la jambe fixe. La valeur du swap pour lui est la différence : N fois R prime moins R, fois la somme des w t.",
+           "Si les taux ont monté, R prime dépasse R et le payeur du fixe gagne : il paie un taux devenu bon marché. S'ils ont baissé, il perd."]
+      en: ["Proof on the blackboard. A year has passed and the yield curve has changed. For the remaining dates, we write w t for the new discount factors, f prime t for the new forward rates, and R prime for the rate of a new swap over the same term. By the definition, the floating leg is worth N times the sum of f prime t times w t, that is N times R prime times the sum of the w t.",
+           "The fixed leg, for its part, still pays N times R at each date: it is worth N times R times the sum of the w t.",
+           "The fixed payer receives the floating leg and pays the fixed leg. The value of the swap for them is the difference: N times R prime minus R, times the sum of the w t.",
+           "If rates have gone up, R prime exceeds R and the fixed payer gains: they pay a rate that has become cheap. If they have gone down, they lose."]
+
+  - type: calcul
+    ecriture: main
+    titre: {fr: "EXEMPLE 2.2", en: "EXAMPLE 2.2"}
+    sous_titre: {fr: "un an plus tard : spots 4 % et 4,5 %", en: "one year later: spots 4% and 4.5%"}
+    cartouche: {fr: "Il reste 2 paiements · swap signé à R = 3,9738 % · N = 1 000 000", en: "2 payments remain · swap signed at R = 3.9738% · N = 1,000,000"}
+    taille: 46
+    lignes:
+      - {tex: {fr: 'w_{1}+w_{2}=1{,}04^{-1}+1{,}045^{-2}=1{,}877268', en: 'w_{1}+w_{2}=1.04^{-1}+1.045^{-2}=1.877268'}, a: [1, 0.2]}
+      - {tex: {fr: 'R^{\prime}=(1-1{,}045^{-2})\div 1{,}877268=4{,}4890\ \%', en: 'R^{\prime}=(1-1.045^{-2})\div 1.877268=4.4890\%'}, a: [2, 0.2]}
+      - {tex: {fr: 'V=1\,000\,000\times(4{,}4890\ \%-3{,}9738\ \%)\times 1{,}877268=9\,671', en: 'V=1{,}000{,}000\times(4.4890\%-3.9738\%)\times 1.877268=9{,}671'}, a: [3, 0.2]}
+    resultat: {tex: {fr: '+9\,671\ \text{€}', en: '+\text{€}9{,}671'}, a: [3, 0.6]}
+    verification:
+      a: [3, 0.55]
+      bulle: {fr: "Les taux ont monté : Lina gagne", en: "Rates went up: Lina gains"}
+    voix:
+      fr: ["Exemple résolu. Un an après la signature, juste après le premier paiement, il reste deux paiements. Les nouveaux taux spot valent quatre pour cent à un an et quatre virgule cinq pour cent à deux ans.",
+           "Les nouveaux facteurs d'actualisation, un virgule zéro quatre puissance moins un et un virgule zéro quatre cinq puissance moins deux, ont pour somme un virgule huit sept sept deux six huit.",
+           "Le taux d'un swap neuf de deux ans vaut un moins un virgule zéro quatre cinq puissance moins deux, divisé par cette somme : quatre virgule quatre huit neuf zéro pour cent.",
+           "La valeur du swap de Lina vaut un million fois quatre virgule quatre huit neuf zéro moins trois virgule neuf sept trois huit pour cent, fois un virgule huit sept sept deux six huit : environ neuf mille six cent septante et un euros. Lina paie un fixe plus bas que celui du marché : son swap vaut de l'argent."]
+      en: ["Worked example. One year after signing, just after the first payment, two payments remain. The new spot rates are four percent at one year and four point five percent at two years.",
+           "The new discount factors, one point zero four to the minus one and one point zero four five to the minus two, add up to one point eight seven seven two six eight.",
+           "The rate of a new two-year swap is one minus one point zero four five to the minus two, divided by this sum: four point four eight nine zero percent.",
+           "The value of Lina's swap is one million times four point four eight nine zero minus three point nine seven three eight percent, times one point eight seven seven two six eight: about nine thousand six hundred and seventy-one euros. Lina pays a fixed rate lower than the market's: her swap is worth money."]
+
+  - type: erreur
+    titre: {fr: "ERREUR FRÉQUENTE", en: "COMMON MISTAKE"}
+    bulle: {fr: "Les taux montent : le payeur du fixe perd ?", en: "Rates rise: the fixed payer loses?"}
+    faux: {fr: 'V_{\text{payeur du fixe}}=N\times(R-R^{\prime})\times\sum w_{t}=-9\,671', en: 'V_{\text{fixed payer}}=N\times(R-R^{\prime})\times\sum w_{t}=-9{,}671'}
+    explication: {fr: '\text{il reçoit le variable : la hausse des taux l''avantage}', en: '\text{they receive floating: rising rates help them}'}
+    cartouche: {fr: "Payeur du fixe : gagne quand les taux montent. Receveur du fixe : l'inverse.", en: "Fixed payer: gains when rates rise. Fixed receiver: the reverse."}
+    correction: {fr: 'V_{\text{payeur du fixe}}=N\times(R^{\prime}-R)\times\sum w_{t}=+9\,671', en: 'V_{\text{fixed payer}}=N\times(R^{\prime}-R)\times\sum w_{t}=+9{,}671'}
+    voix:
+      fr: ["Erreur fréquente. On inverse les rôles, comme si le payeur du fixe était un prêteur qui souffre de la hausse des taux. On annonce une perte de neuf mille six cent septante et un euros.",
+           "Le payeur du fixe reçoit le taux variable : quand les taux montent, il reçoit plus et paie toujours le même fixe. Il gagne neuf mille six cent septante et un euros. C'est le receveur du fixe, la banque ici, qui perd."]
+      en: ["Common mistake. We swap the roles, as if the fixed payer were a lender who suffers from rising rates. We announce a loss of nine thousand six hundred and seventy-one euros.",
+           "The fixed payer receives the floating rate: when rates rise, they receive more and still pay the same fixed rate. They gain nine thousand six hundred and seventy-one euros. It is the fixed receiver, the bank here, who loses."]
+
+  # ------------------------------------------------------------------ chapitre 3 · différé et notionnel variable
+  - type: scene
+    titre: {fr: "CHAPITRE 3", en: "CHAPTER 3"}
+    sous_titre: {fr: "swap différé, notionnel variable", en: "deferred swap, varying notional"}
+    decor: salle-de-classe
+    decor_trace: true
+    ambiance: salle-de-classe
+    profondeur: 24
+    objets: [{nom: sablier, x: 1000, y: 610, hauteur: 240, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: john-prof-invite, x: 330, hauteur: 560}]
+    bulles: [{texte: {fr: "Commencer plus tard, rembourser en route", en: "Start later, repay along the way"}, x: 1320, y: 320, largeur: 560, a: [1, 0.3]}]
+    voix:
+      fr: ["Passons au chapitre trois. Deux variantes tombent souvent à l'examen. Le swap différé ne commence qu'après quelques années.",
+           "Le swap à notionnel variable suit un emprunt que l'on rembourse peu à peu : son montant baisse chaque année. La même idée de moyenne pondérée s'applique aux deux."]
+      en: ["Let us move on to chapter three. Two variants often come up in the exam. The deferred swap only starts after a few years.",
+           "The varying-notional swap follows a loan that is repaid little by little: its amount falls every year. The same idea of a weighted average applies to both."]
+
+  - type: demonstration
+    sous_titre: {fr: "taux d'un swap différé", en: "rate of a deferred swap"}
+    enonce: {fr: "Swap aux dates k + 1 à n, notionnel N(t) à la date t. Même principe : jambes de même valeur actuelle.", en: "Swap at times k + 1 to n, notional N(t) at time t. Same principle: legs with the same present value."}
+    lignes:
+      - {tex: 'R\times\sum N_{t}\times v_{t}=\sum N_{t}\times f_{t}\times v_{t}'}
+      - {tex: 'R\times\sum_{t=k+1}^{n}v_{t}=\sum_{t=k+1}^{n}(v_{t-1}-v_{t})=v_{k}-v_{n}'}
+      - {tex: 'R=\dfrac{v_{k}-v_{n}}{\sum_{t=k+1}^{n}v_{t}}', encadre: true}
+    voix:
+      fr: ["Démonstration au tableau. Les paiements ont lieu aux dates k plus un à n, et le notionnel de la date t vaut N t. Comme au chapitre un, R est choisi pour que les deux jambes aient la même valeur actuelle : R fois la somme des N t fois v t égale la somme des N t fois f t fois v t.",
+           "Si le notionnel est constant, on le simplifie des deux côtés. On a montré que f t fois v t vaut v t moins un, moins v t : la somme télescopique de k plus un à n ne garde que le premier terme, v k, et le dernier, moins v n.",
+           "On divise par la somme des v t : le taux du swap différé vaut v k moins v n, divisé par la somme des v t de k plus un à n.",
+           "Avec k égale zéro, on retrouve la formule du chapitre un, puisque v zéro vaut un."]
+      en: ["Proof on the blackboard. Payments take place at times k plus one to n, and the notional at time t is N t. As in chapter one, R is chosen so that the two legs have the same present value: R times the sum of N t times v t equals the sum of N t times f t times v t.",
+           "If the notional is constant, we cancel it on both sides. We showed that f t times v t equals v t minus one, minus v t: the telescoping sum from k plus one to n keeps only the first term, v k, and the last one, minus v n.",
+           "We divide by the sum of the v t: the rate of the deferred swap is v k minus v n, divided by the sum of the v t from k plus one to n.",
+           "With k equal to zero, we get back the formula of chapter one, since v zero equals one."]
+
+  - type: demonstration
+    sous_titre: {fr: "taux d'un swap à notionnel variable", en: "rate of a varying-notional swap"}
+    enonce: {fr: "On repart de l'égalité des deux jambes, avec un notionnel N(t) qui change d'une date à l'autre.", en: "We start again from the equality of the two legs, with a notional N(t) that changes from one date to the next."}
+    lignes:
+      - {tex: 'R\times\sum N_{t}\times v_{t}=\sum N_{t}\times f_{t}\times v_{t}'}
+      - {tex: 'R=\dfrac{\sum N_{t}\times v_{t}\times f_{t}}{\sum N_{t}\times v_{t}}', encadre: true}
+    voix:
+      fr: ["Suite de la démonstration. Si le notionnel varie, il ne se simplifie plus : on garde l'égalité des deux jambes telle quelle.",
+           "On divise par la somme des N t fois v t. R est la moyenne des taux à terme, pondérée par les produits N t fois v t : les années où le montant est grand pèsent plus.",
+           "Retiens : un taux de swap est toujours une moyenne des taux à terme ; seuls les poids changent."]
+      en: ["Continuing the proof. If the notional varies, it no longer cancels out: we keep the equality of the two legs as it is.",
+           "We divide by the sum of N t times v t. R is the average of the forward rates, weighted by the products N t times v t: the years when the amount is large weigh more.",
+           "Remember: a swap rate is always an average of forward rates; only the weights change."]
+
+  - type: calcul
+    ecriture: main
+    titre: {fr: "EXEMPLE 3.1", en: "EXAMPLE 3.1"}
+    sous_titre: {fr: "swap différé d'un an, années 2 et 3", en: "swap deferred by one year, years 2 and 3"}
+    cartouche: {fr: "v1 = 0,970874 · v2 = 0,933511 · v3 = 0,888996", en: "v1 = 0.970874 · v2 = 0.933511 · v3 = 0.888996"}
+    taille: 50
+    lignes:
+      - {tex: {fr: 'v_{1}-v_{3}=0{,}970874-0{,}888996=0{,}081878', en: 'v_{1}-v_{3}=0.970874-0.888996=0.081878'}, a: [1, 0.2]}
+      - {tex: {fr: 'v_{2}+v_{3}=0{,}933511+0{,}888996=1{,}822507', en: 'v_{2}+v_{3}=0.933511+0.888996=1.822507'}, a: [2, 0.2]}
+      - {tex: {fr: 'R=0{,}081878\div 1{,}822507=4{,}4926\ \%', en: 'R=0.081878\div 1.822507=4.4926\%'}, a: [3, 0.2]}
+    resultat: {tex: {fr: 'R=4{,}49\ \%', en: 'R=4.49\%'}, a: [3, 0.6]}
+    verification:
+      a: [3, 0.55]
+      bulle: {fr: "Moyenne de 4,00 % et 5,01 %", en: "Average of 4.00% and 5.01%"}
+    voix:
+      fr: ["Exemple résolu. Avec la courbe de Lina, on cherche le taux d'un swap qui ne commence qu'après un an : paiements aux dates deux et trois.",
+           "Le numérateur vaut v un moins v trois : zéro virgule neuf sept zéro huit sept quatre moins zéro virgule huit huit huit neuf neuf six, soit zéro virgule zéro huit un huit sept huit.",
+           "Le dénominateur vaut v deux plus v trois : un virgule huit deux deux cinq zéro sept.",
+           "Le taux du swap différé vaut quatre virgule quatre neuf deux six pour cent : une moyenne des deux derniers taux à terme, quatre et cinq pour cent. Il est plus élevé que celui du swap à trois ans, qui profitait de la première année à trois pour cent."]
+      en: ["Worked example. With Lina's curve, we look for the rate of a swap that only starts after one year: payments at times two and three.",
+           "The numerator is v one minus v three: zero point nine seven zero eight seven four minus zero point eight eight eight nine nine six, which is zero point zero eight one eight seven eight.",
+           "The denominator is v two plus v three: one point eight two two five zero seven.",
+           "The rate of the deferred swap is four point four nine two six percent: an average of the last two forward rates, four and five percent. It is higher than that of the three-year swap, which benefited from the first year at three percent."]
+
+  - type: exercice
+    ecriture: main
+    sous_titre: {fr: "exercice 3.1 · intermédiaire", en: "exercise 3.1 · intermediate"}
+    pause: 8
+    enonce:
+      fr: "Même courbe. Notionnel 3 millions la 1re année, 2 la 2e, 1 la 3e (emprunt remboursé).\nTaux du swap ? Taux à terme : 3 %, 4,0024 %, 5,0073 %."
+      en: "Same curve. Notional 3 million in year 1, 2 in year 2, 1 in year 3 (loan being repaid).\nSwap rate? Forward rates: 3%, 4.0024%, 5.0073%."
+    lignes:
+      - {tex: {fr: '\sum N_{t}\times v_{t}=3\times 0{,}970874+2\times 0{,}933511+1\times 0{,}888996=5{,}668639', en: '\sum N_{t}\times v_{t}=3\times 0.970874+2\times 0.933511+1\times 0.888996=5.668639'}, a: [1, 0.3]}
+      - {tex: {fr: '\sum N_{t}\times f_{t}\times v_{t}=0{,}087379+0{,}074726+0{,}044514=0{,}206619', en: '\sum N_{t}\times f_{t}\times v_{t}=0.087379+0.074726+0.044514=0.206619'}, a: [2, 0.3]}
+      - {tex: {fr: 'R=0{,}206619\div 5{,}668639=3{,}6449\ \%', en: 'R=0.206619\div 5.668639=3.6449\%'}, a: [3, 0.3]}
+    resultat: {tex: {fr: 'R=3{,}64\ \%', en: 'R=3.64\%'}}
+    voix:
+      fr: ["À toi de jouer ! Lina rembourse son emprunt peu à peu : le notionnel vaut trois millions la première année, deux la deuxième et un la troisième. Avec la même courbe et les taux à terme rappelés, quel est le taux du swap ? Mets la vidéo sur pause.",
+           "Les poids sont N t fois v t : trois fois zéro virgule neuf sept zéro huit sept quatre, plus deux fois zéro virgule neuf trois trois cinq un un, plus un fois zéro virgule huit huit huit neuf neuf six. En millions, leur somme vaut cinq virgule six six huit six trois neuf.",
+           "On multiplie chaque poids par son taux à terme : zéro virgule zéro huit sept trois sept neuf, plus zéro virgule zéro sept quatre sept deux six, plus zéro virgule zéro quatre quatre cinq un quatre, soit zéro virgule deux zéro six six un neuf.",
+           "Le taux du swap vaut zéro virgule deux zéro six six un neuf divisé par cinq virgule six six huit six trois neuf : trois virgule six quatre quatre neuf pour cent.",
+           "Plus bas que trois virgule neuf sept pour cent : le gros notionnel tombe sur la première année, au taux le plus bas. Bravo si tu as trouvé !"]
+      en: ["Your turn! Lina repays her loan little by little: the notional is three million in the first year, two in the second and one in the third. With the same curve and the forward rates recalled, what is the swap rate? Pause the video.",
+           "The weights are N t times v t: three times zero point nine seven zero eight seven four, plus two times zero point nine three three five one one, plus one times zero point eight eight eight nine nine six. In millions, their sum is five point six six eight six three nine.",
+           "We multiply each weight by its forward rate: zero point zero eight seven three seven nine, plus zero point zero seven four seven two six, plus zero point zero four four five one four, which is zero point two zero six six one nine.",
+           "The swap rate is zero point two zero six six one nine divided by five point six six eight six three nine: three point six four four nine percent.",
+           "Lower than three point nine seven percent: the large notional falls on the first year, at the lowest rate. Well done if you found it!"]
+
+  # ------------------------------------------------------------------ chapitre 4 · problème d'examen et limites
+  - type: scene
+    titre: {fr: "CHAPITRE 4", en: "CHAPTER 4"}
+    sous_titre: {fr: "le problème d'examen", en: "the exam problem"}
+    decor: bureau-assurance
+    decor_trace: true
+    ambiance: bureau
+    profondeur: 24
+    objets: [{nom: calculatrice, x: 1000, y: 600, hauteur: 250, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: lina-determinee, x: 330, hauteur: 560}]
+    bulles: [{texte: {fr: "Quatre ans, quatre facteurs : à toi !", en: "Four years, four factors: your turn!"}, x: 1320, y: 320, largeur: 560, a: [1, 0.3]}]
+    voix:
+      fr: ["Passons au chapitre quatre. Pour le problème du début, la formule démontrée au chapitre un suffit : un moins v n, divisé par la somme des facteurs.",
+           "Lina prend la calculatrice. À toi de faire de même."]
+      en: ["Let us move on to chapter four. For the problem from the start, the formula proved in chapter one is enough: one minus v n, divided by the sum of the factors.",
+           "Lina picks up the calculator. Now you do the same."]
+
+  - type: exercice
+    ecriture: main
+    sous_titre: {fr: "exercice 4.1 · type examen", en: "exercise 4.1 · exam level"}
+    pause: 10
+    enonce:
+      fr: "Taux spot : 2 %, 3 %, 4 %, 5 % pour 1, 2, 3, 4 ans.\nTaux d'un swap à 4 ans, paiements annuels ?"
+      en: "Spot rates: 2%, 3%, 4%, 5% for 1, 2, 3, 4 years.\nRate of a 4-year swap, annual payments?"
+    taille: 54
+    lignes:
+      - {tex: {fr: 'v_{1}=0{,}980392\quad v_{2}=0{,}942596\quad v_{3}=0{,}888996\quad v_{4}=0{,}822702', en: 'v_{1}=0.980392\quad v_{2}=0.942596\quad v_{3}=0.888996\quad v_{4}=0.822702'}, a: [1, 0.3]}
+      - {tex: {fr: '\sum v_{t}=3{,}634687\qquad 1-v_{4}=0{,}177298', en: '\sum v_{t}=3.634687\qquad 1-v_{4}=0.177298'}, a: [2, 0.3]}
+      - {tex: {fr: 'R=0{,}177298\div 3{,}634687=4{,}8779\ \%', en: 'R=0.177298\div 3.634687=4.8779\%'}, a: [3, 0.3]}
+    resultat: {tex: {fr: 'R=4{,}88\ \%', en: 'R=4.88\%'}}
+    voix:
+      fr: ["Voici la question d'examen du début. Les taux spot valent deux, trois, quatre et cinq pour cent, pour un, deux, trois et quatre ans. Quel est le taux d'un swap de quatre ans à paiements annuels ? Mets la vidéo sur pause.",
+           "Les facteurs d'actualisation : un virgule zéro deux puissance moins un, zéro virgule neuf huit zéro trois neuf deux ; un virgule zéro trois puissance moins deux, zéro virgule neuf quatre deux cinq neuf six ; un virgule zéro quatre puissance moins trois, zéro virgule huit huit huit neuf neuf six ; un virgule zéro cinq puissance moins quatre, zéro virgule huit deux deux sept zéro deux.",
+           "Leur somme vaut trois virgule six trois quatre six huit sept, et la jambe variable vaut un moins v quatre, zéro virgule un sept sept deux neuf huit.",
+           "Le taux du swap vaut zéro virgule un sept sept deux neuf huit divisé par trois virgule six trois quatre six huit sept : quatre virgule huit sept sept neuf pour cent.",
+           "Contrôle : le taux est proche du taux spot à quatre ans, cinq pour cent, mais un peu plus bas, car les premières années, moins chères, pèsent davantage. Bravo si tu as tout trouvé !"]
+      en: ["Here is the exam question from the start. The spot rates are two, three, four and five percent, for one, two, three and four years. What is the rate of a four-year swap with annual payments? Pause the video.",
+           "The discount factors: one point zero two to the minus one, zero point nine eight zero three nine two; one point zero three to the minus two, zero point nine four two five nine six; one point zero four to the minus three, zero point eight eight eight nine nine six; one point zero five to the minus four, zero point eight two two seven zero two.",
+           "Their sum is three point six three four six eight seven, and the floating leg is one minus v four, zero point one seven seven two nine eight.",
+           "The swap rate is zero point one seven seven two nine eight divided by three point six three four six eight seven: four point eight seven seven nine percent.",
+           "Check: the rate is close to the four-year spot rate, five percent, but a little lower, because the first years, cheaper, weigh more. Well done if you found everything!"]
+
+  - type: scene
+    titre: {fr: "HYPOTHÈSES ET LIMITES", en: "ASSUMPTIONS AND LIMITS"}
+    decor: bureau-assurance
+    opacite_decor: 0.3
+    x_liste: 640
+    liste:
+      - {texte: {fr: "Taux variable évalué par les taux à terme d'aujourd'hui", en: "Floating rate valued with today's forward rates"}, a: [0, 0.3]}
+      - {texte: {fr: "Risque de contrepartie : la banque peut faire défaut", en: "Counterparty risk: the bank may default"}, a: [0, 2.0]}
+      - {texte: {fr: "Le notionnel n'est jamais échangé", en: "The notional is never exchanged"}, a: [1, 0.3]}
+    persos: [{nom: john-reflechi, x: 330, hauteur: 520}]
+    voix:
+      fr: ["Le taux du swap utilise les taux à terme d'aujourd'hui : ce ne sont pas des prévisions, mais les taux que la courbe permet de bloquer dès maintenant. Les vrais taux variables seront différents, et c'est ce qui donne de la valeur au swap après la signature.",
+           "Enfin, chaque partie compte sur l'autre pour payer : si la banque fait défaut, Lina perd la protection. C'est le risque de contrepartie. Et le notionnel, lui, n'est jamais échangé : il ne sert qu'à calculer les intérêts."]
+      en: ["The swap rate uses today's forward rates: they are not forecasts, but the rates that the curve lets us lock in right now. The real floating rates will be different, and that is what gives the swap value after signing.",
+           "Finally, each party relies on the other to pay: if the bank defaults, Lina loses the protection. This is counterparty risk. And the notional is never exchanged: it is only used to compute the interest."]
+
+  # ------------------------------------------------------------------ résumé et fin
+  - type: scene
+    titre: {fr: "RÉSUMÉ", en: "SUMMARY"}
+    decor: bureau-assurance
+    opacite_decor: 0.3
+    x_liste: 700
+    liste:
+      - {texte: {fr: "Swap : payer N × R, recevoir N × taux variable", en: "Swap: pay N × R, receive N × floating rate"}, a: [0, 0.3]}
+      - {texte: {fr: "R = (1 − v(n)) ÷ somme des v(t)", en: "R = (1 − v(n)) ÷ sum of the v(t)"}, a: [0, 2.0]}
+      - {texte: {fr: "Valeur pour le payeur du fixe : N × (R' − R) × somme des w(t)", en: "Value for the fixed payer: N × (R' − R) × sum of the w(t)"}, a: [1, 0.3]}
+      - {texte: {fr: "Différé : (v(k) − v(n)) ÷ somme ; notionnel variable : poids N(t) × v(t)", en: "Deferred: (v(k) − v(n)) ÷ sum; varying notional: weights N(t) × v(t)"}, a: [2, 0.3]}
+    persos: [{nom: john-presente, x: 330, hauteur: 520}]
+    voix:
+      fr: ["Résumons. Dans un swap de taux, le payeur du fixe verse N fois R et reçoit N fois le taux variable. Par la somme télescopique, la jambe variable vaut un moins v n, et le taux du swap vaut un moins v n, divisé par la somme des facteurs d'actualisation.",
+           "Quand les taux bougent, le swap prend une valeur : N fois l'écart entre le nouveau taux de swap et l'ancien, fois la somme des nouveaux facteurs. Le payeur du fixe gagne quand les taux montent.",
+           "Un swap différé a pour taux v k moins v n, divisé par la somme des facteurs restants. Avec un notionnel variable, le taux est la moyenne des taux à terme, pondérée par N t fois v t."]
+      en: ["Let us sum up. In an interest rate swap, the fixed payer pays N times R and receives N times the floating rate. By the telescoping sum, the floating leg is worth one minus v n, and the swap rate is one minus v n, divided by the sum of the discount factors.",
+           "When rates move, the swap takes on a value: N times the gap between the new swap rate and the old one, times the sum of the new factors. The fixed payer gains when rates rise.",
+           "A deferred swap has rate v k minus v n, divided by the sum of the remaining factors. With a varying notional, the rate is the average of the forward rates, weighted by N t times v t."]
+
+  - type: retenir
+    bruitages: [{nom: jingle, a: [2, 1.0, 0.4], volume: 2.5}]
+    pause_fin: 3.0
+    formule: 'R=\dfrac{1-v_{n}}{\sum_{t=1}^{n}v_{t}}'
+    phrase:
+      fr: "Un taux de swap est une moyenne des taux à terme, pondérée par les facteurs d'actualisation."
+      en: "A swap rate is an average of forward rates, weighted by the discount factors."
+    bulle: {fr: "Ta réponse en commentaire !", en: "Your answer in the comments!"}
+    suite: {fr: "Vidéo 25 : les déterminants des taux", en: "Video 25: what drives interest rates"}
+    voix:
+      fr: ["À retenir, le taux d'un swap est une moyenne des taux à terme, pondérée par les facteurs d'actualisation, et il vaut un moins v n, divisé par la somme des v t. Avec lui, un emprunt à taux variable devient, en pratique, un emprunt à taux fixe.",
+           "Et toi, voici ta question. Avec la courbe de Lina, trois, trois virgule cinq et quatre pour cent, quel est le taux d'un swap différé de deux ans, avec un seul paiement à la date trois ? Donne ta réponse en commentaire, avec ton calcul ! Si cette séance t'a aidé, clique sur j'aime, partage la vidéo et abonne-toi pour suivre le parcours actuariel.",
+           "Merci d'avoir suivi cette séance ! Dans la prochaine vidéo du parcours actuariel, « Les déterminants des taux d'intérêt », on verra ce qui fait monter ou baisser les taux : inflation, risque de défaut, liquidité et politique monétaire. À très bientôt !"]
+      en: ["Key takeaway, the rate of a swap is an average of forward rates, weighted by the discount factors, and it equals one minus v n, divided by the sum of the v t. With it, a floating-rate loan becomes, in practice, a fixed-rate loan.",
+           "Now here is your question. With Lina's curve, three, three point five and four percent, what is the rate of a swap deferred by two years, with a single payment at time three? Give your answer in the comments, with your calculation! If this session helped you, like the video, share it and subscribe to follow the actuarial path.",
+           "Thanks for watching this session! In the next video of the actuarial path, \"What drives interest rates\", we will see what makes rates go up or down: inflation, default risk, liquidity and monetary policy. See you very soon!"]
+
+verifier:
+  - {expression: "1.03**-1", attendu: 0.970874, tolerance: 0.0000005, libelle: "Ex. 1.2 : v1"}
+  - {expression: "1.035**-2", attendu: 0.933511, tolerance: 0.0000005, libelle: "Ex. 1.2 : v2"}
+  - {expression: "1.04**-3", attendu: 0.888996, tolerance: 0.0000005, libelle: "Ex. 1.2 : v3"}
+  - {expression: "1.03**-1 + 1.035**-2 + 1.04**-3", attendu: 2.793381, tolerance: 0.0000005, libelle: "Ex. 1.2 : somme"}
+  - {expression: "1 - 1.04**-3", attendu: 0.111004, tolerance: 0.0000005, libelle: "Ex. 1.1 : jambe variable"}
+  - {expression: "100 * (1 - 1.04**-3) / (1.03**-1 + 1.035**-2 + 1.04**-3)", attendu: 3.9738, tolerance: 0.00005, libelle: "Ex. 1.2 : taux du swap"}
+  - {expression: "100 * (1.035**2 / 1.03 - 1)", attendu: 4.0024, tolerance: 0.00005, libelle: "Ex. 1.1 : taux à terme 2"}
+  - {expression: "100 * (1.04**3 / 1.035**2 - 1)", attendu: 5.0073, tolerance: 0.00005, libelle: "Ex. 1.1 : taux à terme 3"}
+  - {expression: "(3 + 3.5 + 4) / 3", attendu: 3.5, tolerance: 0.000001, libelle: "Erreur 1 : moyenne des spots"}
+  - {expression: "(3 + 4.0024 + 5.0073) / 3", attendu: 4.00, tolerance: 0.005, libelle: "Erreur 1 : moyenne des taux à terme"}
+  - {expression: "0.970874 + 0.933511", attendu: 1.904385, tolerance: 0.0000005, libelle: "Exercice 1.1 : somme"}
+  - {expression: "1 - 0.933511", attendu: 0.066489, tolerance: 0.0000005, libelle: "Exercice 1.1 : jambe variable"}
+  - {expression: "100 * 0.066489 / 1.904385", attendu: 3.4914, tolerance: 0.00005, libelle: "Exercice 1.1 : taux"}
+  - {expression: "1000000 * (0.03 - 0.039738)", attendu: -9738, tolerance: 0.5, libelle: "Ex. 2.1 : année 1"}
+  - {expression: "1000000 * (0.040024 - 0.039738)", attendu: 286, tolerance: 0.5, libelle: "Ex. 2.1 : année 2"}
+  - {expression: "1000000 * (0.050073 - 0.039738)", attendu: 10335, tolerance: 0.5, libelle: "Ex. 2.1 : année 3 (arrondis)"}
+  - {expression: "1000000 * (1.04**3 / 1.035**2 - 1 - (1 - 1.04**-3) / (1.03**-1 + 1.035**-2 + 1.04**-3))", attendu: 10334, tolerance: 0.5, libelle: "Ex. 2.1 : année 3"}
+  - {expression: "-9738 * 0.970874 + 286 * 0.933511 + 10334 * 0.888996", attendu: 0, tolerance: 1, libelle: "Ex. 2.1 : valeur nulle"}
+  - {expression: "1.04**-1 + 1.045**-2", attendu: 1.877268, tolerance: 0.0000005, libelle: "Ex. 2.2 : somme des w"}
+  - {expression: "100 * (1 - 1.045**-2) / (1.04**-1 + 1.045**-2)", attendu: 4.4890, tolerance: 0.00005, libelle: "Ex. 2.2 : nouveau taux"}
+  - {expression: "1000000 * (0.044890 - 0.039738) * 1.877268", attendu: 9671, tolerance: 1, libelle: "Ex. 2.2 : valeur du swap"}
+  - {expression: "0.970874 - 0.888996", attendu: 0.081878, tolerance: 0.0000005, libelle: "Ex. 3.1 : numérateur"}
+  - {expression: "0.933511 + 0.888996", attendu: 1.822507, tolerance: 0.0000005, libelle: "Ex. 3.1 : dénominateur"}
+  - {expression: "100 * 0.081878 / 1.822507", attendu: 4.4926, tolerance: 0.00005, libelle: "Ex. 3.1 : swap différé"}
+  - {expression: "3 * 0.970874 + 2 * 0.933511 + 0.888996", attendu: 5.668640, tolerance: 0.000002, libelle: "Exercice 3.1 : poids"}
+  - {expression: "3 * 0.03 * 0.970874", attendu: 0.087379, tolerance: 0.0000005, libelle: "Exercice 3.1 : année 1"}
+  - {expression: "2 * 0.040024 * 0.933511", attendu: 0.074726, tolerance: 0.000001, libelle: "Exercice 3.1 : année 2"}
+  - {expression: "0.050073 * 0.888996", attendu: 0.044515, tolerance: 0.000001, libelle: "Exercice 3.1 : année 3"}
+  - {expression: "0.087379 + 0.074726 + 0.044514", attendu: 0.206619, tolerance: 0.0000005, libelle: "Exercice 3.1 : somme"}
+  - {expression: "100 * 0.206619 / 5.668639", attendu: 3.6449, tolerance: 0.00005, libelle: "Exercice 3.1 : taux"}
+  - {expression: "1.02**-1", attendu: 0.980392, tolerance: 0.0000005, libelle: "Exercice 4.1 : v1"}
+  - {expression: "1.03**-2", attendu: 0.942596, tolerance: 0.0000005, libelle: "Exercice 4.1 : v2"}
+  - {expression: "1.05**-4", attendu: 0.822702, tolerance: 0.0000005, libelle: "Exercice 4.1 : v4"}
+  - {expression: "1.02**-1 + 1.03**-2 + 1.04**-3 + 1.05**-4", attendu: 3.634687, tolerance: 0.0000005, libelle: "Exercice 4.1 : somme"}
+  - {expression: "1 - 1.05**-4", attendu: 0.177298, tolerance: 0.0000005, libelle: "Exercice 4.1 : jambe variable"}
+  - {expression: "100 * 0.177298 / 3.634687", attendu: 4.8779, tolerance: 0.00005, libelle: "Exercice 4.1 : taux"}
