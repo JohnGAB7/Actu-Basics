@@ -144,3 +144,5 @@ Excel en continu (DEC-126, JG, 26/12/2026) : chaque niveau d'Excel sort sur YouT
 Heures des Shorts (DEC-128, JG, 26/12/2026) : dès le 27/12, les Shorts sont publiés à 8 h et à 16 h (Bruxelles), les brouillons TikTok restant déposés à 6 h 30 et à 14 h 15 (seules les heures de publication changent) ; un Short qui suit une vidéo longue du soir garde son heure (jamais avant sa vidéo longue).
 
 Vidéos longues à 8 h et 16 h (DEC-129, JG, 26/12/2026) : les prochaines vidéos longues YouTube et Facebook sortent à 8 h ou 16 h (Bruxelles), FR et EN ensemble, jamais après leur premier Short ; celles déjà programmées gardent leur heure (JG, 26/12, 18 h). Les nouveaux lots s'écrivent directement à 8 h et 16 h.
+
+Pas de doublon à court intervalle (DEC-130, JG, 27/12/2026) : une même leçon ne repasse pas peu de temps après sa sortie, sur aucune plateforme ; elle peut revenir sous une autre forme, mais longtemps après. Avant de programmer, vérifier l'inventaire du robot et le catalogue de la chaîne (titres différents compris).
