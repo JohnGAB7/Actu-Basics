@@ -121,8 +121,8 @@ def test_remplacer_un_lien_sans_supprimer(tmp_path, monkeypatch):
     appels = []
 
     class F(Faux):
-        def remplacer_dans_description(self, vid, de, par):
-            appels.append((vid, de, par))
+        def remplacer_dans_description(self, vid, de, par, privee_seulement=True):
+            appels.append((vid, de, par, privee_seulement))
             return "lien remplacé (1 fois) ; titre, étiquettes, statut et date de sortie inchangés (sans date)"
 
     monkeypatch.setattr(yt, "YouTube", F)
@@ -133,7 +133,13 @@ def test_remplacer_un_lien_sans_supprimer(tmp_path, monkeypatch):
     Faux.supprimees = []
     assert robot.cmd_supprimer(str(f), essai=True) == 0 and appels == []
     assert robot.cmd_supprimer(str(f), essai=False) == 0
-    assert appels == [("a", "https://x.github.io/", "https://x.pages.dev/")] and Faux.supprimees == []
+    assert appels == [("a", "https://x.github.io/", "https://x.pages.dev/", True)] and Faux.supprimees == []
+    # « publiques: true » (accord de JG) : les vidéos publiques sont corrigées aussi.
+    appels.clear()
+    f.write_text(yaml.safe_dump({"publiques": True, "videos": [{"compte": "youtube_anglais", "id": "a", "titre": "Ancienne A",
+                                 "remplacer": {"de": "https://x.github.io/", "par": "https://x.pages.dev/"}}]}))
+    assert robot.cmd_supprimer(str(f), essai=False) == 0
+    assert appels == [("a", "https://x.github.io/", "https://x.pages.dev/", False)]
 
 
 class _Rep:
