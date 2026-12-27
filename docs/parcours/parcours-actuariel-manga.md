@@ -103,3 +103,83 @@ Liste de contrôle pour chaque vidéo, tirée des vidéos 1 à 6 du Parcours sta
 ## 6. Ce que chaque vidéo a appris
 
 (À compléter à chaque livraison.)
+
+## 7. Suite du parcours : des fondamentaux à la formation complète d'actuaire (27/12/2026)
+
+**Demande de JG (27/12/2026)** : compléter le programme pour qu'il soit le plus complet possible, comme un cursus universitaire. **Statut : suite proposée par le fil « Présenter le programme de chaque parcours », à valider par JG.** Les vidéos 1 à 20 (produites) ne changent pas.
+
+Références comparées le 27/12/2026 :
+- Society of Actuaries (SOA), parcours ASA : P, FM ([programme de février 2027](https://www.soa.org/globalassets/assets/files/edu/2027/spring/syllabi/2027-02-exam-fm-syllabus.pdf)), FAM, SRM, ALTAM ou ASTAM, PA, ATPA, équivalences universitaires (VEE) ;
+- Casualty Actuarial Society (CAS) : MAS-I, MAS-II, Exam 5, Exam 6, puis 7, 8 et 9 pour FCAS ;
+- baccalauréat en actuariat de l'UQAM (programme 7359) : mathématiques financières, assurance de personnes I et II, distributions de sinistres, modèles de survie, crédibilité, finance actuarielle I et II, solvabilité, retraite, assurance collective, non-vie, économie, comptabilité, gestion financière, laboratoire et stages.
+
+Ce qui manquait après la vidéo 20 : la fin de l'examen FM (duration, convexité, immunisation, swaps), toute la suite de FAM (primes, provisions, plusieurs têtes, plusieurs états, lois composées, crédibilité, tarification, provisionnement), ASTAM, ALTAM, la finance actuarielle (produits dérivés), la solvabilité et le cadre canadien, la retraite, l'assurance collective, l'économie et la comptabilité (VEE), la pratique sur données et le professionnalisme.
+
+| N° | Vidéo | Examens et cours visés | Prérequis |
+|---:|---|---|---|
+| | **A1 fin · Terminer l'examen FM** | | |
+| 21 | Duration de Macaulay et duration modifiée : mesurer la sensibilité aux taux | FM | 7, Mathématiques 5 |
+| 22 | Convexité et approximation de la variation de valeur actuelle | FM | 21, Mathématiques 6 |
+| 23 | Adossement des flux et immunisation : Redington et immunisation complète | FM | 22 |
+| 24 | Swaps de taux d'intérêt : taux de swap et valeur de marché | FM | 7 |
+| 25 | Les déterminants des taux d'intérêt : inflation, risque de défaut, liquidité et politique monétaire | FM | 4 |
+| 26 | Problèmes de synthèse type examen FM | FM | 2 à 7, 21 à 25 |
+| | **A3 et A4 · Assurance vie (FAM, partie vie)** | | |
+| 27 | Âges fractionnaires : répartition uniforme des décès et force constante | FAM | 18 |
+| 28 | Tables sélectes et tables ultimes | FAM | 27 |
+| 29 | Primes nettes : principe d'équivalence, primes annuelles et fractionnées | FAM | 19, 20 |
+| 30 | Variable de perte, prime au percentile et primes brutes avec frais | FAM | 29 |
+| 31 | Provisions mathématiques : méthodes prospective et rétrospective | FAM | 30 |
+| 32 | Récurrence des provisions, profit annuel et équation de Thiele | FAM, ALTAM | 31, Mathématiques 17 |
+| 33 | Contrats sur deux têtes : vie conjointe et dernier survivant | FAM, ALTAM | 20 |
+| 34 | Modèles à plusieurs états et décréments multiples | FAM, ALTAM | 32, Mathématiques 18 |
+| 35 | Problèmes de synthèse type FAM, partie vie | FAM | 18 à 20, 27 à 34 |
+| | **A5 à A7 · Assurance non-vie (FAM, partie non-vie, et Exam 5)** | | |
+| 36 | Lois de sinistres de l'assureur : familles, queues, mélanges et transformations | FAM, MAS-I | 10, Probabilités 18, 22 |
+| 37 | Par perte ou par paiement : effet d'une franchise sur la fréquence et la sévérité | FAM | 13, 36 |
+| 38 | Lois de fréquence des classes (a, b, 0) et (a, b, 1) | FAM | 9 |
+| 39 | Modèle collectif : loi composée, récurrence de Panjer et approximations | FAM | 12, 38, Probabilités 33 |
+| 40 | Réassurance et prime stop-loss | FAM | 39 |
+| 41 | Crédibilité de fluctuation limitée | FAM, MAS-II | 12, Probabilités 12 |
+| 42 | Crédibilité bayésienne et crédibilité de Bühlmann | FAM, MAS-II, ASTAM | 41, Probabilités 13, 18 |
+| 43 | Crédibilité de Bühlmann-Straub et estimation empirique | FAM, MAS-II, ASTAM | 42 |
+| 44 | Tarification non-vie : exposition, tendance, développement et prime indiquée | FAM, Exam 5 | 13, 39 |
+| 45 | Provisionnement : triangle de développement et Chain Ladder | FAM, Exam 5 | 44 |
+| 46 | Bornhuetter-Ferguson et Cape Cod | FAM, Exam 5 | 45 |
+| 47 | Estimer avec des données tronquées et censurées | FAM, ASTAM | 15, 37 |
+| 48 | Problèmes de synthèse type FAM, partie non-vie | FAM | 36 à 47 |
+| | **Après FAM · ASTAM et ALTAM** | | |
+| 49 | Mesures de risque : VaR, TVaR et valeurs extrêmes | ASTAM, Exam 9 | 36, Statistique 89 |
+| 50 | Théorie de la ruine : modèle de Cramér-Lundberg et coefficient d'ajustement | ASTAM, MAS-I | 39, Probabilités 39 |
+| 51 | Choisir un modèle de sinistres : vraisemblance, AIC, BIC et validation | ASTAM | 17, 47 |
+| 52 | Tarifer avec des modèles linéaires généralisés | Exam 5, Exam 8, PA | 44, Statistique 58, 59 |
+| 53 | Incertitude des provisions : modèle de Mack et bootstrap | Exam 7, ASTAM | 46, Statistique 61 |
+| 54 | Tables prospectives et amélioration de la mortalité : le modèle de Lee-Carter | ALTAM | 28 |
+| 55 | Profit testing : flux, marges et valeur actuelle des profits | ALTAM | 32 |
+| 56 | Mathématiques des régimes de retraite : prestations définies, salaires et coût normal | ALTAM | 34 |
+| 57 | Rentes variables et garanties : les options cachées dans les contrats | ALTAM | 55, 61 |
+| 58 | Problèmes de synthèse type ALTAM | ALTAM | 32 à 34, 54 à 57 |
+| 59 | Problèmes de synthèse type ASTAM | ASTAM | 41 à 43, 47, 49 à 53 |
+| | **Finance actuarielle** | | |
+| 60 | Produits dérivés : contrats à terme, options et parité call-put | finance actuarielle I, métiers quantitatifs | 7 |
+| 61 | Évaluer une option : le modèle binomial | finance actuarielle I | 60 |
+| 62 | Le modèle de Black-Scholes et les grecques | finance actuarielle II | 61, Probabilités 46 |
+| 63 | Couvrir un risque de marché : couverture delta et adossement dynamique | finance actuarielle II, ALTAM | 62 |
+| | **Solvabilité, cadre canadien, retraite et assurance collective** | | |
+| 64 | Capital et solvabilité : capital économique et agrégation des risques | mathématiques de la solvabilité, Exam 9 | 49, Statistique 76 |
+| 65 | IFRS 17 : mesurer un contrat d'assurance et sa marge sur services contractuels | Exam 6C, pratique | 31, 45 |
+| 66 | Le cadre canadien : TSAV, TCM et normes de l'Institut canadien des actuaires | Exam 6C, pratique | 64 |
+| 67 | Gestion des risques d'entreprise et ORSA | pratique, ERM | 64 |
+| 68 | Régimes de retraite au Canada : capitalisation, solvabilité et IAS 19 | retraite | 56 |
+| 69 | Assurance collective : invalidité, santé et assurance vie de groupe | assurance collective | 34, 44 |
+| | **Économie, comptabilité et finance (VEE)** | | |
+| 70 | Microéconomie pour l'actuaire : offre, demande, assurance et sélection adverse | VEE Économie | 1 |
+| 71 | Macroéconomie : inflation, croissance, taux directeurs et cycle | VEE Économie | 25 |
+| 72 | Comptabilité : lire le bilan et le compte de résultat d'un assureur | VEE Comptabilité et finance | 1 |
+| 73 | Finance d'entreprise : coût du capital, modèle d'évaluation des actifs financiers et choix d'investissement | VEE Comptabilité et finance | 6, 72 |
+| | **Pratique et métier** | | |
+| 74 | Projet de tarification sur données en Python ou en R | PA, ATPA | 52, Statistique 93, 94 |
+| 75 | Professionnalisme, déontologie et communication de l'actuaire | APC, cours sur le professionnalisme | 1 |
+| 76 | Projet de fin de parcours : le contrat d'épargne-pension de Marvette, de la tarification à la solvabilité | synthèse | 1 à 75 |
+
+Total du parcours : **76 vidéos**. Avec les Parcours probabilités (examen P), statistique (SRM, MAS-I, MAS-II, VEE Statistique mathématique) et mathématiques, cela couvre les examens préliminaires de la SOA et de la CAS, les cours d'un baccalauréat en actuariat et une introduction à chaque spécialité. Ce qui reste hors du parcours : l'approfondissement complet des examens de fellowship (FSA, FCAS 7 à 9), qui dépend de la spécialité choisie et pourra faire l'objet d'un parcours par spécialité ; le diplôme et les stages eux-mêmes. Les blocs VEE (70 à 73) pourront devenir le futur Parcours finance (DEC-114).
