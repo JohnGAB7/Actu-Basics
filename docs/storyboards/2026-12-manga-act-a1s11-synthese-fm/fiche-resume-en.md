@@ -21,11 +21,11 @@ Prerequisites: videos 2 to 7 and 21 to 25. Fictional examples from Actu-Basics I
 - **Problem 3.** €1,000, 5 years, €60 coupon, 5% yield: P = 259.77 + 783.53 = **€1,043.29**; year 1: interest €52.16, premium amortization €7.84, book value €1,035.45.
 - **Problem 4.** Spots 4% and 5%: f2 = **6.0096%**; 2-year bond, 5% coupon: **€1,000.46**.
 - **Problem 5.** Liability €10,000 at 4 years, 5%: L = €8,227.02; 2- and 6-year zero-coupons: X2 = **€4,535.15**, X6 = **€5,512.50**.
-- **Problem 6.** 2-year swap on the same curve: **4.9755%**.
+- **Problem 6 (not on FM 2027).** 2-year swap on the same curve: **4.9755%**.
 
 ## 4. The exam problem
 
-- **Problem 7.** Same bond as problem 3: Σ t × PV = 4,671.61; D Mac = **4.4778**; D mod = **4.2645**; C = **23.4441**; at 6%: −44.49 + 1.22 → **€1,000.02** (exact €1,000.00).
+- **Problem 7.** Same bond as problem 3: Σ t × PV = 4,671.61; D Mac = **4.4778**; D mod = **4.2646**; C = **23.4441**; at 6%: −44.49 + 1.22 → **€1,000.02** (exact €1,000.00).
 
 ## Common mistakes
 

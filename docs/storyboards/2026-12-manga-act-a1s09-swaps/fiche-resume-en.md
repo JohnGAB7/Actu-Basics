@@ -2,6 +2,8 @@
 
 **Interest rate swaps: swap rate and market value** (Actuarial Lab session A1 s09)
 
+Label: university content (swaps are no longer on the Exam FM 2027 syllabus).
+
 Prerequisites: factor v (video 3), spot and forward rates (video 7). Fictional examples from Actu-Basics Insurance, a fictional company.
 
 ## 1. The swap and its rate

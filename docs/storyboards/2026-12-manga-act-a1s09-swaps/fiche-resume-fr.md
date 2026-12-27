@@ -2,6 +2,8 @@
 
 **Swaps de taux d'intérêt : taux de swap et valeur de marché** (séance A1 s09 d'Actuarial Lab)
 
+Étiquette : contenu universitaire (les swaps ne figurent plus au programme de l'examen FM 2027).
+
 Prérequis : facteur v (vidéo 3), taux spot et à terme (vidéo 7). Exemples fictifs d'Actu-Basics Assurance, entreprise fictive.
 
 ## 1. Le swap et son taux

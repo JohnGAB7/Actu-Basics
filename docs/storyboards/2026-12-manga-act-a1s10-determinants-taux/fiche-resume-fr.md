@@ -2,6 +2,8 @@
 
 **Les déterminants des taux d'intérêt : inflation, risque de défaut, liquidité et politique monétaire** (séance A1 s10 d'Actuarial Lab)
 
+Étiquette : contenu universitaire ; l'examen FM 2027 n'en garde que la définition du taux réel.
+
 Prérequis : actualisation (vidéo 3), taux effectifs (vidéo 4), taux spot et à terme (vidéo 7), espérance (vidéos 12 et 13). Exemples fictifs d'Actu-Basics Assurance, entreprise fictive.
 
 ## 1. Inflation : taux réel et taux nominal

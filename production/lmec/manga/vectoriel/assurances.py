@@ -432,7 +432,7 @@ def balance_duration(o, d):
     T = fl[-1][0]
     W = x1 - x0
     xg = x0 + 0.56 * W
-    R = Repere(o, x0 + 90, y0 + 150, xg - 40, y1 - 170)
+    R = Repere(o, x0 + 90, y0 + 150, xg - 40, y1 - 260)
     cmax = max(c for _, c in fl)
 
     def X(t):
@@ -465,7 +465,7 @@ def balance_duration(o, d):
 
     def pivot(t):
         tri = mn.Triangle(color=ALERTE, fill_color=ALERTE, fill_opacity=1, stroke_width=3).scale(o.lg_px(26))
-        tri.move_to(o.px(X(t), R.y1 + 130))
+        tri.move_to(o.px(X(t), R.y1 + 140))
         return tri
 
     milieu = sum(t for t, _ in fl) / len(fl)
@@ -486,7 +486,7 @@ def balance_duration(o, d):
     carte = _ajuste(o, o.carte(o.formule(rf"D_{{Mac}}=\dfrac{{{_num(D * P, lg, 2)}}}{{{_num(P, lg, 2)}}}"
                                          rf"={_num(D, lg, 4)}", taille=50), fond=OR), lr)
     carte.move_to(o.px(xc, ybas + 120))
-    e_piv = o.texte(mots(lg, "point d'équilibre", "balance point"), 28, ALERTE).move_to(o.px(X(D), R.y1 + 180))
+    e_piv = o.texte(mots(lg, "point d'équilibre", "balance point"), 28, ALERTE).move_to(o.px(X(D), R.y1 + 195))
     extra = []
     if choc is not None:
         i2 = i + float(choc) / 100
@@ -515,7 +515,7 @@ def balance_duration(o, d):
 
     def e_equilibre():
         return o.Suite([[mn.FadeIn(piv, shift=mn.UP * 0.3)], 0.4,
-                        [piv.animate.move_to(o.px(X(D), R.y1 + 130))], [mn.FadeIn(e_piv), mn.FadeIn(carte, scale=1.1)]])
+                        [piv.animate.move_to(o.px(X(D), R.y1 + 140))], [mn.FadeIn(e_piv), mn.FadeIn(carte, scale=1.1)]])
 
     etapes = [e_frise, e_actualisation, e_equilibre]
     if choc is not None:
@@ -524,7 +524,7 @@ def balance_duration(o, d):
         def e_choc():
             return o.Suite([[mn.FadeOut(mn.VGroup(*e_va))],
                             [*[mn.Transform(a, b) for a, b in zip(dores, neuves)]],
-                            [piv.animate.move_to(o.px(xd2, R.y1 + 130)), e_piv.animate.move_to(o.px(xd2, R.y1 + 180))],
+                            [piv.animate.move_to(o.px(xd2, R.y1 + 140)), e_piv.animate.move_to(o.px(xd2, R.y1 + 195))],
                             [mn.Write(f2)], 0.8])
         etapes.append(e_choc)
     return etapes
@@ -598,15 +598,15 @@ def approx_convexite(o, d):
     e_P = place(o.formule(rf"P({s_i0})={_num(P0, lg, 2)}", taille=50), 0)
     l_tg = place(mn.VGroup(o.texte(mots(lg, "duration seule", "duration only"), 32, ALERTE),
                            o.formule(rf"{_num(tang(i0 + h) - P0, lg, 2)}", taille=46, couleur=ALERTE))
-                 .arrange(mn.DOWN, aligned_edge=mn.LEFT, buff=0.1), 1)
+                 .arrange(mn.DOWN, aligned_edge=mn.LEFT, buff=0.1), 1.4)
     l_pb = place(mn.VGroup(o.texte(mots(lg, "+ convexité", "+ convexity"), 32, OR),
                            o.formule(rf"{_num(para(i0 + h) - P0, lg, 2)}", taille=46, couleur=ENCRE))
-                 .arrange(mn.DOWN, aligned_edge=mn.LEFT, buff=0.1), 2)
+                 .arrange(mn.DOWN, aligned_edge=mn.LEFT, buff=0.1), 2.35)
     l_ex = place(mn.VGroup(o.texte(mots(lg, "exact", "exact"), 32, BLEU),
                            o.formule(rf"{_num(prix(i0 + h) - P0, lg, 2)}", taille=46, couleur=BLEU))
-                 .arrange(mn.DOWN, aligned_edge=mn.LEFT, buff=0.1), 3)
-    e_ch = place(o.texte(mots(lg, f"variation pour {pct(i0 + h)}", f"change at {pct(i0 + h)}"), 30, GRIS), 0.6)
-    e_cx = place(o.formule(rf"D_{{mod}}={_num(Dm, lg, 4)}\quad C={_num(Cx, lg, 2)}", taille=40, couleur=GRIS), 4)
+                 .arrange(mn.DOWN, aligned_edge=mn.LEFT, buff=0.1), 3.3)
+    e_ch = place(o.texte(mots(lg, f"variation pour {pct(i0 + h)}", f"change at {pct(i0 + h)}"), 30, GRIS), 0.62)
+    e_cx = place(o.formule(rf"D_{{mod}}={_num(round(Dm * (1 + i0), 4) / (1 + i0), lg, 4)}\quad C={_num(Cx, lg, 2)}", taille=40, couleur=GRIS), 4.15)
     verts, dots = [], []
     for y in (i0 - h, i0 + h):
         verts.append(mn.DashedLine(o.px(X(y), R.y1), o.px(X(y), Y(max(prix(y), para(y), tang(y))) - 30), color=GRIS,
@@ -680,8 +680,8 @@ def surplus_redington(o, d):
     unite = o.texte(mots(lg, "taux i", "rate i"), 28).move_to(o.px((Rb.x0 + Rb.x1) / 2, Rb.y1 + 70))
     cA = trace(lambda y: va(fa, y), Rh, lo, hi, OR)
     cL = trace(lambda y: va(fp, y), Rh, lo, hi, BLEU)
-    tA = o.texte(mots(lg, "actifs", "assets"), 30, OR).move_to(o.px(X(ya, Rh) + 70, Rh.y(va(fa, ya), lo, hi) - 34))
-    tL = o.texte(mots(lg, "passif", "liability"), 30, BLEU).move_to(o.px(X(ya, Rh) + 90, Rh.y(va(fp, ya), lo, hi) + 34))
+    tA = o.texte(mots(lg, "actifs", "assets"), 30, OR).move_to(o.px(X(i0, Rh) + 60, Rh.y(va(fa, i0), lo, hi) - 50))
+    tL = o.texte(mots(lg, "passif", "liability"), 30, BLEU).move_to(o.px(X(i0, Rh) - 60, Rh.y(va(fp, i0), lo, hi) + 50))
     cS = trace(S, Rb, 0, hs, ALERTE)
     tS = o.formule(r"S(i)=A(i)-L(i)", taille=36, couleur=ALERTE).move_to(o.px((Rb.x0 + Rb.x1) / 2, Rb.y0 + 10))
     pt = mn.Dot(o.px(X(i0, Rb), Rb.y(S(i0), 0, hs)), radius=o.lg_px(11), color=ENCRE)
@@ -756,7 +756,7 @@ def swap_jambes(o, d):
     unite = o.texte(mots(lg, "année", "year"), 28, GRIS).move_to(o.px((Rp.x0 + Rp.x1) / 2, Rp.y1 + 76))
     pts = [mn.Dot(o.px(X(t + 1), Y(s)), radius=o.lg_px(10), color=GRIS) for t, s in enumerate(sp)]
     ligne_sp = mn.VMobject(color=GRIS, stroke_width=3).set_points_as_corners([p.get_center() for p in pts])
-    t_sp = o.texte(mots(lg, "taux spot", "spot rates"), 28, GRIS).next_to(pts[-1], mn.RIGHT, buff=0.15)
+    t_sp = o.texte(mots(lg, "taux spot", "spot rates"), 28, GRIS).next_to(pts[-1], mn.DOWN, buff=0.25)
     bw = (Rp.x1 - Rp.x0) / (n + 0.2) * 0.5
     barres, e_f = [], []
     for t, ft in enumerate(f):
@@ -867,7 +867,7 @@ def composantes_taux(o, d):
             bas[j] += val
         tranches.append(rangee)
         chiffres.append(ch)
-    totaux = [o.carte(o.formule(p100(tt), taille=38), fond=OR).move_to(o.px(Rp.x0 + larg * (j + 0.5), Y(tt) - 46))
+    totaux = [o.carte(o.formule(p100(tt), taille=38), fond=OR).move_to(o.px(Rp.x0 + larg * (j + 0.5), Y(tt) - 60))
               for j, tt in enumerate(tot)]
     for c in totaux:
         o.dans_zone(c)

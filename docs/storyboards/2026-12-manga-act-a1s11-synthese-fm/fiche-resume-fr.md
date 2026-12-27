@@ -21,11 +21,11 @@ Prérequis : vidéos 2 à 7 et 21 à 25. Exemples fictifs d'Actu-Basics Assuranc
 - **Problème 3.** 1 000 €, 5 ans, coupon 60 €, rendement 5 % : P = 259,77 + 783,53 = **1 043,29 €** ; année 1 : intérêt 52,16 €, amortissement de la prime 7,84 €, valeur comptable 1 035,45 €.
 - **Problème 4.** Spots 4 % et 5 % : f2 = **6,0096 %** ; obligation 2 ans coupon 5 % : **1 000,46 €**.
 - **Problème 5.** Passif 10 000 € à 4 ans, 5 % : L = 8 227,02 € ; zéro-coupons 2 et 6 ans : X2 = **4 535,15 €**, X6 = **5 512,50 €**.
-- **Problème 6.** Swap à 2 ans sur la même courbe : **4,9755 %**.
+- **Problème 6 (hors FM 2027).** Swap à 2 ans sur la même courbe : **4,9755 %**.
 
 ## 4. Le problème d'examen
 
-- **Problème 7.** Même obligation qu'au problème 3 : Σ t × VA = 4 671,61 ; D Mac = **4,4778** ; D mod = **4,2645** ; C = **23,4441** ; à 6 % : −44,49 + 1,22 → **1 000,02 €** (exact 1 000,00 €).
+- **Problème 7.** Même obligation qu'au problème 3 : Σ t × VA = 4 671,61 ; D Mac = **4,4778** ; D mod = **4,2646** ; C = **23,4441** ; à 6 % : −44,49 + 1,22 → **1 000,02 €** (exact 1 000,00 €).
 
 ## Erreurs fréquentes
 

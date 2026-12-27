@@ -2,6 +2,8 @@
 
 **What drives interest rates: inflation, default risk, liquidity and monetary policy** (Actuarial Lab session A1 s10)
 
+Label: university content; Exam FM 2027 keeps only the definition of the real rate.
+
 Prerequisites: discounting (video 3), effective rates (video 4), spot and forward rates (video 7), expected value (videos 12 and 13). Fictional examples from Actu-Basics Insurance, a fictional company.
 
 ## 1. Inflation: real and nominal rates
