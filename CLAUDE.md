@@ -150,3 +150,9 @@ Pas de doublon à court intervalle (DEC-130, JG, 27/12/2026) : une même leçon 
 Programmes complets (DEC-131, JG, 27/12/2026) : chaque parcours (statistique, probabilités, actuariat, mathématiques, Excel, anglais) doit former entièrement, au niveau d'un baccalauréat universitaire, en plus des examens SOA et CAS concernés ; les vidéos produites gardent leur numéro, la suite s'ajoute autour. Plans complétés dans `docs/parcours/` (à valider par JG).
 
 Programmes validés et qualité vectorielle (DEC-133, JG, 27/12/2026) : volets baccalauréat et master validés ; chaque notion du cours « Session 1 » de JG est couverte (`docs/parcours/couverture-cours-session-1.md`). Explications parfaites et animation vectorielle de haut niveau : toute région d'intégration ou de sommation à deux ou trois variables se construit à l'écran, balayée par bandes ou tranches, chaque calcul double dans les deux ordres ; une animation interactive par leçon de ce type sur le site.
+
+Accès léger (DEC-136, JG, 27/12/2026) : Actu-Basics doit aussi passer sur un petit téléphone avec peu de données.
+- La qualité complète reste la version normale ; jamais de rendu dégradé pour une bonne connexion.
+- Une version légère s'y ajoute : réglage visible, ou proposée quand la connexion est lente.
+- Leçons et fiches consultables hors connexion une fois chargées.
+- Vidéos aussi en version légère, avec la fiche-résumé.
