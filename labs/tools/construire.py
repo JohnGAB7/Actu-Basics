@@ -148,7 +148,7 @@ TXT = {
         "a_venir_seances": "séances à venir", "seances_bientot": "Les séances de ce module arrivent bientôt. En attendant, la vidéo pose les bases.",
         "labs": "Parcours", "tous_labs": "Tous les parcours", "site_ab": "Site Actu-Basics", "theme": "Mode clair ou sombre",
         "retour_ab": "Retour à l'accueil du site Actu-Basics",
-        "ressources_t": "Leçon complète", "ressource": "Ressource Actu-Basics", "ouvrir": "Ouvrir ↗",
+        "ressources_t": "Leçon complète", "ressource": "Ressource Actu-Basics", "ouvrir": "Ouvrir ↗", "animation": "Animation interactive", "explorer": "Explorer →", "animation_js": "Cette animation a besoin de JavaScript.",
         "telecharger": "Télécharger ↓", "telecharger_d": "fichier Actu-Basics, données fictives",
     },
     "en": {
@@ -168,7 +168,7 @@ TXT = {
         "a_venir_seances": "sessions coming soon", "seances_bientot": "The sessions of this module are coming soon. Meanwhile, the video lays the groundwork.",
         "labs": "Paths", "tous_labs": "All paths", "site_ab": "Actu-Basics website", "theme": "Light or dark mode",
         "retour_ab": "Back to the Actu-Basics home page",
-        "ressources_t": "Full lesson", "ressource": "Actu-Basics resource", "ouvrir": "Open ↗",
+        "ressources_t": "Full lesson", "ressource": "Actu-Basics resource", "ouvrir": "Open ↗", "animation": "Interactive animation", "explorer": "Explore →", "animation_js": "This animation needs JavaScript.",
         "telecharger": "Download ↓", "telecharger_d": "Actu-Basics file, fictitious data",
     },
 }
@@ -567,7 +567,7 @@ def plan_parcours(parcours: dict, langue: str) -> str:
     for d in parcours["domaines"]:
         lignes = []
         for m in d["modules"]:
-            if not (m.get("seances") or m.get("videos_intro") or m.get("ressources") or m.get("fichiers")):
+            if not (m.get("seances") or m.get("videos_intro") or m.get("ressources") or m.get("fichiers") or m.get("animations")):
                 if complet:
                     n += 1
                     code, nom = mod_titre(m, langue).split(" · ", 1) if " · " in mod_titre(m, langue) else ("", mod_titre(m, langue))
@@ -590,6 +590,10 @@ def plan_parcours(parcours: dict, langue: str) -> str:
                 etat = (f'<span class="pl-meta">{t["seance"](nb)}</span><span class="barre" aria-hidden="true"><i></i></span>'
                         f'<span class="pl-x" data-etat>{"Start →" if en else "Commencer →"}</span>')
                 attrs = f' data-module="{m["id"]}"' + (f' data-seance="{m["seances"][0]}"' if seule else "")
+            elif not v and m.get("animations"):
+                etat = (f'<span class="pl-meta">{"Interactive animation · sessions coming soon" if en else "Animation interactive · séances bientôt"}</span>'
+                        f'<span class="pl-x">{"Explore →" if en else "Explorer →"}</span>')
+                attrs = ""
             else:
                 sortie = f' data-sortie="{e(v["sortie"])}"' if v and v.get("sortie") else ""
                 etat = (f'<span class="pl-meta">{"Video · sessions coming soon" if en else "Vidéo · séances bientôt"}</span>'
@@ -635,8 +639,8 @@ def page_domaine(parcours: dict, d: dict, k: int, langue: str) -> str:
             lignes.append(f'<li><a class="mod" href="../{m["id"]}/index.html" data-module="{m["id"]}"><span class="mod-c">{corps}</span>'
                           f'<span class="mod-s"><span class="mod-n">{t["seance"](len(m["seances"]))}</span>'
                           f'<span class="barre" aria-hidden="true"><i></i></span></span></a></li>')
-        elif m.get("videos_intro") or m.get("ressources"):
-            etat = t["video_ab"] if m.get("videos_intro") else t["ressources_t"]
+        elif m.get("videos_intro") or m.get("ressources") or m.get("animations"):
+            etat = t["video_ab"] if m.get("videos_intro") else (t["ressources_t"] if m.get("ressources") else t["animation"])
             lignes.append(f'<li><a class="mod" href="../{m["id"]}/index.html"><span class="mod-c">{corps}</span>'
                           f'<span class="mod-s"><span class="mod-n">{etat} · {t["a_venir_seances"]}</span></span></a></li>')
         else:
@@ -699,6 +703,14 @@ def page_module(d: dict, m: dict, infos: dict, langue: str) -> str:
             f'<span class="sea-n mono" aria-hidden="true">↓</span>'
             f'<span class="sea-c"><span class="sea-t">{e(titre)}</span><span class="sea-en">{sorte} · {t["telecharger_d"]}</span></span>'
             f'<span class="sea-s"><span class="sea-x">{t["telecharger"]}</span></span></a></li>')
+    # Interactive figures of the module (JG, 27/12/2026: the site stands out by its animated explanations).
+    for a in m.get("animations", []):
+        intro.append(
+            f'<li><a class="sea sea-anim" href="{e(a["id"])}/index.html">'
+            f'<span class="sea-n mono" aria-hidden="true">◆</span>'
+            f'<span class="sea-c"><span class="sea-t">{e(a["en"] if langue == "en" else a["titre"])}</span>'
+            f'<span class="sea-en">{t["animation"]}</span></span>'
+            f'<span class="sea-s"><span class="sea-x">{t["explorer"]}</span></span></a></li>')
     bloc_intro = (f'<h2 class="eyebrow">{t["intro"]}</h2><ol class="seas">{"".join(intro)}</ol>'
                   f'<h2 class="eyebrow">{t["seances_t"]}</h2>') if intro else ""
     return (
@@ -709,6 +721,26 @@ def page_module(d: dict, m: dict, infos: dict, langue: str) -> str:
         f'<p class="en">{e(mod_sous(m, langue))}</p></div>'
         f'{bloc_intro}' + (f'<ol class="seas">{"".join(lignes)}</ol>' if lignes else f'<p class="lead">{t["seances_bientot"]}</p>')
         + '</main>')
+
+
+def page_animation(d: dict, m: dict, a: dict, langue: str) -> str:
+    """One interactive figure, in the board style of the sessions; the script and its stylesheet live in assets/figures/."""
+    t = TXT[langue]
+    base = "../../../" if langue == "en" else "../../"
+    code = mod_titre(m, langue).split(" · ", 1)[0]
+    titre = a["en"] if langue == "en" else a["titre"]
+    accroche = a["accroche_en"] if langue == "en" else a["accroche"]
+    return (
+        f'<link rel="stylesheet" href="{base}assets/figures/figures.css">'
+        f'<main class="page gutter fig-page">'
+        f'<nav class="fil" aria-label="{e(t["fil"])}"><a href="../../index.html">{t["accueil"]}</a><span>/</span>'
+        f'<a href="../../{d["id"]}/index.html">{e(dom_court(d, langue))}</a><span>/</span>'
+        f'<a href="../index.html">{e(code)}</a><span>/</span><span>{t["animation"]}</span></nav>'
+        f'<div class="page-head"><span class="eyebrow">{t["animation"]}</span><h1>{e(titre)}</h1>'
+        f'<p class="lead">{e(accroche)}</p></div>'
+        f'<section data-figure="{e(a["figure"])}"><noscript><p>{t["animation_js"]}</p></noscript></section>'
+        f'<script defer src="{base}assets/figures/{e(a["figure"])}.js"></script>'
+        f'<p class="lead"><a href="../index.html">← {e(mod_titre(m, langue))}</a></p></main>')
 
 
 def config_supabase(env=None) -> dict:
@@ -794,8 +826,11 @@ def construire() -> None:
         for k, d in enumerate(parcours["domaines"], 1):
             ecrire(d["id"], f'{dom_titre(d, langue)} · {nom_site}', dom_accroche(d, langue), page_domaine(parcours, d, k, langue), actif=d["id"])
             for m in d["modules"]:
-                if m.get("seances") or m.get("videos_intro") or m.get("ressources"):
+                if m.get("seances") or m.get("videos_intro") or m.get("ressources") or m.get("animations") or m.get("fichiers"):
                     ecrire(m["id"], f'{mod_titre(m, langue)} · {nom_site}', mod_sous(m, langue), page_module(d, m, infos, langue), actif=d["id"])
+                for a in m.get("animations", []):
+                    ecrire(f'{m["id"]}/{a["id"]}', f'{a["en"] if langue == "en" else a["titre"]} · {nom_site}',
+                           a["accroche_en"] if langue == "en" else a["accroche"], page_animation(d, m, a, langue), actif=d["id"])
         # One account for all of Actu-Basics: the former per-path page (old bookmarks, magic links) leads to it.
         cible_compte = url_compte(langue)
         renvoi = (f'<main class="page gutter"><p class="lead"><a href="{cible_compte}">{t["compte"]} →</a></p>'
